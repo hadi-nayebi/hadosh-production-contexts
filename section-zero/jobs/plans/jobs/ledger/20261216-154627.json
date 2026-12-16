@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "TLDR-P1544",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1544.md",
+   "hq/lane_tldr/Production/20261216-1544.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1544 picked none exit4",
+  "enqueued_at": 1797453923.4152179
+ },
+ {
+  "job_id": "TLDR-B1544",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1544.md",
+   "hq/lane_tldr/TestB/20261216-1544.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1544 picked none exit4",
+  "enqueued_at": 1797453932.8018649
+ },
+ {
+  "job_id": "MAIN-1545n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1171.lock",
+   "hq/inbox_ravi/r-1171.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1542 to Noema",
+  "enqueued_at": 1797453936.7742898
+ },
+ {
+  "job_id": "TLDR-1544",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1544.md",
+   "hq/lane_tldr/Context/20261216-1544.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1544 picked none exit5 own ASSET-PLAN-U4-ravi-R14",
+  "enqueued_at": 1797453946.7400672
+ },
+ {
+  "job_id": "TLDR-1545",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1544-resp.md",
+   "hq/lane_tldr/TestB/20261216-1544-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1544 idle",
+  "enqueued_at": 1797453957.6717262
+ }
+]

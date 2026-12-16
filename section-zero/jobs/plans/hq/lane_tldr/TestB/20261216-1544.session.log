@@ -1,0 +1,18 @@
+session_id: worker-testb-20261216-1544-99a2c971
+15:44:36 step 1 RUN ls plans/hq/lane_tldr/TestB
+15:44:36 step 1 EXIT 0 see output
+15:44:36 step 2 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+15:44:38 step 2 EXIT 0 see output
+15:44:38 step 3 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+15:44:38 step 3 EXIT 0 see output
+15:44:44 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1544 --side ravi --claim
+15:45:05 step 4 EXIT 4 lane_wake exit 4
+15:45:14 step 5 RUN cat plans/hq/lane_tldr/TestB/20261216-1543.md
+15:45:14 step 5 EXIT 0 previous TLDR read
+15:45:14 DECIDE picked none exit 4 all candidates side-skipped; write MINIMAL TLDR per body step 1
+15:45:28 step 6 RUN write plans/hq/lane_tldr/TestB/20261216-1544.md
+15:45:28 step 6 EXIT 0 TLDR written
+15:45:28 step 7 RUN python3 shape check on TLDR
+15:45:28 step 7 EXIT 0 shape check
+15:45:32 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1544 "TestB 1544 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-1544.md plans/hq/lane_tldr/TestB/20261216-1544.session.log --author ravi
+15:45:32 step 8 EXIT 0 jobcommit
