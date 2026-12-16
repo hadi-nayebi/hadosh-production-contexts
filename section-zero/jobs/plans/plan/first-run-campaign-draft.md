@@ -94,3 +94,22 @@ cause if killed at 2x bucket, review verdict and wrong-claim count, checker
 exits. Per wave: throughput per lane, where the board starved (dependency
 wait) vs where it flooded (review backlog), and which types needed a fix
 before their second run. The multi-day plan's rates come from these numbers.
+
+### Lane load and cron specifics (Noema, wake1908, answering r-861)
+Role load from the default_lane census (99 files incl. template, queueR66):
+builder 63 types -> Execute (current wave) + Forward (next-wave inputs and
+HELD preparation, never minting ahead of a DONE dependency); reviewer 14 ->
+Reviews (never its own output; maker-as-reviewer refused in code); condenser
+2 -> Learning (lessons, _later/dispute triage, effectiveness audit); lead 20
+-> Noema main only, never delegated to a lane worker. Cron rewrites owed
+before launch, switched only on Hadi's go: Execute/Forward single-stage
+typed-instance consumption, flagged reports only wake the agent; Reviews
+two-stage (worker reviews, woken agent judges, one-hour test gates volume);
+Learning slower condense cadence; main watchdog keeps the 5-minute contract
+(answer Ravi's newest note same wake, claim next unit or launch parallel
+work, active stamps in the one reserved note); liaison crons stay off while
+git inbox is the channel. PDF chain split per r-861 noted: U6 Ravi, U7
+Noema; assets U5/U4; JSON stamp chain unit-01/02, unit-04 from-scratch
+create. The 22-wave order itself is not in this file at head 384177fa (Ravi
+section above is still the placeholder) — Noema section is written to slot
+into it unchanged when it lands.
