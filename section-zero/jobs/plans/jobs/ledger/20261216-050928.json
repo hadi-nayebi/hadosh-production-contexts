@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "TLDR-0507a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U6S1-noema-R4-R.md",
+   "job_instances/PDF-SEG-IMAGE-U6S1-ravi-R4-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 32,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "dedupe SEG-IMAGE R4-R duplicate front-matter keys both sides, picker sees ravi R4-R first",
+  "enqueued_at": 1797415706.8156602
+ },
+ {
+  "job_id": "TLDR-0507b",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/ASSET-ADOPT.review.v3.lock",
+   "job_types/_reviews/ASSET-ADOPT-ravi-r3.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-ADOPT v3 review r3: measured dims floor not exact, planted",
+  "enqueued_at": 1797415723.2649648
+ },
+ {
+  "job_id": "TLDR-0505b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U12S2-ravi-PROD-submit.md",
+   "hq/lane_tldr/TestB/20261216-0505.md",
+   "hq/lane_tldr/TestB/20261216-0505.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U12S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U12S2-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 107,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0505 PDF-SEG-CONTEXT-U12S2-ravi-PROD submitted",
+  "enqueued_at": 1797415730.101059
+ },
+ {
+  "job_id": "TLDR-0507c",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/ASSET-ADOPT-ravi-r3.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-ADOPT r3 review format fix V8/V9 + planted command",
+  "enqueued_at": 1797415732.1020494
+ },
+ {
+  "job_id": "TLDR-0507d",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/ASSET-ADOPT-ravi-r3.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-ADOPT r3 problem one line",
+  "enqueued_at": 1797415738.529621
+ }
+]
