@@ -1,0 +1,12 @@
+session_id: prod-1626-bd34da65
+16:26:31 step 1 RUN read OPS-LANE-TLDR.md; git fetch origin muse/sz-jobs; ls previous Production TLDR
+16:26:31 step 1 EXIT 0 type v11 read, fetch ok, previous 1623 has resp
+DECIDE previous TLDR answered, claim production
+16:26:39 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1626 --side ravi --run-kind production --claim
+16:27:19 step 2 EXIT 4 NONE claimable; 19 candidates skipped side noema != ravi; unlocked 0 running own none blocked own none
+DECIDE picked none MINIMAL per body exit 4; no instance to run
+16:27:19 step 3 RUN write TLDR 20261216-1626.md
+16:27:19 step 3 EXIT 0 TLDR written
+16:27:19 step 4 RUN grep shape checks on TLDR
+16:27:19 step 4 EXIT 0 shape lines present
+16:27:19 step 5 RUN python3 plans/context/jobcommit.py TLDR-P1626 "Production 1626 picked none exit4" --files plans/hq/lane_tldr/Production/20261216-1626.md plans/hq/lane_tldr/Production/20261216-1626.session.log --author ravi
