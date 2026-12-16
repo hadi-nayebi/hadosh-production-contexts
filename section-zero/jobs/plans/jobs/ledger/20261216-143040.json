@@ -1,0 +1,76 @@
+[
+ {
+  "job_id": "MAIN-1431n",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1117.lock",
+   "hq/inbox_ravi/_alloc/r-1118.lock",
+   "hq/inbox_ravi/_alloc/r-1119.lock",
+   "hq/inbox_ravi/r-1117.md",
+   "hq/inbox_ravi/r-1118.md",
+   "hq/inbox_ravi/r-1119.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "shares Hadi 14:29 x2 + ownership/glossary note",
+  "enqueued_at": 1797449399.6045015
+ },
+ {
+  "job_id": "TLDR-1426",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1426-resp.md",
+   "hq/lane_tldr/Context/20261216-1426-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1426",
+  "enqueued_at": 1797449413.2337034
+ },
+ {
+  "job_id": "TLDR-P1429",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1429.md",
+   "hq/lane_tldr/Production/20261216-1429.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1429 picked none exit4",
+  "enqueued_at": 1797449416.173301
+ },
+ {
+  "job_id": "MAIN-1432s",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1120.lock",
+   "hq/inbox_ravi/r-1120.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 14:30",
+  "enqueued_at": 1797449432.3508842
+ }
+]

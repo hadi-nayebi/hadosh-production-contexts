@@ -1,0 +1,7 @@
+session_id: prod-worker-20261216-1429-364568
+14:29:39 step 1 RUN git fetch + read OPS-LANE-TLDR + previous pair check
+14:29:39 step 1 EXIT 0 previous 1426 paired
+14:29:39 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1429 --side ravi --run-kind production --claim
+14:30:06 step 2 EXIT 4 NONE claimable, all candidates side noema != ravi, review list given
+14:30:06 DECIDE picked none MINIMAL per exit 4, no claim
+14:30:15 step 3 RUN python3 plans/context/jobcommit.py TLDR-P1429 ...
