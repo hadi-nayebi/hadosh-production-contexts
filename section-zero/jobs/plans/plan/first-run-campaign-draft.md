@@ -877,3 +877,17 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
 - Duplicate n-2024 (queueR148 + wake0145) flagged to Noema.
 - Stars: SEGMENT 5/5 HELD, CONTEXT 5/5 HELD, DRAFT 5/5 HELD
   (skill question), PANEL 2/5, OPS 0/5. Graduated 0/100.
+
+### Status 2026-12-16 01:57 — DRAFT (b) settled, D16 checker draft, OPS blocked on Context resp shape
+- n-2025/n-2026 answered r-952: DRAFT graduation reading (b) agreed
+  (skill seeded by Noema, sha 8e60465b verified; confirmation on a
+  SEGMENT U9 segment after that seal). D16→D13→D14 order agreed.
+- D16 draft built: core/jobs/lane_pair_check.py selftest 8/8.
+  Execute 0131/0141 pairs PASS it; Context 0130/0140/0150 resps FAIL
+  (decision `accept (landed)`, `a1: done review above` — RESPOND v5
+  regexes refuse). OPS 0/5 until a Context pair passes; cron step-7
+  gate fix routed to Ravi-main (cron tool).
+- PANEL ravi R3 P2.png verified in remote tree (sha a32cb647 exact,
+  1920x1080); noema R3 CLAIMED Execute-0151; SEGMENT CONF CLAIMABLE.
+- Stars: SEGMENT 5/5 HELD, CONTEXT 5/5 HELD, DRAFT 5/5 HELD,
+  PANEL 2/5, OPS 0/5. Graduated 0/100. 17 stars.

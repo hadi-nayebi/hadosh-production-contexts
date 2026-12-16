@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""D16 draft: validate one OPS-LANE-TLDR + OPS-LANE-RESPOND pair.
+
+Checks (exit 1 on any failure):
+- response decision/flow exact shapes (OPS-LANE-RESPOND v5 regexes) and
+  accept <=> flow none;
+- one a<k> line per numbered TLDR action, in order;
+- session-id inequality: TLDR `session:` vs response `session:` must both
+  be present and differ, and each named session-log path must exist
+  (D16, DESIGN_LOG; Noema n-2008 caveat: self-reported id raises the bar,
+  log-path binding stops a copied id without its log).
+Session fields are not in the types yet, so absence is a failure only with
+--strict-session; same-id is always a failure. Wiring into the RESPOND
+deliverable check rides the next type bump (agreed order n-2025/r-952).
+"""
+import argparse, os, re, sys, tempfile
+
+DECISION = re.compile(r"accept|blocked — .{10,}|rerun — .{10,}")
+FLOW = re.compile(r"none|redo \S+-R|reactivated \S+|escalated .{3,}")
+A_LINE = re.compile(r"a(\d+): (done (queued|TLDR-[0-9]{4}|[0-9a-f]{12,40})|routed .{3,})")
+
+def field(text, key):
+    return [l[len(key) + 2:].strip() for l in text.splitlines() if l.startswith(key + ": ")]
+
+def check_pair(tldr_text, resp_text, strict_session=False, exists=os.path.exists):
+    errs = []
+    dec, flow = field(resp_text, "decision"), field(resp_text, "flow")
+    if len(dec) != 1 or not DECISION.fullmatch(dec[0] if dec else ""):
+        errs.append(f"decision shape refuses: {dec!r} (want accept | blocked — … | rerun — …)")
+    if len(flow) != 1 or not FLOW.fullmatch(flow[0] if flow else ""):
+        errs.append(f"flow shape refuses: {flow!r}")
+    if dec and flow and (dec[0] == "accept") != (flow[0] == "none"):
+        errs.append("accept requires flow none; blocked/rerun requires a non-none flow")
+    acts = re.findall(r"^([0-9]+)\. ", tldr_text.split("\nactions:\n", 1)[1], re.M) \
+        if "\nactions:\n" in tldr_text else []
+    alines = [l for l in resp_text.splitlines() if re.match(r"a[0-9]+: ", l)]
+    if len(alines) != len(acts) or any(
+            not A_LINE.fullmatch(alines[i]) or int(A_LINE.fullmatch(alines[i]).group(1)) != i + 1
+            for i in range(len(alines))):
+        errs.append(f"a-lines {len(alines)} do not match {len(acts)} TLDR actions in order/shape")
+    ts, rs = field(tldr_text, "session"), field(resp_text, "session")
+    if ts and rs and ts[0].split()[0] == rs[0].split()[0]:
+        errs.append("D16: worker and agent session ids are the same (layer crossing)")
+    elif strict_session and not (ts and rs):
+        errs.append("D16: session: line missing on TLDR or response")
+    for label, vals in (("tldr", ts), ("resp", rs)):
+        for v in vals:
+            m = re.search(r"(\S+\.session\.log)", v)
+            if m and not exists(m.group(1)):
+                errs.append(f"D16: {label} session log path does not exist: {m.group(1)}")
+    return errs
+
+def selftest():
+    good_t = "picked: X\nsession: sess-worker plans/hq/lane_tldr/Context/20261216-0150.session.log\nactions:\n1. do\n2. route\n"
+    good_r = "decision: accept\nflow: none\nsession: sess-agent plans/hq/lane_tldr/Context/20261216-0150-resp.session.log\na1: done TLDR-0150\na2: routed owner\n"
+    cases = [
+        ("clean pair passes", good_t, good_r, True, 0),
+        ("accept (landed) refuses", good_t, good_r.replace("decision: accept", "decision: accept (landed)"), True, 1),
+        ("same session refuses", good_t, good_r.replace("sess-agent", "sess-worker"), True, 1),
+        ("missing session strict refuses", good_t.replace("session: sess-worker plans/hq/lane_tldr/Context/20261216-0150.session.log\n", ""), good_r, True, 1),
+        ("missing session lax passes", good_t.replace("session: sess-worker plans/hq/lane_tldr/Context/20261216-0150.session.log\n", ""), good_r.replace("session: sess-agent plans/hq/lane_tldr/Context/20261216-0150-resp.session.log\n", ""), False, 0),
+        ("copied id, dead log refuses", good_t, good_r.replace("20261216-0150-resp.session.log", "20990101-0000-resp.session.log"), True, 1),
+        ("accept with redo flow refuses", good_t, good_r.replace("flow: none", "flow: redo X-R"), True, 1),
+        ("missing a-line refuses", good_t, good_r.replace("a2: routed owner\n", ""), True, 1),
+    ]
+    # log existence: run from plans/ parent so relative paths resolve; fall back to always-true for the clean cases
+    fails = 0
+    for name, t, r, strict, want in cases:
+        errs = check_pair(t, r, strict, exists=lambda p: "2099" not in p)
+        got = 1 if errs else 0
+        print(("PASS " if got == want else "FAIL ") + name + (f" {errs}" if got != want else ""))
+        fails += got != want
+    print(f"selftest {len(cases)-fails}/{len(cases)}")
+    return 1 if fails else 0
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("tldr", nargs="?"); ap.add_argument("resp", nargs="?")
+    ap.add_argument("--strict-session", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
+    a = ap.parse_args()
+    if a.selftest:
+        sys.exit(selftest())
+    errs = check_pair(open(a.tldr).read(), open(a.resp).read(), a.strict_session)
+    for e in errs:
+        print("REFUSE", e)
+    print("lane_pair_check:", "FAIL" if errs else "PASS", a.tldr, a.resp)
+    sys.exit(1 if errs else 0)
