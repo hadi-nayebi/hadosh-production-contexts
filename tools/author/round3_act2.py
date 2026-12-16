@@ -159,13 +159,16 @@ amber['gain'] = amber['gain'] + [["@stream.Tokens", 0.65], ["@stream.stream:end"
 amber['gain_why'] = "0.65 keeps the dense swarm from blooming white; the streams brighten from 'Tokens' to 'one stream' because that line names them"
 
 # ---------------- light: the grid, the windows, the two eras ----------------
-city['lights']['gain'] = [[0, 0.5], ["@power.Electricity", 0.5], ["@power.energy:end", 1.5, "inout"], ["@power.factory:end", 1.5], ["@stream.stream:end", 0.8, "sine"]]
+city['lights']['gain'] = [[0, 0.45], ["@power.Electricity", 0.45], ["@power.energy:end", 0.9, "inout"], ["@power.factory:end", 0.9], ["@stream.stream:end", 0.6, "sine"]]   # round 8: peak 0.9 (was 1.5: the lamp rows read as laser lanes, r7 review B3); the rise is still a doubling, so the grid still visibly brightens on 'Electricity'
+win_cold_why = "round 8 (r7 review B2: the rooms the current lit were the same honey as every other window, so no room visibly lit by electricity): while the electricity line is said, the rooms the wave lights take the grid's own cold blue (the colour the film gives the industrial past and electricity); they warm back to honey over 'Tokens are becoming something like that', the comparison the next line draws"
 city['lights']['gain_why'] = "the street lights are the electric grid: they brighten over 'Electricity became a general kind of energy' (the line names them), hold while it lights rooms and runs factories, then settle as the tokens take over"
 win = city['windows']
 win['lit'] = 0.16
 win['wave'] = {"center": [HERO_X, GLASS_Z], "radius": [[0, 0], ["@power.light", 0], ["@stream.work:end", 2600, "inout"]],
   "lit": [[0, 0.16], ["@power.light", 0.16], ["@power.room:end", 0.6, "inout"]],
   "why": "S14: 'one current could light a room': from the street the camera leaves, a wave of lit rooms spreads slowly across the whole city (2.6 km, from 'light' to the end of 'many kinds of work'): one current, every room"}
+win['waveCold'] = [[0, 0], ["@power.light", 0], ["@power.light+0.4", 1, "inout"], ["@stream.Tokens", 1], ["@stream.work:end", 0, "inout"]]
+win['waveCold_why'] = win_cold_why
 win['gain'] = [[0, 0.55], ["@stream.Tokens", 0.55], ["@stream.work:end", 0.8, "inout"], ["@minds.If", 0.8], ["@minds.hands:end", 0.45, "inout"]]
 win['gain_why'] = "brighter while the tokens' 'many kinds of work' is said; dimmed for the last line of the act so the two eras can be lit in turn"
 win['coldGain'] = [[0, 1], ["@power.run", 1], ["@power.factory:end", 3.5, "inout"], ["@stream.Tokens", 3.5], ["@stream.stream:end", 1, "inout"], ["@minds.strength", 1], ["@minds.hands:end", 4.0, "inout"], ["@minds.reach", 4.0], ["@minds.minds:end", 1.4, "inout"]]
@@ -227,13 +230,13 @@ CUp = [1020.0, 100.0, 6.0]
 _az, _el = math.radians(-97.5), math.radians(-13.0)
 CUt = r1([CUp[0] + 500*math.sin(_az)*math.cos(_el), CUp[1] + 500*math.sin(_el), CUp[2] - 500*math.cos(_az)*math.cos(_el)])
 FLY0 = 0.45   # round 7: the fly-back starts 0.45 s after the last shop's line, so the Spanish line is read at full size (2 s) before the camera leaves (text check: it shrank under 63 px at 54.5 s)
-_ts, _t1 = camsim.resolve("@lang:end+%.2f" % FLY0), camsim.resolve("@stream.Tokens+1.3")   # round 7: lands 0.3 s later, so the later start keeps it under 0.8 of its depth per second
+_ts, _t1 = camsim.resolve("@lang:end+%.2f" % FLY0), camsim.resolve("@stream.Tokens+1.5")   # round 7: lands 0.3 s later, so the later start keeps it under 0.8 of its depth per second
 key(pos, "@lang:end+%.2f" % FLY0, add(P(3), [0, 0, -0.4]), "sine"); key(tgt, "@lang:end+%.2f" % FLY0, T(3), "sine")
 _p0 = add(P(3), [0, 0, -0.4]); _D0 = dist(_p0, T(3)); _D1 = dist(CUp, T(3)); _m = int(round((_t1 - _ts)/0.25))
 for _k in range(1, _m + 1):
     _e = camsim.EASE['glide'](_k/_m); _D = _D0*(_D1/_D0)**_e
     _Z = CUp[2] - T(3)[2]; _z = T(3)[2] + _D0 + (_Z - _D0)*math.tanh((_D - _D0)/(_Z - _D0))   # out to the avenue's middle first (eased: tanh), then along it
-    _y = _p0[1] + (CUp[1] - _p0[1])*((_D - _D0)/(_D1 - _D0))**1.5   # the rise comes mostly in the second half, when the camera is far enough that it reads as slow
+    _y = _p0[1] + (CUp[1] - _p0[1])*((_D - _D0)/(_D1 - _D0))**1.15   # round 8 (r7 review B2: with the rise in the second half (power 1.5) the camera was still low, 33-71 m, when it flew fastest (70-97 m/s at 58.9-59.7 s), so the roofs under it raced through the frame, the fastest change in the film): the rise is now even with distance (power 1.15; 0.75 and 1.0 rose faster than 0.8 of the depth per second near the shop) and the landing is 0.2 s later, so by the fast part it is high over the roofs and they pass slowly
     _x = T(3)[0] + math.sqrt(max(0.0, _D*_D - (_z - T(3)[2])**2 - (_y - T(3)[1])**2))   # the rest of the distance along the avenue
     key(pos, "@lang:end+%.3f" % (FLY0 + (_t1 - _ts)*_k/_m), [_x, _y, _z] if _k < _m else CUp, "linear")
 # the turn west: the view direction is turned evenly (slerp, glide-eased) from the shop to the final view over the same time; the target is keyed every
@@ -307,7 +310,7 @@ kids += [
   screen("s15-t", "amber", 240, "tokens · one stream", "@stream.Tokens+0.3", "@minds.If-0.3", "S15: the other half of the comparison, under it, in the token colour, as 'Tokens are becoming something like that' is said", x=150, align="left"),
   {"type": "pin", "id": "s17-phys", "at3d": [-820, 0, 120], "in": {"at": "@minds.strength", "dur": "std", "preset": "fade"}, "out": {"at": "@minds.minds:end+0.3", "dur": "quick"},
    "pinned": [{"type": "text", "tier": "cold", "at": [0, 0], "text": "the strength of our hands", "style": {"align": "center"}, "backing": "rgba(6,8,14,0.62)"}], "why": "S17: a caption on the near edge of the old industrial district (where the current ran the factories), as 'the strength of our hands' is said. Round 7: both S17 captions follow one rule, ground level on the same street line (z 120) under their own district, so they read as a left/right pair (past/present) with 70 px between them instead of floating over the sky and nearly touching"},
-  {"type": "pin", "id": "s17-cog", "at3d": [760, 0, 120], "in": {"at": "@minds.reach", "dur": "std", "preset": "fade"}, "out": {"at": "@minds.minds:end+0.3", "dur": "quick"},
+  {"type": "pin", "id": "s17-cog", "at3d": [760, 0, -300], "at3d_why": "round 8 (r7 review B2: the two captions sat on one line, 45 px apart, and read as one sentence): the minds caption stands 420 m further into the east district, 116 px higher in the frame (605 against 721 at 69 s), so each caption is over its own district and the two read as two lines; the farther place suits 'reach'", "in": {"at": "@minds.reach", "dur": "std", "preset": "fade"}, "out": {"at": "@minds.minds:end+0.3", "dur": "quick"},
    "pinned": [{"type": "text", "tier": "amber", "at": [0, 0], "text": "the reach of our minds", "style": {"align": "center"}, "backing": "rgba(6,8,14,0.62)"}], "why": "S17: the caption on the near edge of the east district the token streams went into, as 'the reach of our minds' is said; same street line as the hands caption (see s17-phys)"},
 ]
 a2 = {"type": "group", "id": "a2", "chapter": "Work", "time": ["@where.So", "@begin:start"], "children": kids,

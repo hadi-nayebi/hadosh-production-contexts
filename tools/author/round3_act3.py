@@ -73,10 +73,10 @@ def flip_tracks(base, events):
         op += ([[round(t + 0.55, 3), 1], [round(t + FLIP_T, 3), 0, "in"]] if go_up else [[round(t, 3), 0], [round(t + 0.35, 3), 1, "out"]])
     return at, op
 PAGES = {   # front to back: the title page, then three blank pages, then the sheet in the render itself
-  "title": (0.06, "title_2017", [("@hope.People", True), ("@team.A", False), ("@lookback.Before", True)],
-            "the paper's first page (its title, authors, abstract): read as it is named; it lifts as 'People had long hoped' begins, comes back down for 'A team at Google built...' (the team and its idea are on it) and lifts again for 'look back'"),
-  "p1": (0.05, "page_2017", [("@predict.One", True)], "page 1: the hope (understand and translate); it lifts as 'One way in' begins"),
-  "p2": (0.04, "page_2017", [("@tryit.Try", True)], "page 2: predict the next word, then look back (the same sentence); it lifts as 'Try it' begins"),
+  "title": (0.06, "title_2017", [("@hope.understand-0.9", True), ("@team.A", False), ("@lookback.Before", True)],
+            "the paper's first page (its title, authors, abstract): read as it is named; it lifts during 'People had long hoped', ending as the page under it is written on (round 8, r7 review B1: a lift at the line's start showed a blank page for 1.5 s), comes back down for 'A team at Google built...' (the team and its idea are on it) and lifts again for 'look back'"),
+  "p1": (0.05, "page_2017", [("@predict.learn-0.9", True)], "page 1: the hope (understand and translate); it lifts during 'One way in', so it is gone as 'Once upon a' is written on page 2 (round 8, r7 review B1: no blank page)"),
+  "p2": (0.04, "page_2017", [("@tryit.i-0.9", True)], "page 2: predict the next word, then look back (the same sentence); it lifts after 'Try it', so it is gone as 'I tied my' is written on page 3 (round 8, r7 review B1: no blank page)"),
   "p3": (0.03, "page_2017", [("@tested.Tested", True)], "page 3: the viewer's own guess (boat, horse); it lifts as 'Tested on translation' begins"),
 }
 POFF = {}
@@ -207,8 +207,11 @@ kids = []
 # L18: the paper's own title is read on its title page as it is named (the camera arrives in the room on 'Attention Is All You Need')
 # S19: the hope, on page 1: an English sentence (understand) and the empty place where its French should be (translate)
 kids.append(ppin("grail", "p1", (0, -60), [words_node("ink", typed("The cat sat on the mat.", s('hope', 'understand'), 0.09)),
-  {"type": "text", "tier": "inkS", "at": [0, 80], "text": "in French: …", "in": {"at": "@hope.translate", "dur": "std", "preset": "fade"}}],
-  "@predict.One", "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal, not yet reached; the same sentence is translated in S23"))
+  {"type": "text", "tier": "inkS", "at": [-10, 80], "text": "in French:", "style": {"align": "right"}, "in": {"at": "@hope.translate", "dur": "std", "preset": "fade"},
+   "why": "the goal not yet reached, in the film's own sign for a missing word: the underlined blank (r7 review B6: 'in French: …' read as an unfilled placeholder)"},
+  {"type": "rect", "box": [10, 90, 150, 6], "radius": 3, "fill": INK_A, "in": {"at": "@hope.translate+0.2", "dur": "std", "preset": "fade"},
+   "why": "the blank where the French will go, the same amber underline as the blanks on pages 2 and 3"}],
+  "@predict.learn-0.9", "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal, not yet reached; the same sentence is translated in S23"))
 
 # S22 and S29: attention, drawn on the page: one arc from the blank back to every earlier word, then an even stream of beads along
 # every arc from the word to the blank, on one phase grid. An arc's width and its number of beads are that word's weight. The weights
@@ -220,9 +223,9 @@ def att_sentence(words, blank_w=170):
 LIFT0 = 85                 # the arcs leave each word 85 px over its baseline (Lora's ascenders reach about 52 px), so no bead crosses a letter
 ARC_Y = -LIFT0
 ARC = {"lift": 40, "liftK": 0.15, "minWidth": 3, "maxWidth": 11, "color": "#9a4a10", "glow": 0, "strokeAlpha": 0.85,
-       "beads": {"per": 5, "rate": 0.45, "size": 3.5, "grow": 3.5, "color": "#a8551a"}}
+       "beads": {"per": 5, "rate": 0.45, "size": 6.0, "grow": 4.0, "color": "#c9721f"}}
 ARC_WHY = ("arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours; drawn in amber ink with no glow (ink on paper does not glow); "
-           "beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick")
+           "beads are the film's honey tokens on paper (round 8, r7 review B1: at 3.5 px in the arc's own colour they read as ink dots): 6 px, growing 4 px with weight, a brighter honey amber than the arc, so the eye sees tokens carried along each line; beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick")
 def arcs_node(lay, blank_local_x, wts, t_draw, t_weigh, why, t_in=None, t_out=None, draw_dur=0.9):
     top = max(wts)
     final = [round(w/top, 3) for w in wts]
@@ -262,7 +265,7 @@ kids.append(ppin("attA", "p2", (x0A, YS), [
   arcs_node(layA, bA - x0A, A_wts, s('lookback', 'look'), s('lookback', 'mattered'),
             "S22: on 'look back' the blank looks back at every earlier word (the arcs are drawn from it); on 'mattered most' they part: 'time' and 'Once' carry the most"),
   *note_nodes((bA - x0A + 85)/2, "@lookback.mattered")],
-  "@tryit.Try", "S22: the same sentence, now whole, and the blank after it; arcs from each earlier word into the blank, widest from the words that matter most; it lifts away with its page on 'Try it'",
+  "@tryit.i-0.9", "S22: the same sentence, now whole, and the blank after it; arcs from each earlier word into the blank, widest from the words that matter most; it lifts away with its page on 'Try it'",
   t_in="@lookback.Before"))
 # N29: I tied my boat at the -> dock; boat -> horse -> post (page 3)
 B_words = ["I", "tied", "my", "boat", "at", "the"]; B_wts = [1, 3, 1, 9, 2, 1]
@@ -431,7 +434,12 @@ IN_T = [PX, PAPER[1] + 0.15, PL_Z + 7.0]
 # screen point where act 2's last frame (2.8 km out, the whole city) has it, so the cut is a jump in toward one place, and the aim
 # then slides the paper to the frame's centre on the descent's own glide (solved every 0.15 s, so it moves one way only)
 _P2, _T2, _ = camsim.camera(world)
-_t3 = camsim.resolve(CUT3); _sx, _sy = _proj(_P2(_t3 - 0.05), _T2(_t3 - 0.05), PAPER)
+_t3 = camsim.resolve(CUT3)
+# round 8 (r7 review B3: the eye was on act 2's last bright thing, the amber stream at 74% of the width, and after the cut the river line
+# sat at 33%, so the cut read as a jump): the paper's building now takes the screen point where the eye already is, the stream's head as
+# it enters the minds district in act 2's last frame (1421, 617, measured on the round 8 still at 71.58 s; it lies on the line to the
+# sunflower centre, which projects to 1506, 616). The eye stays put through the cut, and the descent then slides the paper to the centre.
+_sx, _sy = 1421.0, 617.0
 key(pos, CUT3, R3, "hold"); key(tgt, CUT3, _aim(R3, PAPER, _sx, _sy), "hold")
 key(pos, "@begin.Need:end", IN_T, "glide", "dolly", r3(PAPER))
 _a, _b = camsim.resolve(CUT3), camsim.resolve("@begin.Need:end")
@@ -444,23 +452,28 @@ key(tgt, "@begin.Need:end", PAPER, "linear")
 key(pos, "@hope.People", add(IN_T, [0, 0, -0.25]), "sine"); key(tgt, "@hope.People", PAPER, "sine")
 # reading the pages: one slow eased move per idea. Each page is read from 6.0 m with the writing line a little below the frame's centre,
 # and the camera eases 0.3-0.4 m closer while the idea is said, so the frame is never frozen and the move ends as the idea does.
-def PG(D): return [PX, YT + 0.35, PL_Z + D]
-PGt = [PX, YT + 0.2, PL_Z]   # the writing line a little below the frame's centre, the sheet's top edge near the frame's top
+# round 8 (r7 review B1: 98-104 s read as a freeze; 0.4 m of push over 6 s is not seen): the camera reads each idea the way an eye reads
+# a line, a slow 0.4 m truck from left to right (with the push) while the idea is said, and back to the left as the page turns,
+# like the eye's return to the margin. Right is the film's 'later'; the page's words shift about 50 px each way, inside title-safe.
+RD = 0.2
+def PG(D, dx=0.0): return [PX + dx, YT + 0.35, PL_Z + D]
+def PGT(dx=0.0): return [PX + dx, YT + 0.2, PL_Z]
+PGt = PGT()   # the writing line a little below the frame's centre, the sheet's top edge near the frame's top
 TT = [PX, PAPER[1] + 0.15, PL_Z + 6.6]
-key(pos, "@hope.understand", PG(6.0), "sine"); key(tgt, "@hope.understand", PGt, "sine")
-key(pos, "@hope:end", PG(5.6), "sine"); key(tgt, "@hope:end", PGt, "sine")
-key(pos, "@predict.One+0.9", PG(6.0), "sine"); key(tgt, "@predict.One+0.9", PGt, "sine")   # a small step back while page 1 lifts
-key(pos, "@predict.word:end", PG(5.6), "sine"); key(tgt, "@predict.word:end", PGt, "sine")
+key(pos, "@hope.understand", PG(6.0, -RD), "sine"); key(tgt, "@hope.understand", PGT(-RD), "sine")
+key(pos, "@hope:end", PG(5.6, RD), "sine"); key(tgt, "@hope:end", PGT(RD), "sine")
+key(pos, "@predict.learn", PG(6.0, -RD), "sine"); key(tgt, "@predict.learn", PGT(-RD), "sine")   # a small step back to the left margin while page 1 lifts
+key(pos, "@predict.word:end", PG(5.6, RD), "sine"); key(tgt, "@predict.word:end", PGT(RD), "sine")
 key(pos, "@team.design", TT, "sine"); key(tgt, "@team.design", PAPER, "sine")              # up to the title as the title page comes back
 key(pos, "@team:end", add(TT, [0, 0, -0.35]), "sine"); key(tgt, "@team:end", PAPER, "sine")
-key(pos, "@lookback.Before+0.6", PG(6.0), "sine"); key(tgt, "@lookback.Before+0.6", PGt, "sine")
-key(pos, "@lookback.most:end", PG(5.6), "sine"); key(tgt, "@lookback.most:end", PGt, "sine")
-key(pos, "@tryit.Try+0.9", PG(6.0), "sine"); key(tgt, "@tryit.Try+0.9", PGt, "sine")
-key(pos, "@dock.boat", PG(5.8), "sine"); key(tgt, "@dock.boat", PGt, "sine")
-key(pos, "@horse.post:end", PG(5.5), "sine"); key(tgt, "@horse.post:end", PGt, "sine")
-key(pos, "@tested.Tested+0.9", PG(6.0), "sine"); key(tgt, "@tested.Tested+0.9", PGt, "sine")
-key(pos, "@tested:end", PG(5.65), "sine"); key(tgt, "@tested:end", PGt, "sine")
-key(pos, "@named.They-0.2", PG(5.6), "sine"); key(tgt, "@named.They-0.2", PGt, "sine")
+key(pos, "@lookback.Before+0.6", PG(6.0, -RD), "sine"); key(tgt, "@lookback.Before+0.6", PGT(-RD), "sine")
+key(pos, "@lookback.most:end", PG(5.6, RD), "sine"); key(tgt, "@lookback.most:end", PGT(RD), "sine")
+key(pos, "@tryit.i", PG(6.0, -RD), "sine"); key(tgt, "@tryit.i", PGT(-RD), "sine")
+key(pos, "@dock.boat", PG(5.75, 0.0), "sine"); key(tgt, "@dock.boat", PGT(0.0), "sine")
+key(pos, "@horse.post:end", PG(5.5, RD), "sine"); key(tgt, "@horse.post:end", PGT(RD), "sine")
+key(pos, "@tested.Tested+0.9", PG(6.0, -RD), "sine"); key(tgt, "@tested.Tested+0.9", PGT(-RD), "sine")
+key(pos, "@tested:end", PG(5.6, RD), "sine"); key(tgt, "@tested:end", PGT(RD), "sine")
+key(pos, "@named.They-0.2", PG(5.55, RD), "sine"); key(tgt, "@named.They-0.2", PGT(RD), "sine")
 # S24: the camera steps back and to the right as the name is said, so the Transformer forming on the desk beside the paper shares the frame
 ROOMW = [PX + 2.0, YT + 0.3, PL_Z + 8.0]; ROOMWt = [PX + 2.0, 4.0, PL_Z]   # aimed low enough that the desk under the towers and their label are in the frame
 key(pos, "@named.learn", ROOMW, "sine"); key(tgt, "@named.learn", ROOMWt, "sine")

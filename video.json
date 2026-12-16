@@ -704,12 +704,13 @@
     "xfade": 0.04,
     "why": "The score is placed so that its own full stop (source 80.5-81.5 s) falls at 99.15-100.15 s, inside the pause after 'I tied my boat at the...' (99.04-100.26 s): the music goes quiet exactly while the viewer is invited to answer, and comes back with 'You probably thought dock'. To get there, 5.5 bars play twice (spliced on a half bar where the harmony matches, 0.93, at the same level). After the stop, 3.5 bars are skipped (116.40 -> 129.07, harmony match 0.97) so the score's last section, the brightest one, begins at 135.05 s, at the end of the series promise, carries the invitation, and its last chord dies away at 155.44 s, as the film ends (155.5 s). The film starts 1.22 s into the score; the fade-in covers that."
    },
-   "under_voice_db": 22,
+   "under_voice_db": 24.7,
+   "under_voice_why": "round 8 (r7 review note 4: the quietest tenth of ten lines fell under 20 dB over the music, the lowest 'tee' at 17.4 dB with a 22 dB mean): the line with the least margin now sits 24.7 dB over the music, inside the 20-25 dB explainer range, which lifts every line's quietest tenth by 2.7 dB, so 'tee' measures about 20.1 dB and no line is under 20",
    "duck": {
     "depth": 8,
     "attack": 0.05,
     "release": 0.7,
-    "why": "8 dB, low in the 6-12 dB range, and a slow 0.7 s release: the music barely rises in the 0.6 s gaps between sentences, so it never pumps; the 22 dB separation is set on the line with the least margin. Round 7: 8 dB, not 6 (round 6 review: the quietest tenth of seven lines, tee, series, power, hook, named, predict and simple, fell to 17.5-19.5 dB over the music)"
+    "why": "8 dB, low in the 6-12 dB range, and a slow 0.7 s release: the music barely rises in the 0.6 s gaps between sentences, so it never pumps; the separation is set on the line with the least margin (under_voice_db). Round 7: 8 dB, not 6 (round 6 review: the quietest tenth of seven lines, tee, series, power, hook, named, predict and simple, fell to 17.5-19.5 dB over the music)"
    },
    "automation": [
     [

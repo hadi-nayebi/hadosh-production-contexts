@@ -17,12 +17,12 @@
     -250
    ],
    "in": {
-    "at": "@google.by+0.15",
+    "at": "@google:end",
     "dur": "std",
     "preset": "fade"
    },
    "out": {
-    "at": "@growth.In",
+    "at": "@growth.three-0.3",
     "dur": "quick"
    },
    "pinned": [
@@ -33,10 +33,19 @@
       0,
       0
      ],
-     "text": "Google · one month"
+     "text": "Google · one month",
+     "backing": {
+      "fill": "rgba(22,18,30,0.66)",
+      "pad": [
+       30,
+       16
+      ],
+      "feather": 29.7
+     },
+     "why": "a soft dark backing, as on the other labels over the swarm, so no mote passes through the words (r7 review B7)"
     }
    ],
-   "why": "S4: names the swarm just above it, on 'by its own count', once the pull-back has brought that place into the frame (round 5 text check: on 'Google' it faded in above the frame and slid down into it at 12.5-13.0 s) (pinned to a point in the world, so it moves with the camera like the thing it names)"
+   "why": "S4: names the swarm just above it, as 'by its own count' ends, once the pull-back has brought that place inside title-safe (r7 review B7: on 'by' it entered from above the frame; camsim puts its line at y 161 at 14.3 s, 298 at 15.0 s, still by 15.3 s); it stays until 'more than 300×' takes its place, 3 s on screen (pinned to a point in the world, so it moves with the camera like the thing it names)"
   },
   {
    "type": "pin",
@@ -93,7 +102,16 @@
       0,
       0
      ],
-     "text": "more than 300×"
+     "text": "more than 300×",
+     "backing": {
+      "fill": "rgba(22,18,30,0.66)",
+      "pad": [
+       30,
+       16
+      ],
+      "feather": 29.7
+     },
+     "why": "the same soft backing as the name it replaces, so the swarm's top edge never shows through the words"
     }
    ],
    "why": "S5: the growth the narration states, in the place the swarm's name stood (pinned to a point in the world, so it moves with the camera like the thing it names)"
@@ -161,10 +179,11 @@
      ],
      "text": "≈ 300 trillion tokens (an estimate)",
      "in": {
-      "at": "@howmuch.estimated",
+      "at": "@howmuch.three",
       "dur": "std",
       "preset": "fade"
      },
+     "why": "written as the number is said (round 8, r7 review note 2: on 'estimated' it came about 1 s before the number)",
      "wrap": 520,
      "words": [
       {

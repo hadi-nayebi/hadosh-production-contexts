@@ -65,10 +65,13 @@ V['audio'] = {
                      f"(116.40 -> 129.07, harmony match 0.97) so the score's last section, the brightest one, begins at {P2[1]+off2:.2f} s, "
                      f"at the end of the series promise, carries the invitation, and its last chord dies away at {end_film:.2f} s, as the "
                      f"film ends ({V['duration']} s). The film starts {-START + P1[0]:.2f} s into the score; the fade-in covers that.")},
-    "under_voice_db": 22,
+    "under_voice_db": 24.7,
+    "under_voice_why": ("round 8 (r7 review note 4: the quietest tenth of ten lines fell under 20 dB over the music, the lowest 'tee' at "
+                        "17.4 dB with a 22 dB mean): the line with the least margin now sits 24.7 dB over the music, inside the 20-25 dB "
+                        "explainer range, which lifts every line's quietest tenth by 2.7 dB, so 'tee' measures about 20.1 dB and no line is under 20"),
     "duck": {"depth": 8, "attack": 0.05, "release": 0.7,
              "why": ("8 dB, low in the 6-12 dB range, and a slow 0.7 s release: the music barely rises in the 0.6 s gaps "
-                     "between sentences, so it never pumps; the 22 dB separation is set on the line with the least margin. Round 7: 8 dB, "
+                     "between sentences, so it never pumps; the separation is set on the line with the least margin (under_voice_db). Round 7: 8 dB, "
                      "not 6 (round 6 review: the quietest tenth of seven lines, tee, series, power, hook, named, predict and simple, "
                      "fell to 17.5-19.5 dB over the music)")},
     "automation": [[0, -60], [1.4, 0], [round(V['duration'] - 0.8, 2), 0], [V['duration'], -40]],

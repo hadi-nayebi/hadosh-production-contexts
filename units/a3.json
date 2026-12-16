@@ -20,7 +20,7 @@
      ]
     ],
     [
-     83.622,
+     84.182,
      [
       -299.662,
       5.593,
@@ -28,7 +28,7 @@
      ]
     ],
     [
-     84.522,
+     85.082,
      [
       -299.662,
       11.993,
@@ -39,7 +39,7 @@
    ],
    "scaleWithDepth": 6.0,
    "out": {
-    "at": "@predict.One",
+    "at": "@predict.learn-0.9",
     "dur": "quick"
    },
    "pinned": [
@@ -83,15 +83,36 @@
      "type": "text",
      "tier": "inkS",
      "at": [
-      0,
+      -10,
       80
      ],
-     "text": "in French: …",
+     "text": "in French:",
+     "style": {
+      "align": "right"
+     },
      "in": {
       "at": "@hope.translate",
       "dur": "std",
       "preset": "fade"
-     }
+     },
+     "why": "the goal not yet reached, in the film's own sign for a missing word: the underlined blank (r7 review B6: 'in French: …' read as an unfilled placeholder)"
+    },
+    {
+     "type": "rect",
+     "box": [
+      10,
+      90,
+      150,
+      6
+     ],
+     "radius": 3,
+     "fill": "#6a2c00",
+     "in": {
+      "at": "@hope.translate+0.2",
+      "dur": "std",
+      "preset": "fade"
+     },
+     "why": "the blank where the French will go, the same amber underline as the blanks on pages 2 and 3"
     }
    ],
    "why": "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal, not yet reached; the same sentence is translated in S23 (written in ink on the paper's page 1)"
@@ -109,7 +130,7 @@
      ]
     ],
     [
-     96.497,
+     96.837,
      [
       -301.225,
       4.986,
@@ -117,7 +138,7 @@
      ]
     ],
     [
-     97.397,
+     97.737,
      [
       -301.225,
       11.386,
@@ -211,7 +232,7 @@
      ]
     ],
     [
-     96.497,
+     96.837,
      [
       -301.225,
       4.986,
@@ -219,7 +240,7 @@
      ]
     ],
     [
-     97.397,
+     97.737,
      [
       -301.225,
       11.386,
@@ -230,7 +251,7 @@
    ],
    "scaleWithDepth": 6.0,
    "out": {
-    "at": "@tryit.Try",
+    "at": "@tryit.i-0.9",
     "dur": "quick"
    },
    "pinned": [
@@ -315,9 +336,9 @@
      "beads": {
       "per": 5,
       "rate": 0.45,
-      "size": 3.5,
-      "grow": 3.5,
-      "color": "#a8551a"
+      "size": 6.0,
+      "grow": 4.0,
+      "color": "#c9721f"
      },
      "type": "arcs",
      "from": [
@@ -394,7 +415,7 @@
       "dur": "quick",
       "preset": "fade"
      },
-     "why": "S22: on 'look back' the blank looks back at every earlier word (the arcs are drawn from it); on 'mattered most' they part: 'time' and 'Once' carry the most; arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours; drawn in amber ink with no glow (ink on paper does not glow); beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick"
+     "why": "S22: on 'look back' the blank looks back at every earlier word (the arcs are drawn from it); on 'mattered most' they part: 'time' and 'Once' carry the most; arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours; drawn in amber ink with no glow (ink on paper does not glow); beads are the film's honey tokens on paper (round 8, r7 review B1: at 3.5 px in the arc's own colour they read as ink dots): 6 px, growing 4 px with weight, a brighter honey amber than the arc, so the eye sees tokens carried along each line; beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick"
     },
     {
      "type": "text",
@@ -804,9 +825,9 @@
      "beads": {
       "per": 5,
       "rate": 0.45,
-      "size": 3.5,
-      "grow": 3.5,
-      "color": "#a8551a"
+      "size": 6.0,
+      "grow": 4.0,
+      "color": "#c9721f"
      },
      "type": "arcs",
      "from": [
@@ -902,7 +923,7 @@
       "dur": "quick",
       "preset": "fade"
      },
-     "why": "N29: after 'You probably thought dock', on 'The word boat' the blank (now 'dock') looks back; on 'boat' the arcs part and the widest runs from 'boat'; arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours; drawn in amber ink with no glow (ink on paper does not glow); beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick"
+     "why": "N29: after 'You probably thought dock', on 'The word boat' the blank (now 'dock') looks back; on 'boat' the arcs part and the widest runs from 'boat'; arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours; drawn in amber ink with no glow (ink on paper does not glow); beads are the film's honey tokens on paper (round 8, r7 review B1: at 3.5 px in the arc's own colour they read as ink dots): 6 px, growing 4 px with weight, a brighter honey amber than the arc, so the eye sees tokens carried along each line; beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick"
     },
     {
      "lift": 40,
@@ -915,9 +936,9 @@
      "beads": {
       "per": 5,
       "rate": 0.45,
-      "size": 3.5,
-      "grow": 3.5,
-      "color": "#a8551a"
+      "size": 6.0,
+      "grow": 4.0,
+      "color": "#c9721f"
      },
      "type": "arcs",
      "from": [
@@ -1008,7 +1029,7 @@
       "dur": "quick",
       "preset": "fade"
      },
-     "why": "'Change boat to horse': the arcs are drawn again from the new blank; 'horse' is widest and 'tied' gains (one ties a horse to a post); arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours; drawn in amber ink with no glow (ink on paper does not glow); beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick"
+     "why": "'Change boat to horse': the arcs are drawn again from the new blank; 'horse' is widest and 'tied' gains (one ties a horse to a post); arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours; drawn in amber ink with no glow (ink on paper does not glow); beads are the film's honey tokens on paper (round 8, r7 review B1: at 3.5 px in the arc's own colour they read as ink dots): 6 px, growing 4 px with weight, a brighter honey amber than the arc, so the eye sees tokens carried along each line; beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick"
     },
     {
      "type": "text",
@@ -1344,7 +1365,7 @@
      ]
     ],
     [
-     79.093,
+     80.313,
      [
       -299.909,
       6.038,
@@ -1352,7 +1373,7 @@
      ]
     ],
     [
-     79.993,
+     81.213,
      [
       -299.909,
       12.438,

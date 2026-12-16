@@ -128,17 +128,18 @@ for k, end in enumerate(HERO + others):
     paths.append({"points": [r1(src), r1(mid), r1(near), r1(end)], "why": ("hero window %d of act 2" % (k + 1)) if k < 4 else "another window in the east district: the work happens all over the city"})
 
 amber = {
-  "id": "amber", "count": AMB_N, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.8, "streak": 0.12, "maxStreak": 5, "gain": [[0, 0.65], ["@tenfold.So", 0.65], ["@tenfold.So+1.5", 0.38, "inout"], ["@where.So", 0.38], ["@where.So+1.5", 0.65, "inout"]], "tint": "#d9bd8c", "tintHot": "#e8d3aa", "gain_why": "0.65: 6,000 motes overlap in the swarm; higher gain blooms the dense core to white and the amber is lost. Packed into the cube (3 m apart, seen from 150 m) they overlap far more, so the gain eases to 0.38 while the cube stands (round 5 review: the month cube clipped to white)",
+  "id": "amber", "count": AMB_N, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.8, "streak": 0.12, "maxStreak": 5, "gain": [[0, 0.65], ["@tenfold.So", 0.65], ["@tenfold.So+1.5", 0.38, "inout"], ["@where.So", 0.38], ["@where.So+1.5", 0.65, "inout"]], "tint": "#b8722a", "tintHot": "#d8964a", "tint_why": "the fill is a measure, not a change of material (r7 review B4: tinted cream, the cube said the whole month is people's text, which plan/facts.md does not support): each step darkens a layer of the month's own amber to a deeper amber, like a gauge filling, so the tokens stay tokens and the count of 10.7 is read from the layers; darker also keeps the packed cube well below white (r7: 59k px at 235 or more at 35.5 s)", "gain_why": "0.65: 6,000 motes overlap in the swarm; higher gain blooms the dense core to white and the amber is lost. Packed into the cube (3 m apart, seen from 150 m) they overlap far more, so the gain eases to 0.38 while the cube stands (round 5 review: the month cube clipped to white)",
   "why": "The film's one character: a token is a warm amber mote with a short streak along its direction of travel. Same size at the same depth in every shot.",
   "start": {"kind": "ball", "center": R, "radius": 0.6, "alpha": 0, "why": "every token of the month starts inside the one token the film opens on"},
   "t0": -1.0,
-  "flock": {"k": 7, "cell": 9, "speed": [10, 15], "turn": 2.2, "separate": 10, "align": 2.6, "cohere": 0.1, "centroid": -0.01, "flat": 1.0, "bound": 0.6, "sep": 6.0,
-    "why": "Murmuration model (Ballerini 2008; Hemelrijk 2015): each mote aligns with and moves toward its 7 nearest neighbours and keeps 4.5 m apart; speed 10-15 m/s; turn rate at most 2.2 rad/s. A weak pull to the flock's own centre keeps one body (without it the flock breaks into groups of eight). These numbers never change in the film, so the swarm always behaves the same way."},
+  "flock": {"k": 7, "cell": 9, "speed": [10, 15], "turn": 2.2, "separate": 30, "align": 2.6, "cohere": 0.1, "centroid": -0.01, "flat": 1.0, "bound": 0.8, "sep": 11.0,
+    "tune_why": "round 8 (r7 review B5: a dense crest band rode on a sparse body, about 10:1 in 60 px blocks at 16 and 18 s, read as two objects): with 4.5-6 m spacing and a soft bound the motes piled up against the top of the bounding ellipsoid. Spacing 11 m held three times as firmly and a slightly firmer bound (0.8, on a 92 x 36 x 50 m ellipsoid so the swarm keeps its size in frame) spread them evenly: the block p90/median fell from 3.4 to 2.1 in stills at 16 and 18 s, 9 settings tried (/home/claude/q4/r8 notes)",
+    "why": "Murmuration model (Ballerini 2008; Hemelrijk 2015): each mote aligns with and moves toward its 7 nearest neighbours and keeps about 11 m apart; speed 10-15 m/s; turn rate at most 2.2 rad/s. A weak pull to the flock's own centre keeps one body (without it the flock breaks into groups of eight). These numbers never change in the film, so the swarm always behaves the same way."},
   "phases": [
     {"id": "one", "at": -1.0, "mode": "form", "agents": [0, 1], "shape": {"kind": "points", "points": [R]}, "alpha": 1, "fade": 0.8, "arrive": 1.0, "sway": 0.25, "size": 6, "size_why": "the first token is seen close: drawn 6 times a mote (about 40 px) so it is the subject of the frame",
      "why": "S1: one token, alone, centre of frame, while 'did you know' is spoken"},
     {"id": "divide", "at": "@hook.three", "mode": "flock", "agents": [0, AMB_N], "order": {"by": "index"}, "stagger": 1.6, "alpha": 1, "fade": 1.2,
-     "center": R, "radius": [100, 40, 55], "launch": r1([x*12 + y*3 for x, y in zip(basis(C1, T1)[1], basis(C1, T1)[2])]), "launchSpread": 0.5, "size": 1, "sizeFade": 1.0,
+     "center": R, "radius": [92, 36, 50], "launch": r1([x*12 + y*3 for x, y in zip(basis(C1, T1)[1], basis(C1, T1)[2])]), "launchSpread": 0.5, "size": 1, "sizeFade": 1.0,
      "flock": {"align": 4.0, "turn": 2.6},
      "launch_why": "the copies leave the token with one heading, screen right and a little up (right is later in this film), in a narrow cone; the cone is a sunflower disc by leaving order, so no direction is random",
      "fade_why": "each copy brightens over 1.2 s as it leaves, so 6,000 copies at one point never pile up into a white blot",
@@ -147,7 +148,7 @@ amber = {
     {"id": "num", "at": "@hook.quadrillion", "mode": "form", "agents": {"nearest": r1(num_c), "n": 2300}, "order": {"by": "distance", "from": r1(num_c)}, "stagger": 0.7,
      "shape": num_shape, "arrive": 0.6, "sway": 0.12, "swayRate": 0.6, "alpha": 1, "release": 7,
      "why": "S2: the number is made of the swarm's own tokens: the 2,300 motes nearest the number's place leave first (nearest first), arrive on damped springs in 0.6 s and sway; it is complete as 'tokens' is spoken"},
-    {"id": "num_back", "at": "@token.is", "mode": "flock", "agents": {"phase": "num"}, "center": R, "radius": [100, 40, 55], "alpha": 1,
+    {"id": "num_back", "at": "@token.is", "mode": "flock", "agents": {"phase": "num"}, "center": R, "radius": [92, 36, 50], "alpha": 1,
      "why": "the number returns into the swarm along its glyph edges (impulse 7 m/s along the edge) once the next idea has been named ('A token is'), so the number stays whole for 2.5 s, the reading time of two words (round 5 review: readable only about 1.5 s)"},
     {"id": "tiles", "at": "@token.small", "mode": "form", "agents": {"nearest": at_r(0), "n": 6}, "shape": {"kind": "points", "points": tiles_pts, "right": [round(x, 4) for x in r3], "up": [round(x, 4) for x in u3]},
      "order": {"by": "distance", "from": at_r(0)}, "stagger": 0.3, "arrive": 0.9, "sway": 0.06, "swayRate": 0.4, "alpha": 1,
@@ -155,15 +156,15 @@ amber = {
     {"id": "split", "at": "@token.longer", "mode": "form", "agents": {"phase": "tiles"}, "shape": {"kind": "points", "points": split_pts, "right": [round(x, 4) for x in r3], "up": [round(x, 4) for x in u3]},
      "arrive": 0.45, "sway": 0.06, "swayRate": 0.4, "alpha": 1,
      "why": "S3: on 'longer', 'hamburger' parts into 'ham', 'bur' and 'ger': three tokens, each part of a longer word"},
-    {"id": "tiles_back", "at": "@google.just", "mode": "flock", "agents": {"phase": "tiles"}, "center": R, "radius": [100, 40, 55], "alpha": 1,
+    {"id": "tiles_back", "at": "@google.just", "mode": "flock", "agents": {"phase": "tiles"}, "center": R, "radius": [92, 36, 50], "alpha": 1,
      "why": "the tiles go back into the swarm as the camera pulls back"},
     {"id": "cube", "at": "@tenfold.So", "mode": "form", "agents": [0, AMB_N], "shape": dict(cube_a, right=[1, 0, 0], up=[0, 1, 0]), "order": {"by": "distance", "from": cube_a['center']}, "stagger": 0.9,
      "arrive": 0.8, "sway": 0.15, "swayRate": 0.25, "alpha": 1, "release": 5,
      "why": "S7: to compare two amounts the eye needs two shapes of the same kind: the month gathers into a cube (6,000 motes, 3 m apart)"},
     {"id": "fill", "at": "@tenfold.ten", "mode": "form", "keep": True, "agents": {"phase": "cube"}, "shape": dict(cube_a, right=[1, 0, 0], up=[0, 1, 0]),
      "order": {"by": "axis", "axis": [0, -1, 0], "steps": 10.7}, "stagger": FILL_DUR, "tint": 1, "tintFade": 0.25, "arrive": 0.8, "sway": 0.15, "swayRate": 0.25, "alpha": 1,
-     "why": "S9: 'Google alone works through more than ten times that': the month's cube fills with people's text from the bottom up, one cream-cube volume at a time (10.7 equal steps from 'ten' to the second 'again', so the last layer lands on the last word; the stagger is measured from the voice); nothing moves, only the colour counts"},
-    {"id": "cube_back", "at": "@where.So", "mode": "flock", "agents": [0, AMB_N], "center": R, "radius": [100, 40, 55], "alpha": 1,
+     "why": "S9: 'Google alone works through more than ten times that': the month's cube is measured in cream-cube volumes from the bottom up, each layer one volume darkening to deep amber (10.7 equal steps from 'ten' to the second 'again', so the last layer lands on the last word; the stagger is measured from the voice); nothing moves, only the colour counts"},
+    {"id": "cube_back", "at": "@where.So", "mode": "flock", "agents": [0, AMB_N], "center": R, "radius": [92, 36, 50], "alpha": 1,
      "why": "the comparison is over: the month is an amount again (a swarm) for one breath, before it goes to work"},
     {"id": "work", "at": "@where.Each", "mode": "stream", "agents": [0, AMB_N], "order": {"by": "axis", "axis": [0, -1, 0]}, "paths": paths, "lanes": 19, "radius": 2.2, "speed": 42, "join": "fly", "arrive": 0.7, "alpha": 1,
      "why": "S10: 'every token of it goes to work': the swarm drains from its lower edge (lowest motes first) into twelve streams that run down into the city's windows. Streams are laminar: each mote keeps its lane, 42 m/s for every stream."},
@@ -197,7 +198,7 @@ past = {
   "start": {"kind": "ball", "center": PAST, "radius": 6, "alpha": 0}, "t0": -1.0, "flock": amber["flock"],
   "phases": [
     {"id": "p_in", "at": "@growth.In", "mode": "flock", "center": PAST, "radius": [10, 6, 10], "alpha": 1, "fade": 0.5, "why": "S5: a small swarm, left of the month (earlier is left)"},
-    {"id": "p_grow", "at": "@growth.grew", "mode": "flock", "center": R, "radius": [100, 40, 55], "alpha": 0, "fade": 1.6, "why": "S5: two years later it is the month's swarm: the small swarm flies right (later is right) into it and is lost in it"},
+    {"id": "p_grow", "at": "@growth.grew", "mode": "flock", "center": R, "radius": [92, 36, 50], "alpha": 0, "fade": 1.6, "why": "S5: two years later it is the month's swarm: the small swarm flies right (later is right) into it and is lost in it"},
   ]}
 world = {
   "type": "world", "id": "world", "time": [0, 1e9], "msaa": 4,
@@ -230,11 +231,15 @@ def tile(id, k, phase, word, t_in, t_out, w):
 a1 = {"type": "group", "id": "a1", "chapter": "Scale", "time": [0, "@where:end"],
   "why": "Act 1 words: only the numbers and names the narration says, in the upper third, while they are spoken.",
   "children": [
-    label("a1-google", "must", add(R, [0, 78, 0]), "Google · one month", "@google.by+0.15", "@growth.In", "S4: names the swarm just above it, on 'by its own count', once the pull-back has brought that place into the frame (round 5 text check: on 'Google' it faded in above the frame and slid down into it at 12.5-13.0 s)"),
+    dict(label("a1-google", "must", add(R, [0, 78, 0]), "Google · one month", "@google:end", "@growth.three-0.3", "S4: names the swarm just above it, as 'by its own count' ends, once the pull-back has brought that place inside title-safe (r7 review B7: on 'by' it entered from above the frame; camsim puts its line at y 161 at 14.3 s, 298 at 15.0 s, still by 15.3 s); it stays until 'more than 300×' takes its place, 3 s on screen"),
+         pinned=[{"type": "text", "tier": "must", "at": [0, 0], "text": "Google · one month", "backing": {"fill": "rgba(6,8,14,0.62)", "pad": [30, 16], "feather": 22},
+                  "why": "a soft dark backing, as on the other labels over the swarm, so no mote passes through the words (r7 review B7)"}]),
     label("a1-2024", "sourceL", add(PAST, [0, 24, 0]), "May 2024", "@growth.In", "@growth.times:end+0.4", "S5: dates the small swarm, just above it"),
-    label("a1-2026", "amber", add(R, [0, 78, 0]), "more than 300×", "@growth.three", "@growth.times:end+0.6", "S5: the growth the narration states, in the place the swarm's name stood"),
+    dict(label("a1-2026", "amber", add(R, [0, 78, 0]), "more than 300×", "@growth.three", "@growth.times:end+0.6", "S5: the growth the narration states, in the place the swarm's name stood"),
+         pinned=[{"type": "text", "tier": "amber", "at": [0, 0], "text": "more than 300×", "backing": {"fill": "rgba(6,8,14,0.62)", "pad": [30, 16], "feather": 22},
+                  "why": "the same soft backing as the name it replaces, so the swarm's top edge never shows through the words"}]),
     label("a1-people", "must", unproject(C6, T6, 1470, 200, project(C6, T6, CREAM)[2]), "usable public text written by people", "@howmuch.usable", "@howmuch:end", "S6: names the cream swarm beside it, to its right (round 6 stills: placed above it, the swarm gathers onto the words, because the swarm settles 300 px under the frame top and is about 400 px tall). The right third is the one region no rising mote crosses: the motes climb from the windows lower right toward the swarm's centre, left of x 1000 above y 400; two short centred lines keep the block 270 px tall",
-          extra=[{"type": "text", "tier": "source", "at": [0, 146], "text": "≈ 300 trillion tokens (an estimate)", "in": {"at": "@howmuch.estimated", "dur": "std", "preset": "fade"}}]),
+          extra=[{"type": "text", "tier": "source", "at": [0, 146], "text": "≈ 300 trillion tokens (an estimate)", "in": {"at": "@howmuch.three", "dur": "std", "preset": "fade"}, "why": "written as the number is said (round 8, r7 review note 2: on 'estimated' it came about 1 s before the number)"}]),
     label("a1-10x", "amber", [925, round(330 + side_a/2 + 10, 1), -250], "more than 10× that, every month", "@tenfold.ten", "@again.again#2:end-0.4", "S9: the multiple the narration says ('more than ten times that'), over the cube that is filling"),
     ]}
 for c_ in a1["children"]:

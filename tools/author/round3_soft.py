@@ -36,8 +36,8 @@ C['wall_why'] = "slate-blue walls lifted out of black, so buildings have form an
 C['windows']['color'], C['windows']['cold'] = "#f6cd93", "#a4b8de"
 C['windows']['color_why'] = "honey, not orange: warm rooms with people in them"
 C['windows']['cold_why'] = "the industrial past keeps its electric blue, muted so it reads as memory, not a warning"
-L = C['lights']; L['color'], L['hot'] = "#93a6cf", "#e2e8f5"
-L['color_why'] = "the electric grid stays the one cool light in the street, softened toward lavender-grey"
+L = C['lights']; L['color'], L['hot'] = "#93a6cf", "#b6c4e4"
+L['color_why'] = "the electric grid stays the one cool light in the street, softened toward lavender-grey; round 8 (r7 review B3: rows of lamps read as laser-bright white-blue lanes) the hot centre is a muted blue, not near-white"
 
 AMBER, AMBER_HOT = "#e8ad63", "#f7dcae"
 CREAM, CREAM_HOT = "#ead2a6", "#f6e9cf"

@@ -313,7 +313,7 @@
     }`;
   const CITY_F = `
     uniform vec3 uWall; uniform vec3 uRoof; uniform vec3 uWin; uniform vec3 uWinB; uniform vec3 uFogC; uniform float uFog;
-    uniform float uLit; uniform vec4 uWave; uniform float uWinGain; uniform vec4 uDistGain; uniform float uSeed; uniform vec3 uTint; uniform vec4 uTintZone; uniform float uTintGain;
+    uniform float uLit; uniform vec4 uWave; uniform float uWinGain; uniform vec4 uDistGain; uniform float uSeed; uniform vec3 uTint; uniform vec4 uTintZone; uniform float uTintGain; uniform float uWaveCold;
     varying vec3 vW; varying vec3 vN; varying vec4 vI; varying vec2 vSz; varying float vDepth;
     float h(vec3 q){ q = fract(q*0.1031 + uSeed*0.017); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y)*q.z); }
     void main(){
@@ -324,20 +324,36 @@
       else {
         float u = abs(vN.x) > 0.5 ? vW.z : vW.x;
         float fl = floor(vW.y/3.4); float cl = floor(u/3.0);
-        vec2 f = vec2(fract(u/3.0), fract(vW.y/3.4));
-        float inWin = step(0.22, f.x)*step(f.x, 0.78)*step(0.28, f.y)*step(f.y, 0.78)*step(1.0, fl)*step(vW.y, vI.x - 2.0);
-        if (vI.w > 0.5 && vN.z > 0.5) inWin = 0.0;
-        float dW = length(vW.xz - uWave.xy); float lt = mix(uLit, uWave.w, (1.0 - smoothstep(uWave.z, uWave.z + 60.0, dW))*step(0.0, uWave.z));
+        vec2 gq = vec2(u/3.0, vW.y/3.4); vec2 f = fract(gq);
+        // soft windows: the window grid is drawn by this shader, so the 4x MSAA does not smooth it; each edge is a smoothstep over
+        // the pixel's own footprint (fwidth), and where a window is smaller than a few pixels the grid is replaced by its average
+        // light (lit share x window area), so far blocks glow evenly instead of shimmering like static (r7 review B3)
+        vec2 fw = fwidth(gq); vec2 ed = max(fw*0.75, vec2(0.03));
+        float far = smoothstep(0.16, 0.5, max(fw.x, fw.y));
+        float mask = step(1.0, fl)*step(vW.y, vI.x - 2.0);
+        if (vI.w > 0.5 && vN.z > 0.5) mask = 0.0;
+        float inWin = smoothstep(0.22 - ed.x, 0.22 + ed.x, f.x)*(1.0 - smoothstep(0.78 - ed.x, 0.78 + ed.x, f.x))*smoothstep(0.28 - ed.y, 0.28 + ed.y, f.y)*(1.0 - smoothstep(0.78 - ed.y, 0.78 + ed.y, f.y))*mask;
+        float dW = length(vW.xz - uWave.xy); float inWave = (1.0 - smoothstep(uWave.z, uWave.z + 60.0, dW))*step(0.0, uWave.z); float lt = mix(uLit, uWave.w, inWave);
         // the cold district keeps its own lit fraction (uDistGain.z), raised when its era is named
         if (vI.z > 0.5) lt = max(lt, uDistGain.z);
         // a zone tint is a soft disc (centre x/z, radius, feather): inside it more windows light and they take the tint colour; nothing else changes, so the blocks keep their form
         lt = mix(lt, max(lt, 0.6), tz);
-        float lit = step(h(vec3(vI.y, fl, cl + (abs(vN.x) > 0.5 ? 100.0 : 0.0))), lt);
-        float warm = h(vec3(vI.y + 7.0, fl, cl));
+        // the building id reaches the fragment as an interpolated varying, and interpolation leaves it a few thousandths off its whole value
+        // in different pixels; the hash amplifies that into per-pixel noise inside every window (the "static" of r7 review B3), so the id is
+        // rounded back to its whole value before it is hashed: one window, one lit/unlit decision, one warmth
+        float bid = floor(vI.y + 0.5);
+        float lit = step(h(vec3(bid, fl, cl + (abs(vN.x) > 0.5 ? 100.0 : 0.0))), lt);
+        float warm = h(vec3(bid + 7.0, fl, cl));
         vec3 wc = vI.z > 0.5 ? uWinB : mix(uWin, uWin*vec3(1.0, 0.86, 0.7), warm);
-        wc = mix(wc, uTint, tz);
+        vec3 wa = vI.z > 0.5 ? uWinB : uWin*vec3(1.0, 0.93, 0.85);
+        // rooms lit by the electric wave take the grid's cold light while electricity is the subject (uWaveCold), then warm again
+        float wcold = uWaveCold*inWave*(vI.z > 0.5 ? 0.0 : 1.0); wc = mix(wc, uWinB, wcold); wa = mix(wa, uWinB, wcold);
+        wc = mix(wc, uTint, tz); wa = mix(wa, uTint, tz);
         float g = uWinGain*(vI.z > 0.5 ? uDistGain.y : uDistGain.x)*(1.0 + 2.5*tz);
-        c += wc*inWin*lit*g*(0.55 + 0.45*warm);
+        // an unlit window is still glass: a little darker than the wall, with a faint reflection of the sky's fog colour, so a near facade
+        // reads as a building with rooms behind it, not a flat box (r7 review B3); far away it melts into the wall like the lit grid does
+        c = mix(c, c*0.55 + uFogC*0.05, inWin*(1.0 - lit)*(1.0 - far));
+        c += mix(wc*inWin*lit*(0.55 + 0.45*warm), wa*mask*lt*0.28*0.775, far)*g;
         // a facade is lit slightly from below by the street (light falls off with height)
         c += uWall*0.35*exp(-vW.y/12.0);
       }
@@ -427,7 +443,7 @@
       g.setAttribute('iBox', new T.InstancedBufferAttribute(new Float32Array(boxes), 4)); g.setAttribute('iInfo', new T.InstancedBufferAttribute(new Float32Array(info), 4)); g.instanceCount = info.length/4;
       const w = c.windows || {};
       this.cityU = {uWall: {value: col(c.wall || '#0b1224')}, uRoof: {value: col(c.roof || '#070b16')}, uWin: {value: col(w.color || '#ffd9a0')}, uWinB: {value: col(w.cold || '#8fb3ff')}, uFogC: {value: this.fogC}, uFog: {value: 0},
-        uLit: {value: 0.3}, uWave: {value: new T.Vector4(0, 0, -1, 0)}, uWinGain: {value: 1}, uDistGain: {value: new T.Vector4(1, 1, 0, 0)}, uSeed: {value: seed}, uTint: {value: col('#000000')}, uTintZone: {value: new T.Vector4(0, 0, 0, 0)}, uTintGain: {value: 0}};
+        uLit: {value: 0.3}, uWave: {value: new T.Vector4(0, 0, -1, 0)}, uWinGain: {value: 1}, uDistGain: {value: new T.Vector4(1, 1, 0, 0)}, uSeed: {value: seed}, uTint: {value: col('#000000')}, uTintZone: {value: new T.Vector4(0, 0, 0, 0)}, uTintGain: {value: 0}, uWaveCold: {value: 0}};
       const m = new T.Mesh(g, new T.ShaderMaterial({vertexShader: CITY_V, fragmentShader: CITY_F, uniforms: this.cityU})); m.frustumCulled = false; this.scene.add(m);
       this.cityCount = info.length/4; this.buildings = []; for (let k = 0; k < info.length/4; k++) this.buildings.push({x: boxes[k*4], z: boxes[k*4+1], w: boxes[k*4+2], d: boxes[k*4+3], h: info[k*4]});
       // the street lights: one light every 'spacing' metres along every street, as static motes (the electric grid)
@@ -474,7 +490,7 @@
       const fog = n.fog || {}; const fd = sample(fog.density, t, 0.0004);
       this.groundU.uFog.value = fd;
       if (this.cityU) { const w = (n.city.windows || {}); this.cityU.uFog.value = fd; this.cityU.uWinGain.value = sample(w.gain, t, 1); this.cityU.uLit.value = sample(w.lit, t, 0.3);
-        if (w.wave) { const W = w.wave; const c0 = Array.isArray(W.center[0]) ? sample(W.center, t, [0, 0]) : W.center; this.cityU.uWave.value.set(c0[0], c0[1], sample(W.radius, t, -1), sample(W.lit, t, 0.6)); }
+        if (w.wave) { const W = w.wave; const c0 = Array.isArray(W.center[0]) ? sample(W.center, t, [0, 0]) : W.center; this.cityU.uWave.value.set(c0[0], c0[1], sample(W.radius, t, -1), sample(W.lit, t, 0.6)); } this.cityU.uWaveCold.value = sample(w.waveCold, t, 0);
         this.cityU.uDistGain.value.set(1, sample(w.coldGain, t, 1), sample(w.coldLit, t, 0), 0);
         const tint = n.city.tint; if (tint) { this.cityU.uTint.value = col(tint.color); this.cityU.uTintZone.value.set(...sample(tint.zone, t, [0, 0, 0, 0])); this.cityU.uTintGain.value = sample(tint.gain, t, 0); } }
       if (this.grade) this.grade.set(t, n.grade);
