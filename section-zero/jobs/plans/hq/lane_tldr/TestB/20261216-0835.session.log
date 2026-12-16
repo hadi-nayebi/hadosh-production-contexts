@@ -1,0 +1,49 @@
+session_id: worker-testb-0835-9098a828ab97
+08:35:22 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+08:35:23 step 1 EXIT 0
+08:35:23 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+08:35:23 step 2 EXIT 0
+08:35:26 step 3 RUN ls -t plans/hq/lane_tldr/TestB/
+08:35:26 step 3 EXIT 0
+08:35:36 step 4 RUN cat plans/hq/lane_tldr/TestB/20261216-0831.md
+08:35:36 step 4 EXIT 0
+08:35:36 DECIDE previous 0831 TLDR unanswered one wake only, claim allowed per do_not_pick_when (>1 wake)
+08:35:41 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0835 --side ravi --claim
+08:35:48 step 5 EXIT 0
+08:35:53 step 6 RUN cat /home/hatch/workspace/scratch/testb0835-history.txt
+08:35:53 step 6 EXIT 0
+08:36:03 step 7 RUN python3 -
+08:36:03 step 7 EXIT 0
+08:36:17 step 8 RUN cat plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-PROD/P3.provenance.txt
+08:36:17 step 8 EXIT 0
+08:36:17 step 9 RUN cat plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U6S2P3-ravi-PROD-submit.md
+08:36:17 step 9 EXIT 0
+08:36:25 step 10 RUN media.image_gen prompt=verbatim P6.prompt.txt size=1920x1080 attempt1
+08:36:25 DECIDE source shas match pins; generate verbatim, no re-prompt; view before seal (history: collage-split/human-figure rejects)
+08:36:55 step 10 EXIT 0 webp 1920x1080 viewed: 5 main boats 3 groups cargo-left sport+patrol-centre cruise+houseboat-right, no readable text/balloons/collage split
+08:36:55 step 11 RUN python3 -c 
+from PIL import Image
+im=Image.open('/home/hatch/workspace/imagine_media/media-generation-p6-purpose-sort-the-boats-by-u-0-2cbbcfab-a6b5-48f6-ace3-049bbad82db8.webp').convert('RGB')
+print(im.size)
+im=im.resize((1920,1080))
+im.save('plans/job_instances/PDF-PANEL-IMAGE-U6S3P6-ravi-PROD/P6.png')
+print('saved')
+
+08:36:56 step 11 EXIT 0
+08:36:56 step 12 RUN python3 plans/core/jobs/jobs.py --help
+08:36:56 step 12 EXIT 0
+08:37:04 step 13 RUN python3 -
+08:37:04 step 13 EXIT 0
+08:37:04 step 14 RUN python3 plans/core/jobs/jobs.py seal --help
+08:37:04 step 14 EXIT 0
+08:37:12 step 15 RUN python3 -
+08:37:15 step 15 EXIT 0
+08:37:24 step 16 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U6S3P6-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U6S3P6-ravi-PROD/P6.png
+08:37:25 step 16 EXIT 0
+08:37:36 step 17 RUN python3 -
+08:37:37 step 17 EXIT 1
+08:37:44 DECIDE OPS check extraction split on --- inside check string; retry splitting on newline---newline, TLDR unchanged
+08:37:44 step 18 RUN python3 -
+08:37:44 step 18 EXIT 0
+08:37:50 step 19 RUN python3 plans/context/jobcommit.py TLDR-B0835 TestB 0835 PDF-PANEL-IMAGE-U6S3P6-ravi-PROD submitted P6 panel image --files plans/job_instances/PDF-PANEL-IMAGE-U6S3P6-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U6S3P6-ravi-PROD/P6.png plans/job_instances/PDF-PANEL-IMAGE-U6S3P6-ravi-PROD/P6.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U6S3P6-ravi-PROD-submit.md plans/hq/lane_tldr/TestB/20261216-0835.md plans/hq/lane_tldr/TestB/20261216-0835.session.log --author ravi
+08:37:52 step 19 EXIT 0
