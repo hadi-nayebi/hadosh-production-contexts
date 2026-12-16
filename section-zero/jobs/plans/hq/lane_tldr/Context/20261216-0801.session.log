@@ -1,0 +1,27 @@
+session_id: ctx0801-a80fcff929bd
+08:02:29 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md + ls lane_tldr/Context (previous TLDR 0754, resp session log present 08:01, 0750 paired)
+08:02:29 step 1 EXIT 0 OPS-LANE-TLDR v11 read; previous response in progress, not >1 wake missing
+08:02:45 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:02:46 step 2 EXIT 0 fresh git fetched
+08:02:54 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0801 --side ravi --claim
+08:03:02 step 3 EXIT 0 lane_wake output saved scratch/context-0801-lane_wake.txt
+08:03:24 step 4 RUN cat history files + instance + brief + prompt
+08:03:24 step 4 EXIT 0 history+instance+brief+prompt read
+08:04:01 DECIDE generate verbatim prompt_file content at 1920x1080, view before seal, retry once verbatim only if collage-split/off-brief, else BLOCKED per skill; source shas all match instance
+08:04:01 step 5 RUN media.image_gen size=1920x1080 prompt=<P14.prompt.txt verbatim>
+08:05:39 step 5 EXIT 0 gen1 7fe18c77-826b-490a-89cd-a89bb7edfbe6 viewed: dark void, row of six glowing blue word tokens, single empty warm-outlined slot at end, plain cover hovering above it, no readable text/balloons/collage seam
+08:05:39 step 6 RUN python3 PIL convert webp->plans/job_instances/PDF-PANEL-IMAGE-U12S6P14-ravi-PROD/P14.png + write provenance + submit note
+08:05:39 step 6 EXIT 0 P14.png+provenance+submit note written
+08:05:54 step 7 RUN instance deliverable checks (3) parsed from front matter
+08:05:57 step 7 EXIT 0 instance checks run (see stdout)
+08:06:18 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U12S6P14-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U12S6P14-ravi-PROD/P14.png
+08:06:18 step 8 EXIT 0 seal
+08:06:47 step 9 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0801.md
+08:06:47 step 9 EXIT 0 TLDR written
+08:06:57 step 10 RUN OPS-LANE-TLDR v11 deliverable checks (2) report_file=plans/hq/lane_tldr/Context/20261216-0801.md lane=Context
+08:06:57 step 10 EXIT 1 TLDR checks run
+08:07:10 UNCLEAR step 10 front-matter split on --- inside check string broke yaml parse; retry with line-exact --- delimiters
+08:07:10 step 10 RUN OPS-LANE-TLDR v11 deliverable checks retry line-exact front matter
+08:07:10 step 10 EXIT 0 TLDR checks retry run
+08:07:27 step 11 RUN sed session counts to RUN 12 UNCLEAR 1 in TLDR + python3 plans/context/jobcommit.py TLDR-0801 "Context 0801 PDF-PANEL-IMAGE-U12S6P14-ravi-PROD SUBMITTED" --files plans/job_instances/PDF-PANEL-IMAGE-U12S6P14-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U12S6P14-ravi-PROD/P14.png plans/job_instances/PDF-PANEL-IMAGE-U12S6P14-ravi-PROD/P14.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U12S6P14-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-0801.md plans/hq/lane_tldr/Context/20261216-0801.session.log --author ravi
+08:07:28 step 11 EXIT 0 jobcommit TLDR-0801 queued (session log final line appended after queue; counts RUN 12 DECIDE 1 UNCLEAR 1 BLOCKED 0 SKIP 0)

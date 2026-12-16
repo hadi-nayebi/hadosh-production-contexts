@@ -1,0 +1,109 @@
+[
+ {
+  "job_id": "TLDR-0801",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0801-resp.md",
+   "hq/lane_tldr/Context/20261216-0801-resp.session.log",
+   "hq/lane_tldr/Context/20261216-0801.md",
+   "hq/lane_tldr/Context/20261216-0801.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U12S6P14-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U12S6P14-ravi-PROD/P14.png",
+   "job_instances/PDF-PANEL-IMAGE-U12S6P14-ravi-PROD/P14.provenance.txt",
+   "jobs/ctx/TLDR-0801.md"
+  ],
+  "deletes": [],
+  "lines_added": 106,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 0801 PDF-PANEL-IMAGE-U12S6P14-ravi-PROD SUBMITTED"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0801 accept",
+  "enqueued_at": 1797426448.6137438
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0713-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70701.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-16 08:38 EST",
+  "enqueued_at": 1797426490.6375685
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0443-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70513.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 08:38 EST (62028)",
+  "enqueued_at": 1797426492.051941
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0613-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70607.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 08:38 EST (62028)",
+  "enqueued_at": 1797426493.6889544
+ },
+ {
+  "job_id": "MANIFESTO-0800",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md",
+   "hq/team_ravi/manifesto-20261216-0807-2__manifesto__0807.md",
+   "hq/team_ravi/manifesto-20261216-0807__manifesto__0807.md",
+   "manifesto/20261216-08.md"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "manifesto 08:00 graduated 5/101 SEG-IMAGE explainer built FOCUS 08:03",
+  "enqueued_at": 1797426500.1643686
+ },
+ {
+  "job_id": "SWEEP-0809",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-0806__testb__0806.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]
