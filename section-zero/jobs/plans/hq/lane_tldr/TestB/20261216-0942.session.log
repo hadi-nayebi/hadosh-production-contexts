@@ -1,0 +1,30 @@
+session_id: TestB-0942-worker-1797432197
+09:42:45 step 1 RUN ls plans/hq/lane_tldr/TestB/ | tail -40; head -n 200 plans/job_types/ops/OPS-LANE-TLDR.md
+09:42:45 step 1 EXIT 0 OPS-LANE-TLDR v11 read; latest local TLDRs 0935,0937 no resp files locally
+09:43:00 step 2 RUN cat plans/hq/lane_tldr/TestB/20261216-0937.md; cat plans/hq/lane_tldr/TestB/20261216-0935.md; cat plans/hq/lane_tldr/TestB/20261216-0929.md; cat plans/hq/lane_tldr/TestB/20261216-0929-resp.md
+09:43:00 step 2 EXIT 0 0935 P19 and 0937 P22 submitted, no local resp; 0929 resp accept present
+09:43:17 step 3 RUN cat plans/hq/lane_tldr/TestB/20261216-0937.session.log
+09:43:17 step 3 EXIT 0 0937 DECIDE: 0935 unanswered one wake only, proceeded; now check fresh git for resp landing
+09:43:41 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD && git ls-tree --name-only FETCH_HEAD plans/hq/lane_tldr/TestB/ | tail -20
+09:43:42 step 4 EXIT 0 fresh git checked for 0935/0937 resp
+09:43:52 step 5 RUN cd ~/workspace/section-zero/repo && git ls-tree --name-only FETCH_HEAD | head -30; git ls-tree -r --name-only FETCH_HEAD | grep lane_tldr/TestB | tail -20
+09:43:52 step 5 EXIT 0 remote tree paths listed
+09:44:05 DECIDE fresh git: 0935-resp landed, 0937 unanswered one wake only; proceed to claim per OPS-LANE-TLDR do_not_pick_when (>1 wake)
+09:44:05 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0942 --side ravi --claim
+09:44:13 step 6 EXIT 3 lane_wake claim attempted
+09:44:22 step 7 RUN grep -l "picked: none" plans/hq/lane_tldr/TestB/20261216-*.md | tail -3 | xargs -I{} sh -c "echo =={}; cat {}"
+09:44:22 step 7 EXIT 0 picked-none examples read
+09:44:31 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0942 --side ravi --top 5
+09:44:39 step 8 EXIT 3 picker top diagnostic read-only
+09:44:44 step 9 RUN grep -h "^lifecycle:" plans/job_instances/*.md | sort | uniq -c; grep -l "^lifecycle: CLAIMABLE" plans/job_instances/*.md | head -20
+09:44:44 step 9 EXIT 0 lifecycle counts read
+09:44:52 step 10 RUN grep -l "^lifecycle: CLAIMABLE" plans/job_instances/*.md | sed "s/.*-\(ravi\|noema\)-PROD.*/\1/" | sort | uniq -c; grep -l "^lifecycle: CLAIMED" plans/job_instances/*.md
+09:44:52 step 10 EXIT 0 claimable side counts read
+09:45:03 step 11 RUN date; ls plans/core/jobs/ | head -40; grep -rn "lane-pair\|ops_checks" plans/core/jobs/*.py | head -20
+09:45:03 step 11 EXIT 0 check tooling listed
+09:45:20 step 12 RUN write TLDR 20261216-0942.md; run OPS-LANE-TLDR v11 deliverable 1 check with report_file substituted
+09:45:20 step 12 EXIT 2 TLDR written, OPS-LANE-TLDR deliverable1 check run
+09:45:30 step 13 RUN python3 extract deliverables JSON line from OPS-LANE-TLDR.md and run check 1 on 20261216-0942.md
+09:45:30 step 13 EXIT 0 OPS-LANE-TLDR deliverable checks run (1=tldr counted, 2=instance picked-none)
+09:45:45 step 14 RUN sed session RUN 14 own/wall 3.3 in TLDR; rerun deliverable check 1; python3 plans/context/jobcommit.py TLDR-B0942 "TestB 0942 picked none mint-starved ravi side" --files plans/hq/lane_tldr/TestB/20261216-0942.md plans/hq/lane_tldr/TestB/20261216-0942.session.log --author ravi
+09:45:45 step 14 EXIT 0 jobcommit queued TLDR-B0942 (verify in fresh git, agent action 2)

@@ -1,0 +1,121 @@
+[
+ {
+  "job_id": "CLAIM-Context-0941",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U10S6P25-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U10S6P25-ravi-PROD by Context-0941 before work",
+  "enqueued_at": 1797432222.4238508
+ },
+ {
+  "job_id": "TLDR-0938",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "hq/inbox_ravi/_alloc/r-1038.lock",
+   "hq/inbox_ravi/r-1038.md"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "claim-gate half1 tree path + F1 stamp mirror, r-1038 answering n-2143",
+  "enqueued_at": 1797432225.8962638
+ },
+ {
+  "job_id": "LIAISON-0945",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-0945__liaison__0945.md",
+   "jobs/ctx/LIAISON-0945.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 0943 sweep: team20 inbox n2138-2143 all answered r1035-1038, email0, no brief",
+  "enqueued_at": 1797432333.4799564
+ },
+ {
+  "job_id": "TLDR-P0943",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0943.md",
+   "hq/lane_tldr/Production/20261216-0943.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0943 picked none exit 3",
+  "enqueued_at": 1797432339.9277816
+ },
+ {
+  "job_id": "TLDR-B0942",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0942.md",
+   "hq/lane_tldr/TestB/20261216-0942.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0942 picked none mint-starved ravi side",
+  "enqueued_at": 1797432345.5914998
+ },
+ {
+  "job_id": "TLDR-0943",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0937-resp.md",
+   "hq/lane_tldr/TestB/20261216-0937-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0937 U10 panel22",
+  "enqueued_at": 1797432352.4209185
+ },
+ {
+  "job_id": "SWEEP-0946",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0940-resp.md",
+   "hq/team_ravi/context-20261216-0943__context__0943.md",
+   "hq/team_ravi/production-20261216-0943__production__0943.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 16 drifted text files"
+ }
+]

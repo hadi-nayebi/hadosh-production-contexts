@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U10S6P25-ravi-PROD
 type_version: 8
-lifecycle: PENDING
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P25 image for Unit 10 S6 from DONE PDF-SEG-DRAFT-U10S6-ravi-PROD draft; graduated type, mint-ahead tldr0903 (D24 depth, ravi claimable was 0, Context 0902 picked
   none); collage wording fixed upstream single full-frame before mint (split evidence U8S3P6/U9S4P11); CLAIMABLE lane pick, not a star round; not shown to Hadi before Unit 6 stamped
@@ -108,10 +108,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-0941
+claimed_at: '2026-12-16T14:43:42+00:00'
+done_at: '2026-12-16T14:45:17+00:00'
+own_minutes: 1.6
 attempts: 0
 writer: Ravi
 reviewer_writer: Ravi
@@ -130,6 +130,23 @@ std_min: 12
 lead_inbox: inbox_ravi
 history:
 - 2026-12-16T14:10:14+00:00 PLANNED->PENDING minted
+- 2026-12-16T14:12:59+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-16T14:43:42+00:00 CLAIMABLE->CLAIMED by Context-0941
+- 2026-12-16T14:45:17+00:00 CLAIMED->RUNNING
+- 2026-12-16T14:45:17+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U10S6P25-ravi-PROD/P25.png
+- 2026-12-16T14:46:06+00:00 SUBMITTED->IN_REVIEW by Production-agent
+- 2026-12-16T14:46:06+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-16T14:53:42+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U10S6P25-ravi-PROD/P25.png
+reviewed_at: '2026-12-16T14:46:06+00:00'
+review_wait_minutes: 0.8
+review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: backlog review
+  at: '2026-12-16T14:46:06+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

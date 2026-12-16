@@ -1,0 +1,26 @@
+session_id: prod-0943-1797432254
+09:43:46 step 1 RUN cd ~/workspace/section-zero/polish && date && ls/sed OPS-LANE-TLDR.md
+09:43:46 step 1 EXIT 0 read OPS-LANE-TLDR v11; stamp 20261216-0943
+09:43:50 step 2 RUN ls -t plans/hq/lane_tldr/Production/ | head -30; cat RESPONSIBILITIES.md
+09:43:50 step 2 EXIT 0 previous TLDR 0940, resp 0935 present
+09:43:50 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 FETCH_HEAD
+09:43:52 step 3 EXIT 0 FETCH_HEAD 1352e5926a21 batch 09:43:22
+09:44:00 step 4 RUN cat plans/hq/lane_tldr/Production/20261216-0940.md and 0935-resp.md
+09:44:00 step 4 EXIT 0 prev 0940 submitted, resp pending one wake only, proceed
+DECIDE previous response missing for one wake only, not >1, claim allowed
+09:44:21 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0943 --side ravi --run-kind production --claim
+09:44:29 step 5 EXIT 3 lane_wake output in scratch/prod-0943-wake.txt
+09:44:50 step 6 RUN grep -l picked-none prior Production TLDRs
+09:44:50 step 6 EXIT 0 prior picked-none shape checks 1/1 queued TLDR-P
+09:44:50 step 7 RUN python count CLAIMABLE production instances by side
+09:44:50 step 7 EXIT 0 queue counts printed
+09:44:55 step 8 RUN identify CLAIMED ravi production instance
+09:44:56 step 8 EXIT 0 claimed instance printed
+09:45:09 step 9 RUN write plans/hq/lane_tldr/Production/20261216-0943.md TLDR MINIMAL picked none
+09:45:09 step 9 EXIT 0 TLDR written
+09:45:19 step 10 RUN OPS-LANE-TLDR v11 deliverable-1 check on 20261216-0943.md
+09:45:19 step 10 EXIT 1 deliverable-1 check
+09:45:27 step 11 RUN OPS-LANE-TLDR v11 deliverable-1 check via deliverables line json
+09:45:27 step 11 EXIT 0 deliverable-1 check
+09:45:39 step 12 RUN sed session RUN 12 own/wall 2.0, recheck, jobcommit TLDR-P0943 TLDR+session log
+09:45:39 step 12 EXIT 0 recheck before commit; jobcommit follows in same step

@@ -299,15 +299,21 @@ def selftest():
     class R:  # planted claim-gate runners (r-1034 duplicate claim)
         def __init__(s, rc, out=""): s.returncode, s.stdout, s.stderr = rc, out, ""
     live = "lifecycle: CLAIMED\nclaimed_by: Forward-0830\n"
-    assert fresh_claim_state("X", "Execute-0834", runner=lambda *a, **k: R(0, live)) is not None; ok += 1  # 26 fresh-git CLAIMED by another refuses
-    assert fresh_claim_state("X", "Forward-0830", runner=lambda *a, **k: R(0, live)) is None; ok += 1      # 27 own claim on fresh git passes
-    assert fresh_claim_state("X", "W", runner=lambda *a, **k: R(128)) is None; ok += 1                     # 28 missing blob = no evidence, not a refusal
+    assert fresh_claim_state("X", "Execute-0834", runner=lambda *a, **k: R(0, live))[0] is not None; ok += 1  # 26 fresh-git CLAIMED by another refuses
+    assert fresh_claim_state("X", "Forward-0830", runner=lambda *a, **k: R(0, live)) == (None, None); ok += 1  # 27 own claim on fresh git passes
+    _ref, _note = fresh_claim_state("X", "W", runner=lambda *a, **k: R(128))
+    assert _ref is None and _note and "no evidence" in _note; ok += 1                     # 28 missing blob = no evidence, named not silent (n-2143)
+    _seen = {}
+    def _path_runner(cmd, **k): _seen["cmd"] = cmd; return R(0, live)
+    fresh_claim_state("X", "W", runner=_path_runner)
+    assert "FETCH_HEAD:section-zero/jobs/plans/job_instances/X.md" in _seen["cmd"]; ok += 1  # 31 real tree path prefix (n-2143: bare plans/ was dead live)
     seen = {}
     def fake_jc(cmd, **k): seen["cmd"] = cmd; return R(0, "queued")
     okc, _ = claim_commit("X-U1-ravi-PROD", "Context-0935", "ravi", runner=fake_jc)
     assert okc and "CLAIM-Context-0935" in seen["cmd"] and "plans/job_instances/X-U1-ravi-PROD.md" in seen["cmd"]; ok += 1  # 29 claim commit queues instance file under worker id
     assert claim_commit("X", "W", "ravi", runner=lambda *a, **k: R(3, "claim lost"))[0] is False; ok += 1  # 30 failed claim commit refuses the wake
-    print(f"lane_wake selftest PASS {ok}/30")
+    assert "re-queue the same CLAIM commit" in EXIT6_ROUTE and "never reactivate" in EXIT6_ROUTE and "HELD" in EXIT6_ROUTE; ok += 1  # 32 exit-6 route wording (n-2143c)
+    print(f"lane_wake selftest PASS {ok}/32")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
@@ -318,25 +324,34 @@ def selftest():
 # BEFORE printing the injection, so no work starts on an uncommitted claim. A failed
 # claim commit refuses the wake (exit 6): the agent routes it, the worker never starts.
 REPO = os.path.expanduser("~/workspace/section-zero/repo")
+# n-2143(c), agreed r-1038: exit 6 route is re-queue the same CLAIM commit,
+# never reactivate (reactivate clears the claim being landed); pusher dead = HELD named.
+EXIT6_ROUTE = ("agent route: re-queue the same CLAIM commit through jobcommit; "
+               "never reactivate (that clears the claim being landed); "
+               "if the pusher is dead, name the instance HELD until it lands")
 
 def fresh_claim_state(iid, worker, runner=subprocess.run):
-    """None = safe to claim; else refusal reason from fresh git. Missing mirror/blob =
-    no evidence (new mint not landed yet), never a refusal on absence alone."""
+    """(refusal, note): refusal None = safe to claim. Tree path carries the
+    section-zero/jobs/ prefix (n-2143: bare plans/ path never resolves in the
+    mirror, half 1 was dead live while mock plants passed). Missing mirror/blob
+    = no evidence (new mint not landed yet), never a refusal on absence alone,
+    but named in note so a silently-off gate is visible in the wake output."""
     try:
-        r = runner(["git", "-C", REPO, "show", f"FETCH_HEAD:plans/job_instances/{iid}.md"],
+        r = runner(["git", "-C", REPO, "show",
+                    f"FETCH_HEAD:section-zero/jobs/plans/job_instances/{iid}.md"],
                    capture_output=True, text=True, timeout=30)
-    except Exception:
-        return None
+    except Exception as e:
+        return None, f"fresh-git claim check unreadable ({e}); half 1 off this wake"
     if r.returncode != 0:
-        return None
+        return None, "fresh-git claim check: instance not on FETCH_HEAD (unlanded mint or no mirror); half 1 no evidence"
     life = by = ""
     for line in r.stdout.splitlines():
         if line.startswith("lifecycle:"): life = line.split(":", 1)[1].strip()
         if line.startswith("claimed_by:"): by = line.split(":", 1)[1].strip().strip("'\"")
         if life and by: break
     if life in ("CLAIMED", "RUNNING", "SUBMITTED", "DONE") and by and by != worker:
-        return f"already {life} on fresh git by {by}"
-    return None
+        return f"already {life} on fresh git by {by}", None
+    return None, None
 
 def claim_commit(iid, worker, side, runner=subprocess.run):
     """Queue the claim commit; returns (ok, detail). Injection prints only on ok."""
@@ -386,11 +401,12 @@ def main():
     if not a.claim: print(f"NEXT {iid} ({fm.get('type_id')}, {fm.get('estimated_minutes')}m)"); sys.exit(0)
     try: sk = skill_for(fm)
     except Exception as e: print(f"SKILL: {e} — STOP, do not run without the declared craft (nothing claimed)"); sys.exit(4)
-    refusal = fresh_claim_state(iid, a.worker)
+    refusal, _note = fresh_claim_state(iid, a.worker)
+    if _note: print(f"WARN {iid}: {_note}")
     if refusal: print(f"CLAIM REFUSED {iid}: {refusal} (stale local sync; nothing claimed)"); sys.exit(4)
     fm = jobs.claim(iid, a.worker, skill=(sk[0], sk[2]) if sk else None)   # D18: pin skill_sha at claim
     ok, detail = claim_commit(iid, a.worker, side_of(fm) or a.side)
-    if not ok: print(f"CLAIM-COMMIT FAILED {iid} by {a.worker}: {detail} — do not work this job; agent routes"); sys.exit(6)
+    if not ok: print(f"CLAIM-COMMIT FAILED {iid} by {a.worker}: {detail} — do not work this job; {EXIT6_ROUTE}"); sys.exit(6)
     print(f"claim-commit queued CLAIM-{a.worker} for {iid}")
     print(inject(fm, body, a.lane))
 
