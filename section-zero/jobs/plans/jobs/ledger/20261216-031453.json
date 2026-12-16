@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "TLDR-0310",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0310-resp.md",
+   "hq/lane_tldr/Context/20261216-0310-resp.session.log",
+   "hq/team_ravi/context-20261216-0314__context__0314.md",
+   "jobs/ctx/TLDR-0310.md"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0310 picked none accept, F1 routed",
+  "enqueued_at": 1797408868.2366722
+ }
+]
