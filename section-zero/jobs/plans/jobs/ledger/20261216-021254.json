@@ -1,0 +1,23 @@
+[
+ {
+  "job_id": "TLDR-0207a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U8S1P1-ravi-R4.md",
+   "job_instances/PDF-SEG-CONTEXT-U9S1-ravi-CONF.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "job_types/_plan_jobs/star_ledger.py",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 432,
+  "lines_removed": 52,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "SEGMENT graduates 1/100, PANEL star3, ledger cap fix, CONTEXT CONF + PANEL R4 minted",
+  "enqueued_at": 1797405135.681324
+ }
+]

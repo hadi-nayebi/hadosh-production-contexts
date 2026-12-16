@@ -296,6 +296,10 @@ def build(attempts_by_job, versions_by_job, reviews_by_job, now, load=None, tota
         for i, r in enumerate(rds):
             if r['result'] != 'star':
                 continue
+            if len(stars) >= STARS_TO_GRADUATE:
+                # D19 confirmation round: graduates, never a sixth star
+                # (wake0207: SEGMENT U9 CONF counted 6/5, 19 stars).
+                prev_t = r['end']; continue
             # cost = every run of this job finished since the previous star, up to this star
             runs = [a for a in atts if a['done'] and prev_t and prev_t <= (a['done']) <= r['end']] if stars else \
                    [a for a in atts if a['done'] and a['done'] <= r['end']]
@@ -588,6 +592,8 @@ def selftest():
                    A('T-noema-c1', '5', 'c', '2026-12-16T04:51:00Z', 'ravi', by='Execute-0450', skill='abc')]
     Lc = build({'T': conf}, {'T': {}}, {}, ts('2026-12-16T05:00:00Z'))
     check('D19 lane-pair skill confirmation -> graduated', Lc['totals']['graduated'], 1)
+    check('D19 confirmation is not a sixth star (wake0207)',
+          (Lc['totals']['stars'], len(Lc['jobs'][0]['stars'])), (5, 5))
     bad = five + [A('T-ravi-c1', '5', 'c', '2026-12-16T04:50:00Z', 'noema', by='Context-0450', skill='abc'),
                   A('T-noema-c1', '5', 'c', '2026-12-16T04:51:00Z', 'ravi', by='noema-queueR142', skill='abc')]
     check('D19 main-claimed confirmation refused', build({'T': bad}, {'T': {}}, {}, ts('2026-12-16T05:00:00Z'))['totals']['graduated'], 0)

@@ -921,3 +921,18 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
   graduation 1/100 and PANEL star 3/5 seal when DONE stamps land
   + ledger reruns next wake. Execute 0201 first v10/v6 pair with
   session lines both sides.
+
+### Status 2026-12-16 02:14 — SEGMENT GRADUATES 1/100, PANEL star 3/5, 18 stars
+- SEGMENT D19 confirmation both DONE real-path skill-pinned (ravi R6
+  Context own 1.7, noema CONF Execute-0201 own 1.3, boundaries
+  identical): graduated 1/100. Explainer owed (Noema opinion first).
+- PANEL R3 both DONE cross-reviewed (ravi 1.4, noema 2.7): star 3/5.
+- Ledger fix wake0207: confirmation counted as 6th star (19, 6/5);
+  capped at 5, selftest 41/41, rerun: 18 stars, graduated 1/100,
+  482 to go.
+- Minted ravi CLAIMABLE: PDF-SEG-CONTEXT-U9S1-ravi-CONF prio 10
+  (v10, skill_path set, U9 S1 B083-B085) and
+  PDF-PANEL-IMAGE-U8S1P1-ravi-R4 prio 20 (U8S1 P1, varied input).
+  Context 0200+0210 picked none = mint fault, fixed by these mints.
+  Noema mirrors both same input. DRAFT CONF after CONTEXT CONF
+  segment exists. OPS pair 0/5.
