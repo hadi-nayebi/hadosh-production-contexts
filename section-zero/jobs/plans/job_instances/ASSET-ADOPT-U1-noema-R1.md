@@ -88,8 +88,8 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U1-noema-R1
 type_version: 4
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: HELD
+held_on: 'ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)'
 objective: 'ASSET-ADOPT v4 C092 registry fill: adopt Hadi-approved unit-01 PDF plans/context/units/unit-01/unit-01-APPROVED-v9.pdf into registry as ADOPT-U1-APPROVED-PDF; evidence plans/context/units/unit-01/APPROVED.md
   names asset_path verbatim and records Hadi approval 2026-12-12; adoption is registration never approval; CLAIMABLE lane pick, no hand run; queueR300'
 source:
@@ -146,6 +146,7 @@ lead_inbox: inbox_noema
 history:
 - 2026-12-16T21:41:49+00:00 PLANNED->PENDING minted
 - 2026-12-16T21:42:20+00:00 PENDING->CLAIMABLE inputs ready
+- '2026-12-16T22:07:19+00:00 CLAIMABLE->HELD ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

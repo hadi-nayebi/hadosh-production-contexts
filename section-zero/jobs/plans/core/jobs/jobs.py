@@ -502,6 +502,29 @@ def mint(tid, fill):
             raise SystemExit(f"mint {tid}: beat_ids {_bad} do not appear as whole tokens in {_tpath} — off-by-one mint refuses here, not at seal (n-2212, ASSET-PLAN R8)")
     if tfm.get("subgroup", "").startswith("containers") is False and tfm.get("kind") == "atomic" and not (fill.get("target_paths") or fill.get("may_create_paths")) and any(f.endswith(".json") for f in fill["target_files"]):
         raise SystemExit(f"mint {tid}: JSON target without target_paths/may_create_paths")
+    # queueR302 (r-1208/r-1211): production mint of an ungraduated type
+    # sealed CLAIMABLE-but-unpickable (ASSET-ADOPT U1-U5 both sides; picker
+    # skips ungraduated production, lanes report picked-none). Mint it
+    # HELD naming graduation instead of refusing: the board shows the gap,
+    # readiness cannot flip it CLAIMABLE, and graduation + reactivate is
+    # the named release. Ledger unreadable = fail closed (HELD).
+    if fill.get("run_kind") == "production" and not fill.get("held_on"):
+        _grad = set()
+        for _cand in (os.environ.get("SZ_STAR_LEDGER"),
+                      os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+                          os.path.abspath(__file__)))), "job_types", "_plan_jobs",
+                          "star_ledger.json"),
+                      "plans/job_types/_plan_jobs/star_ledger.json"):
+            if _cand and os.path.exists(_cand):
+                try:
+                    _grad = {j["type"] for j in json.load(open(_cand)).get("jobs") or []
+                             if j.get("graduated")}
+                except Exception:
+                    _grad = set()
+                break
+        if tid not in _grad:
+            fill = dict(fill, held_on=f"{tid} not graduated (star ledger) — production "
+                        "instance held until graduation, then reactivate (r-1208)")
     fm = dict(tfm)
     fm.update(fill)
     fm["type_version"] = tfm.get("version", 1)
@@ -967,6 +990,11 @@ def selftest():
     assert declared_fill_keys(["objective", "scope (scope.unit canonical unit-NN, e.g. unit-06)", "git_root (fill '.' NEVER absolute", "mint refuses it queueR159; x", "lane sync provisions the cited repo)", "lead_inbox"]) == ["objective", "scope", "git_root", "lead_inbox"]; ok += 1  # tldr1232 annotated/split fills normalised
     assert declared_fill_keys(["panel_ids", "panel_ids (dup)"]) == ["panel_ids"]; ok += 1
     assert mint("T-DECL", dict(_decl, instance_id="DECLOK", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="production", side="noema")) == "DECLOK"; ok += 1  # complete fill mints
+    _dfm, _ = read(inst_path("DECLOK"))
+    assert _dfm["lifecycle"] == "HELD" and "not graduated" in str(_dfm.get("held_on")); ok += 1  # queueR302 ungraduated production mints HELD, never CLAIMABLE-but-unpickable
+    assert mint("T-DECL", dict(_decl, instance_id="DECLTEST", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="test", side="noema")) == "DECLTEST"; ok += 1
+    _tfm, _ = read(inst_path("DECLTEST"))
+    assert _tfm["lifecycle"] == "PENDING"; ok += 1  # test rounds of ungraduated types mint normally
     import hashlib as _hpin2
     _pinj = '{"unit": 10, "score": 75.8}'; _pins = _hpin2.sha256(_pinj.encode()).hexdigest()
     _pinbase = dict(_decl, panel_ids='["P1"]', lead_inbox="inbox_noema", unit_num=10)
