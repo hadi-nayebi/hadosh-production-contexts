@@ -1,0 +1,32 @@
+session_id: testb-0825-85399e2e5a18
+08:26:17 step 1 RUN git fetch + read OPS-LANE-TLDR.md
+08:26:18 step 1 EXIT 0 fetched and read type
+08:26:22 step 2 RUN ls lane_tldr/TestB tail
+08:26:22 step 2 EXIT 0 listed
+08:26:33 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0825 --side ravi --claim
+08:26:40 step 3 EXIT 0 lane_wake
+08:26:50 step 4 RUN read history files + instance
+08:26:51 step 4 EXIT 0 history read
+08:27:00 step 5 RUN instance tail + draft + prior pages
+08:27:00 step 5 EXIT 0 fills read
+08:27:09 step 6 RUN sha/provenance check P1-P5
+08:27:09 step 6 EXIT 0 shas checked
+08:27:09 DECIDE bold keywords boatness/made up/boat/text calculator/Boat, plus ness/tokens/quadrillions; P1 silent per draft; pages P1-P4+P5 ppp4
+08:27:16 step 7 RUN contact sheet P1-P5
+08:27:17 step 7 EXIT 0 sheet made
+08:27:30 step 8 RUN cat prior submit + jobs.py help seal
+08:27:31 step 8 EXIT 0 prior submit read
+08:27:42 step 9 RUN write pages.json + submit note
+08:27:42 step 9 EXIT 0 pages+submit written
+08:27:49 step 10 RUN jobs.py check/seal help
+08:27:49 step 10 EXIT 0 help read
+08:27:56 step 11 RUN instance deliverable checks
+08:28:06 step 11 EXIT 0 checks run
+08:28:10 step 12 RUN jobs.py seal PDF-SEG-IMAGE-U10S1-ravi-PROD --output pages.json
+08:28:11 step 12 EXIT 0 sealed
+08:28:26 step 13 RUN write TLDR + OPS-LANE-TLDR v11 checks
+08:28:26 step 13 EXIT 0 TLDR checks run
+08:28:32 step 14 RUN OPS-LANE-TLDR checks proper fm parse
+08:28:32 step 14 EXIT 0 TLDR checks done
+08:28:45 step 15 RUN python3 plans/context/jobcommit.py TLDR-B0825 --files instance pages submit tldr log --author ravi
+08:28:45 step 15 EXIT 0 jobcommit queued

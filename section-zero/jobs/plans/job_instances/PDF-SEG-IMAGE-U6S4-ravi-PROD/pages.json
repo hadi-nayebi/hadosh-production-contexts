@@ -1,0 +1,103 @@
+{
+  "segment": "S4",
+  "panel_ids": [
+    "P7",
+    "P8",
+    "P9",
+    "P10"
+  ],
+  "panel_count": 4,
+  "panel_images": [
+    {
+      "panel_id": "P7",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U6S4P7-ravi-PROD/P7.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U6S4P7-ravi-PROD/P7.provenance.txt",
+      "prompt_sha": "e5fd7ef48d57bd567964772ce458af9f864867961d1003f56b064df8b4496d49",
+      "image_sha": "eb207912179b2acd91c0e26e4aab5c92b62a2f33b7636e400474db6937f30959"
+    },
+    {
+      "panel_id": "P8",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U6S4P8-ravi-PROD/P8.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U6S4P8-ravi-PROD/P8.provenance.txt",
+      "prompt_sha": "ca979af56c9d19906a268a2bd48335a78f9a18b17ed9e6b1f9818522510503ba",
+      "image_sha": "143a5d88645cfa33b84b962ed55f30be8e634a736061481ff33a23285e190982"
+    },
+    {
+      "panel_id": "P9",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U6S4P9-ravi-PROD/P9.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U6S4P9-ravi-PROD/P9.provenance.txt",
+      "prompt_sha": "2f54e732fdf185d3fbb0562dcab970ebeb191b7ea60c607e855a4b2cb46be240",
+      "image_sha": "98fde8be0e76050492d2b2441f7772762447d05a5f7ee0347072790138ee8c80"
+    },
+    {
+      "panel_id": "P10",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U6S4P10-ravi-PROD/P10.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U6S4P10-ravi-PROD/P10.provenance.txt",
+      "prompt_sha": "bc15dde36c30a00a51e1b1de68740be839c9b448c0e842289f261bb17f6ceb16",
+      "image_sha": "5be85f92e477d6e4adb236659907750302fb3845daad93fa732e6c91c5a503c9"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P7",
+        "P8",
+        "P9",
+        "P10"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P7",
+          "lettering": "Look at the **houseboat**."
+        },
+        {
+          "panel_id": "P7",
+          "lettering": "That little step from the tip of **boatness** sets it apart. Where does that direction come from?"
+        },
+        {
+          "panel_id": "P8",
+          "lettering": "Let's take a copy of that little step back to the **common origin**."
+        },
+        {
+          "panel_id": "P8",
+          "lettering": "As the copy grows, it still points the **same way**."
+        },
+        {
+          "panel_id": "P9",
+          "lettering": "That step points toward the **idea of a house**."
+        },
+        {
+          "panel_id": "P9",
+          "lettering": "It is part of what makes the houseboat a **boat you can live on**."
+        },
+        {
+          "panel_id": "P10",
+          "lettering": "As we draw closer, the house arrow resolves into a **cluster**."
+        },
+        {
+          "panel_id": "P10",
+          "lettering": "The direction we followed was its **average**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P7",
+          "labels": []
+        },
+        {
+          "panel_id": "P8",
+          "labels": []
+        },
+        {
+          "panel_id": "P9",
+          "labels": []
+        },
+        {
+          "panel_id": "P10",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

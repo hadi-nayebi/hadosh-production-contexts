@@ -1,0 +1,2 @@
+instance: PDF-SEG-IMAGE-U6S4-ravi-PROD
+result: pages.json placing P7,P8,P9,P10 on one page (ppp 4, V7), no silent panels, 8 lettered balloons (bold houseboat/boatness/common origin/same way/idea of a house/boat you can live on/cluster/average, words unchanged), axis_labels P7/P8/P9/P10 [] exact from draft, panel_images prompt_sha/image_sha bound to draft prompts, image bytes and provenance; source pins verified (git blob sha)

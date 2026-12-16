@@ -1,0 +1,31 @@
+session_id: context-worker-20261216-082524-a5d4ffe0
+08:25:31 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md; git fetch repo muse/sz-jobs
+08:25:42 step 1 EXIT 0 type v11 read, fetch head f78bb9e0e
+08:25:42 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-0821.md
+08:25:51 step 2 EXIT 0 prev 0821 unanswered one wake only, proceed
+08:25:51 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0825 --side ravi --claim
+08:26:02 step 3 EXIT 0 claimed PDF-SEG-IMAGE-U6S4-ravi-PROD
+08:26:08 step 4 RUN read HISTORY files + instance + draft.json
+08:26:23 step 4 EXIT 0 history read; draft P7-P10 2 balloons each axis []
+08:26:23 step 5 RUN inspect prior pages.json + instance deliverables
+08:26:42 step 5 EXIT 0 shape known, 4 deliverables
+08:26:42 step 6 RUN verify source shas + build pages.json + submit note
+08:26:50 step 6 EXIT 1 draft sha256 != pin 8a069b93
+08:26:51 step 7 RUN check pin hash form (git blob/sha1)
+08:27:03 step 7 EXIT 0 pins are git blob sha1, draft matches
+08:27:03 DECIDE verify pins via git hash-object, prompt/image sha256 per type
+08:27:03 step 8 RUN verify all pins + build pages.json + submit note
+08:27:13 step 8 EXIT 1 panel_ids fill is JSON string, parse it
+08:27:13 step 9 RUN rebuild with parsed panel_ids
+08:27:18 step 9 EXIT 0 pages.json built 8 balloons
+08:27:18 step 10 RUN montage P7-P10 for viewing
+08:27:39 step 10 EXIT 0 viewed P7-P10, no readable text, 1920x1080
+08:27:39 step 11 RUN instance deliverable checks (4) + jobs.py help
+08:27:55 step 11 EXIT 0 checks 4/4 exit 0
+08:28:00 step 12 RUN jobs.py seal PDF-SEG-IMAGE-U6S4-ravi-PROD --output pages.json
+08:28:18 step 12 EXIT 0 sealed SUBMITTED own 2.0
+08:28:18 step 13 RUN write TLDR + OPS-LANE-TLDR v11 checks
+08:28:18 step 14 RUN jobcommit TLDR-0825 instance+pages+note+TLDR+log
+08:28:25 step 13 EXIT 1 yaml split broke on --- in check; retry newline split
+08:28:31 step 13 EXIT 0 TLDR checks 2/2, total 6/6
+08:28:31 step 14 EXIT 0 jobcommit TLDR-0825 queued

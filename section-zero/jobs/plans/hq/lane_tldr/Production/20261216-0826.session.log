@@ -1,0 +1,22 @@
+session_id: prod-0826-6f019c35
+08:26:35 step 1 RUN cd ~/workspace/section-zero/polish && pwd && ls plans/hq/lane_tldr/Production/ | tail -20; ls plans/job_types/ops/OPS-LANE-TLDR.md && date
+08:26:35 step 1 EXIT 0 Production lane latest 20261216-0823, type present
+08:26:57 step 2 RUN mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch && python3 -c secrets token_hex for session id && ls 082*.md
+08:26:57 step 2 EXIT 0 prod-0826-6f019c35; 0823-resp present
+08:27:05 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+08:27:07 step 3 EXIT 0 d7ec53eb8 batch 08:26:53: 3 jobs
+08:27:14 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0826 --side ravi --run-kind production --claim
+08:27:21 step 4 EXIT 3 NONE claimable; killed none, unlocked 0, running own none, blocked own none
+08:27:31 step 5 RUN grep -l "picked: none" plans/hq/lane_tldr/Production/*.md | tail; cat last picked-none TLDR examples
+08:27:31 step 5 EXIT 0 prior picked-none shape checks 1/1 queued TLDR-P<HHMM>
+08:27:38 step 6 RUN python3 counter over plans/job_instances/*-PROD.md lifecycle/side/run_kind
+08:27:38 step 6 EXIT 0 0 ravi CLAIMABLE production, 9 noema CLAIMABLE, 2 ravi CLAIMED, 143 ravi DONE
+08:27:43 step 7 RUN grep -l "^lifecycle: CLAIMED" plans/job_instances/*-PROD.md with claimed_by
+08:27:43 step 7 EXIT 0 PDF-SEG-IMAGE-U10S1-ravi-PROD TestB-0825, PDF-SEG-IMAGE-U6S4-ravi-PROD Context-0825
+08:27:50 DECIDE picked none is queue-empty/mint question for agent, not worker rerun; seal MINIMAL TLDR only [L:mint]
+08:27:50 step 8 RUN python3 write plans/hq/lane_tldr/Production/20261216-0826.md and 20261216-0826.session.log
+08:27:50 step 8 EXIT 0 TLDR + session log written
+08:27:55 step 9 RUN python3 OPS-LANE-TLDR v11 deliverable-1 check with report_file=20261216-0826.md lane=Production
+08:28:05 step 9 EXIT 0 tldr check 1/1
+08:28:00 step 10 RUN python3 plans/context/jobcommit.py TLDR-P0826 "Production 0826 picked none NONE claimable" --files plans/hq/lane_tldr/Production/20261216-0826.md plans/hq/lane_tldr/Production/20261216-0826.session.log --author ravi
+08:28:11 step 10 EXIT 0 QUEUED TLDR-P0826 catalog/done (rowless): Production 0826 picked none NONE claimable (2 files, depth 1)

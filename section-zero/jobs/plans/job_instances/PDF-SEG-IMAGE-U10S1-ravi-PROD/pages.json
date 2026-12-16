@@ -1,0 +1,122 @@
+{
+  "segment": "S1",
+  "panel_ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+  ],
+  "panel_count": 5,
+  "panel_images": [
+    {
+      "panel_id": "P1",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S1P1-ravi-PROD/P1.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S1P1-ravi-PROD/P1.provenance.txt",
+      "prompt_sha": "ef87154bb29005e889f4daa48a9dd00ca33d70144eff3e599d8218dafee1cb0c",
+      "image_sha": "1000670ba5919da08f28193efb0a773b44d0cc7241707a813fb438960b9f1017"
+    },
+    {
+      "panel_id": "P2",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S1P2-ravi-PROD/P2.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S1P2-ravi-PROD/P2.provenance.txt",
+      "prompt_sha": "3c66d0ac2f051526d54da70e739773aee9ac1f8090cc6eb42bbe2e2114447f65",
+      "image_sha": "64d1ed3f7afc3b2b098e28df3f47439be1d571fecbfcb68fa5571c97cf92e331"
+    },
+    {
+      "panel_id": "P3",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S1P3-ravi-PROD/P3.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S1P3-ravi-PROD/P3.provenance.txt",
+      "prompt_sha": "c828fb14ab15d2b5a514e8164db2cbfccc0e5e1300cbaa1872576aee611c8648",
+      "image_sha": "82a857f6be9a368012e97a31e57d20d39ec7bb9685dafc01ad228dd7995e4924"
+    },
+    {
+      "panel_id": "P4",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S1P4-ravi-PROD/P4.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S1P4-ravi-PROD/P4.provenance.txt",
+      "prompt_sha": "a3ed0849a6846280117841de85304f88d8a519e7e38f2bbef147f386152c7d17",
+      "image_sha": "a4d7d7f5a5733db210756ba762b83bfd6ca4b2c9424fd0e97ea038871a43ab2e"
+    },
+    {
+      "panel_id": "P5",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S1P5-ravi-PROD/P5.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S1P5-ravi-PROD/P5.provenance.txt",
+      "prompt_sha": "f75e4e3778234d89de07de4e2efcd42298112f94b667fa8f2979a5b04ec2ab70",
+      "image_sha": "d507c4ab8796f04fa75f724001d84b171963152b590672b73af9c87afdd85cd8"
+    }
+  ],
+  "silent_panel_ids": [
+    "P1"
+  ],
+  "pages": [
+    {
+      "panel_ids": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P2",
+          "lettering": "When we started building this concept space, the first idea we named was **boatness**."
+        },
+        {
+          "panel_id": "P3",
+          "lettering": "We **made that word up**."
+        },
+        {
+          "panel_id": "P3",
+          "lettering": "We could have simply used **boat** for what all boats share."
+        },
+        {
+          "panel_id": "P4",
+          "lettering": "But a **text calculator** can join any two pieces."
+        },
+        {
+          "panel_id": "P4",
+          "lettering": "**Boat, plus ness**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P1",
+          "labels": []
+        },
+        {
+          "panel_id": "P2",
+          "labels": []
+        },
+        {
+          "panel_id": "P3",
+          "labels": []
+        },
+        {
+          "panel_id": "P4",
+          "labels": []
+        }
+      ]
+    },
+    {
+      "panel_ids": [
+        "P5"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P5",
+          "lettering": "Pieces like these are called **tokens**."
+        },
+        {
+          "panel_id": "P5",
+          "lettering": "The same tokens our last video counted in the **quadrillions**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P5",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}
