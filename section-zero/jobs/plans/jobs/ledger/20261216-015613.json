@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "TLDR-0152a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U7S1P2-ravi-R3/P2.png",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "jobs/ctx/TLDR-0152a.md"
+  ],
+  "deletes": [],
+  "lines_added": 114,
+  "lines_removed": 40,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PANEL P2 ravi R3 PNG binary landing (sha a32cb647)",
+  "enqueued_at": 1797404062.0173023
+ }
+]
