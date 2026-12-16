@@ -1,0 +1,6 @@
+session_id: forward-0406-agent
+RUN sync fresh head fetch changed-only, five sync-set files present exit 0
+RUN materialize pair from git: TLDR + worker session log present locally exit 0
+RUN instance deliverable checks x3 verbatim exit 0/0/0
+DECIDE review 5 claims 1 wrong (about 14 plus inner vs thirteen arrows); accept per review_method <=1/5 and parked _later count finding
+RUN team_post end-of-run + hq_append pointer on just-synced HQ.json + lane-pair, push immediately
