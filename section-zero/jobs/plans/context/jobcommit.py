@@ -912,11 +912,16 @@ def test_delete_queue():
 # catalog work -- type/review/resp/_later/_plan_jobs/claim-lock files under job_types/,
 # shared scripts (*.py outside jobs/ and job_instances/), inbox_ravi notes, and instance
 # stamp files (job_instances/<instance>.md, lifecycle/times only) -- needs no
-# plans/jobs/ctx row: the lock + the file are the record. Instance folders
+# plans/jobs/ctx row: the lock + the file are the record. Plan drafts (plan/)
+# and hq/FOCUS.md are the same paperwork class (wake2044: a catalog commit
+# carrying the plan status + FOCUS census was refused rowless and would have
+# needed a ctx row for two status lines). Instance folders
 # (job_instances/<instance>/... mint/production output), production rows (jobs/),
 # beat/context files keep the row requirement.
 ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^hq/inbox_ravi/r-\d+\.md$'),
+              re.compile(r'^hq/FOCUS\.md$'),
+              re.compile(r'^plan/[A-Za-z0-9_./-]+\.md$'),
               re.compile(r'^job_instances/[^/]+\.md$'),
               re.compile(r'^(?!jobs/|job_instances/|context/B\d)[A-Za-z0-9_./-]+\.py$'))
 
@@ -941,6 +946,9 @@ def test_rowless():
     case('empty set refused', not rowless_ok([]))
     case('instance stamp allowed', rowless_ok(['job_instances/X-1.md',
                                                'context/jobcommit.py']))
+    case('plan + FOCUS allowed', rowless_ok(['plan/first-run-campaign-draft.md',
+                                            'hq/FOCUS.md', 'hq/inbox_ravi/r-884.md']))
+    case('hq other refused', not rowless_ok(['hq/NUMBERS.json']))
     case('job instance refused', not rowless_ok(['job_types/_reviews/X.md', 'job_instances/X-1/instance.md']))
     case('production row refused', not rowless_ok(['jobs/ctx/123.md']))
     case('beat file refused', not rowless_ok(['context/B036.md']))

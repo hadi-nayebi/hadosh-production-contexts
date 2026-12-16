@@ -1,0 +1,27 @@
+[
+ {
+  "job_id": "TLDR-2044a",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "hq/FOCUS.md",
+   "hq/inbox_ravi/r-884.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi-r2.md",
+   "job_types/AGENTS.md",
+   "job_types/_claims/locks/SCENE-CREATE.review.v7.lock",
+   "job_types/_explainers/PDF-SEG-CONTEXT/README.md",
+   "job_types/_explainers/PDF-SEG-CONTEXT/job02-PDF-SEG-CONTEXT.md",
+   "job_types/_reviews/SCENE-CREATE-ravi-r8.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 158,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "job2 proven 2/98 seal, INDEX check-head gate, SCENE-CREATE r8 accept, job2 explainer text",
+  "enqueued_at": 1797385994.1701179
+ }
+]

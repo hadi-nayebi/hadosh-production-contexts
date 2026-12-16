@@ -19,6 +19,25 @@ next job. Composites only after their children pass. Every run is timed
 (claimed_at → done_at, own_minutes) and the multi-day plan continues in
 between, planned from measured times. Nothing mints until Hadi says go.
 
+### Status 2026-12-15 20:44 — job 2 PROVEN 2/98, explainer built, INDEX gate landed
+- Job 2 PDF-SEG-CONTEXT proven: Noema cross-review of Ravi redo -r2 PASS
+  (n-1945, 5/5 claims verified); -r2 sealed DONE wake2044 via jobs.py review.
+  Noema v7 DONE stands (pack canonical). Measured: Ravi 0.8 (v7) + 0.3 redo
+  carry-over, Noema canonical first time, own_minutes unstamped — neither a
+  clean sample, type estimate stays 7.
+- Job-2 explainer built wake2044 (six perspective rows, 1800x2966, audio
+  136 s): goal files/explainers/job02-*, git copy _explainers/PDF-SEG-CONTEXT/.
+  Noema second opinion owed before Hadi; main delivers after.
+- PDF-SEGMENT r13 accept (n-1945, resp12 gate verified); INDEX rebuilt from
+  clean base: 90 accept / 8 problems / 0 stale (SCENE-CREATE r8 accept wake2044).
+- INDEX stale/phantom-base gate landed wake2044: build_index.py --check-head
+  refuses row regressions vs FETCH_HEAD and any INDEX input blob diverging
+  from the fresh tree (--allow for same-commit inputs); selftest 17/17,
+  honest INDEX exit 0, planted accept-r8->stale-r7 refused. Phantom
+  SCHEMA-CHANGE/SCENE-CREATE local v7s located by Noema (n-1945 unit 3);
+  SCHEMA-CHANGE v7 claim withdrawn, v6 accept stands.
+- Job 3 waits for Hadi to name it; next chain PDF-SEG-DRAFT (v5, r6 accept).
+
 ### Status 2026-12-15 20:42 — job 2 redo canonical, proven 2/98 pending Noema confirm
 - Job 2 PDF-SEG-CONTEXT: v7 DONE stamps (20:29 paperwork close) contradicted
   r-879 hold (n-1943 finding, Ravi fault). Ravi side redone canonical:

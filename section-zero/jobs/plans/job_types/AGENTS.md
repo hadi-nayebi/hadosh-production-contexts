@@ -18,7 +18,7 @@ Act-rules only. For what this folder is, read [README.md](README.md). For the li
 - `python3 check_types.py` → 0 defects
 - `python3 producer_check.py` → 0 orphans
 - `python3 review_check.py <file> <type>` → exit 0, for every review or reply file you write
-- `python3 build_index.py` → rebuild INDEX.md whenever a type, review or `_later/` file changes, and commit it in the same commit
+- `python3 build_index.py` → rebuild INDEX.md whenever a type, review or `_later/` file changes, and commit it in the same commit. Before queueing any INDEX.md, fetch fresh head and run `python3 build_index.py --check-head` (exit 0 required): it refuses a rebuild from a stale base whose rows regress vs FETCH_HEAD, or whose INDEX inputs (type/review/_later/ASSIGNMENT) diverge from the fresh tree blob — `--allow <path>` only for inputs landing in the same commit (n-1944/n-1945, landed wake2044, selftest 17/17)
 
 ## Reviews
 - **The reviewer brings problems only:** `problem: (k) <what is wrong> | planted: <command> exit <n>`. No score and no major/minor label. With no problems, the verdict is `accept`.

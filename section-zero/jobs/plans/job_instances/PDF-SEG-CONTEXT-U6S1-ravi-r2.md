@@ -67,7 +67,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S1-ravi-r2
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: Context pack for unit-06 segment 1 (B057-B059), v8 re-run with canonical unit spelling (first-run job 2)
 source:
@@ -107,8 +107,15 @@ history:
 - 2026-12-16T01:39:59+00:00 CLAIMABLE->CLAIMED by ravi-context
 - 2026-12-16T01:40:18+00:00 CLAIMED->RUNNING pack + checks
 - 2026-12-16T01:40:18+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-r2/context_pack.md
+- 2026-12-16T01:47:55+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T01:47:55+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T01:59:59+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-r2/context_pack.md
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'n-1945 wake2043 cross-review PASS: 5/5 pack claims verified vs cited sources at b0e16dcd, D2 exit 0, canonical plants exit 1; job 2 proven 2/98'
+  at: '2026-12-16T01:47:55+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
