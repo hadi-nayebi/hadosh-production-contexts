@@ -100,7 +100,10 @@ Wake1823 landed same-round depth repairs (n-1914) and queueR61 verified 98/98 wh
   (/beats/0/text) against AB_MODEL id-addressing, and only as wide as
   the minted target_paths. Fix jobs (D20 lens): (1) id-addressed
   before/after diff check as a deliverable on compartment writers,
-  dependents allowlisted by named calculation rule; (2) A/B swap test:
+  dependents allowlisted by named calculation rule — BUILT wake0308
+  plans/core/jobs/isolation_check.py selftest 11/11 (wake0253 plants
+  refuse by id path, dep without named rule refuses, reorder/duplicate
+  ids refuse); wiring into compartment-writer deliverables still owed; (2) A/B swap test:
   add alt + swap default, base bytes unchanged outside variants[];
   (3) visible-choice cites must resolve to a field/sha in tree, free
   text source refuses. L4xI4=16: a silent cross-compartment change is
