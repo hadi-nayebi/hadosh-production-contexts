@@ -1,0 +1,2 @@
+instance: PDF-ASSEMBLE-U12-noema-R1
+result: SUBMITTED unit-12.pdf 5 pages (page1 score/changes/gaps pending first assembly, 16 panels P1-P16 in segment order S1-S7, 4 per page), record.txt pdf_sha 7943703bc2fed15509fa192d74b8b3daf63cdf508f2ee5b16c1561472765db1b, panel_map.json emitted by pdf_checks panel-map --emit; binary+instance+record+panel_map+submit note in one seal commit (split-seal fix from killed Execute-0901 attempt)

@@ -1,0 +1,17 @@
+session_id: worker-forward-0948-bd877831
+RUN sync head 9eebb0c03af17db7a9f37fc6b0185bd9907e7c16 fetch 230 exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read previous Forward 0918 TLDR+resp pair closed exit 0
+DECIDE follow fresh OPS-LANE-TLDR v11 (body said v10 PREPPED/DISABLED)
+RUN lane_wake.py --lane Forward --worker Forward-0948 --side noema --claim exit 6 claim-commit failed PDF-ASSEMBLE-U12-noema-R1 (jobcommit path job_instances/... missing plans/ prefix, no mirror); instance CLAIMED locally, no INJECTED/HISTORY block printed
+DECIDE land claim first via gh helper with full path, verify remote CLAIMABLE before push; do not reuse killed Execute-0901 partial outputs
+RUN push claim commit 45f29af940a312eece352d161f2fc1b5f483f11d readback byte-identical exit 0
+RUN verify source git-blob shas segments+7 pages+standards exit 0; 16 panel image_sha match exit 0
+RUN read skill PDF-ASSEMBLE@62f65827833b + instance history (Execute-0901 split seal killed/reactivated) exit 0
+RUN pdfscore.py 12 exit 0 null score label no PDF copied verbatim
+RUN assemble fresh unit-12.pdf 5 pages page1 score/changes/gaps + scene S1-S7, 16 panels 2x2 lettering verbatim exit 0
+DECIDE viewed rendered page2 P1-P4 upright lettering fits, page1 text verified
+RUN panel-map --emit exit 0
+RUN deliverable checks 1-6 verbatim exit 0
+RUN jobs.py seal SUBMITTED own 15.2 exit 0
+RUN write TLDR 0948 + OPS-LANE-TLDR v11 checks exit 0
