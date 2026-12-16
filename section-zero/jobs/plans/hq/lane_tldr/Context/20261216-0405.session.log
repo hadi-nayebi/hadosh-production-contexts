@@ -1,0 +1,28 @@
+session_id: worker-ctx-20261216-0405-01
+04:05:18 step 1 RUN git fetch + read previous TLDR/resp presence
+04:05:23 step 1 EXIT 0 fetched; 0359 resp.md missing (one wake), 0356 resp present
+04:05:23 DECIDE proceed claim: missing response is one wake only, not >1
+04:05:28 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0405 --side ravi --claim
+04:05:45 step 2 EXIT 0 lane_wake claim output in scratch ctx0405-wake.txt
+04:05:55 step 3 RUN read instance+history+type frontmatter, verify source shas
+04:05:55 step 3 EXIT 0 instance/history/shas read
+04:06:00 step 4 RUN read unit-08 transcript + unit id + U7 segments shape
+04:06:00 step 4 EXIT 0 transcript read
+04:06:12 step 5 RUN write segments.json (6 segments, 15 panels) + submit record; boundaries: sphere forms / 12000 dimensions / surface-vs-hidden / gender step / plurality / pullback-English
+04:06:12 step 5 EXIT 0 segments+submit written
+04:06:12 DECIDE 6 segments at meaning turns, one panel per picture-change beat, no multi-beat consolidation needed
+04:06:17 step 6 RUN 3 deliverable checks from instance front matter
+04:06:17 step 6 EXIT 0 deliverable checks run (exits echoed above)
+04:06:23 step 7 RUN python3 plans/core/jobs/jobs.py --help (seal usage)
+04:06:24 step 7 EXIT 0 help read
+04:06:26 step 8 RUN jobs.py seal --help then seal SUBMITTED own minutes
+04:06:31 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEGMENT-U8-ravi-PROD --output plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json
+04:06:31 step 8 EXIT 0 sealed
+04:06:45 step 9 RUN write TLDR 20261216-0405.md
+04:06:45 step 9 EXIT 0 TLDR written
+04:06:53 step 10 RUN OPS-LANE-TLDR v10 deliverable checks (report_file Context 0405, lane Context)
+04:06:53 step 10 EXIT 0 TLDR checks run
+04:06:58 step 10 RUN retry TLDR checks parse (first parse failed, no check ran)
+04:06:58 step 10 EXIT 0 TLDR checks done
+04:07:02 step 11 RUN jobcommit TLDR-0405 instance+segments+submit+TLDR+log --author ravi
+04:07:03 step 11 EXIT 0 jobcommit queued TLDR-0405
