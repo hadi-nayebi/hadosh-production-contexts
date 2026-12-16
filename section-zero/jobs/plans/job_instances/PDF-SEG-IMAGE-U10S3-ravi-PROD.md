@@ -98,7 +98,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U10S3-ravi-PROD
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-SEG-IMAGE production unit-10 S3: place panels P11, P12, P13, P14, P15 and letter balloons from DONE PDF-SEG-DRAFT-U10S3-ravi-PROD draft + DONE panel images PDF-PANEL-IMAGE-U10S3P11-ravi-PROD,
   PDF-PANEL-IMAGE-U10S3P12-ravi-PROD, PDF-PANEL-IMAGE-U10S3P13-ravi-PROD, PDF-PANEL-IMAGE-U10S3P14-ravi-PROD, PDF-PANEL-IMAGE-U10S3P15-ravi-PROD; graduated v11 (5/5 both sides real-path 2026-12-16), production
@@ -144,10 +144,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: TestB-1049
+claimed_at: '2026-12-16T15:50:26+00:00'
+done_at: '2026-12-16T15:51:25+00:00'
+own_minutes: 1.0
 attempts: 0
 writer: Ravi
 reviewer_writer: Ravi
@@ -172,7 +172,13 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T15:48:08+00:00 PLANNED->PENDING minted
 - 2026-12-16T15:48:23+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T15:50:26+00:00 CLAIMABLE->CLAIMED by TestB-1049
+- 2026-12-16T15:51:25+00:00 CLAIMED->RUNNING
+- 2026-12-16T15:51:25+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U10S3-ravi-PROD/pages.json
+kill_at: '2026-12-16T16:10:26+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
+skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U10S3-ravi-PROD/pages.json
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start
