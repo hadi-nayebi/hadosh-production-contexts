@@ -1,0 +1,724 @@
+{
+  "unit": "unit-01",
+  "pdf_sha": "3900601ba7b6d3c8",
+  "registry_sha": "eb9689f4e89f0b8b",
+  "transcript_sha": "48a8f60b939b6724",
+  "assets": [
+    {
+      "id": "workshop-background",
+      "medium": "image",
+      "role": "workshop room background",
+      "cite": [
+        "p2.1",
+        "p2.2",
+        "p2.3",
+        "p2.4",
+        "p3.1",
+        "p3.2",
+        "p3.3",
+        "p3.4",
+        "p4.1",
+        "p4.2",
+        "p4.3",
+        "p4.4",
+        "p5.1",
+        "p5.3",
+        "p5.2",
+        "p5.4"
+      ],
+      "producer": "IMG-GENERATE"
+    },
+    {
+      "id": "open-dictionary",
+      "medium": "image",
+      "role": "open dictionary book",
+      "cite": [
+        "p2.1",
+        "p2.2",
+        "p2.3",
+        "p2.4",
+        "p3.1",
+        "p3.4",
+        "p4.1",
+        "p4.2",
+        "p4.3",
+        "p4.4",
+        "p5.1",
+        "p5.3"
+      ],
+      "producer": "IMG-GENERATE"
+    },
+    {
+      "id": "closed-book",
+      "medium": "image",
+      "role": "closed brown book",
+      "cite": [
+        "p5.2",
+        "p5.4"
+      ],
+      "producer": "IMG-GENERATE"
+    },
+    {
+      "id": "crt-computer",
+      "medium": "image",
+      "role": "CRT computer with keyboard",
+      "cite": [
+        "p2.1",
+        "p2.2",
+        "p2.3",
+        "p2.4",
+        "p3.1",
+        "p3.2",
+        "p3.3",
+        "p3.4",
+        "p4.1",
+        "p4.2",
+        "p4.3",
+        "p4.4",
+        "p5.1",
+        "p5.3",
+        "p5.2",
+        "p5.4"
+      ],
+      "producer": "IMG-GENERATE"
+    },
+    {
+      "id": "llm-screen",
+      "medium": "motion",
+      "role": "LLM screen label",
+      "cite": [
+        "p2.1",
+        "p2.2",
+        "p2.3",
+        "p2.4",
+        "p3.1",
+        "p3.2",
+        "p3.3",
+        "p3.4"
+      ],
+      "producer": "MG-LABEL"
+    },
+    {
+      "id": "google-screen",
+      "medium": "motion",
+      "role": "Google screen label",
+      "cite": [
+        "p5.1",
+        "p5.3"
+      ],
+      "producer": "MG-LABEL"
+    },
+    {
+      "id": "crt-fork-diagram",
+      "medium": "motion",
+      "role": "fork diagram on CRT screen",
+      "cite": [
+        "p4.1",
+        "p4.3",
+        "p4.4"
+      ],
+      "producer": "MG-ELEMENT"
+    },
+    {
+      "id": "words-tag",
+      "medium": "motion",
+      "role": "WORDS table tag",
+      "cite": [
+        "p2.3",
+        "p2.4",
+        "p3.1",
+        "p3.4",
+        "p4.1",
+        "p4.2",
+        "p4.3",
+        "p4.4",
+        "p5.1",
+        "p5.3"
+      ],
+      "producer": "MG-LABEL"
+    },
+    {
+      "id": "numbers-tag",
+      "medium": "motion",
+      "role": "NUMBERS table tag",
+      "cite": [
+        "p2.3"
+      ],
+      "producer": "MG-LABEL"
+    },
+    {
+      "id": "english-tag",
+      "medium": "motion",
+      "role": "ENGLISH table tag",
+      "cite": [
+        "p2.4"
+      ],
+      "producer": "MG-LABEL"
+    },
+    {
+      "id": "numerals-tag",
+      "medium": "motion",
+      "role": "1 2 3 numerals tag",
+      "cite": [
+        "p3.1",
+        "p3.2",
+        "p3.3",
+        "p3.4",
+        "p4.1",
+        "p4.2",
+        "p4.3",
+        "p4.4",
+        "p5.1",
+        "p5.3"
+      ],
+      "producer": "MG-LABEL"
+    },
+    {
+      "id": "language-models-sign",
+      "medium": "motion",
+      "role": "LANGUAGE MODELS bench sign",
+      "cite": [
+        "p4.3",
+        "p4.4",
+        "p5.1",
+        "p5.3"
+      ],
+      "producer": "MG-LABEL"
+    },
+    {
+      "id": "curl-arrow",
+      "medium": "motion",
+      "role": "green curl arrow from WORDS to numerals",
+      "cite": [
+        "p3.1"
+      ],
+      "producer": "MG-ELEMENT"
+    },
+    {
+      "id": "route-card",
+      "medium": "image",
+      "role": "white route card",
+      "cite": [
+        "p3.3",
+        "p3.4",
+        "p4.1",
+        "p4.2",
+        "p4.3",
+        "p4.4",
+        "p5.1"
+      ],
+      "producer": "IMG-GENERATE"
+    },
+    {
+      "id": "pencil",
+      "medium": "image",
+      "role": "pencil beside route card",
+      "cite": [
+        "p3.3",
+        "p3.4",
+        "p4.1",
+        "p4.2",
+        "p4.3",
+        "p4.4",
+        "p5.1"
+      ],
+      "producer": "IMG-GENERATE"
+    },
+    {
+      "id": "fork-route",
+      "medium": "motion",
+      "role": "forked route drawing on card",
+      "cite": [
+        "p3.3",
+        "p3.4",
+        "p4.1",
+        "p4.2",
+        "p4.3",
+        "p4.4",
+        "p5.1"
+      ],
+      "producer": "MG-ELEMENT"
+    },
+    {
+      "id": "junction-ring",
+      "medium": "motion",
+      "role": "glowing junction ring on fork route",
+      "cite": [
+        "p3.4",
+        "p4.1",
+        "p4.2",
+        "p4.3",
+        "p4.4",
+        "p5.1"
+      ],
+      "producer": "MG-EFFECT"
+    },
+    {
+      "id": "ceramic-tray",
+      "medium": "image",
+      "role": "pale ceramic tray",
+      "cite": [
+        "p5.2",
+        "p5.4"
+      ],
+      "producer": "IMG-GENERATE"
+    },
+    {
+      "id": "bench-lamp",
+      "medium": "image",
+      "role": "bare bulb bench lamp lit",
+      "cite": [
+        "p4.3",
+        "p4.4"
+      ],
+      "producer": "IMG-GENERATE"
+    },
+    {
+      "id": "inset-frame",
+      "medium": "motion",
+      "role": "inset close-up frame of route card",
+      "cite": [
+        "p3.4"
+      ],
+      "producer": "MG-ELEMENT"
+    },
+    {
+      "id": "camera-drop-arrow",
+      "medium": "motion",
+      "role": "camera drop arrow",
+      "cite": [
+        "p5.2",
+        "p5.4"
+      ],
+      "producer": "MG-ELEMENT"
+    },
+    {
+      "id": "balloon-1",
+      "medium": "motion",
+      "role": "speech balloon have you ever wondered",
+      "cite": [
+        "p2.1",
+        "p2.2"
+      ],
+      "producer": "MG-ELEMENT"
+    },
+    {
+      "id": "balloon-2",
+      "medium": "motion",
+      "role": "speech balloon turns words into numbers",
+      "cite": [
+        "p2.3"
+      ],
+      "producer": "MG-ELEMENT"
+    },
+    {
+      "id": "balloon-3",
+      "medium": "motion",
+      "role": "speech balloon without losing their meaning",
+      "cite": [
+        "p2.3"
+      ],
+      "producer": "MG-ELEMENT"
+    },
+    {
+      "id": "balloon-4",
+      "medium": "motion",
+      "role": "speech balloon suppose i gave you every word",
+      "cite": [
+        "p2.4"
+      ],
+      "producer": "MG-ELEMENT"
+    },
+    {
+      "id": "balloon-5",
+      "medium": "motion",
+      "role": "speech balloon turn each word into numbers",
+      "cite": [
+        "p3.1"
+      ],
+      "producer": "MG-ELEMENT"
+    },
+    {
+      "id": "balloon-6",
+      "medium": "motion",
+      "role": "speech balloon computer could understand",
+      "cite": [
+        "p3.2"
+      ],
+      "producer": "MG-ELEMENT"
+    },
+    {
+      "id": "balloon-7",
+      "medium": "motion",
+      "role": "speech balloon where would you begin",
+      "cite": [
+        "p3.3"
+      ],
+      "producer": "MG-ELEMENT"
+    },
+    {
+      "id": "balloon-8",
+      "medium": "motion",
+      "role": "speech balloon at a few points trouble",
+      "cite": [
+        "p3.4"
+      ],
+      "producer": "MG-ELEMENT"
+    },
+    {
+      "id": "balloon-9",
+      "medium": "motion",
+      "role": "speech balloon before the answer appears",
+      "cite": [
+        "p4.1"
+      ],
+      "producer": "MG-ELEMENT"
+    },
+    {
+      "id": "balloon-10",
+      "medium": "motion",
+      "role": "speech balloon starting with what you already know",
+      "cite": [
+        "p4.2"
+      ],
+      "producer": "MG-ELEMENT"
+    },
+    {
+      "id": "balloon-11",
+      "medium": "motion",
+      "role": "speech balloon discover the reasoning",
+      "cite": [
+        "p4.3",
+        "p4.4"
+      ],
+      "producer": "MG-ELEMENT"
+    },
+    {
+      "id": "balloon-12",
+      "medium": "motion",
+      "role": "speech balloon researchers at google built",
+      "cite": [
+        "p5.1"
+      ],
+      "producer": "MG-ELEMENT"
+    },
+    {
+      "id": "balloon-13",
+      "medium": "motion",
+      "role": "speech balloon picture you develop tools",
+      "cite": [
+        "p5.3"
+      ],
+      "producer": "MG-ELEMENT"
+    },
+    {
+      "id": "balloon-14",
+      "medium": "motion",
+      "role": "speech balloon throughout the rest of the series",
+      "cite": [
+        "p5.2"
+      ],
+      "producer": "MG-ELEMENT"
+    },
+    {
+      "id": "balloon-15",
+      "medium": "motion",
+      "role": "speech balloon lets try the simplest thing",
+      "cite": [
+        "p5.4"
+      ],
+      "producer": "MG-ELEMENT"
+    },
+    {
+      "id": "crt-flash",
+      "medium": "motion",
+      "role": "CRT flash glare effect",
+      "cite": [
+        "p2.1",
+        "p2.2",
+        "p3.2"
+      ],
+      "producer": "MG-EFFECT"
+    },
+    {
+      "id": "word-pulse",
+      "medium": "motion",
+      "role": "word tag pulse effect",
+      "cite": [
+        "p2.3",
+        "p2.4",
+        "p4.2"
+      ],
+      "producer": "MG-EFFECT"
+    },
+    {
+      "id": "music-bed",
+      "medium": "audio",
+      "role": "continuous music bed",
+      "cite": [
+        "cue:B001"
+      ],
+      "producer": "AUD-MUSIC-FIND"
+    }
+  ],
+  "panels_walked": [
+    "p1.1",
+    "p1.2",
+    "p1.3",
+    "p1.4",
+    "p2.1",
+    "p2.2",
+    "p2.3",
+    "p2.4",
+    "p3.1",
+    "p3.2",
+    "p3.3",
+    "p3.4",
+    "p4.1",
+    "p4.2",
+    "p4.3",
+    "p4.4",
+    "p5.1",
+    "p5.2",
+    "p5.3",
+    "p5.4",
+    "p6.1",
+    "p6.2",
+    "p6.3",
+    "p6.4",
+    "p7.1",
+    "p7.2",
+    "p7.3",
+    "p7.4",
+    "p8.1",
+    "p8.2",
+    "p8.3",
+    "p8.4",
+    "p9.1",
+    "p9.2",
+    "p9.3",
+    "p9.4",
+    "p10.1",
+    "p10.2",
+    "p10.3",
+    "p10.4",
+    "p11.1",
+    "p11.2",
+    "p11.3",
+    "p11.4",
+    "p12.1",
+    "p12.2",
+    "p12.3",
+    "p12.4",
+    "p13.1",
+    "p13.2",
+    "p13.3",
+    "p13.4",
+    "p14.1",
+    "p14.2",
+    "p14.3",
+    "p14.4",
+    "p15.1",
+    "p15.2",
+    "p15.3",
+    "p15.4",
+    "p16.1",
+    "p16.2",
+    "p16.3",
+    "p16.4"
+  ],
+  "empty_panels": [
+    {
+      "panel": "p1.1",
+      "reason": "score-page"
+    },
+    {
+      "panel": "p1.2",
+      "reason": "score-page"
+    },
+    {
+      "panel": "p1.3",
+      "reason": "score-page"
+    },
+    {
+      "panel": "p1.4",
+      "reason": "score-page"
+    },
+    {
+      "panel": "p6.1",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p6.2",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p6.3",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p6.4",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p7.1",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p7.2",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p7.3",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p7.4",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p8.1",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p8.2",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p8.3",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p8.4",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p9.1",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p9.2",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p9.3",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p9.4",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p10.1",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p10.2",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p10.3",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p10.4",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p11.1",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p11.2",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p11.3",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p11.4",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p12.1",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p12.2",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p12.3",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p12.4",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p13.1",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p13.2",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p13.3",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p13.4",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p14.1",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p14.2",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p14.3",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p14.4",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p15.1",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p15.2",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p15.3",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p15.4",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p16.1",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p16.2",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p16.3",
+      "reason": "appendix"
+    },
+    {
+      "panel": "p16.4",
+      "reason": "appendix"
+    }
+  ]
+}

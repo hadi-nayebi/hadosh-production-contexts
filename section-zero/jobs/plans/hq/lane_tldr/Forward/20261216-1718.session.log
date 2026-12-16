@@ -1,0 +1,12 @@
+session_id: fwd1718-aad2e2527438ec55
+RUN sync head 78db9e529185 fetch 35 exit 0; five sync-set files present
+DECIDE OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 fresh (body v10/v9); 1706-resp landed, 1712-resp missing first wake, picker may run
+RUN lane_wake Forward-1718 exit 0 claimed ASSET-PLAN-U1-noema-R16 kill 2026-12-16T23:01:23+00:00
+RUN source sha verify exit 0 PDF/registry/transcript/standards/skill pinned
+DECIDE walked 16 pages/64 panels myself; p1 score-page p6-p16 appendix 48 empty 16 cited; 39 unique rows
+RUN plan_check verbatim exit 3 claimed_head git verification only (no clone)
+BLOCKED plan_check claimed_head step only; disclosed, skill floor forbids claiming success pre-commit
+RUN note check exit 0
+RUN jobs.py seal exit 0 SUBMITTED own 1.6 min
+DECIDE checks 2/2 counts note+TLDR; plan_check exit 3 in findings
+RUN TLDR check exit 0 (verified before commit)
