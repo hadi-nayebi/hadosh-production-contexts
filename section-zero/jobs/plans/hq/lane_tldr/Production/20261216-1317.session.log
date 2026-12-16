@@ -1,0 +1,25 @@
+session_id: 83467fa5-5e94-4f85-aa33-d768280a5fee
+13:17:17 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py && mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch
+13:17:17 step 1 EXIT 0 stamp 20261216-1317, type and picker present
+13:17:20 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md (v11)
+13:17:20 step 2 EXIT 0 OPS-LANE-TLDR v11 read
+13:17:20 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:17:23 step 3 EXIT 0 FETCH_HEAD f4e0ccd60 13:16:50 Execute 1313 TLDR MINIMAL picked none
+13:17:30 step 4 RUN read plans/AGENTS.md and plans/job_types/AGENTS.md
+13:17:30 step 4 EXIT 0 house rules read
+13:17:34 step 5 RUN ls -t plans/hq/lane_tldr/Production/ | head -20
+13:17:34 step 5 EXIT 0 previous wake 1314 with resp present
+13:17:38 step 6 RUN cat plans/hq/lane_tldr/Production/20261216-1314.md and 20261216-1314-resp.md
+13:17:38 step 6 EXIT 0 previous picked none exit 4, resp present, not unanswered
+13:17:43 step 7 RUN python3 -c uuid4
+13:17:43 step 7 EXIT 0 worker session id generated
+13:17:45 DECIDE previous TLDR answered, proceed to claim production instance
+13:17:50 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1317 --side ravi --run-kind production --claim
+13:18:05 step 8 EXIT 4 NONE claimable; SKIPPED PDF-SEG-DRAFT-U7S2-ravi-PROD type v15 not graduated v14; 2 other candidates side noema != ravi
+13:18:05 DECIDE exit 4 per body: TLDR MINIMAL picked none, stamps none/none, stop; no instance to run or seal
+13:18:10 step 9 RUN write plans/hq/lane_tldr/Production/20261216-1317.md
+13:18:35 step 9 EXIT 0 TLDR written
+13:18:35 step 10 RUN OPS-LANE-TLDR v11 deliverable-1 check extracted from type front matter, report_file substituted
+13:18:40 step 10 EXIT 0 deliverable-1 check exit 0
+13:18:40 step 11 RUN python3 plans/context/jobcommit.py TLDR-P1317 "Production 1317 TLDR MINIMAL picked none exit 4" --files plans/hq/lane_tldr/Production/20261216-1317.md plans/hq/lane_tldr/Production/20261216-1317.session.log --author ravi
+13:18:49 step 11 EXIT 0 QUEUED TLDR-P1317 (2 files, depth 13)

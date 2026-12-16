@@ -708,6 +708,12 @@ def _deliverable_present(path):
     brief_files = <brief_dir>); present = non-empty file, or directory holding
     at least one non-empty file anywhere under it. Empty dir still refuses."""
     if os.path.isfile(path): return os.path.getsize(path) > 0
+    # tldr1313 [L:engine]: render_set deliverable path is a prefix
+    # (.../render, files render-1..N.png); seal refused both LEGIBILITY
+    # v11 ravi runs BLOCKED though every render landed. Present = any
+    # non-empty <prefix>-* file; the deliverable check still binds count.
+    for _f in glob.glob(glob.escape(path) + "-*"):
+        if os.path.isfile(_f) and os.path.getsize(_f) > 0: return True
     if os.path.isdir(path):
         for _r, _ds, _fs in os.walk(path):
             for _f in _fs:
@@ -870,6 +876,8 @@ def selftest():
     _gn = mint("T-FILL", {"instance_id": "GOODNOTE", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["plans/hq/inbox_ravi/GOODNOTE-submit.md"], "deliverables": [{"kind": "hq_note", "path": "plans/hq/inbox_ravi/GOODNOTE-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/GOODNOTE-submit.md --instance GOODNOTE --keys result"}]}); assert _gn == "GOODNOTE"; ok += 1  # queueR207 matching note path mints
     ok += expect_fail(mint, "T-FILL", {"instance_id": "BADPATH", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "deliverables": [{"kind": "checklist", "path": "u.md", "check": "jq -e . plans/job_instances/BADPATH.files/panel_ids.txt"}]})  # queueR273 check reads unminted .files path refused
     _gp = mint("T-FILL", {"instance_id": "GOODPATH", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["plans/job_instances/GOODPATH/render-1.png", "u.md"], "deliverables": [{"kind": "render_set", "path": "plans/job_instances/GOODPATH/render", "check": "python3 -c \"import glob; assert glob.glob('plans/job_instances/GOODPATH/render-*.png')\""}]}); assert _gp == "GOODPATH"; ok += 1  # queueR273 glob prefix of a target mints
+    _rs = os.path.join(d, "render"); open(_rs + "-1.png", "wb").write(b"x"); assert _deliverable_present(_rs); ok += 1  # tldr1313 render_set prefix present
+    assert not _deliverable_present(os.path.join(d, "absent")); ok += 1  # tldr1313 absent prefix still refused
     _tp = os.path.join(d, "src", "t.md"); _tb = open(_tp, "rb").read()
     import hashlib as _h253
     ok += expect_fail(mint, "T-FILL", {"instance_id": "PLAINSHA", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "transcript": _tp, "transcript_sha": _h253.sha1(_tb).hexdigest()})  # queueR253 plain-sha1 *_sha refused

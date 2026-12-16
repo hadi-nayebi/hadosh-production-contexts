@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "MAIN-1318b",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1083.lock",
+   "hq/inbox_ravi/r-1083.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 13:17 charts not text",
+  "enqueued_at": 1797445111.0960677
+ },
+ {
+  "job_id": "TLDR-P1317",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1317.md",
+   "hq/lane_tldr/Production/20261216-1317.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1317 TLDR MINIMAL picked none exit 4",
+  "enqueued_at": 1797445129.65017
+ },
+ {
+  "job_id": "TLDR-1313a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "core/jobs/plan_check.py",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4C.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal render_set prefix + plan_check FETCH_HEAD + LEGIBILITY ravi R3C/R4C v12 CLAIMABLE",
+  "enqueued_at": 1797445152.2182226
+ },
+ {
+  "job_id": "SWEEP-1320",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1316__context__1316.md",
+   "hq/team_ravi/testb-20261216-1317__testb__1317.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 22 drifted text files"
+ }
+]

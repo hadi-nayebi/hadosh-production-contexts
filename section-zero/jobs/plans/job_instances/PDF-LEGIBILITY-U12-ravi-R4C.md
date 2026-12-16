@@ -97,7 +97,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-ravi-R4C
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY test unit-12 at v12, ravi copy of noema R4C pins exactly (supersedes ravi R4V11 BLOCKED at seal render_set prefix, engine fixed tldr1313); LEGIBILITY test on unit-12 assembled PDF
   at v12 (supersedes PDF-LEGIBILITY-U12-noema-R4B v11 CLAIMABLE, invalidated watchdog1308: v11 checklist has no measure_method, so a raster/anchor PDF cannot be judged and the method claim is unbound, r-1079);
@@ -153,8 +153,8 @@ redo_of: ''
 deadline: ''
 claimed_by: TestB-1317
 claimed_at: '2026-12-16T18:18:05+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T18:19:43+00:00'
+own_minutes: 1.6
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -216,7 +216,10 @@ history:
 - 2026-12-16T18:15:58+00:00 PLANNED->PENDING minted
 - 2026-12-16T18:16:30+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T18:18:05+00:00 CLAIMABLE->CLAIMED by TestB-1317
+- 2026-12-16T18:19:43+00:00 CLAIMED->RUNNING
+- 2026-12-16T18:19:43+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U12-ravi-R4C/checklist.json
 kill_at: '2026-12-16T18:28:05+00:00'
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U12-ravi-R4C/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
