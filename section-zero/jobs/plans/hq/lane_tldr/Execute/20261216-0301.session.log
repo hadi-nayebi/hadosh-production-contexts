@@ -1,0 +1,16 @@
+session_id: execute-0301-worker
+RUN sync.py head 58b64c91732d6f44883b636a716b2ca483339e74 fetch 37 changed-only exit 0; five sync-set files present
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v9 + lanes.noema.yaml Execute=builder exit 0
+RUN read prev 0251 TLDR + resp accept exit 0
+DECIDE types match body v10/v9, prev resp present, proceed to pick
+RUN lane_wake.py --lane Execute --worker Execute-0301 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U9S1P1-noema-R5 kill 2026-12-16T08:13:36+00:00; HISTORY read (R4 both sides passed, _later binary+instance one commit)
+RUN read instance + brief P1.txt + prompt P1.prompt.txt + R4 instances + 0231 TLDR/resp/session.log + _later/PDF-PANEL-IMAGE.md exit 0
+RUN source blob-sha verify draft/brief/prompt/standards all match instance source shas exit 0
+RUN claim commit push.py manifest-claim.json exit 0 commit 3549439b16c67d2b73a28186d3d45a97a4e8baf9 readback byte-identical
+RUN media.image_gen stable prompt verbatim 1920x1080 exit 0 seed_or_id 1e2c1a72-e39f-4fa9-9ef4-ad9e221005d1
+RUN convert webp to P1.png 1920x1080 + view image against brief exit 0 (shared centre, arrows fanning, warm arrow lifting wooden boat, dark void, no text)
+DECIDE image matches brief; binary+instance+provenance+note+TLDR+log in one seal commit per _later
+RUN write P1.provenance.txt V9 keys + prompt_sha/image_sha full + submit note exit 0
+RUN instance deliverable checks verbatim x3 (dims/content/still-ext; jq+record-sha-full x2+provenance+awk exact-token x2; container note) exit 0
+RUN jobs.py seal PDF-PANEL-IMAGE-U9S1P1-noema-R5 exit 0 SUBMITTED own 3.0 min
+RUN OPS-LANE-TLDR v10 deliverable checks (report_file plans/hq/lane_tldr/Execute/20261216-0301.md lane Execute) exit 0

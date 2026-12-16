@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U9S1P1-noema-R5
+result: P1.png 1920x1080 generated from stable prompt verbatim (one local-space object of real 3D arrows fanning from a shared centre in a dark void, one warm glowing arrow lifting upward and outward carrying a small wooden boat at its tip, other arrows holding still below, no text); provenance carries V9 keys plus prompt_sha 58095fcb1d0c412d2e5cffacd817897192a864a5ea75027412a40b5e03b6fb0c and image_sha bd3167d414727840224da023691843e8fe1169026375097ed170e272bd18f72e bound to bytes; deliverable checks exit 0
