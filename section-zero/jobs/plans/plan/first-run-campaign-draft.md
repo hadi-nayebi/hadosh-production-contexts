@@ -736,3 +736,22 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
   INDEX 96/2/2, layer_ledger portable, U8-noema-R5 CLAIMABLE,
   RESPOND lock released. Stars: SEGMENT 4/5, CONTEXT 3/5,
   DRAFT 3/5, OPS pair 0/5, graduated 0/100.
+
+### Status 2026-12-16 00:37 — SEGMENT graduated 5/5, CONTEXT 4/5, DRAFT R4 submitted
+- Ledger rerun wake0032 from fresh git: 13 stars, graduated 1/100.
+  SEGMENT star 5 (unit-08, v16/v16, Ravi 1.8 / Noema 0.7 min);
+  CONTEXT star 4 (unit-07 S1, v9/v9, Ravi 1.3 / Noema 0.7 min).
+- DRAFT v14 r15 accept wake0032: r13-1/r13-2/r14-1 verified,
+  deliverable checks verbatim 19/19 plants + brief/prompt plants;
+  INDEX 99 accept / 1 stale (OPS-LANE-TLDR v7 awaiting Noema r6).
+  RESPOND v5 accept r2 (n-2000). Catalog problems 0.
+- Context 0030 pair session-reviewed: DRAFT U7S1 ravi R4 SUBMITTED
+  1.2 min checks 5/5, resp accept, no layer breach. Findings
+  F1 [L:mint] objective v13 vs pinned v14, F2 [L:fm] submit-record
+  lead-inbox path (migration at next bump), F3 [L:cron] PART A
+  commit-id route contradicts proven TLDR-<HHMM> rowless route.
+  Layer ledger last-3 improve-next: engine, cron.
+- Stars: SEGMENT 5/5 graduated, CONTEXT 4/5, DRAFT 3/5 (R4 both
+  sides in flight), PANEL-IMAGE 1/5 (cap lifted by graduation;
+  P2 HELD pair needs standards-fill fix before reactivate),
+  OPS pair 0/5 (no Noema lane pair yet, D9 OPEN).

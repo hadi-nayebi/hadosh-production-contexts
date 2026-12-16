@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-0032b",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 195,
+  "lines_removed": 44,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ledger 13 stars SEGMENT graduated CONTEXT 4/5 + campaign status 0037",
+  "enqueued_at": 1797399409.3186905
+ },
+ {
+  "job_id": "SWEEP-0037",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0030-resp.md",
+   "hq/team_ravi/context-20261216-0032__context__0032.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
