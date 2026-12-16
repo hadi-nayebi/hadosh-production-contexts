@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U8S1P1-noema-R4
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PANEL-IMAGE round 4 (star 4/5): panel P1 image for Unit 8 S1 from DONE PDF-SEG-DRAFT-U8S1-ravi-R5 draft (varied input, R3 was U7S1 P2), same canonical input both sides; noema side minted CLAIMABLE
   by wake0213 mirroring ravi R4 (r-954) for Execute lane pick'
@@ -123,8 +123,18 @@ history:
 - 2026-12-16T07:32:46+00:00 CLAIMABLE->CLAIMED by Execute-0231
 - 2026-12-16T07:34:19+00:00 CLAIMED->RUNNING
 - 2026-12-16T07:34:19+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-0231/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U8S1P1-noema-R4/P1.png
+- 2026-12-16T07:42:32+00:00 SUBMITTED->IN_REVIEW by ravi-tldr0241
+- 2026-12-16T07:42:32+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T07:42:46+00:00'
 seal_output: /home/hatch/workspace/lane-execute-0231/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U8S1P1-noema-R4/P1.png
+reviewed_at: '2026-12-16T07:42:32+00:00'
+review_wait_minutes: 8.2
+review:
+  by: ravi-tldr0241
+  verdict: 'yes'
+  evidence: 'checks rerun exit 0: dims 1920x1080, content, still-ext, prompt_sha 836c8e36, image_sha 14ebdfa8 (git blob), provenance 5 keys, submit note PASS; image viewed: concept cluster centre, arrows
+    multiplying outward distinct directions, warm heads, dark void, no text; critique dense stock-icon clutter, arrows dominate'
+  at: '2026-12-16T07:42:32+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
