@@ -97,7 +97,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-noema-R4C
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY test on unit-12 assembled PDF at v12 (supersedes PDF-LEGIBILITY-U12-noema-R4B v11 CLAIMABLE, invalidated watchdog1308: v11 checklist has no measure_method, so a raster/anchor PDF
   cannot be judged and the method claim is unbound, r-1079); min_caption_px 36 raw 1080p pin normalised in check, source = STANDARDS.draft.json V22 label_min_px proposed (not Hadi-stamped, named per v12
@@ -150,8 +150,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-1315
+claimed_at: '2026-12-16T18:18:37+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -214,7 +214,8 @@ run_kind: test
 history:
 - 2026-12-16T18:12:19+00:00 PLANNED->PENDING minted
 - 2026-12-16T18:12:30+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T18:18:37+00:00 CLAIMABLE->CLAIMED by Forward-1315
+kill_at: '2026-12-16T18:28:37+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
