@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U12S3P9-ravi-PROD
+result: SUBMITTED P9.png 1920x1080, three stacked copies of the same token row rising like steps in a dark void, threads redrawn on each copy, glowing bank arrow on the top copy settled furthest toward the river tokens, no text, no letters, no numbers, no speech balloons, no captions (viewed pixels; rows 3, bank arrows 3 settling further up). Generated verbatim from prompt_file attempt 1. prompt_sha 72598cf5cbf4 image_sha 32edc0ac7937.
