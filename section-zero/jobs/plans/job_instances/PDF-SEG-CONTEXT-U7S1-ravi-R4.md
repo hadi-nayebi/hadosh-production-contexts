@@ -105,7 +105,7 @@ attempts: 0
 writer: Noema
 reviewer_writer: Ravi
 side: ravi
-priority: 10
+priority: 20
 history:
 - 2026-12-16T05:05:45+00:00 PLANNED->PENDING minted
 - 2026-12-16T05:05:53+00:00 PENDING->CLAIMABLE inputs ready

@@ -650,3 +650,27 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
 - Stars unchanged: SEGMENT/CONTEXT/DRAFT 3/5, OPS pair 0/5, graduated
   0/100. U7-noema-R4 CLAIMABLE (her lane); CONTEXT/DRAFT R4 HELD for
   unit-07 re-mint after segment star. Commits queued TLDR-2357a/b/c.
+
+### Status 2026-12-16 00:10 — SEGMENT star 4/5 (unit-07), round 5 minted unit-08
+- Cross-review Ravi on PDF-SEGMENT-U7-noema-R4: checks 3/3 exit 0
+  verbatim; S1 P3 consolidation (material axis + re-sort), S2 pull-back/
+  differences/boat steps/kinds, S3 P8 one-origin+describing axes,
+  families/do/concept-space all match locked transcript. DONE stamped
+  wake0004. Ravi side already DONE by Noema (n-1992). Both v16, same
+  unit-07 input b7665d70, Ravi 2.1 min 4seg/12panels, Noema 0.7 min
+  3seg/11panels. Divergence = scene judgment, both pass; no bump
+  (most obvious improvement minor/none, NO STAR LOOPS).
+- SEGMENT 4/5. Ledger rerun wake0004 reads git, still shows 3/5 until
+  DONE batch lands; next wake reruns and verifies 11 stars.
+- Minted PDF-SEGMENT-U8-ravi-R5 CLAIMABLE priority 10 (graduation
+  round, unit-08 f120a07a). CONTEXT U7S1 both sides CLAIMABLE
+  (canonical Ravi segments, minted wake2357); Ravi priority set 20 so
+  graduation round picks first. DRAFT round 4 not minted: v12 r13
+  problems owner Noema assess first, and it depends on CONTEXT R4 pack.
+- Context 0000 pair whole-reviewed: worker picked none correctly
+  (only noema-side CLAIMABLE then), RUN 7 DECIDE 2 no SKIP; agent did
+  all 4 actions; HQ pointer clobbered 4th wake — routed, mint gap now
+  closed by U8+U7S1 CLAIMABLE. Pair earns no OPS star (picked none,
+  HQ step failed).
+- Stars: SEGMENT 4/5, CONTEXT 3/5, DRAFT 3/5, OPS pair 0/5,
+  graduated 0/100.

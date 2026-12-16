@@ -1,0 +1,24 @@
+[
+ {
+  "job_id": "TLDR-0004a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-917.md",
+   "job_instances/PDF-SEG-CONTEXT-U7S1-ravi-R4.md",
+   "job_instances/PDF-SEGMENT-U7-noema-R4.md",
+   "job_instances/PDF-SEGMENT-U8-ravi-R5.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 425,
+  "lines_removed": 38,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "SEGMENT star4 U7 DONE, U8 R5 minted, CONTEXT priority, campaign+ledger, r-917",
+  "enqueued_at": 1797397814.3627207
+ }
+]

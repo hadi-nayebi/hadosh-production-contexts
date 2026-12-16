@@ -97,7 +97,7 @@ instance_id: PDF-SEGMENT-U7-noema-R4
 side: noema
 priority: 20
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: standards injection fixed in lane_wake (pinned STANDARDS source, bare groups, validate before claim); reactivating with that change
 objective: 'Job 1 round 4 (star 4/5 attempt) on PDF-SEGMENT v16: segment unit-07 locked transcript, new real input per vary-input ruling Hadi 23:28, same canonical input as Ravi side; instance-folder target
   only; Noema side, lane picks CLAIMABLE'
@@ -146,10 +146,18 @@ history:
 - 2026-12-16T05:01:32+00:00 CLAIMABLE->CLAIMED by noema-queueR117
 - 2026-12-16T05:02:13+00:00 CLAIMED->RUNNING
 - 2026-12-16T05:02:13+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U7-noema-R4/segments.json
+- 2026-12-16T05:07:30+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T05:07:30+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T05:21:32+00:00'
 held_count: 1
 paused_minutes: 0.0
 seal_output: plans/job_instances/PDF-SEGMENT-U7-noema-R4/segments.json
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'checks 3/3 exit 0 rerun verbatim wake0004; sample: S1 P3 consolidation B068+B068.1 material axis/re-sort matches transcript, S2 pull-back/differences/boat steps/kinds one scene, S3 P8 B072+B078
+    one origin+describing axes, families/do/concept-space; divergence vs ravi 4seg/12panels is scene judgment both pass, no type bump'
+  at: '2026-12-16T05:07:30+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
