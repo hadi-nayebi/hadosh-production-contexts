@@ -1,19 +1,20 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T09:42:31Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T09:49:46Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 120: CLAIMABLE 4, DONE 76, HELD 23, INVALIDATED 8, REJECTED 3, SUBMITTED 6. Claimable now 4 (ravi/production 4); awaiting cross-review 6.
+Instances 122: CLAIMABLE 7, DONE 82, HELD 21, INVALIDATED 8, REJECTED 3, SUBMITTED 1. Claimable now 7 (noema/test 1, ravi/production 5, ravi/test 1); awaiting cross-review 1.
 
 ## TESTING (in star rounds, not graduated)
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v10 stars 0/5 | no instances
-- PDF-SEG-IMAGE v10 stars 3/5 | DONE 6, REJECTED 1
+- PDF-SEG-IMAGE v10 stars 3/5 | CLAIMABLE 2, DONE 6, REJECTED 1
+  - PDF-SEG-IMAGE-U6S1-noema-R4 CLAIMABLE
+  - PDF-SEG-IMAGE-U6S1-ravi-R4 CLAIMABLE
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | DONE 1, SUBMITTED 1
-  - PDF-PANEL-IMAGE-U6S1P2-ravi-PROD SUBMITTED
-- PDF-SEG-CONTEXT v12 stars 5/5 post-star versions [11, 12] | CLAIMABLE 4, HELD 7, INVALIDATED 2
-  - PDF-SEG-CONTEXT-U10S2-ravi-PROD-R HELD held_on PDF-SEG-CONTEXT-U10S1-ravi-CONF
+- PDF-PANEL-IMAGE v8 stars 5/5 | DONE 2
+- PDF-SEG-CONTEXT v12 stars 5/5 | CLAIMABLE 5, HELD 6, INVALIDATED 2
+  - PDF-SEG-CONTEXT-U10S2-ravi-PROD-R CLAIMABLE
   - PDF-SEG-CONTEXT-U11S1-ravi-PROD CLAIMABLE
   - PDF-SEG-CONTEXT-U11S2-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U11S1-ravi-PROD
   - PDF-SEG-CONTEXT-U6S1-ravi-PROD CLAIMABLE
@@ -24,8 +25,7 @@ Instances 120: CLAIMABLE 4, DONE 76, HELD 23, INVALIDATED 8, REJECTED 3, SUBMITT
   - PDF-SEG-CONTEXT-U9S3-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U9S2-ravi-PROD
   - PDF-SEG-CONTEXT-U9S4-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U9S3-ravi-PROD
   - PDF-SEG-CONTEXT-U9S5-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U9S4-ravi-PROD
-- PDF-SEG-DRAFT v14 stars 5/5 | HELD 8, INVALIDATED 1
-  - PDF-SEG-DRAFT-U10S1-ravi-PROD-R HELD held_on PDF-SEG-CONTEXT-U10S1-ravi-CONF
+- PDF-SEG-DRAFT v14 stars 5/5 | DONE 1, HELD 7, INVALIDATED 1
   - PDF-SEG-DRAFT-U11S1-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U11S1-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U11S1-ravi-PROD/context_pack.md
   - PDF-SEG-DRAFT-U6S1-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U6S1-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-PROD/context_pack.md
   - PDF-SEG-DRAFT-U8S1-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U8S1-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U8S1-ravi-PROD/context_pack.md
@@ -33,10 +33,7 @@ Instances 120: CLAIMABLE 4, DONE 76, HELD 23, INVALIDATED 8, REJECTED 3, SUBMITT
   - PDF-SEG-DRAFT-U9S3-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U9S3-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-PROD/context_pack.md
   - PDF-SEG-DRAFT-U9S4-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U9S4-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U9S4-ravi-PROD/context_pack.md
   - PDF-SEG-DRAFT-U9S5-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U9S5-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-PROD/context_pack.md
-- PDF-SEGMENT v16 stars 5/5 | DONE 5, REJECTED 2, SUBMITTED 4
-  - PDF-SEGMENT-U12-ravi-PROD SUBMITTED
-  - PDF-SEGMENT-U13-ravi-PROD SUBMITTED held_on blocker fixed: pdf_segment_check changelog-reference scope fix landed n-2080 (selftest 204/204), unit-13 changelog bullets no longer refuse
-  - PDF-SEGMENT-U14-ravi-PROD SUBMITTED
+- PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 2, SUBMITTED 1
   - PDF-SEGMENT-U7-ravi-PROD-R-R SUBMITTED
 
 ## NEXT-TO-TEST (94 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
