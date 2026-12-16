@@ -1,0 +1,12 @@
+session_id: exec-1149-a8495068
+RUN sync.py head 4c0881139bc8d928008ac51b64555c8062fe9f9c fetch 15 exit 0 (first attempt fetch 448 gate refused exit 3, narrowed lane_tldr to Execute)
+DECIDE fresh OPS-LANE-TLDR v11 (body said v10) follow fresh; OPS-LANE-RESPOND v9; lanes.noema Execute=builder
+RUN read previous Execute 20261216-1146 TLDR + resp accept exit 0
+RUN lane_wake --lane Execute --worker Execute-1149 --side noema --claim exit 6 CLAIM-COMMIT FAILED path bug, picked PDF-ASSEMBLE-U10-noema-R4 locally
+BLOCKED guarded claim push refused: remote lifecycle CLAIMED claimed_by Forward-1148 at 16:50:05Z (collision, claim landed after sync); local claim discarded, no work done on it
+RUN lane_wake second pick PDF-ASSEMBLE-U14-noema-R3 exit 6 claim-commit path bug again
+RUN guarded claim push landed 937df229d77c readback byte-identical exit 0 (guard remote CLAIMABLE; one stale-head retry)
+DECIDE history: attempt1 Forward-1112 sealed pdf+record+panel_map, kill-scan raced seal, reactivated verify-and-reseal never reassemble
+RUN source blob shas 6/6 match, skill_sha match, 6 deliverable checks verbatim exit 0 each, pdftotext page1 score pending + P1-P10 order, pdfimages 10 images exit 0
+RUN jobs.py seal PDF-ASSEMBLE-U14-noema-R3 exit 0 SUBMITTED own 0.8
+RUN OPS-LANE-TLDR v11 deliverable checks 1-2 exit 0 each

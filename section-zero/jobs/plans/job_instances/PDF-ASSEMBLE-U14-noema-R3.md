@@ -89,7 +89,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U14-noema-R3
 type_version: 10
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSEMBLE round 3 test on Unit 14, noema side: same canonical input as PDF-ASSEMBLE-U14-ravi-R3 (S1-S4 SEG-IMAGE DONE, segments.json DONE, pdfscore 14 runnable), minted by watchdog1103 answering
   r-1047; score_source pin-at-mint major (r-1047) rides the bump between R3 and R4, this R3 at v10 so the lane does not starve; CLAIMABLE for lane pick, no hand run'
@@ -139,8 +139,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T16:53:27+00:00'
+own_minutes: 0.8
 attempts: 1
 writer: Noema
 reviewer_writer: Ravi
@@ -173,6 +173,8 @@ history:
 - '2026-12-16T16:44:12+00:00 KILLED->CLAIMABLE attempt 1: sealed unit-14.pdf+record+panel_map already in git, checks 6/6 exit 0 verified n-2172 and r-1048 stamp; kill-scan 16:36Z raced the seal flip. Next
   claim verifies existing seal and re-seals, never reassembles.'
 - 2026-12-16T16:52:37+00:00 CLAIMABLE->CLAIMED by Execute-1149
+- 2026-12-16T16:53:27+00:00 CLAIMED->RUNNING
+- 2026-12-16T16:53:27+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/wake1149/repo/section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U14-noema-R3/unit-14.pdf
 killed_count: 1
 attempt_history:
 - id: PDF-ASSEMBLE-U14-noema-R3
@@ -189,6 +191,7 @@ kill_at: '2026-12-16T17:12:37+00:00'
 chain_strikes: 0
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
+seal_output: /home/hatch/workspace/wake1149/repo/section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U14-noema-R3/unit-14.pdf
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
