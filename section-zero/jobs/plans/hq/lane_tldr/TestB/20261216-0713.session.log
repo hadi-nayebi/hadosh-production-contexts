@@ -1,0 +1,32 @@
+session_id: testb-20261216-0713-4a46705b
+07:14:11 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:14:11 step 1 EXIT 0 fetched muse/sz-jobs
+07:14:20 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md plans/hq/lane_tldr/TestB/20261216-0710.md plans/hq/lane_tldr/TestB/20261216-0710-resp.md
+07:14:20 step 2 EXIT 0 read OPS-LANE-TLDR v11 and previous 0710 TLDR+resp pair present
+07:14:29 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0713 --side ravi --claim
+07:14:36 step 3 EXIT 0 lane_wake claim result saved to scratch
+07:14:45 step 4 RUN cat history files + instance + brief/prompt
+07:14:45 step 4 EXIT 0 read HISTORY files and claimed instance
+07:14:56 step 5 RUN grep instance fills + cat brief/prompt/draft panel
+07:14:56 step 5 EXIT 0 read fills brief prompt
+07:15:04 step 6 RUN ls -l target files + cat provenance/submit if present
+07:15:04 step 6 EXIT 0 checked existing target files
+07:15:24 step 7 RUN cat plans/AGENTS.md
+07:15:24 step 7 EXIT 0 read plans house rules; viewed P3.png pixels token bead fan hypersphere no text balloons seam
+07:15:32 step 8 RUN instance deliverable checks (3) extracted from front matter
+07:15:34 step 8 EXIT 0 instance deliverable checks run
+07:15:50 step 9 RUN python3 plans/core/jobs/jobs.py seal --help
+07:15:50 step 9 EXIT 0 seal help
+07:15:59 DECIDE held_on says re-pick to seal, existing image viewed matches brief no text/balloons/seam, checks 3/3 pass; seal SUBMITTED without regenerating
+07:15:59 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U8S2P3-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD/P3.png
+07:15:59 step 10 EXIT 0 seal result
+07:16:22 step 11 RUN write plans/hq/lane_tldr/TestB/20261216-0713.md
+07:16:22 step 11 EXIT 0 wrote TLDR
+07:16:32 step 12 RUN OPS-LANE-TLDR deliverable checks on 20261216-0713.md
+07:16:32 step 12 EXIT 1 OPS-LANE-TLDR checks run
+07:16:52 step 12 RUN OPS-LANE-TLDR deliverable checks via line33 JSON parse (retry after yaml split fail)
+07:16:52 step 12 EXIT 0 OPS-LANE-TLDR checks 2/2 exit 0
+07:17:16 step 13 RUN sed session RUN count to 15 in TLDR + rerun OPS-LANE-TLDR checks
+07:17:16 step 13 EXIT 0 TLDR session count fixed checks 2/2
+07:17:25 step 14 RUN python3 plans/context/jobcommit.py TLDR-B0713 "TestB 0713 PDF-PANEL-IMAGE-U8S2P3 SUBMITTED" --files plans/job_instances/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD/P3.png plans/job_instances/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD/P3.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD-submit.md plans/hq/lane_tldr/TestB/20261216-0713.md plans/hq/lane_tldr/TestB/20261216-0713.session.log --author ravi
+07:17:27 step 14 EXIT 0 jobcommit TLDR-B0713 queued

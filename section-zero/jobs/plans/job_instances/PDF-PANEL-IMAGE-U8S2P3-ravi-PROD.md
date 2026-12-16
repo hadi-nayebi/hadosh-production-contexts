@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U8S2P3-ravi-PROD
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: lead_inbox fixed inbox_ravi tldr0647 [L:mint]; image+provenance+note already pass, re-pick to seal
 objective: PANEL-IMAGE production panel P3 image for Unit 8 S2 from DONE PDF-SEG-DRAFT-U8S2-ravi-PROD draft; graduated type, mint-ahead tldr0642 (D24 depth, ravi claimable 2); CLAIMABLE lane pick, not a
   star round; not shown to Hadi before Unit 6 stamped
@@ -108,10 +108,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: TestB-0713
+claimed_at: '2026-12-16T12:14:36+00:00'
+done_at: '2026-12-16T12:15:59+00:00'
+own_minutes: 1.4
 attempts: 0
 writer: Ravi
 reviewer_writer: Ravi
@@ -136,12 +136,16 @@ history:
   fix mint lead_inbox=inbox_ravi (also U8S3P4-P6) then reactivate, image+provenance already pass'
 - 2026-12-16T11:49:19+00:00 BLOCKED->HELD lead_inbox fixed inbox_ravi tldr0647 [L:mint]; image+provenance+note already pass, re-pick to seal
 - 2026-12-16T12:08:02+00:00 HELD->CLAIMABLE
-kill_at: ''
+- 2026-12-16T12:14:36+00:00 CLAIMABLE->CLAIMED by TestB-0713
+- 2026-12-16T12:15:59+00:00 CLAIMED->RUNNING
+- 2026-12-16T12:15:59+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD/P3.png
+kill_at: '2026-12-16T12:24:36+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
-skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409
+skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 held_since: '2026-12-16T11:49:19+00:00'
 paused_minutes: 18.7
 held_count: 1
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD/P3.png
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
