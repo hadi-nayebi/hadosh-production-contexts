@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S3P9-ravi-PROD
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P9 image for Unit 9 S3 from DONE PDF-SEG-DRAFT-U9S3-ravi-PROD draft; graduated type, mint-ahead tldr0652 (D24 depth, ravi claimable 3); CLAIMABLE lane pick, not a
   star round; not shown to Hadi before Unit 6 stamped
@@ -108,10 +108,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Production-0657
+claimed_at: '2026-12-16T11:58:09+00:00'
+done_at: '2026-12-16T12:00:30+00:00'
+own_minutes: 2.4
 attempts: 0
 writer: Ravi
 reviewer_writer: Ravi
@@ -131,7 +131,22 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T11:56:04+00:00 PLANNED->PENDING minted
 - 2026-12-16T11:56:04+00:00 PENDING->CLAIMABLE
-kill_at: ''
+- 2026-12-16T11:58:09+00:00 CLAIMABLE->CLAIMED by Production-0657
+- 2026-12-16T12:00:30+00:00 CLAIMED->RUNNING
+- 2026-12-16T12:00:30+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S3P9-ravi-PROD/P9.png
+- 2026-12-16T12:02:56+00:00 SUBMITTED->IN_REVIEW by Production-agent
+- 2026-12-16T12:02:56+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-16T12:08:09+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S3P9-ravi-PROD/P9.png
+reviewed_at: '2026-12-16T12:02:56+00:00'
+review_wait_minutes: 2.4
+review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: viewed P9 arrows settling blank cards ~8/10
+  at: '2026-12-16T12:02:56+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

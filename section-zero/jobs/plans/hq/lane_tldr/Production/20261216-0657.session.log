@@ -1,0 +1,25 @@
+session_id: prod-20261216-0657-b92a2248
+06:57:40 step 1 RUN cd ~/workspace/section-zero/polish && date; ls plans/hq/lane_tldr/Production/; head plans/job_types/ops/OPS-LANE-TLDR.md
+06:57:40 step 1 EXIT 0 OPS-LANE-TLDR v11 read; previous TLDR 0654 present, no resp yet
+06:57:52 step 2 RUN mkdir -p lane dir; cat 20261216-0654.md and 20261216-0638.md
+06:57:52 step 2 EXIT 0 prev picked PDF-PANEL-IMAGE-U9S2P7-ravi-PROD SUBMITTED queued TLDR-P0654; one wake unanswered, not more than one
+06:57:52 DECIDE proceed to claim; missing resp is one wake old only
+06:57:55 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:57:57 step 3 EXIT 0 FETCH_HEAD adc5de81509a batch 06:57:51
+06:58:04 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0657 --side ravi --run-kind production --claim
+06:58:22 step 4 EXIT 0 CLAIMED PDF-PANEL-IMAGE-U9S3P9-ravi-PROD kill 12:08:09Z injected skill 46c73644e413
+06:58:44 step 5 RUN cat instance + brief P9 + prompt P9 + git hash-object 4 sources; read 6 HISTORY files
+06:58:44 step 5 EXIT 0 all 4 source shas match pinned; hq_note check correctly reads inbox_ravi path this mint; brief: arrows held by cords to paired blank page cards, warm centre, no marks
+06:58:44 DECIDE generate verbatim once, view pixels, retry once only if text/balloons/seams per skill, else BLOCKED routing prompt upstream
+06:58:44 step 6 RUN media.image_gen size 1920x1080 prompt verbatim from briefs/P9.prompt.txt
+06:59:27 step 6 EXIT 0 media.image_gen 1920x1080 webp e2a006df-9ff4-4f47-8315-2c94c8751940, viewed pixels: dark void, many glowing arrows left wobbly varied right steadier aligned, paired blank page cards all around, faint cords to warm centre, no text/balloons/seams, ~23 arrows no brief count
+06:59:27 step 7 RUN convert webp to target P9.png; write provenance + submit note; sha256 prompt/image
+06:59:37 step 7 EXIT 0 P9.png 1920x1080 prompt_sha 32c45cfc291e image_sha 8d8cd1fd990f provenance+submit written
+06:59:54 step 8 RUN 3 instance deliverable checks verbatim from instance front matter
+07:00:30 step 8 EXIT 0 checks 3/3 instance deliverables exit 0
+07:00:30 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U9S3P9-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U9S3P9-ravi-PROD/P9.png
+07:00:56 step 9 EXIT 0 SUBMITTED claimed_by Production-0657 done 12:00:30Z own 2.4
+07:00:56 step 10 RUN write TLDR 20261216-0657.md; run OPS-LANE-TLDR v11 deliverable checks with report_file/lane substituted
+07:01:35 step 10 EXIT 0 TLDR written; OPS-LANE-TLDR checks 2/2 exit 0 (5/5 total); first fm extraction split on embedded --- failed, correct parse rerun passed
+07:01:35 step 11 RUN python3 plans/context/jobcommit.py TLDR-P0657 "Production 0657 U9S3P9 panel image" --files plans/job_instances/PDF-PANEL-IMAGE-U9S3P9-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U9S3P9-ravi-PROD/P9.png plans/job_instances/PDF-PANEL-IMAGE-U9S3P9-ravi-PROD/P9.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U9S3P9-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0657.md plans/hq/lane_tldr/Production/20261216-0657.session.log --author ravi
+07:01:36 step 11 EXIT 0 jobcommit TLDR-P0657 queued
