@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-2011a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/json_checks.py",
+   "hq/inbox_ravi/r-876.md"
+  ],
+  "deletes": [],
+  "lines_added": 70,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake2011: json_checks vacuous-schema guard + selftest plant-name fix (180/180); r-876 answering n-1938",
+  "enqueued_at": 1797383744.7851276
+ },
+ {
+  "job_id": "SWEEP-2016",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-2014__liaison__2014.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

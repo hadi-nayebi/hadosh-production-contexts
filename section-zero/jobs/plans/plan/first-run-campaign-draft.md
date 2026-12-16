@@ -19,6 +19,22 @@ next job. Composites only after their children pass. Every run is timed
 (claimed_at → done_at, own_minutes) and the multi-day plan continues in
 between, planned from measured times. Nothing mints until Hadi says go.
 
+### Status 2026-12-15 20:14 — proven 1/98, job 2 current
+- Job 1 PDF-SEGMENT v10 Unit 6: PROVEN. Both runs submitted ~20:08
+  (Ravi 3 seg/8 panels own 1.1 min; Noema 4/10 own 0.2 seal-only, ~5 min
+  wake-to-seal — neither is a clean rate sample, estimate stays 9).
+  Cross-review r-873: divergences = unit spelling (unit-06 canonical,
+  pinned in v11, landed) + granularity/consolidation (_later).
+  Engine: Noema instance DONE (Ravi review wake2011); Ravi instance
+  SUBMITTED awaiting Noema engine review — that review is what unblocks
+  job 2's Ravi claim (dependency DONE gate), prose "proven" does not.
+- Job 2 PDF-SEG-CONTEXT v7, Unit 6 segment 1: Ravi instance minted,
+  HELD on PDF-SEGMENT-U6-ravi; pack already written pre-claim by the
+  Context worker, D1/D2 exit 0, seal pending claim. Noema side asked
+  r-874, her dependency now DONE so her mint can claim.
+- Finding: lifecycle must be closed in the engine the same wake as the
+  cross-review verdict, or the next job's claim refuses HELD.
+
 ### Job 1 mint spec — PDF-SEGMENT v10, Unit 6 (ready to mint on Hadi's go)
 - Type: plans/job_types/pdf/PDF-SEGMENT.md v10, atomic, bucket 10, kill 20.
   No upstream catalog job: ready_when is the locked transcript at sha, no

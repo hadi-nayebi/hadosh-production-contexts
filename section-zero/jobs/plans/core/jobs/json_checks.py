@@ -1131,6 +1131,11 @@ _VALIDATE_KEYWORDS = {'type', 'const', 'enum', 'required', 'properties',
     'allOf', 'anyOf', 'oneOf', 'not', '$schema', '$id', 'title', 'description',
     'schema'}
 _VALIDATE_TYPES = {'object', 'array', 'string', 'number', 'integer', 'boolean', 'null'}
+# Annotation/id keywords constrain nothing; a top-level schema carrying only
+# these validates every instance (id-only trap, n-1938 wake2008: {"schema":
+# "unit-v2"} passed {"banana": true} exit 0). Nested subschemas may stay
+# vacuous ({ } = free-form field, legitimate), so the guard is top-level only.
+_VALIDATE_ANNOTATION = {'$schema', '$id', 'title', 'description', 'schema'}
 
 
 def _schema_errors(sch, path='$schema'):
@@ -1138,6 +1143,9 @@ def _schema_errors(sch, path='$schema'):
     if not isinstance(sch, dict):
         return [f'{path}: schema is not an object']
     errs = [f'{path}: unknown keyword {k!r}' for k in sorted(set(sch) - _VALIDATE_KEYWORDS)]
+    if path == '$schema' and not (set(sch) - _VALIDATE_ANNOTATION):
+        errs.append(f'{path}: vacuous schema, no structural keyword '
+                    f'(annotation/id only validates anything)')
     t = sch.get('type')
     if t is not None and not (isinstance(t, str) and t in _VALIDATE_TYPES
             or isinstance(t, list) and t and all(isinstance(x, str) and x in _VALIDATE_TYPES for x in t)
@@ -1721,7 +1729,27 @@ def selftest():
     assert cmd_validate(vsch, vinst, expect_refuse=True) == 0; ok += 1  # old-shape refusal proof
     json.dump({'schema': 'unit-v2', 'beats': [{'id': 'B1', 'off': 0.5}]}, open(vinst, 'w'))
     assert cmd_validate(vsch, vinst, expect_refuse=True) == 1; ok += 1  # planted: valid, refusal expected
-    assert cmd_validate(vsch, os.path.join(d, 'missing.json'), expect_refuse=True) == 2; ok += 1  # missing file never proves refusal
+    # 'missing.json' is taken above as a check-all-held config name; a plant
+    # reusing it read that file and the selftest failed on the real tree.
+    assert not os.path.exists(os.path.join(d, 'no-such-inst.json'))
+    assert cmd_validate(vsch, os.path.join(d, 'no-such-inst.json'), expect_refuse=True) == 2; ok += 1  # missing file never proves refusal
+    json.dump({'schema': 'unit-v2'}, open(vsch, 'w'))
+    json.dump({'banana': True}, open(vinst, 'w'))
+    assert cmd_validate(vsch, vinst, schema_id='unit-v2') == 2; ok += 1  # planted: id-only vacuous schema (n-1938)
+    assert cmd_validate(vsch, vinst, schema_id='unit-v2', expect_refuse=True) == 2; ok += 1  # vacuous never proves refusal either
+    json.dump({'$schema': 'x', 'title': 't', 'description': 'd'}, open(vsch, 'w'))
+    assert cmd_validate(vsch, vinst) == 2; ok += 1  # planted: annotation-only schema
+    json.dump({'type': 'object', 'properties': {'free': {}}}, open(vsch, 'w'))
+    json.dump({'free': {'anything': 1}}, open(vinst, 'w'))
+    assert cmd_validate(vsch, vinst) == 0; ok += 1  # nested vacuous = free-form field, still legal
+    json.dump({'schema': 'unit-v2', 'type': 'object', 'required': ['schema', 'beats'],
+               'additionalProperties': False,
+               'properties': {'schema': {'const': 'unit-v2'},
+                              'beats': {'type': 'array', 'minItems': 1, 'uniqueItems': True,
+                                        'items': {'type': 'object', 'required': ['id', 'off'],
+                                                  'additionalProperties': False,
+                                                  'properties': {'id': {'type': 'string', 'pattern': '^B[0-9]+$'},
+                                                                 'off': {'type': 'number', 'minimum': 0}}}}}}, open(vsch, 'w'))
     assert cmd_validate(vsch, vinst, schema_id='unit-v9') == 2; ok += 1  # planted: schema id unpinned
     for bad_inst, why in [
             ({'schema': 'unit-v2', 'beats': [{'id': 'B1', 'off': True}]}, 'bool is not number'),
