@@ -1,0 +1,51 @@
+{
+ "panels": [
+  {
+   "panel_id": "P1",
+   "beat_ids": [
+    "B066"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P1",
+     "text": "At the tip of the house arrow, we have a local map again."
+    },
+    {
+     "panel_id": "P1",
+     "text": "Just like the boats, homes spread out by floor area and age."
+    }
+   ],
+   "effect": "Camera arrives at the tip of the house arrow; a local two-dimensional map opens as with the boats, homes spread out by floor area and age, unlabelled axes drawn.",
+   "purpose": "Segment S1 holds beats B066 and B067 as panels P1 and P2, one beat each, no consolidations.",
+   "panel_brief": "Segment S1 holds beats B066 and B067 as panels P1 and P2, one beat each, no consolidations. Image: comic collage inside computer space at the tip of one long house arrow, a flat local map opening beneath it with small homes of many kinds spread out across the map floor, larger homes one way and older homes the other, arrows of the local space visible at the origin.",
+   "axis_labels": [
+    "floor area",
+    "age"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S1-noema-R4/briefs/P1.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S1-noema-R4/briefs/P1.prompt.txt"
+  },
+  {
+   "panel_id": "P2",
+   "beat_ids": [
+    "B067"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P2",
+     "text": "A timber cabin and a stone cottage land close together."
+    },
+    {
+     "panel_id": "P2",
+     "text": "Same size, same age. What would tell them apart?"
+    }
+   ],
+   "effect": "The timber cabin and the stone cottage glow while the rest of the map dims, mirroring the houseboat and cutter pair.",
+   "purpose": "Segment S1 holds beats B066 and B067 as panels P1 and P2, one beat each, no consolidations.",
+   "panel_brief": "Segment S1 holds beats B066 and B067 as panels P1 and P2, one beat each, no consolidations. Image: comic collage inside computer space on the same local map, one timber cabin and one stone cottage of equal height side by side glowing warmly, every other home dimmed into shadow around them.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S1-noema-R4/briefs/P2.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S1-noema-R4/briefs/P2.prompt.txt"
+  }
+ ]
+}

@@ -104,7 +104,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U7S1-noema-R4
 type_version: 14
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Job 3 round 4 (star 4/5 attempt) on PDF-SEG-DRAFT v14: draft Unit 7 S1 panels P1-P2 (B066-B067) on Ravi DONE segments + Noema DONE context pack, vary-input; purpose verbatim from context-pack
   claim; Noema side, lane TLDR picks CLAIMABLE'
@@ -139,10 +139,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: noema-queueR125
+claimed_at: '2026-12-16T05:36:53+00:00'
+done_at: '2026-12-16T05:38:02+00:00'
+own_minutes: 1.1
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -151,7 +151,11 @@ priority: 20
 history:
 - 2026-12-16T05:33:07+00:00 PLANNED->PENDING minted
 - 2026-12-16T05:33:13+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T05:36:53+00:00 CLAIMABLE->CLAIMED by noema-queueR125
+- 2026-12-16T05:38:02+00:00 CLAIMED->RUNNING
+- 2026-12-16T05:38:02+00:00 RUNNING->SUBMITTED output draft unit-07 S1 P1-P2 v14 checks 5/5 exit 0
+kill_at: '2026-12-16T05:56:53+00:00'
+seal_output: draft unit-07 S1 P1-P2 v14 checks 5/5 exit 0
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start
