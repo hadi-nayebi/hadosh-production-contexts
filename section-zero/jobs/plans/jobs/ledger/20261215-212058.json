@@ -1,0 +1,22 @@
+[
+ {
+  "job_id": "TLDR-2118a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-SEGMENT.fix.v14.lock",
+   "job_types/_reviews/PDF-SEGMENT-ravi-resp15.md",
+   "job_types/_writer/specs_ravi_pdf-segment_edge2118_fix_v15.json",
+   "job_types/pdf/PDF-SEGMENT.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 131,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "SEGMENT resp15/v15 edge contract; campaign job3 v5 status",
+  "enqueued_at": 1797387615.3839343
+ }
+]

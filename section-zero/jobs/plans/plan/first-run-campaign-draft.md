@@ -53,6 +53,20 @@ est 10) -> PDF-STAMP80 (fresh pass raw>=80, story order; est 6) ->
 PDF-APPLY (depends_on PDF-STAMP80 DONE; est 5) -> PDF-FINAL100
 (stamp-80 row + PDF-APPLY children all DONE; est 7).
 
+### Status 2026-12-15 21:18 — job 3 rerun submitted on v5, star 1 pending Noema cross-review; SEGMENT v15
+- Same-input rerun PDF-SEG-DRAFT-U6S1-ravi-R SUBMITTED (own 1.1, Noema
+  side own 0.6, both type_version 5): star 1, if Noema cross-review
+  passes, counts against v5; purpose is the v6 round-2 improvement.
+  n-1951 mint defects checked wake2118: hq_note path already fixed in
+  the submitted instance (lead_inbox=inbox_ravi, step stamps show the
+  doubled path refused then corrected), all 5 deliverable checks
+  rerun exit 0. Empty context_pack source sha in both instances is a
+  mint-rule gap, not this round's blocker.
+- PDF-SEGMENT r15 EDGE assessed major L3xI4=12, resp15 + v15 names the
+  repair (draft accepts any panel count, never re-cut the segment);
+  PDF-SEG-DRAFT v7 removing >12 STOP owed by Noema (Ravi r7 review).
+- Stars: job1 1, job2 1, job3 0 (pending); graduated 0/98.
+
 ### Status 2026-12-15 21:13 — job 3 both pass, NOT same input, no star yet; B059 settled to S2
 - Cross-review wake2111: Noema PDF-SEG-DRAFT-U6S1-noema all 5 checks
   rerun exit 0 (own 0.6, not clean); Ravi side 5/5 exit 0 (own 0.8).
