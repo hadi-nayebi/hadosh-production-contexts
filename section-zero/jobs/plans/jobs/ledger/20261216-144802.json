@@ -1,0 +1,119 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "MAIN-1330a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "time_of_day paging fix + catalog denominator 101 counted + 1 unlisted draft TLDR-NOEMA",
+  "enqueued_at": 1797445829.2403963
+ },
+ {
+  "job_id": "MAIN-1449n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1130.lock",
+   "hq/inbox_ravi/r-1130.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "answer n-2214 dated actions",
+  "enqueued_at": 1797450434.7652044
+ },
+ {
+  "job_id": "DEV-1447p",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "pipeline per-lane claimable-ahead + RED empty lane (ravi-builder 0 vs noema 7 case)",
+  "enqueued_at": 1797450436.7400057
+ },
+ {
+  "job_id": "TLDR-B1443",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/ASSET-PLAN-U1-ravi-R11-submit.md",
+   "hq/lane_tldr/TestB/20261216-1443.md",
+   "hq/lane_tldr/TestB/20261216-1443.session.log",
+   "job_instances/ASSET-PLAN-U1-ravi-R11.md",
+   "job_instances/ASSET-PLAN-U1-ravi-R11/asset_plan.json"
+  ],
+  "deletes": [],
+  "lines_added": 987,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-PLAN-U1-ravi-R11 asset plan + TestB 1443 TLDR",
+  "enqueued_at": 1797450443.400733
+ },
+ {
+  "job_id": "SWEEP-1448",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1444-resp.md",
+   "hq/team_ravi/production-20261216-1445__production__1445.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -1,0 +1,36 @@
+session_id: worker-TestB-1443-1797450238
+14:43:58 step 1 RUN mkdir+init session log plans/hq/lane_tldr/TestB/20261216-1443.session.log
+14:43:58 step 1 EXIT 0 log initialized sid=worker-TestB-1443-1797450238
+14:44:05 step 2 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs
+14:44:07 step 2 EXIT 0 fetch done
+14:44:07 step 3 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+14:44:07 step 3 EXIT 0 type read
+14:44:14 step 4 RUN ls -t plans/hq/lane_tldr/TestB | head -20
+14:44:14 step 4 EXIT 0 prev listed
+14:44:21 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1443 --side ravi --claim
+14:44:46 step 5 EXIT 0 claim output in scratch/testb-1443-claim.txt
+14:44:56 step 6 RUN read history files + instance ASSET-PLAN-U1-ravi-R11
+14:44:56 step 6 EXIT 0 history+instance read
+14:45:06 step 7 RUN grep instance fields deliverables resolve claimed lifecycle target
+14:45:06 step 7 EXIT 0 fields listed
+14:45:16 step 8 RUN python parse instance yaml + prior U1-R7 plan header + source shas
+14:45:16 step 8 EXIT 0 parsed
+14:45:31 step 9 RUN render unit-01 PDF contact sheet + transcript beats + R7 rows summary
+14:45:34 step 9 EXIT 0 contact+summary done
+14:45:42 step 10 RUN python PIL contact sheet 16 pages
+14:45:42 step 10 EXIT 0 contact built
+14:45:59 step 11 RUN git fetch + FETCH_HEAD + instance at FETCH_HEAD claimed fields
+14:46:01 step 11 EXIT 0 head checked
+14:46:13 DECIDE unique rows verified vs contact sheet p2-p5.2 cited, p1 score, p5.3/.4 blank, rest appendix; no cue row A3 shutter not in B001-B008; claimed_head=FETCH_HEAD 4e4e0036
+14:46:13 step 12 RUN cat prior submit note R7 + grep claimed fields instance
+14:46:13 step 12 EXIT 0 note shape read
+14:46:25 step 13 RUN build asset_plan.json + submit note + insert claimed_head
+14:46:25 step 13 EXIT 0 plan+note+claimed_head written
+14:46:34 step 14 RUN deliverable checks verbatim plan_check + asset_checks note
+14:46:34 step 14 EXIT 3 plan_check=3 note=0
+14:46:44 step 15 RUN plan_check with SZ_GIT_ROOT sibling clone
+14:46:45 step 15 EXIT 3 plan_check SZ_GIT_ROOT=3
+14:46:53 step 16 RUN python3 plans/core/jobs/jobs.py seal ASSET-PLAN-U1-ravi-R11 --output asset_plan.json
+14:46:53 step 16 EXIT 0 seal done
+14:47:22 step 17 RUN write TLDR 20261216-1443.md + jobcommit TLDR-B1443 instance+plan+note+TLDR+log
+14:47:23 step 17 EXIT 0 TLDR written, jobcommit queued TLDR-B1443

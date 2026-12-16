@@ -1,6 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T19:46:24Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T19:47:09Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 429: BLOCKED 2, CLAIMABLE 11, CLAIMED 2, DONE 372, HELD 15, INVALIDATED 18, KILLED 2, REJECTED 6, SUBMITTED 1. Claimable now 11 (noema/test 6, ravi/test 5); awaiting cross-review 1.
+Instances 429: BLOCKED 2, CLAIMABLE 11, CLAIMED 1, DONE 372, HELD 15, INVALIDATED 18, KILLED 2, REJECTED 6, SUBMITTED 2. Claimable now 11 (noema/test 6, ravi/test 5); awaiting cross-review 2.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-PLAN, PDF-FRESH-CHECK, PDF-LEGIBILITY, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
@@ -9,9 +9,9 @@ CLAIMABLE-AHEAD PER LANE: ravi-builder 3, ravi-reviewer 4, noema-builder 6, noem
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-PLAN v20 stars 3/5 post-star versions [20] | CLAIMABLE 5, CLAIMED 2, DONE 13, KILLED 1
+- ASSET-PLAN v20 stars 3/5 post-star versions [20] | CLAIMABLE 5, CLAIMED 1, DONE 13, KILLED 1, SUBMITTED 1
   - ASSET-PLAN-U1-noema-R7 CLAIMED
-  - ASSET-PLAN-U1-ravi-R11 CLAIMED
+  - ASSET-PLAN-U1-ravi-R11 SUBMITTED
   - ASSET-PLAN-U2-noema-R6 CLAIMABLE
   - ASSET-PLAN-U2-ravi-R12 CLAIMABLE
   - ASSET-PLAN-U3-noema-R8 CLAIMABLE
