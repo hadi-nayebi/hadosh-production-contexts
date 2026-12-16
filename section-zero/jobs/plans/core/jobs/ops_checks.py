@@ -71,6 +71,13 @@ Subcommands (exit 0 pass, 1 refused with reason, 2 usage/unreadable):
             every column carries content, clean gutter, still legible scaled to phone width
   spoken-script SCRIPT --voice VOICE.mp3
             no URLs/paths/ids read aloud; word count matches the voice duration (80..230 wpm)
+  lane-pair TLDR --resp RESP
+          D16 session binding: TLDR carries exactly one worker_session id, resp exactly
+          one agent_session id, the two differ; resp session_log names the worker log
+          (<tldr stem>.session.log beside the TLDR, exact derived path) and both that
+          log and <stem>-resp.session.log exist non-empty carrying exactly one
+          session_id line equal to their side's id (copied id without its log refuses;
+          ids are self-reported, this raises the bar, it is not proof of authorship)
   --selftest   planted good/bad cases for every subcommand
 """
 import datetime as dt, hashlib, json, math, os, re, sys
@@ -3062,12 +3069,40 @@ def cmd_spoken_script(a):
     print(f"spoken-script OK: {words} words, {dur:.1f}s, {wpm:.0f} wpm, no URLs/paths/ids")
     return 0
 
+def cmd_lane_pair(a):
+    """D16: worker/agent session inequality + session-log binding for a lane pair."""
+    tldr, resp = a["record"], a.get("resp", "")
+    if not resp: return fail("lane-pair needs --resp RESP")
+    sid = r"[A-Za-z0-9][A-Za-z0-9._-]{7,}"
+    def one(text, key):
+        v = re.findall(r"^" + key + r": (" + sid + r")$", text, re.M)
+        return v[0] if len(v) == 1 else None
+    t, r = read(tldr), read(resp)
+    w, ag = one(t, "worker_session"), one(r, "agent_session")
+    if not w: return fail("TLDR needs exactly one worker_session: <id> line")
+    if not ag: return fail("resp needs exactly one agent_session: <id> line")
+    if w == ag: return fail(f"agent_session == worker_session ({w}): worker crossed into agent layer (D16)")
+    stem = tldr[:-3] if tldr.endswith(".md") else tldr
+    wlog, rlog = stem + ".session.log", stem + "-resp.session.log"
+    named = re.findall(r"^session_log: (.+)$", r, re.M)
+    if named != [wlog]:
+        return fail(f"resp session_log {named} != worker log {wlog!r} (exact derived path)")
+    for path, want, who in ((wlog, w, "worker"), (rlog, ag, "agent")):
+        if not os.path.isfile(path) or os.path.getsize(path) == 0:
+            return fail(f"{who} session log {path} missing or empty")
+        got = re.findall(r"^session_id: (" + sid + r")$", read(path), re.M)
+        if got != [want]:
+            return fail(f"{who} session log session_id {got} != {want!r} (copied id without its log refuses)")
+    print(f"lane-pair OK: worker {w} != agent {ag}, both session logs bound")
+    return 0
+
 CMDS = {"queue-repair": cmd_queue_repair, "dispatch": cmd_dispatch,
         "plan-hour": cmd_plan_hour, "comms": cmd_comms,
         "condense": cmd_condense, "note": cmd_note,
         "manifesto-report": cmd_manifesto_report, "manifesto-history": cmd_manifesto_history,
         "manifesto-note": cmd_manifesto_note,
-        "chart-columns": cmd_chart_columns, "spoken-script": cmd_spoken_script}
+        "chart-columns": cmd_chart_columns, "spoken-script": cmd_spoken_script,
+        "lane-pair": cmd_lane_pair}
 
 def parse(argv):
     a = {"record": argv[1]}
@@ -5204,6 +5239,31 @@ def selftest():
         ("OpsPlanHour", "the OpsPlanHour job went well in the hour today\n")]:
         t(run(cmd_spoken_script, {"record": w("scriptr6.txt", script), "voice": voice}) != 0,
           f"spoken script {label} refused (r6)")
+
+    # lane-pair D16: session inequality + log binding
+    lp_t = w("lp/20260101-0100.md", "[LANE TLDR] Execute 0100\nworker_session: worker-sess-1\n")
+    lp_wlog = w("lp/20260101-0100.session.log", "session_id: worker-sess-1\nRUN x exit 0\n")
+    lp_rlog = w("lp/20260101-0100-resp.session.log", "session_id: agent-sess-2\nRUN y exit 0\n")
+    lp_good = w("lp/20260101-0100-resp.md",
+                "[LANE RESPONSE] Execute 0100\nagent_session: agent-sess-2\nsession_log: " + lp_wlog + "\n")
+    t(run(cmd_lane_pair, {"record": lp_t, "resp": lp_good}) == 0, "lane-pair good pair")
+    t(run(cmd_lane_pair, {"record": lp_t, "resp": w("lp/same.md",
+        "agent_session: worker-sess-1\nsession_log: " + lp_wlog + "\n")}) != 0,
+      "lane-pair same session refused (D16)")
+    t(run(cmd_lane_pair, {"record": lp_t, "resp": w("lp/nolog.md",
+        "agent_session: agent-sess-2\nsession_log: lp/elsewhere.session.log\n")}) != 0,
+      "lane-pair wrong session_log path refused")
+    t(run(cmd_lane_pair, {"record": w("lp/20260101-0200.md", "worker_session: worker-sess-9\n"),
+        "resp": w("lp/20260101-0200-resp.md",
+        "agent_session: agent-sess-8\nsession_log: " + os.path.join(d, "lp/20260101-0200.session.log") + "\n")}) != 0,
+      "lane-pair missing worker log refused")
+    w("lp/20260101-0100-resp.session.log", "session_id: somebody-else\n")
+    t(run(cmd_lane_pair, {"record": lp_t, "resp": lp_good}) != 0,
+      "lane-pair resp log id mismatch refused")
+    w("lp/20260101-0100-resp.session.log", "session_id: agent-sess-2\n")
+    t(run(cmd_lane_pair, {"record": w("lp/dup.md",
+        "worker_session: worker-sess-1\nworker_session: worker-sess-2\n"), "resp": lp_good}) != 0,
+      "lane-pair duplicate worker_session refused")
     print(f"ops_checks selftest {ok[0]}/{ok[1]}")
     return 0 if ok[0] == ok[1] else 1
 
