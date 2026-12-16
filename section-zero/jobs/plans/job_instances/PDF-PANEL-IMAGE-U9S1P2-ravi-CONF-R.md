@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S1P2-ravi-CONF-R
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'D19 pinned re-run of PDF-PANEL-IMAGE v8 confirmation (5/5 HELD, n-2061 agreed re-run over equivalence): ravi CONF sealed DONE without skill_sha, so re-run same canonical input U9S1 P2 through
   lane injector so skill_sha pins at claim; graduation reads off instance record alone'
@@ -126,10 +126,21 @@ history:
 - 2026-12-16T08:57:42+00:00 CLAIMABLE->CLAIMED by TestB-0355
 - 2026-12-16T08:59:49+00:00 CLAIMED->RUNNING
 - 2026-12-16T08:59:49+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S1P2-ravi-CONF-R/P2.png
+- 2026-12-16T09:06:19+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T09:06:19+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T09:07:42+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S1P2-ravi-CONF-R/P2.png
+reviewed_at: '2026-12-16T09:06:19+00:00'
+review_wait_minutes: 6.5
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'wake0403 cross-review: deliverable checks rerun verbatim 3/3 exit 0; viewed image vs brief: one wooden boat at far tip, light trail through blue thirteen-arrow centre, shared-origin glow middle,
+    out orange centre to boat, no text; sample 5 claims 0/5 wrong (dims, prompt_sha 8cb357ac bound, image_sha 7f4865cd bound, approx 13/13 large heads, single boat); light peach ground right as maker disclosed;
+    skill_sha 5341d575 pinned equal noema CONF, PANEL graduation condition met'
+  at: '2026-12-16T09:06:19+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

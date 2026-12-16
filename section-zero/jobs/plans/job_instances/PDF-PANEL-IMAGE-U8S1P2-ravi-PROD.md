@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U8S1P2-ravi-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P2 image for Unit 8 S1 from DONE PDF-SEG-DRAFT-U8S1-ravi-R5 draft, same canonical input both sides; mint-ahead by queueR181 so lane never idles picked-none and SEG-IMAGE
   R2 on U8S1 unblocks (P1 DONE both R4, P2 was invalidated duplicate R5); ravi side CLAIMABLE for lane pick, not a star round
@@ -123,10 +123,21 @@ history:
 - 2026-12-16T08:57:55+00:00 CLAIMABLE->CLAIMED by Context-0356
 - 2026-12-16T08:59:14+00:00 CLAIMED->RUNNING
 - 2026-12-16T08:59:14+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U8S1P2-ravi-PROD/P2.png
+- 2026-12-16T09:06:19+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T09:06:19+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T09:07:55+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U8S1P2-ravi-PROD/P2.png
+reviewed_at: '2026-12-16T09:06:19+00:00'
+review_wait_minutes: 7.1
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'wake0403 cross-review: deliverable checks rerun verbatim 3/3 exit 0; viewed image vs brief: countless 3D arrows from shared centre, glowing heads tracing hypersphere surface, dark void, no
+    text; sample 5 claims 0/5 wrong (dims 1920x1080, prompt_sha e459a814 bound, image_sha a2ad366c bound, countless not thirteen, centre shared); few nearest arrows overshoot surface as maker disclosed,
+    parked not blocking; skill_sha 5341d575 pinned'
+  at: '2026-12-16T09:06:19+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
