@@ -1,0 +1,15 @@
+session_id: execute-1725-worker-bb3bb063fcd3
+RUN sync.py exit 0 head ac2316e567e6e91460c5ce98fac80a8af7d642ae fetch 38 changed-files-only, five sync-set files present
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Execute=builder exit 0
+RUN read Execute 1716 TLDR (resp missing one wake) + 1710 resp accept exit 0
+RUN lane_wake --lane Execute --worker Execute-1725 --side noema --claim exit 4 NONE claimable, 5 PDF-LEGIBILITY CLAIM REFUSED SKILL/STYLE missing PDFs, 8 ASSET-PLAN unreadable duplicate held_on/held_since WARN
+DECIDE close sync gap by fetching declared style PDFs from remote tree before declaring blocked
+RUN fetch unit-01-APPROVED-v9.pdf + unit-13.pdf blobs sha-verified, copy unit-05-APPROVED-v7.pdf from 1716 wake exit 0
+RUN lane_wake --claim exit 4 refusals moved to unit-12.pdf + unit-03-APPROVED-v5.pdf
+RUN fetch unit-03-APPROVED-v5.pdf blob exit 1 IncompleteRead; fetch unit-12.pdf exit 0 sha-verified
+BLOCKED STYLE_BAD plans/context/units/unit-06/unit-06-storyboard-v4.pdf absent from remote tree (31919 entries searched) and local VM; style_for reads it for every space, so no PDF-LEGIBILITY/PDF-FRESH-CHECK claimable until it lands or STYLE_BAD changes
+RUN lane_wake --claim exit 4 U13/U12 refused on unit-06-storyboard-v4.pdf, CAL3/CAL4/CAL2 refused on unit-03-APPROVED-v5.pdf (exists in tree, fetch dropped)
+RUN verify ASSET-PLAN-U1-noema-R11 HELD duplicate held_on/held_since keys exit 0
+DECIDE picked none STANDARD, claim nothing, findings + actions route the two gates
+SKIP minting (lead work) and hand-editing instances or fabricating the missing style example
+RUN write TLDR + session log, v11 deliverable check, commit + readback (see landed.json)
