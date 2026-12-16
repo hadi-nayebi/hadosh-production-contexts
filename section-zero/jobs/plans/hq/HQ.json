@@ -8136,6 +8136,6 @@
 {"id": "exec-lane-20261216-1121-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1121 accept; resp plans/hq/lane_tldr/Execute/20261216-1121-resp.md", "at": "2026-12-16 11:26 EST"},
 {"id": "exec-lane-20261216-1125-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1125 accept; resp plans/hq/lane_tldr/Execute/20261216-1125-resp.md", "at": "2026-12-16 11:31 EST"},
 {"id": "exec-lane-20261216-1131-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1131 accept; resp plans/hq/lane_tldr/Execute/20261216-1131-resp.md", "at": "2026-12-16 11:35 EST"},
-{"id": "fwd-lane-20261216-1130-resp", "lane": "Forward", "tldr": "20261216-1130", "decision": "accept", "flow": "none", "findings_routed": "lane_wake exit 6 + claim visibility to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-1130-resp.md", "at": "2026-12-16 11:36 EST"}
+{"id": "exec-lane-20261216-1134-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1134 accept; resp plans/hq/lane_tldr/Execute/20261216-1134-resp.md", "at": "2026-12-16 11:39 EST"}
 ]
 }
