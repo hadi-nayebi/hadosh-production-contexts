@@ -1,0 +1,7 @@
+session_id: execute-0201-agent
+RUN verify instance SUBMITTED claimed_by Execute-0201, RESPOND v6 read exit 0
+RUN rerun 3 deliverable checks verbatim exit 0
+RUN review segments vs locked transcript B083-B086.6 order/boundaries exit 0 accept
+RUN team_post end-of-run exit 0 execute-20261216-0206
+RUN fetch fresh HQ.json blob + hq_append pointer exit 0 messages 2489
+DECIDE accept, flow none; F1 routed main, F2 closed 4f714335
