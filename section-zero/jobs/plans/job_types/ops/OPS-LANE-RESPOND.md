@@ -1,9 +1,9 @@
 ---
 type_id: OPS-LANE-RESPOND
-title: "Side-chat agent's response to every TLDR its TLDR job drops"
+title: "Side-chat agent reviews every job its TLDR job did, acts, and communicates"
 group: ops
 subgroup: wake
-version: 1
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
@@ -30,7 +30,7 @@ ab_existing: record
 instance_fill: [objective, source, scope, target_files, target_paths, may_create_paths, tldr_file, response_file, lane]
 compartment: none
 info_flow: "review"
-deliverables: [{"kind": "response", "path": "<response_file>", "check": "bash -c \"r=<response_file>; t=<tldr_file>; test -s \\$r && head -1 \\$r | grep -q '^\\[LANE RESPONSE\\] ' && grep -q \\\"^re: \\$(basename \\$t .md)\\\" \\$r && n=\\$(sed -n '/^actions:/,\\$p' \\$t | grep -cE '^[0-9]+\\. '); m=\\$(grep -cE '^a[0-9]+: (done|routed) ' \\$r); test \\$m -ge \\$n\""}]
+deliverables: [{"kind": "response", "path": "<response_file>", "check": "bash -c \"r=<response_file>; t=<tldr_file>; test -s \\$r && head -1 \\$r | grep -q '^\\[LANE RESPONSE\\] ' && grep -q '^decision: ' \\$r && grep -q \\\"^re: \\$(basename \\$t .md)\\\" \\$r && n=\\$(sed -n '/^actions:/,\\$p' \\$t | grep -cE '^[0-9]+\\. '); m=\\$(grep -cE '^a[0-9]+: (done|routed) ' \\$r); test \\$m -ge \\$n\""}]
 git_schema: {}
 written_by: Ravi
 instance_id: ""
@@ -55,7 +55,8 @@ attempts: 0
 writer: Ravi
 reviewer_writer: Noema
 ---
-# OPS-LANE-RESPOND — Side-chat agent answers every TLDR
+# OPS-LANE-RESPOND — Side-chat agent reviews, decides, communicates
+Layer: SIDE-CHAT AGENT (Hadi 23:06). Every done job automatically pairs with this review. The agent is a different session from the worker that ran the job, so it is the job's first, same-team review; the other lead's cross-review stays the star gate. The agent owns: verifying the TLDR against git, reviewing the output against its input and type, the decision on the run (accept / BLOCKED needs fix / rerun with a named change), every team communication about the run (team_ravi end-of-run post, HQ pointer, lane log), and routing findings to owners. It never mints jobs, writes lead inbox notes, records stars or talks to Hadi directly: those are the lead's. Map: job_types/lanes/RESPONSIBILITIES.md.
 Why (Hadi 2026-12-15 22:55): the side-chat agent has a responsibility when its TLDR job drops a report: it wakes, does the actions the TLDR lists, investigates, and responds. A TLDR with no response is a fault.
 ## 1. Start
 The TLDR delivery wakes the agent. Stamp start. Read the TLDR text and its file; fetch fresh `muse/sz-jobs`.
@@ -63,11 +64,13 @@ The TLDR delivery wakes the agent. Stamp start. Read the TLDR text and its file;
 The picked instance folder, its type file at type_version, its deliverables and seals, the previous response in this lane.
 ## 3. Steps
 1. Verify the TLDR against git: the instance's lifecycle and claimed_by, every cited commit at remote head (queued ≠ landed), rerun its deliverable checks. A claim that does not hold is the first finding. (~1 min)
-2. Do every numbered action the TLDR lists, in order; each ends `done <commit>` or `routed <destination>` (owning type's `_later/` or problem line, plan job, lead inbox via the lead). Never hand-patch the instance or the type: defects go to their owner. (~2 min)
-3. Write the response file and post the same text in the side chat: first line `[LANE RESPONSE] <lane> <HHMM>`, `re: <tldr file stem>`, `verified: <what held / what did not>`, one line per action `a<k>: done <commit>` or `a<k>: routed <where>`, `findings routed: <each with destination, or none>`, plus a voice note. Commit it with jobcommit. (~1 min)
+2. Review the job's output (not just the TLDR): read it against its input at the pinned sha and against the type's steps; every place the output does not follow the type, or the session log shows a SKIP/shortcut/hand-patch, is a finding. Decide: `decision: accept` | `decision: blocked — <fix needed, owner>` | `decision: rerun — <what changes>`. (~2 min)
+3. Do every numbered action the TLDR lists, in order; each ends `done <commit>` or `routed <destination>` (owning type's `_later/` or problem line, plan job, lead inbox via the lead). Never hand-patch the instance or the type: defects go to their owner. (~2 min)
+4. Communicate: post the run to the team channel (`python3 plans/hq/mailbox_tools/team_post.py --from <lane> --kind end-of-run ...`) and any HQ pointer the lane keeps; this is the side chat's job, never the worker's. (~1 min)
+5. Write the response file and post the same text in the side chat: first line `[LANE RESPONSE] <lane> <HHMM>`, `re: <tldr file stem>`, `verified: <what held / what did not>`, `review: <findings on the output>`, `decision: <accept|blocked|rerun>`, one line per action `a<k>: done <commit>` or `a<k>: routed <where>`, `findings routed: <each with destination, or none>`, plus a voice note. Commit it with jobcommit. (~1 min)
 ## 4. Done-check (deterministic)
 Deliverable check exits 0: response names the TLDR, and has at least as many done/routed lines as the TLDR has numbered actions.
 ## 5. Report + git stamp
-Trailers Job-Type:OPS-LANE-RESPOND@v1 Lifecycle:SUBMITTED Own-Minutes Schema-Version:1.
+Trailers Job-Type:OPS-LANE-RESPOND@v2 Lifecycle:SUBMITTED Own-Minutes Schema-Version:1.
 ## 6. Failure
 Cannot verify (git unreachable) → response says which check could not run; never silent. Kill at 10 min.

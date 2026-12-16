@@ -3,7 +3,7 @@ type_id: OPS-LANE-TLDR
 title: "Side-chat TLDR wake: pick one pending job, run it, drop a TLDR with actions"
 group: ops
 subgroup: wake
-version: 1
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
@@ -56,6 +56,7 @@ writer: Ravi
 reviewer_writer: Noema
 ---
 # OPS-LANE-TLDR — Side-chat TLDR wake (pick, run, report with actions)
+Layer: WORKER (Hadi 23:06: compartmentalise; worker does the job, side-chat agent decides and communicates, lead on top). The worker does only what needs the job's hands: pick, execute, seal, commit the instance, write TLDR + session log. It never posts to team channels, HQ, inbox notes or dashboards, never reviews its own output, never decides reruns or routing: those go in `actions:` for the side-chat agent (OPS-LANE-RESPOND). Map: job_types/lanes/RESPONSIBILITIES.md.
 Why (Hadi 2026-12-15 22:55): in production, leads only mint pending jobs; a TLDR job in each side chat wakes, picks one, executes it and drops its TLDR, which wakes the side-chat agent; the agent always responds (OPS-LANE-RESPOND). TLDR and response are always paired. Testing must run this exact path, never a hand-sent handoff.
 ## 1. Start
 Stamp start (NY clock). Fetch fresh `muse/sz-jobs`. Read the previous TLDR in plans/hq/lane_tldr/<lane>/ and its `-resp` file; missing response for more than one wake = MINIMAL report naming it, claim nothing.
@@ -69,6 +70,6 @@ Lead lanes map (role → side chats), instance front matter, its type file at ty
 ## 4. Done-check (deterministic)
 Deliverable checks above exit 0; the instance named is in SUBMITTED/SEALED/BLOCKED/KILLED with claimed_by starting with the lane; no instance file changed outside the engine's fields.
 ## 5. Report + git stamp
-Trailers Job-Type:OPS-LANE-TLDR@v1 Lifecycle:SUBMITTED Own-Minutes Schema-Version:1. The TLDR file is committed in the same jobcommit as the instance seal.
+Trailers Job-Type:OPS-LANE-TLDR@v2 Lifecycle:SUBMITTED Own-Minutes Schema-Version:1. The TLDR file is committed in the same jobcommit as the instance seal.
 ## 6. Failure
 A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched. Kill at 20 min: never merge partial, name step + cause. Killed twice → ESCALATED to the lead.

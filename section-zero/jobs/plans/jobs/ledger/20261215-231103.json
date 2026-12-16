@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "LANE-2310",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md",
+   "job_types/lanes/RESPONSIBILITIES.md",
+   "job_types/ops/OPS-LANE-RESPOND.md",
+   "job_types/ops/OPS-LANE-TLDR.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "OPS-LANE-TLDR/RESPOND v2: three-layer split (worker executes, side-chat agent reviews/decides/communicates, lead cross-reviews); RESPONSIBILITIES.md",
+  "enqueued_at": 1797394168.3129358
+ }
+]
