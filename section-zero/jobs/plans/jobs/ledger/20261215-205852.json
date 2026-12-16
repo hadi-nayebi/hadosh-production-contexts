@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "TLDR-2100x",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-888.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Hadi rational numbers / names / AB note",
+  "enqueued_at": 1797386263.534953
+ },
+ {
+  "job_id": "TLDR-2054d",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "build_index merged: --check-head landed on git tree-file base, unknown-arg refuse kept, selftest 14/14; INDEX 89/7/2 gated exit 0 (n-1947)",
+  "enqueued_at": 1797386270.0561407
+ },
+ {
+  "job_id": "TLDR-2054e",
+  "author": "ravi",
+  "files": [
+   "job_types/AGENTS.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "job_types AGENTS gate line: --check-head landed wake2054, both gates named, selftest 14/14",
+  "enqueued_at": 1797386301.8192322
+ },
+ {
+  "job_id": "TLDR-2054f",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "FOCUS census refreshed wake2054: 89/7/2, reviews claimed, check-head landed",
+  "enqueued_at": 1797386306.720425
+ }
+]
