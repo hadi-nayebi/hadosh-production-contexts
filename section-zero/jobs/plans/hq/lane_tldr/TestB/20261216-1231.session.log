@@ -1,0 +1,11 @@
+session_id: sz-testb-20261216-1231-worker
+12:31:51 step 1 RUN ls TestB lane; cat OPS-LANE-TLDR.md + 1228 TLDR/log
+12:32:00 step 1 EXIT 0 prev 1228 TLDR no resp yet (one wake), type v11 read
+12:32:05 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo); lane_wake --lane TestB --worker TestB-1231 --side ravi --claim
+12:32:18 step 2 EXIT 3 fresh head d07180d12; lane_wake NONE claimable (killed none, unlocked 0, running own none, blocked own none)
+12:32:18 DECIDE picked none per exit 3; claim nothing, TLDR MINIMAL
+12:32:25 step 3 RUN grep picked-none example 1219 TLDR
+12:32:25 step 3 EXIT 0 shape confirmed stamps none/none checks 1/1
+12:32:40 step 4 RUN write TLDR 1231
+12:32:40 step 4 EXIT 0 TLDR written picked none
+12:32:45 step 5 RUN jobcommit TLDR-B1231 TLDR+session log

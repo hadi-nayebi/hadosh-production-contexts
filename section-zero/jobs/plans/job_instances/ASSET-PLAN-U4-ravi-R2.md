@@ -93,8 +93,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U4-ravi-R2
 type_version: 19
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'step 5 plan_check exit 3: claimed_head bcce4b9be not parent/grandparent of introducing commit ad608535 (claim batch 861d landed before worker insert; insert landed next batch); polish tree check
+  also exit 3 not a git repo'
 objective: 'ASSET-PLAN v19 test round (Hadi 12:13/12:19 slot fill): list every asset the FINAL-stamped unit-04 PDF (unit-04-storyboard-v7.pdf, sha256 f9f8d28dd1d788b0) needs, one row per element occurrence
   with its producing type; empty canonical registry; CLAIMABLE for lane pick, no hand run; Noema mints her side on the same source list'
 source:
@@ -131,7 +132,7 @@ claimed_by: Context-1229
 claimed_at: '2026-12-16T17:29:55+00:00'
 claimed_head: bcce4b9be994012f5ef6f6fb12fcda7254467b0e
 maker_run: ''
-held_since: ''
+held_since: '2026-12-16T17:33:11+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -156,6 +157,8 @@ history:
 - 2026-12-16T17:28:29+00:00 PLANNED->PENDING minted
 - 2026-12-16T17:28:46+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T17:29:55+00:00 CLAIMABLE->CLAIMED by Context-1229
+- '2026-12-16T17:33:11+00:00 CLAIMED->BLOCKED step 5 plan_check exit 3: claimed_head bcce4b9be not parent/grandparent of introducing commit ad608535 (claim batch 861d landed before worker insert; insert
+  landed next batch); polish tree check also exit 3 not a git repo'
 kill_at: '2026-12-16T18:09:55+00:00'
 ---
 

@@ -1,0 +1,105 @@
+[
+ {
+  "job_id": "TLDR-1231",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1228-resp.md",
+   "hq/lane_tldr/TestB/20261216-1228-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1228 asset plan",
+  "enqueued_at": 1797442312.8281622
+ },
+ {
+  "job_id": "TLDR-B1231",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1231.md",
+   "hq/lane_tldr/TestB/20261216-1231.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1231 picked none lane_wake exit 3",
+  "enqueued_at": 1797442352.871083
+ },
+ {
+  "job_id": "TLDR-1234",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1231-resp.md",
+   "hq/lane_tldr/TestB/20261216-1231-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1231 idle",
+  "enqueued_at": 1797442367.1362398
+ },
+ {
+  "job_id": "TLDR-1229",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/ASSET-PLAN-U4-ravi-R2-submit.md",
+   "hq/lane_tldr/Context/20261216-1229.md",
+   "hq/lane_tldr/Context/20261216-1229.session.log",
+   "job_instances/ASSET-PLAN-U4-ravi-R2.md",
+   "job_instances/ASSET-PLAN-U4-ravi-R2/asset_plan.json"
+  ],
+  "deletes": [],
+  "lines_added": 3118,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1229 ASSET-PLAN-U4-ravi-R2 BLOCKED claimed_head race",
+  "enqueued_at": 1797442413.711992
+ },
+ {
+  "job_id": "TLDR-P1232",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1232.md",
+   "hq/lane_tldr/Production/20261216-1232.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1232 picked none exit3",
+  "enqueued_at": 1797442413.745218
+ },
+ {
+  "job_id": "SWEEP-1233",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1231__testb__1231.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 21 drifted text files"
+ }
+]

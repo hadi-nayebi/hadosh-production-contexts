@@ -1,0 +1,20 @@
+session_id: prod-worker-20261216-1232-b8c1
+12:32:17 step 1 RUN date; ls OPS-LANE-TLDR.md RESPONSIBILITIES.md; mkdir -p lane dir scratch
+12:32:17 step 1 EXIT 0 stamp 20261216-1232
+12:32:20 step 2 RUN read OPS-LANE-TLDR.md RESPONSIBILITIES.md plans/AGENTS.md job_types/AGENTS.md; ls -t plans/hq/lane_tldr/Production/
+12:32:30 step 2 EXIT 0 type v11 read; previous 1229 TLDR has paired resp
+12:32:30 step 3 DECIDE previous response present, claim allowed
+12:32:20 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:32:23 step 4 EXIT 0 fresh fetch d07180d12
+12:32:39 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1232 --side ravi --run-kind production --claim
+12:32:56 step 5 EXIT 3 lane_wake output in worker transcript
+12:33:01 step 6 RUN count production instances by side/lifecycle in plans/job_instances
+12:33:01 step 6 EXIT 0 counts printed
+12:33:11 step 7 RUN write plans/hq/lane_tldr/Production/20261216-1232.md
+12:33:11 step 7 EXIT 0 TLDR written
+12:33:11 step 8 RUN OPS-LANE-TLDR v11 deliverable-1 check on TLDR
+12:33:12 step 8 EXIT 1 deliverable-1 check
+12:33:22 step 8 EXIT 1 deliverable-1 check rerun via yaml parse (first parse attempt failed, extraction only)
+12:33:26 step 8 EXIT 0 deliverable-1 check via json line parse
+12:33:32 step 8 DECIDE session RUN corrected to 8 to match log RUN lines incl. jobcommit step
+12:33:32 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1232 "Production 1232 picked none exit3" --files plans/hq/lane_tldr/Production/20261216-1232.md plans/hq/lane_tldr/Production/20261216-1232.session.log --author ravi
