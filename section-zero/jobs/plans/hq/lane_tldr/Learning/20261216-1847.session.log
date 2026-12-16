@@ -1,0 +1,11 @@
+session_id: learning-1847-worker-5183a4488cbb
+RUN sync.py from learning-1727 base copy exit 0 head 133d2f746767f7f640ed99d9e78ad1127338e7a0 tree 32796 wanted-diff 132 prioritized fetch 49 fetch_gate exit 0 deferred 83 named
+RUN sha audit exit 0 job_instances_md 477/477 learning_tldr 32/32 job_types_md 1301/1318 plan_md 120/133 sync-set all sha-ok
+DECIDE fresh types OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Learning=condenser max_claimed 1; previous 1837 pair present, no missing-response block
+RUN lane_wake.py --lane Learning --worker Learning-1847 --side noema --claim exit 3 NONE claimable (2 CLAIMABLE both side:ravi) review-instead 2 reviewer items, kill-scan flipped PDF-PANEL-IMAGE-u4p2-P1-ravi-R1 locally, WARN duplicate-key 0
+SKIP review-instead list is reviewer work, condenser lane does not pick it; kill flip not landed by this lane, owner routed
+RUN bounded audit exit 0 instances 477 DONE 408 CLAIMABLE 2 side:ravi condenser instances 0/0 pairing missing>=1700 none all lanes LESSONS L-909 13:00
+BLOCKED condense queue starved at mint: ninth consecutive empty wake, mint routed 8/8 closed 0/8, lane never mints
+DECIDE picked none STANDARD TLDR, actions route mint-or-park to Noema main via responding agent
+RUN deliverable-1 check verbatim (see TLDR checks line)
+DECIDE commit TLDR + session log via gh_batch force=False, read back at remote head byte-identical
