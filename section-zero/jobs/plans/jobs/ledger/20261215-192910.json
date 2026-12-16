@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "TLDR-1922a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/FINAL-CAPTURE.review.v8.lock",
+   "job_types/_reviews/FINAL-CAPTURE-ravi-r9.md",
+   "jobs/ctx/TLDR-1922a.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "FINAL-CAPTURE v8 verify review r9 accept",
+  "enqueued_at": 1797380897.3739042
+ }
+]
