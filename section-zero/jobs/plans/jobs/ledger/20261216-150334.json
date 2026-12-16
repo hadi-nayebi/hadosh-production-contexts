@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "MAIN-1330a",
+  "author": "ravi",
+  "files": [
+   "hq/time_of_day.py"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "time_of_day paging fix + catalog denominator 101 counted + 1 unlisted draft TLDR-NOEMA",
+  "enqueued_at": 1797445829.2403963
+ },
+ {
+  "job_id": "TLDR-1459",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U4S1P2-ravi-CAL-submit.md",
+   "hq/lane_tldr/Context/20261216-1459.md",
+   "hq/lane_tldr/Context/20261216-1459.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P2-ravi-CAL.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P2-ravi-CAL/P2.png",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P2-ravi-CAL/P2.provenance.txt",
+   "jobs/ctx/TLDR-1459.md"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1459 PDF-PANEL-IMAGE-U4S1P2-ravi-CAL submitted",
+  "enqueued_at": 1797451332.0289948
+ },
+ {
+  "job_id": "SWEEP-1503",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1459-resp.md",
+   "hq/team_ravi/context-20261216-1459__context__1459.md",
+   "hq/team_ravi/production-20261216-1501__production__1501.md",
+   "hq/team_ravi/testb-20261216-1500__testb__1500.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
