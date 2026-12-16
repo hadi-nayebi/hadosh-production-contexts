@@ -1,0 +1,21 @@
+session_id: prod-0840-0077cdf1adec
+08:40:33 step 1 RUN git fetch origin muse/sz-jobs + read OPS-LANE-TLDR v11 + prev 0835 TLDR/resp present
+08:40:33 step 1 EXIT 0 fresh head 8bce09c07, prev answered
+08:40:33 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0840 --side ravi --run-kind production --claim
+08:40:42 step 2 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+08:40:54 step 3 RUN read history files + instance + brief/prompt/draft P8 + verify source shas
+08:41:13 step 3 EXIT 0 history read, source shas match pinned, brief P8 pairs are in-brief, single sphere scene
+08:42:20 DECIDE attempt1 collage split (bottom sub-panel strip), retry once verbatim per skill
+08:42:20 BLOCKED attempt2 collage split repeats (3 inset sub-panels + Earth continents + spaceship not in brief); skill: seal BLOCKED, route prompt wording upstream, never re-prompt
+08:42:48 step 4 RUN convert gen2 webp to P8.png + write provenance + submit note (0749 BLOCKED precedent)
+08:42:50 step 4 EXIT 0 P8.png+provenance+note written prompt_sha:cec54a257e57a936239b018250e8bfbb056379017bc108ee25cf2721684f61d4 image_sha:1f553b03289e672bbc7b5eb95a6ac931d2b8d203496db6fe86927dc74ec8557e
+08:42:55 step 5 RUN 3 instance deliverable checks verbatim from instance front matter
+08:42:57 step 5 EXIT 0 checks run (see TLDR count)
+08:43:04 step 6 RUN python3 plans/core/jobs/jobs.py state PDF-PANEL-IMAGE-U8S4P8-ravi-PROD BLOCKED --note <prompt split cause>
+08:43:05 step 6 EXIT 0 instance BLOCKED
+08:43:27 step 7 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0840.md
+08:43:27 step 8 RUN OPS-LANE-TLDR v11 deliverable checks with report_file/lane substituted
+08:43:27 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0840 --files instance P8.png provenance submit TLDR session-log --author ravi
+08:43:49 step 7 EXIT 0 TLDR written
+08:43:49 step 8 EXIT 0 tldr-check 1 exit 0, tldr-check 2 exit 0 (first yaml parse attempt failed on --- inside check string, reran via json line)
+08:43:50 step 9 EXIT 0 jobcommit TLDR-P0840 queued
