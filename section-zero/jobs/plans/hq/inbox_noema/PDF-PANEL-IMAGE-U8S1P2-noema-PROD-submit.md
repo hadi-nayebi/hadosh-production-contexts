@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U8S1P2-noema-PROD
+result: SUBMITTED P2.png 1920x1080 countless real 3D arrows radiating from shared centre, glowing warm ends tracing round hypersphere surface, dark void, no text viewed by worker; prompt_sha e459a8148724b5e87a572dfbe73b5c9a19e9f80a57f27ecbd3087ef0aacb548a image_sha c2ea06ee849b0ceee24a151509c9eb9208edb0a0c907b88cfee1b8e51968d6fc; arrow count countless per brief (not a thirteen-arrow rig)

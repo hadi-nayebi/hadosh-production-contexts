@@ -1,0 +1,14 @@
+session_id: 97a001ee-663b-4fd2-ac99-70f7718f15ab
+RUN sync muse/sz-jobs head 91739cc87b3f940d155f285e32beb74bd67d8d79 fetch 45 changed-only exit 0
+DECIDE fresh types OPS-LANE-TLDR v10 OPS-LANE-RESPOND v9 match body; lanes.noema.yaml Execute=builder; prev 0352 TLDR+resp accept present
+RUN verify five sync-set files present exit 0
+RUN lane_wake.py --lane Execute --worker Execute-0355 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U8S1P2-noema-PROD kill_at 2026-12-16T09:10:14+00:00 injected history(2 lines) standards(transcript,visual) skill(PDF-PANEL-IMAGE@5341d575488e) type(PDF-PANEL-IMAGE@v8)
+DECIDE history: earlier U9S1P2 CONF both sides passed with arrow-count 1/5 wrong; this brief asks countless arrows, not thirteen, so count recorded as countless in submit note, image viewed before sealing, no text
+RUN media.image_gen prompt verbatim from P2.prompt.txt 1920x1080 exit 0 seed_or_id bb9cca4a-255a-4a9a-9ae0-3a72881b97d0
+RUN view image exit 0 countless arrows radiating shared centre glowing ends round hypersphere dark void warm nearest heads no text
+RUN convert webp to P2.png + provenance + submit note exit 0 prompt_sha e459a8148724b5e87a572dfbe73b5c9a19e9f80a57f27ecbd3087ef0aacb548a image_sha c2ea06ee849b0ceee24a151509c9eb9208edb0a0c907b88cfee1b8e51968d6fc
+RUN instance deliverable checks 1 image 2 provenance 3 hq_note verbatim exit 0 0 0
+RUN jobs.py seal exit 0 lifecycle SUBMITTED claimed 2026-12-16T09:00:14+00:00 submitted 2026-12-16T09:01:20+00:00 own 1.1 min
+DECIDE claim and seal land in one commit this wake; binary+instance+provenance+note+TLDR+log together, no split seal
+RUN OPS-LANE-TLDR v10 deliverable checks 1 tldr 2 instance with report_file plans/hq/lane_tldr/Execute/20261216-0355.md lane Execute exit 0 0
+RUN commit instance+P2.png+provenance+submit note+TLDR+session log one batch then read back at remote head byte-identical
