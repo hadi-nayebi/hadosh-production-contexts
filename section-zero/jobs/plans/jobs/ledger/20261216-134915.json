@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-P1347",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1347.md",
+   "hq/lane_tldr/Production/20261216-1347.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1347 picked none",
+  "enqueued_at": 1797446878.877869
+ },
+ {
+  "job_id": "MAIN-1348g",
+  "author": "ravi",
+  "files": [
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary: star hold/time ledger implemented, workflow spec partial (verified in git)",
+  "enqueued_at": 1797446904.3044164
+ },
+ {
+  "job_id": "TLDR-1347",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1345-resp.md",
+   "hq/lane_tldr/TestB/20261216-1345-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1345 calibration",
+  "enqueued_at": 1797446904.9026096
+ },
+ {
+  "job_id": "SWEEP-1349",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-LEGIBILITY-U4-ravi-CAL2-submit.md",
+   "hq/lane_tldr/Context/20261216-1341.md",
+   "hq/team_ravi/context-20261216-1346__context__1346.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

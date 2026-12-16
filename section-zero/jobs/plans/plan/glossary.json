@@ -1665,8 +1665,8 @@
    "definition": "A star the leads agreed to withhold is listed as HELD and excluded from totals.",
    "source": "Ravi 12-16 14:10",
    "where": "star_holds.json",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "fix worker running; ledger still counts ASSEMBLE R5",
+   "status": "IMPLEMENTED",
+   "evidence": "star_holds.json + star_ledger.py hold exclusion landed 2026-12-16 13:40 EST (selftest 58/58)",
    "aliases": "",
    "id": "C139"
   },
@@ -2901,8 +2901,8 @@
    "definition": "Numbered requirements in Hadi's words, each with where it lives and how to prove it.",
    "source": "Hadi 13:31",
    "where": "plan/WORKFLOW_SPEC.md",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "being written",
+   "status": "PARTIAL",
+   "evidence": "WORKFLOW_SPEC.md landed; 52 rules audited hourly by spec-gap audit, statuses hand-set",
    "aliases": "",
    "id": "C242"
   },
@@ -3633,8 +3633,8 @@
    "definition": "Where Ravi-main's time went each hour.",
    "source": "Hadi 2026-12-14",
    "where": "manifesto",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "stale since 12-15; fix worker",
+   "status": "IMPLEMENTED",
+   "evidence": "time-of-day pages refreshed 13:27 EST; manifesto step 5 now runs full paging",
    "aliases": "",
    "id": "C303"
   },
@@ -5017,8 +5017,8 @@
     },
     {
      "step": "Star hold",
-     "status": "DESCRIBED-ONLY",
-     "evidence": "ledger counts held ASSEMBLE star"
+     "status": "IMPLEMENTED",
+     "evidence": "star_holds.json landed 13:40; ledger excludes held ASSEMBLE R5"
     },
     {
      "step": "Graduate (5 + real path)",

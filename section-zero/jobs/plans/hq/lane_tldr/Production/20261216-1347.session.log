@@ -1,0 +1,13 @@
+session_id: f0f564c4-c743-4236-9573-20711c259859
+13:47:16 step 0 RUN date; ls OPS-LANE-TLDR lane_wake; mkdir lane/scratch
+13:47:16 step 0 EXIT 0 stamp 20261216-1347 files exist
+13:47:20 step 0 RUN uuid; git fetch -q --depth 1500 origin muse/sz-jobs (repo mirror)
+13:47:23 step 0 EXIT 0 fetch ok session f0f564c4-c743-4236-9573-20711c259859
+13:47:40 step 1 RUN ls previous Production TLDR/resp
+13:47:40 step 1 EXIT 0 previous 1344 paired with resp
+13:47:45 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1347 --side ravi --run-kind production --claim
+13:47:58 step 2 EXIT 4 NONE claimable; SKIPPED 3 noema-side LEGIBILITY instances; review-instead list named 5
+13:47:58 DECIDE picked none MINIMAL per body exit 4; starved lane is mint finding
+13:48:05 step 3 RUN write TLDR 20261216-1347.md
+13:48:05 step 3 EXIT 0 TLDR written
+13:48:10 step 4 RUN python3 plans/context/jobcommit.py TLDR-P1347 "Production 1347 picked none" --files plans/hq/lane_tldr/Production/20261216-1347.md plans/hq/lane_tldr/Production/20261216-1347.session.log --author ravi
