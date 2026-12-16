@@ -7,7 +7,7 @@ Do not edit by hand. Rebuild: `python3 build_index.py`. Check: `python3 build_in
 
 **By owner (writer):** Noema 52 · Ravi 46
 
-**Verdict now:** accept 85 · problems 9 · stale 4  ·  **Kind:** atomic 91 · composite 7
+**Verdict now:** accept 84 · problems 9 · stale 5  ·  **Kind:** atomic 91 · composite 7
 
 Verdict = latest review by the assigned reviewer: accept, problems, or stale (it reviewed an older version).
 Later = parked DO LATER findings in `_later/<TYPE>.md`.
@@ -26,13 +26,13 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [PDF-SEGMENT](pdf/PDF-SEGMENT.md) | Split a unit's locked transcript into scene-sized segments | Ravi | Noema | atomic | 9 | transcript->PDF | segment | 15 | problems (r16) | 0 |
 | [PDF-SEG-CONTEXT](pdf/PDF-SEG-CONTEXT.md) | Segment context pack | Noema | Ravi | atomic | 7 | transcript->PDF | segment | 8 | accept (r8) | 0 |
 | [PDF-SEG-DRAFT](pdf/PDF-SEG-DRAFT.md) | Segment draft layout+balloons+effects | Noema | Ravi | atomic | 9 | transcript->PDF | segment | 7 | problems (r8) | 0 |
-| [PDF-PANEL-IMAGE](pdf/PDF-PANEL-IMAGE.md) | One generated panel image | Noema | Ravi | atomic | 4 | transcript->PDF | segment | 7 | problems (r7) | 0 |
+| [PDF-PANEL-IMAGE](pdf/PDF-PANEL-IMAGE.md) | One generated panel image | Noema | Ravi | atomic | 4 | transcript->PDF | segment | 7 | problems (r8) | 0 |
 | [PDF-SEG-IMAGE](pdf/PDF-SEG-IMAGE.md) | Place panels and letter balloons | Noema | Ravi | atomic | 6 | transcript->PDF | segment | 8 | problems (r9) | 1 |
 | [PDF-ASSEMBLE](pdf/PDF-ASSEMBLE.md) | Assemble unit PDF | Noema | Ravi | atomic | 8 | transcript->PDF | unit | 8 | accept (r9) | 2 |
 | [PDF-LEGIBILITY](pdf/PDF-LEGIBILITY.md) | Legibility proof phone size | Noema | Ravi | atomic | 5 | transcript->PDF | unit | 7 | problems (r8) | 1 |
-| [PDF-RAISE10](pdf/PDF-RAISE10.md) | Review-edit a unit PDF to raise its honest score by about 10 | Ravi | Noema | atomic | 10 | transcript->PDF | unit | 8 | problems (r10) | 2 |
+| [PDF-RAISE10](pdf/PDF-RAISE10.md) | Review-edit a unit PDF to raise its honest score by about 10 | Ravi | Noema | atomic | 10 | transcript->PDF | unit | 9 | stale (r10) | 2 |
 | [PDF-FRESH-CHECK](pdf/PDF-FRESH-CHECK.md) | Independently score one exact PDF sha against the standards | Ravi | Noema | atomic | 10 | review | unit | 9 | accept (r10) | 3 |
-| [PDF-STAMP80](pdf/PDF-STAMP80.md) | Bring an honest-80 unit PDF to Hadi and record his stamp | Ravi | Noema | atomic | 6 | review | unit | 10 | accept (r10) | 0 |
+| [PDF-STAMP80](pdf/PDF-STAMP80.md) | Bring an honest-80 unit PDF to Hadi and record his stamp | Ravi | Noema | atomic | 6 | review | unit | 11 | stale (r10) | 0 |
 | [PDF-APPLY](pdf/PDF-APPLY.md) | Apply one feedback item | Noema | Ravi | atomic | 5 | transcript->PDF | unit | 6 | accept (r8) | 2 |
 | [PDF-FINAL100](pdf/PDF-FINAL100.md) | Take a Hadi-stamped unit PDF to a real 99 and record his final 100 | Ravi | Noema | atomic | 7 | review | unit | 11 | accept (r11) | 8 |
 
@@ -48,7 +48,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [BEAT-AUDIO-LINK](json/BEAT-AUDIO-LINK.md) | Link one beat's voice take and word timings | Ravi | Noema | atomic | 6 | assets->JSON | beat | 7 | accept (r8) | 0 |
 | [UNIT-AUDIO-FEEL](json/UNIT-AUDIO-FEEL.md) | Set the unit's pauses by ear for rhythm | Ravi | Noema | atomic | 10 | assets->JSON | unit | 8 | accept (r9) | 2 |
 | [UNIT-AUDIO-PASS](json/UNIT-AUDIO-PASS.md) | Own one unit's audio line to an audio-only unit | Ravi | Noema | composite | 7 | assets->JSON | unit | 7 | accept (r5) | 3 |
-| [UNIT-FILL-PDF](json/UNIT-FILL-PDF.md) | Fill unit visual from PDF | Noema | Ravi | atomic | 9 | assets+PDF->JSON | unit | 7 | stale (r9) | 0 |
+| [UNIT-FILL-PDF](json/UNIT-FILL-PDF.md) | Fill unit visual from PDF | Noema | Ravi | atomic | 9 | assets+PDF->JSON | unit | 7 | problems (r10) | 0 |
 | [UNIT-TRANSITION](json/UNIT-TRANSITION.md) | Unit transition carry in/out | Noema | Ravi | atomic | 6 | assets+PDF->JSON | unit | 5 | accept (r5) | 2 |
 | [SCENE-FILL](json/SCENE-FILL.md) | Fill one scene: beat range, background state, camera and motion | Ravi | Noema | atomic | 9 | assets+PDF->JSON | scene | 7 | accept (r6) | 4 |
 | [UNIT-SYNC-PDF](json/UNIT-SYNC-PDF.md) | Sync unit JSON vs PDF diff | Noema | Ravi | composite | 8 | assets+PDF->JSON | unit | 6 | accept (r8) | 1 |
