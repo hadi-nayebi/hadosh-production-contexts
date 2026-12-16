@@ -62,7 +62,9 @@ PRODUCERS = {  # explicit whitelist per medium (Noema ASSET-PLAN r3):
     "data": {"DATA-FIND"}}
 NON_TYPES = {"TEMPLATE", "ASSIGNMENT", "README", "LIFECYCLE"}
 CITE = re.compile(r"^(p[1-9]\d*\.[1-9]\d*|cue:[A-Za-z0-9_.-]+)$")  # canonical: p3.2, never p03.02
-ROW_KEYS = {"id", "medium", "role", "cite", "producer", "reuse", "depends", "occurrence"}
+ROW_KEYS = {"id", "medium", "role", "cite", "producer", "reuse", "depends", "occurrence",
+            "flag_reason"}
+FLAG_REASONS = {"consistency", "motion", "background-once"}  # D40 (Hadi 16:24, n-2230)
 EDIT_KEYS = {"operation", "anchor_x", "anchor_y", "sticker"}  # IMG-EDIT rows only
 EDIT_OPS = {"cutout", "cleanup", "crop"}  # IMG-EDIT's one named operation
 MODIFIERS = {"BL-MATERIAL", "BL-LIGHT-CAMERA", "BL-ANIMATE", "VID-EDIT", "MG-RIG",
@@ -89,7 +91,8 @@ def load_strict(path):
 
 
 EMPTY_REASONS = {"score-page", "appendix", "repeat", "blank"}
-def check(plan, registry, catalog_ids, expect=None, bounds=None, row_shape="occurrence"):
+def check(plan, registry, catalog_ids, expect=None, bounds=None, row_shape="occurrence",
+          require_flag_reason=False):
     unique = row_shape == "unique"
     if not isinstance(plan, dict):
         return "plan is not an object"
@@ -140,6 +143,14 @@ def check(plan, registry, catalog_ids, expect=None, bounds=None, row_shape="occu
             return f"{rid}: medium {r.get('medium')!r} not in {sorted(MEDIA)}"
         if not isinstance(r.get("role"), str) or not r["role"].strip():
             return f"{rid}: role is not a non-empty string"
+        # D40: the asset layer's core job is reducing inconsistency; each
+        # row names why it must be independent. Optional until ASSET-PLAN
+        # v21 flips --require-flag-reason on (v20 copies in flight).
+        if "flag_reason" in r and r["flag_reason"] not in FLAG_REASONS:
+            return (f"{rid}: flag_reason {r['flag_reason']!r} not in "
+                    f"{sorted(FLAG_REASONS)} (D40)")
+        if require_flag_reason and "flag_reason" not in r:
+            return f"{rid}: flag_reason missing (D40, --require-flag-reason)"
         if unique:
             # v20: one row per unique asset; a second medium+role row is
             # the per-occurrence shape that diverged 61 vs 556 (r-1081).
@@ -884,8 +895,19 @@ def selftest():
       "walked panel uncited and not declared empty refused (v20)")
     t(check(uplan, reg, catalog_ids(d), bounds=ub) is not None,
       "unique-shape header refused under legacy occurrence shape (v20)")
-    print(f"plan_check selftest {ok}/154")
-    return 0 if ok == 154 else 3
+    # D40 flag_reason plants (Hadi 16:24, n-2230)
+    t(check(dict(uplan, assets=[dict(urow, flag_reason="background-once")]),
+            reg, catalog_ids(d), bounds=ub, row_shape="unique",
+            require_flag_reason=True) is None,
+      "flag_reason background-once accepted under require (D40)")
+    t(check(dict(uplan, assets=[dict(urow, flag_reason="banana")]),
+            reg, catalog_ids(d), bounds=ub, row_shape="unique") is not None,
+      "flag_reason free-text refused, closed enum (D40)")
+    t(check(uplan, reg, catalog_ids(d), bounds=ub, row_shape="unique",
+            require_flag_reason=True) is not None,
+      "missing flag_reason refused under --require-flag-reason (D40)")
+    print(f"plan_check selftest {ok}/157")
+    return 0 if ok == 157 else 3
 
 
 def note_rows(path, n):
@@ -1298,6 +1320,8 @@ def main(a):
     for x in it:
         if x.startswith("--expect-"):
             expect[x[9:].replace("-", "_")] = next(it, "")
+        elif x == "--require-flag-reason":
+            opts[x] = "1"
         elif x in ("--pdf-pages", "--panels-per-page", "--beat-ids", "--note",
                    "--pdf-file", "--transcript-file", "--job-file",
                    "--claimed-head", "--standards-file", "--row-shape"):
@@ -1360,7 +1384,8 @@ def main(a):
             print(f"REFUSED standards file missing/unreadable: {e}"); return 3
     if not bad:
         bad = check(plan, registry, catalog_ids(pos[2]), expect or None, bounds,
-                    row_shape=opts.get("--row-shape", "occurrence"))
+                    row_shape=opts.get("--row-shape", "occurrence"),
+                    require_flag_reason="--require-flag-reason" in opts)
     if not bad and "--note" in opts:
         bad = note_rows(opts["--note"], len(plan["assets"]))
     if not bad:

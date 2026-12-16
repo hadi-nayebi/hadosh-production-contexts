@@ -1,1 +1,133 @@
-{"_about":"Next-input fills authored ahead by leads/sprint, consumed by lane_wake mint-on-claim (claim tops each side to >=2 open test instances). Entry: {type, fill} with fill in jobs.mint shape, run_kind test, instance_id <TYPE>-<scope>-<side>-R<n>. No entry = picker mints nothing and logs why; inputs are never guessed.","queue":[]}
+{
+ "_about": "Next-input fills authored ahead by leads/sprint, consumed by lane_wake mint-on-claim (claim tops each side to >=2 open test instances). Entry: {type, fill} with fill in jobs.mint shape, run_kind test, instance_id <TYPE>-<scope>-<side>-R<n>. No entry = picker mints nothing and logs why; inputs are never guessed.",
+ "queue": [
+  {
+   "type": "ASSET-PLAN",
+   "fill": {
+    "source": [
+     {
+      "path": "plans/context/units/unit-03-APPROVED-v5.pdf",
+      "sha": "6782d2d6e680a8931972b84bbcd37d135ca9d143"
+     },
+     {
+      "path": "plans/context/assets/registry.json",
+      "sha": "6d749a9293f2cdcee8b4a08b4045fccea0d5eeea"
+     },
+     {
+      "path": "plans/context/compartments/unit-03.json",
+      "sha": "e28a7417aad4d08f7a0e44b238c1f9f65700c62f"
+     },
+     {
+      "path": "plans/context/STANDARDS.draft.json",
+      "sha": "903f9070b37e40fd317949a1bc73db23c023922d"
+     }
+    ],
+    "scope": {
+     "video": "section-zero",
+     "unit": "unit-03",
+     "segment": "",
+     "scene": "",
+     "beat": ""
+    },
+    "target_paths": [],
+    "may_create_paths": [
+     "/unit",
+     "/pdf_sha",
+     "/registry_sha",
+     "/transcript_sha",
+     "/assets",
+     "/panels_walked",
+     "/empty_panels"
+    ],
+    "depends_on_instances": [],
+    "unit_pdf": "plans/context/units/unit-03-APPROVED-v5.pdf",
+    "unit_transcript": "plans/context/compartments/unit-03.json",
+    "asset_registry": "plans/context/assets/registry.json",
+    "unit": "unit-03",
+    "pdf_sha": "550d38bdc5010941",
+    "registry_sha": "eb9689f4e89f0b8b",
+    "transcript_sha": "8b4b848a69289e5c",
+    "pdf_pages": 19,
+    "standards_file": "plans/context/STANDARDS.draft.json",
+    "panels_per_page": 4,
+    "beat_ids": "B022,B023,B024,B025,B026,B027,B028,B029,B030,B031,B032,B033,B034,B035,B035.1,B036",
+    "instance_id": "ASSET-PLAN-U3-ravi-R22",
+    "objective": "ASSET-PLAN v20 test round 22 ravi mint-ahead (sprint 1632, mint_queue empty, ravi-builder claimable 0, Context 1629 picked none): same pinned unit-03 input as ASSET-PLAN-U3-ravi-R18; CLAIMABLE lane pick, no hand run; ask Noema copy-mint unit-03 R22 same pins; rows may carry D40 flag_reason (consistency|motion|background-once), plan_check validates it",
+    "target_files": [
+     "plans/job_instances/ASSET-PLAN-U3-ravi-R22/asset_plan.json",
+     "plans/job_instances/ASSET-PLAN-U3-ravi-R22.md",
+     "plans/hq/inbox_ravi/ASSET-PLAN-U3-ravi-R22-submit.md"
+    ],
+    "asset_plan": "plans/job_instances/ASSET-PLAN-U3-ravi-R22/asset_plan.json",
+    "lead_inbox": "inbox_ravi",
+    "side": "ravi",
+    "run_kind": "test",
+    "priority": 6
+   }
+  },
+  {
+   "type": "ASSET-PLAN",
+   "fill": {
+    "source": [
+     {
+      "path": "plans/context/units/unit-04-APPROVED-v7.pdf",
+      "sha": "706cbec7149886cda5eea1fecb4657dc37e8ca79"
+     },
+     {
+      "path": "plans/context/assets/registry.json",
+      "sha": "6d749a9293f2cdcee8b4a08b4045fccea0d5eeea"
+     },
+     {
+      "path": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
+      "sha": "d69ac59501487d46cd37bf0628a1c75f516fa998"
+     },
+     {
+      "path": "plans/context/STANDARDS.draft.json",
+      "sha": "903f9070b37e40fd317949a1bc73db23c023922d"
+     }
+    ],
+    "scope": {
+     "video": "section-zero",
+     "unit": "unit-04",
+     "segment": "",
+     "scene": "",
+     "beat": ""
+    },
+    "target_paths": [],
+    "may_create_paths": [
+     "/unit",
+     "/pdf_sha",
+     "/registry_sha",
+     "/transcript_sha",
+     "/assets",
+     "/panels_walked",
+     "/empty_panels"
+    ],
+    "depends_on_instances": [],
+    "unit_pdf": "plans/context/units/unit-04-APPROVED-v7.pdf",
+    "unit_transcript": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
+    "asset_registry": "plans/context/assets/registry.json",
+    "unit": "unit-04",
+    "pdf_sha": "f9f8d28dd1d788b0",
+    "registry_sha": "eb9689f4e89f0b8b",
+    "transcript_sha": "e086e795e688f7f1",
+    "pdf_pages": 29,
+    "standards_file": "plans/context/STANDARDS.draft.json",
+    "panels_per_page": 4,
+    "beat_ids": "B036,B037,B038,B039,B040,B041,B042,B043,B044,B045,B046,B047,B048",
+    "instance_id": "ASSET-PLAN-U4-ravi-R23",
+    "objective": "ASSET-PLAN v20 test round 23 ravi mint-ahead (sprint 1632, mint_queue empty, ravi-builder claimable 0, Context 1629 picked none): same pinned unit-04 input as ASSET-PLAN-U4-ravi-R14; CLAIMABLE lane pick, no hand run; ask Noema copy-mint unit-04 R23 same pins; rows may carry D40 flag_reason (consistency|motion|background-once), plan_check validates it",
+    "target_files": [
+     "plans/job_instances/ASSET-PLAN-U4-ravi-R23/asset_plan.json",
+     "plans/job_instances/ASSET-PLAN-U4-ravi-R23.md",
+     "plans/hq/inbox_ravi/ASSET-PLAN-U4-ravi-R23-submit.md"
+    ],
+    "asset_plan": "plans/job_instances/ASSET-PLAN-U4-ravi-R23/asset_plan.json",
+    "lead_inbox": "inbox_ravi",
+    "side": "ravi",
+    "run_kind": "test",
+    "priority": 6
+   }
+  }
+ ]
+}
