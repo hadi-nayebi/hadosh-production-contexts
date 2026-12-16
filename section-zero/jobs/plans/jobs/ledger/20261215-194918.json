@@ -1,0 +1,22 @@
+[
+ {
+  "job_id": "TLDR-1942a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PUBLISH-PACK.review.v7.lock",
+   "job_types/_claims/locks/UNIT-SYNC-PDF.review.v6.lock",
+   "job_types/_reviews/PUBLISH-PACK-ravi-r7.md",
+   "job_types/_reviews/UNIT-SYNC-PDF-ravi-r8.md",
+   "jobs/ctx/TLDR-1942a.md"
+  ],
+  "deletes": [],
+  "lines_added": 68,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PUBLISH-PACK r7 verified accept + UNIT-SYNC-PDF r8 agree/verified accept (n-1930)",
+  "enqueued_at": 1797382091.5418952
+ }
+]
