@@ -1,0 +1,39 @@
+session_id: ctx-20261216-1202-3ae7b66e
+12:02:21 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls -t plans/hq/lane_tldr/Context/*.md | head -20
+12:02:23 step 1 EXIT 0 fresh fetch done, previous TLDR listed
+12:02:26 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-1159.md; cat plans/hq/lane_tldr/Context/20261216-1156-resp.md
+12:02:26 step 2 EXIT 0 previous TLDR 1159 picked none, no resp file yet (one wake)
+12:02:32 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1202 --side ravi --claim
+12:02:51 step 3 EXIT 0 lane_wake output in scratch
+12:02:55 step 4 RUN read history files + instance + draft
+12:02:55 step 4 EXIT 0 history+instance read
+12:03:01 step 5 RUN tail instance; cat draft; cat S3 pages; cat provenance P9 P10
+12:03:01 step 5 EXIT 0 fills draft example provenance read
+12:03:06 step 6 RUN sha256sum sources prompt image transcript; file images
+12:03:06 step 6 EXIT 0 hashes match mint pins and provenance prompt/image shas
+12:03:15 step 7 RUN read S3 submit note shape; mkdir instance dir; write pages.json and submit note
+12:03:15 DECIDE bold town/leaning/bias keywords, words verbatim, axis [] exact, silent [] both lettered, skill pinned f563cd7b
+12:03:15 step 7 EXIT 0 pages.json and submit note written
+12:03:18 step 8 RUN run 4 instance deliverable checks from front matter
+12:03:25 step 8 EXIT 0 deliverable checks run (see counts)
+12:03:32 step 9 RUN diagnose lettering check failure
+12:03:33 step 9 EXIT 0 lettering check printed
+12:03:36 step 10 RUN lettering subchecks verbatim and hash-object
+12:03:36 step 10 EXIT 0 subcheck results above
+12:03:39 step 11 RUN grep transcript_sha U13 SEG-IMAGE instances; grep lifecycle/claimed
+12:03:39 step 11 EXIT 0 sibling transcript_sha compared
+12:03:44 step 12 RUN grep BLOCKED TLDR examples; jobs.py --help seal/block
+12:03:44 step 12 EXIT 0 blocked seal route checked
+12:03:47 step 13 RUN jobs.py seal --help; grep -R submitted none BLOCKED lane_tldr
+12:03:47 step 13 EXIT 0 seal help read
+12:03:58 step 14 RUN grep jobs.py state BLOCKED usage in lane logs
+12:03:58 step 14 EXIT 0 state route confirmed
+12:03:58 BLOCKED step 8 lettering check transcript_sha sha256 vs git hash-object, mint fill, not hand-edited
+12:04:08 step 15 RUN amend submit note BLOCKED cause; jobs.py state PDF-SEG-IMAGE-U13S4-ravi-PROD BLOCKED --note transcript_sha mint sha256 vs git hash-object check; also unlogged reads: S3 submit shape, TestB 1003 blocked TLDR, state --help
+12:04:08 step 15 EXIT 0 instance BLOCKED via engine
+12:04:18 step 16 RUN write TLDR 20261216-1202.md; run OPS-LANE-TLDR v11 deliverable checks
+12:04:18 step 17 RUN jobcommit TLDR-1202 instance pages submit TLDR session log --author ravi
+12:04:18 step 16 EXIT 0 TLDR written, OPS checks run above
+12:04:25 UNCLEAR step 16 OPS check parse split on --- inside check; reparse by line-boundary front matter
+12:04:29 step 16 EXIT 0 OPS-LANE-TLDR checks 2/2 exit 0 after reparse; TLDR session UNCLEAR corrected to 1
+12:04:34 step 17 EXIT 0 jobcommit queued TLDR-1202 (see output)

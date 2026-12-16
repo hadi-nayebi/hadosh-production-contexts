@@ -96,8 +96,9 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U13S4-ravi-PROD
 type_version: 11
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: transcript_sha minted sha256 891091586b0b068682b802edec3de8a8dee53aabd6b800b49771fd1f278d3d3f but lettering check compares git hash-object 488d3f029de7db0a78ede58e71da295b69a67f91; mint fix then
+  reactivate
 objective: 'PDF-SEG-IMAGE production unit-13 S4: place panels P9, P10 and letter balloons from DONE draft + DONE panel images'
 source:
 - path: plans/job_instances/PDF-SEG-DRAFT-U13S4-ravi-PROD/draft.json
@@ -154,9 +155,12 @@ history:
 - 2026-12-16T17:00:48+00:00 PLANNED->PENDING minted
 - 2026-12-16T17:01:01+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T17:02:50+00:00 CLAIMABLE->CLAIMED by Context-1202
+- 2026-12-16T17:04:08+00:00 CLAIMED->BLOCKED transcript_sha minted sha256 891091586b0b068682b802edec3de8a8dee53aabd6b800b49771fd1f278d3d3f but lettering check compares git hash-object 488d3f029de7db0a78ede58e71da295b69a67f91;
+  mint fix then reactivate
 kill_at: '2026-12-16T17:22:50+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
+held_since: '2026-12-16T17:04:08+00:00'
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

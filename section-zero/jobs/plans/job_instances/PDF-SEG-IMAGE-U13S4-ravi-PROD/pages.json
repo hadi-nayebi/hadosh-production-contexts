@@ -1,0 +1,57 @@
+{
+  "segment": "S4",
+  "panel_ids": [
+    "P9",
+    "P10"
+  ],
+  "panel_count": 2,
+  "panel_images": [
+    {
+      "panel_id": "P9",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S4P9-noema-PROD/P9.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S4P9-noema-PROD/P9.provenance.txt",
+      "prompt_sha": "f7e69a0931d47fa97f83b33215a7c0c9502cff10c5a931952df05540fb9311b1",
+      "image_sha": "11e4db092cd70229bfb5b6fb1e6a6159b99bf4b46ec6e7e5ea10712bb0f9145b"
+    },
+    {
+      "panel_id": "P10",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S4P10-noema-PROD/P10.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S4P10-noema-PROD/P10.provenance.txt",
+      "prompt_sha": "ee82dad4a33f8deac55b18699643e87e26985aa911160f122d172d620427f04e",
+      "image_sha": "c2280c73b4cd08893f77d78dd904e0b536bf599b2a65a32b93c33fb1208baaa7"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P9",
+        "P10"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P9",
+          "lettering": "Why **town**, and not village? Bank still carries everything the model has read about it."
+        },
+        {
+          "panel_id": "P9",
+          "lettering": "If bank shows up more often in pages about towns than about villages, that **leaning** comes along."
+        },
+        {
+          "panel_id": "P10",
+          "lettering": "It's a **bias**, baked in from the text it learned from."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P9",
+          "labels": []
+        },
+        {
+          "panel_id": "P10",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

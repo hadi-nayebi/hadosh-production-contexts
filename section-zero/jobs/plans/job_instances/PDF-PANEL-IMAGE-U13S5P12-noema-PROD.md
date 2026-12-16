@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U13S5P12-noema-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P12 image for Unit 13 S5 from DONE PDF-SEG-DRAFT-U13S5-ravi-PROD draft; graduated type, odd-unit Noema scope, mint-ahead by queueR244 after upstream chat-window fix
   r-1035 (lanes x2 depth) so Execute/Forward never idle picked-none; CLAIMABLE for lane pick, not a star round, no hand run
@@ -134,10 +134,20 @@ history:
 - 2026-12-16T16:57:19+00:00 CLAIMABLE->CLAIMED by Execute-1152
 - 2026-12-16T16:58:44+00:00 CLAIMED->RUNNING
 - 2026-12-16T16:58:44+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-1152/repo/section-zero/jobs/P12.png 1920x1080 image_sha e9d8593ab63e prompt_sha d020ded57e5f provenance+submit note
+- 2026-12-16T17:04:13+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T17:04:13+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T17:07:19+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 seal_output: /home/hatch/workspace/lane-execute-1152/repo/section-zero/jobs/P12.png 1920x1080 image_sha e9d8593ab63e prompt_sha d020ded57e5f provenance+submit note
+reviewed_at: '2026-12-16T17:04:13+00:00'
+review_wait_minutes: 5.5
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'checks verbatim 3/3 exit 0 on fresh-git bytes (dims 1920x1080, content, still-ext; prompt_sha d020ded5 + image_sha e9d8593a bound, 5 provenance keys; note PASS); pixels 5 claims 0 wrong: dark
+    void, glowing tile sentence lengthens toward distant glow, threads sweep back/forth, bright new tile lands above sentence end, no readable text/single scene'
+  at: '2026-12-16T17:04:13+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
