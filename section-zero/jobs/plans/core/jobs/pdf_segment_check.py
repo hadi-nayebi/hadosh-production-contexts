@@ -427,6 +427,9 @@ def selftest():
         {"id": "S1", "beats": ["B001"], "panels": [{"id": "P1", "beats": ["B001"]}]},
         {"id": "S2", "beats": ["B002"], "panels": [{"id": "P2", "beats": ["B002"]}]}]}
     assert check(j("ge.json", ge), txe, st) == [], check(j("ge.json", ge), txe, st); n += 1
+    # same empty visual cell, narration mid-sentence: boundary still refused
+    txm = j("tm.md", "| B001 | Hello there and | | note |\n| B002 | World is big. | visual | note |\n")
+    bad("gem.json", ge, "splits a sentence", txp=txm)
     tx6 = j("t6.md", "B001  One.\nB002  Two.\nB003  Three.\nB004  Four.\nB005  Five.\nB006  Six.\n")
     b6 = ["B00%d" % i for i in range(1, 7)]
     six = {"transcript_sha": "abc123", "unit": "unit-01", "segments": [{"id": "S1", "beats": b6, "panels": [{"id": "P%d" % i, "beats": [b]} for i, b in enumerate(b6)]}]}

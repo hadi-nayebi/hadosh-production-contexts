@@ -629,3 +629,24 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
 - Rounds: U7 SEGMENT R4 both sides CLAIMABLE (ravi priority 10 picked
   next Context wake with --side ravi; noema hers), U6 CONTEXT/DRAFT R4
   HELD behind it. Stars unchanged 3/5 x3, OPS pair 0/5, graduated 0/98.
+
+### Status 2026-12-16 00:03 — TLDR v5, DRAFT r13 problems, U7 Ravi submitted
+- Context 2350 pair session-reviewed whole: picked PDF-SEGMENT-U7-ravi-R4
+  v16, own 2.1 min, 4 segments/12 panels unit-07, checks 3/3, SUBMITTED
+  landed; no SKIP/UNCLEAR/shortcut, history_read answered. F1 checker
+  BEAT_ROW empty-cell shaped the cut (fixed, selftest 183/183, Noema
+  verified n-1992); F2 rowless instance paths fixed+landed; F3 unit-07
+  transcript rows out of beat order (file order B066,B067,B068,B068.1,
+  B071,B076,B073,B075.1,B072,B078,B081,B082,B079) — downstream must not
+  read segment order as story order. HQ pointer landed as restated.
+- n-1991 TLDR r3 both owner-major (L3xI4, L3xI3), fixed v5 one bump
+  (duplicate bound lines refused; lifecycle/claimed_by front-matter
+  only), plants exit 1, honest 2350/2340 exit 0. n-1992: census 100
+  types (OPS pair rows 99/100), RESPOND r1 problems — fix claim held
+  noema/queueR116, skipped per claim rule.
+- PDF-SEG-DRAFT v12 review r13 verdict problems: axis_labels promised
+  to PDF-SEG-IMAGE which never names them (broken edge); axis gate
+  keyed only to ax(i|e)s. Owner Noema assesses.
+- Stars unchanged: SEGMENT/CONTEXT/DRAFT 3/5, OPS pair 0/5, graduated
+  0/100. U7-noema-R4 CLAIMABLE (her lane); CONTEXT/DRAFT R4 HELD for
+  unit-07 re-mint after segment star. Commits queued TLDR-2357a/b/c.

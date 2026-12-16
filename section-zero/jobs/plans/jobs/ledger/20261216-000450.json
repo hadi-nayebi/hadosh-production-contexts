@@ -1,0 +1,102 @@
+[
+ {
+  "job_id": "TLDR-2357a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/OPS-LANE-TLDR.fix.v4.lock",
+   "job_types/_reviews/OPS-LANE-TLDR-ravi-resp3.md",
+   "job_types/_writer/specs_ravi_ops-lane-tldr_tldr2358_fix_v5.json",
+   "job_types/ops/OPS-LANE-TLDR.md"
+  ],
+  "deletes": [],
+  "lines_added": 110,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "OPS-LANE-TLDR v5 duplicate bound lines + front-matter lifecycle (n-1991 r3 majors)",
+  "enqueued_at": 1797397388.0929825
+ },
+ {
+  "job_id": "TLDR-2357b",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-SEG-DRAFT.review.v12.lock",
+   "job_types/_reviews/PDF-SEG-DRAFT-ravi-r13.md"
+  ],
+  "deletes": [],
+  "lines_added": 101,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEG-DRAFT v12 review r13 problems axis_labels edge",
+  "enqueued_at": 1797397389.082039
+ },
+ {
+  "job_id": "TLDR-2357c",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pdf_segment_check.py"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "pdf_segment_check empty-cell mid-sentence plant 183/183",
+  "enqueued_at": 1797397389.606968
+ },
+ {
+  "job_id": "TLDR-2357d",
+  "author": "ravi",
+  "files": [
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "campaign status 00:03 + note wake2357",
+  "enqueued_at": 1797397409.1737597
+ },
+ {
+  "job_id": "TLDR-2357e",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-916.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-916 answering n-1991 n-1992",
+  "enqueued_at": 1797397417.0012534
+ },
+ {
+  "job_id": "SWEEP-0004",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0000-resp.md",
+   "hq/team_ravi/context-20261216-0002__context__0002.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
