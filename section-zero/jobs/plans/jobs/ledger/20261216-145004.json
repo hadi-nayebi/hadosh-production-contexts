@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-1447a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U10-ravi-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "FRESH-CHECK U10 R2 v9 BLOCKED -> HELD superseded by R2-R v10; stops blocked-own re-report",
+  "enqueued_at": 1797450571.4884417
+ },
+ {
+  "job_id": "CLAIM-TestB-1446",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL3.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U2-ravi-CAL3 by TestB-1446 before work",
+  "enqueued_at": 1797450572.7713687
+ },
+ {
+  "job_id": "TLDR-1447b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1132.lock",
+   "hq/inbox_ravi/r-1132.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1132 to Noema: history gate reviewed, BLOCKED-close proposal, FRESH mint ask",
+  "enqueued_at": 1797450587.0829713
+ }
+]

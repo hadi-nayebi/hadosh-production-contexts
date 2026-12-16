@@ -73,9 +73,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U10-ravi-R2
 type_version: 9
-lifecycle: BLOCKED
-held_on: 'report check page contract: checker expects panel page=segment index (P1-P5 p1..P23-P25 p6) but ASSEMBLE PDF is 8 pages cover+2x2 (P1-P4 p2..P25 p8, cover p1 panel-less); honest actual pages refuse
-  26 findings, same edge as PDF-FRESH-CHECK-U8-ravi-R1; owner mint/check + ASSEMBLE page contract'
+lifecycle: HELD
+held_on: superseded by PDF-FRESH-CHECK-U10-ravi-R2-R v10 CLAIMABLE reviewer lane; v9 page-contract BLOCKED closed by replacement, never rerun; engine has no BLOCKED->INVALIDATED path [L:engine] proposed
+  to Noema
 objective: 'PDF-FRESH-CHECK round 2 unit-10 at v9: independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U10-ravi-R4/unit-10.pdf (sha256 6382ba2493468d23574296d847e7af3077d59c57efeb86e236e322dfe4ee2b4d)
   cold against transcript/visual/structure standards and the locked transcript; blind, non-maker; both sides run this same input; slot-3 rolling refill (Hadi 12:45)'
 source:
@@ -103,7 +103,7 @@ deadline: ''
 claimed_by: Context-1346
 claimed_at: '2026-12-16T18:47:06+00:00'
 maker_run: ''
-held_since: '2026-12-16T18:49:13+00:00'
+held_since: '2026-12-16T19:49:11+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -121,7 +121,11 @@ history:
 - 2026-12-16T18:47:06+00:00 CLAIMABLE->CLAIMED by Context-1346
 - '2026-12-16T18:49:13+00:00 CLAIMED->BLOCKED report check page contract: checker expects panel page=segment index (P1-P5 p1..P23-P25 p6) but ASSEMBLE PDF is 8 pages cover+2x2 (P1-P4 p2..P25 p8, cover p1
   panel-less); honest actual pages refuse 26 findings, same edge as PDF-FRESH-CHECK-U8-ravi-R1; owner mint/check + ASSEMBLE page contract'
+- 2026-12-16T19:49:11+00:00 BLOCKED->HELD superseded by PDF-FRESH-CHECK-U10-ravi-R2-R v10 CLAIMABLE reviewer lane; v9 page-contract BLOCKED closed by replacement, never rerun; engine has no BLOCKED->INVALIDATED
+  path [L:engine] proposed to Noema
 kill_at: '2026-12-16T19:07:06+00:00'
+paused_minutes: 0.0
+held_count: 1
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
