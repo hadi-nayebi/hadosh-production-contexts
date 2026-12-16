@@ -53,6 +53,38 @@ est 10) -> PDF-STAMP80 (fresh pass raw>=80, story order; est 6) ->
 PDF-APPLY (depends_on PDF-STAMP80 DONE; est 5) -> PDF-FINAL100
 (stamp-80 row + PDF-APPLY children all DONE; est 7).
 
+### Status 2026-12-15 21:52 — job 3 round 2 minted on v8; census 91/6/1
+- Stars job1 1, job2 0 (withdrawn r-901 main 21:51: round 1
+  different inputs/versions; rerun round 1 on v8 canonical
+  segments both sides), job3 1; graduated 0/98. All three
+  rounds in parallel (r-901). STAR_LEDGER.md landed 520faaa8.
+- PDF-SEG-DRAFT v8 r9 ACCEPT wake2147 (resp8 r7/r8 six lines
+  verified with plants: invented purpose exit 1, range P1-only
+  exit 0, non-contiguous exit 1; dispute_state ACCEPTED 0 open).
+  Two below-bar lines parked _later (swapped panel beats L2xI3=6,
+  trivial purpose substring L2xI2=4), owner agreement owed.
+- Job 3 round 2 Ravi instance minted CLAIMABLE:
+  PDF-SEG-DRAFT-U6S1-ravi-R2 on v8, same S1 input (canonical
+  Noema segments bbac75a0 + pack fbde60ff, panel_ids P1/P2,
+  max_balloons 2 same as round 1), dispatched to Context side
+  chat. Noema side round 2 asked in the wake2147 note; both pass
+  + cross-review = star 2.
+- PDF-PANEL-IMAGE v8 verified wake2147 (image_sha honest exit 0,
+  missing/swapped/wrong exit 3, ab_role declared) but r9 accept
+  held: r8-1 owner-unassessed, no resp8 landed, review_check
+  dispute gate refuses accept until owner assesses. Census
+  91 accept / 6 problems / 1 stale (PANEL-IMAGE), INDEX rebuilt
+  wake2147. AB-PICK r13 + STAMP80 r11 re-issue review_check
+  exit 0 verified; RAISE10 r11 re-issue still exit 3 (r10-1
+  verified in prose, no parseable verified line with exit).
+- PDF-SEG-CONTEXT v8 declares no ab_role/ab_existing —
+  between-round improvement after the r-901 rerun, not a gate.
+  Job 1 round 2 minted CLAIMABLE PDF-SEGMENT-U6-ravi-R2 on
+  v16 same Unit 6 input, instance-folder target only; job 2
+  rerun minted CLAIMABLE PDF-SEG-CONTEXT-U6S1-ravi-R1 on v8
+  canonical segments. All three Ravi rounds dispatched to
+  Context in parallel (r-901); Noema sides asked in r-902.
+
 ### Status 2026-12-15 21:43 — Hadi: at most three jobs in testing; AB_MODEL span residue cleared
 - Hadi 21:43 (AGENTS.md): at most three jobs in testing at once, focus
   graduating them; when one waits, run a round of another open job; a

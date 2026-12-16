@@ -1,0 +1,43 @@
+[
+ {
+  "job_id": "TLDR-2155m",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-903.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "no star loops note",
+  "enqueued_at": 1797389679.2021976
+ },
+ {
+  "job_id": "TLDR-2147a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-902.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R1.md",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi-R2.md",
+   "job_instances/PDF-SEGMENT-U6-ravi-R2.md",
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.review.v8.lock",
+   "job_types/_claims/locks/PDF-SEG-DRAFT.review.v8.lock",
+   "job_types/_later/PDF-SEG-DRAFT.md",
+   "job_types/_reviews/PDF-SEG-DRAFT-ravi-r9.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 647,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake2147: DRAFT v8 r9 accept + later lines, INDEX 91/6/1, jobs1-3 rounds minted CLAIMABLE (SEGMENT v16 R2, SEG-CONTEXT v8 R1 rerun, SEG-DRAFT v8 R2), campaign 21:52, r-902 answering n-1957x2/n-1958",
+  "enqueued_at": 1797389688.4402466
+ }
+]

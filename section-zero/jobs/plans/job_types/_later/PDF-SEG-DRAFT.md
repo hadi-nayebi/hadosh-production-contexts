@@ -8,3 +8,8 @@ Score = L (likelihood a real instance hits it, 1–5) × I (impact, 1–5). Init
 Format: `- [L×I=score] class · why · source` then the finding text.
 
 _No DO LATER findings recorded yet._
+
+- [L2×I3=6] edge · panel-beat assignment binds sorted beats only, so swapped beats between panels seal; real worker swap is plausible but legibility/fresh-check downstream reads panels against the PDF · _reviews/PDF-SEG-DRAFT-ravi-r9.md wake2147
+  > PDF-SEG-DRAFT v8 — deliverable 1 binds each panel's beat_ids to that panel's beats in segments_file, not only the sorted union (planted P1/B058+P2/B057 exit 0)
+- [L2×I2=4] information flow · purpose binds as any context-pack substring, so a trivial purpose seals; impact is a weak brief line, not a wrong fact · _reviews/PDF-SEG-DRAFT-ravi-r9.md wake2147
+  > PDF-SEG-DRAFT v8 — purpose must equal a context-pack claim line (or its claim text), not any substring (planted purpose "arrow" exit 0)
