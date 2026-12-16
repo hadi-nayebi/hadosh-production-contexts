@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U8S1P2-ravi-R5
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'PANEL-IMAGE round 5 (star 5/5): panel P2 image for Unit 8 S1 from DONE PDF-SEG-DRAFT-U8S1-ravi-R5 draft (varied panel, R4 was U8S1 P1), same canonical input both sides; ravi side minted CLAIMABLE
   by queueR165 for lane pick'
@@ -120,6 +120,7 @@ priority: 10
 history:
 - 2026-12-16T07:51:41+00:00 PLANNED->PENDING minted
 - 2026-12-16T07:51:43+00:00 PENDING->CLAIMABLE inputs ready
+- '2026-12-16T07:55:53+00:00 CLAIMABLE->INVALIDATED duplicate R5 input: r-959 settled PANEL R5 on U9S1P1 DRAFT CONF brief; U8S1P2 pair minted queueR165 before r-959 read, unclaimed'
 kill_at: ''
 ---
 # PDF-PANEL-IMAGE — One generated panel image
