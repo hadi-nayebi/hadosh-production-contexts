@@ -1,0 +1,9 @@
+session_id: exec1852-1d0d6a97d90c
+RUN sync.py from lane-execute-1846 base exit 0 head 188801b022090c973e2ed7654109d2e27143fb2e fetch 20 sync-set five present
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Execute=builder exit 0
+RUN read previous 20261216-1849.md + 20261216-1849-resp.md accept exit 0
+RUN python3 plans/core/jobs/lane_wake.py --lane Execute --worker Execute-1852 --side noema --claim exit 3 NONE claimable
+RUN census job_instances exit 0 CLAIMABLE 4 all PDF-FRESH-CHECK reviewer (2 side:noema, 2 side:ravi)
+DECIDE picked none builder pool empty; reviewer work is Reviews lane, side:ravi never picked, worker never mints
+SKIP minting/routing/team post/HQ/voice/resp - agent or lead layer
+RUN write TLDR 20261216-1852.md + session log, deliverable checks, one commit, readback at remote head
