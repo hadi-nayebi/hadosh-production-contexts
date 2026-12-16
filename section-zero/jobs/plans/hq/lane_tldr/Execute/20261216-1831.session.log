@@ -1,0 +1,14 @@
+session_id: exec1831-abae29d78070
+RUN sync.py head abae29d780704a7d338fb675b132b45be1e23781 fetch 28 exit 0 (first attempt fetch-gate refused on stale 1740 base, rebased onto lane-execute-1828)
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Execute=builder exit 0
+RUN read previous Execute 1825+1828 TLDRs and 1828 resp accept exit 0
+DECIDE previous resps landed, claim allowed; fresh types v11/v12 over body v10/v9
+RUN lane_wake.py --lane Execute --worker Execute-1831 --side noema --claim exit 0 CLAIMED ASSET-ADOPT-U5T-noema-R4 kill_at 2026-12-16T23:43:28+00:00
+RUN read instance + history files (U4-noema-T2, U3T-noema-R2, 1807 resp/TLDR/log, _later/ASSET-ADOPT.md) exit 0
+SKIP MINT-ON-CLAIM type v6 != claimed v5, mint nothing; canonical registry.json untouched
+RUN fetch unit-05-APPROVED-v7.pdf by pinned blob sha, verify sha256 pdf+evidence, pdfinfo pages 37 bytes 20849056 exit 0
+RUN append one registry entry exact keys measured pages+bytes only, write submit note exit 0
+RUN deliverable checks verbatim registry_entry/diff_scope(BEFORE_DIR snapshot)/hq_note 3/3 exit 0
+RUN jobs.py seal ASSET-ADOPT-U5T-noema-R4 --output plans/context/assets/registry-test-noema.json exit 0 SUBMITTED own_minutes 0.9
+DECIDE measured pages+bytes exactly per objective queueR310, no panels key
+RUN push guard registry blob mismatch exit 2, local registry stale U1/U2/U3 vs remote pin U4 only; rebased append onto pinned remote registry, reran checks 3/3 exit 0

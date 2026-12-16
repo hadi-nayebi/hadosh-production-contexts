@@ -89,7 +89,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U5T-noema-R4
 type_version: 5
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSET-ADOPT v5 test round R4 (noema): adopt Hadi-approved unit-05 PDF plans/context/units/unit-05-APPROVED-v7.pdf into per-side test registry plans/context/assets/registry-test-noema.json as
   ADOPT-U5-APPROVED-PDF; evidence plans/context/units/unit-05/APPROVED.md names asset_path verbatim; same input both sides, mirror of ASSET-ADOPT-U5T-ravi-R4 (r-1260); test entries never merge into canonical
@@ -121,13 +121,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-1831
+claimed_at: '2026-12-16T23:33:28+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T23:34:22+00:00'
+own_minutes: 0.9
 attempts: 0
 registry_file: plans/context/assets/registry-test-noema.json
 plan_row: ADOPT-U5-APPROVED-PDF
@@ -149,7 +149,11 @@ completes_star_pair: true
 history:
 - 2026-12-16T23:25:07+00:00 PLANNED->PENDING minted
 - 2026-12-16T23:25:12+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T23:33:28+00:00 CLAIMABLE->CLAIMED by Execute-1831
+- 2026-12-16T23:34:22+00:00 CLAIMED->RUNNING
+- 2026-12-16T23:34:22+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-noema.json
+kill_at: '2026-12-16T23:43:28+00:00'
+seal_output: plans/context/assets/registry-test-noema.json
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry
