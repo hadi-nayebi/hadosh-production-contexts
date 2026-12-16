@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "TLDR-0110x",
+  "author": "ravi",
+  "files": [
+   "job_types/_explainers/PDF-SEG-CONTEXT/README.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEG-CONTEXT graduation explainer README (5/5, binaries via gh put-file)",
+  "enqueued_at": 1797401700.4210744
+ },
+ {
+  "job_id": "TLDR-0110y",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py"
+  ],
+  "deletes": [],
+  "lines_added": 108,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "fix F3 phantom: report ids mint done + legacy running report row queues, txt briefs rowless, planted REPORT-PHANTOM test; F2 cron text fixed in goal crons",
+  "enqueued_at": 1797401705.2111263
+ },
+ {
+  "job_id": "SWEEP-0115",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0110-resp.md",
+   "hq/team_ravi/context-20261216-0112__context__0112.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

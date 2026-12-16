@@ -1,3 +1,37 @@
+# PDF-SEG-CONTEXT graduation explainer — 5 of 5 stars (2026-12-16 01:12 EST)
+
+Supersedes the proven-2/98 checkpoint below (kept, not deleted). Second graduation, after PDF-SEGMENT.
+- Infographic: goal files/explainers/PDF-SEG-CONTEXT-graduation-20261216-0112.png (copy beside this file), 1800x3332
+- Audio: goal files/explainers/PDF-SEG-CONTEXT-graduation-20261216-0112.mp3, 3 min 32 s (211.8 s)
+- Maker: goal hidden_files/explainers/make_graduation.py (headings now facts-driven), facts facts/grad-PDF-SEG-CONTEXT.json
+- Source: fresh git muse/sz-jobs @1705d017 (fetched 01:10 EST). Noema's one-round opinion owed before Hadi sees it.
+
+## Facts and where each comes from
+| Fact | Value | Source (under section-zero/jobs/plans/) |
+|---|---|---|
+| Stars / graduated | 5/5, second of 100 (14 stars, 486 to go) | job_types/_plan_jobs/STAR_LEDGER.md (generated 06:03Z) |
+| Type version | v10 since 00:59 EST 12-16 (purpose line, after star 5) | job_types/pdf/PDF-SEG-CONTEXT.md + git log 814dc25e |
+| R1 Unit 6 S1 v8 | Ravi 12 claims/cites 2.0 min · Noema 12/12, 0.2 | job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R1 + -noema-r2 context_pack.md |
+| R2 Unit 6 S1 v9 | Ravi 12/12, 0.5 · Noema 12/12, 0.5 | …-ravi-R2 + -noema-round2 |
+| R3 Unit 6 S1 v9 | Ravi 12/12, 0.5 · Noema 12/12, 2.9 | …-ravi-R3 + -noema-round3 |
+| R4 Unit 7 S1 v9 | Ravi 11/11, 1.3 · Noema 10/10, 0.7 | …-U7S1-*-R4 |
+| R5 Unit 8 S1 v9 | Ravi 11/11, 1.1 · Noema 11/11, 0.6 | …-U8S1-*-R5 |
+| Worker minutes | 13.4 (5.3+1.0+3.4+2.0+1.7) | STAR_LEDGER.md Worker min |
+| First run to star 5 | 280.2 wall min ≈ 4.7 h (113.0+30.9+30.8+77.7+27.8) | STAR_LEDGER.md "Wall since prev star" summed |
+| Runs total | 16 instances (10 scoring, 2 HELD, 2 INVALIDATED, 2 early) | STAR_LEDGER.md "Open jobs now" + instance lifecycle |
+| Unit-name drift | v7 Ravi pack U6 vs Noema unit-06; v8 canonical gate 20:33 EST | git log fd736343; campaign draft |
+| v9 cause | scope mint fix (placeholders in check), 22:21 EST | git log 1c8ca56b |
+| Purpose divergence | R5 Ravi pack Purpose count 0, Noema 1; v10 requires exactly 1 | context_pack.md counts; type v10 r-933 line |
+| Path | R1-R3 claimed ravi-context/noema wakes (hand-sent); R4 Context-0020, R5 Context-0040 (lane) | instance claimed_by; hq/lane_tldr/Context/20261216-0020.md, -0040.md |
+| R5 Ravi stamps | claimed 05:40:50Z, submitted 05:41:57Z, 2/2 checks, agent accept | 20261216-0040.md + -resp.md |
+| Parked minors | embellishment L4xI2=8; standards subset L3xI2=6; carry/lookahead L2xI2=4 | job_types/_later/PDF-SEG-CONTEXT.md |
+| Standards header | T1-T4 + V1-V37 in R5 packs | U8S1 context_pack.md header |
+| Downstream now | SEG-DRAFT U7S1 R4 DONE both sides | job_instances/PDF-SEG-DRAFT-U7S1-*.md lifecycle |
+
+Not established: exact star-5 seal time (cross-review not stamped separately; ledger done EST 00:41 Ravi / 00:45 Noema).
+
+---
+
 # Job 2 explainer — PDF-SEG-CONTEXT (proven 2/98)
 
 For Hadi, after Noema's one round of second opinion (opinion, not a reject gate).

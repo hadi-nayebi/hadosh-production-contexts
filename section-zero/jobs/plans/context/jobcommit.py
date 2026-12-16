@@ -926,7 +926,7 @@ ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^hq/HADI_SHARED\.jsonl$'),  # Hadi 00:21: every Hadi message shared with Noema, ledger rowless
               re.compile(r'^plan/[A-Za-z0-9_./-]+\.md$'),
               re.compile(r'^job_instances/[^/]+\.md$'),
-              re.compile(r'^job_instances/[^/]+/(?!instance\.md$)[A-Za-z0-9_./-]+\.(?:json|md)$'),  # 2350 F2: instance deliverable (segments.json) rowless
+              re.compile(r'^job_instances/[^/]+/(?!instance\.md$)[A-Za-z0-9_./-]+\.(?:json|md|txt)$'),  # 2350 F2: instance deliverable rowless; txt = briefs/prompts (0100 F3: .txt briefs broke rowless, fell into phantom self-mint)
               re.compile(r'^hq/inbox_ravi/[A-Za-z0-9_.-]+-submit\.md$'),  # 2350 F2: submit note rowless
               re.compile(r'^(?!jobs/|job_instances/|context/B\d)[A-Za-z0-9_./-]+\.py$'))
 
@@ -963,6 +963,11 @@ def test_rowless():
     case('instance deliverable + submit note allowed', rowless_ok(
         ['job_instances/X-1.md', 'job_instances/X-1/segments.json',
          'hq/inbox_ravi/X-1-submit.md', 'hq/lane_tldr/Context/20261215-2350.md']))
+    case('instance txt briefs/prompts allowed (0100 F3 shape)', rowless_ok(
+        ['job_instances/X-1.md', 'job_instances/X-1/draft.json',
+         'job_instances/X-1/briefs/P1.txt', 'job_instances/X-1/briefs/P1.prompt.txt',
+         'hq/lane_tldr/Context/20261216-0100.md',
+         'hq/lane_tldr/Context/20261216-0100.session.log']))
     case('hq other refused', not rowless_ok(['hq/NUMBERS.json']))
     case('lane TLDR non-report refused', not rowless_ok(['hq/lane_tldr/Context/state.json']))
     case('job instance refused', not rowless_ok(['job_types/_reviews/X.md', 'job_instances/X-1/instance.md']))
@@ -972,6 +977,89 @@ def test_rowless():
     case('python under jobs/ refused', not rowless_ok(['jobs/tool.py']))
     case('noema inbox refused (hers, not ours)', not rowless_ok(['hq/inbox_noema/n-1.md']))
     case('path escaping plans/ refused', not rowless_ok(['../x.py']))
+    return ok
+
+
+REPORT_ID = re.compile(r'^(TLDR|LIAISON|MANIFESTO)-\d{4}[a-z]?$')
+
+def test_report_phantom():
+    """PHANTOM GATE (Context 0030 + 0100 F3, same mechanism twice): a
+    TLDR-<HHMM> call whose --files set was not rowless (0100: .txt briefs)
+    self-minted its report row status running, then hit the claimed/running
+    held-locally return: exit 0, files held in <row>.files, NOTHING in
+    QUEUE.jsonl -- caller read success, work never landed. Report ids are
+    checkpoint commits, not claimed jobs: every call must queue. Planted:
+    (1) self-mint shape queues on the first call, row done, no held file;
+    (2) a legacy running report row with held files queues and flushes them;
+    (3) a normal claimed job still holds locally (one commit at its end).
+    Temp tree + temp queue; claim_gate/seal validators stubbed (their own
+    planted tests cover them), zero GitHub, real QUEUE untouched."""
+    import types
+    global L, LOG
+    results = {}
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(os.path.join(d, 'jobs', 'ctx')); os.makedirs(os.path.join(d, 'hq'))
+        os.makedirs(os.path.join(d, 'context'))
+        open(os.path.join(d, 'hq', 'NUMBERS.json'), 'w').write('{}\n')  # non-rowless
+        open(os.path.join(d, 'hq', 'held.md'), 'w').write('# held\n')
+        old_L, old_LOG = L, LOG
+        old_q = (gitq.L, gitq.QD, gitq.QUEUE, gitq.LOCK)
+        L, LOG = d + '/', os.path.join(d, 'jobcommit.log')
+        gitq.L = d + '/'; gitq.QD = d + '/gitq/'
+        gitq.QUEUE = gitq.QD + 'QUEUE.jsonl'; gitq.LOCK = gitq.QD + 'QUEUE.lock'
+        stub_cg = types.ModuleType('claim_gate')
+        for _n in ('gate_landed_pending', 'gate_verdict_pending', 'gate_dup_review',
+                   'gate_expired_handoff', 'gate_dup_terminal', 'gate_consumer'):
+            setattr(stub_cg, _n, lambda *a, **k: [])
+        stub_sv = types.ModuleType('seal_validate'); stub_sv.validate = lambda line: []
+        old_mods = {k: sys.modules.get(k) for k in ('claim_gate', 'seal_validate')}
+        sys.modules['claim_gate'] = stub_cg; sys.modules['seal_validate'] = stub_sv
+        def queued():
+            if not os.path.exists(gitq.QUEUE): return []
+            return [json.loads(l) for l in open(gitq.QUEUE) if l.strip()]
+        try:
+            rc = main(['TLDR-9999', 'planted phantom shape', '--files', 'hq/NUMBERS.json',
+                       '--author', 'ravi'])
+            q = queued(); row = open(os.path.join(d, 'jobs', 'ctx', 'TLDR-9999.md')).read()
+            results['self_mint_queues'] = (rc == 0 and len(q) == 1
+                and 'hq/NUMBERS.json' in q[0]['files']
+                and 'jobs/ctx/TLDR-9999.md' in q[0]['files']
+                and fmval(row, 'status') == 'done'
+                and not os.path.exists(os.path.join(d, 'jobs', 'ctx', 'TLDR-9999.md.files')))
+            print('planted self-mint TLDR-9999 non-rowless:', 'QUEUED' if results['self_mint_queues'] else 'PHANTOM-BAD',
+                  'rc', rc, 'queue', len(q), 'status', fmval(row, 'status'))
+            jp = os.path.join(d, 'jobs', 'ctx', 'TLDR-9998.md')
+            now = datetime.datetime.now(ZoneInfo('America/New_York')).strftime('%Y-%m-%d %H:%M')
+            open(jp, 'w').write('---\nid: TLDR-9998\nfamily: TLDR\nstage: report\nstatus: running\n'
+                                'owner: ravi\nupdated: "%s"\nattempts: 1\n'
+                                'target_file: plans/hq/FOCUS.md\n---\nlegacy running report row\n' % now)
+            open(jp + '.files', 'w').write('hq/held.md\n')
+            rc = main(['TLDR-9998', 'planted legacy running', '--files', 'hq/NUMBERS.json',
+                       '--author', 'ravi'])
+            q = queued(); row = open(jp).read()
+            results['legacy_running_queues'] = (rc == 0 and len(q) == 2
+                and 'hq/held.md' in q[1]['files'] and 'hq/NUMBERS.json' in q[1]['files']
+                and fmval(row, 'status') == 'done' and not os.path.exists(jp + '.files'))
+            print('planted legacy running TLDR-9998:', 'QUEUED' if results['legacy_running_queues'] else 'PHANTOM-BAD',
+                  'rc', rc, 'queue', len(q), 'status', fmval(row, 'status'))
+            jp = os.path.join(d, 'jobs', 'ctx', 'PLANTED-CLAIMED.md')
+            open(jp, 'w').write('---\nid: PLANTED-CLAIMED\nfamily: GATE\nstage: work\nstatus: claimed\n'
+                                'owner: ravi\nupdated: "%s"\nattempts: 1\n'
+                                'target_file: plans/hq/FOCUS.md\n---\nplanted claimed\n' % now)
+            rc = main(['PLANTED-CLAIMED', 'planted progress', '--files', 'hq/NUMBERS.json',
+                       '--author', 'ravi'])
+            results['claimed_still_held'] = (rc == 0 and len(queued()) == 2
+                                             and os.path.exists(jp + '.files'))
+            print('planted claimed job progress:', 'HELD' if results['claimed_still_held'] else 'QUEUED-BAD',
+                  'rc', rc, 'queue', len(queued()))
+        finally:
+            L, LOG = old_L, old_LOG
+            gitq.L, gitq.QD, gitq.QUEUE, gitq.LOCK = old_q
+            for k, v in old_mods.items():
+                if v is None: sys.modules.pop(k, None)
+                else: sys.modules[k] = v
+    ok = all(results.values()) and len(results) == 3
+    print('REPORT-PHANTOM-TEST', 'PASS' if ok else 'FAIL')
     return ok
 
 
@@ -988,6 +1076,7 @@ def main(argv):
         ok = test_control_gate() and ok
         ok = test_delete_queue() and ok
         ok = test_rowless() and ok
+        ok = test_report_phantom() and ok
         print('jobcommit --test', 'PASS' if ok else 'FAIL')
         return 0 if ok else 1
     if argv == ['--test-binary-queue']:
@@ -1006,6 +1095,8 @@ def main(argv):
         return 0 if test_rowless() else 1
     if argv == ['--test-delete-queue']:
         return 0 if test_delete_queue() else 1
+    if argv == ['--test-report-phantom']:
+        return 0 if test_report_phantom() else 1
     if len(argv) < 2 or argv[0].startswith('-'):
         print(__doc__); return 1
     job_id, what = argv[0], argv[1]
@@ -1060,15 +1151,20 @@ def main(argv):
                 f'catalog/done (rowless): {what} ({len(e["files"])} files{_del}, depth {gitq.depth()})')
         open(LOG, 'a').write(line + '\n'); print(line)
         return 0
-    if not hits and re.match(r'^(TLDR|LIAISON|MANIFESTO)-\d{4}$', job_id):
+    if not hits and REPORT_ID.match(job_id):
         # Standing report jobs (2026-12-15): a TLDR/liaison/manifesto run has
         # no minted row, so its jobcommit always failed and its files stayed
         # local (runs 06:27, 07:12, 07:27, 07:42, 08:22). Mint the run's own
         # row here so the run's files land under its id like any other job.
+        # PHANTOM (Context 0030 + 0100 F3): minted status running, the row
+        # then hit the claimed/running held-locally return below -- exit 0,
+        # nothing in QUEUE.jsonl, caller read success. A report id is a
+        # checkpoint commit, not a claimed job with an end call coming:
+        # mint done so THIS call queues (test_report_phantom).
         jp = L + 'jobs/ctx/' + job_id + '.md'
         now = datetime.datetime.now(ZoneInfo('America/New_York')).strftime('%Y-%m-%d %H:%M')
         with open(jp, 'w') as fh:
-            fh.write('---\nid: %s\nfamily: %s\nstage: report\nstatus: running\n'
+            fh.write('---\nid: %s\nfamily: %s\nstage: report\nstatus: done\n'
                      'owner: ravi\nupdated: "%s"\nattempts: 1\n'
                      'target_file: plans/hq/FOCUS.md\n---\n'
                      'Standing report run; row minted by jobcommit itself.\n'
@@ -1113,6 +1209,15 @@ def main(argv):
         for _f in files: print('  ' + os.path.relpath(_f, L))
         for _r in delete_rels: print('  DELETE ' + _r)
         return 0
+    if REPORT_ID.match(job_id) and status in ('claimed', 'running', 'RUNNING', 'paused', 'PAUSED'):
+        # PHANTOM legacy rows (0030/0100 F3): a report row minted running by
+        # the old self-mint (or flipped back) must not hold this call locally
+        # with exit 0 and an empty queue. Report ids queue at every call:
+        # flip to done and fall through to enqueue (held .files flush below).
+        jt = re.sub(r'^status:.*$', 'status: done', jt, count=1, flags=re.M)
+        open(jp, 'w').write(jt); normalize(jp, beats); jt = open(jp).read()
+        stage, status = fmval(jt, 'stage') or '?', fmval(jt, 'status') or '?'
+        print(f'jobcommit: {job_id} report row was claimed/running - flipped done so this call queues (phantom guard)')
     if status in ('claimed', 'running', 'RUNNING', 'paused', 'PAUSED'):
         # Hadi 18:47: ONE commit per job, at its end. Claim/progress steps stay local (the claim lock
         # above still protects first-claim-wins); the end call enqueues every file the job touched.
