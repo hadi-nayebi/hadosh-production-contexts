@@ -97,7 +97,7 @@ instance_id: PDF-SEGMENT-U7-ravi-R4
 side: ravi
 priority: 10
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Job 1 round 4 (star 4/5 attempt) on PDF-SEGMENT v16: segment unit-07 locked transcript, new real input per vary-input ruling Hadi 23:28 (round 4 = unit-07, never same unit twice; output kept
   as real draft, reaches Hadi only after Unit 6 stamped), instance-folder target only (canonical segments refused under ab_existing); Ravi side, Context TLDR worker picks CLAIMABLE'
@@ -139,9 +139,17 @@ history:
 - 2026-12-16T04:50:41+00:00 CLAIMABLE->CLAIMED by Context-2350
 - 2026-12-16T04:52:48+00:00 CLAIMED->RUNNING
 - 2026-12-16T04:52:48+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json
+- 2026-12-16T05:02:35+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T05:02:35+00:00 IN_REVIEW->DONE
 held_count: 0
 kill_at: '2026-12-16T05:10:41+00:00'
 seal_output: plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'queueR117 cross-review: deliverable checks verbatim 3/3 exit 0; sample 5 claims vs locked transcript 0/5 wrong (S1 map/pair, S2 material split, S3 pull-back steps kinds origin, P7 consolidation,
+    S4 axes families concept space)'
+  at: '2026-12-16T05:02:35+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

@@ -97,7 +97,7 @@ instance_id: PDF-SEGMENT-U7-noema-R4
 side: noema
 priority: 20
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: standards injection fixed in lane_wake (pinned STANDARDS source, bare groups, validate before claim); reactivating with that change
 objective: 'Job 1 round 4 (star 4/5 attempt) on PDF-SEGMENT v16: segment unit-07 locked transcript, new real input per vary-input ruling Hadi 23:28, same canonical input as Ravi side; instance-folder target
   only; Noema side, lane picks CLAIMABLE'
@@ -125,13 +125,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: noema-queueR117
+claimed_at: '2026-12-16T05:01:32+00:00'
 maker_run: ''
 held_since: '2026-12-16T04:46:33+00:00'
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T05:02:13+00:00'
+own_minutes: 0.7
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -143,9 +143,13 @@ history:
   segmentation'
 - 2026-12-16T04:46:33+00:00 BLOCKED->HELD standards injection fixed in lane_wake (pinned STANDARDS source, bare groups, validate before claim); reactivating with that change
 - 2026-12-16T04:46:33+00:00 HELD->CLAIMABLE
-kill_at: ''
+- 2026-12-16T05:01:32+00:00 CLAIMABLE->CLAIMED by noema-queueR117
+- 2026-12-16T05:02:13+00:00 CLAIMED->RUNNING
+- 2026-12-16T05:02:13+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U7-noema-R4/segments.json
+kill_at: '2026-12-16T05:21:32+00:00'
 held_count: 1
 paused_minutes: 0.0
+seal_output: plans/job_instances/PDF-SEGMENT-U7-noema-R4/segments.json
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

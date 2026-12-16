@@ -1,0 +1,15 @@
+{
+ "transcript_sha": "b7665d70ee2bad3d31558c253ffbe3f121569a40",
+ "unit": "unit-07",
+ "segments": [
+  {"id": "S1", "beats": ["B066", "B067", "B068", "B068.1"],
+   "panels": [{"id": "P1", "beats": ["B066"]}, {"id": "P2", "beats": ["B067"]}, {"id": "P3", "beats": ["B068", "B068.1"]}],
+   "consolidations": [{"panel": "P3", "beats": ["B068", "B068.1"], "why": "material axis rises and homes re-sort in one motion"}]},
+  {"id": "S2", "beats": ["B071", "B076", "B073", "B075.1"],
+   "panels": [{"id": "P4", "beats": ["B071"]}, {"id": "P5", "beats": ["B076"]}, {"id": "P6", "beats": ["B073"]}, {"id": "P7", "beats": ["B075.1"]}],
+   "consolidations": []},
+  {"id": "S3", "beats": ["B072", "B078", "B081", "B082", "B079"],
+   "panels": [{"id": "P8", "beats": ["B072", "B078"]}, {"id": "P9", "beats": ["B081"]}, {"id": "P10", "beats": ["B082"]}, {"id": "P11", "beats": ["B079"]}],
+   "consolidations": [{"panel": "P8", "beats": ["B072", "B078"], "why": "both clusters and describing axes meet at one origin"}]}
+ ]
+}
