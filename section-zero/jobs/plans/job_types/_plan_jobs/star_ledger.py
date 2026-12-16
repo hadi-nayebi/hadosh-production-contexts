@@ -338,7 +338,14 @@ def build(attempts_by_job, versions_by_job, reviews_by_job, now, load=None, tota
                  'wall_since_prev_min': mins(prev_t, r['end'])}
             stars.append(s); prev_t = r['end']
         cur_v = max(vfirst) if vfirst else None
-        pending_v = sorted(v for v, t in vfirst.items() if prev_t and t and t > prev_t)
+        # A version a star/confirmation round ran is proven, never "since last star":
+        # vfirst is first-seen-in-git, so a type file landing late put the confirmation
+        # version itself in this list (SEGMENT [16], DRAFT [14] at 2026-12-16 03:44)
+        # and the production gate refused every graduated job.
+        proven_v = {int(r[side]['version']) for r in rds if r['result'] == 'star'
+                    for side in ('ravi', 'noema') if str(r[side]['version']).isdigit()}
+        pending_v = sorted(v for v, t in vfirst.items()
+                           if prev_t and t and t > prev_t and v not in proven_v)
         jobs.append({'job': num, 'type': typ, 'first_mint': first_mint.isoformat() if first_mint else None,
                      'runs': [{'instance': a['instance'], 'side': a['side'], 'version': a['version'],
                                'lifecycle': a['lifecycle'], 'own_minutes': a['own_minutes'],
@@ -616,6 +623,12 @@ def selftest():
     check('D19 lane-pair skill confirmation -> graduated', Lc['totals']['graduated'], 1)
     check('D19 confirmation is not a sixth star (wake0207)',
           (Lc['totals']['stars'], len(Lc['jobs'][0]['stars'])), (5, 5))
+    # confirmation version first seen in git AFTER the round (type file landed late,
+    # SEGMENT v16 2026-12-16 03:44) is proven, not pending; a later bump still is
+    Lp = build({'T': conf}, {'T': {5: ts('2026-12-16T04:55:00Z'), 6: ts('2026-12-16T04:56:00Z')}},
+               {}, ts('2026-12-16T05:00:00Z'))
+    check('confirmation version never versions_since_last_star; bump is',
+          Lp['jobs'][0]['versions_since_last_star'], [6])
     bad = five + [A('T-ravi-c1', '5', 'c', '2026-12-16T04:50:00Z', 'noema', by='Context-0450', skill='abc'),
                   A('T-noema-c1', '5', 'c', '2026-12-16T04:51:00Z', 'ravi', by='noema-queueR142', skill='abc')]
     check('D19 main-claimed confirmation refused', build({'T': bad}, {'T': {}}, {}, ts('2026-12-16T05:00:00Z'))['totals']['graduated'], 0)

@@ -1,0 +1,27 @@
+session_id: prod-worker-20261216-0402-4adc
+04:02:16 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+04:02:20 step 1 EXIT 0 fresh head 340e5e3e batch 04:01:38
+04:02:35 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md v10 + previous Production 0359 TLDR/resp (resp present)
+04:02:35 step 2 EXIT 0 previous response present, claim allowed
+04:02:46 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0402 --side ravi --run-kind production --claim
+04:03:40 step 3 EXIT 0 lane_wake production claim (see TLDR picked line)
+04:03:51 step 4 RUN read HISTORY files + instance + transcript + source sha verify
+04:04:34 step 4 EXIT 0 sources hash-match pinned shas, unit-07, 13 beats transcript order, no existing PROD segments.json; history U9 CONF/R6 passed same shape, 0356/0359 idle mint fault now cleared for SEGMENT v16, _later no findings
+DECIDE boundary S1|S2 after B067: question posed (what tells them apart) -> answer world, third axis rises
+DECIDE boundary S2|S3 after B068.1: local 3D re-sort complete -> camera pulls back to origin, steps remain
+DECIDE boundary S3|S4 after B075.1: smaller-directions generalisation lands -> both clusters trace to one origin
+DECIDE boundary S4|S5 after B078: all directions gathered at origin -> directions regroup into families
+DECIDE boundary S5|S6 after B082: families complete -> concept-space reveal, deliberate one-panel segment
+DECIDE panels one per beat: each beat changes the picture (map opens, pair glows, axis rises, re-sort, pull-back, material steps, boat steps, kinds summary, one origin, size/age/speed join, family regroup, do-family, reveal); no consolidation, beats kept in transcript order not sorted by id
+04:04:43 step 5 RUN python3 plans/core/jobs/pdf_segment_check.py plans/job_instances/PDF-SEGMENT-U7-ravi-PROD/segments.json --transcript plans/context/units/unit-07/TRANSCRIPT_LOCKED.md --standards plans/context/STANDARDS.draft.json --note plans/hq/inbox_ravi/PDF-SEGMENT-U7-ravi-PROD-submit.md --unit-from plans/context/compartments/unit-07.json
+04:04:43 step 6 RUN bash -c transcript_sha hash+jq check (deliverable 2 verbatim)
+04:04:43 step 7 RUN submit-note asset_checks (deliverable 3 verbatim)
+04:04:52 step 5 EXIT 0 pdf_segment_check PASS
+04:04:52 step 6 EXIT 0 transcript_sha hash matches pinned
+04:04:52 step 7 EXIT 0 submit note checks OK
+04:04:52 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEGMENT-U7-ravi-PROD --output plans/job_instances/PDF-SEGMENT-U7-ravi-PROD/segments.json
+04:05:16 step 8 EXIT 0 sealed SUBMITTED own_minutes 1.2
+DECIDE did not read prior Unit 7 test segments.json files; production cut made from transcript + skill only
+04:05:16 step 9 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0402.md
+04:05:16 step 9 EXIT 0 TLDR written checks 4/5 (F1 P-id regex)
+04:05:21 step 10 RUN python3 plans/context/jobcommit.py TLDR-P0402 "Production 0402 PDF-SEGMENT-U7-ravi-PROD submitted" --files plans/job_instances/PDF-SEGMENT-U7-ravi-PROD.md plans/job_instances/PDF-SEGMENT-U7-ravi-PROD/segments.json plans/hq/inbox_ravi/PDF-SEGMENT-U7-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0402.md plans/hq/lane_tldr/Production/20261216-0402.session.log --author ravi

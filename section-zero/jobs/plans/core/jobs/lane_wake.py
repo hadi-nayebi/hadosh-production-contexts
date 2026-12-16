@@ -46,29 +46,58 @@ def standards_gate(fm):
     miss = [k for k in req if k not in std]
     return f"standards missing in {vj}: {miss}" if miss else None
 
-# D21 (Hadi 2026-12-16 03:13): a graduated type's remaining instances for the video are minted as
-# run_kind: production and picked continuously by a production lane; test lanes keep test rounds.
+# D21/D22 (Hadi 2026-12-16 03:13): a graduated type's remaining instances for the video are minted as
+# run_kind: production and picked continuously by a production lane. Test-first fallback (03:59):
+# a test lane picks its best test instance first and only when none is pickable may it take a
+# graduated production instance, so lanes never idle beside waiting production; the Production
+# lane stays production-only and production never outranks test.
 # A production instance runs only when its type is graduated in the star ledger AND its pinned
-# type_version is not a post-graduation bump (versions_since_last_star): a changed type is unproven.
+# type_version IS the graduated version: the version the last star (confirmation) round ran.
+# NOT versions_since_last_star: that list is first-seen-in-git timing and, when a type file
+# landed late, includes the confirmation version itself (SEGMENT [16], DRAFT [14] at 03:44),
+# which refused every production job; it also misses bumps it never saw (CONTEXT v11).
 LEDGER = os.path.join(HERE, "..", "..", "job_types", "_plan_jobs", "star_ledger.json")
 
+def _graduated_version(j):
+    """Version the last star round ran (the confirmation round for a graduated type), else None."""
+    runs = {r.get("instance"): str(r.get("version")) for r in j.get("runs") or []}
+    for r in reversed([r for r in j.get("rounds") or [] if r.get("result") == "star"]):
+        vers = {runs[i] for i in (r.get("ravi"), r.get("noema")) if i in runs}
+        if len(vers) == 1: return vers.pop()
+        if vers: return None   # a star round on two versions proves neither: fail closed
+    stars = j.get("stars") or []
+    return str(stars[-1]["version_ravi"]) if stars and stars[-1].get("version_ravi") else None
+
 def graduated_types(path=None):
-    """{type: set(unproven post-star versions)} for graduated types, from the star ledger (one numbers source)."""
+    """{type: graduated version} for graduated types, from the star ledger (one numbers source).
+    Graduated with no derivable version, or an unreadable ledger, = absent (fail closed)."""
     try: doc = _j.load(open(path or LEDGER))
     except Exception: return {}
-    return {j["type"]: {str(v) for v in (j.get("versions_since_last_star") or [])}
-            for j in doc.get("jobs") or [] if j.get("graduated") is True}
+    out = {}
+    for j in doc.get("jobs") or []:
+        if j.get("graduated") is True:
+            v = _graduated_version(j)
+            if v: out[j["type"]] = v
+    return out
 
 def run_kind_gate(fm, run_kind, grads):
-    """None if this lane may run the instance, else why not. run_kind None = a test lane."""
+    """None if this lane may run the instance, else why not. run_kind None = a test lane.
+    Ordering (test before production fallback) is pick()'s job, not this gate's."""
     rk = fm.get("run_kind") or "test"
     if rk not in ("test", "production"): return f"run_kind {rk!r} unknown (test|production)"
-    if run_kind is None or run_kind == "test":
-        return "production run: picked only by a --run-kind production lane" if rk == "production" else None
-    if rk != "production": return "test run: a production lane never picks test rounds"
-    t = fm.get("type_id")
-    if t not in grads: return f"type {t} not graduated (star ledger): production refused"
-    if str(fm.get("type_version")) in grads[t]: return f"type {t}@v{fm.get('type_version')} is a post-graduation bump (unproven): confirm it before production"
+    if str(fm.get("instance_id", "")).endswith("-PROD") and rk != "production":
+        # queueR181 Panel PROD mint omitted run_kind, so a test lane ran an ungraduated
+        # production job as a test round (Context-0356, 03:57): a -PROD id without the
+        # field is a mint fault, refused everywhere until the mint is fixed.
+        return "instance id ends -PROD but run_kind is not production (mint fault): refused"
+    if run_kind == "production" and rk != "production":
+        return "test run: a production lane never picks test rounds"
+    if rk == "production":
+        t = fm.get("type_id")
+        if t not in grads: return f"type {t} not graduated (star ledger): production refused"
+        if str(fm.get("type_version")) != grads[t]:
+            return (f"type {t}@v{fm.get('type_version')} is not the graduated version v{grads[t]} "
+                    f"(post-graduation bump, unproven): confirm it before production")
     return None
 
 def lane_run_kind(lane, flag, cfgs=None):
@@ -85,18 +114,21 @@ def lane_run_kind(lane, flag, cfgs=None):
 
 def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None):
     """cands = next_for(top=N) tuples (deadline, est, id, path, fm, body), already priority-sorted.
-    Returns (chosen or None, skipped [(id, reason)]). Pure: the selftest plants every rule."""
-    chosen, skipped = None, []
-    if grads is None: grads = graduated_types() if run_kind == "production" else {}
+    Returns (chosen or None, skipped [(id, reason)]). Pure: the selftest plants every rule.
+    Test lane: best pickable test instance first; graduated production only as fallback when
+    no test instance is pickable (production never outranks test, whatever its priority).
+    Production lane: production only. Ineligible production is reported skipped either way."""
+    chosen_test, chosen_prod, skipped = None, None, []
+    if grads is None: grads = graduated_types()
     for c in cands:
         fm = c[4]
         if side and side_of(fm) != side: skipped.append((c[2], f"side {side_of(fm)} != {side}")); continue
-        why = run_kind_gate(fm, run_kind, grads)
+        why = run_kind_gate(fm, run_kind, grads) or gate(fm)
         if why: skipped.append((c[2], why)); continue
-        why = gate(fm)
-        if why: skipped.append((c[2], why)); continue
-        if chosen is None: chosen = c
-    return chosen, skipped
+        if (fm.get("run_kind") or "test") == "production":
+            if chosen_prod is None: chosen_prod = c
+        elif chosen_test is None: chosen_test = c
+    return (chosen_prod if run_kind == "production" else chosen_test or chosen_prod), skipped
 
 # ── instruction injection pipeline: fixed order, each injector returns (name, summary, text) or None
 def inj_instance(fm, lane):
@@ -230,22 +262,41 @@ def selftest():
         except AssertionError: raise
         except Exception: ok += 1  # 15 declared-but-missing skill refuses before claim (queueR141)
     finally: jobs.TYPES = _old
-    # 16-20 D21 production lane (Hadi 03:13): production only via --run-kind production, only graduated types, never a post-graduation bump
-    G = {"T": {"12"}}
-    ch, sk = pick([C("P-ravi", run_kind="production", type_id="T", type_version=10), C("Q-ravi", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None)
-    assert ch[2] == "Q-ravi" and "production run" in sk[0][1]; ok += 1                       # 16 a test lane never picks production
-    ch, sk = pick([C("Q-ravi", type_id="T", type_version=10), C("P-ravi", run_kind="production", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None, run_kind="production", grads=G)
-    assert ch[2] == "P-ravi" and "test run" in sk[0][1]; ok += 1                              # 17 a production lane never picks a test round
-    ch, sk = pick([C("P-ravi", run_kind="production", type_id="U", type_version=3)], side="ravi", gate=lambda fm: None, run_kind="production", grads=G)
+    # 16-27 D21/D22 production + test-first fallback (Hadi 03:13, 03:59): only graduated types at
+    # their graduated version; test lane takes test first, production only when no test pickable
+    G = {"T": "10"}
+    ch, sk = pick([C("P-ravi-PROD", run_kind="production", type_id="T", type_version=10), C("Q-ravi", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None, grads=G)
+    assert ch[2] == "Q-ravi" and sk == []; ok += 1                                            # 16 test available -> test picked, production never outranks it
+    ch, sk = pick([C("Q-ravi", type_id="T", type_version=10), C("P-ravi-PROD", run_kind="production", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None, run_kind="production", grads=G)
+    assert ch[2] == "P-ravi-PROD" and "test run" in sk[0][1]; ok += 1                         # 17 a production lane never picks a test round
+    ch, sk = pick([C("P-ravi-PROD", run_kind="production", type_id="U", type_version=3)], side="ravi", gate=lambda fm: None, run_kind="production", grads=G)
     assert ch is None and "not graduated" in sk[0][1]; ok += 1                                # 18 ungraduated type refused
-    ch, sk = pick([C("P-ravi", run_kind="production", type_id="T", type_version=12)], side="ravi", gate=lambda fm: None, run_kind="production", grads=G)
+    ch, sk = pick([C("P-ravi-PROD", run_kind="production", type_id="T", type_version=12)], side="ravi", gate=lambda fm: None, run_kind="production", grads=G)
     assert ch is None and "post-graduation bump" in sk[0][1]; ok += 1                         # 19 post-graduation bump refused
-    led = os.path.join(d, "led.json"); _j.dump({"jobs": [{"type": "T", "graduated": True, "versions_since_last_star": [12]}, {"type": "U", "graduated": False}]}, open(led, "w"))
-    g = graduated_types(led); assert g == {"T": {"12"}} and graduated_types(os.path.join(d, "nope.json")) == {}; ok += 1  # 20 ledger read; unreadable = nothing graduated (fail closed)
+    # 20 regression (03:44 ledger): versions_since_last_star includes the confirmation version
+    # itself (SEGMENT [16]); graduated version comes from the confirmation round, so v16 runs
+    led = os.path.join(d, "led.json"); _j.dump({"jobs": [
+        {"type": "T", "graduated": True, "current_version": 16, "versions_since_last_star": [16],
+         "rounds": [{"result": "star", "ravi": "T-ravi-CONF", "noema": "T-noema-CONF"}],
+         "runs": [{"instance": "T-ravi-CONF", "version": "16"}, {"instance": "T-noema-CONF", "version": "16"}]},
+        {"type": "U", "graduated": False}]}, open(led, "w"))
+    g = graduated_types(led)
+    ch, sk = pick([C("P-ravi-PROD", run_kind="production", type_id="T", type_version=16)], side="ravi", gate=lambda fm: None, run_kind="production", grads=g)
+    assert g == {"T": "16"} and ch[2] == "P-ravi-PROD" and graduated_types(os.path.join(d, "nope.json")) == {}; ok += 1  # 20 confirmation version picked; unreadable ledger = nothing graduated (fail closed)
     P = [{"chats": {"Production": {"roles": ["builder"], "run_kind": "production"}, "Context": {"roles": ["builder"]}}}]
     assert lane_run_kind("Production", None, P) == ("production", None) and lane_run_kind("Context", None, P) == (None, None) \
         and lane_run_kind("Production", "test", P)[0] is None; ok += 1                       # 21 pinned lane forces production, contradicting flag refused
-    print(f"lane_wake selftest PASS {ok}/21")
+    ch, sk = pick([C("P-ravi-PROD", run_kind="production", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None, grads=G)
+    assert ch[2] == "P-ravi-PROD"; ok += 1                                                    # 22 no test pickable -> test lane falls back to graduated production
+    ch, sk = pick([C("P-ravi-PROD", run_kind="production", type_id="U", type_version=3),
+                   C("Q-ravi-PROD", run_kind="production", type_id="T", type_version=11)], side="ravi", gate=lambda fm: None, grads=G)
+    assert ch is None and "not graduated" in sk[0][1] and "post-graduation bump" in sk[1][1]; ok += 1  # 23 fallback still refuses ungraduated and bumped (v11, absent from since-list) production
+    ch, sk = pick([C("P-ravi-PROD", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None, grads=G)
+    assert ch is None and "mint fault" in sk[0][1]; ok += 1                                   # 24 -PROD id without run_kind refused (Panel queueR181, Context-0356)
+    ch, sk = pick([C("Q-ravi", type_id="T", type_version=10, standards_groups=["audio"], video_json=bare),
+                   C("P-ravi-PROD", run_kind="production", type_id="T", type_version=10)], side="ravi", grads=G)
+    assert ch[2] == "P-ravi-PROD" and "missing" in sk[0][1]; ok += 1                          # 25 test present but unpickable -> fallback still runs
+    print(f"lane_wake selftest PASS {ok}/25")
 
 def main():
     os.chdir(os.path.abspath(os.path.join(HERE, "..", "..", "..")))   # engine paths are relative to the polish root (cwd trap, n-1987)

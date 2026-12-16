@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U7-ravi-PROD
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: REJECTED
 held_on: ''
 objective: 'PDF-SEGMENT v16 segment unit-07 locked transcript; production run (Hadi 03:13 D21: graduated type, all remaining instances for this video minted; one run, side-chat agent review, no both-sides
   cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -123,13 +123,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0402
+claimed_at: '2026-12-16T09:03:37+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T09:04:52+00:00'
+own_minutes: 1.2
 attempts: 0
 side: ravi
 priority: 51
@@ -138,7 +138,23 @@ writer: Ravi
 history:
 - 2026-12-16T08:25:16+00:00 PLANNED->PENDING minted
 - 2026-12-16T08:26:47+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T09:03:37+00:00 CLAIMABLE->CLAIMED by Production-0402
+- 2026-12-16T09:04:52+00:00 CLAIMED->RUNNING
+- 2026-12-16T09:04:52+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U7-ravi-PROD/segments.json
+- 2026-12-16T09:06:04+00:00 SUBMITTED->IN_REVIEW by Production-agent
+- 2026-12-16T09:06:04+00:00 IN_REVIEW->REJECTED segments.json beats out of transcript order (S3 B071,B076,B073,B075.1; S6 B079 after B081/B082) and gaps B069,B070,B074,B077,B080; TLDR claimed transcript
+  order B066-B079
+kill_at: '2026-12-16T09:23:37+00:00'
+skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
+skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U7-ravi-PROD/segments.json
+reviewed_at: '2026-12-16T09:06:04+00:00'
+review_wait_minutes: 1.2
+review:
+  by: Production-agent
+  verdict: 'no'
+  evidence: segments.json beats out of transcript order (S3 B071,B076,B073,B075.1; S6 B079 after B081/B082) and gaps B069,B070,B074,B077,B080; TLDR claimed transcript order B066-B079
+  at: '2026-12-16T09:06:04+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
