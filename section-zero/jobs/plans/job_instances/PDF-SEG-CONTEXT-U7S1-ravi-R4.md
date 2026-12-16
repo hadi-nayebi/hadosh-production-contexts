@@ -69,7 +69,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S1-ravi-R4
 type_version: 9
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Job 2 round 4 (star 4/5 attempt) on PDF-SEG-CONTEXT v9: context pack unit-07 S1 (B066-B067), canonical input Ravi DONE U7 segments 535f1016, vary-input ruling Hadi 23:28; ravi side, lane TLDR
   picks CLAIMABLE'
@@ -112,8 +112,16 @@ history:
 - 2026-12-16T05:20:36+00:00 CLAIMABLE->CLAIMED by Context-0020
 - 2026-12-16T05:21:54+00:00 CLAIMED->RUNNING
 - 2026-12-16T05:21:54+00:00 RUNNING->SUBMITTED output context pack unit-07 S1 B066-B067, 11 cited claims
+- 2026-12-16T05:25:23+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T05:25:23+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T05:40:36+00:00'
 seal_output: context pack unit-07 S1 B066-B067, 11 cited claims
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: queueR123 cross-review sample 5 claims 0/5 wrong (S1 B066/B067 P1/P2 no consolidations; B066/B067 narration+visual verbatim vs locked transcript; T1/V7 standards); note check exit 0; context
+    check exit 1 cite-resolution only (no clone), cited blobs equal pins segments 535f1016 transcript b7665d70 standards 903f9070 in fresh tree
+  at: '2026-12-16T05:25:23+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
