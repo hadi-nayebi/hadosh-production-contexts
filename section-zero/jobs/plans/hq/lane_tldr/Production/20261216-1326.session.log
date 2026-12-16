@@ -1,0 +1,17 @@
+session_id: prod-worker-1326-951dcfa9
+13:26:41 step 1 RUN date; ls OPS-LANE-TLDR; mkdir lane dir
+13:26:41 step 1 EXIT 0 stamp 20261216-1326
+13:26:41 step 2 RUN read OPS-LANE-TLDR.md v11; git fetch muse/sz-jobs
+13:26:41 step 2 EXIT 0 fresh head e5cddb492
+13:26:41 step 3 RUN read plans/AGENTS.md plans/job_types/AGENTS.md; ls Production lane; cat 1323 TLDR+resp
+13:26:41 step 3 EXIT 0 previous 1323 resp present, picked none exit4
+13:26:46 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1326 --side ravi --run-kind production --claim
+13:27:36 step 4 EXIT 4 NONE claimable; 3x PDF-SEG-DRAFT U7 PROD skipped v15!=graduated v14; 3 test, 1 noema skipped
+13:27:36 DECIDE picked none MINIMAL per body exit 4; finding is repeat starvation, route to agent/Ravi-main
+13:27:36 step 5 RUN write TLDR 20261216-1326.md
+13:27:36 step 5 EXIT 0 TLDR written
+13:27:40 step 6 RUN python3 plans/core/jobs/ops_checks.py --help
+13:27:53 step 6 EXIT 0 ops_checks has no tldr subcommand, lane-pair only
+13:27:53 step 7 RUN extract OPS-LANE-TLDR deliverable1 check, substitute report_file, run it
+13:28:10 step 7 EXIT 0 deliverable checks tldr exit0 instance exit0 (first extraction attempt failed, corrected)
+13:28:10 step 8 RUN update TLDR checks 2/2 session RUN 8 own/wall; jobcommit TLDR-P1326

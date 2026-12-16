@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-1326",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1326.md",
+   "hq/lane_tldr/Context/20261216-1326.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context1326 picked none exit5 own U14 R3C blocks",
+  "enqueued_at": 1797445673.211112
+ },
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1089.lock",
+   "hq/inbox_ravi/r-1089.md",
+   "job_instances/ASSET-PLAN-U5-ravi-R4.md"
+  ],
+  "deletes": [],
+  "lines_added": 222,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "TLDR-P1326",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1326.md",
+   "hq/lane_tldr/Production/20261216-1326.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1326 picked none exit4 v15 unproven",
+  "enqueued_at": 1797445702.0002546
+ }
+]
