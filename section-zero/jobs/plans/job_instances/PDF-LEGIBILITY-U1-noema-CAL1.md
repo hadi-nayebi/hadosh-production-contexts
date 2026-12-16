@@ -116,6 +116,8 @@ source:
   sha: aba87e703091d6ffa9b717387a37eb454c764a3e
 - path: plans/context/units/unit-01/STAMPS.md
   sha: e5f751ae8af36e576a0277147154fd86578b6181
+- path: plans/context/STANDARDS.draft.json
+  sha: 903f9070b37e40fd317949a1bc73db23c023922d
 scope:
   video: section-zero
   unit: unit-01

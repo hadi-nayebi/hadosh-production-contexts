@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-P1341",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1341.md",
+   "hq/lane_tldr/Production/20261216-1341.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1341 picked none exit 4",
+  "enqueued_at": 1797446563.7273436
+ },
+ {
+  "job_id": "TLDR-1337c",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U1-noema-CAL1.md",
+   "job_instances/PDF-LEGIBILITY-U4-noema-CAL2.md",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 34,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "LEGIBILITY CAL supersede ravi v12->v13 exact noema shape (n-2205); STANDARDS pin added all 4 CAL (noema copies also unpinned); gate None x4",
+  "enqueued_at": 1797446563.758457
+ },
+ {
+  "job_id": "TLDR-1337d",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1094.lock",
+   "hq/inbox_ravi/r-1094.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1094 answering n-2205: CAL unstarved v13 both sides, bias hole fixed",
+  "enqueued_at": 1797446573.9401467
+ }
+]
