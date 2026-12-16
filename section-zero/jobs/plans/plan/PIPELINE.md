@@ -1,6 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T12:28:34Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T12:31:02Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 228: CLAIMABLE 8, DONE 196, HELD 8, INVALIDATED 10, REJECTED 6. Claimable now 8 (noema/production 6, noema/test 1, ravi/production 1); awaiting cross-review 0.
+Instances 234: CLAIMABLE 11, CLAIMED 1, DONE 198, HELD 8, INVALIDATED 10, REJECTED 6. Claimable now 11 (noema/production 6, noema/test 1, ravi/production 4); awaiting cross-review 0.
 
 ## TESTING (in star rounds, not graduated)
 
@@ -11,14 +11,18 @@ Instances 228: CLAIMABLE 8, DONE 196, HELD 8, INVALIDATED 10, REJECTED 6. Claima
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 7, DONE 25, REJECTED 2
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 10, CLAIMED 1, DONE 27, REJECTED 2
+  - PDF-PANEL-IMAGE-U10S2P10-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U10S2P6-ravi-PROD CLAIMED
+  - PDF-PANEL-IMAGE-U10S2P7-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U10S2P8-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U10S2P9-ravi-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S2P6-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S3P7-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S3P8-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P10-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P11-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P9-noema-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U9S4P11-ravi-PROD CLAIMABLE held_on tldr0710 prompt fixed upstream (single-frame, sequence removed), reactivating
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v14 stars 5/5 | DONE 45, INVALIDATED 1
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3

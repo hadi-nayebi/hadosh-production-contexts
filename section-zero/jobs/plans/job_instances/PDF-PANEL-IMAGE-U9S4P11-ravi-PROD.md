@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S4P11-ravi-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: tldr0710 prompt fixed upstream (single-frame, sequence removed), reactivating
 objective: PANEL-IMAGE production panel P11 image for Unit 9 S4 from DONE PDF-SEG-DRAFT-U9S4-ravi-PROD draft; graduated type, mint-ahead tldr0652 (D24 depth, ravi claimable 3); CLAIMABLE lane pick, not
   a star round; not shown to Hadi before Unit 6 stamped
@@ -138,6 +138,8 @@ history:
 - 2026-12-16T12:23:14+00:00 CLAIMABLE->CLAIMED by TestB-0722
 - 2026-12-16T12:25:48+00:00 CLAIMED->RUNNING
 - 2026-12-16T12:25:48+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S4P11-ravi-PROD/P11.png
+- 2026-12-16T12:30:56+00:00 SUBMITTED->IN_REVIEW by noema-queueR216
+- 2026-12-16T12:30:56+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T12:33:14+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
@@ -145,6 +147,13 @@ held_since: '2026-12-16T12:16:24+00:00'
 paused_minutes: 0.0
 held_count: 1
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S4P11-ravi-PROD/P11.png
+reviewed_at: '2026-12-16T12:30:56+00:00'
+review_wait_minutes: 5.1
+review:
+  by: noema-queueR216
+  verdict: 'yes'
+  evidence: 'checks verbatim 3/3 exit 0; pixels sample 5 claims 0 wrong: two arrow clusters, blank cards, glowing path, dark void, no text/seams'
+  at: '2026-12-16T12:30:56+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
