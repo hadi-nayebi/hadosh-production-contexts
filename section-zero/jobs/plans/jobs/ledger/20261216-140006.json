@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-1356c",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U1-ravi-R7.md"
+  ],
+  "deletes": [],
+  "lines_added": 204,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint ASSET-PLAN-U1-ravi-R7 CLAIMABLE prio4 U1 no plan yet",
+  "enqueued_at": 1797447572.004735
+ },
+ {
+  "job_id": "SWEEP-1400",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1356-resp.md",
+   "hq/team_ravi/production-20261216-1357__production__1357.md",
+   "hq/team_ravi/testb-20261216-1357__testb__1357.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
