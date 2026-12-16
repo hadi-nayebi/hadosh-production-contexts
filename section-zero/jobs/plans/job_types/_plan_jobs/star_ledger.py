@@ -330,8 +330,26 @@ def start_of(a):
 
 # ---------------------------------------------------------------- rounds/stars
 def round_number(inst_id):
-    m = re.search(r'-(?:ravi|noema)-R(\d+)', str(inst_id or ''))
-    return int(m.group(1)) if m else None
+    # objquest8 (n-2285): test rounds are named -T<n> as well as -R<n>
+    # (ASSET-ADOPT U2-T1/U4-T2). Unrecognized, T1 paired cross-unit with
+    # T2 and manufactured a failed round hiding earned pairs. Family is
+    # part of the key: R3 and T3 are different named rounds.
+    m = re.search(r'-(?:ravi|noema)-([RT])(\d+)', str(inst_id or ''))
+    return (m.group(1), int(m.group(2))) if m else None
+
+
+def norm_side_input(inp):
+    """objquest8 (n-2285): a per-side container path (registry-test-ravi
+    vs registry-test-noema, inbox_ravi vs inbox_noema) is where a side
+    writes, not what the round is about; its sha differs by construction
+    (each side appends its own entries). Normalize the side token in the
+    path and drop that pin's sha, so same substantive input pairs. A
+    substantive pin (pdf/evidence/standards) still binds exactly."""
+    out = []
+    for path, sha in inp:
+        norm = re.sub(r'(?<![a-z])(ravi|noema)(?![a-z])', '{side}', str(path))
+        out.append((norm, '' if norm != str(path) else sha))
+    return tuple(sorted(out))
 
 
 def rounds_for(attempts):
@@ -356,12 +374,12 @@ def rounds_for(attempts):
                         and round_number(a['instance']) != round_number(b['instance']))]
         if a['instance'] in used or not opp:
             continue
-        same = [b for b in opp if b['input'] == a['input'] and b['version'] == a['version']]
+        same = [b for b in opp if norm_side_input(b['input']) == norm_side_input(a['input']) and b['version'] == a['version']]
         pair = same[-1] if same else opp[-1]
         end_t = max([t for t in (review_at(a), review_at(pair), a['done'], pair['done']) if t])
         ok = review_ok(a) and review_ok(pair)
         r = {'ravi': a if a['side'] == 'ravi' else pair, 'noema': a if a['side'] == 'noema' else pair,
-             'same_input': pair['input'] == a['input'], 'same_version': pair['version'] == a['version'],
+             'same_input': norm_side_input(pair['input']) == norm_side_input(a['input']), 'same_version': pair['version'] == a['version'],
              'end': end_t, 'reviews_ok': ok}
         # C145 divergent-pair gate (Noema n-2222/n-2223, Ravi r-1178): divergence
         # binds the seal verdict each type emits (verdict token / fail_count sign),
@@ -911,6 +929,18 @@ def selftest():
                     A('T-U3-noema-R8', '1', 'x', '2026-12-16T03:01:00Z', 'ravi'),
                     A('T-U3-noema-R13', '1', 'x', '2026-12-16T03:09:00Z', 'ravi')])
     check('watchdog1613 true R13 pair still stars after cross-round refusal', [x['result'] for x in r], ['star'])
+    r = rounds_for([A('T-U4-ravi-T2', '4', 'u4', '2026-12-16T03:05:00Z', 'noema'),
+                    A('T-U2-noema-T1', '4', 'u2', '2026-12-16T03:01:00Z', 'ravi')])
+    check('objquest8 cross-unit T rounds never pair (n-2285)', [x['result'] for x in r], [])
+    _ra = A('T-U2-ravi-T1', '4', 'x', '2026-12-16T03:01:00Z', 'noema')
+    _ra['input'] = (('plans/context/assets/registry-test-ravi.json', 'aaa'), ('unit.pdf', 'ppp'))
+    _nb = A('T-U2-noema-T1', '4', 'x', '2026-12-16T03:05:00Z', 'ravi')
+    _nb['input'] = (('plans/context/assets/registry-test-noema.json', 'bbb'), ('unit.pdf', 'ppp'))
+    r = rounds_for([_ra, _nb])
+    check('objquest8 per-side registry container is not input identity -> star', [x['result'] for x in r], ['star'])
+    _nb2 = dict(_nb); _nb2['input'] = (('plans/context/assets/registry-test-noema.json', 'bbb'), ('unit.pdf', 'qqq'))
+    r = rounds_for([_ra, _nb2])
+    check('objquest8 substantive pin still binds -> failed', [x['result'] for x in r], ['failed'])
     _now = datetime(2026,12,16,22,30,tzinfo=timezone.utc)
     check('fresh ledger age parses', round(ledger_age_minutes('Generated 2026-12-16T22:24:40+00:00 from git', _now),1), 5.3)
     check('stale ledger age >60 (r-1227 false zero-star class)', ledger_age_minutes('Generated 2026-12-16T21:26:00+00:00 from git', _now) > 60, True)
