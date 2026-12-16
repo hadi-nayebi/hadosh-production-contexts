@@ -1,0 +1,127 @@
+[
+ {
+  "job_id": "LIAISON-1743",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-1747-2__liaison__1747.md",
+   "hq/team_ravi/liaison-20261216-1747-3__liaison__1747.md",
+   "hq/team_ravi/liaison-20261216-1747-4__liaison__1747.md",
+   "hq/team_ravi/liaison-20261216-1747-5__liaison__1747.md",
+   "hq/team_ravi/liaison-20261216-1747__liaison__1747.md",
+   "jobs/ctx/LIAISON-1743.md"
+  ],
+  "deletes": [],
+  "lines_added": 69,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 17:43 briefs n-2260/2262/2263/2265, audit clean",
+  "enqueued_at": 1797461280.1969502
+ },
+ {
+  "job_id": "CLAIM-TestB-1746",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U2-ravi-T1.md"
+  ],
+  "deletes": [],
+  "lines_added": 184,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-ADOPT-U2-ravi-T1 by TestB-1746 before work",
+  "enqueued_at": 1797461288.9201422
+ },
+ {
+  "job_id": "TLDR-1742a",
+  "author": "ravi",
+  "files": [
+   "context/assets/registry-test-ravi.json",
+   "job_instances/ASSET-ADOPT-U2-ravi-T1.md",
+   "job_instances/ASSET-ADOPT-U4-ravi-T2.md",
+   "jobs/ctx/TLDR-1742a.md"
+  ],
+  "deletes": [],
+  "lines_added": 223,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "sprint1742: ASSET-ADOPT test T1/T2 CLAIMABLE per-side registry + LEGIBILITY U13 noema R5 stamped DONE",
+  "enqueued_at": 1797461288.9895964
+ },
+ {
+  "job_id": "TLDR-1747c",
+  "author": "ravi",
+  "files": [
+   "context/STANDARDS.draft.json",
+   "core/jobs/pdf_panel_checks.py",
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.fix.v9.lock",
+   "job_types/_writer/drafts/PDF-PANEL-IMAGE-vnext.spec.json",
+   "job_types/pdf/PDF-PANEL-IMAGE.md",
+   "jobs/ctx/TLDR-1747c.md"
+  ],
+  "deletes": [],
+  "lines_added": 75,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-PANEL-IMAGE v9 inset-collage corner check (Noema n-2251): plant 0.926 vs V42 0.75, pilot 0.465-0.625",
+  "enqueued_at": 1797461295.10246
+ },
+ {
+  "job_id": "TLDR-1753i",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1244.lock",
+   "hq/inbox_ravi/r-1244.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "inset fix note r-1244",
+  "enqueued_at": 1797461311.5004997
+ },
+ {
+  "job_id": "CLAIM-Context-1747",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U4-ravi-T2.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-ADOPT-U4-ravi-T2 by Context-1747 before work",
+  "enqueued_at": 1797461331.4096718
+ },
+ {
+  "job_id": "SWEEP-1749",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1747__context__1747.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

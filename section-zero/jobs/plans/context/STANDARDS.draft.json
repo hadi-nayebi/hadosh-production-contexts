@@ -128,7 +128,7 @@
     -22
    ],
    "status": "proposed",
-   "source": "Hadi A4 (about -23 LUFS, peak -1 dBTP); range = ±1 LU, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+   "source": "Hadi A4 (about -23 LUFS, peak -1 dBTP); range = \u00b11 LU, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
   },
   {
    "id": "A18",
@@ -535,6 +535,14 @@
    },
    "status": "proposed",
    "source": "Hadi 2026-12-13 07:13 (unit-to-space map, as lane_wake.style_space reads it) + Hadi 2026-12-16 13:21/13:22 (D32: WORKSHOP U1-U4, COMPUTER SPACE U5 approved, always shown as a pair); proposed, Ravi 2026-12-16 17:40 MAIN-1737v"
+  },
+  {
+   "id": "V42",
+   "rule": "Maximum inset-corner score on a PDF panel plate: one generated image, never an inset/quadrant collage (D40).",
+   "key": "panel_inset_max",
+   "value": 0.75,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-16 17:47 (PDF-PANEL-IMAGE v9 inset fix, Noema n-2251 major: inset plant caught only by composition 0.490 vs 0.50); measured: inset plant corner 0.926, synthetic centre inset 0.958, stamped D40 pilot P1-P4 0.465-0.625, half-and-half 0.586; re-derive after test rounds 1-2; for Hadi with the set"
   }
  ],
  "structure": [
@@ -623,7 +631,7 @@
    "key": "report_tier_standard_max_lines",
    "value": 6,
    "status": "proposed",
-   "source": "AGENTS dashboard ≤6 lines, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+   "source": "AGENTS dashboard \u22646 lines, proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
   },
   {
    "id": "S13",

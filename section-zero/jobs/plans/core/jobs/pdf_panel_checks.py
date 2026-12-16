@@ -7,7 +7,9 @@ Modes
   comp  <plate> <ref> --min M          composition kept: SSIM of Sobel edge maps at 320x180
   zones <plate> --zones Z.json --max-std S   text zones calm (plate std inside each zone <= S)
   halo  <final> <plate> <ref> --masks M.png --max F  no carried-over background around overlays
-  single <plate> --max-seam G           one image, not a collage: no full-height/width hard seam
+  single <plate> --max-seam G --max-inset C  one image, not a collage: no full-height/width
+                                        hard seam and no inset-collage corner (below)
+  inset  <plate> --max C                inset-collage corner score alone (plant tests)
 Exit 0 pass, 1 fail (one line reason).
 """
 import sys, json, argparse
@@ -70,11 +72,40 @@ def seam(plate):
     cs[:8] = cs[-8:] = 0; rs[:8] = rs[-8:] = 0
     return float(max(cs.max(), rs.max()))
 
+def _seg_end_start(binary, minlen):
+    # binary lines x positions; end[line,pos] = best strong-step density of a segment
+    # ending at pos, start[line,pos] = best starting at pos; segment length >= minlen
+    nlines, n = binary.shape
+    c = np.concatenate([np.zeros((nlines, 1)), np.cumsum(binary, axis=1)], axis=1)
+    end = np.zeros((nlines, n)); start = np.zeros((nlines, n))
+    for L in range(minlen, n + 1):
+        dens = (c[:, L:] - c[:, :-L]) / L
+        end[:, L-1:] = np.maximum(end[:, L-1:], dens)
+        start[:, :n-L+1] = np.maximum(start[:, :n-L+1], dens)
+    return end, start
+
+def inset_corner(plate):
+    # An inset/quadrant collage leaves an interior corner: a vertical straight
+    # strong-step segment (>=30% of panel height) meeting a horizontal one
+    # (>=30% of width) at a shared endpoint. Score = min of the two segment
+    # densities at the best interior corner. Measured 2026-12-16: inset plant
+    # 0.926, synthetic centre inset 0.958, stamped D40 pilot P1-P4 0.465-0.625,
+    # half-and-half collage 0.586 (the seam check catches that one). A small or
+    # low-contrast inset can score below the bar; reviewer still judges.
+    g = Image.open(plate).convert("L").resize((W, H), Image.LANCZOS); a = np.asarray(g, float)
+    col = (np.abs(np.diff(a, axis=1)) > 40).astype(float).T   # x lines, y positions
+    row = (np.abs(np.diff(a, axis=0)) > 40).astype(float)     # y lines, x positions
+    ve, vs = _seg_end_start(col, int(0.3 * H)); he, hs = _seg_end_start(row, int(0.3 * W))
+    score = np.minimum(np.maximum(ve, vs).T[:H-1, :W-1], np.maximum(he, hs)[:, :W-1])
+    score[:10, :] = score[-10:, :] = 0; score[:, :10] = score[:, -10:] = 0
+    return float(score.max())
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("mode"); ap.add_argument("paths", nargs="+")
     ap.add_argument("--min", type=float); ap.add_argument("--max", type=float)
     ap.add_argument("--max-std", type=float); ap.add_argument("--zones"); ap.add_argument("--masks")
-    ap.add_argument("--max-seam", type=float); ap.add_argument("--measure", action="store_true")
+    ap.add_argument("--max-seam", type=float); ap.add_argument("--max-inset", type=float)
+    ap.add_argument("--measure", action="store_true")
     a = ap.parse_args()
     def need(v, n):
         if v is None or not np.isfinite(v): raise SystemExit(f"FAIL {a.mode}: {n} not filled (mint from injected standard)")
@@ -94,11 +125,17 @@ def main():
         if a.measure: print(f"{fr:.4f}"); return
         mx = need(a.max, "--max"); ok = fr <= mx
         print(("PASS" if ok else "FAIL") + f" halo carried-background {fr:.4f} {'<=' if ok else '>'} {mx}"); sys.exit(0 if ok else 1)
-    if a.mode == "single":
-        s = seam(a.paths[0])
+    if a.mode == "inset":
+        s = inset_corner(a.paths[0])
         if a.measure: print(f"{s:.3f}"); return
-        mx = need(a.max_seam, "--max-seam"); ok = s <= mx
-        print(("PASS" if ok else "FAIL") + f" single-image seam {s:.3f} {'<=' if ok else '>'} {mx}"); sys.exit(0 if ok else 1)
+        mx = need(a.max, "--max"); ok = s <= mx
+        print(("PASS" if ok else "FAIL") + f" inset-collage corner {s:.3f} {'<=' if ok else '>'} {mx}"); sys.exit(0 if ok else 1)
+    if a.mode == "single":
+        s = seam(a.paths[0]); c = inset_corner(a.paths[0])
+        if a.measure: print(f"{s:.3f} {c:.3f}"); return
+        mx = need(a.max_seam, "--max-seam"); mc = need(a.max_inset, "--max-inset")
+        ok = s <= mx and c <= mc
+        print(("PASS" if ok else "FAIL") + f" single-image seam {s:.3f} {'<=' if s <= mx else '>'} {mx}, inset corner {c:.3f} {'<=' if c <= mc else '>'} {mc}"); sys.exit(0 if ok else 1)
     raise SystemExit(f"FAIL unknown mode {a.mode}")
 
 if __name__ == "__main__":

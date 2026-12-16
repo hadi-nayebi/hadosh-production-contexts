@@ -17,7 +17,7 @@
    "forward",
    "transcript-or-pdf-ready"
   ],
-  "ready": "ref_kind approved_panel: the approved unit PDF at a sha whose bytes hash-match that unit's STAMPS.md, page+panel box named at mint; ref_kind draft_brief: depends_on PDF-SEG-DRAFT instance DONE at sha whose panels[] record for panel_id names brief_file and prompt_file. Both: injected visual standards carry V8 image_min_px, V9 image_provenance_keys, V10 image_min_std, V38 panel_comp_min, V39 overlay_halo_max, V40 panel_seam_max and the unit's style_category (missing any = STOP at mint)",
+  "ready": "ref_kind approved_panel: the approved unit PDF at a sha whose bytes hash-match that unit's STAMPS.md, page+panel box named at mint; ref_kind draft_brief: depends_on PDF-SEG-DRAFT instance DONE at sha whose panels[] record for panel_id names brief_file and prompt_file. Both: injected visual standards carry V8 image_min_px, V9 image_provenance_keys, V10 image_min_std, V38 panel_comp_min, V39 overlay_halo_max, V40 panel_seam_max, V42 panel_inset_max and the unit's style_category (missing any = STOP at mint)",
   "nopick": "held_on input missing, frozen span, maker would review own work, approved PDF bytes not hash-matching STAMPS",
   "inputs": [
    "ref_kind approved_panel: approved unit PDF page crop (panel interior) at a STAMPS-matched sha = composition_ref and overlay_source",
@@ -70,7 +70,7 @@
    {
     "kind": "image",
     "path": "<plate_file>",
-    "check": "python3 plans/core/jobs/asset_checks.py dims <plate_file> --min-w <width> --min-h <height> && python3 plans/core/jobs/asset_checks.py content <plate_file> --min-std <std_min> && python3 plans/core/jobs/asset_checks.py still-ext <plate_file> && python3 plans/core/jobs/pdf_panel_checks.py single <plate_file> --max-seam <seam_max>"
+    "check": "python3 plans/core/jobs/asset_checks.py dims <plate_file> --min-w <width> --min-h <height> && python3 plans/core/jobs/asset_checks.py content <plate_file> --min-std <std_min> && python3 plans/core/jobs/asset_checks.py still-ext <plate_file> && python3 plans/core/jobs/pdf_panel_checks.py single <plate_file> --max-seam <seam_max> --max-inset <inset_max>"
    },
    {
     "kind": "composition",
