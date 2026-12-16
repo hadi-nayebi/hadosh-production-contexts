@@ -1,0 +1,19 @@
+session_id: prod-1156-9bbbddf06d45
+11:56:32 step 1 RUN cd ~/workspace/section-zero/polish && pwd && date '+%Y-%m-%d %H:%M:%S %Z' && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py && mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch && printf 'session_candidate: prod-%s-%s\n' "$(date +%H%M)" "$(python3 -c 'import uuid; print(uuid.uuid4().hex[:12])')"
+11:56:32 step 1 EXIT 0 stamp 20261216-1156; type and picker present; session id generated
+11:56:32 step 2 RUN read OPS-LANE-TLDR.md, plans/AGENTS.md, plans/job_types/AGENTS.md, previous Production 1153 TLDR + response + session log
+11:56:32 step 2 EXIT 0 OPS-LANE-TLDR v11 and house rules read; previous wake answered, claim allowed
+11:56:40 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD && date '+%H:%M:%S'
+11:56:49 step 3 EXIT 0 FETCH_HEAD 767c9eee7e84
+11:56:49 step 4 RUN cd ~/workspace/section-zero/polish && python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1156 --side ravi --run-kind production --claim; echo EXIT:$?; date '+%H:%M:%S'
+11:57:06 step 4 EXIT 3 NONE claimable; killed now none, unlocked 0, running own none, blocked own none; review-instead PDF-ASSEMBLE-U10-ravi-R4
+11:57:06 DECIDE picked none per lane_wake exit 3; no instance run and no hand work
+11:57:06 step 5 RUN cd ~/workspace/section-zero/polish && grep -R -m1 -E '^(run_kind|side|lead|lifecycle|claimed_by):' plans/job_instances/PDF-ASSEMBLE-U10-ravi-R4.md; date '+%H:%M:%S'
+11:57:17 step 5 EXIT 0 review-instead instance is ravi test SUBMITTED claimed by Context-1132, not production work for this lane
+11:57:17 step 6 RUN cd ~/workspace/section-zero/polish && python3 -c "import glob,re,collections; c=collections.Counter(); claimed=[]; [exec(\"fm=open(f).read().split('---',2)[1] if open(f).read().startswith('---') else ''; d=dict(re.findall(r'^([A-Za-z_]+):\\s*(.*)$',fm,re.M)); c[(d.get('side',''),d.get('lifecycle',''))]+=1 if d.get('run_kind')=='production' else None; claimed.append((f,d.get('claimed_by',''),d.get('claimed_at',''))) if d.get('run_kind')=='production' and d.get('side')=='ravi' and d.get('lifecycle')=='CLAIMED' else None\") for f in glob.glob('plans/job_instances/*.md')]; print(sorted(c.items())); print('ravi_claimed',claimed)"; date '+%H:%M:%S'
+11:57:17 DECIDE step 6 inline count command corrected before execution to avoid a conditional-increment error; corrected command follows as step 7
+11:57:17 step 7 RUN cd ~/workspace/section-zero/polish && python3 ~/workspace/scratch/count_production_1156.py; date '+%H:%M:%S'
+11:57:33 step 7 EXIT 0 ravi production 0 CLAIMABLE/0 CLAIMED/209 DONE/5 REJECTED/3 INVALIDATED; noema production 1 CLAIMABLE/38 DONE/3 INVALIDATED
+11:57:33 step 8 RUN write TLDR 20261216-1156.md + OPS-LANE-TLDR v11 deliverable checks (report_file and lane substituted); date '+%H:%M:%S'
+11:57:48 step 8 EXIT 0 TLDR written; OPS-LANE-TLDR v11 tldr check exit 0 and instance check exit 0; TLDR counts 1/1 per picked-none coherence; own/wall corrected to 1.5 min
+11:57:48 step 9 RUN cd ~/workspace/section-zero/polish && python3 plans/context/jobcommit.py TLDR-P1156 "Production 1156 picked none exit 3" --files plans/hq/lane_tldr/Production/20261216-1156.md plans/hq/lane_tldr/Production/20261216-1156.session.log --author ravi; echo EXIT:$?; date '+%H:%M:%S'

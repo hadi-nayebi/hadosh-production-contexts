@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 246,
+  "lines_removed": 62,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1156",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1156-resp.md",
+   "hq/lane_tldr/Context/20261216-1156-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1156 picked none",
+  "enqueued_at": 1797440267.3345106
+ },
+ {
+  "job_id": "TLDR-P1156",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1156.md",
+   "hq/lane_tldr/Production/20261216-1156.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1156 picked none exit 3",
+  "enqueued_at": 1797440276.683305
+ }
+]
