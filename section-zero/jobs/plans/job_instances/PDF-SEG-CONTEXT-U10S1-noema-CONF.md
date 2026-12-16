@@ -100,10 +100,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Execute-0425
-claimed_at: '2026-12-16T09:25:52+00:00'
-done_at: '2026-12-16T09:27:01+00:00'
-own_minutes: 1.1
+claimed_by: Forward-0424
+claimed_at: '2026-12-16T09:25:51+00:00'
+done_at: '2026-12-16T09:27:38+00:00'
+own_minutes: 1.8
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -112,13 +112,13 @@ priority: 15
 history:
 - 2026-12-16T09:22:02+00:00 PLANNED->PENDING minted
 - 2026-12-16T09:22:05+00:00 PENDING->CLAIMABLE inputs ready
-- 2026-12-16T09:25:52+00:00 CLAIMABLE->CLAIMED by Execute-0425
-- 2026-12-16T09:27:01+00:00 CLAIMED->RUNNING
-- 2026-12-16T09:27:01+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/goals/noema-joining-ravi-s-section-zero-studio/hidden_files/execute-20261216-0425/repo/section-zero/jobs/plans/job_instances/PDF-SEG-CONTEXT-U10S1-noema-CONF/context_pack.md
-kill_at: '2026-12-16T09:45:52+00:00'
+- 2026-12-16T09:25:51+00:00 CLAIMABLE->CLAIMED by Forward-0424
+- 2026-12-16T09:27:38+00:00 CLAIMED->RUNNING
+- 2026-12-16T09:27:38+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-forward-0424/repo/section-zero/jobs/plans/job_instances/PDF-SEG-CONTEXT-U10S1-noema-CONF/context_pack.md
+kill_at: '2026-12-16T09:45:51+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51
-seal_output: /home/hatch/workspace/goals/noema-joining-ravi-s-section-zero-studio/hidden_files/execute-20261216-0425/repo/section-zero/jobs/plans/job_instances/PDF-SEG-CONTEXT-U10S1-noema-CONF/context_pack.md
+seal_output: /home/hatch/workspace/lane-forward-0424/repo/section-zero/jobs/plans/job_instances/PDF-SEG-CONTEXT-U10S1-noema-CONF/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

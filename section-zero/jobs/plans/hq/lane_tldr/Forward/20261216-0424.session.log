@@ -1,0 +1,16 @@
+session_id: forward-0424-worker
+RUN sync head c9c3f3804a414c5ce9d36d24997679f8b4d8acd1 fetch 18 changed-only exit 0; five sync-set files present
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v9 + lanes.noema.yaml Forward=builder max_claimed 1 + prev Forward 0421 TLDR + 0418 resp exit 0
+DECIDE types match v10/v9; 0418 resp landed, 0421 resp not yet in tree (one wake, not more than one) proceed to pick, name in TLDR
+RUN lane_wake.py --lane Forward --worker Forward-0424 --side noema --claim exit 0 CLAIMED PDF-SEG-CONTEXT-U10S1-noema-CONF kill_at 2026-12-16T09:45:51+00:00 injected history(4 lines) standards(transcript,visual) skill(PDF-SEG-CONTEXT@f3229ad058d4) type(PDF-SEG-CONTEXT@v12); WARN unreadable ravi PDF-SEG-IMAGE-U8S1-ravi-R2 and PDF-SEGMENT-U7-ravi-PROD-R-R
+RUN read HISTORY files U9S1 noema/ravi CONF instances + Production 0405/0409/0411 TLDRs + _later/PDF-SEG-CONTEXT.md + instance + segments.json + unit-10 transcript exit 0
+DECIDE producer DONE, purpose first story-worded once, claims close-paraphrase only, full standards header
+RUN source blob sha verify x3 + skill sha256 exit 0 all match pinned
+RUN reconstruct cited commit c9c3f380 sparsely (trees + 3 blobs, author tz -0500) exit 0 sha verified, cites resolve
+RUN write context_pack.md 16 cited claims + submit note exit 0
+RUN instance deliverable checks verbatim x2 exit 0 0 (pdf_checks context PASS, container note PASS)
+RUN jobs.py seal PDF-SEG-CONTEXT-U10S1-noema-CONF --output context_pack.md exit 0 SUBMITTED claimed 2026-12-16T09:25:51+00:00 submitted 2026-12-16T09:27:38+00:00 own 1.8 min skill_sha pin intact
+DECIDE claim and seal land in one commit this wake; instance+pack+submit note+TLDR+log together, no split seal
+RUN write TLDR 20261216-0424 + session log exit 0
+RUN OPS-LANE-TLDR v10 deliverable checks report_file plans/hq/lane_tldr/Forward/20261216-0424.md lane Forward
+RUN commit instance+context_pack.md+submit note+TLDR+session log one batch then read back at remote head byte-identical
