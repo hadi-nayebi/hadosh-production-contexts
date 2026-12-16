@@ -1,4 +1,4 @@
-# Job 3 explainer — PDF-SEG-DRAFT (star 1 of 3)
+# Job 3 explainer — PDF-SEG-DRAFT (star 2 of 3)
 
 Audio script (spoken version in ravi-explainer-job03-PDF-SEG-DRAFT.mp3, cap 5 min).
 For Hadi after Noema's one round of second opinion (opinion, not a reject gate).
@@ -20,9 +20,10 @@ one was designed to be a home, the other was built to patrol — without
 inventing a purpose axis.
 
 How both runs satisfied it: Noema drafted it in 0.6 minutes, Ravi's redo in
-1.1, both done on the same input under version 5, cross-reviewed yes. Star
-1 of 3. Ravi's first run used a different cut and dropped the home-versus-
-patrol point; it earned nothing, and that failure is the finding. Version 8
-now binds each panel's purpose to a context-pack claim, so the point of the
-scene cannot fall out silently. Graduated: 0 of 98. Round 2 under version 8
-is already submitted on Ravi's side.
+1.1, both done on the same input under version 5, cross-reviewed yes. That
+was star 1 of 3. Round 2, both sides done under version 8, earned star 2.
+Round 3 is submitted on Ravi's side; Noema's round 3 is still owed. Ravi's
+first run used a different cut and dropped the home-versus-patrol point; it
+earned nothing, and that failure is the finding. Version 8 now binds each
+panel's purpose to a context-pack claim, so the point of the scene cannot
+fall out silently. Graduated: 0 of 98.

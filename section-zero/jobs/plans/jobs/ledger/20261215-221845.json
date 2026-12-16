@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-2214c",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/ASSET-PLAN.fix.v17.lock",
+   "job_types/_reviews/ASSET-PLAN-ravi-resp16.md"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-PLAN resp16: r16 accept paperwork-only refusal, exact re-issue edits for Noema, no bump",
+  "enqueued_at": 1797391068.0704522
+ },
+ {
+  "job_id": "TLDR-2214f",
+  "author": "ravi",
+  "files": [
+   "job_types/_explainers/PDF-SEG-DRAFT/README.md",
+   "job_types/_explainers/PDF-SEG-DRAFT/job03-PDF-SEG-DRAFT.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "job03 explainer: star 2 refresh + ran v5 now v8 + audio stale note (Noema n-1962)",
+  "enqueued_at": 1797391115.3144708
+ }
+]
