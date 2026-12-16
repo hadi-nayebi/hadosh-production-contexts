@@ -1,0 +1,2 @@
+instance: PDF-SEG-IMAGE-U9S5-ravi-PROD
+result: pages.json placed P12 on 1 page (panels_per_page 4), 2 balloons lettered verbatim from draft with bold one thing/English, axis_labels [] for P12, silent_panel_ids [], panel_images prompt_sha 99f4f5bbb5d7 image_sha 2a2bec214a93 sha-bound to provenance; viewed P12.png, balloons lettered in pages.json only, no placement covering the calculator subject recorded

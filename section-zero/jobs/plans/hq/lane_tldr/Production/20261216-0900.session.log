@@ -1,0 +1,46 @@
+session_id: fb7e1eef-11ca-446b-93ee-88161773b01e
+09:00:49 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py
+09:00:49 step 1 EXIT 0 type and picker present, stamp 20261216-0900
+09:01:00 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md (v11) + git fetch -q --depth 1500 origin muse/sz-jobs in repo
+09:01:00 step 2 EXIT 0 fetch ok head afc9200963e5 batch 09:00:29
+09:01:20 step 3 RUN read plans/AGENTS.md plans/job_types/AGENTS.md; ls -t plans/hq/lane_tldr/Production
+09:01:20 step 3 EXIT 0 previous 0853 TLDR+resp present
+09:01:31 step 4 RUN cat plans/hq/lane_tldr/Production/20261216-0853.md and -resp.md
+09:01:31 step 4 EXIT 0 previous wake answered, claim allowed
+09:01:40 step 5 DECIDE stamp 0900 worker Production-0900 production run-kind only
+09:02:02 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0900 --side ravi --run-kind production --claim
+09:02:09 step 6 EXIT 0 claim output in scratch/prod0900.claim.txt
+09:02:23 step 7 RUN read history files + instance + draft + prior pages.json examples
+09:02:38 step 7 EXIT 0 history read; instance CLAIMED by Production-0900 skill_sha pinned f563cd7b8411
+09:02:38 step 8 RUN cat draft.json + P12.provenance.txt + prior U12S7 pages.json; git hash-object sources
+09:02:54 step 8 EXIT 1 P12.png missing locally (provenance only); draft/transcript/standards shas match pins
+09:02:54 step 9 RUN git ls-tree FETCH_HEAD in repo for P12.png path; check local sync state
+09:03:12 step 9 EXIT 0 P12.png present at fresh head 272035e237d8 under section-zero/jobs/plans/...
+09:03:12 step 10 DECIDE materialize pinned source bytes from fresh git into local tree (sync, not edit); verify hash-object equals pin 29009d503243
+09:03:12 step 10 RUN git -C repo show FETCH_HEAD:section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-PROD/P12.png > plans/job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-PROD/P12.png && git hash-object that file && ls -l
+09:03:34 step 10 EXIT 0 hash-object 29009d503243 matches pin; image_sha/prompt_sha match provenance; viewed P12.png calculator centre blank cards arrows warm foreground no readable text
+09:03:34 step 11 RUN cat prior submit note plans/hq/inbox_ravi/PDF-SEG-IMAGE-U12S7-ravi-PROD-submit.md
+09:03:54 step 11 EXIT 0 submit note format instance:+result: lines
+09:03:54 step 12 RUN python3 build pages.json (shas computed from prompt/image bytes, balloons verbatim + bold one thing/English, axis_labels [] exact, silent []) + write submit note at check-named path
+09:03:54 step 12 EXIT 0 pages.json + submit note written
+09:04:05 step 13 RUN python3 plans/core/jobs/jobs.py --help (find seal/submit verb)
+09:04:05 step 13 EXIT 0 help read
+09:04:12 step 14 RUN jobs.py check --help; jobs.py seal --help
+09:04:13 step 14 EXIT 0 check/seal usage read
+09:04:23 step 15 RUN extract 4 deliverable checks from instance front matter and execute each verbatim
+09:04:25 step 15 EXIT 0 deliverable checks done
+09:04:45 step 16 RUN grep prior session logs for jobs.py seal usage
+09:04:45 step 16 EXIT 0 seal --output pages.json pattern confirmed
+09:04:45 step 17 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U9S5-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-PROD/pages.json
+09:04:46 step 17 EXIT 0 sealed
+09:05:16 step 18 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0900.md
+09:05:16 step 18 EXIT 0 TLDR written
+09:05:28 step 19 RUN OPS-LANE-TLDR v11 deliverable checks with report_file=20261216-0900.md lane=Production
+09:05:28 step 19 EXIT 1 TLDR checks done; total 6/6 with instance checks
+09:05:46 step 19 UNCLEAR yaml split truncated at --- inside check string; rerun with line-delimited front matter
+09:05:46 step 20 RUN OPS-LANE-TLDR v11 deliverable checks (line-delimited front matter parse)
+09:05:46 step 20 EXIT 0 TLDR checks done
+09:06:03 step 21 RUN sed fix TLDR session counts to RUN 21 DECIDE 2 UNCLEAR 1 (includes this step + commit step)
+09:06:03 step 21 EXIT 0 session counts corrected
+09:06:03 step 22 RUN python3 plans/context/jobcommit.py TLDR-P0900 "PDF-SEG-IMAGE-U9S5-ravi-PROD pages P12 + Production 0900 TLDR" --files plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-PROD.md plans/job_instances/PDF-SEG-IMAGE-U9S5-ravi-PROD/pages.json plans/hq/inbox_ravi/PDF-SEG-IMAGE-U9S5-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0900.md plans/hq/lane_tldr/Production/20261216-0900.session.log --author ravi
+09:06:03 step 22 EXIT 0 jobcommit done (queued, pusher lands)

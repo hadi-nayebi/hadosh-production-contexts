@@ -1,0 +1,28 @@
+session_id: 3f2f33b9-7fde-4739-985e-149c228f6c0c
+09:02:30 step 1 RUN ls plans/hq/lane_tldr/Context/ | tail -20; date
+09:02:30 step 1 EXIT 0 previous wake 0856 present; stamp 20261216-0902
+09:02:45 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-0856.md + head session log + cat plans/job_types/ops/OPS-LANE-TLDR.md
+09:02:45 step 2 EXIT 0 OPS-LANE-TLDR v11 read; picked-none shape noted
+09:03:00 step 3 RUN env session id check; ls 0856/0847 TLDR+resp; tail 0856 session log
+09:03:00 step 3 EXIT 0 JARVIS_SESSION_ID matches; 0856 resp present so previous wake paired
+09:03:10 DECIDE wake stamp 0902 from scheduled_for 09:02:12; worker Context-0902
+09:03:09 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse FETCH_HEAD
+09:03:21 step 4 EXIT 0 fresh head 272035e237d8
+09:03:21 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0902 --side ravi --claim
+09:03:44 step 5 EXIT 3 NONE claimable for Context ravi; killed none, running own none, blocked own none; review candidate PDF-ASSEMBLE-U12-ravi-R1
+09:03:44 DECIDE exit 3 = picked none MINIMAL and stop per cron body Part A step 1; review candidate routed to agent in actions
+09:03:59 step 6 RUN write plans/hq/lane_tldr/Context/20261216-0902.md TLDR
+09:03:59 step 6 EXIT 0 TLDR written
+09:03:59 step 7 RUN OPS-LANE-TLDR v11 deliverable-1 check via line parse, report_file=plans/hq/lane_tldr/Context/20261216-0902.md
+09:04:11 step 7 EXIT 0 deliverable-1 TLDR check
+09:04:11 step 8 RUN update TLDR own/wall stamps to measured elapsed
+09:04:11 step 8 EXIT 0 stamps updated own 2.0 wall 2.2
+09:04:11 step 9 RUN OPS-LANE-TLDR v11 deliverable-1 check final TLDR
+09:04:26 step 9 EXIT 0 final TLDR check
+09:04:26 step 10 RUN python3 plans/context/jobcommit.py TLDR-0902 "Context 0902 picked none exit 3" --files plans/hq/lane_tldr/Context/20261216-0902.md plans/hq/lane_tldr/Context/20261216-0902.session.log --author ravi
+09:04:27 step 10 EXIT 21 jobcommit REFUSED body stamp done 09:05 in future (now 09:04)
+09:04:40 DECIDE wait for clock to reach 09:05 then retry jobcommit unchanged; refusal is a finding [L:engine]
+09:05:49 step 11 RUN update TLDR findings F1, session RUN 12 DECIDE 3, stamps; rerun deliverable-1 check
+09:05:58 step 11 EXIT 0 TLDR updated, deliverable-1 check exit 0
+09:05:58 step 12 RUN python3 plans/context/jobcommit.py TLDR-0902 "Context 0902 picked none exit 3" --files plans/hq/lane_tldr/Context/20261216-0902.md plans/hq/lane_tldr/Context/20261216-0902.session.log --author ravi (retry)
+09:06:10 step 12 EXIT 0 jobcommit TLDR-0902 queued (3 files, depth 1)

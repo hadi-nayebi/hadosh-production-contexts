@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "TLDR-0902",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0902.md",
+   "hq/lane_tldr/Context/20261216-0902.session.log",
+   "jobs/ctx/TLDR-0902.md"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0902 picked none exit 3",
+  "enqueued_at": 1797429959.1572576
+ },
+ {
+  "job_id": "TLDR-P0900",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-IMAGE-U9S5-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-0900.md",
+   "hq/lane_tldr/Production/20261216-0900.session.log",
+   "job_instances/PDF-SEG-IMAGE-U9S5-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U9S5-ravi-PROD/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 115,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEG-IMAGE-U9S5-ravi-PROD pages P12 + Production 0900 TLDR",
+  "enqueued_at": 1797429963.9209387
+ }
+]
