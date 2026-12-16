@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-2025j",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-878.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "edge audit note + hunting rule",
+  "enqueued_at": 1797384276.7428143
+ },
+ {
+  "job_id": "TLDR-2021b",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.review.v7.lock",
+   "job_types/_reviews/PDF-SEG-CONTEXT-ravi-r7.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEG-CONTEXT v7 r7 review problems (unit spelling unpinned, proven by job2 packs)",
+  "enqueued_at": 1797384277.1301494
+ }
+]
