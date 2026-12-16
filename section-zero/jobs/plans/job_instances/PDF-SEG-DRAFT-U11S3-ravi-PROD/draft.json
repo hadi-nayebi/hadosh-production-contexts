@@ -1,0 +1,48 @@
+{
+  "panels": [
+    {
+      "panel_id": "P7",
+      "beat_ids": [
+        "B096"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P7",
+          "text": "Now change one word."
+        },
+        {
+          "panel_id": "P7",
+          "text": "A vessel made to store water."
+        }
+      ],
+      "purpose": "changing one word swings where the added-up phrase points",
+      "panel_brief": "changing one word swings where the added-up phrase points. Generated comic collage panel in a dark void: a small boat on water beside a row of glowing word tiles, one tile flipping over and changing while a bright added-up arrow swings away from the boat toward a plain storage jar, the vessel and water staying in place as the arrow turns.",
+      "effect": "One glowing tile flips and the bright added-up arrow swings from the boat toward the storage jar.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U11S3-ravi-PROD/briefs/P7.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U11S3-ravi-PROD/briefs/P7.prompt.txt"
+    },
+    {
+      "panel_id": "P8",
+      "beat_ids": [
+        "B096.1"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P8",
+          "text": "Same vessel, same water."
+        },
+        {
+          "panel_id": "P8",
+          "text": "Now we're describing a container."
+        }
+      ],
+      "purpose": "the same vessel and water now describe a container instead of a boat",
+      "panel_brief": "the same vessel and water now describe a container instead of a boat. Generated comic collage panel in a dark void: the same vessel shape and water from the previous panel now held inside a large glowing container jar, a family of similar jars and boxes lighting up around it while the boat shape fades into the background.",
+      "effect": "The container and its family of jars and boxes light up while the boat fades back.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U11S3-ravi-PROD/briefs/P8.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U11S3-ravi-PROD/briefs/P8.prompt.txt"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+session_id: worker-20261216055023-127682-13990
+05:50:29 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+05:50:29 step 1 EXIT 0 read type
+05:50:36 step 2 RUN ls -t plans/hq/lane_tldr/TestB/ | head -20; git fetch repo
+05:50:37 step 2 EXIT 0 prev+fetch
+05:50:43 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0550 --side ravi --claim
+05:50:49 step 3 EXIT 0 lane_wake claim
+05:50:57 step 4 RUN read history+instance+context
+05:50:57 step 4 EXIT 0 history read
+05:51:06 step 5 RUN inspect instance fills + example draft + transcript B096
+05:51:06 step 5 EXIT 0 fills
+05:51:15 step 6 RUN cat example brief/prompt/submit
+05:51:15 step 6 EXIT 0 example
+05:51:26 step 7 RUN write draft.json briefs prompts submit
+05:51:26 DECIDE purpose substrings from pack, axis_labels empty no trigger words, one visual idea per panel
+05:51:26 step 7 EXIT 0 written
+05:51:32 step 8 RUN instance deliverable checks
+05:51:32 step 8 EXIT 0 checks
+05:51:36 step 9 RUN jobs.py --help seal
+05:51:37 step 9 EXIT 0 help
+05:51:41 step 10 RUN python3 plans/core/jobs/jobs.py state PDF-SEG-DRAFT-U11S3-ravi-PROD SUBMITTED --note draft unit-11 S3 P7-P8 checks 5/5
+05:51:42 step 10 EXIT 0 sealed
+05:51:56 step 11 RUN write TLDR 05:51 sid worker-20261216055023-127682-13990
+05:51:56 step 11 EXIT 0 tldr
+05:52:02 step 12 RUN OPS-LANE-TLDR v11 deliverable checks
+05:52:02 step 12 EXIT 1 ops checks
+05:52:11 step 12 RUN OPS checks retry fm parse by line
+05:52:11 step 12 EXIT 0 ops checks retry
+05:52:18 step 13 RUN python3 plans/context/jobcommit.py TLDR-B0550 draft U11S3 P7-P8 --files ... --author ravi
+05:52:18 step 13 EXIT 0 jobcommit

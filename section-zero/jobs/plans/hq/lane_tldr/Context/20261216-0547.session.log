@@ -1,0 +1,40 @@
+session_id: ctx-worker-20261216-0547-a1
+05:49:49 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:49:51 step 1 EXIT 0 fetched muse/sz-jobs
+05:49:55 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+05:49:55 step 2 EXIT 0 read OPS-LANE-TLDR type
+05:50:00 step 3 RUN ls plans/hq/lane_tldr/Context/20261216-0544* && cat plans/hq/lane_tldr/Context/20261216-0544.md
+05:50:00 step 3 EXIT 0 previous TLDR read; resp.md absent, resp.session.log present
+05:50:05 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0547 --side ravi --claim
+05:50:11 step 4 EXIT 0 lane_wake output in scratch/context-0547-lane_wake.txt
+05:50:19 step 5 RUN cat instance + HISTORY files (U8S4, U13S7, TestB 0538, TestB 0541-resp, TestB 0541, _later/PDF-SEG-CONTEXT)
+05:50:19 step 5 EXIT 0 history+instance read
+05:50:28 step 6 RUN tail instance; cat U8S4 context_pack; python segments S5; grep B082 transcript
+05:50:28 step 6 EXIT 0 inputs read
+05:50:37 step 7 RUN git ls-tree FETCH_HEAD for 3 pinned sources in repo mirror
+05:50:38 step 7 EXIT 0 blob shas compared to pinned source shas
+05:50:51 step 8 RUN cat plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U8S4-ravi-PROD-submit.md
+05:50:51 step 8 EXIT 0 submit note shape read
+05:50:51 DECIDE pack shape follows passed U8S4 pack; standards subset T1 T2 V1 V2 V5 V7; no B082.4 lookahead per skill; claims copy transcript/segments/standards wording only (parked embellishment)
+05:51:07 step 9 RUN write context_pack.md + submit note for PDF-SEG-CONTEXT-U8S5-ravi-PROD
+05:51:07 step 9 EXIT 0 pack+note written
+05:51:14 step 10 RUN python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U8S5-ravi-PROD/context_pack.md --unit unit-08 --segment S5 --segment-index 5 --prev-segment S4 --standards-ids "T1..V37" --root . && purpose grep
+05:51:14 step 10 EXIT 0 context_pack deliverable check
+05:51:20 step 11 RUN python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U8S5-ravi-PROD-submit.md --instance PDF-SEG-CONTEXT-U8S5-ravi-PROD --keys result
+05:51:20 step 11 EXIT 0 submit note check
+05:51:30 step 12 RUN grep -i seal plans/hq/lane_tldr/Context/20261216-0544.session.log; python3 plans/core/jobs/jobs.py --help | head -40
+05:51:30 step 12 EXIT 0 seal syntax checked
+05:51:35 step 13 RUN python3 plans/core/jobs/jobs.py seal --help
+05:51:35 step 13 EXIT 0 seal help read
+05:51:39 step 14 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U8S5-ravi-PROD --output plans/job_instances/PDF-SEG-CONTEXT-U8S5-ravi-PROD/context_pack.md
+05:51:40 step 14 EXIT 0 sealed
+05:51:55 step 15 RUN write plans/hq/lane_tldr/Context/20261216-0547.md TLDR
+05:51:55 step 15 EXIT 0 TLDR written
+05:52:04 step 16 RUN OPS-LANE-TLDR v10 deliverable checks 1+2 with report_file/lane substituted
+05:52:04 step 16 EXIT 1 OPS-LANE-TLDR checks
+05:52:18 step 17 RUN OPS-LANE-TLDR v10 deliverable checks rerun, front matter split on --- lines (step 16 extraction truncated on --- inside check)
+05:52:19 step 17 EXIT 0 OPS-LANE-TLDR checks
+05:52:27 step 18 RUN sed session RUN count in TLDR to 19 (steps 16-17 check extraction rerun + step 19 jobcommit)
+05:52:27 step 18 EXIT 0 TLDR session count updated
+05:52:37 step 19 RUN python3 plans/context/jobcommit.py TLDR-0547 "PDF-SEG-CONTEXT-U8S5-ravi-PROD context pack unit-08 S5" --files plans/job_instances/PDF-SEG-CONTEXT-U8S5-ravi-PROD.md plans/job_instances/PDF-SEG-CONTEXT-U8S5-ravi-PROD/context_pack.md plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U8S5-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-0547.md plans/hq/lane_tldr/Context/20261216-0547.session.log --author ravi
+05:52:37 step 19 EXIT pending jobcommit queued next; TLDR commit line queued TLDR-0547
