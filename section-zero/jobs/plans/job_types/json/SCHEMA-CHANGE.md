@@ -3,7 +3,7 @@ type_id: SCHEMA-CHANGE
 title: "Schema change after Hadi yes"
 group: json
 subgroup: production
-version: 6
+version: 7
 status: draft-for-review
 kind: atomic
 children: []
@@ -28,7 +28,7 @@ standards_groups: [structure]
 instance_fill: [objective, source, scope, target_files, target_paths, schema_file, new_shape_file, old_shape_file, new_schema_id, migration_plan, hadi_ref, lead_inbox]
 compartment: video
 info_flow: "ops"
-deliverables: [{"kind": "schema_version", "path": "<schema_file>", "check": "python3 plans/core/jobs/json_checks.py eq <new_shape_file> /schema <new_schema_id> && jq -e --arg id <new_schema_id> '.schema==$id' <schema_file> && jq -e --arg id <new_schema_id> '.schema!=$id' <old_shape_file>"}, {"kind": "migration_plan", "path": "<migration_plan>", "check": "jq -e '((.instances|type)==\"array\" and (.instances|length)>0 and (.instances|all(.[];type==\"string\" and test(\"^[A-Z][A-Z0-9-]*-[0-9]+$\")))) and (.count==(.instances|length)) and ((.fixtures|type)==\"array\" and (.fixtures|length)>=2 and (.fixtures|all(.[];type==\"string\" and test(\"\\\\.json$\"))))' <migration_plan> && for f in $(jq -r '.fixtures[]' <migration_plan>); do test -f \"$f\" || exit 1; done && for i in $(jq -r '.instances[]' <migration_plan>); do test -f \"plans/job_instances/$i.md\" || exit 1; done"}, {"kind": "hadi_ref", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys result,hadi_ref --expect hadi_ref=<hadi_ref> && grep -Eq '^result: ([^[:space:]]+ ){4,}[^[:space:]]+' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "schema_version", "path": "<schema_file>", "check": "python3 plans/core/jobs/json_checks.py eq <new_shape_file> /schema <new_schema_id> && python3 plans/core/jobs/json_checks.py validate <schema_file> <new_shape_file> --schema-id <new_schema_id> && python3 plans/core/jobs/json_checks.py validate <schema_file> <old_shape_file> --schema-id <new_schema_id> --expect-refuse && jq -e --arg id <new_schema_id> '.schema!=$id' <old_shape_file>"}, {"kind": "migration_plan", "path": "<migration_plan>", "check": "jq -e '((.instances|type)==\"array\" and (.instances|length)>0 and (.instances|all(.[];type==\"string\" and test(\"^[A-Z][A-Z0-9-]*-[0-9]+$\")))) and (.count==(.instances|length)) and ((.fixtures|type)==\"array\" and (.fixtures|length)>=2 and (.fixtures|all(.[];type==\"string\" and test(\"\\\\.json$\"))))' <migration_plan> && for f in $(jq -r '.fixtures[]' <migration_plan>); do test -f \"$f\" || exit 1; done && for i in $(jq -r '.instances[]' <migration_plan>); do test -f \"plans/job_instances/$i.md\" || exit 1; done"}, {"kind": "hadi_ref", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys result,hadi_ref --expect hadi_ref=<hadi_ref> && grep -Eq '^result: ([^[:space:]]+ ){4,}[^[:space:]]+' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 git_schema: {}
 written_by: Noema
 instance_id: ""
@@ -58,17 +58,17 @@ reviewer_writer: Ravi
 Schema change after Hadi yes. Ready when: diagnose+Hadi yes instance count cost. Missing/sha-mismatch source: HELD held_on exact input, seal BLOCKED, take other work.
 ## 2. Context
 Instance front matter; producer outputs for depends_on; locked transcript + injected standards; template/lifecycle. Nothing else needed.
- Mint rule: target_files at mint includes every deliverable path + note path, mint refuses otherwise. Claim: `python3 plans/core/jobs/jobs.py claim <instance_id> --by <worker>` (non-zero = stop, race loser). Readback: `git show FETCH_HEAD:<path> | cmp - <path>` per target file. Note body carries `instance: <instance_id>` and `result: <...>` lines. HELD on json_checks validate build (plan job with planted selftest): validate mode does not exist (planted exit 2 at O4), bare ! negation deleted (it passed on missing file). Until validate lands, proof is eq on schema id + migration_plan {instances,count,fixtures} bound to the SCHEMA-DIAGNOSE delta, consumed by SCHEMA-MIGRATE; version bump is checked in the plan. Estimate split to 10/bucket 10/kill 20 (was 20/20/40).
+ Mint rule: target_files at mint includes every deliverable path + note path, mint refuses otherwise. Claim: `python3 plans/core/jobs/jobs.py claim <instance_id> --by <worker>` (non-zero = stop, race loser). Readback: `git show FETCH_HEAD:<path> | cmp - <path>` per target file. Note body carries `instance: <instance_id>` and `result: <...>` lines. Structural proof is json_checks validate (built wake1948, plants: new shape exit 0, old shape --expect-refuse exit 0, missing file exit 2 never proves refusal, unpinned schema id exit 2): deliverable 1 binds <schema_file> to <new_schema_id> via --schema-id, validates <new_shape_file> against it, and proves <old_shape_file> refused by structure, not only by id. migration_plan {instances,count,fixtures} bound to the SCHEMA-DIAGNOSE delta, consumed by SCHEMA-MIGRATE; version bump is checked in the plan.
 ## 3. Steps
 1. Claim fresh-head first-commit-wins, claimed_by/at commit before work. (~1 min)
 2. Write new schema to <schema_file> with schema=<new_schema_id> (minted, never maker-invented). (~5 min)
-3. Fixtures: <new_shape_file> carries /schema=<new_schema_id> (eq passes); <old_shape_file> carries the previous id (jq .schema!=new passes, i.e. old shape refused by id). Full structural validation stays HELD held_on json-validate until json_checks validate lands — id refusal is not shape validation, named honestly. (~5 min)
+3. Fixtures: <new_shape_file> carries /schema=<new_schema_id> and validates structurally against <schema_file> (validate --schema-id exits 0); <old_shape_file> carries the previous id and is refused by structure (validate --expect-refuse exits 0; a missing or unreadable old fixture exits 2 and proves nothing). (~5 min)
 4. Migration plan: instances = real SCHEMA-MIGRATE instance ids whose files exist in plans/job_instances/, count = length, fixtures = existing .json paths (new+old). Banana ids/paths refuse in deliverable 2. (~5 min)
 5. Seal final commit, remote readback, one-line inbox note. (~1 min)
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - schema valid; migration instances counted.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:SCHEMA-CHANGE@v6 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:SCHEMA-CHANGE@v7 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 40 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
