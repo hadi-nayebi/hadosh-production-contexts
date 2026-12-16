@@ -1,0 +1,27 @@
+session_id: testb-0727-1797424057-70973
+07:27:46 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:27:47 step 1 EXIT 0 fresh fetch muse/sz-jobs
+07:27:47 DECIDE previous TLDR 0722 resp missing one wake only, claim allowed per OPS-LANE-TLDR do_not_pick >1 wake
+07:27:55 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0727 --side ravi --claim
+07:28:00 step 2 EXIT 0 lane_wake claim output in scratch
+07:28:11 step 3 RUN cat instance brief prompt history files
+07:28:21 step 3 EXIT 0 claimed U10S2P7 brief/prompt read single full-frame nested rings halo no text
+07:28:21 step 4 RUN git hash-object source files; ls target dir; cat 0722 resp if present
+07:28:32 step 4 EXIT 0 source git shas match instance; 0722 resp present accept
+07:28:32 step 5 RUN media.image_gen verbatim P7.prompt.txt size 1920x1080
+07:29:08 step 5 EXIT 0 attempt1 viewed nested rings halo boat path no seam but pi-like glyph in bubble
+07:29:08 DECIDE retry once verbatim for letter-like glyph, no re-prompt
+07:29:08 step 6 RUN media.image_gen verbatim attempt2
+07:29:54 step 6 EXIT 0 attempt2 viewed clean nested rings halo boat/house points no text balloons seam
+07:29:54 step 7 RUN convert attempt2 webp to P7.png write provenance and submit note
+07:30:09 step 7 EXIT 0 P7.png provenance submit written image_sha 50e4b18b prompt_sha 077ce131
+07:30:09 step 8 RUN three instance deliverable checks verbatim
+07:30:22 step 8 EXIT 0 checks 3/3 instance deliverables pass
+07:30:22 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U10S2P7-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U10S2P7-ravi-PROD/P7.png
+07:30:44 step 9 EXIT 0 seal SUBMITTED own 2.4
+07:30:44 step 10 RUN write TLDR 20261216-0727.md
+07:30:44 step 10 EXIT 0 TLDR written
+07:30:44 step 11 RUN OPS-LANE-TLDR v11 deliverable checks extracted from type
+07:31:02 step 11 EXIT 0 ops checks 2/2 pass total 5/5
+07:31:02 step 12 RUN python3 plans/context/jobcommit.py TLDR-B0727 TestB 0727 PDF-PANEL-IMAGE-U10S2P7 SUBMITTED --files instance png provenance submit tldr session --author ravi
+07:31:04 step 12 EXIT 0 queued TLDR-B0727

@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U10S2P8-ravi-PROD
+result: P8.png 1920x1080 single full-frame dark void, small wooden boat centred inside one large soft glowing halo ring, other faint invented shapes held dim at the halo edge, no text/letters/numbers/balloons/captions/labels, no sub-panels/collage/seam, no human figures; generated once verbatim from prompt_file generation db630c6f-4af5-4949-a1d3-40f6e10ef1b4; image_sha 56e96fa0221ed268aea7167dcea2196dc45a742a1cbd2f50c637b7ec590b238f prompt_sha 64f5e0fb796a4d56021bec5c9ddea6fb731ac28c6db558f155aa1069efa1c751
