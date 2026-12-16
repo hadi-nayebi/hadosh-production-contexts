@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "TLDR-0330",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-IMAGE-U7S1-ravi-R1-submit.md",
+   "hq/lane_tldr/Context/20261216-0330.md",
+   "hq/lane_tldr/Context/20261216-0330.session.log",
+   "job_instances/PDF-SEG-IMAGE-U7S1-ravi-R1/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 108,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "review-failed",
+  "what": "PDF-SEG-IMAGE-U7S1-ravi-R1 submitted, Context 0330 TLDR",
+  "enqueued_at": 1797410191.141633
+ }
+]

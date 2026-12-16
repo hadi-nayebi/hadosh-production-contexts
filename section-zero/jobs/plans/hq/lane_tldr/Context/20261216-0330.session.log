@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261216-0330-a1
+03:31:33 step 0 RUN read OPS-LANE-TLDR.md v10 + previous 0320 TLDR/resp/log
+03:31:33 step 0 EXIT 0 previous pair complete, type v10 read
+03:31:50 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:31:51 step 1 EXIT 0 fetched muse/sz-jobs
+03:32:06 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0330 --side ravi --claim
+03:32:30 step 2 EXIT 0 lane_wake output in scratch/ctx0330-wake.txt
+03:32:46 step 3 RUN cat instance + _later/PDF-SEG-IMAGE.md + draft.json + provenance files
+03:33:04 step 3 EXIT 0 claimed Context-0330 verified, history _later read (1 parked lettering-to-transcript line), draft P1/P2 2 balloons each axis P1 floor area/age P2 none
+03:33:04 step 4 RUN verify source shas git hash-object + sha256 prompt/image
+03:33:31 step 4 EXIT 0 all 7 source shas match pinned; prompt/image sha256 match provenance lines
+DECIDE one page (2 panels <= V7 4/page), bold keyword per balloon, words unchanged, axis_labels copied exactly, silent none
+03:33:31 step 5 RUN write pages.json + submit note via python3
+03:33:53 step 5 EXIT 0 pages.json + submit note written, bold-strip assert equals draft text
+03:33:53 step 6 RUN deliverable checks extracted from instance front matter (4 checks)
+03:34:13 step 6 EXIT 0 deliverable checks 4/4 exit 0
+03:34:13 step 7 RUN python3 plans/core/jobs/jobs.py seal --help
+03:34:27 step 7 EXIT 0 seal usage: seal <instance> --output <path>
+03:34:27 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U7S1-ravi-R1 --output plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-R1/pages.json
+03:34:28 step 8 EXIT 0 seal
+03:34:51 step 9 RUN write TLDR 20261216-0330.md + run OPS-LANE-TLDR deliverable checks
+03:34:51 step 10 RUN jobcommit TLDR-0330 instance+pages+submit+TLDR+session log --author ravi
+03:36:28 step 9 EXIT 0 TLDR written; OPS-LANE-TLDR checks 2/2 exit 0 (total 6/6 with instance 4/4)
+03:36:31 step 10 EXIT 0 jobcommit TLDR-0330 queued
