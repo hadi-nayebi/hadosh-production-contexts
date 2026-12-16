@@ -89,7 +89,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U9-noema-R2
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSEMBLE round 2 test on Unit 9: every segment SEG-IMAGE DONE in files (S1-S5), segments.json DONE, pdfscore 9 runnable; same canonical input both sides, skill pinned, mint by TLDR-1021 after
   R1 star 1 (ravi DONE 4.6 own-min, noema DONE 15.2 own-min incl kill/reactivate); CLAIMABLE for lane pick, no hand run'
@@ -180,10 +180,20 @@ history:
 - 2026-12-16T15:51:36+00:00 CLAIMABLE->CLAIMED by Forward-1048
 - 2026-12-16T15:54:18+00:00 CLAIMED->RUNNING
 - 2026-12-16T15:54:18+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-1048/repo/section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U9-noema-R2/unit-09.pdf
+- 2026-12-16T16:00:20+00:00 SUBMITTED->IN_REVIEW by ravi-main
+- 2026-12-16T16:00:20+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T16:11:36+00:00'
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
 seal_output: /home/hatch/workspace/forward-20261216-1048/repo/section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U9-noema-R2/unit-09.pdf
+reviewed_at: '2026-12-16T16:00:20+00:00'
+review_wait_minutes: 6.0
+review:
+  by: ravi-main
+  verdict: 'yes'
+  evidence: 'cross-review R2: deliverable checks rerun 6/6 exit 0; sample 5/5 (4 pages, 12 panels P1-P12, S1-S5, panel_map P1-P12, pdf_sha bound); divergence vs ravi R2: score_source null/no-PDF vs v4 79/91
+    - pdfscore reads local context/units, differs per VM; finding L4xI3=12 [L:input] owner Noema, fix between rounds, both runs pass type as written'
+  at: '2026-12-16T16:00:20+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

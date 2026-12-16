@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "TLDR-B1058",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1058.md",
+   "hq/lane_tldr/TestB/20261216-1058.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1058 picked none",
+  "enqueued_at": 1797436833.337981
+ },
+ {
+  "job_id": "TLDR-1057a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U9-noema-R2.md",
+   "job_instances/PDF-PANEL-IMAGE-U11S5P13-noema-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stamp ASSEMBLE U9 noema R2 (star2 both DONE) + PANEL U11S5P13",
+  "enqueued_at": 1797436838.533294
+ },
+ {
+  "job_id": "SYNC-MERGE-1101",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1101",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1056-resp.md",
+   "hq/team_ravi/production-20261216-1058__production__1058.md",
+   "hq/team_ravi/testb-20261216-1058__testb__1058.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 18 drifted text files"
+ }
+]
