@@ -1,0 +1,18 @@
+session_id: 40621f81-5c3e-417e-9388-41b6bdaa0a80
+17:11:35 step 0 RUN ls lane dir + date; cat prev 1708 TLDR/log head
+17:11:35 step 0 EXIT 0 prev wake 1708 picked none exit4; stamp 20261216-1711
+17:11:40 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+17:11:40 step 1 EXIT 0 OPS-LANE-TLDR read
+17:11:47 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls prev resp
+17:11:50 step 2 EXIT 0 fetch done, prev 1708 resp present
+17:11:55 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1711 --side ravi --claim
+17:12:20 step 3 EXIT 4 lane_wake output saved scratch/ctx-1711-lane_wake.txt
+17:12:27 step 4 RUN grep -c SKIPPED scratch lane_wake; date
+17:12:27 step 4 EXIT 0 counts above
+17:12:27 DECIDE picked none MINIMAL per exit 4; empty ravi-side queue repeat is F1 for agent/Ravi-main
+17:12:40 step 5 RUN write TLDR 20261216-1711.md
+17:12:40 step 5 EXIT 0 TLDR written, stamps none/none
+17:12:43 step 6 RUN grep bound lines TLDR each exactly once
+17:12:43 step 6 EXIT 0 bound lines present once each
+17:12:48 step 7 RUN python3 plans/context/jobcommit.py TLDR-1711 "Context 1711 picked none exit4" --files plans/hq/lane_tldr/Context/20261216-1711.md plans/hq/lane_tldr/Context/20261216-1711.session.log --author ravi
+17:12:49 step 7 EXIT 0 jobcommit done (see output)

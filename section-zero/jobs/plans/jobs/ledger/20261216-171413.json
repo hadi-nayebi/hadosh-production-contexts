@@ -1,0 +1,121 @@
+[
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "MAIN-1700r",
+  "author": "ravi",
+  "files": [
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Hadi 16:59 role ruling D43 + exit6 root check in lane_wake (selftest 80/80)",
+  "enqueued_at": 1797458469.4264667
+ },
+ {
+  "job_id": "TLDR-1711",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1711-resp.md",
+   "hq/lane_tldr/Context/20261216-1711-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1711.md",
+   "hq/lane_tldr/Context/20261216-1711.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1711 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1711",
+  "enqueued_at": 1797459169.1012807
+ },
+ {
+  "job_id": "TLDR-1712q",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1215.lock",
+   "hq/inbox_ravi/r-1215.md",
+   "job_types/_plan_jobs/mint_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 161,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "FRESH-CHECK fills U9/U12 queued; note r-1215",
+  "enqueued_at": 1797459175.328549
+ },
+ {
+  "job_id": "TLDR-1714p",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1217.lock",
+   "hq/inbox_ravi/r-1217.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "peer audit 17:01 to Noema r-1217",
+  "enqueued_at": 1797459223.3302484
+ },
+ {
+  "job_id": "SYNC-MERGE-1714",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1714",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1712__testb__1712.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

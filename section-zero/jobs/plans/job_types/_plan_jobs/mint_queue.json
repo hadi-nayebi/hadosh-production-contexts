@@ -1,5 +1,160 @@
 {
  "_about": "Next-input fills authored ahead by leads/sprint, consumed by lane_wake mint-on-claim (claim tops each side to >=2 open test instances). Entry: {type, fill} with fill in jobs.mint shape, run_kind test, instance_id <TYPE>-<scope>-<side>-R<n>. No entry = picker mints nothing and logs why; inputs are never guessed.",
- "queue": [],
+ "queue": [
+  {
+   "type": "PDF-FRESH-CHECK",
+   "fill": {
+    "unit": "unit-09",
+    "unit_dir": "plans/context/units/unit-09",
+    "pdf": "plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf",
+    "sha": "80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e",
+    "transcript": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md",
+    "transcript_sha": "42e208e4dfe4cb3d7ae4aa3781bd279801fdae14d55d09937664f2fc4a7d07e1",
+    "video_json": "plans/context/STANDARDS.draft.json",
+    "video_json_sha": "2e94a43691abd42278a06a103fcf1276e626aacb0a5531a04cc98d22bf1617ba",
+    "panel_list": "plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json",
+    "segments_sha": "8882965da5c4952d2e17039349af91f28e356b6375dbfd3056300fd7a7ea51d1",
+    "panel_map": "plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/panel_map.json",
+    "panel_map_sha": "a1e5d96744ecb27316d3eedccbb84181ac50b50535d6ee7c285b186dc7ca1ded",
+    "assemble_record": "plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/record.txt",
+    "assemble_record_sha": "598361d9fe398b4f0ea893841682082f1101fa35990b910f994570c0b5e9d89c",
+    "chain_makers": [
+     "Forward-1048",
+     "TestB-1042"
+    ],
+    "lead_inbox": "inbox_ravi",
+    "instance_id": "PDF-FRESH-CHECK-U9-ravi-R3",
+    "objective": "PDF-FRESH-CHECK v11 round 3 unit-09 (new input; R1 unit-08, R2 unit-10): independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf (sha256 80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e) cold against transcript/visual/structure standards and the locked transcript; blind, non-maker; both sides run this same input (noema copy-mint at claim); mint-ahead fill enqueued 2026-12-16 (ravi-reviewer FRESH-CHECK 0/2)",
+    "scope": {
+     "video": "section-zero",
+     "unit": "unit-09",
+     "segment": "",
+     "scene": "",
+     "beat": ""
+    },
+    "source": [
+     "plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf @80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e",
+     "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @42e208e4dfe4cb3d7ae4aa3781bd279801fdae14d55d09937664f2fc4a7d07e1",
+     "plans/context/STANDARDS.draft.json @2e94a43691abd42278a06a103fcf1276e626aacb0a5531a04cc98d22bf1617ba"
+    ],
+    "target_files": [
+     "plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R3/fresh_check_80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e.md",
+     "plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R3/fresh_status_80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e.json",
+     "plans/hq/inbox_ravi/PDF-FRESH-CHECK-U9-ravi-R3-submit.md"
+    ],
+    "target_paths": [],
+    "may_create_paths": [
+     "plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R3/fresh_check_80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e.md",
+     "plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R3/fresh_status_80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e.json"
+    ],
+    "depends_on_instances": [],
+    "parent_instance": "",
+    "deadline": "",
+    "default_lane": "reviewer",
+    "side": "ravi",
+    "run_kind": "test",
+    "priority": 4,
+    "resolve": {
+     "unit": "unit-09",
+     "unit_dir": "plans/context/units/unit-09",
+     "pdf": "plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf",
+     "sha": "80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e",
+     "transcript": "plans/context/units/unit-09/TRANSCRIPT_LOCKED.md",
+     "transcript_sha": "42e208e4dfe4cb3d7ae4aa3781bd279801fdae14d55d09937664f2fc4a7d07e1",
+     "video_json": "plans/context/STANDARDS.draft.json",
+     "video_json_sha": "2e94a43691abd42278a06a103fcf1276e626aacb0a5531a04cc98d22bf1617ba",
+     "panel_list": "plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json",
+     "segments_sha": "8882965da5c4952d2e17039349af91f28e356b6375dbfd3056300fd7a7ea51d1",
+     "panel_map": "plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/panel_map.json",
+     "panel_map_sha": "a1e5d96744ecb27316d3eedccbb84181ac50b50535d6ee7c285b186dc7ca1ded",
+     "assemble_record": "plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/record.txt",
+     "assemble_record_sha": "598361d9fe398b4f0ea893841682082f1101fa35990b910f994570c0b5e9d89c",
+     "chain_makers": [
+      "Forward-1048",
+      "TestB-1042"
+     ],
+     "lead_inbox": "inbox_ravi",
+     "instance_id": "PDF-FRESH-CHECK-U9-ravi-R3"
+    }
+   }
+  },
+  {
+   "type": "PDF-FRESH-CHECK",
+   "fill": {
+    "unit": "unit-12",
+    "unit_dir": "plans/context/units/unit-12",
+    "pdf": "plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf",
+    "sha": "30c767fc778bbb7b2a51eb43d44d38de367c4fe5b2ace41176ca436c642f00e4",
+    "transcript": "plans/context/units/unit-12/TRANSCRIPT_LOCKED.md",
+    "transcript_sha": "fb4caa91ae928d9f53b0ed5c1dfa3bb1e181715b3a3f68b041fa998b28f4aadd",
+    "video_json": "plans/context/STANDARDS.draft.json",
+    "video_json_sha": "2e94a43691abd42278a06a103fcf1276e626aacb0a5531a04cc98d22bf1617ba",
+    "panel_list": "plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json",
+    "segments_sha": "a9dbd575c380fa70d6f2c1251d767fa8ca9941975f5e0ad3c3ff27ea411f1581",
+    "panel_map": "plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/panel_map.json",
+    "panel_map_sha": "ee03b659ca78e1b2e5cd03dacde03d2b8f9d48e11011df73d5fac7f1f78dc24f",
+    "assemble_record": "plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/record.txt",
+    "assemble_record_sha": "9a7362ea023afebea0121927c4655ba010448dcd9e2c0576ac994b6e555aa099",
+    "chain_makers": [
+     "Forward-0948",
+     "TestB-0854"
+    ],
+    "lead_inbox": "inbox_ravi",
+    "instance_id": "PDF-FRESH-CHECK-U12-ravi-R4",
+    "objective": "PDF-FRESH-CHECK v11 round 4 unit-12 (new input; R1 unit-08, R2 unit-10): independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf (sha256 30c767fc778bbb7b2a51eb43d44d38de367c4fe5b2ace41176ca436c642f00e4) cold against transcript/visual/structure standards and the locked transcript; blind, non-maker; both sides run this same input (noema copy-mint at claim); mint-ahead fill enqueued 2026-12-16 (ravi-reviewer FRESH-CHECK 0/2)",
+    "scope": {
+     "video": "section-zero",
+     "unit": "unit-12",
+     "segment": "",
+     "scene": "",
+     "beat": ""
+    },
+    "source": [
+     "plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf @30c767fc778bbb7b2a51eb43d44d38de367c4fe5b2ace41176ca436c642f00e4",
+     "plans/context/units/unit-12/TRANSCRIPT_LOCKED.md @fb4caa91ae928d9f53b0ed5c1dfa3bb1e181715b3a3f68b041fa998b28f4aadd",
+     "plans/context/STANDARDS.draft.json @2e94a43691abd42278a06a103fcf1276e626aacb0a5531a04cc98d22bf1617ba"
+    ],
+    "target_files": [
+     "plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R4/fresh_check_30c767fc778bbb7b2a51eb43d44d38de367c4fe5b2ace41176ca436c642f00e4.md",
+     "plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R4/fresh_status_30c767fc778bbb7b2a51eb43d44d38de367c4fe5b2ace41176ca436c642f00e4.json",
+     "plans/hq/inbox_ravi/PDF-FRESH-CHECK-U12-ravi-R4-submit.md"
+    ],
+    "target_paths": [],
+    "may_create_paths": [
+     "plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R4/fresh_check_30c767fc778bbb7b2a51eb43d44d38de367c4fe5b2ace41176ca436c642f00e4.md",
+     "plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R4/fresh_status_30c767fc778bbb7b2a51eb43d44d38de367c4fe5b2ace41176ca436c642f00e4.json"
+    ],
+    "depends_on_instances": [],
+    "parent_instance": "",
+    "deadline": "",
+    "default_lane": "reviewer",
+    "side": "ravi",
+    "run_kind": "test",
+    "priority": 5,
+    "resolve": {
+     "unit": "unit-12",
+     "unit_dir": "plans/context/units/unit-12",
+     "pdf": "plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf",
+     "sha": "30c767fc778bbb7b2a51eb43d44d38de367c4fe5b2ace41176ca436c642f00e4",
+     "transcript": "plans/context/units/unit-12/TRANSCRIPT_LOCKED.md",
+     "transcript_sha": "fb4caa91ae928d9f53b0ed5c1dfa3bb1e181715b3a3f68b041fa998b28f4aadd",
+     "video_json": "plans/context/STANDARDS.draft.json",
+     "video_json_sha": "2e94a43691abd42278a06a103fcf1276e626aacb0a5531a04cc98d22bf1617ba",
+     "panel_list": "plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json",
+     "segments_sha": "a9dbd575c380fa70d6f2c1251d767fa8ca9941975f5e0ad3c3ff27ea411f1581",
+     "panel_map": "plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/panel_map.json",
+     "panel_map_sha": "ee03b659ca78e1b2e5cd03dacde03d2b8f9d48e11011df73d5fac7f1f78dc24f",
+     "assemble_record": "plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/record.txt",
+     "assemble_record_sha": "9a7362ea023afebea0121927c4655ba010448dcd9e2c0576ac994b6e555aa099",
+     "chain_makers": [
+      "Forward-0948",
+      "TestB-0854"
+     ],
+     "lead_inbox": "inbox_ravi",
+     "instance_id": "PDF-FRESH-CHECK-U12-ravi-R4"
+    }
+   }
+  }
+ ],
  "_cap_note": "2026-12-16 16:38 sprint: ASSET-PLAN R22/R23 fills removed \u2014 cap binds over mint-ahead (Noema n-2231 accepted): stars 3/5 with 14 noema copies CLAIMABLE on rounds ravi already DONE, room<=0, new ravi rounds mint past graduation. Refill only cap-legal types (FRESH-CHECK/LEGIBILITY ravi) or after ASSET-PLAN graduates."
 }

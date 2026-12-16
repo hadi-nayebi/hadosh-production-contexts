@@ -969,7 +969,30 @@ def invalidate(iid, reason):
 # ---------- selftest ----------
 def selftest():
     global TYPES, INST
+    _types0, _inst0 = TYPES, INST
     d = tempfile.mkdtemp(); TYPES = os.path.join(d, "types"); INST = os.path.join(d, "inst")
+    # manifesto 17:00 cwd pollution: planted deliverable paths are
+    # jobs-root-relative (plans/job_instances/<id>/out.txt) and seal /
+    # kill_scan resolve them against cwd, so a run from polish/ wrote
+    # SEALED1/STALE1/SEALGATE/SEALDIR/OUTONLY into the real tree — and the
+    # next run then found SEALGATE's output already present and failed its
+    # absent-deliverable refusal case. Run inside the temp dir instead;
+    # snapshot the caller's planted-id paths and plant-check at the end
+    # that they are untouched (names only: lanes mint real instances
+    # concurrently, so a whole-tree snapshot would false-fail).
+    _cwd0 = os.getcwd()
+    def _planted_snapshot():
+        snap = {}
+        for _x in ("SEALED1", "NOTEONLY", "OUTONLY", "STALE1", "SEALGATE", "SEALDIR"):
+            _p = os.path.join(_cwd0, "plans", "job_instances", _x)
+            for _r, _ds, _fs in os.walk(_p):
+                for _f in _fs:
+                    _fp = os.path.join(_r, _f); _st = os.stat(_fp)
+                    snap[_fp] = (_st.st_mtime_ns, _st.st_size)
+            if os.path.isdir(_p): snap[_p + "/"] = None
+        return snap
+    _before = _planted_snapshot()
+    os.chdir(d)
     os.makedirs(os.path.join(TYPES, "json"))
     write(os.path.join(TYPES, "json", "T-FILL.md"), {"type_id": "T-FILL", "version": 1, "kind": "atomic", "subgroup": "audio-line",
           "default_lane": "context", "side_chats": ["context"], "filter_tags": ["json", "beat"], "estimated_minutes": 8}, "# body\n")
@@ -1322,6 +1345,10 @@ def selftest():
     # reactivate an escalated job whose producer is not ready -> HELD on it, not CLAIMABLE
     reactivate("M2", "ENG-CHAINWAIT engine fix")
     _m2 = read(inst_path("M2"))[0]; assert _m2["lifecycle"] == "HELD" and _m2["held_on"] == "M1" and _m2["chain_strikes"] == 0; ok += 1
+    os.chdir(_cwd0); TYPES, INST = _types0, _inst0
+    assert os.getcwd() == _cwd0; ok += 1                          # manifesto 17:00 cwd restored
+    assert _planted_snapshot() == _before, \
+        "selftest polluted the caller tree (plans/job_instances planted ids changed)"; ok += 1
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")
 
 def quoting_selftest(d, base):
