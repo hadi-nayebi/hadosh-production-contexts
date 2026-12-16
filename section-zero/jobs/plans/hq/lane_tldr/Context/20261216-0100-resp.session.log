@@ -1,0 +1,4 @@
+01:04:56 step 1 RUN verify instance history+checks+git
+01:05:33 step 1 EXIT 0 checks rerun 5/5; LANDED c8b634b8 SUBMITTED claimed_by Context-0100 in remote tree
+01:05:33 step 2 RUN team+HQ+commit+voice
+01:05:42 step 2 EXIT 0 above

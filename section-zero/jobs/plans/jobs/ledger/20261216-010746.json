@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "TLDR-0100",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_tldr/Context/20261216-0100-resp.md",
+   "hq/lane_tldr/Context/20261216-0100-resp.session.log",
+   "hq/team_ravi/context-20261216-0105__context__0105.md"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0100 accept landed, F1-F3 routed",
+  "enqueued_at": 1797401142.2760713
+ },
+ {
+  "job_id": "TLDR-0102e",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/AUD-VOICE-TAKE.review.v6.lock",
+   "job_types/_claims/locks/MG-EFFECT.review.v5.lock",
+   "job_types/_claims/locks/PDF-APPLY.review.v7.lock",
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.review.v10.lock",
+   "job_types/_reviews/AUD-VOICE-TAKE-ravi-r6.md",
+   "job_types/_reviews/MG-EFFECT-ravi-r7.md",
+   "job_types/_reviews/PDF-APPLY-ravi-r9.md",
+   "job_types/_reviews/PDF-SEG-CONTEXT-ravi-r10.md"
+  ],
+  "deletes": [],
+  "lines_added": 105,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "reviews accept: CONTEXT v10 r10, APPLY v7 r9, MG-EFFECT v5 r7, AUD-VOICE-TAKE v6 r6",
+  "enqueued_at": 1797401191.966421
+ },
+ {
+  "job_id": "TLDR-0102f",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/AUD-VOICE-TAKE-ravi-r6.md",
+   "job_types/_reviews/MG-EFFECT-ravi-r7.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "reviews MG/AUD standards+planted-exit lines pass review_check",
+  "enqueued_at": 1797401217.6215906
+ }
+]
