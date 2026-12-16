@@ -1,0 +1,13 @@
+session_id: fwd-f7e5f6ddfb304f97
+RUN read skill multi_agent_video_studio + github-actions connector doc exit 0
+RUN sync.py fresh head aa61ccc32cda5b72e1e6c0ca04dcb0faabe1e097 exit 4 (fetch cap 250, 376 changed vs 0509 tree; budget back after 0512/0530 403)
+DECIDE trimmed fetch to picker-relevant changed files to spare shared pool, other lanes TLDR blobs skipped
+RUN fetch.py 79 blobs (instance front matter, Forward TLDRs, core/jobs, locks, inbox notes, HQ.json) exit 0; five sync-set files present
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v9 + lanes.noema.yaml (Forward builder max_claimed 1) + prev 0509 TLDR/resp exit 0
+DECIDE previous git pair 0509 closed; local-only 0512/0530 unlanded TLDRs named as finding for agent, claim proceeds (r-1002: R4-R is the 1 claimable noema instance)
+RUN lane_wake.py --lane Forward --worker Forward-0548 --side noema --claim exit 0 CLAIMED PDF-SEG-IMAGE-U6S1-noema-R4-R kill 11:11:50Z, skill pinned f563cd7b8411, standards transcript+visual injected whole, HISTORY read
+RUN git hash-object 5 sources vs pinned shas exit 0 all match
+RUN build pages.json (S1, P1/P2 draft order, 1 page, 4 balloons verbatim+bold, axis_labels []/[]) + submit note exit 0
+RUN instance deliverable checks verbatim 4/4 exit 0
+RUN jobs.py seal --output pages.json exit 0 SUBMITTED own 1.2 min (first seal attempt exit 2 missing --output flag, corrected)
+SKIP team post/HQ/inbox note/voice: worker layer, routed to agent in actions
