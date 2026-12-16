@@ -8196,7 +8196,8 @@
 {"id": "ctx-lane-20261216-1808-resp", "lane": "Context", "tldr": "20261216-1808", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:mint] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-1808-resp.md", "at": "2026-12-16 18:11 EST"},
 {"id": "ctx-lane-20261216-1811-resp", "lane": "Context", "tldr": "20261216-1811", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:mint] Ravi-main A-4", "resp": "plans/hq/lane_tldr/Context/20261216-1811-resp.md", "at": "2026-12-16 18:16 EST"},
 {"id": "liaison-esc-1813-n-2271", "kind": "liaison-escalation", "to": "HQ (main chat)", "from": "liaison", "re": "n-2271", "body": "brief hq/team_ravi/liaison-20261216-1816__liaison__1816.md item n-2271", "at": "2026-12-16 18:17 EST"},
-{"id": "liaison-esc-1813-n-2272", "kind": "liaison-escalation", "to": "HQ (main chat)", "from": "liaison", "re": "n-2272", "body": "brief hq/team_ravi/liaison-20261216-1816-2__liaison__1816.md item n-2272", "at": "2026-12-16 18:17 EST"}
-{"id": "fwd-lane-20261216-1750-resp", "lane": "Forward", "tldr": "20261216-1750", "decision": "accept", "flow": "none", "findings_routed": "builder queue gap to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-1750-resp.md", "at": "2026-12-16 18:16 EST"}
+{"id": "liaison-esc-1813-n-2272", "kind": "liaison-escalation", "to": "HQ (main chat)", "from": "liaison", "re": "n-2272", "body": "brief hq/team_ravi/liaison-20261216-1816-2__liaison__1816.md item n-2272", "at": "2026-12-16 18:17 EST"},
+{"id": "fwd-lane-20261216-1750-resp", "lane": "Forward", "tldr": "20261216-1750", "decision": "accept", "flow": "none", "findings_routed": "builder queue gap to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-1750-resp.md", "at": "2026-12-16 18:16 EST"},
+{"id": "liaison-esc-1813-n-2273", "kind": "liaison-escalation", "to": "HQ (main chat)", "from": "liaison", "re": "n-2273", "body": "brief hq/team_ravi/liaison-20261216-1816-3__liaison__1816.md item n-2273", "at": "2026-12-16 18:17 EST"}
 ]
 }

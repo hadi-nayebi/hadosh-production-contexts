@@ -1,0 +1,13 @@
+session_id: worker-TestB-20261216-1816
+18:16:04 step 1 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs; read OPS-LANE-TLDR
+18:16:07 step 1 EXIT 0 fetched and read type head
+18:16:16 step 2 RUN ls lane_tldr/TestB tail; asks seen/open/lens
+18:16:17 step 2 EXIT 0 asks checked
+18:16:25 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1816 --side ravi --claim
+18:18:03 step 3 EXIT 4 lane_wake done
+18:18:18 step 4 RUN asks.py add MINT picked-none
+18:18:19 step 4 EXIT 0 ask added
+18:18:33 step 5 RUN write TLDR 20261216-1816.md
+18:18:33 step 5 EXIT 0 TLDR written
+18:18:33 step 6 RUN jobcommit TLDR-B1816
+18:18:35 step 6 EXIT 0 jobcommit queued

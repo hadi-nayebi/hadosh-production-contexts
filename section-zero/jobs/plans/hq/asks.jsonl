@@ -28,3 +28,5 @@
 {"ev": "add", "id": "A-8", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main sprint blocks 18:01+18:03 missing found: - restore found: on every RAVI block and tell Noema", "evidence": "db seq31336/31343 did:+noema: only, tldr_response_check rule a", "ts": "2026-12-16T23:17:28Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-16T23:18:04Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-16T23:18:04Z"}
+{"ev": "add", "id": "A-9", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "TestB picked none exit 4: only candidate ASSET-PLAN-U1-noema-R16-R skipped side noema, mint ravi-side claimable work for TestB", "evidence": "TestB 1816 lane_wake NONE claimable, SKIPPED side, blocked own PDF-FRESH-CHECK-U8-ravi-R1", "ts": "2026-12-16T23:18:18Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-16T23:19:32Z"}

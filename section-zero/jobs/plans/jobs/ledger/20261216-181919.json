@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "LIAISON-1813",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261216-1816-2__liaison__1816.md",
+   "hq/team_ravi/liaison-20261216-1816-3__liaison__1816.md",
+   "hq/team_ravi/liaison-20261216-1816__liaison__1816.md",
+   "hq/team_ravi/liaison-20261216-1817__liaison__1817.md",
+   "jobs/ctx/LIAISON-1813.md"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 18:13 audit briefs n-2271..2273 ask A-8",
+  "enqueued_at": 1797463075.7992108
+ },
+ {
+  "job_id": "TLDR-B1816",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-1816.md",
+   "hq/lane_tldr/TestB/20261216-1816.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1816 picked none exit 4",
+  "enqueued_at": 1797463115.117524
+ },
+ {
+  "job_id": "SWEEP-1819",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1816__context__1816.md",
+   "hq/team_ravi/testb-20261216-1816__testb__1816.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
