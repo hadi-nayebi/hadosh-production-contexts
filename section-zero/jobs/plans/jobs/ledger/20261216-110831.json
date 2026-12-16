@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "TLDR-P1105",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1105.md",
+   "hq/lane_tldr/Production/20261216-1105.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1105 picked none lane starved",
+  "enqueued_at": 1797437241.2280343
+ },
+ {
+  "job_id": "TLDR-1102",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1102-resp.md",
+   "hq/lane_tldr/Context/20261216-1102-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1102 accept",
+  "enqueued_at": 1797437255.9815729
+ },
+ {
+  "job_id": "SYNC-MERGE-1108",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1108",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1103-resp.md",
+   "hq/team_ravi/production-20261216-1105__production__1105.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 17 drifted text files"
+ }
+]

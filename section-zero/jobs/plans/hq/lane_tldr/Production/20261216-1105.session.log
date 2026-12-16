@@ -1,0 +1,31 @@
+session_id: prod-1105-fa4d4bb6
+11:05:59 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+11:06:02 step 1 EXIT 0 no output
+11:06:02 step 2 RUN ls plans/hq/lane_tldr/Production/20261216-1103-resp.md && head -1 plans/hq/lane_tldr/Production/20261216-1103-resp.md
+11:06:02 step 2 EXIT 0 [LANE RESPONSE] Production 1103
+11:06:02 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1105 --side ravi --run-kind production --claim
+11:06:18 step 3 EXIT 3 NONE claimable. Review instead (non-maker): ['PDF-ASSEMBLE-U14-ravi-R3', 'PDF-PANEL-IMAGE-U11S6P14-noema-PROD', 'PDF-PANEL-IMAGE-U13S1P1-noema-PROD', 'PDF-PANEL-IMAGE-U13S1P2-noema
+11:06:28 step 4 RUN python3 - <<PY
+import pathlib,re,collections
+c=collections.Counter()
+for p in pathlib.Path("plans/job_instances").glob("*.md"):
+ t=p.read_text(errors="ignore"); fm=t.split("---",2)[1] if t.startswith("---") else ""
+ def g(k):
+  m=re.search(rf"^{k}: (.*)$",fm,re.M); return m.group(1).strip(" \x27\"") if m else ""
+ if g("run_kind")=="production": c[(g("side") or ("noema" if "-noema" in p.name else "ravi" if "-ravi" in p.name else "?"),g("lifecycle"))]+=1
+print(sorted(c.items()))
+PY
+11:06:28 step 4 EXIT 0 [(('noema', 'CLAIMABLE'), 15), (('noema', 'DONE'), 17), (('noema', 'INVALIDATED'), 3), (('noema', 'SUBMITTED'), 3), (('ravi', 'DONE'), 204), (('ravi', 'INVALIDATED'), 3), (('ravi',
+11:06:44 DECIDE picked none per lane_wake exit 3; MINIMAL TLDR, no instance run
+11:06:44 step 5 RUN python3 plans/core/jobs/lane_pair_check.py --help 2>&1 | head -5; python3 -c "import re; t=open(\"plans/hq/lane_tldr/Production/20261216-1105.md\").read(); assert t.startswith(\"[LANE TLDR\"); assert \"picked: none\" in t; print(\"tldr shape ok\")"
+11:06:44 step 5 EXIT 0 tldr shape ok
+11:07:12 step 6 RUN python3 - <<PY
+import re,subprocess,json
+t=open("plans/job_types/ops/OPS-LANE-TLDR.md").read()
+m=re.search(r"deliverables: (\[.*\])\n",t); d=json.loads(m.group(1))
+cmd=d[0]["check"].replace("<report_file>","plans/hq/lane_tldr/Production/20261216-1105.md").replace("<lane>","Production")
+print(cmd[:120]); p=subprocess.run(cmd,shell=True); print("deliverable1 exit",p.returncode); raise SystemExit(p.returncode)
+PY
+11:07:12 step 6 EXIT 0 deliverable1 exit 0
+11:07:20 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1105 "Production 1105 picked none lane starved" --files plans/hq/lane_tldr/Production/20261216-1105.md plans/hq/lane_tldr/Production/20261216-1105.session.log --author ravi
+11:07:21 step 7 EXIT 0 2026-12-16 11:07:21 QUEUED TLDR-P1105 catalog/done (rowless): Production 1105 picked none lane starved (2 files, depth 1)
