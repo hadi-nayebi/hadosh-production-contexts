@@ -1,13 +1,13 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T16:08:18Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T16:12:41Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 350: CLAIMABLE 19, DONE 300, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 4. Claimable now 19 (noema/production 19); awaiting cross-review 4.
+Instances 351: CLAIMABLE 18, DONE 301, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 5. Claimable now 18 (noema/production 17, noema/test 1); awaiting cross-review 5.
 
 ## TESTING (in star rounds, not graduated)
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-ASSEMBLE v10 stars 1/5 | DONE 4, SUBMITTED 1
-  - PDF-ASSEMBLE-U14-ravi-R3 SUBMITTED
+- PDF-ASSEMBLE v10 stars 1/5 | CLAIMABLE 1, DONE 5
+  - PDF-ASSEMBLE-U14-noema-R3 CLAIMABLE
 
 ## GRADUATED (production instances minted for this video)
 
@@ -32,9 +32,9 @@ Instances 350: CLAIMABLE 19, DONE 300, HELD 8, INVALIDATED 13, REJECTED 6, SUBMI
   - PDF-PANEL-IMAGE-U13S8P17-noema-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
-- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 4, DONE 29, INVALIDATED 3
-  - PDF-SEG-IMAGE-U11S2-noema-PROD CLAIMABLE
-  - PDF-SEG-IMAGE-U11S3-noema-PROD CLAIMABLE
+- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 2, DONE 29, INVALIDATED 3, SUBMITTED 2
+  - PDF-SEG-IMAGE-U11S2-noema-PROD SUBMITTED
+  - PDF-SEG-IMAGE-U11S3-noema-PROD SUBMITTED
   - PDF-SEG-IMAGE-U11S4-noema-PROD CLAIMABLE
   - PDF-SEG-IMAGE-U11S5-noema-PROD CLAIMABLE
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
