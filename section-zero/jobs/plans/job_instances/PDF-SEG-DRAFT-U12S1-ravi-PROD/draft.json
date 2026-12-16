@@ -1,0 +1,70 @@
+{
+  "panels": [
+    {
+      "panel_id": "P1",
+      "beat_ids": [
+        "B099"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P1",
+          "text": "Some words are spelled the same, but mean different things."
+        },
+        {
+          "panel_id": "P1",
+          "text": "Take bank."
+        }
+      ],
+      "purpose": "Purpose: show that the same spelling, bank, can mean different things, and that adding its one direction the way we have so far cannot tell the two sentences' banks apart",
+      "panel_brief": "Purpose: show that the same spelling, bank, can mean different things, and that adding its one direction the way we have so far cannot tell the two sentences' banks apart. Generated comic collage panel in a dark void: a field of small glowing word tokens fills the left, and one brighter token stands alone on the right with a single arrow rising from it, the arrow pointing between two faint clusters, coins and cash on one side and river water with reeds on the other, both clusters dimly lit and neither one winning.",
+      "effect": "The single bank token appears on the right, its arrow settling between the faint money family and the faint river family.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U12S1-ravi-PROD/briefs/P1.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U12S1-ravi-PROD/briefs/P1.prompt.txt"
+    },
+    {
+      "panel_id": "P2",
+      "beat_ids": [
+        "B099.1"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P2",
+          "text": "The river rose over its bank."
+        },
+        {
+          "panel_id": "P2",
+          "text": "She paid the cash into the bank."
+        }
+      ],
+      "purpose": "Purpose: show that the same spelling, bank, can mean different things, and that adding its one direction the way we have so far cannot tell the two sentences' banks apart",
+      "panel_brief": "Purpose: show that the same spelling, bank, can mean different things, and that adding its one direction the way we have so far cannot tell the two sentences' banks apart. Generated comic collage panel in a dark void: two rows of glowing word tokens build one above the other, each token carrying its own small arrow, the upper row ending beside rising river water and reeds, the lower row ending beside a small pile of coins and cash, the final token in each row glowing the same colour and strength.",
+      "effect": "Two rows of word tokens build one above the other, each token carrying its own small arrow, river above and cash below.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U12S1-ravi-PROD/briefs/P2.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U12S1-ravi-PROD/briefs/P2.prompt.txt"
+    },
+    {
+      "panel_id": "P3",
+      "beat_ids": [
+        "B099.2"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P3",
+          "text": "On its own, bank brings the same direction to both."
+        },
+        {
+          "panel_id": "P3",
+          "text": "Add it the way we have so far, and the two sentences can't tell their banks apart."
+        }
+      ],
+      "purpose": "Purpose: show that the same spelling, bank, can mean different things, and that adding its one direction the way we have so far cannot tell the two sentences' banks apart",
+      "panel_brief": "Purpose: show that the same spelling, bank, can mean different things, and that adding its one direction the way we have so far cannot tell the two sentences' banks apart. Generated comic collage panel in a dark void: two chains of arrows join tip to tail, one chain for the river row and one for the cash row, the last arrow in each chain identical in length and pointing the same way, so the two total arrows end close together and wobble, hard to tell apart.",
+      "effect": "Identical final arrows join both tip-to-tail chains, and the two total arrows end close together, wobbling, hard to tell apart.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U12S1-ravi-PROD/briefs/P3.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U12S1-ravi-PROD/briefs/P3.prompt.txt"
+    }
+  ]
+}

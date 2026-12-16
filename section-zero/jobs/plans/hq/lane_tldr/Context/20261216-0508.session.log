@@ -1,0 +1,26 @@
+session_id: ctx-worker-20261216-0508-1797415698
+05:08:21 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+05:08:26 step 1 EXIT 0 read OPS-LANE-TLDR v10
+05:08:26 step 2 RUN git fetch muse/sz-jobs and list previous TLDR
+05:08:31 step 2 EXIT 0 fetch ok head 3531af1a9 prev 0505 paired
+05:08:31 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0508 --side ravi --claim
+05:08:42 step 3 EXIT 0 claimed PDF-SEG-IMAGE-U6S1-ravi-R4-R v11
+05:08:42 step 4 RUN read history files listed by lane_wake
+05:08:56 step 4 EXIT 0 history read; 0502 artifact clean seal blocked duplicate keys, deduped 0507 reset CLAIMABLE pages stands
+05:08:56 DECIDE verify standing 0502 pages.json against draft/images, rerun checks, seal if clean; axis [] never null
+05:08:56 step 5 RUN check pages/submit/source shas/duplicate keys
+05:09:00 step 5 EXIT 0 pages/submit stand, 5/5 source shas match, dup []
+05:09:00 step 6 RUN 4 instance deliverable checks verbatim from front matter
+05:09:08 step 6 EXIT 0 checks 4/4 panels_placed page_count lettering hq_note
+05:09:08 step 7 RUN python3 plans/core/jobs/jobs.py --help / seal --help
+05:09:12 step 7 EXIT 0 seal usage --output OUTPUT instance
+05:09:12 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U6S1-ravi-R4-R --output plans/job_instances/PDF-SEG-IMAGE-U6S1-ravi-R4-R/pages.json
+05:09:16 step 8 EXIT 0 sealed SUBMITTED claimed_by Context-0508 own_minutes 0.6
+05:09:33 step 9 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0508.md
+05:09:33 step 9 EXIT 0 TLDR written
+05:09:39 step 10 RUN OPS-LANE-TLDR v10 deliverable checks with report_file/lane substituted
+05:09:50 step 10 EXIT 1 harness split on --- inside check string, not a deliverable failure
+05:09:50 step 11 RUN OPS-LANE-TLDR v10 checks rerun with line-delimiter front matter parse
+05:09:54 step 11 EXIT 0 OPS checks tldr 0 instance 0; total 6/6
+05:09:54 step 12 RUN python3 plans/context/jobcommit.py TLDR-0508 "Context 0508 PDF-SEG-IMAGE-U6S1-ravi-R4-R SUBMITTED" --files instance pages submit TLDR session --author ravi
+05:10:01 step 12 EXIT 0 QUEUED TLDR-0508 5 files depth 3
