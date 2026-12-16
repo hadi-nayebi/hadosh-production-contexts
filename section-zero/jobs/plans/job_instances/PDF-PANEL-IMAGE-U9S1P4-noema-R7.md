@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S1P4-noema-R7
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Mint-ahead depth for two builder lanes (D24 lanes x2): panel P4 image for Unit 9 S1 from DONE PDF-SEG-DRAFT-U9S1-ravi-CONF draft, last unpaneled panel after P1 R5, P2 CONF, P3 R6; skill injected
   by convention and pinned at claim; ravi mirror owed for cross-side agreement'
@@ -108,10 +108,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Forward-0406
+claimed_at: '2026-12-16T09:08:24+00:00'
+done_at: '2026-12-16T09:10:12+00:00'
+own_minutes: 1.8
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -120,7 +120,13 @@ priority: 50
 history:
 - 2026-12-16T08:59:40+00:00 PLANNED->PENDING minted
 - 2026-12-16T08:59:43+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T09:08:24+00:00 CLAIMABLE->CLAIMED by Forward-0406
+- 2026-12-16T09:10:12+00:00 CLAIMED->RUNNING
+- 2026-12-16T09:10:12+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-forward-0406/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U9S1P4-noema-R7/P4.png
+kill_at: '2026-12-16T09:18:24+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409
+seal_output: /home/hatch/workspace/lane-forward-0406/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U9S1P4-noema-R7/P4.png
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

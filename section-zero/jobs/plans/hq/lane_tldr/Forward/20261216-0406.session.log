@@ -1,0 +1,17 @@
+session_id: forward-0406-worker
+RUN sync.py head 17a8d5a16641c52dca5a28097e8d80ec0380f51c fetch 50 changed-only exit 0; five sync-set files present
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v9 + lanes.noema.yaml Forward=builder max_claimed 1 + prev Forward 0403 TLDR exit 0
+DECIDE types match v10/v9; 0403 resp not yet in tree (one wake, not more than one) proceed to pick, name in TLDR
+RUN lane_wake.py --lane Forward --worker Forward-0406 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U9S1P4-noema-R7 kill_at 2026-12-16T09:18:24+00:00 injected history(0 lines) standards(transcript,visual) skill(PDF-PANEL-IMAGE@5341d575488e) type(PDF-PANEL-IMAGE@v8)
+RUN read HISTORY files PDF-PANEL-IMAGE-U9S1P3-noema-R6.md PDF-PANEL-IMAGE-U9S1P3-ravi-R6.md Forward/20261216-0403.session.log TestB/20261216-0355-resp.md TestB/20261216-0355.md _later/PDF-PANEL-IMAGE.md + P4 brief/prompt exit 0
+DECIDE history: count both rigs heads before sealing, retry once if off, record counts in submit note, binary+seal one commit, dark void, no text, prompt verbatim
+RUN media.image_gen prompt verbatim P4.prompt.txt 1920x1080 exit 0 seed_or_id 6ad1d1e7-da87-405f-a38a-37c69415f4af
+RUN view image + count arrow heads exit 0 two glowing spheres boat on second surface light path dark void no text, about 16 left and 14 right orbiting heads vs thirteen each brief
+RUN media.image_gen retry once same verbatim prompt exit 0 seed_or_id edbc71e0-af2e-435c-b48b-28465240df13, viewed radial rigs boat at tip of second both glow faint path dark void no text, about 14 outer plus inner heads each
+DECIDE seal retry image with honest counts in submit note for agent review decision, never re-prompt
+RUN convert webp to P4.png + provenance + submit note exit 0 prompt_sha 0858d9645f6eec5a45674f45ef49c074d638856120fa8ad30f75f9afbe755c7f image_sha 8aecbc1e50091592c15df3d1437d60e692b682acced999b46dc84eb11ce064c7
+RUN instance deliverable checks 1 image 2 provenance 3 hq_note verbatim exit 0 0 0
+RUN jobs.py seal exit 0 lifecycle SUBMITTED claimed 2026-12-16T09:08:24+00:00 submitted 2026-12-16T09:10:12+00:00 own 1.8 min
+DECIDE claim and seal land in one commit this wake; binary+instance+provenance+note+TLDR+log together, no split seal
+RUN OPS-LANE-TLDR v10 deliverable checks 1 tldr 2 instance report_file plans/hq/lane_tldr/Forward/20261216-0406.md lane Forward exit 0 0
+RUN commit instance+P4.png+provenance+submit note+TLDR+session log one batch then read back at remote head byte-identical
