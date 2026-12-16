@@ -1,0 +1,25 @@
+session_id: ctx-worker-20261216-0614-a1
+06:14:57 step 1 RUN ls plans/hq/lane_tldr/Context; cat OPS-LANE-TLDR v11; cat 20261216-0602 and 20261216-0611 TLDRs
+06:14:57 step 1 EXIT 0 previous wake 0611 TLDR present, resp md not yet (one wake, not more); OPS-LANE-TLDR v11 read
+06:15:05 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:15:12 step 2 EXIT 0 fresh muse/sz-jobs fetched
+06:15:17 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0614 --side ravi --claim
+06:15:23 step 3 EXIT 0 lane_wake output in scratch/ctx0614-wake.txt
+06:15:29 step 4 RUN cat history files + instance + context_pack + segments
+06:15:40 step 4 EXIT 0 claimed U13S7 P15-P16; context pack read
+06:15:40 step 5 RUN cat history files + passed draft U13S5 + transcript B104.4 B104.5 + verify pinned shas
+06:16:03 step 5 EXIT 0 history read; 3 pinned shas match; transcript B104.4/B104.5 verified
+06:16:03 DECIDE purpose copied verbatim from pack up to 'what we write about' (full claim tail contains trigger word dimensions, which would force false axis_labels on panels showing no axes); axis_labels honestly empty, no axis/scale/spread/dimension words in brief or effect
+06:16:03 step 6 RUN write draft.json briefs prompts submit note for P15 P16
+06:16:03 step 6 EXIT 0 draft+briefs+prompts+submit written
+06:16:15 step 7 RUN 5 instance deliverable checks extracted from front matter
+06:16:15 step 7 EXIT 0 instance checks done
+06:16:21 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U13S7-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U13S7-ravi-PROD/draft.json
+06:16:21 step 8 EXIT 0 seal done
+06:16:39 step 9 RUN write TLDR 20261216-0614.md
+06:16:39 step 9 EXIT 0 TLDR written
+06:16:44 step 10 RUN OPS-LANE-TLDR v11 deliverable checks with report_file/lane substituted
+06:16:44 step 10 EXIT 1 extraction split on --- inside check, rerunning line-wise
+06:16:52 step 10 EXIT 0 OPS checks rerun line-wise (first extraction split on --- inside check)
+06:17:07 step 11 RUN python3 plans/context/jobcommit.py TLDR-0614 "Context 0614 PDF-SEG-DRAFT-U13S7-ravi-PROD SUBMITTED" --files plans/job_instances/PDF-SEG-DRAFT-U13S7-ravi-PROD.md plans/job_instances/PDF-SEG-DRAFT-U13S7-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U13S7-ravi-PROD/briefs/P15.txt plans/job_instances/PDF-SEG-DRAFT-U13S7-ravi-PROD/briefs/P16.txt plans/job_instances/PDF-SEG-DRAFT-U13S7-ravi-PROD/briefs/P15.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U13S7-ravi-PROD/briefs/P16.prompt.txt plans/hq/inbox_ravi/PDF-SEG-DRAFT-U13S7-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-0614.md plans/hq/lane_tldr/Context/20261216-0614.session.log --author ravi
+06:17:07 step 11 EXIT 0 jobcommit TLDR-0614 queued

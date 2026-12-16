@@ -1,0 +1,36 @@
+session_id: prod-0614-eaaa18e8
+06:14:49 step 1 RUN ls plans/hq/lane_tldr/Production/ | tail -20; date
+06:14:49 step 1 EXIT 0 previous TLDR 0610 unanswered, one wake only
+06:14:55 step 2 RUN cat plans/hq/lane_tldr/Production/20261216-0610.md and 0605-resp.md
+06:14:55 step 2 EXIT 0 read previous TLDR and response
+06:15:00 step 3 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+06:15:00 step 3 EXIT 0 OPS-LANE-TLDR v11 read
+06:15:21 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:15:22 step 4 EXIT 0 fresh git fetched
+06:15:28 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0614 --side ravi --run-kind production --claim
+06:15:33 step 5 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+06:15:40 step 6 RUN cat history files + instance + context pack
+06:15:40 step 6 EXIT 0 history+instance+pack read to scratch
+06:15:46 step 7 RUN cat prior draft.json brief prompt submit + verify source shas
+06:15:54 step 7 EXIT 0 prior shape read, 3 pinned shas match
+06:16:10 step 8 RUN write draft.json briefs/P17.txt briefs/P17.prompt.txt submit note
+06:16:10 step 8 EXIT 0 draft+brief+prompt+submit written
+06:16:16 step 9 RUN python3 plans/core/jobs/jobs.py --help
+06:16:16 step 9 EXIT 0 jobs.py help read
+06:16:22 step 10 RUN python3 plans/core/jobs/jobs.py check PDF-SEG-DRAFT-U13S8-ravi-PROD; seal --help
+06:16:23 step 10 EXIT 2 instance checks run
+06:16:30 step 11 RUN extract and run 5 instance deliverable checks
+06:16:31 step 11 EXIT 0 deliverable checks run
+06:16:35 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U13S8-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U13S8-ravi-PROD/draft.json
+06:16:35 step 12 EXIT 0 seal run
+06:16:39 step 13 RUN ls plans/job_instances | grep -i U13S8
+06:16:39 step 13 EXIT 0 downstream mint state checked
+06:16:53 step 14 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0614.md
+06:16:53 step 14 EXIT 0 TLDR written
+06:16:59 step 15 RUN OPS-LANE-TLDR v11 deliverable checks on TLDR
+06:16:59 step 15 EXIT 0 OPS checks run
+06:17:09 step 15 RUN retry OPS checks with line-anchored front matter split
+06:17:09 step 15 EXIT 0 OPS checks passed
+06:17:14 DECIDE P17 one visual idea: bank tiles turning to family clusters, knobs settled; axis_labels empty, no trigger words
+06:17:14 step 16 RUN python3 plans/context/jobcommit.py TLDR-P0614 "Production 0614 PDF-SEG-DRAFT-U13S8-ravi-PROD" --files <instance files> <TLDR> <session log> --author ravi
+06:17:15 step 16 EXIT 0 jobcommit run
