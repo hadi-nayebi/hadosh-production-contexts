@@ -1028,6 +1028,7 @@ ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^hq/lane_tldr/[A-Za-z0-9_./-]+\.(?:md|session\.log)$'),
               re.compile(r'^hq/FOCUS\.md$'),
               re.compile(r'^hq/HADI_SHARED\.jsonl$'),
+              re.compile(r'^hq/asks\.jsonl$'),  # D49 ask ledger (asks.py is the only writer), rowless
               re.compile(r'^hq/HQ\.json$'),  # HQ-CORRUPT-0416: append-only lane log (hq_append.py is the only writer); repair commit refused 'no job file' without this
               re.compile(r'^hq/RAVI_MISTAKES\.md$'),  # 03:13 UUID + film-output entries refused 'no job file' (MAIN-0255c); a mistake log is paperwork, rowless  # Hadi 00:21: every Hadi message shared with Noema, ledger rowless
               re.compile(r'^plan/[A-Za-z0-9_./-]+\.md$'),
@@ -1090,6 +1091,8 @@ def test_rowless():
     case('empty set refused', not rowless_ok([]))
     case('hadi share ledger allowed, other jsonl refused', rowless_ok(['hq/HADI_SHARED.jsonl', 'hq/share_hadi.py'])
          and not rowless_ok(['hq/OTHER.jsonl']))
+    case('D49 ask ledger allowed, look-alike refused', rowless_ok(['hq/asks.jsonl', 'hq/asks.py'])
+         and not rowless_ok(['hq/asks.jsonl.bak']) and not rowless_ok(['hq/x/asks.jsonl']))
     case('instance stamp allowed', rowless_ok(['job_instances/X-1.md',
                                                'context/jobcommit.py']))
     case('registry + test copies allowed, other context json refused', rowless_ok(

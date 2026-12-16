@@ -1,0 +1,16 @@
+session_id: ctx-worker-1759-9167d49b
+17:59:37 step 1 RUN ls lane_tldr + head OPS-LANE-TLDR.md (v11)
+17:59:37 step 1 EXIT 0 previous 1756 pair present, type v11
+17:59:37 step 2 RUN cat 20261216-1756.md + session log head
+17:59:37 step 2 EXIT 0 picked-none shape confirmed
+17:59:44 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+17:59:46 step 3 EXIT 0 fresh git fetched
+17:59:50 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1759 --side ravi --claim
+18:00:14 step 4 EXIT 4 lane_wake output in scratch ctx1759-wake.txt
+18:00:28 DECIDE picked none exit 4, all candidates noema-side; MINIMAL TLDR, no job run
+18:00:28 step 5 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1759.md
+18:00:28 step 5 EXIT 0 TLDR written
+18:00:36 step 6 RUN python3 plans/context/jobcommit.py TLDR-1759 "Context 1759 picked none exit 4" --files plans/hq/lane_tldr/Context/20261216-1759.md plans/hq/lane_tldr/Context/20261216-1759.session.log --author ravi
+18:00:37 step 6 EXIT 0 jobcommit queued TLDR-1759
+18:00:51 step 7 RUN grep -c ' RUN ' plans/hq/lane_tldr/Context/20261216-1759.session.log; ls -l plans/hq/lane_tldr/Context/20261216-1759.md
+18:00:51 step 7 EXIT 0 RUN count matches TLDR session line

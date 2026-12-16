@@ -8181,6 +8181,8 @@
 {"id": "exec-lane-20261216-1743-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1743 idle; resp plans/hq/lane_tldr/Execute/20261216-1743-resp.md", "at": "2026-12-16 17:49 EST"},
 {"id": "exec-lane-20261216-1749-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1749 idle; resp plans/hq/lane_tldr/Execute/20261216-1749-resp.md", "at": "2026-12-16 17:54 EST"},
 {"id": "exec-lane-20261216-1752-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1752 accepted; resp plans/hq/lane_tldr/Execute/20261216-1752-resp.md", "at": "2026-12-16 17:59 EST"},
+{"id": "ctx-lane-20261216-1754-resp", "lane": "Context", "tldr": "20261216-1754", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:picker] F2 [L:mint] F3 [L:claim] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-1754-resp.md", "at": "2026-12-16 17:57 EST"},
+{"id": "ctx-lane-20261216-1756-resp", "lane": "Context", "tldr": "20261216-1756", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:mint] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-1756-resp.md", "at": "2026-12-16 17:58 EST"}
 {"id": "fwd-lane-20261216-1733-resp", "lane": "Forward", "tldr": "20261216-1733", "decision": "accept", "flow": "none", "findings_routed": "builder queue gap to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-1733-resp.md", "at": "2026-12-16 18:01 EST"}
 ]
 }

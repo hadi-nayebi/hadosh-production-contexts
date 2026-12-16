@@ -1,0 +1,103 @@
+[
+ {
+  "job_id": "TLDR-1759",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1759.md",
+   "hq/lane_tldr/Context/20261216-1759.session.log",
+   "hq/lane_tldr/TestB/20261216-1758-resp.md",
+   "hq/lane_tldr/TestB/20261216-1758-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1759 picked none exit 4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1758 idle",
+  "enqueued_at": 1797462037.9163172
+ },
+ {
+  "job_id": "TLDR-1800k",
+  "author": "ravi",
+  "files": [
+   "hq/asks.py",
+   "jobs/ctx/TLDR-1800k.md"
+  ],
+  "deletes": [],
+  "lines_added": 307,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "ask contract D49: ASK_CONTRACT.md + asks.py selftest 27/27",
+  "enqueued_at": 1797462050.336666
+ },
+ {
+  "job_id": "TLDR-1803s",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1256.lock",
+   "hq/inbox_ravi/r-1256.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint answer",
+  "enqueued_at": 1797462075.9256296
+ },
+ {
+  "job_id": "TLDR-1800j",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "jobcommit: D49 hq/asks.jsonl rowless + plant",
+  "enqueued_at": 1797462079.019217
+ },
+ {
+  "job_id": "SYNC-MERGE-1801",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1801",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1758__context__1758.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
