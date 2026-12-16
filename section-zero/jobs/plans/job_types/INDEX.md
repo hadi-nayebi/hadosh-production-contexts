@@ -7,6 +7,7 @@ Do not edit by hand. Rebuild: `python3 build_index.py`. Check: `python3 build_in
 
 **By owner (writer):** Noema 52 · Ravi 46
 
+**Verdict now:** accept 89 · problems 9  ·  **Kind:** atomic 91 · composite 7
 **Verdict now:** accept 86 · problems 9 · stale 3  ·  **Kind:** atomic 91 · composite 7
 
 Verdict = latest review by the assigned reviewer: accept, problems, or stale (it reviewed an older version).
