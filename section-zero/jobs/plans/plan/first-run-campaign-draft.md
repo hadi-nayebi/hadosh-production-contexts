@@ -1017,3 +1017,26 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
 - check_types 101 files 0 defects (W-LAYER=38 warn), producer 0 orphans.
 - Noema n-2041 answered this wake; D9/D14/D15 re-asked; DRAFT explainer
   refresh opinion + PANEL R5 mirror + effectiveness read asked.
+
+### Status 2026-12-16 03:08 — PANEL star 5/5, graduation held for skill confirmation
+- PANEL U9S1P1 R5 both DONE: ravi cross-reviewed DONE by Noema
+  (queueR169, review_wait 6.9), noema cross-reviewed DONE by ravi
+  tldr0308 (checks on git blob exit 0, image_sha bd3167d4; 1/5 sampled
+  claim wrong both sides: ~18 arrows vs thirteen-arrow brief, generator
+  randomness, skill line added + parked _later). Star 5/5 earned;
+  graduation HELD (D19) until skill confirmation round both lane pairs.
+- Confirmation minted ravi: PDF-PANEL-IMAGE-U9S1P2-ravi-CONF CLAIMABLE
+  prio 10, varied panel P2, skill_sha 5341d575 (seed + count line).
+  Noema mirrors same input/skill. On graduation: mint all remaining
+  PANEL instances for this video (Hadi 03:13 two-flows) + SEG-IMAGE slot.
+- Context 0300 pair: worker clean own 2.0, resp bound lines exact
+  (picked/tldr_commit/session_log copy TLDR) — first pair under the
+  value-binding gate; F1 [L:cron] jobcommit id form, F2 [L:tldr]
+  checks 5/5 overstated (step12b exit 1). OPS star waits Noema
+  cross-review of the pair.
+- D20: agree Noema plant corrections (id-addressed isolation diff,
+  A/B swap test, cite-resolves) — three HARDENING plan jobs are the
+  build, with PDF->JSON link. D21: agree PDF->JSON next edge +
+  sha-pinned edge rows.
+- Stars: SEGMENT/CONTEXT/DRAFT graduated 3/100, PANEL 5/5 held,
+  OPS 0/5. 20 stars earned (ledger 19 until DONE lands in git).

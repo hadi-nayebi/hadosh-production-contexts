@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S1P1-noema-R5
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PANEL-IMAGE round 5 (star 5/5): panel P1 image for Unit 9 S1 from DONE PDF-SEG-DRAFT-U9S1-ravi-CONF draft (varied input, R4 was U8S1 P1), same canonical input both sides; noema side minted CLAIMABLE
   by queueR166 for Execute lane pick, mirroring ravi R5 per r-959'
@@ -123,8 +123,18 @@ history:
 - 2026-12-16T08:03:36+00:00 CLAIMABLE->CLAIMED by Execute-0301
 - 2026-12-16T08:06:35+00:00 CLAIMED->RUNNING
 - 2026-12-16T08:06:35+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-0301/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U9S1P1-noema-R5/P1.png
+- 2026-12-16T08:13:55+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T08:13:55+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T08:13:36+00:00'
 seal_output: /home/hatch/workspace/lane-execute-0301/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U9S1P1-noema-R5/P1.png
+reviewed_at: '2026-12-16T08:13:55+00:00'
+review_wait_minutes: 7.3
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'checks rerun on git blob exit 0 dims1920x1080 content still-ext, image_sha bd3167d4=provenance, prompt_sha 58095fcb both sides; viewed: 3D arrows shared centre, warm boat arrow lifting, dark
+    void, no text; 1/5 sampled claim wrong: arrow count ~18 vs brief thirteen (same defect ravi side, generator randomness, routed _later) within review_method <=1/5'
+  at: '2026-12-16T08:13:55+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

@@ -9,3 +9,5 @@ Format: `- [L×I=score] class · why · source` then the finding text.
 
 - [3x2=6] engine/binary-route · sealing binary + instance in separate landings leaves a mid-landing broken read; jobcommit binary route is the standing fix (n-2017), interim agent-layer put-file counted as engine debt · r-944 F1, r-948 parked agreement, queueR143
   At the next PDF-PANEL-IMAGE bump (not star-loop): one line in the type — binary deliverable and instance seal in ONE commit, image_sha named in the submit note; until jobcommit gains the binary route, the lane TLDR names binary files and the agent layer lands them, never a hand landing by a lead each round.
+- [5x2=10] type/count-unchecked · brief-named counts (thirteen arrows) are in no deliverable check and generators do not count: R5 both sides sealed ~18 arrows, caught only by reviewer pixel count · tldr0308 cross-review R5
+  Skill line added (count heads, retry once, record count in submit note); at next bump consider submit-note count key so review samples it mechanically. Owner to score.

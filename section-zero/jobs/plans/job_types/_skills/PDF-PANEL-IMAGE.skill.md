@@ -7,6 +7,7 @@ The type binds the seal: prompt verbatim from the draft, provenance shas full-ma
 - No text, no lettering, no axis labels in the image, even when the brief names quantities: words live in balloons and lettering layers downstream. An image inviting lettering double-letters the page. [r1 invented lettering, r2 no-text prompt]
 - One subject, readable at panel size: the brief's change (what multiplies, glows, connects) must be visible without the narration. Decoration that competes with the subject is a reject, not a style choice. [r3-r4 pixel samples]
 - Look at the pixels before sealing: dims and content checks pass noise-adjacent and off-brief images; the seal claims the brief is met, so eyes are part of the check. [r1 content-gate failure]
+- If the brief names a count (thirteen arrows), count the heads before sealing and retry once if the count is visibly off; generators do not count, and no deliverable check sees it — both R5 sides sealed ~18 arrows against a thirteen-arrow brief. Record the count you saw in the submit note so review samples it. [R5 both sides, ravi tldr0308]
 - Binary and seal land together: an instance claiming an image_sha whose file is not in the same commit is a split seal and blocks review. [Context 0120 split seal]
 
 ## Per-video grammar (Section Zero only; does not carry to the next film)

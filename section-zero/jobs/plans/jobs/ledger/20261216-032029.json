@@ -1,0 +1,26 @@
+[
+ {
+  "job_id": "TLDR-0308a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-967.lock",
+   "hq/inbox_ravi/r-967.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S1P1-noema-R5.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S1P2-ravi-CONF.md",
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.review.v8.lock",
+   "job_types/_later/PDF-PANEL-IMAGE.md",
+   "job_types/_skills/PDF-PANEL-IMAGE.skill.md",
+   "plan/DESIGN_LOG.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 211,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PANEL R5 noema DONE star5, CONF minted U9S1P2, skill count line, D20/D21 settled, r-967",
+  "enqueued_at": 1797409184.8891828
+ }
+]
