@@ -1,0 +1,10 @@
+session_id: worker-forward-0639-fc8ef06b
+RUN sync head 912b4f553232f0c8ce52f60d467c2ebcefaac7cf ref/tree exit 0, materialize fetch 114 blobs exit 0
+DECIDE previous Forward 0615 TLDR + resp accept at head, no missing-response block; OPS-LANE-TLDR v11 (body said v10), OPS-LANE-RESPOND v9, lanes.noema Forward builder max_claimed 1, five sync-set files present
+RUN lane_wake.py --lane Forward --worker Forward-0639 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U11S1P2-noema-PROD kill 11:53:53Z
+DECIDE HISTORY 2 lines + 6 files read; prompt verbatim, pixels before seal, no-text, binary+seal one commit
+RUN media.image_gen P2.prompt.txt verbatim 1920x1080 exit 0 seed 9be752fc-f0d0-4dd8-86b9-a63f8207a442; convert webp->P2.png exit 0; pixels viewed match brief
+RUN deliverable check 1 dims+content+still-ext exit 0; check 2 jq+record-sha-full x2+provenance+awk tokens exit 0; check 3 note PASS exit 0
+RUN jobs.py seal PDF-PANEL-IMAGE-U11S1P2-noema-PROD --output P2.png exit 0 SUBMITTED own 1.4 min skill_sha preserved
+RUN push 6 files blob/tree/commit exit 0, PATCH ref exit 422 not fast-forward (head moved)
+DECIDE fresh head f0e0a9368595dda681701d3a7bb7f15d0114bfc5: Execute-0624 SUBMITTED same instance claimed 06:25; do not overwrite; land TLDR+session log only, duplicate outputs stay local
