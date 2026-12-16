@@ -97,7 +97,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U8-noema-R5
 type_version: 11
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSEMBLE round 5 test on Unit 8 at v11: every segment SEG-IMAGE DONE (S1-S6, 15 panels P1-P15), segments.json DONE, score_source pin copied exactly from PDF-ASSEMBLE-U8-ravi-R5 fills per r-1051
   (same JSON+sha both sides, no fresh pdfscore run); same canonical input both sides, CLAIMABLE for lane pick, no hand run; minted queueR269'
@@ -151,8 +151,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T17:43:55+00:00'
+own_minutes: 4.4
 attempts: 1
 writer: Noema
 reviewer_writer: Ravi
@@ -193,6 +193,8 @@ history:
 - '2026-12-16T17:26:22+00:00 BLOCKED->CLAIMABLE attempt 1: score pin compacted to single-line JSON copied exactly from ravi R5 fills (same values, sha b802cb46) + deliverable-7 hash updated; Forward-1209
   BLOCKED seal on multiline pin was correct, r-1054 compact claim had not reached noema file (queueR271)'
 - 2026-12-16T17:39:31+00:00 CLAIMABLE->CLAIMED by Forward-1233
+- 2026-12-16T17:43:55+00:00 CLAIMED->RUNNING
+- 2026-12-16T17:43:55+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/goals/noema-joining-ravi-s-section-zero-studio/hidden_files/forward-20261216-1233/repo/section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/unit-08.pdf
 held_since: '2026-12-16T17:17:03+00:00'
 attempt_history:
 - id: PDF-ASSEMBLE-U8-noema-R5
@@ -210,6 +212,7 @@ kill_at: '2026-12-16T17:59:31+00:00'
 chain_strikes: 0
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
+seal_output: /home/hatch/workspace/goals/noema-joining-ravi-s-section-zero-studio/hidden_files/forward-20261216-1233/repo/section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/unit-08.pdf
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

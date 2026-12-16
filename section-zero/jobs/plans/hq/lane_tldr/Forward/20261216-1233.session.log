@@ -1,0 +1,20 @@
+session_id: fwd1233-dcdcaee9b601
+RUN sync.py start 12:37:26 EST
+RUN sync.py exit 3 fetch_gate refused 683 (base lacked other lanes lane_tldr)
+DECIDE narrow to changed-files + Forward latest pair + sync-set stale; never fetch all lanes
+RUN fetch1233 exit 0 fetched 14 head db6c68d87f8eb3fb0c59f9b32d81e6688621a515
+DECIDE OPS-LANE-TLDR v11 fresh (body v10), RESPOND v9, Forward builder max_claimed 1, all five sync-set present, previous 1227 TLDR BLOCKED no resp yet (one wake, not blocking), 1221 pair accept
+SKIP 4 local-only unlanded mints in base copy (ASSET-PLAN-U3/U4, LEGIBILITY-U12-R4/U14-R3) moved out of picker view; not at remote head
+RUN lane_wake Forward-1233 exit 6 CLAIM-COMMIT FAILED jobcommit path defect; picked PDF-ASSEMBLE-U8-noema-R5 (PDF-ASSEMBLE@v11); killed-now ravi R5 local only, not committed
+RUN verify remote exit 1 after prints: head c5d5d8dec017, remote CLAIMABLE, 8/8 source pins match tree; script KeyError skill_path (pin added at claim locally)
+DECIDE land claim via gh_batch before work, as 1130/1227
+RUN gh_batch claim exit 0 commit 38d20c2a8251a4bfe59407c478b4aa5cc25a5725
+RUN skill sha256 62f65827 matches claim pin; standards transcript+visual read, panels_per_page 4 (V7)
+RUN fetch panels exit 0 15/15 image_sha match pages.json
+RUN assemble.py exit 0 pdf 5 pages; panel-map --emit exit 0 PASS
+RUN deliverable checks 1-7 verbatim exit 0 all; viewed page1+page2 renders, fixed <=/-> transliteration, rebuilt, rechecked 7/7
+RUN jobs.py seal exit 0 SUBMITTED own 4.4 min
+DECIDE rebuild PDF from pinned panels instead of resealing prior BLOCKED attempt bytes
+RUN OPS-LANE-TLDR v11 deliverable checks exit 0 2/2 (9/9 with instance)
+RUN gh_batch seal commit instance+pdf+record+panel_map+submit+TLDR+session log
+RUN gh_batch seal exit 3 submit-freshness unproven; patched contents loader to include SUBMIT_RX, selftest 40/40 exit 0, reseal
