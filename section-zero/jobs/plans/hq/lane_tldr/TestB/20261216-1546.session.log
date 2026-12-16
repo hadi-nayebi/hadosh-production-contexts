@@ -1,0 +1,21 @@
+session_id: TestB-1546-ad0c9218
+15:47:04 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+15:47:05 step 1 EXIT 0 fdbff8607 batch 15:46:27: 5 jobs (+135 -0 lines, 11 files)
+15:47:11 step 2 RUN ls -t plans/hq/lane_tldr/TestB/*.md | head -20
+15:47:11 step 2 EXIT 0 plans/hq/lane_tldr/TestB/20261216-1510.md
+15:47:15 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1546 --side ravi --claim
+15:47:29 step 3 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+15:47:44 DECIDE picked none exit4 all candidates noema-side; MINIMAL TLDR, no claim
+15:47:57 step 4 RUN python3 -c "
+import re,subprocess,json
+t=open(\"plans/job_types/ops/OPS-LANE-TLDR.md\").read()
+m=re.search(r\"deliverables: (\[.*\])\n\",t)
+d=json.loads(m.group(1))
+cmd=d[0][\"check\"].replace(\"<report_file>\",\"plans/hq/lane_tldr/TestB/20261216-1546.md\")
+r=subprocess.run(cmd,shell=True)
+print(\"tldr-check exit\",r.returncode)
+raise SystemExit(r.returncode)
+"
+15:47:57 step 4 EXIT 0 tldr-check exit 0
+15:48:00 step 5 RUN python3 plans/context/jobcommit.py TLDR-B1546 "TestB 1546 lane TLDR picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-1546.md plans/hq/lane_tldr/TestB/20261216-1546.session.log --author ravi
+15:48:01 step 5 EXIT 0 2026-12-16 15:48:00 QUEUED TLDR-B1546 catalog/done (rowless): TestB 1546 lane TLDR picked none exit4 (2 files, depth 13)

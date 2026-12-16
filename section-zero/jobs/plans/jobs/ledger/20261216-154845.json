@@ -1,0 +1,167 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "MAIN-1330a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "time_of_day paging fix + catalog denominator 101 counted + 1 unlisted draft TLDR-NOEMA",
+  "enqueued_at": 1797445829.2403963
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261216-1515",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71263.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-16 16:17 EST",
+  "enqueued_at": 1797454057.103979
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1513-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71310.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-16 16:17 EST",
+  "enqueued_at": 1797454058.197924
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261216-1315",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71122.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 16:17 EST (62028)",
+  "enqueued_at": 1797454059.972043
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1313-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71169.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 16:17 EST (62028)",
+  "enqueued_at": 1797454061.523857
+ },
+ {
+  "job_id": "TLDR-B1546",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1546.md",
+   "hq/lane_tldr/TestB/20261216-1546.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1546 lane TLDR picked none exit4",
+  "enqueued_at": 1797454080.9811437
+ },
+ {
+  "job_id": "TLDR-P1547",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1547.md",
+   "hq/lane_tldr/Production/20261216-1547.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1547 picked none exit 4",
+  "enqueued_at": 1797454092.012748
+ },
+ {
+  "job_id": "SWEEP-1548",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1541-resp.md",
+   "hq/lane_tldr/Production/20261216-1544-resp.md",
+   "hq/team_ravi/context-20261216-1546__context__1546.md",
+   "hq/team_ravi/production-20261216-1545__production__1545.md",
+   "hq/team_ravi/testb-20261216-1545__testb__1545.md"
+  ],
+  "deletes": [],
+  "lines_added": 63,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
