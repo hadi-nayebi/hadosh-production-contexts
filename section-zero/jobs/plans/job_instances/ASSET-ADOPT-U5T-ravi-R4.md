@@ -89,7 +89,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U5T-ravi-R4
 type_version: 5
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSET-ADOPT v5 test round R4 (ravi): adopt Hadi-approved unit-05 PDF plans/context/units/unit-05-APPROVED-v7.pdf into per-side test registry plans/context/assets/registry-test-ravi.json as ADOPT-U5-APPROVED-PDF;
   evidence plans/context/units/unit-05/APPROVED.md names asset_path verbatim; same input both sides, Noema mints mirror; test entries never merge into canonical registry.json; measured = recomputed {pages,
@@ -149,6 +149,7 @@ history:
 - 2026-12-16T23:11:31+00:00 PLANNED->PENDING minted
 - 2026-12-16T23:12:33+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T23:12:39+00:00 CLAIMABLE->CLAIMED by TestB-1810
+- 2026-12-16T23:14:08+00:00 CLAIMED->SUBMITTED checks-3of3-registry-entry-diff_scope-hq_note
 kill_at: '2026-12-16T23:22:39+00:00'
 ---
 

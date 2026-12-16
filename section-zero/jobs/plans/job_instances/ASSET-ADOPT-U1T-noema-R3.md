@@ -89,7 +89,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U1T-noema-R3
 type_version: 5
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-ADOPT v5 test round R3 (noema): adopt Hadi-approved unit-01 PDF plans/context/units/unit-01/unit-01-APPROVED-v9.pdf into per-side test registry plans/context/assets/registry-test-noema.json
   as ADOPT-U1-APPROVED-PDF; evidence plans/context/units/unit-01/APPROVED.md names asset_path verbatim; same input both sides, per-side copy so duplicate-adoption refusal does not collide (r-1230/n-2251);
@@ -149,8 +149,17 @@ history:
 - 2026-12-16T23:01:51+00:00 CLAIMABLE->CLAIMED by Execute-1758
 - 2026-12-16T23:02:31+00:00 CLAIMED->RUNNING
 - 2026-12-16T23:02:31+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-noema.json
+- 2026-12-16T23:09:50+00:00 SUBMITTED->IN_REVIEW by ravi-sprint-1803
+- 2026-12-16T23:09:50+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T23:11:51+00:00'
 seal_output: plans/context/assets/registry-test-noema.json
+reviewed_at: '2026-12-16T23:09:50+00:00'
+review_wait_minutes: 7.3
+review:
+  by: ravi-sprint-1803
+  verdict: 'yes'
+  evidence: 'cross-review: entry once, sha256 recomputed match, keys exact, measured pages+bytes; divergence vs ravi copy measured panels on U2/U4 = type ambiguity finding parked for owner scoring'
+  at: '2026-12-16T23:09:50+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

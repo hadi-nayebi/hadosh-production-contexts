@@ -88,7 +88,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U2-noema-T1
 type_version: 4
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-ADOPT v4 TEST round T1 per-side registry (r-1230/n-2251/n-2262 accept): adopt plans/context/units/unit-02-APPROVED-v5.pdf into TEST registry plans/context/assets/registry-test-noema.json
   as ADOPT-U2-APPROVED-PDF; same pins both sides, mirror of ravi copy, same pins; test entries never merge into canonical registry.json; CLAIMABLE lane pick, no hand run; sprint 1742'
@@ -149,8 +149,17 @@ history:
 - 2026-12-16T22:57:10+00:00 CLAIMABLE->CLAIMED by Execute-1752
 - 2026-12-16T22:58:00+00:00 CLAIMED->RUNNING
 - 2026-12-16T22:58:00+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-noema.json
+- 2026-12-16T23:09:51+00:00 SUBMITTED->IN_REVIEW by ravi-sprint-1803
+- 2026-12-16T23:09:51+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T23:07:10+00:00'
 seal_output: plans/context/assets/registry-test-noema.json
+reviewed_at: '2026-12-16T23:09:51+00:00'
+review_wait_minutes: 11.8
+review:
+  by: ravi-sprint-1803
+  verdict: 'yes'
+  evidence: 'cross-review: entry once, sha256 recomputed match, keys exact, measured pages+bytes; divergence vs ravi copy measured panels on U2/U4 = type ambiguity finding parked for owner scoring'
+  at: '2026-12-16T23:09:51+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

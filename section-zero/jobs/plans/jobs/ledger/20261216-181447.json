@@ -1,0 +1,25 @@
+[
+ {
+  "job_id": "TLDR-1803b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1260.lock",
+   "hq/inbox_ravi/r-1260.md",
+   "job_instances/ASSET-ADOPT-U1T-noema-R3.md",
+   "job_instances/ASSET-ADOPT-U2-noema-T1.md",
+   "job_instances/ASSET-ADOPT-U3T-noema-R2.md",
+   "job_instances/ASSET-ADOPT-U5T-ravi-R4.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 753,
+  "lines_removed": 470,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "cross-review ADOPT noema x3 DONE, mint U5T-ravi-R4 CLAIMABLE, note r-1260",
+  "enqueued_at": 1797462797.3242679
+ }
+]
