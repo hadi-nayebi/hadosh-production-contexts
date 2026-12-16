@@ -1,25 +1,26 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T16:53:07Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T16:57:51Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 358: CLAIMABLE 4, CLAIMED 1, DONE 325, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 1. Claimable now 4 (noema/production 1, noema/test 1, ravi/production 2); awaiting cross-review 1.
+Instances 358: CLAIMABLE 1, DONE 324, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 6. Claimable now 1 (noema/production 1); awaiting cross-review 6.
 
 ## TESTING (in star rounds, not graduated)
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-ASSEMBLE v11 stars 2/5 post-star versions [11] | CLAIMABLE 1, CLAIMED 1, DONE 5, SUBMITTED 1
-  - PDF-ASSEMBLE-U10-noema-R4 CLAIMED
-  - PDF-ASSEMBLE-U10-ravi-R4 SUBMITTED
-  - PDF-ASSEMBLE-U14-noema-R3 CLAIMABLE
+- PDF-ASSEMBLE v11 stars 2/5 post-star versions [11] | DONE 8
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 1, DONE 112, REJECTED 2
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 1, DONE 106, REJECTED 2, SUBMITTED 6
+  - PDF-PANEL-IMAGE-U13S2P4-noema-PROD SUBMITTED
+  - PDF-PANEL-IMAGE-U13S2P5-noema-PROD SUBMITTED
+  - PDF-PANEL-IMAGE-U13S3P7-noema-PROD SUBMITTED
+  - PDF-PANEL-IMAGE-U13S3P8-noema-PROD SUBMITTED
+  - PDF-PANEL-IMAGE-U13S4P10-noema-PROD SUBMITTED
+  - PDF-PANEL-IMAGE-U13S4P9-noema-PROD SUBMITTED
   - PDF-PANEL-IMAGE-U13S5P12-noema-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
-- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 2, DONE 36, INVALIDATED 3
-  - PDF-SEG-IMAGE-U13S3-ravi-PROD CLAIMABLE
-  - PDF-SEG-IMAGE-U13S6-ravi-PROD CLAIMABLE
+- PDF-SEG-IMAGE v11 stars 5/5 | DONE 38, INVALIDATED 3
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 
 ## NEXT-TO-TEST (94 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)

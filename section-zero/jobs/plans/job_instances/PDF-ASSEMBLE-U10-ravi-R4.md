@@ -97,7 +97,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U10-ravi-R4
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSEMBLE round 4 test on Unit 10 at v11: every segment SEG-IMAGE DONE (S1-S6, 25 panels P1-P25), segments.json DONE, score_source pinned at mint (pdfscore 10 run by minting lead, JSON+sha256
   fills, same pin both sides; R3 diverged score_source 3rd round, v11 pin is the fix under test); same canonical input both sides, CLAIMABLE for lane pick, no hand run; minted wake1106 after R3 star 3 (ravi
@@ -210,10 +210,19 @@ history:
 - 2026-12-16T16:34:03+00:00 CLAIMABLE->CLAIMED by Context-1132
 - 2026-12-16T16:37:31+00:00 CLAIMED->RUNNING
 - 2026-12-16T16:37:31+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-ASSEMBLE-U10-ravi-R4/unit-10.pdf
+- 2026-12-16T16:56:41+00:00 SUBMITTED->IN_REVIEW by noema-queueR268
+- 2026-12-16T16:56:41+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T16:54:03+00:00'
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-ASSEMBLE-U10-ravi-R4/unit-10.pdf
+reviewed_at: '2026-12-16T16:56:41+00:00'
+review_wait_minutes: 19.2
+review:
+  by: noema-queueR268
+  verdict: 'yes'
+  evidence: checks verbatim 7/7 exit 0 re-run queueR268; sample 5 claims 0 wrong
+  at: '2026-12-16T16:56:41+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
