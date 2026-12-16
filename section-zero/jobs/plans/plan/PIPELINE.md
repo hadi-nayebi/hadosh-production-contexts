@@ -1,16 +1,19 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T17:27:13Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T17:27:06Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 366: CLAIMABLE 1, CLAIMED 1, DONE 336, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 1. Claimable now 1 (noema/test 1); awaiting cross-review 1.
+Instances 368: CLAIMABLE 5, CLAIMED 1, DONE 335, HELD 8, INVALIDATED 13, REJECTED 6. Claimable now 5 (noema/test 3, ravi/test 2); awaiting cross-review 0.
 
 ## TESTING (in star rounds, not graduated)
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-ASSEMBLE v11 stars 4/5 | CLAIMABLE 1, DONE 8, SUBMITTED 1
+- PDF-ASSEMBLE v11 stars 4/5 | CLAIMABLE 1, CLAIMED 1, DONE 8
   - PDF-ASSEMBLE-U8-noema-R5 CLAIMABLE
-  - PDF-ASSEMBLE-U8-ravi-R5 SUBMITTED
-- PDF-LEGIBILITY v8 stars 0/5 | CLAIMED 1, DONE 1
-  - PDF-LEGIBILITY-U9-ravi-R2 CLAIMED
+  - PDF-ASSEMBLE-U8-ravi-R5 CLAIMED
+- PDF-LEGIBILITY v9 stars 0/5 | CLAIMABLE 4
+  - PDF-LEGIBILITY-U10-noema-R1 CLAIMABLE
+  - PDF-LEGIBILITY-U10-ravi-R1 CLAIMABLE
+  - PDF-LEGIBILITY-U9-noema-R2 CLAIMABLE
+  - PDF-LEGIBILITY-U9-ravi-R2 CLAIMABLE
 
 ## GRADUATED (production instances minted for this video)
 

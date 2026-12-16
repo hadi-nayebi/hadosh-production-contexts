@@ -181,8 +181,8 @@ segments_file: plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json
 unit_num: 8
 panel_map_file: plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/panel_map.json
 lead_inbox: inbox_noema
-score_source_json: "{\n \"unit\": 8,\n \"ver\": \"v2\",\n \"raw\": 82.5,\n \"score\": 79.0,\n \"label\": \"held≤79\",\n \"fresh\": \"unverified (no fresh_status json with sha)\",\n \"fresh_same_pdf\": false,\n\
-  \ \"narration\": true,\n \"stamped\": false,\n \"pdf_sha256\": \"94ccdef73c77ae06e48745c0378d913886b6736c032296f4027f0d77313f181a\",\n \"why\": [\n  \"visuals not stamped → cap 79\"\n ]\n}"
+score_source_json: '{"unit":8,"ver":"v2","raw":82.5,"score":79.0,"label":"held≤79","fresh":"unverified (no fresh_status json with sha)","fresh_same_pdf":false,"narration":true,"stamped":false,"pdf_sha256":"94ccdef73c77ae06e48745c0378d913886b6736c032296f4027f0d77313f181a","why":["visuals
+  not stamped → cap 79"]}'
 score_source_sha256: b802cb46fd94a136183d28c72d6f632a95ec61a66039768d47d5a28cbb77a1f9
 history:
 - 2026-12-16T17:05:56+00:00 PLANNED->PENDING minted
@@ -190,17 +190,19 @@ history:
 - 2026-12-16T17:12:18+00:00 CLAIMABLE->CLAIMED by Forward-1209
 - '2026-12-16T17:17:03+00:00 CLAIMED->BLOCKED step 2 deliverable 7 score_source: minted score_source_json pretty multiline, pin hashes multiline form, check hashes single score_source: line - no honest
   record passes; fix at mint/type: pin single-line JSON or check multiline; PDF+record+panel_map+note sealed in same commit, checks 1-6 exit 0'
-- '2026-12-16T17:24:40+00:00 BLOCKED->CLAIMABLE attempt 1: score pin compacted to single-line JSON same values sha b802cb46 + deliverable-7 hash updated (fix claimed both sides in r-1054 had only landed
-  ravi side; verified in fresh git 12:24, tldr1222)'
+- '2026-12-16T17:26:22+00:00 BLOCKED->CLAIMABLE attempt 1: score pin compacted to single-line JSON copied exactly from ravi R5 fills (same values, sha b802cb46) + deliverable-7 hash updated; Forward-1209
+  BLOCKED seal on multiline pin was correct, r-1054 compact claim had not reached noema file (queueR271)'
 held_since: '2026-12-16T17:17:03+00:00'
 attempt_history:
 - id: PDF-ASSEMBLE-U8-noema-R5
   by: Forward-1209
-  at: '2026-12-16T17:24:40+00:00'
+  at: '2026-12-16T17:26:22+00:00'
   verdict: killed/reactivated
-  cause: score pin compacted to single-line JSON same values sha b802cb46 + deliverable-7 hash updated (fix claimed both sides in r-1054 had only landed ravi side; verified in fresh git 12:24, tldr1222)
+  cause: score pin compacted to single-line JSON copied exactly from ravi R5 fills (same values, sha b802cb46) + deliverable-7 hash updated; Forward-1209 BLOCKED seal on multiline pin was correct, r-1054
+    compact claim had not reached noema file (queueR271)
 changes:
-- score pin compacted to single-line JSON same values sha b802cb46 + deliverable-7 hash updated (fix claimed both sides in r-1054 had only landed ravi side; verified in fresh git 12:24, tldr1222)
+- score pin compacted to single-line JSON copied exactly from ravi R5 fills (same values, sha b802cb46) + deliverable-7 hash updated; Forward-1209 BLOCKED seal on multiline pin was correct, r-1054 compact
+  claim had not reached noema file (queueR271)
 claimed_by: ''
 claimed_at: ''
 kill_at: ''
