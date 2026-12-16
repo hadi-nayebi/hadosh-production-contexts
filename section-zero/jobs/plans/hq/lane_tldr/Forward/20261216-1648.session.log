@@ -1,0 +1,8 @@
+session_id: fwd1648-92a684620a2c4e38
+RUN sync.py head f0034828e03c8f1a390d3e365f2396e6b660166a fetch 15 exit 0; all five sync-set files present
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+DECIDE 1639-resp landed, 1642-resp missing first wake, picker may run
+RUN lane_wake.py --lane Forward --worker Forward-1648 --side noema --claim exit 6 claim-commit failed ASSET-PLAN-U2-noema-R12
+BLOCKED jobcommit REFUSED job_instances/ASSET-PLAN-U2-noema-R12.md hardcoded polish L only hq on VM; seventeenth consecutive exit 6
+DECIDE picked none, do not work R12, do not hand-pick R18/R19, MINIMAL TLDR queued TLDR-1648
+RUN verify R12 local CLAIMED Forward-1648 claimed_at 2026-12-16T21:53:06+00:00 kill_at 2026-12-16T22:33:06+00:00 skill pin present exit 0
