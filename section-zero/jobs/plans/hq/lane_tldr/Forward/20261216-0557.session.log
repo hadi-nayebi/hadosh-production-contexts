@@ -1,0 +1,11 @@
+session_id: fwd-f96ef298d2acba8b
+RUN sync.py head 769320d6b6b41be7fc9d47756b96b768cf3fc47c fetch 94 exit 0
+DECIDE OPS-LANE-TLDR v11 at head (body said v10; follow fresh type, name v11 in TLDR), OPS-LANE-RESPOND v9, lanes.noema.yaml Forward builder max_claimed 1
+DECIDE previous landed Forward TLDR 0548 has no resp (one wake, not more than one); 0512/0530 local-only per 0548 findings, not at head
+RUN extra sync-set five files exist exit 0
+RUN lane_wake.py --lane Forward --worker Forward-0557 --side noema --claim exit 3 NONE claimable; running own none, blocked own none, unlocked 0
+RUN instance completeness scan exit 0: 189 instance .md at head, 0 missing local; 21 CLAIMABLE all side:ravi, 0 side:noema
+DECIDE picked none — no CLAIMABLE side:noema instance for Forward builder; never pick side:ravi, leads mint
+SKIP 21 side:ravi CLAIMABLE instances (not this lane's side)
+RUN OPS-LANE-TLDR v11 deliverable checks 1 tldr exit 0, 2 instance exit 0 (picked-none reason)
+RUN batch_gate manifest TLDR+log exit 0 (after absolute local paths)
