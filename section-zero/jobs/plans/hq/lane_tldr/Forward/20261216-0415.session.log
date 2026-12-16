@@ -1,0 +1,15 @@
+session_id: forward-0415-worker
+RUN sync head 5a50dfe9223f995ae334ccb25332d4274e573eb5 fetch 46 exit 0; five sync-set present
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v9 + lanes.noema.yaml Forward=builder max_claimed 1 + prev Forward 0409 TLDR + 0406 resp exit 0
+DECIDE types match v10/v9; 0406 resp landed, 0409 resp not yet in tree (one wake, not more than one) proceed to pick, name in TLDR
+RUN lane_wake.py --lane Forward --worker Forward-0415 --side noema --claim exit 0 CLAIMED PDF-SEGMENT-U10-noema-PROD kill_at 2026-12-16T09:36:54+00:00 injected history(5 lines) standards(transcript,visual,structure) skill(PDF-SEGMENT@83728d3c34e1) type(PDF-SEGMENT@v16); WARN ravi twin PDF-SEG-IMAGE-U8S1-ravi-R2 unreadable YAML
+RUN read HISTORY instance PDF-SEGMENT-U10-noema-PROD + transcript unit-10 + ravi mirror segments + skill PDF-SEGMENT + _later/PDF-SEGMENT.md exit 0
+DECIDE history: flat beats in transcript table order never sorted (U7 reject; B094.3 before B094.2, B088 block after), changelog paragraphs not bullets (U12/U14 blocked), skill_sha 83728d3c verified sha256 pinned
+RUN source sha verify git hash-object x3 + skill sha256 exit 0 all match pinned; unit id unit-10 from compartment
+RUN write segments.json parsed from transcript table + flat-order assert + submit note exit 0 6 segments 25 panels one beat per panel no consolidations, identical to ravi mirror
+RUN instance deliverable checks verbatim x3 exit 0 0 0
+RUN jobs.py seal PDF-SEGMENT-U10-noema-PROD first exit 2 missing --output, retry --output segments.json exit 0 SUBMITTED claimed 2026-12-16T09:16:54+00:00 submitted 2026-12-16T09:17:37+00:00 own 0.7 min skill_sha pin intact
+DECIDE claim and seal land in one commit this wake; instance+segments+submit note+TLDR+log together, no split seal
+RUN write TLDR 20261216-0415 + session log exit 0
+RUN OPS-LANE-TLDR v10 deliverable checks 1 tldr 2 instance report_file plans/hq/lane_tldr/Forward/20261216-0415.md lane Forward exit 0 0
+RUN commit instance+segments.json+submit note+TLDR+session log one batch then read back at remote head byte-identical
