@@ -1,0 +1,85 @@
+{
+ "panels": [
+  {
+   "panel_id": "P5",
+   "beat_ids": [
+    "B071"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P5",
+     "text": "Pulling back from the house local space, the arrows draw together into the shared direction for house."
+    }
+   ],
+   "effect": "The camera pulls back from the house local space as the many house arrows draw together and converge into one shared glowing direction for house, the timber cabin and stone cottage shrinking into the cluster behind it.",
+   "purpose": "pull back from the house local space so the differences seen up close survive as small directions inside a category",
+   "panel_brief": "Purpose: pull back from the house local space so the differences seen up close survive as small directions inside a category. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark void: a wide dark void in real 3D, a cluster of small homes including a timber cabin and a stone cottage receding at the centre, thirteen glowing arrows around the house cluster drawing together and converging into one strong shared arrow pointing away from the cluster, every surface blank with no readable marks anywhere.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P5.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P5.prompt.txt"
+  },
+  {
+   "panel_id": "P6",
+   "beat_ids": [
+    "B076"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P6",
+     "text": "But the differences we saw up close don't vanish."
+    },
+    {
+     "panel_id": "P6",
+     "text": "Each material leaves a small step of its own: a direction for wood, for brick, for stone."
+    }
+   ],
+   "effect": "Inside the shared house direction, three small material steps branch off at slight angles, one for wood homes, one for brick homes and one for stone homes, each step glowing in its own material colour while the main house arrow stays dominant.",
+   "purpose": "Each material leaves a small step of its own: a direction for wood, for brick, for stone",
+   "panel_brief": "Purpose: Each material leaves a small step of its own: a direction for wood, for brick, for stone. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark void: a dark void in real 3D, one strong shared arrow for the house cluster at the centre with three smaller glowing steps branching off it at slight angles, tiny timber homes gathered along the first step, tiny brick homes along the second and tiny stone homes along the third, every surface blank with no readable marks anywhere.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P6.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P6.prompt.txt"
+  },
+  {
+   "panel_id": "P7",
+   "beat_ids": [
+    "B073",
+    "B075.1"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P7",
+     "text": "The boat map left steps too."
+    },
+    {
+     "panel_id": "P7",
+     "text": "So inside one category, smaller directions sort things into kinds."
+    }
+   ],
+   "effect": "The boat cluster stays in view without re-zooming as purpose steps branch inside it: the houseboat step points toward house, the cutter step points toward patrol, and the other boat steps point toward sport and transport, sorting the boats into kinds inside one category.",
+   "purpose": "boat purpose steps show kinds sorting inside category",
+   "panel_brief": "Purpose: boat purpose steps show kinds sorting inside category. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark void: a dark void in real 3D, a cluster of small boats seen from a pulled-back view, a houseboat, a patrol cutter, a sport boat and a transport boat each with its own small glowing step arrow branching at a different angle from the shared boat direction, the house cluster faint in the far background, every surface blank with no readable marks anywhere.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P7.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P7.prompt.txt"
+  },
+  {
+   "panel_id": "P8",
+   "beat_ids": [
+    "B072"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P8",
+     "text": "From here, boats and houses trace back to one origin."
+    }
+   ],
+   "effect": "Both clusters, boats on one side and houses on the other, trace back along their glowing directions to one single shared origin point glowing between them.",
+   "purpose": "boats and houses trace back to one origin",
+   "panel_brief": "Purpose: boats and houses trace back to one origin. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark void: a wide dark void in real 3D, a cluster of small boats on the left and a cluster of small homes on the right, glowing direction arrows from both clusters tracing back and meeting at one bright shared origin point in the centre, every surface blank with no readable marks anywhere.",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P8.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P8.prompt.txt"
+  }
+ ]
+}

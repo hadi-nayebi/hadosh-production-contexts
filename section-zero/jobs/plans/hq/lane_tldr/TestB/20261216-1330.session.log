@@ -1,0 +1,24 @@
+session_id: testb-20261216-1330-9e48d167
+13:30:24 step 0 RUN date + ls TestB lane dir + cat OPS-LANE-TLDR.md
+13:30:24 step 0 EXIT 0 OPS-LANE-TLDR v11; latest 1325 TLDR present, no 1325 resp yet (one wake, not >1)
+13:30:40 step 1 RUN cat 1325 TLDR + session log head + 1322 resp
+13:30:40 step 1 EXIT 0 previous shape confirmed; 1322 resp present
+13:30:38 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:30:39 step 2 EXIT 0 fresh fetch muse/sz-jobs
+13:30:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1330 --side ravi --claim
+13:30:51 step 3 EXIT 0 lane_wake claim (see scratch/testb1330-wake.txt)
+13:30:56 step 4 RUN cat instance + history files + context_pack + segments
+13:31:28 step 4 EXIT 0 history+context+segments+transcript read; P5 B071 P6 B076 P7 B073+B075.1 P8 B072
+DECIDE purpose verbatim from pack per panel, no axis trigger words so axis_labels [] (arrows/steps only, no axes drawn), single full-frame prompt wording per skill, effect names subjects, no balloon text in prompts
+13:31:28 step 5 RUN write draft.json + briefs/prompts P5-P8 + submit note via scratch python
+13:31:28 step 5 EXIT 0 draft+briefs+prompts+note written
+13:31:34 step 6 RUN deliverable checks verbatim from instance front matter (5 checks)
+13:31:35 step 6 EXIT 0 deliverable checks run
+13:31:40 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U7S3-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/draft.json
+13:31:41 step 7 EXIT 0 seal
+13:31:57 step 8 RUN write TLDR 20261216-1330.md + OPS-LANE-TLDR v11 deliverable checks
+DECIDE F1 picker legibility standards-unreadable skip logged, routed in actions; draft itself checks 5/5
+13:31:57 step 8 EXIT 0 TLDR written, OPS-LANE-TLDR checks run
+13:32:10 step 8 EXIT 0 TLDR checks 2/2 exit 0 via json decode of deliverables line (yaml split breaks on embedded ---)
+13:32:10 step 9 RUN python3 plans/context/jobcommit.py TLDR-B1330 "TestB 1330 PDF-SEG-DRAFT-U7S3-ravi-PROD submitted" --files <instance+draft+briefs+prompts+note+TLDR+log> --author ravi
+13:32:12 step 9 EXIT 0 jobcommit TLDR-B1330 queued
