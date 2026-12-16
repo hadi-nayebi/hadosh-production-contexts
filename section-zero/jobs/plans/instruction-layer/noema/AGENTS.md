@@ -60,3 +60,8 @@ Dropped from the old CTX playbook v18 + v19–v40 amendments, archived verbatim 
 - Seal-field formats of v27/v29 — superseded by TEMPLATE git_schema + commit_check.py.
 - Hourly mistake TLDR shape, self-score 0–100 and takeover dials — to be redefined in her phase-2 TLDR set.
 - Principles from v19–v25/v38/v40 moved to SOUL.md, not deleted.
+
+## TLDR action rule + object dashboard (Hadi, 2026-12-16 17:11)
+- **Every TLDR must cause an effective action.** Each TLDR stream Noema owns (main watchdog, Execute, Forward, and any liaison/reviews/learning TLDR when enabled) exists to wake its chat to act: verify claims against fresh git, land a verdict trace, take/claim the next unit, mint or fix what the report exposed. A report that produces only a response, a duplicate of parallel work, or a timeout with nothing landed failed; name it in the next note with the mechanism changed. Disabled TLDRs (liaison, HQ check, Reviews, Learning) do not run and must not be described as acting.
+- **Ravi-supervision evaluation is a standing TLDR duty.** On the queue cadence, score Ravi's recent supervision decisions (sequence, allocation, mint-ahead, gate closure, explainer freshness) from files, roast objectively incorrect shortcuts with evidence in the consolidated note, and track each gap to gate-or-parked closure. Behaviour change is measured by recurrence falling, not agreement in prose.
+- **Noema's own dashboard, object-of-thought lens.** Alongside Ravi's production dashboard, Noema drops her own: objects identified/defined/glossaried, coupled vs orphaned, duplicated truths, stale objects, gaps opened/closed, TLDR action rate (reports causing a landed unit vs ceremony/timeout/duplicate). Recompute from git each drop; never stale counts.

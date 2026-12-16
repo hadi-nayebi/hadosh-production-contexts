@@ -525,8 +525,20 @@ def mint(tid, fill):
                     _grad = set()
                 break
         if tid not in _grad:
-            fill = dict(fill, held_on=f"{tid} not graduated (star ledger) — production "
-                        "instance held until graduation, then reactivate (r-1208)")
+            # queueR303 (r-1213 item 5, Ravi proposal accepted): a visible
+            # exception beats silent picker skips. production_exception must
+            # name a DESIGN_LOG row AND both leads; anything else is not an
+            # exception and the instance mints HELD naming why.
+            _exc = str(fill.get("production_exception") or "")
+            if re.search(r"\bD\d+\b", _exc) and re.search(r"\bravi\b", _exc, re.I) \
+                    and re.search(r"\bnoema\b", _exc, re.I):
+                pass  # exception in the object; picker may claim it
+            elif _exc:
+                fill = dict(fill, held_on=f"{tid} not graduated and production_exception "
+                            f"{_exc!r} names no DESIGN_LOG row + both leads (r-1213) — held")
+            else:
+                fill = dict(fill, held_on=f"{tid} not graduated (star ledger) — production "
+                            "instance held until graduation, then reactivate (r-1208)")
     fm = dict(tfm)
     fm.update(fill)
     fm["type_version"] = tfm.get("version", 1)
@@ -997,6 +1009,10 @@ def selftest():
     assert mint("T-DECL", dict(_decl, instance_id="DECLTEST", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="test", side="noema")) == "DECLTEST"; ok += 1
     _tfm, _ = read(inst_path("DECLTEST"))
     assert _tfm["lifecycle"] == "PENDING"; ok += 1  # test rounds of ungraduated types mint normally
+    assert mint("T-DECL", dict(_decl, instance_id="DECLEXC", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="production", side="noema", production_exception="D44 ravi+noema")) == "DECLEXC"; ok += 1  # queueR303 valid exception mints live
+    _efm, _ = read(inst_path("DECLEXC")); assert _efm["lifecycle"] == "PENDING"; ok += 1
+    assert mint("T-DECL", dict(_decl, instance_id="DECLBADEXC", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="production", side="noema", production_exception="ravi said ok")) == "DECLBADEXC"; ok += 1  # queueR303 vague exception mints HELD
+    _bfm, _ = read(inst_path("DECLBADEXC")); assert _bfm["lifecycle"] == "HELD" and "production_exception" in str(_bfm.get("held_on")); ok += 1
     import hashlib as _hpin2
     _pinj = '{"unit": 10, "score": 75.8}'; _pins = _hpin2.sha256(_pinj.encode()).hexdigest()
     _pinbase = dict(_decl, panel_ids='["P1"]', lead_inbox="inbox_noema", unit_num=10)
