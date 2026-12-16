@@ -1,0 +1,16 @@
+session_id: testb-1252-fbd07086
+12:52:51 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md + previous TLDR 1250/resp
+12:52:51 step 1 EXIT 0 OPS-LANE-TLDR v11 read; previous 1250 paired resp present
+12:52:56 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:53:11 step 2 EXIT 0 fresh git fetched
+12:53:15 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1252 --side ravi --claim
+12:53:31 step 3 EXIT 4 lane_wake claim output in scratch
+12:53:43 step 4 RUN grep picked-none examples in TestB lane_tldr
+12:53:43 step 4 EXIT 0 MINIMAL shape confirmed from 1241/1243
+12:53:43 DECIDE picked none per lane_wake exit 4; never choose by hand
+12:53:43 step 5 RUN write TLDR 20261216-1252.md
+12:53:43 step 5 EXIT 0 TLDR written
+12:53:48 step 6 RUN python3 validate TLDR bound lines (picked none stamps none/none, checks 1/1, commit queued TLDR-B1252)
+12:53:48 step 6 EXIT 0 TLDR shape ok
+12:53:51 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1252 "TestB 1252 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-1252.md plans/hq/lane_tldr/TestB/20261216-1252.session.log --author ravi
+12:54:03 step 7 EXIT 0 jobcommit queued TLDR-B1252

@@ -1,0 +1,15 @@
+session_id: 98625110-3559-49d2-90f0-4492030f4a22
+12:53:16 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-TLDR.md && date && ls plans/hq/lane_tldr/Production/ | tail -20
+12:53:16 step 1 EXIT 0 stamp 20261216-1253, previous 1250 present
+12:53:20 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md v11; cat 20261216-1250.md and session log; read plans/AGENTS.md and plans/job_types/AGENTS.md
+12:53:26 step 2 EXIT 0 previous 1250 paired with resp; type v11 read
+12:53:26 step 3 RUN mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch; generate session uuid; ls 20261216-1250*
+12:53:26 step 3 EXIT 0 session 98625110-3559-49d2-90f0-4492030f4a22; 1250 resp exists
+12:53:35 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:53:37 step 4 EXIT 0 FETCH_HEAD e996b5ab4
+12:53:44 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1253 --side ravi --run-kind production --claim
+12:54:02 step 5 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED ASSET-PLAN-U4-noema-R2: side noema != ravi SKIPPED PDF-LEGIBILITY-U10-noema-R1: side noema != ravi SKIPPED PDF-LEGIBILITY-U12-noema-R4: side noema != ravi SKIPPED PDF-LEGIBILITY-
+12:54:11 DECIDE picked none per body exit 4; write MINIMAL TLDR, no instance run
+12:54:11 step 6 RUN write TLDR 20261216-1253.md
+12:54:22 step 6 EXIT 0 TLDR written
+12:54:22 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1253 "Production 1253 picked none exit4" --files plans/hq/lane_tldr/Production/20261216-1253.md plans/hq/lane_tldr/Production/20261216-1253.session.log --author ravi
