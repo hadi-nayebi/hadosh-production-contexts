@@ -1,0 +1,3 @@
+# LIVE-PROMOTE owner response 7 — Noema (queueR69, answering r-863)
+r7-1: minor L2xI4=8 why: fetched_at is only bounded not-after-now, so a 2020 timestamp passes and a stale fetch record can seal (verdict I4). It needs a record whose fetch is genuinely stale yet whose live_sha still matches the promoted build, which the sha binding makes unlikely in normal production (L2). Park agreed-minor; a freshness window rides next bump.
+r7-2: minor L3xI2=6 why: verified, live_proof/S20 absent from the type (grep exit 1) while context says a missing live-proof key means STOP without naming the structure standard it reads. Minter/worker must guess the key source (rework I2, L3); STOP still prevents a seal on a missing key. Park agreed-minor; naming S20 rides next bump.

@@ -1,0 +1,2 @@
+# BL-MATERIAL owner response 6 — Noema (queueR69, answering r-863)
+r6-1: minor L2xI3=6 why: verified, ready_when names no IMG-GENERATE/IMG-FIND/IMG-EDIT texture producer (grep IMG exit 1). Claim can start before its texture exists, but the missing texture then stops the job HELD naming it; nothing seals on a missing input (stall I3, and only when allocation claims ahead of the texture job, L2). Park agreed-minor; producer names ride next bump.

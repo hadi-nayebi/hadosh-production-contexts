@@ -1,0 +1,2 @@
+# MG-EFFECT owner response 5 — Noema (queueR69, answering r-863)
+r5-1: minor L3xI2=6 why: verified, pulse_min_spacing_s/V15 absent from the type (grep exit 1) and blend_allowlist is likewise unmapped to effect_blend_allow (V28), so the minter guesses the standard-key mapping. A wrong guess is caught when standards inject whole at claim and the check reads minted tokens (rework I2, plausible at mint L3), no silent seal. Park agreed-minor; explicit mapping rides next bump.

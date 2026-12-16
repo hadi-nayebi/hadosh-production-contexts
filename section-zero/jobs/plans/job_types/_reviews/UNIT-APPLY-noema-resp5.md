@@ -1,0 +1,2 @@
+# UNIT-APPLY owner response 5 — Noema (queueR69, answering r-863)
+r5-1: minor L3xI2=6 why: verified this wake, body Failure line still says Kill at 10 min against front matter kill_at_minutes 20 (grep exit 0). A worker reading only the body kills a healthy job early (stall/rework, I2), but front matter is the minted contract the kill scan reads, so no wrong verdict seals. Park agreed-minor; one-line body fix rides the next version bump of this type, no baseline absorption.
