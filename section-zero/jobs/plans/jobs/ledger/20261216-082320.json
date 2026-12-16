@@ -1,0 +1,76 @@
+[
+ {
+  "job_id": "TLDR-B0819",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-IMAGE-U8S2-ravi-PROD-submit.md",
+   "hq/lane_tldr/TestB/20261216-0819.md",
+   "hq/lane_tldr/TestB/20261216-0819.session.log",
+   "job_instances/PDF-SEG-IMAGE-U8S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U8S2-ravi-PROD/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 89,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0819 PDF-SEG-IMAGE-U8S2 SUBMITTED",
+  "enqueued_at": 1797427343.2986062
+ },
+ {
+  "job_id": "TLDR-0815",
+  "author": "ravi",
+  "files": [
+   "core/jobs/commit_check.py",
+   "core/jobs/jobs.py",
+   "hq/inbox_ravi/_alloc/r-1026.lock",
+   "hq/inbox_ravi/r-1026.md",
+   "job_instances/PDF-PANEL-IMAGE-U11S3P7-noema-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 216,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stamp U11S3P7 DONE, reactivate-from-BLOCKED + pin refresh, mint U9S5P12, r-1026 answering n-2117-2119",
+  "enqueued_at": 1797427345.6253142
+ },
+ {
+  "job_id": "TLDR-0818",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0818-resp.md",
+   "hq/lane_tldr/Context/20261216-0818-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0818 accept",
+  "enqueued_at": 1797427358.1287336
+ },
+ {
+  "job_id": "SWEEP-0823",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0820-resp.md",
+   "hq/team_ravi/production-20261216-0821__production__0821.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]

@@ -1,0 +1,42 @@
+{
+  "segment": "S2",
+  "panel_ids": [
+    "P3"
+  ],
+  "panel_count": 1,
+  "panel_images": [
+    {
+      "panel_id": "P3",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD/P3.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD/P3.provenance.txt",
+      "prompt_sha": "ea2a6a0225ca188677e44d2da5d29feec604843ee2c08e75c058bc43189fb9d2",
+      "image_sha": "f46d3b15e39e9d85dd27d153f3a459310d9f35ccb442de9241d3906418139b2a"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P3"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P3",
+          "lettering": "Remember giving every word **one number**?"
+        },
+        {
+          "panel_id": "P3",
+          "lettering": "Each number is its own **direction**, and almost all of them are **perpendicular**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P3",
+          "labels": [
+            "twelve thousand numbers"
+          ]
+        }
+      ]
+    }
+  ]
+}

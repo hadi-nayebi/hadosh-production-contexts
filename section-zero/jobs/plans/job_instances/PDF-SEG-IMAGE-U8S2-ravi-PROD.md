@@ -95,7 +95,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U8S2-ravi-PROD
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'SEG-IMAGE production unit-08 S2: place panels P3 and letter balloons from DONE PDF-SEG-DRAFT-U8S2-ravi-PROD draft + DONE panel images PDF-PANEL-IMAGE-U8S2P3-ravi-PROD; graduated type 5/5 (r-1023),
   batch mint TLDR-0808 answering n-2116 route + D22 (graduated = production minted, never empty); CLAIMABLE lane pick, no hand run; output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -127,10 +127,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: TestB-0819
+claimed_at: '2026-12-16T13:20:20+00:00'
+done_at: '2026-12-16T13:21:46+00:00'
+own_minutes: 1.4
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -153,7 +153,13 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T13:11:18+00:00 PLANNED->PENDING minted
 - 2026-12-16T13:12:00+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T13:20:20+00:00 CLAIMABLE->CLAIMED by TestB-0819
+- 2026-12-16T13:21:46+00:00 CLAIMED->RUNNING
+- 2026-12-16T13:21:46+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U8S2-ravi-PROD/pages.json
+kill_at: '2026-12-16T13:40:20+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
+skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U8S2-ravi-PROD/pages.json
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

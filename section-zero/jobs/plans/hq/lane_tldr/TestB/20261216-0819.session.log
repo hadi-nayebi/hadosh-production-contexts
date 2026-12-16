@@ -1,0 +1,17 @@
+session_id: 3895923e-b2e7-4929-85ee-c5e1700605ee
+08:19:09 step 1 RUN read OPS-LANE-TLDR v11 + prev TLDR 0815/0810 + plans AGENTS files
+08:19:28 step 1 EXIT 0 prev 0815 resp present after fetch c848cf072, 0810 resp still missing (named, not previous wake)
+08:20:13 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0819 --side ravi --claim
+08:20:29 step 2 EXIT 0 claimed PDF-SEG-IMAGE-U8S2-ravi-PROD history 2 lines
+08:20:29 step 3 RUN read history files + instance + draft.json + provenance
+08:21:16 step 3 EXIT 0 history read; skill_sha f563cd7b pinned, draft P3 2 balloons axis_labels [twelve thousand numbers], viewed P3 no text/balloons, prompt/image shas match provenance
+08:21:16 DECIDE bold one number / direction+perpendicular, words unchanged, silent none, axis [twelve thousand numbers] exact
+08:21:16 step 4 RUN write pages.json + submit note with prompt/image shas
+08:21:16 step 4 EXIT 0 pages.json+submit written shas bound
+08:21:37 step 5 RUN 4 instance deliverable checks verbatim via yaml extraction
+08:21:46 step 5 EXIT 0 checks 4/4 pass
+08:21:46 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U8S2-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U8S2-ravi-PROD/pages.json
+08:22:08 step 6 EXIT 0 seal SUBMITTED own 1.4
+08:22:08 step 7 RUN write TLDR + OPS-LANE-TLDR v11 deliverable checks 1-2 report_file=plans/hq/lane_tldr/TestB/20261216-0819.md lane=TestB
+08:22:22 step 7 EXIT 0 TLDR checks 2/2 pass (first yaml split attempt failed on --- inside check, reran line-based)
+08:22:22 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0819 "TestB 0819 PDF-SEG-IMAGE-U8S2 SUBMITTED" --files instance pages submit TLDR sessionlog --author ravi

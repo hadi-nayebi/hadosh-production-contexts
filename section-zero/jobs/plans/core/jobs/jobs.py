@@ -17,7 +17,7 @@ Subcommands (all local file operations; committing is left to the caller / pushe
   review    INSTANCE --by W --verdict yes|no --evidence TEXT
                                              SUBMITTED/SEALED -> DONE, or REJECTED + mints <id>-R; stamps reviewed_at, review_wait_minutes (D15)
   kill-scan [--now ISO]                      CLAIMED/RUNNING past kill_at -> KILLED (prints what to investigate)
-  reactivate INSTANCE --change TEXT          KILLED/ESCALATED -> CLAIMABLE as attempt+1; refuses without a stated change
+  reactivate INSTANCE --change TEXT          KILLED/ESCALATED/BLOCKED -> CLAIMABLE as attempt+1; refuses without a stated change; clears held_on, refreshes source pins
   selftest                                   planted cases for every rule above
 
 Config: env JOBS_TYPES_DIR, JOBS_INST_DIR (defaults: plans/job_types, plans/job_instances).
@@ -151,9 +151,12 @@ def bucket(m):
         if m <= b: return b
     raise SystemExit(f"estimate {m} min > 60: split the type first")
 
-def move(fm, new, note=""):
+def move(fm, new, note="", via_reactivate=False):
     old = fm.get("lifecycle") or "PLANNED"
-    if new not in OK_NEXT.get(old, set()):
+    # queueR222: BLOCKED->CLAIMABLE only through reactivate --change, never plain state
+    if via_reactivate and old == "BLOCKED" and new == "CLAIMABLE":
+        pass
+    elif new not in OK_NEXT.get(old, set()):
         raise SystemExit(f"{fm.get('instance_id')}: {old} -> {new} not allowed")
     t = now()
     if new in ("HELD", "BLOCKED"): fm["held_since"] = iso(t)
@@ -611,20 +614,31 @@ def kill_scan(at=None):
 def reactivate(iid, change):
     if not change or len(change) < 8: raise SystemExit("reactivate needs the change made (split/input/steps/estimate) — never re-run unchanged")
     p = inst_path(iid); fm, body = read(p)
+    if fm.get("lifecycle") not in ("KILLED", "ESCALATED", "BLOCKED", "FAILED", "HELD"):
+        raise SystemExit(f"reactivate {iid}: lifecycle {fm.get('lifecycle')} is not KILLED/ESCALATED/BLOCKED/FAILED/HELD — plain state moves stay refused")
     if fm.get("killed_count", 0) >= 2 and fm.get("lifecycle") == "KILLED":
         move(fm, "ESCALATED", "killed twice"); write(p, fm, body); raise SystemExit(f"{iid} killed twice -> ESCALATED: diagnose type vs input")
     fm.setdefault("attempt_history", []).append({"id": iid, "by": fm.get("claimed_by"), "at": iso(now()), "verdict": "killed/reactivated", "cause": change})
     for k in ("claimed_by", "claimed_at", "kill_at", "skill_path", "skill_sha"): fm.pop(k, None)
     fm["attempts"] = fm.get("attempts", 0) + 1; fm.setdefault("changes", []).append(change)
-    move(fm, "CLAIMABLE", f"attempt {fm['attempts']}: {change}")
+    move(fm, "CLAIMABLE", f"attempt {fm['attempts']}: {change}", via_reactivate=True)
     # MAIN-0440: a reactivated job whose inputs are not ready goes back to HELD on them (readiness
     # format), never CLAIMABLE on a missing producer; its chain strikes restart.
     st = {f["instance_id"]: f.get("lifecycle") for _, f, _ in all_inst()}
     miss = [d for d in fm.get("depends_on_instances") or [] if st.get(d) not in ("DONE", "LANDED", "CONDENSED")]
     srcs = [x["path"] for x in fm.get("source") or [] if isinstance(x, dict) and x.get("path") and not os.path.exists(x["path"])]
     fm["chain_strikes"] = 0
+    # queueR222/n-2119: the upstream fix that unblocks a job changes its source
+    # files, so reactivate re-pins source shas to the files as they now are and
+    # clears the stale held_on text; a pin naming pre-fix blobs is theatre.
+    import hashlib as _hl
+    for s in fm.get("source") or []:
+        if isinstance(s, dict) and s.get("path") and os.path.exists(s["path"]):
+            s["sha"] = _hl.sha256(open(s["path"], "rb").read()).hexdigest()
     if miss or srcs:
         move(fm, "HELD", "waiting " + ",".join(miss + srcs)); fm["held_on"] = ",".join(miss + srcs)
+    else:
+        fm["held_on"] = ""
     write(p, fm, body)
 
 def invalidate(iid, reason):
@@ -705,6 +719,19 @@ def selftest():
     reactivate("C", "split into two beats"); claim("C", "w1"); kill_scan(iso(now() + dt.timedelta(minutes=21)))
     ok += expect_fail(reactivate, "C", "estimate raised")                                     # killed twice -> escalated
     assert read(inst_path("C"))[0]["lifecycle"] == "ESCALATED"; ok += 1
+    # queueR222: BLOCKED -> CLAIMABLE only via reactivate with a named change;
+    # held_on cleared and source pins refreshed to the fixed upstream files.
+    mint("T-FILL", {"instance_id": "BLK1", "objective": "b", "source": [{"path": os.path.join(d, "src", "t.md"), "sha": "stale-pin"}],
+                    "target_files": ["blk.json"], "target_paths": ["/x"], "scope": {"unit": "ublk"}})
+    _p, _fm, _b = inst_path("BLK1"), *read(inst_path("BLK1"))
+    _fm["lifecycle"] = "BLOCKED"; _fm["held_on"] = "prompt fix landed upstream, awaiting reactivate"; write(_p, _fm, _b)
+    ok += expect_fail(reactivate, "BLK1", "")                                                # empty change refused
+    reactivate("BLK1", "upstream prompt fixed single-frame")
+    _blk = read(inst_path("BLK1"))[0]
+    import hashlib as _h2
+    assert _blk["lifecycle"] == "CLAIMABLE" and _blk["held_on"] == "" and \
+        _blk["source"][0]["sha"] == _h2.sha256(open(os.path.join(d, "src", "t.md"), "rb").read()).hexdigest(); ok += 1
+    ok += expect_fail(reactivate, "BLK1", "again with a change")                             # CLAIMABLE not reactivatable
     e1 = mint("T-FILL", {"instance_id": "E1", "objective": "e", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["w.json"], "target_paths": ["/x"], "scope": {"unit": "u3"}})
     e2 = mint("T-FILL", {"instance_id": "E2", "objective": "e", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["w.json"], "target_paths": ["/y"], "depends_on_instances": ["E1"], "scope": {"unit": "u4"}})
     e3 = mint("T-FILL", {"instance_id": "E3", "objective": "e", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["w.json"], "target_paths": ["/z"], "depends_on_instances": ["E2"], "scope": {"unit": "u5"}})

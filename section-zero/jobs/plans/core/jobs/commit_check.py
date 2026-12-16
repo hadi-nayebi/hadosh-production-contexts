@@ -52,7 +52,7 @@ def kind_of(a, b):
     if b == "SUBMITTED": return "submit"
     if b in ("DONE", "REJECTED"): return "review"
     if b == "KILLED": return "killed"
-    if b == "CLAIMABLE" and a in ("KILLED", "ESCALATED"): return "reactivate"
+    if b == "CLAIMABLE" and a in ("KILLED", "ESCALATED", "BLOCKED"): return "reactivate"
     if b == "INVALIDATED": return "invalidate"
     if b == "CONDENSED": return "condense"
     return "other"

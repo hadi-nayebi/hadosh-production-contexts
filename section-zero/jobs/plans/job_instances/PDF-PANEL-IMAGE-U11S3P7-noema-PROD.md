@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U11S3P7-noema-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P7 image for Unit 11 S3 from DONE PDF-SEG-DRAFT-U11S3-ravi-PROD draft; graduated type, odd-unit Noema scope, mint-ahead by queueR206 (lanes x2 depth) so Execute/Forward
   never idle picked-none; CLAIMABLE for lane pick, not a star round, no hand run
@@ -124,10 +124,20 @@ history:
 - 2026-12-16T12:57:22+00:00 CLAIMABLE->CLAIMED by Forward-0748
 - 2026-12-16T13:07:35+00:00 CLAIMED->RUNNING
 - 2026-12-16T13:07:35+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-0748/repo/section-zero/jobs/P7.png
+- 2026-12-16T13:18:09+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T13:18:09+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T13:07:22+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 seal_output: /home/hatch/workspace/forward-20261216-0748/repo/section-zero/jobs/P7.png
+reviewed_at: '2026-12-16T13:18:09+00:00'
+review_wait_minutes: 10.6
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'checks: image 1920x1080 sha 75ddf0c3 matches provenance image_sha; prompt_sha ad4e2f58 matches P7.prompt.txt; pixels viewed: boat on water left, glowing tile row, pink tile flipping, bright
+    arrow to storage jar right, dark void, no readable text/balloons/collage; review_wait from done 13:07Z'
+  at: '2026-12-16T13:18:09+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
