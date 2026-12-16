@@ -8188,6 +8188,7 @@
 {"id": "exec-lane-20261216-1822-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1822 idle; resp plans/hq/lane_tldr/Execute/20261216-1822-resp.md", "at": "2026-12-16 18:25 EST"},
 {"id": "exec-lane-20261216-1828-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1828 idle; resp plans/hq/lane_tldr/Execute/20261216-1828-resp.md", "at": "2026-12-16 18:31 EST"},
 {"id": "exec-lane-20261216-1831-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1831 accepted; resp plans/hq/lane_tldr/Execute/20261216-1831-resp.md", "at": "2026-12-16 18:36 EST"},
-{"id": "exec-lane-20261216-1836-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1836 idle; resp plans/hq/lane_tldr/Execute/20261216-1836-resp.md", "at": "2026-12-16 18:39 EST"}
+{"id": "exec-lane-20261216-1836-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1836 idle; resp plans/hq/lane_tldr/Execute/20261216-1836-resp.md", "at": "2026-12-16 18:39 EST"},
+{"id": "learn-lane-20261216-1837-resp", "lane": "Learning", "tldr": "20261216-1837", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "eighth zero-condenser wake mint-or-park-and-stop-cron to Noema main", "resp": "plans/hq/lane_tldr/Learning/20261216-1837-resp.md", "body": "Learning 1837 accept; resp plans/hq/lane_tldr/Learning/20261216-1837-resp.md", "at": "2026-12-16 18:41 EST"}
 ]
 }
