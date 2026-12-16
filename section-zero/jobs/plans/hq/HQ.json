@@ -8143,6 +8143,7 @@
 {"id": "fwd-lane-20261216-1124-resp", "lane": "Forward", "tldr": "20261216-1124", "decision": "accept", "flow": "none", "findings_routed": "lane_wake exit 6 + P6 prompt wording tension to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-1124-resp.md", "at": "2026-12-16 11:33 EST"},
 {"id": "ctx-lane-20261216-1123-resp", "lane": "Context", "tldr": "20261216-1123", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-1123-resp.md", "at": "2026-12-16 11:39 EST"},
 {"id": "ctx-lane-20261216-1132-resp", "lane": "Context", "tldr": "20261216-1132", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:mint] Ravi-main; F2 [L:respond] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-1132-resp.md", "at": "2026-12-16 11:40 EST"},
-{"id": "ctx-lane-20261216-1139-resp", "lane": "Context", "tldr": "20261216-1139", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:respond] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-1139-resp.md", "at": "2026-12-16 11:41 EST"}
+{"id": "ctx-lane-20261216-1139-resp", "lane": "Context", "tldr": "20261216-1139", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:respond] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-1139-resp.md", "at": "2026-12-16 11:41 EST"},
+{"id": "fwd-lane-20261216-1138-resp", "lane": "Forward", "tldr": "20261216-1138", "decision": "accept", "flow": "none", "findings_routed": "lane_wake exit 6 + claim collision visibility to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-1138-resp.md", "at": "2026-12-16 11:42 EST"}
 ]
 }
