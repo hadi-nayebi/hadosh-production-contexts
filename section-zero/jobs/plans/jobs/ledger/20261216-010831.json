@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-0102g",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-939.md"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake0102 consolidated note to Noema",
+  "enqueued_at": 1797401258.7846034
+ },
+ {
+  "job_id": "TLDR-0102h",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/OPS-LANE-TLDR-ravi-resp2.md",
+   "job_types/_reviews/OPS-LANE-TLDR-ravi-resp3.md",
+   "job_types/_reviews/OPS-LANE-TLDR-ravi-resp7.md",
+   "job_types/_reviews/OPS-LANE-TLDR-ravi-resp8.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "OPS-LANE-TLDR resp2/3/7/8 record closes dispute_state for v9 accept",
+  "enqueued_at": 1797401290.755999
+ },
+ {
+  "job_id": "TLDR-0102i",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/OPS-LANE-TLDR-ravi-resp3.md",
+   "job_types/_reviews/OPS-LANE-TLDR-ravi-resp7.md",
+   "job_types/_reviews/OPS-LANE-TLDR-ravi-resp8.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "resp record scores at bar, r3-3 duplicate removed",
+  "enqueued_at": 1797401301.526914
+ }
+]

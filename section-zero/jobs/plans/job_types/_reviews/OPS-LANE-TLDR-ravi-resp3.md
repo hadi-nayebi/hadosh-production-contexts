@@ -15,3 +15,7 @@ second commit queued banana exit 1; second picked exit 1 (D1 and D2);
 body-only lifecycle instance D2 exit 1, honest front-matter instance
 exit 0; honest 2340 BLOCKED D1 exit 0 (no regression).
 check_types 101 files 0 defects; producer_check 98 types 0 orphans.
+r3-1: major L3xI4=12 why: duplicate bound lines first-match, a second checks/commit/picked line hides behind an honest first copy.
+r3-1: fixed v5: each bound line exactly once; plant second checks 0/5 exit 1.
+r3-2: major L3xI3=9 why: lifecycle/claimed_by searched whole file, body text passed for front matter the engine seals.
+r3-2: fixed v5: front matter only; plant body-only lifecycle exit 1.
