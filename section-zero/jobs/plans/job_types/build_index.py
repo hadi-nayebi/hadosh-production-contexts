@@ -27,6 +27,10 @@ Usage:
                             HARDENING.md "INDEX stale-base gate" (r-883, n-1945:
                             a phantom local v7 reached a landed INDEX).
   build_index.py --selftest planted tests
+  --check also refuses when AGENTS.md beside this file prescribes a
+  build_index.py flag this script does not implement (wake2053/wake2058:
+  AGENTS.md prescribed --check-head, which never landed in code, twice;
+  a prescribed gate that does not exist is a false gate).
 """
 import hashlib
 import json
@@ -235,7 +239,13 @@ def selftest():
         assert any("missing locally" in x for x in tree_divergences(r, ent)); ok += 1
         assert unknown_args(["--check-head"]) == ["--check-head"] and \
             unknown_args(["--check", "--tree-file", "t.json", "--allow", "x.md"]) == []; ok += 1
-    print(f"build_index --selftest PASS {ok}/13")
+        # prescribed-flag plants: AGENTS text naming a flag the code lacks
+        assert prescribed_unknown_flags(
+            "run `python3 build_index.py --check-head` first") == ["--check-head"]; ok += 1
+        assert prescribed_unknown_flags(
+            "run `python3 build_index.py --check --tree-file t.json` and "
+            "`python3 check_types.py --strict`") == []; ok += 1
+    print(f"build_index --selftest PASS {ok}/15")
     return 0
 
 
@@ -255,6 +265,19 @@ def unknown_args(argv):
             skip = True
         elif a not in KNOWN_ARGS:
             out.append(a)
+    return out
+
+
+def prescribed_unknown_flags(text):
+    """build_index.py flags prescribed in text that this script lacks.
+
+    Only flags directly following a build_index.py mention count, so
+    other scripts' flags in the same file are not flagged."""
+    out = []
+    for m in re.finditer(r"build_index\.py((?:\s+--[a-z][a-z-]*)+)", text):
+        for flag in m.group(1).split():
+            if flag not in KNOWN_ARGS and flag not in out:
+                out.append(flag)
     return out
 
 
@@ -290,6 +313,14 @@ def main():
     s = build(ROOT)
     idx = ROOT / "INDEX.md"
     if "--check" in sys.argv:
+        agents = ROOT / "AGENTS.md"
+        if agents.exists():
+            bad_flags = prescribed_unknown_flags(agents.read_text())
+            if bad_flags:
+                print(f"build_index --check: AGENTS.md prescribes unimplemented "
+                      f"flag(s) {bad_flags}; refusing (known: --check, "
+                      f"--tree-file FILE, --allow PATH, --selftest)")
+                return 1
         if not idx.exists() or idx.read_text() != s:
             print("build_index --check: INDEX.md is stale; run python3 build_index.py")
             return 1
