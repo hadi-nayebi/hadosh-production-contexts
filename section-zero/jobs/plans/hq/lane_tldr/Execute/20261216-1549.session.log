@@ -1,0 +1,7 @@
+session_id: exec1549-b20e3bc35c1b
+RUN sync.py head 64d7de4938680016886c4ab42882b9553418d751 fetch 32 exit 0 syncset 5/5 present
+DECIDE fresh types OPS-LANE-TLDR v11 OPS-LANE-RESPOND v11 (body v10/v9) follow fresh; lanes.noema Execute=builder; previous 1531 TLDR+resp present at head, resp decision blocked jobcommit path+claim ledger routed main
+RUN lane_wake.py --lane Execute --worker Execute-1549 --side noema --claim exit 6
+BLOCKED claim-commit failed ASSET-PLAN-U3-noema-R13 jobcommit REFUSED path job_instances/ASSET-PLAN-U3-noema-R13.md exists neither locally nor on muse/sz-jobs; do not work this job per exit-6 route
+DECIDE picked none MINIMAL; local CLAIMED Execute-1549 claimed_at 2026-12-16T20:54:12+00:00 kill_at 2026-12-16T21:34:12+00:00 unlanded, third colliding local claim on R13 after Forward-1527 and Execute-1531; claim ledger ~/.sz_claim_ledger.jsonl absent; kill-scan locally killed ASSET-PLAN-U4-ravi-R14 (claimed Context-1511 kill_at 20:52:04Z) unlanded, not committed by this worker
+RUN OPS-LANE-TLDR v11 deliverable1 check report_file=20261216-1549.md exit 0
