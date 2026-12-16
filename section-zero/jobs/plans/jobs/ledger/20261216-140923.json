@@ -1,0 +1,203 @@
+[
+ {
+  "job_id": "LIAISON-1143",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/LIAISON-1143.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison sweep n-2167..n-2175 brief r-1049 owed",
+  "enqueued_at": 1797439517.0412066
+ },
+ {
+  "job_id": "LIAISON-1213",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/LIAISON-1213.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison sweep n-2182/2183 brief",
+  "enqueued_at": 1797441279.3084345
+ },
+ {
+  "job_id": "LIAISON-1243",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/LIAISON-1243.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison sweep n-2184..n-2191; brief n-2190+n-2191 LEGIBILITY divergence + ASSET-PLAN page map",
+  "enqueued_at": 1797443202.544373
+ },
+ {
+  "job_id": "LIAISON-1313",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/LIAISON-1313.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison brief n-2197-2199 v12 review anchor",
+  "enqueued_at": 1797444961.0319052
+ },
+ {
+  "job_id": "MAIN-1330a",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "time_of_day paging fix + catalog denominator 101 counted + 1 unlisted draft TLDR-NOEMA",
+  "enqueued_at": 1797445829.2403963
+ },
+ {
+  "job_id": "TLDR-1341",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1341-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1341.session.log",
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1.md",
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/render-01.png",
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/render-02.png",
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/render-03.png",
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/render-04.png",
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/render-05.png",
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/render-06.png",
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/render-07.png",
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/render-08.png",
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/render-09.png",
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/render-10.png",
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/render-11.png",
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/render-12.png",
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/render-13.png",
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/render-14.png",
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/render-15.png",
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/render-16.png",
+   "job_types/_later/PDF-LEGIBILITY.md",
+   "jobs/ctx/TLDR-1341.md"
+  ],
+  "deletes": [],
+  "lines_added": 198,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 1341 PDF-LEGIBILITY-U1-ravi-CAL1 anchor calibration SUBMITTED verdict fail 16/16 vs proposed V22",
+   "report/done: Context lane response 1341"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1341 lesson fix",
+  "enqueued_at": 1797446754.1987226
+ },
+ {
+  "job_id": "TLDR-B1345",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1345.session.log",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2.md",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-01.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-02.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-03.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-04.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-05.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-06.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-07.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-08.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-09.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-10.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-11.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-12.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-13.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-14.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-15.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-16.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-17.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-18.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-19.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-20.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-21.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-22.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-23.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-24.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-25.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-26.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-27.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-28.png",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/render-29.png",
+   "jobs/ctx/TLDR-B1345.md"
+  ],
+  "deletes": [],
+  "lines_added": 287,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-LEGIBILITY-U4-ravi-CAL2 anchor calibration fail vs proposed V22 + TestB TLDR 1345",
+  "enqueued_at": 1797446870.4802198
+ },
+ {
+  "job_id": "TLDR-B1406",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1406.md",
+   "hq/lane_tldr/TestB/20261216-1406.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1406 picked none lane_wake exit 4",
+  "enqueued_at": 1797448105.1275609
+ },
+ {
+  "job_id": "SWEEP-1409",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1406__context__1406.md",
+   "hq/team_ravi/testb-20261216-1406__testb__1406.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

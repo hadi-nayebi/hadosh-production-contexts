@@ -1,0 +1,27 @@
+session_id: sz-testb-20261216-1345-w1
+13:44:45 step 1 RUN cd ~/workspace/section-zero/polish && pwd; ls OPS-LANE-TLDR + TestB dir; date
+13:44:45 step 1 EXIT 0 polish ok, OPS-LANE-TLDR v11 present, prev stamps to 1340
+13:45:00 step 2 RUN read OPS-LANE-TLDR.md + plans/AGENTS.md + job_types/AGENTS.md; ls -t TestB; cat prev TLDR 1340
+13:45:00 step 2 EXIT 0 v11 read, prev 1340 paired resp present after fetch
+13:45:00 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs in repo mirror
+13:45:00 step 3 EXIT 0 fetch ok head a13d0b358 batch 13:44:07
+13:45:10 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1345 --side ravi --claim
+13:45:26 step 4 EXIT 0 CLAIMED PDF-LEGIBILITY-U4-ravi-CAL2 PDF-LEGIBILITY@v13 kill 14:05 EST history 2 lines
+13:45:30 step 5 RUN cat history files + instance + _later/PDF-LEGIBILITY.md
+13:46:10 step 5 EXIT 0 instance v13 CLAIMED TestB-1345, 29 anchor pages, pdf sha matches f9f8..., pdffonts empty, _later read
+13:46:20 step 6 RUN sha256/pdfinfo/pdffonts + U1 CAL1 checklist + history 1317 files
+13:46:20 step 6 EXIT 0 U1 CAL1 honest fails 5-10px/null at 400 vs min36 norm; 1317 pair read; U14 KILLED, U12 DONE
+13:46:30 step 7 RUN pdftoppm render 400px all 29 + check OCR/image tools
+13:46:35 step 7 EXIT 0 29 renders at 400x283; contact sheets viewed p1 status, p2-6 balloons, p7-19 text, p20-25 stills+text, p26-29 appendix
+13:46:45 step 8 RUN zoom 3x p2-6 balloon pages, measure smallest cap height
+13:46:45 step 8 EXIT 0 balloon cap ~5px at 400 on p2-6 (13.5 normalised <36); no balloon lettering other pages, caption_px null
+13:46:50 DECIDE honest verdict fail all 29 vs proposed V22 pin; expected PASS at mint falsified, never fake pass/null-pass (check refuses)
+13:46:52 step 9 RUN write checklist.json + submit note
+13:47:00 step 9 EXIT 0 checklist 29 panels fail V22 (p2-6 caption_px 5, rest null) + submit note fail_count 29 verdict fail
+13:47:05 step 10 RUN six deliverable checks verbatim from instance front matter
+13:47:05 step 10 EXIT 0 6/6 exit 0 checklist pdf_binding render_width render_set font_binding hq_note
+13:47:10 step 11 RUN jobs.py seal PDF-LEGIBILITY-U4-ravi-CAL2 --output checklist.json
+13:47:12 step 11 EXIT 0 seal SUBMITTED own_minutes 1.9 done_at 18:47:12Z
+13:47:20 step 12 RUN write TLDR 20261216-1345.md + OPS-LANE-TLDR deliverable checks
+13:47:40 step 12 EXIT 0 TLDR written, OPS-LANE-TLDR deliverable checks 2/2 exit 0
+13:47:45 step 13 RUN python3 plans/context/jobcommit.py TLDR-B1345 --files instance checklist renders submit TLDR session log --author ravi

@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261216-1341-e56838f9
+13:41:29 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:41:31 step 1 EXIT 0 fetched muse/sz-jobs
+13:41:31 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1341 --side ravi --claim
+13:42:12 step 2 EXIT 0 lane_wake output in scratch ctx1341-wake.txt
+13:42:18 step 3 RUN read history files + instance + type deliverables
+13:42:29 step 3 EXIT 0 history+instance read; instance v13 16 anchor pages, injected type v12
+13:42:37 step 4 RUN pdftoppm -png -scale-to-x 400 -scale-to-y -1 approved U1 pdf to render prefix; pdffonts
+13:42:42 step 4 EXIT 0 renders done, pdffonts empty raster
+13:44:16 step 5 RUN write checklist.json + submit note (16 fail: p2-5 cap 5px, p16 cap 10px, other pages null no balloon)
+13:44:16 step 5 EXIT 0 checklist+submit written
+13:44:21 step 6 RUN deliverable checks verbatim from instance front matter (6 checks)
+13:44:22 step 6 EXIT 0 checks run
+13:44:27 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U1-ravi-CAL1 --output plans/job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/checklist.json
+13:44:27 step 7 EXIT 1 seal
+13:45:15 DECIDE seal failed claimed_at empty local instance CLAIMABLE despite queued CLAIM-Context-1341; re-claim through engine jobs.py claim (not hand-edit) so seal can bind
+13:45:15 step 8 RUN python3 plans/core/jobs/jobs.py claim PDF-LEGIBILITY-U1-ravi-CAL1 --by Context-1341
+13:45:15 step 8 EXIT 0 engine claim
+13:45:29 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U1-ravi-CAL1 --output plans/job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/checklist.json
+13:45:29 step 9 EXIT 0 seal
+13:45:42 step 10 RUN write TLDR 20261216-1341.md
+13:45:42 step 10 EXIT 0 TLDR written
+13:45:50 step 11 RUN python3 plans/context/jobcommit.py TLDR-1341 --files instance checklist renders submit TLDR session log --author ravi
+13:45:54 step 11 EXIT 0 jobcommit queued TLDR-1341

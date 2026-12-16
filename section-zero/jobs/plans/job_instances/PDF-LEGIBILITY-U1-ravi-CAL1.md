@@ -89,21 +89,21 @@ deliverables:
 - kind: font_binding
   path: plans/context/units/unit-01/unit-01-APPROVED-v9.pdf
   check: python3 -c "import subprocess,json,sys; out=subprocess.run(['pdffonts','plans/context/units/unit-01/unit-01-APPROVED-v9.pdf'],capture_output=True,text=True).stdout; fonts=sorted({l.split()[0].split('+')[-1]
-    for l in out.splitlines()[2:] if l.strip()}); c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/checklist.json')); mm=c['measure_method']; ok=(fonts==[]) if mm=='render-cap-height'
-    else (bool(fonts) and all(p['lettering_font'] in fonts for p in c['panels'])); print(fonts,mm); sys.exit(0 if ok else 1)"
+    for l in out.splitlines()[2:] if l.strip()}); c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/checklist.json')); mm=c['measure_method']; ok=(fonts==[]) if mm=='render-cap-height' else
+    (bool(fonts) and all(p['lettering_font'] in fonts for p in c['panels'])); print(fonts,mm); sys.exit(0 if ok else 1)"
 - kind: hq_note
   path: plans/hq/inbox_ravi/PDF-LEGIBILITY-U1-ravi-CAL1-submit.md
-  check: python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-LEGIBILITY-U1-ravi-CAL1-submit.md --instance PDF-LEGIBILITY-U1-ravi-CAL1 --keys result,fail_count,verdict && python3
-    -c "import json,re,sys; c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/checklist.json')); n=open('plans/hq/inbox_ravi/PDF-LEGIBILITY-U1-ravi-CAL1-submit.md').read(); f=sum(1 for
-    p in c['panels'] if p['verdict']=='fail'); m=dict(re.findall(r'^(fail_count|verdict):\s*(\S+)\s*$',n,re.M)); sys.exit(0 if m.get('fail_count')==str(f) and m.get('verdict')==('fail' if f else 'pass')
-    else 1)"
+  check: python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-LEGIBILITY-U1-ravi-CAL1-submit.md --instance PDF-LEGIBILITY-U1-ravi-CAL1 --keys result,fail_count,verdict && python3 -c
+    "import json,re,sys; c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/checklist.json')); n=open('plans/hq/inbox_ravi/PDF-LEGIBILITY-U1-ravi-CAL1-submit.md').read(); f=sum(1 for p in
+    c['panels'] if p['verdict']=='fail'); m=dict(re.findall(r'^(fail_count|verdict):\s*(\S+)\s*$',n,re.M)); sys.exit(0 if m.get('fail_count')==str(f) and m.get('verdict')==('fail' if f else 'pass') else
+    1)"
 git_schema: {}
 ab_role: none
 ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U1-ravi-CAL1
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-01 at v13 (queueR279 copy-mint of ravi CAL pins exactly; v13 font/width binding, banned default-sans set) (D31, r-1079): measure smallest hand-lettered balloon
   cap height per page on the Hadi-approved anchor PDF, measure_method render-cap-height, lettering_font raster-hand-lettered; expected verdict PASS recorded at mint; min_caption_px 36 raw 1080p, source
@@ -155,10 +155,10 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-1341
+claimed_at: '2026-12-16T18:45:15+00:00'
+done_at: '2026-12-16T18:45:29+00:00'
+own_minutes: 0.2
 attempts: 0
 writer: Ravi
 reviewer_writer: Noema
@@ -217,9 +217,13 @@ history:
 - 2026-12-16T18:33:51+00:00 PENDING->HELD waiting plans/context/units/unit-01/unit-01-APPROVED-v9.pdf,plans/context/units/unit-01/STAMPS.md
 - 2026-12-16T18:34:08+00:00 HELD->CLAIMABLE anchor sources present in tree at pinned shas (local sync absence only)
 - 2026-12-16T18:42:00+00:00 SUPERSEDED v12->v13 copy of noema side shape (n-2205 ask, TLDR-1337) + STANDARDS pin
+- 2026-12-16T18:45:15+00:00 CLAIMABLE->CLAIMED by Context-1341
+- 2026-12-16T18:45:29+00:00 CLAIMED->RUNNING
+- 2026-12-16T18:45:29+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/checklist.json
 held_since: '2026-12-16T18:33:51+00:00'
 held_count: 1
-kill_at: ''
+kill_at: '2026-12-16T19:05:15+00:00'
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

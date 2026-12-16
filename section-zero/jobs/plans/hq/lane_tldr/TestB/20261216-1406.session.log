@@ -1,0 +1,21 @@
+session_id: testb-worker-202612161406-4b6cd97d
+14:07:07 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?
+14:07:10 step 1 EXIT 0 fetch_exit:0
+14:07:12 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+14:07:12 step 2 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+14:07:16 step 3 RUN ls -t plans/hq/lane_tldr/TestB/*.md | head -6
+14:07:16 step 3 EXIT 0 plans/hq/lane_tldr/TestB/20261216-1356.md
+14:07:20 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1406 --side ravi --claim
+14:07:47 step 4 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED). Review instead (non-maker): ['PDF-LEGIBILITY-U1-ravi-CAL1', 'PDF-LEGIBILITY-U14-noema-R3C']
+14:07:52 step 5 RUN grep -l "picked: none" plans/hq/lane_tldr/TestB/*.md | tail -3; cat plans/hq/lane_tldr/TestB/20261216-1401.md
+14:07:53 step 5 EXIT 0 3. Verify queued TLDR-B1401 landed in fresh git; post end-of-run to team channel and HQ pointer (agent only).
+14:08:04 DECIDE picked none per lane_wake exit 4, review candidates not hand-picked
+14:08:19 step 6 RUN ls plans/core/jobs/*check* 2>/dev/null; python3 -c "
+import re,sys
+t=open(\"plans/hq/lane_tldr/TestB/20261216-1406.md\").read()
+print(t.splitlines()[0])
+print(\"picked none stamps ok:\", bool(re.search(r\"^stamps: handoff-free; claimed none\",t,re.M)))
+"
+14:08:19 step 6 EXIT 0 picked none stamps ok: True
+14:08:24 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1406 "TestB 1406 picked none lane_wake exit 4" --files plans/hq/lane_tldr/TestB/20261216-1406.md plans/hq/lane_tldr/TestB/20261216-1406.session.log --author ravi
+14:08:25 step 7 EXIT 0 2026-12-16 14:08:25 QUEUED TLDR-B1406 catalog/done (rowless): TestB 1406 picked none lane_wake exit 4 (2 files, depth 16)
