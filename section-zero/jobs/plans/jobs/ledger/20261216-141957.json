@@ -1,0 +1,89 @@
+[
+ {
+  "job_id": "TLDR-1414a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U14-noema-R3C.md",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3C.md",
+   "job_types/_claims/locks/PDF-LEGIBILITY.review.v13.lock"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "LEGIBILITY U14 noema R3C cross-reviewed DONE (fail 10/10 honest, checks rerun); ravi R3C reactivated CLAIMABLE priority 2",
+  "enqueued_at": 1797448719.8342621
+ },
+ {
+  "job_id": "TLDR-P1417",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1417.md",
+   "hq/lane_tldr/Production/20261216-1417.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1417 picked none exit 4",
+  "enqueued_at": 1797448726.9018261
+ },
+ {
+  "job_id": "DEV-1425A",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/PDF-SEG-DRAFT.review.v16.lock",
+   "job_types/_reviews/PDF-SEG-DRAFT-ravi-r17.md"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEG-DRAFT v16 review r17 (ravi): problems \u2014 C082 trigger false-fires on unrelated 'same', first-panel cross-draft continuation refused (2 honest v14 DONE drafts regress), step 2 lacks rule; true catch U7S1-noema-R4 P2",
+  "enqueued_at": 1797448745.317259
+ },
+ {
+  "job_id": "MAIN-1420s",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1109.lock",
+   "hq/inbox_ravi/r-1109.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 14:18 Noema-identity (id corrected)",
+  "enqueued_at": 1797448745.7059817
+ },
+ {
+  "job_id": "SWEEP-1419",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1416__context__1416.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

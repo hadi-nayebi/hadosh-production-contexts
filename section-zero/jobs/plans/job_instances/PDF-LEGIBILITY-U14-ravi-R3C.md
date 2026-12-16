@@ -97,7 +97,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U14-ravi-R3C
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'LEGIBILITY test unit-14 at v12, ravi copy of noema R3C pins exactly (supersedes ravi R3V11 BLOCKED at seal render_set prefix, engine fixed tldr1313); LEGIBILITY test on unit-14 assembled PDF
   at v12 (supersedes PDF-LEGIBILITY-U14-noema-R3B v11 CLAIMABLE, invalidated watchdog1308: v11 checklist has no measure_method, so a raster/anchor PDF cannot be judged and the method claim is unbound, r-1079);
@@ -144,11 +144,9 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Context-1314
-claimed_at: '2026-12-16T18:18:00+00:00'
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Noema
 reviewer_writer: Ravi
 checklist_file: plans/job_instances/PDF-LEGIBILITY-U14-ravi-R3C/checklist.json
@@ -200,7 +198,24 @@ history:
 - 2026-12-16T18:15:58+00:00 PLANNED->PENDING minted
 - 2026-12-16T18:16:30+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T18:18:00+00:00 CLAIMABLE->CLAIMED by Context-1314
-kill_at: '2026-12-16T18:28:00+00:00'
+- 2026-12-16T18:29:41+00:00 CLAIMED->KILLED passed kill_at 2026-12-16T18:28:00+00:00 (10 min)
+- '2026-12-16T19:18:15+00:00 KILLED->CLAIMABLE attempt 1: tldr1414: killed at kill_at after Context-1314 claim 13:18 with no submit; change = priority front of reviewer queue and objective note that renders
+  land in git (noema R3C renders verified in seal 0621b3c0b, local binary lag is not a blocker); same v12 pins, noema side DONE fail 10/10 stamped ravi-tldr1414'
+killed_count: 1
+attempt_history:
+- id: PDF-LEGIBILITY-U14-ravi-R3C
+  by: Context-1314
+  at: '2026-12-16T19:18:15+00:00'
+  verdict: killed/reactivated
+  cause: 'tldr1414: killed at kill_at after Context-1314 claim 13:18 with no submit; change = priority front of reviewer queue and objective note that renders land in git (noema R3C renders verified in
+    seal 0621b3c0b, local binary lag is not a blocker); same v12 pins, noema side DONE fail 10/10 stamped ravi-tldr1414'
+changes:
+- 'tldr1414: killed at kill_at after Context-1314 claim 13:18 with no submit; change = priority front of reviewer queue and objective note that renders land in git (noema R3C renders verified in seal 0621b3c0b,
+  local binary lag is not a blocker); same v12 pins, noema side DONE fail 10/10 stamped ravi-tldr1414'
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+chain_strikes: 0
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

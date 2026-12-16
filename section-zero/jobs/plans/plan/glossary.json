@@ -3826,7 +3826,7 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/pdf/PDF-FRESH-CHECK.md",
    "status": "PARTIAL",
-   "evidence": "contract written and cross-reviewed in git; never run",
+   "evidence": "contract v10 landed DEV-1416a (page contract per n-2208, Noema confirm n-2210: segments.json = panel identity only, page truth from ASSEMBLE panel_map+record pinned at mint, cover p1, page = 2 + index//panels_per_page); pdf_fresh_check selftest 110/110 with real-file plants (U8/U10 honest pages pass, segment-index pages refuse); v9 runs U8-ravi-R1/U10-ravi-R2 BLOCKED on the false page contract, reminted CLAIMABLE as PDF-FRESH-CHECK-U8-ravi-R1-R / U10-ravi-R2-R at v10; no sealed v10 run yet",
    "aliases": "",
    "id": "C319"
   },

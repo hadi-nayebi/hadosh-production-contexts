@@ -97,7 +97,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U14-noema-R3C
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test on unit-14 assembled PDF at v12 (supersedes PDF-LEGIBILITY-U14-noema-R3B v11 CLAIMABLE, invalidated watchdog1308: v11 checklist has no measure_method, so a raster/anchor PDF
   cannot be judged and the method claim is unbound, r-1079); min_caption_px 36 raw 1080p pin normalised in check, source = STANDARDS.draft.json V22 label_min_px proposed (not Hadi-stamped, named per v12
@@ -201,9 +201,19 @@ history:
 - 2026-12-16T18:26:54+00:00 CLAIMABLE->CLAIMED by Execute-1319
 - 2026-12-16T18:29:53+00:00 CLAIMED->RUNNING
 - 2026-12-16T18:29:53+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-1319/repo/section-zero/jobs/plans/job_instances/PDF-LEGIBILITY-U14-noema-R3C/checklist.json
+- 2026-12-16T19:17:53+00:00 SUBMITTED->IN_REVIEW by ravi-tldr1414
+- 2026-12-16T19:17:53+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T18:36:54+00:00'
 claimed_head: c27fd287eba96c1ae3663496ca7c39149e2ac035
 seal_output: /home/hatch/workspace/lane-execute-1319/repo/section-zero/jobs/plans/job_instances/PDF-LEGIBILITY-U14-noema-R3C/checklist.json
+reviewed_at: '2026-12-16T19:17:53+00:00'
+review_wait_minutes: 48.0
+review:
+  by: ravi-tldr1414
+  verdict: 'yes'
+  evidence: 'cross-review tldr1414: checklist/pdf_binding/hq_note checks rerun exit 0; renders 1-4 in git seal 0621b3c0b all 390px (local binary sync lag only); pdffonts DejaVuSans, 4pp A4; caption 5.24px@390
+    = 14.5px@1080p < min 36 V22, fail 10/10 honest; fix routes PDF-ASSEMBLE per checklist'
+  at: '2026-12-16T19:17:53+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

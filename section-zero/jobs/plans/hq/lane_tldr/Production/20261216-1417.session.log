@@ -1,0 +1,34 @@
+session_id: prod-20261216-1417-a883aefe
+14:17:36 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+14:17:38 step 1 EXIT 0 exit=0
+14:17:38 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+14:17:38 step 2 EXIT 0 exit=0
+14:17:42 step 3 RUN bash -c ls -t plans/hq/lane_tldr/Production/*.md 2>/dev/null | head -20
+14:17:42 step 3 EXIT 0 exit=0
+14:17:47 DECIDE previous TLDR 1414 has resp, proceed to claim
+14:17:47 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1417 --side ravi --run-kind production --claim
+14:18:01 step 4 EXIT 4 exit=4
+14:18:16 step 5 RUN cat plans/hq/lane_tldr/Production/20261216-1414.md
+14:18:16 step 5 EXIT 0 exit=0
+14:18:40 DECIDE lane_wake exit 4 picked none, stop per body, TLDR MINIMAL
+14:18:40 step 6 RUN bash -c cat > plans/hq/lane_tldr/Production/20261216-1417.md <<EOF
+[LANE TLDR · MINIMAL] Production 1417
+picked: none — lane_wake exit 4: NONE claimable; 6 candidates skipped (side noema != ravi: ASSET-PLAN-U1-noema-R7, PDF-LEGIBILITY-U4-noema-CAL2, ASSET-PLAN-U4-noema-R5, ASSET-PLAN-U2-noema-R6, PDF-LEGIBILITY-U12-noema-R4C; test run, production lane never picks test rounds: PDF-SEG-CONTEXT-U4S1-ravi-CAL); unlocked 0; review-instead: ASSET-PLAN-U1-ravi-R7, ASSET-PLAN-U3-ravi-R8, ASSET-PLAN-U4-ravi-R9, PDF-LEGIBILITY-U1-ravi-CAL1, PDF-LEGIBILITY-U4-ravi-CAL2
+stamps: handoff-free; claimed none · submitted none · own 1.0 min · wall 1.0 min
+injected: none
+checks: 1/1 exit 0
+commit: queued TLDR-P1417
+output: no instance run; TLDR + session log only
+findings: F1 sixth consecutive picked-none Production wake (1402, 1405, 1408, 1411, 1414, 1417): no ravi-side graduated production instance claimable, only noema-side and ravi test-round candidates [L:mint]
+session: RUN 8 · DECIDE 2 · UNCLEAR 0 · BLOCKED 0 · SKIP 0
+worker_session: prod-20261216-1417-a883aefe
+history_read: none injected
+actions:
+1. Review this picked-none wake (OPS-LANE-RESPOND): say why nothing was claimable for ravi Production and whether it is a mint fault (sixth consecutive picked-none wake); route F1 and the review-instead / noema-side candidates as appropriate, with needs_mint if the production pool is starved for ravi.
+EOF
+cat plans/hq/lane_tldr/Production/20261216-1417.md
+14:18:40 step 6 EXIT 0 exit=0
+14:18:45 step 7 RUN bash -c grep -c "^picked:" plans/hq/lane_tldr/Production/20261216-1417.md; grep -E "^(stamps|checks|commit|session|worker_session):" plans/hq/lane_tldr/Production/20261216-1417.md; head -1 "$0" plans/hq/lane_tldr/Production/20261216-1417.session.log
+14:18:45 step 7 EXIT 0 exit=0
+14:18:45 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1417 Production 1417 picked none exit 4 --files plans/hq/lane_tldr/Production/20261216-1417.md plans/hq/lane_tldr/Production/20261216-1417.session.log --author ravi
+14:18:46 step 8 EXIT 0 exit=0
