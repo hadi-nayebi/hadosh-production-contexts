@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-1751d",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1252.lock",
+   "hq/inbox_ravi/_alloc/r-1253.lock",
+   "hq/inbox_ravi/r-1252.md",
+   "hq/inbox_ravi/r-1253.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 17:53 throughput yes + 17:56 TLDR-flaw-visibility ruling (main missed same-turn share)",
+  "enqueued_at": 1797461851.813856
+ },
+ {
+  "job_id": "TLDR-1754",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1754-resp.md",
+   "hq/lane_tldr/Context/20261216-1754-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1754",
+  "enqueued_at": 1797461852.593888
+ },
+ {
+  "job_id": "TLDR-B1756",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1756.md",
+   "hq/lane_tldr/TestB/20261216-1756.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1756 picked none exit 4",
+  "enqueued_at": 1797461878.7138875
+ }
+]

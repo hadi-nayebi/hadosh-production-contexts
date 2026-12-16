@@ -1,0 +1,15 @@
+session_id: cbd76482-7b43-4b92-bdd6-d41351e9909a
+17:56:46 step 1 RUN cd ~/workspace/section-zero/polish && date; ls plans/job_types/ops/OPS-LANE-TLDR.md; env session check
+17:56:46 step 1 EXIT 0 stamp 20261216-1756, type file present, session id from JARVIS_SESSION_ID
+17:57:00 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md (v11)
+17:57:00 step 2 EXIT 0 read type v11; stamps require handoff-free prefix
+17:57:00 step 3 RUN git fetch muse/sz-jobs; ls previous TestB TLDR/resp
+17:57:06 step 3 EXIT 0 fresh head 61b76e328647; previous 1752 TLDR+resp present
+17:57:06 step 4 RUN cat previous 1752 TLDR and resp
+17:57:10 step 4 EXIT 0 previous 1752 paired with resp accept/pass
+17:57:10 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1756 --side ravi --claim
+17:57:50 step 5 EXIT 4 NONE claimable, 4 candidates SKIPPED side noema != ravi, blocked own PDF-FRESH-CHECK-U8-ravi-R1, review-instead ASSET-ADOPT-U1T-ravi-R3/ASSET-ADOPT-U4-ravi-T2/ASSET-PLAN-U1-noema-R16
+17:57:50 DECIDE picked none per exit 4, stop, TLDR MINIMAL none/none stamps
+17:57:50 step 6 RUN write TLDR 20261216-1756.md and run OPS-LANE-TLDR v11 deliverable-1 check
+17:57:57 step 6 EXIT 0 TLDR written, deliverable-1 check exit 0 (1/1)
+17:57:57 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1756 "TestB 1756 picked none exit 4" --files plans/hq/lane_tldr/TestB/20261216-1756.md plans/hq/lane_tldr/TestB/20261216-1756.session.log --author ravi
