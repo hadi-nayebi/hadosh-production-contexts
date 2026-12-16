@@ -1,0 +1,13 @@
+session_id: ctx-worker-20261216-1359-a1
+13:59:15 step 1 RUN git fetch + read OPS-LANE-TLDR type
+13:59:40 step 1 EXIT 0 fetched, OPS-LANE-TLDR v11 read
+13:59:40 step 2 RUN ls lane_tldr/Context tail
+13:59:50 step 2 EXIT 0 previous 1356 paired with resp
+14:00:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1359 --side ravi --claim
+14:00:11 step 3 EXIT 4 NONE claimable, 4 candidates skipped side noema != ravi, blocked own PDF-FRESH-CHECK-U10-ravi-R2
+14:00:15 step 4 RUN grep picked-none example + write TLDR
+14:00:30 step 4 EXIT 0 TLDR written
+14:00:30 step 5 RUN OPS-LANE-TLDR v11 deliverable-1 check on TLDR
+DECIDE picked none per exit 4, no hand choice
+14:00:45 step 5 EXIT 0 deliverable-1 check pass
+14:00:45 step 6 RUN python3 plans/context/jobcommit.py TLDR-1359 commit TLDR+log --author ravi

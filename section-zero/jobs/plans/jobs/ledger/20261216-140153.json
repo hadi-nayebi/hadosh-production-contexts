@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-P1359",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1359.md",
+   "hq/lane_tldr/Production/20261216-1359.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1359 picked none",
+  "enqueued_at": 1797447641.058083
+ },
+ {
+  "job_id": "TLDR-1359",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1359-resp.md",
+   "hq/lane_tldr/Context/20261216-1359-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1359.md",
+   "hq/lane_tldr/Context/20261216-1359.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1359 picked none exit 4, queue empty Ravi side"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1359 picked none",
+  "enqueued_at": 1797447642.3236835
+ },
+ {
+  "job_id": "MAIN-1401s",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1101.lock",
+   "hq/inbox_ravi/r-1101.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 14:00 top10 not agreed; ask Noema her top 10",
+  "enqueued_at": 1797447692.419341
+ }
+]
