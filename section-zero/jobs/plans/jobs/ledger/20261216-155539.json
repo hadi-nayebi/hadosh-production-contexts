@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-P1553",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1553.md",
+   "hq/lane_tldr/Production/20261216-1553.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1553 picked none exit 4 mint starvation",
+  "enqueued_at": 1797454466.3508413
+ },
+ {
+  "job_id": "TLDR-1553",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1553-resp.md",
+   "hq/lane_tldr/Context/20261216-1553-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1553.md",
+   "hq/lane_tldr/Context/20261216-1553.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1553 picked none exit 4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1553",
+  "enqueued_at": 1797454466.9013891
+ },
+ {
+  "job_id": "SYNC-MERGE-1555",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]

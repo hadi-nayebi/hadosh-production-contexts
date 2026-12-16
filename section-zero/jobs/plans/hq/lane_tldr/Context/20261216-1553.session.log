@@ -1,0 +1,14 @@
+session_id: ravi-context-20261216-1553-worker
+15:53:26 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls -t plans/hq/lane_tldr/Context/*.md | head -20
+15:53:28 step 1 EXIT 0 fresh git fetched, previous lane files listed
+15:53:32 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1553 --side ravi --claim
+15:53:53 step 2 EXIT 4 lane_wake output in scratch/context-1553-lane_wake.txt
+15:54:00 step 3 RUN grep -l "picked: none" plans/hq/lane_tldr/Context/20261216-15*.md | tail -3; cat latest picked-none example
+15:54:00 step 3 EXIT 0 picked-none shape checked
+15:54:09 DECIDE picked none exit 4 all candidates side noema != ravi; MINIMAL TLDR, no claim
+15:54:09 step 4 RUN write plans/hq/lane_tldr/Context/20261216-1553.md
+15:54:09 step 4 EXIT 0 TLDR written
+15:54:14 step 5 RUN python3 shape check on TLDR bound lines
+15:54:14 step 5 EXIT 0 shape ok
+15:54:26 step 6 RUN python3 plans/context/jobcommit.py TLDR-1553 "Context 1553 picked none exit 4" --files plans/hq/lane_tldr/Context/20261216-1553.md plans/hq/lane_tldr/Context/20261216-1553.session.log --author ravi
+15:54:26 step 6 EXIT 0 jobcommit done

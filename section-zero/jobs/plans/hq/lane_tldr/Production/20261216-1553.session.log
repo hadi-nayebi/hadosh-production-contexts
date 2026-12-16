@@ -1,0 +1,15 @@
+session_id: prod-1553-2fa579768fb14cf7
+15:53:15 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py && mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch
+15:53:15 step 1 EXIT 0 20261216-1553 EST, type and picker present
+15:53:20 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md (v11) + plans/AGENTS.md + plans/job_types/AGENTS.md
+15:53:20 step 2 EXIT 0 worker layer rules read
+15:53:30 step 3 RUN ls -t plans/hq/lane_tldr/Production/ | head -20
+15:53:30 step 3 EXIT 0 previous wake 1550 has paired -resp.md, no missing response
+15:53:40 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:53:42 step 4 EXIT 0 FETCH_HEAD b101a436027263dbf4f817bfd945f5f1f9aac471
+15:53:45 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1553 --side ravi --run-kind production --claim
+15:54:05 step 5 EXIT 4 NONE claimable; 16 candidates skipped side noema != ravi; unlocked 0, running own none, blocked own none
+15:54:05 DECIDE exit 4 per body step 1: TLDR MINIMAL picked none, stamps none/none, stop; no instance run, no seal
+15:54:10 step 6 RUN cat plans/hq/lane_tldr/Production/20261216-1550.md (picked-none shape check)
+15:54:10 step 6 EXIT 0 same 16 skipped candidates and F1 starvation as 1550
+15:54:15 step 7 RUN write plans/hq/lane_tldr/Production/20261216-1553.md + 20261216-1553.session.log, then jobcommit TLDR-P1553
