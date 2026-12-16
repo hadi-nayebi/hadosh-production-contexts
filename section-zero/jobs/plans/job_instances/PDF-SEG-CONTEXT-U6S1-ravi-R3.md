@@ -69,7 +69,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S1-ravi-R3
 type_version: 9
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Job 2 round 3 (star 3 / graduation attempt) on PDF-SEG-CONTEXT v9: context pack Unit 6 S1, same canonical input as round 2 (segments bbac75a0); Ravi side, Context worker'
 source:
@@ -109,8 +109,17 @@ history:
 - 2026-12-16T03:43:05+00:00 CLAIMABLE->CLAIMED by ravi-context
 - 2026-12-16T03:43:32+00:00 CLAIMED->RUNNING
 - 2026-12-16T03:43:32+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R3/context_pack.md
+- 2026-12-16T03:51:37+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T03:51:37+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T04:03:05+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R3/context_pack.md
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'queueR100 cross-review: sample 5 pack claims vs locked transcript+segments 0/5 wrong (S1 B057/B058 P1/P2, B057 map limit, B058 home-vs-patrol, B056 hinge, purpose composite/B060-edit outside
+    S1); D2 note PASS exit 0; D1 context exit 1 on cite resolution only (no clone on this VM), all 3 cited paths blob-equal pinned bbac75a0/63f7522f/903f9070 in fresh tree 138c960d; same canonical input
+    as Noema round3'
+  at: '2026-12-16T03:51:37+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
