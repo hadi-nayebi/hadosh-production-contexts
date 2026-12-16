@@ -1,0 +1,17 @@
+session_id: execute-0616-0d203e6c2bdf8021
+RUN cp -a lane-execute-0610/repo to lane-execute-0616/repo exit 0 (ownership warnings only)
+RUN sync.py head c04b7211164dd1479f5c749bc0f5aa4cacd1e155 fetch 13 changed-only exit 0; five sync-set files present, HQ.json valid, team_post PLANS relative
+RUN read OPS-LANE-TLDR v11 + OPS-LANE-RESPOND v9 + lanes.noema.yaml Execute=builder + prev 0613 TLDR/resp accept exit 0
+DECIDE body said v10, fresh type v11 governs, name v11 in TLDR; previous pair complete, pick allowed
+RUN lane_wake.py --lane Execute --worker Execute-0616 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U11S1P1-noema-PROD kill_at 2026-12-16T11:29:12+00:00 standards transcript,visual injected whole
+RUN read claimed instance front matter + type body exit 0; sources draft/brief/prompt absent locally in narrow sync
+RUN fetch_sources.py exit 0 fetched draft.json/briefs/P1.txt/briefs/P1.prompt.txt blob shas match pinned source shas; history files already local
+RUN read brief/prompt/draft P1 record + HISTORY files U6S1P2 noema/ravi + 0428 TLDR/resp/session log exit 0
+DECIDE 0428 lesson: verify single claimed_by, no-text pixels viewed, shas bound, one commit together
+RUN media.image_gen 1920x1080 from P1.prompt.txt content exit 0 seed_or_id 0eb07f24-5e47-4299-bc72-51201acb6c8c; viewed pixels no text, warm point left, token map centre-left, open dark right, boat with converging arrows
+RUN convert webp to P1.png + write P1.provenance.txt + submit note exit 0 image_sha abf436c46a10ff8e4abe79962fe7fa623f448db8965a31faf140d8ade76d6c26 prompt_sha 8e693d1c49ec960d0aa7376579321c7c8ffa6acf925d5f47fca5fd191832ff8c
+RUN deliverable check 1 dims/content/still-ext exit 0; check 2 jq/record-sha-full x2/provenance/awk x2 exit 0; check 3 container note exit 0
+RUN jobs.py seal PDF-PANEL-IMAGE-U11S1P1-noema-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U11S1P1-noema-PROD/P1.png exit 0 lifecycle SUBMITTED own 2.2
+RUN write TLDR 20261216-0616.md + session log exit 0
+RUN OPS-LANE-TLDR v11 deliverable checks report_file plans/hq/lane_tldr/Execute/20261216-0616.md lane Execute (see push log)
+RUN commit instance+P1.png+provenance+submit note+TLDR+session log one commit + readback byte-identical (see push log)

@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U11S1P1-noema-PROD
+result: P1.png 1920x1080 generated from P1.prompt.txt (dark void, warm glowing point left holding focus, dim map of small glowing points centre-left sliding left, open dark space widening right, small boat outline with converging direction arrows centre-right, unlabelled axes, no text/letters/numbers/balloons/captions; pixels viewed before sealing); image_sha abf436c46a10ff8e4abe79962fe7fa623f448db8965a31faf140d8ade76d6c26 prompt_sha 8e693d1c49ec960d0aa7376579321c7c8ffa6acf925d5f47fca5fd191832ff8c
