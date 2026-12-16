@@ -1,0 +1,9 @@
+session_id: prod-worker-20261216-0359-7a41
+03:59:38 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+03:59:48 step 1 EXIT 0 91739cc87
+03:59:48 DECIDE previous Production TLDR 0356 picked none and its -resp is present, so claim allowed
+03:59:48 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0359 --side ravi --run-kind production --claim
+04:00:44 step 2 EXIT 4 NONE claimable, every candidate SKIPPED (9 production post-graduation bump + 1 test run)
+04:00:56 step 3 RUN python3 ~/workspace/scratch/check0359.py
+04:01:02 step 3 EXIT 0 1 tldr exit 1; 2 instance exit 0
+04:01:02 step 4 RUN python3 plans/context/jobcommit.py TLDR-P0359 'Production 0359 picked none lane_wake exit 4' --files plans/hq/lane_tldr/Production/20261216-0359.md plans/hq/lane_tldr/Production/20261216-0359.session.log --author ravi

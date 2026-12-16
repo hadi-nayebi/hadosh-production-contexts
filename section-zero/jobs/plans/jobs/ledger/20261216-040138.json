@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "MAIN-0400a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-975.lock",
+   "hq/inbox_ravi/_alloc/r-976.lock",
+   "hq/inbox_ravi/r-976.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-975 more-tests note + MORE_TESTS_0359; r-976 Hadi 03:57 share",
+  "enqueued_at": 1797411625.2760882
+ },
+ {
+  "job_id": "TLDR-P0359",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0359.md",
+   "hq/lane_tldr/Production/20261216-0359.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0359 picked none lane_wake exit 4",
+  "enqueued_at": 1797411668.4840798
+ },
+ {
+  "job_id": "SWEEP-0401",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U9S1P2-ravi-CONF-R-submit.md",
+   "hq/lane_tldr/Production/20261216-0356-resp.md",
+   "hq/team_ravi/production-20261216-0359__production__0359.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
