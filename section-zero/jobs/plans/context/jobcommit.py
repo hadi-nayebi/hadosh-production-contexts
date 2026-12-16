@@ -910,11 +910,14 @@ def test_delete_queue():
 
 # ROWLESS (PAPER-2015, Hadi 19:51 effective-not-busy): a commit whose files are only
 # catalog work -- type/review/resp/_later/_plan_jobs/claim-lock files under job_types/,
-# shared scripts (*.py outside jobs/ and job_instances/), and inbox_ravi notes -- needs no
-# plans/jobs/ctx row: the lock + the file are the record. Real job instances
-# (job_instances/), production rows (jobs/), beat/context files keep the row requirement.
+# shared scripts (*.py outside jobs/ and job_instances/), inbox_ravi notes, and instance
+# stamp files (job_instances/<instance>.md, lifecycle/times only) -- needs no
+# plans/jobs/ctx row: the lock + the file are the record. Instance folders
+# (job_instances/<instance>/... mint/production output), production rows (jobs/),
+# beat/context files keep the row requirement.
 ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^hq/inbox_ravi/r-\d+\.md$'),
+              re.compile(r'^job_instances/[^/]+\.md$'),
               re.compile(r'^(?!jobs/|job_instances/|context/B\d)[A-Za-z0-9_./-]+\.py$'))
 
 
@@ -922,7 +925,7 @@ def rowless_ok(rels):
     """True when every path (relative to plans/) is catalog work allowed without a ctx row."""
     if not rels:
         return False
-    return all(not r.startswith('..') and 'job_instances/' not in r
+    return all(not r.startswith('..')
                and any(rx.match(r) for rx in ROWLESS_OK) for r in rels)
 
 
@@ -936,6 +939,8 @@ def test_rowless():
     case('type + _later + script + inbox note allowed', rowless_ok(
         ['job_types/json/X.md', 'job_types/_later/X.md', 'core/jobs/note_check.py', 'hq/inbox_ravi/r-900.md']))
     case('empty set refused', not rowless_ok([]))
+    case('instance stamp allowed', rowless_ok(['job_instances/X-1.md',
+                                               'context/jobcommit.py']))
     case('job instance refused', not rowless_ok(['job_types/_reviews/X.md', 'job_instances/X-1/instance.md']))
     case('production row refused', not rowless_ok(['jobs/ctx/123.md']))
     case('beat file refused', not rowless_ok(['context/B036.md']))

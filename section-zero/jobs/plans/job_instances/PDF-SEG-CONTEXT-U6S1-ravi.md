@@ -67,7 +67,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S1-ravi
 type_version: 7
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: ''
 objective: Context pack for Unit 6 segment 1 (B057-B059) from Ravi job 1 segments (first-run job 2)
 source:
@@ -94,10 +94,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: ravi-context
+claimed_at: '2026-12-16T01:12:22+00:00'
+done_at: '2026-12-16T01:13:10+00:00'
+own_minutes: 0.8
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -105,6 +105,7 @@ history:
 - 2026-12-16T01:13:00+00:00 PLANNED->PENDING minted
 - 2026-12-16T01:13:04+00:00 PENDING->HELD waiting PDF-SEGMENT-U6-ravi
 - 2026-12-16T01:20:35+00:00 HELD->CLAIMABLE inputs ready
+- 2026-12-16T01:29:00+00:00 CLAIMABLE->DONE paperwork close: pack written 20:12:45 EST, D1/D2 exit 0 20:13:10 EST, cross-review PASS; claimed_at is first claim attempt (refused HELD), own_minutes claim-attempt->checks; divergence: pack unit U6 vs Noema unit-06, PDF-SEG-CONTEXT has no canonical pin (finding for next version, pack not edited)
 held_since: '2026-12-16T01:13:04+00:00'
 held_count: 1
 ---

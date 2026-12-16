@@ -67,8 +67,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S1-noema
 type_version: 7
-lifecycle: HELD
-held_on: PDF-SEGMENT-U6-noema
+lifecycle: DONE
+held_on: ''
 objective: Context pack for Unit 6 segment 1 (B057-B058) from Noema job 1 segments (first-run job 2)
 source:
 - path: plans/job_instances/PDF-SEGMENT-U6-noema/segments.json
@@ -94,15 +94,16 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
+claimed_by: noema-wake2013
 claimed_at: ''
-done_at: ''
+done_at: '2026-12-16T01:17:00+00:00'
 own_minutes: ''
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
 history:
 - 2026-12-16T01:17:00+00:00 PLANNED->HELD waiting PDF-SEGMENT-U6-noema DONE stamp (cross-review PASS r-873, engine stamp pending)
+- 2026-12-16T01:29:00+00:00 HELD->DONE paperwork close: pack written 20:17 EST, checks PASS, cross-review PASS; claimed_at/own_minutes not recorded (no claim, start not stamped) so left blank; divergence: pack unit unit-06 vs Ravi U6, PDF-SEG-CONTEXT has no canonical pin (finding for next version, pack not edited)
 held_since: '2026-12-16T01:17:00+00:00'
 held_count: 1
 ---

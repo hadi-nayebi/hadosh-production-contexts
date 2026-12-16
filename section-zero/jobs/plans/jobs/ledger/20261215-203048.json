@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "TLDR-2030j",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-noema.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "job 2 proven paperwork: rowless instance stamps + both PDF-SEG-CONTEXT instances DONE",
+  "enqueued_at": 1797384586.6065161
+ }
+]
