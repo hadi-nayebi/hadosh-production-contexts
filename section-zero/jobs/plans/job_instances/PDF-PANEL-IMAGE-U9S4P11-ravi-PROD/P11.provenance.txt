@@ -1,7 +1,7 @@
-prompt: plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P11.prompt.txt (stable prompt verbatim, 1920x1080, 2 tries)
+prompt: plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P11.prompt.txt (stable prompt verbatim, 1920x1080, attempt 2 this wake after upstream single-frame prompt fix; attempt 1 squiggle marks on cluster cards, prior triptych replaced)
 model: Muse media.image_gen (image model, no model name exposed to worker)
-seed_or_id: 313d4c28-8697-4a02-ba60-97833ca68ae7
+seed_or_id: 234a2495-e103-4e64-acd3-a28f875f6a80
 plan_row: PDF-PANEL-IMAGE-U9S4P11-ravi-PROD
 cite: plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P11.txt
-prompt_sha: 43fa2e8d965ad1eea790b2afd11e51956e3cfa3c14ed6336c7de7c658750935a
-image_sha: 7a8b51b5d7b8bdfbc2f067aae0cbd394b6e5b369c3c4e6ef0f88e9ba553ee370
+prompt_sha: d7ff3ed90d77ddf0bc69264355d60e6b6f82c79fcf457911aae97f5aba441b36
+image_sha: bafab0b4b75f251e861d2d8a2d3f2b3ce87445035974b02db23afbfe2ad7fc67

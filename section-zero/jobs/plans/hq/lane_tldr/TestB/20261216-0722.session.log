@@ -1,0 +1,26 @@
+session_id: testb-20261216-0722-020d0ca4
+07:22:41 DECIDE stamp 0722 worker session testb-20261216-0722-020d0ca4; prior TLDR 0718 resp pending one wake only, proceed per OPS-LANE-TLDR do_not_pick (>1 wake)
+07:23:00 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%h %ci %s" FETCH_HEAD
+07:23:05 step 1 EXIT 0 baa6cecab batch 07:22:26
+07:23:06 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0722 --side ravi --claim
+07:23:12 step 2 EXIT 0 CLAIMED PDF-PANEL-IMAGE-U9S4P11-ravi-PROD kill 12:33 UTC
+07:23:13 step 3 RUN cat instance + history files + brief/prompt
+07:23:20 step 3 EXIT 0 brief single full-frame blank cards between arrow clusters; existing P11 is blocked triptych attempt, prompt changed
+07:23:25 step 4 RUN media.image_gen prompt verbatim from P11.prompt.txt size 1920x1080
+07:24:30 step 4 EXIT 0 generated webp 1920x1080
+07:24:31 step 5 RUN convert webp to P11.png and view
+07:25:10 step 5 EXIT 0 viewed: single frame blank centre+travelling cards warm glow arrow clusters, but squiggle marks on cluster cards vs brief every surface blank
+07:25:11 DECIDE retry once verbatim (skill: composition reject retry once, never re-prompt)
+07:25:12 step 6 RUN media.image_gen prompt verbatim retry
+07:25:50 step 6 EXIT 0 retry generated, converted to P11.png, viewing
+07:26:00 step 7 RUN write provenance+submit, seal via jobs.py
+07:26:10 step 8 RUN 3 instance deliverable checks
+07:26:20 step 8 EXIT 0 checks 3/3 instance
+07:26:21 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U9S4P11-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U9S4P11-ravi-PROD/P11.png
+07:26:30 step 9 EXIT 0 seal SUBMITTED own 2.6
+07:26:31 step 10 RUN write TLDR 20261216-0722.md
+07:26:32 step 10 EXIT 0 TLDR written
+07:26:33 step 11 RUN OPS-LANE-TLDR v11 deliverable checks with report_file/lane substituted
+07:26:42 step 11 EXIT 0 OPS checks tldr 0 instance 0 (5/5 total)
+07:26:43 step 12 RUN python3 plans/context/jobcommit.py TLDR-B0722 "TestB 0722 PDF-PANEL-IMAGE-U9S4P11 SUBMITTED" --files plans/job_instances/PDF-PANEL-IMAGE-U9S4P11-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U9S4P11-ravi-PROD/P11.png plans/job_instances/PDF-PANEL-IMAGE-U9S4P11-ravi-PROD/P11.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U9S4P11-ravi-PROD-submit.md plans/hq/lane_tldr/TestB/20261216-0722.md plans/hq/lane_tldr/TestB/20261216-0722.session.log --author ravi
+07:26:50 step 12 EXIT 0 jobcommit queued TLDR-B0722
