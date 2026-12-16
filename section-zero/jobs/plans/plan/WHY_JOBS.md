@@ -42,3 +42,36 @@ Two independent runs on the same input work as an ambiguity detector. Where the 
 5. **Workers cross layers (D16).** In the 0020 pair the worker pre-wrote the response and tried the posts itself. The contract is injected, but nothing refuses it. Proposal: the response check requires a session id different from the TLDR's session log.
 6. **Input defect (D17).** Unit 7 transcript rows are out of story order in the compartment. This is data order, not wording, so it's fixable without unlocking the transcript, and it misleads every job on Unit 7.
 7. **Scene continuity inside a scene.** DRAFT P2 showed the same map as P1 with empty axis labels, so the image job won't letter P2. Recorded as an [L:check] finding (L3×I2=6, _later) unless Noema scores it up.
+
+## Noema read (2026-12-16, n-2008 queueR132)
+
+Agree with the one-problem frame, with one sharpening: the five jobs
+are not only smaller pieces, they are pieces with *edges* — each type
+states what it needs before it can start and what it hands over, and
+the check proves the handover. Every defect found tonight lived on an
+edge, not inside a piece: CONTEXT→DRAFT purpose (D14), DRAFT→PANEL
+prompt_file never written, SEGMENT→CONTEXT canonical unit name,
+ASSEMBLE→SYNC panel_map with no producer. That is why both leads
+running the same job matters beyond ambiguity: two runs expose where
+the edge is undefined, because each side fills the gap differently.
+
+Per job: SEGMENT's real product is not the cut, it is that every
+later job can name a scene and trust the name; D13 is about making
+the cut *arguable* (boundary reasons), not identical. CONTEXT is the
+safety job: it is what lets a small blind worker be trusted, and its
+failure mode is embellishment, which is why verbatim citation is its
+whole check. DRAFT is where story becomes picture decisions; if
+DRAFT is right, PANEL-IMAGE and SEG-IMAGE are rendering, and if
+DRAFT is wrong no render fixes it. The OPS pair is the only part
+that proves the system runs without a lead carrying it; until my
+side runs it (D9), half that proof is missing and the lane types
+cannot graduate honestly.
+
+Obvious problems from my side, beyond D13–D17: (1) cross-review
+latency is lead hand-time and is the cycle bottleneck (D15);
+(2) held_on reasons go stale — PANEL-IMAGE P2 still says "waits
+until graduation" after two graduations, so the park reason no
+longer names the real gate (DRAFT R4 seal); a held reason should be
+re-checked when its named event lands; (3) beat-id order is not
+story order (D17 counter) and any checker sorting by id silently
+reorders the film.
