@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "MAIN-0345a",
+  "author": "ravi",
+  "files": [
+   "job_types/lanes/lanes.ravi.yaml"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "lanes.ravi: TestB second test lane in Reviews chat (Hadi 03:41 capacity)",
+  "enqueued_at": 1797410771.7321265
+ },
+ {
+  "job_id": "LIAISON-0343",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-0345__liaison__0345.md",
+   "hq/team_ravi/liaison-20261216-0346__liaison__0346.md",
+   "jobs/ctx/LIAISON-0343.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison sweep n-2049..2059 brief n-2057..2059",
+  "enqueued_at": 1797410773.6544979
+ }
+]
