@@ -61,6 +61,16 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    ctx-lane-20261216-0450-resp and fwd-lane-20261216-0448-resp landed at
    head and hq_append refused every later pointer (Execute 0449).
    Content required (missing = refused unproven). Ravi mirrors in jobcommit.
+11. Claim-lock landing (queueR208, watchdog0538/0543 v2 plants 14/14):
+   a manifest carrying job_types/_claims/locks/<TYPE>.<kind>.v<N>.lock
+   must carry content matching the filename (type/kind/version, lead in
+   {ravi,noema}, non-empty stream, tz-aware at not >2min future);
+   overwriting a lock already in the tree is refused while the existing
+   holder is within the 30min TTL and is not the same lead/stream --
+   expired takeover and same-holder re-land pass; overwrite without the
+   existing content given is refused unproven. .released-/.expired-
+   records are create-only; .lock.takeover* mutexes never commit.
+   Ravi mirrors in jobcommit.
 Usage:
   batch_gate.py --manifest manifest.json [--tree-file tree.json]
   batch_gate.py --selftest
@@ -69,7 +79,7 @@ tree.json shape: {"entries": [{"path": ...}]} (queue sync shape), or
 {"tree": [...]} (GitHub), or a bare list. Without a tree, resp paths are
 refused outright (existence unproven = not create-only-safe).
 """
-import json, re, sys
+import datetime as dt, json, re, sys
 
 RESP_RX = re.compile(r"(^|/)job_types/_reviews/[^/]+-(noema|ravi)-resp\d+\.md$")
 # queueR152: alloc lock path is a pure function of lead+id; create-only like
@@ -82,8 +92,59 @@ RESP_KEYS = ("picked", "tldr_commit", "agent_session", "session_log")
 INSTANCE_RX = re.compile(r"(^|/)plans/job_instances/[^/]+\.md$")
 INSTANCE_OUTPUT_RX = re.compile(r"^(.*/)plans/job_instances/([^/]+)/.+$")
 SUBMIT_RX = re.compile(r"^(.*/)plans/hq/inbox_(?:noema|ravi)/(.+)-submit\.md$")
+# queueR208 rule 11: claim-lock landing (watchdog0538/0543/0628 defect:
+# a live _claims lock could be silently overwritten by any manifest --
+# claim.py checks at take time, nothing checked at landing).
+CLAIM_RX = re.compile(r"(^|/)job_types/_claims/locks/([^/]+)\.(review|fix)\.v(\d+)\.lock$")
+CLAIM_SUF_RX = re.compile(r"(^|/)job_types/_claims/locks/[^/]+\.(review|fix)\.v\d+\.lock\.(released|expired)-")
+CLAIM_TAKEOVER_RX = re.compile(r"(^|/)job_types/_claims/locks/[^/]+\.lock\.takeover")
+CLAIM_TTL_MIN = 30; CLAIM_SKEW_MIN = 2.0
+def _claim_age(oi, now):
+    try: a = (now - dt.datetime.fromisoformat(oi["at"])).total_seconds() / 60
+    except Exception: return float("inf")
+    return float("inf") if a < -CLAIM_SKEW_MIN else max(a, 0.0)
+def _claim_new_errs(p, m, txt, now):
+    try: ni = json.loads(txt or "")
+    except Exception: return [f"claim lock content unparseable: {p}"], {}
+    errs = []
+    if (ni.get("type"), ni.get("kind"), ni.get("version")) != (m.group(2), m.group(3), int(m.group(4))):
+        errs.append(f"claim lock content type/kind/version != filename: {p}")
+    if ni.get("lead") not in ("ravi", "noema") or not str(ni.get("stream") or "").strip():
+        errs.append(f"claim lock content lead/stream invalid: {p}")
+    try:
+        at = dt.datetime.fromisoformat(ni["at"])
+        if at.tzinfo is None: errs.append(f"claim lock at not tz-aware: {p}")
+        elif (now - at).total_seconds() / 60 < -CLAIM_SKEW_MIN:
+            errs.append(f"claim lock at future beyond skew: {p}")
+    except Exception: errs.append(f"claim lock at unparseable: {p}")
+    return errs, ni
+def claim_errs(paths, existing, contents, existing_contents=None, now=None):
+    now = now or dt.datetime.now(dt.timezone.utc); errs = []
+    for p in paths:
+        if not isinstance(p, str): continue
+        if CLAIM_TAKEOVER_RX.search(p):
+            errs.append(f"claim takeover mutex must never be committed: {p}"); continue
+        if CLAIM_SUF_RX.search(p):
+            if existing is None: errs.append(f"claim release create-only unproven (no tree): {p}")
+            elif p in existing: errs.append(f"claim release already exists, create-only: {p}")
+            continue
+        m = CLAIM_RX.search(p)
+        if not m: continue
+        ne, ni = _claim_new_errs(p, m, (contents or {}).get(p), now); errs += ne
+        if existing is None or p not in existing: continue
+        old = (existing_contents or {}).get(p)
+        if old is None:
+            errs.append(f"claim lock overwrite unproven (no existing content): {p}"); continue
+        try: oi = json.loads(old)
+        except Exception: oi = {}
+        same = bool(oi.get("lead") and oi.get("stream")) and \
+            (oi.get("lead"), oi.get("stream")) == (ni.get("lead"), ni.get("stream"))
+        age = _claim_age(oi, now)
+        if age <= CLAIM_TTL_MIN and not same:
+            errs.append(f"claim lock held by {oi.get('lead')}/{oi.get('stream')} age {age:.1f}min <= TTL: {p}")
+    return errs
 
-def validate(paths, existing=None, contents=None):
+def validate(paths, existing=None, contents=None, existing_contents=None, now=None):
     errs = []
     for p in paths:
         if not isinstance(p, str) or not p:
@@ -167,6 +228,7 @@ def validate(paths, existing=None, contents=None):
                 if msgs is not None:
                     if not isinstance(msgs, list):
                         errs.append(f"HQ.json messages is not a list: {p}")
+    errs += claim_errs(paths, existing, contents, existing_contents, now)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -300,7 +362,22 @@ def selftest():
     assert validate([tldr8], set(), {tldr8: "picked: none \u2014 exit 3\nstamps: handoff-free; claimed none \u00b7 submitted none\n"}) == []; ok += 1
     assert validate([tldr8], {tldr8}, {tldr8: seal8}) == []; ok += 1  # existing TLDR exempt
     assert validate([tldr8], set()); ok += 1                          # no content unproven
-    print(f"batch_gate selftest {ok}/53 PASS"); return 0
+    cp = "section-zero/jobs/plans/job_types/_claims/locks/PDF-SEG-IMAGE.review.v11.lock"
+    cnow = dt.datetime(2026, 12, 16, 10, 45, tzinfo=dt.timezone.utc)
+    def CL(lead, stream, at): return json.dumps({"type": "PDF-SEG-IMAGE", "kind": "review", "version": 11, "lead": lead, "stream": stream, "at": at})
+    cmine = CL("noema", "w208", "2026-12-16T10:45:00+00:00")
+    clive = CL("ravi", "s1", "2026-12-16T10:40:00+00:00")
+    cdead = CL("ravi", "s1", "2026-12-16T09:00:00+00:00")
+    assert validate([cp], set(), {cp: cmine}, now=cnow) == []; ok += 1                    # fresh lock ok
+    assert validate([cp], {cp}, {cp: cmine}, {cp: clive}, cnow); ok += 1                 # live overwrite refused
+    assert validate([cp], {cp}, {cp: cmine}, {cp: cdead}, cnow) == []; ok += 1           # expired takeover ok
+    assert validate([cp], {cp}, {cp: cmine}, None, cnow); ok += 1                        # unproven refused
+    assert validate([cp], {cp}, {cp: clive}, {cp: clive}, cnow) == []; ok += 1           # same holder ok
+    assert validate([cp], set(), {cp: "not json"}, now=cnow); ok += 1                    # garbage refused
+    assert validate([cp + ".takeover"], set(), {cp + ".takeover": ""}, now=cnow); ok += 1  # mutex refused
+    crel = cp + ".released-20261216T104500"
+    assert validate([crel], {crel}, {}, now=cnow); ok += 1                               # release create-only
+    print(f"batch_gate selftest {ok}/61 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
@@ -319,7 +396,7 @@ def main(argv):
         except Exception as e: print(f"usage: bad tree file: {e}", file=sys.stderr); return 2
     contents = {}
     for path, local in files.items():
-        if LANE_RESP_RX.search(path) or LANE_TLDR_RX.search(path) or INSTANCE_RX.search(path) or path.endswith("plans/hq/HQ.json"):
+        if LANE_RESP_RX.search(path) or LANE_TLDR_RX.search(path) or INSTANCE_RX.search(path) or CLAIM_RX.search(path) or path.endswith("plans/hq/HQ.json"):
             try: contents[path] = open(local, encoding="utf-8", errors="replace").read()
             except Exception: pass  # missing content -> refused unproven in validate
             # paired TLDR: in manifest, else beside the resp local file
