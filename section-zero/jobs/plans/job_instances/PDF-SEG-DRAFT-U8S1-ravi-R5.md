@@ -104,7 +104,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U8S1-ravi-R5
 type_version: 14
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Job 3 round 5 (star 5/5 graduation attempt) on PDF-SEG-DRAFT v14: draft Unit 8 S1 panels P1-P2 (B079.1-B079.2) on Ravi DONE segments + Noema DONE context pack (same canonical input both sides,
   Purpose claim present), vary-input; purpose verbatim from context-pack claim; ravi side, lane picks CLAIMABLE'
@@ -139,10 +139,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-0130
+claimed_at: '2026-12-16T06:30:44+00:00'
+done_at: '2026-12-16T06:32:13+00:00'
+own_minutes: 1.5
 attempts: 0
 writer: Ravi
 reviewer_writer: Noema
@@ -151,7 +151,11 @@ priority: 10
 history:
 - 2026-12-16T06:18:59+00:00 PLANNED->PENDING minted
 - 2026-12-16T06:19:03+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T06:30:44+00:00 CLAIMABLE->CLAIMED by Context-0130
+- 2026-12-16T06:32:13+00:00 CLAIMED->RUNNING
+- 2026-12-16T06:32:13+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-R5/draft.json
+kill_at: '2026-12-16T06:50:44+00:00'
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-R5/draft.json
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start

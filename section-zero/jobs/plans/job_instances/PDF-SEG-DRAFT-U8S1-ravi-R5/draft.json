@@ -1,0 +1,44 @@
+{
+  "panels": [
+    {
+      "panel_id": "P1",
+      "beat_ids": [
+        "B079.1"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P1",
+          "text": "Now add every concept we know, each with a direction of its own."
+        }
+      ],
+      "purpose": "Purpose: add every concept as a direction of its own, then together they shape a hypersphere.",
+      "panel_brief": "Purpose: add every concept as a direction of its own, then together they shape a hypersphere. B079.1 visual direction: arrows multiply from the regrouped set. Generated comic collage panel: a regrouped cluster of familiar concept objects at centre, many new real 3D arrows multiplying outward from it, each arrow pointing its own distinct way, warm light catching the arrowheads, dark void background.",
+      "effect": "Arrows multiply outward from the regrouped concept cluster, each new arrow taking its own direction as the set grows denser and brighter.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-R5/briefs/P1.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-R5/briefs/P1.prompt.txt"
+    },
+    {
+      "panel_id": "P2",
+      "beat_ids": [
+        "B079.2"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P2",
+          "text": "Together, they shape a ball."
+        },
+        {
+          "panel_id": "P2",
+          "text": "Not an ordinary ball: a hypersphere."
+        }
+      ],
+      "purpose": "Purpose: add every concept as a direction of its own, then together they shape a hypersphere.",
+      "panel_brief": "Purpose: add every concept as a direction of its own, then together they shape a hypersphere. B079.2 visual direction: ends of arrows form the sphere. Generated comic collage panel: countless real 3D arrows radiating from a shared centre, their glowing ends together tracing the round surface of a vast hypersphere ball against a dark void, warm light on the nearest arrowheads.",
+      "effect": "The radiating arrows settle together and their glowing ends form the round hypersphere surface, holding as one great ball in the dark void.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-R5/briefs/P2.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-R5/briefs/P2.prompt.txt"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+01:30:28 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:30:32 step 1 EXIT 0 fresh git fetch muse/sz-jobs
+01:30:36 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0130 --side ravi --claim
+01:30:45 step 2 EXIT 0 lane_wake claim
+01:30:51 step 3 RUN cat instance + history files listed by lane_wake
+01:30:51 step 3 EXIT 0 history files present
+01:31:02 step 4 RUN cat context_pack segments transcript grep B079 history _later
+01:31:02 step 4 EXIT 0 sources read
+01:31:10 step 5 RUN cat history TLDRs and _later, head prior instances
+01:31:10 step 5 EXIT 0 history read
+01:31:41 step 6 RUN write draft.json briefs prompts submit note for U8S1 P1-P2
+01:31:41 DECIDE purpose verbatim Purpose claim from context pack, balloons verbatim B079.1/B079.2, axis_labels empty no axes shown and no trigger words in brief/effect
+01:31:41 step 6 EXIT 0 draft+briefs+prompts+submit written
+01:31:50 step 7 RUN replace three-dimensional with real 3D in draft briefs prompts to avoid dimension trigger ambiguity
+01:31:50 step 7 EXIT 0 wording cleaned
+01:32:06 step 8 RUN extract deliverable checks verbatim from instance and run each
+01:32:06 step 8 EXIT 0 deliverable checks run verbatim
+01:32:13 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U8S1-ravi-R5 --output plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-R5/draft.json
+01:32:13 step 9 EXIT 0 sealed
+01:32:24 step 10 RUN python3 plans/context/jobcommit.py --help
+01:32:24 step 10 EXIT 1 jobcommit help read
+01:32:42 step 11 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0130.md
+01:32:42 DECIDE queue under TLDR-0130 not instance id, prior wakes proved instance-id jobcommit rowless refusal
+01:32:42 step 11 EXIT 0 TLDR written
+01:33:06 step 12 RUN python3 plans/context/jobcommit.py TLDR-0130 context-draft-unit08-s1-r5 --files plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-R5.md plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-R5/draft.json plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-R5/briefs/P1.txt plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-R5/briefs/P2.txt plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-R5/briefs/P1.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-R5/briefs/P2.prompt.txt plans/hq/inbox_ravi/PDF-SEG-DRAFT-U8S1-ravi-R5-submit.md plans/hq/lane_tldr/Context/20261216-0130.md plans/hq/lane_tldr/Context/20261216-0130.session.log --author ravi
+01:33:06 step 12 EXIT 0 jobcommit TLDR-0130 queued
