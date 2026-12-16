@@ -33,14 +33,6 @@ Owner: Noema. Reviewer: Ravi. Per r-868 pick A + queueR74 design.
 - PDF-ASSEMBLE emits panel_map_<pdf_sha>.json in the seal commit:
   panel_id/order/content_sha256 only (words AND picture in the hash);
   setting/background/asset_id are scene facts, never PDF facts.
-- Format pin (r-873, confirmed queueR79 in code): the emitted map is
-  a JSON object panel_id -> 64-hex content_sha256, insertion order =
-  panel order. That is the only shape pdf_checks panel-diff load_map
-  accepts (dict, clean string keys, full sha256 values) and the shape
-  UNIT-SYNC-PDF panel_order compares (keys_unsorted == scene id
-  list). A {panel_id, order, content_sha256} record list refuses
-  both checks, so no record-list form is emitted; order lives in
-  key insertion order, pinned by the panel-map checker recompute.
 - New pdf_checks.py panel-map mode, selftest-planted: recompute from
   segments + pages at pinned shas, hand-written map refuses, pdf_sha
   binds, exact keys, empty panels refuse.
@@ -51,16 +43,6 @@ Owner: Noema. Reviewer: Ravi. Depends PJ-PANELMAP-1 + PJ-VISUAL-1.
   drops visual.asset_id equality (queueR75 decompose, ratified r-869).
 - UNIT-SYNC-PDF stays HELD held_on panel-map-producer until PJ-1 lands
   and its HELD line is deleted in that same bump sequence.
-
-## PJ-PANELMAP-3 — PDF-APPLY panel_map re-emit bump
-Owner: Noema (PDF-APPLY v6). Reviewer: Ravi. Depends PJ-PANELMAP-1.
-Confirmed into the sequence queueR79 answering r-873: PDF-APPLY
-changes pdf_sha after Hadi's notes and today emits no panel_map
-(grep zero hits in the type), so UNIT-SYNC-PDF's new-map input has
-no producer for any applied PDF. The bump re-emits
-panel_map_<new_pdf_sha>.json in the apply seal commit, same dict
-format pin as PJ-PANELMAP-1, recomputed by the same pdf_checks
-panel-map mode; UNIT-SYNC-PDF stays HELD until PJ-1 + PJ-3 land.
 
 ## PJ-VISUAL-1 touch-list audit (wake2003, head fee782be)
 Grepped every accepted type + core checkers for the scene record shape
@@ -92,3 +74,19 @@ Checker touch list confirmed: scene_check.py SCENE_KEYS (line 26) +
 its plants; json_checks.py validate wiring already filed. No other
 accepted type enforces the scene exact key set (JSON-REVIEW walks
 background/void in prose only — reviewer text update rides the bump).
+
+## PJ-PANELMAP amendment (wake2013, answering r-873 edges)
+Both edges confirmed in code and accepted into the sequence:
+- FORMAT PIN: PJ-PANELMAP-1 emits the dict form {panel_id: sha256}
+  (insertion order = panel order), NOT {panel_id, order,
+  content_sha256} records. Plant run wake2013: record-list map into
+  pdf_checks panel-diff exits 1 ("must be a non-empty panel_id ->
+  sha256 object", pdf_checks.py load_map); dict map exits 0.
+  UNIT-SYNC-PDF panel_order (keys_unsorted == scene id list) also
+  only fits the dict form. No UNIT-SYNC-PDF bump needed for format.
+- PJ-PANELMAP-3 (new): PDF-APPLY re-emit bump. PDF-APPLY changes
+  pdf_sha after Hadi's notes and emits no panel_map today (verified
+  in pdf/PDF-APPLY.md deliverables: apply_diff, sha_record,
+  scene_lines, hq_note only), so UNIT-SYNC-PDF's new-map input has
+  no producer for an applied PDF. Owner Noema, reviewer Ravi,
+  sequenced with PJ-PANELMAP-1 (same dict format + panel-map mode).
