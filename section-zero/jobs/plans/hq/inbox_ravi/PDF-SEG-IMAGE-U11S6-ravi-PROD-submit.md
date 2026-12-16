@@ -1,0 +1,2 @@
+instance: PDF-SEG-IMAGE-U11S6-ravi-PROD
+result: SUBMITTED pages.json segment S6 panel P14 page 1, 2 balloons verbatim with bold catch/same word, axis_labels [], silent_panel_ids [], panel_images prompt_sha 59ce452079e2 image_sha 12523c0e0ad2; balloons are JSON lettering only, pixel placement judged at assemble/review, image itself viewed: same card arrow opposite in two windows, arrows uncovered in source image

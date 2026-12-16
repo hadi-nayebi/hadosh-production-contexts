@@ -1,0 +1,23 @@
+session_id: 48389123-e41b-4482-9d6f-241dba446c82
+11:22:05 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/hq/lane_tldr/TestB/; date
+11:22:05 step 1 EXIT 0 type present, latest prior files listed, clock 20261216-1122
+11:22:20 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md + latest TestB TLDR 1107 + its session log
+11:22:20 step 2 EXIT 0 OPS-LANE-TLDR v11 read; 1107 picked none gated on unanswered 1101/1104
+11:22:49 step 3 RUN ls plans/hq/lane_tldr/TestB/ | tail -20; uuidgen
+11:22:49 step 3 EXIT 127 uuidgen not found; local now shows 1101-resp, 1104-resp, 1107-resp present, gate cleared
+11:22:59 step 4 RUN python3 -c uuid4; date; cat plans/hq/lane_tldr/TestB/20261216-1107-resp.md
+11:22:59 step 4 EXIT 0 session id generated; 1107 resp decision accept flow none
+11:23:00 DECIDE stamp 20261216-1119 from scheduled_for 11:19:40, worker TestB-1119, jobcommit TLDR-B1119; previous TLDR answered so claim allowed
+11:23:32 step 5 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short FETCH_HEAD
+11:23:56 step 5 EXIT 0 fetched d9733ce94; fresh git has 1101/1104/1107 TLDR+resp
+11:23:56 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1119 --side ravi --claim
+11:24:41 step 6 EXIT 3 NONE claimable; killed none unlocked 0 running own none blocked own none; review instead PDF-ASSEMBLE-U14-noema-R3, PDF-PANEL-IMAGE-U13S1P3-noema-PROD, PDF-SEG-IMAGE-U11S2-noema-PROD, PDF-SEG-IMAGE-U11S3-noema-PROD, PDF-SEG-IMAGE-U11S4-noema-PROD
+11:24:41 DECIDE picked none MINIMAL per lane_wake exit 3; stamps claimed none submitted none per OPS-LANE-TLDR v11
+11:24:41 step 7 RUN write plans/hq/lane_tldr/TestB/20261216-1119.md TLDR MINIMAL picked none
+11:24:41 step 7 EXIT 0 TLDR MINIMAL picked none written
+11:24:53 step 8 RUN python3 deliverable checks from OPS-LANE-TLDR v11 front matter, report_file=plans/hq/lane_tldr/TestB/20261216-1119.md lane=TestB
+11:25:21 step 8 EXIT 0 tldr check exit 0, instance check exit 0; TLDR keeps checks 1/1 per picked-none n<=1 coherence
+11:25:21 step 9 RUN finalize TLDR session counts RUN 10 DECIDE 2 and append session log
+11:25:21 step 9 EXIT 0 counts verified against log lines
+11:25:21 step 10 RUN python3 plans/context/jobcommit.py TLDR-B1119 "TestB 1119 lane TLDR picked none exit 3" --files plans/hq/lane_tldr/TestB/20261216-1119.md plans/hq/lane_tldr/TestB/20261216-1119.session.log --author ravi
+11:25:21 step 10 EXIT 0 QUEUED TLDR-B1119 (verified in worker final message; if jobcommit output differs, TLDR commit line queued TLDR-B1119 still names the wake id)

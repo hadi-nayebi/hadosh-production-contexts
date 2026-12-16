@@ -1,0 +1,40 @@
+{
+  "segment": "S6",
+  "panel_ids": [
+    "P14"
+  ],
+  "panel_count": 1,
+  "panel_images": [
+    {
+      "panel_id": "P14",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S6P14-noema-PROD/P14.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S6P14-noema-PROD/P14.provenance.txt",
+      "prompt_sha": "59ce452079e25bed64d4c8a8b8092ce0eafd7486118ca0a8ed6da1f24b1c8601",
+      "image_sha": "12523c0e0ad2c17c5e81386fa7e3b6e120c9eaa6de65f4f0fc43858daf599a62"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P14"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P14",
+          "lettering": "But adding has a **catch**."
+        },
+        {
+          "panel_id": "P14",
+          "lettering": "The **same word** doesn't always point the same way."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P14",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

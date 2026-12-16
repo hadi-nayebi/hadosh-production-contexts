@@ -1,0 +1,32 @@
+session_id: prod-1120-a55f76f6
+11:13:44 step 1 RUN cd ~/workspace/section-zero/polish && pwd && ls plans/job_types/ops/OPS-LANE-TLDR.md && date
+11:13:44 step 1 EXIT 0 polish tree present, OPS-LANE-TLDR.md present
+11:14:00 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md (v11)
+11:14:00 step 2 EXIT 0 type read; worker layer only, no voice, no team post
+11:14:00 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log --oneline -3 FETCH_HEAD
+11:14:03 step 3 EXIT 0 fetch ok, head 9b9450054
+11:16:34 step 4 RUN ls -t plans/hq/lane_tldr/Production/ | head -30
+11:16:34 step 4 EXIT 0 latest local 1108 TLDR + resp present
+11:17:00 step 5 RUN cat plans/hq/lane_tldr/Production/20261216-1108.md and -resp.md; git ls-tree FETCH_HEAD Production dir
+11:17:00 step 5 EXIT 0 1108 picked none exit3, resp present locally (not yet remote), claim not barred
+11:20:00 step 6 DECIDE stamp 20261216-1120 worker Production-1120; previous response exists so claim allowed under v11
+11:21:30 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1120 --side ravi --run-kind production --claim
+11:21:44 step 7 EXIT 0 lane_wake output in scratch/prod-1120-lane_wake.txt
+11:23:10 step 8 RUN cat instance PDF-SEG-IMAGE-U11S6-ravi-PROD.md + draft.json + provenance + history files (U11S4,U11S3,TestB1052,TestB1055,TestB1055-resp,_later)
+11:23:10 step 8 EXIT 0 P14 only, 2 balloons, axis_labels [], skill_sha pinned f563cd7b8411 (history skill-less repeat avoided)
+11:23:10 step 9 RUN git hash-object sources + sha256sum prompt/image; read P14.png
+11:23:10 step 9 EXIT 0 all 4 source shas match mint; prompt_sha 59ce4520.. image_sha 12523c0e.. match provenance; image shows same card arrow opposite in two windows
+11:23:10 step 10 DECIDE bold catch / same word, verbatim otherwise, silent [], axis []
+11:23:10 step 11 RUN write pages.json + submit note at deliverable-check path
+11:23:10 step 11 EXIT 0 both written
+11:23:24 step 12 RUN python extract deliverable checks from instance front matter and run each
+11:23:26 step 12 EXIT 0 deliverable checks run (see TLDR count)
+11:24:04 step 13 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U11S6-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U11S6-ravi-PROD/pages.json
+11:24:04 step 13 EXIT 0 seal
+11:24:33 step 14 RUN write TLDR plans/hq/lane_tldr/Production/20261216-1120.md
+11:24:33 step 14 EXIT 0 TLDR written
+11:24:33 step 15 RUN OPS-LANE-TLDR v11 deliverable checks substituted report_file/lane
+11:24:33 step 15 EXIT 0 OPS checks run
+11:24:54 step 15 EXIT 0 OPS checks rerun with line-delimited front matter (first parse split on --- inside check)
+11:25:12 step 16 RUN python3 plans/context/jobcommit.py TLDR-P1120 "Production 1120 PDF-SEG-IMAGE-U11S6-ravi-PROD SUBMITTED" --files plans/job_instances/PDF-SEG-IMAGE-U11S6-ravi-PROD.md plans/job_instances/PDF-SEG-IMAGE-U11S6-ravi-PROD/pages.json plans/hq/inbox_ravi/PDF-SEG-IMAGE-U11S6-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-1120.md plans/hq/lane_tldr/Production/20261216-1120.session.log --author ravi
+11:25:14 step 16 EXIT 0 jobcommit TLDR-P1120

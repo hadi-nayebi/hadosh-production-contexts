@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "TLDR-1117",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1117-resp.md",
+   "hq/lane_tldr/Context/20261216-1117-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1117 picked none",
+  "enqueued_at": 1797438274.189984
+ },
+ {
+  "job_id": "TLDR-P1120",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-IMAGE-U11S6-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-1120.md",
+   "hq/lane_tldr/Production/20261216-1120.session.log",
+   "job_instances/PDF-SEG-IMAGE-U11S6-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U11S6-ravi-PROD/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 95,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1120 PDF-SEG-IMAGE-U11S6-ravi-PROD SUBMITTED",
+  "enqueued_at": 1797438314.6561964
+ },
+ {
+  "job_id": "TLDR-B1119",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1119.md",
+   "hq/lane_tldr/TestB/20261216-1119.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1119 lane TLDR picked none exit 3",
+  "enqueued_at": 1797438321.7448256
+ },
+ {
+  "job_id": "SWEEP-1126",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "hq/team_ravi/testb-20261216-1122__testb__1122.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 17 drifted text files"
+ }
+]

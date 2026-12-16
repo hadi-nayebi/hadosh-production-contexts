@@ -1196,6 +1196,13 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None)
             if nat <= oat:
                 lc_errs.append(f'reactivate {olc}->CLAIMABLE without attempts increment ({oat}->{nat}): plans/{r}')
             continue
+        # DONE-cap mirror (n-2162 watchdog1048, TLDR-1106): DONE/REJECTED is
+        # the non-maker stamp, reachable only from a submitted state; pure
+        # reachability let a maker self-stamp CLAIMABLE->DONE in its own
+        # claim+seal commit (planted: passed [] before this cap).
+        if nlc in ('DONE', 'REJECTED') and olc not in ('SUBMITTED', 'SEALED', 'IN_REVIEW'):
+            lc_errs.append(f'lifecycle {olc}->{nlc} skips non-maker stamp: plans/{r}')
+            continue
         seen, frontier = set(), [olc]
         while frontier:
             cur = frontier.pop()
@@ -1330,6 +1337,10 @@ def test_inbox_batch_gate():
          lc_case(LC('SUBMITTED', 0), LC('DONE', 0)) == [])
     case('rule12 claim+seal CLAIMABLE->SUBMITTED ok (multi-step)',
          lc_case(LC('CLAIMABLE', 0), LC('SUBMITTED', 0)) == [])
+    case('rule12 maker self-DONE CLAIMABLE->DONE refused (n-2162 cap)',
+         lc_case(LC('CLAIMABLE', 0), LC('DONE', 0)))
+    case('rule12 maker self-REJECT CLAIMABLE->REJECTED refused (n-2162 cap)',
+         lc_case(LC('CLAIMABLE', 0), LC('REJECTED', 0)))
     case('rule12 new instance mint ok (not in pool)',
          inbox_batch_gate_errors([inst], set(), [], {inst: LC('CLAIMABLE')}) == [])
     case('rule12 overwrite unproven refused',
