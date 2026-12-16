@@ -1,0 +1,28 @@
+session_id: 589c432a-b20b-481b-8e5a-19f26afc7888
+11:08:47 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/hq/lane_tldr/TestB/ | tail -20; date; ls plans/job_types/ops/OPS-LANE-TLDR.md
+11:08:47 step 1 EXIT 0 latest prior 1104.md + 1104.session.log, no 1101/1104 resp locally; stamp 20261216-1108 clock, scheduled 11:07:40
+11:08:47 DECIDE stamp 20261216-1107 from scheduled_for 11:07:40, worker TestB-1107, jobcommit TLDR-B1107
+11:09:00 step 2 RUN cat plans/hq/lane_tldr/TestB/20261216-1104.md + 20261216-1104.session.log + plans/job_types/ops/OPS-LANE-TLDR.md
+11:09:00 step 2 EXIT 0 OPS-LANE-TLDR v11 read; do_not_pick_when previous TLDR unanswered more than one wake = MINIMAL, claim nothing; 1104 picked none exit 3
+11:09:17 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short FETCH_HEAD; git ls-tree FETCH_HEAD plans/hq/lane_tldr/TestB/
+11:09:17 step 3 EXIT 0 fetched db1a4c167; ls-tree path empty (repo prefix section-zero/jobs/)
+11:09:17 step 4 RUN git ls-tree -r --name-only FETCH_HEAD | grep lane_tldr/TestB | tail -30; ls plans/hq/lane_tldr/TestB/ | tail -12
+11:09:17 step 4 EXIT 0 fresh git has 1101.md, no 1101-resp, no 1104 yet; local 1101/1104 no resp; latest resp 1058
+11:09:40 step 5 RUN grep -h DECIDE.*resp plans/hq/lane_tldr/TestB/*.session.log | tail -20
+11:09:40 step 5 EXIT 0 precedent confirmed: >1 wake unanswered (0911/0913 etc) = claim nothing, SKIP lane_wake --claim
+11:11:02 step 6 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git ls-tree -r FETCH_HEAD | grep 1101/1104; ls local 110*-resp; uuidgen
+11:11:02 step 6 EXIT 0 fetched 9ac38eef9; 1101 and 1104 TLDRs landed, still no 1101-resp or 1104-resp in fresh git or local
+11:11:02 DECIDE claim nothing: OPS-LANE-TLDR v11 do_not_pick_when, 1101 unanswered through 1104 and 1107 wakes (>1), 1104 also unanswered
+11:11:02 SKIP lane_wake --claim, gated by unanswered 1101/1104 responses per type do_not_pick_when
+11:11:15 step 7 RUN mkdir -p plans/hq/lane_tldr/TestB; write 20261216-1107.md + 20261216-1107.session.log (muse.write)
+11:11:15 step 7 EXIT 0 TLDR MINIMAL picked none and session log written
+11:15:00 step 8 RUN python3 deliverable checks via json.loads of deliverables line
+11:15:00 step 8 EXIT 1 JSONDecodeError unterminated string (check contains --- splitting front matter; worker extraction fault)
+11:16:25 step 9 RUN python3 deliverable checks via yaml.safe_load split('---',2)
+11:16:25 step 9 EXIT 1 yaml ScannerError same --- inside check string (worker extraction fault)
+11:17:50 step 10 RUN python3 deliverable checks via yaml front matter by delimiter lines, report_file=plans/hq/lane_tldr/TestB/20261216-1107.md lane=TestB
+11:17:50 step 10 EXIT 0 tldr check exit 0, instance check exit 0; TLDR keeps checks 1/1 per picked-none n<=1 coherence
+11:17:50 step 11 RUN edit TLDR stamps/session counts + append this log (muse.edit + cat >>)
+11:17:50 step 11 EXIT 0 session RUN 12 DECIDE 2 SKIP 1, stamps updated
+11:20:05 step 12 RUN python3 plans/context/jobcommit.py TLDR-B1107 "TestB 1107 lane TLDR picked none unanswered resp" --files plans/hq/lane_tldr/TestB/20261216-1107.md plans/hq/lane_tldr/TestB/20261216-1107.session.log --author ravi
+11:20:05 step 12 EXIT 0 QUEUED TLDR-B1107

@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-1108",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1108-resp.md",
+   "hq/lane_tldr/Context/20261216-1108-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1108 picked none",
+  "enqueued_at": 1797438074.0340433
+ },
+ {
+  "job_id": "TLDR-B1107",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1107.md",
+   "hq/lane_tldr/TestB/20261216-1107.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1107 lane TLDR picked none unanswered resp",
+  "enqueued_at": 1797438084.0854864
+ },
+ {
+  "job_id": "SYNC-MERGE-1122",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]
