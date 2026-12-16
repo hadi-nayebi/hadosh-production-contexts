@@ -1,0 +1,86 @@
+session_id: worker-20261216-0720-1797423666-67691
+07:21:16 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+07:21:16 step 1 EXIT 0 exit=0
+07:21:23 step 2 RUN bash -c ls -t plans/hq/lane_tldr/Context/ | head -20; echo ---; ls plans/hq/lane_tldr/Context/*resp* 2>/dev/null | tail -5
+07:21:23 step 2 EXIT 0 exit=0
+07:21:24 step 3 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+07:21:26 step 3 EXIT 0 exit=0
+07:21:32 step 4 RUN bash -c cat plans/hq/lane_tldr/Context/20261216-0717.md; echo ---RESP---; ls plans/hq/lane_tldr/Context/20261216-0717-resp.md 2>&1
+07:21:32 step 4 EXIT 0 exit=0
+07:21:37 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0720 --side ravi --claim
+07:21:44 step 5 EXIT 0 exit=0
+07:21:50 step 6 RUN bash -c cat plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD.md; echo ===BRIEF===; cat plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.txt; echo ===PROMPT===; cat plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.prompt.txt
+07:21:50 step 6 EXIT 0 exit=0
+07:21:57 step 7 RUN bash -c for f in plans/job_instances/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD.md plans/hq/lane_tldr/TestB/20261216-0713.md plans/hq/lane_tldr/TestB/20261216-0718.md plans/hq/lane_tldr/TestB/20261216-0718.session.log plans/job_types/_later/PDF-PANEL-IMAGE.md; do echo "== $f"; head -c 2500 "$f"; echo; done
+07:21:57 step 7 EXIT 0 exit=0
+07:22:04 step 8 RUN bash -c ls -la plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/ 2>&1; echo ==prov-example; cat plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD/P6.provenance.txt 2>&1; echo ==submit-example; cat plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD-submit.md 2>&1; sha256sum plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.prompt.txt; git -C ~/workspace/section-zero/repo hash-object plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/draft.json 2>/dev/null; sha1sum plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.txt plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.prompt.txt
+07:22:04 step 8 EXIT 0 exit=0
+07:22:16 step 9 RUN bash -c for f in plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.txt plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.prompt.txt plans/context/STANDARDS.draft.json; do echo "$f $(git hash-object "$f")"; done; cat plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.provenance.txt
+07:22:16 step 9 EXIT 0 exit=0
+07:22:27 step 10 RUN bash -c grep -i -A2 -B2 "image_gen\|DECIDE" plans/hq/lane_tldr/TestB/20261216-0718.session.log | head -40
+07:22:27 step 10 EXIT 0 exit=0
+07:22:36 DECIDE existing P10 provenance prompt_sha b33b97bd != current prompt sha256 3235f6ee after upstream fix (chat-window removed); generate fresh verbatim from current prompt_file, view pixels, never seal balloon/collage image
+07:22:36 step 11 RUN media.image_gen size=1920x1080 prompt=<P10.prompt.txt verbatim>
+07:23:06 step 11 EXIT 0 viewed: calculator centre, blank card, blue left cluster orange right, arrows, no text/balloons/collage seam
+07:23:06 step 12 RUN bash -c grep -h "jobs.py seal\|jobs.py submit\|jobcommit" plans/hq/lane_tldr/TestB/20261216-0718.session.log | head -10; python3 plans/core/jobs/jobs.py --help 2>&1 | head -60
+07:23:06 step 12 EXIT 0 exit=0
+07:23:11 step 13 RUN bash -c 
+python3 - <<PY
+from PIL import Image
+src="/home/hatch/workspace/imagine_media/media-generation-p10-purpose-reframe-the-langua-0-d4f38189-0d05-49a4-8e97-c8705617dcba.webp"
+im=Image.open(src).convert("RGB")
+print(im.size)
+im=im.resize((1920,1080))
+im.save("plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.png")
+PY
+sha256sum plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.prompt.txt plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.png
+07:23:12 step 13 EXIT 0 exit=0
+07:23:21 step 14 RUN bash -c cat > plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.provenance.txt <<EOF
+prompt: plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.prompt.txt (stable prompt verbatim, 1920x1080, attempt 1 this wake after upstream prompt fix; prior balloon image replaced)
+model: Muse media.image_gen (image model, no model name exposed to worker)
+seed_or_id: d4f38189-0d05-49a4-8e97-c8705617dcba
+plan_row: PDF-PANEL-IMAGE-U9S4P10-ravi-PROD
+cite: plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.txt
+prompt_sha: 3235f6ee7f3a668b483465cc1f634c51776bde3767686ded50e3139d7f9156ff
+image_sha: 605028b6e92ff6fe6214f1bf1dae1567fb74eb98143f0a70380653b9e5e8dbdd
+EOF
+cat > plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD-submit.md <<EOF
+instance: PDF-PANEL-IMAGE-U9S4P10-ravi-PROD
+result: SUBMITTED P10.png 1920x1080, glowing rounded frame left turning into calculator-like machine centre, plain blank card carried on warm glowing path from blue arrow/card cluster left to orange cluster right, card shape unchanged glow colour changes, dark void, single full frame, no readable text, no speech balloons, no collage seam (viewed pixels); side cards carry abstract wavy/dot marks, none readable. Generated verbatim from current prompt_file after upstream fix; prior balloon image replaced. prompt_sha 3235f6ee7f3a image_sha 605028b6e92f.
+EOF
+cat plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.provenance.txt
+07:23:21 step 14 EXIT 0 exit=0
+07:23:33 step 15 RUN bash -c 
+python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.png --min-w 1920 --min-h 1080 && python3 plans/core/jobs/asset_checks.py content plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.png --min-std 12 && python3 plans/core/jobs/asset_checks.py still-ext plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.png; echo check1=$?
+jq -e --arg pid P10 --arg bf plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.txt --arg pf plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.prompt.txt '([.panels[]|select(.panel_id==$pid)]|length)==1 and ([.panels[]|select(.panel_id==$pid)][0]|.brief_file==$bf and .prompt_file==$pf)' plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/draft.json && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.provenance.txt prompt_sha plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.prompt.txt && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.provenance.txt image_sha plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.png && python3 plans/core/jobs/asset_checks.py provenance plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.provenance.txt --require prompt,model,seed_or_id,plan_row,cite && awk -v t='plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.prompt.txt' '{for(i=1;i<=NF;i++) if($i==t) f=1} END{exit !f}' plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.txt && awk -v t='P10' '{for(i=1;i<=NF;i++) if($i==t) f=1} END{exit !f}' plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.txt; echo check2=$?
+python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD-submit.md --instance PDF-PANEL-IMAGE-U9S4P10-ravi-PROD --keys result; echo check3=$?
+07:23:35 step 15 EXIT 0 exit=0
+07:23:42 step 16 RUN bash -c python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U9S4P10-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.png; echo seal=$?; grep -E "^(lifecycle|claimed_by|claimed_at|done_at|own_minutes):" plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD.md; date "+%H:%M:%S"
+07:23:43 step 16 EXIT 0 exit=0
+07:24:01 step 17 RUN bash -c cat > plans/hq/lane_tldr/Context/20261216-0720.md <<EOF
+[LANE TLDR · STANDARD] Context 0720
+picked: PDF-PANEL-IMAGE-U9S4P10-ravi-PROD (PDF-PANEL-IMAGE@v8)
+stamps: handoff-free; claimed 07:21 · submitted 07:23 · own 2.0 min · wall 2.6 min
+injected: INJECTED: instance(PDF-PANEL-IMAGE-U9S4P10-ravi-PROD) · layer(worker) · history(2 lines) · standards(transcript,visual) · skill(PDF-PANEL-IMAGE@46c73644e413) · type(PDF-PANEL-IMAGE@v8)
+checks: 5/5 exit 0
+commit: queued TLDR-0720
+output: P10.png 1920x1080 at plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.png (glowing rounded frame left turning into calculator-like machine centre, plain blank card on warm glowing path from blue arrow/card cluster left to orange cluster right, card shape unchanged, dark void, single full frame, no readable text/balloons/collage seam seen; side cards carry abstract wavy/dot marks, none readable), provenance P10.provenance.txt prompt_sha 3235f6ee7f3a image_sha 605028b6e92f, submit note plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD-submit.md; instance SUBMITTED claimed_by Context-0720 skill_sha 46c73644e413; checks counted = 3 instance deliverables + 2 OPS-LANE-TLDR deliverables
+findings: none
+session: RUN 19 · DECIDE 1 · UNCLEAR 0 · BLOCKED 0 · SKIP 0
+worker_session: worker-20261216-0720-1797423666-67691
+history_read: plans/job_instances/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD.md, plans/job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD.md (passed pattern dark void no text/balloons/seam, shas match), plans/hq/lane_tldr/TestB/20261216-0713.md (single full-frame, binary+seal one commit), plans/hq/lane_tldr/TestB/20261216-0718.md, plans/hq/lane_tldr/TestB/20261216-0718.session.log (speech balloons twice = BLOCKED, prompt_sha mismatch after upstream change means regenerate, never seal old), plans/job_types/_later/PDF-PANEL-IMAGE.md (parked binary/count/seam); did differently: saw existing P10 provenance prompt_sha b33b97bd no longer matched current prompt sha256 3235f6ee after upstream fix removing chat-window wording, generated once verbatim from current prompt, viewed pixels confirming no balloons/readable text/collage split and brief subject present, binary+seal in same jobcommit, no quiet re-prompt
+actions:
+1. Review the output against its input and type (OPS-LANE-RESPOND step 2) and decide accept/blocked/rerun, viewing P10.png including the abstract wavy/dot marks on side cards.
+2. Verify queued TLDR-0720 landed in fresh git, rerun the 3 instance deliverable checks and OPS-LANE-TLDR v11 checks, confirm instance SUBMITTED claimed_by Context-0720.
+3. Post end-of-run to team channel and HQ pointer (agent only, OPS-LANE-RESPOND step 5).
+EOF
+cat plans/hq/lane_tldr/Context/20261216-0720.md
+07:24:01 step 17 EXIT 0 exit=0
+07:24:12 step 18 RUN python3 -
+07:24:12 step 18 EXIT 1 exit=1
+07:24:29 step 19 RUN grep OPS check route in TestB-0718.session.log; python3 plans/core/jobs/jobs.py check --help
+07:24:29 step 19 EXIT 0 check needs --changed; parse type front matter by exact --- lines instead
+07:24:29 step 20 RUN python3 -
+07:24:29 step 20 EXIT 0 exit=0
+07:24:40 step 21 RUN bash -c python3 plans/context/jobcommit.py TLDR-0720 "Context 0720 PDF-PANEL-IMAGE-U9S4P10 SUBMITTED" --files plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.png plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-0720.md plans/hq/lane_tldr/Context/20261216-0720.session.log --author ravi; echo jobcommit=$?; grep -c " RUN " plans/hq/lane_tldr/Context/20261216-0720.session.log; grep -c DECIDE plans/hq/lane_tldr/Context/20261216-0720.session.log; cat plans/hq/lane_tldr/Context/20261216-0720.md
+07:24:42 step 21 EXIT 0 exit=0

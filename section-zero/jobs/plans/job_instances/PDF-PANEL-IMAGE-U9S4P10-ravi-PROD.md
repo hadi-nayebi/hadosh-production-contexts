@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S4P10-ravi-PROD
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: tldr0710 prompt fixed upstream (chat-window removed, single full-frame), reactivating
 objective: PANEL-IMAGE production panel P10 image for Unit 9 S4 from DONE PDF-SEG-DRAFT-U9S4-ravi-PROD draft; graduated type, mint-ahead tldr0652 (D24 depth, ravi claimable 3); CLAIMABLE lane pick, not
   a star round; not shown to Hadi before Unit 6 stamped
@@ -108,10 +108,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-0720
+claimed_at: '2026-12-16T12:21:44+00:00'
+done_at: '2026-12-16T12:23:42+00:00'
+own_minutes: 2.0
 attempts: 0
 writer: Ravi
 reviewer_writer: Ravi
@@ -136,12 +136,25 @@ history:
   wording invites balloons, skill forbids quiet re-prompt'
 - 2026-12-16T12:16:24+00:00 BLOCKED->HELD tldr0710 prompt fixed upstream (chat-window removed, single full-frame), reactivating
 - 2026-12-16T12:16:24+00:00 HELD->CLAIMABLE tldr0710 reactivated with changed input, never unchanged rerun
-kill_at: ''
+- 2026-12-16T12:21:44+00:00 CLAIMABLE->CLAIMED by Context-0720
+- 2026-12-16T12:23:42+00:00 CLAIMED->RUNNING
+- 2026-12-16T12:23:42+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.png
+- 2026-12-16T12:23:43+00:00 SUBMITTED->IN_REVIEW by Production-agent
+- 2026-12-16T12:23:43+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-16T12:31:44+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 held_since: '2026-12-16T12:16:24+00:00'
 paused_minutes: 0.0
 held_count: 1
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD/P10.png
+reviewed_at: '2026-12-16T12:23:43+00:00'
+review_wait_minutes: 0.0
+review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: backlog review
+  at: '2026-12-16T12:23:43+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
