@@ -1,0 +1,10 @@
+session_id: forward-9e19c73b28bf416f
+RUN sync.py (changed-only vs forward-0442 tree) exit 0 head 339b9f6ee74100df9e2944f15022760fa06fe448 fetch 33, all five sync-set files present
+RUN grep version OPS-LANE-TLDR/OPS-LANE-RESPOND + lanes.noema.yaml exit 0 (v10/v9, Forward=builder max_claimed 1)
+RUN ls plans/hq/lane_tldr/Forward exit 0 (0433, 0442 TLDRs present, no -resp either; 0427 resp newest)
+DECIDE missing response more than one wake (0433+0442) = MINIMAL, claim nothing per OPS-LANE-TLDR v10 do_not_pick_when
+SKIP lane_wake --claim not run (claim stop)
+RUN CLAIMABLE census over plans/job_instances/*.md exit 0 (4 CLAIMABLE, all side:ravi builder, 0 side:noema)
+BLOCKED claiming blocked on unanswered 0433/0442 resp pairs; mint-ahead gap persists
+DECIDE write MINIMAL TLDR-0445 + session log, run v10 deliverable checks, one commit, read back at head
+RUN OPS-LANE-TLDR v10 deliverable checks (report_file=20261216-0445.md lane=Forward) exit 0 / exit 0
