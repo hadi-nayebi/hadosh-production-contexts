@@ -1,0 +1,28 @@
+session_id: abe69966-ff86-4ba3-ae56-e5fc2c4cc703
+15:10:55 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:10:56 step 1 EXIT 0 fresh git fetched
+15:10:56 step 2 DECIDE previous TLDR 1507 has paired resp, proceed to claim
+15:10:56 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1510 --side ravi --claim
+15:11:09 step 3 EXIT 0 lane_wake output saved scratch/testb-1510-wake.txt
+15:11:17 step 4 RUN read history files + instance + type front matter
+15:11:17 step 4 EXIT 0 history+instance read
+15:11:24 step 5 RUN inspect prior plans, registry, pdf tools, fetch head
+15:11:24 step 5 EXIT 0 inspected
+15:11:32 step 6 RUN pdfinfo + pdftotext + render pages contact sheets
+15:11:42 step 6 EXIT 0 rendered
+15:13:14 step 7 DECIDE slot map .1 TL .2 TR .3 BL .4 BR stacked share; p1 score-page p8-p19 appendix; shutter cue B033 per A3
+15:13:14 step 8 RUN python build asset_plan.json + submit note + insert claimed_head b5f1dbd0
+15:13:14 step 8 EXIT 0 plan written
+15:13:20 step 9 RUN plan_check deliverable verbatim
+15:13:20 step 9 EXIT 1 plan_check
+15:13:20 step 10 RUN asset_checks note deliverable verbatim
+15:13:20 step 10 EXIT 0 asset_checks note
+15:13:29 step 11 DECIDE panels_walked is list in prior plans, fix shape (run fault, not type)
+15:13:29 step 12 RUN plan_check verbatim retry + SZ_GIT_ROOT retry
+15:13:31 step 12 EXIT 0 retries run exits above
+15:13:36 step 13 RUN python3 plans/core/jobs/jobs.py seal ASSET-PLAN-U3-ravi-R13 --output asset_plan.json
+15:13:36 step 13 EXIT 0 seal
+15:13:49 step 14 RUN write TLDR 20261216-1510.md
+15:13:49 step 14 EXIT 0 TLDR written
+15:13:49 step 15 RUN python3 plans/context/jobcommit.py TLDR-B1510 --files instance plan note TLDR log --author ravi
+15:13:49 step 15 EXIT 0 jobcommit queued TLDR-B1510
