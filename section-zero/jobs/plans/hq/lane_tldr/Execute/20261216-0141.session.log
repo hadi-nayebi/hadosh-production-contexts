@@ -1,0 +1,18 @@
+Execute worker wake 20261216-0141 EST OPS-LANE-TLDR v9 / OPS-LANE-RESPOND v5
+RUN sync.py exit 0 head a804a34bb3c283b0d160fdc6f2aefa23a87e6a11 fetch 33 changed-only vs execute0131 tree
+RUN read OPS-LANE-TLDR.md v9, OPS-LANE-RESPOND.md v5, lanes.noema.yaml Execute=builder exit 0
+RUN previous TLDR 20261216-0131 + resp present exit 0, no missing-response block
+RUN grep CLAIMABLE exit 0: side noema PDF-SEG-DRAFT-U8S1-noema-R5, PDF-SEGMENT-U9-noema-C1, PDF-SEGMENT-U9-noema-CONF; side ravi one excluded
+RUN lane_wake.py --lane Execute --worker Execute-0141 --side noema --claim exit 0 CLAIMED PDF-SEG-DRAFT-U8S1-noema-R5 kill_at 2026-12-16T07:03:15+00:00 standards transcript+visual injected whole
+DECIDE claim commit before work per type step 1, separate from seal commit
+RUN claim commit via git-data blob/tree/commit/PATCH force=False exit 0 commit 5aa735c49f819524f17926e1831b20cc81168ec7 parent 8a4b69bdd2b96ca101b339adc9cc3c3849de6462 readback identical
+RUN source blob sha verify pack/segments/transcript/standards exit 0 all match instance source; depends_on PDF-SEG-CONTEXT-U8S1-noema-R5 lifecycle DONE
+RUN read context pack + segments S1 + transcript B079.1/B079.2 + HISTORY files (ravi-R5 DONE, ravi-R4 DONE, Context 0100, 0130, 0130-resp, _later/PDF-SEG-DRAFT.md) exit 0
+DECIDE own wording for briefs/effects, same canonical facts; axis_labels empty, no axis/scale words in brief or effect; purpose verbatim pack claim carried in panel_brief
+RUN write draft.json P1-P2 + briefs/P1.txt P2.txt P1.prompt.txt P2.prompt.txt + submit note exit 0
+RUN deliverable checks 1-5 verbatim from instance front matter exit 0 all (panel_beat_map, balloons_effects_briefs, balloons_verbatim PASS, brief_files, hq_note PASS)
+RUN jobs.py seal exit 0 lifecycle SUBMITTED claimed 2026-12-16T06:43:15+00:00 submitted 2026-12-16T06:44:56+00:00 own 1.7 min
+RUN OPS-LANE-TLDR v9 deliverable check 1 TLDR shape exit 0
+RUN OPS-LANE-TLDR v9 deliverable check 2 instance front matter SUBMITTED claimed_by Execute-0141 exit 0
+RUN seal commit TLDR-0141 via git-data blob/tree/commit/PATCH force=False exit 0 (sha in delivery report)
+RUN readback every landed file at remote head byte-identical exit 0
