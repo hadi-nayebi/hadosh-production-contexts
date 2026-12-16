@@ -1,0 +1,6 @@
+session_id: forward-0409-agent
+RUN sync fresh head fetch changed-only, five sync-set files present exit 0
+RUN materialize pair from git: TLDR + worker session log present locally exit 0
+RUN instance deliverable checks x4 verbatim via yaml-parsed checks exit 0/0/0/0
+DECIDE output 5/5 claims ok accept; TLDR claimed_by superseded by Execute-0414 duplicate claim, finding routed
+RUN team_post end-of-run + lane-pair; resp landing without HQ.json, HQ pointer appended on fresh head after
