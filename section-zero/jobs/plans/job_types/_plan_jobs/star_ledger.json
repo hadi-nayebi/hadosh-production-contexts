@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T18:34:35.927389+00:00",
+ "generated": "2026-12-16T18:36:16.295030+00:00",
  "jobs": [
   {
    "job": "1",
@@ -2991,10 +2991,10 @@
      "instance": "PDF-SEG-DRAFT-U7S4-ravi-PROD",
      "side": "ravi",
      "version": "15",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
+     "lifecycle": "SUBMITTED",
+     "own_minutes": 1.1,
      "input_sha": "903f9070,b7665d70,535f1016",
-     "done": null,
+     "done": "2026-12-16T18:34:11+00:00",
      "reviews": []
     }
    ],
@@ -7627,6 +7627,16 @@
      "input_sha": "2e94a436,fd213e42,801718f8,a800e887,66f9c2a0,ee2c22fd,81c3e627,baefd307,e496dbe7,5f9da1b0",
      "done": "2026-12-16T18:29:14+00:00",
      "reviews": []
+    },
+    {
+     "instance": "PDF-ASSEMBLE-U13-noema-R6",
+     "side": "noema",
+     "version": "12",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "2e94a436,fd213e42,801718f8,a800e887,66f9c2a0,ee2c22fd,81c3e627,baefd307,e496dbe7,5f9da1b0",
+     "done": null,
+     "reviews": []
     }
    ],
    "rounds": [
@@ -7884,13 +7894,13 @@
   "total_jobs": 101,
   "remaining_stars": 476,
   "held_rounds": 1,
-  "runs_total": 367,
+  "runs_total": 368,
   "runs_untimed": 29,
   "failed_rounds": 177,
-  "worker_min_total": 593.3,
+  "worker_min_total": 594.4,
   "peak_concurrent_runs": 4,
-  "worker_min_per_star": 20.46,
-  "runs_per_star": 12.66,
+  "worker_min_per_star": 20.5,
+  "runs_per_star": 12.69,
   "fix_versions_per_star": 0.69,
   "wall_min_per_star_mean": 54.3,
   "projection": {
@@ -7899,19 +7909,19 @@
    "rate_low": 1.66,
    "rate_mid": 1.83,
    "rate_high": 1.83,
-   "hours_low_rate": 286.4,
+   "hours_low_rate": 286.9,
    "hours_mid_rate": 259.7,
    "hours_high_rate": 259.7,
    "ceiling_rate_3_open": 3.2,
    "hours_ceiling": 148.6,
-   "busy_run_min": 413.2
+   "busy_run_min": 414.3
   },
   "capacity": {
    "max_concurrent_workers_model": 12,
    "peak_concurrent_runs_measured": 4,
-   "load1": 4.65,
+   "load1": 3.9,
    "cpus": 4,
-   "load_ratio": 1.16,
+   "load_ratio": 0.97,
    "under_ceiling": false
   },
   "catalog_phrase": "101 counted + 1 unlisted draft (TLDR-NOEMA)",
@@ -7921,7 +7931,7 @@
  "unlisted_drafts": [
   "TLDR-NOEMA"
  ],
- "git_ref": "50e3f2a0f",
+ "git_ref": "d174cbffe",
  "untracked_test_types": [
   "ASSET-PLAN",
   "PDF-LEGIBILITY"

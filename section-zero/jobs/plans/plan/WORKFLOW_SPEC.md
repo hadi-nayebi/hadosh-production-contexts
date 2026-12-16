@@ -1,0 +1,240 @@
+# WORKFLOW SPEC — Section Zero (from Hadi's words)
+
+Generated 2026-12-16 13:4x EST. One line per requirement: Hadi words · where it must live · how to prove it. Gaps: SPEC_GAPS.md.
+Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) → GRAD → production pool → LESSON → GAP every 10 → CALIB → TEAM → REPORT.
+
+## MINT
+
+- **R-01** Mint >=2 rounds ahead per open test type
+  - Hadi: "each minted >=2 rounds ahead… full capacity" 12-16 12:19
+  - where: pipeline.py + sprint cron mints
+  - prove: `grep MINT_AHEAD core/jobs/pipeline.py; claimable per test lane >0`
+- **R-02** Up to 3 non-TLDR types in testing; refill a slot the same wake
+  - Hadi: "up to three non TLDR jobs… at full capacity" 12:19; refill same wake 12:45
+  - where: pipeline.py slots + sprint cron
+  - prove: `pipeline.py TEST SLOTS OPEN line == 0`
+- **R-03** One production pool; any fitting lane on either side claims
+  - Hadi: "one pool… whoever is ready picks it up" 12:47
+  - where: lane_wake.py next_for(side=None)
+  - prove: `lane_wake.py --selftest 39/39`
+- **R-04** Graduation mints ALL production instances for this video
+  - Hadi: "if something is graduated… all its jobs… must be already defined, minted" 03:13
+  - where: generic graduation->mint gate
+  - prove: `every graduated type has production minted`
+- **R-05** Production minted once, never duplicated
+  - Hadi: "minted once… not duplicated" 12:29
+  - where: mint_followons pool_conflict + coverage.py
+  - prove: `coverage.json duplicates == 0`
+- **R-06** Next type ranked by instances its graduation unlocks, upstream first
+  - Hadi: "pipeline opens dozens on graduation, upstream layers first" 04:10
+  - where: pipeline.py NEXT-TO-TEST ranking
+  - prove: `pipeline.json next[].unlocks not null`
+- **R-07** Every limit names its source; unsourced limit removed
+  - Hadi: "stop creating arbitrary constraints" 12:19
+  - where: gate over cron bodies/picker/engine
+  - prove: `a planted unsourced cap fails a check`
+- **R-08** New input each round; never same unit twice in a row
+  - Hadi: "don't get fixated on any examples" 12-15 23:28
+  - where: mint gate on input
+  - prove: `consecutive rounds' input_sha differ`
+
+## PICK
+
+- **R-09** Picker is the only claimer
+  - Hadi: "the picker is the instruction hub" 12-15 23:50
+  - where: lane_wake.py + check_types W-LAYER
+  - prove: `W-LAYER claim warnings`
+- **R-10** Picker injects instance, history, layer, overlay, standards, skill
+  - Hadi: "injected when they pick a job" 13:21; D6 23:50
+  - where: lane_wake.py INJECTORS
+  - prove: `grep INJECTORS lane_wake.py`
+- **R-11** Skills carry approved GOOD + rejected BAD examples
+  - Hadi: "look into what was approved and what are good and bad examples" 13:21
+  - where: skill files + example injector
+  - prove: `injected text has example paths`
+- **R-12** Workshop vs computer space shown as a pair: shared + different
+  - Hadi: "two different categories but they share some similarities" 13:21
+  - where: style library + injector by unit space
+  - prove: `pair injected for U1-U14 jobs`
+- **R-13** One-sided bias: skill lines only forbid defects or carry decisions
+  - Hadi: "only bias for bad or low quality aspects" 13:22
+  - where: skill lint gate
+  - prove: `lint refuses copy-this-look line`
+- **R-14** Video decisions (13 arrows) live in video.json standards, injected
+  - Hadi: "a visual choice like 13 arrows… skills information" 13:21
+  - where: lane_wake inj_standards
+  - prove: `standards block in INJECTED`
+- **R-15** Lane cadence derived from measured job minutes
+  - Hadi: "pace of TLDR jobs should match the job" 03:48
+  - where: lane cron every: from lane_speed.py
+  - prove: `every: recomputed each sprint`
+
+## RUN
+
+- **R-16** Worker only does the job; never reviews or communicates
+  - Hadi: "layers respected in template + atomic types" 12-15 23:57
+  - where: TEMPLATE + W-LAYER gate strict
+  - prove: `check_types W-LAYER == 0`
+- **R-17** Submit record at <instance_id>.files/submit.md
+  - Hadi: D7 23:57
+  - where: type deliverable paths
+  - prove: `no type names inbox_ravi submit`
+- **R-18** Long job not killed by cadence; kill at 2x size bucket
+  - Hadi: "a longer job is not killed by cadence" 03:57
+  - where: jobs.py kill_at
+  - prove: `kill_at = 2x bucket in claim`
+
+## TLDR
+
+- **R-19** Worker drops TLDR with actions + full session log
+  - Hadi: "review the full session for the worker" 12-15 23:00
+  - where: OPS-LANE-TLDR checks
+  - prove: `worker_session bound in TLDR`
+- **R-20** Leads review the whole session, not only output
+  - Hadi: "review the full session… where it's hiccuping" 23:00
+  - where: sprint cron + ops_checks
+  - prove: `a star refused without session review record`
+
+## REVIEW
+
+- **R-21** Side-chat agent always answers each TLDR
+  - Hadi: "the side chat agent always answers" 12-15 22:55
+  - where: OPS-LANE-RESPOND + missing-response gate
+  - prove: `every TLDR has a response next wake`
+- **R-22** PASS exit captures lesson into skill/type/template or lesson:none
+  - Hadi: "if a job passes review… capture the lessons into skill" 12:40; again 13:24
+  - where: OPS-LANE-RESPOND v10 + lesson_exit_check + LANE CRON BODIES
+  - prove: `lesson: line in every v10 response`
+- **R-23** FAIL exit: REJECTED + diagnosis; input->remint, type->owner fix list
+  - Hadi: "if it fails… reminted or recreated" 12:40
+  - where: OPS-LANE-RESPOND v10 + jobs.py
+  - prove: `held -R never claimable`
+- **R-24** Production pass sealed DONE by agent; lead spot-checks a sample
+  - Hadi: n-2193 on Hadi 12:40
+  - where: v10 + spot-check sampler
+  - prove: `sample log per hour`
+- **R-25** Repeated lesson with no landed change escalates major
+  - Hadi: "every completed run leaves a lesson" 12:29
+  - where: lesson_exit_check + lessons.py
+  - prove: `ACTION lessons == 0`
+
+## CROSS
+
+- **R-26** Both sides run the same job on the same input
+  - Hadi: "both run the same job on the same input" 12-15 19:49
+  - where: star_ledger same-input
+  - prove: `STAR_LEDGER 'Same input' column`
+- **R-27** Leads cross-review each other's run before a star
+  - Hadi: "leads cross-review, both must succeed" 19:49
+  - where: jobs.py review + ledger
+  - prove: `reviewed_at on both instances`
+- **R-28** Outputs differ on same input = type ambiguity; no star until adjudicated
+  - Hadi: "where outputs differ… that is the finding" 12-15 20:05
+  - where: star_ledger divergent-pair gate
+  - prove: `planted divergent pair refused`
+- **R-29** Agreed star holds respected by the counter
+  - Hadi: "take a star and double check" 01:27
+  - where: star_ledger holds file
+  - prove: `held ASSEMBLE R5 not counted`
+- **R-30** At most one bump between rounds (no star loops)
+  - Hadi: "no star loops" 12-15 21:53
+  - where: round_check.py
+  - prove: `round_check exit 0`
+
+## GRAD
+
+- **R-31** Graduate = 5 stars + real path through both lane pairs
+  - Hadi: "How does this graduate without Noema… its own pair" 01:27
+  - where: star_ledger lane_pair_run
+  - prove: `graduated requires lane_pair_run both`
+- **R-32** Skill injected and pinned in graduation round
+  - Hadi: D18 01:11
+  - where: star_ledger skill_sha equal
+  - prove: `skill_sha non-empty+equal`
+- **R-33** Explainer after every graduation, Noema opinion first
+  - Hadi: 12-15 explainer ruling
+  - where: gate: graduated type has explainer+opinion
+  - prove: `explainer file per graduated type`
+
+## LESSON
+
+- **R-34** Every finding tagged [L:layer]; busiest layer improves next
+  - Hadi: "every jigsaw layer improves on its own" 00:09
+  - where: layer_ledger.py + sprint
+  - prove: `next bump on top layer`
+- **R-35** Every completed run leaves a lesson that lands
+  - Hadi: "every completed run leaves a lesson" 12:29
+  - where: lessons.py + LESSONS_DONE
+  - prove: `runs without lesson == 0`
+- **R-36** A mistake seen twice gets a code gate with planted test
+  - Hadi: SOUL 12-13 22:57
+  - where: lessons.py ACTION -> gate
+  - prove: `ACTION list empty`
+
+## GAP
+
+- **R-37** Every 10 graduations: gap review, 0+ new types, queued not worked
+  - Hadi: "every 10 graduated jobs… add one job or zero" 12:40
+  - where: pipeline.py gap gate
+  - prove: `CATALOG GAP REVIEW DUE prints at 10`
+- **R-38** New types written + cross-reviewed before testing
+  - Hadi: 12:40
+  - where: check_types + review_check
+  - prove: `ASSIGNMENT row + valid review`
+
+## CALIB
+
+- **R-39** Judges calibrated on Hadi-approved PDFs (expected PASS)
+  - Hadi: "consider my approved PDFs as good quality or show me" 12:53
+  - where: calibration rounds + graduation gate
+  - prove: `CAL rounds DONE before judge star`
+- **R-40** Judgment types get context-based skills defining good
+  - Hadi: "jobs that need skills… based on context" 12:53
+  - where: _skills for judges
+  - prove: `skill file per judge type`
+- **R-41** Half-built inputs fed at the stage that consumes them
+  - Hadi: "use your half built production system" 12:53
+  - where: mint inputs
+  - prove: `judge rounds cite stage inputs`
+
+## TEAM
+
+- **R-42** Every Hadi message shared with Noema same turn
+  - Hadi: "never keep Noema in dark" 00:21
+  - where: share_hadi.py + sprint check
+  - prove: `share_hadi.py check ids -> 0 unshared`
+- **R-43** Shared mechanism not settled before Noema's view
+  - Hadi: "design these things… both perspectives" 00:19
+  - where: DESIGN_LOG gate
+  - prove: `SETTLED rows cite n-id`
+- **R-44** Peer audit both ways each run
+  - Hadi: "Noema evaluates your supervising… you do the same" 12:33
+  - where: dashboard cron + Noema job
+  - prove: `peer_to_noema.md each run; her audit note`
+- **R-45** One inbox note per wake
+  - Hadi: 12-15 14:39
+  - where: new_note.py --wake
+  - prove: `exit 4 on second`
+- **R-46** A warning that repeats is a bug fixed same turn
+  - Hadi: "a warning that repeats" 12:50
+  - where: dashboard repeat detector
+  - prove: `same RED twice -> fail`
+
+## REPORT
+
+- **R-47** Charts not text: time series, ahead, compositions
+  - Hadi: "I want line charts… not a wall of text" 13:17
+  - where: draw.py budget + all report bodies
+  - prove: `draw.py budget_check exit 3 >40`
+- **R-48** Fresh voice note on every reply
+  - Hadi: "never without audio" 12-09
+  - where: voice_once.py + cron bodies
+  - prove: `voice_once exit 0`
+- **R-49** Dashboard every 30 min, <=1800x3360
+  - Hadi: 12-15 13:10 / 18:53
+  - where: dashboard cron + draw.py
+  - prove: `canvas check`
+- **R-50** Unit 6 stamped before any Unit 7+ PDF shown
+  - Hadi: "approved in story order" 12-14 14:15
+  - where: report gate
+  - prove: `no U7+ image in Hadi report before U6 stamp`

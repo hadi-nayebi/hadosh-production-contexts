@@ -1,6 +1,6 @@
 # Star ledger — 5 stars to graduate
 
-Generated 2026-12-16T18:34:35.927389+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 29 · graduated 5/101 · 476 stars to go. · 1 held (not counted). Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
+Generated 2026-12-16T18:36:16.295030+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 29 · graduated 5/101 · 476 stars to go · 1 held (not counted). Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 ## Stars
 
@@ -53,7 +53,7 @@ Generated 2026-12-16T18:34:35.927389+00:00 from git (`muse/sz-jobs`), by `_plan_
 | 5 | OPS-LANE-TLDR | 0/5 | 0 | 0 | v11 | none | 22 |
 | 6 | OPS-LANE-RESPOND | 0/5 | 0 | 0 | v10 | none | 14 |
 | 7 | PDF-SEG-IMAGE | 5/5 | 58 | 13 | v11 | none | 2 |
-| 8 | PDF-ASSEMBLE | 4/5 | 11 | 0 | v12 | v12 | 3 |
+| 8 | PDF-ASSEMBLE | 4/5 | 12 | 0 | v12 | v12 | 3 |
 
 ## Every run
 
@@ -218,7 +218,7 @@ Generated 2026-12-16T18:34:35.927389+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-SEG-DRAFT-U7S2-ravi-CONF | v15 | DONE | 0.4 | 903f9070,b7665d70,1bb4e65f,535f1016 | 12:51 | noema-queueR274:yes |
 | PDF-SEG-DRAFT-U7S2-noema-CONF | v15 | DONE | 1.3 | 903f9070,b7665d70,1bb4e65f,535f1016 | 13:02 | ravi-xrev1314:yes |
 | PDF-SEG-DRAFT-U7S3-ravi-PROD | v15 | DONE | 0.8 | 903f9070,b7665d70,535f1016 | 13:31 | Production-agent:yes |
-| PDF-SEG-DRAFT-U7S4-ravi-PROD | v15 | CLAIMABLE | untimed | 903f9070,b7665d70,535f1016 | - | - |
+| PDF-SEG-DRAFT-U7S4-ravi-PROD | v15 | SUBMITTED | 1.1 | 903f9070,b7665d70,535f1016 | 13:34 | - |
 | PDF-PANEL-IMAGE-U6S1P1-ravi-R1 | v8 | DONE | 0.3 | 2e94a436,ab7f272d,61de305f | 22:58 | noema:yes |
 | PDF-PANEL-IMAGE-U6S1P1-noema-R1 | v8 | DONE | 6.0 | 2e94a436,ab7f272d,61de305f | 22:47 | ravi:yes |
 | PDF-PANEL-IMAGE-U6S1P2-noema-R1 | v8 | HELD | untimed | 2e94a436,2fe1d95a,61de305f | - | - |
@@ -426,26 +426,27 @@ Generated 2026-12-16T18:34:35.927389+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-ASSEMBLE-U8-ravi-R5 | v11 | DONE | 1.2 | 2e94a436,10d7bec0,602a46e7,145ad0c6,9596cf90,ce4665c2,351f083c,b4caca07 | 12:18 | noema:yes |
 | PDF-ASSEMBLE-U8-noema-R5 | v11 | DONE | 4.4 | 2e94a436,10d7bec0,602a46e7,145ad0c6,9596cf90,ce4665c2,351f083c,b4caca07 | 12:43 | ravi-tldr1252:yes |
 | PDF-ASSEMBLE-U13-ravi-R6 | v12 | SUBMITTED | 2.7 | 2e94a436,fd213e42,801718f8,a800e887,66f9c2a0,ee2c22fd,81c3e627,baefd307,e496dbe7,5f9da1b0 | 13:29 | - |
+| PDF-ASSEMBLE-U13-noema-R6 | v12 | CLAIMABLE | untimed | 2e94a436,fd213e42,801718f8,a800e887,66f9c2a0,ee2c22fd,81c3e627,baefd307,e496dbe7,5f9da1b0 | - | - |
 
 ## Totals
 
-- Runs: 367 (29 untimed) · failed rounds 177
-- Cost: worker-minutes per star 20.46 (runs only; cross-reviews and owner fixes carry no start stamp yet, so they are not in this number)
-- Runs per star 12.66 · fix versions per star 0.69
+- Runs: 368 (29 untimed) · failed rounds 177
+- Cost: worker-minutes per star 20.5 (runs only; cross-reviews and owner fixes carry no start stamp yet, so they are not in this number)
+- Runs per star 12.69 · fix versions per star 0.69
 - Duration: mean wall-minutes per star 54.3 (round start or previous star → star, waits included)
 - Peak concurrent runs measured 4
 
 ## Projection (estimate)
 
 - Throughput across open jobs together: 1.66–1.83 stars per wall-hour (middle 1.83).
-- 476 stars to go → about 259.7–286.4 wall-hours (middle 259.7), if the rate holds. An estimate, not a commitment.
+- 476 stars to go → about 259.7–286.9 wall-hours (middle 259.7), if the rate holds. An estimate, not a commitment.
 - Ceiling if all three open jobs keep one round in flight at the measured per-star pace: 3.2 stars/h → about 148.6 wall-hours. Not reached yet: rounds have mostly waited on reviews and fixes, not run side by side.
 - Based on 29 stars, 29 untimed run(s); first rounds of easy PDF jobs, so later jobs may be slower.
 
 ## Capacity check
 
 - Model: 3 open jobs × (2 runs + 2 cross-reviews) = up to 12 concurrent workers; measured peak concurrent runs 4.
-- Machine now: load 4.65 on 4 CPUs = 115% (ceiling 80%) → over ceiling.
+- Machine now: load 3.9 on 4 CPUs = 97% (ceiling 80%) → over ceiling.
 
 ## How the estimate is computed
 
