@@ -89,7 +89,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U14-noema-R3
 type_version: 10
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'ASSEMBLE round 3 test on Unit 14, noema side: same canonical input as PDF-ASSEMBLE-U14-ravi-R3 (S1-S4 SEG-IMAGE DONE, segments.json DONE, pdfscore 14 runnable), minted by watchdog1103 answering
   r-1047; score_source pin-at-mint major (r-1047) rides the bump between R3 and R4, this R3 at v10 so the lane does not starve; CLAIMABLE for lane pick, no hand run'
@@ -139,8 +139,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-1112
+claimed_at: '2026-12-16T16:15:07+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -172,7 +172,8 @@ skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
 history:
 - 2026-12-16T16:10:53+00:00 PLANNED->PENDING minted
 - 2026-12-16T16:11:02+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T16:15:07+00:00 CLAIMABLE->CLAIMED by Forward-1112
+kill_at: '2026-12-16T16:35:07+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
