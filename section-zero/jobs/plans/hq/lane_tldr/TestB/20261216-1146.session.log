@@ -1,0 +1,20 @@
+session_id: testb-worker-20261216-1146-a1
+11:46:47 step 1 RUN read OPS-LANE-TLDR v11 + prev 1143 TLDR/log
+11:46:47 step 1 EXIT 0 type v11, prev format confirmed
+11:46:52 step 2 RUN git fetch muse/sz-jobs + check prev 1143 resp
+11:47:01 step 2 EXIT 0 fetch 681db83ec prev resp local present
+11:47:01 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1146 --side ravi --claim
+11:47:16 step 3 EXIT 0 CLAIMED PDF-SEG-IMAGE-U13S1-ravi-PROD skill f563cd7b type v11
+11:47:16 step 4 RUN read history files + instance + draft
+11:47:29 step 4 EXIT 0 history 6 files read, source shas all match pinned
+11:47:29 step 5 RUN build pages.json + submit note (bold keywords, sha-bound panel_images)
+11:47:37 step 5 EXIT 0 pages.json + submit note written
+11:47:37 step 6 RUN 4 instance deliverable checks from front matter
+11:47:59 step 6 EXIT 0 deliverables 4/4 exit 0
+11:47:59 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U13S1-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U13S1-ravi-PROD/pages.json
+11:48:05 step 7 EXIT 0 sealed SUBMITTED own 0.8
+11:48:05 DECIDE STANDARD TLDR; checks counted 4 instance + 2 OPS-LANE-TLDR
+11:48:05 step 8 RUN write TLDR 20261216-1146.md + OPS-LANE-TLDR v11 deliverable checks
+11:48:09 step 8 EXIT 0 TLDR written OPS-LANE-TLDR checks 2/2 (total 6/6)
+11:48:09 step 9 RUN python3 plans/context/jobcommit.py TLDR-B1146 "PDF-SEG-IMAGE-U13S1-ravi-PROD submitted" --files instance pages submit TLDR log --author ravi
+11:48:09 step 9 EXIT 0 jobcommit TLDR-B1146 queued

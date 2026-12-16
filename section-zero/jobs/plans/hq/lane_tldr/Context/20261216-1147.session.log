@@ -1,0 +1,15 @@
+session_id: ctxw-20261216-114712-a7
+11:47:21 step 1 RUN ls -t plans/hq/lane_tldr/Context | head -20; cat plans/job_types/ops/OPS-LANE-TLDR.md; cat plans/hq/lane_tldr/Context/20261216-1144.md
+11:47:21 step 1 EXIT 0 OPS-LANE-TLDR v11 read; previous TLDR 20261216-1144 has resp
+11:47:30 DECIDE previous pair complete, claim next job via picker only
+11:47:27 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+11:47:31 step 2 EXIT 0 fresh fetch muse/sz-jobs
+11:47:33 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1147 --side ravi --claim
+11:47:53 step 3 EXIT 1 lane_wake claim output in scratch ctx-1147-wake.txt
+11:48:04 step 4 RUN write plans/hq/lane_tldr/Context/20261216-1147.md
+11:48:04 step 4 EXIT 0 TLDR written picked none
+11:48:04 DECIDE exit 1 locked/unlanded candidate is picked-none MINIMAL, no hand-pick, finding routed in actions
+11:48:07 step 5 RUN python3 ~/workspace/scratch/ctx-1147-check.py (OPS-LANE-TLDR deliverable 1 check, report_file substituted)
+11:48:08 step 5 EXIT 0 TLDR deliverable check
+11:48:12 step 6 RUN python3 plans/context/jobcommit.py TLDR-1147 "Context 1147 picked none exit 1" --files plans/hq/lane_tldr/Context/20261216-1147.md plans/hq/lane_tldr/Context/20261216-1147.session.log --author ravi
+11:48:12 step 6 EXIT 0 jobcommit queued TLDR-1147

@@ -96,7 +96,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U13S2-ravi-PROD
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-IMAGE production unit-13 S2: place panels P4, P5 and letter balloons from DONE PDF-SEG-DRAFT-U13S2-ravi-PROD draft + DONE panel images PDF-PANEL-IMAGE-U13S2P4-noema-PROD, PDF-PANEL-IMAGE-U13S2P5-noema-PROD
   (stamped DONE ravi-tldr1106/1135, checks 3/3); graduated v11, production run once, side-chat agent review; minted wake1135, ravi production claimable was 0 and U13 panels P1-P5 DONE'
@@ -160,10 +160,19 @@ history:
 - 2026-12-16T16:47:53+00:00 CLAIMABLE->CLAIMED by Production-1147
 - 2026-12-16T16:48:24+00:00 CLAIMED->RUNNING
 - 2026-12-16T16:48:24+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U13S2-ravi-PROD/pages.json
+- 2026-12-16T16:49:06+00:00 SUBMITTED->IN_REVIEW by Production-agent
+- 2026-12-16T16:49:06+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T17:07:53+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U13S2-ravi-PROD/pages.json
+reviewed_at: '2026-12-16T16:49:06+00:00'
+review_wait_minutes: 0.7
+review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: checks 6/6
+  at: '2026-12-16T16:49:06+00:00'
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

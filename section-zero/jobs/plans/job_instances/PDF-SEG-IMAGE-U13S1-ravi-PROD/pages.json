@@ -1,0 +1,78 @@
+{
+  "segment": "S1",
+  "panel_ids": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "panel_count": 3,
+  "panel_images": [
+    {
+      "panel_id": "P1",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S1P1-noema-PROD/P1.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S1P1-noema-PROD/P1.provenance.txt",
+      "prompt_sha": "f543ca0adf85818a91f9f97579c7c92075769d9ff20ef24312df0339dff8efd7",
+      "image_sha": "bae0003b93dd1da60e25b865911b6cda11e239ea401eef2f8d492f40caa97196"
+    },
+    {
+      "panel_id": "P2",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S1P2-noema-PROD/P2.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S1P2-noema-PROD/P2.provenance.txt",
+      "prompt_sha": "c86bbe0e5076569d5d684e0861c32badf5da54d3d27ad9c36b44dffa0d58c8b6",
+      "image_sha": "75cf384754a3d8dcbba103d8a160e13899f01818a32764c4fe42dd3ca1572924"
+    },
+    {
+      "panel_id": "P3",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S1P3-noema-PROD/P3.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S1P3-noema-PROD/P3.provenance.txt",
+      "prompt_sha": "e609942aade7fdbd8e0cab0152735cc0c40af9ce8292307f1c10c3f151600f42",
+      "image_sha": "46a963e36f34fc3814097f13f7d9677cb81f7a48126c2bad8df296775cf840e7"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P1",
+          "lettering": "Take the **river** again."
+        },
+        {
+          "panel_id": "P1",
+          "lettering": "The river **rose** over its bank, and flooded the…"
+        },
+        {
+          "panel_id": "P2",
+          "lettering": "What **word** came to your mind?"
+        },
+        {
+          "panel_id": "P3",
+          "lettering": "The model faces the same **blank**."
+        },
+        {
+          "panel_id": "P3",
+          "lettering": "After all that borrowing, the last word's **direction** points ahead, toward what should come next."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P1",
+          "labels": []
+        },
+        {
+          "panel_id": "P2",
+          "labels": []
+        },
+        {
+          "panel_id": "P3",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

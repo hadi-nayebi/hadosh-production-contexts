@@ -1,0 +1,53 @@
+{
+  "segment": "S2",
+  "panel_ids": [
+    "P4",
+    "P5"
+  ],
+  "panel_count": 2,
+  "panel_images": [
+    {
+      "panel_id": "P4",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S2P4-noema-PROD/P4.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S2P4-noema-PROD/P4.provenance.txt",
+      "prompt_sha": "0b605295066c65ddd1147eccbebf5215ffcea47421d9eb2bfe48d076f3b29173",
+      "image_sha": "2cf27a93b0f1fd760c2a00132f7b177928c099a4788a36df3acd8bbbc01cca72"
+    },
+    {
+      "panel_id": "P5",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S2P5-noema-PROD/P5.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U13S2P5-noema-PROD/P5.provenance.txt",
+      "prompt_sha": "4b8b040e706b7292cce4b093d76abed269329da74725537d5393893820fe5564",
+      "image_sha": "b05717a2d8e11d408643e6c6eaeb59b7c63becfec216b620a1d06d5db715520b"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P4",
+        "P5"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P4",
+          "lettering": "To see where it lands, let's go back to the **surface**."
+        },
+        {
+          "panel_id": "P5",
+          "lettering": "Like every arrow, the guess shows up as a **single point**, where it reaches the surface."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P4",
+          "labels": []
+        },
+        {
+          "panel_id": "P5",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

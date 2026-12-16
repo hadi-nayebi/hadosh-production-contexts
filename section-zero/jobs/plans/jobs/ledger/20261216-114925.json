@@ -1,0 +1,96 @@
+[
+ {
+  "job_id": "CLAIM-Production-1147",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U13S2-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-IMAGE-U13S2-ravi-PROD by Production-1147 before work",
+  "enqueued_at": 1797439674.148232
+ },
+ {
+  "job_id": "TLDR-B1146",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-IMAGE-U13S1-ravi-PROD-submit.md",
+   "hq/lane_tldr/TestB/20261216-1146.md",
+   "hq/lane_tldr/TestB/20261216-1146.session.log",
+   "job_instances/PDF-SEG-IMAGE-U13S1-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U13S1-ravi-PROD/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 125,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEG-IMAGE-U13S1-ravi-PROD submitted",
+  "enqueued_at": 1797439689.5584788
+ },
+ {
+  "job_id": "TLDR-1147",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1147-resp.md",
+   "hq/lane_tldr/Context/20261216-1147-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1147.md",
+   "hq/lane_tldr/Context/20261216-1147.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1147 picked none exit 1"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1147 picked none",
+  "enqueued_at": 1797439692.6513772
+ },
+ {
+  "job_id": "TLDR-1148",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1146-resp.md",
+   "hq/lane_tldr/TestB/20261216-1146-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1146 U13 pages",
+  "enqueued_at": 1797439714.886212
+ },
+ {
+  "job_id": "TLDR-P1147",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-IMAGE-U13S2-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-1147.md",
+   "hq/lane_tldr/Production/20261216-1147.session.log",
+   "job_instances/PDF-SEG-IMAGE-U13S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U13S2-ravi-PROD/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 92,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEG-IMAGE-U13S2-ravi-PROD submitted",
+  "enqueued_at": 1797439721.873778
+ }
+]
