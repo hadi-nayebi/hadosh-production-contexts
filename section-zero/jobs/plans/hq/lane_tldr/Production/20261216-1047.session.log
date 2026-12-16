@@ -1,0 +1,24 @@
+session_id: prod-worker-20261216-1047-a1
+10:47:17 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py && mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch
+10:47:17 step 1 EXIT 0 stamp 20261216-1047, OPS-LANE-TLDR present
+10:47:20 step 2 RUN ls -t plans/hq/lane_tldr/Production/ | head -20
+10:47:20 step 2 EXIT 127 listing ok (1044 TLDR+resp paired, 1041 paired); uuidgen missing, using named session id
+10:47:25 step 3 RUN read plans/job_types/ops/OPS-LANE-TLDR.md + 20261216-1044.md + 20261216-1044.session.log + plans/AGENTS.md + plans/job_types/AGENTS.md
+10:47:25 step 3 EXIT 0 OPS-LANE-TLDR v11 read; previous 1044 picked none, resp present
+10:47:39 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%h %ci %s" FETCH_HEAD
+10:47:43 step 4 EXIT 0 fresh FETCH_HEAD above
+10:47:47 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1047 --side ravi --run-kind production --claim
+10:47:56 step 5 EXIT 3 lane_wake output in scratch/prod1047-wake.txt
+10:48:01 step 6 RUN python3 count production instances by side/lifecycle in plans/job_instances
+10:48:01 step 6 EXIT 0 counts printed above
+10:48:10 step 7 RUN write TLDR 20261216-1047.md picked none
+10:48:10 DECIDE picked none exit 3 is mint/starvation finding for agent; worker claims nothing else, does not review review-instead list
+10:48:10 step 7 EXIT 0 TLDR written
+10:48:14 step 8 RUN OPS-LANE-TLDR v11 deliverable1 check extracted from type on TLDR
+10:48:14 step 8 EXIT 1 TLDR deliverable1 check
+10:48:28 step 8b RUN diagnose deliverables extraction (fm split on --- inside check string) + rerun check line-based
+10:48:28 step 8b EXIT 0 TLDR deliverable1 check (extraction fault was in my script, not TLDR)
+10:48:35 step 8c RUN sed session RUN 12 + stamps 2.2min in TLDR, rerun deliverable1 check
+10:48:35 step 8c EXIT 0 TLDR final shape check
+10:48:39 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1047 "Production lane TLDR picked none" --files plans/hq/lane_tldr/Production/20261216-1047.md plans/hq/lane_tldr/Production/20261216-1047.session.log --author ravi
+10:48:40 step 9 EXIT 0 jobcommit queued TLDR-P1047 (queued is not landed)

@@ -1,0 +1,95 @@
+[
+ {
+  "job_id": "TLDR-1047",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1047-resp.md",
+   "hq/lane_tldr/Context/20261216-1047-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1047.md",
+   "hq/lane_tldr/Context/20261216-1047.session.log",
+   "jobs/ctx/TLDR-1047.md"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 1047 picked none exit 3"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1047 picked none",
+  "enqueued_at": 1797436099.7154038
+ },
+ {
+  "job_id": "TLDR-1046a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U10S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U10S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U10S5-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U10S6-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U8S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U8S5-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U8S6-ravi-PROD.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 1311,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint 7 ravi SEG-IMAGE production U8S4-S6 U10S3-S6 after Context picked none (ravi claimable 0)",
+  "enqueued_at": 1797436108.2221136
+ },
+ {
+  "job_id": "TLDR-P1047",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1047.md",
+   "hq/lane_tldr/Production/20261216-1047.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production lane TLDR picked none",
+  "enqueued_at": 1797436120.1484601
+ },
+ {
+  "job_id": "TLDR-1046b",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py"
+  ],
+  "deletes": [],
+  "lines_added": 84,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "jobcommit rule12 lifecycle-regression mirror (reachability form, planted 8/8, --test PASS) closing queueR248/252 clobber class on ravi route",
+  "enqueued_at": 1797436154.3030403
+ },
+ {
+  "job_id": "SWEEP-1049",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1046__testb__1046.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 16 drifted text files"
+ }
+]
