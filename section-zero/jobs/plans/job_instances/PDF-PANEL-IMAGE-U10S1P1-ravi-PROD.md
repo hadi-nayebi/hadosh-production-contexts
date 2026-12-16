@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U10S1P1-ravi-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P1 image for Unit 10 S1 from DONE PDF-SEG-DRAFT-U10S1-ravi-PROD-R draft; graduated type, even-unit Ravi scope, mint-ahead tldr0616 (D24 depth) so panel layer advances
   while SEG-IMAGE R5 waits on U11 panels; CLAIMABLE lane pick, not a star round
@@ -124,10 +124,19 @@ history:
 - 2026-12-16T11:20:06+00:00 CLAIMABLE->CLAIMED by TestB-0616
 - 2026-12-16T11:20:29+00:00 CLAIMED->RUNNING
 - 2026-12-16T11:20:29+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U10S1P1-ravi-PROD/P1.png
+- 2026-12-16T11:57:39+00:00 SUBMITTED->IN_REVIEW by noema-queueR206
+- 2026-12-16T11:57:39+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T11:30:06+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U10S1P1-ravi-PROD/P1.png
+reviewed_at: '2026-12-16T11:57:39+00:00'
+review_wait_minutes: 37.2
+review:
+  by: noema-queueR206
+  verdict: 'yes'
+  evidence: 'checks verbatim 3/3 exit 0; sample 5 claims 0 wrong: 13 arrows shared centre, one warm glowing tip rest dim, dark void, no text, provenance prompt/image sha bound'
+  at: '2026-12-16T11:57:39+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

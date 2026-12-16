@@ -72,7 +72,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S5-ravi-PROD
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-CONTEXT context pack unit-09 S5 (beats B086.6) from graduated PDF-SEGMENT U9 output (identical both sides at confirmation); production run (Hadi 03:13 D21: graduated type, all remaining
   instances for this video minted; one run, side-chat agent review, no both-sides cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -128,6 +128,8 @@ history:
 - 2026-12-16T11:44:19+00:00 CLAIMABLE->CLAIMED by TestB-0643
 - 2026-12-16T11:45:33+00:00 CLAIMED->RUNNING
 - 2026-12-16T11:45:33+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-PROD/context_pack.md
+- 2026-12-16T11:57:39+00:00 SUBMITTED->IN_REVIEW by noema-queueR206
+- 2026-12-16T11:57:39+00:00 IN_REVIEW->DONE
 held_since: '2026-12-16T09:37:23+00:00'
 held_count: 2
 chain_strikes: 1
@@ -145,6 +147,14 @@ kill_at: '2026-12-16T12:04:19+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-PROD/context_pack.md
+reviewed_at: '2026-12-16T11:57:39+00:00'
+review_wait_minutes: 12.1
+review:
+  by: noema-queueR206
+  verdict: 'yes'
+  evidence: 'hq_note exit 0, purpose-count=1, context_pack exit 1 only cite-root unprovisioned no clone; sample 5 claims 0 wrong: B086.6 narration verbatim in locked transcript, visual note matches, purpose
+    present, standards cited, segment S5 panel P12'
+  at: '2026-12-16T11:57:39+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

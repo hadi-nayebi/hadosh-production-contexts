@@ -104,8 +104,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U9S5-ravi-PROD
 type_version: 14
-lifecycle: HELD
-held_on: PDF-SEG-CONTEXT-U9S5-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-PROD/context_pack.md
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'PDF-SEG-DRAFT draft unit-09 S5 panels P12 (B086.6) from PDF-SEG-CONTEXT-U9S5-ravi-PROD context pack; production run (Hadi 03:13 D21: graduated type, all remaining instances for this video minted;
   one run, side-chat agent review, no both-sides cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
 source:
@@ -150,6 +150,7 @@ history:
 - '2026-12-16T08:32:18+00:00 HELD->ESCALATED producer held twice: PDF-SEG-CONTEXT-U9S5-ravi-PROD'
 - '2026-12-16T09:37:30+00:00 ESCALATED->CLAIMABLE attempt 1: ENG-CHAINWAIT-0440 engine fix: readiness no longer escalates a chain held on live input producers (MAIN-0440a); back to HELD on its producer'
 - 2026-12-16T09:37:32+00:00 CLAIMABLE->HELD waiting PDF-SEG-CONTEXT-U9S5-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U9S5-ravi-PROD/context_pack.md
+- 2026-12-16T11:58:07+00:00 HELD->CLAIMABLE inputs ready
 held_since: '2026-12-16T09:37:32+00:00'
 held_count: 2
 chain_strikes: 0
