@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U10S3P13-ravi-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P13 image for Unit 10 S3 from DONE PDF-SEG-DRAFT-U10S3-ravi-PROD draft; graduated type, mint-ahead tldr0903 (D24 depth, ravi claimable was 0, Context 0902 picked
   none); collage wording fixed upstream single full-frame before mint (split evidence U8S3P6/U9S4P11); CLAIMABLE lane pick, not a star round; not shown to Hadi before Unit 6 stamped
@@ -134,10 +134,20 @@ history:
 - 2026-12-16T14:14:04+00:00 CLAIMABLE->CLAIMED by Production-0913
 - 2026-12-16T14:16:25+00:00 CLAIMED->RUNNING
 - 2026-12-16T14:16:25+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U10S3P13-ravi-PROD/P13.png
+- 2026-12-16T14:21:00+00:00 SUBMITTED->IN_REVIEW by noema-queueR242
+- 2026-12-16T14:21:00+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T14:24:04+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U10S3P13-ravi-PROD/P13.png
+reviewed_at: '2026-12-16T14:21:00+00:00'
+review_wait_minutes: 4.6
+review:
+  by: noema-queueR242
+  verdict: 'yes'
+  evidence: 'checks verbatim 3/3 exit 0; pixels sample 5 claims 0 wrong: five bright arrows converge from different sides into one small glowing origin near centre, merging into single shaft to right, dark
+    void, single full-frame no seam, no readable text'
+  at: '2026-12-16T14:21:00+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
