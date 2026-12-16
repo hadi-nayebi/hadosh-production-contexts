@@ -1,0 +1,25 @@
+session_id: context-worker-20261216-0929-adcce4cb
+09:30:04 step 0 DECIDE stamp 0929; worker Part A only, no agent response/team/HQ posting; sid context-worker-20261216-0929-adcce4cb
+09:30:19 step 1 RUN ls+cat previous TLDR and OPS-LANE-TLDR type
+09:30:19 step 1 EXIT 0 prev 0920 resp exists; type v11 read
+09:30:19 step 2 RUN cd repo git fetch muse/sz-jobs
+09:30:32 step 2 EXIT 0 fresh head 3d3a3abf4
+09:30:32 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0929 --side ravi --claim
+09:30:55 step 3 EXIT 0 claimed PDF-PANEL-IMAGE-U10S3P15-ravi-PROD kill 09:40 EST
+09:30:55 step 4 RUN head history files listed by lane_wake
+09:31:09 step 4 EXIT 0 history read; prior BLOCKED both-ways arrows, prompt now fixed
+09:31:09 step 5 RUN instance front matter + brief + prompt + type deliverables
+09:31:37 step 5 EXIT 0 brief/prompt read; five horizontal arrows heads right only to boat
+09:31:37 step 6 RUN media.image_gen prompt verbatim P15.prompt.txt size 1920x1080 attempt 1
+09:32:19 step 6 EXIT 0 image a3a58247-9f5b-4a43-b1cb-f173cfef91b5 viewed: exactly 5 horizontal arrows heads right only to glowing boat, no text/collage
+09:32:19 step 7 RUN convert webp to P15.png + provenance + submit note
+09:32:31 step 7 EXIT 0 P15.png 1920x1080 image_sha 7db5d61188cd provenance+note written
+09:32:31 step 8 RUN 3 instance deliverable checks
+09:32:42 step 8 EXIT 0 instance checks 3/3
+09:32:56 step 9 RUN jobs.py seal P15 --output P15.png
+09:33:20 step 9 EXIT 0 sealed SUBMITTED own 2.3
+09:33:20 step 10 RUN write TLDR 20261216-0929.md
+09:33:20 step 11 RUN OPS-LANE-TLDR v11 deliverable checks 1+2
+09:33:20 step 12 RUN jobcommit TLDR-0929 instance+png+provenance+note+TLDR+session log
+09:34:21 step 10 EXIT 0 TLDR written
+09:34:21 step 11 EXIT 0 OPS-LANE-TLDR checks 2/2 (total 5/5)

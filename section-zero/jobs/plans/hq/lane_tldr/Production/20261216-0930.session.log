@@ -1,0 +1,55 @@
+session_id: prod-worker-20261216-0930-a175a7f9
+09:30:58 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+09:31:00 step 1 EXIT 0 3d3a3abf4 batch 09:29:42: 3 jobs (+205 -11 lines, 16 files)
+09:31:00 step 2 RUN cat plans/hq/lane_tldr/Production/20261216-0924.md; echo ---RESP---; cat plans/hq/lane_tldr/Production/20261216-0924-resp.md
+09:31:00 step 2 EXIT 0 findings routed: none
+09:31:09 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0930 --side ravi --run-kind production --claim
+09:31:17 step 3 EXIT 0 Checker refusal fix once, second FAILED cause. Kill at 10 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R d
+09:31:26 step 4 RUN cat plans/job_instances/PDF-PANEL-IMAGE-U10S4P18-ravi-PROD.md; echo ===BRIEF===; cat plans/job_instances/PDF-SEG-DRAFT-U10S4-ravi-PROD/briefs/P18.txt; echo ===PROMPT===; cat plans/job_instances/PDF-SEG-DRAFT-U10S4-ravi-PROD/briefs/P18.prompt.txt
+09:31:26 step 4 EXIT 0 No axis labels in the image; any axes are drawn unlabelled.
+09:31:26 step 5 RUN head -c 3000 plans/job_instances/PDF-PANEL-IMAGE-U10S4P16-ravi-PROD.md; echo; head -c 2000 plans/job_instances/PDF-PANEL-IMAGE-U8S4P8-ravi-PROD.md; echo; cat plans/hq/lane_tldr/TestB/20261216-0845.md plans/hq/lane_tldr/TestB/20261216-0848.md plans/hq/lane_tldr/TestB/20261216-0848-resp.md plans/job_types/_later/PDF-PANEL-IMAGE.md
+09:31:26 step 5 EXIT 0 - [2x2=4] prompt/seam · U11S1P1 (n-2100): vertical seam at ~20% width reads as a split-panel edge the brief never named; within <=1/5 pass bar, parked per r-1010 ruling — a second 
+09:31:43 DECIDE generate attempt 1 from prompt file verbatim, single full-frame, no figures/text/collage; view before sealing
+09:32:20 step 6 RUN cat plans/job_instances/PDF-PANEL-IMAGE-U10S4P16-ravi-PROD/P16.provenance.txt; echo ---; cat plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U10S4P16-ravi-PROD-submit.md; python3 plans/core/jobs/jobs.py --help 2>&1 | head -60
+09:32:20 step 6 EXIT 0   -h, --help            show this help message and exit
+09:32:38 step 7 RUN python3 - <<PY
+from PIL import Image
+import hashlib, pathlib
+src=pathlib.Path.home()/"workspace/imagine_media/media-generation-p18-purpose-step-back-from-the-0-bdb2e7c2-2ada-4eb3-bf4e-d7e9d55125cf.webp"
+dst=pathlib.Path("plans/job_instances/PDF-PANEL-IMAGE-U10S4P18-ravi-PROD/P18.png"); dst.parent.mkdir(parents=True,exist_ok=True)
+im=Image.open(src).convert("RGB"); print(im.size); im=im.resize((1920,1080)); im.save(dst)
+prompt=pathlib.Path("plans/job_instances/PDF-SEG-DRAFT-U10S4-ravi-PROD/briefs/P18.prompt.txt")
+ps=hashlib.sha256(prompt.read_bytes()).hexdigest(); isha=hashlib.sha256(dst.read_bytes()).hexdigest()
+pathlib.Path("plans/job_instances/PDF-PANEL-IMAGE-U10S4P18-ravi-PROD/P18.provenance.txt").write_text(f"prompt: plans/job_instances/PDF-SEG-DRAFT-U10S4-ravi-PROD/briefs/P18.prompt.txt (stable prompt verbatim, 1920x1080, attempt 1 this wake)\nmodel: Muse media.image_gen (image model, no model name exposed to worker)\nseed_or_id: bdb2e7c2-2ada-4eb3-bf4e-d7e9d55125cf\nplan_row: PDF-PANEL-IMAGE-U10S4P18-ravi-PROD\ncite: plans/job_instances/PDF-SEG-DRAFT-U10S4-ravi-PROD/briefs/P18.txt\nprompt_sha: {ps}\nimage_sha: {isha}\n")
+pathlib.Path("plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U10S4P18-ravi-PROD-submit.md").write_text(f"instance: PDF-PANEL-IMAGE-U10S4P18-ravi-PROD\nresult: SUBMITTED P18.png 1920x1080 single full-frame dark void, winding route of glowing steps across panel, one bright straight line of light through every step end to end ending at small glowing boat top right, line strongest element, no text/letters/numbers/balloons/collage split/seam/figures seen on viewing attempt 1; step count seen: many (brief names no count)\nimage_sha: {isha}\nprompt_sha: {ps}\n")
+print(ps,isha)
+PY
+09:32:38 step 7 EXIT 0 bfbc3af33c09411dc6d0fe923ebf82b9f66f457bd7982f155f1cfa0baf8db913 159ade5d4642a1e9b663bc371045a9b9ebe1844de974ef51318150c167f12934
+09:32:46 step 8 RUN python3 - <<PY
+import yaml,subprocess,sys
+t=open("plans/job_instances/PDF-PANEL-IMAGE-U10S4P18-ravi-PROD.md").read(); fm=yaml.safe_load(t.split("---",2)[1])
+for i,d in enumerate(fm["deliverables"],1):
+ p=subprocess.run(d["check"],shell=True,text=True,capture_output=True); print(i,d["kind"],p.returncode,p.stdout.strip(),p.stderr.strip())
+PY
+python3 plans/core/jobs/jobs.py seal --help
+09:32:48 step 8 EXIT 0   --output OUTPUT
+09:33:09 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U10S4P18-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U10S4P18-ravi-PROD/P18.png
+09:33:10 step 9 EXIT 0 Schema-Version: 1
+09:33:46 step 10 RUN python3 - <<PY
+import yaml,subprocess
+t=open("plans/job_types/ops/OPS-LANE-TLDR.md").read(); fm=yaml.safe_load(t.split("---",2)[1])
+for i,d in enumerate(fm["deliverables"],1):
+ c=d["check"].replace("<report_file>","plans/hq/lane_tldr/Production/20261216-0930.md").replace("<lane>","Production")
+ p=subprocess.run(c,shell=True,text=True,capture_output=True); print(i,d["kind"],p.returncode,p.stdout.strip(),p.stderr.strip())
+PY
+09:33:46 step 10 EXIT 1                                          ^
+09:34:04 step 10b RUN python3 - <<PY
+import yaml,subprocess,re
+t=open("plans/job_types/ops/OPS-LANE-TLDR.md").read(); fm=yaml.safe_load(re.split(r"^---$",t,flags=re.M)[1])
+for i,d in enumerate(fm["deliverables"],1):
+ c=d["check"].replace("<report_file>","plans/hq/lane_tldr/Production/20261216-0930.md").replace("<lane>","Production")
+ p=subprocess.run(c,shell=True,text=True,capture_output=True); print(i,d["kind"],p.returncode,p.stdout.strip(),p.stderr.strip())
+PY
+09:34:04 step 10b EXIT 0 2 instance 0
+09:34:15 step 11 RUN python3 plans/context/jobcommit.py TLDR-P0930 "Production 0930 PDF-PANEL-IMAGE-U10S4P18-ravi-PROD SUBMITTED" --files plans/job_instances/PDF-PANEL-IMAGE-U10S4P18-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U10S4P18-ravi-PROD/P18.png plans/job_instances/PDF-PANEL-IMAGE-U10S4P18-ravi-PROD/P18.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U10S4P18-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0930.md plans/hq/lane_tldr/Production/20261216-0930.session.log --author ravi
+09:34:17 step 11 EXIT 0 2026-12-16 09:34:17 QUEUED TLDR-P0930 report/done: Production 0930 PDF-PANEL-IMAGE-U10S4P18-ravi-PROD SUBMITTED (7 files, depth 1)

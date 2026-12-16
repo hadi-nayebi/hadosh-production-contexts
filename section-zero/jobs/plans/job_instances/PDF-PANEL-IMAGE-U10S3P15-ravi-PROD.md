@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U10S3P15-ravi-PROD
 type_version: 8
-lifecycle: CLAIMED
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P15 image for Unit 10 S3 from DONE PDF-SEG-DRAFT-U10S3-ravi-PROD draft; graduated type, mint-ahead tldr0903 (D24 depth, ravi claimable was 0, Context 0902 picked
   none); collage wording fixed upstream single full-frame before mint (split evidence U8S3P6/U9S4P11); CLAIMABLE lane pick, not a star round; not shown to Hadi before Unit 6 stamped
@@ -108,8 +108,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T14:32:56+00:00'
+own_minutes: 2.3
 attempts: 1
 writer: Ravi
 reviewer_writer: Ravi
@@ -134,6 +134,10 @@ history:
 - '2026-12-16T14:30:26+00:00 BLOCKED->CLAIMABLE attempt 1: prompt fixed upstream tldr0927: five horizontal arrows, arrowheads at right-hand end only pointing right to boat, no left/up/down/diagonal heads;
   brief+prompt+draft.json rewritten, source pins refreshed'
 - 2026-12-16T14:30:40+00:00 CLAIMABLE->CLAIMED by Context-0929
+- 2026-12-16T14:32:56+00:00 CLAIMED->RUNNING
+- 2026-12-16T14:32:56+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PROD/P15.png
+- 2026-12-16T14:35:10+00:00 SUBMITTED->IN_REVIEW by Production-agent
+- 2026-12-16T14:35:10+00:00 IN_REVIEW->DONE
 held_since: '2026-12-16T14:26:05+00:00'
 attempt_history:
 - id: PDF-PANEL-IMAGE-U10S3P15-ravi-PROD
@@ -150,6 +154,14 @@ kill_at: '2026-12-16T14:40:40+00:00'
 chain_strikes: 0
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PROD/P15.png
+reviewed_at: '2026-12-16T14:35:10+00:00'
+review_wait_minutes: 2.2
+review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: backlog review
+  at: '2026-12-16T14:35:10+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
