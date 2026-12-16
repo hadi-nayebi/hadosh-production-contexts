@@ -7,6 +7,7 @@ so the number is computed in code from a named input, never eyeballed.
   inbox_alloc.py reserve --lead noema|ravi --slug <slug>
                          [--tree-file tree.json | --names-file FILE]
                          [--id N] [--lock-out DIR]
+                         [--inflight-dir DIR[,DIR...]]
       Print the allocated note path, e.g.
       plans/hq/inbox_noema/n-1905-queueR54.md  (single stdout line).
       Next id = max(existing numeric ids for that lead) + 1. Gaps are NOT
@@ -46,6 +47,15 @@ counts lock paths in its input as existing ids, so a lock that landed
 ahead of its note still reserves the number. Without --lock-out behaviour
 is unchanged; pairing (note must carry its lock) switches on after one
 round both sides, like claim.py --require-claim.
+
+In-flight scan (watchdog1743, duplicate n-2263): a tree-fed allocator
+cannot see notes other streams hold locally before landing, so two
+streams fed the same head allocate the same id. --inflight-dir takes
+comma-separated sibling stream dirs, walked recursively; every
+<n|r>-<id>[-slug].md and <n|r>-<id>.lock basename found counts as an
+existing id, merged with the tree/names/local input. A missing
+in-flight dir is exit 2, never a silent skip (a typo'd scan that sees
+nothing recreates the duplicate). Still no GitHub calls, no clock.
 """
 import json, os, re, sys, tempfile
 
@@ -155,6 +165,17 @@ def names_from_local_dir(lead):
     return names
 
 
+def names_from_inflight(dirs, lead):
+    """Basenames under sibling stream dirs (recursive). Missing dir raises."""
+    out = []
+    for d in dirs:
+        if not os.path.isdir(d):
+            raise FileNotFoundError(f"in-flight dir not found: {d}")
+        for root, _sub, files in os.walk(d):
+            out.extend(files)
+    return out
+
+
 def reserve(opts):
     lead, slug = opts.get("--lead"), opts.get("--slug")
     tree, names_file = opts.get("--tree-file"), opts.get("--names-file")
@@ -174,6 +195,12 @@ def reserve(opts):
         names = (names_from_tree(tree, lead) if tree else
                  names_from_file(names_file) if names_file else
                  names_from_local_dir(lead))
+        if opts.get("--inflight-dir"):
+            dirs = [d for d in opts["--inflight-dir"].split(",") if d]
+            if not dirs:
+                print("REFUSED --inflight-dir empty", file=sys.stderr)
+                return 2
+            names = names + names_from_inflight(dirs, lead)
     except (OSError, ValueError) as e:
         print(f"REFUSED cannot read inbox names: {e}", file=sys.stderr); return 2
     code, path = allocate(lead, slug, names, want_id)
@@ -300,6 +327,32 @@ def selftest():
                           "--names-file": names}) == 2),
             ]
         cases += cli
+        # watchdog1743 in-flight scan plants (duplicate n-2263 mechanism)
+        sib = os.path.join(d, "sibling-stream", "out")
+        os.makedirs(sib)
+        open(os.path.join(sib, "n-2263-queueR306.md"), "w").close()
+        open(os.path.join(sib, "n-2264.lock"), "w").close()
+        open(os.path.join(sib, "r-9999.md"), "w").close()
+        with contextlib.redirect_stderr(io.StringIO()), \
+                contextlib.redirect_stdout(io.StringIO()):
+            cases += [
+                ("in-flight note+lock counted: base names + sibling in-flight 2263/2264 -> 2265",
+                 reserve({"--lead": "noema", "--slug": "watchdog1743",
+                          "--names-file": names,
+                          "--inflight-dir": os.path.join(d, "sibling-stream")}) == 0
+                 and run("noema", "watchdog1743",
+                         names_from_file(names)
+                         + names_from_inflight([os.path.join(d, "sibling-stream")], "noema"))
+                 == (0, "plans/hq/inbox_noema/n-2265-watchdog1743.md")),
+                ("in-flight id reuse refused exit 3 (--id 2263)",
+                 reserve({"--lead": "noema", "--slug": "gapquest3",
+                          "--names-file": names, "--id": "2263",
+                          "--inflight-dir": sib}) == 3),
+                ("missing in-flight dir refused exit 2, never silent",
+                 reserve({"--lead": "noema", "--slug": "x",
+                          "--names-file": names,
+                          "--inflight-dir": os.path.join(d, "nope")}) == 2),
+            ]
     for label, ok in cases:
         print(("OK  " if ok else "FAIL"), label)
     n = sum(ok for _, ok in cases)
