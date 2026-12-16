@@ -1,0 +1,8 @@
+23:14:23 step 1 RUN verify TLDR vs fresh git + session log
+23:14:33 step 1 EXIT 0 TLDR not at remote head 23ec490d7; worker session clean, no SKIP/hand-patch
+23:14:33 step 2 RUN lane_wake confirm + lifecycle counts
+23:14:36 step 2 EXIT 3 none claimable confirmed
+23:14:50 step 3 RUN team_post end-of-run
+23:14:50 step 3 EXIT 0 team post hq/team_ravi/context-20261215-2314__context__2314.md
+23:14:50 step 4 RUN jobcommit resp + log + team post
+23:15:00 step 4 EXIT 0 resp commit queued
