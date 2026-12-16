@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "MAIN-1531n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1160.lock",
+   "hq/inbox_ravi/r-1160.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1522 to Noema",
+  "enqueued_at": 1797453102.8849425
+ },
+ {
+  "job_id": "TLDR-1527",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1525-resp.md",
+   "hq/lane_tldr/TestB/20261216-1525-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1525 asset plan",
+  "enqueued_at": 1797453116.8862774
+ },
+ {
+  "job_id": "SYNC-MERGE-1532",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1532",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1529-resp.md",
+   "hq/team_ravi/production-20261216-1530__production__1530.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
