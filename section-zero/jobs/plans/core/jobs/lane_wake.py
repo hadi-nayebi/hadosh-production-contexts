@@ -22,7 +22,11 @@ def standards_for(fm):
     Both shapes: {standards:{...}} and groups-at-top-level (Context 2340 BLOCKED on this, 2026-12-15 23:40)."""
     pinned = next((x["path"] for x in (fm.get("source") or []) if isinstance(x, dict) and "STANDARDS" in x.get("path", "")), None)
     vj = os.environ.get("JOBS_VIDEO_JSON") or fm.get("video_json") or pinned or "video.json"
-    doc = _j.load(open(vj))
+    try: doc = _j.load(open(vj))
+    except OSError:
+        if not (os.environ.get("JOBS_VIDEO_JSON") or fm.get("video_json") or pinned):
+            raise OSError(f"no STANDARDS source pinned in instance fill and no video_json (mint fault, TLDR-1337; bare fallback {vj!r} absent)")
+        raise
     return vj, doc.get("standards") or {k: v for k, v in doc.items() if not k.startswith("_")}
 
 
@@ -340,7 +344,14 @@ def selftest():
     assert ch is None; ok += 1                                                                # pool d: side-less production passes neither side
     import inspect as _insp
     assert "side=None" in _insp.getsource(main).split("jobs.next_for(")[1].split("\n")[0]; ok += 1  # pool e: main never pre-filters side in next_for (dead-live fault 1250)
-    print(f"lane_wake selftest PASS {ok}/39")
+    _sv = os.environ.pop("JOBS_VIDEO_JSON", None); _cwd3 = os.getcwd(); os.makedirs(os.path.join(d, "empty"), exist_ok=True); os.chdir(os.path.join(d, "empty"))
+    try:
+        try: standards_for({"source": [{"path": "plans/context/units/unit-01/STAMPS.md"}]}); raise AssertionError
+        except OSError as e: assert "no STANDARDS source pinned" in str(e); ok += 1  # TLDR-1337 unpinned mint named, not bare video.json ENOENT
+    finally:
+        os.chdir(_cwd3)
+        if _sv is not None: os.environ["JOBS_VIDEO_JSON"] = _sv
+    print(f"lane_wake selftest PASS {ok}/40")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can

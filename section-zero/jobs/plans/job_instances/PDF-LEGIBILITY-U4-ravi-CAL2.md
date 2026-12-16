@@ -109,6 +109,8 @@ source:
   sha: 785970ac8972857da40ba9386c37c4ccd6ceae5a
 - path: plans/context/units/unit-04/APPROVED.md
   sha: 2f96a7436b50954d26010a17cd25848574967613
+- path: plans/context/STANDARDS.draft.json
+  sha: 903f9070b37e40fd317949a1bc73db23c023922d
 scope:
   video: section-zero
   unit: unit-04

@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-1338",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1338-resp.md",
+   "hq/lane_tldr/Context/20261216-1338-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1338 picked none",
+  "enqueued_at": 1797446379.1756136
+ },
+ {
+  "job_id": "TLDR-1337a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1.md",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint refuses standards_groups without STANDARDS pin (Context1329F2/1335F1); picker names unpinned mint; repair LEGIBILITY CAL1/CAL2 pins; selftests 40/40 134/134",
+  "enqueued_at": 1797446395.905562
+ },
+ {
+  "job_id": "TLDR-1341",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1338-resp.md",
+   "hq/lane_tldr/TestB/20261216-1338-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1338 idle",
+  "enqueued_at": 1797446403.8917089
+ },
+ {
+  "job_id": "SWEEP-1340",
+  "author": "ravi",
+  "files": [
+   "plan/spec_gaps.json"
+  ],
+  "deletes": [],
+  "lines_added": 128,
+  "lines_removed": 56,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -1,10 +1,10 @@
 {
- "audited": "2026-12-16",
- "fresh_git": "0764a73fa",
+ "audited": "2026-12-16T13:36-05:00",
+ "fresh_git": "d023d84d4",
  "counts": {
-  "IMPLEMENTED": 15,
-  "PARTIAL": 23,
-  "DESCRIBED-ONLY": 12
+  "PARTIAL": 25,
+  "IMPLEMENTED": 16,
+  "DESCRIBED-ONLY": 11
  },
  "rows": [
   {
@@ -15,7 +15,8 @@
    "where": "pipeline.py + sprint cron mints",
    "prove": "grep MINT_AHEAD core/jobs/pipeline.py; claimable per test lane >0",
    "status": "PARTIAL",
-   "evidence": "pipeline.py:82 MINT_AHEAD=2 only PRINTS a gap; nothing mints; lanes starved 6x today"
+   "evidence": "pipeline.py:82 MINT_AHEAD=2 only PRINTS a gap; nothing mints; lanes starved 6x today",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-02",
@@ -25,7 +26,8 @@
    "where": "pipeline.py slots + sprint cron",
    "prove": "pipeline.py TEST SLOTS OPEN line == 0",
    "status": "PARTIAL",
-   "evidence": "pipeline.py:142 counts open slots; refill is prose in sprint body, no gate"
+   "evidence": "pipeline.py:142 counts open slots; refill is prose in sprint body, no gate",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-03",
@@ -35,7 +37,8 @@
    "where": "lane_wake.py next_for(side=None)",
    "prove": "lane_wake.py --selftest 39/39",
    "status": "IMPLEMENTED",
-   "evidence": "lane_wake.py:416 side=None, selftest pool e; first cross-side claim not yet seen"
+   "evidence": "lane_wake.py:416 side=None, selftest pool e; first cross-side claim not yet seen",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-04",
@@ -45,7 +48,8 @@
    "where": "generic graduation->mint gate",
    "prove": "every graduated type has production minted",
    "status": "PARTIAL",
-   "evidence": "mint_followons.py covers SEGMENT chain only; no generic gate (SEG-IMAGE gap 08:02)"
+   "evidence": "mint_followons.py covers SEGMENT chain only; no generic gate (SEG-IMAGE gap 08:02)",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-05",
@@ -55,7 +59,8 @@
    "where": "mint_followons pool_conflict + coverage.py",
    "prove": "coverage.json duplicates == 0",
    "status": "PARTIAL",
-   "evidence": "pool_conflict blocks new; 2 duplicates still DONE (SEGMENT U10, PANEL U6S1P2)"
+   "evidence": "pool_conflict blocks new; 2 duplicates still DONE (SEGMENT U10, PANEL U6S1P2)",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-06",
@@ -65,7 +70,8 @@
    "where": "pipeline.py NEXT-TO-TEST ranking",
    "prove": "pipeline.json next[].unlocks not null",
    "status": "DESCRIBED-ONLY",
-   "evidence": "pipeline.py:160 says rank 'set at mint planning'; unlocks never computed"
+   "evidence": "pipeline.py:160 says rank 'set at mint planning'; unlocks never computed",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-07",
@@ -75,7 +81,8 @@
    "where": "gate over cron bodies/picker/engine",
    "prove": "a planted unsourced cap fails a check",
    "status": "PARTIAL",
-   "evidence": "dashboard S3 lists limits; nothing refuses an unsourced one"
+   "evidence": "dashboard S3 lists limits; nothing refuses an unsourced one",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-08",
@@ -85,7 +92,8 @@
    "where": "mint gate on input",
    "prove": "consecutive rounds' input_sha differ",
    "status": "DESCRIBED-ONLY",
-   "evidence": "sprint-body prose only; no mint check found"
+   "evidence": "sprint-body prose only; no mint check found",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-09",
@@ -95,7 +103,8 @@
    "where": "lane_wake.py + check_types W-LAYER",
    "prove": "W-LAYER claim warnings",
    "status": "IMPLEMENTED",
-   "evidence": "lane_wake.py LAYER_CONTRACT + check_types.py:118"
+   "evidence": "lane_wake.py LAYER_CONTRACT + check_types.py:118",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-10",
@@ -105,7 +114,8 @@
    "where": "lane_wake.py INJECTORS",
    "prove": "grep INJECTORS lane_wake.py",
    "status": "IMPLEMENTED",
-   "evidence": "lane_wake.py:233 six injectors, INJECTED manifest"
+   "evidence": "lane_wake.py:233 six injectors, INJECTED manifest",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-11",
@@ -115,7 +125,8 @@
    "where": "skill files + example injector",
    "prove": "injected text has example paths",
    "status": "DESCRIBED-ONLY",
-   "evidence": "no example injector; 6 skill files have no example sets (style_library draft running)"
+   "evidence": "drafts/style_library/{workshop,computer_space,bad} in git; no example injector in lane_wake INJECTORS (lane_wake.py:233)",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-12",
@@ -125,7 +136,8 @@
    "where": "style library + injector by unit space",
    "prove": "pair injected for U1-U14 jobs",
    "status": "DESCRIBED-ONLY",
-   "evidence": "nothing exists in git"
+   "evidence": "drafts/style_library/STYLE_PAIRS.md + contrast png in git; nothing injects the pair at pickup",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-13",
@@ -135,7 +147,8 @@
    "where": "skill lint gate",
    "prove": "lint refuses copy-this-look line",
    "status": "PARTIAL",
-   "evidence": "lesson_exit_check gates NEW lines; existing 6 skill files untagged, no lint"
+   "evidence": "lesson_exit_check gates NEW lines; existing 6 skill files untagged, no lint",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-14",
@@ -145,7 +158,8 @@
    "where": "lane_wake inj_standards",
    "prove": "standards block in INJECTED",
    "status": "IMPLEMENTED",
-   "evidence": "lane_wake.py:163 inj_standards video+unit+beat"
+   "evidence": "lane_wake.py:163 inj_standards video+unit+beat",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-15",
@@ -155,7 +169,8 @@
    "where": "lane cron every: from lane_speed.py",
    "prove": "every: recomputed each sprint",
    "status": "PARTIAL",
-   "evidence": "all lanes fixed 3m; lane_speed.py measures, nothing sets cadence"
+   "evidence": "all lanes fixed 3m; lane_speed.py measures, nothing sets cadence",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-16",
@@ -165,7 +180,8 @@
    "where": "TEMPLATE + W-LAYER gate strict",
    "prove": "check_types W-LAYER == 0",
    "status": "PARTIAL",
-   "evidence": "W-LAYER ~40 types warn, gate not strict"
+   "evidence": "W-LAYER ~40 types warn, gate not strict",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-17",
@@ -175,7 +191,8 @@
    "where": "type deliverable paths",
    "prove": "no type names inbox_ravi submit",
    "status": "PARTIAL",
-   "evidence": "TEMPLATE.md:85 right; 5 graduated types still lead-inbox path (pusher exempted)"
+   "evidence": "TEMPLATE.md:85 right; 5 graduated types still lead-inbox path (pusher exempted)",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-18",
@@ -185,7 +202,8 @@
    "where": "jobs.py kill_at",
    "prove": "kill_at = 2x bucket in claim",
    "status": "PARTIAL",
-   "evidence": "jobs.py stamps kill_at; 2x rule not verified; seal race killed 2 sealed jobs 11:36"
+   "evidence": "jobs.py stamps kill_at; 2x rule not verified; seal race killed 2 sealed jobs 11:36",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-19",
@@ -195,7 +213,8 @@
    "where": "OPS-LANE-TLDR checks",
    "prove": "worker_session bound in TLDR",
    "status": "PARTIAL",
-   "evidence": "OPS-LANE-TLDR v11; worker_session binding parked r11-1"
+   "evidence": "OPS-LANE-TLDR v11; worker_session binding parked r11-1",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-20",
@@ -205,7 +224,8 @@
    "where": "sprint cron + ops_checks",
    "prove": "a star refused without session review record",
    "status": "PARTIAL",
-   "evidence": "sprint-body prose; ops_checks lane-pair only"
+   "evidence": "sprint-body prose; ops_checks lane-pair only",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-21",
@@ -215,7 +235,8 @@
    "where": "OPS-LANE-RESPOND + missing-response gate",
    "prove": "every TLDR has a response next wake",
    "status": "PARTIAL",
-   "evidence": "type exists; 26 missing-response sightings, 12 open, no gate"
+   "evidence": "type exists; 26 missing-response sightings, 12 open, no gate",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-22",
@@ -225,7 +246,8 @@
    "where": "OPS-LANE-RESPOND v10 + lesson_exit_check + LANE CRON BODIES",
    "prove": "lesson: line in every v10 response",
    "status": "PARTIAL",
-   "evidence": "v10 + check landed 13:31; lane cron bodies still say 'decide accept/blocked/rerun', no lesson step; no live v10 response yet"
+   "evidence": "OPS-LANE-RESPOND v10 + lesson_exit_check.py in git; ctx lane cron carries lesson exit, prod/testb lane crons 0 lesson: lines; no live resp with lesson: yet (sampled lane_tldr/*/*-resp.md)",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-23",
@@ -235,7 +257,8 @@
    "where": "OPS-LANE-RESPOND v10 + jobs.py",
    "prove": "held -R never claimable",
    "status": "PARTIAL",
-   "evidence": "v10 written; engine has no hold-on-redo: -R claimable in a race"
+   "evidence": "v10 written; engine has no hold-on-redo: -R claimable in a race",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-24",
@@ -245,7 +268,8 @@
    "where": "v10 + spot-check sampler",
    "prove": "sample log per hour",
    "status": "PARTIAL",
-   "evidence": "v10 says it; spot-check is prose in prod cron, no sampler"
+   "evidence": "v10 says it; spot-check is prose in prod cron, no sampler",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-25",
@@ -255,7 +279,8 @@
    "where": "lesson_exit_check + lessons.py",
    "prove": "ACTION lessons == 0",
    "status": "PARTIAL",
-   "evidence": "check refuses repeat w/o owner request; 47 ACTION lessons open"
+   "evidence": "check refuses repeat w/o owner request; 47 ACTION lessons open",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-26",
@@ -265,7 +290,8 @@
    "where": "star_ledger same-input",
    "prove": "STAR_LEDGER 'Same input' column",
    "status": "IMPLEMENTED",
-   "evidence": "star_ledger.json every star 'yes'"
+   "evidence": "star_ledger.json every star 'yes'",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-27",
@@ -275,7 +301,8 @@
    "where": "jobs.py review + ledger",
    "prove": "reviewed_at on both instances",
    "status": "IMPLEMENTED",
-   "evidence": "jobs.py:743 review stamps reviewed_at"
+   "evidence": "jobs.py:743 review stamps reviewed_at",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-28",
@@ -285,7 +312,8 @@
    "where": "star_ledger divergent-pair gate",
    "prove": "planted divergent pair refused",
    "status": "DESCRIBED-ONLY",
-   "evidence": "no adjudication gate in star_ledger.py"
+   "evidence": "no adjudication gate in star_ledger.py",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-29",
@@ -294,8 +322,9 @@
    "hadi": "\"take a star and double check\" 01:27",
    "where": "star_ledger holds file",
    "prove": "held ASSEMBLE R5 not counted",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "ledger counts ASSEMBLE 5/5 (30 stars, 6 grad) despite hold; fix running"
+   "status": "IMPLEMENTED",
+   "evidence": "fresh git star_ledger.json totals stars=29 graduated=5 held_rounds=1 (13:36Z gen); hold respected",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-30",
@@ -305,7 +334,8 @@
    "where": "round_check.py",
    "prove": "round_check exit 0",
    "status": "IMPLEMENTED",
-   "evidence": "job_types/_plan_jobs/round_check.py"
+   "evidence": "job_types/_plan_jobs/round_check.py",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-31",
@@ -315,7 +345,8 @@
    "where": "star_ledger lane_pair_run",
    "prove": "graduated requires lane_pair_run both",
    "status": "IMPLEMENTED",
-   "evidence": "star_ledger.py:219-222"
+   "evidence": "star_ledger.py:219-222",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-32",
@@ -325,7 +356,8 @@
    "where": "star_ledger skill_sha equal",
    "prove": "skill_sha non-empty+equal",
    "status": "IMPLEMENTED",
-   "evidence": "star_ledger.py:222"
+   "evidence": "star_ledger.py:222",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-33",
@@ -335,7 +367,8 @@
    "where": "gate: graduated type has explainer+opinion",
    "prove": "explainer file per graduated type",
    "status": "DESCRIBED-ONLY",
-   "evidence": "no gate; SEGMENT/CONTEXT explainers owed, 3 await opinion"
+   "evidence": "no gate; SEGMENT/CONTEXT explainers owed, 3 await opinion",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-34",
@@ -345,7 +378,8 @@
    "where": "layer_ledger.py + sprint",
    "prove": "next bump on top layer",
    "status": "PARTIAL",
-   "evidence": "layer_ledger counts (warn on unknown); nothing routes next bump to top layer"
+   "evidence": "layer_ledger counts (warn on unknown); nothing routes next bump to top layer",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-35",
@@ -355,7 +389,8 @@
    "where": "lessons.py + LESSONS_DONE",
    "prove": "runs without lesson == 0",
    "status": "PARTIAL",
-   "evidence": "lessons.py counts; landing is manual LESSONS_DONE.json"
+   "evidence": "lessons.py counts; landing is manual LESSONS_DONE.json",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-36",
@@ -365,7 +400,8 @@
    "where": "lessons.py ACTION -> gate",
    "prove": "ACTION list empty",
    "status": "PARTIAL",
-   "evidence": "lessons.py flags ACTION; no enforcement"
+   "evidence": "lessons.py flags ACTION; no enforcement",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-37",
@@ -375,7 +411,8 @@
    "where": "pipeline.py gap gate",
    "prove": "CATALOG GAP REVIEW DUE prints at 10",
    "status": "IMPLEMENTED",
-   "evidence": "pipeline.py:146 + selftest"
+   "evidence": "pipeline.py:146 + selftest",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-38",
@@ -385,7 +422,8 @@
    "where": "check_types + review_check",
    "prove": "ASSIGNMENT row + valid review",
    "status": "IMPLEMENTED",
-   "evidence": "check_types/review_check"
+   "evidence": "check_types/review_check",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-39",
@@ -395,7 +433,8 @@
    "where": "calibration rounds + graduation gate",
    "prove": "CAL rounds DONE before judge star",
    "status": "PARTIAL",
-   "evidence": "LEGIBILITY v12 anchor mode; CAL1/CAL2 CLAIMABLE; no gate; graduated visual types never calibrated"
+   "evidence": "LEGIBILITY v12 anchor mode; CAL1/CAL2 CLAIMABLE; no gate; graduated visual types never calibrated",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-40",
@@ -405,7 +444,8 @@
    "where": "_skills for judges",
    "prove": "skill file per judge type",
    "status": "DESCRIBED-ONLY",
-   "evidence": "drafts only (LEGIBILITY, FRESH-CHECK), not in _skills"
+   "evidence": "drafts only (LEGIBILITY, FRESH-CHECK), not in _skills",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-41",
@@ -415,7 +455,8 @@
    "where": "mint inputs",
    "prove": "judge rounds cite stage inputs",
    "status": "DESCRIBED-ONLY",
-   "evidence": "no mint rule found"
+   "evidence": "no mint rule found",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-42",
@@ -425,7 +466,8 @@
    "where": "share_hadi.py + sprint check",
    "prove": "share_hadi.py check ids -> 0 unshared",
    "status": "IMPLEMENTED",
-   "evidence": "share_hadi.py + sprint-body check"
+   "evidence": "share_hadi.py + sprint-body check",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-43",
@@ -435,7 +477,8 @@
    "where": "DESIGN_LOG gate",
    "prove": "SETTLED rows cite n-id",
    "status": "DESCRIBED-ONLY",
-   "evidence": "prose; D28-D33 OPEN, rows duplicated"
+   "evidence": "prose; D28-D33 OPEN, rows duplicated",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-44",
@@ -445,7 +488,8 @@
    "where": "dashboard cron + Noema job",
    "prove": "peer_to_noema.md each run; her audit note",
    "status": "PARTIAL",
-   "evidence": "Ravi side in cron; file skipped 12:42; Noema job not named"
+   "evidence": "Ravi side in cron; file skipped 12:42; Noema job not named",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-45",
@@ -455,7 +499,8 @@
    "where": "new_note.py --wake",
    "prove": "exit 4 on second",
    "status": "IMPLEMENTED",
-   "evidence": "hq/new_note.py:7"
+   "evidence": "hq/new_note.py:7",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-46",
@@ -465,7 +510,8 @@
    "where": "dashboard repeat detector",
    "prove": "same RED twice -> fail",
    "status": "DESCRIBED-ONLY",
-   "evidence": "AGENTS prose; no repeat detector"
+   "evidence": "AGENTS prose; no repeat detector",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-47",
@@ -475,7 +521,8 @@
    "where": "draw.py budget + all report bodies",
    "prove": "draw.py budget_check exit 3 >40",
    "status": "PARTIAL",
-   "evidence": "dashboard gated (20 words); sprint/liaison/manifesto still text"
+   "evidence": "dashboard gated (20 words); sprint/liaison/manifesto still text",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-48",
@@ -485,7 +532,8 @@
    "where": "voice_once.py + cron bodies",
    "prove": "voice_once exit 0",
    "status": "IMPLEMENTED",
-   "evidence": "tools/voice_once.py; tts in cron bodies"
+   "evidence": "tools/voice_once.py; tts in cron bodies",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-49",
@@ -495,7 +543,8 @@
    "where": "dashboard cron + draw.py",
    "prove": "canvas check",
    "status": "IMPLEMENTED",
-   "evidence": "sz-dashboard-30min cron, draw.py size assert"
+   "evidence": "sz-dashboard-30min cron, draw.py size assert",
+   "first_seen": "2026-12-16"
   },
   {
    "id": "R-50",
@@ -505,7 +554,30 @@
    "where": "report gate",
    "prove": "no U7+ image in Hadi report before U6 stamp",
    "status": "DESCRIBED-ONLY",
-   "evidence": "no gate found"
+   "evidence": "no gate found",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "id": "R-51",
+   "stage": "AUDIT",
+   "req": "Spec-gap worker flags described-but-not-implemented",
+   "hadi": "13:31 quote in WORKFLOW_SPEC",
+   "where": "sz-spec-gap-audit cron",
+   "prove": "hourly SPEC_GAPS+chart+voice",
+   "status": "PARTIAL",
+   "evidence": "cron exists, first run 13:36; glossary rotation not yet at scale",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "id": "R-52",
+   "stage": "AUDIT",
+   "req": "Glossary up to 500 concepts iterated to flag gaps",
+   "hadi": "13:33 quote in WORKFLOW_SPEC",
+   "where": "plan/GLOSSARY.md+glossary.json",
+   "prove": "entries with status+last_checked",
+   "status": "PARTIAL",
+   "evidence": "seeded this run (see glossary.json); far from 500, separate glossary worker owed",
+   "first_seen": "2026-12-16"
   }
  ]
 }
