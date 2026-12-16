@@ -1,12 +1,12 @@
-# Job 1 explainer — PDF-SEGMENT (proven, both runs DONE)
+# Job 1 explainer — PDF-SEGMENT (graduated, star 3 of 3)
 
 For Hadi, after Noema's one round of second opinion (opinion, not a reject gate).
 Infographic: goal files/explainers/job01-PDF-SEGMENT.png (1800px cap respected by maker)
-Audio: goal files/explainers/ravi-explainer-job01-PDF-SEGMENT.mp3 (288 s, cap 300 s)
+Audio: goal files/explainers/ravi-explainer-job01-PDF-SEGMENT.mp3 (re-recorded after graduation refresh, cap 300 s)
 Script: job01-PDF-SEGMENT.md beside this file (same text as goal copy).
 
 ## Two perspectives, slot paired with fill
-| Abstraction (type v10, fixed v11) | Objective (Unit 6 instance) |
+| Abstraction (star 1 v10, fixed v11; type now v16) | Objective (Unit 6 instance) |
 |---|---|
 | slot: unit (canonical unit-NN from v11) | unit-06 (Ravi run minted U6 — the divergence that forced v11 + resp12 checker gate) |
 | slot: locked transcript @sha, no open amend | Unit 6 locked transcript, blob 63f7522f, 10 beats |
@@ -16,6 +16,6 @@ Script: job01-PDF-SEGMENT.md beside this file (same text as goal copy).
 | estimate 9, bucket 10, kill 20 | Ravi ~1 min own work, Noema seal-only stamp; neither a clean sample, estimate unchanged |
 
 ## What the run proved / found
-Proven: same input, two honest cuts both satisfy the type; output feeds job 2 PDF-SEG-CONTEXT.
+Graduated star 3 of 3: rounds 1-3 both sides DONE, cross-reviews pass each round; output feeds job 2 PDF-SEG-CONTEXT (job 2 at star 2). Graduated 2/98.
 Found: (1) unit spelling unpinned -> v11 pin + resp12 code gate; (2) consolidation rule unstated (8 vs 10 panels) -> v11 guidance.
 Story: Unit 6 is the slot-machine unit, next for Hadi's stamp; axes fail on houseboat/patrol boat, new axes price/capacity/time-on-board, house arrow -> cluster.

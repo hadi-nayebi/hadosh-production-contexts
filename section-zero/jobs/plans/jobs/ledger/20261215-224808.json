@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "FR4R1-PDF-PANEL-IMAGE-U6S1P1-RAVI",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "job4 round1 ravi FAILED: content check refuses collage panel twice (0.90/0.87 vs 0.85), own_minutes 4",
+  "enqueued_at": 1797392828.3849597
+ },
+ {
+  "job_id": "TLDR-2232i",
+  "author": "ravi",
+  "files": [
+   "job_types/_explainers/PDF-SEG-DRAFT/README.md",
+   "job_types/_explainers/PDF-SEG-DRAFT/job03-PDF-SEG-DRAFT.md",
+   "job_types/_explainers/PDF-SEGMENT/README.md",
+   "job_types/_explainers/PDF-SEGMENT/job01-PDF-SEGMENT.md"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 42,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "explainer refresh jobs 1+3 per Noema wake2233: graduated star 3, job1 v16, job3 v9 + finding 3 prompt_file, graduated 2/98, job2 star 2; scripts+READMEs, audio re-recorded",
+  "enqueued_at": 1797392837.3659995
+ },
+ {
+  "job_id": "SWEEP-2248",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-2245-2__liaison__2245.md",
+   "hq/team_ravi/liaison-20261215-2245__liaison__2245.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

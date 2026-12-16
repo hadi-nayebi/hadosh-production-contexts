@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U6S1P1-ravi-R1
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: FAILED
 held_on: ''
 objective: 'Job 4 round 1 (star 1 attempt) on PDF-PANEL-IMAGE v8: panel P1 image for Unit 6 S1 from DONE PDF-SEG-DRAFT-U6S1-ravi-R3 draft, same canonical input Noema mints; Ravi side, Context side chat
   worker'
@@ -106,10 +106,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: ravi-context
+claimed_at: '2026-12-16T03:41:59+00:00'
+done_at: '2026-12-16T03:45:58+00:00'
+own_minutes: 4
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -118,6 +118,10 @@ held_count: 1
 history:
 - 2026-12-16T03:26:22+00:00 PLANNED->HELD minted
 - 2026-12-16T03:37:42+00:00 HELD->CLAIMABLE inputs ready
+- 2026-12-16T03:41:59+00:00 CLAIMABLE->CLAIMED by ravi-context
+- 2026-12-16T03:45:58+00:00 CLAIMED->RUNNING ravi-context generating P1 from stable prompt
+- '2026-12-16T03:45:58+00:00 RUNNING->FAILED checker refusal twice: asset_checks content incompressible 0.90 gen1, 0.87 gen2 vs 0.85 threshold; real collage panels refused; type v8 s6 second refusal FAILED'
+kill_at: '2026-12-16T03:51:59+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
