@@ -19,6 +19,21 @@ next job. Composites only after their children pass. Every run is timed
 (claimed_at → done_at, own_minutes) and the multi-day plan continues in
 between, planned from measured times. Nothing mints until Hadi says go.
 
+### Status 2026-12-16 02:35 — CONTEXT graduates 2/100; DRAFT CONF ravi submitted
+- Stars 18, graduated 2/100 (ledger 02:30 EST from git): SEGMENT 5/5
+  graduated, CONTEXT 5/5 graduated (CONF pair U9S1 both lane pairs,
+  skill f3229ad0 both, cross-reviews both ways), DRAFT 5/5 HELD
+  (ravi CONF U9S1 SUBMITTED Context-0230 own 1.0 min, skill 8e60465b;
+  noema mirror not yet minted at 02:35), PANEL-IMAGE 3/5 (R4 U8S1P1
+  CLAIMABLE both, prio 20), OPS pair 0/5.
+- Context 0230 session clean: RUN 16 DECIDE 2 UNCLEAR/BLOCKED/SKIP 0;
+  findings F1 [L:fm] submit-record inbox path, F2 [L:cron] jobcommit
+  instance-id wording — both known, routed. Layer ledger totals:
+  fm 41, cron 37, engine 36, mint 26 — fm/cron fixes ride next bumps.
+- Open owed: CONTEXT v11 review (claim tldr0231), jobcommit alloc
+  pairing + dup-id mirror, SEGMENT v17 D13 flag, SEGMENT/CONTEXT
+  explainers for Noema opinion, DRAFT noema CONF mirror (Noema).
+
 ### Status 2026-12-16 01:41 — PANEL star 2/5; D19 held graduations; binary route built
 - Stars: SEGMENT 5/5 graduation HELD (U9 confirmation CLAIMABLE both sides,
   skill-injected), CONTEXT 5/5 HELD (confirmation after SEGMENT U9 S1),

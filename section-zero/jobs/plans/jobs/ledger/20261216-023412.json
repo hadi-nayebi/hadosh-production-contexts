@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-0231c",
+  "author": "ravi",
+  "files": [
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "campaign status 0235 CONTEXT graduated 2/100 DRAFT CONF submitted",
+  "enqueued_at": 1797406379.468049
+ },
+ {
+  "job_id": "TLDR-0230",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0230-resp.md",
+   "hq/lane_tldr/Context/20261216-0230-resp.session.log",
+   "hq/team_ravi/context-20261216-0233__context__0233.md",
+   "jobs/ctx/TLDR-0230.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0230 accept landed, F1 F2 routed",
+  "enqueued_at": 1797406422.0590336
+ }
+]
