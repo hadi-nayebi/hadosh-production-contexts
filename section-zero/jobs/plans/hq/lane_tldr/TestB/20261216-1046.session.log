@@ -1,0 +1,14 @@
+session_id: worker-TestB-1046-ab1991c5
+10:46:52 step 1 RUN ls plans/hq/lane_tldr/TestB/ + cat plans/job_types/ops/OPS-LANE-TLDR.md
+10:46:52 step 1 EXIT 0 prev TLDR 1045 present no resp yet (one wake); type v11 read
+10:46:52 step 2 RUN cat 20261216-1045.md + session log + date
+10:46:52 step 2 EXIT 0 prev picked none exit3; stamp 1046 EST
+10:46:56 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls plans/hq/lane_tldr/TestB/20261216-1045-resp.md
+10:47:00 step 3 EXIT 0 fetch done; 1045-resp check above
+10:47:04 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1046 --side ravi --claim
+10:47:12 step 4 EXIT 3 lane_wake output above
+10:47:22 DECIDE picked none MINIMAL; stamps none/none per OPS-LANE-TLDR v9+; no instance to run or seal
+10:47:22 step 5 RUN OPS-LANE-TLDR v11 deliverable-1 check substituted report_file=plans/hq/lane_tldr/TestB/20261216-1046.md
+10:47:22 step 5 EXIT 0 deliverable-1 check
+10:47:25 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1046 "TestB 1046 picked none lane_wake exit 3" --files plans/hq/lane_tldr/TestB/20261216-1046.md plans/hq/lane_tldr/TestB/20261216-1046.session.log --author ravi
+10:47:26 step 6 EXIT 0 jobcommit TLDR-B1046 queued
