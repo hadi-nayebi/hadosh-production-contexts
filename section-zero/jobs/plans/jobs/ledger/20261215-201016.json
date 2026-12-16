@@ -1,0 +1,44 @@
+[
+ {
+  "job_id": "TLDR-2012a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-873.md"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake2012: job1 cross-review both pass, PJ edges +2 (r-873 answering n-1937)",
+  "enqueued_at": 1797383381.5458639
+ },
+ {
+  "job_id": "FR1-PDF-SEGMENT-U6-RAVI",
+  "author": "ravi",
+  "files": [
+   "context/reports/FR1-PDF-SEGMENT-U6-RAVI.md",
+   "hq/inbox_ravi/PDF-SEGMENT-U6-ravi-submit.md",
+   "hq/inbox_ravi/r-872.md",
+   "job_instances/PDF-SEGMENT-U6-ravi.md",
+   "job_instances/PDF-SEGMENT-U6-ravi/segments.json",
+   "jobs/ctx/69462.md"
+  ],
+  "deletes": [],
+  "lines_added": 221,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "FR1-PDF-SEGMENT-U6-RAVI.md": [
+    0,
+    2783
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "PDF-SEGMENT-U6-ravi segments for unit, SUBMITTED; catalog seal trailers in instance file (schema finding 8)",
+  "enqueued_at": 1797383410.7779245
+ }
+]
