@@ -103,7 +103,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U13-noema-R6
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'ASSEMBLE round 6 test on Unit 13 at v12 (caption_font pinned DejaVuSans, same pin both sides): every segment SEG-IMAGE DONE S1-S8, 17 panels, segments.json DONE; new input per vary rule (R5=U8);
   CLAIMABLE lane pick, no hand run; Noema copy-mints same pins; star 5 held on font divergence until this round'
@@ -163,8 +163,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-1330
+claimed_at: '2026-12-16T18:35:41+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -206,7 +206,10 @@ side: noema
 history:
 - 2026-12-16T18:32:44+00:00 PLANNED->PENDING minted
 - 2026-12-16T18:32:45+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T18:35:41+00:00 CLAIMABLE->CLAIMED by Forward-1330
+kill_at: '2026-12-16T18:55:41+00:00'
+skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
+skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
