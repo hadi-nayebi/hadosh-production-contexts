@@ -1,0 +1,22 @@
+session_id: sz-testb-20261216-1523-worker
+15:23:56 step 1 RUN ls plans/hq/lane_tldr/TestB/ | tail -20; date
+15:23:56 step 1 EXIT 0 listed lane dir and date
+15:24:00 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md; cat plans/hq/lane_tldr/TestB/20261216-1520.md
+15:24:00 step 2 EXIT 0 read type and prev TLDR
+15:24:05 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+15:24:07 step 3 EXIT 0 fresh git fetched
+15:24:11 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1523 --side ravi --claim
+15:24:24 step 4 EXIT 4 lane_wake claim output in scratch/testb-1523-lane_wake.txt
+15:24:32 DECIDE lane_wake exit 4, all candidates SKIPPED side noema, picked none MINIMAL per body step 1
+15:24:32 step 5 RUN grep -l "^picked: none" plans/hq/lane_tldr/TestB/*.md | tail -3
+15:24:32 step 5 EXIT 0 read prior picked-none TLDR shape
+15:24:47 step 6 RUN write plans/hq/lane_tldr/TestB/20261216-1523.md (MINIMAL picked none)
+15:25:00 step 6 EXIT 0 TLDR written
+15:25:00 step 7 RUN cat plans/AGENTS.md
+15:25:00 step 7 EXIT 0 house rules read
+15:25:10 step 8 RUN python3 bound-line check on TLDR (picked none coherence)
+15:25:10 step 8 EXIT 0 bound-line check
+15:25:20 step 9 RUN tail prev session log to check commit logging; sed session RUN count to 10 in TLDR
+15:25:20 step 9 EXIT 0 session count corrected
+15:25:24 step 10 RUN python3 plans/context/jobcommit.py TLDR-B1523 "TestB 1523 picked none exit 4" --files plans/hq/lane_tldr/TestB/20261216-1523.md plans/hq/lane_tldr/TestB/20261216-1523.session.log --author ravi
+15:25:25 step 10 EXIT 0 jobcommit TLDR-B1523
