@@ -1,0 +1,8 @@
+session_id: exec1649-3956b1251fc2
+RUN sync.py head 27f2de2fcfce3d85425ec9692ecbd0d61304242c fetch 83 exit 0 (fetch_gate allow-large named: base execute-1604 near head, Execute latest + inbox latest only)
+RUN read OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v12 / lanes.noema.yaml exit 0
+DECIDE fresh versions v11/v12 differ from body v10/v9, follow fresh; previous Execute 1643 TLDR+resp present, no missing-response block; all five sync-set files present
+RUN lane_wake --lane Execute --worker Execute-1649 --side noema --claim exit 6 CLAIM-COMMIT FAILED ASSET-PLAN-U4-noema-R5 jobcommit REFUSED path job_instances/ASSET-PLAN-U4-noema-R5.md (ledger refused R13/R11/R14/R20 first)
+BLOCKED exit 6 route: do not work R5, claim nothing landed, local CLAIMED Execute-1649 unlanded
+SKIP picked instance work per exit-6 instruction; no bypass claim landing
+DECIDE MINIMAL TLDR queued TLDR-1649, actions route claim landing + path-prefix gate to agent/leads
