@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "TLDR-1541",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1540-resp.md",
+   "hq/lane_tldr/TestB/20261216-1540-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1540 seg page",
+  "enqueued_at": 1797453808.3111835
+ },
+ {
+  "job_id": "TLDR-1542a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1169.lock",
+   "hq/inbox_ravi/r-1169.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1542: r-1169 to Noema, R8 landed + SEG-IMAGE resolved verified",
+  "enqueued_at": 1797453826.6677506
+ },
+ {
+  "job_id": "TLDR-B1543",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1543.md",
+   "hq/lane_tldr/TestB/20261216-1543.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1543 picked none exit 4",
+  "enqueued_at": 1797453849.2674224
+ },
+ {
+  "job_id": "MAIN-1544n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1170.lock",
+   "hq/inbox_ravi/r-1170.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "queue panel to Noema",
+  "enqueued_at": 1797453855.9304643
+ }
+]

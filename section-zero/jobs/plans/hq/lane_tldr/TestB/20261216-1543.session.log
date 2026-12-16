@@ -1,0 +1,14 @@
+session_id: worker-TestB-20261216-1543-13e44ccc
+15:43:25 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; check prev TLDR resp
+15:43:26 step 1 EXIT 0 fresh git fetch; prev TLDR 1540 resp not yet present (one wake, not >1)
+15:43:29 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1543 --side ravi --claim
+15:43:42 step 2 EXIT 4 lane_wake output in scratch/testb-1543-wake.txt
+15:43:53 DECIDE picked none exit 4, all 15 candidates side noema != ravi; stamps none/none per v9
+15:43:53 step 3 RUN write TLDR 20261216-1543.md
+15:43:53 step 3 EXIT 0 TLDR written
+15:43:53 step 4 RUN OPS-LANE-TLDR deliverable check 1 on TLDR file
+15:43:54 step 4 EXIT 2 TLDR deliverable check 1
+15:44:08 step 5 RUN rerun OPS-LANE-TLDR deliverable check 1 via json deliverables parse
+15:44:08 step 5 EXIT 0 check1 exit 0 (step 4 yaml parse error was checker-extraction, not TLDR)
+15:44:08 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1543 "TestB 1543 picked none exit 4" --files plans/hq/lane_tldr/TestB/20261216-1543.md plans/hq/lane_tldr/TestB/20261216-1543.session.log --author ravi
+15:44:09 step 6 EXIT 0 jobcommit queued TLDR-B1543
