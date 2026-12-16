@@ -1,0 +1,18 @@
+session_id: context-worker-20261216-1422-67c8
+14:23:02 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-TLDR v11; check previous TLDR/resp
+14:23:04 step 1 EXIT 0 fetched; previous 1416 TLDR present, resp not yet (one wake, proceed per OPS-LANE-TLDR do_not_pick >1)
+14:23:08 step 1 DECIDE 1416 resp present on re-list; proceed to claim
+14:23:08 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1422 --side ravi --claim
+14:23:43 step 2 EXIT 0 claimed PDF-LEGIBILITY-U14-ravi-R3D PDF-LEGIBILITY@v13 kill 14:43 EST; killed ASSET-PLAN-U5-noema-R4 noted for agent
+14:23:43 step 3 RUN read instance + 6 HISTORY files
+14:23:58 step 3 EXIT 0 instance v13 10 panels S1:P1..S4:P10, banned [Helvetica] only vs v13 default-sans mint rule; history: anchor fails honest, measure_method top-level
+14:23:58 step 4 RUN pdffonts/pdfinfo/pdftotext bbox on unit-14.pdf; check prior U14 checklists
+14:24:46 step 4 EXIT 0 pdffonts DejaVuSans only; 4 pages A4 595.44pt; sha matches pin; Tf sizes 8/11/13, captions 11pt x10; DejaVu H cap 1493/2048 => caption_px 5.39 at 400, norm 14.6 < 36
+14:24:46 step 5 RUN pdftoppm -png -scale-to-x 400 render prefix; write checklist.json + submit note
+14:25:12 step 5 EXIT 0 renders 4 at 400px, render-2 read: typed captions under P1-P4 small; checklist 10 fail V22 + submit note fail_count 10 verdict fail
+14:25:12 step 6 RUN 6 deliverable checks from instance front matter
+14:25:22 step 6 EXIT 0 checks 6/6 (checklist,pdf_binding,render_width,render_set,font_binding,hq_note)
+14:25:22 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U14-ravi-R3D
+14:25:36 step 7 EXIT 2 seal needs --output (my omission, logged)
+14:25:36 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U14-ravi-R3D --output plans/job_instances/PDF-LEGIBILITY-U14-ravi-R3D/checklist.json
+14:26:01 step 8 RUN write TLDR 20261216-1422.md; jobcommit TLDR-1422 instance+checklist+renders+submit+TLDR+session log

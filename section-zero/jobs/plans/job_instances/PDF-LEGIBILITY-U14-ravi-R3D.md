@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U14-ravi-R3D
 type_version: 13
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY test unit-14 at v13, ravi side round 3 brought back WITH A CHANGE: PDF-LEGIBILITY-U14-ravi-R3C was KILLED 2026-12-16T18:29:41Z, passed kill_at 2026-12-16T18:28:00Z (v12 10-min budget,
   claimed by Context-1314 2026-12-16T18:18:00Z); change = fresh mint at type v13 (estimated 10, size_bucket 10, kill_at_minutes 20, never the v12 5/10) on the same input, pins copied exactly from ravi R3C
@@ -150,8 +150,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-1422
 claimed_at: '2026-12-16T19:23:32+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T19:25:36+00:00'
+own_minutes: 2.1
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -204,7 +204,10 @@ history:
 - 2026-12-16T19:20:34+00:00 PLANNED->PENDING minted
 - 2026-12-16T19:20:50+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T19:23:32+00:00 CLAIMABLE->CLAIMED by Context-1422
+- 2026-12-16T19:25:36+00:00 CLAIMED->RUNNING
+- 2026-12-16T19:25:36+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U14-ravi-R3D/checklist.json
 kill_at: '2026-12-16T19:43:32+00:00'
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U14-ravi-R3D/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

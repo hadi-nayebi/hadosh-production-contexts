@@ -1,0 +1,92 @@
+[
+ {
+  "job_id": "TLDR-1422",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-LEGIBILITY-U14-ravi-R3D-submit.md",
+   "hq/lane_tldr/Context/20261216-1422.md",
+   "hq/lane_tldr/Context/20261216-1422.session.log",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3D.md",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3D/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3D/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3D/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3D/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3D/render-4.png",
+   "jobs/ctx/TLDR-1422.md"
+  ],
+  "deletes": [],
+  "lines_added": 145,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-LEGIBILITY-U14-ravi-R3D legibility fail 10/10 V22 + Context 1422 TLDR",
+  "enqueued_at": 1797449167.831328
+ },
+ {
+  "job_id": "ESC-ALARM-R-1008",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70935.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to noema dl 2026-12-16 14:56 EST (62028)",
+  "enqueued_at": 1797449170.5530727
+ },
+ {
+  "job_id": "ESC-ALARM-R-1009",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70988.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to noema dl 2026-12-16 14:56 EST (62028)",
+  "enqueued_at": 1797449171.9355054
+ },
+ {
+  "job_id": "MAIN-1427n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1114.lock",
+   "hq/inbox_ravi/r-1114.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 14:14 decisions to Noema",
+  "enqueued_at": 1797449172.4117258
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1243-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71075.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 14:56 EST (62028)",
+  "enqueued_at": 1797449173.5097651
+ }
+]
