@@ -1,0 +1,21 @@
+session_id: testb-1250-51706e2d
+12:50:21 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+12:50:21 step 1 EXIT 0 read OPS-LANE-TLDR v11
+12:50:21 step 2 RUN ls plans/hq/lane_tldr/TestB/ + cat 20261216-1246.md
+12:50:21 step 2 EXIT 0 previous TLDR 1246 and resp present
+12:50:21 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:50:27 step 3 EXIT 0 fresh git fetched
+12:50:30 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1250 --side ravi --claim
+12:51:02 step 4 EXIT 0 lane_wake claim see scratch
+12:51:09 step 5 RUN cat history files + instance PDF-SEG-DRAFT-U7S2-ravi-CONF
+12:51:14 step 5 EXIT 0 history read, output in tree, reseal only per reactivation
+12:51:14 step 6 RUN head history remaining + jobs.py seal help + grep seal Context-1244 log
+12:51:18 step 6 EXIT 0 seal cmd known
+12:51:18 step 7 RUN python3 run 5 deliverable checks from instance front matter
+12:51:23 step 7 EXIT 0 checks 5/5 exit 0
+12:51:23 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U7S2-ravi-CONF --output plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF/draft.json
+12:51:23 step 8 EXIT 0 seal
+12:51:34 step 9 RUN write TLDR 20261216-1250.md
+12:51:34 step 9 EXIT 0 TLDR written
+12:51:39 step 10 RUN python3 plans/context/jobcommit.py TLDR-B1250 "TestB 1250 PDF-SEG-DRAFT-U7S2-ravi-CONF reseal SUBMITTED" --files instance draft briefs submit TLDR log --author ravi
+12:51:40 step 10 EXIT 0 jobcommit queued TLDR-B1250

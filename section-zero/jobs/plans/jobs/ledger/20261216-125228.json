@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "TLDR-B1250",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1250.md",
+   "hq/lane_tldr/TestB/20261216-1250.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1250 PDF-SEG-DRAFT-U7S2-ravi-CONF reseal SUBMITTED",
+  "enqueued_at": 1797443500.3226733
+ },
+ {
+  "job_id": "TLDR-1250",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1250-resp.md",
+   "hq/lane_tldr/Context/20261216-1250-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1250 picked none",
+  "enqueued_at": 1797443502.0257742
+ },
+ {
+  "job_id": "TLDR-1252",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1250-resp.md",
+   "hq/lane_tldr/TestB/20261216-1250-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1250 draft conf",
+  "enqueued_at": 1797443518.281473
+ },
+ {
+  "job_id": "SWEEP-1252",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1250__testb__1250.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 21 drifted text files"
+ }
+]
