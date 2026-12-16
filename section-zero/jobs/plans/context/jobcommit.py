@@ -1351,6 +1351,18 @@ def test_submit_freshness():
              irel: inst.replace('lifecycle: BLOCKED', 'lifecycle: SUBMITTED', 1)}))
     case('note without instance in tree passes (split-seal is another rule)',
          inbox_batch_gate_errors(['hq/inbox_ravi/NOPE-X-submit.md'], set(), [], {'hq/inbox_ravi/NOPE-X-submit.md': false_note}) == [])
+    # seal-artifact half: the real U10 fresh_status (done 0.779) vs BLOCKED instance
+    sha = '6382ba2493468d23574296d847e7af3077d59c57efeb86e236e322dfe4ee2b4d'
+    frel2 = f'context/units/unit-10/fresh_status_{sha}.json'
+    seal = json.dumps({'sha256_checked': sha, 'done': 0.779, 'off': ['panel:P25']})
+    case('real fresh_status done 0.779 beside BLOCKED instance refused',
+         inbox_batch_gate_errors([frel2], set(), [], {frel2: seal, irel: inst}))
+    case('fresh_status beside SUBMITTED instance accepted',
+         inbox_batch_gate_errors([frel2], set(), [], {frel2: seal,
+             irel: inst.replace('lifecycle: BLOCKED', 'lifecycle: SUBMITTED', 1)}) == [])
+    case('invalidated rename (.invalid-page-false) not gated, repair accepted',
+         inbox_batch_gate_errors([frel2 + '.invalid-page-false'], set(), [],
+             {frel2 + '.invalid-page-false': seal, irel: inst}) == [])
     return ok
 
 
@@ -1570,6 +1582,7 @@ def main(argv):
         ok = test_delete_queue() and ok
         ok = test_rowless() and ok
         ok = test_inbox_batch_gate() and ok
+        ok = test_submit_freshness() and ok
         ok = test_report_phantom() and ok
         print('jobcommit --test', 'PASS' if ok else 'FAIL')
         return 0 if ok else 1

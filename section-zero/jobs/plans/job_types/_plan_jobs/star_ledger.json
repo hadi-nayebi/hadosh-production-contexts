@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T18:36:16.295030+00:00",
+ "generated": "2026-12-16T19:05:12.048921+00:00",
  "jobs": [
   {
    "job": "1",
@@ -2945,11 +2945,13 @@
      "instance": "PDF-SEG-DRAFT-U7S2-ravi-PROD",
      "side": "ravi",
      "version": "15",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 1.1,
      "input_sha": "903f9070,b7665d70,535f1016",
      "done": "2026-12-16T18:31:02+00:00",
-     "reviews": []
+     "reviews": [
+      "noema-queueR280:yes"
+     ]
     },
     {
      "instance": "PDF-SEG-DRAFT-U7S2-ravi-CONF",
@@ -2991,11 +2993,13 @@
      "instance": "PDF-SEG-DRAFT-U7S4-ravi-PROD",
      "side": "ravi",
      "version": "15",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 1.1,
      "input_sha": "903f9070,b7665d70,535f1016",
      "done": "2026-12-16T18:34:11+00:00",
-     "reviews": []
+     "reviews": [
+      "noema-queueR280:yes"
+     ]
     }
    ],
    "rounds": [
@@ -7622,21 +7626,25 @@
      "instance": "PDF-ASSEMBLE-U13-ravi-R6",
      "side": "ravi",
      "version": "12",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 2.7,
      "input_sha": "2e94a436,fd213e42,801718f8,a800e887,66f9c2a0,ee2c22fd,81c3e627,baefd307,e496dbe7,5f9da1b0",
      "done": "2026-12-16T18:29:14+00:00",
-     "reviews": []
+     "reviews": [
+      "noema-queueR282:yes"
+     ]
     },
     {
      "instance": "PDF-ASSEMBLE-U13-noema-R6",
      "side": "noema",
      "version": "12",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
+     "lifecycle": "DONE",
+     "own_minutes": 6.5,
      "input_sha": "2e94a436,fd213e42,801718f8,a800e887,66f9c2a0,ee2c22fd,81c3e627,baefd307,e496dbe7,5f9da1b0",
-     "done": null,
-     "reviews": []
+     "done": "2026-12-16T18:42:11+00:00",
+     "reviews": [
+      "ravi:yes"
+     ]
     }
    ],
    "rounds": [
@@ -7684,6 +7692,15 @@
      "held": true,
      "same_version": true,
      "end": "2026-12-16T18:06:46+00:00"
+    },
+    {
+     "ravi": "PDF-ASSEMBLE-U13-ravi-R6",
+     "noema": "PDF-ASSEMBLE-U13-noema-R6",
+     "result": "star",
+     "same_input": true,
+     "held": false,
+     "same_version": true,
+     "end": "2026-12-16T18:57:33+00:00"
     }
    ],
    "stars": [
@@ -7832,6 +7849,45 @@
      "star_at": "2026-12-16T16:55:50+00:00",
      "wall_round_min": 53.0,
      "wall_since_prev_min": -0.8
+    },
+    {
+     "job": "8",
+     "type": "PDF-ASSEMBLE",
+     "star": 5,
+     "result": "star",
+     "version_ravi": "12",
+     "version_noema": "12",
+     "same_input": true,
+     "same_version": true,
+     "ravi_run": "PDF-ASSEMBLE-U13-ravi-R6",
+     "ravi_min": 2.7,
+     "noema_run": "PDF-ASSEMBLE-U13-noema-R6",
+     "noema_min": 6.5,
+     "reviews": [
+      {
+       "by": "noema-queueR282",
+       "verdict": "yes",
+       "at": "2026-12-16T18:57:33+00:00"
+      },
+      {
+       "by": "ravi",
+       "verdict": "yes",
+       "at": "2026-12-16T18:50:18+00:00"
+      }
+     ],
+     "review_minutes": null,
+     "runs_used": 4,
+     "runs_untimed": [],
+     "failed_rounds": 0,
+     "fix_versions": [
+      12,
+      13
+     ],
+     "worker_min": 14.8,
+     "round_start": "2026-12-16T18:26:32+00:00",
+     "star_at": "2026-12-16T18:57:33+00:00",
+     "wall_round_min": 31.0,
+     "wall_since_prev_min": 121.7
     }
    ],
    "held": [
@@ -7853,15 +7909,17 @@
     }
    ],
    "confirmation": true,
-   "graduated": false,
-   "current_version": 12,
-   "versions_since_last_star": [
-    12
-   ],
+   "graduated": true,
+   "current_version": 13,
+   "versions_since_last_star": [],
    "review_files": [
     [
      "PDF-ASSEMBLE-noema-resp12.md",
      "2026-12-16T11:48:15-05:00"
+    ],
+    [
+     "PDF-ASSEMBLE-noema-resp13.md",
+     "2026-12-16T13:38:58-05:00"
     ],
     [
      "PDF-ASSEMBLE-ravi-r12.md",
@@ -7889,39 +7947,39 @@
   }
  ],
  "totals": {
-  "stars": 29,
-  "graduated": 5,
+  "stars": 30,
+  "graduated": 6,
   "total_jobs": 101,
-  "remaining_stars": 476,
+  "remaining_stars": 475,
   "held_rounds": 1,
   "runs_total": 368,
-  "runs_untimed": 29,
+  "runs_untimed": 28,
   "failed_rounds": 177,
-  "worker_min_total": 594.4,
+  "worker_min_total": 600.9,
   "peak_concurrent_runs": 4,
-  "worker_min_per_star": 20.5,
-  "runs_per_star": 12.69,
-  "fix_versions_per_star": 0.69,
-  "wall_min_per_star_mean": 54.3,
+  "worker_min_per_star": 20.03,
+  "runs_per_star": 12.27,
+  "fix_versions_per_star": 0.73,
+  "wall_min_per_star_mean": 56.5,
   "projection": {
    "shown": true,
    "window_start": "2026-12-16T01:07:30+00:00",
-   "rate_low": 1.66,
-   "rate_mid": 1.83,
-   "rate_high": 1.83,
-   "hours_low_rate": 286.9,
-   "hours_mid_rate": 259.7,
-   "hours_high_rate": 259.7,
-   "ceiling_rate_3_open": 3.2,
-   "hours_ceiling": 148.6,
-   "busy_run_min": 414.3
+   "rate_low": 1.65,
+   "rate_mid": 1.68,
+   "rate_high": 1.68,
+   "hours_low_rate": 287.9,
+   "hours_mid_rate": 282.4,
+   "hours_high_rate": 282.4,
+   "ceiling_rate_3_open": 3.08,
+   "hours_ceiling": 154.3,
+   "busy_run_min": 420.8
   },
   "capacity": {
    "max_concurrent_workers_model": 12,
    "peak_concurrent_runs_measured": 4,
-   "load1": 3.9,
+   "load1": 4.13,
    "cpus": 4,
-   "load_ratio": 0.97,
+   "load_ratio": 1.03,
    "under_ceiling": false
   },
   "catalog_phrase": "101 counted + 1 unlisted draft (TLDR-NOEMA)",
@@ -7931,9 +7989,10 @@
  "unlisted_drafts": [
   "TLDR-NOEMA"
  ],
- "git_ref": "d174cbffe",
+ "git_ref": "2e2acb52b",
  "untracked_test_types": [
   "ASSET-PLAN",
+  "PDF-FRESH-CHECK",
   "PDF-LEGIBILITY"
  ]
 }
