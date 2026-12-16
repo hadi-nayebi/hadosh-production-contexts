@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "MAIN-1326m",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 395,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint DRAFT U7S3/U7S4 production (v15, claimable once v15 CONF lands)",
+  "enqueued_at": 1797445429.4502478
+ }
+]
