@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "MAIN-1330a",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/TIME_LEDGER_HISTORY.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "time_of_day paging fix + catalog denominator 101 counted + 1 unlisted draft TLDR-NOEMA",
+  "enqueued_at": 1797445829.2403963
+ },
+ {
+  "job_id": "TLDR-P1459",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1459.md",
+   "hq/lane_tldr/Production/20261216-1459.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1459 picked none exit4",
+  "enqueued_at": 1797451254.8813243
+ },
+ {
+  "job_id": "MAIN-1501n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1140.lock",
+   "hq/inbox_ravi/r-1140.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 14:58 to Noema",
+  "enqueued_at": 1797451266.7968733
+ },
+ {
+  "job_id": "CLAIM-TestB-1458",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U4S1P3-ravi-CAL.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U4S1P3-ravi-CAL by TestB-1458 before work",
+  "enqueued_at": 1797451277.7358975
+ }
+]

@@ -1,0 +1,10 @@
+session_id: prod-1e80309cfd0c
+14:59:44 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-TLDR v11 + prev 1456 TLDR/resp
+14:59:44 step 1 EXIT 0 fetch 8851345e2 prev resp present
+14:59:44 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1459 --side ravi --run-kind production --claim
+15:00:41 step 2 EXIT 4 NONE claimable, skipped noema-side + test runs, review list 5
+15:00:41 DECIDE exit 4 picked none, MINIMAL TLDR, no instance run
+15:00:41 step 3 RUN write TLDR plans/hq/lane_tldr/Production/20261216-1459.md
+15:00:41 step 3 EXIT 0 TLDR written
+15:00:41 step 4 RUN python3 plans/context/jobcommit.py TLDR-P1459 "Production 1459 picked none exit4" --files plans/hq/lane_tldr/Production/20261216-1459.md plans/hq/lane_tldr/Production/20261216-1459.session.log --author ravi
+15:00:41 step 4 EXIT 0 jobcommit queued/landed as printed
