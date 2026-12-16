@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261216-1723-a1
+17:23:17 step 0 RUN cd ~/workspace/section-zero/polish && pwd && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py && date
+17:23:17 step 0 EXIT 0 polish dir, type+picker present, 20261216-1723 EST
+17:23:30 step 1 RUN cat plans/AGENTS.md plans/job_types/AGENTS.md; ls -t plans/hq/lane_tldr/Context/ | head -20
+17:23:31 step 1 EXIT 0 house rules read, lane dir listed
+17:23:28 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-1720.md plans/hq/lane_tldr/Context/20261216-1720-resp.md; (cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?)
+17:23:30 step 2 EXIT 0 prev pair read, fetch done
+17:23:33 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1723 --side ravi --claim
+17:24:04 step 3 EXIT see wake_exit above lane_wake output captured
+17:24:11 DECIDE picked none exit4 all 14 side noema, write MINIMAL TLDR none/none stamps
+17:24:11 step 4 RUN python3 plans/context/jobcommit.py TLDR-1723 Context-1723-picked-none --files plans/hq/lane_tldr/Context/20261216-1723.md plans/hq/lane_tldr/Context/20261216-1723.session.log --author ravi
+17:24:12 step 4 EXIT see jobcommit_exit TLDR queued

@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 399,
+  "lines_removed": 169,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1722a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1226.lock",
+   "hq/inbox_ravi/r-1226.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1722: answer n-2246 pipeline landed+check, PIPELINE regen, ravi lane starvation",
+  "enqueued_at": 1797459831.9060435
+ },
+ {
+  "job_id": "TLDR-1723",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1723.md",
+   "hq/lane_tldr/Context/20261216-1723.session.log",
+   "hq/lane_tldr/TestB/20261216-1722-resp.md",
+   "hq/lane_tldr/TestB/20261216-1722-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1722 idle"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1723 picked none exit4",
+  "enqueued_at": 1797459833.1117013
+ },
+ {
+  "job_id": "TLDR-P1723",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1723.md",
+   "hq/lane_tldr/Production/20261216-1723.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1723 picked none exit 4",
+  "enqueued_at": 1797459873.2967138
+ }
+]
