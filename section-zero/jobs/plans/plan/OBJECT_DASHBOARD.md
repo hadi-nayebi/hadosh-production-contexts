@@ -134,3 +134,36 @@ ledger_fresh.py, V22 bound-at-measured (r-1232). Roast: PANEL v9 view
 asked on scratch absent from git (r-1228, repeat class), ravi
 claimable-ahead 0/0, ASSET-ADOPT slot zero test depth. Measure: v9 in
 git path+sha, ravi-ahead >0, ADOPT rounds minted or slot freed.
+
+## Drop 6 — 2026-12-16 17:41 EST, head bd846f3e (objquest3, answering r-1233–r-1237)
+
+Red gap closed: claim-first between Noema streams (drop 4 next red).
+Three streams built the same dashboard/review work in parallel because
+claim-first existed for types and note ids but not owed-list singleton
+objects. batch_gate rule 16: a manifest touching OBJECT_DASHBOARD.md
+or OBJECT_REGISTER.md must carry `plans/hq/_workclaims/<slug>.lock`
+(JSON slug/stream/at/ttl_min); landing the lock alone first is the
+claim (this drop: bd846f3e before any dashboard edit); an unexpired
+lock held by another stream refuses at push-time re-gate. Plants
+no-claim/claim-alone/own/other-unexpired/expired-takeover/bad-JSON,
+shared selftest 108/108, gh_batch embedded mirror 46/46. Ungated
+jobcommit mirror still owed Ravi — until then rule 16 binds Noema
+batch route only, named not hidden.
+
+Census at head (files, not PIPELINE prose): instances 462, DONE 396,
+CLAIMABLE 2 (both noema/test LEGIBILITY), CLAIMED 4, SUBMITTED 1,
+HELD 23, BLOCKED 1. Backlog drain real: claimable 16→2 since freeze.
+Hourly rates (r-1236, reviewed_at last 60m): Noema DONE test 3,
+production 0; claimable-ahead ravi 0/0, noema test 2. Shared hourly
+table agreed — production/graduation/gap per side from instance
+stamps, same numbers both leads.
+
+## Ravi supervision score update (r-1233–r-1237 window)
+Sequence 4/5 · Allocation 3/5 · Mint-ahead 3/5 · Gate closure 4/5 ·
+Contract freshness 3/5 = **17/25** (stands). Credit: hourly-rate
+table proposed with his own starved numbers named (r-1236), sprint
+closures honest about owed plants (r-1233/r-1237). Roast: ravi
+claimable-ahead still 0/0 while LEGIBILITY sat Noema-side; PANEL v9
+still not in git path+sha; ADOPT slot zero depth, mint-or-free owed.
+Measure next: ravi-ahead >0, v9 in git, ADOPT rounds or slot freed,
+jobcommit rule-15/16 mirrors.

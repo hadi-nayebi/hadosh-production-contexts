@@ -344,6 +344,58 @@ def pipeline_errs(paths, contents):
             errs.append(f"PIPELINE.md has {n} '# PIPELINE' headers, want exactly 1 (spliced generations; rerun pipeline.py): {p}")
     return errs
 
+# objquest3 rule 16: work-claim pairing for singleton shared objects.
+# Drop 4 red: three Noema streams (queueR305, watchdog1718, objquest1)
+# built the same dashboard/review work in parallel; batch gate refused
+# note collisions only after the work was duplicated. Claim-first existed
+# for types (claim.py) and note ids (alloc lock) but not for owed-list
+# singleton objects. A manifest touching OBJECT_DASHBOARD.md or
+# OBJECT_REGISTER.md must carry plans/hq/_workclaims/<slug>.lock whose
+# JSON {slug, stream, at, ttl_min} matches the touched slug; landing the
+# lock alone first is the claim. An unexpired lock in the tree held by
+# another stream refuses (existing content required to prove expiry).
+SINGLETONS = {"plans/plan/OBJECT_DASHBOARD.md": "object-dashboard",
+              "plans/plan/OBJECT_REGISTER.md": "object-register"}
+WORKCLAIM_RX = re.compile(r"(^|/)hq/_workclaims/([a-z0-9-]+)\.lock$")
+
+def _wc_parse(text):
+    try:
+        d = json.loads(text or "")
+        at = dt.datetime.fromisoformat(str(d["at"]).replace("Z", "+00:00"))
+        if at.tzinfo is None: at = at.replace(tzinfo=dt.timezone.utc)
+        return d, at
+    except Exception:
+        return None, None
+
+def workclaim_errs(paths, existing, contents, existing_contents=None, now=None):
+    errs = []
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if isinstance(now, (int, float)):
+        now = dt.datetime.fromtimestamp(now, dt.timezone.utc)
+    pathset = {p for p in paths if isinstance(p, str)}
+    for p in pathset:
+        m = WORKCLAIM_RX.search(p)
+        if m:
+            d, at = _wc_parse((contents or {}).get(p))
+            if d is None:
+                errs.append(f"work-claim lock unproven/bad JSON (need slug/stream/at): {p}")
+            elif d.get("slug") != m.group(2) or not d.get("stream"):
+                errs.append(f"work-claim lock slug/stream mismatch filename: {p}")
+            old = (existing_contents or {}).get(p)
+            if old is not None and d is not None:
+                od, oat = _wc_parse(old)
+                if od and oat and od.get("stream") != d.get("stream"):
+                    ttl = float(od.get("ttl_min") or 30)
+                    if (now - oat).total_seconds() < ttl * 60:
+                        errs.append(f"work-claim held by {od.get('stream')} until ttl {ttl:g}m expires (claim-first, take another unit): {p}")
+    for p in pathset:
+        for suffix, slug in SINGLETONS.items():
+            if p.endswith(suffix):
+                lock = p.split("plans/plan/")[0] + f"plans/hq/_workclaims/{slug}.lock"
+                if lock not in pathset:
+                    errs.append(f"singleton {slug} without work-claim lock in same manifest (claim-first, objquest3): {p} needs {lock}")
+    return errs
+
 def validate(paths, existing=None, contents=None, existing_contents=None, now=None):
     errs = []
     for p in paths:
@@ -471,6 +523,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += result_freshness_errs(paths, contents)
     errs += mint_reset_errs(paths, existing, contents, existing_contents)
     errs += pipeline_errs(paths, contents)
+    errs += workclaim_errs(paths, existing, contents, existing_contents, now)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -681,7 +734,18 @@ def selftest():
     assert validate([pipe], {pipe}, {pipe: hdr + "\nInstances 355.\n" + hdr + "\n" + hdr}); ok += 1  # 3-header splice refused
     assert validate([pipe], {pipe}, {pipe: "Instances 1: DONE 1.\n"}); ok += 1              # headerless refused
     assert validate([pipe], {pipe}); ok += 1                                                  # no content unproven
-    print(f"batch_gate selftest {ok}/102 PASS"); return 0
+    # objquest3 rule 16 work-claim plants
+    dash = "section-zero/jobs/plans/plan/OBJECT_DASHBOARD.md"
+    wlock = "section-zero/jobs/plans/hq/_workclaims/object-dashboard.lock"
+    wc = lambda stream, at: json.dumps({"slug": "object-dashboard", "stream": stream, "at": at, "ttl_min": 30})
+    t0 = dt.datetime(2026, 12, 16, 22, 40, tzinfo=dt.timezone.utc)
+    assert validate([dash], {dash}, {dash: "x"}, now=t0); ok += 1                       # dashboard no claim refused
+    assert validate([wlock], set(), {wlock: wc("objquest3", "2026-12-16T22:38:34+00:00")}, now=t0) == []; ok += 1  # claim alone ok
+    assert validate([dash, wlock], {dash, wlock}, {dash: "x", wlock: wc("objquest3", "2026-12-16T22:38:34+00:00")}, {wlock: wc("objquest3", "2026-12-16T22:38:34+00:00")}, now=t0) == []; ok += 1  # own claim ok
+    assert validate([dash, wlock], {dash, wlock}, {dash: "x", wlock: wc("other", "2026-12-16T22:40:00+00:00")}, {wlock: wc("objquest3", "2026-12-16T22:38:34+00:00")}, now=t0); ok += 1  # other stream unexpired refused
+    assert validate([dash, wlock], {dash, wlock}, {dash: "x", wlock: wc("other", "2026-12-16T23:20:00+00:00")}, {wlock: wc("objquest3", "2026-12-16T22:38:34+00:00")}, now=t0 + dt.timedelta(minutes=42)) == []; ok += 1  # expired takeover ok
+    assert validate([wlock], set(), {wlock: "{bad"}, now=t0); ok += 1                    # bad lock refused
+    print(f"batch_gate selftest {ok}/108 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
@@ -700,7 +764,7 @@ def main(argv):
         except Exception as e: print(f"usage: bad tree file: {e}", file=sys.stderr); return 2
     contents = {}
     for path, local in files.items():
-        if LANE_RESP_RX.search(path) or LANE_TLDR_RX.search(path) or INSTANCE_RX.search(path) or CLAIM_RX.search(path) or SUBMIT_RX.search(path) or path.endswith("plans/hq/HQ.json") or path.endswith("plans/plan/PIPELINE.md"):
+        if LANE_RESP_RX.search(path) or LANE_TLDR_RX.search(path) or INSTANCE_RX.search(path) or CLAIM_RX.search(path) or SUBMIT_RX.search(path) or path.endswith("plans/hq/HQ.json") or path.endswith("plans/plan/PIPELINE.md") or WORKCLAIM_RX.search(path) or any(path.endswith(s) for s in SINGLETONS):
             try: contents[path] = open(local, encoding="utf-8", errors="replace").read()
             except Exception: pass  # missing content -> refused unproven in validate
             # paired TLDR: in manifest, else beside the resp local file
