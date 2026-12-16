@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "TLDR-2232h",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 155,
+  "lines_removed": 166,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger after job2 star2: 8 stars, 2/98 graduated, 3.11-3.21/h",
+  "enqueued_at": 1797392519.6780891
+ }
+]
