@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-0346a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-972.lock",
+   "hq/inbox_ravi/r-972.md",
+   "job_instances/PDF-SEG-IMAGE-U7S1-noema-R1.md",
+   "job_instances/PDF-SEG-IMAGE-U7S1-ravi-R1-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 256,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "SEG-IMAGE noema R1 DONE stamp, ravi R1 rejected pin-only + R1-R requeued, r-972 answering n-2057..2060",
+  "enqueued_at": 1797411002.0002174
+ },
+ {
+  "job_id": "SYNC-MERGE-0351",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70278.md",
+   "jobs/ctx/70372.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0351",
+  "author": "ravi",
+  "files": [
+   "hq/RAVI_MISTAKES.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
