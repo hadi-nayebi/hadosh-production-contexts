@@ -1,0 +1,10 @@
+session_id: fwd1827-649c82a8d8b0415f
+RUN sync.py (diff-first, fetch_gate) exit 0 head 0462fd5a60703cc10fc9fc3dd7723038d8c8aff2 fetch 17
+RUN read OPS-LANE-TLDR v11 + OPS-LANE-RESPOND v12 + lanes.noema.yaml (Forward builder max_claimed 1) exit 0
+RUN sync-set verify (job_types, core/jobs, inbox, lane_tldr, job_instances, plan, TRANSCRIPT_LOCKED, STANDARDS.draft, hq_append, clock, jobcommit, gitq, batch_gate, lane_wake, HQ.json, LESSONS, team_post) exit 0 all present
+RUN read 1824 TLDR + 1818 TLDR + 1809-resp exit 0
+DECIDE 1815/1818/1824 pairs unclosed at head, 1809 closed; >1 wake missing resp = MINIMAL claim nothing per v11 do_not_pick_when
+RUN SZ_HEAD_SHA=0462fd5a60703cc10fc9fc3dd7723038d8c8aff2 lane_wake.py --lane Forward --worker Forward-1827 --side noema --top 10 exit 3 NONE claimable
+BLOCKED resp gate (3 unclosed pairs) + empty builder queue (mint gap)
+SKIP claim (gate + picker exit 3)
+RUN TLDR deliverable check v11 exit 0 (see commit step)
