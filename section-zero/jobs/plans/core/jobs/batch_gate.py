@@ -71,6 +71,16 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    existing content given is refused unproven. .released-/.expired-
    records are create-only; .lock.takeover* mutexes never commit.
    Ravi mirrors in jobcommit.
+12. Lifecycle regression (queueR257; clobbers queueR248 ASSEMBLE + queueR252
+   U11S3P8: a parallel batch based on a pre-reactivate tree overwrote the
+   landed CLAIMABLE attempts-1 file with KILLED attempts-0). An instance
+   file already in the tree may only move along legal lifecycle edges
+   (graph, not rank: HELD<->PENDING, CLAIMABLE->HELD, DONE->INVALIDATED
+   are legal); KILLED/BLOCKED/REJECTED->CLAIMABLE only with attempts
+   incremented (reactivate-with-change); attempts never regress; DONE
+   goes nowhere but INVALIDATED; terminal CANCELLED/INVALIDATED never
+   move. Overwrite without existing content given refused unproven.
+   Ravi mirrors in jobcommit.
 Usage:
   batch_gate.py --manifest manifest.json [--tree-file tree.json]
   batch_gate.py --selftest
@@ -142,6 +152,51 @@ def claim_errs(paths, existing, contents, existing_contents=None, now=None):
         age = _claim_age(oi, now)
         if age <= CLAIM_TTL_MIN and not same:
             errs.append(f"claim lock held by {oi.get('lead')}/{oi.get('stream')} age {age:.1f}min <= TTL: {p}")
+    return errs
+
+# queueR257 rule 12: lifecycle regression (see docstring).
+LC_EDGES = {
+ "PLANNED": {"PENDING","HELD","CLAIMABLE","CANCELLED","INVALIDATED"},
+ "PENDING": {"HELD","CLAIMABLE","CANCELLED","INVALIDATED"},
+ "HELD": {"PENDING","CLAIMABLE","CANCELLED","INVALIDATED"},
+ "CLAIMABLE": {"CLAIMED","HELD","BLOCKED","CANCELLED","INVALIDATED"},
+ "CLAIMED": {"RUNNING","SUBMITTED","KILLED","BLOCKED","INVALIDATED"},
+ "RUNNING": {"SUBMITTED","KILLED","BLOCKED","INVALIDATED"},
+ "SUBMITTED": {"SEALED","IN_REVIEW","DONE","REJECTED","INVALIDATED"},
+ "SEALED": {"IN_REVIEW","DONE","REJECTED","INVALIDATED"},
+ "IN_REVIEW": {"DONE","REJECTED","INVALIDATED"},
+ "DONE": {"INVALIDATED"},
+ "REJECTED": {"INVALIDATED"},
+ "KILLED": set(), "BLOCKED": {"HELD","INVALIDATED","CANCELLED"},
+ "CANCELLED": set(), "INVALIDATED": set(),
+}
+LC_REACTIVATE = {"KILLED","BLOCKED","REJECTED"}
+def _lc(text):
+    if not text or not text.startswith("---"): return None, None
+    fm = text.split("---", 2)[1] if text.count("---") >= 2 else ""
+    m = re.search(r"(?m)^lifecycle: ([A-Z_]+)\s*$", fm)
+    a = re.search(r"(?m)^attempts: (\d+)\s*$", fm)
+    return (m.group(1) if m else None), (int(a.group(1)) if a else 0)
+def lifecycle_errs(paths, existing, contents, existing_contents=None):
+    errs = []
+    for p in paths:
+        if not isinstance(p, str) or not INSTANCE_RX.search(p): continue
+        if existing is None or p not in existing: continue
+        old = (existing_contents or {}).get(p)
+        if old is None:
+            errs.append(f"instance overwrite unproven (no existing content, lifecycle regression unchecked): {p}"); continue
+        olc, oat = _lc(old); nlc, nat = _lc((contents or {}).get(p))
+        if not olc or not nlc:
+            errs.append(f"instance lifecycle unparseable (old {olc!r} new {nlc!r}): {p}"); continue
+        if nat < oat:
+            errs.append(f"instance attempts regress {oat}->{nat}: {p}")
+        if olc == nlc: continue
+        if olc in LC_REACTIVATE and nlc == "CLAIMABLE":
+            if nat <= oat:
+                errs.append(f"reactivate {olc}->CLAIMABLE without attempts increment ({oat}->{nat}): {p}")
+            continue
+        if nlc not in LC_EDGES.get(olc, set()):
+            errs.append(f"lifecycle regression {olc}->{nlc} not a legal edge: {p}")
     return errs
 
 def validate(paths, existing=None, contents=None, existing_contents=None, now=None):
@@ -259,6 +314,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
                     if not isinstance(msgs, list):
                         errs.append(f"HQ.json messages is not a list: {p}")
     errs += claim_errs(paths, existing, contents, existing_contents, now)
+    errs += lifecycle_errs(paths, existing, contents, existing_contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -378,10 +434,10 @@ def selftest():
     sub = "section-zero/jobs/plans/hq/inbox_ravi/PDF-SEG-IMAGE-U7S1-ravi-R1-submit.md"
     assert validate([out, sub], {inst}); ok += 1                     # Context 0330 split seal refused
     assert validate([sub], {inst}); ok += 1                          # submit alone refused
-    assert validate([inst, out, sub], {inst}, {inst: "---\nlifecycle: SUBMITTED\n---\n"}) == []; ok += 1         # one-seal manifest ok
+    assert validate([inst, out, sub], {inst}, {inst: "---\nlifecycle: SUBMITTED\n---\n"}, {inst: "---\nlifecycle: CLAIMED\nattempts: 0\n---\n"}) == []; ok += 1         # one-seal manifest ok
     assert validate([out], {inst, out}) == []; ok += 1               # existing output correction exempt
     assert validate([inst], {inst}, {inst: "---\nlifecycle: CLAIMED\nlifecycle: CLAIMABLE\n---\n"}); ok += 1  # queueR185 dup keys
-    assert validate([inst], {inst}, {inst: "---\nlifecycle: CLAIMABLE\nclaimed_by: ''\n---\n"}) == []; ok += 1
+    assert validate([inst], {inst}, {inst: "---\nlifecycle: CLAIMABLE\nclaimed_by: ''\n---\n"}, {inst: "---\nlifecycle: CLAIMABLE\nattempts: 0\n---\n"}) == []; ok += 1
     assert validate([inst], {inst}); ok += 1                          # no content unproven
     hq = "section-zero/jobs/plans/hq/HQ.json"
     assert validate([hq], {hq}, {hq: '{"messages":[{"id":"a"}]}'}) == []; ok += 1
@@ -412,7 +468,18 @@ def selftest():
     assert validate([cp + ".takeover"], set(), {cp + ".takeover": ""}, now=cnow); ok += 1  # mutex refused
     crel = cp + ".released-20261216T104500"
     assert validate([crel], {crel}, {}, now=cnow); ok += 1                               # release create-only
-    print(f"batch_gate selftest {ok}/66 PASS"); return 0
+
+    # queueR257 rule 12 lifecycle regression plants
+    def LC(lc, at=0): return f"---\nlifecycle: {lc}\nattempts: {at}\n---\n"
+    assert validate([inst], {inst}, {inst: LC("KILLED",0)}, {inst: LC("CLAIMABLE",1)}); ok += 1   # queueR252 clobber refused
+    assert validate([inst], {inst}, {inst: LC("CLAIMABLE",1)}, {inst: LC("KILLED",0)}) == []; ok += 1  # reactivate ok
+    assert validate([inst], {inst}, {inst: LC("CLAIMABLE",0)}, {inst: LC("KILLED",0)}); ok += 1   # reactivate no increment refused
+    assert validate([inst], {inst}, {inst: LC("CLAIMABLE",0)}, {inst: LC("DONE",0)}); ok += 1     # DONE regression refused
+    assert validate([inst], {inst}, {inst: LC("INVALIDATED",0)}, {inst: LC("DONE",0)}) == []; ok += 1  # DONE->INVALIDATED ok
+    assert validate([inst], {inst}, {inst: LC("HELD",0)}, {inst: LC("CLAIMABLE",0)}) == []; ok += 1     # CLAIMABLE->HELD ok
+    assert validate([inst], {inst}, {inst: LC("DONE",0)}, {inst: LC("SUBMITTED",0)}) == []; ok += 1     # stamp ok
+    assert validate([inst], {inst}, {inst: LC("CLAIMED",0)}); ok += 1                             # overwrite unproven refused
+    print(f"batch_gate selftest {ok}/74 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()

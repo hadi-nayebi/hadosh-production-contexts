@@ -1,4 +1,4 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T15:33:00Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T15:36:11Z by core/jobs/pipeline.py; do not hand-edit)
 
 Instances 336: CLAIMABLE 22, CLAIMED 3, DONE 282, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 2. Claimable now 22 (noema/production 22); awaiting cross-review 2.
 
