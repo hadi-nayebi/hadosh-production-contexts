@@ -3,7 +3,7 @@ type_id: OPS-LANE-RESPOND
 title: "Side-chat agent reviews every job its TLDR job did, acts, and communicates"
 group: ops
 subgroup: wake
-version: 2
+version: 3
 status: draft-for-review
 kind: atomic
 children: []
@@ -66,11 +66,12 @@ The picked instance folder, its type file at type_version, its deliverables and 
 1. Verify the TLDR against git: the instance's lifecycle and claimed_by, every cited commit at remote head (queued ≠ landed), rerun its deliverable checks. A claim that does not hold is the first finding. (~1 min)
 2. Review the job's output (not just the TLDR): read it against its input at the pinned sha and against the type's steps; every place the output does not follow the type, or the session log shows a SKIP/shortcut/hand-patch, is a finding. Decide: `decision: accept` | `decision: blocked — <fix needed, owner>` | `decision: rerun — <what changes>`. (~2 min)
 3. Do every numbered action the TLDR lists, in order; each ends `done <commit>` or `routed <destination>` (owning type's `_later/` or problem line, plan job, lead inbox via the lead). Never hand-patch the instance or the type: defects go to their owner. (~2 min)
-4. Communicate: post the run to the team channel (`python3 plans/hq/mailbox_tools/team_post.py --from <lane> --kind end-of-run ...`) and any HQ pointer the lane keeps; this is the side chat's job, never the worker's. (~1 min)
+3b. Manage the flow (Hadi 23:26): if decision is blocked/rerun because the output failed review, run `python3 plans/core/jobs/jobs.py review <instance_id> <lane>-agent reject "<evidence>"` so the engine mints `<instance_id>-R` back into the pending list (never hand-copy). If lane_wake reported KILLED, or the worker died or left an instance CLAIMED/RUNNING past its kill time, diagnose the step from its session log and run `jobs.py reactivate <id> "<what changed>"`; never reactivate unchanged; a second kill escalates to the lead. (~2 min)
+4. Communicate: post the run to the team channel (`python3 plans/hq/mailbox_tools/team_post.py --from <lane> --kind end-of-run ...`) and the HQ pointer to the lead (`python3 plans/context/hq_append.py append <msg.json>` into hq/HQ.json: lane, tldr stem, decision, -R or reactivation ids); this is the side chat's job, never the worker's. (~1 min)
 5. Write the response file and post the same text in the side chat: first line `[LANE RESPONSE] <lane> <HHMM>`, `re: <tldr file stem>`, `verified: <what held / what did not>`, `review: <findings on the output>`, `decision: <accept|blocked|rerun>`, one line per action `a<k>: done <commit>` or `a<k>: routed <where>`, `findings routed: <each with destination, or none>`, plus a voice note. Commit it with jobcommit. (~1 min)
 ## 4. Done-check (deterministic)
 Deliverable check exits 0: response names the TLDR, and has at least as many done/routed lines as the TLDR has numbered actions.
 ## 5. Report + git stamp
-Trailers Job-Type:OPS-LANE-RESPOND@v2 Lifecycle:SUBMITTED Own-Minutes Schema-Version:1.
+Trailers Job-Type:OPS-LANE-RESPOND@v3 Lifecycle:SUBMITTED Own-Minutes Schema-Version:1.
 ## 6. Failure
 Cannot verify (git unreachable) → response says which check could not run; never silent. Kill at 10 min.

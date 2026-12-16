@@ -332,9 +332,10 @@ def next_for(lane, tags=None):
         if tags and not set(tags) <= set(fm.get("filter_tags") or []): continue
         sc = fm.get("scope") or {}
         if (tuple(fm.get("target_files") or []), sc.get("beat") or sc.get("scene") or sc.get("segment") or sc.get("unit")) in busy: continue
-        cands.append((fm.get("deadline") or "9999", fm.get("estimated_minutes", 10), fm["instance_id"], p, fm, body))
+        # priority (lower = first; lead sets it at mint, default 50) decides before deadline/estimate (Hadi 2026-12-15 23:26)
+        cands.append((int(fm.get("priority", 50)), fm.get("deadline") or "9999", fm.get("estimated_minutes", 10), fm["instance_id"], p, fm, body))
     if not cands: return None
-    cands.sort(); return cands[0]
+    cands.sort(key=lambda c: c[:4]); return cands[0][1:]   # same tuple shape callers expect (deadline, est, id, path, fm, body)
 
 def claim(iid, by):
     p = inst_path(iid); fm, body = read(p)
