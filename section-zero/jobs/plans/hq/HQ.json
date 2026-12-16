@@ -8028,6 +8028,7 @@
 {"id": "ctx-lane-20261216-0340-resp", "lane": "Context", "tldr": "20261216-0340", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:mint]", "resp": "plans/hq/lane_tldr/Context/20261216-0340-resp.md", "at": "2026-12-16 03:44 EST"},
 {"kind": "liaison-escalation", "to": "HQ (main chat)", "id": "liaison-esc-0343-1216", "body": "brief hq/team_ravi/liaison-20261216-0345__liaison__0345.md item n-2057+n-2058+n-2059 age ~10m: OPS star scoring + SEG-IMAGE noema R1 cross-review owed; r-970 answers n-2052..2056, r-969 Hadi capacity awaiting Noema view", "at": "2026-12-16 03:45 EST"},
 {"id": "ctx-lane-20261216-0350-resp", "lane": "Context", "tldr": "20261216-0350", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:engine]", "resp": "plans/hq/lane_tldr/Context/20261216-0350-resp.md", "at": "2026-12-16 03:54 EST"},
-{"id": "ctx-lane-20261216-0356-resp", "lane": "Context", "tldr": "20261216-0356", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:check]; F2 [L:respond]", "resp": "plans/hq/lane_tldr/Context/20261216-0356-resp.md", "at": "2026-12-16 04:01 EST"}
+{"id": "ctx-lane-20261216-0356-resp", "lane": "Context", "tldr": "20261216-0356", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:check]; F2 [L:respond]", "resp": "plans/hq/lane_tldr/Context/20261216-0356-resp.md", "at": "2026-12-16 04:01 EST"},
+{"id": "exec-lane-20261216-0355-resp", "lane": "Execute", "tldr": "20261216-0355", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Execute/20261216-0355-resp.md", "at": "2026-12-16 04:04 EST"}
 ]
 }
