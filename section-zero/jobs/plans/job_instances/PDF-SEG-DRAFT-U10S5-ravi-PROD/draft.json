@@ -1,0 +1,100 @@
+{
+  "panels": [
+    {
+      "panel_id": "P19",
+      "beat_ids": [
+        "B088.2"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P19",
+          "text": "We can only picture three dimensions at a time."
+        },
+        {
+          "panel_id": "P19",
+          "text": "To show more, we move the origin."
+        }
+      ],
+      "purpose": "Purpose: show that moving the origin and placing phantom origins lets one picture hold about fifty dimensions",
+      "panel_brief": "Purpose: show that moving the origin and placing phantom origins lets one picture hold about fifty dimensions. Generated comic collage panel in a dark void: one glowing global origin near the centre with three bright arrows pointing out from it, a highlighted boat direction running through the scene, and faint copies of the origin beginning to drift outward into the dark.",
+      "effect": "The global origin glows, then its copies drift outward away from the centre.",
+      "axis_labels": [
+        "three dimensions"
+      ],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P19.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P19.prompt.txt"
+    },
+    {
+      "panel_id": "P20",
+      "beat_ids": [
+        "B088.3"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P20",
+          "text": "Besides the one origin every direction shares, we place phantom origins along the way,"
+        },
+        {
+          "panel_id": "P20",
+          "text": "like the ones we used for boats and houses."
+        }
+      ],
+      "purpose": "Purpose: show that moving the origin and placing phantom origins lets one picture hold about fifty dimensions",
+      "panel_brief": "Purpose: show that moving the origin and placing phantom origins lets one picture hold about fifty dimensions. Generated comic collage panel in a dark void: a winding path of small glowing families recedes into the distance, a phantom origin sitting at each family along the path, with a tiny boat and a tiny house echoing beside two of the nearer origins.",
+      "effect": "Phantom origins appear one by one at each family along the path.",
+      "axis_labels": [
+        "three dimensions"
+      ],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P20.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P20.prompt.txt"
+    },
+    {
+      "panel_id": "P21",
+      "beat_ids": [
+        "B088.4"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P21",
+          "text": "Each one spreads its family apart,"
+        },
+        {
+          "panel_id": "P21",
+          "text": "so differences too small to see become easy to see."
+        }
+      ],
+      "purpose": "Purpose: show that moving the origin and placing phantom origins lets one picture hold about fifty dimensions",
+      "panel_brief": "Purpose: show that moving the origin and placing phantom origins lets one picture hold about fifty dimensions. Generated comic collage panel in a dark void: one phantom origin opens near the centre and its bright arrows separate in real depth, the members of its family moving apart from each other until small gaps between them are clearly visible.",
+      "effect": "One phantom origin opens and its arrows separate in depth, opening visible gaps in its family.",
+      "axis_labels": [
+        "three dimensions"
+      ],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P21.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P21.prompt.txt"
+    },
+    {
+      "panel_id": "P22",
+      "beat_ids": [
+        "B088.5"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P22",
+          "text": "Count the directions on screen,"
+        },
+        {
+          "panel_id": "P22",
+          "text": "and this one picture holds about fifty dimensions."
+        }
+      ],
+      "purpose": "Purpose: show that moving the origin and placing phantom origins lets one picture hold about fifty dimensions",
+      "panel_brief": "Purpose: show that moving the origin and placing phantom origins lets one picture hold about fifty dimensions. Generated comic collage panel in a dark void: a wide map of many phantom origins linked along the highlighted boat direction, bright arrows pointing out from every origin, and a blank round counter dial beside the map.",
+      "effect": "The counter dial beside the map ticks upward while the many origins and their arrows hold in one wide view.",
+      "axis_labels": [
+        "fifty dimensions"
+      ],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P22.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P22.prompt.txt"
+    }
+  ]
+}

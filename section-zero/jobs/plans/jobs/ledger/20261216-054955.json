@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-0546b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-DRAFT-U10S6-ravi-PROD-submit.md",
+   "hq/lane_tldr/TestB/20261216-0546.md",
+   "hq/lane_tldr/TestB/20261216-0546.session.log",
+   "job_instances/PDF-SEG-DRAFT-U10S6-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U10S6-ravi-PROD/briefs/P23.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S6-ravi-PROD/briefs/P23.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S6-ravi-PROD/briefs/P24.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S6-ravi-PROD/briefs/P24.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S6-ravi-PROD/briefs/P25.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S6-ravi-PROD/briefs/P25.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S6-ravi-PROD/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 141,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "draft unit-10 S6 P23-P25",
+  "enqueued_at": 1797418129.6757877
+ },
+ {
+  "job_id": "TLDR-0544",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-DRAFT-U10S5-ravi-PROD-submit.md",
+   "hq/lane_tldr/Context/20261216-0544.md",
+   "hq/lane_tldr/Context/20261216-0544.session.log",
+   "job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P19.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P19.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P20.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P20.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P21.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P21.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P22.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/briefs/P22.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 200,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0544 PDF-SEG-DRAFT-U10S5 draft P19-P22",
+  "enqueued_at": 1797418147.9649348
+ },
+ {
+  "job_id": "SWEEP-0549",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-0546__context__0546.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
