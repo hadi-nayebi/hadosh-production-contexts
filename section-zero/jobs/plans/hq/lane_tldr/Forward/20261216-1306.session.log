@@ -1,0 +1,8 @@
+session_id: fwd1306-1f857f288b3b
+RUN sync_read.py via gh_push call/R GET ref muse/sz-jobs exit 0 head 102acb9104f4f2bdc954a211c9f3c822f2c259cf tree 29386 entries not truncated
+RUN fetch OPS-LANE-TLDR.md OPS-LANE-RESPOND.md lanes.noema.yaml Forward tail exit 0
+DECIDE OPS-LANE-TLDR v11 at head (body v10) follow fresh v11; RESPOND v9; Forward builder max_claimed 1; all five sync-set files present in head tree
+DECIDE 1257-resp landed; 1302-resp and 1303-resp absent; 1302 unanswered more than one wake (1303, 1306)
+BLOCKED step pick: do_not_pick_when missing response more than one wake, claim nothing
+SKIP lane_wake picker not run per do_not_pick_when
+RUN TLDR shape check 1/1 exit 0 (in commit script)
