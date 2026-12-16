@@ -1,0 +1,11 @@
+session_id: 031f6a66-5e60-46dc-97b1-d97a9c00edb3
+14:47:18 step 1 RUN ls plans/job_types/ops/OPS-LANE-TLDR.md; read OPS-LANE-TLDR v11; ls plans/hq/lane_tldr/Production/
+14:47:50 step 1 EXIT 0 previous 1444 TLDR+resp present; OPS-LANE-TLDR v11 read
+14:48:03 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+14:48:05 step 2 EXIT 0 FETCH_HEAD logged above
+14:48:10 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1447 --side ravi --run-kind production --claim
+14:48:40 step 3 EXIT 4 NONE claimable; all candidates skipped side/test; review instead ASSET-PLAN-U1-ravi-R11, PDF-SEG-DRAFT-U4S1-ravi-CAL
+14:48:40 DECIDE picked none MINIMAL per body exit 4; no instance to run/seal
+14:48:40 step 4 RUN write TLDR 20261216-1447.md
+14:48:40 step 4 EXIT 0 TLDR written
+14:48:40 step 5 RUN python3 plans/context/jobcommit.py TLDR-P1447 "Production 1447 picked none exit4" --files plans/hq/lane_tldr/Production/20261216-1447.md plans/hq/lane_tldr/Production/20261216-1447.session.log --author ravi
