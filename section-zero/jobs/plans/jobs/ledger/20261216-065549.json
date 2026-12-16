@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "TLDR-0647",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1014.lock",
+   "hq/lane_tldr/Context/20261216-0647-resp.session.log",
+   "hq/lane_tldr/Context/20261216-0647.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U11S1P2-noema-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U8S3P4-ravi-PROD-R.md",
+   "job_instances/PDF-PANEL-IMAGE-U8S3P4-ravi-PROD/P4.png",
+   "job_instances/PDF-PANEL-IMAGE-U8S3P4-ravi-PROD/P4.provenance.txt",
+   "job_instances/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P5-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P7-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S3P8-ravi-PROD.md",
+   "jobs/ctx/TLDR-0647.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 873,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context-0647 PDF-PANEL-IMAGE-U8S3P4-ravi-PROD submitted",
+   "report/done: tldr0647 stamp U11S1P2 DONE, mint U9 panels, lead_inbox fix"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0647 rerun collage",
+  "enqueued_at": 1797421781.5825589
+ },
+ {
+  "job_id": "TLDR-0656",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0652-resp.md",
+   "hq/lane_tldr/TestB/20261216-0652-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0652 blocked U9 panel mint path",
+  "enqueued_at": 1797422122.5553913
+ },
+ {
+  "job_id": "SWEEP-0655",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0650-resp.md",
+   "hq/lane_tldr/Production/20261216-0650.md",
+   "hq/team_ravi/context-20261216-0653__context__0653.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

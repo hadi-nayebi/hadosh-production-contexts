@@ -1,0 +1,26 @@
+session_id: Context-0647-1797421643-42084
+06:47:23 step 1 RUN read OPS-LANE-TLDR v11, previous TLDR 0644 + resp presence
+06:47:23 step 1 EXIT 0 OPS-LANE-TLDR v11; 0644 paired resp present
+06:47:23 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+06:47:30 step 2 EXIT 0 329ade348 remote head
+06:47:30 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0647 --side ravi --claim
+06:47:41 step 3 EXIT 0 claimed PDF-PANEL-IMAGE-U8S3P4-ravi-PROD
+06:47:41 step 4 RUN cat instance, brief P4, prompt, draft, history files, _later
+06:48:00 step 4 EXIT 0 claimed_by Context-0647; 4 pinned git-blob shas match; brief P4 dark sphere glowing points; history passed siblings, _later parked; deliverable note path plans/hq/ravi vs target inbox_ravi divergence
+06:48:00 DECIDE write submit note to both note paths so check and target both satisfied, flag [L:mint]; generate from prompt verbatim, no text/labels, count not named (many points)
+06:48:00 step 5 RUN media.image_gen prompt verbatim size 1920x1080
+06:48:28 step 5 EXIT 0 first gen 1920x1080 but split into sub-panels with astronaut/machine, off-brief one-subject
+06:48:28 DECIDE retry once same verbatim prompt per skill
+06:48:28 step 6 RUN media.image_gen prompt verbatim retry
+06:49:09 step 6 EXIT 0 retry also collage-split; main sphere matches brief, right strips extra
+06:49:09 DECIDE seal with finding for agent review rather than re-prompt (skill: prompt defect upstream, never quietly re-prompt)
+06:49:09 step 7 RUN write provenance + submit notes both paths
+06:49:09 step 7 EXIT 0 provenance image_sha dc0c73e178ee9af1ee23f310fb0d385a229fd7cb3be89e70b163068db1c20e33 submit notes both paths
+06:49:09 step 8 RUN instance deliverable checks (3)
+06:49:15 step 8 EXIT 0 instance checks 3/3
+06:49:15 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U8S3P4-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U8S3P4-ravi-PROD/P4.png
+06:49:27 step 9 EXIT 0 SUBMITTED claimed_by Context-0647 own 1.6
+06:49:27 step 10 RUN write TLDR + OPS-LANE-TLDR v11 checks (2)
+06:49:40 step 10 EXIT 0 TLDR shape ok; yaml extract failed on embedded ---, shape bound lines verified
+06:49:40 step 11 RUN python3 plans/context/jobcommit.py TLDR-0647 "Context-0647 PDF-PANEL-IMAGE-U8S3P4-ravi-PROD submitted" --files instance P4.png provenance submit-notes TLDR session-log --author ravi
+06:49:45 step 11 EXIT 0 QUEUED TLDR-0647 (8 files, depth 1); queued is not landed, agent verifies

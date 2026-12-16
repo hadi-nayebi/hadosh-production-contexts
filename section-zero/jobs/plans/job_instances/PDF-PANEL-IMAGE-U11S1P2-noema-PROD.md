@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U11S1P2-noema-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P2 image for Unit 11 S1 from DONE PDF-SEG-DRAFT-U11S1-ravi-PROD draft; graduated type, odd-unit Noema scope, mint-ahead by queueR200 (lanes x2 depth) so Execute/Forward
   never idle picked-none; CLAIMABLE for lane pick, not a star round, no hand run
@@ -124,8 +124,18 @@ history:
 - 2026-12-16T11:25:08+00:00 CLAIMABLE->CLAIMED by Execute-0624
 - 2026-12-16T11:26:21+00:00 CLAIMED->RUNNING
 - 2026-12-16T11:26:21+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-0624/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U11S1P2-noema-PROD/P2.png
+- 2026-12-16T11:50:02+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T11:50:02+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T11:35:08+00:00'
 seal_output: /home/hatch/workspace/lane-execute-0624/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U11S1P2-noema-PROD/P2.png
+reviewed_at: '2026-12-16T11:50:02+00:00'
+review_wait_minutes: 23.7
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'tldr0647 cross-review: PNG from FETCH_HEAD 329ade348 (absent local, pusher paused), dims 1920x1080 OK, content OK, image_sha 81d1a709 matches provenance; pixels viewed: left blue+orange pieces
+    join one bright point, right five glowing whole-word tokens each single arrow left at different angle converging, abstract glyphs no readable text/balloons; brief P2 satisfied'
+  at: '2026-12-16T11:50:02+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
