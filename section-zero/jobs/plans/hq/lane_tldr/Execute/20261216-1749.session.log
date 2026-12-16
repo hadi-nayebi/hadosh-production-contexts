@@ -1,0 +1,9 @@
+session_id: exec1749-c9aada181632
+RUN sync muse/sz-jobs head db2cc91e92583ce589a94c0ee961f5338ad41d8e changed-files-only fetch 117 exit 0; all five sync-set files present
+RUN read OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v12 / lanes.noema.yaml Execute=builder exit 0
+RUN read previous Execute 1743 TLDR (resp missing one wake) + 1740 resp (accept) exit 0
+DECIDE 1743 resp missing one wake only, not more than one: proceed to pick, name in findings/actions
+RUN python3 plans/core/jobs/lane_wake.py --lane Execute --worker Execute-1749 --side noema --claim exit 3 NONE claimable, running own none, blocked own none, review instead ASSET-PLAN-U1-noema-R16
+SKIP ASSET-PLAN-U1-noema-R16 review: reviewer work, not builder Execute
+RUN recompute lifecycle census plans/job_instances exit 0: CLAIMABLE 0, DONE 399, HELD 23, CLAIMED 2, SUBMITTED 1
+RUN write TLDR 20261216-1749.md + session log, run OPS-LANE-TLDR v11 deliverable-1 check (see commit script output)
