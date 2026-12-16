@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T04:11:23.998173+00:00",
+ "generated": "2026-12-16T04:17:17.123478+00:00",
  "jobs": [
   {
    "job": "1",
@@ -223,7 +223,7 @@
      "wall_since_prev_min": 15.4
     }
    ],
-   "graduated": true,
+   "graduated": false,
    "current_version": 16,
    "versions_since_last_star": [],
    "review_files": [
@@ -570,7 +570,7 @@
      "wall_since_prev_min": 30.8
     }
    ],
-   "graduated": true,
+   "graduated": false,
    "current_version": 9,
    "versions_since_last_star": [],
    "review_files": [
@@ -831,7 +831,7 @@
      "wall_since_prev_min": 16.8
     }
    ],
-   "graduated": true,
+   "graduated": false,
    "current_version": 11,
    "versions_since_last_star": [
     9,
@@ -963,8 +963,8 @@
  ],
  "totals": {
   "stars": 10,
-  "graduated": 3,
-  "remaining_stars": 284,
+  "graduated": 0,
+  "remaining_stars": 480,
   "runs_total": 25,
   "runs_untimed": 1,
   "failed_rounds": 5,
@@ -980,11 +980,11 @@
    "rate_low": 3.26,
    "rate_mid": 3.33,
    "rate_high": 3.33,
-   "hours_low_rate": 87.0,
-   "hours_mid_rate": 85.3,
-   "hours_high_rate": 85.3,
+   "hours_low_rate": 147.2,
+   "hours_mid_rate": 144.1,
+   "hours_high_rate": 144.1,
    "ceiling_rate_3_open": 4.12,
-   "hours_ceiling": 68.9,
+   "hours_ceiling": 116.5,
    "busy_run_min": 15.2
   },
   "capacity": {
@@ -996,5 +996,6 @@
    "under_ceiling": true
   }
  },
- "git_ref": "10fe59bb6"
+ "git_ref": "10fe59bb6",
+ "frame": "five stars to graduate (Hadi 2026-12-15 22:55/23:00, r-910); outputs regenerated wake2313 from landed star_ledger.json recompute, code rerun on git mirror prints the same /5"
 }

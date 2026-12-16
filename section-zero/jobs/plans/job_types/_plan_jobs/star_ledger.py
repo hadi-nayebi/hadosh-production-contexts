@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Three-star time ledger (Hadi 2026-12-15 21:45/21:46).
+"""Five-star time ledger (Hadi 2026-12-15 21:45/21:46; five stars 22:55/23:00).
 
 Recomputes, from git only, how many runs, reviews and fix versions each
-first-run test job needs to reach three stars, and projects the phase end
+first-run test job needs to reach five stars (unit of five: 3 atomic jobs
++ OPS-LANE-TLDR + OPS-LANE-RESPOND; earned stars stand, graduation at 5), and projects the phase end
 from measured throughput (stars per wall-hour across the open jobs together),
 never by adding minutes up.
 
@@ -26,8 +27,8 @@ PREFIX = 'section-zero/jobs/plans/'
 # Open jobs in first-run order (Hadi 21:43: at most three open at once).
 JOBS = [('1', 'PDF-SEGMENT', 'pdf'), ('2', 'PDF-SEG-CONTEXT', 'pdf'), ('3', 'PDF-SEG-DRAFT', 'pdf'),
         ('4', 'PDF-PANEL-IMAGE', 'pdf')]
-TOTAL_JOBS = 98
-STARS_TO_GRADUATE = 3
+TOTAL_JOBS = 98  # ASSIGNMENT denominator (n-1980); OPS-LANE pair enters it when ratified
+STARS_TO_GRADUATE = 5  # Hadi 2026-12-15 22:55/23:00, r-910 (was 3)
 # Same-input rule since Hadi 19:49 EST (one job, same input both sides); Ravi decision 21:50:
 # a different-input or different-version pair is a FAILED round regardless of date. No legacy stars.
 MIN_STARS_FOR_PROJECTION = 3
@@ -71,8 +72,34 @@ def est(d):
     return d.astimezone(zoneinfo.ZoneInfo('America/New_York')).strftime('%H:%M')
 
 
+# Parallel fetch in the shared mirror rewrites FETCH_HEAD and holds
+# shallow.lock mid-run (r-910: round_check ls-tree exit 128, ledger crash
+# r-909). Two defences: pin the ref to a sha once (pin_ref, called in main
+# of both scripts) so a landing fetch cannot mix heads inside one run, and
+# retry only the transient lock/FETCH_HEAD errors, never a genuine miss
+# (a missing path at a pinned sha stays missing; callers catch it).
+TRANSIENT = ('shallow.lock', 'cannot lock ref', 'FETCH_HEAD')
+
+
+def _run_git(repo, args):
+    return subprocess.run(['git', '-C', repo, *args], capture_output=True, text=True)
+
+
 def git(repo, *args):
-    return subprocess.run(['git', '-C', repo, *args], capture_output=True, text=True, check=True).stdout
+    import time
+    for attempt in range(4):
+        r = _run_git(repo, args)
+        if r.returncode == 0:
+            return r.stdout
+        if attempt < 3 and any(t in (r.stderr or '') for t in TRANSIENT):
+            time.sleep(0.5 * (attempt + 1))
+            continue
+        raise subprocess.CalledProcessError(r.returncode, ['git', *args], r.stdout, r.stderr)
+
+
+def pin_ref(repo, ref):
+    """Resolve ref (usually FETCH_HEAD) to a commit sha once, with retry."""
+    return git(repo, 'rev-parse', '--verify', f'{ref}^{{commit}}').strip()
 
 
 def front_matter(text):
@@ -368,7 +395,7 @@ def fmt(x, unit=''):
 
 def render(L):
     T = L['totals']; P = T['projection']
-    o = [f"# Star ledger — three stars to graduate", '',
+    o = [f"# Star ledger — {STARS_TO_GRADUATE} stars to graduate", '',
          f"Generated {L['generated']} from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. "
          f"Stars {T['stars']} · graduated {T['graduated']}/{TOTAL_JOBS} · {T['remaining_stars']} stars to go.", '',
          '## Stars', '',
@@ -382,7 +409,7 @@ def render(L):
                      f"{s['worker_min']} | {fmt(s['wall_round_min'])} | {fmt(s['wall_since_prev_min'])} |")
     o += ['', '## Open jobs now', '', '| Job | Type | Stars | Runs (all) | Rounds failed | Current version | Versions since last ★ | Review/resp files since first mint |', '|---|---|---|---|---|---|---|---|']
     for j in L['jobs']:
-        o.append(f"| {j['job']} | {j['type']} | {len(j['stars'])}/3 | {len(j['runs'])} | "
+        o.append(f"| {j['job']} | {j['type']} | {len(j['stars'])}/{STARS_TO_GRADUATE} | {len(j['runs'])} | "
                  f"{sum(1 for r in j['rounds'] if r['result']=='failed')} | v{j['current_version']} | "
                  f"{', '.join('v'+str(v) for v in j['versions_since_last_star']) or 'none'} | {len(j['review_files'])} |")
     o += ['', '## Every run', '', '| Instance | Version | Lifecycle | Own min | Input (sha8) | Done (EST) | Reviews |', '|---|---|---|---|---|---|---|']
@@ -444,6 +471,7 @@ def main(argv):
         return selftest()
     repo = argv[argv.index('--repo') + 1] if '--repo' in argv else REPO
     ref = argv[argv.index('--ref') + 1] if '--ref' in argv else 'FETCH_HEAD'
+    ref = pin_ref(repo, ref)  # one head for the whole run (r-910 fetch race)
     by, vers, revs = load_git(repo, ref)
     L = build(by, vers, revs, datetime.now(timezone.utc), machine_load())
     L['git_ref'] = git(repo, 'rev-parse', '--short', ref).strip()
@@ -505,11 +533,36 @@ def selftest():
     more = atts + [A('T-ravi-r2', '2', 'z', '2026-12-16T03:30:00Z', 'noema'), A('T-noema-r2', '2', 'z', '2026-12-16T03:31:00Z', 'ravi'),
                    A('T-ravi-r3', '3', 'w', '2026-12-16T03:50:00Z', 'noema'), A('T-noema-r3', '3', 'w', '2026-12-16T03:51:00Z', 'ravi')]
     L = build({'T': more}, {'T': {}}, {}, ts('2026-12-16T04:00:00Z'))
-    check('three stars -> graduated', (L['totals']['stars'], L['totals']['graduated']), (3, 1))
+    check('three stars -> NOT graduated (five-star frame)', (L['totals']['stars'], L['totals']['graduated']), (3, 0))
+    check('remaining counts five per job', L['totals']['remaining_stars'], TOTAL_JOBS * 5 - 3)
+    five = more + [A('T-ravi-r4', '4', 'q', '2026-12-16T03:55:00Z', 'noema'), A('T-noema-r4', '4', 'q', '2026-12-16T03:56:00Z', 'ravi'),
+                   A('T-ravi-r5', '5', 'u', '2026-12-16T03:58:00Z', 'noema'), A('T-noema-r5', '5', 'u', '2026-12-16T03:59:00Z', 'ravi')]
+    L5 = build({'T': five}, {'T': {}}, {}, ts('2026-12-16T04:00:00Z'))
+    check('five stars -> graduated', (L5['totals']['stars'], L5['totals']['graduated']), (5, 1))
+    check('render prints /5, never /3', ('/5 |' in render(L5), '/3 |' in render(L5)), (True, False))
     check('projection shown at 3 stars', L['totals']['projection']['shown'], True)
     check('busy union counts overlap once', round(busy_union([(ts('2026-12-16T03:00:00Z'), ts('2026-12-16T03:10:00Z')),
                                                             (ts('2026-12-16T03:05:00Z'), ts('2026-12-16T03:15:00Z'))]), 1), 15.0)
     JOBS = saved
+    # fetch-race plants: transient lock retries, genuine miss does not
+    global _run_git
+    real_run, calls = _run_git, []
+    class R:
+        def __init__(self, rc, out='', err=''):
+            self.returncode, self.stdout, self.stderr = rc, out, err
+    def flaky(repo, args):
+        calls.append(args)
+        return R(128, err='fatal: Unable to create shallow.lock: File exists') if len(calls) < 3 else R(0, out='ok\n')
+    _run_git = flaky
+    check('shallow.lock retries then succeeds', (git('.', 'ls-tree', 'FETCH_HEAD'), len(calls)), ('ok\n', 3))
+    calls.clear()
+    _run_git = lambda repo, args: (calls.append(args), R(128, err="fatal: path 'x' does not exist in 'abc'"))[1]
+    try:
+        git('.', 'show', 'abc:x'); got = 'no raise'
+    except subprocess.CalledProcessError as e:
+        got = e.returncode
+    check('genuine miss raises at once, no retry', (got, len(calls)), (128, 1))
+    _run_git = real_run
     fm = front_matter("---\ninstance_id: X-ravi\ntype_id: T\nhistory:\n- '2026-12-16T01:33:00+00:00 cross-review by Noema PASS: ok'\n---\n")
     check('history-only cross-review parsed', review_ok(parse_attempt(fm)), True)
     print('\n'.join(cases))

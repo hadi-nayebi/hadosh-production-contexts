@@ -1,6 +1,6 @@
-# Star ledger — three stars to graduate
+# Star ledger — 5 stars to graduate
 
-Generated 2026-12-16T04:11:23.998173+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 10 · graduated 3/98 · 284 stars to go.
+Generated 2026-12-16T04:17:17.123478+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 10 · graduated 0/98 · 480 stars to go.
 
 ## Stars
 
@@ -21,10 +21,10 @@ Generated 2026-12-16T04:11:23.998173+00:00 from git (`muse/sz-jobs`), by `_plan_
 
 | Job | Type | Stars | Runs (all) | Rounds failed | Current version | Versions since last ★ | Review/resp files since first mint |
 |---|---|---|---|---|---|---|---|
-| 1 | PDF-SEGMENT | 3/3 | 6 | 0 | v16 | none | 11 |
-| 2 | PDF-SEG-CONTEXT | 3/3 | 10 | 4 | v9 | none | 4 |
-| 3 | PDF-SEG-DRAFT | 3/3 | 7 | 1 | v11 | v9, v10, v11 | 9 |
-| 4 | PDF-PANEL-IMAGE | 1/3 | 2 | 0 | v8 | none | 0 |
+| 1 | PDF-SEGMENT | 3/5 | 6 | 0 | v16 | none | 11 |
+| 2 | PDF-SEG-CONTEXT | 3/5 | 10 | 4 | v9 | none | 4 |
+| 3 | PDF-SEG-DRAFT | 3/5 | 7 | 1 | v11 | v9, v10, v11 | 9 |
+| 4 | PDF-PANEL-IMAGE | 1/5 | 2 | 0 | v8 | none | 0 |
 
 ## Every run
 
@@ -67,8 +67,8 @@ Generated 2026-12-16T04:11:23.998173+00:00 from git (`muse/sz-jobs`), by `_plan_
 ## Projection (estimate)
 
 - Throughput across open jobs together: 3.26–3.33 stars per wall-hour (middle 3.33).
-- 284 stars to go → about 85.3–87.0 wall-hours (middle 85.3), if the rate holds. An estimate, not a commitment.
-- Ceiling if all three open jobs keep one round in flight at the measured per-star pace: 4.12 stars/h → about 68.9 wall-hours. Not reached yet: rounds have mostly waited on reviews and fixes, not run side by side.
+- 480 stars to go → about 144.1–147.2 wall-hours (middle 144.1), if the rate holds. An estimate, not a commitment.
+- Ceiling if all three open jobs keep one round in flight at the measured per-star pace: 4.12 stars/h → about 116.5 wall-hours. Not reached yet: rounds have mostly waited on reviews and fixes, not run side by side.
 - Based on 10 stars, 1 untimed run(s); first rounds of easy PDF jobs, so later jobs may be slower.
 
 ## Capacity check

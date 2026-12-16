@@ -114,21 +114,36 @@ def git_fetch():
         raise FetchError(f"git fetch origin {BRANCH} in {REPO} failed (rc {rc}): {err[0]}")
 
 
-def git_lock(name, fetch=True):
-    """Lock content held in FETCH_HEAD, or None."""
+def pinned_head():
+    """FETCH_HEAD as a sha, resolved once. A parallel fetch landing between
+    an ls-tree and its shows mixed heads (r-910 fetch race); every multi-read
+    path pins first and reads that one head."""
+    r = subprocess.run(["git", "-C", REPO, "rev-parse", "--verify", "FETCH_HEAD^{commit}"],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        if FIXES:
+            raise FetchError(f"cannot resolve FETCH_HEAD in {REPO}: {(r.stderr or '').strip()}")
+        return "FETCH_HEAD"  # selftest FIXES-off: reproduce the stale-head hole
+    return r.stdout.strip()
+
+
+def git_lock(name, fetch=True, ref=None):
+    """Lock content held at ref (default FETCH_HEAD), or None."""
     require_repo()
     if fetch:
         git_fetch()
-    r = subprocess.run(["git", "-C", REPO, "show", f"FETCH_HEAD:{GITDIR}/{name}"],
+        ref = ref or pinned_head()
+    r = subprocess.run(["git", "-C", REPO, "show", f"{ref or 'FETCH_HEAD'}:{GITDIR}/{name}"],
                        capture_output=True, text=True)
     return parse(r.stdout) if r.returncode == 0 else None
 
 
-def git_list(fetch=True):
+def git_list(fetch=True, ref=None):
     require_repo()
     if fetch:
         git_fetch()
-    r = subprocess.run(["git", "-C", REPO, "ls-tree", "--name-only", f"FETCH_HEAD:{GITDIR}"],
+        ref = ref or pinned_head()
+    r = subprocess.run(["git", "-C", REPO, "ls-tree", "--name-only", f"{ref or 'FETCH_HEAD'}:{GITDIR}"],
                        capture_output=True, text=True)
     return [x for x in r.stdout.split() if x.endswith(".lock")] if r.returncode == 0 else []
 
@@ -229,12 +244,13 @@ def holds(tid, kind, lead, ver=None, use_git=True, fetch=False):
     if use_git:
         require_repo()
         if fetch:
-            git_lock(name, fetch=True)
-        r = subprocess.run(["git", "-C", REPO, "ls-tree", "--name-only", f"FETCH_HEAD:{GITDIR}"],
+            git_fetch()
+        ref = pinned_head()  # ls-tree + shows read one head (r-910)
+        r = subprocess.run(["git", "-C", REPO, "ls-tree", "--name-only", f"{ref}:{GITDIR}"],
                            capture_output=True, text=True)
         for f in r.stdout.split():
             if f == name or f.startswith(name + ".released-"):
-                cands.append(git_lock(f, fetch=False) or {})
+                cands.append(git_lock(f, fetch=False, ref=ref) or {})
     return any(c.get("lead") == lead for c in cands)
 
 
@@ -246,8 +262,9 @@ def list_locks(use_git=False):
                 i = parse(open(os.path.join(LOCKS, f), encoding="utf-8").read())
                 rows.append(("local", f, i, os.path.join(LOCKS, f)))
     if use_git:
-        for f in git_list(True):
-            rows.append(("git", f, git_lock(f, fetch=False) or {}, None))
+        git_fetch(); ref = pinned_head()  # one head for list + shows (r-910)
+        for f in git_list(fetch=False, ref=ref):
+            rows.append(("git", f, git_lock(f, fetch=False, ref=ref) or {}, None))
     for where, f, i, fp in rows:
         print(f"{where}\t{f}\t{i.get('lead')}/{i.get('stream')}\t{i.get('at')}\t{age_min(i, fp):.0f}min")
     return 0
@@ -316,6 +333,14 @@ def selftest():
          take("Y-TWO", "review", "noema", "qP3", use_git=True, fetch=False) == 0)
     case("holds() sees noema's lock in git, not ravi's",
          holds("Y-TWO", "review", "noema", fetch=False) and not holds("Y-TWO", "review", "ravi", fetch=False))
+    # r-910 fetch race: pin, then FETCH_HEAD moves (lock removed) — pinned reads stay on the old head
+    pin = pinned_head()
+    os.unlink(os.path.join(g, sub, "Y-TWO.review.v1.lock"))
+    run("add", "-A"); run("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "z")
+    run("update-ref", "FETCH_HEAD", "HEAD")
+    case("pinned head still sees the lock after FETCH_HEAD moves",
+         (git_lock("Y-TWO.review.v1.lock", fetch=False, ref=pin) or {}).get("lead") == "noema"
+         and git_lock("Y-TWO.review.v1.lock", fetch=False) is None)
     # stale git lock (expired) does not block
     open(os.path.join(g, sub, "Y-TWO.fix.v1.lock"), "w").write(json.dumps(
         {"lead": "noema", "stream": "old", "at": (now() - dt.timedelta(minutes=90)).isoformat(timespec="seconds")}))

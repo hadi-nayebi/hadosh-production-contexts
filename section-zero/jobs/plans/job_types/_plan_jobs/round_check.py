@@ -196,6 +196,10 @@ def main(argv):
     if '--selftest' in argv:
         return selftest()
     ref = argv[argv.index('--ref') + 1] if '--ref' in argv else 'FETCH_HEAD'
+    # Pin FETCH_HEAD to a sha once: a parallel fetch landing mid-run mixed
+    # heads and crashed ls-tree exit 128 (r-910). SL.git also retries the
+    # transient shallow.lock/FETCH_HEAD errors, never a genuine miss.
+    ref = SL.pin_ref(SL.REPO, ref)
     only = argv[argv.index('--job') + 1] if '--job' in argv else None
     by = load_attempts(ref)
     worst, now = 0, datetime.now(timezone.utc)
@@ -264,6 +268,13 @@ def selftest():
     res = check_job('T', r1, {1: T('2026-12-16T02:00:00Z')}, {}, pins, now)
     chk('input sha changed after mint -> (c) input', [m for _, m in res[0]][0].split()[1:3], ['input', 'sha'])
     chk('no rounds yet -> nothing to judge', kinds(check_job('T', [], {1: T('2026-12-16T02:00:00Z'), 2: T('2026-12-16T03:00:00Z')}, {}, {}, now)), [])
+    # fetch-race wiring: pin_ref resolves through the retrying git()
+    real_run = SL._run_git
+    class R:
+        returncode, stdout, stderr = 0, 'abc123\n', ''
+    SL._run_git = lambda repo, args: R()
+    chk('pin_ref resolves FETCH_HEAD to a sha', SL.pin_ref('.', 'FETCH_HEAD'), 'abc123')
+    SL._run_git = real_run
     print('\n'.join(cases))
     print(f"selftest {len(cases) - fails}/{len(cases)}")
     return 1 if fails else 0
