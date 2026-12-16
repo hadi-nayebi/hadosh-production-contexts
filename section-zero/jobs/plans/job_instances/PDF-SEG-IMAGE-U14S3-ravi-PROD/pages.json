@@ -1,0 +1,82 @@
+{
+  "segment": "S3",
+  "panel_ids": [
+    "P6",
+    "P7",
+    "P8"
+  ],
+  "panel_count": 3,
+  "panel_images": [
+    {
+      "panel_id": "P6",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U14S3P6-ravi-PROD/P6.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U14S3P6-ravi-PROD/P6.provenance.txt",
+      "prompt_sha": "4ecd1aa7e7f4693520b4438c07b9549330809b87254f8a9cb109277668d337a7",
+      "image_sha": "5e994689cc7e1e626df4b1bc398b8e59085a0d8d0b1cade2fa3d50e4c8d4ab91"
+    },
+    {
+      "panel_id": "P7",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U14S3P7-ravi-PROD/P7.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U14S3P7-ravi-PROD/P7.provenance.txt",
+      "prompt_sha": "9da5089158d99b2769f5c1a5fef94dd9dd9a7337c1bd8359c833dffac795c31d",
+      "image_sha": "e471e50d928cac74c2bcaf101dbd40141c0b94a292235312da8078ac5a9b4b16"
+    },
+    {
+      "panel_id": "P8",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U14S3P8-ravi-PROD/P8.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U14S3P8-ravi-PROD/P8.provenance.txt",
+      "prompt_sha": "08696c051d1d0d13dfec0c16fe447c47a6cc9b0946a723c9a1f3a446e921f8b6",
+      "image_sha": "48ecf7d94105e88d71c81601bfa992a1d726c077cb9b9f95b7255bb389bee6bf"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P6",
+          "lettering": "That design was the birth of **transformers**,"
+        },
+        {
+          "panel_id": "P6",
+          "lettering": "the **language models** behind today's chatbots."
+        },
+        {
+          "panel_id": "P7",
+          "lettering": "In the next episodes, we'll follow that one paper all the way to **ChatGPT**,"
+        },
+        {
+          "panel_id": "P7",
+          "lettering": "and see how language models grew so far, so fast, in **less than ten years**."
+        },
+        {
+          "panel_id": "P8",
+          "lettering": "What **changed** along the way,"
+        },
+        {
+          "panel_id": "P8",
+          "lettering": "and what **stayed the same**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P6",
+          "labels": []
+        },
+        {
+          "panel_id": "P7",
+          "labels": []
+        },
+        {
+          "panel_id": "P8",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

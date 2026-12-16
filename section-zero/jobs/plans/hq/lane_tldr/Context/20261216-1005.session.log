@@ -1,0 +1,32 @@
+session_id: ctx-worker-20261216-1005-1797433634-184727
+10:07:27 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+10:07:27 step 1 EXIT 0 read OPS-LANE-TLDR type
+10:08:05 step 2 RUN git fetch muse/sz-jobs; ls previous TLDR/resp; cat 20261216-1002.md
+10:08:08 step 2 EXIT 0 fresh git fetched; prev 1002 TLDR read, resp md absent (one wake)
+10:08:23 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1005 --side ravi --claim
+10:08:49 step 3 EXIT 0 lane_wake output in scratch ctx-1005
+10:09:01 step 4 RUN cat history files + instance + locate type file
+10:09:01 step 4 EXIT 0 history+instance read
+10:09:24 step 5 RUN instance tail, draft, provenance, source sha verify
+10:09:24 step 5 EXIT 0 sources checked
+10:09:39 step 6 RUN grep instance fills; cat example pages.json U12S7; jobs.py help
+10:09:40 step 6 EXIT 0 fills+example read
+10:10:05 step 7 RUN write pages.json + submit note (bold keyword only, verbatim balloons)
+10:10:05 DECIDE bold transformers/language models, ChatGPT/less than ten years, changed/stayed the same; axis_labels [] exact; 1 page panels_per_page 4
+10:10:05 step 7 EXIT 0 pages.json+submit written
+10:10:13 step 8 RUN jobs.py check/seal --help
+10:10:13 step 8 EXIT 0 help read
+10:10:24 step 9 RUN extract+run instance deliverable checks
+10:10:29 step 9 EXIT 0 instance checks run
+10:10:38 step 10 RUN grep seal in TestB 0838 session log
+10:10:38 step 10 EXIT 0 seal pattern read
+10:10:52 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U14S3-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U14S3-ravi-PROD/pages.json
+10:10:52 step 11 EXIT 0 sealed
+10:11:14 step 12 RUN write TLDR 20261216-1005.md
+10:11:14 step 12 EXIT 0 TLDR written
+10:11:25 step 13 RUN OPS-LANE-TLDR v11 deliverable checks (report_file+lane substituted)
+10:11:25 step 13 EXIT 1 OPS checks run
+10:11:36 step 13 RUN OPS checks retry line-delimited front matter (split broke on --- inside check)
+10:11:36 step 13 EXIT 0 OPS checks rerun
+10:11:56 step 14 RUN fix session RUN count to 15, recheck OPS, jobcommit TLDR-1005 instance+pages+submit+TLDR+log
+10:11:56 step 14 EXIT 0 pending jobcommit queue line follows in log append after
