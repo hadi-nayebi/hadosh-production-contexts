@@ -348,21 +348,54 @@ def missing_target_file(text):
     tf=re.search(r'^target_file:\s*"?([^"\n]*)"?\s*$',fm,re.M)
     return not (tf and tf.group(1).strip())
 
-def future_body_stamp(text):
+def future_body_stamp(text, now=None):
     """REV-0743 RETURN: row 11832 body 'done-partial 07:45' stamped 3m ahead of
     its 07:42 result (2nd future-stamp class in 24h after UNITS.md 11:33, L-511;
     claim_gate --future-stamps is manual and fm gate sees only updated:).
     A done/done-partial/done-unreviewed HH:MM body stamp >5m ahead of NY now
-    refuses the commit. Deadline/by lines never match this pattern."""
+    refuses the commit. Deadline/by lines never match this pattern.
+    F1 (Context 0902, 2026-12-16): mirror gh.py PUSHER-STAMP-ISOLATE-0426 —
+    a dateless body stamp belongs to the file's own id family and date.
+    Report row TLDR-0902 minted 2026-12-15 carries 'done 09:05 TLDR-0902';
+    read as today it refused the 2026-12-16 09:04 commit (exit 21) and the
+    worker waited for the clock. Only refuse when the stamp id is the same
+    family as the file id AND the file's updated date is today (or absent)."""
     import datetime as _dt
     from zoneinfo import ZoneInfo as _ZI
-    now=_dt.datetime.now(_ZI("America/New_York"))
+    now = now or _dt.datetime.now(_ZI("America/New_York")).replace(tzinfo=None)
+    fm_id = re.search(r'^id:\s*(\S+)', text, re.M)
+    fm_upd = re.search(r'^updated:\s*"?(\d{4}-\d{2}-\d{2})', text, re.M)
+    def _fam(i):
+        return re.sub(r'\d+[a-z]?$', '', i or '')
     for ln in text.splitlines():
-        m=re.match(r'\s*done(?:-partial|-unreviewed)?\s+(\d{2}):(\d{2})\b',ln)
+        m=re.match(r'\s*done(?:-partial|-unreviewed)?\s+(\d{2}):(\d{2})\b\s*(\S+)?',ln)
         if m:
+            if fm_id and m.group(3) and _fam(m.group(3)) != _fam(fm_id.group(1)):
+                continue
+            if fm_upd and fm_upd.group(1) != now.strftime('%Y-%m-%d'):
+                continue
             t=now.replace(hour=int(m.group(1)),minute=int(m.group(2)),second=0,microsecond=0)
             if t>now.replace(second=0,microsecond=0): return ln.strip()[:60]  # row50755: any future minute
     return None
+
+def test_future_body_stamp():
+    """F1 planted: stale report row (updated yesterday, 'done 09:05 TLDR-0902')
+    passes at today 09:04; same stamp with updated today refuses; a stamp
+    naming another family passes; no fm at all still refuses a future stamp."""
+    import datetime as _dt
+    now = _dt.datetime(2026, 12, 16, 9, 4)
+    stale = '---\nid: TLDR-0902\nupdated: "2026-12-15 09:05"\n---\ndone 09:05 TLDR-0902\n'
+    today = '---\nid: TLDR-0902\nupdated: "2026-12-16 09:04"\n---\ndone 09:05 TLDR-0902\n'
+    other = '---\nid: TLDR-0902\nupdated: "2026-12-16 09:04"\n---\ndone 09:05 TLDR-B0902\n'
+    bare = 'done 09:05\n'
+    past = '---\nid: TLDR-0902\nupdated: "2026-12-16 09:04"\n---\ndone 09:03 TLDR-0902\n'
+    ok = (future_body_stamp(stale, now) is None
+          and bool(future_body_stamp(today, now))
+          and future_body_stamp(other, now) is None
+          and bool(future_body_stamp(bare, now))
+          and future_body_stamp(past, now) is None)
+    print('FUTURE-BODY-STAMP-TEST', 'PASS' if ok else 'FAIL')
+    return ok
 
 def body_claim_future_stamp(text, now=None):
     """GATE-BODY-FUTURE-STAMP-0543 (row 41171, learn0607-1214, L-745):
@@ -1313,6 +1346,7 @@ def main(argv):
         # live beat files, so it stays its own flag.
         ok = test_binary_queue_gate()
         ok = test_body_claim_future_stamp() and ok
+        ok = test_future_body_stamp() and ok
         ok = test_claim_future_stamp_gate() and ok
         ok = test_esc_claim_gate() and ok
         ok = test_review_claim_flip_gate() and ok
@@ -1330,7 +1364,7 @@ def main(argv):
     if argv == ['--test-atom-src-cite']:
         return 0 if test_atom_src_cite() else 1
     if argv == ['--test-body-future-stamp']:
-        return 0 if test_body_claim_future_stamp() else 1
+        return 0 if (test_body_claim_future_stamp() and test_future_body_stamp()) else 1
     if argv == ['--test-claim-future-stamp']:
         return 0 if test_claim_future_stamp_gate() else 1
     if argv == ['--test-esc-claim']:

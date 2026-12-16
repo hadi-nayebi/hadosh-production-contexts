@@ -1,0 +1,23 @@
+session_id: context-worker-20261216-0939-76f42007
+09:39:44 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md; git fetch muse/sz-jobs
+09:39:45 step 1 EXIT 0 type read, fetch ok
+09:39:52 step 2 DECIDE prev 0935 TLDR has no resp yet, one wake only, claim allowed; worker Part A only
+09:39:52 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0939 --side ravi --claim
+09:40:03 step 3 EXIT 0 claim output saved scratch/ctx0939-claim.txt
+09:40:11 step 4 RUN read history files + instance + brief + prompt
+09:40:11 step 4 EXIT 0 history+brief+prompt read
+09:40:24 step 5 RUN grep deliverables/checks instance; cat P20 provenance+submit; grep generation in 0935 session log
+09:40:24 step 5 EXIT 0 checks+examples read
+09:40:32 step 6 RUN media.image_gen verbatim P23 prompt 1920x1080 attempt1
+09:40:57 step 6 EXIT 0 generated 1920x1080 webp converted P23.png seed d1357d4c-7fd4-4b2d-8fe8-04189d1bd108; prompt panel-id line omitted
+09:41:12 step 7 RUN read plans/AGENTS.md; view P23.png
+09:41:12 step 7 EXIT 0 viewed P23: single full-frame dark void, one straight bright line to small glowing boat, dense glowing markers, no text/collage/seam
+09:41:30 step 8 RUN write provenance+submit note, run 3 instance deliverable checks
+09:41:33 step 8 EXIT 0 provenance+note written, d1/d2/d3 checks run (see exits above)
+09:41:40 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U10S6P23-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U10S6P23-ravi-PROD/P23.png
+09:41:40 step 9 EXIT 0 sealed
+09:42:10 step 10 RUN write TLDR + OPS-LANE-TLDR v11 deliverable checks
+09:42:10 step 10 EXIT 0 TLDR written, OPS checks run
+09:42:21 step 10 EXIT 0 OPS deliverable checks rerun via json parse (yaml split failed first)
+09:42:28 step 11 RUN python3 plans/context/jobcommit.py TLDR-0939 --files instance png provenance note TLDR session-log --author ravi
+09:42:32 step 11 EXIT 0 queued TLDR-0939
