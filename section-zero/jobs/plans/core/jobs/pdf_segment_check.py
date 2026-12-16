@@ -36,7 +36,7 @@ import sys, re, json, argparse, os, tempfile, unicodedata
 BEAT_ID = r"B\d{3}(?:\.\d+)?[a-z]?(?:\s?s\d)?"
 BEAT_LINE = re.compile(r"^(" + BEAT_ID + r")\s+(\S.*)$")
 # table row form used by locked transcripts: | B057 | text | ... |  (id cell may carry an upper-case tag: "B049a NEW")
-BEAT_ROW = re.compile(r"^\|\s*(" + BEAT_ID + r")(?:\s+[A-Z][A-Z ]*)?\s*\|\s*([^|]*\S)\s*\|")
+BEAT_ROW = re.compile(r"^\|\s*(" + BEAT_ID + r")(?:\s+[A-Z][A-Z ]*)?\s*\|\s*([^|]*[^\s|])\s*\|")  # 2350: \S ate the pipe on empty-visual rows, period read as non-sentence
 # r8 lowercase b005; r9 markdown forms (bullet/heading/blockquote/bold/
 # bracket/checkbox/indented table row) hid a B005 assigned to no segment.
 # r10: code-span, html, bold-table-cell and footnote forms hid one too;
@@ -419,6 +419,14 @@ def selftest():
     s3 = j("s3.json", {"standards": {"transcript": {"locked": True}, "visual": {"panels_per_page": 3}, "structure": {"segmentation": "x"}}})
     c6 = {"transcript_sha": "abc123", "unit": "unit-01", "segments": [{"id": "S1", "beats": allb, "panels": [{"id": "P%d" % i, "beats": [b]} for i, b in enumerate(allb)]}]}
     assert check(j("c6.json", c6), tx, s3) == [], check(j("c6.json", c6), tx, s3); n += 1
+    # 2350 run-exposed: table row with EMPTY visual cell — boundary after it
+    # must judge the narration period, not a captured trailing pipe.
+    txe = j("te.md", "| B001 | Hello there. | | note |\n| B002 | World is big. | visual | note |\n")
+    assert transcript_beats(txe) == [("B001", "Hello there."), ("B002", "World is big.")], transcript_beats(txe); n += 1
+    ge = {"transcript_sha": "abc123", "unit": "unit-01", "segments": [
+        {"id": "S1", "beats": ["B001"], "panels": [{"id": "P1", "beats": ["B001"]}]},
+        {"id": "S2", "beats": ["B002"], "panels": [{"id": "P2", "beats": ["B002"]}]}]}
+    assert check(j("ge.json", ge), txe, st) == [], check(j("ge.json", ge), txe, st); n += 1
     tx6 = j("t6.md", "B001  One.\nB002  Two.\nB003  Three.\nB004  Four.\nB005  Five.\nB006  Six.\n")
     b6 = ["B00%d" % i for i in range(1, 7)]
     six = {"transcript_sha": "abc123", "unit": "unit-01", "segments": [{"id": "S1", "beats": b6, "panels": [{"id": "P%d" % i, "beats": [b]} for i, b in enumerate(b6)]}]}

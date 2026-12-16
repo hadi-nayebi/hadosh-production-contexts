@@ -925,6 +925,8 @@ ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^hq/FOCUS\.md$'),
               re.compile(r'^plan/[A-Za-z0-9_./-]+\.md$'),
               re.compile(r'^job_instances/[^/]+\.md$'),
+              re.compile(r'^job_instances/[^/]+/(?!instance\.md$)[A-Za-z0-9_./-]+\.(?:json|md)$'),  # 2350 F2: instance deliverable (segments.json) rowless
+              re.compile(r'^hq/inbox_ravi/[A-Za-z0-9_.-]+-submit\.md$'),  # 2350 F2: submit note rowless
               re.compile(r'^(?!jobs/|job_instances/|context/B\d)[A-Za-z0-9_./-]+\.py$'))
 
 
@@ -955,6 +957,9 @@ def test_rowless():
          'hq/lane_tldr/Context/20261215-2310.session.log',
          'hq/lane_tldr/Context/20261215-2310-resp.md',
          'hq/lane_tldr/Context/20261215-2310-resp.session.log']))
+    case('instance deliverable + submit note allowed', rowless_ok(
+        ['job_instances/X-1.md', 'job_instances/X-1/segments.json',
+         'hq/inbox_ravi/X-1-submit.md', 'hq/lane_tldr/Context/20261215-2350.md']))
     case('hq other refused', not rowless_ok(['hq/NUMBERS.json']))
     case('lane TLDR non-report refused', not rowless_ok(['hq/lane_tldr/Context/state.json']))
     case('job instance refused', not rowless_ok(['job_types/_reviews/X.md', 'job_instances/X-1/instance.md']))

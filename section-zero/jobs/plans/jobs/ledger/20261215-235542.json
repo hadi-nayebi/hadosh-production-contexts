@@ -1,0 +1,42 @@
+[
+ {
+  "job_id": "TLDR-2350",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEGMENT-U7-ravi-R4-submit.md",
+   "hq/lane_tldr/Context/20261215-2350.md",
+   "hq/lane_tldr/Context/20261215-2350.session.log",
+   "job_instances/PDF-SEGMENT-U7-ravi-R4.md",
+   "job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json",
+   "jobs/ctx/TLDR-2350.md"
+  ],
+  "deletes": [],
+  "lines_added": 104,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "segments unit-07 4seg/12panels lane TLDR 2350",
+  "enqueued_at": 1797396875.705428
+ },
+ {
+  "job_id": "TLDR-2352a",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "core/jobs/pdf_segment_check.py",
+   "hq/inbox_ravi/r-915.md",
+   "job_types/_claims/locks/PDF-SEGMENT.fix.v16.lock"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "2350 findings: BEAT_ROW empty-cell fix + rowless instance deliverables; r-915",
+  "enqueued_at": 1797396884.0488122
+ }
+]

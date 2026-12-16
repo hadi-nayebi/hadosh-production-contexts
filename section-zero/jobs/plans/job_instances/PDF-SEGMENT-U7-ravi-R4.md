@@ -97,10 +97,10 @@ instance_id: PDF-SEGMENT-U7-ravi-R4
 side: ravi
 priority: 10
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
-objective: 'Job 1 round 4 (star 4/5 attempt) on PDF-SEGMENT v16: segment unit-07 locked transcript, new real input per vary-input ruling Hadi 23:28 (round 4 = unit-07, never same unit twice; output kept as real draft, reaches Hadi only after Unit 6 stamped), instance-folder target only (canonical segments refused under ab_existing); Ravi
-  side, Context TLDR worker picks CLAIMABLE'
+objective: 'Job 1 round 4 (star 4/5 attempt) on PDF-SEGMENT v16: segment unit-07 locked transcript, new real input per vary-input ruling Hadi 23:28 (round 4 = unit-07, never same unit twice; output kept
+  as real draft, reaches Hadi only after Unit 6 stamped), instance-folder target only (canonical segments refused under ab_existing); Ravi side, Context TLDR worker picks CLAIMABLE'
 source:
 - path: plans/context/compartments/unit-07.json
   sha: a6ac1a107182f49fe92cf1f7a9b408b211deb08e
@@ -125,18 +125,23 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-2350
+claimed_at: '2026-12-16T04:50:41+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T04:52:48+00:00'
+own_minutes: 2.1
 attempts: 0
 history:
 - 2026-12-16T04:31:51+00:00 PLANNED->PENDING minted (vary-input re-mint, supersedes HELD PDF-SEGMENT-U6-ravi-R4)
 - 2026-12-16T04:31:51+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-16T04:50:41+00:00 CLAIMABLE->CLAIMED by Context-2350
+- 2026-12-16T04:52:48+00:00 CLAIMED->RUNNING
+- 2026-12-16T04:52:48+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json
 held_count: 0
+kill_at: '2026-12-16T05:10:41+00:00'
+seal_output: plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
