@@ -1,0 +1,13 @@
+session_id: execute-0443-3176bf3756834932
+RUN setup lane-execute-0443 from 0440 scripts/tree-prev, hardlink repo copy exit 0 (ownership warnings only)
+RUN sync.py first attempt dispatched, service restarted, no tree.json written — checked before retry, no partial fetch claimed
+RUN sync.py retry exit 0 head 822226984cda480d0105216913e053d193c7bfe6 fetch 58 changed-only, five sync-set files present
+RUN read fresh OPS-LANE-TLDR v10 / OPS-LANE-RESPOND v9 / lanes.noema.yaml Execute=builder exit 0
+RUN read prev 0440 TLDR + 0440-resp accept, 0434-resp, 0437-resp exit 0
+DECIDE previous pairs closed, no missing-response stop; proceed to pick
+RUN lane_wake.py --lane Execute --worker Execute-0443 --side noema --claim exit 3 NONE claimable, running/blocked own none
+SKIP review candidates named by lane_wake (worker does not review, picked none)
+DECIDE picked none MINIMAL, claim nothing, never mint / never pick side:ravi
+RUN grep team_post.py PLANS relative + ls five sync-set files exit 0
+RUN write TLDR + session log, v10 deliverable checks (see below), push one commit + readback
+RUN OPS-LANE-TLDR v10 deliverable checks tldr exit 0 instance exit 0 (checks 1/1 picked-none coherence)
