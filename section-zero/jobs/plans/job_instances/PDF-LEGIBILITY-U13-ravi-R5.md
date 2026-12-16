@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U13-ravi-R5
 type_version: 13
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY test round 5 unit-13 at v13, ravi side, minted ahead queueR296 (r-1176: mint ravi copy ahead anyway, sequencing behind unsealed CAL is the starved-slot fault; round/input not named
   by Ravi, chosen here as next round on unit-13 assembled PDF, canonical input = PDF-ASSEMBLE-U13-ravi-R6 unit-13.pdf + record.txt, both sides identical pins); min_caption_px 36 raw 1080p pin normalised
@@ -160,8 +160,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-1610
 claimed_at: '2026-12-16T21:11:06+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T21:12:20+00:00'
+own_minutes: 1.2
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -229,8 +229,11 @@ history:
 - 2026-12-16T21:10:39+00:00 PLANNED->PENDING minted
 - 2026-12-16T21:11:04+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T21:11:06+00:00 CLAIMABLE->CLAIMED by Context-1610
+- 2026-12-16T21:12:20+00:00 CLAIMED->RUNNING
+- 2026-12-16T21:12:20+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U13-ravi-R5/checklist.json
 kill_at: '2026-12-16T21:31:06+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U13-ravi-R5/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

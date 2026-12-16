@@ -1,0 +1,123 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "MAIN-1330a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "time_of_day paging fix + catalog denominator 101 counted + 1 unlisted draft TLDR-NOEMA",
+  "enqueued_at": 1797445829.2403963
+ },
+ {
+  "job_id": "TLDR-B1610",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1610.md",
+   "hq/lane_tldr/TestB/20261216-1610.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1610 lane TLDR picked none",
+  "enqueued_at": 1797455499.4923477
+ },
+ {
+  "job_id": "TLDR-1611",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1610-resp.md",
+   "hq/lane_tldr/TestB/20261216-1610-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1610 idle",
+  "enqueued_at": 1797455527.0885458
+ },
+ {
+  "job_id": "TLDR-1612a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1185.lock",
+   "hq/inbox_ravi/r-1185.md",
+   "job_instances/ASSET-PLAN-U2-ravi-R21.md",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R5.md",
+   "jobs/ctx/TLDR-1612a.md",
+   "plan/PIPELINE.md",
+   "plan/calibration/asset-plan/fills_ravi/ASSET-PLAN-U2-ravi-R21.json",
+   "plan/drafts/deviation_history.json"
+  ],
+  "deletes": [],
+  "lines_added": 304,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "mint LEGIBILITY U13-ravi-R5 + ASSET U2-ravi-R21 ahead, C113 close, r-1185",
+  "enqueued_at": 1797455535.1678693
+ },
+ {
+  "job_id": "SWEEP-1612",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1608-resp.md",
+   "hq/team_ravi/production-20261216-1610__production__1610.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
