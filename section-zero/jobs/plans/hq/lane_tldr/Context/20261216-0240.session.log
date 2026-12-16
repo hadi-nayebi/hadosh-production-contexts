@@ -1,0 +1,27 @@
+session_id: ctx-20261216-0240-worker
+02:40:09 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+02:40:11 step 1 EXIT 0 git fetch muse/sz-jobs
+02:40:19 step 2 RUN ls -t plans/hq/lane_tldr/Context/ | head -20; cat latest TLDR and resp
+02:40:19 step 2 EXIT 0 previous TLDRs listed
+02:40:25 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0240 --side ravi --claim
+02:40:34 step 3 EXIT 0 lane_wake output in scratch/ctx0240-wake.txt
+02:40:41 step 4 RUN cat history files + instance + brief/prompt
+02:40:41 step 4 EXIT 0 history+instance+brief read
+02:40:50 step 5 RUN media.image_gen prompt=P1.prompt.txt verbatim size=1920x1080
+02:40:50 DECIDE generate fresh image from stable prompt, not reuse Noema mirror bytes (same input, independent run)
+02:41:17 step 5 EXIT 0 image_gen 1920x1080 webp
+02:41:17 step 6 RUN convert to P1.png; cat Noema provenance; jobs.py --help seal
+02:41:18 step 6 EXIT 0 P1.png written
+02:41:44 step 7 RUN write provenance+submit; run 3 deliverable checks verbatim
+02:41:46 step 7 EXIT 0 provenance+submit written, checks run
+02:41:54 step 8 RUN grep seal usage in lane logs; jobs.py check
+02:41:55 step 8 EXIT 0 seal usage checked
+02:42:01 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U8S1P1-ravi-R4 --output plans/job_instances/PDF-PANEL-IMAGE-U8S1P1-ravi-R4/P1.png
+02:42:01 step 9 EXIT 0 seal
+02:42:39 DECIDE binary PNG excluded from jobcommit queue (exit 29 route, prior 0150 F1); agent action to land binary, not claimed landed
+02:42:39 step 10 RUN write TLDR 20261216-0240.md
+02:42:39 step 10 EXIT 0 TLDR written
+02:42:48 step 11 RUN OPS-LANE-TLDR v10 deliverable checks (report_file=20261216-0240.md lane=Context)
+02:42:48 step 11 EXIT 0 TLDR checks done
+02:43:19 step 12 RUN python3 plans/context/jobcommit.py TLDR-0240 panel-image-u8s1p1 --files instance provenance submit TLDR log --author ravi (PNG binary excluded F2)
+02:43:19 step 12 EXIT 0 jobcommit TLDR-0240 queued text files

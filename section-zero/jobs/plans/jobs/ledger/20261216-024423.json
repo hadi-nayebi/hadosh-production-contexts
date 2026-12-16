@@ -1,0 +1,22 @@
+[
+ {
+  "job_id": "TLDR-0240",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U8S1P1-ravi-R4-submit.md",
+   "hq/lane_tldr/Context/20261216-0240.md",
+   "hq/lane_tldr/Context/20261216-0240.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U8S1P1-ravi-R4.md",
+   "job_instances/PDF-PANEL-IMAGE-U8S1P1-ravi-R4/P1.provenance.txt"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "panel-image-u8s1p1",
+  "enqueued_at": 1797406999.3808415
+ }
+]
