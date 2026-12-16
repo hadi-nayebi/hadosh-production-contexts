@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U8S4P8-ravi-PROD
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: PANEL-IMAGE production panel P8 image for Unit 8 S4 from DONE PDF-SEG-DRAFT-U8S4-ravi-PROD draft; graduated type, even-unit Ravi scope; mint-ahead tldr0835 (ravi claimable low, lanes picking);
   CLAIMABLE for lane pick, not a star round, no hand run
@@ -108,8 +108,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T14:22:43+00:00'
+own_minutes: 2.8
 attempts: 1
 writer: Ravi
 reviewer_writer: Ravi
@@ -133,6 +133,9 @@ history:
 - '2026-12-16T13:43:05+00:00 CLAIMED->BLOCKED step 2: pinned P8 prompt verbatim twice both collage-split (gen1 bottom 4 sub-panels, gen2 sphere + 3 insets, Earth/spaceship not in brief); skill forbids quiet
   re-prompt; reactivate only after upstream prompt wording changes'
 - '2026-12-16T14:15:21+00:00 BLOCKED->CLAIMABLE attempt 1: upstream P8 brief+prompt rewritten single full-frame (collage/fly-over wording removed, tldr0912); source shas re-pinned'
+- 2026-12-16T14:19:58+00:00 CLAIMABLE->CLAIMED by Production-0919
+- 2026-12-16T14:22:43+00:00 CLAIMED->RUNNING
+- 2026-12-16T14:22:43+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U8S4P8-ravi-PROD/P8.png
 held_since: '2026-12-16T13:43:05+00:00'
 attempt_history:
 - id: PDF-PANEL-IMAGE-U8S4P8-ravi-PROD
@@ -142,10 +145,13 @@ attempt_history:
   cause: upstream P8 brief+prompt rewritten single full-frame (collage/fly-over wording removed, tldr0912); source shas re-pinned
 changes:
 - upstream P8 brief+prompt rewritten single full-frame (collage/fly-over wording removed, tldr0912); source shas re-pinned
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: Production-0919
+claimed_at: '2026-12-16T14:19:58+00:00'
+kill_at: '2026-12-16T14:29:58+00:00'
 chain_strikes: 0
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U8S4P8-ravi-PROD/P8.png
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

@@ -1,0 +1,28 @@
+session_id: prod-worker-20261216-091923-p0919a
+09:18:51 step 1 RUN ls plans/job_types/ops/OPS-LANE-TLDR.md; date
+09:18:51 step 1 EXIT 0 type present, stamp 0919 chosen, previous 0913 TLDR+resp present
+09:19:00 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo mirror, read-only)
+09:19:00 step 2 EXIT 0 FETCH_HEAD fcf755369
+09:19:10 step 3 RUN read OPS-LANE-TLDR.md v11, plans/AGENTS.md, job_types/AGENTS.md, previous Production 0913 TLDR+resp
+09:19:10 step 3 EXIT 0 previous response present, claim allowed
+09:19:49 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0919 --side ravi --run-kind production --claim
+09:20:13 step 4 EXIT 0 CLAIMED PDF-PANEL-IMAGE-U8S4P8-ravi-PROD kill 09:29:58 EST
+09:20:13 step 5 RUN read history files + instance + brief + prompt + draft panel record
+09:20:52 step 5 EXIT 0 history read; source blob shas match pinned; brief single full-frame, no collage
+09:20:52 step 6 RUN media.image_gen verbatim P8.prompt.txt size 1920x1080
+09:22:03 step 6 EXIT 0 generated webp 1920x1080 id 6cabcbf3-11b3-42d1-a6e5-973987114dd4; viewed: single sphere, 3 neighborhoods, 3 pairs (man/woman, brother/sister-sized, king/queen crowned), 3 small step arrows, no text/split/insets
+09:22:03 DECIDE attempt1 meets brief, seal it; no retry, no re-prompt
+09:22:03 step 7 RUN convert webp to P8.png + identify + sha256 prompt/image
+09:22:31 step 7 EXIT 0 P8.png 1920x1080 image_sha 7ee208af0e74 prompt_sha f75810af3618
+09:22:31 step 8 RUN write P8.provenance.txt + submit note
+09:22:31 step 8 EXIT 0 provenance+submit written
+09:22:31 step 9 RUN 3 instance deliverable checks (image, provenance, note)
+09:22:43 step 9 EXIT 0 deliverable checks exits 0,0,0
+09:22:43 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U8S4P8-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U8S4P8-ravi-PROD/P8.png
+09:23:11 step 10 EXIT 0 sealed SUBMITTED claimed_by Production-0919 own 2.8 min
+09:23:11 step 11 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0919.md
+09:23:11 step 11 EXIT 0 TLDR written
+09:23:11 step 12 RUN OPS-LANE-TLDR v11 deliverable checks (2) with report_file/lane substituted
+09:23:43 step 12 EXIT 0 OPS checks exits 0,0 (line-delimited deliverables parse; --- inside check breaks naive fm split)
+09:23:43 step 13 RUN python3 plans/context/jobcommit.py TLDR-P0919 "PDF-PANEL-IMAGE-U8S4P8-ravi-PROD P8 + Production 0919 TLDR" --files plans/job_instances/PDF-PANEL-IMAGE-U8S4P8-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U8S4P8-ravi-PROD/P8.png plans/job_instances/PDF-PANEL-IMAGE-U8S4P8-ravi-PROD/P8.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U8S4P8-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0919.md plans/hq/lane_tldr/Production/20261216-0919.session.log --author ravi
+09:23:45 step 13 EXIT 0 jobcommit QUEUED TLDR-P0919 (pusher lands; not yet verified at remote head)
