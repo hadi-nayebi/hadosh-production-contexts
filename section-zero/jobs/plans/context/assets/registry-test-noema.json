@@ -1,6 +1,69 @@
 {
  "entries": [
   {
+   "id": "ADOPT-U2-APPROVED-PDF",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "pdf",
+   "role": "approved-unit-pdf",
+   "unit": "unit-02",
+   "pdf_sha": "b07e4a918420ea08b0b6bae0efc36868c1f1562a592e41d0c106d6c34620e1fe",
+   "asset_path": "plans/context/units/unit-02-APPROVED-v5.pdf",
+   "asset_sha256": "b07e4a918420ea08b0b6bae0efc36868c1f1562a592e41d0c106d6c34620e1fe",
+   "evidence_path": "plans/context/units/unit-02/APPROVED.md",
+   "evidence_sha": "af2006cc2651f03553ad42810d601b7578c6dc8b18ec5d5b8a09babbf260686d",
+   "provenance": {
+    "adopted_from": "plans/context/units/unit-02/APPROVED.md",
+    "prior_use": "Unit 2 approved at 100% v5 reference for build and verification jobs"
+   },
+   "measured": {
+    "pages": 16,
+    "bytes": 12016835
+   }
+  },
+  {
+   "id": "ADOPT-U1-APPROVED-PDF",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "pdf",
+   "role": "approved-unit-pdf",
+   "unit": "unit-01",
+   "pdf_sha": "3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98",
+   "asset_path": "plans/context/units/unit-01/unit-01-APPROVED-v9.pdf",
+   "asset_sha256": "3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98",
+   "evidence_path": "plans/context/units/unit-01/APPROVED.md",
+   "evidence_sha": "b5db51dc89d28fe72e2ee019b1e199d28ce90bd5e2d5db2c6ad40baba38338ad",
+   "provenance": {
+    "adopted_from": "plans/context/units/unit-01/APPROVED.md",
+    "prior_use": "Unit 1 approved 100% v9, lettering/layout standard for later units"
+   },
+   "measured": {
+    "pages": 16,
+    "bytes": 11137388
+   }
+  },
+  {
+   "id": "ADOPT-U3-APPROVED-PDF",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "pdf",
+   "role": "approved-unit-pdf",
+   "unit": "unit-03",
+   "pdf_sha": "550d38bdc50109416dad65339834aeb5cb2f8643b87f800014c85169a8eef721",
+   "asset_path": "plans/context/units/unit-03-APPROVED-v5.pdf",
+   "asset_sha256": "550d38bdc50109416dad65339834aeb5cb2f8643b87f800014c85169a8eef721",
+   "evidence_path": "plans/context/units/unit-03/APPROVED.md",
+   "evidence_sha": "dd7f7e88b5cba82592c44aadd9e7aad6f56f7ec84cae1decaade1a2b2426f72e",
+   "provenance": {
+    "adopted_from": "plans/context/units/unit-03/APPROVED.md",
+    "prior_use": "Unit 3 approved at 100% v5 reference for build and verification jobs"
+   },
+   "measured": {
+    "pages": 19,
+    "bytes": 14105484
+   }
+  },
+  {
    "id": "ADOPT-U4-APPROVED-PDF",
    "status": "registered",
    "origin": "adopted",
