@@ -40,6 +40,11 @@
       new_sha equal the minted shas and differ, changed_panels recomputes exactly
       as added+removed+hash-differing panels, minted is one entry per changed
       panel with unique instance_id and type_id in --child-types when given.
+  panel-map <panel_map_<pdf_sha>.json> --segments <segments.json> --pages <pages1,pages2> --pdf <file.pdf> [--emit]
+      PJ-PANELMAP-1 producer proof: map is exactly {panel_id: content_sha256} in PDF
+      order, recomputed from segments.json panels (beat_ids) + pages_files (lettering
+      words, panel_images image_sha) — hand-written/stale maps refuse; filename binds
+      sha256(pdf). --emit writes the recomputed map instead of checking it.
   verbatim <draft.json> --transcript <TRANSCRIPT_LOCKED.md>
       every panel balloon's word sequence occurs contiguously in the transcript.
 Exit 0 = pass, 1 = findings (printed). --selftest plants failures."""
@@ -319,6 +324,83 @@ def panel_diff(record, old_map, new_map, old_sha, new_sha, child_types=""):
         errs.append("minted panel_ids do not equal changed_panels (one child per changed panel)")
     if len(set(insts)) != len(insts): errs.append("minted instance_ids are not unique")
     return errs
+
+def _panel_map_expected(segments_path, pages_csv):
+    """Recompute {panel_id: content_sha256} in PDF order from producer truth:
+    segments.json panel order + beat_ids, pages_files lettering + image_sha.
+    Content hash covers words AND picture (r-868 pick 2). Raises ValueError."""
+    S = _strict_json(segments_path); segs = S.get("segments", S) if isinstance(S, dict) else S
+    if not isinstance(segs, list) or not segs: raise ValueError("no segments list")
+    seg_panels = []  # (segment_id, panel_id, beat_ids)
+    for sg in segs:
+        if not isinstance(sg, dict) or not sg.get("id"): raise ValueError("segment without id")
+        panels = sg.get("panels")
+        if not isinstance(panels, list) or not panels: raise ValueError(f"segment {sg['id']} has no panels")
+        for pn in panels:
+            if not isinstance(pn, dict) or not pn.get("id"): raise ValueError(f"segment {sg['id']} panel without id")
+            beats = pn.get("beats", [])
+            if not isinstance(beats, list) or not all(isinstance(b, str) and b for b in beats):
+                raise ValueError(f"panel {pn['id']} beats not a list of beat ids")
+            seg_panels.append((sg["id"], pn["id"], beats))
+    ids = [x[1] for x in seg_panels]
+    if len(set(ids)) != len(ids): raise ValueError("duplicate panel id in segments.json")
+    page_files = [x for x in pages_csv.split(",") if x]
+    if len(page_files) != len(segs):
+        raise ValueError(f"{len(page_files)} pages_files for {len(segs)} segments")
+    lettering, image_sha = {}, {}
+    for (sg, pf) in zip(segs, page_files):
+        doc = _strict_json(pf)
+        if not isinstance(doc, dict): raise ValueError(f"{pf} is not a pages object")
+        if doc.get("segment") != sg["id"]:
+            raise ValueError(f"{pf} segment {doc.get('segment')!r} != segments order {sg['id']!r}")
+        want = [pn["id"] for pn in sg["panels"]]
+        if doc.get("panel_ids") != want:
+            raise ValueError(f"{pf} panel_ids {doc.get('panel_ids')} != segment {sg['id']} panels {want}")
+        pi = doc.get("panel_images")
+        if not isinstance(pi, list) or [x.get("panel_id") if isinstance(x, dict) else None for x in pi] != want:
+            raise ValueError(f"{pf} panel_images do not label {want} in order")
+        for x in pi:
+            if not re.fullmatch(r"[0-9a-f]{64}", str(x.get("image_sha", ""))):
+                raise ValueError(f"{pf} panel {x.get('panel_id')} image_sha not full sha256")
+            image_sha[x["panel_id"]] = x["image_sha"]
+        for pg in doc.get("pages", []):
+            for b in (pg.get("balloons") or []):
+                if not isinstance(b, dict) or b.get("panel_id") not in want or not isinstance(b.get("lettering"), str):
+                    raise ValueError(f"{pf} balloon for unknown/malformed panel {b!r:.60}")
+                lettering.setdefault(b["panel_id"], []).append(b["lettering"].replace("**", ""))
+    out = {}
+    for _sid, pid, beats in seg_panels:
+        canon = json.dumps({"panel_id": pid, "beat_ids": beats,
+                            "balloons": lettering.get(pid, []), "image_sha": image_sha[pid]},
+                           sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+        out[pid] = hashlib.sha256(canon.encode()).hexdigest()
+    return out
+
+def panel_map(map_path, segments_path, pages_csv, pdf_path, emit=False):
+    errs = []
+    try: want = _panel_map_expected(segments_path, pages_csv)
+    except Exception as e: return [f"panel-map inputs refuse: {e}"]
+    try: pdf_sha = hashlib.sha256(open(pdf_path, "rb").read()).hexdigest()
+    except Exception as e: return [f"pdf unreadable: {pdf_path}: {e}"]
+    if os.path.basename(map_path) != f"panel_map_{pdf_sha}.json":
+        errs.append(f"map filename {os.path.basename(map_path)} != panel_map_<sha256(pdf)>.json — map not bound to these PDF bytes")
+    if emit:
+        if errs: return errs
+        with open(map_path, "w") as f: json.dump(want, f, indent=1); f.write("\n")
+        return []
+    try: got = _strict_json(map_path)
+    except Exception as e: return errs + [f"panel map unreadable: {map_path}: {e}"]
+    if not isinstance(got, dict) or not got:
+        return errs + ["panel map must be a non-empty {panel_id: content_sha256} object"]
+    if list(got) != list(want):
+        errs.append(f"panel map panel order {list(got)} != PDF order {list(want)}")
+    for pid in want:
+        if got.get(pid) != want[pid]:
+            errs.append(f"panel {pid} content hash != recomputed from segments+pages (hand-written or stale map)")
+    for pid in got:
+        if pid not in want: errs.append(f"panel {pid} in map but not in segments.json")
+    return errs
+
 
 def apply_diff(path, before_sha, item, before_file=None, allowed_pages=""):
     texts, errs = pdf_pages(path)
@@ -619,6 +701,30 @@ def selftest():
     bad_mi = [dict(good_mi[0], type_id="BANANA"), good_mi[1]]
     assert panel_diff(rec(["p2", "p3"], bad_mi), om, nm, "old1", "new2", "SCENE-CREATE,UNIT-FILL-PDF") != []; ok += 1
     assert panel_diff(rec([], []), om, om, "old1", "new2") == []; ok += 1  # identical maps, empty diff seals
+
+    # panel-map (PJ-PANELMAP-1): recomputed map passes, hand-written/stale refuse
+    segf = j("segs.json", {"segments": [{"id": "S1", "panels": [{"id": "P1", "beats": ["B001"]}, {"id": "P2", "beats": ["B002"]}]}]})
+    pgf = j("pages.json", {"segment": "S1", "panel_ids": ["P1", "P2"], "panel_count": 2,
+        "panel_images": [{"panel_id": "P1", "image_sha": ha}, {"panel_id": "P2", "image_sha": hb}],
+        "pages": [{"panel_ids": ["P1", "P2"], "balloons": [{"panel_id": "P1", "lettering": "**Hello** there"}]}]})
+    pdff = os.path.join(d, "u.pdf"); open(pdff, "wb").write(b"%PDF-fake")
+    mapf = os.path.join(d, "panel_map_" + hashlib.sha256(b"%PDF-fake").hexdigest() + ".json")
+    assert panel_map(mapf, segf, pgf, pdff, emit=True) == []; ok += 1
+    assert panel_map(mapf, segf, pgf, pdff) == []; ok += 1
+    good_map = json.load(open(mapf))
+    assert list(good_map) == ["P1", "P2"] and all(re.fullmatch(r"[0-9a-f]{64}", v) for v in good_map.values()); ok += 1
+    hand = dict(good_map); hand["P1"] = hc
+    j(os.path.basename(mapf), hand)
+    assert any("hand-written" in e for e in panel_map(mapf, segf, pgf, pdff)); ok += 1
+    j(os.path.basename(mapf), {"P2": good_map["P2"], "P1": good_map["P1"]})
+    assert any("order" in e for e in panel_map(mapf, segf, pgf, pdff)); ok += 1
+    j(os.path.basename(mapf), {})
+    assert panel_map(mapf, segf, pgf, pdff) != []; ok += 1
+    wrong_name = j("panel_map_deadbeef.json", good_map)
+    assert any("not bound" in e for e in panel_map(wrong_name, segf, pgf, pdff)); ok += 1
+    pg_bad = j("pages_bad.json", {"segment": "S1", "panel_ids": ["P1", "P2"],
+        "panel_images": [{"panel_id": "P1", "image_sha": "banana"}, {"panel_id": "P2", "image_sha": hb}], "pages": []})
+    assert panel_map(mapf, segf, pg_bad, pdff) != []; ok += 1
     print(f"pdf_checks selftest PASS {ok}/{ok}")
 
 if __name__ == "__main__":
@@ -635,6 +741,9 @@ if __name__ == "__main__":
     x = s.add_parser("context"); x.add_argument("file"); x.add_argument("--unit", required=True)
     x.add_argument("--segment", required=True); x.add_argument("--segment-index", type=int, required=True)
     x.add_argument("--prev-segment", default=None); x.add_argument("--root", default="."); x.add_argument("--standards-ids", default=None)
+    x = s.add_parser("panel-map"); x.add_argument("file")
+    x.add_argument("--segments", required=True); x.add_argument("--pages", required=True)
+    x.add_argument("--pdf", required=True); x.add_argument("--emit", action="store_true")
     x = s.add_parser("verbatim"); x.add_argument("file"); x.add_argument("--transcript", required=True)
     x = s.add_parser("panel-diff"); x.add_argument("file")
     x.add_argument("--old-map", required=True); x.add_argument("--new-map", required=True)
@@ -648,5 +757,6 @@ if __name__ == "__main__":
          apply_diff(a.file, a.before_sha, a.item, a.before_file, a.allowed_pages) if a.cmd == "apply-diff" else
          context(a.file, a.unit, a.segment, a.segment_index, a.prev_segment, a.root, a.standards_ids) if a.cmd == "context" else
          panel_diff(a.file, a.old_map, a.new_map, a.old_sha, a.new_sha, a.child_types) if a.cmd == "panel-diff" else
+         panel_map(a.file, a.segments, a.pages, a.pdf, a.emit) if a.cmd == "panel-map" else
          verbatim(a.file, a.transcript))
     print("\n".join(e) or "PASS"); sys.exit(1 if e else 0)
