@@ -8183,6 +8183,7 @@
 {"id": "fwd-lane-20261216-1654-resp", "lane": "Forward", "tldr": "20261216-1654", "decision": "accept", "flow": "none", "findings_routed": "sync set jobcommit gitq to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-1654-resp.md", "at": "2026-12-16 17:08 EST"},
 {"id": "ctx-lane-20261216-1705-resp", "lane": "Context", "tldr": "20261216-1705", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:picker] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-1705-resp.md", "at": "2026-12-16 17:07 EST"},
 {"id": "ctx-lane-20261216-1708-resp", "lane": "Context", "tldr": "20261216-1708", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:picker] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-1708-resp.md", "at": "2026-12-16 17:10 EST"},
-{"id": "ctx-lane-20261216-1711-resp", "lane": "Context", "tldr": "20261216-1711", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:picker] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-1711-resp.md", "at": "2026-12-16 17:13 EST"}
+{"id": "ctx-lane-20261216-1711-resp", "lane": "Context", "tldr": "20261216-1711", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:picker] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-1711-resp.md", "at": "2026-12-16 17:13 EST"},
+{"id": "fwd-lane-20261216-1706-resp", "lane": "Forward", "tldr": "20261216-1706", "decision": "accept", "flow": "none", "findings_routed": "unit06 pdf sync to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-1706-resp.md", "at": "2026-12-16 17:15 EST"}
 ]
 }
