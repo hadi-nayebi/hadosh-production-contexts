@@ -1,0 +1,8 @@
+session_id: fwd-worker-82427fc13e844da5
+RUN sync head 297dc3a58c1b72c73505c71feebdfa1cc11d85a5 fetch 9 exit 0
+DECIDE OPS-LANE-TLDR v11 fresh over body v10; previous 1130 resp missing one wake, proceed
+RUN lane_wake Forward-1138 exit 6 picked U13S6P13; claim guard exit 4 race lost to Execute-1134, discarded; resync head 646ead32c78db0e585ba7dfac86c168f60207a46 fetch 31 exit 0; 1130 resp landed
+RUN lane_wake repick exit 6 picked PDF-PANEL-IMAGE-U13S6P14-noema-PROD; claim commit ace5cd180c6e4b60e60f1befca5a21fa088f668a landed readback byte-identical exit 0
+DECIDE sources verified blob shas at sync head, skill_sha pinned preserved
+RUN media.image_gen prompt verbatim 1920x1080 exit 0; pixels viewed vs brief, single scene no legible text
+RUN instance deliverable checks 3/3 exit 0; jobs.py seal SUBMITTED exit 0 own 0.9
