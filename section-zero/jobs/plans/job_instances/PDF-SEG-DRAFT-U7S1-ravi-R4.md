@@ -104,7 +104,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U7S1-ravi-R4
 type_version: 14
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Job 3 round 4 (star 4/5 attempt) on PDF-SEG-DRAFT v14: draft Unit 7 S1 panels P1-P2 (B066-B067) on Ravi DONE segments + Noema DONE context pack, vary-input; purpose verbatim from context-pack
   claim; Ravi side, Context TLDR worker picks CLAIMABLE. Re-minted wake0050: prior local v13 run (Context-0030, 1.2 min) never landed in git (phantom, accept withdrawn n-2002); round pins v14 both sides
@@ -163,8 +163,16 @@ history:
 - 2026-12-16T06:00:58+00:00 CLAIMABLE->CLAIMED by Context-0100
 - 2026-12-16T06:02:18+00:00 CLAIMED->RUNNING
 - 2026-12-16T06:02:18+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4/draft.json
+- 2026-12-16T06:09:36+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T06:09:36+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T06:20:58+00:00'
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4/draft.json
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'queueR134 cross-review: 5/5 deliverable checks re-run verbatim exit 0; sample 5 claims vs locked transcript B066/B067 0/5 wrong (balloons verbatim both beats, axis_labels floor area/age transcript-verbatim,
+    purpose visual directions carried, P2 cabin/cottage glow pair); v14 both sides'
+  at: '2026-12-16T06:09:36+00:00'
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start
