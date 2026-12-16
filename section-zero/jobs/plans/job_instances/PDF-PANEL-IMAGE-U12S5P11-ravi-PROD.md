@@ -78,7 +78,7 @@ written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U12S5P11-ravi-PROD
 type_version: 8
 lifecycle: CLAIMABLE
-held_on: ''
+held_on: prompt fix landed upstream, awaiting reactivate
 objective: PANEL-IMAGE production panel P11 image for Unit 12 S5 from DONE PDF-SEG-DRAFT-U12S5-ravi-PROD draft; graduated type, even-unit Ravi scope, mint-ahead tldr0744 (ravi claimable depth 2, Context
   0735/0738 picked-none); CLAIMABLE for lane pick, not a star round, no hand run
 source:
@@ -108,11 +108,9 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Ravi
 reviewer_writer: Ravi
 side: ravi
@@ -131,7 +129,26 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T12:46:45+00:00 PLANNED->PENDING minted
 - 2026-12-16T12:47:01+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-16T12:55:08+00:00 CLAIMABLE->CLAIMED by Context-0754
+- '2026-12-16T12:59:46+00:00 CLAIMED->BLOCKED step 2 prompt input: 2 verbatim generations both collage-split (gen1 inset top-left+bottom-left+control panel, gen2 left inset+bottom graphs/control panel kept
+  evidence); skill collage-split seal BLOCKED route prompt upstream'
+- 2026-12-16T13:04:00+00:00 BLOCKED->HELD prompt fix landed upstream, awaiting reactivate
+- '2026-12-16T13:04:00+00:00 HELD->CLAIMABLE attempt 1: prompt wording comic collage -> single full-frame no sub-panels; knobs clause removed (Context 0754 F1)'
+held_since: '2026-12-16T13:04:00+00:00'
+paused_minutes: 0.0
+held_count: 1
+attempt_history:
+- id: PDF-PANEL-IMAGE-U12S5P11-ravi-PROD
+  by: Context-0754
+  at: '2026-12-16T13:04:00+00:00'
+  verdict: killed/reactivated
+  cause: prompt wording comic collage -> single full-frame no sub-panels; knobs clause removed (Context 0754 F1)
+changes:
+- prompt wording comic collage -> single full-frame no sub-panels; knobs clause removed (Context 0754 F1)
+claimed_by: ''
+claimed_at: ''
 kill_at: ''
+chain_strikes: 0
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

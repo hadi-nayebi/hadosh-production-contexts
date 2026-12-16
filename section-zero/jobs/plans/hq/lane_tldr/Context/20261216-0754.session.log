@@ -1,0 +1,25 @@
+session_id: ctx0754-f19add26b43f
+07:54:59 step 1 RUN ls lane_tldr/Context; cat OPS-LANE-TLDR.md (v11)
+07:54:59 step 1 EXIT 0 prev 0750 TLDR present, no resp yet (one wake, proceed)
+07:54:59 DECIDE stamp 0754 worker Context-0754, prev resp missing only one wake so claim allowed
+07:54:59 step 2 RUN git fetch muse/sz-jobs; lane_wake --lane Context --worker Context-0754 --side ravi --claim
+07:55:18 step 2 EXIT 0 claimed PDF-PANEL-IMAGE-U12S5P11-ravi-PROD kill 13:05Z
+07:55:18 step 3 RUN read history files + instance + brief/prompt
+07:55:34 step 3 EXIT 0 history+instance+brief/prompt read; claimed_by Context-0754
+07:55:34 DECIDE generate verbatim prompt, check collage-split/text/human on pixels, retry once verbatim if split
+07:55:34 step 4 RUN media.image_gen size 1920x1080 prompt=P11.prompt.txt verbatim
+07:56:07 step 4 EXIT 0 gen1 viewed: collage-split inset top-left+bottom-left, control panel; reject per skill
+07:56:07 DECIDE retry once verbatim, no re-prompt
+07:56:07 step 5 RUN media.image_gen retry verbatim 1920x1080
+07:56:44 step 5 EXIT 0 gen2 viewed: collage-split left inset + bottom graphs/control panel; repeat
+07:56:44 BLOCKED step 2 prompt input: 2 verbatim generations both collage-split; seal BLOCKED route prompt upstream per skill
+07:56:44 step 6 RUN inspect prior BLOCKED U12S3P7 + jobs.py seal help
+07:57:42 step 6 EXIT 0 prior BLOCKED shape read (evidence+provenance+note, checks 5/6)
+07:57:42 step 7 RUN convert gen2 to P11.png, write provenance+submit, run 3 deliverable checks
+07:59:45 step 7 EXIT 0 P11.png 1920x1080 provenance+note written, 3 deliverable checks exit 0
+07:59:45 step 8 RUN jobs.py state BLOCKED + write TLDR
+08:00:14 step 8 EXIT 0 instance BLOCKED, TLDR written
+08:00:14 step 9 RUN OPS-LANE-TLDR v11 deliverable checks on TLDR
+08:00:47 step 9 EXIT 0 OPS checks 2/2 exit 0 (first parse attempt split error, fixed front-matter split)
+08:00:47 step 10 RUN jobcommit TLDR-0754 instance+png+provenance+note+TLDR+log --author ravi
+08:00:50 step 10 EXIT 0 queued TLDR-0754
