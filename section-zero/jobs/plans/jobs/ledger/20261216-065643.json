@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "TLDR-P0647",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0647.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U8S3P5-ravi-PROD/P5.png",
+   "job_instances/PDF-PANEL-IMAGE-U8S3P5-ravi-PROD/P5.provenance.txt",
+   "jobs/ctx/TLDR-P0647.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 0647 PDF-PANEL-IMAGE-U8S3P5-ravi-PROD panel image",
+  "enqueued_at": 1797421811.6786761
+ },
+ {
+  "job_id": "TLDR-0650",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0650-resp.session.log",
+   "hq/lane_tldr/Context/20261216-0650.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U8S3P4-ravi-PROD-R.md",
+   "jobs/ctx/TLDR-0650.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 0650 BLOCKED PDF-PANEL-IMAGE-U8S3P4-ravi-PROD-R prompt collage input"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0650 blocked prompt",
+  "enqueued_at": 1797421978.036577
+ },
+ {
+  "job_id": "SWEEP-0656",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U9S2P5-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-0650-resp.md",
+   "hq/lane_tldr/TestB/20261216-0652.md",
+   "hq/team_ravi/production-20261216-0654__production__0654.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

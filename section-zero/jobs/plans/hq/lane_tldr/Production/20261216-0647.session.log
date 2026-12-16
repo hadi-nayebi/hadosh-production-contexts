@@ -1,0 +1,23 @@
+session_id: prod-20261216-0647-9b182497
+06:47:30 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; read plans/job_types/ops/OPS-LANE-TLDR.md
+06:47:41 step 1 EXIT 0 fresh head 329ade348, OPS-LANE-TLDR v11, prev 0644 resp present
+06:47:41 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0647 --side ravi --run-kind production --claim
+06:47:51 step 2 EXIT 0 CLAIMED PDF-PANEL-IMAGE-U8S3P5-ravi-PROD v8 kill 06:57 EST
+06:47:51 step 3 RUN read history files + instance + brief/prompt
+06:48:13 step 3 EXIT 0 history read; note-path mint mismatch plans/hq/ravi vs target inbox_ravi [L:mint]
+06:48:13 step 4 RUN media.image_gen 1920x1080 prompt verbatim from P5.prompt.txt
+06:48:31 step 4 EXIT 0 image aa064168-339f-4624-8a92-c0e364701469.webp 1920x1080
+06:48:31 step 5 RUN convert webp to P5.png; asset_checks dims/content/still-ext
+06:48:46 step 5 EXIT 0 dims/content/still-ext exit0; DECIDE pixels off-brief split-panel extra scenes, retry once same prompt [L:input]
+06:48:46 step 6 RUN media.image_gen retry 1920x1080 same prompt verbatim
+06:49:02 step 6 EXIT 0 retry c8cce9b5-bdd3-4379-8d54-02fd1847fd0c.webp
+06:49:02 step 7 RUN convert retry to P5.png; asset_checks
+06:49:20 step 7 EXIT 0 checks exit0; DECIDE seal retry, extras named for agent
+06:49:20 step 8 RUN write provenance + submit notes (hq/ravi check path and inbox_ravi target path); run deliverable checks
+06:49:30 step 8 EXIT 0 deliverable checks 3/3 exit 0
+06:49:30 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U8S3P5-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U8S3P5-ravi-PROD/P5.png
+06:49:39 step 9 EXIT 0 sealed SUBMITTED own 1.7
+06:49:39 step 10 RUN write TLDR 20261216-0647.md; OPS-LANE-TLDR v11 checks
+06:50:10 step 10 EXIT 0 TLDR checks 2/2 exit 0 (5/5 total)
+06:50:10 step 11 RUN python3 plans/context/jobcommit.py TLDR-P0647 Production 0647 U8S3P5 panel image --files instance P5.png provenance submit-notes TLDR sessionlog --author ravi
+06:50:17 step 11 EXIT 0 QUEUED TLDR-P0647 depth 10

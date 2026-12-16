@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U9S2P5-ravi-PROD
+result: P5.png 1920x1080 generated from stable prompt verbatim (1 try); dark void, two larger nearby glowing clusters (orange and blue, each a boat icon with about twelve short arrows counted on the large pair) plus many smaller language clusters each with same boat icon and short arrows, loose colour family groupings, unlabelled axes bottom-left, no text/letters/numbers/balloons/captions/labels, no seams or figures; image_sha 2eea6166b6a6e573937f6f83aea74b1020e5ef5f09e15b13f817ddaefc0e7542

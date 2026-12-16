@@ -1,0 +1,25 @@
+session_id: ctx-worker-20261216-0650-1271e01a
+06:50:17 step 1 RUN cd polish && date; ls lane_tldr/Context | tail; cat OPS-LANE-TLDR.md
+06:50:17 step 1 EXIT 0 type v11 read; prev 0647 TLDR present, resp.md not yet listed
+06:50:28 step 2 RUN git fetch repo muse/sz-jobs; check prev 0647 resp
+06:50:30 step 2 EXIT 0 fresh fetch ok; 0647 resp.md absent but resp.session.log present, one wake only, proceed
+06:50:30 DECIDE proceed claim; prev response pending <1 wake beyond, not >1
+06:50:32 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0650 --side ravi --claim
+06:50:45 step 3 EXIT 0 claimed PDF-PANEL-IMAGE-U8S3P4-ravi-PROD-R kill 07:00 EST
+06:50:45 step 4 RUN read history files + instance + brief/prompt
+06:51:02 step 4 EXIT 0 history read; 4 source git-blob shas match; prompt unchanged comic-collage wording, upstream fix not in pinned input
+06:51:03 DECIDE generate prompt verbatim (skill: never quietly re-prompt), inspect pixels, retry once if collage split, else BLOCKED not seal split
+06:51:03 step 5 RUN media.image_gen size 1920x1080 prompt=P4.prompt.txt verbatim
+06:51:26 step 5 EXIT 0 gen1 1920x1080 viewed: main sphere+points+warm point but inset sub-panel bottom-right, astronaut, wireframe - collage split repeats
+06:51:26 step 6 RUN media.image_gen retry verbatim same prompt
+06:51:47 step 6 EXIT 0 gen2 viewed: main sphere left, 3 collage strips right - split repeats; verbatim prompt cannot meet single-frame brief
+06:51:47 BLOCKED step 2 prompt input: comic collage wording in pinned prompt_file, upstream fix absent
+06:51:47 step 7 RUN jobs.py --help / seal help; read TestB 0646 blocked TLDR shape
+06:52:21 step 7 EXIT 0 seal=SUBMITTED only; BLOCKED via jobs.py state --note; place gen2 as evidence, composition check fails
+06:52:21 step 8 RUN convert gen2 webp to P4.png, write provenance + submit notes (both paths), run 3 deliverable checks
+06:52:30 step 8 EXIT 0 P4.png image_sha 5f1b06a82fa0; deliverable checks 3/3 exit 0; composition single-frame FAIL
+06:52:30 step 9 RUN jobs.py state PDF-PANEL-IMAGE-U8S3P4-ravi-PROD-R BLOCKED --note prompt collage...
+06:52:44 step 9 EXIT 0 instance BLOCKED claimed_by Context-0650
+06:52:44 step 10 RUN write TLDR 20261216-0650.md + run OPS-LANE-TLDR v11 deliverable checks
+06:52:56 step 10 EXIT 0 TLDR written; OPS-LANE-TLDR v11 deliverable checks 2/2 exit 0 (first yaml split parse failed, reran via jobs.read)
+06:52:56 step 11 RUN python3 plans/context/jobcommit.py TLDR-0650 ... --files instance-R P4.png provenance both-notes TLDR session-log --author ravi
