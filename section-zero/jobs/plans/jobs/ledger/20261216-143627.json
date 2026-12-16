@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "MAIN-1436n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1123.lock",
+   "hq/inbox_ravi/r-1123.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 14:34 starved lane to Noema",
+  "enqueued_at": 1797449695.21053
+ },
+ {
+  "job_id": "TLDR-1432",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1432-resp.md",
+   "hq/lane_tldr/Context/20261216-1432-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1432 picked none",
+  "enqueued_at": 1797449698.3706498
+ },
+ {
+  "job_id": "SWEEP-1436",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1432-resp.md",
+   "hq/team_ravi/production-20261216-1434__production__1434.md",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 607,
+  "lines_removed": 150,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

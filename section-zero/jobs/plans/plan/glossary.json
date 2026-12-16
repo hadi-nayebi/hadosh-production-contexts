@@ -141,10 +141,17 @@
    "definition": "Workshop and computer space always shown together, naming what they share and how they differ.",
    "source": "Hadi 2026-12-16 13:21",
    "where": "style_library contrast PNG + STYLE_PAIRS.md",
-   "status": "PARTIAL",
-   "evidence": "draft only; picker injector inj_style not built",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "R-12 DESCRIBED-ONLY: drafts/style_library/STYLE_PAIRS.md + contrast png in git; nothing injects the pair at pickup | was: draft only; picker injector inj_style not built",
    "aliases": "",
-   "id": "C012"
+   "id": "C012",
+   "spec_rules": [
+    "R-12"
+   ],
+   "status_before_fold": "PARTIAL",
+   "spec_prove": {
+    "R-12": "pair injected for U1-U14 jobs"
+   }
   },
   {
    "term": "Material progression",
@@ -816,7 +823,13 @@
    "status": "PARTIAL",
    "evidence": "STANDARDS.draft.json used; video.json missing; inj_standards in picker",
    "aliases": "",
-   "id": "C068"
+   "id": "C068",
+   "spec_rules": [
+    "R-14"
+   ],
+   "spec_prove": {
+    "R-14": "standards block in INJECTED"
+   }
   },
   {
    "term": "Unit standards appended",
@@ -1248,7 +1261,13 @@
    "status": "IMPLEMENTED",
    "evidence": "101 types, growing",
    "aliases": "",
-   "id": "C104"
+   "id": "C104",
+   "spec_rules": [
+    "R-38"
+   ],
+   "spec_prove": {
+    "R-38": "ASSIGNMENT row + valid review"
+   }
   },
   {
    "term": "Counted type",
@@ -1305,10 +1324,17 @@
    "definition": "Jobs sit in 5/10/20/30/60-minute buckets and are killed at twice their bucket.",
    "source": "2026-12-15",
    "where": "jobs.py kill_at",
-   "status": "IMPLEMENTED",
-   "evidence": "engine kill scan",
+   "status": "PARTIAL",
+   "evidence": "R-18 PARTIAL: jobs.py stamps kill_at; 2x rule not verified; seal race killed 2 sealed jobs 11:36 | was: engine kill scan",
    "aliases": "",
-   "id": "C109"
+   "id": "C109",
+   "spec_rules": [
+    "R-18"
+   ],
+   "status_before_fold": "IMPLEMENTED",
+   "spec_prove": {
+    "R-18": "kill_at = 2x bucket in claim"
+   }
   },
   {
    "term": "Lifecycle",
@@ -1380,7 +1406,13 @@
    "status": "PARTIAL",
    "evidence": "5 Noema types still write to inbox; pusher exempts them",
    "aliases": "",
-   "id": "C115"
+   "id": "C115",
+   "spec_rules": [
+    "R-17"
+   ],
+   "spec_prove": {
+    "R-17": "no type names inbox_ravi submit"
+   }
   },
   {
    "term": "Claim lock",
@@ -1500,7 +1532,13 @@
    "status": "PARTIAL",
    "evidence": "rule; numbers_gate covers reports only",
    "aliases": "",
-   "id": "C125"
+   "id": "C125",
+   "spec_rules": [
+    "R-07"
+   ],
+   "spec_prove": {
+    "R-07": "a planted unsourced cap fails a check"
+   }
   },
   {
    "term": "Owner",
@@ -1620,7 +1658,13 @@
    "status": "IMPLEMENTED",
    "evidence": "rounds running",
    "aliases": "",
-   "id": "C135"
+   "id": "C135",
+   "spec_rules": [
+    "R-26"
+   ],
+   "spec_prove": {
+    "R-26": "STAR_LEDGER 'Same input' column"
+   }
   },
   {
    "term": "Ambiguity detector",
@@ -1668,7 +1712,13 @@
    "status": "IMPLEMENTED",
    "evidence": "star_holds.json + star_ledger.py hold exclusion landed 2026-12-16 13:40 EST (selftest 58/58)",
    "aliases": "",
-   "id": "C139"
+   "id": "C139",
+   "spec_rules": [
+    "R-29"
+   ],
+   "spec_prove": {
+    "R-29": "held ASSEMBLE R5 not counted"
+   }
   },
   {
    "term": "Real-path confirmation",
@@ -1680,7 +1730,13 @@
    "status": "IMPLEMENTED",
    "evidence": "D19",
    "aliases": "",
-   "id": "C140"
+   "id": "C140",
+   "spec_rules": [
+    "R-31"
+   ],
+   "spec_prove": {
+    "R-31": "graduated requires lane_pair_run both"
+   }
   },
   {
    "term": "No star loops",
@@ -1692,7 +1748,13 @@
    "status": "IMPLEMENTED",
    "evidence": "in git",
    "aliases": "",
-   "id": "C141"
+   "id": "C141",
+   "spec_rules": [
+    "R-30"
+   ],
+   "spec_prove": {
+    "R-30": "round_check exit 0"
+   }
   },
   {
    "term": "Two failed rounds → park",
@@ -1713,10 +1775,17 @@
    "definition": "Every round takes a new real input, never the same unit twice in a row.",
    "source": "Hadi 2026-12-15 23:28",
    "where": "sprint mints",
-   "status": "IMPLEMENTED",
-   "evidence": "U7–U14 rounds",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "R-08 DESCRIBED-ONLY: sprint-body prose only; no mint check found | was: U7–U14 rounds",
    "aliases": "",
-   "id": "C143"
+   "id": "C143",
+   "spec_rules": [
+    "R-08"
+   ],
+   "status_before_fold": "IMPLEMENTED",
+   "spec_prove": {
+    "R-08": "consecutive rounds' input_sha differ"
+   }
   },
   {
    "term": "Test output is real film material",
@@ -1740,7 +1809,13 @@
    "status": "DESCRIBED-ONLY",
    "evidence": "proposed, not built",
    "aliases": "",
-   "id": "C145"
+   "id": "C145",
+   "spec_rules": [
+    "R-28"
+   ],
+   "spec_prove": {
+    "R-28": "planted divergent pair refused"
+   }
   },
   {
    "term": "Test slots (3 + lanes)",
@@ -1749,10 +1824,17 @@
    "definition": "Up to three non-TLDR types in testing at once, plus as many lane types as lanes.",
    "source": "Hadi 2026-12-16 12:19",
    "where": "sprint cron",
-   "status": "IMPLEMENTED",
-   "evidence": "3/3 filled",
+   "status": "PARTIAL",
+   "evidence": "R-02 PARTIAL: pipeline.py:142 counts open slots; refill is prose in sprint body, no gate | was: 3/3 filled",
    "aliases": "",
-   "id": "C146"
+   "id": "C146",
+   "spec_rules": [
+    "R-02"
+   ],
+   "status_before_fold": "IMPLEMENTED",
+   "spec_prove": {
+    "R-02": "pipeline.py TEST SLOTS OPEN line == 0"
+   }
   },
   {
    "term": "Mint ahead",
@@ -1764,7 +1846,13 @@
    "status": "PARTIAL",
    "evidence": "lanes starved many times today",
    "aliases": "",
-   "id": "C147"
+   "id": "C147",
+   "spec_rules": [
+    "R-01"
+   ],
+   "spec_prove": {
+    "R-01": "grep MINT_AHEAD core/jobs/pipeline.py; claimable per test lane >0"
+   }
   },
   {
    "term": "Rolling refill",
@@ -1809,10 +1897,17 @@
    "definition": "When an input lands, the next jobs that consume it are minted automatically.",
    "source": "Hadi 04:08",
    "where": "mint_followons.py",
-   "status": "IMPLEMENTED",
-   "evidence": "selftest 10/10",
+   "status": "PARTIAL",
+   "evidence": "R-04 PARTIAL: mint_followons.py covers SEGMENT chain only; no generic gate (SEG-IMAGE gap 08:02) | was: selftest 10/10",
    "aliases": "",
-   "id": "C151"
+   "id": "C151",
+   "spec_rules": [
+    "R-04"
+   ],
+   "status_before_fold": "IMPLEMENTED",
+   "spec_prove": {
+    "R-04": "every graduated type has production minted"
+   }
   },
   {
    "term": "One production pool",
@@ -1824,7 +1919,13 @@
    "status": "IMPLEMENTED",
    "evidence": "live 13:10; first cross-side claim not yet seen",
    "aliases": "",
-   "id": "C152"
+   "id": "C152",
+   "spec_rules": [
+    "R-03"
+   ],
+   "spec_prove": {
+    "R-03": "lane_wake.py --selftest 39/39"
+   }
   },
   {
    "term": "Pool conflict",
@@ -1848,7 +1949,13 @@
    "status": "PARTIAL",
    "evidence": "2 duplicates found, not resolved",
    "aliases": "",
-   "id": "C154"
+   "id": "C154",
+   "spec_rules": [
+    "R-05"
+   ],
+   "spec_prove": {
+    "R-05": "coverage.json duplicates == 0"
+   }
   },
   {
    "term": "Graduated coverage",
@@ -1869,10 +1976,17 @@
    "definition": "Next types ranked by how many real jobs graduation unlocks now, upstream first.",
    "source": "Hadi 04:10",
    "where": "pipeline.py",
-   "status": "PARTIAL",
-   "evidence": "list exists; unlock counts null",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "R-06 DESCRIBED-ONLY: pipeline.py:160 says rank 'set at mint planning'; unlocks never computed | was: list exists; unlock counts null",
    "aliases": "",
-   "id": "C156"
+   "id": "C156",
+   "spec_rules": [
+    "R-06"
+   ],
+   "status_before_fold": "PARTIAL",
+   "spec_prove": {
+    "R-06": "pipeline.json next[].unlocks not null"
+   }
   },
   {
    "term": "Two flows",
@@ -1896,7 +2010,13 @@
    "status": "PARTIAL",
    "evidence": "gate written; not yet triggered",
    "aliases": "",
-   "id": "C158"
+   "id": "C158",
+   "spec_rules": [
+    "R-37"
+   ],
+   "spec_prove": {
+    "R-37": "CATALOG GAP REVIEW DUE prints at 10"
+   }
   },
   {
    "term": "Skill",
@@ -1944,7 +2064,13 @@
    "status": "PARTIAL",
    "evidence": "draft; RESPOND v10 requires it",
    "aliases": "",
-   "id": "C162"
+   "id": "C162",
+   "spec_rules": [
+    "R-13"
+   ],
+   "spec_prove": {
+    "R-13": "lint refuses copy-this-look line"
+   }
   },
   {
    "term": "Skill pinning (skill_sha)",
@@ -1956,7 +2082,13 @@
    "status": "IMPLEMENTED",
    "evidence": "picker",
    "aliases": "",
-   "id": "C163"
+   "id": "C163",
+   "spec_rules": [
+    "R-32"
+   ],
+   "spec_prove": {
+    "R-32": "skill_sha non-empty+equal"
+   }
   },
   {
    "term": "Style examples injection",
@@ -1968,7 +2100,13 @@
    "status": "DESCRIBED-ONLY",
    "evidence": "design only",
    "aliases": "",
-   "id": "C164"
+   "id": "C164",
+   "spec_rules": [
+    "R-11"
+   ],
+   "spec_prove": {
+    "R-11": "injected text has example paths"
+   }
   },
   {
    "term": "Lesson",
@@ -1980,7 +2118,13 @@
    "status": "PARTIAL",
    "evidence": "v10 landed 13:3x; no run has used it yet | 2026-12-16 DEV-1407: first PASS-class lesson landed as a floor: line (PDF-SEG-DRAFT skill: prompts must not invite balloons, L3xI3=9, bad: U9S2P6 P6.png); 47 repeated lessons listed with owners in plan/LESSONS_OWNERS.md",
    "aliases": "",
-   "id": "C165"
+   "id": "C165",
+   "spec_rules": [
+    "R-35"
+   ],
+   "spec_prove": {
+    "R-35": "runs without lesson == 0"
+   }
   },
   {
    "term": "Lesson capture at review",
@@ -1992,7 +2136,13 @@
    "status": "PARTIAL",
    "evidence": "in git; unproven in a real run",
    "aliases": "",
-   "id": "C166"
+   "id": "C166",
+   "spec_rules": [
+    "R-22"
+   ],
+   "spec_prove": {
+    "R-22": "lesson: line in every v10 response"
+   }
   },
   {
    "term": "Repeated lesson escalates",
@@ -2004,7 +2154,13 @@
    "status": "PARTIAL",
    "evidence": "written; unproven",
    "aliases": "",
-   "id": "C167"
+   "id": "C167",
+   "spec_rules": [
+    "R-25"
+   ],
+   "spec_prove": {
+    "R-25": "ACTION lessons == 0"
+   }
   },
   {
    "term": "Lessons collector",
@@ -2028,7 +2184,13 @@
    "status": "PARTIAL",
    "evidence": "CAL1/CAL2 minted; not run",
    "aliases": "",
-   "id": "C169"
+   "id": "C169",
+   "spec_rules": [
+    "R-39"
+   ],
+   "spec_prove": {
+    "R-39": "CAL rounds DONE before judge star"
+   }
   },
   {
    "term": "Anchor mode",
@@ -2085,10 +2247,17 @@
    "definition": "After graduation: one infographic plus ≤5 min audio, abstraction beside a real instance.",
    "source": "Hadi 2026-12-15",
    "where": "job_types/_explainers/",
-   "status": "PARTIAL",
-   "evidence": "5 drafted; Noema opinion owed; none sent",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "R-33 DESCRIBED-ONLY: no gate; SEGMENT/CONTEXT explainers owed, 3 await opinion | was: 5 drafted; Noema opinion owed; none sent",
    "aliases": "",
-   "id": "C174"
+   "id": "C174",
+   "spec_rules": [
+    "R-33"
+   ],
+   "status_before_fold": "PARTIAL",
+   "spec_prove": {
+    "R-33": "explainer file per graduated type"
+   }
   },
   {
    "term": "Measured minutes replace estimates",
@@ -2124,7 +2293,13 @@
    "status": "PARTIAL",
    "evidence": "written; unproven",
    "aliases": "",
-   "id": "C177"
+   "id": "C177",
+   "spec_rules": [
+    "R-23"
+   ],
+   "spec_prove": {
+    "R-23": "held -R never claimable"
+   }
   },
   {
    "term": "Hadi gate",
@@ -2169,10 +2344,17 @@
    "definition": "Units are stamped in story order: Unit 6 next; no Unit 7+ shown first.",
    "source": "Hadi 2026-12-14 14:15",
    "where": "STAMP80",
-   "status": "IMPLEMENTED",
-   "evidence": "rule followed",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "R-50 DESCRIBED-ONLY: no gate found | was: rule followed",
    "aliases": "",
-   "id": "C181"
+   "id": "C181",
+   "spec_rules": [
+    "R-50"
+   ],
+   "status_before_fold": "IMPLEMENTED",
+   "spec_prove": {
+    "R-50": "no U7+ image in Hadi report before U6 stamp"
+   }
   },
   {
    "term": "Ad-hoc job",
@@ -2256,7 +2438,13 @@
    "status": "IMPLEMENTED",
    "evidence": "selftest 39/39",
    "aliases": "lane_wake",
-   "id": "C188"
+   "id": "C188",
+   "spec_rules": [
+    "R-09"
+   ],
+   "spec_prove": {
+    "R-09": "W-LAYER claim warnings"
+   }
   },
   {
    "term": "Injectors",
@@ -2268,7 +2456,13 @@
    "status": "IMPLEMENTED",
    "evidence": "inj_instance/history/overlay/standards/skill/layer",
    "aliases": "",
-   "id": "C189"
+   "id": "C189",
+   "spec_rules": [
+    "R-10"
+   ],
+   "spec_prove": {
+    "R-10": "grep INJECTORS lane_wake.py"
+   }
   },
   {
    "term": "INJECTED manifest line",
@@ -2328,7 +2522,13 @@
    "status": "PARTIAL",
    "evidence": "W-LAYER warns on 40 types; not strict",
    "aliases": "",
-   "id": "C194"
+   "id": "C194",
+   "spec_rules": [
+    "R-16"
+   ],
+   "spec_prove": {
+    "R-16": "check_types W-LAYER == 0"
+   }
   },
   {
    "term": "Session-id inequality",
@@ -2373,10 +2573,17 @@
    "definition": "Counts findings per layer; the layer with most findings in the last 3 runs is improved next.",
    "source": "D8",
    "where": "core/jobs/layer_ledger.py",
-   "status": "IMPLEMENTED",
-   "evidence": "mint is top",
+   "status": "PARTIAL",
+   "evidence": "R-34 PARTIAL: layer_ledger counts (warn on unknown); nothing routes next bump to top layer | was: mint is top",
    "aliases": "",
-   "id": "C198"
+   "id": "C198",
+   "spec_rules": [
+    "R-34"
+   ],
+   "status_before_fold": "IMPLEMENTED",
+   "spec_prove": {
+    "R-34": "next bump on top layer"
+   }
   },
   {
    "term": "Git is the workplace",
@@ -2505,10 +2712,17 @@
    "definition": "Lane cadence comes from measured job minutes (3-min lanes for 1–3 min jobs).",
    "source": "Hadi 2026-12-16 03:48",
    "where": "lane crons",
-   "status": "IMPLEMENTED",
-   "evidence": "3-minute lanes",
+   "status": "PARTIAL",
+   "evidence": "R-15 PARTIAL: all lanes fixed 3m; lane_speed.py measures, nothing sets cadence | was: 3-minute lanes",
    "aliases": "",
-   "id": "C209"
+   "id": "C209",
+   "spec_rules": [
+    "R-15"
+   ],
+   "status_before_fold": "IMPLEMENTED",
+   "spec_prove": {
+    "R-15": "every: recomputed each sprint"
+   }
   },
   {
    "term": "Multiple lanes per side",
@@ -2601,10 +2815,17 @@
    "definition": "A mistake seen twice becomes a code gate proven by a planted failure.",
    "source": "Hadi 2026-12-13 22:39",
    "where": "REV-GATE-BUILD, many selftests",
-   "status": "IMPLEMENTED",
-   "evidence": "dozens of selftests",
+   "status": "PARTIAL",
+   "evidence": "R-36 PARTIAL: lessons.py flags ACTION; no enforcement | was: dozens of selftests",
    "aliases": "",
-   "id": "C217"
+   "id": "C217",
+   "spec_rules": [
+    "R-36"
+   ],
+   "status_before_fold": "IMPLEMENTED",
+   "spec_prove": {
+    "R-36": "ACTION list empty"
+   }
   },
   {
    "term": "Behaviour fixes are structural",
@@ -2625,10 +2846,17 @@
    "definition": "A stale/no-data warning shown twice is traced and fixed that turn.",
    "source": "Hadi 2026-12-16 12:50",
    "where": "dashboard",
-   "status": "PARTIAL",
-   "evidence": "applied to Noema staleness; no general gate",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "R-46 DESCRIBED-ONLY: AGENTS prose; no repeat detector | was: applied to Noema staleness; no general gate",
    "aliases": "",
-   "id": "C219"
+   "id": "C219",
+   "spec_rules": [
+    "R-46"
+   ],
+   "status_before_fold": "PARTIAL",
+   "spec_prove": {
+    "R-46": "same RED twice -> fail"
+   }
   },
   {
    "term": "Objectively wrong = removed everywhere",
@@ -2892,7 +3120,13 @@
    "status": "PARTIAL",
    "evidence": "cron created; spec not yet in git",
    "aliases": "",
-   "id": "C241"
+   "id": "C241",
+   "spec_rules": [
+    "R-51"
+   ],
+   "spec_prove": {
+    "R-51": "hourly SPEC_GAPS+chart+voice"
+   }
   },
   {
    "term": "Workflow spec",
@@ -2916,7 +3150,13 @@
    "status": "PARTIAL",
    "evidence": "this document",
    "aliases": "",
-   "id": "C243"
+   "id": "C243",
+   "spec_rules": [
+    "R-52"
+   ],
+   "spec_prove": {
+    "R-52": "entries with status+last_checked"
+   }
   },
   {
    "term": "Secure Vault / credentials",
@@ -2964,7 +3204,13 @@
    "status": "IMPLEMENTED",
    "evidence": "in git",
    "aliases": "",
-   "id": "C247"
+   "id": "C247",
+   "spec_rules": [
+    "R-42"
+   ],
+   "spec_prove": {
+    "R-42": "share_hadi.py check ids -> 0 unshared"
+   }
   },
   {
    "term": "Placeholder ID refusal",
@@ -2988,7 +3234,13 @@
    "status": "IMPLEMENTED",
    "evidence": "exit 4 on second",
    "aliases": "",
-   "id": "C249"
+   "id": "C249",
+   "spec_rules": [
+    "R-45"
+   ],
+   "spec_prove": {
+    "R-45": "exit 4 on second"
+   }
   },
   {
    "term": "Compartments core",
@@ -3117,10 +3369,17 @@
    "definition": "Every shared mechanism gets Noema's view before it's settled.",
    "source": "Hadi 2026-12-16 00:19",
    "where": "DESIGN_LOG.md",
-   "status": "PARTIAL",
-   "evidence": "log exists; several rows BUILT-SOLO/OPEN",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "R-43 DESCRIBED-ONLY: prose; D28-D33 OPEN, rows duplicated | was: log exists; several rows BUILT-SOLO/OPEN",
    "aliases": "",
-   "id": "C260"
+   "id": "C260",
+   "spec_rules": [
+    "R-43"
+   ],
+   "status_before_fold": "PARTIAL",
+   "spec_prove": {
+    "R-43": "SETTLED rows cite n-id"
+   }
   },
   {
    "term": "Never keep Noema in the dark",
@@ -3264,7 +3523,13 @@
    "status": "PARTIAL",
    "evidence": "Ravi side local; Noema flags answered unverified",
    "aliases": "",
-   "id": "C272"
+   "id": "C272",
+   "spec_rules": [
+    "R-44"
+   ],
+   "spec_prove": {
+    "R-44": "peer_to_noema.md each run; her audit note"
+   }
   },
   {
    "term": "Could we have done 10 instead of 5?",
@@ -3309,10 +3574,17 @@
    "definition": "The agent in a side chat that answers every TLDR: verify, review, decide, communicate.",
    "source": "Hadi 23:06",
    "where": "OPS-LANE-RESPOND",
-   "status": "IMPLEMENTED",
-   "evidence": "v10",
+   "status": "PARTIAL",
+   "evidence": "R-21 PARTIAL: type exists; 26 missing-response sightings, 12 open, no gate | was: v10",
    "aliases": "",
-   "id": "C276"
+   "id": "C276",
+   "spec_rules": [
+    "R-21"
+   ],
+   "status_before_fold": "IMPLEMENTED",
+   "spec_prove": {
+    "R-21": "every TLDR has a response next wake"
+   }
   },
   {
    "term": "Worker",
@@ -3336,7 +3608,13 @@
    "status": "IMPLEMENTED",
    "evidence": "in use",
    "aliases": "",
-   "id": "C278"
+   "id": "C278",
+   "spec_rules": [
+    "R-27"
+   ],
+   "spec_prove": {
+    "R-27": "reviewed_at on both instances"
+   }
   },
   {
    "term": "Ready for use",
@@ -3468,7 +3746,13 @@
    "status": "IMPLEMENTED",
    "evidence": "every reply",
    "aliases": "",
-   "id": "C289"
+   "id": "C289",
+   "spec_rules": [
+    "R-48"
+   ],
+   "spec_prove": {
+    "R-48": "voice_once exit 0"
+   }
   },
   {
    "term": "Charts, not text",
@@ -3480,7 +3764,13 @@
    "status": "PARTIAL",
    "evidence": "dashboard done; sprint/manifesto/liaison still text",
    "aliases": "",
-   "id": "C290"
+   "id": "C290",
+   "spec_rules": [
+    "R-47"
+   ],
+   "spec_prove": {
+    "R-47": "draw.py budget_check exit 3 >40"
+   }
   },
   {
    "term": "Word budget gate",
@@ -3516,7 +3806,13 @@
    "status": "IMPLEMENTED",
    "evidence": "running",
    "aliases": "",
-   "id": "C293"
+   "id": "C293",
+   "spec_rules": [
+    "R-49"
+   ],
+   "spec_prove": {
+    "R-49": "canvas check"
+   }
   },
   {
    "term": "Projection ahead",
@@ -4872,7 +5168,13 @@
    "status": "PARTIAL",
    "evidence": "in testing 0/5 (lane pair)",
    "aliases": "",
-   "id": "C406"
+   "id": "C406",
+   "spec_rules": [
+    "R-19"
+   ],
+   "spec_prove": {
+    "R-19": "worker_session bound in TLDR"
+   }
   },
   {
    "term": "OPS-LANE-RESPOND",
@@ -4909,6 +5211,78 @@
    "evidence": "contract written and cross-reviewed in git; never run",
    "aliases": "",
    "id": "C409"
+  },
+  {
+   "term": "Whole-session review",
+   "level": "JOB",
+   "group": "review",
+   "definition": "Leads review the whole session, not only output.",
+   "source": "Hadi \"review the full session… where it's hiccuping\" 23:00",
+   "where": "sprint cron + ops_checks",
+   "status": "PARTIAL",
+   "evidence": "sprint-body prose; ops_checks lane-pair only",
+   "aliases": "",
+   "id": "C410",
+   "spec_rules": [
+    "R-20"
+   ],
+   "spec_prove": {
+    "R-20": "a star refused without session review record"
+   }
+  },
+  {
+   "term": "Production seal + lead spot-check",
+   "level": "JOB",
+   "group": "review",
+   "definition": "Production pass sealed DONE by agent; lead spot-checks a sample.",
+   "source": "Hadi n-2193 on Hadi 12:40",
+   "where": "v10 + spot-check sampler",
+   "status": "PARTIAL",
+   "evidence": "v10 says it; spot-check is prose in prod cron, no sampler",
+   "aliases": "",
+   "id": "C411",
+   "spec_rules": [
+    "R-24"
+   ],
+   "spec_prove": {
+    "R-24": "sample log per hour"
+   }
+  },
+  {
+   "term": "Judge skill defines good",
+   "level": "JOB",
+   "group": "testing",
+   "definition": "Judgment types get context-based skills defining good.",
+   "source": "Hadi \"jobs that need skills… based on context\" 12:53",
+   "where": "_skills for judges",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "drafts only (LEGIBILITY, FRESH-CHECK), not in _skills",
+   "aliases": "",
+   "id": "C412",
+   "spec_rules": [
+    "R-40"
+   ],
+   "spec_prove": {
+    "R-40": "skill file per judge type"
+   }
+  },
+  {
+   "term": "Stage inputs for judges",
+   "level": "JOB",
+   "group": "testing",
+   "definition": "Half-built inputs fed at the stage that consumes them.",
+   "source": "Hadi \"use your half built production system\" 12:53",
+   "where": "mint inputs",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "no mint rule found",
+   "aliases": "",
+   "id": "C413",
+   "spec_rules": [
+    "R-41"
+   ],
+   "spec_prove": {
+    "R-41": "judge rounds cite stage inputs"
+   }
   }
  ],
  "flows": [
@@ -5107,5 +5481,59 @@
     }
    ]
   }
+ ],
+ "spec_folded": [
+  "R-01",
+  "R-02",
+  "R-03",
+  "R-04",
+  "R-05",
+  "R-06",
+  "R-07",
+  "R-08",
+  "R-09",
+  "R-10",
+  "R-11",
+  "R-12",
+  "R-13",
+  "R-14",
+  "R-15",
+  "R-16",
+  "R-17",
+  "R-18",
+  "R-19",
+  "R-20",
+  "R-21",
+  "R-22",
+  "R-23",
+  "R-24",
+  "R-25",
+  "R-26",
+  "R-27",
+  "R-28",
+  "R-29",
+  "R-30",
+  "R-31",
+  "R-32",
+  "R-33",
+  "R-34",
+  "R-35",
+  "R-36",
+  "R-37",
+  "R-38",
+  "R-39",
+  "R-40",
+  "R-41",
+  "R-42",
+  "R-43",
+  "R-44",
+  "R-45",
+  "R-46",
+  "R-47",
+  "R-48",
+  "R-49",
+  "R-50",
+  "R-51",
+  "R-52"
  ]
 }
