@@ -1,0 +1,8 @@
+session_id: fwd1615-f96203b4cd334cf5
+RUN sync head ef670dcc202d46be229dea75f75b99908b32e1c0 fetch 26 exit 0; extra five sync-set present
+DECIDE fresh OPS-LANE-TLDR v11 OPS-LANE-RESPOND v11 (body v10/v9); Forward builder max_claimed 1; prev 1606 TLDR no resp at head, first wake after it, picker allowed, pair-close action first
+RUN lane_wake.py --lane Forward --worker Forward-1615 --side noema --claim exit 6 CLAIM-COMMIT FAILED ASSET-PLAN-U3-noema-R13 jobcommit REFUSED path job_instances/ASSET-PLAN-U3-noema-R13.md
+RUN grep jobcommit.py L= line 51 hardcoded ~/workspace/section-zero/polish/plans/ exit 0; that tree empty except hq/, no job_instances/
+BLOCKED exit 6 eighth consecutive Forward wake; do not work R13, claim nothing landed; local CLAIMED Forward-1615 claimed_at 2026-12-16T21:17:39+00:00 kill_at 2026-12-16T21:57:39+00:00 unlanded
+DECIDE picked none, MINIMAL TLDR, queued TLDR-1615, actions close 1606 pair, re-queue/HELD, jobcommit L fix gate to leads
+RUN v11 TLDR deliverable shape check exit 0 (1/1)
