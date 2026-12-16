@@ -1,0 +1,14 @@
+session_id: fwd1130-e7f2cfbc9fc0
+RUN sync head c48d035c8a1f fetch17 exit0
+DECIDE OPS-LANE-TLDR v11 fresh, RESPOND v9, prev 1127 resp missing one wake, 1124 resp landed
+RUN lane_wake exit6 CLAIM-COMMIT FAILED P9
+RUN claim push P9 exit3 collision Execute-1131 landed first, duplicate discarded
+DECIDE restore P9 from remote, repick once (mint-ahead depth)
+RUN lane_wake2 exit6 CLAIM-COMMIT FAILED P10
+RUN claim push P10 exit0 commit bab109b1b9b7 readback byte-identical
+RUN image_gen verbatim 1920x1080 exit0 viewed pixels accept ringed chosen dimmer beside groove ghost pages no text
+RUN deliverable checks 3/3 exit0
+RUN jobs.py seal exit0 SUBMITTED own 0.8
+DECIDE seal first verbatim generation, composition matches brief
+RUN ops checks 2/2 exit0
+RUN seal push exit0 readback byte-identical
