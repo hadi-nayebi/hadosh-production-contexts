@@ -5,7 +5,11 @@ Commands
   fold-spec   fold plan/spec_gaps.json rules into glossary.json (idempotent): each rule maps to one
               concept (spec_rules += R-xx; concept status becomes the stricter of the two) or becomes
               a new concept. Never duplicates.
-  set <Cid> <STATUS> "<evidence>"   change one concept's status + stamp last_checked (hourly refresh uses this).
+  set <Cid> <STATUS> "<evidence>" [--by ravi|noema --note r-####|n-####]
+              change one concept's status + stamp last_checked (hourly refresh uses this).
+              --by/--note stamp last_checked_by ("ravi r-1128"); an IMPROVE (status toward
+              IMPLEMENTED, deviation-dropping ->N-A, or N-A->IMPLEMENTED) is refused unless
+              the cited note is a real file in hq/inbox_ravi/ or hq/inbox_noema/.
   check         validate glossary.json against CONCEPT_FIELDS (missing last_checked = never checked).
   md          regenerate plan/GLOSSARY.md from glossary.json.
   count [--log]  print deviation = PARTIAL + DESCRIBED-ONLY; --log appends to history jsonl.
@@ -13,7 +17,7 @@ Commands
   pdf         rebuild the glossary PDF (charts -> .src/build.py -> render_audit.mjs).
   selftest    planted tests.
 """
-import json, os, sys, collections, subprocess, datetime, shutil, tempfile, copy
+import json, os, re, glob, sys, collections, subprocess, datetime, shutil, tempfile, copy
 from zoneinfo import ZoneInfo
 NY = ZoneInfo('America/New_York')
 
@@ -33,6 +37,10 @@ STATUSES = list(RANK)
 # log's `t` (see log()). OPTIONAL: absent = never checked, so pre-existing
 # glossary.json files stay valid. Stamped only by set_concept (the set/refresh
 # path) -- never by fold/md/count, which touch concepts without checking them.
+# last_checked_by: "<lead> <note-id>" ("ravi r-1128" / "noema n-2214"), stamped by
+# set_concept only when the caller supplies lead+note; absent/untouched otherwise
+# (never invented). An improve (is_improve) REQUIRES a cited note that resolves to
+# a real file in an inbox -- deviation may not drop on an un-cited claim.
 CONCEPT_FIELDS = {
  'id': 'C###, unique', 'term': 'name', 'level': 'STORY|FILM DATA|JOB|SYSTEM|TEAM|REPORTING',
  'group': 'sub-area', 'definition': 'what Hadi described', 'source': 'where he said it',
@@ -40,9 +48,36 @@ CONCEPT_FIELDS = {
  'aliases': 'other names', 'spec_rules': 'folded R-xx ids (spec carrier iff non-empty)',
  'spec_prove': 'R-xx -> how to prove it', 'status_before_fold': 'status before a stricter fold',
  'last_checked': 'when set/refresh last verified this concept; absent = never checked',
+ 'last_checked_by': 'who checked it, "<lead> <note-id>" e.g. "ravi r-1128"; absent = not recorded',
 }
-OPTIONAL_FIELDS = {'spec_rules', 'spec_prove', 'status_before_fold', 'last_checked'}
+OPTIONAL_FIELDS = {'spec_rules', 'spec_prove', 'status_before_fold', 'last_checked', 'last_checked_by'}
 LAST_CHECKED_FMT = '%Y-%m-%dT%H:%M'
+LEAD_NOTE_PREFIX = {'ravi': 'r', 'noema': 'n'}  # hq/inbox_ravi r-####, hq/inbox_noema n-####
+LAST_CHECKED_BY_RE = re.compile(r'^(ravi r|noema n)-[0-9]+$')
+NOTE_ID_RE = re.compile(r'^[rn]-[0-9]+$')
+INBOX_DIRS = [P + '/hq/inbox_ravi', P + '/hq/inbox_noema']
+QUALITY = {'DESCRIBED-ONLY': 0, 'PARTIAL': 1, 'IMPLEMENTED': 2}  # N-A is off-scale
+
+
+def is_improve(old, new):
+    """Status move that claims progress: quality rise, deviation-dropping move to
+    N-A (from PARTIAL/DESCRIBED-ONLY), or N-A -> IMPLEMENTED. Same-status refresh,
+    worsening, IMPLEMENTED -> N-A and N-A -> PARTIAL/DESCRIBED-ONLY are not improves."""
+    if old in QUALITY and new in QUALITY:
+        return QUALITY[new] > QUALITY[old]
+    if new == 'N-A':
+        return old in ('PARTIAL', 'DESCRIBED-ONLY')
+    return old == 'N-A' and new == 'IMPLEMENTED'
+
+
+def note_exists(note, inbox_dirs=None):
+    """Cited note id -> real file: <id>.md or <id>-<slug>.md (e.g. r-1128.md,
+    n-2214-queueR287.md) in either inbox."""
+    if not NOTE_ID_RE.match(note or ''):
+        return False
+    return any(glob.glob(os.path.join(d, note + '.md')) or
+               glob.glob(os.path.join(d, note + '-*.md'))
+               for d in (inbox_dirs or INBOX_DIRS))
 
 
 def stamp_checked(c, now=None):
@@ -50,10 +85,26 @@ def stamp_checked(c, now=None):
     return c['last_checked']
 
 
-def set_concept(d, cid, st, ev, now=None):
+def set_concept(d, cid, st, ev, now=None, by=None, note=None, inbox_dirs=None):
     assert st in STATUSES, st
     c = [x for x in d['concepts'] if x['id'] == cid][0]
-    old = c['status']; c['status'] = st; c['evidence'] = ev; stamp_checked(c, now)
+    old = c['status']
+    # Gate BEFORE mutating: a refused set leaves the concept byte-identical.
+    if (by is None) != (note is None):
+        raise SystemExit(f'refused: {cid} supply both --by <lead> and --note <id>, or neither')
+    if by is not None:
+        if by not in LEAD_NOTE_PREFIX or not re.match(rf'^{LEAD_NOTE_PREFIX[by]}-[0-9]+$', note):
+            raise SystemExit(f'refused: {cid} bad --by/--note {by!r} {note!r} '
+                             f'(want "ravi r-####" or "noema n-####")')
+        if not note_exists(note, inbox_dirs):
+            raise SystemExit(f'refused: {cid} evidence note {note} not found in '
+                             f'hq/inbox_ravi/ or hq/inbox_noema/ (no {note}.md / {note}-*.md)')
+    elif is_improve(old, st):
+        raise SystemExit(f'refused: {cid} improve {old} -> {st} needs an evidence note: '
+                         f'--by ravi|noema --note r-####|n-#### (a real inbox file)')
+    c['status'] = st; c['evidence'] = ev; stamp_checked(c, now)
+    if by is not None:
+        c['last_checked_by'] = f'{by} {note}'
     return c, old
 
 
@@ -73,6 +124,9 @@ def validate(d):
                 datetime.datetime.strptime(c['last_checked'], LAST_CHECKED_FMT)
             except (TypeError, ValueError):
                 errs.append(f"{c.get('id')}: bad last_checked {c['last_checked']!r}")
+        if 'last_checked_by' in c and not LAST_CHECKED_BY_RE.match(str(c['last_checked_by'])):
+            errs.append(f"{c.get('id')}: bad last_checked_by {c['last_checked_by']!r} "
+                        f'(want "ravi r-####" or "noema n-####")')
     return errs
 
 # rule -> existing concept id, chosen by meaning (2026-12-16 14:3x, Ravi). None = new concept below.
@@ -321,8 +375,65 @@ def selftest():
     assert validate(d) == []; ok += 1                                                 # absent is valid
     d['concepts'][0]['last_checked'] = 'yesterday'
     assert len(validate(d)) == 1; ok += 1                                             # bad format caught
+    # last_checked_by + evidence gate on improves (temp inboxes, real filename patterns:
+    # r-1128.md plain, n-2214-queueR287.md slug). Refused = SystemExit + concept unchanged.
+    tmp = tempfile.mkdtemp(prefix='gloss-inbox-')
+    inbox = [os.path.join(tmp, 'inbox_ravi'), os.path.join(tmp, 'inbox_noema')]
+    for x in inbox:
+        os.makedirs(x)
+    open(os.path.join(inbox[0], 'r-1128.md'), 'w').write('evidence')
+    open(os.path.join(inbox[1], 'n-2214-queueR287.md'), 'w').write('evidence')
+    def fresh(status, **kw):
+        dd = copy.deepcopy(base); dd['concepts'][0]['status'] = status
+        dd['concepts'][0].update(kw); return dd
+    def refused(dd, st, **kw):
+        before = copy.deepcopy(dd)
+        try:
+            set_concept(dd, 'C001', st, 'ev-new', inbox_dirs=inbox, **kw)
+        except SystemExit:
+            assert dd == before, 'refused set mutated the concept'
+            return True
+        return False
+    d = fresh('DESCRIBED-ONLY')
+    c, old = set_concept(d, 'C001', 'PARTIAL', 'ev2', by='ravi', note='r-1128', inbox_dirs=inbox,
+                         now=datetime.datetime(2026, 12, 16, 14, 50, tzinfo=NY))
+    assert c['status'] == 'PARTIAL' and c['last_checked_by'] == 'ravi r-1128'; ok += 1  # improve+note allowed, by stamped
+    assert c['last_checked'] == '2026-12-16T14:50'; ok += 1                            # ... and last_checked stamped
+    d = fresh('PARTIAL')
+    c, _ = set_concept(d, 'C001', 'IMPLEMENTED', 'ev2', by='noema', note='n-2214', inbox_dirs=inbox)
+    assert c['last_checked_by'] == 'noema n-2214'; ok += 1                             # slug filename resolves
+    assert refused(fresh('PARTIAL'), 'IMPLEMENTED', by='ravi', note='r-999999'); ok += 1  # improve+fake note refused
+    assert refused(fresh('DESCRIBED-ONLY'), 'IMPLEMENTED'); ok += 1                    # improve, no note, refused
+    assert refused(fresh('PARTIAL'), 'N-A'); ok += 1                                   # deviation-drop to N-A is an improve
+    d = fresh('PARTIAL')
+    c, _ = set_concept(d, 'C001', 'PARTIAL', 'refresh', inbox_dirs=inbox)
+    assert 'last_checked_by' not in c; ok += 1                                         # non-improve, no note: allowed, by absent
+    d = fresh('IMPLEMENTED', last_checked_by='noema n-2214')
+    c, _ = set_concept(d, 'C001', 'PARTIAL', 'regressed', inbox_dirs=inbox)
+    assert c['last_checked_by'] == 'noema n-2214'; ok += 1                             # worsen, no note: allowed, by untouched
+    d = fresh('IMPLEMENTED')
+    c, _ = set_concept(d, 'C001', 'PARTIAL', 'regressed', by='ravi', note='r-1128', inbox_dirs=inbox)
+    assert c['last_checked_by'] == 'ravi r-1128'; ok += 1                              # non-improve with note stamps by
+    assert refused(fresh('PARTIAL'), 'IMPLEMENTED', by='ravi', note='n-2214'); ok += 1  # lead/note prefix mismatch
+    assert refused(fresh('PARTIAL'), 'PARTIAL', by='ravi'); ok += 1                     # --by without --note
+    assert refused(fresh('PARTIAL'), 'PARTIAL', note='r-1128'); ok += 1                 # --note without --by
+    assert refused(fresh('PARTIAL'), 'PARTIAL', by='ravi', note='r-999999'); ok += 1     # fake note never stamped
+    assert (is_improve('DESCRIBED-ONLY', 'PARTIAL') and is_improve('PARTIAL', 'IMPLEMENTED')
+            and is_improve('DESCRIBED-ONLY', 'N-A') and is_improve('N-A', 'IMPLEMENTED')
+            and not is_improve('IMPLEMENTED', 'N-A') and not is_improve('N-A', 'PARTIAL')
+            and not is_improve('PARTIAL', 'DESCRIBED-ONLY') and not is_improve('PARTIAL', 'PARTIAL')); ok += 1
+    assert note_exists('r-1128', inbox) and note_exists('n-2214', inbox) \
+        and not note_exists('r-112', inbox) and not note_exists('r-999999', inbox) \
+        and not note_exists('../r-1128', inbox); ok += 1                               # exact id, no prefix/traversal match
+    assert 'last_checked_by' in CONCEPT_FIELDS and 'last_checked_by' in OPTIONAL_FIELDS; ok += 1
+    d = fresh('PARTIAL', last_checked_by='ravi r-1128'); assert validate(d) == []; ok += 1
+    for bad in ('ravi', 'r-1128', 'ravi n-2214', 'noema r-1128', 'bob r-1', 'ravi r-'):
+        d = fresh('PARTIAL', last_checked_by=bad)
+        assert len(validate(d)) == 1, bad
+    ok += 1                                                                            # bad last_checked_by formats caught
+    shutil.rmtree(tmp)
     ok += chart_selftest()                                                    # 1pt + 3pt: bars drawn, ticks distinct
-    print(f'selftest {ok}/16 PASS'); return 0 if ok == 16 else 1
+    print(f'selftest {ok}/34 PASS'); return 0 if ok == 34 else 1
 
 
 if __name__ == '__main__':
@@ -332,12 +443,23 @@ if __name__ == '__main__':
         print(f'rules {len(rules)}: mapped-to-existing {m}, new {n}, stricter-status {s}; deviation {deviation(d)}')
     elif a[0] == 'set':
         cid, st, ev = a[1], a[2], a[3]
-        d = load(); c, old = set_concept(d, cid, st, ev); save(d)
-        print(cid, old, '->', st, 'last_checked', c['last_checked'])
+        by = note = None; rest = a[4:]
+        while rest:
+            if rest[0] == '--by' and len(rest) > 1:
+                by, rest = rest[1], rest[2:]
+            elif rest[0] == '--note' and len(rest) > 1:
+                note, rest = rest[1], rest[2:]
+            else:
+                raise SystemExit(f'set: unknown arg {rest[0]!r} (want --by ravi|noema --note r-####|n-####)')
+        d = load(); c, old = set_concept(d, cid, st, ev, by=by, note=note); save(d)
+        print(cid, old, '->', st, 'last_checked', c['last_checked'],
+              'last_checked_by', c.get('last_checked_by', '-'))
     elif a[0] == 'check':
         d = load(); errs = validate(d)
         checked = sum(1 for c in d['concepts'] if 'last_checked' in c)
-        print(f"check {len(d['concepts'])} concepts, {checked} with last_checked, {len(errs)} errors")
+        checked_by = sum(1 for c in d['concepts'] if 'last_checked_by' in c)
+        print(f"check {len(d['concepts'])} concepts, {checked} with last_checked, "
+              f"{checked_by} with last_checked_by, {len(errs)} errors")
         for e in errs:
             print(' ', e)
         sys.exit(1 if errs else 0)

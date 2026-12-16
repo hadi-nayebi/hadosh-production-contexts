@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "MAIN-1454n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1134.lock",
+   "hq/inbox_ravi/r-1134.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 14:47 to Noema",
+  "enqueued_at": 1797450756.2165627
+ },
+ {
+  "job_id": "DEV-1452a",
+  "author": "ravi",
+  "files": [
+   "plan/glossary_tools.py"
+  ],
+  "deletes": [],
+  "lines_added": 131,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary: last_checked_by (lead+note) + evidence-note gate on status improves (n-2214 commitment)",
+  "enqueued_at": 1797450763.972157
+ },
+ {
+  "job_id": "SWEEP-1453",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1450__context__1450.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
