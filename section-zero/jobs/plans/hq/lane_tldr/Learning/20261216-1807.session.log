@@ -1,0 +1,10 @@
+session_id: learning-1807-worker-b52f5a9b30df
+RUN sync.py from lane-learning-1757 copy exit 0 head 62312d435d0947e01450837c0d052265f025e0c1 fetch_gate prioritized 18 of 1930
+RUN targeted STANDARDS.draft.json blob fetch exit 0; sync-set sha verify OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml lane_wake batch_gate jobs jobcommit gitq hq_append clock HQ LESSONS team_post all OK
+DECIDE previous Learning 1757 TLDR+resp pair present at head, no missing-response block, proceed to pick
+RUN SZ_HEAD_SHA=62312d435d0947e01450837c0d052265f025e0c1 python3 plans/core/jobs/lane_wake.py --lane Learning --worker Learning-1807 --side noema --claim exit 3 NONE claimable, review-instead ASSET-ADOPT list
+DECIDE exit 3 path: bounded condense/audit unit from files, no mint, review-instead is reviewer work not condenser
+SKIP picking builder CLAIMABLE ASSET-ADOPT-U4-noema-T2 / ASSET-PLAN-U1-noema-R16-R (wrong role)
+RUN audit census exit 0 instances 471 DONE 402 CLAIMABLE 2 condenser instances 0 pairing Reviews 4/0 Forward recent missing 4 LESSONS L-909 stale
+BLOCKED condenser queue starved at mint fifth consecutive wake, owner lead mint or park
+DECIDE seal picked-none TLDR queued TLDR-1807, checks 1/1 deliverable-1 verbatim before commit
