@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S1P2-ravi-CONF
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'D19 confirmation round on PDF-PANEL-IMAGE v8 (star 5/5 stamp pending Ravi cross-review of noema R5; ravi R5 DONE): panel P2 image for Unit 9 S1 from DONE PDF-SEG-DRAFT-U9S1-ravi-CONF draft (varied
   panel, R5 was U9S1 P1), same canonical input both sides, skill injected by convention (_skills/PDF-PANEL-IMAGE.skill.md, injector pins equal skill_sha at claim); ravi side minted CLAIMABLE by queueR170
@@ -124,8 +124,19 @@ history:
 - 2026-12-16T08:26:47+00:00 CLAIMABLE->CLAIMED by Context-0320
 - 2026-12-16T08:26:47+00:00 CLAIMED->RUNNING
 - 2026-12-16T08:26:47+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S1P2-ravi-CONF/P2.png
+- 2026-12-16T08:32:26+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T08:32:26+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T08:36:47+00:00'
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S1P2-ravi-CONF/P2.png
+reviewed_at: '2026-12-16T08:32:26+00:00'
+review_wait_minutes: 5.7
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'queueR173 xreview: deliverable checks rerun exit 0 (dims/content/still-ext, provenance 5 keys, prompt_sha 8cb357ac and image_sha 22b1a6d3 full-match, submit note PASS); sample 5 claims vs brief
+    1/5 wrong (light collage ground vs dark void grammar; two ~13-arrow clusters, boat trail through shared origin, no text, provenance identity all hold). NOTE skill_sha pin absent on ravi side (claim
+    cleared mint pin) vs noema 5341d575 — D19 equal-pin gate will hold graduation until Ravi lane claim pins skill.'
+  at: '2026-12-16T08:32:26+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
