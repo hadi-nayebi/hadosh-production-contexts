@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U7-ravi-PROD-R-R
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: REJECTED
 held_on: ''
 objective: 'PDF-SEGMENT v16 segment unit-07 locked transcript; production run (Hadi 03:13 D21: graduated type, all remaining instances for this video minted; one run, side-chat agent review, no both-sides
   cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -151,6 +151,8 @@ history:
 - 2026-12-16T09:29:46+00:00 CLAIMABLE->CLAIMED by Context-0429
 - 2026-12-16T09:30:43+00:00 CLAIMED->RUNNING
 - 2026-12-16T09:30:43+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U7-ravi-PROD/segments.json
+- 2026-12-16T09:53:56+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T09:53:56+00:00 IN_REVIEW->REJECTED check1 exit1 note segments 6 != real 7 queueR195
 claimed_by: Context-0429
 claimed_at: '2026-12-16T09:29:46+00:00'
 kill_at: '2026-12-16T09:49:46+00:00'
@@ -159,6 +161,13 @@ skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
 done_at: '2026-12-16T09:30:43+00:00'
 own_minutes: 0.9
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U7-ravi-PROD/segments.json
+reviewed_at: '2026-12-16T09:53:56+00:00'
+review_wait_minutes: 23.2
+review:
+  by: noema
+  verdict: 'no'
+  evidence: check1 exit1 note segments 6 != real 7 queueR195
+  at: '2026-12-16T09:53:56+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

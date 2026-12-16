@@ -3,7 +3,7 @@ type_id: ASSET-ADOPT
 title: "Adopt a pre-existing live asset into the registry"
 group: asset
 subgroup: readiness
-version: 1
+version: 2
 status: draft-for-review
 kind: atomic
 children: []
@@ -30,7 +30,7 @@ info_flow: "PDF->assets"
 compartment: unit
 ab_role: none
 ab_existing: refuse
-deliverables: [{"kind": "registry_entry", "path": "<registry_file>", "check": "jq -e --arg id <plan_row> --arg unit <unit> --arg pdf <pdf_sha> --arg path <asset_path> --arg ev <evidence_path> --arg evsha <evidence_sha> --argjson minpx <image_min_px> '[.entries[]|select(.id==$id)] as $e | ($e|length)==1 and ([.entries[]|select(.asset_path==$path)]|length)==1 and $e[0].status==\"registered\" and $e[0].origin==\"adopted\" and $e[0].unit==$unit and $e[0].pdf_sha==$pdf and $e[0].asset_path==$path and $e[0].evidence_path==$ev and $e[0].evidence_sha==$evsha and ($e[0].medium|type==\"string\" and length>0) and ($e[0].role|type==\"string\" and length>0) and ($e[0].asset_sha256|test(\"^[0-9a-f]{64}$\")) and ($e[0].provenance|type==\"object\" and length>0) and ($e[0].measured|type==\"object\" and length>0) and (($e[0].medium!=\"image\") or ($e[0].measured.width>=$minpx and $e[0].measured.height>=$minpx)) and ([$e[0]|keys[]|select(.==\"anchor\" or .==\"scale\" or .==\"alpha\" or .==\"colour\" or .==\"variant\" or .==\"fallback\" or .==\"producer_instance\")]|length)==0' <registry_file> && test \"$(sha256sum <asset_path> | cut -d' ' -f1)\" = \"$(jq -r --arg id <plan_row> '.entries[]|select(.id==$id)|.asset_sha256' <registry_file>)\" && test \"$(sha256sum <evidence_path> | cut -d' ' -f1)\" = \"<evidence_sha>\""}, {"kind": "diff_scope", "path": "<registry_file>", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <registry_file>,plans/job_instances/<instance_id>.md,plans/hq/<lead_inbox>/<instance_id>-submit.md --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys result,plan_row --expect plan_row=<plan_row> && grep -Eq '^result: ([^ ]+ ){2,}[^ ]+' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
+deliverables: [{"kind": "registry_entry", "path": "<registry_file>", "check": "jq -e --arg id <plan_row> --arg unit <unit> --arg pdf <pdf_sha> --arg path <asset_path> --arg ev <evidence_path> --arg evsha <evidence_sha> --argjson minpx <image_min_px> '[.entries[]|select(.id==$id)] as $e | ($e|length)==1 and ([.entries[]|select(.asset_path==$path)]|length)==1 and $e[0].status==\"registered\" and $e[0].origin==\"adopted\" and $e[0].unit==$unit and $e[0].pdf_sha==$pdf and $e[0].asset_path==$path and $e[0].evidence_path==$ev and $e[0].evidence_sha==$evsha and ($e[0].medium|type==\"string\" and length>0) and ($e[0].role|type==\"string\" and length>0) and ($e[0].asset_sha256|test(\"^[0-9a-f]{64}$\")) and ($e[0].provenance|type==\"object\" and length>0) and ($e[0].measured|type==\"object\" and length>0) and (($e[0].medium!=\"image\") or ($e[0].measured.width>=$minpx and $e[0].measured.height>=$minpx)) and ([$e[0]|keys[]|select(.==\"anchor\" or .==\"scale\" or .==\"alpha\" or .==\"colour\" or .==\"variant\" or .==\"fallback\" or .==\"producer_instance\")]|length)==0' <registry_file> && test \"$(sha256sum <asset_path> | cut -d' ' -f1)\" = \"$(jq -r --arg id <plan_row> '.entries[]|select(.id==$id)|.asset_sha256' <registry_file>)\" && grep -Fq <asset_path> <evidence_path> && test \"$(sha256sum <evidence_path> | cut -d' ' -f1)\" = \"<evidence_sha>\""}, {"kind": "diff_scope", "path": "<registry_file>", "check": "python3 plans/core/jobs/jobs.py check <instance_id> --changed <registry_file>,plans/job_instances/<instance_id>.md,plans/hq/<lead_inbox>/<instance_id>-submit.md --before-dir $BEFORE_DIR --after-dir $AFTER_DIR"}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys result,plan_row --expect plan_row=<plan_row> && grep -Eq '^result: ([^ ]+ ){2,}[^ ]+' plans/hq/<lead_inbox>/<instance_id>-submit.md"}]
 hadi_verdict: false
 git_schema: {}  # overrides only; TEMPLATE + groups/<group>.md default
 written_by: Noema
@@ -75,7 +75,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 3. Steps (stamp each step's start time in the job file)
 1. Claim (1 min): fresh-head check → write `claimed_by`, `claimed_at` → commit before work.
-2. Verify evidence (1 min): sha256(evidence_path) equals evidence_sha and the evidence names this asset/unit approval; mismatch or unnamed asset = HELD held_on evidence, never adopt on existence alone. Registry writes serialise per registry_file; mint rule: target_files includes registry_file + instance file + note path; may_create_paths names exactly /entries/<plan_row> (CREATE only).
+2. Verify evidence (1 min): sha256(evidence_path) equals evidence_sha and the evidence cites asset_path verbatim (grep -F in the deliverable check, not reviewer-only); mismatch or unnamed asset = HELD held_on evidence, never adopt on existence alone. Registry writes serialise per registry_file; mint rule: target_files includes registry_file + instance file + note path; may_create_paths names exactly /entries/<plan_row> (CREATE only).
 3. Append exactly one entry {id:<plan_row>, status:registered, origin:adopted, medium, role, unit, pdf_sha, asset_path, asset_sha256=sha256(asset_path) recomputed here, evidence_path, evidence_sha, provenance{adopted_from, prior_use}, measured{width,height,...}}; no producer_instance (there was no producer job), no anchor/scale/alpha/colour/variant/fallback (scene JSON owns placement/look); image measured width/height >= image_min_px. (2 min)
 4. Seal (1 min): final commit with the stamp → readback at remote head → one-line note to the lead inbox.
 
@@ -85,7 +85,7 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 
 ## 5. Report + git stamp
 Subject: `<instance_id> adopt pre-existing asset into registry`
-Trailers: `Job-Type: ASSET-ADOPT@v1` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: ASSET-ADOPT@v2` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
