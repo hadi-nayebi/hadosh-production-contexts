@@ -1,0 +1,16 @@
+00:00:12 step 0 DECIDE worker PART A only, stamp 20261216-0000, log plans/hq/lane_tldr/Context/20261216-0000.session.log
+00:00:19 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:00:21 step 1 EXIT 0 fresh git fetch muse/sz-jobs
+00:00:27 step 2 RUN ls -t plans/hq/lane_tldr/Context/ | head -20
+00:00:27 step 2 EXIT 0 listed previous TLDR/resp files
+00:00:32 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0000 --side ravi --claim
+00:00:42 step 3 EXIT 3 lane_wake claim output in scratch/lane_wake_0000.txt
+00:00:49 step 4 RUN cat plans/hq/lane_tldr/Context/20261215-2350.md; python3 plans/context/jobcommit.py --help
+00:00:49 step 4 EXIT 0 read previous TLDR shape and jobcommit help
+00:01:02 DECIDE lane_wake exit 3 NONE claimable, previous 2350 TLDR has paired resp, so MINIMAL picked none, no claim by hand
+00:01:02 step 5 RUN write plans/hq/lane_tldr/Context/20261216-0000.md TLDR MINIMAL
+00:01:20 step 5 EXIT 0 TLDR written
+00:01:20 step 6 RUN python3 TLDR shape check (bound lines once, stamps/checks/commit/session/history/actions shapes)
+00:01:20 step 6 EXIT 0 TLDR shape check
+00:01:26 step 7 RUN python3 plans/context/jobcommit.py TLDR-0000 "Context 0000 lane TLDR MINIMAL picked none" --files plans/hq/lane_tldr/Context/20261216-0000.md plans/hq/lane_tldr/Context/20261216-0000.session.log --author ravi
+00:01:29 step 7 EXIT 0 jobcommit TLDR-0000 queued-or-failed as printed
