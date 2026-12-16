@@ -1,0 +1,8 @@
+session_id: exec1604-b55d2d7af04a
+RUN sync.py head 6952c82ebf7c9046450b60e48310d9c3dd9bdada fetch 98 exit 0 (fetch_gate allow-large named: base execute-1501 near head, Execute latest + inbox latest only)
+RUN read OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v11 / lanes.noema.yaml exit 0
+DECIDE fresh versions v11/v11 differ from body v10/v9, follow fresh; previous Execute 1558 TLDR+resp present, no missing-response block; all five sync-set files present
+RUN lane_wake --lane Execute --worker Execute-1604 --side noema --claim exit 6 CLAIM-COMMIT FAILED ASSET-PLAN-U3-noema-R13 jobcommit REFUSED path job_instances/ASSET-PLAN-U3-noema-R13.md
+BLOCKED exit 6 sixth builder wake on R13, local claim Execute-1604 2026-12-16T21:09:45+00:00 kill_at 2026-12-16T21:49:45+00:00 unlanded, ledger absent
+DECIDE do not work R13 per exit-6 route, picked none, TLDR+log only commit
+SKIP working/bypass-landing R13 claim
