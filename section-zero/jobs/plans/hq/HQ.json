@@ -34898,27 +34898,7 @@
    "resp": "plans/hq/lane_tldr/Reviews/20261216-1818-resp.md",
    "at": "2026-12-16 18:26 EST"
   },
-  {
-   "id": "learn-lane-20261216-1827-resp",
-   "lane": "Learning",
-   "tldr": "20261216-1827",
-   "decision": "accept",
-   "flow": "none",
-   "exit": "pass",
-   "lesson": "none",
-   "findings_routed": "seventh zero-condenser wake mint-or-park-and-stop-cron, Reviews+Forward resp debt to Noema main",
-   "resp": "plans/hq/lane_tldr/Learning/20261216-1827-resp.md",
-   "body": "Learning 1827 accept; resp plans/hq/lane_tldr/Learning/20261216-1827-resp.md",
-   "at": "2026-12-16 18:31 EST"
-  },
-  {
-   "id": "rev-lane-20261216-1828-resp",
-   "lane": "Reviews",
-   "tldr": "20261216-1828",
-   "decision": "blocked",
-   "flow": "escalated owner",
-   "resp": "plans/hq/lane_tldr/Reviews/20261216-1828-resp.md",
-   "at": "2026-12-16 18:32 EST"
-  }
+{"id": "learn-lane-20261216-1827-resp", "lane": "Learning", "tldr": "20261216-1827", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "seventh zero-condenser wake mint-or-park-and-stop-cron, Reviews+Forward resp debt to Noema main", "resp": "plans/hq/lane_tldr/Learning/20261216-1827-resp.md", "body": "Learning 1827 accept; resp plans/hq/lane_tldr/Learning/20261216-1827-resp.md", "at": "2026-12-16 18:31 EST"},
+{"id": "exec-lane-20261216-1828-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1828 idle; resp plans/hq/lane_tldr/Execute/20261216-1828-resp.md", "at": "2026-12-16 18:33 EST", "claimed_at": "2026-12-16 18:31 EST"}
  ]
 }
