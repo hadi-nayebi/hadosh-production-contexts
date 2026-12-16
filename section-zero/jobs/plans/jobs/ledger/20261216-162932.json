@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "TLDR-B1625",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-FRESH-CHECK-U10-ravi-R2-V11-submit.md",
+   "hq/lane_tldr/TestB/20261216-1625.md",
+   "hq/lane_tldr/TestB/20261216-1625.session.log",
+   "job_instances/PDF-FRESH-CHECK-U10-ravi-R2-V11.md",
+   "job_instances/PDF-FRESH-CHECK-U10-ravi-R2-V11/fresh_check_6382ba2493468d23574296d847e7af3077d59c57efeb86e236e322dfe4ee2b4d.md",
+   "job_instances/PDF-FRESH-CHECK-U10-ravi-R2-V11/fresh_status_6382ba2493468d23574296d847e7af3077d59c57efeb86e236e322dfe4ee2b4d.json"
+  ],
+  "deletes": [],
+  "lines_added": 156,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1625 PDF-FRESH-CHECK-U10-ravi-R2-V11 fresh check done 0.860 sealed SUBMITTED",
+  "enqueued_at": 1797456544.1887486
+ }
+]

@@ -1,0 +1,24 @@
+session_id: testb-1625-w-5141b8c5
+16:26:07 step 1 RUN read OPS-LANE-TLDR v11 + prev 1622 TLDR/resp (paired)
+16:26:07 step 1 EXIT 0 prev resp present
+16:26:07 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+16:26:09 step 2 EXIT 0 fresh git fetched
+16:26:13 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1625 --side ravi --claim
+16:26:38 step 3 EXIT 0 lane_wake output in scratch/testb-1625-wake.txt
+16:26:44 step 4 RUN read instance + history key files + _later
+16:26:49 step 5 RUN sha256 sources + panel_map/segments/record + transcript
+16:26:56 step 4 EXIT 0 instance v11 claimed_by TestB-1625, prev BLOCKED page-contract noted, _later parked lines n/a
+16:26:56 step 5 EXIT 0 all 6 pinned shas match, 25 panels, 8 pages expected
+16:26:56 step 6 RUN pdftoppm -r 100 render all pages to scratch + pdftotext
+16:28:02 step 6 EXIT 0 rendered 8 pages, viewed all
+16:28:02 DECIDE panel pages cover+2x2: P1-P4 p2 P5-P8 p3 P9-P12 p4 P13-P16 p5 P17-P20 p6 P21-P24 p7 P25 p8 (v11 layout, not segment index - prev BLOCKED cause)
+16:28:02 step 7 RUN write fresh_check + fresh_status + submit note via python
+16:28:02 step 7 EXIT 0 done written
+16:28:09 step 8 RUN four deliverable checks from instance front matter
+16:28:21 step 8 EXIT 0 checks run
+16:28:26 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-FRESH-CHECK-U10-ravi-R2-V11
+16:28:26 step 9 EXIT 2 sealed
+16:28:36 step 9 RUN python3 plans/core/jobs/jobs.py seal --output plans/job_instances/PDF-FRESH-CHECK-U10-ravi-R2-V11/fresh_check_6382ba2493468d23574296d847e7af3077d59c57efeb86e236e322dfe4ee2b4d.md PDF-FRESH-CHECK-U10-ravi-R2-V11
+16:28:36 step 9 EXIT 0 sealed SUBMITTED
+16:28:57 step 10 RUN write TLDR 20261216-1625.md + jobcommit TLDR-B1625
+16:29:04 step 10 EXIT 0 TLDR written, jobcommit queued TLDR-B1625

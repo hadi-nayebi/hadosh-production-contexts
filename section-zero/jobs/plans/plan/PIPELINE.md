@@ -1,16 +1,16 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T21:22:15Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T21:29:06Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 457: BLOCKED 1, CLAIMABLE 23, DONE 391, HELD 10, INVALIDATED 23, KILLED 3, REJECTED 6. Claimable now 23 (noema/test 21, ravi/test 2); awaiting cross-review 0.
+Instances 457: BLOCKED 1, CLAIMABLE 21, DONE 391, HELD 10, INVALIDATED 23, KILLED 3, REJECTED 6, SUBMITTED 2. Claimable now 21 (noema/test 21); awaiting cross-review 2.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-PLAN, PDF-FRESH-CHECK, PDF-LEGIBILITY, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
 MINT-AHEAD THIN (<2 open test instances): per-lane owed: ravi-builder ASSET-PLAN 0/2 — mint-on-claim consumes queue fills at claim; thin with queue 0 = lead/sprint enqueues fills
-CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 2, noema-builder 19, noema-reviewer 7 (role x side, picker classification: test rounds side-bound, production pool both sides)
-RED LANE EMPTY ravi-builder: 0 claimable while rounds owed: ASSET-PLAN (stars 4/5, ravi open test depth 0/2) — mint for ravi-builder this run; another lane's claimable does not feed it
+CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 19, noema-reviewer 7 (role x side, picker classification: test rounds side-bound, production pool both sides)
+RED LANE EMPTY ravi-builder: 0 claimable while rounds owed: ASSET-PLAN (stars 3/5, ravi open test depth 0/2) — mint for ravi-builder this run; another lane's claimable does not feed it
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-PLAN v20 stars 4/5 | CLAIMABLE 14, DONE 25, KILLED 2
+- ASSET-PLAN v20 stars 3/5 post-star versions [20] | CLAIMABLE 14, DONE 25, KILLED 2
   - ASSET-PLAN-U1-noema-R11 CLAIMABLE
   - ASSET-PLAN-U1-noema-R16 CLAIMABLE
   - ASSET-PLAN-U1-noema-R20 CLAIMABLE
@@ -27,11 +27,11 @@ RED LANE EMPTY ravi-builder: 0 claimable while rounds owed: ASSET-PLAN (stars 4/
   - ASSET-PLAN-U5-noema-R19 CLAIMABLE
 - OPS-LANE-RESPOND v12 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-FRESH-CHECK v11 stars 0/5 post-star versions [10, 11] | BLOCKED 1, CLAIMABLE 4, INVALIDATED 3
+- PDF-FRESH-CHECK v11 stars 0/5 post-star versions [10, 11] | BLOCKED 1, CLAIMABLE 2, INVALIDATED 3, SUBMITTED 2
   - PDF-FRESH-CHECK-U10-noema-R2 CLAIMABLE
-  - PDF-FRESH-CHECK-U10-ravi-R2-V11 CLAIMABLE
+  - PDF-FRESH-CHECK-U10-ravi-R2-V11 SUBMITTED
   - PDF-FRESH-CHECK-U8-noema-R1 CLAIMABLE
-  - PDF-FRESH-CHECK-U8-ravi-R1-V11 CLAIMABLE
+  - PDF-FRESH-CHECK-U8-ravi-R1-V11 SUBMITTED
 - PDF-LEGIBILITY v13 stars 0/5 post-star versions [9, 10, 11, 12, 13] | CLAIMABLE 5, DONE 14, HELD 2, INVALIDATED 5, KILLED 1
   - PDF-LEGIBILITY-U12-noema-R4C CLAIMABLE
   - PDF-LEGIBILITY-U12-ravi-R4V11 HELD held_on superseded by PDF-LEGIBILITY-U12-ravi-R4C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
