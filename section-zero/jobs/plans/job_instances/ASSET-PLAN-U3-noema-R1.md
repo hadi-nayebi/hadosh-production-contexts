@@ -93,9 +93,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U3-noema-R1
 type_version: 19
-lifecycle: BLOCKED
-held_on: 'step 5 plan_check exit 3: job file is not in a git repo, claimed_head cannot be verified (no clone on Noema VM); claim commit 3451c27ab40b landed without claimed_head because lane_wake does not
-  write it, head moved past parent/grandparent range'
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'ASSET-PLAN v19 test round (Hadi 12:13/12:19 slot fill): list every asset the FINAL-stamped unit-03 PDF (unit-03-storyboard-v5.pdf, sha256 550d38bdc5010941) needs, one row per element occurrence
   with its producing type; empty canonical registry; CLAIMABLE for lane pick, no hand run; noema side copy-minted same source list watchdog1228'
 source:
@@ -128,15 +127,12 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Execute-1237
-claimed_at: '2026-12-16T17:41:21+00:00'
-claimed_head: 38d20c2a8251a4bfe59407c478b4aa5cc25a5725
 maker_run: ''
 held_since: '2026-12-16T17:46:40+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 side: noema
 run_kind: test
 priority: 2
@@ -159,7 +155,20 @@ history:
 - 2026-12-16T17:41:21+00:00 CLAIMABLE->CLAIMED by Execute-1237
 - '2026-12-16T17:46:40+00:00 CLAIMED->BLOCKED step 5 plan_check exit 3: job file is not in a git repo, claimed_head cannot be verified (no clone on Noema VM); claim commit 3451c27ab40b landed without claimed_head
   because lane_wake does not write it, head moved past parent/grandparent range'
-kill_at: '2026-12-16T18:21:21+00:00'
+- '2026-12-16T17:52:54+00:00 BLOCKED->CLAIMABLE attempt 1: queueR274 claim stamps claimed_head from SZ_HEAD_SHA/git HEAD into claim commit (jobs.py selftest 125/125); reseal only, asset_plan 556 rows already
+  written'
+attempt_history:
+- id: ASSET-PLAN-U3-noema-R1
+  by: Execute-1237
+  at: '2026-12-16T17:52:54+00:00'
+  verdict: killed/reactivated
+  cause: queueR274 claim stamps claimed_head from SZ_HEAD_SHA/git HEAD into claim commit (jobs.py selftest 125/125); reseal only, asset_plan 556 rows already written
+changes:
+- queueR274 claim stamps claimed_head from SZ_HEAD_SHA/git HEAD into claim commit (jobs.py selftest 125/125); reseal only, asset_plan 556 rows already written
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+chain_strikes: 0
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

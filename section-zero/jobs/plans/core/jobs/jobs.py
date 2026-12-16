@@ -638,6 +638,20 @@ def _claim_locked(iid, by, skill=None):
     if skill is None: skill = convention_skill(fm)
     if skill: fm["skill_path"], fm["skill_sha"] = skill
     else: fm.pop("skill_path", None); fm.pop("skill_sha", None)
+    # queueR274: claimed_head must ride the claim commit (plan_check binds it
+    # parent/grandparent of that commit); lane_wake never wrote it, so
+    # ASSET-PLAN noema R1 sealed BLOCKED. Stamp from SZ_HEAD_SHA (lane sync
+    # head) or git HEAD; absent both, pop — never a stale head.
+    _head = os.environ.get("SZ_HEAD_SHA", "").strip()
+    if not re.fullmatch(r"[0-9a-f]{40}", _head):
+        try:
+            import subprocess as _sp
+            _r = _sp.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10)
+            _head = _r.stdout.strip() if _r.returncode == 0 else ""
+        except Exception:
+            _head = ""
+    if re.fullmatch(r"[0-9a-f]{40}", _head): fm["claimed_head"] = _head
+    else: fm.pop("claimed_head", None)
     t = now(); fm["claimed_by"], fm["claimed_at"] = by, iso(t)
     fm["kill_at"] = iso(t + dt.timedelta(minutes=fm["kill_at_minutes"]))
     move(fm, "CLAIMED", f"by {by}"); write(p, fm, body); return fm
@@ -964,7 +978,9 @@ def selftest():
                     "target_files": ["plans/job_instances/SEALGATE/out.txt"],
                     "deliverables": [{"kind": "file", "path": "plans/job_instances/SEALGATE/out.txt", "check": "true"}],
                     "scope": {"unit": "sealgate"}})
-    readiness("/"); claim("SEALGATE", "w1")
+    readiness("/"); os.environ["SZ_HEAD_SHA"] = "b" * 40; claim("SEALGATE", "w1")
+    assert read(inst_path("SEALGATE"))[0].get("claimed_head") == "b" * 40; ok += 1  # queueR274 claim stamps claimed_head
+    del os.environ["SZ_HEAD_SHA"]
     ok += expect_fail(seal, "SEALGATE", "plans/job_instances/SEALGATE/out.txt")  # absent deliverable refused
     assert read(inst_path("SEALGATE"))[0]["lifecycle"] == "CLAIMED"; ok += 1  # refused seal leaves CLAIMED
     os.makedirs("plans/job_instances/SEALGATE", exist_ok=True)

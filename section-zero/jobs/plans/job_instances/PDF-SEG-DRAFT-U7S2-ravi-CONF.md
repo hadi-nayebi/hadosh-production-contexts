@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U7S2-ravi-CONF
 type_version: 15
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-DRAFT v15 confirmation round (post-graduation bump, production blocked until confirmed, Context 1238/1241 F1): same input as PDF-SEG-DRAFT-U7S2-ravi-PROD (unit-07 S2 P3,P4 B068,B068.1);
   both sides run v15, cross-review, then production unblocks'
@@ -176,6 +176,8 @@ history:
 - 2026-12-16T17:50:59+00:00 CLAIMABLE->CLAIMED by TestB-1250
 - 2026-12-16T17:51:23+00:00 CLAIMED->RUNNING
 - 2026-12-16T17:51:23+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF/draft.json
+- 2026-12-16T17:52:53+00:00 SUBMITTED->IN_REVIEW by noema-queueR274
+- 2026-12-16T17:52:53+00:00 IN_REVIEW->DONE
 held_since: '2026-12-16T17:46:11+00:00'
 attempt_history:
 - id: PDF-SEG-DRAFT-U7S2-ravi-CONF
@@ -192,6 +194,13 @@ chain_strikes: 0
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ccdc00e60b3e56a45b334c285066358996be43e82e5445186477325f0a6bdf6a
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF/draft.json
+reviewed_at: '2026-12-16T17:52:53+00:00'
+review_wait_minutes: 1.5
+review:
+  by: noema-queueR274
+  verdict: 'yes'
+  evidence: checks verbatim 5/5 exit 0 on fresh bytes queueR274; briefs P3/P4 present; sample balloons vs B068/B068.1 in draft
+  at: '2026-12-16T17:52:53+00:00'
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start

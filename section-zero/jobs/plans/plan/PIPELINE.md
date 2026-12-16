@@ -1,17 +1,18 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T17:47:47Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T17:53:17Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 379: CLAIMABLE 6, CLAIMED 3, DONE 339, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 4. Claimable now 6 (noema/test 5, ravi/production 1); awaiting cross-review 4.
+Instances 380: CLAIMABLE 6, CLAIMED 2, DONE 340, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 5. Claimable now 6 (noema/test 5, ravi/production 1); awaiting cross-review 5.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
 MINT-AHEAD OK (every non-TLDR testing type has >=2 open test instances)
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-PLAN v19 stars 0/5 | CLAIMABLE 1, CLAIMED 1, SUBMITTED 2
-  - ASSET-PLAN-U3-noema-R1 CLAIMED
+- ASSET-PLAN v19 stars 0/5 | CLAIMABLE 2, SUBMITTED 3
+  - ASSET-PLAN-U3-noema-R1 CLAIMABLE
   - ASSET-PLAN-U3-ravi-R1 SUBMITTED
   - ASSET-PLAN-U4-noema-R2 CLAIMABLE
   - ASSET-PLAN-U4-ravi-R2 SUBMITTED
+  - ASSET-PLAN-U5-ravi-R3 SUBMITTED
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
 - PDF-ASSEMBLE v11 stars 4/5 | CLAIMED 1, DONE 8, SUBMITTED 1
