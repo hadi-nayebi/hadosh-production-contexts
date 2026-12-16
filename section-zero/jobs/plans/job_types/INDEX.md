@@ -7,7 +7,7 @@ Do not edit by hand. Rebuild: `python3 build_index.py`. Check: `python3 build_in
 
 **By owner (writer):** Noema 53 · Ravi 48
 
-**Verdict now:** accept 93 · problems 3 · stale 5  ·  **Kind:** atomic 94 · composite 7
+**Verdict now:** accept 92 · problems 3 · stale 6  ·  **Kind:** atomic 94 · composite 7
 
 Verdict = latest review by the assigned reviewer: accept, problems, or stale (it reviewed an older version).
 Later = parked DO LATER findings in `_later/<TYPE>.md`.
@@ -97,7 +97,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [MG-RIG](asset/MG-RIG.md) | Parameterised rig (arrows, fan, sphere) from keyed standards | Noema | Ravi | atomic | 9 | PDF->assets | scene | 6 | accept (r7) | 1 |
 | [MG-EFFECT](asset/MG-EFFECT.md) | Effect preset pulse/halo/glow/mask | Noema | Ravi | atomic | 8 | PDF->assets | scene | 5 | accept (r7) | 1 |
 | [DATA-FIND](asset/DATA-FIND.md) | Find data/fact with source | Noema | Ravi | atomic | 6 | PDF->assets | beat | 7 | accept (r8) | 2 |
-| [ASSET-ADOPT](asset/ASSET-ADOPT.md) | Adopt a pre-existing live asset into the registry | Noema | Ravi | atomic | 5 | PDF->assets | unit | 4 | accept (r4) | 3 |
+| [ASSET-ADOPT](asset/ASSET-ADOPT.md) | Adopt a pre-existing live asset into the registry | Noema | Ravi | atomic | 5 | PDF->assets | unit | 5 | stale (r4) | 3 |
 
 ## ab (5)
 

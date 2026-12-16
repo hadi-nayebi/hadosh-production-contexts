@@ -88,7 +88,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U2-ravi-T1
 type_version: 4
-lifecycle: BLOCKED
+lifecycle: SUBMITTED
 held_on: 'diff_scope check exit 1: registry list append ptr /entries/0 not allowed vs may_create /entries/ADOPT-U2-APPROVED-PDF; entry+note checks pass 2/3'
 objective: 'ASSET-ADOPT v4 TEST round T1 per-side registry (r-1230/n-2251/n-2262 accept): adopt plans/context/units/unit-02-APPROVED-v5.pdf into TEST registry plans/context/assets/registry-test-ravi.json
   as ADOPT-U2-APPROVED-PDF; same pins both sides, Noema mints mirror into registry-test-noema.json; test entries never merge into canonical registry.json; CLAIMABLE lane pick, no hand run; sprint 1742'
@@ -124,8 +124,8 @@ claimed_at: '2026-12-16T22:48:05+00:00'
 maker_run: ''
 held_since: '2026-12-16T22:50:02+00:00'
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T22:55:26+00:00'
+own_minutes: 7.3
 attempts: 0
 registry_file: plans/context/assets/registry-test-ravi.json
 plan_row: ADOPT-U2-APPROVED-PDF
@@ -148,7 +148,11 @@ history:
 - 2026-12-16T22:47:56+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T22:48:05+00:00 CLAIMABLE->CLAIMED by TestB-1746
 - '2026-12-16T22:50:02+00:00 CLAIMED->BLOCKED diff_scope check exit 1: registry list append ptr /entries/0 not allowed vs may_create /entries/ADOPT-U2-APPROVED-PDF; entry+note checks pass 2/3'
-kill_at: '2026-12-16T22:58:05+00:00'
+- 2026-12-16T22:55:25+00:00 BLOCKED->RUNNING sprint1751 engine diff_scope id-pairing fix TLDR-1751a; checks rerun exit 0
+- 2026-12-16T22:55:26+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-ravi.json
+kill_at: '2026-12-16T23:03:28+00:00'
+paused_minutes: 5.4
+seal_output: plans/context/assets/registry-test-ravi.json
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

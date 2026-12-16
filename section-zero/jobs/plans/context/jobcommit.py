@@ -1035,6 +1035,7 @@ ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^job_instances/[^/]+\.md$'),
               re.compile(r'^job_instances/[^/]+/(?!instance\.md$)[A-Za-z0-9_./-]+\.(?:json|md|txt)$'),  # 2350 F2: instance deliverable rowless; txt = briefs/prompts (0100 F3: .txt briefs broke rowless, fell into phantom self-mint)
               re.compile(r'^hq/inbox_ravi/[A-Za-z0-9_.-]+-submit\.md$'),  # 2350 F2: submit note rowless
+              re.compile(r'^context/assets/registry(-test-(ravi|noema))?\.json$'),  # MAIN-1743a: asset registry + per-side test copies (r-1230/n-2251) are job-system state; seed/entry commits refused rowless without this
               re.compile(r'^(?!jobs/|job_instances/|context/B\d)[A-Za-z0-9_./-]+\.py$'))
 
 
@@ -1091,6 +1092,10 @@ def test_rowless():
          and not rowless_ok(['hq/OTHER.jsonl']))
     case('instance stamp allowed', rowless_ok(['job_instances/X-1.md',
                                                'context/jobcommit.py']))
+    case('registry + test copies allowed, other context json refused', rowless_ok(
+        ['context/assets/registry.json','context/assets/registry-test-ravi.json',
+         'context/assets/registry-test-noema.json','job_instances/X-1.md'])
+        and not rowless_ok(['context/assets/other.json']))
     case('glossary refresh allowed, other plan json refused', rowless_ok(
         ['plan/glossary.json','plan/GLOSSARY.md','plan/WORKFLOW_SPEC.md'])
         and not rowless_ok(['plan/deviation_queue.json']))
