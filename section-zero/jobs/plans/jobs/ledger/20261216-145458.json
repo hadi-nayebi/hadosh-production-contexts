@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-1450",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1446-resp.md",
+   "hq/lane_tldr/TestB/20261216-1446-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1446 calibration",
+  "enqueued_at": 1797450839.25964
+ },
+ {
+  "job_id": "CLAIM-TestB-1452",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U2-ravi-R12.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-PLAN-U2-ravi-R12 by TestB-1452 before work",
+  "enqueued_at": 1797450883.7303152
+ }
+]
