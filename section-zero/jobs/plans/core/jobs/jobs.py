@@ -332,6 +332,21 @@ def mint(tid, fill):
                     if k in kv and v != kv[k]:
                         raise SystemExit(f"mint {tid}: fill {k}={v!r} differs from standards {k}={kv[k]!r} — standards are the one source (r-984 F1)")
             break
+    # queueR253 (U14S1/S2 BLOCKED): transcript_sha minted as plain sha1 of
+    # the file bytes while the deliverable check compares `git hash-object`
+    # (blob form) — seal impossible, found only after claim. A *_sha fill
+    # whose sibling path fill names an existing file must be the blob form;
+    # the plain-sha1 form refuses at mint naming both.
+    import hashlib as _hl253
+    for src in (fill, fill.get("resolve") or {}):
+        for k, v in src.items():
+            if k.endswith("_sha") and isinstance(v, str) and re.fullmatch(r"[0-9a-f]{40}", v):
+                sib = src.get(k[:-4]) or fill.get(k[:-4])
+                if isinstance(sib, str) and os.path.isfile(sib):
+                    data = open(sib, "rb").read()
+                    if v == _hl253.sha1(data).hexdigest():
+                        blob = _hl253.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+                        raise SystemExit(f"mint {tid}: {k}={v} is plain sha1 of {sib} — checks compare git blob form {blob}; refill with the blob sha (queueR253)")
     if tfm.get("subgroup", "").startswith("containers") is False and tfm.get("kind") == "atomic" and not (fill.get("target_paths") or fill.get("may_create_paths")) and any(f.endswith(".json") for f in fill["target_files"]):
         raise SystemExit(f"mint {tid}: JSON target without target_paths/may_create_paths")
     fm = dict(tfm)
@@ -676,6 +691,10 @@ def selftest():
     ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "lead_inbox": "plans/hq/inbox_ravi"})  # n-1951 path lead_inbox refused
     ok += expect_fail(mint, "T-FILL", {"instance_id": "BADNOTE", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["plans/hq/inbox_ravi/BADNOTE-submit.md"], "deliverables": [{"kind": "hq_note", "path": "plans/hq/inbox_ravi/BADNOTE-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/ravi/BADNOTE-submit.md --instance BADNOTE --keys result"}]})  # queueR207 check/target inbox mismatch refused
     _gn = mint("T-FILL", {"instance_id": "GOODNOTE", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["plans/hq/inbox_ravi/GOODNOTE-submit.md"], "deliverables": [{"kind": "hq_note", "path": "plans/hq/inbox_ravi/GOODNOTE-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/GOODNOTE-submit.md --instance GOODNOTE --keys result"}]}); assert _gn == "GOODNOTE"; ok += 1  # queueR207 matching note path mints
+    _tp = os.path.join(d, "src", "t.md"); _tb = open(_tp, "rb").read()
+    import hashlib as _h253
+    ok += expect_fail(mint, "T-FILL", {"instance_id": "PLAINSHA", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "transcript": _tp, "transcript_sha": _h253.sha1(_tb).hexdigest()})  # queueR253 plain-sha1 *_sha refused
+    assert mint("T-FILL", {"instance_id": "BLOBSHA", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "transcript": _tp, "transcript_sha": _h253.sha1(b"blob %d\0" % len(_tb) + _tb).hexdigest()}) == "BLOBSHA"; ok += 1  # blob form mints
     write(os.path.join(TYPES, "json", "T-DECL.md"), {"type_id": "T-DECL", "version": 1, "kind": "atomic", "subgroup": "audio-line",
           "default_lane": "context", "side_chats": ["context"], "estimated_minutes": 8,
           "instance_fill": ["objective", "source", "target_files", "panel_ids", "lead_inbox"]}, "# body\n")

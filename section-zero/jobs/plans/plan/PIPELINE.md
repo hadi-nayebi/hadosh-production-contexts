@@ -1,13 +1,13 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T15:16:55Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T15:20:50Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 336: BLOCKED 2, CLAIMABLE 24, CLAIMED 2, DONE 281, HELD 8, INVALIDATED 13, REJECTED 6. Claimable now 24 (noema/production 24); awaiting cross-review 0.
+Instances 336: BLOCKED 2, CLAIMABLE 24, CLAIMED 1, DONE 281, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 1. Claimable now 24 (noema/production 24); awaiting cross-review 1.
 
 ## TESTING (in star rounds, not graduated)
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-ASSEMBLE v10 stars 0/5 | CLAIMED 1, DONE 1
-  - PDF-ASSEMBLE-U12-noema-R1 CLAIMED
+- PDF-ASSEMBLE v10 stars 0/5 | DONE 1, SUBMITTED 1
+  - PDF-ASSEMBLE-U12-noema-R1 SUBMITTED
 
 ## GRADUATED (production instances minted for this video)
 
