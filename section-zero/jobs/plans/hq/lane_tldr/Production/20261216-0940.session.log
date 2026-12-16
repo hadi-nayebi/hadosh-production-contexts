@@ -1,0 +1,17 @@
+session_id: prod-0940-1797432010
+09:40:03 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-TLDR v11; prev 0935 resp present
+09:40:03 step 1 EXIT 0 head 777391eeb6c3
+09:40:17 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0940 --side ravi --run-kind production --claim
+09:40:41 step 2 EXIT 0 claimed PDF-PANEL-IMAGE-U10S6P24-ravi-PROD kill 14:50:31Z
+09:40:52 step 3 RUN read history files + instance/brief/prompt P24
+09:41:03 step 3 EXIT 0 brief single full-frame vast glowing pieces, centre stronger, no text/split; avoid U8S3P4 split U8S3P5 off-brief
+09:41:03 DECIDE generate verbatim prompt 1920x1080 attempt 1
+09:41:03 step 4 RUN media.image_gen verbatim prompt 1920x1080
+09:41:48 step 4 EXIT 0 P24.png viewed single vast ordered field centre warm piece no text/split; provenance+submit written
+09:42:02 step 5 RUN 3 deliverable checks
+09:42:12 step 5 EXIT 0 checks 3/3
+09:42:12 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U10S6P24-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U10S6P24-ravi-PROD/P24.png
+09:42:30 step 6 EXIT 0 SUBMITTED own 1.7
+09:42:30 step 7 RUN write TLDR 20261216-0940.md + OPS checks
+09:42:57 step 7 EXIT 0 OPS checks 2/2, total 5/5
+09:42:57 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0940 ... --files instance png provenance submit TLDR sessionlog --author ravi
