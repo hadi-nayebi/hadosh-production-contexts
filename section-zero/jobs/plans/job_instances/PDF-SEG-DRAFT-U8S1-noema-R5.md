@@ -104,7 +104,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U8S1-noema-R5
 type_version: 14
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Job 3 round 5 (star 5/5 graduation attempt) on PDF-SEG-DRAFT v14: draft Unit 8 S1 panels P1-P2 (B079.1-B079.2) on Ravi DONE segments + Noema DONE context pack (same canonical input both sides,
   Purpose claim present), vary-input; purpose verbatim from context-pack claim; noema side, lane picks CLAIMABLE'
@@ -139,8 +139,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-0141
+claimed_at: '2026-12-16T06:43:15+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -151,7 +151,8 @@ priority: 20
 history:
 - 2026-12-16T06:18:59+00:00 PLANNED->PENDING minted
 - 2026-12-16T06:19:03+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T06:43:15+00:00 CLAIMABLE->CLAIMED by Execute-0141
+kill_at: '2026-12-16T07:03:15+00:00'
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start
