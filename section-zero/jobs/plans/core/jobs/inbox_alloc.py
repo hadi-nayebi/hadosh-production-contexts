@@ -6,7 +6,7 @@ so the number is computed in code from a named input, never eyeballed.
 
   inbox_alloc.py reserve --lead noema|ravi --slug <slug>
                          [--tree-file tree.json | --names-file FILE]
-                         [--id N]
+                         [--id N] [--lock-out DIR]
       Print the allocated note path, e.g.
       plans/hq/inbox_noema/n-1905-queueR54.md  (single stdout line).
       Next id = max(existing numeric ids for that lead) + 1. Gaps are NOT
@@ -35,6 +35,17 @@ This allocates a number from the input it is given; it cannot see a head
 newer than that input, so feed it a fresh tree/names list and land the note
 in the same commit batch (create-only files make a late collision visible,
 and commit_check / the next allocation then skip past it).
+
+Reserve lock (queueR152, duplicate n-2024): --lock-out DIR also writes
+DIR/plans/hq/inbox_<lead>/_alloc/<n|r>-<id>.lock (O_EXCL: an existing lock
+file refuses exit 3) to land in the SAME commit as the note. The lock path
+is a pure function of lead+id, so two streams allocating the same id from
+the same head produce the same path: batch_gate refuses an alloc lock
+already in the tree (create-only, like owner resp), and this allocator
+counts lock paths in its input as existing ids, so a lock that landed
+ahead of its note still reserves the number. Without --lock-out behaviour
+is unchanged; pairing (note must carry its lock) switches on after one
+round both sides, like claim.py --require-claim.
 """
 import json, os, re, sys, tempfile
 
@@ -47,12 +58,21 @@ def id_pattern(lead):
     return re.compile(rf"{LEADS[lead]}-(\d+)(?:-.*)?\.md\Z")
 
 
+def lock_pattern(lead):
+    return re.compile(rf"{LEADS[lead]}-(\d+)\.lock\Z")
+
+
+def lock_path(lead, nid):
+    return f"plans/hq/inbox_{lead}/_alloc/{LEADS[lead]}-{nid}.lock"
+
+
 def existing(names, lead):
-    """(set of numeric ids, set of basenames) for this lead from raw names/paths."""
-    pat, ids, files = id_pattern(lead), set(), set()
+    """(set of numeric ids, set of basenames) for this lead from raw names/paths.
+    Alloc-lock basenames count as existing ids (queueR152)."""
+    pat, lpat, ids, files = id_pattern(lead), lock_pattern(lead), set(), set()
     for raw in names:
         base = os.path.basename(str(raw).strip())
-        m = pat.match(base)
+        m = pat.match(base) or lpat.match(base)
         if m:
             ids.add(int(m.group(1)))
             files.add(base)
@@ -109,7 +129,7 @@ def names_from_tree(path, lead):
         entries = entries.get("tree", entries.get("entries", []))
     if not isinstance(entries, list):
         raise ValueError("tree file: no entries/tree list")
-    marker = f"/hq/inbox_{lead}/"
+    marker = f"/hq/inbox_{lead}/"  # _alloc locks live under it, included
     out = []
     for e in entries:
         p = e.get("path", "") if isinstance(e, dict) else str(e)
@@ -128,7 +148,11 @@ def names_from_local_dir(lead):
     if not os.path.isdir(d):
         raise FileNotFoundError(f"local inbox dir not found: {d} "
                                 "(pass --tree-file or --names-file)")
-    return os.listdir(d)
+    names = os.listdir(d)
+    alloc = os.path.join(d, "_alloc")
+    if os.path.isdir(alloc):
+        names += os.listdir(alloc)
+    return names
 
 
 def reserve(opts):
@@ -153,6 +177,22 @@ def reserve(opts):
     except (OSError, ValueError) as e:
         print(f"REFUSED cannot read inbox names: {e}", file=sys.stderr); return 2
     code, path = allocate(lead, slug, names, want_id)
+    if code == 0 and opts.get("--lock-out"):
+        nid = int(re.search(r"-(\d+)-", path).group(1))
+        lp = lock_path(lead, nid)
+        dest = os.path.join(opts["--lock-out"], lp)
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        try:
+            fd = os.open(dest, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            print(f"REFUSED alloc lock already exists: {lp} "
+                  f"(id {LEADS[lead]}-{nid} reserved by another stream)",
+                  file=sys.stderr)
+            return 3
+        with os.fdopen(fd, "w") as f:
+            f.write(f"lead: {lead}\nid: {LEADS[lead]}-{nid}\n"
+                    f"slug: {slug}\nnote: {path}\n")
+        print(f"lock: {lp}", file=sys.stderr)
     if code == 0:
         print(path)
     return code
@@ -199,6 +239,16 @@ def selftest():
         ("bad lead refused exit 2", run("execute", "x", [])[0] == 2),
         ("bad --id refused exit 2", run("noema", "x", [], 0)[0] == 2),
     ]
+    cases += [
+        ("alloc lock counts as existing id: lock 9 -> 10",
+         run("noema", "x", ["plans/hq/inbox_noema/_alloc/n-9.lock"])
+         == (0, "plans/hq/inbox_noema/n-10-x.md")),
+        ("alloc lock id reuse refused exit 3 (--id)",
+         run("noema", "x", ["n-9.lock"], 9)[0] == 3),
+        ("other lead lock ignored",
+         run("noema", "x", ["r-99.lock", "n-3-a.md"])
+         == (0, "plans/hq/inbox_noema/n-4-x.md")),
+    ]
     with tempfile.TemporaryDirectory() as d:
         tree = os.path.join(d, "tree.json")
         with open(tree, "w") as f:
@@ -237,6 +287,14 @@ def selftest():
                 ("CLI missing names file refused exit 2",
                  reserve({"--lead": "noema", "--slug": "x",
                           "--names-file": os.path.join(d, "nope.txt")}) == 2),
+                ("CLI --lock-out writes lock, second reserve same id exit 3",
+                 reserve({"--lead": "noema", "--slug": "queueR152",
+                          "--names-file": names, "--lock-out": d}) == 0
+                 and os.path.exists(os.path.join(
+                     d, "plans/hq/inbox_noema/_alloc/n-1.lock"))
+                 and reserve({"--lead": "noema", "--slug": "other",
+                              "--names-file": names, "--lock-out": d,
+                              "--id": "1"}) == 3),
                 ("CLI non-integer --id refused exit 2",
                  reserve({"--lead": "noema", "--slug": "x", "--id": "1905x",
                           "--names-file": names}) == 2),

@@ -21,6 +21,9 @@ refused outright (existence unproven = not create-only-safe).
 import json, re, sys
 
 RESP_RX = re.compile(r"(^|/)job_types/_reviews/[^/]+-(noema|ravi)-resp\d+\.md$")
+# queueR152: alloc lock path is a pure function of lead+id; create-only like
+# resp, so two streams allocating the same id from one head collide here.
+ALLOC_RX = re.compile(r"(^|/)hq/inbox_(noema|ravi)/_alloc/[nr]-\d+\.lock$")
 
 def validate(paths, existing=None):
     errs = []
@@ -36,6 +39,11 @@ def validate(paths, existing=None):
                 errs.append(f"resp create-only unproven (no tree given): {p}")
             elif p in existing:
                 errs.append(f"resp already exists, create-only (file resp<N+1>): {p}")
+        if ALLOC_RX.search(p):
+            if existing is None:
+                errs.append(f"alloc lock create-only unproven (no tree given): {p}")
+            elif p in existing:
+                errs.append(f"alloc lock already exists, id reserved by another stream (re-allocate): {p}")
     return errs
 
 def existing_from(tree):
@@ -57,7 +65,11 @@ def selftest():
     assert validate([resp.replace("resp7", "resp8")], {resp}) == []; ok += 1  # new round ok
     review = "section-zero/jobs/plans/job_types/_reviews/JSON-CHECK-ravi-r8.md"
     assert validate([review], {review}) == []; ok += 1                   # reviews not resp-gated
-    print(f"batch_gate selftest {ok}/9 PASS"); return 0
+    lock = "section-zero/jobs/plans/hq/inbox_noema/_alloc/n-2028.lock"
+    assert validate([lock], {"section-zero/other.md"}) == []; ok += 1   # fresh lock ok
+    assert validate([lock], {lock}); ok += 1                            # lock collision
+    assert validate([lock], None); ok += 1                              # lock, no tree
+    print(f"batch_gate selftest {ok}/12 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
