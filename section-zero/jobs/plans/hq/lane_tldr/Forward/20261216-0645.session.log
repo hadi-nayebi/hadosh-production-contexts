@@ -1,0 +1,12 @@
+session_id: worker-forward-0645-e1cbf884
+RUN cp repo from forward-20261216-0639 exit 1 ownership-only, files present
+RUN sync.py fresh head edfe40d76561e8cdddf5e67640a017fe92b8cf47 fetch 253 blobs exit 0; five sync-set files present
+DECIDE fresh types OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v9, Forward builder max_claimed 1; previous 0639 no resp, one wake outstanding, pick allowed
+RUN lane_wake.py --lane Forward --worker Forward-0645 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U11S1P3-noema-PROD kill 07:01 EST
+RUN history files read (U11S1P2, U6S4P10, TestB 0634, TestB 0638 pair, _later/PDF-PANEL-IMAGE) exit 0
+RUN media.image_gen prompt verbatim 1920x1080 seed 16f3bc45-b92d-4c56-9fb4-b1943814f0ea exit 0; converted webp to P3.png; pixels viewed fit brief no text
+DECIDE seal: provenance+submit note written, prompt_sha/image_sha full-match
+RUN deliverable checks 1 dims/content/still-ext exit 0; 2 jq+record-sha-full x2+provenance+awk tokens exit 0; 3 note PASS exit 0
+RUN jobs.py seal PDF-PANEL-IMAGE-U11S1P3-noema-PROD exit 0 SUBMITTED own 1.5
+DECIDE TLDR+log written, one commit instance+P3.png+provenance+note+TLDR+log, read back at remote head
+RUN OPS-LANE-TLDR v11 deliverable checks exit 0
