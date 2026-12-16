@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-0407b",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-0407b.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "land P3 R6 seal whole: P3.png+provenance (split-seal fix, n-2070)",
+  "enqueued_at": 1797412037.9259708
+ },
+ {
+  "job_id": "SWEEP-0411",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0405-resp.md",
+   "hq/lane_tldr/Production/20261216-0405-resp.md",
+   "hq/team_ravi/context-20261216-0409__context__0409.md",
+   "hq/team_ravi/production-20261216-0409__production__0409.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
