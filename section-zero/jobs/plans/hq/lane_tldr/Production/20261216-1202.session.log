@@ -1,0 +1,25 @@
+session_id: prod-worker-1202-1447506b
+12:02:29 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:02:30 step 1 EXIT 0 fresh fetch
+12:02:34 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1202 --side ravi --run-kind production --claim
+12:02:53 step 2 EXIT 0 lane_wake output in scratch/prod-1202-wake.txt
+12:02:56 step 3 RUN cat instance + history files + draft + prior pages
+12:03:05 step 3 EXIT 0 history+draft+prior pages+provenance read
+12:03:05 step 4 RUN git hash-object source pins
+12:03:15 step 4 EXIT 0 sha256 pins match; UNCLEAR lettering check git hash-object vs 64hex pin
+12:03:15 DECIDE build pages.json verbatim, run checks, seal per result; no hand-edit instance
+12:03:44 step 5 RUN python3 build pages.json from draft+provenance shas
+12:03:44 step 5 EXIT 0 pages.json written
+12:03:58 step 6 RUN write submit note + run 4 deliverable checks
+12:04:03 step 6 EXIT 0 checks run (see TLDR findings)
+12:04:07 step 7 RUN isolate lettering: verbatim + axis_labels + sha256 transcript
+12:04:07 step 7 EXIT 0 verbatim+axis pass, git-hash test fails as minted
+12:04:07 BLOCKED lettering check transcript_sha form [L:mint]
+12:04:19 step 8 RUN python3 plans/core/jobs/jobs.py state PDF-SEG-IMAGE-U13S7-ravi-PROD BLOCKED --note <transcript_sha form>
+12:04:19 step 8 EXIT 0 BLOCKED sealed via engine
+12:04:31 step 9 RUN write TLDR + OPS-LANE-TLDR v11 checks
+12:04:31 step 9 EXIT 0 TLDR checks run
+12:04:39 step 9 RUN rerun TLDR checks via jobs.read parser (yaml split failed)
+12:04:39 step 9 EXIT 0 TLDR v11 checks done
+12:04:47 step 10 RUN python3 plans/context/jobcommit.py TLDR-P1202 <what> --files instance pages submit TLDR log --author ravi
+12:04:49 step 10 EXIT 0 jobcommit done

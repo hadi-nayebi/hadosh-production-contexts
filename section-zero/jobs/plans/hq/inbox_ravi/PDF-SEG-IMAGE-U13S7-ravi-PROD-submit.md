@@ -1,0 +1,2 @@
+instance: PDF-SEG-IMAGE-U13S7-ravi-PROD
+result: BLOCKED at lettering check — pages.json built (S7, P15+P16 page 1, 4 balloons verbatim bold small job/learn/Five thousand years/Twelve thousand dimensions, axis_labels [] both, silent []), but minted lettering check compares git hash-object (40-hex blob 488d3f029de7db0a78ede58e71da295b69a67f91) to transcript_sha 891091586b0b068682b802edec3de8a8dee53aabd6b800b49771fd1f278d3d3f (64-hex sha256 of same file, verified); check cannot pass as minted, instance not hand-edited

@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "TLDR-P1202",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-IMAGE-U13S7-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-1202.md",
+   "hq/lane_tldr/Production/20261216-1202.session.log",
+   "job_instances/PDF-SEG-IMAGE-U13S7-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U13S7-ravi-PROD/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 110,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1202 PDF-SEG-IMAGE-U13S7-ravi-PROD BLOCKED lettering transcript_sha mint form",
+  "enqueued_at": 1797440689.853257
+ },
+ {
+  "job_id": "TLDR-1204",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1201-resp.md",
+   "hq/lane_tldr/TestB/20261216-1201-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1201 U8 blocked",
+  "enqueued_at": 1797440710.084168
+ },
+ {
+  "job_id": "TLDR-1202b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U13S5-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 176,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-SEG-IMAGE-U13S5-ravi-PROD CLAIMABLE (P11+P12 DONE, production)",
+  "enqueued_at": 1797440714.4376426
+ },
+ {
+  "job_id": "TLDR-1202",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1202-resp.md",
+   "hq/lane_tldr/Context/20261216-1202-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1202 blocked",
+  "enqueued_at": 1797440715.4357455
+ },
+ {
+  "job_id": "SYNC-MERGE-1205",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]
