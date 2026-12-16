@@ -1,0 +1,11 @@
+session_id: exec-1225-aed20f64eb80
+RUN refresh.py base 88ad14579da1e6b322f9eb151f6d7eeb35999590 exit 0 head 0b85162ac33a6d5b9fa605947865cf4e13d531e7 fetched 32 files
+RUN grep types OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes.noema.yaml Execute=builder exit 0
+RUN sync-set verify five files present HQ.json 2108392 bytes exit 0
+DECIDE previous 1219 resp present decision accept, no missing-response block
+RUN lane_wake.py --lane Execute --worker Execute-1225 --side noema --claim exit 3 NONE claimable; killed none unlocked 0 running own none blocked own none; review-instead 5 SUBMITTED listed
+DECIDE picked none, mint-ahead gap for noema builder; 2 CLAIMABLE are side:ravi reviewer, never pick
+RUN census grep lifecycle exit 0 DONE 323 SUBMITTED 11 CLAIMED 2 CLAIMABLE 2 HELD 8 INVALIDATED 13 REJECTED 6
+RUN OPS-LANE-TLDR v11 deliverable check on 20261216-1225.md (see check step)
+RUN v11 deliverable checks tldr+instance exit 0
+DECIDE commit TLDR+log one commit, readback at head
