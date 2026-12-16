@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U14S1P1-ravi-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P1 image for Unit 14 S1 from DONE PDF-SEG-DRAFT-U14S1-ravi-PROD draft; graduated type, mint-ahead tldr0944 (D24 depth, ravi claimable drained to 0 as lanes finished
   U10 panels); collage wording fixed upstream single full-frame before mint; CLAIMABLE lane pick, not a star round; not shown to Hadi before Unit 6 stamped
@@ -134,10 +134,19 @@ history:
 - 2026-12-16T14:48:39+00:00 CLAIMABLE->CLAIMED by Context-0947
 - 2026-12-16T14:50:01+00:00 CLAIMED->RUNNING
 - 2026-12-16T14:50:01+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U14S1P1-ravi-PROD/P1.png
+- 2026-12-16T14:52:01+00:00 SUBMITTED->IN_REVIEW by Production-agent
+- 2026-12-16T14:52:01+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T14:58:39+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U14S1P1-ravi-PROD/P1.png
+reviewed_at: '2026-12-16T14:52:01+00:00'
+review_wait_minutes: 2.0
+review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: backlog review
+  at: '2026-12-16T14:52:01+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

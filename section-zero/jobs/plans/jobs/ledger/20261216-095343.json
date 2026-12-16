@@ -1,0 +1,84 @@
+[
+ {
+  "job_id": "TLDR-0947",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0947-resp.md",
+   "hq/lane_tldr/Context/20261216-0947-resp.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U14S1P1-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Context lane response 0947 accept",
+  "enqueued_at": 1797432709.1150603
+ },
+ {
+  "job_id": "CLAIM-Production-0950",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U14S2P5-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U14S2P5-ravi-PROD by Production-0950 before work",
+  "enqueued_at": 1797432771.2876554
+ },
+ {
+  "job_id": "TLDR-0952",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0949-resp.md",
+   "hq/lane_tldr/TestB/20261216-0949-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0949 U14 panel3",
+  "enqueued_at": 1797432777.7421653
+ },
+ {
+  "job_id": "CLAIM-TestB-0952",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U14S3P6-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U14S3P6-ravi-PROD by TestB-0952 before work",
+  "enqueued_at": 1797432806.5961425
+ },
+ {
+  "job_id": "SWEEP-0953",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-0951__context__0951.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 14 drifted text files"
+ }
+]
