@@ -1,0 +1,16 @@
+session_id: exec1319-f324605952a1
+RUN read skill multi_agent_video_studio exit 0
+RUN probe.py API exit 0 head c27fd287eba96c1ae3663496ca7c39149e2ac035 types OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes Execute=builder sync-set five present previous 1316 TLDR+resp present
+DECIDE replace blocked full-copy sync route with hardlink text subset + API compare refresh, break hardlinks in job_instances/context before writes
+RUN sync.py exit 0 linked 12197 compare 60 ahead 274 files fetched 168 skipped 1 sync-set five local true
+RUN lane_wake.py --lane Execute --worker Execute-1319 --side noema --claim exit 6 CLAIM-COMMIT FAILED PDF-LEGIBILITY-U14-noema-R3C jobcommit path defect
+BLOCKED jobcommit hardcoded polish root refused claim commit; instance claimed locally only
+DECIDE land same claim via gh helper with remote CLAIMABLE side:noema guard, never reactivate
+RUN push.py claim exit 0 LANDED c99f9e90686fb1f1fb4c35e790f99ece6548210c readback byte-identical
+RUN fetch_sources.py exit 0 pdf sha256 matches pin record blob matches pin
+RUN pdftoppm render 4 pages 390px exit 0; pdffonts DejaVuSans; text operators caption 8pt = 5.24px normalised 14.5 below 36
+DECIDE checklist fail 10/10 rule V22 fix PDF-ASSEMBLE measure_method text-operators
+RUN 5 instance deliverable checks verbatim exit 0 all
+RUN jobs.py seal exit 0 SUBMITTED own 3.0 min
+RUN OPS-LANE-TLDR v11 deliverable checks exit 0 (see write_tldr output)
+DECIDE seal commit instance+checklist+renders+note+TLDR+log via gh helper with readback

@@ -97,7 +97,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U14-noema-R3C
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY test on unit-14 assembled PDF at v12 (supersedes PDF-LEGIBILITY-U14-noema-R3B v11 CLAIMABLE, invalidated watchdog1308: v11 checklist has no measure_method, so a raster/anchor PDF
   cannot be judged and the method claim is unbound, r-1079); min_caption_px 36 raw 1080p pin normalised in check, source = STANDARDS.draft.json V22 label_min_px proposed (not Hadi-stamped, named per v12
@@ -145,8 +145,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Execute-1319
 claimed_at: '2026-12-16T18:26:54+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T18:29:53+00:00'
+own_minutes: 3.0
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -199,8 +199,11 @@ history:
 - 2026-12-16T18:12:19+00:00 PLANNED->PENDING minted
 - 2026-12-16T18:12:30+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T18:26:54+00:00 CLAIMABLE->CLAIMED by Execute-1319
+- 2026-12-16T18:29:53+00:00 CLAIMED->RUNNING
+- 2026-12-16T18:29:53+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-1319/repo/section-zero/jobs/plans/job_instances/PDF-LEGIBILITY-U14-noema-R3C/checklist.json
 kill_at: '2026-12-16T18:36:54+00:00'
 claimed_head: c27fd287eba96c1ae3663496ca7c39149e2ac035
+seal_output: /home/hatch/workspace/lane-execute-1319/repo/section-zero/jobs/plans/job_instances/PDF-LEGIBILITY-U14-noema-R3C/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
