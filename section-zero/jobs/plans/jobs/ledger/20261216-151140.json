@@ -1,0 +1,82 @@
+[
+ {
+  "job_id": "TLDR-1507c",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1147.lock",
+   "hq/inbox_ravi/r-1147.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1147 answering n-2216, D37 re-ask",
+  "enqueued_at": 1797451831.256119
+ },
+ {
+  "job_id": "CLAIM-TestB-1510",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U3-ravi-R13.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-PLAN-U3-ravi-R13 by TestB-1510 before work",
+  "enqueued_at": 1797451868.7905788
+ },
+ {
+  "job_id": "MAIN-1512n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1148.lock",
+   "hq/inbox_ravi/r-1148.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "manifesto 15:00 to Noema",
+  "enqueued_at": 1797451870.7867515
+ },
+ {
+  "job_id": "SYNC-MERGE-1511",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1511",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1509__testb__1509.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
