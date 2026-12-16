@@ -1,0 +1,31 @@
+[
+ {
+  "job_id": "FR3-PDF-SEG-DRAFT-U6S1-RAVI",
+  "author": "ravi",
+  "files": [
+   "context/reports/FR3-PDF-SEG-DRAFT-U6S1-RAVI.md",
+   "core/jobs/jobs.py",
+   "hq/inbox_ravi/PDF-SEG-DRAFT-U6S1-ravi-submit.md",
+   "hq/inbox_ravi/r-887.md",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi.md",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi/briefs/P1.txt",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi/briefs/P2.txt",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi/draft.json",
+   "jobs/ctx/69582.md"
+  ],
+  "deletes": [],
+  "lines_added": 209,
+  "lines_removed": 1,
+  "beat_bytes": {
+   "FR3-PDF-SEG-DRAFT-U6S1-RAVI.md": [
+    0,
+    1616
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "PDF-SEG-DRAFT-U6S1-ravi draft SUBMITTED 5/5 checks; engine TOKEN_RE identifier fix",
+  "enqueued_at": 1797386205.8702328
+ }
+]

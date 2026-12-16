@@ -1,0 +1,154 @@
+---
+type_id: PDF-SEG-DRAFT
+title: Segment draft layout+balloons+effects
+group: pdf
+subgroup: production
+version: 5
+status: draft-for-review
+kind: atomic
+children: []
+owner: lane
+role: builder
+default_lane: builder
+ready_when: depends_on PDF-SEG-CONTEXT instance DONE at source sha; context pack header unit/segment equals scope unit/segment; segments_file segment <segment> beats equal beat_ids fill (mint derives beat_ids
+  from segments_file, never free); locked transcript present at transcript_sha
+pick_when: lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope
+do_not_pick_when: held_on input missing, frozen span, maker would review own work
+filter_tags:
+- pdf
+- forward
+- transcript-or-pdf-ready
+side_chats:
+- builder
+- reviewer
+inputs:
+- PDF-SEG-CONTEXT instance DONE at sha
+- context pack at sha
+- locked transcript at sha
+output: draft file with panel-beat map covering every segment beat exactly once (bound to segments_file segment and context pack header), unique panel_id per panel, panel count at most max_panels fill,
+  balloons as {panel_id,text} objects naming their own panel, at most the injected visual-standard maximum and verbatim in the transcript pinned by transcript_sha, effect annotation, panel_brief, and per-panel
+  brief_file <brief_dir>/<panel_id>.txt carrying panel_id + prompt_file <brief_dir>/<panel_id>.prompt.txt as exact tokens (producer output for PDF-PANEL-IMAGE; balloon shape for PDF-SEG-IMAGE)
+estimated_minutes: 9
+size_bucket: 10
+kill_at_minutes: 20
+reviewer: non-maker
+review_method: sample 5 panels from the draft (not the report), check panel_id/brief/balloon words against transcript; pass only if <=1/5 wrong, with evidence
+film_or_system: film
+skills_to_load: []
+standards_groups:
+- transcript
+- visual
+instance_fill:
+- objective
+- source
+- scope
+- target_files
+- target_paths
+- draft_file
+- beat_ids
+- transcript
+- transcript_sha
+- context_pack
+- segments_file
+- unit
+- segment
+- brief_dir
+- max_balloons
+- max_panels
+- lead_inbox
+compartment: segment
+info_flow: transcript->PDF
+deliverables:
+- kind: panel_beat_map
+  path: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi/draft.json
+  check: 'jq -e --argjson ids ''["B057", "B058", "B059"]'' ''[.panels[].beat_ids[]]|sort==($ids|sort)'' plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi/draft.json && jq -e --arg seg S1 --argjson ids ''["B057",
+    "B058", "B059"]'' ''([.segments[]|select(.id==$seg)]|length)==1 and (([.segments[]|select(.id==$seg)][0].beats|sort)==($ids|sort))'' plans/job_instances/PDF-SEGMENT-U6-ravi/segments.json && grep -qx
+    ''unit: unit-06'' plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-r2/context_pack.md && grep -qx ''segment: S1'' plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-r2/context_pack.md'
+- kind: balloons_effects_briefs
+  path: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi/draft.json
+  check: jq -e --argjson max 2 --argjson maxp 2 --arg bd plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi/briefs '(.panels|length)>0 and (.panels|length)<=$maxp and (([.panels[].panel_id]|length)==([.panels[].panel_id]|unique|length))
+    and ([.panels[]|select((.panel_id|type)!="string" or (.panel_id|length)==0 or (.balloons|type)!="array" or (.balloons|length)>$max or (.effect|type)!="string" or (.effect|length)==0 or (.panel_brief|type)!="string"
+    or (.panel_brief|length)==0 or .brief_file!=($bd+"/"+.panel_id+".txt") or .prompt_file!=($bd+"/"+.panel_id+".prompt.txt"))]|length==0) and ([.panels[]|.panel_id as $pid|.balloons[]|select((type!="object")
+    or (.panel_id!=$pid) or ((.text|type)!="string") or ((.text|length)==0))]|length==0)' plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi/draft.json
+- kind: balloons_verbatim
+  path: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi/draft.json
+  check: test $(git hash-object plans/context/units/unit-06/TRANSCRIPT_LOCKED.md) = 63f7522fd7cef2b69067ade0ec4d5b542379b90c && python3 plans/core/jobs/pdf_checks.py verbatim plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi/draft.json
+    --transcript plans/context/units/unit-06/TRANSCRIPT_LOCKED.md
+- kind: brief_files
+  path: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi/briefs
+  check: 'python3 -c ''import json,sys; d=json.load(open("plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi/draft.json")); ok=bool(d["panels"]) and all((lambda t,p: p["panel_id"] in t.split() and p["prompt_file"]
+    in t.split() and p["panel_brief"] in t)(open(p["brief_file"]).read(),p) for p in d["panels"]); sys.exit(0 if ok else 1)'''
+- kind: hq_note
+  path: plans/hq/inbox_ravi/PDF-SEG-DRAFT-U6S1-ravi-submit.md
+  check: python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-SEG-DRAFT-U6S1-ravi-submit.md --instance PDF-SEG-DRAFT-U6S1-ravi --keys result
+git_schema: {}
+written_by: Noema
+instance_id: PDF-SEG-DRAFT-U6S1-ravi
+type_version: 5
+lifecycle: SUBMITTED
+held_on: ''
+objective: Draft layout, balloons, effects and briefs for unit-06 segment 1 (first-run job 3)
+source:
+- path: plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-r2/context_pack.md
+  sha: 22cffb4b533200e05c040bb4ae911e6982536b8f
+- path: plans/job_instances/PDF-SEGMENT-U6-ravi/segments.json
+  sha: 988ce06299c6b0673d5883d87343b9e5982ba603
+- path: plans/context/units/unit-06/TRANSCRIPT_LOCKED.md
+  sha: 63f7522fd7cef2b69067ade0ec4d5b542379b90c
+scope:
+  video: section-zero
+  unit: unit-06
+  segment: S1
+  scene: ''
+  beat: ''
+target_files:
+- plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi.md
+- plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi/draft.json
+- plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi/briefs/P1.txt
+- plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi/briefs/P2.txt
+- plans/hq/inbox_ravi/PDF-SEG-DRAFT-U6S1-ravi-submit.md
+target_paths: []
+may_create_paths:
+- plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi/draft.json
+depends_on_instances:
+- PDF-SEG-CONTEXT-U6S1-ravi-r2
+parent_instance: ''
+redo_of: ''
+deadline: ''
+claimed_by: ravi-context
+claimed_at: '2026-12-16T01:55:41+00:00'
+done_at: '2026-12-16T01:56:31+00:00'
+own_minutes: 0.8
+attempts: 0
+writer: Noema
+reviewer_writer: Ravi
+history:
+- 2026-12-16T01:55:41+00:00 PLANNED->PENDING minted
+- 2026-12-16T01:55:41+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-16T01:55:41+00:00 CLAIMABLE->CLAIMED by ravi-context
+- 2026-12-16T01:56:31+00:00 CLAIMED->RUNNING draft + checks
+- 2026-12-16T01:56:31+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi/draft.json
+kill_at: '2026-12-16T02:15:41+00:00'
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi/draft.json
+---
+# PDF-SEG-DRAFT — Segment draft layout+balloons+effects
+## 1. Start
+Draft segment layout, balloons and effects. Ready only when PDF-SEG-CONTEXT instance DONE at sha; otherwise HELD naming it.
+## 2. Context
+Instance front matter; producer outputs for depends_on; locked transcript + injected standards; template/lifecycle. Nothing else needed.
+## 3. Steps
+1. Claim: `python3 plans/core/jobs/jobs.py claim <instance_id> --by <worker>` (non-zero = stop, race loser); claimed_by/at commit before work. Mint rule: target_files must include every deliverable path + note path + one <brief_dir>/<panel_id>.txt per panel in segments_file segment <segment> (panel_ids known at mint), mint refuses otherwise; beat_ids/unit/segment/transcript_sha fills are derived at mint from segments_file, scope and the locked transcript blob sha, never free fills. (~1 min)
+2. Skeleton layout; at most <max_panels> panels (fill from segment panels in segments.json at mint, STOP if missing or >12: segment too large for 7-min step, split segment first); unique panel_id per panel (downstream reference key); balloons verbatim transcript word sequences, at most <max_balloons> per panel (fill read from injected visual standard at mint, STOP if missing, never a free fill); read context_pack first (its cited claims are the segment facts; header already bound by check); beat_ids fill is a JSON array literal derived from segments_file; visual narration; effect annotation and panel_brief per panel; balloons are {panel_id,text} objects naming their own panel; write brief_file <brief_dir>/<panel_id>.txt per panel carrying panel_brief plus panel_id and prompt_file <brief_dir>/<panel_id>.prompt.txt as exact whitespace tokens for PDF-PANEL-IMAGE. (~7 min)
+3. Seal final commit; readback `git show FETCH_HEAD:<path> | cmp - <path>` per target file; submit note carries `instance: <instance_id>` and `result: <...>` lines. (~1 min)
+## 4. Done-check (deterministic)
+- Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
+- Deliverable checks pass; planted missing beat, wrong-segment draft/fill vs segments_file, context header unit/segment mismatch, over-max balloons/panels, duplicate or missing panel_id, balloon naming another panel or bare-string balloon, missing balloons key, empty effect, empty panel_brief, brief_file missing or lacking panel_id/prompt_file exact tokens, transcript path holding other bytes than transcript_sha, invented balloon words (pdf_checks verbatim) and empty note refuse.
+## 5. Report + git stamp
+Subject instance_id change. Trailers Job-Type:PDF-SEG-DRAFT@v5 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+## 6. Failure
+Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
+
+## Step stamps (EST, from clock)
+- step1 claim: handoff read 20:54:49; mint refused twice (may_create_paths, then engine TOKEN_RE ate jq <=...>$max), engine fixed, minted+claimed 20:55:41
+- step2 draft: 20:56:09 (layout/balloons/effects/briefs decided while reading type+pack)
+- step3 checks/seal: all 5 deliverable checks exit 0 at 20:56:20

@@ -144,7 +144,7 @@ RUNTIME_VARS = ("$BEFORE_DIR", "$AFTER_DIR")   # set by the commit queue per ent
 #   deliverables[*].path is not shell: rendered text only (or the sidecar path for <token>@file).
 # Lookup: fill.resolve first, then fill fields the type declares in instance_fill, then instance_id.
 LONG_TEXT = 200
-TOKEN_RE = re.compile(r"<([^<>]+)>(@file)?")
+TOKEN_RE = re.compile(r"<([A-Za-z][A-Za-z0-9_.-]*(?: [A-Za-z0-9_.-]+)*)>(@file)?")  # FR3-2055: <([^<>]+)> ate jq "(<=$maxp ... >$max" as one placeholder; tokens start with a letter
 
 def _render(v):
     if isinstance(v, (list, dict, bool)) or v is None:

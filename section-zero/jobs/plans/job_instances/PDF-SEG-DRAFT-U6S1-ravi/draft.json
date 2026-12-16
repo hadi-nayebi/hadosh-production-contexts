@@ -1,0 +1,18 @@
+{
+  "unit": "unit-06",
+  "segment": "S1",
+  "panels": [
+    {"panel_id": "P1", "beat_ids": ["B057", "B058"],
+     "balloons": [{"panel_id": "P1", "text": "Our workshop map had a limit."},
+                  {"panel_id": "P1", "text": "Where could we put that difference on our three axes?"}],
+     "effect": "slow camera push over the workshop 3D map; the houseboat and cutter sit close together, then a soft highlight ring opens around the pair as the question lands",
+     "panel_brief": "Comic panel, generated collage style, one stable prompt. A 3D workshop map of boats in a space with three axes (size, age, speed). The houseboat and the patrol cutter sit almost on top of each other. Camera starts wide on the map and pushes in slowly toward the pair. Balloons top-left, never covering the boats. Lettering: Noema handwritten, dyslexia-friendly, keywords bigger.",
+     "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi/briefs/P1.txt", "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi/briefs/P1.prompt.txt"},
+    {"panel_id": "P2", "beat_ids": ["B059"],
+     "balloons": [{"panel_id": "P2", "text": "We could describe these boats with many more properties."},
+                  {"panel_id": "P2", "text": "We chose three because we can picture three dimensions at once."}],
+     "effect": "the three axes glow one at a time as the count lands; faint extra property axes fade in behind and dissolve, leaving the three",
+     "panel_brief": "Comic panel, same generated collage style and prompt as P1. The same 3D boat space, camera pulled back so all three axes read at once. Faint ghost axes for other properties appear behind the three solid ones, then dissolve. Balloons top-right, clear of the axes. Lettering: Noema handwritten, dyslexia-friendly, keywords bigger.",
+     "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi/briefs/P2.txt", "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi/briefs/P2.prompt.txt"}
+  ]
+}
