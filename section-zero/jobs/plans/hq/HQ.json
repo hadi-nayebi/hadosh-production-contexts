@@ -8157,6 +8157,7 @@
 {"kind": "liaison-escalation", "to": "HQ (main chat)", "id": "liaison-esc-1213-1216", "body": "brief hq/team_ravi/liaison-20261216-1214__liaison__1214.md | n-2182/n-2183 unanswered ~6m, pin-form fix converged, R5 score-pin BLOCKED", "at": "2026-12-16 12:14 EST"},
 {"id": "ctx-lane-20261216-1214-resp", "lane": "Context", "tldr": "20261216-1214", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-1214-resp.md", "at": "2026-12-16 12:15 EST"},
 {"id": "ctx-lane-20261216-1217-resp", "lane": "Context", "tldr": "20261216-1217", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-1217-resp.md", "at": "2026-12-16 12:18 EST"},
-{"id": "ctx-lane-20261216-1220-resp", "lane": "Context", "tldr": "20261216-1220", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-1220-resp.md", "at": "2026-12-16 12:21 EST"}
+{"id": "ctx-lane-20261216-1220-resp", "lane": "Context", "tldr": "20261216-1220", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-1220-resp.md", "at": "2026-12-16 12:21 EST"},
+{"id": "fwd-lane-20261216-1218-resp", "lane": "Forward", "tldr": "20261216-1218", "decision": "accept", "flow": "none", "findings_routed": "mint-ahead gap to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-1218-resp.md", "at": "2026-12-16 12:25 EST"}
 ]
 }
