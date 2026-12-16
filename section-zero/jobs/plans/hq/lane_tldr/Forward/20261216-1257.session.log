@@ -1,0 +1,9 @@
+session_id: fwd1257-c4fb800b19a0
+RUN cp prior repo tree exit 1 ownership errors; execution-risk check failed on that content
+BLOCKED picker step: repo code from flagged copied tree not run (lane_wake.py, jobs.py, deliverable checks); nothing claimed
+SKIP sync.py and all copied-tree scripts
+RUN GitHub API text read exit 0 head df9967e6b203b6e9857171c48a321644980f2a96 tree 29334 not truncated
+DECIDE types at head OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes.noema Forward builder max_claimed 1; follow v11
+DECIDE previous 1251 resp missing one wake only, 1245 resp present; would proceed but for blocker
+RUN TLDR shape self-check (own code) exit 0
+RUN gh_batch commit TLDR+session log, read back at remote head
