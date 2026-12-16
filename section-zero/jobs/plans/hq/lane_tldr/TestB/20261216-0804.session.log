@@ -1,0 +1,20 @@
+session_id: 7654c227-b24b-4bfd-860b-b36e64366d79
+08:06:32 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; read OPS-LANE-TLDR v11 + prev TLDR 0800/resp state
+08:06:40 step 1 EXIT 0 fresh head c43e8d9c2, prev 0800 resp present
+08:06:40 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0804 --side ravi --claim
+08:07:01 step 2 EXIT 0 claimed PDF-PANEL-IMAGE-U12S3P7-ravi-PROD history 5 lines
+08:07:01 step 3 RUN read history files listed + instance + brief/prompt + source shas
+08:07:55 step 3 EXIT 0 history read; prompt fix present single full-frame no sub-panels, source pins pre-fix shas (draft 502d89 vs b9e24b, brief 366645 vs 25961e, prompt 1b4897 vs d57230), standards sha matches
+08:07:55 DECIDE reactivation change is the prompt fix itself; generate verbatim current prompt, view, collage-split retry once then BLOCKED, record stale source pins as finding
+08:07:55 step 4 RUN media.image_gen verbatim P7.prompt.txt 1920x1080 attempt 1
+08:08:51 step 4 EXIT 0 generated 1920x1080 webp 0f863919; viewed single continuous scene row of 7 glowing tokens deepening left to right, fine threads back to earlier tokens, arrows re-pointing, no readable text/balloons/collage seam
+08:08:51 DECIDE attempt 1 meets brief; seal, binary+seal same commit
+08:08:51 step 5 RUN convert to P7.png, write provenance+submit full shas
+08:09:02 step 5 EXIT 0 P7.png+provenance+submit prompt_sha d5723095 image_sha 662068bc
+08:09:02 step 6 RUN 3 instance deliverable checks
+08:09:27 step 6 EXIT 0 checks 3/3 pass
+08:09:27 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U12S3P7-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U12S3P7-ravi-PROD/P7.png
+08:09:39 step 7 EXIT 0 seal SUBMITTED own 2.6
+08:09:39 step 8 RUN write TLDR + OPS-LANE-TLDR v11 deliverable checks 1-2 report_file=plans/hq/lane_tldr/TestB/20261216-0804.md lane=TestB
+08:10:19 step 8 EXIT 0 TLDR checks 2/2 pass (first parse attempt failed on --- inside check, reran via json deliverables line)
+08:10:19 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0804 "TestB 0804 PDF-PANEL-IMAGE-U12S3P7 SUBMITTED" --files instance P7.png provenance submit TLDR sessionlog --author ravi
