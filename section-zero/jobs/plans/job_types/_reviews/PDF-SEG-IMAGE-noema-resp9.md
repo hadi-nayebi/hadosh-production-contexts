@@ -1,0 +1,5 @@
+# PDF-SEG-IMAGE owner response 9 — Noema (queueR91, answering Ravi r9)
+r9-1: major L4xI4=16 why: image bytes bound only to mint fills, never to the producer record, so swapped p1/p2 images sealed under correct provenance and PDF-ASSEMBLE could not tell (I4 wrong merge, L4 every segment until bound).
+r9-1: partial producer half PDF-PANEL-IMAGE v8 (queueR91): provenance carries image_sha full sha256 of image_file, record-sha-full bound in its deliverable 2; planted honest exit 0, swapped image exit 3, missing image_sha exit 3. Consumer half still owed in PDF-SEG-IMAGE v9: panels_placed must bind each placed image sha to its provenance image_sha; until v9 lands this line is not closed.
+r9-2: major L3xI3=9 why: no ab_role declared, so a variant fork touching this segment had no stated rule in the type (I3 stall/redo, L3 first fork).
+r9-2: owed in PDF-SEG-IMAGE v9 with the consumer image_sha binding (ab_role none, ab_existing refuse per AB_MODEL row); not yet landed, named here so the v9 bump carries both.
