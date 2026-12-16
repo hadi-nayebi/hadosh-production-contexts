@@ -1,0 +1,10 @@
+session_id: forward1121-3fefcefdcd76
+RUN sync.py head 6eb03cb0 fetch18 exit 0
+DECIDE OPS-LANE-TLDR v11 fresh, RESPOND v9, Forward builder max_claimed 1, five sync-set present, 1112-resp accept landed, 1115-resp missing one wake not blocking
+RUN lane_wake Forward-1121 exit 6 CLAIM-COMMIT FAILED PDF-PANEL-IMAGE-U13S2P4-noema-PROD jobcommit path missing plans/ prefix
+DECIDE claim first via gh helper after remote CLAIMABLE check commit abb7a40c read back; source blob shas + skill_sha verified
+RUN media.image_gen prompt verbatim 1920x1080 exit 0; viewed pixels arrow to single point on sphere, river+blank below, no legible text, single scene
+RUN 3 instance deliverable checks verbatim exit 0 all
+RUN jobs.py seal PDF-PANEL-IMAGE-U13S2P4-noema-PROD exit 0 SUBMITTED own 1.0
+RUN OPS-LANE-TLDR v11 deliverable checks (report_file Forward 1121) exit 0 verified before commit
+DECIDE one seal commit instance+png+provenance+submit note+TLDR+session log via gh helper, read back byte-identical
