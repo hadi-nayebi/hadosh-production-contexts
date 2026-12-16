@@ -1,0 +1,8 @@
+session_id: exec1640-c23d4007089e
+RUN sync.py from lane-execute-1634 tree exit 0 head 7f61def4bd2b28a5c21c0b2a91318a0a4e710e98 fetch 16 sync-set five present
+DECIDE fresh types OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 (body v10/v9, follow fresh); lanes.noema.yaml Execute=builder
+DECIDE previous Execute 1634 TLDR+resp at head (resp blocked routed main), no missing-response block; R13 CLAIMABLE at head, 23 CLAIMABLE side:noema counted before pick
+RUN lane_wake.py --lane Execute --worker Execute-1640 --side noema --claim exit 6 CLAIM REFUSED R13 Forward-1639 ledger, CLAIM-COMMIT FAILED ASSET-PLAN-U1-noema-R11 jobcommit REFUSED path job_instances/ASSET-PLAN-U1-noema-R11.md
+BLOCKED exit 6 route: do not work R11, claim nothing landed; local CLAIMED Execute-1640 claimed_at 2026-12-16T21:42:29+00:00 kill_at 2026-12-16T22:22:29+00:00 unlanded; ledger records Forward-1639/R13 and Execute-1640/R11
+SKIP no bypass-landing a colliding claim, no side:ravi instance touched, no other pick after exit 6
+RUN OPS-LANE-TLDR v11 deliverable check verbatim report_file=plans/hq/lane_tldr/Execute/20261216-1640.md lane=Execute (see TLDR checks line)
