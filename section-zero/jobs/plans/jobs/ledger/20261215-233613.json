@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-2329c",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/PDF-ASSEMBLE.review.v10.lock",
+   "job_types/_reviews/PDF-ASSEMBLE-ravi-r11.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-ASSEMBLE r11 accept v10 (r10 majors verified planted), INDEX 97/1",
+  "enqueued_at": 1797395704.0512354
+ },
+ {
+  "job_id": "SYNC-MERGE-2336",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2336",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261215-2330-resp.md",
+   "hq/team_ravi/context-20261215-2333__context__2333.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

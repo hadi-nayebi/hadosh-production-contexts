@@ -13,11 +13,12 @@ Exit codes: 0 = job claimed/printed, 3 = nothing claimable (lane may review othe
 """
 import os, sys, argparse, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import jobs
+import jobs, history
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--lane", required=True); ap.add_argument("--worker", required=True)
-    ap.add_argument("--tags"); ap.add_argument("--claim", action="store_true"); a = ap.parse_args()
+    ap.add_argument("--tags"); ap.add_argument("--claim", action="store_true")
+    ap.add_argument("--top", type=int, default=0, help="also list the next N candidates with a history flag (Hadi 23:34)"); a = ap.parse_args()
     killed = jobs.kill_scan(); unlocked = jobs.readiness()
     mine = [(fm["instance_id"], fm["lifecycle"]) for _, fm, _ in jobs.all_inst()
             if fm.get("lifecycle") in ("CLAIMED", "RUNNING", "BLOCKED") and (fm.get("claimed_by") or "").startswith(a.lane)]
@@ -30,13 +31,17 @@ def main():
                 and not (fm.get("claimed_by") or "").startswith(a.lane)]
         print("NONE claimable." + (f" Review instead (non-maker): {subs[:5]}" if subs else "")); sys.exit(3)
     _, _, iid, p, fm, body = n
+    if a.top:
+        for c in jobs.next_for(a.lane, a.tags.split(",") if a.tags else None, top=a.top):
+            hb = history.history_block(c[4]); print(f"CANDIDATE {c[2]} ({c[4].get('type_id')}, prio {c[4].get('priority', 50)})" + (" · HAS HISTORY" if hb else ""))
     if not a.claim: print(f"NEXT {iid} ({fm.get('type_id')}, {fm.get('estimated_minutes')}m)"); sys.exit(0)
     fm = jobs.claim(iid, a.worker)
     overlay = os.path.join(jobs.TYPES, "lanes", a.lane + ".md")
     print(f"CLAIMED {iid} · kill at {fm['kill_at']} ({fm['kill_at_minutes']} min)\n"
           f"OBJECTIVE: {fm.get('objective')}\nTARGET FILES: {fm.get('target_files')}\nTARGET PATHS: {fm.get('target_paths')}\n"
           f"MAY CREATE: {fm.get('may_create_paths')}\nSOURCE: {fm.get('source')}\n")
-    if fm.get("redo_of"): print(f"REDO OF {fm['redo_of']} — reviewer cause: {fm.get('reviewer_cause')}\n")
+    hb = history.history_block(fm)          # injected like the standards: past attempts, causes, session logs, parked problems
+    if hb: print(hb)
     if os.path.exists(overlay): print("LANE OVERLAY:\n" + open(overlay).read())
     req = fm.get("standards_groups") or fm.get("requires_standards") or []
     if req:
