@@ -199,7 +199,11 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
             live = [i for i in by_type.get(t, []) if kind is None or (i.get("run_kind") or "test") == kind]
             c = Counter(i.get("lifecycle", "?") for i in live)
             stars = len(j.get("stars") or [])
-            out.append(f"- {t} v{j.get('current_version') or catalog.get(t,{}).get('version','?')} stars {stars}/5"
+            # queueR294: ledger current_version lags type bumps (RESPOND/FRESH
+            # printed v10 vs v11 files); type file is version truth, take max.
+            _vs=[int(v) for v in (j.get('current_version'), catalog.get(t,{}).get('version'))
+                 if str(v or '').isdigit()]
+            out.append(f"- {t} v{max(_vs) if _vs else '?'} stars {stars}/5"
                        + (f" post-star versions {j['versions_since_last_star']}" if j.get("versions_since_last_star") else "")
                        + " | " + (", ".join(f"{k} {v}" for k, v in sorted(c.items())) or "no instances"))
             for i in sorted(live, key=lambda x: x.get("instance_id", "")):
@@ -328,9 +332,9 @@ def main(argv):
         led = {"A": {"graduated": False, "stars": [1, 2], "current_version": 3},
                "B": {"graduated": True, "stars": [1]*5, "current_version": 2}}
         cat_d = {"group": "pdf", "version": "7"}
-        cat = {"A": {"group": "pdf"}, "B": {"group": "pdf"}, "C": {"group": "asset"}, "D": cat_d}
+        cat = {"A": {"group": "pdf", "version": "5"}, "B": {"group": "pdf", "version": "1"}, "C": {"group": "asset"}, "D": cat_d}
         s = render(inst, led, cat, now="T")
-        assert "## TESTING" in s and "- A v3 stars 2/5" in s and "A-1 CLAIMABLE" in s
+        assert "## TESTING" in s and "- A v5 stars 2/5" in s and "A-1 CLAIMABLE" in s  # queueR294 ledger-lag plant: catalog v5 > ledger v3
         assert "- B v2 stars 5/5" in s and "- C (asset/?)" in s and "Claimable now 2" in s
         assert "- D v7 stars 0/5" in s and "D-1 CLAIMABLE" in s  # first-round type, no ledger row yet
         assert s.count("# PIPELINE") == 1 and s.count("## GRADUATED") == 1

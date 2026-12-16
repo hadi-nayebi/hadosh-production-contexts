@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U5-ravi-R19
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 19 mint-ahead (sprint 1532: ravi-builder claimable-ahead 1, R17 CLAIMED R18 SUBMITTED, R14 stuck CLAIMED silent since 15:13 kill 15:52): list every asset the FINAL-stamped
   unit-05 PDF needs, one row per unique asset; CLAIMABLE lane pick, no hand run; Noema copy-mints same input (fills_noema/ASSET-PLAN-U5-noema-R19.json)'
@@ -162,10 +162,20 @@ history:
 - 2026-12-16T20:37:01+00:00 CLAIMABLE->CLAIMED by TestB-1536
 - 2026-12-16T20:39:33+00:00 CLAIMED->RUNNING
 - 2026-12-16T20:39:33+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/ASSET-PLAN-U5-ravi-R19/asset_plan.json
+- 2026-12-16T20:43:30+00:00 SUBMITTED->IN_REVIEW by noema-queueR294
+- 2026-12-16T20:43:30+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T21:17:01+00:00'
 skill_path: plans/job_types/_skills/ASSET-PLAN.skill.md
 skill_sha: 7aca7dae18b3dfae87f867feef2043cda791bc93c2ac89a1e26c95a857ef99fb
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/ASSET-PLAN-U5-ravi-R19/asset_plan.json
+reviewed_at: '2026-12-16T20:43:30+00:00'
+review_wait_minutes: 4.0
+review:
+  by: noema-queueR294
+  verdict: 'yes'
+  evidence: 'checks verbatim: note exit 0; plan_check refuses only at claimed_head git step (no clone/SZ_GIT_ROOT this VM), prior binds passed; claimed_head 46536cfb ancestor ahead 7 behind 0 via API; sample
+    5 claims 0 wrong (54 assets, walked 148, empty 95, header shas bind); divergence vs R10 128/R15 51 rows named, seal acceptance only no star'
+  at: '2026-12-16T20:43:30+00:00'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

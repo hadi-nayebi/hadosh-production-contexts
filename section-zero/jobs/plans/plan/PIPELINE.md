@@ -1,35 +1,35 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T20:36:59Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T20:46:45Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 449: BLOCKED 1, CLAIMABLE 20, CLAIMED 1, DONE 383, HELD 10, INVALIDATED 23, KILLED 3, REJECTED 6, SUBMITTED 2. Claimable now 20 (noema/test 16, ravi/test 4); awaiting cross-review 2.
+Instances 451: BLOCKED 1, CLAIMABLE 20, CLAIMED 1, DONE 387, HELD 10, INVALIDATED 23, KILLED 3, REJECTED 6. Claimable now 20 (noema/test 18, ravi/test 2); awaiting cross-review 0.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-PLAN, PDF-FRESH-CHECK, PDF-LEGIBILITY, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
-MINT-AHEAD THIN (<2 open test instances): per-lane owed: noema-reviewer PDF-FRESH-CHECK 1/2 — mint-on-claim consumes queue fills at claim; thin with queue 0 = lead/sprint enqueues fills
-CLAIMABLE-AHEAD PER LANE: ravi-builder 2, ravi-reviewer 3, noema-builder 15, noema-reviewer 5 (role x side, picker classification: test rounds side-bound, production pool both sides)
+MINT-AHEAD THIN (<2 open test instances): per-lane owed: ravi-builder ASSET-PLAN 1/2 — mint-on-claim consumes queue fills at claim; thin with queue 0 = lead/sprint enqueues fills
+CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 2, noema-builder 16, noema-reviewer 6 (role x side, picker classification: test rounds side-bound, production pool both sides)
+RED LANE EMPTY ravi-builder: 0 claimable while rounds owed: ASSET-PLAN (stars 3/5, ravi open test depth 1/2) — mint for ravi-builder this run; another lane's claimable does not feed it
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-PLAN v20 stars 3/5 post-star versions [20] | CLAIMABLE 12, CLAIMED 1, DONE 19, KILLED 2, SUBMITTED 2
+- ASSET-PLAN v20 stars 3/5 post-star versions [20] | CLAIMABLE 12, CLAIMED 1, DONE 22, KILLED 2
   - ASSET-PLAN-U1-noema-R11 CLAIMABLE
   - ASSET-PLAN-U1-noema-R16 CLAIMABLE
   - ASSET-PLAN-U2-noema-R12 CLAIMABLE
   - ASSET-PLAN-U2-noema-R17 CLAIMABLE
   - ASSET-PLAN-U2-noema-R6 CLAIMABLE
-  - ASSET-PLAN-U2-ravi-R17 SUBMITTED
   - ASSET-PLAN-U3-noema-R13 CLAIMABLE
   - ASSET-PLAN-U3-noema-R18 CLAIMABLE
-  - ASSET-PLAN-U3-noema-R8 SUBMITTED
   - ASSET-PLAN-U4-noema-R14 CLAIMABLE
   - ASSET-PLAN-U4-noema-R5 CLAIMABLE
   - ASSET-PLAN-U4-noema-R9 CLAIMABLE
   - ASSET-PLAN-U4-ravi-R14 CLAIMED
   - ASSET-PLAN-U5-noema-R15 CLAIMABLE
-  - ASSET-PLAN-U5-ravi-R19 CLAIMABLE
-- OPS-LANE-RESPOND v10 stars 0/5 | no instances
+  - ASSET-PLAN-U5-noema-R19 CLAIMABLE
+- OPS-LANE-RESPOND v11 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-FRESH-CHECK v10 stars 0/5 post-star versions [10] | BLOCKED 1, CLAIMABLE 3, INVALIDATED 3
+- PDF-FRESH-CHECK v11 stars 0/5 post-star versions [10] | BLOCKED 1, CLAIMABLE 4, INVALIDATED 3
   - PDF-FRESH-CHECK-U10-noema-R2 CLAIMABLE
   - PDF-FRESH-CHECK-U10-ravi-R2-V11 CLAIMABLE
+  - PDF-FRESH-CHECK-U8-noema-R1 CLAIMABLE
   - PDF-FRESH-CHECK-U8-ravi-R1-V11 CLAIMABLE
 - PDF-LEGIBILITY v13 stars 0/5 post-star versions [9, 10, 11, 12, 13] | CLAIMABLE 4, DONE 13, HELD 2, INVALIDATED 5, KILLED 1
   - PDF-LEGIBILITY-U12-noema-R4C CLAIMABLE

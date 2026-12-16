@@ -98,7 +98,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U4S1-ravi-CAL
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-IMAGE unit-04 S1: place panels P1-P4 and letter balloons from PDF-SEG-DRAFT-U4S1-ravi-CAL + PDF-PANEL-IMAGE-U4S1P1-ravi-CAL, PDF-PANEL-IMAGE-U4S1P2-ravi-CAL, PDF-PANEL-IMAGE-U4S1P3-ravi-CAL,
   PDF-PANEL-IMAGE-U4S1P4-ravi-CAL; page compared to approved U4 page 2; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production): expected output is the same kind as approved
@@ -184,6 +184,8 @@ history:
 - 2026-12-16T20:40:50+00:00 CLAIMABLE->CLAIMED by TestB-1540
 - 2026-12-16T20:42:15+00:00 CLAIMED->RUNNING
 - 2026-12-16T20:42:15+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U4S1-ravi-CAL/pages.json
+- 2026-12-16T20:46:43+00:00 SUBMITTED->IN_REVIEW by noema-queueR294
+- 2026-12-16T20:46:43+00:00 IN_REVIEW->DONE
 held_since: '2026-12-16T19:14:08+00:00'
 held_count: 1
 chain_strikes: 0
@@ -201,6 +203,14 @@ kill_at: '2026-12-16T21:00:50+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U4S1-ravi-CAL/pages.json
+reviewed_at: '2026-12-16T20:46:43+00:00'
+review_wait_minutes: 4.5
+review:
+  by: noema-queueR294
+  verdict: 'yes'
+  evidence: deliverable checks verbatim 3/3 exit 0 on fresh-tree bytes; sample 5 claims 0 wrong (P1 guessed, P2 third number, P3 reference speed, P4 above/below balloons verbatim bold, axis_labels bound,
+    silent none, prompt/image sha bound)
+  at: '2026-12-16T20:46:43+00:00'
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start
