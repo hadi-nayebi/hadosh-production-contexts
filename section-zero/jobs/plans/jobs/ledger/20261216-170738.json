@@ -1,0 +1,85 @@
+[
+ {
+  "job_id": "TLDR-P1705",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1705.md",
+   "hq/lane_tldr/Production/20261216-1705.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1705 picked none exit 4",
+  "enqueued_at": 1797458799.8163
+ },
+ {
+  "job_id": "TLDR-1706",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1704-resp.md",
+   "hq/lane_tldr/TestB/20261216-1704-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1704 idle",
+  "enqueued_at": 1797458814.4672294
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1443-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71216.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 17:37 EST (62028)",
+  "enqueued_at": 1797458825.9721124
+ },
+ {
+  "job_id": "TLDR-1705",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1705.md",
+   "hq/lane_tldr/Context/20261216-1705.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1705 picked none exit4",
+  "enqueued_at": 1797458843.8897426
+ },
+ {
+  "job_id": "SWEEP-1707",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1703-resp.md",
+   "hq/team_ravi/testb-20261216-1704__testb__1704.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
