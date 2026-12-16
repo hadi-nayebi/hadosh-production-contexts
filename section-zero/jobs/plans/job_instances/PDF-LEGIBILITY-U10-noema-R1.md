@@ -85,8 +85,9 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-noema-R1
 type_version: 9
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'step 2 deliverable 1 checklist check reads plans/job_instances/PDF-LEGIBILITY-U10-noema-R1.files/panel_ids.txt missing at sync head 7fc1dd9ca659 (only ravi twin .files minted); checklist+render+note
+  sealed, checks 2-4 exit 0, check 1 exit 2; fix at mint: create .files/panel_ids.txt for noema instance or bind check to panel_ids fill, then reactivate --change naming that fix'
 objective: 'LEGIBILITY round 1 test on Unit 10 assembled PDF (PDF-ASSEMBLE-U10-ravi-R4 DONE, 25 panels S1-S6) at v9 (pdf_sha256 fill rename, mint pin-form gate): phone-size legibility checklist bound to
   record pdf_sha; D26 second test slot (r-1053/r-1054, n-2184 view: LEGIBILITY ready today, SCENE/BEAT producerless); ravi side copies these canonical pins exactly; CLAIMABLE for lane pick, no hand run;
   minted queueR271'
@@ -200,7 +201,11 @@ history:
 - 2026-12-16T17:25:59+00:00 PLANNED->PENDING minted
 - 2026-12-16T17:26:16+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T17:29:50+00:00 CLAIMABLE->CLAIMED by Forward-1227
+- '2026-12-16T17:34:09+00:00 CLAIMED->BLOCKED step 2 deliverable 1 checklist check reads plans/job_instances/PDF-LEGIBILITY-U10-noema-R1.files/panel_ids.txt missing at sync head 7fc1dd9ca659 (only ravi
+  twin .files minted); checklist+render+note sealed, checks 2-4 exit 0, check 1 exit 2; fix at mint: create .files/panel_ids.txt for noema instance or bind check to panel_ids fill, then reactivate --change
+  naming that fix'
 kill_at: '2026-12-16T17:39:50+00:00'
+held_since: '2026-12-16T17:34:09+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

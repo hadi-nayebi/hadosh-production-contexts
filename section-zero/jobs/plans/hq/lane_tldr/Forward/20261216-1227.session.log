@@ -1,0 +1,15 @@
+session_id: fwd1227-98ca387c255a
+RUN sync.py exit 0 head 7fc1dd9ca65900388390dae502d1ba70a68f751f fetch 17 changed wanted of 46 changed vs 1221, rate remaining 4257, all five sync-set files present plus jobcommit.py
+DECIDE OPS-LANE-TLDR v11 at head (wake body said v10 PREPPED/DISABLED - followed fresh v11, lane live per prior wakes), OPS-LANE-RESPOND v9, lanes.noema.yaml Forward builder max_claimed 1; previous 1221 TLDR+resp accept landed, no missing resp
+RUN grep CLAIMABLE full 368-instance set exit 0: PDF-ASSEMBLE-U8-noema-R5 builder, PDF-LEGIBILITY-U9-noema-R2 and U10-noema-R1 reviewer, all side:noema
+RUN lane_wake.py --lane Forward --worker Forward-1227 --side noema --claim exit 6 CLAIM-COMMIT FAILED PDF-LEGIBILITY-U10-noema-R1 missing gitq.py in lane sync set; picker claimed reviewer instance (filter_tags forward), claimed_at 17:29:50Z kill 17:39:50Z, no HISTORY block printed
+DECIDE claim-commit failure is sync gap (gitq.py exists at head, filter misses plans/context/*.py beyond named five); fetched gitq.py + source unit-10.pdf/record.txt blobs at sync head, pdf sha256 matches pin 6382ba249346
+RUN push claim commit direct helper exit 0 commit d07180d1294da0846ecefa68ea408930d3b166f1 readback byte-identical; compare sync..claim-parent exit 0 no touch to instance in between
+SKIP ravi twin checklist never read; own verdicts from own renders
+RUN pdftoppm -png -scale-to-x 390 unit-10.pdf render exit 0, 8 pages; renders 2-8 kept outside repo (target_files render-1 only), read all 25 panels
+DECIDE panels pass V23: images clear, captions black-on-white readable at 390px, no balloon coverage, 2x2 grid; P1/P13/P16 captionless noted
+BLOCKED step 2 deliverable 1: checklist check cat plans/job_instances/PDF-LEGIBILITY-U10-noema-R1.files/panel_ids.txt No such file at sync head (only ravi twin .files minted), creating it hand-edits mint, not in target_files
+RUN deliverable checks verbatim exit 2/0/0/0 (checklist/pdf_binding/render_width/hq_note)
+RUN jobs.py state PDF-LEGIBILITY-U10-noema-R1 BLOCKED exit 0 held_on exact step+cause
+RUN OPS-LANE-TLDR v11 deliverable checks verbatim fills report_file=plans/hq/lane_tldr/Forward/20261216-1227.md lane=Forward (see below)
+RUN push instance+checklist+render+note+TLDR+session log one commit fresh-head guard + readback byte-identical (see landed.json)
