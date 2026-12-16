@@ -1,32 +1,39 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T18:26:09Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T18:28:19Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 392: BLOCKED 2, CLAIMABLE 2, CLAIMED 2, DONE 354, HELD 8, INVALIDATED 17, REJECTED 6, SUBMITTED 1. Claimable now 2 (noema/test 1, ravi/production 1); awaiting cross-review 1.
+Instances 398: BLOCKED 1, CLAIMABLE 7, CLAIMED 2, DONE 354, HELD 10, INVALIDATED 17, REJECTED 6, SUBMITTED 1. Claimable now 7 (noema/test 1, ravi/production 3, ravi/test 3); awaiting cross-review 1.
+Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 1 (non-TLDR types in testing 2/3, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped) — MINT FAULT: refill from NEXT-TO-TEST this run
-MINT-AHEAD THIN (<2 open test instances): ASSET-PLAN 0
+MINT-AHEAD THIN (<2 open test instances): ASSET-PLAN 1
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-PLAN v20 stars 0/5 | DONE 6
+- ASSET-PLAN v20 stars 0/5 | CLAIMABLE 1, DONE 6
+  - ASSET-PLAN-U5-ravi-R4 CLAIMABLE
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-LEGIBILITY v12 stars 0/5 | BLOCKED 2, CLAIMABLE 1, CLAIMED 2, DONE 6, INVALIDATED 4, SUBMITTED 1
+- PDF-LEGIBILITY v12 stars 0/5 | BLOCKED 1, CLAIMABLE 3, CLAIMED 1, DONE 6, HELD 2, INVALIDATED 4, SUBMITTED 1
+  - PDF-LEGIBILITY-U1-ravi-CAL1 CLAIMABLE
   - PDF-LEGIBILITY-U10-noema-R1 SUBMITTED
-  - PDF-LEGIBILITY-U12-noema-R4C CLAIMED
+  - PDF-LEGIBILITY-U12-ravi-R4V11 HELD held_on superseded by PDF-LEGIBILITY-U12-ravi-R4C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
   - PDF-LEGIBILITY-U14-noema-R3C CLAIMABLE
   - PDF-LEGIBILITY-U14-ravi-R3C CLAIMED
+  - PDF-LEGIBILITY-U14-ravi-R3V11 HELD held_on superseded by PDF-LEGIBILITY-U14-ravi-R3C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
+  - PDF-LEGIBILITY-U4-ravi-CAL2 CLAIMABLE
 
 ## GRADUATED (production instances minted for this video)
 
 - PDF-ASSEMBLE v12 stars 5/5 post-star versions [12] | no instances
 - PDF-PANEL-IMAGE v8 stars 5/5 | DONE 113, REJECTED 2
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 47, INVALIDATED 2
-- PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | CLAIMABLE 1, DONE 45, INVALIDATED 1
+- PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | CLAIMABLE 3, DONE 45, INVALIDATED 1
   - PDF-SEG-DRAFT-U7S2-ravi-PROD CLAIMABLE
+  - PDF-SEG-DRAFT-U7S3-ravi-PROD CLAIMABLE
+  - PDF-SEG-DRAFT-U7S4-ravi-PROD CLAIMABLE
 - PDF-SEG-IMAGE v11 stars 5/5 | DONE 42, INVALIDATED 3
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 
-## NEXT-TO-TEST (91 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
+## NEXT-TO-TEST (90 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
 
 - OPS-COMMS (ops/comms)
 - OPS-CONDENSE (ops/condense)
@@ -118,4 +125,3 @@ MINT-AHEAD THIN (<2 open test instances): ASSET-PLAN 0
 - PUBLISH-PACK (delivery/delivery)
 - RUNTIME-TRIM (delivery/delivery)
 - SYS-LENS (system/lens)
-- TLDR-NOEMA (tldr/tldr)

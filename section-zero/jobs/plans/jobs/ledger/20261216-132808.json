@@ -1,0 +1,83 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "CLAIM-TestB-1325",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U13-ravi-R6.md"
+  ],
+  "deletes": [],
+  "lines_added": 229,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-ASSEMBLE-U13-ravi-R6 by TestB-1325 before work",
+  "enqueued_at": 1797445594.2321234
+ },
+ {
+  "job_id": "MAIN-1328a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/layer_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "layer_ledger: unknown tags warn not refuse, synonyms fold (re-apply on parallel claim fix)",
+  "enqueued_at": 1797445625.925685
+ },
+ {
+  "job_id": "SYNC-MERGE-1327",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1328",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1323-resp.md",
+   "hq/team_ravi/context-20261216-1325__context__1325.md",
+   "hq/team_ravi/production-20261216-1325__production__1325.md",
+   "hq/team_ravi/testb-20261216-1324__testb__1324.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
