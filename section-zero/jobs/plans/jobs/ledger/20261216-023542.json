@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "TLDR-0231a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.review.v11.lock",
+   "job_types/_reviews/PDF-SEG-CONTEXT-ravi-r11.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEG-CONTEXT v11 review r11 problems (trailer @v10, worktree root, mint allowlist)",
+  "enqueued_at": 1797406487.556038
+ }
+]
