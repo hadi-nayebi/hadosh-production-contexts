@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261216-1105-44e097c4
+11:07:37 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+11:07:37 step 1 EXIT 0 read OPS-LANE-TLDR type
+11:07:42 step 2 RUN git fetch muse/sz-jobs + ls previous Context TLDR/resp
+11:07:44 step 2 EXIT 0 fetched, listed previous lane files
+11:07:52 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1105 --side ravi --claim
+11:08:01 step 3 EXIT 3 lane_wake claim result in scratch ctx-1105-wake.txt
+11:08:08 step 4 RUN cat plans/hq/lane_tldr/Context/20261216-1102.md
+11:08:08 step 4 EXIT 0 previous TLDR shape read
+11:08:08 DECIDE picked none exit 3, write MINIMAL TLDR none/none stamps, checks 1/1 picker exit verified
+11:08:20 step 5 RUN grep -l picked-none recent Context TLDRs + date
+11:08:20 step 5 EXIT 0 picked-none precedents listed
+11:08:28 step 6 RUN cat plans/hq/lane_tldr/Context/20261216-1059.md
+11:08:28 step 6 EXIT 0 picked-none precedent read
+11:08:38 step 7 RUN write plans/hq/lane_tldr/Context/20261216-1105.md TLDR
+11:08:38 step 7 EXIT 0 TLDR written
+11:08:49 step 8 RUN OPS-LANE-TLDR deliverable1 check on 20261216-1105.md
+11:08:49 step 8 EXIT 0 deliverable1 check result
+11:08:57 step 9 RUN python3 plans/context/jobcommit.py TLDR-1105 "Context 1105 picked none TLDR" --files plans/hq/lane_tldr/Context/20261216-1105.md plans/hq/lane_tldr/Context/20261216-1105.session.log --author ravi
+11:09:01 step 9 EXIT 0 jobcommit queued TLDR-1105

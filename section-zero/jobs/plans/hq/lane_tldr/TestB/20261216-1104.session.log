@@ -1,0 +1,28 @@
+session_id: 2e44f014-32c1-42e4-95eb-f438dd61b416
+11:05:14 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py && date
+11:05:14 step 1 EXIT 0 polish dir present, type and picker present, 20261216-1104 EST
+11:05:14 DECIDE stamp 20261216-1104, worker TestB-1104, jobcommit TLDR-B1104 per cron body
+11:05:22 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+11:05:34 step 2 EXIT 0 OPS-LANE-TLDR v11 read
+11:05:34 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+11:05:34 step 3 EXIT 128 shallow.lock exists, another git process running
+11:05:34 step 4 RUN ls -t plans/hq/lane_tldr/TestB/ | head -20
+11:05:45 step 4 EXIT 0 latest prior 1101.md, no 1101-resp yet; 1058 paired
+11:05:45 step 5 RUN cat plans/hq/lane_tldr/TestB/20261216-1101.md
+11:05:56 step 5 EXIT 0 prior 1101 picked none, resp pending one wake only, proceed
+11:05:56 DECIDE prior resp missing <=1 wake, claim allowed per type do_not_pick_when
+11:05:56 step 6 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs (retry)
+11:06:05 step 6 EXIT 0 fetched, FETCH_HEAD 701043b2a
+11:06:05 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1104 --side ravi --claim
+11:06:35 step 7 EXIT 3 NONE claimable; review instead PDF-ASSEMBLE-U14-ravi-R3, PDF-PANEL-IMAGE-U11S6P14-noema-PROD, PDF-PANEL-IMAGE-U13S1P1-noema-PROD, PDF-PANEL-IMAGE-U13S1P2-noema-PROD
+11:06:35 DECIDE picked none per picker exit 3, TLDR MINIMAL, no hand claim of review-instead
+11:06:35 step 8 RUN write plans/hq/lane_tldr/TestB/20261216-1104.md (muse.write)
+11:07:19 step 8 EXIT 0 TLDR written 1178 bytes
+11:07:19 step 9 RUN python3 deliverable-1 check from OPS-LANE-TLDR v11 with report_file=plans/hq/lane_tldr/TestB/20261216-1104.md
+11:07:40 step 9 EXIT 1 check-extraction script regex missed deliverables line (worker script fault, not TLDR)
+11:07:40 step 10 RUN grep deliverables line 33 + python3 deliverable checks with report_file substituted
+11:07:55 step 10 EXIT 0 deliverable checks tldr exit 0, instance exit 0; TLDR keeps checks 1/1 per picked-none n<=1 coherence
+11:07:55 step 11 RUN muse.edit TLDR session RUN 10 -> RUN 12 (this edit + jobcommit)
+11:08:14 step 11 EXIT 0 session count corrected
+11:08:14 step 12 RUN python3 plans/context/jobcommit.py TLDR-B1104 "TestB 1104 lane TLDR picked none" --files plans/hq/lane_tldr/TestB/20261216-1104.md plans/hq/lane_tldr/TestB/20261216-1104.session.log --author ravi
+11:08:24 step 12 EXIT 0 QUEUED TLDR-B1104 (2 files, depth 1)
