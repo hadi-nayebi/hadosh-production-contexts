@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U2-ravi-R17
 type_version: 20
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 17 mint-ahead (sprint 1522, ravi-builder CLAIMABLE 0, production lane starved 1521): same pinned source as ASSET-PLAN-U2-noema-R12; CLAIMABLE lane pick, no hand run;
   both sides run this same input (copy fill in plan/calibration/asset-plan/fills_noema/ASSET-PLAN-U2-noema-R17.json)'
@@ -131,8 +131,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-1531
+claimed_at: '2026-12-16T20:32:32+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -158,7 +158,10 @@ priority: 7
 history:
 - 2026-12-16T20:26:36+00:00 PLANNED->PENDING minted
 - 2026-12-16T20:26:58+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T20:32:32+00:00 CLAIMABLE->CLAIMED by TestB-1531
+kill_at: '2026-12-16T21:12:32+00:00'
+skill_path: plans/job_types/_skills/ASSET-PLAN.skill.md
+skill_sha: 7aca7dae18b3dfae87f867feef2043cda791bc93c2ac89a1e26c95a857ef99fb
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

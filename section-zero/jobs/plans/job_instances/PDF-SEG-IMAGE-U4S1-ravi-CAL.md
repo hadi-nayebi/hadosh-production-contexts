@@ -98,22 +98,31 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U4S1-ravi-CAL
 type_version: 11
-lifecycle: ESCALATED
-held_on: PDF-SEG-DRAFT-U4S1-ravi-CAL,PDF-PANEL-IMAGE-U4S1P1-ravi-CAL,PDF-PANEL-IMAGE-U4S1P2-ravi-CAL,PDF-PANEL-IMAGE-U4S1P3-ravi-CAL,PDF-PANEL-IMAGE-U4S1P4-ravi-CAL,plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/draft.json,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL/P1.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-ravi-CAL/P2.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-ravi-CAL/P3.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-ravi-CAL/P4.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL/P1.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-ravi-CAL/P2.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-ravi-CAL/P3.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-ravi-CAL/P4.provenance.txt
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'PDF-SEG-IMAGE unit-04 S1: place panels P1-P4 and letter balloons from PDF-SEG-DRAFT-U4S1-ravi-CAL + PDF-PANEL-IMAGE-U4S1P1-ravi-CAL, PDF-PANEL-IMAGE-U4S1P2-ravi-CAL, PDF-PANEL-IMAGE-U4S1P3-ravi-CAL,
   PDF-PANEL-IMAGE-U4S1P4-ravi-CAL; page compared to approved U4 page 2; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production): expected output is the same kind as approved
   Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed captions under panels), warm illustrated
   workshop set continuous with Units 1-4, per-panel footer ''Pn · Bnnn · spoken … · frame …''. Scored against that page by a non-maker.'
 source:
 - path: plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/draft.json
+  sha: a9b6668d93bc1857b7f8c9867a18eb2d94559203
 - path: plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL/P1.png
+  sha: d6cb5948d541603becd7c8d9c37fa6dfa33bb291
 - path: plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-ravi-CAL/P2.png
+  sha: b26c2bead4b82a64e0966af98a84ca9ec03382ef
 - path: plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-ravi-CAL/P3.png
+  sha: 6797b16229f719d44f84571cfb4b6429c3481576
 - path: plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-ravi-CAL/P4.png
+  sha: 681f883f10270b8049c35540e694635b384a7fa7
 - path: plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL/P1.provenance.txt
+  sha: a14806125049cadc41666a7bc8ee4b310911078c
 - path: plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-ravi-CAL/P2.provenance.txt
+  sha: 08a13c6b0e832bc1c21ed786c6df29a6f9586c90
 - path: plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-ravi-CAL/P3.provenance.txt
+  sha: 163f8cfd15ff9fd18b7b18fc122594dd687cab48
 - path: plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-ravi-CAL/P4.provenance.txt
+  sha: 761c4eed4661a94be6d4918d343a0687642d28d2
 - path: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md
   sha: d69ac59501487d46cd37bf0628a1c75f516fa998
 - path: plans/context/STANDARDS.draft.json
@@ -144,11 +153,9 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Ravi
 reviewer_writer: Ravi
 side: ravi
@@ -173,9 +180,21 @@ history:
 - 2026-12-16T19:13:36+00:00 PLANNED->PENDING minted
 - 2026-12-16T19:14:08+00:00 PENDING->HELD waiting PDF-SEG-DRAFT-U4S1-ravi-CAL,PDF-PANEL-IMAGE-U4S1P1-ravi-CAL,PDF-PANEL-IMAGE-U4S1P2-ravi-CAL,PDF-PANEL-IMAGE-U4S1P3-ravi-CAL,PDF-PANEL-IMAGE-U4S1P4-ravi-CAL,plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/draft.json,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL/P1.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-ravi-CAL/P2.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-ravi-CAL/P3.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-ravi-CAL/P4.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL/P1.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-ravi-CAL/P2.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-ravi-CAL/P3.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-ravi-CAL/P4.provenance.txt
 - '2026-12-16T19:50:53+00:00 HELD->ESCALATED producer held twice: PDF-PANEL-IMAGE-U4S1P1-ravi-CAL,PDF-PANEL-IMAGE-U4S1P2-ravi-CAL,PDF-PANEL-IMAGE-U4S1P3-ravi-CAL,PDF-PANEL-IMAGE-U4S1P4-ravi-CAL'
+- '2026-12-16T20:31:12+00:00 ESCALATED->CLAIMABLE attempt 1: all depends_on DONE stamped (DRAFT CAL + PANEL P1-P4 CAL, P3/P4 n-2219); escalation was producer-held-twice, inputs now landed'
 held_since: '2026-12-16T19:14:08+00:00'
 held_count: 1
-chain_strikes: 2
+chain_strikes: 0
+attempt_history:
+- id: PDF-SEG-IMAGE-U4S1-ravi-CAL
+  by: ''
+  at: '2026-12-16T20:31:12+00:00'
+  verdict: killed/reactivated
+  cause: all depends_on DONE stamped (DRAFT CAL + PANEL P1-P4 CAL, P3/P4 n-2219); escalation was producer-held-twice, inputs now landed
+changes:
+- all depends_on DONE stamped (DRAFT CAL + PANEL P1-P4 CAL, P3/P4 n-2219); escalation was producer-held-twice, inputs now landed
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

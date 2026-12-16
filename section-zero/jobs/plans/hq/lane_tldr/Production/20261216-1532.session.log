@@ -1,0 +1,9 @@
+session_id: prod-1532-1797453172
+15:32:12 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:32:14 step 1 EXIT 0 fresh fetch f0bba9e03; prev 1529 resp present
+15:32:20 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1532 --side ravi --run-kind production --claim
+15:32:42 step 2 EXIT 4 NONE claimable; 13 noema-side skipped, 1 test skipped PDF-SEG-IMAGE-U4S1-ravi-CAL; review instead ASSET-PLAN-U3-noema-R8, ASSET-PLAN-U3-ravi-R18
+15:32:42 DECIDE picked none MINIMAL per exit 4
+15:32:52 step 3 RUN write TLDR + session log
+15:32:52 step 3 EXIT 0 TLDR written
+15:32:52 step 4 RUN python3 plans/context/jobcommit.py TLDR-P1532 "Production 1532 picked none" --files plans/hq/lane_tldr/Production/20261216-1532.md plans/hq/lane_tldr/Production/20261216-1532.session.log --author ravi

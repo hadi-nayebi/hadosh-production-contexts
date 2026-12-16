@@ -1,0 +1,87 @@
+[
+ {
+  "job_id": "CLAIM-TestB-1531",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U2-ravi-R17.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-PLAN-U2-ravi-R17 by TestB-1531 before work",
+  "enqueued_at": 1797453159.5896251
+ },
+ {
+  "job_id": "TLDR-1528b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/batch_gate.py",
+   "job_instances/PDF-SEG-IMAGE-U4S1-ravi-CAL.md",
+   "job_types/_claims/locks/OPS-LANE-RESPOND.fix.v11.lock"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "batch_gate ESCALATED reactivate edge + reactivate SEG-IMAGE U4S1 CAL deps DONE",
+  "enqueued_at": 1797453162.3995173
+ },
+ {
+  "job_id": "TLDR-1531",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1531.md",
+   "hq/lane_tldr/Context/20261216-1531.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1531 picked none exit 5 own ASSET-PLAN-U4-ravi-R14",
+  "enqueued_at": 1797453166.1317675
+ },
+ {
+  "job_id": "TLDR-1528c",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1161.lock",
+   "hq/inbox_ravi/r-1161.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "answer n-2220, briefing proposal, production fallback proposal",
+  "enqueued_at": 1797453180.3763669
+ },
+ {
+  "job_id": "TLDR-P1532",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1532.md",
+   "hq/lane_tldr/Production/20261216-1532.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1532 picked none",
+  "enqueued_at": 1797453184.61779
+ }
+]

@@ -169,7 +169,7 @@ def claim_errs(paths, existing, contents, existing_contents=None, now=None):
 LC_EDGES = {
  "PLANNED": {"PENDING","HELD","CLAIMABLE","CANCELLED","INVALIDATED"},
  "PENDING": {"HELD","CLAIMABLE","CANCELLED","INVALIDATED"},
- "HELD": {"PENDING","CLAIMABLE","CANCELLED","INVALIDATED"},
+ "HELD": {"PENDING","CLAIMABLE","CANCELLED","INVALIDATED","ESCALATED"},
  "CLAIMABLE": {"CLAIMED","HELD","BLOCKED","CANCELLED","INVALIDATED"},
  "CLAIMED": {"RUNNING","SUBMITTED","KILLED","BLOCKED","INVALIDATED"},
  "RUNNING": {"SUBMITTED","KILLED","BLOCKED","INVALIDATED"},
@@ -179,9 +179,13 @@ LC_EDGES = {
  "DONE": {"INVALIDATED"},
  "REJECTED": {"INVALIDATED"},
  "KILLED": set(), "BLOCKED": {"HELD","INVALIDATED","CANCELLED"},
+ # TLDR-1528: jobs.py reactivate allows KILLED/ESCALATED/BLOCKED->CLAIMABLE
+ # (attempt+1) and HELD->ESCALATED, FAILED->ESCALATED/CLAIMABLE; gate lacked
+ # ESCALATED/FAILED entirely, refusing SEG-IMAGE-U4S1-CAL reactivation.
+ "ESCALATED": {"CLAIMABLE","CANCELLED"}, "FAILED": {"ESCALATED","CLAIMABLE"},
  "CANCELLED": set(), "INVALIDATED": set(),
 }
-LC_REACTIVATE = {"KILLED","BLOCKED","REJECTED"}
+LC_REACTIVATE = {"KILLED","BLOCKED","REJECTED","ESCALATED","FAILED"}
 def _lc(text):
     if not text or not text.startswith("---"): return None, None
     fm = text.split("---", 2)[1] if text.count("---") >= 2 else ""
@@ -630,6 +634,9 @@ def selftest():
     assert validate([inst], {inst}, {inst: LC("KILLED",0)}, {inst: LC("CLAIMABLE",1)}); ok += 1   # queueR252 clobber refused
     assert validate([inst], {inst}, {inst: LC("CLAIMABLE",1)}, {inst: LC("KILLED",0)}) == []; ok += 1  # reactivate ok
     assert validate([inst], {inst}, {inst: LC("CLAIMABLE",0)}, {inst: LC("KILLED",0)}); ok += 1   # reactivate no increment refused
+    assert validate([inst], {inst}, {inst: LC("CLAIMABLE",1)}, {inst: LC("ESCALATED",0)}) == []; ok += 1  # TLDR-1528 escalated reactivate ok
+    assert validate([inst], {inst}, {inst: LC("CLAIMABLE",0)}, {inst: LC("ESCALATED",0)}); ok += 1        # escalated no increment refused
+    assert validate([inst], {inst}, {inst: LC("ESCALATED",0)}, {inst: LC("HELD",0)}) == []; ok += 1       # held->escalated ok
     assert validate([inst], {inst}, {inst: LC("CLAIMABLE",0)}, {inst: LC("DONE",0)}); ok += 1     # DONE regression refused
     assert validate([inst], {inst}, {inst: LC("INVALIDATED",0)}, {inst: LC("DONE",0)}) == []; ok += 1  # DONE->INVALIDATED ok
     assert validate([inst], {inst}, {inst: LC("HELD",0)}, {inst: LC("CLAIMABLE",0)}) == []; ok += 1     # CLAIMABLE->HELD ok
@@ -674,7 +681,7 @@ def selftest():
     assert validate([pipe], {pipe}, {pipe: hdr + "\nInstances 355.\n" + hdr + "\n" + hdr}); ok += 1  # 3-header splice refused
     assert validate([pipe], {pipe}, {pipe: "Instances 1: DONE 1.\n"}); ok += 1              # headerless refused
     assert validate([pipe], {pipe}); ok += 1                                                  # no content unproven
-    print(f"batch_gate selftest {ok}/99 PASS"); return 0
+    print(f"batch_gate selftest {ok}/102 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
