@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "TLDR-P0505",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-DRAFT-U11S2-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-0505.md",
+   "hq/lane_tldr/Production/20261216-0505.session.log",
+   "job_instances/PDF-SEG-DRAFT-U11S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U11S2-ravi-PROD/briefs/P4.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S2-ravi-PROD/briefs/P4.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S2-ravi-PROD/briefs/P5.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S2-ravi-PROD/briefs/P5.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S2-ravi-PROD/briefs/P6.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S2-ravi-PROD/briefs/P6.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S2-ravi-PROD/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 161,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0505 PDF-SEG-DRAFT-U11S2-ravi-PROD submitted",
+  "enqueued_at": 1797415621.8819933
+ },
+ {
+  "job_id": "SYNC-MERGE-0507",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0507",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0502-resp.md",
+   "hq/lane_tldr/TestB/20261216-0501-resp.md",
+   "hq/team_ravi/context-20261216-0505__context__0505.md",
+   "hq/team_ravi/testb-20261216-0505__testb__0505.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

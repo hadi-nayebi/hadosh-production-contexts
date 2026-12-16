@@ -1,0 +1,30 @@
+session_id: prod-worker-20261216-0505-837f2b77
+05:05:32 step 1 RUN cd ~/workspace/section-zero/polish && date; mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch; ls OPS-LANE-TLDR.md; git fetch -q --depth 1500 origin muse/sz-jobs
+05:05:33 step 1 EXIT 0 stamp 20261216-0505, fetch ok
+05:05:33 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md (v10)
+05:05:33 step 2 EXIT 0 type read
+05:05:40 step 3 RUN cat plans/AGENTS.md; cat plans/job_types/AGENTS.md; ls -t plans/hq/lane_tldr/Production/
+05:05:40 step 3 EXIT 0 previous 0502 pair present
+05:05:42 step 4 RUN cat plans/hq/lane_tldr/Production/20261216-0502.md and -resp.md
+05:05:42 step 4 EXIT 0 previous TLDR answered accept, no missing-response block
+DECIDE proceed to lane_wake claim production
+05:05:53 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0505 --side ravi --run-kind production --claim
+05:05:57 step 5 EXIT 0 lane_wake claim output in scratch/prod0505-wake.txt
+05:06:03 step 6 RUN cat instance, context_pack, segments, history files, _later, TestB 0449/0501
+05:06:08 step 6 EXIT 0 instance CLAIMED Production-0505, pack P4-P6, history read
+05:06:08 step 7 RUN cat U11S1/U13S1 draft.json + briefs, grep B095 transcript, verify source shas
+05:06:24 step 7 EXIT 0 examples copied shape, source shas match pinned, transcript B095.3-5 verified
+DECIDE P4 definitions stack beside phrase, P5 directions add and land on word, P6 many small arrow groupings flicker then map settles; axis_labels [] no axes shown, avoid trigger words
+05:06:24 step 8 RUN python3 write draft.json briefs prompts submit note
+05:06:24 step 8 EXIT 0 draft+briefs+prompts+submit written
+05:06:29 step 9 RUN python3 extract deliverable checks from instance and run each
+05:06:29 step 9 EXIT 0 checks run (see counts)
+05:06:32 step 10 RUN python3 plans/core/jobs/jobs.py --help
+05:06:32 step 10 EXIT 0 jobs help read
+05:06:35 step 11 RUN python3 plans/core/jobs/jobs.py seal --help
+05:06:35 step 11 EXIT 0 seal help
+05:06:38 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U11S2-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U11S2-ravi-PROD/draft.json
+05:06:39 step 12 EXIT 0 seal
+05:06:57 step 13 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0505.md
+05:06:57 step 13 EXIT 0 TLDR written checks 5/5
+05:06:57 step 14 RUN python3 plans/context/jobcommit.py TLDR-P0505 --files instance+draft+briefs+prompts+submit+TLDR+sessionlog --author ravi
