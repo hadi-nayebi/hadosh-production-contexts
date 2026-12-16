@@ -46,3 +46,23 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-16T23:23:18Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-16T23:23:19Z"}
 {"ev": "add", "id": "A-14", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint PDF-FRESH-CHECK-U9 at current STANDARDS sha 887720cd (minted 2e94a436 stale, blind exit1, instance BLOCKED) and fix copy-mint objective-empty", "evidence": "TestB 1819 lane_wake CLAIMED PDF-FRESH-CHECK-U9-ravi-R3, blind check minted video_json sha != actual, mint-on-claim copy-mint noema failed objective empty, depth short", "ts": "2026-12-16T23:23:41Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-16T23:25:08Z"}
+{"ev": "close", "id": "A-13", "evidence": "MAIN-1826c", "ts": "2026-12-16T23:25:16Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-16T23:25:16Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-16T23:25:42Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-16T23:25:43Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-16T23:26:39Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-16T23:26:40Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-16T23:27:45Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-16T23:27:46Z"}
+{"ev": "close", "id": "A-11", "evidence": "MAIN-1826b", "ts": "2026-12-16T23:28:01Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-16T23:28:15Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-16T23:28:16Z"}
+{"ev": "add", "id": "A-15", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint PDF-FRESH-CHECK-U12 at current STANDARDS sha b0420790 (minted 2e94a436 stale, blind exit1, BLOCKED; repeat of U9 A-14) and fix copy-mint objective-empty + depth short", "evidence": "TestB 1824 lane_wake CLAIMED PDF-FRESH-CHECK-U12-ravi-R4, blind minted video_json sha != actual, mint-on-claim copy-mint noema failed objective empty, depth short ravi2/noema2", "ts": "2026-12-16T23:28:23Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-16T23:29:46Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-16T23:29:47Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-16T23:30:17Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-16T23:30:18Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-16T23:30:38Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-16T23:30:39Z"}
+{"ev": "add", "id": "A-16", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "TestB picked none exit 4: only candidate PDF-PANEL-IMAGE-u4p2-P1-noema-R1 skipped side noema, mint ravi-side claimable work for TestB (repeat pattern A-9); blocked own U12/U8/U9 still agent-routed", "evidence": "TestB 1829 lane_wake NONE claimable SKIPPED side noema, blocked own PDF-FRESH-CHECK-U12-ravi-R4/U8-ravi-R1/U9-ravi-R3", "ts": "2026-12-16T23:31:02Z"}

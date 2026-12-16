@@ -1,0 +1,9 @@
+session_id: prod-worker-20261216-1826-a1
+18:27:59 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-TLDR v11; prev 1824+resp present
+18:27:59 step 1 EXIT 0 FETCH_HEAD f5ff17409aa9
+18:27:59 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+18:27:59 step 2 EXIT 0 open A-1 A-5 REPEATED; lens communication
+18:27:59 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1826 --side ravi --run-kind production --claim
+18:28:56 step 3 EXIT 4 NONE claimable; unlocked PDF-PANEL-IMAGE-u4p2-P1-ravi-R1 (test, skipped); review-instead test only
+18:28:56 DECIDE picked none MINIMAL per exit 4; no instance run, no rerun decision (agent layer)
+18:29:17 step 4 RUN write TLDR 20261216-1826.md; jobcommit TLDR-P1826

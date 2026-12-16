@@ -1033,6 +1033,7 @@ ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^hq/RAVI_MISTAKES\.md$'),  # 03:13 UUID + film-output entries refused 'no job file' (MAIN-0255c); a mistake log is paperwork, rowless  # Hadi 00:21: every Hadi message shared with Noema, ledger rowless
               re.compile(r'^plan/[A-Za-z0-9_./-]+\.md$'),
               re.compile(r'^plan/glossary\.json$'),  # 1644 SPEC-1640a refused: glossary refresh (json+md+spec) is paperwork, rowless
+              re.compile(r'^plan/deviation_queue\.json$'),  # A-13 DEV-1811c refused: deviation re-rank queue (deviation job is the only writer), exact path rowless
               re.compile(r'^job_instances/[^/]+\.md$'),
               re.compile(r'^job_instances/[^/]+/(?!instance\.md$)[A-Za-z0-9_./-]+\.(?:json|md|txt)$'),  # 2350 F2: instance deliverable rowless; txt = briefs/prompts (0100 F3: .txt briefs broke rowless, fell into phantom self-mint)
               re.compile(r'^hq/inbox_ravi/[A-Za-z0-9_.-]+-submit\.md$'),  # 2350 F2: submit note rowless
@@ -1101,7 +1102,13 @@ def test_rowless():
         and not rowless_ok(['context/assets/other.json']))
     case('glossary refresh allowed, other plan json refused', rowless_ok(
         ['plan/glossary.json','plan/GLOSSARY.md','plan/WORKFLOW_SPEC.md'])
-        and not rowless_ok(['plan/deviation_queue.json']))
+        and not rowless_ok(['plan/other_queue.json']))
+    case('deviation queue exact allowed, look-alikes refused (A-13)', rowless_ok(
+        ['plan/deviation_queue.json','plan/DEVIATION_TOP10.md','hq/asks.jsonl'])
+        and not rowless_ok(['plan/deviation_queue.json.bak'])
+        and not rowless_ok(['plan/x/deviation_queue.json'])
+        and not rowless_ok(['plan/deviation_queue2.json'])
+        and not rowless_ok(['plan/xdeviation_queue.json']))
     case('plan + FOCUS allowed', rowless_ok(['plan/first-run-campaign-draft.md',
                                             'hq/FOCUS.md', 'hq/inbox_ravi/r-884.md']))
     case('lane TLDR + session log + resp allowed', rowless_ok(

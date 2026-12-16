@@ -81,8 +81,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U9-ravi-R3
 type_version: 11
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'step1 source sha mismatch: minted STANDARDS.draft.json 2e94a43691abd42278a06a103fcf1276e626aacb0a5531a04cc98d22bf1617ba != actual 887720cd17a0f89dc35293a38b9d40632348addf464614c884e2cc3ac82f0975;
+  blind check exit1; owner mint remint at current standards sha'
 objective: 'PDF-FRESH-CHECK v11 round 3 unit-09 (new input; R1 unit-08, R2 unit-10): independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf (sha256 80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e)
   cold against transcript/visual/structure standards and the locked transcript; blind, non-maker; both sides run this same input (noema copy-mint at claim); mint-ahead fill enqueued 2026-12-16 (ravi-reviewer
   FRESH-CHECK 0/2)'
@@ -111,7 +112,7 @@ deadline: ''
 claimed_by: TestB-1819
 claimed_at: '2026-12-16T23:21:00+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-16T23:23:32+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -142,6 +143,8 @@ history:
 - 2026-12-16T23:20:00+00:00 PLANNED->PENDING minted
 - 2026-12-16T23:20:57+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T23:21:00+00:00 CLAIMABLE->CLAIMED by TestB-1819
+- '2026-12-16T23:23:32+00:00 CLAIMED->BLOCKED step1 source sha mismatch: minted STANDARDS.draft.json 2e94a43691abd42278a06a103fcf1276e626aacb0a5531a04cc98d22bf1617ba != actual 887720cd17a0f89dc35293a38b9d40632348addf464614c884e2cc3ac82f0975;
+  blind check exit1; owner mint remint at current standards sha'
 kill_at: '2026-12-16T23:41:00+00:00'
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
