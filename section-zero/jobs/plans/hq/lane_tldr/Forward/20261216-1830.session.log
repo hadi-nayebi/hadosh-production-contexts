@@ -1,0 +1,13 @@
+session_id: fwd1830-d35ca51fd94d4cb7
+RUN sync.py first attempt off 1739 base exit 3 FETCH GATE REFUSED fetch 231 >= 50, head abae29d78070
+DECIDE diff-first nearer base: rebuilt from forward1827 sync, no large fetch
+RUN sync.py exit 0 head 572903499aa4e06fdd581d7c2c34b610af35bb76 fetch 39 < 50, 1815/1818/1824-resp landed
+RUN read OPS-LANE-TLDR v11 + OPS-LANE-RESPOND v12 + lanes.noema.yaml (Forward builder max_claimed 1) exit 0
+RUN read 1827 TLDR + 1824-resp exit 0; sync-set verify exit 0 all present incl jobcommit.py gitq.py batch_gate.py lane_wake.py
+RUN lane_wake.py --lane Forward --worker Forward-1830 --side noema --top 10 exit 0 NEXT ASSET-ADOPT-U5T-noema-R4, one CLAIMABLE
+RUN source verify exit 0 pdf sha256 cb3f9141f9ea, evidence ded62534daa1 names asset_path, registry targeted fetch e8d2cda878c8 no duplicate
+RUN SZ_HEAD_SHA=572903499aa4 lane_wake.py --claim exit 4 CLAIM REFUSED claimed by Execute-1831 1m ago, NONE claimable
+RUN fresh head check exit 0 head 07d4ffabdfeb, 1827-resp landed, instance still CLAIMABLE at head (Execute seal not landed), ledger prevented duplicate
+BLOCKED sole claimable copy held by Execute-1831 in shared builder pool; mint-ahead gap for Forward
+SKIP duplicate run of ASSET-ADOPT-U5T-noema-R4
+RUN TLDR deliverable check v11 exit 0 (see commit step)
