@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-1759",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1759-resp.md",
+   "hq/lane_tldr/Context/20261216-1759-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1759",
+  "enqueued_at": 1797462306.9261029
+ },
+ {
+  "job_id": "TLDR-1802",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1802-resp.md",
+   "hq/lane_tldr/Context/20261216-1802-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1802",
+  "enqueued_at": 1797462318.9170148
+ },
+ {
+  "job_id": "SWEEP-1806",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1258.md",
+   "hq/team_ravi/testb-20261216-1804__testb__1804.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
