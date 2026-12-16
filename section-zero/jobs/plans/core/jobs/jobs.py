@@ -25,7 +25,7 @@ Defaults resolve against the jobs root (ensure_root): run from plans/ and the pi
 used to seal picked-none on a full queue (queueR112/R138 cwd trap); now main() chdirs
 to the script's jobs root when the cwd-relative defaults are missing, or refuses exit 2.
 """
-import sys, os, re, json, glob, argparse, shlex, datetime as dt, tempfile, shutil
+import sys, os, re, json, glob, argparse, shlex, datetime as dt, tempfile, shutil, copy
 import yaml
 
 TYPES = os.environ.get("JOBS_TYPES_DIR", "plans/job_types")
@@ -74,7 +74,18 @@ def now(): return dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
 def iso(t): return t.isoformat()
 def parse_t(s): return dt.datetime.fromisoformat(s)
 
+_READ_CACHE = {}  # wake0353 (r-974 picker cost): one lane_wake dry-run scans all_inst() ~7x
+# (kill_scan, readiness x2, own-state, busy_scopes, next_for, submitted-scan), each scan
+# re-parsing every instance front matter twice (yaml.compose + safe_load). Cache the parse
+# keyed by (abspath, mtime_ns, size); write() invalidates. Callers get a deepcopy so a
+# mutated fm never poisons the cache before write() lands it.
 def read(path):
+    ap = os.path.abspath(path)
+    try: st = os.stat(ap); key = (st.st_mtime_ns, st.st_size)
+    except OSError: key = None
+    hit = _READ_CACHE.get(ap)
+    if hit and key and hit[0] == key:
+        return copy.deepcopy(hit[1]), hit[2]
     t = open(path).read()
     m = re.match(r"^---\n(.*?)\n---\n?(.*)$", t, re.S)
     if not m: raise SystemExit(f"{path}: no front matter")
@@ -94,7 +105,9 @@ def read(path):
     node = yaml.compose(m.group(1))
     if node is not None: walk(node)
     if dupes: raise SystemExit(f"{path}: duplicate front-matter keys {dupes}")
-    return yaml.safe_load(m.group(1)) or {}, m.group(2)
+    fm, body = yaml.safe_load(m.group(1)) or {}, m.group(2)
+    if key: _READ_CACHE[ap] = (key, copy.deepcopy(fm), body)
+    return fm, body
 
 def _strict_json(path):
     """Duplicate keys at any level and non-finite constants refuse
@@ -109,6 +122,7 @@ def _strict_json(path):
     return json.load(open(path), object_pairs_hook=no_dup, parse_constant=no_const)
 
 def write(path, fm, body):
+    _READ_CACHE.pop(os.path.abspath(path), None)  # wake0353: never serve a pre-write parse
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
         f.write("---\n" + yaml.safe_dump(fm, sort_keys=False, allow_unicode=True, width=200) + "---\n" + body)
@@ -677,6 +691,15 @@ def selftest():
         fm = claim("S-CONV", "w9")
         assert fm["skill_sha"] == _h.sha256(b"craft line\n").hexdigest() and fm["skill_path"].endswith("T2.skill.md"); ok += 1
     finally: globals()["TYPES"] = _types
+    # wake0353 read cache: mutation of a returned fm must not poison later reads,
+    # an external rewrite (new size) must be seen, write() must invalidate.
+    _cp = os.path.join(INST, "CACHE.md"); write(_cp, {"instance_id": "CACHE", "lifecycle": "CLAIMABLE"}, "# b\n")
+    _f1, _ = read(_cp); _f1["lifecycle"] = "DONE"
+    assert read(_cp)[0]["lifecycle"] == "CLAIMABLE"; ok += 1
+    open(_cp, "w").write("---\ninstance_id: CACHE\nlifecycle: HELD\nextra: padding-padding\n---\n# b\n")
+    assert read(_cp)[0]["lifecycle"] == "HELD"; ok += 1
+    write(_cp, {"instance_id": "CACHE", "lifecycle": "PENDING"}, "# b\n")
+    assert read(_cp)[0]["lifecycle"] == "PENDING"; ok += 1
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")
 
 def quoting_selftest(d, base):
