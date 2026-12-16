@@ -1,0 +1,24 @@
+session_id: f1a1d9bb-00d3-4786-9409-40f97a6ad119
+06:13:29 step 0 RUN ls TestB lane dir; date; read OPS-LANE-TLDR.md v11; cat previous TLDR 0608 (no -resp yet, one wake only) and 0604-resp exists
+06:13:29 step 0 EXIT 0 stamp 20261216-0610 session f1a1d9bb-00d3-4786-9409-40f97a6ad119 previous 0608 unanswered one wake, claim allowed
+06:13:33 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+06:13:35 step 1 EXIT 0 fresh git fetched
+06:13:50 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0610 --side ravi --claim
+06:13:56 step 2 EXIT 0 lane_wake output in scratch/testb-0610-wake.txt
+06:14:03 step 3 RUN cat instance U13S6, context_pack U13S6, history U13S4 U13S5 resp0608 TLDR0608 log0608 _later/PDF-SEG-DRAFT
+06:14:03 step 3 EXIT 0 instance pack history read
+06:14:11 step 4 RUN sed rest read file; cat U13S3 draft brief prompt submit; git hash-object pinned sources; grep B104 transcript
+06:14:11 step 4 EXIT 0 history shape shas transcript read
+06:14:27 step 5 RUN python3 write draft.json briefs/P13.txt P14.txt prompts submit note for U13S6
+06:14:27 step 5 EXIT 0 draft files written
+06:14:35 step 6 RUN run 5 instance deliverable checks extracted from front matter
+06:14:36 step 6 EXIT 0 instance checks done
+06:14:41 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U13S6-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U13S6-ravi-PROD/draft.json
+06:14:41 step 7 EXIT 0 sealed
+06:14:57 DECIDE purpose copied verbatim from pack into both panel_briefs, plain word tiles and blank pages with no readable marks so generation invents no text, no axis/scale/spread/dimension words so axis_labels empty, beats 1:1 P13/B104.2 P14/B104.3, guess point flicking to real point then pairs tightening across page streams
+06:14:57 step 8 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-0610.md
+06:14:57 step 8 EXIT 0 TLDR written
+06:15:07 step 9 RUN run 2 OPS-LANE-TLDR v11 deliverable checks with report_file/lane substituted
+06:15:08 step 9 EXIT 0 OPS checks done
+06:15:16 step 10 RUN python3 plans/context/jobcommit.py TLDR-B0610 TestB-0610-PDF-SEG-DRAFT-U13S6-submitted --files instance draft briefs prompts submit TLDR sessionlog --author ravi
+06:15:17 step 10 EXIT 0 jobcommit queued TLDR-B0610

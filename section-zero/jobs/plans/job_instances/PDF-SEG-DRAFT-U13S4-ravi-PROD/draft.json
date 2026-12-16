@@ -1,0 +1,44 @@
+{
+ "panels": [
+  {
+   "panel_id": "P9",
+   "beat_ids": [
+    "B103.8"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P9",
+     "text": "Why town, and not village? Bank still carries everything the model has read about it."
+    },
+    {
+     "panel_id": "P9",
+     "text": "If bank shows up more often in pages about towns than about villages, that leaning comes along."
+    }
+   ],
+   "effect": "Faint ghost pages rise behind the bank tile and a thin glowing pull reaches from bank toward the chosen town tile, while the village tile stays dimmer beside it.",
+   "panel_brief": "Purpose: explain why town and not village, because bank still carries everything the model has read about it and that leaning is a bias baked in from the text it learned from. Generated comic collage panel in a dark void: the glowing sentence river at left with one plain bank tile lit warm, faint blank ghost pages layered behind that tile with soft ruled lines and round seals but no readable marks, and on the curved concept sphere surface at right one bright point with two plain nearby tiles, the nearer tile ringed warm as the chosen town and the farther tile dim as village, a single thin glowing pull curving from the bank tile to the chosen tile.",
+   "purpose": "Purpose: explain why town and not village, because bank still carries everything the model has read about it and that leaning is a bias baked in from the text it learned from",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U13S4-ravi-PROD/briefs/P9.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U13S4-ravi-PROD/briefs/P9.prompt.txt"
+  },
+  {
+   "panel_id": "P10",
+   "beat_ids": [
+    "B103.9"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P10",
+     "text": "It's a bias, baked in from the text it learned from."
+    }
+   ],
+   "effect": "The thin pull from bank to the chosen town tile holds steady and settles into a fixed glowing groove, ghost pages still faint behind bank.",
+   "panel_brief": "Purpose: explain why town and not village, because bank still carries everything the model has read about it and that leaning is a bias baked in from the text it learned from. Generated comic collage panel in a dark void: closer hold on the same curved concept sphere surface and bright point, the chosen plain tile still ringed warm and the dimmer plain tile beside it, the thin glowing pull from the bank tile in the sentence river now settled into a fixed groove that does not move, faint blank ghost pages still layered behind the bank tile with no readable marks.",
+   "purpose": "Purpose: explain why town and not village, because bank still carries everything the model has read about it and that leaning is a bias baked in from the text it learned from",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U13S4-ravi-PROD/briefs/P10.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U13S4-ravi-PROD/briefs/P10.prompt.txt"
+  }
+ ]
+}

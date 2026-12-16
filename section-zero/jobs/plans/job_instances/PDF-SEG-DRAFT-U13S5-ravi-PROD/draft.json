@@ -1,0 +1,48 @@
+{
+ "panels": [
+  {
+   "axis_labels": [],
+   "balloons": [
+    {
+     "panel_id": "P11",
+     "text": "Pick one, and the sentence grows by a word."
+    },
+    {
+     "panel_id": "P11",
+     "text": "Then every word looks back again, borrows again, and the next guess points somewhere new."
+    }
+   ],
+   "beat_ids": [
+    "B104"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-PROD/briefs/P11.txt",
+   "effect": "Chosen word tile joins the sentence, threads redraw over the longer sentence, and a new point lights on the sphere surface.",
+   "panel_brief": "Purpose: show that picking one word grows the sentence and the looking back and borrowing runs again for the next guess, so word by word is how a model writes every answer you have read from a chatbot. Generated comic collage panel in a dark void: a glowing river of word tiles lengthens as one bright chosen tile joins its end, fine threads redraw from every tile back over the longer sentence, and a new bright point lights on the curved concept sphere surface ahead.",
+   "panel_id": "P11",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-PROD/briefs/P11.prompt.txt",
+   "purpose": "Purpose: show that picking one word grows the sentence and the looking back and borrowing runs again for the next guess, so word by word is how a model writes every answer you have read from a chatbot"
+  },
+  {
+   "axis_labels": [],
+   "balloons": [
+    {
+     "panel_id": "P12",
+     "text": "Word by word, that's how a model writes."
+    },
+    {
+     "panel_id": "P12",
+     "text": "Every answer you've read from a chatbot was built this way."
+    }
+   ],
+   "beat_ids": [
+    "B104.1"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-PROD/briefs/P12.txt",
+   "effect": "The loop repeats: a new word tile lands, threads sweep back over the sentence, the next tile lands, the sentence writing itself.",
+   "panel_brief": "Purpose: show that picking one word grows the sentence and the looking back and borrowing runs again for the next guess, so word by word is how a model writes every answer you have read from a chatbot. Generated comic collage panel in a dark void: the same glowing sentence lengthens tile by tile in a repeating loop, threads sweeping back and forth as each new tile lands, the sentence writing itself across the frame toward a familiar chat window glow at the far end.",
+   "panel_id": "P12",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-PROD/briefs/P12.prompt.txt",
+   "purpose": "Purpose: show that picking one word grows the sentence and the looking back and borrowing runs again for the next guess, so word by word is how a model writes every answer you have read from a chatbot"
+  }
+ ]
+}

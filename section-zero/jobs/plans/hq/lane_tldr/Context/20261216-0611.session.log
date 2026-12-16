@@ -1,0 +1,25 @@
+session_id: ctx-worker-20261216-0611-a1
+06:12:03 step 1 RUN ls plans/hq/lane_tldr/Context; cat plans/job_types/ops/OPS-LANE-TLDR.md; cat 20261216-0602.md + session log head
+06:12:03 step 1 EXIT 0 OPS-LANE-TLDR v11 read; previous wake 0602 TLDR present, resp not yet (one wake, not >1)
+06:12:12 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:12:13 step 2 EXIT 0 fresh muse/sz-jobs fetched
+06:12:13 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0611 --side ravi --claim
+06:12:19 step 3 EXIT 0 lane_wake output in scratch/ctx0611-wake.txt
+06:12:43 step 4 RUN cat history files + instance + context_pack + segments S5 + transcript B104
+06:12:57 step 4 EXIT 0 history files read (U13S3/U13S2 instances, TestB 0604/0608 logs+TLDR, _later); context pack P11=B104 P12=B104.1
+06:12:57 step 5 RUN git hash-object pinned sources; grep B104 transcript; segments S5
+06:13:17 step 5 EXIT 0 3 pinned shas match; B104/B104.1 verbatim lines confirmed; S5 P11=B104 P12=B104.1
+06:13:17 step 6 RUN write draft.json briefs prompts submit note for P11 P12
+06:13:17 step 6 EXIT 0 draft+briefs+prompts+submit written
+06:13:23 step 7 RUN 5 instance deliverable checks extracted from front matter
+06:13:24 step 7 EXIT 0 instance checks done
+06:13:30 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U13S5-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-PROD/draft.json
+06:13:30 step 8 EXIT 0 seal done
+06:13:42 step 9 RUN write TLDR 20261216-0611.md
+06:13:42 step 9 EXIT 0 TLDR written
+06:13:49 step 10 RUN OPS-LANE-TLDR v11 deliverable checks with report_file/lane substituted
+06:13:49 step 10 EXIT 0 OPS-LANE-TLDR v11 checks done
+06:13:58 DECIDE step 10 extraction split on --- inside check; rerun line-wise front matter
+06:13:59 step 10 EXIT 0 OPS-LANE-TLDR v11 checks rerun line-wise
+06:14:06 step 11 RUN python3 plans/context/jobcommit.py TLDR-0611 "Context 0611 PDF-SEG-DRAFT-U13S5-ravi-PROD SUBMITTED" --files <instance+draft+briefs+prompts+submit+TLDR+log> --author ravi
+06:14:06 step 11 EXIT 0 jobcommit TLDR-0611 queued
