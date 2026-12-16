@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "TLDR-0614",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0610-resp.md",
+   "hq/lane_tldr/TestB/20261216-0610-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0610 accept U13S6 draft",
+  "enqueued_at": 1797419762.502364
+ }
+]
