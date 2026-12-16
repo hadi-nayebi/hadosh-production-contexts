@@ -23,7 +23,7 @@ types added during planning write -> cross-review -> accept, none to fill room.
   Hadi (20:20), two perspectives side by side — abstraction (type
   slots/edges/standards/checks) paired with objective (instance fill
   + output) (20:25); Noema second opinion before Hadi sees it (20:22).
-  Job-1 PNG exists; audio + Noema opinion pending. Explainer time is
+  Job-1 PNG + 288 s audio exist (goal files/explainers/, git copy job_types/_explainers/PDF-SEGMENT/); Noema opinion pending. TX-AMEND v7 r8 accept 20:30; SCHEMA-CHANGE v7 claimed in n-1941 queueR78 is not in git (v6, r8 accept stands). Explainer time is
   a per-proven-job cost the schedule must carry (measure on job 1).
 
 ## Where we are (recomputed queueR59, head 3c79fef4)

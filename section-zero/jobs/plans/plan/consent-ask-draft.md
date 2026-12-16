@@ -1,5 +1,21 @@
 # Consent ask for Hadi — draft for main to deliver (proposal only)
 
+## Current stage update 2026-12-15 20:36 (supersedes the ask below)
+Hadi changed the stage at 19:49/20:05: first-run testing, one job at a
+time, both leads' workers on the same input, both must pass = proven;
+progress = jobs proven / 98. Job 1 PDF-SEGMENT proven (both DONE in
+git), explainer infographic + 288 s audio made, Noema second opinion
+owed before Hadi sees it (20:20-20:25). Job 2 PDF-SEG-CONTEXT held
+for owner resp on unit-spelling pin before claim/seal. Catalog edge
+audit reopened 13 types; r-878 parks new problems on accepted types
+in _later/ until their first run approaches. TX-AMEND v7 back to
+accept (r8, this wake). No consent ask is live yet: the multi-day
+plan is planned from measured first-run times, and the ask below is
+re-issued only when the proven set + rates support it. Nothing here
+mints, restarts lanes, or starts production.
+
+---
+
 One decision: approve Block 0 + Day 1 proof, or not yet.
 
 Where we are, verified in git 2026-12-15 evening: the job-type catalog is

@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "FR2-XREV-2033",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U6S1-noema.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "job2 cross-review Ravi on Noema pack PASS",
+  "enqueued_at": 1797384802.3150234
+ },
+ {
+  "job_id": "TLDR-2028d",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-881.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-881 answering n-1941",
+  "enqueued_at": 1797384809.2450387
+ },
+ {
+  "job_id": "TLDR-2028c",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-2028c.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "first-run/done: campaign draft status 20:33 proven 1/98 job2 held",
+  "enqueued_at": 1797384819.5271878
+ },
+ {
+  "job_id": "TLDR-2028e",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/TLDR-2028e.md",
+   "plan/consent-ask-draft.md",
+   "plan/multi-day-plan-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "first-run/done: consent ask + multi-day status to first-run stage",
+  "enqueued_at": 1797384846.1392252
+ }
+]

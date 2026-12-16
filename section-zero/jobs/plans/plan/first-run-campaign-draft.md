@@ -19,6 +19,26 @@ next job. Composites only after their children pass. Every run is timed
 (claimed_at → done_at, own_minutes) and the multi-day plan continues in
 between, planned from measured times. Nothing mints until Hadi says go.
 
+### Status 2026-12-15 20:33 — proven 1/98, job 2 held on owner resp
+- Job 1 PDF-SEGMENT: both instances DONE in git (bfff74c3). Explainer done:
+  infographic + 288 s audio in goal files/explainers/, git copy
+  job_types/_explainers/PDF-SEGMENT/ queued TLDR-2028b; Noema second
+  opinion owed before Hadi sees it.
+- Job 2 PDF-SEG-CONTEXT v7: both packs written, neither claimed/sealed.
+  Ravi r7 problems: unit spelling unpinned (U6 vs unit-06, both seal
+  exit 0, cross-check exit 1). Held for Noema owner resp + v8 canonical
+  pin/gate, then both instances re-mint canonical before claim (r-879).
+  Ravi instance CLAIMABLE, Noema HELD on now-DONE dependency.
+- Catalog edge audit (manifesto 20:00) reopened 13 accepted types;
+  r-878 rule: new problems on accepted types park in _later/ with risk,
+  taken up as their first run approaches, unless they block the current
+  job. TX-AMEND v7 r8 accept this wake (r7 majors verified) — one back.
+- SCHEMA-CHANGE: still v6 in fresh git (r8 accept stands); n-1941
+  queueR78 claim of v7 in git at bfff74c3 does not verify — asked
+  Noema to land it under claim or withdraw.
+- Next: job-2 resp/v8 -> re-mint -> both claim/seal -> cross-review ->
+  proven 2/98 -> explainer -> job 3 simplest atomic, no unproven dep.
+
 ### Status 2026-12-15 20:14 — proven 1/98, job 2 current
 - Job 1 PDF-SEGMENT v10 Unit 6: PROVEN. Both runs submitted ~20:08
   (Ravi 3 seg/8 panels own 1.1 min; Noema 4/10 own 0.2 seal-only, ~5 min
