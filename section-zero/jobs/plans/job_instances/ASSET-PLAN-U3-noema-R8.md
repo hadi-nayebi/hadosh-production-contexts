@@ -95,9 +95,10 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-PLAN-U3-noema-R8
 type_version: 20
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
-objective: 'ASSET-PLAN v20 test round 8 noema side copy-minted on Ravi R8 canonical pins (queueR284, r-1105 ask): list every asset the stamped unit PDF needs, one row per unique asset; CLAIMABLE for lane pick, no hand run; same source list as ravi R8'
+objective: 'ASSET-PLAN v20 test round 8 noema side copy-minted on Ravi R8 canonical pins (queueR284, r-1105 ask): list every asset the stamped unit PDF needs, one row per unique asset; CLAIMABLE for lane
+  pick, no hand run; same source list as ravi R8'
 source:
 - path: plans/context/units/unit-03-APPROVED-v5.pdf
   sha: 6782d2d6e680a8931972b84bbcd37d135ca9d143
@@ -130,8 +131,9 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-1431
+claimed_at: '2026-12-16T19:52:44+00:00'
+claimed_head: e8a8f112f100093acfafad2a0884e28a22d89e5f
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -158,7 +160,8 @@ history:
 - 2026-12-16T19:11:02+00:00 PLANNED->PENDING minted
 - 2026-12-16T19:12:00+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T19:12:00+00:00 CLAIMABLE->CLAIMED by Context-1411
-kill_at: '2026-12-16T19:52:00+00:00'
+- 2026-12-16T19:52:44+00:00 CLAIMABLE->CLAIMED by Execute-1431
+kill_at: '2026-12-16T20:32:44+00:00'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type
