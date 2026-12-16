@@ -77,17 +77,17 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U11S2P6-noema-PROD
 type_version: 8
-lifecycle: BLOCKED
-held_on: 'step 2 prompt input: pinned prompt verbatim splits into sub-panels 4/4 across 0710+0743 wakes; needs upstream single-scene prompt wording change before reactivate'
+lifecycle: CLAIMABLE
+held_on: prompt fix landed upstream queueR221, awaiting reactivate
 objective: PANEL-IMAGE production panel P6 image for Unit 11 S2 from DONE PDF-SEG-DRAFT-U11S2-ravi-PROD draft; graduated type, odd-unit Noema scope, mint-ahead by queueR204 (lanes x2 depth) so Execute/Forward
   never idle picked-none; CLAIMABLE for lane pick, not a star round, no hand run
 source:
 - path: plans/job_instances/PDF-SEG-DRAFT-U11S2-ravi-PROD/draft.json
-  sha: 3fbf88782ddda703a9c46164fa1a9b29f24a931d
+  sha: a503a353703b3bdbbcc9c6d2f394efd881f1d864
 - path: plans/job_instances/PDF-SEG-DRAFT-U11S2-ravi-PROD/briefs/P6.txt
-  sha: ae750cd9421c32a6b309536e68fa81709401aa82
+  sha: dec891c4aa20687dd9199fd19acb2ed466b43776
 - path: plans/job_instances/PDF-SEG-DRAFT-U11S2-ravi-PROD/briefs/P6.prompt.txt
-  sha: 70daf2f4212b170f6d53a1b800317511cf3308e5
+  sha: 5724d9ed982f450b252fa1c1199d273e455f6af5
 - path: plans/context/STANDARDS.draft.json
   sha: 903f9070b37e40fd317949a1bc73db23c023922d
 scope:
@@ -108,11 +108,9 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Execute-0743
-claimed_at: '2026-12-16T12:54:24+00:00'
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Noema
 reviewer_writer: Ravi
 side: noema
@@ -123,10 +121,24 @@ history:
 - 2026-12-16T11:24:36+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T12:54:24+00:00 CLAIMABLE->CLAIMED by Execute-0743
 - '2026-12-16T13:01:36+00:00 CLAIMED->BLOCKED step 2 prompt input: pinned prompt verbatim splits into sub-panels 4/4 across 0710+0743 wakes; needs upstream single-scene prompt wording change before reactivate'
-kill_at: '2026-12-16T13:04:24+00:00'
-skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
-skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
-held_since: '2026-12-16T13:01:36+00:00'
+- 2026-12-16T13:11:45+00:00 BLOCKED->HELD prompt fix landed upstream queueR221, awaiting reactivate
+- '2026-12-16T13:11:45+00:00 HELD->CLAIMABLE attempt 1: prompt fix upstream queueR221: comic collage -> single full-frame no sub-panels + temporal flicker/settles -> one frozen moment held steady (brief+prompt+draft.json
+  P6); source pins refreshed'
+held_since: '2026-12-16T13:11:45+00:00'
+paused_minutes: 0.0
+held_count: 1
+attempt_history:
+- id: PDF-PANEL-IMAGE-U11S2P6-noema-PROD
+  by: Execute-0743
+  at: '2026-12-16T13:11:45+00:00'
+  verdict: killed/reactivated
+  cause: 'prompt fix upstream queueR221: comic collage -> single full-frame no sub-panels + temporal flicker/settles -> one frozen moment held steady (brief+prompt+draft.json P6); source pins refreshed'
+changes:
+- 'prompt fix upstream queueR221: comic collage -> single full-frame no sub-panels + temporal flicker/settles -> one frozen moment held steady (brief+prompt+draft.json P6); source pins refreshed'
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+chain_strikes: 0
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
