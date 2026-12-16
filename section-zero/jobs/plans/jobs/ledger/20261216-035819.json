@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-0353",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0353-resp.md",
+   "hq/lane_tldr/Context/20261216-0353-resp.session.log",
+   "hq/team_ravi/context-20261216-0357__context__0357.md",
+   "jobs/ctx/TLDR-0353.md"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0353 picked none accept, F1 routed",
+  "enqueued_at": 1797411449.6282322
+ },
+ {
+  "job_id": "TLDR-0357",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0352-resp.md",
+   "hq/lane_tldr/TestB/20261216-0352-resp.session.log",
+   "hq/team_ravi/testb-20261216-0357__testb__0357.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "review-failed",
+  "what": "TestB lane response 0352 accept picked none",
+  "enqueued_at": 1797411460.4361649
+ },
+ {
+  "job_id": "SWEEP-0358",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0350-resp.md",
+   "hq/lane_tldr/Production/20261216-0353-resp.md",
+   "hq/team_ravi/production-20261216-0355__production__0355.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
