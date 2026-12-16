@@ -1,0 +1,46 @@
+session_id: ctx-worker-20261216-0505-a1
+05:05:24 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:05:25 step 1 EXIT 0 fetch done
+05:05:25 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+05:05:25 step 2 EXIT 0 type read
+05:05:28 step 3 RUN ls -t plans/hq/lane_tldr/Context/ | head -20
+05:05:28 step 3 EXIT 0 listed
+05:05:31 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0505 --side ravi --claim
+05:05:35 step 4 EXIT 0 wake output saved scratch
+05:05:40 step 5 RUN cat history files + instance + segments
+05:05:40 step 5 EXIT 0 history+instance read
+05:05:45 step 6 RUN grep transcript B095-B097; cat prev packs; git ls-tree FETCH_HEAD
+05:05:46 step 6 EXIT 0 inputs read
+05:05:56 step 7 RUN find commit matching pinned blobs in repo mirror
+05:05:56 step 7 EXIT 0 blob match search
+05:06:11 step 8 RUN write context_pack.md and submit note
+05:06:11 DECIDE purpose=one-word change swings total from boat to container; claims copy narration/visual exactly, no embellishment per _later
+05:06:11 step 8 EXIT 0 pack+note written
+05:06:18 step 9 RUN minted context check as written (root .)
+05:06:18 step 9 EXIT 1 minted check as written
+05:06:18 step 10 RUN SZ_GIT_ROOT=repo mirror minted context check verbatim
+05:06:19 step 10 EXIT 0 context check with SZ_GIT_ROOT
+05:06:19 step 11 RUN container_checks note
+05:06:19 step 11 EXIT 0 note check
+05:06:24 step 12 RUN python3 plans/core/jobs/jobs.py --help
+05:06:24 step 12 EXIT 0 help read
+05:06:27 step 13 RUN python3 plans/core/jobs/jobs.py seal --help
+05:06:27 step 13 EXIT 0 seal help
+05:06:31 step 14 RUN SZ_GIT_ROOT=repo python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U11S3-ravi-PROD --output plans/job_instances/PDF-SEG-CONTEXT-U11S3-ravi-PROD/context_pack.md
+05:06:31 step 14 EXIT 0 seal
+05:06:43 step 15 RUN write TLDR 20261216-0505.md
+05:06:43 step 15 EXIT 0 TLDR written
+05:06:49 step 16 RUN OPS-LANE-TLDR deliverable checks substituted report_file/lane
+05:06:49 step 16 EXIT 2 TLDR deliverable checks
+05:06:53 step 17 RUN ls plans/core/jobs/*check* ; grep -rn lane-pair plans/core/jobs/*.py | head
+05:06:53 step 17 EXIT 0 check tooling listed
+05:07:03 step 18 RUN jobs.py check/ops_checks help (unlogged probe, recorded here)
+05:07:03 step 18 EXIT 0 help read
+05:07:03 step 19 RUN TLDR deliverables via jobs engine parser
+05:07:03 step 19 EXIT 0 TLDR checks via engine
+05:07:07 step 20 RUN TLDR deliverables via jobs.parse_t
+05:07:07 step 20 EXIT 1 TLDR deliverable checks
+05:07:14 step 21 RUN TLDR deliverables via yaml front-matter split
+05:07:14 step 21 EXIT 0 TLDR deliverable checks
+05:07:19 step 22 RUN python3 plans/context/jobcommit.py TLDR-0505 Context0505 --files instance pack submit TLDR log --author ravi
+05:07:07:19 step 22 EXIT 0 jobcommit queued
