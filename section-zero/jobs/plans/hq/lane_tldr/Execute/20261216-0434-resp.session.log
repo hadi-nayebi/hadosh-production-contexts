@@ -1,0 +1,3 @@
+session_id: execute-0434-agent
+RUN read local TLDR exit 0; GitHub 403 rate limit hard stop no calls
+DECIDE blocked escalated main; correction owed
