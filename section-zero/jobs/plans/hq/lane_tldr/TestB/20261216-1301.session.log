@@ -1,0 +1,13 @@
+session_id: testb-1301-5ae61868e3e8
+13:01:46 step 1 RUN cd ~/workspace/section-zero/polish && mkdir -p plans/hq/lane_tldr/TestB ~/workspace/scratch && date && ls/head OPS-LANE-TLDR.md
+13:01:46 step 1 EXIT 0 OPS-LANE-TLDR v11 read; stamp 20261216-1301
+13:01:59 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; head previous TLDR+resp
+13:02:01 step 2 EXIT 0 fetch done; prev 1258 paired resp exists
+13:02:07 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1301 --side ravi --claim
+13:02:21 step 3 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+13:02:37 step 4 RUN grep picked-none prior TestB TLDRs for shape
+13:02:37 step 4 EXIT 0 prior 1243/1252 MINIMAL shape confirmed
+13:02:37 DECIDE picked none MINIMAL exit4; no instance run; findings F1 mint v15 unproven
+13:02:37 step 5 RUN write TLDR 20261216-1301.md
+13:02:37 step 5 EXIT 0 TLDR written
+13:02:37 step 6 RUN jobcommit TLDR-B1301 TLDR+session log

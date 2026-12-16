@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-B1301",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1301.md",
+   "hq/lane_tldr/TestB/20261216-1301.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1301 picked none exit4",
+  "enqueued_at": 1797444177.942262
+ },
+ {
+  "job_id": "TLDR-1304",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1301-resp.md",
+   "hq/lane_tldr/TestB/20261216-1301-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1301 idle",
+  "enqueued_at": 1797444415.8998325
+ },
+ {
+  "job_id": "SYNC-MERGE-1311",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1311",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1259-resp.md",
+   "hq/team_ravi/context-20261216-1301__context__1301.md",
+   "hq/team_ravi/production-20261216-1300__production__1300.md",
+   "hq/team_ravi/testb-20261216-1301__testb__1301.md",
+   "hq/team_ravi/testb-20261216-1303__testb__1303.md"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 25 drifted text files"
+ }
+]
