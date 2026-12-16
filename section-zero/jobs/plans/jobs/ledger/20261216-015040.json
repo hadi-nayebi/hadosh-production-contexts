@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "TLDR-0147a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U8S1-noema-R5.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 129,
+  "lines_removed": 42,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "DRAFT noema R5 DONE cross-review, ledger rerun, campaign status",
+  "enqueued_at": 1797403793.40207
+ }
+]

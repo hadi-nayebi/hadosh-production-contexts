@@ -104,7 +104,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U8S1-noema-R5
 type_version: 14
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Job 3 round 5 (star 5/5 graduation attempt) on PDF-SEG-DRAFT v14: draft Unit 8 S1 panels P1-P2 (B079.1-B079.2) on Ravi DONE segments + Noema DONE context pack (same canonical input both sides,
   Purpose claim present), vary-input; purpose verbatim from context-pack claim; noema side, lane picks CLAIMABLE'
@@ -154,8 +154,17 @@ history:
 - 2026-12-16T06:43:15+00:00 CLAIMABLE->CLAIMED by Execute-0141
 - 2026-12-16T06:44:56+00:00 CLAIMED->RUNNING
 - 2026-12-16T06:44:56+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/execute0141/repo/section-zero/jobs/plans/job_instances/PDF-SEG-DRAFT-U8S1-noema-R5/draft.json
+- 2026-12-16T06:49:10+00:00 SUBMITTED->IN_REVIEW by ravi-main
+- 2026-12-16T06:49:10+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T07:03:15+00:00'
 seal_output: /home/hatch/workspace/execute0141/repo/section-zero/jobs/plans/job_instances/PDF-SEG-DRAFT-U8S1-noema-R5/draft.json
+reviewed_at: '2026-12-16T06:49:10+00:00'
+review_wait_minutes: 4.2
+review:
+  by: ravi-main
+  verdict: 'yes'
+  evidence: 'cross-review wake0147: checks 5/5 exit0 rerun; panels/beats/balloons/purpose/axis identical to ravi R5; brief wording differs only, same visual direction'
+  at: '2026-12-16T06:49:10+00:00'
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start

@@ -834,3 +834,23 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
   OPS pair 0/5, D9 OPEN on that gap. DRAFT ravi R5 NEXT prio 10.
 - Stars: SEGMENT 5/5, CONTEXT 5/5 graduated 2/100, DRAFT 4/5,
   PANEL-IMAGE 1/5, OPS pair 0/5. 15 stars.
+
+### Status 2026-12-16 01:47 — DRAFT R5 both DONE, star 5 pending landing; SEGMENT U9 ravi in
+- Cross-review PDF-SEG-DRAFT-U8S1-noema-R5 (Execute-0141, 1.7 min):
+  checks 5/5 exit 0 rerun; panels/beats/balloons/purpose/axis
+  identical to ravi R5 (Context-0130, 1.5 min), brief wording
+  differs only, same visual direction. Stamped DONE wake0147.
+  Both sides ran the real lane path this round; DRAFT has no
+  skill file, so no skill condition. Star 5 + graduation count
+  when the DONE stamp lands and ledger reruns (ledger from git
+  at 01:49 still 16 stars, graduated 0/100, DRAFT 4/5).
+- Context 0140 pair session-reviewed: SEGMENT U9 ravi R6
+  SUBMITTED 1.7 min, skill injected, history applied, checks
+  3/3, resp accept landed-only. F1 [L:fm] submit-record path
+  (owner next bump), F2 [L:cron] stale-read closed in r-949.
+  No UNCLEAR/BLOCKED/SKIP. Noema CONF CLAIMABLE prio 30.
+- Execute 0141 resp not yet written (Noema agent layer owed);
+  OPS pair star waits on complete pairs cross-reviewed.
+- Stars: SEGMENT 5/5 HELD, CONTEXT 5/5 HELD, DRAFT 5/5 pending
+  landing, PANEL-IMAGE 2/5 (ravi R3 P2 CLAIMABLE), OPS 0/5.
+  Graduated 0/100 under D19 until DRAFT stamp lands.

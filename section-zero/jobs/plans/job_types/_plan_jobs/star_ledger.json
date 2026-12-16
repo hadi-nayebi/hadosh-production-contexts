@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T06:46:11.457161+00:00",
+ "generated": "2026-12-16T06:49:34.213598+00:00",
  "jobs": [
   {
    "job": "1",
@@ -160,7 +160,7 @@
      "instance": "PDF-SEGMENT-U9-noema-C1",
      "side": "noema",
      "version": "16",
-     "lifecycle": "CLAIMABLE",
+     "lifecycle": "INVALIDATED",
      "own_minutes": null,
      "input_sha": "903f9070,74d4ab0e,c0e02195",
      "done": null,
@@ -1095,10 +1095,10 @@
      "instance": "PDF-SEG-DRAFT-U8S1-noema-R5",
      "side": "noema",
      "version": "14",
-     "lifecycle": "CLAIMED",
-     "own_minutes": null,
+     "lifecycle": "SUBMITTED",
+     "own_minutes": 1.7,
      "input_sha": "903f9070,f120a07a,29427d95,2656b868",
-     "done": null,
+     "done": "2026-12-16T06:44:56+00:00",
      "reviews": []
     },
     {
@@ -1442,11 +1442,13 @@
      "instance": "PDF-PANEL-IMAGE-U7S1P1-noema-R2",
      "side": "noema",
      "version": "8",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 2.1,
      "input_sha": "903f9070,5963008e,17893bc0,55fb2f9a",
      "done": "2026-12-16T06:35:34+00:00",
-     "reviews": []
+     "reviews": [
+      "ravi:yes"
+     ]
     },
     {
      "instance": "PDF-PANEL-IMAGE-U7S1P1-ravi-R2",
@@ -1459,6 +1461,16 @@
      "reviews": [
       "noema:yes"
      ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U7S1P2-ravi-R3",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,1c9b66c5,a0f6785c,55fb2f9a",
+     "done": null,
+     "reviews": []
     }
    ],
    "rounds": [
@@ -1469,6 +1481,14 @@
      "same_input": true,
      "same_version": true,
      "end": "2026-12-16T04:03:27+00:00"
+    },
+    {
+     "ravi": "PDF-PANEL-IMAGE-U7S1P1-ravi-R2",
+     "noema": "PDF-PANEL-IMAGE-U7S1P1-noema-R2",
+     "result": "star",
+     "same_input": true,
+     "same_version": true,
+     "end": "2026-12-16T06:41:32+00:00"
     }
    ],
    "stars": [
@@ -1507,6 +1527,42 @@
      "star_at": "2026-12-16T04:03:27+00:00",
      "wall_round_min": 37.1,
      "wall_since_prev_min": 37.1
+    },
+    {
+     "job": "4",
+     "type": "PDF-PANEL-IMAGE",
+     "star": 2,
+     "result": "star",
+     "version_ravi": "8",
+     "version_noema": "8",
+     "same_input": true,
+     "same_version": true,
+     "ravi_run": "PDF-PANEL-IMAGE-U7S1P1-ravi-R2",
+     "ravi_min": 1.6,
+     "noema_run": "PDF-PANEL-IMAGE-U7S1P1-noema-R2",
+     "noema_min": 2.1,
+     "reviews": [
+      {
+       "by": "noema",
+       "verdict": "yes",
+       "at": "2026-12-16T06:26:10+00:00"
+      },
+      {
+       "by": "ravi",
+       "verdict": "yes",
+       "at": "2026-12-16T06:41:32+00:00"
+      }
+     ],
+     "review_minutes": null,
+     "runs_used": 2,
+     "runs_untimed": [],
+     "failed_rounds": 0,
+     "fix_versions": [],
+     "worker_min": 3.7,
+     "round_start": "2026-12-16T06:13:18+00:00",
+     "star_at": "2026-12-16T06:41:32+00:00",
+     "wall_round_min": 28.2,
+     "wall_since_prev_min": 158.1
     }
    ],
    "confirmation": false,
@@ -1637,40 +1693,40 @@
   }
  ],
  "totals": {
-  "stars": 15,
+  "stars": 16,
   "graduated": 0,
   "total_jobs": 100,
-  "remaining_stars": 485,
-  "runs_total": 50,
+  "remaining_stars": 484,
+  "runs_total": 51,
   "runs_untimed": 12,
   "failed_rounds": 8,
-  "worker_min_total": 48.2,
+  "worker_min_total": 49.9,
   "peak_concurrent_runs": 3,
-  "worker_min_per_star": 3.21,
-  "runs_per_star": 3.33,
-  "fix_versions_per_star": 1.2,
-  "wall_min_per_star_mean": 55.2,
+  "worker_min_per_star": 3.12,
+  "runs_per_star": 3.19,
+  "fix_versions_per_star": 1.12,
+  "wall_min_per_star_mean": 61.6,
   "projection": {
    "shown": true,
    "window_start": "2026-12-16T01:07:30+00:00",
-   "rate_low": 2.66,
-   "rate_mid": 2.98,
-   "rate_high": 2.98,
-   "hours_low_rate": 182.5,
-   "hours_mid_rate": 162.8,
-   "hours_high_rate": 162.8,
-   "ceiling_rate_3_open": 3.26,
-   "hours_ceiling": 148.7,
-   "busy_run_min": 33.5
+   "rate_low": 2.81,
+   "rate_mid": 2.87,
+   "rate_high": 2.87,
+   "hours_low_rate": 172.5,
+   "hours_mid_rate": 168.4,
+   "hours_high_rate": 168.4,
+   "ceiling_rate_3_open": 2.92,
+   "hours_ceiling": 165.7,
+   "busy_run_min": 35.2
   },
   "capacity": {
    "max_concurrent_workers_model": 12,
    "peak_concurrent_runs_measured": 3,
-   "load1": 1.16,
+   "load1": 2.13,
    "cpus": 4,
-   "load_ratio": 0.29,
+   "load_ratio": 0.53,
    "under_ceiling": true
   }
  },
- "git_ref": "8cf280bf"
+ "git_ref": "add9d230"
 }
