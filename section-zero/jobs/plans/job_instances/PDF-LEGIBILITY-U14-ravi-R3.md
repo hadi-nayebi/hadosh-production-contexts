@@ -75,17 +75,16 @@ deliverables:
     assert 360<=w<=430, w; print(w)"
 - kind: hq_note
   path: plans/hq/inbox_ravi/PDF-LEGIBILITY-U14-ravi-R3-submit.md
-  check: python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-LEGIBILITY-U14-ravi-R3-submit.md --instance PDF-LEGIBILITY-U14-ravi-R3 --keys result,fail_count,verdict && python3 -c
-    "import json,re,sys; c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U14-ravi-R3/checklist.json')); n=open('plans/hq/inbox_ravi/PDF-LEGIBILITY-U14-ravi-R3-submit.md').read(); f=sum(1 for p in
-    c['panels'] if p['verdict']=='fail'); m=dict(re.findall(r'^(fail_count|verdict):\s*(\S+)\s*$',n,re.M)); sys.exit(0 if m.get('fail_count')==str(f) and m.get('verdict')==('fail' if f else 'pass') else
-    1)"
+  check: python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-LEGIBILITY-U14-ravi-R3-submit.md --instance PDF-LEGIBILITY-U14-ravi-R3 --keys result,fail_count,verdict && python3 -c "import
+    json,re,sys; c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U14-ravi-R3/checklist.json')); n=open('plans/hq/inbox_ravi/PDF-LEGIBILITY-U14-ravi-R3-submit.md').read(); f=sum(1 for p in c['panels']
+    if p['verdict']=='fail'); m=dict(re.findall(r'^(fail_count|verdict):\s*(\S+)\s*$',n,re.M)); sys.exit(0 if m.get('fail_count')==str(f) and m.get('verdict')==('fail' if f else 'pass') else 1)"
 git_schema: {}
 ab_role: none
 ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U14-ravi-R3
 type_version: 9
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY round 3 test on Unit 14 assembled PDF (PDF-ASSEMBLE-U14-ravi-R3 DONE, 10 panels) at v9: canonical pins minted queueR272, ravi copy of noema canonical pins: source set/panel_ids/rule_ids/fix_type_ids/chain_makers
   copied exactly (D27 mint-ahead, r-1056/r-1057); CLAIMABLE for lane pick, no hand run'
@@ -126,8 +125,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1256
+claimed_at: '2026-12-16T17:57:02+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -177,7 +176,8 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T17:55:00+00:00 PLANNED->PENDING minted (ravi copy of noema canonical pins, n-2190)
 - 2026-12-16T17:55:00+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T17:57:02+00:00 CLAIMABLE->CLAIMED by Context-1256
+kill_at: '2026-12-16T18:07:02+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

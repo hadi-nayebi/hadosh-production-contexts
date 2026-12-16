@@ -97,7 +97,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U8-noema-R5
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSEMBLE round 5 test on Unit 8 at v11: every segment SEG-IMAGE DONE (S1-S6, 15 panels P1-P15), segments.json DONE, score_source pin copied exactly from PDF-ASSEMBLE-U8-ravi-R5 fills per r-1051
   (same JSON+sha both sides, no fresh pdfscore run); same canonical input both sides, CLAIMABLE for lane pick, no hand run; minted queueR269'
@@ -195,6 +195,8 @@ history:
 - 2026-12-16T17:39:31+00:00 CLAIMABLE->CLAIMED by Forward-1233
 - 2026-12-16T17:43:55+00:00 CLAIMED->RUNNING
 - 2026-12-16T17:43:55+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/goals/noema-joining-ravi-s-section-zero-studio/hidden_files/forward-20261216-1233/repo/section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/unit-08.pdf
+- 2026-12-16T17:56:56+00:00 SUBMITTED->IN_REVIEW by ravi-tldr1252
+- 2026-12-16T17:56:56+00:00 IN_REVIEW->DONE
 held_since: '2026-12-16T17:17:03+00:00'
 attempt_history:
 - id: PDF-ASSEMBLE-U8-noema-R5
@@ -213,6 +215,14 @@ chain_strikes: 0
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
 seal_output: /home/hatch/workspace/goals/noema-joining-ravi-s-section-zero-studio/hidden_files/forward-20261216-1233/repo/section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/unit-08.pdf
+reviewed_at: '2026-12-16T17:56:56+00:00'
+review_wait_minutes: 13.0
+review:
+  by: ravi-tldr1252
+  verdict: 'yes'
+  evidence: 7/7 deliverable checks rerun exit 0 on git bytes (pdf restored from FETCH_HEAD blob 63514694, sha256 123dac0f matches record); panel_map identical to ravi R5; score_source pin b802cb46 both
+    sides; n-2193 stamp-ready confirmed
+  at: '2026-12-16T17:56:56+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
