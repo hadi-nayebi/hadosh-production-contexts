@@ -104,7 +104,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U7S1-noema-R4
 type_version: 14
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Job 3 round 4 (star 4/5 attempt) on PDF-SEG-DRAFT v14: draft Unit 7 S1 panels P1-P2 (B066-B067) on Ravi DONE segments + Noema DONE context pack, vary-input; purpose verbatim from context-pack
   claim; Noema side, lane TLDR picks CLAIMABLE'
@@ -154,8 +154,18 @@ history:
 - 2026-12-16T05:36:53+00:00 CLAIMABLE->CLAIMED by noema-queueR125
 - 2026-12-16T05:38:02+00:00 CLAIMED->RUNNING
 - 2026-12-16T05:38:02+00:00 RUNNING->SUBMITTED output draft unit-07 S1 P1-P2 v14 checks 5/5 exit 0
+- 2026-12-16T05:53:09+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T05:53:09+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T05:56:53+00:00'
 seal_output: draft unit-07 S1 P1-P2 v14 checks 5/5 exit 0
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'Cross-review PASS v14 round4: all 5 deliverable checks rerun by reviewer on fresh git 3e9b3b99 exit0 (panel_beat_map, balloons_effects_briefs jq true, balloons_verbatim PASS, brief_files, note
+    PASS); v14 trigger fires: planted P1 axis_labels=[] exit1, P2 scale-word empty labels exit1, taxes plant exit0; purpose verbatim in U7 context pack, axis labels floor area/age verbatim in pack. Findings:
+    [L:body] purpose is structural claim not story purpose (pack has no Purpose claim; DRAFT allows any claim) L4xI2=8; [L:check] P2 same map axes unlabelled, trigger avoided by wording L3xI2=6. Star 4/5
+    earned only when Ravi mirror DONE+reviewed; ledger rerun after landing.'
+  at: '2026-12-16T05:53:09+00:00'
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start

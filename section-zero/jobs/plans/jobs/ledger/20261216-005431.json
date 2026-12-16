@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "TLDR-0052x",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-933.md",
+   "job_instances/PDF-SEG-CONTEXT-U8S1-noema-R5.md",
+   "job_instances/PDF-SEG-DRAFT-U7S1-noema-R4.md"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "cross-review PASS both: CONTEXT-U8S1-noema-R5 DONE, DRAFT-U7S1-noema-R4 DONE, r-933 findings",
+  "enqueued_at": 1797400426.5639153
+ }
+]

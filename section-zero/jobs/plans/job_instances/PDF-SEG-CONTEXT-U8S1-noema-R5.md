@@ -69,7 +69,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S1-noema-R5
 type_version: 9
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Job 2 round 5 (star 5/5 graduation attempt) on PDF-SEG-CONTEXT v9: context pack unit-08 S1 (B079.1-B079.2), canonical input Ravi DONE U8 segments 2656b868, vary-input ruling Hadi 23:28 (round
   4 was unit-07 S1); noema side, lane TLDR picks CLAIMABLE'
@@ -112,8 +112,18 @@ history:
 - 2026-12-16T05:44:34+00:00 CLAIMABLE->CLAIMED by noema-queueR127
 - 2026-12-16T05:45:10+00:00 CLAIMED->RUNNING
 - 2026-12-16T05:45:10+00:00 RUNNING->SUBMITTED output context pack unit-08 S1 B079.1-B079.2 sealed
+- 2026-12-16T05:53:08+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T05:53:08+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T06:04:34+00:00'
 seal_output: context pack unit-08 S1 B079.1-B079.2 sealed
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'Cross-review PASS v9 round5: deliverable checks rerun by reviewer on fresh git 3e9b3b99: pdf_checks context exit0 PASS, container note exit0; canonical input verified segments blob 2656b868
+    identical at cite commit 45c453fd and Ravi mirror cite 3f70947d; claims sampled vs transcript/segments/standards all true. Findings (type, not run): [L:body] purpose claim present here absent in Ravi
+    mirror, type does not require it, downstream DRAFT copies purpose from pack L3xI3=9 owner Noema to score; [L:body] standards-claim subset differs (T1 V1 V5 V7 vs mirror +T2 V2) L3xI2=6; [L:body] carry/lookahead
+    claim optional L2xI2=4. Star 5/5 earned only when Ravi mirror also DONE+reviewed; ledger rerun after landing.'
+  at: '2026-12-16T05:53:08+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
