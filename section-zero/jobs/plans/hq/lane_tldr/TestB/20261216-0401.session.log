@@ -1,0 +1,25 @@
+session_id: 864d5757-ca20-4890-bc16-77814d5aa5d5
+04:02:00 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+04:02:00 step 1 EXIT 0 read OPS-LANE-TLDR type
+04:02:05 step 2 RUN cat plans/hq/lane_tldr/TestB/20261216-0355.md; ls plans/hq/lane_tldr/TestB/
+04:02:05 step 2 EXIT 0 previous TLDR read; 0355 has no resp yet
+04:02:11 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+04:02:14 step 3 EXIT 0 fresh fetch done
+04:02:19 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0401 --side ravi --claim
+04:03:27 step 4 EXIT 0 lane_wake claim output saved scratch/testb-0401-lane_wake.txt
+04:03:32 step 5 RUN cat instance + history files + type deliverables
+04:03:36 step 5 EXIT 0 instance CLAIMED, history files skimmed
+04:03:41 step 6 RUN cat unit-06 transcript + U9 segments example + source shas
+04:03:48 step 7 RUN find prior U6 segments.json examples
+04:03:48 step 7 EXIT 0 prior examples listed
+04:04:22 step 8 DECIDE 4 segments S1 B057-058 limit, S2 B059-B060 choose different three, S3 B061 uses group, S4 B062-065 house-step journey; one panel per beat, each beat a distinct picture
+04:04:22 step 8 RUN write segments.json + submit note
+04:04:22 step 8 EXIT 0 segments.json + submit note written
+04:04:28 step 9 RUN 3 deliverable checks verbatim
+04:04:30 step 9 EXIT 0 checks run (exits above)
+04:04:39 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-SEGMENT-U6-ravi-PROD --output plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json
+04:04:40 step 10 EXIT 0 sealed (see lifecycle above)
+04:04:58 step 11 RUN write TLDR 20261216-0401.md + OPS-LANE-TLDR v10 deliverable checks
+04:05:15 step 11 EXIT 0 TLDR written, OPS-LANE-TLDR v10 checks 2/2 exit 0 (total 5/5)
+04:05:15 step 12 RUN python3 plans/context/jobcommit.py TLDR-0401b PDF-SEGMENT-U6-ravi-PROD segments + TestB 0401 TLDR --files instance segments submit TLDR log --author ravi
+04:05:16 step 12 EXIT 0 jobcommit queued TLDR-0401b (exit above)

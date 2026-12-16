@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-0401b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEGMENT-U6-ravi-PROD-submit.md",
+   "hq/lane_tldr/TestB/20261216-0401.md",
+   "hq/lane_tldr/TestB/20261216-0401.session.log",
+   "job_instances/PDF-SEGMENT-U6-ravi-PROD.md",
+   "job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json"
+  ],
+  "deletes": [],
+  "lines_added": 166,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEGMENT-U6-ravi-PROD segments + TestB 0401 TLDR",
+  "enqueued_at": 1797411916.8880777
+ },
+ {
+  "job_id": "TLDR-0402b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U8S1P2-noema-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "cross-review stamp DONE PDF-PANEL-IMAGE-U8S1P2-noema-PROD (checks rerun, sample 0/5)",
+  "enqueued_at": 1797411919.0461707
+ },
+ {
+  "job_id": "SWEEP-0405",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U9S1P3-ravi-R6-submit.md",
+   "hq/team_ravi/manifesto-20261216-0402__manifesto__0402.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
