@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-0417",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0417-resp.session.log",
+   "hq/lane_tldr/Context/20261216-0417.session.log",
+   "jobs/ctx/TLDR-0417.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 0417 picked none exit4"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0417 picked none accept",
+  "enqueued_at": 1797412674.8124774
+ },
+ {
+  "job_id": "MAIN-0441a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_pair_check.py"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "lane_pair_check: accept documented TLDR-B<HHMM> (TestB) and TLDR-P<HHMM> (Production) jobcommit ids; planted 3 cases, selftest 19/19",
+  "enqueued_at": 1797413912.559865
+ },
+ {
+  "job_id": "TLDR-0437a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-989.lock",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 279,
+  "lines_removed": 344,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "SEG-IMAGE stars 2+3 sealed 23 stars, pipeline regen, r-989 stamps+R4 U6S1",
+  "enqueued_at": 1797413928.4272153
+ },
+ {
+  "job_id": "SWEEP-0441",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0438.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

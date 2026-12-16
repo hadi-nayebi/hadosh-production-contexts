@@ -17,7 +17,10 @@ import argparse, os, re, sys, tempfile
 
 DECISION = re.compile(r"accept|blocked — .{10,}|rerun — .{10,}")
 FLOW = re.compile(r"none|redo \S+-R|reactivated \S+|escalated .{3,}")
-A_LINE = re.compile(r"a(\d+): (done (queued|TLDR-[0-9]{4}|[0-9a-f]{12,40})|routed .{3,})")
+# MAIN-0441: lane jobcommit id families: TLDR-<HHMM> (Context), TLDR-B<HHMM> (TestB), TLDR-P<HHMM>
+# (Production), each optionally with a batch letter; documented in lanes/*.md and the lane cron bodies.
+TLDR_ID = r"TLDR-[BP]?[0-9]{4}[a-z]?"
+A_LINE = re.compile(r"a(\d+): (done (queued|" + TLDR_ID + r"|[0-9a-f]{12,40})|routed .{3,})")
 
 def field(text, key):
     return [l[len(key) + 2:].strip() for l in text.splitlines() if l.startswith(key + ": ")]
@@ -118,6 +121,9 @@ def selftest():
         ("inexact tldr_commit refuses", good_t, good_r.replace("tldr_commit: queued TLDR-0150", "tldr_commit: 95d32cf9"), True, 1),
         ("resp-log session_log refuses", good_t, good_r.replace("20261216-0150.session.log\ndecision", "20261216-0150-resp.session.log\ndecision"), True, 1),
         ("missing bound lines refuses", good_t, "decision: accept\nflow: none\na1: done TLDR-0150\na2: routed owner\n", True, 1),
+        ("TestB TLDR-B id passes", good_t.replace("TLDR-0150", "TLDR-B0150"), good_r.replace("TLDR-0150", "TLDR-B0150"), True, 0),
+        ("Production TLDR-P id passes", good_t.replace("TLDR-0150", "TLDR-P0150a"), good_r.replace("TLDR-0150", "TLDR-P0150a"), True, 0),
+        ("unknown TLDR-X family refuses", good_t, good_r.replace("a1: done TLDR-0150", "a1: done TLDR-X0150"), True, 1),
     ]
     # First-line binding cases (Context 0300/0310: resp log started with a
     # step line, gate passed). Planted: that exact shape must refuse.
