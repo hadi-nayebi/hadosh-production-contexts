@@ -1,0 +1,8 @@
+session_id: ab4645cf-1147-45c5-9eb5-bd8d777c99a7
+13:14:46 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:14:58 step 1 EXIT 0 fresh git fetched 50f42f12a286
+13:14:58 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1314 --side ravi --run-kind production --claim
+13:15:29 step 2 EXIT 4 NONE claimable; SKIPPED PDF-SEG-DRAFT-U7S2-ravi-PROD v15 not graduated v14; 3 noema-side skipped
+13:15:29 DECIDE exit 4 picked none per body step 1; write MINIMAL TLDR, claim nothing else
+13:15:43 step 3 RUN python3 plans/context/jobcommit.py TLDR-P1314 "Production 1314 picked none exit4" --files plans/hq/lane_tldr/Production/20261216-1314.md plans/hq/lane_tldr/Production/20261216-1314.session.log --author ravi
+13:15:49 step 3 EXIT 0 QUEUED TLDR-P1314 (2 files, depth 12)

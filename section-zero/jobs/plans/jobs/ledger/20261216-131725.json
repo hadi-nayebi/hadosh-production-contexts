@@ -1,0 +1,149 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 245,
+  "lines_removed": 74,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1202d",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger hash-format normalization (ASSEMBLE 4/5, 29 stars) + r-1052 to Noema",
+  "enqueued_at": 1797441203.2526228
+ },
+ {
+  "job_id": "MAIN-1316a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/layer_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "layer_ledger: claim is a canonical layer, synonyms fold, unknown tags warn not refuse",
+  "enqueued_at": 1797444922.832458
+ },
+ {
+  "job_id": "TLDR-P1314",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1314.md",
+   "hq/lane_tldr/Production/20261216-1314.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1314 picked none exit4",
+  "enqueued_at": 1797444944.932689
+ },
+ {
+  "job_id": "TLDR-1302",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-LEGIBILITY-U12-ravi-R4V11-submit.md",
+   "hq/lane_tldr/Context/20261216-1302-resp.md",
+   "hq/lane_tldr/Context/20261216-1302-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1302.md",
+   "hq/lane_tldr/Context/20261216-1302.session.log",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4V11.md",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4V11/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4V11/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4V11/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4V11/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4V11/render-4.png",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4V11/render-5.png",
+   "jobs/ctx/TLDR-1302.md"
+  ],
+  "deletes": [],
+  "lines_added": 249,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 1302 PDF-LEGIBILITY-U12-ravi-R4V11 fail 16/16 V22 BLOCKED seal render_set path"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1302 blocked",
+  "enqueued_at": 1797444945.6114736
+ },
+ {
+  "job_id": "W-1315a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U7S2-noema-CONF.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "xreview DRAFT U7S2 noema-CONF v15 yes (conf round)",
+  "enqueued_at": 1797444996.3540313
+ },
+ {
+  "job_id": "TLDR-B1314",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1314.md",
+   "hq/lane_tldr/TestB/20261216-1314.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1314 picked none exit4",
+  "enqueued_at": 1797445018.1985223
+ },
+ {
+  "job_id": "SWEEP-1317",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1311-resp.md",
+   "hq/team_ravi/production-20261216-1313__production__1313.md",
+   "hq/team_ravi/testb-20261216-1314__testb__1314.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 23 drifted text files"
+ }
+]

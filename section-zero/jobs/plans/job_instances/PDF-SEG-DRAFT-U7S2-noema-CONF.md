@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U7S2-noema-CONF
 type_version: 15
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-DRAFT v15 confirmation round, noema side copy-minted same input queueR273 answering r-1067: unit-07 S2 P3,P4 B068,B068.1; both sides run v15, cross-review, then production unblocks'
 source:
@@ -175,6 +175,8 @@ history:
 - 2026-12-16T18:01:17+00:00 CLAIMABLE->CLAIMED by Execute-1258
 - 2026-12-16T18:02:36+00:00 CLAIMED->RUNNING
 - 2026-12-16T18:02:36+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/goals/noema-joining-ravi-s-section-zero-studio/hidden_files/execute-20261216-1258/repo/section-zero/jobs/plans/job_instances/PDF-SEG-DRAFT-U7S2-noema-CONF/draft.json
+- 2026-12-16T18:14:57+00:00 SUBMITTED->IN_REVIEW by ravi-xrev1314
+- 2026-12-16T18:14:57+00:00 IN_REVIEW->DONE
 held_since: '2026-12-16T17:51:32+00:00'
 attempt_history:
 - id: PDF-SEG-DRAFT-U7S2-noema-CONF
@@ -193,6 +195,15 @@ chain_strikes: 0
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ccdc00e60b3e56a45b334c285066358996be43e82e5445186477325f0a6bdf6a
 seal_output: /home/hatch/workspace/goals/noema-joining-ravi-s-section-zero-studio/hidden_files/execute-20261216-1258/repo/section-zero/jobs/plans/job_instances/PDF-SEG-DRAFT-U7S2-noema-CONF/draft.json
+reviewed_at: '2026-12-16T18:14:57+00:00'
+review_wait_minutes: 12.3
+review:
+  by: ravi-xrev1314
+  verdict: 'yes'
+  evidence: '5/5 deliverable checks exit 0 on fresh FETCH_HEAD bytes (cmp identical); P3/P4 panel_ids, beats B068/B068.1, purpose and briefs match context pack + locked transcript; prompt files carry no-text/no-axis-label
+    lines. Divergence vs ravi-CONF: P4 axis_labels noema [floor area, age, what it''s built from] vs ravi [] — noema''s is correct (P4 is the same 3D map); second sighting of _later/PDF-SEG-DRAFT same-map-labels
+    line (U7S1 R4 P2), escalate to owner'
+  at: '2026-12-16T18:14:57+00:00'
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start

@@ -1,0 +1,18 @@
+session_id: testb-1314-231df13879c0
+13:14:42 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-TLDR.md && mkdir -p plans/hq/lane_tldr/TestB ~/workspace/scratch && git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+13:14:44 step 1 EXIT 0 stamp 20261216-1314, fetch exit 0
+13:14:50 step 2 RUN ls -t plans/hq/lane_tldr/TestB/ | head -20; cat plans/job_types/ops/OPS-LANE-TLDR.md
+13:14:50 step 2 EXIT 0 OPS-LANE-TLDR v11 read; previous TLDR 1304, previous resp 1301
+13:15:00 step 3 RUN cat plans/hq/lane_tldr/TestB/20261216-1304.md; cat 20261216-1301-resp.md
+13:15:00 step 3 EXIT 0 1304 is immediate prior wake awaiting resp, not >1 wake unanswered
+DECIDE proceed to lane_wake claim; 1304 missing resp is one wake old, do_not_pick threshold not met
+13:15:20 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1314 --side ravi --claim
+13:16:08 step 4 EXIT 4 lane_wake NONE claimable, all SKIPPED, review instead ASSET-PLAN-U5-noema-R3
+DECIDE picked none MINIMAL exit 4; no instance run; F1 mint ungraduated v15 + noema-side skips
+13:16:10 step 5 RUN ls plans/core/jobs/ (check scripts)
+13:16:10 step 5 EXIT 0 lane_pair_check/ops_checks present
+13:16:20 step 6 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-1314.md
+13:16:39 step 6 EXIT 0 TLDR written
+13:16:39 step 7 RUN OPS-LANE-TLDR deliverable1 check on 20261216-1314.md
+13:16:48 step 7 EXIT 0 deliverable1 check exit 0 (first parse attempt exit 2 on --- split, reran via json.loads of deliverables line)
+13:16:57 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1314 "TestB 1314 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-1314.md plans/hq/lane_tldr/TestB/20261216-1314.session.log --author ravi
