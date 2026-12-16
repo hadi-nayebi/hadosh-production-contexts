@@ -923,6 +923,7 @@ ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^hq/inbox_ravi/r-\d+\.md$'),
               re.compile(r'^hq/lane_tldr/[A-Za-z0-9_./-]+\.(?:md|session\.log)$'),
               re.compile(r'^hq/FOCUS\.md$'),
+              re.compile(r'^hq/HADI_SHARED\.jsonl$'),  # Hadi 00:21: every Hadi message shared with Noema, ledger rowless
               re.compile(r'^plan/[A-Za-z0-9_./-]+\.md$'),
               re.compile(r'^job_instances/[^/]+\.md$'),
               re.compile(r'^job_instances/[^/]+/(?!instance\.md$)[A-Za-z0-9_./-]+\.(?:json|md)$'),  # 2350 F2: instance deliverable (segments.json) rowless
@@ -948,6 +949,8 @@ def test_rowless():
     case('type + _later + script + inbox note allowed', rowless_ok(
         ['job_types/json/X.md', 'job_types/_later/X.md', 'core/jobs/note_check.py', 'hq/inbox_ravi/r-900.md']))
     case('empty set refused', not rowless_ok([]))
+    case('hadi share ledger allowed, other jsonl refused', rowless_ok(['hq/HADI_SHARED.jsonl', 'hq/share_hadi.py'])
+         and not rowless_ok(['hq/OTHER.jsonl']))
     case('instance stamp allowed', rowless_ok(['job_instances/X-1.md',
                                                'context/jobcommit.py']))
     case('plan + FOCUS allowed', rowless_ok(['plan/first-run-campaign-draft.md',

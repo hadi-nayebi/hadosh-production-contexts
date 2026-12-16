@@ -1,0 +1,31 @@
+00:20:20 step 0 RUN ls lane files + date (stamp 20261216-0020)
+00:20:20 step 0 EXIT 0 previous 0010 TLDR+resp present
+00:20:20 step 1 RUN cat 0010 TLDR/log + OPS-LANE-TLDR.md v6
+00:20:20 step 1 EXIT 0 type v6 read, previous resp paired
+00:20:20 DECIDE previous TLDR 20261216-0010 has paired resp, claim allowed
+00:20:29 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:20:31 step 2 EXIT 0 fresh git fetch
+00:20:31 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0020 --side ravi --claim
+00:20:37 step 3 EXIT 0 lane_wake output in scratch/lane_wake_0020.txt
+00:20:42 step 4 RUN read history files + instance + type deliverables
+00:20:42 step 4 EXIT 0 history+instance read
+00:20:52 step 5 RUN cat segments.json + transcript unit-07 + hash-object sources
+00:20:52 step 5 EXIT 0 segments+transcript read, hashes printed
+00:20:59 step 6 RUN grep cite handling in pdf_checks.py context
+00:20:59 step 6 EXIT 0 cite format read
+00:21:18 step 7 RUN git ls-tree FETCH_HEAD for source paths in repo mirror
+00:21:18 step 7 EXIT 0 cite commit blobs checked
+00:21:40 DECIDE claims copy/close-paraphrase cited text only, no added spatial/causal words (later embellishment finding); cite commit 850fcd69 blobs equal source shas
+00:21:40 step 8 RUN write context_pack.md and submit note via python3 stdin
+00:21:40 step 8 EXIT 0 pack+submit written
+00:21:47 step 9 RUN deliverable check 1 pdf_checks context
+00:21:47 step 9 EXIT 0 check1
+00:21:47 step 10 RUN deliverable check 2 container_checks note
+00:21:47 step 10 EXIT 0 check2
+00:21:54 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U7S1-ravi-R4 --output plans/job_instances/PDF-SEG-CONTEXT-U7S1-ravi-R4/context_pack.md
+00:21:54 step 11 EXIT 0 sealed
+00:22:18 step 12 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0020.md via python3 stdin
+00:22:18 step 12 EXIT 0 TLDR written
+00:22:18 DECIDE commit under TLDR-0020 per 2350/0010 proven rowless refusal, not instance id
+00:22:23 step 13 RUN python3 plans/context/jobcommit.py TLDR-0020 context-unit07-s1 --files instance pack submit TLDR log --author ravi
+00:22:23 step 13 EXIT 0 jobcommit TLDR-0020 queued

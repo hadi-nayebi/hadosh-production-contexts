@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "TLDR-0024s",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/r-922.md",
+   "hq/inbox_ravi/r-923.md",
+   "hq/inbox_ravi/r-924.md",
+   "hq/inbox_ravi/r-925.md",
+   "hq/share_hadi.py"
+  ],
+  "deletes": [],
+  "lines_added": 97,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share_hadi.py (selftest 6/6) + Hadi 00:09/00:14/00:19/00:21 shared verbatim + rowless ledger",
+  "enqueued_at": 1797398526.2815301
+ },
+ {
+  "job_id": "TLDR-0020",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U7S1-ravi-R4-submit.md",
+   "hq/lane_tldr/Context/20261216-0020.md",
+   "hq/lane_tldr/Context/20261216-0020.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U7S1-ravi-R4.md",
+   "job_instances/PDF-SEG-CONTEXT-U7S1-ravi-R4/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 74,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "context-unit07-s1",
+  "enqueued_at": 1797398543.5061324
+ },
+ {
+  "job_id": "TLDR-0020R",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0020-resp.md",
+   "hq/lane_tldr/Context/20261216-0020-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "context-unit07-s1-resp",
+  "enqueued_at": 1797398584.5556707
+ }
+]
