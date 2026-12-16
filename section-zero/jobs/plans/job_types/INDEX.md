@@ -7,7 +7,7 @@ Do not edit by hand. Rebuild: `python3 build_index.py`. Check: `python3 build_in
 
 **By owner (writer):** Noema 52 · Ravi 46
 
-**Verdict now:** accept 85 · problems 12 · stale 1  ·  **Kind:** atomic 91 · composite 7
+**Verdict now:** accept 86 · problems 12  ·  **Kind:** atomic 91 · composite 7
 
 Verdict = latest review by the assigned reviewer: accept, problems, or stale (it reviewed an older version).
 Later = parked DO LATER findings in `_later/<TYPE>.md`.
@@ -96,7 +96,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [MG-LABEL](asset/MG-LABEL.md) | Label set for one scene from locked narration | Noema | Ravi | atomic | 10 | PDF->assets | scene | 5 | accept (r7) | 1 |
 | [MG-RIG](asset/MG-RIG.md) | Parameterised rig (arrows, fan, sphere) from keyed standards | Noema | Ravi | atomic | 9 | PDF->assets | scene | 5 | problems (r6) | 1 |
 | [MG-EFFECT](asset/MG-EFFECT.md) | Effect preset pulse/halo/glow/mask | Noema | Ravi | atomic | 8 | PDF->assets | scene | 4 | accept (r6) | 1 |
-| [DATA-FIND](asset/DATA-FIND.md) | Find data/fact with source | Noema | Ravi | atomic | 6 | PDF->assets | beat | 7 | stale (r7) | 2 |
+| [DATA-FIND](asset/DATA-FIND.md) | Find data/fact with source | Noema | Ravi | atomic | 6 | PDF->assets | beat | 7 | accept (r8) | 2 |
 
 ## ab (5)
 

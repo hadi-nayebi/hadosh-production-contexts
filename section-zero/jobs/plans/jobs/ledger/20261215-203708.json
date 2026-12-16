@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "TLDR-2028g",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/DATA-FIND.review.v7.lock",
+   "job_types/_reviews/DATA-FIND-ravi-r8.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "DATA-FIND v7 r8 accept, minors parked, r7-3 verified",
+  "enqueued_at": 1797384959.9357033
+ }
+]
