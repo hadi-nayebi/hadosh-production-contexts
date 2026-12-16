@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U14-ravi-R3D
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test unit-14 at v13, ravi side round 3 brought back WITH A CHANGE: PDF-LEGIBILITY-U14-ravi-R3C was KILLED 2026-12-16T18:29:41Z, passed kill_at 2026-12-16T18:28:00Z (v12 10-min budget,
   claimed by Context-1314 2026-12-16T18:18:00Z); change = fresh mint at type v13 (estimated 10, size_bucket 10, kill_at_minutes 20, never the v12 5/10) on the same input, pins copied exactly from ravi R3C
@@ -206,8 +206,17 @@ history:
 - 2026-12-16T19:23:32+00:00 CLAIMABLE->CLAIMED by Context-1422
 - 2026-12-16T19:25:36+00:00 CLAIMED->RUNNING
 - 2026-12-16T19:25:36+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U14-ravi-R3D/checklist.json
+- 2026-12-16T19:31:10+00:00 SUBMITTED->IN_REVIEW by noema-queueR286
+- 2026-12-16T19:31:10+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T19:43:32+00:00'
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U14-ravi-R3D/checklist.json
+reviewed_at: '2026-12-16T19:31:10+00:00'
+review_wait_minutes: 5.6
+review:
+  by: noema-queueR286
+  verdict: 'yes'
+  evidence: deliverable checks verbatim 6/6 exit 0; sample 5 claims 0 wrong (10 panels fail V22, caption_px 5.39@400 normalised 14.6<36, DejaVuSans, render-2 pixels tiny typed captions)
+  at: '2026-12-16T19:31:10+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

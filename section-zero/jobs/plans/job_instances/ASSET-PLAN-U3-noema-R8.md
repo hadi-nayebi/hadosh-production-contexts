@@ -83,7 +83,7 @@ deliverables:
 - kind: file
   path: plans/job_instances/ASSET-PLAN-U3-noema-R8/asset_plan.json
   check: python3 plans/core/jobs/plan_check.py plans/job_instances/ASSET-PLAN-U3-noema-R8/asset_plan.json plans/context/assets/registry.json plans/job_types --pdf-pages 19 --panels-per-page 4 --beat-ids
-    B021,B022,B023,B024,B025,B026,B027,B028,B029,B030,B031,B032,B033,B034,B035,B035.1 --pdf-file plans/context/units/unit-03-APPROVED-v5.pdf --transcript-file plans/context/compartments/unit-03.json --job-file
+    B022,B023,B024,B025,B026,B027,B028,B029,B030,B031,B032,B033,B034,B035,B035.1,B036 --pdf-file plans/context/units/unit-03-APPROVED-v5.pdf --transcript-file plans/context/compartments/unit-03.json --job-file
     plans/job_instances/ASSET-PLAN-U3-noema-R8.md --claimed-head job --standards-file plans/context/STANDARDS.draft.json --expect-unit unit-03 --expect-pdf-sha 550d38bdc5010941 --expect-registry-sha eb9689f4e89f0b8b
     --expect-transcript-sha 8b4b848a69289e5c --row-shape unique --note plans/hq/inbox_noema/ASSET-PLAN-U3-noema-R8-submit.md
 - kind: hq_note
@@ -150,7 +150,7 @@ transcript_sha: 8b4b848a69289e5c
 pdf_pages: 19
 standards_file: plans/context/STANDARDS.draft.json
 panels_per_page: 4
-beat_ids: B021,B022,B023,B024,B025,B026,B027,B028,B029,B030,B031,B032,B033,B034,B035,B035.1
+beat_ids: B022,B023,B024,B025,B026,B027,B028,B029,B030,B031,B032,B033,B034,B035,B035.1,B036
 side: noema
 run_kind: test
 priority: 4
