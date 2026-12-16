@@ -1,0 +1,44 @@
+[
+ {
+  "job_id": "MANIFESTO-0200-1216",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-0200-1216.md",
+   "hq/team_ravi/manifesto-20261216-0201__manifesto__0201.md",
+   "jobs/ctx/MANIFESTO-0200-1216.md",
+   "manifesto/20261216-02.md"
+  ],
+  "deletes": [],
+  "lines_added": 69,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "MANIFESTO-0200-1216.md": [
+    0,
+    164
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 02:00 graduated 0/100 stars 17 census 98/0/2",
+  "enqueued_at": 1797404550.6084478
+ },
+ {
+  "job_id": "TLDR-0200",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0200-resp.md",
+   "hq/lane_tldr/Context/20261216-0200-resp.session.log",
+   "hq/team_ravi/context-20261216-0202__context__0202.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "review-failed",
+  "what": "Context lane response 0200 picked none accept, F1 routed",
+  "enqueued_at": 1797404556.534371
+ }
+]
