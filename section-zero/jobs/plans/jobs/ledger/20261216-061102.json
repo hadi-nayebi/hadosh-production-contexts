@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-0604b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1006.lock",
+   "hq/inbox_ravi/r-1006.md",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr0604 r-1006 answer n-2094 + DESIGN_LOG D22 Noema views logged",
+  "enqueued_at": 1797419402.6094787
+ },
+ {
+  "job_id": "SWEEP-0611",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md",
+   "hq/team_ravi/manifesto-20261216-0608__manifesto__0608.md",
+   "hq/team_ravi/testb-20261216-0608__testb__0608.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
