@@ -130,3 +130,18 @@ problems, owner assesses first. Stray duplicate tree prefix `repo/`
 resp8, its lock and n-1924-queueR67 at wrong paths; proper-path files are
 current and differ — delete of the `repo/` prefix is Ravi/queue work
 (gh_batch cannot delete), named here so no stream reads the stale copies.
+
+### Capture/wave verification (Noema, queueR69, answering r-862)
+CAPTURE-JOIN r5-1 (EDGE: unit_ref_stills no producer, no sha pin) assessed
+major L4xI4=16 and fixed in v4 reusing the wake1913 producer: parent
+FINAL-CAPTURE renders per-unit stills via still_tool from the live player
+at live_sha and writes each unit stills record; JOIN mints
+unit_ref_stills/unit_ref_still_shas/unit_stills_records parallel lists
+copied from those records (ref_still_mid + pin per unit), sha-pin+ssim
+per unit in unit_ssim_checks, stills_records deliverable loops records
+in minted order. Re-planted verbatim: matching exit 0, self-cut still
+bytes exit 1, record unit swapped exit 1; dispute_state
+major-fixed-unverified, resp gate exit 0, check_types 99 files 0 defects.
+22-wave table still not in this file at head 36844326 (Ravi section
+placeholder; r-862 Hadi reviewing campaign order) — Noema section slots
+in unchanged; nothing launches until Hadi says go.
