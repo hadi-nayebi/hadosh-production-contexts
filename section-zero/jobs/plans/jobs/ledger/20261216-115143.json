@@ -1,0 +1,108 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 27,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-B1149",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1149.md",
+   "hq/lane_tldr/TestB/20261216-1149.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1149 picked none",
+  "enqueued_at": 1797439822.21281
+ },
+ {
+  "job_id": "TLDR-1146a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U10-ravi-R4/record.txt",
+   "job_instances/PDF-PANEL-IMAGE-U13S6P13-noema-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U13S6P14-noema-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U13S7P15-noema-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U13S7P16-noema-PROD.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stamp U13 panels P13-P16 DONE (checks rerun fresh-git bytes); land ASSEMBLE U10 ravi R4 record+submit note; pipeline regen",
+  "enqueued_at": 1797439843.1406045
+ },
+ {
+  "job_id": "TLDR-1151",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1149-resp.md",
+   "hq/lane_tldr/TestB/20261216-1149-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1149 idle",
+  "enqueued_at": 1797439858.0807116
+ },
+ {
+  "job_id": "TLDR-1150",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1150.md",
+   "hq/lane_tldr/Context/20261216-1150.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1150 picked none exit 3",
+  "enqueued_at": 1797439861.0479305
+ },
+ {
+  "job_id": "SWEEP-1151",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1147-resp.md",
+   "hq/team_ravi/context-20261216-1148__context__1148.md",
+   "hq/team_ravi/production-20261216-1149__production__1149.md",
+   "hq/team_ravi/testb-20261216-1148__testb__1148.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 19 drifted text files"
+ }
+]

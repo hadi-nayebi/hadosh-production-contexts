@@ -1,0 +1,14 @@
+session_id: 1c7d157e-1b56-4d71-9b9a-f7490db1b778
+11:49:43 step 1 RUN cd ~/workspace/section-zero/polish && pwd && date && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/hq/lane_tldr/TestB/ ; env session grep
+11:49:43 step 1 EXIT 0 stamp 20261216-1149, type file present, session id found
+11:49:49 step 2 RUN git fetch repo muse/sz-jobs; ls latest TestB TLDR/resp
+11:49:53 step 2 EXIT 0 fetch done, latest TLDR/resp inspected
+11:49:55 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1149 --side ravi --claim
+11:50:07 step 3 EXIT 3 lane_wake output saved scratch/testb-1149-wake.txt
+11:50:17 step 4 RUN grep picked-none examples; date
+11:50:17 step 4 EXIT 0 format confirmed from 1140/1143
+11:50:17 DECIDE picked none MINIMAL per lane_wake exit 3; no hand pick of review-instead list
+11:50:17 step 5 RUN write TLDR 20261216-1149.md; python shape check picked-none
+11:50:17 step 5 EXIT 0 TLDR written, shape ok
+11:50:21 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1149 "TestB 1149 picked none" --files plans/hq/lane_tldr/TestB/20261216-1149.md plans/hq/lane_tldr/TestB/20261216-1149.session.log --author ravi
+11:50:22 step 6 EXIT 0 jobcommit queued TLDR-B1149 (see stdout)
