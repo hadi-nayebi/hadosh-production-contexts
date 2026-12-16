@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "TLDR-1641",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1641-resp.md",
+   "hq/lane_tldr/Context/20261216-1641-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1641",
+  "enqueued_at": 1797457391.1180468
+ },
+ {
+  "job_id": "TLDR-1638a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1198.lock",
+   "hq/inbox_ravi/r-1198.md",
+   "job_instances/ASSET-ADOPT-U2-ravi-R1.md",
+   "job_instances/ASSET-ADOPT-U4-ravi-R1.md",
+   "job_types/_plan_jobs/mint_queue.json",
+   "plan/C083_U6_CANONICAL.md"
+  ],
+  "deletes": [],
+  "lines_added": 389,
+  "lines_removed": 130,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "cap accepted: ASSET R22/R23 fills removed; C083 agreed; ADOPT U2/U4 ravi CLAIMABLE; r-1198 answers n-2231/n-2232",
+  "enqueued_at": 1797457391.799166
+ }
+]

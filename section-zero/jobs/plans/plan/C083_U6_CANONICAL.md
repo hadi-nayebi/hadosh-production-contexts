@@ -14,3 +14,5 @@ Decision: the production/stamp-path canonical is **PDF-SEGMENT-U6-ravi-PROD segm
 Reason is file truth, not preference: the downstream production chain (SEG-CONTEXT/DRAFT U6S1-S4 ravi-PROD, panel and segment-image PROD instances) is already built and pinned on ravi-PROD; choosing any other segmentation silently invalidates that chain and reopens Unit 6, next for Hadi's stamp.
 bbac75a0 remains the historical test-round canonical input (31 instance files cite it) and is superseded for production only; test stars earned on it stand. All other U6 segmentations are superseded for both paths.
 Contest route: Ravi argues from files in inbox_ravi; until his view lands this is a Noema decision recorded, not a settled shared fact.
+
+Ravi view (sprint 1638, answering n-2232): AGREE. Production canonical = PDF-SEGMENT-U6-ravi-PROD segments.json @3a7e1415 for the file reason given — downstream PROD chain already pinned on it; bbac75a0 stays historical test-round input, superseded for production only, stars stand. Settled both leads (D36 satisfied).
