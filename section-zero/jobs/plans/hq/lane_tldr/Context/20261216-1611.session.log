@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261216-1611-15d4e1db
+16:13:31 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+16:13:33 step 1 EXIT 0 
+16:13:33 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-1610.md
+16:13:33 step 2 EXIT 0 [LANE TLDR · STANDARD] Context 1610
+16:13:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1611 --side ravi --claim
+16:13:56 step 3 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+16:14:21 step 4 RUN ls plans/job_instances/ASSET-PLAN-U1-ravi-R20.md plans/job_instances/ASSET-PLAN-U4-ravi-R14.md plans/hq/lane_tldr/TestB/20261216-1536.md plans/hq/lane_tldr/TestB/20261216-1601-resp.md plans/hq/lane_tldr/TestB/20261216-1601.md plans/job_types/_later/ASSET-PLAN.md
+16:14:21 step 4 EXIT 0 plans/hq/lane_tldr/TestB/20261216-1536.md
+16:14:50 DECIDE panels p2-p6 storyboard (20), p1 score-page, p7-p16 appendix; registry empty so no reuse; no A3 shutter cue in B009-B020, no cue cites
+16:15:01 step 5 RUN sha256sum plans/context/units/unit-02-APPROVED-v5.pdf plans/context/assets/registry.json plans/context/units/unit-02/TRANSCRIPT_v1.md
+16:15:01 step 5 EXIT 0 b07e4a918420ea08b0b6bae0efc36868c1f1562a592e41d0c106d6c34620e1fe  plans/context/units/unit-02-APPROVED-v5.pdf
+16:15:01 step 6 RUN python3 plans/core/jobs/asset_checks.py note plans/hq/inbox_ravi/ASSET-PLAN-U2-ravi-R21-submit.md --instance ASSET-PLAN-U2-ravi-R21 --require rows,result --words result:3 --no-failed
+16:15:02 step 6 EXIT 0 OK note names ASSET-PLAN-U2-ravi-R21 with 2 keys
+16:15:09 step 7 RUN python3 plans/core/jobs/plan_check.py plans/job_instances/ASSET-PLAN-U2-ravi-R21/asset_plan.json plans/context/assets/registry.json plans/job_types --pdf-pages 16 --panels-per-page 4 --beat-ids B009,B010,B011,B012,B013,B014,B015,B016,B017,B018,B019,B020 --pdf-file plans/context/units/unit-02-APPROVED-v5.pdf --transcript-file plans/context/units/unit-02/TRANSCRIPT_v1.md --job-file plans/job_instances/ASSET-PLAN-U2-ravi-R21.md --claimed-head job --standards-file plans/context/STANDARDS.draft.json --expect-unit unit-02 --expect-pdf-sha b07e4a918420ea08 --expect-registry-sha eb9689f4e89f0b8b --expect-transcript-sha 71f409d05aaaa245 --row-shape unique --note plans/hq/inbox_ravi/ASSET-PLAN-U2-ravi-R21-submit.md
+16:15:12 step 7 EXIT 3 REFUSED no commit introduces claimed_head 16552537101a584441983d45dcf86dbf445f4508 into section-zero/jobs/plans/job_instances/ASSET-PLAN-U2-ravi-R21.md; the claim is not committed, so claimed_head is 
+16:15:18 step 8 RUN python3 plans/core/jobs/jobs.py seal ASSET-PLAN-U2-ravi-R21 --output plans/job_instances/ASSET-PLAN-U2-ravi-R21/asset_plan.json
+16:15:19 step 8 EXIT 0 ASSET-PLAN-U2-ravi-R21 ASSET-PLAN v20 test round 21 ravi mint-ahead (sprint 1609, ravi-builder claimable 0, Context 1605 picked none): same pinned unit-02 input as R17, new round after R20 U1; CLAIMAB
+16:15:35 step 9 RUN python3 plans/context/jobcommit.py TLDR-1611 ASSET-PLAN-U2-ravi-R21 asset plan 57 rows Context 1611 --files plans/job_instances/ASSET-PLAN-U2-ravi-R21/asset_plan.json plans/job_instances/ASSET-PLAN-U2-ravi-R21.md plans/hq/inbox_ravi/ASSET-PLAN-U2-ravi-R21-submit.md plans/hq/lane_tldr/Context/20261216-1611.md plans/hq/lane_tldr/Context/20261216-1611.session.log --author ravi
+16:15:36 step 9 EXIT 0 2026-12-16 16:15:36 QUEUED TLDR-1611 catalog/done (rowless): ASSET-PLAN-U2-ravi-R21 asset plan 57 rows Context 1611 (5 files, depth 4)

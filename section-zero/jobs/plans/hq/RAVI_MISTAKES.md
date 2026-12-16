@@ -276,3 +276,5 @@ Test lanes woke every 10 min for 1–3 min jobs; Panel Image took ~5.7 h wall fo
 - 2026-12-16 14:40 Hadi-unseen self-catch: told Hadi deviation chart had 00:00 ticks + empty panel; image I had read already showed correct ticks/bars. Misreported a flaw from my own look. Fix: quote what the image shows, re-read before claiming a defect.
 
 - 2026-12-16 15:02 Hadi D37 rolling-10 message shared first by sprint (r-1141), not main. Self-detection miss: main should share before replying.
+
+- 2026-12-16 16:14 (Hadi-first): C173 PANEL-IMAGE CAL verdict scored "photo finish" as the defect and proposed forcing generated objects identical across panels. Hadi: right side aesthetics are better; consistency comes from overlays, not generation. Root cause: one blended score instead of separate composition / arrangement / aesthetic-cohesion axes. Fix: STANDARD_THREE_AXES.md (D39), axes scored separately.
