@@ -107,8 +107,7 @@ Rules: every file follows TEMPLATE.md; existing drafts (Noema's PDF-01…13, Rav
 | 98 | CAPTURE-JOIN | delivery | Noema | Ravi | written (added 2026-12-15 ~14:15, Hadi <100 cap) |
 | 99 | OPS-LANE-TLDR | ops | Ravi | Noema | written (lane pair added 2026-12-15 evening; rows added queueR117 — census/producer were blind to both) |
 | 100 | OPS-LANE-RESPOND | ops | Ravi | Noema | written (lane pair added 2026-12-15 evening; rows added queueR117) |
-| 101 | ASSET-ADOPT | asset | Noema | Ravi | written (added 2026-12-16 open-catalog gap, registry adoption; row added manifesto 05:00 — census was REFUSED without it) |
-| 101 | ASSET-ADOPT | asset | Noema | Ravi | written |
+| 101 | ASSET-ADOPT | asset | Noema | Ravi | written (added 2026-12-16 open-catalog gap, registry adoption; row added manifesto 05:00 — census was REFUSED without it; duplicate row removed manifesto 06:00) |
 
 PHASE 2 (Hadi 01:45/01:53): TLDR jobs come AFTER the catalog. OPS-TLDR, OPS-MANIFESTO, OPS-LIAISON-SWEEP are not written in this split: each lead writes ITS OWN TLDR set (lead wake, hourly, liaison, lane wake) with its own scripts, because teams, side chats and workers differ; the other lead reviews them. Ravi's early drafts sit in tldr/ as phase-2 drafts. Catalog types are video-agnostic: video specifics (e.g. Section Zero's 13-arrow rule) live in per-video standards config and instance fill, never in a type file.
 

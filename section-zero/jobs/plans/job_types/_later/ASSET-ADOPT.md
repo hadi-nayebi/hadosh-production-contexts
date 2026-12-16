@@ -1,0 +1,3 @@
+- [L2xI2=4] nested extra keys pass · provenance/measured extra keys (approved, position) seal exit 0 in r4 plants; top-level extra key refuses · _reviews/ASSET-ADOPT-ravi-r4.md, filed manifesto 2026-12-16 06:00, owner assessment owed
+- [L2xI2=4] non-image measured unbound · medium=video mint with measured {x:1} seals exit 0 · r4 plants, manifesto 2026-12-16 06:00, owner assessment owed
+- [L2xI1=2] string dims pass · measured width "1920" (string) seals exit 0 vs exact frame · r4 plants, manifesto 2026-12-16 06:00, owner assessment owed

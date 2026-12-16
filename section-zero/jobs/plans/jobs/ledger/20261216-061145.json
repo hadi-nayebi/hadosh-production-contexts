@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-0602c",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0602.md",
+   "hq/lane_tldr/Context/20261216-0602.session.log",
+   "job_instances/PDF-SEG-DRAFT-U12S6-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U12S6-ravi-PROD/briefs/P13.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U12S6-ravi-PROD/briefs/P13.txt",
+   "job_instances/PDF-SEG-DRAFT-U12S6-ravi-PROD/briefs/P14.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U12S6-ravi-PROD/briefs/P14.txt",
+   "job_instances/PDF-SEG-DRAFT-U12S6-ravi-PROD/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 74,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0602 PDF-SEG-DRAFT-U12S6-ravi-PROD SUBMITTED",
+  "enqueued_at": 1797419435.7833734
+ },
+ {
+  "job_id": "MANIFESTO-0600-1216",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-0600-1216.md",
+   "job_types/ASSIGNMENT.md",
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/ASSET-ADOPT.review.v4.lock",
+   "job_types/_later/ASSET-ADOPT.md",
+   "job_types/_later/PDF-ASSEMBLE.md",
+   "job_types/_reviews/ASSET-ADOPT-noema-resp1.md",
+   "job_types/_reviews/ASSET-ADOPT-ravi-r4.md",
+   "jobs/ctx/MANIFESTO-0600-1216.md",
+   "manifesto/20261216-06.md"
+  ],
+  "deletes": [],
+  "lines_added": 133,
+  "lines_removed": 14,
+  "beat_bytes": {
+   "MANIFESTO-0600-1216.md": [
+    0,
+    3265
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 06:00 ASSET-ADOPT r4 accept, census 100/1, explainer audio, _later filings",
+  "enqueued_at": 1797419460.4551458
+ }
+]
