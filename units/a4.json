@@ -21,10 +21,49 @@
     "preset": "rise"
    },
    "out": {
-    "at": "@along.Along+0.3",
+    "at": 132.123,
     "dur": "std"
    },
    "pinned": [
+    {
+     "type": "rect",
+     "box": [
+      -24,
+      -24,
+      48,
+      48
+     ],
+     "radius": 24,
+     "fill": "rgba(255,207,122,0.40)",
+     "shadow": [
+      "rgba(255,190,100,0.55)",
+      26,
+      0
+     ],
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        0
+       ],
+       [
+        "@series.predicting",
+        0
+       ],
+       [
+        "@series.predicting+0.25",
+        1,
+        "out"
+       ],
+       [
+        "@series.predicting+1.6",
+        0.2,
+        "inout"
+       ]
+      ]
+     },
+     "why": "round 10 (r9 review B4): the river lights at the stage's year as it is named, a soft honey glow that swells and settles, so each stage is an event on the line, not text fading onto a still one"
+    },
     {
      "type": "rect",
      "box": [
@@ -82,10 +121,49 @@
     "preset": "rise"
    },
    "out": {
-    "at": "@along.Along+0.3",
+    "at": 133.449,
     "dur": "std"
    },
    "pinned": [
+    {
+     "type": "rect",
+     "box": [
+      -24,
+      -24,
+      48,
+      48
+     ],
+     "radius": 24,
+     "fill": "rgba(255,207,122,0.40)",
+     "shadow": [
+      "rgba(255,190,100,0.55)",
+      26,
+      0
+     ],
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        0
+       ],
+       [
+        "@series.writing",
+        0
+       ],
+       [
+        "@series.writing+0.25",
+        1,
+        "out"
+       ],
+       [
+        "@series.writing+1.6",
+        0.2,
+        "inout"
+       ]
+      ]
+     },
+     "why": "round 10 (r9 review B4): the river lights at the stage's year as it is named, a soft honey glow that swells and settles, so each stage is an event on the line, not text fading onto a still one"
+    },
     {
      "type": "rect",
      "box": [
@@ -150,6 +228,45 @@
     {
      "type": "rect",
      "box": [
+      -24,
+      -24,
+      48,
+      48
+     ],
+     "radius": 24,
+     "fill": "rgba(255,207,122,0.40)",
+     "shadow": [
+      "rgba(255,190,100,0.55)",
+      26,
+      0
+     ],
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        0
+       ],
+       [
+        "@series.conversation",
+        0
+       ],
+       [
+        "@series.conversation+0.25",
+        1,
+        "out"
+       ],
+       [
+        "@series.conversation+1.6",
+        0.2,
+        "inout"
+       ]
+      ]
+     },
+     "why": "round 10 (r9 review B4): the river lights at the stage's year as it is named, a soft honey glow that swells and settles, so each stage is an event on the line, not text fading onto a still one"
+    },
+    {
+     "type": "rect",
+     "box": [
       -8,
       -8,
       16,
@@ -208,6 +325,45 @@
     "dur": "std"
    },
    "pinned": [
+    {
+     "type": "rect",
+     "box": [
+      -24,
+      -24,
+      48,
+      48
+     ],
+     "radius": 24,
+     "fill": "rgba(255,207,122,0.40)",
+     "shadow": [
+      "rgba(255,190,100,0.55)",
+      26,
+      0
+     ],
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        0
+       ],
+       [
+        "@series.using",
+        0
+       ],
+       [
+        "@series.using+0.25",
+        1,
+        "out"
+       ],
+       [
+        "@series.using+1.6",
+        0.2,
+        "inout"
+       ]
+      ]
+     },
+     "why": "round 10 (r9 review B4): the river lights at the stage's year as it is named, a soft honey glow that swells and settles, so each stage is an event on the line, not text fading onto a still one"
+    },
     {
      "type": "rect",
      "box": [
@@ -272,6 +428,45 @@
     {
      "type": "rect",
      "box": [
+      -24,
+      -24,
+      48,
+      48
+     ],
+     "radius": 24,
+     "fill": "rgba(255,207,122,0.40)",
+     "shadow": [
+      "rgba(255,190,100,0.55)",
+      26,
+      0
+     ],
+     "tracks": {
+      "opacity": [
+       [
+        0,
+        0
+       ],
+       [
+        "@series.agents",
+        0
+       ],
+       [
+        "@series.agents+0.25",
+        1,
+        "out"
+       ],
+       [
+        "@series.agents+1.6",
+        0.2,
+        "inout"
+       ]
+      ]
+     },
+     "why": "round 10 (r9 review B4): the river lights at the stage's year as it is named, a soft honey glow that swells and settles, so each stage is an event on the line, not text fading onto a still one"
+    },
+    {
+     "type": "rect",
+     "box": [
       -8,
       -8,
       16,
@@ -326,7 +521,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@along.Along+0.3",
+    "at": 133.016,
     "dur": "std"
    },
    "pinned": [
@@ -340,43 +535,6 @@
      "text": "2017",
      "style": {
       "align": "center"
-     },
-     "backing": {
-      "fill": "rgba(22,18,30,0.64)",
-      "feather": 40.5
-     }
-    }
-   ],
-   "why": "the two ends of the river, under it: where the stages are placed means a year, so the line says which way time runs ('today' starts just right of its point, so it stays clear of 'using tools', the label below the line beside it). Round 7: they fade in as the pull-out comes to rest, since while it moves the river's two ends are still outside the title-safe area"
-  },
-  {
-   "type": "pin",
-   "id": "y26",
-   "at3d": [
-    700.0,
-    9.0,
-    0.0
-   ],
-   "in": {
-    "at": "@series.writing+0.5",
-    "dur": "std",
-    "preset": "fade"
-   },
-   "out": {
-    "at": "@along.Along+0.3",
-    "dur": "std"
-   },
-   "pinned": [
-    {
-     "type": "text",
-     "tier": "source",
-     "at": [
-      20,
-      70
-     ],
-     "text": "today",
-     "style": {
-      "align": "left"
      },
      "backing": {
       "fill": "rgba(22,18,30,0.64)",

@@ -337,10 +337,20 @@
         float era = smoothstep(-1600.0, 1600.0, vW.x); float bidT = floor(vI.y + 0.5);
         vec3 stone = uWall*vec3(1.10, 0.98, 0.90)*(1.0 + 0.10*(1.0 - smoothstep(0.0, 0.10, f.y))*(1.0 - far));
         vec3 glassW = uWall*vec3(0.93, 0.98, 1.08) + uFogC*0.07*clamp(vW.y/max(vI.x, 1.0), 0.0, 1.0);
-        c = mix(stone, glassW, era)*(0.94 + 0.12*h(vec3(bidT + 3.0, 0.5, 0.5)));
+        // stone is laid in courses (a faint joint every 0.85 m, gone where it would be under a pixel); each building keeps one tone, +-10% (r9 review B3: tone too uniform)
+        float cq = vW.y/0.85; float cfar = smoothstep(0.2, 0.6, fwidth(cq));
+        stone *= 1.0 - 0.07*(1.0 - smoothstep(0.0, 0.10, fract(cq)))*(1.0 - cfar);
+        c = mix(stone, glassW, era)*(0.90 + 0.20*h(vec3(bidT + 3.0, 0.5, 0.5)));
+        // a stack (plain 2) is brick: warmer and redder than the walls, darker at its foot, with a lighter cap band at the top, so it reads as a chimney of the coal age, not a grey prism (r9 review B2, B3)
+        if (vI.w > 1.5) { c = uWall*vec3(1.32, 0.94, 0.78)*(0.80 + 0.25*clamp(vW.y/max(vI.x, 1.0), 0.0, 1.0))*(1.0 - 0.06*(1.0 - smoothstep(0.0, 0.12, fract(vW.y/0.6)))*(1.0 - cfar));
+          c *= 1.0 + 0.30*smoothstep(vI.x - 4.2, vI.x - 3.8, vW.y); }
         float mask = step(1.0, fl)*step(vW.y, vI.x - 2.0);
         if ((vI.w > 0.5 && vN.z > 0.5) || vI.w > 1.5) mask = 0.0;   // plain: the street face has no hash windows; plain 2 (a stack, a tower with no rooms): no face has
-        float inWin = smoothstep(0.22 - ed.x, 0.22 + ed.x, f.x)*(1.0 - smoothstep(0.78 - ed.x, 0.78 + ed.x, f.x))*smoothstep(0.28 - ed.y, 0.28 + ed.y, f.y)*(1.0 - smoothstep(0.78 - ed.y, 0.78 + ed.y, f.y))*mask;
+        // window shape follows the era (r9 review B3: stone and glass could not be told apart): masonry has narrow, tall punched windows; glass has
+        // wide bands nearly wall to wall, split by one thin mullion in the middle of each bay
+        float wx = mix(0.32, 0.07, era), wy0 = mix(0.22, 0.14, era), wy1 = mix(0.82, 0.90, era);
+        float inWin = smoothstep(wx - ed.x, wx + ed.x, f.x)*(1.0 - smoothstep(1.0 - wx - ed.x, 1.0 - wx + ed.x, f.x))*smoothstep(wy0 - ed.y, wy0 + ed.y, f.y)*(1.0 - smoothstep(wy1 - ed.y, wy1 + ed.y, f.y))*mask;
+        inWin *= 1.0 - 0.7*era*(1.0 - far)*(1.0 - smoothstep(0.02, 0.02 + ed.x, abs(f.x - 0.5)));
         float dW = length(vW.xz - uWave.xy); float inWave = (1.0 - smoothstep(uWave.z, uWave.z + 60.0, dW))*step(0.0, uWave.z); float lt = mix(uLit, uWave.w, inWave);
         // the cold district keeps its own lit fraction (uDistGain.z), raised when its era is named
         if (vI.z > 0.5) lt = max(lt, uDistGain.z);
@@ -382,8 +392,27 @@
       float g = max(dot(normalize(vD), normalize(uGlowDir)), 0.0); c += uGlow*pow(g, 6.0)*smoothstep(0.35, -0.02, y);
       // the sky meets the fogged ground at the horizon in the fog colour, so the far edge of the ground never shows as a step
       c = mix(c, uFogC, smoothstep(0.06, -0.01, vD.y)); gl_FragColor = vec4(c,1.0); }`;
-  const GROUND_F = `uniform vec3 uCol; uniform vec3 uFogC; uniform float uFog; varying float vDepth; void main(){ float fk = 1.0 - exp(-uFog*uFog*vDepth*vDepth); gl_FragColor = vec4(mix(uCol, uFogC, fk),1.0); }`;
-  const GROUND_V = `varying float vDepth; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vDepth = -mv.z; gl_Position = projectionMatrix*mv; }`;
+  // the ground (r9 review B3: a flat dark fill under the city read as a void, and the avenue's lamps as rails floating over it): an asphalt
+  // surface with two scales of mottle (repairs, wear), faded out where a mottle would be under a pixel, and a soft pool of lamp light on the
+  // street under every street light, so the light rows read as lamps lighting a road; the pools follow the lamps' own gain (uPool)
+  const GROUND_F = `uniform vec3 uCol; uniform vec3 uFogC; uniform float uFog; uniform vec4 uGrid; uniform vec3 uPoolC; uniform float uPool; uniform vec4 uLamp; uniform vec2 uLampO; uniform vec2 uAv;
+    varying float vDepth; varying vec2 vW;
+    float vh(vec2 q){ q = fract(q*vec2(0.1031, 0.1030)); q += dot(q, q.yx + 33.33); return fract((q.x + q.y)*q.x); }
+    float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0 - 2.0*f);
+      return mix(mix(vh(i), vh(i + vec2(1.0, 0.0)), f.x), mix(vh(i + vec2(0.0, 1.0)), vh(i + vec2(1.0, 1.0)), f.x), f.y); }
+    void main(){
+      vec2 q1 = vW/9.0, q2 = vW/2.2; float fw1 = max(fwidth(q1).x, fwidth(q1).y), fw2 = max(fwidth(q2).x, fwidth(q2).y);
+      float m = 0.07*(vn(q1) - 0.5)*(1.0 - smoothstep(0.3, 1.0, fw1)) + 0.05*(vn(q2) - 0.5)*(1.0 - smoothstep(0.3, 1.0, fw2));
+      vec3 c = uCol*(1.0 + m*2.0);
+      // lamp pools: side streets run along x = uGrid.x + k*uGrid.y and z = uGrid.z + k*uGrid.w; a pool is a soft disc (radius uLamp.y) under each lamp (every uLamp.x m)
+      float sx = mod(vW.x - uGrid.x + 0.5*uGrid.y, uGrid.y) - 0.5*uGrid.y, sz = mod(vW.y - uGrid.z + 0.5*uGrid.w, uGrid.w) - 0.5*uGrid.w;
+      float lz = mod(vW.y - uLampO.y + 0.5*uLamp.x, uLamp.x) - 0.5*uLamp.x, lx = mod(vW.x - uLampO.x + 0.5*uLamp.x, uLamp.x) - 0.5*uLamp.x;
+      float r2 = uLamp.y*uLamp.y;
+      float pool = max(exp(-(sx*sx + lz*lz)/r2), exp(-(sz*sz + lx*lx)/r2))*smoothstep(uAv.y - 2.0, uAv.y + 2.0, abs(vW.y - uAv.x));   // no side-street pools on the avenue
+      float ad1 = vW.y - uLamp.z, ad2 = vW.y - uLamp.w; pool = max(pool, exp(-(min(ad1*ad1, ad2*ad2) + lx*lx)/r2));
+      c += uPoolC*pool*uPool;
+      float fk = 1.0 - exp(-uFog*uFog*vDepth*vDepth); gl_FragColor = vec4(mix(c, uFogC, fk),1.0); }`;
+  const GROUND_V = `varying float vDepth; varying vec2 vW; void main(){ vec4 wp = modelMatrix*vec4(position,1.0); vW = wp.xz; vec4 mv = viewMatrix*wp; vDepth = -mv.z; gl_Position = projectionMatrix*mv; }`;
 
   // a full-screen pass in the composer's own protocol (render(renderer, writeBuffer, readBuffer)), so no extra three.js addon is needed
   class GradePass {
@@ -425,7 +454,7 @@
     buildSky() { const s = this.n.sky || {}; this.skyU = {uFogC: {value: this.fogC}, uTop: {value: col(s.top || '#02040a')}, uHorizon: {value: col(s.horizon || '#1a2440')}, uGlow: {value: col(s.glow || '#000000')}, uGlowDir: {value: new T.Vector3(...(s.glowDir || [1, 0, 0]))}};
       const m = new T.Mesh(new T.SphereGeometry(10000, 32, 16), new T.ShaderMaterial({vertexShader: SKY_V, fragmentShader: SKY_F, uniforms: this.skyU, side: T.BackSide, depthWrite: false}));
       m.renderOrder = -10; m.frustumCulled = false; this.scene.add(m); this.sky = m; }
-    buildGround() { const g = this.n.ground || {}; this.groundU = {uCol: {value: col(g.color || '#05080f')}, uFogC: {value: this.fogC}, uFog: {value: 0}};
+    buildGround() { const g = this.n.ground || {}; this.groundU = {uCol: {value: col(g.color || '#05080f')}, uFogC: {value: this.fogC}, uFog: {value: 0}, uGrid: {value: new T.Vector4(0, 1e6, 0, 1e6)}, uPoolC: {value: col(g.poolColor || '#000000')}, uPool: {value: 0}, uLamp: {value: new T.Vector4(14, 1, 1e6, 1e6)}, uLampO: {value: new T.Vector2(0, 0)}, uAv: {value: new T.Vector2(0, -1)}};
       const m = new T.Mesh(new T.PlaneGeometry(20000, 20000), new T.ShaderMaterial({vertexShader: GROUND_V, fragmentShader: GROUND_F, uniforms: this.groundU}));
       m.rotation.x = -Math.PI/2; m.position.y = g.y || 0; this.scene.add(m); }
     // the city: a block grid; lots and heights follow the JSON rules; a seeded hash only varies lot splits and height around the rule
@@ -461,9 +490,11 @@
       this.cityCount = info.length/4; this.buildings = []; for (let k = 0; k < info.length/4; k++) this.buildings.push({x: boxes[k*4], z: boxes[k*4+1], w: boxes[k*4+2], d: boxes[k*4+3], h: info[k*4]});
       // the street lights: one light every 'spacing' metres along every street, as static motes (the electric grid)
       if (c.lights) { const L = c.lights, pts = []; const sp = L.spacing || 14, y = L.y || 6;
-        for (let bx = x0 - st/2; bx <= x1; bx += bw + st) for (let z = z0; z <= z1; z += sp) pts.push([bx, y, z]);
-        for (let bz = z0 - st/2; bz <= z1; bz += bd + st) for (let x = x0; x <= x1; x += sp) pts.push([x, y, bz]);
-        for (let x = x0; x <= x1; x += sp*(L.avenueStep || 0.5)) { pts.push([x, y, av.z - av.width/2 + (L.inset || 0)]); pts.push([x, y, av.z + av.width/2 - (L.inset || 0)]); }
+        const inAv = z => Math.abs(z - av.z) < av.width/2;   // the avenue is lit only by its own row(s): side-street lamps stop at its kerbs (r9 review B3: they made a grid of dots across it)
+        for (let bx = x0 - st/2; bx <= x1; bx += bw + st) for (let z = z0; z <= z1; z += sp) if (!inAv(z)) pts.push([bx, y, z]);
+        for (let bz = z0 - st/2; bz <= z1; bz += bd + st) if (!inAv(bz)) for (let x = x0; x <= x1; x += sp) pts.push([x, y, bz]);
+        for (let x = x0; x <= x1; x += sp*(L.avenueStep || 0.5)) { if (L.median) pts.push([x, y, av.z]); else { pts.push([x, y, av.z - av.width/2 + (L.inset || 0)]); pts.push([x, y, av.z + av.width/2 - (L.inset || 0)]); } }
+        if (this.groundU) { this.groundU.uGrid.value.set(x0 - st/2, bw + st, z0 - st/2, bd + st); this.groundU.uLamp.value.set(sp, (this.n.ground || {}).poolRadius || 5, av.z - av.width/2 + (L.inset || 0), av.z + av.width/2 - (L.inset || 0)); this.groundU.uLampO.value.set(x0, z0); this.groundU.uAv.value.set(av.z, av.width/2); if (L.median) this.groundU.uLamp.value.z = this.groundU.uLamp.value.w = av.z; }
         this.lights = this.buildPop({id: '_lights', count: pts.length, color: L.color || '#8fb3ff', hot: L.hot || '#dfe8ff', size: L.size || 0.5, streak: 0, gain: L.gain, start: {kind: 'points', points: pts, alpha: 1}, static: true}); }
     }
     // points on building faces inside a box (x0, x1, z0, z1), on the face toward 'face' (+z by default): where people's writing comes from
@@ -501,7 +532,7 @@
       const roll = sample(c.roll, t, 0); if (roll) this.cam.rotateZ(roll*Math.PI/180);
       this.cam.fov = sample(c.fov, t, 40); this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld();
       const fog = n.fog || {}; const fd = sample(fog.density, t, 0.0004);
-      this.groundU.uFog.value = fd;
+      this.groundU.uFog.value = fd; if (this.lights) this.groundU.uPool.value = sample(this.lights.spec.gain, t, 1)*((this.n.ground || {}).pool ?? 0);
       if (this.cityU) { const w = (n.city.windows || {}); this.cityU.uFog.value = fd; this.cityU.uWinGain.value = sample(w.gain, t, 1); this.cityU.uLit.value = sample(w.lit, t, 0.3);
         if (w.wave) { const W = w.wave; const c0 = Array.isArray(W.center[0]) ? sample(W.center, t, [0, 0]) : W.center; this.cityU.uWave.value.set(c0[0], c0[1], sample(W.radius, t, -1), sample(W.lit, t, 0.6)); } this.cityU.uWaveCold.value = sample(w.waveCold, t, 0);
         this.cityU.uDistGain.value.set(1, sample(w.coldGain, t, 1), sample(w.coldLit, t, 0), 0);

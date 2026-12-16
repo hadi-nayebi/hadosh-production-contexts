@@ -223,9 +223,9 @@ def att_sentence(words, blank_w=170):
 LIFT0 = 85                 # the arcs leave each word 85 px over its baseline (Lora's ascenders reach about 52 px), so no bead crosses a letter
 ARC_Y = -LIFT0
 ARC = {"lift": 40, "liftK": 0.15, "minWidth": 3, "maxWidth": 11, "color": "#9a4a10", "glow": 0, "strokeAlpha": 0.85,
-       "beads": {"per": 5, "rate": 0.45, "size": 6.0, "grow": 4.0, "color": "#c9721f"}}
+       "beads": {"per": 5, "rate": 0.45, "size": 10.0, "grow": 6.0, "color": "#d9822a"}}
 ARC_WHY = ("arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours; drawn in amber ink with no glow (ink on paper does not glow); "
-           "beads are the film's honey tokens on paper (round 8, r7 review B1: at 3.5 px in the arc's own colour they read as ink dots): 6 px, growing 4 px with weight, a brighter honey amber than the arc, so the eye sees tokens carried along each line; beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick")
+           "beads are the film's honey tokens on paper (round 8, r7 review B1: at 3.5 px in the arc's own colour they read as ink dots; round 10, r9 review B1: at 6 px they were too small to carry the pause): 10 px, growing 6 px with weight, a brighter honey amber than the arc, so the eye sees tokens carried along each line; beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick")
 def arcs_node(lay, blank_local_x, wts, t_draw, t_weigh, why, t_in=None, t_out=None, draw_dur=0.9):
     top = max(wts)
     final = [round(w/top, 3) for w in wts]
@@ -470,9 +470,14 @@ key(pos, "@team.design", TT, "sine"); key(tgt, "@team.design", PAPER, "sine")   
 key(pos, "@team:end", add(TT, [0, 0, -0.35]), "sine"); key(tgt, "@team:end", PAPER, "sine")
 key(pos, "@lookback.Before+0.6", PG(6.0, -RD, P1_DY), "sine"); key(tgt, "@lookback.Before+0.6", PGT(-RD, P1_DY), "sine")
 key(pos, "@lookback.most:end", PG(5.6, RD, P1_DY), "sine"); key(tgt, "@lookback.most:end", PGT(RD, P1_DY), "sine")
-key(pos, "@tryit.i", PG(6.0, -RD), "sine"); key(tgt, "@tryit.i", PGT(-RD), "sine")
-key(pos, "@dock.boat", PG(5.75, 0.0), "sine"); key(tgt, "@dock.boat", PGT(0.0), "sine")
-key(pos, "@horse.post:end", PG(5.5, RD), "sine"); key(tgt, "@horse.post:end", PGT(RD), "sine")
+# round 10 (r9 review B1: from 'Try it' to 'post' the camera crept 0.4 m sideways and the frame was near-still for 7 s): one slow
+# orbit about the sentence, 12 degrees left of square to 12 degrees right, at the reading distance, so the words keep their size and
+# stay square enough to read (cos 12 = 0.98) while the room behind the paper (the window, the lamp light, the street's bokeh) slides
+# past: the viewer looks at the guess from the side of the desk as they make it. Sine-eased over 9.2 s (about 1.3 degrees a second).
+def PGO(D, deg): a = math.radians(deg); c = PGT(0.0); return [c[0] + D*math.sin(a), c[1] + 0.15, c[2] + D*math.cos(a)]
+key(pos, "@tryit.i", PGO(6.0, -12.0), "sine"); key(tgt, "@tryit.i", PGT(0.0), "sine")
+key(pos, "@dock.boat", PGO(5.8, 0.0), "sine"); key(tgt, "@dock.boat", PGT(0.0), "sine")
+key(pos, "@horse.post:end", PGO(5.6, 12.0), "sine"); key(tgt, "@horse.post:end", PGT(0.0), "sine")
 key(pos, "@tested.Tested+0.9", PG(6.0, -RD), "sine"); key(tgt, "@tested.Tested+0.9", PGT(-RD), "sine")
 key(pos, "@tested:end", PG(5.6, RD), "sine"); key(tgt, "@tested:end", PGT(RD), "sine")
 key(pos, "@named.They-0.2", PG(5.55, RD), "sine"); key(tgt, "@named.They-0.2", PGT(RD), "sine")

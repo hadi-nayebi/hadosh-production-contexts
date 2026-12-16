@@ -16,7 +16,10 @@ def scale_track(v, k):
 W['fog']['density'] = scale_track(W['fog']['density'], 0.72)
 W['fog']['soft_why'] = "the haze is 28% thinner than the night look's: a light fog colour needs less density to soften the distance, and the far districts must still read"
 W['fog']['why'] = "distance haze in the horizon's mauve: far blocks soften into the sky instead of ending in a hard dark line"
-W['ground'] = {"color": "#1b1d2b", "why": "a dark slate street, lifted like the walls, so the ground never reads as a black hole"}
+W['ground'] = {"color": "#1b1d2b", "why": "a dark slate street, lifted like the walls, so the ground never reads as a black hole",
+  "poolColor": "#2a3350", "pool": 1.6, "poolRadius": 5.5,
+  "pool_why": "round 10 (r9 review B3: the lamp rows read as rails over a flat void): each street light throws a soft pool on the road below it, so the rows read as lamps lighting a street; the pools rise and fall with the lamps' own gain",
+  "poolColor_why": "the pools are the lamps' cool lavender-grey, much dimmer than the lamp itself, as light on asphalt is; radius 5.5 m, about a lamp's height"}
 W['bloom'] = {"strength": [[0, 0.55], ["@begin.seventeen", 0.55], ["@begin.Need:end", 0.1, "inout"], ["@inside.That", 0.1], ["@inside:end", 0.25, "inout"], ["@tee:end+4.45", 0.55, "hold"]], "radius": 0.8, "threshold": 0.45,
               "why": "a wide, low glow only around real lights (windows, motes): light spreads into the air the way it does at dusk, and nothing flares to white. "
                      "Round 7: inside the 2017 room the lit paper fills most of the frame and is a surface, not a light, so the glow eases down to 0.1 as the camera comes in "

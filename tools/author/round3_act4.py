@@ -51,14 +51,29 @@ A4p = [Q4[i] + K4*(A4p[i] - Q4[i]) for i in range(3)]; A4t = [Q4[i] + K4*(A4t[i]
 def dist(a, b): return math.sqrt(sum((a[i]-b[i])**2 for i in range(3)))
 CUT4 = "@tee:end+4.45"   # round 7: the cut comes after act 3 has backed out to the river (see round3_act3.py, PB_T)
 key(pos, CUT4, A4p, "hold"); key(tgt, CUT4, A4t, "hold")
-key(pos, "@series.writing+0.8", SIDEp, "sine", "dolly"); key(tgt, "@series.writing+0.8", SIDEt, "sine")   # round 7: 3.1 s after the later cut, so the pull-out stays under 0.8 of its depth per second; it is easing to rest as the first two stages are named
-key(pos, "@along:end", add(SIDEp, mul(sub(SIDEp, SIDEt), 0.03)), "sine"); key(tgt, "@along:end", SIDEt, "sine")   # held while the words are read: only a 3% breath outward, so nothing leaves the frame
+# round 10 (r9 review B4: the stages and the three lines sat on a frozen aerial for 9 s, a list on a still time line): the camera now
+# travels the time line. It pulls out to 800 m (two thirds of the old height) centred just after
+# 2018, then trucks east along the river as the stages are named, so each stage's stretch of the river comes into frame as it is
+# said, and the older ones pass out of the frame to the left (time moves on). On 'Along the way' it rises to the whole line (1.2 km)
+# for the three lines, and keeps drifting east, slowly, while they are read.
+DTR = 800.0
+def VIEW(xc, D=DTR, el=EL): t = [xc, RIVER_Y, -90.0]; return [xc, RIVER_Y + D*math.sin(el), -90.0 + D*math.cos(el)], t
+TR0p, TR0t = VIEW(XY(2019.3)); TR1p, TR1t = VIEW(XY(2023.2))
+key(pos, "@series.writing-0.3", TR0p, "sine", "dolly"); key(tgt, "@series.writing-0.3", TR0t, "sine")   # pull-out from 330 m to 800 m over 2 s
+key(pos, "@series.agents+0.35", TR1p, "sine"); key(tgt, "@series.agents+0.35", TR1t, "sine")     # 430 m east in 3.5 s (about 0.15 of its depth per second): the slowest truck that still holds 'predicting a word' for 2.5 s and brings 'agents doing whole jobs' wholly into the frame as it is said
+# 800 m: about seven and a half years of river across the frame, so the truck is short and the labels pass at about 250 px a second
+SIDE2p, SIDE2t = VIEW(SIDEt[0] + 40.0, DIST)
+key(pos, "@along.how-0.2", SIDEp, "sine", "dolly"); key(tgt, "@along.how-0.2", SIDEt, "sine")    # up to the whole line for the three lines
+key(pos, "@along:end", SIDE2p, "sine"); key(tgt, "@along:end", SIDE2t, "sine")                   # a 40 m drift east while they are read: the line keeps moving toward today
 # S28-S29: the bookend. A cut in the pause after 'alongside it' back to the sky over the east district where the film began, 130 m from
 # the one token left there, on the same line of sight as the opening frame; the camera comes in to the opening's 42 m framing over
 # 'And we'll begin with a question that sounds simple', so the film ends where it began, as the next film's question is asked.
 CUT5 = "@along:end+0.3"
 u0 = mul(sub(OPEN, R), 1/dist(OPEN, R))
-key(pos, CUT5, add(R, mul(u0, 130)), "hold"); key(tgt, CUT5, R, "hold")
+# round 10 (r9 review B4: after the cut one mote sat on still sky for 4.7 s, and the cut jumped +19% in brightness): the camera starts 30 m
+# higher on the same approach, looking down a little more, so the lit east district fills the bottom of the frame at the cut (closer in tone
+# to the dark river aerial it cuts from) and slides down past the token as the camera descends to the opening framing: the approach is felt
+key(pos, CUT5, add(add(R, mul(u0, 130)), [0.0, 30.0, 0.0]), "hold"); key(tgt, CUT5, R, "hold")
 key(pos, "@question.how", OPEN, "sine", "dolly"); key(tgt, "@question.how", R, "sine")
 END = round(s('question', 'meaning', end=True) + 6.0, 1)
 key(pos, END, add(OPEN, mul(sub(R, OPEN), 0.25)), "sine", "dolly"); key(tgt, END, R, "sine")
@@ -103,6 +118,35 @@ STAGES = [("st1", "predicting a word", "predicting", 2018.4, "the first GPT (Jun
 # way"), so each idea has the frame to itself: held to the end of that sentence, six labels stood beside the three new lines
 # (round 5 review, 133-137 s). 'agents doing whole jobs' is still on screen 2.3 s.
 STAGES_OUT = "@along.Along+0.3"
+# round 10: the camera travels east along the line while the stages are named, so each label leaves the frame by itself when the
+# camera has carried it toward the left edge: its out time is the moment its left edge would cross title-safe (96 px), less the
+# fade, found by sampling the camera exactly as the engine does (camsim). A label still in the frame at 'Along' leaves then.
+import sys as _sys; _sys.path.insert(0, ROOT + 'tools/author'); import camsim as _cs
+_W, _H = 1920, 1080; _F = (_H/2)/math.tan(math.radians(20.0))
+def _proj(c, t, q):
+    f = [t[i]-c[i] for i in range(3)]; L = math.sqrt(sum(x*x for x in f)); f = [x/L for x in f]
+    r = [-f[2], 0.0, f[0]]; Lr = math.sqrt(r[0]**2 + r[2]**2); r = [x/Lr for x in r]
+    u = [r[1]*f[2]-r[2]*f[1], r[2]*f[0]-r[0]*f[2], r[0]*f[1]-r[1]*f[0]]
+    d = [q[i]-c[i] for i in range(3)]; z = sum(d[i]*f[i] for i in range(3))
+    return _W/2 + sum(d[i]*r[i] for i in range(3))*_F/z, _H/2 - sum(d[i]*u[i] for i in range(3))*_F/z
+_P, _T, _ = _cs.camera(world)
+def label_out(q, half_w, t_in, t_end, fade=0.5):
+    t = t_in
+    while t < t_end:
+        x, _y = _proj(_P(t), _T(t), q)
+        if x - half_w < 96 + 4: return round(max(t_in + 1.2, t - fade), 3)
+        t += 1/30
+    return t_end
+def label_in(q, x0, x1, t_from, t_end):
+    # the first moment a label spanning x0..x1 px from its anchor is wholly inside title-safe (96 to 1824 px)
+    t = t_from
+    while t < t_end:
+        x, _y = _proj(_P(t), _T(t), q)
+        if x + x0 > 100 and x + x1 < 1820: return round(t, 3)
+        t += 1/30
+    return None
+_T_OUT = _cs.resolve(STAGES_OUT)
+def _hw(txt): return 0.5*len(txt)*34.0 + 10   # half the label's width: about 34 px a character at the 70 px tiers
 kids = []
 # round 6 (review: the five labels stood in a staircase, one row higher each, so the later words were 250-350 px above their own
 # dots and read as a rising chart): each label now stands one row from the line, above or below, alternating, so every word sits
@@ -112,20 +156,33 @@ kids = []
 ROWS = {"st1": ("up", 62), "st2": ("down", 88), "st3": ("up", 62), "st4": ("down", 88), "st5": ("up", 170)}
 for i, (id, txt, word, yr, why) in enumerate(STAGES):
     side, d = ROWS[id]
-    p = pin(id, [XY(yr), RIVER_Y, 0.0], "amber" if id == "st5" else "must", txt, "@series.%s" % word, STAGES_OUT,
+    _out = label_out([XY(yr), RIVER_Y, 0.0], _hw(txt), _cs.resolve("@series.%s" % word), _T_OUT)
+    p = pin(id, [XY(yr), RIVER_Y, 0.0], "amber" if id == "st5" else "must", txt, "@series.%s" % word, _out if _out < _T_OUT else STAGES_OUT,
             "S26: '%s', anchored on the river at the year it became common (%s). The river is the film's time line, 111 m per year; "
             "the words stand one row %s the line, next to their own dot" % (txt, why, "above" if side == "up" else "below"))
     p['pinned'][0]['at'] = [0, -d if side == "up" else d]
     stem = [-2, -(d - 18), 4, d - 26] if side == "up" else [-2, 8, 4, d - 54]
     p['pinned'].insert(0, {"type": "rect", "box": stem, "radius": 2, "fill": "rgba(233,187,127,0.55)",
                             "why": "a 4 px honey stem from the dot to the word (secondary-stroke minimum), at half strength so it joins without competing with the words"})
-    p['pinned'].insert(0, {"type": "rect", "box": [-8, -8, 16, 16], "radius": 8, "fill": "#e9bb7f",
+    _ts = "@series.%s" % word
+    p['pinned'].insert(0, {"type": "rect", "box": [-24, -24, 48, 48], "radius": 24, "fill": "rgba(255,207,122,0.40)", "shadow": ["rgba(255,190,100,0.55)", 26, 0],
+                            "tracks": {"opacity": [[0, 0], [_ts, 0], [_ts + "+0.25", 1, "out"], [_ts + "+1.6", 0.2, "inout"]]},
+                            "why": "round 10 (r9 review B4): the river lights at the stage's year as it is named, a soft honey glow that swells and settles, so each stage is an event on the line, not text fading onto a still one"})
+    p['pinned'].insert(1, {"type": "rect", "box": [-8, -8, 16, 16], "radius": 8, "fill": "#e9bb7f",
                             "why": "a small honey dot on the river marks the stage's year"})
     kids.append(p)
 def screen(id, tier, x, y, txt, t_in, t_out, why, align="left"):
     return {"type": "text", "id": id, "tier": tier, "at": [x, y], "text": txt, "style": {"align": align}, "in": {"at": t_in, "dur": "std", "preset": "rise"}, "out": {"at": t_out, "dur": "std"}, "why": why}
-for id, yr, txt in [("y17", 2017, "2017"), ("y26", 2026, "today")]:
-    kids.append({"type": "pin", "id": id, "at3d": [XY(yr), RIVER_Y, 0.0], "in": {"at": "@series.writing+0.5", "dur": "std", "preset": "fade"}, "out": {"at": STAGES_OUT, "dur": "std"},
+# round 10: with the camera travelling toward today, the motion itself says which way time runs, and the line's east end comes into
+# the frame only as the camera rises for the three lines, so 'today' is no longer written (it would stand for 0.3 s); '2017' stays
+# under the line's start until the camera carries it out of the frame
+for id, yr, txt in [("y17", 2017, "2017")]:
+    _q = [XY(yr), RIVER_Y, 0.0]
+    if yr == 2017: _tin, _tout = "@series.writing+0.5", label_out(_q, 60, _cs.resolve("@series.writing+0.5"), _T_OUT)
+    else: _tin, _tout = label_in(_q, 20, 200, _cs.resolve("@series.writing"), _T_OUT), STAGES_OUT   # round 10: 'today' comes in as the travelling camera brings the line's end into the frame
+    if isinstance(_tout, float) and _tout >= _T_OUT: _tout = STAGES_OUT
+    if _tin is None: continue
+    kids.append({"type": "pin", "id": id, "at3d": _q, "in": {"at": _tin, "dur": "std", "preset": "fade"}, "out": {"at": _tout, "dur": "std"},
                  "pinned": [{"type": "text", "tier": "source", "at": [0, 70] if yr == 2017 else [20, 70], "text": txt, "style": {"align": "center" if yr == 2017 else "left"}, "backing": "rgba(6,8,14,0.6)"}],
                  "why": "the two ends of the river, under it: where the stages are placed means a year, so the line says which way time runs ('today' starts just right of its point, so it stays clear of 'using tools', the label below the line beside it). Round 7: they fade in as the pull-out comes to rest, since while it moves the river's two ends are still outside the title-safe area"})
 kids += [

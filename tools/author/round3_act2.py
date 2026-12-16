@@ -73,6 +73,8 @@ city['hero'] = [
 city['hero_why'] = "the act 2 street: one building with four big windows, between neighbours that close the street so the windows read as part of a city, not a set"
 city['lights']['inset'] = 16
 city['lights']['inset_why'] = "the avenue's lamps stand 16 m in from each kerb (4 m either side of the centre line), behind the camera while it faces the windows from 12.9 m, so no lamp crosses the glass text"
+city['lights']['median'] = True
+city['lights']['median_why'] = "round 10 (r9 review B3: the avenue's two middle rows, 8 m apart, merged into a pair of white rails toward the horizon): the avenue is a boulevard with one row of lamps on its centre line (still 20 m from each facade, behind the camera at the windows); side-street lamps now stop at its kerbs, so no grid of dots crosses it, and each lamp lights a pool on the road"
 
 plates = []
 plates.append({"id": "facade", "asset": "hero_facade", "at": [HERO_X, HERO_H/2, GLASS_Z], "size": [HERO_W, HERO_H], "gain": 1.0, "alphaTest": 0.5,
@@ -161,7 +163,7 @@ cream['phases'] = [p for p in cream['phases'] if p['id'] != 'cback'] + [
    "why": "the comparison is over: people's text holds its cube and fades out (0.2 s time constant, gone in about 0.6 s, before the first drop reaches the street), so the only thing that moves is the month going to work"}]
 amber['near'] = [[0, [6, 16]], ["@search.A-0.4", [6, 16]], ["@search.A", [2.0, 4.0], "sine"], ["@lang:end+0.2", [2.0, 4.0]], ["@power.Electricity", [6, 16], "sine"]]
 amber['near_why'] = "motes closer than 6-16 m fade (inside a swarm they would be blurred blobs at the lens); at the windows the camera is 8 m from the glass, so the fade moves to 2-4 m there and the streams stay seen"
-amber['gain'] = amber['gain'] + [["@lang:end+0.45", 0.65], ["@power.became", 0.42, "inout"], ["@stream.something+0.3", 0.42], ["@stream.stream:end", 0.95, "inout"]]   # round 9 (r8 review B2: as the camera flew back past the falling streams, their cores clipped to white at 58.9 s): the streams ease to 0.42 while the camera is close to them, and rise once it has landed high over the city   # act 1's keys (the cube's easing) stay
+amber['gain'] = amber['gain'] + [["@lang:end+0.45", 0.65], ["@power.became", 0.42, "inout"], ["@stream.something+0.3", 0.42], ["@stream.stream:end", 0.72, "inout"]]   # round 9 (r8 review B2: as the camera flew back past the falling streams, their cores clipped to white at 58.9 s): the streams ease to 0.42 while the camera is close to them, and rise once it has landed high over the city   # act 1's keys (the cube's easing) stay
 amber['gain_why'] = "0.65 keeps the dense swarm from blooming white; the streams brighten from 'Tokens' to 'one stream' because that line names them"
 
 # ---------------- light: the grid, the windows, the two eras ----------------
@@ -179,8 +181,8 @@ win['gain'] = [[0, 0.55], ["@stream.Tokens", 0.55], ["@stream.work:end", 0.8, "i
 win['gain_why'] = "brighter while the tokens' 'many kinds of work' is said; dimmed for the last line of the act so the two eras can be lit in turn"
 win['coldGain'] = [[0, 1], ["@power.run", 1], ["@power.factory:end", 3.5, "inout"], ["@stream.Tokens", 3.5], ["@stream.stream:end", 1, "inout"], ["@minds.strength", 1], ["@minds.hands:end", 4.0, "inout"], ["@minds.reach", 4.0], ["@minds.minds:end", 1.4, "inout"]]
 win['coldGain_why'] = "the old industrial district (north-west, cold blue) is where the current 'ran a factory': it glows on 'run a factory' (3.5x: at 2.2 km, the left third of the frame, it has to read through the haze), rests, and lights fully on 'the strength of our hands' before it gives way to the minds"
-city['tint'] = {"color": "#ffb347", "zone": [[0, [1050, -260, 0, 450]], ["@stream.many", [1050, -260, 0, 450]], ["@stream.work:end", [1050, -260, 420, 450], "inout"], ["@minds.reach", [1050, -260, 420, 450]], ["@minds.minds:end+0.6", [1050, -260, 1100, 450], "inout"]],
-  "gain": [[0, 0], ["@stream.many", 0], ["@stream.many+0.6", 1, "inout"]],
+city['tint'] = {"color": "#ffb347", "zone": [[0, [1050, -260, 0, 450]], ["@stream.work:end+0.2", [1050, -260, 0, 450]], ["@minds.hands:end", [1050, -260, 420, 450], "sine"], ["@minds.reach", [1050, -260, 420, 450]], ["@minds.minds:end+0.6", [1050, -260, 1100, 450], "inout"]],
+  "gain": [[0, 0], ["@stream.work:end+0.2", 0], ["@minds.hands:end", 1, "sine"]], "gain_why": "round 10 (r9 review B2: the whole district switched to honey in 0.5 s on 'many kinds of work', +48% mean brightness, and lit the honey caption's background to 3.1:1): the spread starts after both captions have left and grows over 2.8 s, with the disc's radius, as the next line begins",
   "why": "amber windows spread outward from where the token streams went (the sunflower centre, 1050/-260): first on 'many kinds of work' (420 m), then wider on 'the reach of our minds'; a soft disc that grows, so it reads as spreading, not as a box switching on"}
 win['coldLit'] = [[0, 0], ["@power.run", 0], ["@power.factory:end", 0.65, "inout"], ["@minds.strength", 0.65], ["@minds.hands:end", 0.75, "inout"]]
 win['coldLit_why'] = "the old industrial district fills with cold electric light on 'run a factory' and fills further on 'the strength of our hands' (more windows, not only brighter ones), so it reads at 3.5 km"
@@ -190,7 +192,7 @@ world['fog']['density_why'] = "the haze thins a little on 'run a factory', so th
 # ---------------- camera ----------------
 cam = world['camera']
 pos, tgt = cam['pos'], cam['target']
-WIDEp, WIDEt = [-50.0, 1500.0, 2400.0], [-50.0, 0.0, -600.0]  # S17: the whole city; the camera sits on the midline between the two districts so the old one lands on the left third (past = left) and the new one on the right third
+WIDEp, WIDEt = [-50.0, 1050.0, 1850.0], [-50.0, 0.0, -600.0]   # round 10 (r9 review B2: the climb to 1.5 km was the joint-fastest move in the film): 2.66 km from the target instead of 3.35, still both districts with room (each about a third in from its edge)  # S17: the whole city; the camera sits on the midline between the two districts so the old one lands on the left third (past = left) and the new one on the right third
 for nm, p in (("west district", [-1150, 40, -520]), ("east", [1300, 60, -400]), ("street", [HERO_X, 10, GLASS_Z])):
     print('WIDE sees', nm, [round(v) for v in project(WIDEp, WIDEt, p)])
 def key(lst, t, v, e=None, *extra): lst.append([t, r1(v)] + ([e] if e else []) + list(extra))
@@ -238,7 +240,7 @@ CUt = r1([CUp[0] + 500*math.sin(_az)*math.cos(_el), CUp[1] + 500*math.sin(_el), 
 FLY0 = 0.45   # round 7: the fly-back starts 0.45 s after the last shop's line, so the Spanish line is read at full size (2 s) before the camera leaves (text check: it shrank under 63 px at 54.5 s)
 _ts, _t1 = camsim.resolve("@lang:end+%.2f" % FLY0), camsim.resolve("@stream.something+0.3")   # round 9 (r8 review B2: the camera was still flying, and turning, while "electricity · one current / tokens · one stream" was read): it lands 0.3 s into "something", before both captions come up on "like that" (the comparison), and holds while they are read; an earlier landing would cross more than 0.8 of its depth per second. Round 7: lands 0.3 s later, so the later start keeps it under 0.8 of its depth per second
 key(pos, "@lang:end+%.2f" % FLY0, add(P(3), [0, 0, -0.4]), "sine"); key(tgt, "@lang:end+%.2f" % FLY0, T(3), "sine")
-_p0 = add(P(3), [0, 0, -0.4]); _D0 = dist(_p0, T(3)); _D1 = dist(CUp, T(3)); _m = int(round((_t1 - _ts)/0.25))
+_p0 = add(P(3), [0, 0, -0.4]); _D0 = dist(_p0, T(3)); _D1 = dist(CUp, T(3)); _m = int(round((_t1 - _ts)/(1/15)))   # round 10 (r9 review B2: keyed every 0.25 s, the eased landing showed as steps): keyed every other frame
 for _k in range(1, _m + 1):
     _e = camsim.EASE['glide'](_k/_m); _D = _D0*(_D1/_D0)**_e
     _Z = CUp[2] - T(3)[2]; _z = T(3)[2] + _D0 + (_Z - _D0)*math.tanh((_D - _D0)/(_Z - _D0))   # out to the avenue's middle first (eased: tanh), then along it
@@ -250,7 +252,7 @@ for _k in range(1, _m + 1):
 _P, _T, _ = camsim.camera(world)
 _t0 = _ts
 _d0 = norm(sub(T(3), _P(_t0))); _d1 = norm(sub(CUt, CUp)); _w = math.acos(sum(_d0[i]*_d1[i] for i in range(3)))
-_n = int(round((_t1 - _t0)/0.25))
+_n = int(round((_t1 - _t0)/(1/15)))
 for _k in range(1, _n + 1):
     _tt = _t0 + (_t1 - _t0)*_k/_n; _e = camsim.EASE['glide'](_k/_n)
     _dir = [(math.sin((1-_e)*_w)*_d0[i] + math.sin(_e*_w)*_d1[i])/math.sin(_w) for i in range(3)]
