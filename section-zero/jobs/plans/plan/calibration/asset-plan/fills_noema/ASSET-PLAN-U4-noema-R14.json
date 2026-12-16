@@ -1,0 +1,61 @@
+{
+ "source": [
+  {
+   "path": "plans/context/units/unit-04-APPROVED-v7.pdf",
+   "sha": "706cbec7149886cda5eea1fecb4657dc37e8ca79"
+  },
+  {
+   "path": "plans/context/assets/registry.json",
+   "sha": "6d749a9293f2cdcee8b4a08b4045fccea0d5eeea"
+  },
+  {
+   "path": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
+   "sha": "d69ac59501487d46cd37bf0628a1c75f516fa998"
+  },
+  {
+   "path": "plans/context/STANDARDS.draft.json",
+   "sha": "903f9070b37e40fd317949a1bc73db23c023922d"
+  }
+ ],
+ "scope": {
+  "video": "section-zero",
+  "unit": "unit-04",
+  "segment": "",
+  "scene": "",
+  "beat": ""
+ },
+ "target_paths": [],
+ "may_create_paths": [
+  "/unit",
+  "/pdf_sha",
+  "/registry_sha",
+  "/transcript_sha",
+  "/assets",
+  "/panels_walked",
+  "/empty_panels"
+ ],
+ "depends_on_instances": [],
+ "unit_pdf": "plans/context/units/unit-04-APPROVED-v7.pdf",
+ "unit_transcript": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
+ "asset_registry": "plans/context/assets/registry.json",
+ "unit": "unit-04",
+ "pdf_sha": "f9f8d28dd1d788b0",
+ "registry_sha": "eb9689f4e89f0b8b",
+ "transcript_sha": "e086e795e688f7f1",
+ "pdf_pages": 29,
+ "standards_file": "plans/context/STANDARDS.draft.json",
+ "panels_per_page": 4,
+ "beat_ids": "B036,B037,B038,B039,B040,B041,B042,B043,B044,B045,B046,B047,B048",
+ "instance_id": "ASSET-PLAN-U4-noema-R14",
+ "objective": "ASSET-PLAN v20 test round 14 mint-ahead (Context 1505 picked none, noema copy-mint 0 claimable): list every asset the FINAL-stamped unit-04 PDF needs, one row per unique asset; empty canonical registry; missing slots blank in empty_panels; CLAIMABLE lane pick, no hand run; Noema copy-mints same input from fills_noema/ASSET-PLAN-U4-noema-R14.json",
+ "target_files": [
+  "plans/job_instances/ASSET-PLAN-U4-noema-R14/asset_plan.json",
+  "plans/job_instances/ASSET-PLAN-U4-noema-R14.md",
+  "plans/hq/inbox_noema/ASSET-PLAN-U4-noema-R14-submit.md"
+ ],
+ "asset_plan": "plans/job_instances/ASSET-PLAN-U4-noema-R14/asset_plan.json",
+ "lead_inbox": "inbox_noema",
+ "side": "noema",
+ "run_kind": "test",
+ "priority": 4
+}

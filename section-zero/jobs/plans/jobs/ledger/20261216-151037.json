@@ -1,0 +1,91 @@
+[
+ {
+  "job_id": "TLDR-P1508",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1508.md",
+   "hq/lane_tldr/Production/20261216-1508.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1508 picked none exit4 mint starvation",
+  "enqueued_at": 1797451761.2661407
+ },
+ {
+  "job_id": "MANIFESTO-1500",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/manifesto-20261216-1509-2__manifesto__1509.md",
+   "hq/team_ravi/manifesto-20261216-1509__manifesto__1509.md",
+   "manifesto/20261216-15.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "manifesto 15:00: ASSEMBLE explainer, time paging fix, pipeline RED gate",
+  "enqueued_at": 1797451777.2384531
+ },
+ {
+  "job_id": "TLDR-1508",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1508-resp.md",
+   "hq/lane_tldr/Context/20261216-1508-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1508 picked none",
+  "enqueued_at": 1797451790.0648568
+ },
+ {
+  "job_id": "TLDR-1507b",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U3-ravi-R13.md",
+   "job_instances/ASSET-PLAN-U4-ravi-R14.md",
+   "job_instances/PDF-FRESH-CHECK-U10-ravi-R2.md",
+   "plan/calibration/asset-plan/fills_noema/ASSET-PLAN-U3-noema-R13.json",
+   "plan/calibration/asset-plan/fills_noema/ASSET-PLAN-U4-noema-R14.json",
+   "plan/calibration/asset-plan/fills_ravi/ASSET-PLAN-U3-ravi-R13.json",
+   "plan/calibration/asset-plan/fills_ravi/ASSET-PLAN-U4-ravi-R14.json"
+  ],
+  "deletes": [],
+  "lines_added": 648,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint ASSET-PLAN R13/R14 ravi CLAIMABLE + fills both sides; invalidate superseded FRESH U10 R2",
+  "enqueued_at": 1797451811.2557392
+ },
+ {
+  "job_id": "SWEEP-1510",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1507__testb__1507.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -73,7 +73,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U10-ravi-R2
 type_version: 9
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: superseded by PDF-FRESH-CHECK-U10-ravi-R2-R v10 CLAIMABLE reviewer lane; v9 page-contract BLOCKED closed by replacement, never rerun; engine has no BLOCKED->INVALIDATED path [L:engine] proposed
   to Noema
 objective: 'PDF-FRESH-CHECK round 2 unit-10 at v9: independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U10-ravi-R4/unit-10.pdf (sha256 6382ba2493468d23574296d847e7af3077d59c57efeb86e236e322dfe4ee2b4d)
@@ -123,8 +123,9 @@ history:
   panel-less); honest actual pages refuse 26 findings, same edge as PDF-FRESH-CHECK-U8-ravi-R1; owner mint/check + ASSEMBLE page contract'
 - 2026-12-16T19:49:11+00:00 BLOCKED->HELD superseded by PDF-FRESH-CHECK-U10-ravi-R2-R v10 CLAIMABLE reviewer lane; v9 page-contract BLOCKED closed by replacement, never rerun; engine has no BLOCKED->INVALIDATED
   path [L:engine] proposed to Noema
-kill_at: '2026-12-16T19:07:06+00:00'
-paused_minutes: 0.0
+- 2026-12-16T20:09:03+00:00 HELD->INVALIDATED superseded by PDF-FRESH-CHECK-U10-ravi-R2-R; BLOCKED/HELD close path built n-2216
+kill_at: '2026-12-16T19:26:58+00:00'
+paused_minutes: 19.9
 held_count: 1
 ---
 
