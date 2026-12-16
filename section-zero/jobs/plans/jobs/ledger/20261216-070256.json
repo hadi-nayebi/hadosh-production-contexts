@@ -1,0 +1,22 @@
+[
+ {
+  "job_id": "TLDR-P0654",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0654.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P7-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P7-ravi-PROD/P7.png",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P7-ravi-PROD/P7.provenance.txt",
+   "jobs/ctx/TLDR-P0654.md"
+  ],
+  "deletes": [],
+  "lines_added": 68,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 0654 U9S2P7 panel image",
+  "enqueued_at": 1797422220.4503148
+ }
+]

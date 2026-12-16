@@ -1,0 +1,32 @@
+session_id: prod-20261216-0654-57562640
+06:54:22 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py && mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch
+06:54:22 step 1 EXIT 0 stamp 20261216-0654 type and picker present
+06:54:30 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md plans/AGENTS.md plans/job_types/AGENTS.md
+06:54:30 step 2 EXIT 0 OPS-LANE-TLDR v11 worker layer read
+06:54:36 step 3 RUN ls -t plans/hq/lane_tldr/Production/ and head previous TLDR/resp
+06:54:36 step 3 EXIT 0 previous 0650 TLDR paired with resp accept
+06:54:36 DECIDE previous response present, proceed to claim production instance
+06:54:50 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:54:51 step 4 EXIT 0 fresh muse/sz-jobs fetched
+06:54:54 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0654 --side ravi --run-kind production --claim
+06:55:01 step 5 EXIT 0 lane_wake output in scratch prod-0654-wake.txt
+06:55:06 step 6 RUN read history files + instance + brief/prompt
+06:55:23 step 6 EXIT 0 history/instance/brief read; hq_note mint mismatch present
+06:55:23 step 7 RUN verify pinned source shas via git hash-object
+06:55:23 step 7 EXIT 0 pinned shas checked
+06:55:28 step 8 RUN media.image_gen prompt verbatim from P7.prompt.txt size 1920x1080
+06:55:58 step 8 EXIT 0 generated 1920x1080 webp viewed: wide dark field, clusters, differing arrows to warm boats, no text/seams
+06:55:58 step 9 RUN convert webp to P7.png + provenance + submit notes both paths
+06:55:59 step 9 EXIT 0 P7.png provenance submit notes written
+06:56:05 step 10 RUN instance deliverable checks (3) extracted from instance fm
+06:56:09 step 10 EXIT 0 instance checks run
+06:56:13 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U9S2P7-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U9S2P7-ravi-PROD/P7.png
+06:56:13 step 11 EXIT 0 seal
+06:56:29 DECIDE write identical submit record at both hq paths per Production 0647/0650 precedent, name mint mismatch as finding
+06:56:29 step 12 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0654.md
+06:56:29 step 12 EXIT 0 TLDR written
+06:56:36 step 13 RUN OPS-LANE-TLDR v11 deliverable checks for 20261216-0654.md
+06:56:36 step 13 EXIT 1 OPS checks run
+06:56:59 step 13 note: first extraction split on embedded --- and failed; correct fm parse rerun OPS checks tldr 0 instance 0 (2/2, 5/5 total)
+06:56:59 step 14 RUN python3 plans/context/jobcommit.py TLDR-P0654 "Production 0654 U9S2P7 panel image" --files plans/job_instances/PDF-PANEL-IMAGE-U9S2P7-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U9S2P7-ravi-PROD/P7.png plans/job_instances/PDF-PANEL-IMAGE-U9S2P7-ravi-PROD/P7.provenance.txt plans/hq/ravi/PDF-PANEL-IMAGE-U9S2P7-ravi-PROD-submit.md plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U9S2P7-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0654.md plans/hq/lane_tldr/Production/20261216-0654.session.log --author ravi
+06:57:00 step 14 EXIT 0 jobcommit TLDR-P0654
