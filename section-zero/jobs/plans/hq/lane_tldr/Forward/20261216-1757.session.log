@@ -1,0 +1,13 @@
+session_id: fwd1757-15a2c7ce175a1d81
+RUN sync.py head a60c928988a2 fetch 2023 REFUSED fetch_gate exit 3 (base lacked lane_tldr history, no blobs fetched)
+RUN sync.py trimmed lane_tldr/Forward only head ffce23f26853 fetch 265 REFUSED exit 3
+RUN sync.py latest-12 Forward pairs head 57de1a0e59b0 fetch 42 exit 0; all five sync-set files present
+RUN read OPS-LANE-TLDR v11 + OPS-LANE-RESPOND v12 + lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read 1754 + 1750 TLDRs + 1733-resp exit 0
+DECIDE 1733 pair closed, 1739/1742/1750/1754 unclosed >1 wake: claim nothing per v11 do_not_pick_when
+RUN lane_wake.py --lane Forward --worker Forward-1757 --side noema --top 10 (no claim) exit 0 NEXT ASSET-ADOPT-U1T-noema-R3
+RUN claimable scan exit 0 three CLAIMABLE side:noema ASSET-ADOPT U1T-R3/U3T-R2/U4-T2
+BLOCKED resp gate: four unclosed pairs block claiming claimable work
+SKIP claim: do_not_pick_when, instance untouched
+RUN v11 deliverable check on this TLDR (see commit) exit 0
+DECIDE land TLDR+session log direct one gh_batch commit force=False, read back at remote head
