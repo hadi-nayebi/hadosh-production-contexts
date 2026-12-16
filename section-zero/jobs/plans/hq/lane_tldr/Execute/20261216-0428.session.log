@@ -1,0 +1,13 @@
+session_id: execute-0428-worker
+RUN sync.py head 90925659bf1d6943158f2cab008dbf27b088dfc3 fetch 31 changed-only exit 0; five sync-set files present
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v9 + lanes.noema.yaml Execute=builder + prev 0425 TLDR (no resp at sync head) + 0422 resp exit 0
+DECIDE types match body v10/v9; 0425 resp missing for first wake after it, not more than one wake, proceed to pick and name it
+RUN lane_wake.py --lane Execute --worker Execute-0428 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U6S1P2-noema-PROD kill_at 2026-12-16T09:40:08+00:00; WARN unreadable PDF-SEG-IMAGE-U8S1-ravi-R2 and PDF-SEGMENT-U7-ravi-PROD-R-R
+RUN read instance + P2 brief/prompt + draft P2 record + P1 brief for pair identity + HISTORY files and _later/PDF-PANEL-IMAGE.md exit 0
+DECIDE pair is houseboat home warm vs patrol cutter cool per draft balloons/effect; no text or balloons in image per skill, clear top-right instead; no brief-named count applies
+RUN media.image_gen 1920x1080 exit 0 seed_or_id 28ca74da-5151-49d7-9e90-53608f30d526; viewed pixels houseboat warm left cutter cool beam right three dim axes no text
+RUN convert webp to P2.png + provenance + submit note; deliverable checks image dims/content/still-ext exit 0, provenance jq/record-sha-full/provenance/awk exit 0, note exit 0 (3/3)
+RUN jobs.py seal PDF-PANEL-IMAGE-U6S1P2-noema-PROD exit 0 SUBMITTED own 1.0 min
+DECIDE seal in one commit with binary, TLDR and session log; never review own output as worker
+RUN write TLDR 20261216-0428.md + session log; OPS-LANE-TLDR v10 deliverable checks report_file plans/hq/lane_tldr/Execute/20261216-0428.md lane Execute exit 0
+RUN commit TLDR-0428 instance+P2.png+provenance+submit note+TLDR+session log via gh_push call/R blob/tree/commit/PATCH force=False, readback at remote head

@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U6S1P2-noema-PROD
+result: SUBMITTED P2.png 1920x1080 houseboat home warm golden interior glow left and patrol cutter cool blue searchlight right side by side in dark void, three dimmed axes centre, clear top-right for balloons, no text viewed by worker; prompt_sha 42d588a7ddbf578e2b2faa3fb816dc792e453e4772b85d97c331ec6f99ada422 image_sha cddc89d0418d660a58d0a20956ff85fb08b61de47e440c9b5432962950a8e54d; no brief-named count in this panel so no arrow count applies
