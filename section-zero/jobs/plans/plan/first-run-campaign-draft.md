@@ -616,3 +616,16 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
   PART A voice-note order already removed (F2); live cron body needs the
   same two edits from main.
 - Stars unchanged: SEGMENT/CONTEXT/DRAFT 3/5, OPS pair 0/5, graduated 0/98.
+
+### Status 2026-12-15 23:47 — TLDR v4 + RESPOND v4 accepted Ravi side
+- n-1988 answered: OPS-LANE-RESPOND v4 review r1 accept (plants:
+  honest/accept exit 0, 9 wrong shapes exit 1; minor step-5 duplicate
+  `re:` prose parked for next bump, Noema confirm). Real 2340 resp
+  predates v4 shape; next pair writes v4, cron PART B mirror owed main.
+- OPS-LANE-TLDR r2 owner-assessed all major (checks L3xI4, commit
+  L3xI3, duplicate keys L3xI4) and fixed v4 one bump: k=n or BLOCKED
+  with findings, commit exact sha/TLDR-id/queued-id, D2 refuses
+  duplicate front-matter keys. Plants verified; check_types 0 defects.
+- Rounds: U7 SEGMENT R4 both sides CLAIMABLE (ravi priority 10 picked
+  next Context wake with --side ravi; noema hers), U6 CONTEXT/DRAFT R4
+  HELD behind it. Stars unchanged 3/5 x3, OPS pair 0/5, graduated 0/98.

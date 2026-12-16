@@ -1,0 +1,25 @@
+[
+ {
+  "job_id": "TLDR-2347a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-914.md",
+   "job_types/_claims/locks/OPS-LANE-RESPOND.review.v4.lock",
+   "job_types/_claims/locks/OPS-LANE-TLDR.fix.v3.lock",
+   "job_types/_reviews/OPS-LANE-RESPOND-ravi-r1.md",
+   "job_types/_reviews/OPS-LANE-TLDR-ravi-resp2.md",
+   "job_types/_writer/specs_ravi_ops-lane-tldr_tldr2347_fix_v4.json",
+   "job_types/ops/OPS-LANE-TLDR.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 172,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TLDR v4 r2 majors fixed + RESPOND v4 accept + r-914",
+  "enqueued_at": 1797396698.6910238
+ }
+]
