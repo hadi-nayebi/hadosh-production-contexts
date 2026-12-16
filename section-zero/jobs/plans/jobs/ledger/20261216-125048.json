@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-B1246",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/ASSET-PLAN-U5-ravi-R3-submit.md",
+   "hq/lane_tldr/TestB/20261216-1246.md",
+   "hq/lane_tldr/TestB/20261216-1246.session.log",
+   "job_instances/ASSET-PLAN-U5-ravi-R3.md",
+   "job_instances/ASSET-PLAN-U5-ravi-R3/asset_plan.json"
+  ],
+  "deletes": [],
+  "lines_added": 8900,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1246 ASSET-PLAN-U5-ravi-R3 submitted 1256 rows",
+  "enqueued_at": 1797443382.3086486
+ },
+ {
+  "job_id": "TLDR-1249",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1246-resp.md",
+   "hq/lane_tldr/TestB/20261216-1246-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1246 asset plan",
+  "enqueued_at": 1797443409.7507064
+ },
+ {
+  "job_id": "SWEEP-1250",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1247-resp.md",
+   "hq/team_ravi/production-20261216-1248__production__1248.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 22 drifted text files"
+ }
+]

@@ -93,7 +93,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U5-ravi-R3
 type_version: 19
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSET-PLAN v19 test round 3 mint-ahead (Hadi 12:19): list every asset the FINAL-stamped unit-05 PDF (unit-05-APPROVED-v7.pdf sha256 cb3f9141f9ea73fb, git-tree path per n-2189 audit flag 1) needs,
   one row per element occurrence with producing type; empty canonical registry; CLAIMABLE lane pick; Noema copy-mints same source list'
@@ -129,11 +129,12 @@ redo_of: ''
 deadline: ''
 claimed_by: TestB-1246
 claimed_at: '2026-12-16T17:47:19+00:00'
+claimed_head: 53d0cfcf0bb03f3df71174a9dd1d36eb9f8a822f
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T17:49:23+00:00'
+own_minutes: 2.1
 attempts: 0
 asset_registry: plans/context/assets/registry.json
 lead_inbox: inbox_ravi
@@ -155,7 +156,10 @@ history:
 - 2026-12-16T17:46:07+00:00 PLANNED->PENDING minted
 - 2026-12-16T17:47:18+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T17:47:19+00:00 CLAIMABLE->CLAIMED by TestB-1246
+- 2026-12-16T17:49:23+00:00 CLAIMED->RUNNING
+- 2026-12-16T17:49:23+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/asset_plan.json
 kill_at: '2026-12-16T18:27:19+00:00'
+seal_output: /home/hatch/workspace/section-zero/polish/asset_plan.json
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

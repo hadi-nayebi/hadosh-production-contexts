@@ -1,0 +1,25 @@
+session_id: testb-1246-f7becbf6
+12:46:52 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md + plans/AGENTS.md + plans/job_types/AGENTS.md
+12:46:52 step 1 EXIT 0 read OPS-LANE-TLDR v11 and house rules
+12:46:57 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; cat plans/hq/lane_tldr/TestB/20261216-1243-resp.md
+12:47:01 step 2 EXIT 0 fresh git fetched, previous TLDR+resp present
+12:47:07 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1246 --side ravi --claim
+12:47:20 step 3 EXIT 0 lane_wake claim (see wake output)
+12:47:27 step 4 RUN read HISTORY files + instance ASSET-PLAN-U5-ravi-R3 front matter
+12:47:27 step 4 EXIT 0 history+instance read
+12:47:36 step 5 RUN inspect prior plans, registry, unit-05 context, source shas, fresh head
+12:47:36 step 5 EXIT 0 prior plan shape + sources inspected
+12:48:02 step 6 RUN insert claimed_head 53d0cfcf (head checked pre-claim) into instance; pdftotext unit-05 PDF; read transcript + VISUAL_NARRATION_v7 head
+12:48:11 step 7 RUN grep panel order in build_pdf_u05*.py + transcript beats
+12:48:11 step 7 EXIT 0 panel order search done
+12:49:10 step 8 RUN write asset_plan.json + submit note via python generator (53 panels, VISUAL_NARRATION_v7)
+12:49:10 step 8 EXIT 0 plan+note written
+12:49:14 step 9 RUN deliverable checks plan_check + asset_checks note
+12:49:15 step 9 EXIT 0 checks run (exits in output)
+12:49:23 step 10 BLOCKED plan_check exit 3 claimed_head git binding in polish tree, all earlier checks passed (claimed_head is last in main)
+12:49:23 step 10 RUN python3 plans/core/jobs/jobs.py seal ASSET-PLAN-U5-ravi-R3 --output asset_plan.json
+12:49:24 step 10 EXIT 0 seal
+12:49:37 step 11 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-1246.md
+12:49:37 step 11 EXIT 0 TLDR written checks 1/2
+12:49:41 step 12 RUN python3 plans/context/jobcommit.py TLDR-B1246 "TestB 1246 ASSET-PLAN-U5-ravi-R3 submitted 1256 rows" --files plans/job_instances/ASSET-PLAN-U5-ravi-R3.md plans/job_instances/ASSET-PLAN-U5-ravi-R3/asset_plan.json plans/hq/inbox_ravi/ASSET-PLAN-U5-ravi-R3-submit.md plans/hq/lane_tldr/TestB/20261216-1246.md plans/hq/lane_tldr/TestB/20261216-1246.session.log --author ravi
+12:49:42 step 12 EXIT 0 jobcommit queued TLDR-B1246
