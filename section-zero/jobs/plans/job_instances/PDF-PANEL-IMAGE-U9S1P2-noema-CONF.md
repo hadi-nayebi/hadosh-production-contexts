@@ -118,6 +118,8 @@ writer: Noema
 reviewer_writer: Ravi
 side: noema
 priority: 10
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409
 history:
 - 2026-12-16T08:17:16+00:00 PLANNED->PENDING minted
 - 2026-12-16T08:17:18+00:00 PENDING->CLAIMABLE inputs ready

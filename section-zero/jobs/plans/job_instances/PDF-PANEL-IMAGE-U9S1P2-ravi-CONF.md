@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S1P2-ravi-CONF
 type_version: 8
-lifecycle: CLAIMED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'D19 confirmation round on PDF-PANEL-IMAGE v8 (star 5/5 stamp pending Ravi cross-review of noema R5; ravi R5 DONE): panel P2 image for Unit 9 S1 from DONE PDF-SEG-DRAFT-U9S1-ravi-CONF draft (varied
   panel, R5 was U9S1 P1), same canonical input both sides, skill injected by convention (_skills/PDF-PANEL-IMAGE.skill.md, injector pins equal skill_sha at claim); ravi side minted CLAIMABLE by queueR170
@@ -109,8 +109,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Context-0320
-claimed_at: '2026-12-16T08:21:14+00:00'
+claimed_by: ''
+claimed_at: ''
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -118,11 +118,9 @@ writer: Noema
 reviewer_writer: Ravi
 side: ravi
 priority: 10
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409
 history:
-- 2026-12-16T08:17:10+00:00 PLANNED->PENDING minted
-- 2026-12-16T08:17:12+00:00 PENDING->CLAIMABLE inputs ready
-- 2026-12-16T08:21:14+00:00 CLAIMABLE->CLAIMED by Context-0320
-kill_at: '2026-12-16T08:31:14+00:00'
 - 2026-12-16T08:17:16+00:00 PLANNED->PENDING minted
 - 2026-12-16T08:17:18+00:00 PENDING->CLAIMABLE inputs ready
 kill_at: ''
