@@ -1,0 +1,20 @@
+session_id: 3246321d-24d7-4929-91b1-3d04139d3162
+07:50:34 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:50:41 step 1 EXIT 0 fetched muse/sz-jobs head 6d89c26ed
+07:50:41 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0750 --side ravi --claim
+07:51:02 step 2 EXIT 0 claimed PDF-PANEL-IMAGE-U12S3P8-ravi-PROD
+07:51:02 step 3 RUN read history files + instance + brief + prompt
+07:51:16 step 3 EXIT 0 history+brief+prompt read; P8 thick river thread + hair-thin small token thread into bank token, no text
+07:51:16 DECIDE generate P8 from prompt file verbatim single full-frame; reject collage-split/text/human figures per history, retry once verbatim if split, else BLOCKED
+07:51:16 step 4 RUN media.image_gen prompt verbatim size 1920x1080 output_dir ~/workspace/scratch
+07:52:02 step 4 EXIT 0 generated 1920x1080 webp 47270b12; viewed: thick blue river thread river token to layered bank token, hair-thin thread from small plain token beside it, no text/balloons/seam
+07:52:02 DECIDE attempt 1 meets brief core; seal it, binary+seal same commit
+07:52:02 step 5 RUN convert to P8.png, write provenance+submit with full shas
+07:52:30 step 5 EXIT 0 P8.png+provenance+submit written prompt_sha 6d53e97b image_sha daadd867
+07:52:30 step 6 RUN 3 instance deliverable checks
+07:52:30 step 6 EXIT 0 checks 3/3 pass
+07:52:30 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U12S3P8-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-PROD/P8.png
+07:52:51 step 7 EXIT 0 seal SUBMITTED own 1.7
+07:52:51 step 8 RUN OPS-LANE-TLDR v11 deliverable checks 1-2 with report_file substituted
+07:53:10 step 8 EXIT 0 TLDR checks 2/2 pass (first parse attempt split on --- inside check, reran line-based)
+07:53:10 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0750 "TestB 0750 PDF-PANEL-IMAGE-U12S3P8 SUBMITTED" --files instance P8.png provenance submit TLDR sessionlog --author ravi
