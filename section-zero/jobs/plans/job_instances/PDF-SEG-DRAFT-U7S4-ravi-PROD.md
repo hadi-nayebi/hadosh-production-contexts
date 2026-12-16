@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U7S4-ravi-PROD
 type_version: 15
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-DRAFT draft unit-07 S4 panels P9,P10,P11,P12 (B078,B081,B082,B079) from PDF-SEG-CONTEXT-U7S4-pool-PROD context pack; production run (Hadi 03:13 D21: graduated type, all remaining instances
   for this video minted; one run, side-chat agent review, no both-sides cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -180,10 +180,19 @@ history:
 - 2026-12-16T18:33:02+00:00 CLAIMABLE->CLAIMED by Production-1332
 - 2026-12-16T18:34:11+00:00 CLAIMED->RUNNING
 - 2026-12-16T18:34:11+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/draft.json
+- 2026-12-16T18:44:51+00:00 SUBMITTED->IN_REVIEW by noema-queueR280
+- 2026-12-16T18:44:51+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T18:53:02+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ccdc00e60b3e56a45b334c285066358996be43e82e5445186477325f0a6bdf6a
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/draft.json
+reviewed_at: '2026-12-16T18:44:51+00:00'
+review_wait_minutes: 10.7
+review:
+  by: noema-queueR280
+  verdict: 'yes'
+  evidence: 'deliverable checks verbatim 5/5 exit 0 on fresh-tree bytes; sample 5 claims 0 wrong: P9 B078, P10 B081, P11 B082, P12 B079, balloons verbatim vs locked transcript, briefs present'
+  at: '2026-12-16T18:44:51+00:00'
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start

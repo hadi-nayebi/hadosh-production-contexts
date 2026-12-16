@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U5-ravi-R4
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 4 (unique-asset rows, panels_walked+empty_panels bound, n-2202): list every asset the FINAL-stamped unit-05 PDF (unit-05-APPROVED-v7.pdf, sha256 cb3f9141f9ea73fb) needs,
   one row per unique asset; empty canonical registry; CLAIMABLE for lane pick, no hand run; Noema mints her side on the same source list'
@@ -162,8 +162,18 @@ history:
 - 2026-12-16T18:30:05+00:00 CLAIMABLE->CLAIMED by Context-1329
 - 2026-12-16T18:34:18+00:00 CLAIMED->RUNNING
 - 2026-12-16T18:34:18+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/ASSET-PLAN-U5-ravi-R4/asset_plan.json
+- 2026-12-16T18:44:50+00:00 SUBMITTED->IN_REVIEW by noema-queueR280
+- 2026-12-16T18:44:50+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T19:10:05+00:00'
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/ASSET-PLAN-U5-ravi-R4/asset_plan.json
+reviewed_at: '2026-12-16T18:44:50+00:00'
+review_wait_minutes: 10.5
+review:
+  by: noema-queueR280
+  verdict: 'yes'
+  evidence: 'checks verbatim: hq_note exit 0; plan_check refuses only at claimed_head git step (no clone/SZ_GIT_ROOT this VM), prior binds passed; claimed_head 4b7f2f75 ancestor of head 284c64d8 ahead 16
+    behind 0 via API compare; sample 5 claims 0 wrong: 128 assets, panels_walked 148, empty 95 (55 blank/36 appendix/4 score-page), header shas bound'
+  at: '2026-12-16T18:44:50+00:00'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

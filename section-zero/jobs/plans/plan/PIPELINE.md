@@ -1,19 +1,23 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T18:37:44Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T18:44:52Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 403: CLAIMABLE 7, CLAIMED 2, DONE 355, HELD 10, INVALIDATED 17, REJECTED 6, SUBMITTED 6. Claimable now 7 (noema/test 5, ravi/test 2); awaiting cross-review 6.
+Instances 405: CLAIMABLE 6, CLAIMED 3, DONE 359, HELD 10, INVALIDATED 17, REJECTED 6, SUBMITTED 4. Claimable now 6 (noema/test 3, ravi/test 3); awaiting cross-review 4.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
-TEST SLOTS OPEN: 1 (non-TLDR types in testing 2/3, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped) — MINT FAULT: refill from NEXT-TO-TEST this run
-MINT-AHEAD OK (every non-TLDR testing type has >=2 open test instances)
+TEST SLOTS OPEN: 0 (non-TLDR types in testing 4/3, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
+MINT-AHEAD THIN (<2 open test instances): ASSET-PLAN 1
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-PLAN v20 stars 0/5 | CLAIMABLE 1, CLAIMED 1, DONE 6, SUBMITTED 1
-  - ASSET-PLAN-U4-ravi-R5 CLAIMED
-  - ASSET-PLAN-U5-noema-R4 CLAIMABLE
-  - ASSET-PLAN-U5-ravi-R4 SUBMITTED
-- OPS-LANE-RESPOND v9 stars 0/5 | no instances
+- ASSET-PLAN v20 stars 0/5 | CLAIMED 1, DONE 8
+  - ASSET-PLAN-U5-noema-R4 CLAIMED
+- OPS-LANE-RESPOND v10 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
+- PDF-ASSEMBLE v12 stars 4/5 post-star versions [12] | DONE 10, SUBMITTED 2
+  - PDF-ASSEMBLE-U13-noema-R6 SUBMITTED
+  - PDF-ASSEMBLE-U13-ravi-R6 SUBMITTED
+- PDF-FRESH-CHECK v9 stars 0/5 | CLAIMABLE 1, CLAIMED 1
+  - PDF-FRESH-CHECK-U10-ravi-R2 CLAIMABLE
+  - PDF-FRESH-CHECK-U8-ravi-R1 CLAIMED
 - PDF-LEGIBILITY v13 stars 0/5 | CLAIMABLE 5, CLAIMED 1, DONE 6, HELD 2, INVALIDATED 4, SUBMITTED 2
   - PDF-LEGIBILITY-U1-noema-CAL1 CLAIMABLE
   - PDF-LEGIBILITY-U1-ravi-CAL1 CLAIMABLE
@@ -28,16 +32,13 @@ MINT-AHEAD OK (every non-TLDR testing type has >=2 open test instances)
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-ASSEMBLE v12 stars 5/5 post-star versions [12] | no instances
 - PDF-PANEL-IMAGE v8 stars 5/5 | DONE 113, REJECTED 2
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 47, INVALIDATED 2
-- PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 46, INVALIDATED 1, SUBMITTED 2
-  - PDF-SEG-DRAFT-U7S2-ravi-PROD SUBMITTED
-  - PDF-SEG-DRAFT-U7S4-ravi-PROD SUBMITTED
+- PDF-SEG-DRAFT v15 stars 5/5 | DONE 48, INVALIDATED 1
 - PDF-SEG-IMAGE v11 stars 5/5 | DONE 42, INVALIDATED 3
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 
-## NEXT-TO-TEST (90 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
+## NEXT-TO-TEST (89 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
 
 - OPS-COMMS (ops/comms)
 - OPS-CONDENSE (ops/condense)
@@ -52,7 +53,6 @@ MINT-AHEAD OK (every non-TLDR testing type has >=2 open test instances)
 - OPS-SELF-MAINT (ops/instruction-layer)
 - OPS-TLDR (ops/wake)
 - PDF-APPLY (pdf/production)
-- PDF-FRESH-CHECK (pdf/pdf-80-path)
 - PDF-RAISE10 (pdf/pdf-80-path)
 - PDF-STAMP80 (pdf/hadi-gate)
 - UNIT-PDF (pdf/composite)
