@@ -1,0 +1,5 @@
+session_id: forward-0454-agent
+RUN sync fresh head exit 0; pack viewed, Purpose count 1
+RUN checks: note exit 0, context exit 1 cite root unprovisioned here
+DECIDE review 5/5 ok accept; HQ corrupt checked before append
+RUN team_post + lane-pair; resp landing without HQ.json
