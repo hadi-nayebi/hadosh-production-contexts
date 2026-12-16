@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-1217",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1217-resp.md",
+   "hq/lane_tldr/Context/20261216-1217-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "Context lane response 1217 picked none",
+  "enqueued_at": 1797441523.2123437
+ },
+ {
+  "job_id": "TLDR-1217a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1055.lock",
+   "hq/inbox_ravi/r-1055.md",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D26 readiness: ASSET-PLAN+ASSET-ADOPT mint-ready, SCENE-CREATE not; r-1055 to Noema",
+  "enqueued_at": 1797441544.5317712
+ },
+ {
+  "job_id": "TLDR-1219",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1216-resp.md",
+   "hq/lane_tldr/TestB/20261216-1216-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1216 U8 accept",
+  "enqueued_at": 1797441553.8144586
+ }
+]
