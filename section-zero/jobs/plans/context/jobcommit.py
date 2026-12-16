@@ -908,6 +908,44 @@ def test_delete_queue():
     return ok
 
 
+# ROWLESS (PAPER-2015, Hadi 19:51 effective-not-busy): a commit whose files are only
+# catalog work -- type/review/resp/_later/_plan_jobs/claim-lock files under job_types/,
+# shared scripts (*.py outside jobs/ and job_instances/), and inbox_ravi notes -- needs no
+# plans/jobs/ctx row: the lock + the file are the record. Real job instances
+# (job_instances/), production rows (jobs/), beat/context files keep the row requirement.
+ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
+              re.compile(r'^hq/inbox_ravi/r-\d+\.md$'),
+              re.compile(r'^(?!jobs/|job_instances/|context/B\d)[A-Za-z0-9_./-]+\.py$'))
+
+
+def rowless_ok(rels):
+    """True when every path (relative to plans/) is catalog work allowed without a ctx row."""
+    if not rels:
+        return False
+    return all(not r.startswith('..') and 'job_instances/' not in r
+               and any(rx.match(r) for rx in ROWLESS_OK) for r in rels)
+
+
+def test_rowless():
+    ok = True
+    def case(label, cond):
+        nonlocal ok
+        ok = ok and bool(cond); print(('PASS ' if cond else 'FAIL ') + 'rowless: ' + label)
+    case('review + lock allowed', rowless_ok(['job_types/_reviews/X-ravi-r3.md',
+                                              'job_types/_claims/locks/X.review.v4.lock']))
+    case('type + _later + script + inbox note allowed', rowless_ok(
+        ['job_types/json/X.md', 'job_types/_later/X.md', 'core/jobs/note_check.py', 'hq/inbox_ravi/r-900.md']))
+    case('empty set refused', not rowless_ok([]))
+    case('job instance refused', not rowless_ok(['job_types/_reviews/X.md', 'job_instances/X-1/instance.md']))
+    case('production row refused', not rowless_ok(['jobs/ctx/123.md']))
+    case('beat file refused', not rowless_ok(['context/B036.md']))
+    case('unit/compartment json refused', not rowless_ok(['context/compartments/unit-04.json']))
+    case('python under jobs/ refused', not rowless_ok(['jobs/tool.py']))
+    case('noema inbox refused (hers, not ours)', not rowless_ok(['hq/inbox_noema/n-1.md']))
+    case('path escaping plans/ refused', not rowless_ok(['../x.py']))
+    return ok
+
+
 def main(argv):
     if argv == ['--test']:
         # Self-contained planted tests only; --test-atom-src-cite reads
@@ -920,6 +958,7 @@ def main(argv):
         ok = test_dup_fm_gate() and ok
         ok = test_control_gate() and ok
         ok = test_delete_queue() and ok
+        ok = test_rowless() and ok
         print('jobcommit --test', 'PASS' if ok else 'FAIL')
         return 0 if ok else 1
     if argv == ['--test-binary-queue']:
@@ -934,6 +973,8 @@ def main(argv):
         return 0 if test_esc_claim_gate() else 1
     if argv == ['--test-review-claim-flip']:
         return 0 if test_review_claim_flip_gate() else 1
+    if argv == ['--test-rowless']:
+        return 0 if test_rowless() else 1
     if argv == ['--test-delete-queue']:
         return 0 if test_delete_queue() else 1
     if len(argv) < 2 or argv[0].startswith('-'):
@@ -970,6 +1011,26 @@ def main(argv):
                       'landed remotely since), then commit again')
             return 33
     hits = find_jobs(job_id)
+    _rl_rels = [os.path.relpath(p, os.path.realpath(L)) for p in extra_present + extra_deletes]
+    if not hits and job_only is not True and rowless_ok(_rl_rels):
+        # PAPER-2015: catalog work commits without minting/writing a ctx row.
+        _files = list(extra_present)
+        _drels = [os.path.relpath(p, os.path.realpath(L)) for p in extra_deletes]
+        for _f in _files:
+            _sv = stale_version_field(_f, open(_f, errors='ignore').read())
+            if _sv:
+                print(f'jobcommit: REFUSED {job_id} - {_f} internal version {_sv} != filename version'); return 17
+        if dry_run:
+            print(f'jobcommit: DRY-RUN {job_id} rowless files={len(_files)} deletions={len(_drels)}')
+            for _f in _files: print('  ' + os.path.relpath(_f, L))
+            for _r in _drels: print('  DELETE ' + _r)
+            return 0
+        e = gitq.enqueue(job_id, f'catalog/done: {what}', author, _files, deletes=_drels)
+        _del = f', {len(e["deletes"])} deletions' if e.get('deletes') else ''
+        line = (f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} '
+                f'catalog/done (rowless): {what} ({len(e["files"])} files{_del}, depth {gitq.depth()})')
+        open(LOG, 'a').write(line + '\n'); print(line)
+        return 0
     if not hits and re.match(r'^(TLDR|LIAISON|MANIFESTO)-\d{4}$', job_id):
         # Standing report jobs (2026-12-15): a TLDR/liaison/manifesto run has
         # no minted row, so its jobcommit always failed and its files stayed

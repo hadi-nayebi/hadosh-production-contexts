@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "GATE-2015p",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "job_types/claim.py"
+  ],
+  "deletes": [],
+  "lines_added": 72,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PAPER-2015: rowless catalog commits (no ctx row for type/review/resp/script/inbox + lock); claim takeover deletes expired lock instead of committing .expired file; selftests jobcommit PASS incl rowless 10/10, claim 26/26",
+  "enqueued_at": 1797382499.4077399
+ }
+]

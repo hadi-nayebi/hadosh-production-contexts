@@ -12,8 +12,10 @@ Lock = job_types/_claims/locks/<TYPE>.<kind>.v<N>.lock, N read from the type fil
 created with O_EXCL (first writer wins; no stream can overwrite another). Per type+kind+version, so a
 version bump frees the next round by itself.
   exit 0 = yours   exit 3 = already held (holder printed)   exit 2 = usage / unknown type
-Expiry: a lock older than --ttl (default 30) minutes may be taken over: rename it to .expired-<ts>
-(atomic; only one contender's rename succeeds), then O_EXCL create. The takeover is printed.
+Expiry: a lock older than --ttl (default 30) minutes may be taken over: under a create-only
+mutex the stale lock is re-read and deleted, then O_EXCL create (only one contender wins). The
+takeover is printed; no .expired-<ts> file is left behind (PAPER-2015), the new lock overwrites
+the same path in git.
 Release renames the lock to .released-<ts> (kept as the record of who did the round).
 --git: fetch muse/sz-jobs (depth 5) into ~/workspace/section-zero/repo and refuse if the OTHER lead
 holds the same lock in FETCH_HEAD (section-zero/jobs/plans/job_types/_claims/locks/) and it is not expired.
@@ -176,7 +178,10 @@ def take(tid, kind, lead, stream, use_git=False, ttl=TTL, fetch=True):
                             print(f"HELD {name} by {cur.get('lead')}/{cur.get('stream')} at {cur.get('at')}")
                             return 3
                         aged = age_min(cur, path)
-                        os.rename(path, f"{path}.expired-{now().strftime('%Y%m%dT%H%M%S%f')}")
+                        # PAPER-2015: release the expired lock by deleting it (inside the mutex);
+                        # the new lock overwrites the same path in git. No .expired-<ts> file is
+                        # left to be committed as paperwork. The takeover line below is the record.
+                        os.unlink(path)
                         print(f"TAKEOVER {name}: expired lock of {cur.get('lead')}/{cur.get('stream')} "
                               f"({aged:.0f} min old)")
                     try:
@@ -282,7 +287,9 @@ def selftest():
     open(p, "w").write(json.dumps(info))
     case("45-min-old lock taken over", take("X-ONE", "review", "ravi", "s5") == 0
          and parse(open(p).read()).get("lead") == "ravi"
-         and any(".expired-" in f for f in os.listdir(LOCKS)))
+         and not any(".expired-" in f for f in os.listdir(LOCKS)))
+    case("takeover leaves exactly one file for that lock (no .expired/.takeover paperwork)",
+         [f for f in os.listdir(LOCKS) if f.startswith(lock_name("X-ONE", "review", 3))] == [lock_name("X-ONE", "review", 3)])
     case("fresh lock (0 min) not taken over", take("X-ONE", "review", "noema", "s6") == 3)
     # release then holds
     case("release by non-holder refused", release("X-ONE", "review", "noema", "s6") == 3)
