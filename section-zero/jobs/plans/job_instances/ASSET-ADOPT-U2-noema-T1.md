@@ -88,7 +88,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U2-noema-T1
 type_version: 4
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSET-ADOPT v4 TEST round T1 per-side registry (r-1230/n-2251/n-2262 accept): adopt plans/context/units/unit-02-APPROVED-v5.pdf into TEST registry plans/context/assets/registry-test-noema.json
   as ADOPT-U2-APPROVED-PDF; same pins both sides, mirror of ravi copy, same pins; test entries never merge into canonical registry.json; CLAIMABLE lane pick, no hand run; sprint 1742'
@@ -119,13 +119,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-1752
+claimed_at: '2026-12-16T22:57:10+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T22:58:00+00:00'
+own_minutes: 0.8
 attempts: 0
 registry_file: plans/context/assets/registry-test-noema.json
 plan_row: ADOPT-U2-APPROVED-PDF
@@ -146,7 +146,11 @@ priority: 1
 history:
 - 2026-12-16T22:53:50+00:00 PLANNED->PENDING minted mirror of ravi T1 same pins (r-1245), may_create /entries/* fixes diff_scope list-append refusal that BLOCKED ravi T1
 - 2026-12-16T22:53:50+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T22:57:10+00:00 CLAIMABLE->CLAIMED by Execute-1752
+- 2026-12-16T22:58:00+00:00 CLAIMED->RUNNING
+- 2026-12-16T22:58:00+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-noema.json
+kill_at: '2026-12-16T23:07:10+00:00'
+seal_output: plans/context/assets/registry-test-noema.json
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

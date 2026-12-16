@@ -1,0 +1,13 @@
+session_id: exec1752-84d8145096a847d4
+RUN sync.py exit 0 head ab4c514140a203c894fe33c0198f7463caa7d93b copied from lane-execute-1743 changed-files-only fetch 54, all five sync-set files present
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Execute=builder exit 0
+RUN read Execute 1749 TLDR (resp missing one wake) + 1743 resp accept exit 0
+RUN lane_wake --lane Execute --worker Execute-1752 --side noema --claim exit 0 CLAIMED ASSET-ADOPT-U2-noema-T1 kill_at 2026-12-16T23:07:10+00:00, claim-commit queued CLAIM-Execute-1752 local gitq, WARN fresh-git claim check instance not on FETCH_HEAD
+RUN read instance + HISTORY files 1655/1704 TLDRs + _later/ASSET-ADOPT.md exit 0; ravi T1/T2 BLOCKED diff_scope list-append, this mint may_create /entries/* fixes it
+RUN fetch registry-test-noema.json + unit-02 PDF blobs by pinned sha exit 0 (absent from sync set), sha256 pdf b07e4a918420 and evidence af2006cc2651 match pins, registry entries empty
+RUN append one entry ADOPT-U2-APPROVED-PDF exact key set + submit note exit 0
+RUN deliverable checks verbatim exit 0/0/0 registry_entry, diff_scope (BEFORE_DIR snapshot, AFTER_DIR jobs root), hq_note
+RUN jobs.py seal ASSET-ADOPT-U2-noema-T1 exit 0 SUBMITTED own_minutes 0.8 done 2026-12-16T22:58:00+00:00
+DECIDE submit: all checks pass, diff_scope refusal that blocked ravi mirrors does not recur under /entries/*
+SKIP minting, team/HQ posts, voice note, self-review (agent layer)
+RUN write TLDR + session log, v11 checks, commit + readback (see landed.json)

@@ -1,1 +1,25 @@
-{"entries": []}
+{
+  "entries": [
+    {
+      "id": "ADOPT-U2-APPROVED-PDF",
+      "status": "registered",
+      "origin": "adopted",
+      "medium": "pdf",
+      "role": "approved-unit-pdf",
+      "unit": "unit-02",
+      "pdf_sha": "b07e4a918420ea08b0b6bae0efc36868c1f1562a592e41d0c106d6c34620e1fe",
+      "asset_path": "plans/context/units/unit-02-APPROVED-v5.pdf",
+      "asset_sha256": "b07e4a918420ea08b0b6bae0efc36868c1f1562a592e41d0c106d6c34620e1fe",
+      "evidence_path": "plans/context/units/unit-02/APPROVED.md",
+      "evidence_sha": "af2006cc2651f03553ad42810d601b7578c6dc8b18ec5d5b8a09babbf260686d",
+      "provenance": {
+        "adopted_from": "plans/context/units/unit-02/APPROVED.md",
+        "prior_use": "Unit 2 approved at 100% v5 reference for build and verification jobs"
+      },
+      "measured": {
+        "pages": 16,
+        "bytes": 12016835
+      }
+    }
+  ]
+}
