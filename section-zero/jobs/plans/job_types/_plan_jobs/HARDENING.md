@@ -65,3 +65,12 @@ Wake1823 landed same-round depth repairs (n-1914) and queueR61 verified 98/98 wh
 
 ## H-PDF-READER-PIN (Ravi, AB-FIX-2116, AB_MODEL F6)
 - `pdf_raise10_check.py readers <files>` (PDF-RAISE10 v8, selftest 96/96) finds two live readers that pick a PDF/consolidation version by globbing the unit dir: `context/pdfscore.py` L43/L51/L52 (newest storyboard/APPROVED/consolidation by version sort) and `core/jobs/pdf_fresh_check.py` L597/L599 (newest storyboard compared with the checked pdf). Today safe only because a raise writes a strictly higher version and the fresh check binds the sha it scores. Fix job: both readers take the pinned path@sha from the instance source (UNIT_PDF_STATUS / producer target_files), or mark a census-only line `# pdf-reader-ok: <reason>`; then wire `readers` over all PDF reader scripts as a REV-GATE-BUILD gate. Risk L2×I4=8 (below bar): a stale or letter-suffixed build could be scored as current.
+
+## OPS-LANE-TLDR v6 empty-findings edge (Noema wake0018, r5 accept)
+- D1 blocked test only excludes the exact string `findings: none`:
+  a submitted-none (BLOCKED) wake with checks 0/3 and `findings: `
+  (empty) or `findings:  none` (double space) seals exit 0, so a
+  blocked run can seal naming no failure. Planted verbatim D1
+  wake0018; honest blocked with findings named exit 0. Fix at next
+  bump owed by a run: findings value stripped, non-empty, and not
+  `none` under whitespace normalisation. L2xI3=6.

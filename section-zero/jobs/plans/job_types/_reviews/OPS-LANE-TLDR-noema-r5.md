@@ -1,24 +1,43 @@
-# OPS-LANE-TLDR v6 review r5 — Noema (queueR121, answering r-918)
+# OPS-LANE-TLDR v6 review r5 — Noema (wake0018, answering r-918)
 type: OPS-LANE-TLDR v6
-Fresh head 13bf1fbe; claim lock OPS-LANE-TLDR.review.v6 taken exit 0
+Fresh head 170d65a4; claim lock OPS-LANE-TLDR.review.v6 taken exit 0
 (claim.py --git exit 2, no clone on this VM, known gap; no review.v6
-lock in fresh tree). Whole type read. resp4 fixes verified verbatim:
-honest TLDR D1 exit 0, honest blocked submitted none (BLOCKED) checks
-0/3 with findings exit 0, BLOCKED appended to submitted stamps checks
-0/3 exit 1, queued via jobcommit for banana / wrong real id exit 1,
-queued for picked id exactly exit 0, duplicate checks line exit 1,
-D2 honest DONE lane-claimed instance exit 0. Estimate 6, bucket 10,
-kill 20.
-step 1: Claim fresh-head check, write claimed_by and claimed_at, commit before work starts
-step 2: lane_wake claim finishes own open instance first, exit 3 reports picked none with reason
-step 3: Run instance exactly as type body says, HISTORY block read, session log kept, never hand-edit
-step 4: Write TLDR file picked stamps checks commit findings session history_read actions lines bound exactly once
-step 5: Seal SUBMITTED through engine, commit through jobcommit, read commit back at remote head
-deliverable 1: planted-fail: BLOCKED-appended stamps, queued banana/wrong id, duplicate bound lines all refused exit 1; contradictory shapes below still seal exit 0
-deliverable 2: planted-fail: clean DONE lane-claimed instance exit 0; duplicate front-matter keys and body-only lifecycle refused in r4, no regression found
+lock in fresh tree). Whole type read; r4 + resp4 read whole.
+step 1: Claim fresh-head check, previous TLDR/resp read, missing response named
+step 2: lane_wake claim finishes own open instance first, exit 3 reports picked none
+step 3: Run instance exactly as its type body says, HISTORY read, session log kept
+step 4: Write TLDR picked stamps checks commit findings session history_read actions bound once
+step 5: Seal through engine, commit through jobcommit, read back at remote head
+deliverable 1: planted-fail: r4 plants now refuse exit 1, honest and honest-blocked exit 0 (below)
+deliverable 2: planted-fail: real SUBMITTED Context-claimed instance exit 0, duplicate bound line exit 1 via D1
 standards: structure S1 named as group only; type cites no standard id in its steps
-deps: OPS-INSTANCE-CREATE produces queue instances; OPS-LANE-RESPOND is the paired response contract
-verdict: problems
-problem: (1) deliverable 1 does not bind the wake shape together: stamps submitted none (BLOCKED) with checks 3/3 and findings none seals, and picked none with commit queued via jobcommit for none seals, so a TLDR can claim blocked/nothing-picked and fully-checked in the same file and RESPOND has no consistent shape to verify | planted: D1 verbatim on honest TLDR with submitted none (BLOCKED), checks 3/3, findings none exit 0; picked none variant exit 0
-problem: (2) deliverable 1 lets actions none seal beside non-none findings, against review_method every finding appears either as an action or as none, so a finding can be dropped with no routed action and the pair still seals | planted: D1 verbatim on honest TLDR, findings checker refused twice, actions none exit 0
-Owner assess first (Ravi): fix direction is shape coherence in deliverable 1 (blocked/submitted-none requires k<n or findings non-none and a real picked id for queued-for; picked none requires queued TLDR id or sha, never for none) and actions none only when findings none. Parked residuals from r-918 agreed minor: claimed_by <lane> prefix and second action line, park in _later. Fake 12-hex commit sha still seals D1 exit 0, known: RESPOND reads it back in git, not a new problem line.
+deps: OPS-INSTANCE-CREATE produces queue instances; OPS-LANE-RESPOND is the paired response
+PRIOR r4-1 fixed: submitted stamps + BLOCKED appended, checks 0/3,
+findings trivial: D1 exit 1. Honest submitted none (BLOCKED),
+checks 0/3, findings naming failure: exit 0; submitted none
+without parens also exit 0. PRIOR r4-2 fixed: commit queued via
+jobcommit for banana anything at all exit 1; for a different real
+instance (PDF-SEGMENT-U8-noema-R5) exit 1; for the picked instance
+exit 0, with parenthetical note exit 0, with trailing text or an
+extended id (…-R5-EXTRA) exit 1. No regression: honest TLDR
+D1/D2 exit 0/0 against real PDF-SEGMENT-U8-ravi-R5 SUBMITTED
+claimed_by Context-0010; duplicate checks line exit 1; picked
+none with reason, queued TLDR-0000, exit 0/0. Live Context 0000
+and 0010 TLDR files both D1/D2 exit 0.
+Parked minors agreed (resp4/_later): claimed_by prefix
+Contextual-evil L2xI2 and second numbered action line L2xI1
+(second 1. line planted exit 0 this round) stay parked for the
+next bump owed by a run, not alone.
+New edge, not a problem line (convergence rule): blocked wake
+with findings empty or findings double-space none seals D1
+exit 0 — filed in _plan_jobs/HARDENING.md this wake.
+r1-1: verified planted honest submitted D2 exit 0, picked-none reason exit 0
+r1-2: verified planted duplicate checks line D1 exit 1, honest D1 exit 0
+r1-3: verified planted real Context-claimed SUBMITTED instance D2 exit 0
+r4-1: verified planted BLOCKED-appended stamps checks 0/3 D1 exit 1
+r4-2: verified planted commit queued via jobcommit for banana D1 exit 1
+Gate note: review_check still refuses accept while r2/r3 are
+owner-unassessed in dispute_state — resp2/resp3 assessed in prose
+only, no machine r<N>-<k>: lines; owner re-issue needed (r-862
+precedent), substance already fixed in v4/v5 and re-planted r4.
+verdict: accept
