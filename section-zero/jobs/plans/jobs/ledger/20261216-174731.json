@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-1750g",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1242.lock",
+   "hq/inbox_ravi/r-1242.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "spec-gap closed r-1242",
+  "enqueued_at": 1797461164.6946328
+ },
+ {
+  "job_id": "TLDR-1744",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1743-resp.md",
+   "hq/lane_tldr/TestB/20261216-1743-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1743 idle",
+  "enqueued_at": 1797461179.8124795
+ },
+ {
+  "job_id": "SWEEP-1747",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1744-2__context__1744.md",
+   "hq/team_ravi/context-20261216-1744__context__1744.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
