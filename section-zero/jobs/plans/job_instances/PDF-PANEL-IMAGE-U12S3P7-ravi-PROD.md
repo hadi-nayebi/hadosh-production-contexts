@@ -77,8 +77,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U12S3P7-ravi-PROD
 type_version: 8
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'step 2 prompt input: 2 verbatim generations both collage-split (gen1 bottom strip+right inset, gen2 top+3 bottom sub-panels kept evidence); skill collage-split seal BLOCKED route prompt upstream'
 objective: PANEL-IMAGE production panel P7 image for Unit 12 S3 from DONE PDF-SEG-DRAFT-U12S3-ravi-PROD draft; graduated type, even-unit Ravi scope, mint-ahead tldr0744 (ravi claimable depth 2, Context
   0735/0738 picked-none); CLAIMABLE for lane pick, not a star round, no hand run
 source:
@@ -132,9 +132,12 @@ history:
 - 2026-12-16T12:46:40+00:00 PLANNED->PENDING minted
 - 2026-12-16T12:47:01+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T12:50:10+00:00 CLAIMABLE->CLAIMED by Production-0749
+- '2026-12-16T12:52:44+00:00 CLAIMED->BLOCKED step 2 prompt input: 2 verbatim generations both collage-split (gen1 bottom strip+right inset, gen2 top+3 bottom sub-panels kept evidence); skill collage-split
+  seal BLOCKED route prompt upstream'
 kill_at: '2026-12-16T13:00:10+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
+held_since: '2026-12-16T12:52:44+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

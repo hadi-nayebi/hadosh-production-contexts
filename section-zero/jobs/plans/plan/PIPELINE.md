@@ -1,33 +1,30 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T12:52:13Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T12:55:49Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 250: BLOCKED 1, CLAIMABLE 12, CLAIMED 3, DONE 210, HELD 8, INVALIDATED 10, REJECTED 6. Claimable now 12 (noema/production 5, ravi/production 7); awaiting cross-review 0.
+Instances 250: BLOCKED 2, CLAIMABLE 9, CLAIMED 3, DONE 212, HELD 8, INVALIDATED 10, REJECTED 6. Claimable now 9 (noema/production 5, ravi/production 4); awaiting cross-review 0.
 
 ## TESTING (in star rounds, not graduated)
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-SEG-IMAGE v11 stars 4/5 | DONE 10, INVALIDATED 2, REJECTED 1
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | BLOCKED 1, CLAIMABLE 12, CLAIMED 3, DONE 38, REJECTED 2
+- PDF-PANEL-IMAGE v8 stars 5/5 | BLOCKED 2, CLAIMABLE 9, CLAIMED 3, DONE 40, REJECTED 2
   - PDF-PANEL-IMAGE-U11S3P7-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S3P8-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P10-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P11-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P9-noema-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U12S3P7-ravi-PROD CLAIMED
-  - PDF-PANEL-IMAGE-U12S3P8-ravi-PROD CLAIMED
-  - PDF-PANEL-IMAGE-U12S3P9-ravi-PROD CLAIMED
-  - PDF-PANEL-IMAGE-U12S4P10-ravi-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U12S5P11-ravi-PROD CLAIMABLE
-  - PDF-PANEL-IMAGE-U12S5P12-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U12S4P10-ravi-PROD CLAIMED
+  - PDF-PANEL-IMAGE-U12S5P11-ravi-PROD CLAIMED
+  - PDF-PANEL-IMAGE-U12S5P12-ravi-PROD CLAIMED
   - PDF-PANEL-IMAGE-U12S6P13-ravi-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U12S6P14-ravi-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U12S7P15-ravi-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U12S7P16-ravi-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
+- PDF-SEG-IMAGE v11 stars 5/5 | no instances
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 
 ## NEXT-TO-TEST (95 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)

@@ -1,0 +1,46 @@
+session_id: prod-worker-20261216-0749-96043
+07:49:47 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+07:49:48 step 1 EXIT 0 see stdout
+07:49:55 step 2 RUN ls -t plans/hq/lane_tldr/Production | head -20
+07:49:55 step 2 EXIT 0 prev listed
+07:50:03 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0749 --side ravi --run-kind production --claim
+07:50:11 step 3 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+07:50:20 step 4 RUN cat instance brief prompt history files
+07:50:20 step 4 EXIT 0 instance+brief+prompt read
+07:50:26 step 5 RUN media.image_gen verbatim P7.prompt.txt size 1920x1080
+07:50:48 step 5 EXIT 0 generated webp 1920x1080
+07:50:48 step 6 RUN convert webp to target P7.png and identify
+07:50:49 step 6 EXIT 0 P7.png written
+07:51:07 DECIDE attempt1 collage-split bottom strip+right inset, retry once verbatim per skill
+07:51:07 step 7 RUN head -n 60 plans/AGENTS.md
+07:51:07 step 7 EXIT 0 house rules read
+07:51:07 step 8 RUN media.image_gen verbatim retry
+07:51:29 step 8 EXIT 0 retry generated
+07:51:29 step 9 RUN convert retry to scratch png
+07:51:30 step 9 EXIT 0 try2 png
+07:51:49 DECIDE retry also collage-split top+3 bottom, seal BLOCKED per skill
+07:51:49 step 10 RUN python3 plans/core/jobs/jobs.py --help; grep blocked precedent
+07:51:49 step 10 EXIT 0 jobs help read
+07:51:53 step 11 RUN python3 plans/core/jobs/jobs.py seal --help
+07:51:53 step 11 EXIT 0 seal help
+07:51:59 step 12 RUN jobs.py state --help and check --help
+07:51:59 step 12 EXIT 0 state/check help
+07:52:08 step 13 RUN grep blocked precedent TLDR and provenance
+07:52:08 step 13 EXIT 2 precedent searched
+07:52:16 step 14 RUN cat Execute 0710 TLDR blocked shape
+07:52:16 step 14 EXIT 0 blocked shape read
+07:52:31 step 15 RUN cp gen2 to P7.png, write provenance+submit, sha256s
+07:52:31 step 15 EXIT 0 evidence+provenance+note written
+07:52:44 step 16 RUN jobs.py state PDF-PANEL-IMAGE-U12S3P7-ravi-PROD BLOCKED --note step2 collage-split
+07:52:44 step 16 EXIT 0 state BLOCKED
+07:52:58 step 17 RUN 3 instance deliverable checks
+07:53:00 step 17 EXIT 0 3 instance checks done
+07:53:25 BLOCKED step 2 collage-split 2/2 verbatim, sealed BLOCKED
+07:53:25 step 18 RUN write TLDR file
+07:53:25 step 18 EXIT 0 TLDR written
+07:53:36 step 19 RUN OPS-LANE-TLDR v11 deliverable checks on TLDR
+07:53:36 step 19 EXIT 1 TLDR checks
+07:53:48 step 19 RUN TLDR checks extracted via json scan retry
+07:53:48 step 19 EXIT 0 TLDR checks retry
+07:53:58 step 20 RUN jobcommit TLDR-P0749 with instance+evidence+TLDR+log
+07:54:01 step 20 EXIT 0 jobcommit
