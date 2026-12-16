@@ -1,0 +1,42 @@
+session_id: testb-1304-ea201fc3a895
+13:05:05 step 1 RUN cd ~/workspace/section-zero/polish && pwd && ls plans/job_types/ops/OPS-LANE-TLDR.md && date && ls plans/hq/lane_tldr/TestB/
+13:05:06 step 1 EXIT 0 polish dir, OPS-LANE-TLDR present, previous pair 1301
+13:05:10 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md (v11)
+13:05:10 step 2 EXIT 0 type read
+13:05:10 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:06:11 step 3 EXIT 0 FETCH_HEAD 102acb910 ASSET-PLAN-U5-noema-R3 claim Execute-1304
+13:06:20 step 4 RUN read plans/AGENTS.md, plans/job_types/AGENTS.md, previous TLDR 20261216-1301.md + resp
+13:06:20 step 4 EXIT 0 previous pair present (picked none, resp accept)
+13:06:41 step 5 RUN mkdir -p plans/hq/lane_tldr/TestB ~/workspace/scratch; generate worker_session; date
+13:06:41 step 5 EXIT 0 testb-1304-ea201fc3a895
+13:06:41 DECIDE stamp 1304 from scheduled_for 13:04, worker TestB-1304
+13:07:19 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1304 --side ravi --claim
+13:11:12 step 6 EXIT 0 lane_wake output saved scratch/testb-1304-lane_wake.txt
+13:11:18 step 7 RUN ls instance+pdf; sed instance front matter
+13:11:18 step 7 EXIT 0 CLAIMED by TestB-1304, kill 13:21 EST, panel_ids 10, min_caption_px 36, banned Helvetica
+13:11:30 step 8 RUN read HISTORY files (U14-R3, U12-R4, TestB 1255 pair+log, _later/PDF-LEGIBILITY); pdffonts; pdfinfo; sha256sum; record.txt
+13:11:30 step 8 EXIT 0 font DejaVuSans, 4 pages A4 595.44pt, pdf_sha matches record pin
+13:11:45 step 9 RUN pdftoppm -png -scale-to-x 400 unit-14.pdf render; pdftotext -layout
+13:11:45 step 9 EXIT 0 render-1..4.png at 400px, captions P1-P10 present
+13:12:00 step 10 RUN pdftotext -bbox; parse PDF Tf operators (zlib streams)
+13:12:00 step 10 EXIT 0 caption Tf 8pt, panel labels 11pt, cover 13pt; caption_px=8*400/595.44=5.37, normalised 14.5 < 36
+13:12:10 step 11 RUN read render-2.png visually
+13:12:10 step 11 EXIT 0 captions tiny below panels, not covering picture
+13:12:10 DECIDE all 10 panels fail V22 (measured, not judgement), fix_type PDF-ASSEMBLE, lettering_font DejaVuSans
+13:12:24 step 12 RUN write checklist.json + submit note (fail_count 10, verdict fail)
+13:12:24 step 12 EXIT 0 written
+13:12:35 step 13 RUN jobs.py --help / check --help / seal --help
+13:12:35 step 13 EXIT 0 seal signature known
+13:12:40 step 14 RUN run all 5 deliverable checks from instance front matter
+13:12:40 step 14 EXIT 0 checklist/pdf_binding/render_width/render_set/hq_note all exit 0 (5/5)
+13:12:43 step 15 RUN jobs.py seal PDF-LEGIBILITY-U14-ravi-R3V11 --output checklist.json
+13:12:43 step 15 EXIT 1 seal refused: render_set path .../render absent from tree
+13:13:01 step 16 RUN grep render_set instances lifecycle; grep BLOCKED jobs.py; state --help
+13:13:01 step 16 EXIT 0 no v11 LEGIBILITY instance sealed anywhere; render path is prefix, neither file nor dir
+13:13:01 DECIDE do not hand-create render file/dir to force seal (not in target_files); seal BLOCKED with cause, route fm fix
+13:13:21 step 17 RUN jobs.py state PDF-LEGIBILITY-U14-ravi-R3V11 BLOCKED --note <seal cause>
+13:13:21 step 17 EXIT 0 lifecycle BLOCKED, claimed_by TestB-1304
+13:13:40 step 18 RUN write TLDR 20261216-1304.md
+13:13:40 step 18 EXIT 0 TLDR written, checks 5/6 (5 deliverable checks pass, seal refused)
+13:13:50 step 19 RUN jobcommit TLDR-B1304 with instance, checklist, render-1..4.png, submit note, TLDR, session log
+13:14:11 step 19 EXIT 0 QUEUED TLDR-B1304 (10 files, depth 1)

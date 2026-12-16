@@ -1,0 +1,46 @@
+[
+ {
+  "job_id": "TLDR-B1304",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-LEGIBILITY-U14-ravi-R3V11-submit.md",
+   "hq/lane_tldr/TestB/20261216-1304.md",
+   "hq/lane_tldr/TestB/20261216-1304.session.log",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3V11.md",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3V11/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3V11/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3V11/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3V11/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3V11/render-4.png",
+   "jobs/ctx/TLDR-B1304.md"
+  ],
+  "deletes": [],
+  "lines_added": 168,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: TestB 1304 PDF-LEGIBILITY-U14-ravi-R3V11 BLOCKED at seal, checklist fail 10/10 V22"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 1304 session log close",
+  "enqueued_at": 1797444851.7915602
+ },
+ {
+  "job_id": "TLDR-1310",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1304-resp.md",
+   "hq/lane_tldr/TestB/20261216-1304-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1304 legibility fail",
+  "enqueued_at": 1797444895.053571
+ }
+]
