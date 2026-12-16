@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "TLDR-0714",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0714.md",
+   "hq/lane_tldr/Context/20261216-0714.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P5-ravi-PROD.md",
+   "jobs/ctx/TLDR-0714.md"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0714 PDF-PANEL-IMAGE-U9S2P5-ravi-PROD SUBMITTED",
+  "enqueued_at": 1797423409.1216617
+ }
+]
