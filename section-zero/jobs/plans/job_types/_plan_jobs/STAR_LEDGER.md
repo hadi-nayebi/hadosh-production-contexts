@@ -1,6 +1,3 @@
-# Star ledger — five stars to graduate
-
-Generated 2026-12-16T04:15:58.219002+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 10 · graduated 0/98 · 480 stars to go.
 # Star ledger — 5 stars to graduate
 
 Generated 2026-12-16T04:17:17.123478+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 10 · graduated 0/98 · 480 stars to go.

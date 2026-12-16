@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-"""Five-star time ledger (Hadi 2026-12-15 21:45/21:46; five stars 22:55).
-
-Recomputes, from git only, how many runs, reviews and fix versions each
-first-run test job needs to reach five stars (earned stars stand), and projects the phase end
 """Five-star time ledger (Hadi 2026-12-15 21:45/21:46; five stars 22:55/23:00).
 
 Recomputes, from git only, how many runs, reviews and fix versions each
@@ -34,9 +30,6 @@ JOBS = [('1', 'PDF-SEGMENT', 'pdf'), ('2', 'PDF-SEG-CONTEXT', 'pdf'), ('3', 'PDF
         # Test-unit TLDR types (Hadi 22:55): stars come from Context TLDR+response
         # pairs in hq/lane_tldr/Context/ once cross-reviewed; no complete pair yet = 0.
         ('5', 'OPS-LANE-TLDR', 'ops'), ('6', 'OPS-LANE-RESPOND', 'ops')]
-TOTAL_JOBS = 98
-STARS_TO_GRADUATE = 5  # Hadi 2026-12-15 22:55 (was 3 at 21:07)
-        ('4', 'PDF-PANEL-IMAGE', 'pdf')]
 TOTAL_JOBS = 98  # ASSIGNMENT denominator (n-1980); OPS-LANE pair enters it when ratified
 STARS_TO_GRADUATE = 5  # Hadi 2026-12-15 22:55/23:00, r-910 (was 3)
 # Same-input rule since Hadi 19:49 EST (one job, same input both sides); Ravi decision 21:50:
@@ -405,7 +398,6 @@ def fmt(x, unit=''):
 
 def render(L):
     T = L['totals']; P = T['projection']
-    o = [f"# Star ledger — five stars to graduate", '',
     o = [f"# Star ledger — {STARS_TO_GRADUATE} stars to graduate", '',
          f"Generated {L['generated']} from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. "
          f"Stars {T['stars']} · graduated {T['graduated']}/{TOTAL_JOBS} · {T['remaining_stars']} stars to go.", '',
@@ -557,6 +549,7 @@ def selftest():
     L5 = build({'T': five}, {'T': {}}, {}, ts('2026-12-16T04:00:00Z'))
     check('five stars -> graduated', (L5['totals']['stars'], L5['totals']['graduated']), (5, 1))
     check('render prints /5, never /3', ('/5 |' in render(L5), '/3 |' in render(L5)), (True, False))
+    check('render has exactly one title (parallel-merge duplicate plant, wake2318)', render(L5).count('# Star ledger'), 1)
     check('projection shown at 3 stars', L['totals']['projection']['shown'], True)
     check('busy union counts overlap once', round(busy_union([(ts('2026-12-16T03:00:00Z'), ts('2026-12-16T03:10:00Z')),
                                                             (ts('2026-12-16T03:05:00Z'), ts('2026-12-16T03:15:00Z'))]), 1), 15.0)
