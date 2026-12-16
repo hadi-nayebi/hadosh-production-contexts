@@ -1,0 +1,2 @@
+instance: PDF-SEG-IMAGE-U8S4-ravi-PROD
+result: submitted pages.json segment S4 panels P7,P8,P9 on 1 page (panels_per_page 4), 5 balloons lettered verbatim from draft with bold keywords neighborhoods/man to woman/brother to sister/same step/idea of gender, axis_labels [] for P7,P8,P9, silent_panel_ids [], panel_images prompt_sha/image_sha bound to provenance records; balloons placed as lettering records only, picture coverage reviewer-judged at assemble

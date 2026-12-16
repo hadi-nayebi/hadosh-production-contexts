@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U11S4P11-noema-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P11 image for Unit 11 S4 from DONE PDF-SEG-DRAFT-U11S4-ravi-PROD draft; graduated type, odd-unit Noema scope, mint-ahead by queueR212 (lanes x2 depth) so Execute/Forward
   never idle picked-none; CLAIMABLE for lane pick, not a star round, no hand run
@@ -125,10 +125,20 @@ history:
 - 2026-12-16T15:45:24+00:00 CLAIMED->RUNNING
 - 2026-12-16T15:45:24+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-1036/repo/section-zero/jobs/P11.png 1920x1080 single-scene stacks paragraph to chapter to book each bright arrow
   no text
+- 2026-12-16T15:54:57+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T15:54:57+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T15:52:31+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 seal_output: /home/hatch/workspace/forward-20261216-1036/repo/section-zero/jobs/P11.png 1920x1080 single-scene stacks paragraph to chapter to book each bright arrow no text
+reviewed_at: '2026-12-16T15:54:57+00:00'
+review_wait_minutes: 9.6
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'TLDR-1052 stamp: checks verbatim 3/3 exit 0 on sealed bytes from fresh git; pixels viewed: paragraph/chapter/book stacks each with single bright arrow built from smaller pieces, dark void,
+    no readable text, matches n-2158 verification'
+  at: '2026-12-16T15:54:57+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

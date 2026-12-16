@@ -1,0 +1,26 @@
+session_id: ctx-worker-20261216-1053-49056
+10:53:26 step 1 RUN mkdir -p plans/hq/lane_tldr/Context and create session log
+10:53:26 step 1 EXIT 0 session log created
+10:53:26 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+10:53:26 step 2 EXIT 0 type file read
+10:53:29 step 3 RUN git fetch muse/sz-jobs and list previous Context TLDR/resp
+10:53:33 step 3 EXIT 0 fresh fetch and previous listing done
+10:53:37 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1053 --side ravi --claim
+10:53:50 step 4 EXIT 0 lane_wake claim result in scratch file
+10:53:56 step 5 RUN read history files and instance front matter
+10:53:56 step 5 EXIT 0 history and instance read
+10:54:06 step 6 RUN cat draft + provenance + example pages; verify source git hash-object pins
+10:54:06 step 6 EXIT 0 draft/provenance/example read, source pins checked
+10:54:19 step 7 RUN build pages.json + submit note via python (shas computed from files)
+10:54:19 step 7 EXIT 0 pages.json and submit note written
+10:54:27 step 8 RUN instance deliverable checks (4) from front matter
+10:54:35 step 8 EXIT 0 instance deliverable checks done
+10:54:40 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U8S4-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U8S4-ravi-PROD/pages.json
+10:54:40 step 9 EXIT 0 seal done
+10:54:55 DECIDE STANDARD TLDR; checks counted 4 instance + 2 OPS-LANE-TLDR; bold keywords neighborhoods/man to woman/brother to sister/same step/idea of gender, lettering verbatim otherwise
+10:54:55 step 10 RUN OPS-LANE-TLDR v11 deliverable checks substituted report_file=plans/hq/lane_tldr/Context/20261216-1053.md lane=Context
+10:54:55 step 10 EXIT 1 OPS-LANE-TLDR checks done (total 6/6 if 0)
+10:55:01 step 10 RUN retry OPS-LANE-TLDR checks with line-based front matter extraction (split on --- truncated check string)
+10:55:02 step 10 EXIT 0 OPS-LANE-TLDR checks retry done
+10:55:05 step 11 RUN python3 plans/context/jobcommit.py TLDR-1053 "Context 1053 PDF-SEG-IMAGE-U8S4-ravi-PROD submitted" --files instance pages submit TLDR session-log --author ravi
+10:55:06 step 11 EXIT 0 jobcommit TLDR-1053 queued if 0
