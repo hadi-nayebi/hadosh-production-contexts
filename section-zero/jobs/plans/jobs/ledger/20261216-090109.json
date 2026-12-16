@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "TLDR-0855a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U9S5-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 187,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stamp U9S5P12 DONE (verified checks+pixels) + mint SEG-IMAGE U9S5 CLAIMABLE",
+  "enqueued_at": 1797429633.5927
+ }
+]

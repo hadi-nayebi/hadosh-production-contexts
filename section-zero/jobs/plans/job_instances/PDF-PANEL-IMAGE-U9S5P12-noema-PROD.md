@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S5P12-noema-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P12 image for Unit 9 S5 from DONE PDF-SEG-DRAFT-U9S5-ravi-PROD draft; graduated type, last U9 panel so SEG-IMAGE S5 then ASSEMBLE can qualify (n-2117/n-2119); CLAIMABLE
   lane pick, not a star round; not shown to Hadi before Unit 6 stamped
@@ -134,10 +134,20 @@ history:
 - 2026-12-16T13:37:57+00:00 CLAIMABLE->CLAIMED by Forward-0830
 - 2026-12-16T13:44:12+00:00 CLAIMED->RUNNING
 - 2026-12-16T13:44:12+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-0830/repo/section-zero/jobs/P12.png
+- 2026-12-16T13:57:20+00:00 SUBMITTED->IN_REVIEW by ravi-tldr0855
+- 2026-12-16T13:57:20+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T13:47:57+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 seal_output: /home/hatch/workspace/forward-20261216-0830/repo/section-zero/jobs/P12.png
+reviewed_at: '2026-12-16T13:57:20+00:00'
+review_wait_minutes: 13.1
+review:
+  by: ravi-tldr0855
+  verdict: 'yes'
+  evidence: 'checks verbatim exit 0 (dims/content/still-ext/prompt_sha/image_sha/note); pixels viewed from fresh git cf14dfbbd: calculator centre, blank card through it, wobbly arrows settling into warm
+    foreground rows, dark void, no readable text; 0/5 wrong'
+  at: '2026-12-16T13:57:20+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
