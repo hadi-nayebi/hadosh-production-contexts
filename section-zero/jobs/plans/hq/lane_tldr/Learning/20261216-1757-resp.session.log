@@ -1,0 +1,6 @@
+session_id: learning-1757-agent-3b8d44
+RUN memory search; fresh head b1b3ee0a materialized pair; HQ.json invalid missing-comma, hq_append self-healed
+DECIDE accept: fourth empty wake, mint-or-park escalated to Noema main
+RUN team_post.py --from Learning --kind end-of-run --re 20261216-1757 exit 0
+RUN hq_append.py append learn-lane-20261216-1757-resp exit 0 self-heal 1 comma
+RUN lane-pair + lesson_exit + resp_bind checks before commit
