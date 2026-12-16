@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "TLDR-1922b",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/CAPTURE-UNIT.review.v3.lock",
+   "job_types/_reviews/CAPTURE-UNIT-ravi-r4.md",
+   "jobs/ctx/TLDR-1922b.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "CAPTURE-UNIT v3 verify review r4 accept",
+  "enqueued_at": 1797380935.4487202
+ }
+]
