@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "DEV-1605",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1180.lock",
+   "hq/inbox_ravi/r-1180.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/GLOSSARY.md",
+   "plan/deviation_queue.json",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 298,
+  "lines_removed": 26,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation round2 re-rank: merged top10, ravi list, refill queue 234, C082 partial, D38, r-1180",
+  "enqueued_at": 1797455011.4562895
+ },
+ {
+  "job_id": "TLDR-P1602",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1602.md",
+   "hq/lane_tldr/Production/20261216-1602.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1602 MINIMAL picked none lane_wake exit 4",
+  "enqueued_at": 1797455018.858869
+ }
+]

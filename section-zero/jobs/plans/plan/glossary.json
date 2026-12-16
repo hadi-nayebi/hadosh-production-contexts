@@ -1001,11 +1001,12 @@
    "definition": "When a panel repeats the same map, it carries the same axis labels.",
    "source": "run finding 12-16",
    "where": "_later/PDF-SEG-DRAFT",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "seen twice, still parked",
+   "status": "PARTIAL",
+   "evidence": "PDF-SEG-DRAFT v17 checker-bound axis_labels carry-over landed (Noema n-2223, plants honest/same-empty/same-differing); Ravi r18 review owed before IMPLEMENTED",
    "aliases": "",
    "id": "C082",
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:01",
+   "last_checked_by": "noema n-2223"
   },
   {
    "term": "Unit 6 canonical segmentation",

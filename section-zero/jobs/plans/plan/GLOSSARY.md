@@ -1,8 +1,8 @@
 # Section Zero concept glossary — the one gap list
 
-Source of truth: `plan/glossary.json` (regenerated 2026-12-16 15:38). 413 concepts. The 52 workflow-spec rules (R-xx) are folded in; `spec_gaps.json` is no longer a separate list. Status: 🟢 implemented · 🟠 partial · 🔴 described only · ⚪ idea (nothing to build).
+Source of truth: `plan/glossary.json` (regenerated 2026-12-16 16:01). 413 concepts. The 52 workflow-spec rules (R-xx) are folded in; `spec_gaps.json` is no longer a separate list. Status: 🟢 implemented · 🟠 partial · 🔴 described only · ⚪ idea (nothing to build).
 
-Counts: {'N-A': 25, 'IMPLEMENTED': 150, 'PARTIAL': 215, 'DESCRIBED-ONLY': 23} · **deviation (partial + described-only) = 238**
+Counts: {'N-A': 25, 'IMPLEMENTED': 150, 'PARTIAL': 216, 'DESCRIBED-ONLY': 22} · **deviation (partial + described-only) = 238**
 
 ## Information flows
 
@@ -135,7 +135,7 @@ Counts: {'N-A': 25, 'IMPLEMENTED': 150, 'PARTIAL': 215, 'DESCRIBED-ONLY': 23} ·
 - 🟢 **Segment** (C079, PDF layer) — A scene-sized piece of a unit's transcript, the working size for PDF jobs. _Source:_ WHY_JOBS. _Lives in:_ `PDF-SEGMENT output`. _Status:_ IMPLEMENTED — segments for U6–U14
 - 🟢 **Context pack** (C080, PDF layer) — Exactly the beats, lines, standards and neighbouring scenes a drafter needs for one segment. _Source:_ WHY_JOBS. _Lives in:_ `PDF-SEG-CONTEXT`. _Status:_ IMPLEMENTED — graduated; ~48 done
 - 🟢 **Panel brief** (C081, PDF layer) — Per panel: verbatim balloon, effects, axis labels and image prompt. _Source:_ WHY_JOBS. _Lives in:_ `PDF-SEG-DRAFT`. _Status:_ IMPLEMENTED — graduated; ~47 done
-- 🔴 **Same map, same labels** (C082, PDF layer) — When a panel repeats the same map, it carries the same axis labels. _Source:_ run finding 12-16. _Lives in:_ `_later/PDF-SEG-DRAFT`. _Status:_ DESCRIBED-ONLY — seen twice, still parked
+- 🟠 **Same map, same labels** (C082, PDF layer) — When a panel repeats the same map, it carries the same axis labels. _Source:_ run finding 12-16. _Lives in:_ `_later/PDF-SEG-DRAFT`. _Status:_ PARTIAL — PDF-SEG-DRAFT v17 checker-bound axis_labels carry-over landed (Noema n-2223, plants honest/same-empty/same-differing); Ravi r18 review owed before IMPLEMENTED
 - 🔴 **Unit 6 canonical segmentation** (C083, PDF layer) — Unit 6 has three segmentations; one must be chosen before assembling. _Source:_ run finding 12-16. _Lives in:_ `decision`. _Status:_ DESCRIBED-ONLY — undecided (r-1066)
 - 🟠 **Caption font pin** (C084, PDF layer) — Both sides must use the same pinned font when assembling, so outputs match. _Source:_ Ravi 12-16 calibration. _Lives in:_ `PDF-ASSEMBLE v12`. _Status:_ PARTIAL — pin in prose; not enforced across mints (r13)
 - 🟢 **Live film** (C085, delivery) — What Hadi watches: the GitHub Pages player loading the live branch. _Source:_ Hadi 2026-12-13 14:04. _Lives in:_ `muse/section-zero-polish`. _Status:_ IMPLEMENTED — hadi-nayebi.github.io/section-zero
