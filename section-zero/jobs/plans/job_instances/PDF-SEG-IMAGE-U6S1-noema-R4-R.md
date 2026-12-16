@@ -98,9 +98,8 @@ instance_id: PDF-SEG-IMAGE-U6S1-noema-R4-R
 type_version: 11
 lifecycle: CLAIMABLE
 held_on: ''
-objective: 'PDF-SEG-IMAGE test round 4 varied segment U6S1: place panels P1-P2 and letter balloons from DONE PDF-SEG-DRAFT-U6S1-ravi-R3 draft + DONE canonical panel images (P1 ravi R1, P2 ravi PROD), same
-  canonical input both sides; minted by Ravi TLDR 0447 after PANEL P2 seal ruling (Forward seal stands, brief asks balloons+lettering), one commit both sides | R4-R remint at v11 (axis_labels absent=[]
-  fix, n-2088) after both v10 R4 BLOCKED on null-vs-[]; same canonical input, never unchanged rerun'
+objective: 'PDF-SEG-IMAGE test round 4 redo varied segment U6S1 v11: place panels P1-P2 and letter balloons from DONE PDF-SEG-DRAFT-U6S1-ravi-R3 draft + DONE canonical panel images (P1 ravi R1, P2 ravi
+  PROD), same canonical input both sides; redo of BLOCKED v10 R4 (axis_labels null vs []), v11 coalesces absent axis_labels to []; noema side minted queueR196 one commit both sides'
 source:
 - path: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R3/draft.json
   sha: 61de305f0d5a3aedca7fb9f20cfd0bc1803255a0
@@ -137,7 +136,7 @@ claimed_at: ''
 done_at: ''
 own_minutes: ''
 attempts: 0
-writer: Ravi
+writer: Noema
 reviewer_writer: Ravi
 side: noema
 priority: 10
@@ -146,7 +145,6 @@ history:
 - 2026-12-16T10:01:41+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T10:00:17+00:00 PLANNED->PENDING minted
 - 2026-12-16T10:00:20+00:00 PENDING->CLAIMABLE inputs ready
-- 2026-12-16T10:07:00+00:00 duplicate objective/writer keys deduped by Ravi TLDR-0507 (two-sided mint append) [L:engine]
 kill_at: ''
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons

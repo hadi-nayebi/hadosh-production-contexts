@@ -96,7 +96,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U6S1-ravi-R4-R
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-SEG-IMAGE test round 4 redo varied segment U6S1 v11: place panels P1-P2 and letter balloons from DONE PDF-SEG-DRAFT-U6S1-ravi-R3 draft + DONE canonical panel images (P1 ravi R1, P2 ravi
   PROD), same canonical input both sides; redo of BLOCKED v10 R4 (axis_labels null vs []), v11 coalesces absent axis_labels to []; ravi side minted queueR196 one commit both sides'
@@ -131,27 +131,22 @@ depends_on_instances:
 parent_instance: ''
 redo_of: PDF-SEG-IMAGE-U6S1-ravi-R4
 deadline: ''
-claimed_by: Context-0508
-claimed_at: '2026-12-16T10:08:34+00:00'
-done_at: '2026-12-16T10:09:12+00:00'
-own_minutes: 0.6
+claimed_by: Context-0502
+claimed_at: '2026-12-16T10:02:45+00:00'
+done_at: ''
+own_minutes: ''
 attempts: 0
 writer: Ravi
-reviewer_writer: Ravi
+reviewer_writer: Noema
 side: ravi
 priority: 10
 history:
 - 2026-12-16T10:01:26+00:00 PLANNED->PENDING minted
 - 2026-12-16T10:01:41+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T10:02:45+00:00 CLAIMABLE->CLAIMED by Context-0502
-- 2026-12-16T10:07:00+00:00 duplicate front-matter keys deduped by Ravi TLDR-0507 (two-sided mint append); reset CLAIMABLE, 0502 pages artifact stands [L:engine]
-- 2026-12-16T10:08:34+00:00 CLAIMABLE->CLAIMED by Context-0508
-- 2026-12-16T10:09:12+00:00 CLAIMED->RUNNING
-- 2026-12-16T10:09:12+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U6S1-ravi-R4-R/pages.json
-kill_at: '2026-12-16T10:28:34+00:00'
+kill_at: '2026-12-16T10:22:45+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
-seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U6S1-ravi-R4-R/pages.json
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start
@@ -165,3 +160,12 @@ Instance front matter; producer outputs for depends_on; locked transcript + inje
 ## 4. Done-check (deterministic)
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - Deliverable checks pass; planted scrambled order, duplicate panel_ids fill, over-full/empty page, one balloon for five panels, unknown-panel balloon, balloon on a page its panel is not on, silent-and-lettered panel, three balloons on one panel, lettering without bold keyword or bold whitespace-only ** **, all-silent page omitting balloons key passes cleanly (not jq exit 5), balloon without panel_id and empty note refuse; orphan p99 panel not in draft, image below image_min_px, flat image, missing provenance key, p1 image+provenance duplicated for p1,p2, swapped image_files/provenance_files vs panel_images labels, prompt_sha not matching the panel's draft prompt_file or absent from its provenance record, image_sha missing, not matching the placed image bytes, or absent from its provenance record (swapped images under correct provenance, r9-1), pages file with no panel_images image reference (r8-1), invented lettering not in draft balloons, draft balloon dropped, axis label invented/dropped/reassigned vs draft axis_labels, draft panel without axis_labels key with pages labels [] passes (null normalized, v11), pages labels null refuses, transcript bytes != transcript_sha, pages segment/panel_count mismatch all refuse (r7 edges).
+2. Place panels in panel_ids order (panel_ids unique, mint STOP on duplicates), panels_per_page from injected V7 standard STOP if missing; pages file carries segment, panel_ids, panel_count for the PDF-ASSEMBLE sum and panel_images[] in panel_ids order, each entry {panel_id, image_file, provenance_file, prompt_sha, image_sha} copied from the mint fills (image_files/provenance_files are identity fills, frozen after claim) with prompt_sha the sha256 of that panel's draft prompt_file and image_sha the sha256 of the placed image_file bytes, both also present as prompt_sha:/image_sha: lines in its provenance record (PDF-PANEL-IMAGE v8 producer record; a swapped p1/p2 image under correct provenance refuses, r9-1); duplicate image/provenance files refuse; lettering is exactly the draft_file balloons + axis_labels for each panel with **bold** keyword markup added and no words changed, on the page its panel sits on, at most two balloons per panel (V5); axis labels lettered from the draft per-panel axis_labels exactly, recorded in pages axis_labels[] {panel_id,labels} for every panel (empty list when the draft list is empty or the key is absent (pre-axis_labels drafts, queueR196: U6S1 draft panels carry no axis_labels key and both R4 sides BLOCKED on null vs []; absent means none lettered, never invented)), never invented or dropped at lettering (r13-1 broken consumer edge); a panel with no draft balloons is listed in silent_panel_ids, never both, no balloon for an unknown panel, balloons never cover picture (reviewer-judged, stated honestly). (~4 min)
+3. Seal final commit; readback `git show FETCH_HEAD:<path> | cmp - <path>` per target file; submit note carries `instance: <instance_id>` and `result: <...>` lines. (~1 min)
+## 4. Done-check (deterministic)
+- Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
+- Deliverable checks pass; planted scrambled order, duplicate panel_ids fill, over-full/empty page, one balloon for five panels, unknown-panel balloon, balloon on a page its panel is not on, silent-and-lettered panel, three balloons on one panel, lettering without bold keyword or bold whitespace-only ** **, all-silent page omitting balloons key passes cleanly (not jq exit 5), balloon without panel_id and empty note refuse; orphan p99 panel not in draft, image below image_min_px, flat image, missing provenance key, p1 image+provenance duplicated for p1,p2, swapped image_files/provenance_files vs panel_images labels, prompt_sha not matching the panel's draft prompt_file or absent from its provenance record, image_sha missing, not matching the placed image bytes, or absent from its provenance record (swapped images under correct provenance, r9-1), pages file with no panel_images image reference (r8-1), invented lettering not in draft balloons, draft balloon dropped, axis label invented/dropped/reassigned vs draft axis_labels, transcript bytes != transcript_sha, pages segment/panel_count mismatch all refuse (r7 edges).
+## 5. Report + git stamp
+Subject instance_id change. Trailers Job-Type:PDF-SEG-IMAGE@v11 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+## 6. Failure
+Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.

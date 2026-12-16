@@ -9,3 +9,6 @@ Format: `- [L×I=score] class · why · source` then the finding text.
 
 - [L1×I4=4] text tricks · adversarial text form; no real producer in the pipeline emits it · _plan_jobs/HARDENING.archive-20261215-1835.md#L24
   > PDF-SEG-IMAGE v6 — bind lettering text to the locked transcript words of the segment (T1) instead of any bolded string (ravi-rev-1, 2026-12-15 14:57)
+- [r12-1, minor L2xI3=6, queueR197] lettering check type-checks neither side
+  of axis_labels: draft "north"/false seals. Guard both sides at next
+  run-exposed bump: labels must be array of strings, absent key still [].
