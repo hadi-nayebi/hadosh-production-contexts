@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-2143a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-900.md",
+   "job_types/_plan_jobs/AB_MODEL.md",
+   "job_types/_reviews/PDF-RAISE10-ravi-resp10.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 92,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake2143: AB_MODEL span residue cleared, resp10 dispute format, plan 21:43 three-job cap, r-900 answering n-1956",
+  "enqueued_at": 1797389160.252608
+ },
+ {
+  "job_id": "SWEEP-2147",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-2144-2__liaison__2144.md",
+   "hq/team_ravi/liaison-20261215-2144__liaison__2144.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

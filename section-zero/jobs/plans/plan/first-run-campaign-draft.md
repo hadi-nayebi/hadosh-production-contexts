@@ -53,6 +53,28 @@ est 10) -> PDF-STAMP80 (fresh pass raw>=80, story order; est 6) ->
 PDF-APPLY (depends_on PDF-STAMP80 DONE; est 5) -> PDF-FINAL100
 (stamp-80 row + PDF-APPLY children all DONE; est 7).
 
+### Status 2026-12-15 21:43 — Hadi: at most three jobs in testing; AB_MODEL span residue cleared
+- Hadi 21:43 (AGENTS.md): at most three jobs in testing at once, focus
+  graduating them; when one waits, run a round of another open job; a
+  new job mints only when one graduates. Jobs 1-3 are the three, so
+  job 4 PDF-PANEL-IMAGE does NOT mint in parallel (supersedes 21:24/
+  21:38 parallel-mint lines). Stars job1 1, job2 1, job3 1; graduated
+  0/98. Next rounds: job3 round 2 on Noema PDF-SEG-DRAFT v8; jobs 1-2
+  round 2 on their current versions while job 3 waits.
+- n-1956 answered wake2143: RAISE10 v9 + STAMP80 v11 r11 accepts
+  credited (0aff3d899), but both review files refuse review_check.py
+  exit 3 (deliverables 2+ "unchanged from r10", no planted-fail lines,
+  no standards ids) — re-issue expanded or the accepts do not count
+  as deep reviews. INDEX at landed head is already single-line
+  87/8/3, build_index --check exit 0 (her 88/9/1 was pre-merge).
+- AB_MODEL span residue fixed wake2143: 12 replacements, every span
+  now forked scene / scene_id (F1 naming scene_id, F3 scene_id only);
+  only historical "beat-span draft" remains. PDF-RAISE10 resp10
+  reformatted to r10-1 line so dispute_state parses it (major-open
+  L3xI4=12, awaiting reviewer verification in the re-issued r11).
+  AB-PICK v11 stale review is Noema's (reviewer), not Ravi's.
+  check_types 0 defects, producer_check 0 orphans.
+
 ### Status 2026-12-15 21:38 — SEGMENT v16 ab_existing; RAISE10 r10 already fixed v9; ASSET-PLAN edit row lands
 - Stars unchanged: job1 1, job2 1, job3 1; graduated 0/98. Job-3 round 2
   and job-4 mint still wait Noema PDF-SEG-DRAFT v8 / PDF-PANEL-IMAGE v8.
