@@ -1,0 +1,34 @@
+session_id: ctx-worker-20261216-0813-19731-1797426841
+08:14:10 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+08:14:10 step 1 EXIT 0 read OPS-LANE-TLDR
+08:14:34 step 2 RUN git fetch repo muse/sz-jobs; ls -t plans/hq/lane_tldr/Context | head -20
+08:14:36 step 2 EXIT 0 fetched, listed prev
+08:14:44 step 3 RUN cat plans/hq/lane_tldr/Context/20261216-0805.md
+08:14:44 step 3 EXIT 0 prev TLDR read, resp missing one wake
+08:14:54 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0813 --side ravi --claim
+08:15:02 step 4 EXIT 0 picker output saved
+08:15:12 step 5 RUN read history files + instance + draft.json
+08:15:12 step 5 EXIT 0 history+instance+draft read
+08:15:24 step 6 RUN extract instance fills, draft balloons, prior pages.json
+08:15:24 step 6 EXIT 0 fills extracted
+08:15:42 step 7 RUN verify source shas, provenance lines, example axis structure, contact sheet
+08:15:43 step 7 EXIT 0 shas/provenance/contact done
+08:16:31 step 8 RUN write pages.json + submit note; jobs.py --help
+08:16:32 step 8 EXIT 0 pages+note written
+08:16:39 step 9 RUN python3 plans/core/jobs/jobs.py check PDF-SEG-IMAGE-U10S2-ravi-PROD
+08:16:39 step 9 EXIT 2 instance checks
+08:16:50 step 10 RUN jobs.py seal --help; grep prior TLDR seal pattern
+08:16:50 step 10 EXIT 0 seal usage
+08:16:58 step 11 RUN run instance deliverable checks verbatim
+08:17:08 step 11 EXIT 0 deliverable checks run
+08:17:16 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U10S2-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U10S2-ravi-PROD/pages.json
+08:17:16 step 12 EXIT 0 sealed
+08:17:33 DECIDE bold keywords ness/boat/families/center/invention/house/houseness per skill, words unchanged
+08:17:33 step 13 RUN write TLDR 20261216-0813.md and run OPS-LANE-TLDR v11 checks
+08:17:33 step 13 EXIT 1 TLDR written, v11 checks run
+08:17:41 step 14 RUN parse OPS deliverables via engine frontmatter parser and run checks
+08:17:41 step 14 EXIT 0 v11 checks run via json parse
+08:17:57 step 15 RUN python3 plans/context/jobcommit.py TLDR-0813 Context-0813 PDF-SEG-IMAGE-U10S2-ravi-PROD submitted --files instance pages note TLDR log --author ravi
+08:17:57 step 15 EXIT 0 jobcommit queued
+08:18:07 step 16 RUN fix session RUN count to 15, recheck, requeue jobcommit TLDR-0813
+08:18:08 step 16 EXIT 0 requeued with corrected count

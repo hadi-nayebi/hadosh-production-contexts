@@ -1,0 +1,120 @@
+{
+ "segment": "S2",
+ "panel_ids": [
+  "P6",
+  "P7",
+  "P8",
+  "P9",
+  "P10"
+ ],
+ "panel_count": 5,
+ "panel_images": [
+  {
+   "panel_id": "P6",
+   "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S2P6-ravi-PROD/P6.png",
+   "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S2P6-ravi-PROD/P6.provenance.txt",
+   "prompt_sha": "16ff063f0631761732b3708af8fb6180345f679954b8b36185a56a3a0db3c5e6",
+   "image_sha": "d94da606d1518b202f3f3273539dc1ba92e0a24d9a057205f1df4b236aaad14b"
+  },
+  {
+   "panel_id": "P7",
+   "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S2P7-ravi-PROD/P7.png",
+   "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S2P7-ravi-PROD/P7.provenance.txt",
+   "prompt_sha": "077ce13104cd2e533393bdeea13757d7fd235b5349e40591b8d52ef1654de031",
+   "image_sha": "50e4b18bbeadd6c843120adeb5c05989f5d07d60488fa43d7be58018e0b16dfe"
+  },
+  {
+   "panel_id": "P8",
+   "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S2P8-ravi-PROD/P8.png",
+   "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S2P8-ravi-PROD/P8.provenance.txt",
+   "prompt_sha": "64f5e0fb796a4d56021bec5c9ddea6fb731ac28c6db558f155aa1069efa1c751",
+   "image_sha": "56e96fa0221ed268aea7167dcea2196dc45a742a1cbd2f50c637b7ec590b238f"
+  },
+  {
+   "panel_id": "P9",
+   "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S2P9-ravi-PROD/P9.png",
+   "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S2P9-ravi-PROD/P9.provenance.txt",
+   "prompt_sha": "04a27d2f0737c0997481c3aab7212e1ecc243212dc9d5eebae135d73362b678e",
+   "image_sha": "12041f5b9a7faaddac75a5f6ef00cb3ecea6a2b7b400b95a5ebff90ab76a0798"
+  },
+  {
+   "panel_id": "P10",
+   "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S2P10-ravi-PROD/P10.png",
+   "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S2P10-ravi-PROD/P10.provenance.txt",
+   "prompt_sha": "854815d2ff241d8027986939077a90875ac2c4c8c31783115ce1f6376e3ba3f3",
+   "image_sha": "a0c2e291fbe9706f2a9c26fd1be5cca1354e2f14bbdf14b4c41377cbed07023f"
+  }
+ ],
+ "silent_panel_ids": [],
+ "pages": [
+  {
+   "panel_ids": [
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P6",
+     "lettering": "So what does **ness** mean on its own?"
+    },
+    {
+     "panel_id": "P6",
+     "lettering": "To find out, we follow **boat** home."
+    },
+    {
+     "panel_id": "P7",
+     "lettering": "Every word belongs to bigger and bigger **families**, all the way back to the **center**."
+    },
+    {
+     "panel_id": "P8",
+     "lettering": "A boat is an **invention**."
+    },
+    {
+     "panel_id": "P9",
+     "lettering": "So is a **house**."
+    },
+    {
+     "panel_id": "P9",
+     "lettering": "And house takes the same ending: **houseness**, what makes a house a house."
+    }
+   ],
+   "axis_labels": [
+    {
+     "panel_id": "P6",
+     "labels": []
+    },
+    {
+     "panel_id": "P7",
+     "labels": []
+    },
+    {
+     "panel_id": "P8",
+     "labels": []
+    },
+    {
+     "panel_id": "P9",
+     "labels": []
+    }
+   ]
+  },
+  {
+   "panel_ids": [
+    "P10"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P10",
+     "lettering": "**Boatness**, **houseness**: different words, the **same kind of idea**."
+    }
+   ],
+   "axis_labels": [
+    {
+     "panel_id": "P10",
+     "labels": []
+    }
+   ]
+  }
+ ]
+}

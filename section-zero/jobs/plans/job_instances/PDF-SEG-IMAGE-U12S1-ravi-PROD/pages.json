@@ -1,0 +1,82 @@
+{
+  "segment": "S1",
+  "panel_ids": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "panel_count": 3,
+  "panel_images": [
+    {
+      "panel_id": "P1",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S1P1-ravi-PROD/P1.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S1P1-ravi-PROD/P1.provenance.txt",
+      "prompt_sha": "ca6a5388a7629f203dc069f04d1cd2e3ae1dde9381f56ff4a001f6c8cb38ab90",
+      "image_sha": "23a77e2a7b1585bb603dce32fb85356df8daa66761162bc8abbd60c6eed63a3b"
+    },
+    {
+      "panel_id": "P2",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S1P2-ravi-PROD/P2.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S1P2-ravi-PROD/P2.provenance.txt",
+      "prompt_sha": "170c2a2a3a405677506244c4d4aefc15f4999de00139e0f34e12ae53474c97b4",
+      "image_sha": "8234353daf6d030ccbda1bfc8af8bba7820a48ce0d27cbc77a58abf56e4a95ea"
+    },
+    {
+      "panel_id": "P3",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S1P3-ravi-PROD/P3.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S1P3-ravi-PROD/P3.provenance.txt",
+      "prompt_sha": "00c62810ef051c2e9f6b99d3b41decad1558beaf6e6f357d7f807414a3ddfa49",
+      "image_sha": "54eb55c49bac897be8b45ccbe622e7c5391c9fd59473c301190529008a38b77f"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P1",
+          "lettering": "Some words are spelled the **same**, but mean different things."
+        },
+        {
+          "panel_id": "P1",
+          "lettering": "Take **bank**."
+        },
+        {
+          "panel_id": "P2",
+          "lettering": "The **river** rose over its bank."
+        },
+        {
+          "panel_id": "P2",
+          "lettering": "She paid the **cash** into the bank."
+        },
+        {
+          "panel_id": "P3",
+          "lettering": "On its own, **bank** brings the same direction to both."
+        },
+        {
+          "panel_id": "P3",
+          "lettering": "Add it the way we have so far, and the two sentences can't tell their **banks** apart."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P1",
+          "labels": []
+        },
+        {
+          "panel_id": "P2",
+          "labels": []
+        },
+        {
+          "panel_id": "P3",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

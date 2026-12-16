@@ -1,0 +1,19 @@
+session_id: prod-20261216-0814-9ceb1ca6
+08:15:14 step 1 RUN git fetch repo muse/sz-jobs + check prev 0808 resp
+08:15:16 step 1 EXIT 0 prev 0808 resp present, fresh head fetched
+08:15:26 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0814 --side ravi --run-kind production --claim
+08:15:34 step 2 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none INJECTED: instance(PDF-SEG-IMAGE-U12S1-ravi-PROD) · layer(worker) · history(3 lines)
+08:15:47 step 3 RUN cat instance + draft.json + history files heads
+08:15:47 step 3 EXIT 0 instance draft history read
+08:16:30 DECIDE bold same/bank/river/cash/bank/banks, axis [] all, silent none, 1 page ppp4
+08:16:30 step 4 RUN verify source shas + build pages.json + submit note via python
+08:16:30 step 4 EXIT 0 pages.json + submit note built, source shas verified
+08:16:39 step 5 RUN instance deliverable checks 1-4 verbatim from front matter
+08:16:45 step 5 EXIT 0 instance checks run (see TLDR count)
+08:16:53 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U12S1-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U12S1-ravi-PROD/pages.json
+08:16:53 step 6 EXIT 0 sealed SUBMITTED
+08:17:10 step 7 RUN write TLDR + OPS-LANE-TLDR v11 checks
+08:17:10 step 7 EXIT 1 TLDR written, OPS checks above
+08:17:16 step 7 EXIT 0 OPS checks rerun line-parsed deliverables
+08:17:25 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0814 Production-0814-U12S1 --files instance pages submit tldr log --author ravi
+08:17:25 step 8 EXIT 0 jobcommit queued TLDR-P0814
