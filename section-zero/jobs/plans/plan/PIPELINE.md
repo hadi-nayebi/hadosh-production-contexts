@@ -1,6 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T17:43:09Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T17:47:47Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 377: CLAIMABLE 5, CLAIMED 2, DONE 339, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 4. Claimable now 5 (noema/test 4, ravi/production 1); awaiting cross-review 4.
+Instances 379: CLAIMABLE 6, CLAIMED 3, DONE 339, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 4. Claimable now 6 (noema/test 5, ravi/production 1); awaiting cross-review 4.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
 MINT-AHEAD OK (every non-TLDR testing type has >=2 open test instances)
@@ -15,9 +15,9 @@ MINT-AHEAD OK (every non-TLDR testing type has >=2 open test instances)
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
 - PDF-ASSEMBLE v11 stars 4/5 | CLAIMED 1, DONE 8, SUBMITTED 1
-  - PDF-ASSEMBLE-U8-noema-R5 CLAIMED
-  - PDF-ASSEMBLE-U8-ravi-R5 SUBMITTED
-- PDF-LEGIBILITY v9 stars 0/5 | CLAIMABLE 3, DONE 2, SUBMITTED 1
+  - PDF-ASSEMBLE-U8-noema-R5 SUBMITTED
+  - PDF-ASSEMBLE-U8-ravi-R5 CLAIMED
+- PDF-LEGIBILITY v10 stars 0/5 | CLAIMABLE 3, DONE 2, SUBMITTED 1
   - PDF-LEGIBILITY-U10-noema-R1 CLAIMABLE
   - PDF-LEGIBILITY-U12-noema-R4 CLAIMABLE
   - PDF-LEGIBILITY-U14-noema-R3 CLAIMABLE

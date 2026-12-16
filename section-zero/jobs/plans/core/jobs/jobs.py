@@ -469,6 +469,19 @@ def mint(tid, fill):
             if note not in (fm.get("target_files") or []):
                 shutil.rmtree(os.path.join(INST, f"{iid}.files"), ignore_errors=True)
                 raise SystemExit(f"mint {tid}: deliverable check reads submit note {note} not in target_files {fm.get('target_files')} — check/target inbox mismatch seals never (queueR207)")
+    # queueR273 (LEGIBILITY U10 noema R1 BLOCKED queueR272): a deliverable
+    # check read plans/job_instances/<id>.files/panel_ids.txt, never minted
+    # and not in target_files — seal impossible, found only after claim.
+    # Every plans/... path a check names must be a target, a source, a
+    # prefix of one (glob renders), or already on disk (checker scripts).
+    _known = list(fm.get("target_files") or []) + [str(x.get("path")) for x in fm.get("source") or [] if isinstance(x, dict)] + [str(d.get("path")) for d in fm.get("deliverables") or []]
+    for d in fm.get("deliverables") or []:
+        for tok in re.findall(r"plans/[\w./-]+", str(d.get("check") or "")):
+            tok = tok.rstrip(".")
+            if tok in _known or any(k.startswith(tok) for k in _known): continue
+            if os.path.exists(tok) or os.path.exists(os.path.join(os.path.dirname(os.path.dirname(INST)), tok)) or os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", tok)): continue
+            shutil.rmtree(os.path.join(INST, f"{iid}.files"), ignore_errors=True)
+            raise SystemExit(f"mint {tid}: deliverable check reads {tok} — not in target_files, not a source, not on disk; mint the file or fix the check (queueR273, LEGIBILITY R1 panel_ids)")
     write(p, fm, body); return iid
 
 # ---------- readiness ----------
@@ -828,6 +841,8 @@ def selftest():
     ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "lead_inbox": "plans/hq/inbox_ravi"})  # n-1951 path lead_inbox refused
     ok += expect_fail(mint, "T-FILL", {"instance_id": "BADNOTE", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["plans/hq/inbox_ravi/BADNOTE-submit.md"], "deliverables": [{"kind": "hq_note", "path": "plans/hq/inbox_ravi/BADNOTE-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/ravi/BADNOTE-submit.md --instance BADNOTE --keys result"}]})  # queueR207 check/target inbox mismatch refused
     _gn = mint("T-FILL", {"instance_id": "GOODNOTE", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["plans/hq/inbox_ravi/GOODNOTE-submit.md"], "deliverables": [{"kind": "hq_note", "path": "plans/hq/inbox_ravi/GOODNOTE-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/GOODNOTE-submit.md --instance GOODNOTE --keys result"}]}); assert _gn == "GOODNOTE"; ok += 1  # queueR207 matching note path mints
+    ok += expect_fail(mint, "T-FILL", {"instance_id": "BADPATH", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "deliverables": [{"kind": "checklist", "path": "u.md", "check": "jq -e . plans/job_instances/BADPATH.files/panel_ids.txt"}]})  # queueR273 check reads unminted .files path refused
+    _gp = mint("T-FILL", {"instance_id": "GOODPATH", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["plans/job_instances/GOODPATH/render-1.png", "u.md"], "deliverables": [{"kind": "render_set", "path": "plans/job_instances/GOODPATH/render", "check": "python3 -c \"import glob; assert glob.glob('plans/job_instances/GOODPATH/render-*.png')\""}]}); assert _gp == "GOODPATH"; ok += 1  # queueR273 glob prefix of a target mints
     _tp = os.path.join(d, "src", "t.md"); _tb = open(_tp, "rb").read()
     import hashlib as _h253
     ok += expect_fail(mint, "T-FILL", {"instance_id": "PLAINSHA", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "transcript": _tp, "transcript_sha": _h253.sha1(_tb).hexdigest()})  # queueR253 plain-sha1 *_sha refused
