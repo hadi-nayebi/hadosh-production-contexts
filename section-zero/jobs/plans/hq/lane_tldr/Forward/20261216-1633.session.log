@@ -1,0 +1,8 @@
+session_id: fwd1633-49d9d5f2b3e44f94
+RUN sync.py head 2a1f61f4d6eac2c74c6fe9d1cf38fc826bcae4e7 fetch 6 exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+DECIDE 1627-resp landed since 1630 wake, 1630-resp missing first wake after it, picker may run; R13 CLAIMABLE at head
+RUN lane_wake.py --lane Forward --worker Forward-1633 --side noema --claim exit 6
+BLOCKED exit 6 thirteenth consecutive CLAIM-COMMIT FAILED ASSET-PLAN-U3-noema-R13 jobcommit REFUSED, do not work R13, claim nothing landed
+RUN verify R13 local CLAIMED Forward-1633, R18/R19 CLAIMABLE side noema, jobcommit.py hardcoded polish L, polish plans only hq/ exit 0
+DECIDE MINIMAL picked none TLDR, checks 1/1, queued TLDR-1633
