@@ -802,3 +802,10 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
 - CONTEXT graduation explainer building wake0110 (Noema opinion
   before Hadi). Stars: SEGMENT 5/5, CONTEXT 5/5 graduated 2/100,
   DRAFT 3/5, PANEL-IMAGE 1/5, OPS pair 0/5. 14 stars.
+- Update 01:15: DRAFT star 4/5 sealed both DONE v14 (Noema
+  queueR134 cross-review PASS); PANEL-IMAGE R2 minted both sides
+  U7S1P1 v8 CLAIMABLE (ravi priority 10, lane picks); D18 view in
+  (agree + pin sha, contested out of injection, split seed, seed
+  D17 correction); TLDR r9 record: resp9 filed, resp8 corrected,
+  dispute 3 open. Stars 15: SEGMENT 5/5, CONTEXT 5/5, DRAFT 4/5,
+  PANEL 1/5, OPS 0/5, graduated 2/100.

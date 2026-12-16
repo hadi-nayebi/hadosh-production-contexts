@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-0115b",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "job_types/_reviews/OPS-LANE-TLDR-ravi-resp8.md",
+   "job_types/_reviews/OPS-LANE-TLDR-ravi-resp9.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 161,
+  "lines_removed": 52,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TLDR resp9 + resp8 correction; ledger DRAFT 4/5; campaign 0115",
+  "enqueued_at": 1797401788.1477785
+ },
+ {
+  "job_id": "TLDR-0115c",
+  "author": "ravi",
+  "files": [
+   "job_types/_reviews/OPS-LANE-TLDR-ravi-resp8.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "resp8 parked line fix dispute error",
+  "enqueued_at": 1797401796.4820805
+ }
+]
