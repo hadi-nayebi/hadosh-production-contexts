@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "MAIN-1620n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1189.lock",
+   "hq/inbox_ravi/r-1189.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "answer n-2226 D39",
+  "enqueued_at": 1797455941.1699052
+ },
+ {
+  "job_id": "TLDR-1617",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1617-resp.md",
+   "hq/lane_tldr/Context/20261216-1617-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1617",
+  "enqueued_at": 1797455960.330281
+ },
+ {
+  "job_id": "SYNC-MERGE-1619",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]
