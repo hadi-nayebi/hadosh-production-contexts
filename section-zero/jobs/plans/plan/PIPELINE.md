@@ -1,6 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T13:27:51Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T13:30:33Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 266: CLAIMABLE 7, CLAIMED 2, DONE 231, HELD 8, INVALIDATED 12, REJECTED 6. Claimable now 7 (noema/production 7); awaiting cross-review 0.
+Instances 266: CLAIMABLE 8, DONE 231, HELD 8, INVALIDATED 12, REJECTED 6, SUBMITTED 1. Claimable now 8 (noema/production 6, ravi/production 2); awaiting cross-review 1.
 
 ## TESTING (in star rounds, not graduated)
 
@@ -18,10 +18,10 @@ Instances 266: CLAIMABLE 7, CLAIMED 2, DONE 231, HELD 8, INVALIDATED 12, REJECTE
   - PDF-PANEL-IMAGE-U9S5P12-noema-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
-- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 1, CLAIMED 2, DONE 10, INVALIDATED 2
-  - PDF-SEG-IMAGE-U10S1-ravi-PROD CLAIMED
-  - PDF-SEG-IMAGE-U6S4-ravi-PROD CLAIMED
-  - PDF-SEG-IMAGE-U9S2-noema-PROD CLAIMABLE
+- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 2, DONE 10, INVALIDATED 2, SUBMITTED 1
+  - PDF-SEG-IMAGE-U10S1-ravi-PROD CLAIMABLE
+  - PDF-SEG-IMAGE-U6S4-ravi-PROD CLAIMABLE
+  - PDF-SEG-IMAGE-U9S2-noema-PROD SUBMITTED
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 
 ## NEXT-TO-TEST (95 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
