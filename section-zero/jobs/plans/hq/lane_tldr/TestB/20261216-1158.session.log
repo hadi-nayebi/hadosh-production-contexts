@@ -1,0 +1,15 @@
+session_id: testb-worker-20261216-1158-7f3c
+11:58:40 DECIDE worker run for lane TestB wake 1158; follow OPS-LANE-TLDR fresh type then picker claim
+11:58:41 step 1 RUN read plans/AGENTS.md and plans/job_types/ops/OPS-LANE-TLDR.md
+11:58:42 step 1 EXIT 0 read plans AGENTS + OPS-LANE-TLDR v11
+11:58:42 step 2 RUN read plans/job_types/AGENTS.md; ls lane_tldr/TestB tail; git fetch fresh muse/sz-jobs
+11:59:00 DECIDE fetch backgrounded; wait for delivery, do not rerun
+11:59:16 step 2 EXIT 0 prev 1155 paired resp exists; fetch exit 0 head d65c421c8
+11:59:16 step 3 RUN cd ~/workspace/section-zero/polish && python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1158 --side ravi --claim
+11:59:45 step 3 EXIT 3 NONE claimable, no INJECTED line, killed none blocked own none
+11:59:45 step 4 RUN read plans/hq/lane_tldr/TestB/20261216-1155.md for picked-none shape precedent
+12:00:05 step 4 EXIT 0 precedent shape confirmed
+12:00:05 step 5 RUN write 20261216-1158.md TLDR and run OPS-LANE-TLDR v11 deliverable-1 check on it
+12:00:40 step 5 EXIT 0 TLDR written; deliverable-1 check exit 0 (first parse attempt exit 2 from --- inside check string, reran splitting on --- lines)
+12:00:40 step 6 RUN cd ~/workspace/section-zero/polish && python3 plans/context/jobcommit.py TLDR-B1158 "TestB 1158 picked none NONE claimable" --files plans/hq/lane_tldr/TestB/20261216-1158.md plans/hq/lane_tldr/TestB/20261216-1158.session.log --author ravi
+12:00:45 step 6 EXIT 0 QUEUED TLDR-B1158 (2 files, depth 1); queued not landed

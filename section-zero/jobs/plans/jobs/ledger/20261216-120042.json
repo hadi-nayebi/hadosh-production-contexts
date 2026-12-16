@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-B1158",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1158.md",
+   "hq/lane_tldr/TestB/20261216-1158.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1158 picked none NONE claimable",
+  "enqueued_at": 1797440401.5084167
+ },
+ {
+  "job_id": "SWEEP-1200",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1156-resp.md",
+   "hq/team_ravi/production-20261216-1158__production__1158.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 17 drifted text files"
+ }
+]
