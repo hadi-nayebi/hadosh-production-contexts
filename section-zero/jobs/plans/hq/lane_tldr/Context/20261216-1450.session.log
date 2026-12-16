@@ -1,0 +1,32 @@
+session_id: context-worker-20261216-1450-8428
+14:51:30 step 1 RUN read OPS-LANE-TLDR v11 + previous 1441 TLDR/resp; git fetch muse/sz-jobs
+14:51:30 step 1 EXIT 0 previous 1441 TLDR present, 1441-resp present locally 14:50; FETCH_HEAD b4bcecaca
+14:51:37 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1450 --side ravi --claim
+14:51:50 step 2 EXIT 0 lane_wake output in scratch ctx1450-wake.txt
+14:51:58 step 3 RUN read instance PDF-LEGIBILITY-U3-ravi-CAL4 front matter + fills
+14:51:58 step 3 EXIT 0 instance read
+14:52:11 step 4 RUN read 6 HISTORY files (U14-R3D, U4-CAL2 instances; TestB 1348/1350/1446 logs; _later PDF-LEGIBILITY)
+14:52:17 step 4 EXIT 0 history read; U4/U2 anchor cap ~5px@400 normalised ~13.5<36 fail honest; finish inside kill, all renders landed
+14:52:22 step 5 RUN pdfinfo+pdffonts unit-03 APPROVED v5; git hash-object 4 sources; sha256sum pdf
+14:52:23 step 5 EXIT 0 sources verified (see output)
+14:52:31 step 6 RUN pdftoppm -png -scale-to-x 400 -scale-to-y -1 unit-03-APPROVED-v5.pdf render prefix; ls renders
+14:52:34 step 6 EXIT 0 renders done
+14:52:55 step 7 RUN zoom renders p2-p7 3x NEAREST for balloon cap measurement
+14:52:56 step 7 EXIT 0 zooms written
+14:53:25 step 8 RUN measure smallest inset balloon cap rows p2-p7 on 400px renders (dark-row runs in balloon crops)
+14:53:25 step 8 EXIT 0 crop row counts printed
+14:53:47 step 9 RUN re-measure balloon interiors threshold<180 excluding borders p2-p7
+14:53:47 step 9 EXIT 0 interior row profiles printed
+14:54:05 step 10 RUN render p2/p5 at 1600 scratch, measure inset balloon text band, scale to 400
+14:54:14 step 10 EXIT 0 hi-res band measured
+14:55:10 step 11 RUN write checklist.json (p2-p7 caption_px 5 fail V22, others null fail) + submit note fail_count 19 verdict fail
+14:55:10 DECIDE honest verdict fail all 19 vs proposed V22 pin: balloon cap 5px@400 normalised 13.5<36, null pages no balloon; expected PASS at mint falsified, never fake pass; inset thumbnails ~3px flagged
+14:55:10 step 11 EXIT 0 checklist+note written
+14:55:17 step 12 RUN 6 deliverable checks verbatim from instance front matter
+14:55:17 step 12 EXIT 0 checks run (see counts)
+14:55:23 step 13 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U3-ravi-CAL4 --output checklist.json
+14:55:24 step 13 EXIT 0 seal done
+14:55:53 step 14 RUN write TLDR 20261216-1450.md
+14:55:53 step 14 EXIT 0 TLDR written
+14:56:06 step 15 RUN python3 plans/context/jobcommit.py TLDR-1450 "Context 1450 PDF-LEGIBILITY-U3-ravi-CAL4 submitted fail 19" --files instance checklist renders submit-note TLDR session-log --author ravi
+14:56:09 step 15 EXIT 0 jobcommit done

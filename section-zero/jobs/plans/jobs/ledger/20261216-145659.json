@@ -1,0 +1,76 @@
+[
+ {
+  "job_id": "TLDR-1450",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-LEGIBILITY-U3-ravi-CAL4-submit.md",
+   "hq/lane_tldr/Context/20261216-1450.md",
+   "hq/lane_tldr/Context/20261216-1450.session.log",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4.md",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4/render-01.png",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4/render-02.png",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4/render-03.png",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4/render-04.png",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4/render-05.png",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4/render-06.png",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4/render-07.png",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4/render-08.png",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4/render-09.png",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4/render-10.png",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4/render-11.png",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4/render-12.png",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4/render-13.png",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4/render-14.png",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4/render-15.png",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4/render-16.png",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4/render-17.png",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4/render-18.png",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL4/render-19.png",
+   "jobs/ctx/TLDR-1450.md"
+  ],
+  "deletes": [],
+  "lines_added": 231,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1450 PDF-LEGIBILITY-U3-ravi-CAL4 submitted fail 19",
+  "enqueued_at": 1797450969.1555371
+ },
+ {
+  "job_id": "TLDR-1452a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1137.lock",
+   "hq/inbox_ravi/r-1137.md",
+   "job_types/_claims/locks/PDF-LEGIBILITY.fix.v13.lock",
+   "job_types/_later/PDF-LEGIBILITY.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "LEGIBILITY anchor U1-U4 measurement + _later F3; r-1137 to Noema",
+  "enqueued_at": 1797451007.686002
+ },
+ {
+  "job_id": "SWEEP-1456",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1453__testb__1453.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
