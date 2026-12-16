@@ -70,14 +70,20 @@ def render(inst, ledger, catalog, now=None):
             live = [i for i in by_type.get(t, []) if kind is None or (i.get("run_kind") or "test") == kind]
             c = Counter(i.get("lifecycle", "?") for i in live)
             stars = len(j.get("stars") or [])
-            out.append(f"- {t} v{j.get('current_version','?')} stars {stars}/5"
+            out.append(f"- {t} v{j.get('current_version') or catalog.get(t,{}).get('version','?')} stars {stars}/5"
                        + (f" post-star versions {j['versions_since_last_star']}" if j.get("versions_since_last_star") else "")
                        + " | " + (", ".join(f"{k} {v}" for k, v in sorted(c.items())) or "no instances"))
             for i in sorted(live, key=lambda x: x.get("instance_id", "")):
                 if i.get("lifecycle") in ("CLAIMABLE", "SUBMITTED", "HELD", "CLAIMED", "RUNNING", "ESCALATED"):
                     out.append(f"  - {i.get('instance_id')} {i.get('lifecycle')}"
                                + (f" held_on {i['held_on']}" if i.get("held_on") else ""))
-    testing = sorted(t for t, j in ledger.items() if not j.get("graduated"))
+    # a type in its first star round has test instances before any ledger row
+    # exists (PDF-ASSEMBLE R1 was invisible here); testing = ledger rows not
+    # graduated PLUS catalog types with test-kind instances, not graduated
+    grad = {t for t, j in ledger.items() if j.get("graduated")}
+    testing = sorted({t for t, j in ledger.items() if not j.get("graduated")}
+                     | {t for t, ii in by_type.items() if t in catalog and t not in grad
+                        and any((i.get("run_kind") or "test") == "test" for i in ii)})
     graduated = sorted(t for t, j in ledger.items() if j.get("graduated"))
     out += ["## TESTING (in star rounds, not graduated)", ""]; rows(testing)
     out += ["", "## GRADUATED (production instances minted for this video)", ""]; rows(graduated, kind="production")
@@ -95,14 +101,17 @@ def render(inst, ledger, catalog, now=None):
 def main(argv):
     if "--selftest" in argv:
         inst = [{"type_id": "A", "instance_id": "A-1", "lifecycle": "CLAIMABLE", "side": "noema"},
-                {"type_id": "B", "instance_id": "B-1", "lifecycle": "DONE", "run_kind": "production"}]
+                {"type_id": "B", "instance_id": "B-1", "lifecycle": "DONE", "run_kind": "production"},
+                {"type_id": "D", "instance_id": "D-1", "lifecycle": "CLAIMABLE", "run_kind": "test"}]
         led = {"A": {"graduated": False, "stars": [1, 2], "current_version": 3},
                "B": {"graduated": True, "stars": [1]*5, "current_version": 2}}
-        cat = {"A": {"group": "pdf"}, "B": {"group": "pdf"}, "C": {"group": "asset"}}
+        cat_d = {"group": "pdf", "version": "7"}
+        cat = {"A": {"group": "pdf"}, "B": {"group": "pdf"}, "C": {"group": "asset"}, "D": cat_d}
         s = render(inst, led, cat, now="T")
         assert "## TESTING" in s and "- A v3 stars 2/5" in s and "A-1 CLAIMABLE" in s
-        assert "- B v2 stars 5/5" in s and "- C (asset/?)" in s and "Claimable now 1" in s
-        print("pipeline selftest 4/4 PASS"); return 0
+        assert "- B v2 stars 5/5" in s and "- C (asset/?)" in s and "Claimable now 2" in s
+        assert "- D v7 stars 0/5" in s and "D-1 CLAIMABLE" in s  # first-round type, no ledger row yet
+        print("pipeline selftest 5/5 PASS"); return 0
     text = render(*collect())
     dest = os.path.join(PLANS, "plan", "PIPELINE.md")
     if "--check" in argv:
