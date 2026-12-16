@@ -1,0 +1,101 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "MAIN-1330a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "time_of_day paging fix + catalog denominator 101 counted + 1 unlisted draft TLDR-NOEMA",
+  "enqueued_at": 1797445829.2403963
+ },
+ {
+  "job_id": "MAIN-1534n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1162.lock",
+   "hq/inbox_ravi/r-1162.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1528 to Noema",
+  "enqueued_at": 1797453273.3247888
+ },
+ {
+  "job_id": "TLDR-1533",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1533-resp.md",
+   "hq/lane_tldr/Context/20261216-1533-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1533",
+  "enqueued_at": 1797453288.1305568
+ },
+ {
+  "job_id": "SWEEP-1535",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1532-resp.md",
+   "hq/team_ravi/context-20261216-1533__context__1533.md",
+   "hq/team_ravi/production-20261216-1533__production__1533.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
