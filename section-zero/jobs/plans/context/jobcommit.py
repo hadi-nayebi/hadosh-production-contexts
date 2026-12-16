@@ -933,7 +933,8 @@ ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^hq/inbox_ravi/_alloc/r-\d+\.lock$'),  # alloc lock rides its note rowless (batch-gate pairing, n-2036)
               re.compile(r'^hq/lane_tldr/[A-Za-z0-9_./-]+\.(?:md|session\.log)$'),
               re.compile(r'^hq/FOCUS\.md$'),
-              re.compile(r'^hq/HADI_SHARED\.jsonl$'),  # Hadi 00:21: every Hadi message shared with Noema, ledger rowless
+              re.compile(r'^hq/HADI_SHARED\.jsonl$'),
+              re.compile(r'^hq/RAVI_MISTAKES\.md$'),  # 03:13 UUID + film-output entries refused 'no job file' (MAIN-0255c); a mistake log is paperwork, rowless  # Hadi 00:21: every Hadi message shared with Noema, ledger rowless
               re.compile(r'^plan/[A-Za-z0-9_./-]+\.md$'),
               re.compile(r'^job_instances/[^/]+\.md$'),
               re.compile(r'^job_instances/[^/]+/(?!instance\.md$)[A-Za-z0-9_./-]+\.(?:json|md|txt)$'),  # 2350 F2: instance deliverable rowless; txt = briefs/prompts (0100 F3: .txt briefs broke rowless, fell into phantom self-mint)
@@ -978,6 +979,8 @@ def test_rowless():
          'job_instances/X-1/briefs/P1.txt', 'job_instances/X-1/briefs/P1.prompt.txt',
          'hq/lane_tldr/Context/20261216-0100.md',
          'hq/lane_tldr/Context/20261216-0100.session.log']))
+    case('RAVI_MISTAKES rowless, other hq md + lookalike refused', rowless_ok(['hq/RAVI_MISTAKES.md'])
+         and not rowless_ok(['hq/RAVI_MISTAKES.md.bak']) and not rowless_ok(['hq/OTHER_MISTAKES.md']))
     case('hq other refused', not rowless_ok(['hq/NUMBERS.json']))
     case('lane TLDR non-report refused', not rowless_ok(['hq/lane_tldr/Context/state.json']))
     case('job instance refused', not rowless_ok(['job_types/_reviews/X.md', 'job_instances/X-1/instance.md']))

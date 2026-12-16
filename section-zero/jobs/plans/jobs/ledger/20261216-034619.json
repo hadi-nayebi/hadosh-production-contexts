@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "MAIN-0342c",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 690,
+  "lines_removed": 152,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star_ledger tracks PDF-SEG-IMAGE (job 7) + untracked-test-type warning, plants 43/43; ledger rerun 20 stars 3/100 graduated",
+  "enqueued_at": 1797410727.8914182
+ },
+ {
+  "job_id": "MAIN-0342d",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "jobcommit ROWLESS_OK adds hq/RAVI_MISTAKES.md (MAIN-0255c refusal), planted rowless test",
+  "enqueued_at": 1797410728.8288097
+ }
+]

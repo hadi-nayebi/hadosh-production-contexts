@@ -29,7 +29,21 @@ JOBS = [('1', 'PDF-SEGMENT', 'pdf'), ('2', 'PDF-SEG-CONTEXT', 'pdf'), ('3', 'PDF
         ('4', 'PDF-PANEL-IMAGE', 'pdf'),
         # Test-unit TLDR types (Hadi 22:55): stars come from Context TLDR+response
         # pairs in hq/lane_tldr/Context/ once cross-reviewed; no complete pair yet = 0.
-        ('5', 'OPS-LANE-TLDR', 'ops'), ('6', 'OPS-LANE-RESPOND', 'ops')]
+        ('5', 'OPS-LANE-TLDR', 'ops'), ('6', 'OPS-LANE-RESPOND', 'ops'),
+        # D21 five-in-test (Hadi 03:13): next link after PANEL-IMAGE, R1 minted both sides queueR170
+        ('7', 'PDF-SEG-IMAGE', 'pdf')]
+
+
+def untracked_test_types(instance_names, jobs=None):
+    """Types with test-round instances (<TYPE>-...-(ravi|noema)-R<n>[-R]) that JOBS does not list:
+    a type in testing whose stars the ledger silently never counts (SEG-IMAGE R1 ran 03:30 unlisted)."""
+    known = {t for _, t, _ in (jobs or JOBS)}
+    out = set()
+    for n in instance_names:
+        m = re.match(r'^(.+?)-[A-Z0-9]+-(?:ravi|noema)-R\d+(?:-R)*(?:\.md)?$', n)
+        if m and m.group(1) not in known and not any(m.group(1).startswith(k + '-') for k in known):
+            out.add(m.group(1))
+    return sorted(out)
 TOTAL_JOBS = 100  # fallback only; main() derives the denominator from ASSIGNMENT.md at the pinned ref
 # (wake0008: the hardcoded 98 went stale when rows 99/100 OPS-LANE-TLDR/RESPOND were ratified,
 # undercounting remaining stars by 10; a constant denominator will drift again, so count the rows)
@@ -525,6 +539,10 @@ def main(argv):
     by, vers, revs = load_git(repo, ref)
     L = build(by, vers, revs, datetime.now(timezone.utc), machine_load(), total_jobs(repo, ref))
     L['git_ref'] = git(repo, 'rev-parse', '--short', ref).strip()
+    names = [os.path.basename(x) for x in git(repo, 'ls-tree', '--name-only', ref, PREFIX + 'job_instances/').split()]
+    L['untracked_test_types'] = untracked_test_types(names)
+    if L['untracked_test_types']:
+        print('WARNING types in test not in JOBS (stars uncounted):', ', '.join(L['untracked_test_types']))
     md = render(L)
     if '--print' in argv:
         print(md); return 0
@@ -570,6 +588,10 @@ def selftest():
     check('stream-named reviewer (ravi-tldr2156) counts as ravi', [x['result'] for x in r], ['star'])
     r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'ravi-ctx'), A('T-noema', '1', 'x', '2026-12-16T03:01:00Z', 'ravi')])
     check('stream-named self-review still never counts', [x['result'] for x in r], ['pending-review'])
+    check('PDF-SEG-IMAGE tracked (D21 five-in-test)', 'PDF-SEG-IMAGE' in [t for _, t, _ in globals()['JOBS']], True)
+    check('untracked test type flagged, tracked + -R redo not', untracked_test_types(
+        ['PDF-SEG-IMAGE-U7S1-ravi-R1.md', 'PDF-SEG-IMAGE-U7S1-ravi-R1-R.md', 'NEW-TYPE-U8-noema-R2.md', 'PDF-SEGMENT-U11-ravi-PROD.md']),
+        ['NEW-TYPE'])
     # projection gating
     global JOBS
     saved = JOBS
