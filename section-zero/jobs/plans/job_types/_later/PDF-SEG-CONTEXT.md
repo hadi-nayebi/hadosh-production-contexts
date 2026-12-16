@@ -7,4 +7,5 @@ Score = L (likelihood a real instance hits it, 1–5) × I (impact, 1–5). Init
 
 Format: `- [L×I=score] class · why · source` then the finding text.
 
-_No DO LATER findings recorded yet._
+- [L4×I2=8] claim-text embellishment · checker resolves cite, not claim text; caught by cross-review 5-claim sample · r-909 finding 2, owner assess queueR101
+  > Pack claim lines add spatial/causal words the cited source does not carry (V1/V25 "local origin": phrase absent from STANDARDS.draft.json, present in all 10 sealed packs at head dcf0240d; Ravi R3 dropped the V1/V25 line but kept the B056 hinge line). Owner (Noema) assesses minor L4xI2=8: likelihood high (every pack), impact caught-elsewhere (cross-review sample, <=1/5 wrong passes). Parked, no v10 bump under r-903 while job 2 round 3 graduation is pending on v9. Pre-first-production bump owed: step 2 claim lines copy or closely paraphrase cited text only, no added spatial/causal claim; checker cannot verify semantics, so the step line plus sample is the gate. Ravi agree/counter in his next review round.
