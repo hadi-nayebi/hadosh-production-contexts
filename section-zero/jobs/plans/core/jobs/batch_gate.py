@@ -42,6 +42,11 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    stayed CLAIMABLE claimed_by '' with no skill pin, so the picker named the
    same instance NEXT again. Existing output corrections are exempt.
 
+8. Resp session-log first line (OPS-LANE-RESPOND r6, watchdog0439): a NEW
+   lane resp must carry its <stamp>-resp.session.log in the SAME manifest,
+   first line exactly 'session_id: <agent_session>' with no second
+   session_id line — Context 0300 resp landed with a timestamp-first log
+   and lane-pair refused exit 1 after landing. Existing resp exempt.
 Usage:
   batch_gate.py --manifest manifest.json [--tree-file tree.json]
   batch_gate.py --selftest
@@ -100,6 +105,18 @@ def validate(paths, existing=None, contents=None):
                     want = "plans/" + m.group(1) + ".session.log"
                     if vals["session_log"] != want:
                         errs.append(f"lane resp session_log {vals['session_log']!r} != worker log {want!r}: {p}")
+                rlog = p[: -len("-resp.md")] + "-resp.session.log"
+                if rlog not in paths:
+                    errs.append(f"lane resp without resp session log in same manifest: {p} needs {rlog}")
+                elif "agent_session" in vals:
+                    ltext = (contents or {}).get(rlog)
+                    if ltext is None:
+                        errs.append(f"lane resp session log unproven (no content given): {rlog}")
+                    else:
+                        lines = ltext.splitlines()
+                        got = re.findall(r"(?m)^session_id: (.+)$", ltext)
+                        if not lines or lines[0] != f"session_id: {vals['agent_session']}" or got != [vals["agent_session"]]:
+                            errs.append(f"lane resp session log first line must be exactly 'session_id: {vals['agent_session']}' with no second session_id line, got {got}: {rlog}")
                 tldr = p[: -len("-resp.md")] + ".md"
                 ttext = (contents or {}).get(tldr)
                 if ttext is None:
@@ -202,7 +219,13 @@ def selftest():
     lt = lr[: -len("-resp.md")] + ".md"
     good_resp = "picked: X (T@v1)\ntldr_commit: queued TLDR-0231\nagent_session: s1\nsession_log: plans/hq/lane_tldr/Execute/20261216-0231.session.log\n"
     good_tldr = "picked: X (T@v1)\ncommit: queued TLDR-0231\n"
-    assert validate([lr], set(), {lr: good_resp, lt: good_tldr}) == []; ok += 1   # bound resp ok
+    llog = lr[: -len("-resp.md")] + "-resp.session.log"
+    good_log = "session_id: s1\nRUN y exit 0\n"
+    assert validate([lr, llog], set(), {lr: good_resp, lt: good_tldr, llog: good_log}) == []; ok += 1   # bound resp+log ok
+    assert validate([lr], set(), {lr: good_resp, lt: good_tldr}); ok += 1   # resp w/o log refused (r6)
+    assert validate([lr, llog], set(), {lr: good_resp, lt: good_tldr, llog: "2026-12-16T03:00Z start\n"}); ok += 1  # Context 0300 timestamp-first refused
+    assert validate([lr, llog], set(), {lr: good_resp, lt: good_tldr, llog: good_log + "session_id: s1\n"}); ok += 1  # second id refused
+    assert validate([lr, llog], set(), {lr: good_resp, lt: good_tldr, llog: "session_id: other\n"}); ok += 1  # mismatched id refused
     assert validate([lr], set(), {lr: "decision: accept\n", lt: good_tldr}); ok += 1  # Context 0220 shape refused
     assert validate([lr], set()); ok += 1                          # no content unproven
     assert validate([lr], {lr}, {lr: "decision: accept\n"}) == []; ok += 1  # existing exempt
@@ -221,7 +244,7 @@ def selftest():
     assert validate([inst], {inst}, {inst: "---\nlifecycle: CLAIMED\nlifecycle: CLAIMABLE\n---\n"}); ok += 1  # queueR185 dup keys
     assert validate([inst], {inst}, {inst: "---\nlifecycle: CLAIMABLE\nclaimed_by: ''\n---\n"}) == []; ok += 1
     assert validate([inst], {inst}); ok += 1                          # no content unproven
-    print(f"batch_gate selftest {ok}/39 PASS"); return 0
+    print(f"batch_gate selftest {ok}/43 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
@@ -250,6 +273,12 @@ def main(argv):
             if tlocal:
                 try: contents[tldr] = open(tlocal, encoding="utf-8", errors="replace").read()
                 except Exception: pass  # missing -> value binding refused unproven
+            rlog = path[: -len("-resp.md")] + "-resp.session.log"
+            rlocal = files.get(rlog) or (local[: -len("-resp.md")] + "-resp.session.log"
+                                         if local.endswith("-resp.md") else None)
+            if rlocal:
+                try: contents[rlog] = open(rlocal, encoding="utf-8", errors="replace").read()
+                except Exception: pass  # missing -> resp log refused unproven
     errs = validate(list(files), existing, contents)
     for e in errs: print(f"REFUSED {e}", file=sys.stderr)
     return 3 if errs else 0
