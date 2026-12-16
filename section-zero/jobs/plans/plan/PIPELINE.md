@@ -1,15 +1,15 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T22:29:14Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T22:35:38Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 462: BLOCKED 1, CLAIMABLE 7, DONE 396, HELD 23, INVALIDATED 26, KILLED 3, REJECTED 6. Claimable now 7 (noema/test 7); awaiting cross-review 0.
+Instances 462: BLOCKED 1, CLAIMABLE 6, DONE 396, HELD 23, INVALIDATED 26, KILLED 3, REJECTED 6, SUBMITTED 1. Claimable now 6 (noema/test 6); awaiting cross-review 1.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-ADOPT, PDF-FRESH-CHECK, PDF-LEGIBILITY, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
 MINT-AHEAD THIN (<2 open+queued test depth): ASSET-ADOPT 0 open + 0 queued, per-lane owed: ravi-builder ASSET-ADOPT 0/2 (open 0 + queued 0), ravi-reviewer ASSET-ADOPT 0/2 (open 0 + queued 0), noema-builder ASSET-ADOPT 0/2 (open 0 + queued 0), noema-reviewer ASSET-ADOPT 0/2 (open 0 + queued 0) — mint-on-claim consumes queue fills at claim and queued fills count toward depth; still thin = lead/sprint enqueues fills for the owed side
-CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 5, noema-reviewer 7 (role x side, picker classification: test rounds side-bound, production pool both sides)
+CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 4, noema-reviewer 6 (role x side, picker classification: test rounds side-bound, production pool both sides)
 CAP-BOUND PDF-LEGIBILITY: stars 0/5, 6 round(s) in flight, room -1 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
 RED LANE EMPTY ravi-builder: 0 claimable while rounds owed: ASSET-ADOPT (stars 0/5, ravi open+queued test depth 0/2 = open 0 + queued 0) — mint for ravi-builder this run; another lane's claimable does not feed it
 RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: ASSET-ADOPT (stars 0/5, ravi open+queued test depth 0/2 = open 0 + queued 0) — mint for ravi-reviewer this run; another lane's claimable does not feed it
-RED GRADUATED NO PRODUCTION ASSET-PLAN: graduated (stars 5/5) with 0 production instances and no active production hold — mint its production pool this run or record a hold in job_types/_plan_jobs/production_holds.json
+COVERAGE COMPLETE ASSET-PLAN: graduated, 0 production instances, coverage owed 5 gaps 0 — no production mint owed
 
 ## TESTING (in star rounds, not graduated)
 
@@ -24,8 +24,8 @@ RED GRADUATED NO PRODUCTION ASSET-PLAN: graduated (stars 5/5) with 0 production 
 - PDF-FRESH-CHECK v11 stars 0/5 post-star versions [10, 11] | BLOCKED 1, CLAIMABLE 2, DONE 2, INVALIDATED 3
   - PDF-FRESH-CHECK-U10-noema-R2 CLAIMABLE
   - PDF-FRESH-CHECK-U8-noema-R1 CLAIMABLE
-- PDF-LEGIBILITY v14 stars 0/5 post-star versions [9, 10, 11, 12, 13, 14] | CLAIMABLE 5, DONE 14, HELD 2, INVALIDATED 5, KILLED 1
-  - PDF-LEGIBILITY-U12-noema-R4C CLAIMABLE
+- PDF-LEGIBILITY v14 stars 0/5 post-star versions [9, 10, 11, 12, 13, 14] | CLAIMABLE 4, DONE 14, HELD 3, INVALIDATED 5, KILLED 1
+  - PDF-LEGIBILITY-U12-noema-R4C HELD held_on superseded v12 (type at v14); parked queueR305 per r-1230 agreement, drain v13/v14 pairs first
   - PDF-LEGIBILITY-U12-ravi-R4V11 HELD held_on superseded by PDF-LEGIBILITY-U12-ravi-R4C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
   - PDF-LEGIBILITY-U13-noema-R5 CLAIMABLE
   - PDF-LEGIBILITY-U14-ravi-R3V11 HELD held_on superseded by PDF-LEGIBILITY-U14-ravi-R3C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
