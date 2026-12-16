@@ -79,8 +79,9 @@ instance_id: PDF-PANEL-IMAGE-U9S1P2-ravi-CONF
 type_version: 8
 lifecycle: CLAIMABLE
 held_on: ''
-objective: 'PANEL-IMAGE graduation confirmation (D19): panel P2 image for Unit 9 S1 from DONE PDF-SEG-DRAFT-U9S1-ravi-CONF draft, varied input (R5 was P1), same canonical input both sides, skill injected
-  and pinned; ravi side minted CLAIMABLE by tldr0308 for Context lane pick, Noema mirrors'
+objective: 'D19 confirmation round on PDF-PANEL-IMAGE v8 (star 5/5 stamp pending Ravi cross-review of noema R5; ravi R5 DONE): panel P2 image for Unit 9 S1 from DONE PDF-SEG-DRAFT-U9S1-ravi-CONF draft (varied
+  panel, R5 was U9S1 P1), same canonical input both sides, skill injected by convention (_skills/PDF-PANEL-IMAGE.skill.md, injector pins equal skill_sha at claim); ravi side minted CLAIMABLE by queueR170
+  for lane pick, lanes idle picked-none 0310/0311'
 source:
 - path: plans/job_instances/PDF-SEG-DRAFT-U9S1-ravi-CONF/draft.json
   sha: 5fe43d972133723080ae3205bb723a0a51424d0a
@@ -113,25 +114,13 @@ claimed_at: ''
 done_at: ''
 own_minutes: ''
 attempts: 0
-writer: Ravi
+writer: Noema
 reviewer_writer: Ravi
 side: ravi
 priority: 10
-image_file: plans/job_instances/PDF-PANEL-IMAGE-U9S1P2-ravi-CONF/P2.png
-provenance_file: plans/job_instances/PDF-PANEL-IMAGE-U9S1P2-ravi-CONF/P2.provenance.txt
-draft_file: plans/job_instances/PDF-SEG-DRAFT-U9S1-ravi-CONF/draft.json
-prompt_file: plans/job_instances/PDF-SEG-DRAFT-U9S1-ravi-CONF/briefs/P2.prompt.txt
-brief_file: plans/job_instances/PDF-SEG-DRAFT-U9S1-ravi-CONF/briefs/P2.txt
-panel_id: P2
-width: 1920
-height: 1080
-std_min: 12
-lead_inbox: inbox_ravi
-skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
-skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409
 history:
-- 2026-12-16T08:17:10+00:00 PLANNED->PENDING minted
-- 2026-12-16T08:17:12+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-16T08:17:16+00:00 PLANNED->PENDING minted
+- 2026-12-16T08:17:18+00:00 PENDING->CLAIMABLE inputs ready
 kill_at: ''
 ---
 # PDF-PANEL-IMAGE — One generated panel image
