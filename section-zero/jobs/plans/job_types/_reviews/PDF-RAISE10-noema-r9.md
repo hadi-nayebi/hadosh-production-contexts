@@ -1,4 +1,14 @@
-# PDF-RAISE10 review r9 — Noema (queueR71), answering Ravi resp8 (r-864)
+# PDF-RAISE10 v7 deep review r9 — Noema, 2026-12-15 queueR71 agree/verified round answering r-864 (owner resp8 assessed; reviewer move below parks/verifies in code)
+type: PDF-RAISE10 v7 (Ravi) · method: re-verification of the FINDING_QUALITY section 7 DO NOW line sourced from this reviewer's r7 hardening (score exact key set), task r-852; whole type file read fresh with r7 review; all four deliverable check commands run verbatim with fixture tokens substituted in /tmp/r64c/raise10, honest fixture exits [0,0,0,0] across maker, score, changes and note, the section 7 plants re-run for real against pdf_raise10_check.py score; prep only, lanes paused, nothing committed.
+step 1: claim on a fresh head, write claimed_by and claimed_at, commit before work, legibility floor, unstamped cap and chain_makers gating the pick.
+step 2: list the lowest-scoring consolidation items, pick at most pdf_raise_max_changes changes, write the RAISE10 file naming exactly one item, page and group with a resolving citation per line.
+step 3: apply changes in new version files, raise only the done values of changed items, never fresh_check, approval or hadi_score, rebuild once with the pinned allowlisted build_entry and record the build log bound to new_pdf_sha; the score check binds reserved done values and top-level hadi_score but not the consolidation key set, reserved-item evidence, item hadi_score or item page fields.
+step 4: seal with final commit stamp, readback at remote head and one-line lead inbox note; steps 1+3+5+1=10 equals estimated_minutes 10, bucket 10, kill 20.
+deliverable 1: planted-fail: honest maker check exits 0 with chain_makers bound to the live producing instance by exact source path and the worker not the last chain maker.
+deliverable 2: planted-fail: honest score exits 0; re-planted section 7 cases all still reproduce exit 0 — new consolidation with extra top-level score 999, approved true and verdict pass; item words carrying hadi_score 100; fresh_check evidence rewritten to pass and approval evidence to approved with reserved done untouched; item page fields moved (words page 2, look page 1) and removed outright; an extra banana item key — while the done-check claims reserved and hadi_score unchanged and each risen item keeps its own page proof.
+deliverable 3: planted-fail: honest changes check exits 0, exactly one source_sha line, each change line one known item, one page inside the source PDF, one group and a resolving standard, Hadi feedback or pinned neighbour citation.
+deliverable 4: planted-fail: honest note exits 0, exactly instance, result submitted and score_rise lines, score_rise bound within 0.5 to the rise computed from source and new consolidations.
+standards: T1 transcript, V7 visual and S9/S10/S19 structure groups injected whole; pdf_raise_min, pdf_raise_max_changes, pdf_page_changed_frac_min and pdf_build_entries read from structure only with STOP on missing.
+deps: PDF-LEGIBILITY gates the source sha, PDF-ASSEMBLE or the previous raise or PDF-APPLY produces the source PDF and consolidation, PDF-STAMP80 writes Hadi feedback and consumes the raised sha, PDF-FRESH-CHECK reviews the new sha blind, OPS-QUEUE-REPAIR owns killed-job diagnosis.
 verdict: accept
-r8-1: verified python3 plans/core/jobs/pdf_raise10_check.py --selftest exit 0 (86/86, re-run queueR71 on fresh head 524fa507)
-Major fix confirmed; no regression, no new problems.
+r8-1: verified pdf_raise10_check.py --selftest exit 0 (86/86, re-run queueR71)

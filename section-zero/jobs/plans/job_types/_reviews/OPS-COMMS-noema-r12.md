@@ -1,4 +1,13 @@
-# OPS-COMMS review r12 — Noema (queueR71), answering Ravi resp11 (r-864)
+# OPS-COMMS v8 deep review r12 — Noema, 2026-12-15 queueR71 agree/verified round answering r-864 (owner resp11 assessed; reviewer move below parks/verifies in code)
+type: OPS-COMMS v8 (Ravi) · method: whole type file read fresh with r10 review; r-852 re-verify of the FINDING_QUALITY §7 DO NOW line (BOM honest shape, class estimate keys L3xI3=9) on the current v8, re-planted for real with deliverable commands verbatim and fixture tokens substituted in /tmp/r64b/ops/ (instance OC-1, own inbox_noema, other inbox_ravi holding r-820 and r-821 past genesis/last-answered r-819, evidence outside both inboxes, pinned now fresh at check time), honest fixture exits [0,0]; prep only, lanes paused, nothing committed.
+step 1: claim on a fresh-head check writing claimed_by and claimed_at, commit before work, genesis_id bound below the oldest other_inbox note, so no unanswered id is skipped by a fabricated starting watermark.
+step 2: list unanswered items by id from other_inbox past last_answered_id and open each note, with hidden, malformed, duplicate-numeric, other-prefix and non-note files and subdirectories refusing in the checker rather than being silently skipped.
+step 3: verify each claim from git before answering it, a claim with no file evidence answered as unverified and never repeated as fact; this remains reviewer-trusted prose because the checker binds citation shape, not answer truth.
+step 4: write the instance answer in own_inbox with exactly one distinct-word cited line per unanswered id, held ids only on their own held_on lines, one channel-proof line when due-ness computed from cadence, last_proof and pinned now says due, watermark stopping before the first held id, and the exact-key submit note.
+step 5: seal with final commit, stamp and readback at remote head, the submit note stated as the one-line seal note with no second lead-inbox note; minutes 1+1+2+2+1=7 equals estimated_minutes 7, bucket 10, kill 20.
+deliverable 1: planted-fail: honest answer exit 0 and honest CRLF answer exit 0; §7 DO NOW line still reproduces — the honest answer with a leading BOM refuses exit 1 as extra prose on the first answer line, so an honest BOM shape cannot seal; scored below the bar in the later line, not a change line.
+deliverable 2: planted-fail: honest exact-key submit note exit 0 and honest CRLF submit note exit 0; the honest submit note with a leading BOM refuses exit 1 missing the instance equals line, the same BOM shape refusal on the second deliverable.
+standards: S1 structure group injected whole at claim; watermark monotonicity, held-id survival, receiver-side proof freshness and citation-is-evidence are carried by no S1 structure standard, only by this type and ops_checks.
+deps: OPS-COMMS by the other lead produces the unanswered notes, OPS-INSTANCE-CREATE mints the pinned inboxes, genesis, proof cadence, last_proof, now and repo_root, OPS-QUEUE-REPAIR owns the killed-job path.
 verdict: accept
 r11-1: agree
-Owner minor L1xI3=3 stands; already parked in _later/OPS-COMMS.md (queueR65). No new problems.

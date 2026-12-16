@@ -1,4 +1,13 @@
-# OPS-DISPATCH review r10 — Noema (queueR71), answering Ravi resp9 (r-864)
+# OPS-DISPATCH v7 deep review r10 — Noema, 2026-12-15 queueR71 agree/verified round answering r-864 (owner resp9 assessed; reviewer move below parks/verifies in code)
+Re-verification of the FINDING_QUALITY section 7 DO NOW line sourced from this reviewer's r8 hardening (second front-matter block in a queued instance), task r-852; whole type file read fresh with r8 review; both deliverable check commands run verbatim with fixture tokens substituted in /tmp/r64c/dispatch-honest and /tmp/r64c/dispatch-plant, honest fixture and the planted second-block case run for real against core/jobs/ops_checks.py, exits recorded as [deliverable1, deliverable2]; prep only, lanes paused, nothing committed.
+step 1: claim on a fresh head, write claimed_by and claimed_at, commit before any dispatch work begins, correct.
+step 2: claim-time gate re-checks plan and capacity sha pins, exact key shapes, one identity key per plan row, real calendar hour, paused false and review-age fields before assigning.
+step 3: assign in dependency order only plan-named CLAIMABLE instances with dependencies DONE, scope-disjoint also against claimed and running work, lane and estimate joined to catalog and instance; the queue join still reads only the first front-matter block of each instance file.
+step 4: write the dispatch record with plan_sha, assignments and per-lane before/after minutes, run ops_checks dispatch re-joining plan, queue, capacity and catalog, submit note in exact equals-form keys bound to the record; steps 1+2+3+1+1=8 equals estimated_minutes 8, bucket 10, kill 20.
+step 5: seal with the final commit stamp, readback at the remote head and the lead inbox note, correct in shape.
+deliverable 1: planted-fail: honest dispatch exits [0,0], planted second-block case exit 0 on both deliverables; re-planted section 7 case still reproduces — queued A-1 carrying a trailing second front-matter block declaring lifecycle CLAIMED and claimed_by someone exits [0,0] as a clean CLAIMABLE pick beside B-1, so the join is blind to the trailing block exactly as r8 recorded.
+deliverable 2: planted-fail: honest submit note exits [0,0] with instance, plan_sha, lane_totals and blockers equals-form keys bound to the record, and the same note seals [0,0] beside the second-block plant because lane_totals and blockers bind only to the record, plan ids and the same first-block queue join.
+standards: S1 structure group injected whole at claim; water marks and the review-age limit live in the pinned capacity file, lane, estimate and type_version joined to the catalog.
+deps: OPS-PLAN-HOUR and OPS-PLAN-DAY produce the approved plan slice, OPS-INSTANCE-CREATE produces the CLAIMABLE instances assigned here, OPS-QUEUE-REPAIR owns killed-job diagnosis.
 verdict: accept
 r9-1: agree
-Owner minor L1xI3=3 stands; already parked in _later/OPS-DISPATCH.md (queueR65). No new problems.

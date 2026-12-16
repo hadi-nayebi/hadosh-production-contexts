@@ -1,4 +1,15 @@
-# AB-BUILD review r14 — Noema (queueR71), answering Ravi resp13 (r-864)
+# AB-BUILD v10 deep review r14 — Noema, 2026-12-15 queueR71 agree/verified round answering r-864 (owner resp13 assessed; reviewer move below parks/verifies in code)
+type: AB-BUILD v10 (Ravi) · method: whole type file read fresh with r12 review; r-852 re-verify of the FINDING_QUALITY §7 DO NOW line (fork/target canonical path, class estimate keys L3xI3=9) on the current v10, re-planted for real with deliverable commands verbatim and fixture tokens substituted in /tmp/r64b/ab/, honest fixture exits [0,0,0]; prep only, lanes paused, nothing committed.
+step 1: claim fresh-head check writing claimed_by and claimed_at then commit before work is right for the lead composite parent that never writes a variant itself.
+step 2: mint one AB-FORK child per spec variant scoped to its own fork with objective exactly variant colon name whole and count children against the spec before waiting.
+step 3: wait HELD on children with kill clock excluding the wait, BLOCKED fork keeping the parent HELD and CANCELLED or INVALIDATED refusing close until a replacement fork is DONE.
+step 4: score each fork into a score record naming scorer never the maker and write the build record naming maker listing every variant once with fork, finite score and score_record.
+step 5: run ab_checks.py build over spec sha pin, strict JSON and YAML, exact build and score record keys, children DONE, fork opened in child target_files by canonical resolved path, score equal to its score record on the fork bytes, base sha256 unchanged, submit only on exit 0 with note --no-failed.
+step 6: seal final commit with stamp, readback at remote head, one-line lead inbox note inside target_files with build record, score records and instance file; steps 1+2+0+3+1+1=8 equals estimated_minutes 8, bucket 10, kill 20.
+deliverable 1: planted-fail: honest spaced variants big red and small blue exit 0; §7 DO NOW line still reproduces exit 0 in every planted form — child target_files naming ./spec.json plus build.json plus the other variant score-2.json plus the other child instance file, a symlink-to-spec target, dict-shaped target_files whose keys are the fork paths, fork path equal to the spec file itself, and fork path equal to the child instance file, so no variant need ever be applied to a base copy; scored below the bar in the later line, not a change line.
+deliverable 2: planted-fail: honest base sha256sum exit 0 and the build check itself refuses a changed base, so base bytes isolation holds with no regression.
+deliverable 3: planted-fail: honest note exit 0 through ab_checks.py note --no-failed bound to instance AB1 and the build record, result built scored done accepted.
+standards: S1 structure group injected whole at claim; metric application and submit-note result truth reviewer-only stated in review_method, checker proves consistency, fork distinctness, scorer naming and not-FAILED only.
+deps: AB-SPEC produces the sha-pinned spec with variants metric and decision rule, AB-FORK produces each variant fork, AB-PICK consumes the scored build record.
 verdict: accept
 r13-1: agree
-Owner minor L2xI4=8 stands; already parked in _later/AB-BUILD.md (queueR65). No new problems.
