@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0143-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70325.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-16 02:55 EST",
+  "enqueued_at": 1797405916.7204702
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2243-2245",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70137.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 02:55 EST (62028)",
+  "enqueued_at": 1797405917.78837
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0043A-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70231.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 02:55 EST (62028)",
+  "enqueued_at": 1797405918.8707254
+ },
+ {
+  "job_id": "TLDR-0220",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0210-resp.md",
+   "hq/lane_tldr/Context/20261216-0220-resp.md",
+   "hq/lane_tldr/Context/20261216-0220-resp.session.log",
+   "hq/team_ravi/context-20261216-0225__context__0225.md",
+   "jobs/ctx/TLDR-0220.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane responses 0210 late + 0220 accept landed, F1-F4 routed",
+  "enqueued_at": 1797405929.5386364
+ }
+]
