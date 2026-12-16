@@ -1,0 +1,14 @@
+session_id: testb-20261216-1320-e9e95b64
+13:20:58 step 0 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md (v11) + ls lane dir
+13:20:58 step 0 EXIT 0 previous TLDR 1317 unanswered (one wake), 1314 resp present
+13:21:06 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo)
+13:21:07 step 1 EXIT 0 fresh fetch
+13:21:07 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1320 --side ravi --claim
+13:21:31 step 2 EXIT 4 see wake output
+13:21:49 DECIDE exit 4 picked none, TLDR MINIMAL per body step 1
+13:21:49 step 3 RUN write TLDR 20261216-1320.md
+13:21:49 step 4 RUN OPS-LANE-TLDR v11 deliverable-1 check on TLDR
+13:21:49 step 5 RUN python3 plans/context/jobcommit.py TLDR-B1320 --files TLDR session-log --author ravi
+13:21:49 step 3 EXIT 0 TLDR written
+13:21:57 step 4 EXIT 0 deliverable-1 check
+13:22:01 step 5 EXIT pending jobcommit queued below

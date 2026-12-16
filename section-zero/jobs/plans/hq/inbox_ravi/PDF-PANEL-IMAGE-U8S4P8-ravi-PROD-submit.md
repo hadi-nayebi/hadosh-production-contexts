@@ -1,5 +1,4 @@
 instance: PDF-PANEL-IMAGE-U8S4P8-ravi-PROD
-result: BLOCKED step 2: P8.png 1920x1080 is gen2 evidence only, generated verbatim from P8.prompt.txt twice (gen1 0b41a7b1-1676-4673-ae20-7353331d27c2 bottom strip of 4 sub-panels, gen2 799824d0-05d9-432e-958a-c23f93ad3ea4 sphere top plus 3 inset sub-panels with Earth continents and a spaceship not in brief); viewed: collage split both times, no readable text/balloons/labels; skill forbids quiet re-prompt, prompt wording routed upstream
-image: plans/job_instances/PDF-PANEL-IMAGE-U8S4P8-ravi-PROD/P8.png
-provenance: plans/job_instances/PDF-PANEL-IMAGE-U8S4P8-ravi-PROD/P8.provenance.txt
-worker: Production-0840
+result: SUBMITTED P8.png 1920x1080 single full-frame dark void, one large glowing sphere filling frame seen from above, three neighborhoods of plain glowing tokens far apart on one continuous curved surface, three pairs visible at once (man beside woman, smaller brother beside sister, crowned king beside queen), one identical small glowing step arrow at each pair (3 arrows counted), no readable text/letters/numbers/balloons/collage split/insets/seam seen on viewing attempt 1 after reactivation
+image_sha: 7ee208af0e74677c42c966f2a8bb9037ff91e96a6805ffd7044dfa9bb7132afe
+prompt_sha: f75810af36181f92448bab984bc7ed9758487da65d23408ba09f88ac62159f04

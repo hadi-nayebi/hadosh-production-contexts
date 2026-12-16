@@ -1,2 +1,4 @@
 instance: PDF-PANEL-IMAGE-U12S3P7-ravi-PROD
-result: BLOCKED step 2 prompt input: 2 verbatim generations both collage-split (gen1 fbc9486e-0b94-4096-b870-cb49e18ad8ff bottom strip of 4 sub-panels plus right inset, gen2 573aee9e-d04e-4603-904e-7ddee4fb4f15 top panel plus 3 bottom sub-panels, kept as evidence P7.png 1920x1080); no text/balloons/labels, token row with threads and turning arrows present, skill collage-split seal BLOCKED route prompt upstream, never re-prompt; image_sha dd18bdb573275aa64ef98cc00cb24442e129a778e8fbdd8b9b5a8826d78d3679 prompt_sha 1b489749a2751e715c3ad2138b92e5dcb981a89b90bfe0c421d136865fec5e78
+result: SUBMITTED P7.png 1920x1080 dark void, single continuous scene row of 7 glowing word tokens deepening left to right, fine threads running back from each token to earlier tokens, each token arrow re-pointing, no readable text/letters/balloons/collage seam seen on viewing attempt 1; note instance source pins pre-fix shas while prompt fix landed upstream (prompt_sha d5723095 current file)
+image_sha: 662068bc17ff1dcfd5f1112ec0fcec5a2a0df2661497863a7a06f8a2f8f84b69
+prompt_sha: d5723095c1075d12ddad6f4362f927eff83b94cd7bdd191b71e38afc15748264
