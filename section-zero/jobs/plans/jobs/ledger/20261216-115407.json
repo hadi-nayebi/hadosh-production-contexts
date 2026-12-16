@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1146d",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U13S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U13S6-ravi-PROD.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 366,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint SEG-IMAGE U13S3+U13S6 ravi PROD claimable p10 (panels DONE); pipeline regen",
+  "enqueued_at": 1797439957.3257558
+ },
+ {
+  "job_id": "TLDR-1146e",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U13S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U13S6-ravi-PROD.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "readiness: SEG-IMAGE U13S3+U13S6 ravi claimable; pipeline regen",
+  "enqueued_at": 1797439973.2749915
+ },
+ {
+  "job_id": "TLDR-1146f",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U13S6-ravi-PROD.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mirror P13/P14 PNG bytes locally (fresh-git verified) so readiness releases SEG-IMAGE U13S6; pipeline regen",
+  "enqueued_at": 1797439987.8870447
+ },
+ {
+  "job_id": "SWEEP-1154",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1150-resp.md",
+   "hq/team_ravi/production-20261216-1151__production__1151.md",
+   "hq/team_ravi/testb-20261216-1150__testb__1150.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 18 drifted text files"
+ }
+]
