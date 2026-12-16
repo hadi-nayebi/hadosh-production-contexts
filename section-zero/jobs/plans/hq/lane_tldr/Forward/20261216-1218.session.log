@@ -1,0 +1,9 @@
+session_id: fwd1218-94c7420aa444
+RUN sync.py exit 0 head 0c00b3834012c8ec3ac4a25221789cae0b49b3a7 fetch 22 changed wanted of 103 changed vs 1209, rate remaining 4435, all five sync-set files present, jobcommit.py added to sync set
+DECIDE OPS-LANE-TLDR v11 at head (wake body said v10 PREPPED/DISABLED - followed fresh v11), OPS-LANE-RESPOND v9, lanes.noema.yaml Forward builder max_claimed 1; previous 1209 TLDR landed BLOCKED, 1209-resp missing (one wake, named not blocking), 1202-resp landed accept
+RUN grep CLAIMABLE full 364-instance set exit 0: zero CLAIMABLE; sole CLAIMED PDF-ASSEMBLE-U8-ravi-R5 side:ravi TestB-1216
+SKIP side:ravi claimed never pick; own BLOCKED PDF-ASSEMBLE-U8-noema-R5 not re-pickable, agent routes
+RUN lane_wake.py --lane Forward --worker Forward-1218 --side noema --claim exit 3 NONE claimable, running own none, blocked own PDF-ASSEMBLE-U8-noema-R5
+DECIDE picked none is mint-ahead gap leads own, claim nothing, MINIMAL TLDR queued TLDR-1218
+RUN OPS-LANE-TLDR v11 deliverable-1 check verbatim fills report_file=plans/hq/lane_tldr/Forward/20261216-1218.md lane=Forward exit 0
+RUN push TLDR+session log one commit fresh-head guard + readback byte-identical (see landed.json)
