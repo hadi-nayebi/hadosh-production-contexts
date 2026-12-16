@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U4S1P3-ravi-CAL
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PANEL-IMAGE panel P3 unit-04 S1 from PDF-SEG-DRAFT-U4S1-ravi-CAL; compare to approved U4 page 2 panel P3; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production):
   expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed
@@ -138,12 +138,21 @@ history:
 - 2026-12-16T20:01:17+00:00 CLAIMABLE->CLAIMED by TestB-1458
 - 2026-12-16T20:02:53+00:00 CLAIMED->RUNNING
 - 2026-12-16T20:02:53+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-ravi-CAL/P3.png
+- 2026-12-16T20:15:00+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T20:15:00+00:00 IN_REVIEW->DONE
 held_since: '2026-12-16T19:14:08+00:00'
 held_count: 1
 kill_at: '2026-12-16T20:11:17+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-ravi-CAL/P3.png
+reviewed_at: '2026-12-16T20:15:00+00:00'
+review_wait_minutes: 12.1
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'checks verbatim 3/3 exit 0; pixels sample 5 claims 0 wrong: speedboat above teal grid, houseboat below, tray on worktable, guide lines to centre rod, no readable text'
+  at: '2026-12-16T20:15:00+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
