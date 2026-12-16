@@ -1,0 +1,16 @@
+session_id: testb-1631-w-d43b0b37
+16:32:24 step 1 RUN read OPS-LANE-TLDR v11 + prev 1628 TLDR/resp pair
+16:32:24 step 1 EXIT 0 prev resp present, claim allowed
+16:32:24 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+16:32:27 step 2 EXIT 0 fresh git fetch
+16:32:31 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1631 --side ravi --claim
+16:32:46 step 3 EXIT 4 lane_wake output saved scratch/testb-1631-lane_wake.txt
+16:33:10 DECIDE picked none MINIMAL, empty Ravi queue is mint fault not worker choice
+16:33:10 step 4 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-1631.md
+16:33:10 step 4 EXIT 0 TLDR written
+16:33:18 step 5 RUN OPS-LANE-TLDR v11 deliverable-1 check on 20261216-1631.md
+16:33:18 step 5 EXIT 1 deliverable-1 check
+16:33:32 step 6 RUN OPS-LANE-TLDR v11 deliverable-1 check retry (front-matter parse fix)
+16:33:33 step 6 EXIT 0 deliverable-1 check
+16:33:43 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1631 "TestB 1631 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-1631.md plans/hq/lane_tldr/TestB/20261216-1631.session.log --author ravi
+16:33:45 step 7 EXIT 0 jobcommit TLDR-B1631

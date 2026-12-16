@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-B1631",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1631.md",
+   "hq/lane_tldr/TestB/20261216-1631.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1631 picked none exit4",
+  "enqueued_at": 1797456825.0876653
+ },
+ {
+  "job_id": "TLDR-1632",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1632.md",
+   "hq/lane_tldr/Context/20261216-1632.session.log",
+   "hq/lane_tldr/TestB/20261216-1631-resp.md",
+   "hq/lane_tldr/TestB/20261216-1631-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1632 lane TLDR picked none"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1631 idle",
+  "enqueued_at": 1797456827.5831735
+ },
+ {
+  "job_id": "TLDR-1632-resp",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1632-resp.md",
+   "hq/lane_tldr/Context/20261216-1632-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1632 lane response picked none",
+  "enqueued_at": 1797456850.2256207
+ },
+ {
+  "job_id": "TLDR-P1632",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1632.md",
+   "hq/lane_tldr/Production/20261216-1632.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1632 picked none exit4",
+  "enqueued_at": 1797456864.0751765
+ }
+]

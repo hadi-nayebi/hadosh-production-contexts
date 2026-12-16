@@ -1,0 +1,15 @@
+session_id: ctx-worker-20261216-1632-f3bfd654
+16:32:45 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo); read OPS-LANE-TLDR v11; previous 1629 TLDR+resp present
+16:32:47 step 1 EXIT 0 fresh git fetch; prev resp present
+16:32:47 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1632 --side ravi --claim
+16:33:01 step 2 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED ASSET-PLAN-U3-noema-R13: side noema != ravi SKIPPED ASSET-PLAN-U1-noema-R11: side noema != ravi SKIPPED ASSET-PLAN-U4-noema-R14: side noema != ravi SKIPPED PDF-LEGIBILITY-U13-noema-
+16:33:16 DECIDE picked none: lane_wake exit 4, all 19 candidates side noema != ravi, previous 1629 has paired resp
+16:33:17 step 3 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1632.md
+16:33:17 step 3 EXIT 0 TLDR written
+16:33:24 step 4 RUN python3 deliverable checks 0+1 from OPS-LANE-TLDR v11 on 20261216-1632.md
+16:33:24 step 4 EXIT 1 both deliverable checks
+16:33:36 DECIDE step 4 exit 1 was worker check-extraction script bug (front-matter split on --- inside check), not TLDR; fix extraction and rerun, update session counts to RUN 6 DECIDE 2
+16:33:36 step 4 RUN python3 deliverable checks 0+1 from OPS-LANE-TLDR v11 on 20261216-1632.md (rerun)
+16:33:36 step 4 EXIT 0 both deliverable checks exit 0
+16:33:46 step 5 RUN python3 plans/context/jobcommit.py TLDR-1632 "Context 1632 lane TLDR picked none" --files plans/hq/lane_tldr/Context/20261216-1632.md plans/hq/lane_tldr/Context/20261216-1632.session.log --author ravi
+16:33:47 step 5 EXIT 0 jobcommit TLDR-1632 queued
