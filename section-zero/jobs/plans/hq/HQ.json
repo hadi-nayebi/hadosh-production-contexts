@@ -8174,6 +8174,10 @@
 {"id": "exec-lane-20261216-1655-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1655 accepted; resp plans/hq/lane_tldr/Execute/20261216-1655-resp.md", "at": "2026-12-16 17:04 EST"},
 {"id": "exec-lane-20261216-1704-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1704 accepted; resp plans/hq/lane_tldr/Execute/20261216-1704-resp.md", "at": "2026-12-16 17:12 EST"},
 {"id": "exec-lane-20261216-1710-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1710 accepted; resp plans/hq/lane_tldr/Execute/20261216-1710-resp.md", "at": "2026-12-16 17:17 EST"},
-{"id": "exec-lane-20261216-1716-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1716 accepted; resp plans/hq/lane_tldr/Execute/20261216-1716-resp.md", "at": "2026-12-16 17:26 EST"}
+{"id": "exec-lane-20261216-1716-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1716 accepted; resp plans/hq/lane_tldr/Execute/20261216-1716-resp.md", "at": "2026-12-16 17:26 EST"},
+{"id": "ctx-lane-20261216-1717-resp", "lane": "Context", "tldr": "20261216-1717", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:picker] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-1717-resp.md", "at": "2026-12-16 17:19 EST"},
+{"id": "ctx-lane-20261216-1720-resp", "lane": "Context", "tldr": "20261216-1720", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:mint] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-1720-resp.md", "at": "2026-12-16 17:21 EST"},
+{"id": "ctx-lane-20261216-1723-resp", "lane": "Context", "tldr": "20261216-1723", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:mint] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-1723-resp.md", "at": "2026-12-16 17:24 EST"},
+{"id": "ctx-lane-20261216-1726-resp", "lane": "Context", "tldr": "20261216-1726", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 F2 [L:mint] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-1726-resp.md", "at": "2026-12-16 17:27 EST"}
 ]
 }

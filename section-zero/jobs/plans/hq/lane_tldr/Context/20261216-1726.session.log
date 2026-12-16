@@ -1,0 +1,8 @@
+session_id: ctx-worker-20261216-1726-a1
+17:26:43 step 0 RUN date; ls prev TLDR+resp; git fetch muse/sz-jobs depth1500
+17:26:45 step 0 EXIT 0 prev pair present, fetch attempted
+17:26:49 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1726 --side ravi --claim
+17:27:06 step 1 EXIT 4 lane_wake output captured in run
+17:27:19 DECIDE picked none exit4 all 5 side noema plus duplicate-key WARNs, write MINIMAL TLDR none/none stamps
+17:27:19 step 2 RUN python3 plans/context/jobcommit.py TLDR-1726 Context-1726-picked-none --files plans/hq/lane_tldr/Context/20261216-1726.md plans/hq/lane_tldr/Context/20261216-1726.session.log --author ravi
+17:27:19 step 2 EXIT 0 TLDR queued via jobcommit TLDR-1726
