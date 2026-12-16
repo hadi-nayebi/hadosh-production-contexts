@@ -1,0 +1,36 @@
+session_id: testb-worker-20261216-0455-52114450
+04:55:56 DECIDE stamp 0455 from scheduled_for 04:55:40, worker TestB-0455
+04:55:56 step 0 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+04:55:57 step 0 EXIT 0
+04:55:57 step 0b RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+04:55:57 step 0b EXIT 0
+04:56:05 step 1 RUN ls -t plans/hq/lane_tldr/TestB/
+04:56:05 step 1 EXIT 0
+04:56:08 DECIDE previous TLDR 0452 has resp, claim via picker only
+04:56:08 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0455 --side ravi --claim
+04:56:11 step 2 EXIT 0
+04:56:16 step 3 RUN cat plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-PROD.md
+04:56:16 step 3 EXIT 0
+04:56:21 step 4 RUN cat plans/job_instances/PDF-SEG-CONTEXT-U11S2-ravi-PROD/context_pack.md
+04:56:21 step 4 EXIT 0
+04:56:26 DECIDE claims copy transcript/segments wording only, no visual note invented (transcript has none for B057/B058), no lookahead
+04:56:26 step 5 RUN git -C /home/hatch/workspace/section-zero/repo ls-tree FETCH_HEAD section-zero/jobs/plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json section-zero/jobs/plans/context/units/unit-06/TRANSCRIPT_LOCKED.md section-zero/jobs/plans/context/STANDARDS.draft.json
+04:56:26 step 5 EXIT 128
+04:56:33 step 5b RUN git -C /home/hatch/workspace/section-zero/repo branch -a
+04:56:33 step 5b EXIT 0
+04:56:39 step 5c RUN git -C /home/hatch/workspace/section-zero/repo fetch --depth 1500 origin muse/sz-jobs
+04:56:40 step 5c EXIT 0
+04:56:57 step 6 RUN write context_pack.md + submit note cite fb92d4af203ec04cde0ecd58af5b2373a781470e
+04:56:57 step 6 EXIT 0 pack + submit note written
+04:57:05 step 7 RUN 2 instance deliverable checks verbatim from front matter
+04:57:05 step 7 EXIT 1 context cite-root unprovisioned as 0452 F1; note PASS (see step 8 rerun)
+04:57:05 DECIDE provision SZ_GIT_ROOT to fetched repo mirror and rerun verbatim, lane provisioning checker names
+04:57:05 step 8 RUN SZ_GIT_ROOT=~/workspace/section-zero/repo 2 instance deliverable checks verbatim
+04:57:05 step 8 EXIT 0 checks context PASS Purpose 1, note PASS, 2/2 with SZ_GIT_ROOT
+04:57:10 step 9 RUN python3 plans/core/jobs/jobs.py state PDF-SEG-CONTEXT-U6S1-ravi-PROD SUBMITTED --note context pack unit-06 S1 written, checks 2/2 with SZ_GIT_ROOT provisioned
+04:57:10 step 9 EXIT 0
+04:57:33 DECIDE jobcommit id TLDR-0455b not TLDR-B0455 because OPS-LANE-TLDR v10 commit regex refuses B form (0452 precedent F2)
+04:57:33 step 10 RUN write TLDR 20261216-0455.md + OPS-LANE-TLDR v10 checks
+04:57:40 step 10 EXIT 0 TLDR written; OPS-LANE-TLDR v10 checks tldr 0 instance 0; total 4/4
+04:57:40 step 11 RUN python3 plans/context/jobcommit.py TLDR-0455b TestB 0455 PDF-SEG-CONTEXT-U6S1-ravi-PROD SUBMITTED --files plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-PROD.md plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-PROD/context_pack.md plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U6S1-ravi-PROD-submit.md plans/hq/lane_tldr/TestB/20261216-0455.md plans/hq/lane_tldr/TestB/20261216-0455.session.log --author ravi
+04:57:40 step 11 EXIT 0

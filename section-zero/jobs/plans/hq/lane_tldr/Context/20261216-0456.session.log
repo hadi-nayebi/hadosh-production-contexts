@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261216-0456-a1
+04:56:21 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md; read previous TLDR+resp 20261216-0453
+04:56:21 step 1 EXIT 0 OPS-LANE-TLDR v10; previous 0453 resp present accept
+04:56:26 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+04:56:33 step 2 EXIT 0 fetched 8f227bc7c56e
+04:56:33 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0456 --side ravi --claim
+04:56:40 step 3 EXIT 0 claimed PDF-SEG-CONTEXT-U8S1-ravi-PROD v12
+04:56:40 step 4 RUN read history files + instance + type v12
+04:56:47 step 4 EXIT 0 history read
+04:56:47 step 5 RUN read instance U8S1 + segments + transcript + example pack U12S1
+04:56:51 step 5 EXIT 0 sources read S1 B079.1 B079.2 panels P1 P2
+04:56:51 step 6 RUN verify source blobs at FETCH_HEAD vs pinned shas
+04:57:05 step 6 EXIT 0 blobs match pinned at FETCH_HEAD fb92d4af203ec04cde0ecd58af5b2373a781470e
+04:57:05 DECIDE cite all claims at FETCH_HEAD fb92d4af203ec04cde0ecd58af5b2373a781470e where blobs match pinned; verbatim/close paraphrase per _later; no lookahead per skill
+04:57:05 step 7 RUN write context_pack.md + submit note
+04:57:05 step 7 EXIT 0 pack+note written 12 claims purpose 1
+04:57:10 step 8 RUN deliverable checks pdf_checks context SZ_GIT_ROOT=mirror + note check
+04:57:16 step 8 EXIT 0/0 context PASS note PASS
+04:57:16 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U8S1-ravi-PROD --output plans/job_instances/PDF-SEG-CONTEXT-U8S1-ravi-PROD/context_pack.md
+04:57:29 step 9 EXIT 0 seal SUBMITTED own 0.7
+04:57:29 step 10 RUN write TLDR + jobcommit TLDR-0456 --author ravi
+04:57:36 step 10 EXIT 0 jobcommit TLDR-0456 queued 5 files
