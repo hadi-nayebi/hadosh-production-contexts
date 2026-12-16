@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-2218m",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-907.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "answer n-1962",
+  "enqueued_at": 1797391005.3819234
+ },
+ {
+  "job_id": "TLDR-2214b",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-SEGMENT.fix.v16.lock",
+   "job_types/_reviews/PDF-SEGMENT-ravi-resp16.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEGMENT resp16 canonical fixed line for r16-1 (v16 ab_existing refuse, plant grep count 4 exit 0); no version bump, round 3 runs v16",
+  "enqueued_at": 1797391043.1848419
+ },
+ {
+  "job_id": "SWEEP-2218",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-2214-2__liaison__2214.md",
+   "hq/team_ravi/liaison-20261215-2214__liaison__2214.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

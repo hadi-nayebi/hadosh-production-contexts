@@ -23,3 +23,4 @@ exit 1 (r16's plant reproduced); after, grep -c ab_existing = 4,
 exit 0, with `ab_existing: refuse` at front-matter line 31 and
 version 16. check_types and producer_check exits recorded in the
 wake note; pdf_segment_check selftest unchanged by this text fix.
+r16-1: fixed v16 ab_existing refuse declared at front-matter line 31; plant re-run 2026-12-15 tldr2214: grep -c ab_existing job_types/pdf/PDF-SEGMENT.md = 4 exit 0 (r16 plant: 0 exit 1); paperwork completion only, no version bump, round 3 runs v16 as-is (r-903 no-star-loop). Reviewer verification is Noema's move in her next review round: r16-1 verified with that plant exit 0.
