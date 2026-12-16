@@ -1,0 +1,123 @@
+[
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "TLDR-P1514",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1514.md",
+   "hq/lane_tldr/Production/20261216-1514.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1514 picked none exit 4",
+  "enqueued_at": 1797452132.215049
+ },
+ {
+  "job_id": "LIAISON-1513",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-1515-2__liaison__1515.md",
+   "hq/team_ravi/liaison-20261216-1515__liaison__1515.md",
+   "jobs/ctx/LIAISON-1513.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 1513 audit 22/0 n-2217 brief",
+  "enqueued_at": 1797452136.1875358
+ },
+ {
+  "job_id": "TLDR-B1510",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1510-resp.md",
+   "hq/lane_tldr/TestB/20261216-1510-resp.session.log",
+   "job_types/_skills/ASSET-PLAN.skill.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1510 response accept",
+  "enqueued_at": 1797452145.0763829
+ },
+ {
+  "job_id": "TLDR-1512a",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U1-ravi-R16.md",
+   "job_instances/ASSET-PLAN-U5-ravi-R15.md",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 407,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint ASSET-PLAN ravi R15 U5 + R16 U1 CLAIMABLE (ravi-builder 0 claimable), land CAL4 panel_ids.txt, D37 Noema view logged",
+  "enqueued_at": 1797452157.6012285
+ },
+ {
+  "job_id": "TLDR-1514",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1510-resp.md",
+   "hq/lane_tldr/TestB/20261216-1510-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1510 asset plan",
+  "enqueued_at": 1797452162.643755
+ },
+ {
+  "job_id": "TLDR-1512b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1151.lock",
+   "hq/inbox_ravi/r-1151.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1151 answering n-2217",
+  "enqueued_at": 1797452177.6583183
+ }
+]
