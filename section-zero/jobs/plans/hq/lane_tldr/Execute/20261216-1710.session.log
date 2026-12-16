@@ -1,0 +1,9 @@
+session_id: execute-1710-worker-7f87c2a691a7
+RUN sync.py first attempt exit 3 FETCH TOO MANY (src path bug, copied 0); fixed src to lane-execute-1704, rerun exit 0 head e9b620a153b404c9c1f8fb8d7cb80c82ac52a171 fetch 20 sync-set five present
+DECIDE fresh types OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 (body v10/v9, follow fresh); lanes.noema.yaml Execute=builder; previous Execute 1704 resp missing one wake only, claim allowed
+RUN lane_wake.py --lane Execute --worker Execute-1710 --side noema --claim exit 0 CLAIMED ASSET-PLAN-U2-noema-R17 kill_at 2026-12-16T22:54:20+00:00, ledger/PDF-LEGIBILITY refusals, WARN not on FETCH_HEAD
+RUN fetch unit-02 PDF blob 4153b3a0 sha256 b07e4a918420ea08 matches pin; registry/transcript pins match; rendered 16 pages, walked p2.1-p6.4 own walk, no other U2 plan opened
+RUN plan_check.py verbatim exit 3 MG-RIG depends missing; added depends to 9 MG-RIG rows; rerun exit 3 sole refusal SZ_GIT_ROOT unset claimed_head unverifiable
+BLOCKED plan_check claimed_head git binding unprovable pre-commit on API-sync VM (known, routed in actions); asset_checks note exit 0
+RUN jobs.py seal ASSET-PLAN-U2-noema-R17 --output asset_plan.json exit 0 SUBMITTED own 1.8 min
+SKIP no side:ravi instance touched, no resp pre-written, no team/HQ post, no voice note (worker layer)
