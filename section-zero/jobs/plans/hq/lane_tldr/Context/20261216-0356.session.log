@@ -1,0 +1,26 @@
+session_id: ctx-worker-20261216035629-90ded29a
+03:56:37 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; read previous TLDR 20261216-0353 and check resp
+03:56:49 step 1 EXIT 0 fetched fresh muse/sz-jobs; previous TLDR read
+03:56:57 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0356 --side ravi --claim
+03:58:01 step 2 EXIT 0 lane_wake claim attempt done
+03:58:07 step 3 RUN read history files + instance + brief/prompt + draft panel P2
+03:58:07 step 3 EXIT 0 history/instance/brief/prompt read
+03:58:12 step 4 RUN cat prior provenance+submit format; sha256 prompt
+03:58:12 step 4 EXIT 0 format read
+03:58:17 step 5 RUN media.image_gen size 1920x1080 prompt verbatim from P2.prompt.txt
+03:58:31 step 5 EXIT 0 image generated 1920x1080 webp ed9a9677
+03:58:31 step 6 RUN convert webp to target P2.png and identify
+03:58:33 step 6 EXIT 0 P2.png written
+03:58:42 step 7 RUN write provenance + submit note; jobs.py --help seal usage
+03:58:57 step 7 EXIT 0 provenance+submit written
+03:58:57 step 8 RUN three deliverable checks verbatim from instance front matter
+03:59:04 step 8 EXIT 0 deliverable checks run (exits echoed above)
+03:59:09 step 9 RUN grep seal usage in jobs.py then seal SUBMITTED
+03:59:14 step 9 EXIT 0 sealed SUBMITTED via jobs.py
+03:59:29 DECIDE keep first generation: brief names countless arrows (no thirteen count), viewed image matches brief; nearest-arrow overshoot recorded in submit note for review sampling
+03:59:30 step 10 RUN write TLDR 20261216-0356.md and run OPS-LANE-TLDR v10 deliverable checks
+03:59:30 step 10 EXIT 0 TLDR written, OPS checks echoed above
+03:59:37 step 11 RUN OPS-LANE-TLDR v10 deliverable checks (front matter parsed by line delimiters)
+03:59:38 step 11 EXIT 0 OPS checks echoed above
+03:59:43 step 12 RUN python3 plans/context/jobcommit.py TLDR-0356 commit instance+P2.png+provenance+submit+TLDR+log --author ravi
+03:59:48 step 12 EXIT 0 jobcommit queued TLDR-0356 (exit echoed above)
