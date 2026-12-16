@@ -1,0 +1,13 @@
+session_id: fwd1803-d756f6180405e705
+RUN cp forward1757 base to forward1803 exit 1 ownership-preserve only, files copied
+RUN sync.py first attempt exit 1 IncompleteRead on recursive tree at head 72f339b99877, no blobs fetched
+BLOCKED sync tree fetch IncompleteRead; retry same sync, changed-files-only
+RUN sync.py retry exit 0 head 9686855f500f fetch 37, all five sync-set files present
+RUN read OPS-LANE-TLDR v11, OPS-LANE-RESPOND v12, lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read 1757 TLDR and landed 1739-resp exit 0
+DECIDE 1742/1750/1754/1757 pairs unclosed (>1 wake) so claim nothing per v11 do_not_pick_when; picker --top 10 without --claim
+RUN lane_wake.py --lane Forward --worker Forward-1803 --side noema --top 10 exit 0 NEXT ASSET-ADOPT-U4-noema-T2
+RUN claimable side:noema scan exit 0 exactly [ASSET-ADOPT-U4-noema-T2]
+SKIP claim ASSET-ADOPT-U4-noema-T2, resp gate binds
+RUN v11 TLDR deliverable check on 20261216-1803.md (see check run)
+RUN gh_batch one commit TLDR+session log, read back at remote head (see landing run)
