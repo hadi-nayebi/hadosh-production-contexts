@@ -72,7 +72,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S4-ravi-PROD
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-CONTEXT context pack unit-08 S4 (beats B080 B080.1 B082.1) from graduated PDF-SEGMENT U8 production output PDF-SEGMENT-U8-ravi-PROD; production run (Hadi 03:13 D21: graduated type, all
   remaining instances for this video minted; one run, side-chat agent review, no both-sides cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -127,12 +127,21 @@ history:
 - 2026-12-16T10:46:27+00:00 CLAIMABLE->CLAIMED by Production-0545
 - 2026-12-16T10:47:56+00:00 CLAIMED->RUNNING
 - 2026-12-16T10:47:56+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U8S4-ravi-PROD/context_pack.md
+- 2026-12-16T11:03:40+00:00 SUBMITTED->IN_REVIEW by watchdog0553-noema
+- 2026-12-16T11:03:40+00:00 IN_REVIEW->DONE
 held_since: '2026-12-16T10:34:32+00:00'
 held_count: 1
 kill_at: '2026-12-16T11:06:27+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U8S4-ravi-PROD/context_pack.md
+reviewed_at: '2026-12-16T11:03:40+00:00'
+review_wait_minutes: 15.7
+review:
+  by: watchdog0553-noema
+  verdict: 'yes'
+  evidence: pack purpose=1, all cites in head tree, narration quotes verbatim in locked transcript (sample>5, 0 wrong); pdf_checks root unprovisioned no-clone, cite check via tree
+  at: '2026-12-16T11:03:40+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
