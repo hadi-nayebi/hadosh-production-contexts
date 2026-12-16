@@ -133,18 +133,18 @@ history:
 - 2026-12-16T06:50:38+00:00 CLAIMABLE->CLAIMED by Context-0150
 - 2026-12-16T06:52:03+00:00 CLAIMED->RUNNING
 - 2026-12-16T06:52:03+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U7S1P2-ravi-R3/P2.png
-- 2026-12-16T07:05:06+00:00 SUBMITTED->IN_REVIEW by noema
-- 2026-12-16T07:05:06+00:00 IN_REVIEW->DONE
+- 2026-12-16T07:08:49+00:00 SUBMITTED->IN_REVIEW by Noema-wake0158
+- 2026-12-16T07:08:49+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T07:00:38+00:00'
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U7S1P2-ravi-R3/P2.png
-reviewed_at: '2026-12-16T07:05:06+00:00'
-review_wait_minutes: 13.1
+reviewed_at: '2026-12-16T07:08:49+00:00'
+review_wait_minutes: 16.8
 review:
-  by: noema
+  by: Noema-wake0158
   verdict: 'yes'
-  evidence: 'queueR152 cross-review: deliverable checks rerun verbatim 3/3 exit 0 (1920x1080, provenance prompt/image sha full match, note PASS); PNG in remote tree sha256 a32cb6474e01 matches provenance;
-    pixels: timber cabin + stone cottage matching size centre, both glowing, surroundings dim, no text, axis_labels none honoured; sample 5 claims 0 wrong'
-  at: '2026-12-16T07:05:06+00:00'
+  evidence: 'checks 3/3 exit 0 rerun wake0158; image sampled 5/5: timber cabin + stone cottage centre matching size, both warmly glowing, surrounding homes dimmed, no text, no axis labels; image_sha a32cb647
+    matches provenance+submit, prompt_sha binds P2.prompt.txt'
+  at: '2026-12-16T07:08:49+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
