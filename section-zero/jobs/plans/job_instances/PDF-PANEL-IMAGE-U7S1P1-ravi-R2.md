@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U7S1P1-ravi-R2
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PANEL-IMAGE round 2 (star 2/5): panel P1 image for Unit 7 S1 from DONE PDF-SEG-DRAFT-U7S1-ravi-R4 draft v14 (no-text/no-axis-label prompt), same canonical input both sides; Ravi side minted
   pending by Noema main queueR135 under unit-of-five frame (gate DRAFT R4 DONE both sides met, n-2010/r-939), lane picks'
@@ -123,8 +123,16 @@ history:
 - 2026-12-16T06:20:35+00:00 CLAIMABLE->CLAIMED by Context-0120
 - 2026-12-16T06:22:11+00:00 CLAIMED->RUNNING
 - 2026-12-16T06:22:11+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U7S1P1-ravi-R2/P1.png
+- 2026-12-16T06:26:10+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T06:26:10+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T06:30:35+00:00'
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U7S1P1-ravi-R2/P1.png
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'wake0123 cross-review at head 02c8d381: deliverable checks verbatim exit 0 (dims 1920x1080, content, still-ext, prompt_sha+image_sha record-sha-full, provenance 5 keys); image viewed in pixels,
+    sample 5 brief claims 0/5 wrong (house arrow tip foreground, flat local map plane, varied homes spread across plane, two unlabelled axes, warm light and no text/labels/balloons)'
+  at: '2026-12-16T06:26:10+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
