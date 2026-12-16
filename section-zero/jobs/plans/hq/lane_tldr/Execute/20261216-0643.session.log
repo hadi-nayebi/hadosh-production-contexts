@@ -1,0 +1,10 @@
+session_id: execute-0643-bd266a636001ed2a
+RUN sync fresh head 912b4f553232f0c8ce52f60d467c2ebcefaac7cf fetch 6 exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes.noema.yaml Execute=builder exit 0
+RUN previous TLDR at head 20261216-0616 with -resp landed; 0624/0628 local-only (GitHub 403) exit 0
+DECIDE land owed 0624 P2 + 0628 TLDR before any new pick; P2 verified CLAIMABLE unclaimed at head
+RUN push_owed.py 8 files commit f0e0a9368595dda681701d3a7bb7f15d0114bfc5 patch 200 readback 8/8 identical exit 0
+RUN sync-set five files present, HQ.json valid JSON exit 0
+DECIDE claim nothing: 0624/0628 resp still missing, more than one wake since 0624, do_not_pick_when bars picking
+SKIP lane_wake --claim (barred by missing resp)
+BLOCKED none
