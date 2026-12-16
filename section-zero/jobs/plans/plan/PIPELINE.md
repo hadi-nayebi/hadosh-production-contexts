@@ -1,17 +1,22 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T18:31:52Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T18:35:05Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 399: BLOCKED 1, CLAIMABLE 3, CLAIMED 1, DONE 354, HELD 10, INVALIDATED 17, KILLED 1, PENDING 1, REJECTED 6, SUBMITTED 5. Claimable now 3 (ravi/production 1, ravi/test 2); awaiting cross-review 5.
+Instances 401: BLOCKED 1, CLAIMABLE 4, CLAIMED 1, DONE 357, HELD 10, INVALIDATED 17, KILLED 1, REJECTED 6, SUBMITTED 4. Claimable now 4 (noema/test 2, ravi/test 2); awaiting cross-review 4.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
-TEST SLOTS OPEN: 1 (non-TLDR types in testing 2/3, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped) — MINT FAULT: refill from NEXT-TO-TEST this run
-MINT-AHEAD THIN (<2 open test instances): ASSET-PLAN 1
+TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
+MINT-AHEAD OK (every non-TLDR testing type has >=2 open test instances)
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-PLAN v20 stars 0/5 | CLAIMED 1, DONE 6, PENDING 1
-  - ASSET-PLAN-U5-ravi-R4 CLAIMED
-- OPS-LANE-RESPOND v9 stars 0/5 | no instances
+- ASSET-PLAN v20 stars 0/5 | CLAIMABLE 1, CLAIMED 1, DONE 6, SUBMITTED 1
+  - ASSET-PLAN-U4-ravi-R5 CLAIMED
+  - ASSET-PLAN-U5-noema-R4 CLAIMABLE
+  - ASSET-PLAN-U5-ravi-R4 SUBMITTED
+- OPS-LANE-RESPOND v10 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
+- PDF-ASSEMBLE v12 stars 4/5 post-star versions [12] | CLAIMABLE 1, DONE 10, SUBMITTED 1
+  - PDF-ASSEMBLE-U13-noema-R6 CLAIMABLE
+  - PDF-ASSEMBLE-U13-ravi-R6 SUBMITTED
 - PDF-LEGIBILITY v12 stars 0/5 | BLOCKED 1, CLAIMABLE 2, DONE 6, HELD 2, INVALIDATED 4, KILLED 1, SUBMITTED 2
   - PDF-LEGIBILITY-U1-ravi-CAL1 CLAIMABLE
   - PDF-LEGIBILITY-U10-noema-R1 SUBMITTED
@@ -22,13 +27,9 @@ MINT-AHEAD THIN (<2 open test instances): ASSET-PLAN 1
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-ASSEMBLE v12 stars 5/5 post-star versions [12] | no instances
 - PDF-PANEL-IMAGE v8 stars 5/5 | DONE 113, REJECTED 2
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 47, INVALIDATED 2
-- PDF-SEG-DRAFT v15 stars 5/5 | CLAIMABLE 1, DONE 45, INVALIDATED 1, SUBMITTED 2
-  - PDF-SEG-DRAFT-U7S2-ravi-PROD SUBMITTED
-  - PDF-SEG-DRAFT-U7S3-ravi-PROD SUBMITTED
-  - PDF-SEG-DRAFT-U7S4-ravi-PROD CLAIMABLE
+- PDF-SEG-DRAFT v15 stars 5/5 | DONE 48, INVALIDATED 1
 - PDF-SEG-IMAGE v11 stars 5/5 | DONE 42, INVALIDATED 3
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 
