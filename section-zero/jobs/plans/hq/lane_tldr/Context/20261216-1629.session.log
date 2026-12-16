@@ -1,0 +1,15 @@
+session_id: ctx-worker-20261216-1629-e9a8480d
+16:29:49 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo)
+16:29:50 step 1 EXIT 0 fresh git fetch
+16:29:54 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1629 --side ravi --claim
+16:30:07 step 2 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED ASSET-PLAN-U3-noema-R13: side noema != ravi SKIPPED ASSET-PLAN-U1-noema-R11: side
+16:30:18 DECIDE picked none: lane_wake exit 4, all 19 candidates side noema != ravi, previous 1626 has paired resp
+16:30:18 step 3 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1629.md
+16:30:18 step 3 EXIT 0 TLDR written
+16:30:24 step 4 RUN python3 TLDR deliverable-1 check from OPS-LANE-TLDR v11 on 20261216-1629.md
+16:30:24 step 4 EXIT 1 TLDR deliverable-1 check
+16:30:44 DECIDE step 4 exit 1 was worker check-extraction script bug (regex), not TLDR; rerun deliverable checks directly
+16:30:44 step 4 RUN python3 deliverable checks 0+1 from OPS-LANE-TLDR v11 on 20261216-1629.md (rerun)
+16:30:44 step 4 EXIT 0 both deliverable checks exit 0
+16:30:51 step 5 RUN python3 plans/context/jobcommit.py TLDR-1629 "Context 1629 lane TLDR picked none" --files plans/hq/lane_tldr/Context/20261216-1629.md plans/hq/lane_tldr/Context/20261216-1629.session.log --author ravi
+16:30:52 step 5 EXIT 0 jobcommit TLDR-1629 queued

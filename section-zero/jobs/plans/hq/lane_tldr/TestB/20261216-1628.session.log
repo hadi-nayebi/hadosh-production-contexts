@@ -1,0 +1,13 @@
+session_id: testb-1628-w-3763675f
+16:30:02 step 1 RUN read OPS-LANE-TLDR v11 + prev 1625 TLDR (resp pending, one wake) + 1622 pair
+16:30:02 step 1 EXIT 0 prev resp missing one wake only, claim allowed
+16:30:02 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+16:30:04 step 2 EXIT 0 fresh git fetched
+16:30:13 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1628 --side ravi --claim
+16:30:47 step 3 EXIT 4 NONE claimable, 22 candidates SKIPPED side noema != ravi, blocked own PDF-FRESH-CHECK-U8-ravi-R1
+16:30:47 DECIDE picked none MINIMAL, empty Ravi queue is mint fault not worker choice
+16:30:47 step 4 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-1628.md
+16:30:47 step 4 EXIT 0 TLDR written
+16:30:54 step 5 RUN python3 plans/context/jobcommit.py TLDR-B1628 "TestB 1628 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-1628.md plans/hq/lane_tldr/TestB/20261216-1628.session.log --author ravi
+16:31:05 step 3 EXIT 4 corrected skipped count 21 (grep ^SKIPPED)
+16:31:05 step 5 EXIT 0 QUEUED TLDR-B1628 depth 4, requeue after count fix
