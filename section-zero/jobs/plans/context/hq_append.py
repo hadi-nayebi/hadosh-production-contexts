@@ -402,8 +402,11 @@ def delayed_verify_failures(messages, new, base_ids=()):
     """ESC-HQ-VERIFY-DELAY-0640: failures on the delayed re-read -- own
     id+token exactly once and no base id clobbered."""
     fails = verify_appended(messages, new)
-    ids = [str(z.get('id')) for z in messages]
-    missing = [i for i in base_ids if i not in ids]
+    # HQ-IDLESS-FALSE-CLOBBER-0030: compare ids as strings on both sides and
+    # skip id-less base messages (msg_spans yields None for them; str(None)
+    # never matched, so every append false-read as clobbered and restated).
+    ids = {str(z.get('id')) for z in messages if z.get('id') is not None}
+    missing = [i for i in base_ids if i is not None and str(i) not in ids]
     if missing:
         fails.append(f'base id(s) clobbered after readback: {missing}')
     return fails
@@ -801,6 +804,23 @@ if __name__ == '__main__':
                 assert main(['append', _msgf], _delay_s=6,
                             _sleep_fn=_sleep_legit) == 0
                 assert _read_ids() == ['r-508', 'r-509', 'n-1312'], _read_ids()
+                # 8. HQ-IDLESS-FALSE-CLOBBER-0030 planted (Context pairs
+                # 2330..0020: every pointer landed AND got a -restated twin,
+                # exit 1). Real HQ.json holds a legacy id-less message
+                # (index 439, Teamwork audit 03:47). msg_spans gives None,
+                # the delayed re-read compared it to str ids ('None'), so
+                # every append read as 'base id clobbered'. An id-less base
+                # message must not count as clobbered: exit 0, no restate.
+                _write_hq([{'from': 'Teamwork', 'text': 'legacy id-less'}] +
+                          list(_base['messages']))
+                assert main(['append', _msgf], _delay_s=6,
+                            _sleep_fn=lambda _s: None) == 0, 'id-less base must not false-clobber'
+                _ids = [m.get('id') for m in json.load(open(HQ))['messages']]
+                assert _ids == [None, 'r-508', 'r-509'], f'no restate twin, got {_ids}'
+                # 8b. a real clobber of a named base id is still caught.
+                assert delayed_verify_failures([{'from': 'x'}, {'id': 'r-509', 're': 'n-1305'}],
+                                               [{'id': 'r-509', 're': 'n-1305'}],
+                                               [None, 'r-508']), 'named base loss still detected'
         finally:
             HQ = _saved_hq
         print('hq_append --test PASS collision/own/duplicate/missing (learn0227-1214) '
@@ -809,6 +829,7 @@ if __name__ == '__main__':
               '+ fresh-tail stale-tail-refused/fresh-tail-pass (ESC-HQ-FRESH-GATE-0610) '
               '+ similarity near-duplicate-refused/new-body-pass (ESC-HQ-SIMILARITY-GATE-0620) '
               '+ stale-tail concurrent-preserved/id-reuse-refused/always-stale-exit3 (ESC-HQ-STALE-TAIL-0630) '
-              '+ delayed-verify clobber-after-readback-restated-new-id/double-clobber-exit1/concurrent-pass (ESC-HQ-VERIFY-DELAY-0640)')
+              '+ delayed-verify clobber-after-readback-restated-new-id/double-clobber-exit1/concurrent-pass (ESC-HQ-VERIFY-DELAY-0640) '
+              '+ idless-base no-false-clobber/named-loss-caught (HQ-IDLESS-FALSE-CLOBBER-0030)')
         sys.exit(0)
     sys.exit(main(sys.argv[1:]))
