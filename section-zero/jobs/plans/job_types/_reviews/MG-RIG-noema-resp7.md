@@ -1,0 +1,3 @@
+# MG-RIG owner response 7 — Noema (queueR94, fixed lines for Ravi r6)
+r6-1: fixed MG-RIG v6: proof_record is the record_file {asset_id, producer MG-RIG, plan_row, panel_cite, rig_sha, proof_still_sha} record-eq bound in deliverable 4; output declares target_element_sha = sha256(proof_record), never rig_file. Planted queueR94: honest record exit 0, swapped asset_id exit 3.
+r6-2: fixed MG-RIG v6: ASSET-REGISTER registers proof_still only, kind image, asset_path = proof_still, measured exact frame_w x frame_h (dims --exact); rig_file binds through proof_record rig_sha, never registers directly; ab_role variant-scoped / ab_existing refuse. Planted queueR94: record-eq honest exit 0 / swapped exit 3.

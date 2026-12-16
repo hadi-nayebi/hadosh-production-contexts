@@ -146,7 +146,7 @@ RUNTIME_VARS = ("$BEFORE_DIR", "$AFTER_DIR")   # set by the commit queue per ent
 LONG_TEXT = 200
 # token names start with a letter, then [A-Za-z0-9_ -] (spaced names like <video config> exist) (queueR86 job-3 mint: "<= $maxp ... >" in a jq check
 # was swallowed as one placeholder by [^<>]+ and the mint refused a correct type)
-TOKEN_RE = re.compile(r"<([A-Za-z][A-Za-z0-9_ -]*)>(@file)?")
+TOKEN_RE = re.compile(r"<([A-Za-z][A-Za-z0-9_ .-]*)>(@file)?")  # dot: <scope.unit> (job-2 run, r-904: dot excluded -> placeholder survived mint silently)
 
 def _render(v):
     if isinstance(v, (list, dict, bool)) or v is None:
@@ -210,6 +210,12 @@ def resolve_placeholders(tid, fm, resolve, fill=None):
     declared = fm.get("instance_fill") or []
     for k in (declared if isinstance(declared, list) else []):
         if fill and k in fill and k != "resolve": table[k] = fill[k]
+    # scope.* tokens resolve from the mint scope itself (r-904: <scope.unit>/<scope.segment>
+    # survived mint because TOKEN_RE excluded dot; CAPTURE-UNIT carries the same shape)
+    sc = (fill or {}).get("scope") or fm.get("scope") or {}
+    if isinstance(sc, dict):
+        for k, v in sc.items():
+            if v not in ("", None): table.setdefault(f"scope.{k}", v)
     table.update(resolve or {}); table.setdefault("instance_id", fm.get("instance_id", ""))
     iid = fm.get("instance_id", "") or "instance"
     left = []
@@ -588,6 +594,13 @@ def quoting_selftest(d, base):
     c = mint_q("Q11", ["jq -e --argjson maxp <max_panels> '(.panels|length)<=$maxp and ([.panels[]|select((.balloons|length)>2)]|length)==0' <rec>"],
                {"max_panels": 2, "rec": "c_ok.json"})[0]
     assert "<=$maxp" in c and run(c) == 0; ok += 1
+    # 12 <scope.unit>/<scope.segment> resolve from mint scope (PDF-SEG-CONTEXT job-2, r-904)
+    c = mint_q("Q12", ["test <scope.unit> = unit-06 && test <scope.segment> = S1"], {},
+               fill_extra={"scope": {"unit": "unit-06", "segment": "S1"}})[0]
+    assert "<scope" not in c and run(c) == 0; ok += 1
+    # 13 unresolved dotted token refuses mint instead of surviving verbatim
+    try: mint_q("Q13", ["test -n <scope.beat>"], {}, fill_extra={"scope": {"unit": "unit-06"}})
+    except SystemExit: ok += 1
     return ok
 
 def main():
