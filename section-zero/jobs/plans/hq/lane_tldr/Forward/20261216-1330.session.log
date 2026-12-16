@@ -1,0 +1,11 @@
+session_id: fwd1330-ae69fcc6b3c8
+RUN sync head 26d0eebe0e32 fetch 46 exit 0; types OPS-LANE-TLDR v11 OPS-LANE-RESPOND v10 fresh (body v10/v9); prev 1324 resp present; five sync-set files present
+RUN lane_wake --lane Forward --worker Forward-1330 --side noema --claim exit 6 claim-commit refused PDF-ASSEMBLE-U13-noema-R6; skipped ravi CAL1/CAL2/ASSET-PLAN-U4-R5
+RUN re-sync fetch 14 head ed759e9c0cd4 exit 0; remote instance blob b27f183753d6 unchanged CLAIMABLE
+DECIDE land refused claim via guarded push guard lifecycle CLAIMABLE -> 2057a0798ea8 readback byte-identical
+RUN skill sha256 62f65827 matches pin; panels_per_page 4 visual V7; fetch 17 panel pngs (4 new)
+RUN assemble unit-13.pdf 6 pages; first pdffonts Helvetica+DejaVuSans, fixed initialFontName, pdffonts exactly DejaVuSans
+RUN panel-map --emit PASS; 8 deliverable checks verbatim 8/8 exit 0
+RUN jobs.py seal exit 0 SUBMITTED own 6.5
+RUN OPS-LANE-TLDR v11 deliverable checks tldr 0 instance 0
+SKIP ravi instances x3

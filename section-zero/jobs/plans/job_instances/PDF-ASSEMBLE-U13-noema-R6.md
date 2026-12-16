@@ -103,7 +103,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U13-noema-R6
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSEMBLE round 6 test on Unit 13 at v12 (caption_font pinned DejaVuSans, same pin both sides): every segment SEG-IMAGE DONE S1-S8, 17 panels, segments.json DONE; new input per vary rule (R5=U8);
   CLAIMABLE lane pick, no hand run; Noema copy-mints same pins; star 5 held on font divergence until this round'
@@ -165,8 +165,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Forward-1330
 claimed_at: '2026-12-16T18:35:41+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T18:42:11+00:00'
+own_minutes: 6.5
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -207,9 +207,12 @@ history:
 - 2026-12-16T18:32:44+00:00 PLANNED->PENDING minted
 - 2026-12-16T18:32:45+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T18:35:41+00:00 CLAIMABLE->CLAIMED by Forward-1330
+- 2026-12-16T18:42:11+00:00 CLAIMED->RUNNING
+- 2026-12-16T18:42:11+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/queueFwd1330/repo/section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf
 kill_at: '2026-12-16T18:55:41+00:00'
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
+seal_output: /home/hatch/workspace/queueFwd1330/repo/section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

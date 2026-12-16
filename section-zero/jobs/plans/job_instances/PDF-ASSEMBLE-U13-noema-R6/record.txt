@@ -1,0 +1,6 @@
+instance: PDF-ASSEMBLE-U13-noema-R6
+pdf_sha: a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770
+segment_ids: ["S1","S2","S3","S4","S5","S6","S7","S8"]
+panel_count: 17
+expected_pages: 6
+score_source: {"unit":13,"ver":"pending","raw":null,"score":null,"label":"score pending first assembly","fresh":"unverified","fresh_same_pdf":false,"narration":true,"stamped":false,"why":["visuals not stamped"]}
