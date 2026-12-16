@@ -1,0 +1,8 @@
+session_id: worker-forward-0612-413a51ce
+RUN sync.py head f1c8e3ae7043725ac276682a25aacc9b73735a34 fetch 93 exit 0; five sync-set files present
+DECIDE OPS-LANE-TLDR v11 at head (body said v10) follow fresh v11; OPS-LANE-RESPOND v9; Forward builder max_claimed 1
+DECIDE previous Forward 0606 TLDR has no resp yet, one wake only, so claim allowed; 0603 resp landed accept
+RUN lane_wake.py --lane Forward --worker Forward-0612 --side noema --claim exit 3 NONE claimable
+RUN census remote tree 191 instances 0 missing 20 CLAIMABLE all side:ravi 0 side:noema exit 0
+SKIP side:ravi instances never picked; leads mint
+DECIDE picked none mint gap fourth consecutive; TLDR MINIMAL queued TLDR-0612
