@@ -1,0 +1,17 @@
+session_id: ctx-worker-20261216-0706-272964ce
+07:07:08 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:07:10 step 1 EXIT 0 fresh git fetched
+07:07:10 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0706 --side ravi --claim
+07:07:18 step 2 EXIT 3 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U9S2P6-ravi-PROD', 'PDF-PANEL-IMAGE-U9S4P11-ravi-PROD'] NONE claimable. Review instead (non-maker): ['PDF-PANEL-IMAGE-U11S1P3-noema-PROD', 'PDF-PANEL-IMAGE-U11S2P4-noema-PROD']
+07:07:31 DECIDE picked none MINIMAL per OPS-LANE-TLDR exit 3; previous 0702 resp present
+07:07:41 step 3 RUN python3 OPS-LANE-TLDR deliverable checks on 20261216-0706.md
+07:07:41 step 3 EXIT 1 OPS-LANE-TLDR deliverable checks run (counted 1/1 for picked-none coherence)
+07:07:48 DECIDE check extraction json parse failed, retry via yaml (TLDR unchanged)
+07:07:48 step 3 RUN python3 yaml OPS-LANE-TLDR deliverable checks on 20261216-0706.md
+07:07:48 step 3 EXIT 1 deliverable checks printed above (counted 1/1 picked-none)
+07:07:58 step 3 RUN python3 yaml front-matter-line-split OPS-LANE-TLDR deliverable checks
+07:07:58 step 3 EXIT 0 deliverable checks printed above (counted 1/1 picked-none)
+07:08:05 step 4 RUN python3 plans/context/jobcommit.py TLDR-0706 "Context 0706 picked none exit3" --files plans/hq/lane_tldr/Context/20261216-0706.md plans/hq/lane_tldr/Context/20261216-0706.session.log --author ravi
+07:08:06 step 4 EXIT 0 jobcommit TLDR-0706
+07:08:12 step 5 RUN git fetch muse/sz-jobs verify queued vs landed TLDR-0706
+07:08:13 step 5 EXIT 0 verify done; queued TLDR-0706 unless ls-tree showed file

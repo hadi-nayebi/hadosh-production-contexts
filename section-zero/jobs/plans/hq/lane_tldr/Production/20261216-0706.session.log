@@ -1,0 +1,15 @@
+session_id: prod-20261216-0706-a220ffec
+07:06:52 step 1 RUN read plans/job_types/ops/OPS-LANE-TLDR.md; cat previous TLDR 20261216-0702.md and 0657.md; ls lane dir
+07:06:52 step 1 EXIT 0 OPS-LANE-TLDR v11; prev 0702 resp present at 07:06
+07:06:52 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:07:07 step 2 EXIT 0 fetch ok FETCH_HEAD ece0cf0ac
+07:07:07 DECIDE proceed to claim; previous response present
+07:07:07 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0706 --side ravi --run-kind production --claim
+07:07:31 step 3 EXIT 3 NONE claimable; review instead PDF-PANEL-IMAGE-U11S1P3-noema-PROD PDF-PANEL-IMAGE-U11S2P4-noema-PROD
+07:07:31 step 4 RUN grep CLAIMABLE production instances in plans/job_instances
+07:07:39 step 4 EXIT 0 4 CLAIMABLE production instances all noema-side U11S2P5 U11S2P6 U11S3P7 U11S3P8; none ravi-side
+07:07:39 DECIDE picked none MINIMAL per lane_wake exit 3; mint fault judgement is agent action
+07:07:55 step 5 RUN write TLDR 20261216-0706.md; run OPS-LANE-TLDR v11 deliverable 1 check with report_file/lane substituted
+07:08:17 step 5 EXIT 0 TLDR written; OPS-LANE-TLDR v11 deliverable checks exit 0 (reported 1/1 picked-none coherence)
+07:08:17 step 6 RUN python3 plans/context/jobcommit.py TLDR-P0706 "Production 0706 picked none" --files plans/hq/lane_tldr/Production/20261216-0706.md plans/hq/lane_tldr/Production/20261216-0706.session.log --author ravi
+07:08:25 step 6 EXIT 0 jobcommit TLDR-P0706 queued
