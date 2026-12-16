@@ -1,0 +1,4 @@
+instance: PDF-LEGIBILITY-U12-noema-R4C
+result: BLOCKED step seal by Forward-1315 (jobs.py seal refused: deliverable absent plans/job_instances/PDF-LEGIBILITY-U12-noema-R4C/render, render_set path is the render prefix while renders render-1..5.png are present and deliverable checks pass 5/5; fix type fm render_set path or engine prefix presence, then reactivate); rendered unit-12.pdf (pdf_sha 30c767fc778bbb7b2a51eb43d44d38de367c4fe5b2ace41176ca436c642f00e4, record pin matches) at 390px, read all 5 pages / 16 panels P1-P16, captions black-on-white below panels, no balloon coverage; every caption is 10pt Helvetica (pdffonts Helvetica/Helvetica-Bold, banned_fonts [Helvetica], V5) measuring caption_px 4.63 at 390px by text-operators (10*390/842), normalised 12.8px at 1080p against min_caption_px 36 (V22 label_min_px proposed in STANDARDS.draft.json, not Hadi-stamped), so all 16 panels fail V22, fix_type PDF-ASSEMBLE.
+fail_count: 16
+verdict: fail

@@ -97,8 +97,9 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-noema-R4C
 type_version: 12
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'step seal: jobs.py seal refused deliverable absent plans/job_instances/PDF-LEGIBILITY-U12-noema-R4C/render (render_set path is render prefix, renders render-1..5.png present, deliverable checks
+  5/5 exit 0); checklist verdict fail 16/16 V22 caption_px 4.63 at 390 Helvetica banned written; fix type fm render_set path or engine prefix presence, then reactivate'
 objective: 'LEGIBILITY test on unit-12 assembled PDF at v12 (supersedes PDF-LEGIBILITY-U12-noema-R4B v11 CLAIMABLE, invalidated watchdog1308: v11 checklist has no measure_method, so a raster/anchor PDF
   cannot be judged and the method claim is unbound, r-1079); min_caption_px 36 raw 1080p pin normalised in check, source = STANDARDS.draft.json V22 label_min_px proposed (not Hadi-stamped, named per v12
   step 1); banned_fonts [Helvetica]; same source/panel_ids/rule_ids/fix_type_ids/chain_makers as PDF-LEGIBILITY-U12-noema-R4B; every page render in target_files and /measure_method in may_create_paths (v11
@@ -215,7 +216,10 @@ history:
 - 2026-12-16T18:12:19+00:00 PLANNED->PENDING minted
 - 2026-12-16T18:12:30+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T18:18:37+00:00 CLAIMABLE->CLAIMED by Forward-1315
+- '2026-12-16T18:21:29+00:00 CLAIMED->BLOCKED step seal: jobs.py seal refused deliverable absent plans/job_instances/PDF-LEGIBILITY-U12-noema-R4C/render (render_set path is render prefix, renders render-1..5.png
+  present, deliverable checks 5/5 exit 0); checklist verdict fail 16/16 V22 caption_px 4.63 at 390 Helvetica banned written; fix type fm render_set path or engine prefix presence, then reactivate'
 kill_at: '2026-12-16T18:28:37+00:00'
+held_since: '2026-12-16T18:21:29+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
