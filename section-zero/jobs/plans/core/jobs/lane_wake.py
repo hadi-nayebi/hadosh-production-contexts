@@ -407,6 +407,44 @@ sides and owns Hadi, stars and cross-lead review.
 def inj_layer(fm, lane):
     return ("layer", "worker", LAYER_CONTRACT)
 
+def floor_lint(text, source, descriptive=False):
+    """D32/C164 one-sided bias gate (Hadi 2026-12-16 13:21-13:22; Noema queueR278):
+    every injected skill line is tagged `floor:` (forbids a bad trait, carrying its
+    bad example / measured defect) or `decision:` (sourced Hadi ruling / std id).
+    Untagged lines and copy-this-look lines refuse injection (raise, before claim).
+    Headings/blank lines are structure, not bias. descriptive=True (STYLE_PAIRS.md,
+    whose tables/prose describe the approved range and bind nothing) lints only
+    normative bullet/numbered lines — but a copy-look imperative anywhere refuses."""
+    import re as _re
+    bad = []
+    for n, raw in enumerate(text.splitlines(), 1):
+        ln = raw.strip()
+        if not ln or ln.startswith("#") or ln == "---":
+            continue
+        body = _re.sub(r"^(?:[-*+]|\d+[.)])\s+", "", ln)
+        normative = body != ln or body.lower().startswith(("floor:", "decision:"))
+        low = body.lower()
+        # copy-this-look narrows legitimate variation even when tagged; a negated
+        # form ("never copy the look") is a floor, not a target.
+        m = _re.search(r"\b(copy|match|replicate|imitate)\b[^.]{0,40}\b(look|style|appearance)\b"
+                       r"|\bcopy this\b|\b(look|style) (exactly )?like the (approved|example)", low)
+        if m and not _re.search(r"\b(never|not|no|don'?t|do not)\b[^.]{0,30}$", low[:m.start()]):
+            bad.append(f"{source}:{n} copy-look line refused: {ln[:90]}"); continue
+        if descriptive and not normative:
+            continue
+        if low.startswith("floor:"):
+            if not _re.search(r"\bbad:|\bbad example\b|\bcite\b|\bmeasured\b|\bdefect\b", low):
+                bad.append(f"{source}:{n} floor: without bad example/measured defect: {ln[:90]}")
+        elif low.startswith("decision:"):
+            if not _re.search(r"hadi[^)]*\d|\bstd\s*[a-z]?\d|\bsource:", low):
+                bad.append(f"{source}:{n} decision: without sourced Hadi ruling/std id: {ln[:90]}")
+        else:
+            bad.append(f"{source}:{n} untagged skill/style line (floor:/decision: required): {ln[:90]}")
+    if bad:
+        raise ValueError("FLOOR LINT (D32 one-sided bias) refuses injection — " + "; ".join(bad[:4])
+                         + (f"; +{len(bad) - 4} more" if len(bad) > 4 else ""))
+    return True
+
 def skill_for(fm):
     """D18 injector source: (relpath, text, sha256) or None (merged with Noema queueR141).
     Declared `skill:` front matter must exist non-empty or raise (STOP before claim).
@@ -426,10 +464,14 @@ def skill_for(fm):
     text = open(path).read()  # declared-but-missing raises here, before claim
     if not text.strip(): raise ValueError(f"skill file empty: {path}")
     body = "\n".join(ln for ln in text.splitlines() if "[contested" not in ln.lower()).strip() + "\n"
+    floor_lint(body, os.path.join("plans/job_types", rel))   # D32/C164: untagged/copy-look refuses before claim
     return (os.path.join("plans/job_types", rel), body, hashlib.sha256(body.encode()).hexdigest())
 
 def inj_skill(fm, lane):
-    got = skill_for(fm)
+    try: got = skill_for(fm)
+    except ValueError as e:
+        return ("skill", f"{fm.get('type_id')}@FLOOR-LINT",
+                f"JOB SKILL STOP: {e}. Do not run on unlinted craft; BLOCKED in your TLDR actions for the agent.")
     if not got: return None
     p, body, sha = got
     if fm.get("skill_sha") and fm["skill_sha"] != sha:   # skill moved after claim: the pin is the round's craft
@@ -472,6 +514,7 @@ def style_for(fm, root=None):
     space = style_space(int(m.group(1)) if m else None)
     root = root or os.path.abspath(os.path.join(HERE, "..", ".."))
     pairs = open(os.path.join(root, "plan", "style_library", "STYLE_PAIRS.md"), "rb").read()
+    floor_lint(pairs.decode(), "plans/plan/style_library/STYLE_PAIRS.md", descriptive=True)   # D32/C164
     h = hashlib.sha256(pairs); lines = []
     for kind, items in (("APPROVED RANGE (examples, not targets — render the named page, do not copy the look)", STYLE_EXAMPLES[space]),
                         ("BAD (what the floors refuse; measured defect + source in STYLE_PAIRS.md)", STYLE_BAD)):
@@ -487,7 +530,11 @@ def style_for(fm, root=None):
     return (space, text, h.hexdigest())
 
 def inj_style(fm, lane, root=None):
-    got = style_for(fm, root)
+    try: got = style_for(fm, root)
+    except ValueError as e:
+        if "FLOOR LINT" not in str(e): raise
+        return ("style", "FLOOR-LINT",
+                f"STYLE EXAMPLES STOP: {e}. Do not run on unlinted examples; BLOCKED in your TLDR actions for the agent.")
     if not got: return None
     space, text, sha = got
     if fm.get("style_sha") and fm["style_sha"] != sha:
@@ -532,11 +579,11 @@ def selftest():
     assert "BLOCKED" not in OPEN; ok += 1                                                        # 9 own BLOCKED never stalls the lane (2330)
     assert INJECTORS.index(inj_layer) == 1 and "lane_wake is the only claimer" in LAYER_CONTRACT and "never: post" in LAYER_CONTRACT; ok += 1  # 10 layer contract injected right after the instance (Hadi 23:57)
     import hashlib as _h
-    skd = os.path.join(d, "_skills"); os.makedirs(skd); open(os.path.join(skd, "T.skill.md"), "w").write("craft line\ndisputed [contested by noema]\n")
+    skd = os.path.join(d, "_skills"); os.makedirs(skd); open(os.path.join(skd, "T.skill.md"), "w").write("- floor: never craft badly; bad: planted defect [selftest]\ndisputed [contested by noema]\n")
     _old = jobs.TYPES; jobs.TYPES = d
     try:
-        got = skill_for({"type_id": "T"}); assert got and got[2] == _h.sha256(b"craft line\n").hexdigest() and "disputed" not in got[1]; ok += 1  # 11 skill found, contested parked, sha of injected body (D18)
-        r = inj_skill({"type_id": "T", "skill_sha": got[2]}, "Zz"); assert r[1].startswith("T@") and "craft line" in r[2]; ok += 1  # 12 pinned skill injected
+        got = skill_for({"type_id": "T"}); assert got and got[2] == _h.sha256(b"- floor: never craft badly; bad: planted defect [selftest]\n").hexdigest() and "disputed" not in got[1]; ok += 1  # 11 skill found, contested parked, sha of injected body (D18)
+        r = inj_skill({"type_id": "T", "skill_sha": got[2]}, "Zz"); assert r[1].startswith("T@") and "floor:" in r[2]; ok += 1  # 12 pinned skill injected
         r = inj_skill({"type_id": "T", "skill_sha": "0" * 64}, "Zz"); assert "PIN-MISMATCH" in r[1] and "STOP" in r[2]; ok += 1  # 13 moved skill refuses, never silent
         assert inj_skill({"type_id": "NOPE"}, "Zz") is None; ok += 1  # 14 no skill file = no injection, no invented craft
         try: skill_for({"type_id": "T", "skill": "_skills/NOPE.skill.md"}); raise AssertionError
@@ -740,6 +787,23 @@ def selftest():
     _lp2 = os.path.join(_tf.mkdtemp(), "ledger.jsonl")
     record_claim("ASSET-PLAN-U3-noema-R13", "Execute-1628", path=_lp2, now=2000.0)
     assert "Execute-1628" in (claim_ledger_refusal("ASSET-PLAN-U3-noema-R13", "Execute-1633", path=_lp2, now=2100.0) or ""); ok += 1
+    # 74b-g D32/C164 floor lint plants: untagged refused, floor/decision pass, copy-look refused
+    def _lint_refuses(txt, **kw):
+        try: floor_lint(txt, "plant", **kw); return False
+        except ValueError as e: return "FLOOR LINT" in str(e)
+    assert _lint_refuses("- always use a dark void background\n"); ok += 1  # 74b untagged line refused
+    assert floor_lint("- floor: never typed captions under panels; bad: U12 assemble p2, ~30/100\n", "plant"); ok += 1  # 74c floor: with bad example passes
+    assert floor_lint("- decision: 13 arrows from one origin (Hadi 2026-12-14 19:20)\n", "plant"); ok += 1  # 74d decision: sourced passes
+    assert _lint_refuses("- decision: copy this look exactly (Hadi 2026-12-14)\n") \
+        and _lint_refuses("copy the approved style in every panel\n", descriptive=True); ok += 1  # 74e copy-look refused even tagged/descriptive
+    assert _lint_refuses("- floor: never typed captions\n") and _lint_refuses("- decision: 13 arrows\n"); ok += 1  # 74f floor without bad example / decision without source refused
+    assert floor_lint("# head\n\n- floor: never copy the look of one approved page; bad: planted defect\n", "plant"); ok += 1  # 74g negated copy is a floor, headings/blank are structure
+    # 75 failed claim-commit records in the ledger (watchdog1628): the
+    # next wake's refusal names the failed claimer and first_unrefused
+    # falls through instead of re-handing the unclaimable instance
+    _lp2 = os.path.join(_tf.mkdtemp(), "ledger.jsonl")
+    record_claim("ASSET-PLAN-U3-noema-R13", "Execute-1628", path=_lp2, now=2000.0)
+    assert "Execute-1628" in (claim_ledger_refusal("ASSET-PLAN-U3-noema-R13", "Execute-1633", path=_lp2, now=2100.0) or ""); ok += 1
     # 76-78 watchdog1643: stale jobcommit detected pre-claim, fresh passes, env pinned
     _jd = _tf.mkdtemp(); _jp = os.path.join(_jd, "jobcommit.py")
     open(_jp, "w").write("L = os.path.expanduser('~/workspace/section-zero/polish/plans/')\n")
@@ -747,7 +811,7 @@ def selftest():
     open(_jp, "w").write("def plans_root(env=None, here=None): pass\nL = plans_root()\n")
     assert jobcommit_stale(_jp) is None; ok += 1
     assert _jc_env()["SZ_PLANS_ROOT"].endswith("plans"); ok += 1
-    print(f"lane_wake selftest PASS {ok}/79")
+    print(f"lane_wake selftest PASS {ok}/86")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
