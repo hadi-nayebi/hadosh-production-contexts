@@ -1,0 +1,9 @@
+session_id: execute-0434-2511c40076b04c5a
+RUN sync muse/sz-jobs head f9642133cd60e1a19fbe4f8552b2512f13c8f07c fetch 38 changed-only exit 0; all five sync-set files present
+RUN read OPS-LANE-TLDR v10, OPS-LANE-RESPOND v9, lanes.noema.yaml Execute=builder, prev 0431 TLDR (no resp at head), 0428 resp blocked collision exit 0
+DECIDE 0431 resp missing one wake only, not more than one, pick proceeds
+RUN python3 plans/core/jobs/lane_wake.py --lane Execute --worker Execute-0434 --side noema --claim exit 3 NONE claimable, running own none, blocked own none
+RUN queue recount CLAIMABLE 7 all side:ravi, HELD side:noema 4, SUBMITTED side:noema 2 exit 0
+DECIDE picked none, MINIMAL TLDR, claim nothing, never mint, never pick side:ravi
+RUN OPS-LANE-TLDR v10 deliverable check report_file plans/hq/lane_tldr/Execute/20261216-0434.md (see check step)
+RUN deliverable checks tldr exit 0, instance exit 0 (2/2)
