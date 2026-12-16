@@ -8124,6 +8124,6 @@
 {"id": "exec-lane-20261216-0901-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0901 accept U12; resp plans/hq/lane_tldr/Execute/20261216-0901-resp.md", "at": "2026-12-16 09:34 EST"},
 {"id": "exec-lane-20261216-0934-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0934 timeout; resp plans/hq/lane_tldr/Execute/20261216-0934-resp.md", "at": "2026-12-16 10:04 EST"},
 {"id": "exec-lane-20261216-1004-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1004 accept P8; resp plans/hq/lane_tldr/Execute/20261216-1004-resp.md", "at": "2026-12-16 10:32 EST"},
-{"id": "fwd-lane-20261216-1018-resp", "lane": "Forward", "tldr": "20261216-1018", "decision": "accept", "flow": "none", "findings_routed": "lane_wake exit 6 claim-commit path defect to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-1018-resp.md", "at": "2026-12-16 10:40 EST"}
+{"id": "exec-lane-20261216-1031-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1031 accept P10; resp plans/hq/lane_tldr/Execute/20261216-1031-resp.md", "at": "2026-12-16 10:43 EST"}
 ]
 }
