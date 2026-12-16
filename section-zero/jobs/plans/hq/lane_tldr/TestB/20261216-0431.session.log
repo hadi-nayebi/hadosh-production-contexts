@@ -1,0 +1,27 @@
+session_id: fc4ad108-1b91-4e99-9b20-3da9f07172ee
+04:31:54 step 1 RUN read OPS-LANE-TLDR v10 + previous TestB TLDR/resp 0428
+04:31:54 step 1 EXIT 0 v10 read; 0428 picked none exit4, resp accept present
+04:31:54 DECIDE jobcommit id TLDR-0431b not TLDR-B0431 because OPS-LANE-TLDR v10 commit regex TLDR-[0-9]{4}[a-z]? refuses B form; worker TestB-0431
+04:32:00 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+04:32:01 step 2 EXIT 0 fresh head fetched
+04:32:04 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0431 --side ravi --claim
+04:32:07 step 3 EXIT 0 picker output saved scratch/testb-0431-picker.txt
+04:32:14 step 4 RUN read history files + instance + type front matter
+04:32:14 step 4 EXIT 0 history+instance read
+04:32:22 step 5 RUN verify source shas + existing segments.json + transcript order
+04:32:22 step 5 EXIT 0 sources+segments inspected
+04:32:26 step 6 RUN write submit note plans/hq/inbox_ravi/PDF-SEGMENT-U12-ravi-PROD-submit.md
+04:32:26 step 6 EXIT 0 submit note written segments 7
+04:32:33 step 7 RUN deliverable check1 pdf_segment_check.py
+04:32:33 step 7 EXIT 0 pdf_segment_check
+04:32:33 step 8 RUN deliverable check2 transcript_sha bash+jq
+04:32:33 step 8 EXIT 0 transcript_sha check
+04:32:33 step 9 RUN deliverable check3 submit note asset_checks
+04:32:33 step 9 EXIT 0 submit note check
+04:32:40 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-SEGMENT-U12-ravi-PROD --output segments.json
+04:32:40 step 10 EXIT 0 sealed
+04:32:57 step 11 RUN OPS-LANE-TLDR v10 deliverable checks 1+2 on 20261216-0431.md
+04:32:57 step 11 EXIT 1 TLDR checks 2/2
+04:33:06 step 11 EXIT 0 TLDR checks rerun after yaml parse fix (first attempt script fault)
+04:33:15 step 12 RUN python3 plans/context/jobcommit.py TLDR-0431b "TestB 0431 PDF-SEGMENT-U12 submitted" --files plans/job_instances/PDF-SEGMENT-U12-ravi-PROD.md plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json plans/hq/inbox_ravi/PDF-SEGMENT-U12-ravi-PROD-submit.md plans/hq/lane_tldr/TestB/20261216-0431.md plans/hq/lane_tldr/TestB/20261216-0431.session.log --author ravi
+04:33:15 step 12 EXIT 0 jobcommit queued TLDR-0431b

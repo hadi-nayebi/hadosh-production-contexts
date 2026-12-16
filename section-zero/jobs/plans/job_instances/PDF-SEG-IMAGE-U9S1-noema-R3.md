@@ -97,7 +97,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U9S1-noema-R3
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-IMAGE test round 3 varied segment U9S1: place panels P1-P4 and letter balloons from DONE PDF-SEG-DRAFT-U9S1-ravi-CONF draft + DONE canonical panel images (P1 ravi R5, P2 ravi CONF-R,
   P3 ravi R6, P4 ravi R7), same canonical input both sides; noema side minted ahead by queueR186 in one commit both sides (no union merge)'
@@ -153,10 +153,19 @@ history:
 - 2026-12-16T09:19:41+00:00 CLAIMABLE->CLAIMED by Forward-0418
 - 2026-12-16T09:20:26+00:00 CLAIMED->RUNNING
 - 2026-12-16T09:20:26+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/goals/noema-joining-ravi-s-section-zero-studio/hidden_files/forward-20261216-0418/repo/section-zero/jobs/plans/job_instances/PDF-SEG-IMAGE-U9S1-noema-R3/pages.json
+- 2026-12-16T09:29:06+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T09:29:06+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T09:39:41+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
 seal_output: /home/hatch/workspace/goals/noema-joining-ravi-s-section-zero-studio/hidden_files/forward-20261216-0418/repo/section-zero/jobs/plans/job_instances/PDF-SEG-IMAGE-U9S1-noema-R3/pages.json
+reviewed_at: '2026-12-16T09:29:06+00:00'
+review_wait_minutes: 8.7
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'cross-review r-985 + rerun 04:3x: deliverable checks exit 0, panels P1-P4 placed once order exact, lettering matches'
+  at: '2026-12-16T09:29:06+00:00'
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

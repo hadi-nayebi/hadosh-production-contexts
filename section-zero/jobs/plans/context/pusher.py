@@ -573,6 +573,39 @@ def selftest_inbox_create_only():
         gitq.future_updated_offenders, gitq.review_claim_flip_offenders = old_fut, old_rev
 
 
+def selftest_stamp_isolate():
+    """Planted (PUSHER-STAMP-ISOLATE-0426): one held file carrying a future
+    body stamp + one clean job -> clean file is in items (lands same cycle),
+    offender skipped + named in FUTURE_REFUSED; old behaviour put both in the
+    tree and gh's payload gate refused the whole batch."""
+    global L, CACHE
+    import tempfile as _tf
+    old_L, old_CACHE = L, CACHE
+    old_fut, old_rev = gitq.future_updated_offenders, gitq.review_claim_flip_offenders
+    gitq.future_updated_offenders = lambda rels: []
+    gitq.review_claim_flip_offenders = lambda rels, who: []
+    try:
+        with _tf.TemporaryDirectory() as d:
+            L = d + '/'; CACHE = d + '/cache/'; os.makedirs(CACHE)
+            os.makedirs(L + 'jobs/ctx')
+            fut = (now_ny() + datetime.timedelta(hours=2)).strftime('%H:%M')
+            open(L + 'jobs/ctx/99999.md', 'w').write(f'---\nstatus: done\n---\ndone {fut} PLANTED\n')
+            open(L + 'clean.md', 'w').write('clean\n')
+            items, ledger, _, _ = plan_batch(
+                [('HELD-1', {'msgs': ['x/done: t'], 'author': 'ravi', 'entries': []}, ['jobs/ctx/99999.md']),
+                 ('CLEAN-1', {'msgs': ['x/done: t'], 'author': 'ravi', 'entries': []}, ['clean.md'])],
+                [], {})
+            ok = (items.get(PRE + 'clean.md') == 'clean\n'
+                  and PRE + 'jobs/ctx/99999.md' not in items
+                  and len(FUTURE_REFUSED) == 1 and '99999' in FUTURE_REFUSED[0]
+                  and [e['job_id'] for e in ledger] == ['CLEAN-1'])
+            print('pusher stamp-isolate selftest', 'PASS' if ok else f'FAIL items={sorted(items)} refused={FUTURE_REFUSED}')
+            return 0 if ok else 1
+    finally:
+        L, CACHE = old_L, old_CACHE
+        gitq.future_updated_offenders, gitq.review_claim_flip_offenders = old_fut, old_rev
+
+
 def selftest_delete():
     """Planted (DELETE-QUEUE): queued deletion of a remote path -> items None
     + land() tree entry sha:null (fake api, no GitHub); recreated-locally and
@@ -668,6 +701,18 @@ def plan_batch(groups, sweep, rem):
                 REVIEW_REFUSED.append(rel); continue
             data = open(p, 'rb').read(); rp = PRE + rel
             if rem.get(rp) == blob_sha(data): continue
+            # PUSHER-STAMP-ISOLATE-0426: gh.future_stamp_gate scans the WHOLE tree
+            # payload, so one file carrying a future body stamp (incl. an old
+            # row's dateless 'done HH:MM' read as today, swept in as drift)
+            # 423-refused every batch from 04:16 and the queue grew 3->35 with
+            # nothing landing. Mirror the gate per file here: the offender is
+            # skipped + named, the rest of the batch lands the same cycle.
+            try: _txt = data.decode()
+            except UnicodeDecodeError: _txt = None
+            if _txt is not None:
+                _bad = gh._future_stamp_offenders(_txt)
+                if _bad:
+                    FUTURE_REFUSED.append(f'{rel} ({_bad[0]})'); continue
             # GATE-INBOX-ID-TAIL-1947 (row 60084): create-only lead inbox;
             # same-id different bytes at commit head refuses, never overwrites.
             if inbox_create_only_offender(rel, rem, data):
@@ -1160,6 +1205,7 @@ def main(a):
     if '--selftest-delete' in a: return selftest_delete()
     if '--selftest-binary' in a: return selftest_binary_route()
     if '--selftest-queue-drop' in a: return selftest_queue_drop()
+    if '--selftest-stamp-isolate' in a: return selftest_stamp_isolate()
     if '--dry-run' in a: print(cycle(dry=True)); return 0
     print(cycle()); return 0
 

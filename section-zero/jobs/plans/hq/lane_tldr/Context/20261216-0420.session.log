@@ -1,0 +1,21 @@
+session_id: e870b8b5-07bc-45b1-b838-4b5df49af1e8
+04:20:20 step 1 RUN ls plans/hq/lane_tldr/Context | tail -20; date; env session check
+04:20:20 step 1 EXIT 0 stamp 20261216-0420, prior pair 0417 present, session id from JARVIS_SESSION_ID
+04:20:31 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md; git fetch repo muse/sz-jobs
+04:20:32 step 2 EXIT 0 read OPS-LANE-TLDR and fetched fresh git
+04:20:35 step 3 RUN cat plans/hq/lane_tldr/Context/20261216-0417-resp.md
+04:20:35 step 3 EXIT 0 previous wake paired
+04:20:38 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0420 --side ravi --claim
+04:20:42 step 4 EXIT 4 lane_wake output in scratch/ctx-0420-lane_wake.txt
+04:20:52 step 5 RUN tail -20 plans/hq/lane_tldr/Context/20261216-0417.session.log; date
+04:20:52 step 5 EXIT 0 prior log pattern checked
+04:20:52 DECIDE picked none exit 4, do not hand-pick review list, per cron body step 1
+04:20:59 step 6 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0420.md MINIMAL picked none
+04:21:14 step 6 EXIT 0 TLDR written MINIMAL picked none
+04:21:14 step 7 RUN OPS-LANE-TLDR deliverable1 check on 20261216-0420.md via yaml parse
+04:21:14 step 7 EXIT 1 deliverable1 TLDR shape check
+04:21:21 DECIDE step 7 harness split on --- inside check string, retry with line-based front matter parse; TLDR unchanged except session counts
+04:21:21 step 8 RUN OPS-LANE-TLDR deliverable1 check retry line-based fm
+04:21:21 step 8 EXIT 0 deliverable1 TLDR shape check
+04:21:26 step 9 RUN python3 plans/context/jobcommit.py TLDR-0420 "Context 0420 picked none exit4" --files plans/hq/lane_tldr/Context/20261216-0420.md plans/hq/lane_tldr/Context/20261216-0420.session.log --author ravi
+04:21:27 step 9 EXIT 0 jobcommit TLDR-0420 queued

@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U7-ravi-PROD-R-R
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-SEGMENT v16 segment unit-07 locked transcript; production run (Hadi 03:13 D21: graduated type, all remaining instances for this video minted; one run, side-chat agent review, no both-sides
   cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -133,14 +133,13 @@ run_kind: production
 writer: Ravi
 not_by:
 - TestB-0405
-reviewer_cause: 'stale submit note segments 6 != real 7 check1 exit 1; CHANGE: rewrite plans/hq/inbox_ravi/PDF-SEGMENT-U7-ravi-PROD-submit.md segments to 7 (content already correct) and rerun all 3 checks exit 0 before seal; never seal a redo on the previous attempt note'
+reviewer_cause: 'stale submit note segments 6 != real 7 check1 exit 1; CHANGE: rewrite plans/hq/inbox_ravi/PDF-SEGMENT-U7-ravi-PROD-submit.md segments to 7 (content already correct) and rerun all 3 checks
+  exit 0 before seal; never seal a redo on the previous attempt note'
 attempt_history:
 - 2026-12-16T09:22:00+00:00 PLANNED->PENDING redo of PDF-SEGMENT-U7-ravi-PROD-R
 - 2026-12-16T09:22:00+00:00 PENDING->CLAIMABLE inputs ready
-  by: Production-0402
-  at: '2026-12-16T09:06:04+00:00'
-  verdict: 'no'
-  cause: segments.json beats out of transcript order (S3 B071,B076,B073,B075.1; S6 B079 after B081/B082) and gaps B069,B070,B074,B077,B080; TLDR claimed transcript order B066-B079
+- 'prior attempt review by Production-0402 at 2026-12-16T09:06:04+00:00 verdict no: segments.json beats out of transcript order (S3 B071,B076,B073,B075.1; S6 B079 after B081/B082) and gaps B069,B070,B074,B077,B080;
+  TLDR claimed transcript order B066-B079'
 history:
 - 2026-12-16T09:06:04+00:00 PLANNED->PENDING redo of PDF-SEGMENT-U7-ravi-PROD
 - 2026-12-16T09:06:05+00:00 PENDING->CLAIMABLE inputs ready
@@ -149,13 +148,16 @@ history:
 - 2026-12-16T09:07:00+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U7-ravi-PROD/segments.json
 - 2026-12-16T09:22:00+00:00 SUBMITTED->IN_REVIEW by noema
 - 2026-12-16T09:22:00+00:00 IN_REVIEW->REJECTED stale submit note segments 6 != real 7, check1 exit 1
-claimed_by: ''
-claimed_at: ''
-kill_at: '2026-12-16T09:26:05+00:00'
+- 2026-12-16T09:29:46+00:00 CLAIMABLE->CLAIMED by Context-0429
+- 2026-12-16T09:30:43+00:00 CLAIMED->RUNNING
+- 2026-12-16T09:30:43+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U7-ravi-PROD/segments.json
+claimed_by: Context-0429
+claimed_at: '2026-12-16T09:29:46+00:00'
+kill_at: '2026-12-16T09:49:46+00:00'
 skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
 skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
-done_at: ''
-own_minutes: 0
+done_at: '2026-12-16T09:30:43+00:00'
+own_minutes: 0.9
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U7-ravi-PROD/segments.json
 ---
 

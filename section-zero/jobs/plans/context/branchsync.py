@@ -419,6 +419,19 @@ def reconcile(rem, queued, get_blob, in_scope=lambda rel: True, deletes=frozense
             if out == theirs: res['pulled'] += 1
             else: res['merged'] += 1; res['push'].add(rel)
             continue
+        if rel == 'hq/HQ.json':
+            # PUSHER-STAMP-ISOLATE-0426: append-only log, both leads append at
+            # the tail, so merge3 collides every cycle and (base unknown) the
+            # old path skipped it outright, holding every queued HQ job. Route
+            # to id-union FIRST, before merge3 and regardless of base; union
+            # output is JSON-validated inside hq_union, None -> skip + alert.
+            hu = hq_union(theirs, local)
+            if hu is not None:
+                if hu != local: open(p, 'wb').write(hu)
+                base[rp] = rs; res['merged'] += 1; res['push'].add(rel); continue
+            conflict(rel, 'HQ id-union failed (unparseable side or tail shape) -> skipped', base=b, local=ls, remote=rs)
+            res['conflicts'] += 1; res['skip'].add(rel); res['why'][rel] = 'HQ id-union failed'
+            continue
         bd = get_blob(b) if b else None
         if _INST_RX.match(rel):                                 # job instance: lifecycle-aware, never union
             r = instance_resolve(local, bd, theirs)
@@ -534,6 +547,26 @@ def mark_pushed(items):
     save_base(b)
 
 
+def selftest_hq_union():
+    """Planted (PUSHER-STAMP-ISOLATE-0426): union merges BOTH directions
+    (remote-only + local-only ids all present, shared id keeps remote),
+    splice output parses as JSON, corrupt side -> None (skip, never write)."""
+    def doc(msgs):
+        return ('{\n"messages": [\n' + ',\n'.join(json.dumps(m) for m in msgs) + '\n]\n}\n').encode()
+    remote = doc([{'id': 'a', 't': 'remote-a'}, {'id': 'fwd-0409', 't': 'theirs'}])
+    local = doc([{'id': 'a', 't': 'local-a'}, {'id': 'ctx-0411'}, {'id': 'ctx-0417'}])
+    out = hq_union(remote, local)
+    ids = [m['id'] for m in json.loads(out)['messages']] if out else []
+    ok = (ids == ['a', 'fwd-0409', 'ctx-0411', 'ctx-0417']
+          and json.loads(out)['messages'][0]['t'] == 'remote-a'
+          and hq_union(b'{broken', local) is None
+          and hq_union(remote, b'not json') is None
+          and hq_union(remote, remote) == remote)
+    print('branchsync hq-union selftest', 'PASS' if ok else f'FAIL ids={ids}')
+    return 0 if ok else 1
+
+
 if __name__ == '__main__':
     import sys as _sys
     if '--selftest-instances' in _sys.argv: selftest_instances()
+    if '--selftest-hq-union' in _sys.argv: raise SystemExit(selftest_hq_union())

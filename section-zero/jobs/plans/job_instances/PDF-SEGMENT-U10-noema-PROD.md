@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U10-noema-PROD
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Mint-ahead depth for two builder lanes (D24 lanes x2): PDF-SEGMENT production segmentation unit-10 locked transcript, graduated type, mirror of ravi PROD same canonical input for cross-side
   agreement; skill pinned at claim'
@@ -141,11 +141,20 @@ history:
 - 2026-12-16T09:19:43+00:00 CLAIMABLE->CLAIMED by Execute-0416
 - 2026-12-16T09:21:00+00:00 CLAIMED->RUNNING
 - 2026-12-16T09:21:00+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-0416/repo/section-zero/jobs/plans/job_instances/PDF-SEGMENT-U10-noema-PROD/segments.json
+- 2026-12-16T09:29:06+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T09:29:06+00:00 IN_REVIEW->DONE
 held_count: 1
 kill_at: '2026-12-16T09:39:43+00:00'
 skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
 skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
 seal_output: /home/hatch/workspace/lane-execute-0416/repo/section-zero/jobs/plans/job_instances/PDF-SEGMENT-U10-noema-PROD/segments.json
+reviewed_at: '2026-12-16T09:29:06+00:00'
+review_wait_minutes: 8.1
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'cross-review 04:3x: pdf_segment_check rerun exit 0 PASS, submit-note check exit 0; boundaries read against unit-10 transcript'
+  at: '2026-12-16T09:29:06+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

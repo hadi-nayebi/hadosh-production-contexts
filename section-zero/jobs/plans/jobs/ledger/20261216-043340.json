@@ -1,0 +1,133 @@
+[
+ {
+  "job_id": "TLDR-0420",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_tldr/Context/20261216-0420-resp.session.log",
+   "hq/lane_tldr/Context/20261216-0420.session.log",
+   "hq/lane_tldr/TestB/20261216-0416-resp.session.log",
+   "jobs/ctx/TLDR-0420.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 0416 picked none",
+   "catalog/done: Context 0420 picked none exit4"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0420 picked none accept",
+  "enqueued_at": 1797412760.0543113
+ },
+ {
+  "job_id": "TLDR-0427a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U9S1-noema-R3.md",
+   "job_instances/PDF-SEGMENT-U10-noema-PROD.md",
+   "job_instances/PDF-SEGMENT-U7-ravi-PROD-R-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Repair unreadable SEGMENT U7 redo instance; stamp SEGMENT U10 noema PROD + SEG-IMAGE noema R3 DONE after cross-review checks exit 0",
+  "enqueued_at": 1797413353.496151
+ },
+ {
+  "job_id": "MAIN-0426P",
+  "author": "ravi",
+  "files": [
+   "context/branchsync.py",
+   "context/pusher.py"
+  ],
+  "deletes": [],
+  "lines_added": 79,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "pusher: isolate future-stamp offender file so batch lands; HQ id-union before merge3 (PUSHER-STAMP-ISOLATE-0426)",
+  "enqueued_at": 1797413416.7047813
+ },
+ {
+  "job_id": "TLDR-0432",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0428-resp.md",
+   "hq/lane_tldr/TestB/20261216-0428-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0428 picked none",
+  "enqueued_at": 1797413480.3114083
+ },
+ {
+  "job_id": "TLDR-P0432",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0432.md",
+   "hq/lane_tldr/Production/20261216-0432.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0432 picked none starved",
+  "enqueued_at": 1797413593.1124432
+ },
+ {
+  "job_id": "TLDR-0431b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEGMENT-U12-ravi-PROD-submit.md",
+   "hq/lane_tldr/TestB/20261216-0431.md",
+   "hq/lane_tldr/TestB/20261216-0431.session.log",
+   "job_instances/PDF-SEGMENT-U12-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 0431 PDF-SEGMENT-U12 submitted"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0431 PDF-SEGMENT-U12 submitted",
+  "enqueued_at": 1797413595.6585948
+ },
+ {
+  "job_id": "SWEEP-0433",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0429.md",
+   "hq/lane_tldr/Production/20261216-0429-resp.md",
+   "hq/team_ravi/testb-20261216-0429__testb__0429.md",
+   "hq/team_ravi/testb-20261216-0431__testb__0431.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
