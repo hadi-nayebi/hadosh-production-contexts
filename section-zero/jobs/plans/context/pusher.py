@@ -7,6 +7,7 @@ limit is never hit). Nobody else commits to this branch: jobcommit.py only enque
   pusher.py --loop adaptive   ADAPT-1905: interval from the rate budget (60-300 s, idle 180 s, pause <300)
   pusher.py --selftest-adaptive   planted test of the interval rule (no GitHub)
   pusher.py --status      queue depth, budget, last cycle
+  pusher.py --selftest-queue-drop   planted MAIN-0342a/b replay: conflict hold, logged drop, CONFLICT_ALERT (no GitHub)
   pusher.py --selftest-noema-pull   planted-fixture test of the Noema row pull (no GitHub)
 
 Each cycle:
@@ -712,6 +713,93 @@ def plan_batch(groups, sweep, rem):
     return items, ledger, (ta, td), size
 
 
+HOLD_MAX_S = 6 * 3600   # QUEUE-DROP-0400: a conflict-held entry older than this is dropped, logged + alerted
+DROPPED = HID + 'DROPPED.jsonl'
+
+
+def split_conflicted(groups, skip, now=None):
+    """QUEUE-DROP-0400. Pure. groups = [(job_id, g, rels)]. Paths in skip (branch conflict) are removed
+    from the batch, but every entry touching one is HELD (returned for put_back) so it lands once the
+    path reconciles; files of the same job that are not in conflict still land now (re-landing them
+    later is a no-op). An entry held longer than HOLD_MAX_S is DROPPED (returned, caller logs why).
+    Returns (groups_to_land, held_entries, dropped_entries, notes)."""
+    now = now or time.time()
+    out, held, dropped, notes = [], [], [], []
+    for j, g, rels in groups:
+        hit = [r for r in rels if r in skip]
+        keep = [r for r in rels if r not in skip]
+        if hit:
+            for e in g.get('entries', []):
+                if not set(e.get('files', [])) & set(hit): continue
+                (dropped if now - e.get('ts', now) > HOLD_MAX_S else held).append(e)
+            notes.append(f"CONFLICT-HOLD {j}: {', '.join(hit)[:300]} held in queue (branch conflict; see CONFLICT_ALERT.md)")
+            if not keep and not g.get('deletes'): continue
+        out.append((j, g, keep))
+    if dropped:
+        notes.append('QUEUE-DROP conflict-held > %dh: ' % (HOLD_MAX_S // 3600) + ', '.join(e['job_id'] for e in dropped))
+    return out, held, dropped, notes
+
+
+def unlanded_groups(groups, ledger):
+    """QUEUE-DROP-0400. Pure. Queued groups (with entries) whose job has no ledger row this batch."""
+    landed = {e['job_id'] for e in ledger}
+    return [(j, g) for j, g, _ in groups if g.get('entries') and j not in landed]
+
+
+def log_dropped(entries, why, path=None):
+    if not entries: return
+    with open(path or DROPPED, 'a') as f:
+        for e in entries:
+            f.write(json.dumps({'at': now_ny().isoformat(), 'job_id': e.get('job_id'), 'files': e.get('files', []),
+                                'enqueued': e.get('ts'), 'why': why}) + '\n')
+
+
+def selftest_queue_drop():
+    """Planted (QUEUE-DROP-0400 + CONFLICT-ALERT-0400): replays MAIN-0342a/b. (1) a job whose only file
+    is in conflict is held, not vanished; (2) a mixed job lands its clean file and is held for the
+    conflicted one; (3) a 7 h old held entry is dropped and the drop is logged with why; (4) a group that
+    plan_batch turned into no ledger row is reported; (5) 3 consecutive skipped cycles write one
+    CONFLICT_ALERT line, cycle 4 writes none, a landed path writes CLEARED; the OLD strip line would
+    have lost (1)."""
+    import tempfile, branchsync
+    ok, why = True, []
+    t = time.time()
+    ea = {'job_id': 'MAIN-0342a', 'files': ['core/jobs/lane_wake.py'], 'ts': t - 60, 'key': 'a'}
+    eb = {'job_id': 'MAIN-0342b', 'files': ['job_instances/X.md', 'core/ok.py'], 'ts': t - 60, 'key': 'b'}
+    eo = {'job_id': 'OLD-1', 'files': ['hq/HQ.json'], 'ts': t - 7 * 3600, 'key': 'o'}
+    G = lambda e: (e['job_id'], {'entries': [e], 'msgs': ['x'], 'deletes': set()}, sorted(e['files']))
+    skip = {'core/jobs/lane_wake.py', 'job_instances/X.md', 'hq/HQ.json'}
+    old = [(j, g, [r for r in rels if r not in skip]) for j, g, rels in map(G, (ea, eb, eo))]
+    lost_old = [j for j, g, rels in old if not rels]
+    if lost_old != ['MAIN-0342a', 'OLD-1']: ok = False; why.append(f'plant: old strip did not empty {lost_old}')
+    out, held, dropped, notes = split_conflicted([G(ea), G(eb), G(eo)], skip, now=t)
+    if [j for j, _, _ in out] != ['MAIN-0342b'] or out[0][2] != ['core/ok.py']: ok = False; why.append(f'land set {out}')
+    if sorted(e['job_id'] for e in held) != ['MAIN-0342a', 'MAIN-0342b']: ok = False; why.append(f'held {held}')
+    if [e['job_id'] for e in dropped] != ['OLD-1']: ok = False; why.append(f'dropped {dropped}')
+    if not any('CONFLICT-HOLD MAIN-0342a' in n for n in notes): ok = False; why.append('no hold note')
+    with tempfile.TemporaryDirectory() as d:
+        log_dropped(dropped, 'conflict-held > 6h', path=d + '/D.jsonl')
+        rows = [json.loads(l) for l in open(d + '/D.jsonl')] if os.path.exists(d + '/D.jsonl') else [{}]
+        if rows[0].get('job_id') != 'OLD-1' or 'conflict-held' not in rows[0].get('why', ''): ok = False; why.append('drop log missing')
+        nl = unlanded_groups([G(ea), G(eb)], [{'job_id': 'MAIN-0342b'}])
+        if [j for j, _ in nl] != ['MAIN-0342a']: ok = False; why.append(f'noop {nl}')
+        sp, ap = d + '/s.json', d + '/A.md'
+        w = {'core/jobs/lane_wake.py': '3-way conflict (8)'}
+        r1 = branchsync.note_streaks({'core/jobs/lane_wake.py'}, w, sp, ap, at='c1')
+        r2 = branchsync.note_streaks({'core/jobs/lane_wake.py'}, w, sp, ap, at='c2')
+        if r1 or r2 or os.path.exists(ap): ok = False; why.append('alerted before cycle 3')
+        r3 = branchsync.note_streaks({'core/jobs/lane_wake.py'}, w, sp, ap, at='c3', held={'core/jobs/lane_wake.py': ['MAIN-0342a']})
+        r4 = branchsync.note_streaks({'core/jobs/lane_wake.py'}, w, sp, ap, at='c4')
+        txt = open(ap).read() if os.path.exists(ap) else ''
+        if r3 != ['core/jobs/lane_wake.py'] or r4 or txt.count('| CONFLICT 3 cycles') != 1 or 'MAIN-0342a' not in txt:
+            ok = False; why.append(f'alert r3={r3} r4={r4} txt={txt[-300:]!r}')
+        branchsync.note_streaks(set(), {}, sp, ap, at='c5')
+        if 'CLEARED after 4 cycles | core/jobs/lane_wake.py' not in open(ap).read(): ok = False; why.append('no CLEARED')
+        if json.load(open(sp)): ok = False; why.append('streak not reset')
+    print('pusher queue-drop + conflict-alert selftest', 'PASS 5/5' if ok else 'FAIL ' + '; '.join(why))
+    return 0 if ok else 1
+
+
 def batch_message(ledger, ta, td, nfiles, ledger_rel):
     jobs = [e for e in ledger]
     head = f'batch {now_ny():%H:%M:%S}: {len(jobs)} jobs (+{ta} -{td} lines, {nfiles} files)'
@@ -804,6 +892,7 @@ def cycle(dry=False):
         groups.append((j, g, sorted(g['files']))); size += sz
     notes, landed, ledger, sha = [], 0, [], None
     sweep, unowned = [], 0
+    held_conf = []
     try:
         if dry:
             rem = dict(BRC.get('rem') or {})
@@ -828,7 +917,20 @@ def cycle(dry=False):
             # must also be protected from pull-down resurrection.
             queued_deletes |= gitq.queued_deletes()
             sy = branchsync.reconcile(rem, queued_rels, _gb, in_scope, deletes=queued_deletes)
-            groups = [(j, g, [r for r in rels if r not in sy['skip']]) for j, g, rels in groups]
+            # QUEUE-DROP-0400 (MAIN-0342a/b vanished 03:43): this line used to strip conflicted paths from
+            # queued jobs and the emptied jobs fell out of plan_batch with no ledger row, no log line and no
+            # put_back. Now conflicted entries stay in the queue (named), age out only with a logged drop.
+            groups, held_conf, dropped_conf, cnotes = split_conflicted(groups, sy['skip'])
+            notes += cnotes
+            log_dropped(dropped_conf, 'conflict-held > %dh, path never reconciled' % (HOLD_MAX_S // 3600))
+            try:
+                hj = {}
+                for e in held_conf + dropped_conf:
+                    for r in e.get('files', []):
+                        if r in sy['skip']: hj.setdefault(r, []).append(e['job_id'])
+                alerted = branchsync.note_streaks(sy['skip'], sy.get('why'), held=hj)
+                if alerted: notes.append(f'CONFLICT-ALERT {len(alerted)} paths skipped >{branchsync.ALERT_AFTER} cycles -> CONFLICT_ALERT.md: ' + ', '.join(alerted)[:400])
+            except Exception as ex: notes.append(f'conflict-alert failed {type(ex).__name__}: {ex}')
             extra = sorted(sy['push'] - queued_rels - sy['skip'])[:300]   # payload cap: rest next cycle
             if extra:
                 groups.append((f'SYNC-MERGE-{now_ny():%H%M}', {'msgs': [f'sync/done: merge-before-push {len(extra)} files (branch+local merged / newest job state)'],
@@ -862,6 +964,10 @@ def cycle(dry=False):
             | {r for _, g, _ in groups for r in g.get('deletes', [])}
         sweep, unowned = drift(rem, skip) if not dry else ([], 0)
         items, ledger, (ta, td), psize = plan_batch(groups, sweep, rem)
+        noop = unlanded_groups(groups, ledger)
+        if noop:   # QUEUE-DROP-0400: an entry that leaves the queue without a ledger row is logged with why
+            notes.append('QUEUE-NOOP (entry closed, nothing to land: files equal to branch, missing, or refused above): ' + ', '.join(j for j, _ in noop)[:400])
+            if not dry: log_dropped([e for _, g in noop for e in g.get('entries', [])], 'no-op: every file equal to branch, missing locally, or refused by a gate named in LOG.md')
         if FUTURE_REFUSED:
             notes.append('future-stamp gate refused (row 10618, fix stamp + re-enqueue): '
                          + ', '.join(sorted(set(FUTURE_REFUSED))))
@@ -951,6 +1057,7 @@ def cycle(dry=False):
                 try: os.remove(L + ledger_rel)
                 except OSError: pass
         gitq.put_back(later)
+        gitq.put_back(held_conf)
     except Stop as s:
         if not dry: gitq.put_back(entries)
         ledger = []; sha = None
@@ -1042,6 +1149,7 @@ def main(a):
     if '--selftest-inbox-create-only' in a: return selftest_inbox_create_only()
     if '--selftest-delete' in a: return selftest_delete()
     if '--selftest-binary' in a: return selftest_binary_route()
+    if '--selftest-queue-drop' in a: return selftest_queue_drop()
     if '--dry-run' in a: print(cycle(dry=True)); return 0
     print(cycle()); return 0
 

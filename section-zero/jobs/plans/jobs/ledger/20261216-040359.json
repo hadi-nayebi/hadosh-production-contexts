@@ -1,0 +1,96 @@
+[
+ {
+  "job_id": "TLDR-0402a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-977.lock",
+   "hq/inbox_ravi/_alloc/r-978.lock",
+   "hq/inbox_ravi/r-977.md",
+   "hq/inbox_ravi/r-978.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S1P3-ravi-R6.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 393,
+  "lines_removed": 336,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: wake0402 OPS star1 scored + SEG-IMAGE star1 + P3 ravi mirror CLAIMABLE + D23/D24 settled + r-977"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 03:58 review-process question with Noema (r-978)",
+  "enqueued_at": 1797411702.5061176
+ },
+ {
+  "job_id": "TLDR-0356",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/lane_tldr/Context/20261216-0356-resp.md",
+   "hq/lane_tldr/Context/20261216-0356-resp.session.log",
+   "hq/team_ravi/context-20261216-0401__context__0401.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0356 accept landed, F1 F2 routed",
+  "enqueued_at": 1797411710.3564024
+ },
+ {
+  "job_id": "MAIN-0402a",
+  "author": "ravi",
+  "files": [
+   "context/pusher.py"
+  ],
+  "deletes": [],
+  "lines_added": 109,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "catalog/done: QUEUE-DROP-0400 + CONFLICT-ALERT-0400: pusher no longer strips conflicted paths out of queued jobs silently (MAIN-0342a/b vanished 03:43): conflicted entries held in queue, drop only after 6h logged to DROPPED.jsonl, no-op entries logged; branchsync.note_streaks writes hidden_files/gitq/CONFLICT_ALERT.md for a path skipped >2 cycles (+CLEARED); --selftest-queue-drop PASS 5/5, planted old strip FAIL",
+  "enqueued_at": 1797411732.6745844
+ },
+ {
+  "job_id": "TLDR-0402",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0355-resp.md",
+   "hq/lane_tldr/TestB/20261216-0355-resp.session.log",
+   "hq/team_ravi/testb-20261216-0402__testb__0402.md",
+   "jobs/ctx/TLDR-0402.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0355 accept panel image",
+  "enqueued_at": 1797411733.757015
+ },
+ {
+  "job_id": "SWEEP-0403",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0359-resp.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
