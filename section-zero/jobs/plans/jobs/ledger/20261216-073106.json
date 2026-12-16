@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-0723",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0723-resp.md",
+   "hq/lane_tldr/Context/20261216-0723-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0723 accept",
+  "enqueued_at": 1797424221.4876304
+ },
+ {
+  "job_id": "TLDR-0728a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-SEG-DRAFT.review.v15.lock",
+   "job_types/_reviews/PDF-SEG-DRAFT-ravi-r16.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEG-DRAFT v15 review r16 accept",
+  "enqueued_at": 1797424247.0419393
+ },
+ {
+  "job_id": "SWEEP-0731",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0723-resp.md",
+   "hq/team_ravi/production-20261216-0728__production__0728.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]
