@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U7-ravi-PROD-R
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: REJECTED
 held_on: ''
 objective: 'PDF-SEGMENT v16 segment unit-07 locked transcript; production run (Hadi 03:13 D21: graduated type, all remaining instances for this video minted; one run, side-chat agent review, no both-sides
   cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -146,6 +146,8 @@ history:
 - 2026-12-16T09:06:05+00:00 CLAIMABLE->CLAIMED by TestB-0405
 - 2026-12-16T09:07:00+00:00 CLAIMED->RUNNING
 - 2026-12-16T09:07:00+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U7-ravi-PROD/segments.json
+- 2026-12-16T09:22:00+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T09:22:00+00:00 IN_REVIEW->REJECTED stale submit note segments 6 != real 7, check1 exit 1
 claimed_by: TestB-0405
 claimed_at: '2026-12-16T09:06:05+00:00'
 kill_at: '2026-12-16T09:26:05+00:00'
@@ -154,6 +156,13 @@ skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
 done_at: '2026-12-16T09:07:00+00:00'
 own_minutes: 0.9
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U7-ravi-PROD/segments.json
+reviewed_at: '2026-12-16T09:22:00+00:00'
+review_wait_minutes: 15.0
+review:
+  by: noema
+  verdict: 'no'
+  evidence: 'wake0418 cross-review: checks rerun verbatim 2/3 exit 0, check1 exit 1 note segments 6 != real segment count 7 (redo sealed without rewriting the original submit note); sample 5 claims 1/5 wrong - content itself fixed: 13 beats B066-B079 flipped transcript order all assigned once, 13 panels one beat each, transcript_sha b7665d70 pinned, boundaries read as scenes; redo minted PDF-SEGMENT-U7-ravi-PROD-R-R, change required: rewrite submit note segments to 7 and rerun check1 exit 0 before seal'
+  at: '2026-12-16T09:22:00+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
