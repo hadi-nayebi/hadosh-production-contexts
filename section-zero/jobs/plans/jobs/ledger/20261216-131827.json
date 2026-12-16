@@ -1,0 +1,101 @@
+[
+ {
+  "job_id": "MAIN-1318a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1082.lock",
+   "hq/inbox_ravi/r-1082.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "answers n-2197-2199",
+  "enqueued_at": 1797445040.8264413
+ },
+ {
+  "job_id": "TLDR-1317",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1314-resp.md",
+   "hq/lane_tldr/TestB/20261216-1314-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1314 idle",
+  "enqueued_at": 1797445048.7386105
+ },
+ {
+  "job_id": "CLAIM-Context-1314",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3C.md"
+  ],
+  "deletes": [],
+  "lines_added": 220,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U14-ravi-R3C by Context-1314 before work",
+  "enqueued_at": 1797445081.6914713
+ },
+ {
+  "job_id": "CLAIM-TestB-1317",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4C.md"
+  ],
+  "deletes": [],
+  "lines_added": 236,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U12-ravi-R4C by TestB-1317 before work",
+  "enqueued_at": 1797445086.4057758
+ },
+ {
+  "job_id": "SYNC-MERGE-1318",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1318",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1314-resp.md",
+   "hq/team_ravi/liaison-20261216-1315-2__liaison__1315.md",
+   "hq/team_ravi/liaison-20261216-1315__liaison__1315.md",
+   "hq/team_ravi/production-20261216-1316__production__1316.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 24 drifted text files"
+ }
+]
