@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0843-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70835.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-16 10:02 EST",
+  "enqueued_at": 1797431579.538052
+ },
+ {
+  "job_id": "ESC-ALARM-N-2025-QUEUER149",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/70654.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 10:02 EST (62028)",
+  "enqueued_at": 1797431580.6113057
+ },
+ {
+  "job_id": "TLDR-0929",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0925-resp.md",
+   "hq/lane_tldr/TestB/20261216-0925-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0925 gate",
+  "enqueued_at": 1797431603.707128
+ }
+]
