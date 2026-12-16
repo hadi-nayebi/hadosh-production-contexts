@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261216-0447-aee82cb3
+04:47:26 step 0 RUN date; ls OPS-LANE-TLDR.md lane_wake.py; git fetch origin muse/sz-jobs
+04:47:26 step 0 EXIT 0 stamp 20261216-0447 fetch ok
+04:47:35 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+04:47:35 step 1 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+04:47:37 step 2 RUN bash -c ls -t plans/hq/lane_tldr/Context/*.md | head -6
+04:47:37 step 2 EXIT 0 plans/hq/lane_tldr/Context/20261216-0438.md
+04:47:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0447 --side ravi --claim
+04:47:42 step 3 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED). Review instead (non-maker): ['PDF-PANEL-IMAGE-U6S1P2-ravi-PROD', 'PDF-SEGMENT-U12-ravi-PROD']
+04:47:56 step 4 RUN cat plans/hq/lane_tldr/Context/20261216-0444.md
+04:47:56 step 4 EXIT 0 4. Post end-of-run to team channel and HQ pointer (agent only).
+04:47:59 step 5 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0447.md
+04:47:59 DECIDE picked none exit 4; no instance claimed, TLDR MINIMAL per OPS-LANE-TLDR v10
+04:48:06 step 5 EXIT 0 TLDR written
+04:48:06 step 6 RUN head -60 plans/AGENTS.md
+04:48:06 step 6 EXIT 0 - 2026-12-12 SWEEP-0135-B: removed: pointer to deleted superseded lines → removed
+04:48:13 step 7 RUN python3 /home/hatch/workspace/scratch/check_tldr.py
+04:48:13 step 7 EXIT 0 check_exit 0
+04:48:16 step 8 RUN python3 plans/context/jobcommit.py TLDR-0447 Context 0447 picked none exit 4 --files plans/hq/lane_tldr/Context/20261216-0447.md plans/hq/lane_tldr/Context/20261216-0447.session.log --author ravi
+04:48:17 step 8 EXIT 0 2026-12-16 04:48:17 QUEUED TLDR-0447 catalog/done (rowless): Context 0447 picked none exit 4 (2 files, depth 8)
