@@ -1,0 +1,38 @@
+session_id: ravi-ctx-20261216-1256-worker
+12:56:18 step 1 RUN pwd; date; ls OPS-LANE-TLDR.md; ls -td plans/hq/lane_tldr/Context/*
+12:56:18 step 1 EXIT 0 stamp 20261216-1256, previous wake 1253 paired files present
+12:56:30 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-1253.md and session log head and OPS-LANE-TLDR.md head
+12:56:30 step 2 EXIT 0 OPS-LANE-TLDR v11; 1253 picked none exit 4
+12:56:37 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log --oneline -3 FETCH_HEAD
+12:56:39 step 3 EXIT 0 fresh muse/sz-jobs fetched
+12:56:39 step 4 RUN cat plans/hq/lane_tldr/Context/20261216-1253-resp.md
+12:56:39 step 4 EXIT 0 previous TLDR has paired response
+12:56:44 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1256 --side ravi --claim
+12:57:05 step 5 EXIT 0 lane_wake output in scratch ctx1256-lane_wake.out
+12:57:12 step 6 RUN cat instance PDF-LEGIBILITY-U14-ravi-R3.md and history files listed by lane_wake
+12:57:12 step 6 EXIT 0 history+instance read to scratch
+12:57:18 step 7 RUN verify pdf sha256 + record + render pdftoppm -png -scale-to-x 400 pages; grep history verdicts/later
+12:57:19 step 7 EXIT 0 renders made, pdf sha verified against fill
+12:57:29 step 8 RUN read plans/AGENTS.md; grep history resp/review lines; identify render sizes
+12:57:30 step 8 EXIT 0 AGENTS+history grep read; renders 400px wide viewed
+12:57:37 step 9 RUN pdftotext -bbox caption sizes; mv render-2..4 to scratch (not target_files)
+12:57:37 step 9 EXIT 0 extra page renders in scratch, only target render-1 in instance dir
+12:57:37 DECIDE all 10 panels pass V5: captions below panels black-on-white readable at 400px, none covering picture, consistent with U9 ravi read; cover-only render-1 defect repeats as finding
+12:57:44 step 10 RUN cat U9 submit note example; write checklist.json + submit note
+12:57:45 step 10 EXIT 0 checklist+submit written fail_count 0 verdict pass
+12:57:51 step 11 RUN deliverable checks verbatim from instance front matter (4 checks)
+12:57:51 step 11 EXIT 0 deliverable checks run
+12:57:55 step 12 RUN python3 plans/core/jobs/jobs.py --help; seal --help
+12:57:55 step 12 EXIT 0 jobs.py usage read
+12:58:00 step 13 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U14-ravi-R3 --output plans/job_instances/PDF-LEGIBILITY-U14-ravi-R3/checklist.json
+12:58:01 step 13 EXIT 0 seal run
+12:58:19 step 14 RUN grep injected/stamps examples in Context TLDRs; tail TestB 1255 session log
+12:58:19 step 14 EXIT 0 injected line format confirmed; TestB 1255 all-pass V5 read noted
+12:58:19 step 15 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1256.md
+12:58:19 step 15 EXIT 0 TLDR written
+12:58:24 step 16 RUN OPS-LANE-TLDR v11 deliverable checks with report_file/lane substituted
+12:58:24 step 16 EXIT 1 TLDR shape+instance checks run
+12:58:31 step 17 RUN inline TLDR shape check (step16 parser split on --- inside check string) + lifecycle grep; sed RUN count 17->18
+12:58:31 step 17 EXIT 0 inline shape check
+12:58:36 step 18 RUN python3 plans/context/jobcommit.py TLDR-1256 "PDF-LEGIBILITY-U14-ravi-R3 submitted" --files instance checklist render-1 submit TLDR session-log --author ravi
+12:58:39 step 18 EXIT 0 jobcommit TLDR-1256 queued
