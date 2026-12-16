@@ -1,0 +1,11 @@
+session_id: exec1855-f08de8ae080c
+RUN sync.py from lane-execute-1852 base exit 0 head 3aa8ee802665cc3ea5aaf012bc99b9773a56310d fetch 6 sync-set five present
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Execute=builder exit 0
+RUN read previous 20261216-1852.md + 20261216-1852-resp.md accept exit 0
+RUN python3 plans/core/jobs/lane_wake.py --lane Execute --worker Execute-1855 --side noema --claim exit 3 NONE claimable killed PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 past kill_at
+DECIDE picked none builder pool empty reviewer-role side:noema fresh-checks not builder work side:ravi not picked worker never mints
+SKIP minting and side:ravi picks
+RUN census job_instances exit 0 CLAIMABLE 4 (2 side:noema reviewer-role, 2 side:ravi)
+RUN OPS-LANE-TLDR v11 deliverable checks tldr exit 0 instance exit 0 report_file plans/hq/lane_tldr/Execute/20261216-1855.md lane Execute
+RUN push.py guard exit 3 killed file changed remotely to BLOCKED, local kill not committed
+RUN push.py TLDR+session log one commit force=False readback at remote head
