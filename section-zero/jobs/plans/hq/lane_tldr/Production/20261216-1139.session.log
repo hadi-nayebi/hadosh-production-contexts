@@ -1,0 +1,26 @@
+session_id: prod-1139-cb25137d
+11:39:34 step 1 RUN date + ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py; mkdir -p lane dir scratch
+11:39:34 step 1 EXIT 0 stamp 20261216-1139, type+picker present
+11:39:40 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md (v11)
+11:39:40 step 2 EXIT 0 worker rules loaded
+11:39:45 step 3 RUN cat plans/AGENTS.md plans/job_types/AGENTS.md; ls -t plans/hq/lane_tldr/Production/
+11:39:45 step 3 EXIT 0 previous 1135 TLDR+resp present
+11:39:50 step 4 RUN cat 20261216-1135.md and -resp.md
+11:39:50 step 4 EXIT 0 prev picked none, resp blocked mint fault; no unanswered block
+11:39:59 step 5 RUN create session log with unique session_id
+11:39:59 step 5 EXIT 0 session log started
+11:40:07 step 6 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+11:40:11 step 6 EXIT 0 fresh muse/sz-jobs fetched
+11:40:22 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1139 --side ravi --run-kind production --claim
+11:40:45 step 7 EXIT 3 lane_wake output in scratch/prod1139-wake.txt
+11:40:50 step 8 RUN python3 count production instances by side/lifecycle in plans/job_instances
+11:40:51 step 8 EXIT 0 counts printed
+11:41:08 DECIDE exit 3 = picked none MINIMAL per body step 1; no instance to run/seal
+11:41:08 step 9 RUN write TLDR 20261216-1139.md
+11:41:08 step 9 EXIT 0 TLDR written
+11:41:08 step 10 RUN OPS-LANE-TLDR v11 deliverable-1 check on TLDR
+11:41:08 step 10 EXIT 1 TLDR check
+11:41:23 step 11 RUN OPS-LANE-TLDR v11 deliverable-1 check via json parse (step10 parser regex failed, not TLDR)
+11:41:23 step 11 EXIT 0 TLDR deliverable-1 check
+11:41:34 step 12 RUN jobcommit TLDR-P1139 TLDR+session log --author ravi
+11:41:35 step 12 EXIT 0 jobcommit queued TLDR-P1139 (log line appended after queue; TLDR session RUN 12 includes this step)
