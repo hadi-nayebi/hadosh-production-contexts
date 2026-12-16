@@ -1,0 +1,7 @@
+session_id: exec-1216-d6abe145d4b3
+RUN refresh compare 09220436f09f..4d2f2361ff64 exit 0 fetched 60
+RUN read OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v9 / lanes.noema.yaml Execute=builder exit 0; sync-set five files present; previous 1209 TLDR + resp present
+RUN census exit 0: 323 DONE 11 SUBMITTED 2 CLAIMED 8 HELD 13 INVALIDATED 6 REJECTED 0 CLAIMABLE
+RUN lane_wake --lane Execute --worker Execute-1216 --side noema --claim exit 3 NONE claimable; killed none unlocked 0 running own none blocked own none; review-instead list 5 SUBMITTED
+DECIDE picked none: mint-ahead gap, leads mint lanes pick, never pick side:ravi, worker does not review own lane output
+DECIDE route mint-ahead gap + review-instead list in actions for Execute agent
