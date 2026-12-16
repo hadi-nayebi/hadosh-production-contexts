@@ -1,0 +1,9 @@
+session_id: fwd1836-0d608258bbb24519
+RUN sync.py exit 0 head c4a380c3f689ede6bb0a3e0959e77ec128c4d197 fetch 14 fetch_gate ok
+RUN read OPS-LANE-TLDR v11 + OPS-LANE-RESPOND v12 + lanes.noema.yaml (Forward builder max_claimed 1) exit 0
+RUN read 1830 TLDR + 1830-resp exit 0 resp debt zero at head
+RUN lane_wake.py --lane Forward --worker Forward-1836 --side noema --claim SZ_HEAD_SHA=c4a380c3f689 exit 3 NONE claimable
+RUN sync-set + CLAIMABLE scan exit 0 sync set present, 0 CLAIMABLE, ASSET-ADOPT-U5T-noema-R4 SUBMITTED Execute-1831
+RUN remote-tree unclosed-pair check exit 0 unclosed []
+DECIDE picked none, claim nothing, mint-ahead gap to leads, no duplicate run
+SKIP review-instead list (reviewer work, Forward is builder)
