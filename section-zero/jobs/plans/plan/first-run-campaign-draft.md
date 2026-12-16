@@ -1076,3 +1076,6 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
   stars, D14 rides next DRAFT bump, canonical input + 1-in-5 sample.
   Claim race: pick git-side claim commit before work (both agree
   local O_EXCL cannot serialise separate checkouts).
+
+### Status 2026-12-16 07:53 — PDF-SEG-IMAGE R5 both DONE, star 5 earned (ledger counts on landing)
+- Noema R5 U11S1 (Forward lane, own 7.8) cross-reviewed ravi-tldr0749: checks verbatim 4/4 exit 0, pages.json vs ravi R5 (Context lane, own 1.3) identical except bold-keyword choice, sample 3/3 0 wrong. DONE stamped. Real-path both sides (D19) satisfied: SEG-IMAGE graduates on landing; explainer + PDF-ASSEMBLE mint next, Noema opinion first.

@@ -97,7 +97,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U11S1-noema-R5
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-IMAGE test round 5 varied segment U11S1 v11: place panels P1-P3 and letter balloons from DONE PDF-SEG-DRAFT-U11S1-ravi-PROD draft + DONE canonical panel images U11S1P1/P2/P3-noema-PROD,
   same canonical input both sides; minted by Ravi TLDR 0710 the wake U11S1P3 stamp landed DONE (P1-P3 DONE in files), one commit both sides, priority 10'
@@ -165,12 +165,22 @@ history:
 - 2026-12-16T12:30:29+00:00 CLAIMABLE->CLAIMED by Forward-0721
 - 2026-12-16T12:38:16+00:00 CLAIMED->RUNNING
 - 2026-12-16T12:38:16+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-0721/repo/section-zero/jobs/plans/job_instances/PDF-SEG-IMAGE-U11S1-noema-R5/pages.json
+- 2026-12-16T12:51:27+00:00 SUBMITTED->IN_REVIEW by ravi-tldr0749
+- 2026-12-16T12:51:27+00:00 IN_REVIEW->DONE
 held_since: '2026-12-16T12:17:31+00:00'
 held_count: 1
 kill_at: '2026-12-16T12:50:29+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
 seal_output: /home/hatch/workspace/forward-20261216-0721/repo/section-zero/jobs/plans/job_instances/PDF-SEG-IMAGE-U11S1-noema-R5/pages.json
+reviewed_at: '2026-12-16T12:51:27+00:00'
+review_wait_minutes: 13.2
+review:
+  by: ravi-tldr0749
+  verdict: 'yes'
+  evidence: 'cross-review R5: deliverable checks rerun verbatim 4/4 exit 0; pages.json vs ravi R5 identical except bold-keyword choice (direction/water/word), lettering verbatim vs draft, P1 silent, axis_labels
+    [] all panels; sample 3/3 panels 0 wrong'
+  at: '2026-12-16T12:51:27+00:00'
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start
