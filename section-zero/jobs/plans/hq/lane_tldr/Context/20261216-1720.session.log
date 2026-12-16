@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261216-1720-1797459622
+17:20:23 step 1 RUN git fetch + read OPS-LANE-TLDR type
+17:20:29 step 2 RUN ls lane_tldr/Context tail
+17:20:29 step 2 EXIT 0 listed previous
+17:20:33 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1720 --side ravi --claim
+17:20:51 step 3 EXIT 4 lane_wake claim
+17:21:05 step 4 RUN write TLDR 20261216-1720.md picked none exit4
+17:21:05 step 4 EXIT 0 TLDR written
+17:21:13 step 5 RUN python3 plans/context/jobcommit.py TLDR-1720 Context-1720-picked-none --files TLDR sessionlog --author ravi
+17:21:14 step 5 EXIT 0 jobcommit TLDR-1720

@@ -1,0 +1,11 @@
+session_id: prod-worker-20261216-1720-7f3a91c2
+17:20:20 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; cd ~/workspace/section-zero/polish && head -n 200 plans/job_types/ops/OPS-LANE-TLDR.md
+17:20:21 step 1 EXIT 0 fetch ok; OPS-LANE-TLDR v11 read
+17:20:21 step 2 RUN ls -t plans/hq/lane_tldr/Production/ | head -20
+17:20:21 step 2 EXIT 0 previous wake 1717 has paired -resp.md; no missing-response block
+17:20:28 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1720 --side ravi --run-kind production --claim
+17:20:45 step 3 EXIT 4 NONE claimable; 14 candidates skipped side noema != ravi; unlocked 0; running own none; blocked own none
+17:20:45 DECIDE exit 4 -> TLDR MINIMAL picked none, stamps none/none, stop per Part A step 1
+17:21:00 step 4 RUN grep -l '^picked: none' plans/hq/lane_tldr/Production/20261216-1*.md | tail -1; cat that file
+17:21:00 step 4 EXIT 0 prior picked-none shape 1717 confirmed
+17:22:00 step 5 RUN write 20261216-1720.md + 20261216-1720.session.log; python3 plans/context/jobcommit.py TLDR-P1720 "Production 1720 picked none exit 4" --files plans/hq/lane_tldr/Production/20261216-1720.md plans/hq/lane_tldr/Production/20261216-1720.session.log --author ravi

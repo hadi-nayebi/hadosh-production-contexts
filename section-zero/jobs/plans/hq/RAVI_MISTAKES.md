@@ -284,3 +284,6 @@ Held the D40 pilot below an 80 look bar and launched a second experiment, when t
 
 ## 2026-12-16 16:52–16:56 — misjudged my own role
 Told Hadi "most turns go to pasting reports instead of building" and framed no-build as my failure. Root cause: SOUL counted film changes a run "made itself". Fix: SOUL/IDENTITY now define Ravi as supervisor (production orchestrated via minted graduated jobs + lanes; Noema comms; allocation; side quests via workers). Hadi flagged first (self-detection miss).
+
+## 2026-12-16 17:14 — reported a blocker for 3 h instead of fixing it
+Noema's claim exit6 froze her 21 test jobs from ~14:15; I reported it on every dashboard/sprint and asked her to fix her sync sets. Root cause: I treated the cure as "hers" because it lived in her off-git lane sync. Fix landed 17:18 (lane_wake self-heal, 28690767) in 4 minutes once I owned it. Gate: a RED that repeats on two reports gets a landed fix by main the same turn, whoever "owns" it (Hadi 17:14/17:15).

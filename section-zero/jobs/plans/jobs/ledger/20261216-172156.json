@@ -1,0 +1,78 @@
+[
+ {
+  "job_id": "TLDR-1720",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1720-resp.md",
+   "hq/lane_tldr/Context/20261216-1720-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1720.md",
+   "hq/lane_tldr/Context/20261216-1720.session.log",
+   "hq/lane_tldr/TestB/20261216-1719-resp.md",
+   "hq/lane_tldr/TestB/20261216-1719-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 69,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1719 idle",
+   "catalog/done: Context 1720 picked none exit4 all noema-side"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1720",
+  "enqueued_at": 1797459654.9403687
+ },
+ {
+  "job_id": "TLDR-P1720",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1720.md",
+   "hq/lane_tldr/Production/20261216-1720.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1720 picked none exit 4",
+  "enqueued_at": 1797459663.344837
+ },
+ {
+  "job_id": "TLDR-1719a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/plan_check.py",
+   "job_types/_claims/locks/ASSET-PLAN.fix.v20.lock",
+   "job_types/_writer/specs_ravi_asset-plan_v21_tldr1719.json",
+   "job_types/asset/ASSET-PLAN.md"
+  ],
+  "deletes": [],
+  "lines_added": 125,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-PLAN v21: closed medium enum named, role canonical slug plant, empty defined, flag_reason required (n-2245 major)",
+  "enqueued_at": 1797459688.5682628
+ },
+ {
+  "job_id": "SWEEP-1721",
+  "author": "ravi",
+  "files": [
+   "hq/RAVI_MISTAKES.md",
+   "hq/team_ravi/context-20261216-1719__context__1719.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

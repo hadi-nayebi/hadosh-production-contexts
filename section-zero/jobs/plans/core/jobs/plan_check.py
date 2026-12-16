@@ -152,6 +152,14 @@ def check(plan, registry, catalog_ids, expect=None, bounds=None, row_shape="occu
         if require_flag_reason and "flag_reason" not in r:
             return f"{rid}: flag_reason missing (D40, --require-flag-reason)"
         if unique:
+            # v21 (n-2245 major L4xI4): role is a canonical slug naming the
+            # asset function only -- no spaces/case/panel refs, so the same
+            # element cannot split into rows by role spelling (65/42/52/57
+            # rows on one pinned input). Location lives in cite, never role.
+            if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", r["role"]):
+                return (f"{rid}: role {r['role']!r} is not a canonical slug "
+                        "(lowercase hyphenated function name, no panel/page "
+                        "reference; v21)")
             # v20: one row per unique asset; a second medium+role row is
             # the per-occurrence shape that diverged 61 vs 556 (r-1081).
             asset_key = (r["medium"], norm_role(r["role"]))
@@ -906,8 +914,14 @@ def selftest():
     t(check(uplan, reg, catalog_ids(d), bounds=ub, row_shape="unique",
             require_flag_reason=True) is not None,
       "missing flag_reason refused under --require-flag-reason (D40)")
-    print(f"plan_check selftest {ok}/157")
-    return 0 if ok == 157 else 3
+    t(check(dict(uplan, assets=[dict(urow, role="Chair p1.1")]),
+            reg, catalog_ids(d), bounds=ub, row_shape="unique") is not None,
+      "role with case/space/panel ref refused, canonical slug (v21 n-2245)")
+    t(check(dict(uplan, assets=[dict(urow, role="hero-chair")]),
+            reg, catalog_ids(d), bounds=ub, row_shape="unique") is None,
+      "hyphenated slug role accepted (v21)")
+    print(f"plan_check selftest {ok}/159")
+    return 0 if ok == 159 else 3
 
 
 def note_rows(path, n):
