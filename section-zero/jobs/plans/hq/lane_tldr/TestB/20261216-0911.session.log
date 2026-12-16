@@ -1,0 +1,47 @@
+session_id: worker-testb-20261216-0911-a48a6ddc191e
+09:11:54 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; cd ~/workspace/section-zero/polish && sed -n "1,240p" plans/job_types/ops/OPS-LANE-TLDR.md
+09:11:55 step 1 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+09:12:06 step 2 RUN ls -1 plans/hq/lane_tldr/TestB/20261216-09*.md | tail -12; echo ---0907---; cat plans/hq/lane_tldr/TestB/20261216-0907.md; echo ---0902resp---; cat plans/hq/lane_tldr/TestB/20261216-0902-resp.md
+09:12:06 step 2 EXIT 0 findings routed: mint-ahead to Ravi-main/owners
+09:12:22 step 3 RUN cd ~/workspace/section-zero/repo && git rev-parse --short=9 FETCH_HEAD && git ls-tree -r --name-only FETCH_HEAD | grep -E "lane_tldr/TestB/20261216-09(02|04|07)" | sort; cd ~/workspace/section-zero/polish && ls plans/hq/lane_tldr/TestB/20261216-0904* plans/hq/lane_tldr/TestB/20261216-0907* 2>&1
+09:12:22 step 3 EXIT 0 plans/hq/lane_tldr/TestB/20261216-0907.session.log
+09:12:34 step 4 RUN python3 plans/core/jobs/lane_wake.py --help | head -60
+09:12:35 step 4 EXIT 0                         reasons
+09:12:52 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0911 --side ravi --top 3; echo picker_top_exit:$?
+09:13:00 step 5 EXIT 0 picker_top_exit:0
+09:13:09 step 6 RUN cat plans/hq/lane_tldr/TestB/20261216-0907.session.log
+09:13:09 step 6 EXIT 0 09:10:53 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0907 "TestB 0907 MINIMAL picked none respond gate" --files plans/hq/lane_tldr/TestB/20261216-0907.md plans/hq/lane_tldr
+09:13:29 step 7 RUN printf "%s\n" "DECIDE follow OPS-LANE-TLDR v11 do_not_pick_when: TLDRs 20261216-0904 and 20261216-0907 have no -resp locally or in fresh muse/sz-jobs 20d55b180, unanswered more than one wake, so MINIMAL claim nothing; picker --top shows NEXT PDF-PANEL-IMAGE-U10S3P13-ravi-PROD, respond lag not mint starvation" "SKIP step claim, why do_not_pick_when gate; skip is finding F1" >> plans/hq/lane_tldr/TestB/20261216-0911.session.log; date "+%H:%M:%S %Z"; cat ~/workspace/scratch/testb-0911-session-id.txt
+DECIDE follow OPS-LANE-TLDR v11 do_not_pick_when: TLDRs 20261216-0904 and 20261216-0907 have no -resp locally or in fresh muse/sz-jobs 20d55b180, unanswered more than one wake, so MINIMAL claim nothing; picker --top shows NEXT PDF-PANEL-IMAGE-U10S3P13-ravi-PROD, respond lag not mint starvation
+SKIP step claim, why do_not_pick_when gate; skip is finding F1
+09:13:29 step 7 EXIT 0 worker-testb-20261216-0911-a48a6ddc191e
+09:14:01 step 8 RUN python3 - <<PY
+import pathlib, subprocess, sys
+try:
+    import yaml
+except Exception as e:
+    print("yaml unavailable", e); sys.exit(2)
+t=pathlib.Path("plans/job_types/ops/OPS-LANE-TLDR.md").read_text()
+fm=t.split("---",2)[1]
+d=yaml.safe_load(fm)
+check=d["deliverables"][0]["check"].replace("<report_file>","plans/hq/lane_tldr/TestB/20261216-0911.md")
+print("running OPS-LANE-TLDR v11 deliverable1 check")
+p=subprocess.run(check,shell=True)
+print("deliverable1_exit",p.returncode)
+sys.exit(p.returncode)
+PY
+09:14:01 step 8 EXIT 1                                          ^
+09:14:15 step 8b RUN python3 - <<PY
+import pathlib, subprocess, sys, json
+lines=pathlib.Path("plans/job_types/ops/OPS-LANE-TLDR.md").read_text().splitlines()
+line=next(x for x in lines if x.startswith("deliverables:"))
+d=json.loads(line.split(":",1)[1].strip())
+check=d[0]["check"].replace("<report_file>","plans/hq/lane_tldr/TestB/20261216-0911.md")
+print("running OPS-LANE-TLDR v11 deliverable1 check (line-parse)")
+p=subprocess.run(check,shell=True)
+print("deliverable1_exit",p.returncode)
+sys.exit(p.returncode)
+PY
+09:14:15 step 8b EXIT 0 deliverable1_exit 0
+09:15:02 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0911 "TestB 0911 MINIMAL picked none respond gate" --files plans/hq/lane_tldr/TestB/20261216-0911.md plans/hq/lane_tldr/TestB/20261216-0911.session.log --author ravi
+09:15:03 step 9 EXIT 0 2026-12-16 09:15:03 QUEUED TLDR-B0911 catalog/done (rowless): TestB 0911 MINIMAL picked none respond gate (2 files, depth 4)

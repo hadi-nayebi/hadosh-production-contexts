@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "MANIFESTO-0900",
+  "author": "ravi",
+  "files": [
+   "hq/FOCUS.md",
+   "hq/team_ravi/manifesto-20261216-0914-2__manifesto__0914.md",
+   "hq/team_ravi/manifesto-20261216-0914__manifesto__0914.md",
+   "manifesto/20261216-09.md"
+  ],
+  "deletes": [],
+  "lines_added": 60,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "end",
+  "status": "done",
+  "what": "manifesto 09:00 graduated 5/101 ASSEMBLE R1 ravi DONE census 101/101",
+  "enqueued_at": 1797430462.4017136
+ },
+ {
+  "job_id": "TLDR-0913",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0904-resp.md",
+   "hq/lane_tldr/TestB/20261216-0904-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0904 picked none",
+  "enqueued_at": 1797430464.7725732
+ },
+ {
+  "job_id": "TLDR-0908",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0908-resp.md",
+   "hq/lane_tldr/Context/20261216-0908-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0908 accept",
+  "enqueued_at": 1797430488.9896858
+ },
+ {
+  "job_id": "TLDR-B0911",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0911.md",
+   "hq/lane_tldr/TestB/20261216-0911.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0911 MINIMAL picked none respond gate",
+  "enqueued_at": 1797430503.264438
+ },
+ {
+  "job_id": "SWEEP-0915",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0907-resp.md",
+   "hq/team_ravi/production-20261216-0912__production__0912.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]
