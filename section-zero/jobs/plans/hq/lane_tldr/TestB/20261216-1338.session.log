@@ -1,0 +1,13 @@
+session_id: sz-testb-20261216-1338-w1
+13:38:41 step 1 RUN git fetch fresh + read OPS-LANE-TLDR + ls lane dir
+13:38:49 step 1 EXIT 0 fetch ok, OPS-LANE-TLDR v11 read, prev 1332 no resp yet (one wake)
+13:38:49 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1338 --side ravi --claim
+13:39:08 step 2 EXIT 4 NONE claimable, all candidates SKIPPED
+13:39:08 step 3 RUN cat previous TLDRs 1332 1330 for shape
+13:39:21 step 3 EXIT 0 prev TLDR shape read
+13:39:21 DECIDE exit 4 picked none, stop per body, TLDR MINIMAL
+13:39:21 step 4 RUN write TLDR 20261216-1338.md
+13:39:21 step 4 EXIT 0 TLDR written
+13:39:27 step 5 RUN fix own/wall to measured, validate TLDR bound lines once each
+13:39:27 step 5 EXIT 0 shape ok
+13:39:30 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1338 "TestB 1338 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-1338.md plans/hq/lane_tldr/TestB/20261216-1338.session.log --author ravi

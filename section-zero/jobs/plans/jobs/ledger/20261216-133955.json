@@ -1,0 +1,120 @@
+[
+ {
+  "job_id": "TLDR-1334",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1332-resp.md",
+   "hq/lane_tldr/TestB/20261216-1332-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1332 asset plan",
+  "enqueued_at": 1797446326.9151158
+ },
+ {
+  "job_id": "SPEC-1336b",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md",
+   "plan/SPEC_GAPS.md",
+   "plan/WORKFLOW_SPEC.md"
+  ],
+  "deletes": [],
+  "lines_added": 544,
+  "lines_removed": 54,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "spec gap audit md",
+  "enqueued_at": 1797446336.1276627
+ },
+ {
+  "job_id": "TLDR-1338",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1338.md",
+   "hq/lane_tldr/Context/20261216-1338.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1338 TLDR picked none exit4 legibility standards fault",
+  "enqueued_at": 1797446339.6369252
+ },
+ {
+  "job_id": "TLDR-P1338",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1338.md",
+   "hq/lane_tldr/Production/20261216-1338.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1338 picked none exit 4",
+  "enqueued_at": 1797446363.596264
+ },
+ {
+  "job_id": "TLDR-B1338",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1338.md",
+   "hq/lane_tldr/TestB/20261216-1338.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1338 picked none exit4",
+  "enqueued_at": 1797446370.9040883
+ },
+ {
+  "job_id": "SYNC-MERGE-1339",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1339",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1335-resp.md",
+   "hq/team_ravi/context-20261216-1337__context__1337.md",
+   "hq/team_ravi/production-20261216-1337__production__1337.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

@@ -238,3 +238,14 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "approved in story order" 12-14 14:15
   - where: report gate
   - prove: `no U7+ image in Hadi report before U6 stamp`
+
+## AUDIT
+
+- **R-51** Spec-gap worker flags described-but-not-implemented, for discussion
+  - Hadi: "define the review, define the workflow… a worker that continues to look for what has been defined in description but has not been implemented… flags those so that we can discuss them" 13:31
+  - where: sz-spec-gap-audit cron + WORKFLOW_SPEC/SPEC_GAPS
+  - prove: `hourly run updates SPEC_GAPS.md + chart + voice`
+- **R-52** Glossary of up to 500 concepts, iterated on this report to flag gaps
+  - Hadi: "a glossary of 500 concepts… iterate it on this report with your Side Quest worker to flag what are all these gaps" 13:33
+  - where: plan/GLOSSARY.md + glossary.json, audited in rotation
+  - prove: `glossary entries carry status + last_checked; count grows toward 500`

@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261216-1338-f460822c
+13:38:23 step 1 RUN git fetch muse/sz-jobs and ls previous TLDR
+13:38:24 step 1 EXIT 0 fetched; previous listed
+13:38:24 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1338 --side ravi --claim
+13:38:53 step 2 EXIT 4 NONE claimable, all candidates SKIPPED
+13:38:53 DECIDE picked none per exit 4; TLDR MINIMAL, no instance run
+13:38:53 step 3 RUN write TLDR 20261216-1338.md
+13:38:53 step 3 EXIT 0 TLDR written
+13:38:53 step 4 RUN python3 plans/context/jobcommit.py TLDR-1338 commit TLDR+session log --author ravi
+13:38:59 step 4 EXIT 0 jobcommit queued TLDR-1338

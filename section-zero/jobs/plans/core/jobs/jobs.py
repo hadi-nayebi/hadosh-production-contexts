@@ -318,6 +318,14 @@ def mint(tid, fill):
     for s in fill.get("source") or []:
         if isinstance(s, dict) and "sha" in s and not str(s.get("sha") or "").strip():
             raise SystemExit(f"mint {tid}: source {s.get('path')} has empty sha — pin it or drop the key")
+    # TLDR-1337 (Context 1329 F2 + 1335 F1): a type declaring standards_groups
+    # minted without a STANDARDS source pin (or video_json fill) seals
+    # CLAIMABLE but the picker can never claim it — standards_for falls back
+    # to a bare video.json that does not exist, lane starves silently.
+    # LEGIBILITY CAL1/CAL2 were the only two such instances in the pool.
+    if (tfm.get("standards_groups") or tfm.get("requires_standards")) and not fill.get("video_json") \
+            and not any(isinstance(s, dict) and "STANDARDS" in str(s.get("path") or "") for s in fill.get("source") or []):
+        raise SystemExit(f"mint {tid}: type declares standards_groups {tfm.get('standards_groups')} but fill pins no STANDARDS source and no video_json — picker would skip it forever (TLDR-1337); add the standards file to source with its blob sha")
     # queueR159 (Execute 0221): a minted check naming a minter-machine
     # absolute root (/home/.../repo) cannot run verbatim on the picking
     # lane. git_root fills must be lane-relative ('.') or env form; the
@@ -371,9 +379,13 @@ def mint(tid, fill):
     # that the type's own deliverable check binds with `sha256sum` is sha256 by
     # design (LEGIBILITY pdf_sha = record pdf_sha = sha256sum of pdf_file);
     # refusing it made the type unmintable. Exempt only those keys.
+    # SLOT3-1335: same edge at PDF-FRESH-CHECK v9 slot refill — its checks bind
+    # transcript/video_json/segments shas through pdf_fresh_check.py, which
+    # requires full sha256 (blind/report/status hash the files themselves).
     _s256 = {k for d in (tfm.get("deliverables") or []) if isinstance(d, dict)
              for k in re.findall(r"<([A-Za-z0-9_]+_sha)>", str(d.get("check") or ""))
-             if "sha256sum" in str(d.get("check") or "")}
+             if "sha256sum" in str(d.get("check") or "")
+             or "pdf_fresh_check.py" in str(d.get("check") or "")}
     for src in (fill, fill.get("resolve") or {}):
         for k, v in src.items():
             if k.endswith("_sha") and k not in _s256 and isinstance(v, str) and re.fullmatch(r"[0-9a-f]{64}", v):
@@ -1109,6 +1121,14 @@ def selftest():
         ok += expect_fail(mint, "T-PH", dict(base, instance_id="PPP-BAD", resolve={"panels_per_page": 2, "unit file": "u.json", "video config": os.path.join(d, "v.json")}))
         mint("T-PH", dict(base, instance_id="PPP-OK", resolve={"panels_per_page": 4, "unit file": "u.json", "video config": os.path.join(d, "v.json")})); ok += 1
     finally: os.chdir(_cwd2)
+    # TLDR-1337: standards_groups type minted without STANDARDS pin refused;
+    # the same mint with the pin in source mints (LEGIBILITY CAL1/CAL2 shape)
+    write(os.path.join(TYPES, "json", "T-STD.md"), {"type_id": "T-STD", "version": 1, "kind": "atomic",
+          "default_lane": "context", "estimated_minutes": 5, "standards_groups": ["visual"]}, "# body\n")
+    ok += expect_fail(mint, "T-STD", {"instance_id": "STD-NOPIN", "objective": "x",
+                       "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"]})
+    assert mint("T-STD", {"instance_id": "STD-PIN", "objective": "x",
+                "source": [{"path": "plans/context/STANDARDS.draft.json", "sha": "abc"}], "target_files": ["u.md"]}) == "STD-PIN"; ok += 1
     ok += quoting_selftest(d, base)
     # SCENE-FILL r4 / UNIT-AUDIO-FEEL r6: duplicate JSON/YAML, bool diff
     json.dump({"beats": [{"text": "b", "audio": 1}]}, open(os.path.join(bd, "u.json"), "w"))
@@ -1288,6 +1308,10 @@ def quoting_selftest(d, base):
     assert h64 in c; ok += 1
     try: mint_q("Q15", ["test <pdf_sha> = x"], {"pdf_sha": h64}); raise AssertionError("Q15 minted")
     except SystemExit: ok += 1
+    # 16 SLOT3-1335: 64-hex *_sha bound through pdf_fresh_check.py mints (FRESH-CHECK v9)
+    c = mint_q("Q16", ["python3 plans/core/jobs/pdf_fresh_check.py blind x.md --transcript-sha <transcript_sha>"],
+               {"transcript_sha": h64})[0]
+    assert h64 in c; ok += 1
     return ok
 
 def main():
