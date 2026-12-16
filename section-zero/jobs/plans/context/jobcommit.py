@@ -9,7 +9,8 @@ Exit 0 = queued, 1 = failed, 3 = claim lost (another owner holds the local claim
 30 = status-done flip under another lane's live review claim (row 46194), 31 = duplicate front-matter keys (row 48079),
 33 = --files path missing locally AND on muse/sz-jobs (refused by name, never silently dropped;
 a path missing locally but present on the branch queues as a deletion),
-34 = inbox alloc-pairing / duplicate-id refusal (batch_gate mirror, r-955/n-2035/n-2036).
+34 = inbox alloc-pairing / duplicate-id refusal (batch_gate mirror, r-955/n-2035/n-2036),
+35 = lane TLDR claims submitted without the instance file in --files (seal would not land, Context 0508),
 --test runs planted tests.
 Old direct-to-GitHub version: jobcommit_direct.DISABLED.py (do not use).
 
@@ -154,6 +155,35 @@ def test_dup_fm_gate():
     bad3 = '---\ninstance_id: X-ravi-R2\nlifecycle: CLAIMED\nlifecycle: CLAIMABLE\nclaimed_by: TestB-0407\nclaimed_by: \'\'\n---\nbody\n'
     ok = dup_fm_keys(bad) == ['updated'] and dup_fm_keys(bad2) == ['status'] and dup_fm_keys(good) == [] and dup_fm_keys(bad3) == ['lifecycle', 'claimed_by']
     print('DUP-FM-GATE-TEST', 'PASS' if ok else 'FAIL', dup_fm_keys(bad), dup_fm_keys(bad2), dup_fm_keys(good))
+    return ok
+
+def seal_without_instance(rels_texts):
+    """SEAL-FILES GATE (2026-12-16 Context 0508/0511): a lane TLDR claiming
+    `stamps: ... submitted` for a picked instance, committed WITHOUT
+    job_instances/<id>.md in the same --files set, loses the seal: the TLDR
+    lands, the instance stays CLAIMED, lane_wake FINISH-OWN-FIRST blocks the
+    lane and the cross-review waits on a SUBMITTED that never happened.
+    rels_texts = [(relpath, text)]; returns [(instance_id, tldr_rel)]."""
+    rels = {r for r, _ in rels_texts}
+    out = []
+    for rel, text in rels_texts:
+        if not re.match(r'^hq/lane_tldr/[^/]+/\d{8}-\d{4}\.md$', rel): continue
+        m = re.search(r'^picked: ([A-Z][A-Za-z0-9-]+) \(', text, re.M)
+        s = re.search(r'^stamps:.*\bsubmitted\b', text, re.M)
+        if m and s and f'job_instances/{m.group(1)}.md' not in rels:
+            out.append((m.group(1), rel))
+    return out
+
+def test_seal_files_gate():
+    tldr = '[LANE TLDR] Context 0508\npicked: PDF-SEG-IMAGE-U6S1-ravi-R4-R (PDF-SEG-IMAGE@v11)\nstamps: claimed 05:08 \u00b7 submitted 05:09\n'
+    none_t = '[LANE TLDR] Context 0511\npicked: none \u2014 exit 5\nstamps: claimed none \u00b7 submitted none\n'
+    blocked = '[LANE TLDR] X\npicked: PDF-SEG-IMAGE-U6S1-ravi-R4-R (v11)\nstamps: claimed 05:08 \u00b7 submitted none (BLOCKED)\n'
+    ok = (seal_without_instance([('hq/lane_tldr/Context/20261216-0508.md', tldr)]) == [('PDF-SEG-IMAGE-U6S1-ravi-R4-R', 'hq/lane_tldr/Context/20261216-0508.md')]
+          and seal_without_instance([('hq/lane_tldr/Context/20261216-0508.md', tldr),
+                                     ('job_instances/PDF-SEG-IMAGE-U6S1-ravi-R4-R.md', 'x')]) == []
+          and seal_without_instance([('hq/lane_tldr/Context/20261216-0511.md', none_t)]) == []
+          and seal_without_instance([('hq/lane_tldr/Context/20261216-0508-resp.md', tldr)]) == [])
+    print('SEAL-FILES-GATE-TEST', 'PASS' if ok else 'FAIL')
     return ok
 
 def lesson_dup_ids(text):
@@ -1259,6 +1289,7 @@ def main(argv):
         ok = test_esc_claim_gate() and ok
         ok = test_review_claim_flip_gate() and ok
         ok = test_dup_fm_gate() and ok
+        ok = test_seal_files_gate() and ok
         ok = test_control_gate() and ok
         ok = test_delete_queue() and ok
         ok = test_rowless() and ok
@@ -1335,6 +1366,12 @@ def main(argv):
         # PAPER-2015: catalog work commits without minting/writing a ctx row.
         _files = list(extra_present)
         _drels = [os.path.relpath(p, os.path.realpath(L)) for p in extra_deletes]
+        _swi = seal_without_instance([(os.path.relpath(_f, os.path.realpath(L)),
+                                       open(_f, errors='ignore').read()) for _f in _files])
+        if _swi:
+            for _iid, _tr in _swi:
+                print(f'jobcommit: REFUSED {job_id} - {_tr} claims submitted for {_iid} but job_instances/{_iid}.md is not in --files; the seal would not land (Context 0508). Add the instance + deliverables + submit note and commit again')
+            return 35
         for _f in _files:
             _sv = stale_version_field(_f, open(_f, errors='ignore').read())
             if _sv:

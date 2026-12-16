@@ -1,0 +1,12 @@
+session_id: ctx0517-4eb1c5456ab6
+05:17:25 step 1 RUN date; head OPS-LANE-TLDR.md (v10 read)
+05:17:25 step 1 EXIT 0 v10, prev 0514 paired resp exists
+05:17:25 step 2 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:17:26 step 2 EXIT 0 fetched muse/sz-jobs
+05:17:26 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0517 --side ravi --claim
+05:17:47 step 3 EXIT 3 NONE claimable; review-instead list 5 ids printed
+05:17:47 DECIDE picked none per exit 3; do not hand-pick review ids (worker layer)
+05:17:47 step 4 RUN write TLDR 20261216-0517.md
+05:17:47 step 4 EXIT 0 TLDR written
+05:17:47 step 5 RUN python3 plans/context/jobcommit.py TLDR-0517 "Context 0517 picked none" --files plans/hq/lane_tldr/Context/20261216-0517.md plans/hq/lane_tldr/Context/20261216-0517.session.log --author ravi
+05:17:53 step 5 EXIT 0 QUEUED TLDR-0517 depth 15

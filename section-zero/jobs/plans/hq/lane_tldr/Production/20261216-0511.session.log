@@ -1,0 +1,22 @@
+session_id: prod-worker-20261216-0511-4b4b5a31
+05:11:37 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:11:37 step 1 EXIT 0 fetch ok head 5b99ccc70
+05:11:37 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md v10; read plans/AGENTS.md plans/job_types/AGENTS.md; ls plans/hq/lane_tldr/Production
+05:11:37 step 2 EXIT 0 previous 0508 TLDR+resp present, no missing-response block
+05:11:40 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0511 --side ravi --run-kind production --claim
+05:12:04 step 3 EXIT 0 claimed PDF-SEG-CONTEXT-U9S2-ravi-PROD INJECTED captured
+05:12:08 step 4 RUN cat history files instance sources segments transcript
+05:12:30 step 4 EXIT 0 history read U12S2/U11S3 packs, TestB 0505+resp, _later; segments S2 P5-P7 B085.1/B086/B086.1; pinned blobs match FETCH_HEAD 5b99ccc70eae745dd43a02fca1ab487d3a6caf3c
+DECIDE purpose pull back to every language own direction same boat idea, reveal language space; claims exact narration/visual only, standards subset T1 T2 V1 V2 V5 V7, cite 5b99ccc70eae745dd43a02fca1ab487d3a6caf3c
+05:12:30 step 5 RUN write context_pack.md and submit note
+05:12:30 step 5 EXIT 0 pack+submit written
+05:12:37 step 6 RUN deliverable checks as minted
+05:12:44 step 6 EXIT 1 check1 as minted cite root unprovisioned, check2 exit 0
+05:12:44 step 7 RUN SZ_GIT_ROOT=~/workspace/section-zero/repo deliverable check1 verbatim
+05:12:49 step 7 EXIT 0 check1 provisioned PASS, checks 2/2 instance deliverables
+05:12:49 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U9S2-ravi-PROD --output plans/job_instances/PDF-SEG-CONTEXT-U9S2-ravi-PROD/context_pack.md
+05:13:12 step 8 EXIT 0 seal SUBMITTED own 1.1 min claimed_by Production-0511
+05:13:12 step 9 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0511.md
+05:13:12 step 9 EXIT 0 TLDR written checks 2/2
+05:13:12 step 10 RUN python3 plans/context/jobcommit.py TLDR-P0511 --files instance+pack+submit+TLDR+sessionlog --author ravi
+05:13:12 step 10 EXIT 0 jobcommit queued TLDR-P0511 (see output)

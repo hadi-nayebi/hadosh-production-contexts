@@ -104,7 +104,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U14S1-ravi-PROD
 type_version: 14
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-DRAFT draft unit-14 S1 panels P1,P2,P3,P4 (B106,B106.1,B106.2,B106.3) from PDF-SEG-CONTEXT-U14S1-ravi-PROD context pack; production run (Hadi 03:13 D21: graduated type, all remaining
   instances for this video minted; one run, side-chat agent review, no both-sides cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -142,8 +142,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-0509
+claimed_at: '2026-12-16T10:09:50+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -155,7 +155,19 @@ run_kind: production
 history:
 - 2026-12-16T09:58:58+00:00 PLANNED->PENDING minted
 - 2026-12-16T09:59:11+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T10:09:50+00:00 CLAIMABLE->CLAIMED by TestB-0509
+- 2026-12-16T10:10:38+00:00 CLAIMED->SUBMITTED draft unit-14 S1 P1-P4 checks 5/5
+- 2026-12-16T10:19:09+00:00 SUBMITTED->IN_REVIEW by Production-agent
+- 2026-12-16T10:19:09+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-16T10:29:50+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
+skill_sha: 8e60465bbea51884a05aa0cdf25dbd639ee15376e33b24699a0efe6ab5e88644
+reviewed_at: '2026-12-16T10:19:09+00:00'
+review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: 'backlog review 0517: output present, cited/1:1 panels verified directly, unholds downstream'
+  at: '2026-12-16T10:19:09+00:00'
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start

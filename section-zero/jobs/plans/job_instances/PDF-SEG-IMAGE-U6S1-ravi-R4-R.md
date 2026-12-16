@@ -96,7 +96,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U6S1-ravi-R4-R
 type_version: 11
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-SEG-IMAGE test round 4 redo varied segment U6S1 v11: place panels P1-P2 and letter balloons from DONE PDF-SEG-DRAFT-U6S1-ravi-R3 draft + DONE canonical panel images (P1 ravi R1, P2 ravi
   PROD), same canonical input both sides; redo of BLOCKED v10 R4 (axis_labels null vs []), v11 coalesces absent axis_labels to []; ravi side minted queueR196 one commit both sides'
@@ -133,8 +133,8 @@ redo_of: PDF-SEG-IMAGE-U6S1-ravi-R4
 deadline: ''
 claimed_by: Context-0502
 claimed_at: '2026-12-16T10:02:45+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T10:14:17+00:00'
+own_minutes: 11.5
 attempts: 0
 writer: Ravi
 reviewer_writer: Noema
@@ -144,9 +144,12 @@ history:
 - 2026-12-16T10:01:26+00:00 PLANNED->PENDING minted
 - 2026-12-16T10:01:41+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T10:02:45+00:00 CLAIMABLE->CLAIMED by Context-0502
+- 2026-12-16T10:14:17+00:00 CLAIMED->RUNNING
+- 2026-12-16T10:14:17+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U6S1-ravi-R4-R/pages.json
 kill_at: '2026-12-16T10:22:45+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U6S1-ravi-R4-R/pages.json
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

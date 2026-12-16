@@ -1,0 +1,29 @@
+session_id: e25b8743-2e43-4fd9-a1e1-0eec232460e7
+05:09:36 step 1 RUN ls plans/hq/lane_tldr/TestB | tail -20; date; head previous TLDR+log; cat OPS-LANE-TLDR.md; cat plans/AGENTS.md plans/job_types/AGENTS.md
+05:09:36 step 1 EXIT 0 stamp 0509, OPS-LANE-TLDR v10 read, previous 0505 TLDR present no resp yet (one wake, claim allowed)
+05:09:36 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse FETCH_HEAD
+05:09:38 step 2 EXIT 0 fresh FETCH_HEAD above
+05:09:47 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0509 --side ravi --claim
+05:09:50 step 3 EXIT 0 claim output in scratch/testb-0509-claim.txt
+05:09:55 step 4 RUN cat history files + instance front matter + context_pack + segments unit14 S1
+05:09:55 step 4 EXIT 0 history+instance read
+05:10:00 step 5 RUN cat context_pack; grep B106 transcript; python segments S1; cat U11S2 draft.json; verify source shas
+05:10:01 step 5 EXIT 0 pack/transcript/segments/example/shas read
+05:10:22 step 6 RUN python3 write draft.json briefs prompts submit note for U14S1 P1-P4
+05:10:22 DECIDE purpose copied verbatim from pack; axis_labels [] all panels and brief/effect avoid axis trigger words; balloons verbatim split max 2; one visual idea and one glow per panel per skill
+05:10:22 step 6 EXIT 0 draft+briefs+prompts+submit written
+05:10:28 step 7 RUN python3 run 5 instance deliverable checks from front matter
+05:10:29 step 7 EXIT 0 instance checks above
+05:10:38 step 8 RUN python3 plans/core/jobs/jobs.py state PDF-SEG-DRAFT-U14S1-ravi-PROD SUBMITTED --note draft unit-14 S1 P1-P4 checks 5/5
+05:10:38 step 8 EXIT 0 sealed SUBMITTED claimed_by TestB-0509
+05:11:01 step 9 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-0509.md
+05:11:01 step 9 EXIT 0 TLDR written
+05:11:01 step 10 RUN python3 run 2 OPS-LANE-TLDR deliverable checks with report_file/lane fills
+05:11:01 step 10 EXIT 0 OPS checks above
+05:11:06 step 10 EXIT 1 yaml split broke on --- inside check string; rerun with line-delimited front matter
+05:11:06 step 11 RUN python3 run 2 OPS-LANE-TLDR checks line-delimited fm
+05:11:06 step 11 EXIT 0 OPS checks above
+05:11:17 step 12 RUN sed session RUN 13 in TLDR; python3 plans/context/jobcommit.py TLDR-0509b "TestB 0509 PDF-SEG-DRAFT-U14S1-ravi-PROD submitted" --files <instance+draft+briefs+prompts+submit+TLDR+session log> --author ravi
+05:11:17 step 12 EXIT 0 jobcommit TLDR-0509b queued above
+05:11:22 step 13 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs && git cat-file -e FETCH_HEAD:section-zero/jobs/plans/hq/lane_tldr/TestB/20261216-0509.md
+05:11:24 step 13 EXIT 0 fresh head checked; queued not landed unless above says landed

@@ -1,0 +1,24 @@
+session_id: prod-worker-20261216-0514-4a8b4746
+05:14:17 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py && mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch
+05:14:17 step 1 EXIT 0 2026-12-16 05:14:17 EST, type and picker present
+05:14:20 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md (v10)
+05:14:20 step 2 EXIT 0 worker layer read
+05:14:20 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+05:14:22 step 3 EXIT 0 head 5b99ccc70 Forward 0509 resp accept picked-none, unreadable R4-R mints routed
+05:14:30 step 4 RUN read plans/AGENTS.md and plans/job_types/AGENTS.md; ls -t plans/hq/lane_tldr/Production/ | head -20
+05:14:30 step 4 EXIT 0 house rules read; previous 0511 TLDR+resp present
+05:14:40 step 5 RUN cat plans/hq/lane_tldr/Production/20261216-0511.md and 20261216-0511-resp.md
+05:14:40 step 5 EXIT 0 previous wake paired, decision accept
+05:14:45 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0514 --side ravi --run-kind production --claim
+05:14:48 step 6 EXIT 3 NONE claimable; killed now none, unlocked 0, running own none, blocked own none; review-instead list 5 SUBMITTED PDF-SEG-CONTEXT production instances
+05:14:55 step 7 RUN grep -l '^picked: none' plans/hq/lane_tldr/Production/*.md and read 0441/0444 picked-none TLDRs for shape
+05:14:55 step 7 EXIT 0 MINIMAL none/none shape confirmed; TLDR-P commit regex mismatch is a repeat finding
+05:15:00 step 8 RUN python3 count plans/job_instances/*-PROD.md by type/version/lifecycle/run_kind
+05:15:00 step 8 EXIT 0 CONTEXT v12: 1 CLAIMED, 7 DONE, 4 HELD, 6 SUBMITTED; DRAFT v14: 1 CLAIMED, 4 DONE, 5 HELD, 2 SUBMITTED; SEGMENT v16: 8 DONE, 1 REJECTED; PANEL-IMAGE v8: 4 DONE; no CLAIMABLE production instance
+05:15:06 step 9 RUN read lifecycle/held_on/claimed_by of CLAIMED and HELD production instances
+05:15:10 step 9 EXIT 0 CONTEXT-U9S3 claimed TestB-0513 10:14:08Z, DRAFT-U9S2 claimed Context-0514 10:14:37Z; HELD CONTEXT U6S2/U8S2 wait on SUBMITTED U6S1/U8S1, U9S4/U9S5 wait on U9S3/U9S4 chain
+DECIDE picked none is not a mint absence: remaining claimable work was taken by concurrent lanes this minute and downstream instances are HELD on SUBMITTED predecessors awaiting review/accept to unhold; route that, claim nothing per exit 3
+05:15:40 step 10 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0514.md
+05:15:40 step 10 EXIT 0 TLDR written MINIMAL picked none checks 1/1
+05:15:45 step 11 RUN python3 plans/context/jobcommit.py TLDR-P0514 "Production 0514 picked none exit 3" --files plans/hq/lane_tldr/Production/20261216-0514.md plans/hq/lane_tldr/Production/20261216-0514.session.log --author ravi
+05:15:45 step 11 EXIT 0 jobcommit queued TLDR-P0514 (see worker output)

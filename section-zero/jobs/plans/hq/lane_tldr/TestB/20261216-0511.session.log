@@ -1,0 +1,21 @@
+session_id: 08f584f5-6d5b-4139-af2c-4b4301497a10
+05:12:01 step 1 RUN ls lane_tldr/TestB; cat 0509 TLDR+log; cat OPS-LANE-TLDR.md
+05:12:01 step 1 EXIT 0 stamp 0511 OPS-LANE-TLDR v10 read; prev 0509 TLDR no resp yet (one wake, claim allowed); 0505 resp exists
+05:12:04 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse FETCH_HEAD
+05:12:06 step 2 EXIT 0 fresh FETCH_HEAD 5b99ccc70eae745dd43a02fca1ab487d3a6caf3c
+05:12:10 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0511 --side ravi --claim
+05:12:13 step 3 EXIT 3 claim output in scratch/testb-0511-claim.txt
+05:12:24 step 4 RUN grep picked-none prior TLDRs; cat TestB 20261216-0446.md
+05:12:24 step 4 EXIT 0 picked-none shape checks 1/1 queued TLDR-<HHMM>b read
+05:12:24 DECIDE lane_wake exit 3 NONE claimable: MINIMAL picked-none TLDR, claim nothing, route mint finding to agent; review-instead candidates not taken by worker
+05:12:35 step 5 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-0511.md; cat plans/AGENTS.md
+05:12:35 step 5 EXIT 0 TLDR written; plans AGENTS read
+05:12:43 step 6 RUN python3 extract OPS-LANE-TLDR deliverable1 check, substitute report_file/lane, run it
+05:12:43 step 6 EXIT 1 OPS checks above (counted 1/1 picked-none)
+05:12:48 step 7 RUN python3 OPS checks line-delimited fm
+05:12:48 step 7 EXIT 0 OPS checks above
+05:12:48 step 6 EXIT 1 noted yaml split broke on --- inside check string; rerun line-delimited
+05:12:52 step 8 RUN sed session RUN 9 in TLDR; python3 plans/context/jobcommit.py TLDR-0511b "TestB 0511 picked none exit3" --files plans/hq/lane_tldr/TestB/20261216-0511.md plans/hq/lane_tldr/TestB/20261216-0511.session.log --author ravi
+05:12:53 step 8 EXIT 0 jobcommit TLDR-0511b queued above
+05:12:59 step 9 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs && git cat-file -e FETCH_HEAD:section-zero/jobs/plans/hq/lane_tldr/TestB/20261216-0511.md
+05:13:01 step 9 EXIT 0 fresh head checked; queued not landed unless above says landed

@@ -1,0 +1,29 @@
+session_id: ctx-worker-20261216-0514-1797416064
+05:14:29 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md; cat previous TLDR/resp 0511
+05:14:29 step 1 EXIT 0 OPS-LANE-TLDR v10 read; prev 0511 paired resp exists
+05:14:29 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:14:30 step 2 EXIT 0 fresh git fetched
+05:14:34 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0514 --side ravi --claim
+05:14:38 step 3 EXIT 0 lane_wake output in scratch ctx0514-wake.txt
+05:14:45 step 4 RUN cat history files + instance + context_pack + segments
+05:14:45 step 4 EXIT 0 history files read to scratch
+05:14:53 step 5 RUN cat context_pack; segments S2; transcript beats B085.1 B086 B086.1; later file
+05:14:53 step 5 EXIT 0 context pack and segment read
+05:15:24 step 6 RUN write draft.json briefs prompts submit note for P5 P6 P7 via python
+05:15:24 step 6 EXIT 0 draft briefs prompts submit written
+05:15:27 step 7 RUN python3 plans/core/jobs/jobs.py --help
+05:15:27 step 7 EXIT 0 jobs help read
+05:15:30 step 8 RUN python3 plans/core/jobs/jobs.py check PDF-SEG-DRAFT-U9S2-ravi-PROD
+05:15:30 step 8 EXIT 2 instance deliverable checks
+05:15:35 step 9 RUN run 5 deliverable check commands extracted from instance front matter
+05:15:36 step 9 EXIT 0 deliverable checks run
+05:15:44 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U9S2-ravi-PROD --output $PWD/plans/job_instances/PDF-SEG-DRAFT-U9S2-ravi-PROD/draft.json
+05:15:44 step 10 EXIT 0 sealed SUBMITTED
+05:16:02 DECIDE P5 silent beat gets empty balloons; axis_labels [] and brief/effect avoid axis trigger words; boat names stay in balloons only, never prompt; purpose verbatim from context pack carried in panel_brief
+05:16:02 step 11 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0514.md
+05:16:02 step 11 EXIT 0 TLDR written
+05:16:08 step 12 RUN OPS-LANE-TLDR v10 deliverable checks with report_file=plans/hq/lane_tldr/Context/20261216-0514.md lane=Context
+05:16:08 step 12 EXIT 1 OPS checks run
+05:16:15 step 12 EXIT 0 OPS checks rerun line-delimiter parse after split--- parse failure
+05:16:23 step 13 RUN python3 plans/context/jobcommit.py TLDR-0514 "Context 0514 PDF-SEG-DRAFT-U9S2-ravi-PROD draft P5-P7" --files <target_files> plans/hq/lane_tldr/Context/20261216-0514.md plans/hq/lane_tldr/Context/20261216-0514.session.log --author ravi
+05:16:24 step 13 EXIT 0 jobcommit queued TLDR-0514

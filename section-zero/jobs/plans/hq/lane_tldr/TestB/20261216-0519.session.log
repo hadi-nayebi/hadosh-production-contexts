@@ -1,0 +1,26 @@
+session_id: 21bde53b-b678-4baf-b251-39ede5a5325e
+05:19:59 step 1 RUN read OPS-LANE-TLDR.md v10; ls TestB; cat 0516 TLDR+log; read plans/AGENTS.md job_types/AGENTS.md
+05:19:59 step 1 EXIT 0 OPS-LANE-TLDR v10 read; prev 0516 TLDR has paired resp; TLDR-B id vs commit regex precedent TLDR-0516b
+05:19:59 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse FETCH_HEAD
+05:20:03 step 2 EXIT 0 fresh FETCH_HEAD 5b99ccc70eae745dd43a02fca1ab487d3a6caf3c
+05:20:03 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0519 --side ravi --claim
+05:20:13 step 3 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U10S4-ravi-PROD PDF-SEG-CONTEXT@v12 kill 10:40:07Z injected history+standards+skill
+05:20:13 step 4 RUN read history files listed, instance, segments.json, transcript unit-10
+05:20:32 step 4 EXIT 0 history+instance read; S4 beats B094.2 B088 B088.1 panels P16-P18 no consolidations; prev S3 DONE carry state read
+05:20:32 step 5 RUN verify pinned source blobs at FETCH_HEAD in repo mirror
+05:20:37 step 5 EXIT 0 all 3 pinned source blobs match at FETCH_HEAD 5b99ccc70eae745dd43a02fca1ab487d3a6caf3c
+05:20:37 step 6 RUN write context_pack.md + submit note for U10S4
+05:20:52 step 6 EXIT 0 pack 14 claim lines + submit note written
+05:20:52 step 7 RUN SZ_GIT_ROOT=repo deliverable checks 1 pdf_checks context + purpose grep and 2 container_checks note
+05:21:01 step 7 EXIT 0 pdf_checks PASS purpose count 1 (SZ_GIT_ROOT provisioned); container note PASS
+05:21:01 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U10S4-ravi-PROD --output $PWD/plans/job_instances/PDF-SEG-CONTEXT-U10S4-ravi-PROD/context_pack.md; grep lifecycle/claimed_by/own
+05:21:18 step 8 EXIT 0 sealed SUBMITTED claimed_by TestB-0519 own 0.9 skill_sha f3229ad0
+05:21:18 DECIDE jobcommit id TLDR-0519b not TLDR-B0519 because OPS-LANE-TLDR v10 commit regex refuses B form (0513/0516 precedent)
+05:21:18 step 9 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-0519.md
+05:21:18 step 9 EXIT 0 TLDR written
+05:21:18 step 10 RUN OPS-LANE-TLDR v10 deliverable checks 1+2 substituted report_file/lane
+05:21:33 step 10 EXIT 0 OPS deliverable checks 1+2 exit 0 (4/4 total)
+05:21:33 step 11 RUN python3 plans/context/jobcommit.py TLDR-0519b "TestB 0519 PDF-SEG-CONTEXT-U10S4-ravi-PROD submitted" --files instance pack submit-note TLDR session-log --author ravi
+05:21:38 step 11 EXIT 0 QUEUED TLDR-0519b 5 files depth 18
+05:21:38 step 12 RUN fetch fresh muse/sz-jobs; check TLDR file at FETCH_HEAD
+05:21:47 step 12 EXIT 0 FETCH_HEAD 5b99ccc7 TLDR not yet landed, queued TLDR-0519b honest

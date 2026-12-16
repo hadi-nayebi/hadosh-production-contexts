@@ -1,0 +1,26 @@
+session_id: ctx-worker-20261216-0520-101839-1797416417
+05:20:23 step 1 RUN ls plans/hq/lane_tldr/Context/ | tail -20; cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:20:28 step 1 EXIT 0 prev 0517 paired, fetch ok 5b99ccc70
+05:20:28 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0520 --side ravi --claim
+05:20:32 step 2 EXIT 0 see scratch ctx0520_wake
+05:20:37 step 3 RUN cat instance + history files + type fm
+05:20:37 step 3 EXIT 0 history+instance read
+05:20:41 step 4 RUN cat segments U11 + transcript grep B097 + prev S3 pack + U9S3 pack example
+05:20:41 step 4 EXIT 0 segments/transcript/prev/example read
+05:20:45 step 5 RUN verify pinned blobs at FETCH_HEAD in repo mirror
+05:20:46 step 5 EXIT 0 blobs checked
+05:21:00 step 6 RUN write context_pack.md + submit note U11S4
+05:21:00 step 6 EXIT 0 pack+note written
+05:21:06 step 7 RUN deliverable checks 1+2 with SZ_GIT_ROOT=repo mirror
+05:21:06 step 7 EXIT 0 checks done
+05:21:09 step 8 RUN jobs.py seal PDF-SEG-CONTEXT-U11S4-ravi-PROD
+05:21:09 step 8 EXIT 0 sealed
+05:21:22 DECIDE SZ_GIT_ROOT=repo mirror for pdf_checks per history F1, minted --root . not a git repo here
+05:21:22 step 9 RUN write TLDR 20261216-0520.md
+05:21:22 step 9 EXIT 0 TLDR written
+05:21:26 step 10 RUN OPS-LANE-TLDR v10 deliverable checks substituted
+05:21:26 step 10 EXIT 0 OPS checks done
+05:21:36 step 11 RUN jobcommit TLDR-0520 --files instance pack submit TLDR log --author ravi
+05:21:36 step 11 EXIT 0 jobcommit done
+05:21:36 step 12 RUN fetch fresh; check TLDR at FETCH_HEAD
+05:21:37 step 12 EXIT 0 fetch verify done

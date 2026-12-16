@@ -72,7 +72,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S2-ravi-PROD
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-CONTEXT context pack unit-09 S2 (beats B085.1 B086 B086.1) from graduated PDF-SEGMENT U9 output (identical both sides at confirmation); production run (Hadi 03:13 D21: graduated type,
   all remaining instances for this video minted; one run, side-chat agent review, no both-sides cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -101,10 +101,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Production-0511
+claimed_at: '2026-12-16T10:11:43+00:00'
+done_at: '2026-12-16T10:12:49+00:00'
+own_minutes: 1.1
 attempts: 0
 writer: Ravi
 reviewer_writer: Ravi
@@ -123,7 +123,22 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T08:25:30+00:00 PLANNED->PENDING minted
 - 2026-12-16T08:26:46+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T10:11:43+00:00 CLAIMABLE->CLAIMED by Production-0511
+- 2026-12-16T10:12:49+00:00 CLAIMED->RUNNING
+- 2026-12-16T10:12:49+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U9S2-ravi-PROD/context_pack.md
+- 2026-12-16T10:13:49+00:00 SUBMITTED->IN_REVIEW by Production-agent
+- 2026-12-16T10:13:49+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-16T10:31:43+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U9S2-ravi-PROD/context_pack.md
+reviewed_at: '2026-12-16T10:13:49+00:00'
+review_wait_minutes: 1.0
+review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: pack unit-09 S2 B085.1-B086.1 cited carry_in S1 checks 2/2
+  at: '2026-12-16T10:13:49+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

@@ -1,0 +1,12 @@
+session_id: prod-worker-20261216-0517-b3ab7c42
+05:17:40 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:17:41 step 1 EXIT 0 fresh fetch muse/sz-jobs
+05:17:45 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0517 --side ravi --run-kind production --claim
+05:17:49 step 2 EXIT 3 lane_wake claim (output in scratch/prod-0517-wake.txt)
+05:17:55 step 3 RUN python3 count production instances by type/version/lifecycle in plans/job_instances
+05:17:55 step 3 EXIT 0 production queue counts
+05:18:15 DECIDE exit 3 picked none: not mint absence, 0 CLAIMABLE with 10 SUBMITTED awaiting review and 9 HELD on SUBMITTED predecessors; claim nothing, route review/unhold
+05:18:15 step 4 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0517.md
+05:18:15 step 4 EXIT 0 TLDR written MINIMAL picked none checks 1/1
+05:18:22 step 5 RUN python3 plans/context/jobcommit.py TLDR-P0517 "Production 0517 picked none exit 3" --files plans/hq/lane_tldr/Production/20261216-0517.md plans/hq/lane_tldr/Production/20261216-0517.session.log --author ravi
+05:18:22 step 5 EXIT 0 jobcommit queued TLDR-P0517 (see worker output)
