@@ -71,7 +71,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S1-noema-CONF
 type_version: 10
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'D19 graduation-confirmation round (Hadi 01:27: 5 stars stand, not a sixth star; both sides own lane pair, skill injected+sha pinned Hadi 01:11) on PDF-SEG-CONTEXT v10: context pack unit-09 S1
   (B083-B085) from graduated PDF-SEGMENT U9 output, same canonical input as ravi CONF, new real input (R5 was unit-08 S1); noema side CLAIMABLE for Execute lane pick; output kept as real draft, not shown
@@ -100,8 +100,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-0221
+claimed_at: '2026-12-16T07:22:17+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -113,7 +113,9 @@ skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 history:
 - 2026-12-16T07:15:37+00:00 PLANNED->PENDING minted
 - 2026-12-16T07:15:39+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T07:22:17+00:00 CLAIMABLE->CLAIMED by Execute-0221
+kill_at: '2026-12-16T07:42:17+00:00'
+skill_sha: f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
