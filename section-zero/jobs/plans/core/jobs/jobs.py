@@ -310,7 +310,17 @@ def readiness(root="."):
         # comma-joined missing deps/source paths, so those still unlock.
         held = str(fm.get("held_on") or "").strip()
         input_names = set(deps) | {x["path"] for x in fm.get("source") or [] if isinstance(x, dict)}
-        if fm["lifecycle"] == "HELD" and held and not set(held.split(",")) <= input_names:
+        # queueR111 (wake2328 plants): comma parts are stripped (a
+        # readiness-set "A, B" must still unlock); a PENDING minted with
+        # a non-input held_on (cap) moves HELD, never CLAIMABLE; a HELD
+        # with empty held_on is a manual hold of unknown reason and
+        # stays HELD until its holder releases it.
+        held_parts = {x.strip() for x in held.split(",") if x.strip()}
+        if held and not held_parts <= input_names:
+            if fm["lifecycle"] == "PENDING":
+                move(fm, "HELD", "held_on non-input: " + held); write(p, fm, body)
+            continue
+        if fm["lifecycle"] == "HELD" and not held:
             continue
         fm["held_on"] = ""; move(fm, "CLAIMABLE", "inputs ready"); write(p, fm, body); out.append(fm["instance_id"])
     return out
@@ -520,6 +530,21 @@ def selftest():
                         "target_files": ["cap.json"], "target_paths": ["/x"], "scope": {"unit": "u8"},
                         "held_on": "unit-of-five cap: waits for graduation"})
     assert "CAP1" not in readiness("/") and read(inst_path("CAP1"))[0]["lifecycle"] == "HELD"; ok += 1  # wake2323 cap hold not auto-unlocked
+    cap2 = mint("T-FILL", {"instance_id": "CAP2", "objective": "cap", "source": [{"path": os.path.join(d, "src", "t.md")}],
+                        "target_files": ["cap2.json"], "target_paths": ["/x"], "scope": {"unit": "u9"},
+                        "held_on": "unit-of-five cap: waits"})
+    _p, _fm, _b = inst_path("CAP2"), *read(inst_path("CAP2")); _fm["lifecycle"] = "PENDING"; write(_p, _fm, _b)
+    assert "CAP2" not in readiness("/") and read(inst_path("CAP2"))[0]["lifecycle"] == "HELD"; ok += 1  # queueR111 PENDING cap-hold -> HELD
+    cap3 = mint("T-FILL", {"instance_id": "CAP3", "objective": "cap", "source": [{"path": os.path.join(d, "src", "t.md")}],
+                        "target_files": ["cap3.json"], "target_paths": ["/x"], "scope": {"unit": "u10"}})
+    _p, _fm, _b = inst_path("CAP3"), *read(inst_path("CAP3")); _fm["lifecycle"] = "HELD"; _fm["held_on"] = ""; write(_p, _fm, _b)
+    assert "CAP3" not in readiness("/") and read(inst_path("CAP3"))[0]["lifecycle"] == "HELD"; ok += 1  # queueR111 HELD empty held_on stays
+    cap4 = mint("T-FILL", {"instance_id": "CAP4", "objective": "cap", "source": [{"path": os.path.join(d, "src", "t.md")}],
+                        "target_files": ["cap4.json"], "target_paths": ["/x"], "scope": {"unit": "u11"},
+                        "depends_on_instances": ["CAP1"]})
+    _p, _fm, _b = inst_path("CAP4"), *read(inst_path("CAP4")); _fm["lifecycle"] = "HELD"; _fm["held_on"] = "CAP1, " + os.path.join(d, "src", "t.md"); write(_p, _fm, _b)
+    _p, _fm, _b = inst_path("CAP1"), *read(inst_path("CAP1")); _fm["lifecycle"] = "DONE"; _fm["held_on"] = ""; write(_p, _fm, _b)
+    assert "CAP4" in readiness("/") and read(inst_path("CAP4"))[0]["lifecycle"] == "CLAIMABLE"; ok += 1  # queueR111 spaced comma parts unlock
     write(os.path.join(TYPES, "json", "T-PH.md"), {"type_id": "T-PH", "kind": "atomic", "version": 1, "estimated_minutes": 5,
           "deliverables": [{"kind": "json_path", "path": "<unit file>#/x", "check": "python3 c.py --config <video config> --i <instance_id> $BEFORE_DIR"}],
           "review_method": "python3 c.py --config <video config>"}, "# body\n")
