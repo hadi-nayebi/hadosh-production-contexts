@@ -1,0 +1,61 @@
+{
+  "segment": "S1",
+  "panel_ids": [
+    "P1",
+    "P2"
+  ],
+  "panel_count": 2,
+  "panel_images": [
+    {
+      "panel_id": "P1",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-R1/P1.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-R1/P1.provenance.txt",
+      "prompt_sha": "afdabccebba1a06e1b72d0df37a5da011a8b83fdd62c9ef219d7124f5e0b8b48",
+      "image_sha": "b03e2a16e1022077bf9c504e275625e938c0818a5c0b643ac9edb4c3090aabda"
+    },
+    {
+      "panel_id": "P2",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U6S1P2-ravi-PROD/P2.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U6S1P2-ravi-PROD/P2.provenance.txt",
+      "prompt_sha": "42d588a7ddbf578e2b2faa3fb816dc792e453e4772b85d97c331ec6f99ada422",
+      "image_sha": "4282c64c4178a4b92c6bce6bdbf13bb74f508d5010357fd136e35a51e8fa16cf"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P1",
+        "P2"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P1",
+          "lettering": "Our workshop map had a **limit**."
+        },
+        {
+          "panel_id": "P1",
+          "lettering": "The houseboat and the cutter came close on **size, age, and speed**."
+        },
+        {
+          "panel_id": "P2",
+          "lettering": "One was designed to be a **home**. The other was built to patrol."
+        },
+        {
+          "panel_id": "P2",
+          "lettering": "Where could we put that **difference** on our three axes?"
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P1",
+          "labels": []
+        },
+        {
+          "panel_id": "P2",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

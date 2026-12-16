@@ -1,0 +1,27 @@
+session_id: ctx-worker-20261216-0502-a1
+05:02:17 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md + previous 0459 TLDR/resp/log
+05:02:20 step 1 EXIT 0 OPS-LANE-TLDR v10 read; previous 0459 resp present
+05:02:32 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:02:34 step 2 EXIT 0 fetched e8d0d360a3cb
+05:02:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0502 --side ravi --claim
+05:02:51 step 3 EXIT 0 claimed PDF-SEG-IMAGE-U6S1-ravi-R4-R v11
+05:02:51 step 4 RUN read history files + instance + draft.json
+05:03:11 step 4 EXIT 0 history 9 files read; draft P1/P2 2 balloons each axis_labels key absent (v11 coalesce to []); R4 pages shape known
+05:03:11 step 5 RUN verify source shas git hash-object vs pinned + provenance prompt_sha/image_sha lines
+05:03:29 step 5 EXIT 0 5/5 source shas match pinned; prompt/image sha256 match provenance lines
+05:03:29 DECIDE axis_labels []/[] per v11 absent=[] (never null, never invented); bold limit/size-age-speed/home/difference, words unchanged; balloons are records not drawn over picture
+05:03:29 step 6 RUN write pages.json + submit note generated from draft/provenance sha asserts
+05:03:29 step 6 EXIT 0 pages.json 1 page P1+P2 4 balloons axis []/[] silent []; submit note written
+05:03:36 step 7 RUN 4 instance deliverable checks verbatim from front matter
+05:03:46 step 7 EXIT 0 checks panels_placed 0 page_count 0 lettering 0 (v11 axis coalesce passes) hq_note 0; 4/4
+05:03:46 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U6S1-ravi-R4-R --output plans/job_instances/PDF-SEG-IMAGE-U6S1-ravi-R4-R/pages.json
+05:03:58 step 8 EXIT 1 seal refused duplicate front-matter keys lifecycle/held_on/objective/claimed_by/claimed_at/reviewer_writer/side/priority/history/kill_at
+05:03:58 BLOCKED step 8 seal: minted instance carries two merged generations duplicate keys; worker must not hand-edit mint
+05:03:58 step 9 RUN python3 plans/core/jobs/jobs.py state PDF-SEG-IMAGE-U6S1-ravi-R4-R BLOCKED --note duplicate-keys
+05:04:04 step 9 EXIT 1 state BLOCKED also refused duplicate keys; instance unsealed
+05:04:04 step 10 RUN write TLDR 20261216-0502.md blocked shape + OPS-LANE-TLDR v10 checks
+05:04:31 step 10 EXIT 0 TLDR written; OPS-LANE-TLDR v10 checks tldr 0 instance 1 (duplicate keys); total 5/6
+05:04:31 step 11 RUN python3 plans/context/jobcommit.py TLDR-0502 --author ravi --files instance pages submit TLDR session-log
+05:04:41 step 11 EXIT 31 jobcommit REFUSED including instance duplicate keys; retry without instance file
+05:04:41 step 12 RUN python3 plans/context/jobcommit.py TLDR-0502 --author ravi --files pages submit TLDR session-log (no instance)
+05:04:48 step 12 EXIT 0 jobcommit TLDR-0502 queued (pages/submit/TLDR/log, no instance)

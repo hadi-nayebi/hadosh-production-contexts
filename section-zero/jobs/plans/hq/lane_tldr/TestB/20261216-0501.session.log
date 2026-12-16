@@ -1,0 +1,23 @@
+session_id: testb-worker-20261216-0501-ae8c0199
+05:03:05 DECIDE stamp 0501 from scheduled_for 05:01:40, worker TestB-0501, previous TLDR 0458 resp not yet present (one wake, not >1)
+05:03:14 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs; ls previous TLDR/resp
+05:03:17 step 1 EXIT 0 fresh sz-jobs fetched, 0458 resp absent
+05:03:22 DECIDE correction: 0458 resp present on recheck, no missing-response hold
+05:03:22 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0501 --side ravi --claim
+05:03:25 step 2 EXIT 0 picker output in scratch/testb-0501-picker.txt
+05:03:31 step 3 RUN read instance PDF-SEG-DRAFT-U10S2-ravi-PROD + history files + type file
+05:03:38 step 3 EXIT 0 claimed_by TestB-0501 verified, type v14, panels P6-P10
+05:03:38 step 4 RUN read history files + context pack + segments S2 + transcript beats + prior draft
+05:04:00 step 4 EXIT 0 history read, pack S2 P6-P10 no consolidations, pinned shas match, context DONE, prior draft shape copied
+05:04:00 DECIDE purpose verbatim from pack, axis_labels empty (no trigger words in brief/effect), balloons verbatim sentences max 2, image-only briefs
+05:04:00 step 5 RUN write draft.json + 5 briefs + 5 prompts + submit note via python
+05:04:00 step 5 EXIT 0 draft+briefs+prompts+note written
+05:04:08 step 6 RUN 5 instance deliverable checks verbatim from front matter
+05:04:08 step 6 EXIT 0 instance checks run
+05:04:13 step 7 RUN python3 plans/core/jobs/jobs.py state PDF-SEG-DRAFT-U10S2-ravi-PROD SUBMITTED --note draft unit-10 S2 P6-P10 checks 5/5
+05:04:13 step 7 EXIT 0 seal attempted
+05:04:20 DECIDE jobcommit id TLDR-0501b not TLDR-B0501 because OPS-LANE-TLDR v10 commit regex refuses B form (prior wakes)
+05:04:20 step 8 RUN write TLDR 20261216-0501.md + OPS-LANE-TLDR v10 checks
+05:04:20 step 9 RUN python3 plans/context/jobcommit.py TLDR-0501b --files instance draft briefs prompts note TLDR session-log --author ravi
+05:04:52 step 8 EXIT 0 TLDR written, OPS-LANE-TLDR v10 checks 2/2, total 7/7
+05:04:52 step 9 EXIT 0 queued TLDR-0501b

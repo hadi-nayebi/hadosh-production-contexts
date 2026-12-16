@@ -1,0 +1,2 @@
+instance: PDF-SEG-IMAGE-U6S1-ravi-R4-R
+result: pages.json placing P1,P2 on one page (ppp 4), 4 lettered balloons bold limit/size-age-speed/home/difference words unchanged, axis_labels P1 [] P2 [] (draft axis_labels key absent both panels, v11 absent=[]), silent_panel_ids [], panel_images prompt_sha/image_sha bound to draft prompts, image bytes and provenance; balloons are lettering records, not drawn over the picture
