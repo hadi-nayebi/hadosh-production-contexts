@@ -1,0 +1,6 @@
+session_id: forward-0403-agent
+RUN sync fresh head 17a8d5a16641 fetch 50 changed-only, five sync-set files present exit 0
+RUN materialize pair from git: TLDR + worker session log present locally exit 0
+RUN instance deliverable checks x3 verbatim exit 0/0/0
+DECIDE review 5 claims 1 wrong (15 vs thirteen arrows); accept per review_method <=1/5 and parked _later count finding
+RUN team_post end-of-run + hq_append pointer + resp shape check + lane-pair
