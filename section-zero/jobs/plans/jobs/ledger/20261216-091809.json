@@ -1,0 +1,24 @@
+[
+ {
+  "job_id": "TLDR-P0913",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U10S3P13-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-0913.md",
+   "hq/lane_tldr/Production/20261216-0913.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U10S3P13-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S3P13-ravi-PROD/P13.png",
+   "job_instances/PDF-PANEL-IMAGE-U10S3P13-ravi-PROD/P13.provenance.txt",
+   "jobs/ctx/TLDR-P0913.md"
+  ],
+  "deletes": [],
+  "lines_added": 83,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-PANEL-IMAGE-U10S3P13-ravi-PROD P13 + Production 0913 TLDR",
+  "enqueued_at": 1797430658.0955784
+ }
+]

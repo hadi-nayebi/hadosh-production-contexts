@@ -1,0 +1,32 @@
+session_id: prod-worker-20261216-091320-91313
+09:12:41 step 1 RUN date; ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py; ls -t plans/hq/lane_tldr/Production | head -20
+09:12:41 step 1 EXIT 0 stamp candidates listed, previous TLDR 0907 no resp yet, 0900 resp present
+09:13:00 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md, previous 0907 TLDR+session log, plans/AGENTS.md, plans/job_types/AGENTS.md
+09:13:00 step 2 EXIT 0 OPS-LANE-TLDR v11 and house rules read
+09:13:20 step 3 RUN date; ls plans/hq/lane_tldr/Production/20261216-0912*; mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch
+09:13:20 step 3 EXIT 0 stamp=20261216-0913 worker=Production-0913
+09:13:41 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=12 FETCH_HEAD
+09:13:43 step 4 EXIT 0 FETCH_HEAD 79aab9c08b00
+09:13:50 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0913 --side ravi --run-kind production --claim
+09:14:04 step 5 EXIT 0 claimed PDF-PANEL-IMAGE-U10S3P13-ravi-PROD (PDF-PANEL-IMAGE@v8) injected skill 46c73644e413
+09:14:10 step 6 RUN cat instance + brief P13.txt + prompt P13.prompt.txt; head history files
+09:14:21 step 6 EXIT 0 instance CLAIMED Production-0913, brief/prompt/history read; brief=arrows converge to glowing origin, single full-frame, no text
+09:14:21 DECIDE generate verbatim prompt once, view pixels, retry once verbatim only if collage split/off-brief; never quiet re-prompt
+09:14:30 step 7 RUN cat prior P11 provenance+submit; sha256 P13 prompt file
+09:14:32 step 7 EXIT 0 prior provenance/submit format read, prompt_sha b40503a7e222
+09:14:40 step 8 RUN media.image_gen size 1920x1080 prompt verbatim from P13.prompt.txt output_dir ~/workspace/scratch/prod0913
+09:15:10 step 8 EXIT 0 generated webp 1920x1080 seed_or_id 19455000-f97f-4552-a012-c29ff4c8814d; viewed: 5 arrows converge to glowing origin merging into single shaft right, dark void, no text/split
+09:15:20 step 9 RUN convert webp to plans/job_instances/PDF-PANEL-IMAGE-U10S3P13-ravi-PROD/P13.png; identify; sha256
+09:15:33 step 9 EXIT 0 P13.png 1920x1080 image_sha 9eddc8a39d15 prompt_sha b40503a7e222
+09:15:40 step 10 RUN write P13.provenance.txt + submit note
+09:15:52 step 10 EXIT 0 provenance+submit written
+09:16:00 step 11 RUN 3 instance deliverable checks (image, provenance, note)
+09:16:10 step 11 EXIT 0 deliverable checks exits 0,0,0
+09:16:15 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U10S3P13-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U10S3P13-ravi-PROD/P13.png
+09:16:25 step 12 EXIT 0 sealed SUBMITTED claimed_by Production-0913 own 2.4 min
+09:16:30 step 13 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0913.md
+09:16:45 step 13 EXIT 0 TLDR written
+09:16:50 step 14 RUN OPS-LANE-TLDR v11 deliverable checks (2) with report_file/lane substituted
+09:17:22 step 14 EXIT 0 OPS checks exits 0,0 (first parse attempt split on --- inside check, mine; line-delimited parse passes)
+09:17:30 step 15 RUN python3 plans/context/jobcommit.py TLDR-P0913 "PDF-PANEL-IMAGE-U10S3P13-ravi-PROD P13 + Production 0913 TLDR" --files plans/job_instances/PDF-PANEL-IMAGE-U10S3P13-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U10S3P13-ravi-PROD/P13.png plans/job_instances/PDF-PANEL-IMAGE-U10S3P13-ravi-PROD/P13.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U10S3P13-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0913.md plans/hq/lane_tldr/Production/20261216-0913.session.log --author ravi
+09:17:38 step 15 EXIT 0 jobcommit QUEUED TLDR-P0913 (pusher lands; not yet verified at remote head)
