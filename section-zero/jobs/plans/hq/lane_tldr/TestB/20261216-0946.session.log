@@ -1,0 +1,15 @@
+session_id: TestB-0946-worker-1797432388
+09:46:08 step 1 RUN ls plans/hq/lane_tldr/TestB/; cat plans/job_types/ops/OPS-LANE-TLDR.md
+09:46:08 step 1 EXIT 0 OPS-LANE-TLDR v11 read; latest 0942 no resp locally, 0937 resp present
+09:46:19 step 2 RUN cat plans/hq/lane_tldr/TestB/20261216-0942.md; head plans/hq/lane_tldr/TestB/20261216-0942.session.log; date
+09:46:19 step 2 EXIT 0 0942 picked none mint-starved; one unanswered wake only, proceed
+09:46:36 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD && git ls-tree -r --name-only FETCH_HEAD | grep lane_tldr/TestB | tail -8
+09:46:44 step 3 EXIT 0 fresh head 216697072; 0942 TLDR landed, no 0942-resp; one unanswered wake only
+09:46:44 DECIDE proceed to claim per do_not_pick_when (>1 wake unanswered)
+09:46:44 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0946 --side ravi --claim
+09:47:00 step 4 EXIT 3 NONE claimable for TestB ravi
+09:47:00 step 5 RUN grep lifecycle/claimed counts in plans/job_instances/*.md
+09:47:18 step 5 EXIT 0 25 CLAIMABLE all noema-PROD, 0 ravi-PROD claimable, 0 CLAIMED
+09:47:18 step 6 RUN write TLDR 20261216-0946.md; run OPS-LANE-TLDR v11 deliverable 1 check extracted from type file
+09:47:25 step 6 EXIT 0 TLDR written; OPS-LANE-TLDR v11 deliverable checks 1 and 2 exit 0
+09:47:25 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0946 "TestB 0946 picked none mint-starved ravi side" --files plans/hq/lane_tldr/TestB/20261216-0946.md plans/hq/lane_tldr/TestB/20261216-0946.session.log --author ravi
