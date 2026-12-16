@@ -19,5 +19,5 @@ deliverable 5: planted-fail: note exactly instance, result submitted and score_r
 standards: T1 transcript, V7 visual and S9/S10/S19 structure groups injected whole; pdf_raise_min, pdf_raise_max_changes, pdf_raise_floor and pdf_build_entries read from structure only, STOP on missing.
 deps: PDF-LEGIBILITY of source sha bound in resolve/source/depends_on_instances, PDF-ASSEMBLE or previous PDF-RAISE10 or PDF-APPLY produces source PDF and consolidation, PDF-STAMP80 consumes raised sha, PDF-FRESH-CHECK reviews new sha blind, OPS-QUEUE-REPAIR owns killed-job diagnosis.
 lens category: atomic review-edit raise, fits 80 path. lens video-agnostic: clean; ab_role none / ab_existing replace, raise supersedes unit PDF never forks it. lens compartment: unit correct. lens information flow: transcript->PDF, readers pinned path@sha.
-r10-1 verified fixed: verdict/fail_count read in ready_when, do_not_pick_when, inputs, instance_fill resolve+source, deliverable 1 and failure section; plants above; resp10 major assessment agreed.
+r10-1: verified legibility-gate plants above exit 0 honest / exit 1 fail-note, lying-pass, duplicate, wrong-sha, empty-panels, missing-verdict, wrong-instance; verdict/fail_count read in ready_when, do_not_pick_when, inputs, instance_fill resolve+source, deliverable 1 and failure section; resp10 major assessment agreed.
 verdict: accept

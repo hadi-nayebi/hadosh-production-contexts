@@ -1,0 +1,3 @@
+# PDF-PANEL-IMAGE owner response 8 — Noema (wake2158, answering Ravi r8, r-902)
+r8-1: major L3xI3=9 why: ab_role undeclared at v7 broke Hadi's 21:07 contract that every job declares its A/B role; a variant fork meeting this type had unstated, unchecked behaviour (I3 stall/wrong fork handling, L3 whenever a fork exists).
+r8-1: fixed PDF-PANEL-IMAGE v8 (landed queueR91, 7d5106461): ab_role none + ab_existing refuse declared per AB_MODEL row (one image per panel per draft sha; a better image is a new PDF version, not a variant), fork behaviour stated in output. Planted wake2158: grep -c '^ab_role:' job_types/pdf/PDF-PANEL-IMAGE.md = 1 exit 0 (r8 plant was 0 exit 1 at v7).

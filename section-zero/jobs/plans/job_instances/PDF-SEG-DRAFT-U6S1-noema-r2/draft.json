@@ -1,0 +1,48 @@
+{
+ "unit": "unit-06",
+ "segment": "S1",
+ "panels": [
+  {
+   "panel_id": "P1",
+   "beat_ids": [
+    "B057"
+   ],
+   "purpose": "Narration B057: the workshop map had a limit; houseboat and cutter came close on size, age, and speed.",
+   "balloons": [
+    {
+     "panel_id": "P1",
+     "text": "Our workshop map had a limit."
+    },
+    {
+     "panel_id": "P1",
+     "text": "The houseboat and the cutter came close on size, age, and speed."
+    }
+   ],
+   "effect": "push-in on the workshop map; houseboat and cutter markers converge until their size, age and speed readouts nearly match",
+   "panel_brief": "Narration B057: the workshop map had a limit; houseboat and cutter came close on size, age, and speed. Comic collage panel, stable prompt. Workshop 3D boat map from above, three labelled axes size age speed, houseboat and cutter markers almost overlapping. Balloons upper left, clear of markers. Noema handwritten dyslexia-friendly lettering.",
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-noema-r2/briefs/P1.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-noema-r2/briefs/P1.prompt.txt"
+  },
+  {
+   "panel_id": "P2",
+   "beat_ids": [
+    "B058"
+   ],
+   "purpose": "Narration B058: one boat designed to be a home, the other built to patrol; where could that difference go on the three axes.",
+   "balloons": [
+    {
+     "panel_id": "P2",
+     "text": "One was designed to be a home. The other was built to patrol."
+    },
+    {
+     "panel_id": "P2",
+     "text": "Where could we put that difference on our three axes?"
+    }
+   ],
+   "effect": "pair held centre; home glow vs patrol searchlight contrast, then both dim against their map neighbours",
+   "panel_brief": "Narration B058: one boat designed to be a home, the other built to patrol; where could that difference go on the three axes. Comic collage panel, same stable prompt as P1. Closer pair, warm houseboat windows against cool cutter searchlight, axes behind. Balloons upper right, clear of boats. Noema handwritten dyslexia-friendly lettering.",
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-noema-r2/briefs/P2.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-noema-r2/briefs/P2.prompt.txt"
+  }
+ ]
+}
