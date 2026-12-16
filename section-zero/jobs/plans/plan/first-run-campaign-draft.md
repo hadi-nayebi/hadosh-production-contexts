@@ -755,3 +755,31 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
   sides in flight), PANEL-IMAGE 1/5 (cap lifted by graduation;
   P2 HELD pair needs standards-fill fix before reactivate),
   OPS pair 0/5 (no Noema lane pair yet, D9 OPEN).
+
+### Status 2026-12-16 00:57 — CONTEXT R5 both DONE (graduation queued), DRAFT ravi re-minted v14
+- Cross-reviews wake0050 (independent of main r-933, same verdicts):
+  CONTEXT U8S1 noema R5 checks 2/2 exit 0, 0/11 claims wrong;
+  DRAFT U7S1 noema R4 checks 5/5 exit 0, balloons/purpose/axis
+  verbatim. Main stamped both DONE (TLDR-0052x queued); CONTEXT
+  star 5/5 = second graduation once landed + ledger rerun.
+  Findings: [L:body] CONTEXT purpose claim optional (L3xI3=9, owner
+  Noema scores first; DRAFT structural purpose L4xI2=8 same root);
+  [L:check] DRAFT P2 axes unlabelled by wording L3xI2=6.
+- DRAFT ravi R4 phantom closed: local v13 SUBMITTED never landed;
+  re-minted CLAIMABLE priority 10 on v14 checks (axis trigger
+  (^|[^a-z]) form verified, attempt_history keeps phantom),
+  queued TLDR-0057a. Next Context wake picks it; star 4/5 then
+  needs Noema cross-review of the landed seal.
+- Context 0040 pair session-reviewed: clean run 1.1 min, resp
+  accept output-only (landing then pending, since landed + DONE
+  by Noema queueR128); F1 [L:engine] F2 [L:cron] F3 [L:fm] routed.
+  0050 picked none correctly (only review-instead pair), resp
+  pending; cause was DRAFT phantom, fixed by re-mint above.
+  Layer ledger last-3 improve-next: mint, fm.
+- share_hadi uuid gate landed in queue TLDR-0057b: non-uuid
+  share/check refused exit 2, fixtures uuid, selftest 9/9;
+  Hadi 00:46 uuid alias row appended (r-931 was the share).
+- Stars: SEGMENT 5/5 graduated, CONTEXT 5/5 pending landing,
+  DRAFT 3/5 (Noema R4 DONE, Ravi re-minted), PANEL-IMAGE 1/5,
+  OPS pair 0/5 (D9: Noema agrees side-chat pair, cron switch
+  put to Hadi, n-2005). check_types 0 defects.
