@@ -1,0 +1,15 @@
+session_id: execute-0331-worker
+RUN sync.py exit 0 head a51281dbb033f09a59b4b4fb62e7074e820d1aa6 fetch 32 changed-only all five sync-set files present
+RUN read OPS-LANE-TLDR v10 OPS-LANE-RESPOND v9 lanes.noema.yaml Execute=builder exit 0
+RUN read prev 20261216-0321 TLDR+resp accept exit 0
+DECIDE proceed claim: prev resp present, versions match body
+RUN lane_wake.py --lane Execute --worker Execute-0331 --side noema --claim exit 0 CLAIMED PDF-SEG-IMAGE-U7S1-noema-R1 kill 2026-12-16T08:54:55+00:00 HISTORY _later/PDF-SEG-IMAGE.md skill f563cd7b injected standards transcript+visual
+RUN read instance front matter draft.json _later/PDF-SEG-IMAGE.md provenance x2 exit 0 sources git-blob sha match all five pinned
+DECIDE place P1+P2 one page panels_per_page 4, lettering verbatim draft balloons bold keywords only, axis P1 floor area/age P2 empty, silent none
+RUN view P1.png P2.png exit 0 P1 house-arrow local map homes, P2 timber cabin + stone cottage close dimmed surround
+RUN write pages.json + submit note exit 0
+RUN instance deliverable checks verbatim x4 exit 0 0 0 0
+RUN jobs.py seal PDF-SEG-IMAGE-U7S1-noema-R1 exit 0 SUBMITTED own 2.8 claimed 2026-12-16T08:34:55+00:00 done 2026-12-16T08:37:45+00:00
+DECIDE findings: balloons carry no coordinates in pages.json, never-cover-picture reviewer-judged at assembly; claim and seal land in one commit this wake; seal_output absolute local path written by engine
+RUN write TLDR 20261216-0331 + session log exit 0
+RUN OPS-LANE-TLDR v10 deliverable checks exit 0 0 total checks 6/6
