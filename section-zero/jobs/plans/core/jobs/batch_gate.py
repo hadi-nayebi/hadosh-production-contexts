@@ -484,6 +484,51 @@ def expiry_errs(paths, existing, contents, now=None):
             errs.append(f"expiry: {v} already past, temporary degradation expired (rule 18): {p}")
     return errs
 
+# queueR312 rule 19: append-only asset registry (n-2281 clobber: a stale-base
+# batch landed registry-test-noema.json holding only ADOPT-U4, silently
+# deleting DONE entries U1/U2/U3; queueR311 restored them from seal blobs).
+# A manifest touching plans/context/assets/registry*.json must parse as
+# {entries: [...]}, carry no duplicate entry id, and preserve every existing
+# entry verbatim (same id, same dict) -- appends only. Overwrite without
+# existing content given is refused unproven (gh_batch fetches it push-time).
+REGISTRY_RX = re.compile(r"(^|/)plans/context/assets/registry[^/]*\.json$")
+def _reg_entries(text):
+    try:
+        d = json.loads(text or "")
+        es = d["entries"]
+        if not isinstance(es, list): return None
+        ids = [e.get("id") for e in es]
+        if any(not isinstance(i, str) or not i for i in ids): return None
+        return es, ids
+    except Exception:
+        return None
+def registry_errs(paths, existing, contents, existing_contents=None):
+    errs = []
+    for p in paths:
+        if not isinstance(p, str) or not REGISTRY_RX.search(p):
+            continue
+        got = _reg_entries((contents or {}).get(p))
+        if got is None:
+            errs.append(f"registry unparseable or entries/id shape bad (rule 19): {p}"); continue
+        es, ids = got
+        if len(ids) != len(set(ids)):
+            errs.append(f"registry duplicate entry id (rule 19): {p}"); continue
+        if existing is None or p not in existing:
+            continue
+        old = (existing_contents or {}).get(p)
+        if old is None:
+            errs.append(f"registry overwrite unproven (no existing content, append-only unchecked, rule 19): {p}"); continue
+        ogot = _reg_entries(old)
+        if ogot is None:
+            errs.append(f"existing registry unparseable, cannot prove append-only (rule 19): {p}"); continue
+        new_by_id = {e["id"]: e for e in es}
+        for e in ogot[0]:
+            if e["id"] not in new_by_id:
+                errs.append(f"registry entry {e['id']} deleted (append-only, rule 19): {p}")
+            elif new_by_id[e["id"]] != e:
+                errs.append(f"registry entry {e['id']} mutated (append-only, rule 19): {p}")
+    return errs
+
 def validate(paths, existing=None, contents=None, existing_contents=None, now=None):
     errs = []
     for p in paths:
@@ -614,6 +659,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += workclaim_errs(paths, existing, contents, existing_contents, now)
     errs += note_action_errs(paths, existing, contents)
     errs += expiry_errs(paths, existing, contents, now)
+    errs += registry_errs(paths, existing, contents, existing_contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -862,7 +908,19 @@ def selftest():
     assert validate([deg, degl], {deg, degl, "section-zero/jobs/plans/context/unit-06.pdf"}, {deg: "# temporary degradation\n# expiry: when plans/context/unit-06.pdf lands\n", degl: dl}, now=t0); ok += 1  # event landed refused
     assert validate([deg, degl], {deg, degl}, {deg: "# temporary degradation\n# expiry: when plans/context/unit-99.pdf lands\n", degl: dl}, now=t0) == []; ok += 1  # event pending ok
     assert validate([deg, degl], {deg, degl}, {deg: "# temporary degradation\n# expiry: someday\n", degl: dl}, now=t0); ok += 1  # unparseable refused
-    print(f"batch_gate selftest {ok}/122 PASS"); return 0
+        # queueR312 rule 19 append-only registry plants (n-2281 clobber)
+    reg = "section-zero/jobs/plans/context/assets/registry-test-noema.json"
+    E = lambda i, b: {"id": i, "status": "registered", "measured": {"bytes": b}}
+    R = lambda es: json.dumps({"entries": es})
+    old_reg = R([E("ADOPT-U1", 1), E("ADOPT-U2", 2)])
+    assert validate([reg], {reg}, {reg: R([E("ADOPT-U1", 1), E("ADOPT-U2", 2), E("ADOPT-U3", 3)])}, {reg: old_reg}) == []; ok += 1  # append ok
+    assert validate([reg], {reg}, {reg: R([E("ADOPT-U2", 2)])}, {reg: old_reg}); ok += 1        # n-2281 deletion refused
+    assert validate([reg], {reg}, {reg: R([E("ADOPT-U1", 9), E("ADOPT-U2", 2)])}, {reg: old_reg}); ok += 1  # mutation refused
+    assert validate([reg], {reg}, {reg: R([E("ADOPT-U1", 1), E("ADOPT-U1", 1)])}, {reg: old_reg}); ok += 1  # dup id refused
+    assert validate([reg], {reg}, {reg: "{bad"}, {reg: old_reg}); ok += 1                       # unparseable refused
+    assert validate([reg], {reg}, {reg: old_reg}); ok += 1                                      # overwrite unproven refused
+    assert validate([reg], set(), {reg: R([E("ADOPT-U1", 1)])}) == []; ok += 1                   # first registry ok
+    print(f"batch_gate selftest {ok}/129 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
@@ -881,7 +939,7 @@ def main(argv):
         except Exception as e: print(f"usage: bad tree file: {e}", file=sys.stderr); return 2
     contents = {}
     for path, local in files.items():
-        if LANE_RESP_RX.search(path) or LANE_TLDR_RX.search(path) or INSTANCE_RX.search(path) or CLAIM_RX.search(path) or SUBMIT_RX.search(path) or path.endswith("plans/hq/HQ.json") or path.endswith("plans/plan/PIPELINE.md") or WORKCLAIM_RX.search(path) or NOTE_RX.search(path) or any(path.endswith(s) for s in SINGLETONS):
+        if LANE_RESP_RX.search(path) or LANE_TLDR_RX.search(path) or INSTANCE_RX.search(path) or CLAIM_RX.search(path) or SUBMIT_RX.search(path) or path.endswith("plans/hq/HQ.json") or path.endswith("plans/plan/PIPELINE.md") or WORKCLAIM_RX.search(path) or NOTE_RX.search(path) or REGISTRY_RX.search(path) or any(path.endswith(s) for s in SINGLETONS):
             try: contents[path] = open(local, encoding="utf-8", errors="replace").read()
             except Exception: pass  # missing content -> refused unproven in validate
             # paired TLDR: in manifest, else beside the resp local file
