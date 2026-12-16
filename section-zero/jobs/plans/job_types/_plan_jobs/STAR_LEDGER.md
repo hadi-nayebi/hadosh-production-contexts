@@ -1,6 +1,6 @@
 # Star ledger — 5 stars to graduate
 
-Generated 2026-12-16T05:12:54.968310+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 11 · graduated 0/98 · 479 stars to go.
+Generated 2026-12-16T05:28:05.979128+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 11 · graduated 0/100 · 489 stars to go.
 
 ## Stars
 
@@ -22,12 +22,12 @@ Generated 2026-12-16T05:12:54.968310+00:00 from git (`muse/sz-jobs`), by `_plan_
 
 | Job | Type | Stars | Runs (all) | Rounds failed | Current version | Versions since last ★ | Review/resp files since first mint |
 |---|---|---|---|---|---|---|---|
-| 1 | PDF-SEGMENT | 4/5 | 11 | 0 | v16 | none | 11 |
-| 2 | PDF-SEG-CONTEXT | 3/5 | 14 | 4 | v9 | none | 4 |
-| 3 | PDF-SEG-DRAFT | 3/5 | 9 | 1 | v13 | v9, v10, v11, v12, v13 | 11 |
+| 1 | PDF-SEGMENT | 4/5 | 12 | 0 | v16 | none | 11 |
+| 2 | PDF-SEG-CONTEXT | 3/5 | 14 | 5 | v9 | none | 4 |
+| 3 | PDF-SEG-DRAFT | 3/5 | 9 | 1 | v14 | v9, v10, v11, v12, v13, v14 | 13 |
 | 4 | PDF-PANEL-IMAGE | 1/5 | 4 | 0 | v8 | none | 0 |
-| 5 | OPS-LANE-TLDR | 0/5 | 0 | 0 | v5 | none | 7 |
-| 6 | OPS-LANE-RESPOND | 0/5 | 0 | 0 | v4 | none | 2 |
+| 5 | OPS-LANE-TLDR | 0/5 | 0 | 0 | v6 | none | 9 |
+| 6 | OPS-LANE-RESPOND | 0/5 | 0 | 0 | v5 | none | 3 |
 
 ## Every run
 
@@ -43,7 +43,8 @@ Generated 2026-12-16T05:12:54.968310+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-SEGMENT-U6-noema-R4 | v16 | HELD | untimed | 903f9070,5417570f,63f7522f | - | - |
 | PDF-SEGMENT-U7-ravi-R4 | v16 | DONE | 2.1 | 903f9070,a6ac1a10,b7665d70 | 23:52 | noema:yes |
 | PDF-SEGMENT-U7-noema-R4 | v16 | DONE | 0.7 | 903f9070,a6ac1a10,b7665d70 | 00:02 | ravi:yes |
-| PDF-SEGMENT-U8-ravi-R5 | v16 | CLAIMED | untimed | 903f9070,3253351b,f120a07a | - | - |
+| PDF-SEGMENT-U8-ravi-R5 | v16 | DONE | 1.8 | 903f9070,3253351b,f120a07a | 00:12 | noema:yes |
+| PDF-SEGMENT-U8-noema-R5 | v16 | SUBMITTED | 0.7 | 903f9070,3253351b,f120a07a | 00:18 | - |
 | PDF-SEG-CONTEXT-U6S1-ravi | v7 | INVALIDATED | 0.8 | 903f9070,63f7522f,988ce062 | 20:13 | - |
 | PDF-SEG-CONTEXT-U6S1-noema | v7 | DONE | untimed | 903f9070,63f7522f,bbac75a0 | 20:17 | ravi:yes |
 | PDF-SEG-CONTEXT-U6S1-ravi-r2 | v8 | DONE | 0.3 | 903f9070,63f7522f,988ce062 | 20:40 | noema:yes |
@@ -56,8 +57,8 @@ Generated 2026-12-16T05:12:54.968310+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-SEG-CONTEXT-U6S1-ravi-R3 | v9 | DONE | 0.5 | 903f9070,63f7522f,bbac75a0 | 22:43 | noema:yes |
 | PDF-SEG-CONTEXT-U6S1-ravi-R4 | v9 | HELD | untimed | 903f9070,63f7522f,bbac75a0 | - | - |
 | PDF-SEG-CONTEXT-U6S1-noema-R4 | v9 | HELD | untimed | 903f9070,63f7522f,bbac75a0 | - | - |
-| PDF-SEG-CONTEXT-U7S1-noema-R4 | v9 | SUBMITTED | 0.7 | 903f9070,b7665d70,535f1016 | 00:09 | - |
-| PDF-SEG-CONTEXT-U7S1-ravi-R4 | v9 | CLAIMABLE | untimed | 903f9070,b7665d70,535f1016 | - | - |
+| PDF-SEG-CONTEXT-U7S1-noema-R4 | v9 | DONE | 0.7 | 903f9070,b7665d70,535f1016 | 00:09 | ravi-tldr0015:yes |
+| PDF-SEG-CONTEXT-U7S1-ravi-R4 | v9 | SUBMITTED | 1.3 | 903f9070,b7665d70,535f1016 | 00:21 | - |
 | PDF-SEG-DRAFT-U6S1-ravi | v5 | DONE | 0.8 | 63f7522f,22cffb4b,988ce062 | 20:56 | noema:yes |
 | PDF-SEG-DRAFT-U6S1-noema | v5 | DONE | 0.6 | 903f9070,63f7522f,bbac75a0 | 21:07 | ravi:yes |
 | PDF-SEG-DRAFT-U6S1-ravi-R | v5 | DONE | 1.1 | 903f9070,63f7522f,bbac75a0 | 21:14 | noema:yes |
@@ -74,23 +75,23 @@ Generated 2026-12-16T05:12:54.968310+00:00 from git (`muse/sz-jobs`), by `_plan_
 
 ## Totals
 
-- Runs: 38 (11 untimed) · failed rounds 5
-- Cost: worker-minutes per star 3.04 (runs only; cross-reviews and owner fixes carry no start stamp yet, so they are not in this number)
-- Runs per star 3.45 · fix versions per star 1.09
+- Runs: 39 (9 untimed) · failed rounds 6
+- Cost: worker-minutes per star 3.38 (runs only; cross-reviews and owner fixes carry no start stamp yet, so they are not in this number)
+- Runs per star 3.55 · fix versions per star 1.09
 - Duration: mean wall-minutes per star 49.1 (round start or previous star → star, waits included)
 - Peak concurrent runs measured 3
 
 ## Projection (estimate)
 
-- Throughput across open jobs together: 2.67–2.75 stars per wall-hour (middle 2.75).
-- 479 stars to go → about 174.2–179.3 wall-hours (middle 174.2), if the rate holds. An estimate, not a commitment.
-- Ceiling if all three open jobs keep one round in flight at the measured per-star pace: 3.67 stars/h → about 130.7 wall-hours. Not reached yet: rounds have mostly waited on reviews and fixes, not run side by side.
-- Based on 11 stars, 11 untimed run(s); first rounds of easy PDF jobs, so later jobs may be slower.
+- Throughput across open jobs together: 2.53–2.75 stars per wall-hour (middle 2.75).
+- 489 stars to go → about 177.8–193.1 wall-hours (middle 177.8), if the rate holds. An estimate, not a commitment.
+- Ceiling if all three open jobs keep one round in flight at the measured per-star pace: 3.67 stars/h → about 133.4 wall-hours. Not reached yet: rounds have mostly waited on reviews and fixes, not run side by side.
+- Based on 11 stars, 9 untimed run(s); first rounds of easy PDF jobs, so later jobs may be slower.
 
 ## Capacity check
 
 - Model: 3 open jobs × (2 runs + 2 cross-reviews) = up to 12 concurrent workers; measured peak concurrent runs 3.
-- Machine now: load 3.47 on 4 CPUs = 87% (ceiling 80%) → over ceiling.
+- Machine now: load 2.69 on 4 CPUs = 67% (ceiling 80%) → room.
 
 ## How the estimate is computed
 

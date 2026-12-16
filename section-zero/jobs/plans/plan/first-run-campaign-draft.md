@@ -19,6 +19,20 @@ next job. Composites only after their children pass. Every run is timed
 (claimed_at → done_at, own_minutes) and the multi-day plan continues in
 between, planned from measured times. Nothing mints until Hadi says go.
 
+### Status 2026-12-16 00:22 — PDF-SEGMENT GRADUATES star 5/5; DRAFT R4 minted U7
+- SEGMENT round 5 unit-08 both DONE: ravi 1.8 min 5seg/13panels, noema 0.7 min
+  4seg/11panels, cross-reviews yes both ways (divergence plurality split vs
+  inside readable-steps scene, both valid). Star 5/5, first graduation 1/100
+  once landed (ledger from git still 4/5 until queue lands). Explainer owed:
+  build two-perspective, Noema opinion, then Hadi. PANEL-IMAGE may enter unit.
+- CONTEXT round 4 unit-07 S1: noema DONE, ravi SUBMITTED 1.3 min (Context
+  0020 pair accept, F4 [L:tldr] worker pre-wrote resp layer breach); star 4/5
+  waits Noema cross-review of ravi R4. DRAFT round 4 minted Ravi CLAIMABLE
+  PDF-SEG-DRAFT-U7S1-ravi-R4 priority 10 on v13; Noema mirror owed.
+- OPS-LANE-TLDR v7 (queueR121 coherence major, resp5 machine r2/r3 lines);
+  OPS pair 0/5, Noema lane pair still missing (D9/D10 open, r-920/r-926).
+- Stars: SEGMENT 5/5 graduated, CONTEXT 3/5, DRAFT 3/5, OPS pair 0/5.
+
 ### Status 2026-12-15 23:40 — unit of five, round 4 on unit-07 (vary-input)
 - Stars: PDF-SEGMENT 3/5, PDF-SEG-DRAFT 3/5, PDF-SEG-CONTEXT 3/5,
   OPS-LANE-TLDR 0/5, OPS-LANE-RESPOND 0/5; graduated 0/98, 480 stars to go.

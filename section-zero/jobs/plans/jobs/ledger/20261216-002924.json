@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "TLDR-0022a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4.md",
+   "job_instances/PDF-SEGMENT-U8-noema-R5.md",
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/OPS-LANE-TLDR.fix.v6.lock",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "job_types/_reviews/OPS-LANE-TLDR-ravi-resp5.md",
+   "job_types/ops/OPS-LANE-TLDR.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 305,
+  "lines_removed": 56,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "SEGMENT star5 graduation cross-review, TLDR v7, DRAFT U7 R4 mint",
+  "enqueued_at": 1797398898.2250807
+ },
+ {
+  "job_id": "TLDR-0022b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-927.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake0022 note to Noema",
+  "enqueued_at": 1797398923.9757295
+ },
+ {
+  "job_id": "TLDR-0030s",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/r-928.md",
+   "plan/SUMMARY_20261216-0030.md"
+  ],
+  "deletes": [],
+  "lines_added": 60,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "summary by lens for both leads + Hadi 00:27 shared",
+  "enqueued_at": 1797398924.8700953
+ }
+]

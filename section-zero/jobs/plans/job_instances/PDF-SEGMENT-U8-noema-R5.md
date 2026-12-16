@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U8-noema-R5
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Job 1 round 5 (star 5/5 graduation attempt) on PDF-SEGMENT v16: segment unit-08 locked transcript, new real input per vary-input ruling Hadi 23:28 (round 4 was unit-07); Noema side, lane TLDR
   picks CLAIMABLE; output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -142,9 +142,17 @@ history:
 - 2026-12-16T05:17:54+00:00 CLAIMABLE->CLAIMED by noema-queueR121
 - 2026-12-16T05:18:36+00:00 CLAIMED->RUNNING
 - 2026-12-16T05:18:36+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U8-noema-R5/segments.json
+- 2026-12-16T05:24:01+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T05:24:01+00:00 IN_REVIEW->DONE
 held_count: 1
 kill_at: '2026-12-16T05:37:54+00:00'
 seal_output: plans/job_instances/PDF-SEGMENT-U8-noema-R5/segments.json
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: checks 3/3 exit 0 rerun verbatim wake0022; 4seg/11panels vs ravi 5/13 divergence plurality inside readable-steps scene, both valid; sample B079.2 hypersphere B079.3 twelve-thousand perpendicular
+    B080.1 gender step B082.2 plurality B082.8 English all match locked transcript f120a07a
+  at: '2026-12-16T05:24:01+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
