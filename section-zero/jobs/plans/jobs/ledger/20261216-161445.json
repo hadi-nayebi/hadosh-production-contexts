@@ -1,0 +1,227 @@
+[
+ {
+  "job_id": "TLDR-1202d",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 312,
+  "lines_removed": 46,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger hash-format normalization (ASSEMBLE 4/5, 29 stars) + r-1052 to Noema",
+  "enqueued_at": 1797441203.2526228
+ },
+ {
+  "job_id": "MAIN-1330a",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "time_of_day paging fix + catalog denominator 101 counted + 1 unlisted draft TLDR-NOEMA",
+  "enqueued_at": 1797445829.2403963
+ },
+ {
+  "job_id": "MAIN-1335a",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger denominator counted+unlisted draft",
+  "enqueued_at": 1797446077.073325
+ },
+ {
+  "job_id": "MAIN-1336h",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star holds: ASSEMBLE R5 HELD (r-1082, font open/diverged) excluded from totals; ledger 29 stars 5/101 ASSEMBLE 4/5",
+  "enqueued_at": 1797446183.6421082
+ },
+ {
+  "job_id": "MAIN-1337z",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger denominator counted plus unlisted draft TLDR-NOEMA",
+  "enqueued_at": 1797446199.21677
+ },
+ {
+  "job_id": "TLDR-1414d",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger JOBS derived from test instances (n-2211 agreement), selftest 60/60, ledger rerun",
+  "enqueued_at": 1797448932.6455655
+ },
+ {
+  "job_id": "TLDR-1602a",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C145 divergent seal-verdict gate + star list, ledger rerun 34 stars, r-1182 answering n-2224/n-2225",
+  "enqueued_at": 1797455298.389266
+ },
+ {
+  "job_id": "DEV-1605a",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: C145 divergent-pair gate: seal-verdict divergence refuses star (Noema n-2222/n-2223) + 9-star definition list"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C145 gate + canon_pin merge: resolve star_ledger pusher conflict (base reset to remote b7dffa5)",
+  "enqueued_at": 1797455397.11236
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1243-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71075.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 16:43 EST (62028)",
+  "enqueued_at": 1797455614.921691
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1443-1216",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71216.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 16:43 EST (62028)",
+  "enqueued_at": 1797455616.3468704
+ },
+ {
+  "job_id": "TLDR-1610",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1610-resp.md",
+   "hq/lane_tldr/Context/20261216-1610-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1610",
+  "enqueued_at": 1797455624.5658605
+ },
+ {
+  "job_id": "CLAIM-Context-1611",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U2-ravi-R21.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-PLAN-U2-ravi-R21 by Context-1611 before work",
+  "enqueued_at": 1797455635.839932
+ },
+ {
+  "job_id": "SYNC-MERGE-1614",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1614",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1612__testb__1612.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

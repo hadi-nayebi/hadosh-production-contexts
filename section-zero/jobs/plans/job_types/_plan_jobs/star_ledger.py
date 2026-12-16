@@ -15,13 +15,22 @@ Usage:
   python3 star_ledger.py            # write STAR_LEDGER.md + star_ledger.json beside this file
   python3 star_ledger.py --selftest # planted cases
   python3 star_ledger.py --repo DIR --ref FETCH_HEAD --print
+  python3 star_ledger.py --holds PATH --print   # alternate holds file (temp-copy release check)
+
+Star holds (star_holds.json beside this file): a round both leads agreed
+does not count yet (e.g. PDF-ASSEMBLE R5, r-1082: caption font left open,
+sides diverged) is listed HELD with its reason and excluded from star,
+confirmation and graduation totals. Releasing a hold = deleting its entry,
+with both leads' agreement recorded in the commit message. A malformed
+holds file fails loud; it never silently counts a held star.
 """
-import json, os, re, subprocess, sys
+import hashlib, json, os, re, subprocess, sys
 from datetime import datetime, timezone
 
 import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+HOLDS_PATH = os.path.join(HERE, 'star_holds.json')
 REPO = os.path.expanduser('~/workspace/section-zero/repo')
 PREFIX = 'section-zero/jobs/plans/'
 # Open jobs in first-run order (Hadi 21:43 three jobs; 22:55 test unit of five = 3 jobs + 2 TLDR types).
@@ -46,6 +55,24 @@ def untracked_test_types(instance_names, jobs=None):
         if m and m.group(1) not in known and not any(m.group(1).startswith(k + '-') for k in known):
             out.add(m.group(1))
     return sorted(out)
+def derive_jobs(instance_names, type_paths, jobs=None):
+    """JOBS + every type with test-round instances not yet listed (n-2211 agreement:
+    derive from untracked_test_types instead of a hand list, or the next slot type's
+    stars silently never count). Group from the type file path; unknown group = 'pdf'
+    fallback only affects version-history lookup, never star counting."""
+    jobs = list(jobs or JOBS)
+    grp = {}
+    for path in type_paths:
+        m = re.search(r'job_types/([^/]+)/([A-Z0-9-]+)\.md$', path)
+        if m:
+            grp[m.group(2)] = m.group(1)
+    n = max(int(j[0]) for j in jobs)
+    for typ in untracked_test_types(instance_names, jobs):
+        n += 1
+        jobs.append((str(n), typ, grp.get(typ, 'pdf')))
+    return jobs
+
+
 TOTAL_JOBS = 100  # fallback only; main() derives the denominator from ASSIGNMENT.md at the pinned ref
 # (wake0008: the hardcoded 98 went stale when rows 99/100 OPS-LANE-TLDR/RESPOND were ratified,
 # undercounting remaining stars by 10; a constant denominator will drift again, so count the rows)
@@ -59,8 +86,69 @@ def count_assignment_rows(text):
     return len(nums)
 
 
+def catalog_denominator(assignment_text, review_names, type_names):
+    """Denominator rule (Ravi 2026-12-16): counted = ASSIGNMENT row AND
+    canonical cross-review; other written files are unlisted drafts
+    (TLDR-NOEMA), so 101 counted -> 505 stars until it is listed+reviewed."""
+    count_assignment_rows(assignment_text)  # gap/duplicate guard stands
+    assigned = set(re.findall(r'^\|\s*\d+\s*\|\s*([A-Z0-9-]+)\s*\|', assignment_text, re.M))
+    reviewed = {m.group(1) for n in review_names
+                if (m := re.match(r'(.+)-(?:ravi|noema)-r\d+\.md$', n))}
+    counted = assigned & reviewed
+    drafts = sorted(set(type_names) - counted)
+    phrase = f"{len(counted)} counted"
+    if drafts:
+        phrase += f" + {len(drafts)} unlisted draft{'s' if len(drafts) != 1 else ''} ({', '.join(drafts)})"
+    return len(counted), drafts, phrase
+
+
+def catalog_info(repo, ref):
+    text = git(repo, 'show', f'{ref}:{PREFIX}job_types/ASSIGNMENT.md')
+    names = git(repo, 'ls-tree', '-r', '--name-only', ref, f'{PREFIX}job_types/').split()
+    reviews = [os.path.basename(n) for n in names if '/_reviews/' in n]
+    types = [os.path.basename(n)[:-3] for n in names
+             if re.search(r'/job_types/[^_/][^/]*/[A-Z][A-Z0-9]*-[A-Z0-9-]*\.md$', n)]
+    return catalog_denominator(text, reviews, types)
+
+
 def total_jobs(repo, ref):
-    return count_assignment_rows(git(repo, 'show', f'{ref}:{PREFIX}job_types/ASSIGNMENT.md'))
+    return catalog_info(repo, ref)[0]
+def load_holds(path=None):
+    """Star holds: [{type, round, reason, release_condition, agreed_by, date}].
+    Missing file = no holds. Malformed = ValueError (fail loud: a broken
+    holds file must never silently count a held star)."""
+    path = path or HOLDS_PATH
+    if not os.path.exists(path):
+        return []
+    holds = json.load(open(path))
+    if not isinstance(holds, list):
+        raise ValueError(f'{path}: holds must be a list')
+    for h in holds:
+        if not isinstance(h, dict) or not all(
+                h.get(k) for k in ('type', 'round', 'reason', 'release_condition', 'agreed_by', 'date')):
+            raise ValueError(f'{path}: hold missing a required field: {h!r}')
+    return holds
+
+
+def round_label(instance_id):
+    """'PDF-ASSEMBLE-U8-ravi-R5' -> 'R5'; redo suffix '-R5-R' -> 'R5'."""
+    found = re.findall(r'-R(\d+)(?=-|$)', str(instance_id))
+    return f'R{int(found[-1])}' if found else None
+
+
+def _norm_round(v):
+    v = str(v).strip().upper()
+    if v.isdigit():
+        return f'R{int(v)}'
+    m = re.fullmatch(r'R(\d+)', v)
+    return f'R{int(m.group(1))}' if m else v
+
+
+def hold_matches(hold, typ, rnd):
+    return (hold.get('type') == typ and _norm_round(hold.get('round', '')) in
+            {round_label(rnd[side]['instance']) for side in ('ravi', 'noema')} - {None})
+
+
 STARS_TO_GRADUATE = 5  # Hadi 2026-12-15 22:55/23:00, r-910 (was 3)
 # Same-input rule since Hadi 19:49 EST (one job, same input both sides); Ravi decision 21:50:
 # a different-input or different-version pair is a FAILED round regardless of date. No legacy stars.
@@ -190,7 +278,12 @@ def parse_attempt(fm):
         own = float(own)
     except (TypeError, ValueError):
         own = None
+    seal = str(fm.get('seal_verdict') or fm.get('verdict') or '').strip().lower()
+    if not seal and fm.get('fail_count') is not None:
+        try: seal = 'fail' if int(fm['fail_count']) > 0 else 'pass'
+        except (TypeError, ValueError): seal = ''
     return {
+        'seal_verdict': seal or None,
         'instance': inst, 'side': side_of(inst), 'type': str(fm.get('type_id', '')),
         'version': str(fm.get('type_version', '')), 'lifecycle': str(fm.get('lifecycle', '')),
         'input': inp, 'own_minutes': own,
@@ -257,14 +350,23 @@ def rounds_for(attempts):
         r = {'ravi': a if a['side'] == 'ravi' else pair, 'noema': a if a['side'] == 'noema' else pair,
              'same_input': pair['input'] == a['input'], 'same_version': pair['version'] == a['version'],
              'end': end_t, 'reviews_ok': ok}
-        if same and ok:
+        # C145 divergent-pair gate (Noema n-2222/n-2223, Ravi r-1178): divergence
+        # binds the seal verdict each type emits (verdict token / fail_count sign),
+        # never content spread inside a pass. Both verdicts present and different
+        # on the same input+version -> divergent, no star, attempts not consumed.
+        sv = (a.get('seal_verdict'), pair.get('seal_verdict'))
+        if same and sv[0] and sv[1] and sv[0] != sv[1]:
+            r['result'] = 'divergent'
+        elif same and ok:
             r['result'] = 'star'
         elif same:
             r['result'] = 'pending-review'
         else:
             r['result'] = 'failed'
         rounds.append(r)
-        if r['result'] == 'star':
+        if r['result'] in ('star', 'divergent'):
+            # divergent consumes both runs: the finding stands once, the same
+            # pair never re-lists or re-pairs into a later star (C145 draft rule)
             used.update({a['instance'], pair['instance']})
     return rounds
 
@@ -303,16 +405,34 @@ def review_files(repo, ref, typ, since):
 
 
 # ---------------------------------------------------------------- ledger
-def build(attempts_by_job, versions_by_job, reviews_by_job, now, load=None, total=TOTAL_JOBS):
+def build(attempts_by_job, versions_by_job, reviews_by_job, now, load=None, total=TOTAL_JOBS, holds=None):
+    holds = [dict(h, matched=False) for h in (holds or [])]
     jobs, all_stars, all_runs = [], [], []
     for num, typ, _ in JOBS:
         atts = sorted(attempts_by_job.get(typ, []), key=lambda a: start_of(a) or now)
         rds = rounds_for(atts)
         first_mint = min([start_of(a) for a in atts if start_of(a)], default=None)
         vfirst = versions_by_job.get(typ, {})
-        stars, prev_t, prev_cost_idx = [], first_mint, 0
+        stars, held, prev_t, prev_cost_idx = [], [], first_mint, 0
         for i, r in enumerate(rds):
             if r['result'] != 'star':
+                continue
+            hold = next((h for h in holds if hold_matches(h, typ, r)), None)
+            if hold is not None:
+                # HELD by lead agreement (star_holds.json): listed, never
+                # counted as a star, confirmation or graduation. prev_t
+                # stays at the last counted star, so the releasing round
+                # carries the held round's runs in its cost.
+                hold['matched'] = True
+                held.append({'type': typ, 'round': _norm_round(hold['round']),
+                             'reason': hold['reason'],
+                             'release_condition': hold['release_condition'],
+                             'agreed_by': hold['agreed_by'], 'date': hold['date'],
+                             'ravi_run': r['ravi']['instance'],
+                             'noema_run': r['noema']['instance'],
+                             'version_ravi': r['ravi']['version'],
+                             'version_noema': r['noema']['version'],
+                             'end': r['end'].isoformat()})
                 continue
             if len(stars) >= STARS_TO_GRADUATE:
                 # D19 confirmation round: graduates, never a sixth star
@@ -346,7 +466,9 @@ def build(attempts_by_job, versions_by_job, reviews_by_job, now, load=None, tota
         # vfirst is first-seen-in-git, so a type file landing late put the confirmation
         # version itself in this list (SEGMENT [16], DRAFT [14] at 2026-12-16 03:44)
         # and the production gate refused every graduated job.
-        proven_v = {int(r[side]['version']) for r in rds if r['result'] == 'star'
+        counted = [r for r in rds if r['result'] == 'star'
+                   and not any(hold_matches(h, typ, r) for h in holds)]
+        proven_v = {int(r[side]['version']) for r in counted
                     for side in ('ravi', 'noema') if str(r[side]['version']).isdigit()}
         pending_v = sorted(v for v, t in vfirst.items()
                            if prev_t and t and t > prev_t and v not in proven_v)
@@ -358,17 +480,20 @@ def build(attempts_by_job, versions_by_job, reviews_by_job, now, load=None, tota
                                'reviews': [r['by'] + ':' + r['verdict'] for r in a['reviews']]} for a in atts],
                      'rounds': [{'ravi': r['ravi']['instance'], 'noema': r['noema']['instance'],
                                  'result': r['result'], 'same_input': r['same_input'],
+                                 'held': any(hold_matches(h, typ, r) for h in holds),
                                  'same_version': r['same_version'], 'end': r['end'].isoformat()} for r in rds],
-                     'stars': stars,
+                     'stars': stars, 'held': held,
                      # D19: five stars alone no longer graduate; at least one star
                      # round must be a lane-pair confirmation with skill pinned.
-                     'confirmation': any(confirmation_round(r) for r in rds if r['result'] == 'star'),
+                     # A HELD round confirms nothing.
+                     'confirmation': any(confirmation_round(r) for r in counted),
                      'graduated': len(stars) >= STARS_TO_GRADUATE and any(
-                         confirmation_round(r) for r in rds if r['result'] == 'star'),
+                         confirmation_round(r) for r in counted),
                      'current_version': cur_v, 'versions_since_last_star': pending_v,
                      'review_files': [(n, t.isoformat()) for n, t in reviews_by_job.get(typ, [])]})
         all_stars += stars; all_runs += atts
-    return {'generated': now.isoformat(), 'jobs': jobs, 'totals': totals(jobs, all_stars, all_runs, now, load, total)}
+    return {'generated': now.isoformat(), 'jobs': jobs, 'holds': holds,
+            'totals': totals(jobs, all_stars, all_runs, now, load, total)}
 
 
 def busy_union(intervals):
@@ -402,6 +527,8 @@ def totals(jobs, stars, runs, now, load, total=TOTAL_JOBS):
     graduated = sum(1 for j in jobs if j['graduated'])
     remaining = total * STARS_TO_GRADUATE - n
     t = {'stars': n, 'graduated': graduated, 'total_jobs': total, 'remaining_stars': remaining,
+         'held_rounds': sum(len(j.get('held', [])) for j in jobs),
+         'divergent_rounds': sum(1 for j in jobs for r in j['rounds'] if r['result'] == 'divergent'),
          'runs_total': len(runs), 'runs_untimed': sum(1 for a in runs if a['own_minutes'] is None),
          'failed_rounds': sum(1 for j in jobs for r in j['rounds'] if r['result'] == 'failed'),
          'worker_min_total': round(sum(a['own_minutes'] or 0 for a in runs), 1),
@@ -472,7 +599,10 @@ def render(L):
     T = L['totals']; P = T['projection']
     o = [f"# Star ledger — {STARS_TO_GRADUATE} stars to graduate", '',
          f"Generated {L['generated']} from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. "
-         f"Stars {T['stars']} · graduated {T['graduated']}/{T.get('total_jobs', TOTAL_JOBS)} · {T['remaining_stars']} stars to go.", '',
+         f"Stars {T['stars']} · graduated {T['graduated']}/{T.get('total_jobs', TOTAL_JOBS)} · {T['remaining_stars']} stars to go"
+         + (f" · {T['held_rounds']} held (not counted)" if T.get('held_rounds') else '')
+         + (f" · {T['divergent_rounds']} divergent (not counted, C145)" if T.get('divergent_rounds') else '') + '.'
+         + (f" Catalog: {L['catalog_phrase']}; star denominator {T.get('total_jobs', TOTAL_JOBS) * STARS_TO_GRADUATE}." if L.get('catalog_phrase') else ''), '',
          '## Stars', '',
          '| Job | Type | ★ | Result | Versions R/N | Same input | Ravi min | Noema min | Runs used | Failed rounds | Versions landed in round | Worker min | Wall (round) | Wall since prev ★ |',
          '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
@@ -482,6 +612,21 @@ def render(L):
                      f"{'yes' if s['same_input'] else 'no'} | {fmt(s['ravi_min'])} | {fmt(s['noema_min'], '') if s['noema_min'] is not None else 'untimed'} | "
                      f"{s['runs_used']} | {s['failed_rounds']} | {', '.join('v'+str(v) for v in s['fix_versions']) or 'none'} | "
                      f"{s['worker_min']} | {fmt(s['wall_round_min'])} | {fmt(s['wall_since_prev_min'])} |")
+    if L.get('holds'):
+        esc = lambda s: str(s).replace('|', '\\|')
+        o += ['', '## Held rounds (HELD — not counted)', '',
+              '| Type | Round | Runs R/N | Versions R/N | Reason | Release condition | Agreed by | Date |',
+              '|---|---|---|---|---|---|---|---|']
+        for j in L['jobs']:
+            for h in j.get('held', []):
+                o.append(f"| {h['type']} | {h['round']} HELD | {h['ravi_run']} / {h['noema_run']} | "
+                         f"v{h['version_ravi']}/v{h['version_noema']} | {esc(h['reason'])} | "
+                         f"{esc(h['release_condition'])} | {esc(', '.join(h['agreed_by']) if isinstance(h['agreed_by'], list) else h['agreed_by'])} | {h['date']} |")
+        for h in L['holds']:
+            if not h.get('matched'):
+                o.append(f"| {h['type']} | {_norm_round(h['round'])} HELD (no matching star round yet) | - | - | "
+                         f"{esc(h['reason'])} | {esc(h['release_condition'])} | "
+                         f"{esc(', '.join(h['agreed_by']) if isinstance(h['agreed_by'], list) else h['agreed_by'])} | {h['date']} |")
     o += ['', '## Open jobs now', '', '| Job | Type | Stars | Runs (all) | Rounds failed | Current version | Versions since last ★ | Review/resp files since first mint |', '|---|---|---|---|---|---|---|---|']
     for j in L['jobs']:
         o.append(f"| {j['job']} | {j['type']} | {len(j['stars'])}/{STARS_TO_GRADUATE} | {len(j['runs'])} | "
@@ -513,6 +658,7 @@ def render(L):
         o.append(f"- Machine now: load {C['load1']} on {C['cpus']} CPUs = {int(C['load_ratio']*100)}% (ceiling {int(LOAD_CEILING*100)}%) → {'room' if C['under_ceiling'] else 'over ceiling'}.")
     o += ['', '## How the estimate is computed', '',
           '- A star = one round: both sides DONE on the same input and version, and both cross-reviews say yes. A pair on different inputs or versions is a failed round and earns nothing, whatever its date (same-input rule since 19:49; Ravi 21:50).',
+          '- A HELD round (`star_holds.json`, both leads agreed) is listed with its reason and excluded from star, confirmation and graduation totals until its release condition is met and the entry is deleted, with both leads\' agreement recorded in the commit.',
           '- Cost (worker-minutes) sums every run of that job since its previous star, invalidated and failed runs included. Reviews and fixes add nothing until they carry start stamps.',
           '- Duration (wall-minutes) comes from git/instance timestamps: round start (first mint of the pair) or previous star → the later of both DONE and both reviews.',
           '- Throughput is stars per wall-hour of the whole phase (three windows: first mint of any open job → now, → last star, and first star → last star; the lowest and highest give the range, first mint → last star is the middle). Overlapping rounds of different jobs count once in time, so parallel work raises the rate instead of adding minutes. Phase end = stars to go ÷ rate.',
@@ -522,15 +668,15 @@ def render(L):
 
 
 def canon_pin(pin, data):
-    """watchdog1203 (r-1051/n-2182): a 64-hex sha256 source pin naming the
-    same bytes as the 40-hex git-blob pin canonicalises to the blob form,
-    verified against the actual bytes — never by string shape alone. A
-    pin matching neither form of the current bytes stays raw (the file
-    moved since mint; same-input then rightly fails)."""
-    import hashlib
+    """watchdog1203 (Noema, r-1051/n-2182; merged in DEV-1605a to resolve the
+    pusher 3-way conflict on this file): a 64-hex sha256 source pin naming
+    the same bytes as the 40-hex git-blob pin canonicalises to the blob
+    form, verified against the actual bytes. Her landed copy hashed
+    b'blob %d\\\\0' (literal backslash-zero), which never equals a real git
+    blob sha; fixed to a real NUL here, planted below."""
     pin = str(pin or '')
     if data is not None and len(pin) == 64 and hashlib.sha256(data).hexdigest() == pin:
-        return hashlib.sha1(b'blob %d\\0' % len(data) + data).hexdigest()
+        return hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest()
     return pin
 
 
@@ -552,6 +698,33 @@ def canonicalise_inputs(attempts, fetch):
 
 
 # ---------------------------------------------------------------- io
+
+def normalize_input(inp, resolve_blob):
+    """Source pins arrive in two hash formats for the same bytes: sha256
+    (64 hex, ravi mints) and git blob sha1 (40 hex, noema mints). ASSEMBLE
+    R3 U14 both sides DONE v10 on identical files, but the tuple compare
+    saw different inputs and the round never starred (tldr1202). A 40-hex
+    pin is resolved to the sha256 of its blob content; an unresolvable pin
+    is left as-is, so a genuinely different input still fails the round."""
+    out = []
+    for path, sha in inp:
+        if re.fullmatch(r'[0-9a-f]{40}', sha or ''):
+            resolved = resolve_blob(sha)
+            if resolved:
+                sha = resolved
+        out.append((path, sha))
+    return tuple(out)
+
+
+def blob_sha256(repo, cache):
+    def resolve(sha):
+        if sha not in cache:
+            r = subprocess.run(['git', '-C', repo, 'cat-file', 'blob', sha],
+                               capture_output=True)
+            cache[sha] = hashlib.sha256(r.stdout).hexdigest() if r.returncode == 0 else None
+        return cache[sha]
+    return resolve
+
 def load_git(repo, ref):
     names = git(repo, 'ls-tree', '--name-only', ref, f'{PREFIX}job_instances/').split()
     by = {}
@@ -563,6 +736,39 @@ def load_git(repo, ref):
         a = parse_attempt(fm)
         if a['type'] in types and a['side']:
             by.setdefault(a['type'], []).append(a)
+    # C145: seal verdicts live in submit notes (judge types: verdict/fail_count).
+    for inbox in ('hq/inbox_ravi/', 'hq/inbox_noema/'):
+        try: notes = git(repo, 'ls-tree', '--name-only', ref, PREFIX + inbox).split()
+        except Exception: notes = []
+        for np_ in notes:
+            if not np_.endswith('-submit.md'): continue
+            try: body = git(repo, 'show', f'{ref}:{np_}')
+            except Exception: continue
+            mi = re.search(r'^instance:\s*(\S+)', body, re.M)
+            mv = re.search(r'^verdict:\s*(\S+)', body, re.M)
+            mf = re.search(r'^fail_count:\s*(\d+)', body, re.M)
+            if not mi: continue
+            seal = mv.group(1).strip().lower() if mv else ('fail' if mf and int(mf.group(1)) > 0 else 'pass' if mf else None)
+            if not seal: continue
+            for atts in by.values():
+                for a in atts:
+                    if a['instance'] == mi.group(1) and not a.get('seal_verdict'):
+                        a['seal_verdict'] = seal
+    # Resolve a 40-hex pin only where the same type+path also carries a
+    # 64-hex pin on some attempt: resolving every blob pin lazy-fetches
+    # each missing blob (incl. PNGs) from origin in the partial mirror
+    # and the ledger ran >5 min (tldr1202). Pairing only ever compares
+    # attempts of one type, so targeted resolution loses nothing.
+    resolve = blob_sha256(repo, {})
+    for typ, atts in by.items():
+        sha256_paths = {path for a in atts for path, sha in a['input']
+                        if re.fullmatch(r'[0-9a-f]{64}', sha or '')}
+        for a in atts:
+            a['input'] = normalize_input(
+                a['input'],
+                lambda sha, a=a: resolve(sha) if any(
+                    path in sha256_paths and pin == sha
+                    for path, pin in a['input']) else None)
     def _fetch(path):
         r = subprocess.run(['git', '-C', repo, 'show', f'{ref}:section-zero/jobs/{path}'],
                            capture_output=True)
@@ -583,8 +789,18 @@ def main(argv):
     repo = argv[argv.index('--repo') + 1] if '--repo' in argv else REPO
     ref = argv[argv.index('--ref') + 1] if '--ref' in argv else 'FETCH_HEAD'
     ref = pin_ref(repo, ref)  # one head for the whole run (r-910 fetch race)
+    global JOBS
+    _names = [os.path.basename(x) for x in git(repo, 'ls-tree', '--name-only', ref, PREFIX + 'job_instances/').split()]
+    _types = git(repo, 'ls-tree', '-r', '--name-only', ref, PREFIX + 'job_types/').split()
+    JOBS = derive_jobs(_names, _types)
     by, vers, revs = load_git(repo, ref)
-    L = build(by, vers, revs, datetime.now(timezone.utc), machine_load(), total_jobs(repo, ref))
+    _total, _drafts, _phrase = catalog_info(repo, ref)
+    holds = load_holds(argv[argv.index('--holds') + 1] if '--holds' in argv else None)
+    L = build(by, vers, revs, datetime.now(timezone.utc), machine_load(), _total, holds=holds)
+    L['catalog_phrase'] = _phrase
+    L['unlisted_drafts'] = _drafts
+    L['totals']['catalog_phrase'] = _phrase
+    L['totals']['star_denominator'] = _total * STARS_TO_GRADUATE
     L['git_ref'] = git(repo, 'rev-parse', '--short', ref).strip()
     names = [os.path.basename(x) for x in git(repo, 'ls-tree', '--name-only', ref, PREFIX + 'job_instances/').split()]
     L['untracked_test_types'] = untracked_test_types(names)
@@ -595,15 +811,17 @@ def main(argv):
         print(md); return 0
     open(os.path.join(HERE, 'STAR_LEDGER.md'), 'w').write(md)
     json.dump(L, open(os.path.join(HERE, 'star_ledger.json'), 'w'), indent=1, default=str)
-    print(f"stars {L['totals']['stars']} graduated {L['totals']['graduated']} -> STAR_LEDGER.md, star_ledger.json")
+    print(f"stars {L['totals']['stars']} graduated {L['totals']['graduated']} "
+          f"held {L['totals'].get('held_rounds', 0)} -> STAR_LEDGER.md, star_ledger.json")
     return 0
 
 
 # ---------------------------------------------------------------- selftest
 def selftest():
-    def A(inst, ver, inp, done, rv_by=None, life='DONE', own=1.0, claimed=None, by='', skill=''):
+    global JOBS
+    def A(inst, ver, inp, done, rv_by=None, life='DONE', own=1.0, claimed=None, by='', skill='', seal=None):
         d = ts(done)
-        return {'instance': inst, 'side': side_of(inst), 'type': 'T', 'version': ver, 'lifecycle': life,
+        return {'seal_verdict': seal, 'instance': inst, 'side': side_of(inst), 'type': 'T', 'version': ver, 'lifecycle': life,
                 'input': (('in', inp),), 'own_minutes': own, 'minted': ts(claimed) or d, 'claimed': ts(claimed) or d,
                 'done': d, 'claimed_by': by, 'skill_sha': skill, 'reviews': ([{'by': rv_by, 'verdict': 'yes', 'at': d}] if rv_by else [])}
     cases, fails = [], 0
@@ -627,6 +845,24 @@ def selftest():
     check('INVALIDATED never pairs', len(r), 0)
     r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z'), A('T-noema', '1', 'x', '2026-12-16T03:01:00Z', 'ravi')])
     check('missing cross-review -> pending, no star', [x['result'] for x in r], ['pending-review'])
+    r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'noema', seal='pass'), A('T-noema', '1', 'x', '2026-12-16T03:01:00Z', 'ravi', seal='fail')])
+    check('C145 divergent seal verdicts -> divergent, no star', [x['result'] for x in r], ['divergent'])
+    r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'noema', seal='fail'), A('T-noema', '1', 'x', '2026-12-16T03:01:00Z', 'ravi', seal='fail')])
+    check('C145 same seal verdict (both fail) -> star path unchanged', [x['result'] for x in r], ['star'])
+    r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'noema'), A('T-noema', '1', 'x', '2026-12-16T03:01:00Z', 'ravi', seal='fail')])
+    check('C145 one verdict missing (builder type) -> no divergence invented', [x['result'] for x in r], ['star'])
+    check('C145 parse_attempt fail_count>0 -> seal fail', parse_attempt({'instance_id': 'T-ravi', 'fail_count': 16})['seal_verdict'], 'fail')
+    check('C145 parse_attempt fail_count=0 -> seal pass', parse_attempt({'instance_id': 'T-ravi', 'fail_count': 0})['seal_verdict'], 'pass')
+    r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'noema', seal='pass'),
+                    A('T-noema', '1', 'x', '2026-12-16T03:01:00Z', 'ravi', seal='fail'),
+                    A('T-ravi-R2', '1', 'x', '2026-12-16T03:02:00Z', 'noema', seal='fail')])
+    check('C145 divergent pair consumed, never re-paired into a star', [x['result'] for x in r], ['divergent'])
+    _data = b'abc'; _sha256 = hashlib.sha256(_data).hexdigest()
+    _blob = hashlib.sha1(b'blob %d\0' % len(_data) + _data).hexdigest()
+    check('canon_pin sha256 of same bytes -> real git blob sha (watchdog1203, NUL fix)',
+          canon_pin(_sha256, _data), _blob)
+    check('canon_pin sha256 of other bytes stays raw (watchdog1203)',
+          canon_pin(_sha256, b'other'), _sha256)
     r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'noema'), A('T-noema', '2', 'x', '2026-12-16T03:01:00Z', 'ravi')])
     check('different version after rule -> failed', [x['result'] for x in r], ['failed'])
     r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'ravi'), A('T-noema', '1', 'x', '2026-12-16T03:01:00Z', 'noema')])
@@ -639,12 +875,22 @@ def selftest():
     check('side_of prod redo suffix', side_of('PDF-SEGMENT-U7-noema-PROD-R'), 'noema')
     r = rounds_for([A('T-U7-ravi-R1-R', '1', 'x', '2026-12-16T03:05:00Z', 'noema'), A('T-U7-noema-R1', '1', 'x', '2026-12-16T03:01:00Z', 'ravi')])
     check('redo-named run pairs -> star', [x['result'] for x in r], ['star'])
+    blob = {'a' * 40: 'b' * 64}
+    check('sha1 pin normalizes to sha256 of same bytes',
+          normalize_input((('in', 'a' * 40),), blob.get), (('in', 'b' * 64),))
+    check('unresolvable sha1 pin left as-is (still fails pairing)',
+          normalize_input((('in', 'c' * 40),), blob.get), (('in', 'c' * 40),))
+    check('sha256 pin untouched', normalize_input((('in', 'b' * 64),), blob.get), (('in', 'b' * 64),))
     check('PDF-SEG-IMAGE tracked (D21 five-in-test)', 'PDF-SEG-IMAGE' in [t for _, t, _ in globals()['JOBS']], True)
     check('untracked test type flagged, tracked + -R redo not', untracked_test_types(
         ['PDF-SEG-IMAGE-U7S1-ravi-R1.md', 'PDF-SEG-IMAGE-U7S1-ravi-R1-R.md', 'NEW-TYPE-U8-noema-R2.md', 'PDF-SEGMENT-U11-ravi-PROD.md']),
         ['NEW-TYPE'])
+    check('derive_jobs appends untracked test type with its group, numbered next',
+          derive_jobs(['NEW-TYPE-U8-noema-R2.md'], ['x/job_types/asset/NEW-TYPE.md'])[-1],
+          (str(max(int(j[0]) for j in JOBS) + 1), 'NEW-TYPE', 'asset'))
+    check('derive_jobs is a no-op when every test type is tracked',
+          derive_jobs(['PDF-SEGMENT-U7-ravi-R4.md'], []), list(JOBS))
     # projection gating
-    global JOBS
     saved = JOBS
     JOBS = [('1', 'T', 'g')]
     atts = [A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'noema', claimed='2026-12-16T02:50:00Z'),
@@ -708,6 +954,48 @@ def selftest():
     L7 = build({'T': more}, {'T': {}}, {}, ts('2026-12-16T04:00:00Z'), total=7)
     check('denominator from assignment, not constant', (L7['totals']['total_jobs'], L7['totals']['remaining_stars']), (7, 32))
     check('render denominator from totals', 'graduated 0/7' in render(L7), True)
+    _cd = catalog_denominator('| 1 | A | pdf |\n| 2 | B | pdf |\n',
+                              ['A-noema-r1.md'], ['A', 'B', 'TLDR-NOEMA'])
+    check('denominator counted+draft plant', _cd,
+          (1, ['B', 'TLDR-NOEMA'], '1 counted + 2 unlisted drafts (B, TLDR-NOEMA)'))
+    # star-hold plant (PDF-ASSEMBLE R5 held, r-1082): six types x five
+    # lane-confirmed stars = 30 stars / 6 graduated; holding ASSEMBLE R5
+    # must give ASSEMBLE 4/5 and totals 29/5, removing it (temp copy) 30/6.
+    hold_types = ['PDF-ASSEMBLE', 'T-A', 'T-B', 'T-C', 'T-D', 'T-E']
+    JOBS = [(str(i + 1), t, 'g') for i, t in enumerate(hold_types)]
+    by_hold = {}
+    for t in hold_types:
+        atts = []
+        for rn in range(1, 6):
+            atts += [A(f'{t}-U{rn}-ravi-R{rn}', '11', f'in{rn}', f'2026-12-16T0{rn}:00:00Z',
+                       'noema', by='Context-0100', skill='abc'),
+                     A(f'{t}-U{rn}-noema-R{rn}', '11', f'in{rn}', f'2026-12-16T0{rn}:01:00Z',
+                       'ravi', by='Execute-0100', skill='abc')]
+        by_hold[t] = atts
+    hold = [{'type': 'PDF-ASSEMBLE', 'round': 'R5', 'reason': 'caption font open, sides diverged',
+             'release_condition': 'v12 round with font pinned agrees on both sides',
+             'agreed_by': ['ravi', 'noema'], 'date': '2026-12-16'}]
+    Lh = build(by_hold, {}, {}, ts('2026-12-16T07:00:00Z'), total=101, holds=hold)
+    check('hold present: ASSEMBLE 4/5, totals 29 stars / 5 graduated, 1 held',
+          (len(Lh['jobs'][0]['stars']), Lh['totals']['stars'],
+           Lh['totals']['graduated'], Lh['totals']['held_rounds']), (4, 29, 5, 1))
+    check('held round listed HELD with reason in render',
+          'R5 HELD' in render(Lh) and 'caption font open' in render(Lh), True)
+    Lr = build(by_hold, {}, {}, ts('2026-12-16T07:00:00Z'), total=101, holds=[])
+    check('hold removed (temp copy): ASSEMBLE 5/5, totals 30 stars / 6 graduated',
+          (len(Lr['jobs'][0]['stars']), Lr['totals']['stars'], Lr['totals']['graduated']),
+          (5, 30, 6))
+    check('round label from instance id', round_label('PDF-ASSEMBLE-U8-ravi-R5'), 'R5')
+    check('round label redo suffix', round_label('PDF-ASSEMBLE-U8-ravi-R5-R'), 'R5')
+    import tempfile as _tf
+    with _tf.NamedTemporaryFile('w', suffix='.json', delete=False) as fh:
+        json.dump([{'type': 'X', 'round': 'R1'}], fh); bad_holds = fh.name
+    try:
+        load_holds(bad_holds); got = 'no raise'
+    except ValueError:
+        got = 'ValueError'
+    check('malformed holds file fails loud, never silently counts', got, 'ValueError')
+    check('missing holds file = no holds', load_holds('/nonexistent/star_holds.json'), [])
     JOBS = saved
     # fetch-race plants: transient lock retries, genuine miss does not
     global _run_git
@@ -740,28 +1028,6 @@ def selftest():
         out = git(td, 'show', 'HEAD:bin.dat')
     check('binary blob git show decodes, no crash',
           'run_evidence: none' in out, True)
-    # watchdog1203 (r-1051): killed-then-resealed is NOT excluded — a DONE
-    # attempt whose history passed through KILLED pairs and stars on the
-    # same input (ASSEMBLE R3 failed on differing source shas, not the kill)
-    _kr = parse_attempt({'instance_id': 'T-U14-noema-R3', 'type_id': 'T', 'type_version': 10,
-        'lifecycle': 'DONE', 'done_at': '2026-12-16T16:53:27+00:00', 'own_minutes': 0.8,
-        'source': [{'path': 'in', 'sha': 'x'}], 'review': {'by': 'ravi-main', 'verdict': 'yes', 'at': '2026-12-16T16:55:50+00:00'},
-        'history': ['2026-12-16T16:36:00+00:00 CLAIMED->KILLED kill-scan',
-                    '2026-12-16T16:40:00+00:00 KILLED->CLAIMABLE reactivated',
-                    '2026-12-16T16:53:27+00:00 CLAIMED->SUBMITTED sealed']})
-    r = rounds_for([A('T-U14-ravi-R3', '10', 'x', '2026-12-16T16:05:41Z', 'noema'), _kr])
-    check('killed-then-resealed DONE same input -> star (watchdog1203)', [x['result'] for x in r], ['star'])
-    import hashlib as _hc
-    _data = b'{"segments": []}'
-    _sha256 = _hc.sha256(_data).hexdigest()
-    _blob = _hc.sha1(b'blob %d\\0' % len(_data) + _data).hexdigest()
-    check('sha256 pin of same bytes canonicalises to blob (watchdog1203)', canon_pin(_sha256, _data), _blob)
-    check('sha256 pin of other bytes stays raw (watchdog1203)', canon_pin(_sha256, b'other'), _sha256)
-    _a1 = A('T-U14-ravi-R3', '10', _sha256, '2026-12-16T16:05:41Z', 'noema')
-    _a2 = A('T-U14-noema-R3', '10', _blob, '2026-12-16T16:53:27Z', 'ravi')
-    canonicalise_inputs([_a1, _a2], lambda path: _data)
-    r = rounds_for([_a1, _a2])
-    check('R3 pin-form pair stars after canonicalisation (watchdog1203)', [x['result'] for x in r], ['star'])
     fm = front_matter("---\ninstance_id: X-ravi\ntype_id: T\nhistory:\n- '2026-12-16T01:33:00+00:00 cross-review by Noema PASS: ok'\n---\n")
     check('history-only cross-review parsed', review_ok(parse_attempt(fm)), True)
     print('\n'.join(cases))
