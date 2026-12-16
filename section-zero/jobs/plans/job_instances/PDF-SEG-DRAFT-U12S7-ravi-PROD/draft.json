@@ -1,0 +1,44 @@
+{
+  "panels": [
+    {
+      "panel_id": "P15",
+      "beat_ids": [
+        "B102.2"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P15",
+          "text": "Every page ever written already holds the answers."
+        },
+        {
+          "panel_id": "P15",
+          "text": "Each word is the answer for the words before it."
+        }
+      ],
+      "purpose": "show every page ever written already holds the answers, each word the answer for the words before it, and that guessing the next word well means knowing how every word before it shapes the meaning",
+      "panel_brief": "show every page ever written already holds the answers, each word the answer for the words before it, and that guessing the next word well means knowing how every word before it shapes the meaning. Generated comic collage panel in a dark void: a long river of blank page sheets streaming past, each sheet carrying rows of plain word tiles with no readable marks, one tile near the front lighting warm as its turn comes, a fine thread from it reaching back to the tiles before it.",
+      "effect": "Page sheets stream past while each next word tile lights in turn as the answer for the tiles before it.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U12S7-ravi-PROD/briefs/P15.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U12S7-ravi-PROD/briefs/P15.prompt.txt"
+    },
+    {
+      "panel_id": "P16",
+      "beat_ids": [
+        "B102.3"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P16",
+          "text": "And to guess the next word well, a model has to know how every word before it shapes the meaning."
+        }
+      ],
+      "purpose": "show every page ever written already holds the answers, each word the answer for the words before it, and that guessing the next word well means knowing how every word before it shapes the meaning",
+      "panel_brief": "show every page ever written already holds the answers, each word the answer for the words before it, and that guessing the next word well means knowing how every word before it shapes the meaning. Generated comic collage panel in a dark void: one row of word tiles ending in an empty glowing blank tile that waits, fine threads from every earlier tile leaning and converging toward the blank, the threads thickening where many tiles pull together.",
+      "effect": "Threads from every earlier word tile lean toward the waiting blank tile at the end of the row.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U12S7-ravi-PROD/briefs/P16.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U12S7-ravi-PROD/briefs/P16.prompt.txt"
+    }
+  ]
+}
