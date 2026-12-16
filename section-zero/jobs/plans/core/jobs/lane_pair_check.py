@@ -22,7 +22,14 @@ A_LINE = re.compile(r"a(\d+): (done (queued|TLDR-[0-9]{4}|[0-9a-f]{12,40})|route
 def field(text, key):
     return [l[len(key) + 2:].strip() for l in text.splitlines() if l.startswith(key + ": ")]
 
-def check_pair(tldr_text, resp_text, strict_session=False, exists=os.path.exists, tldr_path=""):
+def _read(path):
+    try:
+        with open(path) as f:
+            return f.read()
+    except OSError:
+        return None
+
+def check_pair(tldr_text, resp_text, strict_session=False, exists=os.path.exists, tldr_path="", read_text=None):
     errs = []
     # Bound values (OPS-LANE-RESPOND v9; wake0243): picked/tldr_commit copy
     # the TLDR lines exactly, session_log names the derived worker log,
@@ -72,6 +79,27 @@ def check_pair(tldr_text, resp_text, strict_session=False, exists=os.path.exists
             m = re.search(r"(\S+\.session\.log)", v)
             if m and not exists(m.group(1)):
                 errs.append(f"D16: {label} session log path does not exist: {m.group(1)}")
+    # First-line binding (OPS-LANE-RESPOND v6/v7, TLDR step 3): each log's
+    # FIRST line is exactly `session_id: <that side's id>`, no second
+    # session_id line. Context 0300/0310 resp logs lacked it and this gate
+    # still passed (existence only) — the check the type promises was absent
+    # here [L:engine]. Logs are derived from the TLDR path, same folder.
+    if tldr_path.endswith(".md"):
+        stem = tldr_path[:-3]
+        reader = read_text or _read
+        for label, log_path, ids in (("worker", stem + ".session.log", wk),
+                                     ("agent", stem + "-resp.session.log", ag)):
+            if len(ids) != 1:
+                continue
+            text = reader(log_path)
+            if text is None:
+                errs.append(f"D16: {label} session log missing: {log_path}")
+                continue
+            lines = text.splitlines()
+            if not lines or lines[0].strip() != f"session_id: {ids[0]}":
+                errs.append(f"D16: {label} log first line is not 'session_id: {ids[0]}': {log_path}")
+            if sum(1 for l in lines if l.startswith("session_id:")) != 1:
+                errs.append(f"D16: {label} log needs exactly one session_id line: {log_path}")
     return errs
 
 def selftest():
@@ -91,15 +119,32 @@ def selftest():
         ("resp-log session_log refuses", good_t, good_r.replace("20261216-0150.session.log\ndecision", "20261216-0150-resp.session.log\ndecision"), True, 1),
         ("missing bound lines refuses", good_t, "decision: accept\nflow: none\na1: done TLDR-0150\na2: routed owner\n", True, 1),
     ]
-    # log existence: run from plans/ parent so relative paths resolve; fall back to always-true for the clean cases
+    # First-line binding cases (Context 0300/0310: resp log started with a
+    # step line, gate passed). Planted: that exact shape must refuse.
+    stem = "plans/hq/lane_tldr/Context/20261216-0150"
+    good_logs = {stem + ".session.log": "session_id: sess-worker-1\nstep 1 RUN x\n",
+                 stem + "-resp.session.log": "session_id: sess-agent-1\nstep 1 RUN y\n"}
+    log_cases = [
+        ("resp log missing session_id first line refuses", {**good_logs, stem + "-resp.session.log": "03:13:14 step 1 RUN read\n"}, 1),
+        ("worker log wrong session_id refuses", {**good_logs, stem + ".session.log": "session_id: someone-else\n"}, 1),
+        ("buried second session_id refuses", {**good_logs, stem + "-resp.session.log": "session_id: sess-agent-1\nsession_id: sess-agent-1\n"}, 1),
+        ("agent log missing refuses", {stem + ".session.log": good_logs[stem + ".session.log"]}, 1),
+    ]
     fails = 0
-    for name, t, r, strict, want in cases:
-        errs = check_pair(t, r, strict, exists=lambda p: "2099" not in p,
-                          tldr_path="plans/hq/lane_tldr/Context/20261216-0150.md")
+    for name, logs, want in log_cases:
+        errs = check_pair(good_t, good_r, True, exists=lambda p: True,
+                          tldr_path=stem + ".md", read_text=logs.get)
         got = 1 if errs else 0
         print(("PASS " if got == want else "FAIL ") + name + (f" {errs}" if got != want else ""))
         fails += got != want
-    print(f"selftest {len(cases)-fails}/{len(cases)}")
+    # log existence: run from plans/ parent so relative paths resolve; fall back to always-true for the clean cases
+    for name, t, r, strict, want in cases:
+        errs = check_pair(t, r, strict, exists=lambda p: "2099" not in p,
+                          tldr_path=stem + ".md", read_text=good_logs.get)
+        got = 1 if errs else 0
+        print(("PASS " if got == want else "FAIL ") + name + (f" {errs}" if got != want else ""))
+        fails += got != want
+    print(f"selftest {len(cases)+len(log_cases)-fails}/{len(cases)+len(log_cases)}")
     return 1 if fails else 0
 
 if __name__ == "__main__":
