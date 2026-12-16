@@ -1,0 +1,10 @@
+session_id: fwd1245-9a41c7e2b830
+RUN sync head 2cb2c2b1444267f3b7ef37a585cca48507c980a0 fetch 41 gate exit 0; first sync attempt fetch 733 gate exit 3 narrowed changed-files
+DECIDE OPS-LANE-TLDR v11 fresh (body v10), RESPOND v9, Forward builder max_claimed 1; prev 1233 resp missing one wake, not blocking
+RUN lane_wake Forward-1245 exit 6 CLAIM-COMMIT FAILED jobcommit path defect, picked PDF-SEG-DRAFT-U7S2-noema-CONF
+RUN remote instance CLAIMABLE blob 946fc9c1, claim commit f8277d9df1aa via gh_batch exit 0
+RUN source pins segments 535f1016 transcript b7665d70 standards 903f9070 match; context pack header unit-07/S2
+DECIDE P3 third axis rises lifting cabin/brick/cottage by material; P4 cabin/cottage pull apart, material groups point together; axis_labels floor area/age/what it's built from verbatim transcript
+RUN deliverable checks 1-5 verbatim exit 0
+BLOCKED jobs.py seal exit 1 briefs directory deliverable absent-from-tree isfile defect, same as ravi twin Context-1244
+RUN jobs.py state BLOCKED exit 0 with held_on step+cause

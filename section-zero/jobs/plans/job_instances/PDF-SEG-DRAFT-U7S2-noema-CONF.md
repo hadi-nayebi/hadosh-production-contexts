@@ -105,8 +105,9 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U7S2-noema-CONF
 type_version: 15
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'step3 seal refused: deliverable brief_files path plans/job_instances/PDF-SEG-DRAFT-U7S2-noema-CONF/briefs is a directory with 4 files and 5/5 deliverable checks exit 0, but jobs.py seal requires
+  os.path.isfile for every non-note deliverable (same defect BLOCKED ravi twin Context-1244); fix seal to accept non-empty dir, then reactivate --change'
 objective: 'PDF-SEG-DRAFT v15 confirmation round, noema side copy-minted same input queueR273 answering r-1067: unit-07 S2 P3,P4 B068,B068.1; both sides run v15, cross-review, then production unblocks'
 source:
 - path: plans/job_instances/PDF-SEG-CONTEXT-U7S2-ravi-PROD/context_pack.md
@@ -169,9 +170,12 @@ history:
 - 2026-12-16T17:47:17+00:00 PLANNED->PENDING minted
 - 2026-12-16T17:47:27+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T17:49:45+00:00 CLAIMABLE->CLAIMED by Forward-1245
+- '2026-12-16T17:51:32+00:00 CLAIMED->BLOCKED step3 seal refused: deliverable brief_files path plans/job_instances/PDF-SEG-DRAFT-U7S2-noema-CONF/briefs is a directory with 4 files and 5/5 deliverable checks
+  exit 0, but jobs.py seal requires os.path.isfile for every non-note deliverable (same defect BLOCKED ravi twin Context-1244); fix seal to accept non-empty dir, then reactivate --change'
 kill_at: '2026-12-16T18:09:45+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ccdc00e60b3e56a45b334c285066358996be43e82e5445186477325f0a6bdf6a
+held_since: '2026-12-16T17:51:32+00:00'
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start

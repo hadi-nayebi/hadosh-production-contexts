@@ -1,0 +1,56 @@
+{
+ "panels": [
+  {
+   "panel_id": "P3",
+   "beat_ids": [
+    "B068"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P3",
+     "text": "Give each home a third number: what it's built from."
+    },
+    {
+     "panel_id": "P3",
+     "text": "Wood, brick, or stone changes its price and how long it lasts."
+    }
+   ],
+   "effect": "The third axis rises perpendicular to the floor map and lifts the timber cabin, the brick house and the stone cottage to different heights by material, while the cabin and cottage still sit near each other on the floor.",
+   "purpose": "give each home a third number, what it is built from, so the cabin and the cottage pull apart and homes built from the same material start to point together",
+   "panel_brief": "Single full-frame generated image, one continuous scene, no sub-panels, no collage: inside dark computer space, a timber cabin and a stone cottage sit close together on a glowing floor map of small homes, and a third axis rises perpendicular to the floor from the map origin, lifting the wooden cabin, a brick house and the stone cottage to different heights along the new axis while the other homes stay low and dim; the rising third axis glows warm as the one subject, real 3D geometry, established house-map form; the point is to give each home a third number, what it is built from, so the cabin and the cottage pull apart and homes built from the same material start to point together.",
+   "axis_labels": [
+    "floor area",
+    "age",
+    "what it's built from"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S2-noema-CONF/briefs/P3.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S2-noema-CONF/briefs/P3.prompt.txt"
+  },
+  {
+   "panel_id": "P4",
+   "beat_ids": [
+    "B068.1"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P4",
+     "text": "Now the cabin and the cottage pull apart."
+    },
+    {
+     "panel_id": "P4",
+     "text": "And homes built from the same material start to point together."
+    }
+   ],
+   "effect": "The cabin and the cottage pull apart in 3D and the homes re-sort by material, wood, brick and stone groups each pointing together in a shared direction, with thirteen arrows at the local origin.",
+   "purpose": "homes built from the same material start to point together",
+   "panel_brief": "Single full-frame generated image, one continuous scene, no sub-panels, no collage: inside dark computer space, the timber cabin and the stone cottage have pulled far apart in a real 3D re-sort of small homes, wooden homes drifting one way, brick homes another and stone homes a third, each material group pointing in its own shared direction from a local origin marked by thirteen thin arrows; the separating cabin and cottage glow warm as the one subject pair, the rest dimmer; now homes built from the same material start to point together.",
+   "axis_labels": [
+    "floor area",
+    "age",
+    "what it's built from"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S2-noema-CONF/briefs/P4.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S2-noema-CONF/briefs/P4.prompt.txt"
+  }
+ ]
+}
