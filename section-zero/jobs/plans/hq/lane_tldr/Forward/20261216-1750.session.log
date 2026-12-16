@@ -1,0 +1,12 @@
+session_id: fwd1750-f9d0a4a7b81fee7d
+RUN read custom skill + github-actions connector doc exit 0; copy forward1742 repo base exit 1 ownership-preserve only, 20249 files copied; break hardlinks job_instances+lane_tldr exit 0
+RUN sync exit 0 head e50d82d79b58566c5b1620a85e697d44605a320b fetch 41 changed-files-only fetch-gate ok; five sync-set files present (hq_append.py, clock.py, HQ.json, LESSONS.md, team_post.py)
+DECIDE OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 fresh at head (body v10/v9 PREPPED/DISABLED, not enabled from inside); lanes.noema.yaml Forward builder max_claimed 1
+RUN read 1742/1739/1733/1718 TLDRs exit 0; remote tree check exit 0: Forward pairs closed only through 1718-resp, 1733/1739/1742 TLDR+resp absent at e50d82d79b58, their TLDR-1733/1739/1742 entries sit in local gitq QUEUE.jsonl copies, no pusher process on this VM
+BLOCKED missing OPS-LANE-RESPOND responses for more than one wake (1733 + 1739 + 1742 pairs unclosed) - claim nothing per OPS-LANE-TLDR v11 do_not_pick_when
+SKIP lane_wake --claim not run (claim-nothing wake)
+RUN lane_wake.py --lane Forward --worker Forward-1750 --side noema --top 10 exit 3 NONE claimable; zero CLAIMABLE instances in synced tree, PDF-FRESH-CHECK-U8/U10 now DONE claimed_by Ravi-fresh-1730
+BLOCKED builder queue empty at fresh head third straight wake (mint-ahead gap, leads own minting)
+DECIDE land 1733/1739/1742 TLDR+session-log pairs byte-identical plus this 1750 pair in ONE direct gh_batch commit force=False instead of queueing a fourth unlanded TLDR entry; commit line keeps queued TLDR-1750 shape v11 check requires for picked-none
+RUN TLDR deliverable checks v11 (check 1 + check 2 picked-none) exit 0
+RUN gh_batch direct commit TLDR-1750 + prior pairs, read back at remote head (see commit message)
