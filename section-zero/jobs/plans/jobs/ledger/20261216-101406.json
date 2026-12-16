@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "TLDR-1005",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1005-resp.md",
+   "hq/lane_tldr/Context/20261216-1005-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1005 accept",
+  "enqueued_at": 1797433996.390745
+ },
+ {
+  "job_id": "TLDR-B1011",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1011.md",
+   "hq/lane_tldr/TestB/20261216-1011.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1011 picked none lane_wake exit 3",
+  "enqueued_at": 1797434007.2768784
+ },
+ {
+  "job_id": "SYNC-MERGE-1013",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U11S3P8-noema-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1014",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0959-resp.md",
+   "hq/team_ravi/production-20261216-1011__production__1011.md",
+   "hq/team_ravi/testb-20261216-1011__testb__1011.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 16 drifted text files"
+ }
+]

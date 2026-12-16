@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U11S3P8-noema-PROD
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: KILLED
 held_on: ''
 objective: PANEL-IMAGE production panel P8 image for Unit 11 S3 from DONE PDF-SEG-DRAFT-U11S3-ravi-PROD draft; graduated type, odd-unit Noema scope, mint-ahead by queueR206 (lanes x2 depth) so Execute/Forward
   never idle picked-none; CLAIMABLE for lane pick, not a star round, no hand run
@@ -108,9 +108,11 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
+claimed_by: Execute-0934
+claimed_at: '2026-12-16T14:58:15+00:00'
 done_at: ''
 own_minutes: ''
-attempts: 1
+attempts: 0
 writer: Noema
 reviewer_writer: Ravi
 side: noema
@@ -120,24 +122,11 @@ history:
 - 2026-12-16T11:58:01+00:00 PLANNED->PENDING minted
 - 2026-12-16T11:58:07+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T14:58:15+00:00 CLAIMABLE->CLAIMED by Execute-0934
-- 2026-12-16T15:10:08+00:00 CLAIMED->KILLED passed kill_at 2026-12-16T15:08:15+00:00 (10 min)
-- '2026-12-16T15:10:42+00:00 KILLED->CLAIMABLE attempt 1: Execute-0934 timed out before seal after claim landed; next lane generates first, then seals P8.png+provenance+instance+submit in ONE commit via
-  gh_batch manifest, read back byte-identical before any resp; no jobcommit-path debugging inside the kill clock, no resp-before-seal'
+- 2026-12-16T15:08:25+00:00 CLAIMED->KILLED passed kill_at 2026-12-16T15:08:15+00:00 (10 min)
+kill_at: '2026-12-16T15:08:15+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 killed_count: 1
-attempt_history:
-- id: PDF-PANEL-IMAGE-U11S3P8-noema-PROD
-  by: Execute-0934
-  at: '2026-12-16T15:10:42+00:00'
-  verdict: killed/reactivated
-  cause: Execute-0934 timed out before seal after claim landed; next lane generates first, then seals P8.png+provenance+instance+submit in ONE commit via gh_batch manifest, read back byte-identical before
-    any resp; no jobcommit-path debugging inside the kill clock, no resp-before-seal
-changes:
-- Execute-0934 timed out before seal after claim landed; next lane generates first, then seals P8.png+provenance+instance+submit in ONE commit via gh_batch manifest, read back byte-identical before any
-  resp; no jobcommit-path debugging inside the kill clock, no resp-before-seal
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
-chain_strikes: 0
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
