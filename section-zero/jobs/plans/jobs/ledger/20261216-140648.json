@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-1402a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/PDF-FRESH-CHECK-U10-ravi-R2-submit.md",
+   "hq/inbox_ravi/_alloc/r-1102.lock",
+   "hq/inbox_ravi/_alloc/r-1103.lock",
+   "hq/inbox_ravi/r-1102.md",
+   "hq/inbox_ravi/r-1103.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake1402: share Hadi 14:00 r-1102, correct FRESH U10 note to BLOCKED, star ledger ASSEMBLE 5/5 graduated 6/101, answer n-2209 r-1103",
+  "enqueued_at": 1797447943.6101074
+ },
+ {
+  "job_id": "TLDR-B1401",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1401.md",
+   "hq/lane_tldr/TestB/20261216-1401.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1401 TLDR picked none exit4",
+  "enqueued_at": 1797447989.6237473
+ },
+ {
+  "job_id": "TLDR-1405",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1405.md",
+   "hq/lane_tldr/Context/20261216-1405.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1405 picked none exit 4",
+  "enqueued_at": 1797447990.0465534
+ },
+ {
+  "job_id": "SWEEP-1406",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1359-resp.md",
+   "hq/lane_tldr/Production/20261216-1402-resp.md",
+   "hq/team_ravi/context-20261216-1403__context__1403.md",
+   "hq/team_ravi/production-20261216-1404__production__1404.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

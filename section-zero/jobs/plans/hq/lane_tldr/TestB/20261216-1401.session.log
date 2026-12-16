@@ -1,0 +1,16 @@
+session_id: testb-worker-20261216-1401-5a50
+14:05:00 step 0 DECIDE worker PART A only; stamp 1401 from scheduled time; lane TestB; previous 1358 TLDR awaiting resp (one wake, not >one)
+14:05:04 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+14:05:06 step 1 EXIT 0 fetched muse/sz-jobs
+14:05:13 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1401 --side ravi --claim
+14:05:31 step 2 EXIT 4 lane_wake output in scratch/testb-1401-wake.txt
+14:04:42 step 0 RUN read OPS-LANE-TLDR v11 and previous TestB 1358 TLDR/log (before log creation)
+14:04:58 step 0 EXIT 0 v11 read; 1358 awaiting resp then
+14:06:09 step 3 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-1401.md
+14:06:09 step 3 EXIT 0 TLDR written picked none exit4
+14:06:09 step 4 RUN OPS-LANE-TLDR deliverable-1 check with report_file=plans/hq/lane_tldr/TestB/20261216-1401.md
+14:06:09 step 4 EXIT 1 deliverable-1 TLDR shape check
+14:06:21 step 4 RUN retry deliverable-1 extraction from line 33 (first parse failed on front-matter split, check itself not yet run)
+14:06:21 step 4 EXIT 0 deliverable-1 TLDR shape check
+14:06:28 step 5 RUN python3 plans/context/jobcommit.py TLDR-B1401 "TestB 1401 TLDR picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-1401.md plans/hq/lane_tldr/TestB/20261216-1401.session.log --author ravi
+14:06:29 step 5 EXIT 0 jobcommit TLDR-B1401
