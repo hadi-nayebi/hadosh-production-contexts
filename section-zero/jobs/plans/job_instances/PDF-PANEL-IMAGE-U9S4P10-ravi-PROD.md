@@ -77,18 +77,17 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S4P10-ravi-PROD
 type_version: 8
-lifecycle: BLOCKED
-held_on: 'step 2 prompt input: 2 verbatim generations both drew speech balloons with pseudo-text lines despite prompt ban (gen1 kept as evidence, gen2 same); chat-window/comic-collage wording invites balloons,
-  skill forbids quiet re-prompt'
+lifecycle: CLAIMABLE
+held_on: tldr0710 prompt fixed upstream (chat-window removed, single full-frame), reactivating
 objective: PANEL-IMAGE production panel P10 image for Unit 9 S4 from DONE PDF-SEG-DRAFT-U9S4-ravi-PROD draft; graduated type, mint-ahead tldr0652 (D24 depth, ravi claimable 3); CLAIMABLE lane pick, not
   a star round; not shown to Hadi before Unit 6 stamped
 source:
 - path: plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/draft.json
-  sha: c4d810d421e4d5efbca84144ca0a7baccca308de
+  sha: 572414a9dc9a2b09f4fdd1ea8a05696f03b7ef19
 - path: plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.txt
-  sha: 1c921fe3bca2131372e728577caa7a5ad53591e3
+  sha: ac832918c8f298a6998dec2ad3d253aa9abe4e4c
 - path: plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.prompt.txt
-  sha: 3b70ef7ba6c7054d5a66deb00774686742cdc68d
+  sha: 38b812419521be4403c844a5d4236c2cc3f9d2ea
 - path: plans/context/STANDARDS.draft.json
   sha: 903f9070b37e40fd317949a1bc73db23c023922d
 scope:
@@ -109,8 +108,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: TestB-0658
-claimed_at: '2026-12-16T11:59:38+00:00'
+claimed_by: ''
+claimed_at: ''
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -135,10 +134,14 @@ history:
 - 2026-12-16T11:59:38+00:00 CLAIMABLE->CLAIMED by TestB-0658
 - '2026-12-16T12:03:04+00:00 CLAIMED->BLOCKED step 2 prompt input: 2 verbatim generations both drew speech balloons with pseudo-text lines despite prompt ban (gen1 kept as evidence, gen2 same); chat-window/comic-collage
   wording invites balloons, skill forbids quiet re-prompt'
-kill_at: '2026-12-16T12:09:38+00:00'
+- 2026-12-16T12:16:24+00:00 BLOCKED->HELD tldr0710 prompt fixed upstream (chat-window removed, single full-frame), reactivating
+- 2026-12-16T12:16:24+00:00 HELD->CLAIMABLE tldr0710 reactivated with changed input, never unchanged rerun
+kill_at: ''
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
-held_since: '2026-12-16T12:03:04+00:00'
+held_since: '2026-12-16T12:16:24+00:00'
+paused_minutes: 0.0
+held_count: 1
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

@@ -1,0 +1,28 @@
+session_id: prod-20261216-0711-5c805463
+07:11:44 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+07:11:46 step 1 EXIT 0 fresh head 15bf3ebfc watchdog0658 n-2106
+07:12:01 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md v11 and previous Production 0708 TLDR+resp
+07:12:01 step 2 EXIT 0 previous wake answered; proceed to claim
+07:12:01 step 2 DECIDE stamp 20261216-0711, worker Production-0711
+07:12:10 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0711 --side ravi --run-kind production --claim
+07:12:26 step 3 EXIT 3 NONE claimable for ravi production; review instead PDF-PANEL-IMAGE-U11S1P3-noema-PROD, U11S2P4-noema-PROD, U11S2P5-noema-PROD
+07:12:26 step 4 RUN grep CLAIMABLE production instances in plans/job_instances
+07:12:53 step 4 EXIT 0 4 ravi CLAIMABLE production instances present locally (U8S2P3/U8S3P6/U9S2P5/U9S2P6) with stale held_on text; files synced 07:12:26 after exit 3 pick; fresh head 7c8c9d7a also CLAIMABLE
+07:14:09 step 4 DECIDE re-run picker once in same wake: exit 3 was a sync race, idle lane beside claimable production is the fault to remove; finding carried in TLDR
+07:14:38 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0711 --side ravi --run-kind production --claim
+07:14:51 step 5 EXIT 0 claimed PDF-PANEL-IMAGE-U8S3P6-ravi-PROD (PDF-PANEL-IMAGE@v8) kill 07:24:51 EST; INJECTED history 5 lines, standards transcript,visual, skill 46c73644e413
+07:15:52 step 6 RUN read history files (U11S2P5/U11S2P4 instances, TestB 0655/0658/0658-resp, _later/PDF-PANEL-IMAGE.md) and viewed existing P6.png
+07:15:52 step 6 EXIT 0 existing P6.png is 5-tile storyboard split (seams), composition reject per skill; earlier submit notes 2 tries both seams
+07:15:52 step 6 DECIDE one verbatim generation this run per skill collage-split rule; if split repeats seal BLOCKED routing prompt upstream, never seal split, never re-prompt
+07:16:00 step 7 RUN media.image_gen prompt=briefs/P6.prompt.txt verbatim size 1920x1080
+07:16:30 step 7 EXIT 0 generated fff972a1-3ab6-49f0-ac8d-9568d69a53f8 1920x1080; viewed pixels: 5-tile storyboard split again, plus human figure and wireframe sphere not in brief, no text
+07:16:53 step 7 BLOCKED step 2 prompt input: verbatim generation repeats collage split (3rd generation for this prompt incl. 2 earlier tries); skill: seal BLOCKED routing prompt wording upstream, never seal split
+07:17:00 step 8 RUN convert evidence webp to P6.png, update provenance seed/image_sha and submit note
+07:17:13 step 8 EXIT 0 evidence P6.png sha a721c8c7823c provenance+submit updated
+07:17:33 step 9 RUN 3 instance deliverable checks
+07:17:47 step 9 EXIT 0 3/3 instance deliverable checks exit 0; pixel single-scene check fails (split)
+07:17:47 step 10 RUN python3 plans/core/jobs/jobs.py state PDF-PANEL-IMAGE-U8S3P6-ravi-PROD BLOCKED --note <step2 prompt split>
+07:17:47 step 10 EXIT 0 lifecycle BLOCKED claimed_by Production-0711
+07:18:00 step 11 RUN write TLDR 20261216-0711.md and run OPS-LANE-TLDR v11 deliverable checks
+07:18:20 step 11 EXIT 0 OPS-LANE-TLDR v11 deliverable checks 2/2 exit 0 (yaml-extracted; first regex extraction flawed)
+07:18:30 step 12 RUN python3 plans/context/jobcommit.py TLDR-P0711 "Production 0711 BLOCKED U8S3P6 panel split evidence" --files plans/job_instances/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD/P6.png plans/job_instances/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD/P6.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0711.md plans/hq/lane_tldr/Production/20261216-0711.session.log --author ravi

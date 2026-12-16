@@ -77,17 +77,17 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U8S3P6-ravi-PROD
 type_version: 8
-lifecycle: CLAIMABLE
-held_on: 'watchdog0658 mint fix landed in this commit: hq_note check path inbox_ravi (U9S2P6 also upstream prompt wording)'
+lifecycle: CLAIMED
+held_on: tldr0710 prompt fixed upstream single full-frame, reactivating
 objective: PANEL-IMAGE production panel P6 image for Unit 8 S3 from DONE PDF-SEG-DRAFT-U8S3-ravi-PROD draft; graduated type, mint-ahead tldr0642 (D24 depth, ravi claimable 2); CLAIMABLE lane pick, not a
   star round; not shown to Hadi before Unit 6 stamped
 source:
 - path: plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD/draft.json
-  sha: 04c35a780c26d59370a707d0fa56eec63b09ff3a
+  sha: f3356717455cd9b966f1586017e029b7bd02cf7e
 - path: plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD/briefs/P6.txt
-  sha: 73322f16c65104238c8a10789d897e0370ba67b8
+  sha: c3281458212e1c3573dab1ec09bb5995c82f575d
 - path: plans/job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD/briefs/P6.prompt.txt
-  sha: 03471ddc25a505b37f1d544fbf4d140f0b8cb945
+  sha: 85a4829d64f71a66ba5e598c6f3cb51c2c07cbc9
 - path: plans/context/STANDARDS.draft.json
   sha: 903f9070b37e40fd317949a1bc73db23c023922d
 scope:
@@ -108,8 +108,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0719
+claimed_at: '2026-12-16T12:19:53+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -136,12 +136,18 @@ history:
   image+provenance checks pass'
 - '2026-12-16T12:08:02+00:00 BLOCKED->HELD watchdog0658 mint fix landed in this commit: hq_note check path inbox_ravi (U9S2P6 also upstream prompt wording)'
 - 2026-12-16T12:08:02+00:00 HELD->CLAIMABLE
-kill_at: ''
+- 2026-12-16T12:14:51+00:00 CLAIMABLE->CLAIMED by Production-0711
+- '2026-12-16T12:17:47+00:00 CLAIMED->BLOCKED step 2 prompt input: 3 verbatim generations all 5-tile storyboard collage split (motion sentence + comic collage wording); skill collage-split seal BLOCKED
+  route prompt upstream tldr0711'
+- 2026-12-16T12:19:36+00:00 BLOCKED->HELD tldr0710 prompt fixed upstream single full-frame, reactivating
+- 2026-12-16T12:19:36+00:00 HELD->CLAIMABLE tldr0710 reactivated with changed input
+- 2026-12-16T12:19:53+00:00 CLAIMABLE->CLAIMED by Production-0719
+kill_at: '2026-12-16T12:29:53+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
-skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409
-held_since: '2026-12-16T12:08:02+00:00'
+skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
+held_since: '2026-12-16T12:19:36+00:00'
 paused_minutes: 0.0
-held_count: 1
+held_count: 2
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

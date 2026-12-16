@@ -77,17 +77,17 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S4P11-ravi-PROD
 type_version: 8
-lifecycle: BLOCKED
-held_on: 'step 2 prompt input: 2 verbatim generations both triptych seams (gen1 speech balloons, gen2 kept evidence); skill collage-split seal BLOCKED route prompt upstream'
+lifecycle: CLAIMABLE
+held_on: tldr0710 prompt fixed upstream (single-frame, sequence removed), reactivating
 objective: PANEL-IMAGE production panel P11 image for Unit 9 S4 from DONE PDF-SEG-DRAFT-U9S4-ravi-PROD draft; graduated type, mint-ahead tldr0652 (D24 depth, ravi claimable 3); CLAIMABLE lane pick, not
   a star round; not shown to Hadi before Unit 6 stamped
 source:
 - path: plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/draft.json
-  sha: c4d810d421e4d5efbca84144ca0a7baccca308de
+  sha: 572414a9dc9a2b09f4fdd1ea8a05696f03b7ef19
 - path: plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P11.txt
-  sha: 2f7b223f9d24a263e3e547d653ab741368ef2c86
+  sha: f732ec3f9ee87d00830f45814907b4379e828e9a
 - path: plans/job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P11.prompt.txt
-  sha: a439e3de6075b0f79479c113c20f4cba2cd2c091
+  sha: b7affffdf23a991296e4de45066231e98e0c4c39
 - path: plans/context/STANDARDS.draft.json
   sha: 903f9070b37e40fd317949a1bc73db23c023922d
 scope:
@@ -108,8 +108,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Context-0659
-claimed_at: '2026-12-16T11:59:59+00:00'
+claimed_by: ''
+claimed_at: ''
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -133,10 +133,14 @@ history:
 - 2026-12-16T11:56:05+00:00 PENDING->CLAIMABLE
 - 2026-12-16T11:59:59+00:00 CLAIMABLE->CLAIMED by Context-0659
 - '2026-12-16T12:03:03+00:00 CLAIMED->BLOCKED step 2 prompt input: 2 verbatim generations both triptych seams (gen1 speech balloons, gen2 kept evidence); skill collage-split seal BLOCKED route prompt upstream'
-kill_at: '2026-12-16T12:09:59+00:00'
+- 2026-12-16T12:16:24+00:00 BLOCKED->HELD tldr0710 prompt fixed upstream (single-frame, sequence removed), reactivating
+- 2026-12-16T12:16:24+00:00 HELD->CLAIMABLE tldr0710 reactivated with changed input, never unchanged rerun
+kill_at: ''
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
-held_since: '2026-12-16T12:03:03+00:00'
+held_since: '2026-12-16T12:16:24+00:00'
+paused_minutes: 0.0
+held_count: 1
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

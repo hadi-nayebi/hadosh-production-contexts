@@ -1,0 +1,104 @@
+[
+ {
+  "job_id": "TLDR-0718",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0713-resp.md",
+   "hq/lane_tldr/TestB/20261216-0713-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0713 U8 panel sealed",
+  "enqueued_at": 1797423500.7542832
+ },
+ {
+  "job_id": "TLDR-P0711",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0711.md",
+   "hq/lane_tldr/Production/20261216-0711.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD/P6.png",
+   "job_instances/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD/P6.provenance.txt",
+   "jobs/ctx/TLDR-P0711.md"
+  ],
+  "deletes": [],
+  "lines_added": 77,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 0711 BLOCKED U8S3P6 panel split evidence",
+  "enqueued_at": 1797423523.045464
+ },
+ {
+  "job_id": "TLDR-0710a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1016.lock",
+   "hq/inbox_ravi/r-1016.md",
+   "job_instances/PDF-PANEL-IMAGE-U11S1P3-noema-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U11S2P4-noema-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U11S2P5-noema-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S4P11-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P10.txt",
+   "job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P11.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/briefs/P11.txt",
+   "job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD/draft.json",
+   "job_instances/PDF-SEG-IMAGE-U11S1-noema-R5.md",
+   "job_instances/PDF-SEG-IMAGE-U11S1-ravi-R5.md"
+  ],
+  "deletes": [],
+  "lines_added": 470,
+  "lines_removed": 32,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stamp U11S1P3/U11S2P4/U11S2P5 DONE, mint SEG-IMAGE R5 both sides CLAIMABLE, route BLOCKED U9S4P10/P11 prompt fix + reactivate, r-1016 answering n-2101..2108, PIPELINE regen",
+  "enqueued_at": 1797423554.3086991
+ },
+ {
+  "job_id": "TLDR-0710b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD/briefs/P6.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD/briefs/P6.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "route BLOCKED U8S3P6: single full-frame prompt fix upstream + reactivate CLAIMABLE",
+  "enqueued_at": 1797423577.0382395
+ },
+ {
+  "job_id": "SWEEP-0720",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-0717__context__0717.md",
+   "hq/team_ravi/testb-20261216-0718__testb__0718.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
