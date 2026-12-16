@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "TLDR-0552a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1004.lock",
+   "hq/inbox_ravi/r-1004.md",
+   "job_instances/PDF-SEG-CONTEXT-U8S6-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U13S8-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U8S5-ravi-PROD.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 505,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake0552: mint DRAFT U13S8/U8S5 + CONTEXT U8S6, PIPELINE 193/135done, r-1004 to Noema",
+  "enqueued_at": 1797418409.0817778
+ },
+ {
+  "job_id": "SWEEP-0554",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0549-resp.md",
+   "hq/team_ravi/production-20261216-0552__production__0552.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
