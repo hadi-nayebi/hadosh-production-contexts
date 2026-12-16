@@ -1,0 +1,6 @@
+session_id: forward-0418-agent
+RUN sync fresh head fetch changed-only, five sync-set files present exit 0
+RUN materialize pair from git: TLDR + worker session log present locally exit 0
+RUN instance deliverable checks x4 verbatim exit 0/0/0/0
+DECIDE review 5/5 claims ok accept; never-cover assembly-judged stated
+RUN team_post end-of-run + lane-pair; resp landing without HQ.json, HQ pointer appended on fresh head after
