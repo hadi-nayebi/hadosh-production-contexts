@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "TLDR-0024c",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/r-926.md",
+   "plan/CLIENT_READ.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "CLIENT_READ.md + Hadi 00:23 shared (r-926) + real msg ids in HADI_SHARED",
+  "enqueued_at": 1797398618.6717434
+ }
+]
