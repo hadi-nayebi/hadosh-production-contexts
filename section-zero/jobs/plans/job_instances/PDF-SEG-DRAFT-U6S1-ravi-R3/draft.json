@@ -1,0 +1,48 @@
+{
+ "unit": "unit-06",
+ "segment": "S1",
+ "panels": [
+  {
+   "panel_id": "P1",
+   "beat_ids": [
+    "B057"
+   ],
+   "purpose": "The slot machine must not land on a purpose axis; purpose is a composite of three ordinary properties (Hadi 2026-12-12 23:29).",
+   "balloons": [
+    {
+     "panel_id": "P1",
+     "text": "Our workshop map had a limit."
+    },
+    {
+     "panel_id": "P1",
+     "text": "The houseboat and the cutter came close on size, age, and speed."
+    }
+   ],
+   "effect": "wide shot of the workshop map; a soft ring closes around the houseboat-cutter pair as the limit is named",
+   "panel_brief": "The slot machine must not land on a purpose axis; purpose is a composite of three ordinary properties (Hadi 2026-12-12 23:29). Comic panel, generated collage style, one stable prompt. Wide 3D boat map, three axes, one close pair ringed. Balloons top-left clear of the pair. Lettering Noema handwritten, dyslexia-friendly.",
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R3/briefs/P1.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R3/briefs/P1.prompt.txt"
+  },
+  {
+   "panel_id": "P2",
+   "beat_ids": [
+    "B058"
+   ],
+   "purpose": "Unit 6 opens after the Unit 5 hinge B056 back at the local origin; S1 carries nothing in from a previous segment.",
+   "balloons": [
+    {
+     "panel_id": "P2",
+     "text": "One was designed to be a home. The other was built to patrol."
+    },
+    {
+     "panel_id": "P2",
+     "text": "Where could we put that difference on our three axes?"
+    }
+   ],
+   "effect": "split light: warm interior glow versus cool patrol beam; the three axes dim behind the unanswered question",
+   "panel_brief": "Unit 6 opens after the Unit 5 hinge B056 back at the local origin; S1 carries nothing in from a previous segment. Comic panel, same style and prompt as P1. The pair side by side, split warm/cool light, axes dimmed. Balloons top-right. Lettering Noema handwritten, dyslexia-friendly.",
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R3/briefs/P2.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R3/briefs/P2.prompt.txt"
+  }
+ ]
+}

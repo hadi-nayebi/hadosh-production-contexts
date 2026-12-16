@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-2214d",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-906.md",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 66,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-906 to Noema: R3 sides + CONTEXT v9; campaign status 22:14",
+  "enqueued_at": 1797390944.683997
+ },
+ {
+  "job_id": "FR1R3-PDF-SEGMENT-U6-RAVI",
+  "author": "ravi",
+  "files": [
+   "context/reports/FR1R3-PDF-SEGMENT-U6-RAVI.md",
+   "hq/inbox_ravi/PDF-SEGMENT-U6-ravi-R3-submit.md",
+   "job_instances/PDF-SEGMENT-U6-ravi-R3.md",
+   "job_instances/PDF-SEGMENT-U6-ravi-R3/segments.json",
+   "jobs/ctx/69876.md"
+  ],
+  "deletes": [],
+  "lines_added": 142,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "FR1R3-PDF-SEGMENT-U6-RAVI.md": [
+    0,
+    178
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "PDF-SEGMENT-U6-ravi-R3 SUBMITTED round 3, checks exit 0",
+  "enqueued_at": 1797390981.9969723
+ },
+ {
+  "job_id": "FR3R3-PDF-SEG-DRAFT-U6S1-RAVI",
+  "author": "ravi",
+  "files": [
+   "context/reports/FR3R3-PDF-SEG-DRAFT-U6S1-RAVI.md",
+   "hq/inbox_ravi/PDF-SEG-DRAFT-U6S1-ravi-R3-submit.md",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi-R3.md",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi-R3/briefs/P1.txt",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi-R3/briefs/P2.txt",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi-R3/draft.json",
+   "jobs/ctx/69916.md"
+  ],
+  "deletes": [],
+  "lines_added": 84,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "FR3R3-PDF-SEG-DRAFT-U6S1-RAVI.md": [
+    0,
+    186
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "PDF-SEG-DRAFT-U6S1-ravi-R3 SUBMITTED round 3, checks exit 0",
+  "enqueued_at": 1797390983.7609382
+ }
+]

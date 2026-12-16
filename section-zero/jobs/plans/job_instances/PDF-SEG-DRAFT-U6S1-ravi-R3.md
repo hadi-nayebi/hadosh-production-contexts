@@ -94,7 +94,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U6S1-ravi-R3
 type_version: 8
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Job 3 round 3 (star 3 attempt) on PDF-SEG-DRAFT v8: draft Unit 6 S1 panels P1-P2 (B057-B058) on canonical Noema segments+context pack, same input as round 1; purpose copied verbatim from a context-pack
   claim line; Ravi side, Context side chat worker'
@@ -129,8 +129,8 @@ redo_of: ''
 deadline: ''
 claimed_by: ravi-context
 claimed_at: '2026-12-16T03:15:21+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T03:16:22+00:00'
+own_minutes: 1.0
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -138,7 +138,10 @@ history:
 - 2026-12-16T03:14:27+00:00 PLANNED->PENDING minted
 - 2026-12-16T03:14:31+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T03:15:21+00:00 CLAIMABLE->CLAIMED by ravi-context
+- 2026-12-16T03:16:22+00:00 CLAIMED->RUNNING work + checks
+- 2026-12-16T03:16:22+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R3/draft.json
 kill_at: '2026-12-16T03:35:21+00:00'
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R3/draft.json
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start
@@ -156,3 +159,6 @@ Instance front matter; producer outputs for depends_on; locked transcript + inje
 Subject instance_id change. Trailers Job-Type:PDF-SEG-DRAFT@v8 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
+
+## Step stamps (EST)
+- claim 22:15:21; work fresh (not R2 copy); checks exit 0; seal next line
