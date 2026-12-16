@@ -96,7 +96,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U8S1-noema-R2
 type_version: 10
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-SEG-IMAGE test round 2 varied segment U8S1: place panels P1+P2 and letter balloons from DONE PDF-SEG-DRAFT-U8S1-ravi-R5 draft + DONE panel images (P1 ravi R4, P2 ravi PROD), same canonical
   input both sides; noema side minted CLAIMABLE by queueR184 after P2 DONE both sides'
@@ -131,10 +131,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Forward-0409
+claimed_at: '2026-12-16T09:13:07+00:00'
+done_at: '2026-12-16T09:13:54+00:00'
+own_minutes: 0.8
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -143,7 +143,13 @@ priority: 20
 history:
 - 2026-12-16T09:08:13+00:00 PLANNED->PENDING minted
 - 2026-12-16T09:08:15+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T09:13:07+00:00 CLAIMABLE->CLAIMED by Forward-0409
+- 2026-12-16T09:13:54+00:00 CLAIMED->RUNNING
+- 2026-12-16T09:13:54+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-forward-0409/repo/section-zero/jobs/plans/job_instances/PDF-SEG-IMAGE-U8S1-noema-R2/pages.json
+kill_at: '2026-12-16T09:33:07+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
+skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
+seal_output: /home/hatch/workspace/lane-forward-0409/repo/section-zero/jobs/plans/job_instances/PDF-SEG-IMAGE-U8S1-noema-R2/pages.json
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

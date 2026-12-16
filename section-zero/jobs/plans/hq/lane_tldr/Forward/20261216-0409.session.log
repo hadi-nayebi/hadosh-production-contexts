@@ -1,0 +1,16 @@
+session_id: forward-0409-worker
+RUN sync.py head 29431cbfa5e5ae8812f0d95aa7702c8e827bd31b fetch 55 changed-only exit 0; five sync-set files present
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v9 + lanes.noema.yaml Forward=builder max_claimed 1 + prev Forward 0406 TLDR + 0403 resp exit 0
+DECIDE types match v10/v9; 0403 resp landed, 0406 resp not yet in tree (one wake, not more than one) proceed to pick, name in TLDR
+RUN lane_wake.py --lane Forward --worker Forward-0409 --side noema --claim exit 0 CLAIMED PDF-SEG-IMAGE-U8S1-noema-R2 kill_at 2026-12-16T09:33:07+00:00 injected history(3 lines) standards(transcript,visual) skill(PDF-SEG-IMAGE@f563cd7b8411) type(PDF-SEG-IMAGE@v10); WARN ravi twin instance unreadable YAML (picker skipped it, not ours)
+RUN read HISTORY files PDF-SEG-IMAGE-U7S1-ravi-R1-R.md PDF-SEG-IMAGE-U7S1-noema-R1.md Execute/20261216-0331.session.log TestB/20261216-0407.md TestB/20261216-0407.session.log _later/PDF-SEG-IMAGE.md + instance + draft exit 0
+DECIDE history: verify skill_sha f563cd7b pinned before running (R1 rejected skill-less), lettering verbatim bold-only, axis exact []/[], images viewed, never-cover assembly-judged, noema instance parses clean unlike ravi twin duplicate-key mint
+RUN source sha verify git hash-object x5 + provenance prompt_sha/image_sha x2 exit 0 all match pinned
+RUN view P1.png P2.png exit 0 P1 concept cluster arrows multiplying outward dark void, P2 radiating arrow ends tracing hypersphere ball dark void
+RUN write pages.json generated from draft + provenance sha asserts + submit note exit 0 one page P1+P2 3 balloons axis []/[] silent []
+RUN instance deliverable checks verbatim x4 exit 0 0 0 0
+RUN jobs.py seal PDF-SEG-IMAGE-U8S1-noema-R2 exit 0 SUBMITTED claimed 2026-12-16T09:13:07+00:00 submitted 2026-12-16T09:13:54+00:00 own 0.8 min skill_sha pin intact
+DECIDE claim and seal land in one commit this wake; instance+pages+submit note+TLDR+log together, no split seal
+RUN write TLDR 20261216-0409 + session log exit 0
+RUN OPS-LANE-TLDR v10 deliverable checks 1 tldr 2 instance report_file plans/hq/lane_tldr/Forward/20261216-0409.md lane Forward exit 0 0
+RUN commit instance+pages.json+submit note+TLDR+session log one batch then read back at remote head byte-identical
