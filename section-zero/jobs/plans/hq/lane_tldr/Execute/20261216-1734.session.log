@@ -1,0 +1,15 @@
+session_id: exec1734-ca9f9374145b
+RUN sync.py exit 0 head 4c67016a457059e92ad96802ecf765550c240fbf fetch 37 changed-files-only, five sync-set files present (first attempt copied 0 on src/dst replace bug, fixed, reran)
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Execute=builder exit 0
+RUN read Execute 1725 TLDR (resp missing one wake) + 1716 resp accept exit 0
+RUN lane_wake --lane Execute --worker Execute-1734 --side noema --claim exit 4 NONE claimable, 4 PDF-LEGIBILITY refused SKILL/STYLE missing unit-05/unit-01 PDFs (sync gap, PDFs not in copy exts)
+DECIDE close sync gap by copying/fetching declared style PDFs sha-verified before declaring blocked
+RUN copy unit-01-APPROVED-v9/unit-05-APPROVED-v7/unit-12/unit-13 PDFs from 1725 wake remote_match True; lane_wake exit 4 refusals moved to unit-06-storyboard-v4 (U13) + unit-03-APPROVED-v5 (CAL2/3/4)
+RUN fetch unit-03-APPROVED-v5.pdf blob 14105484 sha-verified exit 0; lane_wake exit 4 refusals moved to unit-04-APPROVED-v7 (CAL) + storyboard (U13)
+RUN fetch unit-04-APPROVED-v7.pdf exit 1 IncompleteRead; retry exit 0 20775243 sha-verified
+RUN lane_wake --claim exit 4 all 4 PDF-LEGIBILITY refused only on unit-06/unit-06-storyboard-v4.pdf, absent from remote tree (32009 entries, no storyboard-v4 path)
+RUN verify ASSET-PLAN duplicate held_on fixed: every ASSET-PLAN-*-noema copy held_on count 1, no WARN in picker output exit 0
+BLOCKED STYLE_BAD plans/context/units/unit-06/unit-06-storyboard-v4.pdf absent from git; lane_wake reads it for every space, sole remaining gate after all present-in-git style PDFs synced sha-verified
+DECIDE picked none STANDARD, claim nothing, findings + actions route the sole gate
+SKIP minting (lead work) and hand-editing instances or fabricating the missing style example
+RUN write TLDR + session log, v11 deliverable check, commit + readback (see landed.json)
