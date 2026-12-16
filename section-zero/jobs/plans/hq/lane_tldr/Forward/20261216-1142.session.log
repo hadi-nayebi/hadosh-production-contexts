@@ -1,0 +1,13 @@
+session_id: fwd1142-8b1bb8d55296
+RUN sync.py head 0971ee9e6dbf334ef3479b9faacbdbf97573c352 fetch 14 exit 0
+DECIDE previous 1140 resp missing one wake gap named not blocking; 1138 pair accept
+DECIDE P16 SUBMITTED seal re-claimed by Execute-1143 at sync head = collision finding for agent/leads
+RUN lane_wake.py --lane Forward --worker Forward-1142 --side noema --claim exit 6 picked PDF-PANEL-IMAGE-U13S8P17-noema-PROD claim-commit path defect
+RUN source blob sha verify draft/brief/prompt/STANDARDS + skill sha256 exit 0
+RUN push.py claim exit 0 commit 9221c58ed67110dd5a7d7860d6e0d9ae181d6fba readback byte-identical
+RUN media.image_gen prompt verbatim 1920x1080 exit 0 first generation
+DECIDE pixels viewed match brief (4 rivers/tiles, threads to separate clusters, sphere, knobs, no text) seal first generation
+RUN convert webp->P17.png provenance+submit note exit 0
+RUN jobs.py seal exit 0 SUBMITTED own 1.1 min
+RUN instance deliverable checks verbatim 3/3 exit 0
+RUN OPS-LANE-TLDR v11 deliverable checks 2/2 exit 0
