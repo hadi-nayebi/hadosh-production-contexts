@@ -8180,6 +8180,7 @@
 {"id": "exec-lane-20261216-1740-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1740 idle; resp plans/hq/lane_tldr/Execute/20261216-1740-resp.md", "at": "2026-12-16 17:45 EST"},
 {"id": "exec-lane-20261216-1743-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1743 idle; resp plans/hq/lane_tldr/Execute/20261216-1743-resp.md", "at": "2026-12-16 17:49 EST"},
 {"id": "exec-lane-20261216-1749-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1749 idle; resp plans/hq/lane_tldr/Execute/20261216-1749-resp.md", "at": "2026-12-16 17:54 EST"},
-{"id": "exec-lane-20261216-1752-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1752 accepted; resp plans/hq/lane_tldr/Execute/20261216-1752-resp.md", "at": "2026-12-16 17:59 EST"}
+{"id": "exec-lane-20261216-1752-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1752 accepted; resp plans/hq/lane_tldr/Execute/20261216-1752-resp.md", "at": "2026-12-16 17:59 EST"},
+{"id": "fwd-lane-20261216-1733-resp", "lane": "Forward", "tldr": "20261216-1733", "decision": "accept", "flow": "none", "findings_routed": "builder queue gap to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-1733-resp.md", "at": "2026-12-16 18:01 EST"}
 ]
 }
