@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "CLAIM-Context-1341",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL1.md"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 34,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U1-ravi-CAL1 by Context-1341 before work",
+  "enqueued_at": 1797446531.0428329
+ }
+]
