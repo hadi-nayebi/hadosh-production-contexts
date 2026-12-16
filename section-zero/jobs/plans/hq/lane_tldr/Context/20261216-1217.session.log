@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261216-1217-a1
+12:17:15 step 1 RUN ls plans/hq/lane_tldr/Context/; head -n 200 plans/job_types/ops/OPS-LANE-TLDR.md
+12:17:16 step 1 EXIT 0 OPS-LANE-TLDR v11 read; previous 1214 TLDR present
+12:17:20 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-1214.md; cat plans/hq/lane_tldr/Context/20261216-1214.session.log; cat plans/hq/lane_tldr/Context/20261216-1214-resp.md
+12:17:21 step 2 EXIT 0 previous 1214 TLDR has paired -resp file, picked none
+12:17:26 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format=%H FETCH_HEAD
+12:17:28 step 3 EXIT 0 fresh muse/sz-jobs fetched
+12:17:34 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1217 --side ravi --claim
+12:17:46 step 4 EXIT 3 lane_wake claim result
+12:17:59 DECIDE lane_wake exit 3 NONE claimable, no blocked own; seal MINIMAL picked-none TLDR
+12:17:59 step 5 RUN write TLDR file plans/hq/lane_tldr/Context/20261216-1217.md
+12:17:59 step 5 EXIT 0 TLDR written
+12:18:06 step 6 RUN OPS-LANE-TLDR v11 deliverable check 1 report_file=plans/hq/lane_tldr/Context/20261216-1217.md lane=Context
+12:18:06 step 6 EXIT 1 OPS-LANE-TLDR v11 check 1 result
+12:18:15 step 7 RUN OPS-LANE-TLDR v11 check retry yaml front-matter parse; update session RUN count to 8
+12:18:15 step 7 EXIT 0 OPS-LANE-TLDR v11 check retry result
+12:18:19 step 8 RUN python3 plans/context/jobcommit.py TLDR-1217 "Context 1217 picked none lane_wake exit 3" --files plans/hq/lane_tldr/Context/20261216-1217.md plans/hq/lane_tldr/Context/20261216-1217.session.log --author ravi
+12:18:20 step 8 EXIT 0 jobcommit queued TLDR-1217

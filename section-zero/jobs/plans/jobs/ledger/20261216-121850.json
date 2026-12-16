@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-P1217",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1217.md",
+   "hq/lane_tldr/Production/20261216-1217.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1217 picked none",
+  "enqueued_at": 1797441491.1566558
+ },
+ {
+  "job_id": "TLDR-1217",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1217.md",
+   "hq/lane_tldr/Context/20261216-1217.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "done",
+  "status": "done",
+  "what": "Context 1217 picked none lane_wake exit 3",
+  "enqueued_at": 1797441500.738981
+ }
+]

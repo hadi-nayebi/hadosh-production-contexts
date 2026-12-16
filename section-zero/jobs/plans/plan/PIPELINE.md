@@ -1,3 +1,6 @@
+# PIPELINE — testing / graduated / next (generated 2026-12-16T17:18:10Z by core/jobs/pipeline.py; do not hand-edit)
+
+Instances 364: CLAIMED 2, DONE 335, HELD 8, INVALIDATED 13, REJECTED 6. Claimable now 0 (); awaiting cross-review 0.
 # PIPELINE — testing / graduated / next (generated 2026-12-16T17:17:50Z by core/jobs/pipeline.py; do not hand-edit)
 
 Instances 364: CLAIMABLE 1, CLAIMED 1, DONE 335, HELD 8, INVALIDATED 13, REJECTED 6. Claimable now 1 (ravi/test 1); awaiting cross-review 0.
@@ -6,6 +9,9 @@ Instances 364: CLAIMABLE 1, CLAIMED 1, DONE 335, HELD 8, INVALIDATED 13, REJECTE
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
+- PDF-ASSEMBLE v11 stars 4/5 | CLAIMED 2, DONE 8
+  - PDF-ASSEMBLE-U8-noema-R5 CLAIMED
+  - PDF-ASSEMBLE-U8-ravi-R5 CLAIMED
 - PDF-ASSEMBLE v11 stars 3/5 | CLAIMABLE 1, CLAIMED 1, DONE 8
   - PDF-ASSEMBLE-U8-noema-R5 CLAIMED
   - PDF-ASSEMBLE-U8-ravi-R5 CLAIMABLE
