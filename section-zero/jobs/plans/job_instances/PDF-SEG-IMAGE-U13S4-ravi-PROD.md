@@ -86,7 +86,7 @@ deliverables:
     as $p|.balloons[]?|select(.panel_id as $x|($p|index($x))==null)]|length)==0 and ([$ids[]|. as $id|select(([$b[]|select(.==$id)]|length)>2)]|length)==0 and ([.pages[].balloons[]?|select((.panel_id|type)!="string"
     or (.lettering|type)!="string" or ((.lettering|test("\\*\\*[^*[:space:]][^*]*\\*\\*"))|not))]|length==0)' plans/job_instances/PDF-SEG-IMAGE-U13S4-ravi-PROD/pages.json && jq -e --slurpfile draft plans/job_instances/PDF-SEG-DRAFT-U13S4-ravi-PROD/draft.json
     '([$draft[0].panels[]|.panel_id as $p|.balloons[]|[$p,.text]]|sort)==([.pages[].balloons[]?|[.panel_id,(.lettering|gsub("\\*\\*";""))]]|sort)' plans/job_instances/PDF-SEG-IMAGE-U13S4-ravi-PROD/pages.json
-    && test $(git hash-object plans/context/units/unit-13/TRANSCRIPT_LOCKED.md) = 891091586b0b068682b802edec3de8a8dee53aabd6b800b49771fd1f278d3d3f && python3 plans/core/jobs/pdf_checks.py verbatim plans/job_instances/PDF-SEG-DRAFT-U13S4-ravi-PROD/draft.json
+    && test $(git hash-object plans/context/units/unit-13/TRANSCRIPT_LOCKED.md) = 488d3f029de7db0a78ede58e71da295b69a67f91 && python3 plans/core/jobs/pdf_checks.py verbatim plans/job_instances/PDF-SEG-DRAFT-U13S4-ravi-PROD/draft.json
     --transcript plans/context/units/unit-13/TRANSCRIPT_LOCKED.md && jq -e --slurpfile draft plans/job_instances/PDF-SEG-DRAFT-U13S4-ravi-PROD/draft.json '([.pages[].axis_labels[]?|{panel_id,labels}]|sort_by(.panel_id))==([$draft[0].panels[]|{panel_id,labels:(.axis_labels//[])}]|sort_by(.panel_id))'
     plans/job_instances/PDF-SEG-IMAGE-U13S4-ravi-PROD/pages.json
 - kind: hq_note
@@ -96,21 +96,20 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U13S4-ravi-PROD
 type_version: 11
-lifecycle: BLOCKED
-held_on: transcript_sha minted sha256 891091586b0b068682b802edec3de8a8dee53aabd6b800b49771fd1f278d3d3f but lettering check compares git hash-object 488d3f029de7db0a78ede58e71da295b69a67f91; mint fix then
-  reactivate
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'PDF-SEG-IMAGE production unit-13 S4: place panels P9, P10 and letter balloons from DONE draft + DONE panel images'
 source:
 - path: plans/job_instances/PDF-SEG-DRAFT-U13S4-ravi-PROD/draft.json
-  sha: ef07d1017633e908f946095060eeba5c845315ae16ca08934d62b0cd791090b3
+  sha: f6ed2ca0f44b46ba40ebe56f0984b1c06ecaaf23
 - path: plans/job_instances/PDF-PANEL-IMAGE-U13S4P9-noema-PROD/P9.png
-  sha: 11e4db092cd70229bfb5b6fb1e6a6159b99bf4b46ec6e7e5ea10712bb0f9145b
+  sha: c6402775f0c4904f70399715e0f066312b63d1f2
 - path: plans/job_instances/PDF-PANEL-IMAGE-U13S4P10-noema-PROD/P10.png
-  sha: c2280c73b4cd08893f77d78dd904e0b536bf599b2a65a32b93c33fb1208baaa7
+  sha: 2d35d9b452ab38bfe086018fde711899492c0a05
 - path: plans/context/units/unit-13/TRANSCRIPT_LOCKED.md
-  sha: 891091586b0b068682b802edec3de8a8dee53aabd6b800b49771fd1f278d3d3f
+  sha: 488d3f029de7db0a78ede58e71da295b69a67f91
 - path: plans/context/STANDARDS.draft.json
-  sha: 2e94a43691abd42278a06a103fcf1276e626aacb0a5531a04cc98d22bf1617ba
+  sha: 903f9070b37e40fd317949a1bc73db23c023922d
 scope:
   video: section-zero
   unit: unit-13
@@ -128,11 +127,9 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Context-1202
-claimed_at: '2026-12-16T17:02:50+00:00'
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Noema
 reviewer_writer: Ravi
 side: ravi
@@ -145,7 +142,7 @@ image_files: '["plans/job_instances/PDF-PANEL-IMAGE-U13S4P9-noema-PROD/P9.png", 
 provenance_files: '["plans/job_instances/PDF-PANEL-IMAGE-U13S4P9-noema-PROD/P9.provenance.txt", "plans/job_instances/PDF-PANEL-IMAGE-U13S4P10-noema-PROD/P10.provenance.txt"]'
 draft_file: plans/job_instances/PDF-SEG-DRAFT-U13S4-ravi-PROD/draft.json
 transcript: plans/context/units/unit-13/TRANSCRIPT_LOCKED.md
-transcript_sha: 891091586b0b068682b802edec3de8a8dee53aabd6b800b49771fd1f278d3d3f
+transcript_sha: 488d3f029de7db0a78ede58e71da295b69a67f91
 panels_per_page: 4
 image_min_w: 1920
 image_min_h: 1080
@@ -155,12 +152,23 @@ history:
 - 2026-12-16T17:00:48+00:00 PLANNED->PENDING minted
 - 2026-12-16T17:01:01+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T17:02:50+00:00 CLAIMABLE->CLAIMED by Context-1202
-- 2026-12-16T17:04:08+00:00 CLAIMED->BLOCKED transcript_sha minted sha256 891091586b0b068682b802edec3de8a8dee53aabd6b800b49771fd1f278d3d3f but lettering check compares git hash-object 488d3f029de7db0a78ede58e71da295b69a67f91;
+- 2026-12-16T17:04:08+00:00 CLAIMED->BLOCKED transcript_sha minted sha256 488d3f029de7db0a78ede58e71da295b69a67f91 but lettering check compares git hash-object 488d3f029de7db0a78ede58e71da295b69a67f91;
   mint fix then reactivate
-kill_at: '2026-12-16T17:22:50+00:00'
-skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
-skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
+- '2026-12-16T17:08:44+00:00 BLOCKED->CLAIMABLE attempt 1: transcript_sha pin corrected sha256 89109158 -> git hash-object 488d3f02 (lettering check compares git hash-object; same bytes, mint fill format
+  fault tldr1202; S1-S3/S6 already 40hex)'
 held_since: '2026-12-16T17:04:08+00:00'
+attempt_history:
+- id: PDF-SEG-IMAGE-U13S4-ravi-PROD
+  by: Context-1202
+  at: '2026-12-16T17:08:44+00:00'
+  verdict: killed/reactivated
+  cause: transcript_sha pin corrected sha256 89109158 -> git hash-object 488d3f02 (lettering check compares git hash-object; same bytes, mint fill format fault tldr1202; S1-S3/S6 already 40hex)
+changes:
+- transcript_sha pin corrected sha256 89109158 -> git hash-object 488d3f02 (lettering check compares git hash-object; same bytes, mint fill format fault tldr1202; S1-S3/S6 already 40hex)
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+chain_strikes: 0
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

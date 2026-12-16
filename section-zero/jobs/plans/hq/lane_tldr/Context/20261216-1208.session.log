@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261216-1208-a1
+12:08:23 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+12:08:23 step 1 EXIT 0 read OPS-LANE-TLDR type file
+12:08:28 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format=%H FETCH_HEAD
+12:08:30 step 2 EXIT 0 fresh muse/sz-jobs fetched
+12:08:33 step 3 RUN ls -1 plans/hq/lane_tldr/Context/ | tail -20
+12:08:33 step 3 EXIT 0 listed recent Context lane files
+12:08:36 step 4 RUN cat plans/hq/lane_tldr/Context/20261216-1205.md plans/hq/lane_tldr/Context/20261216-1205-resp.md
+12:08:36 step 4 EXIT 0 previous TLDR and response read
+12:08:40 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1208 --side ravi --claim
+12:09:11 step 5 EXIT 3 lane_wake claim result
+12:09:30 step 6 RUN cat > plans/hq/lane_tldr/Context/20261216-1208.md
+12:09:30 DECIDE lane_wake exit 3 NONE claimable, write MINIMAL picked-none TLDR and claim nothing
+12:09:30 step 6 EXIT 0 TLDR file written
+12:09:33 step 7 RUN python3 - (extract OPS-LANE-TLDR deliverable 1 check, substitute report_file, run it)
+12:09:33 step 7 EXIT 1 OPS-LANE-TLDR deliverable 1 check on TLDR
+12:09:44 step 8 RUN python3 - (run OPS-LANE-TLDR deliverable 1 check, fix session RUN count to 9, rerun check)
+12:09:44 step 8 EXIT 0 deliverable 1 check rerun after count fix
+12:09:49 step 9 RUN python3 plans/context/jobcommit.py TLDR-1208 "Context 1208 picked none lane TLDR" --files plans/hq/lane_tldr/Context/20261216-1208.md plans/hq/lane_tldr/Context/20261216-1208.session.log --author ravi
+12:09:51 step 9 EXIT 0 jobcommit queued TLDR-1208

@@ -1,0 +1,25 @@
+session_id: prod1208-b4039a12a5d9
+12:08:15 step 1 RUN cd ~/workspace/section-zero/polish && mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch && date && head -n 200 plans/job_types/ops/OPS-LANE-TLDR.md
+12:08:15 step 1 EXIT 0 read OPS-LANE-TLDR v11 fresh type
+12:08:20 step 2 RUN ls -t plans/hq/lane_tldr/Production/ | head -20
+12:08:20 step 2 EXIT 0 previous 1205 TLDR has paired resp
+12:08:25 step 3 RUN cat plans/hq/lane_tldr/Production/20261216-1205.md and -resp.md
+12:08:25 step 3 EXIT 0 previous picked none exit 3 queue empty, resp present
+12:08:30 step 4 DECIDE claim production instance per body step 1 regardless of prior empty queue
+12:08:35 step 5 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:08:40 step 5 EXIT 0 fresh FETCH_HEAD 6f8babed0
+12:08:40 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1208 --side ravi --run-kind production --claim
+12:09:13 step 6 EXIT 3 NONE claimable; blocked own PDF-SEG-IMAGE-U13S7-ravi-PROD
+12:09:13 step 7 RUN grep production lifecycle counts in plans/job_instances
+12:09:17 step 7 EXIT 0 counts ravi 1 CLAIMABLE 209 DONE 3 BLOCKED 5 REJECTED 3 INVALIDATED; noema 39 DONE 3 INVALIDATED
+12:09:17 step 8 RUN identify CLAIMABLE and BLOCKED production instances
+12:09:20 step 8 EXIT 0 CLAIMABLE PDF-SEG-IMAGE-U13S4-ravi-PROD v11; BLOCKED U13S5/U13S7/U13S8 transcript_sha
+12:09:20 step 9 RUN head instance U13S4 front matter
+12:09:26 step 9 EXIT 0 U13S4 type PDF-SEG-IMAGE v11 CLAIMABLE in file but picker returned NONE
+12:09:26 step 10 DECIDE picked none per picker exit 3; discrepancy is finding for agent, no hand claim
+12:09:33 step 11 RUN OPS-LANE-TLDR v11 deliverable-1 check on 20261216-1208.md
+12:09:48 step 11 EXIT 1 check extraction regex failed (worker script fault, TLDR untouched)
+12:09:48 step 12 RUN deliverable-1 check via json loads of deliverables line
+12:09:52 step 12 EXIT 0 TLDR check 1/1
+12:09:52 step 13 RUN python3 plans/context/jobcommit.py TLDR-P1208 "Production 1208 picked none" --files plans/hq/lane_tldr/Production/20261216-1208.md plans/hq/lane_tldr/Production/20261216-1208.session.log --author ravi
+12:09:57 step 13 EXIT 0 QUEUED TLDR-P1208 depth 2

@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-1208",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1208-resp.md",
+   "hq/lane_tldr/Context/20261216-1208-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1208.md",
+   "hq/lane_tldr/Context/20261216-1208.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 1208 picked none lane TLDR"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1208 picked none",
+  "enqueued_at": 1797440991.917084
+ },
+ {
+  "job_id": "TLDR-P1208",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1208.md",
+   "hq/lane_tldr/Production/20261216-1208.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1208 picked none",
+  "enqueued_at": 1797440993.7266228
+ },
+ {
+  "job_id": "TLDR-1202c",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U13S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U13S5-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U13S7-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 77,
+  "lines_removed": 53,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "fix transcript_sha pin format + reactivate SEG-IMAGE U13S4/S5/S7/S8 CLAIMABLE",
+  "enqueued_at": 1797441000.209464
+ },
+ {
+  "job_id": "SWEEP-1210",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1207__context__1207.md",
+   "hq/team_ravi/testb-20261216-1208__testb__1208.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 17 drifted text files"
+ }
+]
