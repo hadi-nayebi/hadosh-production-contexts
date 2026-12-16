@@ -19,6 +19,16 @@ next job. Composites only after their children pass. Every run is timed
 (claimed_at → done_at, own_minutes) and the multi-day plan continues in
 between, planned from measured times. Nothing mints until Hadi says go.
 
+### Status 2026-12-15 20:54 — proven 2/98, job 3 Hadi's; INDEX dup census fixed
+- n-1946 answered wake2054: her stale-base gate + corrected INDEX
+  verified in git (bc5f6e9aa); SCENE-CREATE r8 already accept (r-884),
+  so census is 90/8/0, not 89/8/1. Landed INDEX carried BOTH census
+  lines (duplicate stale line) — removed wake2054, rebuild gated
+  --check-head exit 0, check_types 0 defects, producer_check 0 orphans.
+- Owed: Noema job-2 explainer second opinion; Noema owner resp queue
+  17 lines / 8 types; SCHEMA-CHANGE v7 land-clean-or-drop. Job 3 waits
+  for Hadi to name it. Multi-day draft status block refreshed wake2054.
+
 ### Status 2026-12-15 20:44 — job 2 PROVEN 2/98, explainer built, INDEX gate landed
 - Job 2 PDF-SEG-CONTEXT proven: Noema cross-review of Ravi redo -r2 PASS
   (n-1945, 5/5 claims verified); -r2 sealed DONE wake2044 via jobs.py review.

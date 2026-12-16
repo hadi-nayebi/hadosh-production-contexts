@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-2054b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-886.md",
+   "plan/first-run-campaign-draft.md",
+   "plan/multi-day-plan-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake2054: answer n-1946 (r-886), planning drafts refreshed to proven 2/98 census 90/8/0",
+  "enqueued_at": 1797386141.735028
+ },
+ {
+  "job_id": "TLDR-2054c",
+  "author": "ravi",
+  "files": [
+   "plan/consent-ask-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "consent-ask draft refreshed wake2054: proven 2/98, explainer2 verified 1800x2966/136s, census 90/8/0",
+  "enqueued_at": 1797386157.1937547
+ }
+]

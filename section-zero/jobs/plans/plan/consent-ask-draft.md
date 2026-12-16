@@ -1,13 +1,15 @@
 # Consent ask for Hadi — draft for main to deliver (proposal only)
 
-## Current stage update 2026-12-15 20:42 (supersedes the ask below)
+## Current stage update 2026-12-15 20:54 (supersedes the ask below)
 Hadi changed the stage at 19:49/20:05: first-run testing, one job at a
 time, both leads' workers on the same input, both must pass = proven;
 progress = jobs proven / 98. Job 1 PDF-SEGMENT proven (both DONE in
-git), explainer infographic + 288 s audio made, Noema second opinion
-owed before Hadi sees it (20:20-20:25). Job 2 PDF-SEG-CONTEXT: Ravi side redone canonical unit-06 under v8
-(wake2037, v7 stamp invalidated), Noema side already canonical and
-passes v8 gate; proven 2/98 pending her confirm, then explainer. Catalog edge
+git), explainer infographic + 288 s audio made, Noema opinion applied.
+Job 2 PDF-SEG-CONTEXT PROVEN 2/98 wake2044 (v8 canonical unit-06,
+cross-review PASS n-1945, sealed DONE); explainer built and verified
+wake2054 (PNG 1800x2966, audio 136 s), Noema second opinion owed
+before Hadi sees it. Job 3 is Hadi's to name. Catalog census 90
+accept / 8 problems / 0 stale wake2054. Catalog edge
 audit reopened 13 types; r-878 parks new problems on accepted types
 in _later/ until their first run approaches. TX-AMEND v7 back to
 accept (r8, this wake). No consent ask is live yet: the multi-day

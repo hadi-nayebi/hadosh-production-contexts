@@ -8,14 +8,23 @@ implement. Drafted queueR59 2026-12-15 from multi-day-plan-outline-draft.md
 accepted set is roughly 80% of need, 20% is framing not a cap/target; gap
 types added during planning write -> cross-review -> accept, none to fill room.
 
-## First-run testing status (2026-12-15 20:27 wake2021, supersedes census below)
+## First-run testing status (2026-12-15 20:54 wake2054, supersedes census below)
 - Stage changed 19:49: one job at a time, both leads' workers run the
   same job on the same input, cross-review, both pass = proven.
   Progress = jobs proven / 98. Job 1 PDF-SEGMENT PROVEN (both DONE in
   git; Ravi 1.1 min, Noema 0.2 seal-only, neither a clean rate sample,
-  estimate 9 stays). Job 2 PDF-SEG-CONTEXT packs written both sides,
-  held for owner resp on r7 problems (unit spelling unpinned, U6 vs
-  unit-06 both seal) before claim/seal; proposed v8 pin + checker gate.
+  estimate 9 stays). Job 2 PDF-SEG-CONTEXT PROVEN 2/98 wake2044: v8
+  canonical unit-06 pin landed, Ravi redo -r2 cross-review PASS
+  (n-1945), sealed DONE; measured Ravi 0.8+0.3, Noema canonical first
+  time unstamped — still no clean rate sample, estimate 7 stays.
+  Job-2 explainer built (1800x2966, audio 136 s), Noema second opinion
+  owed before Hadi. Job 3 is Hadi's to name; next chain PDF-SEG-DRAFT.
+- Catalog census wake2054: 90 accept / 8 problems / 0 stale (INDEX
+  rebuilt, --check-head gate exit 0; a duplicate stale census line
+  89/8/1 sat in landed INDEX until wake2054 — INDEX queued without
+  the gate, or spliced in batch; gate now mandatory pre-queue).
+  Remaining 8 problems types are Noema-owned owner-resp queue
+  (17 lines, n-1946); SCHEMA-CHANGE v6 accept stands, v7 unlanded.
 - Catalog census moves under edge audits (manifesto 20:00 filed 13
   problems on Noema types); recompute at head before quoting. The
   98/98 line below is the queueR59 snapshot, not current.
