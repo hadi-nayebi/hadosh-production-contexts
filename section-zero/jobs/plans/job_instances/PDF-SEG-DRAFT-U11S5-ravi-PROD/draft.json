@@ -1,0 +1,49 @@
+{
+  "panels": [
+    {
+      "panel_id": "P12",
+      "beat_ids": [
+        "B098"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P12",
+          "text": "A prompt is a direction too."
+        },
+        {
+          "panel_id": "P12",
+          "text": "When you give one to an AI assistant, it lands in the model's context window, everything the model is reading right now."
+        }
+      ],
+      "purpose": "Purpose: show that a prompt is a direction too, landing in the model's context window, and that adding one more piece points the whole window somewhere new and changes what the model does",
+      "panel_brief": "Purpose: show that a prompt is a direction too, landing in the model's context window, and that adding one more piece points the whole window somewhere new and changes what the model does. Generated comic collage panel in a dark void: one glowing prompt card rides a bright arrow into an open context window frame filled with stacked pages and chapters, the arrow joining the window's combined arrow so the whole frame points one clear way.",
+      "effect": "The prompt arrow lands inside the context window and joins its combined arrow.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U11S5-ravi-PROD/briefs/P12.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U11S5-ravi-PROD/briefs/P12.prompt.txt"
+    },
+    {
+      "panel_id": "P13",
+      "beat_ids": [
+        "B098.1",
+        "B098.2"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P13",
+          "text": "Add one more piece, and the whole window points somewhere new."
+        },
+        {
+          "panel_id": "P13",
+          "text": "Later in this series, we'll see how far that steering can go."
+        }
+      ],
+      "purpose": "Purpose: show that a prompt is a direction too, landing in the model's context window, and that adding one more piece points the whole window somewhere new and changes what the model does",
+      "panel_brief": "Purpose: show that a prompt is a direction too, landing in the model's context window, and that adding one more piece points the whole window somewhere new and changes what the model does. Generated comic collage panel in a dark void: one more glowing piece drops into the same context window frame, the frame tilts, and its combined arrow swings to point down a new road stretching ahead into the dark.",
+      "effect": "The added piece tilts the window and its combined arrow swings toward the road ahead.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U11S5-ravi-PROD/briefs/P13.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U11S5-ravi-PROD/briefs/P13.prompt.txt"
+    }
+  ]
+}

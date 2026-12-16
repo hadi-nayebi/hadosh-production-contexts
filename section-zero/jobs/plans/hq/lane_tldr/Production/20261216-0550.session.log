@@ -1,0 +1,32 @@
+session_id: prod-worker-20261216-0550-2fc4ef9d
+05:51:59 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-TLDR.md plans/core/jobs/lane_wake.py
+05:51:59 step 1 EXIT 0 stamp 20261216-0551, files present
+05:52:00 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+05:52:00 step 2 EXIT 0 OPS-LANE-TLDR v11 read
+05:52:00 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:52:02 step 3 EXIT 0 FETCH_HEAD 69ca4db16 batch 05:51:16
+05:52:10 step 4 RUN ls -t plans/hq/lane_tldr/Production/ | head -20; cat 20261216-0545.md and -resp
+05:52:10 step 4 EXIT 0 previous wakes present
+05:52:15 step 5 RUN cat plans/hq/lane_tldr/Production/20261216-0549.md and -resp
+05:52:15 step 5 EXIT 0 0549 TLDR answered, accept, no missing response
+05:52:21 step 6 RUN ls plans/hq/lane_tldr/Production/20261216-055*
+05:52:21 step 6 EXIT 0 no 0550 file yet
+DECIDE stamp 20261216-0550 (scheduled wake), worker Production-0550
+05:52:41 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0550 --side ravi --run-kind production --claim
+05:52:51 step 7 EXIT 0 CLAIMED PDF-SEG-DRAFT-U11S4-ravi-PROD PDF-SEG-DRAFT@v14 kill 11:12:46Z
+05:52:56 step 8 RUN cat history files + context_pack + segments S4 + transcript B097
+05:53:21 step 8 EXIT 0 history+pack+segments+transcript read; P9 B097, P10 B097.1+B097.2, P11 B097.3
+05:53:21 step 9 RUN cat U11S3 draft/brief/prompt/note; git hash-object pinned sources
+05:53:21 step 9 EXIT 0 accepted shape mirrored; 3 pinned shas match 633a678c c3276094 903f9070
+05:53:35 step 10 RUN python3 write draft.json briefs prompts submit note for U11S4 P9-P11
+05:53:40 step 10 EXIT 0 draft.json+6 brief/prompt+submit note written P9-P11
+05:53:51 step 11 RUN python3 extract+run 5 deliverable checks from instance front matter
+05:54:07 step 11 EXIT 0 deliverable checks 5/5 exit 0
+05:54:07 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U11S4-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-PROD/draft.json
+05:54:13 step 12 EXIT 0 SUBMITTED own 1.4 done 10:54:07Z
+05:54:28 step 13 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0550.md
+05:54:35 step 13 EXIT 0 TLDR written
+05:54:35 step 14 RUN OPS-LANE-TLDR v11 deliverable checks with report_file and lane fills
+05:54:57 step 14 EXIT 0 OPS-LANE-TLDR v11 checks 2/2 (first fm split parse failed, retry with anchored fm regex exit 0)
+05:54:57 step 15 RUN python3 plans/context/jobcommit.py TLDR-P0550 "Production 0550 PDF-SEG-DRAFT-U11S4-ravi-PROD draft submitted" --files plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-PROD.md plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-PROD/briefs/P9.txt plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-PROD/briefs/P10.txt plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-PROD/briefs/P11.txt plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-PROD/briefs/P9.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-PROD/briefs/P10.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-PROD/briefs/P11.prompt.txt plans/hq/inbox_ravi/PDF-SEG-DRAFT-U11S4-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0550.md plans/hq/lane_tldr/Production/20261216-0550.session.log --author ravi
+05:55:01 step 15 EXIT 0 QUEUED TLDR-P0550 11 files depth 2

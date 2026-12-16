@@ -1,0 +1,67 @@
+{
+  "panels": [
+    {
+      "panel_id": "P9",
+      "beat_ids": [
+        "B097"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P9",
+          "text": "Sentences add up the same way."
+        },
+        {
+          "panel_id": "P9",
+          "text": "The boat crossed the lake before dawn, to bring the keeper home."
+        }
+      ],
+      "purpose": "show that sentences add up the same way words do, so sentence by sentence the direction carries more of the story, and paragraphs, chapters and a whole book are each a direction built from its pieces",
+      "panel_brief": "show that sentences add up the same way words do, so sentence by sentence the direction carries more of the story, and paragraphs, chapters and a whole book are each a direction built from its pieces. Generated comic collage panel in a dark void: several small glowing sentence arrows stacking tip to tail into one bright total arrow above a small boat crossing a lake before dawn toward a keeper waiting on the far shore.",
+      "effect": "Sentence arrows stack into one bright total arrow as the boat crosses toward the keeper.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-PROD/briefs/P9.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-PROD/briefs/P9.prompt.txt"
+    },
+    {
+      "panel_id": "P10",
+      "beat_ids": [
+        "B097.1",
+        "B097.2"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P10",
+          "text": "A lantern waited on the far shore."
+        },
+        {
+          "panel_id": "P10",
+          "text": "Sentence by sentence, the direction carries more of the story."
+        }
+      ],
+      "purpose": "show that sentences add up the same way words do, so sentence by sentence the direction carries more of the story, and paragraphs, chapters and a whole book are each a direction built from its pieces",
+      "panel_brief": "show that sentences add up the same way words do, so sentence by sentence the direction carries more of the story, and paragraphs, chapters and a whole book are each a direction built from its pieces. Generated comic collage panel in a dark void: one more glowing sentence arrow joins the growing stack above the boat and the bright total arrow turns toward a lit lantern on the far shore, the stack now carrying the boat, the keeper and the lantern together.",
+      "effect": "One more sentence arrow joins the stack and the bright total arrow turns toward the lantern.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-PROD/briefs/P10.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-PROD/briefs/P10.prompt.txt"
+    },
+    {
+      "panel_id": "P11",
+      "beat_ids": [
+        "B097.3"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P11",
+          "text": "Paragraphs, chapters, a whole book: each one a direction, built from its pieces."
+        }
+      ],
+      "purpose": "show that sentences add up the same way words do, so sentence by sentence the direction carries more of the story, and paragraphs, chapters and a whole book are each a direction built from its pieces",
+      "panel_brief": "show that sentences add up the same way words do, so sentence by sentence the direction carries more of the story, and paragraphs, chapters and a whole book are each a direction built from its pieces. Generated comic collage panel in a dark void: glowing stacks grow from a paragraph block into a chapter stack and then a whole book, each one a single bright arrow built from its smaller pieces, the view pulling further out as the stacks rise.",
+      "effect": "Stacks grow into a paragraph, a chapter and a whole book, each one bright arrow built from its pieces, as the view pulls further out.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-PROD/briefs/P11.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-PROD/briefs/P11.prompt.txt"
+    }
+  ]
+}

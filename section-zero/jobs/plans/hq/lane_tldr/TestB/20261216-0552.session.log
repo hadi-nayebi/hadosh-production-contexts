@@ -1,0 +1,28 @@
+session_id: 0aaf7239-25c2-4030-b04e-afa798a259c8
+05:52:47 step 1 RUN cd polish; ls lane_tldr/TestB; head OPS-LANE-TLDR.md; date
+05:52:47 step 1 EXIT 0 OPS-LANE-TLDR v11; prev 0550 TLDR present, no 0550-resp yet
+05:53:05 step 2 RUN cat prev 0550 TLDR + 0546 resp
+05:53:05 step 2 EXIT 0 prev 0550 picked PDF-SEG-DRAFT-U11S3 submitted, resp pending one wake
+05:53:05 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+05:53:07 step 3 EXIT 0 fetched muse/sz-jobs
+05:53:10 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0552 --side ravi --claim
+05:53:17 step 4 EXIT 0 lane_wake output in scratch/testb-0552-wake.txt
+05:53:30 step 5 RUN read history files + instance + type front matter
+05:53:30 step 5 EXIT 0 history+instance read to scratch
+05:53:35 step 6 RUN read instance FM, U8S5 pack, segments S6, transcript B082, _later
+05:53:35 step 6 EXIT 0 instance/prior pack/later read
+05:53:41 step 7 RUN segments S5/S6/S7 + transcript B082 + verify pinned shas at FETCH_HEAD
+05:53:58 step 7 EXIT 0 S6 P11-P15 B082.4-8; pinned blobs match FETCH_HEAD 67a5b105
+05:54:13 step 8 RUN write context_pack.md + submit note
+05:54:13 DECIDE purpose story-facing pullback/English; omit Unit 9 lookahead from B082.8 visual per skill; standards subset T1 T2 V1 V2 V5 V7 as S5
+05:54:13 step 8 EXIT 0 pack 13 claims + submit note written
+05:54:20 step 9 RUN instance deliverable checks 1-2 as written
+05:54:21 step 9 EXIT 0 checks run (see exits above)
+05:54:28 step 10 RUN jobs.py seal PDF-SEG-CONTEXT-U8S6-ravi-PROD --output context_pack path
+05:54:28 step 10 EXIT 0 sealed (see lifecycle)
+05:54:47 step 11 RUN write TLDR 20261216-0552.md
+05:54:47 step 11 EXIT 0 TLDR written
+05:54:47 step 12 RUN OPS-LANE-TLDR v11 deliverable checks with report_file/lane fills
+05:54:47 step 12 EXIT 0 ops checks run (see exits)
+05:54:52 step 13 RUN python3 plans/context/jobcommit.py TLDR-B0552 ... --files instance pack submit TLDR log --author ravi
+05:54:52 step 13 EXIT 0 jobcommit queued TLDR-B0552
