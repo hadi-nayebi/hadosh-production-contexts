@@ -1,0 +1,29 @@
+session_id: ctx-worker-20261216-0320-a1
+03:20:15 step 0 RUN date/mkdir/ls lane files
+03:20:15 step 0 EXIT 0 stamp 20261216-0320
+03:20:43 step 1 RUN git fetch + ls previous lane_tldr/Context
+03:20:44 step 1 EXIT 0 fetched, listed previous
+03:21:02 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0320 --side ravi --claim
+03:21:38 step 2 EXIT 0 claimed PDF-PANEL-IMAGE-U9S1P2-ravi-CONF
+03:21:38 step 3 RUN cat instance brief prompt history files
+03:21:59 step 3 EXIT 0 history+brief read
+03:21:59 step 4 RUN media.image_gen prompt verbatim 1920x1080
+DECIDE generate from prompt file verbatim per skill, count arrows after
+03:22:34 step 4 EXIT 0 webp 1920x1080
+03:22:34 step 5 RUN convert to P2.png + dims
+03:23:09 step 5 EXIT 0 viewed: boat x3 on trail, blue ~14 red ~14 arrow heads vs thirteen brief, no text
+DECIDE retry once same verbatim prompt per skill count rule
+03:23:09 step 6 RUN media.image_gen retry verbatim
+03:24:21 step 6 EXIT 0 retry viewed ~15/15 worse, keep first ~14/14
+DECIDE keep first image, record counts in submit note per skill
+03:24:21 step 7 RUN provenance+submit+checks
+03:25:41 step 7 EXIT 0 checks 3/3 deliverable exit 0
+03:25:41 step 8 RUN jobs.py seal
+03:26:30 step 8 EXIT 1 seal ValueError claimed_at empty; instance reverted CLAIMABLE claimed_by empty at 03:24 sync overwrite
+DECIDE re-claim via engine jobs.py claim then seal immediately, finding [L:engine]
+03:26:30 step 9 RUN jobs.py claim --by Context-0320 && seal
+03:27:17 step 9 EXIT 0 re-claimed+sealed SUBMITTED own_minutes 0.0 engine (re-claim), real own ~5
+03:27:17 step 10 RUN write TLDR + TLDR deliverable checks
+03:27:52 step 10 EXIT 0 TLDR written
+03:27:52 step 11 RUN TLDR checks + jobcommit TLDR-0320
+03:28:33 step 11 EXIT 0 manual TLDR shape+lifecycle ok (yaml extract failed, not a deliverable check)
