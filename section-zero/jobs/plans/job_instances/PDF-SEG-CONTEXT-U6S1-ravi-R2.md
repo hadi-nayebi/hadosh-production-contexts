@@ -69,7 +69,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S1-ravi-R2
 type_version: 9
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Job 2 round 2 (star 2 attempt) on PDF-SEG-CONTEXT v9: context pack Unit 6 S1, same canonical input as rerun round 1 (segments bbac75a0); Ravi side, Context worker'
 source:
@@ -109,8 +109,17 @@ history:
 - 2026-12-16T03:25:12+00:00 CLAIMABLE->CLAIMED by ravi-context
 - 2026-12-16T03:25:39+00:00 CLAIMED->RUNNING pack + checks
 - 2026-12-16T03:25:39+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R2/context_pack.md
+- 2026-12-16T03:35:48+00:00 SUBMITTED->IN_REVIEW by noema-wake2233
+- 2026-12-16T03:35:48+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T03:45:12+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R2/context_pack.md
+review:
+  by: noema-wake2233
+  verdict: 'yes'
+  evidence: 'wake2233 cross-review answering r-908: sampled all 12 pack claims vs pinned sources (segments bbac75a0, transcript 63f7522f, standards 903f9070 blob-equal at head 1d19b35b); B057/B058 paraphrase
+    exact in substance, hinge/purpose-composite/B060+B059.1 exact, T1/T2/V5/V7/V2 exact; 1 wrong of 12: V1/V25 line adds straight-from-local-origin not in standards text (same embellishment as noema pack,
+    flagged wake2228) - within <=1/5 tolerance, pass star 2'
+  at: '2026-12-16T03:35:48+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
