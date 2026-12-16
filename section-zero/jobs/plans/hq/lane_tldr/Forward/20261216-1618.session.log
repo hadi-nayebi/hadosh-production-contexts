@@ -1,0 +1,8 @@
+session_id: fwd1618-ff78dc1eff4ae0d7
+RUN sync.py exit 0 head d0d5bc5a7906d47f0e30de1f71e08cf134813546 fetch 28 all five sync-set files present
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+DECIDE 1606-resp landed, 1615-resp missing first wake only, picker may run
+RUN lane_wake.py --lane Forward --worker Forward-1618 --side noema --claim exit 6 claim-commit failed ASSET-PLAN-U3-noema-R13 jobcommit REFUSED path job_instances/ASSET-PLAN-U3-noema-R13.md
+BLOCKED exit 6 ninth consecutive Forward wake, root cause jobcommit.py:51 hardcoded polish L only hq/ on VM, do not work R13, claim nothing landed
+DECIDE picked none, MINIMAL TLDR, actions route 1615 pair + R13 claim/HELD + mechanism fix to leads + 1618 pair
+RUN TLDR deliverable check exit 0 (recorded after run below in push step)
