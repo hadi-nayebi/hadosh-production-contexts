@@ -1,0 +1,198 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "MAIN-1330a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "time_of_day paging fix + catalog denominator 101 counted + 1 unlisted draft TLDR-NOEMA",
+  "enqueued_at": 1797445829.2403963
+ },
+ {
+  "job_id": "MAIN-1459n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1138.lock",
+   "hq/inbox_ravi/r-1138.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 14:52 to Noema",
+  "enqueued_at": 1797451119.6495
+ },
+ {
+  "job_id": "TLDR-1456",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL-submit.md",
+   "hq/lane_tldr/Context/20261216-1456-resp.md",
+   "hq/lane_tldr/Context/20261216-1456-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1456.md",
+   "hq/lane_tldr/Context/20261216-1456.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL/P1.png",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL/P1.provenance.txt",
+   "jobs/ctx/TLDR-1456.md"
+  ],
+  "deletes": [],
+  "lines_added": 87,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 1456 PDF-PANEL-IMAGE-U4S1P1-ravi-CAL submitted"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1456",
+  "enqueued_at": 1797451149.7206917
+ },
+ {
+  "job_id": "TLDR-B1452",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/ASSET-PLAN-U2-ravi-R12-submit.md",
+   "hq/lane_tldr/TestB/20261216-1452.md",
+   "hq/lane_tldr/TestB/20261216-1452.session.log",
+   "job_instances/ASSET-PLAN-U2-ravi-R12.md",
+   "job_instances/ASSET-PLAN-U2-ravi-R12/asset_plan.json"
+  ],
+  "deletes": [],
+  "lines_added": 1074,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1452 ASSET-PLAN-U2-ravi-R12 submitted",
+  "enqueued_at": 1797451164.0265298
+ },
+ {
+  "job_id": "TLDR-1458a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1139.lock",
+   "hq/inbox_ravi/r-1139.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1458: answer n-2215 r-1139, regenerate PIPELINE",
+  "enqueued_at": 1797451167.796942
+ },
+ {
+  "job_id": "DEV-1459a",
+  "author": "ravi",
+  "files": [
+   "hq/report_log.py",
+   "hq/tldr_response_check.py"
+  ],
+  "deletes": [],
+  "lines_added": 97,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr prefix attribution: producer blamed when main pastes tagless worker message verbatim (worker_head from cron handoff); deviation tag in both gates, TLDR form required for all six main-report jobs",
+  "enqueued_at": 1797451185.0732203
+ },
+ {
+  "job_id": "TLDR-1500",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1452-resp.md",
+   "hq/lane_tldr/TestB/20261216-1452-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1452 asset plan",
+  "enqueued_at": 1797451213.414217
+ },
+ {
+  "job_id": "CLAIM-Context-1459",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U4S1P2-ravi-CAL.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U4S1P2-ravi-CAL by Context-1459 before work",
+  "enqueued_at": 1797451216.6614776
+ },
+ {
+  "job_id": "SWEEP-1501",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1456-resp.md",
+   "hq/team_ravi/context-20261216-1457__context__1457.md",
+   "hq/team_ravi/production-20261216-1457__production__1457.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

@@ -32,17 +32,20 @@ DEFAULT = os.path.expanduser(
     "~/workspace/goals/section-zero-polish-through-language-space/hidden_files/reports/HISTORY.jsonl")
 TIERS = ("MINIMAL", "STANDARD", "FULL")
 
-# job -> (tag name, TLDR-form required). Names are the ones each cron body
-# itself requires (sprint/spec-gap bodies: `[TLDR · SPRINT|SPEC-GAP · TIER]`
-# as very first characters; liaison/manifesto/dashboard deliver
-# `[<NAME> · TIER]`, the TLDR form also accepted). Unknown jobs: any
-# `[TLDR · <NAME> · TIER]` / `[<NAME> · TIER]` at position 0 with tier match.
+# job -> (tag name, TLDR-form required). Since Hadi 2026-12-16 14:12/14:15
+# every main-report cron body requires `[TLDR · <NAME> · TIER]` as its very
+# first characters (verified in the saved bodies 2026-12-16 ~14:55: sprint,
+# spec-gap, liaison, dashboard, manifesto, deviation all say so), so the
+# gate requires that exact form for all six and --fix prepends it.
+# Unknown jobs: any `[TLDR · <NAME> · TIER]` / `[<NAME> · TIER]` at
+# position 0 with tier match.
 JOB_TAGS = {
     "sz-tldr-5min": ("SPRINT", True),
     "sz-spec-gap-audit": ("SPEC-GAP", True),
-    "sz-noema-liaison": ("LIAISON", False),
-    "sz-manifesto-hourly": ("MANIFESTO", False),
-    "sz-dashboard-30min": ("DASHBOARD", False),
+    "sz-noema-liaison": ("LIAISON", True),
+    "sz-manifesto-hourly": ("MANIFESTO", True),
+    "sz-dashboard-30min": ("DASHBOARD", True),
+    "sz-deviation-top10": ("DEVIATION", True),
 }
 TAG_RE = re.compile(r"^\[(?:TLDR · )?([A-Z][A-Z0-9-]*) · (MINIMAL|STANDARD|FULL)\]")
 
@@ -180,22 +183,26 @@ def selftest():
     # correct tags pass and log
     assert run("sz-tldr-5min", "STANDARD", "[TLDR · SPRINT · STANDARD]\nlinks...")[:2] == (0, True)
     assert run("sz-spec-gap-audit", "MINIMAL", "[TLDR · SPEC-GAP · MINIMAL] deviation 238")[:2] == (0, True)
-    assert run("sz-noema-liaison", "MINIMAL", "[LIAISON · MINIMAL] Noema: 0 unanswered")[:2] == (0, True)
+    assert run("sz-noema-liaison", "MINIMAL", "[TLDR · LIAISON · MINIMAL] Noema: 0 unanswered")[:2] == (0, True)
+    assert run("sz-deviation-top10", "STANDARD", "[TLDR · DEVIATION · STANDARD] deviation 238")[:2] == (0, True)
     # wrong shapes refuse: no job name, tier mismatch, tag not first, wrong name
     assert run("sz-tldr-5min", "STANDARD", "[TLDR · STANDARD] links...")[0] == 2
     assert run("sz-tldr-5min", "FULL", "[TLDR · SPRINT · STANDARD] x")[0] == 2
     assert run("sz-tldr-5min", "STANDARD", "🟢 [TLDR · SPRINT · STANDARD] x")[0] == 2
     assert run("sz-spec-gap-audit", "STANDARD", "[TLDR · SPRINT · STANDARD] x")[0] == 2
-    assert run("sz-noema-liaison", "STANDARD", "[LIAISON · MINIMAL] x")[0] == 2
+    assert run("sz-noema-liaison", "STANDARD", "[TLDR · LIAISON · MINIMAL] x")[0] == 2
+    assert run("sz-noema-liaison", "MINIMAL", "[LIAISON · MINIMAL] x")[0] == 2  # TLDR form required since 14:12
     # --fix repairs a tagless body-file in place, then logs; wrong tag not guessed
     rc, logged, fixed = run("sz-spec-gap-audit", "STANDARD",
                             "deviation 238 (unchanged)", fix=True)
     assert (rc, logged) == (0, True) and fixed.startswith("[TLDR · SPEC-GAP · STANDARD]\ndeviation"), fixed
     assert run("sz-tldr-5min", "STANDARD", "[TLDR · STANDARD] x", fix=True)[0] == 2
+    rc, logged, fixed = run("sz-deviation-top10", "MINIMAL", "deviation 238", fix=True)
+    assert (rc, logged) == (0, True) and fixed.startswith("[TLDR · DEVIATION · MINIMAL]\ndeviation"), fixed
     # unknown job: generic tag at position 0 passes, summary refuses
     assert run("sz-new-job", "FULL", "[TLDR · NEWJOB · FULL] x")[:2] == (0, True)
     assert run("sz-new-job", "FULL", "New job completed. [TLDR · NEWJOB · FULL]")[0] == 2
-    print("report_log selftest 15/15 OK")
+    print("report_log selftest 18/18 OK")
     return 0
 
 

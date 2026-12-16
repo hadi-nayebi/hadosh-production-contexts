@@ -77,8 +77,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U4S1P2-ravi-CAL
 type_version: 8
-lifecycle: HELD
-held_on: PDF-SEG-DRAFT-U4S1-ravi-CAL,plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/draft.json,plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/briefs/P2.txt,plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/briefs/P2.prompt.txt
+lifecycle: CLAIMED
+held_on: ''
 objective: 'PANEL-IMAGE panel P2 unit-04 S1 from PDF-SEG-DRAFT-U4S1-ravi-CAL; compare to approved U4 page 2 panel P2; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production):
   expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed
   captions under panels), warm illustrated workshop set continuous with Units 1-4, per-panel footer ''Pn · Bnnn · spoken … · frame …''. Scored against that page by a non-maker.'
@@ -110,8 +110,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1459
+claimed_at: '2026-12-16T20:00:16+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -134,8 +134,13 @@ std_min: 12
 history:
 - 2026-12-16T19:13:35+00:00 PLANNED->PENDING minted
 - 2026-12-16T19:14:08+00:00 PENDING->HELD waiting PDF-SEG-DRAFT-U4S1-ravi-CAL,plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/draft.json,plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/briefs/P2.txt,plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL/briefs/P2.prompt.txt
+- 2026-12-16T19:50:53+00:00 HELD->CLAIMABLE inputs ready
+- 2026-12-16T20:00:16+00:00 CLAIMABLE->CLAIMED by Context-1459
 held_since: '2026-12-16T19:14:08+00:00'
 held_count: 1
+kill_at: '2026-12-16T20:10:16+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

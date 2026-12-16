@@ -1,0 +1,20 @@
+session_id: context-worker-20261216-1456-2849
+14:57:00 step 1 RUN read OPS-LANE-TLDR v11 + previous 1450 TLDR (no resp yet, one wake); git fetch muse/sz-jobs
+14:57:01 step 1 EXIT 0 fetch done, 1450 resp absent one wake only
+14:57:06 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1456 --side ravi --claim
+14:57:19 step 2 EXIT 0 lane_wake output in scratch ctx1456-wake.txt
+14:57:26 step 3 RUN read instance + brief/prompt/draft + 6 HISTORY files
+14:57:39 step 3 EXIT 0 instance/brief/prompt/history read; prompt forbids balloons/text, warm workshop single scene; objective balloon/footer is downstream calibration tension
+14:57:43 step 4 RUN media.image_gen verbatim prompt file P1.prompt.txt size 1920x1080
+14:58:12 step 4 EXIT 0 generated 1920x1080 webp viewed: single overhead tray, speedboat+1 orange arrow centre, houseboat right, 2 crossing lines, warm workshop, no text/balloons/collage
+14:58:12 step 5 RUN convert to P1.png + write provenance + submit note
+14:58:14 step 5 EXIT 0 P1.png provenance submit note written
+14:58:25 step 6 RUN 3 deliverable checks verbatim from instance
+14:58:28 step 6 EXIT 0 checks run
+14:58:32 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U4S1P1-ravi-CAL --output plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL/P1.png
+14:58:32 step 7 EXIT 0 seal done
+14:58:52 DECIDE generate verbatim prompt (warm workshop, no balloons) over objective/skill wording; balloons/footer are downstream, flag calibration tension as finding
+14:58:52 step 8 RUN write TLDR 20261216-1456.md
+14:58:52 step 8 EXIT 0 TLDR written
+14:59:07 step 9 RUN python3 plans/context/jobcommit.py TLDR-1456 "Context 1456 PDF-PANEL-IMAGE-U4S1P1-ravi-CAL submitted" --files instance P1.png provenance submit-note TLDR session-log --author ravi
+14:59:09 step 9 EXIT 0 jobcommit queued TLDR-1456

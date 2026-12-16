@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U4S1P1-ravi-CAL
+result: P1.png 1920x1080 single full-frame overhead warm workshop tray, speedboat model centre with one orange-brown arrow, houseboat token at right edge, two plain crossing direction lines, warm lamplight/shelves at edges, no text/letters/numbers/balloons/captions/collage split seen; provenance prompt_sha/image_sha bound; calibration note: prompt forbids balloons/footer (downstream lettering), objective describes approved-page kind incl balloons/footer - scored by non-maker against U4 p2

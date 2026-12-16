@@ -1,0 +1,47 @@
+session_id: 7c78b6dc-8e23-4c22-ace3-1ef68c901e2c
+14:54:17 step 1 RUN date/ls TestB + read OPS-LANE-TLDR v11
+14:54:17 step 1 EXIT 0 stamp scheduled 1452, previous TLDR 1446 unanswered (one wake)
+DECIDE use scheduled stamp 20261216-1452, worker TestB-1452, jobcommit TLDR-B1452; previous response missing one wake only, claim allowed
+14:54:17 step 2 RUN cat 20261216-1446.md + session.log
+14:54:17 step 2 EXIT 0 picked PDF-LEGIBILITY-U2-ravi-CAL3 submitted, resp pending
+14:54:23 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%h %ci %s' FETCH_HEAD
+14:54:24 step 3 EXIT 0 fresh head above
+14:54:32 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1452 --side ravi --claim
+14:54:44 step 4 EXIT 0 see wake output
+14:54:52 step 5 RUN sed wake.txt history+type sections; ls instance
+14:54:52 step 5 EXIT 0 instance front matter read
+14:54:56 step 6 RUN sed instance rest + wake type steps 671-710
+14:54:56 step 6 EXIT 0 fills+steps read
+14:55:13 step 7 RUN read history files R11/R10/1411log/1443resp/1443/_later + claimed_head grep + registry + transcript
+14:55:13 step 7 EXIT 0 history+inputs read
+14:55:24 step 8 RUN grep claimed_head R10/R11 + 1443 session log claimed_head steps + sha256 sources + git hash-object sources
+14:55:24 step 8 EXIT 0 sha prefixes match fills
+14:55:30 step 9 RUN pdftoppm unit-02 APPROVED 400px + contact sheets 4x2
+14:55:34 step 9 EXIT 0 16 pages rendered
+14:55:54 step 10 RUN pdftotext layout pages 2-6 + R11 cites/empty summary
+14:55:54 step 10 EXIT 0 panel convention read
+14:56:09 step 11 RUN pdftoppm pages 2-6 at 1100px for panel walk
+14:56:17 step 11 EXIT 0
+14:56:49 step 12 RUN pdftoppm pages 7-10 written description + grep standards V6/A3 + asset type producers
+14:56:52 step 12 EXIT 0
+14:57:07 step 13 RUN pdftoppm page 11 P23-P26 description
+14:57:08 step 13 EXIT 0
+14:57:47 step 14 RUN python R10 medium/producer combos + plan_check --help head
+14:57:47 step 14 EXIT 0
+DECIDE slot map spatial .1 TL .2 TR .3 BL .4 BR, stacked column frames share slot; p1 score-page, p7-p16 appendix, no blank collage slot, no audio row A3 shutter beats outside B009-B020
+14:57:56 step 15 RUN cat R11 submit note + git rev-parse FETCH_HEAD
+14:57:56 step 15 EXIT 0
+14:58:02 step 16 RUN git log FETCH_HEAD find 998cf0c4b full sha + ancestry vs claim
+14:58:03 step 16 EXIT 0
+14:58:33 step 17 RUN python3 build asset_plan.json + submit note + insert claimed_head 998cf0c4
+14:58:33 step 17 EXIT 0 plan+note+claimed_head written
+14:58:40 step 18 RUN plan_check deliverable verbatim + asset_checks note verbatim
+14:58:40 step 18 EXIT 0 checks run, exits above
+14:58:51 step 19 RUN SZ_GIT_ROOT=repo plan_check verbatim retry
+14:58:52 step 19 EXIT 0 retry run, exit above
+14:58:58 step 20 RUN python3 plans/core/jobs/jobs.py seal ASSET-PLAN-U2-ravi-R12 --output asset_plan.json
+14:58:58 step 20 EXIT 0 seal
+14:59:17 step 21 RUN write TLDR 20261216-1452.md
+14:59:17 step 21 EXIT 0 TLDR written
+14:59:23 step 22 RUN python3 plans/context/jobcommit.py TLDR-B1452 TestB 1452 ASSET-PLAN-U2-ravi-R12 submitted --files instance plan note TLDR log --author ravi
+14:59:24 step 22 EXIT 0 jobcommit queued TLDR-B1452

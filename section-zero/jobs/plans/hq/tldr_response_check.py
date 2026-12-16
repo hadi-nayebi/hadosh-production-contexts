@@ -16,6 +16,18 @@ Usage (db tool has a 3 s statement limit, so a seq floor is required, like time_
 A "delivery turn" = one developer item from scheduler.cron (job_id parsed) plus every assistant
 message_text item after it until the next trigger (user message or another cron/subagent/background handoff).
 
+Attribution (sprint 14:47, 2026-12-16): a missing prefix is the PRODUCER's fault when main
+pasted the worker's message verbatim -- the checker used to flag main for that. The cron
+handoff record carries the producer text verbatim between <worker_message>...</worker_message>
+(verified in agent.context_items, e.g. seq 30267 sprint tagless vs 30232 liaison tagged), so
+sql() extracts its first 400 chars as worker_head and judge() attributes: worker tagless +
+reply opening matches worker opening -> producer blamed, main clean; worker correctly tagged
++ delivered untagged -> main dropped/altered it; worker tagless + reply does not match ->
+both (producer tagless, main summarised instead of pasting). Pages saved before this change
+have no worker_head: the miss then names the producer job as prefix owner, unattributed.
+Only the prefix is attributed: worker_message also carries an Artifacts list main legitimately
+omits, and the canonical body-file is not in this record, so body fidelity is not judged here.
+
 Extension (Hadi 2026-12-16 14:18 + 14:23: every decision main makes reaches Noema the same turn; main had
 cited `noema: r-1108` on responses whose decisions came AFTER r-1108 was written = false citation).
 For deliveries at/after RULES_FROM (14:18:07, when `noema:` became required):
@@ -65,7 +77,11 @@ def sql(since, seq, page):
         "CASE WHEN strpos(coalesce(text_content,''), '[TLDR') > 0 THEN 1 ELSE 0 END AS has_tldr, "
         "CASE WHEN strpos(coalesce(text_content,''), '[RAVI →') > 0 THEN "
         "left(regexp_replace(substr(text_content, strpos(text_content, '[RAVI →')), '\\s+', ' ', 'g'), 900) "
-        "ELSE '' END AS ravi_line "
+        "ELSE '' END AS ravi_line, "
+        # producer text from the cron handoff, for prefix attribution (14:47);
+        # split_part yields '' when the markers are absent (assistant rows)
+        "left(regexp_replace(split_part(split_part(coalesce(text_content,''), '<worker_message>', 2), "
+        "'</worker_message>', 1), '\\s+', ' ', 'g'), 400) AS worker_head "
         f"FROM agent.context_items WHERE agent_id='{AGENT}' AND seq >= {seq} AND created_at >= '{utc(since)}' "
         "AND item_kind::text='message_text' AND (role::text IN ('user','assistant') OR "
         f"(role::text='developer' AND message_source IN ({src}))) "
@@ -106,7 +122,9 @@ def turns(rows):
             if cur:
                 out.append(cur)
             cur = {"job": r.get("job") if r.get("src") == "scheduler.cron" else None,
-                   "at": r.get("at_est"), "replies": []} if r.get("src") == "scheduler.cron" else None
+                   "at": r.get("at_est"), "replies": [],
+                   "worker_head": (r.get("worker_head") or "").strip()} \
+                if r.get("src") == "scheduler.cron" else None
             continue
         if cur is not None and r["r"] == "assistant":
             cur["replies"].append(r)
@@ -207,7 +225,7 @@ def judge_shares(rows):
 JOB_TAG_NAMES = {  # job_id -> tag name its body requires (report_log.JOB_TAGS)
     "sz-tldr-5min": "SPRINT", "sz-spec-gap-audit": "SPEC-GAP",
     "sz-noema-liaison": "LIAISON", "sz-manifesto-hourly": "MANIFESTO",
-    "sz-dashboard-30min": "DASHBOARD",
+    "sz-dashboard-30min": "DASHBOARD", "sz-deviation-top10": "DEVIATION",
 }
 TAG_START_RE = re.compile(r"^\[(?:TLDR · )?([A-Z][A-Z0-9-]*) · (?:MINIMAL|STANDARD|FULL)\]")
 
@@ -226,6 +244,41 @@ def prefixed_ok(t):
     return False
 
 
+def _common_prefix(a, b):
+    n = 0
+    for x, y in zip(a, b):
+        if x != y:
+            break
+        n += 1
+    return n
+
+
+def prefix_miss(t):
+    """Attribution for a delivery that does not start with its job's tag.
+    The prefix is produced by the cron worker and pasted by main, so blame
+    follows the evidence in worker_head (sprint 14:47): main pasting a
+    tagless worker message verbatim is the producer's miss, not main's."""
+    job = t.get("job") or "?"
+    worker = _norm(t.get("worker_head"))
+    if not worker:
+        return (f"no [TLDR prefix (prefix owner: producer {job}; "
+                f"no worker_message in record, paste unattributed)")
+    want = JOB_TAG_NAMES.get(job)
+    m = TAG_START_RE.match(worker)
+    if m and (want is None or m.group(1) == want):
+        return (f"main dropped/altered prefix: producer {job} delivered "
+                f"{m.group(0)}, main's paste does not start with it")
+    # worker delivered tagless: did main paste it verbatim? Compare openings
+    # (reply head is 160 chars, worker_head 400; a shared opening of >=60
+    # chars, or >=80% of the shorter opening, is a verbatim paste).
+    for x in t["replies"]:
+        head = _norm(x.get("head"))
+        if head and _common_prefix(head, worker) >= min(60, 0.8 * min(len(head), len(worker))):
+            return f"producer {job} delivered without prefix; main pasted verbatim"
+    return (f"producer {job} delivered without prefix and main did not paste "
+            f"verbatim (summarised/altered)")
+
+
 def judge(t):
     prefixed = prefixed_ok(t)
     ravi = [x.get("ravi_line") or "" for x in t["replies"] if x.get("ravi_line")]
@@ -234,8 +287,8 @@ def judge(t):
     miss = []
     if not replied:
         miss.append("no reply (silent/nothing_to_do)")
-    if not prefixed:
-        miss.append("no [TLDR prefix")
+    if not prefixed and replied:
+        miss.append(prefix_miss(t))
     if not did:
         miss.append("no [RAVI → JOB] did: line" if not ravi else "RAVI line without did:")
     return prefixed, did, miss
@@ -283,7 +336,7 @@ def selftest():
     ]
     got = {t["job"]: judge(t)[2] for t in turns(rows)}
     assert got["ok"] == [] and got["none_ok"] == [], got
-    assert got["noprefix"] == ["no [TLDR prefix"], got
+    assert len(got["noprefix"]) == 1 and "prefix owner: producer noprefix" in got["noprefix"][0], got
     assert got["noresp"] == ["no [RAVI → JOB] did: line"], got
     assert got["nodid"] == ["RAVI line without did:"], got
     assert "no reply (silent/nothing_to_do)" in got["silent"], got
@@ -298,6 +351,7 @@ def selftest():
             assert check([p2]) == 0
     q = sql("2026-12-16T08:00", 28848, 1)
     assert "OFFSET 200" in q and "2026-12-16 13:00:00+00" in q and "seq >= 28848" in q, q
+    assert "<worker_message>" in q and "worker_head" in q, q  # attribution evidence extracted
     # --- extension plants (Hadi 14:18/14:23) ---
     T = "2026-12-16 "
     notes = {"200": (_est(T + "14:20:00"), "old note about sprint"),
@@ -344,7 +398,25 @@ def selftest():
     assert prefixed_ok(turn("sz-tldr-5min", "[TLDR · SPRINT · STANDARD] links"))                # 22 exact tag passes
     assert prefixed_ok(turn("sz-noema-liaison", "[LIAISON · MINIMAL] Noema: 0"))                # 23 main-chat form passes
     assert not prefixed_ok(turn("sz-spec-gap-audit", "[TLDR · SPRINT · STANDARD] x"))           # 24 wrong job's tag
-    print("selftest 24/24 OK")
+    # --- attribution plants (sprint 14:47: main pasted verbatim, checker blamed main) ---
+    def aturn(job, worker, head):
+        return {"job": job, "at": "t", "worker_head": worker,
+                "replies": [{"head": head, "has_tldr": int("[TLDR" in head),
+                             "ravi_line": "[RAVI → X] did: y"}]}
+    tagless = "Sprint 14:51 completed. Materials: claim ledger fix queued, no session errors."
+    m25 = judge(aturn("sz-tldr-5min", tagless, tagless))[2]
+    assert m25 == ["producer sz-tldr-5min delivered without prefix; main pasted verbatim"], m25  # 25 producer blamed, main clean
+    m26 = judge(aturn("sz-tldr-5min", "[TLDR · SPRINT · STANDARD] links, stars 25",
+                      "Sprint done, stars 25, links in report"))[2]
+    assert len(m26) == 1 and m26[0].startswith("main dropped/altered prefix"), m26               # 26 main alters tagged report: main blamed
+    assert judge(aturn("sz-tldr-5min", "[TLDR · SPRINT · STANDARD] links",
+                       "[TLDR · SPRINT · STANDARD] links"))[2] == []                             # 27 correct tag: clean
+    m28 = judge(aturn("sz-spec-gap-audit", "Spec-gap audit 14:36 run completed. Deviation 238.",
+                      "Deviation is 238, unchanged, chart attached"))[2]
+    assert len(m28) == 1 and "did not paste verbatim" in m28[0], m28                             # 28 tagless + summarised: both named
+    m29 = judge(aturn("sz-deviation-top10", "", "Deviation round done"))[2]
+    assert len(m29) == 1 and "prefix owner: producer sz-deviation-top10" in m29[0], m29          # 29 no evidence: producer named owner
+    print("selftest 29/29 OK")
 
 
 if __name__ == "__main__":
