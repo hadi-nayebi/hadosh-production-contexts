@@ -1,0 +1,7 @@
+session_id: execute-0211-worker
+RUN sync head f07a6802322ed1e369d54bff9f7a1fb1091d591e fetch 33 exit 0; extra hq_append/HQ/team_post present
+DECIDE types at head OPS-LANE-TLDR v10 OPS-LANE-RESPOND v6 match body; prev 0201 resp present accept, proceed
+RUN lane_wake --lane Execute --worker Execute-0211 --side noema --claim exit 3 NONE claimable; open own none; review-instead suggestion PDF-SEG-DRAFT-U6S1-noema-R2 not picked (builder lane, CLAIMABLE side:noema only)
+DECIDE picked none this wake; no mint, no side:ravi pick, no resp written by worker
+RUN OPS-LANE-TLDR v10 deliverable checks 1+2 exit 0 (fills report_file=plans/hq/lane_tldr/Execute/20261216-0211.md lane=Execute); TLDR counts 1/1 per picked-none shape
+RUN seal commit TLDR-0211 TLDR+session log via git-data blob API force=False, readback byte-identical at remote head
