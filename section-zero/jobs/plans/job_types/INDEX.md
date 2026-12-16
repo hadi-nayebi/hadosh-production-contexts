@@ -7,7 +7,7 @@ Do not edit by hand. Rebuild: `python3 build_index.py`. Check: `python3 build_in
 
 **By owner (writer):** Noema 52 · Ravi 46
 
-**Verdict now:** accept 84 · problems 9 · stale 5  ·  **Kind:** atomic 91 · composite 7
+**Verdict now:** accept 84 · problems 4 · stale 10  ·  **Kind:** atomic 91 · composite 7
 
 Verdict = latest review by the assigned reviewer: accept, problems, or stale (it reviewed an older version).
 Later = parked DO LATER findings in `_later/<TYPE>.md`.
@@ -25,11 +25,11 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [UNIT-PDF](pdf/UNIT-PDF.md) | Grow one unit's storyboard PDF from locked transcript to Hadi's 100 | Ravi | Noema | composite | 10 | transcript->PDF | unit | 10 | accept (r9) | 4 |
 | [PDF-SEGMENT](pdf/PDF-SEGMENT.md) | Split a unit's locked transcript into scene-sized segments | Ravi | Noema | atomic | 9 | transcript->PDF | segment | 15 | stale (r15) | 0 |
 | [PDF-SEG-CONTEXT](pdf/PDF-SEG-CONTEXT.md) | Segment context pack | Noema | Ravi | atomic | 7 | transcript->PDF | segment | 8 | accept (r8) | 0 |
-| [PDF-SEG-DRAFT](pdf/PDF-SEG-DRAFT.md) | Segment draft layout+balloons+effects | Noema | Ravi | atomic | 9 | transcript->PDF | segment | 7 | problems (r8) | 0 |
+| [PDF-SEG-DRAFT](pdf/PDF-SEG-DRAFT.md) | Segment draft layout+balloons+effects | Noema | Ravi | atomic | 9 | transcript->PDF | segment | 7 | stale (r7) | 0 |
 | [PDF-PANEL-IMAGE](pdf/PDF-PANEL-IMAGE.md) | One generated panel image | Noema | Ravi | atomic | 4 | transcript->PDF | segment | 7 | problems (r7) | 0 |
-| [PDF-SEG-IMAGE](pdf/PDF-SEG-IMAGE.md) | Place panels and letter balloons | Noema | Ravi | atomic | 6 | transcript->PDF | segment | 8 | problems (r9) | 1 |
+| [PDF-SEG-IMAGE](pdf/PDF-SEG-IMAGE.md) | Place panels and letter balloons | Noema | Ravi | atomic | 6 | transcript->PDF | segment | 8 | stale (r8) | 1 |
 | [PDF-ASSEMBLE](pdf/PDF-ASSEMBLE.md) | Assemble unit PDF | Noema | Ravi | atomic | 8 | transcript->PDF | unit | 8 | accept (r9) | 2 |
-| [PDF-LEGIBILITY](pdf/PDF-LEGIBILITY.md) | Legibility proof phone size | Noema | Ravi | atomic | 5 | transcript->PDF | unit | 7 | problems (r8) | 1 |
+| [PDF-LEGIBILITY](pdf/PDF-LEGIBILITY.md) | Legibility proof phone size | Noema | Ravi | atomic | 5 | transcript->PDF | unit | 7 | stale (r7) | 1 |
 | [PDF-RAISE10](pdf/PDF-RAISE10.md) | Review-edit a unit PDF to raise its honest score by about 10 | Ravi | Noema | atomic | 10 | transcript->PDF | unit | 8 | stale (r9) | 2 |
 | [PDF-FRESH-CHECK](pdf/PDF-FRESH-CHECK.md) | Independently score one exact PDF sha against the standards | Ravi | Noema | atomic | 10 | review | unit | 9 | accept (r10) | 3 |
 | [PDF-STAMP80](pdf/PDF-STAMP80.md) | Bring an honest-80 unit PDF to Hadi and record his stamp | Ravi | Noema | atomic | 6 | review | unit | 10 | accept (r10) | 0 |
@@ -82,10 +82,10 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [AUD-EDIT](asset/AUD-EDIT.md) | Edit one audio asset: trim, bar-edit/loop (music only), loudness-match | Noema | Ravi | atomic | 7 | assets->assets | beat | 4 | accept (r6) | 1 |
 | [AUD-EAR-VERDICT](asset/AUD-EAR-VERDICT.md) | Final-run ear check of one beat's audio: keep or swap, never a hold | Ravi | Noema | atomic | 10 | review | beat | 7 | accept (r7) | 0 |
 | [IMG-GENERATE](asset/IMG-GENERATE.md) | Generate one image for one planned asset from the stable prompt | Ravi | Noema | atomic | 14 | PDF->assets | scene | 14 | accept (r12) | 4 |
-| [IMG-EDIT](asset/IMG-EDIT.md) | Edit one image: cutout, cleanup, or crop (one named operation) | Noema | Ravi | atomic | 7 | assets->assets | scene | 6 | problems (r7) | 2 |
+| [IMG-EDIT](asset/IMG-EDIT.md) | Edit one image: cutout, cleanup, or crop (one named operation) | Noema | Ravi | atomic | 7 | assets->assets | scene | 7 | stale (r7) | 2 |
 | [IMG-FIND](asset/IMG-FIND.md) | Find one licensed existing image for one planned asset | Ravi | Noema | atomic | 14 | PDF->assets | scene | 10 | accept (r11) | 0 |
 | [VID-BLENDER-RENDER](asset/VID-BLENDER-RENDER.md) | Render one approved Blender scene setup to a clip | Ravi | Noema | atomic | 12 | PDF->assets | scene | 9 | accept (r9) | 6 |
-| [VID-FIND](asset/VID-FIND.md) | Find and licence one footage clip | Noema | Ravi | atomic | 10 | PDF->assets | none | 6 | problems (r7) | 0 |
+| [VID-FIND](asset/VID-FIND.md) | Find and licence one footage clip | Noema | Ravi | atomic | 10 | PDF->assets | none | 7 | stale (r7) | 0 |
 | [VID-EDIT](asset/VID-EDIT.md) | Cut one video clip to the planned in/out and size | Ravi | Noema | atomic | 13 | PDF->assets | scene | 9 | accept (r10) | 1 |
 | [BL-MODEL](asset/BL-MODEL.md) | Model geometry of one object (no rig) | Noema | Ravi | atomic | 10 | PDF->assets | scene | 6 | accept (r8) | 1 |
 | [BL-MATERIAL](asset/BL-MATERIAL.md) | Surface material of one registered object | Noema | Ravi | atomic | 10 | PDF->assets | scene | 5 | accept (r7) | 1 |
