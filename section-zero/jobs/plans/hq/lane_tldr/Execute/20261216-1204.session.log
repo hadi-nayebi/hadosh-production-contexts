@@ -1,0 +1,7 @@
+session_id: exec-1204-837d3a7c8222
+RUN refresh.py compare-fetch 8f9a12fd9a1c..d8fb77c34c5e exit 0 (head d8fb77c34c5e149dc372da16fff69326b8848657)
+DECIDE fresh OPS-LANE-TLDR v11 over body v10, OPS-LANE-RESPOND v9, lanes.noema.yaml Execute=builder
+RUN census job_instances exit 0 (319 DONE 11 SUBMITTED 2 CLAIMED 1 CLAIMABLE side:ravi 8 HELD 13 INVALIDATED 6 REJECTED 1 BLOCKED); five sync-set files present
+DECIDE previous 1200 resp present, 1152 resp present, no missing-response block, claiming allowed
+RUN python3 plans/core/jobs/lane_wake.py --lane Execute --worker Execute-1204 --side noema --claim exit 3 NONE claimable, review-instead 5 SUBMITTED
+RUN OPS-LANE-TLDR v11 deliverable 1 check on 20261216-1204.md exit 0
