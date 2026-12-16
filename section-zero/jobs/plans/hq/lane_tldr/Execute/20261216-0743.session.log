@@ -1,0 +1,12 @@
+session_id: execute-0743-a6cd1d2f5b8a473a
+RUN sync head bca56eb07270e3388850dcd21ee2677e8d92d7aa fetch 463 exit 0
+DECIDE fresh OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes Execute=builder; 0710 resp present pick allowed; five sync-set files present
+RUN lane_wake --lane Execute --worker Execute-0743 --side noema --claim exit 0 claimed PDF-PANEL-IMAGE-U11S2P6-noema-PROD kill 08:04 EST
+RUN history files read (U10S2P10/U10S2P8 DONE, TestB 0727/0727-resp/0728, _later/PDF-PANEL-IMAGE) exit 0
+DECIDE same P6 re-picked on unchanged pinned prompt after 0710 BLOCKED; run verbatim, retry once if split, never re-prompt
+RUN media.image_gen gen1 id 447283e9-49ce-439e-8189-0733bdd96ae8 exit 0 pixels triptych+bottom strip split
+RUN media.image_gen gen2 id 4476ccbf-a94a-49cd-a80d-c982f566955a exit 0 pixels framed sub-panels+top-right inset split
+BLOCKED step 2 prompt input collage-split 2/2 this wake, 4/4 across wakes
+RUN convert gen2 to P6.png 1920x1080 + provenance + submit note exit 0
+RUN jobs.py state BLOCKED --note step2 exit 0
+RUN instance deliverable checks image/provenance/hq_note exit 0/0/0
