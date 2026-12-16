@@ -253,3 +253,18 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "When the 10 gaps are completed you always have to add 10 gaps… all the gaps that you're focusing on should always be 10 until it finishes… The five hours shouldn't be arbitrary it should be based on how long it takes to finish the existing gaps in the order that they matter" 15:02
   - where: plan/deviation_refill.py + sz-tldr-5min refill check + sz-deviation-top10 re-rank band
   - prove: `deviation_refill.py selftest 7/7; status focus==10; a real close event refills same wake`
+
+## IMAGE
+
+- **R-54** Image judged on three separate axes, never averaged: composition and arrangement/overlay against the approved composite, aesthetic cohesion against single-image generation; consistency comes from reused overlays, target is a third layer combining both
+  - Hadi: "you have to understand what is a composition problem, what is a arrangement problem, what is a aesthetic and visual quality problem and inherit those. rather than trying to make everything copy the other thing" 16:14
+  - where: plan/calibration/panel-image/STANDARD_THREE_AXES.md -> PANEL-IMAGE/SEG-IMAGE skill + CAL scoring
+  - prove: `CAL score file carries 3 separate axis scores; no averaged verdict`
+- **R-55** Layer roles: PDF is the early reference and asset source, never updated to match assets; consistency is completed at the asset layer (objects extracted, recreated once, composited back via JSON); PDF panels judged on composition and extractability, not cross-panel drift
+  - Hadi: "when we are making the PDF we are trying to make it as consistent as possible but the image asset creation that is when that becomes complete and ends up in the video through JSON layer" 16:19
+  - where: STANDARD_THREE_AXES.md layer scope -> PANEL-IMAGE/SEG-IMAGE CAL axes + ASSET-PLAN
+  - prove: `PDF CAL fails cite composition/extractability only; drift rows land in ASSET-PLAN`
+- **R-56** Each PDF panel is one generated image with text/notes overlaid in the approved composition style, no collage/screenshot panel art; asset layer flags inconsistency and makes independent assets (background once; consistency/motion objects); approved U1-U5 art may be re-made as single images, pulled back to ~80 for re-stamp, pilot first
+  - Hadi: "the whole image should be a generated image so that it is aesthetically clean… text can be overlaid… asset creations layers core responsibilities to reduce the inconsistencies… you can improve the approved ones and replace their images with a generated single generated image" 16:24
+  - where: PDF-PANEL-IMAGE v-next + ASSET-PLAN inconsistency-flag rows + approved-remake pilot
+  - prove: `type text requires single generated image + overlay; ASSET-PLAN rows carry reason consistency|motion; pilot page shown at ~80`

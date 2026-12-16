@@ -1,0 +1,20 @@
+session_id: 993e3dc2-5339-44bf-890d-c3f26327c0fc
+16:38:28 step 1 RUN pwd; ls OPS-LANE-TLDR.md; date; uuidgen
+16:38:28 step 1 EXIT 0 polish dir, type present, stamp 20261216-1638, session id minted
+16:38:35 step 2 RUN ls -t plans/hq/lane_tldr/Context/ | head -30; cat plans/job_types/ops/OPS-LANE-TLDR.md
+16:38:35 step 2 EXIT 0 OPS-LANE-TLDR v11 read; prev TLDR 1635, prev resp 1632 (one wake unanswered, not >1)
+16:38:52 step 3 RUN cat 1635 TLDR + 1632 resp
+16:38:52 step 3 EXIT 0 prev picked none exit4 repeat; resp1632 accept
+16:38:52 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+16:38:58 step 4 EXIT 0 fresh head 632a70690
+16:38:58 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1638 --side ravi --claim
+16:39:35 step 5 EXIT 4 NONE claimable, 19 SKIPPED side noema != ravi, killed none running none blocked none, review-instead PDF-FRESH-CHECK-U10-ravi-R2-V11
+16:39:35 DECIDE picked none per OPS-LANE-TLDR exit4, stop, stamps none/none, finding repeat empty ravi queue
+16:39:51 step 6 RUN cat plans/hq/lane_tldr/Context/20261216-1635.session.log
+16:39:51 step 6 EXIT 0 prior picked-none shape/commit method confirmed
+16:39:51 step 7 RUN write plans/hq/lane_tldr/Context/20261216-1638.md
+16:39:51 step 7 EXIT 0 TLDR written
+16:40:00 step 8 RUN python3 shape check picked-none TLDR 1638
+16:40:00 step 8 EXIT 0 picked-none shape ok
+16:40:03 step 9 RUN python3 plans/context/jobcommit.py TLDR-1638 "Context 1638 picked none exit4" --files plans/hq/lane_tldr/Context/20261216-1638.md plans/hq/lane_tldr/Context/20261216-1638.session.log --author ravi
+16:40:06 step 9 EXIT 0 QUEUED TLDR-1638 depth 3

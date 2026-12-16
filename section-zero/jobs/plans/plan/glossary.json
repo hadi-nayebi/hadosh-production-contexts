@@ -142,7 +142,7 @@
    "source": "Hadi 2026-12-16 13:21",
    "where": "style_library contrast PNG + STYLE_PAIRS.md",
    "status": "DESCRIBED-ONLY",
-   "evidence": "R-12 DESCRIBED-ONLY: drafts/style_library/STYLE_PAIRS.md + contrast png in git; nothing injects the pair at pickup | was: draft only; picker injector inj_style not built",
+   "evidence": "R-12 DESCRIBED-ONLY: drafts/style_library/STYLE_PAIRS.md + contrast png in git; nothing injects the pair at pickup | was: draft only; picker injector inj_style not built; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
    "aliases": "",
    "id": "C012",
    "spec_rules": [
@@ -152,7 +152,7 @@
    "spec_prove": {
     "R-12": "pair injected for U1-U14 jobs"
    },
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:39"
   },
   {
    "term": "Material progression",
@@ -222,10 +222,10 @@
    "source": "Hadi 2026-12-14 14:56",
    "where": "unit-06 feedback; asset line",
    "status": "DESCRIBED-ONLY",
-   "evidence": "asset parked plan-first; look still Hadi's open pick",
+   "evidence": "asset parked plan-first; look still Hadi's open pick; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
    "aliases": "",
    "id": "C018",
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:39"
   },
   {
    "term": "Concept sphere",
@@ -451,10 +451,10 @@
    "source": "Hadi 2026-12-11 21:29",
    "where": "unit variants[]",
    "status": "DESCRIBED-ONLY",
-   "evidence": "AB_MODEL written; no variant in any unit file",
+   "evidence": "AB_MODEL written; no variant in any unit file; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
    "aliases": "",
    "id": "C037",
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:39"
   },
   {
    "term": "A/B unit = scene",
@@ -476,10 +476,10 @@
    "source": "Hadi 2026-12-11 22:23",
    "where": "player",
    "status": "DESCRIBED-ONLY",
-   "evidence": "not in live player",
+   "evidence": "not in live player; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
    "aliases": "",
    "id": "C039",
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:39"
   },
   {
    "term": "Unit transition",
@@ -609,10 +609,10 @@
    "source": "decided 2026-12-15 01:08",
    "where": "context/video.json",
    "status": "DESCRIBED-ONLY",
-   "evidence": "no video.json in git; VIDEO-CREATE never ran",
+   "evidence": "no video.json in git; VIDEO-CREATE never ran; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
    "aliases": "",
    "id": "C050",
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:39"
   },
   {
    "term": "Unit file (unit-NN.json)",
@@ -802,10 +802,10 @@
    "source": "D20",
    "where": "AB types",
    "status": "DESCRIBED-ONLY",
-   "evidence": "no variant ever built",
+   "evidence": "no variant ever built; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
    "aliases": "",
    "id": "C066",
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:40"
   },
   {
    "term": "Visible choice",
@@ -1016,10 +1016,10 @@
    "source": "run finding 12-16",
    "where": "decision",
    "status": "DESCRIBED-ONLY",
-   "evidence": "undecided (r-1066)",
+   "evidence": "undecided (r-1066); rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
    "aliases": "",
    "id": "C083",
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:40"
   },
   {
    "term": "Caption font pin",
@@ -1125,10 +1125,10 @@
    "source": "catalog",
    "where": "context/assets/registry.json",
    "status": "DESCRIBED-ONLY",
-   "evidence": "registry empty; ASSET-ADOPT blocked on design",
+   "evidence": "registry empty; ASSET-ADOPT blocked on design; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
    "aliases": "",
    "id": "C092",
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:40"
   },
   {
    "term": "Asset plan",
@@ -1797,7 +1797,7 @@
    "source": "Hadi 2026-12-15 23:28",
    "where": "sprint mints",
    "status": "DESCRIBED-ONLY",
-   "evidence": "R-08 DESCRIBED-ONLY: sprint-body prose only; no mint check found | was: U7–U14 rounds",
+   "evidence": "R-08 DESCRIBED-ONLY: sprint-body prose only; no mint check found | was: U7–U14 rounds; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
    "aliases": "",
    "id": "C143",
    "spec_rules": [
@@ -1807,7 +1807,7 @@
    "spec_prove": {
     "R-08": "consecutive rounds' input_sha differ"
    },
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:40"
   },
   {
    "term": "Test output is real film material",
@@ -2010,7 +2010,7 @@
    "source": "Hadi 04:10",
    "where": "pipeline.py",
    "status": "DESCRIBED-ONLY",
-   "evidence": "R-06 DESCRIBED-ONLY: pipeline.py:160 says rank 'set at mint planning'; unlocks never computed | was: list exists; unlock counts null",
+   "evidence": "R-06 DESCRIBED-ONLY: pipeline.py:160 says rank 'set at mint planning'; unlocks never computed | was: list exists; unlock counts null; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
    "aliases": "",
    "id": "C156",
    "spec_rules": [
@@ -2020,7 +2020,7 @@
    "spec_prove": {
     "R-06": "pipeline.json next[].unlocks not null"
    },
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:40"
   },
   {
    "term": "Two flows",
@@ -2393,7 +2393,7 @@
    "source": "Hadi 2026-12-14 14:15",
    "where": "STAMP80",
    "status": "DESCRIBED-ONLY",
-   "evidence": "R-50 DESCRIBED-ONLY: no gate found | was: rule followed",
+   "evidence": "R-50 DESCRIBED-ONLY: no gate found | was: rule followed; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
    "aliases": "",
    "id": "C181",
    "spec_rules": [
@@ -2403,7 +2403,7 @@
    "spec_prove": {
     "R-50": "no U7+ image in Hadi report before U6 stamp"
    },
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:40"
   },
   {
    "term": "Ad-hoc job",
@@ -2902,7 +2902,7 @@
    "source": "Hadi 2026-12-16 12:50",
    "where": "dashboard",
    "status": "DESCRIBED-ONLY",
-   "evidence": "R-46 DESCRIBED-ONLY: AGENTS prose; no repeat detector | was: applied to Noema staleness; no general gate",
+   "evidence": "R-46 DESCRIBED-ONLY: AGENTS prose; no repeat detector | was: applied to Noema staleness; no general gate; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
    "aliases": "",
    "id": "C219",
    "spec_rules": [
@@ -2912,7 +2912,7 @@
    "spec_prove": {
     "R-46": "same RED twice -> fail"
    },
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:40"
   },
   {
    "term": "Objectively wrong = removed everywhere",
@@ -2958,10 +2958,10 @@
    "source": "Hadi 2026-12-14 23:35",
    "where": "plan/multi-day-plan-draft.md",
    "status": "DESCRIBED-ONLY",
-   "evidence": "draft; no Hadi yes",
+   "evidence": "draft; no Hadi yes; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
    "aliases": "",
    "id": "C223",
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:40"
   },
   {
    "term": "Plan first, assets after",
@@ -2983,10 +2983,10 @@
    "source": "Hadi 23:51",
    "where": "plan target",
    "status": "DESCRIBED-ONLY",
-   "evidence": "not measured end to end",
+   "evidence": "not measured end to end; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
    "aliases": "",
    "id": "C225",
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:40"
   },
   {
    "term": "10-hour push",
@@ -3432,7 +3432,7 @@
    "source": "Hadi 2026-12-16 00:19",
    "where": "DESIGN_LOG.md",
    "status": "DESCRIBED-ONLY",
-   "evidence": "R-43 DESCRIBED-ONLY: prose; D28-D33 OPEN, rows duplicated | was: log exists; several rows BUILT-SOLO/OPEN",
+   "evidence": "R-43 DESCRIBED-ONLY: prose; D28-D33 OPEN, rows duplicated | was: log exists; several rows BUILT-SOLO/OPEN; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
    "aliases": "",
    "id": "C260",
    "spec_rules": [
@@ -3442,7 +3442,7 @@
    "spec_prove": {
     "R-43": "SETTLED rows cite n-id"
    },
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:40"
   },
   {
    "term": "Never keep Noema in the dark",
@@ -3524,10 +3524,10 @@
    "source": "AGENTS",
    "where": "GitHub",
    "status": "DESCRIBED-ONLY",
-   "evidence": "not used",
+   "evidence": "not used; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
    "aliases": "",
    "id": "C267",
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:40"
   },
   {
    "term": "Email paused",
@@ -3616,10 +3616,10 @@
    "source": "Hadi 12:40",
    "where": "D30",
    "status": "DESCRIBED-ONLY",
-   "evidence": "role refinement owed",
+   "evidence": "role refinement owed; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
    "aliases": "",
    "id": "C274",
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:40"
   },
   {
    "term": "Three layers per side",
@@ -5330,7 +5330,7 @@
    "source": "Hadi \"jobs that need skills… based on context\" 12:53",
    "where": "_skills for judges",
    "status": "DESCRIBED-ONLY",
-   "evidence": "drafts only (LEGIBILITY, FRESH-CHECK), not in _skills",
+   "evidence": "drafts only (LEGIBILITY, FRESH-CHECK), not in _skills; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
    "aliases": "",
    "id": "C412",
    "spec_rules": [
@@ -5339,7 +5339,7 @@
    "spec_prove": {
     "R-40": "skill file per judge type"
    },
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:40"
   },
   {
    "term": "Stage inputs for judges",
@@ -5349,7 +5349,7 @@
    "source": "Hadi \"use your half built production system\" 12:53",
    "where": "mint inputs",
    "status": "DESCRIBED-ONLY",
-   "evidence": "no mint rule found",
+   "evidence": "no mint rule found; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
    "aliases": "",
    "id": "C413",
    "spec_rules": [
@@ -5358,7 +5358,64 @@
    "spec_prove": {
     "R-41": "judge rounds cite stage inputs"
    },
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T16:40"
+  },
+  {
+   "term": "Three-axis image judging",
+   "level": "JOB",
+   "group": "testing",
+   "definition": "Panels scored separately on composition, arrangement/overlay (ref: approved composite) and aesthetic cohesion (ref: single-image generation), never averaged; consistency from reused overlays; target a third layer combining both.",
+   "source": "Hadi 2026-12-16 16:14 \"what is a composition problem, what is a arrangement problem, what is a aesthetic and visual quality problem\" (D39, r-1187)",
+   "where": "plan/calibration/panel-image/STANDARD_THREE_AXES.md -> PANEL-IMAGE/SEG-IMAGE skill + CAL",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "STANDARD_THREE_AXES.md draft in fresh git 632a70690; DESIGN_LOG D39 OPEN (SEG-IMAGE overlay bump + CAL re-run owed); no type/skill/gate carries 3-axis scoring yet; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
+   "aliases": "D39",
+   "id": "C414",
+   "spec_rules": [
+    "R-54"
+   ],
+   "spec_prove": {
+    "R-54": "CAL score file carries 3 separate axis scores; no averaged verdict"
+   },
+   "last_checked": "2026-12-16T16:40"
+  },
+  {
+   "term": "PDF vs asset layer roles",
+   "level": "FILM DATA",
+   "group": "pdf",
+   "definition": "PDF is the early reference direction and asset source, never updated to match assets; consistency is completed at the asset layer: objects extracted, recreated once, composited back via JSON. PDF panels judged on composition and extractability, not cross-panel drift.",
+   "source": "Hadi 2026-12-16 16:19 \"the image asset creation that is when that becomes complete and ends up in the video through JSON layer\" (r-1190)",
+   "where": "STANDARD_THREE_AXES.md layer scope -> PANEL-IMAGE/SEG-IMAGE CAL + ASSET-PLAN",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "layer-scope prose in STANDARD_THREE_AXES.md + DESIGN_LOG (fresh 632a70690); CAL re-score on PDF axes and ASSET-PLAN drift rows not landed; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
+   "aliases": "layer roles",
+   "id": "C415",
+   "spec_rules": [
+    "R-55"
+   ],
+   "spec_prove": {
+    "R-55": "PDF CAL fails cite composition/extractability only; drift rows land in ASSET-PLAN"
+   },
+   "last_checked": "2026-12-16T16:40"
+  },
+  {
+   "term": "PDF panel = one generated image",
+   "level": "FILM DATA",
+   "group": "pdf",
+   "definition": "Each PDF panel art is one generated image, aesthetically clean and stable, with text/notes/labels overlaid in the approved composition style; no collage or video-screenshot panel art. Asset layer flags remaining inconsistency and creates independent assets. Approved U1-U5 art may be re-made as single images at ~80 for re-stamp, pilot first.",
+   "source": "Hadi 2026-12-16 16:24 \"the whole image should be a generated image so that it is aesthetically clean… text can be overlaid\" (D40, r-1193)",
+   "where": "PDF-PANEL-IMAGE v-next + ASSET-PLAN flag rows + approved-remake pilot",
+   "status": "DESCRIBED-ONLY",
+   "evidence": "DESIGN_LOG D40 OPEN in fresh git 632a70690 (PANEL-IMAGE bump shape, ASSET-PLAN flag rows, pilot mint owed); no \"single generated\" text in job_types/ at 632a70690; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it",
+   "aliases": "D40",
+   "id": "C416",
+   "spec_rules": [
+    "R-56"
+   ],
+   "spec_prove": {
+    "R-56": "type requires single generated image + overlay; ASSET-PLAN reason consistency|motion; pilot at ~80"
+   },
+   "last_checked": "2026-12-16T16:40"
   }
  ],
  "flows": [
@@ -5610,6 +5667,10 @@
   "R-49",
   "R-50",
   "R-51",
-  "R-52"
+  "R-52",
+  "R-53",
+  "R-54",
+  "R-55",
+  "R-56"
  ]
 }

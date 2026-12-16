@@ -1,0 +1,12 @@
+session_id: testb-1640-df3b7efa
+16:40:59 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+16:41:04 step 1 EXIT 0 6a74144fc Forward 1636 resp accept
+16:41:04 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md (v11) and previous 1637 TLDR+resp
+16:41:04 step 2 EXIT 0 previous paired, resp accept picked none
+16:41:04 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1640 --side ravi --claim
+16:41:34 step 3 EXIT 4 NONE claimable, 23 SKIPPED (21 side noema != ravi, 2 ASSET-ADOPT not graduated); blocked own PDF-FRESH-CHECK-U8-ravi-R1
+16:41:34 DECIDE picked none: lane_wake exit 4, no Ravi-side claimable; blocked own is agent-routed
+16:41:34 step 4 RUN write plans/hq/lane_tldr/TestB/20261216-1640.md
+16:41:34 step 4 EXIT 0 TLDR written
+16:41:34 step 5 RUN python3 plans/context/jobcommit.py TLDR-B1640 "TestB 1640 picked none exit 4" --files plans/hq/lane_tldr/TestB/20261216-1640.md plans/hq/lane_tldr/TestB/20261216-1640.session.log --author ravi
+16:41:52 step 5 EXIT 0 QUEUED TLDR-B1640 catalog/done (rowless) depth 9
