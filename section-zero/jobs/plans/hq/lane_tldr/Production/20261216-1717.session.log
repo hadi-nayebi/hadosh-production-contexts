@@ -1,0 +1,9 @@
+session_id: prod-worker-20261216-1717-122002-1797459448
+17:17:28 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-TLDR v11 + prev 1714 pair
+17:17:28 step 1 EXIT 0 FETCH_HEAD 59b9f3a1c prev paired
+17:17:31 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1717 --side ravi --run-kind production --claim
+17:17:43 step 2 EXIT 4 lane_wake
+17:17:49 DECIDE picked none exit4 mint fault repeat
+17:17:49 step 3 RUN write TLDR 20261216-1717.md
+17:17:49 step 3 EXIT 0 TLDR written
+17:17:54 step 4 RUN python3 plans/context/jobcommit.py TLDR-P1717 Production-1717-picked-none --files plans/hq/lane_tldr/Production/20261216-1717.md plans/hq/lane_tldr/Production/20261216-1717.session.log --author ravi
