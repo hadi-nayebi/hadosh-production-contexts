@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "TLDR-P1017",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1017.md",
+   "hq/lane_tldr/Production/20261216-1017.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1017 picked none lane_wake exit 3",
+  "enqueued_at": 1797434966.2411604
+ }
+]

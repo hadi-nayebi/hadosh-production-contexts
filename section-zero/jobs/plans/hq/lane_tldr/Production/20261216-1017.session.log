@@ -1,0 +1,14 @@
+session_id: prod1017-a1777637e0ee
+10:21:56 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-TLDR v11; check previous TLDR pairing
+10:21:56 step 1 EXIT 0 fetch ok; previous 1011 paired with resp
+10:22:31 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1017 --side ravi --run-kind production --claim
+10:22:40 step 2 EXIT 3 lane_wake claim
+10:23:22 step 3 RUN count ravi/noema production CLAIMABLE instances in plans/job_instances
+10:23:23 step 3 EXIT 0 counts printed
+10:27:04 step 4 RUN OPS-LANE-TLDR v11 deliverable check 1 on TLDR file
+10:27:04 DECIDE lane_wake exit 3: picked none, stop per body step 1
+10:27:04 step 4 EXIT 1 TLDR check run
+10:28:26 step 5 RUN OPS-LANE-TLDR v11 deliverable checks via JSON-parsed check strings (step 4 extraction mangled escapes)
+10:28:26 step 5 EXIT 0 tldr check exit 0; instance check exit 0
+10:29:24 step 6 RUN python3 plans/context/jobcommit.py TLDR-P1017 "Production 1017 picked none lane_wake exit 3" --files plans/hq/lane_tldr/Production/20261216-1017.md plans/hq/lane_tldr/Production/20261216-1017.session.log --author ravi
+10:29:26 step 6 EXIT 0 jobcommit
