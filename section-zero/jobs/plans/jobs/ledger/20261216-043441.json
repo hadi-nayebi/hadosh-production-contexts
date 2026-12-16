@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "MAIN-0421a",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "HQ-CORRUPT-0416: repair missing comma ctx-0411/fwd-0406 splice (2523 msgs recovered, order preserved); hq_append atomic temp+fsync+rename + missing-comma self-heal; jobcommit HQ.json rowless; planted concurrent/splice/rowless tests PASS",
+  "enqueued_at": 1797412804.5452156
+ },
+ {
+  "job_id": "TLDR-0434",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0431-resp.md",
+   "hq/lane_tldr/TestB/20261216-0431-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0431 accept U12 segment",
+  "enqueued_at": 1797413630.4807374
+ },
+ {
+  "job_id": "SWEEP-0434",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0429-resp.md",
+   "hq/team_ravi/context-20261216-0432__context__0432.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
