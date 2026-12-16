@@ -69,7 +69,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S1-noema-round2
 type_version: 9
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: Context pack for unit-06 segment 1 (B057-B058), job 2 round 2 (star 2 attempt) on PDF-SEG-CONTEXT v9, same canonical input as round 1 (segments bbac75a0); Noema side, queueR96
 source:
@@ -109,8 +109,15 @@ history:
 - 2026-12-16T03:27:21+00:00 CLAIMABLE->CLAIMED by noema-queueR96
 - 2026-12-16T03:27:50+00:00 CLAIMED->RUNNING
 - 2026-12-16T03:27:50+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U6S1-noema-round2/context_pack.md
+- 2026-12-16T03:31:07+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T03:31:07+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T03:47:21+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U6S1-noema-round2/context_pack.md
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'wake2214 cross-review: 2/2 checks verbatim exit 0 on v9, same canonical input bbac75a0/63f7522f/903f9070, pack diff vs ravi-R2 wording only; v9 placeholder substitution verified'
+  at: '2026-12-16T03:31:07+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
