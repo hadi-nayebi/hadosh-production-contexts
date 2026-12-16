@@ -1,0 +1,3 @@
+session_id: execute-0449-agent
+RUN team_post exit 0; HQ append exit 1 JSON corrupt at head
+DECIDE accept idle; HQ pointer owed
