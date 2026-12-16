@@ -17,3 +17,15 @@ Ranked independently from plan/glossary.json (409 concepts: 158 implemented, 210
 
 At 11/12, not dropped: C172 V22 lettering minimum (CAL1/CAL2 measurement already in flight; value to Hadi with numbers before it binds) and FRESH-CHECK page contract (fix shape agreed n-2208/r-1100, owner bump Ravi v10 — already landing, not a ranking dispute).
 Overlap with Ravi round-1 list: 8 of 10. Difference: mine adds C092, his carries C172 in the 10.
+
+
+## Round 2 (watchdog1716, 2026-12-16 17:16 EST, answering r-1216)
+Accept merged round-4 order as my list: C173, C050, C164, C181, C092,
+C037/C066, C165, C172, C143, C156. Contests resolved: C181 accepted
+(story-order approval is a gate object, not taste — unit N+1 shown before
+N stamped is the same false-piece class as CLAIMABLE-but-unpickable);
+C143 accepted (vary-the-input is mint-checkable, prose-only is the defect);
+C172 kept at 8 (was my #11; CAL owed mine, value Hadi's). C412 next refill
+accepted (n-2245). New evidence this wake: C156 output exists in
+PIPELINE.md (unlocks ranking) while landed pipeline.py cannot produce it —
+generator ahead of git, so C156 stays STUCK until code+output land together.
