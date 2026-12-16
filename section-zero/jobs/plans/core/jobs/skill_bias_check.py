@@ -48,7 +48,17 @@ SOURCE_OK = re.compile(
 )
 NARROWING = re.compile(
     r"(copy (this|the) (look|style|composition)|same (look|style|composition|framing) as"
-    r"|match the (look|style)|always use|in the style of|look like the example)",
+    r"|match the (look|style)|always use|in the style of|look like the example"
+    # TLDR-1337 review plants: narrowing synonyms escaped ("always match the
+    # reference framing exactly", "replicate the approved composition panel
+    # for panel" both passed). Verb+target and panel-for-panel shapes refuse;
+    # a negated verb ("never copy the reference composition") is a floor.
+    r"|\b(match|replicate|mirror|copy|reproduce|imitate)\b[^.\]]*\b(reference|approved|example|composition|framing|layout|look|style)\b"
+    r"|\b(panel|frame|shot)[- ]for[- ](panel|frame|shot)\b)",
+    re.I,
+)
+NEGATED_NARROWING = re.compile(
+    r"\b(never|not|no|avoid|refuse|don'?t|do not)\b[^.\]]*\b(match|replicate|mirror|copy|reproduce|imitate)\b",
     re.I,
 )
 DEFECT_WORDS = re.compile(
@@ -92,7 +102,7 @@ def check_text(text, name="<text>"):
                 errs.append(f"{name}:{i}: floor tag does not name a defect: {defect!r}")
             if not EVIDENCE.search(line):
                 errs.append(f"{name}:{i}: floor line without [evidence] (bad example or run where the defect shipped)")
-            if NARROWING.search(line):
+            if NARROWING.search(line) and not NEGATED_NARROWING.search(line):
                 errs.append(f"{name}:{i}: floor line narrows legitimate variation (one-sided bias only): {line[:80]}")
             continue
         de = DECISION.match(body)
@@ -121,6 +131,9 @@ def selftest():
         ("- [decision: my preference] Arrows are always gold.\n", False, "unsourced decision refused"),
         ("- example: category=computer-space verdict=bad ref=plans/x/p3.png\n", False, "bad example without trait refused"),
         ("- example: category=space verdict=good trait=glow ref=x.png\n", False, "bad category refused"),
+        ("- [floor: illegible captions] Always match the reference framing exactly. [U6 v4]\n", False, "narrowing synonym match-reference refused (TLDR-1337)"),
+        ("- [floor: illegible captions] Replicate the approved composition panel for panel. [U6 v4]\n", False, "narrowing synonym replicate/panel-for-panel refused (TLDR-1337)"),
+        ("- [floor: split frame] Never copy the reference composition; vary framing freely. [U6 v4]\n", True, "negated narrowing is a floor, passes (TLDR-1337)"),
         ("- (none yet; lines here carry Hadi-Ref)\n", True, "placeholder skipped"),
         ("# heading\n\nprose is not a craft line\n", True, "prose skipped"),
     ]

@@ -1,0 +1,104 @@
+[
+ {
+  "job_id": "MAIN-1330a",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "time_of_day paging fix + catalog denominator 101 counted + 1 unlisted draft TLDR-NOEMA",
+  "enqueued_at": 1797445829.2403963
+ },
+ {
+  "job_id": "MAIN-1335slot3",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U10-ravi-R2.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R1.md",
+   "job_types/_claims/locks/PDF-FRESH-CHECK.fix.v9.lock"
+  ],
+  "deletes": [],
+  "lines_added": 316,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "slot3 refill PDF-FRESH-CHECK v9 R1 U8 + R2 U10 CLAIMABLE; engine sha256 exemption for pdf_fresh_check-bound *_sha (SLOT3-1335)",
+  "enqueued_at": 1797446439.0607512
+ },
+ {
+  "job_id": "MAIN-1342g",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 5111,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "concept glossary (409 concepts, status vs fresh git)",
+  "enqueued_at": 1797446442.8482752
+ },
+ {
+  "job_id": "TLDR-1337b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/skill_bias_check.py"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "skill_bias_check review: narrowing synonyms refused (match reference/replicate panel-for-panel plants), negated floor passes, selftest 16/16",
+  "enqueued_at": 1797446448.0452003
+ },
+ {
+  "job_id": "CLAIM-TestB-1340",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-FRESH-CHECK-U8-ravi-R1 by TestB-1340 before work",
+  "enqueued_at": 1797446476.5075333
+ },
+ {
+  "job_id": "SWEEP-1342",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1338-resp.md",
+   "hq/team_ravi/context-20261216-1339__context__1339.md",
+   "hq/team_ravi/production-20261216-1339__production__1339.md",
+   "hq/team_ravi/testb-20261216-1338__testb__1338.md",
+   "hq/team_ravi/testb-20261216-1339__testb__1339.md"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

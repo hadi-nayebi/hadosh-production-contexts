@@ -25,7 +25,7 @@ Counts: {'N-A': 25, 'IMPLEMENTED': 156, 'PARTIAL': 208, 'DESCRIBED-ONLY': 20}
 6. 🟢 **Side-chat TLDR** — OPS-LANE-TLDR v11
 7. 🟢 **Side-chat review** — OPS-LANE-RESPOND v10
 8. 🟠 **Lesson capture at pass exit** — v10 in git, never used in a real run yet
-9. 🟠 **Fail exit: diagnose, remint, owner fix** — v10; held-redo race open
+9. 🟠 **Fail exit + diagnosis** — v10; held-redo race open
 10. 🟢 **Lead cross-review** — review files
 11. 🟢 **Star** — star_ledger
 12. 🔴 **Star hold** — ledger counts held ASSEMBLE star

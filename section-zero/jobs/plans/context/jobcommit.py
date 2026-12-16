@@ -1001,7 +1001,7 @@ ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^hq/TIME_LEDGER(?:_HISTORY\.jsonl|\.md)$'),  # 2026-12-16: manifesto step 6 enqueues TIME_LEDGER; refused rowless, ledger could not land
               re.compile(r'^hq/HQ\.json$'),  # HQ-CORRUPT-0416: append-only lane log (hq_append.py is the only writer); repair commit refused 'no job file' without this
               re.compile(r'^hq/RAVI_MISTAKES\.md$'),  # 03:13 UUID + film-output entries refused 'no job file' (MAIN-0255c); a mistake log is paperwork, rowless  # Hadi 00:21: every Hadi message shared with Noema, ledger rowless
-              re.compile(r'^plan/[A-Za-z0-9_./-]+\.md$'),
+              re.compile(r'^plan/[A-Za-z0-9_./-]+\.(?:md|json)$'),  # 2026-12-16: spec/glossary audit json refused rowless (SPEC-1336a); plan data files are paperwork
               re.compile(r'^job_instances/[^/]+\.md$'),
               re.compile(r'^job_instances/[^/]+/(?!instance\.md$)[A-Za-z0-9_./-]+\.(?:json|md|txt)$'),  # 2350 F2: instance deliverable rowless; txt = briefs/prompts (0100 F3: .txt briefs broke rowless, fell into phantom self-mint)
               re.compile(r'^hq/inbox_ravi/[A-Za-z0-9_.-]+-submit\.md$'),  # 2350 F2: submit note rowless
