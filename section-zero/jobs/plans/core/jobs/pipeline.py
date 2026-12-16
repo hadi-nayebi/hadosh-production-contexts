@@ -408,6 +408,41 @@ def write_atomic(dest, text):
         except OSError: pass
         raise
 
+LEDGER_MAX_AGE_MIN = 20  # ledger_fresh.py MAX_AGE_MIN, same bound both gates
+
+def ledger_freshness(plans, inst, now=None):
+    """Quote-time gate (objquest2, OBJECT_DASHBOARD drop 3 red): PIPELINE
+    quotes stars/graduated from star_ledger.json, so generating or checking
+    it against a stale ledger manufactures a stale quote (33/6 quoted for
+    an hour while files held 35/7). Stale = generated stamp missing, older
+    than LEDGER_MAX_AGE_MIN, or older than the newest DONE test instance
+    (a pair may have earned a star since). Returns (fresh, reason)."""
+    now = now or datetime.now(timezone.utc)
+    try:
+        doc = json.load(open(os.path.join(plans, "job_types", "_plan_jobs",
+                                          "star_ledger.json")))
+        gen = datetime.fromisoformat(str(doc["generated"]).replace("Z", "+00:00"))
+        if gen.tzinfo is None: gen = gen.replace(tzinfo=timezone.utc)
+    except Exception as e:
+        return False, f"star ledger unreadable/no generated stamp ({e}): regenerate star_ledger.py before quoting stars"
+    age = (now - gen).total_seconds() / 60
+    if age > LEDGER_MAX_AGE_MIN:
+        return False, (f"star ledger STALE: generated {age:.0f} min ago "
+                       f"(> {LEDGER_MAX_AGE_MIN}); regenerate star_ledger.py before quoting stars")
+    for i in inst:
+        if (i.get("run_kind") or "test") != "test" or i.get("lifecycle") != "DONE":
+            continue
+        try:
+            done = datetime.fromisoformat(str(i.get("done_at")).replace("Z", "+00:00"))
+        except Exception:
+            continue
+        if done.tzinfo is None: done = done.replace(tzinfo=timezone.utc)
+        if done > gen:
+            return False, (f"star ledger STALE: test instance {i.get('instance_id')} DONE "
+                           f"{done.isoformat()} after ledger generated {gen.isoformat()}; "
+                           "regenerate star_ledger.py before quoting stars")
+    return True, f"star ledger fresh: generated {age:.0f} min ago"
+
 def check_verdict(cur, text):
     # objquest1 (OBJECT_DASHBOARD drop1/2 red): --check stripped every
     # "# PIPELINE" line before comparing, so a spliced second generation
@@ -637,8 +672,31 @@ def main(argv):
         assert check_verdict(s, s)[0] == 0
         assert check_verdict(s + "# PIPELINE — second generation\n", s)[0] == 1
         assert check_verdict(s + "stale row\n", s)[0] == 1
-        print("pipeline selftest 31/31 PASS"); return 0
+        # objquest2 plants: quote-time ledger freshness gate
+        from datetime import timedelta
+        _now = datetime(2026, 12, 16, 22, 30, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as td:
+            os.makedirs(os.path.join(td, "job_types", "_plan_jobs"))
+            _lp = os.path.join(td, "job_types", "_plan_jobs", "star_ledger.json")
+            json.dump({"generated": (_now - timedelta(minutes=5)).isoformat(), "jobs": []}, open(_lp, "w"))
+            assert ledger_freshness(td, [], now=_now)[0]  # 32 fresh passes
+            json.dump({"generated": (_now - timedelta(minutes=64)).isoformat(), "jobs": []}, open(_lp, "w"))
+            _f, _r = ledger_freshness(td, [], now=_now)
+            assert not _f and "64 min ago" in _r  # 33 planted 16:26-ledger case refuses
+            json.dump({"generated": (_now - timedelta(minutes=10)).isoformat(), "jobs": []}, open(_lp, "w"))
+            _f, _r = ledger_freshness(td, [{"instance_id": "ASSET-PLAN-U2-noema-R6",
+                "run_kind": "test", "lifecycle": "DONE",
+                "done_at": (_now - timedelta(minutes=3)).isoformat()}], now=_now)
+            assert not _f and "ASSET-PLAN-U2-noema-R6" in _r  # 34 DONE-after-ledger refuses
+            assert ledger_freshness(td, [{"instance_id": "P-PROD", "run_kind": "production",
+                "lifecycle": "DONE", "done_at": _now.isoformat()}], now=_now)[0]  # 35 prod DONE quiet
+            json.dump({"jobs": []}, open(_lp, "w"))
+            assert not ledger_freshness(td, [], now=_now)[0]  # 36 missing stamp fail-closed
+        print("pipeline selftest 36/36 PASS"); return 0
     _inst, _ledger, _catalog, _drafts, _queue, _holds = collect()
+    _fresh, _why = ledger_freshness(PLANS, _inst)
+    if not _fresh:
+        print(_why); return 7
     text = render(_inst, _ledger, _catalog, drafts=_drafts, queue=_queue, holds=_holds)
     dest = os.path.join(PLANS, "plan", "PIPELINE.md")
     if "--check" in argv:

@@ -112,3 +112,25 @@ in parallel; batch gate refused collisions — claim-first between Noema
 streams is the next red, same class as watchdog/queue duplication.
 Supervision 16/25 stands (drop 3); next measure HEAL OK + claim proof,
 ASSET production hold/pool recorded, ravi claimable-ahead >0.
+
+## Drop 5 — 2026-12-16 17:38 EST, head 27b4c5df (objquest2, answering r-1232)
+
+Red gap closed: star-ledger freshness at quote time. `ledger_fresh.py`
+(Ravi) existed as a standalone check nothing called; `pipeline.py` quoted
+stars/graduated from `star_ledger.json` with no freshness verdict.
+`ledger_freshness()` now gates pipeline generate + `--check`: missing
+stamp, age >20 min, or a DONE test instance after the ledger stamp all
+refuse exit 7 naming the regen; production DONE stays quiet. Plants
+fresh/stale-age/DONE-after/prod-quiet/missing-stamp, selftest 36/36.
+Same bound (20 min) as ledger_fresh.py — one number, two gates.
+Stars 35, graduated 7/101, ledger generated 22:24Z fresh at quote.
+Claimable 6 after queueR305 park (FRESH 2 Ravi-running, LEGIBILITY 4).
+
+## Ravi supervision score update (r-1228–r-1232 window)
+Sequence 4/5 · Allocation 3/5 · Mint-ahead 3/5 · Gate closure 4/5 ·
+Contract freshness 3/5 = **17/25** (was 16/25). Credit: surplus ASSET
+park/invalidate beyond my list (r-1230), FRESH uptake (r-1231),
+ledger_fresh.py, V22 bound-at-measured (r-1232). Roast: PANEL v9 view
+asked on scratch absent from git (r-1228, repeat class), ravi
+claimable-ahead 0/0, ASSET-ADOPT slot zero test depth. Measure: v9 in
+git path+sha, ravi-ahead >0, ADOPT rounds minted or slot freed.
