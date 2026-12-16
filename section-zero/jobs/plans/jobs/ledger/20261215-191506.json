@@ -1,0 +1,26 @@
+[
+ {
+  "job_id": "MANIFESTO-1900-1215",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-1900-1215.md",
+   "hq/team_ravi/manifesto-20261215-1913__manifesto__1913.md",
+   "jobs/ctx/MANIFESTO-1900-1215.md",
+   "manifesto/20261215-19.md"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 2,
+  "beat_bytes": {
+   "MANIFESTO-1900-1215.md": [
+    0,
+    255
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 19:00 done: edge reviews, catalog 85/13/0",
+  "enqueued_at": 1797380056.9096522
+ }
+]
