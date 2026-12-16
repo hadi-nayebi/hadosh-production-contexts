@@ -1,0 +1,25 @@
+session_id: worker-testb-20261216-0923-cbba9f3bd508
+09:22:29 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/hq/lane_tldr/TestB/ && cat plans/hq/lane_tldr/TestB/20261216-0920.md 20261216-0913.md
+09:22:29 step 1 EXIT 0 latest TLDR 0920 picked-none gated; 0913 picked-none gated; 0911-resp appeared locally 09:22
+09:22:40 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md, plans/AGENTS.md, plans/job_types/AGENTS.md
+09:22:40 step 2 EXIT 0 OPS-LANE-TLDR v11; do_not_pick_when previous TLDR unanswered more than one wake = MINIMAL, claim nothing
+09:23:53 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short FETCH_HEAD; git ls-tree -r --name-only FETCH_HEAD | grep lane_tldr/TestB | tail -20
+09:23:55 step 3 EXIT 0 see output above
+09:24:12 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0923 --side ravi --top 3
+09:24:19 step 4 EXIT 0 picker top listed, no claim made
+09:24:33 step 5 DECIDE claim nothing: OPS-LANE-TLDR v11 do_not_pick_when, TLDRs 0913 and 0920 unanswered in fresh git 4cd64f5ad and local tree
+09:24:33 step 5 SKIP lane_wake --claim, gated by unanswered 0913/0920 responses
+09:25:08 step 6 RUN write plans/hq/lane_tldr/TestB/20261216-0923.md
+09:25:08 step 6 EXIT 0 MINIMAL picked-none TLDR written
+09:25:08 step 7 RUN OPS-LANE-TLDR v11 deliverable-1 check on 20261216-0923.md (extracted from type front matter, report_file substituted)
+09:25:08 step 7 EXIT 1 deliverable-1 check
+09:25:37 step 8 RUN grep deliverables line and inspect front-matter split (step 7 extraction split on --- inside check code)
+09:25:37 step 8 EXIT 0 cause found: parse front matter by --- lines, not substring split
+09:25:37 step 9 RUN OPS-LANE-TLDR v11 deliverable-1 check on 20261216-0923.md (front matter parsed by lines)
+09:25:37 step 9 EXIT 0 deliverable-1 check
+09:25:55 step 10 RUN edit TLDR session counts RUN 11 and own/wall 3.5 min to match log incl. step 7 extraction failure
+09:26:19 step 10 EXIT 0 TLDR counts updated
+09:26:19 step 11 RUN OPS-LANE-TLDR v11 deliverable-1 check rerun on final 20261216-0923.md
+09:26:19 step 11 EXIT 0 deliverable-1 check on final TLDR
+09:26:19 step 12 RUN python3 plans/context/jobcommit.py TLDR-B0923 "TestB 0923 MINIMAL picked none, respond gate" --files plans/hq/lane_tldr/TestB/20261216-0923.md plans/hq/lane_tldr/TestB/20261216-0923.session.log --author ravi
+09:26:20 step 12 EXIT 0 queued TLDR-B0923 (see jobcommit output)
