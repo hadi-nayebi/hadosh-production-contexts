@@ -5,6 +5,9 @@
                        [--note <submit.md>] [--unit-from <unit-NN.json>]
   --unit-from (v12): the unit name is read from that compartment's .unit.id and
           segments.json `unit` must equal it exactly (no typed spelling, no regex).
+          v13 (Noema r14): the submit note's `unit:` line must also equal .unit.id,
+          and --transcript must be context/units/<.unit.id>/TRANSCRIPT_LOCKED.md,
+          so the compartment and the transcript cannot be paired across units.
   --note: the submit note's single `segments: N` line must equal the real segment count
           (Noema PDF-SEGMENT r3: segments: 999 sealed exit 0 on a two-segment file).
 
@@ -159,6 +162,14 @@ def check(seg_path, tx_path, std_path, note=None, unit=None, unit_from=None):
         if unit is not None and unit != uid:
             pre.append(f"--unit {unit!r} disagrees with .unit.id {uid!r} in {unit_from} (the field wins; drop --unit)")
         unit = uid
+        # v13 (Noema r14-2): bind compartment to transcript. The locked
+        # transcript for a unit lives at context/units/<.unit.id>/
+        # TRANSCRIPT_LOCKED.md; any other pairing segments one unit's
+        # name over another unit's beats and the sha pin cannot catch it.
+        parts = [p for p in str(tx_path).replace("\\", "/").split("/") if p not in ("", ".")]
+        if parts[-3:] != ["units", uid, "TRANSCRIPT_LOCKED.md"]:
+            pre.append(f"--transcript {tx_path!r} is not context/units/{uid}/TRANSCRIPT_LOCKED.md "
+                       f"(.unit.id {uid!r} from {unit_from}; compartment and transcript must name the same unit)")
     errs = list(pre)
     cap, e = std_panels(std_path)
     if e: errs.append(e)
@@ -351,6 +362,12 @@ def check(seg_path, tx_path, std_path, note=None, unit=None, unit_from=None):
             errs.append(f"submit note needs exactly one 'segments: N' line, has {len(counts)}")
         elif int(counts[0]) != len(segs):
             errs.append(f"note segments: {counts[0]} != real segment count {len(segs)} in segments.json")
+        # v13 (Noema r14-1): the note's unit line joins downstream, so it
+        # must equal the same name segments.json was checked against
+        # (.unit.id under --unit-from), never a typed spelling beside it.
+        if unit is not None and seen_keys.get("unit") != unit:
+            errs.append(f"submit note unit {seen_keys.get('unit')!r} != unit {unit!r} "
+                        f"(the .unit.id name; a typed spelling in the note refuses)")
     return errs
 
 
@@ -592,22 +609,40 @@ def selftest():
                                       {"key": dupkey, "value": 1}],
                            "structure": {"segmentation": "x"}}}))
     # v12 unit-from-field plants (Hadi 2026-12-15 20:55: names tied to the JSON field)
+    # v13 (Noema r14): transcript path and note unit line bind to .unit.id too,
+    # so the honest fixture transcript lives at units/<id>/TRANSCRIPT_LOCKED.md.
+    def txat(uid):
+        dd = os.path.join(d, "context", "units", uid); os.makedirs(dd, exist_ok=True)
+        pp = os.path.join(dd, "TRANSCRIPT_LOCKED.md"); open(pp, "w").write(open(tx).read()); return pp
+    tx1 = txat("unit-01")
     uf = j("unit06.json", {"schema": 1, "unit": {"id": "unit-01", "beats": []}})
-    assert check(j("v12ok.json", good), tx, st, unit_from=uf) == [], check(j("v12ok.json", good), tx, st, unit_from=uf); n += 1
+    assert check(j("v12ok.json", good), tx1, st, unit_from=uf) == [], check(j("v12ok.json", good), tx1, st, unit_from=uf); n += 1
     gU = json.loads(json.dumps(good)); gU["unit"] = "U1"
-    e = check(j("v12U.json", gU), tx, st, unit_from=uf)
+    e = check(j("v12U.json", gU), tx1, st, unit_from=uf)
     assert any("not exactly the minted unit" in x for x in e), e; n += 1
-    e = check(j("v12miss.json", good), tx, st, unit_from=j("noid.json", {"unit": {"beats": []}}))
+    e = check(j("v12miss.json", good), tx1, st, unit_from=j("noid.json", {"unit": {"beats": []}}))
     assert any("no usable .unit.id" in x for x in e), e; n += 1
-    e = check(j("v12blank.json", good), tx, st, unit_from=j("blank.json", {"unit": {"id": " unit-01"}}))
+    e = check(j("v12blank.json", good), tx1, st, unit_from=j("blank.json", {"unit": {"id": " unit-01"}}))
     assert any("no usable .unit.id" in x for x in e), e; n += 1
-    e = check(j("v12dis.json", good), tx, st, unit="unit-02", unit_from=uf)
+    e = check(j("v12dis.json", good), tx1, st, unit="unit-02", unit_from=uf)
     assert any("disagrees with .unit.id" in x for x in e), e; n += 1
     # field mode follows whatever spelling the compartment holds (no regex), still exact
     ufU = j("unitU.json", {"unit": {"id": "U1"}})
-    assert check(j("v12U2.json", gU), tx, st, unit_from=ufU) == [], check(j("v12U2.json", gU), tx, st, unit_from=ufU); n += 1
-    e = check(j("v12U3.json", good), tx, st, unit_from=ufU)
+    assert check(j("v12U2.json", gU), txat("U1"), st, unit_from=ufU) == [], check(j("v12U2.json", gU), txat("U1"), st, unit_from=ufU); n += 1
+    e = check(j("v12U3.json", good), txat("U1"), st, unit_from=ufU)
     assert any("not exactly the minted unit" in x for x in e), e; n += 1
+    # r14-1: note unit line must equal .unit.id (U1 note beside unit-01 segments refused)
+    note_ok = "instance: I-1\nunit: unit-01\nsegments: 2\ntranscript_sha: abc123\nresult: segments written and checked\n"
+    assert check(j("v13ok.json", good), tx1, st, note=j("v13n-ok.md", note_ok), unit_from=uf) == []; n += 1
+    e = check(j("v13n1.json", good), tx1, st, note=j("v13n-U1.md", note_ok.replace("unit: unit-01", "unit: U1")), unit_from=uf)
+    assert any("submit note unit" in x for x in e), e; n += 1
+    e = check(j("v13n2.json", good), tx1, st, note=j("v13n-none.md", note_ok.replace("unit: unit-01\n", "")), unit_from=uf)
+    assert any("submit note unit" in x for x in e), e; n += 1
+    # r14-2: another unit's transcript beside this compartment refused
+    e = check(j("v13tx.json", good), txat("unit-02"), st, unit_from=uf)
+    assert any("compartment and transcript must name the same unit" in x for x in e), e; n += 1
+    e = check(j("v13tx2.json", good), tx, st, unit_from=uf)
+    assert any("compartment and transcript must name the same unit" in x for x in e), e; n += 1
     print(f"pdf_segment_check selftest PASS {n}/{n}")
 
 

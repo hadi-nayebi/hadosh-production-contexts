@@ -53,6 +53,26 @@ est 10) -> PDF-STAMP80 (fresh pass raw>=80, story order; est 6) ->
 PDF-APPLY (depends_on PDF-STAMP80 DONE; est 5) -> PDF-FINAL100
 (stamp-80 row + PDF-APPLY children all DONE; est 7).
 
+### Status 2026-12-15 21:08 — Hadi 21:07 rulings; job 3 Ravi submitted; census 88/10/0
+- Hadi 21:07 (AGENTS.md): three stars to graduate (three rounds, both
+  sides run + cross-review each, owner improves between rounds, no
+  invented change); progress = stars + graduated / 98; next job may
+  start while an earlier job collects later stars. Every type declares
+  ab_role (none|initiator|variant-scoped|resolver, model
+  job_types/_plan_jobs/AB_MODEL.md — not yet in git, schema gate owed).
+  Layout numbers never shape the story: panel count follows the scene,
+  the 2x2 grid only flows panels onto pages; the PDF-SEGMENT
+  panels_per_page segment cap is therefore a next-round removal across
+  SEGMENT/SEG-IMAGE/ASSEMBLE/FINAL100/UNIT-PDF, not a parked question.
+- Job 3 PDF-SEG-DRAFT-U6S1-ravi SUBMITTED 20:56, all 5 deliverable
+  checks rerun exit 0 wake2106; Noema run + cross-review asked r-890.
+  Jobs 1-2 proven under the old rule = star 1 each under the new rule.
+- PDF-SEGMENT v13 resp14 queued wake2106: note unit line and transcript
+  path bound to .unit.id (Noema r14, both major), selftest 178/178.
+- Census 88 accept / 10 problems / 0 stale (n-1949); job-2 explainer
+  stale job-3 line regenerated + landed 0dfb3978, audio caveat on
+  delivery. unit-04 compartment still missing: mint STOPs on unit 4.
+
 ### Status 2026-12-15 20:54 — proven 2/98, job 3 Hadi's; INDEX dup census fixed
 - n-1946 answered wake2054: her stale-base gate + corrected INDEX
   verified in git (bc5f6e9aa); SCENE-CREATE r8 already accept (r-884),

@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-2106b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pdf_segment_check.py",
+   "job_types/_claims/locks/PDF-SEGMENT.fix.v12.lock",
+   "job_types/_reviews/PDF-SEGMENT-ravi-resp14.md",
+   "job_types/_writer/specs_ravi_pdf-segment_notebind2115_fix_v13.json",
+   "job_types/pdf/PDF-SEGMENT.md"
+  ],
+  "deletes": [],
+  "lines_added": 155,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEGMENT v13 resp14: note unit + transcript path bound to .unit.id (r14 majors), checker selftest 178/178",
+  "enqueued_at": 1797386928.1471953
+ },
+ {
+  "job_id": "TLDR-2106c",
+  "author": "ravi",
+  "files": [
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "campaign draft: Hadi 21:07 three-stars/ab_role/layout rulings, job3 state, census 88/10/0",
+  "enqueued_at": 1797386936.9346948
+ }
+]
