@@ -93,7 +93,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U5-ravi-R3
 type_version: 19
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'ASSET-PLAN v19 test round 3 mint-ahead (Hadi 12:19): list every asset the FINAL-stamped unit-05 PDF (unit-05-APPROVED-v7.pdf sha256 cb3f9141f9ea73fb, git-tree path per n-2189 audit flag 1) needs,
   one row per element occurrence with producing type; empty canonical registry; CLAIMABLE lane pick; Noema copy-mints same source list'
@@ -127,8 +127,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-1246
+claimed_at: '2026-12-16T17:47:19+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -153,6 +153,9 @@ standards_file: plans/context/STANDARDS.draft.json
 panels_per_page: 4
 history:
 - 2026-12-16T17:46:07+00:00 PLANNED->PENDING minted
+- 2026-12-16T17:47:18+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-16T17:47:19+00:00 CLAIMABLE->CLAIMED by TestB-1246
+kill_at: '2026-12-16T18:27:19+00:00'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

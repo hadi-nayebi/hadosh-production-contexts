@@ -1,0 +1,36 @@
+session_id: 96d19f02-336d-4ac8-9ee0-6701078c2260
+12:44:25 step 1 RUN date; ls lane dir; cat OPS-LANE-TLDR.md (v11)
+12:44:25 step 1 EXIT 0 prev 1241 TLDR+resp present; type v11 read
+12:44:25 step 2 RUN head 1241 session log; cat 1241 TLDR
+12:44:25 step 2 EXIT 0 prev picked none exit4 SKIPPED v15 unproven
+12:44:25 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+12:44:33 step 3 EXIT 0 fresh head fetched
+12:44:36 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1244 --side ravi --claim
+12:44:47 step 4 EXIT 0 lane_wake output saved scratch/context-1244-wake.txt
+12:44:53 step 5 RUN cat instance PDF-SEG-DRAFT-U7S2-ravi-CONF.md; history files; type file head
+12:44:56 step 5 EXIT 0 instance v15 P3/P4 B068/B068.1 claimed Context-1244; history read
+12:44:56 step 6 RUN cat context_pack; jq S2 segments; grep B068 transcript
+12:45:04 step 6 EXIT 0 pack P3 B068 third axis, P4 B068.1 pull apart/point together
+12:45:04 step 7 RUN ls prior draft U9S5; cat its draft.json
+12:45:10 step 7 EXIT 0 prior draft shape + submit note read
+12:45:20 step 8 RUN python3 write draft.json briefs prompts submit note for CONF P3/P4
+12:45:20 DECIDE P3 axis_labels floor area/age/what it is built from (verbatim transcript); P4 no axis word, empty labels; purposes verbatim pack substrings
+12:45:20 step 8 EXIT 0 draft+briefs+prompts+submit written
+12:45:22 step 9 RUN python3 plans/core/jobs/jobs.py --help; seal --help
+12:45:22 step 9 EXIT 0 jobs help read
+12:45:25 step 10 RUN python3 plans/core/jobs/jobs.py check PDF-SEG-DRAFT-U7S2-ravi-CONF
+12:45:25 step 10 EXIT 2 deliverable checks
+12:45:39 step 11 RUN grep seal usage prior logs; python run 5 deliverable checks from instance front matter
+12:45:40 step 11 EXIT 0 deliverable checks run (see output)
+12:45:43 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U7S2-ravi-CONF --output plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF/draft.json
+12:45:43 step 12 EXIT 1 seal
+12:46:11 step 13 RUN ls -l briefs; test -d briefs; grep seal code isfile; jobs.py state --help
+12:46:11 step 13 EXIT 0 briefs dir with 4 non-empty files; seal isfile(dir) always false
+12:46:11 DECIDE seal BLOCKED step3: checks 5/5 pass but engine seal refuses directory deliverable; no hand-edit instance/type
+12:46:11 BLOCKED step 3 seal refused briefs absent from tree (directory deliverable)
+12:46:11 step 14 RUN python3 plans/core/jobs/jobs.py state PDF-SEG-DRAFT-U7S2-ravi-CONF BLOCKED --note seal-directory-deliverable
+12:46:11 step 14 EXIT 0 BLOCKED sealed
+12:46:23 step 15 RUN write TLDR 20261216-1244.md
+12:46:23 step 15 EXIT 0 TLDR written
+12:46:31 step 16 RUN python3 plans/context/jobcommit.py TLDR-1244 "Context 1244 PDF-SEG-DRAFT-U7S2-ravi-CONF BLOCKED seal directory" --files instance draft briefs submit TLDR log --author ravi
+12:46:33 step 16 EXIT 0 jobcommit queued TLDR-1244

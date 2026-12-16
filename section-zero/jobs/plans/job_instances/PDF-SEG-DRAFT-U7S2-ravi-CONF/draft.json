@@ -1,0 +1,52 @@
+{
+ "panels": [
+  {
+   "panel_id": "P3",
+   "beat_ids": [
+    "B068"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P3",
+     "text": "Give each home a third number: what it's built from."
+    },
+    {
+     "panel_id": "P3",
+     "text": "Wood, brick, or stone changes its price and how long it lasts."
+    }
+   ],
+   "effect": "A third axis rises perpendicular to the floor map under the timber cabin and the stone cottage, lifting homes by material so wood, brick and stone homes separate in height, the two named homes glowing while the rest dims.",
+   "panel_brief": "Purpose: give each home a third number, what it is built from. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark void: a flat floor map of small homes seen in real 3D, a timber cabin and a stone cottage close together at the centre glowing warmly, a new third axis rising straight up perpendicular to the floor through them, nearby wood, brick and stone homes beginning to lift to different heights by their material, every surface blank with no readable marks anywhere.",
+   "purpose": "give each home a third number, what it is built from",
+   "axis_labels": [
+    "floor area",
+    "age",
+    "what it's built from"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF/briefs/P3.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF/briefs/P3.prompt.txt"
+  },
+  {
+   "panel_id": "P4",
+   "beat_ids": [
+    "B068.1"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P4",
+     "text": "Now the cabin and the cottage pull apart."
+    },
+    {
+     "panel_id": "P4",
+     "text": "And homes built from the same material start to point together."
+    }
+   ],
+   "effect": "The timber cabin and the stone cottage pull apart in 3D while homes built from the same material align and point together in material groups, 13 arrows at the local origin marking the shared directions.",
+   "panel_brief": "Purpose: homes built from the same material start to point together. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark void: small homes re-sorted in real 3D space, a timber cabin and a stone cottage now clearly apart from each other at the centre, timber homes gathered pointing one way, brick homes another and stone homes another, thirteen glowing arrows fanning from one local origin point below them, every surface blank with no readable marks anywhere.",
+   "purpose": "homes built from the same material start to point together",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF/briefs/P4.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF/briefs/P4.prompt.txt"
+  }
+ ]
+}

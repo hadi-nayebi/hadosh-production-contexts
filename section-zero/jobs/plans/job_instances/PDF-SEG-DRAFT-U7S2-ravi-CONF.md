@@ -105,8 +105,9 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U7S2-ravi-CONF
 type_version: 15
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'step3 seal refused: deliverable brief_files path plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF/briefs is a directory with 4 files and 5/5 checks pass, but jobs.py seal requires os.path.isfile
+  for every non-note deliverable; fix seal to accept non-empty dir or fm path to a file, then reactivate'
 objective: 'PDF-SEG-DRAFT v15 confirmation round (post-graduation bump, production blocked until confirmed, Context 1238/1241 F1): same input as PDF-SEG-DRAFT-U7S2-ravi-PROD (unit-07 S2 P3,P4 B068,B068.1);
   both sides run v15, cross-review, then production unblocks'
 source:
@@ -170,9 +171,12 @@ history:
 - 2026-12-16T17:44:41+00:00 PLANNED->PENDING minted
 - 2026-12-16T17:44:46+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T17:44:46+00:00 CLAIMABLE->CLAIMED by Context-1244
+- '2026-12-16T17:46:11+00:00 CLAIMED->BLOCKED step3 seal refused: deliverable brief_files path plans/job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF/briefs is a directory with 4 files and 5/5 checks pass, but
+  jobs.py seal requires os.path.isfile for every non-note deliverable; fix seal to accept non-empty dir or fm path to a file, then reactivate'
 kill_at: '2026-12-16T18:04:46+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ccdc00e60b3e56a45b334c285066358996be43e82e5445186477325f0a6bdf6a
+held_since: '2026-12-16T17:46:11+00:00'
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start

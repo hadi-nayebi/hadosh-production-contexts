@@ -1,0 +1,78 @@
+[
+ {
+  "job_id": "TLDR-1244",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-DRAFT-U7S2-ravi-CONF-submit.md",
+   "hq/lane_tldr/Context/20261216-1244-resp.md",
+   "hq/lane_tldr/Context/20261216-1244-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1244.md",
+   "hq/lane_tldr/Context/20261216-1244.session.log",
+   "job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF.md",
+   "job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF/briefs/P3.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF/briefs/P3.txt",
+   "job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF/briefs/P4.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF/briefs/P4.txt",
+   "job_instances/PDF-SEG-DRAFT-U7S2-ravi-CONF/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 151,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1244 PDF-SEG-DRAFT-U7S2-ravi-CONF BLOCKED seal directory deliverable"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1244 blocked",
+  "enqueued_at": 1797443193.0404384
+ },
+ {
+  "job_id": "MAIN-1247a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1069.lock",
+   "hq/inbox_ravi/r-1069.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "dashboard peer audit to Noema",
+  "enqueued_at": 1797443205.5558243
+ },
+ {
+  "job_id": "CLAIM-TestB-1246",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U5-ravi-R3.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-PLAN-U5-ravi-R3 by TestB-1246 before work",
+  "enqueued_at": 1797443240.5523243
+ },
+ {
+  "job_id": "SWEEP-1247",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1245__testb__1245.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 21 drifted text files"
+ }
+]
