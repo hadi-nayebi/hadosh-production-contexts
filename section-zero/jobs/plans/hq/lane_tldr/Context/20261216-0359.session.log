@@ -1,0 +1,31 @@
+session_id: ctx-worker-20261216040047-98a7595d
+04:00:47 step 1 RUN ls plans/hq/lane_tldr/Context/ tail; read plans/job_types/ops/OPS-LANE-TLDR.md head 200
+04:00:47 step 1 EXIT 0 OPS-LANE-TLDR v10 read; latest TLDR 20261216-0356, resp.session.log present, no resp.md yet
+04:01:00 step 2 RUN cat 20261216-0356.md + session.log; check 0359 stamp free
+04:01:00 step 2 EXIT 0 previous TLDR read (PDF-PANEL-IMAGE-U8S1P2-ravi-PROD SUBMITTED, queued TLDR-0356); stamp 0359 free
+04:01:04 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+04:01:06 step 3 EXIT 0 fetched fresh muse/sz-jobs
+04:01:12 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0359 --side ravi --claim
+04:01:52 step 4 EXIT 0 lane_wake claim done, output in scratch/context-0359-lane_wake.txt
+04:01:59 step 5 RUN read history files + instance + brief/prompt
+04:01:59 step 5 EXIT 0 history/instance/brief/prompt read
+04:02:06 step 6 RUN media.image_gen size 1920x1080 prompt verbatim from P3.prompt.txt
+04:02:31 step 6 EXIT 0 first generation 1920x1080 webp b515c66e viewed: ~17-18 arrowheads vs thirteen brief, arrows not from shared centre, village sphere decoration competes
+04:02:31 DECIDE retry once verbatim per skill count rule: first count visibly off thirteen
+04:02:31 step 7 RUN media.image_gen retry size 1920x1080 prompt verbatim from P3.prompt.txt
+04:03:02 step 7 EXIT 0 retry 1920x1080 webp f9b3bb7e viewed: arrows radiate from shared centre, one boat at glowing tip aligned, dark void, no text, ~14 outer heads vs thirteen
+04:03:02 DECIDE keep retry: composition matches brief, count closer than first (~14 vs ~17-18), record count in submit note for review sampling
+04:03:02 step 8 RUN convert retry webp to P3.png, identify, sha256 prompt+image, write provenance+submit note
+04:03:17 step 8 EXIT 0 P3.png 1920x1080 written, provenance+submit note written with full shas
+04:03:23 step 9 RUN three deliverable checks verbatim from instance front matter
+04:03:31 step 9 EXIT 0 deliverable checks run (exits echoed above)
+04:03:34 step 10 RUN jobs.py seal usage then seal SUBMITTED
+04:03:38 step 10 EXIT 0 sealed via jobs.py
+04:03:53 step 11 RUN write TLDR 20261216-0359.md and run OPS-LANE-TLDR v10 deliverable checks
+04:03:53 step 11 EXIT 0 TLDR written, OPS checks echoed above
+04:04:21 step 12 RUN OPS-LANE-TLDR v10 deliverable checks (front matter parsed as YAML)
+04:04:21 step 12 EXIT 0 OPS checks echoed above
+04:04:28 step 13 RUN OPS-LANE-TLDR v10 deliverable checks (front matter by line delimiters)
+04:04:28 step 13 EXIT 0 OPS checks echoed above
+04:04:34 step 14 RUN python3 plans/context/jobcommit.py TLDR-0359 commit instance+P3.png+provenance+submit+TLDR+log --author ravi
+04:04:42 step 14 EXIT 0 jobcommit queued TLDR-0359 (exit echoed above)
