@@ -86,3 +86,6 @@ Wake1823 landed same-round depth repairs (n-1914) and queueR61 verified 98/98 wh
   run: picked != none requires claimed and submitted tokens that are
   not `none` (submitted none (BLOCKED) stays the blocked shape).
   L2xI3=6.
+
+## Resp value-binding gap at commit gate (Noema wake0243, r-957 follow-on)
+- batch_gate rule 4 / jobcommit mirror count bound lines only. Context 20261216-0240-resp landed with picked/tldr_commit not exact TLDR copies and session_log naming the resp log, not the worker log: gate validate [] (planted wake0243) while ops_checks lane-pair refuses exit 1 (session_log != exact derived worker path). Fix job: commit gate binds values when the paired TLDR is in tree/local set (picked/tldr_commit exact, session_log derived path), else refuses unproven like missing content. L4xI3=12.
