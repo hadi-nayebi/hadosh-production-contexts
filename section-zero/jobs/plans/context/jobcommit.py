@@ -1094,7 +1094,11 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None)
                 for k in (r, tldr, r[:-len('.md')] + '.session.log'):
                     if k in contents: resp_contents[PRE + k] = contents[k]
             else:
-                for k in (r, tldr):
+                # resp session log too (tldr0604): rule 8 needs its content;
+                # omitting it refused every honest new resp commit as
+                # 'session log unproven' on the local-read path (the
+                # batch_gate resp bug lanes reported since ~0458).
+                for k in (r, tldr, r[:-len('.md')] + '.session.log'):
                     try: resp_contents[PRE + k] = open(os.path.join(L, k), errors='ignore').read()
                     except OSError: pass  # absent content = unproven refusal in validate
     # Rule 9 mirror (n-2089 queueR196): HQ.json in manifest must parse,
@@ -1193,6 +1197,23 @@ def test_inbox_batch_gate():
          inbox_batch_gate_errors([resp], set(), [], {}))
     case('landed lane resp exempt',
          inbox_batch_gate_errors([resp], {PRE + resp}, [], {}) == [])
+    # tldr0604: local-read path (contents=None) must load the resp session
+    # log itself; omitting it refused every honest resp commit as unproven.
+    global L
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(os.path.join(d, 'hq', 'lane_tldr', 'Context'))
+        for rel, text in ((resp, good), (tldr, good_t),
+                          (rlog, 'session_id: s1\nRUN y exit 0\n')):
+            open(os.path.join(d, rel), 'w').write(text)
+        old_L = L; L = d + '/'
+        try:
+            case('lane resp local-read honest pair ok (tldr0604)',
+                 inbox_batch_gate_errors([resp, rlog], set(), []) == [])
+            open(os.path.join(d, rlog), 'w').write('session_id: other\n')
+            case('lane resp local-read wrong session refused (tldr0604)',
+                 inbox_batch_gate_errors([resp, rlog], set(), []))
+        finally:
+            L = old_L
     return ok
 
 

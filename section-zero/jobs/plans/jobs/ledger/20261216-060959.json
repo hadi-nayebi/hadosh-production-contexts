@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-0607",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0604-resp.md",
+   "hq/lane_tldr/TestB/20261216-0604-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0604 accept U12S7 draft",
+  "enqueued_at": 1797419333.0176835
+ },
+ {
+  "job_id": "TLDR-P0605",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-DRAFT-U13S2-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-0605.md",
+   "hq/lane_tldr/Production/20261216-0605.session.log",
+   "job_instances/PDF-SEG-DRAFT-U13S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U13S2-ravi-PROD/briefs/P4.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U13S2-ravi-PROD/briefs/P4.txt",
+   "job_instances/PDF-SEG-DRAFT-U13S2-ravi-PROD/briefs/P5.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U13S2-ravi-PROD/briefs/P5.txt",
+   "job_instances/PDF-SEG-DRAFT-U13S2-ravi-PROD/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 85,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0605 PDF-SEG-DRAFT-U13S2-ravi-PROD submitted",
+  "enqueued_at": 1797419355.4084961
+ },
+ {
+  "job_id": "TLDR-0604a",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr0604 fix batch_gate resp bug: jobcommit local-read loads resp session log (rule8), planted tests",
+  "enqueued_at": 1797419357.4532492
+ },
+ {
+  "job_id": "SWEEP-0609",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0602.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
