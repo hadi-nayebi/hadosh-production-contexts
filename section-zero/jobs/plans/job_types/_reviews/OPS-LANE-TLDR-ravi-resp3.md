@@ -19,3 +19,5 @@ r3-1: major L3xI4=12 why: duplicate bound lines first-match, a second checks/com
 r3-1: fixed v5: each bound line exactly once; plant second checks 0/5 exit 1.
 r3-2: major L3xI3=9 why: lifecycle/claimed_by searched whole file, body text passed for front matter the engine seals.
 r3-2: fixed v5: front matter only; plant body-only lifecycle exit 1.
+r3-3: major L3xI3=9 why: queued via jobcommit for anything seals with no picked id.
+r3-3: fixed v6: queued via jobcommit must name the picked instance exactly; plant for banana exit 1.
