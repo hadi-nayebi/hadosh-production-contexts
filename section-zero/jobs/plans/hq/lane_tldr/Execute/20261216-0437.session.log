@@ -1,0 +1,9 @@
+session_id: execute-0437-a79a8f375a5d4fab
+RUN setup lane-execute-0437 from 0434 tree, worker session minted exit 0
+RUN sync.py first call GET git/ref/heads/muse/sz-jobs exit 403 GitHub API rate limit exceeded 2026-12-16 09:38 UTC, hard stop, no retry
+BLOCKED fresh sync / pick / push / readback impossible this wake, claim nothing
+RUN local verify last-synced OPS-LANE-TLDR v10, OPS-LANE-RESPOND v9, lanes.noema.yaml Execute=builder, five sync-set files present, prev 0434/0431 TLDRs with no resp in tree exit 0
+DECIDE 0431 resp missing more than one wake at last synced state, MINIMAL picked-none TLDR, never mint, never pick side:ravi
+SKIP lane_wake --claim (no fresh head; claiming stopped)
+DECIDE TLDR+log local only, commit queued TLDR-0437 shape with not-landed finding, correction/push owed in actions
+RUN OPS-LANE-TLDR v10 deliverable checks report_file gen/20261216-0437.md lane Execute (see check step)

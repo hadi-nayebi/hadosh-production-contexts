@@ -1,0 +1,9 @@
+session_id: execute-0440-3dccfeb47f584788
+RUN setup lane-execute-0440 from 0434 tree, worker session minted exit 0
+RUN sync.py head a3aed742799b183432519ca322095e71b109bef5 fetch 29 changed-only exit 0, all five sync-set files present, team_post PLANS relative
+RUN read fresh OPS-LANE-TLDR v10, OPS-LANE-RESPOND v9, lanes.noema.yaml Execute=builder, prev 0434 TLDR no resp, 0431 resp accept landed exit 0
+DECIDE 0434 resp missing more than one wake (0437+0440), MINIMAL picked-none, claim nothing, never mint, never pick side:ravi
+RUN lane_wake --lane Execute --worker Execute-0440 --side noema (no --claim) exit 3 NONE claimable, running own none, blocked own none
+SKIP lane_wake --claim (missing-resp stop; queue empty anyway)
+DECIDE land queued 0437 TLDR+log verbatim and corrected 0434 TLDR+log with 0440 TLDR+log in one commit, read back at head
+RUN OPS-LANE-TLDR v10 deliverable checks report_file gen/20261216-0440.md lane Execute (see check step)

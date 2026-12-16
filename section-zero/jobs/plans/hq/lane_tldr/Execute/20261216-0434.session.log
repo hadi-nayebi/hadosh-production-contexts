@@ -7,3 +7,4 @@ RUN queue recount CLAIMABLE 7 all side:ravi, HELD side:noema 4, SUBMITTED side:n
 DECIDE picked none, MINIMAL TLDR, claim nothing, never mint, never pick side:ravi
 RUN OPS-LANE-TLDR v10 deliverable check report_file plans/hq/lane_tldr/Execute/20261216-0434.md (see check step)
 RUN deliverable checks tldr exit 0, instance exit 0 (2/2)
+BLOCKED push attempt0 stale 422, attempt1 patch 200 commit a3aed742799b183432519ca322095e71b109bef5, readback GitHub 403 API rate limit hard stop; landed copy checks 2/2 fails v10 picked-none n<=1, corrected delivered text checks 1/1 prepared locally, correction push+readback owed
