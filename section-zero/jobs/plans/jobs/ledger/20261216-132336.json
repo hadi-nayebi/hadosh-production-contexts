@@ -1,0 +1,135 @@
+[
+ {
+  "job_id": "TLDR-1323",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1320-resp.md",
+   "hq/lane_tldr/TestB/20261216-1320-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1320 idle",
+  "enqueued_at": 1797445348.8595152
+ },
+ {
+  "job_id": "TLDR-1320",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1320-resp.md",
+   "hq/lane_tldr/Context/20261216-1320-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1320.md",
+   "hq/lane_tldr/Context/20261216-1320.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context1320 picked none exit5 own U14 R3C blocks"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1320 picked none",
+  "enqueued_at": 1797445351.2546282
+ },
+ {
+  "job_id": "TLDR-P1320",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1320.md",
+   "hq/lane_tldr/Production/20261216-1320.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1320 TLDR MINIMAL picked none exit 4",
+  "enqueued_at": 1797445355.6092708
+ },
+ {
+  "job_id": "MAIN-1322w",
+  "author": "ravi",
+  "files": [
+   "context/pusher.py",
+   "job_types/claim.py"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim.py fetch depth 1500 (no shared-mirror truncation); pusher SUBMIT-RECORD-1320 exemption from inbox create-only gate (planted selftest)",
+  "enqueued_at": 1797445355.7197266
+ },
+ {
+  "job_id": "MAIN-1322a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1085.lock",
+   "hq/inbox_ravi/_alloc/r-1086.lock",
+   "hq/inbox_ravi/_alloc/r-1087.lock",
+   "hq/inbox_ravi/r-1085.md",
+   "hq/inbox_ravi/r-1086.md",
+   "hq/inbox_ravi/r-1087.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 13:21/13:22 skills as project memory, one-sided bias",
+  "enqueued_at": 1797445367.5318565
+ },
+ {
+  "job_id": "MAIN-1323S",
+  "author": "ravi",
+  "files": [
+   "context/reports/MAIN-1323S.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "jobs/ctx/71028.md"
+  ],
+  "deletes": [],
+  "lines_added": 72,
+  "lines_removed": 7,
+  "beat_bytes": {
+   "MAIN-1323S.md": [
+    0,
+    563
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "SHARED_INSTRUCTIONS rebuilt from AGENTS (fetch depth 1500 line + 2026-12-16 rules)",
+  "enqueued_at": 1797445372.0562663
+ },
+ {
+  "job_id": "SWEEP-1323",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1320__context__1320.md",
+   "hq/team_ravi/testb-20261216-1320__testb__1320.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

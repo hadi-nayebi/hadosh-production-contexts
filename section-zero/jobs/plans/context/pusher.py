@@ -540,6 +540,7 @@ INBOX_REFUSED = []  # row 60084: inbox files skipped by plan_batch's create-only
 RESURRECTED_REMOVED = []  # DELETE-LANDING-1250: sync-resurrected queued deletions removed again + landed
 DELETES_REFUSED = []  # DELETE-QUEUE: queued deletions skipped this cycle (recreated locally / also queued with content), named in the cycle log
 INBOX_RE = re.compile(r'^hq/inbox_(?:ravi|noema)/[^/]+\.md$')
+SUBMIT_RE = re.compile(r'^([A-Za-z0-9][A-Za-z0-9._-]*)-submit\.md$')
 
 
 def inbox_create_only_offender(rel, rem, data):
@@ -550,6 +551,14 @@ def inbox_create_only_offender(rel, rem, data):
     a same-id file already at head with different bytes refuses; a fresh id
     (absent at head) and an identical re-push pass. Author renumbers."""
     if not INBOX_RE.match(rel):
+        return False
+    # SUBMIT-RECORD-1320: <instance_id>-submit.md is that instance's own
+    # deliverable (identity-locked in its target_files), not a numbered note.
+    # A reseal/redo rewrites it; refusing it stranded ~20 seals per cycle
+    # (gitq LOG 13:20). Exempt only when the instance file exists; a stray
+    # '-submit.md' with no instance stays create-only.
+    m = SUBMIT_RE.match(os.path.basename(rel))
+    if m and os.path.exists(L + 'job_instances/' + m.group(1) + '.md'):
         return False
     cur = rem.get(PRE + rel)
     return cur is not None and cur != blob_sha(data)
@@ -572,16 +581,24 @@ def selftest_inbox_create_only():
             open(L + 'hq/inbox_noema/n-10000.md', 'w').write('fresh\n')
             open(L + 'hq/inbox_ravi/r-9999.md', 'w').write('same\n')
             open(L + 'hq/OTHER.md', 'w').write('edited\n')
-            rem = {PRE + 'hq/inbox_noema/n-9999.md': blob_sha(b'liaison original\n'),
+            os.makedirs(L + 'job_instances')
+            open(L + 'job_instances/T-U1-ravi-R2.md', 'w').write('inst\n')
+            open(L + 'hq/inbox_ravi/T-U1-ravi-R2-submit.md', 'w').write('reseal\n')
+            open(L + 'hq/inbox_ravi/NOINST-submit.md', 'w').write('stray\n')
+            rem = {PRE + 'hq/inbox_ravi/T-U1-ravi-R2-submit.md': blob_sha(b'first seal\n'),
+                   PRE + 'hq/inbox_ravi/NOINST-submit.md': blob_sha(b'orig\n'),
+                   PRE + 'hq/inbox_noema/n-9999.md': blob_sha(b'liaison original\n'),
                    PRE + 'hq/inbox_ravi/r-9999.md': blob_sha(b'same\n'),
                    PRE + 'hq/OTHER.md': blob_sha(b'old\n')}
             rels = ['hq/inbox_noema/n-9999.md', 'hq/inbox_noema/n-10000.md',
-                    'hq/inbox_ravi/r-9999.md', 'hq/OTHER.md']
+                    'hq/inbox_ravi/r-9999.md', 'hq/OTHER.md',
+                    'hq/inbox_ravi/T-U1-ravi-R2-submit.md', 'hq/inbox_ravi/NOINST-submit.md']
             items, ledger, _, _ = plan_batch(
                 [('GATE-INBOX-ID-TAIL-1947', {'msgs': ['gate/done-unreviewed: t'], 'author': 'ravi', 'entries': []}, rels)],
                 [], rem)
             ok = (PRE + 'hq/inbox_noema/n-9999.md' not in items
-                  and INBOX_REFUSED == ['hq/inbox_noema/n-9999.md']
+                  and INBOX_REFUSED == ['hq/inbox_noema/n-9999.md', 'hq/inbox_ravi/NOINST-submit.md']
+                  and items.get(PRE + 'hq/inbox_ravi/T-U1-ravi-R2-submit.md') == 'reseal\n'
                   and items.get(PRE + 'hq/inbox_noema/n-10000.md') == 'fresh\n'
                   and PRE + 'hq/inbox_ravi/r-9999.md' not in items
                   and items.get(PRE + 'hq/OTHER.md') == 'edited\n')

@@ -1,0 +1,20 @@
+session_id: d5bbf298-3b6c-473f-ba9f-05ea21fc048f
+13:21:10 step 1 RUN read plans/job_types/ops/OPS-LANE-TLDR.md; ls plans/hq/lane_tldr/Context/ | tail -20; date
+13:21:10 step 1 EXIT 0 OPS-LANE-TLDR v11 read; latest Context TLDR 20261216-1314 no -resp yet (one wake); stamp 1320
+13:21:10 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-1314.md and head session log
+13:21:10 step 2 EXIT 0 previous wake picked PDF-LEGIBILITY-U14-ravi-R3C BLOCKED execution-risk after claim, resp pending one wake only so claim allowed
+13:21:15 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log --oneline -3 FETCH_HEAD
+13:21:17 step 3 EXIT 0 fresh muse/sz-jobs fetched
+13:21:21 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1320 --side ravi --claim
+13:21:39 step 4 EXIT 5 lane_wake output in ~/workspace/scratch/ctx1320-lane_wake.txt
+13:22:06 step 5 RUN grep picked-none precedent TLDRs in plans/hq/lane_tldr/Context/
+13:22:06 step 5 EXIT 0 picked-none shape checks 1/1 stamps none/none commit queued TLDR-<HHMM>
+13:22:06 DECIDE lane_wake exit 5 own live job, body step 1: MINIMAL picked none and stop, claim nothing new
+13:22:06 step 6 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1320.md
+13:22:06 step 6 EXIT 0 TLDR written
+13:22:12 step 7 RUN OPS-LANE-TLDR v11 deliverable checks report_file=plans/hq/lane_tldr/Context/20261216-1320.md lane=Context
+13:22:12 step 7 EXIT 2 deliverable checks run, counts in stdout (picked-none TLDR counts 1/1 per v9 coherence)
+13:22:24 step 8 RUN deliverable checks retry with line-delimited front matter parse
+13:22:24 step 8 EXIT 0 deliverable checks both run; TLDR counts 1/1 picked-none coherence
+13:22:30 step 9 RUN python3 plans/context/jobcommit.py TLDR-1320 "Context1320 picked none exit5 own U14 R3C blocks" --files plans/hq/lane_tldr/Context/20261216-1320.md plans/hq/lane_tldr/Context/20261216-1320.session.log --author ravi
+13:22:31 step 9 EXIT 0 jobcommit TLDR-1320 queued-or-refused per stdout

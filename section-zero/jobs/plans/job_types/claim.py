@@ -17,7 +17,7 @@ mutex the stale lock is re-read and deleted, then O_EXCL create (only one conten
 takeover is printed; no .expired-<ts> file is left behind (PAPER-2015), the new lock overwrites
 the same path in git.
 Release renames the lock to .released-<ts> (kept as the record of who did the round).
---git: fetch muse/sz-jobs (depth 5) into ~/workspace/section-zero/repo and refuse if the OTHER lead
+--git: fetch muse/sz-jobs (depth 1500, never truncating the shared mirror the dashboard reads) into ~/workspace/section-zero/repo and refuse if the OTHER lead
 holds the same lock in FETCH_HEAD (section-zero/jobs/plans/job_types/_claims/locks/) and it is not expired.
 Repo dir elsewhere (Noema's VM has no ~/workspace/section-zero/repo): set CLAIM_REPO=<path to a clone>
 (and CLAIM_BRANCH / CLAIM_GIT_PREFIX if the layout differs). A missing repo dir exits 2 naming the
@@ -105,7 +105,7 @@ def git_fetch():
     """Fetch muse/sz-jobs; a failure stops the claim (exit 2), never reads a stale FETCH_HEAD."""
     require_repo()
     try:
-        r = subprocess.run(["git", "-C", REPO, "fetch", "-q", "--depth", "5", "origin", BRANCH],
+        r = subprocess.run(["git", "-C", REPO, "fetch", "-q", "--depth", "1500", "origin", BRANCH],
                            capture_output=True, text=True, timeout=120)
         rc, err = r.returncode, (r.stderr or "").strip().splitlines()[-1:] or [""]
     except Exception as e:          # timeout, missing git
