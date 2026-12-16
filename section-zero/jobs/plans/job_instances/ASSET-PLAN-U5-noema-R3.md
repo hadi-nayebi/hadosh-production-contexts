@@ -93,7 +93,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U5-noema-R3
 type_version: 19
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'ASSET-PLAN v19 test round 3 copy-mint (tldr1252, same source pins as ravi R3): list every asset the FINAL-stamped unit-05 PDF (unit-05-APPROVED-v7.pdf sha256 cb3f9141f9ea73fb, git-tree path)
   needs, one row per element occurrence with producing type; empty canonical registry; CLAIMABLE lane pick, no hand run'
@@ -127,8 +127,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-1304
+claimed_at: '2026-12-16T18:05:27+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -154,7 +154,9 @@ priority: 4
 history:
 - 2026-12-16T17:58:28+00:00 PLANNED->PENDING minted
 - 2026-12-16T17:58:49+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T18:05:27+00:00 CLAIMABLE->CLAIMED by Execute-1304
+kill_at: '2026-12-16T18:45:27+00:00'
+claimed_head: fb1932424669886a2acccc7c84b99ef82af8a811
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type
