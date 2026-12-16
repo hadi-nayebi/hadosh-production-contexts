@@ -12,3 +12,8 @@ Format: `- [L×I=score] class · why · source` then the finding text.
 - [r12-1, minor L2xI3=6, queueR197] lettering check type-checks neither side
   of axis_labels: draft "north"/false seals. Guard both sides at next
   run-exposed bump: labels must be array of strings, absent key still [].
+- [r-1005, minor L3xI1=3, queueR199 agree park] type says bold markup
+  added but never says which words earn bold; same input diverges
+  legitimately (noema "**home** … **patrol**" vs ravi "**home** …
+  patrol", R4-R pages diff one line). Skill line at next bump, no
+  mechanical gate.

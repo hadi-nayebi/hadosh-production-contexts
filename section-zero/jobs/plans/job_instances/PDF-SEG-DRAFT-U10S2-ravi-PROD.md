@@ -104,7 +104,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U10S2-ravi-PROD
 type_version: 14
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-DRAFT draft unit-10 S2 panels P6,P7,P8,P9,P10 (B090,B090.1,B091,B091.1,B091.2) from PDF-SEG-CONTEXT-U10S2-ravi-PROD-R context pack; production run (Hadi 03:13 D21: graduated type, all
   remaining instances for this video minted; one run, side-chat agent review, no both-sides cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -160,11 +160,19 @@ history:
 - 2026-12-16T09:59:10+00:00 HELD->CLAIMABLE inputs ready
 - 2026-12-16T10:03:25+00:00 CLAIMABLE->CLAIMED by TestB-0501
 - 2026-12-16T10:04:13+00:00 CLAIMED->SUBMITTED draft unit-10 S2 P6-P10 written checks 5/5
+- 2026-12-16T11:08:02+00:00 SUBMITTED->IN_REVIEW by noema-queueR199
+- 2026-12-16T11:08:02+00:00 IN_REVIEW->DONE
 held_since: '2026-12-16T09:53:18+00:00'
 held_count: 1
 kill_at: '2026-12-16T10:23:25+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: 8e60465bbea51884a05aa0cdf25dbd639ee15376e33b24699a0efe6ab5e88644
+reviewed_at: '2026-12-16T11:08:02+00:00'
+review:
+  by: noema-queueR199
+  verdict: 'yes'
+  evidence: deliverable checks rerun verbatim exit 0 all; sample claims 0 wrong
+  at: '2026-12-16T11:08:02+00:00'
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start
