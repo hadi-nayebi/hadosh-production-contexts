@@ -1,0 +1,38 @@
+session_id: worker-ctx-20261216-0408-01
+04:08:28 step 1 RUN git fetch fresh muse/sz-jobs + check previous TLDR 0405 resp presence
+04:08:29 step 1 EXIT 0 fetched; 0405 resp missing (one wake)
+04:08:29 DECIDE proceed claim: missing 0405 response is one wake only, not >1 per OPS-LANE-TLDR v10
+04:08:35 step 2 RUN check git lock holder then retry fetch once
+04:08:39 step 2 EXIT 0 fetch retry done (see output)
+04:08:43 DECIDE step1 fetch first attempt exit128 shallow.lock held by concurrent fetch; step2 retry exit0, fresh head available
+04:08:43 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0408 --side ravi --claim
+04:08:51 step 3 EXIT 0 claimed PDF-PANEL-IMAGE-U9S1P4-ravi-R7; SKIPPED PDF-SEG-CONTEXT-U9S2-ravi-PROD v12 not graduated v10
+04:08:51 step 4 RUN read history files + instance + brief/prompt + verify source shas
+04:08:59 step 4 EXIT 0 history+instance+brief/prompt read, shas checked
+04:09:06 step 5 RUN media.image_gen prompt verbatim from P4.prompt.txt size 1920x1080
+04:09:25 step 5 EXIT 0 image generated 1920x1080 webp
+04:09:25 step 6 RUN convert webp to P4.png + identify
+04:09:27 step 6 EXIT 0 P4.png written
+04:09:36 step 7 RUN view P4.png count arrow heads
+04:09:36 step 7 EXIT 0 viewed: two glowing spheres dark void, boat at top tip of second, faint path between, no text; counted 12 heads left and 12 right vs thirteen-arrow brief
+04:09:36 DECIDE retry once same verbatim prompt per skill count rule, keep closer count
+04:09:36 step 8 RUN media.image_gen retry verbatim 1920x1080
+04:09:57 step 8 EXIT 0 retry generated 1920x1080
+04:09:57 step 9 RUN convert retry to scratch png for viewing
+04:09:58 step 9 EXIT 0 retry png written
+04:10:06 step 10 RUN view retry + read prior provenance/submit format
+04:10:06 step 10 EXIT 0 retry viewed worse tangential ring landscape globes; prior formats read
+04:10:06 DECIDE keep first image 12/12 radial heads, boat at top tip second, faint path, no text; retry rejected
+04:10:13 step 11 RUN write P4.provenance.txt + submit record with full shas
+04:10:13 step 11 EXIT 0 provenance+submit written
+04:10:20 step 12 RUN 3 instance deliverable checks verbatim
+04:10:23 step 12 EXIT 0 deliverable checks run (exits above)
+04:10:29 step 13 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U9S1P4-ravi-R7 --output plans/job_instances/PDF-PANEL-IMAGE-U9S1P4-ravi-R7/P4.png
+04:10:29 step 13 EXIT 0 sealed (see lifecycle above)
+04:10:48 step 14 RUN write TLDR 20261216-0408.md
+04:10:48 step 14 EXIT 0 TLDR written
+04:10:53 step 15 RUN OPS-LANE-TLDR v10 deliverable checks report_file Context 0408 lane Context
+04:10:53 step 15 EXIT 0 TLDR checks run (exits above)
+04:11:09 step 15 NOTE first yaml split parse failed (embedded ---), retry via jobs.read tldr_check1:0 tldr_check2:0
+04:11:09 step 16 RUN jobcommit TLDR-0408 instance+P4.png+provenance+submit+TLDR+log --author ravi
+04:11:10 step 16 EXIT 0 jobcommit queued TLDR-0408 (see output)

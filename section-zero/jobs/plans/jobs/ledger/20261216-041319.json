@@ -1,0 +1,30 @@
+[
+ {
+  "job_id": "TLDR-0408",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U9S1P4-ravi-R7-submit.md",
+   "hq/lane_tldr/Context/20261216-0408-resp.md",
+   "hq/lane_tldr/Context/20261216-0408-resp.session.log",
+   "hq/lane_tldr/Context/20261216-0408.md",
+   "hq/lane_tldr/Context/20261216-0408.session.log",
+   "hq/team_ravi/context-20261216-0412__context__0412.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S1P4-ravi-R7.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S1P4-ravi-R7/P4.png",
+   "job_instances/PDF-PANEL-IMAGE-U9S1P4-ravi-R7/P4.provenance.txt",
+   "jobs/ctx/TLDR-0408.md"
+  ],
+  "deletes": [],
+  "lines_added": 125,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 0408 PDF-PANEL-IMAGE-U9S1P4-ravi-R7 SUBMITTED"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0408 accept, F1 F2 F3 routed",
+  "enqueued_at": 1797412270.5868227
+ }
+]

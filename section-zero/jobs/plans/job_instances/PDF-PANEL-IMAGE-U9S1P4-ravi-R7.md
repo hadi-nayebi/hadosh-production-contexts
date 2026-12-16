@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U9S1P4-ravi-R7
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Mint-ahead mirror (n-2068 ask, D24 lanes x2): panel P4 image Unit 9 S1 from DONE PDF-SEG-DRAFT-U9S1-ravi-CONF, same input as noema R7 for cross-side agreement; skill pinned at claim; Context/TestB
   lane picks CLAIMABLE'
@@ -108,10 +108,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-0408
+claimed_at: '2026-12-16T09:08:46+00:00'
+done_at: '2026-12-16T09:10:29+00:00'
+own_minutes: 1.7
 attempts: 0
 writer: Ravi
 reviewer_writer: Noema
@@ -130,7 +130,13 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T09:06:25+00:00 PLANNED->PENDING minted
 - 2026-12-16T09:06:27+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T09:08:46+00:00 CLAIMABLE->CLAIMED by Context-0408
+- 2026-12-16T09:10:29+00:00 CLAIMED->RUNNING
+- 2026-12-16T09:10:29+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S1P4-ravi-R7/P4.png
+kill_at: '2026-12-16T09:18:46+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 5341d575488ecaed8c0a8ed5b8ef27d9f955ccbcfc62ef93ba7a820155b55409
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U9S1P4-ravi-R7/P4.png
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
