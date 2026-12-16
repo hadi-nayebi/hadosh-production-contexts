@@ -1,0 +1,7 @@
+session_id: forward-54d9397044d04235
+RUN sync.py head b3c002f109216c6af84abfe585f1e6d663d7592a fetch 38 exit 0; sync-set 5/5 present; types OPS-LANE-TLDR v10 OPS-LANE-RESPOND v9; lanes Forward=builder max_claimed 1
+DECIDE previous 0445 unanswered one wake only (0433/0436/0439/0442 resp landed), claim allowed
+RUN lane_wake.py --lane Forward --worker Forward-0448 --side noema --claim exit 3 NONE claimable; killed none unlocked 2 side:ravi HELD->CLAIMABLE local engine transition not committed (picked-none commit is TLDR+log); running own none blocked own none; review candidates PDF-SEG-DRAFT-U6S1-noema-R2, PDF-SEGMENT-U7-ravi-PROD-R-R not reviewed by worker
+DECIDE picked none, mint-ahead gap persists: 0 CLAIMABLE side:noema, CLAIMABLE all side:ravi; worker never mints/picks ravi
+SKIP instance run/seal (nothing picked)
+RUN OPS-LANE-TLDR v10 deliverable checks (tldr+instance, report_file 20261216-0448 lane Forward) tldr exit 0 instance exit 0
