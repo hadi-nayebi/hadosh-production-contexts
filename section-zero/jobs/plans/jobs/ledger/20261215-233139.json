@@ -1,0 +1,23 @@
+[
+ {
+  "job_id": "TLDR-2329a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U6S1-noema-R4.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R4.md",
+   "job_instances/PDF-SEG-DRAFT-U6S1-noema-R4.md",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi-R4.md",
+   "job_instances/PDF-SEGMENT-U6-noema-R4.md",
+   "job_instances/PDF-SEGMENT-U6-ravi-R4.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "hold U6 R4 x6: vary-input ruling 23:28, round 4 re-mints on unit-07",
+  "enqueued_at": 1797395453.8217847
+ }
+]

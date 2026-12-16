@@ -95,8 +95,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U6-ravi-R4
 type_version: 16
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: HELD
+held_on: 'vary-input ruling Hadi 23:28: round 4 takes new real input unit-07, never same unit twice; U6 R4 superseded, re-mint on unit-07'
 objective: 'Job 1 round 4 (star 4/5 attempt) on PDF-SEGMENT v16: segment Unit 6 locked transcript, same input as round 3, instance-folder target only (canonical segments refused under ab_existing); Ravi
   side, Context TLDR worker picks CLAIMABLE'
 source:
@@ -126,7 +126,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: ''
+held_since: '2026-12-16T04:30:47+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -134,6 +134,8 @@ attempts: 0
 history:
 - 2026-12-16T04:16:33+00:00 PLANNED->PENDING minted
 - 2026-12-16T04:16:34+00:00 PENDING->CLAIMABLE inputs ready
+- '2026-12-16T04:30:47+00:00 CLAIMABLE->HELD vary-input ruling Hadi 23:28: round 4 takes new real input unit-07, never same unit twice; U6 R4 superseded, re-mint on unit-07'
+held_count: 1
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

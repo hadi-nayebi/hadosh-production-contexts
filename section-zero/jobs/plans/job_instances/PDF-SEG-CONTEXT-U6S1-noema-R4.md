@@ -69,8 +69,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S1-noema-R4
 type_version: 9
-lifecycle: PENDING
-held_on: ''
+lifecycle: HELD
+held_on: 'vary-input ruling Hadi 23:28: round 4 takes new real input unit-07, never same unit twice; U6 R4 superseded, re-mint on unit-07'
 objective: 'Job 2 round 4 (star 4/5 attempt) on PDF-SEG-CONTEXT v9: context pack Unit 6 S1, same canonical input as round 3 (segments bbac75a0); Noema side, lane TLDR picks CLAIMABLE'
 source:
 - path: plans/job_instances/PDF-SEGMENT-U6-noema/segments.json
@@ -105,6 +105,10 @@ writer: Noema
 reviewer_writer: Ravi
 history:
 - 2026-12-16T04:27:37+00:00 PLANNED->PENDING minted
+- 2026-12-16T04:30:42+00:00 PENDING->CLAIMABLE inputs ready
+- '2026-12-16T04:30:47+00:00 CLAIMABLE->HELD vary-input ruling Hadi 23:28: round 4 takes new real input unit-07, never same unit twice; U6 R4 superseded, re-mint on unit-07'
+held_since: '2026-12-16T04:30:47+00:00'
+held_count: 1
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
