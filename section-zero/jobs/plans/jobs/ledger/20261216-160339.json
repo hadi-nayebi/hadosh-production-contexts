@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "CLAIM-TestB-1601",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U1-ravi-R20.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-PLAN-U1-ravi-R20 by TestB-1601 before work",
+  "enqueued_at": 1797454958.0816658
+ },
+ {
+  "job_id": "SWEEP-1603",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1559-resp.md",
+   "hq/team_ravi/production-20261216-1601__production__1601.md",
+   "hq/team_ravi/testb-20261216-1600__testb__1600.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

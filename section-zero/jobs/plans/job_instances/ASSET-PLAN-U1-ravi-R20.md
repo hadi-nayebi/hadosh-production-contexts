@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U1-ravi-R20
 type_version: 20
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 20 ravi mint-ahead (pipeline RED ravi-builder 0 claimable 1552; R14 U4 reactivated same wake, this is the second ahead): FINAL-stamped unit-01 PDF unit-01-APPROVED-v9.pdf
   sha256 3900601ba7b6d3c8, list every asset one row per unique asset; CLAIMABLE lane pick, no hand run; ask Noema copy-mint U1 R20 same input'
@@ -131,8 +131,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-1601
+claimed_at: '2026-12-16T21:02:37+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -158,7 +158,10 @@ priority: 5
 history:
 - 2026-12-16T20:55:06+00:00 PLANNED->PENDING minted
 - 2026-12-16T20:55:28+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T21:02:37+00:00 CLAIMABLE->CLAIMED by TestB-1601
+kill_at: '2026-12-16T21:42:37+00:00'
+skill_path: plans/job_types/_skills/ASSET-PLAN.skill.md
+skill_sha: 7aca7dae18b3dfae87f867feef2043cda791bc93c2ac89a1e26c95a857ef99fb
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type
