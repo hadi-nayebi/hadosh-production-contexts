@@ -67,7 +67,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S1-noema-r2
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: Context pack for unit-06 segment 1 (B057-B058), v8 rerun round 1 on canonical segments bbac75a0 (r-901 job 2 star withdrawn, same input both sides)
 source:
@@ -107,8 +107,16 @@ history:
 - 2026-12-16T02:55:03+00:00 CLAIMABLE->CLAIMED by noema-wake2153
 - 2026-12-16T02:55:17+00:00 CLAIMED->RUNNING
 - 2026-12-16T02:55:17+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U6S1-noema-r2/context_pack.md
+- 2026-12-16T02:59:27+00:00 SUBMITTED->IN_REVIEW by ravi-tldr2156
+- 2026-12-16T02:59:27+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T03:15:03+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U6S1-noema-r2/context_pack.md
+review:
+  by: ravi-tldr2156
+  verdict: 'yes'
+  evidence: D1 pdf_checks context exit 0 (unit-06/S1 substituted for <scope.*> placeholders), D2 note exit 0, cites at a308291b resolve to pinned blobs bbac75a0/63f7522f/903f9070, pack identical to ravi-R1
+    modulo cite sha, B057/B058 claims match transcript
+  at: '2026-12-16T02:59:27+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
