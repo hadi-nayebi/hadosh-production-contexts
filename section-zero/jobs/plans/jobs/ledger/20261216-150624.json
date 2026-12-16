@@ -1,0 +1,106 @@
+[
+ {
+  "job_id": "TLDR-B1501",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1501.md",
+   "hq/lane_tldr/TestB/20261216-1501.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 1501 picked none exit 4",
+   "catalog/done: TestB 1501 picked none exit 4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1501 picked none exit 4",
+  "enqueued_at": 1797451528.1207037
+ },
+ {
+  "job_id": "MAIN-1506n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1144.lock",
+   "hq/inbox_ravi/r-1144.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 15:02 to Noema",
+  "enqueued_at": 1797451562.1680775
+ },
+ {
+  "job_id": "TLDR-P1505",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1505.md",
+   "hq/lane_tldr/Production/20261216-1505.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1505 picked none exit4",
+  "enqueued_at": 1797451565.4799619
+ },
+ {
+  "job_id": "TLDR-1502",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1502-resp.md",
+   "hq/lane_tldr/Context/20261216-1502-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1502",
+  "enqueued_at": 1797451566.7808018
+ },
+ {
+  "job_id": "TLDR-1506",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1501-resp.md",
+   "hq/lane_tldr/TestB/20261216-1501-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1501 idle",
+  "enqueued_at": 1797451566.9605134
+ },
+ {
+  "job_id": "SWEEP-1506",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1502-resp.md",
+   "hq/team_ravi/production-20261216-1503__production__1503.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

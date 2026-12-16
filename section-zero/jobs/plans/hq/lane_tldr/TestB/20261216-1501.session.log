@@ -1,0 +1,18 @@
+session_id: 8f8ef128-e973-4339-b19b-d9b5740100a0
+15:04:03 step 1 RUN ls plans/hq/lane_tldr/TestB + head plans/job_types/ops/OPS-LANE-TLDR.md
+15:04:03 step 1 EXIT 0 OPS-LANE-TLDR v11 read; latest TLDR 1458
+15:04:16 step 2 RUN cat 20261216-1458.md + session.log + 1452-resp.md; date
+15:04:16 step 2 EXIT 0 1458 picked PDF-PANEL-IMAGE-U4S1P3-ravi-CAL submitted, resp pending one wake; 1452 resp accept
+DECIDE use scheduled stamp 20261216-1501, worker TestB-1501, jobcommit TLDR-B1501; previous response missing one wake only, claim allowed per type do_not_pick_when (>1 wake)
+15:04:24 step 3 RUN date; ls 20261216-1501*; uuid; mkdir scratch + lane dir
+15:04:24 step 3 EXIT 0 no 1501 files yet, session id generated
+15:04:34 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format=%h%ci%s FETCH_HEAD
+15:04:35 step 4 EXIT 0 fresh head fetched
+15:04:38 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1501 --side ravi --claim
+15:04:50 step 5 EXIT 4 wake output in scratch/testb-1501-wake.txt
+15:05:14 step 6 RUN write TLDR 20261216-1501.md + run OPS-LANE-TLDR deliverable check 1
+15:05:14 step 6 EXIT 0 TLDR written, deliverable check 1 exit 0 (see above)
+15:05:27 step 7 RUN extract deliverables JSON line + run both OPS-LANE-TLDR checks substituted
+15:05:27 step 7 EXIT 0 check1 exit 0 check2 exit 0; TLDR checks counted 1/1 for picked-none coherence (n<=1)
+15:05:27 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1501 "TestB 1501 picked none exit 4" --files plans/hq/lane_tldr/TestB/20261216-1501.md plans/hq/lane_tldr/TestB/20261216-1501.session.log --author ravi
+15:05:34 step 8 EXIT 0 jobcommit queued TLDR-B1501
