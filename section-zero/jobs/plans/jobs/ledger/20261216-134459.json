@@ -1,0 +1,29 @@
+[
+ {
+  "job_id": "TLDR-B1340",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-08/fresh_check_95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3.md",
+   "context/units/unit-08/fresh_status_95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3.json",
+   "hq/inbox_ravi/PDF-FRESH-CHECK-U8-ravi-R1-submit.md",
+   "hq/lane_tldr/TestB/20261216-1340.md",
+   "hq/lane_tldr/TestB/20261216-1340.session.log",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R1.md",
+   "jobs/ctx/TLDR-B1340.md"
+  ],
+  "deletes": [],
+  "lines_added": 181,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "fresh_check_95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3.md": [
+    0,
+    4272
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 1340 PDF-FRESH-CHECK-U8-ravi-R1 BLOCKED page contract",
+  "enqueued_at": 1797446660.910694
+ }
+]

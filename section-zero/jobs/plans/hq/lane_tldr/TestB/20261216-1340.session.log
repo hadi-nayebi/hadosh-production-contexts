@@ -1,0 +1,32 @@
+session_id: sz-testb-20261216-1340-w1
+13:40:44 step 1 RUN cd ~/workspace/section-zero/polish && pwd && ls plans/job_types/ops/OPS-LANE-TLDR.md && date
+13:40:44 step 1 EXIT 0 polish dir ok, type file present, 20261216-1340 EST
+13:40:52 step 2 RUN mkdir -p lane dir scratch; ls lane dir tail; cat plans/job_types/ops/OPS-LANE-TLDR.md
+13:40:52 step 2 EXIT 0 OPS-LANE-TLDR v11 read, prev stamp 1338
+13:41:00 step 3 RUN cat 20261216-1338.md + session log + resp
+13:41:00 step 3 EXIT 0 prev TLDR paired resp present, shape read
+13:41:00 step 4 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo mirror) + write session log head
+13:41:00 step 4 EXIT 0 fetch ok
+13:41:05 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1340 --side ravi --claim
+13:41:16 step 5 EXIT 0 CLAIMED PDF-FRESH-CHECK-U8-ravi-R1 PDF-FRESH-CHECK@v9 kill 14:01 EST
+13:41:20 step 6 RUN cat history _later/PDF-FRESH-CHECK.md + instance file + type front matter
+13:41:30 step 6 EXIT 0 history _later read (p01, soft-hyphen, small-cap parked, n/a to honest run); instance CLAIMED TestB-1340 chain TestB-1216/Forward-1233
+13:41:35 step 7 RUN sha256sum sources+segments; pdfinfo; cat segments.json; cat transcript
+13:42:11 step 7 EXIT 0 all 4 source shas match; PDF 5 pages cover+15 panels; segments 6 (P11-P15 segment-page 6)
+13:42:30 step 8 RUN pdftoppm render + read 5 pages + transcript beats
+13:43:30 step 8 EXIT 0 pages viewed: dark cinematic typed captions no balloons; P11/P14 no caption silent beats
+13:43:40 step 9 RUN grep checker page logic; standards ids T1-4 V1-37 S1-20
+13:43:40 step 9 EXIT 0 checker expects panel page=segment index, p6 outside 5-page PDF [L:check]/[L:mint] edge
+13:43:50 DECIDE write honest report on actual PDF pages, run checks, seal BLOCKED if checker refuses; never fake pages
+13:43:55 step 10 RUN python3 plans/core/jobs/jobs.py --help / seal help
+13:44:10 step 10 EXIT 0 jobs.py seal/state help read
+13:44:20 step 11 RUN write fresh_check + fresh_status + submit note via python (honest verdicts, actual pages)
+13:43:19 step 11 EXIT 0 report/status/note written done 0.671 off 25
+13:43:25 step 12 RUN four deliverable checks (blind report status note)
+13:43:44 step 12 EXIT 1 blind 0 note 0 report 1 (12 page findings) status 1 derived
+13:43:50 DECIDE checker edge proven: segment-page p6 outside 5-page PDF and cover p1 panel-less; seal BLOCKED, route to mint/check owner
+13:43:55 step 13 RUN fix submit note result BLOCKED; rerun note check; jobs.py state BLOCKED
+13:44:00 step 13 EXIT 1 note BLOCKED token refused (only DONE/SUBMITTED/COMPLETE/OK/PASS); state BLOCKED ok
+13:44:05 step 14 RUN write TLDR 20261216-1340.md + count session lines
+13:44:20 step 14 EXIT 0 TLDR written BLOCKED checks 1/4
+13:44:25 step 15 RUN python3 plans/context/jobcommit.py TLDR-B1340 "TestB 1340 PDF-FRESH-CHECK-U8-ravi-R1 BLOCKED page contract" --files instance fresh_check fresh_status submit-note TLDR session-log --author ravi
