@@ -64,7 +64,7 @@ def segments(seg, tx, stdp):
     seen = []
     for i, s in enumerate(segs):
         seen += s.get("beats", [])
-        if cap and len(s.get("panels", [])) > cap: errs.append(f"segment {i}: {len(s['panels'])} panels > {cap}")
+        # PDF-SEGMENT v14 (Hadi 2026-12-15 21:07): no panels_per_page cap per segment; panel count follows the scene.
         for c in s.get("consolidations", []):
             if not str(c.get("why", "")).strip(): errs.append(f"segment {i}: consolidation without why")
     dup = {b for b in seen if seen.count(b) > 1}
@@ -436,7 +436,8 @@ def selftest():
     assert segments(good, tx, j("l.json", {"visual": [{"id": "V7", "key": "panels_per_page", "value": 4}]})) == []; ok += 1
     assert any("missing" in e for e in segments(j("m.json", {"segments": [{"beats": ["B001"], "panels": [1]}]}), tx, st)); ok += 1
     assert any("more than one" in e for e in segments(j("d.json", {"segments": [{"beats": ["B001", "B002"], "panels": [1]}, {"beats": ["B002", "B003"], "panels": [1]}]}), tx, st)); ok += 1
-    assert any("> 4" in e for e in segments(j("p.json", {"segments": [{"beats": ["B001", "B002", "B003"], "panels": [1, 2, 3, 4, 5]}]}), tx, st)); ok += 1
+    # PDF-SEGMENT v14: five panels in one segment under panels_per_page 4 is no longer a cap finding
+    assert not any("panels >" in e for e in segments(j("p.json", {"segments": [{"beats": ["B001", "B002", "B003"], "panels": [1, 2, 3, 4, 5]}]}), tx, st)); ok += 1
     assert any("order" in e for e in segments(j("o.json", {"segments": [{"beats": ["B002", "B001", "B003"], "panels": [1]}]}), tx, st)); ok += 1
     assert any("standard_missing" in e for e in segments(good, tx, j("e.json", {"standards": {}}))); ok += 1
     c = os.path.join(d, "c.md"); open(c, "w").write("- tighten balloon p3 [S:visual.balloons]\n- new sky\n")

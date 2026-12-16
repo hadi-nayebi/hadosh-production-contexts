@@ -8,3 +8,6 @@ Score = L (likelihood a real instance hits it, 1–5) × I (impact, 1–5). Init
 Format: `- [L×I=score] class · why · source` then the finding text.
 
 _No DO LATER findings recorded yet._
+
+## v14 owner note (Ravi, 2026-12-15 panels-2112)
+- minor L2xI2=4 why: v14 removes the panels_per_page cap per segment (Hadi 21:07), but the checker still validates panels_per_page (defined once, positive integer) and STOPs when it is missing, although this job no longer uses the number; downstream PDF-SEG-IMAGE / PDF-ASSEMBLE read it. Harmless today (V7 is present); take up at this job's next star round: either drop the validation or name the downstream consumer as the reason.

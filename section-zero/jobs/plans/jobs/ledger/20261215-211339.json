@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-2111a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 160,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "job3 same-input rerun minted PDF-SEG-DRAFT-U6S1-ravi-R on canonical S1 B057-B058 (B059 to S2)",
+  "enqueued_at": 1797387185.5852575
+ },
+ {
+  "job_id": "TLDR-2111b",
+  "author": "ravi",
+  "files": [
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "campaign: job3 no star yet (inputs differ), B059 to S2, same-input rerun dispatched",
+  "enqueued_at": 1797387203.750956
+ },
+ {
+  "job_id": "PDF-SEGMENT-V14",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pdf_checks.py",
+   "core/jobs/pdf_segment_check.py",
+   "job_types/_claims/locks/PDF-SEGMENT.fix.v13.lock",
+   "job_types/_later/PDF-SEGMENT.md",
+   "job_types/_writer/specs_ravi_pdf-segment_panels2112_fix_v14.json",
+   "job_types/_writer/write_types.py",
+   "job_types/pdf/PDF-SEGMENT.md"
+  ],
+  "deletes": [],
+  "lines_added": 129,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEGMENT v14: panel count follows the scene (no panels_per_page cap), 400 wpm sizing removed, ab_role none; checker 180/180, pdf_checks 95/95",
+  "enqueued_at": 1797387210.5730217
+ }
+]

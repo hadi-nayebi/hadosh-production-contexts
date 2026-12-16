@@ -18,11 +18,12 @@ segments.json shape:
                  "consolidations": [{"panel": "P1", "beats": ["B001", "B002"], "why": "one idea"}]}]}
 
 Refuses (exit 1, one line per finding):
-  - panels_per_page missing, non-numeric, zero or negative  -> standard_missing (job STOPs)
+  - panels_per_page missing, non-numeric, zero or negative  -> standard_missing (job STOPs; v14: validated as
+    the page-layout standard downstream jobs read, never used as a cap on panels per segment)
   - transcript without beat-id lines (a line starting with a beat id) -> nothing to segment
   - malformed shapes (segments / beats / panels not lists, panel not an object) -> clean refusal, never a crash
   - empty segment; beat not in the transcript; beat in two segments; beat missing; order differs
-  - segment with no panel or more panels than the cap
+  - segment with no panel (v14: no upper bound; panel count follows the scene, never panels_per_page)
   - panel with no beats, beat outside its segment, segment beat in no panel or in two panels, duplicate panel id
   - a panel holding two or more beats without a consolidation naming that panel and exactly its beats, with a why
   - consolidation naming an unknown panel, beats that differ from the panel, or an empty why
@@ -244,7 +245,9 @@ def check(seg_path, tx_path, std_path, note=None, unit=None, unit_from=None):
         if not isinstance(panels, list):
             errs.append(f"{tag}: panels is not a list"); continue
         if not panels: errs.append(f"{tag}: no panels")
-        if cap is not None and len(panels) > cap: errs.append(f"{tag}: {len(panels)} panels > {cap}")
+        # v14 (Hadi 2026-12-15 21:07): layout numbers never shape the story. A segment
+        # holds as many panels as its scene needs; panels_per_page only flows panels
+        # onto pages downstream (PDF-SEG-IMAGE / PDF-ASSEMBLE), so no upper bound here.
         in_panel = []
         pmap = {}
         for j, p in enumerate(panels):
@@ -410,8 +413,19 @@ def selftest():
     bad("c3.json", good, "no beat-id lines", txp=j("nob.md", "just prose, no beats\n"))
     bad("c4.json", one([{"beats": allb, "panels": 5}]), "panels is not a list")
     bad("c5.json", {"segments": "S1"}, "not a non-empty list")
-    bad("c6.json", one([{"beats": allb, "panels": [{"id": "P%d" % i, "beats": [b]} for i, b in enumerate(allb)]}]), "> 3",
-        stp=j("s3.json", {"standards": {"transcript": {"locked": True}, "visual": {"panels_per_page": 3}, "structure": {"segmentation": "x"}}}))
+    # v14 (Hadi 21:07): panel count follows the scene, not the page grid. Four
+    # single-beat panels under panels_per_page 3 pass, and a six-panel segment
+    # under panels_per_page 4 passes (a segment may span pages).
+    s3 = j("s3.json", {"standards": {"transcript": {"locked": True}, "visual": {"panels_per_page": 3}, "structure": {"segmentation": "x"}}})
+    c6 = {"transcript_sha": "abc123", "unit": "unit-01", "segments": [{"id": "S1", "beats": allb, "panels": [{"id": "P%d" % i, "beats": [b]} for i, b in enumerate(allb)]}]}
+    assert check(j("c6.json", c6), tx, s3) == [], check(j("c6.json", c6), tx, s3); n += 1
+    tx6 = j("t6.md", "B001  One.\nB002  Two.\nB003  Three.\nB004  Four.\nB005  Five.\nB006  Six.\n")
+    b6 = ["B00%d" % i for i in range(1, 7)]
+    six = {"transcript_sha": "abc123", "unit": "unit-01", "segments": [{"id": "S1", "beats": b6, "panels": [{"id": "P%d" % i, "beats": [b]} for i, b in enumerate(b6)]}]}
+    assert check(j("six.json", six), tx6, st) == [], check(j("six.json", six), tx6, st); n += 1
+    # empty panel still refuses (every panel holds at least one beat)
+    emp = json.loads(json.dumps(six)); emp["segments"][0]["panels"].append({"id": "P9", "beats": []})
+    bad("emp.json", emp, "no beats", txp=tx6)
     # coverage / order / duplicates / sentence split
     bad("m.json", one([good["segments"][0]]), "beats missing")
     bad("o.json", {"segments": [good["segments"][1], good["segments"][0]]}, "order differs")

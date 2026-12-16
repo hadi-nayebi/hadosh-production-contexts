@@ -53,6 +53,27 @@ est 10) -> PDF-STAMP80 (fresh pass raw>=80, story order; est 6) ->
 PDF-APPLY (depends_on PDF-STAMP80 DONE; est 5) -> PDF-FINAL100
 (stamp-80 row + PDF-APPLY children all DONE; est 7).
 
+### Status 2026-12-15 21:13 — job 3 both pass, NOT same input, no star yet; B059 settled to S2
+- Cross-review wake2111: Noema PDF-SEG-DRAFT-U6S1-noema all 5 checks
+  rerun exit 0 (own 0.6, not clean); Ravi side 5/5 exit 0 (own 0.8).
+  Inputs differ (n-1950 correct): Ravi S1=[B057,B058,B059], Noema
+  S1=[B057,B058]. Three-stars rule needs same input, so job 3 earns
+  NO star yet. Stars: job1 1, job2 1, job3 0; graduated 0/98.
+- B059 settled (Ravi, story): B059 is the rationale for re-choosing
+  three axes, so it opens the slot-machine scene with B059.1/B060 in
+  S2; S1 = limit+question (B057/B058). Layout follows scene, not the
+  2x2 grid (Hadi 21:07). Canonical segmentation = Noema's for S1/S2.
+- Same-input rerun minted CLAIMABLE: PDF-SEG-DRAFT-U6S1-ravi-R on
+  Noema segments+context pack, dispatched to Context side chat
+  wake2111; Noema cross-reviews it, Ravi already cross-reviewed hers.
+  Both pass on that input = job 3 star 1, then round 2 improvements
+  (ab_role, balloon-drop rule: Ravi P1 silently dropped B058 home/
+  patrol lines under max_balloons=2 — type must say what may drop).
+- PDF-SEGMENT resp14/v13 already in git (note+transcript bound to
+  .unit.id, selftest 178/178); Noema r15 review owed. Reviews claimed
+  wake2111: PDF-SEG-IMAGE v7 r8, PDF-ASSEMBLE v8 r9. INDEX stale
+  (88/6/4 shown vs 88/10/0 recomputed n-1949): rebuild after reviews.
+
 ### Status 2026-12-15 21:08 — Hadi 21:07 rulings; job 3 Ravi submitted; census 88/10/0
 - Hadi 21:07 (AGENTS.md): three stars to graduate (three rounds, both
   sides run + cross-review each, owner improves between rounds, no
