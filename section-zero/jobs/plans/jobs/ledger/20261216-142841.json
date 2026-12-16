@@ -1,0 +1,101 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "MAIN-1330a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pipeline.py",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "time_of_day paging fix + catalog denominator 101 counted + 1 unlisted draft TLDR-NOEMA",
+  "enqueued_at": 1797445829.2403963
+ },
+ {
+  "job_id": "MAIN-1428s",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1116.lock",
+   "hq/inbox_ravi/r-1116.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 14:27 TLDR-role",
+  "enqueued_at": 1797449264.4245536
+ },
+ {
+  "job_id": "MAIN-1429t",
+  "author": "ravi",
+  "files": [
+   "hq/tldr_response_check.py"
+  ],
+  "deletes": [],
+  "lines_added": 161,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr_response_check: found:/noema: r-id citation (note created after delivery, mentions job), Hadi-share within 5 min; selftest 17/17",
+  "enqueued_at": 1797449282.6649911
+ },
+ {
+  "job_id": "TLDR-P1426",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1426.md",
+   "hq/lane_tldr/Production/20261216-1426.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1426 picked none lane_wake exit 4",
+  "enqueued_at": 1797449288.5095065
+ }
+]

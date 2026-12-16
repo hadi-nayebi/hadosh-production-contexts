@@ -145,7 +145,8 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=()):
     if gd:
         out += [f"CATALOG GAP REVIEW DUE (graduated={len(graduated)}): write plan/gap_reviews/GAP-{gd}.md "
                 f"(both leads; 0+ new types, added to the list, never worked straight away; Hadi 2026-12-16 12:40)", ""]
-    out += [f"TEST SLOTS OPEN: {slots_open} (non-TLDR types in testing {len(atomic_t)}/{TEST_SLOTS}, Hadi 2026-12-16 12:19; "
+    out += [f"TEST SLOTS OPEN: {slots_open} (non-TLDR types in testing {len(atomic_t)}/{TEST_SLOTS}: "
+            f"{', '.join(sorted(atomic_t)) or 'none'}, Hadi 2026-12-16 12:19; "
             f"TLDR/lane types {len(lane_t)}, uncapped)"
             + (f" — MINT FAULT: refill from NEXT-TO-TEST this run" if slots_open else ""),
             (f"MINT-AHEAD THIN (<{MINT_AHEAD} open test instances): " + ", ".join(f"{t} {openn[t]}" for t in thin)) if thin
@@ -220,12 +221,12 @@ def main(argv):
         led2 = {"X": {"stars": []}, "OPS-LANE-TLDR": {"stars": []}, "OPS-LANE-RESPOND": {"stars": []}}
         cat2b = {k: {"group": "ops" if k.startswith("OPS") else "pdf"} for k in led2}
         s2 = render([{"type_id": "X", "instance_id": "X-1", "lifecycle": "CLAIMABLE"}], led2, cat2b, now="T")
-        assert "TEST SLOTS OPEN: 2 (non-TLDR types in testing 1/3" in s2 and "MINT FAULT" in s2, s2
+        assert "TEST SLOTS OPEN: 2 (non-TLDR types in testing 1/3: X," in s2 and "MINT FAULT" in s2, s2
         assert "MINT-AHEAD THIN (<2 open test instances): X 1" in s2
         led3 = dict(led2, Y={"stars": []}, Z={"stars": []}); cat3 = dict(cat2b, Y={"group": "asset"}, Z={"group": "pdf"})
         inst3 = [{"type_id": t, "instance_id": f"{t}-{n}", "lifecycle": "CLAIMABLE"} for t in "XYZ" for n in (1, 2)]
         s3 = render(inst3, led3, cat3, now="T")
-        assert "TEST SLOTS OPEN: 0" in s3 and "MINT FAULT" not in s3 and "MINT-AHEAD OK" in s3, s3
+        assert "TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: X, Y, Z," in s3 and "MINT FAULT" not in s3 and "MINT-AHEAD OK" in s3, s3
         # 12-14 D30 catalog gap gate: 10 graduated + no GAP-10.md -> due; file present -> quiet;
         # 9 graduated -> quiet; 21 graduated with GAP-10 only -> GAP-20 due
         assert gap_due(10, set()) == 10 and gap_due(10, {"GAP-10.md"}) is None

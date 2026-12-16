@@ -13,12 +13,28 @@ Usage (db tool has a 3 s statement limit, so a seq floor is required, like time_
   python3 hq/tldr_response_check.py --selftest
 A "delivery turn" = one developer item from scheduler.cron (job_id parsed) plus every assistant
 message_text item after it until the next trigger (user message or another cron/subagent/background handoff).
+
+Extension (Hadi 2026-12-16 14:18 + 14:23: every decision main makes reaches Noema the same turn; main had
+cited `noema: r-1108` on responses whose decisions came AFTER r-1108 was written = false citation).
+For deliveries at/after RULES_FROM (14:18:07, when `noema:` became required):
+  (a) each `[RAVI → <JOB>]` response must contain `found:` and `noema: r-<N>`;
+  (b) plans/hq/inbox_ravi/r-<N>.md must exist, its creation time must be AFTER the report's delivery
+      (trigger) time, and its body must mention the job name (from the RAVI tag or job_id) or the report time.
+      Creation time = mtime of plans/hq/inbox_ravi/_alloc/r-<N>.lock (written once by new_note.py at
+      allocation, never edited afterwards); fallback = the note's own mtime (later edits move it).
+  (c) every Hadi message in main (role user, source runtime, text not starting with `[` or `Additional input`)
+      needs a plans/hq/HADI_SHARED.jsonl entry whose note was created within SHARE_WINDOW (5 min) of the
+      message and whose body contains the message's opening words verbatim (whitespace-normalised).
+      (HADI_SHARED keys chat turn ids, which agent.context_items does not carry, so the match is text + time.)
 """
 import sys, json, re, os
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("America/New_York")
+HQ = os.path.dirname(os.path.abspath(__file__))
+RULES_FROM = "2026-12-16 14:18:07"  # Hadi 14:18: noema: r-<id> on every response
+SHARE_WINDOW = 300  # seconds; Hadi 14:18 "same turn", one main turn
 AGENT = "8b453bfa-0d92-41e4-b99d-d16f7f710d59"  # Ravi-main
 PAGE = 200  # db tool max_rows
 TRIGGER_SRC = ("scheduler.cron", "runtime.subagent_progress", "runtime.muse_mail_result",
@@ -46,7 +62,7 @@ def sql(since, seq, page):
         "left(regexp_replace(coalesce(text_content,''), '\\s+', ' ', 'g'), 160) AS head, "
         "CASE WHEN strpos(coalesce(text_content,''), '[TLDR') > 0 THEN 1 ELSE 0 END AS has_tldr, "
         "CASE WHEN strpos(coalesce(text_content,''), '[RAVI →') > 0 THEN "
-        "left(regexp_replace(substr(text_content, strpos(text_content, '[RAVI →')), '\\s+', ' ', 'g'), 200) "
+        "left(regexp_replace(substr(text_content, strpos(text_content, '[RAVI →')), '\\s+', ' ', 'g'), 900) "
         "ELSE '' END AS ravi_line "
         f"FROM agent.context_items WHERE agent_id='{AGENT}' AND seq >= {seq} AND created_at >= '{utc(since)}' "
         "AND item_kind::text='message_text' AND (role::text IN ('user','assistant') OR "
@@ -54,7 +70,7 @@ def sql(since, seq, page):
         f"ORDER BY seq LIMIT {PAGE} OFFSET {page * PAGE}")
 
 
-RAVI_RE = re.compile(r"\[RAVI\s*→\s*([^\]]+)\]\s*did:\s*(\S.*)", re.S)
+RAVI_RE = re.compile(r"\[RAVI\s*→\s*([^\]]+)\].*?\bdid:\s*(\S.*)", re.S)  # did: may follow found: (14:14 rule)
 
 
 def rows_of(pages):
@@ -68,6 +84,16 @@ def rows_of(pages):
         if r["seq"] not in seen:
             seen.add(r["seq"]); uniq.append(r)
     return uniq
+
+
+def is_hadi(r):
+    h = (r.get("head") or "").strip()
+    return r["r"] == "user" and r.get("src") in ("runtime", None) and bool(h) and not h.startswith("[") \
+        and not h.startswith("Additional input")
+
+
+def hadi_msgs(rows):
+    return [r for r in rows if is_hadi(r)]
 
 
 def turns(rows):
@@ -87,6 +113,95 @@ def turns(rows):
     return [t for t in out if t["job"]]
 
 
+def _est(at):
+    return datetime.strptime(at, "%Y-%m-%d %H:%M:%S").replace(tzinfo=TZ)
+
+
+def note_info(n, root=None):
+    """(created datetime EST, body) for r-<n>, or None if the note does not exist."""
+    root = root or HQ
+    f = os.path.join(root, "inbox_ravi", f"r-{n}.md")
+    if not os.path.exists(f):
+        return None
+    lock = os.path.join(root, "inbox_ravi", "_alloc", f"r-{n}.lock")
+    mt = os.path.getmtime(lock if os.path.exists(lock) else f)
+    return datetime.fromtimestamp(mt, TZ), open(f, encoding="utf-8", errors="replace").read()
+
+
+NOTE_LOOKUP = [note_info]
+NOEMA_RE = re.compile(r"noema:\s*r-(\d+)")
+TAG_RE = re.compile(r"\[RAVI\s*→\s*([A-Za-z-]+)(?:\s+(\d{1,2}:\d{2}))?")
+
+
+def judge_noema(t):
+    """Checks (a)+(b) for one delivery turn at/after RULES_FROM. Returns miss list."""
+    if not (t.get("at") or "")[:4].isdigit() or t["at"] < RULES_FROM:
+        return []
+    ravi = " ".join(x.get("ravi_line") or "" for x in t["replies"] if x.get("ravi_line"))
+    if not ravi:
+        return []  # judge() already reports the missing response
+    miss = []
+    if "found:" not in ravi:
+        miss.append("no found:")
+    m = NOEMA_RE.search(ravi)
+    if not m:
+        return miss + ["no noema: r-<id>"]
+    n = m.group(1)
+    info = NOTE_LOOKUP[0](n)
+    if info is None:
+        return miss + [f"noema: r-{n} does not exist"]
+    made, body = info
+    if made <= _est(t["at"]):
+        miss.append(f"noema: r-{n} created {made:%H:%M:%S}, before delivery {t['at'][11:]} (false citation)")
+    tag = TAG_RE.search(ravi)
+    keys = {k.lower() for k in [tag.group(1) if tag else "", (t["job"] or "").split("-")[-1]] if k}
+    keys |= {k.lower() for k in (t["job"] or "").replace("sz-", "").split("-") if len(k) > 4}
+    hhmm = {t["at"][11:16]} | ({tag.group(2).zfill(5)} if tag and tag.group(2) else set())
+    low = body.lower()
+    if not any(k in low for k in keys) and not any(h in body for h in hhmm):
+        miss.append(f"noema: r-{n} never mentions {sorted(keys)} or {sorted(hhmm)}")
+    return miss
+
+
+def _norm(x):
+    return re.sub(r"\s+", " ", x or "").strip()
+
+
+def shared_ledger(root=None):
+    root = root or HQ
+    f = os.path.join(root, "HADI_SHARED.jsonl")
+    out = []
+    for line in (open(f) if os.path.exists(f) else []):
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        mm = re.search(r"r-(\d+)\.md", e.get("note", ""))
+        if mm:
+            out.append((e.get("id"), mm.group(1)))
+    return out
+
+
+LEDGER = [shared_ledger]
+
+
+def judge_shares(rows):
+    """Check (c): every Hadi message shared within SHARE_WINDOW. Returns [(at, opening, reason)]."""
+    led = [(i, n, NOTE_LOOKUP[0](n)) for i, n in LEDGER[0]()]
+    miss = []
+    for r in hadi_msgs(rows):
+        try:
+            at = _est(r["at_est"])
+        except (ValueError, TypeError):
+            continue
+        opening = _norm(r["head"])[:60]
+        ok = any(info and opening in _norm(info[1]) and -60 <= (info[0] - at).total_seconds() <= SHARE_WINDOW
+                 for _, n, info in led)
+        if not ok:
+            miss.append((r["at_est"], opening[:50], "Hadi message not in HADI_SHARED within 5 min"))
+    return miss
+
+
 def judge(t):
     prefixed = any(int(x.get("has_tldr") or 0) and "[TLDR" in (x.get("head") or "")[:40] for x in t["replies"]) \
         or any(int(x.get("has_tldr") or 0) for x in t["replies"])
@@ -104,11 +219,13 @@ def judge(t):
 
 
 def check(pages):
-    ts = turns(rows_of(pages))
+    rows = rows_of(pages)
+    ts = turns(rows)
     stats, misses = {}, []
     for t in ts:
         s = stats.setdefault(t["job"], [0, 0, 0])
         p, d, m = judge(t)
+        m = m + judge_noema(t)
         s[0] += 1; s[1] += p; s[2] += d
         if m:
             misses.append((t["at"], t["job"], "; ".join(m)))
@@ -120,7 +237,11 @@ def check(pages):
     print(f"misses: {len(misses)}")
     for m in misses:
         print(f"  {m[0]}  {m[1]}: {m[2]}")
-    return 1 if misses else 0
+    hm, sm = hadi_msgs(rows), judge_shares(rows)
+    print(f"hadi messages: {len(hm)}  shared within 5 min: {len(hm) - len(sm)}  unshared: {len(sm)}")
+    for m in sm:
+        print(f"  {m[0]}  \"{m[1]}...\": {m[2]}")
+    return 1 if misses or sm else 0
 
 
 def selftest():
@@ -154,7 +275,42 @@ def selftest():
             assert check([p2]) == 0
     q = sql("2026-12-16T08:00", 28848, 1)
     assert "OFFSET 200" in q and "2026-12-16 13:00:00+00" in q and "seq >= 28848" in q, q
-    print("selftest 8/8 OK")
+    # --- extension plants (Hadi 14:18/14:23) ---
+    T = "2026-12-16 "
+    notes = {"200": (_est(T + "14:20:00"), "old note about sprint"),
+             "201": (_est(T + "14:31:00"), "r-201 LIAISON 14:30 answered: did x"),
+             "202": (_est(T + "14:31:00"), "unrelated body"),
+             "300": (_est(T + "14:31:30"), 'Hadi said, verbatim: "Why do I have to remind you every second to talk to Noema"')}
+    saved = NOTE_LOOKUP[0], LEDGER[0]
+    NOTE_LOOKUP[0] = lambda n: notes.get(n)
+    LEDGER[0] = lambda: [("x", "300")]
+    try:
+        def t(at, line): return {"job": "sz-noema-liaison", "at": T + at, "replies": [{"ravi_line": line}]}
+        ok = t("14:30:10", "[RAVI → LIAISON 14:30] found: stale prefix did: minted R9 noema: r-201")
+        assert judge_noema(ok) == [], judge_noema(ok)                       # 9 compliant passes
+        old = judge_noema(t("14:30:10", "[RAVI → LIAISON 14:30] found: x did: y noema: r-200"))
+        assert any("false citation" in m for m in old), old                  # 10 false-old citation refused
+        nf = judge_noema(t("14:30:10", "[RAVI → LIAISON 14:30] did: y noema: r-201"))
+        assert nf == ["no found:"], nf                                       # 11 missing found refused
+        nn = judge_noema(t("14:30:10", "[RAVI → LIAISON 14:30] found: x did: y"))
+        assert nn == ["no noema: r-<id>"], nn                                # 12 missing noema refused
+        gh = judge_noema(t("14:30:10", "[RAVI → LIAISON 14:30] found: x did: y noema: r-999"))
+        assert gh == ["noema: r-999 does not exist"], gh                     # 13 nonexistent note refused
+        un = judge_noema(t("14:30:10", "[RAVI → LIAISON 14:30] found: x did: y noema: r-202"))
+        assert len(un) == 1 and "never mentions" in un[0], un                # 14 note unrelated to job refused
+        assert judge_noema(t("14:10:00", "[RAVI → LIAISON] did: y")) == []   # 15 before RULES_FROM: not judged
+        assert RAVI_RE.search("[RAVI → SPRINT 14:07] found: x did: - minted R9") and \
+            not RAVI_RE.search("[RAVI → SPRINT] found: x, verifying")       # 17 found-before-did passes, no did refused
+        def u(at, txt): return {"seq": 1, "at_est": T + at, "r": "user", "src": "runtime", "head": txt}
+        hr = [u("14:30:00", "Why do I have to remind you every second to talk to Noema"),
+              u("14:40:00", "Unshared new ruling about the picker"),
+              u("14:41:00", "[BACKGROUND MESSAGE HANDOFF] not hadi"),
+              u("14:20:00", "Why do I have to remind you every second to talk to Noema")]
+        sm = judge_shares(hr)
+        assert [m[0][11:] for m in sm] == ["14:40:00", "14:20:00"], sm      # 16 unshared refused, shared passes, 11-min-late refused
+    finally:
+        NOTE_LOOKUP[0], LEDGER[0] = saved
+    print("selftest 17/17 OK")
 
 
 if __name__ == "__main__":
