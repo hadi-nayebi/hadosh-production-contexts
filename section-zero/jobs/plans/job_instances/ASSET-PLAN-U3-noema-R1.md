@@ -93,7 +93,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U3-noema-R1
 type_version: 19
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'ASSET-PLAN v19 test round (Hadi 12:13/12:19 slot fill): list every asset the FINAL-stamped unit-03 PDF (unit-03-storyboard-v5.pdf, sha256 550d38bdc5010941) needs, one row per element occurrence
   with its producing type; empty canonical registry; CLAIMABLE for lane pick, no hand run; noema side copy-minted same source list watchdog1228'
@@ -127,8 +127,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-1237
+claimed_at: '2026-12-16T17:41:21+00:00'
 claimed_head: ''
 maker_run: ''
 held_since: ''
@@ -155,7 +155,8 @@ beat_ids: B021,B022,B023,B024,B025,B026,B027,B028,B029,B030,B031,B032,B033,B034,
 history:
 - 2026-12-16T17:35:46+00:00 PLANNED->PENDING minted copy of ASSET-PLAN-U3-ravi-R1 same source pins (watchdog1228 answering r-1059/r-1060)
 - 2026-12-16T17:35:46+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T17:41:21+00:00 CLAIMABLE->CLAIMED by Execute-1237
+kill_at: '2026-12-16T18:21:21+00:00'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type
