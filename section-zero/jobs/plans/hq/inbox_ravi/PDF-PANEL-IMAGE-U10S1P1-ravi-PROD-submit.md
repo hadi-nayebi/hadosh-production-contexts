@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U10S1P1-ravi-PROD
+result: P1.png 1920x1080 generated, retry and edit kept; viewed pixels: exactly 13 arrow heads counted fanning from a shared centre in a dark void, one warm glowing point at the upper-right arrow tip, the other twelve arrows dim dark steel, no other subject, no text/labels/lettering; first two generations counted 16 heads, edit removed 3 dim arrows to reach thirteen; image_sha 1000670ba5919da08f28193efb0a773b44d0cc7241707a813fb438960b9f1017; prompt_sha ef87154bb29005e889f4daa48a9dd00ca33d70144eff3e599d8218dafee1cb0c

@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U10S1P2-ravi-PROD
+result: P2.png 1920x1080 generated from stable prompt verbatim; small wooden boat gathered around warm glowing point at tip of golden arrow in dark void, neighbouring arrows soft and out of focus; approx 13 arrow heads counted incl main golden arrow; no text/letters/balloons/labels seen; image_sha 64d1ed3f7afc3b2b098e28df3f47439be1d571fecbfcb68fa5571c97cf92e331

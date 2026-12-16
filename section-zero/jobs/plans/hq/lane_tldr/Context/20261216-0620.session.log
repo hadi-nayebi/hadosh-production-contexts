@@ -1,0 +1,17 @@
+session_id: worker-context-20261216-0620-089e853e
+06:20:36 step 1 RUN git fetch fresh muse/sz-jobs + read OPS-LANE-TLDR.md + prev TLDR 0617
+06:20:37 step 1 EXIT 0 fetch ok prev 0617 resp present OPS-LANE-TLDR v11 read
+06:20:37 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0620 --side ravi --claim
+06:20:50 step 2 EXIT 0 claimed PDF-PANEL-IMAGE-U10S1P2-ravi-PROD
+06:20:50 step 3 RUN read history files + instance + brief + prompt + draft + _later
+06:21:00 step 3 EXIT 0 history read source shas match provenance shape from P1
+06:21:00 DECIDE generate from prompt file verbatim 1920x1080 count arrow heads in result record in submit note per skill
+06:21:00 step 4 RUN media.image_gen prompt verbatim size 1920x1080
+06:21:38 step 4 EXIT 0 image generated 1920x1080 viewed boat at warm glow arrow tip neighbours soft approx 13 arrow heads incl main no text
+06:21:38 step 5 RUN write provenance + submit note, run 3 instance deliverable checks
+06:21:46 step 5 EXIT 0 instance checks 3/3 provenance+submit written
+06:21:46 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U10S1P2-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U10S1P2-ravi-PROD/P2.png
+06:21:56 step 6 EXIT 0 sealed SUBMITTED own 1.1
+06:21:56 step 7 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0620.md
+06:21:56 step 7 EXIT 0 TLDR written
+06:21:56 step 8 RUN python3 plans/context/jobcommit.py TLDR-0620 panel-image-u10s1p2 --files instance png provenance submit tldr sessionlog --author ravi
