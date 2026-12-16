@@ -1,0 +1,16 @@
+session_id: worker-forward-0848-df0f4935
+RUN sync.py head aee6f580d5687300ba33d258e31a862bd30cd634 fetch 163 exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read previous 0830 TLDR+resp accept exit 0
+RUN lane_wake.py --lane Forward --worker Forward-0848 --side noema --claim exit 0 claimed PDF-ASSEMBLE-U12-noema-R1 kill 14:20:52Z
+DECIDE follow fresh OPS-LANE-TLDR v11 over stale v10 PREPPED/DISABLED wake body
+RUN read instance + HISTORY files Production/20261216-0844.md _later/PDF-ASSEMBLE.md exit 0
+RUN pdfscore.py 12 exit 0 score null label no PDF why []
+RUN assemble.py exit 0 unit-12.pdf 5 pages 16 panels pdf_sha 0c8a8614c307
+RUN pdf_checks panel-map --emit exit 0 PASS
+RUN pdftoppm render + view pages 1-2 exit 0 upright no blank
+RUN deliverable checks verbatim first pass 5/6 exit 0 record-sha duplicate key unit/score
+DECIDE remove duplicate record lines (score_source JSON folding), inputs untouched
+RUN deliverable checks verbatim 6/6 exit 0
+RUN jobs.py seal PDF-ASSEMBLE-U12-noema-R1 exit 0 SUBMITTED own 16.8
+RUN OPS-LANE-TLDR v11 checks 2/2 exit 0
