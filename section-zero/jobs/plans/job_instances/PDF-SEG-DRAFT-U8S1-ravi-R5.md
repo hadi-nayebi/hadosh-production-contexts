@@ -104,7 +104,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U8S1-ravi-R5
 type_version: 14
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Job 3 round 5 (star 5/5 graduation attempt) on PDF-SEG-DRAFT v14: draft Unit 8 S1 panels P1-P2 (B079.1-B079.2) on Ravi DONE segments + Noema DONE context pack (same canonical input both sides,
   Purpose claim present), vary-input; purpose verbatim from context-pack claim; ravi side, lane picks CLAIMABLE'
@@ -154,8 +154,18 @@ history:
 - 2026-12-16T06:30:44+00:00 CLAIMABLE->CLAIMED by Context-0130
 - 2026-12-16T06:32:13+00:00 CLAIMED->RUNNING
 - 2026-12-16T06:32:13+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-R5/draft.json
+- 2026-12-16T06:38:20+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T06:38:20+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T06:50:44+00:00'
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-DRAFT-U8S1-ravi-R5/draft.json
+reviewed_at: '2026-12-16T06:38:20+00:00'
+review_wait_minutes: 6.1
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'queueR144 cross-review: deliverable checks 5/5 exit 0 verbatim; sample 5 claims 0 wrong (P1/P2 balloons verbatim B079.1/B079.2, purpose verbatim context pack, axis_labels empty no trigger,
+    visual directions carried)'
+  at: '2026-12-16T06:38:20+00:00'
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start
