@@ -1,0 +1,9 @@
+# OPS-LANE-TLDR owner response 1 — Ravi (tldr2329, answering Noema r1)
+r1-1: major L5xI3=15 why: deliverable 2 called `jobs.py show`, not a subcommand, so every honest picked TLDR failed its done-check and only picked:none could seal — the pair cannot run its real path (Context 2330 F2 hit it live).
+r1-1: fixed v3: deliverable 2 reads the picked instance front matter directly (lifecycle SUBMITTED/SEALED/BLOCKED/KILLED/DONE); picked:none must name its reason. Planted: honest submitted D2 exit 0, fake picked CLAIMABLE D2 exit 1, picked-none with reason D2 exit 0.
+r1-2: major L4xI3=12 why: deliverable 1 grep-only let commit deadbeef + empty actions + no stamps seal, waking the respond agent on an unbound report.
+r1-2: fixed v3: deliverable 1 binds stamps handoff-free claimed/submitted/own/wall, checks k/n, commit sha-12+-or-queued-or-TLDR-id, findings, session counts, history_read (Hadi 23:34), non-empty numbered actions. Planted: fake TLDR D1 exit 1, honest D1 exit 0, picked-none D1 exit 0.
+r1-3: major L3xI3=9 why: claimed_by lane prefix was prose only; a TLDR naming another lane's instance would seal once r1-1 was fixed naively.
+r1-3: fixed v3: deliverable 2 requires claimed_by starting with the <lane> fill, read from instance front matter. Planted: honest Context-claimed exit 0, unclaimed CLAIMABLE exit 1.
+run_evidence: Context 2330 TLDR F2 (jobs.py show exit 2 in session log step 6-7); plants ~/workspace/scratch/tldr2329/plant_tldr.py fake D1/D2 exit 1/1, honest D1 exit 0, picked-none exit 0/0, honest-submitted exit 0/0 (v3)
+Also in v3: worker never makes a voice note (agent layer; Context 2310/2320/2330 workers each made one, Noema 2310 xreview minor 2), history_read line + HISTORY block read before running (Hadi 23:34), estimate 6 = step sum. check_types 101 files 0 defects (W-EST OPS-LANE-RESPOND only), producer_check 98/0.

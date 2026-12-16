@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "TLDR-2329e",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/OPS-LANE-TLDR.fix.v2.lock",
+   "job_types/_reviews/OPS-LANE-TLDR-ravi-resp1.md",
+   "job_types/_writer/specs_ravi_ops-lane-tldr_tldr2329_fix_v3.json",
+   "job_types/ops/OPS-LANE-TLDR.md"
+  ],
+  "deletes": [],
+  "lines_added": 149,
+  "lines_removed": 30,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "OPS-LANE-TLDR v3 owner fix r1 majors (D1 bound, D2 front matter+claimed_by, history_read)",
+  "enqueued_at": 1797395997.6298888
+ }
+]
