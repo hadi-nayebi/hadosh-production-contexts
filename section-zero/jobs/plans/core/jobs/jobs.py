@@ -269,6 +269,14 @@ def mint(tid, fill):
     fm["instance_id"] = iid
     p = inst_path(iid)
     if os.path.exists(p): raise SystemExit(f"{iid} exists")      # before resolve: sidecars never overwrite a live instance's
+    # wake2308 (orphan PDF-SEG-DRAFT-U6S1-noema-R2 SUBMITTED beside DONE
+    # case-twin r2): an id differing from a live instance only by case is
+    # the same job minted twice — refuse it; a real new round takes a new
+    # round suffix, never a case flip.
+    if os.path.isdir(INST):
+        twins = [f[:-3] for f in os.listdir(INST)
+                 if f.endswith(".md") and f[:-3] != iid and f[:-3].casefold() == iid.casefold()]
+        if twins: raise SystemExit(f"mint {tid}: instance_id {iid} is a case-twin of existing {twins} — same job, use the existing instance or a new round suffix")
     try:
         resolve_placeholders(tid, fm, fill.get("resolve", {}), fill)
     except SystemExit:
@@ -510,6 +518,9 @@ def selftest():
     mint("T-PH", dict(base, instance_id="P3", resolve={"unit file": "u.json", "video config": os.path.join(d, "v.json")}))
     pf = read(inst_path("P3"))[0]; c = pf["deliverables"][0]["check"]
     assert "<" not in c and "--i P3" in c and "$BEFORE_DIR" in c and "resolve" not in pf; ok += 1     # resolved verbatim
+    ok += expect_fail(mint, "T-PH", dict(base, instance_id="p3", resolve={"unit file": "u.json", "video config": os.path.join(d, "v.json")}))  # wake2308 case-twin of P3 refused
+    mint("T-PH", dict(base, instance_id="P3-R2", resolve={"unit file": "u.json", "video config": os.path.join(d, "v.json")}))
+    assert os.path.exists(inst_path("P3-R2")); ok += 1                                                       # real new round suffix still mints
     ok += quoting_selftest(d, base)
     # SCENE-FILL r4 / UNIT-AUDIO-FEEL r6: duplicate JSON/YAML, bool diff
     json.dump({"beats": [{"text": "b", "audio": 1}]}, open(os.path.join(bd, "u.json"), "w"))
