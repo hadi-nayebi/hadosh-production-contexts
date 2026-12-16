@@ -112,6 +112,12 @@ def lane_run_kind(lane, flag, cfgs=None):
     if pin and flag and flag != pin: return None, f"lane {lane} is pinned run_kind {pin}; --run-kind {flag} refused"
     return (flag or pin), None
 
+def in_pool(fm):
+    """D28(a) ONE production pool (Hadi 2026-12-16 12:47). Production minted by EITHER side is offered
+    to every lane whose role fits; claim lock + fresh-git claim check decide. Test rounds stay
+    side-owned; a side-less production instance still passes neither side (wake2348 fail-closed)."""
+    return fm.get("run_kind") == "production" and side_of(fm) in ("ravi", "noema", "pool")
+
 def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None):
     """cands = next_for(top=N) tuples (deadline, est, id, path, fm, body), already priority-sorted.
     Returns (chosen or None, skipped [(id, reason)]). Pure: the selftest plants every rule.
@@ -125,7 +131,8 @@ def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None):
         # watchdog1243 (Hadi 12:47, r-1070, D28 ruled): ONE production pool —
         # graduated production is minted once and any lane either side claims
         # it, so the side filter binds test rounds only. side=pool also passes.
-        if side and side_of(fm) not in (side, "pool") and (fm.get("run_kind") or "test") != "production":
+        if fm.get("lifecycle", "CLAIMABLE") != "CLAIMABLE": skipped.append((c[2], f"lifecycle {fm.get('lifecycle')}: only CLAIMABLE is offered")); continue
+        if side and side_of(fm) not in (side, "pool") and not in_pool(fm):
             skipped.append((c[2], f"side {side_of(fm)} != {side}")); continue
         why = run_kind_gate(fm, run_kind, grads) or gate(fm)
         if why: skipped.append((c[2], why)); continue
@@ -321,7 +328,19 @@ def selftest():
     assert okc and "CLAIM-Context-0935" in seen["cmd"] and "plans/job_instances/X-U1-ravi-PROD.md" in seen["cmd"]; ok += 1  # 29 claim commit queues instance file under worker id
     assert claim_commit("X", "W", "ravi", runner=lambda *a, **k: R(3, "claim lost"))[0] is False; ok += 1  # 30 failed claim commit refuses the wake
     assert "re-queue the same CLAIM commit" in EXIT6_ROUTE and "never reactivate" in EXIT6_ROUTE and "HELD" in EXIT6_ROUTE; ok += 1  # 32 exit-6 route wording (n-2143c)
-    print(f"lane_wake selftest PASS {ok}/32")
+    # MAIN-1250p one production pool, real path
+    ch, sk = pick([C("P-U9-noema-PROD", run_kind="production", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None, run_kind="production", grads=G)
+    assert ch and ch[2] == "P-U9-noema-PROD"; ok += 1                                         # pool a: ravi lane picks a noema-minted CLAIMABLE production instance
+    ch, sk = pick([C("T-U9-noema-R2", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None, grads=G)
+    assert ch is None and "side noema != ravi" in sk[0][1]; ok += 1                           # pool b: ravi lane never picks a noema test round
+    ch, sk = pick([C("P-U9-noema-PROD", run_kind="production", type_id="T", type_version=10, lifecycle="CLAIMED", claimed_by="Execute-1240")],
+                  side="ravi", gate=lambda fm: None, run_kind="production", grads=G)
+    assert ch is None and "only CLAIMABLE" in sk[0][1]; ok += 1                               # pool c: an instance CLAIMED by noema is never offered
+    ch, sk = pick([C("P-U9-PROD", run_kind="production", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None, run_kind="production", grads=G)
+    assert ch is None; ok += 1                                                                # pool d: side-less production passes neither side
+    import inspect as _insp
+    assert "side=None" in _insp.getsource(main).split("jobs.next_for(")[1].split("\n")[0]; ok += 1  # pool e: main never pre-filters side in next_for (dead-live fault 1250)
+    print(f"lane_wake selftest PASS {ok}/39")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
@@ -392,7 +411,9 @@ def main():
     print(f"[lane {a.lane}] killed now: {killed or 'none'} · unlocked: {len(unlocked)} {unlocked or '[]'} · "
           f"running own: {live or 'none'} · blocked own (agent's to route): {blocked or 'none'}")
     if live: print("FINISH OWN FIRST:", ", ".join(live)); sys.exit(5)
-    cands = jobs.next_for(a.lane, a.tags.split(",") if a.tags else None, top=200, side=a.side) or []
+    # MAIN-1250p: the side filter lives in pick() only. next_for(side=a.side) dropped every other-side
+    # instance before pick saw it, so the watchdog1243 pool rule was dead live (Production 1250 picked none).
+    cands = jobs.next_for(a.lane, a.tags.split(",") if a.tags else None, top=200, side=None) or []
     chosen, skipped = pick(cands, a.side, run_kind=a.run_kind)
     for iid, why in skipped: print(f"SKIPPED {iid}: {why}")
     if a.top:
@@ -413,7 +434,7 @@ def main():
     if _note: print(f"WARN {iid}: {_note}")
     if refusal: print(f"CLAIM REFUSED {iid}: {refusal} (stale local sync; nothing claimed)"); sys.exit(4)
     fm = jobs.claim(iid, a.worker, skill=(sk[0], sk[2]) if sk else None)   # D18: pin skill_sha at claim
-    ok, detail = claim_commit(iid, a.worker, side_of(fm) or a.side)
+    ok, detail = claim_commit(iid, a.worker, a.side or side_of(fm))   # claimer's side authors the claim (pool: may be the other side's mint)
     if not ok: print(f"CLAIM-COMMIT FAILED {iid} by {a.worker}: {detail} — do not work this job; {EXIT6_ROUTE}"); sys.exit(6)
     print(f"claim-commit queued CLAIM-{a.worker} for {iid}")
     print(inject(fm, body, a.lane))
