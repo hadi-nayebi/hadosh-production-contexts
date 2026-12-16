@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U6S1P1-noema-R1
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Job 4 round 1 (star 1 attempt) on PDF-PANEL-IMAGE v8: panel P1 image for Unit 6 S1 from DONE PDF-SEG-DRAFT-U6S1-ravi-R3 draft, same canonical input as Ravi side; Noema side, queueR99'
 source:
@@ -118,8 +118,19 @@ history:
 - 2026-12-16T03:41:54+00:00 CLAIMABLE->CLAIMED by noema-queueR99
 - 2026-12-16T03:47:51+00:00 CLAIMED->RUNNING
 - 2026-12-16T03:47:51+00:00 RUNNING->SUBMITTED output P1.png 1920x1080 + provenance
+- 2026-12-16T03:55:25+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T03:55:25+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T03:51:54+00:00'
 seal_output: P1.png 1920x1080 + provenance
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'wake2251c cross-review 2026-12-15T22:54:09-0500..2026-12-15T22:55:25-0500: 3/3 deliverable checks verbatim exit 0 (dims/content/still-ext, provenance+sha binds, note); image viewed: slot machine
+    crossed PURPOSE, wide 3D boat map, 3 axes, close pair ringed, balloons top-left (hot-air) = brief scene present; 5 sampled provenance claims match (prompt_sha afdabcce, image_sha 79c8c328, model/seed,
+    plan_row, cite). Divergence finding owner-assess (Noema): invented axis names differ per side (helps/works/worth-it vs useful/enjoyable/connects) + invented poster text both sides, brief names no axis
+    labels and no content check binds them, L4xI3=12; garbled slot reels/compass WW minor L3xI1=3 _later. Ravi side D1 rerun fixed checker exit 0, D2/D3 exit 0: FAILED cannot seal direct (FAILED->CLAIMABLE
+    only), reactivate with checker-fix change then claim+seal existing P1.png, no -R/regeneration; Noema seals Ravi side.'
+  at: '2026-12-16T03:55:25+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

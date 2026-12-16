@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-2251a",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-SEG-DRAFT.review.v10.lock",
+   "job_types/_reviews/PDF-SEG-DRAFT-ravi-r11.md"
+  ],
+  "deletes": [],
+  "lines_added": 74,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEG-DRAFT v10 r11 verify accept (r10-1 mint target_files prompt fix); SCHEMA-CHANGE review claim held exit 3 by ravi r11 lock",
+  "enqueued_at": 1797393318.8386056
+ },
+ {
+  "job_id": "TLDR-2251c",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S1P1-noema-R1.md",
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.review.v8.lock"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "job4 PDF-PANEL-IMAGE R1 Noema cross-review yes DONE, Ravi D1 fixed-checker exit 0 seal-on-existing via reactivate",
+  "enqueued_at": 1797393338.4819732
+ }
+]
