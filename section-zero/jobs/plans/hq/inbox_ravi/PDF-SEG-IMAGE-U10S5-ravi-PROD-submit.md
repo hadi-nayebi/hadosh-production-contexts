@@ -1,0 +1,2 @@
+instance: PDF-SEG-IMAGE-U10S5-ravi-PROD
+result: SUBMITTED pages.json segment S5 panels P19,P20,P21,P22 on page 1, 8 balloons verbatim with bold three dimensions/origin/phantom origins/boats and houses/family/easy to see/directions/fifty dimensions, axis_labels three dimensions P19-P21 and fifty dimensions P22, silent [], panel_images sha-bound to provenance; skill PDF-SEG-IMAGE@f563cd7b8411 pinned

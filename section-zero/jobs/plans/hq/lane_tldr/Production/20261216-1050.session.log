@@ -1,0 +1,50 @@
+session_id: prod-worker-20261216-1050-a1
+10:50:19 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/hq/lane_tldr/Production/ | tail -20; date
+10:50:19 step 1 EXIT 0 stamp 20261216-1050, previous 1047 TLDR+resp paired
+10:50:25 step 2 RUN cat plans/hq/lane_tldr/Production/20261216-1047.md + 20261216-1047.session.log
+10:50:25 step 2 EXIT 0 previous wake picked none exit 3, resp present
+10:50:25 step 3 RUN read plans/job_types/ops/OPS-LANE-TLDR.md
+10:50:25 step 3 EXIT 0 OPS-LANE-TLDR v11 read
+10:50:30 step 4 RUN cat plans/AGENTS.md; cat plans/job_types/AGENTS.md
+10:50:30 step 4 EXIT 0 house rules read
+10:50:35 step 5 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 FETCH_HEAD
+10:50:39 step 5 EXIT 0 FETCH_HEAD 495993830 10:50:32 PDF-PANEL-IMAGE-U11S5P12-noema-PROD SUBMITTED
+10:50:42 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1050 --side ravi --run-kind production --claim
+10:51:01 step 6 EXIT 1 PDF-SEG-IMAGE-U10S4-ravi-PROD is CLAIMED, not CLAIMABLE (scratch/prod1050-wake.txt)
+10:51:08 step 7 RUN sed instance PDF-SEG-IMAGE-U10S4-ravi-PROD.md head
+10:51:08 step 7 EXIT 0 instance present, type v11
+10:51:08 step 8 RUN grep lifecycle/claimed_by PDF-SEG-IMAGE-U10S4-ravi-PROD.md
+10:51:08 step 8 EXIT 0 lifecycle CLAIMED claimed_by Context-1050 claimed_at 15:51:00Z — concurrent race lost
+10:51:08 DECIDE exit 1 race loss is not body exit 3/4/5 picked-none; retry lane_wake once for next claimable, record F1 [L:picker]
+10:51:19 step 9 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1050 --side ravi --run-kind production --claim
+10:51:31 step 9 EXIT 0 CLAIMED PDF-SEG-IMAGE-U10S5-ravi-PROD, INJECTED skill PDF-SEG-IMAGE@f563cd7b8411 history 2 lines (scratch/prod1050-wake2.txt)
+10:51:36 step 10 RUN grep lifecycle/decision/picked in 6 HISTORY files
+10:51:36 step 10 EXIT 0 U10S3 SUBMITTED, U14S1 DONE, TestB 1027 accept, _later parked
+10:51:40 step 11 RUN python3 read instance front-matter fields PDF-SEG-IMAGE-U10S5-ravi-PROD
+10:51:40 step 11 EXIT 0 CLAIMED Production-1050, panels P19-P22, panels_per_page 4, skill_sha pinned
+10:51:45 step 12 RUN cat draft.json PDF-SEG-DRAFT-U10S5-ravi-PROD + sibling U10S3 pages.json
+10:51:45 step 12 EXIT 0 8 balloons, axis_labels three/fifty dimensions, pages shape confirmed
+10:51:54 step 13 RUN python3 verify 6 source git hash-objects vs mint pins + prompt/image sha in provenance
+10:51:54 step 13 EXIT 0 all 6 sources match, prompt_sha/image_sha in provenance for P19-P22
+10:52:01 step 14 RUN python3 build plans/job_instances/PDF-SEG-IMAGE-U10S5-ravi-PROD/pages.json from draft with bold keyword map
+10:52:01 step 14 EXIT 0 pages.json segment S5 panel_count 4, 1 page, silent []
+10:52:05 step 15 RUN cat sibling U10S3 submit note; python3 plans/core/jobs/jobs.py --help
+10:52:05 step 15 EXIT 0 submit note shape confirmed
+10:52:09 step 16 RUN write plans/hq/inbox_ravi/PDF-SEG-IMAGE-U10S5-ravi-PROD-submit.md; jobs.py check/seal --help
+10:52:09 step 16 EXIT 0 submit note written with instance/result lines
+10:52:12 step 17 RUN python3 run 4 instance deliverable checks from front matter
+10:52:22 step 17 EXIT 0 panels_placed/page_count/lettering/hq_note all exit 0
+10:52:25 step 18 RUN grep jobs.py seal pattern in lane session logs
+10:52:25 step 18 EXIT 0 seal --output pages.json pattern confirmed
+10:52:28 step 19 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U10S5-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U10S5-ravi-PROD/pages.json
+10:52:29 step 19 EXIT 0 lifecycle SUBMITTED done_at 15:52:29Z own_minutes 1.0
+10:52:32 step 20 RUN head TestB 20261216-1049.md stamps shape; date
+10:52:32 step 20 EXIT 0 stamps/checks shape confirmed
+10:52:40 step 21 RUN write TLDR 20261216-1050.md + 20261216-1050.session.log
+10:52:40 step 21 EXIT 0 TLDR + session log written
+10:53:06 step 22 RUN OPS-LANE-TLDR v11 checks via yaml front-matter split
+10:53:06 step 22 EXIT 1 yaml ScannerError (--- inside check string; extraction fault in my script, not TLDR)
+10:53:14 step 22b RUN OPS-LANE-TLDR v11 deliverable checks line-based extraction (tldr + instance)
+10:53:14 step 22b EXIT 0 both OPS checks exit 0 (6/6 total with instance checks)
+10:52:50 step 23 RUN python3 plans/context/jobcommit.py TLDR-P1050 "Production lane TLDR PDF-SEG-IMAGE-U10S5-ravi-PROD SUBMITTED" --files instance md pages.json submit note TLDR session log --author ravi
+10:52:50 step 23 EXIT 0 jobcommit queued TLDR-P1050 (queued is not landed)

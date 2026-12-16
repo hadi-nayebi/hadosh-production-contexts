@@ -1,0 +1,111 @@
+{
+  "segment": "S5",
+  "panel_ids": [
+    "P19",
+    "P20",
+    "P21",
+    "P22"
+  ],
+  "panel_count": 4,
+  "panel_images": [
+    {
+      "panel_id": "P19",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S5P19-ravi-PROD/P19.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S5P19-ravi-PROD/P19.provenance.txt",
+      "prompt_sha": "b0127570a00454aa908c57a1b4e8f8dd5eadf1419c15f1ba58002aae04bb0bd3",
+      "image_sha": "7f6efe540612fe4a3df52e54597c67fb9b4941344083600e66ae1acbf1ff870f"
+    },
+    {
+      "panel_id": "P20",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S5P20-ravi-PROD/P20.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S5P20-ravi-PROD/P20.provenance.txt",
+      "prompt_sha": "535819c9d0877c2edbd6485991c706951668710252e9301c65475b5e0d0b48b8",
+      "image_sha": "cd4cf82031f277b32a9f1f366913d6b2a5ddb7b30716600f62a84a63929be6d7"
+    },
+    {
+      "panel_id": "P21",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S5P21-ravi-PROD/P21.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S5P21-ravi-PROD/P21.provenance.txt",
+      "prompt_sha": "d1ec25fa0484512849150bd9c9d309bbd63ddfe4822c33998af91ac86135aca5",
+      "image_sha": "641adff8fa29fb9782f93aea41094949a0e49148fdf79ec804535ba2d940a923"
+    },
+    {
+      "panel_id": "P22",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD/P22.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S5P22-ravi-PROD/P22.provenance.txt",
+      "prompt_sha": "7f63c037d4f0497db4eadabcfbe016c3c1403a5be9ca1e2fadc25df1db670b75",
+      "image_sha": "7f0633332e74770c4e059b0428d3d51fe76acb9b93bd16cbc4082def98c4eb02"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P19",
+        "P20",
+        "P21",
+        "P22"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P19",
+          "lettering": "We can only picture **three dimensions** at a time."
+        },
+        {
+          "panel_id": "P19",
+          "lettering": "To show more, we move the **origin**."
+        },
+        {
+          "panel_id": "P20",
+          "lettering": "Besides the one origin every direction shares, we place **phantom origins** along the way,"
+        },
+        {
+          "panel_id": "P20",
+          "lettering": "like the ones we used for **boats and houses**."
+        },
+        {
+          "panel_id": "P21",
+          "lettering": "Each one spreads its **family** apart,"
+        },
+        {
+          "panel_id": "P21",
+          "lettering": "so differences too small to see become **easy to see**."
+        },
+        {
+          "panel_id": "P22",
+          "lettering": "Count the **directions** on screen,"
+        },
+        {
+          "panel_id": "P22",
+          "lettering": "and this one picture holds about **fifty dimensions**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P19",
+          "labels": [
+            "three dimensions"
+          ]
+        },
+        {
+          "panel_id": "P20",
+          "labels": [
+            "three dimensions"
+          ]
+        },
+        {
+          "panel_id": "P21",
+          "labels": [
+            "three dimensions"
+          ]
+        },
+        {
+          "panel_id": "P22",
+          "labels": [
+            "fifty dimensions"
+          ]
+        }
+      ]
+    }
+  ]
+}
