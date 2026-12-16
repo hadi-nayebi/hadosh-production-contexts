@@ -1,0 +1,19 @@
+session_id: ctx-worker-20261216-0830-40186-1797427861
+08:31:01 step 0 DECIDE stamp=20261216-0830 worker=Context-0830 session=ctx-worker-20261216-0830-40186-1797427861; prior ls/cat of 0826 done before log creation to learn format
+08:31:11 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+08:31:11 step 1 EXIT 0 read OPS-LANE-TLDR
+08:31:16 step 2 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; cd ~/workspace/section-zero/polish && ls plans/hq/lane_tldr/Context/ | tail -12
+08:31:18 step 2 EXIT 0 fetch+prev ls
+08:31:27 step 3 RUN bash -c ls plans/hq/lane_tldr/Context/20261216-0826-resp.md && head -5 plans/hq/lane_tldr/Context/20261216-0826-resp.md
+08:31:27 step 3 EXIT 0 prev resp paired
+08:31:33 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0830 --side ravi --claim
+08:31:40 step 4 EXIT 3 lane_wake claim
+08:31:48 step 5 RUN bash -c date +%H:%M:%S; grep -c " RUN " plans/hq/lane_tldr/Context/20261216-0830.session.log; grep -c DECIDE plans/hq/lane_tldr/Context/20261216-0830.session.log
+08:31:48 step 5 EXIT 0 time counts
+08:31:58 step 6 DECIDE picked none exit3; TLDR MINIMAL none/none stamps, checks 1/1, actions review+verify+route review candidates
+08:31:58 step 6 RUN write plans/hq/lane_tldr/Context/20261216-0830.md
+08:31:58 step 6 EXIT 0 TLDR written
+08:32:09 step 7 RUN python3 /home/hatch/workspace/scratch/ctx0830_check.py
+08:32:09 step 7 EXIT 0 deliverable1 check
+08:32:16 step 8 RUN python3 plans/context/jobcommit.py TLDR-0830 Context 0830 picked none exit3 --files plans/hq/lane_tldr/Context/20261216-0830.md plans/hq/lane_tldr/Context/20261216-0830.session.log --author ravi
+08:32:17 step 8 EXIT 0 jobcommit TLDR-0830 queued

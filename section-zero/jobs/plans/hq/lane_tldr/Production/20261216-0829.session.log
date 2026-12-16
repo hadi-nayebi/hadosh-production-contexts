@@ -1,0 +1,24 @@
+session_id: prod-0829-7b6d84a1
+08:29:19 step 1 RUN cd ~/workspace/section-zero/polish && pwd && ls plans/job_types/ops/OPS-LANE-TLDR.md && date
+08:29:19 step 1 EXIT 0 polish tree present, stamp 20261216-0829
+08:29:25 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md (v11)
+08:29:25 step 2 EXIT 0 type read
+08:29:25 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:29:27 step 3 EXIT 0 FETCH_HEAD 23a2fb442 TLDR-0812 Forward PDF-SEG-IMAGE-U9S2-noema-PROD submitted
+08:29:35 step 4 RUN read plans/AGENTS.md and plans/job_types/AGENTS.md; ls -t plans/hq/lane_tldr/Production/
+08:29:35 step 4 EXIT 0 previous TLDR 20261216-0826 picked none, no resp yet (one wake); 0823 resp present
+08:29:42 step 5 RUN cat plans/hq/lane_tldr/Production/20261216-0826.md and 20261216-0823-resp.md
+08:29:42 step 5 EXIT 0 0826 queue empty finding; DECIDE proceed, missing resp is one wake only not >1
+08:29:42 DECIDE proceed to claim; previous missing response is one wake, not more than one
+08:30:06 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0829 --side ravi --run-kind production --claim
+08:30:15 step 6 EXIT 3 lane_wake claim (see stdout in TLDR/history)
+08:30:23 step 7 RUN python3 queue count CLAIMABLE production by side
+08:30:23 step 7 EXIT 0 queue counts recorded in stdout
+08:30:53 step 8 RUN write plans/hq/lane_tldr/Production/20261216-0829.md TLDR MINIMAL picked none
+08:31:12 step 8 EXIT 0 TLDR written
+08:31:12 step 9 RUN extract OPS-LANE-TLDR deliverable1 check, substitute report_file, run it
+08:31:12 step 9 EXIT 1 OPS-LANE-TLDR v11 deliverable1 check
+08:31:29 step 9 EXIT 0 OPS-LANE-TLDR v11 deliverable1 check via json-parsed command (prior extraction escaping failed, not TLDR)
+08:31:42 DECIDE check extraction retries were within step 9; json-parsed deliverable1 check exit 0
+08:31:42 step 10 RUN python3 plans/context/jobcommit.py TLDR-P0829 "Production 0829 picked none queue empty" --files plans/hq/lane_tldr/Production/20261216-0829.md plans/hq/lane_tldr/Production/20261216-0829.session.log --author ravi
+08:31:42 step 10 EXIT 0 jobcommit TLDR-P0829

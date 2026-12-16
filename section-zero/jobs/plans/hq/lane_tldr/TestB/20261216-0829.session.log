@@ -1,0 +1,20 @@
+session_id: sz-testb-20261216-0829-19fbadc3
+08:29:25 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:29:27 step 1 EXIT 128 fresh git fetched
+08:29:38 step 2 RUN retry git fetch after shallow.lock contention
+08:29:40 step 2 EXIT 0 fetch retry
+08:29:47 step 3 RUN read plans/job_types/ops/OPS-LANE-TLDR.md
+08:29:47 step 3 EXIT 0 type file present
+08:30:06 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0829 --side ravi --claim
+08:30:15 step 4 EXIT 3 lane_wake claim
+08:30:22 DECIDE picked none: lane_wake exit 3, no CLAIMABLE instance for TestB roles; review candidates are agent layer, not worker claim
+08:30:41 step 5 RUN write plans/hq/lane_tldr/TestB/20261216-0829.md MINIMAL picked none
+08:30:41 step 5 EXIT 0 TLDR written
+08:30:52 step 6 RUN OPS-LANE-TLDR v11 deliverable 1 check on 20261216-0829.md
+08:30:52 step 6 EXIT 1 TLDR check
+08:31:06 step 7 RUN OPS-LANE-TLDR v11 deliverable 1 check retry with line-based front matter parse
+08:31:07 step 7 EXIT 0 TLDR check retry
+08:31:16 step 8 RUN sed session RUN 7 to RUN 9 in TLDR (this edit + jobcommit)
+08:31:16 step 8 EXIT 0 session count corrected
+08:31:25 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0829 "TestB 0829 picked none lane_wake exit 3" --files plans/hq/lane_tldr/TestB/20261216-0829.md plans/hq/lane_tldr/TestB/20261216-0829.session.log --author ravi
+08:31:26 step 9 EXIT 0 jobcommit queued
