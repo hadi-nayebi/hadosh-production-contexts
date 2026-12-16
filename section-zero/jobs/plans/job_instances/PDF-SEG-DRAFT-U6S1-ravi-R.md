@@ -85,7 +85,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U6S1-ravi-R
 type_version: 5
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Same-input rerun job 3 round 1: draft Unit 6 S1 (B057-B058) on canonical Noema segments+context pack (B059 settled to S2, n-1950); Ravi side'
 source:
@@ -142,8 +142,16 @@ history:
 - 2026-12-16T02:13:22+00:00 CLAIMABLE->CLAIMED by ravi-context
 - 2026-12-16T02:14:30+00:00 CLAIMED->RUNNING draft + checks
 - 2026-12-16T02:14:30+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R/draft.json
+- 2026-12-16T02:22:10+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T02:22:10+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T02:33:22+00:00'
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R/draft.json
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'wake2118 cross-review r-893: 5/5 deliverable checks verbatim exit 0; sample 0/5 wrong - P1 B057 P2 B058, 4 balloons verbatim in locked transcript, home-vs-patrol purpose kept in P2, no purpose
+    axis, B059 excluded to S2; v5 round-1 same-input pass, purpose field is v6 round 2'
+  at: '2026-12-16T02:22:10+00:00'
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start
