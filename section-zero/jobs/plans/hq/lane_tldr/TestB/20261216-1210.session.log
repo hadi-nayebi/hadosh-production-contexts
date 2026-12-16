@@ -1,0 +1,23 @@
+session_id: sz-testb-20261216-1210-worker
+12:10:51 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md + ls TestB + cat prev TLDR 1207
+12:10:51 step 1 EXIT 0 type v11 read; prev 1207 has paired resp
+12:10:55 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo)
+12:11:00 step 2 EXIT 0 FETCH_HEAD ccf501bce6ed
+12:11:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1210 --side ravi --claim
+12:11:19 step 3 EXIT 0 CLAIMED PDF-SEG-IMAGE-U13S4-ravi-PROD kill 17:31:12Z blocked own PDF-ASSEMBLE-U8-ravi-R5
+12:11:19 step 4 RUN read HISTORY files listed by lane_wake + instance + type
+12:11:29 step 4 EXIT 0 history read: transcript pin corrected, skill pinned, lettering verbatim bold only
+12:11:29 step 5 RUN cat draft + existing pages.json + provenance P9/P10 + source hash-objects
+12:11:36 step 5 EXIT 0 source hash-objects all match pins incl transcript 488d3f02; existing pages.json matches draft verbatim bold town/leaning/bias axis [] silent []
+12:11:36 DECIDE keep pages.json as built (verified vs draft/provenance), rewrite submit note without stale blocked line, skill pinned f563cd7b
+12:11:36 step 6 RUN write submit note plans/hq/inbox_ravi/PDF-SEG-IMAGE-U13S4-ravi-PROD-submit.md
+12:11:36 step 6 EXIT 0 submit note written
+12:11:40 step 7 RUN run 4 instance deliverable checks from front matter
+12:12:03 step 7 EXIT 0 deliverable checks 4/4 exit 0 (lettering now passes with corrected transcript pin)
+12:12:03 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U13S4-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U13S4-ravi-PROD/pages.json
+12:12:18 step 8 EXIT 0 sealed SUBMITTED claimed_by TestB-1210 own 0.9
+12:12:18 step 9 RUN write TLDR 20261216-1210.md
+12:12:18 step 9 EXIT 0 TLDR written
+12:12:24 step 10 RUN OPS-LANE-TLDR v11 deliverable checks (2) report_file/lane substituted
+12:12:30 step 10 EXIT 0 OPS-LANE-TLDR v11 checks 2/2 exit 0
+12:12:30 step 11 RUN python3 plans/context/jobcommit.py TLDR-B1210 "TestB 1210 PDF-SEG-IMAGE-U13S4-ravi-PROD submitted" --files plans/job_instances/PDF-SEG-IMAGE-U13S4-ravi-PROD.md plans/job_instances/PDF-SEG-IMAGE-U13S4-ravi-PROD/pages.json plans/hq/inbox_ravi/PDF-SEG-IMAGE-U13S4-ravi-PROD-submit.md plans/hq/lane_tldr/TestB/20261216-1210.md plans/hq/lane_tldr/TestB/20261216-1210.session.log --author ravi

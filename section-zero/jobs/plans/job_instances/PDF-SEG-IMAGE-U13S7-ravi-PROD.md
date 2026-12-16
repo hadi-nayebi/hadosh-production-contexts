@@ -96,7 +96,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U13S7-ravi-PROD
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-SEG-IMAGE production unit-13 S7: place panels P15, P16 and letter balloons from DONE draft + DONE panel images'
 source:
@@ -156,6 +156,7 @@ history:
   pages.json built, other 3 deliverables pass; fix mint transcript_sha to blob form (also S4/S8 same form) then reactivate'
 - '2026-12-16T17:09:27+00:00 BLOCKED->CLAIMABLE attempt 1: transcript_sha pin corrected sha256 89109158 -> git hash-object 488d3f02 (lettering check compares git hash-object; same bytes, mint fill format
   fault tldr1202; S1-S3/S6 already 40hex)'
+- 2026-12-16T17:12:04+00:00 CLAIMABLE->CLAIMED by Production-1211
 held_since: '2026-12-16T17:04:19+00:00'
 attempt_history:
 - id: PDF-SEG-IMAGE-U13S7-ravi-PROD
@@ -165,10 +166,12 @@ attempt_history:
   cause: transcript_sha pin corrected sha256 89109158 -> git hash-object 488d3f02 (lettering check compares git hash-object; same bytes, mint fill format fault tldr1202; S1-S3/S6 already 40hex)
 changes:
 - transcript_sha pin corrected sha256 89109158 -> git hash-object 488d3f02 (lettering check compares git hash-object; same bytes, mint fill format fault tldr1202; S1-S3/S6 already 40hex)
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: Production-1211
+claimed_at: '2026-12-16T17:12:04+00:00'
+kill_at: '2026-12-16T17:32:04+00:00'
 chain_strikes: 0
+skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
+skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start
