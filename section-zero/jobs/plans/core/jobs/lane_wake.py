@@ -343,7 +343,7 @@ def mint_commit(iids, worker, side, queue_changed=False, runner=subprocess.run):
     cmd = [sys.executable, jc, f"MINTONCLAIM-{worker}", f"mint-on-claim top-up {', '.join(iids)}",
            "--files", ",".join(files), "--author", side or "ravi"]
     try:
-        r = runner(cmd, capture_output=True, text=True, timeout=120)
+        r = runner(cmd, capture_output=True, text=True, timeout=120, env=_jc_env())
     except Exception as e:
         return False, f"jobcommit raised {e}"
     return r.returncode == 0, (r.stdout + r.stderr).strip()[-300:]
@@ -740,7 +740,14 @@ def selftest():
     _lp2 = os.path.join(_tf.mkdtemp(), "ledger.jsonl")
     record_claim("ASSET-PLAN-U3-noema-R13", "Execute-1628", path=_lp2, now=2000.0)
     assert "Execute-1628" in (claim_ledger_refusal("ASSET-PLAN-U3-noema-R13", "Execute-1633", path=_lp2, now=2100.0) or ""); ok += 1
-    print(f"lane_wake selftest PASS {ok}/76")
+    # 76-78 watchdog1643: stale jobcommit detected pre-claim, fresh passes, env pinned
+    _jd = _tf.mkdtemp(); _jp = os.path.join(_jd, "jobcommit.py")
+    open(_jp, "w").write("L = os.path.expanduser('~/workspace/section-zero/polish/plans/')\n")
+    assert "stale" in (jobcommit_stale(_jp) or ""); ok += 1
+    open(_jp, "w").write("def plans_root(env=None, here=None): pass\nL = plans_root()\n")
+    assert jobcommit_stale(_jp) is None; ok += 1
+    assert _jc_env()["SZ_PLANS_ROOT"].endswith("plans"); ok += 1
+    print(f"lane_wake selftest PASS {ok}/79")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
@@ -817,13 +824,36 @@ def record_claim(iid, worker, path=None, now=None):
         f.write(_j.dumps({"iid": iid, "worker": worker, "ts": now or _time.time()}) + "\n")
 
 
+def jobcommit_stale(path=None):
+    """watchdog1643 exit6 root, proven from lane trees: plans_root() fix
+    landed in git (jobcommit.py:51) but lane sync wanted()/extra sets
+    exclude context/jobcommit.py+gitq.py, so Execute-1643/Forward-1642
+    trees still carry L=~/workspace/section-zero/polish/plans/ hardcoded
+    and every claim-commit refuses exit 33 -> exit 6, burning one fresh
+    instance per wake via the failed-claim ledger (R13 1639, R14 1642).
+    Detect that exact stale shape BEFORE claiming: no instance burns.
+    Route: lane sync extra set must add context/jobcommit.py + gitq.py."""
+    jc = path or os.path.join(HERE, "..", "..", "context", "jobcommit.py")
+    try: src = open(jc).read()
+    except OSError as e: return f"jobcommit.py unreadable at {jc}: {e}"
+    if "def plans_root" not in src and "polish/plans" in src:
+        return ("stale context/jobcommit.py (hardcoded polish/plans L, no plans_root): "
+                "lane sync extra set must include context/jobcommit.py + context/gitq.py; "
+                "claiming now would burn this instance on exit 6")
+    return None
+
+def _jc_env():
+    env = dict(os.environ)
+    env["SZ_PLANS_ROOT"] = os.path.abspath(os.path.join(HERE, "..", ".."))
+    return env
+
 def claim_commit(iid, worker, side, runner=subprocess.run):
     """Queue the claim commit; returns (ok, detail). Injection prints only on ok."""
     jc = os.path.join(HERE, "..", "..", "context", "jobcommit.py")
     cmd = [sys.executable, jc, f"CLAIM-{worker}", f"claim {iid} by {worker} before work",
            "--files", f"plans/job_instances/{iid}.md", "--author", side or "ravi"]
     try:
-        r = runner(cmd, capture_output=True, text=True, timeout=120)
+        r = runner(cmd, capture_output=True, text=True, timeout=120, env=_jc_env())
     except Exception as e:
         return False, f"jobcommit raised {e}"
     return r.returncode == 0, (r.stdout + r.stderr).strip()[-300:]
@@ -878,6 +908,9 @@ def main():
     for _iid, _why in refused: print(f"CLAIM REFUSED {_iid}: {_why} (trying next candidate)")
     if not chosen: print("NONE claimable: every eligible candidate refused (see CLAIM REFUSED)."); sys.exit(4)
     _, _, iid, p, fm, body = chosen
+    stale = jobcommit_stale()
+    if stale:
+        print(f"CLAIM-COMMIT STALE {iid} by {a.worker}: {stale} — picked none, instance NOT claimed/burned; {EXIT6_ROUTE}"); sys.exit(6)
     sk = skill_for(fm); st = style_for(fm)
     fm = jobs.claim(iid, a.worker, skill=(sk[0], sk[2]) if sk else None,
                     style=st[2] if st else False)   # D18 skill_sha + D32 style_sha pinned at claim
