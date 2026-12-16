@@ -77,8 +77,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U11S2P6-noema-PROD
 type_version: 8
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'step 2 prompt input: 2 verbatim generations both collage-split sub-panel seams (gen1 inset strip, gen2 triptych+bottom strip kept evidence); skill collage-split seal BLOCKED route prompt upstream'
 objective: PANEL-IMAGE production panel P6 image for Unit 11 S2 from DONE PDF-SEG-DRAFT-U11S2-ravi-PROD draft; graduated type, odd-unit Noema scope, mint-ahead by queueR204 (lanes x2 depth) so Execute/Forward
   never idle picked-none; CLAIMABLE for lane pick, not a star round, no hand run
 source:
@@ -108,8 +108,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-0710
+claimed_at: '2026-12-16T12:20:46+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -121,7 +121,13 @@ priority: 35
 history:
 - 2026-12-16T11:24:31+00:00 PLANNED->PENDING minted
 - 2026-12-16T11:24:36+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T12:20:46+00:00 CLAIMABLE->CLAIMED by Execute-0710
+- '2026-12-16T12:27:41+00:00 CLAIMED->BLOCKED step 2 prompt input: 2 verbatim generations both collage-split sub-panel seams (gen1 inset strip, gen2 triptych+bottom strip kept evidence); skill collage-split
+  seal BLOCKED route prompt upstream'
+kill_at: '2026-12-16T12:30:46+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
+held_since: '2026-12-16T12:27:41+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

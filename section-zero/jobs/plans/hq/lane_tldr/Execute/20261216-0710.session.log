@@ -1,0 +1,18 @@
+session_id: execute-0710-f1a1aeaeb1d24e1b
+RUN sync.py head 7c8c9d7a030c107cc83424363e520f6f2eaaed39 fetch 406 exit 0
+DECIDE fresh types OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes Execute=builder; previous 0658+0649 resp present, pick allowed
+RUN lane_wake.py --lane Execute --worker Execute-0710 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U11S2P6-noema-PROD kill 12:30:46Z
+RUN head recheck instance contents muse/sz-jobs exit 0 CLAIMABLE unclaimed head 9ddaf45347a97751b25caad2624cf1c5466c9b7b
+RUN source blob sha verify 4/4 exit 0
+DECIDE prompt verbatim, no balloons/text, count none named
+RUN media.image_gen gen1 seed 34ac96b7-ac33-438d-bcd5-32865f9a5c21 exit 0 pixels collage-split inset strip+seams
+DECIDE skill collage-split retry once verbatim
+RUN media.image_gen gen2 seed ed172b4c-374f-4df4-b86c-0e8375310542 exit 0 pixels triptych+bottom strip split
+BLOCKED step 2 prompt input both generations split, seal BLOCKED route prompt upstream, gen2 evidence
+RUN convert gen2 to P6.png 1920x1080 + provenance + submit note exit 0
+RUN jobs.py state BLOCKED --note step2 exit 0
+RUN deliverable check1 dims/content/still-ext exit 0
+RUN deliverable check2 jq/record-sha-full x2/provenance/awk x2 exit 0
+RUN deliverable check3 container note exit 0
+RUN OPS-LANE-TLDR v11 deliverable checks 1+2 exit 0
+RUN commit manifest 6 files + readback at remote head
