@@ -69,7 +69,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U8S1-ravi-R5
 type_version: 9
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Job 2 round 5 (star 5/5 graduation attempt) on PDF-SEG-CONTEXT v9: context pack unit-08 S1 (B079.1-B079.2), canonical input Ravi DONE U8 segments 2656b868, vary-input ruling Hadi 23:28 (round
   4 was unit-07 S1); ravi side, lane TLDR picks CLAIMABLE'
@@ -112,8 +112,16 @@ history:
 - 2026-12-16T05:40:50+00:00 CLAIMABLE->CLAIMED by Context-0040
 - 2026-12-16T05:41:57+00:00 CLAIMED->RUNNING
 - 2026-12-16T05:41:57+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U8S1-ravi-R5/context_pack.md
+- 2026-12-16T05:49:42+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T05:49:42+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T06:00:50+00:00'
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U8S1-ravi-R5/context_pack.md
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'queueR128 cross-review: sample 5 claims vs locked transcript+segments 0/5 wrong (S1 B079.1/B079.2 P1/P2 no consolidations, both narrations verbatim, visual notes verbatim); note check PASS
+    exit 0; context exit 1 cite-resolution only (no clone), cited paths blob-equal pins 2656b868/f120a07a/903f9070 at head 3e9b3b99'
+  at: '2026-12-16T05:49:42+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
