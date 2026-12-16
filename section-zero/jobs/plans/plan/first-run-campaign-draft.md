@@ -19,6 +19,16 @@ next job. Composites only after their children pass. Every run is timed
 (claimed_at → done_at, own_minutes) and the multi-day plan continues in
 between, planned from measured times. Nothing mints until Hadi says go.
 
+### Status 2026-12-16 01:41 — PANEL star 2/5; D19 held graduations; binary route built
+- Stars: SEGMENT 5/5 graduation HELD (U9 confirmation CLAIMABLE both sides,
+  skill-injected), CONTEXT 5/5 HELD (confirmation after SEGMENT U9 S1),
+  DRAFT 4/5 (ravi R5 DONE, noema R5 CLAIMABLE), PANEL-IMAGE 2/5 (R2 both
+  DONE, R3 = U7S1 P2 minted ravi CLAIMABLE prio 30), OPS pair 0/5 (Context
+  pairs + first Execute pair as evidence). Graduated 0/100 under D19
+  (Hadi 01:27: real-path round both sides + skill before graduation).
+- Binary route: pusher lands queued job_instances binary as base64 blob in
+  the seal commit; jobcommit refuses binary elsewhere. Plants pass.
+
 ### Status 2026-12-16 00:22 — PDF-SEGMENT GRADUATES star 5/5; DRAFT R4 minted U7
 - SEGMENT round 5 unit-08 both DONE: ravi 1.8 min 5seg/13panels, noema 0.7 min
   4seg/11panels, cross-reviews yes both ways (divergence plurality split vs

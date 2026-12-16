@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "LIAISON-0143",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-0145-2__liaison__0145.md",
+   "hq/team_ravi/liaison-20261216-0145__liaison__0145.md",
+   "jobs/ctx/LIAISON-0143.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison sweep n-2011..n-2021 all answered r-949, brief 0145",
+  "enqueued_at": 1797403541.079215
+ },
+ {
+  "job_id": "TLDR-0135a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U7S1P1-noema-R2.md",
+   "job_instances/PDF-PANEL-IMAGE-U7S1P2-ravi-R3.md",
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.review.v8.lock",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 280,
+  "lines_removed": 37,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PANEL star2 DONE + R3 mint + binary route + r-949",
+  "enqueued_at": 1797403597.0743222
+ }
+]
