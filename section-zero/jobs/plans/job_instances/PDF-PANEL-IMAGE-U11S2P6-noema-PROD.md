@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U11S2P6-noema-PROD
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: prompt fix landed upstream queueR221, awaiting reactivate
 objective: PANEL-IMAGE production panel P6 image for Unit 11 S2 from DONE PDF-SEG-DRAFT-U11S2-ravi-PROD draft; graduated type, odd-unit Noema scope, mint-ahead by queueR204 (lanes x2 depth) so Execute/Forward
   never idle picked-none; CLAIMABLE for lane pick, not a star round, no hand run
@@ -108,8 +108,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T14:42:06+00:00'
+own_minutes: 9.2
 attempts: 1
 writer: Noema
 reviewer_writer: Ravi
@@ -124,6 +124,9 @@ history:
 - 2026-12-16T13:11:45+00:00 BLOCKED->HELD prompt fix landed upstream queueR221, awaiting reactivate
 - '2026-12-16T13:11:45+00:00 HELD->CLAIMABLE attempt 1: prompt fix upstream queueR221: comic collage -> single full-frame no sub-panels + temporal flicker/settles -> one frozen moment held steady (brief+prompt+draft.json
   P6); source pins refreshed'
+- 2026-12-16T14:32:51+00:00 CLAIMABLE->CLAIMED by Forward-0918
+- 2026-12-16T14:42:06+00:00 CLAIMED->RUNNING
+- 2026-12-16T14:42:06+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-0918/repo/section-zero/jobs/P6.png 1920x1080 single full-frame, image_sha 37bdab65951fc98643ddc1b0ed570cdc7682e2f6568996cbb1056865e9ee78bd
 held_since: '2026-12-16T13:11:45+00:00'
 paused_minutes: 0.0
 held_count: 1
@@ -135,10 +138,13 @@ attempt_history:
   cause: 'prompt fix upstream queueR221: comic collage -> single full-frame no sub-panels + temporal flicker/settles -> one frozen moment held steady (brief+prompt+draft.json P6); source pins refreshed'
 changes:
 - 'prompt fix upstream queueR221: comic collage -> single full-frame no sub-panels + temporal flicker/settles -> one frozen moment held steady (brief+prompt+draft.json P6); source pins refreshed'
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: Forward-0918
+claimed_at: '2026-12-16T14:32:51+00:00'
+kill_at: '2026-12-16T14:42:51+00:00'
 chain_strikes: 0
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
+seal_output: /home/hatch/workspace/forward-20261216-0918/repo/section-zero/jobs/P6.png 1920x1080 single full-frame, image_sha 37bdab65951fc98643ddc1b0ed570cdc7682e2f6568996cbb1056865e9ee78bd
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

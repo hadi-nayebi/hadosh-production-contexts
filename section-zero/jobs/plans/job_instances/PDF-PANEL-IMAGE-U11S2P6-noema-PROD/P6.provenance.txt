@@ -1,7 +1,7 @@
-prompt: plans/job_instances/PDF-SEG-DRAFT-U11S2-ravi-PROD/briefs/P6.prompt.txt (stable prompt verbatim, 1920x1080, gen2 kept as BLOCKED evidence)
+prompt: plans/job_instances/PDF-SEG-DRAFT-U11S2-ravi-PROD/briefs/P6.prompt.txt (stable prompt verbatim, 1920x1080, attempt 1 this wake)
 model: Muse media.image_gen (image model, no model name exposed to worker)
-seed_or_id: 4476ccbf-a94a-49cd-a80d-c982f566955a
+seed_or_id: 2be1a2b3-941e-478e-8889-49fcea42af44
 plan_row: PDF-PANEL-IMAGE-U11S2P6-noema-PROD
 cite: plans/job_instances/PDF-SEG-DRAFT-U11S2-ravi-PROD/briefs/P6.txt
-prompt_sha: 99ffa715b0ccf64cb9db950b499f3fcaa667a370aeeb9548684c6ba7c537597f
-image_sha: e3d50712899779a31aa8376437918dad2b8fc256b38a9616cccc0c6cb90f8981
+prompt_sha: 4a39e8c093a3fda4977b77665a63ee472dd7129e647671967a2a3b816a1d1d47
+image_sha: 37bdab65951fc98643ddc1b0ed570cdc7682e2f6568996cbb1056865e9ee78bd

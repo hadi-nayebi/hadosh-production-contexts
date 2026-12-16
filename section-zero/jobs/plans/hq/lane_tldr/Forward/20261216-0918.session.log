@@ -1,0 +1,15 @@
+session_id: worker-forward-0918-cc7d82d2
+RUN sync head c36a6989c1d8d83afa22772d4e5170689d1da090 fetch 198 exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read previous Forward 0848 TLDR+resp pair closed exit 0
+DECIDE follow fresh OPS-LANE-TLDR v11 (body said v10)
+RUN lane_wake.py --lane Forward --worker Forward-0918 --side noema --claim exit 0 claimed PDF-PANEL-IMAGE-U11S2P6-noema-PROD kill 14:42:51Z
+RUN read HISTORY 5 lines + READ files + skill PDF-PANEL-IMAGE@46c73644e413 exit 0
+RUN media.image_gen verbatim pinned prompt 1920x1080 exit 0 id 2be1a2b3-941e-478e-8889-49fcea42af44
+DECIDE pixels viewed single full-frame no split no text, seal not BLOCKED
+RUN convert webp to P6.png + provenance + submit note exit 0
+RUN deliverable check1 dims/content/still-ext exit 0
+RUN deliverable check2 jq/record-sha-full/provenance/awk exit 0
+RUN deliverable check3 container note exit 0
+RUN jobs.py seal SUBMITTED own 9.2 exit 0
+RUN write TLDR 0918 + OPS-LANE-TLDR v11 checks exit 0
