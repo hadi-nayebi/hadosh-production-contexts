@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "MANIFESTO-2000-1215",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/manifesto-20261215-2021__manifesto__2021.md",
+   "job_types/INDEX.md",
+   "job_types/_reviews/ASSET-REGISTER-ravi-r6.md",
+   "job_types/_reviews/BL-MODEL-ravi-r8.md",
+   "job_types/_reviews/CAPTURE-JOIN-ravi-r7.md",
+   "job_types/_reviews/CAPTURE-UNIT-ravi-r5.md",
+   "job_types/_reviews/DATA-FIND-ravi-r7.md",
+   "job_types/_reviews/FINAL-CAPTURE-ravi-r10.md",
+   "job_types/_reviews/IMG-EDIT-ravi-r7.md",
+   "job_types/_reviews/MG-RIG-ravi-r6.md",
+   "job_types/_reviews/OPS-LIAISON-SWEEP-ravi-r7.md",
+   "job_types/_reviews/PDF-LEGIBILITY-ravi-r7.md",
+   "job_types/_reviews/PDF-PANEL-IMAGE-ravi-r6.md",
+   "job_types/_reviews/PDF-SEG-DRAFT-ravi-r5.md",
+   "job_types/_reviews/PDF-SEG-IMAGE-ravi-r7.md",
+   "job_types/_reviews/SCENE-CREATE-ravi-r7.md",
+   "job_types/_reviews/TX-AMEND-ravi-r7.md",
+   "job_types/_reviews/UNIT-FILL-PDF-ravi-r9.md",
+   "job_types/_reviews/VID-FIND-ravi-r7.md",
+   "jobs/ctx/MANIFESTO-2000-1215.md",
+   "manifesto/20261215-20.md"
+  ],
+  "deletes": [],
+  "lines_added": 524,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "pending",
+  "what": "manifesto 20:00: 17 edge-audit reviews (13 problems/4 accept), INDEX rebuilt",
+  "enqueued_at": 1797384086.5091188
+ }
+]

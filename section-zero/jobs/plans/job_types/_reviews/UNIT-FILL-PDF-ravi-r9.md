@@ -1,0 +1,32 @@
+# UNIT-FILL-PDF review r9 — Ravi, 2026-12-15
+type: UNIT-FILL-PDF v6
+Noema-written, reviewer Ravi stream manifesto (claim held: UNIT-FILL-PDF review v6 by ravi/manifesto). Edge round under the convergence rule's broken-edge exception: r8 accepted v6 but its deps line claimed PDF-FINAL100 produces panel_map without checking the producer file; this round checks that edge in the local tree and the background value domain, plus regression of the r7 lines. Fixtures in ~/workspace/scratch/manifesto2000-w1/ (run.py extracts the three deliverable checks verbatim from v6 front matter; map s1→p1 lab visible asset null, map_asset asset a1, map_banana background banana; created.json is a scene exactly as SCENE-CREATE v6 writes it, filled.json the same scene after this type's fill).
+
+## Prior problems vs v6 (regression)
+r7-1: still fixed — one agreed scene shape {background, beat_ids, elements, id, placeholder_for, setting, state, visual}; panel_fields filled exit 0, filled_asset exit 0, old background_state shape exit 1, unfilled created shape exit 1.
+r7-2: still fixed in wording — ready_when and inputs name SCENE-CREATE instances DONE at sha for every panel_map scene_id beside PDF-FINAL100. But the other half of that ready_when, the panel_map itself, has no producer (problem 1).
+
+step 1: Claim fresh-head first-commit-wins, claimed_by/at commit before work — runnable; HELD naming the missing PDF-FINAL100/SCENE-CREATE instance otherwise, though no PDF-FINAL100 instance can ever emit the panel_map it waits on (problem 1).
+step 2: For each scene in panel_map order set setting/background from its mapped panel, placeholder citing its own panel id with visual null when asset_id is null, else visual.asset_id exactly that asset — runnable in place on the v6 shape, but it copies background verbatim from a map whose value domain no type defines (problem 2).
+step 3: Seal final commit, remote readback, one-line inbox note — runnable, no key added or removed by the fill.
+
+deliverable 1: panel_fields jq count/threshold, scene ids == map keys, setting/background/placeholder-or-asset vs map — planted-fail: filled exit 0, filled_asset exit 0, wrongpanel exit 1, invented asset exit 1, empty visual exit 1, oldshape exit 1, unfilled created exit 1, scene_count 6 over threshold 5 exit 1; but banana background in both map and scene exit 0 (problem 2).
+deliverable 2: placeholders_named placeholder_for == own scene panel_id — planted-fail: filled exit 0, wrongpanel citing p9 exit 1.
+deliverable 3: hq_note container_checks note --keys result + 5-word grep — planted-fail: TEST-2000 five-word result exit 0, TEST-2001 `result: ok` exit 1.
+
+standards: structure S3 (flat scenes[] in the unit) and S1 (decision lives in JSON); visual V6 (background belongs to the scene, void is its invisible state) and V5 (PDF panel style the map reads) — all exist in plans/context/STANDARDS.draft.json. V6 names only the void state; no standard enumerates the other legal background values, and neither does this type (problem 2).
+deps: SCENE-CREATE produces the scenes in the agreed shape, named in ready_when and inputs. PDF-FINAL100 is named as the panel_map producer in ready_when, inputs and context, but its file never mentions panel_map and none of its deliverables emits one; the only other type naming panel_map is UNIT-SYNC-PDF, whose maps are panel_id → content hash, a different shape. Consumers read the filled scene in place.
+
+## Broken-edge check
+EDGE PDF-FINAL100: UNIT-FILL-PDF ready_when requires a PDF-FINAL100 instance DONE at sha "emitting panel_map {scene_id:{panel_id,setting,background,asset_id}}", and panel_map is an instance_fill token. PDF-FINAL100's output and deliverables are the packet, STAMPS row, feedback file, shared copy and scene-lines proof — no panel_map. `grep -c panel_map job_types/pdf/PDF-FINAL100.md` prints 0, exit 1; across all type files only UNIT-FILL-PDF and UNIT-SYNC-PDF name panel_map, and UNIT-SYNC-PDF's shape (panel_id → hash) cannot feed panel_fields. So the map can only arrive hand-filled at mint, unchecked against the approved PDF.
+EDGE PDF-FINAL100: background domain — SCENE-CREATE writes background "void", V6 calls void the invisible state, r8's fixture used "visible", and no type or standard enumerates the legal values. panel_fields checks only scene.background == map background, so a map carrying background "banana" (or a typo like "viod") with the scene copying it passes exit 0 and seals a background value nothing downstream can interpret.
+
+## Four lenses
+category: atomic builder json/production, 9 min bucket 10 kill 20; fits.
+video-agnostic: clean — no video names or numbers; panel map and threshold arrive at mint.
+compartment: scene-level fields in the unit file, one shape written by SCENE-CREATE and filled in place here — right depth, no second key for one decision.
+information flow: assets+PDF->JSON is claimed from the panel map at sha, but that map has no producing type, so the PDF→JSON edge this type exists to carry is unproven at its source; the SCENE-CREATE edge is sound.
+
+verdict: problems
+problem: (1) no producer emits the panel_map this type waits on — ready_when/inputs/context name PDF-FINAL100 emitting panel_map {scene_id:{panel_id,setting,background,asset_id}}, but PDF-FINAL100 never mentions panel_map and no deliverable of it emits one, and the only other panel_map in the catalog (UNIT-SYNC-PDF) is panel_id→hash, so panel_map can only be hand-filled at mint with no check tying it to the approved PDF; consequence: every fill either stalls HELD on an input that cannot exist or seals scene fields copied from an unverified hand-written map EDGE PDF-FINAL100: give PDF-FINAL100 (or another named producer) a panel_map deliverable in this shape with a check against the PDF, or repoint ready_when at the type that will emit it | planted: cd ~/workspace/section-zero/polish/plans && grep -c panel_map job_types/pdf/PDF-FINAL100.md exit 1
+problem: (2) background value domain is defined nowhere — V6 names only void, SCENE-CREATE writes "void", and panel_fields checks only equality with the map, so background "banana" in map and scene passes and seals; consequence: a typo'd or invented background state reaches the unit JSON unchecked and no downstream type can interpret it EDGE PDF-FINAL100: enumerate the legal background values in the producer's panel_map contract (or in this type's check) so panel_fields refuses values outside the domain | planted: python3 ~/workspace/scratch/manifesto2000-w1/run.py (panel_fields banana map+scene) exit 0
