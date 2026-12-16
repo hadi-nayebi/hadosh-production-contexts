@@ -1,0 +1,27 @@
+session_id: prod-worker-20261216-0532-24e4b4fd
+05:32:33 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD; ls plans/job_types/ops/OPS-LANE-TLDR.md
+05:32:33 step 1 EXIT 0 fetch ok head 5b99ccc70 Forward 0509 resp accept picked-none
+05:32:40 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md v10; cat plans/AGENTS.md plans/job_types/AGENTS.md; ls -t plans/hq/lane_tldr/Production/; cat 20261216-0529.md/-resp.md/.session.log
+05:32:50 step 2 EXIT 0 previous 0529 TLDR+resp paired accept U11S5; OPS-LANE-TLDR v10 read
+05:32:50 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0532 --side ravi --run-kind production --claim
+05:33:05 step 3 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U14S4-ravi-PROD PDF-SEG-CONTEXT@v12 injected history standards skill
+05:33:11 step 4 RUN read HISTORY files U12S5/U11S5 instances, TestB 0525.md, TestB 0528-resp.md+0528.md, _later/PDF-SEG-CONTEXT.md, claimed instance
+05:33:18 step 4 EXIT 0 history read; U12S5/U11S5 DONE packs model, TestB 0528 accept, embellishment+standards-subset parked, claimed U14S4 idx4 prev S3
+05:33:18 step 5 RUN sed instance fills; cat segments.json U14, unit-14 TRANSCRIPT_LOCKED.md B107 lines, U14S3 pack, lifecycle greps segment/U14S3/downstream ls
+05:33:26 step 5 EXIT 0 S4 beats B107.3 B107.4 panels P9/P10 no consolidations; prev S3 DONE segment DONE; downstream DRAFT-U14S4/CONTEXT-U14S5 not minted
+05:33:26 step 6 RUN git ls-tree FETCH_HEAD for 3 pinned source paths in repo mirror; ls downstream instances
+05:33:35 step 6 EXIT 0 all 3 pinned blobs match at FETCH_HEAD 5b99ccc70eae745dd43a02fca1ab487d3a6caf3c; downstream grep exit 1 not minted
+05:33:35 DECIDE cite all claims at FETCH_HEAD commit; Purpose story-facing from B107.3/B107.4 wording; claims copy transcript/segments/standards wording only, no added spatial/causal words
+05:33:35 step 7 RUN cat U14S3 submit note; write context_pack.md + submit note for U14S4
+05:33:59 step 7 EXIT 0 pack 10 claim lines + submit note written
+05:33:59 step 8 RUN deliverable check 1 pdf_checks context U14S4 + purpose count verbatim; check 2 container_checks note U14S4-submit
+05:34:12 step 8 EXIT 0 PASS purpose count 1 verbatim; note PASS
+05:34:12 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U14S4-ravi-PROD --output $PWD/plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-PROD/context_pack.md
+05:34:18 step 9 EXIT 0 sealed SUBMITTED claimed_by Production-0532 own 1.2
+05:34:18 DECIDE keep TLDR-P0532 per Production body and report regex conflict as F1, do not rename to pass OPS check
+05:34:18 step 10 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0532.md + session log
+05:34:47 step 10 EXIT 0 TLDR and session log written
+05:34:47 step 11 RUN python3 plans/context/jobcommit.py TLDR-P0532 "Production 0532 PDF-SEG-CONTEXT-U14S4-ravi-PROD submitted" --files plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-PROD.md plans/job_instances/PDF-SEG-CONTEXT-U14S4-ravi-PROD/context_pack.md plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U14S4-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0532.md plans/hq/lane_tldr/Production/20261216-0532.session.log --author ravi
+05:34:57 step 11 EXIT 0 QUEUED TLDR-P0532 catalog/done (rowless) 5 files depth 34
+05:34:57 step 12 RUN fetch fresh muse/sz-jobs; ls-tree FETCH_HEAD TLDR path
+05:35:10 step 12 EXIT 0 FETCH_HEAD checked; queued is not landed unless TLDR present at remote head

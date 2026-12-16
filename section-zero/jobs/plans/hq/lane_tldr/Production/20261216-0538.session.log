@@ -1,0 +1,35 @@
+session_id: prod-worker-20261216-0538-d0db56e0
+05:38:52 step 1 RUN cd ~/workspace/section-zero/polish && date; ls plans/job_types/ops/OPS-LANE-TLDR.md; mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch; cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+05:38:52 step 1 EXIT 0 fetch ok head 5b99ccc70 Forward 0509 resp accept picked-none
+05:39:00 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md; read plans/AGENTS.md plans/job_types/AGENTS.md
+05:39:00 step 2 EXIT 0 OPS-LANE-TLDR v10 read
+05:39:05 step 3 RUN ls -t plans/hq/lane_tldr/Production/ | head -20; python3 -c uuid4
+05:39:05 step 3 EXIT 0 previous 0535 TLDR paired with resp; worker session id minted
+05:39:08 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0538 --side ravi --run-kind production --claim
+05:39:14 step 4 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U13S6-ravi-PROD PDF-SEG-CONTEXT@v12 injected history standards skill
+05:39:21 step 5 RUN cat claimed instance, U13S5 and U12S6 instances, plans/job_types/_later/PDF-SEG-CONTEXT.md
+05:39:21 step 5 EXIT 0 history read; both earlier rounds passed; embellishment+standards-subset parked; claimed U13S6 idx6 prev S5 beats B104.2 B104.3
+05:39:27 step 6 RUN cat TestB 0531.md 0535-resp.md 0535.md; segments.json unit-13; U13S5 context_pack.md; unit-13 TRANSCRIPT_LOCKED.md
+05:39:27 step 6 EXIT 0 S6 panels P13/P14 no consolidations; B104.2/B104.3 narration+visual read; S5 pack model
+05:39:32 step 7 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD; git ls-tree FETCH_HEAD 3 pinned source paths
+05:39:32 step 7 EXIT 0 all 3 pinned blobs match at FETCH_HEAD 5b99ccc70eae745dd43a02fca1ab487d3a6caf3c
+05:39:32 DECIDE cite all claims at FETCH_HEAD commit; Purpose story-facing from B104.2/B104.3 wording; claims copy transcript/segments/standards wording only, no added spatial/causal words, no lookahead to B104.4
+05:39:50 step 8 RUN cat U13S5 submit note; ls U13S6 dir; python3 plans/core/jobs/jobs.py --help
+05:39:50 step 8 EXIT 0 submit note form read; pack dir absent yet
+05:40:02 step 9 RUN mkdir -p U13S6 dir; write context_pack.md + submit note for U13S6
+05:40:02 step 9 EXIT 0 pack 17 lines 12 claim lines + submit note written
+05:40:09 step 10 RUN deliverable check 1 pdf_checks context U13S6 + purpose count as written; check 2 container_checks note U13S6-submit
+05:40:09 step 10 EXIT 0 PASS purpose count 1; note PASS
+05:40:15 step 11 RUN python3 plans/core/jobs/jobs.py seal --help
+05:40:15 step 11 EXIT 0 seal --output form confirmed
+05:40:20 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U13S6-ravi-PROD --output plans/job_instances/PDF-SEG-CONTEXT-U13S6-ravi-PROD/context_pack.md; grep lifecycle fields
+05:40:20 step 12 EXIT 0 sealed SUBMITTED claimed_by Production-0538 own 1.1
+05:40:26 step 13 RUN cat Production 20261216-0535.md and .session.log
+05:40:26 step 13 EXIT 0 TLDR-P<HHMM> regex conflict precedent confirmed
+05:40:32 step 14 RUN ls PDF-SEG-DRAFT-U13S6-ravi-PROD.md PDF-SEG-CONTEXT-U13S7-ravi-PROD.md
+05:40:32 step 14 EXIT 2 neither downstream instance minted yet
+05:40:32 DECIDE keep TLDR-P0538 per Production body and report regex conflict as F1, do not rename to pass OPS check
+05:40:40 step 15 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0538.md + session log
+05:40:40 step 15 EXIT 0 TLDR and session log written
+05:40:45 step 16 RUN python3 plans/context/jobcommit.py TLDR-P0538 "Production 0538 PDF-SEG-CONTEXT-U13S6-ravi-PROD submitted" --files plans/job_instances/PDF-SEG-CONTEXT-U13S6-ravi-PROD.md plans/job_instances/PDF-SEG-CONTEXT-U13S6-ravi-PROD/context_pack.md plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U13S6-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0538.md plans/hq/lane_tldr/Production/20261216-0538.session.log --author ravi
+05:40:45 step 16 EXIT 0 jobcommit run, result reported in TLDR commit line; queued is not landed

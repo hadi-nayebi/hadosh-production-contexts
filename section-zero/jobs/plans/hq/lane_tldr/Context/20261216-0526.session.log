@@ -1,0 +1,27 @@
+session_id: ctx-worker-20261216-0526-d9b00fd8
+05:26:23 DECIDE stamp 20261216-0526 from scheduled_for_local 05:26 EST; worker Context-0526
+05:26:30 step 1 RUN read plans/AGENTS.md plans/job_types/AGENTS.md; ls previous resp
+05:26:30 step 1 EXIT 0 previous 0523 resp absent (one wake, not >1, proceed)
+05:26:38 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0526 --side ravi --claim
+05:26:43 step 2 EXIT 0 picker output in scratch ctx0526.pick
+05:26:54 step 3 RUN read history files + instance + prior packs
+05:26:54 step 3 EXIT 0 history+instance read
+05:27:01 step 4 RUN extract instance fills, segments S3, transcript B061, prev pack, later
+05:27:01 step 4 EXIT 0 extracts read
+05:27:07 step 5 RUN transcript B059-B065 extract; verify pinned blobs at FETCH_HEAD
+05:27:08 step 5 EXIT 0 transcript+blobs read
+05:27:28 step 6 RUN write context_pack.md + submit note for U6S3
+05:27:28 step 6 EXIT 0 pack 11 claim lines + submit note written
+05:27:35 step 7 RUN deliverable checks as minted (pdf_checks context + purpose grep; container_checks note)
+05:27:36 step 7 EXIT 0 checks run (see exits above)
+05:27:42 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U6S3-ravi-PROD --output context_pack.md
+05:27:42 step 8 EXIT 0 sealed
+05:27:57 step 9 RUN read TestB 0522 TLDR+resp heads; write TLDR 20261216-0526.md
+05:27:57 step 9 EXIT 0 TLDR written
+05:28:03 step 10 RUN OPS-LANE-TLDR v10 deliverable checks 1+2 substituted report_file/lane
+05:28:03 step 10 EXIT 0 OPS deliverable checks run
+05:28:08 DECIDE OPS check parse retry: front matter split on --- lines only (first parse split inside check string)
+05:28:15 step 11 RUN python3 plans/context/jobcommit.py TLDR-0526 --files instance pack submit-note TLDR session-log --author ravi
+05:28:18 step 11 EXIT 0 jobcommit queued TLDR-0526
+05:28:23 step 12 RUN fetch fresh muse/sz-jobs; check TLDR file at FETCH_HEAD
+05:28:24 step 12 EXIT 0 fetch check done, queued TLDR-0526 honest if not landed

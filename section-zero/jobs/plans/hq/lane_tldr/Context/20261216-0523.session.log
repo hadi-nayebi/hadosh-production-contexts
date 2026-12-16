@@ -1,0 +1,26 @@
+session_id: ctx-worker-20261216-0523-1797416601
+05:23:25 step 1 RUN ls prev TLDR pair; git fetch origin muse/sz-jobs
+05:23:25 step 1 EXIT 0 prev 0520 paired, fetch ok 5b99ccc70
+05:23:25 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0523 --side ravi --claim
+05:23:32 step 2 EXIT 0 claimed PDF-SEG-CONTEXT-U14S3-ravi-PROD
+05:23:32 step 3 RUN read history files + instance + segments + transcript
+05:23:55 step 3 EXIT 0 history+instance read; S3 beats B107 B107.1 B107.2 panels P6 P7 P8 no consolidations; prev S2 pack carry state read
+05:23:55 step 4 RUN verify pinned source blobs at FETCH_HEAD in repo mirror
+05:23:55 step 4 EXIT 0 all 3 pinned source blobs match at FETCH_HEAD 5b99ccc70eae745dd43a02fca1ab487d3a6caf3c
+05:23:55 step 5 RUN write context_pack.md and submit note
+05:23:55 step 5 EXIT 0 pack+note written
+05:23:59 step 6 RUN deliverable checks (context with SZ_GIT_ROOT=repo mirror, note)
+05:24:06 step 6 EXIT 0 context PASS purpose=1 note PASS (SZ_GIT_ROOT provisioned)
+05:24:06 DECIDE SZ_GIT_ROOT=repo mirror for pdf_checks per history F1, minted --root . not a git repo here
+05:24:06 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U14S3-ravi-PROD
+05:24:09 step 7 EXIT 2 seal needs --output; retry with pack path
+05:24:09 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U14S3-ravi-PROD --output plans/job_instances/PDF-SEG-CONTEXT-U14S3-ravi-PROD/context_pack.md
+05:24:22 step 8 EXIT 0 sealed SUBMITTED own 0.7
+05:24:22 step 9 RUN write TLDR 20261216-0523.md
+05:24:22 step 9 EXIT 0 TLDR written
+05:24:22 step 10 RUN OPS-LANE-TLDR v10 deliverable checks substituted
+05:24:25 step 10 EXIT 0 OPS checks PASS
+05:24:25 step 11 RUN jobcommit TLDR-0523 --files instance pack submit TLDR log --author ravi
+05:24:29 step 11 EXIT 0 queued TLDR-0523 depth 23
+05:24:29 step 12 RUN fetch fresh; check TLDR at FETCH_HEAD
+05:24:30 step 12 EXIT 0 fetch verify done; queued not yet landed is honest state

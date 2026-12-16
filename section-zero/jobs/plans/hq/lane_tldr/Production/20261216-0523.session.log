@@ -1,0 +1,33 @@
+session_id: prod-worker-20261216-0523-6862a7ff
+05:23:17 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/hq/lane_tldr/Production/ | tail -20
+05:23:17 step 1 EXIT 0 previous 20261216-0520 TLDR+resp paired
+05:23:20 step 2 RUN cat plans/hq/lane_tldr/Production/20261216-0520.md 20261216-0520.session.log plans/job_types/ops/OPS-LANE-TLDR.md
+05:23:20 step 2 EXIT 0 OPS-LANE-TLDR v10 read; Production precedent queued TLDR-P<HHMM>, checks = instance deliverables
+05:23:27 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD; cat plans/hq/lane_tldr/Production/20261216-0520-resp.md
+05:23:27 step 3 EXIT 0 fetch ok head 5b99ccc70eae745dd43a02fca1ab487d3a6caf3c; 0520 resp accept present
+05:23:30 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0523 --side ravi --run-kind production --claim
+05:23:34 step 4 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U6S2-ravi-PROD PDF-SEG-CONTEXT@v12 injected history standards skill
+05:23:38 step 5 RUN read HISTORY files U12S3/U11S4 instances, TestB 0519 TLDR+log, TestB 0522 log, _later/PDF-SEG-CONTEXT.md, claimed instance, U6S1 pack
+05:23:38 step 5 EXIT 0 history read; passed packs model, embellishment parked, TLDR-P regex finding noted
+05:23:42 step 6 RUN cat U12S3 pack, segments.json U6, unit-06 TRANSCRIPT_LOCKED.md, lifecycle grep segment/U6S1, downstream grep
+05:23:42 step 6 EXIT 1 S2 beats B059 B059.1 B060 panels P3 P4 P5 no consolidations; prev S1 DONE, segment DONE; downstream grep none at that minute
+05:23:46 step 7 RUN git ls-tree FETCH_HEAD for 3 pinned source paths in repo mirror
+05:23:46 step 7 EXIT 0 all 3 pinned blobs match at FETCH_HEAD 5b99ccc70eae745dd43a02fca1ab487d3a6caf3c
+05:23:50 DECIDE cite all claims at FETCH_HEAD commit; Purpose story-facing, purpose as composite of three ordinary properties; no lookahead; claims copy transcript/segments/standards wording only
+05:24:05 step 8 RUN write context_pack.md + submit note for U6S2
+05:24:05 step 8 EXIT 0 pack 14 claim lines + submit note written
+05:24:09 step 9 RUN SZ_GIT_ROOT=repo deliverable check 1 pdf_checks context U6S2 + purpose count; check 2 container_checks note U6S2-submit
+05:24:10 step 9 EXIT 0 PASS purpose count 1; note PASS
+05:24:13 step 10 RUN env -u SZ_GIT_ROOT pdf_checks context U6S2 verbatim as minted
+05:24:13 step 10 EXIT 0 PASS verbatim, earlier cite-root finding does not repeat this wake
+05:24:17 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U6S2-ravi-PROD --output $PWD/plans/job_instances/PDF-SEG-CONTEXT-U6S2-ravi-PROD/context_pack.md
+05:24:17 step 11 EXIT 0 sealed SUBMITTED claimed_by Production-0523 own 0.7
+05:24:21 step 12 RUN grep lifecycle PDF-SEG-DRAFT-U6S2-ravi-PROD.md PDF-SEG-CONTEXT-U6S3-ravi-PROD.md
+05:24:21 step 12 EXIT 0 both downstream instances minted PENDING, no needs_mint
+05:24:25 DECIDE keep TLDR-P0523 per Production body and report regex conflict as F1, do not rename to pass OPS check
+05:24:30 step 13 RUN write TLDR plans/hq/lane_tldr/Production/20261216-0523.md + session log
+05:24:30 step 13 EXIT 0 TLDR and session log written
+05:24:35 step 14 RUN python3 plans/context/jobcommit.py TLDR-P0523 "Production 0523 PDF-SEG-CONTEXT-U6S2-ravi-PROD submitted" --files instance pack submit-note TLDR session-log --author ravi
+05:24:35 step 14 EXIT 0 pending jobcommit result recorded in TLDR commit line as queued TLDR-P0523
+05:24:40 step 15 RUN fetch fresh muse/sz-jobs; ls-tree FETCH_HEAD TLDR path
+05:24:40 step 15 EXIT 0 pending verification; queued is not landed until remote head shows TLDR

@@ -463,6 +463,14 @@ def _git_root(root, pack):
     no repo provisioned (caller errors naming the provision, never a
     silent cite pass)."""
     cands = [root, os.environ.get("SZ_GIT_ROOT", "")]
+    # TLDR-0522 [L:cron]: lane workers repeatedly hand-set SZ_GIT_ROOT to
+    # the sibling mirror (section-zero/repo beside polish/). Derive it
+    # from the pack's own ancestors so the minted check runs as written.
+    d = os.path.dirname(os.path.abspath(pack))
+    while True:
+        cands.append(os.path.join(os.path.dirname(d), "repo"))
+        if os.path.dirname(d) == d: break
+        d = os.path.dirname(d)
     for start in (os.getcwd(), os.path.dirname(os.path.abspath(pack))):
         d = start
         while True:
@@ -707,6 +715,16 @@ def selftest():
     assert context(good_pack, "unit-01", "seg-2", 2, "seg-1", "/nonexistent/machine/repo") == []; ok += 1
     del os.environ["SZ_GIT_ROOT"]
     assert any("unprovisioned" in e for e in context(good_pack, "unit-01", "seg-2", 2, "seg-1", "/nonexistent/machine/repo")); ok += 1
+    # TLDR-0522: sibling mirror of a pack ancestor resolves with no env
+    sib = os.path.join(d, "sz", "polish", "plans", "job_instances", "X")
+    os.makedirs(sib)
+    run2 = lambda *a: subprocess.run(["git", "-C", os.path.join(d, "sz", "repo"), *a], check=True, capture_output=True)
+    os.makedirs(os.path.join(d, "sz", "repo")); run2("init", "-q")
+    open(os.path.join(d, "sz", "repo", "src.md"), "w").write("x\n")
+    run2("add", "."); run2("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "x")
+    sib_pack = os.path.join(sib, "pack.md")
+    open(sib_pack, "w").write(f"unit: unit-01\nsegment: seg-1\nsegment_index: 1\ncarry_in: none\n- c cite: src.md @{subprocess.run(['git','-C',os.path.join(d,'sz','repo'),'rev-parse','HEAD'],capture_output=True,text=True).stdout.strip()}\n")
+    assert context(sib_pack, "unit-01", "seg-1", 1, None, "/nonexistent/machine/repo") == []; ok += 1
     # r11-2: worktree root (.git is a file) resolves
     wt = os.path.join(d, "wt"); run("worktree", "add", "-q", wt)
     assert os.path.isfile(os.path.join(wt, ".git")) and _git_root(wt, good_pack) == wt; ok += 1

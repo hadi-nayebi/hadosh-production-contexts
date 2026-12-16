@@ -1,0 +1,26 @@
+session_id: worker-20261216-0532-context-4736
+05:34:05 DECIDE worker PART A only; stamp 20261216-0532 from scheduled_for_local; session id minted unique to this run
+05:34:05 step 1 RUN read plans/job_types/ops/OPS-LANE-TLDR.md + ls previous Context TLDR/resp + cat 20261216-0529.md
+05:34:05 step 1 EXIT 0 OPS-LANE-TLDR v10 read; previous wake 0529 has -resp.md paired
+05:34:10 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %ci' FETCH_HEAD
+05:34:28 step 2 EXIT 0 fetch ok head 5b99ccc70eae 05:11
+05:34:28 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0532 --side ravi --claim
+05:34:39 step 3 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U10S6-ravi-PROD (PDF-SEG-CONTEXT@v12) unit-10 S6 B088.6 B088.7 B094.1; kill 20min
+05:34:39 step 4 RUN read instance + 6 HISTORY files
+05:35:03 step 4 EXIT 0 instance CLAIMED Context-0532 standards T1-T4 V1-V37 prev S5; history read, parked embellishment noted
+05:35:03 step 5 RUN read segments.json S6 + transcript B088.6/B088.7/B094.1 + U10S5 pack; verify 3 pinned blobs at FETCH_HEAD
+05:35:28 step 5 EXIT 0 S6 beats B088.6 B088.7 B094.1 panels P23 P24 P25 no consolidations; all 3 pinned blobs match at FETCH_HEAD 5b99ccc70eae
+05:35:28 DECIDE pack shape follows U10S5; claims copy transcript/segments/standards wording only (parked embellishment); no lookahead claim per skill
+05:35:28 step 6 RUN write context_pack.md + submit note for U10S6
+05:35:28 step 6 EXIT 0 pack 14 claim lines + submit note written
+05:35:35 step 7 RUN instance deliverable checks as written: pdf_checks context + purpose grep; container_checks note
+05:35:42 step 7 EXIT 0 pdf_checks PASS purpose count 1 as written; container note PASS
+05:35:42 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U10S6-ravi-PROD --output $PWD/plans/job_instances/PDF-SEG-CONTEXT-U10S6-ravi-PROD/context_pack.md; grep lifecycle/claimed_by/own/done
+05:36:00 step 8 EXIT 0 sealed SUBMITTED claimed_by Context-0532 own 1.1 skill_sha f3229ad0
+05:36:00 step 9 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0532.md
+05:36:00 step 9 EXIT 0 TLDR written
+05:36:00 step 10 RUN OPS-LANE-TLDR v10 deliverable checks 1+2 substituted report_file=plans/hq/lane_tldr/Context/20261216-0532.md lane=Context
+05:36:16 step 10 EXIT 0 OPS deliverable checks 1+2 exit 0 (4/4 total)
+05:36:16 step 11 RUN grep -c RUN/DECIDE session log; confirm TLDR session counts
+05:36:16 step 11 EXIT 0 RUN 11 so far DECIDE 2; TLDR session line RUN 12 incl jobcommit
+05:36:16 step 12 RUN python3 plans/context/jobcommit.py TLDR-0532 "Context 0532 PDF-SEG-CONTEXT-U10S6-ravi-PROD submitted" --files instance pack submit-note TLDR session-log --author ravi

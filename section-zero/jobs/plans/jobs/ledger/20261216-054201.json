@@ -1,0 +1,452 @@
+[
+ {
+  "job_id": "TLDR-0517a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-997.lock",
+   "job_instances/PDF-SEG-CONTEXT-U12S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U14S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U11S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U12S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U13S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U14S2-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 1354,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake0517: 10 follow-ons minted, lane refed claimable2, r-997",
+  "enqueued_at": 1797416355.204837
+ },
+ {
+  "job_id": "TLDR-P0520",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0520.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U12S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U12S3-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0520 PDF-SEG-CONTEXT-U12S3-ravi-PROD submitted",
+  "enqueued_at": 1797416534.9696276
+ },
+ {
+  "job_id": "TLDR-0522b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0522.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U13S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S3-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0522 PDF-SEG-CONTEXT-U13S3-ravi-PROD submitted",
+  "enqueued_at": 1797416661.8428552
+ },
+ {
+  "job_id": "TLDR-0522a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pdf_checks.py",
+   "hq/inbox_ravi/_alloc/r-998.lock",
+   "job_instances/PDF-SEG-CONTEXT-U10S5-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S5-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U12S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U12S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U14S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U14S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U8S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U10S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U11S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U12S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U13S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U14S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U6S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U8S2-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 2350,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "pdf_checks sibling-mirror cite root (F1 cron) + r-998 rate-limit note + follow-ons minted",
+  "enqueued_at": 1797416661.8452857
+ },
+ {
+  "job_id": "TLDR-0523",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0523.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U14S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U14S3-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0523 PDF-SEG-CONTEXT-U14S3-ravi-PROD SUBMITTED",
+  "enqueued_at": 1797416666.4389927
+ },
+ {
+  "job_id": "TLDR-P0523",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0523.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U6S2-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0523 PDF-SEG-CONTEXT-U6S2-ravi-PROD submitted",
+  "enqueued_at": 1797416689.4127033
+ },
+ {
+  "job_id": "TLDR-0525b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0525.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U12S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U12S4-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0525 PDF-SEG-CONTEXT-U12S4-ravi-PROD submitted",
+  "enqueued_at": 1797416881.0753932
+ },
+ {
+  "job_id": "TLDR-P0526",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0526.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U8S2-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0526 PDF-SEG-CONTEXT-U8S2-ravi-PROD submitted",
+  "enqueued_at": 1797416881.8968964
+ },
+ {
+  "job_id": "TLDR-0526",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0526.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U6S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S3-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0526 PDF-SEG-CONTEXT-U6S3-ravi-PROD submitted",
+  "enqueued_at": 1797416898.7492902
+ },
+ {
+  "job_id": "TLDR-0527a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-999.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-999 wake0527 queue24 mint4 Context0523 clean; pipeline regen 165",
+  "enqueued_at": 1797416979.4713252
+ },
+ {
+  "job_id": "TLDR-0528b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0528.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U10S5-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U10S5-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0528 PDF-SEG-CONTEXT-U10S5-ravi-PROD submitted",
+  "enqueued_at": 1797417034.08907
+ },
+ {
+  "job_id": "TLDR-P0529",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0529.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U11S5-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S5-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0529 PDF-SEG-CONTEXT-U11S5-ravi-PROD submitted",
+  "enqueued_at": 1797417089.8462722
+ },
+ {
+  "job_id": "TLDR-0529",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0529.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U12S5-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U12S5-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 208,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0529 PDF-SEG-CONTEXT-U12S5-ravi-PROD submitted",
+  "enqueued_at": 1797417167.3265297
+ },
+ {
+  "job_id": "TLDR-0531b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0531.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U13S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S4-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0531 PDF-SEG-CONTEXT-U13S4-ravi-PROD submitted",
+  "enqueued_at": 1797417263.451453
+ },
+ {
+  "job_id": "TLDR-0532a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1000.lock",
+   "job_instances/PDF-SEG-CONTEXT-U10S6-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S6-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U12S6-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S5-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U8S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U10S5-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U11S5-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U12S5-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U13S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U14S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U6S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 1995,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake0532: 12 follow-on mints, pipeline 177/DONE116, r-1000 session review Context 0526/0529",
+  "enqueued_at": 1797417263.458243
+ },
+ {
+  "job_id": "TLDR-P0532",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0532.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U14S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U14S4-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0532 PDF-SEG-CONTEXT-U14S4-ravi-PROD submitted",
+  "enqueued_at": 1797417297.6512582
+ },
+ {
+  "job_id": "TLDR-0532",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0532.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U10S6-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U10S6-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0532 PDF-SEG-CONTEXT-U10S6-ravi-PROD submitted",
+  "enqueued_at": 1797417381.2664077
+ },
+ {
+  "job_id": "TLDR-0535b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0535.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U11S6-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S6-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0535 PDF-SEG-CONTEXT-U11S6-ravi-PROD submitted",
+  "enqueued_at": 1797417477.5402763
+ },
+ {
+  "job_id": "TLDR-P0535",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0535.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U12S6-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U12S6-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0535 PDF-SEG-CONTEXT-U12S6-ravi-PROD submitted",
+  "enqueued_at": 1797417492.5875168
+ },
+ {
+  "job_id": "TLDR-0537a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1001.lock",
+   "job_instances/PDF-SEG-CONTEXT-U12S7-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S6-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U10S6-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U11S6-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U12S6-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U13S5-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 992,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1001 wake0537: 6 follow-ons minted, 183 instances, Context 0529/0532 clean",
+  "enqueued_at": 1797417505.0765452
+ },
+ {
+  "job_id": "TLDR-0535",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0535.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U13S5-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S5-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0535 PDF-SEG-CONTEXT-U13S5-ravi-PROD submitted",
+  "enqueued_at": 1797417555.8271713
+ },
+ {
+  "job_id": "TLDR-0538b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U12S7-ravi-PROD-submit.md",
+   "hq/lane_tldr/TestB/20261216-0538.md",
+   "hq/lane_tldr/TestB/20261216-0538.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U12S7-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U12S7-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 60,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0538 PDF-SEG-CONTEXT-U12S7-ravi-PROD submitted",
+  "enqueued_at": 1797417653.152159
+ },
+ {
+  "job_id": "TLDR-P0538",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U13S6-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-0538.md",
+   "hq/lane_tldr/Production/20261216-0538.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U13S6-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S6-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 70,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0538 PDF-SEG-CONTEXT-U13S6-ravi-PROD submitted",
+  "enqueued_at": 1797417675.4091465
+ }
+]

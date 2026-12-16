@@ -1,0 +1,33 @@
+session_id: worker-20261216-0529-context-a7f3
+05:29:12 DECIDE worker PART A only; stamp 20261216-0529 from scheduled_for_local; session id minted unique to this run
+05:29:20 step 1 RUN read plans/AGENTS.md + bounded_agent_jobs SKILL.md + plans/job_types/ops/OPS-LANE-TLDR.md
+05:29:35 step 1 EXIT 0 OPS-LANE-TLDR v10 read; stamps must start 'handoff-free;'
+05:29:35 step 2 RUN read plans/job_types/AGENTS.md + plans/CONTEXT_HUB.md (head) + ls previous Context TLDR/resp
+05:29:40 step 2 EXIT 0 previous wake 0526 has -resp.md paired; clock 05:29:35 EST matches stamp
+05:29:40 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; read 20261216-0526.md + 20261216-0526-resp.md
+05:30:00 step 3 EXIT 0 fetch ok head 5b99ccc70eae 05:11; prev 0526 accepted flow none
+05:30:00 step 4 RUN cd ~/workspace/section-zero/polish && python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0529 --side ravi --claim
+05:30:10 step 4 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U12S5-ravi-PROD (PDF-SEG-CONTEXT@v12) unit-12 S5 B101.1 B101.2; kill 20min
+05:30:10 step 5 RUN read instance + 6 HISTORY files + segments.json + unit-12 transcript
+05:30:25 step 5 EXIT 0 instance CLAIMED Context-0529 standards T1-T4 V1-V37 prev S4; history read, parked embellishment noted
+05:30:25 step 6 RUN read segments.json S5 + transcript B101 + U12S4 pack; verify 3 pinned blobs at FETCH_HEAD
+05:30:45 step 6 EXIT 0 S5 beats B101.1 B101.2 panels P11 P12 no consolidations; all 3 pinned blobs match at FETCH_HEAD 5b99ccc70eae
+05:30:45 DECIDE pack shape follows U12S4; claims copy transcript/segments/standards wording only (parked embellishment); no lookahead claim per skill
+05:30:45 step 7 RUN write context_pack.md + submit note for U12S5
+05:30:54 step 7 EXIT 0 pack 12 claim lines + submit note written
+05:30:54 step 8 RUN instance deliverable checks as written: pdf_checks context + purpose grep; container_checks note
+05:31:04 step 8 EXIT 0 pdf_checks PASS purpose count 1 as written (no SZ_GIT_ROOT); container note PASS
+05:31:04 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U12S5-ravi-PROD --output $PWD/plans/job_instances/PDF-SEG-CONTEXT-U12S5-ravi-PROD/context_pack.md; grep lifecycle/claimed_by/own/done
+05:31:13 step 9 EXIT 0 sealed SUBMITTED claimed_by Context-0529 own 1.3 skill_sha f3229ad0
+05:31:13 step 10 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0529.md
+05:31:25 step 10 EXIT 0 TLDR written
+05:31:25 step 11 RUN OPS-LANE-TLDR v10 deliverable checks 1+2 substituted report_file=plans/hq/lane_tldr/Context/20261216-0529.md lane=Context
+05:31:50 step 11 EXIT 1 harness yaml parse split on --- inside check string, checks not run; fixing harness parse (line-delimited front matter), TLDR unchanged
+05:31:50 step 11 RUN OPS-LANE-TLDR v10 deliverable checks 1+2 retry with line-delimited front-matter parse
+05:32:08 step 11 EXIT 0 OPS deliverable checks 1+2 exit 0 (4/4 total)
+05:32:15 step 12 RUN grep -c RUN/DECIDE session log; correct TLDR session RUN count to 14 incl jobcommit+fetch
+05:32:15 step 12 EXIT 0 RUN 12 so far DECIDE 2; TLDR session line RUN 14 (shape-preserving edit after check 1)
+05:32:15 step 13 RUN python3 plans/context/jobcommit.py TLDR-0529 "Context 0529 PDF-SEG-CONTEXT-U12S5-ravi-PROD submitted" --files instance pack submit-note TLDR session-log --author ravi
+05:32:47 step 13 EXIT 0 QUEUED TLDR-0529 5 files depth 31
+05:32:47 step 14 RUN fetch fresh muse/sz-jobs; check TLDR file at FETCH_HEAD
+05:33:00 step 14 EXIT 0 FETCH_HEAD 5b99ccc70eae TLDR not yet landed, queued TLDR-0529 honest

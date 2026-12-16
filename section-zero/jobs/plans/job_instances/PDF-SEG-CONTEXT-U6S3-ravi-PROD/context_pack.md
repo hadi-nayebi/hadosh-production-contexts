@@ -1,0 +1,16 @@
+unit: unit-06
+segment: S3
+segment_index: 3
+carry_in: unit-06/S2 price, how much a boat can carry, and the time people spend on board were chosen as the different three properties, together turning boats with similar uses toward similar directions, purpose sorted by three ordinary properties and not one purpose axis
+standards: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37
+- Purpose: sort the boats by use on the new three properties, some carrying goods, others built for sport or patrol, and a cruise ship and a houseboat both making room for people to stay aboard cite: section-zero/jobs/plans/context/units/unit-06/TRANSCRIPT_LOCKED.md @5b99ccc70eae745dd43a02fca1ab487d3a6caf3c
+- S3 beats are B061, panel P6 (B061), with no consolidations cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json @5b99ccc70eae745dd43a02fca1ab487d3a6caf3c
+- B061 narration: "Some boats carry goods. Others are built for sport or patrol. A cruise ship and a houseboat both make room for people to stay aboard." cite: section-zero/jobs/plans/context/units/unit-06/TRANSCRIPT_LOCKED.md @5b99ccc70eae745dd43a02fca1ab487d3a6caf3c
+- B061 visual note: none in the locked transcript; the panel brief must not invent a visual the transcript does not name cite: section-zero/jobs/plans/context/units/unit-06/TRANSCRIPT_LOCKED.md @5b99ccc70eae745dd43a02fca1ab487d3a6caf3c
+- Why these three axes: price separates yachts and cruise ships from canoes and workboats; carrying capacity pulls cargo ships away; time on board pulls houseboat and cruise ship together and away from sport boats cite: section-zero/jobs/plans/context/units/unit-06/TRANSCRIPT_LOCKED.md @5b99ccc70eae745dd43a02fca1ab487d3a6caf3c
+- T1: All 14 unit transcripts are locked; changes enter only as A/B alternates and never block building cite: section-zero/jobs/plans/context/STANDARDS.draft.json @5b99ccc70eae745dd43a02fca1ab487d3a6caf3c
+- T2: Narration adds meaning; the picture carries motion. Recall phrases echo the earlier exact wording. Reveals are slow and planted. Truth beats symmetry. No repetition cite: section-zero/jobs/plans/context/STANDARDS.draft.json @5b99ccc70eae745dd43a02fca1ab487d3a6caf3c
+- V1: Every local space is an object with 13 arrows; every switch from a local view to the fourth dimension uses 13 directions. All 13 labelled early, 5-8 labels later cite: section-zero/jobs/plans/context/STANDARDS.draft.json @5b99ccc70eae745dd43a02fca1ab487d3a6caf3c
+- V2: Real 3D geometry only: no 2D fans, flat planes or pretend 3D. Duplicate images shown once cite: section-zero/jobs/plans/context/STANDARDS.draft.json @5b99ccc70eae745dd43a02fca1ab487d3a6caf3c
+- V5: PDF panels use one generated comic/collage image style from one stable prompt; lettering is Noema's handwritten dyslexia-friendly style, toned down, at most two balloons, never covering the picture cite: section-zero/jobs/plans/context/STANDARDS.draft.json @5b99ccc70eae745dd43a02fca1ab487d3a6caf3c
+- V7: Unit PDF pages use a 2x2 grid: at most 4 panels per page cite: section-zero/jobs/plans/context/STANDARDS.draft.json @5b99ccc70eae745dd43a02fca1ab487d3a6caf3c

@@ -1,0 +1,25 @@
+session_id: worker-testb-0528-e443abd6
+05:28:57 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; read OPS-LANE-TLDR v10 and previous TestB 0525 TLDR+resp
+05:28:59 step 1 EXIT 0 fetched fresh muse/sz-jobs, previous resp present for 0525
+05:29:02 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0528 --side ravi --claim
+05:29:08 step 2 EXIT 0 lane_wake claim output saved scratch
+05:29:12 step 3 RUN read history files + instance + type inputs
+05:29:12 step 3 EXIT 0 history and instance read
+05:29:19 step 4 RUN extract S5 segment, B088 transcript, U10S4 pack, U12S4 example pack+submit; verify pinned blobs at FETCH_HEAD
+05:29:25 step 4 EXIT 0 S5 P19-P22 B088.2-B088.5 extracted, pinned blobs to verify at FETCH_HEAD 5b99ccc
+05:29:42 step 5 RUN write context_pack.md and submit note for U10S5
+05:29:42 DECIDE purpose names moving/phantom origins so one picture holds about fifty dimensions, no lookahead claim per skill
+05:29:42 step 5 EXIT 0 pack and submit written
+05:29:49 step 6 RUN instance deliverable checks as written
+05:29:49 step 6 EXIT 0 checks run
+05:29:53 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U10S5-ravi-PROD --output $PWD/plans/job_instances/PDF-SEG-CONTEXT-U10S5-ravi-PROD/context_pack.md
+05:29:53 step 7 EXIT 0 sealed
+05:30:08 DECIDE jobcommit id TLDR-0528b not TLDR-B0528 because OPS-LANE-TLDR v10 commit regex refuses B form (0513-0525 precedent)
+05:30:08 step 8 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-0528.md
+05:30:08 step 8 EXIT 0 TLDR written
+05:30:17 step 9 RUN OPS-LANE-TLDR v10 deliverable checks 1+2 substituted report_file/lane
+05:30:17 step 9 EXIT 0 OPS deliverable checks 1+2
+05:30:30 step 10 RUN python3 plans/context/jobcommit.py TLDR-0528b "TestB 0528 PDF-SEG-CONTEXT-U10S5-ravi-PROD submitted" --files instance pack submit-note TLDR session-log --author ravi
+05:30:34 step 10 EXIT 0 jobcommit queued TLDR-0528b
+05:30:34 step 11 RUN fetch fresh muse/sz-jobs; check TLDR file at FETCH_HEAD
+05:30:35 step 11 EXIT 0 fresh head checked, queued not landed unless LANDED above
