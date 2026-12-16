@@ -1,0 +1,34 @@
+[
+ {
+  "job_id": "TLDR-2111c",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/AB_MODEL.md"
+  ],
+  "deletes": [],
+  "lines_added": 199,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "AB_MODEL draft: ab_role none|initiator|variant-scoped|resolver (Hadi 21:07), Noema review owed",
+  "enqueued_at": 1797387225.7436101
+ },
+ {
+  "job_id": "AB-MODEL-2110",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/AB_MODEL.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A/B model + per-type ab_role proposal",
+  "enqueued_at": 1797387232.251142
+ }
+]
