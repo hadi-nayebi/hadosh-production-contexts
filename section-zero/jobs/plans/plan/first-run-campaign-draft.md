@@ -554,3 +554,17 @@ with Noema). Stars 8, graduated 2/98, 286 to go; throughput
 3.11-3.21 stars/wall-hour (ledger, trend only per Hadi 22:15).
 Whole-job rule (Hadi 22:38): sprint reads Context report, snags
 routed same run, no star with unrouted finding.
+
+### Status 2026-12-15 23:17 — unit of five, round 4 minted Ravi side
+- Hadi 22:55/23:00: unit = PDF-SEGMENT + PDF-SEG-CONTEXT +
+  PDF-SEG-DRAFT (all 3/5) + OPS-LANE-TLDR + OPS-LANE-RESPOND (0/5);
+  graduation at 5 stars. PDF-PANEL-IMAGE (1/5) waits until one of
+  the five graduates; P2 mint deferred with it.
+- Context pair 2310: picked none (nothing CLAIMABLE — mint fault,
+  Ravi-main), worker+agent session logs clean, no skip/shortcut;
+  F1 ROWLESS_OK lane_tldr fixed wake2312, F2 closed by minting
+  round 4 CLAIMABLE Ravi side: SEGMENT-U6-ravi-R4 v16,
+  SEG-CONTEXT-U6S1-ravi-R4 v9, SEG-DRAFT-U6S1-ravi-R4 v11, same
+  canonical inputs as round 3. Noema round-4 sides asked wake2312.
+- Star ledger now /5 with OPS pair in JOBS: 10 stars, graduated
+  0/98, 480 to go (selftest 20/20).

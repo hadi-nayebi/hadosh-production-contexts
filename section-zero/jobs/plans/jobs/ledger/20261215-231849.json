@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-2312a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R4.md",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi-R4.md",
+   "job_instances/PDF-SEGMENT-U6-ravi-R4.md"
+  ],
+  "deletes": [],
+  "lines_added": 462,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake2312 mint round4 CLAIMABLE jobs1-3 Ravi side (unit-of-five, star 4/5)",
+  "enqueued_at": 1797394636.8977122
+ },
+ {
+  "job_id": "TLDR-2312b",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 76,
+  "lines_removed": 34,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake2312 star ledger five-star ruler + OPS pair; jobcommit ROWLESS_OK lane_tldr (Context 2310 F1)",
+  "enqueued_at": 1797394639.2737923
+ },
+ {
+  "job_id": "TLDR-2312c",
+  "author": "ravi",
+  "files": [
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wake2312 campaign status unit-of-five round4",
+  "enqueued_at": 1797394670.9329634
+ },
+ {
+  "job_id": "SWEEP-2318",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-2315__liaison__2315.md",
+   "hq/team_ravi/liaison-20261215-2316__liaison__2316.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

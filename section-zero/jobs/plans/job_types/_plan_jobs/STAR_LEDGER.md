@@ -1,3 +1,6 @@
+# Star ledger — five stars to graduate
+
+Generated 2026-12-16T04:15:58.219002+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 10 · graduated 0/98 · 480 stars to go.
 # Star ledger — 5 stars to graduate
 
 Generated 2026-12-16T04:17:17.123478+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 10 · graduated 0/98 · 480 stars to go.
@@ -25,6 +28,8 @@ Generated 2026-12-16T04:17:17.123478+00:00 from git (`muse/sz-jobs`), by `_plan_
 | 2 | PDF-SEG-CONTEXT | 3/5 | 10 | 4 | v9 | none | 4 |
 | 3 | PDF-SEG-DRAFT | 3/5 | 7 | 1 | v11 | v9, v10, v11 | 9 |
 | 4 | PDF-PANEL-IMAGE | 1/5 | 2 | 0 | v8 | none | 0 |
+| 5 | OPS-LANE-TLDR | 0/5 | 0 | 0 | v2 | none | 0 |
+| 6 | OPS-LANE-RESPOND | 0/5 | 0 | 0 | v2 | none | 0 |
 
 ## Every run
 
@@ -66,6 +71,8 @@ Generated 2026-12-16T04:17:17.123478+00:00 from git (`muse/sz-jobs`), by `_plan_
 
 ## Projection (estimate)
 
+- Throughput across open jobs together: 3.18–3.33 stars per wall-hour (middle 3.33).
+- 480 stars to go → about 144.1–150.8 wall-hours (middle 144.1), if the rate holds. An estimate, not a commitment.
 - Throughput across open jobs together: 3.26–3.33 stars per wall-hour (middle 3.33).
 - 480 stars to go → about 144.1–147.2 wall-hours (middle 144.1), if the rate holds. An estimate, not a commitment.
 - Ceiling if all three open jobs keep one round in flight at the measured per-star pace: 4.12 stars/h → about 116.5 wall-hours. Not reached yet: rounds have mostly waited on reviews and fixes, not run side by side.
@@ -74,7 +81,7 @@ Generated 2026-12-16T04:17:17.123478+00:00 from git (`muse/sz-jobs`), by `_plan_
 ## Capacity check
 
 - Model: 3 open jobs × (2 runs + 2 cross-reviews) = up to 12 concurrent workers; measured peak concurrent runs 3.
-- Machine now: load 1.11 on 4 CPUs = 28% (ceiling 80%) → room.
+- Machine now: load 2.16 on 4 CPUs = 54% (ceiling 80%) → room.
 
 ## How the estimate is computed
 

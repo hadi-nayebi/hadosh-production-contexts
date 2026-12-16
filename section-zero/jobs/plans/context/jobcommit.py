@@ -910,8 +910,9 @@ def test_delete_queue():
 
 # ROWLESS (PAPER-2015, Hadi 19:51 effective-not-busy): a commit whose files are only
 # catalog work -- type/review/resp/_later/_plan_jobs/claim-lock files under job_types/,
-# shared scripts (*.py outside jobs/ and job_instances/), inbox_ravi notes, and instance
-# stamp files (job_instances/<instance>.md, lifecycle/times only) -- needs no
+# shared scripts (*.py outside jobs/ and job_instances/), inbox_ravi notes, lane TLDR
+# reports + session logs (hq/lane_tldr/, incl. picked-none wakes with no job row),
+# and instance stamp files (job_instances/<instance>.md, lifecycle/times only) -- needs no
 # plans/jobs/ctx row: the lock + the file are the record. Plan drafts (plan/)
 # and hq/FOCUS.md are the same paperwork class (wake2044: a catalog commit
 # carrying the plan status + FOCUS census was refused rowless and would have
@@ -920,6 +921,7 @@ def test_delete_queue():
 # beat/context files keep the row requirement.
 ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^hq/inbox_ravi/r-\d+\.md$'),
+              re.compile(r'^hq/lane_tldr/[A-Za-z0-9_./-]+\.(?:md|session\.log)$'),
               re.compile(r'^hq/FOCUS\.md$'),
               re.compile(r'^plan/[A-Za-z0-9_./-]+\.md$'),
               re.compile(r'^job_instances/[^/]+\.md$'),
@@ -948,7 +950,13 @@ def test_rowless():
                                                'context/jobcommit.py']))
     case('plan + FOCUS allowed', rowless_ok(['plan/first-run-campaign-draft.md',
                                             'hq/FOCUS.md', 'hq/inbox_ravi/r-884.md']))
+    case('lane TLDR + session log + resp allowed', rowless_ok(
+        ['hq/lane_tldr/Context/20261215-2310.md',
+         'hq/lane_tldr/Context/20261215-2310.session.log',
+         'hq/lane_tldr/Context/20261215-2310-resp.md',
+         'hq/lane_tldr/Context/20261215-2310-resp.session.log']))
     case('hq other refused', not rowless_ok(['hq/NUMBERS.json']))
+    case('lane TLDR non-report refused', not rowless_ok(['hq/lane_tldr/Context/state.json']))
     case('job instance refused', not rowless_ok(['job_types/_reviews/X.md', 'job_instances/X-1/instance.md']))
     case('production row refused', not rowless_ok(['jobs/ctx/123.md']))
     case('beat file refused', not rowless_ok(['context/B036.md']))

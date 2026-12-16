@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+"""Five-star time ledger (Hadi 2026-12-15 21:45/21:46; five stars 22:55).
+
+Recomputes, from git only, how many runs, reviews and fix versions each
+first-run test job needs to reach five stars (earned stars stand), and projects the phase end
 """Five-star time ledger (Hadi 2026-12-15 21:45/21:46; five stars 22:55/23:00).
 
 Recomputes, from git only, how many runs, reviews and fix versions each
@@ -24,8 +28,14 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.expanduser('~/workspace/section-zero/repo')
 PREFIX = 'section-zero/jobs/plans/'
-# Open jobs in first-run order (Hadi 21:43: at most three open at once).
+# Open jobs in first-run order (Hadi 21:43 three jobs; 22:55 test unit of five = 3 jobs + 2 TLDR types).
 JOBS = [('1', 'PDF-SEGMENT', 'pdf'), ('2', 'PDF-SEG-CONTEXT', 'pdf'), ('3', 'PDF-SEG-DRAFT', 'pdf'),
+        ('4', 'PDF-PANEL-IMAGE', 'pdf'),
+        # Test-unit TLDR types (Hadi 22:55): stars come from Context TLDR+response
+        # pairs in hq/lane_tldr/Context/ once cross-reviewed; no complete pair yet = 0.
+        ('5', 'OPS-LANE-TLDR', 'ops'), ('6', 'OPS-LANE-RESPOND', 'ops')]
+TOTAL_JOBS = 98
+STARS_TO_GRADUATE = 5  # Hadi 2026-12-15 22:55 (was 3 at 21:07)
         ('4', 'PDF-PANEL-IMAGE', 'pdf')]
 TOTAL_JOBS = 98  # ASSIGNMENT denominator (n-1980); OPS-LANE pair enters it when ratified
 STARS_TO_GRADUATE = 5  # Hadi 2026-12-15 22:55/23:00, r-910 (was 3)
@@ -395,6 +405,7 @@ def fmt(x, unit=''):
 
 def render(L):
     T = L['totals']; P = T['projection']
+    o = [f"# Star ledger — five stars to graduate", '',
     o = [f"# Star ledger — {STARS_TO_GRADUATE} stars to graduate", '',
          f"Generated {L['generated']} from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. "
          f"Stars {T['stars']} · graduated {T['graduated']}/{TOTAL_JOBS} · {T['remaining_stars']} stars to go.", '',
@@ -533,6 +544,12 @@ def selftest():
     more = atts + [A('T-ravi-r2', '2', 'z', '2026-12-16T03:30:00Z', 'noema'), A('T-noema-r2', '2', 'z', '2026-12-16T03:31:00Z', 'ravi'),
                    A('T-ravi-r3', '3', 'w', '2026-12-16T03:50:00Z', 'noema'), A('T-noema-r3', '3', 'w', '2026-12-16T03:51:00Z', 'ravi')]
     L = build({'T': more}, {'T': {}}, {}, ts('2026-12-16T04:00:00Z'))
+    check('three stars -> NOT graduated (five-star ruler)', (L['totals']['stars'], L['totals']['graduated']), (3, 0))
+    five = more + [A('T-ravi-r4', '4', 'q', '2026-12-16T04:10:00Z', 'noema'), A('T-noema-r4', '4', 'q', '2026-12-16T04:11:00Z', 'ravi'),
+                   A('T-ravi-r5', '5', 'u', '2026-12-16T04:30:00Z', 'noema'), A('T-noema-r5', '5', 'u', '2026-12-16T04:31:00Z', 'ravi')]
+    L5 = build({'T': five}, {'T': {}}, {}, ts('2026-12-16T05:00:00Z'))
+    check('five stars -> graduated', (L5['totals']['stars'], L5['totals']['graduated']), (5, 1))
+    check('render shows /5', '/5' in render(L5) and '/3' not in render(L5).split('Open jobs now')[1].split('Every run')[0], True)
     check('three stars -> NOT graduated (five-star frame)', (L['totals']['stars'], L['totals']['graduated']), (3, 0))
     check('remaining counts five per job', L['totals']['remaining_stars'], TOTAL_JOBS * 5 - 3)
     five = more + [A('T-ravi-r4', '4', 'q', '2026-12-16T03:55:00Z', 'noema'), A('T-noema-r4', '4', 'q', '2026-12-16T03:56:00Z', 'ravi'),
