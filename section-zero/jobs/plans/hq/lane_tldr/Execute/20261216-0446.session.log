@@ -1,0 +1,10 @@
+session_id: execute-0446-d60da28c5c59bb01
+RUN setup lane-execute-0446 from 0443 scripts/tree-prev, hardlink repo copy (ownership warnings only, section-zero tree verified) exit 0
+RUN sync.py exit 0 head 79af4d6a013c5c899e0c40fdece771170753bb92 fetch 27 changed-only, five sync-set files present, 0443-resp in fetch
+RUN read fresh OPS-LANE-TLDR v10 / OPS-LANE-RESPOND v9 / lanes.noema.yaml Execute=builder, prev 0443 TLDR + 0443-resp accept, team_post.py PLANS relative exit 0
+DECIDE previous pair closed (0443-resp accept), no missing-response stop; proceed to pick
+RUN lane_wake.py --lane Execute --worker Execute-0446 --side noema --claim exit 3 NONE claimable, running/blocked own none, killed none, unlocked 0
+SKIP review candidates named by lane_wake (worker does not review, picked none)
+DECIDE picked none MINIMAL, claim nothing, never mint / never pick side:ravi
+RUN write TLDR + session log, v10 deliverable checks, push one commit + readback
+RUN OPS-LANE-TLDR v10 deliverable checks tldr exit 0 instance exit 0 (checks 1/1 picked-none coherence)
