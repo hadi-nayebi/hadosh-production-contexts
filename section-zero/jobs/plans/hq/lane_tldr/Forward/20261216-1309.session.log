@@ -1,0 +1,12 @@
+session_id: fwd1309-5f158e68ad73
+RUN sync.py exit 3 twice fetch_gate refused 812 then 4874 (stale/sparse bases), rebased queueR276 + Forward-only lane_tldr + inbox_ravi/noema, exit 0 head 2ebe1469ff7d66bffb81977c92dc334f8dfb51c0 fetch 29, all five sync-set files present
+DECIDE OPS-LANE-TLDR v11 at head (body said v10 PREPPED/DISABLED, followed fresh v11), OPS-LANE-RESPOND v9, lanes.noema.yaml Forward builder max_claimed 1; previous 1306 TLDR no resp yet (one wake), 1303+1302 resps landed, do_not_pick_when not triggered
+RUN lane_wake.py --lane Forward --worker Forward-1309 --side noema --claim exit 6 CLAIM-COMMIT FAILED PDF-LEGIBILITY-U10-noema-R1 jobcommit path refused instance not on FETCH_HEAD mirror; skipped ravi PDF-SEG-DRAFT-U7S2 (v15 ungraduated), no HISTORY block printed
+DECIDE instance history: Forward-1227 BLOCKED missing .files/panel_ids.txt, reactivated attempt 1 reseal only after that file landed; checklist/render/note already in tree
+RUN fresh-head guard exit 0 head a615ebe70ab5 instance blob 26492bcb unchanged, 1306-resp landed; push claim direct helper exit 0 commit 73d4b081cb7c206562fe385c83ff3006ca829c0c readback byte-identical before work
+RUN fetch render-1.png blob exit 0, pdftoppm -png -scale-to-x 390 unit-10.pdf exit 0 8 pages, render-1 identical to tree render, read all 8 pages/25 panels: captions below panels readable, no balloon coverage, P1/P13/P16 captionless, agree all-pass V23
+RUN deliverable checks verbatim exit 0/0/0/0 checklist/pdf_binding/render_width 390/hq_note after updating submit note result to SUBMITTED reseal
+RUN jobs.py seal PDF-LEGIBILITY-U10-noema-R1 exit 0 SUBMITTED own 2.1 min claimed 18:12:59Z done 18:15:06Z
+RUN OPS-LANE-TLDR v11 deliverable checks verbatim fills report_file=plans/hq/lane_tldr/Forward/20261216-1309.md lane=Forward (see TLDR)
+RUN push instance+submit note+TLDR+session log one commit fresh-head guard + readback byte-identical (see landed.json)
+SKIP ravi twin checklist never read; verdict from own renders

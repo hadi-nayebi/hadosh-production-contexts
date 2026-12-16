@@ -85,7 +85,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-noema-R1
 type_version: 9
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY round 1 test on Unit 10 assembled PDF (PDF-ASSEMBLE-U10-ravi-R4 DONE, 25 panels S1-S6) at v9 (pdf_sha256 fill rename, mint pin-form gate): phone-size legibility checklist bound to
   record pdf_sha; D26 second test slot (r-1053/r-1054, n-2184 view: LEGIBILITY ready today, SCENE/BEAT producerless); ravi side copies these canonical pins exactly; CLAIMABLE for lane pick, no hand run;
@@ -131,8 +131,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T18:15:06+00:00'
+own_minutes: 2.1
 attempts: 1
 writer: Noema
 reviewer_writer: Ravi
@@ -204,6 +204,8 @@ history:
 - '2026-12-16T17:37:27+00:00 BLOCKED->CLAIMABLE attempt 1: landed missing .files/panel_ids.txt (mint defect queueR271: check reads it, target_files omitted it); worker checklist/render/note already in tree,
   reseal only'
 - 2026-12-16T18:12:59+00:00 CLAIMABLE->CLAIMED by Forward-1309
+- 2026-12-16T18:15:06+00:00 CLAIMED->RUNNING
+- 2026-12-16T18:15:06+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-1309/repo/section-zero/jobs/plans/job_instances/PDF-LEGIBILITY-U10-noema-R1/checklist.json
 held_since: '2026-12-16T17:34:09+00:00'
 attempt_history:
 - id: PDF-LEGIBILITY-U10-noema-R1
@@ -217,6 +219,7 @@ claimed_by: Forward-1309
 claimed_at: '2026-12-16T18:12:59+00:00'
 kill_at: '2026-12-16T18:22:59+00:00'
 chain_strikes: 0
+seal_output: /home/hatch/workspace/forward-20261216-1309/repo/section-zero/jobs/plans/job_instances/PDF-LEGIBILITY-U10-noema-R1/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
