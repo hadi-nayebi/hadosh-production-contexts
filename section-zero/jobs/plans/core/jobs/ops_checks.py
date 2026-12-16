@@ -1686,20 +1686,36 @@ def cmd_condense(a):
     wm = re.fullmatch(r"([\w-]+)@([0-9a-f]{64})", a["watermark"] or "")
     if not wm:
         return fail(f"watermark {a['watermark']!r} is not <prior-condense-instance>@<full sha256>")
-    prior_entry = inst.get(wm.group(1))
-    if prior_entry is None:
-        return fail(f"watermark {wm.group(1)} does not resolve in instances dir")
-    prior, prior_path = prior_entry
-    if prior.get("type_id") != "OPS-CONDENSE" or prior.get("lifecycle") not in ("DONE", "CONDENSED"):
-        return fail(f"watermark {wm.group(1)} is not a DONE/CONDENSED OPS-CONDENSE instance")
-    # OPS-CONDENSE r5: the watermark sha binds to the prior instance file
-    # bytes (deadbeef format-only refused).
-    if sha_of(prior_path) != wm.group(2):
-        return fail(f"watermark sha {wm.group(2)} does not bind to {prior_path} bytes "
-                    f"(sha256 {sha_of(prior_path)[:12]}...)")
-    prior_done = parse_time(prior.get("done_at"))
-    if prior_done is None:
-        return fail(f"watermark instance {wm.group(1)} has no parseable done_at to date the window")
+    # objquest12 genesis bootstrap: the first OPS-CONDENSE can never name a
+    # prior DONE condense (zero existed, Learning woke empty 9+ wakes), so
+    # genesis@<sha256 of catalog bytes> is the one bootstrap watermark. It
+    # refuses the moment any DONE/CONDENSED condense exists (no reuse, the
+    # window must advance), and a format-only sha refuses like deadbeef did.
+    genesis = wm.group(1) == "genesis"
+    if genesis:
+        if any(fm.get("type_id") == "OPS-CONDENSE" and fm.get("lifecycle") in ("DONE", "CONDENSED")
+               for fm, _ in inst.values()):
+            return fail("genesis watermark refused: a DONE/CONDENSED OPS-CONDENSE "
+                        "exists, watermark must name it (bootstrap is one-shot)")
+        if not a.get("catalog") or sha_of(a["catalog"]) != wm.group(2):
+            return fail("genesis watermark sha does not bind to catalog bytes")
+    prior_entry = None if genesis else inst.get(wm.group(1))
+    if genesis:
+        prior, prior_done = {}, dt.datetime(1970, 1, 1, tzinfo=dt.timezone.utc)
+    else:
+        if prior_entry is None:
+            return fail(f"watermark {wm.group(1)} does not resolve in instances dir")
+        prior, prior_path = prior_entry
+        if prior.get("type_id") != "OPS-CONDENSE" or prior.get("lifecycle") not in ("DONE", "CONDENSED"):
+            return fail(f"watermark {wm.group(1)} is not a DONE/CONDENSED OPS-CONDENSE instance")
+        # OPS-CONDENSE r5: the watermark sha binds to the prior instance file
+        # bytes (deadbeef format-only refused).
+        if sha_of(prior_path) != wm.group(2):
+            return fail(f"watermark sha {wm.group(2)} does not bind to {prior_path} bytes "
+                        f"(sha256 {sha_of(prior_path)[:12]}...)")
+        prior_done = parse_time(prior.get("done_at"))
+        if prior_done is None:
+            return fail(f"watermark instance {wm.group(1)} has no parseable done_at to date the window")
     # r6: pinned inputs never disable their join: empty catalog refuses.
     catalog = catalog_types(a.get("catalog"))
     if not catalog:
@@ -4556,6 +4572,23 @@ def selftest():
               "ruling: estimates carried-by: S9\n"
               "gate-build: REV-GATE-BUILD instance=FIX-1 owner=reviewer\n")
     t(run(cmd_condense, dict(kbase, record=w("k.md", good_k))) == 0, "condense good")
+    # objquest12 genesis bootstrap plants: genesis in a dir WITH a prior DONE
+    # condense refuses (one-shot); genesis with unbound sha refuses; genesis
+    # in a dir with no prior condense passes (first condense unblocked).
+    gen_sha = sha_of(catalog)
+    gen_k = good_k.replace(f"COND-0@{wm_sha}", f"genesis@{gen_sha}")
+    t(run(cmd_condense, dict(kbase, record=w("kg1.md", gen_k),
+                             watermark=f"genesis@{gen_sha}")) != 0,
+      "objquest12: genesis reuse after prior DONE condense refused")
+    for _gid in ("C-1", "C-2", "FIX-1", "FIX-2"):
+        w(f"ginst/{_gid}.md", read(os.path.join(d, f"cinst/{_gid}.md")))
+    gbase = dict(kbase, **{"instances-dir": os.path.join(d, "ginst")})
+    t(run(cmd_condense, dict(gbase, record=w("kg2.md", gen_k),
+                             watermark=f"genesis@{gen_sha}")) == 0,
+      "objquest12: genesis first condense accepted (bootstrap)")
+    t(run(cmd_condense, dict(gbase, record=w("kg3.md", gen_k.replace(gen_sha, "0" * 64)),
+                             watermark="genesis@" + "0" * 64)) != 0,
+      "objquest12: genesis format-only sha refused")
     t(run(cmd_condense, dict(kbase, record=w("k2.md",
         "minutes: some\nlesson: be careful\n"))) != 0, "condense planted vague record refused")
     t(run(cmd_condense, dict(kbase, record=w("k3.md",
