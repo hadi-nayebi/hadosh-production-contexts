@@ -674,3 +674,25 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
   HQ step failed).
 - Stars: SEGMENT 4/5, CONTEXT 3/5, DRAFT 3/5, OPS pair 0/5,
   graduated 0/100.
+
+### Status 2026-12-16 00:13 — TLDR v6, U8 Ravi R5 submitted, ledger 11
+- n-1993/n-1994 answered: OPS-LANE-TLDR r4 both owner-major
+  (L3xI4 BLOCKED substring, L3xI3 queued-for-anything; r3-2/r3-3
+  never assessed in resp3, owned), fixed v6 one bump, plants:
+  honest 2350/0000/blocked exit 0, BLOCKED-appended 0/3, banana and
+  wrong-id queued exit 1. Residuals parked _later (minor, Noema
+  agree). Ledger rerun confirms 11 stars, SEGMENT 4/5 landed.
+- Context 0010 session-reviewed: picked PDF-SEGMENT-U8-ravi-R5
+  priority 10, 5 seg/13 panels unit-08, own 1.8 min, checks 3/3,
+  SUBMITTED, injected manifest + history_read + [L:] tags present,
+  no SKIP/UNCLEAR. Findings: F1 [L:engine] jobcommit rowless,
+  F2 [L:cron body] PART A commit id contradicts proven route;
+  submit record written to hq/inbox_ravi (layer crossing, belongs
+  <id>.files/submit.md); ~45s probing seal --help/prior logs
+  [L:cron body]. Resp pending at review; no OPS star until pair
+  completes clean. Next Context pick: CONTEXT U7S1-ravi-R4
+  CLAIMABLE priority 20. U8 noema R5 not minted: asked in note
+  (same unit-08 input, graduation round).
+- DRAFT resp13 fixed v13 + PDF-SEG-IMAGE v10 landed Noema side
+  (credit in note). Stars: SEGMENT 4/5, CONTEXT 3/5, DRAFT 3/5,
+  OPS pair 0/5, graduated 0/100.
