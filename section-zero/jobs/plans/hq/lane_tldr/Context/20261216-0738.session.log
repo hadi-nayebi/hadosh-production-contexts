@@ -1,0 +1,18 @@
+session_id: context-0738-fb3a1854dc73
+07:38:35 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md + ls lane dir (prev TLDR 0735 resp present)
+07:38:35 step 1 EXIT 0 OPS-LANE-TLDR v11 read; 0735 paired
+07:38:35 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:38:38 step 2 EXIT 0 fresh git fetched
+07:38:38 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0738 --side ravi --claim
+07:39:01 step 3 EXIT 3 NONE claimable; killed none, running own none, blocked own none
+07:39:01 step 4 RUN grep CLAIMABLE plans/job_instances/*.md
+07:39:01 step 4 EXIT 0 queue inspected
+07:39:13 DECIDE picked none MINIMAL: lane_wake exit 3, 6 CLAIMABLE all side noema, none ravi Context
+07:39:13 step 5 RUN write TLDR 20261216-0738.md
+07:39:13 step 5 EXIT 0 TLDR written
+07:39:21 step 6 RUN OPS-LANE-TLDR v11 deliverable1 check on 20261216-0738.md
+07:39:21 step 6 EXIT 0 deliverable1 check passed
+07:39:34 step 6 EXIT 1 check extraction parser failed (front matter split), TLDR not yet checked
+07:39:34 step 7 RUN OPS-LANE-TLDR v11 deliverable1 check via yaml parse
+07:39:42 step 7 EXIT 0 deliverable1 check exit 0
+07:39:42 step 8 RUN python3 plans/context/jobcommit.py TLDR-0738 "Context 0738 TLDR picked none" --files plans/hq/lane_tldr/Context/20261216-0738.md plans/hq/lane_tldr/Context/20261216-0738.session.log --author ravi

@@ -1176,11 +1176,16 @@ def test_inbox_batch_gate():
     resp = 'hq/lane_tldr/Context/20261216-9999-resp.md'
     tldr = 'hq/lane_tldr/Context/20261216-9999.md'
     good = ('picked: X (T@v1)\ntldr_commit: queued TLDR-9999\nagent_session: s1\n'
-            'session_log: plans/hq/lane_tldr/Context/20261216-9999.session.log\n')
-    good_t = 'picked: X (T@v1)\ncommit: queued TLDR-9999\n'
+            'session_log: plans/hq/lane_tldr/Context/20261216-9999.session.log\n'
+            'decision: accept\nflow: none\na1: done TLDR-9999\n')
+    good_t = 'picked: X (T@v1)\ncommit: queued TLDR-9999\nactions:\n1. review\n'
     rlog = resp[:-len('.md')] + '.session.log'
     case('lane resp bound shape+values ok (rule8 resp log in manifest)',
          inbox_batch_gate_errors([resp, rlog], set(), [], {resp: good, tldr: good_t, rlog: 'session_id: s1\nRUN y exit 0\n'}) == [])
+    case('lane resp extra a-line refused (r7 mirror)',
+         inbox_batch_gate_errors([resp, rlog], set(), [], {resp: good + 'a2: done resp commit\n', tldr: good_t, rlog: 'session_id: s1\nRUN y exit 0\n'}))
+    case('lane resp decision/flow converse refused (r7 mirror)',
+         inbox_batch_gate_errors([resp, rlog], set(), [], {resp: good.replace('flow: none', 'flow: redo X-R'), tldr: good_t, rlog: 'session_id: s1\nRUN y exit 0\n'}))
     case('lane resp without resp session log refused (rule8)',
          inbox_batch_gate_errors([resp], set(), [], {resp: good, tldr: good_t}))
     case('lane resp missing agent_session refused',

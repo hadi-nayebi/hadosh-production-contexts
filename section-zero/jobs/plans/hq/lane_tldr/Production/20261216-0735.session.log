@@ -1,0 +1,14 @@
+session_id: prod-20261216-0735-a879f9a1
+07:35:45 step 1 RUN ls plans/hq/lane_tldr/Production/20261216-0732.md plans/hq/lane_tldr/Production/20261216-0732-resp.md 2>&1; cat plans/hq/lane_tldr/Production/20261216-0732.md
+07:35:45 step 1 EXIT 0 3. Post end-of-run to team channel and HQ pointer (agent only, OPS-LANE-RESPOND step 5), with needs_mint if Ravi-side production queue needs instances.
+07:35:45 DECIDE previous 0732 resp missing but only one wake old; proceed claim per OPS-LANE-TLDR do_not_pick (>1 wake)
+07:35:45 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -1 FETCH_HEAD
+07:35:48 step 2 EXIT 0 63200aed1 batch 07:34:30: 2 jobs (+92 -6 lines, 8 files)
+07:35:48 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0735 --side ravi --run-kind production --claim
+07:35:54 step 3 EXIT 3 NONE claimable.
+07:36:27 step 4 RUN python3 -c "import glob,re,collections; c=collections.Counter(); [c.update([(re.search(r'^side:\\s*(.*)$',open(f).read().split('---',2)[1],re.M).group(1).strip())]) for f in glob.glob('plans/job_instances/*.md') if 'lifecycle: CLAIMABLE' in open(f).read().split('---',2)[1] and 'run_kind: production' in open(f).read().split('---',2)[1]]; print(dict(c))"
+07:36:27 step 4 EXIT 0 {'noema': 5}
+07:36:27 step 5 RUN python3 ~/workspace/scratch/check_tldr.py plans/hq/lane_tldr/Production/20261216-0735.md Production
+07:36:27 step 5 EXIT 0 python3 -c 'import re,sys; t=open("plans/hq/lane_tldr/Production/20261216-0735.md").read(); L=t.splitlines(); g=lambda p: next((x for x in L if re.match(p,x)),""); c=re.match(r"^checks: (\d+)/(\d+) ex
+07:36:27 step 6 RUN python3 plans/context/jobcommit.py TLDR-P0735 "Production 0735 picked none lane_wake exit 3" --files plans/hq/lane_tldr/Production/20261216-0735.md plans/hq/lane_tldr/Production/20261216-0735.session.log --author ravi
+07:36:27 step 6 EXIT 0 2026-12-16 07:36:27 QUEUED TLDR-P0735 catalog/done (rowless): Production 0735 picked none lane_wake exit 3 (2 files, depth 4)

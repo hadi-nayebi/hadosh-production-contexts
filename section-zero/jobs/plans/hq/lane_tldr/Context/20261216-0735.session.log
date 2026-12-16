@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261216-0735-a57a4096
+07:36:38 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:36:42 step 1 EXIT 0 fetch done
+07:36:51 step 2 RUN ls plans/hq/lane_tldr/Context/20261216-0729* and read OPS-LANE-TLDR type head
+07:36:51 step 2 EXIT 0 prev 0729 TLDR present resp pending one wake; type v11 read
+07:36:51 DECIDE proceed to claim; previous resp missing for one wake only, type bars more than one
+07:36:57 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0735 --side ravi --claim
+07:37:03 step 3 EXIT 3 claim output in scratch
+07:37:10 step 4 RUN grep lifecycle counts in plans/job_instances and lane map check
+07:37:10 step 4 EXIT 0 lifecycle counts read
+07:37:28 step 5 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0735.md
+07:37:28 step 5 EXIT 0 TLDR written
+07:37:35 step 6 RUN OPS-LANE-TLDR v11 deliverable checks with report_file/lane substituted
+07:37:35 step 6 EXIT 0 OPS checks done
+07:37:41 step 7 RUN python3 plans/context/jobcommit.py TLDR-0735 "Context 0735 picked none lane starved" --files plans/hq/lane_tldr/Context/20261216-0735.md plans/hq/lane_tldr/Context/20261216-0735.session.log --author ravi
+07:37:42 step 7 EXIT 0 jobcommit done

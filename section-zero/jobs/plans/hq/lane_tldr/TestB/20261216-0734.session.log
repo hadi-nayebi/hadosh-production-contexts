@@ -1,0 +1,28 @@
+session_id: a897311b-1271-44ca-8d50-da8bed713819
+07:36:02 step 1 RUN date; env session check; ls OPS-LANE-TLDR.md and TestB lane dir
+07:36:02 step 1 EXIT 0 stamp 20261216-0736, session id found, lane dir present
+07:36:10 step 2 RUN ls TestB tail; cat plans/job_types/ops/OPS-LANE-TLDR.md
+07:36:10 step 2 EXIT 0 OPS-LANE-TLDR v11 read; latest TLDR 0728 unanswered, 0727 resp present
+07:36:20 step 3 RUN cat 20261216-0728.md and 20261216-0727-resp.md
+07:36:20 step 3 EXIT 0 previous TLDR picked PDF-PANEL-IMAGE-U10S2P10-ravi-PROD queued TLDR-B0728, no resp yet (one wake, not >1)
+07:36:30 step 4 DECIDE use scheduled wake stamp 0734 for TLDR-B0734 / TestB-0734, proceed to fresh fetch then picker claim
+07:36:33 step 5 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+07:36:37 step 5 EXIT 0 fresh fetch done
+07:36:42 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0734 --side ravi --claim
+07:36:48 step 6 EXIT 3 picker output in scratch/testb-0734-lane_wake.txt
+07:36:58 step 7 RUN grep -l '^picked: none' plans/hq/lane_tldr/TestB/*.md | tail -3 | xargs -I{} sh -c 'echo {}; cat {}'
+07:36:58 step 7 EXIT 0 picked-none examples read
+07:37:13 step 8 RUN write plans/hq/lane_tldr/TestB/20261216-0734.md MINIMAL picked-none TLDR
+07:37:33 step 8 EXIT 0 TLDR written 1579 bytes
+07:37:33 step 9 RUN OPS-LANE-TLDR v11 deliverable-1 check on plans/hq/lane_tldr/TestB/20261216-0734.md (extracted from type front matter)
+07:37:33 step 9 EXIT 1 deliverable-1 check
+07:37:41 step 10 RUN grep -n '^deliverables' plans/job_types/ops/OPS-LANE-TLDR.md | cut -c1-200
+07:37:41 step 10 EXIT 0 deliverables line located
+07:37:52 step 11 RUN OPS-LANE-TLDR v11 deliverable-1 check via line-33 JSON parse on 20261216-0734.md
+07:37:52 step 11 EXIT 0 deliverable checks run
+07:37:59 step 12 RUN sed update TLDR session RUN 12 and own/wall 2.2 min; grep session/stamps TLDR
+07:37:59 step 12 EXIT 0 TLDR counts updated
+07:38:18 step 13 RUN tail 0728 session log; python3 plans/context/jobcommit.py --help
+07:38:18 step 13 EXIT 0 jobcommit queues, exit 0 = queued
+07:38:18 step 14 RUN sed session RUN 13 in TLDR; python3 plans/context/jobcommit.py TLDR-B0734 "TestB 0734 MINIMAL picked none lane_wake exit 3" --files plans/hq/lane_tldr/TestB/20261216-0734.md plans/hq/lane_tldr/TestB/20261216-0734.session.log --author ravi
+07:38:18 step 14 EXIT 0 jobcommit TLDR-B0734

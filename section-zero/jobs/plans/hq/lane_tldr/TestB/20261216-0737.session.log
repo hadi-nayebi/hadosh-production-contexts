@@ -1,0 +1,22 @@
+session_id: b7f3edbc-e90d-435c-86ab-795aa6eb824c
+07:38:31 step 1 RUN ls TestB lane dir tail; ls plans/job_types/ops
+07:38:31 step 1 EXIT 0 latest TLDR 20261216-0734 no resp yet; OPS-LANE-TLDR.md present
+07:38:50 step 2 RUN date NY; cat 20261216-0734.md and its session log
+07:38:50 step 2 EXIT 0 previous wake picked none lane_wake exit 3, queued TLDR-B0734, unanswered one wake
+07:39:00 step 3 RUN read plans/job_types/ops/OPS-LANE-TLDR.md; read plans/AGENTS.md; read plans/job_types/AGENTS.md
+07:39:00 step 3 EXIT 0 OPS-LANE-TLDR v11 read; picked-none stamps none/none, commit queued TLDR-B<HHMM>, checks k=n<=1
+07:39:05 step 4 DECIDE use scheduled stamp 0737 (worker TestB-0737, jobcommit TLDR-B0737); previous TLDR unanswered one wake only, so claim allowed
+07:39:28 step 5 RUN git fetch muse/sz-jobs; ls TestB tail; head CONTEXT_HUB
+07:39:29 step 5 EXIT 0 fresh fetch done; 0734 resp presence per ls above
+07:39:35 step 6 RUN cat 20261216-0734-resp.md
+07:39:35 step 6 EXIT 0 0734 resp present, decision per file above
+07:39:40 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0737 --side ravi --claim
+07:39:47 step 7 EXIT 3 picker output in scratch/testb-0737-lane_wake.txt
+07:40:15 step 8 RUN write plans/hq/lane_tldr/TestB/20261216-0737.md MINIMAL picked-none TLDR
+07:40:32 step 8 EXIT 0 TLDR written 1416 bytes
+07:40:32 step 9 RUN OPS-LANE-TLDR v11 deliverable-1 check on 20261216-0737.md via front-matter JSON parse
+07:40:33 step 9 EXIT 0 deliverable-1 check
+07:40:43 step 10 RUN sed own/wall 2.2 min in TLDR; grep stamps/session; count RUN/DECIDE in session log
+07:40:43 step 10 EXIT 0 TLDR minutes updated; RUN count incl. step 11 jobcommit = 10
+07:40:54 step 11 RUN python3 plans/context/jobcommit.py TLDR-B0737 "TestB 0737 MINIMAL picked none lane_wake exit 3" --files plans/hq/lane_tldr/TestB/20261216-0737.md plans/hq/lane_tldr/TestB/20261216-0737.session.log --author ravi
+07:40:55 step 11 EXIT 0 jobcommit TLDR-B0737 queued

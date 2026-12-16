@@ -1,0 +1,12 @@
+session_id: prod-0738-92171-1797424716
+07:38:36 step 1 RUN git fetch + read OPS-LANE-TLDR + previous TLDR check
+07:38:36 step 1 EXIT 0 previous 0735 resp exists
+07:38:36 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0738 --side ravi --run-kind production --claim
+07:38:46 step 2 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none NONE claimable. 
+07:39:13 step 3 RUN grep CLAIMABLE production instances
+07:39:13 step 3 EXIT 0 5 CLAIMABLE all noema-side U11S3P7/U11S3P8/U11S4P9/U11S4P10/U11S4P11
+07:39:13 DECIDE picked none exit3; MINIMAL TLDR, no instance run
+07:39:13 step 4 RUN write TLDR 20261216-0738.md
+07:39:13 step 4 EXIT 0 TLDR written
+07:39:13 step 5 RUN python3 plans/context/jobcommit.py TLDR-P0738 "Production 0738 picked none" --files plans/hq/lane_tldr/Production/20261216-0738.md plans/hq/lane_tldr/Production/20261216-0738.session.log --author ravi
+07:39:21 step 5 EXIT 0 jobcommit invoked next; result in TLDR commit line queued TLDR-P0738

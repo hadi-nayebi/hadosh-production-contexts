@@ -204,6 +204,36 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
                             errs.append(f"lane resp paired TLDR needs exactly one {tk}: line (found {len(tv)}): {tldr}")
                         elif rk in vals and vals[rk] != tv[0].strip():
                             errs.append(f"lane resp {rk} {vals[rk]!r} != TLDR {tk} {tv[0].strip()!r} (exact copy): {p}")
+                    # r7 (tldr0737): a-line count/shape + decision/flow
+                    # converse, mirroring OPS-LANE-RESPOND v9 deliverable
+                    # check; Execute 0658 landed 3 a-lines for 2 actions
+                    # with unbound done shapes.
+                    df = {}
+                    for k in ("decision", "flow"):
+                        got = re.findall(rf"(?m)^{k}: (.+)$", text)
+                        if len(got) != 1:
+                            errs.append(f"lane resp needs exactly one {k}: line (found {len(got)}): {p}")
+                        else:
+                            df[k] = got[0].strip()
+                    if len(df) == 2:
+                        if not re.fullmatch(r"accept|blocked \u2014 .{10,}|rerun \u2014 .{10,}", df["decision"]):
+                            errs.append(f"lane resp decision shape unbound {df['decision']!r}: {p}")
+                        if not re.fullmatch(r"none|redo \S+-R|reactivated \S+|escalated .{3,}", df["flow"]):
+                            errs.append(f"lane resp flow shape unbound {df['flow']!r}: {p}")
+                        if (df["decision"] == "accept") != (df["flow"] == "none"):
+                            errs.append(f"lane resp decision/flow converse broken ({df['decision']!r} vs flow {df['flow']!r}): {p}")
+                    acts = re.findall(r"^([0-9]+)\. ", ttext.split("\nactions:\n", 1)[1], re.M) if "\nactions:\n" in ttext else []
+                    none_acts = "actions: none" in ttext.splitlines()
+                    alines = [x for x in text.splitlines() if re.match(r"a[0-9]+: ", x)]
+                    if none_acts:
+                        if alines:
+                            errs.append(f"lane resp a-lines present but TLDR actions: none ({len(alines)}): {p}")
+                    elif len(alines) != len(acts) or not acts:
+                        errs.append(f"lane resp a-line count {len(alines)} != TLDR actions {len(acts)}: {p}")
+                    else:
+                        for i, line in enumerate(alines):
+                            if not re.fullmatch(r"a%d: (done (queued|TLDR-[0-9]{4}|[0-9a-f]{12,40})|routed .{3,})" % (i + 1), line):
+                                errs.append(f"lane resp a-line {i + 1} shape unbound {line!r}: {p}")
     for p in paths:
         if isinstance(p, str) and INSTANCE_RX.search(p):
             text = (contents or {}).get(p)
@@ -321,11 +351,16 @@ def selftest():
     assert validate([up], {twin}); ok += 1                     # uppercase twin refused (wake0223)
     lr = "section-zero/jobs/plans/hq/lane_tldr/Execute/20261216-0231-resp.md"
     lt = lr[: -len("-resp.md")] + ".md"
-    good_resp = "picked: X (T@v1)\ntldr_commit: queued TLDR-0231\nagent_session: s1\nsession_log: plans/hq/lane_tldr/Execute/20261216-0231.session.log\n"
-    good_tldr = "picked: X (T@v1)\ncommit: queued TLDR-0231\n"
+    good_resp = "picked: X (T@v1)\ntldr_commit: queued TLDR-0231\nagent_session: s1\nsession_log: plans/hq/lane_tldr/Execute/20261216-0231.session.log\ndecision: accept\nflow: none\na1: done TLDR-0231\na2: routed Ravi-main\n"
+    good_tldr = "picked: X (T@v1)\ncommit: queued TLDR-0231\nactions:\n1. review\n2. route\n"
     llog = lr[: -len("-resp.md")] + "-resp.session.log"
     good_log = "session_id: s1\nRUN y exit 0\n"
     assert validate([lr, llog], set(), {lr: good_resp, lt: good_tldr, llog: good_log}) == []; ok += 1   # bound resp+log ok
+    assert validate([lr, llog], set(), {lr: good_resp + "a3: done resp commit\n", lt: good_tldr, llog: good_log}); ok += 1  # r7 Execute 0658 extra a-line refused
+    assert validate([lr, llog], set(), {lr: good_resp.replace("a1: done TLDR-0231", "a1: done resp commit"), lt: good_tldr, llog: good_log}); ok += 1  # r7 unbound done shape refused
+    assert validate([lr, llog], set(), {lr: good_resp.replace("flow: none", "flow: redo X-R"), lt: good_tldr, llog: good_log}); ok += 1  # r7 accept+redo converse refused
+    assert validate([lr, llog], set(), {lr: good_resp.replace("decision: accept", "decision: blocked"), lt: good_tldr, llog: good_log}); ok += 1  # r7 bare blocked refused
+    assert validate([lr, llog], set(), {lr: good_resp, lt: good_tldr.replace("actions:\n1. review\n2. route\n", "actions: none\n"), llog: good_log}); ok += 1  # r7 a-lines vs actions none refused
     assert validate([lr], set(), {lr: good_resp, lt: good_tldr}); ok += 1   # resp w/o log refused (r6)
     assert validate([lr, llog], set(), {lr: good_resp, lt: good_tldr, llog: "2026-12-16T03:00Z start\n"}); ok += 1  # Context 0300 timestamp-first refused
     assert validate([lr, llog], set(), {lr: good_resp, lt: good_tldr, llog: good_log + "session_id: s1\n"}); ok += 1  # second id refused
@@ -377,7 +412,7 @@ def selftest():
     assert validate([cp + ".takeover"], set(), {cp + ".takeover": ""}, now=cnow); ok += 1  # mutex refused
     crel = cp + ".released-20261216T104500"
     assert validate([crel], {crel}, {}, now=cnow); ok += 1                               # release create-only
-    print(f"batch_gate selftest {ok}/61 PASS"); return 0
+    print(f"batch_gate selftest {ok}/66 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
