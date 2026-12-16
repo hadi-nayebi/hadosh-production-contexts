@@ -1,0 +1,16 @@
+session_id: sz-testb-20261216-0904-worker
+09:05:33 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+09:05:34 step 1 EXIT 0 fresh git fetched
+09:05:34 step 2 RUN ls plans/hq/lane_tldr/TestB/20261216-0902* plans/hq/lane_tldr/TestB/20261216-0854*
+09:05:34 step 2 EXIT 0 previous 0902 and 0854 TLDRs have no -resp file yet
+09:05:34 DECIDE follow cron body Part A step 1 picker claim; missing resp noted as finding/action for agent, picker is claim authority
+09:05:34 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0904 --side ravi --claim
+09:05:42 step 3 EXIT 3 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none NONE claimable. Review instead (non-maker): ['PDF-SEG-IMAGE-U9S5-ravi-PROD'] 
+09:06:02 step 4 RUN write plans/hq/lane_tldr/TestB/20261216-0904.md MINIMAL picked-none TLDR
+09:06:02 step 4 EXIT 0 TLDR written
+09:06:13 step 5 RUN OPS-LANE-TLDR v11 deliverable 1 check on plans/hq/lane_tldr/TestB/20261216-0904.md
+09:06:13 step 5 EXIT 1 deliverable 1 picked-none check
+09:06:28 step 6 RUN extract deliverable1 check string from type file (JSON unescape) and run it; update session RUN count to 7
+09:06:28 step 6 EXIT 0 deliverable 1 check rerun after front-matter split parse error in step 5 harness, not TLDR
+09:06:42 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0904 "TestB 0904 MINIMAL picked none" --files plans/hq/lane_tldr/TestB/20261216-0904.md plans/hq/lane_tldr/TestB/20261216-0904.session.log --author ravi
+09:06:43 step 7 EXIT 0 jobcommit TLDR-B0904 queued TLDR and session log

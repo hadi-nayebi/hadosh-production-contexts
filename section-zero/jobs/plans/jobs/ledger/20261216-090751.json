@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-B0904",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0904.md",
+   "hq/lane_tldr/TestB/20261216-0904.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0904 MINIMAL picked none",
+  "enqueued_at": 1797430003.2253747
+ },
+ {
+  "job_id": "TLDR-0902",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0902-resp.md",
+   "hq/lane_tldr/Context/20261216-0902-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0902 picked none",
+  "enqueued_at": 1797430005.0464387
+ }
+]
