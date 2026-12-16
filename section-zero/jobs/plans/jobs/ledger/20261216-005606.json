@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "TLDR-0058w",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/r-934.md",
+   "plan/DESIGN_LOG.md",
+   "plan/WHY_JOBS.md"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "why-jobs read + D13-D17 proposals + Hadi 00:53/00:54 shared",
+  "enqueued_at": 1797400517.8686912
+ },
+ {
+  "job_id": "TLDR-0057a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "DRAFT U7S1 ravi R4 re-minted CLAIMABLE on v14 checks (phantom v13 run in attempt_history)",
+  "enqueued_at": 1797400525.0474296
+ },
+ {
+  "job_id": "TLDR-0057b",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/share_hadi.py"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share_hadi uuid gate selftest 9/9 + Hadi 00:46 uuid alias row",
+  "enqueued_at": 1797400525.3928773
+ },
+ {
+  "job_id": "TLDR-0058h",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/r-935.md",
+   "hq/inbox_ravi/r-936.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Hadi 00:53/00:54 shared verbatim",
+  "enqueued_at": 1797400536.7227488
+ },
+ {
+  "job_id": "SWEEP-0056",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0050-resp.md",
+   "hq/team_ravi/context-20261216-0053__context__0053.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

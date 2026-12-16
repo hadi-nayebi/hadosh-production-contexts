@@ -4,14 +4,23 @@
   share_hadi.py share <hadi_msg_id> <HH:MM> <hadi_words_file> <ravi_gist_file>  -> creates an r-note via new_note.py, logs it
   share_hadi.py check <hadi_msg_id> [...]  -> exit 1 + lists ids with no share yet (sprint safety net)
   share_hadi.py --selftest
-Ledger: hq/HADI_SHARED.jsonl (one row per Hadi message: id, time, note). Same id twice = no second note (exit 0, prints the first)."""
-import json, os, subprocess, sys, tempfile
+Ledger: hq/HADI_SHARED.jsonl (one row per Hadi message: id, time, note). Same id twice = no second note (exit 0, prints the first).
+Message ids must be UUIDs: share/check refuse non-UUID ids (exit 2, nothing written). The gate applies to new
+share/check calls only; reading the ledger is unchanged, so pre-existing alias rows still parse."""
+import json, os, re, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
+UUID_RE = re.compile(r'[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}')
+def is_uuid(mid): return isinstance(mid, str) and bool(UUID_RE.fullmatch(mid))
+def refuse_non_uuid(ids):
+    bad = [i for i in ids if not is_uuid(i)]
+    if bad: sys.stderr.write('refusing non-uuid message id(s): ' + ', '.join(str(i) for i in bad) + '\n')
+    return bool(bad)
 def ledger(d): return os.path.join(d, 'HADI_SHARED.jsonl')
 def rows(d):
     p = ledger(d)
     return [json.loads(l) for l in open(p)] if os.path.exists(p) else []
 def share(d, inbox, mid, hhmm, words, gist):
+    if refuse_non_uuid([mid]): return 2
     for r in rows(d):
         if r['id'] == mid: print(r['note']); return 0
     body = (f"# r-NEXT — Hadi {hhmm} (main chat, shared same turn): {words.strip().splitlines()[0][:90]}\n\n"
@@ -26,6 +35,7 @@ def share(d, inbox, mid, hhmm, words, gist):
     with open(ledger(d), 'a') as fh: fh.write(json.dumps({'id': mid, 'time': hhmm, 'note': note}) + '\n')
     print(note); return 0
 def check(d, ids):
+    if refuse_non_uuid(ids): return 2
     have = {r['id'] for r in rows(d)}
     miss = [i for i in ids if i not in have]
     for i in miss: print('UNSHARED', i)
@@ -38,11 +48,17 @@ def selftest():
     old = HERE; HERE = t
     w = os.path.join(t, 'w'); open(w, 'w').write('design together'); g = os.path.join(t, 'g'); open(g, 'w').write('agree')
     ok = []
-    ok.append(share(t, ib, 'm1', '00:19', 'design together', 'agree') == 0)
+    u1, u2 = '11111111-1111-4111-8111-111111111111', '22222222-2222-4222-8222-222222222222'
+    ok.append(share(t, ib, u1, '00:19', 'design together', 'agree') == 0)
     ok.append(len(os.listdir(ib)) == 1)
-    ok.append(share(t, ib, 'm1', '00:19', 'x', 'y') == 0 and len(os.listdir(ib)) == 1)   # idempotent per message
-    ok.append(check(t, ['m1']) == 0)
-    ok.append(check(t, ['m1', 'm2']) == 1)                                              # planted miss caught
+    ok.append(share(t, ib, u1, '00:19', 'x', 'y') == 0 and len(os.listdir(ib)) == 1)   # idempotent per message
+    ok.append(check(t, [u1]) == 0)
+    ok.append(check(t, [u1, u2]) == 1)                                                  # planted miss caught
+    notes_before, rows_before = len(os.listdir(ib)), len(rows(t))
+    ok.append(share(t, ib, 'hadi-0046-alias', '00:19', 'x', 'y') != 0
+              and len(os.listdir(ib)) == notes_before and len(rows(t)) == rows_before)  # planted: non-uuid share refused, no note, no ledger row
+    ok.append(check(t, ['m1']) != 0)                                                     # planted: non-uuid check refused
+    ok.append(check(t, [u1, 'm2']) != 0)                                                 # planted: mixed list with non-uuid refused
     ok.append('Hadi said, verbatim' in open(os.path.join(ib, os.listdir(ib)[0])).read())
     HERE = old; shutil.rmtree(t)
     print(f'selftest {sum(ok)}/{len(ok)}'); return 0 if all(ok) else 1

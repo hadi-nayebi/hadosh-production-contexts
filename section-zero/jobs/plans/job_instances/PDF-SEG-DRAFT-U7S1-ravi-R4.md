@@ -81,7 +81,7 @@ deliverables:
   check: jq -e --argjson max 2 --argjson maxp 2 --arg bd plans/job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4/briefs '(.panels|length)>0 and (.panels|length)<=$maxp and (([.panels[].panel_id]|length)==([.panels[].panel_id]|unique|length))
     and ([.panels[]|select((.panel_id|type)!="string" or (.panel_id|length)==0 or (.balloons|type)!="array" or (.balloons|length)>$max or (.effect|type)!="string" or (.effect|length)==0 or (.panel_brief|type)!="string"
     or (.panel_brief|length)==0 or (.panel_brief|ascii_downcase|contains("balloon")) or (.panel_brief|ascii_downcase|contains("lettering")) or (.axis_labels|type)!="array" or ([.axis_labels[]|select((type!="string")
-    or (length==0))]|length>0) or ((.axis_labels|length)!=([.axis_labels[]]|unique|length)) or (((.panel_brief+" "+.effect)|ascii_downcase|test("\\b(ax(i|e)s|scale|scales|spread|dimension|dimensions)\\b"))
+    or (length==0))]|length>0) or ((.axis_labels|length)!=([.axis_labels[]]|unique|length)) or (((.panel_brief+" "+.effect)|ascii_downcase|test("(^|[^a-z])(ax(i|e)s|scale|scales|spread|dimension|dimensions)([^a-z]|$)"))
     and (.axis_labels|length)==0) or (.purpose|type)!="string" or (.purpose|length)==0 or .brief_file!=($bd+"/"+.panel_id+".txt") or .prompt_file!=($bd+"/"+.panel_id+".prompt.txt"))]|length==0) and ([.panels[]|.panel_id
     as $pid|.balloons[]|select((type!="object") or (.panel_id!=$pid) or ((.text|type)!="string") or ((.text|length)==0))]|length==0) and ([.panels[]|select(. as $p|(($p.panel_brief|contains($p.purpose))|not))]|length==0)'
     plans/job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4/draft.json && python3 -c 'import json,sys; pack=open("plans/job_instances/PDF-SEG-CONTEXT-U7S1-noema-R4/context_pack.md").read(); d=json.load(open("plans/job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4/draft.json"));
@@ -106,8 +106,9 @@ instance_id: PDF-SEG-DRAFT-U7S1-ravi-R4
 type_version: 14
 lifecycle: CLAIMABLE
 held_on: ''
-objective: 'Job 3 round 4 (star 4/5 attempt) on PDF-SEG-DRAFT v13: draft Unit 7 S1 panels P1-P2 (B066-B067) on Ravi DONE segments + Noema DONE context pack, vary-input new real input; purpose verbatim from
-  context-pack claim; Ravi side, Context TLDR worker picks CLAIMABLE'
+objective: 'Job 3 round 4 (star 4/5 attempt) on PDF-SEG-DRAFT v14: draft Unit 7 S1 panels P1-P2 (B066-B067) on Ravi DONE segments + Noema DONE context pack, vary-input; purpose verbatim from context-pack
+  claim; Ravi side, Context TLDR worker picks CLAIMABLE. Re-minted wake0050: prior local v13 run (Context-0030, 1.2 min) never landed in git (phantom, accept withdrawn n-2002); round pins v14 both sides
+  (r-932/n-2005), axis trigger (^|[^a-z]) form.'
 source:
 - path: plans/job_instances/PDF-SEG-CONTEXT-U7S1-noema-R4/context_pack.md
   sha: 9ad8ee8dc94904099d1bd3c277a2942640cdd9ec
@@ -143,14 +144,22 @@ claimed_by: ''
 claimed_at: ''
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Noema
 reviewer_writer: Ravi
 side: ravi
 priority: 10
+attempt_history:
+- id: PDF-SEG-DRAFT-U7S1-ravi-R4
+  by: Context-0030
+  at: '2026-12-16T05:31:41+00:00'
+  verdict: phantom-not-landed
+  cause: v13 checks with broken backslash-b axis trigger; SUBMITTED locally, CLAIMABLE in git, accept withdrawn (n-2002); re-minted on v14 checks wake0050, never rerun unchanged
+changes:
+- re-mint on PDF-SEG-DRAFT v14 deliverable checks (axis trigger fix), objective v13->v14
 history:
-- 2026-12-16T05:27:55+00:00 PLANNED->PENDING minted
-- 2026-12-16T05:28:01+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-16T05:55:03+00:00 PLANNED->PENDING minted
+- 2026-12-16T05:55:03+00:00 PENDING->CLAIMABLE re-minted v14 checks wake0050, inputs DONE
 kill_at: ''
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
@@ -166,6 +175,6 @@ Instance front matter; producer outputs for depends_on; locked transcript + inje
 - Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
 - Deliverable checks pass; planted missing beat, panel_ids not a contiguous range of the segment or beat_ids not those panels beats, draft panel list not equal to panel_ids, wrong-segment draft/fill vs segments_file, context header unit/segment mismatch, over-max balloons, panel count not equal to max_panels, duplicate or missing panel_id, balloon naming another panel or bare-string balloon, missing balloons key, empty effect, empty panel_brief, missing/empty purpose, purpose invented (absent from context pack), purpose not carried in panel_brief, brief_file missing or lacking panel_id/prompt_file exact tokens, prompt_file absent/empty or lacking panel_id/panel_brief/effect verbatim or the exact no-text line, panel_brief naming balloons/lettering, axis_labels missing/not a list/duplicate/empty-string, brief or effect naming an axis/scale/spread/dimension with empty axis_labels, scale-worded panel with empty labels, taxes false-positive, axis label absent from context pack and transcript (invented label), brief_file lacking an axis_label verbatim, prompt_file lacking the exact no-axis-labels line, transcript path holding other bytes than transcript_sha, invented balloon words (pdf_checks verbatim) and empty note refuse.
 ## 5. Report + git stamp
-Subject instance_id change. Trailers Job-Type:PDF-SEG-DRAFT@v13 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+Subject instance_id change. Trailers Job-Type:PDF-SEG-DRAFT@v14 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
