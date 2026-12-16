@@ -11,6 +11,8 @@ Owed is derived from real DONE inputs only (the chain grows as producers land):
   PDF-PANEL-IMAGE  1 per panel listed in a DONE DRAFT's draft.json
   PDF-SEG-IMAGE    1 per segment whose DRAFT is DONE
   PDF-ASSEMBLE     1 per unit whose every segment's SEG-IMAGE is DONE
+  ASSET-PLAN       1 per unit whose context/units/<unit>/STAMPS.md carries a STAMP or FINAL row
+                   (the type's ready_when; a plan on that sha already DONE covers it, test or production)
 Graduated types come from the star ledger (job_types/_plan_jobs/star_ledger.json, the same
 source pipeline.py/lane_wake.py read), never a hardcoded list: a type that graduates appears
 here on the next run. Ledger unreadable/empty -> fallback to the known chain types, noted.
@@ -38,7 +40,7 @@ ROOT = os.path.dirname(PLANS)
 # list (that is the star ledger's, see graduated_types); also the fallback when the ledger
 # cannot be read, so a broken ledger degrades to the known chain instead of to nothing.
 CHAIN = ["PDF-SEGMENT", "PDF-SEG-CONTEXT", "PDF-SEG-DRAFT", "PDF-PANEL-IMAGE", "PDF-SEG-IMAGE",
-         "PDF-ASSEMBLE"]
+         "PDF-ASSEMBLE", "ASSET-PLAN"]
 LEDGER_REL = os.path.join("job_types", "_plan_jobs", "star_ledger.json")
 
 def graduated_types(plans=PLANS):
@@ -76,7 +78,7 @@ def key_of(fm):
     iid = fm.get("instance_id", "")
     if not seg:
         m = re.search(r"-U\d+(S\d+)", iid); seg = m.group(1) if m else ""
-    if t in ("PDF-SEGMENT", "PDF-ASSEMBLE"): return (t, u, "", "")
+    if t in ("PDF-SEGMENT", "PDF-ASSEMBLE", "ASSET-PLAN"): return (t, u, "", "")
     if t == "PDF-PANEL-IMAGE":
         p = s.get("panel") or ""
         if not p:
@@ -121,6 +123,13 @@ def compute(insts, plans=PLANS):
     notes = [f"graduated types ({grad_src}): {', '.join(grad)}"]
     def owe(key, why):
         if key[0] in gradset: owed.append((key, why))
+    for n in range(1, 15):
+        u = f"unit-{n:02d}"
+        stamps = os.path.join(plans, "context", "units", u, "STAMPS.md")
+        try: txt = open(stamps, encoding="utf-8", errors="replace").read()
+        except Exception: continue
+        if re.search(r"(?m)^\|[^\n]*\b(STAMP|FINAL)\b", txt) or re.search(r"(?m)^(STAMP|FINAL)\b", txt):
+            owe(("ASSET-PLAN", u, "", ""), f"{u} STAMPS.md STAMP/FINAL row")
     for u in UNITS:
         owe(("PDF-SEGMENT", u, "", ""), "unit")
         ctx_src = Counter(s for f in live if f.get("type_id") == "PDF-SEG-CONTEXT" and key_of(f)[1] == u
@@ -277,9 +286,21 @@ def selftest():
         assert res3["summary"]["FAKE-GRAD"]["owed_rule"] is False and any("NO OWED RULE FAKE-GRAD" in n for n in res3["notes"]); ok += 1
         assert res3["summary"]["PDF-ASSEMBLE"]["owed"] == 1 and res3["summary"]["PDF-ASSEMBLE"]["done"] == 1; ok += 1
         assert "| FAKE-GRAD | ? |" in render(res3, "T"); ok += 1
+        # planted ASSET-PLAN owed rule: stamped unit with no plan = gap, DONE plan covers
+        ud = os.path.join(pl, "context", "units", "unit-01"); os.makedirs(ud)
+        open(os.path.join(ud, "STAMPS.md"), "w").write("| unit-01 | FINAL | abc123 |\n")
+        json.dump({"jobs": [{"type": "ASSET-PLAN", "graduated": True}]},
+                  open(os.path.join(hd, "star_ledger.json"), "w"))
+        res4 = compute(load(pl), pl)
+        assert res4["summary"]["ASSET-PLAN"]["owed"] == 1 and res4["summary"]["ASSET-PLAN"]["gaps"] == 1; ok += 1
+        open(os.path.join(ji, "AP-U1-ravi.md"), "w").write(
+            "---\ninstance_id: AP-U1-ravi\ntype_id: ASSET-PLAN\nlifecycle: DONE\nside: ravi\n"
+            "run_kind: test\nscope:\n  unit: unit-01\n  segment: ''\nsource: []\n---\nbody\n")
+        res5 = compute(load(pl), pl)
+        assert res5["summary"]["ASSET-PLAN"]["done"] == 1 and res5["summary"]["ASSET-PLAN"]["gaps"] == 0; ok += 1
     finally:
         shutil.rmtree(d, ignore_errors=True)
-    print(f"selftest PASS {ok}/15")
+    print(f"selftest PASS {ok}/17")
 
 if __name__ == "__main__":
     main()
