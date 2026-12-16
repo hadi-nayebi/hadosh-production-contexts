@@ -69,7 +69,7 @@ DEFECT_WORDS = re.compile(
 )
 
 
-def check_text(text, name="<text>"):
+def check_text(text, name="<text>", known_notes=None):
     errs = []
     counts = {"floor": 0, "decision": 0, "example": 0, "untagged": 0}
     for i, raw in enumerate(text.splitlines(), 1):
@@ -111,6 +111,12 @@ def check_text(text, name="<text>"):
             source, line = de.group(1).strip(), de.group(2).strip()
             if not SOURCE_OK.search(source):
                 errs.append(f"{name}:{i}: decision without a sourced origin (Hadi/approved/standards id/r-/n-): {source!r}")
+            elif known_notes is not None:
+                # r-1094 minor (owner-scored L2xI3, fixed same wake): a cited
+                # r-/n- note must exist; r-9999 passed SOURCE_OK before.
+                for nid in re.findall(r"\b([rn]-\d+)\b", source, re.I):
+                    if nid.lower() not in known_notes:
+                        errs.append(f"{name}:{i}: decision source cites nonexistent note {nid}")
             continue
         counts["untagged"] += 1
         errs.append(f"{name}:{i}: untagged craft line (must be [floor: defect], [decision: source], or example:): {body[:80]}")
@@ -137,9 +143,13 @@ def selftest():
         ("- (none yet; lines here carry Hadi-Ref)\n", True, "placeholder skipped"),
         ("# heading\n\nprose is not a craft line\n", True, "prose skipped"),
     ]
+    cases += [
+        ("- [decision: r-1085] Thirteen arrows.\n", True, "decision existing note ok"),
+        ("- [decision: r-9999] Thirteen arrows.\n", False, "decision nonexistent note refused (r-1094)"),
+    ]
     ok = 0
     for text, should_pass, label in cases:
-        errs, _ = check_text(text, "plant")
+        errs, _ = check_text(text, "plant", known_notes={"r-1085"})
         passed = not errs
         if passed == should_pass:
             ok += 1
@@ -157,12 +167,21 @@ def main(argv):
     if not files:
         print(__doc__)
         return 2
+    known = set()
+    hq = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "hq")
+    for lead in ("inbox_ravi", "inbox_noema"):
+        d = os.path.join(hq, lead)
+        if os.path.isdir(d):
+            for fn in os.listdir(d):
+                m = re.match(r"([rn]-\d+)", fn, re.I)
+                if m:
+                    known.add(m.group(1).lower())
     all_errs = []
     for f in files:
         if not os.path.isfile(f):
             print(f"{f}: not a file")
             return 2
-        errs, counts = check_text(open(f, encoding="utf-8").read(), f)
+        errs, counts = check_text(open(f, encoding="utf-8").read(), f, known_notes=known or None)
         print(f"{f}: floor={counts['floor']} decision={counts['decision']} "
               f"example={counts['example']} untagged={counts['untagged']} violations={len(errs)}")
         all_errs += errs
