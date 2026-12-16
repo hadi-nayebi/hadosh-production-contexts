@@ -1,0 +1,26 @@
+session_id: ctx-worker-20261216-0450-a1
+04:50:22 step 1 RUN git fetch + read OPS-LANE-TLDR
+04:50:23 step 1 EXIT 0/0 fetched; type file read
+04:50:26 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0450 --side ravi --claim
+04:50:29 step 2 EXIT 0 lane_wake output in scratch
+04:50:33 step 3 RUN read history files + instance + type
+04:50:33 step 3 EXIT 0 history+instance read
+04:50:37 step 4 RUN read segments/transcript/S1 pack
+04:50:37 step 4 EXIT 0 sources read
+04:50:41 step 5 RUN inspect pdf_checks cite resolution + git roots
+04:50:41 step 5 EXIT 0 cite mechanism inspected
+04:50:46 step 6 RUN verify source blobs at FETCH_HEAD + carry_in example
+04:50:46 step 6 EXIT 0 blobs+carry_in checked
+04:50:59 DECIDE cite all claims at FETCH_HEAD 181a64f1 where source blobs match pinned shas exactly; claims verbatim/close paraphrase per _later embellishment lesson
+04:50:59 step 7 RUN write context_pack.md + submit note
+04:50:59 step 7 EXIT 0 pack+note written
+04:51:03 step 8 RUN deliverable checks (pdf_checks context SZ_GIT_ROOT=mirror, purpose grep, note check)
+04:51:04 step 8 EXIT 0/0 context+purpose / note checks
+04:51:07 step 9 RUN python3 plans/core/jobs/jobs.py --help (seal usage)
+04:51:07 step 9 EXIT 0 help read
+04:51:10 step 10 RUN jobs.py seal --help then seal instance
+04:51:10 step 10 EXIT 2 seal attempt
+04:51:14 step 11 RUN jobs.py seal PDF-SEG-CONTEXT-U10S2-ravi-PROD-R --output context_pack.md
+04:51:14 step 11 EXIT 0 seal
+04:51:24 step 12 RUN write TLDR + jobcommit TLDR-0450 --author ravi
+04:51:24 step 12 EXIT 0 jobcommit TLDR-0450 queued

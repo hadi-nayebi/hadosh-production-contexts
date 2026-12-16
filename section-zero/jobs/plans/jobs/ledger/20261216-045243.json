@@ -1,0 +1,94 @@
+[
+ {
+  "job_id": "TLDR-0449b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-IMAGE-U6S1-ravi-R4-submit.md",
+   "hq/lane_tldr/TestB/20261216-0449.md",
+   "hq/lane_tldr/TestB/20261216-0449.session.log",
+   "job_instances/PDF-SEG-IMAGE-U6S1-ravi-R4/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 101,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 0449 PDF-SEG-IMAGE-U6S1-ravi-R4 BLOCKED axis_labels"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0449 final session log",
+  "enqueued_at": 1797414680.2966647
+ },
+ {
+  "job_id": "TLDR-0450",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U10S2-ravi-PROD-R-submit.md",
+   "hq/lane_tldr/Context/20261216-0450.md",
+   "hq/lane_tldr/Context/20261216-0450.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U10S2-ravi-PROD-R.md",
+   "job_instances/PDF-SEG-CONTEXT-U10S2-ravi-PROD-R/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 80,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0450 PDF-SEG-CONTEXT-U10S2-ravi-PROD-R context pack SUBMITTED",
+  "enqueued_at": 1797414684.8666184
+ },
+ {
+  "job_id": "TLDR-P0450",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U11S1-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-0450.md",
+   "hq/lane_tldr/Production/20261216-0450.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U11S1-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S1-ravi-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 76,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0450 PDF-SEG-CONTEXT-U11S1-ravi-PROD SUBMITTED",
+  "enqueued_at": 1797414688.4731314
+ },
+ {
+  "job_id": "SYNC-MERGE-0452",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0452",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0447-resp.md",
+   "hq/team_ravi/production-20261216-0449__production__0449.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

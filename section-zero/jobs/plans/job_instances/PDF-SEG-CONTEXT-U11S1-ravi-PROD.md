@@ -72,7 +72,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S1-ravi-PROD
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-CONTEXT context pack unit-11 S1 (beats B095 B095.1 B095.2) from graduated PDF-SEGMENT U11 production output PDF-SEGMENT-U11-ravi-PROD; production run (Hadi 03:13 D21: graduated type,
   all remaining instances for this video minted; one run, side-chat agent review, no both-sides cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -100,10 +100,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Production-0450
+claimed_at: '2026-12-16T09:50:31+00:00'
+done_at: '2026-12-16T09:51:11+00:00'
+own_minutes: 0.7
 attempts: 0
 writer: Ravi
 reviewer_writer: Ravi
@@ -122,7 +122,22 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T09:19:11+00:00 PLANNED->PENDING minted
 - 2026-12-16T09:20:11+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T09:50:31+00:00 CLAIMABLE->CLAIMED by Production-0450
+- 2026-12-16T09:51:11+00:00 CLAIMED->RUNNING
+- 2026-12-16T09:51:11+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U11S1-ravi-PROD/context_pack.md
+- 2026-12-16T09:52:03+00:00 SUBMITTED->IN_REVIEW by Production-agent
+- 2026-12-16T09:52:03+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-16T10:10:31+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-CONTEXT-U11S1-ravi-PROD/context_pack.md
+reviewed_at: '2026-12-16T09:52:03+00:00'
+review_wait_minutes: 0.9
+review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: 'context_pack.md read: unit-11 S1 B095-B095.2, cited claims with pinned sha, purpose/lookahead present'
+  at: '2026-12-16T09:52:03+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
