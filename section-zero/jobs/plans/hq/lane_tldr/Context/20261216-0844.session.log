@@ -1,0 +1,33 @@
+session_id: ctx-worker-20261216-0844-60253-1797428772
+08:45:44 step 1 RUN ls plans/hq/lane_tldr/Context/ | tail -30; head -n 200 plans/job_types/ops/OPS-LANE-TLDR.md
+08:45:44 step 1 EXIT 0 previous wakes listed, OPS-LANE-TLDR v11 read
+08:46:00 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-0841.md; head -20 plans/hq/lane_tldr/Context/20261216-0841.session.log
+08:46:00 step 2 EXIT 0 previous TLDR 0841 read, resp not yet present, one wake old so claim allowed
+08:46:22 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:46:23 step 3 EXIT 0 fetched fresh muse/sz-jobs
+08:46:30 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0844 --side ravi --claim
+08:46:37 step 4 EXIT 0 lane_wake output in scratch ctx-0844-wake.txt
+08:46:43 step 5 RUN sed -n "120,382p" ~/workspace/scratch/ctx-0844-wake.txt
+08:46:43 step 5 EXIT 0 wake type skill instance read
+08:46:49 step 6 RUN cat history files + instance + brief + prompt; python draft panel P12
+08:46:49 step 6 EXIT 0 history instance brief prompt read
+08:46:57 step 7 RUN cat passed provenance + submit note examples; sha256 prompt file
+08:46:57 step 7 EXIT 0 provenance format read
+08:47:10 DECIDE generate attempt 1 from P12.prompt.txt verbatim at 1920x1080, no re-prompt; view before seal for collage split/off-brief figures/text per history
+08:47:10 step 8 RUN media.image_gen prompt=<P12.prompt.txt verbatim> size=1920x1080
+08:47:51 step 8 EXIT 0 generated 1920x1080 webp ac331e96-ed89-499b-a366-72fde17617ce
+08:47:51 DECIDE viewed attempt 1: large warm arrow foreground, 7 smaller cooler arrows scattered at unrelated angles, faint local maps far below, no readable text/letters/numbers/balloons, no collage split, no off-brief figures; seal attempt 1
+08:47:51 step 9 RUN convert webp to plans/job_instances/PDF-PANEL-IMAGE-U8S6P12-ravi-PROD/P12.png; write provenance + submit note
+08:47:52 step 9 EXIT 0 P12.png provenance submit written
+08:48:11 step 10 RUN tail previous session log; python3 plans/core/jobs/jobs.py seal --help
+08:48:11 step 10 EXIT 0 seal help read
+08:48:20 step 11 RUN python3 run 3 instance deliverable checks from front matter
+08:48:22 step 11 EXIT 0 instance deliverable checks
+08:48:30 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U8S6P12-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U8S6P12-ravi-PROD/P12.png
+08:48:30 step 12 EXIT 0 seal
+08:48:47 step 13 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0844.md
+08:48:47 step 13 EXIT 0 TLDR written
+08:49:01 step 14 RUN python3 run OPS-LANE-TLDR v11 deliverable checks with report_file/lane substituted
+08:49:01 step 14 EXIT 0 TLDR checks
+08:49:10 step 15 RUN python3 plans/context/jobcommit.py TLDR-0844 "Context 0844 PDF-PANEL-IMAGE-U8S6P12-ravi-PROD SUBMITTED" --files plans/job_instances/PDF-PANEL-IMAGE-U8S6P12-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U8S6P12-ravi-PROD/P12.png plans/job_instances/PDF-PANEL-IMAGE-U8S6P12-ravi-PROD/P12.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U8S6P12-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-0844.md plans/hq/lane_tldr/Context/20261216-0844.session.log --author ravi
+08:49:11 step 15 EXIT 0 jobcommit queued TLDR-0844

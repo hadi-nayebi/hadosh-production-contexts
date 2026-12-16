@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U8S6P12-ravi-PROD
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: PANEL-IMAGE production panel P12 image for Unit 8 S6 from DONE PDF-SEG-DRAFT-U8S6-ravi-PROD draft; graduated type, even-unit Ravi scope; mint-ahead tldr0841 (ravi claimable 3, lanes picking,
   n-2127 owed); CLAIMABLE for lane pick, not a star round, no hand run
@@ -108,10 +108,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-0844
+claimed_at: '2026-12-16T13:46:37+00:00'
+done_at: '2026-12-16T13:48:30+00:00'
+own_minutes: 1.9
 attempts: 0
 writer: Ravi
 reviewer_writer: Ravi
@@ -131,7 +131,13 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T13:41:35+00:00 PLANNED->PENDING minted
 - 2026-12-16T13:41:43+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T13:46:37+00:00 CLAIMABLE->CLAIMED by Context-0844
+- 2026-12-16T13:48:30+00:00 CLAIMED->RUNNING
+- 2026-12-16T13:48:30+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U8S6P12-ravi-PROD/P12.png
+kill_at: '2026-12-16T13:56:37+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U8S6P12-ravi-PROD/P12.png
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
