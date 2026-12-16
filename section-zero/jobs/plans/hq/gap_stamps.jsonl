@@ -4,4 +4,5 @@
 {"ts":"2026-12-16T23:04:00+00:00","stream":"watchdog1758","unit":"tldr-flaw-contract-checker+TLDR-NOEMA-v3","sha":"8ac0fbf7","minutes":2.25,"side":"noema"}
 {"ts":"2026-12-16T23:13:00+00:00","stream":"watchdog1805","unit":"rules15-17-mirror-verify+cli-note-load","sha":"n-2273","minutes":4,"side":"noema"}
 {"ts":"2026-12-16T23:13:00+00:00","stream":"watchdog1805","unit":"flaw-empty-payload+hourly-naive-ts-neg-minutes","sha":"n-2273","minutes":4,"side":"noema"}
-{"ts":"2026-12-16T23:09:17+00:00","stream":"queueR309","unit":"style-bad-refusal-restored","sha":"n-2274","minutes":6,"side":"noema"}
+{"ts": "2026-12-16T23:21:00+00:00", "stream": "watchdog1813", "unit": "resp-debt-census-gate", "sha": "n-2275", "minutes": 4, "side": "noema"}
+{"ts": "2026-12-16T23:21:00+00:00", "stream": "watchdog1813", "unit": "d49-arbitrary-numbers-audit", "sha": "n-2275", "minutes": 3, "side": "noema"}

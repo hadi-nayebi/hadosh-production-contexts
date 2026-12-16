@@ -110,6 +110,38 @@ def check_pair(tldr_text, resp_text, strict_session=False, exists=os.path.exists
                 errs.append(f"D16: {label} log needs exactly one session_id line: {log_path}")
     return errs
 
+WAKE_RX = re.compile(r"^(\d{8}-\d{4})\.md$")
+def census(names_by_lane):
+    """Missing-resp census (watchdog1813): pair check validates pairs that
+    exist; nothing counted pairs that never happened, so Reviews sat at
+    5 wakes / 0 resps and Forward 4 recent missing, visible only in prose.
+    A wake is debt when a LATER wake in the same lane exists (the newest
+    wake may still be awaiting its resp); xreview files are not wakes."""
+    rows = []
+    for lane in sorted(names_by_lane):
+        names = set(names_by_lane[lane])
+        wakes = sorted(m.group(1) for n in names if (m := WAKE_RX.match(n)))
+        debt = [w for w in wakes[:-1] if w + "-resp.md" not in names]
+        pending = wakes[-1:] if wakes and wakes[-1] + "-resp.md" not in names else []
+        rows.append((lane, len(wakes), debt, pending))
+    return rows
+
+def census_selftest():
+    cases = [
+        ("clean lane no debt", {"L": ["20261216-1000.md", "20261216-1000-resp.md", "20261216-1010.md"]}, []),
+        ("older missing is debt", {"L": ["20261216-1000.md", "20261216-1010.md", "20261216-1010-resp.md"]}, ["20261216-1000"]),
+        ("newest missing is pending not debt", {"L": ["20261216-1000.md", "20261216-1000-resp.md", "20261216-1010.md"]}, []),
+        ("xreview not a wake", {"L": ["20261216-1000-xreview-noema.md", "20261216-1010.md", "20261216-1010-resp.md"]}, []),
+        ("reviews shape 5/0 debt 4", {"Reviews": [f"20261216-{h}.md" for h in ("1728","1738","1748","1758","1808")]},
+         ["20261216-1728","20261216-1738","20261216-1748","20261216-1758"]),
+    ]
+    fails = 0
+    for name, inp, want in cases:
+        got = census(inp)[0][2]
+        print(("PASS " if got == want else "FAIL ") + name + (f" {got}" if got != want else ""))
+        fails += got != want
+    return fails, len(cases)
+
 def selftest():
     good_t = "picked: X (T@v1)\ncommit: queued TLDR-0150\nworker_session: sess-worker-1\nsession: sess-worker plans/hq/lane_tldr/Context/20261216-0150.session.log\nactions:\n1. do\n2. route\n"
     good_r = "picked: X (T@v1)\ntldr_commit: queued TLDR-0150\nagent_session: sess-agent-1\nsession_log: plans/hq/lane_tldr/Context/20261216-0150.session.log\ndecision: accept\nflow: none\nsession: sess-agent plans/hq/lane_tldr/Context/20261216-0150-resp.session.log\na1: done TLDR-0150\na2: routed owner\n"
@@ -157,17 +189,28 @@ def selftest():
         got = 1 if errs else 0
         print(("PASS " if got == want else "FAIL ") + name + (f" {errs}" if got != want else ""))
         fails += got != want
-    print(f"selftest {len(cases)+len(log_cases)-fails}/{len(cases)+len(log_cases)}")
-    return 1 if fails else 0
+    cf, cn = census_selftest()
+    print(f"selftest {len(cases)+len(log_cases)+cn-fails-cf}/{len(cases)+len(log_cases)+cn}")
+    return 1 if fails + cf else 0
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("tldr", nargs="?"); ap.add_argument("resp", nargs="?")
     ap.add_argument("--strict-session", action="store_true")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--census", metavar="LANE_TLDR_DIR", help="missing-resp census over lane dirs; exit 1 if any debt")
     a = ap.parse_args()
     if a.selftest:
         sys.exit(selftest())
+    if a.census:
+        by = {d: os.listdir(os.path.join(a.census, d)) for d in os.listdir(a.census)
+              if os.path.isdir(os.path.join(a.census, d))}
+        debt_total = 0
+        for lane, n, debt, pending in census(by):
+            debt_total += len(debt)
+            print(f"{lane}: wakes {n} resp-debt {len(debt)} {debt} pending {pending}")
+        print("lane_pair_check census:", "RED debt" if debt_total else "PASS", debt_total)
+        sys.exit(1 if debt_total else 0)
     errs = check_pair(open(a.tldr).read(), open(a.resp).read(), a.strict_session, tldr_path=a.tldr)
     for e in errs:
         print("REFUSE", e)
