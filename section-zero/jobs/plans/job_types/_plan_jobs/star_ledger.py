@@ -329,6 +329,11 @@ def start_of(a):
 
 
 # ---------------------------------------------------------------- rounds/stars
+def round_number(inst_id):
+    m = re.search(r'-(?:ravi|noema)-R(\d+)', str(inst_id or ''))
+    return int(m.group(1)) if m else None
+
+
 def rounds_for(attempts):
     """Pair attempts into rounds. Rules (planted in --selftest):
     - INVALIDATED/CANCELLED attempts are runs (cost) but never part of a round;
@@ -339,8 +344,16 @@ def rounds_for(attempts):
     live = sorted([a for a in attempts if a['lifecycle'] == 'DONE' and a['done']], key=lambda a: a['done'])
     used, rounds = set(), []
     for a in live:
+        # watchdog1613 (r-1184): a round is the named round. When both ids carry
+        # -R<n>, different numbers are different rounds and never pair: ASSET-PLAN
+        # star 4 paired ravi-R13 with noema-R8 (same input+version, both cross-
+        # reviewed) while noema-R13 sat CLAIMABLE and ravi-R8's only review was
+        # same-side. Number only, so redo/variant suffixes (R1-R, R4C) still pair
+        # within their round; ids with no round number pair as before.
         opp = [b for b in live if b['side'] != a['side'] and b['instance'] not in used
-               and b['done'] <= a['done'] and b['instance'] != a['instance']]
+               and b['done'] <= a['done'] and b['instance'] != a['instance']
+               and not (round_number(a['instance']) and round_number(b['instance'])
+                        and round_number(a['instance']) != round_number(b['instance']))]
         if a['instance'] in used or not opp:
             continue
         same = [b for b in opp if b['input'] == a['input'] and b['version'] == a['version']]
@@ -875,6 +888,13 @@ def selftest():
     check('side_of prod redo suffix', side_of('PDF-SEGMENT-U7-noema-PROD-R'), 'noema')
     r = rounds_for([A('T-U7-ravi-R1-R', '1', 'x', '2026-12-16T03:05:00Z', 'noema'), A('T-U7-noema-R1', '1', 'x', '2026-12-16T03:01:00Z', 'ravi')])
     check('redo-named run pairs -> star', [x['result'] for x in r], ['star'])
+    r = rounds_for([A('T-U3-ravi-R13', '1', 'x', '2026-12-16T03:05:00Z', 'noema'),
+                    A('T-U3-noema-R8', '1', 'x', '2026-12-16T03:01:00Z', 'ravi')])
+    check('watchdog1613 cross-round same input+version never pairs (r-1184)', [x['result'] for x in r], [])
+    r = rounds_for([A('T-U3-ravi-R13', '1', 'x', '2026-12-16T03:05:00Z', 'noema'),
+                    A('T-U3-noema-R8', '1', 'x', '2026-12-16T03:01:00Z', 'ravi'),
+                    A('T-U3-noema-R13', '1', 'x', '2026-12-16T03:09:00Z', 'ravi')])
+    check('watchdog1613 true R13 pair still stars after cross-round refusal', [x['result'] for x in r], ['star'])
     blob = {'a' * 40: 'b' * 64}
     check('sha1 pin normalizes to sha256 of same bytes',
           normalize_input((('in', 'a' * 40),), blob.get), (('in', 'b' * 64),))
