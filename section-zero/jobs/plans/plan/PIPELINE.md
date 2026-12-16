@@ -1,27 +1,20 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T15:42:59Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T15:44:20Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 338: CLAIMABLE 23, DONE 285, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 3. Claimable now 23 (noema/production 21, noema/test 1, ravi/test 1); awaiting cross-review 3.
-# PIPELINE — testing / graduated / next (generated 2026-12-16T15:40:01Z by core/jobs/pipeline.py; do not hand-edit)
-
-Instances 336: CLAIMABLE 21, CLAIMED 2, DONE 283, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 3. Claimable now 21 (noema/production 21); awaiting cross-review 3.
+Instances 336: CLAIMABLE 20, CLAIMED 2, DONE 284, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 3. Claimable now 20 (noema/production 20); awaiting cross-review 3.
 
 ## TESTING (in star rounds, not graduated)
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-ASSEMBLE v10 stars 0/5 | CLAIMABLE 2, DONE 2
-  - PDF-ASSEMBLE-U9-noema-R2 CLAIMABLE
-  - PDF-ASSEMBLE-U9-ravi-R2 CLAIMABLE
+- PDF-ASSEMBLE v10 stars 0/5 | DONE 1, SUBMITTED 1
+  - PDF-ASSEMBLE-U12-noema-R1 SUBMITTED
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 21, DONE 89, REJECTED 2, SUBMITTED 3
-  - PDF-PANEL-IMAGE-U11S3P8-noema-PROD SUBMITTED
-  - PDF-PANEL-IMAGE-U11S4P10-noema-PROD SUBMITTED
-- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 21, CLAIMED 1, DONE 89, REJECTED 2, SUBMITTED 2
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 20, CLAIMED 2, DONE 89, REJECTED 2, SUBMITTED 2
   - PDF-PANEL-IMAGE-U11S3P8-noema-PROD SUBMITTED
   - PDF-PANEL-IMAGE-U11S4P10-noema-PROD CLAIMED
-  - PDF-PANEL-IMAGE-U11S4P11-noema-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U11S4P11-noema-PROD CLAIMED
   - PDF-PANEL-IMAGE-U11S4P9-noema-PROD SUBMITTED
   - PDF-PANEL-IMAGE-U11S5P12-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S5P13-noema-PROD CLAIMABLE
@@ -46,8 +39,6 @@ Instances 336: CLAIMABLE 21, CLAIMED 2, DONE 283, HELD 8, INVALIDATED 13, REJECT
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
 - PDF-SEG-IMAGE v11 stars 5/5 | DONE 22, INVALIDATED 3
-- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMED 1, DONE 21, INVALIDATED 3
-  - PDF-SEG-IMAGE-U14S1-ravi-PROD CLAIMED
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 
 ## NEXT-TO-TEST (94 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
