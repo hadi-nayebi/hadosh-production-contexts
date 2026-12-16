@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-B1722",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1722.md",
+   "hq/lane_tldr/TestB/20261216-1722.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1722 TLDR picked none",
+  "enqueued_at": 1797459812.2022905
+ },
+ {
+  "job_id": "SWEEP-1724",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1720-resp.md",
+   "hq/team_ravi/context-20261216-1721__context__1721.md",
+   "hq/team_ravi/production-20261216-1721__production__1721.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
