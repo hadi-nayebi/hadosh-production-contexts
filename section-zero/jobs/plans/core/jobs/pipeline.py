@@ -357,7 +357,52 @@ def main(argv):
         s4 = render([{"type_id": "X", "instance_id": "X-1", "lifecycle": "CLAIMABLE"}],
                     {"X": {"stars": []}}, {"X": {"group": "pdf"}}, now="T", gaps=set(), queue={"X": 2})
         assert "MINT-AHEAD THIN (<2 open test instances): X 1 (mint_queue 2)" in s4, s4
-        print("pipeline selftest 19/19 PASS"); return 0
+        # 20 per-lane claimable-ahead, planted 2026-12-16 14:29 case: ravi-builder
+        # 0 vs noema-builder 7 with rounds owed -> RED naming lane + owed type,
+        # and no MINT-AHEAD OK hiding it behind the combined count
+        bp = [{"type_id": "BP", "instance_id": f"BP-U{n}-noema-R{n}", "lifecycle": "CLAIMABLE",
+               "side": "noema", "default_lane": "builder", "side_chats": ["builder"],
+               "run_kind": "test"} for n in range(1, 8)]
+        s5 = render(bp, {"BP": {"stars": [1, 2, 3]}},
+                    {"BP": {"group": "asset", "default_lane": "builder", "side_chats": ["builder"]}},
+                    now="T", gaps=set())
+        assert "CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 7, noema-reviewer 0" in s5, s5
+        assert "RED LANE EMPTY ravi-builder: 0 claimable while rounds owed: BP (stars 3/5, ravi open test depth 0/2)" in s5, s5
+        assert s5.count("RED LANE EMPTY") == 1 and "MINT-AHEAD OK" not in s5, s5
+        # 21 balanced lanes: every lane fed, depth met per side -> no RED, OK stands
+        bal = [{"type_id": t, "instance_id": f"{t}-{side}-{n}", "lifecycle": "CLAIMABLE",
+                "side": side, "default_lane": role, "run_kind": "test"}
+               for t, role in (("BP", "builder"), ("RV", "reviewer"))
+               for side in ("ravi", "noema") for n in (1, 2)]
+        s6 = render(bal, {"BP": {"stars": [1]}, "RV": {"stars": []}},
+                    {"BP": {"group": "asset", "default_lane": "builder"},
+                     "RV": {"group": "pdf", "default_lane": "reviewer"}}, now="T", gaps=set())
+        assert "CLAIMABLE-AHEAD PER LANE: ravi-builder 2, ravi-reviewer 2, noema-builder 2, noema-reviewer 2" in s6, s6
+        assert "RED LANE EMPTY" not in s6 and "MINT-AHEAD OK" in s6, s6
+        # 22 picker classification mirrored: production pool counts both sides,
+        # side read from the id, side-less test counts neither, -PROD without
+        # run_kind production refused, side_chats naming both roles feeds both
+        assert pickable_lanes({"instance_id": "P-noema-PROD", "lifecycle": "CLAIMABLE",
+                               "side": "noema", "default_lane": "builder",
+                               "run_kind": "production"}) == {("ravi", "builder"), ("noema", "builder")}
+        assert pickable_lanes({"instance_id": "T-U4-ravi-R2", "lifecycle": "CLAIMABLE",
+                               "default_lane": "reviewer"}) == {("ravi", "reviewer")}
+        assert pickable_lanes({"instance_id": "T-U4-R2", "lifecycle": "CLAIMABLE",
+                               "default_lane": "builder"}) == set()
+        assert pickable_lanes({"instance_id": "P-ravi-PROD", "lifecycle": "CLAIMABLE",
+                               "side": "ravi", "default_lane": "builder"}) == set()
+        assert pickable_lanes({"instance_id": "L-noema-CAL", "lifecycle": "CLAIMABLE",
+                               "side": "noema", "default_lane": "reviewer",
+                               "side_chats": ["builder", "reviewer"]}) == \
+            {("noema", "builder"), ("noema", "reviewer")}
+        # 23 fm parses side_chats in both shapes instances/types actually use
+        with tempfile.TemporaryDirectory() as td:
+            p1 = os.path.join(td, "i.md")
+            open(p1, "w").write("---\ntype_id: BP\nside_chats:\n- builder\n- reviewer\nside: ravi\n---\n")
+            assert fm(p1)["side_chats"] == ["builder", "reviewer"] and fm(p1)["side"] == "ravi"
+            open(p1, "w").write('---\ntype_id: BP\nside_chats: ["builder"]\ndefault_lane: builder\n---\n')
+            assert fm(p1)["side_chats"] == ["builder"] and roles_of(fm(p1)) == {"builder"}
+        print("pipeline selftest 23/23 PASS"); return 0
     _inst, _ledger, _catalog, _drafts, _queue = collect()
     text = render(_inst, _ledger, _catalog, drafts=_drafts, queue=_queue)
     dest = os.path.join(PLANS, "plan", "PIPELINE.md")

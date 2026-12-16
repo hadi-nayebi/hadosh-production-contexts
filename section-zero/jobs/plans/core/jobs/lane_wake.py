@@ -555,7 +555,57 @@ def selftest():
         r = inj_history({"instance_id": "A", "type_id": "T"}, "Zz")
         assert r[1] == "0 lines, 2 files"; ok += 1  # queueR287 manifest counts READ files, not lines only (r-1122)
     finally: history.history_block = _hb
-    print(f"lane_wake selftest PASS {ok}/46")
+    # 47-56 mint-on-claim (sprint 14:27/14:34): claim tops each side to >=2 open test instances
+    def MF(iid, lc="CLAIMABLE", **k):
+        return dict(instance_id=iid, type_id="T", type_version=3, lifecycle=lc, run_kind="test",
+                    side=side_of({"instance_id": iid}), **k)
+    claimed = MF("T-U1-ravi-R1", "CLAIMED", objective="T ravi side round 1", source=[{"path": "s.md"}],
+                 target_files=["plans/job_instances/T-U1-ravi-R1.md", "plans/hq/inbox_ravi/T-U1-ravi-R1-submit.md"],
+                 lead_inbox="inbox_ravi", instance_fill=["objective", "source", "target_files", "lead_inbox"])
+    def Q(iid): return {"type": "T", "fill": {"instance_id": iid, "side": side_of({"instance_id": iid}),
+                                              "run_kind": "test", "objective": "o", "source": [{"path": "s.md"}],
+                                              "target_files": [f"plans/job_instances/{iid}.md"]}}
+    queue = [Q("T-U2-ravi-R2"), Q("T-U2-noema-R2"), Q("T-U3-ravi-R3"), Q("T-U3-noema-R3")]
+    fills = []
+    minted, logs, _ = mint_on_claim(claimed, [claimed], mint_fn=lambda t, f: fills.append(f) or f["instance_id"],
+                                    grads={}, holds={}, stars=0, queue=list(queue), type_version=3)
+    open_ravi = [i for i in minted if "-ravi-" in i]; open_noema = [i for i in minted if "-noema-" in i]
+    assert len(open_ravi) >= 2 and len(open_noema) >= 2 and "T-U1-noema-R1" in minted, (minted, logs); ok += 1  # 47 claiming the last open leaves >=2 open per side (pair copy + queue rounds)
+    pair_fill = fills[0]
+    assert pair_fill["lead_inbox"] == "inbox_noema" and "T-U1-noema-R1" in pair_fill["target_files"][0] \
+        and "inbox_noema/T-U1-noema-R1-submit.md" in pair_fill["target_files"][1] \
+        and pair_fill["source"] == claimed["source"], pair_fill; ok += 1  # 48 copy-mint swaps id/inbox, pins identical
+    def boom(t, f): raise AssertionError("mint called")
+    deep = [claimed, MF("T-U1-noema-R1"), MF("T-U2-ravi-R2"), MF("T-U3-ravi-R3", "HELD"),
+            MF("T-U2-noema-R2"), MF("T-U3-noema-R3", "HELD")]
+    minted, logs, _ = mint_on_claim(claimed, deep, mint_fn=boom, grads={}, holds={}, stars=0,
+                                    queue=list(queue), type_version=3)
+    assert minted == [] and "nothing minted" in logs[-1]; ok += 1  # 49 depth already >=2 (CLAIMABLE+HELD) mints nothing
+    minted, logs, _ = mint_on_claim(claimed, [claimed], mint_fn=boom, grads={}, stars=0,
+                                    holds={"T": {"reason": "calibration"}}, queue=list(queue), type_version=3)
+    assert minted == [] and "production hold" in logs[0]; ok += 1  # 50 held-production type mints nothing
+    def fail_mint(t, f): raise SystemExit("mint T: fill broken (planted)")
+    minted, logs, _ = mint_on_claim(claimed, [claimed, MF("T-U1-noema-R1")], mint_fn=fail_mint, grads={},
+                                    holds={}, stars=0, queue=list(queue), type_version=3)
+    assert minted == [] and any("claim stands" in l for l in logs) and claimed["lifecycle"] == "CLAIMED"; ok += 1  # 51 mint failure leaves claim intact
+    minted, logs, _ = mint_on_claim(claimed, [claimed, MF("T-U1-noema-R1")], mint_fn=boom, grads={},
+                                    holds={}, stars=0, queue=[], type_version=3)
+    assert minted == [] and any("no mechanical next-input source" in l for l in logs); ok += 1  # 52 no queue entry: mint nothing, log why, never guess
+    minted, logs, _ = mint_on_claim(claimed, [claimed], mint_fn=boom, grads={"T": "3"}, holds={},
+                                    stars=5, queue=list(queue), type_version=3)
+    assert minted == [] and "graduated" in logs[0]; ok += 1  # 53 never mint past graduation
+    minted, logs, _ = mint_on_claim(claimed, [claimed, MF("T-U1-noema-R1")], mint_fn=boom, grads={},
+                                    holds={}, stars=4, queue=list(queue), type_version=3)
+    assert minted == [] and any("reach graduation" in l for l in logs); ok += 1  # 54 stars+inflight cap: no round past the 5th star
+    after = [claimed] + [MF(i) for i in ("T-U1-noema-R1", "T-U2-ravi-R2", "T-U2-noema-R2", "T-U3-ravi-R3")]
+    minted, logs, _ = mint_on_claim(claimed, after, mint_fn=boom, grads={}, holds={}, stars=0,
+                                    queue=[Q("T-U3-noema-R3")], type_version=3)
+    assert minted == []; ok += 1  # 55 idempotent: top-up at depth mints nothing
+    prod = dict(MF("T-U1-ravi-PROD", "CLAIMED"), run_kind="production")
+    minted, logs, _ = mint_on_claim(prod, [prod], mint_fn=boom, grads={}, holds={}, stars=0,
+                                    queue=list(queue), type_version=3)
+    assert minted == [] and "test rounds only" in logs[0]; ok += 1  # 56 production claim never tops up
+    print(f"lane_wake selftest PASS {ok}/56")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
