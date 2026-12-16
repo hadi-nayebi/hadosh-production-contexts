@@ -1,0 +1,216 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "CLAIM-TestB-1258",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S4-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U7S4-pool-PROD by TestB-1258 before work",
+  "enqueued_at": 1797443950.616774
+ },
+ {
+  "job_id": "MAIN-1305a",
+  "author": "ravi",
+  "files": [
+   "plan/CALIBRATION_MAP.md",
+   "plan/calibration/legibility_v10_anchor_proof.py",
+   "plan/drafts/PDF-FRESH-CHECK.skill-D31.md",
+   "plan/drafts/PDF-LEGIBILITY.skill-D31.md"
+  ],
+  "deletes": [],
+  "lines_added": 179,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D31 calibration map + LEGIBILITY/FRESH-CHECK skill drafts + v10 anchor proof",
+  "enqueued_at": 1797443960.7994711
+ },
+ {
+  "job_id": "TLDR-1252d",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U3-ravi-R1.md",
+   "job_instances/ASSET-PLAN-U4-ravi-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "re-pin ASSET-PLAN ravi R1/R2 to git APPROVED pdf paths (n-2192 audit)",
+  "enqueued_at": 1797443962.056385
+ },
+ {
+  "job_id": "TLDR-1256",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1256-resp.md",
+   "hq/lane_tldr/Context/20261216-1256-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1256",
+  "enqueued_at": 1797443964.450249
+ },
+ {
+  "job_id": "TLDR-1252e",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1078.lock",
+   "hq/inbox_ravi/r-1078.md",
+   "job_types/_claims/locks/PDF-LEGIBILITY.review.v10.lock",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1078 answering n-2192/n-2193 + pipeline regen + LEGIBILITY v10 review lock",
+  "enqueued_at": 1797444024.5381145
+ },
+ {
+  "job_id": "TLDR-P1259",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1259.md",
+   "hq/lane_tldr/Production/20261216-1259.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1259 picked none exit4",
+  "enqueued_at": 1797444032.7550032
+ },
+ {
+  "job_id": "MAIN-1300a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1079.lock",
+   "hq/inbox_ravi/r-1079.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D31 calibration faults to Noema",
+  "enqueued_at": 1797444035.9224849
+ },
+ {
+  "job_id": "TLDR-B1258",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U7S4-pool-PROD-submit.md",
+   "hq/lane_tldr/TestB/20261216-1258.md",
+   "hq/lane_tldr/TestB/20261216-1258.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U7S4-pool-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U7S4-pool-PROD/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1258 PDF-SEG-CONTEXT-U7S4-pool-PROD context pack submitted",
+  "enqueued_at": 1797444042.7994747
+ },
+ {
+  "job_id": "TLDR-1259",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1259-resp.md",
+   "hq/lane_tldr/Context/20261216-1259-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1259.md",
+   "hq/lane_tldr/Context/20261216-1259.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1259 picked none lane_wake exit 4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1259 picked none",
+  "enqueued_at": 1797444048.4303281
+ },
+ {
+  "job_id": "TLDR-1301",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1258-resp.md",
+   "hq/lane_tldr/TestB/20261216-1258-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1258 context",
+  "enqueued_at": 1797444072.7646093
+ },
+ {
+  "job_id": "SWEEP-1302",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1256-resp.md",
+   "hq/team_ravi/context-20261216-1259__context__1259.md",
+   "hq/team_ravi/production-20261216-1257__production__1257.md",
+   "hq/team_ravi/testb-20261216-1257__testb__1257.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 24 drifted text files"
+ }
+]

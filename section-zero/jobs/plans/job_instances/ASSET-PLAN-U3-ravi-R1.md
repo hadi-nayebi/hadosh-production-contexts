@@ -81,7 +81,7 @@ deliverables:
 - kind: file
   path: plans/job_instances/ASSET-PLAN-U3-ravi-R1/asset_plan.json
   check: python3 plans/core/jobs/plan_check.py plans/job_instances/ASSET-PLAN-U3-ravi-R1/asset_plan.json plans/context/assets/registry.json plans/job_types --pdf-pages 19 --panels-per-page 4 --beat-ids
-    B021,B022,B023,B024,B025,B026,B027,B028,B029,B030,B031,B032,B033,B034,B035,B035.1 --pdf-file plans/context/units/unit-03/unit-03-storyboard-v5.pdf --transcript-file plans/context/units/unit-03/TRANSCRIPT_LOCKED.md
+    B021,B022,B023,B024,B025,B026,B027,B028,B029,B030,B031,B032,B033,B034,B035,B035.1 --pdf-file plans/context/units/unit-03-APPROVED-v5.pdf --transcript-file plans/context/units/unit-03/TRANSCRIPT_LOCKED.md
     --job-file plans/job_instances/ASSET-PLAN-U3-ravi-R1.md --claimed-head job --standards-file plans/context/STANDARDS.draft.json --expect-unit unit-03 --expect-pdf-sha 550d38bdc5010941 --expect-registry-sha
     eb9689f4e89f0b8b --expect-transcript-sha fdd7f93d90dadf02 --note plans/hq/inbox_ravi/ASSET-PLAN-U3-ravi-R1-submit.md
 - kind: hq_note
@@ -98,7 +98,7 @@ held_on: ''
 objective: 'ASSET-PLAN v19 test round (Hadi 12:13/12:19 slot fill): list every asset the FINAL-stamped unit-03 PDF (unit-03-storyboard-v5.pdf, sha256 550d38bdc5010941) needs, one row per element occurrence
   with its producing type; empty canonical registry; CLAIMABLE for lane pick, no hand run; Noema mints her side on the same source list'
 source:
-- path: plans/context/units/unit-03/unit-03-storyboard-v5.pdf
+- path: plans/context/units/unit-03-APPROVED-v5.pdf
   sha: 6782d2d6e680a8931972b84bbcd37d135ca9d143
 - path: plans/context/assets/registry.json
   sha: 6d749a9293f2cdcee8b4a08b4045fccea0d5eeea
@@ -139,7 +139,7 @@ attempts: 0
 side: ravi
 run_kind: test
 priority: 2
-unit_pdf: plans/context/units/unit-03/unit-03-storyboard-v5.pdf
+unit_pdf: plans/context/units/unit-03-APPROVED-v5.pdf
 unit_transcript: plans/context/units/unit-03/TRANSCRIPT_LOCKED.md
 asset_registry: plans/context/assets/registry.json
 asset_plan: plans/job_instances/ASSET-PLAN-U3-ravi-R1/asset_plan.json

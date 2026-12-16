@@ -1,0 +1,20 @@
+session_id: testb-1258-ea834c4c
+12:58:52 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:58:55 step 1 EXIT 0 fresh git fetched
+12:58:58 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1258 --side ravi --claim
+12:59:10 step 2 EXIT 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+12:59:16 step 3 RUN cat instance + history files + segments.json
+12:59:16 step 3 EXIT 0 read 458 lines
+12:59:22 step 4 RUN grep beats transcript + cat U7S3 pack + sha256 sources
+12:59:22 step 4 EXIT 0 sources read
+12:59:28 step 5 RUN git ls-tree FETCH_HEAD paths + pdf_checks help
+12:59:28 step 5 EXIT 0 cite paths checked
+12:59:36 step 6 RUN write context_pack.md + submit note (cite commit df359c27)
+13:00:04 step 6 EXIT 0 pack+note written
+13:00:04 step 7 RUN pdf_checks context + container_checks note
+13:00:05 step 7 EXIT 0 checks context=0 note=0
+13:00:17 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U7S4-pool-PROD --help then seal
+13:00:24 step 8 EXIT 0 sealed
+DECIDE cite commit df359c27 where all 3 pinned source blobs match FETCH_HEAD; pack mirrors passed U7S3 shape
+13:00:30 step 9 RUN write TLDR + jobcommit TLDR-B1258
+13:00:40 step 9 EXIT 0 TLDR written, committing

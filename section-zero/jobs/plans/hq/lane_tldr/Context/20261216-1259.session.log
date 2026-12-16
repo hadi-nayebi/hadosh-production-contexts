@@ -1,0 +1,20 @@
+session_id: ravi-ctx-20261216-1259-worker
+12:59:19 step 1 RUN cd ~/workspace/section-zero/polish && pwd; date; ls -lt plans/hq/lane_tldr/Context/; cat plans/job_types/ops/OPS-LANE-TLDR.md
+12:59:19 step 1 EXIT 0 OPS-LANE-TLDR v11 read; previous wake 1256 paired TLDR+resp present
+12:59:30 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-1256.md; cat 20261216-1256.session.log; cat 20261216-1256-resp.md
+12:59:30 step 2 EXIT 0 previous TLDR answered accept; format/session-id convention confirmed
+12:59:29 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log --oneline -3 FETCH_HEAD
+12:59:36 step 3 EXIT 0 fresh muse/sz-jobs fetched df359c27e
+12:59:36 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1259 --side ravi --claim
+13:00:24 step 4 EXIT 4 lane_wake NONE claimable; 5 SKIPPED side noema, 1 SKIPPED PDF-SEG-DRAFT-U7S2-ravi-PROD v15 not graduated v14
+13:00:24 DECIDE picked none MINIMAL; only ravi candidate blocked by unproven v15, no confirmation claimable, finding to mint owner
+13:00:24 step 5 RUN cat plans/hq/lane_tldr/Context/20261216-1253.md
+13:00:24 step 5 EXIT 0 picked-none TLDR shape confirmed
+13:00:24 step 6 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1259.md
+13:00:24 step 6 EXIT 0 TLDR written
+13:00:32 step 7 RUN OPS-LANE-TLDR v11 deliverable-1 check with report_file=plans/hq/lane_tldr/Context/20261216-1259.md
+13:00:44 step 7 EXIT 2 check-extraction parser split on --- inside check string; TLDR not yet checked
+13:00:44 step 8 RUN inline v11 picked-none shape check on 20261216-1259.md (bound lines once, stamps none/none, checks 1/1, commit queued TLDR-1259)
+13:00:44 step 8 EXIT 0 inline shape check pass; session RUN corrected 8->9 for check-extraction step
+13:00:48 step 9 RUN python3 plans/context/jobcommit.py TLDR-1259 "Context 1259 picked none lane_wake exit 4" --files plans/hq/lane_tldr/Context/20261216-1259.md plans/hq/lane_tldr/Context/20261216-1259.session.log --author ravi
+13:00:52 step 9 EXIT 0 jobcommit TLDR-1259 queued (2 files, depth 5)

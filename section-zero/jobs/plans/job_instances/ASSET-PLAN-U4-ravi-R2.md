@@ -81,7 +81,7 @@ deliverables:
 - kind: file
   path: plans/job_instances/ASSET-PLAN-U4-ravi-R2/asset_plan.json
   check: python3 plans/core/jobs/plan_check.py plans/job_instances/ASSET-PLAN-U4-ravi-R2/asset_plan.json plans/context/assets/registry.json plans/job_types --pdf-pages 29 --panels-per-page 4 --beat-ids
-    B036,B037,B038,B039,B040,B041,B042,B043,B044,B045,B046,B047,B048 --pdf-file plans/context/units/unit-04/unit-04-storyboard-v7.pdf --transcript-file plans/context/units/unit-04/TRANSCRIPT_LOCKED.md --job-file
+    B036,B037,B038,B039,B040,B041,B042,B043,B044,B045,B046,B047,B048 --pdf-file plans/context/units/unit-04-APPROVED-v7.pdf --transcript-file plans/context/units/unit-04/TRANSCRIPT_LOCKED.md --job-file
     plans/job_instances/ASSET-PLAN-U4-ravi-R2.md --claimed-head job --standards-file plans/context/STANDARDS.draft.json --expect-unit unit-04 --expect-pdf-sha f9f8d28dd1d788b0 --expect-registry-sha eb9689f4e89f0b8b
     --expect-transcript-sha e086e795e688f7f1 --note plans/hq/inbox_ravi/ASSET-PLAN-U4-ravi-R2-submit.md
 - kind: hq_note
@@ -98,7 +98,7 @@ held_on: ''
 objective: 'ASSET-PLAN v19 test round (Hadi 12:13/12:19 slot fill): list every asset the FINAL-stamped unit-04 PDF (unit-04-storyboard-v7.pdf, sha256 f9f8d28dd1d788b0) needs, one row per element occurrence
   with its producing type; empty canonical registry; CLAIMABLE for lane pick, no hand run; Noema mints her side on the same source list'
 source:
-- path: plans/context/units/unit-04/unit-04-storyboard-v7.pdf
+- path: plans/context/units/unit-04-APPROVED-v7.pdf
   sha: 706cbec7149886cda5eea1fecb4657dc37e8ca79
 - path: plans/context/assets/registry.json
   sha: 6d749a9293f2cdcee8b4a08b4045fccea0d5eeea
@@ -136,7 +136,7 @@ attempts: 1
 side: ravi
 run_kind: test
 priority: 3
-unit_pdf: plans/context/units/unit-04/unit-04-storyboard-v7.pdf
+unit_pdf: plans/context/units/unit-04-APPROVED-v7.pdf
 unit_transcript: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md
 asset_registry: plans/context/assets/registry.json
 asset_plan: plans/job_instances/ASSET-PLAN-U4-ravi-R2/asset_plan.json
