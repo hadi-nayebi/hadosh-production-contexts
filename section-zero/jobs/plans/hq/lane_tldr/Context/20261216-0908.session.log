@@ -1,0 +1,28 @@
+session_id: 77f383ad-fab6-465c-a45a-8365d25a3c62
+09:09:09 step 1 RUN ls lane_tldr/Context + head prior session logs + env session grep
+09:09:09 step 1 EXIT 0 prior wake 0905 TLDR present, no 0905 resp yet; session id from JARVIS_SESSION_ID; stamp 20261216-0908 from scheduled time
+09:09:20 step 2 RUN cat 0905 TLDR + OPS-LANE-TLDR.md (v11)
+09:09:20 step 2 EXIT 0 v11 read; 0905 picked none, resp missing one wake only, claim allowed
+09:09:20 DECIDE stamp 0908 from scheduled time; worker Context-0908
+09:09:35 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo mirror)
+09:09:35 step 3 EXIT 0 FETCH_HEAD 8469434ab0ad 2026-12-16 14:09:15 +0000
+09:09:40 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0908 --side ravi --claim
+09:10:05 step 4 EXIT 0 CLAIMED PDF-PANEL-IMAGE-U10S3P12-ravi-PROD kill 14:20:04Z; history 5 lines, skill pinned
+09:10:10 step 5 RUN cat instance + brief P12.txt + prompt P12.prompt.txt + history files (U8S6P15/U8S6P14 instances, TestB 0845/0848/0848-resp, _later)
+09:10:40 step 5 EXIT 0 instance CLAIMED by Context-0908, brief/prompt single full-frame three token lines to three arrows joining; history files read, provenance/submit shape from U8S6P15
+09:10:45 step 6 RUN media.image_gen size 1920x1080 prompt verbatim from P12.prompt.txt attempt 1
+09:11:30 step 6 EXIT 0 image_gen attempt 1 webp 1920x1080 id 08ae7e93-e43a-4b02-8bb6-8d7b6a014982
+09:11:35 step 7 RUN view attempt 1 pixels
+09:11:35 step 7 EXIT 0 three glowing token lines gold/cyan/purple bend together, 3 bright arrows join at one bright point right, single full-frame dark void, no readable text/letters/numbers/balloons/collage split; arrow count seen 3
+09:11:40 step 8 RUN convert webp to P12.png + write provenance + submit note + sha256s
+09:11:46 step 8 EXIT 0 P12.png 1920x1080 image_sha 4d49b4d3c2fb prompt_sha 8fce6721944f provenance+submit written
+09:11:50 step 9 RUN 3 instance deliverable checks (image dims/content/still-ext; provenance jq+record-sha-full x2+provenance+awk tokens; note)
+09:12:10 step 9 EXIT 0 checks 3/3 exit 0 (dims/content/still-ext, provenance bindings, note PASS)
+09:12:15 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U10S3P12-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U10S3P12-ravi-PROD/P12.png
+09:12:27 step 10 EXIT 0 seal SUBMITTED own_minutes 2.4 done_at 14:12:27Z
+09:12:35 step 11 RUN write TLDR 20261216-0908.md + run 2 OPS-LANE-TLDR v11 deliverable checks
+09:13:04 step 11 EXIT 0 TLDR written; OPS-LANE-TLDR v11 checks 2/2 exit 0 (first yaml parse attempt failed on --- inside check string, reran via deliverables JSON line)
+09:13:10 step 12 RUN python3 plans/context/jobcommit.py TLDR-0908 "Context 0908 PDF-PANEL-IMAGE-U10S3P12-ravi-PROD SUBMITTED" --files instance md P12.png provenance submit TLDR session log --author ravi
+09:13:19 step 12 EXIT 0 QUEUED TLDR-0908 (7 files, depth 1)
+09:13:25 step 13 RUN final log counts + cat TLDR
+09:13:25 step 13 EXIT 0 RUN 13 DECIDE 1 UNCLEAR 0 BLOCKED 0 SKIP 0 matches TLDR session line
