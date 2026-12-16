@@ -89,7 +89,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U14-noema-R3
 type_version: 10
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSEMBLE round 3 test on Unit 14, noema side: same canonical input as PDF-ASSEMBLE-U14-ravi-R3 (S1-S4 SEG-IMAGE DONE, segments.json DONE, pdfscore 14 runnable), minted by watchdog1103 answering
   r-1047; score_source pin-at-mint major (r-1047) rides the bump between R3 and R4, this R3 at v10 so the lane does not starve; CLAIMABLE for lane pick, no hand run'
@@ -141,8 +141,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Forward-1112
 claimed_at: '2026-12-16T16:15:07+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T16:16:38+00:00'
+own_minutes: 1.5
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -173,7 +173,10 @@ history:
 - 2026-12-16T16:10:53+00:00 PLANNED->PENDING minted
 - 2026-12-16T16:11:02+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T16:15:07+00:00 CLAIMABLE->CLAIMED by Forward-1112
+- 2026-12-16T16:16:38+00:00 CLAIMED->RUNNING
+- 2026-12-16T16:16:38+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-1112/repo/section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U14-noema-R3/unit-14.pdf
 kill_at: '2026-12-16T16:35:07+00:00'
+seal_output: /home/hatch/workspace/forward-20261216-1112/repo/section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U14-noema-R3/unit-14.pdf
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

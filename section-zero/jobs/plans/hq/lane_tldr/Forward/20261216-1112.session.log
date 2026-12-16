@@ -1,0 +1,10 @@
+session_id: worker-forward-1112-99f3a737
+RUN sync.py head f94bff68 fetch16 exit 0
+DECIDE OPS-LANE-TLDR v11 fresh, RESPOND v9, Forward builder max_claimed 1, five sync-set present, 1106-resp accept landed, 1109-resp missing one wake not blocking
+RUN lane_wake Forward-1112 exit 6 CLAIM-COMMIT FAILED PDF-ASSEMBLE-U14-noema-R3 jobcommit path missing plans/ prefix
+DECIDE claim first via gh helper after remote CLAIMABLE check, as 1106/1109; sources+skill_sha+pdfscore verified
+RUN assemble.py exit 0 pdf 484609 bytes sha 285de95c pages4; panel-map --emit exit 0; viewed page1+page2
+RUN 6 instance deliverable checks verbatim exit 0 all
+RUN jobs.py seal PDF-ASSEMBLE-U14-noema-R3 exit 0 SUBMITTED own 1.5
+RUN OPS-LANE-TLDR v11 deliverable checks (report_file Forward 1112) exit 0 expected, verified before commit
+DECIDE one seal commit instance+pdf+record+panel_map+submit note+TLDR+session log via gh helper, read back byte-identical

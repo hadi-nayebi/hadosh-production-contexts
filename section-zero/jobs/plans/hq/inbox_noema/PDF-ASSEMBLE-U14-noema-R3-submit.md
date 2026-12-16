@@ -1,0 +1,2 @@
+instance: PDF-ASSEMBLE-U14-noema-R3
+result: SUBMITTED unit-14.pdf 4 pages (page1 score/changes/gaps pending first assembly, 10 panels P1-P10 in segment order S1-S4, 4 per page, scene lines S1-S4), record.txt pdf_sha 285de95c9332b188e614dffb62fb986992283f0afacd5e77d4083ed78d807826, panel_map.json emitted by pdf_checks panel-map --emit; instance+pdf+record+panel_map+submit note+TLDR+session log in one seal commit
