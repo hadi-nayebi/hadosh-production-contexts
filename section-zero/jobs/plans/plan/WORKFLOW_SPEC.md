@@ -268,3 +268,10 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "the whole image should be a generated image so that it is aesthetically clean… text can be overlaid… asset creations layers core responsibilities to reduce the inconsistencies… you can improve the approved ones and replace their images with a generated single generated image" 16:24
   - where: PDF-PANEL-IMAGE v-next + ASSET-PLAN inconsistency-flag rows + approved-remake pilot
   - prove: `type text requires single generated image + overlay; ASSET-PLAN rows carry reason consistency|motion; pilot page shown at ~80`
+
+## SUPERVISION
+
+- **R-57** Hourly rates in three buckets, parallel orchestration, supervising improves between asks: production jobs/hour, graduation/star-attempt jobs/hour and gap-filling side-quest workers/hour are measured per side from git stamps, shown with how many run in parallel (side chats + own workers vs core responsibilities), and each Hadi ask finds a measured improvement in supervising effectiveness in every angle
+  - Hadi: "How many production jobs are being run every hour how many graduation attempt jobs are being run every hour? Star giving stars. How many gap filling jobs are being done as your side quest workers? How many of these in parallel are you pushing and orchestrating or are you again focused on doing one thing? … how can you be more effective in all these angles so that every time I'm asking you you have made improvement in your supervising ability?" 17:34 (r-1236)
+  - where: sprint/dashboard hourly rate table (production / graduation / gap, per side) from instance + lane stamps; side-quest worker ledger
+  - prove: `rate table carries 3 buckets x 2 sides per hour + parallel count; consecutive asks show a supervising metric improved`

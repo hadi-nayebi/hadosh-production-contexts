@@ -488,6 +488,53 @@
    "value": "sRGB/AgX/None",
    "status": "proposed",
    "source": "proposed, Ravi 2026-12-15 fix-bind w2 (key named by BL-MATERIAL v5 as <colour_standard>, missing from the draft; Blender 4.2 default view transform AgX; for Hadi with the set)"
+  },
+  {
+   "id": "V38",
+   "rule": "Minimum edge-SSIM between a generated PDF panel plate and its approved composition reference (composition kept, D41).",
+   "key": "panel_comp_min",
+   "value": 0.5,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-16 17:40 (PDF-PANEL-IMAGE v9, MAIN-1737v; value measured on the Hadi-stamped D40 pilot, Unit 4 p2 P1-P4, Hadi D42 2026-12-16 16:48; re-derive after test rounds 1-2; for Hadi with the set); stamped pilot range 0.536-0.622"
+  },
+  {
+   "id": "V39",
+   "rule": "Maximum halo score around overlaid words/labels on a PDF panel (no cut-out fringe, D42).",
+   "key": "overlay_halo_max",
+   "value": 0.15,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-16 17:40 (PDF-PANEL-IMAGE v9, MAIN-1737v; value measured on the Hadi-stamped D40 pilot, Unit 4 p2 P1-P4, Hadi D42 2026-12-16 16:48; re-derive after test rounds 1-2; for Hadi with the set); pilot range 0.004-0.046, cut-out labels 0.461/0.512"
+  },
+  {
+   "id": "V40",
+   "rule": "Maximum seam score on a PDF panel plate: one generated image, never a collage split (D40).",
+   "key": "panel_seam_max",
+   "value": 0.45,
+   "status": "proposed",
+   "source": "proposed, Ravi 2026-12-16 17:40 (PDF-PANEL-IMAGE v9, MAIN-1737v; value measured on the Hadi-stamped D40 pilot, Unit 4 p2 P1-P4, Hadi D42 2026-12-16 16:48; re-derive after test rounds 1-2; for Hadi with the set); pilot range 0.233-0.397, half-and-half collage 0.522"
+  },
+  {
+   "id": "V41",
+   "rule": "Style category per unit: approved anchor pair a panel job takes style (never composition) from. One-sided: forbids bad traits, never narrows variation.",
+   "key": "style_category",
+   "value": {
+    "unit-01": "WORKSHOP",
+    "unit-02": "WORKSHOP",
+    "unit-03": "WORKSHOP",
+    "unit-04": "WORKSHOP",
+    "unit-05": "COMPUTER SPACE",
+    "unit-06": "COMPUTER SPACE",
+    "unit-07": "COMPUTER SPACE",
+    "unit-08": "COMPUTER SPACE",
+    "unit-09": "COMPUTER SPACE",
+    "unit-10": "COMPUTER SPACE",
+    "unit-11": "COMPUTER SPACE",
+    "unit-12": "COMPUTER SPACE",
+    "unit-13": "COMPUTER SPACE",
+    "unit-14": "WORKSHOP"
+   },
+   "status": "proposed",
+   "source": "Hadi 2026-12-13 07:13 (unit-to-space map, as lane_wake.style_space reads it) + Hadi 2026-12-16 13:21/13:22 (D32: WORKSHOP U1-U4, COMPUTER SPACE U5 approved, always shown as a pair); proposed, Ravi 2026-12-16 17:40 MAIN-1737v"
   }
  ],
  "structure": [

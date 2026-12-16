@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U13-noema-R5
 type_version: 13
-lifecycle: CLAIMED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 5 unit-13 at v13, noema side, minted ahead queueR296 (r-1176: mint ravi copy ahead anyway, sequencing behind unsealed CAL is the starved-slot fault; round/input not named
   by Ravi, chosen here as next round on unit-13 assembled PDF, canonical input = PDF-ASSEMBLE-U13-ravi-R6 unit-13.pdf + record.txt, both sides identical pins); min_caption_px 36 raw 1080p pin normalised
@@ -161,8 +161,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Ravi-leg-1737
 claimed_at: '2026-12-16T22:38:10+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T22:42:05+00:00'
+own_minutes: 3.9
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -230,7 +230,20 @@ history:
 - 2026-12-16T21:01:43+00:00 PLANNED->PENDING minted
 - 2026-12-16T21:01:56+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T22:38:10+00:00 CLAIMABLE->CLAIMED by Ravi-leg-1737
+- 2026-12-16T22:42:05+00:00 CLAIMED->RUNNING
+- 2026-12-16T22:42:05+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/checklist 17/17 fail (8pt DejaVuSans, 10.9px@1080p<36, V5 banned sans) -> PDF-ASSEMBLE
+- 2026-12-16T22:45:20+00:00 SUBMITTED->IN_REVIEW by ravi-sprint1742
+- 2026-12-16T22:45:20+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T22:58:10+00:00'
+seal_output: plans/job_instances/PDF-LEGIBILITY-U13-noema-R5/checklist.json
+reviewed_at: '2026-12-16T22:45:20+00:00'
+review_wait_minutes: 3.2
+review:
+  by: ravi-sprint1742
+  verdict: 'yes'
+  evidence: 'pair identical: ravi R5 DONE + noema R5 SUBMITTED same pdf_sha 15b6a7d8, both 17/17 fail, caption 4.04px@400 DejaVuSans; reader Ravi-leg-1737 ran noema copy per Hadi 17:15, star validity for
+    Noema to confirm'
+  at: '2026-12-16T22:45:20+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

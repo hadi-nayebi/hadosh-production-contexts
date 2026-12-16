@@ -1,0 +1,169 @@
+[
+ {
+  "job_id": "TLDR-B1740",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1740.md",
+   "hq/lane_tldr/TestB/20261216-1740.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1740 lane TLDR picked none exit3",
+  "enqueued_at": 1797460944.0878701
+ },
+ {
+  "job_id": "TLDR-P1741",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1741.md",
+   "hq/lane_tldr/Production/20261216-1741.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1741 picked none exit3",
+  "enqueued_at": 1797460975.1102133
+ },
+ {
+  "job_id": "TLDR-1741",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1741.md",
+   "hq/lane_tldr/Context/20261216-1741.session.log",
+   "hq/lane_tldr/TestB/20261216-1740-resp.md",
+   "hq/lane_tldr/TestB/20261216-1740-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1740 idle"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "picked-none-exit3",
+  "enqueued_at": 1797460979.0896554
+ },
+ {
+  "job_id": "TLDR-1737v",
+  "author": "ravi",
+  "files": [
+   "context/STANDARDS.draft.json",
+   "core/jobs/pdf_panel_checks.py",
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.fix.v8.lock",
+   "job_types/_skills/PDF-PANEL-IMAGE.skill.md",
+   "job_types/_writer/drafts/PDF-PANEL-IMAGE-vnext.spec.json",
+   "job_types/pdf/PDF-PANEL-IMAGE.md",
+   "jobs/ctx/TLDR-1737v.md"
+  ],
+  "deletes": [],
+  "lines_added": 374,
+  "lines_removed": 50,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-PANEL-IMAGE v9 draft-for-review (D40-D42 one image + overlay, composition/seam/halo gates, no look score): type v9, merged skill retagged for floor_lint (injects 5121 B, sha 47434c0c59c6; v8 dark-void look line parked contested), pdf_panel_checks.py, proposed stds V38 panel_comp_min/V39 overlay_halo_max/V40 panel_seam_max/V41 style_category (type's V23-V25 collided with existing label/rig stds, renumbered), INDEX rebuilt; no mint (Noema n-2251/n-2261: mint after her view); v8 production hold untouched",
+  "enqueued_at": 1797460988.687903
+ },
+ {
+  "job_id": "MAIN-1744l",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U13-noema-R5.md",
+   "job_instances/PDF-LEGIBILITY-U13-noema-R5/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U2-noema-CAL3.md",
+   "job_instances/PDF-LEGIBILITY-U3-noema-CAL4.md",
+   "job_instances/PDF-LEGIBILITY-U4-noema-CAL2.md"
+  ],
+  "deletes": [],
+  "lines_added": 203,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "LEGIBILITY noema copies run by Ravi-leg-1737: U13-R5 SUBMITTED 17/17 fail (8pt DejaVuSans); CAL2/3/4 BLOCKED type-vs-input",
+  "enqueued_at": 1797461032.7038689
+ },
+ {
+  "job_id": "TLDR-1746s",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1240.lock",
+   "hq/inbox_ravi/r-1240.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 17:32 closed r-1240",
+  "enqueued_at": 1797461053.509452
+ },
+ {
+  "job_id": "SPEC-1744a",
+  "author": "ravi",
+  "files": [
+   "plan/GLOSSARY.md",
+   "plan/WORKFLOW_SPEC.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 725,
+  "lines_removed": 598,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 240",
+  "enqueued_at": 1797461059.6309657
+ },
+ {
+  "job_id": "SYNC-MERGE-1745",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1745",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1239.md",
+   "hq/lane_tldr/Production/20261216-1738-resp.md",
+   "hq/team_ravi/production-20261216-1740__production__1740.md",
+   "hq/team_ravi/testb-20261216-1740__testb__1740.md",
+   "hq/team_ravi/testb-20261216-1742__testb__1742.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

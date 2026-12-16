@@ -1,0 +1,23 @@
+session_id: worker-ctx-20261216-1741-a1
+17:41:48 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+17:41:48 step 1 EXIT 0 ---
+17:41:56 step 2 RUN ls -1 plans/hq/lane_tldr/Context/ | tail -30
+17:41:56 step 2 EXIT 0 20261216-1717-resp.session.log
+17:42:01 step 3 RUN cat plans/hq/lane_tldr/Context/20261216-1738.md; echo ---RESP1735---; cat plans/hq/lane_tldr/Context/20261216-1735-resp.md
+17:42:01 step 3 EXIT 0 [LANE TLDR · MINIMAL] Context 1738
+17:42:06 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci %s" FETCH_HEAD
+17:42:08 step 4 EXIT 0 b57787e555a9817281f09e6f790bd996787e590f 2026-12-16 17:42:06 -0500 MAIN-1737v PANEL-IMAGE v9 skill example D42-BAD-u04p2-approved-collage-flat-light.png (Hadi D
+17:42:15 DECIDE previous 1738 resp missing one wake only, claim allowed per OPS-LANE-TLDR do_not_pick_when >1 wake
+17:42:19 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1741 --side ravi --claim; echo LANE_WAKE_EXIT:$?
+17:43:06 step 5 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+17:43:16 step 6 RUN cat plans/hq/lane_tldr/Context/20261216-1738.session.log
+17:43:16 step 6 EXIT 0 session_id: ctx-worker-20261216-1738-233179
+17:43:27 DECIDE picked none exit 3: NONE claimable for ravi; TLDR MINIMAL, no claim
+17:43:27 step 7 RUN write plans/hq/lane_tldr/Context/20261216-1741.md
+17:43:39 step 7 EXIT 0 TLDR written
+17:43:39 step 8 RUN cat plans/AGENTS.md
+17:43:39 step 8 EXIT 0 Load first: plans/CONTEXT_HUB.md (the one shared map: where every branch, lane, beat file and source lives — https://github.com/hadi-nayebi/hadosh-production-co
+17:43:54 step 9 RUN python3 -c "import re,sys; t=open(\"plans/hq/lane_tldr/Context/20261216-1741.md\").read(); ok=t.startswith(\"[LANE TLDR\") and \"picked: none\" in t and \"claimed none\" in t and \"submitted none\" in t and \"commit: queued TLDR-1741\" in t and \"actions:\" in t; print(\"tldr-shape\",ok); sys.exit(0 if ok else 1)"
+17:43:54 step 9 EXIT 0 tldr-shape True
+17:43:59 step 10 RUN python3 plans/context/jobcommit.py TLDR-1741 "picked-none-exit3" --files plans/hq/lane_tldr/Context/20261216-1741.md plans/hq/lane_tldr/Context/20261216-1741.session.log --author ravi
+17:44:01 step 10 EXIT 0 2026-12-16 17:44:01 QUEUED TLDR-1741 catalog/done (rowless): picked-none-exit3 (2 files, depth 2)

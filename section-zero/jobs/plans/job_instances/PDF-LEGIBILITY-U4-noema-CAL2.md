@@ -102,8 +102,10 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U4-noema-CAL2
 type_version: 13
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'BLOCKED type-vs-input (Ravi-leg-1737): (1) fill says expected PASS but pinned min_caption_px 36 vs anchors'' own measured ~13.5 normalised makes every page fail by construction (V22 value is Hadi''s,
+  C172 pending); (2) panel_ids anchor-p<page> include pages where a balloon detector finds no white-balloon lettering (U2 p7-16: 0 balloons), and the type names no verdict for a caption-less anchor page (caption_px null forbids pass); (3) no deterministic render-cap-height tool: hand
+  measurement of 16-29 pages cannot fit kill_at 20. Release: Hadi V22 decision + type bump naming description-page handling + measurement script; then reactivate --change.'
 objective: 'LEGIBILITY anchor calibration unit-04 at v13 (queueR279 copy-mint of ravi CAL pins exactly; v13 font/width binding, banned default-sans set) (D31, r-1079): measure smallest hand-lettered balloon
   cap height per page on the Hadi-approved anchor PDF, measure_method render-cap-height, lettering_font raster-hand-lettered; expected verdict PASS recorded at mint; min_caption_px 36 raw 1080p, source
   STANDARDS.draft.json V22 label_min_px proposed (not Hadi-stamped); this is a measurement round: the verdict binds the measurement against that proposed pin, never a quality pass/fail of the approved unit;
@@ -242,7 +244,11 @@ history:
 - 2026-12-16T18:33:51+00:00 PENDING->HELD waiting plans/context/units/unit-04/APPROVED.md
 - 2026-12-16T18:34:08+00:00 HELD->CLAIMABLE anchor sources present in tree at pinned shas (local sync absence only)
 - 2026-12-16T22:38:12+00:00 CLAIMABLE->CLAIMED by Ravi-leg-1737
-held_since: '2026-12-16T18:33:51+00:00'
+- '2026-12-16T22:42:56+00:00 CLAIMED->BLOCKED BLOCKED type-vs-input (Ravi-leg-1737): (1) fill says expected PASS but pinned min_caption_px 36 vs anchors'' own measured ~13.5 normalised makes every page
+  fail by construction (V22 value is Hadi''s, C172 pending); (2) panel_ids anchor-p<page> include pages where a balloon detector finds no white-balloon lettering (U2 p7-16: 0 balloons), and the type names no verdict for a caption-less anchor page (caption_px null forbids pass); (3) no
+  deterministic render-cap-height tool: hand measurement of 16-29 pages cannot fit kill_at 20. Release: Hadi V22 decision + type bump naming description-page handling + measurement script; then reactivate
+  --change.'
+held_since: '2026-12-16T22:42:56+00:00'
 held_count: 1
 kill_at: '2026-12-16T22:58:12+00:00'
 ---
