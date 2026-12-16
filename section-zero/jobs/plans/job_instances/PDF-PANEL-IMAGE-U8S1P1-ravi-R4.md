@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U8S1P1-ravi-R4
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PANEL-IMAGE round 4 (star 4/5): panel P1 image for Unit 8 S1 from DONE PDF-SEG-DRAFT-U8S1-ravi-R5 draft (varied input, R3 was U7S1 P2), same canonical input both sides; ravi side minted CLAIMABLE
   by tldr0207 for Context lane pick, Noema mirrors'
@@ -133,8 +133,18 @@ history:
 - 2026-12-16T07:40:33+00:00 CLAIMABLE->CLAIMED by Context-0240
 - 2026-12-16T07:42:01+00:00 CLAIMED->RUNNING
 - 2026-12-16T07:42:01+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U8S1P1-ravi-R4/P1.png
+- 2026-12-16T07:48:26+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T07:48:26+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T07:50:33+00:00'
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U8S1P1-ravi-R4/P1.png
+reviewed_at: '2026-12-16T07:48:26+00:00'
+review_wait_minutes: 6.4
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'queueR164 cross-review: checks rerun exit 0 (dims 1920x1080, content, still-ext, prompt_sha+image_sha full match, provenance 5 keys, note PASS); sample 5/5: image in pixels = concept cluster
+    centre, many 3D arrows multiplying outward distinct ways, warm arrowheads, dark void, no text; sha256 38b988e3 = provenance image_sha'
+  at: '2026-12-16T07:48:26+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
