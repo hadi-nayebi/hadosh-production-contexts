@@ -1,0 +1,10 @@
+session_id: 10f58be0-c17e-4081-bb86-1b7da87516f9
+17:59:17 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-TLDR v11; read previous 1756 TLDR+resp
+17:59:17 step 1 EXIT 0 fetch 4313a5cce, previous paired
+17:59:24 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1758 --side ravi --claim
+17:59:48 step 2 EXIT 4 see wake output
+18:00:00 step 3 RUN write TLDR 20261216-1758.md picked none exit4
+18:00:00 DECIDE picked none per lane_wake exit 4, all candidates noema-side; review-instead not taken by worker
+18:00:00 step 3 EXIT 0 TLDR written
+18:00:09 step 4 RUN jobcommit TLDR-B1758 TLDR+session log
+18:00:09 step 4 EXIT 0 jobcommit queued TLDR-B1758
