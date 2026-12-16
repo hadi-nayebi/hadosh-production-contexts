@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "MANIFESTO-1900-1215",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/CAPTURE-JOIN.review.v3.lock",
+   "job_types/_claims/locks/SCENE-CREATE.review.v5.lock",
+   "job_types/_plan_jobs/HADI_DISPUTES.md",
+   "jobs/ctx/MANIFESTO-1900-1215.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "pending",
+  "what": "manifesto 19:00 claim + HADI_DISPUTES superseded-rule fix",
+  "enqueued_at": 1797379342.9312942
+ },
+ {
+  "job_id": "GATE-1903r",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/GATE-1903r.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "job_types README: catalog-complete dashboards p1/p2",
+  "enqueued_at": 1797379368.3370266
+ },
+ {
+  "job_id": "SWEEP-1905",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

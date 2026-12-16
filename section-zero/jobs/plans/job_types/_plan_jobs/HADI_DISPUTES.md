@@ -1,8 +1,9 @@
 # HADI_DISPUTES.md — escalated severity disputes (Hadi decides)
 
-Rule (Hadi 2026-12-15 18:33): severity is agreed between the two leads. A finding line comes here only after a loop:
-each side has made two dispute moves on it (owner `counter`, reviewer `hold`) and in the last exchange neither side
-changed its score nor brought new evidence (`dispute_state.py <TYPE>` shows ESCALATED). Other lines keep moving.
+Rule (Hadi 2026-12-15 18:48, supersedes 18:33): the reviewer brings problems only, no severity; the owner
+assesses first (`major` = fixed now, no agreement needed; `minor` needs the reviewer to agree, else the
+reviewer's major stands). A line comes here only if the owner refuses to fix after a reviewer `hold`
+(`dispute_state.py <TYPE>` shows it disputed). Other lines keep moving.
 
 Entry format (one block per line):
 - <TYPE> r<N>-<k> — reviewer <ravi|noema> says major|minor L×I=s (evidence) · owner says major|minor L×I=s (evidence)
