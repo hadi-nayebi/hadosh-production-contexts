@@ -11,16 +11,22 @@ Sources: Hadi 2026-12-11 21:29 (a beat/unit holds coexisting versions, each with
 - unit-level: `/unit/variants[]` in that unit's own file (the lock-guard in UNIT-FINAL100 already allows writes there after the 100 stamp);
 - video-level (e.g. the one music track): `/video/variants[]` in video.json.
 
+**The scene is the A/B unit; the beat is where the variation is defined** (Hadi 2026-12-15 21:35, supersedes the beat-span draft). Every change (words, take, caption, visual) is made in a beat, because the beat is where everything is defined at the atomic scale. Any beat variation automatically makes its containing scene the A/B unit: the fork opens at the scene's start and rejoins at the next scene. A variant may also change the beat count inside that scene: duplicate a beat, split one beat into a list of beats, or add one. The player draws the fork circles per scene.
+
 Shape of one set:
 
 ```
 { "set_id": "<AB-SPEC instance id>", "spec_ref": "<spec file>@<sha>", "hadi_ref": "<message id>",
-  "span": {"from_beat": "<beat id>", "to_beat": "<beat id>"},      // contiguous; rejoin = next beat
+  "scene_id": "<scene id>",          // the A/B unit; fork = scene start, rejoin = next scene
   "default": "base",
   "alts": [ { "id": "B", "label": "<short>",
-              "overrides": [ {"at": {"beat": "<beat id>", "path": "audio/take"}, "value": ...} ] } ],
+              "beats": [ "B057",                                  // unchanged base beat, by id
+                         {"id": "B058~B", "from": "B058", "overrides": {"audio/take": ...}},   // edited copy
+                         {"id": "B058~B.2", "new": {...}} ] } ],  // split or added beat
   "outcome": "open" | "keep-base" | "keep:<alt id>" | "sequence:<order>" }
 ```
+
+Each alternative is the scene's ordered beat list: a plain id reuses the base beat as is (base edits flow in), an object is an alternative beat that names its base (`from`) and stores only what differs, or a new beat. Alternative beat ids derive from the base id plus the alt id, so they never collide with base ids. Timing stays inside the scene: audio is the only stored time, the alternative's own takes set its length, and the next scene starts after whichever version played. Scenes and their ids never fork; beats inside a forked scene do.
 
 Why this and not a second file:
 - **One file per unit holds.** A whole-file fork copy (AB-FORK v4 today) is a second copy of the unit; it drifts the moment any base job edits outside the pointer. An override carries only what differs, so every base change flows into every alt automatically.
@@ -31,10 +37,10 @@ Why this and not a second file:
 **Refusals (checker rules, JSON-CHECK + UNIT-CREATE):**
 - two unit files with the same `unit.id`, or two video.json pointers to one unit id → refused, never read as A/B;
 - a variant set without `spec_ref` to a DONE AB-SPEC with `hadi_ref` → refused;
-- an override outside its set's span, or at an id that doesn't exist → refused;
+- an alternative beat whose `from` is not a beat of the set's scene, or at an id that doesn't exist → refused;
 - a file named like a version (`-v2`, `_alt`, `B.json`) is never read as a variant; only `/unit/variants` and `/video/variants` are.
 
-Structure does not fork: unit, scene and beat ids/containers are base only. An alternative that needs a different beat count is not A/B — it is a TX-AMEND unlock plus a base restructure.
+Structure: unit and scene ids/containers are base only. Inside a forked scene an alternative may hold a different number of beats (Hadi 21:35); refused: an alternative beat list that reaches outside its scene, two open sets on one scene, or an alt beat id equal to a base id.
 
 ## 2. A job's A/B role
 

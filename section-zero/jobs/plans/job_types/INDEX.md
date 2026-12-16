@@ -7,6 +7,7 @@ Do not edit by hand. Rebuild: `python3 build_index.py`. Check: `python3 build_in
 
 **By owner (writer):** Noema 52 · Ravi 46
 
+**Verdict now:** accept 86 · problems 9 · stale 3  ·  **Kind:** atomic 91 · composite 7
 **Verdict now:** accept 84 · problems 9 · stale 5  ·  **Kind:** atomic 91 · composite 7
 
 Verdict = latest review by the assigned reviewer: accept, problems, or stale (it reviewed an older version).
@@ -82,10 +83,10 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [AUD-EDIT](asset/AUD-EDIT.md) | Edit one audio asset: trim, bar-edit/loop (music only), loudness-match | Noema | Ravi | atomic | 7 | assets->assets | beat | 4 | accept (r6) | 1 |
 | [AUD-EAR-VERDICT](asset/AUD-EAR-VERDICT.md) | Final-run ear check of one beat's audio: keep or swap, never a hold | Ravi | Noema | atomic | 10 | review | beat | 7 | accept (r7) | 0 |
 | [IMG-GENERATE](asset/IMG-GENERATE.md) | Generate one image for one planned asset from the stable prompt | Ravi | Noema | atomic | 14 | PDF->assets | scene | 14 | accept (r12) | 4 |
-| [IMG-EDIT](asset/IMG-EDIT.md) | Edit one image: cutout, cleanup, or crop (one named operation) | Noema | Ravi | atomic | 7 | assets->assets | scene | 7 | stale (r7) | 2 |
+| [IMG-EDIT](asset/IMG-EDIT.md) | Edit one image: cutout, cleanup, or crop (one named operation) | Noema | Ravi | atomic | 7 | assets->assets | scene | 7 | accept (r8) | 2 |
 | [IMG-FIND](asset/IMG-FIND.md) | Find one licensed existing image for one planned asset | Ravi | Noema | atomic | 14 | PDF->assets | scene | 10 | accept (r11) | 0 |
 | [VID-BLENDER-RENDER](asset/VID-BLENDER-RENDER.md) | Render one approved Blender scene setup to a clip | Ravi | Noema | atomic | 12 | PDF->assets | scene | 9 | accept (r9) | 6 |
-| [VID-FIND](asset/VID-FIND.md) | Find and licence one footage clip | Noema | Ravi | atomic | 10 | PDF->assets | none | 7 | stale (r7) | 0 |
+| [VID-FIND](asset/VID-FIND.md) | Find and licence one footage clip | Noema | Ravi | atomic | 10 | PDF->assets | none | 7 | accept (r8) | 0 |
 | [VID-EDIT](asset/VID-EDIT.md) | Cut one video clip to the planned in/out and size | Ravi | Noema | atomic | 13 | PDF->assets | scene | 9 | accept (r10) | 1 |
 | [BL-MODEL](asset/BL-MODEL.md) | Model geometry of one object (no rig) | Noema | Ravi | atomic | 10 | PDF->assets | scene | 6 | accept (r8) | 1 |
 | [BL-MATERIAL](asset/BL-MATERIAL.md) | Surface material of one registered object | Noema | Ravi | atomic | 10 | PDF->assets | scene | 5 | accept (r7) | 1 |

@@ -1,0 +1,34 @@
+[
+ {
+  "job_id": "TLDR-2138m",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-897.md",
+   "job_types/_plan_jobs/AB_MODEL.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Hadi 21:35 scene = A/B unit: AB_MODEL \u00a71 + r-897",
+  "enqueued_at": 1797388610.3663898
+ },
+ {
+  "job_id": "SYNC-MERGE-2138",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]
