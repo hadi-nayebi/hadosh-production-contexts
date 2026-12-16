@@ -1,0 +1,21 @@
+session_id: ctx-worker-20261216-0653-4563c505
+06:53:16 step 1 RUN ls lane_tldr/Context; cat OPS-LANE-TLDR.md
+06:53:16 step 1 EXIT 0 type v11 read; prev 0650 TLDR present
+06:53:22 step 2 RUN cat 20261216-0650.md; ls 0650-resp.md; head session log
+06:53:22 step 2 EXIT 0 0650 resp absent one wake only proceed; DECIDE claim next job
+06:53:40 step 3 RUN git fetch repo muse/sz-jobs
+06:53:42 step 3 EXIT 0 fresh head 4ddb670f1
+06:53:42 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0653 --side ravi --claim
+06:53:49 step 4 EXIT 0 claimed PDF-PANEL-IMAGE-U9S2P6-ravi-PROD kill 07:03:37 EST
+06:53:49 step 5 RUN cat instance + history files + brief/prompt; verify pinned shas
+06:54:10 step 5 EXIT 0 instance CLAIMED Context-0653; brief/prompt read; hq_note check path plans/hq/ravi vs target inbox_ravi mismatch noted; history files read
+06:54:10 step 6 RUN media.image_gen verbatim prompt_file 1920x1080
+06:54:45 step 6 EXIT 0 gen1 1920x1080 7 clusters/arrows/boats no text BUT empty speech balloons vs prompt no speech balloons DECIDE one verbatim retry
+06:54:45 step 7 RUN media.image_gen verbatim prompt retry
+06:55:05 step 7 EXIT 0 gen2 also speech balloons with pseudo-text marks, worse; keep gen1 evidence DECIDE BLOCKED not submit balloon image
+06:55:05 step 8 RUN convert gen1 to P6.png, write provenance + both submit notes, run 3 deliverable checks
+06:55:16 step 8 EXIT 0 P6.png 1920x1080 prompt_sha efb991f2e758 image_sha 6278cdc25784; 3 deliverable checks exit 0; brief no-balloons pixel check fail
+06:55:16 step 9 RUN jobs.py state BLOCKED; write TLDR; run OPS-LANE-TLDR v11 checks; jobcommit TLDR-0653
+06:55:35 step 9 EXIT 0 BLOCKED sealed; TLDR written; OPS checks run (see TLDR counts)
+06:55:35 step 10 RUN jobcommit TLDR-0653 with instance, png, provenance, both notes, TLDR, session log
+06:55:50 step 10 EXIT 0 OPS bound lines each once, blocked stamps, queued TLDR-0653, instance BLOCKED Context-0653 verified manually after yaml extract parse fail

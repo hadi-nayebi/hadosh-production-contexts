@@ -1,0 +1,42 @@
+[
+ {
+  "job_id": "TLDR-0653",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0653-resp.session.log",
+   "hq/lane_tldr/Context/20261216-0653.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD/P6.png",
+   "job_instances/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD/P6.provenance.txt",
+   "jobs/ctx/TLDR-0653.md"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 0653 PDF-PANEL-IMAGE-U9S2P6 BLOCKED speech balloons evidence"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0653 blocked balloons",
+  "enqueued_at": 1797422153.5385118
+ },
+ {
+  "job_id": "SWEEP-0701",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U9S3P9-ravi-PROD-submit.md",
+   "hq/lane_tldr/Context/20261216-0656-resp.md",
+   "hq/team_ravi/context-20261216-0659__context__0659.md",
+   "hq/team_ravi/testb-20261216-0659__testb__0659.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 9 drifted text files"
+ }
+]

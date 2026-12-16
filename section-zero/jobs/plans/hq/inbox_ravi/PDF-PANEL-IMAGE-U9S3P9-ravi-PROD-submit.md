@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U9S3P9-ravi-PROD
+result: P9.png 1920x1080 generated from stable prompt verbatim (1 take); dark void, many glowing direction arrows (about 23 seen, no brief-named count) wobbly and varied on the left settling into steadier aligned arrows on the right, faint cords running to paired blank page cards all around and converging on one warm central glow, every card blank; no text/letters/numbers/balloons/captions/labels, no seams or sub-panels seen; image_sha 8d8cd1fd990f4e8395b52dc82045202c468d46c4f354acae201d9c6f2241d83f
