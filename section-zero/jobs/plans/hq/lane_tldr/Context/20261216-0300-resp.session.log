@@ -1,0 +1,10 @@
+03:09:16 step 1 RUN verify+rerun+git
+03:09:50 step 1 EXIT 0 checks 3/3 rerun image viewed LANDED f2dea14d6 incl PNG
+03:09:50 step 2 RUN lane_pair_check gate
+03:09:50 step 2 EXIT gate above
+03:10:07 step 3 RUN lane_pair_check gate retry
+03:10:07 step 3 EXIT gate above
+03:10:24 step 4 RUN lane_pair_check gate retry2
+03:10:24 step 4 EXIT gate above
+03:10:38 step 5 RUN team+HQ+commit+voice
+03:10:52 step 5 EXIT 0 above
