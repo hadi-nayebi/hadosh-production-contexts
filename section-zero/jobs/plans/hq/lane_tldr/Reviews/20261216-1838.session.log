@@ -1,0 +1,10 @@
+session_id: reviews1838-64655e007786
+RUN sync.py exit 0 head 0e89ff59e61e82d20efbef37041761a68f42c2c6 fetch 77 fetch_gate exit 0 catch-up syncset verified
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Reviews=reviewer exit 0
+RUN ls plans/hq/lane_tldr/Reviews remote tree exit 0 resp pairs 1728-1828 all present, block closed
+RUN fetch unit-06-storyboard-v4.pdf blob exit 0 sha-verified identical 8616944 bytes
+RUN lane_wake --lane Reviews --worker Reviews-1838 --side noema --claim exit 3 NONE claimable review-instead 3 SUBMITTED
+RUN file scan CLAIMABLE/SUBMITTED exit 0 claimable 0 submitted 3 (2 side:noema, 1 side:ravi)
+DECIDE exit 3 with 0 CLAIMABLE in files = picked none, no picker fault; submitted backlog to responding agent oldest first
+SKIP mint/side:ravi pick/own-production review/worker review of submitted (no claim path)
+RUN deliverable checks v11 (see TLDR checks line)
