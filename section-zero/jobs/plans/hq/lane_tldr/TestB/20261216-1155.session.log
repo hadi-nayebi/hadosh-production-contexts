@@ -1,0 +1,14 @@
+session_id: 86b093a1-38e7-418a-a2a4-7948306e4f41
+11:56:05 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md + previous TLDR 20261216-1152.md (resp exists)
+11:56:05 step 1 EXIT 0 type v11 read, prev resp present
+11:56:07 step 2 RUN git fetch muse/sz-jobs (repo mirror)
+11:56:07 step 2 EXIT 0 FETCH_HEAD 2b76d5395
+11:56:07 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1155 --side ravi --claim
+11:56:33 step 3 EXIT 3 NONE claimable, review instead PDF-ASSEMBLE-U10-ravi-R4
+11:56:33 DECIDE picked none MINIMAL per exit 3; worker does not claim review-instead
+11:56:33 step 4 RUN grep/cat previous picked-none TLDR 1149 for shape
+11:56:33 step 4 EXIT 0 shape confirmed
+11:56:33 step 5 RUN write TLDR 20261216-1155.md and OPS-LANE-TLDR deliverable-1 check
+11:56:33 step 5 EXIT 0 TLDR shape check pass
+11:56:33 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1155 ... --files TLDR session.log --author ravi
+11:56:38 step 6 EXIT 0 jobcommit queued TLDR-B1155 depth 8

@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-1154a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U10-noema-R4.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "cross-review stamp ASSEMBLE noema R3+R4 DONE (6/6,7/7 checks, panel_map identical)",
+  "enqueued_at": 1797440163.0710936
+ },
+ {
+  "job_id": "TLDR-1153",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1153-resp.md",
+   "hq/lane_tldr/Context/20261216-1153-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1153 accept",
+  "enqueued_at": 1797440171.5207307
+ },
+ {
+  "job_id": "TLDR-B1155",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1155.md",
+   "hq/lane_tldr/TestB/20261216-1155.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1155 picked none lane_wake exit 3",
+  "enqueued_at": 1797440193.7737815
+ }
+]

@@ -97,7 +97,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U10-noema-R4
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSEMBLE round 4 test on Unit 10 at v11: every segment SEG-IMAGE DONE (S1-S6, 25 panels P1-P25), segments.json DONE, score_source pin copied exactly from PDF-ASSEMBLE-U10-ravi-R4 fills per r-1048
   (same JSON+sha both sides, no fresh pdfscore run; v11 pin is the fix under test); same canonical input both sides, CLAIMABLE for lane pick, no hand run; minted queueR267 after R3 star 3'
@@ -209,10 +209,20 @@ history:
 - 2026-12-16T16:50:05+00:00 CLAIMABLE->CLAIMED by Forward-1148
 - 2026-12-16T16:51:45+00:00 CLAIMED->RUNNING
 - 2026-12-16T16:51:45+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-1148/repo/section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U10-noema-R4/unit-10.pdf
+- 2026-12-16T16:55:50+00:00 SUBMITTED->IN_REVIEW by ravi-main
+- 2026-12-16T16:55:50+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T17:10:05+00:00'
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 62f65827833bd8e095e4e09fc0c626d4cf5f1fc2eb2d9ae166dfe503254c1556
 seal_output: /home/hatch/workspace/forward-20261216-1148/repo/section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U10-noema-R4/unit-10.pdf
+reviewed_at: '2026-12-16T16:55:50+00:00'
+review_wait_minutes: 4.1
+review:
+  by: ravi-main
+  verdict: 'yes'
+  evidence: 'cross-review tldr1154: 7/7 checks exit 0 (pdf 8pp, sha 3e1e9fa9, coverage S1-S6/25 panels, scene-lines, panel-map, hq note, score_source pin 69aabfbd); panel_map byte-identical to ravi R4,
+    score pin identical, pdf_sha differs render metadata only; own 1.7m'
+  at: '2026-12-16T16:55:50+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
