@@ -1,0 +1,21 @@
+session_id: context-worker-20261216-0935-4b9816c3
+09:35:28 step 0 DECIDE stamp 0935; worker Part A only, no agent response/team/HQ posting; prev 0929 resp in progress (one wake, not >1)
+09:35:37 step 1 RUN cat OPS-LANE-TLDR v11 + prev 0929 TLDR; git fetch muse/sz-jobs
+09:35:37 step 1 EXIT 0 type v11 read, prev picked PDF-PANEL-IMAGE-U10S3P15, fetch ok
+09:35:37 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0935 --side ravi --claim
+09:35:58 step 2 EXIT 0 claimed PDF-PANEL-IMAGE-U10S5P20-ravi-PROD kill 09:45 EST
+09:35:58 step 3 RUN read history files + instance + brief/prompt
+09:36:23 step 3 EXIT 0 history+instance+brief read; P20 winding glowing families, phantom origins, boat+house echoes
+09:36:23 step 4 RUN media.image_gen verbatim prompt 1920x1080 attempt1
+09:37:11 step 4 EXIT 0 generated 1920x1080, viewed: winding path glowing families, phantom-origin axes at each, boat+house echoes, no text/collage
+09:37:11 step 5 RUN write provenance+submit note, run 3 deliverable checks
+09:37:24 step 5 EXIT 2 provenance+note written; jobs.py check needs --changed, running deliverable checks directly
+09:37:24 step 6 RUN 3 instance deliverable checks
+09:37:42 step 6 EXIT 0 d1 d2 d3 all exit 0
+09:37:42 step 7 RUN jobs.py seal PDF-PANEL-IMAGE-U10S5P20-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U10S5P20-ravi-PROD/P20.png
+09:37:57 step 7 EXIT 0 sealed SUBMITTED own 1.9
+09:37:57 step 8 RUN write TLDR + OPS-LANE-TLDR v11 deliverable checks
+09:38:28 step 8 EXIT 0 TLDR written, OPS-LANE-TLDR checks 2/2 total 5/5
+09:38:28 step 9 RUN jobcommit TLDR-0935 instance+png+provenance+note+TLDR+session log
+09:38:51 step 9 EXIT 0 queued TLDR-0935; session RUN count corrected 8->9 in TLDR before landing
+09:38:51 step 10 RUN requeue TLDR-0935 corrected TLDR+log

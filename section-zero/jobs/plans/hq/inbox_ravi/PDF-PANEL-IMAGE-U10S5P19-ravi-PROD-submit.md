@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U10S5P19-ravi-PROD
+result: P19.png 1920x1080 single full-frame dark void, one glowing global origin near centre with three bright arrows pointing out (pink, blue, green), highlighted gold boat direction with small boat running through scene, faint copies of origin drifting outward into dark; no readable text/letters/numbers/balloons/collage split/seam seen on viewing attempt 1; provenance prompt_sha b0127570a004 image_sha 7f6efe540612
