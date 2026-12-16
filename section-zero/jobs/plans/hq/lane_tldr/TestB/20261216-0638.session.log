@@ -1,0 +1,27 @@
+session_id: worker-testb-0638-1797421095-38218
+06:38:02 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md + ls lane TestB
+06:38:02 step 1 EXIT 0 OPS-LANE-TLDR v11 read; previous 0634 TLDR present, resp missing (one wake only, claim allowed)
+06:38:15 step 2 RUN cat 20261216-0634.md; ls 0634-resp
+06:38:15 step 2 EXIT 0 0634 picked PDF-PANEL-IMAGE-U6S4P8-ravi-PROD submitted, no resp yet
+06:38:20 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+06:38:29 step 3 EXIT 0 FETCH_HEAD 912b4f553
+06:38:29 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0638 --side ravi --claim
+06:38:41 step 4 EXIT 0 claimed PDF-PANEL-IMAGE-U6S4P10-ravi-PROD kill 11:48:35Z
+06:38:41 step 5 RUN read history files + instance + brief/prompt; verify pinned shas
+06:38:51 step 5 EXIT 0 history read; 4 pinned shas match git hash-object; brief/prompt read
+06:38:51 step 6 RUN media.image_gen prompt verbatim from P10.prompt.txt size 1920x1080
+06:38:51 DECIDE generate from prompt verbatim, no re-prompt, no text (skill)
+06:39:25 step 6 EXIT 0 webp 1920x1080 b492c518-aede-4ec5-be58-48c738db8d6e viewed: large warm arrow from origin lower left resolving into cluster of smaller fanning arrows, central average brightest same direction, small house upper right, dark, no text
+06:39:25 step 7 RUN convert webp to P10.png, write provenance + submit note
+06:39:30 step 7 EXIT 0 P10.png 1920x1080 image_sha 5be85f92e477 prompt_sha bc15dde36c30 provenance+submit written
+06:39:30 step 8 RUN instance deliverable checks (3) from front matter via yaml
+06:39:36 step 8 EXIT 0 instance deliverable checks 3/3
+06:39:36 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U6S4P10-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U6S4P10-ravi-PROD/P10.png
+06:39:50 step 9 EXIT 0 sealed SUBMITTED own 1.0 done 11:39:36Z
+06:39:50 DECIDE write TLDR checks 5/5 = 3 instance + 2 OPS-LANE-TLDR v11, commit queued TLDR-B0638, findings none
+06:39:50 step 10 RUN OPS-LANE-TLDR v11 deliverable checks for 20261216-0638.md
+06:39:56 step 10 EXIT 1 yaml parse broke on --- inside check string (my extraction, not TLDR); retry front matter by --- lines
+06:39:56 step 11 RUN OPS-LANE-TLDR v11 checks, front matter by --- lines
+06:40:02 step 11 EXIT 0 OPS-LANE-TLDR v11 checks 2/2; TLDR session RUN corrected to 13
+06:40:02 step 12 RUN python3 plans/context/jobcommit.py TLDR-B0638 --files instance.md P10.png P10.provenance.txt submit.md TLDR session.log --author ravi
+06:40:06 step 12 EXIT 0 QUEUED TLDR-B0638 (7 files, depth 31); queued is not landed
