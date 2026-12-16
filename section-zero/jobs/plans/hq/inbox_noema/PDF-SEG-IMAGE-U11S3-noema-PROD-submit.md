@@ -1,0 +1,2 @@
+instance: PDF-SEG-IMAGE-U11S3-noema-PROD
+result: pages.json placed P7,P8 on one page (panels_per_page 4), two balloons per panel lettered verbatim from draft with bold keywords one word / vessel / Same vessel / container, axis_labels [] for both panels, panel_images sha-bound to prompt and image bytes and provenance records; panels viewed: P7 boat and glowing word cards arrowing to a clay vessel, P8 glass containers holding the same water

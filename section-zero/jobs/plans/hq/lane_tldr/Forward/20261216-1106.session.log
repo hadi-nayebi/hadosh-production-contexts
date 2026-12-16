@@ -1,0 +1,14 @@
+session_id: worker-forward-1106-dff46eb1
+RUN sync.py head e3533c9e9dee017846042cb48789ebbf1ba5796e fetch 26 after fetch_gate exit 3 refused 50, narrowed Forward lane_tldr >=1054; five sync-set files present exit 0
+DECIDE OPS-LANE-TLDR v11 fresh (body v10), RESPOND v9, Forward builder max_claimed 1; previous 1100 TLDR resp missing one wake, named not blocking; 1054 pair closed accept; no open Forward CLAIMED instance
+RUN lane_wake --lane Forward --worker Forward-1106 --side noema --claim exit 6 picked PDF-SEG-IMAGE-U11S2-noema-PROD claim-commit path defect
+DECIDE verify remote before landing claim: remote CLAIMED by Execute-1104 claimed 16:06:26Z, guard refused push exit 2, collision void, local file restored from remote
+RUN resync head 1c523325fbeb5fb117a3b18e9d109558d938c304 fetch 7 exit 0; 1100 resp landed, pair closed accept
+RUN lane_wake --claim exit 6 picked PDF-SEG-IMAGE-U11S3-noema-PROD (PDF-SEG-IMAGE@v11) claimed 16:08:57Z kill 16:28:57Z, no INJECTED/HISTORY block printed
+RUN claim push guard remote CLAIMABLE exit 0 commit db1a4c167aaded1b19d837fdb2237be68ae03d58 readback byte-identical
+RUN source pins verify exit 0 draft 213ab0e6 P7 e37f5b5a P8 1133232d transcript c3276094 STANDARDS 903f9070; skill_sha f563cd7b pinned preserved
+DECIDE viewed P7 (boat, glowing word cards, arrow to clay vessel) and P8 (glass containers, same water) against draft balloons before sealing
+RUN pages.json written P7,P8 one page, 4 balloons verbatim bold one word/vessel/Same vessel/container, axis_labels [] both, panel_images prompt/image sha bound; submit note written
+RUN 4 instance deliverable checks verbatim exit 0 (panels_placed, page_count, lettering, hq_note)
+RUN jobs.py seal exit 0 SUBMITTED own 0.8 min done 16:09:43Z
+RUN OPS-LANE-TLDR v11 deliverable checks 2/2 exit 0; seal commit instance+pages.json+submit+TLDR+session log one commit

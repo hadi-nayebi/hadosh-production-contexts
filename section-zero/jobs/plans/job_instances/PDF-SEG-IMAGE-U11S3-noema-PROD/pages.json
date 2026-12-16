@@ -1,0 +1,61 @@
+{
+  "segment": "S3",
+  "panel_ids": [
+    "P7",
+    "P8"
+  ],
+  "panel_count": 2,
+  "panel_images": [
+    {
+      "panel_id": "P7",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S3P7-noema-PROD/P7.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S3P7-noema-PROD/P7.provenance.txt",
+      "prompt_sha": "ad4e2f5817a4c954190fa152093cf2900c8ae03a6c0288f57bfece84bb395c40",
+      "image_sha": "75ddf0c328a2a2844e474d5797cd1491d0a9b18c22ddbe50a7c3b39704cce238"
+    },
+    {
+      "panel_id": "P8",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S3P8-noema-PROD/P8.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S3P8-noema-PROD/P8.provenance.txt",
+      "prompt_sha": "0236077cd0960ed65a3434f7f47e44e6914b03ec8022481e159014c55aa23219",
+      "image_sha": "f9900cad3b8765a89366851d7ca147a3cb38925ba9da2eaf14029e356cef03fa"
+    }
+  ],
+  "pages": [
+    {
+      "panel_ids": [
+        "P7",
+        "P8"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P7",
+          "lettering": "Now change **one word**."
+        },
+        {
+          "panel_id": "P7",
+          "lettering": "A **vessel** made to store water."
+        },
+        {
+          "panel_id": "P8",
+          "lettering": "**Same vessel**, same water."
+        },
+        {
+          "panel_id": "P8",
+          "lettering": "Now we're describing a **container**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P7",
+          "labels": []
+        },
+        {
+          "panel_id": "P8",
+          "labels": []
+        }
+      ]
+    }
+  ],
+  "silent_panel_ids": []
+}
