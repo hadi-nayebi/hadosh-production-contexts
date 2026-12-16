@@ -302,6 +302,21 @@ def mint(tid, fill):
         li = src.get("lead_inbox")
         if li and "/" in str(li):
             raise SystemExit(f"mint {tid}: lead_inbox '{li}' must be a bare inbox name, not a path")
+    # r-984 F1 (queueR191): a fill naming a standards key must equal the
+    # standards value — SEG-IMAGE R2 minted ppp=2 against V7 panels_per_page=4
+    # on one side and 4 on the other, same round, two sources. Standards are
+    # the one source; a differing fill refuses at mint, never seals.
+    for cand in (os.environ.get("SZ_STANDARDS"), "plans/context/STANDARDS.draft.json"):
+        if cand and os.path.exists(cand):
+            try: std = json.load(open(cand))
+            except Exception: break
+            entries = std if isinstance(std, list) else [e for g in std.values() if isinstance(g, list) for e in g] if isinstance(std, dict) else []
+            kv = {e["key"]: e["value"] for e in entries if isinstance(e, dict) and "key" in e and "value" in e}
+            for src in (fill, fill.get("resolve") or {}):
+                for k, v in src.items():
+                    if k in kv and v != kv[k]:
+                        raise SystemExit(f"mint {tid}: fill {k}={v!r} differs from standards {k}={kv[k]!r} — standards are the one source (r-984 F1)")
+            break
     if tfm.get("subgroup", "").startswith("containers") is False and tfm.get("kind") == "atomic" and not (fill.get("target_paths") or fill.get("may_create_paths")) and any(f.endswith(".json") for f in fill["target_files"]):
         raise SystemExit(f"mint {tid}: JSON target without target_paths/may_create_paths")
     fm = dict(tfm)
@@ -683,6 +698,14 @@ def selftest():
     for bad in ("~/repo", "../../other", "/home/x/repo"):
         ok += expect_fail(mint, "T-PH", dict(base, instance_id="GR-BAD", resolve={"git_root": bad}))
     mint("T-PH", dict(base, instance_id="GR-OK", resolve={"git_root": ".", "unit file": "u.json", "video config": os.path.join(d, "v.json")})); ok += 1
+    # r-984 F1: standards-key fill must equal standards value
+    os.makedirs(os.path.join(d, "plans", "context"), exist_ok=True)
+    json.dump([{"id": "V7", "key": "panels_per_page", "value": 4}], open(os.path.join(d, "plans", "context", "STANDARDS.draft.json"), "w"))
+    _cwd2 = os.getcwd(); os.chdir(d)
+    try:
+        ok += expect_fail(mint, "T-PH", dict(base, instance_id="PPP-BAD", resolve={"panels_per_page": 2, "unit file": "u.json", "video config": os.path.join(d, "v.json")}))
+        mint("T-PH", dict(base, instance_id="PPP-OK", resolve={"panels_per_page": 4, "unit file": "u.json", "video config": os.path.join(d, "v.json")})); ok += 1
+    finally: os.chdir(_cwd2)
     ok += quoting_selftest(d, base)
     # SCENE-FILL r4 / UNIT-AUDIO-FEEL r6: duplicate JSON/YAML, bool diff
     json.dump({"beats": [{"text": "b", "audio": 1}]}, open(os.path.join(bd, "u.json"), "w"))

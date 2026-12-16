@@ -97,7 +97,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U9S1-ravi-R3
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-IMAGE test round 3 varied segment U9S1: place panels P1-P4 and letter balloons from DONE PDF-SEG-DRAFT-U9S1-ravi-CONF draft + DONE canonical panel images (P1 ravi R5, P2 ravi CONF-R,
   P3 ravi R6, P4 ravi R7), same canonical input both sides; ravi side minted ahead by queueR186 in one commit both sides (no union merge)'
@@ -153,10 +153,19 @@ history:
 - 2026-12-16T09:23:12+00:00 CLAIMABLE->CLAIMED by TestB-0422
 - 2026-12-16T09:24:22+00:00 CLAIMED->RUNNING
 - 2026-12-16T09:24:22+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/pages.json
+- 2026-12-16T09:35:42+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T09:35:42+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T09:43:12+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
 seal_output: /home/hatch/workspace/section-zero/polish/pages.json
+reviewed_at: '2026-12-16T09:35:42+00:00'
+review_wait_minutes: 11.3
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: queueR191 checks 4/4 exit 0 verbatim, sample 5 claims 0 wrong, P1-P4 once in order
+  at: '2026-12-16T09:35:42+00:00'
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

@@ -96,7 +96,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U8S1-ravi-R2
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-IMAGE test round 2 (varied input U8S1 vs R1 U7S1): place panels P1+P2 and letter balloons for Unit 8 S1 from DONE PDF-SEG-DRAFT-U8S1-ravi-R5 draft + DONE panel images P1 ravi-R4 / P2
   ravi-PROD (P2 DONE both sides 04:05), same canonical input both sides; ravi side CLAIMABLE for Context/TestB lane'
@@ -160,10 +160,19 @@ history:
 - 2026-12-16T09:08:25+00:00 CLAIMABLE->CLAIMED by TestB-0407
 - 2026-12-16T09:20:03+00:00 CLAIMED->RUNNING
 - 2026-12-16T09:20:03+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U8S1-ravi-R2/pages.json
+- 2026-12-16T09:35:42+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T09:35:42+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T09:28:25+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U8S1-ravi-R2/pages.json
+reviewed_at: '2026-12-16T09:35:42+00:00'
+review_wait_minutes: 15.7
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: queueR191 checks 4/4 exit 0 verbatim, sample 5 claims 0 wrong vs draft/transcript, pages byte-compare noema side
+  at: '2026-12-16T09:35:42+00:00'
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start
