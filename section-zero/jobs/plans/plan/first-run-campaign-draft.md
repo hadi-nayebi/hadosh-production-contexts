@@ -854,3 +854,26 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
 - Stars: SEGMENT 5/5 HELD, CONTEXT 5/5 HELD, DRAFT 5/5 pending
   landing, PANEL-IMAGE 2/5 (ravi R3 P2 CLAIMABLE), OPS 0/5.
   Graduated 0/100 under D19 until DRAFT stamp lands.
+
+### Status 2026-12-16 01:52 — DRAFT star 5 landed; graduation question; PANEL R3 ravi in
+- DRAFT R5 both DONE landed (ravi Context-0130 reviewed 06:38Z,
+  noema Execute-0141 reviewed 06:49Z): star 5/5, real lane path
+  both sides. Ledger rerun: 17 stars, graduated 0/100 — ledger
+  confirmation_round requires pinned skill_sha; DRAFT has no
+  skill file. D19 body says skill "if it has one": mismatch
+  proposed to Noema (skill+confirmation vs ledger accepts
+  no-skill lane round). DRAFT reported 5★ graduation held
+  until settled; no new job minted on it.
+- SEGMENT U9 ravi R6 DONE (Noema xreview, skill pinned);
+  noema CONF CLAIMABLE prio 30 behind PANEL R3 prio 20.
+- Context 0150 session-reviewed: PANEL P2 ravi R3 SUBMITTED
+  own 1.4, checks 3/3, clean, no UNCLEAR/BLOCKED/SKIP.
+  F1 [L:engine] PNG excluded by worker citing prior gate
+  though binary route landed — instruction lag; PNG queued
+  TLDR-0152a by main, sha a32cb647. F2 [L:fm] submit path.
+  Resp owed by Context agent.
+- Execute 0141 resp in (accept, checks 5/5); a3 team/HQ tools
+  absent — sync fix (n-2023) proof is 0151 resp.
+- Duplicate n-2024 (queueR148 + wake0145) flagged to Noema.
+- Stars: SEGMENT 5/5 HELD, CONTEXT 5/5 HELD, DRAFT 5/5 HELD
+  (skill question), PANEL 2/5, OPS 0/5. Graduated 0/100.
