@@ -14,7 +14,8 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
 3. Duplicate inbox id at landing (queueR158, wake0218 proposal): a NEW
    numeric note whose id already exists in the tree under another slug is
    refused — pairing alone cannot stop two streams allocating from one
-   head; the second landing must re-allocate. Existing path exempt.
+   head; the second landing must re-allocate. Existing path exempt. wake0223: intra-manifest twins,
+   leading-zero and uppercase spellings of the same id also refused.
 4. Owner resp overwrite: _reviews/<TYPE>-<owner>-resp<N>.md is create-only.
    Resp scores were overwritten between streams (r-865: JSON-CHECK major12/9
    -> minor6/6), making the dispute record unstable. A resp path already in
@@ -33,8 +34,8 @@ import json, re, sys
 RESP_RX = re.compile(r"(^|/)job_types/_reviews/[^/]+-(noema|ravi)-resp\d+\.md$")
 # queueR152: alloc lock path is a pure function of lead+id; create-only like
 # resp, so two streams allocating the same id from one head collide here.
-ALLOC_RX = re.compile(r"(^|/)hq/inbox_(noema|ravi)/_alloc/([nr])-(\d+)\.lock$")
-NOTE_RX = re.compile(r"(^|/)hq/inbox_(noema|ravi)/([nr])-(\d+)(-[^/]*)?\.md$")
+ALLOC_RX = re.compile(r"(^|/)hq/inbox_(noema|ravi)/_alloc/([nr])-(\d+)\.lock$", re.I)
+NOTE_RX = re.compile(r"(^|/)hq/inbox_(noema|ravi)/([nr])-(\d+)(-[^/]*)?\.md$", re.I)
 
 def validate(paths, existing=None):
     errs = []
@@ -61,10 +62,11 @@ def validate(paths, existing=None):
         m = NOTE_RX.search(p)
         if m and (existing is None or p not in existing):
             lead, pre, num = m.group(2), m.group(3), m.group(4)
-            if existing:
-                twin = [q for q in existing if q != p and NOTE_RX.search(q)
-                        and NOTE_RX.search(q).group(2) == lead
-                        and NOTE_RX.search(q).group(4) == num]
+            pool = (existing or set()) | pathset
+            if pool:
+                twin = [q for q in pool if q != p and NOTE_RX.search(q)
+                        and NOTE_RX.search(q).group(2).lower() == lead.lower()
+                        and int(NOTE_RX.search(q).group(4)) == int(num)]
                 if twin:
                     errs.append(f"duplicate inbox id already in tree (re-allocate): {p} collides {sorted(twin)[0]}")
             lock = p.rsplit("/", 1)[0] + f"/_alloc/{pre}-{num}.lock"
@@ -74,7 +76,7 @@ def validate(paths, existing=None):
         if m:
             lead, pre, num = m.group(2), m.group(3), m.group(4)
             if not any(NOTE_RX.search(q) and NOTE_RX.search(q).group(2) == lead
-                       and NOTE_RX.search(q).group(4) == num for q in pathset):
+                       and int(NOTE_RX.search(q).group(4)) == int(num) for q in pathset):
                 errs.append(f"alloc lock without its inbox note in same manifest (pairing, queueR156): {p}")
     return errs
 
@@ -114,7 +116,14 @@ def selftest():
     assert validate([note], {note}) == []; ok += 1             # same path exempt (again)
     other = "section-zero/jobs/plans/hq/inbox_ravi/r-2028-y.md"
     assert validate([note, lock], {other}) == []; ok += 1      # other lead same num ok
-    print(f"batch_gate selftest {ok}/20 PASS"); return 0
+    twin2 = "section-zero/jobs/plans/hq/inbox_noema/n-2028-z.md"
+    assert validate([note, twin2, lock], set()); ok += 1       # intra-manifest twin refused (wake0223)
+    lz = "section-zero/jobs/plans/hq/inbox_noema/n-02028-x.md"
+    lzlock = "section-zero/jobs/plans/hq/inbox_noema/_alloc/n-02028.lock"
+    assert validate([lz, lzlock], {twin}); ok += 1            # leading-zero twin refused (wake0223)
+    up = "section-zero/jobs/plans/hq/inbox_noema/N-2028-x.md"
+    assert validate([up], {twin}); ok += 1                     # uppercase twin refused (wake0223)
+    print(f"batch_gate selftest {ok}/23 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
