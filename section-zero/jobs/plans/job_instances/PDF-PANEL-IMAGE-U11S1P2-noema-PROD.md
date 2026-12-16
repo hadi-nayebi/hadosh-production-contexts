@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U11S1P2-noema-PROD
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: PANEL-IMAGE production panel P2 image for Unit 11 S1 from DONE PDF-SEG-DRAFT-U11S1-ravi-PROD draft; graduated type, odd-unit Noema scope, mint-ahead by queueR200 (lanes x2 depth) so Execute/Forward
   never idle picked-none; CLAIMABLE for lane pick, not a star round, no hand run
@@ -108,10 +108,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Execute-0624
+claimed_at: '2026-12-16T11:25:08+00:00'
+done_at: '2026-12-16T11:26:21+00:00'
+own_minutes: 1.2
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -121,7 +121,11 @@ priority: 31
 history:
 - 2026-12-16T11:14:02+00:00 PLANNED->PENDING minted
 - 2026-12-16T11:14:07+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T11:25:08+00:00 CLAIMABLE->CLAIMED by Execute-0624
+- 2026-12-16T11:26:21+00:00 CLAIMED->RUNNING
+- 2026-12-16T11:26:21+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-0624/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U11S1P2-noema-PROD/P2.png
+kill_at: '2026-12-16T11:35:08+00:00'
+seal_output: /home/hatch/workspace/lane-execute-0624/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U11S1P2-noema-PROD/P2.png
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

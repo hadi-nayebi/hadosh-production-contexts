@@ -1,0 +1,12 @@
+session_id: execute-0628-1b2e7af6ad3d4aba
+RUN cp lane-execute-0624/repo to lane-execute-0628/repo exit 1 ownership-preserve only, files copied
+RUN sync.py GET git/ref/heads/muse/sz-jobs exit 3 RATE LIMIT HARD STOP 403, no retry, fresh head unverified
+BLOCKED GitHub 403 on sync head read; hard stop, no further GitHub calls, no commit attempted
+RUN read local OPS-LANE-TLDR v11 + OPS-LANE-RESPOND v9 + lanes.noema.yaml Execute=builder exit 0
+RUN ls lane_tldr/Execute exit 0: 0616.md and 0624.md present locally, no 0616-resp.md, no 0624-resp.md; 0624 findings record its own commit blocked by GitHub 403 and files local-only not landed
+DECIDE missing resp for more than one wake (0616, then 0624) per OPS-LANE-TLDR v11 do_not_pick_when: MINIMAL, claim nothing; also fresh state unverified due 403
+RUN verify five sync-set files present locally exit 0 (hq_append.py, clock.py, HQ.json, LESSONS.md, team_post.py)
+RUN write TLDR 20261216-0628.md + session log exit 0
+RUN OPS-LANE-TLDR v11 deliverable checks report_file plans/hq/lane_tldr/Execute/20261216-0628.md lane Execute (exit recorded below in stdout)
+SKIP lane_wake --claim: barred by missing-resp rule and unverified head
+SKIP commit/push: GitHub 403 hard stop this wake

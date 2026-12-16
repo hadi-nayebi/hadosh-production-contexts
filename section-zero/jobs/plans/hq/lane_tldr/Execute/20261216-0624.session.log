@@ -1,0 +1,19 @@
+session_id: execute-0624-3755904651f8e770
+RUN cp -a lane-execute-0616/repo to lane-execute-0624/repo exit 0
+RUN sync.py head 2ec3128d664e33d950e7f3f0935b81270a39f0f2 fetch 4 changed-only exit 0; five sync-set files present, team_post PLANS relative
+RUN read OPS-LANE-TLDR v11 + OPS-LANE-RESPOND v9 + lanes.noema.yaml Execute=builder + prev 0616 TLDR (no resp at head) exit 0
+DECIDE body said v10, fresh type v11 governs, name v11 in TLDR; 0616 resp missing one wake only, pick allowed with absence named
+RUN grep CLAIMABLE noema + P1 claimed_by Forward-0615 at head + HQ.json json.load exit 1 invalid line 8104
+DECIDE duplicate-claim collision on P1 and invalid HQ.json are findings for agent routing, not worker repairs; proceed with next CLAIMABLE
+RUN lane_wake.py --lane Execute --worker Execute-0624 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U11S1P2-noema-PROD kill_at 2026-12-16T11:35:08+00:00 standards transcript,visual injected whole
+RUN read claimed instance front matter + type body exit 0; P2 brief/prompt absent locally in narrow sync
+RUN fetch_sources.py exit 0 fetched briefs/P2.txt briefs/P2.prompt.txt blob shas match pinned source shas cc1989cd/a0b03a8b, draft f60ba029 already local
+RUN read brief/prompt/draft P2 record + HISTORY files U11S1P1/U6S1P2 + 0428 TLDR/session log + 0616 TLDR exit 0
+RUN media.image_gen 1920x1080 from P2.prompt.txt content exit 0 seed_or_id 4bb99eab-7ae7-4944-97b5-26d738525c93; viewed pixels no readable text, two pieces join bright point left, five tokens right each own arrow
+RUN convert webp to P2.png + write P2.provenance.txt + submit note exit 0 image_sha 81d1a709bad06fa2b197ce3a4b4756c2f288ecedee80a774d32723ac353c6836 prompt_sha e58e5b30182f158c712b12abd9b047690ace6af12615af9791dc92d08fe0abf5
+RUN deliverable check 1 dims/content/still-ext exit 0; check 2 jq/record-sha-full x2/provenance/awk x2 exit 0; check 3 container note exit 0
+RUN jobs.py seal PDF-PANEL-IMAGE-U11S1P2-noema-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U11S1P2-noema-PROD/P2.png exit 0 lifecycle SUBMITTED own 1.2
+RUN write TLDR 20261216-0624.md + session log exit 0
+RUN OPS-LANE-TLDR v11 deliverable checks report_file plans/hq/lane_tldr/Execute/20261216-0624.md lane Execute (see push log)
+RUN pre-push head check GET git/ref exit 403 API rate limit exceeded 2026-12-16T11:28:15Z
+BLOCKED commit not attempted after 403 hard stop; 6 files local only in lane-execute-0624/repo, queued TLDR-0624 not landed, push+readback owed by agent/lead when budget returns
