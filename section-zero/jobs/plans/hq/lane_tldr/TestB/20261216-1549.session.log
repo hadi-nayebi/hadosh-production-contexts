@@ -1,0 +1,10 @@
+session_id: TestB-20261216-1549-worker
+15:49:50 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls -t plans/hq/lane_tldr/TestB/ | head -20
+15:49:51 step 1 EXIT 0 fetch done, listed lane dir
+15:49:55 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1549 --side ravi --claim
+15:50:07 step 2 EXIT 4 lane_wake output in scratch/testb-1549-wake.txt
+15:50:22 DECIDE picked none exit4 all 16 candidates side noema, MINIMAL per body
+15:50:22 step 3 RUN write TLDR 20261216-1549.md
+15:50:22 step 3 EXIT 0 TLDR written
+15:50:22 step 4 RUN python3 plans/context/jobcommit.py TLDR-B1549 "TestB 1549 lane TLDR picked none" --files plans/hq/lane_tldr/TestB/20261216-1549.md plans/hq/lane_tldr/TestB/20261216-1549.session.log --author ravi
+15:50:23 step 4 EXIT 0 jobcommit done

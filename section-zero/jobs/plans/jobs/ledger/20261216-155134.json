@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-B1549",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1549.md",
+   "hq/lane_tldr/TestB/20261216-1549.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1549 lane TLDR picked none",
+  "enqueued_at": 1797454223.1642566
+ },
+ {
+  "job_id": "TLDR-1550",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1550.md",
+   "hq/lane_tldr/Context/20261216-1550.session.log",
+   "hq/lane_tldr/TestB/20261216-1549-resp.md",
+   "hq/lane_tldr/TestB/20261216-1549-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1549 idle"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1550 picked none exit5 own live ASSET-PLAN-U4-ravi-R14",
+  "enqueued_at": 1797454246.6694682
+ },
+ {
+  "job_id": "MAIN-1550n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1175.lock",
+   "hq/inbox_ravi/r-1175.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1547 to Noema",
+  "enqueued_at": 1797454271.2897692
+ },
+ {
+  "job_id": "SWEEP-1551",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1547-resp.md",
+   "hq/team_ravi/context-20261216-1548__context__1548.md",
+   "hq/team_ravi/production-20261216-1548__production__1548.md",
+   "hq/team_ravi/testb-20261216-1548__testb__1548.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
