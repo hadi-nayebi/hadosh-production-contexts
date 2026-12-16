@@ -85,7 +85,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-noema-R1
 type_version: 9
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY round 1 test on Unit 10 assembled PDF (PDF-ASSEMBLE-U10-ravi-R4 DONE, 25 panels S1-S6) at v9 (pdf_sha256 fill rename, mint pin-form gate): phone-size legibility checklist bound to
   record pdf_sha; D26 second test slot (r-1053/r-1054, n-2184 view: LEGIBILITY ready today, SCENE/BEAT producerless); ravi side copies these canonical pins exactly; CLAIMABLE for lane pick, no hand run;
@@ -203,6 +203,7 @@ history:
   naming that fix'
 - '2026-12-16T17:37:27+00:00 BLOCKED->CLAIMABLE attempt 1: landed missing .files/panel_ids.txt (mint defect queueR271: check reads it, target_files omitted it); worker checklist/render/note already in tree,
   reseal only'
+- 2026-12-16T18:12:59+00:00 CLAIMABLE->CLAIMED by Forward-1309
 held_since: '2026-12-16T17:34:09+00:00'
 attempt_history:
 - id: PDF-LEGIBILITY-U10-noema-R1
@@ -212,9 +213,9 @@ attempt_history:
   cause: 'landed missing .files/panel_ids.txt (mint defect queueR271: check reads it, target_files omitted it); worker checklist/render/note already in tree, reseal only'
 changes:
 - 'landed missing .files/panel_ids.txt (mint defect queueR271: check reads it, target_files omitted it); worker checklist/render/note already in tree, reseal only'
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: Forward-1309
+claimed_at: '2026-12-16T18:12:59+00:00'
+kill_at: '2026-12-16T18:22:59+00:00'
 chain_strikes: 0
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
