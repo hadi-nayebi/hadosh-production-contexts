@@ -1,0 +1,22 @@
+session_id: worker-testb-20261216-0913-3a056d979720
+09:15:56 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/hq/lane_tldr/TestB/ && head -n 200 plans/job_types/ops/OPS-LANE-TLDR.md
+09:15:56 step 1 EXIT 0 OPS-LANE-TLDR v11 read; latest TLDRs 0907 and 0911 have no -resp locally, latest resp 0904
+09:16:00 step 2 RUN cat plans/hq/lane_tldr/TestB/20261216-0911.md; cat plans/hq/lane_tldr/TestB/20261216-0907.md
+09:16:00 step 2 EXIT 0 both prior wakes MINIMAL picked-none gated by unanswered previous TLDRs under do_not_pick_when
+09:16:18 step 3 RUN mkdir -p plans/hq/lane_tldr/TestB ~/workspace/scratch && python3 -c uuid fragment
+09:16:18 step 3 EXIT 0 worker session fragment 3a056d979720
+DECIDE verify fresh git for 0907/0911 resp before deciding claim, per OPS-LANE-TLDR v11 do_not_pick_when (unanswered >1 wake = MINIMAL, claim nothing)
+09:16:49 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD && git ls-tree --name-only FETCH_HEAD section-zero/jobs/plans/hq/lane_tldr/TestB/ | grep -E "0907|0911|0913" ; ls plans/hq/lane_tldr/TestB/*0907* plans/hq/lane_tldr/TestB/*0911* 2>/dev/null
+09:17:07 step 4 EXIT 0 fresh muse/sz-jobs c526d5901 has 0907/0911 TLDR+log, no -resp for either
+09:17:07 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0913 --side ravi --top
+09:17:19 step 5 EXIT 2 --top needs argument
+09:17:19 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0913 --side ravi --top 3
+09:17:51 step 6 EXIT 0 NEXT PDF-PANEL-IMAGE-U8S4P8-ravi-PROD claimable; lane gated by respond lag not mint starvation
+DECIDE picked none MINIMAL per OPS-LANE-TLDR v11 do_not_pick_when, claim nothing, SKIP claim step
+SKIP claim --claim gated by unanswered 0907/0911 for more than one wake
+09:18:21 step 7 RUN write plans/hq/lane_tldr/TestB/20261216-0913.md MINIMAL picked-none TLDR
+09:18:21 step 7 EXIT 0 TLDR written
+09:18:21 step 8 RUN python3 shape check picked-none stamps/checks/commit/worker_session/actions on 20261216-0913.md
+09:18:30 step 8 EXIT 0 shape ok
+09:18:30 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0913 "TestB 0913 MINIMAL picked none respond-lag gate" --files plans/hq/lane_tldr/TestB/20261216-0913.md plans/hq/lane_tldr/TestB/20261216-0913.session.log --author ravi
+09:18:52 step 9 EXIT 0 QUEUED TLDR-B0913 catalog/done (rowless) 2 files depth 1

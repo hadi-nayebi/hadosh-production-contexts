@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-B0913",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0913.md",
+   "hq/lane_tldr/TestB/20261216-0913.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0913 MINIMAL picked none respond-lag gate",
+  "enqueued_at": 1797430711.1241448
+ },
+ {
+  "job_id": "TLDR-0917",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0907-resp.md",
+   "hq/lane_tldr/TestB/20261216-0907-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0907 gate",
+  "enqueued_at": 1797430741.8695157
+ },
+ {
+  "job_id": "SWEEP-0919",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U10S3P14-ravi-PROD-submit.md",
+   "hq/team_ravi/testb-20261216-0917__testb__0917.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]
