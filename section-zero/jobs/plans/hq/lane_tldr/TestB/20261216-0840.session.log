@@ -1,0 +1,30 @@
+session_id: worker-testb-0840-1e0cccdcfe22
+08:41:13 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs; read OPS-LANE-TLDR v11 + prev 0838 TLDR/resp
+08:41:14 step 1 EXIT 0 fresh fetch; prev 0838 resp present
+08:41:20 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0840 --side ravi --claim
+08:41:28 step 2 EXIT 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none INJECTED: instance(PDF-PANEL-IMAGE-U8S4P9-ravi-PROD) · layer(worker) · history(3 lines) ...
+08:41:37 step 3 RUN cat history files + instance + brief + prompt
+08:41:37 step 3 EXIT 0 562 lines
+08:42:01 step 4 RUN inspect instance fills + 0831/0835 TLDR/resp + later + P7/U6S3P6 status
+08:42:01 step 4 EXIT 0 CLAIMED TestB-0840 skill 46c73644e413, P9 brief three parallel arrows
+08:42:01 step 5 RUN sha256sum sources + cat prior provenance P6
+08:42:01 step 5 EXIT 0 sources checked
+08:42:07 step 6 RUN media.image_gen prompt verbatim P9.prompt.txt size 1920x1080 attempt 1
+08:42:07 DECIDE sources match pinned shas; generate verbatim, view before seal, count 3 arrows, reject collage split/human figures
+08:42:26 step 6 EXIT 0 generated 1920x1080 webp id 12240034-d73f-4385-b437-b78159ccd543
+08:42:26 step 7 RUN convert webp to P9.png + identify
+08:42:28 step 7 EXIT 0 P9.png written
+08:42:55 step 8 RUN view P9.png + write provenance + submit note
+08:42:55 step 8 EXIT 0 viewed attempt1 exactly 3 arrows, provenance+note written
+08:43:01 step 9 RUN instance deliverable checks (3) extracted from front matter
+08:43:05 step 9 EXIT 0 instance checks
+08:43:13 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U8S4P9-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U8S4P9-ravi-PROD/P9.png
+08:43:13 step 10 EXIT 0 seal
+08:43:30 step 11 RUN OPS-LANE-TLDR v11 deliverable checks (2) on TLDR
+08:43:30 step 11 EXIT 1 OPS checks
+08:43:49 DECIDE step11 parser split on --- inside check; rerun with line-delimiter front matter
+08:43:49 step 11 EXIT 0 OPS checks rerun (first attempt parser error, not check failure)
+08:44:02 step 12 RUN python3 plans/context/jobcommit.py TLDR-B0840 TestB 0840 PDF-PANEL-IMAGE-U8S4P9-ravi-PROD submitted P9 --files instance P9.png provenance submit TLDR session --author ravi
+08:44:02 step 12 EXIT 29 jobcommit TLDR-B0840
+08:44:22 DECIDE step12 refusal was truncated multibyte in session log head-cut; fixed byte, retry same commit
+08:44:23 step 12 EXIT 0 jobcommit TLDR-B0840 retry

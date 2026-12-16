@@ -1,0 +1,82 @@
+{
+  "segment": "S2",
+  "panel_ids": [
+    "P3",
+    "P4",
+    "P5"
+  ],
+  "panel_count": 3,
+  "panel_images": [
+    {
+      "panel_id": "P3",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-PROD/P3.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-PROD/P3.provenance.txt",
+      "prompt_sha": "37b87300210ff0c1cbe9a3181587eb638faa80b450acec261f1496997e524856",
+      "image_sha": "50e0952419b906b6f3597e6e71b5717fc446bf39f91f132e804767d30f354596"
+    },
+    {
+      "panel_id": "P4",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U6S2P4-ravi-PROD/P4.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U6S2P4-ravi-PROD/P4.provenance.txt",
+      "prompt_sha": "45c28774ca683beabc198295e7fc9e5e8dd1492ee2edbfda12e9895b15c307d2",
+      "image_sha": "95ca2dadf3e73d625d8513ea5df2d57233b1f23d12811b254a1c5f1f4f3b1e34"
+    },
+    {
+      "panel_id": "P5",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U6S2P5-ravi-PROD/P5.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U6S2P5-ravi-PROD/P5.provenance.txt",
+      "prompt_sha": "978d44f5d294646c194ee1ccc4a5078888098681c37dd8cf3335d40cc3bc51c8",
+      "image_sha": "f8c59c73fda88a51d3c4382a6f1b75d7fbb0db3e3008a19459d4b9ca519e5264"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P3",
+          "lettering": "We could describe these boats with **many more properties**."
+        },
+        {
+          "panel_id": "P3",
+          "lettering": "We chose **three** because we can picture **three dimensions** at once."
+        },
+        {
+          "panel_id": "P4",
+          "lettering": "So let's choose a **different three**."
+        },
+        {
+          "panel_id": "P5",
+          "lettering": "Try **price**, **how much a boat can carry**, and **the time people spend on board**."
+        },
+        {
+          "panel_id": "P5",
+          "lettering": "Together, they turn boats with **similar uses** toward **similar directions**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P3",
+          "labels": []
+        },
+        {
+          "panel_id": "P4",
+          "labels": []
+        },
+        {
+          "panel_id": "P5",
+          "labels": [
+            "price",
+            "how much a boat can carry",
+            "the time people spend on board"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+session_id: ctx-worker-20261216-0841-57885-1797428521
+08:42:09 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls -t plans/hq/lane_tldr/Context/ | head -20
+08:42:11 step 1 EXIT 0 fetched fresh sz-jobs and listed previous lane files
+08:42:19 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-0839.md; ls plans/hq/lane_tldr/Context/20261216-0839*
+08:42:19 step 2 EXIT 0 previous TLDR read, resp md absent but only one wake old
+08:42:26 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0841 --side ravi --claim
+08:42:35 step 3 EXIT 0 lane_wake output in scratch ctx-0841-wake.txt
+08:42:47 step 4 RUN cat history files + instance + draft.json
+08:42:47 step 4 EXIT 0 history instance draft read
+08:42:56 step 5 RUN grep fills claimed skill in instance; cat provenance files; sha256 prompts/images
+08:42:56 step 5 EXIT 0 fills and provenance read
+08:43:12 step 6 RUN cat plans/AGENTS.md; DECIDE viewed P3 P4 P5 no readable balloons text, subjects match draft, balloons are records not drawn over picture
+08:43:12 step 6 EXIT 0 house rules read
+08:43:21 step 7 RUN cat plans/job_instances/PDF-SEG-IMAGE-U12S7-ravi-PROD/pages.json
+08:43:21 step 7 EXIT 0 example pages structure read
+08:43:35 step 8 RUN python3 write pages.json + submit note (bold keywords, verbatim words, axis exact)
+08:43:35 step 8 EXIT 0 pages and submit note written
+08:43:41 step 9 RUN python3 plans/core/jobs/jobs.py --help; jobs.py seal --help
+08:43:41 step 9 EXIT 0 jobs help read
+08:43:48 step 10 RUN python3 plans/core/jobs/jobs.py check PDF-SEG-IMAGE-U6S2-ravi-PROD
+08:43:49 step 10 EXIT 2 instance deliverable checks
+08:43:57 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U6S2-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U6S2-ravi-PROD/pages.json
+08:43:57 step 11 EXIT 0 seal attempt
+08:44:05 step 12 RUN python3 run 4 instance deliverable checks from front matter
+08:44:11 step 12 EXIT 0 deliverable checks rerun
+08:44:30 DECIDE step10 exit2 was jobs.py check usage error (missing --changed), not a deliverable failure; seal step11 and explicit 4/4 rerun step12 are the checks
+08:44:30 step 13 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0841.md
+08:44:30 step 13 EXIT 0 TLDR written
+08:44:40 step 14 RUN python3 run OPS-LANE-TLDR v11 deliverable checks with report_file/lane substituted
+08:44:40 step 14 EXIT 1 TLDR checks
+08:44:50 step 15 RUN python3 rerun OPS-LANE-TLDR checks splitting front matter on line --- only
+08:44:50 step 15 EXIT 0 TLDR checks rerun
+08:45:01 step 16 RUN python3 plans/context/jobcommit.py TLDR-0841 "Context 0841 PDF-SEG-IMAGE-U6S2-ravi-PROD SUBMITTED" --files plans/job_instances/PDF-SEG-IMAGE-U6S2-ravi-PROD.md plans/job_instances/PDF-SEG-IMAGE-U6S2-ravi-PROD/pages.json plans/hq/inbox_ravi/PDF-SEG-IMAGE-U6S2-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-0841.md plans/hq/lane_tldr/Context/20261216-0841.session.log --author ravi
+08:45:01 step 16 EXIT 0 jobcommit queued TLDR-0841

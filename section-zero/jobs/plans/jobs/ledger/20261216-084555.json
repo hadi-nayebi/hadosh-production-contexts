@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "TLDR-B0840",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U8S4P9-ravi-PROD-submit.md",
+   "hq/lane_tldr/TestB/20261216-0840.md",
+   "hq/lane_tldr/TestB/20261216-0840.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U8S4P9-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U8S4P9-ravi-PROD/P9.png",
+   "job_instances/PDF-PANEL-IMAGE-U8S4P9-ravi-PROD/P9.provenance.txt",
+   "jobs/ctx/TLDR-B0840.md"
+  ],
+  "deletes": [],
+  "lines_added": 91,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0840 PDF-PANEL-IMAGE-U8S4P9-ravi-PROD submitted P9",
+  "enqueued_at": 1797428663.77553
+ },
+ {
+  "job_id": "TLDR-0841",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-IMAGE-U6S2-ravi-PROD-submit.md",
+   "hq/lane_tldr/Context/20261216-0841.md",
+   "hq/lane_tldr/Context/20261216-0841.session.log",
+   "job_instances/PDF-SEG-IMAGE-U6S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U6S2-ravi-PROD/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 148,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0841 PDF-SEG-IMAGE-U6S2-ravi-PROD SUBMITTED",
+  "enqueued_at": 1797428701.6112664
+ },
+ {
+  "job_id": "TLDR-0845",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0840-resp.md",
+   "hq/lane_tldr/TestB/20261216-0840-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0840 U8 panel9",
+  "enqueued_at": 1797428729.4774075
+ }
+]

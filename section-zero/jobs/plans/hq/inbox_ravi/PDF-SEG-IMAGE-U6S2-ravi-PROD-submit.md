@@ -1,0 +1,2 @@
+instance: PDF-SEG-IMAGE-U6S2-ravi-PROD
+result: pages.json segment S2 P3,P4,P5 on 1 page (ppp 4), 5 balloons verbatim with bold keywords, axis_labels P3 [] P4 [] P5 [price, how much a boat can carry, the time people spend on board], silent_panel_ids [], panel_images prompt_sha/image_sha bound to draft prompts, image bytes and provenance; viewed P3-P5, no readable text or balloons in pictures, lettering records not drawn over picture
