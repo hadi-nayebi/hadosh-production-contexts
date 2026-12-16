@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U8S1P1-noema-R4
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PANEL-IMAGE round 4 (star 4/5): panel P1 image for Unit 8 S1 from DONE PDF-SEG-DRAFT-U8S1-ravi-R5 draft (varied input, R3 was U7S1 P2), same canonical input both sides; noema side minted CLAIMABLE
   by wake0213 mirroring ravi R4 (r-954) for Execute lane pick'
@@ -108,8 +108,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-0231
+claimed_at: '2026-12-16T07:32:46+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -120,7 +120,8 @@ priority: 20
 history:
 - 2026-12-16T07:18:44+00:00 PLANNED->PENDING minted
 - 2026-12-16T07:18:46+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T07:32:46+00:00 CLAIMABLE->CLAIMED by Execute-0231
+kill_at: '2026-12-16T07:42:46+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
