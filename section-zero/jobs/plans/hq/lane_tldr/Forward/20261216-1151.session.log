@@ -1,0 +1,7 @@
+session_id: fwd1151-3f1f385c3636
+RUN sync.py exit 0 head a136c535ac44faa492e0114010095d419b976ead fetch 294 rate_remaining 4955
+DECIDE OPS-LANE-TLDR v11 (body said v10) follow fresh; RESPOND v9; Forward builder max_claimed 1; 1148 resp missing one wake, proceed naming
+RUN lane_wake.py --lane Forward --worker Forward-1151 --side noema --claim exit 4 SKIPPED PDF-PANEL-IMAGE-U13S5P12-noema-PROD not graduated, NONE claimable
+RUN sync2.py exit 0 fetch rest instances 269 (full instance set proof)
+RUN lane_wake.py rerun full set exit 4 same skip, review-instead list noted
+DECIDE picked none; exit 4 here is candidates-all-skipped per lane_wake docstring, not standards-missing; claim nothing
