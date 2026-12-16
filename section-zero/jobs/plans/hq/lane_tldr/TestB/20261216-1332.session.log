@@ -1,0 +1,19 @@
+session_id: testb-20261216-1332-f02589cb
+13:32:56 step 0 RUN ls TestB lane dir + cat OPS-LANE-TLDR.md + cat 1330 TLDR
+13:32:56 step 0 EXIT 0 OPS-LANE-TLDR v11; previous 1330 TLDR present, no 1330 resp yet (one wake, not >1, claim allowed)
+13:32:56 DECIDE stamp 1332 = actual start minute; scheduled 13:31:40
+13:33:02 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:33:04 step 1 EXIT 0 fresh fetch muse/sz-jobs
+13:33:08 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1332 --side ravi --claim
+13:33:28 step 2 EXIT 0 picker output in scratch/testb-1332-wake.txt
+13:33:33 step 3 RUN cat instance ASSET-PLAN-U4-ravi-R5.md + history files listed by picker
+13:33:45 step 3 EXIT 0 instance v20 claimed_by TestB-1332; history: granularity divergence + producer mix divergence; unique rows now bound
+13:33:56 step 4 RUN pdfinfo + pdftotext + render contact sheets
+13:34:28 step 4 EXIT 0 29pp raster; P1-P18 on pp2-6, rest description/appendix/score; checking v20 panels_walked shape in plan_check + any v20 plan
+13:37:07 step 5 RUN build unique-asset plan script (panel walk P1-P18, position variants collapsed to one row each)
+13:37:12 step 6 RUN insert claimed_head 50e3f2a0 (head at fetch 13:33:04 pre-claim) + write submit note rows 90
+13:37:17 step 7 RUN deliverable check 1 plan_check verbatim + check 2 asset_checks note
+13:37:22 step 7 EXIT plan_check 3 refused no git repo (known, history F1) note 0; retry with SZ_GIT_ROOT sibling clone
+13:37:31 step 8 RUN jobs.py seal ASSET-PLAN-U4-ravi-R5 --output asset_plan.json
+13:37:50 step 8 EXIT 0 seal SUBMITTED own 4.1 min
+13:37:50 step 9 RUN write TLDR 20261216-1332.md + jobcommit TLDR-B1332 instance files + TLDR + session log
