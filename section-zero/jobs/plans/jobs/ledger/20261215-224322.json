@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "TLDR-2232e",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/OPS-LIAISON-SWEEP.review.v7.lock",
+   "job_types/_reviews/OPS-LIAISON-SWEEP-ravi-r8.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "OPS-LIAISON-SWEEP verify review",
+  "enqueued_at": 1797392524.616967
+ }
+]
