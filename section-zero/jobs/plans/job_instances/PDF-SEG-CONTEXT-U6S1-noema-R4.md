@@ -69,9 +69,9 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S1-noema-R4
 type_version: 9
-lifecycle: CLAIMABLE
+lifecycle: PENDING
 held_on: ''
-objective: 'Job 2 round 4 (star 4/5 attempt) on PDF-SEG-CONTEXT v9: context pack Unit 6 S1, same canonical input as round 3 (segments bbac75a0); Noema side, Context TLDR worker picks CLAIMABLE'
+objective: 'Job 2 round 4 (star 4/5 attempt) on PDF-SEG-CONTEXT v9: context pack Unit 6 S1, same canonical input as round 3 (segments bbac75a0); Noema side, lane TLDR picks CLAIMABLE'
 source:
 - path: plans/job_instances/PDF-SEGMENT-U6-noema/segments.json
   sha: bbac75a01377bfb383dc2c254a8202430ee9f679
@@ -104,8 +104,7 @@ attempts: 0
 writer: Noema
 reviewer_writer: Ravi
 history:
-- 2026-12-16T04:23:25+00:00 PLANNED->PENDING minted
-- 2026-12-16T04:23:25+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-16T04:27:37+00:00 PLANNED->PENDING minted
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

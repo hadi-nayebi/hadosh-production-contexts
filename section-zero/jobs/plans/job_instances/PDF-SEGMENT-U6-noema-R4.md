@@ -95,10 +95,10 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U6-noema-R4
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: PENDING
 held_on: ''
 objective: 'Job 1 round 4 (star 4/5 attempt) on PDF-SEGMENT v16: segment Unit 6 locked transcript, same input as round 3, instance-folder target only (canonical segments refused under ab_existing); Noema
-  side, Context TLDR worker picks CLAIMABLE'
+  side, lane TLDR picks CLAIMABLE'
 source:
 - path: plans/context/compartments/unit-06.json
   sha: 5417570fa68a917e4123151711507b9dc75a60d5
@@ -131,9 +131,10 @@ held_minutes: 0
 done_at: ''
 own_minutes: ''
 attempts: 0
+writer: Noema
+reviewer_writer: Ravi
 history:
-- 2026-12-16T04:23:25+00:00 PLANNED->PENDING minted
-- 2026-12-16T04:23:25+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-16T04:27:56+00:00 PLANNED->PENDING minted
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

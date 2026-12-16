@@ -376,14 +376,21 @@ def _panel_map_expected(segments_path, pages_csv):
         out[pid] = hashlib.sha256(canon.encode()).hexdigest()
     return out
 
-def panel_map(map_path, segments_path, pages_csv, pdf_path, emit=False):
+def panel_map(map_path, segments_path, pages_csv, pdf_path, emit=False, map_name="", record_path=""):
     errs = []
     try: want = _panel_map_expected(segments_path, pages_csv)
     except Exception as e: return [f"panel-map inputs refuse: {e}"]
     try: pdf_sha = hashlib.sha256(open(pdf_path, "rb").read()).hexdigest()
     except Exception as e: return [f"pdf unreadable: {pdf_path}: {e}"]
-    if os.path.basename(map_path) != f"panel_map_{pdf_sha}.json":
-        errs.append(f"map filename {os.path.basename(map_path)} != panel_map_<sha256(pdf)>.json — map not bound to these PDF bytes")
+    want_name = map_name or f"panel_map_{pdf_sha}.json"
+    if os.path.basename(map_path) != want_name:
+        errs.append(f"map filename {os.path.basename(map_path)} != {want_name} — map not bound to these PDF bytes")
+    if record_path:
+        try: rec = open(record_path).read()
+        except Exception as e: errs.append(f"record unreadable: {record_path}: {e}"); rec = ""
+        m = re.findall(r"(?m)^pdf_sha:\s*([0-9a-f]{64})\s*$", rec)
+        if m != [pdf_sha]:
+            errs.append(f"record pdf_sha {m} != sha256(pdf) {pdf_sha} — map/record not bound to these PDF bytes")
     if emit:
         if errs: return errs
         with open(map_path, "w") as f: json.dump(want, f, indent=1); f.write("\n")
@@ -722,6 +729,12 @@ def selftest():
     assert panel_map(mapf, segf, pgf, pdff) != []; ok += 1
     wrong_name = j("panel_map_deadbeef.json", good_map)
     assert any("not bound" in e for e in panel_map(wrong_name, segf, pgf, pdff)); ok += 1
+    fixed = os.path.join(d, "panel_map.json"); j("panel_map.json", good_map)
+    recf = os.path.join(d, "record.md"); open(recf, "w").write("pdf_sha: " + hashlib.sha256(b"%PDF-fake").hexdigest() + "\n")
+    assert panel_map(fixed, segf, pgf, pdff, map_name="panel_map.json", record_path=recf) == []; ok += 1
+    open(recf, "w").write("pdf_sha: " + "0"*64 + "\n")
+    assert any("not bound" in e for e in panel_map(fixed, segf, pgf, pdff, map_name="panel_map.json", record_path=recf)); ok += 1
+    assert panel_map(fixed, segf, pgf, pdff) != []; ok += 1  # fixed name without --map-name still refuses
     pg_bad = j("pages_bad.json", {"segment": "S1", "panel_ids": ["P1", "P2"],
         "panel_images": [{"panel_id": "P1", "image_sha": "banana"}, {"panel_id": "P2", "image_sha": hb}], "pages": []})
     assert panel_map(mapf, segf, pg_bad, pdff) != []; ok += 1
@@ -743,7 +756,7 @@ if __name__ == "__main__":
     x.add_argument("--prev-segment", default=None); x.add_argument("--root", default="."); x.add_argument("--standards-ids", default=None)
     x = s.add_parser("panel-map"); x.add_argument("file")
     x.add_argument("--segments", required=True); x.add_argument("--pages", required=True)
-    x.add_argument("--pdf", required=True); x.add_argument("--emit", action="store_true")
+    x.add_argument("--pdf", required=True); x.add_argument("--emit", action="store_true"); x.add_argument("--map-name", default=""); x.add_argument("--record", default="")
     x = s.add_parser("verbatim"); x.add_argument("file"); x.add_argument("--transcript", required=True)
     x = s.add_parser("panel-diff"); x.add_argument("file")
     x.add_argument("--old-map", required=True); x.add_argument("--new-map", required=True)
@@ -757,6 +770,6 @@ if __name__ == "__main__":
          apply_diff(a.file, a.before_sha, a.item, a.before_file, a.allowed_pages) if a.cmd == "apply-diff" else
          context(a.file, a.unit, a.segment, a.segment_index, a.prev_segment, a.root, a.standards_ids) if a.cmd == "context" else
          panel_diff(a.file, a.old_map, a.new_map, a.old_sha, a.new_sha, a.child_types) if a.cmd == "panel-diff" else
-         panel_map(a.file, a.segments, a.pages, a.pdf, a.emit) if a.cmd == "panel-map" else
+         panel_map(a.file, a.segments, a.pages, a.pdf, a.emit, a.map_name, a.record) if a.cmd == "panel-map" else
          verbatim(a.file, a.transcript))
     print("\n".join(e) or "PASS"); sys.exit(1 if e else 0)
