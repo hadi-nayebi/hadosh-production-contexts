@@ -1,0 +1,14 @@
+session_id: prod-worker-20261216-1420-25c9554e
+14:20:33 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+14:20:35 step 1 EXIT 0 fetched muse/sz-jobs
+14:20:35 step 2 RUN ls -t plans/hq/lane_tldr/Production/ | head
+14:20:35 step 2 EXIT 0 previous 1417 TLDR paired with resp
+14:20:35 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1420 --side ravi --run-kind production --claim
+14:20:51 step 3 EXIT 4 lane_wake output in scratch
+14:21:20 step 4 RUN grep picked-none prior TLDRs for shape
+14:21:20 step 4 EXIT 0 prior picked-none shape confirmed
+14:21:20 DECIDE lane_wake exit 4 per body: MINIMAL picked none, claim nothing, stop
+14:21:20 step 5 RUN write TLDR plans/hq/lane_tldr/Production/20261216-1420.md
+14:21:20 step 5 EXIT 0 TLDR written
+14:21:20 step 6 RUN python3 plans/context/jobcommit.py TLDR-P1420 "Production 1420 picked none" --files plans/hq/lane_tldr/Production/20261216-1420.md plans/hq/lane_tldr/Production/20261216-1420.session.log --author ravi
+14:21:35 step 6 EXIT 0 QUEUED TLDR-P1420 depth 8
