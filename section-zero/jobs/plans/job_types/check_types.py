@@ -202,7 +202,7 @@ def check_text(name, text):
     errs += deliverable_errs(name, fields.get("deliverables", ""))
     for s in SECTIONS:
         if s not in body: errs.append(f"{name}: missing section {s}")
-    for f in ("instance_id","lifecycle","claimed_by"):
+    for f in ("instance_id","lifecycle","claimed_by","run_kind"):   # run_kind (D21) is set at mint, never in the type
         if fields.get(f, '""') not in ('""', "''", ""):
             errs.append(f"{name}: instance field {f} not empty in type")
     if fields.get("group") != "tldr":  # phase-2 TLDR types are per-lead; catalog types are team-agnostic
@@ -281,7 +281,9 @@ def main():
         assert not any(x.startswith("W-EQUAL") for x in warn_text("weqo", w_eq_ok)), warn_text("weqo", w_eq_ok)
         w_eq_val = w_eq.replace("--equal live_sha=<live_sha>,live_url=<live_url>", "--equal 'ids=a,b,c'")
         assert not any(x.startswith("W-EQUAL") for x in warn_text("weqv", w_eq_val)), warn_text("weqv", w_eq_val)
-        print(f"check_types --test PASS (good clean, bad refused x{len(got)}; gates W-EST/W-NOTE/W-EQUAL/W-FILL planted 12/12)")
+        rk = good.replace('claimed_by: ""', 'claimed_by: ""\nrun_kind: production')
+        assert sum("run_kind" in e for e in check_text("rk", rk)) == 1 and not any("run_kind" in e for e in check_text("rk0", good.replace('claimed_by: ""', 'claimed_by: ""\nrun_kind: ""'))), check_text("rk", rk)   # D21: run_kind is an instance field, never set in a type
+        print(f"check_types --test PASS (good clean, bad refused x{len(got)}; gates W-EST/W-NOTE/W-EQUAL/W-FILL planted 12/12; run_kind instance-field plant 2/2)")
         return 0
     files = sorted(p for p in ROOT.rglob("*.md") if not any(part.startswith("_") for part in p.relative_to(ROOT).parts[:-1]))  # skip _writer, _retired_drafts, _reviews, _claims (2026-12-15: retired drafts were counted)
     errs, warns, checked = [], [], 0

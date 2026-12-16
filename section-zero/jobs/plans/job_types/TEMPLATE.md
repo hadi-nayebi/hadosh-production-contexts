@@ -68,6 +68,7 @@ claimed_at: ""
 done_at: ""
 own_minutes: ""
 attempts: 0
+run_kind: ""                   # test|production (D21, Hadi 2026-12-16 03:13): set at mint; empty = test. production = a graduated type's remaining instance for this video, picked only by a lane_wake --run-kind production lane (type must be graduated, version not a post-graduation bump); test lanes never pick it
 ---
 
 # <TYPE_ID> — <title>

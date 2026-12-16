@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "MAIN-0335a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U9S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U9S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U9S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U9S5-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U9S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U9S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U9S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U9S5-ravi-PROD.md",
+   "job_instances/PDF-SEGMENT-U10-ravi-PROD.md",
+   "job_instances/PDF-SEGMENT-U11-ravi-PROD.md",
+   "job_instances/PDF-SEGMENT-U12-ravi-PROD.md",
+   "job_instances/PDF-SEGMENT-U13-ravi-PROD.md",
+   "job_instances/PDF-SEGMENT-U14-ravi-PROD.md",
+   "job_instances/PDF-SEGMENT-U6-ravi-PROD.md",
+   "job_instances/PDF-SEGMENT-U7-ravi-PROD.md",
+   "job_instances/PDF-SEGMENT-U8-ravi-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 2721,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D21 Hadi 03:13: mint SEG-IMAGE U7S1 R1 test both sides + 16 production instances (SEGMENT U6-U8,U10-U14; U9 S2-S5 CONTEXT+DRAFT chains), run_kind production prio 50-58",
+  "enqueued_at": 1797409952.0268693
+ },
+ {
+  "job_id": "MAIN-0335b",
+  "author": "ravi",
+  "files": [
+   "job_types/TEMPLATE.md",
+   "job_types/check_types.py",
+   "job_types/lanes/lanes.ravi.yaml"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D21 production lane: lane_wake --run-kind production (graduated+non-bumped only, selftest 21/21, ensure_root merged), lanes.ravi Production pinned, TEMPLATE run_kind field + check_types plant 2/2, DESIGN_LOG D22",
+  "enqueued_at": 1797409952.912253
+ },
+ {
+  "job_id": "TLDR-0324b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-968.lock",
+   "hq/inbox_ravi/r-968.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-968 answering n-2050/n-2051: gate fix, CONF submitted, counters agreed",
+  "enqueued_at": 1797409988.0751228
+ }
+]
