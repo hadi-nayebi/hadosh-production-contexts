@@ -1,34 +1,30 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T22:23:12Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T22:28:01Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 462: BLOCKED 1, CLAIMABLE 16, DONE 396, HELD 15, INVALIDATED 23, KILLED 3, REJECTED 6, SUBMITTED 2. Claimable now 16 (noema/test 16); awaiting cross-review 2.
+Instances 462: BLOCKED 1, CLAIMABLE 7, DONE 396, HELD 23, INVALIDATED 23, KILLED 3, REJECTED 6, SUBMITTED 3. Claimable now 7 (noema/test 7); awaiting cross-review 3.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
-TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-PLAN, PDF-FRESH-CHECK, PDF-LEGIBILITY, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
-MINT-AHEAD OK (every non-TLDR testing type has >=2 open+queued test depth per lane/side, cap-bound types excepted)
-CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 14, noema-reviewer 7 (role x side, picker classification: test rounds side-bound, production pool both sides)
-CAP-BOUND ASSET-PLAN: stars 3/5, 11 round(s) in flight, room -9 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
+TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-ADOPT, PDF-FRESH-CHECK, PDF-LEGIBILITY, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
+MINT-AHEAD THIN (<2 open+queued test depth): ASSET-ADOPT 0 open + 0 queued, per-lane owed: ravi-builder ASSET-ADOPT 0/2 (open 0 + queued 0), ravi-reviewer ASSET-ADOPT 0/2 (open 0 + queued 0), noema-builder ASSET-ADOPT 0/2 (open 0 + queued 0), noema-reviewer ASSET-ADOPT 0/2 (open 0 + queued 0) — mint-on-claim consumes queue fills at claim and queued fills count toward depth; still thin = lead/sprint enqueues fills for the owed side
+CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 5, noema-reviewer 7 (role x side, picker classification: test rounds side-bound, production pool both sides)
 CAP-BOUND PDF-LEGIBILITY: stars 0/5, 6 round(s) in flight, room -1 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
+RED LANE EMPTY ravi-builder: 0 claimable while rounds owed: ASSET-ADOPT (stars 0/5, ravi open+queued test depth 0/2 = open 0 + queued 0) — mint for ravi-builder this run; another lane's claimable does not feed it
+RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: ASSET-ADOPT (stars 0/5, ravi open+queued test depth 0/2 = open 0 + queued 0) — mint for ravi-reviewer this run; another lane's claimable does not feed it
+RED GRADUATED NO PRODUCTION ASSET-PLAN: graduated (stars 5/5) with 0 production instances and no active production hold — mint its production pool this run or record a hold in job_types/_plan_jobs/production_holds.json
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-PLAN v21 stars 3/5 post-star versions [20] | CLAIMABLE 9, DONE 28, KILLED 2, SUBMITTED 2
-  - ASSET-PLAN-U1-noema-R11 CLAIMABLE
-  - ASSET-PLAN-U1-noema-R16 CLAIMABLE
-  - ASSET-PLAN-U1-noema-R20 CLAIMABLE
-  - ASSET-PLAN-U2-noema-R12 CLAIMABLE
-  - ASSET-PLAN-U2-noema-R17 SUBMITTED
-  - ASSET-PLAN-U3-noema-R13 CLAIMABLE
-  - ASSET-PLAN-U3-noema-R18 CLAIMABLE
-  - ASSET-PLAN-U4-noema-R14 CLAIMABLE
-  - ASSET-PLAN-U4-noema-R5 CLAIMABLE
-  - ASSET-PLAN-U5-noema-R15 CLAIMABLE
-  - ASSET-PLAN-U5-noema-R19 SUBMITTED
+- ASSET-ADOPT v4 stars 0/5 | HELD 5
+  - ASSET-ADOPT-U1-noema-R1 HELD held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
+  - ASSET-ADOPT-U2-ravi-R1 HELD held_on ASSET-ADOPT not graduated: absent from star ledger (0 stars; graduated 6/101 are the PDF types), so lane_wake run_kind_gate refuses run_kind production; minted early sprint 1638. Release: ASSET-ADOPT earns 5 stars + real-path confirmation at this pinned v4 (or re-mint at graduated version), then HELD->CLAIMABLE; do not run as production before that
+  - ASSET-ADOPT-U3-noema-R1 HELD held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
+  - ASSET-ADOPT-U4-ravi-R1 HELD held_on ASSET-ADOPT not graduated: absent from star ledger (0 stars; graduated 6/101 are the PDF types), so lane_wake run_kind_gate refuses run_kind production; minted early sprint 1638. Release: ASSET-ADOPT earns 5 stars + real-path confirmation at this pinned v4 (or re-mint at graduated version), then HELD->CLAIMABLE; do not run as production before that
+  - ASSET-ADOPT-U5-noema-R1 HELD held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
 - OPS-LANE-RESPOND v12 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
 - PDF-FRESH-CHECK v11 stars 0/5 post-star versions [10, 11] | BLOCKED 1, CLAIMABLE 2, DONE 2, INVALIDATED 3
   - PDF-FRESH-CHECK-U10-noema-R2 CLAIMABLE
   - PDF-FRESH-CHECK-U8-noema-R1 CLAIMABLE
-- PDF-LEGIBILITY v14 stars 0/5 post-star versions [9, 10, 11, 12, 13] | CLAIMABLE 5, DONE 14, HELD 2, INVALIDATED 5, KILLED 1
+- PDF-LEGIBILITY v14 stars 0/5 post-star versions [9, 10, 11, 12, 13, 14] | CLAIMABLE 5, DONE 14, HELD 2, INVALIDATED 5, KILLED 1
   - PDF-LEGIBILITY-U12-noema-R4C CLAIMABLE
   - PDF-LEGIBILITY-U12-ravi-R4V11 HELD held_on superseded by PDF-LEGIBILITY-U12-ravi-R4C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
   - PDF-LEGIBILITY-U13-noema-R5 CLAIMABLE
@@ -39,6 +35,7 @@ CAP-BOUND PDF-LEGIBILITY: stars 0/5, 6 round(s) in flight, room -1 — graduatio
 
 ## GRADUATED (production instances minted for this video)
 
+- ASSET-PLAN v21 stars 5/5 post-star versions [21] | no instances
 - PDF-ASSEMBLE v13 stars 5/5 | no instances
 - PDF-PANEL-IMAGE v8 stars 5/5 | DONE 112, INVALIDATED 1, REJECTED 2
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 47, INVALIDATED 2

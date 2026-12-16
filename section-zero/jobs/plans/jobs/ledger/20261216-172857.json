@@ -1,0 +1,99 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "TLDR-1726",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1726-resp.md",
+   "hq/lane_tldr/Context/20261216-1726-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1726",
+  "enqueued_at": 1797460064.4346828
+ },
+ {
+  "job_id": "TLDR-1729l",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1229.lock",
+   "hq/inbox_ravi/r-1229.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "liaison 17:13 closed r-1229; Hadi 17:14-17:25 shared",
+  "enqueued_at": 1797460064.435162
+ },
+ {
+  "job_id": "TLDR-1730f",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/ledger_fresh.py"
+  ],
+  "deletes": [],
+  "lines_added": 140,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ledger_fresh.py staleness gate (10/10): stale if >20m or older than newest DONE test instance",
+  "enqueued_at": 1797460092.522894
+ },
+ {
+  "job_id": "SWEEP-1728",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1726__testb__1726.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
