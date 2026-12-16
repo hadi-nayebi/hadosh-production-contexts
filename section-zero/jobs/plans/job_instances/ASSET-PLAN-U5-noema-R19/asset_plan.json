@@ -1,0 +1,2198 @@
+{
+ "unit": "unit-05",
+ "pdf_sha": "cb3f9141f9ea73fb",
+ "registry_sha": "eb9689f4e89f0b8b",
+ "transcript_sha": "aae7dd683e8ba8e6",
+ "assets": [
+  {
+   "id": "arrow-coracle",
+   "medium": "blender",
+   "role": "coracle coloured 3d arrow tube cone",
+   "cite": [
+    "p5.1",
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p7.3",
+    "p8.1",
+    "p8.3",
+    "p9.1",
+    "p9.3",
+    "p10.1",
+    "p10.3",
+    "p11.1",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p13.1",
+    "p13.3",
+    "p14.1",
+    "p14.3",
+    "p15.1",
+    "p15.3",
+    "p16.1",
+    "p16.3",
+    "p17.1",
+    "p17.3",
+    "p18.1",
+    "p18.3",
+    "p19.1",
+    "p19.3",
+    "p20.1",
+    "p20.3",
+    "p21.1",
+    "p21.3",
+    "p22.1",
+    "p22.3",
+    "p23.1",
+    "p23.3",
+    "p24.1",
+    "p24.3",
+    "p25.1",
+    "p25.3",
+    "p26.1",
+    "p26.3",
+    "p27.1",
+    "p27.3",
+    "p28.1",
+    "p28.3",
+    "p29.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "arrow-kayak",
+   "medium": "blender",
+   "role": "kayak coloured 3d arrow tube cone",
+   "cite": [
+    "p5.1",
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p7.3",
+    "p8.1",
+    "p8.3",
+    "p9.1",
+    "p9.3",
+    "p10.1",
+    "p10.3",
+    "p11.1",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p13.1",
+    "p13.3",
+    "p14.1",
+    "p14.3",
+    "p15.1",
+    "p15.3",
+    "p16.1",
+    "p16.3",
+    "p17.1",
+    "p17.3",
+    "p18.1",
+    "p18.3",
+    "p19.1",
+    "p19.3",
+    "p20.1",
+    "p20.3",
+    "p21.1",
+    "p21.3",
+    "p22.1",
+    "p22.3",
+    "p23.1",
+    "p23.3",
+    "p24.1",
+    "p24.3",
+    "p25.1",
+    "p25.3",
+    "p26.1",
+    "p26.3",
+    "p27.1",
+    "p27.3",
+    "p28.1",
+    "p28.3",
+    "p29.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "arrow-canoe",
+   "medium": "blender",
+   "role": "canoe coloured 3d arrow tube cone",
+   "cite": [
+    "p5.1",
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p7.3",
+    "p8.1",
+    "p8.3",
+    "p9.1",
+    "p9.3",
+    "p10.1",
+    "p10.3",
+    "p11.1",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p13.1",
+    "p13.3",
+    "p14.1",
+    "p14.3",
+    "p15.1",
+    "p15.3",
+    "p16.1",
+    "p16.3",
+    "p17.1",
+    "p17.3",
+    "p18.1",
+    "p18.3",
+    "p19.1",
+    "p19.3",
+    "p20.1",
+    "p20.3",
+    "p21.1",
+    "p21.3",
+    "p22.1",
+    "p22.3",
+    "p23.1",
+    "p23.3",
+    "p24.1",
+    "p24.3",
+    "p25.1",
+    "p25.3",
+    "p26.1",
+    "p26.3",
+    "p27.1",
+    "p27.3",
+    "p28.1",
+    "p28.3",
+    "p29.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "arrow-runabout",
+   "medium": "blender",
+   "role": "runabout coloured 3d arrow tube cone",
+   "cite": [
+    "p5.1",
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p7.3",
+    "p8.1",
+    "p8.3",
+    "p9.1",
+    "p9.3",
+    "p10.1",
+    "p10.3",
+    "p11.1",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p13.1",
+    "p13.3",
+    "p14.1",
+    "p14.3",
+    "p15.1",
+    "p15.3",
+    "p16.1",
+    "p16.3",
+    "p17.1",
+    "p17.3",
+    "p18.1",
+    "p18.3",
+    "p19.1",
+    "p19.3",
+    "p20.1",
+    "p20.3",
+    "p21.1",
+    "p21.3",
+    "p22.1",
+    "p22.3",
+    "p23.1",
+    "p23.3",
+    "p24.1",
+    "p24.3",
+    "p25.1",
+    "p25.3",
+    "p26.1",
+    "p26.3",
+    "p27.1",
+    "p27.3",
+    "p28.1",
+    "p28.3",
+    "p29.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "arrow-speedboat",
+   "medium": "blender",
+   "role": "speedboat coloured 3d arrow tube cone",
+   "cite": [
+    "p5.1",
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p7.3",
+    "p8.1",
+    "p8.3",
+    "p9.1",
+    "p9.3",
+    "p10.1",
+    "p10.3",
+    "p11.1",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p13.1",
+    "p13.3",
+    "p14.1",
+    "p14.3",
+    "p15.1",
+    "p15.3",
+    "p16.1",
+    "p16.3",
+    "p17.1",
+    "p17.3",
+    "p18.1",
+    "p18.3",
+    "p19.1",
+    "p19.3",
+    "p20.1",
+    "p20.3",
+    "p21.1",
+    "p21.3",
+    "p22.1",
+    "p22.3",
+    "p23.1",
+    "p23.3",
+    "p24.1",
+    "p24.3",
+    "p25.1",
+    "p25.3",
+    "p26.1",
+    "p26.3",
+    "p27.1",
+    "p27.3",
+    "p28.1",
+    "p28.3",
+    "p29.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "arrow-houseboat",
+   "medium": "blender",
+   "role": "houseboat coloured 3d arrow tube cone",
+   "cite": [
+    "p5.1",
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p7.3",
+    "p8.1",
+    "p8.3",
+    "p9.1",
+    "p9.3",
+    "p10.1",
+    "p10.3",
+    "p11.1",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p13.1",
+    "p13.3",
+    "p14.1",
+    "p14.3",
+    "p15.1",
+    "p15.3",
+    "p16.1",
+    "p16.3",
+    "p17.1",
+    "p17.3",
+    "p18.1",
+    "p18.3",
+    "p19.1",
+    "p19.3",
+    "p20.1",
+    "p20.3",
+    "p21.1",
+    "p21.3",
+    "p22.1",
+    "p22.3",
+    "p23.1",
+    "p23.3",
+    "p24.1",
+    "p24.3",
+    "p25.1",
+    "p25.3",
+    "p26.1",
+    "p26.3",
+    "p27.1",
+    "p27.3",
+    "p28.1",
+    "p28.3",
+    "p29.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "arrow-hovercraft",
+   "medium": "blender",
+   "role": "hovercraft coloured 3d arrow tube cone",
+   "cite": [
+    "p5.1",
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p7.3",
+    "p8.1",
+    "p8.3",
+    "p9.1",
+    "p9.3",
+    "p10.1",
+    "p10.3",
+    "p11.1",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p13.1",
+    "p13.3",
+    "p14.1",
+    "p14.3",
+    "p15.1",
+    "p15.3",
+    "p16.1",
+    "p16.3",
+    "p17.1",
+    "p17.3",
+    "p18.1",
+    "p18.3",
+    "p19.1",
+    "p19.3",
+    "p20.1",
+    "p20.3",
+    "p21.1",
+    "p21.3",
+    "p22.1",
+    "p22.3",
+    "p23.1",
+    "p23.3",
+    "p24.1",
+    "p24.3",
+    "p25.1",
+    "p25.3",
+    "p26.1",
+    "p26.3",
+    "p27.1",
+    "p27.3",
+    "p28.1",
+    "p28.3",
+    "p29.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "arrow-yacht",
+   "medium": "blender",
+   "role": "yacht coloured 3d arrow tube cone",
+   "cite": [
+    "p5.1",
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p7.3",
+    "p8.1",
+    "p8.3",
+    "p9.1",
+    "p9.3",
+    "p10.1",
+    "p10.3",
+    "p11.1",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p13.1",
+    "p13.3",
+    "p14.1",
+    "p14.3",
+    "p15.1",
+    "p15.3",
+    "p16.1",
+    "p16.3",
+    "p17.1",
+    "p17.3",
+    "p18.1",
+    "p18.3",
+    "p19.1",
+    "p19.3",
+    "p20.1",
+    "p20.3",
+    "p21.1",
+    "p21.3",
+    "p22.1",
+    "p22.3",
+    "p23.1",
+    "p23.3",
+    "p24.1",
+    "p24.3",
+    "p25.1",
+    "p25.3",
+    "p26.1",
+    "p26.3",
+    "p27.1",
+    "p27.3",
+    "p28.1",
+    "p28.3",
+    "p29.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "arrow-galleon",
+   "medium": "blender",
+   "role": "galleon coloured 3d arrow tube cone",
+   "cite": [
+    "p5.1",
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p7.3",
+    "p8.1",
+    "p8.3",
+    "p9.1",
+    "p9.3",
+    "p10.1",
+    "p10.3",
+    "p11.1",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p13.1",
+    "p13.3",
+    "p14.1",
+    "p14.3",
+    "p15.1",
+    "p15.3",
+    "p16.1",
+    "p16.3",
+    "p17.1",
+    "p17.3",
+    "p18.1",
+    "p18.3",
+    "p19.1",
+    "p19.3",
+    "p20.1",
+    "p20.3",
+    "p21.1",
+    "p21.3",
+    "p22.1",
+    "p22.3",
+    "p23.1",
+    "p23.3",
+    "p24.1",
+    "p24.3",
+    "p25.1",
+    "p25.3",
+    "p26.1",
+    "p26.3",
+    "p27.1",
+    "p27.3",
+    "p28.1",
+    "p28.3",
+    "p29.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "arrow-carrack",
+   "medium": "blender",
+   "role": "carrack coloured 3d arrow tube cone",
+   "cite": [
+    "p5.1",
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p7.3",
+    "p8.1",
+    "p8.3",
+    "p9.1",
+    "p9.3",
+    "p10.1",
+    "p10.3",
+    "p11.1",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p13.1",
+    "p13.3",
+    "p14.1",
+    "p14.3",
+    "p15.1",
+    "p15.3",
+    "p16.1",
+    "p16.3",
+    "p17.1",
+    "p17.3",
+    "p18.1",
+    "p18.3",
+    "p19.1",
+    "p19.3",
+    "p20.1",
+    "p20.3",
+    "p21.1",
+    "p21.3",
+    "p22.1",
+    "p22.3",
+    "p23.1",
+    "p23.3",
+    "p24.1",
+    "p24.3",
+    "p25.1",
+    "p25.3",
+    "p26.1",
+    "p26.3",
+    "p27.1",
+    "p27.3",
+    "p28.1",
+    "p28.3",
+    "p29.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "arrow-longship",
+   "medium": "blender",
+   "role": "longship coloured 3d arrow tube cone",
+   "cite": [
+    "p5.1",
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p7.3",
+    "p8.1",
+    "p8.3",
+    "p9.1",
+    "p9.3",
+    "p10.1",
+    "p10.3",
+    "p11.1",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p13.1",
+    "p13.3",
+    "p14.1",
+    "p14.3",
+    "p15.1",
+    "p15.3",
+    "p16.1",
+    "p16.3",
+    "p17.1",
+    "p17.3",
+    "p18.1",
+    "p18.3",
+    "p19.1",
+    "p19.3",
+    "p20.1",
+    "p20.3",
+    "p21.1",
+    "p21.3",
+    "p22.1",
+    "p22.3",
+    "p23.1",
+    "p23.3",
+    "p24.1",
+    "p24.3",
+    "p25.1",
+    "p25.3",
+    "p26.1",
+    "p26.3",
+    "p27.1",
+    "p27.3",
+    "p28.1",
+    "p28.3",
+    "p29.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "arrow-trireme",
+   "medium": "blender",
+   "role": "trireme coloured 3d arrow tube cone",
+   "cite": [
+    "p5.1",
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p7.3",
+    "p8.1",
+    "p8.3",
+    "p9.1",
+    "p9.3",
+    "p10.1",
+    "p10.3",
+    "p11.1",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p13.1",
+    "p13.3",
+    "p14.1",
+    "p14.3",
+    "p15.1",
+    "p15.3",
+    "p16.1",
+    "p16.3",
+    "p17.1",
+    "p17.3",
+    "p18.1",
+    "p18.3",
+    "p19.1",
+    "p19.3",
+    "p20.1",
+    "p20.3",
+    "p21.1",
+    "p21.3",
+    "p22.1",
+    "p22.3",
+    "p23.1",
+    "p23.3",
+    "p24.1",
+    "p24.3",
+    "p25.1",
+    "p25.3",
+    "p26.1",
+    "p26.3",
+    "p27.1",
+    "p27.3",
+    "p28.1",
+    "p28.3",
+    "p29.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "arrow-cutter",
+   "medium": "blender",
+   "role": "cutter coloured 3d arrow tube cone",
+   "cite": [
+    "p5.1",
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p7.3",
+    "p8.1",
+    "p8.3",
+    "p9.1",
+    "p9.3",
+    "p10.1",
+    "p10.3",
+    "p11.1",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p13.1",
+    "p13.3",
+    "p14.1",
+    "p14.3",
+    "p15.1",
+    "p15.3",
+    "p16.1",
+    "p16.3",
+    "p17.1",
+    "p17.3",
+    "p18.1",
+    "p18.3",
+    "p19.1",
+    "p19.3",
+    "p20.1",
+    "p20.3",
+    "p21.1",
+    "p21.3",
+    "p22.1",
+    "p22.3",
+    "p23.1",
+    "p23.3",
+    "p24.1",
+    "p24.3",
+    "p25.1",
+    "p25.3",
+    "p26.1",
+    "p26.3",
+    "p27.1",
+    "p27.3",
+    "p28.1",
+    "p28.3",
+    "p29.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "tag-coracle",
+   "medium": "motion",
+   "role": "coracle cream word tag",
+   "cite": [
+    "p6.3",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p22.1",
+    "p27.3",
+    "p28.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-kayak",
+   "medium": "motion",
+   "role": "kayak cream word tag",
+   "cite": [
+    "p6.3",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p22.1",
+    "p27.3",
+    "p28.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-canoe",
+   "medium": "motion",
+   "role": "canoe cream word tag",
+   "cite": [
+    "p6.3",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p22.1",
+    "p27.3",
+    "p28.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-runabout",
+   "medium": "motion",
+   "role": "runabout cream word tag",
+   "cite": [
+    "p6.3",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p22.1",
+    "p27.3",
+    "p28.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-speedboat",
+   "medium": "motion",
+   "role": "speedboat cream word tag",
+   "cite": [
+    "p6.3",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p22.1",
+    "p27.3",
+    "p28.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-houseboat",
+   "medium": "motion",
+   "role": "houseboat cream word tag",
+   "cite": [
+    "p6.3",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p22.1",
+    "p27.3",
+    "p28.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-hovercraft",
+   "medium": "motion",
+   "role": "hovercraft cream word tag",
+   "cite": [
+    "p6.3",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p22.1",
+    "p27.3",
+    "p28.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-yacht",
+   "medium": "motion",
+   "role": "yacht cream word tag",
+   "cite": [
+    "p6.3",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p22.1",
+    "p27.3",
+    "p28.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-galleon",
+   "medium": "motion",
+   "role": "galleon cream word tag",
+   "cite": [
+    "p6.3",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p22.1",
+    "p27.3",
+    "p28.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-carrack",
+   "medium": "motion",
+   "role": "carrack cream word tag",
+   "cite": [
+    "p6.3",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p22.1",
+    "p27.3",
+    "p28.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-longship",
+   "medium": "motion",
+   "role": "longship cream word tag",
+   "cite": [
+    "p6.3",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p22.1",
+    "p27.3",
+    "p28.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-trireme",
+   "medium": "motion",
+   "role": "trireme cream word tag",
+   "cite": [
+    "p6.3",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p22.1",
+    "p27.3",
+    "p28.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "cutter-dot",
+   "medium": "motion",
+   "role": "cutter unlabelled dot marker",
+   "cite": [
+    "p6.3",
+    "p8.3",
+    "p11.3",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "retro-computer",
+   "medium": "image",
+   "role": "cream retro computer on wooden table",
+   "cite": [
+    "p4.1"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "screen-dot",
+   "medium": "motion",
+   "role": "glowing dot on dark computer screen",
+   "cite": [
+    "p4.1",
+    "p4.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "first-print",
+   "medium": "image",
+   "role": "first photograph tray print size history",
+   "cite": [
+    "p4.3",
+    "p5.1",
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p22.3"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "second-print",
+   "medium": "image",
+   "role": "second photograph speed print workshop",
+   "cite": [
+    "p5.1",
+    "p11.1",
+    "p30.1"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "tray-board",
+   "medium": "image",
+   "role": "pale tray board grid",
+   "cite": [
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "workshop-background",
+   "medium": "image",
+   "role": "workshop shelves background in second print",
+   "cite": [
+    "p11.1",
+    "p30.1"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "average-arrow",
+   "medium": "blender",
+   "role": "warm white thicker average boatness arrow",
+   "cite": [
+    "p23.3",
+    "p24.1",
+    "p24.3",
+    "p25.1",
+    "p25.3",
+    "p26.1",
+    "p26.3",
+    "p27.1",
+    "p27.3",
+    "p28.1",
+    "p28.3"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "distant-origin-glow",
+   "medium": "motion",
+   "role": "distant origin glow point",
+   "cite": [
+    "p16.3",
+    "p17.1",
+    "p17.3",
+    "p18.1",
+    "p18.3",
+    "p19.1",
+    "p19.3",
+    "p21.1",
+    "p21.3",
+    "p23.1",
+    "p23.3",
+    "p24.1",
+    "p24.3",
+    "p25.3",
+    "p27.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "local-origin-marker",
+   "medium": "motion",
+   "role": "ghosted local origin marker",
+   "cite": [
+    "p19.3",
+    "p20.1",
+    "p20.3",
+    "p21.3",
+    "p28.3",
+    "p29.1"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "speed-axis",
+   "medium": "blender",
+   "role": "thin lit speed axis cone",
+   "cite": [
+    "p9.3",
+    "p10.1",
+    "p10.3",
+    "p12.1",
+    "p12.3"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "size-axis",
+   "medium": "blender",
+   "role": "size axis tube cone",
+   "cite": [
+    "p12.3"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "history-axis",
+   "medium": "blender",
+   "role": "history axis tube cone",
+   "cite": [
+    "p12.3"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "workshop-frame-ghost",
+   "medium": "motion",
+   "role": "ghost rectangular workshop frame",
+   "cite": [
+    "p14.1"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "fourth-direction-shaft",
+   "medium": "blender",
+   "role": "warm white fourth direction shaft",
+   "cite": [
+    "p14.1",
+    "p14.3",
+    "p15.1",
+    "p15.3"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "flat-ghost-arrows",
+   "medium": "motion",
+   "role": "flat ghost arrows dashed drop lines",
+   "cite": [
+    "p10.1",
+    "p10.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "wire-boat-stream",
+   "medium": "motion",
+   "role": "wire diagram boat stream one per arrow",
+   "cite": [
+    "p24.3",
+    "p25.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "boatness-leader",
+   "medium": "motion",
+   "role": "dashed leader line to boatness tag",
+   "cite": [
+    "p25.3",
+    "p27.1"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "keepsake-pulse",
+   "medium": "motion",
+   "role": "soft pulse ring from boatness tag",
+   "cite": [
+    "p28.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "boatness-glow",
+   "medium": "motion",
+   "role": "steady warm glow on boatness tag",
+   "cite": [
+    "p27.3",
+    "p28.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "label-size",
+   "medium": "motion",
+   "role": "handwritten size axis label",
+   "cite": [
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p12.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "label-history",
+   "medium": "motion",
+   "role": "handwritten history axis label",
+   "cite": [
+    "p12.1",
+    "p12.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "label-speed",
+   "medium": "motion",
+   "role": "handwritten speed axis label",
+   "cite": [
+    "p9.3",
+    "p10.1",
+    "p10.3",
+    "p12.1",
+    "p12.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "label-longer-history",
+   "medium": "motion",
+   "role": "tray longer history label",
+   "cite": [
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "label-more-recent",
+   "medium": "motion",
+   "role": "tray more recent designs label",
+   "cite": [
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "label-local-origin",
+   "medium": "motion",
+   "role": "handwritten local origin label",
+   "cite": [
+    "p20.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "tag-boatness",
+   "medium": "motion",
+   "role": "cream boatness word tag",
+   "cite": [
+    "p25.1",
+    "p25.3",
+    "p26.1",
+    "p26.3",
+    "p27.1",
+    "p27.3",
+    "p28.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "note-made-up-word",
+   "medium": "motion",
+   "role": "handwritten made-up word side note",
+   "cite": [
+    "p26.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "label-kind-ness",
+   "medium": "motion",
+   "role": "handwritten kind-ness stack label",
+   "cite": [
+    "p26.3",
+    "p27.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "label-dark-ness",
+   "medium": "motion",
+   "role": "handwritten dark-ness stack label",
+   "cite": [
+    "p26.3",
+    "p27.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "label-boat-ness",
+   "medium": "motion",
+   "role": "boat-ness stack label",
+   "cite": [
+    "p26.3",
+    "p27.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-step-inside-computer",
+   "medium": "motion",
+   "role": "speech balloon step inside computer",
+   "cite": [
+    "p4.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-look-at-map-another-way",
+   "medium": "motion",
+   "role": "speech balloon look at map another way",
+   "cite": [
+    "p4.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-remember-this-photograph",
+   "medium": "motion",
+   "role": "speech balloon remember this photograph",
+   "cite": [
+    "p5.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-two-numbers-size-history",
+   "medium": "motion",
+   "role": "speech balloon two numbers size history",
+   "cite": [
+    "p6.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-together-gave-direction",
+   "medium": "motion",
+   "role": "speech balloon together gave direction",
+   "cite": [
+    "p7.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-gave-speed-own-axis",
+   "medium": "motion",
+   "role": "speech balloon gave speed own axis",
+   "cite": [
+    "p9.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-third-number-lifted",
+   "medium": "motion",
+   "role": "speech balloon third number lifted",
+   "cite": [
+    "p10.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-each-boat-tip",
+   "medium": "motion",
+   "role": "speech balloon each boat tip",
+   "cite": [
+    "p11.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-size-history-speed-differ",
+   "medium": "motion",
+   "role": "speech balloon size history speed differ",
+   "cite": [
+    "p12.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-what-makes-them-boats",
+   "medium": "motion",
+   "role": "speech balloon what makes them boats",
+   "cite": [
+    "p12.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-what-they-share-direction",
+   "medium": "motion",
+   "role": "speech balloon what they share direction",
+   "cite": [
+    "p13.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-workshop-no-room",
+   "medium": "motion",
+   "role": "speech balloon workshop no room",
+   "cite": [
+    "p14.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-in-here-there-is",
+   "medium": "motion",
+   "role": "speech balloon in here there is",
+   "cite": [
+    "p14.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-look-closer",
+   "medium": "motion",
+   "role": "speech balloon look closer",
+   "cite": [
+    "p15.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-keep-tips-follow-back",
+   "medium": "motion",
+   "role": "speech balloon keep tips follow back",
+   "cite": [
+    "p15.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-they-dont-start-here",
+   "medium": "motion",
+   "role": "speech balloon they dont start here",
+   "cite": [
+    "p16.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-origin-much-farther",
+   "medium": "motion",
+   "role": "speech balloon origin much farther",
+   "cite": [
+    "p16.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-from-side-runs-together",
+   "medium": "motion",
+   "role": "speech balloon from side runs together",
+   "cite": [
+    "p17.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-two-ways-draw-arrows",
+   "medium": "motion",
+   "role": "speech balloon two ways draw arrows",
+   "cite": [
+    "p18.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-straight-distant-origin",
+   "medium": "motion",
+   "role": "speech balloon straight distant origin",
+   "cite": [
+    "p18.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-curving-local-origin",
+   "medium": "motion",
+   "role": "speech balloon curving local origin",
+   "cite": [
+    "p20.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-stay-straight-lines",
+   "medium": "motion",
+   "role": "speech balloon stay straight lines",
+   "cite": [
+    "p21.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-on-tray-tips-far-apart",
+   "medium": "motion",
+   "role": "speech balloon on tray tips far apart",
+   "cite": [
+    "p22.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-same-way-all-along",
+   "medium": "motion",
+   "role": "speech balloon same way all along",
+   "cite": [
+    "p23.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-middle-arrow-average",
+   "medium": "motion",
+   "role": "speech balloon middle arrow average",
+   "cite": [
+    "p23.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-concept-space-share",
+   "medium": "motion",
+   "role": "speech balloon concept space share",
+   "cite": [
+    "p25.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-call-it-boatness",
+   "medium": "motion",
+   "role": "speech balloon call it boatness",
+   "cite": [
+    "p25.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-not-in-dictionary",
+   "medium": "motion",
+   "role": "speech balloon not in dictionary",
+   "cite": [
+    "p26.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-we-made-it-up",
+   "medium": "motion",
+   "role": "speech balloon we made it up",
+   "cite": [
+    "p26.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-ness-on-qualities",
+   "medium": "motion",
+   "role": "speech balloon ness on qualities",
+   "cite": [
+    "p26.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-still-guess-what-it-means",
+   "medium": "motion",
+   "role": "speech balloon still guess what it means",
+   "cite": [
+    "p27.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-hold-on-to-word",
+   "medium": "motion",
+   "role": "speech balloon hold on to word",
+   "cite": [
+    "p27.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-look-back-down-arrow",
+   "medium": "motion",
+   "role": "speech balloon look back down arrow",
+   "cite": [
+    "p28.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "balloon-shafts-line-up-pattern",
+   "medium": "motion",
+   "role": "speech balloon shafts line up pattern",
+   "cite": [
+    "p29.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "boat-data",
+   "medium": "data",
+   "role": "boat size history speed values and colour map",
+   "cite": [
+    "p6.1",
+    "p6.3",
+    "p10.1",
+    "p11.1"
+   ],
+   "producer": "DATA-FIND"
+  },
+  {
+   "id": "music-bed",
+   "medium": "audio",
+   "role": "continuous music bed ducking under speech",
+   "cite": [
+    "cue:B049"
+   ],
+   "producer": "AUD-MUSIC-FIND"
+  }
+ ],
+ "panels_walked": [
+  "p1.1",
+  "p1.2",
+  "p1.3",
+  "p1.4",
+  "p2.1",
+  "p2.2",
+  "p2.3",
+  "p2.4",
+  "p3.1",
+  "p3.2",
+  "p3.3",
+  "p3.4",
+  "p4.1",
+  "p4.2",
+  "p4.3",
+  "p4.4",
+  "p5.1",
+  "p5.2",
+  "p5.3",
+  "p5.4",
+  "p6.1",
+  "p6.2",
+  "p6.3",
+  "p6.4",
+  "p7.1",
+  "p7.2",
+  "p7.3",
+  "p7.4",
+  "p8.1",
+  "p8.2",
+  "p8.3",
+  "p8.4",
+  "p9.1",
+  "p9.2",
+  "p9.3",
+  "p9.4",
+  "p10.1",
+  "p10.2",
+  "p10.3",
+  "p10.4",
+  "p11.1",
+  "p11.2",
+  "p11.3",
+  "p11.4",
+  "p12.1",
+  "p12.2",
+  "p12.3",
+  "p12.4",
+  "p13.1",
+  "p13.2",
+  "p13.3",
+  "p13.4",
+  "p14.1",
+  "p14.2",
+  "p14.3",
+  "p14.4",
+  "p15.1",
+  "p15.2",
+  "p15.3",
+  "p15.4",
+  "p16.1",
+  "p16.2",
+  "p16.3",
+  "p16.4",
+  "p17.1",
+  "p17.2",
+  "p17.3",
+  "p17.4",
+  "p18.1",
+  "p18.2",
+  "p18.3",
+  "p18.4",
+  "p19.1",
+  "p19.2",
+  "p19.3",
+  "p19.4",
+  "p20.1",
+  "p20.2",
+  "p20.3",
+  "p20.4",
+  "p21.1",
+  "p21.2",
+  "p21.3",
+  "p21.4",
+  "p22.1",
+  "p22.2",
+  "p22.3",
+  "p22.4",
+  "p23.1",
+  "p23.2",
+  "p23.3",
+  "p23.4",
+  "p24.1",
+  "p24.2",
+  "p24.3",
+  "p24.4",
+  "p25.1",
+  "p25.2",
+  "p25.3",
+  "p25.4",
+  "p26.1",
+  "p26.2",
+  "p26.3",
+  "p26.4",
+  "p27.1",
+  "p27.2",
+  "p27.3",
+  "p27.4",
+  "p28.1",
+  "p28.2",
+  "p28.3",
+  "p28.4",
+  "p29.1",
+  "p29.2",
+  "p29.3",
+  "p29.4",
+  "p30.1",
+  "p30.2",
+  "p30.3",
+  "p30.4",
+  "p31.1",
+  "p31.2",
+  "p31.3",
+  "p31.4",
+  "p32.1",
+  "p32.2",
+  "p32.3",
+  "p32.4",
+  "p33.1",
+  "p33.2",
+  "p33.3",
+  "p33.4",
+  "p34.1",
+  "p34.2",
+  "p34.3",
+  "p34.4",
+  "p35.1",
+  "p35.2",
+  "p35.3",
+  "p35.4",
+  "p36.1",
+  "p36.2",
+  "p36.3",
+  "p36.4",
+  "p37.1",
+  "p37.2",
+  "p37.3",
+  "p37.4"
+ ],
+ "empty_panels": [
+  {
+   "panel": "p1.1",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.2",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.3",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.4",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p2.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p2.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p2.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p2.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p3.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p3.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p3.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p3.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p4.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p4.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p5.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p5.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p6.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p6.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p7.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p7.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p17.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p17.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p18.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p18.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p19.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p19.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p20.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p20.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p21.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p21.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p22.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p22.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p23.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p23.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p24.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p24.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p25.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p25.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p26.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p26.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p27.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p27.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p28.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p28.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p29.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p29.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p30.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p30.3",
+   "reason": "blank"
+  },
+  {
+   "panel": "p30.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p31.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p31.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p31.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p31.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p32.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p32.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p32.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p32.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p33.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p33.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p33.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p33.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p34.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p34.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p34.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p34.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p35.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p35.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p35.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p35.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p36.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p36.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p36.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p36.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p37.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p37.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p37.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p37.4",
+   "reason": "appendix"
+  }
+ ]
+}

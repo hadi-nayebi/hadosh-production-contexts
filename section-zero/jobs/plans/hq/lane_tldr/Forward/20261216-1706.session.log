@@ -1,0 +1,12 @@
+session_id: fwd1706-6f44defbdfd7299b
+RUN sync muse/sz-jobs head ac3999149e7c513ee9ad6787b2dc754466ea418f fetch 37 exit 0; five sync-set files present; jobcommit/gitq fresh
+DECIDE 1648-resp landed, 1654-resp missing first wake after it, picker may run; types OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12
+RUN lane_wake --lane Forward --worker Forward-1706 --side noema --claim exit 0 CLAIMED ASSET-PLAN-U5-noema-R19 kill 2026-12-16T22:48:54+00:00
+RUN sources verified pinned blob shas PDF/transcript/registry/standards exit 0
+RUN walked 37 pages 148 panels via rendered contact sheets; 92 rows, 95 empty, 53 cited
+RUN claimed_head inserted beside claimed_by; plan_check verbatim exit 3 claimed_head git step only (no clone); note check exit 0
+BLOCKED plan_check claimed_head git verification unavailable no clone SZ_GIT_ROOT unset, disclosed not claimed success
+RUN jobs.py seal ASSET-PLAN-U5-noema-R19 exit 0 SUBMITTED own 3.0 min
+DECIDE checks 2/2 counts note+TLDR exit 0; plan_check exit 3 disclosed in findings per skill floor
+DECIDE narration quadrants appendix, p30.3 blank, from own walk
+RUN TLDR + session log written, one commit with instance+plan+note, readback at remote head
