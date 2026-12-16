@@ -1,0 +1,70 @@
+{
+  "panels": [
+    {
+      "panel_id": "P4",
+      "beat_ids": [
+        "B099.3"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P4",
+          "text": "We never mix these up,"
+        },
+        {
+          "panel_id": "P4",
+          "text": "because we read every word in its context."
+        }
+      ],
+      "purpose": "show that we read every word in its context, so the words before bank change what it means by lending it some of their direction",
+      "panel_brief": "show that we read every word in its context, so the words before bank change what it means by lending it some of their direction. Generated comic collage panel in a dark void: two rows of glowing word tiles one above the other, the upper row beside flowing river water and the lower row beside stacked coins, the whole upper river row glowing warmly as one connected line while the lower row stays dim.",
+      "effect": "The upper river row of word tiles glows as a whole while the lower coin row stays dim.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U12S2-ravi-PROD/briefs/P4.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U12S2-ravi-PROD/briefs/P4.prompt.txt"
+    },
+    {
+      "panel_id": "P5",
+      "beat_ids": [
+        "B100"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P5",
+          "text": "So the words before bank have to change what it means."
+        },
+        {
+          "panel_id": "P5",
+          "text": "And the only thing they have is their direction."
+        }
+      ],
+      "purpose": "show that we read every word in its context, so the words before bank change what it means by lending it some of their direction",
+      "panel_brief": "show that we read every word in its context, so the words before bank change what it means by lending it some of their direction. Generated comic collage panel in a dark void: two rows of word tiles, each tile carrying a small glowing arrow, the arrows of the earlier tiles in both rows brightening and pointing firmly while the final tile in each row stays plain and nothing yet connects the tiles to it.",
+      "effect": "The arrows on the earlier word tiles brighten in both rows; no connecting threads appear yet.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U12S2-ravi-PROD/briefs/P5.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U12S2-ravi-PROD/briefs/P5.prompt.txt"
+    },
+    {
+      "panel_id": "P6",
+      "beat_ids": [
+        "B100.1"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P6",
+          "text": "Bank borrows some of theirs."
+        },
+        {
+          "panel_id": "P6",
+          "text": "River pulls it toward water. Cash pulls it toward money."
+        }
+      ],
+      "purpose": "show that we read every word in its context, so the words before bank change what it means by lending it some of their direction",
+      "panel_brief": "show that we read every word in its context, so the words before bank change what it means by lending it some of their direction. Generated comic collage panel in a dark void: fine glowing threads run back from the final tile of each of two word rows to every earlier tile, the upper final arrow turning toward flowing river water and the lower final arrow turning toward stacked coins, each settling among its own kind.",
+      "effect": "Threads run back from each final tile to every earlier tile and the two final arrows turn apart, one toward the river water and one toward the coins.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U12S2-ravi-PROD/briefs/P6.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U12S2-ravi-PROD/briefs/P6.prompt.txt"
+    }
+  ]
+}

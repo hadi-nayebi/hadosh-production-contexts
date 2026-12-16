@@ -1,0 +1,26 @@
+{
+  "panels": [
+    {
+      "panel_id": "P14",
+      "beat_ids": [
+        "B098.3"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P14",
+          "text": "But adding has a catch."
+        },
+        {
+          "panel_id": "P14",
+          "text": "The same word doesn't always point the same way."
+        }
+      ],
+      "purpose": "Purpose: turn from adding pieces to the catch that the same word doesn't always point the same way",
+      "panel_brief": "Purpose: turn from adding pieces to the catch that the same word doesn't always point the same way. Generated comic collage panel in a dark void: one plain glowing card drops into two open context window frames side by side; in the left frame its bright arrow points up and to the right, in the right frame the same card's arrow points down and to the left, the two frames holding different stacked pages.",
+      "effect": "The same card lands in two windows and its arrow points opposite ways in each.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U11S6-ravi-PROD/briefs/P14.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U11S6-ravi-PROD/briefs/P14.prompt.txt"
+    }
+  ]
+}

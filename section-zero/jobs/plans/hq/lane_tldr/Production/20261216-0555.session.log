@@ -1,0 +1,19 @@
+session_id: prod-0555-65285aed
+05:56:01 step 1 RUN git fetch fresh muse/sz-jobs; read prev TLDR 0550 + resp exists
+05:56:03 step 1 EXIT 0 prev 0550 resp present, fetch ok
+05:56:03 DECIDE proceed claim production
+05:56:03 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0555 --side ravi --run-kind production --claim
+05:56:13 step 2 EXIT 0 claimed PDF-SEG-DRAFT-U11S6-ravi-PROD
+05:56:13 step 3 RUN read instance, context_pack, segments, history files, _later
+05:56:38 step 3 EXIT 0 history+pack+segments read, pinned shas match
+05:56:38 step 4 RUN write draft.json briefs/P14.txt briefs/P14.prompt.txt submit note
+05:56:38 step 4 EXIT 0 draft+brief+prompt+submit written
+05:56:48 step 5 RUN deliverable checks extracted from instance front matter
+05:56:48 step 5 EXIT 0 checks run (see TLDR count)
+05:56:48 step 6 RUN python3 plans/core/jobs/jobs.py --help
+05:57:07 step 6 EXIT 0 seal syntax known
+05:57:07 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U11S6-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U11S6-ravi-PROD/draft.json
+05:57:26 step 7 EXIT 0 sealed SUBMITTED own 1.0
+05:57:26 step 8 RUN write TLDR + OPS-LANE-TLDR v11 deliverable checks
+05:57:27 step 8 EXIT 0 TLDR written, OPS checks run
+05:57:53 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0555 "Production 0555 PDF-SEG-DRAFT U11S6 P14" --files <instance files> <TLDR> <session log> --author ravi

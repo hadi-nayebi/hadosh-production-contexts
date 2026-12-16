@@ -1,0 +1,23 @@
+session_id: f0fb5fcc-5a3c-4252-8555-77555e811c34
+05:55:51 step 1 RUN date; ls lane_tldr/TestB; cat OPS-LANE-TLDR.md
+05:55:51 step 1 EXIT 0 OPS-LANE-TLDR v11; prev 0552 TLDR+resp present
+05:56:19 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+05:56:19 step 2 EXIT 0 FETCH_HEAD f70e2cad
+05:56:19 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0555 --side ravi --claim
+05:56:32 step 3 EXIT 0 claimed PDF-SEG-DRAFT-U12S2-ravi-PROD v14
+05:56:32 step 4 RUN read history files + instance FM + context pack + segments S2
+05:56:53 step 4 EXIT 0 history+instance+pack read; pinned shas match
+05:56:53 step 5 RUN cat prior brief/prompt/submit shapes
+05:57:08 step 5 EXIT 0 shapes read
+05:57:08 step 6 RUN write draft.json + briefs/prompts P4-P6 + submit note
+05:57:08 DECIDE one visual idea per panel: P4 river sentence glows whole, P5 earlier arrows brighten unconnected, P6 threads back and bank arrows turn to own families; purpose verbatim from pack in every brief; no axis trigger words so axis_labels empty
+05:57:16 step 6 EXIT 0 draft+briefs+prompts+submit written
+05:57:16 step 7 RUN 5 instance deliverable checks as written
+05:57:25 step 7 EXIT 0 checks 5/5 exit 0
+05:57:25 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U12S2-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U12S2-ravi-PROD/draft.json
+05:57:42 step 8 EXIT 0 sealed SUBMITTED own 1.0
+05:57:42 step 9 RUN write TLDR 20261216-0555.md
+05:57:42 step 9 EXIT 0 TLDR written
+05:57:42 step 10 RUN OPS-LANE-TLDR v11 deliverable checks with report_file/lane fills
+05:58:03 step 10 EXIT 0 OPS checks 2/2 exit 0 (first parse attempt failed on --- split, reran via deliverables line)
+05:58:03 step 11 RUN python3 plans/context/jobcommit.py TLDR-B0555 ... --files instance draft briefs prompts submit TLDR log --author ravi
