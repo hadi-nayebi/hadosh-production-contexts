@@ -8047,6 +8047,7 @@
 {"id": "ctx-lane-20261216-0417-resp", "lane": "Context", "tldr": "20261216-0417", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:picker]; F2 [L:mint]", "resp": "plans/hq/lane_tldr/Context/20261216-0417-resp.md", "at": "2026-12-16 04:18 EST"},
 {"id": "ctx-lane-20261216-0420-resp", "lane": "Context", "tldr": "20261216-0420", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:picker]", "resp": "plans/hq/lane_tldr/Context/20261216-0420-resp.md", "at": "2026-12-16 04:21 EST"},
 {"id": "ctx-lane-20261216-0423-resp", "lane": "Context", "tldr": "20261216-0423", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:picker]; F2 [L:mint]", "resp": "plans/hq/lane_tldr/Context/20261216-0423-resp.md", "at": "2026-12-16 04:25 EST"},
-{"id": "ctx-lane-20261216-0426-resp", "lane": "Context", "tldr": "20261216-0426", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:picker]; F2 [L:mint]; F3 [L:fm]; F4 [L:check]", "resp": "plans/hq/lane_tldr/Context/20261216-0426-resp.md", "at": "2026-12-16 04:29 EST"}
+{"id": "ctx-lane-20261216-0426-resp", "lane": "Context", "tldr": "20261216-0426", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:picker]; F2 [L:mint]; F3 [L:fm]; F4 [L:check]", "resp": "plans/hq/lane_tldr/Context/20261216-0426-resp.md", "at": "2026-12-16 04:29 EST"},
+{"id": "fwd-lane-20261216-0424-resp", "lane": "Forward", "tldr": "20261216-0424", "decision": "accept", "flow": "none", "findings_routed": "unprovisioned cite git root to provisioning; engine debt to lead", "resp": "plans/hq/lane_tldr/Forward/20261216-0424-resp.md", "at": "2026-12-16 04:31 EST"}
 ]
 }
