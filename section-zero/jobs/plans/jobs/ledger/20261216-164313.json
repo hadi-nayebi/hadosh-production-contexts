@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-1641",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1641.md",
+   "hq/lane_tldr/Context/20261216-1641.session.log",
+   "hq/lane_tldr/TestB/20261216-1640-resp.md",
+   "hq/lane_tldr/TestB/20261216-1640-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1640 idle"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1641 picked none exit 4",
+  "enqueued_at": 1797457346.266942
+ },
+ {
+  "job_id": "TLDR-P1641",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1641.md",
+   "hq/lane_tldr/Production/20261216-1641.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Production 1641 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1641 picked none exit4",
+  "enqueued_at": 1797457357.2540848
+ },
+ {
+  "job_id": "SWEEP-1643",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1640-2__context__1640.md",
+   "hq/team_ravi/context-20261216-1640__context__1640.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

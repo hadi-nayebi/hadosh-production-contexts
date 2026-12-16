@@ -1,0 +1,13 @@
+session_id: prod-1641-6b4513ee
+16:41:37 step 1 RUN ls previous TLDR/resp; read OPS-LANE-TLDR v11
+16:41:37 step 1 EXIT 0 prev 1638 has resp; type v11 read
+16:41:37 step 2 RUN git fetch repo muse/sz-jobs
+16:41:38 step 2 EXIT 0 fetch done
+16:41:38 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1641 --side ravi --run-kind production --claim
+16:42:30 step 3 EXIT 4 NONE claimable; 23 skipped (18 side noema, 4 ASSET-ADOPT not graduated, 1 PDF-LEGIBILITY noema counted in 18); unlocked 2 ASSET-ADOPT ravi
+16:42:30 DECIDE picked none is mint/pool fault, not worker skip; fetch lock noted
+16:42:30 step 4 RUN write TLDR 20261216-1641.md
+16:42:30 step 4 EXIT 0 TLDR written
+16:42:30 step 5 RUN jobcommit TLDR-P1641
+16:42:35 DECIDE correction step2 fetch exit was 128 shallow.lock, not 0
+16:42:37 step 5 EXIT 0 jobcommit done
