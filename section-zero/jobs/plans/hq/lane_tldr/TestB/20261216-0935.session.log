@@ -1,0 +1,28 @@
+session_id: TestB-0935-worker-1797431713
+09:35:13 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls -t plans/hq/lane_tldr/TestB | head -20
+09:35:14 step 1 EXIT 0 fetch done, previous lane files listed
+09:35:22 step 2 RUN cat plans/hq/lane_tldr/TestB/20261216-0929.md
+09:35:22 step 2 EXIT 0 previous TLDR read, resp pending one wake
+09:35:31 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0935 --side ravi --claim
+09:35:42 step 3 EXIT 0 lane_wake output saved scratch/testb0935-wake.txt
+09:35:52 step 4 RUN cat history files + instance + brief + prompt; grep deliverables type
+09:35:52 step 4 EXIT 0 history/instance/brief/prompt read
+09:36:04 step 5 RUN media.image_gen prompt verbatim from P19.prompt.txt size 1920x1080
+09:36:04 DECIDE verbatim prompt, single full-frame, no text, to avoid U8S3P4 split and U8S3P5 off-brief figures
+09:36:34 step 5 EXIT 0 generated webp 1920x1080
+09:36:34 step 6 RUN convert webp to plans/job_instances/PDF-PANEL-IMAGE-U10S5P19-ravi-PROD/P19.png and identify
+09:36:35 step 6 EXIT 0 P19.png written
+09:36:46 step 7 RUN read plans/AGENTS.md; view P19.png
+09:36:46 step 7 EXIT 0 viewed P19 single full-frame glowing origin 3 arrows boat direction faint copies no text
+09:36:55 step 8 RUN cat previous provenance example; write provenance+submit with shas
+09:36:55 step 8 EXIT 0 provenance format and shas read
+09:37:09 step 9 RUN write P19.provenance.txt and submit note
+09:37:09 step 9 EXIT 0 provenance and submit written
+09:37:23 step 10 RUN 3 instance deliverable checks; jobs.py seal --help
+09:37:26 step 10 EXIT 0 checks run, seal help read
+09:37:38 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U10S5P19-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U10S5P19-ravi-PROD/P19.png
+09:37:38 step 11 EXIT 0 sealed
+09:37:58 step 12 RUN write TLDR 20261216-0935.md; run 2 OPS-LANE-TLDR deliverable checks
+09:37:58 step 12 EXIT 0 TLDR written, OPS checks run (see stdout)
+09:38:31 step 13 RUN python3 plans/context/jobcommit.py TLDR-B0935 "TestB 0935 PDF-PANEL-IMAGE-U10S5P19-ravi-PROD submitted" --files plans/job_instances/PDF-PANEL-IMAGE-U10S5P19-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U10S5P19-ravi-PROD/P19.png plans/job_instances/PDF-PANEL-IMAGE-U10S5P19-ravi-PROD/P19.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U10S5P19-ravi-PROD-submit.md plans/hq/lane_tldr/TestB/20261216-0935.md plans/hq/lane_tldr/TestB/20261216-0935.session.log --author ravi
+09:38:31 step 13 EXIT 0 jobcommit queued TLDR-B0935 (verify in fresh git, agent action 2)
