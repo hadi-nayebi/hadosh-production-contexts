@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261216-0340-a1
+03:40:37 step 0 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md + previous 0330 TLDR/session log
+03:40:37 step 0 EXIT 0 OPS-LANE-TLDR v10 read; previous 0330 TLDR+resp pair present
+03:40:40 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:40:50 step 1 EXIT 0 fetched muse/sz-jobs
+03:40:50 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0340 --side ravi --claim
+03:41:00 step 2 EXIT 4 NONE claimable; 9 candidates all SKIPPED as production runs (PDF-SEGMENT U6/U7/U8/U10-U14 PROD, PDF-SEG-CONTEXT-U9S2-ravi-PROD); killed none, unlocked 0, running own none, blocked own none
+DECIDE picked none per OPS-LANE-TLDR exit 4 rule; production instances are not claimable by this test-kind wake, routing is agent/Ravi-main decision, worker claims nothing by hand
+03:41:23 step 3 RUN grep picked-none TLDR examples in plans/hq/lane_tldr/Context/
+03:41:23 step 3 EXIT 0 picked-none shape confirmed (stamps none/none, checks 1/1, queued TLDR-<HHMM>)
+03:41:42 step 4 RUN python3 plans/context/jobcommit.py --help
+03:41:42 step 4 EXIT 0 jobcommit queues under job id, exit 0 = queued not landed
+03:42:03 step 5 RUN write TLDR 20261216-0340.md + run OPS-LANE-TLDR v10 deliverable checks (report_file substituted, lane Context)
+03:42:43 step 5 EXIT 0 both deliverable checks exit 0 (tldr 0, instance picked-none 0); TLDR checks line 1/1 per picked-none coherence (n<=1)
+03:42:43 step 6 RUN python3 plans/context/jobcommit.py TLDR-0340 "Context 0340 lane TLDR picked none exit 4" --files plans/hq/lane_tldr/Context/20261216-0340.md plans/hq/lane_tldr/Context/20261216-0340.session.log --author ravi
+03:42:57 step 6 EXIT 0 QUEUED TLDR-0340 (2 files, depth 1); queued is not landed, agent verifies
