@@ -1,0 +1,17 @@
+session_id: sz-testb-20261216-1350-w1
+13:50:22 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; cat plans/hq/lane_tldr/TestB/20261216-1348-resp.md; date
+13:50:29 step 1 EXIT 0 fetch ok FETCH_HEAD 3cbcee728; 1348 TLDR+resp paired, claim allowed
+DECIDE stamp 1350 worker TestB-1350 session sz-testb-20261216-1350-w1; picker is only claimer
+13:50:29 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1350 --side ravi --claim
+13:50:52 step 2 EXIT 4 NONE claimable; SKIPPED 3 PDF-LEGIBILITY noema-side; blocked own PDF-FRESH-CHECK-U8-ravi-R1 agent-routed; review candidates PDF-LEGIBILITY-U1-ravi-CAL1, PDF-LEGIBILITY-U14-noema-R3C not hand-picked
+DECIDE picked none MINIMAL; stamps none/none per OPS-LANE-TLDR v11; no hand pick, picker is only claimer
+13:51:09 step 3 RUN write plans/hq/lane_tldr/TestB/20261216-1350.md TLDR MINIMAL picked none
+13:51:09 step 3 EXIT 0 TLDR written
+13:51:09 step 4 RUN OPS-LANE-TLDR v11 deliverable-1 check on 20261216-1350.md parsed from type front matter
+13:51:15 step 4 EXIT 1 yaml split on --- inside check string, harness fault not TLDR
+13:51:15 step 5 RUN deliverable-1 check via line-based json parse of deliverables front-matter line
+13:51:20 step 5 EXIT 0 deliverable-1 check exit 0, checks 1/1 honest
+13:51:20 step 6 RUN sed session counts in TLDR to RUN 7
+13:51:20 step 6 EXIT 0 counts updated
+13:51:20 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1350 "TestB 1350 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-1350.md plans/hq/lane_tldr/TestB/20261216-1350.session.log --author ravi
+13:51:26 step 7 EXIT 0 QUEUED TLDR-B1350 catalog/done rowless 2 files depth 7; not yet landed, agent verifies

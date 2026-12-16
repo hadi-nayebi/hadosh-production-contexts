@@ -1,0 +1,122 @@
+[
+ {
+  "job_id": "TLDR-1350",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1350.md",
+   "hq/lane_tldr/Context/20261216-1350.session.log",
+   "hq/lane_tldr/TestB/20261216-1348-resp.md",
+   "hq/lane_tldr/TestB/20261216-1348-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1348 idle"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1350 picked none exit 4 all candidates noema-side",
+  "enqueued_at": 1797447008.143711
+ },
+ {
+  "job_id": "TLDR-1346",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1346-resp.md",
+   "hq/lane_tldr/Context/20261216-1346-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1346 blocked",
+  "enqueued_at": 1797447021.6195743
+ },
+ {
+  "job_id": "TLDR-1347a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U13-noema-R6.md",
+   "job_types/_claims/locks/PDF-ASSEMBLE.review.v13.lock"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "cross-review PDF-ASSEMBLE-U13-noema-R6 DONE (8/8 checks, sample 5/5); PDF-LEGIBILITY held by tldr1343 skipped",
+  "enqueued_at": 1797447052.7217963
+ },
+ {
+  "job_id": "TLDR-P1350",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1350.md",
+   "hq/lane_tldr/Production/20261216-1350.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1350 picked none exit4",
+  "enqueued_at": 1797447072.303868
+ },
+ {
+  "job_id": "TLDR-B1350",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1350.md",
+   "hq/lane_tldr/TestB/20261216-1350.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1350 picked none exit4",
+  "enqueued_at": 1797447080.695408
+ },
+ {
+  "job_id": "TLDR-1347c",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U2-ravi-R6.md"
+  ],
+  "deletes": [],
+  "lines_added": 202,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint ASSET-PLAN-U2-ravi-R6 CLAIMABLE priority 6 (mint-ahead, U2 varied from R5 U4)",
+  "enqueued_at": 1797447083.2593338
+ },
+ {
+  "job_id": "SWEEP-1352",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1350__testb__1350.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261216-1350
+13:50:15 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls plans/hq/lane_tldr/Context/ | tail; cat previous TLDR + OPS-LANE-TLDR v11
+13:50:23 step 1 EXIT 0 fresh head 3cbcee728; prev TLDR 1346 unanswered one wake only, claim allowed
+13:50:23 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1350 --side ravi --claim
+13:50:49 step 2 EXIT 4 NONE claimable; 3 candidates SKIPPED side noema != ravi; blocked own PDF-FRESH-CHECK-U10-ravi-R2 awaits agent routing
+13:50:49 DECIDE picked none exit 4; TLDR MINIMAL stamps none/none per v9; no claim made
+13:51:04 step 3 RUN write TLDR 20261216-1350.md picked-none; run OPS-LANE-TLDR v11 deliverable-1 check on it
+13:51:09 step 3 EXIT 0 TLDR written picked-none; deliverable-1 check exit 0
+13:51:09 step 4 RUN python3 plans/context/jobcommit.py TLDR-1350 "Context 1350 picked none exit 4 all candidates noema-side" --files plans/hq/lane_tldr/Context/20261216-1350.md plans/hq/lane_tldr/Context/20261216-1350.session.log --author ravi
+13:51:09 step 4 EXIT 0 jobcommit queued TLDR-1350

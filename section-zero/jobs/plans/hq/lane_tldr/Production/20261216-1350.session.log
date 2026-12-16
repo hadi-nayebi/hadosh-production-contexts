@@ -1,0 +1,11 @@
+session_id: prod-worker-20261216-1350-a1
+13:50:25 step 1 RUN cd ~/workspace/section-zero/polish && date '+%Y%m%d-%H%M %H:%M:%S %Z' && mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch && ls plans/job_types/ops/OPS-LANE-TLDR.md
+13:50:25 step 1 EXIT 0 stamp 20261216-1350 EST, lane dir ready, OPS-LANE-TLDR present
+13:50:30 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:50:41 step 2 EXIT 0 fetch ok; previous TLDR 20261216-1347 has -resp, claim allowed
+13:50:41 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1350 --side ravi --run-kind production --claim
+13:50:57 step 3 EXIT 4 NONE claimable; 3 candidates skipped side noema != ravi; review-instead list printed
+13:50:57 DECIDE exit 4 per cron body: TLDR MINIMAL picked none, claim nothing, stop
+13:51:00 step 4 RUN write TLDR plans/hq/lane_tldr/Production/20261216-1350.md and commit via jobcommit TLDR-P1350
+13:51:10 step 4 EXIT 0 TLDR written
+13:51:10 step 5 RUN python3 plans/context/jobcommit.py TLDR-P1350 "Production 1350 picked none exit4" --files plans/hq/lane_tldr/Production/20261216-1350.md plans/hq/lane_tldr/Production/20261216-1350.session.log --author ravi
