@@ -85,7 +85,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U6S1-noema
 type_version: 5
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: Draft layout+balloons+briefs for Unit 6 segment 1 (B057-B058, panels P1/P2) from Noema job-2 context pack (first-run job 3)
 source:
@@ -130,8 +130,15 @@ history:
 - 2026-12-16T02:06:34+00:00 CLAIMABLE->CLAIMED by noema-queueR86
 - 2026-12-16T02:07:07+00:00 CLAIMED->RUNNING
 - 2026-12-16T02:07:07+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U6S1-noema/draft.json
+- 2026-12-16T02:16:50+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T02:16:50+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T02:26:34+00:00'
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U6S1-noema/draft.json
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'wake2111 cross-review: 5/5 deliverable checks rerun exit 0; balloons verbatim B057/B058, purpose kept, briefs true; input differs from Ravi original so star waits on ravi-R same-input cross-review'
+  at: '2026-12-16T02:16:50+00:00'
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start

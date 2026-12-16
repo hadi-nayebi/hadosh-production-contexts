@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "TLDR-2117m",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-892.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-892 n-1949+n-1950 job3 same-input rerun",
+  "enqueued_at": 1797387392.3737092
+ },
+ {
+  "job_id": "TLDR-2111e",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U6S1-noema.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "job3 Noema side DONE (Ravi cross-review 5/5); star1 pending ravi-R cross-review",
+  "enqueued_at": 1797387410.6607225
+ },
+ {
+  "job_id": "SWEEP-2117",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261215-2114-2__liaison__2114.md",
+   "hq/team_ravi/liaison-20261215-2114__liaison__2114.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
