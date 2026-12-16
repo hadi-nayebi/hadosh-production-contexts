@@ -1,0 +1,45 @@
+session_id: prod-worker-20261216-0545-65dfe15c
+05:46:15 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+05:46:16 step 1 EXIT 0 a4fb22595 batch 05:45:22: 4 jobs (+244 -6 lines, 22 files)
+05:46:22 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0545 --side ravi --run-kind production --claim
+05:46:28 step 2 EXIT 0 [lane Production] killed now: none · unlocked: 2 ['PDF-SEG-CONTEXT-U8S4-ravi-PROD', 'PDF-SEG-DRAFT-U8S3-ravi-PROD'] · running own: none · blocked own (agent's t
+05:46:33 step 3 RUN bash -c for f in plans/job_instances/PDF-SEG-CONTEXT-U13S7-ravi-PROD.md plans/job_instances/PDF-SEG-CONTEXT-U8S3-ravi-PROD.md plans/hq/lane_tldr/TestB/20261216-0538.md plans/hq/lane_tldr/TestB/20261216-0541-resp.md plans/hq/lane_tldr/TestB/20261216-0541.md plans/job_types/_later/PDF-SEG-CONTEXT.md; do echo "== $f"; head -c 1200 "$f"; echo; done
+05:46:33 step 3 EXIT 0 == plans/job_instances/PDF-SEG-CONTEXT-U13S7-ravi-PROD.md
+05:46:42 step 4 RUN bash -c grep -E "^(instance_id|type_version|lifecycle|claimed_by|claimed_at|scope|standards_ids|prev_segment|segment_index|target_files|objective|skill_sha|run_kind):" -A3 plans/job_instances/PDF-SEG-CONTEXT-U8S4-ravi-PROD.md | head -80; echo ==DELIV==; python3 - <<PY
+import re
+t=open("plans/job_instances/PDF-SEG-CONTEXT-U8S4-ravi-PROD.md").read()
+fm=t.split("---",2)[1]
+for k in ["deliverables","scope","standards_ids","prev_segment"]:
+    m=re.search(rf"^{k}:.*?(?=^[a-z_]+:|\Z)",fm,re.M|re.S)
+    print(k, m.group(0)[:3000] if m else "MISSING")
+PY
+05:46:42 step 4 EXIT 0 instance_id: PDF-SEG-CONTEXT-U8S4-ravi-PROD
+05:46:49 step 5 RUN bash -c cat plans/job_instances/PDF-SEG-CONTEXT-U8S3-ravi-PROD/context_pack.md; echo ==SEG S4==; python3 - <<PY
+import json
+d=json.load(open("plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json"))
+print(json.dumps(d,indent=1)[:6000])
+PY
+05:46:49 step 5 EXIT 0 unit: unit-08
+05:46:54 step 6 RUN bash -c grep -n -A6 -E "B079\.6|B080|B082" plans/context/units/unit-08/TRANSCRIPT_LOCKED.md | head -120
+05:46:54 step 6 EXIT 0 4:Hadi 02:10: v9 'not bad'; only the 'surface has local maps' line is not useful — replace/adjust it, then this is the final version. v10 changes only B080: 'So
+05:47:00 step 7 RUN bash -c cd ~/workspace/section-zero/repo && for p in section-zero/jobs/plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json section-zero/jobs/plans/context/units/unit-08/TRANSCRIPT_LOCKED.md section-zero/jobs/plans/context/STANDARDS.draft.json; do echo "$p $(git rev-parse 58aa88d46c8904c87093fdc403928b78364c29bd:$p)"; done
+05:47:00 step 7 EXIT 0 section-zero/jobs/plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json b4caca07490195ee8e69aa5c72efb13ef0b523d3
+05:47:09 step 8 RUN cat plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U8S3-ravi-PROD-submit.md
+05:47:09 step 8 EXIT 0 instance: PDF-SEG-CONTEXT-U8S3-ravi-PROD
+05:47:14 DECIDE write context_pack mirroring accepted U8S3 shape; cite commit 58aa88d verified all 3 pinned blobs step 7
+05:47:38 step 9 RUN bash -c python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U8S4-ravi-PROD/context_pack.md --unit unit-08 --segment S4 --segment-index 4 --prev-segment S3 --standards-ids "T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37" --root . && test "$(grep -c "^- Purpose: " plans/job_instances/PDF-SEG-CONTEXT-U8S4-ravi-PROD/context_pack.md)" = 1 && echo CONTEXT_CHECK_OK
+05:47:38 step 9 EXIT 0 PASS
+05:47:44 step 10 RUN python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U8S4-ravi-PROD-submit.md --instance PDF-SEG-CONTEXT-U8S4-ravi-PROD --keys result
+05:47:44 step 10 EXIT 0 note: PASS
+05:47:48 step 11 RUN bash -c python3 plans/core/jobs/jobs.py --help 2>&1 | head -60
+05:47:48 step 11 EXIT 0 usage: jobs.py [-h]
+05:47:52 step 12 RUN bash -c python3 plans/core/jobs/jobs.py seal --help
+05:47:52 step 12 EXIT 0 usage: jobs.py seal [-h] --output OUTPUT instance
+05:47:56 step 13 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U8S4-ravi-PROD --output plans/job_instances/PDF-SEG-CONTEXT-U8S4-ravi-PROD/context_pack.md
+05:47:56 step 13 EXIT 0 PDF-SEG-CONTEXT-U8S4-ravi-PROD PDF-SEG-CONTEXT context pack unit-08 S4 (beats B080 B080.1 B082.1) from graduated PDF-SEGMENT U8 production output PDF-SEGMENT-U8
+05:48:01 step 14 RUN bash -c grep -E "^(lifecycle|claimed_by|done_at|own_minutes):" plans/job_instances/PDF-SEG-CONTEXT-U8S4-ravi-PROD.md; ls plans/job_instances/ | grep -E "U8S[45]" ; date +%H:%M:%S
+05:48:01 step 14 EXIT 0 lifecycle: SUBMITTED
+05:48:29 step 15 RUN bash -c grep -E "^(picked|stamps|checks|commit|worker_session):" plans/hq/lane_tldr/Production/20261216-0545.md && grep -E "^(lifecycle|claimed_by):" plans/job_instances/PDF-SEG-CONTEXT-U8S4-ravi-PROD.md
+05:48:29 step 15 EXIT 0 picked: PDF-SEG-CONTEXT-U8S4-ravi-PROD (PDF-SEG-CONTEXT@v12)
+05:48:36 step 16 RUN python3 plans/context/jobcommit.py TLDR-P0545 Production 0545 PDF-SEG-CONTEXT-U8S4-ravi-PROD context pack submitted --files plans/job_instances/PDF-SEG-CONTEXT-U8S4-ravi-PROD.md plans/job_instances/PDF-SEG-CONTEXT-U8S4-ravi-PROD/context_pack.md plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U8S4-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0545.md plans/hq/lane_tldr/Production/20261216-0545.session.log --author ravi
+05:48:36 step 16 EXIT 0 2026-12-16 05:48:36 QUEUED TLDR-P0545 catalog/done (rowless): Production 0545 PDF-SEG-CONTEXT-U8S4-ravi-PROD context pack submitted (5 files, depth 1)
