@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U6-ravi-R2
 type_version: 16
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Job 1 round 2 (star 2 attempt) on PDF-SEGMENT v16: segment Unit 6 locked transcript, same input as round 1, instance-folder target only (canonical segments refused under ab_existing); Ravi side,
   Context worker'
@@ -128,14 +128,17 @@ claimed_at: '2026-12-16T02:55:21+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T02:57:06+00:00'
+own_minutes: 1.8
 attempts: 0
 history:
 - 2026-12-16T02:54:30+00:00 PLANNED->PENDING minted
 - 2026-12-16T02:54:30+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T02:55:21+00:00 CLAIMABLE->CLAIMED by ravi-context
+- 2026-12-16T02:57:06+00:00 CLAIMED->RUNNING work + checks
+- 2026-12-16T02:57:06+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U6-ravi-R2/segments.json
 kill_at: '2026-12-16T03:15:21+00:00'
+seal_output: plans/job_instances/PDF-SEGMENT-U6-ravi-R2/segments.json
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
@@ -176,3 +179,6 @@ Trailers: `Job-Type: PDF-SEGMENT@v16` · `Lifecycle: SUBMITTED` · `Film-Delta: 
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
+
+## Step stamps (EST)
+- claim 21:55:21; segments 21:56:44 (fresh cut: S1 B057-B058, S2 B059-B061, S3 B062-B065); checks 3/3 exit 0 21:56:51

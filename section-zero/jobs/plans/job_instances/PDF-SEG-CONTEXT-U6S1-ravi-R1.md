@@ -58,8 +58,8 @@ info_flow: transcript->PDF
 deliverables:
 - kind: context_pack
   path: plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R1/context_pack.md
-  check: python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R1/context_pack.md --unit <scope.unit> --segment <scope.segment> --segment-index 1 --prev-segment none
-    --standards-ids "T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37" --root /home/hatch/workspace/section-zero/repo
+  check: python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R1/context_pack.md --unit unit-06 --segment S1 --segment-index 1 --prev-segment none --standards-ids
+    "T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37" --root /home/hatch/workspace/section-zero/repo
 - kind: hq_note
   path: plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U6S1-ravi-R1-submit.md
   check: python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U6S1-ravi-R1-submit.md --instance PDF-SEG-CONTEXT-U6S1-ravi-R1 --keys result
@@ -67,7 +67,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U6S1-ravi-R1
 type_version: 8
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Job 2 round 1 rerun (star withdrawn r-901, different inputs round 1) on PDF-SEG-CONTEXT v8: context pack unit-06 S1 (B057-B058) on canonical Noema segments bbac75a0, same input both sides; Ravi
   side, Context worker'
@@ -97,8 +97,8 @@ redo_of: ''
 deadline: ''
 claimed_by: ravi-context
 claimed_at: '2026-12-16T02:55:21+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T02:57:20+00:00'
+own_minutes: 2.0
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -106,7 +106,10 @@ history:
 - 2026-12-16T02:54:30+00:00 PLANNED->PENDING minted
 - 2026-12-16T02:54:30+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T02:55:21+00:00 CLAIMABLE->CLAIMED by ravi-context
+- 2026-12-16T02:57:20+00:00 CLAIMED->RUNNING pack + checks
+- 2026-12-16T02:57:20+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R1/context_pack.md
 kill_at: '2026-12-16T03:15:21+00:00'
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R1/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
@@ -124,3 +127,6 @@ Instance front matter; producer outputs for depends_on; locked transcript + inje
 Subject instance_id change. Trailers Job-Type:PDF-SEG-CONTEXT@v8 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
+
+## Step stamps (EST)
+- claim 21:55:21; pack 21:56:44; hq_note exit 0; context_pack check as minted exit 2 (unresolved <scope.unit>/<scope.segment> placeholders survived mint; mint resolve table lacks scope.* keys). Placeholders replaced with scope values unit-06/S1 in instance, check then exit 0. Mint defect: resolve must include scope.* or refuse unresolved tokens (it refused in earlier rounds).

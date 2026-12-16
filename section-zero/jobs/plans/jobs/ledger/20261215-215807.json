@@ -1,0 +1,79 @@
+[
+ {
+  "job_id": "FR3R2-PDF-SEG-DRAFT-U6S1-RAVI",
+  "author": "ravi",
+  "files": [
+   "context/reports/FR3R2-PDF-SEG-DRAFT-U6S1-RAVI.md",
+   "hq/inbox_ravi/PDF-SEG-DRAFT-U6S1-ravi-R2-submit.md",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi-R2.md",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi-R2/briefs/P1.txt",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi-R2/briefs/P2.txt",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi-R2/draft.json",
+   "jobs/ctx/69709.md"
+  ],
+  "deletes": [],
+  "lines_added": 84,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "FR3R2-PDF-SEG-DRAFT-U6S1-RAVI.md": [
+    0,
+    329
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "PDF-SEG-DRAFT-U6S1-ravi-R2 SUBMITTED, checks exit 0",
+  "enqueued_at": 1797389852.2815182
+ },
+ {
+  "job_id": "FR1R2-PDF-SEGMENT-U6-RAVI",
+  "author": "ravi",
+  "files": [
+   "context/reports/FR1R2-PDF-SEGMENT-U6-RAVI.md",
+   "hq/inbox_ravi/PDF-SEGMENT-U6-ravi-R2-submit.md",
+   "job_instances/PDF-SEGMENT-U6-ravi-R2.md",
+   "job_instances/PDF-SEGMENT-U6-ravi-R2/segments.json",
+   "jobs/ctx/69749.md"
+  ],
+  "deletes": [],
+  "lines_added": 139,
+  "lines_removed": 3,
+  "beat_bytes": {
+   "FR1R2-PDF-SEGMENT-U6-RAVI.md": [
+    0,
+    321
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "PDF-SEGMENT-U6-ravi-R2 SUBMITTED, checks exit 0",
+  "enqueued_at": 1797389853.862118
+ },
+ {
+  "job_id": "FR2R1-PDF-SEG-CONTEXT-U6S1-RAVI",
+  "author": "ravi",
+  "files": [
+   "context/reports/FR2R1-PDF-SEG-CONTEXT-U6S1-RAVI.md",
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U6S1-ravi-R1-submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R1.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R1/context_pack.md",
+   "jobs/ctx/69789.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 5,
+  "beat_bytes": {
+   "FR2R1-PDF-SEG-CONTEXT-U6S1-RAVI.md": [
+    0,
+    333
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "done-unreviewed",
+  "what": "PDF-SEG-CONTEXT-U6S1-ravi-R1 SUBMITTED, checks exit 0",
+  "enqueued_at": 1797389855.5287666
+ }
+]
