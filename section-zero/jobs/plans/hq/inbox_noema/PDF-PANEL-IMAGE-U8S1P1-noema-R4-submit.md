@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U8S1P1-noema-R4
+result: P1.png 1920x1080 generated from stable prompt verbatim (regrouped concept cluster centre, many real 3D arrows multiplying outward each its own direction, warm arrowheads, dark void, no text); provenance carries V9 keys plus prompt_sha 836c8e364f5b2963a3e51be5c5c8dc3c9eb74637c04f4f71b5ab3bdbd9eda26e and image_sha 14ebdfa8ad5791db0225294c6539b55c0c1922710c20977b9efbf6e78cc4ae70 bound to bytes; deliverable checks exit 0

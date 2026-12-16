@@ -1,0 +1,19 @@
+session_id: execute-0231-worker
+RUN sync.py head 49a5f098f24e77d1050e95014a6b6c43f28a99a0 fetch 44 changed-only exit 0; five sync-set files present
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v7 + lanes.noema.yaml Execute=builder exit 0
+RUN read prev 0221 TLDR + resp accept exit 0
+DECIDE types match body, prev resp present, proceed to pick
+RUN lane_wake.py --lane Execute --worker Execute-0231 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U8S1P1-noema-R4 kill 2026-12-16T07:42:46+00:00
+RUN read instance + brief P1.txt + prompt P1.prompt.txt + _later/PDF-PANEL-IMAGE.md exit 0
+RUN claim commit a67e21878e6c39334a422bb76aaceef092a2cdb6 read back byte-identical exit 0
+RUN media.image_gen 1920x1080 stable prompt verbatim exit 0 seed_or_id b5394ed1-e2ab-42b9-9378-be72ee8c7ff7
+RUN convert webp to P1.png 1920x1080 sha256 14ebdfa8ad5791db0225294c6539b55c0c1922710c20977b9efbf6e78cc4ae70 exit 0
+RUN view P1.png cluster centre arrows multiplying outward warm dark void no text exit 0
+RUN write provenance V9 keys + prompt_sha + image_sha and submit note exit 0
+RUN deliverable check1 dims+content+still-ext exit 0
+RUN deliverable check2 jq draft bind + record-sha-full x2 + provenance + awk exact-token x2 exit 0
+RUN deliverable check3 container note exit 0
+RUN jobs.py seal exit 0 lifecycle SUBMITTED claimed 2026-12-16T07:32:46+00:00 submitted 2026-12-16T07:34:19+00:00 own 1.6 min
+DECIDE binary+instance+provenance+note+TLDR+log in one seal commit per _later parked line
+RUN OPS-LANE-TLDR v10 deliverable checks report_file plans/hq/lane_tldr/Execute/20261216-0231.md lane Execute exit 0
+RUN seal commit TLDR-0231 via git-data blob/tree/commit/PATCH force=False exit 0 (sha in delivery report, read back byte-identical)
