@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U13S1P1-noema-PROD
 type_version: 8
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: PANEL-IMAGE production panel P1 image for Unit 13 S1 from DONE PDF-SEG-DRAFT-U13S1-ravi-PROD draft; graduated type, odd-unit Noema scope, mint-ahead by queueR240 (lanes x2 depth) so Execute/Forward
   never idle picked-none; CLAIMABLE for lane pick, not a star round, no hand run
@@ -110,8 +110,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Execute-1055
 claimed_at: '2026-12-16T16:01:47+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T16:03:51+00:00'
+own_minutes: 2.1
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -132,9 +132,12 @@ history:
 - 2026-12-16T14:11:16+00:00 PLANNED->PENDING minted
 - 2026-12-16T14:11:23+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T16:01:47+00:00 CLAIMABLE->CLAIMED by Execute-1055
+- 2026-12-16T16:03:51+00:00 CLAIMED->RUNNING
+- 2026-12-16T16:03:51+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-1055/repo/section-zero/jobs/P1.png 1920x1080 viewed river flood to glowing row ending empty blank, no text
 kill_at: '2026-12-16T16:11:47+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
+seal_output: /home/hatch/workspace/lane-execute-1055/repo/section-zero/jobs/P1.png 1920x1080 viewed river flood to glowing row ending empty blank, no text
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

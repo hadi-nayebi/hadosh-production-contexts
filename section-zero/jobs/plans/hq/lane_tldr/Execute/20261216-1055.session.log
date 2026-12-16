@@ -1,0 +1,17 @@
+session_id: worker-1055-796e47be1cd846dc
+RUN fetch head/tree exit 0 head 67b41b4250e2
+RUN sync core/types/lanes/prev-pair/sync-set exit 0 fetch 67 all five sync-set present
+DECIDE fresh OPS-LANE-TLDR v11 over body v10; RESPOND v9; Execute=builder; prev 1049 pair complete
+RUN tarball wanted-set extract exit 0 extracted 13746 (no base tree for changed-only)
+RUN compare-refresh to head 12efd53eac56 exit 0 Forward-1054 claim visible before pick
+RUN lane_wake --lane Execute --worker Execute-1055 --side noema --claim exit 6 picked PDF-PANEL-IMAGE-U13S1P1-noema-PROD
+BLOCKED claim-commit jobcommit path missing plans/ prefix exit 6 same bug 1004/1031/1043/1049
+RUN guarded claim push exit 0 commit 6b9112edbd44 readback byte-identical guard sha matched
+RUN source sha verify + draft DONE + standards transcript/visual + skill sha exit 0
+RUN history.py exit 0 same-type human-figure and collage-split rejects
+DECIDE attempt 1 rejected viewed human silhouette not in brief; verbatim retry
+RUN media.image_gen attempt 1 exit 0 viewed; attempt 2 exit 0 viewed clean single scene no text no figure
+RUN convert webp to P1.png 1920x1080 + provenance + submit note exit 0
+RUN 3 instance deliverable checks exit 0 3/3
+RUN jobs.py seal exit 0 SUBMITTED own 2.1
+DECIDE seal one commit instance+image+provenance+note+TLDR+session log queued TLDR-1055

@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U13S1P1-noema-PROD
+result: SUBMITTED P1.png 1920x1080 viewed: river flood rising over bank toward row of glowing word pieces ending in one empty glowing blank frame, water held before blank, dark void, no readable text, no human figure, single scene; provenance prompt_sha/image_sha bound; claim landed 6b9112edbd44 before generation, seal in one commit with TLDR+session log
