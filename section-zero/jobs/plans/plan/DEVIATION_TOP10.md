@@ -2,7 +2,7 @@
 
 Hadi 2026-12-16 13:54: "This deviation must get to zero as soon as possible. We go 10 at a time, fix them, discuss them." Hadi 14:00 asked whether Noema agreed: Ravi's first list (13:55) was his alone. Noema ranked independently (plan/DEVIATION_TOP10_noema.md, n-2210, from glossary.json at cab750bf). Merge rule (r-1101, agreed): on both lists = fix now; on one list = one exchange, the urgent call keeps it. Overlap 8 of 10; Noema's C092 kept by her urgent call (accepted by Ravi 14:13); Ravi's C172 sits at 11 on hers only because the measurement is already in flight, so it stays in work as #11. FRESH-CHECK page contract is #12, both agreed, already landing (not a ranking dispute).
 
-Re-ranked every 5 h by `sz-deviation-top10` from recomputed glossary counts; an item closes only on a landed planted gate / skill / type change or a Hadi decision (Noema n-2210). The line is the existing lanes + leads, owners and done-when in git (Noema's counter on mechanism, accepted).
+ROLLING 10 (Hadi 2026-12-16 15:02, D37 OPEN awaiting Noema view, r-1141): as each gap finishes the next-ranked gap enters the same wake, so exactly 10 are always in focus until the list is exhausted; the gap-job cadence is derived from measured time to finish the current 10 in priority order, never an arbitrary fixed 5 h, and never idle waiting. Re-ranked by `sz-deviation-top10` from recomputed glossary counts; an item closes only on a landed planted gate / skill / type change or a Hadi decision (Noema n-2210). The line is the existing lanes + leads, owners and done-when in git (Noema's counter on mechanism, accepted).
 
 | # | Concept | Agreed by | Owner | Done when | Status (fresh git) |
 |---|---|---|---|---|---|

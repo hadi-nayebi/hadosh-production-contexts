@@ -1,0 +1,30 @@
+session_id: c65dd63e-6016-49e3-9966-661b740944d8
+15:00:00 step 1 RUN ls plans/hq/lane_tldr/TestB + head plans/job_types/ops/OPS-LANE-TLDR.md
+15:00:00 step 1 EXIT 0 OPS-LANE-TLDR v11 read; latest TLDR 1452, resp for 1446 present
+15:00:00 step 2 RUN cat 20261216-1452.md + 1452.session.log + 1446-resp.md
+15:00:00 step 2 EXIT 0 1452 picked ASSET-PLAN-U2-ravi-R12 submitted, resp pending one wake
+DECIDE use scheduled stamp 20261216-1458, worker TestB-1458, jobcommit TLDR-B1458; previous response missing one wake only, claim allowed per type do_not_pick_when (>1 wake)
+15:00:31 step 3 RUN date; ls 20261216-1458*; uuid; mkdir scratch + lane dir
+15:00:31 step 3 EXIT 0 no 1458 files yet, session id generated
+15:00:55 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format=%h%ci%s FETCH_HEAD
+15:00:57 step 4 EXIT 0 fresh head fetched
+15:01:03 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1458 --side ravi --claim
+15:01:18 step 5 EXIT 0 wake output in scratch/testb-1458-wake.txt
+15:01:31 step 6 RUN sed wake 120-387; cat instance + brief + prompt + draft head
+15:01:36 step 7 RUN cat 6 history files (head each)
+15:01:42 step 7 EXIT 0 history read; P1 CAL submitted, U13 done, 0952/0956 clean single-frame no-text, _later binary/count/seam
+15:01:55 step 8 RUN media.image_gen verbatim P3.prompt.txt 1920x1080
+15:02:25 step 8 EXIT 0 generated webp 1920x1080 viewed: single frame tray/grid/speedboat above/houseboat below/guide lines/rod warm workshop no text balloons collage; P1 sibling same warm model style
+15:02:25 step 9 RUN convert webp to P3.png + write provenance + submit note
+15:02:26 step 9 EXIT 0 P3.png provenance note written
+15:02:35 step 10 RUN 3 deliverable checks verbatim
+15:02:41 step 10 EXIT 0 checks run (see exits)
+15:02:47 step 11 RUN jobs.py seal --help; grep seal in 0952 session log if present
+15:02:53 step 11 EXIT 0 seal usage confirmed
+15:02:53 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U4S1P3-ravi-CAL --output plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-ravi-CAL/P3.png
+15:02:53 step 12 EXIT 0 sealed
+DECIDE seal attempt 1: viewed P3.png single full-frame warm workshop tray, teal grid high, speedboat above, houseboat below, guide lines to central rod, no text/balloons/collage/off-brief figures; no re-prompt
+15:03:17 step 13 RUN write TLDR 20261216-1458.md + run OPS-LANE-TLDR deliverable checks
+15:03:22 step 13 EXIT 0 TLDR written, deliverable checks run above
+15:03:35 step 14 RUN python3 plans/context/jobcommit.py TLDR-B1458 "TestB 1458 PDF-PANEL-IMAGE-U4S1P3-ravi-CAL submitted" --files instance P3.png provenance submit-note TLDR session-log --author ravi
+15:03:37 step 14 EXIT 0 jobcommit queued TLDR-B1458
