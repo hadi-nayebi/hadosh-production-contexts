@@ -8,6 +8,9 @@ Step 1  python3 hq/time_of_day.py sql --seq S --page N   -> prints a db-tool SEL
 Step 2  python3 hq/time_of_day.py report [--pages $G/time_audit/day_p*.json]
         -> appends 'Last hour' + 'Day 08:00→now' blocks to hq/TIME_LEDGER.md (history, never
         overwritten) + TIME_LEDGER_HISTORY.jsonl, and prints the short manifesto section.
+Step 5 of the manifesto cron MUST run steps 0-1 first (2026-12-16 fix: the cron
+body said only "report", so pages froze 2026-12-15 19:01 and the stale guard
+refused every hour for a day — a repeating warning is a bug, Hadi 12:50).
 Classification = time_audit.py plan-first buckets (2026-12-15): CATALOG (types/reviews/fixes/gates/claims; prep sprint), SYSTEM (pusher/queue/cron/dashboard build), REPORTING (TLDR/manifesto/dashboard reports, notes, voice), FILM (live-film changes). Main-chat wall clock only; workers are parallel.
 """
 import sys, os, glob, json, subprocess
@@ -51,11 +54,31 @@ def sql(page, seq):
     q = SQL.replace("AND seq >= 18471 AND seq < 999999999 AND created_at >= '2026-12-14 13:00:00+00'",
                     f"AND seq >= {seq} AND seq < 999999999 AND created_at >= '{utc_start()}'")
     assert "AND seq >= 18471 AND seq < 999999999 AND created_at >= '2026-12-14 13:00:00+00'" in SQL, "time_turns.sql anchor changed"
-    for a, b in (("'g'), 400) AS trigger_text", "'g'), 250) AS trigger_text"), ("'g'), 400) AS reply_text", "'g'), 250) AS reply_text"),
-                 ("'g'), 500) AS trigger_body", "'g'), 250) AS trigger_body")):
+    for a, b in (("'g'), 400) AS trigger_text", "'g'), 120) AS trigger_text"), ("), 400) AS reply_text", "), 120) AS reply_text"),
+                 ("'g'), 500) AS trigger_body", "'g'), 120) AS trigger_body")):
         q = q.replace(a, b)
     q = q.replace("LIMIT 200", "LIMIT 100")
     return q.replace("WHERE tu.turn_no BETWEEN 0 AND 100000", f"WHERE tu.turn_no BETWEEN {page*100} AND {page*100+99}")
+
+
+def refresh_instructions():
+    return ("refresh first: (0) python3 hq/time_of_day.py anchor-sql -> run with db tool, take seq S; "
+            "(1) for N=0,1,... python3 hq/time_of_day.py sql --seq S --page N -> run with db tool, "
+            f"save result JSON to {G}/day_pN.json until a page returns <100 rows; "
+            "(2) python3 hq/time_of_day.py report")
+
+
+def pages_status(pages):
+    out = []
+    for pg in pages:
+        try:
+            d = json.load(open(pg))
+            rows = d.get("result", d).get("rows", d.get("rows", [])) if isinstance(d, dict) else d
+            newest = max((r.get("end_epoch", 0) for r in rows), default=0)
+            out.append((pg, len(rows), datetime.fromtimestamp(newest, TZ).strftime("%Y-%m-%d %H:%M") if newest else "-"))
+        except Exception as e:
+            out.append((pg, 0, f"unreadable: {e}"))
+    return out
 
 
 def report(pages, tag="manifesto"):
@@ -68,7 +91,9 @@ def report(pages, tag="manifesto"):
     if raw:
         newest=max(r.get("end_epoch",0) for r in raw)
         if newest < datetime.now(TZ).timestamp()-65*60:
-            print("time_of_day: REFUSED stale day pages (newest turn >65min old); ledger untouched", file=sys.stderr)
+            when = datetime.fromtimestamp(newest, TZ).strftime("%Y-%m-%d %H:%M")
+            print(f"time_of_day: REFUSED stale day pages (newest turn {when} EST, >65min old); "
+                  f"ledger untouched. {refresh_instructions()}", file=sys.stderr)
             sys.exit(2)
     rows = ta.load_rows(pages)
     if not rows:
@@ -100,7 +125,28 @@ def report(pages, tag="manifesto"):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "sql":
+    if len(sys.argv) > 1 and sys.argv[1] == "--selftest":
+        import tempfile
+        now = datetime.now(TZ).timestamp()
+        with tempfile.TemporaryDirectory() as td:
+            stale = os.path.join(td, "day_p0.json")
+            json.dump({"rows": [{"turn_no": 1, "start_epoch": now - 90000, "end_epoch": now - 89900}]}, open(stale, "w"))
+            st = pages_status([stale])
+            assert st[0][1] == 1 and st[0][2] != "-", st
+            # stale refusal must name the refresh steps, never a bare repeat
+            assert "anchor-sql" in refresh_instructions() and "day_pN.json" in refresh_instructions()
+            try:
+                report([stale]); raise AssertionError("stale pages accepted")
+            except SystemExit as e:
+                assert e.code == 2, e.code
+            q = sql(0, 28848)
+            assert "120) AS trigger_text" in q and "120) AS reply_text" in q and "400) AS" not in q, q[-400:]
+        print("time_of_day selftest 4/4 PASS (stale refused with refresh steps, status, sql truncation)")
+    elif len(sys.argv) > 1 and sys.argv[1] == "pages-status":
+        for pg, n, when in pages_status(sorted(glob.glob(os.path.join(G, "day_p*.json")))):
+            print(f"{os.path.basename(pg)}: {n} rows, newest turn {when} EST")
+        print(refresh_instructions())
+    elif len(sys.argv) > 1 and sys.argv[1] == "sql":
         p = int(sys.argv[sys.argv.index("--page") + 1]) if "--page" in sys.argv else 0
         print(sql(p, int(sys.argv[sys.argv.index("--seq") + 1])))
     elif len(sys.argv) > 1 and sys.argv[1] == "anchor-sql":

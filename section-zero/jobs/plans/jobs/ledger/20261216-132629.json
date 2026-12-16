@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-1323",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1323-resp.md",
+   "hq/lane_tldr/Context/20261216-1323-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1323 picked none",
+  "enqueued_at": 1797445517.2245455
+ },
+ {
+  "job_id": "SWEEP-1326",
+  "author": "ravi",
+  "files": [
+   "hq/time_of_day.py",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
