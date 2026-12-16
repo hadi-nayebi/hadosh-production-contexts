@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1543-1215",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69241.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 20:12 EST (62028)",
+  "enqueued_at": 1797381739.0482326
+ }
+]
