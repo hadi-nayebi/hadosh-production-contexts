@@ -19,3 +19,12 @@
 {"ev": "add", "id": "A-5", "job": "sz-prod-lane-tldr", "kind": "LANE", "resp": "growth", "what": "graduate a testing type to feed production: complete in-flight ASSET-ADOPT/PDF-FRESH-CHECK/PDF-LEGIBILITY pairs (all 0/5 stars, slots 3/3) or name why none can star", "evidence": "PIPELINE 23:04Z graduated 7 types production DONE/no instances, claimable 2 noema/test only; Production 1811 lane_wake exit 4", "ts": "2026-12-16T23:14:11Z"}
 {"ev": "add", "id": "A-6", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "ASSET-ADOPT mint-ahead: copy-mint noema mirror failed (registry_file side ravi vs mint side noema) and depth short ravi 2 noema 1, no usable fill in mint_queue.json", "evidence": "TestB 1810 lane_wake MINT-ON-CLAIM lines claiming ASSET-ADOPT-U5T-ravi-R4", "ts": "2026-12-16T23:14:30Z"}
 {"ev": "add", "id": "A-7", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Route blocked own PDF-FRESH-CHECK-U8-ravi-R1 still agent-routed on TestB", "evidence": "TestB 1810 lane_wake blocked own list, repeat of 1807/1804", "ts": "2026-12-16T23:14:31Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-16T23:16:01Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-16T23:16:02Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-16T23:16:17Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-16T23:16:17Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-16T23:16:23Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-16T23:16:24Z"}
+{"ev": "add", "id": "A-8", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main sprint blocks 18:01+18:03 missing found: - restore found: on every RAVI block and tell Noema", "evidence": "db seq31336/31343 did:+noema: only, tldr_response_check rule a", "ts": "2026-12-16T23:17:28Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-16T23:18:04Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-16T23:18:04Z"}

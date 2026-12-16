@@ -1,43 +1,42 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T23:04:56Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T23:17:55Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 470: BLOCKED 4, CLAIMABLE 2, DONE 399, HELD 23, INVALIDATED 26, KILLED 3, REJECTED 6, SUBMITTED 7. Claimable now 2 (noema/test 2); awaiting cross-review 7.
+Instances 472: BLOCKED 1, CLAIMABLE 1, DONE 405, HELD 26, INVALIDATED 26, KILLED 3, REJECTED 7, SUBMITTED 3. Claimable now 1 (noema/test 1); awaiting cross-review 3.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-ADOPT, PDF-FRESH-CHECK, PDF-LEGIBILITY, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
-MINT-AHEAD THIN (<2 open+queued test depth): per-lane owed: noema-builder PDF-LEGIBILITY 1/2 (open 1 + queued 0), noema-reviewer PDF-FRESH-CHECK 0/2 (open 0 + queued 0), noema-reviewer PDF-LEGIBILITY 1/2 (open 1 + queued 0) — mint-on-claim consumes queue fills at claim and queued fills count toward depth; still thin = lead/sprint enqueues fills for the owed side
-CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 2, noema-reviewer 2 (role x side, picker classification: test rounds side-bound, production pool both sides)
-CAP-BOUND ASSET-ADOPT: stars 0/5, 6 round(s) in flight, room -1 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
+MINT-AHEAD THIN (<2 open+queued test depth): per-lane owed: noema-builder ASSET-ADOPT 1/2 (open 1 + queued 0), noema-reviewer ASSET-ADOPT 1/2 (open 1 + queued 0), noema-reviewer PDF-FRESH-CHECK 0/2 (open 0 + queued 0) — mint-on-claim consumes queue fills at claim and queued fills count toward depth; still thin = lead/sprint enqueues fills for the owed side
+CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 1, noema-reviewer 0 (role x side, picker classification: test rounds side-bound, production pool both sides)
+CAP-BOUND PDF-LEGIBILITY: stars 1/5, 5 round(s) in flight, room -1 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
+RED LANE EMPTY noema-reviewer: 0 claimable while rounds owed: ASSET-ADOPT (stars 0/5, noema open+queued test depth 1/2 = open 1 + queued 0), PDF-FRESH-CHECK (stars 2/5, noema open+queued test depth 0/2 = open 0 + queued 0) — mint for noema-reviewer this run; another lane's claimable does not feed it
 COVERAGE COMPLETE ASSET-PLAN: graduated, 0 production instances, coverage owed 5 gaps 0 — no production mint owed
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-ADOPT v5 stars 0/5 | CLAIMABLE 2, HELD 5, SUBMITTED 6
+- ASSET-ADOPT v5 stars 0/5 post-star versions [5] | DONE 6, HELD 5, SUBMITTED 3
   - ASSET-ADOPT-U1-noema-R1 HELD held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
-  - ASSET-ADOPT-U1T-noema-R3 SUBMITTED
   - ASSET-ADOPT-U1T-ravi-R3 SUBMITTED
-  - ASSET-ADOPT-U2-noema-T1 SUBMITTED
   - ASSET-ADOPT-U2-ravi-R1 HELD held_on ASSET-ADOPT not graduated: absent from star ledger (0 stars; graduated 6/101 are the PDF types), so lane_wake run_kind_gate refuses run_kind production; minted early sprint 1638. Release: ASSET-ADOPT earns 5 stars + real-path confirmation at this pinned v4 (or re-mint at graduated version), then HELD->CLAIMABLE; do not run as production before that
-  - ASSET-ADOPT-U2-ravi-T1 SUBMITTED held_on diff_scope check exit 1: registry list append ptr /entries/0 not allowed vs may_create /entries/ADOPT-U2-APPROVED-PDF; entry+note checks pass 2/3
   - ASSET-ADOPT-U3-noema-R1 HELD held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
-  - ASSET-ADOPT-U3T-noema-R2 CLAIMABLE
-  - ASSET-ADOPT-U3T-ravi-R2 SUBMITTED
-  - ASSET-ADOPT-U4-noema-T2 CLAIMABLE
+  - ASSET-ADOPT-U4-noema-T2 SUBMITTED
   - ASSET-ADOPT-U4-ravi-R1 HELD held_on ASSET-ADOPT not graduated: absent from star ledger (0 stars; graduated 6/101 are the PDF types), so lane_wake run_kind_gate refuses run_kind production; minted early sprint 1638. Release: ASSET-ADOPT earns 5 stars + real-path confirmation at this pinned v4 (or re-mint at graduated version), then HELD->CLAIMABLE; do not run as production before that
-  - ASSET-ADOPT-U4-ravi-T2 SUBMITTED held_on diff_scope-entries-1-vs-may_create-id
   - ASSET-ADOPT-U5-noema-R1 HELD held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
+  - ASSET-ADOPT-U5T-ravi-R4 SUBMITTED
 - OPS-LANE-RESPOND v12 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-FRESH-CHECK v11 stars 0/5 post-star versions [10, 11] | BLOCKED 1, DONE 4, INVALIDATED 3
-- PDF-LEGIBILITY v15 stars 0/5 post-star versions [9, 10, 11, 12, 13, 14] | BLOCKED 3, DONE 15, HELD 3, INVALIDATED 5, KILLED 1
+- PDF-FRESH-CHECK v11 stars 2/5 | BLOCKED 1, DONE 4, INVALIDATED 3
+- PDF-LEGIBILITY v15 stars 1/5 | DONE 15, HELD 6, INVALIDATED 5, KILLED 1
   - PDF-LEGIBILITY-U12-noema-R4C HELD held_on superseded v12 (type at v14); parked queueR305 per r-1230 agreement, drain v13/v14 pairs first
   - PDF-LEGIBILITY-U12-ravi-R4V11 HELD held_on superseded by PDF-LEGIBILITY-U12-ravi-R4C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
   - PDF-LEGIBILITY-U14-ravi-R3V11 HELD held_on superseded by PDF-LEGIBILITY-U14-ravi-R3C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
+  - PDF-LEGIBILITY-U2-noema-CAL3 HELD held_on V22 sourced-range research running (Hadi 17:59); release when range binds
+  - PDF-LEGIBILITY-U3-noema-CAL4 HELD held_on V22 sourced-range research running (Hadi 17:59); release when range binds
+  - PDF-LEGIBILITY-U4-noema-CAL2 HELD held_on V22 sourced-range research running (Hadi 17:59); release when range binds
 
 ## GRADUATED (production instances minted for this video)
 
 - ASSET-PLAN v21 stars 5/5 post-star versions [21] | no instances
 - PDF-ASSEMBLE v13 stars 5/5 | no instances
-- PDF-PANEL-IMAGE v9 stars 5/5 | DONE 112, INVALIDATED 1, REJECTED 2
+- PDF-PANEL-IMAGE v9 stars 5/5 post-star versions [9] | DONE 112, INVALIDATED 1, REJECTED 2
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 47, INVALIDATED 2
 - PDF-SEG-DRAFT v17 stars 5/5 post-star versions [16, 17] | DONE 48, INVALIDATED 1
 - PDF-SEG-IMAGE v11 stars 5/5 | DONE 42, INVALIDATED 3
