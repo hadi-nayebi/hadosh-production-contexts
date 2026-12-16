@@ -1,0 +1,76 @@
+{
+  "segment": "S1",
+  "panel_ids": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "panel_count": 3,
+  "panel_images": [
+    {
+      "panel_id": "P1",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S1P1-noema-PROD/P1.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S1P1-noema-PROD/P1.provenance.txt",
+      "prompt_sha": "8e693d1c49ec960d0aa7376579321c7c8ffa6acf925d5f47fca5fd191832ff8c",
+      "image_sha": "df992fec846bb1c6441dac438b8b029c559e947416318ab5a674dd06933d264a"
+    },
+    {
+      "panel_id": "P2",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S1P2-noema-PROD/P2.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S1P2-noema-PROD/P2.provenance.txt",
+      "prompt_sha": "e58e5b30182f158c712b12abd9b047690ace6af12615af9791dc92d08fe0abf5",
+      "image_sha": "81d1a709bad06fa2b197ce3a4b4756c2f288ecedee80a774d32723ac353c6836"
+    },
+    {
+      "panel_id": "P3",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S1P3-noema-PROD/P3.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S1P3-noema-PROD/P3.provenance.txt",
+      "prompt_sha": "a1dc8fc9c2fe522c52198e1f2c1288c210f3d67bc76a0f443e7120b6fce0cd52",
+      "image_sha": "e1db17755f75d77193e22f95b9f00bbb43f9e318d1d405b6734cd78dedc9e19a"
+    }
+  ],
+  "silent_panel_ids": [
+    "P1"
+  ],
+  "pages": [
+    {
+      "panel_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P2",
+          "lettering": "Boat and ness added up to **boatness**: two pieces, one new direction."
+        },
+        {
+          "panel_id": "P2",
+          "lettering": "A **vessel** made to travel on water."
+        },
+        {
+          "panel_id": "P3",
+          "lettering": "Each word has its own **direction**."
+        },
+        {
+          "panel_id": "P3",
+          "lettering": "Added together, they point toward **boat**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P1",
+          "labels": []
+        },
+        {
+          "panel_id": "P2",
+          "labels": []
+        },
+        {
+          "panel_id": "P3",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

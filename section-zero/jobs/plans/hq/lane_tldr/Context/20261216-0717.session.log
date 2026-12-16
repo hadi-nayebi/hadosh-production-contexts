@@ -1,0 +1,30 @@
+session_id: ctx-worker-20261216071731-1797423463-66159
+07:17:20 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/hq/lane_tldr/Context/ | tail -20; cat plans/job_types/ops/OPS-LANE-TLDR.md
+07:17:22 step 1 EXIT 0 OPS-LANE-TLDR v11 read; previous 0714 TLDR present, resp pending one wake
+07:17:25 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-0714.md + session log + 20261216-0711.md
+07:17:27 step 2 EXIT 0 prior TLDR format and 0714 picked PDF-PANEL-IMAGE-U9S2P5-ravi-PROD read
+07:17:31 step 3 RUN TZ=America/New_York date; ls 20261216-0717*
+07:17:31 step 3 EXIT 0 stamp 20261216-0717 free
+07:17:54 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:17:55 step 4 EXIT 0 fresh git fetched
+07:18:02 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0717 --side ravi --claim
+07:18:08 step 5 EXIT 0 lane_wake output 379 lines
+07:18:16 step 6 RUN cat history files (6 listed) + instance + draft.json
+07:18:24 step 6 EXIT 0 history 6 files + instance read; skill_sha f563cd7b pinned, claimed_by Context-0717
+07:18:24 step 7 RUN cat draft.json + provenance files; sha256 prompt/image
+07:19:00 step 7 EXIT 0 draft P1 silent, P2/P3 2 balloons each, axis_labels [] all; provenance read; P1-P3 images viewed, no drawn text/balloons covering subject
+07:19:00 step 8 RUN python3 write pages.json + submit note (shas computed from draft prompt_files and image bytes)
+07:19:00 step 8 EXIT 0 pages.json + submit note written
+07:19:08 step 9 RUN instance deliverable checks 1-4 extracted from front matter
+07:19:15 step 9 EXIT 0 instance checks done
+07:19:25 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U11S1-ravi-R5 --output plans/job_instances/PDF-SEG-IMAGE-U11S1-ravi-R5/pages.json
+07:19:26 step 10 EXIT 0 seal done
+07:19:49 DECIDE P1 silent (draft balloons []), one bold keyword per balloon boatness/vessel/direction/boat, axis_labels [] copied exactly, balloons records not drawn
+07:19:49 step 11 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0717.md
+07:19:49 step 11 EXIT 0 TLDR written
+07:19:58 step 12 RUN OPS-LANE-TLDR v11 deliverable checks 1-2 with report_file=20261216-0717.md lane=Context
+07:19:58 step 12 EXIT 1 OPS checks done
+07:20:10 step 13 RUN OPS-LANE-TLDR v11 checks rerun with line-delimiter front-matter parse; update TLDR session RUN 14
+07:20:10 step 13 EXIT 0 OPS checks done
+07:20:21 step 14 RUN python3 plans/context/jobcommit.py TLDR-0717 "Context 0717 PDF-SEG-IMAGE-U11S1-ravi-R5 SUBMITTED" --files plans/job_instances/PDF-SEG-IMAGE-U11S1-ravi-R5.md plans/job_instances/PDF-SEG-IMAGE-U11S1-ravi-R5/pages.json plans/hq/inbox_ravi/PDF-SEG-IMAGE-U11S1-ravi-R5-submit.md plans/hq/lane_tldr/Context/20261216-0717.md plans/hq/lane_tldr/Context/20261216-0717.session.log --author ravi
+07:20:21 step 14 EXIT 0 jobcommit queued TLDR-0717
