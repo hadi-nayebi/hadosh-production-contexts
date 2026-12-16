@@ -1,0 +1,20 @@
+session_id: worker-TestB-1027-98a39c83
+10:27:47 step 1 RUN git fetch fresh + read OPS-LANE-TLDR v11 + prev TLDR 1013/resp exists
+10:27:48 step 1 EXIT 0 fresh git fetched, prev resp present
+10:28:29 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1027 --side ravi --claim
+10:29:25 step 2 EXIT 0 claimed PDF-SEG-IMAGE-U14S2-ravi-PROD INJECTED history 4 lines skill f563cd7b
+10:29:25 step 3 RUN cat instance + history files listed + draft/provenance
+10:31:04 step 3 EXIT 0 history+instance+draft+provenance+S4 template read; P5 2 balloons axis []
+10:31:04 step 4 RUN git hash-object sources vs pins; sha256 prompt/image vs provenance
+10:31:44 step 4 EXIT 0 all 4 source pins match git hash-object; prompt/image sha256 match provenance
+10:31:44 DECIDE bold direction / meaning, verbatim otherwise per skill
+10:31:44 step 5 RUN python build pages.json + submit note
+10:31:44 step 5 EXIT 0 pages.json+submit written
+10:32:47 step 6 RUN python extract deliverables[].check from instance and run each
+10:33:26 step 6 EXIT 0 deliverable checks 4/4
+10:33:26 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U14S2-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U14S2-ravi-PROD/pages.json
+10:34:52 step 7 EXIT 0 sealed SUBMITTED own 4.8
+10:36:47 step 8 RUN OPS-LANE-TLDR v11 deliverable checks substituted report_file/lane
+10:38:01 step 8 EXIT 0 TLDR checks 2/2 (first yaml split on --- inside check failed, delimiter-line parse passed)
+10:38:01 step 9 RUN python3 plans/context/jobcommit.py TLDR-B1027 "TestB 1027 PDF-SEG-IMAGE-U14S2-ravi-PROD SUBMITTED" --files plans/job_instances/PDF-SEG-IMAGE-U14S2-ravi-PROD.md plans/job_instances/PDF-SEG-IMAGE-U14S2-ravi-PROD/pages.json plans/hq/inbox_ravi/PDF-SEG-IMAGE-U14S2-ravi-PROD-submit.md plans/hq/lane_tldr/TestB/20261216-1027.md plans/hq/lane_tldr/TestB/20261216-1027.session.log --author ravi
+10:38:05 step 9 EXIT 0 jobcommit TLDR-B1027 queued

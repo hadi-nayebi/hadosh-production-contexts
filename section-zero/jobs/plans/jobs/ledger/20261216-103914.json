@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "TLDR-B1027",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1027.session.log",
+   "job_instances/PDF-SEG-IMAGE-U14S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U14S2-ravi-PROD/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 66,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1027 PDF-SEG-IMAGE-U14S2-ravi-PROD SUBMITTED",
+  "enqueued_at": 1797435485.5033486
+ }
+]

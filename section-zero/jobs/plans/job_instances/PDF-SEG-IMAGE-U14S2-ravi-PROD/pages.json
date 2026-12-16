@@ -1,0 +1,40 @@
+{
+  "segment": "S2",
+  "panel_ids": [
+    "P5"
+  ],
+  "panel_count": 1,
+  "panel_images": [
+    {
+      "panel_id": "P5",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-ravi-PROD/P5.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-ravi-PROD/P5.provenance.txt",
+      "prompt_sha": "ea2639b82d52cc50276304a7f715702acd990016501642e504fbbc1823cbb0d9",
+      "image_sha": "a36170e8ef7fe6d1ee405862b32eb544c8a37471682cf5ffe2009d7c7f042710"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P5"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P5",
+          "lettering": "It gives it a **direction**, and lets the words before it adjust that direction."
+        },
+        {
+          "panel_id": "P5",
+          "lettering": "That's how **meaning** survives the trip into numbers."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P5",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}
