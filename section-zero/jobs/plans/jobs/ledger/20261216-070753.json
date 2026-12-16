@@ -1,0 +1,83 @@
+[
+ {
+  "job_id": "TLDR-B0705",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0705.md",
+   "hq/lane_tldr/TestB/20261216-0705.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0705 picked none lane_wake exit 3",
+  "enqueued_at": 1797422806.264287
+ },
+ {
+  "job_id": "TLDR-0702",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0702-resp.md",
+   "hq/lane_tldr/Context/20261216-0702-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0702 picked none",
+  "enqueued_at": 1797422816.3026206
+ },
+ {
+  "job_id": "TLDR-0707",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0705-resp.md",
+   "hq/lane_tldr/TestB/20261216-0705-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0705 picked none",
+  "enqueued_at": 1797422837.1952837
+ },
+ {
+  "job_id": "SYNC-MERGE-0707",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0707",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-0705__testb__0705.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

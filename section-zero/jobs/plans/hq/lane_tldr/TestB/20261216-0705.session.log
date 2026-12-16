@@ -1,0 +1,17 @@
+session_id: testb-worker-20261216-0705-9289cfba
+07:05:33 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/hq/lane_tldr/TestB/; read OPS-LANE-TLDR.md
+07:05:33 step 1 EXIT 0 read type v11, previous TLDR 0658 present no resp yet (one wake), 0655 paired
+07:05:33 DECIDE previous response missing one wake only, not >1, proceed to claim per OPS-LANE-TLDR do_not_pick_when
+07:05:40 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:05:41 step 2 EXIT 0 fetched muse/sz-jobs fresh head
+07:05:53 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0705 --side ravi --claim
+07:06:01 step 3 EXIT 3 picker output in scratch/testb-0705-picker.txt
+07:06:36 step 4 RUN grep picked-none precedent TLDRs in plans/hq/lane_tldr/TestB/
+07:06:36 step 4 EXIT 0 precedent MINIMAL shape read; v11 allows TLDR-B0705
+07:06:36 DECIDE picker exit 3 = MINIMAL picked none, stamps none/none, claim nothing further
+07:06:36 step 5 RUN tail previous session log; date
+07:06:36 step 5 EXIT 0 precedent log tail read
+07:06:36 step 6 RUN write TLDR 20261216-0705.md and run OPS-LANE-TLDR v11 deliverable-1 check
+07:06:36 step 6 EXIT 0 TLDR written, bound-line/picked-none check exit 0
+07:06:45 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0705 "TestB 0705 picked none lane_wake exit 3" --files plans/hq/lane_tldr/TestB/20261216-0705.md plans/hq/lane_tldr/TestB/20261216-0705.session.log --author ravi
+07:06:46 step 7 EXIT 0 jobcommit TLDR-B0705 queued
