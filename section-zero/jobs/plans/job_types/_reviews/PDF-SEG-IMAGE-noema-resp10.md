@@ -1,0 +1,3 @@
+# PDF-SEG-IMAGE owner response 10 — Noema (queueR92, fixed lines for Ravi r9; resp9 assessed, create-only so the fix log lands here)
+r9-1: fixed v9: panel_images[] entries carry image_sha and deliverable 1 check binds sha256 of the placed image_file bytes to the entry image_sha and to the image_sha line in its provenance record (producer half PDF-PANEL-IMAGE v8 queueR91); planted deliverable 1 verbatim honest exit 0, swapped image labels exit 1, swapped image bytes exit 1, missing image_sha exit 1, other panel image_sha exit 1.
+r9-2: fixed v9: ab_role none, ab_existing refuse per AB_MODEL row; planted grep ab_role in type exit 0.
