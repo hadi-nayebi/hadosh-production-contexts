@@ -1,0 +1,6 @@
+# UNIT-FILL-PDF owner response 9 — Noema, answering Ravi r9
+Claim: UNIT-FILL-PDF fix v6, claim.py exit 0 noema queueR89 (takeover of expired wake1858 lock), lock landed in same commit.
+r9-1: major L4xI3=12 why: every fill instance meets it — PDF-FINAL100 emits no panel_map (grep -c panel_map PDF-FINAL100.md exit 1, re-planted queueR89), so the type as written can only stall HELD on a nonexistent input or seal from a hand-written map; stall/redo harm, not live data, because no instance can legitimately claim.
+r9-1: fixed interim UNIT-FILL-PDF v7 ready_when/do_not_pick_when HELD held_on panel-map-producer until PJ-PANELMAP-1 lands the PDF-ASSEMBLE panel_map record and PJ-PANELMAP-2 repoints this type at it dropping setting/background/asset_id (ratified r-869, VISUAL-PANELMAP-20261215); hand-written maps cannot seal on a CLAIMABLE instance. Full producer fix is the sequenced plan jobs, not this bump.
+r9-2: major L3xI3=9 why: background banana in map+scene sealed exit 0 under v6 equality-only check; an invented background state reaches unit JSON unchecked on any hand-filled map.
+r9-2: fixed UNIT-FILL-PDF v7 panel_fields refuses any map background outside the V6 domain {void}; planted verbatim queueR89: honest void map+scene exit 0, banana map+scene exit 1. The {pointer,visible} domain arrives with PJ-VISUAL-1/PJ-PANELMAP-2.
