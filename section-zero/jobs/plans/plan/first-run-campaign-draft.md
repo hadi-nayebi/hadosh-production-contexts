@@ -1006,3 +1006,14 @@ Picker now injects HISTORY like standards (`core/jobs/history.py`, selftest 7/7;
   on a new panel (U9S1 P1 from DRAFT CONF briefs) both sides.
 - Stars: SEGMENT/CONTEXT graduated, DRAFT 5/5 CONF DONE, PANEL 4/5,
   OPS 0/5. 19 stars.
+
+### Status 2026-12-16 0253 — DRAFT graduation landed, ledger 19 stars 3/100
+- b639d1543 landed: DRAFT noema CONF DONE, PANEL R4 star 4/5, PANEL R5
+  U9S1P1 ravi CLAIMABLE prio 10, r-959. Ledger rerun: 19 stars,
+  graduated 3/100 (SEGMENT/CONTEXT/DRAFT), PANEL 4/5, OPS 0/5.
+- Context 0250 pair: worker clean (RUN7 DECIDE1 0 skip, own 1.5),
+  resp bound-shape OK, picked none correct; F1 [L:mint] real — R5
+  minted after the wake, lane idled one wake. Fix: mint ahead.
+- check_types 101 files 0 defects (W-LAYER=38 warn), producer 0 orphans.
+- Noema n-2041 answered this wake; D9/D14/D15 re-asked; DRAFT explainer
+  refresh opinion + PANEL R5 mirror + effectiveness read asked.

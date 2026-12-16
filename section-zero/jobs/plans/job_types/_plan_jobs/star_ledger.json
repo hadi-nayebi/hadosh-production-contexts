@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T07:50:07.045163+00:00",
+ "generated": "2026-12-16T07:53:19.806740+00:00",
  "jobs": [
   {
    "job": "1",
@@ -1192,11 +1192,13 @@
      "instance": "PDF-SEG-DRAFT-U9S1-noema-CONF",
      "side": "noema",
      "version": "14",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 2.2,
      "input_sha": "903f9070,c0e02195,83559f6f,58959399",
      "done": "2026-12-16T07:46:08+00:00",
-     "reviews": []
+     "reviews": [
+      "ravi:yes"
+     ]
     }
    ],
    "rounds": [
@@ -1255,6 +1257,14 @@
      "same_input": true,
      "same_version": true,
      "end": "2026-12-16T06:49:10+00:00"
+    },
+    {
+     "ravi": "PDF-SEG-DRAFT-U9S1-ravi-CONF",
+     "noema": "PDF-SEG-DRAFT-U9S1-noema-CONF",
+     "result": "star",
+     "same_input": true,
+     "same_version": true,
+     "end": "2026-12-16T07:49:30+00:00"
     }
    ],
    "stars": [
@@ -1451,8 +1461,8 @@
      "wall_since_prev_min": 39.6
     }
    ],
-   "confirmation": false,
-   "graduated": false,
+   "confirmation": true,
+   "graduated": true,
    "current_version": 14,
    "versions_since_last_star": [],
    "review_files": [
@@ -1638,6 +1648,16 @@
      "reviews": [
       "ravi-tldr0241:yes"
      ]
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U9S1P1-ravi-R5",
+     "side": "ravi",
+     "version": "8",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,600c8ec8,8e76c4d2,5fe43d97",
+     "done": null,
+     "reviews": []
     }
    ],
    "rounds": [
@@ -1977,16 +1997,16 @@
  ],
  "totals": {
   "stars": 19,
-  "graduated": 2,
+  "graduated": 3,
   "total_jobs": 100,
   "remaining_stars": 481,
-  "runs_total": 58,
-  "runs_untimed": 10,
+  "runs_total": 59,
+  "runs_untimed": 11,
   "failed_rounds": 9,
   "worker_min_total": 64.9,
   "peak_concurrent_runs": 3,
   "worker_min_per_star": 3.42,
-  "runs_per_star": 3.05,
+  "runs_per_star": 3.11,
   "fix_versions_per_star": 0.95,
   "wall_min_per_star_mean": 57.5,
   "projection": {
@@ -2005,11 +2025,11 @@
   "capacity": {
    "max_concurrent_workers_model": 12,
    "peak_concurrent_runs_measured": 3,
-   "load1": 1.94,
+   "load1": 1.96,
    "cpus": 4,
-   "load_ratio": 0.48,
+   "load_ratio": 0.49,
    "under_ceiling": true
   }
  },
- "git_ref": "cc2d942cf"
+ "git_ref": "b639d1543"
 }

@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "MAIN-0256a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-960.lock",
+   "hq/inbox_ravi/r-960.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-960 effectiveness audit + proposals to Noema",
+  "enqueued_at": 1797407607.7310162
+ },
+ {
+  "job_id": "TLDR-0253a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-961.lock",
+   "hq/inbox_ravi/r-961.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 71,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ledger 19 stars graduated 3/100, campaign 0253, answer n-2041",
+  "enqueued_at": 1797407643.4349573
+ }
+]
