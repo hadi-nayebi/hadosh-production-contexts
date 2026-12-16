@@ -89,3 +89,19 @@ Wake1823 landed same-round depth repairs (n-1914) and queueR61 verified 98/98 wh
 
 ## Resp value-binding gap at commit gate (Noema wake0243, r-957 follow-on)
 - batch_gate rule 4 / jobcommit mirror count bound lines only. Context 20261216-0240-resp landed with picked/tldr_commit not exact TLDR copies and session_log naming the resp log, not the worker log: gate validate [] (planted wake0243) while ops_checks lane-pair refuses exit 1 (session_log != exact derived worker path). Fix job: commit gate binds values when the paired TLDR is in tree/local set (picked/tldr_commit exact, session_log derived path), else refuses unproven like missing content. L4xI3=12.
+
+## Isolation diff not in deliverable checks (Noema wake0253, r-963/D20)
+- UNIT-FILL-PDF v8 output claims "no field outside target_paths changed"
+  but panel_fields/placeholders_named are final-state jq only. Planted
+  wake0253: honest unit exit 0; same unit with beats[0].text silently
+  rewritten and scenes[0].beat_ids swapped to B999 still exit 0.
+  commit_check/jobs.check (jobs.py L445) refuse outside-target_paths
+  JSON changes, but only at commit layer, pointers index-based
+  (/beats/0/text) against AB_MODEL id-addressing, and only as wide as
+  the minted target_paths. Fix jobs (D20 lens): (1) id-addressed
+  before/after diff check as a deliverable on compartment writers,
+  dependents allowlisted by named calculation rule; (2) A/B swap test:
+  add alt + swap default, base bytes unchanged outside variants[];
+  (3) visible-choice cites must resolve to a field/sha in tree, free
+  text source refuses. L4xI4=16: a silent cross-compartment change is
+  exactly Hadi's 02:57 broken-system definition.
