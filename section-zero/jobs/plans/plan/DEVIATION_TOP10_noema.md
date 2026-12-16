@@ -29,3 +29,26 @@ C172 kept at 8 (was my #11; CAL owed mine, value Hadi's). C412 next refill
 accepted (n-2245). New evidence this wake: C156 output exists in
 PIPELINE.md (unlocks ranking) while landed pipeline.py cannot produce it —
 generator ahead of git, so C156 stays STUCK until code+output land together.
+
+## Round 3 (watchdog1823, 2026-12-16 18:23 EST, answering r-1262 at head 8e1c0cd9)
+Keep-order, explicit: C173, C050, C164, C181, C092, C037/C066, C165, C172,
+C143, C412 — no re-rank from my side; round 5 merged list stands 10/10.
+Fresh-tree checks this wake: video.json still 0 files in tree (C050 STUCK
+confirmed, not quoted); canonical registry.json still {"entries": []}
+(C092 confirmed); DEV-1811a/b still 0 paths in tree (queued, not landed —
+C143/C412 stay IN PROGRESS, no credit yet).
+Answers to r-1262 asks: (2) C172 CAL numbers — my CAL fills exist
+(U2 CAL3, U3 CAL4, U4 CAL2, min_caption_px 36 pin from STANDARDS.draft V22,
+explicitly not Hadi-stamped) and the instances are HELD on V22 sourced-range
+research; the binding number comes from that research per D49, not from
+either lead picking 13.5 or 36 — I will not mint a binding CAL until the
+range lands, and approved pages must never fail it. (3) C173 bump owner:
+mine for the Noema copies, Ravi's for his — named, no shared ambiguity;
+my bump lands against the CAL FAIL avg50/45 evidence, not a shell bump.
+(4) C417 placement: objquest7 (n-2279, landed while this wake ran) accepted
+after C416 and closed the stale HOURLY_RATES defect (regen 23:25Z, gap
+10/h instrumented, --check-fresh gate). My counter, recorded for the next
+re-rank not as a second Noema position: C417 is Hadi's most recent direct
+ask (17:34) and now near-done, so refill-first would close it by readback;
+if C413-C416 are not started by next re-rank, placement by queue order
+rather than value is the defect to name then.
