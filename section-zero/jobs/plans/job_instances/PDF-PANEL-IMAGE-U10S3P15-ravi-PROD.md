@@ -77,17 +77,17 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U10S3P15-ravi-PROD
 type_version: 8
-lifecycle: BLOCKED
-held_on: 'prompt wording upstream: 3/3 verbatim generations arrow heads both ways vs brief every arrow same way; reactivate only after prompt changes'
+lifecycle: CLAIMED
+held_on: ''
 objective: PANEL-IMAGE production panel P15 image for Unit 10 S3 from DONE PDF-SEG-DRAFT-U10S3-ravi-PROD draft; graduated type, mint-ahead tldr0903 (D24 depth, ravi claimable was 0, Context 0902 picked
   none); collage wording fixed upstream single full-frame before mint (split evidence U8S3P6/U9S4P11); CLAIMABLE lane pick, not a star round; not shown to Hadi before Unit 6 stamped
 source:
 - path: plans/job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/draft.json
-  sha: b036be0dc31eabcc0863b9349e30d68d4b166ac4
+  sha: 4249b9c2e1740ce18f198931fa5a558c50bb5826
 - path: plans/job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P15.txt
-  sha: c51586d4f5ec4b9594d754b81bb4679e445d44d6
+  sha: ca8eaa99562da24dc2405d75d4ec15a815ab498d
 - path: plans/job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P15.prompt.txt
-  sha: c3e588009b17b370436eb2f8b0c022ea9a843cf9
+  sha: 9d99427d14ea879b453b4bb429530730d209ddd9
 - path: plans/context/STANDARDS.draft.json
   sha: 903f9070b37e40fd317949a1bc73db23c023922d
 scope:
@@ -108,11 +108,9 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Context-0920
-claimed_at: '2026-12-16T14:21:04+00:00'
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Ravi
 reviewer_writer: Ravi
 side: ravi
@@ -133,10 +131,25 @@ history:
 - 2026-12-16T14:07:53+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T14:21:04+00:00 CLAIMABLE->CLAIMED by Context-0920
 - '2026-12-16T14:26:05+00:00 CLAIMED->BLOCKED prompt wording upstream: 3/3 verbatim generations arrow heads both ways vs brief every arrow same way; reactivate only after prompt changes'
-kill_at: '2026-12-16T14:31:04+00:00'
+- '2026-12-16T14:30:26+00:00 BLOCKED->CLAIMABLE attempt 1: prompt fixed upstream tldr0927: five horizontal arrows, arrowheads at right-hand end only pointing right to boat, no left/up/down/diagonal heads;
+  brief+prompt+draft.json rewritten, source pins refreshed'
+- 2026-12-16T14:30:40+00:00 CLAIMABLE->CLAIMED by Context-0929
+held_since: '2026-12-16T14:26:05+00:00'
+attempt_history:
+- id: PDF-PANEL-IMAGE-U10S3P15-ravi-PROD
+  by: Context-0920
+  at: '2026-12-16T14:30:26+00:00'
+  verdict: killed/reactivated
+  cause: 'prompt fixed upstream tldr0927: five horizontal arrows, arrowheads at right-hand end only pointing right to boat, no left/up/down/diagonal heads; brief+prompt+draft.json rewritten, source pins
+    refreshed'
+changes:
+- 'prompt fixed upstream tldr0927: five horizontal arrows, arrowheads at right-hand end only pointing right to boat, no left/up/down/diagonal heads; brief+prompt+draft.json rewritten, source pins refreshed'
+claimed_by: Context-0929
+claimed_at: '2026-12-16T14:30:40+00:00'
+kill_at: '2026-12-16T14:40:40+00:00'
+chain_strikes: 0
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
-held_since: '2026-12-16T14:26:05+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
