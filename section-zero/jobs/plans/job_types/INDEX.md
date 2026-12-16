@@ -7,7 +7,7 @@ Do not edit by hand. Rebuild: `python3 build_index.py`. Check: `python3 build_in
 
 **By owner (writer):** Noema 52 · Ravi 46
 
-**Verdict now:** accept 83 · problems 14 · stale 1  ·  **Kind:** atomic 91 · composite 7
+**Verdict now:** accept 85 · problems 13  ·  **Kind:** atomic 91 · composite 7
 
 Verdict = latest review by the assigned reviewer: accept, problems, or stale (it reviewed an older version).
 Later = parked DO LATER findings in `_later/<TYPE>.md`.
@@ -28,7 +28,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [PDF-SEG-DRAFT](pdf/PDF-SEG-DRAFT.md) | Segment draft layout+balloons+effects | Noema | Ravi | atomic | 9 | transcript->PDF | segment | 4 | accept (r4) | 0 |
 | [PDF-PANEL-IMAGE](pdf/PDF-PANEL-IMAGE.md) | One generated panel image | Noema | Ravi | atomic | 4 | transcript->PDF | segment | 6 | accept (r5) | 0 |
 | [PDF-SEG-IMAGE](pdf/PDF-SEG-IMAGE.md) | Place panels and letter balloons | Noema | Ravi | atomic | 6 | transcript->PDF | segment | 6 | accept (r6) | 1 |
-| [PDF-ASSEMBLE](pdf/PDF-ASSEMBLE.md) | Assemble unit PDF | Noema | Ravi | atomic | 8 | transcript->PDF | unit | 7 | stale (r7) | 1 |
+| [PDF-ASSEMBLE](pdf/PDF-ASSEMBLE.md) | Assemble unit PDF | Noema | Ravi | atomic | 8 | transcript->PDF | unit | 6 | accept (r7) | 1 |
 | [PDF-LEGIBILITY](pdf/PDF-LEGIBILITY.md) | Legibility proof phone size | Noema | Ravi | atomic | 5 | transcript->PDF | unit | 6 | accept (r6) | 1 |
 | [PDF-RAISE10](pdf/PDF-RAISE10.md) | Review-edit a unit PDF to raise its honest score by about 10 | Ravi | Noema | atomic | 10 | transcript->PDF | unit | 7 | problems (r8) | 2 |
 | [PDF-FRESH-CHECK](pdf/PDF-FRESH-CHECK.md) | Independently score one exact PDF sha against the standards | Ravi | Noema | atomic | 10 | review | unit | 9 | accept (r10) | 3 |
@@ -126,9 +126,9 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 |---|---|---|---|---|---|---|---|---|---|---|
 | [LIVE-PROMOTE](delivery/LIVE-PROMOTE.md) | Promote to live player | Noema | Ravi | atomic | 8 | JSON->live | video | 6 | accept (r6) | 2 |
 | [RUNTIME-TRIM](delivery/RUNTIME-TRIM.md) | Trim runtime/size budget | Noema | Ravi | atomic | 8 | JSON->live | video | 4 | accept (r4) | 1 |
-| [FINAL-CAPTURE](delivery/FINAL-CAPTURE.md) | Capture final MP4 from live build (composite) | Noema | Ravi | composite | 10 | JSON->live | video | 7 | problems (r8) | 1 |
-| [PUBLISH-PACK](delivery/PUBLISH-PACK.md) | Prepare publish pack (Hadi publishes) | Noema | Ravi | atomic | 8 | JSON->live | video | 6 | problems (r6) | 1 |
-| [CAPTURE-UNIT](delivery/CAPTURE-UNIT.md) | Capture one unit from live build | Noema | Ravi | atomic | 8 | JSON->live | unit | 2 | problems (r3) | 0 |
+| [FINAL-CAPTURE](delivery/FINAL-CAPTURE.md) | Capture final MP4 from live build (composite) | Noema | Ravi | composite | 10 | JSON->live | video | 8 | problems (r8) | 1 |
+| [PUBLISH-PACK](delivery/PUBLISH-PACK.md) | Prepare publish pack (Hadi publishes) | Noema | Ravi | atomic | 8 | JSON->live | video | 6 | accept (r5) | 1 |
+| [CAPTURE-UNIT](delivery/CAPTURE-UNIT.md) | Capture one unit from live build | Noema | Ravi | atomic | 8 | JSON->live | unit | 3 | problems (r3) | 0 |
 | [CAPTURE-JOIN](delivery/CAPTURE-JOIN.md) | Join unit captures into final MP4 | Noema | Ravi | atomic | 8 | JSON->live | video | 3 | problems (r5) | 0 |
 
 ## ops (12)
