@@ -709,7 +709,12 @@ def main(argv):
         # canonical OBJECT_DASHBOARD.md (drop 9 red, dashboard_check.py).
         import dashboard_check
         dcode, dmsg = dashboard_check.verdict(PLANS); print(dmsg)
-        return dcode
+        # objquest10: blind-claim consumer -- quoting state from a tree
+        # whose sync set never fetched plans/hq/_workclaims/ refuses;
+        # claim-first cannot bind locks the claimant cannot see.
+        import workclaim_check
+        wcode, wmsg = workclaim_check.verdict(PLANS); print(wmsg)
+        return dcode or wcode
     write_atomic(dest, text)
     print(f"wrote {dest} ({len(text.splitlines())} lines)"); return 0
 
