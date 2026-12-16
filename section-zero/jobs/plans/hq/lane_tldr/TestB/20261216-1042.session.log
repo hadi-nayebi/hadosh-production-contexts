@@ -1,0 +1,26 @@
+session_id: worker-TestB-1042-101f96f0
+10:42:44 step 1 RUN git fetch fresh muse/sz-jobs + read OPS-LANE-TLDR v11 + prev TLDR 1039 resp check
+10:42:47 step 1 EXIT 0 fresh git fetched; prev 1039 TLDR present, resp not yet (one wake, not >1)
+10:42:51 DECIDE prev 1039 resp now present on recheck; proceed to claim
+10:42:51 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1042 --side ravi --claim
+10:43:03 step 2 EXIT 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none WARN PDF-ASSEMBLE-U9-ravi-R2: fresh-git claim check: instance not on FETCH_HEAD (unlanded m
+10:43:07 step 3 RUN read history files + instance + PDF-ASSEMBLE type v10
+10:43:15 step 3 EXIT 0 history read: U12 both DONE, score_source verbatim, panel_map emitted not hand-written, duplicate record key pitfall noted
+10:43:15 step 4 RUN inspect segments/pages/pdfscore9/source shas + prior U9 R1 record
+10:43:41 step 4 EXIT 0 source blob shas 7/7 match, panels P1-P12 images present, pdfscore9 score 79.0 held<=79 raw 91.0
+10:43:41 DECIDE assemble 2x2 panels_per_page=4 (V7), score verbatim, record without duplicate unit key
+10:43:46 step 5 RUN python3 ~/workspace/scratch/assemble_u9_1042.py
+10:43:48 step 5 EXIT 0 assembled unit-09.pdf + record.txt
+10:43:57 step 6 RUN pdf_checks panel-map --emit (deliverable 5 + --emit)
+10:43:57 step 6 EXIT 0 panel_map emitted
+10:44:01 step 7 RUN write submit note + pdftoppm pages 1-2 for visual check
+10:44:04 step 7 EXIT 0 submit note written, pages rendered
+10:44:16 step 8 RUN all 6 deliverable checks extracted from instance front matter
+10:44:16 step 8 EXIT 0 deliverable checks done (see counts)
+10:44:20 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-ASSEMBLE-U9-ravi-R2 --output plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf
+10:44:20 step 9 EXIT 0 sealed
+10:44:36 step 10 RUN OPS-LANE-TLDR v11 deliverable checks substituted report_file/lane
+10:44:36 step 10 EXIT 0 OPS-LANE-TLDR checks done
+10:44:49 DECIDE front-matter split corrected, OPS-LANE-TLDR checks 2/2 exit 0
+10:44:58 step 11 RUN python3 plans/context/jobcommit.py TLDR-B1042 "PDF-ASSEMBLE-U9-ravi-R2 assembled unit-09.pdf TestB 1042" --files plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2.md plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/record.txt plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/panel_map.json plans/hq/inbox_ravi/PDF-ASSEMBLE-U9-ravi-R2-submit.md plans/hq/lane_tldr/TestB/20261216-1042.md plans/hq/lane_tldr/TestB/20261216-1042.session.log --author ravi
+10:44:59 step 11 EXIT 0 jobcommit TLDR-B1042 queued

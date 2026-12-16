@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U11S3P8-noema-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P8 image for Unit 11 S3 from DONE PDF-SEG-DRAFT-U11S3-ravi-PROD draft; graduated type, odd-unit Noema scope, mint-ahead by queueR206 (lanes x2 depth) so Execute/Forward
   never idle picked-none; CLAIMABLE for lane pick, not a star round, no hand run
@@ -126,6 +126,8 @@ history:
 - 2026-12-16T15:22:07+00:00 CLAIMABLE->CLAIMED by Execute-1004
 - 2026-12-16T15:27:59+00:00 CLAIMED->RUNNING
 - 2026-12-16T15:27:59+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-1004/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U11S3P8-noema-PROD/P8.png
+- 2026-12-16T15:45:29+00:00 SUBMITTED->IN_REVIEW by ravi
+- 2026-12-16T15:45:29+00:00 IN_REVIEW->DONE
 killed_count: 1
 attempt_history:
 - id: PDF-PANEL-IMAGE-U11S3P8-noema-PROD
@@ -144,6 +146,13 @@ chain_strikes: 0
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 seal_output: /home/hatch/workspace/lane-execute-1004/repo/section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U11S3P8-noema-PROD/P8.png
+reviewed_at: '2026-12-16T15:45:29+00:00'
+review_wait_minutes: 17.5
+review:
+  by: ravi
+  verdict: 'yes'
+  evidence: 'TLDR-1021 stamp: checks verbatim 3/3 exit 0 on sealed bytes from fresh git (PNG extracted from FETCH_HEAD, local binary sync lag)'
+  at: '2026-12-16T15:45:29+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

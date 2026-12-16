@@ -1,0 +1,113 @@
+[
+ {
+  "job_id": "TLDR-B1042",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-ASSEMBLE-U9-ravi-R2-submit.md",
+   "hq/lane_tldr/TestB/20261216-1042.md",
+   "hq/lane_tldr/TestB/20261216-1042.session.log",
+   "job_instances/PDF-ASSEMBLE-U9-ravi-R2/record.txt",
+   "job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf",
+   "jobs/ctx/TLDR-B1042.md"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-ASSEMBLE-U9-ravi-R2 assembled unit-09.pdf TestB 1042",
+  "enqueued_at": 1797435899.7051837
+ },
+ {
+  "job_id": "TLDR-1044",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1044-resp.md",
+   "hq/lane_tldr/Context/20261216-1044-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1044.md",
+   "hq/lane_tldr/Context/20261216-1044.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1044 picked none exit 3"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1044 picked none",
+  "enqueued_at": 1797435911.151907
+ },
+ {
+  "job_id": "TLDR-P1044",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1044.md",
+   "hq/lane_tldr/Production/20261216-1044.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production lane TLDR picked none",
+  "enqueued_at": 1797435923.7402549
+ },
+ {
+  "job_id": "TLDR-1021c",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U11S3P8-noema-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U11S4P10-noema-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U11S4P9-noema-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stamp 3 noema PANEL-IMAGE U11 panels DONE (checks 3/3 each on sealed bytes)",
+  "enqueued_at": 1797435930.6351724
+ },
+ {
+  "job_id": "TLDR-1046",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1042-resp.md",
+   "hq/lane_tldr/TestB/20261216-1042-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1042 U9 PDF",
+  "enqueued_at": 1797435940.4522555
+ },
+ {
+  "job_id": "SWEEP-1046",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1041-resp.md",
+   "hq/team_ravi/context-20261216-1043__context__1043.md",
+   "hq/team_ravi/production-20261216-1042__production__1042.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 18 drifted text files"
+ }
+]

@@ -1,0 +1,19 @@
+session_id: prod-worker-20261216-1044-a1
+10:44:15 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-TLDR.md && mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch
+10:44:15 step 1 EXIT 0 polish dir, OPS-LANE-TLDR present
+10:44:20 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+10:44:20 step 2 EXIT 0 OPS-LANE-TLDR v11 read
+10:44:20 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:44:23 step 3 EXIT 0 FETCH_HEAD e833333ad batch 10:43:54
+10:44:30 step 4 RUN ls -t plans/hq/lane_tldr/Production/ | head -20
+10:44:30 step 4 EXIT 0 previous 1041 TLDR has 1041-resp, paired
+10:44:32 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1044 --side ravi --run-kind production --claim
+10:44:58 step 5 EXIT 3 NONE claimable; review-instead 4 noema instances
+10:44:58 step 6 RUN grep counts production instances by side/lifecycle in plans/job_instances
+10:45:18 step 6 EXIT 0 ravi production 0 CLAIMABLE/197 DONE/5 REJECTED, noema 20 CLAIMABLE
+10:45:18 step 7 RUN write TLDR 20261216-1044.md picked none
+10:45:18 DECIDE picked none exit3 is mint/starvation finding for agent, worker claims nothing else
+10:45:18 step 7 EXIT 0 TLDR written
+10:45:18 step 8 RUN OPS-LANE-TLDR v11 deliverable1 check on TLDR
+10:45:23 step 8 EXIT 0 TLDR deliverable1 check
+10:45:23 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1044 "Production lane TLDR picked none" --files plans/hq/lane_tldr/Production/20261216-1044.md plans/hq/lane_tldr/Production/20261216-1044.session.log --author ravi
