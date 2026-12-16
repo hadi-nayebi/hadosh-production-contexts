@@ -1,0 +1,16 @@
+session_id: worker-context-20261216-0711-1797423105
+07:11:45 step 0 RUN read OPS-LANE-TLDR v11 and previous 0708 TLDR+resp
+07:11:45 step 0 EXIT 0 type present, previous resp present
+07:11:53 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:11:54 step 1 EXIT 0 fresh git fetched
+07:12:02 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0711 --side ravi --claim
+07:12:07 step 2 EXIT 3 lane_wake claim output in scratch/context-0711-claim.txt
+07:12:22 DECIDE picked none MINIMAL per OPS-LANE-TLDR exit 3; previous 0708 resp present
+07:12:22 step 4 RUN write TLDR 20261216-0711.md
+07:12:22 step 4 EXIT 0 TLDR written
+07:12:31 step 5 RUN python3 deliverables-line JSON OPS-LANE-TLDR checks on 20261216-0711.md
+07:12:32 step 5 EXIT 0 deliverable checks run
+07:12:38 step 6 RUN python3 plans/context/jobcommit.py TLDR-0711 "Context 0711 picked none exit3" --files plans/hq/lane_tldr/Context/20261216-0711.md plans/hq/lane_tldr/Context/20261216-0711.session.log --author ravi
+07:12:38 step 6 EXIT 0 jobcommit TLDR-0711 queued
+07:12:48 step 7 RUN git fetch muse/sz-jobs and ls-tree TLDR-0711 file
+07:12:50 step 7 EXIT 0 verify done; queued TLDR-0711 unless ls-tree showed file
