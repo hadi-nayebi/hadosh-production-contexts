@@ -89,7 +89,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U1T-noema-R3
 type_version: 5
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSET-ADOPT v5 test round R3 (noema): adopt Hadi-approved unit-01 PDF plans/context/units/unit-01/unit-01-APPROVED-v9.pdf into per-side test registry plans/context/assets/registry-test-noema.json
   as ADOPT-U1-APPROVED-PDF; evidence plans/context/units/unit-01/APPROVED.md names asset_path verbatim; same input both sides, per-side copy so duplicate-adoption refusal does not collide (r-1230/n-2251);
@@ -119,13 +119,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-1758
+claimed_at: '2026-12-16T23:01:51+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T23:02:31+00:00'
+own_minutes: 0.7
 attempts: 0
 plan_row: ADOPT-U1-APPROVED-PDF
 medium: pdf
@@ -146,7 +146,11 @@ lead_inbox: inbox_noema
 history:
 - 2026-12-16T22:49:51+00:00 PLANNED->PENDING minted
 - 2026-12-16T22:51:19+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T23:01:51+00:00 CLAIMABLE->CLAIMED by Execute-1758
+- 2026-12-16T23:02:31+00:00 CLAIMED->RUNNING
+- 2026-12-16T23:02:31+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-noema.json
+kill_at: '2026-12-16T23:11:51+00:00'
+seal_output: plans/context/assets/registry-test-noema.json
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

@@ -1,0 +1,13 @@
+session_id: exec1758-e017ee304b0b4bc6
+RUN sync.py exit 0 head 57de1a0e59b04fcd741fcd575f5010a6ff5bbb98 copied from lane-execute-1752 changed-files-only fetch 22, all five sync-set files present, 1749 resp landed in fetch
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Execute=builder exit 0
+RUN read Execute 1752 TLDR (resp missing one wake) + 1749 resp accept exit 0
+RUN lane_wake --lane Execute --worker Execute-1758 --side noema --claim exit 0 CLAIMED ASSET-ADOPT-U1T-noema-R3 kill_at 2026-12-16T23:11:51+00:00, claim-commit queued CLAIM-Execute-1758 local gitq, WARN fresh-git claim check instance not on FETCH_HEAD, MINT-ON-CLAIM depth short ravi mint nothing
+RUN read instance + HISTORY files (U2-noema-T1, U4-ravi-T2, 1704/1752 session logs, 1752 TLDR, _later/ASSET-ADOPT.md) exit 0
+RUN verify pdf sha256 3900601b and fetch APPROVED.md by pinned blob sha exit 0 evidence sha256 b5db51dc match pins, cites asset_path verbatim, registry had only U2 entry no duplicate, measured pages 16 bytes 11137388
+RUN append one entry ADOPT-U1-APPROVED-PDF exact key set + submit note exit 0
+RUN deliverable checks verbatim exit 0/0/0 registry_entry, diff_scope (BEFORE_DIR snapshot, AFTER_DIR jobs root), hq_note
+RUN jobs.py seal ASSET-ADOPT-U1T-noema-R3 exit 0 SUBMITTED own_minutes 0.7 done 2026-12-16T23:02:31+00:00
+DECIDE submit: all checks pass, second entry appends cleanly under may_create /entries/*
+SKIP minting, team/HQ posts, voice note, self-review (agent layer)
+RUN write TLDR + session log, v11 checks, commit + readback (see landed.json)

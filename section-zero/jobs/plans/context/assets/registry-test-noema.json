@@ -20,6 +20,27 @@
         "pages": 16,
         "bytes": 12016835
       }
+    },
+    {
+      "id": "ADOPT-U1-APPROVED-PDF",
+      "status": "registered",
+      "origin": "adopted",
+      "medium": "pdf",
+      "role": "approved-unit-pdf",
+      "unit": "unit-01",
+      "pdf_sha": "3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98",
+      "asset_path": "plans/context/units/unit-01/unit-01-APPROVED-v9.pdf",
+      "asset_sha256": "3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98",
+      "evidence_path": "plans/context/units/unit-01/APPROVED.md",
+      "evidence_sha": "b5db51dc89d28fe72e2ee019b1e199d28ce90bd5e2d5db2c6ad40baba38338ad",
+      "provenance": {
+        "adopted_from": "plans/context/units/unit-01/APPROVED.md",
+        "prior_use": "Unit 1 approved 100% v9, lettering/layout standard for later units"
+      },
+      "measured": {
+        "pages": 16,
+        "bytes": 11137388
+      }
     }
   ]
 }
