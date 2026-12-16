@@ -450,6 +450,12 @@ def _main_locked(a, _before_write=None, _attempt=0, _delay_s=None, _sleep_fn=Non
         new = new if isinstance(new, list) else [new]
         pool = [s[3] for s in spans]  # existing messages; batch members join as accepted
         for m in new:
+            # HQ-ID-REQUIRED-0033 (r-929 Q3, both leads agree): every new
+            # append must carry a non-empty string id. The legacy id-less
+            # message (index 439) false-clobbered every delayed re-verify;
+            # refusing id-less appends stops the next variant at the door.
+            if not isinstance(m.get('id'), str) or not m['id'].strip():
+                print('REFUSED append with no id (HQ-ID-REQUIRED-0033):', m.get('id')); return 3
             # Teamwork audit82 (comm_audit 17:15): oldest asks n-804/n-822 sat 332/287m because
             # answers never cited their ids; dashboard alarms to teamwork/context likewise unacked.
             # Refuse in code: an ask needs a specific addressee, an ack/answer needs `re`.
@@ -817,6 +823,18 @@ if __name__ == '__main__':
                             _sleep_fn=lambda _s: None) == 0, 'id-less base must not false-clobber'
                 _ids = [m.get('id') for m in json.load(open(HQ))['messages']]
                 assert _ids == [None, 'r-508', 'r-509'], f'no restate twin, got {_ids}'
+                # 9. HQ-ID-REQUIRED-0033 planted: a NEW id-less / empty-id /
+                # whitespace-id append is refused exit 3, HQ unchanged; the
+                # honest append in case 8 (id present) still passes.
+                for _bad in ({'from': 'Noema', 'body': 'no id at all'},
+                         {'id': '', 'body': 'empty id'},
+                         {'id': '   ', 'body': 'whitespace id'},
+                         {'id': 439, 'body': 'numeric id'}):
+                    json.dump(_bad, open(_msgf, 'w'))
+                    _before = open(HQ).read()
+                    assert main(['append', _msgf], _delay_s=0,
+                                _sleep_fn=lambda _s: None) == 3, _bad
+                    assert open(HQ).read() == _before, 'refused append wrote'
                 # 8b. a real clobber of a named base id is still caught.
                 assert delayed_verify_failures([{'from': 'x'}, {'id': 'r-509', 're': 'n-1305'}],
                                                [{'id': 'r-509', 're': 'n-1305'}],
@@ -830,6 +848,7 @@ if __name__ == '__main__':
               '+ similarity near-duplicate-refused/new-body-pass (ESC-HQ-SIMILARITY-GATE-0620) '
               '+ stale-tail concurrent-preserved/id-reuse-refused/always-stale-exit3 (ESC-HQ-STALE-TAIL-0630) '
               '+ delayed-verify clobber-after-readback-restated-new-id/double-clobber-exit1/concurrent-pass (ESC-HQ-VERIFY-DELAY-0640) '
-              '+ idless-base no-false-clobber/named-loss-caught (HQ-IDLESS-FALSE-CLOBBER-0030)')
+              '+ idless-base no-false-clobber/named-loss-caught (HQ-IDLESS-FALSE-CLOBBER-0030) '
+              '+ new-idless-append refused-exit3-unchanged (HQ-ID-REQUIRED-0033)')
         sys.exit(0)
     sys.exit(main(sys.argv[1:]))
