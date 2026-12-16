@@ -1138,12 +1138,43 @@ _VALIDATE_TYPES = {'object', 'array', 'string', 'number', 'integer', 'boolean', 
 _VALIDATE_ANNOTATION = {'$schema', '$id', 'title', 'description', 'schema'}
 
 
+def _constrains(sch):
+    """True if this (sub)schema can refuse some instance. Composition and
+    empty containers can spell vacuity with structural keywords:
+    {"allOf":[{}]}, {"anyOf":[{"title":"x"}]}, {"properties":{}} and
+    {"required":[]} all validated {"banana":true} exit 0 (wake2018 plants,
+    r-877 guard follow-up)."""
+    if not isinstance(sch, dict):
+        return True  # malformed: _schema_errors refuses it on its own line
+    for k, v in sch.items():
+        if k in _VALIDATE_ANNOTATION:
+            continue
+        if k == 'allOf' and isinstance(v, list):
+            if any(_constrains(s) for s in v):
+                return True
+        elif k == 'anyOf' and isinstance(v, list) and v:
+            if all(_constrains(s) for s in v):
+                return True
+        elif k == 'oneOf' and isinstance(v, list) and v:
+            if len(v) > 1 or _constrains(v[0]):
+                return True
+        elif k in ('properties', 'required'):
+            if v:
+                return True
+        elif k in ('additionalProperties', 'items'):
+            if isinstance(v, bool) or _constrains(v):
+                return True
+        else:
+            return True
+    return False
+
+
 def _schema_errors(sch, path='$schema'):
     """Malformed/unsupported schema -> errors (exit 2), never silent pass."""
     if not isinstance(sch, dict):
         return [f'{path}: schema is not an object']
     errs = [f'{path}: unknown keyword {k!r}' for k in sorted(set(sch) - _VALIDATE_KEYWORDS)]
-    if path == '$schema' and not (set(sch) - _VALIDATE_ANNOTATION):
+    if path == '$schema' and not _constrains(sch):
         errs.append(f'{path}: vacuous schema, no structural keyword '
                     f'(annotation/id only validates anything)')
     t = sch.get('type')
@@ -1742,6 +1773,14 @@ def selftest():
     json.dump({'type': 'object', 'properties': {'free': {}}}, open(vsch, 'w'))
     json.dump({'free': {'anything': 1}}, open(vinst, 'w'))
     assert cmd_validate(vsch, vinst) == 0; ok += 1  # nested vacuous = free-form field, still legal
+    json.dump({'banana': True}, open(vinst, 'w'))
+    for vac in ({'allOf': [{}]}, {'anyOf': [{'title': 'x'}]}, {'oneOf': [{}]},
+                {'properties': {}}, {'required': []},
+                {'additionalProperties': {}}, {'items': {}}):
+        json.dump(vac, open(vsch, 'w'))
+        assert cmd_validate(vsch, vinst) == 2, vac; ok += 1  # planted: vacuity spelled structurally (wake2018)
+    json.dump({'allOf': [{'type': 'object', 'required': ['a']}]}, open(vsch, 'w'))
+    assert cmd_validate(vsch, vinst) == 1; ok += 1  # real composition still validates structurally
     json.dump({'schema': 'unit-v2', 'type': 'object', 'required': ['schema', 'beats'],
                'additionalProperties': False,
                'properties': {'schema': {'const': 'unit-v2'},
