@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "TLDR-2028f",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.review.v8.lock",
+   "job_types/_reviews/PDF-SEG-CONTEXT-ravi-r8.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEG-CONTEXT v8 r8 accept, r7-1 verified, job2 re-mint canonical next",
+  "enqueued_at": 1797384922.8275347
+ }
+]
