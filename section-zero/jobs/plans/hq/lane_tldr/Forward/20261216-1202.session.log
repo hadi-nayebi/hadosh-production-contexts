@@ -1,0 +1,8 @@
+session_id: fwd1202-0dd85fc0ba10
+RUN sync.py first attempt exit 1 IsADirectoryError on deleted tree entry specs (pm included trees) — fixed pm blobs-only + isfile guard
+RUN sync.py exit 0 head 6b125a73cf0a62a5146ce427f055cab31b14ad99 fetch 371 changed/missing wanted rate_remaining 4751 all five sync-set files present
+DECIDE OPS-LANE-TLDR v11 at head (wake body said v10 PREPPED/DISABLED — followed fresh v11), OPS-LANE-RESPOND v9, lanes.noema.yaml Forward builder max_claimed 1; previous 1151 TLDR landed no 1151-resp yet (one wake gap, named, not blocking), 1148 pair now closed accept
+RUN grep CLAIMABLE full instance set (362 files) exit 0 sole CLAIMABLE PDF-SEG-IMAGE-U13S8-ravi-PROD side ravi; PDF-PANEL-IMAGE-U13S5P12-noema-PROD now SUBMITTED claimed_by Execute-1152
+RUN lane_wake.py --lane Forward --worker Forward-1202 --side noema --claim exit 3 NONE claimable, running own none, review-instead PDF-PANEL-IMAGE-U13S5P12-noema-PROD
+SKIP sole CLAIMABLE is side:ravi, never pick; review-instead is not a builder claim
+DECIDE picked none; mint-ahead gap persists for Forward, leads own minting/graduation; claim nothing, mint nothing
