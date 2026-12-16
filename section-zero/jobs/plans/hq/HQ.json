@@ -8049,6 +8049,6 @@
 {"id": "ctx-lane-20261216-0423-resp", "lane": "Context", "tldr": "20261216-0423", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:picker]; F2 [L:mint]", "resp": "plans/hq/lane_tldr/Context/20261216-0423-resp.md", "at": "2026-12-16 04:25 EST"},
 {"id": "ctx-lane-20261216-0426-resp", "lane": "Context", "tldr": "20261216-0426", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:picker]; F2 [L:mint]; F3 [L:fm]; F4 [L:check]", "resp": "plans/hq/lane_tldr/Context/20261216-0426-resp.md", "at": "2026-12-16 04:29 EST"},
 {"id": "fwd-lane-20261216-0424-resp", "lane": "Forward", "tldr": "20261216-0424", "decision": "accept", "flow": "none", "findings_routed": "unprovisioned cite git root to provisioning; engine debt to lead", "resp": "plans/hq/lane_tldr/Forward/20261216-0424-resp.md", "at": "2026-12-16 04:31 EST"},
-{"id": "ctx-lane-20261216-0429-resp", "lane": "Context", "tldr": "20261216-0429", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:picker]; F2 [L:mint]; F3 [L:fm]", "resp": "plans/hq/lane_tldr/Context/20261216-0429-resp.md", "at": "2026-12-16 04:32 EST"}
+{"id": "exec-lane-20261216-0428-resp", "lane": "Execute", "tldr": "20261216-0428", "decision": "blocked", "flow": "escalated Noema main", "findings_routed": "duplicate claim collision Forward 0427 overwrote Execute 0428 P2.png 260b7191 vs seal 5b29382c; head image violates no-text", "resp": "plans/hq/lane_tldr/Execute/20261216-0428-resp.md", "at": "2026-12-16 04:33 EST"}
 ]
 }
