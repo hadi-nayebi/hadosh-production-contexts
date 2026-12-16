@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "TLDR-0441",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0441-resp.session.log",
+   "jobs/ctx/TLDR-0441.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0441 picked none accept",
+  "enqueued_at": 1797414145.7788725
+ }
+]
