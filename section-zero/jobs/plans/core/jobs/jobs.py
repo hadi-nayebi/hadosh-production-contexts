@@ -144,7 +144,9 @@ RUNTIME_VARS = ("$BEFORE_DIR", "$AFTER_DIR")   # set by the commit queue per ent
 #   deliverables[*].path is not shell: rendered text only (or the sidecar path for <token>@file).
 # Lookup: fill.resolve first, then fill fields the type declares in instance_fill, then instance_id.
 LONG_TEXT = 200
-TOKEN_RE = re.compile(r"<([A-Za-z][A-Za-z0-9_.-]*(?: [A-Za-z0-9_.-]+)*)>(@file)?")  # FR3-2055: <([^<>]+)> ate jq "(<=$maxp ... >$max" as one placeholder; tokens start with a letter
+# token names start with a letter, then [A-Za-z0-9_ -] (spaced names like <video config> exist) (queueR86 job-3 mint: "<= $maxp ... >" in a jq check
+# was swallowed as one placeholder by [^<>]+ and the mint refused a correct type)
+TOKEN_RE = re.compile(r"<([A-Za-z][A-Za-z0-9_ -]*)>(@file)?")
 
 def _render(v):
     if isinstance(v, (list, dict, bool)) or v is None:
@@ -570,6 +572,11 @@ def quoting_selftest(d, base):
     try: mint_q("Q10", ["printf %s <body> | cmp -s - <missing_token>"], {"body": two})
     except SystemExit: ok += 1
     assert not os.path.exists(os.path.join(INST, "Q10.files")); ok += 1
+    # 11 jq comparison operators are not placeholders (PDF-SEG-DRAFT job-3 mint, queueR86)
+    rec("c_ok.json", {"panels": [{"balloons": [1]}]})
+    c = mint_q("Q11", ["jq -e --argjson maxp <max_panels> '(.panels|length)<=$maxp and ([.panels[]|select((.balloons|length)>2)]|length)==0' <rec>"],
+               {"max_panels": 2, "rec": "c_ok.json"})[0]
+    assert "<=$maxp" in c and run(c) == 0; ok += 1
     return ok
 
 def main():

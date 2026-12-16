@@ -1,0 +1,46 @@
+{
+ "unit": "unit-06",
+ "segment": "S1",
+ "panels": [
+  {
+   "panel_id": "P1",
+   "beat_ids": [
+    "B057"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P1",
+     "text": "Our workshop map had a limit"
+    },
+    {
+     "panel_id": "P1",
+     "text": "The houseboat and the cutter came close on size, age, and speed"
+    }
+   ],
+   "effect": "workshop map with three axes (size, age, speed); houseboat and cutter markers land almost on top of each other, limit made visible",
+   "panel_brief": "Comic-collage panel in the workshop: a hand-drawn three-axis map (size, age, speed) with a houseboat and a patrol cutter plotted almost at the same point; both boats clearly different in kind, nearly identical on the three axes; dyslexia-friendly lettering space kept clear of the picture.",
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-noema/briefs/P1.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-noema/briefs/P1.prompt.txt"
+  },
+  {
+   "panel_id": "P2",
+   "beat_ids": [
+    "B058"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P2",
+     "text": "One was designed to be a home. The other was built to patrol"
+    },
+    {
+     "panel_id": "P2",
+     "text": "Where could we put that difference on our three axes"
+    }
+   ],
+   "effect": "houseboat as home (warm windows, moored) against cutter on patrol; the three axes beside them with an empty slot where the difference should go, no purpose axis",
+   "panel_brief": "Comic-collage panel: left a houseboat lived in as a home, right a cutter built to patrol; between them the same three axes with a visible empty slot for the home-versus-patrol difference; do not draw a fourth purpose axis; dyslexia-friendly lettering space kept clear of the picture.",
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-noema/briefs/P2.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U6S1-noema/briefs/P2.prompt.txt"
+  }
+ ]
+}
