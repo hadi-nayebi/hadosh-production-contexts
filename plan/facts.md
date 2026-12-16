@@ -23,8 +23,9 @@
 
 Visual scale: 1 token = one 1 cm³ tile. Month cube side = (3.2e15 cm³)^(1/3) = 147,360 cm = 1,473.6 m;
 May 2024 cube (9.7e12) = 213.4 m; public text (3.0e14) = 669.4 m. Month cube ÷ public-text cube = 10.7,
-shown as two cubes with the same 3 m mote spacing (6,000 and 562 motes), then the month cube fills with people's text from the bottom up
-in 10.7 equal steps of the cream cube's volume ("more than ten times"); only the colour changes, so volume stays true to the count.
+shown as two cubes with the same 3 m mote spacing (6,000 and 562 motes); then the cream cube's motes leave it and wrap the month cube as a
+band of the same volume (full width and depth, height = side/10.7), which steps up the cube 10 times and a last 0.7 ("more than ten
+times", "the same text passing through again and again"). The month's motes keep their colour; volume stays true to the count.
 
 Series path stage names (u4, review r4 blocker 8): "predicting the next word" (2017 Transformer, GPT-1 2018) → "writing"
 (GPT-2 2019, GPT-3 2020 generate long text) → "conversation" (ChatGPT, Nov 2022) → "using tools" (function calling and

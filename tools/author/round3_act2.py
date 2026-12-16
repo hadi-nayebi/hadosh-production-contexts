@@ -56,6 +56,12 @@ WIN_Y = 6.0
 GRID = [HERO_X, WIN_Y, -20.5]             # centre of the row
 ROOM_Z = GLASS_Z - 1.2                     # rooms 1.2 m behind the glass, side by side (6.2 m each, one per shop): from 8.5 m the hole shows 6.2 m of room
 CAM_D = 8.5                               # camera distance from the glass: a window (5.4 x 3.8 m) is 942 x 663 px, 49% of the frame's width and 61% of its height
+
+# round 9 (r8 review B2: nothing in frame said 'factory' as 'run a factory' was said): the power station of the old industrial district,
+# a row of four stacks (140 m, 13 m wide, windowless) on the district's east edge. From the end of the fly-back (about 1.75 km) they stand
+# about 120 px tall over the roofs (round 9 stills: at 90 m and 2 km they were 40 px and lost in the haze), dark against the cold sky glow that rises behind them on 'run a factory';
+# in the widest shot they mark the old district on the left third. One row, even spacing: a plant is built to a plan, so nothing is scattered.
+STACKS = [{"x": -720.0, "z": z, "w": 13.0, "d": 13.0, "h": 140.0, "plain": 2, "why": "a stack of the old district's power station (S15 'run a factory', S17 'the strength of our hands')"} for z in (-360.0, -430.0, -500.0, -570.0)]
 city = world['city']
 city['hero'] = [
     {"x": HERO_X, "z": -41.0, "w": HERO_W, "d": 30.0, "h": HERO_H, "plain": True, "why": "the hero building; its street face is set back to z -26 so the rooms can stand between it and the window plate"},
@@ -63,7 +69,7 @@ city['hero'] = [
     {"x": 675.5, "z": -35.5, "w": 45.0, "d": 30.0, "h": 23.0, "why": "street wall continues west"},
     {"x": 824.5, "z": -35.5, "w": 51.0, "d": 30.0, "h": 34.0, "why": "street wall, east neighbour: taller (east is the present)"},
     {"x": 876.0, "z": -35.5, "w": 50.0, "d": 30.0, "h": 41.0, "why": "street wall continues east"},
-]
+] + STACKS
 city['hero_why'] = "the act 2 street: one building with four big windows, between neighbours that close the street so the windows read as part of a city, not a set"
 city['lights']['inset'] = 16
 city['lights']['inset_why'] = "the avenue's lamps stand 16 m in from each kerb (4 m either side of the centre line), behind the camera while it faces the windows from 12.9 m, so no lamp crosses the glass text"
@@ -155,11 +161,11 @@ cream['phases'] = [p for p in cream['phases'] if p['id'] != 'cback'] + [
    "why": "the comparison is over: people's text holds its cube and fades out (0.2 s time constant, gone in about 0.6 s, before the first drop reaches the street), so the only thing that moves is the month going to work"}]
 amber['near'] = [[0, [6, 16]], ["@search.A-0.4", [6, 16]], ["@search.A", [2.0, 4.0], "sine"], ["@lang:end+0.2", [2.0, 4.0]], ["@power.Electricity", [6, 16], "sine"]]
 amber['near_why'] = "motes closer than 6-16 m fade (inside a swarm they would be blurred blobs at the lens); at the windows the camera is 8 m from the glass, so the fade moves to 2-4 m there and the streams stay seen"
-amber['gain'] = amber['gain'] + [["@stream.Tokens", 0.65], ["@stream.stream:end", 0.95, "inout"]]   # act 1's keys (the cube's easing) stay
+amber['gain'] = amber['gain'] + [["@lang:end+0.45", 0.65], ["@power.became", 0.42, "inout"], ["@stream.something+0.3", 0.42], ["@stream.stream:end", 0.95, "inout"]]   # round 9 (r8 review B2: as the camera flew back past the falling streams, their cores clipped to white at 58.9 s): the streams ease to 0.42 while the camera is close to them, and rise once it has landed high over the city   # act 1's keys (the cube's easing) stay
 amber['gain_why'] = "0.65 keeps the dense swarm from blooming white; the streams brighten from 'Tokens' to 'one stream' because that line names them"
 
 # ---------------- light: the grid, the windows, the two eras ----------------
-city['lights']['gain'] = [[0, 0.45], ["@power.Electricity", 0.45], ["@power.energy:end", 0.9, "inout"], ["@power.factory:end", 0.9], ["@stream.stream:end", 0.6, "sine"]]   # round 8: peak 0.9 (was 1.5: the lamp rows read as laser lanes, r7 review B3); the rise is still a doubling, so the grid still visibly brightens on 'Electricity'
+city['lights']['gain'] = [[0, 0.25], ["@power.Electricity", 0.25], ["@power.energy:end", 0.45, "inout"], ["@power.factory:end", 0.45], ["@stream.stream:end", 0.3, "sine"]]; city['lights']['size'] = 1.9; city['lights']['avenueStep'] = 1.0; city['lights']['avenueStep_why'] = "round 9 (r8 B3): the avenue's two middle rows had a lamp every 7 m, so from the air they merged into two bright rails; one every 14 m, as on the side streets, reads as a row of lamps"; city['lights']['size_why'] = "round 9 (r8 review B3: the avenue's rows of lights read as white rails): each light is a larger, softer mote at about half the brightness, so a row reads as a feathered current of light along the street; the rise on 'Electricity' is still a doubling"   # round 8: peak 0.9 (was 1.5: the lamp rows read as laser lanes, r7 review B3); the rise is still a doubling, so the grid still visibly brightens on 'Electricity'
 win_cold_why = "round 8 (r7 review B2: the rooms the current lit were the same honey as every other window, so no room visibly lit by electricity): while the electricity line is said, the rooms the wave lights take the grid's own cold blue (the colour the film gives the industrial past and electricity); they warm back to honey over 'Tokens are becoming something like that', the comparison the next line draws"
 city['lights']['gain_why'] = "the street lights are the electric grid: they brighten over 'Electricity became a general kind of energy' (the line names them), hold while it lights rooms and runs factories, then settle as the tokens take over"
 win = city['windows']
@@ -230,7 +236,7 @@ CUp = [1020.0, 100.0, 6.0]
 _az, _el = math.radians(-97.5), math.radians(-13.0)
 CUt = r1([CUp[0] + 500*math.sin(_az)*math.cos(_el), CUp[1] + 500*math.sin(_el), CUp[2] - 500*math.cos(_az)*math.cos(_el)])
 FLY0 = 0.45   # round 7: the fly-back starts 0.45 s after the last shop's line, so the Spanish line is read at full size (2 s) before the camera leaves (text check: it shrank under 63 px at 54.5 s)
-_ts, _t1 = camsim.resolve("@lang:end+%.2f" % FLY0), camsim.resolve("@stream.Tokens+1.5")   # round 7: lands 0.3 s later, so the later start keeps it under 0.8 of its depth per second
+_ts, _t1 = camsim.resolve("@lang:end+%.2f" % FLY0), camsim.resolve("@stream.something+0.3")   # round 9 (r8 review B2: the camera was still flying, and turning, while "electricity · one current / tokens · one stream" was read): it lands 0.3 s into "something", before both captions come up on "like that" (the comparison), and holds while they are read; an earlier landing would cross more than 0.8 of its depth per second. Round 7: lands 0.3 s later, so the later start keeps it under 0.8 of its depth per second
 key(pos, "@lang:end+%.2f" % FLY0, add(P(3), [0, 0, -0.4]), "sine"); key(tgt, "@lang:end+%.2f" % FLY0, T(3), "sine")
 _p0 = add(P(3), [0, 0, -0.4]); _D0 = dist(_p0, T(3)); _D1 = dist(CUp, T(3)); _m = int(round((_t1 - _ts)/0.25))
 for _k in range(1, _m + 1):
@@ -250,7 +256,8 @@ for _k in range(1, _n + 1):
     _dir = [(math.sin((1-_e)*_w)*_d0[i] + math.sin(_e*_w)*_d1[i])/math.sin(_w) for i in range(3)]
     _pp = _P(_tt); _dist = max(8.0, dist(_pp, T(3)))
     key(tgt, "@lang:end+%.3f" % (FLY0 + _tt - _t0), add(_pp, mul(_dir, _dist)) if _k < _n else CUt, "linear")
-key(pos, "@minds.strength", WIDEp, "glide", "dolly"); key(tgt, "@minds.strength", WIDEt, "glide")   # glide: the turn from the avenue to the whole city stays under 25 deg/s
+key(pos, "@stream.work:end+0.2", CUp, "sine"); key(tgt, "@stream.work:end+0.2", CUt, "sine")   # round 9 (r8 B2): held still while both S15 captions are read (they leave at If-0.3)
+key(pos, "@minds.something+0.7", WIDEp, "glide", "dolly"); key(tgt, "@minds.something+0.7", WIDEt, "glide")   # round 9: one move over the first half of the line (5.2 s), so it stays under 0.8 of its depth per second   # glide: the turn from the avenue to the whole city stays under 25 deg/s
 key(pos, "@minds.minds:end", add(WIDEp, [0, -20, -60]), "sine"); key(tgt, "@minds.minds:end", WIDEt, "sine")
 cam['why'] = cam['why'] + (" Act 2: it tilts down from the month as the streams fall, cuts late in the paragraph break to 22 m from the block of four windows as the streams fall into the frame beside them, and comes in to it, "
   "holds still while the four jobs are written one after another, pulls up and back while electricity lights the rooms around the street and the old factory district, "
@@ -306,9 +313,9 @@ def screen(id, tier, y, txt, t_in, t_out, why, x=960, wrap=None, align=None):
     if align: ex["style"] = {"align": align}
     return {"type": "text", "id": id, "tier": tier, "at": [x, y], "text": txt, **ex, "in": {"at": t_in, "dur": "std", "preset": "rise"}, "out": {"at": t_out, "dur": "quick"}, "why": why}
 kids += [
-  screen("s15-e", "cold", 150, "electricity · one current", "@power.factory:end+0.2", "@minds.If-0.3", "S15: names what the brightening street lights are, while the line about electricity is said; upper left, clear of the city's centre. Round 7: shortened to the comparison itself (the narration says the uses), so it ends at x 870, left of the streams that fall into the street (x 1300); it waits until the camera has pulled back far enough that those streams are right of it (while the camera is close they fill the frame)", x=150, align="left"),
-  screen("s15-t", "amber", 240, "tokens · one stream", "@stream.Tokens+0.3", "@minds.If-0.3", "S15: the other half of the comparison, under it, in the token colour, as 'Tokens are becoming something like that' is said", x=150, align="left"),
-  {"type": "pin", "id": "s17-phys", "at3d": [-820, 0, 120], "in": {"at": "@minds.strength", "dur": "std", "preset": "fade"}, "out": {"at": "@minds.minds:end+0.3", "dur": "quick"},
+  screen("s15-e", "cold", 150, "electricity · one current", "@stream.like", "@stream.work:end+0.15", "S15: names what the brightening street lights are, while the line about electricity is said; upper left, clear of the city's centre. Round 7: shortened to the comparison itself (the narration says the uses), so it ends at x 870, left of the streams that fall into the street (x 1300); it waits until the camera has pulled back far enough that those streams are right of it (while the camera is close they fill the frame)", x=150, align="left"),
+  screen("s15-t", "amber", 240, "tokens · one stream", "@stream.that", "@stream.work:end+0.15", "S15: the other half of the comparison, under it, in the token colour, as 'Tokens are becoming something like that' is said", x=150, align="left"),
+  {"type": "pin", "id": "s17-phys", "at3d": [-820, 0, 120], "in": {"at": "@minds.start", "dur": "std", "preset": "fade"}, "out": {"at": "@minds.minds:end+0.3", "dur": "quick"},
    "pinned": [{"type": "text", "tier": "cold", "at": [0, 0], "text": "the strength of our hands", "style": {"align": "center"}, "backing": "rgba(6,8,14,0.62)"}], "why": "S17: a caption on the near edge of the old industrial district (where the current ran the factories), as 'the strength of our hands' is said. Round 7: both S17 captions follow one rule, ground level on the same street line (z 120) under their own district, so they read as a left/right pair (past/present) with 70 px between them instead of floating over the sky and nearly touching"},
   {"type": "pin", "id": "s17-cog", "at3d": [760, 0, -300], "at3d_why": "round 8 (r7 review B2: the two captions sat on one line, 45 px apart, and read as one sentence): the minds caption stands 420 m further into the east district, 116 px higher in the frame (605 against 721 at 69 s), so each caption is over its own district and the two read as two lines; the farther place suits 'reach'", "in": {"at": "@minds.reach", "dur": "std", "preset": "fade"}, "out": {"at": "@minds.minds:end+0.3", "dur": "quick"},
    "pinned": [{"type": "text", "tier": "amber", "at": [0, 0], "text": "the reach of our minds", "style": {"align": "center"}, "backing": "rgba(6,8,14,0.62)"}], "why": "S17: the caption on the near edge of the east district the token streams went into, as 'the reach of our minds' is said; same street line as the hands caption (see s17-phys)"},

@@ -387,73 +387,115 @@
    "why": "the two ends of the river, under it: where the stages are placed means a year, so the line says which way time runs ('today' starts just right of its point, so it stays clear of 'using tools', the label below the line beside it). Round 7: they fade in as the pull-out comes to rest, since while it moves the river's two ends are still outside the title-safe area"
   },
   {
-   "type": "text",
+   "type": "pin",
    "id": "al1",
-   "tier": "mustL",
-   "at": [
-    150,
-    140
+   "at3d": [
+    -155.56,
+    9.0,
+    0.0
    ],
-   "text": "how it works",
-   "style": {
-    "align": "left"
-   },
    "in": {
     "at": "@along.how",
     "dur": "std",
     "preset": "rise"
    },
    "out": {
-    "at": "@simple.And",
-    "dur": "std"
+    "at": "@along:end+0.15",
+    "dur": "quick"
    },
-   "why": "S27: what the series gives the viewer, each part as it is said, upper left (the river and its stages fill the lower frame)"
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "must",
+     "at": [
+      0,
+      -150
+     ],
+     "text": "how it works",
+     "style": {
+      "align": "center"
+     },
+     "backing": {
+      "fill": "rgba(22,18,30,0.64)",
+      "feather": 40.5
+     }
+    }
+   ],
+   "why": "S27: what the series gives the viewer, as it is said, over the river near 2017, where the design began"
   },
   {
-   "type": "text",
+   "type": "pin",
    "id": "al2",
-   "tier": "mustL",
-   "at": [
-    150,
-    225
+   "at3d": [
+    200.0,
+    9.0,
+    0.0
    ],
-   "text": "how to use it well",
-   "style": {
-    "align": "left"
-   },
    "in": {
     "at": "@along.how#2",
     "dur": "std",
     "preset": "rise"
    },
    "out": {
-    "at": "@simple.And",
-    "dur": "std"
+    "at": "@along:end+0.15",
+    "dur": "quick"
    },
-   "why": "S27: the second part, under the first"
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "must",
+     "at": [
+      0,
+      150
+     ],
+     "text": "how to use it well",
+     "style": {
+      "align": "center"
+     },
+     "backing": {
+      "fill": "rgba(22,18,30,0.64)",
+      "feather": 40.5
+     }
+    }
+   ],
+   "why": "S27: the second part, under the river in its middle years (writing, conversation)"
   },
   {
-   "type": "text",
+   "type": "pin",
    "id": "al3",
-   "tier": "mustL",
-   "at": [
-    150,
-    310
+   "at3d": [
+    544.44,
+    9.0,
+    0.0
    ],
-   "text": "how to live alongside it",
-   "style": {
-    "align": "left"
-   },
    "in": {
     "at": "@along.how#3",
     "dur": "std",
     "preset": "rise"
    },
    "out": {
-    "at": "@simple.And",
-    "dur": "std"
+    "at": "@along:end+0.15",
+    "dur": "quick"
    },
-   "why": "S27: the third part, under the second"
+   "pinned": [
+    {
+     "type": "text",
+     "tier": "must",
+     "at": [
+      0,
+      -150
+     ],
+     "text": "how to live alongside it",
+     "style": {
+      "align": "center"
+     },
+     "backing": {
+      "fill": "rgba(22,18,30,0.64)",
+      "feather": 40.5
+     }
+    }
+   ],
+   "why": "S27: the third part, over the river near today, as the city's rooms brighten"
   },
   {
    "type": "text",

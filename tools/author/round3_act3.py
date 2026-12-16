@@ -75,8 +75,7 @@ def flip_tracks(base, events):
 PAGES = {   # front to back: the title page, then three blank pages, then the sheet in the render itself
   "title": (0.06, "title_2017", [("@hope.understand-0.9", True), ("@team.A", False), ("@lookback.Before", True)],
             "the paper's first page (its title, authors, abstract): read as it is named; it lifts during 'People had long hoped', ending as the page under it is written on (round 8, r7 review B1: a lift at the line's start showed a blank page for 1.5 s), comes back down for 'A team at Google built...' (the team and its idea are on it) and lifts again for 'look back'"),
-  "p1": (0.05, "page_2017", [("@predict.learn-0.9", True)], "page 1: the hope (understand and translate); it lifts during 'One way in', so it is gone as 'Once upon a' is written on page 2 (round 8, r7 review B1: no blank page)"),
-  "p2": (0.04, "page_2017", [("@tryit.i-0.9", True)], "page 2: predict the next word, then look back (the same sentence); it lifts after 'Try it', so it is gone as 'I tied my' is written on page 3 (round 8, r7 review B1: no blank page)"),
+  "p1": (0.05, "page_2017", [("@tryit.i-0.9", True)], "page 1: the hope (understand and translate) at the top, then, under it, the way in (predict the next word) and, after the title page has come and gone for the team, the same sentence looking back (round 9, r8 review B1: one sentence per page turned the page on every line; now lines gather on one page and it turns only when the idea changes, at 'Try it')"),
   "p3": (0.03, "page_2017", [("@tested.Tested", True)], "page 3: the viewer's own guess (boat, horse); it lifts as 'Tested on translation' begins"),
 }
 POFF = {}
@@ -206,16 +205,17 @@ s = wt
 kids = []
 # L18: the paper's own title is read on its title page as it is named (the camera arrives in the room on 'Attention Is All You Need')
 # S19: the hope, on page 1: an English sentence (understand) and the empty place where its French should be (translate)
-kids.append(ppin("grail", "p1", (0, -60), [words_node("ink", typed("The cat sat on the mat.", s('hope', 'understand'), 0.09)),
+kids.append(ppin("grail", "p1", (0, -300), [words_node("ink", typed("The cat sat on the mat.", s('hope', 'understand'), 0.09)),
   {"type": "text", "tier": "inkS", "at": [-10, 80], "text": "in French:", "style": {"align": "right"}, "in": {"at": "@hope.translate", "dur": "std", "preset": "fade"},
    "why": "the goal not yet reached, in the film's own sign for a missing word: the underlined blank (r7 review B6: 'in French: …' read as an unfilled placeholder)"},
   {"type": "rect", "box": [10, 90, 150, 6], "radius": 3, "fill": INK_A, "in": {"at": "@hope.translate+0.2", "dur": "std", "preset": "fade"},
    "why": "the blank where the French will go, the same amber underline as the blanks on pages 2 and 3"}],
-  "@predict.learn-0.9", "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal, not yet reached; the same sentence is translated in S23"))
+  "@tryit.i", "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal, not yet reached; the same sentence is translated in S23"))
 
 # S22 and S29: attention, drawn on the page: one arc from the blank back to every earlier word, then an even stream of beads along
 # every arc from the word to the blank, on one phase grid. An arc's width and its number of beads are that word's weight. The weights
 # are an illustration chosen for each sentence's meaning, not measured from a model, and the page says so.
+YS1 = 130                  # round 9: on page 1 the predict/look-back line sits under the hope (at -300), so the arcs (up to about 225 px over it) clear the hope's blank
 YS = 90                    # sentence baseline, px below the writing line: the arcs rise above the words
 def att_sentence(words, blank_w=170):
     lay, wl = layout(words); x0 = -(wl + tw(' ') + blank_w)/2
@@ -252,12 +252,12 @@ def note_nodes(x_center, t_in, t_out=None):
 A_words = ["Once", "upon", "a", "time"]; A_wts = [3, 2, 1, 5]
 layA, wlA, x0A, bA = att_sentence(A_words)
 once, once_w = layout(["Once", "upon", "a"])
-kids.append(ppin("once", "p2", (x0A, YS), [
+kids.append(ppin("once", "p1", (x0A, YS1), [
   {"type": "text", "tier": "inkL", "at": [0, 0], "text": "Once upon a", "words": [{"text": w, "t": round(s('predict', 'learn') + 0.16*i, 3)} for i, w in enumerate(["Once", "upon", "a"])], "wrap": 1400},
   wash(round(once_w + tw(' '), 1), tw('time'), round(s('predict', 'word'), 3)),
   {"type": "text", "tier": "inkL", "color": INK_A, "at": [round(once_w + tw(' '), 1), 0], "text": "time", "words": [{"text": "time", "t": round(s('predict', 'word'), 3)}], "wrap": 400}],
-  "@team.A-0.3", "S20: 'learn to predict the next word': a sentence a person began (dark ink) and the next word the model writes (amber ink), on 'next word'; it leaves before the title page comes back down over it"))
-kids.append(ppin("attA", "p2", (x0A, YS), [
+  "@lookback.Before+0.3", "S20: 'learn to predict the next word': a sentence a person began (dark ink) and the next word the model writes (amber ink), on 'next word', under the hope on the same page; the title page comes down over it for the team, and as it lifts again the line becomes the look-back sentence in place"))
+kids.append(ppin("attA", "p1", (x0A, YS1), [
   {"type": "text", "tier": "inkL", "at": [0, 0], "text": "Once upon a time", "wrap": 1400, "in": {"at": "@lookback.Before", "dur": "std", "preset": "fade"}},
   {"type": "rect", "box": [round(bA - x0A - 85, 1), 14, 170, 8], "radius": 4, "fill": INK_A, "in": {"at": "@lookback.Before+0.3", "dur": "std", "preset": "fade"}},
   wash(round(bA - x0A - tw('there')/2, 1), tw('there'), round(s('lookback', 'most'), 3)),
@@ -303,8 +303,8 @@ kids.append(ppin("attB", "p3", (xB, YS), [
   {"type": "text", "tier": "inkL", "color": INK_A, "at": [round(bB - xB - tw('dock')/2, 1), 0], "text": "dock", "words": [{"text": "dock", "t": round(s('dock', 'dock'), 3)}], "wrap": 400,
    "out": {"at": s('horse', 'change'), "dur": "quick"}},
   {"type": "text", "tier": "inkL", "color": INK_A, "at": [round(bC - x0C - tw('post')/2, 1), 0], "text": "post", "words": [{"text": "post", "t": round(s('horse', 'post'), 3)}], "wrap": 400},
-  arcs_node(layB, bB - xB, B_wts, s('dock', 'the'), s('dock', 'boat'),
-            "N29: after 'You probably thought dock', on 'The word boat' the blank (now 'dock') looks back; on 'boat' the arcs part and the widest runs from 'boat'",
+  arcs_node(layB, bB - xB, B_wts, s('tryit', 'the') + 0.45, s('dock', 'boat'),
+            "N29: in the pause after 'I tied my boat at the', while the viewer guesses, the blank looks back at every word (the arcs are drawn and honey tokens run along all of them evenly: round 9, r8 review B1, the pause read as a freeze); on 'boat' the arcs part and the widest runs from 'boat'",
             t_out={"at": HC, "dur": "quick", "preset": "fade"}),
   arcs_node(layC, bC - xB, C_wts, s('horse', 'horse'), s('horse', 'horse') + 0.01,
             "'Change boat to horse': the arcs are drawn again from the new blank; 'horse' is widest and 'tied' gains (one ties a horse to a post)",
@@ -456,18 +456,20 @@ key(pos, "@hope.People", add(IN_T, [0, 0, -0.25]), "sine"); key(tgt, "@hope.Peop
 # a line, a slow 0.4 m truck from left to right (with the push) while the idea is said, and back to the left as the page turns,
 # like the eye's return to the margin. Right is the film's 'later'; the page's words shift about 50 px each way, inside title-safe.
 RD = 0.2
-def PG(D, dx=0.0): return [PX + dx, YT + 0.35, PL_Z + D]
-def PGT(dx=0.0): return [PX + dx, YT + 0.2, PL_Z]
+def PG(D, dx=0.0, dy=0.0): return [PX + dx, YT + 0.35 + dy, PL_Z + D]
+def PGT(dx=0.0, dy=0.0): return [PX + dx, YT + 0.2 + dy, PL_Z]
+# round 9 (r8 B1): page 1 gathers three ideas; the camera reads down it like an eye: up on the hope line (dy 1.0 m: the hope at -300 px sits at the frame's centre), then a slow crane down to the line under it as 'One way in' is said (dy 0.3: both lines in the frame)
+HOPE_DY, P1_DY = 1.0, 0.3
 PGt = PGT()   # the writing line a little below the frame's centre, the sheet's top edge near the frame's top
 TT = [PX, PAPER[1] + 0.15, PL_Z + 6.6]
-key(pos, "@hope.understand", PG(6.0, -RD), "sine"); key(tgt, "@hope.understand", PGT(-RD), "sine")
-key(pos, "@hope:end", PG(5.6, RD), "sine"); key(tgt, "@hope:end", PGT(RD), "sine")
-key(pos, "@predict.learn", PG(6.0, -RD), "sine"); key(tgt, "@predict.learn", PGT(-RD), "sine")   # a small step back to the left margin while page 1 lifts
-key(pos, "@predict.word:end", PG(5.6, RD), "sine"); key(tgt, "@predict.word:end", PGT(RD), "sine")
+key(pos, "@hope.understand", PG(6.0, -RD, HOPE_DY), "sine"); key(tgt, "@hope.understand", PGT(-RD, HOPE_DY), "sine")
+key(pos, "@hope:end", PG(5.6, RD, HOPE_DY), "sine"); key(tgt, "@hope:end", PGT(RD, HOPE_DY), "sine")
+key(pos, "@predict.learn", PG(6.0, -RD, P1_DY), "sine"); key(tgt, "@predict.learn", PGT(-RD, P1_DY), "sine")   # down the page to the next line, back to its left margin
+key(pos, "@predict.word:end", PG(5.6, RD, P1_DY), "sine"); key(tgt, "@predict.word:end", PGT(RD, P1_DY), "sine")
 key(pos, "@team.design", TT, "sine"); key(tgt, "@team.design", PAPER, "sine")              # up to the title as the title page comes back
 key(pos, "@team:end", add(TT, [0, 0, -0.35]), "sine"); key(tgt, "@team:end", PAPER, "sine")
-key(pos, "@lookback.Before+0.6", PG(6.0, -RD), "sine"); key(tgt, "@lookback.Before+0.6", PGT(-RD), "sine")
-key(pos, "@lookback.most:end", PG(5.6, RD), "sine"); key(tgt, "@lookback.most:end", PGT(RD), "sine")
+key(pos, "@lookback.Before+0.6", PG(6.0, -RD, P1_DY), "sine"); key(tgt, "@lookback.Before+0.6", PGT(-RD, P1_DY), "sine")
+key(pos, "@lookback.most:end", PG(5.6, RD, P1_DY), "sine"); key(tgt, "@lookback.most:end", PGT(RD, P1_DY), "sine")
 key(pos, "@tryit.i", PG(6.0, -RD), "sine"); key(tgt, "@tryit.i", PGT(-RD), "sine")
 key(pos, "@dock.boat", PG(5.75, 0.0), "sine"); key(tgt, "@dock.boat", PGT(0.0), "sine")
 key(pos, "@horse.post:end", PG(5.5, RD), "sine"); key(tgt, "@horse.post:end", PGT(RD), "sine")
@@ -547,10 +549,10 @@ kids.append(gpin("gpt", (x0, -40), [
   {"type": "text", "tier": "titleAmberL", "at": [round(ct1, 1), 0], "text": "T", "words": [{"text": "T", "t": round(s('tee', 't'), 3)}], "wrap": 300}],
   "@tee:end+0.9", "S25: 'the T in ChatGPT': the amber T is written first, as 'T' is said, and the rest of the name forms around it as 'ChatGPT' is said (round 6 review note 4: 'ChatGP' had appeared on 'The', before its word)", REF2))
 g1 = "Generative Pre-trained"
-kids.append(gpin("gptx", (0, 60), [
+kids.append(gpin("gptx", (0, 335), [   # under the window, on the dark wall: the window bottom is py +267 at 10 m, so no mote of the towers behind the glass crosses the words (r8 review B5)
   {"type": "text", "tier": "source", "at": [0, 0], "text": g1, "style": {"align": "center"}, "backing": BACK, "in": {"at": "@tee.stands", "dur": "std", "preset": "fade"}},
   {"type": "text", "tier": "amber", "at": [0, 85], "text": "Transformer", "style": {"align": "center"}, "backing": BACK, "in": {"at": "@tee.Transformer", "dur": "std", "preset": "fade"}}],
-  "@tee:end+0.9", "S25: what GPT stands for; 'Transformer' in amber as it is said (round 7 stills: without a backing, both lines sat on the lit page behind the glass and were hard to read)", REF2))
+  "@tee:end+0.9", "S25: what GPT stands for; 'Transformer' in amber as it is said (round 7 stills: without a backing, both lines sat on the lit page behind the glass and were hard to read; r8 review B5: on the glass they sat over the towers' motes, so they now stand on the wall under the window, where nothing moves behind them)", REF2))
 kids.append({"type": "pin", "id": "towers", "at3d": [STACK_C[0], round(STACK_C[1] - 1.8, 3), STACK_C[2]],   # 0.34 m under the towers' lowest layer, so no mote crosses the words
   "in": {"at": "@named.Transformer+1.0", "dur": "std", "preset": "fade"}, "out": {"at": "@inside.That", "dur": "quick"},
   "pinned": [{"type": "text", "tier": "inkS", "at": [0, 0], "text": "two stacks of six layers,", "style": {"align": "center"}},

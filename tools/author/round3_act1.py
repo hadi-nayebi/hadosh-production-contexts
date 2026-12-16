@@ -127,8 +127,36 @@ for k, end in enumerate(HERO + others):
     near = [end[0], end[1] + 6, end[2] + (14 if k < 4 else 10)]
     paths.append({"points": [r1(src), r1(mid), r1(near), r1(end)], "why": ("hero window %d of act 2" % (k + 1)) if k < 4 else "another window in the east district: the work happens all over the city"})
 
+
+# ---------------- the measure (S9, r8 review B4): people's text, as a ghost band of its own volume, steps up the month's cube ----------------
+# the cream cube's 562 motes leave their cube and wrap the month's cube as a band whose volume equals the cream cube's
+# (full width and depth, height side_a/10.7), then step up the cube one band-height at a time: 10 full steps and a last 0.7,
+# as "the same text passing through again and again" is said. The month's motes keep their honey colour (no tint: r8 B4).
+BAND_H = side_a/(side_a**3/side_c**3)
+BAND_OUT = 1.6      # metres outside the cube's faces, so the band reads as an outline around the month, not mixed into it
+def band(y0, hgt, n=CRM_N):
+    half = side_a/2 + BAND_OUT; per = 8*half; rows = 3; m = n//rows; pts = []
+    for r in range(rows):
+        y = y0 + hgt*(r + 0.5)/rows
+        for q in range(m + (n - m*rows if r == rows - 1 else 0)):
+            d = (q + 0.5*(r % 2))*per/(m + (n - m*rows if r == rows - 1 else 0)); side, u = int(d//(2*half)), d % (2*half) - half
+            x, z = [(u, half), (half, -u), (-u, -half), (-half, u)][side % 4]
+            pts.append([round(ac[0] + x, 2), round(y, 2), round(ac[2] + z, 2)])
+    return pts
+_bot = ac[1] - side_a/2; _T0 = cue_t('tenfold', 'ten'); _dt = FILL_DUR/10
+band_phases = []
+for k in range(11):
+    hgt = BAND_H*(0.7 if k == 10 else 1.0); y0 = _bot + BAND_H*k if k < 10 else _bot + side_a - hgt
+    band_phases.append({"id": "band%d" % k, "at": round(_T0 + k*_dt - (0.8 if k == 0 else 0.0), 3), "mode": "form", "agents": [0, CRM_N],
+      "shape": {"kind": "points", "points": band(y0, hgt), "right": [1, 0, 0], "up": [0, 1, 0]}, "arrive": 0.8 if k == 0 else 0.28, "sway": 0.05, "swayRate": 0.25, "alpha": 1,
+      "why": ("S9 'more than ten times that': people's text leaves its cube and wraps the bottom of the month's cube as a band of the same volume (arrives on 'ten')" if k == 0 else
+              "S9: the band steps up one band-height (%d of 10.7)" % (k + 1) if k < 10 else
+              "S9: the last step is 0.7 of a band, at the top, landing as the second 'again' ends: 10.7 bands fill the month's cube")})
+band_phases.append({"id": "band_home", "at": round(_T0 + FILL_DUR + 0.35, 3), "mode": "form", "agents": [0, CRM_N], "shape": dict(cube_c, right=[1, 0, 0], up=[0, 1, 0]),
+  "arrive": 1.0, "sway": 0.15, "swayRate": 0.25, "alpha": 1, "why": "the measure is done: people's text goes back to its own cube beside the month, so the two amounts stand side by side again"})
+
 amber = {
-  "id": "amber", "count": AMB_N, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.8, "streak": 0.12, "maxStreak": 5, "gain": [[0, 0.65], ["@tenfold.So", 0.65], ["@tenfold.So+1.5", 0.38, "inout"], ["@where.So", 0.38], ["@where.So+1.5", 0.65, "inout"]], "tint": "#b8722a", "tintHot": "#d8964a", "tint_why": "the fill is a measure, not a change of material (r7 review B4: tinted cream, the cube said the whole month is people's text, which plan/facts.md does not support): each step darkens a layer of the month's own amber to a deeper amber, like a gauge filling, so the tokens stay tokens and the count of 10.7 is read from the layers; darker also keeps the packed cube well below white (r7: 59k px at 235 or more at 35.5 s)", "gain_why": "0.65: 6,000 motes overlap in the swarm; higher gain blooms the dense core to white and the amber is lost. Packed into the cube (3 m apart, seen from 150 m) they overlap far more, so the gain eases to 0.38 while the cube stands (round 5 review: the month cube clipped to white)",
+  "id": "amber", "count": AMB_N, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.8, "streak": 0.12, "maxStreak": 5, "gain": [[0, 0.65], ["@hook.tokens", 0.65], ["@hook.processed:end", 0.45, "inout"], ["@token.A", 0.45], ["@token.small", 0.65, "inout"], ["@tenfold.So", 0.65], ["@tenfold.So+1.5", 0.38, "inout"], ["@where.So", 0.38], ["@where.So+1.5", 0.65, "inout"]], "gain_why": "round 9 (r8 review note 2: the swarm condensed under the number clipped to white, 12,308 px at 250 or more at 7.0 s): it eases to 0.45 from the end of the first line until 'small', while it is packed tight behind the number; 0.65: 6,000 motes overlap in the swarm; higher gain blooms the dense core to white and the amber is lost. Packed into the cube (3 m apart, seen from 150 m) they overlap far more, so the gain eases to 0.38 while the cube stands (round 5 review: the month cube clipped to white)",
   "why": "The film's one character: a token is a warm amber mote with a short streak along its direction of travel. Same size at the same depth in every shot.",
   "start": {"kind": "ball", "center": R, "radius": 0.6, "alpha": 0, "why": "every token of the month starts inside the one token the film opens on"},
   "t0": -1.0,
@@ -148,8 +176,8 @@ amber = {
     {"id": "num", "at": "@hook.quadrillion", "mode": "form", "agents": {"nearest": r1(num_c), "n": 2300}, "order": {"by": "distance", "from": r1(num_c)}, "stagger": 0.7,
      "shape": num_shape, "arrive": 0.6, "sway": 0.12, "swayRate": 0.6, "alpha": 1, "release": 7,
      "why": "S2: the number is made of the swarm's own tokens: the 2,300 motes nearest the number's place leave first (nearest first), arrive on damped springs in 0.6 s and sway; it is complete as 'tokens' is spoken"},
-    {"id": "num_back", "at": "@token.is", "mode": "flock", "agents": {"phase": "num"}, "center": R, "radius": [92, 36, 50], "alpha": 1,
-     "why": "the number returns into the swarm along its glyph edges (impulse 7 m/s along the edge) once the next idea has been named ('A token is'), so the number stays whole for 2.5 s, the reading time of two words (round 5 review: readable only about 1.5 s)"},
+    {"id": "num_back", "at": "@token.A", "mode": "flock", "agents": {"phase": "num"}, "center": R, "radius": [92, 36, 50], "alpha": 1,
+     "why": "the number returns into the swarm along its glyph edges (impulse 7 m/s along the edge) as the next line begins ('A'), before the camera starts to move on 'token' (round 9, r8 review note 3: leaving during the move, the number skewed and flew off the top), so it stays whole for 2.2 s, the reading time of two words (round 5 review: readable only about 1.5 s)"},
     {"id": "tiles", "at": "@token.small", "mode": "form", "agents": {"nearest": at_r(0), "n": 6}, "shape": {"kind": "points", "points": tiles_pts, "right": [round(x, 4) for x in r3], "up": [round(x, 4) for x in u3]},
      "order": {"by": "distance", "from": at_r(0)}, "stagger": 0.3, "arrive": 0.9, "sway": 0.06, "swayRate": 0.4, "alpha": 1,
      "why": "S3: six tokens nearest the camera come forward into a row and become the tiles 'a', 'short', 'word' and 'hamburger' (three tokens)"},
@@ -161,9 +189,6 @@ amber = {
     {"id": "cube", "at": "@tenfold.So", "mode": "form", "agents": [0, AMB_N], "shape": dict(cube_a, right=[1, 0, 0], up=[0, 1, 0]), "order": {"by": "distance", "from": cube_a['center']}, "stagger": 0.9,
      "arrive": 0.8, "sway": 0.15, "swayRate": 0.25, "alpha": 1, "release": 5,
      "why": "S7: to compare two amounts the eye needs two shapes of the same kind: the month gathers into a cube (6,000 motes, 3 m apart)"},
-    {"id": "fill", "at": "@tenfold.ten", "mode": "form", "keep": True, "agents": {"phase": "cube"}, "shape": dict(cube_a, right=[1, 0, 0], up=[0, 1, 0]),
-     "order": {"by": "axis", "axis": [0, -1, 0], "steps": 10.7}, "stagger": FILL_DUR, "tint": 1, "tintFade": 0.25, "arrive": 0.8, "sway": 0.15, "swayRate": 0.25, "alpha": 1,
-     "why": "S9: 'Google alone works through more than ten times that': the month's cube is measured in cream-cube volumes from the bottom up, each layer one volume darkening to deep amber (10.7 equal steps from 'ten' to the second 'again', so the last layer lands on the last word; the stagger is measured from the voice); nothing moves, only the colour counts"},
     {"id": "cube_back", "at": "@where.So", "mode": "flock", "agents": [0, AMB_N], "center": R, "radius": [92, 36, 50], "alpha": 1,
      "why": "the comparison is over: the month is an amount again (a swarm) for one breath, before it goes to work"},
     {"id": "work", "at": "@where.Each", "mode": "stream", "agents": [0, AMB_N], "order": {"by": "axis", "axis": [0, -1, 0]}, "paths": paths, "lanes": 19, "radius": 2.2, "speed": 42, "join": "fly", "arrive": 0.7, "alpha": 1,
@@ -178,17 +203,20 @@ cream = {
   "flock": dict(amber["flock"], align=1.2, cohere=0.5, centroid=0.12, speed=[7, 10], sep=5.0,
     why="the same murmuration rules as the month's swarm, with a stronger pull to its own centre (0.06, cohesion 0.35): 562 motes are too few to hold one body on the month's looser settings; round 7 review r6 (24.5-27.5 s): the cream flock left as a funnel column, so it now turns as one wide cloud at the month's own speed"),
   "phases": [
-    {"id": "rise", "at": "@howmuch.usable", "mode": "flock", "agents": [0, CRM_N], "order": {"by": "index"}, "stagger": 1.6, "alpha": 1, "fade": 0.6, "center": CREAM, "radius": [40, 25, 40], "flock": {"speed": [30, 40]}, "speed_why": "the climb is fast and short (round 6: at 22-30 m/s over 2.6 s the last motes were still climbing in a column as the cube formed), so the motes have gathered as a swarm before 'So'",
-     "why": "S6: people's public text rises out of the windows (one after another over 2.6 s) and gathers as a swarm west of (left of) the month: it was written earlier"},
-    {"id": "gather", "at": "@howmuch.estimated", "mode": "form", "agents": [0, CRM_N], "shape": {"kind": "ball", "center": CREAM, "radius": 36},
-     "order": {"by": "distance", "from": CREAM}, "stagger": 0.6, "arrive": 1.4, "sway": 2.2, "swayRate": 0.12, "alpha": 1,
-     "why": "round 7 (review r6, 24.5-27.5 s: left free, the 562 motes strung out into a column with a trailing lane): once 'estimated' is said the climb is over and the motes settle into one round cloud, nearest first, on slow springs (1.4 s), and keep a slow shared sway (2.2 m, golden-angle phases, so neighbours move together); the amount is one body while its size is named, and it closes into the cube from there"},
+    {"id": "rise", "at": "@howmuch.usable", "mode": "form", "agents": [0, CRM_N], "shape": {"kind": "box", "center": CREAM, "size": [64, 34, 64], "fill": "solid", "right": [1, 0, 0], "up": [0, 1, 0]},
+     "order": {"by": "distance", "from": CREAM}, "stagger": 0.0, "arrive": 3.4, "sway": 3.0, "swayRate": 0.12, "alpha": 1, "fade": 0.6,
+     "why": ("S6: people's public text rises out of the windows and gathers as one loose cloud west of (left of) the month: it was written earlier. "
+             "Round 9 (r8 review note 1: rising as a flock toward one centre, the motes converged in two crossing lanes, a funnel, and then sat as a hollow ball; "
+             "lanes are the film's sign for a stream, and this is an amount at rest): every mote leaves its window at once and rises on a slow spring (3.4 s) to its own "
+             "place in a cloud twice the cube's size (64 x 34 x 64 m), places matched left to right so no two paths cross; the cloud keeps a slow shared sway "
+             "(3 m, golden-angle phases, so neighbours turn together) while its size is named, and closes from there into the cube on 'So'")},
     {"id": "ccube", "at": "@tenfold.So", "mode": "form", "agents": [0, CRM_N], "shape": dict(cube_c, right=[1, 0, 0], up=[0, 1, 0]), "order": {"by": "distance", "from": cube_c['center']}, "stagger": 0.0,
      "arrive": 2.0, "sway": 0.15, "swayRate": 0.25, "alpha": 1, "release": 3,
      "arrive_why": ("round 6 (review: at 'So' the swarm left nearest-first and crossed the frame as one diagonal lane, a stream): every "
                     "mote leaves at once and settles over 2 s, so the swarm rises as one body and closes into the cube where it arrives "
                     "(agents and cells are matched left to right, so no two paths cross)"),
      "why": "S7: people's text gathers into a cube with the same 3 m spacing: 562 motes, about a tenth of the month's 6,000"},
+    *band_phases,
     {"id": "cback", "at": "@where.So", "mode": "flock", "agents": [0, CRM_N], "center": CREAM, "radius": [40, 25, 40], "alpha": 1,
      "why": "the loop ends; people's text stays where it was written"},
   ]}

@@ -129,10 +129,18 @@ for id, yr, txt in [("y17", 2017, "2017"), ("y26", 2026, "today")]:
                  "pinned": [{"type": "text", "tier": "source", "at": [0, 70] if yr == 2017 else [20, 70], "text": txt, "style": {"align": "center" if yr == 2017 else "left"}, "backing": "rgba(6,8,14,0.6)"}],
                  "why": "the two ends of the river, under it: where the stages are placed means a year, so the line says which way time runs ('today' starts just right of its point, so it stays clear of 'using tools', the label below the line beside it). Round 7: they fade in as the pull-out comes to rest, since while it moves the river's two ends are still outside the title-safe area"})
 kids += [
-  screen("al1", "mustL", 150, 140, "how it works", "@along.how", "@simple.And", "S27: what the series gives the viewer, each part as it is said, upper left (the river and its stages fill the lower frame)"),
-  screen("al2", "mustL", 150, 225, "how to use it well", "@along.how#2", "@simple.And", "S27: the second part, under the first"),
-  screen("al3", "mustL", 150, 310, "how to live alongside it", "@along.how#3", "@simple.And", "S27: the third part, under the second"),
+  # round 9 (r8 review note 5: the three lines sat as a bullet list in the upper left over a frozen aerial for 9 s): 'Along the way'
+  # puts them along the river itself, each over the stretch of time it belongs to: how it works by 2017, where the design began; how to
+  # use it well in the years of writing and tools; how to live alongside it by today, as the city's rooms brighten. Above, below, above,
+  # so neighbours never overlap (measured widths at 70 px: 420, 610, 800 px). Pinned to the river, they ride the camera's slow breath outward.
+  # They leave just before the cut to the sky.
+  dict(pin("al1", [XY(2018.3), RIVER_Y, 0.0], "must", "how it works", "@along.how", "@along:end+0.2", "S27: what the series gives the viewer, as it is said, over the river near 2017, where the design began"), **{"out": {"at": "@along:end+0.15", "dur": "quick"}}),
+  dict(pin("al2", [XY(2021.5), RIVER_Y, 0.0], "must", "how to use it well", "@along.how#2", "@along:end+0.2", "S27: the second part, under the river in its middle years (writing, conversation)"), **{"out": {"at": "@along:end+0.15", "dur": "quick"}}),
+  dict(pin("al3", [XY(2024.6), RIVER_Y, 0.0], "must", "how to live alongside it", "@along.how#3", "@along:end+0.2", "S27: the third part, over the river near today, as the city's rooms brighten"), **{"out": {"at": "@along:end+0.15", "dur": "quick"}}),
 ]
+for _k in kids:
+    if _k.get("id") in ("al1", "al2", "al3"): _k["pinned"][0]["at"] = [0, 150 if _k["id"] == "al2" else -150]
+
 Q = "How could a computer turn a word into numbers, and still keep its meaning?"
 qw = Q.split(); spoken = [w['w'] for w in LT['question']['words']]
 assert [nrm(w) for w in qw] == [nrm(w) for w in spoken], (qw, spoken)

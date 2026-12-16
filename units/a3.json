@@ -15,23 +15,23 @@
      0,
      [
       -299.662,
-      5.593,
+      6.563,
       -29.445
      ]
     ],
     [
-     84.182,
+     96.837,
      [
       -299.662,
-      5.593,
+      6.563,
       -29.445
      ]
     ],
     [
-     85.082,
+     97.737,
      [
       -299.662,
-      11.993,
+      12.963,
       -28.945
      ],
      "inout"
@@ -39,7 +39,7 @@
    ],
    "scaleWithDepth": 6.0,
    "out": {
-    "at": "@predict.learn-0.9",
+    "at": "@tryit.i",
     "dur": "quick"
    },
    "pinned": [
@@ -125,31 +125,31 @@
      0,
      [
       -301.225,
-      4.986,
-      -29.455
+      4.824,
+      -29.445
      ]
     ],
     [
      96.837,
      [
       -301.225,
-      4.986,
-      -29.455
+      4.824,
+      -29.445
      ]
     ],
     [
      97.737,
      [
       -301.225,
-      11.386,
-      -28.955
+      11.224,
+      -28.945
      ],
      "inout"
     ]
    ],
    "scaleWithDepth": 6.0,
    "out": {
-    "at": "@team.A-0.3",
+    "at": "@lookback.Before+0.3",
     "dur": "quick"
    },
    "pinned": [
@@ -217,7 +217,7 @@
      "wrap": 400
     }
    ],
-   "why": "S20: 'learn to predict the next word': a sentence a person began (dark ink) and the next word the model writes (amber ink), on 'next word'; it leaves before the title page comes back down over it (written in ink on the paper's page 2)"
+   "why": "S20: 'learn to predict the next word': a sentence a person began (dark ink) and the next word the model writes (amber ink), on 'next word', under the hope on the same page; the title page comes down over it for the team, and as it lifts again the line becomes the look-back sentence in place (written in ink on the paper's page 1)"
   },
   {
    "type": "pin",
@@ -227,24 +227,24 @@
      0,
      [
       -301.225,
-      4.986,
-      -29.455
+      4.824,
+      -29.445
      ]
     ],
     [
      96.837,
      [
       -301.225,
-      4.986,
-      -29.455
+      4.824,
+      -29.445
      ]
     ],
     [
      97.737,
      [
       -301.225,
-      11.386,
-      -28.955
+      11.224,
+      -28.945
      ],
      "inout"
     ]
@@ -454,7 +454,7 @@
      "why": "the weights are an illustration (plan/facts.md), so the page says so, in two short lines under the sentence"
     }
    ],
-   "why": "S22: the same sentence, now whole, and the blank after it; arcs from each earlier word into the blank, widest from the words that matter most; it lifts away with its page on 'Try it' (written in ink on the paper's page 2)",
+   "why": "S22: the same sentence, now whole, and the blank after it; arcs from each earlier word into the blank, widest from the words that matter most; it lifts away with its page on 'Try it' (written in ink on the paper's page 1)",
    "in": {
     "at": "@lookback.Before",
     "dur": "std",
@@ -867,11 +867,11 @@
         0
        ],
        [
-        102.84299999999999,
+        99.347,
         0
        ],
        [
-        103.743,
+        100.247,
         1,
         "inout"
        ]
@@ -914,7 +914,7 @@
       ]
      },
      "in": {
-      "at": 102.84299999999999,
+      "at": 99.347,
       "dur": "quick",
       "preset": "fade"
      },
@@ -923,7 +923,7 @@
       "dur": "quick",
       "preset": "fade"
      },
-     "why": "N29: after 'You probably thought dock', on 'The word boat' the blank (now 'dock') looks back; on 'boat' the arcs part and the widest runs from 'boat'; arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours; drawn in amber ink with no glow (ink on paper does not glow); beads are the film's honey tokens on paper (round 8, r7 review B1: at 3.5 px in the arc's own colour they read as ink dots): 6 px, growing 4 px with weight, a brighter honey amber than the arc, so the eye sees tokens carried along each line; beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick"
+     "why": "N29: in the pause after 'I tied my boat at the', while the viewer guesses, the blank looks back at every word (the arcs are drawn and honey tokens run along all of them evenly: round 9, r8 review B1, the pause read as a freeze); on 'boat' the arcs part and the widest runs from 'boat'; arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours; drawn in amber ink with no glow (ink on paper does not glow); beads are the film's honey tokens on paper (round 8, r7 review B1: at 3.5 px in the arc's own colour they read as ink dots): 6 px, growing 4 px with weight, a brighter honey amber than the arc, so the eye sees tokens carried along each line; beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick"
     },
     {
      "lift": 40,
@@ -1564,7 +1564,7 @@
    "id": "gptx",
    "at3d": [
     -300.0,
-    5.596,
+    3.742,
     -20.4
    ],
    "scaleWithDepth": 10.0,
@@ -1624,7 +1624,7 @@
      }
     }
    ],
-   "why": "S25: what GPT stands for; 'Transformer' in amber as it is said (round 7 stills: without a backing, both lines sat on the lit page behind the glass and were hard to read) (written on the 2017 window's glass)"
+   "why": "S25: what GPT stands for; 'Transformer' in amber as it is said (round 7 stills: without a backing, both lines sat on the lit page behind the glass and were hard to read; r8 review B5: on the glass they sat over the towers' motes, so they now stand on the wall under the window, where nothing moves behind them) (written on the 2017 window's glass)"
   },
   {
    "type": "pin",

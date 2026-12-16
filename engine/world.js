@@ -328,10 +328,18 @@
         // soft windows: the window grid is drawn by this shader, so the 4x MSAA does not smooth it; each edge is a smoothstep over
         // the pixel's own footprint (fwidth), and where a window is smaller than a few pixels the grid is replaced by its average
         // light (lit share x window area), so far blocks glow evenly instead of shimmering like static (r7 review B3)
-        vec2 fw = fwidth(gq); vec2 ed = max(fw*0.75, vec2(0.03));
+        vec2 fw = fwidth(gq); vec2 ed = max(fw*0.75, vec2(0.06));   // 0.06 of a bay: a near window's edge is a soft 20 cm ramp, not a cut (r9: near facades read as hard pixel squares)
         float far = smoothstep(0.16, 0.5, max(fw.x, fw.y));
+        // facades by era (r8 review B3: every block was the same flat wall, so the city read as dated CG boxes): the west (old) is masonry,
+        // a little warmer, with a lighter stone band at each floor line; the east (new) is glass, a little cooler, reflecting more of the
+        // sky the higher it goes; between them the materials blend with the era rule (x -1600 to 1600 m). Each building keeps one tone
+        // (+-6%, from its id), as real blocks differ by material and age; the bands fade out where they would be under a pixel
+        float era = smoothstep(-1600.0, 1600.0, vW.x); float bidT = floor(vI.y + 0.5);
+        vec3 stone = uWall*vec3(1.10, 0.98, 0.90)*(1.0 + 0.10*(1.0 - smoothstep(0.0, 0.10, f.y))*(1.0 - far));
+        vec3 glassW = uWall*vec3(0.93, 0.98, 1.08) + uFogC*0.07*clamp(vW.y/max(vI.x, 1.0), 0.0, 1.0);
+        c = mix(stone, glassW, era)*(0.94 + 0.12*h(vec3(bidT + 3.0, 0.5, 0.5)));
         float mask = step(1.0, fl)*step(vW.y, vI.x - 2.0);
-        if (vI.w > 0.5 && vN.z > 0.5) mask = 0.0;
+        if ((vI.w > 0.5 && vN.z > 0.5) || vI.w > 1.5) mask = 0.0;   // plain: the street face has no hash windows; plain 2 (a stack, a tower with no rooms): no face has
         float inWin = smoothstep(0.22 - ed.x, 0.22 + ed.x, f.x)*(1.0 - smoothstep(0.78 - ed.x, 0.78 + ed.x, f.x))*smoothstep(0.28 - ed.y, 0.28 + ed.y, f.y)*(1.0 - smoothstep(0.78 - ed.y, 0.78 + ed.y, f.y))*mask;
         float dW = length(vW.xz - uWave.xy); float inWave = (1.0 - smoothstep(uWave.z, uWave.z + 60.0, dW))*step(0.0, uWave.z); float lt = mix(uLit, uWave.w, inWave);
         // the cold district keeps its own lit fraction (uDistGain.z), raised when its era is named
@@ -353,10 +361,15 @@
         // an unlit window is still glass: a little darker than the wall, with a faint reflection of the sky's fog colour, so a near facade
         // reads as a building with rooms behind it, not a flat box (r7 review B3); far away it melts into the wall like the lit grid does
         c = mix(c, c*0.55 + uFogC*0.05, inWin*(1.0 - lit)*(1.0 - far));
-        c += mix(wc*inWin*lit*(0.55 + 0.45*warm), wa*mask*lt*0.28*0.775, far)*g;
+        // a lit room is brightest low in the window (a lamp below the sill line) and dims toward the top, so a near window reads as a room, not a flat panel (r9)
+        float room = 0.80 + 0.20*smoothstep(0.78, 0.36, f.y);
+        c += mix(wc*inWin*lit*(0.55 + 0.45*warm)*room, wa*mask*lt*0.28*0.775, far)*g;
         // a facade is lit slightly from below by the street (light falls off with height)
         c += uWall*0.35*exp(-vW.y/12.0);
       }
+      // haze on the walls: a low ground mist lifts the foot of every block toward the fog colour (most at the street, gone by about 40 m),
+      // so the blocks stand in air instead of on a hard black floor (r8 review B3)
+      c = mix(c, uFogC, 0.20*exp(-vW.y/14.0));
       // a lit district also lifts its own block faces a little (light spill), with the same soft edge as its windows, so the district reads as a mass from far away
       c += uTint*tz*0.07*(0.4 + 0.6*face);
       c += uWinB*0.03*max(uDistGain.y - 1.0, 0.0)*vI.z*(0.4 + 0.6*face);
@@ -437,7 +450,7 @@
           boxes.push(x, z, w, d); info.push(hh, ++id, ds ? (ds.d.cold ? 1 : 0) : 0, 0);
         } }
       // hero buildings: placed by hand; 'plain' keeps the street face free of hash windows (its windows are plates)
-      for (const hb of (c.hero || [])) { boxes.push(hb.x, hb.z, hb.w, hb.d); info.push(hb.h, ++id, 0, hb.plain ? 1 : 0); }
+      for (const hb of (c.hero || [])) { boxes.push(hb.x, hb.z, hb.w, hb.d); info.push(hb.h, ++id, 0, hb.plain === 2 ? 2 : hb.plain ? 1 : 0); }
       const base = new T.BoxGeometry(1, 1, 1); base.translate(0, 0.5, 0);
       const g = new T.InstancedBufferGeometry(); g.index = base.index; g.setAttribute('position', base.getAttribute('position')); g.setAttribute('normal', base.getAttribute('normal'));
       g.setAttribute('iBox', new T.InstancedBufferAttribute(new Float32Array(boxes), 4)); g.setAttribute('iInfo', new T.InstancedBufferAttribute(new Float32Array(info), 4)); g.instanceCount = info.length/4;
@@ -450,7 +463,7 @@
       if (c.lights) { const L = c.lights, pts = []; const sp = L.spacing || 14, y = L.y || 6;
         for (let bx = x0 - st/2; bx <= x1; bx += bw + st) for (let z = z0; z <= z1; z += sp) pts.push([bx, y, z]);
         for (let bz = z0 - st/2; bz <= z1; bz += bd + st) for (let x = x0; x <= x1; x += sp) pts.push([x, y, bz]);
-        for (let x = x0; x <= x1; x += sp*0.5) { pts.push([x, y, av.z - av.width/2 + (L.inset || 0)]); pts.push([x, y, av.z + av.width/2 - (L.inset || 0)]); }
+        for (let x = x0; x <= x1; x += sp*(L.avenueStep || 0.5)) { pts.push([x, y, av.z - av.width/2 + (L.inset || 0)]); pts.push([x, y, av.z + av.width/2 - (L.inset || 0)]); }
         this.lights = this.buildPop({id: '_lights', count: pts.length, color: L.color || '#8fb3ff', hot: L.hot || '#dfe8ff', size: L.size || 0.5, streak: 0, gain: L.gain, start: {kind: 'points', points: pts, alpha: 1}, static: true}); }
     }
     // points on building faces inside a box (x0, x1, z0, z1), on the face toward 'face' (+z by default): where people's writing comes from

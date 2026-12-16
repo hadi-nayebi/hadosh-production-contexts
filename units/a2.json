@@ -906,12 +906,12 @@
     "align": "left"
    },
    "in": {
-    "at": "@power.factory:end+0.2",
+    "at": "@stream.like",
     "dur": "std",
     "preset": "rise"
    },
    "out": {
-    "at": "@minds.If-0.3",
+    "at": "@stream.work:end+0.15",
     "dur": "quick"
    },
    "why": "S15: names what the brightening street lights are, while the line about electricity is said; upper left, clear of the city's centre. Round 7: shortened to the comparison itself (the narration says the uses), so it ends at x 870, left of the streams that fall into the street (x 1300); it waits until the camera has pulled back far enough that those streams are right of it (while the camera is close they fill the frame)"
@@ -929,12 +929,12 @@
     "align": "left"
    },
    "in": {
-    "at": "@stream.Tokens+0.3",
+    "at": "@stream.that",
     "dur": "std",
     "preset": "rise"
    },
    "out": {
-    "at": "@minds.If-0.3",
+    "at": "@stream.work:end+0.15",
     "dur": "quick"
    },
    "why": "S15: the other half of the comparison, under it, in the token colour, as 'Tokens are becoming something like that' is said"
@@ -948,7 +948,7 @@
     120
    ],
    "in": {
-    "at": "@minds.strength",
+    "at": "@minds.start",
     "dur": "std",
     "preset": "fade"
    },
