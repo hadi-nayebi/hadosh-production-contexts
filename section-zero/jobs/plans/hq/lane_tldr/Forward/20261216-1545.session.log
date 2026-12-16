@@ -1,0 +1,9 @@
+session_id: fwd1545-0a1cc2cd4aab
+RUN sync.py exit 0 head 97995cff6f086485a0a7895fa49e9f491b201ff6 fetch 34 all five sync-set files present
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v11 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+DECIDE previous 1536 TLDR paired with 1536-resp accept, no missing-response stop
+RUN lane_wake.py --lane Forward --worker Forward-1545 --side noema --claim exit 6 CLAIM-COMMIT FAILED ASSET-PLAN-U3-noema-R13 jobcommit REFUSED path job_instances/ASSET-PLAN-U3-noema-R13.md
+BLOCKED exit 6 fourth consecutive Forward wake, do not work R13, claim unlanded local CLAIMED Forward-1545 claimed_at 2026-12-16T20:50:43+00:00 kill_at 2026-12-16T21:30:43+00:00
+SKIP hand-picking R18/R19 past picker and bypass-landing claim
+DECIDE MINIMAL picked none TLDR, actions route HELD/code-gate/pair-close to Forward agent and leads
+RUN TLDR deliverable check (see commit step) own 3.1 min
