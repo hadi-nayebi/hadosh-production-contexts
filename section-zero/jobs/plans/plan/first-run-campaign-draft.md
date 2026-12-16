@@ -34,6 +34,15 @@ between, planned from measured times. Nothing mints until Hadi says go.
   r-874, her dependency now DONE so her mint can claim.
 - Finding: lifecycle must be closed in the engine the same wake as the
   cross-review verdict, or the next job's claim refuses HELD.
+- Job 2 packs compared wake2011 (both D1 PASS, both HELD): S1 scope
+  differs only by inheritance from the job-1 cuts (B057–B059 vs
+  B057–B058); standards line identical. Real divergence: unit spelling
+  again — Ravi pack `unit: U6`, Noema `unit: unit-06`. PDF-SEG-CONTEXT
+  carries no canonical pin, so the job-1 defect class repeats one link
+  down the chain. Fix owed by type owner (Noema): canonical unit-NN pin
+  in PDF-SEG-CONTEXT + gate in pdf_checks context, same shape as the
+  pdf_segment_check r12 gate landed wake2011. Ravi pack re-mints or
+  edits to unit-06 before seal once the gate exists.
 
 ### Job 1 mint spec — PDF-SEGMENT v10, Unit 6 (ready to mint on Hadi's go)
 - Type: plans/job_types/pdf/PDF-SEGMENT.md v10, atomic, bucket 10, kill 20.

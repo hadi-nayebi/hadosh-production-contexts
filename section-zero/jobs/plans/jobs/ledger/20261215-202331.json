@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "MANIFESTO-2000-1215",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-2000-1215.md",
+   "job_types/_claims/locks/ASSET-REGISTER.review.v4.lock",
+   "job_types/_claims/locks/BL-MODEL.review.v6.lock",
+   "job_types/_claims/locks/CAPTURE-JOIN.review.v4.lock",
+   "job_types/_claims/locks/CAPTURE-UNIT.review.v3.lock",
+   "job_types/_claims/locks/DATA-FIND.review.v6.lock",
+   "job_types/_claims/locks/FINAL-CAPTURE.review.v8.lock",
+   "job_types/_claims/locks/IMG-EDIT.review.v6.lock",
+   "job_types/_claims/locks/MG-RIG.review.v5.lock",
+   "job_types/_claims/locks/OPS-LIAISON-SWEEP.review.v6.lock",
+   "job_types/_claims/locks/PDF-LEGIBILITY.review.v6.lock",
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.review.v6.lock",
+   "job_types/_claims/locks/PDF-SEG-DRAFT.review.v4.lock",
+   "job_types/_claims/locks/PDF-SEG-IMAGE.review.v6.lock",
+   "job_types/_claims/locks/SCENE-CREATE.review.v6.lock",
+   "job_types/_claims/locks/TX-AMEND.review.v6.lock",
+   "job_types/_claims/locks/UNIT-FILL-PDF.review.v6.lock",
+   "job_types/_claims/locks/VID-FIND.review.v6.lock"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 17,
+  "beat_bytes": {
+   "MANIFESTO-2000-1215.md": [
+    0,
+    277
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 20:00 done: 17 edge reviews queued, catalog 83 accept/14 problems/1 stale",
+  "enqueued_at": 1797384145.3098896
+ },
+ {
+  "job_id": "SYNC-MERGE-2023",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEGMENT-U6-ravi.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2023",
+  "author": "ravi",
+  "files": [
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
