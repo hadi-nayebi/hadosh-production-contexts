@@ -1,0 +1,36 @@
+session_id: context-worker-20261216053954-121518
+05:40:04 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:40:05 step 1 EXIT 0 fresh git fetch muse/sz-jobs
+05:40:05 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+05:40:05 step 2 EXIT 0 read fresh OPS-LANE-TLDR type
+05:40:10 step 3 RUN ls -t plans/hq/lane_tldr/Context/*.md | head -20
+05:40:10 step 3 EXIT 0 listed previous TLDR/response files
+05:40:17 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0539 --side ravi --claim
+05:40:23 step 4 EXIT 0 lane_wake claim result saved to scratch
+05:40:30 step 5 RUN cat history files + instance + type deliverables
+05:40:30 step 5 EXIT 0 history+instance read
+05:40:41 step 6 RUN inspect segments.json S4 + transcript B062-B065 + prev/example packs + verify source blobs at FETCH_HEAD
+05:40:42 step 6 EXIT 0 sources inspected
+05:40:48 step 7 RUN verify pinned source blobs at FETCH_HEAD under section-zero/jobs prefix
+05:40:48 step 7 EXIT 0 pinned blobs checked vs instance source shas
+05:40:48 DECIDE write pack following S3/U12S7 shape; claims copy transcript/segments/standards wording only, no embellishment, no lookahead beyond transcript end note
+05:40:55 step 8 RUN cat plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U6S3-ravi-PROD-submit.md
+05:40:55 step 8 EXIT 0 submit note shape read
+05:41:16 step 9 RUN write context_pack.md + submit note for PDF-SEG-CONTEXT-U6S4-ravi-PROD
+05:41:16 step 9 EXIT 0 pack+submit note written
+05:41:26 step 10 RUN instance deliverable checks as written (pdf_checks context + container_checks note)
+05:41:27 step 10 EXIT 0 context check 0 note check 0
+05:41:31 step 11 RUN python3 plans/core/jobs/jobs.py --help (seal usage)
+05:41:31 step 11 EXIT 0 jobs.py usage read
+05:41:35 step 12 RUN python3 plans/core/jobs/jobs.py seal --help
+05:41:35 step 12 EXIT 0 seal usage read
+05:41:41 step 13 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U6S4-ravi-PROD --output plans/job_instances/PDF-SEG-CONTEXT-U6S4-ravi-PROD/context_pack.md
+05:41:41 step 13 EXIT 0 sealed instance
+05:42:00 step 14 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0539.md
+05:42:00 step 14 EXIT 0 TLDR written
+05:42:09 step 15 RUN OPS-LANE-TLDR v10 deliverable checks with report_file=plans/hq/lane_tldr/Context/20261216-0539.md lane=Context
+05:42:09 step 15 EXIT 1 OPS-LANE-TLDR checks done
+05:42:18 step 16 RUN OPS-LANE-TLDR v10 deliverable checks retry (front matter split on standalone --- line; session count corrected to RUN 17)
+05:42:18 step 16 EXIT 0 OPS-LANE-TLDR checks done
+05:42:28 step 17 RUN python3 plans/context/jobcommit.py TLDR-0539 "Context 0539 PDF-SEG-CONTEXT-U6S4-ravi-PROD submitted" --files plans/job_instances/PDF-SEG-CONTEXT-U6S4-ravi-PROD.md plans/job_instances/PDF-SEG-CONTEXT-U6S4-ravi-PROD/context_pack.md plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U6S4-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-0539.md plans/hq/lane_tldr/Context/20261216-0539.session.log --author ravi
+05:42:29 step 17 EXIT 0 jobcommit queued TLDR-0539
