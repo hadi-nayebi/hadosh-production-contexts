@@ -93,7 +93,8 @@ def write(path, fm, body):
         f.write("---\n" + yaml.safe_dump(fm, sort_keys=False, allow_unicode=True, width=200) + "---\n" + body)
 
 def type_path(tid):
-    hits = glob.glob(os.path.join(TYPES, "*", tid + ".md"))
+    hits = [h for h in glob.glob(os.path.join(TYPES, "*", tid + ".md"))
+            if not os.path.basename(os.path.dirname(h)).startswith("_")]  # wake2003 job1: _later/ shadow refused mint
     if len(hits) != 1: raise SystemExit(f"type {tid}: found {len(hits)} files")
     return hits[0]
 
@@ -219,7 +220,7 @@ def resolve_placeholders(tid, fm, resolve, fill=None):
     gone = []
     for d in fm.get("deliverables") or []:
         c = d.get("check", "") if isinstance(d, dict) else ""
-        for flag in ("--config", "--equal"):
+        for flag in ("--config",):  # wake2003 job1: --equal is a key=value list (record-eq), not a file
             m = re.search(re.escape(flag) + r"\s+('[^']*'|\S+)", c)
             arg = m.group(1).strip("'") if m else ""
             if m and not arg.isdigit() and not os.path.exists(arg):

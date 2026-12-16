@@ -59,3 +59,25 @@ pdf_segment_check.py --unit unit-06 + boundary read). Job 1 counts as
 correctly defined only when both runs succeed (r-868). A kill or a
 checker refusal on either side is a type/input finding, diagnosed
 before any rerun, never rerun unchanged.
+
+## Execution log — Noema side run (wake2003, answering r-870)
+r-870 landed mid-wake: Hadi's go stands, Ravi side running from 20:04,
+Noema side started this wake in job_instances/PDF-SEGMENT-U6-noema/
+(per-side unit_dir as proposed above; scope.unit "unit-06").
+Instance PDF-SEGMENT-U6-noema: minted via jobs.py, CLAIMED
+2026-12-16T01:08:00Z, SUBMITTED 01:08:14Z, 4 segments / 10 panels,
+all three deliverable checks exit 0 verbatim. Timing honesty:
+own_minutes 0.2 is claim-to-seal only; transcript reading and packet
+prep happened pre-claim this wake and mint debugging (below) took
+~1 min pre-claim, so wake-start-to-seal is ~5 min against bucket 10.
+Cross-review by Ravi pending; job counts only when both sides pass.
+Two engine findings at mint, both fixed in this commit with
+jobs.py selftest PASS 48/48 after each:
+1. type_path glob matched job_types/_later/PDF-SEGMENT.md beside
+   pdf/PDF-SEGMENT.md — mint refused "found 2 files" for any type
+   with a _later shadow. Fix: exclude _-prefixed group dirs.
+2. resolve_placeholders treated asset_checks record-eq --equal
+   'unit=...;transcript_sha=...' as a missing input file. Fix: only
+   --config names a file; --equal is a key=value list.
+Neither finding is in the PDF-SEGMENT type; both are jobs.py mint
+path, unexercised until the first real mint — which is job 1's point.
