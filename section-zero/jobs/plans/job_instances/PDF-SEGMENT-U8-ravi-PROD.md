@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U8-ravi-PROD
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEGMENT v16 segment unit-08 locked transcript; production run (Hadi 03:13 D21: graduated type, all remaining instances for this video minted; one run, side-chat agent review, no both-sides
   cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -141,10 +141,20 @@ history:
 - 2026-12-16T09:05:42+00:00 CLAIMABLE->CLAIMED by Context-0405
 - 2026-12-16T09:06:31+00:00 CLAIMED->RUNNING
 - 2026-12-16T09:06:31+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json
+- 2026-12-16T09:11:22+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T09:11:22+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T09:25:42+00:00'
 skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
 skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json
+reviewed_at: '2026-12-16T09:11:22+00:00'
+review_wait_minutes: 4.8
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'wake0408 cross-review: deliverable checks rerun verbatim 3/3 exit 0; sample 5 claims 0/5 wrong (6 segments, 15 panels one beat each B079.1-B082.8 all assigned once, transcript_sha f120a07a
+    pinned, boundaries read as scenes: hypersphere ball, GPT directions, surface points, gender step, plurality step, English-only close; no multi-beat panel so no consolidation owed)'
+  at: '2026-12-16T09:11:22+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
