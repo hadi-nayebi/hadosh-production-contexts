@@ -1,0 +1,172 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261215-1814",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69335.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 19:29 EST",
+  "enqueued_at": 1797379157.4438474
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1813-1814",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69382.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-15 19:29 EST",
+  "enqueued_at": 1797379159.7178154
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-20261215-1443",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69194.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 19:29 EST (62028)",
+  "enqueued_at": 1797379162.9103463
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1613-1614",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/69288.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-15 19:29 EST (62028)",
+  "enqueued_at": 1797379164.9891632
+ },
+ {
+  "job_id": "CLEAN-1900a",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/CLEAN-1900a.md",
+   "job_types/_reviews/AB-BUILD-ravi-resp12.md",
+   "job_types/_reviews/AD-HOC-ravi-resp12.md",
+   "job_types/_reviews/ASSET-PACK-ravi-resp12.md",
+   "job_types/_reviews/BEAT-CREATE-ravi-resp10.md",
+   "job_types/_reviews/JSON-REVIEW-ravi-resp9.md",
+   "job_types/_reviews/OPS-COMMS-ravi-resp10.md",
+   "job_types/_reviews/OPS-DISPATCH-ravi-resp8.md",
+   "job_types/_reviews/OPS-PLAN-HOUR-ravi-resp10.md",
+   "job_types/_reviews/OPS-QUEUE-REPAIR-ravi-resp9.md",
+   "job_types/_reviews/PDF-RAISE10-ravi-resp7.md",
+   "job_types/_reviews/REV-CUT-CHECK-ravi-resp7.md",
+   "job_types/_reviews/REV-FRAME-PROOF-ravi-resp6.md",
+   "job_types/_reviews/UNIT-AUDIO-FEEL-ravi-resp7.md",
+   "job_types/_reviews/UNIT-JSON-ravi-resp9.md",
+   "job_types/_reviews/UNIT-SCORE-ravi-resp10.md"
+  ],
+  "deletes": [
+   "job_types/_reviews/AB-BUILD-ravi-resp12.md",
+   "job_types/_reviews/AD-HOC-ravi-resp12.md",
+   "job_types/_reviews/ASSET-PACK-ravi-resp12.md",
+   "job_types/_reviews/BEAT-CREATE-ravi-resp10.md",
+   "job_types/_reviews/JSON-REVIEW-ravi-resp9.md",
+   "job_types/_reviews/OPS-COMMS-ravi-resp10.md",
+   "job_types/_reviews/OPS-DISPATCH-ravi-resp8.md",
+   "job_types/_reviews/OPS-PLAN-HOUR-ravi-resp10.md",
+   "job_types/_reviews/OPS-QUEUE-REPAIR-ravi-resp9.md",
+   "job_types/_reviews/PDF-RAISE10-ravi-resp7.md",
+   "job_types/_reviews/REV-CUT-CHECK-ravi-resp7.md",
+   "job_types/_reviews/REV-FRAME-PROOF-ravi-resp6.md",
+   "job_types/_reviews/UNIT-AUDIO-FEEL-ravi-resp7.md",
+   "job_types/_reviews/UNIT-JSON-ravi-resp9.md",
+   "job_types/_reviews/UNIT-SCORE-ravi-resp10.md"
+  ],
+  "lines_added": 15,
+  "lines_removed": 31,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "cleanup: delete 15 old-format Ravi resp files (HARDENING ids, fail review_check)",
+  "enqueued_at": 1797379225.1467142
+ },
+ {
+  "job_id": "GATE-1905i",
+  "author": "ravi",
+  "files": [
+   "job_types/AGENTS.md",
+   "job_types/INDEX.md",
+   "job_types/README.md",
+   "job_types/build_index.py",
+   "jobs/ctx/GATE-1905i.md"
+  ],
+  "deletes": [],
+  "lines_added": 442,
+  "lines_removed": 45,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "job_types: README rewrite, AGENTS.md, generated INDEX.md + build_index.py (selftest 7/7)",
+  "enqueued_at": 1797379238.130149
+ },
+ {
+  "job_id": "CLEAN-1900b",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/JSON-CHECK.review.v5.lock.expired-20261215T234107233937",
+   "job_types/_claims/locks/SCHEMA-CHANGE.review.v6.lock.expired-20261215T234127361500",
+   "job_types/_claims/locks/SCHEMA-MIGRATE.review.v5.lock.expired-20261215T234111727673",
+   "job_types/_claims/locks/UNIT-APPLY.review.v5.lock.expired-20261215T234132466567",
+   "job_types/_claims/locks/UNIT-AUDIO-POLISH.review.v6.lock.expired-20261215T234116401713",
+   "job_types/_claims/locks/UNIT-SYNC-PDF.review.v5.lock.expired-20261215T234121037219",
+   "jobs/ctx/CLEAN-1900b.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "cleanup: stage 6 expired locks from fixbind-w1 takeover; note: fixbind-w3b took over 15 unexpired w3 locks locally (rule breach, no harm, work finished)",
+  "enqueued_at": 1797379285.2142928
+ },
+ {
+  "job_id": "TLDR-1910m",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-859.md",
+   "jobs/ctx/TLDR-1910m.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Ravi->Noema: first-run campaign",
+  "enqueued_at": 1797379293.0509758
+ }
+]

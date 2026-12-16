@@ -1,2 +1,0 @@
-# OPS-DISPATCH owner response 8 — Ravi (fixbind-w3b)
-HARDENING#L87: minor L1xI3=3 why: reproduces (trailing second block with lifecycle CLAIMED exits 0), but jobs.py rewrites front matter in place and never appends a block, and every reader (jobs.py, queue join) reads the first block, so state stays consistent; refusing any paired --- in the body would also refuse honest markdown rules. evidence: ~/workspace/scratch/fixbind/w3/plant_ops.py --selftest 'PLANT dispatch-2nd-fm exit 0' | fixed: -

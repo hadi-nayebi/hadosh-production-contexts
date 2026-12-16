@@ -1,55 +1,83 @@
-# Job types — fixed instructions, copied into instances
+# Job types
 
-Hadi 2026-12-15 00:22 EST. One Markdown file per job TYPE holds everything the job needs:
-steps, timing, instructions, inputs, done-check, reporting criteria, communication requests
-and the final git commit stamp. It stays fixed here, in this shared directory.
+A **job type** is one fixed Markdown file that says how to do one kind of job: what it waits for, the steps, what it hands over, and how the work is proven done.
 
-A pending job is a COPY of its type file with the instance front matter filled in.
-For the PDF group the only thing that changes per instance is the unit's locked
-transcript (and the segment it covers); everything else comes from the type.
+Think of each type as a jigsaw piece with fixed edges. One edge is what the piece waits for (`ready_when`, `inputs`). The other edge is what it hands over (`output`, `deliverables`). The plan is the board, and pieces are placed on it only when their inputs are really finished.
 
-When a unit's transcript is locked, all of that unit's PDF jobs are created at once,
-in dependency order, as pending instances. Front matter is what we sort and filter on.
+Start here:
+- **[INDEX.md](INDEX.md)** lists every type, with its owner, reviewer, size, verdict and DO LATER count. It is generated, not hand-written.
+- **[AGENTS.md](AGENTS.md)** holds the rules for any agent working in this folder.
+- **[TEMPLATE.md](TEMPLATE.md)** is the shape every type file follows.
 
-Layout:
-- `pdf/` — the 13 PDF job types (drafted by Noema, reviewed by Ravi)
-- `json/` — JSON job types (drafted by Ravi, reviewed by Noema)
-- later groups follow the information flow (audio, assets, choreography, review, A/B, delivery, ops)
+## Where this lives
 
-## Type file front matter (proposal — Noema may refine; agree before first use)
-```yaml
-type_id: PDF-SEGMENT          # stable id
-group: pdf                    # catalog group
-version: 1
-kind: atomic | composite
-children: []                  # composite only: child type_ids
-own_minutes: 6                # target own execution, excluding children
-depends_on: [UNIT-PDF]        # type-level dependency order
-inputs: [locked_transcript]   # what an instance must be given
-output: segments.md           # artifact path pattern
-lane: context                 # default lane
-reviewer: different-worker    # who checks it
-```
-Body sections, in order: Purpose · Inputs · Steps · Done-check · Report (tier + lines) ·
-Communication (who gets told, which channel) · Git stamp (commit message schema).
+- **Repo:** `hadi-nayebi/hadosh-production-contexts` on GitHub. It is public.
+- **Branch:** `muse/sz-jobs` holds job types, reviews, claims, inboxes and plans.
+- **Path:** `section-zero/jobs/plans/job_types/`
+- **The other branches**, one purpose each:
+  - `muse/section-zero-polish`: the live film
+  - `muse/sz-next`: staging
+  - `muse/sz-dashboard`: the dashboard
+- **How files get there:** the leads work in a local working copy. Every commit goes into one queue, and a single sender pushes the queue about every 3 minutes. Nobody pushes directly.
 
-## Instance front matter (added when the copy is made)
-```yaml
-instance_id: U06-PDF-SEGMENT-01
-type_id: PDF-SEGMENT
-type_version: 1
-unit: U06
-segment: null                 # or S1..S8
-transcript: plans/context/units/unit-06/TRANSCRIPT_LOCKED.md
-status: pending | claimed | done | reviewed
-claimed_by: null
-claimed_at: null              # stamped from the clock — every job, so durations are measured
-done_at: null
-depends_on_instances: []
-```
+## Type and instance
 
-## Git stamp schema (proposal)
-`<instance_id> <type_id>@v<version> <status> · <one-line change> · own <m> min`
+- **Type** = one fixed file, `<group>/<TYPE>.md`. It holds no video names or numbers. Numbers live in the video's `standards`, which are injected whole when a job is claimed. If a standard is missing, the job stops.
+- **Instance** = a copy of the type with the instance fields filled in: scope, sources pinned at a sha, target files. Instances live in `plans/job_instances/`. An instance is never edited after it is claimed. It changes only through kill and reactivate, or a new `-R` copy.
+- **Front matter** decides who picks a job, when, and what context it gets. Field by field, it's in [TEMPLATE.md](TEMPLATE.md).
+
+## Lifecycle, in one line
+
+`TYPE → PLANNED → PENDING | HELD | FROZEN → CLAIMABLE → CLAIMED → RUNNING → SUBMITTED → SEALED → IN REVIEW → DONE | REJECTED | ESCALATED → CONDENSED` (side exits: `INVALIDATED`, `CANCELLED`).
+
+A job is killed at twice its size bucket. Partial work is never merged.
+
+## Folder layout
+
+| Folder | What is in it |
+|---|---|
+| `transcript/` `pdf/` `json/` `asset/` `ab/` `review/` `delivery/` `ops/` `system/` | The type files, one folder per group |
+| `groups/` | Group defaults (the `git_schema` a group overrides) |
+| `lanes/` | Role maps: which side chat takes builder, reviewer, condenser and lead jobs |
+| `_reviews/` | Review rounds `<TYPE>-<reviewer>-r<N>.md` and owner replies `<TYPE>-<owner>-resp<N>.md` |
+| `_later/` | DO LATER findings per type, parked with their score |
+| `_plan_jobs/` | Work for the plan: `HARDENING.md` (cross-type plan jobs), audits, and `HADI_DISPUTES.md` |
+| `_claims/locks/` | Claim locks, one per type, kind and version |
+| `_writer/` | The renderer `write_types.py` and its specs. Leads write types through it |
+| `_dashboard/` | Dashboard snapshots for this stage |
+| `_retired_drafts/` | Old drafts kept for history. They are not types |
+
+Folders starting with `_` are skipped by `check_types.py`.
+
+## Tools, one line each
+
+| Tool | What it does |
+|---|---|
+| `check_types.py` | Lints every type file against TEMPLATE. The bar is 0 defects (`--strict` also refuses warnings) |
+| `producer_check.py` | Checks every input a type waits for is produced by some type. The bar is 0 orphans |
+| `review_check.py` | Checks a review or owner reply is deep enough and in the right format |
+| `dispute_state.py` | Prints where each problem on a type stands, and whether the type is accepted |
+| `claim.py` | Takes a lock before anyone touches a type (`take <TYPE> <review\|fix> <lead> <stream> --git`; exit 3 = held, skip it) |
+| `review_census.py` | Latest review per type: current, or stale (it reviewed an older version) |
+| `build_index.py` | Rebuilds [INDEX.md](INDEX.md). `--check` fails if INDEX is out of date |
+
+## The catalog is open
+
+The first set is the vital part we could see up front, roughly the 80% of the 80/20 rule. The rest shows up during planning and real use. There is no cap and no quota. Add every type a real gap needs, and none just to fill room. A new type goes through the same steps: write it, cross-review it, accept it. How many types get added later shows how good the first list was.
+
+## Dashboards
+
+Last catalog-stage snapshot (all types accepted):
+
+![Dashboard, catalog stage](_dashboard/dashboard-20261215-1831.png)
+
+Catalog complete, page 1/2 (what it took):
+
+![Catalog complete, page 1/2](_dashboard/catalog-retro-20261215-p1.png)
+
+Catalog complete, page 2/2 (findings, effort, what's left):
+
+![Catalog complete, page 2/2](_dashboard/catalog-retro-20261215-p2.png)
 
 ## Review files: the reviewer brings problems, the owner assesses them (Hadi 2026-12-15 18:48)
 This replaces the 18:23 risk gate and the 18:33 agreed-severity flow. It works the same both ways: Noema's types

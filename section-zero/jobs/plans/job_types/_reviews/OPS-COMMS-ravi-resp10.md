@@ -1,2 +1,0 @@
-# OPS-COMMS owner response 10 — Ravi (fixbind-w3b)
-HARDENING#L199: minor L1xI3=3 why: reproduces (BOM answer and BOM submit note exit 1; CRLF exit 0), but no producer here writes a BOM (agents write via python/tools, UTF-8 without BOM); the effect is a noisy refusal, not wrong data. evidence: ~/workspace/scratch/fixbind/w3/plant_ops.py --selftest 'PLANT comms BOM exit 1', 'PLANT submit BOM exit 1', CRLF exit 0 | fixed: -

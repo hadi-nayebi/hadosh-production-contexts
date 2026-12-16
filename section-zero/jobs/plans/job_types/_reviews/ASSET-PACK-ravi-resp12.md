@@ -1,2 +1,0 @@
-# ASSET-PACK owner response 12 — Ravi (fixbind-w3b)
-HARDENING#L173: minor L2xI2=4 why: CRLF half no longer reproduces (honest CRLF note exit 0); a submit note with no result line still exits 0, but the note is the report, not the pack, and every pack deliverable is proven separately. evidence: ~/workspace/scratch/fixbind/w3/plant_comp.py --selftest 'PLANT asset-note CRLF exit 0', 'PLANT asset-note no-result exit 0' | fixed: -

@@ -1,2 +1,0 @@
-# UNIT-SCORE owner response 10 — Ravi (fixbind-w3b)
-HARDENING#L158: minor L1xI4=4 why: no producer writes both id and unit_id in a compartments/3 unit object (UNIT-CREATE writes unit.id only; the old context/units files carry top-level unit_id only and are not unit-objects), so the disagreeing pair needs a hand-forged file. evidence: score_check.py:163 uid = id or unit_id (code read; reproduces by construction) | fixed: -

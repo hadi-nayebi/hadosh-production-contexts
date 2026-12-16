@@ -1,2 +1,0 @@
-# AD-HOC owner response 12 — Ravi (fixbind-w3b)
-HARDENING#L101: dropped (no longer reproduces) why: unparseable front matter and resolved-scalar duplicates ({true: first, 1: second}) both refuse; claim-commit binding is in claimed-head since r10. evidence: json_checks.py claimed-head ~/workspace/scratch/fixbind/w3/adhoc/unparse.md exit 1; ~/workspace/scratch/fixbind/w3/adhoc/dup.md exit 1 | fixed: -

@@ -1,3 +1,0 @@
-# OPS-PLAN-HOUR owner response 10 — Ravi (fixbind-w3b)
-HARDENING#L212: minor L3xI1=3 why: reproduces (note lane_totals builder:10.0 and builder:010 exit 0); a float-emitting writer can produce 10.0, but the value equals 10, so the integer-minute rule is spelling only. evidence: ~/workspace/scratch/fixbind/w3/plant_ops.py --selftest 'PLANT planhour-note lane_totals 10.0 exit 0', '010 exit 0' | fixed: -
-HARDENING#L240: minor L2xI2=4 why: reproduces (capacity low_water_min 10.5 exit 0 in plan-hour and note); capacity file is a pinned Ravi-written mint input, and a half-minute low-water mark shifts refill by under one minute. evidence: ~/workspace/scratch/fixbind/w3/plant_ops.py --selftest 'PLANT planhour low_water 10.5 exit 0', 'PLANT note low_water 10.5 exit 0' | fixed: -
