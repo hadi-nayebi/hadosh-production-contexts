@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "STARLEDGER-2146",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 1071,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "three-star time ledger",
+  "enqueued_at": 1797389378.9498558
+ }
+]

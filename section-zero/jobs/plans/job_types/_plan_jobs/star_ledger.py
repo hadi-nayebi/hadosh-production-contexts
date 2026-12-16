@@ -1,0 +1,504 @@
+#!/usr/bin/env python3
+"""Three-star time ledger (Hadi 2026-12-15 21:45/21:46).
+
+Recomputes, from git only, how many runs, reviews and fix versions each
+first-run test job needs to reach three stars, and projects the phase end
+from measured throughput (stars per wall-hour across the open jobs together),
+never by adding minutes up.
+
+Source: the sz-jobs mirror after `git fetch --depth 1500 origin muse/sz-jobs`;
+everything is read with `git show FETCH_HEAD:<path>` / `git log FETCH_HEAD`.
+Nothing from the fetched tree is executed.
+
+Usage:
+  python3 star_ledger.py            # write STAR_LEDGER.md + star_ledger.json beside this file
+  python3 star_ledger.py --selftest # planted cases
+  python3 star_ledger.py --repo DIR --ref FETCH_HEAD --print
+"""
+import json, os, re, subprocess, sys
+from datetime import datetime, timezone
+
+import yaml
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.expanduser('~/workspace/section-zero/repo')
+PREFIX = 'section-zero/jobs/plans/'
+# Open jobs in first-run order (Hadi 21:43: at most three open at once).
+JOBS = [('1', 'PDF-SEGMENT', 'pdf'), ('2', 'PDF-SEG-CONTEXT', 'pdf'), ('3', 'PDF-SEG-DRAFT', 'pdf')]
+TOTAL_JOBS = 98
+STARS_TO_GRADUATE = 3
+# Hadi 21:07 EST three-star rule: from then on a star needs the same input on both sides.
+RULE_CUTOFF = datetime(2026, 12, 16, 2, 7, tzinfo=timezone.utc)
+MIN_STARS_FOR_PROJECTION = 3
+LOAD_CEILING = 0.80
+
+
+# ---------------------------------------------------------------- helpers
+def ts(s):
+    if not s:
+        return None
+    s = str(s).strip().strip("'\"")
+    if not s:
+        return None
+    try:
+        d = datetime.fromisoformat(s.replace('Z', '+00:00'))
+    except ValueError:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
+
+def mins(a, b):
+    return None if (a is None or b is None) else round((b - a).total_seconds() / 60, 1)
+
+
+def est(d):
+    if d is None:
+        return '-'
+    import zoneinfo
+    return d.astimezone(zoneinfo.ZoneInfo('America/New_York')).strftime('%H:%M')
+
+
+def git(repo, *args):
+    return subprocess.run(['git', '-C', repo, *args], capture_output=True, text=True, check=True).stdout
+
+
+def front_matter(text):
+    m = re.match(r'---\n(.*?)\n---', text, re.S)
+    body = m.group(1) if m else text
+    try:
+        d = yaml.safe_load(body)
+        if isinstance(d, dict):
+            return d
+    except yaml.YAMLError:
+        pass
+    d = {}  # fallback: top-level scalars only
+    for line in body.splitlines():
+        mm = re.match(r'^([a-z_]+):\s*(.*)$', line)
+        if mm:
+            d[mm.group(1)] = mm.group(2).strip().strip("'\"")
+    d['_history_lines'] = [l for l in body.splitlines() if re.match(r"^- '?\d{4}-", l)]
+    return d
+
+
+# ---------------------------------------------------------------- attempts
+def side_of(inst_id):
+    m = re.search(r'-(ravi|noema)(-[A-Za-z0-9]+)?$', inst_id)
+    return m.group(1) if m else None
+
+
+def parse_attempt(fm):
+    inst = str(fm.get('instance_id', ''))
+    hist = fm.get('history') or fm.get('_history_lines') or []
+    hist = [str(h) for h in hist]
+    reviews = []
+    rv = fm.get('review')
+    if isinstance(rv, dict) and rv.get('by'):
+        reviews.append({'by': str(rv.get('by')), 'verdict': str(rv.get('verdict', '')),
+                        'at': ts(rv.get('at'))})
+    for h in hist:  # paperwork reviews recorded only in history
+        m = re.match(r"^'?(\S+) cross-review by (\w+) (PASS|FAIL)", h)
+        if m and not any(r['by'].lower() == m.group(2).lower() for r in reviews):
+            reviews.append({'by': m.group(2).lower(), 'verdict': 'yes' if m.group(3) == 'PASS' else 'no',
+                            'at': ts(m.group(1))})
+    minted = None
+    for h in hist:
+        m = re.match(r"^'?(\S+) PLANNED->", h)
+        if m:
+            minted = ts(m.group(1)); break
+    src = fm.get('source') or []
+    inp = tuple(sorted((str(s.get('path')), str(s.get('sha') or '')) for s in src if isinstance(s, dict)))
+    own = fm.get('own_minutes')
+    try:
+        own = float(own)
+    except (TypeError, ValueError):
+        own = None
+    return {
+        'instance': inst, 'side': side_of(inst), 'type': str(fm.get('type_id', '')),
+        'version': str(fm.get('type_version', '')), 'lifecycle': str(fm.get('lifecycle', '')),
+        'input': inp, 'own_minutes': own,
+        'minted': minted, 'claimed': ts(fm.get('claimed_at')), 'done': ts(fm.get('done_at')),
+        'reviews': reviews,
+    }
+
+
+def review_ok(a):
+    other = 'noema' if a['side'] == 'ravi' else 'ravi'
+    return any(r['by'].lower() == other and r['verdict'].lower() in ('yes', 'pass') for r in a['reviews'])
+
+
+def review_at(a):
+    t = [r['at'] for r in a['reviews'] if r['at']]
+    return max(t) if t else None
+
+
+def start_of(a):
+    return a['minted'] or a['claimed'] or a['done']
+
+
+# ---------------------------------------------------------------- rounds/stars
+def rounds_for(attempts):
+    """Pair attempts into rounds. Rules (planted in --selftest):
+    - INVALIDATED/CANCELLED attempts are runs (cost) but never part of a round;
+    - an arriving DONE attempt pairs with an unused DONE attempt of the other side
+      on the same input and version -> round; star if both cross-reviews pass;
+    - if only differing-input/version attempts exist on the other side: a round
+      completed before the 21:07 rule is a legacy star (flagged); after it, a
+      FAILED round that does not consume the other side's attempt."""
+    live = sorted([a for a in attempts if a['lifecycle'] == 'DONE' and a['done']], key=lambda a: a['done'])
+    used, rounds = set(), []
+    for a in live:
+        opp = [b for b in live if b['side'] != a['side'] and b['instance'] not in used
+               and b['done'] <= a['done'] and b['instance'] != a['instance']]
+        if a['instance'] in used or not opp:
+            continue
+        same = [b for b in opp if b['input'] == a['input'] and b['version'] == a['version']]
+        pair = same[-1] if same else opp[-1]
+        end_t = max([t for t in (review_at(a), review_at(pair), a['done'], pair['done']) if t])
+        ok = review_ok(a) and review_ok(pair)
+        r = {'ravi': a if a['side'] == 'ravi' else pair, 'noema': a if a['side'] == 'noema' else pair,
+             'same_input': pair['input'] == a['input'], 'same_version': pair['version'] == a['version'],
+             'end': end_t, 'reviews_ok': ok}
+        if same and ok:
+            r['result'] = 'star'
+        elif same:
+            r['result'] = 'pending-review'
+        elif ok and end_t < RULE_CUTOFF:
+            r['result'] = 'legacy-star'
+        else:
+            r['result'] = 'failed'
+        rounds.append(r)
+        if r['result'] in ('star', 'legacy-star'):
+            used.update({a['instance'], pair['instance']})
+    return rounds
+
+
+def version_history(repo, ref, typ, group):
+    path = f'{PREFIX}job_types/{group}/{typ}.md'
+    out = git(repo, 'log', ref, '--format=%H %cI', '--', path)
+    hist = []
+    for line in out.splitlines():
+        h, t = line.split(' ', 1)
+        try:
+            body = git(repo, 'show', f'{h}:{path}')
+        except subprocess.CalledProcessError:
+            continue
+        m = re.search(r'^version:\s*(\d+)', body, re.M)
+        if m:
+            hist.append((ts(t), int(m.group(1))))
+    hist.sort()
+    first = {}
+    for t, v in hist:
+        first.setdefault(v, t)
+    return first  # version -> first time seen in git
+
+
+def review_files(repo, ref, typ, since):
+    out = git(repo, 'log', ref, '--name-only', '--format=@@%cI', '--',
+              f'{PREFIX}job_types/_reviews/{typ}-*')
+    seen, t = {}, None
+    for line in out.splitlines():
+        if line.startswith('@@'):
+            t = ts(line[2:]); continue
+        if line.strip():
+            seen.setdefault(line.strip().split('/')[-1], t)  # log is newest first -> keep oldest
+            seen[line.strip().split('/')[-1]] = t
+    return sorted((n, t) for n, t in seen.items() if t and (since is None or t >= since))
+
+
+# ---------------------------------------------------------------- ledger
+def build(attempts_by_job, versions_by_job, reviews_by_job, now, load=None):
+    jobs, all_stars, all_runs = [], [], []
+    for num, typ, _ in JOBS:
+        atts = sorted(attempts_by_job.get(typ, []), key=lambda a: start_of(a) or now)
+        rds = rounds_for(atts)
+        first_mint = min([start_of(a) for a in atts if start_of(a)], default=None)
+        vfirst = versions_by_job.get(typ, {})
+        stars, prev_t, prev_cost_idx = [], first_mint, 0
+        for i, r in enumerate(rds):
+            if r['result'] not in ('star', 'legacy-star'):
+                continue
+            # cost = every run of this job finished since the previous star, up to this star
+            runs = [a for a in atts if a['done'] and prev_t and prev_t <= (a['done']) <= r['end']] if stars else \
+                   [a for a in atts if a['done'] and a['done'] <= r['end']]
+            worker = sum(a['own_minutes'] or 0 for a in runs)
+            untimed = [a['instance'] for a in runs if a['own_minutes'] is None]
+            failed = [x for x in rds[:i] if x['result'] == 'failed' and (not stars or x['end'] > prev_t)]
+            vers = sorted(v for v, t in vfirst.items() if t and prev_t and prev_t < t <= r['end']) if stars else \
+                   sorted(v for v, t in vfirst.items() if t and first_mint and first_mint < t <= r['end'])
+            rstart = min(start_of(r['ravi']), start_of(r['noema']))
+            s = {'job': num, 'type': typ, 'star': len(stars) + 1, 'result': r['result'],
+                 'version_ravi': r['ravi']['version'], 'version_noema': r['noema']['version'],
+                 'same_input': r['same_input'], 'same_version': r['same_version'],
+                 'ravi_run': r['ravi']['instance'], 'ravi_min': r['ravi']['own_minutes'],
+                 'noema_run': r['noema']['instance'], 'noema_min': r['noema']['own_minutes'],
+                 'reviews': [{'by': rv['by'], 'verdict': rv['verdict'], 'at': rv['at'].isoformat() if rv['at'] else None}
+                             for a in (r['ravi'], r['noema']) for rv in a['reviews']],
+                 'review_minutes': None,  # no review start stamps exist yet
+                 'runs_used': len(runs), 'runs_untimed': untimed, 'failed_rounds': len(failed),
+                 'fix_versions': vers, 'worker_min': round(worker, 1),
+                 'round_start': rstart.isoformat(), 'star_at': r['end'].isoformat(),
+                 'wall_round_min': mins(rstart, r['end']),
+                 'wall_since_prev_min': mins(prev_t, r['end'])}
+            stars.append(s); prev_t = r['end']
+        cur_v = max(vfirst) if vfirst else None
+        pending_v = sorted(v for v, t in vfirst.items() if prev_t and t and t > prev_t)
+        jobs.append({'job': num, 'type': typ, 'first_mint': first_mint.isoformat() if first_mint else None,
+                     'runs': [{'instance': a['instance'], 'side': a['side'], 'version': a['version'],
+                               'lifecycle': a['lifecycle'], 'own_minutes': a['own_minutes'],
+                               'input_sha': ','.join(s[:8] for _, s in a['input'] if s),
+                               'done': a['done'].isoformat() if a['done'] else None,
+                               'reviews': [r['by'] + ':' + r['verdict'] for r in a['reviews']]} for a in atts],
+                     'rounds': [{'ravi': r['ravi']['instance'], 'noema': r['noema']['instance'],
+                                 'result': r['result'], 'same_input': r['same_input'],
+                                 'same_version': r['same_version'], 'end': r['end'].isoformat()} for r in rds],
+                     'stars': stars, 'graduated': len(stars) >= STARS_TO_GRADUATE,
+                     'current_version': cur_v, 'versions_since_last_star': pending_v,
+                     'review_files': [(n, t.isoformat()) for n, t in reviews_by_job.get(typ, [])]})
+        all_stars += stars; all_runs += atts
+    return {'generated': now.isoformat(), 'jobs': jobs, 'totals': totals(jobs, all_stars, all_runs, now, load)}
+
+
+def busy_union(intervals):
+    iv = sorted((a, b) for a, b in intervals if a and b and b > a)
+    total, cur = 0.0, None
+    for a, b in iv:
+        if cur and a <= cur[1]:
+            cur = (cur[0], max(cur[1], b))
+        else:
+            if cur:
+                total += (cur[1] - cur[0]).total_seconds()
+            cur = (a, b)
+    if cur:
+        total += (cur[1] - cur[0]).total_seconds()
+    return total / 60
+
+
+def peak_concurrency(atts):
+    ev = []
+    for a in atts:
+        if a['claimed'] and a['done'] and a['done'] >= a['claimed']:
+            ev += [(a['claimed'], 1), (a['done'], -1)]
+    peak = cur = 0
+    for _, d in sorted(ev, key=lambda e: (e[0], e[1])):
+        cur += d; peak = max(peak, cur)
+    return peak
+
+
+def totals(jobs, stars, runs, now, load):
+    n = len(stars)
+    graduated = sum(1 for j in jobs if j['graduated'])
+    remaining = TOTAL_JOBS * STARS_TO_GRADUATE - n
+    t = {'stars': n, 'graduated': graduated, 'remaining_stars': remaining,
+         'runs_total': len(runs), 'runs_untimed': sum(1 for a in runs if a['own_minutes'] is None),
+         'failed_rounds': sum(1 for j in jobs for r in j['rounds'] if r['result'] == 'failed'),
+         'legacy_stars': sum(1 for s in stars if s['result'] == 'legacy-star'),
+         'worker_min_total': round(sum(a['own_minutes'] or 0 for a in runs), 1),
+         'peak_concurrent_runs': peak_concurrency(runs)}
+    if n:
+        t['worker_min_per_star'] = round(t['worker_min_total'] / n, 2)
+        t['runs_per_star'] = round(len(runs) / n, 2)
+        t['fix_versions_per_star'] = round(sum(len(s['fix_versions']) for s in stars) / n, 2)
+        walls = [s['wall_since_prev_min'] for s in stars if s['wall_since_prev_min'] is not None]
+        t['wall_min_per_star_mean'] = round(sum(walls) / len(walls), 1) if walls else None
+    starts = [ts(j['first_mint']) for j in jobs if j['first_mint']]
+    ends = sorted(ts(s['star_at']) for s in stars)
+    proj = {'shown': False, 'reason': f'needs >= {MIN_STARS_FOR_PROJECTION} measured stars (have {n})'}
+    if n >= MIN_STARS_FOR_PROJECTION and starts:
+        t0 = min(starts)
+        # stars per wall-hour across the open jobs together; overlapping rounds count once in time
+        window_now = (now - t0).total_seconds() / 3600           # includes the current wait
+        window_last = (ends[-1] - t0).total_seconds() / 3600     # first mint -> last star
+        rate_low = n / window_now if window_now > 0 else None
+        rate_mid = n / window_last if window_last > 0 else None
+        rate_high = ((n - 1) / ((ends[-1] - ends[0]).total_seconds() / 3600)
+                     if n > 1 and ends[-1] > ends[0] else None)
+        rates = sorted(r for r in (rate_low, rate_mid, rate_high) if r)
+        rate_low, rate_high = rates[0], rates[-1]
+        walls = [x['wall_since_prev_min'] for x in stars if x['wall_since_prev_min']]
+        per_job = 60 / (sum(walls) / len(walls)) if walls else None  # one job alone, stars/h
+        def hrs(r):
+            return round(remaining / r, 1) if r else None
+        proj = {'shown': True, 'window_start': t0.isoformat(),
+                'rate_low': round(rate_low, 2) if rate_low else None,
+                'rate_mid': round(rate_mid, 2) if rate_mid else None,
+                'rate_high': round(rate_high, 2) if rate_high else None,
+                'hours_low_rate': hrs(rate_low), 'hours_mid_rate': hrs(rate_mid), 'hours_high_rate': hrs(rate_high),
+                'ceiling_rate_3_open': round(3 * per_job, 2) if per_job else None,
+                'hours_ceiling': hrs(3 * per_job) if per_job else None,
+                'busy_run_min': round(busy_union([(a['claimed'], a['done']) for a in runs]), 1)}
+    t['projection'] = proj
+    # capacity: 3 open jobs x (2 runs + 2 cross-reviews) at most concurrently
+    cap = {'max_concurrent_workers_model': 3 * 4, 'peak_concurrent_runs_measured': t['peak_concurrent_runs']}
+    if load:
+        cap.update(load)
+        cap['under_ceiling'] = load['load_ratio'] <= LOAD_CEILING
+    t['capacity'] = cap
+    return t
+
+
+def machine_load():
+    try:
+        l1 = float(open('/proc/loadavg').read().split()[0])
+        cpus = os.cpu_count() or 1
+        try:  # cgroup quota (cell shares CPUs)
+            q, p = open('/sys/fs/cgroup/cpu.max').read().split()
+            if q != 'max':
+                cpus = int(q) / int(p)
+        except Exception:
+            pass
+        return {'load1': l1, 'cpus': round(cpus, 2), 'load_ratio': round(l1 / cpus, 2)}
+    except Exception:
+        return None
+
+
+# ---------------------------------------------------------------- render
+def fmt(x, unit=''):
+    return '-' if x is None else f'{x}{unit}'
+
+
+def render(L):
+    T = L['totals']; P = T['projection']
+    o = [f"# Star ledger — three stars to graduate", '',
+         f"Generated {L['generated']} from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. "
+         f"Stars {T['stars']} · graduated {T['graduated']}/{TOTAL_JOBS} · {T['remaining_stars']} stars to go.", '',
+         '## Stars', '',
+         '| Job | Type | ★ | Result | Versions R/N | Same input | Ravi min | Noema min | Runs used | Failed rounds | Versions landed in round | Worker min | Wall (round) | Wall since prev ★ |',
+         '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+    for j in L['jobs']:
+        for s in j['stars']:
+            o.append(f"| {s['job']} | {s['type']} | {s['star']} | {s['result']} | v{s['version_ravi']}/v{s['version_noema']} | "
+                     f"{'yes' if s['same_input'] else 'no'} | {fmt(s['ravi_min'])} | {fmt(s['noema_min'], '') if s['noema_min'] is not None else 'untimed'} | "
+                     f"{s['runs_used']} | {s['failed_rounds']} | {', '.join('v'+str(v) for v in s['fix_versions']) or 'none'} | "
+                     f"{s['worker_min']} | {fmt(s['wall_round_min'])} | {fmt(s['wall_since_prev_min'])} |")
+    o += ['', '## Open jobs now', '', '| Job | Type | Stars | Runs (all) | Rounds failed | Current version | Versions since last ★ | Review/resp files since first mint |', '|---|---|---|---|---|---|---|---|']
+    for j in L['jobs']:
+        o.append(f"| {j['job']} | {j['type']} | {len(j['stars'])}/3 | {len(j['runs'])} | "
+                 f"{sum(1 for r in j['rounds'] if r['result']=='failed')} | v{j['current_version']} | "
+                 f"{', '.join('v'+str(v) for v in j['versions_since_last_star']) or 'none'} | {len(j['review_files'])} |")
+    o += ['', '## Every run', '', '| Instance | Version | Lifecycle | Own min | Input (sha8) | Done (EST) | Reviews |', '|---|---|---|---|---|---|---|']
+    for j in L['jobs']:
+        for a in j['runs']:
+            o.append(f"| {a['instance']} | v{a['version']} | {a['lifecycle']} | {fmt(a['own_minutes']) if a['own_minutes'] is not None else 'untimed'} | "
+                     f"{a['input_sha'] or '-'} | {est(ts(a['done']))} | {', '.join(a['reviews']) or '-'} |")
+    o += ['', '## Totals', '',
+          f"- Runs: {T['runs_total']} ({T['runs_untimed']} untimed) · failed rounds {T['failed_rounds']} · legacy stars {T['legacy_stars']}",
+          f"- Cost: worker-minutes per star {fmt(T.get('worker_min_per_star'))} (runs only; cross-reviews and owner fixes carry no start stamp yet, so they are not in this number)",
+          f"- Runs per star {fmt(T.get('runs_per_star'))} · fix versions per star {fmt(T.get('fix_versions_per_star'))}",
+          f"- Duration: mean wall-minutes per star {fmt(T.get('wall_min_per_star_mean'))} (round start or previous star → star, waits included)",
+          f"- Peak concurrent runs measured {T['peak_concurrent_runs']}", '',
+          '## Projection (estimate)', '']
+    if P['shown']:
+        o += [f"- Throughput across open jobs together: {fmt(P['rate_low'])}–{fmt(P['rate_high'])} stars per wall-hour (middle {fmt(P['rate_mid'])}).",
+              f"- {T['remaining_stars']} stars to go → about {fmt(P['hours_high_rate'])}–{fmt(P['hours_low_rate'])} wall-hours (middle {fmt(P['hours_mid_rate'])}), if the rate holds. An estimate, not a commitment.",
+              f"- Ceiling if all three open jobs keep one round in flight at the measured per-star pace: {fmt(P.get('ceiling_rate_3_open'))} stars/h → about {fmt(P.get('hours_ceiling'))} wall-hours. Not reached yet: rounds have mostly waited on reviews and fixes, not run side by side.",
+              f"- Based on {T['stars']} stars, {T['runs_untimed']} untimed run(s); first rounds of easy PDF jobs, so later jobs may be slower."]
+    else:
+        o.append(f"- Not shown: {P['reason']}.")
+    C = T['capacity']
+    o += ['', '## Capacity check', '',
+          f"- Model: 3 open jobs × (2 runs + 2 cross-reviews) = up to {C['max_concurrent_workers_model']} concurrent workers; measured peak concurrent runs {C['peak_concurrent_runs_measured']}."]
+    if 'load_ratio' in C:
+        o.append(f"- Machine now: load {C['load1']} on {C['cpus']} CPUs = {int(C['load_ratio']*100)}% (ceiling {int(LOAD_CEILING*100)}%) → {'room' if C['under_ceiling'] else 'over ceiling'}.")
+    o += ['', '## How the estimate is computed', '',
+          '- A star = one round: both sides DONE on the same input and version, and both cross-reviews say yes. A round finishing before the 21:07 rule on different inputs is a legacy star (flagged); after it, a different-input pair is a failed round and earns nothing.',
+          '- Cost (worker-minutes) sums every run of that job since its previous star, invalidated and failed runs included. Reviews and fixes add nothing until they carry start stamps.',
+          '- Duration (wall-minutes) comes from git/instance timestamps: round start (first mint of the pair) or previous star → the later of both DONE and both reviews.',
+          '- Throughput is stars per wall-hour of the whole phase (three windows: first mint of any open job → now, → last star, and first star → last star; the lowest and highest give the range, first mint → last star is the middle). Overlapping rounds of different jobs count once in time, so parallel work raises the rate instead of adding minutes. Phase end = stars to go ÷ rate.',
+          '- Shown only once 3 or more stars are measured. Rerun after every star.']
+    return '\n'.join(o) + '\n'
+
+
+# ---------------------------------------------------------------- io
+def load_git(repo, ref):
+    names = git(repo, 'ls-tree', '--name-only', ref, f'{PREFIX}job_instances/').split()
+    by = {}
+    types = {t for _, t, _ in JOBS}
+    for p in names:
+        if not p.endswith('.md'):
+            continue
+        fm = front_matter(git(repo, 'show', f'{ref}:{p}'))
+        a = parse_attempt(fm)
+        if a['type'] in types and a['side']:
+            by.setdefault(a['type'], []).append(a)
+    vers, revs = {}, {}
+    for _, typ, grp in JOBS:
+        vers[typ] = version_history(repo, ref, typ, grp)
+        first = min([start_of(a) for a in by.get(typ, []) if start_of(a)], default=None)
+        revs[typ] = review_files(repo, ref, typ, first)
+    return by, vers, revs
+
+
+def main(argv):
+    if '--selftest' in argv:
+        return selftest()
+    repo = argv[argv.index('--repo') + 1] if '--repo' in argv else REPO
+    ref = argv[argv.index('--ref') + 1] if '--ref' in argv else 'FETCH_HEAD'
+    by, vers, revs = load_git(repo, ref)
+    L = build(by, vers, revs, datetime.now(timezone.utc), machine_load())
+    L['git_ref'] = git(repo, 'rev-parse', '--short', ref).strip()
+    md = render(L)
+    if '--print' in argv:
+        print(md); return 0
+    open(os.path.join(HERE, 'STAR_LEDGER.md'), 'w').write(md)
+    json.dump(L, open(os.path.join(HERE, 'star_ledger.json'), 'w'), indent=1, default=str)
+    print(f"stars {L['totals']['stars']} graduated {L['totals']['graduated']} -> STAR_LEDGER.md, star_ledger.json")
+    return 0
+
+
+# ---------------------------------------------------------------- selftest
+def selftest():
+    def A(inst, ver, inp, done, rv_by=None, life='DONE', own=1.0, claimed=None):
+        d = ts(done)
+        return {'instance': inst, 'side': side_of(inst), 'type': 'T', 'version': ver, 'lifecycle': life,
+                'input': (('in', inp),), 'own_minutes': own, 'minted': ts(claimed) or d, 'claimed': ts(claimed) or d,
+                'done': d, 'reviews': ([{'by': rv_by, 'verdict': 'yes', 'at': d}] if rv_by else [])}
+    cases, fails = [], 0
+    def check(name, got, want):
+        nonlocal fails
+        ok = got == want
+        fails += not ok
+        cases.append(f"{'PASS' if ok else 'FAIL'} {name}: got {got} want {want}")
+    r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'noema'), A('T-noema', '1', 'x', '2026-12-16T03:01:00Z', 'ravi')])
+    check('same input+version, both reviewed -> star', [x['result'] for x in r], ['star'])
+    r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'noema'), A('T-noema', '1', 'y', '2026-12-16T03:01:00Z', 'ravi')])
+    check('diverged input after 21:07 -> failed', [x['result'] for x in r], ['failed'])
+    r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T01:00:00Z', 'noema'), A('T-noema', '1', 'y', '2026-12-16T01:01:00Z', 'ravi')])
+    check('diverged input before 21:07 -> legacy star', [x['result'] for x in r], ['legacy-star'])
+    r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'noema'), A('T-noema', '1', 'y', '2026-12-16T03:01:00Z', 'ravi'),
+                    A('T-ravi-R', '1', 'y', '2026-12-16T03:05:00Z', 'noema')])
+    check('failed round does not consume; -R on same input -> star', [x['result'] for x in r], ['failed', 'star'])
+    r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'noema', life='INVALIDATED'), A('T-noema', '1', 'x', '2026-12-16T03:01:00Z', 'ravi')])
+    check('INVALIDATED never pairs', len(r), 0)
+    r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z'), A('T-noema', '1', 'x', '2026-12-16T03:01:00Z', 'ravi')])
+    check('missing cross-review -> pending, no star', [x['result'] for x in r], ['pending-review'])
+    r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'noema'), A('T-noema', '2', 'x', '2026-12-16T03:01:00Z', 'ravi')])
+    check('different version after rule -> failed', [x['result'] for x in r], ['failed'])
+    r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'ravi'), A('T-noema', '1', 'x', '2026-12-16T03:01:00Z', 'noema')])
+    check('self-review never counts', [x['result'] for x in r], ['pending-review'])
+    # projection gating
+    global JOBS
+    saved = JOBS
+    JOBS = [('1', 'T', 'g')]
+    atts = [A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'noema', claimed='2026-12-16T02:50:00Z'),
+            A('T-noema', '1', 'x', '2026-12-16T03:01:00Z', 'ravi', claimed='2026-12-16T02:55:00Z')]
+    L = build({'T': atts}, {'T': {}}, {}, ts('2026-12-16T04:00:00Z'))
+    check('projection hidden below 3 stars', L['totals']['projection']['shown'], False)
+    check('worker minutes summed', L['totals']['worker_min_total'], 2.0)
+    check('peak concurrency of overlapping runs', L['totals']['peak_concurrent_runs'], 2)
+    more = atts + [A('T-ravi-r2', '2', 'z', '2026-12-16T03:30:00Z', 'noema'), A('T-noema-r2', '2', 'z', '2026-12-16T03:31:00Z', 'ravi'),
+                   A('T-ravi-r3', '3', 'w', '2026-12-16T03:50:00Z', 'noema'), A('T-noema-r3', '3', 'w', '2026-12-16T03:51:00Z', 'ravi')]
+    L = build({'T': more}, {'T': {}}, {}, ts('2026-12-16T04:00:00Z'))
+    check('three stars -> graduated', (L['totals']['stars'], L['totals']['graduated']), (3, 1))
+    check('projection shown at 3 stars', L['totals']['projection']['shown'], True)
+    check('busy union counts overlap once', round(busy_union([(ts('2026-12-16T03:00:00Z'), ts('2026-12-16T03:10:00Z')),
+                                                            (ts('2026-12-16T03:05:00Z'), ts('2026-12-16T03:15:00Z'))]), 1), 15.0)
+    JOBS = saved
+    fm = front_matter("---\ninstance_id: X-ravi\ntype_id: T\nhistory:\n- '2026-12-16T01:33:00+00:00 cross-review by Noema PASS: ok'\n---\n")
+    check('history-only cross-review parsed', review_ok(parse_attempt(fm)), True)
+    print('\n'.join(cases))
+    print(f"selftest {len(cases) - fails}/{len(cases)}")
+    return 1 if fails else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
