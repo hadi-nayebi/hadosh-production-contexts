@@ -9,15 +9,15 @@ Covers ~45 "one layer out" lines across 30 reviews (zero-width, homoglyph, fullw
 Per-type text-trick lines (zero-width, homoglyph, fullwidth, decoration, forged negation) are archived in each `_later/<TYPE>.md` at L1–L2; this job covers them all at once.
 
 ## Shared tools and all-type plan jobs
-- ALL TYPES — grep for asset_checks note/record-eq --equal with comma-joined pairs: asset_checks splits on ';' so comma forms refuse correct notes (found in LIVE-PROMOTE v4) (ravi-rev-2, 2026-12-15 15:02)
+- ALL TYPES — comma-joined asset_checks --equal pairs: DONE wake1938 (n-1931). Sweep of current type files: 0 comma forms; check_types.py W-EQUAL gate refuses `,key=` inside an asset_checks --equal arg (planted comma refused, ';' form and comma-in-value clean, --test 12/12, --strict 99 files 0).
 - ALL CHECKERS — one shared module (core/jobs/canon.py or equivalent) every checker imports: strict duplicate-refusing JSON+YAML loaders (any level, quoted/space-before-colon/flow forms), exact key sets on every record, shared markdown-variant note key parser (heading/table/checkbox/bold/blockquote/equals/hyphen/fullwidth/capitalised/indented), shared negated/FAILED-result refusal, identity/pin equality helpers. Evidence: same defect class reappears one spelling layer out across R39-R44 (AD-HOC, OPS-MANIFESTO, REV-FRAME-PROOF, AB-PICK...). Per-type form-by-form patching queues the next variant; migrate checker by checker with planted tests, convergence rule unchanged. Plan job, not a change line on any single type.
 - FOLD-IN 1721 (n-1898, accepted r-842): shared note parser strips decoration/format characters (zero-width, BOM, fullwidth colon) before key matching, unwraps link/table/checkbox/code-span/flow forms, treats underscore/hyphen key variants as the bound keys; whole-line negation scan for FAILED/result assertions in any labelled form (outcome/status/repair), embedded in allowed values too.
 - FOLD-IN 1721 (n-1899-queueR49 honest-unsealable, accepted r-842): shared note --no-failed takes each type's own verdict vocabulary (STAMP/REJECT, below-cut/at-parity, accept/change) as a parameter, never one fixed positive-word list that refuses honest verdicts (PDF-STAMP80, REV-CUT-CHECK, REV-FRAME-PROOF evidence).
 
 ## Script plan jobs named by DO NOW findings
-- core/jobs/json_checks.py `validate` mode — BUILT wake1948 (n-1935): structural subset validator, --schema-id pin, --expect-refuse (missing file exit 2, never proves refusal), planted selftest block; SCHEMA-CHANGE type wiring (deliverable + HELD line drop) is a lead type edit, still owed
+- core/jobs/json_checks.py `validate` mode (SCHEMA-CHANGE structural validation is HELD until it exists; FINDING_QUALITY top-10 #3)
 - blend_checks (BL-* types HELD on it; ready_when names it)
-- liaison_check.py — BUILT wake1938 (n-1931-wake1938), selftest 9/9; OPS-LIAISON-SWEEP deliverable-3 wiring is a lead type edit, still owed
+- liaison_check.py: BUILT wake1938 (n-1931) at core/jobs/liaison_check.py — sweep lag recomputed from git log commit time of oldest unanswered note, --selftest 9/9 planted. OPS-LIAISON-SWEEP wiring it as deliverable 3 + dropping its HELD line is a lead type edit (scheduled runs do not write types).
 
 ## REV-CUT-CHECK v6
 - Producer body bound-key scan misses two rendered spellings: a code-span body line `lifecycle: CANCELLED` and an HTML-entity body line &#108;ifecycle: CANCELLED both exit 0 in cut-check beside the honest DONE front matter, while bold, blockquote, equals, bracket, heading, list-item, unclosed-second-block and ---- paired-block forms of the same line all exit 3, and the entity spelling inside front matter exit 3 as unparseable YAML. A producer instance rendered as markdown/HTML can still carry a visible contradictory lifecycle in code-span or entity form.
@@ -49,6 +49,12 @@ Wake1823 landed same-round depth repairs (n-1914) and queueR61 verified 98/98 wh
 ## Fix-and-bind round 2026-12-15 18:45–18:57 (Ravi) — above-bar lines not fixed in-round, bound to plan jobs
 - SCHEMA-CHANGE — json_checks.py `validate` mode (structural validation HELD until built; re-scored L2×I4=8 by reviewer, but every SCHEMA-CHANGE instance stays HELD on it) → existing plan job above, unchanged.
 - BL-MATERIAL / BL-MODEL / BL-LIGHT-CAMERA / BL-ANIMATE — blend_checks (material-probe and friends) → existing plan job above, unchanged.
-- UNIT-JSON — H-STRICT-CHILDREN BUILT wake1948 (n-1935): close --strict-children now requires an earlier-type depends_on edge per finished child past the first expected type and direct terminal edges to every finished sibling (r10-1 all-empty plant refuses); instance_checks selftest 90/90. Scope-matched fan-out edges (its-scene/its-beat) remain reviewer/minter truth, named in n-1935.
+- UNIT-JSON — instance_checks.py close --strict-children enforces per-kind depends_on edges (owner minor L2×I4=8; the type text claims more than the checker does) → plan job H-STRICT-CHILDREN, adopt with the composite close checks before the first unit runs.
 - OPS-INSTANCE-CREATE — invalidated[] completeness compared to jobs.py invalidate output (reviewer minor L2×I4=8) → plan job H-INVALIDATE-RECORD, with the source-sha fan-out test.
 - Every other open line from the round was fixed, dropped, or parked minor in `_later/<TYPE>.md`; merged table `_plan_jobs/FIXBIND_20261215.md`.
+
+## Panel-map owner bumps as plan jobs (r-868 picks, queueR77 2026-12-15)
+- PDF-ASSEMBLE (Noema owner, Ravi reviews): emit panel_map_<pdf_sha>.json in the PDF seal commit; panel_id/order/content_sha256 only, content hash covers words AND panel image sha (r-868 pick 2). Bump via review round, not silent edit.
+- pdf_checks.py panel-map mode: recompute record from pinned segments/pages inputs; hand-written map plant must refuse. Lands with the ASSEMBLE bump, before first UNIT-SYNC-PDF instance mints claimable (UNIT-SYNC-PDF stays HELD held_on panel-map-producer until then).
+- UNIT-FILL-PDF (Noema owner): ready_when naming PDF-FINAL100 emitting {setting,background,asset_id} is a wrong edge (r-868 pick 3); v7 shrinks to scene-id set + placeholder_for binding per plans/plan/fill-view-producer-design.md; setting/background from scene record, asset_id from asset register/plan. Visual schema decision (plans/plan/visual-schema-decision.md, queueR76) still awaits Ravi ratify/counter; SCHEMA-CHANGE owns migration.
+- Backfill new atomic PDF-PANEL-MAP only for pre-catalog PDFs never re-assembled (catalog-open rule if picked).
