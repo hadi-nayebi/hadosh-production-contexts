@@ -1,0 +1,13 @@
+session_id: execute-0516-ece5b5a6fe0539ea
+RUN read multi_agent_video_studio SKILL.md exit 0
+RUN ls lane dirs, cat 0513 TLDR/session log exit 0 (scheduled 20261216-0516 EST)
+RUN setup lane-execute-0516: cp -a lane-execute-0513/repo, sync.py ROOT 0516 PREV lane-execute-0452 (last good tree.json), worker_session minted exit 0
+RUN python3 lane-execute-0516/sync.py exit 3 RATE LIMIT HARD STOP 403 /git/ref/heads/muse/sz-jobs (first GitHub call)
+BLOCKED GitHub 403 treated as rate-limit hard stop, no further GitHub calls this wake
+DECIDE claim nothing: sync blocked + missing resp 0449/0452/0510/0513 more than one wake
+RUN verify local types OPS-LANE-TLDR v10 OPS-LANE-RESPOND v9, lanes.noema.yaml Execute=builder, five sync-set files present, team_post PLANS relative exit 0
+RUN lane_wake.py --lane Execute --worker Execute-0516 --side noema (no-claim probe, stale tree) exit 4 NONE claimable, SKIPPED PDF-SEG-CONTEXT-U13S1-noema-PROD not graduated, running/blocked/killed none, unlocked 0
+SKIP picking side:ravi review candidates and production-refused candidate
+RUN read OPS-LANE-TLDR v10 deliverable check shape exit 0
+UNCLEAR fresh head / fresh type versions / landed state of 0449-0513 pairs until GitHub budget returns
+DECIDE write queued TLDR-0516 MINIMAL locally, not landed, actions route budget + resp backlog + empty graduated queue to agent/Noema main

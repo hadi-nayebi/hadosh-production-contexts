@@ -1,0 +1,11 @@
+session_id: execute-0537-7115858ad4b54c10
+RUN python3 lane-execute-0537/sync.py exit 3 RATE LIMIT HARD STOP 403 /git/ref/heads/muse/sz-jobs
+BLOCKED GitHub 403 first sync call, hard stop, no further GitHub calls, seventh consecutive Execute wake
+RUN copy lane-execute-0522/repo to lane-execute-0537/repo, verify types OPS-LANE-TLDR v10 OPS-LANE-RESPOND v9 lanes.noema.yaml Execute=builder five sync-set files present, team_post no polish hardcode exit 0
+RUN lane_wake --lane Execute --worker Execute-0537 --side noema (no --claim, stale tree) exit 4 NONE claimable, PDF-SEG-CONTEXT-U13S1-noema-PROD skipped not graduated
+RUN grep lane_wake exit codes exit 0 (4 = candidates exist but all skipped)
+DECIDE claim nothing: 403 hard stop + missing resp backlog 0449/0452/0510/0513/0516/0519/0522 (>1 wake)
+DECIDE queued TLDR-0537 local only, do not retry GitHub this wake
+SKIP claim/run/seal/commit: no fresh head, nothing claimable, missing-response rule
+UNCLEAR fresh head / fresh type versions / landed resp state unverifiable under 403
+RUN write TLDR-0537 + session log locally, v10 deliverable checks (see below)

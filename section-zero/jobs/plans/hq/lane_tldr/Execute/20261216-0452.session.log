@@ -1,0 +1,10 @@
+session_id: execute-0452-329a9f85210b406b
+RUN read OPS-LANE-TLDR v10 / lanes.noema.yaml from previous tree exit 0
+RUN sync.py fresh head 2779a9727bdf91b6af7d4b90fc0d57e751b39f03 tree 24642 entries exit 1
+BLOCKED sync filter queued 4110 fetches against sparse base; HTTP 403 mid-fetch on FINAL-CAPTURE.review.v4.lock after ~18 min; treated as rate-limit hard stop, no further GitHub calls, TLDR not landed
+DECIDE needed files already local (core/jobs, job_instances, Execute pairs, five sync-set files); types v10/v9 sha-identical to prev wake at sync head via tree compare exit 0
+RUN lane_wake.py --lane Execute --worker Execute-0452 --side noema (no --claim probe) exit 4 NONE claimable, PDF-SEG-CONTEXT-U13S1-noema-PROD skipped not graduated
+SKIP claim: nothing claimable and a claim could not be committed after the 403 hard stop
+DECIDE picked none MINIMAL TLDR, commit queued TLDR-0452, findings name sync defect + graduation queue + missing 0449-resp (one wake)
+UNCLEAR whether 403 was primary or secondary rate limit (helper returns status only); treated as hard stop either way
+RUN deliverable check 1 (OPS-LANE-TLDR v10, report_file 20261216-0452.md, lane Execute) exit 0

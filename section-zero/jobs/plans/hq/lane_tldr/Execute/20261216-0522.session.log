@@ -1,0 +1,10 @@
+session_id: execute-0522-708c55a11de53161
+RUN cp -a lane-execute-0519/repo lane-execute-0522/repo exit 0 (ownership warnings only)
+RUN python3 lane-execute-0522/sync.py exit 3 RATE LIMIT HARD STOP 403 /git/ref/heads/muse/sz-jobs
+BLOCKED GitHub 403 first sync call, hard stop, no further GitHub calls, sixth consecutive Execute wake
+RUN local verify types OPS-LANE-TLDR v10 OPS-LANE-RESPOND v9 lanes.noema.yaml Execute=builder five sync-set files present exit 0
+RUN lane_wake --lane Execute --worker Execute-0522 --side noema (no --claim, stale tree) exit 4 NONE claimable, PDF-SEG-CONTEXT-U13S1-noema-PROD skipped not graduated
+DECIDE claim nothing: 403 hard stop + missing resp backlog 0449/0452/0510/0513/0516/0519 (>1 wake)
+SKIP claim/run/seal/commit: no fresh head, nothing claimable, missing-response rule
+UNCLEAR fresh head / fresh type versions / landed resp state unverifiable under 403
+RUN write TLDR-0522 + session log locally, v10 deliverable check (see gen)
