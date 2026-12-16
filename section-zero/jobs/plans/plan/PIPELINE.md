@@ -1,9 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T13:29:58Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T13:32:43Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 266: CLAIMABLE 6, DONE 231, HELD 8, INVALIDATED 12, REJECTED 6, SUBMITTED 3. Claimable now 6 (noema/production 6); awaiting cross-review 3.
-# PIPELINE — testing / graduated / next (generated 2026-12-16T13:30:33Z by core/jobs/pipeline.py; do not hand-edit)
-
-Instances 266: CLAIMABLE 8, DONE 231, HELD 8, INVALIDATED 12, REJECTED 6, SUBMITTED 1. Claimable now 8 (noema/production 6, ravi/production 2); awaiting cross-review 1.
+Instances 273: CLAIMABLE 12, CLAIMED 1, DONE 233, HELD 8, INVALIDATED 12, REJECTED 6, SUBMITTED 1. Claimable now 12 (noema/production 6, ravi/production 6); awaiting cross-review 1.
 
 ## TESTING (in star rounds, not graduated)
 
@@ -12,21 +9,23 @@ Instances 266: CLAIMABLE 8, DONE 231, HELD 8, INVALIDATED 12, REJECTED 6, SUBMIT
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 6, DONE 49, REJECTED 2
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 9, CLAIMED 1, DONE 49, REJECTED 2
   - PDF-PANEL-IMAGE-U11S2P6-noema-PROD CLAIMABLE held_on prompt fix landed upstream queueR221, awaiting reactivate
   - PDF-PANEL-IMAGE-U11S3P8-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P10-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P11-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P9-noema-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U6S2P3-ravi-PROD CLAIMED
+  - PDF-PANEL-IMAGE-U6S2P4-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U6S2P5-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U6S3P6-ravi-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U9S5P12-noema-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
-- PDF-SEG-IMAGE v11 stars 5/5 | DONE 10, INVALIDATED 2, SUBMITTED 3
-  - PDF-SEG-IMAGE-U10S1-ravi-PROD SUBMITTED
-  - PDF-SEG-IMAGE-U6S4-ravi-PROD SUBMITTED
-- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 2, DONE 10, INVALIDATED 2, SUBMITTED 1
-  - PDF-SEG-IMAGE-U10S1-ravi-PROD CLAIMABLE
-  - PDF-SEG-IMAGE-U6S4-ravi-PROD CLAIMABLE
+- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 3, DONE 12, INVALIDATED 2, SUBMITTED 1
+  - PDF-SEG-IMAGE-U12S3-ravi-PROD CLAIMABLE
+  - PDF-SEG-IMAGE-U12S5-ravi-PROD CLAIMABLE
+  - PDF-SEG-IMAGE-U12S7-ravi-PROD CLAIMABLE
   - PDF-SEG-IMAGE-U9S2-noema-PROD SUBMITTED
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 

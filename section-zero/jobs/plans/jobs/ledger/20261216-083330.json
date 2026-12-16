@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-0830",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0830-resp.md",
+   "hq/lane_tldr/Context/20261216-0830-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0830 picked none",
+  "enqueued_at": 1797427973.4373455
+ },
+ {
+  "job_id": "TLDR-0829a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U6S2P3-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U6S2P4-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U6S2P5-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U6S3P6-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U12S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U12S5-ravi-PROD.md",
+   "job_instances/PDF-SEG-IMAGE-U12S7-ravi-PROD.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 1159,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Mint U6 panels P3-P6 + U12 SEG-IMAGE S3/S5/S7 (ravi claimable was 0)",
+  "enqueued_at": 1797427978.646087
+ },
+ {
+  "job_id": "SWEEP-0833",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-0831__context__0831.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]
