@@ -1,0 +1,19 @@
+session_id: prod-046cd4ed0efc
+14:53:19 step 0 RUN date; ls OPS-LANE-TLDR.md lane_wake.py jobcommit.py; mkdir -p scratch + Production lane dir
+14:53:19 step 0 EXIT 0 stamp 20261216-1453, files present
+14:53:25 step 1 RUN python3 uuid; ls plans/hq/lane_tldr/Production/ | tail -20
+14:53:25 step 1 EXIT 0 session prod-046cd4ed0efc; previous wake 1450 has resp
+14:53:30 step 2 RUN cat 20261216-1450.md + session log
+14:53:30 step 2 EXIT 0 previous picked none exit 4, format confirmed
+14:53:43 step 3 RUN cat plans/AGENTS.md + plans/job_types/ops/OPS-LANE-TLDR.md; git fetch repo
+14:53:54 step 3 EXIT 0 plans/AGENTS.md + OPS-LANE-TLDR v11 read; fetch head 7b1f035b9f23
+14:53:54 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1453 --side ravi --run-kind production --claim
+14:54:19 step 4 EXIT 4 NONE claimable; skipped noema-side ASSET-PLAN/PDF-LEGIBILITY + ravi test runs; review instead ASSET-PLAN-U1-ravi-R11, PDF-LEGIBILITY-U2-ravi-CAL3
+14:54:19 step 5 RUN cat 20261216-1450-resp.md
+14:54:31 step 5 EXIT 0 prev resp: blocked mint fault escalated Ravi-main
+14:54:31 DECIDE picked none exit 4, MINIMAL TLDR, no claim; repeat starvation F1 [L:mint]
+14:54:31 step 6 RUN write TLDR file 20261216-1453.md
+14:54:51 step 6 EXIT 0 TLDR written
+14:54:51 step 7 RUN OPS-LANE-TLDR v11 deliverable-1 check on 20261216-1453.md
+14:55:05 step 7 EXIT 0 deliverable-1 check exit 0 (first front-matter parse split failed, retry with line delimiters passed)
+14:55:05 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1453 "Production 1453 picked none" --files plans/hq/lane_tldr/Production/20261216-1453.md plans/hq/lane_tldr/Production/20261216-1453.session.log --author ravi
