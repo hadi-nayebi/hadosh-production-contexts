@@ -1,0 +1,28 @@
+session_id: execute-0221-worker
+RUN sync.py head b117a4f43d89eb5a4f65fe26b5d273c5f7cdb235 fetch 32 changed-only exit 0; five sync-set files present
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v7 + lanes.noema.yaml (Execute=builder) exit 0
+RUN read prev 0211 TLDR + resp accept exit 0
+DECIDE types match body v10/v7, prev resp present, proceed to pick
+RUN lane_wake --lane Execute --worker Execute-0221 --side noema --claim exit 0 CLAIMED PDF-SEG-CONTEXT-U9S1-noema-CONF kill 07:42:17Z; HISTORY read
+RUN read instance front matter + deliverables exit 0; depends PDF-SEGMENT-U9-ravi-R6 DONE
+RUN read segments.json S1 B083-B085 P1-P4 + R5 pack shape exit 0
+RUN check minted --root /home/hatch/workspace/section-zero/repo absent exit 1
+RUN check stale clone ~/workspace/section-zero/sz-jobs cite missing exit 1
+RUN clone remote/log inspection exit 0 (2026-12-12 head, unusable)
+RUN read transcript B083-B085 + _later/PDF-SEG-CONTEXT.md exit 0
+DECIDE claim-commit before work; cite real remote head b117a4f4, reconstruct sparse git root at minted path for verbatim check
+RUN claim push manifest-claim.json exit 0 commit f2a7acbe55a8669c769d4b2b4df9bea2f1cd72ef readback byte-identical
+RUN reconstruct.py trees exit 0, commit sha mismatch exit 1 (tz string)
+RUN fetch commit json b117a4f4 exit 0
+RUN hash variants exit 0 match tz -0500
+RUN write commit object b117a4f4 exit 0; cat-file path exit 1 blobs missing
+RUN hash-object blobs relative path exit 1; rerun absolute exit 0 blob shas match source shas, cat-file ok x3
+RUN jobs.py seal --help exit 0
+DECIDE pack claims purpose-first, copy/close-paraphrase only per _later embellishment finding
+RUN write context_pack.md (15 claims cited @b117a4f4) + submit note exit 0
+RUN deliverable check1 pdf_checks context verbatim + purpose count exit 0 PASS
+RUN deliverable check2 container_checks note verbatim exit 0 PASS
+RUN jobs.py seal exit 0 SUBMITTED claimed 07:22:17Z done 07:24:27Z own 2.2
+DECIDE seal+TLDR+log one commit queued TLDR-0221; F1 routed in actions, no resp/team/HQ by worker
+RUN OPS-LANE-TLDR v10 deliverable checks 1+2 exit 0 (see TLDR checks 4/4 with instance 2/2)
+RUN seal commit TLDR-0221 instance+pack+note+TLDR+session log via git-data blob API force=False, readback byte-identical at remote head

@@ -71,7 +71,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S1-noema-CONF
 type_version: 10
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'D19 graduation-confirmation round (Hadi 01:27: 5 stars stand, not a sixth star; both sides own lane pair, skill injected+sha pinned Hadi 01:11) on PDF-SEG-CONTEXT v10: context pack unit-09 S1
   (B083-B085) from graduated PDF-SEGMENT U9 output, same canonical input as ravi CONF, new real input (R5 was unit-08 S1); noema side CLAIMABLE for Execute lane pick; output kept as real draft, not shown
@@ -102,8 +102,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Execute-0221
 claimed_at: '2026-12-16T07:22:17+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T07:24:27+00:00'
+own_minutes: 2.2
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -114,8 +114,12 @@ history:
 - 2026-12-16T07:15:37+00:00 PLANNED->PENDING minted
 - 2026-12-16T07:15:39+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T07:22:17+00:00 CLAIMABLE->CLAIMED by Execute-0221
+- 2026-12-16T07:24:27+00:00 CLAIMED->RUNNING
+- 2026-12-16T07:24:27+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-0221/repo/section-zero/jobs/context pack unit-09 S1 B083-B085 panels P1-P4, claims cited @b117a4f43d89eb5a4f65fe26b5d273c5f7cdb235,
+  checks 2/2 exit 0
 kill_at: '2026-12-16T07:42:17+00:00'
 skill_sha: f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51
+seal_output: /home/hatch/workspace/lane-execute-0221/repo/section-zero/jobs/context pack unit-09 S1 B083-B085 panels P1-P4, claims cited @b117a4f43d89eb5a4f65fe26b5d273c5f7cdb235, checks 2/2 exit 0
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
