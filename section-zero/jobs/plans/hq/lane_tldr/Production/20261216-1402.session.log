@@ -1,0 +1,20 @@
+session_id: prod-20261216-1402-b936e747b212
+14:02:19 step 1 RUN cd ~/workspace/section-zero/polish && date +%Y-%m-%d %H:%M:%S %Z && ls -la plans/hq/lane_tldr/Production | tail -30 && sed -n 1,240p plans/job_types/ops/OPS-LANE-TLDR.md
+14:02:19 step 1 EXIT 0 read OPS-LANE-TLDR v11 and recent Production lane files; previous 1359 TLDR has no resp yet
+14:02:40 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+14:02:43 step 2 EXIT 0 fresh muse/sz-jobs fetched read-only
+14:02:49 step 3 RUN cat plans/hq/lane_tldr/Production/20261216-1359.md; test -e plans/hq/lane_tldr/Production/20261216-1359-resp.md; echo resp_exists:$?; git status --short -- plans/hq/lane_tldr/Production/20261216-1402.session.log plans/job_instances | head -50
+14:02:49 step 3 EXIT 0 previous TLDR read; response absence checked; local status checked
+14:02:57 DECIDE previous 1359 response missing for one wake only, so claim is allowed by OPS-LANE-TLDR do_not_pick_when
+14:02:57 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1402 --side ravi --run-kind production --claim
+14:03:18 step 4 EXIT 4 lane_wake claim attempt completed
+14:03:27 step 5 RUN date +%H:%M:%S; cat plans/hq/lane_tldr/Production/20261216-1359.session.log
+14:03:27 step 5 EXIT 0 checked clock and prior picked-none session-count convention
+14:03:38 step 6 RUN grep -R "LANE TLDR" -n plans/core/jobs plans/job_types/ops | head -30
+14:03:38 step 6 EXIT 0 searched for existing TLDR checker
+14:03:56 step 7 RUN write TLDR plans/hq/lane_tldr/Production/20261216-1402.md
+14:03:56 step 7 EXIT 0 TLDR written picked none exit 4
+14:04:05 step 8 RUN python3 - (extract OPS-LANE-TLDR deliverable 1 check and run it on 20261216-1402.md)
+14:04:05 step 8 EXIT 0 OPS-LANE-TLDR deliverable 1 check on TLDR
+14:04:13 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1402 "Production 1402 picked none" --files plans/hq/lane_tldr/Production/20261216-1402.md plans/hq/lane_tldr/Production/20261216-1402.session.log --author ravi
+14:04:14 step 9 EXIT 0 jobcommit TLDR-P1402 queued TLDR and session log

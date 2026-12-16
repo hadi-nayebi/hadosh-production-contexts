@@ -1103,7 +1103,7 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None)
     local_rels: plans/-relative inbox paths on disk (None = scan L);
     contents: {plans/-relative resp path: text} for tests (None = read L)."""
     inst_rels = [r for r in rels if _INSTANCE_GATE_RX.match(r)]
-    sub_rels = [r for r in rels if _SUBMIT_GATE_RX.match(r)]
+    sub_rels = [r for r in rels if _SUBMIT_GATE_RX.match(r) or _FRESH_GATE_RX.match(r)]
     if not inst_rels and not sub_rels and not any(_INBOX_GATE_RX.match(r) or _LANE_RESP_GATE_RX.match(r)
                or r == 'hq/HQ.json' for r in rels):
         return []
@@ -1251,10 +1251,14 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None)
 # the instance rides along, else the local working-tree file. Instance absent
 # everywhere = nothing to compare (split-seal is another rule).
 _SUBMIT_GATE_RX = re.compile(r'^(?:hq/inbox_(?:ravi|noema)/(?P<a>[^/]+)-submit\.md|job_instances/(?P<b>[^/]+)\.files/submit\.md)$')
+_FRESH_GATE_RX = re.compile(r'^context/units/[^/]+/fresh_status_[0-9a-f]{64}\.json$')
 
 def submit_freshness_errors(bg, rels, sub_rels, contents=None):
     errs = []
     for r in sub_rels:
+        if _FRESH_GATE_RX.match(r):
+            errs += _fresh_status_errors(bg, r, contents)
+            continue
         m = _SUBMIT_GATE_RX.match(r)
         iid = m.group('a') or m.group('b')
         irel = f'job_instances/{iid}.md'
@@ -1267,12 +1271,54 @@ def submit_freshness_errors(bg, rels, sub_rels, contents=None):
             itext, stext = _rd(irel), _rd(r)
         if itext is None:
             continue
+        if contents is None and stext is None:
+            continue  # note deleted locally: a deletion, not a false result
         # batch_gate's SUBMIT_RX knows only the inbox form; map .files/submit.md onto it.
         spath = PRE + (r if m.group('a') else f'hq/inbox_ravi/{iid}-submit.md')
         ipath = PRE + irel
         for e in bg.result_freshness_errs([ipath, spath], {ipath: itext, spath: stext}):
             errs.append(e.replace(spath, 'plans/' + r).replace(PRE, 'plans/')
                         + ' (rule 13 mirror: set result: to the instance lifecycle)')
+    return errs
+
+def _fresh_status_errors(bg, r, contents=None):
+    """Same rule for the seal artifact itself (DEV extension, sprint 13:56):
+    a fresh_status_<sha>.json claiming done must not land while the
+    PDF-FRESH-CHECK instance that names this exact path in its deliverables
+    is BLOCKED/KILLED/not yet sealed -- that stale seal (U10 0.779) reads as
+    'already checked' and blocks the honest rerun. No instance naming the
+    path = nothing to compare, pass."""
+    if contents is not None:
+        text = contents.get(r)
+        cands = [(k, v) for k, v in contents.items()
+                 if k.startswith('job_instances/') and k.endswith('.md') and v]
+    else:
+        try: text = open(os.path.join(L, r), errors='ignore').read()
+        except OSError: return []  # deletion/invalidation, not a claim
+        cands = []
+        d = os.path.join(L, 'job_instances')
+        try: names = [n for n in os.listdir(d) if n.startswith('PDF-FRESH-CHECK-') and n.endswith('.md')]
+        except OSError: names = []
+        for n in names:
+            try: cands.append(('job_instances/' + n, open(os.path.join(d, n), errors='ignore').read()))
+            except OSError: pass
+    if text is None:
+        return [f'fresh_status result-freshness unproven (no content given): plans/{r}']
+    try:
+        done = json.loads(text).get('done')
+    except Exception:
+        return [f'fresh_status unparseable JSON: plans/{r}']
+    if not isinstance(done, (int, float)):
+        return []
+    errs = []
+    for irel, itext in cands:
+        if ('plans/' + r) not in itext and r not in itext:
+            continue
+        lc, _ = bg._lc(itext)
+        if lc in ('BLOCKED', 'KILLED', 'CLAIMABLE', 'CLAIMED', 'RUNNING', 'HELD', 'PENDING', 'PLANNED'):
+            errs.append(f'fresh_status done {done} ahead of lifecycle {lc} '
+                        f'({irel.rsplit("/", 1)[-1][:-3]}): plans/{r} '
+                        '(rule 13 mirror: a blocked/unsealed check seals no score)')
     return errs
 
 

@@ -1,0 +1,107 @@
+[
+ {
+  "job_id": "MAIN-1330a",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "time_of_day paging fix + catalog denominator 101 counted + 1 unlisted draft TLDR-NOEMA",
+  "enqueued_at": 1797445829.2403963
+ },
+ {
+  "job_id": "MANIFESTO-1403",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/manifesto-20261216-1403-2__manifesto__1403.md",
+   "hq/team_ravi/manifesto-20261216-1403__manifesto__1403.md",
+   "jobs/ctx/MANIFESTO-1403.md",
+   "manifesto/20261216-14.md"
+  ],
+  "deletes": [],
+  "lines_added": 67,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 14:00 ASSEMBLE release met, time_of_day truncation fix, ledger fresh",
+  "enqueued_at": 1797447820.6559703
+ },
+ {
+  "job_id": "DEV-1408a",
+  "author": "ravi",
+  "files": [
+   "plan/DEVIATION_TOP10.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation round 1 status rows 2 and 6 (C050 draft held for Noema, C165 lesson)",
+  "enqueued_at": 1797447823.5973444
+ },
+ {
+  "job_id": "TLDR-1402",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1402-resp.md",
+   "hq/lane_tldr/Context/20261216-1402-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1402 picked none",
+  "enqueued_at": 1797447846.4084916
+ },
+ {
+  "job_id": "TLDR-B1358",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/ASSET-PLAN-U1-ravi-R7-submit.md",
+   "hq/lane_tldr/TestB/20261216-1358.md",
+   "hq/lane_tldr/TestB/20261216-1358.session.log",
+   "job_instances/ASSET-PLAN-U1-ravi-R7.md",
+   "job_instances/ASSET-PLAN-U1-ravi-R7/asset_plan.json"
+  ],
+  "deletes": [],
+  "lines_added": 970,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-PLAN-U1-ravi-R7 asset plan written, TestB 1358 TLDR",
+  "enqueued_at": 1797447849.3909109
+ },
+ {
+  "job_id": "TLDR-P1402",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1402.md",
+   "hq/lane_tldr/Production/20261216-1402.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1402 picked none",
+  "enqueued_at": 1797447854.4222367
+ }
+]

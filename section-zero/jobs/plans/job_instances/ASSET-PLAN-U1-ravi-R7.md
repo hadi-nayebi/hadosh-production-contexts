@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U1-ravi-R7
 type_version: 20
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 7 mint-ahead (Context lane starved 1350/1353/1356, all candidates noema-side): list every asset the FINAL-stamped unit-01 PDF (unit-01-APPROVED-v9.pdf, sha256 3900601ba7b6d3c8)
   needs, one row per unique asset; empty canonical registry; missing .3/.4 slots declared blank in empty_panels (r-1093 F3 convention); CLAIMABLE for lane pick, no hand run; Noema mints her side on the
@@ -133,12 +133,13 @@ parent_instance: ''
 redo_of: ''
 deadline: ''
 claimed_by: TestB-1358
+claimed_head: abcb3007f5dcda4796e36325f8c0b228a8820f58
 claimed_at: '2026-12-16T18:59:55+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T19:03:35+00:00'
+own_minutes: 3.7
 attempts: 0
 unit_pdf: plans/context/units/unit-01/unit-01-APPROVED-v9.pdf
 unit_transcript: plans/context/compartments/unit-01.json
@@ -160,7 +161,10 @@ history:
 - 2026-12-16T18:59:15+00:00 PLANNED->PENDING minted
 - 2026-12-16T18:59:30+00:00 PENDING->CLAIMABLE mint-ahead round 7, tldr-1356 Context starved
 - 2026-12-16T18:59:55+00:00 CLAIMABLE->CLAIMED by TestB-1358
+- 2026-12-16T19:03:35+00:00 CLAIMED->RUNNING
+- 2026-12-16T19:03:35+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/ASSET-PLAN-U1-ravi-R7/asset_plan.json
 kill_at: '2026-12-16T19:39:55+00:00'
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/ASSET-PLAN-U1-ravi-R7/asset_plan.json
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

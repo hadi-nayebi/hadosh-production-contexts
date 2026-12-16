@@ -1,0 +1,19 @@
+session_id: testb-worker-20261216-1358-a7f3
+13:58:40 step 0 DECIDE worker PART A only; stamp 1358 from scheduled time; lane TestB
+13:58:50 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo exit:$?
+13:59:04 step 1 EXIT 0 fetched muse/sz-jobs head abcb3007f
+13:59:04 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md
+13:59:14 step 2 EXIT 0 OPS-LANE-TLDR v11 read; previous 1356 TLDR has paired resp
+13:59:14 step 3 RUN cd ~/workspace/section-zero/polish && python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1358 --side ravi --claim
+13:59:47 step 3 EXIT 0 claimed ASSET-PLAN-U1-ravi-R7 ASSET-PLAN@v20; claim-commit queued CLAIM-TestB-1358; WARN instance not on FETCH_HEAD
+13:59:47 step 4 RUN read instance file and ASSET-PLAN type file from disk; read HISTORY files named in picker output
+14:00:17 step 4 EXIT 0 instance ASSET-PLAN@v20, registry entries empty, source shas match bytes; storyboard P1-P14 on p2-p5, p1 score, p6 timeline, p7-p16 description/appendix
+14:01:00 step 5 DECIDE sequential cites P1-P14 = p2.1-p5.2 (U2 R6 convention, objective missing .3/.4 = p5.3/p5.4 blank); p1 score-page, p6-p16 appendix; no audio rows (A3 no SFX in U1, voice excluded)
+14:01:00 step 6 RUN write asset_plan.json generator in scratch and run it; insert claimed_head abcb3007f5dcda4796e36325f8c0b228a8820f58 beside claimed_by; write submit note
+14:03:08 step 6 EXIT 0 asset_plan.json 51 rows empty_panels 50, submit note rows 51, claimed_head inserted
+14:03:08 step 7 RUN deliverable check 1 plan_check verbatim (with SZ_GIT_ROOT sibling clone) and check 2 asset_checks note verbatim
+14:03:21 step 7 EXIT 3/0 plan_check REFUSED only claimed_head git stage (claim commit queued, not landed), earlier stages passed; note check OK exit 0; checks 1/2
+14:03:21 step 8 RUN python3 plans/core/jobs/jobs.py seal ASSET-PLAN-U1-ravi-R7 --output plans/job_instances/ASSET-PLAN-U1-ravi-R7/asset_plan.json
+14:03:35 step 8 EXIT 0 sealed SUBMITTED claimed_by TestB-1358 own 3.7 min
+14:04:00 step 9 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-1358.md
+14:04:00 step 10 RUN python3 plans/context/jobcommit.py TLDR-B1358 "ASSET-PLAN-U1-ravi-R7 asset plan written, TestB 1358 TLDR" --files plans/job_instances/ASSET-PLAN-U1-ravi-R7/asset_plan.json plans/job_instances/ASSET-PLAN-U1-ravi-R7.md plans/hq/inbox_ravi/ASSET-PLAN-U1-ravi-R7-submit.md plans/hq/lane_tldr/TestB/20261216-1358.md plans/hq/lane_tldr/TestB/20261216-1358.session.log --author ravi
