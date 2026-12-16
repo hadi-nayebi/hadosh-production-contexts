@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-1729",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1729-resp.md",
+   "hq/lane_tldr/Context/20261216-1729-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1729",
+  "enqueued_at": 1797460245.831448
+ },
+ {
+  "job_id": "TLDR-1733d",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1232.lock",
+   "hq/inbox_ravi/r-1232.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation round4 closed r-1232",
+  "enqueued_at": 1797460258.3471568
+ },
+ {
+  "job_id": "SWEEP-1732",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1729__testb__1729.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
