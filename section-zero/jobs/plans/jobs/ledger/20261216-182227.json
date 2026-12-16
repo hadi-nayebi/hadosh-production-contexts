@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "DEV-1811b",
+  "author": "ravi",
+  "files": [
+   "job_types/_skills/PDF-FRESH-CHECK.skill.md",
+   "job_types/_skills/PDF-LEGIBILITY.skill.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C412 judge skills for PDF-LEGIBILITY and PDF-FRESH-CHECK defining good from approved-PDF calibration, floor/decision tagged",
+  "enqueued_at": 1797463222.8125443
+ },
+ {
+  "job_id": "CLAIM-TestB-1819",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U9-ravi-R3.md"
+  ],
+  "deletes": [],
+  "lines_added": 185,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-FRESH-CHECK-U9-ravi-R3 by TestB-1819 before work",
+  "enqueued_at": 1797463263.3972428
+ },
+ {
+  "job_id": "DEV-1811c",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1262.lock",
+   "hq/inbox_ravi/r-1262.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 87,
+  "lines_removed": 39,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Deviation round5 re-rank: 240/417 flat, 10 agreed/0 contested, r-1262 to Noema, asks A-10..A-13, cadence 134m->94m",
+  "enqueued_at": 1797463306.4085753
+ },
+ {
+  "job_id": "SWEEP-1822",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1815-resp.md",
+   "hq/team_ravi/context-20261216-1819__context__1819.md",
+   "hq/team_ravi/production-20261216-1819__production__1819.md",
+   "hq/team_ravi/testb-20261216-1819__testb__1819.md"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

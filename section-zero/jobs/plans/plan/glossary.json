@@ -476,10 +476,11 @@
    "source": "Hadi 2026-12-11 21:29",
    "where": "unit variants[]",
    "status": "DESCRIBED-ONLY",
-   "evidence": "AB_MODEL written; no variant in any unit file; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "round5 18:11 fresh git 5854553de: no A/B variant built or swapped at compartment",
    "aliases": "",
    "id": "C037",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T18:18",
+   "last_checked_by": "ravi r-1262"
   },
   {
    "term": "A/B unit = scene",
@@ -645,10 +646,11 @@
    "source": "decided 2026-12-15 01:08",
    "where": "context/video.json",
    "status": "DESCRIBED-ONLY",
-   "evidence": "no video.json in git; VIDEO-CREATE never ran; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "round5 18:11 fresh git 5854553de: no video.json anywhere in tree, VIDEO-CREATE never ran",
    "aliases": "",
    "id": "C050",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T18:18",
+   "last_checked_by": "ravi r-1262"
   },
   {
    "term": "Unit file (unit-NN.json)",
@@ -1198,11 +1200,11 @@
    "source": "catalog",
    "where": "context/assets/registry.json",
    "status": "PARTIAL",
-   "evidence": "ASSET-ADOPT U1-U5 minted both sides, all HELD ungraduated-production gate 094417cfd (jobs.py plant, n-2240); registry.json entries [] still empty; fills wait ASSET-ADOPT graduation or Hadi exception; checked fresh git a41e4d96e 2026-12-16 17:11",
+   "evidence": "round5 18:11 fresh git 5854553de: test registries ravi 4 entries/noema 1 (ASSET-ADOPT 4313a5cce/6edff85c2/9686855f5), canonical registry.json entries [] empty until graduation or Hadi exception",
    "aliases": "",
    "id": "C092",
-   "last_checked": "2026-12-16T17:12",
-   "last_checked_by": "ravi r-1216"
+   "last_checked": "2026-12-16T18:18",
+   "last_checked_by": "ravi r-1262"
   },
   {
    "term": "Asset plan",
@@ -1898,7 +1900,7 @@
    "source": "Hadi 2026-12-15 23:28",
    "where": "sprint mints",
    "status": "DESCRIBED-ONLY",
-   "evidence": "R-08 DESCRIBED-ONLY: sprint-body prose only; no mint check found | was: U7–U14 rounds; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "round5 18:11 fresh git 5854553de: prose only, no mint input_sha check; fix worker DEV-1811a launched",
    "aliases": "",
    "id": "C143",
    "spec_rules": [
@@ -1908,7 +1910,8 @@
    "spec_prove": {
     "R-08": "consecutive rounds' input_sha differ"
    },
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T18:18",
+   "last_checked_by": "ravi r-1262"
   },
   {
    "term": "Test output is real film material",
@@ -2237,7 +2240,7 @@
    "source": "D32 draft",
    "where": "lane_wake inj_style",
    "status": "PARTIAL",
-   "evidence": "inj_style + floor_lint landed lane_wake.py:410-467 fresh git 9031d1ebd (untagged/copy-look refuses before claim); still PARTIAL: STYLE_BAD unit-06 storyboard pdf missing in git blocks style lanes exit 4 (1725/1728), fm style_examples bumps owed",
+   "evidence": "round5 18:11 fresh git 5854553de: inj_style+floor_lint landed, STYLE_BAD unit-06 storyboard landed c5be5694d, lane_wake selftest 88/88; fm style_examples bumps + untagged skill lines remain",
    "aliases": "",
    "id": "C164",
    "spec_rules": [
@@ -2246,8 +2249,8 @@
    "spec_prove": {
     "R-11": "injected text has example paths"
    },
-   "last_checked": "2026-12-16T17:42",
-   "last_checked_by": "noema n-2223"
+   "last_checked": "2026-12-16T18:18",
+   "last_checked_by": "ravi r-1262"
   },
   {
    "term": "Lesson",
@@ -2257,7 +2260,7 @@
    "source": "Hadi 2026-12-16 12:29/13:24",
    "where": "RESPOND v10 pass exit",
    "status": "PARTIAL",
-   "evidence": "v10 landed 13:3x; no run has used it yet | 2026-12-16 DEV-1407: first PASS-class lesson landed as a floor: line (PDF-SEG-DRAFT skill: prompts must not invite balloons, L3xI3=9, bad: U9S2P6 P6.png); 47 repeated lessons listed with owners in plan/LESSONS_OWNERS.md; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "round5 18:11 fresh git 5854553de: first PASS lesson DEV-1407a only; 47 repeated lessons listed LESSONS_OWNERS.md",
    "aliases": "",
    "id": "C165",
    "spec_rules": [
@@ -2266,7 +2269,8 @@
    "spec_prove": {
     "R-35": "runs without lesson == 0"
    },
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T18:18",
+   "last_checked_by": "ravi r-1262"
   },
   {
    "term": "Lesson capture at review",
@@ -2369,9 +2373,11 @@
    "source": "D31",
    "where": "standards",
    "status": "PARTIAL",
-   "evidence": "Measured 2026-12-16 on approved U1 (CAL1) and U4 (CAL2), Ravi side: smallest balloon lettering ~13.5 px normalised at 1080p vs proposed V22 36 px, so V22 rejects Hadi-approved pages; recorded in plan/CALIBRATION_MAP.md for Hadi; Noema side owed; not bound",
+   "evidence": "round5 18:11 fresh git 5854553de: Ravi CAL 13.5px vs proposed 36px, Noema CAL owed; D49 sourced-range research owns value, not Hadi pick; not bound",
    "aliases": "",
-   "id": "C172"
+   "id": "C172",
+   "last_checked": "2026-12-16T18:18",
+   "last_checked_by": "ravi r-1262"
   },
   {
    "term": "Graduated visual calibration",
@@ -2381,11 +2387,11 @@
    "source": "Ravi r-1079",
    "where": "calibration rounds",
    "status": "PARTIAL",
-   "evidence": "hold DEV-1414C 996457f31; PANEL-IMAGE U4S1 CAL FAIL both leads (Ravi avg50, Noema avg45 n-2226, bar80): photoreal kind, prompt names no comic/ink; holds stay, SEG-DRAFT/PANEL bumps lines1-3 agreed",
+   "evidence": "round5 18:11 fresh git 5854553de: CAL FAIL avg50/45 stands, agreed SEG-DRAFT/PANEL bumps not landed, no CAL pass in git; hold stays",
    "aliases": "",
    "id": "C173",
-   "last_checked": "2026-12-16T16:21",
-   "last_checked_by": "noema n-2226"
+   "last_checked": "2026-12-16T18:18",
+   "last_checked_by": "ravi r-1262"
   },
   {
    "term": "Explainer",
@@ -2495,7 +2501,7 @@
    "source": "Hadi 2026-12-14 14:15",
    "where": "STAMP80",
    "status": "DESCRIBED-ONLY",
-   "evidence": "R-50 DESCRIBED-ONLY: no gate found | was: rule followed; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "round5 18:11 fresh git 5854553de: no story-order approval gate in files; Noema round-2 accepted as gate object",
    "aliases": "",
    "id": "C181",
    "spec_rules": [
@@ -2505,7 +2511,8 @@
    "spec_prove": {
     "R-50": "no U7+ image in Hadi report before U6 stamp"
    },
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T18:18",
+   "last_checked_by": "ravi r-1262"
   },
   {
    "term": "Ad-hoc job",
@@ -5432,7 +5439,7 @@
    "source": "Hadi \"jobs that need skills… based on context\" 12:53",
    "where": "_skills for judges",
    "status": "DESCRIBED-ONLY",
-   "evidence": "drafts only (LEGIBILITY, FRESH-CHECK), not in _skills; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "round5 18:11 fresh git 5854553de: no judge skill in job_types/_skills; fix worker DEV-1811b launched",
    "aliases": "",
    "id": "C412",
    "spec_rules": [
@@ -5441,7 +5448,8 @@
    "spec_prove": {
     "R-40": "skill file per judge type"
    },
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T18:18",
+   "last_checked_by": "ravi r-1262"
   },
   {
    "term": "Stage inputs for judges",

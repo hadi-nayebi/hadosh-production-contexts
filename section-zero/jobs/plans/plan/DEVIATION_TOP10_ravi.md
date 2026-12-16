@@ -20,8 +20,8 @@ unilaterally is the overpush Hadi named at 14:00.
 | 6 | C037/C066 A/B at compartment | System purpose never proven once | OPEN: no variant built or swapped |
 | 7 | C165 Lesson capture into skills | Repeated lessons = deviation compounding | IN PROGRESS: first lesson DEV-1407a only; 47 repeated lessons listed in LESSONS_OWNERS.md |
 | 8 | C172 V22 minimum lettering | Binds LEGIBILITY; approved pages must never fail it | STUCK: Ravi 13.5px vs proposed 36px; Noema CAL owed; per D49 the value comes from sourced-range research, not a Hadi pick |
-| 9 | C143 Vary the input | Same-input rounds prove nothing new (R-08) | OPEN: prose only, no mint check — fix worker DEV-1811a launched this run |
-| 10 | C412 Judge skill defines good | Judges without a context skill judge by taste (D31) | OPEN: no judge skill in _skills yet — fix worker DEV-1811b launched this run |
+| 9 | C143 Vary the input | Same-input rounds prove nothing new (R-08) | IN PROGRESS: mint gate jobs.py (input_sha stamp + consecutive-round refusal, planted 181/181), queued DEV-1811a not yet landed |
+| 10 | C412 Judge skill defines good | Judges without a context skill judge by taste (D31) | IN PROGRESS: LEGIBILITY+FRESH-CHECK judge skills landed locally in _skills, inj_skill+floor_lint verified, queued DEV-1811b not yet landed; Noema content view owed |
 
 Beyond 10: C413, C414, C415, C416, C417 (new, inserted after C416: Hadi
 17:34 direct ask, but reporting layer rests on the image-standard layers

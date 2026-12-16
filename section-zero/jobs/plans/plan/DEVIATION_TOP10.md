@@ -18,8 +18,8 @@ rerank 94 — schedule updated 134m→94m.
 | 6 | C037/C066 A/B at compartment | both | Ravi | One variant swapped at compartment; isolation checker | OPEN: no variant built |
 | 7 | C165 Lesson capture into skills | both | both | PASS lesson ≥9 as tagged skill line; repeated list down | IN PROGRESS: first lesson DEV-1407a; 47 repeated listed |
 | 8 | C172 V22 minimum lettering | both | Ravi measure, Noema CAL, sourced range (D49) | CAL both sides; sourced range bound, approved pages never fail | STUCK: Ravi 13.5 vs 36px; Noema CAL + sourced-range research owed |
-| 9 | C143 Vary the input | both | Ravi | Mint check: consecutive rounds input_sha differ, planted | OPEN: prose only; worker DEV-1811a launched |
-| 10 | C412 Judge skill defines good | both | both | Skill file per judge type in _skills defining good from context | OPEN: no judge skill in _skills; worker DEV-1811b launched |
+| 9 | C143 Vary the input | both | Ravi | Mint check: consecutive rounds input_sha differ, planted | IN PROGRESS: mint gate in jobs.py selftest 181/181, queued DEV-1811a, not yet landed |
+| 10 | C412 Judge skill defines good | both | both | Skill file per judge type in _skills defining good from context | IN PROGRESS: LEGIBILITY+FRESH-CHECK skills in _skills, floor_lint pass, queued DEV-1811b, not yet landed |
 
 Refill queue: plan/deviation_queue.json (next C413, C414, C415, C416, C417).
 For Hadi: no number-pick (D49); C092 canonical fill waits ASSET-ADOPT
