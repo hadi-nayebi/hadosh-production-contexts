@@ -1,0 +1,23 @@
+[
+ {
+  "job_id": "MANIFESTO-1900-1215",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/PDF-ASSEMBLE.review.v7.lock",
+   "job_types/_reviews/PDF-ASSEMBLE-ravi-r8.md",
+   "manifesto/20261215-19.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: manifesto 19:00 PDF-ASSEMBLE r8 accept, final"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 19:00 snapshot caveat",
+  "enqueued_at": 1797380426.7081487
+ }
+]
