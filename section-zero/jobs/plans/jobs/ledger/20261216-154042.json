@@ -1,0 +1,78 @@
+[
+ {
+  "job_id": "TLDR-B1536",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/ASSET-PLAN-U5-ravi-R19-submit.md",
+   "hq/lane_tldr/TestB/20261216-1536.md",
+   "hq/lane_tldr/TestB/20261216-1536.session.log",
+   "job_instances/ASSET-PLAN-U5-ravi-R19.md",
+   "job_instances/ASSET-PLAN-U5-ravi-R19/asset_plan.json"
+  ],
+  "deletes": [],
+  "lines_added": 1492,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-PLAN-U5-ravi-R19 asset plan + TestB 1536 TLDR",
+  "enqueued_at": 1797453589.055921
+ },
+ {
+  "job_id": "MAIN-1540n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1165.lock",
+   "hq/inbox_ravi/r-1165.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1532 to Noema",
+  "enqueued_at": 1797453594.2956889
+ },
+ {
+  "job_id": "TLDR-1538a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1166.lock",
+   "hq/inbox_ravi/r-1166.md",
+   "hq/lane_tldr/Context/20261216-1538.md",
+   "hq/lane_tldr/Context/20261216-1538.session.log",
+   "job_instances/ASSET-PLAN-U3-noema-R8.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1538 picked none exit5 own ASSET-PLAN-U4-ravi-R14"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stamp ASSET-PLAN-U3-noema-R8 DONE divergence 62v66 + answer n-2221 r-1166",
+  "enqueued_at": 1797453599.225422
+ },
+ {
+  "job_id": "TLDR-P1539",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1539.md",
+   "hq/lane_tldr/Production/20261216-1539.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1539 picked none exit4",
+  "enqueued_at": 1797453617.3533225
+ }
+]

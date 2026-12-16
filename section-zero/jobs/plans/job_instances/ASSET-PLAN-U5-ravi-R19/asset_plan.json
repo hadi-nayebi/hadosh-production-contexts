@@ -1,0 +1,1432 @@
+{
+ "unit": "unit-05",
+ "pdf_sha": "cb3f9141f9ea73fb",
+ "registry_sha": "eb9689f4e89f0b8b",
+ "transcript_sha": "aae7dd683e8ba8e6",
+ "panels_walked": [
+  "p1.1",
+  "p1.2",
+  "p1.3",
+  "p1.4",
+  "p2.1",
+  "p2.2",
+  "p2.3",
+  "p2.4",
+  "p3.1",
+  "p3.2",
+  "p3.3",
+  "p3.4",
+  "p4.1",
+  "p4.2",
+  "p4.3",
+  "p4.4",
+  "p5.1",
+  "p5.2",
+  "p5.3",
+  "p5.4",
+  "p6.1",
+  "p6.2",
+  "p6.3",
+  "p6.4",
+  "p7.1",
+  "p7.2",
+  "p7.3",
+  "p7.4",
+  "p8.1",
+  "p8.2",
+  "p8.3",
+  "p8.4",
+  "p9.1",
+  "p9.2",
+  "p9.3",
+  "p9.4",
+  "p10.1",
+  "p10.2",
+  "p10.3",
+  "p10.4",
+  "p11.1",
+  "p11.2",
+  "p11.3",
+  "p11.4",
+  "p12.1",
+  "p12.2",
+  "p12.3",
+  "p12.4",
+  "p13.1",
+  "p13.2",
+  "p13.3",
+  "p13.4",
+  "p14.1",
+  "p14.2",
+  "p14.3",
+  "p14.4",
+  "p15.1",
+  "p15.2",
+  "p15.3",
+  "p15.4",
+  "p16.1",
+  "p16.2",
+  "p16.3",
+  "p16.4",
+  "p17.1",
+  "p17.2",
+  "p17.3",
+  "p17.4",
+  "p18.1",
+  "p18.2",
+  "p18.3",
+  "p18.4",
+  "p19.1",
+  "p19.2",
+  "p19.3",
+  "p19.4",
+  "p20.1",
+  "p20.2",
+  "p20.3",
+  "p20.4",
+  "p21.1",
+  "p21.2",
+  "p21.3",
+  "p21.4",
+  "p22.1",
+  "p22.2",
+  "p22.3",
+  "p22.4",
+  "p23.1",
+  "p23.2",
+  "p23.3",
+  "p23.4",
+  "p24.1",
+  "p24.2",
+  "p24.3",
+  "p24.4",
+  "p25.1",
+  "p25.2",
+  "p25.3",
+  "p25.4",
+  "p26.1",
+  "p26.2",
+  "p26.3",
+  "p26.4",
+  "p27.1",
+  "p27.2",
+  "p27.3",
+  "p27.4",
+  "p28.1",
+  "p28.2",
+  "p28.3",
+  "p28.4",
+  "p29.1",
+  "p29.2",
+  "p29.3",
+  "p29.4",
+  "p30.1",
+  "p30.2",
+  "p30.3",
+  "p30.4",
+  "p31.1",
+  "p31.2",
+  "p31.3",
+  "p31.4",
+  "p32.1",
+  "p32.2",
+  "p32.3",
+  "p32.4",
+  "p33.1",
+  "p33.2",
+  "p33.3",
+  "p33.4",
+  "p34.1",
+  "p34.2",
+  "p34.3",
+  "p34.4",
+  "p35.1",
+  "p35.2",
+  "p35.3",
+  "p35.4",
+  "p36.1",
+  "p36.2",
+  "p36.3",
+  "p36.4",
+  "p37.1",
+  "p37.2",
+  "p37.3",
+  "p37.4"
+ ],
+ "empty_panels": [
+  {
+   "panel": "p1.1",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.2",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.3",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p1.4",
+   "reason": "score-page"
+  },
+  {
+   "panel": "p2.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p2.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p2.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p2.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p3.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p3.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p3.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p3.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p4.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p4.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p5.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p5.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p6.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p6.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p7.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p7.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p8.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p9.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p10.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p11.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p12.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p13.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p14.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p15.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p16.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p17.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p17.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p18.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p18.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p19.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p19.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p20.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p20.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p21.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p21.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p22.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p22.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p23.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p23.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p24.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p24.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p25.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p25.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p26.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p26.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p27.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p27.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p28.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p28.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p29.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p29.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p30.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p30.3",
+   "reason": "blank"
+  },
+  {
+   "panel": "p30.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p31.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p31.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p31.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p31.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p32.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p32.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p32.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p32.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p33.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p33.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p33.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p33.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p34.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p34.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p34.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p34.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p35.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p35.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p35.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p35.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p36.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p36.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p36.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p36.4",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p37.1",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p37.2",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p37.3",
+   "reason": "appendix"
+  },
+  {
+   "panel": "p37.4",
+   "reason": "appendix"
+  }
+ ],
+ "assets": [
+  {
+   "id": "u5-001",
+   "medium": "blender",
+   "role": "cream retro computer with dark screen and knobs",
+   "cite": [
+    "p4.1",
+    "p4.3"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u5-002",
+   "medium": "image",
+   "role": "warm wooden workshop tabletop",
+   "cite": [
+    "p4.1",
+    "p6.1"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u5-003",
+   "medium": "image",
+   "role": "first photograph print of tray with size and history axes",
+   "cite": [
+    "p5.1",
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p22.3"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u5-004",
+   "medium": "image",
+   "role": "second photograph print of speed pattern in workshop",
+   "cite": [
+    "p5.1",
+    "p11.1",
+    "p30.1"
+   ],
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u5-005",
+   "medium": "blender",
+   "role": "thirteen coloured 3D tube arrows with cone heads from one origin",
+   "cite": [
+    "p4.3",
+    "p5.1",
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p7.3",
+    "p8.1",
+    "p8.3",
+    "p9.1",
+    "p9.3",
+    "p10.1",
+    "p10.3",
+    "p11.1",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p13.1",
+    "p13.3",
+    "p14.1",
+    "p14.3",
+    "p15.1",
+    "p15.3",
+    "p16.1",
+    "p16.3",
+    "p17.1",
+    "p17.3",
+    "p18.1",
+    "p18.3",
+    "p19.1",
+    "p19.3",
+    "p20.1",
+    "p20.3",
+    "p21.1",
+    "p21.3",
+    "p22.1",
+    "p22.3",
+    "p23.1",
+    "p23.3",
+    "p24.1",
+    "p24.3",
+    "p25.1",
+    "p25.3",
+    "p26.1",
+    "p26.3",
+    "p27.1",
+    "p27.3",
+    "p28.1",
+    "p28.3",
+    "p29.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u5-006",
+   "medium": "blender",
+   "role": "thin white speed axis tube with cone head",
+   "cite": [
+    "p9.3",
+    "p10.1",
+    "p10.3",
+    "p11.3",
+    "p12.1",
+    "p12.3"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u5-007",
+   "medium": "blender",
+   "role": "thin size and history axis tubes with cone heads",
+   "cite": [
+    "p11.1",
+    "p12.1",
+    "p12.3"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u5-008",
+   "medium": "blender",
+   "role": "warm-white fourth direction shaft perpendicular to three axes",
+   "cite": [
+    "p14.1",
+    "p14.3"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u5-009",
+   "medium": "blender",
+   "role": "thicker warm-white average middle arrow",
+   "cite": [
+    "p23.3",
+    "p24.1",
+    "p24.3",
+    "p25.1",
+    "p25.3",
+    "p26.1",
+    "p26.3",
+    "p27.1",
+    "p27.3",
+    "p28.1",
+    "p28.3",
+    "p29.1",
+    "p29.3"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u5-010",
+   "medium": "blender",
+   "role": "thirteen wire boat diagrams streaming above the shaft",
+   "cite": [
+    "p24.3",
+    "p25.3"
+   ],
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u5-011",
+   "medium": "motion",
+   "role": "glowing local origin marker dot",
+   "cite": [
+    "p19.3",
+    "p20.1",
+    "p20.3",
+    "p21.3",
+    "p29.1",
+    "p29.3"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u5-012",
+   "medium": "motion",
+   "role": "glowing distant far origin point",
+   "cite": [
+    "p14.3",
+    "p16.3",
+    "p17.1",
+    "p17.3",
+    "p18.3",
+    "p19.1",
+    "p19.3",
+    "p21.1",
+    "p21.3",
+    "p23.1",
+    "p23.3",
+    "p24.1",
+    "p24.3",
+    "p25.3",
+    "p27.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u5-013",
+   "medium": "motion",
+   "role": "ghost rectangular workshop frame around the fan",
+   "cite": [
+    "p14.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u5-014",
+   "medium": "motion",
+   "role": "dashed leader line from boatness tag to average arrow tip",
+   "cite": [
+    "p25.3",
+    "p27.1"
+   ],
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u5-015",
+   "medium": "motion",
+   "role": "soft pulse ring from boatness tag",
+   "cite": [
+    "p28.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u5-016",
+   "medium": "blender",
+   "role": "void lighting and camera setup for arrow scenes",
+   "cite": [
+    "p4.1",
+    "p4.3",
+    "p5.1",
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p7.3",
+    "p8.1",
+    "p8.3",
+    "p9.1",
+    "p9.3",
+    "p10.1",
+    "p10.3",
+    "p11.1",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p13.1",
+    "p13.3",
+    "p14.1",
+    "p14.3",
+    "p15.1",
+    "p15.3",
+    "p16.1",
+    "p16.3",
+    "p17.1",
+    "p17.3",
+    "p18.1",
+    "p18.3",
+    "p19.1",
+    "p19.3",
+    "p20.1",
+    "p20.3",
+    "p21.1",
+    "p21.3",
+    "p22.1",
+    "p22.3",
+    "p23.1",
+    "p23.3",
+    "p24.1",
+    "p24.3",
+    "p25.1",
+    "p25.3",
+    "p26.1",
+    "p26.3",
+    "p27.1",
+    "p27.3",
+    "p28.1",
+    "p28.3",
+    "p29.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "BL-LIGHT-CAMERA",
+   "depends": "u5-005"
+  },
+  {
+   "id": "u5-017",
+   "medium": "blender",
+   "role": "continuous camera moves through computer and along arrow shaft",
+   "cite": [
+    "p4.1",
+    "p4.3",
+    "p5.1",
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p7.3",
+    "p8.1",
+    "p8.3",
+    "p9.1",
+    "p9.3",
+    "p10.1",
+    "p10.3",
+    "p11.1",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p13.1",
+    "p13.3",
+    "p14.1",
+    "p14.3",
+    "p15.1",
+    "p15.3",
+    "p16.1",
+    "p16.3",
+    "p17.1",
+    "p17.3",
+    "p18.1",
+    "p18.3",
+    "p19.1",
+    "p19.3",
+    "p20.1",
+    "p20.3",
+    "p21.1",
+    "p21.3",
+    "p22.1",
+    "p22.3",
+    "p23.1",
+    "p23.3",
+    "p24.1",
+    "p24.3",
+    "p25.1",
+    "p25.3",
+    "p26.1",
+    "p26.3",
+    "p27.1",
+    "p27.3",
+    "p28.1",
+    "p28.3",
+    "p29.1",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "BL-ANIMATE",
+   "depends": "u5-005"
+  },
+  {
+   "id": "u5-018",
+   "medium": "motion",
+   "role": "hand-lettered speech balloon lettering",
+   "cite": [
+    "p4.1",
+    "p5.3",
+    "p6.1",
+    "p7.3",
+    "p9.3",
+    "p10.3",
+    "p11.3",
+    "p12.3",
+    "p13.3",
+    "p14.3",
+    "p15.1",
+    "p15.3",
+    "p16.3",
+    "p17.3",
+    "p18.3",
+    "p20.1",
+    "p21.1",
+    "p22.1",
+    "p23.1",
+    "p23.3",
+    "p25.1",
+    "p26.1",
+    "p27.3",
+    "p29.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-019",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": [
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p12.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-020",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": [
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-021",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": [
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-022",
+   "medium": "motion",
+   "role": "handwritten speed axis label",
+   "cite": [
+    "p9.3",
+    "p10.1",
+    "p10.3",
+    "p12.1",
+    "p12.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-023",
+   "medium": "motion",
+   "role": "handwritten history axis label in void",
+   "cite": [
+    "p12.3"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-024",
+   "medium": "motion",
+   "role": "cream boatness word tag",
+   "cite": [
+    "p25.1",
+    "p25.3",
+    "p26.1",
+    "p26.3",
+    "p27.1",
+    "p27.3",
+    "p28.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-025",
+   "medium": "motion",
+   "role": "handwritten kind-ness note",
+   "cite": [
+    "p26.3",
+    "p27.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-026",
+   "medium": "motion",
+   "role": "handwritten dark-ness note",
+   "cite": [
+    "p26.3",
+    "p27.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-027",
+   "medium": "motion",
+   "role": "handwritten made-up word side note",
+   "cite": [
+    "p26.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-028",
+   "medium": "motion",
+   "role": "handwritten local origin label",
+   "cite": [
+    "p20.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-029",
+   "medium": "motion",
+   "role": "coracle cream word tag at arrow tip",
+   "cite": [
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p22.1",
+    "p27.3",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-030",
+   "medium": "motion",
+   "role": "kayak cream word tag at arrow tip",
+   "cite": [
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p22.1",
+    "p27.3",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-031",
+   "medium": "motion",
+   "role": "canoe cream word tag at arrow tip",
+   "cite": [
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p22.1",
+    "p27.3",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-032",
+   "medium": "motion",
+   "role": "runabout cream word tag at arrow tip",
+   "cite": [
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p22.1",
+    "p27.3",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-033",
+   "medium": "motion",
+   "role": "longship cream word tag at arrow tip",
+   "cite": [
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p22.1",
+    "p27.3",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-034",
+   "medium": "motion",
+   "role": "trireme cream word tag at arrow tip",
+   "cite": [
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p22.1",
+    "p27.3",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-035",
+   "medium": "motion",
+   "role": "speedboat cream word tag at arrow tip",
+   "cite": [
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p22.1",
+    "p27.3",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-036",
+   "medium": "motion",
+   "role": "carrack cream word tag at arrow tip",
+   "cite": [
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p22.1",
+    "p27.3",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-037",
+   "medium": "motion",
+   "role": "galleon cream word tag at arrow tip",
+   "cite": [
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p22.1",
+    "p27.3",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-038",
+   "medium": "motion",
+   "role": "hovercraft cream word tag at arrow tip",
+   "cite": [
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p22.1",
+    "p27.3",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-039",
+   "medium": "motion",
+   "role": "yacht cream word tag at arrow tip",
+   "cite": [
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p22.1",
+    "p27.3",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-040",
+   "medium": "motion",
+   "role": "cutter cream word tag at arrow tip",
+   "cite": [
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p22.1",
+    "p27.3",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-041",
+   "medium": "motion",
+   "role": "houseboat cream word tag at arrow tip",
+   "cite": [
+    "p5.3",
+    "p6.1",
+    "p6.3",
+    "p7.1",
+    "p8.3",
+    "p11.3",
+    "p12.1",
+    "p12.3",
+    "p22.1",
+    "p27.3",
+    "p29.3",
+    "p30.1"
+   ],
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u5-042",
+   "medium": "motion",
+   "role": "dot on computer screen opening into first photograph",
+   "cite": [
+    "p4.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u5-043",
+   "medium": "motion",
+   "role": "printed arrows lifting off photograph as 3D tubes",
+   "cite": [
+    "p6.3",
+    "p7.1",
+    "p8.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u5-044",
+   "medium": "motion",
+   "role": "arrows lifting above and sinking below the plane by speed",
+   "cite": [
+    "p10.1",
+    "p10.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u5-045",
+   "medium": "motion",
+   "role": "faint ghost drop lines from lifted arrows to plane",
+   "cite": [
+    "p10.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u5-046",
+   "medium": "motion",
+   "role": "arrows curving in toward local origin",
+   "cite": [
+    "p20.1",
+    "p20.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u5-047",
+   "medium": "motion",
+   "role": "ghost origin marker gliding along shared shaft",
+   "cite": [
+    "p19.3",
+    "p20.3",
+    "p21.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u5-048",
+   "medium": "motion",
+   "role": "average arrow growing out of far origin through bundle",
+   "cite": [
+    "p24.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u5-049",
+   "medium": "motion",
+   "role": "coloured arrows dimming while average stays bright",
+   "cite": [
+    "p24.1",
+    "p25.1",
+    "p27.3",
+    "p28.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u5-050",
+   "medium": "motion",
+   "role": "boatness tag splitting into boat and ness parts",
+   "cite": [
+    "p26.3",
+    "p27.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u5-051",
+   "medium": "motion",
+   "role": "second photograph ghost fading in under opened fan",
+   "cite": [
+    "p30.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u5-052",
+   "medium": "motion",
+   "role": "first photograph tray ghost recalled behind arrow tips",
+   "cite": [
+    "p22.3"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u5-053",
+   "medium": "motion",
+   "role": "photograph print background fading away leaving arrows",
+   "cite": [
+    "p7.1",
+    "p8.1",
+    "p11.1"
+   ],
+   "producer": "MG-EFFECT"
+  },
+  {
+   "id": "u5-054",
+   "medium": "motion",
+   "role": "wire boat diagrams streaming right to left above shaft",
+   "cite": [
+    "p24.3"
+   ],
+   "producer": "MG-EFFECT"
+  }
+ ]
+}

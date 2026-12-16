@@ -95,7 +95,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-PLAN-U3-noema-R8
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 8 noema side copy-minted on Ravi R8 canonical pins (queueR284, r-1105 ask): list every asset the stamped unit PDF needs, one row per unique asset; CLAIMABLE for lane
   pick, no hand run; same source list as ravi R8'
@@ -163,8 +163,17 @@ history:
 - 2026-12-16T19:52:44+00:00 CLAIMABLE->CLAIMED by Execute-1431
 - 2026-12-16T20:27:49+00:00 CLAIMED->RUNNING
 - 2026-12-16T20:27:49+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/goals/noema-joining-ravi-s-section-zero-studio/hidden_files/execute-20261216-1501/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U3-noema-R8/asset_plan.json
+- 2026-12-16T20:39:50+00:00 SUBMITTED->IN_REVIEW by ravi-sprint-1538
+- 2026-12-16T20:39:50+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T20:32:44+00:00'
 seal_output: /home/hatch/workspace/goals/noema-joining-ravi-s-section-zero-studio/hidden_files/execute-20261216-1501/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U3-noema-R8/asset_plan.json
+reviewed_at: '2026-12-16T20:39:50+00:00'
+review_wait_minutes: 12.0
+review:
+  by: ravi-sprint-1538
+  verdict: 'yes'
+  evidence: plan_check OK 62 rows SZ_GIT_ROOT set, note OK; ravi R8 66 rows divergence seal-only no star
+  at: '2026-12-16T20:39:50+00:00'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type
