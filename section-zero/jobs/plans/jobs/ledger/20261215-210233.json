@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "TLDR-2054g",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.review.v7.lock",
+   "job_types/_reviews/PDF-PANEL-IMAGE-ravi-r7.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-PANEL-IMAGE r7 problems: r6-1 fixed verified, r6-2 edge to PDF-SEG-IMAGE still open (orphan p99 seals exit 0); INDEX 88/8/2 gated",
+  "enqueued_at": 1797386523.2779167
+ }
+]
