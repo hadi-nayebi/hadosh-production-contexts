@@ -1,0 +1,30 @@
+session_id: ctx0805-e9010536d0f7
+08:08:03 step 1 RUN cd ~/workspace/section-zero/polish && date and ls OPS-LANE-TLDR lane_wake, mkdir lane/scratch
+08:08:03 step 1 EXIT 0 polish tree present, type v11 file present
+08:08:10 step 2 RUN ls -t plans/hq/lane_tldr/Context | head -40 and read OPS-LANE-TLDR.md
+08:08:10 step 2 EXIT 0 latest pair 0801 TLDR (resp in progress), 0754 pair complete; type v11 read
+08:08:20 step 3 RUN read plans/AGENTS.md plans/job_types/AGENTS.md and cat 0801/0754 TLDR+resp
+08:08:20 step 3 EXIT 0 house rules read; previous wake 0801 response not yet filed, not >1 wake missing, proceed
+DECIDE stamp 0805 from scheduled_for 08:05, worker Context-0805, session id generated unique
+08:09:00 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:09:01 step 4 EXIT 0 fresh fetch muse/sz-jobs
+08:09:16 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0805 --side ravi --claim
+08:09:27 step 5 EXIT 0 lane_wake output saved scratch/ctx0805-wake.txt
+08:09:44 step 6 RUN cat history files listed by lane_wake + instance + brief + prompt + sha256sum sources
+08:10:12 step 6 EXIT 0 history read; prompt file changed upstream (single full-frame, no knobs), sha 4fecc1b7 vs instance source sha stale 871ae61c; brief/draft shas also changed
+DECIDE generate verbatim from current prompt file; provenance prompt_sha binds actual prompt file per deliverable check
+08:10:12 step 7 RUN cat existing P11.provenance.txt and P14 provenance for shape; ls instance dir
+08:10:24 step 7 EXIT 0 provenance/submit shape from P14; old P11 BLOCKED evidence present, will be replaced only by new generation
+08:10:24 step 8 RUN media.image_gen prompt verbatim from P11.prompt.txt size 1920x1080
+08:11:29 step 8 EXIT 0 media.image_gen 1920x1080 webp d40f090e-31e3-4033-b3e9-c444e9473342; viewed: single continuous scene, translucent window frame, glowing token row, fine threads reaching back across frame, dimmer token lines around, no readable text/balloons/collage split
+DECIDE attempt 1 meets brief, seal it; no retry, no re-prompt
+08:11:29 step 9 RUN convert webp to P11.png, write provenance + submit note, sha256sum
+08:11:49 step 9 EXIT 0 P11.png 1920x1080 prompt_sha 4fecc1b7 image_sha b71fc6a5 provenance+submit written
+08:11:49 step 10 RUN 3 instance deliverable checks (dims/content/still-ext; provenance jq+record-sha+awk; note container_checks)
+08:12:11 step 10 EXIT 0 checks 3/3 instance deliverables exit 0
+08:12:11 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U12S5P11-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U12S5P11-ravi-PROD/P11.png
+08:12:11 step 11 EXIT 0 seal
+08:12:45 step 12 RUN cat 0754 session logs; write TLDR 20261216-0805.md; run OPS-LANE-TLDR v11 deliverable checks 1+2
+08:13:06 step 12 EXIT 0 TLDR written; OPS-LANE-TLDR checks 2/2 exit 0 (first yaml front-matter split attempt exit 2, fixed split on ^---$ lines, rerun exit 0)
+08:13:06 step 13 RUN python3 plans/context/jobcommit.py TLDR-0805 "Context 0805 PDF-PANEL-IMAGE-U12S5P11 SUBMITTED" --files instance png provenance submit TLDR session-log --author ravi
+08:13:07 step 13 EXIT 0 jobcommit TLDR-0805 queued

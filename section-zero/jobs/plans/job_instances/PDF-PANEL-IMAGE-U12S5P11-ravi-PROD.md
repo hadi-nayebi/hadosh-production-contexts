@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U12S5P11-ravi-PROD
 type_version: 8
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: prompt fix landed upstream, awaiting reactivate
 objective: PANEL-IMAGE production panel P11 image for Unit 12 S5 from DONE PDF-SEG-DRAFT-U12S5-ravi-PROD draft; graduated type, even-unit Ravi scope, mint-ahead tldr0744 (ravi claimable depth 2, Context
   0735/0738 picked-none); CLAIMABLE for lane pick, not a star round, no hand run
@@ -108,8 +108,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T13:12:11+00:00'
+own_minutes: 2.7
 attempts: 1
 writer: Ravi
 reviewer_writer: Ravi
@@ -134,6 +134,9 @@ history:
   evidence); skill collage-split seal BLOCKED route prompt upstream'
 - 2026-12-16T13:04:00+00:00 BLOCKED->HELD prompt fix landed upstream, awaiting reactivate
 - '2026-12-16T13:04:00+00:00 HELD->CLAIMABLE attempt 1: prompt wording comic collage -> single full-frame no sub-panels; knobs clause removed (Context 0754 F1)'
+- 2026-12-16T13:09:27+00:00 CLAIMABLE->CLAIMED by Context-0805
+- 2026-12-16T13:12:11+00:00 CLAIMED->RUNNING
+- 2026-12-16T13:12:11+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U12S5P11-ravi-PROD/P11.png
 held_since: '2026-12-16T13:04:00+00:00'
 paused_minutes: 0.0
 held_count: 1
@@ -145,10 +148,13 @@ attempt_history:
   cause: prompt wording comic collage -> single full-frame no sub-panels; knobs clause removed (Context 0754 F1)
 changes:
 - prompt wording comic collage -> single full-frame no sub-panels; knobs clause removed (Context 0754 F1)
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: Context-0805
+claimed_at: '2026-12-16T13:09:27+00:00'
+kill_at: '2026-12-16T13:19:27+00:00'
 chain_strikes: 0
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U12S5P11-ravi-PROD/P11.png
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
