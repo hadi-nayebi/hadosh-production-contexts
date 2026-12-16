@@ -1,18 +1,20 @@
-# GRADUATED COVERAGE — generated 2026-12-16T19:28:29Z by core/jobs/coverage.py (do not hand-edit)
+# GRADUATED COVERAGE — generated 2026-12-16T21:04:30Z by core/jobs/coverage.py (do not hand-edit)
 
 Hadi 2026-12-16 12:29 (D28): every graduated type's production minted once across both sides, never duplicated; either side claims.
 Owed grows from DONE inputs only. dup = >1 live production instance on one unit of work.
-Production holds (job_types/_plan_jobs/production_holds.json): PDF-PANEL-IMAGE, PDF-SEG-DRAFT, PDF-SEG-IMAGE — unminted work of a held type is owed-after-calibration (C173 hold), not a plain gap; do not mint it until the hold releases.
+Production holds (job_types/_plan_jobs/production_holds.json): PDF-ASSEMBLE, PDF-PANEL-IMAGE, PDF-SEG-DRAFT, PDF-SEG-IMAGE — unminted work of a held type is owed-after-calibration (C173 hold), not a plain gap; do not mint it until the hold releases.
 
 | type | owed | minted | done | gaps | held gaps | dups | production by side |
 |---|---|---|---|---|---|---|---|
-| PDF-SEGMENT | 9 | 9 | 9 | 0 | 0 | 1 | noema 1, ravi 7 |
+| PDF-SEGMENT | 9 | 9 | 9 | 0 | 0 | 0 | ravi 7 |
 | PDF-SEG-CONTEXT | 50 | 50 | 50 | 0 | 0 | 0 | noema 1, pool 1, ravi 45 |
 | PDF-SEG-DRAFT | 50 | 50 | 50 | 0 | 0 | 0 | ravi 48 |
-| PDF-PANEL-IMAGE | 131 | 121 | 121 | 0 | 10 | 1 | noema 33, ravi 80 |
+| PDF-PANEL-IMAGE | 131 | 121 | 121 | 0 | 10 | 0 | noema 32, ravi 80 |
 | PDF-SEG-IMAGE | 50 | 47 | 47 | 0 | 3 | 0 | noema 4, ravi 38 |
+| PDF-ASSEMBLE | 8 | 6 | 6 | 0 | 2 | 0 |  |
 
 ## Notes
+- graduated types (star ledger job_types/_plan_jobs/star_ledger.json, 6 graduated): PDF-SEGMENT, PDF-SEG-CONTEXT, PDF-SEG-DRAFT, PDF-PANEL-IMAGE, PDF-SEG-IMAGE, PDF-ASSEMBLE
 - unit-06: canonical segmentation plans/job_instances/PDF-SEGMENT-U6-noema/segments.json
 - unit-07: canonical segmentation plans/job_instances/PDF-SEGMENT-U7-ravi-R4/segments.json
 - unit-08: canonical segmentation plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json
@@ -25,7 +27,8 @@ Production holds (job_types/_plan_jobs/production_holds.json): PDF-PANEL-IMAGE, 
 
 ## Gaps (0)
 
-## owed-after-calibration (C173 hold) (13)
+## owed-after-calibration (C173 hold) (15)
+- PDF-ASSEMBLE unit-06  (every segment SEG-IMAGE DONE) — owed-after-calibration (C173 hold)
 - PDF-SEG-IMAGE unit-07 S2 (draft DONE) — owed-after-calibration (C173 hold)
 - PDF-PANEL-IMAGE unit-07 S2P3 (draft PDF-SEG-DRAFT-U7S2-ravi-PROD) — owed-after-calibration (C173 hold)
 - PDF-PANEL-IMAGE unit-07 S2P4 (draft PDF-SEG-DRAFT-U7S2-ravi-PROD) — owed-after-calibration (C173 hold)
@@ -39,7 +42,6 @@ Production holds (job_types/_plan_jobs/production_holds.json): PDF-PANEL-IMAGE, 
 - PDF-PANEL-IMAGE unit-07 S4P10 (draft PDF-SEG-DRAFT-U7S4-ravi-PROD) — owed-after-calibration (C173 hold)
 - PDF-PANEL-IMAGE unit-07 S4P11 (draft PDF-SEG-DRAFT-U7S4-ravi-PROD) — owed-after-calibration (C173 hold)
 - PDF-PANEL-IMAGE unit-07 S4P12 (draft PDF-SEG-DRAFT-U7S4-ravi-PROD) — owed-after-calibration (C173 hold)
+- PDF-ASSEMBLE unit-11  (every segment SEG-IMAGE DONE) — owed-after-calibration (C173 hold)
 
-## Duplicates (2)
-- PDF-PANEL-IMAGE unit-06 S1P2: PDF-PANEL-IMAGE-U6S1P2-ravi-PROD (ravi, DONE), PDF-PANEL-IMAGE-U6S1P2-noema-PROD (noema, DONE)
-- PDF-SEGMENT unit-10 : PDF-SEGMENT-U10-ravi-PROD (ravi, DONE), PDF-SEGMENT-U10-noema-PROD (noema, DONE)
+## Duplicates (0)
