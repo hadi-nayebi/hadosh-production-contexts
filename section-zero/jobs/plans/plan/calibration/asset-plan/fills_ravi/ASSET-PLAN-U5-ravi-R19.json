@@ -1,0 +1,61 @@
+{
+ "instance_id": "ASSET-PLAN-U5-ravi-R19",
+ "objective": "ASSET-PLAN v20 test round 19 mint-ahead (sprint 1532: ravi-builder claimable-ahead 1, R17 CLAIMED R18 SUBMITTED, R14 stuck CLAIMED silent since 15:13 kill 15:52): list every asset the FINAL-stamped unit-05 PDF needs, one row per unique asset; CLAIMABLE lane pick, no hand run; Noema copy-mints same input (fills_noema/ASSET-PLAN-U5-noema-R19.json)",
+ "source": [
+  {
+   "path": "plans/context/units/unit-05-APPROVED-v7.pdf",
+   "sha": "ca143188f46419e9f2af2e5b1360f0f61c333402"
+  },
+  {
+   "path": "plans/context/assets/registry.json",
+   "sha": "6d749a9293f2cdcee8b4a08b4045fccea0d5eeea"
+  },
+  {
+   "path": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+   "sha": "5ada5f9b5e8fe9d67f2acdc0adb567dc302fc381"
+  },
+  {
+   "path": "plans/context/STANDARDS.draft.json",
+   "sha": "903f9070b37e40fd317949a1bc73db23c023922d"
+  }
+ ],
+ "scope": {
+  "video": "section-zero",
+  "unit": "unit-05",
+  "segment": "",
+  "scene": "",
+  "beat": ""
+ },
+ "target_files": [
+  "plans/job_instances/ASSET-PLAN-U5-ravi-R19/asset_plan.json",
+  "plans/job_instances/ASSET-PLAN-U5-ravi-R19.md",
+  "plans/hq/inbox_ravi/ASSET-PLAN-U5-ravi-R19-submit.md"
+ ],
+ "target_paths": [],
+ "may_create_paths": [
+  "/unit",
+  "/pdf_sha",
+  "/registry_sha",
+  "/transcript_sha",
+  "/assets",
+  "/panels_walked",
+  "/empty_panels"
+ ],
+ "depends_on_instances": [],
+ "unit_pdf": "plans/context/units/unit-05-APPROVED-v7.pdf",
+ "unit_transcript": "plans/context/units/unit-05/TRANSCRIPT_LOCKED.md",
+ "asset_registry": "plans/context/assets/registry.json",
+ "asset_plan": "plans/job_instances/ASSET-PLAN-U5-ravi-R19/asset_plan.json",
+ "lead_inbox": "inbox_ravi",
+ "unit": "unit-05",
+ "pdf_sha": "cb3f9141f9ea73fb",
+ "registry_sha": "eb9689f4e89f0b8b",
+ "transcript_sha": "aae7dd683e8ba8e6",
+ "pdf_pages": 37,
+ "standards_file": "plans/context/STANDARDS.draft.json",
+ "panels_per_page": 4,
+ "beat_ids": "B049,B050,B051,B052,B053,B054,B055,B056,B059",
+ "side": "ravi",
+ "run_kind": "test",
+ "priority": 6
+}
