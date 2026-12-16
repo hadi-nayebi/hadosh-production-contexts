@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "MAIN-1234a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1058.lock",
+   "hq/inbox_ravi/_alloc/r-1061.lock",
+   "hq/inbox_ravi/r-1061.md",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 12:29/12:33 (r-1058, r-1061) + D29 mutual audit row",
+  "enqueued_at": 1797442437.6292324
+ },
+ {
+  "job_id": "TLDR-1229",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1229-resp.md",
+   "hq/lane_tldr/Context/20261216-1229-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1229 blocked",
+  "enqueued_at": 1797442447.392338
+ },
+ {
+  "job_id": "SYNC-MERGE-1235",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1235",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1232__testb__1232.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 21 drifted text files"
+ }
+]
