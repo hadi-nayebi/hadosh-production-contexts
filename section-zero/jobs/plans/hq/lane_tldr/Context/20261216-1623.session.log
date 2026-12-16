@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261216-1623-0c64d6b9
+16:23:31 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+16:23:32 step 1 EXIT 0 fresh fetch muse/sz-jobs
+16:23:38 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1623 --side ravi --claim
+16:23:51 step 2 EXIT 4 lane_wake output saved scratch/ctx1623-wake.txt
+16:24:06 DECIDE picked none: lane_wake exit 4, all 19 candidates side noema != ravi, previous 1620 has paired resp
+16:24:06 step 3 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1623.md
+16:24:06 step 3 EXIT 0 TLDR written
+16:24:12 step 4 RUN python3 TLDR deliverable-1 check from OPS-LANE-TLDR v11 on 20261216-1623.md
+16:24:12 step 4 EXIT 1 TLDR deliverable-1 check
+16:24:21 step 5 RUN python3 TLDR deliverable-1 check (yaml-parse retry after extractor fault)
+16:24:21 step 5 EXIT 1 TLDR deliverable-1 check
+16:24:27 step 6 RUN python3 TLDR deliverable-1 check (line-delimiter parse retry)
+16:24:28 step 6 EXIT 0 TLDR deliverable-1 check
+16:24:35 step 7 RUN python3 plans/context/jobcommit.py TLDR-1623 "Context 1623 lane TLDR picked none" --files plans/hq/lane_tldr/Context/20261216-1623.md plans/hq/lane_tldr/Context/20261216-1623.session.log --author ravi
+16:24:36 step 7 EXIT 0 jobcommit TLDR-1623 queued

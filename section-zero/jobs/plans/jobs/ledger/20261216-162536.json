@@ -1,0 +1,97 @@
+[
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "TLDR-1623",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1623-resp.md",
+   "hq/lane_tldr/Context/20261216-1623-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1623.md",
+   "hq/lane_tldr/Context/20261216-1623.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1623 lane TLDR picked none"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1623",
+  "enqueued_at": 1797456276.1685262
+ },
+ {
+  "job_id": "TLDR-P1623",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1623.md",
+   "hq/lane_tldr/Production/20261216-1623.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1623 picked none exit4",
+  "enqueued_at": 1797456280.7724652
+ },
+ {
+  "job_id": "MAIN-1626s",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1193.lock",
+   "hq/inbox_ravi/r-1193.md",
+   "plan/DESIGN_LOG.md",
+   "plan/calibration/panel-image/STANDARD_THREE_AXES.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D40 PDF panel single generated image",
+  "enqueued_at": 1797456297.0348628
+ },
+ {
+  "job_id": "TLDR-B1622",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-FRESH-CHECK-U8-ravi-R1-V11-submit.md",
+   "hq/lane_tldr/TestB/20261216-1622.md",
+   "hq/lane_tldr/TestB/20261216-1622.session.log",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R1-V11.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R1-V11/fresh_check_95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R1-V11/fresh_status_95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3.json"
+  ],
+  "deletes": [],
+  "lines_added": 149,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1622 PDF-FRESH-CHECK-U8-ravi-R1-V11 submitted done 0.776",
+  "enqueued_at": 1797456306.9362078
+ }
+]

@@ -30,3 +30,9 @@ Does PANEL-IMAGE own the background plate only, with a separate compositing type
 - So at the PDF layer (PANEL-IMAGE, SEG-IMAGE) judge: COMPOSITION/direction, and EXTRACTABILITY (each object clear, separable, at a usable angle/light, so it can be cut out and recreated). Object drift between PDF panels is NOT a PDF fail.
 - ARRANGEMENT/OVERLAY consistency and AESTHETIC COHESION (overlay matches plate perspective/light/shadow) are judged at the asset-compositing layer.
 - U4S1 CAL is to be re-scored on PDF-layer axes before the PANEL-IMAGE hold decision.
+
+## D40 PDF PANEL = ONE GENERATED IMAGE (Hadi 2026-12-16 16:24) — supersedes "composite architecture" above for the PDF layer
+- Each PDF panel's art is ONE generated image: aesthetically clean, stable look. Text, notes, labels, readouts are overlaid on top in the approved composition style. No collage of screenshots/overlaid images as panel art.
+- PDF layer is judged on COMPOSITION (vs approved pages) + AESTHETIC QUALITY. Panel-to-panel inconsistency is minimized by prompting, not fixed in the PDF.
+- ASSET layer core responsibility: read the PDF, flag what is still inconsistent, decide what is made independently (background once; objects for consistency or motion), create, composite back via JSON.
+- Approved U1-U5 may have their panel art re-made as single generated images with the same composition and look, pulled back to ~80 for Hadi re-stamp. Pilot one page first.

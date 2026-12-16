@@ -1,0 +1,22 @@
+session_id: testb-1622-w-e56bbaea
+16:22:56 step 1 RUN read OPS-LANE-TLDR v11 + prev 1619 TLDR/resp (paired)
+16:22:56 step 1 EXIT 0 prev resp present
+16:22:56 step 2 RUN git fetch muse/sz-jobs
+16:22:58 step 2 EXIT 0 fresh git fetched
+16:22:58 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1622 --side ravi --claim
+16:23:19 step 3 EXIT 0 claimed PDF-FRESH-CHECK-U8-ravi-R1-V11
+16:23:19 step 4 RUN read instance + type + history key files + _later
+16:23:25 step 4 EXIT 0 instance v11 claimed_by TestB-1622, prev BLOCKED page-contract noted
+16:23:25 step 5 RUN sha256 sources + panel_map/segments/record + transcript head
+16:23:30 step 5 EXIT 0 all 6 pinned shas match, 15 panels, 5 pages expected
+16:23:30 step 6 RUN pdftoppm -r 100 render all pages to scratch
+16:24:20 step 6 EXIT 0 rendered 5 pages, viewed all
+16:24:20 DECIDE panel pages cover+2x2: P1-P4 p2 P5-P8 p3 P9-P12 p4 P13-P15 p5 (v11 layout, not segment index - prev BLOCKED cause)
+16:24:20 step 7 RUN write fresh_check + fresh_status + submit note via python
+16:24:25 step 7 EXIT 0 done 0.776 off 17
+16:24:25 step 8 RUN four deliverable checks from instance front matter
+16:24:45 step 8 EXIT 0 checks 4/4 PASS
+16:24:45 step 9 RUN jobs.py seal PDF-FRESH-CHECK-U8-ravi-R1-V11
+16:25:00 step 9 EXIT 0 sealed SUBMITTED own 1.6
+16:25:00 step 10 RUN write TLDR 20261216-1622.md + jobcommit TLDR-B1622
+16:25:06 step 10 EXIT 0 TLDR written, committing
