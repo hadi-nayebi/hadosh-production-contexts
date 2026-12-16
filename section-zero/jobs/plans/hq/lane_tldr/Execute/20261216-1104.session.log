@@ -1,0 +1,13 @@
+session_id: worker-1104-7ce58baf54d748a4
+RUN sync copy base lane-execute-1055 + refresh compare 543572d49e89..701043b2a13c exit 0; syncset five files present
+RUN read fresh OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes.noema.yaml Execute=builder exit 0
+DECIDE previous 1055 resp missing one wake only, not >1, proceed to pick; note in actions
+RUN lane_wake --lane Execute --worker Execute-1104 --side noema --claim exit 6 picked PDF-SEG-IMAGE-U11S2-noema-PROD claim-commit path refusal
+BLOCKED claim-commit jobcommit path missing plans/ prefix, guarded push claim before work
+RUN guarded claim push exit 0 commit 24250c224d8d readback ok guard matched
+RUN history.py PDF-SEG-IMAGE-U11S2 exit 0; read U8S6/U8S5 instances, TestB 1052/1055 pair, _later, skill sha matches pin
+RUN verify source git hash-objects draft/P4/P5/P6/transcript/standards all match mint pins exit 0
+DECIDE bold keyword only per skill: dictionary/other words/equation/added up/Millions/all at once; lettering verbatim otherwise
+RUN build pages.json + submit note, provenance prompt_sha/image_sha binding asserted exit 0
+RUN 4 instance deliverable checks verbatim exit 0 each
+RUN jobs.py seal PDF-SEG-IMAGE-U11S2-noema-PROD exit 0 SUBMITTED own 1.8
