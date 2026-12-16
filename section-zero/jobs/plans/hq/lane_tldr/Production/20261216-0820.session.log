@@ -1,0 +1,18 @@
+session_id: prod-20261216-0820-95420d4c
+08:18:17 step 1 RUN git fetch repo muse/sz-jobs + check prev 0814 resp + read OPS-LANE-TLDR v11
+08:18:20 step 1 EXIT 0 prev 0814 resp present, fresh head 9f4f5c017 fetched
+08:18:55 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0820 --side ravi --run-kind production --claim
+08:19:02 step 2 EXIT 0 CLAIMED PDF-SEG-IMAGE-U12S4-ravi-PROD INJECTED history(3 lines) skill(PDF-SEG-IMAGE@f563cd7b8411)
+08:19:10 step 3 RUN cat instance + draft.json + history files heads + example pages.json + provenance
+08:19:20 step 3 EXIT 0 instance draft history read, P10 2 balloons axis []
+08:19:30 DECIDE bold attention/Attention Is All You Need, axis [] P10, silent none, 1 page ppp4
+08:19:38 step 4 RUN verify source shas + build pages.json + submit note via python
+08:19:38 step 4 EXIT 0 pages.json + submit note built, 4 source shas verified, prompt/image sha match provenance
+08:19:46 step 5 RUN instance deliverable checks 1-4 verbatim from front matter
+08:19:48 step 5 EXIT 0 checks 1-4 all exit 0
+08:19:55 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U12S4-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U12S4-ravi-PROD/pages.json
+08:19:55 step 6 EXIT 0 sealed SUBMITTED claimed_by Production-0820
+08:20:05 step 7 RUN write TLDR + session log + OPS-LANE-TLDR v11 deliverable checks
+08:20:10 step 7 EXIT 0 TLDR written, OPS checks run (see TLDR count)
+08:20:15 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0820 Production-0820-U12S4 --files instance pages submit tldr log --author ravi
+08:20:20 step 8 EXIT 0 jobcommit queued TLDR-P0820

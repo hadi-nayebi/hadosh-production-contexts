@@ -1,0 +1,40 @@
+{
+  "segment": "S4",
+  "panel_ids": [
+    "P10"
+  ],
+  "panel_count": 1,
+  "panel_images": [
+    {
+      "panel_id": "P10",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S4P10-ravi-PROD/P10.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S4P10-ravi-PROD/P10.provenance.txt",
+      "prompt_sha": "eac87d65543230a0333372d1689d37552107a52dc0e200be5752e3b6f50153d1",
+      "image_sha": "8492743ebff0347256bd64ba9392f0df365484cd24342ff6bcbe257ba0efc11c"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P10"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P10",
+          "lettering": "This looking back is called **attention**."
+        },
+        {
+          "panel_id": "P10",
+          "lettering": "Google's 2017 paper put it right in the title: **Attention Is All You Need**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P10",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}
