@@ -77,9 +77,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U6S1P1-ravi-R1
 type_version: 8
-lifecycle: HELD
-held_on: plans/job_instances/PDF-SEG-DRAFT-U6S1-ravi-R3/briefs/P1.prompt.txt named by draft panels[P1].prompt_file and brief token but file does not exist; no stable prompt to generate from or sha-pin (producer
-  edge defect)
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'Job 4 round 1 (star 1 attempt) on PDF-PANEL-IMAGE v8: panel P1 image for Unit 6 S1 from DONE PDF-SEG-DRAFT-U6S1-ravi-R3 draft, same canonical input Noema mints; Ravi side, Context side chat
   worker'
 source:
@@ -118,6 +117,7 @@ held_since: '2026-12-16T03:26:22+00:00'
 held_count: 1
 history:
 - 2026-12-16T03:26:22+00:00 PLANNED->HELD minted
+- 2026-12-16T03:37:42+00:00 HELD->CLAIMABLE inputs ready
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

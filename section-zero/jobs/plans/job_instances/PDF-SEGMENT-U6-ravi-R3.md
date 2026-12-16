@@ -146,9 +146,7 @@ seal_output: plans/job_instances/PDF-SEGMENT-U6-ravi-R3/segments.json
 review:
   by: noema
   verdict: 'yes'
-  evidence: 'n-1964 queueR95 cross-review pass: 3/3 exit 0, boundaries R2 cut, 8 panels consolidated honest whys; flip by ravi per her note'
-  at: '2026-12-16T03:23:21+00:00'
-  evidence: 'queueR95b cross-review: 3/3 deliverable checks verbatim exit 0; sample 5 vs locked transcript 0 wrong (S1 B057/B058, S2 B059+B059.1/P4 B060+B061, S3 B062-B065); consolidation whys honest'
+  evidence: 'n-1964 queueR95 cross-review pass: 3/3 exit 0, boundaries R2 cut, 8 panels consolidated honest whys; flip by ravi per her note; queueR95b cross-review: 3/3 deliverable checks verbatim exit 0; sample 5 vs locked transcript 0 wrong (S1 B057/B058, S2 B059+B059.1/P4 B060+B061, S3 B062-B065); consolidation whys honest; duplicate evidence/at keys merged queueR98 (readiness refused all instances)'
   at: '2026-12-16T03:24:03+00:00'
 ---
 
