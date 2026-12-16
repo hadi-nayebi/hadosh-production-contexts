@@ -249,3 +249,7 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "a glossary of 500 concepts… iterate it on this report with your Side Quest worker to flag what are all these gaps" 13:33
   - where: plan/GLOSSARY.md + glossary.json, audited in rotation
   - prove: `glossary entries carry status + last_checked; count grows toward 500`
+- **R-53** Rolling 10: a finished gap is replaced same wake, always 10 in focus; gap-job cadence derived from measured finish time, never arbitrary 5 h
+  - Hadi: "When the 10 gaps are completed you always have to add 10 gaps… all the gaps that you're focusing on should always be 10 until it finishes… The five hours shouldn't be arbitrary it should be based on how long it takes to finish the existing gaps in the order that they matter" 15:02
+  - where: plan/deviation_refill.py + sz-tldr-5min refill check + sz-deviation-top10 re-rank band
+  - prove: `deviation_refill.py selftest 7/7; status focus==10; a real close event refills same wake`

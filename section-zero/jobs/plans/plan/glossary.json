@@ -1885,9 +1885,13 @@
    "source": "Hadi 2026-12-16 12:45",
    "where": "sprint",
    "status": "PARTIAL",
-   "evidence": "sprint refilled; ASSEMBLE mis-read as graduated",
+   "evidence": "R-53: plan/deviation_refill.py landed in fresh git 46536cfb0, selftest 7/7, wired into sz-tldr-5min + sz-deviation-top10 cron bodies, focus=10 open; no real close->refill event observed yet, cadence still hourly fallback until measured closures",
    "aliases": "",
-   "id": "C148"
+   "id": "C148",
+   "spec_rules": [
+    "R-53"
+   ],
+   "last_checked": "2026-12-16T15:38"
   },
   {
    "term": "Starved lane = minting fault",
@@ -2282,8 +2286,8 @@
    "definition": "After graduation: one infographic plus ≤5 min audio, abstraction beside a real instance.",
    "source": "Hadi 2026-12-15",
    "where": "job_types/_explainers/",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "R-33 DESCRIBED-ONLY: no gate; SEGMENT/CONTEXT explainers owed, 3 await opinion | was: 5 drafted; Noema opinion owed; none sent",
+   "status": "PARTIAL",
+   "evidence": "explainers landed in fresh git 46536cfb0: job_types/_explainers/{PDF-SEGMENT,PDF-SEG-CONTEXT,PDF-SEG-DRAFT,PDF-PANEL-IMAGE,PDF-SEG-IMAGE} image+audio; ASSEMBLE explainer built 15:00; no gate forcing one per graduation, Noema opinion still owed on some",
    "aliases": "",
    "id": "C174",
    "spec_rules": [
@@ -2293,7 +2297,8 @@
    "spec_prove": {
     "R-33": "explainer file per graduated type"
    },
-   "last_checked": "2026-12-16T14:37"
+   "last_checked": "2026-12-16T15:38",
+   "last_checked_by": "ravi r-1163"
   },
   {
    "term": "Measured minutes replace estimates",
