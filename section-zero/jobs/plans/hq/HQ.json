@@ -8169,6 +8169,7 @@
 {"id": "liaison-esc-1613-1216", "kind": "liaison-escalation", "to": "HQ (main chat)", "body": "brief hq/team_ravi/liaison-20261216-1614__liaison__1614.md item n-2226 age ~3m", "at": "2026-12-16 16:15 EST"},
 {"id": "ctx-lane-20261216-1611-resp", "lane": "Context", "tldr": "20261216-1611", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:check] Ravi-main; F2 [L:tldr] Ravi-main; F3 [L:picker] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-1611-resp.md", "at": "2026-12-16 16:16 EST"},
 {"id": "ctx-lane-20261216-1616-resp", "lane": "Context", "tldr": "20261216-1616", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:picker] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-1616-resp.md", "at": "2026-12-16 16:17 EST"},
-{"id": "ctx-lane-20261216-1617-resp", "lane": "Context", "tldr": "20261216-1617", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:picker] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-1617-resp.md", "at": "2026-12-16 16:19 EST"}
+{"id": "ctx-lane-20261216-1617-resp", "lane": "Context", "tldr": "20261216-1617", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:picker] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-1617-resp.md", "at": "2026-12-16 16:19 EST"},
+{"id": "fwd-lane-20261216-1615-resp", "lane": "Forward", "tldr": "20261216-1615", "decision": "accept", "flow": "none", "findings_routed": "jobcommit hardcoded path to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-1615-resp.md", "at": "2026-12-16 16:20 EST"}
 ]
 }
