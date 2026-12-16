@@ -1,0 +1,10 @@
+session_id: fwd1851-0e0ed4b3ff654096
+RUN sync diff-first fetch 12 <50 exit 0 head 040ca2add31feb0cef2f7355ab4d827b3090b787
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read 1845 TLDR + 1845-resp exit 0 resp debt zero full-tree unclosed []
+RUN sync-set verify all present exit 0
+RUN claimable scan 4 all reviewer-lane 0 side:noema builder exit 0
+RUN lane_wake --lane Forward --worker Forward-1851 --side noema --claim SZ_HEAD_SHA=040ca2add31f... exit 3 NONE claimable killed none
+DECIDE picked none, land TLDR+log in one gh_batch commit, leads mint builder ahead
+SKIP reviewer-lane and side:ravi CLAIMABLE copies never picked; reviewer review-instead list not Forward builder work
+RUN deliverable check verbatim (see TLDR checks line) exit 0 before commit
