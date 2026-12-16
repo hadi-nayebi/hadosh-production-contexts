@@ -1,0 +1,11 @@
+session_id: forward-25e7c77d353a419d
+RUN sync.py muse/sz-jobs head 7801b45e6b0610b9973b101cbc629d0ad28988d7 fetch 45 changed-only exit 0; sync-set 5/5 present
+RUN read OPS-LANE-TLDR v10 / OPS-LANE-RESPOND v9 / lanes.noema.yaml Forward=builder max_claimed 1 exit 0
+DECIDE previous 0448 unanswered one wake, 0445 resp landed, claim allowed
+RUN lane_wake.py --lane Forward --worker Forward-0451 --side noema --claim exit 0 CLAIMED PDF-SEG-IMAGE-U6S1-noema-R4 kill 10:12:06Z skill pin f563cd7b8411
+RUN read HISTORY + named files (U9S1 ravi/noema R3, TestB 0407 log, 0422 TLDR+resp, _later/PDF-SEG-IMAGE) exit 0
+BLOCKED step 2 lettering axis_labels: draft panels P1/P2 missing axis_labels key (null) vs type-required []
+RUN build pages.json per type + 4 deliverable checks verbatim: panels_placed 0 page_count 0 lettering 1 (final axis_labels jq false) hq_note 0
+DECIDE seal BLOCKED identical to ravi twin, partial pages/submit local only not merged, never labels null
+RUN jobs.py state PDF-SEG-IMAGE-U6S1-noema-R4 BLOCKED --note axis_labels exit 0
+SKIP team post/HQ/voice/resp — agent layer actions only
