@@ -1,6 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T19:47:09Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T19:48:24Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 429: BLOCKED 2, CLAIMABLE 11, CLAIMED 1, DONE 372, HELD 15, INVALIDATED 18, KILLED 2, REJECTED 6, SUBMITTED 2. Claimable now 11 (noema/test 6, ravi/test 5); awaiting cross-review 2.
+Instances 429: BLOCKED 2, CLAIMABLE 11, CLAIMED 4, DONE 373, HELD 15, INVALIDATED 18, REJECTED 6. Claimable now 11 (noema/test 6, ravi/test 5); awaiting cross-review 0.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-PLAN, PDF-FRESH-CHECK, PDF-LEGIBILITY, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
@@ -9,20 +9,22 @@ CLAIMABLE-AHEAD PER LANE: ravi-builder 3, ravi-reviewer 4, noema-builder 6, noem
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-PLAN v20 stars 3/5 post-star versions [20] | CLAIMABLE 5, CLAIMED 1, DONE 13, KILLED 1, SUBMITTED 1
+- ASSET-PLAN v20 stars 3/5 post-star versions [20] | CLAIMABLE 5, CLAIMED 3, DONE 13
   - ASSET-PLAN-U1-noema-R7 CLAIMED
-  - ASSET-PLAN-U1-ravi-R11 SUBMITTED
+  - ASSET-PLAN-U1-ravi-R11 CLAIMED
   - ASSET-PLAN-U2-noema-R6 CLAIMABLE
   - ASSET-PLAN-U2-ravi-R12 CLAIMABLE
   - ASSET-PLAN-U3-noema-R8 CLAIMABLE
   - ASSET-PLAN-U4-noema-R5 CLAIMABLE
   - ASSET-PLAN-U4-noema-R9 CLAIMABLE
+  - ASSET-PLAN-U5-noema-R4 CLAIMED
 - OPS-LANE-RESPOND v10 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
 - PDF-FRESH-CHECK v10 stars 0/5 post-star versions [10] | BLOCKED 2, CLAIMABLE 2
   - PDF-FRESH-CHECK-U10-ravi-R2-R CLAIMABLE
   - PDF-FRESH-CHECK-U8-ravi-R1-R CLAIMABLE
-- PDF-LEGIBILITY v13 stars 0/5 post-star versions [9, 10, 11, 12, 13] | CLAIMABLE 4, DONE 11, HELD 2, INVALIDATED 5, KILLED 1
+- PDF-LEGIBILITY v13 stars 0/5 post-star versions [9, 10, 11, 12, 13] | CLAIMABLE 4, CLAIMED 1, DONE 11, HELD 2, INVALIDATED 5
+  - PDF-LEGIBILITY-U1-noema-CAL1 CLAIMED
   - PDF-LEGIBILITY-U12-noema-R4C CLAIMABLE
   - PDF-LEGIBILITY-U12-ravi-R4V11 HELD held_on superseded by PDF-LEGIBILITY-U12-ravi-R4C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
   - PDF-LEGIBILITY-U14-ravi-R3V11 HELD held_on superseded by PDF-LEGIBILITY-U14-ravi-R3C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
