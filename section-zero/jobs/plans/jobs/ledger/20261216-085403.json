@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "TLDR-B0848",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U8S5P10-ravi-PROD-submit.md",
+   "hq/lane_tldr/TestB/20261216-0848.md",
+   "hq/lane_tldr/TestB/20261216-0848.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U8S5P10-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U8S5P10-ravi-PROD/P10.png",
+   "job_instances/PDF-PANEL-IMAGE-U8S5P10-ravi-PROD/P10.provenance.txt",
+   "jobs/ctx/TLDR-B0848.md"
+  ],
+  "deletes": [],
+  "lines_added": 95,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0848 PDF-PANEL-IMAGE-U8S5P10-ravi-PROD submitted P10",
+  "enqueued_at": 1797429183.4282048
+ },
+ {
+  "job_id": "SWEEP-0854",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-0850__testb__0850.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]

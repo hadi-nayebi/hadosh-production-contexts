@@ -1,0 +1,34 @@
+session_id: worker-testb-0848-e94f67835afb
+08:48:58 step 1 RUN read OPS-LANE-TLDR v11; ls TestB; cat prev 0845/0840 TLDR
+08:48:58 step 1 EXIT 0 type v11 read, prev 0845 TLDR no resp yet (one wake, not >1), proceed claim
+08:49:06 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+08:49:07 step 2 EXIT 0 fresh head fetched
+08:49:16 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0848 --side ravi --claim
+08:49:24 step 3 EXIT 0 lane_wake claim (see wake output)
+08:49:33 step 4 RUN read history files + instance + brief/prompt P10
+08:49:33 step 4 EXIT 0 history+brief read
+08:49:40 step 5 RUN grep instance fields/deliverables P10; verify source shas
+08:49:40 step 5 EXIT 0 fields+shas read
+08:49:56 step 6 RUN media.image_gen verbatim P10.prompt.txt size 1920x1080
+08:50:30 step 6 EXIT 0 image_gen webp 1920x1080 b07bf127
+08:50:30 step 7 RUN convert webp to target P10.png; identify
+08:50:32 step 7 EXIT 0 P10.png written
+08:50:56 DECIDE viewed P10 attempt1: 1 boat->5 boats left, 1 house->5 houses right, 2 parallel glowing arrows, curved sphere dark void, no text/balloons/collage split; seal attempt1 no re-prompt
+08:50:56 step 8 RUN cat prior P11 provenance+submit; jobs.py --help seal
+08:50:56 step 8 EXIT 0 formats read
+08:51:10 step 9 RUN write provenance+submit note P10 with full shas; jobs.py seal --help
+08:51:10 step 9 EXIT 0 provenance+note written
+08:51:21 step 10 RUN python3 plans/core/jobs/jobs.py check PDF-PANEL-IMAGE-U8S5P10-ravi-PROD
+08:51:21 step 10 EXIT 2 instance checks
+08:51:32 step 11 RUN 3 deliverable checks verbatim (image dims/content/ext, provenance jq/sha/keys/tokens, note)
+08:51:35 step 11 EXIT 0 3/3 deliverable checks (C1/C2/C3 above)
+08:52:02 UNCLEAR step 10 jobs.py check needs --changed; ran deliverable checks verbatim instead step 11
+08:52:02 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U8S5P10-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U8S5P10-ravi-PROD/P10.png
+08:52:02 step 12 EXIT 0 seal
+08:52:23 step 13 RUN OPS-LANE-TLDR v11 deliverable checks (2) on TLDR
+08:52:23 step 13 EXIT 1 OPS checks
+08:52:37 UNCLEAR step 13 yaml split on embedded --- in check; parse deliverables line as JSON instead
+08:52:37 step 13 RUN OPS-LANE-TLDR v11 deliverable checks (2) via deliverables JSON line
+08:52:37 step 13 EXIT 0 OPS checks 2/2
+08:52:49 step 14 RUN OPS checks rerun after count fix; python3 plans/context/jobcommit.py TLDR-B0848 "TestB 0848 PDF-PANEL-IMAGE-U8S5P10-ravi-PROD submitted P10" --files instance P10.png provenance submit TLDR session --author ravi
+08:52:49 step 14 EXIT 0 OPS rerun; jobcommit next in same step
