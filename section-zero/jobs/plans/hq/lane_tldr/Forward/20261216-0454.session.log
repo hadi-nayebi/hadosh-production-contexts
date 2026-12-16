@@ -1,0 +1,15 @@
+session_id: forward-a510eb99d38c073f
+RUN sync head 9f53d80152546b452df39f3a225580d6b5a038ab fetch 5 exit 0; extra five sync-set files present; types OPS-LANE-TLDR v10 OPS-LANE-RESPOND v9; lanes Forward builder max_claimed 1; prev 0451 unanswered one wake, 0448 resp landed
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v9 + lanes.noema.yaml Forward=builder max_claimed 1 + prev Forward 0451 TLDR (unanswered, one wake) + 0448 resp landed exit 0
+DECIDE types match v10/v9; 0451 unanswered one wake only, claim allowed; claiming stops next wake if 0451+0454 both unanswered
+RUN lane_wake.py --lane Forward --worker Forward-0454 --side noema --claim exit 0 CLAIMED PDF-SEG-CONTEXT-U13S1-noema-PROD kill_at 2026-12-16T10:14:44+00:00 injected history(1 lines) standards(transcript,visual) skill(PDF-SEG-CONTEXT@f3229ad058d4) type(PDF-SEG-CONTEXT@v12); killed none, unlocked 2 side:ravi locally, blocked own PDF-SEG-IMAGE-U6S1-noema-R4
+SKIP picker-unlocked side:ravi PDF-SEG-CONTEXT-U11S2-ravi-PROD + PDF-SEG-DRAFT-U11S1-ravi-PROD transitions not committed by worker (ravi picker recomputes), never pick side:ravi
+RUN read HISTORY files + instance + segments.json + unit-13 TRANSCRIPT_LOCKED + _later/PDF-SEG-CONTEXT.md exit 0; depends_on PDF-SEGMENT-U13-ravi-PROD lifecycle DONE
+DECIDE pack shape follows U11S1 PROD pack; claims verbatim/close paraphrase only per _later embellishment lesson; cite all claims at sync head 9f53d80152546b452df39f3a225580d6b5a038ab where source blobs match pinned shas
+RUN write context_pack.md + submit note exit 0
+RUN provision local gitroot objects from API tree (trees+blobs match pinned shas, head commit object reconstructed exact) exit 0; SZ_GIT_ROOT=gitroot for cite resolution, --root . not a repo in sync tree
+RUN instance deliverable checks verbatim x2 exit 0 0 (pdf_checks context PASS + Purpose count 1; container_checks note PASS)
+RUN jobs.py seal PDF-SEG-CONTEXT-U13S1-noema-PROD --output context_pack.md exit 0 SUBMITTED claimed 2026-12-16T09:54:44+00:00 submitted 2026-12-16T09:56:30+00:00 own 1.8 min skill_sha pin f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51 intact
+RUN write TLDR 20261216-0454 + session log exit 0
+RUN OPS-LANE-TLDR v10 deliverable checks report_file plans/hq/lane_tldr/Forward/20261216-0454.md lane Forward
+RUN commit instance+context_pack+submit note+TLDR+session log one batch then read back at remote head byte-identical

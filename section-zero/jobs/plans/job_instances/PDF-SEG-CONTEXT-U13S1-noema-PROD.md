@@ -72,7 +72,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S1-noema-PROD
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: PDF-SEG-CONTEXT context pack unit-13 S1 (beats B103 B103.1 B103.2) from graduated PDF-SEGMENT U13 production output PDF-SEGMENT-U13-ravi-PROD; production run, odd unit Noema scope (r-988/n-2084),
   one run side-chat review; output kept as real draft, not shown to Hadi before Unit 6 stamped
@@ -100,10 +100,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Forward-0454
+claimed_at: '2026-12-16T09:54:44+00:00'
+done_at: '2026-12-16T09:56:30+00:00'
+own_minutes: 1.8
 attempts: 0
 writer: Noema
 reviewer_writer: Noema
@@ -113,7 +113,13 @@ run_kind: production
 history:
 - 2026-12-16T09:49:42+00:00 PLANNED->PENDING minted
 - 2026-12-16T09:49:45+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T09:54:44+00:00 CLAIMABLE->CLAIMED by Forward-0454
+- 2026-12-16T09:56:30+00:00 CLAIMED->RUNNING
+- 2026-12-16T09:56:30+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-0454/repo/section-zero/jobs/context_pack.md
+kill_at: '2026-12-16T10:14:44+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: f3229ad058d438069458475f7cd86f74be709f92bc3f9d1b5493740948ad2a51
+seal_output: /home/hatch/workspace/forward-20261216-0454/repo/section-zero/jobs/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
