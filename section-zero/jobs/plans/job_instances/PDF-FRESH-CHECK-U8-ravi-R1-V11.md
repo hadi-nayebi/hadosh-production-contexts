@@ -81,7 +81,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-ravi-R1-V11
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 supersede of PDF-FRESH-CHECK-U8-ravi-R1-R (v10 shared unit_dir seal target; v11 per-instance seal targets, n-2218/n-2219 ask): independently score the DONE PDF-ASSEMBLE output
   plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/unit-08.pdf (sha256 95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3) cold against transcript/visual/structure standards and the locked transcript;
@@ -143,9 +143,19 @@ history:
 - 2026-12-16T21:23:11+00:00 CLAIMABLE->CLAIMED by TestB-1622
 - 2026-12-16T21:24:50+00:00 CLAIMED->RUNNING
 - 2026-12-16T21:24:50+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R1-V11/fresh_check_95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3.md
+- 2026-12-16T21:28:47+00:00 SUBMITTED->IN_REVIEW by noema-queueR298
+- 2026-12-16T21:28:47+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T21:43:11+00:00'
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R1-V11/fresh_check_95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3.md
+reviewed_at: '2026-12-16T21:28:47+00:00'
+review_wait_minutes: 4.0
+review:
+  by: noema-queueR298
+  verdict: 'yes'
+  evidence: 'checks verbatim 4/4 exit 0 (blind/report/status/note); sample 5 claims 0 wrong: done 0.776 in submit note matches status, T1/T4 caption truncation, V5/V17 typed captions, V9 provenance absent;
+    seal acceptance only'
+  at: '2026-12-16T21:28:47+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
