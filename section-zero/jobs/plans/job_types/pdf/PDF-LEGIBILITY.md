@@ -3,7 +3,7 @@ type_id: PDF-LEGIBILITY
 title: "Legibility proof phone size"
 group: pdf
 subgroup: review
-version: 7
+version: 8
 status: draft-for-review
 kind: atomic
 children: []
@@ -16,7 +16,7 @@ do_not_pick_when: "held_on input missing, frozen span, maker would review own wo
 filter_tags: [pdf, forward, transcript-or-pdf-ready]
 side_chats: [builder, reviewer]
 inputs: ["PDF-ASSEMBLE instance DONE at sha + its record_file (pdf_sha pin, read in pdf_binding v7)", "PDF-SEG-IMAGE pages_files DONE at shas (panel_ids minted from pages[].panel_ids, segment-qualified)"]
-output: "legibility checklist naming every panel pass or fail with rule and fix type, bound to the PDF-ASSEMBLE record pdf_sha pin; submit note carries fail_count and verdict bound to the checklist for the consumer gate (v7 r7-2)"
+output: "legibility checklist naming every panel pass or fail with rule and fix type, bound to the PDF-ASSEMBLE record pdf_sha pin; submit note carries fail_count and verdict bound to the checklist for the consumer gate (v7 r7-2); ab_role none (v8, r8-1): never creates a variant, judges only the current PDF named by the record pdf_sha pin, and its verdict binds that pdf_sha only — a variant PDF is judged by its own instance minted against that variant record, never by this base verdict"
 estimated_minutes: 5
 size_bucket: 5
 kill_at_minutes: 10
@@ -30,6 +30,8 @@ compartment: unit
 info_flow: "transcript->PDF"
 deliverables: [{"kind": "checklist", "path": "<checklist_file>", "check": "jq -e --arg sha <pdf_sha> --argjson ids <panel_ids> --arg maker <maker_run> --argjson rules <rule_ids> --argjson fixids <fix_type_ids> --argjson chain <chain_makers> '.pdf_sha==$sha and (.reader_run|type==\"string\" and length>0) and .reader_run!=$maker and (.reader_run as $rr|(($chain|index($rr))==null)) and ($ids|length)>0 and ($ids|unique|length)==($ids|length) and ([.panels[].panel_id]|sort)==($ids|sort) and (.render_width_px|type==\"number\" and .>=360 and .<=430) and ([.panels[]|select(.verdict!=\"pass\" and .verdict!=\"fail\")]|length==0) and ([.panels[]|select((.rule|type)!=\"string\" or (.rule as $r|($rules|index($r))==null))]|length==0) and ([.panels[]|select(.verdict==\"fail\")|select((.fix_type|type)!=\"string\" or (.fix_type as $f|($fixids|index($f))==null))]|length==0)' <checklist_file>"}, {"kind": "pdf_binding", "path": "<pdf_file>", "check": "test \"$(sha256sum <pdf_file> | cut -d' ' -f1)\" = \"<pdf_sha>\" && python3 plans/core/jobs/asset_checks.py record-sha-full <record_file> pdf_sha <pdf_file>"}, {"kind": "render_width", "path": "<render_file>", "check": "python3 -c \"import struct,sys; d=open('<render_file>','rb').read(24); assert d[:8]==bytes([137,80,78,71,13,10,26,10]); w=struct.unpack('>I',d[16:20])[0]; assert 360<=w<=430, w; print(w)\""}, {"kind": "hq_note", "path": "plans/hq/<lead_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/<lead_inbox>/<instance_id>-submit.md --instance <instance_id> --keys result,fail_count,verdict && python3 -c \"import json,re,sys; c=json.load(open('<checklist_file>')); n=open('plans/hq/<lead_inbox>/<instance_id>-submit.md').read(); f=sum(1 for p in c['panels'] if p['verdict']=='fail'); m=dict(re.findall(r'^(fail_count|verdict):\\s*(\\S+)\\s*$',n,re.M)); sys.exit(0 if m.get('fail_count')==str(f) and m.get('verdict')==('fail' if f else 'pass') else 1)\""}]
 git_schema: {}
+ab_role: none
+ab_existing: replace
 written_by: Noema
 instance_id: ""
 type_version: ""
