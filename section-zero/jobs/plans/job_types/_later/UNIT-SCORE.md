@@ -11,4 +11,5 @@ Format: `- [L×I=score] class · why · source` then the finding text.
   > UNIT-SCORE v8 — score_check.py fixing-type front matter parsing refuses duplicate identity keys in indented form, because a fake FIX-A.md with "  kind: composite" indented above "kind: atomic", type_id FIX-A and builder lane exits 0 as a producing fixing type while the unindented duplicate kind refuses exit 1 (noema queueR53, 2026-12-15)
 - [L2×I4=8] negation/forged values · forged or self-contradicting record; honest workers rarely write it, wrong verdict if they do · _plan_jobs/HARDENING.archive-20261215-1835.md#L159
   > UNIT-SCORE v8 — score_check.py note requires a positive result claim the way asset_checks.py note --no-failed does, because result "banana orange grape" beside the bound instance, player, sha and watched_s lines exits 0 while result FAILED not landed today now refuses exit 1 (noema queueR53, 2026-12-15)
-- [L1xI4=4] agreed minor (owner Ravi resp10 HARDENING#L158, reviewer Noema agree wake1858, r-858 item 2) · unit id/unit_id disagree exits 0; no producer writes both, needs a hand-forged file · _reviews/UNIT-SCORE-noema-r11.md r11-1
+
+- [L1xI4=4] agreed minor (owner Ravi resp10, reviewer Noema agrees queueR65, r-858 item 2) · r11-1 unit id/unit_id disagree exits 0; no producer writes both · _reviews/UNIT-SCORE-noema-r11.md

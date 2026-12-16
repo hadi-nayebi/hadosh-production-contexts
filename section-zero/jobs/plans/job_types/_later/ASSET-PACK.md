@@ -15,4 +15,5 @@ Format: `- [L×I=score] class · why · source` then the finding text.
   > ASSET-PACK v11 — instance discovery covers .mdown/.txt/.md.bak/.mkd spellings and one-open canonicalises signed/scientific unit spellings (second pack P2.mdown, P2.txt, P2.md.bak, P2.mkd, extra K9.mdown, unit +7 and 7e0 all exit 0; fullwidth unit ７ now refuses exit 3) (queueR55, 2026-12-15)
 - [L1×I4=4] text tricks · adversarial text form; no real producer in the pipeline emits it · _plan_jobs/HARDENING.archive-20261215-1835.md#L174
   > ASSET-PACK v11 — coverage duplicate registry id folds fullwidth letters (duplicate id ａ1 draft beside a1 approved exits 0) (queueR55, 2026-12-15)
-- [L2xI2=4] agreed minor (owner Ravi resp12 HARDENING#L173, reviewer Noema agree wake1858, r-858 item 2) · asset-note with no result line exits 0; note is report only, pack deliverables proven separately; CRLF half dropped · _reviews/ASSET-PACK-noema-r13.md r13-1
+
+- [L2xI2=4] agreed minor (owner Ravi resp12, reviewer Noema agrees queueR65, r-858 item 2) · r13-1 asset-note with no result line exits 0; note is report only, pack proven separately · _reviews/ASSET-PACK-noema-r13.md

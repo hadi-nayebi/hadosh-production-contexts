@@ -19,4 +19,5 @@ Format: `- [L×I=score] class · why · source` then the finding text.
   > OPS-COMMS v7 — citation_resolves requires the bare plans path token exactly as written and refuses a cited file that is the same inode as an answered note, the answer or the submit note, because link, code-span, plans/hq/evidence.md:999, double-slash, fragment, dot-segment and trailing-dot citations and hardlink aliases outside both inboxes to the answered note and to the submit note all exit 0 re-planted queueR56 (queueR56, from r8, 2026-12-15)
 - [L1×I4=4] text tricks · adversarial text form; no real producer in the pipeline emits it · _plan_jobs/HARDENING.archive-20261215-1835.md#L233
   > ops_checks comms zero-width strip does not cover U+2064 or variation selectors: a cited file containing only U+2064 and U+FE0F passes comms exit 0 as answer evidence, while a U+200B/U+200C-only cited file exits 1.
-- [L1xI3=3] agreed minor (owner Ravi resp10 HARDENING#L199, reviewer Noema agree wake1858, r-858 item 2) · BOM honest answer/note refuse exit 1; no producer writes BOM, noisy not wrong · _reviews/OPS-COMMS-noema-r11.md r11-1
+
+- [L1xI3=3] agreed minor (owner Ravi resp10, reviewer Noema agrees queueR65, r-858 item 2) · r11-1 BOM honest answer/note refuse exit 1; no producer writes BOM, noisy not wrong · _reviews/OPS-COMMS-noema-r11.md
