@@ -1,0 +1,22 @@
+session_id: sz-testb-lane-tldr-20261216-0649-worker
+06:49:57 step 1 RUN read OPS-LANE-TLDR v11 + prev TLDR 0646/resp; git fetch muse/sz-jobs
+06:50:00 step 1 EXIT 0 prev resp exists, fetch done
+06:50:00 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0649 --side ravi --claim
+06:50:06 step 2 EXIT 0 see scratch wake output
+06:50:13 step 3 RUN read instance+history files+brief/prompt, verify pinned shas
+06:50:23 step 3 EXIT 0 pinned git blob shas match all 4; hq_note check path plans/hq/ravi/... vs target inbox_ravi noted
+06:50:23 DECIDE generate from prompt verbatim, seal BLOCKED if hq_note check fails (mint fault, no hand-edit)
+06:50:23 step 4 RUN media.image_gen size 1920x1080 prompt verbatim P6.prompt.txt
+06:50:52 step 4 EXIT 0 webp 1920x1080 viewed: 5-tile storyboard collage with seams, no text; brief is one panel
+06:50:52 DECIDE retry once same verbatim prompt for single-panel composition
+06:50:52 step 5 RUN media.image_gen retry verbatim
+06:51:30 step 5 EXIT 0 retry worse (4 tiles, silhouette, wireframe); keep first image
+06:51:30 step 6 RUN convert first webp to P6.png, write provenance+submit note at target_files paths, run 3 deliverable checks
+06:51:42 step 6 EXIT 1 image 0 provenance 0 hq_note 1 (plans/hq/ravi path missing)
+06:51:42 BLOCKED step 6 hq_note check: lead_inbox fill ravi mints plans/hq/ravi/... vs target_files plans/hq/inbox_ravi/...; no hand-edit, no write outside target_files
+06:51:42 step 7 RUN python3 plans/core/jobs/jobs.py state PDF-PANEL-IMAGE-U8S3P6-ravi-PROD BLOCKED --note lead_inbox mint mismatch
+06:51:58 step 7 EXIT 0 lifecycle BLOCKED claimed_by TestB-0649
+06:51:58 step 8 RUN write TLDR 20261216-0649.md blocked shape + OPS-LANE-TLDR v11 checks
+06:52:07 step 8 EXIT 0 TLDR written; OPS-LANE-TLDR v11 checks 2/2 (total 4/5)
+06:52:07 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0649 "TestB 0649 PDF-PANEL-IMAGE-U8S3P6-ravi-PROD BLOCKED mint lead_inbox" --files instance P6.png provenance submit TLDR session.log --author ravi
+06:52:08 step 9 EXIT 0 jobcommit done

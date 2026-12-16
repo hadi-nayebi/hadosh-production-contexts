@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U8S3P4-ravi-PROD-R
 type_version: 8
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: prompt fixed upstream single full-frame no collage + lead_inbox fixed tldr0652, re-pick to generate
 objective: PANEL-IMAGE production panel P4 image for Unit 8 S3 from DONE PDF-SEG-DRAFT-U8S3-ravi-PROD draft; graduated type, mint-ahead tldr0642 (D24 depth, ravi claimable 2); CLAIMABLE lane pick, not a
   star round; not shown to Hadi before Unit 6 stamped
@@ -142,6 +142,7 @@ history:
 - 2026-12-16T11:55:06+00:00 BLOCKED->HELD prompt fixed upstream single full-frame no collage + lead_inbox fixed tldr0652, re-pick to generate
 - 2026-12-16T11:55:06+00:00 HELD->CLAIMABLE
 - 2026-12-16T11:56:10+00:00 CLAIMABLE->CLAIMED by TestB-0655
+- 2026-12-16T11:57:31+00:00 CLAIMED->SUBMITTED single-frame P4 passes checks
 claimed_by: TestB-0655
 claimed_at: '2026-12-16T11:56:10+00:00'
 kill_at: '2026-12-16T12:06:10+00:00'

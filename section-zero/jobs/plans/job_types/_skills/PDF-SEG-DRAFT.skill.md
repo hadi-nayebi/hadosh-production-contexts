@@ -7,6 +7,7 @@ The type binds the draft's shape: balloons verbatim, purpose copied from the pac
 - Carry the pack's visual direction into the brief as a drawable action (what moves, grows, connects), never as an abstract noun the image model must interpret. [run r5: arrows multiply, ends form sphere]
 - Axis labels are evidence, not decoration: label only when the transcript names the quantities; an unlabelled axis pair still reads as a graph. [v12-v14 axis trigger rounds]
 - Glow/highlight marks the one element the narration is about in that panel; two glows means the panel has two subjects. [run r4 P2 glow pair]
+- Prompt wording names one full-frame scene: say 'single full-frame generated image, one continuous scene, no sub-panels, no collage'. Never 'comic collage panel' — generators take it literally and split the frame. [U8S3P4: 4/4 verbatim generations split, Context 0647+0650, tldr0652]
 - Prompt file is composition only: subject, arrangement, style anchors from standards. Words belong in balloons, never in the image. [v11 no-text round]
 
 ## Per-video grammar (Section Zero only; does not carry to the next film)

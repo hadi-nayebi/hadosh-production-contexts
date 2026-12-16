@@ -1,6 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T11:55:17Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T11:56:20Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 218: BLOCKED 2, CLAIMABLE 6, CLAIMED 2, DONE 181, HELD 9, INVALIDATED 10, REJECTED 6, SUBMITTED 2. Claimable now 6 (noema/production 3, ravi/production 3); awaiting cross-review 2.
+Instances 221: BLOCKED 3, CLAIMABLE 8, CLAIMED 1, DONE 181, HELD 9, INVALIDATED 10, REJECTED 6, SUBMITTED 3. Claimable now 8 (noema/production 3, ravi/production 5); awaiting cross-review 3.
 
 ## TESTING (in star rounds, not graduated)
 
@@ -10,17 +10,19 @@ Instances 218: BLOCKED 2, CLAIMABLE 6, CLAIMED 2, DONE 181, HELD 9, INVALIDATED 
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | BLOCKED 2, CLAIMABLE 5, CLAIMED 2, DONE 12, HELD 1, REJECTED 2, SUBMITTED 2
+- PDF-PANEL-IMAGE v8 stars 5/5 | BLOCKED 3, CLAIMABLE 7, CLAIMED 1, DONE 12, HELD 1, REJECTED 2, SUBMITTED 3
   - PDF-PANEL-IMAGE-U10S1P1-ravi-PROD SUBMITTED
   - PDF-PANEL-IMAGE-U11S1P3-noema-PROD SUBMITTED
   - PDF-PANEL-IMAGE-U11S2P4-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S2P5-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S2P6-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U8S2P3-ravi-PROD HELD held_on lead_inbox fixed inbox_ravi tldr0647 [L:mint]; image+provenance+note already pass, re-pick to seal
-  - PDF-PANEL-IMAGE-U8S3P4-ravi-PROD-R CLAIMABLE held_on prompt fixed upstream single full-frame no collage + lead_inbox fixed tldr0652, re-pick to generate
-  - PDF-PANEL-IMAGE-U9S2P6-ravi-PROD CLAIMED
-  - PDF-PANEL-IMAGE-U9S2P7-ravi-PROD CLAIMED
+  - PDF-PANEL-IMAGE-U8S3P4-ravi-PROD-R CLAIMED held_on prompt fixed upstream single full-frame no collage + lead_inbox fixed tldr0652, re-pick to generate
+  - PDF-PANEL-IMAGE-U9S2P7-ravi-PROD SUBMITTED
   - PDF-PANEL-IMAGE-U9S3P8-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U9S3P9-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U9S4P10-ravi-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U9S4P11-ravi-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v14 stars 5/5 | CLAIMABLE 1, DONE 44, INVALIDATED 1
   - PDF-SEG-DRAFT-U9S5-ravi-PROD CLAIMABLE

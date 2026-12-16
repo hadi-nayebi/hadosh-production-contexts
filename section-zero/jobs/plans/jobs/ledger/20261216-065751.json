@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "TLDR-B0649",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-0649.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD/P6.png",
+   "job_instances/PDF-PANEL-IMAGE-U8S3P6-ravi-PROD/P6.provenance.txt",
+   "jobs/ctx/TLDR-B0649.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 0649 PDF-PANEL-IMAGE-U8S3P6-ravi-PROD BLOCKED mint lead_inbox",
+  "enqueued_at": 1797421928.4557006
+ },
+ {
+  "job_id": "TLDR-0652",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1015.lock",
+   "hq/inbox_ravi/r-1015.md",
+   "job_instances/PDF-PANEL-IMAGE-U8S3P4-ravi-PROD-R.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S3P9-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S4P10-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S4P11-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD/briefs/P4.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD/briefs/P4.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S3-ravi-PROD/draft.json",
+   "job_types/_claims/locks/PDF-SEG-DRAFT.fix.v14.lock",
+   "job_types/_skills/PDF-PANEL-IMAGE.skill.md",
+   "job_types/_skills/PDF-SEG-DRAFT.skill.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 490,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "U8S3P4 prompt single-frame fix + reactivate, skill collage rules, mint U9S3P9/U9S4P10/P11, r-1015",
+  "enqueued_at": 1797422192.9994068
+ },
+ {
+  "job_id": "SWEEP-0657",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD-submit.md",
+   "hq/ravi/PDF-PANEL-IMAGE-U9S2P6-ravi-PROD-submit.md",
+   "hq/team_ravi/testb-20261216-0655__testb__0655.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
