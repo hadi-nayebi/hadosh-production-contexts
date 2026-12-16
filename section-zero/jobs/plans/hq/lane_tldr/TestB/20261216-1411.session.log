@@ -1,0 +1,26 @@
+session_id: ravi-testb-20261216-1411-w1
+14:11:23 step 1 RUN mkdir lane dir; date; read OPS-LANE-TLDR.md v11 and prev TLDR 1408
+14:11:23 step 1 EXIT 0 stamp 20261216-1411; prev 1408 picked none exit 4
+14:11:28 step 2 RUN git fetch repo muse/sz-jobs; read plans/AGENTS.md job_types/AGENTS.md prev resp 1408
+14:11:41 step 2 EXIT 128 fetch blocked shallow.lock (concurrent git); prev 1408 resp present paired
+14:11:41 step 3 RUN read plans/AGENTS.md + job_types/AGENTS.md; retry git fetch muse/sz-jobs after lock cleared
+14:11:43 step 3 EXIT 0 house rules read; fetch retry exit 0
+14:11:51 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1411 --side ravi --claim
+14:12:15 step 4 EXIT 0 lane_wake output in scratch/testb-1411-lane_wake.txt
+14:12:31 step 5 RUN read claimed instance front matter + ASSET-PLAN type file + history files
+14:12:43 step 5 EXIT 0 instance CLAIMED by TestB-1411, type ASSET-PLAN v20, 29 pages x4 panels, beats B036-B048
+14:12:43 step 6 RUN read history files + prior unit-04 asset plans + registry + transcript
+14:13:31 step 7 RUN render PDF pages contact sheet + read transcript + history resp files
+14:17:00 step 6 EXIT 0 registry entries empty; history read (U1-R7, U2-R6, 1358 pair, _later); A3 shutter B040 only
+14:17:00 step 7 EXIT 0 contact sheet: p1 score, p2-p6.2 storyboard P1-P18, rest written/appendix; hi-res p2-p6 walked panel by panel
+14:17:00 DECIDE unique-asset rows v20, position/state variants collapsed, cites over P1-P18=p2.1-p6.2, empty score-page/appendix
+14:17:00 step 8 RUN build asset_plan.json + submit note + insert claimed_head 33567ba5 (fetch head pre-claim)
+14:17:11 step 8 EXIT 0 asset_plan.json 82 rows walked 116 empty 98; submit note rows 82; claimed_head inserted
+14:17:11 step 9 RUN deliverable checks verbatim plan_check + asset_checks note
+14:17:29 step 9 EXIT 3 plan_check REFUSED u4-015 cue cite on motion row; note check exit 0
+14:17:29 step 10 RUN fix flash cite panel-only, rerun plan_check verbatim + SZ_GIT_ROOT sibling clone
+14:17:41 step 10 EXIT 3 plan_check final claimed_head stage only (no SZ_GIT_ROOT verbatim; with sibling clone claim not yet committed), earlier stages passed; note exit 0
+14:17:41 step 11 RUN python3 plans/core/jobs/jobs.py seal ASSET-PLAN-U4-ravi-R9 --output asset_plan.json
+14:18:09 step 11 EXIT 0 seal SUBMITTED own 5.4 min
+14:18:09 step 12 RUN write TLDR 20261216-1411.md + jobcommit TLDR-B1411 instance+plan+note+TLDR+log
+14:18:19 step 12 EXIT 0 TLDR written, jobcommit queued TLDR-B1411

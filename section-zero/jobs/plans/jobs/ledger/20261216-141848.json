@@ -1,0 +1,94 @@
+[
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "DEV-1419a",
+  "author": "ravi",
+  "files": [
+   "plan/calibration/C173/fills_noema/PDF-PANEL-IMAGE-U4S1P1-noema-CAL.json",
+   "plan/calibration/C173/fills_noema/PDF-PANEL-IMAGE-U4S1P2-noema-CAL.json",
+   "plan/calibration/C173/fills_noema/PDF-PANEL-IMAGE-U4S1P3-noema-CAL.json",
+   "plan/calibration/C173/fills_noema/PDF-PANEL-IMAGE-U4S1P4-noema-CAL.json",
+   "plan/calibration/C173/fills_noema/PDF-SEG-CONTEXT-U4S1-noema-CAL.json",
+   "plan/calibration/C173/fills_noema/PDF-SEG-DRAFT-U4S1-noema-CAL.json",
+   "plan/calibration/C173/fills_noema/PDF-SEG-IMAGE-U4S1-noema-CAL.json"
+  ],
+  "deletes": [],
+  "lines_added": 553,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C173: Noema-side CAL fills for copy-mint (same canonical pins, side flipped)",
+  "enqueued_at": 1797448688.2508938
+ },
+ {
+  "job_id": "TLDR-B1411",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/ASSET-PLAN-U4-ravi-R9-submit.md",
+   "hq/lane_tldr/TestB/20261216-1411.md",
+   "hq/lane_tldr/TestB/20261216-1411.session.log",
+   "job_instances/ASSET-PLAN-U4-ravi-R9.md",
+   "job_instances/ASSET-PLAN-U4-ravi-R9/asset_plan.json"
+  ],
+  "deletes": [],
+  "lines_added": 1719,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1411 ASSET-PLAN-U4-ravi-R9 submitted 82 rows",
+  "enqueued_at": 1797448699.8307254
+ },
+ {
+  "job_id": "MAIN-1419n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1108.lock",
+   "hq/inbox_ravi/r-1108.md",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "note to Noema: all main decisions 14:06-14:19, D36",
+  "enqueued_at": 1797448709.1211462
+ },
+ {
+  "job_id": "SWEEP-1418",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1414-resp.md",
+   "hq/team_ravi/production-20261216-1415__production__1415.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

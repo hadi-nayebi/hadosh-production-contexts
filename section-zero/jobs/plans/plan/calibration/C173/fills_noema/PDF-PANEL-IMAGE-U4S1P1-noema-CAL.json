@@ -1,0 +1,72 @@
+{
+ "scope": {
+  "video": "section-zero",
+  "unit": "unit-04",
+  "segment": "S1",
+  "scene": "",
+  "beat": ""
+ },
+ "side": "noema",
+ "priority": 30,
+ "run_kind": "test",
+ "writer": "Noema",
+ "lead_inbox": "inbox_noema",
+ "calibration": "C173",
+ "instance_id": "PDF-PANEL-IMAGE-U4S1P1-noema-CAL",
+ "objective": "PANEL-IMAGE panel P1 unit-04 S1 from PDF-SEG-DRAFT-U4S1-noema-CAL; compare to approved U4 page 2 panel P1; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production): expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed captions under panels), warm illustrated workshop set continuous with Units 1-4, per-panel footer 'Pn \u00b7 Bnnn \u00b7 spoken \u2026 \u00b7 frame \u2026'. Scored against that page by a non-maker.",
+ "source": [
+  {
+   "path": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json"
+  },
+  {
+   "path": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P1.txt"
+  },
+  {
+   "path": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P1.prompt.txt"
+  },
+  {
+   "path": "plans/context/STANDARDS.draft.json",
+   "sha": "903f9070b37e40fd317949a1bc73db23c023922d"
+  },
+  {
+   "path": "plans/context/units/unit-04-APPROVED-v7.pdf",
+   "sha": "706cbec7149886cda5eea1fecb4657dc37e8ca79"
+  },
+  {
+   "path": "plans/context/units/unit-04/desc_v7.json",
+   "sha": "75b3bcaea632df45f8ab7e5d751d062bc989ebe4"
+  }
+ ],
+ "target_files": [
+  "plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL.md",
+  "plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.png",
+  "plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.provenance.txt",
+  "plans/hq/inbox_noema/PDF-PANEL-IMAGE-U4S1P1-noema-CAL-submit.md"
+ ],
+ "target_paths": [],
+ "may_create_paths": [],
+ "depends_on_instances": [
+  "PDF-SEG-DRAFT-U4S1-noema-CAL"
+ ],
+ "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.png",
+ "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.provenance.txt",
+ "draft_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json",
+ "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P1.prompt.txt",
+ "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P1.txt",
+ "panel_id": "P1",
+ "width": 1920,
+ "height": 1080,
+ "std_min": 12,
+ "resolve": {
+  "lead_inbox": "inbox_noema",
+  "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.png",
+  "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.provenance.txt",
+  "draft_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json",
+  "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P1.prompt.txt",
+  "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P1.txt",
+  "panel_id": "P1",
+  "width": 1920,
+  "height": 1080,
+  "std_min": 12
+ }
+}
