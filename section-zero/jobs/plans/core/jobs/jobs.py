@@ -279,8 +279,8 @@ def mint(tid, fill):
     # checker resolves SZ_GIT_ROOT / .git ancestors at run time.
     for src in (fill, fill.get("resolve") or {}):
         gr = src.get("git_root")
-        if gr and str(gr).startswith("/"):
-            raise SystemExit(f"mint {tid}: git_root '{gr}' is a machine absolute path — fill '.' (lane sync root) or an env form, never the minter's repo")
+        if gr and str(gr) not in (".", "$SZ_GIT_ROOT", "${SZ_GIT_ROOT}"):
+            raise SystemExit(f"mint {tid}: git_root '{gr}' refused — allowlist '.' (lane sync root) or $SZ_GIT_ROOT only, never a machine path (r11-3)")
         li = src.get("lead_inbox")
         if li and "/" in str(li):
             raise SystemExit(f"mint {tid}: lead_inbox '{li}' must be a bare inbox name, not a path")
@@ -615,6 +615,10 @@ def selftest():
     try: ensure_root(candidate=os.path.join(d, "nope")); raise AssertionError("no root must refuse")
     except SystemExit as e: assert e.code == 2; ok += 1
     os.chdir(_cwd); TYPES, INST = _t, _i
+    # r11-3: git_root allowlist — ~/ and ../../ fills refuse, '.' mints
+    for bad in ("~/repo", "../../other", "/home/x/repo"):
+        ok += expect_fail(mint, "T-PH", dict(base, instance_id="GR-BAD", resolve={"git_root": bad}))
+    mint("T-PH", dict(base, instance_id="GR-OK", resolve={"git_root": ".", "unit file": "u.json", "video config": os.path.join(d, "v.json")})); ok += 1
     ok += quoting_selftest(d, base)
     # SCENE-FILL r4 / UNIT-AUDIO-FEEL r6: duplicate JSON/YAML, bool diff
     json.dump({"beats": [{"text": "b", "audio": 1}]}, open(os.path.join(bd, "u.json"), "w"))

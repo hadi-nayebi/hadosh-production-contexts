@@ -470,7 +470,7 @@ def _git_root(root, pack):
             if os.path.dirname(d) == d: break
             d = os.path.dirname(d)
     for c in cands:
-        if c and os.path.isdir(os.path.join(c, ".git")): return c
+        if c and os.path.exists(os.path.join(c, ".git")): return c  # dir or worktree file (r11-2)
     return None
 
 def context(path, unit, segment, index, prev_segment=None, root=".", standards_ids=None):
@@ -707,6 +707,9 @@ def selftest():
     assert context(good_pack, "unit-01", "seg-2", 2, "seg-1", "/nonexistent/machine/repo") == []; ok += 1
     del os.environ["SZ_GIT_ROOT"]
     assert any("unprovisioned" in e for e in context(good_pack, "unit-01", "seg-2", 2, "seg-1", "/nonexistent/machine/repo")); ok += 1
+    # r11-2: worktree root (.git is a file) resolves
+    wt = os.path.join(d, "wt"); run("worktree", "add", "-q", wt)
+    assert os.path.isfile(os.path.join(wt, ".git")) and _git_root(wt, good_pack) == wt; ok += 1
     assert context(pack("stdok.md", f"unit: unit-01\nsegment: seg-2\nsegment_index: 2\nstandards: T1 T2 V5 V7\ncarry_in: unit-01/seg-1 state\n- c cite: src.md @{gsha}\n"), "unit-01", "seg-2", 2, "seg-1", g, "T1,T2,V5,V7") == []; ok += 1
     for bad in ("U6", "unit-6", "unit-006"):
         assert any("canonical" in e for e in context(pack(f"bad{bad}.md", f"unit: {bad}\nsegment: seg-1\nsegment_index: 1\ncarry_in: none\n- c cite: src.md @{gsha}\n"), bad, "seg-1", 1, None, g)); ok += 1
