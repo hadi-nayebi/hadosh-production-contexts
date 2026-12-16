@@ -1,0 +1,104 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 857,
+  "lines_removed": 105,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1202d",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger hash-format normalization (ASSEMBLE 4/5, 29 stars) + r-1052 to Noema",
+  "enqueued_at": 1797441203.2526228
+ },
+ {
+  "job_id": "MAIN-1336h",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_holds.json",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star holds: ASSEMBLE R5 HELD (r-1082, font open/diverged) excluded from totals; ledger 29 stars 5/101 ASSEMBLE 4/5",
+  "enqueued_at": 1797446183.6421082
+ },
+ {
+  "job_id": "TLDR-1414d",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger JOBS derived from test instances (n-2211 agreement), selftest 60/60, ledger rerun",
+  "enqueued_at": 1797448932.6455655
+ },
+ {
+  "job_id": "TLDR-1416",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1416-resp.md",
+   "hq/lane_tldr/Context/20261216-1416-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1416",
+  "enqueued_at": 1797448986.505201
+ },
+ {
+  "job_id": "CLAIM-Context-1422",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3D.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U14-ravi-R3D by Context-1422 before work",
+  "enqueued_at": 1797449013.438499
+ }
+]
