@@ -1,0 +1,75 @@
+session_id: 6496ac04-58e9-46db-9442-f02836b9aa0c
+08:53:53 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+08:53:54 step 1 EXIT 0 14c7386e7
+08:54:04 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+08:54:04 step 2 EXIT 0 --- | type_id: OPS-LANE-TLDR
+08:54:11 step 3 RUN ls -t plans/hq/lane_tldr/Production/*.md 2>/dev/null | head -20
+08:54:11 step 3 EXIT 0 plans/hq/lane_tldr/Production/20261216-0848-resp.md | plans/hq/lane_tldr/Production/20261216-0848.md
+08:54:18 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0853 --side ravi --run-kind production --claim
+08:54:26 step 4 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U8S4P8-ravi-PROD'] | SKIPPED PDF-ASSEMBLE-U12-ravi-R1: test run: a production lane never picks t
+08:54:34 step 5 RUN cat plans/job_instances/PDF-PANEL-IMAGE-U8S6P15-ravi-PROD.md; echo ---BRIEF---; cat plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P15.txt; echo ---PROMPT---; cat plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P15.prompt.txt
+08:54:34 step 5 EXIT 0 --- | type_id: PDF-PANEL-IMAGE
+08:54:43 step 6 RUN for f in plans/job_instances/PDF-PANEL-IMAGE-U8S6P14-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U8S5P10-ravi-PROD.md plans/hq/lane_tldr/TestB/20261216-0845-resp.md plans/hq/lane_tldr/TestB/20261216-0845.md plans/hq/lane_tldr/TestB/20261216-0848.md plans/job_types/_later/PDF-PANEL-IMAGE.md; do echo "== $f"; head -c 2500 "$f"; echo; done
+08:54:43 step 6 EXIT 0 == plans/job_instances/PDF-PANEL-IMAGE-U8S6P14-ravi-PROD.md | ---
+08:55:02 step 7 RUN cat plans/job_instances/PDF-PANEL-IMAGE-U8S6P14-ravi-PROD/P14.provenance.txt 2>/dev/null; echo ---; cat plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U8S6P14-ravi-PROD-submit.md 2>/dev/null; ls plans/job_instances/PDF-PANEL-IMAGE-U8S6P14-ravi-PROD/
+08:55:02 step 7 EXIT 0 prompt: plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P14.prompt.txt (stable prompt verbatim, 1920x1080, attempt 1 this wake) | model: Muse media.image_gen (image model, no model name exposed to worker)
+08:55:10 DECIDE generate attempt 1 verbatim prompt_file, view pixels, retry once verbatim only if collage-split/off-brief per skill
+08:55:46 step 8 RUN mkdir -p plans/job_instances/PDF-PANEL-IMAGE-U8S6P15-ravi-PROD && python3 -c "from PIL import Image; im=Image.open(\"/home/hatch/workspace/scratch/prod0853/media-generation-p15-purpose-pull-back-from-a-f-0-a88c9d61-b96d-4663-b17c-33058bc9d4fc.webp\").convert(\"RGB\"); print(im.size); im.save(\"plans/job_instances/PDF-PANEL-IMAGE-U8S6P15-ravi-PROD/P15.png\")" && sha256sum plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P15.prompt.txt plans/job_instances/PDF-PANEL-IMAGE-U8S6P15-ravi-PROD/P15.png && python3 plans/core/jobs/jobs.py --help 2>&1 | head -60
+08:55:47 step 8 EXIT 0 (1920, 1080) | a210e274925836a73eab88903e7f5b9726232d304d920e3b8263c34336c28434  plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P15.prompt.txt
+08:55:57 step 9 RUN cat > plans/job_instances/PDF-PANEL-IMAGE-U8S6P15-ravi-PROD/P15.provenance.txt <<EOF
+prompt: plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P15.prompt.txt (stable prompt verbatim, 1920x1080, attempt 1 this wake)
+model: Muse media.image_gen (image model, no model name exposed to worker)
+seed_or_id: a88c9d61-b96d-4663-b17c-33058bc9d4fc
+plan_row: PDF-PANEL-IMAGE-U8S6P15-ravi-PROD
+cite: plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P15.txt
+prompt_sha: a210e274925836a73eab88903e7f5b9726232d304d920e3b8263c34336c28434
+image_sha: 9f4e1b8ff9dc90c3643949e057eeb9d0413189f76bc7934334482c721c2b7326
+EOF
+cat > plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U8S6P15-ravi-PROD-submit.md <<EOF
+instance: PDF-PANEL-IMAGE-U8S6P15-ravi-PROD
+result: SUBMITTED P15.png 1920x1080 dark void, wide field of hundreds of small glowing arrows all leaning up-left in one shared direction across the void, one small boat with warm cabin light resting at the lower edge beneath them, calm and final, no readable text/letters/numbers/balloons/collage split seen on viewing attempt 1; arrow count seen: hundreds (brief names a wide field, no exact count)
+image_sha: 9f4e1b8ff9dc90c3643949e057eeb9d0413189f76bc7934334482c721c2b7326
+prompt_sha: a210e274925836a73eab88903e7f5b9726232d304d920e3b8263c34336c28434
+EOF
+cat plans/job_instances/PDF-PANEL-IMAGE-U8S6P15-ravi-PROD/P15.provenance.txt; python3 plans/core/jobs/jobs.py seal --help
+08:55:57 step 9 EXIT 0 prompt: plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P15.prompt.txt (stable prompt verbatim, 1920x1080, attempt 1 this wake) | model: Muse media.image_gen (image model, no model name exposed to worker)
+08:56:12 step 10 RUN python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U8S6P15-ravi-PROD/P15.png --min-w 1920 --min-h 1080 && python3 plans/core/jobs/asset_checks.py content plans/job_instances/PDF-PANEL-IMAGE-U8S6P15-ravi-PROD/P15.png --min-std 12 && python3 plans/core/jobs/asset_checks.py still-ext plans/job_instances/PDF-PANEL-IMAGE-U8S6P15-ravi-PROD/P15.png; echo check1=$?
+08:56:14 step 10 EXIT 0 OK 1920x1080 ok | OK 1 frame(s) ok
+08:56:23 step 11 RUN jq -e --arg pid P15 --arg bf plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P15.txt --arg pf plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P15.prompt.txt '([.panels[]|select(.panel_id==$pid)]|length)==1 and ([.panels[]|select(.panel_id==$pid)][0]|.brief_file==$bf and .prompt_file==$pf)' plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/draft.json && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U8S6P15-ravi-PROD/P15.provenance.txt prompt_sha plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P15.prompt.txt && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U8S6P15-ravi-PROD/P15.provenance.txt image_sha plans/job_instances/PDF-PANEL-IMAGE-U8S6P15-ravi-PROD/P15.png && python3 plans/core/jobs/asset_checks.py provenance plans/job_instances/PDF-PANEL-IMAGE-U8S6P15-ravi-PROD/P15.provenance.txt --require prompt,model,seed_or_id,plan_row,cite && awk -v t='plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P15.prompt.txt' '{for(i=1;i<=NF;i++) if($i==t) f=1} END{exit !f}' plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P15.txt && awk -v t='P15' '{for(i=1;i<=NF;i++) if($i==t) f=1} END{exit !f}' plans/job_instances/PDF-SEG-DRAFT-U8S6-ravi-PROD/briefs/P15.txt; echo check2=$?
+08:56:24 step 11 EXIT 0 true | OK prompt_sha full sha matches a210e2749258
+08:56:34 step 12 RUN python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U8S6P15-ravi-PROD-submit.md --instance PDF-PANEL-IMAGE-U8S6P15-ravi-PROD --keys result; echo check3=$?; date "+%H:%M:%S %Z"
+08:56:34 step 12 EXIT 0 note: PASS | check3=0
+08:56:47 step 13 RUN grep -rh "jobs.py seal" plans/hq/lane_tldr/Production/*.session.log | tail -3
+08:56:47 step 13 EXIT 0 08:51:18 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U8S6P13-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U8S6P13-ravi-PROD/P13.png | cat plans/job_instances/PDF-PANEL-IMAGE-U8S6P15-ravi-PRO
+08:56:56 step 14 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U8S6P15-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U8S6P15-ravi-PROD/P15.png; echo seal=$?; grep -E "^(lifecycle|claimed_by|claimed_at|done_at|own_minutes):" plans/job_instances/PDF-PANEL-IMAGE-U8S6P15-ravi-PROD.md; date "+%H:%M %Z"
+08:56:56 step 14 EXIT 0 PDF-PANEL-IMAGE-U8S6P15-ravi-PROD PANEL-IMAGE production panel P15 image for Unit 8 S6 from DONE PDF-SEG-DRAFT-U8S6-ravi-PROD draft; graduated type, even-unit Ravi scope; mint-ahead tldr0841 (ravi claimable 3, lanes pick
+08:58:15 step 15 RUN python3 - <<PY
+import yaml, subprocess, sys
+t=open("plans/job_types/ops/OPS-LANE-TLDR.md").read()
+fm=yaml.safe_load(t.split("---",2)[1])
+ok=0
+for d in fm["deliverables"]:
+    cmd=d["check"].replace("<report_file>","plans/hq/lane_tldr/Production/20261216-0853.md").replace("<lane>","Production")
+    r=subprocess.run(cmd,shell=True)
+    print(d["kind"],r.returncode)
+    ok+= r.returncode==0
+print(f"OPS checks {ok}/2")
+sys.exit(0 if ok==2 else 1)
+PY
+08:58:15 step 15 EXIT 1 Traceback (most recent call last): |   File "<stdin>", line 3, in <module>
+08:58:45 step 16 RUN python3 - <<PY
+import yaml, subprocess, sys, re
+lines=open("plans/job_types/ops/OPS-LANE-TLDR.md").read().splitlines()
+end=[i for i,l in enumerate(lines) if l=="---"][1]
+fm=yaml.safe_load("\n".join(lines[1:end]))
+ok=0
+for d in fm["deliverables"]:
+    cmd=d["check"].replace("<report_file>","plans/hq/lane_tldr/Production/20261216-0853.md").replace("<lane>","Production")
+    r=subprocess.run(cmd,shell=True)
+    print(d["kind"],r.returncode)
+    ok+= r.returncode==0
+print(f"OPS checks {ok}/2")
+sys.exit(0 if ok==2 else 1)
+PY
+08:58:45 step 16 EXIT 0 tldr 0 | instance 0
+08:59:07 step 17 RUN sed TLDR session RUN 17 wall 5.5; python3 plans/context/jobcommit.py TLDR-P0853 "Production 0853 PDF-PANEL-IMAGE-U8S6P15-ravi-PROD submitted" --files <instance P15.png provenance submit TLDR sessionlog> --author ravi
