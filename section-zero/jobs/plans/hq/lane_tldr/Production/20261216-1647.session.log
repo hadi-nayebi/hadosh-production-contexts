@@ -1,0 +1,14 @@
+session_id: 8f005688-b3be-4ecf-ac8d-38cf2996d8b7
+16:47:36 step 1 RUN read plans/job_types/ops/OPS-LANE-TLDR.md (v11) and previous 1644 TLDR+resp pair
+16:47:36 step 1 EXIT 0 worker layer pick execute seal commit report; 1644 resp present
+16:47:36 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+16:47:39 step 2 EXIT 0 fresh fetch muse/sz-jobs FETCH_HEAD 3aef4d6a4
+16:47:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1647 --side ravi --run-kind production --claim
+16:48:12 step 3 EXIT 4 lane_wake output in scratch/prod1647-wake.txt
+16:48:28 DECIDE exit 4 picked none per body step 1: stop, TLDR MINIMAL stamps none/none; repeat starvation is a mint finding
+16:48:28 step 4 RUN write plans/hq/lane_tldr/Production/20261216-1647.md
+16:48:28 step 4 EXIT 0 TLDR written
+16:48:28 step 5 RUN OPS-LANE-TLDR v11 deliverable checks (tldr + instance) on 20261216-1647.md
+16:48:28 step 5 EXIT 0 deliverable checks tldr+instance
+16:48:28 step 6 RUN python3 plans/context/jobcommit.py TLDR-P1647 "Production 1647 picked none exit 4" --files plans/hq/lane_tldr/Production/20261216-1647.md plans/hq/lane_tldr/Production/20261216-1647.session.log --author ravi
+16:48:29 step 6 EXIT 0 jobcommit TLDR-P1647 as printed

@@ -1,0 +1,17 @@
+session_id: ctx-worker-1647-4d10ada1
+16:47:26 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+16:47:28 step 1 EXIT 0 git fetch done
+16:47:31 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+16:47:31 step 2 EXIT 0 read OPS-LANE-TLDR
+16:47:38 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1647 --side ravi --claim
+16:48:12 step 3 EXIT 4 lane_wake output in scratch ctx-1647-wake.txt
+16:48:16 step 4 RUN cat plans/hq/lane_tldr/Context/20261216-1644.md && cat plans/hq/lane_tldr/Context/20261216-1644.session.log
+16:48:16 step 4 EXIT 0 read previous TLDR shape
+16:48:21 step 5 RUN grep -c SKIPPED ~/workspace/scratch/ctx-1647-wake.txt; grep SKIPPED ~/workspace/scratch/ctx-1647-wake.txt | sort | uniq -c; grep -c "side noema" ~/workspace/scratch/ctx-1647-wake.txt; grep -c "not graduated" ~/workspace/scratch/ctx-1647-wake.txt; cat "$LOG"; date +16:48:21 step 5 EXIT 0 counted skipped candidates
+16:48:44 DECIDE picked none exit 4, write MINIMAL TLDR, no instance to run
+16:48:44 step 6 RUN write plans/hq/lane_tldr/Context/20261216-1647.md
+16:48:44 step 6 EXIT 0 TLDR written
+16:48:44 step 7 RUN grep bound lines in TLDR
+16:48:44 step 7 EXIT 0 bound lines present once each
+16:48:53 step 8 RUN python3 plans/context/jobcommit.py TLDR-1647 "Context 1647 picked none exit 4" --files plans/hq/lane_tldr/Context/20261216-1647.md plans/hq/lane_tldr/Context/20261216-1647.session.log --author ravi
+16:48:54 step 8 EXIT 0 jobcommit queued TLDR-1647
