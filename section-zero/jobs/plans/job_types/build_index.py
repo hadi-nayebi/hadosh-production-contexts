@@ -15,8 +15,21 @@ version; stale when it names an older one; none when there is no review.
 Usage:
   build_index.py            write INDEX.md
   build_index.py --check    exit 1 if INDEX.md differs from what would be built
+  build_index.py --check --tree-file tree.json [--allow PATH ...]
+                            also exit 1 if any INDEX input (ASSIGNMENT, type,
+                            review, later file) differs from, is missing from,
+                            or is extra to the fresh git tree in tree.json
+                            ({"entries":[{path,sha,type}]} or {"tree":[...]}).
+                            --allow names repo paths landing in the same commit
+                            as the INDEX (new review/type), exempt from the
+                            divergence refusal. INDEX.md itself is exempt: it
+                            is the file being queued. Stale-base gate:
+                            HARDENING.md "INDEX stale-base gate" (r-883, n-1945:
+                            a phantom local v7 reached a landed INDEX).
   build_index.py --selftest planted tests
 """
+import hashlib
+import json
 import re
 import sys
 import tempfile
@@ -113,6 +126,62 @@ def build(root):
     return "\n".join(out)
 
 
+def blob_sha(data):
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+
+
+def tree_divergences(root, entries, allow=()):
+    """INDEX inputs whose local bytes disagree with the fresh git tree.
+
+    entries: git tree rows {path, sha, type}; paths may carry any prefix
+    before job_types/. allow: repo paths (or job_types-relative paths)
+    landing in the same commit, exempt. Returns sorted divergence lines.
+    """
+    allow_rel = {a.split("job_types/")[-1] for a in allow}
+    remote = {}
+    for e in entries:
+        if e.get("type") != "blob" or "job_types/" not in e.get("path", ""):
+            continue
+        rel = e["path"].split("job_types/", 1)[1]
+        if rel == "INDEX.md" or "/" not in rel and rel not in ("ASSIGNMENT.md",):
+            continue
+        if rel.startswith("_reviews/") and not re.search(r"-r\d+\.md$", rel):
+            continue  # resp/attack files are not INDEX inputs
+        if rel.startswith(("_reviews/", "_later/")) or rel == "ASSIGNMENT.md" or \
+                (rel.count("/") == 1 and rel.endswith(".md")
+                 and not rel.startswith("_")):  # _plan_jobs/_claims not inputs
+            remote[rel] = e["sha"]
+    local = {}
+    for rel in remote:
+        f = root / rel
+        if f.exists():
+            local[rel] = blob_sha(f.read_bytes())
+    for sub in ("_reviews", "_later"):
+        d = root / sub
+        if d.exists():
+            for f in d.glob("*.md"):
+                if sub == "_reviews" and not re.search(r"-r\d+\.md$", f.name):
+                    continue
+                local[f"{sub}/{f.name}"] = blob_sha(f.read_bytes())
+    for f in root.glob("*/*.md"):
+        if f.parent.name.startswith("_"):
+            continue  # _reviews/_later handled above; _claims/_plan_jobs not inputs
+        local[f"{f.parent.name}/{f.name}"] = blob_sha(f.read_bytes())
+    if (root / "ASSIGNMENT.md").exists():
+        local["ASSIGNMENT.md"] = blob_sha((root / "ASSIGNMENT.md").read_bytes())
+    out = []
+    for rel in sorted(set(remote) | set(local)):
+        if rel in allow_rel:
+            continue
+        if rel not in local:
+            out.append(f"missing locally (stale base): {rel}")
+        elif rel not in remote:
+            out.append(f"not in git tree (unlanded input): {rel}")
+        elif local[rel] != remote[rel]:
+            out.append(f"differs from git tree (phantom/stale base): {rel}")
+    return out
+
+
 def selftest():
     with tempfile.TemporaryDirectory() as d:
         r = Path(d)
@@ -141,13 +210,57 @@ def selftest():
             build(r); raise AssertionError("missing type file accepted")
         except SystemExit as e:
             assert "missing" in str(e); ok += 1
-    print(f"build_index --selftest PASS {ok}/7")
+        # stale-base gate plants: tree agrees, then phantom local edit,
+        # unlanded extra review, missing review, --allow exemption
+        def entries_for(root):
+            rows = []
+            for f in sorted(root.rglob("*.md")):
+                rel = f.relative_to(root).as_posix()
+                if rel == "INDEX.md":
+                    continue
+                rows.append({"path": f"section-zero/jobs/plans/job_types/{rel}",
+                             "sha": blob_sha(f.read_bytes()), "type": "blob"})
+            return rows
+        (r / "json/BB-TWO.md").write_text(fm.format(t="BB-TWO", v=2))
+        ent = entries_for(r)
+        assert tree_divergences(r, ent) == []; ok += 1
+        (r / "json/BB-TWO.md").write_text(fm.format(t="BB-TWO", v=7))   # phantom v7
+        assert any("BB-TWO" in x for x in tree_divergences(r, ent)); ok += 1
+        assert tree_divergences(r, ent, allow=["json/BB-TWO.md"]) == []; ok += 1
+        (r / "json/BB-TWO.md").write_text(fm.format(t="BB-TWO", v=2))
+        (r / "_reviews/BB-TWO-ravi-r2.md").write_text("verdict: accept\n")  # unlanded
+        assert any("r2" in x for x in tree_divergences(r, ent)); ok += 1
+        (r / "_reviews/BB-TWO-ravi-r2.md").unlink()
+        (r / "_reviews/AA-ONE-noema-r2.md").unlink()                    # stale base
+        assert any("missing locally" in x for x in tree_divergences(r, ent)); ok += 1
+    print(f"build_index --selftest PASS {ok}/12")
     return 0
 
 
 def main():
     if "--selftest" in sys.argv:
         return selftest()
+    if "--tree-file" in sys.argv:
+        tf = sys.argv[sys.argv.index("--tree-file") + 1]
+        allow = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "--allow"]
+        try:
+            data = json.loads(open(tf).read())
+            entries = data.get("entries") or data.get("tree") or []
+        except Exception as e:
+            print(f"build_index --tree-file: unreadable {tf}: {e}")
+            return 2
+        if not entries:
+            print("build_index --tree-file: no tree entries; refusing unproven base")
+            return 2
+        div = tree_divergences(ROOT, entries, allow)
+        if div:
+            print("build_index: INDEX base diverges from fresh git tree; refusing:")
+            for d in div:
+                print("  " + d)
+            return 1
+        print("build_index: INDEX inputs match fresh git tree")
+        if "--check" not in sys.argv:
+            return 0
     s = build(ROOT)
     idx = ROOT / "INDEX.md"
     if "--check" in sys.argv:
