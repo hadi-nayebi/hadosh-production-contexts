@@ -8092,6 +8092,11 @@
 {"id": "ctx-lane-20261216-0526-resp", "lane": "Context", "tldr": "20261216-0526", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0526-resp.md", "at": "2026-12-16 05:28 EST"},
 {"id": "ctx-lane-20261216-0529-resp", "lane": "Context", "tldr": "20261216-0529", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0529-resp.md", "at": "2026-12-16 05:33 EST"},
 {"id": "ctx-lane-20261216-0532-resp", "lane": "Context", "tldr": "20261216-0532", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0532-resp.md", "at": "2026-12-16 05:36 EST"},
-{"id": "ctx-lane-20261216-0535-resp", "lane": "Context", "tldr": "20261216-0535", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0535-resp.md", "at": "2026-12-16 05:40 EST"}
+{"id": "ctx-lane-20261216-0535-resp", "lane": "Context", "tldr": "20261216-0535", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0535-resp.md", "at": "2026-12-16 05:40 EST"},
+{"id": "fwd-lane-20261216-0509-resp", "lane": "Forward", "tldr": "20261216-0509", "decision": "accept", "flow": "none", "findings_routed": "budget/queued closed", "resp": "plans/hq/lane_tldr/Forward/20261216-0509-resp.md", "at": "2026-12-16 06:00 EST"},
+{"id": "fwd-lane-20261216-0512-resp", "lane": "Forward", "tldr": "20261216-0512", "decision": "accept", "flow": "none", "findings_routed": "budget/queued closed", "resp": "plans/hq/lane_tldr/Forward/20261216-0512-resp.md", "at": "2026-12-16 06:00 EST"},
+{"id": "fwd-lane-20261216-0515-resp", "lane": "Forward", "tldr": "20261216-0515", "decision": "accept", "flow": "none", "findings_routed": "budget/queued closed", "resp": "plans/hq/lane_tldr/Forward/20261216-0515-resp.md", "at": "2026-12-16 06:00 EST"},
+{"id": "fwd-lane-20261216-0530-resp", "lane": "Forward", "tldr": "20261216-0530", "decision": "accept", "flow": "none", "findings_routed": "budget/queued closed", "resp": "plans/hq/lane_tldr/Forward/20261216-0530-resp.md", "at": "2026-12-16 06:00 EST"},
+{"id": "fwd-lane-20261216-0548-resp", "lane": "Forward", "tldr": "20261216-0548", "decision": "accept", "flow": "none", "findings_routed": "queued closed, budget cadence", "resp": "plans/hq/lane_tldr/Forward/20261216-0548-resp.md", "at": "2026-12-16 06:00 EST"}
 ]
 }
