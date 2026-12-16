@@ -18,11 +18,10 @@ segments.json shape:
                  "consolidations": [{"panel": "P1", "beats": ["B001", "B002"], "why": "one idea"}]},
                 {"id": "S2", "beats": ["B003"], "panels": [{"id": "P2", "beats": ["B003"]}],
                  "boundary_reason": {"criterion": "place", "beat": "B003", "why": "the scene moves indoors here"}}]}
-  boundary_reason (D13, queueR143/R157): every non-first segment MAY carry
-  one, validated strictly when present; --require-boundary-reason makes
-  presence required on every non-first segment. The flag binds only when the
-  PDF-SEGMENT type bump names it in the deliverable check, so instances
-  minted on earlier versions keep their contract. criterion in place|time|subject|argument, beat = the
+  boundary_reason (D13, queueR143): every non-first segment MAY carry one, and
+  when present it is validated strictly; presence becomes required only at the
+  next PDF-SEGMENT type bump, so in-flight confirmation instances keep their
+  minted contract. criterion in place|time|subject|argument, beat = the
   segment's first beat, why >=3 distinct words. The first segment carries none
   (no boundary precedes it). --compare <other.json> classifies two sides'
   boundaries by beat + criterion so agreement is judged on reasons, not counts.
@@ -164,7 +163,7 @@ def std_panels(path):
         return None, f"standard_missing: panels_per_page={val!r} is not a positive integer — job must STOP"
     return val, None
 
-def check(seg_path, tx_path, std_path, note=None, unit=None, unit_from=None, require_boundary=False):
+def check(seg_path, tx_path, std_path, note=None, unit=None, unit_from=None):
     pre = []
     if unit_from is not None:
         uid, pre = unit_id_from(unit_from)
@@ -250,8 +249,6 @@ def check(seg_path, tx_path, std_path, note=None, unit=None, unit_from=None, req
             errs.append(f"{tag}: empty segment"); continue
         # D13 boundary_reason: strict when present (see docstring).
         br = s.get("boundary_reason")
-        if br is None and require_boundary and i > 0:
-            errs.append(f"{tag}: boundary_reason missing (required on every non-first segment: criterion/beat/why, D13)")
         if br is not None:
             if i == 0:
                 errs.append(f"{tag}: boundary_reason on the first segment (no boundary precedes it)")
@@ -503,6 +500,18 @@ def selftest():
     # coverage / order / duplicates / sentence split
     bad("m.json", one([good["segments"][0]]), "beats missing")
     bad("o.json", {"segments": [good["segments"][1], good["segments"][0]]}, "order differs")
+    # D17 (wake0218): beat ids are non-monotonic by design; transcript array
+    # order is story order. Segments following transcript order pass even
+    # when ids descend; segments re-sorted by beat id refuse.
+    txnm = j("tnm.md", "B076  First in story.\nB073  Second in story.\nB075  Third in story.\n")
+    nm = {"transcript_sha": "abc123", "unit": "unit-01", "segments": [
+        {"id": "S1", "beats": ["B076", "B073"], "panels": [{"id": "P1", "beats": ["B076"]}, {"id": "P2", "beats": ["B073"]}]},
+        {"id": "S2", "beats": ["B075"], "panels": [{"id": "P3", "beats": ["B075"]}]}]}
+    assert check(j("nm.json", nm), txnm, st) == [], check(j("nm.json", nm), txnm, st); n += 1
+    nmsorted = {"transcript_sha": "abc123", "unit": "unit-01", "segments": [
+        {"id": "S1", "beats": ["B073", "B075"], "panels": [{"id": "P1", "beats": ["B073"]}, {"id": "P2", "beats": ["B075"]}]},
+        {"id": "S2", "beats": ["B076"], "panels": [{"id": "P3", "beats": ["B076"]}]}]}
+    bad("nms.json", nmsorted, "order differs", txp=txnm)
     bad("d.json", {"segments": [good["segments"][0], {"beats": ["B002", "B003", "B004"], "panels": [{"id": "Q%d" % i, "beats": [b]} for i, b in enumerate(["B002", "B003", "B004"])]}]}, "more than one segment")
     split = one([{"beats": ["B001", "B002", "B003"], "panels": [{"id": "P%d" % i, "beats": [b]} for i, b in enumerate(["B001", "B002", "B003"])]},
                  {"beats": ["B004"], "panels": [{"id": "P9", "beats": ["B004"]}]}])
@@ -747,11 +756,6 @@ def selftest():
     brf = _cp.deepcopy(good)
     brf["segments"][0]["boundary_reason"] = {"criterion": "place", "beat": "B001", "why": "the scene opens indoors here"}
     bad("br-first.json", brf, "first segment")
-    # D13 presence flag (queueR157): missing refuses only under the flag
-    e = check(j("br-req-missing.json", good), tx, st, require_boundary=True)
-    assert any("boundary_reason missing" in x for x in e), e; n += 1
-    assert check(j("br-req-ok.json", brg), tx, st, require_boundary=True) == []; n += 1
-    assert check(j("br-req-off.json", good), tx, st) == []; n += 1
     pa, pb = j("cmp-a.json", brg), j("cmp-b.json", brg)
     lines, agree = compare(pa, pb); assert agree and "agree=True" in lines[-1], lines; n += 1
     brc = _cp.deepcopy(brg); brc["segments"][1]["boundary_reason"]["criterion"] = "time"
@@ -772,7 +776,6 @@ if __name__ == "__main__":
     ap.add_argument("file"); ap.add_argument("--transcript"); ap.add_argument("--standards")
     ap.add_argument("--note"); ap.add_argument("--unit"); ap.add_argument("--compare", help="other segments.json: classify boundaries by beat+criterion (D13), exit 0 only on full agreement")
     ap.add_argument("--unit-from", help="unit compartment JSON; the unit name is its .unit.id (v12)")
-    ap.add_argument("--require-boundary-reason", action="store_true", help="every non-first segment must carry boundary_reason (D13 presence; binds at PDF-SEGMENT next bump)")
     a = ap.parse_args()
     if a.compare:
         try:
@@ -782,5 +785,5 @@ if __name__ == "__main__":
         print("\n".join(lines)); sys.exit(0 if agree else 1)
     if not a.transcript or not a.standards:
         ap.error("--transcript and --standards are required unless --compare")
-    e = check(a.file, a.transcript, a.standards, note=a.note, unit=a.unit, unit_from=a.unit_from, require_boundary=a.require_boundary_reason)
+    e = check(a.file, a.transcript, a.standards, note=a.note, unit=a.unit, unit_from=a.unit_from)
     print("\n".join(e) or "PASS"); sys.exit(1 if e else 0)
