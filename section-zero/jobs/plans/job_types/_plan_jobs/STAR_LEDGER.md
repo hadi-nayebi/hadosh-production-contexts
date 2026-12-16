@@ -59,3 +59,14 @@ Generated 2026-12-16T02:49:25.761524+00:00 from git (`muse/sz-jobs`), by `_plan_
 - Duration (wall-minutes) comes from git/instance timestamps: round start (first mint of the pair) or previous star → the later of both DONE and both reviews.
 - Throughput is stars per wall-hour of the whole phase (three windows: first mint of any open job → now, → last star, and first star → last star; the lowest and highest give the range, first mint → last star is the middle). Overlapping rounds of different jobs count once in time, so parallel work raises the rate instead of adding minutes. Phase end = stars to go ÷ rate.
 - Shown only once 3 or more stars are measured. Rerun after every star.
+
+## No star loops (round_check.py)
+
+Rule (Hadi 2026-12-15 21:53, ~/AGENTS.md "No star loops / feature creep"): a job must never loop improve → rerun → improve with no star.
+- The star belongs to the round that passed on the version it ran; later improvements never take it back.
+- Between two rounds at most ONE version bump, holding only run-exposed lines (`run_evidence:` citing a job_instances/ path or output diff, L×I ≥ 9); everything else goes to `_later/<TYPE>.md`.
+- Owner-first: the other lead can call a line creep; minor needs both leads.
+- Stop signal: when the most obvious remaining improvement is minor, no bump; the next round runs the same version and still earns its star.
+- A round runs the version + input SHA pinned at its mint; versions landing mid-round wait for the next round.
+- Two failed rounds in a row → diagnose and park the job, run another open job; a third goes to Hadi in one line.
+Command: `python3 job_types/_plan_jobs/round_check.py` (exit 0 clean, 1 = (a) bumps/(b) evidence/(c) pin refused, 2 = (d) creep alarm only); `--selftest` for planted cases.

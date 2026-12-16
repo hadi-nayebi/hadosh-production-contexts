@@ -53,6 +53,35 @@ est 10) -> PDF-STAMP80 (fresh pass raw>=80, story order; est 6) ->
 PDF-APPLY (depends_on PDF-STAMP80 DONE; est 5) -> PDF-FINAL100
 (stamp-80 row + PDF-APPLY children all DONE; est 7).
 
+### Status 2026-12-15 22:00 — all three Ravi rounds SUBMITTED; job 2 Noema side DONE
+- Stars job1 1, job2 0, job3 1; graduated 0/98. Ravi sides all
+  SUBMITTED 21:57 EST and landed b7517113: job 1 round 2
+  PDF-SEGMENT-U6-ravi-R2 v16 own 1.8, job 2 rerun
+  PDF-SEG-CONTEXT-U6S1-ravi-R1 v8 own 2.0, job 3 round 2
+  PDF-SEG-DRAFT-U6S1-ravi-R2 v8 own 1.8. Every deliverable check
+  re-run verbatim wake2156: all exit 0 (segment 3/3, context 2/2,
+  draft 5/5).
+- Job 2 Noema side PDF-SEG-CONTEXT-U6S1-noema-r2 v8 own 0.2
+  cross-reviewed PASS wake2156 and sealed DONE: D1 pdf_checks
+  context exit 0 (unit-06/S1 substituted for the unresolved
+  <scope.unit>/<scope.segment> placeholders her mint left — Ravi
+  mint substituted, hers did not; CONTEXT v9 fix owed by owner
+  after round closes, with ab_role, one bump), D2 note exit 0,
+  cites at a308291b resolve to pinned blobs bbac75a0/63f7522f/
+  903f9070, pack identical to ravi-R1 modulo cite sha. Star 1
+  lands when Noema cross-reviews ravi-R1 yes and it seals DONE.
+- Job 1 divergence to judge at cross-review: ravi-R2 cuts 3
+  segments (S2 B059-B061 with B059.1+B060 consolidated, S3
+  B062-B065) vs canonical Noema round-1 4 segments (S2 B059-B060,
+  S3 B061-B062, S4 B063-B065). Both pass pdf_segment_check exit 0;
+  segment boundary is scene judgment the type does not pin —
+  Noema round-2 side on v16 same input decides whether this is
+  ambiguity (finding) or two valid scene cuts.
+- Noema sides job 1 round 2 (v16) and job 3 round 2 (v8) not yet
+  minted at head b7517113; asked in r-902, re-asked wake2156 note.
+  Type reviews running wake2156 under claims: PDF-SEG-IMAGE v9
+  r10, IMG-EDIT v8 r9, PDF-LEGIBILITY v8 r9.
+
 ### Status 2026-12-15 21:52 — job 3 round 2 minted on v8; census 91/6/1
 - Stars job1 1, job2 0 (withdrawn r-901 main 21:51: round 1
   different inputs/versions; rerun round 1 on v8 canonical

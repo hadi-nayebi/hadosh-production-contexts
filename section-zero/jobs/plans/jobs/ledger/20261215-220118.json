@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "ROUNDCHECK-2155",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/round_check.py",
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 297,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "round_check gate (no star loops) + STAR_LEDGER README section",
+  "enqueued_at": 1797390015.0574698
+ },
+ {
+  "job_id": "TLDR-2156b",
+  "author": "ravi",
+  "files": [
+   "plan/first-run-campaign-draft.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "plan status 22:00: all three Ravi rounds SUBMITTED landed b7517113, job2 Noema DONE, job1 3-vs-4 segment divergence named",
+  "enqueued_at": 1797390017.755461
+ }
+]
