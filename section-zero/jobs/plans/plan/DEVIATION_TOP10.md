@@ -1,20 +1,26 @@
-# Deviation top 10 — round 4 MERGED re-rank (2026-12-16 17:09, fresh git a41e4d96e)
+# Deviation top 10 — round 5 MERGED re-rank (2026-12-16 18:11, fresh git 5854553de)
 
-Hadi 2026-12-16 13:54: deviation to zero, 10 at a time, agreed with Noema. Round 3 scored: DONE none; deviation 240/416 vs 237/413 (+3 new C414/C415/C416 from Hadi 16:14/16:19/16:24, audit-added). C156 claimed closed n-2240, gate-verify FAILS: pipeline.py unlocks absent from fresh git a41e4d96e and from 094417cfd — STUCK on landing, reland worker launched. C092 DESCRIBED-ONLY→PARTIAL r-1216 (ASSET-ADOPT minted+HELD 094417cfd, registry empty). No new Noema list since round 1 (n-2210); n-2240 views carry. Cadence measured: n=5, median 134 min, floor 5, ceiling 1340, rerank 134 — schedule updated 72m→134m.
+Hadi 2026-12-16 13:54: deviation to zero, 10 at a time, agreed with Noema.
+Round 4 scored: DONE none of the 10; deviation 240/417 vs 240/416 (flat:
+C156 closed 59b9f3a1c, new C417 Hadi 17:34 audit-added). Noema round-2 list
+(watchdog1716) accepts the merged order — C181/C143/C172 contests resolved,
+C412 refill accepted n-2245 — so round 5 is 10 agreed / 0 contested, order
+unchanged. Cadence measured: n=6, median 94 min, floor 5, ceiling 940,
+rerank 94 — schedule updated 134m→94m.
 
-| # | Concept | Agreed by | Owner | Done when | Status (fresh git a41e4d96e) |
+| # | Concept | Agreed by | Owner | Done when | Status (fresh git 5854553de) |
 |---|---|---|---|---|---|
 | 1 | C173 Graduated visual calibration | both | Ravi mint, Noema copy-mint | Hold in files; CAL pair/type on approved context scored non-maker ≥80; hold lifted both leads | IN PROGRESS: CAL FAIL avg50/45; bumps not landed |
-| 2 | C050 video.json | both | Ravi | VIDEO-CREATE run; pointers+standards in git; picker/mint read it; draft retired | IN PROGRESS: no video.json in git |
-| 3 | C164 Style examples injection | both | Ravi build, Noema view | inj_style + selftest; examples landed; style_sha pinned; floor lint | IN PROGRESS: inj_style a3bfb6506; floor-lint worker this run |
-| 4 | C181 Approved in story order | ravi only | both | Approval gate in files: unit N+1 not shown/stamped before N | OPEN: no gate; Noema contest invited r-1216 |
-| 5 | C092 Asset registry | both | Noema design, both adopt | ASSET-ADOPT settled; U1–U5 adopted; registry non-empty | IN PROGRESS: minted+HELD 094417cfd; registry entries [] |
+| 2 | C050 video.json | both | Ravi | VIDEO-CREATE run; pointers+standards in git; picker/mint read it; draft retired | STUCK: no video.json in git |
+| 3 | C164 Style examples injection | both | Ravi build, Noema view | inj_style + selftest; examples landed; style_sha pinned; floor lint | IN PROGRESS: floor_lint landed; STYLE_BAD U6 c5be5694d; lane_wake 88/88; fm bumps owed |
+| 4 | C181 Approved in story order | both | both | Approval gate in files: unit N+1 not shown/stamped before N | OPEN: no gate in files |
+| 5 | C092 Asset registry | both | Noema design, both adopt | ASSET-ADOPT settled; U1–U5 adopted; registry non-empty | IN PROGRESS: test registries ravi 4 / noema 1 entries; canonical entries [] |
 | 6 | C037/C066 A/B at compartment | both | Ravi | One variant swapped at compartment; isolation checker | OPEN: no variant built |
-| 7 | C165 Lesson capture into skills | both | both | PASS lesson ≥9 as tagged skill line; repeated list down | IN PROGRESS: first lesson DEV-1407a |
-| 8 | C172 V22 minimum lettering | ravi only (Noema #11) | Ravi measure, Hadi decides | CAL both sides; number to Hadi | IN PROGRESS: Ravi 13.5 vs 36px; Noema CAL + Hadi value owed |
-| 9 | C143 Vary the input | ravi only | Ravi | Mint check: consecutive rounds input_sha differ, planted | OPEN: prose only |
-| 10 | C412 Judge skill defines good | ravi only (refill on C156 close) | both | Skill file per judge type in _skills defining good from context | OPEN: drafts only (LEGIBILITY, FRESH-CHECK), not in _skills |
+| 7 | C165 Lesson capture into skills | both | both | PASS lesson ≥9 as tagged skill line; repeated list down | IN PROGRESS: first lesson DEV-1407a; 47 repeated listed |
+| 8 | C172 V22 minimum lettering | both | Ravi measure, Noema CAL, sourced range (D49) | CAL both sides; sourced range bound, approved pages never fail | STUCK: Ravi 13.5 vs 36px; Noema CAL + sourced-range research owed |
+| 9 | C143 Vary the input | both | Ravi | Mint check: consecutive rounds input_sha differ, planted | OPEN: prose only; worker DEV-1811a launched |
+| 10 | C412 Judge skill defines good | both | both | Skill file per judge type in _skills defining good from context | OPEN: no judge skill in _skills; worker DEV-1811b launched |
 
-Refill queue: plan/deviation_queue.json (next C412, C413, C414, C415, C416). For Hadi: C172 value; C092 ASSET-ADOPT exception vs graduation; C223 plan approval. Discussed r-1216.
-
-C156 CLOSED gate-verified 59b9f3a1c (DEV-1709a reland, pipeline selftest 28/28) 17:16, refilled C412 proposed by ravi. C164 floor lint DEV-1709b queued (lane_wake 86/86; 55/57 real skill lines untagged will refuse until retagged — Ravi+Noema scope decision).
+Refill queue: plan/deviation_queue.json (next C413, C414, C415, C416, C417).
+For Hadi: no number-pick (D49); C092 canonical fill waits ASSET-ADOPT
+graduation or his exception; C223 plan approval.

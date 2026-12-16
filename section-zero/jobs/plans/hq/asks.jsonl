@@ -30,3 +30,11 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-16T23:18:04Z"}
 {"ev": "add", "id": "A-9", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "TestB picked none exit 4: only candidate ASSET-PLAN-U1-noema-R16-R skipped side noema, mint ravi-side claimable work for TestB", "evidence": "TestB 1816 lane_wake NONE claimable, SKIPPED side, blocked own PDF-FRESH-CHECK-U8-ravi-R1", "ts": "2026-12-16T23:18:18Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-16T23:19:32Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-16T23:19:33Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-16T23:19:46Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-16T23:19:47Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-16T23:19:55Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-16T23:19:57Z"}
+{"ev": "add", "id": "A-10", "job": "sz-deviation-top10", "kind": "MINT", "resp": "production", "what": "Mint/run VIDEO-CREATE so C050 video.json exists; standards still in draft, every mint/picker read is a workaround", "evidence": "fresh git 5854553de: no video.json anywhere in tree; round5 DEVIATION_TOP10.md", "ts": "2026-12-16T23:20:39Z"}
+{"ev": "add", "id": "A-11", "job": "sz-deviation-top10", "kind": "WORKER", "resp": "growth", "what": "Land C173 agreed SEG-DRAFT/PANEL-IMAGE calibration bumps and rerun CAL pair on approved context", "evidence": "CAL FAIL avg50/45 stands round5 fresh git 5854553de; bumps agreed, not landed", "ts": "2026-12-16T23:20:39Z"}
+{"ev": "add", "id": "A-12", "job": "sz-deviation-top10", "kind": "WORKER", "resp": "truth", "what": "C172 sourced-range research for V22 lettering minimum (D49) + Noema CAL numbers; approved pages must never fail it", "evidence": "Ravi CAL 13.5px vs proposed 36px; Noema CAL owed; round5 r-1262", "ts": "2026-12-16T23:20:40Z"}

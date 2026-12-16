@@ -1,0 +1,110 @@
+[
+ {
+  "job_id": "TLDR-P1815",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Production/20261216-1815.md",
+   "hq/lane_tldr/Production/20261216-1815.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1815 picked none exit 4",
+  "enqueued_at": 1797463118.704955
+ },
+ {
+  "job_id": "TLDR-1814",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-1814-resp.md",
+   "hq/lane_tldr/Context/20261216-1814-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1814.md",
+   "hq/lane_tldr/Context/20261216-1814.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1814 MINIMAL picked none exit4 sixth straight, ask A-4 repeated"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1814",
+  "enqueued_at": 1797463130.0277328
+ },
+ {
+  "job_id": "DEV-1811a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C143 vary-the-input: mint refuses consecutive test round repeating prior round input_sha (source pins+scope+unit), stamps input_sha, same_input_reason rerun override; planted selftest 181/181",
+  "enqueued_at": 1797463143.7028756
+ },
+ {
+  "job_id": "TLDR-1817",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-1816-resp.md",
+   "hq/lane_tldr/TestB/20261216-1816-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1816 idle",
+  "enqueued_at": 1797463152.6251514
+ },
+ {
+  "job_id": "TLDR-1821l",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1263.lock",
+   "hq/inbox_ravi/r-1263.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "liaison answer",
+  "enqueued_at": 1797463175.7252493
+ },
+ {
+  "job_id": "SWEEP-1820",
+  "author": "ravi",
+  "files": [
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/deviation_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 32,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

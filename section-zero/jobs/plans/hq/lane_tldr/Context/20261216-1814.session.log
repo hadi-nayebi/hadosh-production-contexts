@@ -1,0 +1,14 @@
+session_id: 972684b6-ae30-4080-84fc-1240e5937a8b
+18:16:12 step 1 RUN date; ls -t plans/hq/lane_tldr/Context/ | head -20; cat plans/job_types/ops/OPS-LANE-TLDR.md
+18:16:12 step 1 EXIT 0 OPS-LANE-TLDR v11 read; previous 1811 TLDR present, no 1811 resp yet (one wake)
+18:16:40 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-1811.md; head session log; asks.py seen/open/lens --job sz-ctx-lane-tldr
+18:16:41 step 2 EXIT 0 A-4 MINT open age 1 runs/2m; lens next growth; 1811 picked none exit4 fifth straight
+18:16:53 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+18:16:57 step 3 EXIT 0 fetch_exit:0 99c40d935 batch 18:15:40: 3 jobs (+162 -0 lines, 10 files) 
+18:17:06 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1814 --side ravi --claim
+18:18:18 step 4 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED ASSET-PLAN-U1-noema-R16-R: side noema != ravi NONE claimable. Every candidate was skipped (see SKIPPED). Review instead (non-maker): ['ASSET-ADOPT-U4-noema-T2', 'ASSET-ADOPT-U5T-ravi-R4'] 
+18:18:36 DECIDE picked none exit 4 sixth straight is mint fault; reprint open A-4, do not mint duplicate ask
+18:18:36 step 5 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1814.md; asks.py open check
+18:18:36 step 5 EXIT 0 TLDR written
+18:18:47 step 6 RUN OPS-LANE-TLDR deliverable1 check on 1814 TLDR && jobcommit TLDR-1814 --files TLDR session-log asks.jsonl --author ravi
+18:18:50 step 6 EXIT 0 deliverable1 check exit 0, jobcommit queued TLDR-1814 if check passed

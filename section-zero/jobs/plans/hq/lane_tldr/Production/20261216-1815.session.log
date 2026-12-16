@@ -1,0 +1,18 @@
+session_id: prod-worker-20261216-1815-a7f3
+18:16:00 step 1 RUN ls -t plans/hq/lane_tldr/Production/ | head -20 (previous TLDR 1811 has -resp, paired)
+18:16:00 step 1 EXIT 0 previous pair complete
+18:16:11 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+18:16:14 step 2 EXIT 0 fresh git fetched
+18:16:25 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1815 --side ravi --run-kind production --claim
+18:17:54 step 3 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED ASSET-PLAN-U1-noema-R16-R: side noema != ravi NONE claimable. Every candidate 
+18:18:03 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+18:18:04 step 4 EXIT 0 asks seen --job sz-prod-lane-tldr
+18:18:04 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+18:18:04 step 4 EXIT 0 asks open --job sz-prod-lane-tldr
+18:18:04 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+18:18:04 step 4 EXIT 0 asks lens --job sz-prod-lane-tldr --next
+18:18:31 DECIDE picked none exit 4; A-1 already open repeated, re-print not duplicate; lens communication
+18:18:31 step 5 RUN write TLDR 20261216-1815.md
+18:18:31 step 5 EXIT 0 TLDR written
+18:18:36 step 6 RUN python3 plans/context/jobcommit.py TLDR-P1815 "Production 1815 picked none exit 4" --files plans/hq/lane_tldr/Production/20261216-1815.md plans/hq/lane_tldr/Production/20261216-1815.session.log plans/hq/asks.jsonl --author ravi
+18:18:38 step 6 EXIT 0 jobcommit TLDR-P1815

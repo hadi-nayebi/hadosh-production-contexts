@@ -299,6 +299,46 @@ def declared_fill_keys(raw):
         if m and m.group(1) not in out: out.append(m.group(1))
     return out
 
+
+def input_sha_of(rec):
+    """C143 vary-the-input: identity of a round's input = sorted source
+    (path, sha) pins + scope + unit_num. Side, instance_id, objective and
+    targets are not input: both sides of one round share it by design
+    (watchdog1203), consecutive rounds must not."""
+    import hashlib
+    src = sorted((str(x.get("path")), str(x.get("sha") or ""))
+                 for x in (rec.get("source") or []) if isinstance(x, dict))
+    ident = json.dumps({"source": src, "scope": rec.get("scope") or {},
+                        "unit_num": rec.get("unit_num")}, sort_keys=True, default=str)
+    return hashlib.sha1(ident.encode()).hexdigest()
+
+def round_of(iid):
+    m = re.search(r"-R(\d+)$", str(iid or ""), re.I)
+    return int(m.group(1)) if m else None
+
+def check_vary_input(tid, fill, existing):
+    """C143: refuse a test round whose input_sha equals the previous
+    round's (highest round < this one, same type). A deliberate rerun
+    (type-fix retest on the failing input) names same_input_reason."""
+    rnd = round_of(fill.get("instance_id"))
+    if rnd is None or rnd < 2: return None
+    if str(fill.get("same_input_reason") or "").strip(): return None
+    prior = [(round_of(fm.get("instance_id")), fm) for fm in existing
+             if fm.get("type_id") == tid and round_of(fm.get("instance_id")) is not None
+             and round_of(fm.get("instance_id")) < rnd
+             and fm.get("instance_id") != fill.get("instance_id")]
+    if not prior: return None
+    top = max(r for r, _ in prior)
+    mine = input_sha_of(fill)
+    for r, fm in prior:
+        if r == top and (fm.get("input_sha") or input_sha_of(fm)) == mine:
+            raise SystemExit(
+                f"mint {tid}: round R{rnd} input_sha {mine[:12]} repeats R{top} "
+                f"({fm.get('instance_id')}) — vary the input between test rounds "
+                f"(C143); mint a different unit/segment/source, or name "
+                f"same_input_reason for a deliberate rerun")
+    return mine
+
 def mint(tid, fill):
     tfm, body = read(type_path(tid))
     for k in ("objective", "source", "target_files"):
@@ -508,6 +548,10 @@ def mint(tid, fill):
                 _diff = sorted({a for a, _ in _mine} ^ {a for a, _ in _theirs} |
                                {a for a, b in _mine if (a, b) not in _theirs})
                 raise SystemExit(f"mint {tid}: source differs from same-round {_fm['instance_id']} at {_diff} — both sides copy the round source list exactly, never re-pin fresh shas (watchdog1203, ASSEMBLE R3)")
+    # C143 vary-the-input: consecutive test rounds of one type must not
+    # carry the same input_sha (same round, both sides, still must match).
+    if os.path.isdir(INST):
+        check_vary_input(tid, fill, [fm for _p, fm, _b in all_inst()])
     # n-2212/n-2213 (ASSET-PLAN R8): beat_ids minted off-by-one (B021..
     # against a compartment starting B022) sealed CLAIMABLE and only
     # refused at seal, on both sides (copy-mint carried it). Every minted
@@ -575,6 +619,7 @@ def mint(tid, fill):
     fm = dict(tfm)
     fm.update(fill)
     fm["type_version"] = tfm.get("version", 1)
+    fm["input_sha"] = input_sha_of(fm)  # C143: round input identity, checked at next round mint
     fm.setdefault("attempts", 0)
     est = tfm.get("estimated_minutes", 10); b = bucket(est)
     fm["size_bucket"], fm["kill_at_minutes"] = b, 2 * b
@@ -1125,7 +1170,7 @@ def selftest():
     assert mint("T-DECL", dict(_pinbase, instance_id="PINOK-ravi-R4", score_source_json=_pinj, score_source_sha256=_pins)) == "PINOK-ravi-R4"; ok += 1  # honest pin mints
     _ambj = '{"unit": 10, "score": 99.0}'
     ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="PINOK-noema-R4", score_source_json=_ambj, score_source_sha256=_hpin2.sha256(_ambj.encode()).hexdigest()))  # r12-1 same-round ambient pin refused
-    assert mint("T-DECL", dict(_pinbase, instance_id="PINOK-noema-R5", score_source_json=_ambj, score_source_sha256=_hpin2.sha256(_ambj.encode()).hexdigest())) == "PINOK-noema-R5"; ok += 1  # new round may re-pin
+    assert mint("T-DECL", dict(_pinbase, instance_id="PINOK-noema-R5", source=[{"path": "src/t.md", "sha": "def"}], score_source_json=_ambj, score_source_sha256=_hpin2.sha256(_ambj.encode()).hexdigest())) == "PINOK-noema-R5"; ok += 1  # new round may re-pin on a varied input (C143)
     ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="PINOK-noema-R4", source=[{"path": "src/t.md", "sha": "xyz"}], score_source_json=_pinj, score_source_sha256=_pins))  # watchdog1203 same-round differing source sha refused (R3 shape)
     ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="PINOK-noema-R4", source=[{"path": "src/other.md", "sha": "abc"}], score_source_json=_pinj, score_source_sha256=_pins))  # watchdog1203 same-round differing source path refused
     assert mint("T-DECL", dict(_pinbase, instance_id="PINOK-noema-R4", score_source_json=_pinj, score_source_sha256=_pins)) == "PINOK-noema-R4"; ok += 1  # watchdog1203 exact source+pin copy mints
@@ -1133,6 +1178,17 @@ def selftest():
     ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="FONTOK-noema-R4", caption_font="Helvetica"))  # r13-1 same-round differing caption_font refused
     assert mint("T-DECL", dict(_pinbase, instance_id="FONTOK-noema-R4", caption_font="DejaVuSans")) == "FONTOK-noema-R4"; ok += 1  # r13-1 exact font pin copy mints
     ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="FONTBAD-ravi-R5", caption_font="DejaVu Sans"))  # r13-3 non-canonical pin form refused
+    # C143 vary-the-input: R2 repeating R1 input_sha refused; varied
+    # input mints; same-round other side sharing input mints; deliberate
+    # rerun with same_input_reason mints; input_sha stamped on instance.
+    _vary = dict(_decl, panel_ids='["P1"]', lead_inbox="inbox_ravi", run_kind="test", side="ravi")
+    assert mint("T-DECL", dict(_vary, instance_id="VARY-ravi-R1")) == "VARY-ravi-R1"; ok += 1
+    assert read(inst_path("VARY-ravi-R1"))[0].get("input_sha") == input_sha_of(_vary); ok += 1  # C143 input_sha stamped
+    assert mint("T-DECL", dict(_vary, instance_id="VARY-noema-R1", side="noema", lead_inbox="inbox_noema")) == "VARY-noema-R1"; ok += 1  # same round, same input: required
+    ok += expect_fail(mint, "T-DECL", dict(_vary, instance_id="VARY-ravi-R2"))  # C143 consecutive same-input round refused
+    assert mint("T-DECL", dict(_vary, instance_id="VARY-ravi-R2", source=[{"path": "src/other.md", "sha": "abc"}])) == "VARY-ravi-R2"; ok += 1  # C143 varied input passes
+    ok += expect_fail(mint, "T-DECL", dict(_vary, instance_id="VARY-ravi-R3", source=[{"path": "src/other.md", "sha": "abc"}]))  # C143 R3 repeating R2 refused
+    assert mint("T-DECL", dict(_vary, instance_id="VARY-ravi-R3", source=[{"path": "src/other.md", "sha": "abc"}], same_input_reason="type-fix retest on failing input")) == "VARY-ravi-R3"; ok += 1  # C143 named rerun mints
     _tx = os.path.join(d, "src", "tx.json"); open(_tx, "w").write('{"beats": ["B022", "B035.1", "B036"]}')
     ok += expect_fail(mint, "T-FILL", {"instance_id": "BEATBAD", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "unit_transcript": _tx, "beat_ids": "B021,B022"})  # n-2212 off-by-one beat_id refused at mint (R8 shape)
     ok += expect_fail(mint, "T-FILL", {"instance_id": "BEATNOTX", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "beat_ids": ["B022"]})  # n-2212 beat_ids without transcript refused
