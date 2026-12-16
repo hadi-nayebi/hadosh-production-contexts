@@ -96,7 +96,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U7S1-ravi-R1
 type_version: 10
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-SEG-IMAGE test round 1 (unit-of-five expansion per Hadi 03:13 via r-966): place panels P1+P2 and letter balloons for Unit 7 S1 from DONE PDF-SEG-DRAFT-U7S1-ravi-R4 draft + DONE panel images,
   same canonical input both sides; ravi side minted CLAIMABLE by queueR170 answering r-966'
@@ -131,19 +131,43 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-0330
+claimed_at: '2026-12-16T08:32:27+00:00'
+done_at: '2026-12-16T08:34:27+00:00'
+own_minutes: 2.0
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
 side: ravi
 priority: 20
+run_kind: test
+pages_file: plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-R1/pages.json
+segment: S1
+panel_ids:
+- P1
+- P2
+image_files:
+- plans/job_instances/PDF-PANEL-IMAGE-U7S1P1-ravi-R2/P1.png
+- plans/job_instances/PDF-PANEL-IMAGE-U7S1P2-ravi-R3/P2.png
+provenance_files:
+- plans/job_instances/PDF-PANEL-IMAGE-U7S1P1-ravi-R2/P1.provenance.txt
+- plans/job_instances/PDF-PANEL-IMAGE-U7S1P2-ravi-R3/P2.provenance.txt
+draft_file: plans/job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4/draft.json
+transcript: plans/context/units/unit-07/TRANSCRIPT_LOCKED.md
+transcript_sha: b7665d70ee2bad3d31558c253ffbe3f121569a40
+panels_per_page: 4
+image_min_w: 1920
+image_min_h: 1080
+image_min_std: 12
+lead_inbox: inbox_ravi
 history:
 - 2026-12-16T08:20:13+00:00 PLANNED->PENDING minted
 - 2026-12-16T08:20:16+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T08:32:27+00:00 CLAIMABLE->CLAIMED by Context-0330
+- 2026-12-16T08:34:27+00:00 CLAIMED->RUNNING
+- 2026-12-16T08:34:27+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-R1/pages.json
+kill_at: '2026-12-16T08:52:27+00:00'
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-R1/pages.json
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start

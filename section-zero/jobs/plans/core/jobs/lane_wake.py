@@ -9,9 +9,10 @@
 4. next          : the next CLAIMABLE instance for this lane (deadline, then smallest)
 5. --claim       : claim it and print the INSTRUCTION INJECTION: instance objective, targets,
                    kill time, lane overlay (plans/job_types/lanes/<lane>.md if present), type body
-Exit codes: 0 = job claimed/printed, 3 = nothing claimable (lane may review other lanes' SUBMITTED work), 2 = usage.
+Exit codes: 0 = claimed/printed · 3 = nothing claimable · 4 = candidates exist but all skipped (side/standards; see SKIPPED) · 5 = own live job, finish it · 2 = usage.
+Injection pipeline: INJECTORS (instance, history, lane+role overlay, standards) in fixed order, headed by one INJECTED: manifest line.
 """
-import os, sys, argparse, subprocess, hashlib
+import os, sys, argparse, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import jobs, history, json as _j
 
@@ -25,16 +26,142 @@ def standards_for(fm):
     return vj, doc.get("standards") or {k: v for k, v in doc.items() if not k.startswith("_")}
 
 
+# ── the picker: one place that decides WHAT a side-chat worker gets (Hadi 2026-12-15 23:50: "an important hub… keep it objectively correct")
+OPEN = ("CLAIMED", "RUNNING")            # only live work blocks a new pick; own BLOCKED is reported, the agent owns it (2330 stall)
+
+def side_of(fm):
+    """Explicit `side`, else read from the instance id (-ravi- / -noema-), else None. Unknown never passes a --side filter."""
+    if fm.get("side"): return fm["side"]
+    iid = fm.get("instance_id", "")
+    for s in ("ravi", "noema"):
+        if f"-{s}-" in iid or iid.endswith(f"-{s}"): return s
+    return None
+
+def standards_gate(fm):
+    """None if the instance can run, else the reason it can't (checked BEFORE claim, never after)."""
+    req = fm.get("standards_groups") or fm.get("requires_standards") or []
+    if not req: return None
+    try: vj, std = standards_for(fm)
+    except Exception as e: return f"standards unreadable ({e})"
+    miss = [k for k in req if k not in std]
+    return f"standards missing in {vj}: {miss}" if miss else None
+
+# D21 (Hadi 2026-12-16 03:13): a graduated type's remaining instances for the video are minted as
+# run_kind: production and picked continuously by a production lane; test lanes keep test rounds.
+# A production instance runs only when its type is graduated in the star ledger AND its pinned
+# type_version is not a post-graduation bump (versions_since_last_star): a changed type is unproven.
+LEDGER = os.path.join(HERE, "..", "..", "job_types", "_plan_jobs", "star_ledger.json")
+
+def graduated_types(path=None):
+    """{type: set(unproven post-star versions)} for graduated types, from the star ledger (one numbers source)."""
+    try: doc = _j.load(open(path or LEDGER))
+    except Exception: return {}
+    return {j["type"]: {str(v) for v in (j.get("versions_since_last_star") or [])}
+            for j in doc.get("jobs") or [] if j.get("graduated") is True}
+
+def run_kind_gate(fm, run_kind, grads):
+    """None if this lane may run the instance, else why not. run_kind None = a test lane."""
+    rk = fm.get("run_kind") or "test"
+    if rk not in ("test", "production"): return f"run_kind {rk!r} unknown (test|production)"
+    if run_kind is None or run_kind == "test":
+        return "production run: picked only by a --run-kind production lane" if rk == "production" else None
+    if rk != "production": return "test run: a production lane never picks test rounds"
+    t = fm.get("type_id")
+    if t not in grads: return f"type {t} not graduated (star ledger): production refused"
+    if str(fm.get("type_version")) in grads[t]: return f"type {t}@v{fm.get('type_version')} is a post-graduation bump (unproven): confirm it before production"
+    return None
+
+def lane_run_kind(lane, flag, cfgs=None):
+    """Effective run_kind for a lane: the lanes.*.yaml chat entry may pin it (Production lane); a flag that
+    contradicts the pin is a usage error (returns (None, reason)); no pin = the flag as given."""
+    import glob, yaml
+    if cfgs is None:
+        cfgs = [yaml.safe_load(open(f)) or {} for f in glob.glob(os.path.join(jobs.TYPES, "lanes", "lanes.*.yaml"))]
+    pins = {(c.get("chats") or {}).get(lane, {}).get("run_kind") for c in cfgs} - {None}
+    if len(pins) > 1: return None, f"lane {lane} pinned to several run_kinds {sorted(pins)}"
+    pin = next(iter(pins), None)
+    if pin and flag and flag != pin: return None, f"lane {lane} is pinned run_kind {pin}; --run-kind {flag} refused"
+    return (flag or pin), None
+
+def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None):
+    """cands = next_for(top=N) tuples (deadline, est, id, path, fm, body), already priority-sorted.
+    Returns (chosen or None, skipped [(id, reason)]). Pure: the selftest plants every rule."""
+    chosen, skipped = None, []
+    if grads is None: grads = graduated_types() if run_kind == "production" else {}
+    for c in cands:
+        fm = c[4]
+        if side and side_of(fm) != side: skipped.append((c[2], f"side {side_of(fm)} != {side}")); continue
+        why = run_kind_gate(fm, run_kind, grads)
+        if why: skipped.append((c[2], why)); continue
+        why = gate(fm)
+        if why: skipped.append((c[2], why)); continue
+        if chosen is None: chosen = c
+    return chosen, skipped
+
+# ── instruction injection pipeline: fixed order, each injector returns (name, summary, text) or None
+def inj_instance(fm, lane):
+    return ("instance", fm["instance_id"], f"CLAIMED {fm['instance_id']} · kill at {fm.get('kill_at')} ({fm.get('kill_at_minutes')} min)\n"
+            f"OBJECTIVE: {fm.get('objective')}\nTARGET FILES: {fm.get('target_files')}\nTARGET PATHS: {fm.get('target_paths')}\n"
+            f"MAY CREATE: {fm.get('may_create_paths')}\nSOURCE: {fm.get('source')}\n")
+
+def inj_history(fm, lane):
+    hb = history.history_block(fm)
+    if not hb: return None
+    n = sum(1 for l in hb.splitlines() if l.strip().startswith("- "))
+    return ("history", f"{n} lines", hb + "\nAnswer `history_read:` in your TLDR: each file above and what you did differently.")
+
+def inj_overlay(fm, lane):
+    names = [lane] + sorted(jobs.lane_names(lane) - {lane})
+    got = [(n, os.path.join(jobs.TYPES, "lanes", n + ".md")) for n in names]
+    got = [(n, f) for n, f in got if os.path.exists(f)]
+    if not got: return None
+    return ("overlay", ",".join(n for n, _ in got), "\n".join(f"LANE OVERLAY ({n}):\n" + open(f).read() for n, f in got))
+
+def inj_standards(fm, lane):
+    req = fm.get("standards_groups") or fm.get("requires_standards") or []
+    if not req: return None
+    vj, std = standards_for(fm)
+    out = [f"PROJECT STANDARDS from {vj} — defined for this project; apply them where relevant:"]
+    for k in req: out.append(f"--- video · {k} ---\n" + _j.dumps(std[k], indent=1, ensure_ascii=False))
+    import re as _re   # unit (and rare beat) standards are APPENDED, never replace the video's (Hadi 2026-12-15 02:07)
+    vdir = os.path.dirname(os.path.abspath(vj))
+    for uf in [f for f in (fm.get("target_files") or []) if f.endswith(".json")]:
+        up = uf if os.path.isabs(uf) else (uf if os.path.exists(uf) else os.path.join(vdir, uf))
+        try: unit = _j.load(open(up))
+        except Exception: continue
+        ustd = unit.get("standards") or {}
+        for k in [k for k in req if ustd.get(k)]:
+            out.append(f"--- unit {unit.get('id', uf)} · {k} (added for this unit) ---\n" + _j.dumps(ustd[k], indent=1, ensure_ascii=False))
+        for tp in fm.get("target_paths") or []:
+            m = _re.match(r"/beats/(\d+)", tp); beats = unit.get("beats") or []
+            if m and int(m.group(1)) < len(beats):
+                b = beats[int(m.group(1))]
+                for k in [k for k in req if (b.get("standards") or {}).get(k)]:
+                    out.append(f"--- beat {b.get('id')} · {k} (this beat only) ---\n" + _j.dumps(b["standards"][k], indent=1, ensure_ascii=False))
+    return ("standards", ",".join(req), "\n".join(out))
+
+LAYER_CONTRACT = """LAYER CONTRACT (you are the WORKER; map plans/job_types/lanes/RESPONSIBILITIES.md). Why each line: you hold one job's
+context; the side-chat agent is a different session, so it is the first review and owns communication; the lead sees both
+sides and owns Hadi, stars and cross-lead review.
+- Already done for you: the claim (lane_wake is the only claimer). If the type says to claim or write claimed_by, verify
+  claimed_by = you and move on; do not claim again.
+- You do: the type's steps, its checks, the seal, one commit, the TLDR with `actions:`.
+- The type's 'submit note' / 'note to the lead inbox' is the job's submit RECORD: write it exactly at the path its
+  deliverable check names (evidence the check reads), nothing more. It is not a message. (Older types still name a lead
+  inbox path; types move it to <instance_id>.files/submit.md at their next version, check_types W-LAYER lists them.)
+- You never: post to team channels or HQ, write any other note, message or voice anything to Hadi or Noema, review or judge
+  your own output, decide accept/reject/rerun, reactivate or redo. Each of those goes in `actions:` for the agent."""
+
+def inj_layer(fm, lane):
+    return ("layer", "worker", LAYER_CONTRACT)
+
 def skill_for(fm):
-    """D18 injector source: (relpath, text, sha256) or None.
-    Declared `skill:` in type/instance front matter must exist non-empty or
-    raise (STOP before claim — a declared craft doc missing is a broken
-    contract, never a silent no-skill run). Undeclared: the convention file
-    _skills/<TYPE>.skill.md injects when present (graduated seeds), absent
-    means no skill. Lines marked [contested ...] are parked out of the
-    injection until settled (owner curates, either lead contests)."""
-    declared = fm.get("skill")
-    rel = None
+    """D18 injector source: (relpath, text, sha256) or None (merged with Noema queueR141).
+    Declared `skill:` front matter must exist non-empty or raise (STOP before claim).
+    Undeclared: _skills/<TYPE>.skill.md injects by convention when present, absent = no
+    skill. Lines marked [contested ...] park out of the injection until settled."""
+    import hashlib
+    declared = fm.get("skill"); rel = None
     if declared:
         rel = str(declared)
         for pre in ("plans/job_types/", "job_types/"):
@@ -46,11 +173,27 @@ def skill_for(fm):
     path = os.path.join(jobs.TYPES, rel)
     text = open(path).read()  # declared-but-missing raises here, before claim
     if not text.strip(): raise ValueError(f"skill file empty: {path}")
-    kept = [ln for ln in text.splitlines() if "[contested" not in ln.lower()]
-    body = "\n".join(kept).strip() + "\n"
-    return (os.path.join("plans/job_types", rel), body,
-            hashlib.sha256(body.encode()).hexdigest())
+    body = "\n".join(ln for ln in text.splitlines() if "[contested" not in ln.lower()).strip() + "\n"
+    return (os.path.join("plans/job_types", rel), body, hashlib.sha256(body.encode()).hexdigest())
 
+def inj_skill(fm, lane):
+    got = skill_for(fm)
+    if not got: return None
+    p, body, sha = got
+    if fm.get("skill_sha") and fm["skill_sha"] != sha:   # skill moved after claim: the pin is the round's craft
+        return ("skill", f"{fm.get('type_id')}@PIN-MISMATCH",
+                f"JOB SKILL STOP: {p} sha {sha[:12]} != pinned skill_sha {fm['skill_sha'][:12]}. "
+                "Do not run on unpinned craft; BLOCKED in your TLDR actions for the agent.")
+    return ("skill", f"{fm.get('type_id')}@{sha[:12]}",
+            f"JOB SKILL ({p}, sha256 {sha} — craft, not contract; the type's checks still decide):\n" + body)
+
+INJECTORS = [inj_instance, inj_layer, inj_history, inj_overlay, inj_standards, inj_skill]   # add a new injection here, with a selftest plant
+
+def inject(fm, body, lane, injectors=None):
+    parts = [r for r in (f(fm, lane) for f in (injectors or INJECTORS)) if r]
+    manifest = " · ".join(f"{n}({s})" for n, s, _ in parts) + f" · type({fm.get('type_id')}@v{fm.get('type_version')})"
+    return (f"INJECTED: {manifest}\n(copy this line into your TLDR as `injected:` so the agent can check you received it)\n\n"
+            + "\n".join(t for _, _, t in parts) + "\nTYPE INSTRUCTIONS:\n" + body)
 
 def selftest():
     import tempfile
@@ -58,95 +201,91 @@ def selftest():
     bare = os.path.join(d, "STANDARDS.draft.json"); _j.dump({"transcript": [1], "visual": [2], "_about": "x"}, open(bare, "w"))
     wrap = os.path.join(d, "video.json"); _j.dump({"standards": {"transcript": [1]}}, open(wrap, "w"))
     fm = {"source": [{"path": "plans/context/compartments/unit-07.json"}, {"path": bare}]}
-    vj, std = standards_for(fm); assert vj == bare and std["visual"] == [2] and "_about" not in std; ok += 1  # pinned bare shape (2340 F1)
-    assert standards_for({"video_json": wrap})[1]["transcript"] == [1]; ok += 1                                # wrapped shape
+    vj, std = standards_for(fm); assert vj == bare and std["visual"] == [2] and "_about" not in std; ok += 1   # 1 pinned bare shape (2340 F1)
+    assert standards_for({"video_json": wrap})[1]["transcript"] == [1]; ok += 1                                 # 2 wrapped shape
     try: standards_for({"video_json": os.path.join(d, "nope.json")}); raise AssertionError
-    except Exception: ok += 1                                                                                  # unreadable refuses
-    # D18 skill injector plants
-    import os as _os
-    _t = jobs.TYPES; jobs.TYPES = _os.path.join(d, "types")
-    _os.makedirs(_os.path.join(jobs.TYPES, "_skills"))
-    open(_os.path.join(jobs.TYPES, "_skills", "T-JUDGE.skill.md"), "w").write(
-        "# craft\n- weigh the turn [run x]\n- disputed line [contested by noema 2026-12-16]\n")
-    got = skill_for({"type_id": "T-JUDGE"})
-    assert got and "weigh the turn" in got[1] and "disputed" not in got[1] and len(got[2]) == 64; ok += 1
-    assert skill_for({"type_id": "T-MECH"}) is None; ok += 1          # no seed, no skill
-    try: skill_for({"type_id": "T-X", "skill": "_skills/NOPE.skill.md"}); raise AssertionError
-    except Exception: ok += 1                                          # declared missing refuses
-    open(_os.path.join(jobs.TYPES, "_skills", "T-EMPTY.skill.md"), "w").write("  \n")
-    try: skill_for({"type_id": "T-EMPTY"}); raise AssertionError
-    except Exception: ok += 1                                          # empty seed refuses
-    jobs.TYPES = _t
-    print(f"lane_wake selftest PASS {ok}/{ok}")
+    except AssertionError: raise
+    except Exception: ok += 1                                                                                   # 3 unreadable refuses
+    C = lambda iid, **k: ("9999", 10, iid, "p", dict(instance_id=iid, **k), "BODY")
+    assert side_of({"instance_id": "X-U7-noema-R4"}) == "noema" and side_of({"instance_id": "X-U7-R4"}) is None; ok += 1  # 4 side read from id
+    ch, sk = pick([C("A-noema-R4"), C("B-U7-R4"), C("C-ravi-R4")], side="ravi", gate=lambda fm: None)
+    assert ch[2] == "C-ravi-R4" and len(sk) == 2; ok += 1                                       # 5 no-side and other-side never leak (2340 picked Noema's)
+    ch, sk = pick([C("A-ravi", standards_groups=["audio"], video_json=bare), C("B-ravi")], side="ravi")
+    assert ch[2] == "B-ravi" and "missing" in sk[0][1]; ok += 1                                 # 6 a standards-blocked job is skipped, the next runs
+    ch, _ = pick([C("A-ravi", standards_groups=["visual"], video_json=bare)], side="ravi"); assert ch; ok += 1   # 7 present standards pass
+    out = inject({"instance_id": "A", "type_id": "T", "type_version": 3, "standards_groups": ["visual"], "video_json": bare}, "BODY", "Zz",
+                 [inj_instance, inj_standards])
+    assert out.startswith("INJECTED: instance(A) · standards(visual) · type(T@v3)") and out.index("PROJECT STANDARDS") < out.index("TYPE INSTRUCTIONS"); ok += 1  # 8 manifest + order
+    assert "BLOCKED" not in OPEN; ok += 1                                                        # 9 own BLOCKED never stalls the lane (2330)
+    assert INJECTORS.index(inj_layer) == 1 and "lane_wake is the only claimer" in LAYER_CONTRACT and "never: post" in LAYER_CONTRACT; ok += 1  # 10 layer contract injected right after the instance (Hadi 23:57)
+    import hashlib as _h
+    skd = os.path.join(d, "_skills"); os.makedirs(skd); open(os.path.join(skd, "T.skill.md"), "w").write("craft line\ndisputed [contested by noema]\n")
+    _old = jobs.TYPES; jobs.TYPES = d
+    try:
+        got = skill_for({"type_id": "T"}); assert got and got[2] == _h.sha256(b"craft line\n").hexdigest() and "disputed" not in got[1]; ok += 1  # 11 skill found, contested parked, sha of injected body (D18)
+        r = inj_skill({"type_id": "T", "skill_sha": got[2]}, "Zz"); assert r[1].startswith("T@") and "craft line" in r[2]; ok += 1  # 12 pinned skill injected
+        r = inj_skill({"type_id": "T", "skill_sha": "0" * 64}, "Zz"); assert "PIN-MISMATCH" in r[1] and "STOP" in r[2]; ok += 1  # 13 moved skill refuses, never silent
+        assert inj_skill({"type_id": "NOPE"}, "Zz") is None; ok += 1  # 14 no skill file = no injection, no invented craft
+        try: skill_for({"type_id": "T", "skill": "_skills/NOPE.skill.md"}); raise AssertionError
+        except AssertionError: raise
+        except Exception: ok += 1  # 15 declared-but-missing skill refuses before claim (queueR141)
+    finally: jobs.TYPES = _old
+    # 16-20 D21 production lane (Hadi 03:13): production only via --run-kind production, only graduated types, never a post-graduation bump
+    G = {"T": {"12"}}
+    ch, sk = pick([C("P-ravi", run_kind="production", type_id="T", type_version=10), C("Q-ravi", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None)
+    assert ch[2] == "Q-ravi" and "production run" in sk[0][1]; ok += 1                       # 16 a test lane never picks production
+    ch, sk = pick([C("Q-ravi", type_id="T", type_version=10), C("P-ravi", run_kind="production", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None, run_kind="production", grads=G)
+    assert ch[2] == "P-ravi" and "test run" in sk[0][1]; ok += 1                              # 17 a production lane never picks a test round
+    ch, sk = pick([C("P-ravi", run_kind="production", type_id="U", type_version=3)], side="ravi", gate=lambda fm: None, run_kind="production", grads=G)
+    assert ch is None and "not graduated" in sk[0][1]; ok += 1                                # 18 ungraduated type refused
+    ch, sk = pick([C("P-ravi", run_kind="production", type_id="T", type_version=12)], side="ravi", gate=lambda fm: None, run_kind="production", grads=G)
+    assert ch is None and "post-graduation bump" in sk[0][1]; ok += 1                         # 19 post-graduation bump refused
+    led = os.path.join(d, "led.json"); _j.dump({"jobs": [{"type": "T", "graduated": True, "versions_since_last_star": [12]}, {"type": "U", "graduated": False}]}, open(led, "w"))
+    g = graduated_types(led); assert g == {"T": {"12"}} and graduated_types(os.path.join(d, "nope.json")) == {}; ok += 1  # 20 ledger read; unreadable = nothing graduated (fail closed)
+    P = [{"chats": {"Production": {"roles": ["builder"], "run_kind": "production"}, "Context": {"roles": ["builder"]}}}]
+    assert lane_run_kind("Production", None, P) == ("production", None) and lane_run_kind("Context", None, P) == (None, None) \
+        and lane_run_kind("Production", "test", P)[0] is None; ok += 1                       # 21 pinned lane forces production, contradicting flag refused
+    print(f"lane_wake selftest PASS {ok}/21")
 
 def main():
+    os.chdir(os.path.abspath(os.path.join(HERE, "..", "..", "..")))   # engine paths are relative to the polish root (cwd trap, n-1987)
     ap = argparse.ArgumentParser(); ap.add_argument("--lane", required=True); ap.add_argument("--worker", required=True)
     ap.add_argument("--tags"); ap.add_argument("--claim", action="store_true")
-    ap.add_argument("--side", help="only pick instances minted for this side (ravi|noema); 2340 Ravi lane picked Noema instance")
-    ap.add_argument("--top", type=int, default=0, help="also list the next N candidates with a history flag (Hadi 23:34)"); a = ap.parse_args()
-    jobs.ensure_root()  # queueR139 cwd trap: never seal picked-none from plans/
+    ap.add_argument("--side", help="only pick instances minted for this side (ravi|noema); unknown side never passes")
+    ap.add_argument("--run-kind", choices=["test", "production"], default=None,
+                    help="D21: production = pick only run_kind production instances of graduated types; default/test = never pick production")
+    ap.add_argument("--top", type=int, default=0, help="list the next N candidates with history flag and skip reasons"); a = ap.parse_args()
+    rk, why = lane_run_kind(a.lane, a.run_kind)
+    if why: print("USAGE:", why); sys.exit(2)
+    a.run_kind = rk
+    jobs.ensure_root()  # queueR139 cwd trap (merged from git 04e76e30): never seal picked-none from plans/
     killed = jobs.kill_scan(); unlocked = jobs.readiness()
-    mine = [(fm["instance_id"], fm["lifecycle"]) for _, fm, _ in jobs.all_inst()
-            if fm.get("lifecycle") in ("CLAIMED", "RUNNING", "BLOCKED") and (fm.get("claimed_by") or "").startswith(a.lane)]
-    print(f"[lane {a.lane}] killed now: {killed or 'none'} · unlocked: {len(unlocked)} {unlocked or '[]'} · open own: {mine or 'none'}")  # wake2333 F3: name unlocked ids, cap-HELD audit per wake
-    if mine:
-        print("FINISH OWN FIRST:", ", ".join(i for i, _ in mine)); sys.exit(0)
-    n = jobs.next_for(a.lane, a.tags.split(",") if a.tags else None, side=a.side)
-    if not n:
-        subs = [fm["instance_id"] for _, fm, _ in jobs.all_inst() if fm.get("lifecycle") == "SUBMITTED"
-                and not (fm.get("claimed_by") or "").startswith(a.lane)]
-        print("NONE claimable." + (f" Review instead (non-maker): {subs[:5]}" if subs else "")); sys.exit(3)
-    _, _, iid, p, fm, body = n
+    own = [(fm["instance_id"], fm["lifecycle"]) for _, fm, _ in jobs.all_inst()
+           if fm.get("lifecycle") in OPEN + ("BLOCKED",) and (fm.get("claimed_by") or "").split("-")[0] == a.lane]
+    live = [i for i, l in own if l in OPEN]; blocked = [i for i, l in own if l == "BLOCKED"]
+    print(f"[lane {a.lane}] killed now: {killed or 'none'} · unlocked: {len(unlocked)} {unlocked or '[]'} · "
+          f"running own: {live or 'none'} · blocked own (agent's to route): {blocked or 'none'}")
+    if live: print("FINISH OWN FIRST:", ", ".join(live)); sys.exit(5)
+    cands = jobs.next_for(a.lane, a.tags.split(",") if a.tags else None, top=200, side=a.side) or []
+    chosen, skipped = pick(cands, a.side, run_kind=a.run_kind)
+    for iid, why in skipped: print(f"SKIPPED {iid}: {why}")
     if a.top:
-        for c in jobs.next_for(a.lane, a.tags.split(",") if a.tags else None, top=a.top, side=a.side):
-            own, typ = history.history_flags(c[4])   # r-913: HAS HISTORY saturated; own/redo is the signal
+        for c in [c for c in cands if c[2] not in dict(skipped)][:a.top]:
+            own_h, typ_h = history.history_flags(c[4])   # merged from git f0db7419/ba130c6c (r-913): own/redo vs type peers
             print(f"CANDIDATE {c[2]} ({c[4].get('type_id')}, prio {c[4].get('priority', 50)})"
-                  + (" · OWN HISTORY" if own else "") + (" · TYPE HISTORY" if typ else ""))
+                  + (" · OWN HISTORY" if own_h else "") + (" · TYPE HISTORY" if typ_h else ""))
+    if not chosen:
+        subs = [fm["instance_id"] for _, fm, _ in jobs.all_inst() if fm.get("lifecycle") == "SUBMITTED"
+                and (fm.get("claimed_by") or "").split("-")[0] != a.lane]
+        print("NONE claimable." + (" Every candidate was skipped (see SKIPPED)." if skipped else "") +
+              (f" Review instead (non-maker): {subs[:5]}" if subs else "")); sys.exit(4 if skipped else 3)
+    _, _, iid, p, fm, body = chosen
     if not a.claim: print(f"NEXT {iid} ({fm.get('type_id')}, {fm.get('estimated_minutes')}m)"); sys.exit(0)
-    req = fm.get("standards_groups") or fm.get("requires_standards") or []
-    vj = std = None
-    if req:
-        try: vj, std = standards_for(fm)
-        except Exception as e: print(f"STANDARDS: cannot read: {e} — STOP, do not run without them (nothing claimed)"); sys.exit(4)
-        miss = [k for k in req if k not in std]
-        if miss: print(f"STANDARDS MISSING in {vj}: {miss} — STOP, held_on standards (nothing claimed)"); sys.exit(4)
     try: sk = skill_for(fm)
     except Exception as e: print(f"SKILL: {e} — STOP, do not run without the declared craft (nothing claimed)"); sys.exit(4)
-    fm = jobs.claim(iid, a.worker, skill=(sk[0], sk[2]) if sk else None)
-    overlay = os.path.join(jobs.TYPES, "lanes", a.lane + ".md")
-    print(f"CLAIMED {iid} · kill at {fm['kill_at']} ({fm['kill_at_minutes']} min)\n"
-          f"OBJECTIVE: {fm.get('objective')}\nTARGET FILES: {fm.get('target_files')}\nTARGET PATHS: {fm.get('target_paths')}\n"
-          f"MAY CREATE: {fm.get('may_create_paths')}\nSOURCE: {fm.get('source')}\n")
-    hb = history.history_block(fm)          # injected like the standards: past attempts, causes, session logs, parked problems
-    if hb: print(hb)
-    if os.path.exists(overlay): print("LANE OVERLAY:\n" + open(overlay).read())
-    if req:
-        print(f"PROJECT STANDARDS from {vj} — defined for this project; apply them where relevant:")
-        for k in req: print(f"--- video · {k} ---\n" + _j.dumps(std[k], indent=1, ensure_ascii=False))
-        # Unit (and rare beat) standards are APPENDED, never replace the video's (Hadi 2026-12-15 02:07).
-        import re as _re
-        vdir = os.path.dirname(os.path.abspath(vj))
-        for uf in [f for f in (fm.get("target_files") or []) if f.endswith(".json")]:
-            up = uf if os.path.isabs(uf) else os.path.join(vdir, uf)
-            try: unit = _j.load(open(up))
-            except Exception: continue
-            ustd = unit.get("standards") or {}
-            got = [k for k in req if ustd.get(k)]
-            if got: print(f"UNIT STANDARDS for {unit.get('id', uf)} (added for this unit; apply with the video's):")
-            for k in got: print(f"--- unit · {k} ---\n" + _j.dumps(ustd[k], indent=1, ensure_ascii=False))
-            for tp in fm.get("target_paths") or []:
-                m = _re.match(r"/beats/(\d+)", tp)
-                if not m: continue
-                beats = unit.get("beats") or []
-                i = int(m.group(1))
-                if i < len(beats):
-                    bstd = beats[i].get("standards") or {}
-                    for k in [k for k in req if bstd.get(k)]:
-                        print(f"--- beat {beats[i].get('id', i)} · {k} (rare, this beat only) ---\n" + _j.dumps(bstd[k], indent=1, ensure_ascii=False))
-    if sk:
-        print(f"injected: skill {sk[0]} sha256:{sk[2]} (pinned in instance as skill_sha)")
-        print("SKILL (craft, not contract — the type's checks still rule; Hadi lines outrank):\n" + sk[1])
-    print("TYPE INSTRUCTIONS:\n" + body)
+    fm = jobs.claim(iid, a.worker, skill=(sk[0], sk[2]) if sk else None)   # D18: pin skill_sha at claim
+    print(inject(fm, body, a.lane))
+
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--selftest"]: selftest()
