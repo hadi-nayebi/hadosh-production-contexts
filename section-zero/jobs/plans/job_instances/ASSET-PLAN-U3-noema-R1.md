@@ -93,8 +93,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U3-noema-R1
 type_version: 19
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'step 5 plan_check exit 3: job file is not in a git repo, claimed_head cannot be verified (no clone on Noema VM); claim commit 3451c27ab40b landed without claimed_head because lane_wake does not
+  write it, head moved past parent/grandparent range'
 objective: 'ASSET-PLAN v19 test round (Hadi 12:13/12:19 slot fill): list every asset the FINAL-stamped unit-03 PDF (unit-03-storyboard-v5.pdf, sha256 550d38bdc5010941) needs, one row per element occurrence
   with its producing type; empty canonical registry; CLAIMABLE for lane pick, no hand run; noema side copy-minted same source list watchdog1228'
 source:
@@ -129,9 +130,9 @@ redo_of: ''
 deadline: ''
 claimed_by: Execute-1237
 claimed_at: '2026-12-16T17:41:21+00:00'
-claimed_head: ''
+claimed_head: 38d20c2a8251a4bfe59407c478b4aa5cc25a5725
 maker_run: ''
-held_since: ''
+held_since: '2026-12-16T17:46:40+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -156,6 +157,8 @@ history:
 - 2026-12-16T17:35:46+00:00 PLANNED->PENDING minted copy of ASSET-PLAN-U3-ravi-R1 same source pins (watchdog1228 answering r-1059/r-1060)
 - 2026-12-16T17:35:46+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T17:41:21+00:00 CLAIMABLE->CLAIMED by Execute-1237
+- '2026-12-16T17:46:40+00:00 CLAIMED->BLOCKED step 5 plan_check exit 3: job file is not in a git repo, claimed_head cannot be verified (no clone on Noema VM); claim commit 3451c27ab40b landed without claimed_head
+  because lane_wake does not write it, head moved past parent/grandparent range'
 kill_at: '2026-12-16T18:21:21+00:00'
 ---
 

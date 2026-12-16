@@ -1,0 +1,20 @@
+session_id: execute-1237-c239e09b18ab4a22
+RUN setup filtered copy from queueR272/repo (fresh instances/types, stale lane_tldr) exit 0
+DECIDE narrow lane_tldr fetch to latest Execute files + sync-set, diff-first, fetch_gate enforced
+RUN sync.py exit 3 fetch_gate refused 955 (filtered copy missed .lock/no-ext files)
+DECIDE copy missing small files locally from queueR272 base, rerun diff-first sync; no GitHub blobs fetched
+RUN sync.py exit 0 head c5d5d8dec017a6e7fc3b8024cb6195d45f7efe1d fetch 22 syncset 5/5 present
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes.noema.yaml Execute=builder exit 0
+RUN read previous Execute 1228 TLDR+resp present exit 0
+RUN lane_wake Execute-1237 --side noema --claim exit 6 CLAIM-COMMIT FAILED ASSET-PLAN-U3-noema-R1 jobcommit path defect; killed PDF-ASSEMBLE-U8-ravi-R5 local only
+DECIDE verify remote CLAIMABLE then land claim via gh helper before work, as 1228
+RUN claim_land.py exit 0 claim commit 3451c27ab40b3c0f550af4678e7ba6835a536863 readback byte-identical, remote was CLAIMABLE side:noema
+RUN fetch PDF blob 6782d2d6 exit 0 sha256 550d38bdc5010941 matches pdf_sha; registry/transcript sha256 prefixes match fills; standards visual panels_per_page=4
+RUN render PDF pages 1-19 + sheets exit 0; walked collage p2-p7 panels P1-P31, description p9-p12, A3 shutter B033
+DECIDE cite slot capped at panels_per_page 4, occurrence distinguishes repeated cite+role+medium; balloons excluded as caption system
+RUN make_plan.py exit 0 rows 556; filled claimed_head 38d20c2a8251a4bfe59407c478b4aa5cc25a5725 (head checked at claim landing)
+RUN plan_check verbatim exit 3 REFUSED job file is not in a git repo; claimed_head cannot be verified
+RUN asset_checks note verbatim exit 0
+BLOCKED step 5 plan_check: no git clone on this VM and claim commit 3451c27 landed without claimed_head (lane_wake does not write it), head moved past parent/grandparent range so binding cannot pass for this claim
+DECIDE seal BLOCKED exact step+cause, commit plan+note as evidence, agent decides reactivate with change
+RUN jobs.py state BLOCKED exit 0

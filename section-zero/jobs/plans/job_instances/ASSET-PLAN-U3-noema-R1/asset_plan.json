@@ -1,0 +1,4023 @@
+{
+ "unit": "unit-03",
+ "pdf_sha": "550d38bdc5010941",
+ "registry_sha": "eb9689f4e89f0b8b",
+ "transcript_sha": "fdd7f93d90dadf02",
+ "assets": [
+  {
+   "id": "u3-001",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p2.1",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-002",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p2.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-003",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p2.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-004",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p2.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-005",
+   "medium": "blender",
+   "role": "canoe toy boat",
+   "cite": "p2.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-006",
+   "medium": "blender",
+   "role": "yacht toy boat",
+   "cite": "p2.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-007",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": "p2.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-008",
+   "medium": "motion",
+   "role": "canoe name plate",
+   "cite": "p2.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-009",
+   "medium": "motion",
+   "role": "yacht name plate",
+   "cite": "p2.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-010",
+   "medium": "motion",
+   "role": "galleon name plate",
+   "cite": "p2.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-011",
+   "medium": "motion",
+   "role": "c. 1600 date tag",
+   "cite": "p2.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-012",
+   "medium": "motion",
+   "role": "size guide bar with slider",
+   "cite": "p2.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-013",
+   "medium": "motion",
+   "role": "readout card 8",
+   "cite": "p2.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-014",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p2.2",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-015",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p2.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-016",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p2.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-017",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p2.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-018",
+   "medium": "blender",
+   "role": "canoe toy boat",
+   "cite": "p2.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-019",
+   "medium": "blender",
+   "role": "yacht toy boat",
+   "cite": "p2.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-020",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": "p2.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-021",
+   "medium": "motion",
+   "role": "canoe name plate",
+   "cite": "p2.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-022",
+   "medium": "motion",
+   "role": "yacht name plate",
+   "cite": "p2.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-023",
+   "medium": "motion",
+   "role": "galleon name plate",
+   "cite": "p2.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-024",
+   "medium": "motion",
+   "role": "c. 1600 date tag",
+   "cite": "p2.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-025",
+   "medium": "motion",
+   "role": "size guide bar with slider",
+   "cite": "p2.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-026",
+   "medium": "motion",
+   "role": "readout card 8 -5",
+   "cite": "p2.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-027",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p2.3",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-028",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p2.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-029",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p2.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-030",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p2.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-031",
+   "medium": "blender",
+   "role": "canoe toy boat",
+   "cite": "p2.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-032",
+   "medium": "blender",
+   "role": "yacht toy boat",
+   "cite": "p2.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-033",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": "p2.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-034",
+   "medium": "motion",
+   "role": "readout card 8 -5",
+   "cite": "p2.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-035",
+   "medium": "motion",
+   "role": "number line guide",
+   "cite": "p2.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-036",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p2.4",
+   "producer": "IMG-GENERATE",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-037",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p2.4",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-038",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p2.4",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-039",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p2.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-040",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": "p2.4",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-041",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p2.4",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-042",
+   "medium": "motion",
+   "role": "brown loop circling galleon base",
+   "cite": "p2.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-043",
+   "medium": "motion",
+   "role": "dashed vertical guide",
+   "cite": "p2.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-044",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p2.4",
+   "producer": "IMG-GENERATE",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-045",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p2.4",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-046",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p2.4",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-047",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p2.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-048",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": "p2.4",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-049",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p2.4",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-050",
+   "medium": "motion",
+   "role": "dashed vertical guide",
+   "cite": "p2.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-051",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p2.4",
+   "producer": "IMG-GENERATE",
+   "occurrence": 3
+  },
+  {
+   "id": "u3-052",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p2.4",
+   "producer": "BL-MODEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u3-053",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p2.4",
+   "producer": "BL-MODEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u3-054",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p2.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 3
+  },
+  {
+   "id": "u3-055",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": "p2.4",
+   "producer": "BL-MODEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u3-056",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p2.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-057",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p2.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-058",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p2.4",
+   "producer": "MG-LABEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u3-059",
+   "medium": "motion",
+   "role": "dashed vertical guide",
+   "cite": "p2.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 3
+  },
+  {
+   "id": "u3-060",
+   "medium": "motion",
+   "role": "dashed horizontal guide",
+   "cite": "p2.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-061",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p3.1",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-062",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p3.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-063",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p3.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-064",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p3.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-065",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": "p3.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-066",
+   "medium": "blender",
+   "role": "yacht toy boat",
+   "cite": "p3.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-067",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p3.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-068",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p3.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-069",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p3.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-070",
+   "medium": "motion",
+   "role": "dashed guide between galleon and yacht",
+   "cite": "p3.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-071",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p3.2",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-072",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p3.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-073",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p3.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-074",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p3.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-075",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": "p3.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-076",
+   "medium": "blender",
+   "role": "yacht toy boat",
+   "cite": "p3.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-077",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p3.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-078",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p3.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-079",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p3.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-080",
+   "medium": "motion",
+   "role": "dashed guide between galleon and yacht",
+   "cite": "p3.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-081",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p3.3",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-082",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p3.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-083",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p3.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-084",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p3.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-085",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": "p3.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-086",
+   "medium": "blender",
+   "role": "yacht toy boat",
+   "cite": "p3.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-087",
+   "medium": "blender",
+   "role": "runabout toy boat",
+   "cite": "p3.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-088",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p3.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-089",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p3.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-090",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p3.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-091",
+   "medium": "motion",
+   "role": "dashed guide line",
+   "cite": "p3.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-092",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p3.4",
+   "producer": "IMG-GENERATE",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-093",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p3.4",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-094",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p3.4",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-095",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p3.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-096",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": "p3.4",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-097",
+   "medium": "blender",
+   "role": "yacht toy boat",
+   "cite": "p3.4",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-098",
+   "medium": "blender",
+   "role": "runabout toy boat",
+   "cite": "p3.4",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-099",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p3.4",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-100",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p3.4",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-101",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p3.4",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-102",
+   "medium": "motion",
+   "role": "dashed vertical guide",
+   "cite": "p3.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-103",
+   "medium": "motion",
+   "role": "dashed horizontal guide",
+   "cite": "p3.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-104",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p3.4",
+   "producer": "IMG-GENERATE",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-105",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p3.4",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-106",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p3.4",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-107",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p3.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-108",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": "p3.4",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-109",
+   "medium": "blender",
+   "role": "yacht toy boat",
+   "cite": "p3.4",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-110",
+   "medium": "blender",
+   "role": "runabout toy boat",
+   "cite": "p3.4",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-111",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p3.4",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-112",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p3.4",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-113",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p3.4",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-114",
+   "medium": "motion",
+   "role": "size line highlight",
+   "cite": "p3.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-115",
+   "medium": "motion",
+   "role": "dashed guide line",
+   "cite": "p3.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-116",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p3.4",
+   "producer": "IMG-GENERATE",
+   "occurrence": 3
+  },
+  {
+   "id": "u3-117",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p3.4",
+   "producer": "BL-MODEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u3-118",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p3.4",
+   "producer": "BL-MODEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u3-119",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p3.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 3
+  },
+  {
+   "id": "u3-120",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": "p3.4",
+   "producer": "BL-MODEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u3-121",
+   "medium": "blender",
+   "role": "yacht toy boat",
+   "cite": "p3.4",
+   "producer": "BL-MODEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u3-122",
+   "medium": "blender",
+   "role": "runabout toy boat",
+   "cite": "p3.4",
+   "producer": "BL-MODEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u3-123",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p3.4",
+   "producer": "MG-LABEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u3-124",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p3.4",
+   "producer": "MG-LABEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u3-125",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p3.4",
+   "producer": "MG-LABEL",
+   "occurrence": 3
+  },
+  {
+   "id": "u3-126",
+   "medium": "motion",
+   "role": "size line highlight",
+   "cite": "p3.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-127",
+   "medium": "motion",
+   "role": "dashed guide line",
+   "cite": "p3.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-128",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p4.1",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-129",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p4.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-130",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p4.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-131",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p4.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-132",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": "p4.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-133",
+   "medium": "blender",
+   "role": "yacht toy boat",
+   "cite": "p4.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-134",
+   "medium": "blender",
+   "role": "runabout toy boat",
+   "cite": "p4.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-135",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p4.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-136",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p4.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-137",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p4.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-138",
+   "medium": "motion",
+   "role": "centre dot",
+   "cite": "p4.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-139",
+   "medium": "motion",
+   "role": "dashed axes cross",
+   "cite": "p4.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-140",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p4.2",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-141",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p4.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-142",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p4.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-143",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p4.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-144",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": "p4.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-145",
+   "medium": "blender",
+   "role": "yacht toy boat",
+   "cite": "p4.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-146",
+   "medium": "blender",
+   "role": "runabout toy boat",
+   "cite": "p4.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-147",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p4.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-148",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p4.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-149",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p4.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-150",
+   "medium": "motion",
+   "role": "galleon arrow ray",
+   "cite": "p4.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-151",
+   "medium": "motion",
+   "role": "yacht arrow ray",
+   "cite": "p4.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-152",
+   "medium": "motion",
+   "role": "runabout arrow ray",
+   "cite": "p4.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-153",
+   "medium": "motion",
+   "role": "centre dot",
+   "cite": "p4.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-154",
+   "medium": "motion",
+   "role": "dashed projection lines",
+   "cite": "p4.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-155",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p4.3",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-156",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-157",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-158",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p4.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-159",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-160",
+   "medium": "blender",
+   "role": "yacht toy boat",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-161",
+   "medium": "blender",
+   "role": "runabout toy boat",
+   "cite": "p4.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-162",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p4.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-163",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p4.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-164",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p4.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-165",
+   "medium": "motion",
+   "role": "galleon arrow ray",
+   "cite": "p4.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-166",
+   "medium": "motion",
+   "role": "yacht arrow ray",
+   "cite": "p4.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-167",
+   "medium": "motion",
+   "role": "runabout arrow ray",
+   "cite": "p4.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-168",
+   "medium": "motion",
+   "role": "centre dot",
+   "cite": "p4.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-169",
+   "medium": "motion",
+   "role": "dashed projection lines",
+   "cite": "p4.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-170",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p4.4",
+   "producer": "IMG-GENERATE",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-171",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p4.4",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-172",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p4.4",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-173",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p4.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-174",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": "p4.4",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-175",
+   "medium": "blender",
+   "role": "yacht toy boat",
+   "cite": "p4.4",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-176",
+   "medium": "blender",
+   "role": "runabout toy boat",
+   "cite": "p4.4",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-177",
+   "medium": "blender",
+   "role": "canoe toy boat",
+   "cite": "p4.4",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-178",
+   "medium": "blender",
+   "role": "kayak toy boat",
+   "cite": "p4.4",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-179",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p4.4",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-180",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p4.4",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-181",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p4.4",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-182",
+   "medium": "motion",
+   "role": "galleon arrow ray",
+   "cite": "p4.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-183",
+   "medium": "motion",
+   "role": "yacht arrow ray",
+   "cite": "p4.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-184",
+   "medium": "motion",
+   "role": "runabout arrow ray",
+   "cite": "p4.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-185",
+   "medium": "motion",
+   "role": "dotted tether to canoe",
+   "cite": "p4.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-186",
+   "medium": "motion",
+   "role": "dotted tether to kayak",
+   "cite": "p4.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-187",
+   "medium": "motion",
+   "role": "small pin rings",
+   "cite": "p4.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-188",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p4.4",
+   "producer": "IMG-GENERATE",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-189",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p4.4",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-190",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p4.4",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-191",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p4.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-192",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": "p4.4",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-193",
+   "medium": "blender",
+   "role": "yacht toy boat",
+   "cite": "p4.4",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-194",
+   "medium": "blender",
+   "role": "runabout toy boat",
+   "cite": "p4.4",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-195",
+   "medium": "blender",
+   "role": "canoe toy boat",
+   "cite": "p4.4",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-196",
+   "medium": "blender",
+   "role": "kayak toy boat",
+   "cite": "p4.4",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-197",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p4.4",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-198",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p4.4",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-199",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p4.4",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-200",
+   "medium": "motion",
+   "role": "galleon arrow ray",
+   "cite": "p4.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-201",
+   "medium": "motion",
+   "role": "yacht arrow ray",
+   "cite": "p4.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-202",
+   "medium": "motion",
+   "role": "runabout arrow ray",
+   "cite": "p4.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-203",
+   "medium": "motion",
+   "role": "dotted tether to canoe",
+   "cite": "p4.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-204",
+   "medium": "motion",
+   "role": "dotted tether to kayak",
+   "cite": "p4.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-205",
+   "medium": "motion",
+   "role": "small pin rings",
+   "cite": "p4.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-206",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p5.1",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-207",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-208",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-209",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p5.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-210",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-211",
+   "medium": "blender",
+   "role": "yacht toy boat",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-212",
+   "medium": "blender",
+   "role": "runabout toy boat",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-213",
+   "medium": "blender",
+   "role": "canoe toy boat",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-214",
+   "medium": "blender",
+   "role": "kayak toy boat",
+   "cite": "p5.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-215",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-216",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-217",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p5.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-218",
+   "medium": "motion",
+   "role": "kayak arrow ray",
+   "cite": "p5.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-219",
+   "medium": "motion",
+   "role": "canoe arrow ray",
+   "cite": "p5.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-220",
+   "medium": "motion",
+   "role": "galleon arrow ray",
+   "cite": "p5.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-221",
+   "medium": "motion",
+   "role": "yacht arrow ray",
+   "cite": "p5.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-222",
+   "medium": "motion",
+   "role": "runabout arrow ray",
+   "cite": "p5.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-223",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p5.2",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-224",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-225",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-226",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p5.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-227",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-228",
+   "medium": "blender",
+   "role": "yacht toy boat",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-229",
+   "medium": "blender",
+   "role": "runabout toy boat",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-230",
+   "medium": "blender",
+   "role": "canoe toy boat",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-231",
+   "medium": "blender",
+   "role": "kayak toy boat",
+   "cite": "p5.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-232",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p5.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-233",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p5.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-234",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p5.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-235",
+   "medium": "motion",
+   "role": "kayak arrow ray",
+   "cite": "p5.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-236",
+   "medium": "motion",
+   "role": "canoe arrow ray",
+   "cite": "p5.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-237",
+   "medium": "motion",
+   "role": "galleon arrow ray",
+   "cite": "p5.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-238",
+   "medium": "motion",
+   "role": "yacht arrow ray",
+   "cite": "p5.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-239",
+   "medium": "motion",
+   "role": "runabout arrow ray",
+   "cite": "p5.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-240",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p5.3",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-241",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-242",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-243",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p5.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-244",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-245",
+   "medium": "blender",
+   "role": "yacht toy boat",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-246",
+   "medium": "blender",
+   "role": "runabout toy boat",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-247",
+   "medium": "blender",
+   "role": "canoe toy boat",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-248",
+   "medium": "blender",
+   "role": "kayak toy boat",
+   "cite": "p5.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-249",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p5.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-250",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p5.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-251",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p5.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-252",
+   "medium": "motion",
+   "role": "kayak arrow ray",
+   "cite": "p5.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-253",
+   "medium": "motion",
+   "role": "canoe arrow ray",
+   "cite": "p5.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-254",
+   "medium": "motion",
+   "role": "galleon arrow ray",
+   "cite": "p5.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-255",
+   "medium": "motion",
+   "role": "yacht arrow ray",
+   "cite": "p5.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-256",
+   "medium": "motion",
+   "role": "runabout arrow ray",
+   "cite": "p5.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-257",
+   "medium": "motion",
+   "role": "double chevron on size axis",
+   "cite": "p5.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-258",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p5.4",
+   "producer": "IMG-GENERATE",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-259",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p5.4",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-260",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p5.4",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-261",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p5.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-262",
+   "medium": "blender",
+   "role": "galleon toy boat",
+   "cite": "p5.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-263",
+   "medium": "blender",
+   "role": "yacht toy boat",
+   "cite": "p5.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-264",
+   "medium": "blender",
+   "role": "canoe toy boat",
+   "cite": "p5.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-265",
+   "medium": "blender",
+   "role": "kayak toy boat",
+   "cite": "p5.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-266",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p5.4",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-267",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p5.4",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-268",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p5.4",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-269",
+   "medium": "motion",
+   "role": "canoe arrow ray",
+   "cite": "p5.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-270",
+   "medium": "motion",
+   "role": "kayak arrow ray",
+   "cite": "p5.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-271",
+   "medium": "motion",
+   "role": "yacht arrow ray",
+   "cite": "p5.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-272",
+   "medium": "motion",
+   "role": "galleon arrow ray",
+   "cite": "p5.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-273",
+   "medium": "motion",
+   "role": "brown loop circling canoe and kayak",
+   "cite": "p5.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-274",
+   "medium": "motion",
+   "role": "dashed guide line",
+   "cite": "p5.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-275",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p5.4",
+   "producer": "IMG-GENERATE",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-276",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p5.4",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-277",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p5.4",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-278",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p5.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-279",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p5.4",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-280",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p5.4",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-281",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p5.4",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-282",
+   "medium": "motion",
+   "role": "coracle name plate",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-283",
+   "medium": "motion",
+   "role": "coracle arrow ray",
+   "cite": "p5.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-284",
+   "medium": "motion",
+   "role": "kayak name plate",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-285",
+   "medium": "motion",
+   "role": "kayak arrow ray",
+   "cite": "p5.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-286",
+   "medium": "motion",
+   "role": "canoe name plate",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-287",
+   "medium": "motion",
+   "role": "canoe arrow ray",
+   "cite": "p5.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-288",
+   "medium": "motion",
+   "role": "longship name plate",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-289",
+   "medium": "motion",
+   "role": "longship arrow ray",
+   "cite": "p5.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-290",
+   "medium": "motion",
+   "role": "galleon name plate",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-291",
+   "medium": "motion",
+   "role": "galleon arrow ray",
+   "cite": "p5.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-292",
+   "medium": "motion",
+   "role": "runabout name plate",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-293",
+   "medium": "motion",
+   "role": "runabout arrow ray",
+   "cite": "p5.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-294",
+   "medium": "motion",
+   "role": "yacht name plate",
+   "cite": "p5.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-295",
+   "medium": "motion",
+   "role": "yacht arrow ray",
+   "cite": "p5.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-296",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p6.1",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-297",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p6.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-298",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p6.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-299",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p6.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-300",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-301",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-302",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-303",
+   "medium": "motion",
+   "role": "coracle name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-304",
+   "medium": "motion",
+   "role": "coracle arrow ray",
+   "cite": "p6.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-305",
+   "medium": "motion",
+   "role": "kayak name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-306",
+   "medium": "motion",
+   "role": "kayak arrow ray",
+   "cite": "p6.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-307",
+   "medium": "motion",
+   "role": "canoe name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-308",
+   "medium": "motion",
+   "role": "canoe arrow ray",
+   "cite": "p6.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-309",
+   "medium": "motion",
+   "role": "longship name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-310",
+   "medium": "motion",
+   "role": "longship arrow ray",
+   "cite": "p6.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-311",
+   "medium": "motion",
+   "role": "trireme name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-312",
+   "medium": "motion",
+   "role": "trireme arrow ray",
+   "cite": "p6.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-313",
+   "medium": "motion",
+   "role": "carrack name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-314",
+   "medium": "motion",
+   "role": "carrack arrow ray",
+   "cite": "p6.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-315",
+   "medium": "motion",
+   "role": "galleon name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-316",
+   "medium": "motion",
+   "role": "galleon arrow ray",
+   "cite": "p6.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-317",
+   "medium": "motion",
+   "role": "runabout name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-318",
+   "medium": "motion",
+   "role": "runabout arrow ray",
+   "cite": "p6.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-319",
+   "medium": "motion",
+   "role": "speedboat name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-320",
+   "medium": "motion",
+   "role": "speedboat arrow ray",
+   "cite": "p6.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-321",
+   "medium": "motion",
+   "role": "houseboat name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-322",
+   "medium": "motion",
+   "role": "houseboat arrow ray",
+   "cite": "p6.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-323",
+   "medium": "motion",
+   "role": "yacht name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-324",
+   "medium": "motion",
+   "role": "yacht arrow ray",
+   "cite": "p6.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-325",
+   "medium": "motion",
+   "role": "hovercraft name plate",
+   "cite": "p6.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-326",
+   "medium": "motion",
+   "role": "hovercraft arrow ray",
+   "cite": "p6.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-327",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p6.2",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-328",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p6.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-329",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p6.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-330",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p6.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-331",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-332",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-333",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-334",
+   "medium": "motion",
+   "role": "coracle name plate",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-335",
+   "medium": "motion",
+   "role": "coracle arrow ray",
+   "cite": "p6.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-336",
+   "medium": "motion",
+   "role": "kayak name plate",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-337",
+   "medium": "motion",
+   "role": "kayak arrow ray",
+   "cite": "p6.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-338",
+   "medium": "motion",
+   "role": "canoe name plate",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-339",
+   "medium": "motion",
+   "role": "canoe arrow ray",
+   "cite": "p6.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-340",
+   "medium": "motion",
+   "role": "longship name plate",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-341",
+   "medium": "motion",
+   "role": "longship arrow ray",
+   "cite": "p6.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-342",
+   "medium": "motion",
+   "role": "trireme name plate",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-343",
+   "medium": "motion",
+   "role": "trireme arrow ray",
+   "cite": "p6.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-344",
+   "medium": "motion",
+   "role": "carrack name plate",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-345",
+   "medium": "motion",
+   "role": "carrack arrow ray",
+   "cite": "p6.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-346",
+   "medium": "motion",
+   "role": "galleon name plate",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-347",
+   "medium": "motion",
+   "role": "galleon arrow ray",
+   "cite": "p6.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-348",
+   "medium": "motion",
+   "role": "runabout name plate",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-349",
+   "medium": "motion",
+   "role": "runabout arrow ray",
+   "cite": "p6.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-350",
+   "medium": "motion",
+   "role": "speedboat name plate",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-351",
+   "medium": "motion",
+   "role": "speedboat arrow ray",
+   "cite": "p6.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-352",
+   "medium": "motion",
+   "role": "houseboat name plate",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-353",
+   "medium": "motion",
+   "role": "houseboat arrow ray",
+   "cite": "p6.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-354",
+   "medium": "motion",
+   "role": "yacht name plate",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-355",
+   "medium": "motion",
+   "role": "yacht arrow ray",
+   "cite": "p6.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-356",
+   "medium": "motion",
+   "role": "hovercraft name plate",
+   "cite": "p6.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-357",
+   "medium": "motion",
+   "role": "hovercraft arrow ray",
+   "cite": "p6.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-358",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p6.3",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-359",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p6.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-360",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p6.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-361",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p6.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-362",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p6.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-363",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p6.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-364",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p6.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-365",
+   "medium": "motion",
+   "role": "coracle name plate",
+   "cite": "p6.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-366",
+   "medium": "motion",
+   "role": "coracle arrow ray",
+   "cite": "p6.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-367",
+   "medium": "motion",
+   "role": "kayak name plate",
+   "cite": "p6.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-368",
+   "medium": "motion",
+   "role": "kayak arrow ray",
+   "cite": "p6.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-369",
+   "medium": "motion",
+   "role": "canoe name plate",
+   "cite": "p6.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-370",
+   "medium": "motion",
+   "role": "canoe arrow ray",
+   "cite": "p6.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-371",
+   "medium": "motion",
+   "role": "longship name plate",
+   "cite": "p6.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-372",
+   "medium": "motion",
+   "role": "longship arrow ray",
+   "cite": "p6.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-373",
+   "medium": "motion",
+   "role": "trireme name plate",
+   "cite": "p6.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-374",
+   "medium": "motion",
+   "role": "trireme arrow ray",
+   "cite": "p6.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-375",
+   "medium": "motion",
+   "role": "carrack name plate",
+   "cite": "p6.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-376",
+   "medium": "motion",
+   "role": "carrack arrow ray",
+   "cite": "p6.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-377",
+   "medium": "motion",
+   "role": "galleon name plate",
+   "cite": "p6.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-378",
+   "medium": "motion",
+   "role": "galleon arrow ray",
+   "cite": "p6.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-379",
+   "medium": "motion",
+   "role": "runabout name plate",
+   "cite": "p6.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-380",
+   "medium": "motion",
+   "role": "runabout arrow ray",
+   "cite": "p6.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-381",
+   "medium": "motion",
+   "role": "speedboat name plate",
+   "cite": "p6.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-382",
+   "medium": "motion",
+   "role": "speedboat arrow ray",
+   "cite": "p6.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-383",
+   "medium": "motion",
+   "role": "houseboat name plate",
+   "cite": "p6.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-384",
+   "medium": "motion",
+   "role": "houseboat arrow ray",
+   "cite": "p6.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-385",
+   "medium": "motion",
+   "role": "yacht name plate",
+   "cite": "p6.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-386",
+   "medium": "motion",
+   "role": "yacht arrow ray",
+   "cite": "p6.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-387",
+   "medium": "motion",
+   "role": "hovercraft name plate",
+   "cite": "p6.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-388",
+   "medium": "motion",
+   "role": "hovercraft arrow ray",
+   "cite": "p6.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-389",
+   "medium": "image",
+   "role": "snapshot thumbnail card of the map",
+   "cite": "p6.3",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-390",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p6.4",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-391",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p6.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-392",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p6.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-393",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p6.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-394",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p6.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-395",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p6.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-396",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p6.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-397",
+   "medium": "motion",
+   "role": "coracle name plate",
+   "cite": "p6.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-398",
+   "medium": "motion",
+   "role": "coracle arrow ray",
+   "cite": "p6.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-399",
+   "medium": "motion",
+   "role": "kayak name plate",
+   "cite": "p6.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-400",
+   "medium": "motion",
+   "role": "kayak arrow ray",
+   "cite": "p6.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-401",
+   "medium": "motion",
+   "role": "canoe name plate",
+   "cite": "p6.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-402",
+   "medium": "motion",
+   "role": "canoe arrow ray",
+   "cite": "p6.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-403",
+   "medium": "motion",
+   "role": "longship name plate",
+   "cite": "p6.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-404",
+   "medium": "motion",
+   "role": "longship arrow ray",
+   "cite": "p6.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-405",
+   "medium": "motion",
+   "role": "trireme name plate",
+   "cite": "p6.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-406",
+   "medium": "motion",
+   "role": "trireme arrow ray",
+   "cite": "p6.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-407",
+   "medium": "motion",
+   "role": "carrack name plate",
+   "cite": "p6.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-408",
+   "medium": "motion",
+   "role": "carrack arrow ray",
+   "cite": "p6.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-409",
+   "medium": "motion",
+   "role": "galleon name plate",
+   "cite": "p6.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-410",
+   "medium": "motion",
+   "role": "galleon arrow ray",
+   "cite": "p6.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-411",
+   "medium": "motion",
+   "role": "runabout name plate",
+   "cite": "p6.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-412",
+   "medium": "motion",
+   "role": "runabout arrow ray",
+   "cite": "p6.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-413",
+   "medium": "motion",
+   "role": "speedboat name plate",
+   "cite": "p6.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-414",
+   "medium": "motion",
+   "role": "speedboat arrow ray",
+   "cite": "p6.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-415",
+   "medium": "motion",
+   "role": "houseboat name plate",
+   "cite": "p6.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-416",
+   "medium": "motion",
+   "role": "houseboat arrow ray",
+   "cite": "p6.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-417",
+   "medium": "motion",
+   "role": "yacht name plate",
+   "cite": "p6.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-418",
+   "medium": "motion",
+   "role": "yacht arrow ray",
+   "cite": "p6.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-419",
+   "medium": "motion",
+   "role": "hovercraft name plate",
+   "cite": "p6.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-420",
+   "medium": "motion",
+   "role": "hovercraft arrow ray",
+   "cite": "p6.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-421",
+   "medium": "image",
+   "role": "snapshot thumbnail card of the map",
+   "cite": "p6.4",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-422",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p7.1",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-423",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p7.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-424",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p7.1",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-425",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p7.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-426",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p7.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-427",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p7.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-428",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p7.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-429",
+   "medium": "motion",
+   "role": "coracle name plate",
+   "cite": "p7.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-430",
+   "medium": "motion",
+   "role": "coracle arrow ray",
+   "cite": "p7.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-431",
+   "medium": "motion",
+   "role": "kayak name plate",
+   "cite": "p7.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-432",
+   "medium": "motion",
+   "role": "kayak arrow ray",
+   "cite": "p7.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-433",
+   "medium": "motion",
+   "role": "canoe name plate",
+   "cite": "p7.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-434",
+   "medium": "motion",
+   "role": "canoe arrow ray",
+   "cite": "p7.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-435",
+   "medium": "motion",
+   "role": "longship name plate",
+   "cite": "p7.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-436",
+   "medium": "motion",
+   "role": "longship arrow ray",
+   "cite": "p7.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-437",
+   "medium": "motion",
+   "role": "trireme name plate",
+   "cite": "p7.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-438",
+   "medium": "motion",
+   "role": "trireme arrow ray",
+   "cite": "p7.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-439",
+   "medium": "motion",
+   "role": "carrack name plate",
+   "cite": "p7.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-440",
+   "medium": "motion",
+   "role": "carrack arrow ray",
+   "cite": "p7.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-441",
+   "medium": "motion",
+   "role": "galleon name plate",
+   "cite": "p7.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-442",
+   "medium": "motion",
+   "role": "galleon arrow ray",
+   "cite": "p7.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-443",
+   "medium": "motion",
+   "role": "runabout name plate",
+   "cite": "p7.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-444",
+   "medium": "motion",
+   "role": "runabout arrow ray",
+   "cite": "p7.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-445",
+   "medium": "motion",
+   "role": "speedboat name plate",
+   "cite": "p7.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-446",
+   "medium": "motion",
+   "role": "speedboat arrow ray",
+   "cite": "p7.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-447",
+   "medium": "motion",
+   "role": "houseboat name plate",
+   "cite": "p7.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-448",
+   "medium": "motion",
+   "role": "houseboat arrow ray",
+   "cite": "p7.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-449",
+   "medium": "motion",
+   "role": "yacht name plate",
+   "cite": "p7.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-450",
+   "medium": "motion",
+   "role": "yacht arrow ray",
+   "cite": "p7.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-451",
+   "medium": "motion",
+   "role": "hovercraft name plate",
+   "cite": "p7.1",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-452",
+   "medium": "motion",
+   "role": "hovercraft arrow ray",
+   "cite": "p7.1",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-453",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p7.2",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-454",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p7.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-455",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p7.2",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-456",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p7.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-457",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p7.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-458",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p7.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-459",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p7.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-460",
+   "medium": "motion",
+   "role": "coracle name plate",
+   "cite": "p7.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-461",
+   "medium": "motion",
+   "role": "coracle arrow ray",
+   "cite": "p7.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-462",
+   "medium": "motion",
+   "role": "kayak name plate",
+   "cite": "p7.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-463",
+   "medium": "motion",
+   "role": "kayak arrow ray",
+   "cite": "p7.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-464",
+   "medium": "motion",
+   "role": "canoe name plate",
+   "cite": "p7.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-465",
+   "medium": "motion",
+   "role": "canoe arrow ray",
+   "cite": "p7.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-466",
+   "medium": "motion",
+   "role": "longship name plate",
+   "cite": "p7.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-467",
+   "medium": "motion",
+   "role": "longship arrow ray",
+   "cite": "p7.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-468",
+   "medium": "motion",
+   "role": "trireme name plate",
+   "cite": "p7.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-469",
+   "medium": "motion",
+   "role": "trireme arrow ray",
+   "cite": "p7.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-470",
+   "medium": "motion",
+   "role": "carrack name plate",
+   "cite": "p7.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-471",
+   "medium": "motion",
+   "role": "carrack arrow ray",
+   "cite": "p7.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-472",
+   "medium": "motion",
+   "role": "galleon name plate",
+   "cite": "p7.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-473",
+   "medium": "motion",
+   "role": "galleon arrow ray",
+   "cite": "p7.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-474",
+   "medium": "motion",
+   "role": "runabout name plate",
+   "cite": "p7.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-475",
+   "medium": "motion",
+   "role": "runabout arrow ray",
+   "cite": "p7.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-476",
+   "medium": "motion",
+   "role": "speedboat name plate",
+   "cite": "p7.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-477",
+   "medium": "motion",
+   "role": "speedboat arrow ray",
+   "cite": "p7.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-478",
+   "medium": "motion",
+   "role": "houseboat name plate",
+   "cite": "p7.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-479",
+   "medium": "motion",
+   "role": "houseboat arrow ray",
+   "cite": "p7.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-480",
+   "medium": "motion",
+   "role": "yacht name plate",
+   "cite": "p7.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-481",
+   "medium": "motion",
+   "role": "yacht arrow ray",
+   "cite": "p7.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-482",
+   "medium": "motion",
+   "role": "hovercraft name plate",
+   "cite": "p7.2",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-483",
+   "medium": "motion",
+   "role": "hovercraft arrow ray",
+   "cite": "p7.2",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-484",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p7.3",
+   "producer": "IMG-GENERATE"
+  },
+  {
+   "id": "u3-485",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p7.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-486",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p7.3",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-487",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p7.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-488",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p7.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-489",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p7.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-490",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p7.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-491",
+   "medium": "motion",
+   "role": "coracle name plate",
+   "cite": "p7.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-492",
+   "medium": "motion",
+   "role": "coracle arrow ray",
+   "cite": "p7.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-493",
+   "medium": "motion",
+   "role": "kayak name plate",
+   "cite": "p7.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-494",
+   "medium": "motion",
+   "role": "kayak arrow ray",
+   "cite": "p7.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-495",
+   "medium": "motion",
+   "role": "canoe name plate",
+   "cite": "p7.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-496",
+   "medium": "motion",
+   "role": "canoe arrow ray",
+   "cite": "p7.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-497",
+   "medium": "motion",
+   "role": "longship name plate",
+   "cite": "p7.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-498",
+   "medium": "motion",
+   "role": "longship arrow ray",
+   "cite": "p7.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-499",
+   "medium": "motion",
+   "role": "trireme name plate",
+   "cite": "p7.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-500",
+   "medium": "motion",
+   "role": "trireme arrow ray",
+   "cite": "p7.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-501",
+   "medium": "motion",
+   "role": "carrack name plate",
+   "cite": "p7.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-502",
+   "medium": "motion",
+   "role": "carrack arrow ray",
+   "cite": "p7.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-503",
+   "medium": "motion",
+   "role": "galleon name plate",
+   "cite": "p7.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-504",
+   "medium": "motion",
+   "role": "galleon arrow ray",
+   "cite": "p7.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-505",
+   "medium": "motion",
+   "role": "runabout name plate",
+   "cite": "p7.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-506",
+   "medium": "motion",
+   "role": "runabout arrow ray",
+   "cite": "p7.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-507",
+   "medium": "motion",
+   "role": "speedboat name plate",
+   "cite": "p7.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-508",
+   "medium": "motion",
+   "role": "speedboat arrow ray",
+   "cite": "p7.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-509",
+   "medium": "motion",
+   "role": "houseboat name plate",
+   "cite": "p7.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-510",
+   "medium": "motion",
+   "role": "houseboat arrow ray",
+   "cite": "p7.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-511",
+   "medium": "motion",
+   "role": "yacht name plate",
+   "cite": "p7.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-512",
+   "medium": "motion",
+   "role": "yacht arrow ray",
+   "cite": "p7.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-513",
+   "medium": "motion",
+   "role": "hovercraft name plate",
+   "cite": "p7.3",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-514",
+   "medium": "motion",
+   "role": "hovercraft arrow ray",
+   "cite": "p7.3",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-515",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p7.4",
+   "producer": "IMG-GENERATE",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-516",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p7.4",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-517",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p7.4",
+   "producer": "BL-MODEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-518",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p7.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-519",
+   "medium": "motion",
+   "role": "Longer history axis label",
+   "cite": "p7.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-520",
+   "medium": "motion",
+   "role": "More recent designs axis label",
+   "cite": "p7.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-521",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p7.4",
+   "producer": "MG-LABEL",
+   "occurrence": 1
+  },
+  {
+   "id": "u3-522",
+   "medium": "motion",
+   "role": "coracle name plate",
+   "cite": "p7.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-523",
+   "medium": "motion",
+   "role": "coracle arrow ray",
+   "cite": "p7.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-524",
+   "medium": "motion",
+   "role": "kayak name plate",
+   "cite": "p7.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-525",
+   "medium": "motion",
+   "role": "kayak arrow ray",
+   "cite": "p7.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-526",
+   "medium": "motion",
+   "role": "canoe name plate",
+   "cite": "p7.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-527",
+   "medium": "motion",
+   "role": "canoe arrow ray",
+   "cite": "p7.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-528",
+   "medium": "motion",
+   "role": "longship name plate",
+   "cite": "p7.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-529",
+   "medium": "motion",
+   "role": "longship arrow ray",
+   "cite": "p7.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-530",
+   "medium": "motion",
+   "role": "trireme name plate",
+   "cite": "p7.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-531",
+   "medium": "motion",
+   "role": "trireme arrow ray",
+   "cite": "p7.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-532",
+   "medium": "motion",
+   "role": "carrack name plate",
+   "cite": "p7.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-533",
+   "medium": "motion",
+   "role": "carrack arrow ray",
+   "cite": "p7.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-534",
+   "medium": "motion",
+   "role": "galleon name plate",
+   "cite": "p7.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-535",
+   "medium": "motion",
+   "role": "galleon arrow ray",
+   "cite": "p7.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-536",
+   "medium": "motion",
+   "role": "runabout name plate",
+   "cite": "p7.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-537",
+   "medium": "motion",
+   "role": "runabout arrow ray",
+   "cite": "p7.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-538",
+   "medium": "motion",
+   "role": "speedboat name plate",
+   "cite": "p7.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-539",
+   "medium": "motion",
+   "role": "speedboat arrow ray",
+   "cite": "p7.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-540",
+   "medium": "motion",
+   "role": "houseboat name plate",
+   "cite": "p7.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-541",
+   "medium": "motion",
+   "role": "houseboat arrow ray",
+   "cite": "p7.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-542",
+   "medium": "motion",
+   "role": "yacht name plate",
+   "cite": "p7.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-543",
+   "medium": "motion",
+   "role": "yacht arrow ray",
+   "cite": "p7.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-544",
+   "medium": "motion",
+   "role": "hovercraft name plate",
+   "cite": "p7.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-545",
+   "medium": "motion",
+   "role": "hovercraft arrow ray",
+   "cite": "p7.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-546",
+   "medium": "image",
+   "role": "room background with books and key card",
+   "cite": "p7.4",
+   "producer": "IMG-GENERATE",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-547",
+   "medium": "blender",
+   "role": "wooden table",
+   "cite": "p7.4",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-548",
+   "medium": "blender",
+   "role": "celadon ceramic tray",
+   "cite": "p7.4",
+   "producer": "BL-MODEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-549",
+   "medium": "motion",
+   "role": "tray grid and axes",
+   "cite": "p7.4",
+   "producer": "MG-ELEMENT",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-550",
+   "medium": "motion",
+   "role": "History axis label",
+   "cite": "p7.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-551",
+   "medium": "motion",
+   "role": "Size axis label",
+   "cite": "p7.4",
+   "producer": "MG-LABEL",
+   "occurrence": 2
+  },
+  {
+   "id": "u3-552",
+   "medium": "blender",
+   "role": "houseboat toy boat",
+   "cite": "p7.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-553",
+   "medium": "blender",
+   "role": "hovercraft toy boat",
+   "cite": "p7.4",
+   "producer": "BL-MODEL"
+  },
+  {
+   "id": "u3-554",
+   "medium": "motion",
+   "role": "readout card 6 2",
+   "cite": "p7.4",
+   "producer": "MG-LABEL"
+  },
+  {
+   "id": "u3-555",
+   "medium": "motion",
+   "role": "dashed drop lines",
+   "cite": "p7.4",
+   "producer": "MG-ELEMENT"
+  },
+  {
+   "id": "u3-556",
+   "medium": "audio",
+   "role": "camera shutter sound cue",
+   "cite": "cue:B033",
+   "producer": "AUD-SFX-FIND"
+  }
+ ]
+}
