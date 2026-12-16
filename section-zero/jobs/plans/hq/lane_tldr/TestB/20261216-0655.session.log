@@ -1,0 +1,18 @@
+session_id: 55ddb542-fffe-4b18-aed6-bfc9f5ef364d
+06:56:00 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-TLDR v11; prev TLDR+resp 0652 present
+06:56:02 step 1 EXIT 0 fetch done prev resp present
+06:56:02 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0655 --side ravi --claim
+06:56:15 step 2 EXIT 0 claimed PDF-PANEL-IMAGE-U8S3P4-ravi-PROD-R
+06:56:15 step 3 RUN read instance+history files+brief/prompt, verify pinned shas
+06:56:36 step 3 EXIT 0 pinned shas 4/4 match; prompt now single full-frame no collage; hq_note check now inbox_ravi; history read
+06:56:36 DECIDE generate verbatim fixed prompt, view pixels, retry once verbatim if collage/text, seal BLOCKED if repeat
+06:56:36 step 4 RUN media.image_gen size 1920x1080 prompt verbatim P4.prompt.txt
+06:57:03 step 4 EXIT 0 webp 1920x1080 viewed: single dark sphere many small glowing points one warm larger no text no seams single frame
+06:57:03 step 5 RUN convert webp to P4.png, write provenance+submit, run 3 deliverable checks
+06:57:30 step 5 EXIT 0 image 0 provenance 0 hq_note 0
+06:57:30 step 6 RUN python3 plans/core/jobs/jobs.py state PDF-PANEL-IMAGE-U8S3P4-ravi-PROD-R SUBMITTED --note single-frame P4 passes
+06:57:52 step 6 EXIT 0 lifecycle SUBMITTED
+06:57:52 step 7 RUN write TLDR 20261216-0655.md + OPS-LANE-TLDR v11 checks
+06:58:02 step 7 EXIT 0 TLDR written; OPS-LANE-TLDR v11 checks 2/2 (total 5/5)
+06:58:02 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0655 TestB-0655-U8S3P4-R-SUBMITTED --files instance-R P4.png provenance submit TLDR session.log --author ravi
+06:58:03 step 8 EXIT 0 jobcommit queued TLDR-B0655

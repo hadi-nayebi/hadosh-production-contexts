@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U9S2P7-ravi-PROD
+result: P7.png 1920x1080 generated from stable prompt verbatim (1 take); wide calm dark-void field of language clusters as glowing landscape groupings, differing coloured glowing arrows each ending at a small identical warm boat shape (9 boats seen), faint unlabelled axes, everything still; no text/letters/numbers/balloons/captions/labels, no seams or sub-panels seen; image_sha 72a4ece8470dadf8340ec30067a16bb1a97cc4d2841806d5925ff30bd963ec6e
