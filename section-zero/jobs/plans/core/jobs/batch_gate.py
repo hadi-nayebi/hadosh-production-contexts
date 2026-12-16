@@ -5,7 +5,13 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
 1. Manifest path outside section-zero/ (stray repo/ prefix landed queueR67;
    Ravi deleted it 2f06c05d). Every manifest path must start section-zero/,
    with no absolute path and no .. segment.
-2. Owner resp overwrite: _reviews/<TYPE>-<owner>-resp<N>.md is create-only.
+2. Alloc pairing (queueR156, switch-on agreed r-954): a NEW numeric inbox
+   note (inbox_<lead>/<n|r>-<id>-*.md not in the existing tree) must carry
+   its _alloc/<n|r>-<id>.lock in the SAME manifest, and a lock must carry
+   its note — note-without-lock is how duplicate ids landed (two streams
+   allocating max+1 from one head, neither lock visible). Existing notes
+   (corrections) are exempt; non-numeric names (r-git-*, n-ack-*) exempt.
+3. Owner resp overwrite: _reviews/<TYPE>-<owner>-resp<N>.md is create-only.
    Resp scores were overwritten between streams (r-865: JSON-CHECK major12/9
    -> minor6/6), making the dispute record unstable. A resp path already in
    the existing tree is refused; a correction is a new resp<N+1> round.
@@ -23,7 +29,8 @@ import json, re, sys
 RESP_RX = re.compile(r"(^|/)job_types/_reviews/[^/]+-(noema|ravi)-resp\d+\.md$")
 # queueR152: alloc lock path is a pure function of lead+id; create-only like
 # resp, so two streams allocating the same id from one head collide here.
-ALLOC_RX = re.compile(r"(^|/)hq/inbox_(noema|ravi)/_alloc/[nr]-\d+\.lock$")
+ALLOC_RX = re.compile(r"(^|/)hq/inbox_(noema|ravi)/_alloc/([nr])-(\d+)\.lock$")
+NOTE_RX = re.compile(r"(^|/)hq/inbox_(noema|ravi)/([nr])-(\d+)(-[^/]*)?\.md$")
 
 def validate(paths, existing=None):
     errs = []
@@ -44,6 +51,21 @@ def validate(paths, existing=None):
                 errs.append(f"alloc lock create-only unproven (no tree given): {p}")
             elif p in existing:
                 errs.append(f"alloc lock already exists, id reserved by another stream (re-allocate): {p}")
+    # alloc pairing: new note <-> its lock, same manifest
+    pathset = {p for p in paths if isinstance(p, str)}
+    for p in pathset:
+        m = NOTE_RX.search(p)
+        if m and (existing is None or p not in existing):
+            lead, pre, num = m.group(2), m.group(3), m.group(4)
+            lock = p.rsplit("/", 1)[0] + f"/_alloc/{pre}-{num}.lock"
+            if lock not in pathset:
+                errs.append(f"inbox note without alloc lock in same manifest (pairing, queueR156): {p} needs {lock}")
+        m = ALLOC_RX.search(p)
+        if m:
+            lead, pre, num = m.group(2), m.group(3), m.group(4)
+            if not any(NOTE_RX.search(q) and NOTE_RX.search(q).group(2) == lead
+                       and NOTE_RX.search(q).group(4) == num for q in pathset):
+                errs.append(f"alloc lock without its inbox note in same manifest (pairing, queueR156): {p}")
     return errs
 
 def existing_from(tree):
@@ -53,6 +75,7 @@ def existing_from(tree):
 def selftest():
     ok = 0
     good = ["section-zero/jobs/plans/hq/inbox_noema/n-1-x.md",
+            "section-zero/jobs/plans/hq/inbox_noema/_alloc/n-1.lock",
             "section-zero/jobs/plans/job_types/_reviews/JSON-CHECK-noema-resp8.md"]
     assert validate(good, {"section-zero/other.md"}) == []; ok += 1
     assert validate(["repo/section-zero/x.md"], set()); ok += 1          # stray prefix
@@ -66,10 +89,17 @@ def selftest():
     review = "section-zero/jobs/plans/job_types/_reviews/JSON-CHECK-ravi-r8.md"
     assert validate([review], {review}) == []; ok += 1                   # reviews not resp-gated
     lock = "section-zero/jobs/plans/hq/inbox_noema/_alloc/n-2028.lock"
-    assert validate([lock], {"section-zero/other.md"}) == []; ok += 1   # fresh lock ok
+    note = "section-zero/jobs/plans/hq/inbox_noema/n-2028-x.md"
+    assert validate([lock, note], {"section-zero/other.md"}) == []; ok += 1  # paired ok
     assert validate([lock], {lock}); ok += 1                            # lock collision
     assert validate([lock], None); ok += 1                              # lock, no tree
-    print(f"batch_gate selftest {ok}/12 PASS"); return 0
+    assert validate([note], set()); ok += 1                    # note w/o lock refused
+    assert validate([lock], set()); ok += 1                    # lock w/o note refused
+    assert validate([note], {note}) == []; ok += 1             # existing note exempt
+    assert validate(["section-zero/jobs/plans/hq/inbox_ravi/r-git-161926.md"], set()) == []; ok += 1  # non-numeric exempt
+    wrong = "section-zero/jobs/plans/hq/inbox_noema/_alloc/n-2029.lock"
+    assert validate([note, wrong], set()); ok += 1             # mismatched id refused
+    print(f"batch_gate selftest {ok}/17 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
