@@ -1,0 +1,99 @@
+[
+ {
+  "job_id": "TLDR-1314",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1314-resp.md",
+   "hq/lane_tldr/Context/20261216-1314-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1314.md",
+   "hq/lane_tldr/Context/20261216-1314.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context1314 legibility U14 R3C BLOCKED execution-risk after claim"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1314 blocked",
+  "enqueued_at": 1797445209.9091733
+ },
+ {
+  "job_id": "TLDR-B1317",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-LEGIBILITY-U12-ravi-R4C-submit.md",
+   "hq/lane_tldr/TestB/20261216-1317.md",
+   "hq/lane_tldr/TestB/20261216-1317.session.log",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4C/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4C/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4C/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4C/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4C/render-4.png",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4C/render-5.png",
+   "jobs/ctx/TLDR-B1317.md"
+  ],
+  "deletes": [],
+  "lines_added": 191,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 1317 PDF-LEGIBILITY-U12-ravi-R4C SUBMITTED verdict fail 16/16",
+  "enqueued_at": 1797445220.7020097
+ },
+ {
+  "job_id": "TLDR-1313b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1084.lock",
+   "hq/inbox_ravi/r-1084.md",
+   "job_instances/ASSET-PLAN-U5-noema-R3.md",
+   "job_types/_claims/locks/ASSET-PLAN.fix.v19.lock"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1084 answering n-2197..2200; ASSET-PLAN-U5-noema-R3 DONE no star; ASSET-PLAN fix claim",
+  "enqueued_at": 1797445224.946347
+ },
+ {
+  "job_id": "TLDR-1320",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1317-resp.md",
+   "hq/lane_tldr/TestB/20261216-1317-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1317 legibility fail",
+  "enqueued_at": 1797445253.223838
+ },
+ {
+  "job_id": "SYNC-MERGE-1321",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]

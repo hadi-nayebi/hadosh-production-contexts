@@ -1,0 +1,22 @@
+session_id: testb-1317-917578fafd8a
+13:17:38 step 1 RUN date; ls TestB lane; cat OPS-LANE-TLDR.md (v11)
+13:17:38 step 1 EXIT 0 stamp 20261216-1317; previous TLDR 1314 awaiting resp (one wake, not >1)
+13:17:38 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs in repo
+13:17:38 step 2 EXIT 0 FETCH_HEAD f4e0ccd60
+DECIDE proceed to lane_wake claim; 1314 missing resp is one wake old
+13:17:38 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1317 --side ravi --claim
+13:18:18 step 3 EXIT 0 claimed PDF-LEGIBILITY-U12-ravi-R4C PDF-LEGIBILITY@v12 kill 13:28 EST; WARN instance not on FETCH_HEAD
+13:18:18 step 4 RUN cat instance file + history files listed
+13:18:45 step 4 EXIT 0 instance v12 16 panels 5 pages; history files read; pdf 842x595pt Helvetica+Helvetica-Bold text layer, sha matches pin
+DECIDE measure_method text-operators (text layer present); caption_px = font pt * 400 / 842
+13:18:45 step 5 RUN mkdir instance dir; pdftoppm -png -scale-to-x 400 -scale-to-y -1 unit-12.pdf render prefix; pdftotext -bbox
+13:19:25 step 5 EXIT 0 renders render-1..5.png at 400px; captions F1 Helvetica 10pt all 16 panels, caption_px 4.75, normalised 12.83 < 36
+13:19:25 step 6 RUN write checklist.json (16 fail V22 PDF-ASSEMBLE) + submit note; jobs.py --help seal
+13:19:34 step 6 EXIT 0 checklist+submit written
+13:19:34 step 7 RUN deliverable checks from instance front matter (5 checks)
+13:19:43 step 7 EXIT 0 checks 5/5 exit 0
+13:19:43 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U12-ravi-R4C --output plans/job_instances/PDF-LEGIBILITY-U12-ravi-R4C/checklist.json
+13:20:06 step 8 EXIT 0 seal SUBMITTED own_minutes 1.6
+13:20:06 step 9 RUN write TLDR 20261216-1317.md + OPS-LANE-TLDR deliverable checks
+13:20:18 step 9 EXIT 0 TLDR written; OPS-LANE-TLDR deliverable checks 2/2 exit 0 (first yaml parse attempt failed on --- split, reran via json.loads deliverables line)
+13:20:18 step 10 RUN python3 plans/context/jobcommit.py TLDR-B1317 --files instance checklist renders submit TLDR session log --author ravi
