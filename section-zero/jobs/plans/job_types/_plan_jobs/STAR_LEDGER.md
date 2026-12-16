@@ -1,6 +1,6 @@
 # Star ledger — 5 stars to graduate
 
-Generated 2026-12-16T18:16:30.735725+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 30 · graduated 6/101 · 475 stars to go.
+Generated 2026-12-16T18:29:27.078557+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 30 · graduated 6/101 · 475 stars to go. Catalog: 101 counted + 3 unlisted drafts (RESPONSIBILITIES, ROLES, TLDR-NOEMA); star denominator 505.
 
 ## Stars
 
@@ -43,12 +43,12 @@ Generated 2026-12-16T18:16:30.735725+00:00 from git (`muse/sz-jobs`), by `_plan_
 |---|---|---|---|---|---|---|---|
 | 1 | PDF-SEGMENT | 5/5 | 26 | 3 | v16 | none | 11 |
 | 2 | PDF-SEG-CONTEXT | 5/5 | 68 | 50 | v12 | none | 8 |
-| 3 | PDF-SEG-DRAFT | 5/5 | 64 | 2 | v15 | v15 | 16 |
+| 3 | PDF-SEG-DRAFT | 5/5 | 66 | 2 | v15 | none | 16 |
 | 4 | PDF-PANEL-IMAGE | 5/5 | 138 | 109 | v8 | none | 0 |
 | 5 | OPS-LANE-TLDR | 0/5 | 0 | 0 | v11 | none | 22 |
 | 6 | OPS-LANE-RESPOND | 0/5 | 0 | 0 | v9 | none | 14 |
 | 7 | PDF-SEG-IMAGE | 5/5 | 58 | 13 | v11 | none | 2 |
-| 8 | PDF-ASSEMBLE | 5/5 | 10 | 0 | v12 | v12 | 2 |
+| 8 | PDF-ASSEMBLE | 5/5 | 10 | 0 | v12 | v12 | 3 |
 
 ## Every run
 
@@ -211,7 +211,9 @@ Generated 2026-12-16T18:16:30.735725+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-SEG-DRAFT-U8S6-ravi-PROD | v14 | DONE | 1.2 | 903f9070,f120a07a,b4caca07 | 06:40 | Production-agent:yes |
 | PDF-SEG-DRAFT-U7S2-ravi-PROD | v15 | CLAIMABLE | untimed | 903f9070,b7665d70,535f1016 | - | - |
 | PDF-SEG-DRAFT-U7S2-ravi-CONF | v15 | DONE | 0.4 | 903f9070,b7665d70,1bb4e65f,535f1016 | 12:51 | noema-queueR274:yes |
-| PDF-SEG-DRAFT-U7S2-noema-CONF | v15 | SUBMITTED | 1.3 | 903f9070,b7665d70,1bb4e65f,535f1016 | 13:02 | - |
+| PDF-SEG-DRAFT-U7S2-noema-CONF | v15 | DONE | 1.3 | 903f9070,b7665d70,1bb4e65f,535f1016 | 13:02 | ravi-xrev1314:yes |
+| PDF-SEG-DRAFT-U7S3-ravi-PROD | v15 | CLAIMABLE | untimed | 903f9070,b7665d70,535f1016 | - | - |
+| PDF-SEG-DRAFT-U7S4-ravi-PROD | v15 | CLAIMABLE | untimed | 903f9070,b7665d70,535f1016 | - | - |
 | PDF-PANEL-IMAGE-U6S1P1-ravi-R1 | v8 | DONE | 0.3 | 2e94a436,ab7f272d,61de305f | 22:58 | noema:yes |
 | PDF-PANEL-IMAGE-U6S1P1-noema-R1 | v8 | DONE | 6.0 | 2e94a436,ab7f272d,61de305f | 22:47 | ravi:yes |
 | PDF-PANEL-IMAGE-U6S1P2-noema-R1 | v8 | HELD | untimed | 2e94a436,2fe1d95a,61de305f | - | - |
@@ -421,23 +423,23 @@ Generated 2026-12-16T18:16:30.735725+00:00 from git (`muse/sz-jobs`), by `_plan_
 
 ## Totals
 
-- Runs: 364 (29 untimed) · failed rounds 177
+- Runs: 366 (31 untimed) · failed rounds 177
 - Cost: worker-minutes per star 19.62 (runs only; cross-reviews and owner fixes carry no start stamp yet, so they are not in this number)
-- Runs per star 12.13 · fix versions per star 0.67
+- Runs per star 12.2 · fix versions per star 0.67
 - Duration: mean wall-minutes per star 54.8 (round start or previous star → star, waits included)
 - Peak concurrent runs measured 4
 
 ## Projection (estimate)
 
 - Throughput across open jobs together: 1.73–1.77 stars per wall-hour (middle 1.77).
-- 475 stars to go → about 269.0–274.0 wall-hours (middle 269.0), if the rate holds. An estimate, not a commitment.
+- 475 stars to go → about 269.0–275.0 wall-hours (middle 269.0), if the rate holds. An estimate, not a commitment.
 - Ceiling if all three open jobs keep one round in flight at the measured per-star pace: 3.17 stars/h → about 149.7 wall-hours. Not reached yet: rounds have mostly waited on reviews and fixes, not run side by side.
-- Based on 30 stars, 29 untimed run(s); first rounds of easy PDF jobs, so later jobs may be slower.
+- Based on 30 stars, 31 untimed run(s); first rounds of easy PDF jobs, so later jobs may be slower.
 
 ## Capacity check
 
 - Model: 3 open jobs × (2 runs + 2 cross-reviews) = up to 12 concurrent workers; measured peak concurrent runs 4.
-- Machine now: load 5.66 on 4 CPUs = 142% (ceiling 80%) → over ceiling.
+- Machine now: load 1.75 on 4 CPUs = 44% (ceiling 80%) → room.
 
 ## How the estimate is computed
 

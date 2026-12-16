@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T18:16:30.735725+00:00",
+ "generated": "2026-12-16T18:29:27.078557+00:00",
  "jobs": [
   {
    "job": "1",
@@ -2897,10 +2897,32 @@
      "instance": "PDF-SEG-DRAFT-U7S2-noema-CONF",
      "side": "noema",
      "version": "15",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 1.3,
      "input_sha": "903f9070,b7665d70,1bb4e65f,535f1016",
      "done": "2026-12-16T18:02:36+00:00",
+     "reviews": [
+      "ravi-xrev1314:yes"
+     ]
+    },
+    {
+     "instance": "PDF-SEG-DRAFT-U7S3-ravi-PROD",
+     "side": "ravi",
+     "version": "15",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,b7665d70,535f1016",
+     "done": null,
+     "reviews": []
+    },
+    {
+     "instance": "PDF-SEG-DRAFT-U7S4-ravi-PROD",
+     "side": "ravi",
+     "version": "15",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "903f9070,b7665d70,535f1016",
+     "done": null,
      "reviews": []
     }
    ],
@@ -2968,6 +2990,14 @@
      "same_input": true,
      "same_version": true,
      "end": "2026-12-16T07:49:30+00:00"
+    },
+    {
+     "ravi": "PDF-SEG-DRAFT-U7S2-ravi-CONF",
+     "noema": "PDF-SEG-DRAFT-U7S2-noema-CONF",
+     "result": "star",
+     "same_input": true,
+     "same_version": true,
+     "end": "2026-12-16T18:14:57+00:00"
     }
    ],
    "stars": [
@@ -3167,9 +3197,7 @@
    "confirmation": true,
    "graduated": true,
    "current_version": 15,
-   "versions_since_last_star": [
-    15
-   ],
+   "versions_since_last_star": [],
    "review_files": [
     [
      "PDF-SEG-DRAFT-noema-crossreview-U7S1-R4.md",
@@ -7608,6 +7636,10 @@
     [
      "PDF-ASSEMBLE-ravi-r12.md",
      "2026-12-16T16:45:23+00:00"
+    ],
+    [
+     "PDF-ASSEMBLE-ravi-r13.md",
+     "2026-12-16T18:25:24+00:00"
     ]
    ]
   }
@@ -7617,13 +7649,13 @@
   "graduated": 6,
   "total_jobs": 101,
   "remaining_stars": 475,
-  "runs_total": 364,
-  "runs_untimed": 29,
+  "runs_total": 366,
+  "runs_untimed": 31,
   "failed_rounds": 177,
   "worker_min_total": 588.7,
   "peak_concurrent_runs": 4,
   "worker_min_per_star": 19.62,
-  "runs_per_star": 12.13,
+  "runs_per_star": 12.2,
   "fix_versions_per_star": 0.67,
   "wall_min_per_star_mean": 54.8,
   "projection": {
@@ -7632,7 +7664,7 @@
    "rate_low": 1.73,
    "rate_mid": 1.77,
    "rate_high": 1.77,
-   "hours_low_rate": 274.0,
+   "hours_low_rate": 275.0,
    "hours_mid_rate": 269.0,
    "hours_high_rate": 269.0,
    "ceiling_rate_3_open": 3.17,
@@ -7642,13 +7674,21 @@
   "capacity": {
    "max_concurrent_workers_model": 12,
    "peak_concurrent_runs_measured": 4,
-   "load1": 5.66,
+   "load1": 1.75,
    "cpus": 4,
-   "load_ratio": 1.42,
-   "under_ceiling": false
-  }
+   "load_ratio": 0.44,
+   "under_ceiling": true
+  },
+  "catalog_phrase": "101 counted + 3 unlisted drafts (RESPONSIBILITIES, ROLES, TLDR-NOEMA)",
+  "star_denominator": 505
  },
- "git_ref": "50f42f12a",
+ "catalog_phrase": "101 counted + 3 unlisted drafts (RESPONSIBILITIES, ROLES, TLDR-NOEMA)",
+ "unlisted_drafts": [
+  "RESPONSIBILITIES",
+  "ROLES",
+  "TLDR-NOEMA"
+ ],
+ "git_ref": "e5cddb492",
  "untracked_test_types": [
   "ASSET-PLAN",
   "PDF-LEGIBILITY"
