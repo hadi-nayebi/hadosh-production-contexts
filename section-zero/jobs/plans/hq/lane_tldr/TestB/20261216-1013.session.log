@@ -1,0 +1,27 @@
+session_id: worker-TestB-1013-e6a9ec75
+10:14:18 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo)
+10:14:20 step 1 EXIT 0 fresh git fetched
+10:14:20 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1013 --side ravi --claim
+10:14:42 step 2 EXIT 0 claimed PDF-SEG-IMAGE-U14S4-ravi-PROD INJECTED history 5 lines
+10:14:42 step 3 RUN cat instance + history files + type deliverables
+10:14:52 step 3 EXIT 0 instance+history read; skill pinned f563cd7b
+10:14:52 step 4 RUN git hash-object sources; cat draft.json provenance
+10:15:25 step 4 EXIT 0 all 5 source shas match mint; draft P9 2 balloons P10 1 balloon axis []
+10:15:25 DECIDE bold Chapter One / Subscribe / with us, verbatim otherwise per skill
+10:15:25 step 5 RUN python build pages.json + submit note, verify prompt/image sha256 vs provenance
+10:17:22 step 5 EXIT 0 pages.json+submit written, shas match provenance
+10:17:22 step 6 RUN jobs.py --help / seal help
+10:18:12 step 6 EXIT 0 seal needs --output
+10:18:12 step 7 RUN jobs.py check PDF-SEG-IMAGE-U14S4-ravi-PROD
+10:19:01 step 7 EXIT 2 jobs.py check needs --changed; run deliverable checks directly from front matter
+10:19:01 step 8 RUN python extract deliverables[].check and run each
+10:20:47 step 8 EXIT 0 deliverable checks 4/4
+10:20:47 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U14S4-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U14S4-ravi-PROD/pages.json
+10:21:40 step 9 EXIT 0 sealed SUBMITTED own 6.3
+10:21:40 step 10 RUN write TLDR 20261216-1013.md
+10:21:40 step 10 EXIT 0 TLDR written
+10:21:40 step 11 RUN OPS-LANE-TLDR v11 deliverable checks with report_file/lane fills
+10:22:19 step 11 EXIT 1 yaml split on --- inside check string, not TLDR; rerun line-delimited
+10:22:56 step 11 EXIT 0 OPS-LANE-TLDR checks 2/2 (total 6/6)
+10:22:56 step 12 RUN python3 plans/context/jobcommit.py TLDR-B1013 "TestB 1013 PDF-SEG-IMAGE-U14S4-ravi-PROD submitted" --files instance pages.json submit TLDR session.log --author ravi
+10:23:00 step 12 EXIT 0 jobcommit queued TLDR-B1013 (verify in fresh git, agent action 2)

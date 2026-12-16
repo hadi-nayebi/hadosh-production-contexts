@@ -1,0 +1,57 @@
+{
+  "segment": "S4",
+  "panel_ids": [
+    "P9",
+    "P10"
+  ],
+  "panel_count": 2,
+  "panel_images": [
+    {
+      "panel_id": "P9",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U14S4P9-ravi-PROD/P9.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U14S4P9-ravi-PROD/P9.provenance.txt",
+      "prompt_sha": "88fbf2494932d3f1c565095af89e0deec900125b8b87819c25f736a020bfe8ba",
+      "image_sha": "84565a8ea22f0f0d26d4aa04c0764626fa191d6c161233d5b3e0342d056b637f"
+    },
+    {
+      "panel_id": "P10",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-ravi-PROD/P10.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-ravi-PROD/P10.provenance.txt",
+      "prompt_sha": "9e2ac64c8931bb3a701a24d8b5de57053af34c3cf625575c0c874737b05a6a76",
+      "image_sha": "1d8843d2094d76aeafafc1577bde7d79efc10ae50201a9a892dd8ba2baa13fa5"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P9",
+        "P10"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P9",
+          "lettering": "That journey starts in **Chapter One**."
+        },
+        {
+          "panel_id": "P9",
+          "lettering": "**Subscribe** and follow along, so you don't miss it."
+        },
+        {
+          "panel_id": "P10",
+          "lettering": "And the picture you developed here comes **with us**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P9",
+          "labels": []
+        },
+        {
+          "panel_id": "P10",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}
