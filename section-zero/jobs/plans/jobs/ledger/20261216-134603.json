@@ -1,0 +1,121 @@
+[
+ {
+  "job_id": "TLDR-P1344",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1344.md",
+   "hq/lane_tldr/Production/20261216-1344.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1344 picked none",
+  "enqueued_at": 1797446698.532383
+ },
+ {
+  "job_id": "TLDR-1343",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1340-resp.md",
+   "hq/lane_tldr/TestB/20261216-1340-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1340 fresh blocked",
+  "enqueued_at": 1797446703.324988
+ },
+ {
+  "job_id": "LIAISON-1343",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-1345__liaison__1345.md",
+   "jobs/ctx/LIAISON-1343.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison sweep n-2200..2205 all answered, no brief",
+  "enqueued_at": 1797446716.6928582
+ },
+ {
+  "job_id": "TLDR-1344",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1340-resp.md",
+   "hq/lane_tldr/TestB/20261216-1340-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1340 fix exit",
+  "enqueued_at": 1797446721.7867935
+ },
+ {
+  "job_id": "CLAIM-TestB-1345",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL2.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U4-ravi-CAL2 by TestB-1345 before work",
+  "enqueued_at": 1797446722.8281858
+ },
+ {
+  "job_id": "TLDR-1343a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1095.lock",
+   "hq/inbox_ravi/r-1095.md",
+   "job_instances/PDF-LEGIBILITY-U10-noema-R1.md",
+   "job_types/_claims/locks/PDF-LEGIBILITY.review.v13.lock"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stamp LEGIBILITY-U10-noema-R1 DONE + r-1095 answering n-2204/n-2205",
+  "enqueued_at": 1797446732.6152062
+ },
+ {
+  "job_id": "SWEEP-1346",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1341-resp.md",
+   "hq/team_ravi/production-20261216-1343__production__1343.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

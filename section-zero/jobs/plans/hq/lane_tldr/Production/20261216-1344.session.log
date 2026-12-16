@@ -1,0 +1,7 @@
+session_id: prod-worker-20261216-1344-a5958848
+13:44:32 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1344 --side ravi --run-kind production --claim
+13:44:48 step 1 EXIT 4 NONE claimable; SKIPPED 3 noema-side, 3 ravi test rounds
+13:45:00 DECIDE picked none MINIMAL, mint fault finding, no instance to run
+13:45:00 step 2 RUN write TLDR plans/hq/lane_tldr/Production/20261216-1344.md
+13:45:00 step 2 EXIT 0 TLDR written
+13:45:10 step 3 RUN python3 plans/context/jobcommit.py TLDR-P1344 "Production 1344 picked none" --files plans/hq/lane_tldr/Production/20261216-1344.md plans/hq/lane_tldr/Production/20261216-1344.session.log --author ravi

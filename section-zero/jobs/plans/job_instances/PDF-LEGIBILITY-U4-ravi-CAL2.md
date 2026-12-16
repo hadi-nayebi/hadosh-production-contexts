@@ -88,21 +88,21 @@ deliverables:
 - kind: font_binding
   path: plans/context/units/unit-04-APPROVED-v7.pdf
   check: python3 -c "import subprocess,json,sys; out=subprocess.run(['pdffonts','plans/context/units/unit-04-APPROVED-v7.pdf'],capture_output=True,text=True).stdout; fonts=sorted({l.split()[0].split('+')[-1]
-    for l in out.splitlines()[2:] if l.strip()}); c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/checklist.json')); mm=c['measure_method']; ok=(fonts==[]) if mm=='render-cap-height'
-    else (bool(fonts) and all(p['lettering_font'] in fonts for p in c['panels'])); print(fonts,mm); sys.exit(0 if ok else 1)"
+    for l in out.splitlines()[2:] if l.strip()}); c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/checklist.json')); mm=c['measure_method']; ok=(fonts==[]) if mm=='render-cap-height' else
+    (bool(fonts) and all(p['lettering_font'] in fonts for p in c['panels'])); print(fonts,mm); sys.exit(0 if ok else 1)"
 - kind: hq_note
   path: plans/hq/inbox_ravi/PDF-LEGIBILITY-U4-ravi-CAL2-submit.md
-  check: python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-LEGIBILITY-U4-ravi-CAL2-submit.md --instance PDF-LEGIBILITY-U4-ravi-CAL2 --keys result,fail_count,verdict && python3
-    -c "import json,re,sys; c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/checklist.json')); n=open('plans/hq/inbox_ravi/PDF-LEGIBILITY-U4-ravi-CAL2-submit.md').read(); f=sum(1 for
-    p in c['panels'] if p['verdict']=='fail'); m=dict(re.findall(r'^(fail_count|verdict):\s*(\S+)\s*$',n,re.M)); sys.exit(0 if m.get('fail_count')==str(f) and m.get('verdict')==('fail' if f else 'pass')
-    else 1)"
+  check: python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/PDF-LEGIBILITY-U4-ravi-CAL2-submit.md --instance PDF-LEGIBILITY-U4-ravi-CAL2 --keys result,fail_count,verdict && python3 -c
+    "import json,re,sys; c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U4-ravi-CAL2/checklist.json')); n=open('plans/hq/inbox_ravi/PDF-LEGIBILITY-U4-ravi-CAL2-submit.md').read(); f=sum(1 for p in
+    c['panels'] if p['verdict']=='fail'); m=dict(re.findall(r'^(fail_count|verdict):\s*(\S+)\s*$',n,re.M)); sys.exit(0 if m.get('fail_count')==str(f) and m.get('verdict')==('fail' if f else 'pass') else
+    1)"
 git_schema: {}
 ab_role: none
 ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U4-ravi-CAL2
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-04 at v13 (queueR279 copy-mint of ravi CAL pins exactly; v13 font/width binding, banned default-sans set) (D31, r-1079): measure smallest hand-lettered balloon
   cap height per page on the Hadi-approved anchor PDF, measure_method render-cap-height, lettering_font raster-hand-lettered; expected verdict PASS recorded at mint; min_caption_px 36 raw 1080p, source
@@ -167,8 +167,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-1345
+claimed_at: '2026-12-16T18:45:20+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -242,9 +242,10 @@ history:
 - 2026-12-16T18:33:51+00:00 PENDING->HELD waiting plans/context/units/unit-04/APPROVED.md
 - 2026-12-16T18:34:08+00:00 HELD->CLAIMABLE anchor sources present in tree at pinned shas (local sync absence only)
 - 2026-12-16T18:42:00+00:00 SUPERSEDED v12->v13 copy of noema side shape (n-2205 ask, TLDR-1337) + STANDARDS pin
+- 2026-12-16T18:45:20+00:00 CLAIMABLE->CLAIMED by TestB-1345
 held_since: '2026-12-16T18:33:51+00:00'
 held_count: 1
-kill_at: ''
+kill_at: '2026-12-16T19:05:20+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

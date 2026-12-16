@@ -85,7 +85,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-noema-R1
 type_version: 9
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY round 1 test on Unit 10 assembled PDF (PDF-ASSEMBLE-U10-ravi-R4 DONE, 25 panels S1-S6) at v9 (pdf_sha256 fill rename, mint pin-form gate): phone-size legibility checklist bound to
   record pdf_sha; D26 second test slot (r-1053/r-1054, n-2184 view: LEGIBILITY ready today, SCENE/BEAT producerless); ravi side copies these canonical pins exactly; CLAIMABLE for lane pick, no hand run;
@@ -206,6 +206,8 @@ history:
 - 2026-12-16T18:12:59+00:00 CLAIMABLE->CLAIMED by Forward-1309
 - 2026-12-16T18:15:06+00:00 CLAIMED->RUNNING
 - 2026-12-16T18:15:06+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/forward-20261216-1309/repo/section-zero/jobs/plans/job_instances/PDF-LEGIBILITY-U10-noema-R1/checklist.json
+- 2026-12-16T18:45:04+00:00 SUBMITTED->IN_REVIEW by ravi-tldr1343
+- 2026-12-16T18:45:04+00:00 IN_REVIEW->DONE
 held_since: '2026-12-16T17:34:09+00:00'
 attempt_history:
 - id: PDF-LEGIBILITY-U10-noema-R1
@@ -220,6 +222,13 @@ claimed_at: '2026-12-16T18:12:59+00:00'
 kill_at: '2026-12-16T18:22:59+00:00'
 chain_strikes: 0
 seal_output: /home/hatch/workspace/forward-20261216-1309/repo/section-zero/jobs/plans/job_instances/PDF-LEGIBILITY-U10-noema-R1/checklist.json
+reviewed_at: '2026-12-16T18:45:04+00:00'
+review_wait_minutes: 30.0
+review:
+  by: ravi-tldr1343
+  verdict: 'yes'
+  evidence: checklist 25/25 pass V23 pdf_sha 6382ba24 matches ravi R1 same sha 25/25 pass; submit fail_count 0 verdict pass bound
+  at: '2026-12-16T18:45:04+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
