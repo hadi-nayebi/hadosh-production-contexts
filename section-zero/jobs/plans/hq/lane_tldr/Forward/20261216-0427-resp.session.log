@@ -1,0 +1,6 @@
+session_id: forward-0427-agent
+RUN sync fresh head fetch changed-only, five sync-set files present exit 0
+RUN materialize pair from git exit 0; P2.png viewed in pixels
+RUN instance deliverable checks x3 verbatim exit 0/0/0
+DECIDE review 5/5 claims ok accept; F1 prompt defect routed upstream
+RUN team_post end-of-run + lane-pair; resp landing without HQ.json, HQ pointer on fresh head after
