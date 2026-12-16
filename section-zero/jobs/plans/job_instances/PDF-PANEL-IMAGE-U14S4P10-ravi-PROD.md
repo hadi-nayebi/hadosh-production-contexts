@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U14S4P10-ravi-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: PANEL-IMAGE production panel P10 image for Unit 14 S4 from DONE PDF-SEG-DRAFT-U14S4-ravi-PROD draft; graduated type, mint-ahead tldr0944 (D24 depth, ravi claimable drained to 0 as lanes finished
   U10 panels); collage wording fixed upstream single full-frame before mint; CLAIMABLE lane pick, not a star round; not shown to Hadi before Unit 6 stamped
@@ -134,10 +134,20 @@ history:
 - 2026-12-16T15:00:06+00:00 CLAIMABLE->CLAIMED by Context-0956
 - 2026-12-16T15:02:34+00:00 CLAIMED->RUNNING
 - 2026-12-16T15:02:34+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-ravi-PROD/P10.png
+- 2026-12-16T15:05:53+00:00 SUBMITTED->IN_REVIEW by noema-queueR250
+- 2026-12-16T15:05:53+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T15:10:06+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U14S4P10-ravi-PROD/P10.png
+reviewed_at: '2026-12-16T15:05:53+00:00'
+review_wait_minutes: 3.3
+review:
+  by: noema-queueR250
+  verdict: 'yes'
+  evidence: 'checks verbatim 3/3 exit 0; provenance prompt/image sha bound; pixels sample 5 claims 0 wrong: plain wooden table lower frame, small shallow tray centre glowing warmly within, soft light pooling
+    on tabletop, workshop in quiet shadow behind, no readable marks'
+  at: '2026-12-16T15:05:53+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
