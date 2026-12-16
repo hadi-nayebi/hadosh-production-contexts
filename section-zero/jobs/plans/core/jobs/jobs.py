@@ -618,6 +618,14 @@ def check(iid, changed, before_dir=None, after_dir=None):
 # ---------- seal / review / kill ----------
 def seal(iid, output):
     p = inst_path(iid); fm, body = read(p)
+    # watchdog1153 (r-1050 shared seal-evidence): lifecycle must never say
+    # SUBMITTED while a non-note deliverable is absent from the tree — the
+    # U10 ravi R4 seal landed with no pdf/record. hq_note is exempt: the
+    # lane writes it from the stamp this function prints.
+    _missing = [d["path"] for d in fm.get("deliverables") or []
+                if isinstance(d, dict) and d.get("path") and not d["path"].endswith("-submit.md")
+                and not os.path.exists(d["path"])]
+    if _missing: raise SystemExit(f"seal {iid} refused: deliverable(s) absent from tree {_missing} — land outputs before sealing")
     if fm.get("lifecycle") == "CLAIMED": move(fm, "RUNNING")
     t = now(); fm["done_at"] = iso(t)
     fm["own_minutes"] = round((t - parse_t(fm["claimed_at"])).total_seconds() / 60, 1)
@@ -645,10 +653,31 @@ def review(iid, by, verdict, evidence):
     new.update(instance_id=rid, redo_of=iid, not_by=[fm.get("claimed_by")], reviewer_cause=evidence, attempt_history=trail, lifecycle="PLANNED")
     move(new, "PENDING", f"redo of {iid}"); write(inst_path(rid), new, body); return rid
 
+def seal_evidence(fm):
+    """watchdog1153 (r-1049 seal-race): a CLAIMED/RUNNING instance past kill_at
+    whose seal already landed in this tree must not flip KILLED. Evidence =
+    submit note in an hq inbox AND every non-note deliverable path present
+    (or done_at+seal_output already stamped). Note alone or outputs alone
+    (pre-created at mint) prove nothing. Returns the evidence string or None."""
+    if fm.get("done_at") and fm.get("seal_output"):
+        return f"done_at {fm['done_at']} seal_output {fm['seal_output']}"
+    iid = fm.get("instance_id", "")
+    hq = os.path.join(os.path.dirname(INST), "hq")
+    notes = sorted(glob.glob(os.path.join(hq, "inbox_*", iid + "-submit.md")))
+    if not notes: return None
+    outs = [d["path"] for d in fm.get("deliverables") or []
+            if isinstance(d, dict) and d.get("path") and not d["path"].endswith("-submit.md")]
+    if not outs or not all(os.path.exists(o) for o in outs): return None
+    return f"submit note {notes[0]} + {len(outs)} deliverable(s) present"
+
 def kill_scan(at=None):
     t = parse_t(at) if at else now(); out = []
     for p, fm, body in all_inst():
         if fm.get("lifecycle") in ("CLAIMED", "RUNNING") and fm.get("kill_at") and parse_t(fm["kill_at"]) <= t:
+            ev = seal_evidence(fm)
+            if ev:  # sealed in tree, lifecycle flip just has not landed: spare, never KILLED
+                print(f"kill-scan spared {fm['instance_id']}: seal evidence ({ev}); lifecycle {fm['lifecycle']} past kill_at {fm['kill_at']} — seal/stamp, do not kill")
+                continue
             move(fm, "KILLED", f"passed kill_at {fm['kill_at']} ({fm['kill_at_minutes']} min)")
             fm["killed_count"] = fm.get("killed_count", 0) + 1; write(p, fm, body); out.append(fm["instance_id"])
     return out
@@ -779,6 +808,36 @@ def selftest():
     reactivate("C", "split into two beats"); claim("C", "w1"); kill_scan(iso(now() + dt.timedelta(minutes=21)))
     ok += expect_fail(reactivate, "C", "estimate raised")                                     # killed twice -> escalated
     assert read(inst_path("C"))[0]["lifecycle"] == "ESCALATED"; ok += 1
+    # watchdog1153 seal-race: note+deliverables in tree spares past-kill CLAIMED;
+    # note alone and outputs alone still kill.
+    for _iid, _note, _out in (("SEALED1", True, True), ("NOTEONLY", True, False), ("OUTONLY", False, True)):
+        mint("T-FILL", {"instance_id": _iid, "objective": "s", "source": [{"path": os.path.join(d, "src", "t.md")}],
+                        "target_files": [f"plans/job_instances/{_iid}/out.txt", f"plans/hq/inbox_noema/{_iid}-submit.md"],
+                        "deliverables": [{"kind": "file", "path": f"plans/job_instances/{_iid}/out.txt", "check": "true"},
+                                         {"kind": "hq_note", "path": f"plans/hq/inbox_noema/{_iid}-submit.md", "check": "true"}],
+                        "scope": {"unit": _iid}})
+        readiness("/"); claim(_iid, "w1")
+        if _note:
+            _nd = os.path.join(os.path.dirname(INST), "hq", "inbox_noema"); os.makedirs(_nd, exist_ok=True)
+            open(os.path.join(_nd, _iid + "-submit.md"), "w").write("sealed\n")
+        if _out:
+            os.makedirs(f"plans/job_instances/{_iid}", exist_ok=True)
+            open(f"plans/job_instances/{_iid}/out.txt", "w").write("done\n")
+    _killed = kill_scan(iso(now() + dt.timedelta(minutes=21)))
+    assert "SEALED1" not in _killed and read(inst_path("SEALED1"))[0]["lifecycle"] == "CLAIMED"; ok += 1  # seal evidence spares
+    assert sorted(_killed) == ["NOTEONLY", "OUTONLY"]; ok += 1  # half-evidence still kills
+    # r-1050: seal refuses absent deliverable, seals when present
+    mint("T-FILL", {"instance_id": "SEALGATE", "objective": "s", "source": [{"path": os.path.join(d, "src", "t.md")}],
+                    "target_files": ["plans/job_instances/SEALGATE/out.txt"],
+                    "deliverables": [{"kind": "file", "path": "plans/job_instances/SEALGATE/out.txt", "check": "true"}],
+                    "scope": {"unit": "sealgate"}})
+    readiness("/"); claim("SEALGATE", "w1")
+    ok += expect_fail(seal, "SEALGATE", "plans/job_instances/SEALGATE/out.txt")  # absent deliverable refused
+    assert read(inst_path("SEALGATE"))[0]["lifecycle"] == "CLAIMED"; ok += 1  # refused seal leaves CLAIMED
+    os.makedirs("plans/job_instances/SEALGATE", exist_ok=True)
+    open("plans/job_instances/SEALGATE/out.txt", "w").write("done\n")
+    seal("SEALGATE", "plans/job_instances/SEALGATE/out.txt")
+    assert read(inst_path("SEALGATE"))[0]["lifecycle"] == "SUBMITTED"; ok += 1  # present deliverable seals
     # queueR222: BLOCKED -> CLAIMABLE only via reactivate with a named change;
     # held_on cleared and source pins refreshed to the fixed upstream files.
     mint("T-FILL", {"instance_id": "BLK1", "objective": "b", "source": [{"path": os.path.join(d, "src", "t.md"), "sha": "stale-pin"}],
