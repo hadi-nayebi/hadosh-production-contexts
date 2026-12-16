@@ -1,0 +1,13 @@
+session_id: worker-forward-0703-7f2bfd1d
+RUN sync.py exit 0 head 48d45c7a7eecefe2fd32247f5abde9a7cd5382b3 fetch 165 syncset 5/5 present
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes.noema.yaml Forward builder max_claimed 1 prev 0654 TLDR+resp exit 0
+DECIDE body PREPPED/DISABLED stale: lanes map + 0654 resp show Forward enabled (Hadi r-973 per 0530 TLDR), previous pair closed, pick allowed
+RUN lane_wake --claim exit 0 claimed PDF-PANEL-IMAGE-U11S2P5-noema-PROD kill 12:20:08Z
+RUN image_gen verbatim P5.prompt.txt exit 0 seed e1997f8b-f874-40db-aef2-fbba9d5b2b2f 1920x1080 viewed pixels single-scene no balloons no readable text
+RUN deliverable checks 1-3 verbatim exit 0/0/0
+RUN jobs.py seal exit 0 SUBMITTED own 3.9
+DECIDE first verbatim generation kept: single scene, no balloons/collage split (HISTORY U9S4P10/P11, U9S2P6 shape absent), defects named in submit note
+SKIP none
+RUN OPS-LANE-TLDR v11 deliverable check 1 exit 0; deliverable 2 equivalent (SUBMITTED, claimed_by Forward-0703, no dup keys) exit 0
+BLOCKED push collision: remote instance SUBMITTED claimed_by Execute-0658 (claimed 12:06:46Z done 12:09:18Z) at head e3b3bc5b425c39f35401aebf4676e59c84b0eb1f; local claim was race loser, duplicate P5 discarded, no overwrite
+DECIDE TLDR rewritten picked none race-lost, commit TLDR+session log only
