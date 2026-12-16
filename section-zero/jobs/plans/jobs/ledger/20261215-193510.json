@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "TLDR-1922e",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/JSON-CHECK.review.v7.lock",
+   "job_types/_reviews/JSON-CHECK-ravi-r8.md",
+   "jobs/ctx/TLDR-1922e.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "JSON-CHECK v7 verify r7-1/r7-2 accept (ravi r8)",
+  "enqueued_at": 1797381231.1126866
+ }
+]
