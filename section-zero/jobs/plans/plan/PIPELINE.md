@@ -1,6 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T15:14:07Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T15:16:55Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 336: BLOCKED 2, CLAIMABLE 24, CLAIMED 1, DONE 281, HELD 8, INVALIDATED 13, KILLED 1, REJECTED 6. Claimable now 24 (noema/production 23, ravi/production 1); awaiting cross-review 0.
+Instances 336: BLOCKED 2, CLAIMABLE 24, CLAIMED 2, DONE 281, HELD 8, INVALIDATED 13, REJECTED 6. Claimable now 24 (noema/production 24); awaiting cross-review 0.
 
 ## TESTING (in star rounds, not graduated)
 
@@ -11,7 +11,8 @@ Instances 336: BLOCKED 2, CLAIMABLE 24, CLAIMED 1, DONE 281, HELD 8, INVALIDATED
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 23, DONE 89, KILLED 1, REJECTED 2
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 24, DONE 89, REJECTED 2
+  - PDF-PANEL-IMAGE-U11S3P8-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P10-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P11-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P9-noema-PROD CLAIMABLE
@@ -37,8 +38,8 @@ Instances 336: BLOCKED 2, CLAIMABLE 24, CLAIMED 1, DONE 281, HELD 8, INVALIDATED
   - PDF-PANEL-IMAGE-U13S8P17-noema-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
-- PDF-SEG-IMAGE v11 stars 5/5 | BLOCKED 2, CLAIMABLE 1, DONE 19, INVALIDATED 3
-  - PDF-SEG-IMAGE-U14S4-ravi-PROD CLAIMABLE
+- PDF-SEG-IMAGE v11 stars 5/5 | BLOCKED 2, CLAIMED 1, DONE 19, INVALIDATED 3
+  - PDF-SEG-IMAGE-U14S4-ravi-PROD CLAIMED
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 
 ## NEXT-TO-TEST (94 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
