@@ -1,22 +1,19 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T16:21:07Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T16:24:08Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 351: CLAIMABLE 14, CLAIMED 1, DONE 301, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 8. Claimable now 14 (noema/production 14); awaiting cross-review 8.
+Instances 352: CLAIMABLE 13, CLAIMED 1, DONE 304, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 7. Claimable now 13 (noema/production 13); awaiting cross-review 7.
 
 ## TESTING (in star rounds, not graduated)
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-ASSEMBLE v10 stars 1/5 | DONE 5, SUBMITTED 1
+- PDF-ASSEMBLE v10 stars 2/5 | DONE 5, SUBMITTED 1
   - PDF-ASSEMBLE-U14-noema-R3 SUBMITTED
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 14, CLAIMED 1, DONE 95, REJECTED 2, SUBMITTED 3
-  - PDF-PANEL-IMAGE-U11S6P14-noema-PROD SUBMITTED
-  - PDF-PANEL-IMAGE-U13S1P1-noema-PROD SUBMITTED
-  - PDF-PANEL-IMAGE-U13S1P2-noema-PROD SUBMITTED
-  - PDF-PANEL-IMAGE-U13S1P3-noema-PROD CLAIMED
-  - PDF-PANEL-IMAGE-U13S2P4-noema-PROD CLAIMABLE
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 13, CLAIMED 1, DONE 98, REJECTED 2, SUBMITTED 1
+  - PDF-PANEL-IMAGE-U13S1P3-noema-PROD SUBMITTED
+  - PDF-PANEL-IMAGE-U13S2P4-noema-PROD CLAIMED
   - PDF-PANEL-IMAGE-U13S2P5-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U13S3P6-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U13S3P7-noema-PROD CLAIMABLE
@@ -32,11 +29,12 @@ Instances 351: CLAIMABLE 14, CLAIMED 1, DONE 301, HELD 8, INVALIDATED 13, REJECT
   - PDF-PANEL-IMAGE-U13S8P17-noema-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
-- PDF-SEG-IMAGE v11 stars 5/5 | DONE 29, INVALIDATED 3, SUBMITTED 4
+- PDF-SEG-IMAGE v11 stars 5/5 | DONE 29, INVALIDATED 3, SUBMITTED 5
   - PDF-SEG-IMAGE-U11S2-noema-PROD SUBMITTED
   - PDF-SEG-IMAGE-U11S3-noema-PROD SUBMITTED
   - PDF-SEG-IMAGE-U11S4-noema-PROD SUBMITTED
   - PDF-SEG-IMAGE-U11S5-noema-PROD SUBMITTED
+  - PDF-SEG-IMAGE-U11S6-ravi-PROD SUBMITTED
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 
 ## NEXT-TO-TEST (94 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
