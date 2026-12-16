@@ -1,0 +1,8 @@
+session_id: exec-1219-87e62c4300c9
+RUN sync compare-fetch d208c0bda144..88ad14579da1 exit 0 (9 files)
+RUN read OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v9 / lanes.noema.yaml exit 0
+DECIDE previous 1216 resp present, no missing-response block; follow fresh v11 over body v10
+RUN python3 plans/core/jobs/lane_wake.py --lane Execute --worker Execute-1219 --side noema --claim exit 3 NONE claimable
+RUN census job_instances exit 0 (323 DONE 11 SUBMITTED 2 CLAIMED 8 HELD 13 INVALIDATED 6 REJECTED, zero CLAIMABLE)
+DECIDE picked none, mint-ahead gap routed in actions; worker never mints, never reviews own lane output
+RUN deliverable checks OPS-LANE-TLDR v11 (see TLDR checks line)
