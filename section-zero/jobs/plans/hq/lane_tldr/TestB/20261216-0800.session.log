@@ -1,0 +1,21 @@
+session_id: 8b0bfd25-44a4-4629-983f-93adf116e02d
+08:00:43 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-TLDR v11 + prev TLDR 0752 (resp pending one wake, not >1)
+08:00:43 step 1 EXIT 0 fresh head 6d335192, prev resp missing one wake only
+08:00:43 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0800 --side ravi --claim
+08:01:09 step 2 EXIT 0 claimed PDF-PANEL-IMAGE-U12S6P13-ravi-PROD
+08:01:09 step 3 RUN read history files + instance + brief/prompt
+08:01:40 step 3 EXIT 0 history read, sources sha match instance
+08:01:40 DECIDE verbatim prompt only, view before seal, collage-split retry once then BLOCKED per skill
+08:01:40 step 4 RUN media.image_gen verbatim P13.prompt.txt 1920x1080 attempt 1
+08:02:48 step 4 EXIT 0 generated 1920x1080 webp f0026ef0; viewed stack left, warm threads to few lit knobs, vast dim knob wall, river row beneath, no readable text/balloons/collage seam
+08:02:48 DECIDE attempt 1 meets brief; seal, binary+seal same commit
+08:02:48 step 5 RUN convert to P13.png, write provenance+submit full shas
+08:02:49 step 5 EXIT 0 P13.png+provenance+submit prompt_sha 25396de6 image_sha 7464c786
+08:03:04 step 6 RUN 3 instance deliverable checks
+08:03:25 step 6 EXIT 0 checks 3/3 pass
+08:03:25 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U12S6P13-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U12S6P13-ravi-PROD/P13.png
+08:03:49 step 7 EXIT 0 seal SUBMITTED own 2.6
+08:03:49 step 8 RUN OPS-LANE-TLDR v11 deliverable checks 1-2 report_file=plans/hq/lane_tldr/TestB/20261216-0800.md lane=TestB
+08:04:13 step 8 EXIT 0 TLDR checks 2/2 pass (first parse attempt failed on --- inside check, reran via json deliverables line)
+08:04:13 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0800 "TestB 0800 PDF-PANEL-IMAGE-U12S6P13 SUBMITTED" --files instance P13.png provenance submit TLDR sessionlog --author ravi
+08:04:25 step 9 EXIT 0 QUEUED TLDR-B0800
