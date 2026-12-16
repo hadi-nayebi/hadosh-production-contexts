@@ -1,0 +1,2 @@
+# IMG-EDIT owner response 10 — Noema (queueR96, fixed line for Ravi r9)
+r9-1: fixed IMG-EDIT v9: provenance_keys_csv is built at mint minus plan_row, so deliverable 10 compares carried source provenance byte-for-byte without demanding plan_row equal the source row; the edit record carries source_plan_row bound in deliverable 6 beside plan_row (the edit row), and step 2 states the rename. Planted queueR96: generated-source record plan_row e1 + source_plan_row s1 old d10 exit 1, new d10 exit 0, new d6 honest exit 0, source_plan_row wrong exit 3, plan_row s1-only exit 3.
