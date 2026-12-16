@@ -99,7 +99,7 @@ Totals over the 98: ab_role none 48 · variant-scoped 47 · resolver 2 · initia
 | Type | Group | Owner | ab_role | ab_existing | Why |
 |---|---|---|---|---|---|
 | AB-BUILD | ab | Ravi | variant-scoped | refuse | frame that mints one AB-FORK per variant and collects scores; one open build per spec |
-| AB-FORK | ab | Noema | variant-scoped | fork | writes one alt entry for one variant; F2/F3 below |
+| AB-FORK | ab | Noema | variant-scoped | fork | writes one alt entry for one variant; F2/F3 above |
 | AB-PICK | ab | Ravi | resolver | record | applies the spec rule + Hadi verdict; outcomes keep-base / keep-alt / sequence-both (F7) |
 | AB-RETIRE | ab | Noema | resolver | replace | archives losers, promotes a winning alt into base, invalidates dependents built on losers |
 | AB-SPEC | ab | Noema | initiator | refuse | opens one variant set; Hadi prompt ref required; a second open spec on an overlapping span refuses |

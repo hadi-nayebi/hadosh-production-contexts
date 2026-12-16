@@ -240,6 +240,15 @@ def mint(tid, fill):
     tfm, body = read(type_path(tid))
     for k in ("objective", "source", "target_files"):
         if not fill.get(k): raise SystemExit(f"mint {tid}: '{k}' empty — no instance queues without source/target/objective")
+    # n-1951 (job-3 rerun): an empty sha pin and a full-path lead_inbox both
+    # sealed at mint and only failed at seal; refuse both shapes here.
+    for s in fill.get("source") or []:
+        if isinstance(s, dict) and "sha" in s and not str(s.get("sha") or "").strip():
+            raise SystemExit(f"mint {tid}: source {s.get('path')} has empty sha — pin it or drop the key")
+    for src in (fill, fill.get("resolve") or {}):
+        li = src.get("lead_inbox")
+        if li and "/" in str(li):
+            raise SystemExit(f"mint {tid}: lead_inbox '{li}' must be a bare inbox name, not a path")
     if tfm.get("subgroup", "").startswith("containers") is False and tfm.get("kind") == "atomic" and not (fill.get("target_paths") or fill.get("may_create_paths")) and any(f.endswith(".json") for f in fill["target_files"]):
         raise SystemExit(f"mint {tid}: JSON target without target_paths/may_create_paths")
     fm = dict(tfm)
@@ -428,6 +437,8 @@ def selftest():
         raise AssertionError(f"{fn.__name__} should fail")
     ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [], "target_files": ["u.json"]})       # empty source refused
     ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [{"path": "src/t.md"}], "target_files": ["u.json"]})  # json w/o paths
+    ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [{"path": "src/t.md", "sha": ""}], "target_files": ["u.md"]})  # n-1951 empty sha refused
+    ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "lead_inbox": "plans/hq/inbox_ravi"})  # n-1951 path lead_inbox refused
     a = mint("T-FILL", {"instance_id": "A", "objective": "fill", "source": [{"path": os.path.join(d, "src", "t.md")}],
                         "target_files": ["u.json"], "target_paths": ["/beats/*/text"], "scope": {"unit": "u1", "beat": "B1"}})
     b = mint("T-FILL", {"instance_id": "B", "objective": "fill", "source": [{"path": os.path.join(d, "src", "t.md")}],

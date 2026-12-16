@@ -22,6 +22,12 @@
       structure pdf_build_entries allowlist (missing allowlist = STOP, entry outside it refuses — the
       producer seal's word alone no longer authorises a build command); work score
       (sum weight*done over non-reserved items) new - old >= structure pdf_raise_min (missing = STOP).
+  readers <file> [<file> ...]
+      PDF-RAISE10 v8 (AB_MODEL F6): a raise writes the NEXT version beside the old ones, so a reader must take
+      the current PDF/consolidation by the path@sha its instance source pins (minted from UNIT_PDF_STATUS / the
+      producing instance's target_files), never by listing the unit dir. Refuses any line in the given reader
+      scripts that globs, listdirs or `ls`-sorts storyboard/APPROVED PDF or consolidation version files, unless
+      the line carries `# pdf-reader-ok: <reason>`.
 Exit 0 = pass, 1 = findings. --selftest plants every refusal named in the review plus good cases.
 """
 import sys, os, re, json, glob, argparse, hashlib, subprocess, tempfile, shutil, math
@@ -601,6 +607,29 @@ def score(unit_dir, src_pdf, src_sha, src_cons, raise_file, stdp, build_entry=No
     return errs
 
 
+READER_GLOB = re.compile(
+    r"(glob\s*\.\s*i?glob\s*\(|\bglob\s*\(|listdir\s*\(|scandir\s*\(|\.iterdir\s*\(|\.glob\s*\(|\bls\s+-[a-zA-Z]*t)"
+    r".*(\.pdf|storyboard|APPROVED|consolidation)"
+    r"|(\.pdf|storyboard|APPROVED|consolidation).*(\bglob\s*\(|listdir\s*\(|\bls\s+-[a-zA-Z]*t)", re.I)
+
+
+def readers(paths):
+    errs = []
+    for path in paths:
+        try:
+            lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
+        except OSError as e:
+            errs.append(f"{path}: unreadable ({e})"); continue
+        for i, ln in enumerate(lines, 1):
+            if "pdf-reader-ok:" in ln and re.search(r"pdf-reader-ok:\s*\S{3,}", ln):
+                continue
+            if READER_GLOB.search(ln):
+                errs.append(f"{path}:{i}: reader picks a PDF/consolidation version by listing files "
+                            f"({ln.strip()[:90]!r}); take the pinned path@sha from the instance source "
+                            "(UNIT_PDF_STATUS / producer target_files)")
+    return errs
+
+
 def selftest():
     t = tempfile.mkdtemp(); n = 0
     def w(p, s, b=False):
@@ -822,6 +851,22 @@ def selftest():
     mut(lambda c: c["items"][0].__setitem__("page", 3)); bad(sc(), "item page is fixed")
     mut(lambda c: c.__setitem__("cover_note", "NOT YET STAMPED, raise v2")); assert sc() == [], sc(); n += 1
     newver(); assert sc() == [], sc(); n += 1
+    # readers (v8, AB_MODEL F6): globbing readers refused, pinned readers pass
+    rd = tempfile.mkdtemp()
+    def rf(name, text):
+        q = os.path.join(rd, name); open(q, "w").write(text); return q
+    for txt in ("pdfs = sorted(glob.glob(f'{d}/unit-06-storyboard-v*.pdf'))\n",
+                "cs = glob.glob(os.path.join(d, 'consolidation*.json'))\n",
+                "newest = [f for f in os.listdir(d) if f.endswith('.pdf')][-1]\n",
+                "PDF=$(ls -t $UNIT_DIR/*.pdf | head -1)\n",
+                "p = sorted(Path(d).glob('*APPROVED-v*.pdf'))[-1]\n",
+                "x = glob.glob(d + '/*.pdf')  # pdf-reader-ok:\n"):
+        assert readers([rf("r.py", txt)]), txt; n += 1
+    assert readers([rf("ok.py", "pdf = inst['source_pdf']  # pinned path@sha\nassert sha256(pdf) == inst['source_sha']\n")]) == []; n += 1
+    assert readers([rf("ok2.py", "pages = sorted(glob.glob(pre + '*.png'))\n")]) == []; n += 1
+    assert readers([rf("ok3.py", "pdfs = glob.glob(d + '/*.pdf')  # pdf-reader-ok: legacy census, never picks a version\n")]) == []; n += 1
+    assert readers([os.path.join(rd, "missing.py")]); n += 1
+    shutil.rmtree(rd)
     shutil.rmtree(t)
     print(f"pdf_raise10_check selftest PASS {n}/{n}")
 
@@ -839,6 +884,7 @@ if __name__ == "__main__":
     x = s.add_parser("note"); x.add_argument("file"); x.add_argument("--instance", required=True)
     x.add_argument("--standards", required=True)
     x.add_argument("--source-consolidation", required=True); x.add_argument("--new-consolidation", required=True)
+    x = s.add_parser("readers"); x.add_argument("files", nargs="+")
     x = s.add_parser("score")
     for k in ("--unit-dir", "--source-pdf", "--source-sha", "--source-consolidation",
               "--source-consolidation-sha", "--new-pdf", "--new-consolidation", "--build-log",
@@ -849,6 +895,7 @@ if __name__ == "__main__":
     elif a.cmd == "changes": e = changes(a.file, a.source_sha, a.unit_dir, a.standards,
                                          source_pdf=a.source_pdf, neighbours=a.neighbours,
                                          source_cons=a.source_consolidation)
+    elif a.cmd == "readers": e = readers(a.files)
     elif a.cmd == "note": e = note(a.file, a.instance, a.standards,
                                    source_cons=a.source_consolidation, new_cons=a.new_consolidation)
     else: e = score(a.unit_dir, a.source_pdf, a.source_sha, a.source_consolidation, a.raise_file,

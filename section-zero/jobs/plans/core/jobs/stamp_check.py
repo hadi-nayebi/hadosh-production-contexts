@@ -53,6 +53,11 @@ Usage (exit 0 pass · 1 finding · 2 usage/unreadable):
   shared-copy --src P --dest D --manifest M --changelog C --sha S --base-rev REV --stamps F
   lock-guard BEFORE AFTER [--allow POINTER ...]  refuse any change to a locked unit outside the allowed
                                                pointers (default /unit/approval/log, /unit/variants)
+  variant-home --unit-file U                     /unit/variants is the only variant home (AB_MODEL F4,
+                                               UNIT-FINAL100 v7): a variants/alts/forks key anywhere else,
+                                               /unit/variants not a list of sets with set_id+spec_ref+hadi_ref,
+                                               a fork-named sibling file (<stem>-v2/_alt/-fork/-B.json) or a
+                                               second JSON file in the unit dir with the same unit.id: refused
   --selftest
 """
 import sys, os, re, json, hashlib, subprocess, argparse, tempfile, shutil, datetime, unicodedata
@@ -1092,6 +1097,56 @@ def cmd_shared_copy(a):
     return 0
 
 
+VARIANT_KEYS = {"variants", "variant", "alts", "alternates", "alternatives", "forks", "fork"}
+FORK_NAME = re.compile(r"^(?P<stem>.+?)(?:[-_.](?:v\d+[a-z]?|alt\w*|fork\w*|variant\w*|[A-Z]))\.json$")
+
+
+def cmd_variant_home(unit_file):
+    """AB_MODEL F4: one variant home per unit, /unit/variants; never a fork file."""
+    u = strict_json(open(unit_file).read(), unit_file)
+    unit = u.get("unit") if isinstance(u, dict) else None
+    need(isinstance(unit, dict), f"variant-home: {unit_file} has no /unit object")
+    uid = unit.get("id")
+    need(isinstance(uid, str) and uid.strip(), f"variant-home: {unit_file} has no /unit/id")
+    bad = []
+    def walk(v, path):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                p = f"{path}/{k}"
+                if k.lower() in VARIANT_KEYS and p != "/unit/variants":
+                    bad.append(p)
+                walk(x, p)
+        elif isinstance(v, list):
+            for i, x in enumerate(v):
+                walk(x, f"{path}/{i}")
+    walk(u, "")
+    need(not bad, f"variant-home: variant data outside /unit/variants (the only home): {bad[:5]}")
+    if "variants" in unit:
+        sets = unit["variants"]
+        need(isinstance(sets, list), "variant-home: /unit/variants must be a list of variant sets")
+        for i, vs in enumerate(sets):
+            need(isinstance(vs, dict) and all(isinstance(vs.get(k), str) and vs[k].strip()
+                                              for k in ("set_id", "spec_ref", "hadi_ref")),
+                 f"variant-home: /unit/variants/{i} lacks set_id/spec_ref/hadi_ref (a set opens only from a DONE AB-SPEC)")
+    d = os.path.dirname(os.path.abspath(unit_file)); me = os.path.basename(unit_file)
+    stem = os.path.splitext(me)[0]
+    for f in sorted(os.listdir(d)):
+        if f == me or not f.endswith(".json"):
+            continue
+        m = FORK_NAME.match(f)
+        need(not (m and m.group("stem") == stem),
+             f"variant-home: fork-named file {f} beside {me}; variants live only in /unit/variants")
+        try:
+            o = json.loads(open(os.path.join(d, f)).read())
+        except Exception:
+            continue
+        oid = (o.get("unit") or {}).get("id") if isinstance(o, dict) and isinstance(o.get("unit"), dict) else None
+        need(oid != uid, f"variant-home: {f} carries the same unit.id {uid!r} as {me}; "
+                         "a second unit file is refused, never read as A/B")
+    print(f"variant-home OK {me} unit {uid}: one file, variants only at /unit/variants")
+    return 0
+
+
 def cmd_lock_guard(before, after, allow):
     b = strict_json(open(before).read(), before); c = strict_json(open(after).read(), after)
     if ((b.get("unit") or {}).get("approval") or {}).get("locked") is not True:
@@ -1392,6 +1447,30 @@ def selftest():
         la = W("j/la.json", {"unit": {"approval": {"locked": True, "log": []}, "scenes": [2]}})
         run(["lock-guard", lb, la], 1)
         W("j/la.json", {"unit": {"approval": {"locked": True, "log": [1]}, "scenes": [1], "variants": {"a": 1}}}); run(["lock-guard", lb, la], 0)
+        # variant-home (UNIT-FINAL100 v7, AB_MODEL F4)
+        os.makedirs(os.path.join(T, "vh"), exist_ok=True)
+        vu = W("vh/unit-06.json", {"unit": {"id": "unit-06", "beats": [{"id": "B1"}]}})
+        run(["variant-home", "--unit-file", vu], 0)
+        W("vh/unit-06.json", {"unit": {"id": "unit-06", "beats": [{"id": "B1"}], "variants": [
+            {"set_id": "AB-SPEC-1", "spec_ref": "spec.json@abc", "hadi_ref": "msg-12345678"}]}})
+        run(["variant-home", "--unit-file", vu], 0)
+        W("vh/unit-06.json", {"unit": {"id": "unit-06", "beats": [{"id": "B1", "variants": [1]}]}})
+        run(["variant-home", "--unit-file", vu], 1)  # beat-level variants: second home
+        W("vh/unit-06.json", {"unit": {"id": "unit-06", "alts": {"B": 1}}})
+        run(["variant-home", "--unit-file", vu], 1)  # alts key: second home
+        W("vh/unit-06.json", {"unit": {"id": "unit-06", "variants": {"B": 1}}})
+        run(["variant-home", "--unit-file", vu], 1)  # not a list of sets
+        W("vh/unit-06.json", {"unit": {"id": "unit-06", "variants": [{"set_id": "s"}]}})
+        run(["variant-home", "--unit-file", vu], 1)  # set with no spec_ref/hadi_ref
+        W("vh/unit-06.json", {"unit": {"beats": []}})
+        run(["variant-home", "--unit-file", vu], 1)  # no unit.id
+        W("vh/unit-06.json", {"unit": {"id": "unit-06", "beats": []}})
+        for fork in ("unit-06-v2.json", "unit-06_alt.json", "unit-06-fork.json", "unit-06-B.json"):
+            fp = W("vh/" + fork, {"x": 1}); run(["variant-home", "--unit-file", vu], 1); os.remove(fp)
+        fp = W("vh/copy-of-six.json", {"unit": {"id": "unit-06"}})
+        run(["variant-home", "--unit-file", vu], 1); os.remove(fp)  # same unit.id, other name
+        W("vh/unit-07.json", {"unit": {"id": "unit-07"}})
+        run(["variant-home", "--unit-file", vu], 0)  # neighbour unit is not a fork
         # seal:<instance_id> form: proves what the seal changed, survives later commits by other jobs
         W("j/unit.json", {"unit": {"id": "u", "scenes": [], "approval": {"stage": 80, "sha": G1, "score": 84, "hadi_ref": ref, "log": [ent]}}})
         sb = commit("pre-seal")
@@ -1763,6 +1842,7 @@ def main(argv):
     for k in ("--src", "--dest", "--manifest", "--changelog", "--sha", "--base-rev", "--stamps"):
         x.add_argument(k, required=True)
     x.add_argument("--pack-file-name")
+    x = s.add_parser("variant-home"); x.add_argument("--unit-file", required=True)
     x = s.add_parser("lock-guard"); x.add_argument("before"); x.add_argument("after")
     x.add_argument("--allow", nargs="*", default=["/unit/approval/log", "/unit/variants"])
     try:
@@ -1781,6 +1861,7 @@ def main(argv):
         if a.cmd == "trailer": return cmd_trailer(a)
         if a.cmd == "shared-copy": return cmd_shared_copy(a)
         if a.cmd == "lock-guard": return cmd_lock_guard(a.before, a.after, a.allow)
+        if a.cmd == "variant-home": return cmd_variant_home(a.unit_file)
     except Finding as e:
         print(f"FINDING {e}")
         return 1

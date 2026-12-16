@@ -45,7 +45,7 @@ def render(s):
         f"reviewer: {q(s.get('reviewer','non-maker'))}",f"review_method: {q(s['review'])}",
         f"film_or_system: {s.get('fs','film')}",f"skills_to_load: {q(s.get('skills',[]))}",f"standards_groups: {q(s.get('std',[]))}",
         f"instance_fill: {q(s['fill'])}",
-        f"info_flow: {q(s['flow'])}",f"compartment: {s['comp']}"+(f"\nab_role: {s['ab_role']}" if s.get('ab_role') else ""),  # ab_role: Hadi 2026-12-15 21:07, every type declares its A/B role
+        f"info_flow: {q(s['flow'])}",f"compartment: {s['comp']}"+(f"\nab_role: {s['ab_role']}" if s.get('ab_role') else "")+(f"\nab_existing: {s['ab_existing']}" if s.get('ab_existing') else ""),  # ab_role: Hadi 2026-12-15 21:07, every type declares its A/B role
         f"deliverables: {q(s['deliv'])}",
         f"hadi_verdict: {str(s.get('hadi',False)).lower()}",f"git_schema: {q(s.get('git',{}))}  # overrides only; TEMPLATE + groups/<group>.md default",
         "written_by: Ravi","reviewed_by: \"\"","# ----- instance fields (empty in the type) -----",INST]+[f"{k}: \"\"" for k in s.get('extra_inst',[])]

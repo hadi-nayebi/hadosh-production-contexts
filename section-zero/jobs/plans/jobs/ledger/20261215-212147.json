@@ -1,0 +1,48 @@
+[
+ {
+  "job_id": "TLDR-2118b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint gate: empty source sha + path lead_inbox refuse (n-1951), selftest 51/51",
+  "enqueued_at": 1797387654.818252
+ },
+ {
+  "job_id": "AB-FIX-2116",
+  "author": "ravi",
+  "files": [
+   "core/jobs/ab_checks.py",
+   "core/jobs/pdf_raise10_check.py",
+   "core/jobs/stamp_check.py",
+   "job_types/_claims/locks/AB-PICK.fix.v10.lock",
+   "job_types/_claims/locks/PDF-RAISE10.fix.v7.lock",
+   "job_types/_claims/locks/UNIT-FINAL100.fix.v6.lock",
+   "job_types/_plan_jobs/AB_MODEL.md",
+   "job_types/_plan_jobs/HARDENING.md",
+   "job_types/_writer/specs_ravi_ab-pick_ab2116_v11.json",
+   "job_types/_writer/specs_ravi_pdf-raise10_ab2116_v8.json",
+   "job_types/_writer/specs_ravi_unitfinal100_ab2116_v7.json",
+   "job_types/_writer/write_types.py",
+   "job_types/ab/AB-PICK.md",
+   "job_types/json/UNIT-FINAL100.md",
+   "job_types/pdf/PDF-RAISE10.md"
+  ],
+  "deletes": [],
+  "lines_added": 554,
+  "lines_removed": 36,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A/B fixes F4/F6/F7: UNIT-FINAL100 v7 (variant-home, ab_role none/record), PDF-RAISE10 v8 (readers pinned, none/replace), AB-PICK v11 (outcome keep-base|keep:alt|sequence, resolver/record); writer ab_existing; AB_MODEL row F2/F3 above; HARDENING H-PDF-READER-PIN",
+  "enqueued_at": 1797387666.2207549
+ }
+]

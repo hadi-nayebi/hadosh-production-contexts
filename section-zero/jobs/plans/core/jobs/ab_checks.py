@@ -21,7 +21,9 @@ decision_rule, hadi_ref}. Build record JSON: {maker, base_sha256, variants:
 {variant, fork, fork_sha256, score, scorer} written when that fork was scored, so a
 score is tied to the exact fork bytes and to the AB-FORK child whose
 target_files name that fork. Pick record JSON: {winner, losers: [name],
-scores: {name: score}, rule, hadi_ref, rule_evidence?}. The verdict record
+scores: {name: score}, rule, hadi_ref, outcome, rule_evidence?}; outcome is
+keep-base | keep:<alt> | sequence:<v1>,<v2>[,...] (AB_MODEL F7, v11), losers =
+every variant the outcome does not keep. The verdict record
 {hadi_ref, winner, writer} is written by the lead (writer) from Hadi's verdict and sha-pinned
 at mint, before the pick runs. AB-FORK children name their variant in
 objective as `variant: <name>` (AB-BUILD mints them so). Instances:
@@ -323,6 +325,38 @@ def evidence_cites(evidence, scores):
     return missing
 
 
+OUTCOME_RE = re.compile(r"^(keep-base|keep:(?P<alt>[^\s,:]+)|sequence:(?P<order>[^\s:]+))$")
+
+
+def outcome_kept(outcome, winner, scores):
+    """AB_MODEL F7: keep-base | keep:<alt> | sequence:<v1>,<v2>[,...].
+    Returns (kept variant set, error or None)."""
+    if not isinstance(outcome, str):
+        return set(), f"outcome {outcome!r} missing or not a string (keep-base | keep:<alt> | sequence:<order>)"
+    m = OUTCOME_RE.match(outcome)
+    if not m:
+        return set(), f"outcome {outcome!r} is not keep-base | keep:<alt> | sequence:<order>"
+    if outcome == "keep-base":
+        if winner != "base" or "base" not in scores:
+            return set(), f"outcome keep-base but winner {winner!r} is not the base variant 'base'"
+        return {winner}, None
+    if m.group("alt") is not None:
+        alt = m.group("alt")
+        if alt == "base":
+            return set(), "outcome keep:base refused; write keep-base"
+        if alt != winner:
+            return set(), f"outcome keeps {alt!r} but winner is {winner!r}"
+        return {winner}, None
+    order = m.group("order").split(",")
+    if (len(order) < 2 or len(set(order)) != len(order)
+            or any(v not in scores for v in order)):
+        return set(), (f"sequence order {order} must list at least two distinct "
+                       f"build variants from {sorted(scores)}")
+    if order[0] != winner:
+        return set(), f"sequence order {order} must start with winner {winner!r}"
+    return set(order), None
+
+
 def cmd_pick(a):
     for path, pin, what in ((a["build_record"], a["build_sha256"], "build"),
                             (a["spec"], a["spec_sha256"], "spec"),
@@ -350,23 +384,31 @@ def cmd_pick(a):
                       f"exactly equal to build variants {sorted(scores)}")
     # Noema AB-PICK r10: extra actual_winner/banana keys sealed; the
     # pick record shape is exact (rule_evidence the only optional key).
+    # Ravi AB-PICK v11 (AB_MODEL F7, Hadi 2026-12-11: keep one, or both in
+    # sequence): `outcome` is required and names how the set resolves.
     if not isinstance(record, dict) or set(record) not in (
-            {"winner", "losers", "scores", "rule", "hadi_ref"},
-            {"winner", "losers", "scores", "rule", "hadi_ref",
+            {"winner", "losers", "scores", "rule", "hadi_ref", "outcome"},
+            {"winner", "losers", "scores", "rule", "hadi_ref", "outcome",
              "rule_evidence"}):
         return refuse(f"pick record keys {sorted(record) if isinstance(record, dict) else record!r} "
-                      "are not exactly winner/losers/scores/rule/hadi_ref "
-                      "plus optional rule_evidence (extra keys refused)")
+                      "are not exactly winner/losers/scores/rule/hadi_ref/outcome "
+                      "plus optional rule_evidence (extra or missing keys refused)")
     winner, losers = record.get("winner"), record.get("losers")
     if not isinstance(winner, str) or winner not in scores:
         return refuse(f"winner {winner!r} is not a build-record variant")
+    kept, err = outcome_kept(record.get("outcome"), winner, scores)
+    if err:
+        return refuse(err)
     # Noema AB-PICK r10: losers as a nested list crashed exit 1
     # (unhashable) instead of a named refusal; validate strings first.
+    # v11: losers are exactly the variants the outcome does not keep
+    # (sequence keeps several), so AB-RETIRE never archives a kept one.
     if (not isinstance(losers, list)
             or any(not isinstance(x, str) for x in losers)
             or len(set(losers)) != len(losers)
-            or set(losers) | {winner} != set(scores) or winner in losers):
-        return refuse(f"winner+losers {winner}+{losers} do not partition {sorted(scores)}")
+            or set(losers) | kept != set(scores) or set(losers) & kept):
+        return refuse(f"winner+losers {winner}+{losers} with outcome kept {sorted(kept)} "
+                      f"do not partition {sorted(scores)}")
     # Noema AB-PICK r9: scores {"A": true} sealed against build score 1
     # (True == 1). Pick scores must be numeric non-bool, exactly equal.
     pscores = record.get("scores")
@@ -460,9 +502,17 @@ def cmd_pick(a):
         return refuse(str(e))
     # Noema AB-PICK r10: a verdict carrying extra loser/banana keys
     # sealed; the verdict record shape is exact.
-    if not isinstance(verdict, dict) or set(verdict) != {"hadi_ref", "winner", "writer"}:
+    if not isinstance(verdict, dict) or set(verdict) not in (
+            {"hadi_ref", "winner", "writer"}, {"hadi_ref", "winner", "writer", "outcome"}):
         return refuse(f"verdict record keys {sorted(verdict) if isinstance(verdict, dict) else verdict!r} "
-                      "are not exactly hadi_ref/winner/writer (extra keys refused)")
+                      "are not exactly hadi_ref/winner/writer plus optional outcome "
+                      "(extra keys refused)")
+    # v11: a recorded outcome must match; a sequence outcome needs Hadi's own
+    # recorded choice (keeping two is his call, never a rule recompute).
+    if "outcome" in verdict and verdict["outcome"] != record["outcome"]:
+        return refuse(f"verdict outcome {verdict['outcome']!r} != pick outcome {record['outcome']!r}")
+    if record["outcome"].startswith("sequence:") and verdict.get("outcome") != record["outcome"]:
+        return refuse("sequence outcome without the same outcome in Hadi's verdict record")
     if verdict.get("hadi_ref") != ref:
         return refuse(f"verdict record hadi_ref {verdict.get('hadi_ref')!r} != pick hadi_ref "
                       f"{ref!r} (no recorded Hadi verdict for this ref)")
@@ -687,7 +737,8 @@ def selftest():
             kid(i, v)
         pick = {"winner": "B", "losers": ["A", "C"],
                 "scores": {"A": 10, "B": 30, "C": 20},
-                "rule": "highest score", "hadi_ref": "msg-12345678"}
+                "rule": "highest score", "hadi_ref": "msg-12345678",
+                "outcome": "keep:B"}
         pp = os.path.join(d, "pick.json"); json.dump(pick, open(pp, "w"))
         vp = os.path.join(d, "verdict.json")
         json.dump({"hadi_ref": "msg-12345678", "winner": "B", "writer": "lead-ravi"}, open(vp, "w"))
@@ -695,6 +746,39 @@ def selftest():
              "spec": sp, "spec_sha256": file_sha(sp), "hadi_ref": "msg-12345678",
              "verdict_record": vp, "verdict_sha256": file_sha(vp)}
         check("pick ok", cmd_pick(p), 0)
+        # Ravi AB-PICK v11 planted (AB_MODEL F7): outcome required and valid
+        for oname, omut in [
+                ("missing outcome", None),
+                ("banana outcome", {"outcome": "banana"}),
+                ("bare keep outcome", {"outcome": "keep"}),
+                ("keep other than winner", {"outcome": "keep:C"}),
+                ("keep:base spelled", {"outcome": "keep:base"}),
+                ("keep-base winner not base", {"outcome": "keep-base"}),
+                ("sequence of one", {"outcome": "sequence:B"}),
+                ("sequence duplicate", {"outcome": "sequence:B,B"}),
+                ("sequence unknown variant", {"outcome": "sequence:B,Z"}),
+                ("sequence not led by winner", {"outcome": "sequence:C,B", "losers": ["A"]}),
+                ("sequence kept variant also loser", {"outcome": "sequence:B,C"}),
+                ("outcome not a string", {"outcome": ["keep:B"]})]:
+            q = dict(pick)
+            if omut is None:
+                q.pop("outcome")
+            else:
+                q.update(omut)
+            json.dump(q, open(pp, "w"))
+            check(oname + " refused (v11)", cmd_pick(p), 3)
+        q = dict(pick, outcome="sequence:B,C", losers=["A"]); json.dump(q, open(pp, "w"))
+        check("sequence without Hadi verdict outcome refused (v11)", cmd_pick(p), 3)
+        json.dump({"hadi_ref": "msg-12345678", "winner": "B", "writer": "lead-ravi",
+                   "outcome": "sequence:B,C"}, open(vp, "w"))
+        check("sequence both in order accepted (v11)",
+              cmd_pick(dict(p, verdict_sha256=file_sha(vp))), 0)
+        json.dump(dict(pick), open(pp, "w"))
+        check("verdict outcome differs from pick refused (v11)",
+              cmd_pick(dict(p, verdict_sha256=file_sha(vp))), 3)
+        json.dump({"hadi_ref": "msg-12345678", "winner": "B", "writer": "lead-ravi"}, open(vp, "w"))
+        json.dump(pick, open(pp, "w"))
+        check("keep winner accepted again (v11)", cmd_pick(p), 0)
         # Noema AB-PICK r6 planted: verdict record with no writer
         json.dump({"hadi_ref": "msg-12345678", "winner": "B"}, open(vp, "w"))
         check("verdict no writer refused (r6)",
@@ -706,7 +790,7 @@ def selftest():
                 ("banana winner", {"winner": "banana-not-a-variant"}),
                 ("loser missing", {"losers": ["A"]}),
                 ("score mismatch", {"scores": {"A": 10, "B": 30, "C": 99}}),
-                ("taste pick, lower score", {"winner": "A", "losers": ["B", "C"]}),
+                ("taste pick, lower score", {"winner": "A", "losers": ["B", "C"], "outcome": "keep:A"}),
                 ("invented hadi_ref", {"hadi_ref": "invented-ref-1"}),
                 ("rule not spec rule", {"rule": "taste"})]:
             q = dict(pick); q.update(mut); json.dump(q, open(pp, "w"))
@@ -745,7 +829,7 @@ def selftest():
         json.dump(pick, open(pp, "w"))
         spec2 = dict(spec, decision_rule="best clarity and cost")
         json.dump(spec2, open(sp, "w"))
-        q = dict(pick, rule="best clarity and cost", rule_evidence="banana", winner="A",
+        q = dict(pick, rule="best clarity and cost", rule_evidence="banana", winner="A", outcome="keep:A",
                  losers=["B", "C"])
         json.dump(q, open(pp, "w"))
         p2 = dict(p, spec_sha256=file_sha(sp))
@@ -797,7 +881,7 @@ def selftest():
         json.dump(spec4, open(sp, "w"))
         json.dump({"hadi_ref": "msg-12345678", "winner": "A",
                    "writer": "lead-ravi"}, open(vp, "w"))
-        q = dict(pick, rule=spec4["decision_rule"], winner="A",
+        q = dict(pick, rule=spec4["decision_rule"], winner="A", outcome="keep:A",
                  losers=["B", "C"], rule_evidence="A 10 B 30 C 20")
         json.dump(q, open(pp, "w"))
         p4 = dict(p, spec_sha256=file_sha(sp), verdict_sha256=file_sha(vp),
@@ -941,7 +1025,7 @@ def selftest():
                        "highest score but not B",
                        "highest score unless A"):
             json.dump(dict(spec, decision_rule=rule10), open(sp, "w"))
-            q = dict(pick, rule=rule10, winner="A", losers=["B", "C"],
+            q = dict(pick, rule=rule10, winner="A", outcome="keep:A", losers=["B", "C"],
                      rule_evidence="A 10 B 30 C 20")
             json.dump(q, open(pp, "w"))
             check(f"rule {rule10!r} non-highest/unaddressed refused (r10)",
@@ -950,7 +1034,7 @@ def selftest():
                                 verdict_sha256=file_sha(vp))), 3)
         json.dump(dict(spec, decision_rule="highest score but not B"),
                   open(sp, "w"))
-        q = dict(pick, rule="highest score but not B", winner="A",
+        q = dict(pick, rule="highest score but not B", winner="A", outcome="keep:A",
                  losers=["B", "C"],
                  rule_evidence="A 10 B 30 C 20; B excluded by the rule")
         json.dump(q, open(pp, "w"))
