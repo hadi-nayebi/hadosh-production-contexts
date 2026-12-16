@@ -1,0 +1,14 @@
+session_id: exec-1246-63b91d8f5d36
+RUN cp base repo + refresh sigterm exit 143 mid-fetch; refresh2 skip-by-blob-sha exit 0 head 1dcba6bd24450ddd899e60df058db8b65bdfdd33 fetched 36 skipped 229
+DECIDE fresh OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v9, Execute=builder, prev 1237 resp present, five sync-set files present
+RUN lane_wake --lane Execute --worker Execute-1246 --side noema --claim exit 6 CLAIM-COMMIT FAILED ASSET-PLAN-U3-noema-R1, killed PDF-ASSEMBLE-U8-ravi-R5 locally not committed
+DECIDE instance reactivated queueR274 reseal-only; lane_wake wrote no claimed_head, stamp remote head c256566a (17:55:06Z) beside claimed_at 17:55:13Z before claim commit
+RUN remote guard CLAIMABLE side:noema exit 0; claim push exit 0 commit cae0a84f1584 parent=claimed_head readback byte-identical
+RUN sha256 sources pdf/registry/transcript match fills exit 0; plan 556 rows header shas bound
+BLOCKED plan_check verbatim exit 3 job file not in a git repo claimed_head cannot be verified; note check exit 0
+DECIDE materialize real remote objects sparse (sha-verified, shallow at parent) instead of synthetic history or repeat BLOCKED
+RUN materialize_git exit 0 commits/trees/blobs sha-identical; fill missing trees exit 0; git show claimed_head exit 0
+RUN plan_check verbatim exit 0 OK plan unit-03 556 rows; asset_checks note exit 0
+RUN jobs.py seal exit 0 SUBMITTED own 2.8 min done_at 2026-12-16T17:57:58Z inside kill_at 18:35:13Z
+RUN OPS-LANE-TLDR v11 deliverable checks exit 0 (see TLDR checks 4/4)
+DECIDE seal commit instance+plan+note+TLDR+log via gh helper, readback byte-identical

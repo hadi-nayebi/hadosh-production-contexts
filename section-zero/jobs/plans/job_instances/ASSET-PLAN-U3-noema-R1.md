@@ -93,7 +93,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U3-noema-R1
 type_version: 19
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSET-PLAN v19 test round (Hadi 12:13/12:19 slot fill): list every asset the FINAL-stamped unit-03 PDF (unit-03-storyboard-v5.pdf, sha256 550d38bdc5010941) needs, one row per element occurrence
   with its producing type; empty canonical registry; CLAIMABLE for lane pick, no hand run; noema side copy-minted same source list watchdog1228'
@@ -130,8 +130,8 @@ deadline: ''
 maker_run: ''
 held_since: '2026-12-16T17:46:40+00:00'
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T17:57:58+00:00'
+own_minutes: 2.8
 attempts: 1
 side: noema
 run_kind: test
@@ -158,6 +158,8 @@ history:
 - '2026-12-16T17:52:54+00:00 BLOCKED->CLAIMABLE attempt 1: queueR274 claim stamps claimed_head from SZ_HEAD_SHA/git HEAD into claim commit (jobs.py selftest 125/125); reseal only, asset_plan 556 rows already
   written'
 - 2026-12-16T17:55:13+00:00 CLAIMABLE->CLAIMED by Execute-1246
+- 2026-12-16T17:57:58+00:00 CLAIMED->RUNNING
+- 2026-12-16T17:57:58+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/lane-execute-1246/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U3-noema-R1/asset_plan.json
 attempt_history:
 - id: ASSET-PLAN-U3-noema-R1
   by: Execute-1237
@@ -171,6 +173,7 @@ claimed_at: '2026-12-16T17:55:13+00:00'
 claimed_head: c256566a2a0d1716f2bdd6675238f53113eb20df
 kill_at: '2026-12-16T18:35:13+00:00'
 chain_strikes: 0
+seal_output: /home/hatch/workspace/lane-execute-1246/repo/section-zero/jobs/plans/job_instances/ASSET-PLAN-U3-noema-R1/asset_plan.json
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type
