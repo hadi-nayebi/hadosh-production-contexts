@@ -1,0 +1,86 @@
+[
+ {
+  "job_id": "TLDR-1627a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pipeline.py",
+   "hq/inbox_ravi/_alloc/r-1195.lock",
+   "hq/inbox_ravi/r-1195.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "pipeline pickable-only claimable-ahead + RED unpickable (n-2229), note r-1195",
+  "enqueued_at": 1797456583.3781502
+ },
+ {
+  "job_id": "TLDR-1626",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1625-resp.md",
+   "hq/lane_tldr/TestB/20261216-1625-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1625 fresh check",
+  "enqueued_at": 1797456588.159157
+ },
+ {
+  "job_id": "TLDR-P1629",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1629.md",
+   "hq/lane_tldr/Production/20261216-1629.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1629 picked none exit4",
+  "enqueued_at": 1797456614.8165622
+ },
+ {
+  "job_id": "SYNC-MERGE-1630",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1630",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1626-resp.md",
+   "hq/team_ravi/context-20261216-1627__context__1627.md",
+   "hq/team_ravi/production-20261216-1627__production__1627.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

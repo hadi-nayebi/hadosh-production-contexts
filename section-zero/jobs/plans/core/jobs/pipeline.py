@@ -132,9 +132,13 @@ LANES = [("ravi", "builder"), ("ravi", "reviewer"),
          ("noema", "builder"), ("noema", "reviewer")]
 # lanes.ravi.yaml + lanes.noema.yaml role -> chats, inverted, for the rare
 # instance naming a chat instead of a role
-CHAT_ROLE = {"Context": "builder", "TestB": "builder", "Teamwork": "builder",
-             "Production": "builder", "Execute": "builder", "Forward": "builder",
-             "Reviews": "reviewer"}
+# A chat may hold several roles (TestB builder+reviewer since 2026-12-16
+# 16:22 lane-map fix, n-2229): single-role map counted a TestB-named
+# reviewer copy as builder-only, so claimable-ahead lied the same way.
+CHAT_ROLE = {"Context": {"builder"}, "TestB": {"builder", "reviewer"},
+             "Teamwork": {"builder"}, "Production": {"builder"},
+             "Execute": {"builder"}, "Forward": {"builder"},
+             "Reviews": {"reviewer"}}
 
 def side_of(i):
     """lane_wake.side_of: explicit `side` (first token; fm keeps any trailing
@@ -157,7 +161,7 @@ def roles_of(d):
         if isinstance(n, str) and n.split():
             n = n.split()[0]
             if n in ("builder", "reviewer"): out.add(n)
-            elif n in CHAT_ROLE: out.add(CHAT_ROLE[n])
+            elif n in CHAT_ROLE: out |= CHAT_ROLE[n]
     return out
 
 def pickable_lanes(i):
@@ -269,6 +273,13 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
             "CLAIMABLE-AHEAD PER LANE: "
             + ", ".join(f"{s}-{r} {lane_claimable[(s, r)]}" for s, r in LANES)
             + " (role x side, picker classification: test rounds side-bound, production pool both sides)"]
+    # n-2229 residual: claimable-ahead must count only pickable copies; a
+    # CLAIMABLE instance no lane can pick (side-less, bad run_kind, no role)
+    # is named RED, never silently inside the claimable total.
+    unpickable = [i.get("instance_id", "?") for i in claimable if not pickable_lanes(i)]
+    if unpickable:
+        out.append(f"RED UNPICKABLE CLAIMABLE {len(unpickable)}: {', '.join(sorted(unpickable))}"
+                   " — CLAIMABLE but no lane can pick (side/run_kind/role); fix the mint, not the metric")
     for side, role in LANES:
         if lane_claimable[(side, role)] == 0 and owed[(side, role)]:
             out.append(f"RED LANE EMPTY {side}-{role}: 0 claimable while rounds owed: "
@@ -452,7 +463,17 @@ def main(argv):
         s8 = render(inst24, led24, cat24, now="T", gaps=set(),
                     holds={production_holds.BROKEN: "h unreadable: production refused (fail closed)"})
         assert "RED PRODUCTION HOLDS UNREADABLE" in s8 and "RED GRADUATED NO PRODUCTION" not in s8, s8
-        print("pipeline selftest 24/24 PASS"); return 0
+        # 25 n-2229: TestB-named copy feeds builder+reviewer; side-less
+        # CLAIMABLE is RED UNPICKABLE, not hidden in the total
+        assert pickable_lanes({"instance_id": "T-ravi-R1", "lifecycle": "CLAIMABLE",
+                               "side": "ravi", "default_lane": "TestB"}) == \
+            {("ravi", "builder"), ("ravi", "reviewer")}
+        s9 = render([{"type_id": "BP", "instance_id": "BP-U1-R1", "lifecycle": "CLAIMABLE",
+                      "default_lane": "builder", "run_kind": "test"}],
+                    {"BP": {"stars": []}}, {"BP": {"group": "asset", "default_lane": "builder"}},
+                    now="T", gaps=set())
+        assert "RED UNPICKABLE CLAIMABLE 1: BP-U1-R1" in s9, s9
+        print("pipeline selftest 25/25 PASS"); return 0
     _inst, _ledger, _catalog, _drafts, _queue, _holds = collect()
     text = render(_inst, _ledger, _catalog, drafts=_drafts, queue=_queue, holds=_holds)
     dest = os.path.join(PLANS, "plan", "PIPELINE.md")
