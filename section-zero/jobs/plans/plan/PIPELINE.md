@@ -1,32 +1,31 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T19:17:47Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T19:26:09Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 415: BLOCKED 2, CLAIMABLE 7, CLAIMED 5, DONE 364, HELD 10, INVALIDATED 17, PENDING 1, REJECTED 6, SUBMITTED 3. Claimable now 7 (noema/test 7); awaiting cross-review 3.
+Instances 425: BLOCKED 2, CLAIMABLE 10, CLAIMED 3, DONE 368, HELD 16, INVALIDATED 18, REJECTED 6, SUBMITTED 2. Claimable now 10 (noema/test 7, ravi/test 3); awaiting cross-review 2.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
-MINT-AHEAD THIN (<2 open test instances): PDF-FRESH-CHECK 0
+MINT-AHEAD OK (every non-TLDR testing type has >=2 open test instances)
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-PLAN v20 stars 0/5 | CLAIMABLE 5, CLAIMED 3, DONE 10, PENDING 1
+- ASSET-PLAN v20 stars 3/5 post-star versions [20] | CLAIMABLE 5, CLAIMED 1, DONE 12, SUBMITTED 1
   - ASSET-PLAN-U1-noema-R7 CLAIMABLE
   - ASSET-PLAN-U2-noema-R6 CLAIMABLE
   - ASSET-PLAN-U3-noema-R8 CLAIMABLE
-  - ASSET-PLAN-U3-ravi-R8 CLAIMED
   - ASSET-PLAN-U4-noema-R5 CLAIMABLE
   - ASSET-PLAN-U4-noema-R9 CLAIMABLE
-  - ASSET-PLAN-U4-ravi-R9 CLAIMED
   - ASSET-PLAN-U5-noema-R4 CLAIMED
+  - ASSET-PLAN-U5-ravi-R10 SUBMITTED
 - OPS-LANE-RESPOND v10 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-FRESH-CHECK v9 stars 0/5 | BLOCKED 2
-- PDF-LEGIBILITY v13 stars 0/5 | CLAIMABLE 2, CLAIMED 2, DONE 7, HELD 2, INVALIDATED 4, SUBMITTED 3
+- PDF-FRESH-CHECK v10 stars 0/5 post-star versions [10] | BLOCKED 2, CLAIMABLE 2
+  - PDF-FRESH-CHECK-U10-ravi-R2-R CLAIMABLE
+  - PDF-FRESH-CHECK-U8-ravi-R1-R CLAIMABLE
+- PDF-LEGIBILITY v13 stars 0/5 post-star versions [9, 10, 11, 12, 13] | CLAIMABLE 2, CLAIMED 2, DONE 9, HELD 2, INVALIDATED 5, SUBMITTED 1
   - PDF-LEGIBILITY-U1-noema-CAL1 CLAIMED
-  - PDF-LEGIBILITY-U1-ravi-CAL1 SUBMITTED
   - PDF-LEGIBILITY-U12-noema-R4C CLAIMABLE
   - PDF-LEGIBILITY-U12-ravi-R4V11 HELD held_on superseded by PDF-LEGIBILITY-U12-ravi-R4C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
-  - PDF-LEGIBILITY-U14-noema-R3C SUBMITTED
-  - PDF-LEGIBILITY-U14-ravi-R3C CLAIMED
+  - PDF-LEGIBILITY-U14-ravi-R3D CLAIMED
   - PDF-LEGIBILITY-U14-ravi-R3V11 HELD held_on superseded by PDF-LEGIBILITY-U14-ravi-R3C at v12 (same pins); v11 cannot seal measure_method, never rerun mixed version
   - PDF-LEGIBILITY-U4-noema-CAL2 CLAIMABLE
   - PDF-LEGIBILITY-U4-ravi-CAL2 SUBMITTED
@@ -36,7 +35,7 @@ MINT-AHEAD THIN (<2 open test instances): PDF-FRESH-CHECK 0
 - PDF-ASSEMBLE v13 stars 5/5 | no instances
 - PDF-PANEL-IMAGE v8 stars 5/5 | DONE 113, REJECTED 2
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 47, INVALIDATED 2
-- PDF-SEG-DRAFT v15 stars 5/5 | DONE 48, INVALIDATED 1
+- PDF-SEG-DRAFT v16 stars 5/5 post-star versions [16] | DONE 48, INVALIDATED 1
 - PDF-SEG-IMAGE v11 stars 5/5 | DONE 42, INVALIDATED 3
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 

@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U1-ravi-CAL1
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-01 at v13 (queueR279 copy-mint of ravi CAL pins exactly; v13 font/width binding, banned default-sans set) (D31, r-1079): measure smallest hand-lettered balloon
   cap height per page on the Hadi-approved anchor PDF, measure_method render-cap-height, lettering_font raster-hand-lettered; expected verdict PASS recorded at mint; min_caption_px 36 raw 1080p, source
@@ -220,10 +220,20 @@ history:
 - 2026-12-16T18:45:15+00:00 CLAIMABLE->CLAIMED by Context-1341
 - 2026-12-16T18:45:29+00:00 CLAIMED->RUNNING
 - 2026-12-16T18:45:29+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/checklist.json
+- 2026-12-16T19:23:38+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T19:23:38+00:00 IN_REVIEW->DONE
 held_since: '2026-12-16T18:33:51+00:00'
 held_count: 1
 kill_at: '2026-12-16T19:05:15+00:00'
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U1-ravi-CAL1/checklist.json
+reviewed_at: '2026-12-16T19:23:38+00:00'
+review_wait_minutes: 38.1
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'queueR285: checks verbatim 4/6 exit 0 locally, render_set count 16/16 in tree (renders not in sync set, widths sampled render-01/02); sample 5 claims 0 wrong (16 panels fail V22, caption_px
+    5 normalised 13.5, raster-hand-lettered, pdf_sha bound)'
+  at: '2026-12-16T19:23:38+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
