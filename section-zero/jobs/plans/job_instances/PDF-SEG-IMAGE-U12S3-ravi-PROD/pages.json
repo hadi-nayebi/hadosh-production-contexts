@@ -1,0 +1,82 @@
+{
+  "segment": "S3",
+  "panel_ids": [
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "panel_count": 3,
+  "panel_images": [
+    {
+      "panel_id": "P7",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S3P7-ravi-PROD/P7.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S3P7-ravi-PROD/P7.provenance.txt",
+      "prompt_sha": "d5723095c1075d12ddad6f4362f927eff83b94cd7bdd191b71e38afc15748264",
+      "image_sha": "662068bc17ff1dcfd5f1112ec0fcec5a2a0df2661497863a7a06f8a2f8f84b69"
+    },
+    {
+      "panel_id": "P8",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-PROD/P8.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-PROD/P8.provenance.txt",
+      "prompt_sha": "6d53e97ba2219b88ddea5039044be205d70dc072acfab107c129028e4b4ce4ce",
+      "image_sha": "daadd867055111ca189064f1251990a594fa1b1cfc494d7a2205b68067a3917a"
+    },
+    {
+      "panel_id": "P9",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S3P9-ravi-PROD/P9.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S3P9-ravi-PROD/P9.provenance.txt",
+      "prompt_sha": "72598cf5cbf4b757cb3c2e392ce5e036d6f022a2245eae413f4c9b3899ea2876",
+      "image_sha": "32edc0ac79373ce4c7d074d4f6290c5cfedfbbaec19c39ea53f7d69399bebfb8"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P7",
+        "P8",
+        "P9"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P7",
+          "lettering": "It's still **adding**, but not one simple sum anymore."
+        },
+        {
+          "panel_id": "P7",
+          "lettering": "Every word takes a little from every word before it, and its **direction keeps turning**."
+        },
+        {
+          "panel_id": "P8",
+          "lettering": "Not every word lends the **same amount**."
+        },
+        {
+          "panel_id": "P8",
+          "lettering": "**River** lends a lot. \"The\" lends almost nothing."
+        },
+        {
+          "panel_id": "P9",
+          "lettering": "And they don't look back **just once**."
+        },
+        {
+          "panel_id": "P9",
+          "lettering": "**Again and again**, each word looks back, and its meaning gets deeper."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P7",
+          "labels": []
+        },
+        {
+          "panel_id": "P8",
+          "labels": []
+        },
+        {
+          "panel_id": "P9",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

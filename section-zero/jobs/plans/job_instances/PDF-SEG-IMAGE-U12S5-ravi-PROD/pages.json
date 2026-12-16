@@ -1,0 +1,61 @@
+{
+  "segment": "S5",
+  "panel_ids": [
+    "P11",
+    "P12"
+  ],
+  "panel_count": 2,
+  "panel_images": [
+    {
+      "panel_id": "P11",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S5P11-ravi-PROD/P11.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S5P11-ravi-PROD/P11.provenance.txt",
+      "prompt_sha": "4fecc1b74a9b288e2ef339abd076be713b694ab5351c4c9b19a0628d7d5cea41",
+      "image_sha": "b71fc6a537ed2e08fd14689afe7cde87471f37f1ee0b7025d46f7a33f643af59"
+    },
+    {
+      "panel_id": "P12",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S5P12-ravi-PROD/P12.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U12S5P12-ravi-PROD/P12.provenance.txt",
+      "prompt_sha": "7b384fb876cd51527f47f6e27c3fc0c4c207d1a4f30baaae3eee1f4c4ce4af37",
+      "image_sha": "3987543c1267dffa37718f1e69bbcda81fe54c3b73f10a70679e9fe4911704cf"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P11",
+        "P12"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P11",
+          "lettering": "Remember the **context window**, everything the model is reading right now?"
+        },
+        {
+          "panel_id": "P11",
+          "lettering": "That's how far a word can **look back**. Every word in your prompt borrows from every word before it."
+        },
+        {
+          "panel_id": "P12",
+          "lettering": "But how much should each word **lend**, and to which?"
+        },
+        {
+          "panel_id": "P12",
+          "lettering": "That's a whole new set of **knobs** to set."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P11",
+          "labels": []
+        },
+        {
+          "panel_id": "P12",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

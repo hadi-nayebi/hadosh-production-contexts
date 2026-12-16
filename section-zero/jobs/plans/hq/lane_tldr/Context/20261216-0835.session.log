@@ -1,0 +1,27 @@
+session_id: ctx-worker-20261216-0835-53608-1797428171
+08:36:25 step 0 DECIDE stamp=20261216-0835 worker=Context-0835 session=ctx-worker-20261216-0835-53608-1797428171; read OPS-LANE-TLDR v11 + prior 0832 TLDR/log before log creation; 0830 resp paired, 0832 resp pending one wake lag so claim allowed
+08:36:25 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:36:26 step 1 EXIT 0 fresh git fetch muse/sz-jobs
+08:36:26 step 2 RUN ls plans/hq/lane_tldr/Context/ | tail -8
+08:36:26 step 2 EXIT 0 prev 0832 TLDR present, 0830 resp paired
+08:36:26 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0835 --side ravi --claim
+08:36:34 step 3 EXIT 0 lane_wake claim (output in scratch/ctx0835_wake.txt)
+08:36:41 step 4 RUN cat instance PDF-SEG-IMAGE-U12S3-ravi-PROD.md + draft.json + history files heads
+08:36:41 step 4 EXIT 0 instance+draft+history read
+08:36:51 step 5 RUN cat plans/job_instances/PDF-SEG-IMAGE-U10S1-ravi-PROD/pages.json; cat P7/P8/P9 provenance
+08:36:51 step 5 EXIT 0 example pages+provenance read
+08:37:12 step 6 RUN python3 write pages.json (shas computed) + submit note; montage P7 P8 P9 to scratch for viewing
+08:37:12 step 6 EXIT 0 pages.json+submit written, montage made
+08:37:27 step 7 RUN deliverable checks extracted from instance front matter (4 checks)
+08:37:34 step 7 EXIT 0 instance deliverable checks (viewed P7 P8 P9 montage: threads/arrows, thick-vs-thin, stacked rows, no readable text)
+08:37:42 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U12S3-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U12S3-ravi-PROD/pages.json
+08:37:42 step 8 EXIT 0 seal
+08:37:56 step 9 DECIDE checks 4/4, panels viewed match briefs, seal SUBMITTED; TLDR STANDARD checks 6/6 counting 4 instance + 2 OPS-LANE-TLDR
+08:37:56 step 9 RUN write plans/hq/lane_tldr/Context/20261216-0835.md
+08:37:56 step 9 EXIT 0 TLDR written
+08:38:04 step 10 RUN OPS-LANE-TLDR deliverable checks (2) with report_file+lane substituted
+08:38:04 step 10 EXIT 1 OPS check extraction failed: split on --- broke inside check string, rerun with line delimiters
+08:38:14 step 10 RUN OPS-LANE-TLDR deliverable checks (2) rerun, front matter by delimiter lines
+08:38:14 step 10 EXIT 0 OPS checks rerun
+08:38:23 step 11 RUN python3 plans/context/jobcommit.py TLDR-0835 "Context 0835 PDF-SEG-IMAGE-U12S3 SUBMITTED" --files plans/job_instances/PDF-SEG-IMAGE-U12S3-ravi-PROD.md plans/job_instances/PDF-SEG-IMAGE-U12S3-ravi-PROD/pages.json plans/hq/inbox_ravi/PDF-SEG-IMAGE-U12S3-ravi-PROD-submit.md plans/hq/lane_tldr/Context/20261216-0835.md plans/hq/lane_tldr/Context/20261216-0835.session.log --author ravi
+08:38:23 step 11 EXIT 0 jobcommit TLDR-0835 queued

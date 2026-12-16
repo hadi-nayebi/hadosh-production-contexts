@@ -1,0 +1,20 @@
+session_id: worker-testb-0838-83fd3f6ee096
+08:38:39 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+08:38:41 step 1 EXIT 0 
+08:38:49 DECIDE previous 0835 TLDR unanswered one wake only, claim allowed per do_not_pick_when (>1 wake); OPS-LANE-TLDR v11 read
+08:38:49 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0838 --side ravi --claim
+08:38:58 step 2 EXIT 0 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Rev
+08:39:05 step 3 RUN cat history files + instance (6+1 files)
+08:39:05 step 3 EXIT 0 431 lines
+08:39:10 step 4 RUN python3 inspect instance+draft+prior pages
+08:39:10 step 4 EXIT 0 inspected
+08:39:21 step 5 RUN python3 verify source shas + build pages.json + submit note
+08:39:22 step 5 EXIT 0 pages+note written, source shas match
+08:39:30 step 6 RUN python3 run instance deliverable checks
+08:39:35 step 6 EXIT 0 checks run
+08:39:39 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U12S7-ravi-PROD --output plans/job_instances/PDF-SEG-IMAGE-U12S7-ravi-PROD/pages.json
+08:39:40 step 7 EXIT 0 Schema-Version: 1
+08:39:53 step 8 RUN python3 OPS-LANE-TLDR deliverable checks
+08:39:53 step 8 EXIT 0 OPS checks run
+08:40:01 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0838 TestB 0838 PDF-SEG-IMAGE-U12S7-ravi-PROD submitted pages --files plans/job_instances/PDF-SEG-IMAGE-U12S7-ravi-PROD.md plans/job_instances/PDF-SEG-IMAGE-U12S7-ravi-PROD/pages.json plans/hq/inbox_ravi/PDF-SEG-IMAGE-U12S7-ravi-PROD-submit.md plans/hq/lane_tldr/TestB/20261216-0838.md plans/hq/lane_tldr/TestB/20261216-0838.session.log --author ravi
+08:40:01 step 9 EXIT 0 2026-12-16 08:40:01 QUEUED TLDR-B0838 catalog/done (rowless): TestB 0838 PDF-SEG-IMAGE-U12S7-ravi-PROD submitted pages (5 files, depth 5)
