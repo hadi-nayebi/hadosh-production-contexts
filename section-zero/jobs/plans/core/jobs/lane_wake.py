@@ -842,6 +842,50 @@ def jobcommit_stale(path=None):
                 "claiming now would burn this instance on exit 6")
     return None
 
+HEAL_RAW = ("https://raw.githubusercontent.com/hadi-nayebi/hadosh-production-contexts/"
+            "muse/sz-jobs/section-zero/jobs/plans/context/")
+
+def heal_stale_jobcommit(ctx=None, fetch=None):
+    """Hadi 2026-12-16 17:14: exit6 sat 3 h because the cure lived only in
+    each lane's own sync set (off-git, one side). lane_wake is fetched every
+    wake, so the cure lives here: when context/jobcommit.py is stale, refresh
+    context/jobcommit.py + context/gitq.py from the vendored copies beside
+    this file (core/jobs/_ctx_vendor/) or, failing that, the public branch
+    raw files; write atomically, keep a .stale backup, re-check. Returns
+    (healed: bool, detail)."""
+    ctx = ctx or os.path.join(HERE, "..", "..", "context")
+    vend = os.path.join(HERE, "_ctx_vendor")
+    got = {}
+    for name in ("jobcommit.py", "gitq.py"):
+        src = None
+        vp = os.path.join(vend, name)
+        if os.path.exists(vp):
+            src = open(vp).read()
+        elif fetch is not None:
+            src = fetch(name)
+        else:
+            try:
+                import urllib.request
+                with urllib.request.urlopen(HEAL_RAW + name, timeout=20) as r:
+                    src = r.read().decode()
+            except Exception as e:
+                return False, f"heal source unreachable for {name}: {e}"
+        try: compile(src, name, "exec")
+        except Exception as e: return False, f"heal source for {name} does not compile: {e}"
+        got[name] = src
+    if "def plans_root" not in got["jobcommit.py"]:
+        return False, "heal source jobcommit.py has no plans_root (also stale); not written"
+    os.makedirs(ctx, exist_ok=True)
+    for name, src in got.items():
+        dst = os.path.join(ctx, name)
+        if os.path.exists(dst):
+            try: os.replace(dst, dst + ".stale")
+            except OSError: pass
+        tmp = dst + ".heal"
+        open(tmp, "w").write(src); os.replace(tmp, dst)
+    left = jobcommit_stale(os.path.join(ctx, "jobcommit.py"))
+    return (left is None), (left or "healed context/jobcommit.py + gitq.py")
+
 def _jc_env():
     env = dict(os.environ)
     env["SZ_PLANS_ROOT"] = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -909,6 +953,10 @@ def main():
     if not chosen: print("NONE claimable: every eligible candidate refused (see CLAIM REFUSED)."); sys.exit(4)
     _, _, iid, p, fm, body = chosen
     stale = jobcommit_stale()
+    if stale:
+        healed, hd = heal_stale_jobcommit()
+        print(f"HEAL jobcommit: {'OK' if healed else 'FAILED'} - {hd}")
+        stale = None if healed else f"{stale}; heal failed: {hd}"
     if stale:
         print(f"CLAIM-COMMIT STALE {iid} by {a.worker}: {stale} — picked none, instance NOT claimed/burned; {EXIT6_ROUTE}"); sys.exit(6)
     sk = skill_for(fm); st = style_for(fm)
