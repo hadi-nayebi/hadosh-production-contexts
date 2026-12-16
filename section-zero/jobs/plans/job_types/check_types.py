@@ -23,6 +23,11 @@ WARN by default (printed, exit unchanged); --strict turns every WARN into a defe
            review lines were "resolve <x> in instance_fill"), or a file deliverable is missing from a spelled-out
            target_files=[...] (written output not in targets = commit_check refusal; an input proof says so with `input: true` on the deliverable). The job file and the inbox note are NOT required in
            target_files: git_schema submit commits [job_file, target_files, inbox_file] and commit_check allows all three.
+- W-LAYER  a worker-role type (default_lane builder|condenser) whose body tells the worker to do a step that belongs to
+           another layer (Hadi 2026-12-15 23:06/23:26/23:57): team/HQ posting (team_post, hq_append, HQ.json), sending
+           or voicing anything to Hadi or Noema, or deciding a review verdict/rerun. Why: the worker has one job's
+           context; the side-chat agent (a different session) is the first review and owns communication; the lead owns
+           Hadi and cross-lead review. Lines saying never/not/agent/lead are allowed (they restate the boundary).
 """
 import re, sys
 from pathlib import Path
@@ -95,6 +100,26 @@ def step_minutes(body):
         steps.append((int(s.group(1)), val))
     return sum(v for _, v in steps if v is not None), steps, variable
 
+LAYER_BAD = re.compile(r"team_post|hq_append|HQ\.json|voice note|send (?:the |a |it |this )?\S* ?(?:to|with) (?:Hadi|Noema)|message (?:Hadi|Noema)|(?:decide|choose) (?:accept|reject|rerun)", re.I)
+LAYER_CLAIM = re.compile(r"jobs\.py claim|write `?claimed_by`?", re.I)
+LAYER_INBOX = re.compile(r"note to the lead inbox|<lead_inbox>", re.I)
+LAYER_OK = re.compile(r"\b(?:never|not|no|agent|lead|reviewer)\b", re.I)
+def layer_warn(name, text):
+    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    if not m: return []
+    lane = (re.search(r"^default_lane:\s*(\w+)", m.group(1), re.M) or [None, ""])[1]
+    if lane not in ("builder", "condenser"): return []
+    out = []
+    for n, line in enumerate(text[m.end():].splitlines(), 1):
+        hit = LAYER_BAD.search(line)
+        if hit and not LAYER_OK.search(line):
+            out.append(f"W-LAYER {name}: body line {n} gives the worker another layer's step ('{hit.group(0)}') — move it to the side-chat agent (OPS-LANE-RESPOND) or the lead")
+        if LAYER_CLAIM.search(line) and not LAYER_OK.search(line):
+            out.append(f"W-LAYER {name}: body line {n} tells the worker to claim — lane_wake already claimed it (the picker is the only claimer); the step should verify claimed_by instead")
+        if LAYER_INBOX.search(line):
+            out.append(f"W-LAYER {name}: body line {n} seals with a note into a lead inbox — the submit record belongs in plans/job_instances/<instance_id>.files/submit.md; the side-chat agent posts the pointer (lead inboxes are lead-to-lead only)")
+    return out
+
 def warn_text(name, text):
     """The shared gates; returns ['W-EST ...', 'W-NOTE ...', 'W-EQUAL ...', 'W-FILL ...']."""
     import yaml
@@ -143,7 +168,7 @@ def warn_text(name, text):
             if d.get("input") is True: continue   # input proof: the job reads this file, never writes it (FIX-1521e)
             if d.get("kind") in ("file", "asset_manifest", "standards") and pth and "job_instances/" not in pth and pth not in spec and pth.replace("plans/", "", 1) not in spec:
                 out.append(f"W-FILL {name}: deliverable {i} file {pth} not in target_files: add it, or mark it an input proof (done-check and deliverables must agree)")
-    return out
+    return out + layer_warn(name, text)
 
 def check_text(name, text):
     errs = []
@@ -223,6 +248,11 @@ def main():
         got3 = check_text("bad3", b3)
         assert sum("no check" in e for e in got3) == 1 and sum("greps no file" in e for e in got3) == 1 and sum("type file" in e for e in got3) == 1 and len(got3) == 3, got3
         w_good = good.replace("## 3. Steps", "## 3. Steps\n1. Claim (1 min).\n2. Work (3 min).")
+        _lb = "---\ntype_id: X\ndefault_lane: builder\n---\n## 3\n1. post end-of-run with team_post (1 min)\n2. send the PDF to Hadi (1 min)\n"
+        assert sum(x.startswith("W-LAYER") for x in layer_warn("lb", _lb)) == 2, layer_warn("lb", _lb)   # W-LAYER plant: worker posting + messaging Hadi
+        assert not layer_warn("lo", _lb.replace("1. post", "1. never post").replace("2. send the PDF to Hadi", "2. the agent sends the PDF to Hadi"))   # boundary restated: clean
+        assert sum("claim" in x for x in layer_warn("lc", _lb + "3. jobs.py claim <instance_id> (1 min)\n4. Seal: one-line note to the lead inbox (1 min)\n")) >= 1 and sum("lead inbox" in x for x in layer_warn("li", _lb + "4. Seal: one-line note to the lead inbox (1 min)\n")) == 1   # self-claim + inbox seal planted
+        assert not layer_warn("lr", _lb.replace("builder", "reviewer"))   # agent/lead roles may communicate
         assert not any(x.startswith("W-EST") for x in warn_text("wg", w_good)), warn_text("wg", w_good)
         w_bad = good.replace("## 3. Steps", "## 3. Steps\n1. Claim (1 min).\n2. Work (5 min).\n3. Rule with no time.")
         we = [x for x in warn_text("wb", w_bad) if x.startswith("W-EST")]
@@ -264,7 +294,7 @@ def main():
     strict = "--strict" in sys.argv
     for e in errs: print("DEFECT", e)
     for w in warns: print(("DEFECT " if strict else "WARN ") + w)
-    by = {k: len({w.split(":")[0].split(" ", 1)[1] for w in warns if w.startswith(k)}) for k in ("W-EST", "W-NOTE", "W-EQUAL", "W-FILL")}
+    by = {k: len({w.split(":")[0].split(" ", 1)[1] for w in warns if w.startswith(k)}) for k in ("W-EST", "W-NOTE", "W-EQUAL", "W-FILL", "W-LAYER")}
     print(f"check_types: {checked} written type files, {len(errs)} defects; gates (types flagged) "
           + " ".join(f"{k}={v}" for k, v in by.items()) + (" [STRICT]" if strict else " [warn mode; --strict refuses]"))
     return 1 if errs or (strict and warns) else 0

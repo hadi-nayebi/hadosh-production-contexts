@@ -79,12 +79,12 @@ What this job is, its objective, and the instance fields it receives. If any `so
 Files to read, in order; research to do; skills to load. Nothing outside this list is needed.
 
 ## 3. Steps (timed; stamp each step's start time in the job file)
-1. Claim: fresh-head check (CLAIMABLE, unclaimed, sources present, not FROZEN) → write `claimed_by`, `claimed_at` → commit before work.
+1. Verify the claim (0 min): lane_wake already claimed this instance (the picker is the only claimer); confirm `claimed_by` = you and sources present at their sha, else HELD as in §1. Never claim again.
 2. … typed steps, each line ending with its minute target "(N min)"; estimated_minutes = the sum of these (check_types W-EST) …
-n. Seal: final commit with the stamp below → readback at remote head → one-line note to the lead inbox.
+n. Seal: write the submit record `plans/job_instances/<instance_id>.files/submit.md` (instance, result, checks; evidence the deliverable checks read, not a message) → final commit with the stamp below → readback at remote head. The worker posts nothing else: review and communication are the side-chat agent's (OPS-LANE-RESPOND), Hadi and cross-lead review are the lead's.
 
 ## 4. Done-check (deterministic, against this instance's front matter)
-- Commit touches exactly the job file + `target_files` + the inbox note (git_schema submit; the job file and note need not be listed in target_files); JSON diff stays inside `target_paths` (+ `may_create_paths` for CREATE). FILL/LINK add or remove no keys.
+- Commit touches exactly the job file + `target_files` + the submit record (git_schema submit; the job file and record need not be listed in target_files); JSON diff stays inside `target_paths` (+ `may_create_paths` for CREATE). FILL/LINK add or remove no keys.
 - Type-specific checks with commands and expected results.
 
 ## 5. Report + git stamp
@@ -94,4 +94,7 @@ Trailers: `Job-Type: <type_id>@v<version>` · `Lifecycle: SUBMITTED` · `Film-De
 ## 6. Failure
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
 - Kill at `kill_at_minutes`: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
-- Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
+- Review no (decided by the side-chat agent, never the worker) → the engine mints `<id>-R` for a different worker with the attempt trail linked. Second failure → ESCALATED to the lead (type vs input).
+
+## 7. Layers (fixed; check_types W-LAYER refuses a worker-role type that crosses them)
+Worker: the steps above, checks, seal, one commit, TLDR with `actions:`. Side-chat agent: verify, first review, decide accept/blocked/rerun, redo/reactivate, team + HQ posts. Lead: mint, priority, cross-lead review, stars, type fixes, Hadi. Why: the worker holds one job's context; the agent is a different session that can judge it and sees the team channels; the lead sees both sides and the plan.
