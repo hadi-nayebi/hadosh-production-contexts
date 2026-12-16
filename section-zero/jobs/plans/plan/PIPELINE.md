@@ -1,24 +1,21 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T17:01:39Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T17:07:23Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 362: CLAIMABLE 4, DONE 330, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 1. Claimable now 4 (ravi/production 3, ravi/test 1); awaiting cross-review 1.
+Instances 364: BLOCKED 4, CLAIMABLE 1, CLAIMED 1, DONE 331, HELD 8, INVALIDATED 13, REJECTED 6. Claimable now 1 (noema/test 1); awaiting cross-review 0.
 
 ## TESTING (in star rounds, not graduated)
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-ASSEMBLE v11 stars 3/5 | CLAIMABLE 1, DONE 8
-  - PDF-ASSEMBLE-U8-ravi-R5 CLAIMABLE
+- PDF-ASSEMBLE v11 stars 3/5 | CLAIMABLE 1, CLAIMED 1, DONE 8
+  - PDF-ASSEMBLE-U8-noema-R5 CLAIMABLE
+  - PDF-ASSEMBLE-U8-ravi-R5 CLAIMED
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | DONE 112, REJECTED 2, SUBMITTED 1
-  - PDF-PANEL-IMAGE-U13S5P12-noema-PROD SUBMITTED
+- PDF-PANEL-IMAGE v8 stars 5/5 | DONE 113, REJECTED 2
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
-- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 3, DONE 38, INVALIDATED 3
-  - PDF-SEG-IMAGE-U13S4-ravi-PROD CLAIMABLE
-  - PDF-SEG-IMAGE-U13S7-ravi-PROD CLAIMABLE
-  - PDF-SEG-IMAGE-U13S8-ravi-PROD CLAIMABLE
+- PDF-SEG-IMAGE v11 stars 5/5 | BLOCKED 4, DONE 38, INVALIDATED 3
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 3
 
 ## NEXT-TO-TEST (93 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
