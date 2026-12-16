@@ -81,6 +81,17 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    goes nowhere but INVALIDATED; terminal CANCELLED/INVALIDATED never
    move. Overwrite without existing content given refused unproven.
    Ravi mirrors in jobcommit.
+13. Result freshness (watchdog1048, r-1045): submit note beside its
+   instance must not carry a stale result line (see result_freshness_errs).
+14. Duplicate-mint reset (watchdog1108, queueR263 defect): an instance
+   already in the tree whose history first entry is a mint stamp may not
+   be overwritten by a copy whose first history entry is a DIFFERENT mint
+   stamp, nor by a mint-state copy with a shorter history. Two streams
+   minted PDF-SEG-IMAGE-U11S2/S3/S4/S5-noema-PROD in parallel; the second
+   CLAIMABLE->CLAIMABLE copy passed rule 12 (same lifecycle) and was
+   caught only by a hand parent-blob check. Legitimate transitions append
+   history and keep the mint entry; a fresh mint resets it. Ravi mirrors
+   in jobcommit.
 Usage:
   batch_gate.py --manifest manifest.json [--tree-file tree.json]
   batch_gate.py --selftest
@@ -244,6 +255,34 @@ def result_freshness_errs(paths, contents):
             errs.append(f"submit note result {res[:40]!r} ahead of lifecycle {lc}: {p}")
     return errs
 
+def _history(text):
+    if not text or not text.startswith("---"): return []
+    fm = text.split("---", 2)[1] if text.count("---") >= 2 else ""
+    m = re.search(r"(?m)^history:\s*$", fm)
+    if not m: return []
+    out = []
+    for line in fm[m.end():].splitlines():
+        if line.startswith("- "): out.append(line[2:].strip())
+        elif line.strip() and not line.startswith((" ", "\t")): break
+    return out
+
+def mint_reset_errs(paths, existing, contents, existing_contents=None):
+    """watchdog1108 rule 14: duplicate mint overwriting a landed instance."""
+    errs = []
+    for p in paths:
+        if not isinstance(p, str) or not INSTANCE_RX.search(p): continue
+        if existing is None or p not in existing: continue
+        old = (existing_contents or {}).get(p)
+        if old is None: continue  # lifecycle rule already refuses unproven
+        oh, nh = _history(old), _history((contents or {}).get(p) or "")
+        if not oh: continue
+        nlc, _ = _lc((contents or {}).get(p) or "")
+        if nh and nh[0] != oh[0] and nh[0].endswith("minted"):
+            errs.append(f"duplicate mint reset: history mint entry {oh[0]!r} -> {nh[0]!r} (instance already landed, drop the copy): {p}")
+        elif nlc in ("PLANNED", "PENDING", "HELD", "CLAIMABLE") and len(nh) < len(oh):
+            errs.append(f"duplicate mint reset: mint-state {nlc} copy history {len(nh)} < landed {len(oh)} (instance already landed, drop the copy): {p}")
+    return errs
+
 def validate(paths, existing=None, contents=None, existing_contents=None, now=None):
     errs = []
     for p in paths:
@@ -361,6 +400,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += claim_errs(paths, existing, contents, existing_contents, now)
     errs += lifecycle_errs(paths, existing, contents, existing_contents)
     errs += result_freshness_errs(paths, contents)
+    errs += mint_reset_errs(paths, existing, contents, existing_contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -536,7 +576,19 @@ def selftest():
     assert validate([inst, sub], {inst}, {inst: LC("SUBMITTED",0), sub: "instance: X-U1-noema-PROD\nresult: BLOCKED on input\n"}, {inst: LC("CLAIMED",0)}); ok += 1  # stale BLOCKED refused
     assert validate([inst, sub], {inst}, {inst: LC("SUBMITTED",0), sub: "instance: X-U1-noema-PROD\nresult: assembled 4 pages\n"}, {inst: LC("CLAIMED",0)}) == []; ok += 1  # honest seal ok
     assert validate([inst, sub], {inst}, {inst: LC("BLOCKED",0), sub: "instance: X-U1-noema-PROD\nresult: SUBMITTED done\n"}, {inst: LC("CLAIMED",0)}); ok += 1  # result ahead refused
-    print(f"batch_gate selftest {ok}/81 PASS"); return 0
+    # watchdog1108 rule 14 duplicate-mint plants (queueR263 U11S2-S5)
+    def HIST(lc, entries): return "---\nlifecycle: " + lc + "\nattempts: 0\nhistory:\n" + "".join("- " + e + "\n" for e in entries) + "---\n"
+    m1 = "2026-12-16T16:04:32+00:00 PLANNED->PENDING minted"
+    m2 = "2026-12-16T16:09:00+00:00 PLANNED->PENDING minted"
+    ready = "2026-12-16T16:04:41+00:00 PENDING->CLAIMABLE inputs ready"
+    landed = HIST("CLAIMABLE", [m1, ready])
+    assert validate([inst], {inst}, {inst: HIST("CLAIMABLE", [m2, ready])}, {inst: landed}); ok += 1  # duplicate mint refused
+    assert validate([inst], {inst}, {inst: HIST("CLAIMABLE", [m1])}, {inst: landed}); ok += 1        # history shrink refused
+    assert validate([inst], {inst}, {inst: landed}, {inst: landed}) == []; ok += 1                   # identical re-land ok
+    assert validate([inst], {inst}, {inst: HIST("CLAIMED", [m1, ready, "2026-12-16T16:10:00+00:00 CLAIMABLE->CLAIMED lane"])}, {inst: landed}) == []; ok += 1  # append ok
+    assert validate([inst], set(), {inst: HIST("CLAIMABLE", [m2, ready])}) == []; ok += 1             # first mint ok
+    assert validate([inst], {inst}, {inst: HIST("HELD", [m1, ready, "2026-12-16T16:12:00+00:00 CLAIMABLE->HELD waiting x"])}, {inst: landed}) == []; ok += 1  # held append ok
+    print(f"batch_gate selftest {ok}/87 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
