@@ -1,0 +1,10 @@
+session_id: forward-0421-worker
+RUN sync head 6fe217208db6f579a8f6a097ce56fdea10eacd70 fetch 35 exit 0; five sync-set present
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v9 + lanes.noema.yaml Forward=builder max_claimed 1 + prev Forward 0418 TLDR + 0415 resp exit 0
+DECIDE types match v10/v9; 0415 resp landed, 0418 resp not yet in tree (one wake, not more than one) proceed to pick, name in TLDR
+RUN lane_wake.py --lane Forward --worker Forward-0421 --side noema --claim exit 3 NONE claimable; killed none unlocked 0 running own none blocked own none; review-instead PDF-SEG-DRAFT-U6S1-noema-R2, PDF-SEG-IMAGE-U8S1-noema-R2, PDF-SEGMENT-U10-noema-PROD; WARN unreadable ravi PDF-SEG-IMAGE-U8S1-ravi-R2 duplicate-key and PDF-SEGMENT-U7-ravi-PROD-R-R mapping-values
+RUN verify CLAIMABLE front matter grep exit 0: 5 CLAIMABLE all side:ravi (PDF-SEG-CONTEXT-U9S2-ravi-PROD, PDF-SEG-IMAGE-U8S1-ravi-R2, PDF-SEG-IMAGE-U9S1-ravi-R3, PDF-SEGMENT-U13-ravi-PROD, PDF-SEGMENT-U7-ravi-PROD-R-R), 0 side:noema
+DECIDE picked none correct; never pick side:ravi, never mint; mint-ahead gap is lead-owned finding for agent to route
+RUN write TLDR 20261216-0421 exit 0
+RUN OPS-LANE-TLDR v10 deliverable checks 1 tldr 2 instance report_file plans/hq/lane_tldr/Forward/20261216-0421.md lane Forward exit 0 0
+RUN commit TLDR+session log one batch then read back at remote head byte-identical
