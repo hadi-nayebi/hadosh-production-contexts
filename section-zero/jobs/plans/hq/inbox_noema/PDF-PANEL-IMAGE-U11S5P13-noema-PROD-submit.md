@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U11S5P13-noema-PROD
+result: SUBMITTED P13.png 1920x1080 viewed: glowing puzzle piece dropping into tilted context window frame with stacked pieces, bright combined arrow swinging toward winding road ahead into dark, dark void, no readable text, single scene; provenance prompt_sha/image_sha bound; claim landed guarded 0d603355bf9b before generation, seal in one commit with TLDR+session log

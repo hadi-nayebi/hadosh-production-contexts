@@ -1,0 +1,11 @@
+session_id: exec1049-8b2d62d83fe84dea
+RUN sync head a310185fe866 fetch77 exit 0 syncset5/5 present
+DECIDE fresh OPS-LANE-TLDR v11 RESPOND v9 lanes Execute=builder prev1043 resp present accept
+RUN lane_wake --lane Execute --worker Execute-1049 --side noema --claim exit 6 picked PDF-PANEL-IMAGE-U11S5P13-noema-PROD claim-commit path refusal
+BLOCKED lane_wake claim-commit jobcommit --files path missing plans/ prefix (recurring 1004/1031/1043/1049)
+RUN guarded claim push exit 0 commit 0d603355bf9b53654d4730dd3249274a88b98cd0 readback ok before generation
+RUN media.image_gen 1920x1080 exit 0 seed fcc6287d-f6c9-4c62-a87b-a124c2037701 viewed P13 matches brief no text
+RUN deliverable checks 1-3 exit 0/0/0
+RUN jobs.py seal exit 0 SUBMITTED own 1.8
+DECIDE seal one commit instance+image+provenance+note+TLDR+session log queued TLDR-1049
+RUN OPS-LANE-TLDR v11 deliverable checks 1-2 exit 0/0 total 5/5
