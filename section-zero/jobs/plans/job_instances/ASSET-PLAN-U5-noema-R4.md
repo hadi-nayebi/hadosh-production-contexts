@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U5-noema-R4
 type_version: 20
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 4 (unique-asset rows, panels_walked+empty_panels bound, n-2202): list every asset the FINAL-stamped unit-05 PDF (unit-05-APPROVED-v7.pdf, sha256 cb3f9141f9ea73fb) needs,
   one row per unique asset; empty canonical registry; CLAIMABLE for lane pick, no hand run; noema copy-mint on noema pins r-1089, same source list'
@@ -131,8 +131,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-1331
+claimed_at: '2026-12-16T18:42:48+00:00'
 maker_run: ''
 held_since: '2026-12-16T18:32:45+00:00'
 held_minutes: 0
@@ -159,8 +159,9 @@ history:
 - 2026-12-16T18:32:44+00:00 PLANNED->PENDING minted
 - 2026-12-16T18:32:45+00:00 PENDING->HELD waiting plans/context/units/unit-05-APPROVED-v7.pdf
 - 2026-12-16T18:32:56+00:00 HELD->CLAIMABLE inputs ready
+- 2026-12-16T18:42:48+00:00 CLAIMABLE->CLAIMED by Execute-1331
 held_count: 1
-kill_at: ''
+kill_at: '2026-12-16T19:22:48+00:00'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type
