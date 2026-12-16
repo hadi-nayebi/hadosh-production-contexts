@@ -47,6 +47,13 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    first line exactly 'session_id: <agent_session>' with no second
    session_id line — Context 0300 resp landed with a timestamp-first log
    and lane-pair refused exit 1 after landing. Existing resp exempt.
+10. Seal-files (r-996 mirror of Ravi jobcommit exit 35): a NEW lane TLDR
+   (hq/lane_tldr/<lane>/<stamp>.md, not -resp) whose picked: names an
+   instance and whose stamps: line claims submitted <timestamp> (not
+   "submitted none") must carry plans/job_instances/<picked>.md in the
+   same manifest — Context 0508 sealed locally, its TLDR carried only
+   TLDR + session log, and the seal never landed while resp0508 marked
+   landing verified. Existing TLDR exempt; content required.
 9. HQ.json integrity (queueR196): a manifest carrying plans/hq/HQ.json
    must carry content that parses as JSON with a messages list
    (duplicate-id refusal deliberately not gated: legacy dup
@@ -70,6 +77,7 @@ RESP_RX = re.compile(r"(^|/)job_types/_reviews/[^/]+-(noema|ravi)-resp\d+\.md$")
 ALLOC_RX = re.compile(r"(^|/)hq/inbox_(noema|ravi)/_alloc/([nr])-(\d+)\.lock$", re.I)
 NOTE_RX = re.compile(r"(^|/)hq/inbox_(noema|ravi)/([nr])-(\d+)(-[^/]*)?\.md$", re.I)
 LANE_RESP_RX = re.compile(r"(^|/)hq/lane_tldr/[^/]+/[^/]+-resp\.md$")
+LANE_TLDR_RX = re.compile(r"^(.*/)plans/hq/lane_tldr/[^/]+/[^/]+(?<!-resp)\.md$")
 RESP_KEYS = ("picked", "tldr_commit", "agent_session", "session_log")
 INSTANCE_RX = re.compile(r"(^|/)plans/job_instances/[^/]+\.md$")
 INSTANCE_OUTPUT_RX = re.compile(r"^(.*/)plans/job_instances/([^/]+)/.+$")
@@ -169,6 +177,20 @@ def validate(paths, existing=None, contents=None):
             inst = f"{m.group(1)}plans/job_instances/{m.group(2)}.md"
             if inst not in pathset:
                 errs.append(f"split seal: new instance output/submit without instance file in same manifest: {p} needs {inst}")
+    # seal-files: new lane TLDR claiming submitted must carry the instance
+    for p in pathset:
+        m = LANE_TLDR_RX.search(p)
+        if not m or (existing is not None and p in existing):
+            continue
+        text = (contents or {}).get(p)
+        if text is None:
+            errs.append(f"lane TLDR seal-files check unproven (no content given): {p}"); continue
+        picked = re.findall(r"(?m)^picked: ([A-Za-z0-9][\w-]*)", text)
+        stamps = re.findall(r"(?m)^stamps: (.+)$", text)
+        if picked and picked[0] != "none" and stamps and re.search(r"submitted (?!none\b)\S", stamps[0]):
+            inst = f"{m.group(1)}plans/job_instances/{picked[0]}.md"
+            if inst not in pathset:
+                errs.append(f"seal-files: lane TLDR claims submitted for {picked[0]} without instance file in same manifest: {p} needs {inst}")
     # alloc pairing: new note <-> its lock, same manifest
     for p in pathset:
         m = NOTE_RX.search(p)
@@ -269,7 +291,16 @@ def selftest():
     assert validate([hq], {hq}, {hq: '{"messages":[{"id":"a"}{"id":"b"}]}'}); ok += 1  # queueR196 missing comma
     assert validate([hq], {hq}, {hq: '{"messages":{}}'}); ok += 1  # messages not a list
     assert validate([hq], {hq}); ok += 1                          # no content unproven
-    print(f"batch_gate selftest {ok}/47 PASS"); return 0
+    tldr8 = "section-zero/jobs/plans/hq/lane_tldr/Context/20261216-0508.md"
+    seal8 = "picked: PDF-SEG-IMAGE-U6S1-ravi-R4-R (PDF-SEG-IMAGE@v11)\nstamps: handoff-free; claimed 2026-12-16T05:10:32+00:00 \u00b7 submitted 2026-12-16T05:12:21+00:00 \u00b7 own 1.8 min\n"
+    inst8 = "section-zero/jobs/plans/job_instances/PDF-SEG-IMAGE-U6S1-ravi-R4-R.md"
+    assert validate([tldr8], set(), {tldr8: seal8}); ok += 1        # Context 0508 shape refused (r-996)
+    assert validate([tldr8, inst8], set(), {tldr8: seal8, inst8: "---\nlifecycle: SUBMITTED\n---\n"}) == []; ok += 1
+    assert validate([tldr8], set(), {tldr8: seal8.replace("submitted 2026", "submitted none 2026")}) == []; ok += 1
+    assert validate([tldr8], set(), {tldr8: "picked: none \u2014 exit 3\nstamps: handoff-free; claimed none \u00b7 submitted none\n"}) == []; ok += 1
+    assert validate([tldr8], {tldr8}, {tldr8: seal8}) == []; ok += 1  # existing TLDR exempt
+    assert validate([tldr8], set()); ok += 1                          # no content unproven
+    print(f"batch_gate selftest {ok}/53 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
@@ -288,7 +319,7 @@ def main(argv):
         except Exception as e: print(f"usage: bad tree file: {e}", file=sys.stderr); return 2
     contents = {}
     for path, local in files.items():
-        if LANE_RESP_RX.search(path) or INSTANCE_RX.search(path) or path.endswith("plans/hq/HQ.json"):
+        if LANE_RESP_RX.search(path) or LANE_TLDR_RX.search(path) or INSTANCE_RX.search(path) or path.endswith("plans/hq/HQ.json"):
             try: contents[path] = open(local, encoding="utf-8", errors="replace").read()
             except Exception: pass  # missing content -> refused unproven in validate
             # paired TLDR: in manifest, else beside the resp local file
