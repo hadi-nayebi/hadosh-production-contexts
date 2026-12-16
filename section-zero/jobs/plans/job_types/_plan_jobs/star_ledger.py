@@ -135,7 +135,8 @@ def parse_attempt(fm):
 
 def review_ok(a):
     other = 'noema' if a['side'] == 'ravi' else 'ravi'
-    return any(r['by'].lower() == other and r['verdict'].lower() in ('yes', 'pass') for r in a['reviews'])
+    # a lead's stream name ('ravi-tldr2156') is that lead: compare the part before the first '-'
+    return any(r['by'].lower().split('-')[0].strip() == other and r['verdict'].lower() in ('yes', 'pass') for r in a['reviews'])
 
 
 def review_at(a):
@@ -486,6 +487,10 @@ def selftest():
     check('different version after rule -> failed', [x['result'] for x in r], ['failed'])
     r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'ravi'), A('T-noema', '1', 'x', '2026-12-16T03:01:00Z', 'noema')])
     check('self-review never counts', [x['result'] for x in r], ['pending-review'])
+    r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'noema'), A('T-noema', '1', 'x', '2026-12-16T03:01:00Z', 'ravi-tldr2156')])
+    check('stream-named reviewer (ravi-tldr2156) counts as ravi', [x['result'] for x in r], ['star'])
+    r = rounds_for([A('T-ravi', '1', 'x', '2026-12-16T03:00:00Z', 'ravi-ctx'), A('T-noema', '1', 'x', '2026-12-16T03:01:00Z', 'ravi')])
+    check('stream-named self-review still never counts', [x['result'] for x in r], ['pending-review'])
     # projection gating
     global JOBS
     saved = JOBS

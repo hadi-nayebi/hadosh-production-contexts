@@ -53,6 +53,23 @@ est 10) -> PDF-STAMP80 (fresh pass raw>=80, story order; est 6) ->
 PDF-APPLY (depends_on PDF-STAMP80 DONE; est 5) -> PDF-FINAL100
 (stamp-80 row + PDF-APPLY children all DONE; est 7).
 
+### Status 2026-12-15 22:10 — three stars this wake: job1 2/3, job2 1/3, job3 2/3
+- All rounds closed both-DONE same input/version with cross-reviews
+  yes: job 1 round 2 v16 (ravi 1.8 / noema 1.0, boundaries
+  identical, panel consolidation divergence only), job 2 rerun
+  round 1 v8 (ravi 2.0 / noema 0.2, packs identical modulo cite
+  sha), job 3 round 2 v8 (ravi 1.8 / noema 1.5, purpose/balloons
+  identical, effect wording differs). STAR_LEDGER regenerated:
+  5 stars, graduated 0/98, 289 to go, throughput 2.27-2.48
+  stars/wall-hour. Next: round 3 job 1 v16 + job 3 v8 as-is (no
+  run-exposed major, r-903), job 2 round 2 after owner CONTEXT
+  v9 one bump (mint placeholder substitution + ab_role).
+- Type reviews wake2156: PDF-SEG-IMAGE v9 r10 accept, IMG-EDIT
+  v8 r9 problems (IMG-GENERATE plan_row edge), PDF-LEGIBILITY v8
+  r9 problems (resp8 gate-invalid line only). Census 91/6/1.
+  PANEL-IMAGE resp8 landed; r9 accept publish blocked only by
+  tldr2147 claim lock until 22:20.
+
 ### Status 2026-12-15 22:00 — all three Ravi rounds SUBMITTED; job 2 Noema side DONE
 - Stars job1 1, job2 0, job3 1; graduated 0/98. Ravi sides all
   SUBMITTED 21:57 EST and landed b7517113: job 1 round 2
