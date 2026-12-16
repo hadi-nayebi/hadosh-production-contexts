@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "TLDR-1408",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1408-resp.md",
+   "hq/lane_tldr/Context/20261216-1408-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1408 picked none",
+  "enqueued_at": 1797448249.1101294
+ },
+ {
+  "job_id": "TLDR-1410",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1408-resp.md",
+   "hq/lane_tldr/TestB/20261216-1408-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "?",
+  "what": "done-unreviewed/done: TestB response 1408 idle",
+  "enqueued_at": 1797448259.7441216
+ },
+ {
+  "job_id": "TLDR-1407a",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-PLAN-U3-ravi-R8.md",
+   "job_types/_claims/locks/ASSET-PLAN.fix.v20.lock"
+  ],
+  "deletes": [],
+  "lines_added": 202,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint ASSET-PLAN-U3-ravi-R8 claimable (Context lane starved, ravi claimable was 0)",
+  "enqueued_at": 1797448280.423934
+ },
+ {
+  "job_id": "SWEEP-1411",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-1408__testb__1408.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
