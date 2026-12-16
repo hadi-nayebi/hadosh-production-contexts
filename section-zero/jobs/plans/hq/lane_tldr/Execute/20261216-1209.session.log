@@ -1,0 +1,11 @@
+session_id: exec-1209-d5b3c84b2734
+RUN refresh compare d8fb77c34c5e..f48091a6d396 exit 0 fetched 43
+RUN read OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v9 / lanes.noema.yaml Execute=builder exit 0; sync-set five files present; previous 1204 TLDR + resp present
+RUN lane_wake --lane Execute --worker Execute-1209 --side noema --claim exit 6: claimed PDF-ASSEMBLE-U8-noema-R5 locally 17:11:00Z, CLAIM-COMMIT FAILED jobcommit --files path job_instances/... missing plans/ prefix (recurring), WARN not on FETCH_HEAD
+RUN verify instance: 8/8 source blob shas match, 15/15 panel image_sha match, skill_sha match, panels_per_page 4, expected_pages 5
+DECIDE mint defect: score_source_json pin is pretty multi-line JSON, sha256 8cbde8e82e34 hashes that pretty text; deliverable 7 hashes single record line, unsatisfiable as minted (U10 pin was compact); instance would seal BLOCKED, never hand-edit
+RUN guard remote instance exit 0: lifecycle CLAIMED claimed_by Forward-1209 claimed_at 17:12:18Z
+DECIDE collision: Forward won shared builder pool, claim invisible during exit-6 window; abort claim push, never overwrite Forward claim
+RUN refresh f48091a6d396..09220436f09f exit 0; census 319 DONE 12 SUBMITTED 4 CLAIMED 8 HELD 13 INVALIDATED 6 REJECTED 1 CLAIMABLE; sole CLAIMABLE PDF-SEG-IMAGE-U13S8-ravi-PROD side:ravi
+DECIDE picked none: race lost, no other CLAIMABLE side:noema; mint-ahead/collision routed in actions
+BLOCKED claim-commit exit 6 path bug (recurring every pick)
