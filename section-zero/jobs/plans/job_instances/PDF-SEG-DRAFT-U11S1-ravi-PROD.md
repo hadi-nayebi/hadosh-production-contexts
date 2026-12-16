@@ -104,7 +104,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-DRAFT-U11S1-ravi-PROD
 type_version: 14
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-DRAFT draft unit-11 S1 panels P1,P2,P3 (B095,B095.1,B095.2) from PDF-SEG-CONTEXT-U11S1-ravi-PROD context pack; production run (Hadi 03:13 D21: graduated type, all remaining instances
   for this video minted; one run, side-chat agent review, no both-sides cross-run); output kept as real draft, not shown to Hadi before Unit 6 stamped'
@@ -140,10 +140,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Production-0456
+claimed_at: '2026-12-16T09:56:44+00:00'
+done_at: '2026-12-16T09:57:39+00:00'
+own_minutes: 0.9
 attempts: 0
 writer: Ravi
 reviewer_writer: Ravi
@@ -154,9 +154,24 @@ history:
 - 2026-12-16T09:19:11+00:00 PLANNED->PENDING minted
 - 2026-12-16T09:20:11+00:00 PENDING->HELD waiting PDF-SEG-CONTEXT-U11S1-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U11S1-ravi-PROD/context_pack.md
 - 2026-12-16T09:53:09+00:00 HELD->CLAIMABLE inputs ready
+- 2026-12-16T09:56:44+00:00 CLAIMABLE->CLAIMED by Production-0456
+- 2026-12-16T09:57:39+00:00 CLAIMED->RUNNING
+- 2026-12-16T09:57:39+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/draft.json
+- 2026-12-16T09:58:33+00:00 SUBMITTED->IN_REVIEW by Production-agent
+- 2026-12-16T09:58:33+00:00 IN_REVIEW->DONE
 held_since: '2026-12-16T09:20:11+00:00'
 held_count: 1
-kill_at: ''
+kill_at: '2026-12-16T10:16:44+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
+skill_sha: 8e60465bbea51884a05aa0cdf25dbd639ee15376e33b24699a0efe6ab5e88644
+seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/draft.json
+reviewed_at: '2026-12-16T09:58:33+00:00'
+review_wait_minutes: 0.9
+review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: draft 3 panels B095-B095.2 1:1, checks 5/5, read directly
+  at: '2026-12-16T09:58:33+00:00'
 ---
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
 ## 1. Start

@@ -1,0 +1,61 @@
+{
+  "panels": [
+    {
+      "panel_id": "P1",
+      "beat_ids": [
+        "B095"
+      ],
+      "balloons": [],
+      "purpose": "Purpose: bridge from boat and ness adding up to boatness to whole words adding up the same way, so a phrase's words each carry a direction and together point toward boat",
+      "panel_brief": "Purpose: bridge from boat and ness adding up to boatness to whole words adding up the same way, so a phrase's words each carry a direction and together point toward boat. Generated comic collage panel in a dark void: the view pulls back from a single glowing ness piece to reveal the whole exploded token space around it, a dim map of many small glowing points sliding to the left while open dark space widens on the right, one warm point holding focus as the wider field appears.",
+      "effect": "The view zooms out from ness to the whole token space; the map slides left and space opens on the right.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/briefs/P1.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/briefs/P1.prompt.txt"
+    },
+    {
+      "panel_id": "P2",
+      "beat_ids": [
+        "B095.1"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P2",
+          "text": "Boat and ness added up to boatness: two pieces, one new direction."
+        },
+        {
+          "panel_id": "P2",
+          "text": "A vessel made to travel on water."
+        }
+      ],
+      "purpose": "Purpose: bridge from boat and ness adding up to boatness to whole words adding up the same way, so a phrase's words each carry a direction and together point toward boat",
+      "panel_brief": "Purpose: bridge from boat and ness adding up to boatness to whole words adding up the same way, so a phrase's words each carry a direction and together point toward boat. Generated comic collage panel in a dark void: on the right, several whole-word tokens appear one after another as separate glowing pieces, each with its own single arrow beneath it pointing a different way, while on the left two smaller pieces join into one brighter point.",
+      "effect": "Whole words appear on the right, each token glowing above its own arrow, as two pieces join on the left.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/briefs/P2.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/briefs/P2.prompt.txt"
+    },
+    {
+      "panel_id": "P3",
+      "beat_ids": [
+        "B095.2"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P3",
+          "text": "Each word has its own direction."
+        },
+        {
+          "panel_id": "P3",
+          "text": "Added together, they point toward boat."
+        }
+      ],
+      "purpose": "Purpose: bridge from boat and ness adding up to boatness to whole words adding up the same way, so a phrase's words each carry a direction and together point toward boat",
+      "panel_brief": "Purpose: bridge from boat and ness adding up to boatness to whole words adding up the same way, so a phrase's words each carry a direction and together point toward boat. Generated comic collage panel in a dark void: several separate arrows from glowing word tokens converge and stack into one strong total arrow, and where that total lands a family of small boat shapes lights up warm on the dim map behind.",
+      "effect": "The separate arrows add into one total arrow; the boat family lights up on the map where it lands.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/briefs/P3.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/briefs/P3.prompt.txt"
+    }
+  ]
+}

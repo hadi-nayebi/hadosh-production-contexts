@@ -1,0 +1,28 @@
+[
+ {
+  "job_id": "TLDR-P0456",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEG-DRAFT-U11S1-ravi-PROD-submit.md",
+   "hq/lane_tldr/Production/20261216-0456.md",
+   "hq/lane_tldr/Production/20261216-0456.session.log",
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/briefs/P1.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/briefs/P1.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/briefs/P2.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/briefs/P2.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/briefs/P3.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/briefs/P3.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 141,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0456 PDF-SEG-DRAFT-U11S1-ravi-PROD submitted",
+  "enqueued_at": 1797415082.7220583
+ }
+]

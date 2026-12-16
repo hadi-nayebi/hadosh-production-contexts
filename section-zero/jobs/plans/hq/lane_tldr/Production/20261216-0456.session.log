@@ -1,0 +1,20 @@
+session_id: prod-worker-20261216-0456-cde0bff7
+04:56:34 step 1 RUN read OPS-LANE-TLDR v10 + plans/AGENTS.md + job_types/AGENTS.md + previous 20261216-0453 TLDR/resp
+04:56:34 step 1 EXIT 0 previous pair complete, type v10
+04:56:38 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+04:56:39 step 2 EXIT 0 fetched muse/sz-jobs
+04:56:41 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0456 --side ravi --run-kind production --claim
+04:56:51 step 3 EXIT 0 claimed PDF-SEG-DRAFT-U11S1-ravi-PROD v14
+04:56:51 step 4 RUN read history files + instance + context_pack + segments + transcript excerpt
+04:57:01 step 4 EXIT 0 history+pack+segments+transcript read; purpose claim identified
+04:57:14 step 5 RUN python3 write draft.json + briefs/P{1,2,3}.txt + briefs/P{1,2,3}.prompt.txt + submit note
+04:57:14 step 5 EXIT 0 draft+briefs+prompts+submit written
+04:57:25 step 6 RUN python3 plans/core/jobs/jobs.py check PDF-SEG-DRAFT-U11S1-ravi-PROD
+04:57:33 step 6 EXIT 2 jobs.py check needs --changed; running deliverable checks directly instead
+04:57:33 step 7 RUN deliverable checks 1-5 from instance front matter via yaml+subprocess
+04:57:36 step 7 EXIT 0 checks 5/5 exit 0
+04:57:39 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U11S1-ravi-PROD --output plans/job_instances/PDF-SEG-DRAFT-U11S1-ravi-PROD/draft.json
+04:57:58 step 8 EXIT 0 sealed SUBMITTED own 0.9
+04:57:58 DECIDE checks 5/5 = 5 instance deliverable checks; TLDR-P0456 kept per Production body despite OPS-LANE-TLDR regex, reported F1
+04:57:58 step 9 RUN write TLDR + jobcommit TLDR-P0456 --files instance target_files + TLDR + session log --author ravi
+04:57:58 step 9 EXIT 0 jobcommit TLDR-P0456 queued
