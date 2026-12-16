@@ -1,0 +1,9 @@
+session_id: fwd-e0d0d08dded54dac
+RUN copy previous local tree (head 912b4f553232f0c8ce52f60d467c2ebcefaac7cf) to ~/workspace/forward-20261216-0630 exit 0
+RUN python3 sync.py (GET muse/sz-jobs ref) exit 1 — 403 API rate limit exceeded 2026-12-16 11:33:40 UTC
+BLOCKED fresh-state sync rate limit; hard stop, no retry, no further GitHub calls
+DECIDE claim nothing: fresh head unverified and 0615/0627 responses missing in local copy
+SKIP lane_wake picker under rate-limit hard stop
+RUN local verify OPS-LANE-TLDR v11, OPS-LANE-RESPOND v9, lanes.noema.yaml Forward builder max_claimed 1, five sync-set files present exit 0
+DECIDE write MINIMAL TLDR 0630 queued local only, not landed
+RUN OPS-LANE-TLDR v11 deliverable checks verbatim fills report_file=20261216-0630.md lane=Forward exit 0 (tldr+instance)

@@ -1,0 +1,4 @@
+session_id: forward-0627-agent
+RUN sync fresh head exit 0; queued pair materialized
+DECIDE accept
+RUN team_post + lane-pair; batch landing, HQ pointers fresh head after

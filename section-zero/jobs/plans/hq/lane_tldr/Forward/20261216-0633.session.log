@@ -1,0 +1,10 @@
+session_id: fwd-bfde12c5cedb36bf
+RUN cp previous local repo copy to ~/workspace/forward-20261216-0633 exit 0
+RUN verify five sync-set files present locally exit 0
+DECIDE local copy head 912b4f553232f0c8ce52f60d467c2ebcefaac7cf: OPS-LANE-TLDR v11 (body said v10, follow fresh), OPS-LANE-RESPOND v9, Forward builder max_claimed 1
+DECIDE previous Forward 0615/0627/0630 TLDRs have no -resp locally: missing response more than one wake, claim nothing
+RUN python3 sync.py (GET muse/sz-jobs ref) exit 1: 403 API rate limit exceeded 2026-12-16 11:36:37 UTC
+BLOCKED fresh-state sync rate limit: hard stop, no retry, no further GitHub calls, picker not run, nothing claimed, TLDR local only queued not landed
+SKIP lane_wake picker and instance run under rate-limit hard stop
+RUN OPS-LANE-TLDR v11 deliverable checks locally (see check output) 
+RUN OPS-LANE-TLDR v11 deliverable 1 (tldr) exit 0; deliverable 2 (instance, picked none) exit 0

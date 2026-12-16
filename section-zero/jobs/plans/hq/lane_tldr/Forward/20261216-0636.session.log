@@ -1,0 +1,12 @@
+session_id: worker-forward-0636-17707887
+RUN read multi_agent_video_studio SKILL.md exit 0
+RUN ls queue dirs + date exit 0 (06:38 EST)
+RUN read queueR205 local copy: Forward 0615 TLDR, 0612-resp, inbox tails exit 0
+DECIDE previous 0615 resp outstanding one wake only, no missing-response block; proceed to fresh sync
+RUN cp queueR205 repo to forward0636/repo (ownership warnings, 6084 files copied) exit 1 on ownership preserve only
+RUN python3 forward0636/sync.py exit 1: GET ref heads/muse/sz-jobs 403 API rate limit exceeded 11:39 UTC
+BLOCKED GitHub shared pool rate limit = hard stop; no fresh head, no lane_wake --claim, no commit/readback
+DECIDE picked none, MINIMAL TLDR, TLDR+log local only queued TLDR-0636, actions route re-sync+landing check to responding agent after budget reset
+RUN read local OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v9 / lanes.noema.yaml + five sync-set files present exit 0
+SKIP lane_wake pick and instance run (no fresh head; picking from stale copy would violate contract)
+RUN OPS-LANE-TLDR v11 deliverable checks verbatim (report_file 20261216-0636.md lane Forward) tldr exit 0 instance exit 0; TLDR reports 1/1 per picked-none shape

@@ -1,0 +1,10 @@
+session_id: worker-forward-0624-d7e114ff
+RUN sync gh_push head 126a3a3f4e33547d979913ce276921baaff84cca fetch 62 exit 0 syncset 5/5 present
+DECIDE OPS-LANE-TLDR v11 at head (body v10) follow fresh; RESPOND v9; Forward builder max_claimed 1; prev 0615 resp missing one wake only, claim allowed
+RUN lane_wake.py --lane Forward --worker Forward-0624 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U11S1P2-noema-PROD kill 06:36 EST history 1 line
+DECIDE prompt verbatim from P2.prompt.txt, no re-prompt, no text
+RUN media.image_gen 1920x1080 seed 75913473-02c2-4e7e-a029-58de4f9c3a50 exit 0; convert webp->P2.png 1920x1080 exit 0; pixels viewed match brief, 4 arrows right, two pieces join left, no text
+RUN deliverable checks 1 dims/content/still-ext exit 0; 2 jq/record-sha-full/provenance/awk exit 0; 3 container note exit 0
+RUN jobs.py seal PDF-PANEL-IMAGE-U11S1P2-noema-PROD exit 0 SUBMITTED own 1.3 skill_sha preserved
+RUN OPS-LANE-TLDR v11 deliverable checks 1-2 exit 0
+BLOCKED push first call GitHub 403 rate limit 11:28 UTC hard stop no retry; six files prepared locally, not landed
