@@ -1,34 +1,19 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T15:48:27Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T15:54:01Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 345: CLAIMABLE 28, DONE 288, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 2. Claimable now 28 (noema/production 20, noema/test 1, ravi/production 7); awaiting cross-review 2.
-# PIPELINE — testing / graduated / next (generated 2026-12-16T15:47:58Z by core/jobs/pipeline.py; do not hand-edit)
-
-Instances 338: CLAIMABLE 21, CLAIMED 1, DONE 285, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 4. Claimable now 21 (noema/production 20, noema/test 1); awaiting cross-review 4.
+Instances 345: CLAIMABLE 26, DONE 289, HELD 8, INVALIDATED 13, REJECTED 6, SUBMITTED 3. Claimable now 26 (noema/production 19, noema/test 1, ravi/production 6); awaiting cross-review 3.
 
 ## TESTING (in star rounds, not graduated)
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-ASSEMBLE v10 stars 0/5 | CLAIMABLE 1, DONE 2, SUBMITTED 1
+- PDF-ASSEMBLE v10 stars 0/5 | CLAIMABLE 1, DONE 3
   - PDF-ASSEMBLE-U9-noema-R2 CLAIMABLE
-  - PDF-ASSEMBLE-U9-ravi-R2 SUBMITTED
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 20, DONE 92, REJECTED 2, SUBMITTED 1
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 19, DONE 92, REJECTED 2, SUBMITTED 2
   - PDF-PANEL-IMAGE-U11S4P11-noema-PROD SUBMITTED
-- PDF-ASSEMBLE v10 stars 0/5 | CLAIMABLE 1, CLAIMED 1, DONE 2
-  - PDF-ASSEMBLE-U9-noema-R2 CLAIMABLE
-  - PDF-ASSEMBLE-U9-ravi-R2 CLAIMED
-
-## GRADUATED (production instances minted for this video)
-
-- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 20, DONE 89, REJECTED 2, SUBMITTED 4
-  - PDF-PANEL-IMAGE-U11S3P8-noema-PROD SUBMITTED
-  - PDF-PANEL-IMAGE-U11S4P10-noema-PROD SUBMITTED
-  - PDF-PANEL-IMAGE-U11S4P11-noema-PROD SUBMITTED
-  - PDF-PANEL-IMAGE-U11S4P9-noema-PROD SUBMITTED
-  - PDF-PANEL-IMAGE-U11S5P12-noema-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U11S5P12-noema-PROD SUBMITTED
   - PDF-PANEL-IMAGE-U11S5P13-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S6P14-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U13S1P1-noema-PROD CLAIMABLE
@@ -50,8 +35,8 @@ Instances 338: CLAIMABLE 21, CLAIMED 1, DONE 285, HELD 8, INVALIDATED 13, REJECT
   - PDF-PANEL-IMAGE-U13S8P17-noema-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
-- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 7, DONE 22, INVALIDATED 3
-  - PDF-SEG-IMAGE-U10S3-ravi-PROD CLAIMABLE
+- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 6, DONE 22, INVALIDATED 3, SUBMITTED 1
+  - PDF-SEG-IMAGE-U10S3-ravi-PROD SUBMITTED
   - PDF-SEG-IMAGE-U10S4-ravi-PROD CLAIMABLE
   - PDF-SEG-IMAGE-U10S5-ravi-PROD CLAIMABLE
   - PDF-SEG-IMAGE-U10S6-ravi-PROD CLAIMABLE
