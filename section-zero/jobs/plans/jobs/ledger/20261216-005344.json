@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-0050",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0050.md",
+   "hq/lane_tldr/Context/20261216-0050.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "lane-tldr-context-0050-picked-none",
+  "enqueued_at": 1797400348.7552147
+ },
+ {
+  "job_id": "TLDR-0046x",
+  "author": "ravi",
+  "files": [
+   "job_types/_explainers/PDF-SEGMENT/README.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-SEGMENT graduation explainer facts",
+  "enqueued_at": 1797400388.0729308
+ }
+]

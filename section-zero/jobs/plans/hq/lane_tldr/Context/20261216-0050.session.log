@@ -1,0 +1,17 @@
+00:50:17 step 0 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:50:19 step 0 EXIT 0 fresh git fetched
+00:50:31 step 1 RUN ls -t plans/hq/lane_tldr/Context | head -20
+00:50:31 step 1 EXIT 0 previous TLDR list read
+00:50:41 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0050 --side ravi --claim
+00:50:49 step 2 EXIT 3 lane_wake claim output in scratch
+00:51:15 step 3 RUN grep -n "Review instead" -A 5 -B 5 plans/core/jobs/lane_wake.py
+00:51:15 step 3 EXIT 0 review-instead is picker output on exit 3
+00:51:45 DECIDE exit 3 = picked none and stop per cron PART A step 1; review candidates routed in actions, not claimed by hand
+00:51:45 step 4 RUN write TLDR plans/hq/lane_tldr/Context/20261216-0050.md
+00:51:45 step 4 EXIT 0 TLDR written
+00:51:54 step 5 RUN OPS-LANE-TLDR v8 deliverable 1 check with report_file=plans/hq/lane_tldr/Context/20261216-0050.md
+00:51:54 step 5 EXIT 1 deliverable 1 check
+00:52:06 step 5 RUN OPS-LANE-TLDR v8 deliverable 1 check retry parsing deliverables line 33 directly (first parse split on --- inside check string)
+00:52:06 step 5 EXIT 0 deliverable 1 check
+00:52:21 step 6 RUN sed session RUN 7 to 8 in TLDR; python3 plans/context/jobcommit.py TLDR-0050 lane-tldr-context-0050-picked-none --files plans/hq/lane_tldr/Context/20261216-0050.md plans/hq/lane_tldr/Context/20261216-0050.session.log --author ravi
+00:52:28 step 6 EXIT 0 jobcommit TLDR-0050
