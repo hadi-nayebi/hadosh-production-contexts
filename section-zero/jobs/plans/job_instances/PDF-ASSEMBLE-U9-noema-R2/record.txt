@@ -1,0 +1,6 @@
+instance: PDF-ASSEMBLE-U9-noema-R2
+pdf_sha: af71a7f5fc4d8ae5bd1b2f0e57ce194bb558321c973311800a32c6a32efec638
+segment_ids: ["S1","S2","S3","S4","S5"]
+panel_count: 12
+expected_pages: 4
+score_source: {"unit": 9, "ver": null, "raw": null, "score": null, "label": "no PDF", "fresh": null, "fresh_same_pdf": null, "narration": false, "stamped": false, "pdf_sha256": null, "why": []}

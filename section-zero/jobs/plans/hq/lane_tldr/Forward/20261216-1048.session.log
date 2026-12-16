@@ -1,0 +1,13 @@
+session_id: worker-forward-1048-bf1a94d0
+RUN sync.py muse/sz-jobs head 7ae2f9bac3e2f8cf35c5ab3f0362dd7ee6beb91b fetch 76 blobs exit 0; all five sync-set files present
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+DECIDE previous Forward 1036 TLDR landed, no 1036-resp at sync head (one wake gap, not >1) proceed and name it
+RUN lane_wake.py --lane Forward --worker Forward-1048 --side noema --claim exit 6 CLAIM-COMMIT FAILED PDF-ASSEMBLE-U9-noema-R2 path job_instances/ missing plans/ prefix, no INJECTED/HISTORY block
+RUN verify pinned sources git-blob shas segments/pages x5/STANDARDS all match, skill_sha 62f65827 match exit 0
+RUN push.py claim remote CLAIMABLE verified, claim commit a310185fe8664bb61ee4d2e0f43bffb31ebd5b9b read back byte-identical exit 0
+RUN pdfscore.py 9 exit 0 score null label no PDF why [] copied verbatim; panels_per_page 4 from visual V7
+RUN verify 12 panel images present image_sha match lettering from pages files exit 0
+RUN assemble unit-09.pdf 4 pages 807339 bytes page1 score/changes/gaps scene S1-S5 panels P1-P12 2x2 story order exit 0; rendered pg1/pg2 viewed score block present panels upright
+RUN record.txt pdf_sha af71a7f5 segment_ids exact score_source verbatim; panel-map --emit exit 0 PASS; submit note written
+RUN 6 deliverable checks verbatim exit 0 x6
+RUN jobs.py seal PDF-ASSEMBLE-U9-noema-R2 SUBMITTED own 2.7 exit 0
