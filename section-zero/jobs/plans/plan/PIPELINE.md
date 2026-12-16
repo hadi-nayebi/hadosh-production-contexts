@@ -1,3 +1,6 @@
+# PIPELINE — testing / graduated / next (generated 2026-12-16T14:54:22Z by core/jobs/pipeline.py; do not hand-edit)
+
+Instances 332: CLAIMABLE 28, CLAIMED 1, DONE 273, HELD 8, INVALIDATED 13, KILLED 1, REJECTED 6, SUBMITTED 2. Claimable now 28 (noema/production 24, ravi/production 4); awaiting cross-review 2.
 # PIPELINE — testing / graduated / next (generated 2026-12-16T14:54:08Z by core/jobs/pipeline.py; do not hand-edit)
 
 Instances 332: CLAIMABLE 35, DONE 270, HELD 8, INVALIDATED 13, REJECTED 6. Claimable now 35 (noema/production 25, noema/test 1, ravi/production 9); awaiting cross-review 0.
@@ -6,11 +9,11 @@ Instances 332: CLAIMABLE 35, DONE 270, HELD 8, INVALIDATED 13, REJECTED 6. Claim
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v11 stars 0/5 | no instances
-- PDF-ASSEMBLE v10 stars 0/5 | CLAIMABLE 1, DONE 1
-  - PDF-ASSEMBLE-U12-noema-R1 CLAIMABLE
+- PDF-ASSEMBLE v10 stars 0/5 | DONE 1, KILLED 1
 
 ## GRADUATED (production instances minted for this video)
 
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 28, CLAIMED 1, DONE 82, REJECTED 2, SUBMITTED 2
 - PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 34, DONE 79, REJECTED 2
   - PDF-PANEL-IMAGE-U11S2P6-noema-PROD CLAIMABLE held_on prompt fix landed upstream queueR221, awaiting reactivate
   - PDF-PANEL-IMAGE-U11S3P8-noema-PROD CLAIMABLE
@@ -37,6 +40,9 @@ Instances 332: CLAIMABLE 35, DONE 270, HELD 8, INVALIDATED 13, REJECTED 6. Claim
   - PDF-PANEL-IMAGE-U13S7P15-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U13S7P16-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U13S8P17-noema-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U14S1P4-ravi-PROD SUBMITTED
+  - PDF-PANEL-IMAGE-U14S2P5-ravi-PROD SUBMITTED
+  - PDF-PANEL-IMAGE-U14S3P6-ravi-PROD CLAIMED
   - PDF-PANEL-IMAGE-U14S1P2-ravi-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U14S1P3-ravi-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U14S1P4-ravi-PROD CLAIMABLE

@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U14S1P4-ravi-PROD
+result: P4.png 1920x1080 single full-frame dark void, shallow wooden tray lifting and tilting, many solid arrows growing from it at new angles fanning toward a rushing field of glowing word tokens streaking past at right, one central arrow lit warm; no readable text/letters/numbers/balloons/collage split/seam seen on viewing attempt 1; provenance prompt_sha 9ad97767633a image_sha 743ae8701aab

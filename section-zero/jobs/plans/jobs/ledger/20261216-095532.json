@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "TLDR-0950",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-PANEL-IMAGE-U14S1P4-ravi-PROD-submit.md",
+   "hq/lane_tldr/Context/20261216-0950.md",
+   "hq/lane_tldr/Context/20261216-0950.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U14S1P4-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U14S1P4-ravi-PROD/P4.png",
+   "job_instances/PDF-PANEL-IMAGE-U14S1P4-ravi-PROD/P4.provenance.txt",
+   "jobs/ctx/TLDR-0950.md"
+  ],
+  "deletes": [],
+  "lines_added": 65,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 0950 PDF-PANEL-IMAGE-U14S1P4-ravi-PROD submitted",
+  "enqueued_at": 1797432857.9769945
+ },
+ {
+  "job_id": "TLDR-0952a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U11S2P6-noema-PROD.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Stamp U11S2P6-noema DONE, pipeline regen single header",
+  "enqueued_at": 1797432871.117192
+ },
+ {
+  "job_id": "SYNC-MERGE-0955",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0955",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-0947-resp.md",
+   "hq/team_ravi/production-20261216-0952__production__0952.md",
+   "hq/team_ravi/testb-20261216-0952__testb__0952.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 16 drifted text files"
+ }
+]
