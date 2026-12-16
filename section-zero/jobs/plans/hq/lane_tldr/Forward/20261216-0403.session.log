@@ -1,0 +1,17 @@
+session_id: forward-0403-worker
+RUN sync.py head 714e116ffa11602d1189e6c98f513e1f48204a54 fetch 11 changed-only exit 0; five sync-set files present; no prior Forward TLDR/resp in tree
+RUN read OPS-LANE-TLDR v10 + OPS-LANE-RESPOND v9 + lanes.noema.yaml Forward=builder max_claimed 1 exit 0
+DECIDE types match body v10/v9, no previous pair to answer, proceed to pick
+RUN lane_wake.py --lane Forward --worker Forward-0403 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U9S1P3-noema-R6 kill_at 2026-12-16T09:14:02+00:00 injected history(0 lines) standards(transcript,visual) skill(PDF-PANEL-IMAGE@5341d575488e) type(PDF-PANEL-IMAGE@v8); SKIPPED PDF-SEGMENT-U10-noema-PROD production-only
+RUN read HISTORY files PDF-PANEL-IMAGE-U8S1P2-noema-PROD.md PDF-PANEL-IMAGE-U8S1P2-ravi-PROD.md Execute 0355 TLDR+session log _later/PDF-PANEL-IMAGE.md exit 0
+DECIDE history: count-unchecked thirteen-arrow defect parked, binary+seal one commit; count heads before sealing, retry once if off, record count in submit note, dark void, no text, prompt verbatim
+RUN media.image_gen prompt verbatim P3.prompt.txt 1920x1080 exit 0 seed_or_id a0ac9d12-ca8d-44e1-b3a9-16ed7fbaf6d1
+RUN view image + count arrow heads exit 0 boat at glowing tip radial rig dark void no text, 15 heads vs thirteen brief
+RUN media.image_gen retry once same verbatim prompt exit 0 seed_or_id a2c08645-0c5c-4097-94a2-1ebfe2b87d7d, viewed ~20 curved arrows worse, kept first
+DECIDE seal first image with honest 15 count in submit note for agent review decision, never re-prompt
+RUN convert webp to P3.png + provenance + submit note exit 0 prompt_sha 3ad7a382860ee6eeb900d6c6632cd8fc2905efb3cac32d269dabc13e59ce2020 image_sha 3ca7a18df745b196a7f8c5ba395b50a5606316f75edf555efe0b42b6e60f81cb
+RUN instance deliverable checks 1 image 2 provenance 3 hq_note verbatim exit 0 0 0
+RUN jobs.py seal exit 0 lifecycle SUBMITTED claimed 2026-12-16T09:04:02+00:00 submitted 2026-12-16T09:05:41+00:00 own 1.6 min
+DECIDE claim and seal land in one commit this wake; binary+instance+provenance+note+TLDR+log together, no split seal
+RUN OPS-LANE-TLDR v10 deliverable checks 1 tldr 2 instance report_file plans/hq/lane_tldr/Forward/20261216-0403.md lane Forward exit 0 0
+RUN commit instance+P3.png+provenance+submit note+TLDR+session log one batch then read back at remote head byte-identical

@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U9S1P3-noema-R6
+result: SUBMITTED P3.png 1920x1080 small wooden boat settling at glowing tip of one arrow in radial local-space rig, warm light pooling, dark void, Spanish collage ground, no text viewed by worker; prompt_sha 3ad7a382860ee6eeb900d6c6632cd8fc2905efb3cac32d269dabc13e59ce2020 image_sha 3ca7a18df745b196a7f8c5ba395b50a5606316f75edf555efe0b42b6e60f81cb; arrow count 15 heads counted by worker vs thirteen-arrow brief (retry once per skill produced ~20 curved arrows, first kept as closer; count recorded for review)
