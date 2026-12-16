@@ -1,0 +1,17 @@
+session_id: worker-1125-b47abd1aa6534852
+RUN sync copy base lane-execute-1116 hardlink + compare refresh 8adec2082878..70cdebf8db64 exit 0; fetched 72 files incl HQ.json 2107058 bytes, Execute 1116-resp and 1121 TLDR, skipped binaries P3/P4/P5.png
+RUN read fresh OPS-LANE-TLDR v11 (body said v10, followed fresh) OPS-LANE-RESPOND v9 lanes.noema.yaml Execute=builder exit 0
+RUN sync-set five files exist with real content exit 0; team_post PLANS relative no polish hardcode
+RUN previous Execute 1121 TLDR read, no 1121-resp at sync head; 1116 TLDR+resp pair closed exit 0
+DECIDE missing resp is one wake old, not more than one; do_not_pick_when does not bar claiming
+RUN lane_wake --lane Execute --worker Execute-1125 --side noema (no --claim) exit 0 NEXT PDF-PANEL-IMAGE-U13S3P7-noema-PROD CLAIMABLE side:noema
+RUN lane_wake --claim exit 6 claim-commit path refusal job_instances/... missing plans/ prefix; instance CLAIMED Execute-1125 claimed_at 2026-12-16T16:28:23Z kill_at 16:38:23Z
+BLOCKED claim commit refused by jobcommit path bug; claim invisible remotely until guarded push
+DECIDE guarded claim push per prior lane precedent, guard remote CLAIMABLE blob 61f92fb0bca6
+RUN guarded claim push landed 5820dd36a7bf1e8581950374a6d9fe67aa55705f readback byte-identical exit 0
+RUN source sha verify 4/4 match instance fills, skill_sha 46c73644e413 sha256 match, history.py exit 0; read _later/PDF-PANEL-IMAGE.md, skill, P7 brief/prompt, P5 instance/provenance/note
+RUN image_gen verbatim stable prompt 1920x1080 exit 0; viewed pixels: bright point, 1 bright ring, exactly 3 plain tiles inside ring, no text/split/figures
+RUN build P7.png + provenance + submit note exit 0; image_sha 147534f6944b prompt_sha 2dd0f2a73dd1
+RUN 3 instance deliverable checks verbatim exit 0 each (dims/content/still-ext, provenance/sha/jq/awk, note)
+RUN jobs.py seal exit 0 SUBMITTED own 1.3 min done_at 2026-12-16T16:29:42Z
+RUN write TLDR 1125 + session log, 2 OPS-LANE-TLDR v11 deliverable checks exit 0 before commit
