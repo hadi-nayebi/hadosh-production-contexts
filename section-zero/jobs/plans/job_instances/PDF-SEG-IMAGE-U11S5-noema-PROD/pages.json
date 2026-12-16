@@ -1,0 +1,61 @@
+{
+  "segment": "S5",
+  "panel_ids": [
+    "P12",
+    "P13"
+  ],
+  "panel_count": 2,
+  "panel_images": [
+    {
+      "panel_id": "P12",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S5P12-noema-PROD/P12.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S5P12-noema-PROD/P12.provenance.txt",
+      "prompt_sha": "ea3b8197a12e5b8b7e7a4f7c39a08ed88298999b2ac59ec4fe7360d0205fe1e0",
+      "image_sha": "8e74deaa7f33905cb4507d0a6712cecc24a0376990b7d268bc3e4cf0f1ecac29"
+    },
+    {
+      "panel_id": "P13",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S5P13-noema-PROD/P13.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U11S5P13-noema-PROD/P13.provenance.txt",
+      "prompt_sha": "cf2fd9efa6839cf9f6c455cae1b0b00b01048494e4889dfacd5f56714d8877bb",
+      "image_sha": "43cc97d673bf2eb0606c8a00dd1c81a08d911712d15d4c842a559a483bdc0d34"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P12",
+        "P13"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P12",
+          "lettering": "A **prompt** is a direction too."
+        },
+        {
+          "panel_id": "P12",
+          "lettering": "When you give one to an AI assistant, it lands in the model's **context window**, everything the model is reading right now."
+        },
+        {
+          "panel_id": "P13",
+          "lettering": "Add one more piece, and the whole window points **somewhere new**."
+        },
+        {
+          "panel_id": "P13",
+          "lettering": "Later in this series, we'll see how far that **steering** can go."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P12",
+          "labels": []
+        },
+        {
+          "panel_id": "P13",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}
