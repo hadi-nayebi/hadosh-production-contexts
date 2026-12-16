@@ -1,0 +1,12 @@
+session_id: fwd1809-a9bf2ce0f7571bcd
+RUN cp -al forward1803 base to forward1809 exit 1 ownership-preserve only, files copied
+RUN sync.py exit 0 head d75a39b74cbc fetch 30 changed-files-only, all five sync-set files present
+RUN read OPS-LANE-TLDR v11, OPS-LANE-RESPOND v12, lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read 1803 TLDR and landed 1742-resp exit 0
+DECIDE 1750/1754/1757/1803 pairs unclosed (>1 wake) so claim nothing per v11 do_not_pick_when; picker --top 10 without --claim
+BLOCKED resp gate: four unclosed pairs, Forward cannot claim while claimable backlog grew to two
+RUN lane_wake.py --lane Forward --worker Forward-1809 --side noema --top 10 exit 0 NEXT ASSET-ADOPT-U4-noema-T2, second ASSET-PLAN-U1-noema-R16-R
+RUN claimable side:noema scan exit 0 exactly [ASSET-ADOPT-U4-noema-T2, ASSET-PLAN-U1-noema-R16-R]
+SKIP claim ASSET-ADOPT-U4-noema-T2, resp gate binds
+RUN v11 TLDR deliverable check on 20261216-1809.md (see check run)
+RUN gh_batch one commit TLDR+session log, read back at remote head (see landing run)
