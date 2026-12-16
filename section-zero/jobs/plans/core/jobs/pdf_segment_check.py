@@ -18,10 +18,11 @@ segments.json shape:
                  "consolidations": [{"panel": "P1", "beats": ["B001", "B002"], "why": "one idea"}]},
                 {"id": "S2", "beats": ["B003"], "panels": [{"id": "P2", "beats": ["B003"]}],
                  "boundary_reason": {"criterion": "place", "beat": "B003", "why": "the scene moves indoors here"}}]}
-  boundary_reason (D13, queueR143): every non-first segment MAY carry one, and
-  when present it is validated strictly; presence becomes required only at the
-  next PDF-SEGMENT type bump, so in-flight confirmation instances keep their
-  minted contract. criterion in place|time|subject|argument, beat = the
+  boundary_reason (D13, queueR143/R157): every non-first segment MAY carry
+  one, validated strictly when present; --require-boundary-reason makes
+  presence required on every non-first segment. The flag binds only when the
+  PDF-SEGMENT type bump names it in the deliverable check, so instances
+  minted on earlier versions keep their contract. criterion in place|time|subject|argument, beat = the
   segment's first beat, why >=3 distinct words. The first segment carries none
   (no boundary precedes it). --compare <other.json> classifies two sides'
   boundaries by beat + criterion so agreement is judged on reasons, not counts.
@@ -163,7 +164,7 @@ def std_panels(path):
         return None, f"standard_missing: panels_per_page={val!r} is not a positive integer — job must STOP"
     return val, None
 
-def check(seg_path, tx_path, std_path, note=None, unit=None, unit_from=None):
+def check(seg_path, tx_path, std_path, note=None, unit=None, unit_from=None, require_boundary=False):
     pre = []
     if unit_from is not None:
         uid, pre = unit_id_from(unit_from)
@@ -249,6 +250,8 @@ def check(seg_path, tx_path, std_path, note=None, unit=None, unit_from=None):
             errs.append(f"{tag}: empty segment"); continue
         # D13 boundary_reason: strict when present (see docstring).
         br = s.get("boundary_reason")
+        if br is None and require_boundary and i > 0:
+            errs.append(f"{tag}: boundary_reason missing (required on every non-first segment: criterion/beat/why, D13)")
         if br is not None:
             if i == 0:
                 errs.append(f"{tag}: boundary_reason on the first segment (no boundary precedes it)")
@@ -744,6 +747,11 @@ def selftest():
     brf = _cp.deepcopy(good)
     brf["segments"][0]["boundary_reason"] = {"criterion": "place", "beat": "B001", "why": "the scene opens indoors here"}
     bad("br-first.json", brf, "first segment")
+    # D13 presence flag (queueR157): missing refuses only under the flag
+    e = check(j("br-req-missing.json", good), tx, st, require_boundary=True)
+    assert any("boundary_reason missing" in x for x in e), e; n += 1
+    assert check(j("br-req-ok.json", brg), tx, st, require_boundary=True) == []; n += 1
+    assert check(j("br-req-off.json", good), tx, st) == []; n += 1
     pa, pb = j("cmp-a.json", brg), j("cmp-b.json", brg)
     lines, agree = compare(pa, pb); assert agree and "agree=True" in lines[-1], lines; n += 1
     brc = _cp.deepcopy(brg); brc["segments"][1]["boundary_reason"]["criterion"] = "time"
@@ -764,6 +772,7 @@ if __name__ == "__main__":
     ap.add_argument("file"); ap.add_argument("--transcript"); ap.add_argument("--standards")
     ap.add_argument("--note"); ap.add_argument("--unit"); ap.add_argument("--compare", help="other segments.json: classify boundaries by beat+criterion (D13), exit 0 only on full agreement")
     ap.add_argument("--unit-from", help="unit compartment JSON; the unit name is its .unit.id (v12)")
+    ap.add_argument("--require-boundary-reason", action="store_true", help="every non-first segment must carry boundary_reason (D13 presence; binds at PDF-SEGMENT next bump)")
     a = ap.parse_args()
     if a.compare:
         try:
@@ -773,5 +782,5 @@ if __name__ == "__main__":
         print("\n".join(lines)); sys.exit(0 if agree else 1)
     if not a.transcript or not a.standards:
         ap.error("--transcript and --standards are required unless --compare")
-    e = check(a.file, a.transcript, a.standards, note=a.note, unit=a.unit, unit_from=a.unit_from)
+    e = check(a.file, a.transcript, a.standards, note=a.note, unit=a.unit, unit_from=a.unit_from, require_boundary=a.require_boundary_reason)
     print("\n".join(e) or "PASS"); sys.exit(1 if e else 0)
