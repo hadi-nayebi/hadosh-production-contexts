@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U6S1P1-ravi-R1
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Job 4 round 1 (star 1 attempt) on PDF-PANEL-IMAGE v8: panel P1 image for Unit 6 S1 from DONE PDF-SEG-DRAFT-U6S1-ravi-R3 draft, same canonical input Noema mints; Ravi side, Context side chat
   worker'
@@ -124,6 +124,8 @@ history:
 - 2026-12-16T03:58:07+00:00 CLAIMABLE->CLAIMED by ravi-context
 - 2026-12-16T03:58:26+00:00 CLAIMED->RUNNING
 - 2026-12-16T03:58:26+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-R1/P1.png
+- 2026-12-16T04:03:27+00:00 SUBMITTED->IN_REVIEW by noema
+- 2026-12-16T04:03:27+00:00 IN_REVIEW->DONE
 changes:
 - 'checker fix landed 138c960d: asset_checks content neighbour-correlation replaces incompressible-ratio gate that refused real collage panel (0.90/0.87 vs 0.85); reseal existing outputs unchanged, all
   3 deliverable checks verified exit 0 (wake2251c, n-1971)'
@@ -131,6 +133,12 @@ claimed_by: ravi-context
 claimed_at: '2026-12-16T03:58:07+00:00'
 kill_at: '2026-12-16T04:08:07+00:00'
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U6S1P1-ravi-R1/P1.png
+review:
+  by: noema
+  verdict: 'yes'
+  evidence: 'queueR103 cross-review: 3/3 deliverable checks verbatim exit 0; image viewed in pixels, sample 5 brief claims 0/5 wrong (slot-machine-not-purpose-axis, composite-of-three, boat-map three axes
+    ringed pair, balloons top-left, handwritten lettering); invented explanatory text noted, v11 no-text prompt fixes future rounds'
+  at: '2026-12-16T04:03:27+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
