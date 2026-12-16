@@ -460,8 +460,11 @@
     }
     buildPlate(p) {
       const img = this.film.images.get(p.asset); const tex = new T.Texture(img); tex.colorSpace = T.SRGBColorSpace; tex.needsUpdate = true; tex.anisotropy = 4;
-      const m = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({map: tex, transparent: true, depthWrite: p.depthWrite ?? true, toneMapped: false, alphaTest: p.alphaTest ?? 0.02, color: (p.tint ? new T.Color(p.tint) : new T.Color(1, 1, 1)).multiplyScalar(p.gain ?? 1), fog: p.fog ?? true}));
-      m.scale.set(p.size[0], p.size[1], 1); m.position.set(...p.at); if (p.yaw) m.rotation.y = p.yaw*Math.PI/180; this.scene.add(m); return {spec: p, mesh: m};
+      const m = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({map: tex, transparent: true, depthWrite: p.depthWrite ?? true, toneMapped: false, alphaTest: p.alphaTest ?? 0.02, color: (p.tint ? new T.Color(p.tint) : new T.Color(1, 1, 1)).multiplyScalar(p.gain ?? 1), fog: p.fog ?? true, blending: p.blend === 'add' ? T.AdditiveBlending : T.NormalBlending}));
+      // blend 'add': light that adds to what is behind it (a glow over a lit district), never a surface
+      m.scale.set(p.size[0], p.size[1], 1); m.position.set(...p.at);
+      // yaw turns the plate about the vertical; pitch tilts it about its own horizontal axis (90: faces down, a ceiling; -90: faces up, a roof)
+      m.rotation.order = 'YXZ'; if (p.yaw) m.rotation.y = p.yaw*Math.PI/180; if (p.pitch) m.rotation.x = p.pitch*Math.PI/180; this.scene.add(m); return {spec: p, mesh: m};
     }
     update(t) {
       const n = this.n, c = n.camera;

@@ -7,8 +7,10 @@
 #  - long-term voice spectrum, relative to its own 300-3000 Hz level: take01 is within 0.6 dB of the master recording
 #    from 300 Hz to 6 kHz and from 8 to 16 kHz (-3.1 dB at 6-8 kHz); the older cloned lines were 5-16 dB darker above 4 kHz
 #  - harmony match for each splice (12-bin chroma of keys+pad, cosine between the half bar that would have played and the
-#    half bar that plays instead): 65.72 -> 47.62: 0.90; 116.40 -> 129.07: 0.93 (Dec 15, round 6; the take was re-paced,
-#    so the first splice moved: of the splices that repeat 5 bars, the only one above 0.5)
+#    half bar that plays instead): 56.67 -> 36.76: 0.93; 116.40 -> 129.07: 0.97 (Dec 15, round 7, same method re-run with keys
+#    and pad at equal weight; the round 6 splice 65.72 -> 47.62 scores 0.80 on it). Round 7 gave the narration 2.5 s more
+#    before the 'dock' pause, so the repeat had to be 1.81 s (half a bar) longer; of the half-bar splices that do that, this
+#    is the best match (next: 0.73) and the two half bars are within 0.1 dB in level
 import json
 ROOT = '/home/claude/q4/wt/'
 V = json.load(open(ROOT + 'scratch.video.json'))
@@ -23,9 +25,9 @@ for k in ('keys', 'pad'):
 V['assets'].pop('pulse', None)
 
 XF = 0.04
-P1 = [0.56, 65.72]            # bars 0-17 of the score
-P2 = [47.62, 116.40]          # repeats bars 13-17 (harmony match 0.90), then runs through the score's own stop to bar 32
-P3 = [129.07, 150.0]          # skips 3.5 bars (harmony match 0.93) into the score's last section
+P1 = [0.56, 56.67]            # bars 0-15 and a half of the score
+P2 = [36.76, 116.40]          # repeats 5.5 bars from bar 10 (harmony match 0.93), then runs through the score's own stop to bar 32
+P3 = [129.07, 150.0]          # skips 3.5 bars (harmony match 0.97) into the score's last section
 # the score starts where its own stop (source 80.5-81.5 s) lands in the middle of the pause after "I tied my boat at the..."
 _pause_mid = (W['tryit']['words'][-1]['e'] + W['dock']['words'][0]['s']) / 2 + LEAD
 START = round(_pause_mid - 81.0 - (P1[1] - P1[0]) + XF + P2[0], 2)
@@ -58,9 +60,9 @@ V['audio'] = {
     "edit": {"start": START, "pieces": [P1, P2, P3], "xfade": XF,
              "why": (f"The score is placed so that its own full stop (source 80.5-81.5 s) falls at {stop_film[0]:.2f}-{stop_film[1]:.2f} s, "
                      f"inside the pause after 'I tied my boat at the...' ({pause[0]:.2f}-{pause[1]:.2f} s): the music goes quiet exactly "
-                     "while the viewer is invited to answer, and comes back with 'You probably thought dock'. To get there, bars 13-17 "
-                     "play twice (spliced on a bar line where the harmony matches, 0.90). After the stop, 3.5 bars are skipped "
-                     f"(116.40 -> 129.07, harmony match 0.93) so the score's last section, the brightest one, begins at {P2[1]+off2:.2f} s, "
+                     "while the viewer is invited to answer, and comes back with 'You probably thought dock'. To get there, 5.5 bars "
+                     "play twice (spliced on a half bar where the harmony matches, 0.93, at the same level). After the stop, 3.5 bars are skipped "
+                     f"(116.40 -> 129.07, harmony match 0.97) so the score's last section, the brightest one, begins at {P2[1]+off2:.2f} s, "
                      f"at the end of the series promise, carries the invitation, and its last chord dies away at {end_film:.2f} s, as the "
                      f"film ends ({V['duration']} s). The film starts {-START + P1[0]:.2f} s into the score; the fade-in covers that.")},
     "under_voice_db": 22,

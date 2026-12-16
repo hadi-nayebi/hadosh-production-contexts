@@ -17,8 +17,10 @@ W['fog']['density'] = scale_track(W['fog']['density'], 0.72)
 W['fog']['soft_why'] = "the haze is 28% thinner than the night look's: a light fog colour needs less density to soften the distance, and the far districts must still read"
 W['fog']['why'] = "distance haze in the horizon's mauve: far blocks soften into the sky instead of ending in a hard dark line"
 W['ground'] = {"color": "#1b1d2b", "why": "a dark slate street, lifted like the walls, so the ground never reads as a black hole"}
-W['bloom'] = {"strength": 0.55, "radius": 0.8, "threshold": 0.45,
-              "why": "a wide, low glow only around real lights (windows, motes): light spreads into the air the way it does at dusk, and nothing flares to white"}
+W['bloom'] = {"strength": [[0, 0.55], ["@begin.seventeen", 0.55], ["@begin.Need:end", 0.1, "inout"], ["@inside.That", 0.1], ["@inside:end", 0.55, "inout"]], "radius": 0.8, "threshold": 0.45,
+              "why": "a wide, low glow only around real lights (windows, motes): light spreads into the air the way it does at dusk, and nothing flares to white. "
+                     "Round 7: inside the 2017 room the lit paper fills most of the frame and is a surface, not a light, so the glow eases down to 0.1 as the camera comes in "
+                     "(at 0.55 the page flared to white and the ink lost its contrast) and back up as it leaves"}
 W['grade'] = {"knee": 0.55, "lift": "#17141f", "warm": [1.04, 1.0, 0.94], "vignette": 0.16,
               "why": "the soft grade over every frame: highlights roll off before white (knee 0.55), the darkest value is lifted to a warm grey-violet "
                      "(about 9%), a slight warmth, and a gentle vignette that keeps the eye in the middle of the frame"}
@@ -46,7 +48,9 @@ for p in W['populations']:
         p['flock']['speed'] = [6, 9]; p['flock']['turn'] = 1.4
         p['flock']['why'] = (p['flock']['why'].replace('speed 10-15 m/s; turn rate at most 2.2 rad/s', 'speed 6-9 m/s; turn rate at most 1.4 rad/s (soft: slow, wide turns)'))
 SOFT_PLATE = {'hero_facade': 'stone', 'facade_2017': 'stone', 'window_frame': 'stone', 'window_frame_shop': 'stone', 'room_search': 'room', 'room_voice': 'room',
-              'room_document': 'room', 'room_language': 'room', 'room_2017': 'room', 'room_2017_sharp': 'room'}
+              'room_document': 'room', 'room_language': 'room', 'room_2017': 'room', 'room_2017_sharp': 'room',
+              'room_search_row': 'room', 'room_voice_row': 'room', 'room_document_row': 'room', 'room_language_row': 'room',
+              'room_2017_blank': 'room', 'page_2017': 'room', 'title_2017': 'room', 'wall_2017_l': 'room', 'wall_2017_r': 'room', 'ceil_2017': 'room'}
 for p in W['plates']:
     if p['asset'] in SOFT_PLATE:
         p['asset'] = p['asset'] + '_soft'
@@ -100,6 +104,24 @@ for vf in ['scratch.video.json', 'video.json']:
         if 'shadow' in st: st['shadow'] = ["rgba(16,12,24,0.65)", 30, 2]
         st['reveal'] = 0.6; st['rise'] = 0.12
     v['assets']['window_frame_shop'] = {"src": "assets/world/window_frame_shop.png", "why": "act 2's one-pane shop window frame (tools/author/shop_frame.py)"}
+    v['assets']['glow_cold'] = {"src": "assets/world/glow_cold.png", "why": "a soft cold-blue glow, drawn in code (round 7): a horizontal band that is brightest on the district skyline and fades upward (exponential, 16% of its height) and toward both ends; a band, not a disc, so it reads as lit haze and not as an object in the sky"}
+    R17 = {"room_2017_blank": ("webp", "the 2017 desk with its front sheet blank and lit 1.3x by the lamp (tools/author/room2017_pages.py, round 7)"),
+           "page_2017": ("webp", "one blank page of the 2017 paper, cut from the same render: it lifts off the stack when the next idea begins (round 7)"),
+           "title_2017": ("webp", "the paper's first page (title, authors, abstract) as a page of its own, so it can be turned (round 7)"),
+           "wall_2017_l": ("png", "the 2017 room's left wall: the render's own darks, lighter toward the lamp at the back"),
+           "wall_2017_r": ("png", "the 2017 room's right wall (mirror of the left)"),
+           "ceil_2017": ("png", "the 2017 room's ceiling"),
+           "roof_2017": ("png", "the roof over the 2017 room, in the city's roof colour, so the room cannot be seen from above")}
+    for k, (ext, why) in R17.items(): v['assets'][k] = {"src": "assets/world/%s.%s" % (k, ext), "why": why}
+    # ink: words written on the 2017 paper's pages (round 7). The page is lamp-lit paper, so the type is dark and has no shadow (a dark
+    # halo on paper reads as a smudge); the model's words keep the token colour family as a deep amber ink (#7a3500, 4.5:1 or more on the page)
+    for k, b0 in (('ink', 'must'), ('inkL', 'mustL')):
+        st = {kk: vv for kk, vv in T[b0].items() if kk not in ('shadow', 'why')}; st['color'] = '#2a2118'
+        st['why'] = "ink on the 2017 paper's pages: Lora 600, 70 px (the must-read size), dark brown, no shadow"; T[k] = st
+    T['inkS'] = {"family": "Plex Sans", "weight": 500, "size": 50, "color": "#4a3a28", "align": "center", "reveal": 0.6, "rise": 0.12,
+                 "why": "secondary text on the 2017 paper's pages: 50 px (48 minimum), grey-brown ink, no shadow"}
+    for r in ('search', 'voice', 'document', 'language'):
+        v['assets']['room_%s_row' % r] = {"src": "assets/world/room_%s_row.webp" % r, "why": "the middle 6.2 of 8.4 m of room_%s, so act 2's four shops stand side by side (round 7)" % r}
     for k in SOFT_PLATE:
         if k in v['assets']:
             src = v['assets'][k]['src']; stem, ext = src.rsplit('.', 1)

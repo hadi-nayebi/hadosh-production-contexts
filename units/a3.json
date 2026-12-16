@@ -11,19 +11,41 @@
    "type": "pin",
    "id": "grail",
    "at3d": [
-    -300.0,
-    6.315,
-    -20.4
+    [
+     0,
+     [
+      -299.662,
+      5.593,
+      -29.445
+     ]
+    ],
+    [
+     83.622,
+     [
+      -299.662,
+      5.593,
+      -29.445
+     ]
+    ],
+    [
+     84.522,
+     [
+      -299.662,
+      11.993,
+      -28.945
+     ],
+     "inout"
+    ]
    ],
-   "scaleWithDepth": 7.8,
+   "scaleWithDepth": 6.0,
    "out": {
-    "at": "@predict.One-0.3",
+    "at": "@predict.One",
     "dur": "quick"
    },
    "pinned": [
     {
      "type": "text",
-     "tier": "must",
+     "tier": "ink",
      "at": [
       0,
       0
@@ -32,42 +54,34 @@
      "words": [
       {
        "text": "The",
-       "t": 78.713
+       "t": 81.213
       },
       {
        "text": "cat",
-       "t": 78.803
+       "t": 81.303
       },
       {
        "text": "sat",
-       "t": 78.893
+       "t": 81.393
       },
       {
        "text": "on",
-       "t": 78.983
+       "t": 81.483
       },
       {
        "text": "the",
-       "t": 79.073
+       "t": 81.573
       },
       {
        "text": "mat.",
-       "t": 79.163
+       "t": 81.663
       }
      ],
-     "wrap": 1400,
-     "backing": {
-      "fill": "rgba(22,18,30,0.80)",
-      "pad": [
-       30,
-       16
-      ],
-      "feather": 29.7
-     }
+     "wrap": 1400
     },
     {
      "type": "text",
-     "tier": "source",
+     "tier": "inkS",
      "at": [
       0,
       80
@@ -80,25 +94,47 @@
      }
     }
    ],
-   "why": "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal, not yet reached; the same sentence is translated in S23 (written on the 2017 window's glass)"
+   "why": "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal, not yet reached; the same sentence is translated in S23 (written in ink on the paper's page 1)"
   },
   {
    "type": "pin",
    "id": "once",
    "at3d": [
-    -301.537,
-    6.0,
-    -20.4
+    [
+     0,
+     [
+      -301.225,
+      4.986,
+      -29.455
+     ]
+    ],
+    [
+     96.497,
+     [
+      -301.225,
+      4.986,
+      -29.455
+     ]
+    ],
+    [
+     97.397,
+     [
+      -301.225,
+      11.386,
+      -28.955
+     ],
+     "inout"
+    ]
    ],
-   "scaleWithDepth": 7.8,
+   "scaleWithDepth": 6.0,
    "out": {
-    "at": "@team.A",
+    "at": "@team.A-0.3",
     "dur": "quick"
    },
    "pinned": [
     {
      "type": "text",
-     "tier": "mustL",
+     "tier": "inkL",
      "at": [
       0,
       0
@@ -107,30 +143,45 @@
      "words": [
       {
        "text": "Once",
-       "t": 82.582
+       "t": 85.082
       },
       {
        "text": "upon",
-       "t": 82.742
+       "t": 85.242
       },
       {
        "text": "a",
-       "t": 82.902
+       "t": 85.402
       }
      ],
-     "wrap": 1400,
-     "backing": {
-      "fill": "rgba(22,18,30,0.80)",
-      "pad": [
-       30,
-       16
-      ],
-      "feather": 29.7
-     }
+     "wrap": 1400
+    },
+    {
+     "type": "rect",
+     "box": [
+      419.0,
+      -62,
+      179.6,
+      84
+     ],
+     "radius": 16,
+     "fill": "rgba(242,166,74,0.28)",
+     "shadow": [
+      "rgba(242,166,74,0.35)",
+      18,
+      0
+     ],
+     "in": {
+      "at": 86.262,
+      "dur": "quick",
+      "preset": "fade"
+     },
+     "why": "the model's word sits on a soft amber wash, like a highlighter: the token colour on paper"
     },
     {
      "type": "text",
-     "tier": "amberL",
+     "tier": "inkL",
+     "color": "#6a2c00",
      "at": [
       433.0,
       0
@@ -139,45 +190,59 @@
      "words": [
       {
        "text": "time",
-       "t": 83.762
+       "t": 86.262
       }
      ],
      "wrap": 400
     }
    ],
-   "why": "S20: 'learning to predict the next word': a sentence a person began (cream) and the next word the model writes (amber), on 'next word' (written on the 2017 window's glass)"
+   "why": "S20: 'learn to predict the next word': a sentence a person began (dark ink) and the next word the model writes (amber ink), on 'next word'; it leaves before the title page comes back down over it (written in ink on the paper's page 2)"
   },
   {
    "type": "pin",
    "id": "attA",
    "at3d": [
-    -302.032,
-    5.527,
-    -20.4
+    [
+     0,
+     [
+      -301.225,
+      4.986,
+      -29.455
+     ]
+    ],
+    [
+     96.497,
+     [
+      -301.225,
+      4.986,
+      -29.455
+     ]
+    ],
+    [
+     97.397,
+     [
+      -301.225,
+      11.386,
+      -28.955
+     ],
+     "inout"
+    ]
    ],
-   "scaleWithDepth": 7.8,
+   "scaleWithDepth": 6.0,
    "out": {
-    "at": "@tryit.I-0.5",
+    "at": "@tryit.Try",
     "dur": "quick"
    },
    "pinned": [
     {
      "type": "text",
-     "tier": "mustL",
+     "tier": "inkL",
      "at": [
       0,
       0
      ],
      "text": "Once upon a time",
      "wrap": 1400,
-     "backing": {
-      "fill": "rgba(22,18,30,0.80)",
-      "pad": [
-       30,
-       16
-      ],
-      "feather": 29.7
-     },
      "in": {
       "at": "@lookback.Before",
       "dur": "std",
@@ -193,17 +258,39 @@
       8
      ],
      "radius": 4,
-     "fill": "#e9bb7f",
+     "fill": "#6a2c00",
      "in": {
       "at": "@lookback.Before+0.3",
       "dur": "std",
       "preset": "fade"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      584.7,
+      -62,
+      206.7,
+      84
+     ],
+     "radius": 16,
+     "fill": "rgba(242,166,74,0.28)",
+     "shadow": [
+      "rgba(242,166,74,0.35)",
+      18,
+      0
+     ],
+     "in": {
+      "at": 95.473,
+      "dur": "quick",
+      "preset": "fade"
      },
-     "fill_why": "a word tile in soft honey, like a glazed clay tile, with dark brown type"
+     "why": "the model's word sits on a soft amber wash, like a highlighter: the token colour on paper"
     },
     {
      "type": "text",
-     "tier": "amberL",
+     "tier": "inkL",
+     "color": "#6a2c00",
      "at": [
       598.7,
       0
@@ -212,7 +299,7 @@
      "words": [
       {
        "text": "there",
-       "t": 92.973
+       "t": 95.473
       }
      ],
      "wrap": 400
@@ -222,15 +309,15 @@
      "liftK": 0.15,
      "minWidth": 3,
      "maxWidth": 11,
-     "color": "#f2a64a",
-     "glow": 10,
-     "strokeAlpha": 0.75,
+     "color": "#9a4a10",
+     "glow": 0,
+     "strokeAlpha": 0.85,
      "beads": {
       "per": 5,
       "rate": 0.45,
       "size": 3.5,
       "grow": 3.5,
-      "color": "#ffcf7a"
+      "color": "#a8551a"
      },
      "type": "arcs",
      "from": [
@@ -262,11 +349,11 @@
         0
        ],
        [
-        91.03300000000002,
+        93.53300000000002,
         0
        ],
        [
-        91.93300000000002,
+        94.43300000000002,
         1,
         "inout"
        ]
@@ -282,7 +369,7 @@
         ]
        ],
        [
-        92.61300000000001,
+        95.11300000000001,
         [
          0.45,
          0.45,
@@ -291,7 +378,7 @@
         ]
        ],
        [
-        93.51300000000002,
+        96.01300000000002,
         [
          0.6,
          0.4,
@@ -303,133 +390,92 @@
       ]
      },
      "in": {
-      "at": 91.03300000000002,
+      "at": 93.53300000000002,
       "dur": "quick",
       "preset": "fade"
      },
-     "why": "S22: on 'look back' the blank looks back at every earlier word (the arcs are drawn from it); on 'mattered most' they part: 'time' and 'Once' carry the most; arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours, and the highest stays inside the glass, clear of the frame; beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick"
+     "why": "S22: on 'look back' the blank looks back at every earlier word (the arcs are drawn from it); on 'mattered most' they part: 'time' and 'Once' carry the most; arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours; drawn in amber ink with no glow (ink on paper does not glow); beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick"
     },
     {
      "type": "text",
-     "tier": "source",
+     "tier": "inkS",
      "at": [
       386.5,
-      112
+      120
      ],
-     "text": "illustration · a thicker line means that word counts more",
+     "text": "an illustration · a thicker line",
      "style": {
       "align": "center"
-     },
-     "backing": {
-      "fill": "rgba(22,18,30,0.80)",
-      "pad": [
-       30,
-       16
-      ],
-      "feather": 29.7
      },
      "in": {
       "at": "@lookback.mattered",
       "dur": "std",
       "preset": "fade"
      },
-     "why": "the weights are invented to show the idea (plan/facts.md), so the glass says it is an illustration"
+     "why": "the weights are an illustration (plan/facts.md), so the page says so, in two short lines under the sentence"
+    },
+    {
+     "type": "text",
+     "tier": "inkS",
+     "at": [
+      386.5,
+      180
+     ],
+     "text": "means that word counts more",
+     "style": {
+      "align": "center"
+     },
+     "in": {
+      "at": "@lookback.mattered",
+      "dur": "std",
+      "preset": "fade"
+     },
+     "why": "the weights are an illustration (plan/facts.md), so the page says so, in two short lines under the sentence"
     }
    ],
-   "why": "S22 (held through 'Try it', gone as 'I' is written, so the glass is not left bare): a sentence and the blank after it; streams from each earlier word into the blank, widest from the words that matter most; the next word is written on 'predicting the next word' (written on the 2017 window's glass)"
+   "why": "S22: the same sentence, now whole, and the blank after it; arcs from each earlier word into the blank, widest from the words that matter most; it lifts away with its page on 'Try it' (written in ink on the paper's page 2)",
+   "in": {
+    "at": "@lookback.Before",
+    "dur": "std",
+    "preset": "fade"
+   }
   },
   {
    "type": "pin",
    "id": "attB",
    "at3d": [
-    -302.247,
-    5.527,
-    -20.4
+    [
+     0,
+     [
+      -301.39,
+      4.986,
+      -29.465
+     ]
+    ],
+    [
+     108.703,
+     [
+      -301.39,
+      4.986,
+      -29.465
+     ]
+    ],
+    [
+     109.603,
+     [
+      -301.39,
+      11.386,
+      -28.965
+     ],
+     "inout"
+    ]
    ],
-   "scaleWithDepth": 7.8,
+   "scaleWithDepth": 6.0,
    "out": {
-    "at": "@tested.Tested-0.2",
+    "at": "@tested.Tested",
     "dur": "quick"
    },
    "pinned": [
-    {
-     "type": "text",
-     "tier": "mustL",
-     "at": [
-      0,
-      0
-     ],
-     "text": "I tied my boat at the",
-     "color": "rgba(0,0,0,0)",
-     "words": [
-      {
-       "text": "I",
-       "t": 95.237
-      },
-      {
-       "text": "tied",
-       "t": 95.397
-      },
-      {
-       "text": "my",
-       "t": 95.697
-      },
-      {
-       "text": "boat",
-       "t": 95.897
-      },
-      {
-       "text": "at",
-       "t": 96.237
-      },
-      {
-       "text": "the",
-       "t": 96.397
-      }
-     ],
-     "wrap": 1400,
-     "backing": {
-      "fill": "rgba(22,18,30,0.80)",
-      "pad": [
-       30,
-       16
-      ],
-      "feather": 29.7
-     },
-     "out": {
-      "at": "@horse.boat",
-      "dur": "std",
-      "preset": "fade",
-      "ease": "inout"
-     },
-     "why": "backing of the boat sentence, revealed with its words"
-    },
-    {
-     "type": "text",
-     "tier": "mustL",
-     "at": [
-      0,
-      0
-     ],
-     "text": "I tied my horse at the",
-     "color": "rgba(0,0,0,0)",
-     "wrap": 1400,
-     "backing": {
-      "fill": "rgba(22,18,30,0.80)",
-      "pad": [
-       30,
-       16
-      ],
-      "feather": 29.7
-     },
-     "in": {
-      "at": "@horse.boat",
-      "dur": "std",
-      "preset": "fade",
-      "ease": "inout"
-     },
-     "why": "backing of the horse sentence"
-    },
     {
      "type": "rect",
      "box": [
@@ -438,16 +484,16 @@
       172.8,
       84
      ],
-     "radius": 18,
-     "fill": "rgba(242,166,74,0.20)",
+     "radius": 16,
+     "fill": "rgba(242,166,74,0.28)",
      "shadow": [
-      "rgba(242,166,74,0.6)",
-      34,
+      "rgba(242,166,74,0.35)",
+      18,
       0
      ],
      "in": {
       "at": "@dock.boat",
-      "dur": "std",
+      "dur": "quick",
       "preset": "fade"
      },
      "why": "'The word boat led you there': the attention colour gathers on 'boat' as it is said",
@@ -465,23 +511,71 @@
       214.5,
       84
      ],
-     "radius": 18,
-     "fill": "rgba(242,166,74,0.20)",
+     "radius": 16,
+     "fill": "rgba(242,166,74,0.28)",
      "shadow": [
-      "rgba(242,166,74,0.6)",
-      34,
+      "rgba(242,166,74,0.35)",
+      18,
       0
      ],
      "in": {
       "at": "@horse.horse",
-      "dur": "std",
+      "dur": "quick",
       "preset": "fade"
      },
      "why": "the new word takes the light as it is said"
     },
     {
+     "type": "rect",
+     "box": [
+      676.6,
+      -62,
+      186.7,
+      84
+     ],
+     "radius": 16,
+     "fill": "rgba(242,166,74,0.28)",
+     "shadow": [
+      "rgba(242,166,74,0.35)",
+      18,
+      0
+     ],
+     "in": {
+      "at": 101.742,
+      "dur": "quick",
+      "preset": "fade"
+     },
+     "why": "the model's word sits on a soft amber wash, like a highlighter: the token colour on paper",
+     "out": {
+      "at": 105.342,
+      "dur": "quick"
+     }
+    },
+    {
+     "type": "rect",
+     "box": [
+      725.8,
+      -62,
+      171.8,
+      84
+     ],
+     "radius": 16,
+     "fill": "rgba(242,166,74,0.28)",
+     "shadow": [
+      "rgba(242,166,74,0.35)",
+      18,
+      0
+     ],
+     "in": {
+      "at": 107.282,
+      "dur": "quick",
+      "preset": "fade"
+     },
+     "why": "the model's word sits on a soft amber wash, like a highlighter: the token colour on paper"
+    },
+    {
      "type": "text",
-     "tier": "mustL",
+     "tier": "inkL",
      "at": [
       0,
       0
@@ -490,15 +584,15 @@
      "words": [
       {
        "text": "I",
-       "t": 95.237
+       "t": 97.737
       },
       {
        "text": "tied",
-       "t": 95.397
+       "t": 97.897
       },
       {
        "text": "my",
-       "t": 95.697
+       "t": 98.197
       }
      ],
      "wrap": 1400,
@@ -506,7 +600,7 @@
     },
     {
      "type": "text",
-     "tier": "mustL",
+     "tier": "inkL",
      "at": [
       311.5,
       0
@@ -515,7 +609,7 @@
      "words": [
       {
        "text": "boat",
-       "t": 95.897
+       "t": 98.397
       }
      ],
      "wrap": 400,
@@ -528,7 +622,7 @@
     },
     {
      "type": "text",
-     "tier": "mustL",
+     "tier": "inkL",
      "at": [
       311.5,
       0
@@ -544,7 +638,7 @@
     },
     {
      "type": "text",
-     "tier": "mustL",
+     "tier": "inkL",
      "at": [
       474.7,
       0
@@ -553,11 +647,11 @@
      "words": [
       {
        "text": "at",
-       "t": 96.237
+       "t": 98.737
       },
       {
        "text": "the",
-       "t": 96.397
+       "t": 98.897
       }
      ],
      "wrap": 400,
@@ -574,7 +668,7 @@
     },
     {
      "type": "text",
-     "tier": "mustL",
+     "tier": "inkL",
      "at": [
       516.4,
       0
@@ -601,7 +695,7 @@
       8
      ],
      "radius": 4,
-     "fill": "#e9bb7f",
+     "fill": "#6a2c00",
      "in": {
       "at": "@tryit.the:end",
       "dur": "std",
@@ -638,8 +732,7 @@
        ]
       ]
      },
-     "why": "the blank, sliding with 'at the'; in the pause it dims and returns once, like a cursor waiting for the viewer's answer",
-     "fill_why": "a word tile in soft honey, like a glazed clay tile, with dark brown type"
+     "why": "the blank, sliding with 'at the'; in the pause it dims and returns once, like a cursor waiting for the viewer's answer"
     },
     {
      "type": "rect",
@@ -650,7 +743,7 @@
       8
      ],
      "radius": 4,
-     "fill": "#e9bb7f",
+     "fill": "#6a2c00",
      "in": {
       "at": "@horse.boat",
       "dur": "quick",
@@ -660,12 +753,12 @@
        "x": -41.7
       }
      },
-     "why": "the blank after the slide",
-     "fill_why": "a word tile in soft honey, like a glazed clay tile, with dark brown type"
+     "why": "the blank after the slide"
     },
     {
      "type": "text",
-     "tier": "amberL",
+     "tier": "inkL",
+     "color": "#6a2c00",
      "at": [
       690.6,
       0
@@ -674,18 +767,19 @@
      "words": [
       {
        "text": "dock",
-       "t": 99.242
+       "t": 101.742
       }
      ],
      "wrap": 400,
      "out": {
-      "at": 102.842,
+      "at": 105.342,
       "dur": "quick"
      }
     },
     {
      "type": "text",
-     "tier": "amberL",
+     "tier": "inkL",
+     "color": "#6a2c00",
      "at": [
       739.8,
       0
@@ -694,7 +788,7 @@
      "words": [
       {
        "text": "post",
-       "t": 104.782
+       "t": 107.282
       }
      ],
      "wrap": 400
@@ -704,15 +798,15 @@
      "liftK": 0.15,
      "minWidth": 3,
      "maxWidth": 11,
-     "color": "#f2a64a",
-     "glow": 10,
-     "strokeAlpha": 0.75,
+     "color": "#9a4a10",
+     "glow": 0,
+     "strokeAlpha": 0.85,
      "beads": {
       "per": 5,
       "rate": 0.45,
       "size": 3.5,
       "grow": 3.5,
-      "color": "#ffcf7a"
+      "color": "#a8551a"
      },
      "type": "arcs",
      "from": [
@@ -752,11 +846,11 @@
         0
        ],
        [
-        100.34299999999999,
+        102.84299999999999,
         0
        ],
        [
-        101.243,
+        103.743,
         1,
         "inout"
        ]
@@ -774,7 +868,7 @@
         ]
        ],
        [
-        100.84299999999999,
+        103.34299999999999,
         [
          0.367,
          0.367,
@@ -785,7 +879,7 @@
         ]
        ],
        [
-        101.743,
+        104.243,
         [
          0.111,
          0.333,
@@ -799,7 +893,7 @@
       ]
      },
      "in": {
-      "at": 100.34299999999999,
+      "at": 102.84299999999999,
       "dur": "quick",
       "preset": "fade"
      },
@@ -808,22 +902,22 @@
       "dur": "quick",
       "preset": "fade"
      },
-     "why": "N29: after 'You probably thought dock', on 'The word boat' the blank (now 'dock') looks back; on 'boat' the arcs part and the widest runs from 'boat'; arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours, and the highest stays inside the glass, clear of the frame; beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick"
+     "why": "N29: after 'You probably thought dock', on 'The word boat' the blank (now 'dock') looks back; on 'boat' the arcs part and the widest runs from 'boat'; arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours; drawn in amber ink with no glow (ink on paper does not glow); beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick"
     },
     {
      "lift": 40,
      "liftK": 0.15,
      "minWidth": 3,
      "maxWidth": 11,
-     "color": "#f2a64a",
-     "glow": 10,
-     "strokeAlpha": 0.75,
+     "color": "#9a4a10",
+     "glow": 0,
+     "strokeAlpha": 0.85,
      "beads": {
       "per": 5,
       "rate": 0.45,
       "size": 3.5,
       "grow": 3.5,
-      "color": "#ffcf7a"
+      "color": "#a8551a"
      },
      "type": "arcs",
      "from": [
@@ -863,11 +957,11 @@
         0
        ],
        [
-        103.642,
+        106.142,
         0
        ],
        [
-        104.342,
+        106.842,
         1,
         "inout"
        ]
@@ -885,7 +979,7 @@
         ]
        ],
        [
-        103.652,
+        106.152,
         [
          0.367,
          0.367,
@@ -896,7 +990,7 @@
         ]
        ],
        [
-        104.552,
+        107.052,
         [
          0.111,
          0.444,
@@ -910,71 +1004,73 @@
       ]
      },
      "in": {
-      "at": 103.642,
+      "at": 106.142,
       "dur": "quick",
       "preset": "fade"
      },
-     "why": "'Change boat to horse': the arcs are drawn again from the new blank; 'horse' is widest and 'tied' gains (one ties a horse to a post); arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours, and the highest stays inside the glass, clear of the frame; beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick"
+     "why": "'Change boat to horse': the arcs are drawn again from the new blank; 'horse' is widest and 'tied' gains (one ties a horse to a post); arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours; drawn in amber ink with no glow (ink on paper does not glow); beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick"
     },
     {
      "type": "text",
-     "tier": "source",
+     "tier": "inkS",
      "at": [
       427.5,
-      112
+      120
      ],
-     "text": "illustration · a thicker line means that word counts more",
+     "text": "an illustration · a thicker line",
      "style": {
       "align": "center"
-     },
-     "backing": {
-      "fill": "rgba(22,18,30,0.80)",
-      "pad": [
-       30,
-       16
-      ],
-      "feather": 29.7
      },
      "in": {
       "at": "@dock.The",
       "dur": "std",
       "preset": "fade"
      },
-     "why": "the weights are invented to show the idea (plan/facts.md), so the glass says it is an illustration"
+     "why": "the weights are an illustration (plan/facts.md), so the page says so, in two short lines under the sentence"
+    },
+    {
+     "type": "text",
+     "tier": "inkS",
+     "at": [
+      427.5,
+      180
+     ],
+     "text": "means that word counts more",
+     "style": {
+      "align": "center"
+     },
+     "in": {
+      "at": "@dock.The",
+      "dur": "std",
+      "preset": "fade"
+     },
+     "why": "the weights are an illustration (plan/facts.md), so the page says so, in two short lines under the sentence"
     }
    ],
-   "why": "S22: 'finish the sentence': typed as it is read and 'dock' written as it is said; then 'change boat to horse': only that word changes, the rest of the line makes room, the streams move with it, and 'post' is written (written on the 2017 window's glass)"
+   "why": "S22: 'Try it': typed as it is read and 'dock' written as it is said; then 'change boat to horse': only that word changes, the rest of the line makes room, the arcs move with it, and 'post' is written; it lifts away with its page on 'Tested' (written in ink on the paper's page 3)"
   },
   {
    "type": "pin",
    "id": "trans",
    "at3d": [
-    -300.0,
-    6.0,
-    -20.4
+    -299.662,
+    5.35,
+    -29.49
    ],
-   "scaleWithDepth": 7.8,
+   "scaleWithDepth": 6.0,
    "out": {
-    "at": "@named.Transformer-0.5",
+    "at": "@named.They-0.3",
     "dur": "quick"
    },
    "pinned": [
     {
      "type": "text",
-     "tier": "must",
+     "tier": "ink",
      "at": [
       0,
-      -215
+      -330
      ],
      "text": "The cat sat on the mat.",
-     "backing": {
-      "fill": "rgba(22,18,30,0.80)",
-      "pad": [
-       30,
-       16
-      ],
-      "feather": 29.7
-     },
      "in": {
       "at": "@tested.translation",
       "dur": "std",
@@ -983,56 +1079,50 @@
     },
     {
      "type": "text",
-     "tier": "amber",
+     "tier": "ink",
+     "color": "#6a2c00",
      "at": [
       0,
-      -80
+      -228
      ],
      "text": "Die Katze saß auf der Matte.",
      "words": [
       {
        "text": "Die",
-       "t": 108.243
+       "t": 110.743
       },
       {
        "text": "Katze",
-       "t": 108.313
+       "t": 110.813
       },
       {
        "text": "saß",
-       "t": 108.383
+       "t": 110.883
       },
       {
        "text": "auf",
-       "t": 108.453
+       "t": 110.953
       },
       {
        "text": "der",
-       "t": 108.523
+       "t": 111.023
       },
       {
        "text": "Matte.",
-       "t": 108.593
+       "t": 111.093
       }
      ],
-     "wrap": 1400,
-     "backing": {
-      "fill": "rgba(22,18,30,0.80)",
-      "pad": [
-       30,
-       16
-      ],
-      "feather": 29.7
-     }
+     "wrap": 560,
+     "why": "two lines ('Die Katze saß' / 'auf der Matte.', wrap 560 px): on one line (943 px) it nearly filled the page"
     },
     {
      "type": "text",
-     "tier": "source",
+     "tier": "inkS",
      "at": [
       0,
-      -15
+      -48
      ],
-     "text": "translation score 28.4 · a new record",
+     "text": "translation score 28.4",
      "in": {
       "at": "@tested.records",
       "dur": "std",
@@ -1041,60 +1131,82 @@
     },
     {
      "type": "text",
-     "tier": "amber",
+     "tier": "inkS",
      "at": [
       0,
-      120
+      4
+     ],
+     "text": "a new record",
+     "in": {
+      "at": "@tested.records",
+      "dur": "std",
+      "preset": "fade"
+     }
+    },
+    {
+     "type": "text",
+     "tier": "ink",
+     "color": "#6a2c00",
+     "at": [
+      0,
+      105
      ],
      "text": "Le chat était assis sur le tapis.",
      "words": [
       {
        "text": "Le",
-       "t": 108.743
+       "t": 111.243
       },
       {
        "text": "chat",
-       "t": 108.813
+       "t": 111.313
       },
       {
        "text": "était",
-       "t": 108.883
+       "t": 111.383
       },
       {
        "text": "assis",
-       "t": 108.953
+       "t": 111.453
       },
       {
        "text": "sur",
-       "t": 109.023
+       "t": 111.523
       },
       {
        "text": "le",
-       "t": 109.093
+       "t": 111.593
       },
       {
        "text": "tapis.",
-       "t": 109.163
+       "t": 111.663
       }
      ],
-     "wrap": 1400,
-     "backing": {
-      "fill": "rgba(22,18,30,0.80)",
-      "pad": [
-       30,
-       16
-      ],
-      "feather": 29.7
+     "wrap": 600,
+     "why": "two lines ('Le chat était assis' / 'sur le tapis.', wrap 600 px)"
+    },
+    {
+     "type": "text",
+     "tier": "inkS",
+     "at": [
+      0,
+      262
+     ],
+     "text": "translation score 41.8",
+     "in": {
+      "at": "@tested.records+0.25",
+      "dur": "std",
+      "preset": "fade"
      }
     },
     {
      "type": "text",
-     "tier": "source",
+     "tier": "inkS",
      "at": [
       0,
-      185
+      314
      ],
-     "text": "translation score 41.8 · a new single-model record",
+     "text": "a new single-model record",
      "in": {
       "at": "@tested.records+0.25",
       "dur": "std",
@@ -1102,7 +1214,7 @@
      }
     }
    ],
-   "why": "S23: S19's sentence, now written in German and French as each is named; the paper's two scores, named in plain words, 'translation score' (round 5 review: 'BLEU' is jargon; arXiv 1706.03762 abstract: 28.4 BLEU English-German, 41.8 English-French single model) on 'set new records'; held until just before the name is said, so the glass is never empty while 'They named it' is spoken (round 5 review: a bare window for 1 s at 109.5) (written on the 2017 window's glass)"
+   "why": "S23: S19's sentence, now written in German and French (amber ink: the model writes them) as each is named; the paper's two scores in plain words, 'translation score' (arXiv 1706.03762 abstract: 28.4 BLEU English-German, 41.8 English-French single model) on 'set new records'; each score on two short lines under its sentence (written in ink on the paper's first sheet, under the pages)"
   },
   {
    "type": "counter",
@@ -1122,120 +1234,237 @@
       2026
      ],
      [
-      "@minds:end+0.4",
+      "@minds:end+0.85",
       2026,
       "hold"
      ],
      [
-      68.98,
-      2025.971,
+      71.902,
+      2025.991,
       "linear"
      ],
      [
-      69.284,
-      2025.883,
+      72.177,
+      2025.931,
       "linear"
      ],
      [
-      69.588,
-      2025.736,
+      72.453,
+      2025.781,
       "linear"
      ],
      [
-      69.892,
-      2025.528,
+      72.729,
+      2025.521,
       "linear"
      ],
      [
-      70.195,
-      2025.259,
+      73.005,
+      2025.157,
       "linear"
      ],
      [
-      70.499,
-      2024.925,
+      73.28,
+      2024.72,
       "linear"
      ],
      [
-      70.803,
-      2024.525,
+      73.556,
+      2024.244,
       "linear"
      ],
      [
-      71.107,
-      2024.054,
+      73.832,
+      2023.732,
       "linear"
      ],
      [
-      71.411,
-      2023.51,
+      74.108,
+      2023.178,
       "linear"
      ],
      [
-      71.715,
-      2022.886,
+      74.383,
+      2022.574,
       "linear"
      ],
      [
-      72.019,
-      2022.176,
+      74.659,
+      2021.91,
       "linear"
      ],
      [
-      72.323,
-      2021.374,
+      74.935,
+      2021.174,
       "linear"
      ],
      [
-      72.626,
-      2020.468,
+      75.211,
+      2020.347,
       "linear"
      ],
      [
-      72.93,
-      2019.448,
+      75.486,
+      2019.404,
       "linear"
      ],
      [
-      73.234,
-      2018.298,
+      75.762,
+      2018.308,
       "linear"
      ],
      [
-      73.538,
+      76.038,
       2017.0,
       "linear"
      ]
     ]
    },
    "in": {
-    "at": "@minds:end+0.4",
+    "at": "@minds:end+0.85",
     "dur": "quick",
     "preset": "fade"
    },
    "out": {
-    "at": "@begin.Attention+0.5",
-    "dur": "std"
+    "at": "@begin.seventeen+0.5",
+    "dur": "quick"
    },
    "why": "S18: the trail leads back from today: the year counts down from 2026 to 2017 with the camera's descent to the 2017 window (sampled every sixteenth of the move)"
   },
   {
    "type": "pin",
-   "id": "tfname",
+   "id": "attn_hl",
    "at3d": [
-    -300.0,
-    6.8,
-    -20.4
+    [
+     0,
+     [
+      -299.909,
+      6.038,
+      -29.435
+     ]
+    ],
+    [
+     79.093,
+     [
+      -299.909,
+      6.038,
+      -29.435
+     ]
+    ],
+    [
+     79.993,
+     [
+      -299.909,
+      12.438,
+      -28.935
+     ],
+     "inout"
+    ],
+    [
+     87.25,
+     [
+      -299.909,
+      12.438,
+      -28.935
+     ]
+    ],
+    [
+     88.15,
+     [
+      -299.909,
+      6.038,
+      -29.435
+     ],
+     "inout"
+    ],
+    [
+     91.673,
+     [
+      -299.909,
+      6.038,
+      -29.435
+     ]
+    ],
+    [
+     92.573,
+     [
+      -299.909,
+      12.438,
+      -28.935
+     ],
+     "inout"
+    ]
    ],
-   "scaleWithDepth": 12.5,
+   "scaleWithDepth": 6.0,
+   "in": {
+    "at": "@team.attention",
+    "dur": "std",
+    "preset": "fade"
+   },
    "out": {
-    "at": "@inside:end",
+    "at": "@lookback.Before",
     "dur": "quick"
    },
    "pinned": [
     {
+     "type": "rect",
+     "box": [
+      -276.4,
+      -68.3,
+      552.8,
+      136.5
+     ],
+     "radius": 24,
+     "fill": "rgba(242,166,74,0.28)",
+     "shadow": [
+      "rgba(242,166,74,0.35)",
+      22,
+      0
+     ]
+    }
+   ],
+   "why": "L21: 'a new design around one idea, attention': the word in the paper's own title is marked in the token colour as it is said; it lifts away with the title page"
+  },
+  {
+   "type": "pin",
+   "id": "tfname",
+   "at3d": [
+    -299.662,
+    5.35,
+    -29.49
+   ],
+   "scaleWithDepth": 8.0,
+   "out": {
+    "at": "@inside.That+0.3",
+    "dur": "quick"
+   },
+   "pinned": [
+    {
+     "type": "rect",
+     "box": [
+      -224.9,
+      -62,
+      449.9,
+      84
+     ],
+     "radius": 16,
+     "fill": "rgba(242,166,74,0.28)",
+     "shadow": [
+      "rgba(242,166,74,0.35)",
+      18,
+      0
+     ],
+     "in": {
+      "at": 114.092,
+      "dur": "quick",
+      "preset": "fade"
+     },
+     "why": "the model's word sits on a soft amber wash, like a highlighter: the token colour on paper"
+    },
+    {
      "type": "text",
-     "tier": "amber",
+     "tier": "ink",
+     "color": "#6a2c00",
      "at": [
       0,
       0
@@ -1244,31 +1473,23 @@
      "words": [
       {
        "text": "Transformer",
-       "t": 111.592
+       "t": 114.092
       }
      ],
-     "wrap": 900,
-     "backing": {
-      "fill": "rgba(22,18,30,0.80)",
-      "pad": [
-       30,
-       16
-      ],
-      "feather": 29.7
-     }
+     "wrap": 900
     }
    ],
-   "why": "S24: the model's name, as it is said, in amber (it is the token machine) (written on the 2017 window's glass)"
+   "why": "S24: the model's name, as it is said, in amber ink (it is the token machine) (written in ink on the paper's first sheet, under the pages)"
   },
   {
    "type": "pin",
    "id": "gpt",
    "at3d": [
-    -301.864,
-    6.337,
+    -301.491,
+    6.27,
     -20.4
    ],
-   "scaleWithDepth": 12.5,
+   "scaleWithDepth": 10.0,
    "out": {
     "at": "@series.In-0.3",
     "dur": "quick"
@@ -1285,7 +1506,7 @@
      "words": [
       {
        "text": "ChatGP",
-       "t": 119.271
+       "t": 121.771
       }
      ],
      "wrap": 1400,
@@ -1309,7 +1530,7 @@
      "words": [
       {
        "text": "T",
-       "t": 119.431
+       "t": 121.931
       }
      ],
      "wrap": 300
@@ -1322,10 +1543,10 @@
    "id": "gptx",
    "at3d": [
     -300.0,
-    5.494,
+    5.596,
     -20.4
    ],
-   "scaleWithDepth": 12.5,
+   "scaleWithDepth": 10.0,
    "out": {
     "at": "@series.In-0.3",
     "dur": "quick"
@@ -1372,9 +1593,9 @@
    "type": "pin",
    "id": "towers",
    "at3d": [
-    -293.5,
-    4.1,
-    -18.0
+    -296.2615625,
+    2.6,
+    -28.3
    ],
    "in": {
     "at": "@named.Transformer+1.0",
@@ -1382,75 +1603,36 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@series.In-0.3",
+    "at": "@inside.That",
     "dur": "quick"
    },
    "pinned": [
     {
      "type": "text",
-     "tier": "source",
+     "tier": "inkS",
      "at": [
       0,
-      34
+      0
      ],
-     "text": "two stacks of six layers, as in the 2017 paper",
-     "wrap": 560,
-     "words": [
-      {
-       "text": "two",
-       "t": -1000000000.0
-      },
-      {
-       "text": "stacks",
-       "t": -1000000000.0
-      },
-      {
-       "text": "of",
-       "t": -1000000000.0
-      },
-      {
-       "text": "six",
-       "t": -1000000000.0
-      },
-      {
-       "text": "layers,",
-       "t": -1000000000.0
-      },
-      {
-       "text": "as",
-       "t": -1000000000.0
-      },
-      {
-       "text": "in",
-       "t": -1000000000.0
-      },
-      {
-       "text": "the",
-       "t": -1000000000.0
-      },
-      {
-       "text": "2017",
-       "t": -1000000000.0
-      },
-      {
-       "text": "paper",
-       "t": -1000000000.0
-      }
-     ],
+     "text": "two stacks of six layers,",
      "style": {
       "align": "center"
-     },
-     "backing": {
-      "fill": "rgba(22,18,30,0.80)",
-      "pad": [
-       30,
-       16
-      ],
-      "feather": 29.7
+     }
+    },
+    {
+     "type": "text",
+     "tier": "inkS",
+     "at": [
+      0,
+      56
+     ],
+     "text": "as in the 2017 paper",
+     "style": {
+      "align": "center"
      }
     }
    ],
-   "why": "S24: says what the two towers are (round 5 review, note 8: rows of motes with no stated meaning): the paper's encoder and decoder are each a stack of N = 6 identical layers (section 3.1), drawn as six layers of motes each; under the towers, once they have formed"
+   "why": "S24: says what the two towers are: the paper's encoder and decoder are each a stack of N = 6 identical layers (section 3.1), drawn as six layers of motes each; on the desk under the towers, in ink, once they have formed"
   }
  ],
  "why": "Act 3 words: the year markers, then what is written on the 2017 window's glass (cream: people's text; amber: what the model writes)."

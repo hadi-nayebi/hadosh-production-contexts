@@ -7,7 +7,7 @@
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 import math
 import sys
-SRC = '/home/claude/q4/wt/assets/u3/win_facade_close.webp'
+SRC = '/home/claude/q4/src_u3/win_facade_close.webp'   # from the branch's history (commit 4afc47961, assets/u3/, since removed from the tree)
 # defaults: the act 2 hero facade. Arguments: OUT W H window-centres lit-share (the act 3 building: 2017_facade.png 30 18 15 0)
 OUT = '/home/claude/q4/wt/assets/world/' + (sys.argv[1] if len(sys.argv) > 1 else 'hero_facade.png')
 W, H, ppm = (int(sys.argv[2]), int(sys.argv[3]), 40) if len(sys.argv) > 3 else (46, 26, 40)

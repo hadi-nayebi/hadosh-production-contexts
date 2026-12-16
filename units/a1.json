@@ -123,9 +123,13 @@
       0,
       0
      ],
-     "text": "public text written by people",
-     "wrap": 600,
+     "text": "usable public text written by people",
+     "wrap": 640,
      "words": [
+      {
+       "text": "usable",
+       "t": -1000000000.0
+      },
       {
        "text": "public",
        "t": -1000000000.0
@@ -237,7 +241,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@google.And-0.2",
+    "at": "@google.just-0.05",
     "dur": 0.3
    },
    "pinned": [
@@ -280,7 +284,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@google.And-0.2",
+    "at": "@google.just-0.05",
     "dur": 0.3
    },
    "pinned": [
@@ -323,7 +327,7 @@
     "preset": "fade"
    },
    "out": {
-    "at": "@google.And-0.2",
+    "at": "@google.just-0.05",
     "dur": 0.3
    },
    "pinned": [
@@ -353,29 +357,29 @@
   },
   {
    "type": "pin",
-   "id": "t-longer",
+   "id": "t-hamburger",
    "at3d": {
     "pop": "amber",
     "phase": "tiles",
-    "k": 3
+    "k": 4
    },
    "scaleWithDepth": 30.0,
    "in": {
-    "at": "@token.longer",
+    "at": "@token.or",
     "dur": 0.35,
     "preset": "fade"
    },
    "out": {
-    "at": "@token.longer:end+0.15",
+    "at": "@token.longer",
     "dur": 0.08
    },
    "pinned": [
     {
      "type": "rect",
      "box": [
-      -96.0,
+      -273.0,
       -46,
-      310,
+      512.0,
       92
      ],
      "radius": 14,
@@ -386,17 +390,38 @@
      "type": "text",
      "tier": "tile",
      "at": [
-      59.0,
+      -17.0,
       23
      ],
-     "text": "longer"
+     "text": "hamburger"
+    },
+    {
+     "type": "text",
+     "tier": "source",
+     "at": [
+      -17.0,
+      118
+     ],
+     "style": {
+      "align": "center"
+     },
+     "text": "split as in OpenAI's own example",
+     "backing": {
+      "fill": "rgba(22,18,30,0.76)",
+      "pad": [
+       24,
+       12
+      ],
+      "feather": 24.3
+     },
+     "why": "whose split this is: tokenizers cut words differently, and this is the split OpenAI's guide gives for 'hamburger'"
     }
    ],
-   "why": "one tile spanning both motes: the word before it is seen as two pieces"
+   "why": "'part of a longer one': one tile over three motes packed edge to edge, the whole word, so at the split nothing jumps"
   },
   {
    "type": "pin",
-   "id": "t-long",
+   "id": "t-ham",
    "at3d": {
     "pop": "amber",
     "phase": "split",
@@ -404,21 +429,21 @@
    },
    "scaleWithDepth": 30.0,
    "in": {
-    "at": "@token.longer:end+0.15",
+    "at": "@token.longer",
     "dur": 0.08,
     "preset": "fade"
    },
    "out": {
-    "at": "@google.And-0.2",
+    "at": "@google.just-0.05",
     "dur": 0.3
    },
    "pinned": [
     {
      "type": "rect",
      "box": [
-      -96.0,
+      -95.5,
       -46,
-      192,
+      191,
       92
      ],
      "radius": 14,
@@ -432,14 +457,14 @@
       0,
       23
      ],
-     "text": "long"
+     "text": "ham"
     }
    ],
    "why": "a token, seen close, is a piece of text: the tile sits on its mote"
   },
   {
    "type": "pin",
-   "id": "t-er",
+   "id": "t-bur",
    "at3d": {
     "pop": "amber",
     "phase": "split",
@@ -447,21 +472,21 @@
    },
    "scaleWithDepth": 30.0,
    "in": {
-    "at": "@token.longer:end+0.15",
+    "at": "@token.longer",
     "dur": 0.08,
     "preset": "fade"
    },
    "out": {
-    "at": "@google.And-0.2",
+    "at": "@google.just-0.05",
     "dur": 0.3
    },
    "pinned": [
     {
      "type": "rect",
      "box": [
-      -59.0,
+      -82.0,
       -46,
-      118,
+      164,
       92
      ],
      "radius": 14,
@@ -475,25 +500,71 @@
       0,
       23
      ],
-     "text": "er"
+     "text": "bur"
     },
     {
      "type": "text",
      "tier": "source",
      "at": [
-      -131.0,
-      112
+      -17.0,
+      118
      ],
      "style": {
       "align": "center"
      },
-     "text": "an illustration of a split",
-     "in": {
-      "at": "@token.longer:end+0.4",
-      "dur": "std",
-      "preset": "fade"
+     "text": "split as in OpenAI's own example",
+     "backing": {
+      "fill": "rgba(22,18,30,0.76)",
+      "pad": [
+       24,
+       12
+      ],
+      "feather": 24.3
      },
-     "why": "centred under 'long' and 'er' after they part; tokenizers differ, so the split is marked as an example"
+     "why": "the same line, carried on by the middle piece after the split, centred under the three pieces"
+    }
+   ],
+   "why": "a token, seen close, is a piece of text: the tile sits on its mote"
+  },
+  {
+   "type": "pin",
+   "id": "t-ger",
+   "at3d": {
+    "pop": "amber",
+    "phase": "split",
+    "k": 5
+   },
+   "scaleWithDepth": 30.0,
+   "in": {
+    "at": "@token.longer",
+    "dur": 0.08,
+    "preset": "fade"
+   },
+   "out": {
+    "at": "@google.just-0.05",
+    "dur": 0.3
+   },
+   "pinned": [
+    {
+     "type": "rect",
+     "box": [
+      -78.5,
+      -46,
+      157,
+      92
+     ],
+     "radius": 14,
+     "fill": "#e9bb7f",
+     "fill_why": "a word tile in soft honey, like a glazed clay tile, with dark brown type"
+    },
+    {
+     "type": "text",
+     "tier": "tile",
+     "at": [
+      0,
+      23
+     ],
+     "text": "ger"
     }
    ],
    "why": "a token, seen close, is a piece of text: the tile sits on its mote"

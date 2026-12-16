@@ -184,22 +184,26 @@
     "soft_why": "words people say or write are set in a warm serif (Lora), as the series sets its words in printed serif; 70 px keeps the line height over 7% of the frame"
    },
    "ink": {
-    "family": "Plex Sans",
+    "family": "Lora",
     "weight": 600,
-    "size": 68,
-    "color": "#1c140b",
+    "size": 70,
+    "color": "#2a2118",
     "align": "center",
+    "soft_why": "words people say or write are set in a warm serif (Lora), as the series sets its words in printed serif; 70 px keeps the line height over 7% of the frame",
     "reveal": 0.6,
-    "rise": 0.12
+    "rise": 0.12,
+    "why": "ink on the 2017 paper's pages: Lora 600, 70 px (the must-read size), dark brown, no shadow"
    },
    "inkL": {
-    "family": "Plex Sans",
+    "family": "Lora",
     "weight": 600,
-    "size": 66,
-    "color": "#1c140b",
+    "size": 70,
+    "color": "#2a2118",
     "align": "left",
+    "soft_why": "words people say or write are set in a warm serif (Lora), as the series sets its words in printed serif; 70 px keeps the line height over 7% of the frame",
     "reveal": 0.6,
-    "rise": 0.12
+    "rise": 0.12,
+    "why": "ink on the 2017 paper's pages: Lora 600, 70 px (the must-read size), dark brown, no shadow"
    },
    "inkS": {
     "family": "Plex Sans",
@@ -208,7 +212,8 @@
     "color": "#4a3a28",
     "align": "center",
     "reveal": 0.6,
-    "rise": 0.12
+    "rise": 0.12,
+    "why": "secondary text on the 2017 paper's pages: 50 px (48 minimum), grey-brown ink, no shadow"
    },
    "mono": {
     "family": "Plex Mono",
@@ -371,7 +376,7 @@
    "src": "assets/fonts/Lora-SemiBold.ttf"
   }
  ],
- "duration": 153.0,
+ "duration": 155.5,
  "assets": {
   "room_search": {
    "src": "assets/world/room_search.webp"
@@ -443,6 +448,84 @@
   },
   "window_frame_shop_soft": {
    "src": "assets/world/window_frame_shop_soft.png"
+  },
+  "room_search_row": {
+   "src": "assets/world/room_search_row.webp",
+   "why": "the middle 6.2 of 8.4 m of room_search, so act 2's four shops stand side by side (round 7)"
+  },
+  "room_voice_row": {
+   "src": "assets/world/room_voice_row.webp",
+   "why": "the middle 6.2 of 8.4 m of room_voice, so act 2's four shops stand side by side (round 7)"
+  },
+  "room_document_row": {
+   "src": "assets/world/room_document_row.webp",
+   "why": "the middle 6.2 of 8.4 m of room_document, so act 2's four shops stand side by side (round 7)"
+  },
+  "room_language_row": {
+   "src": "assets/world/room_language_row.webp",
+   "why": "the middle 6.2 of 8.4 m of room_language, so act 2's four shops stand side by side (round 7)"
+  },
+  "room_search_row_soft": {
+   "src": "assets/world/room_search_row_soft.webp"
+  },
+  "room_voice_row_soft": {
+   "src": "assets/world/room_voice_row_soft.webp"
+  },
+  "room_document_row_soft": {
+   "src": "assets/world/room_document_row_soft.webp"
+  },
+  "room_language_row_soft": {
+   "src": "assets/world/room_language_row_soft.webp"
+  },
+  "glow_cold": {
+   "src": "assets/world/glow_cold.png",
+   "why": "a soft cold-blue glow, drawn in code (round 7): a horizontal band that is brightest on the district skyline and fades upward (exponential, 16% of its height) and toward both ends; a band, not a disc, so it reads as lit haze and not as an object in the sky"
+  },
+  "room_2017_blank": {
+   "src": "assets/world/room_2017_blank.webp",
+   "why": "the 2017 desk with its front sheet blank and lit 1.3x by the lamp (tools/author/room2017_pages.py, round 7)"
+  },
+  "page_2017": {
+   "src": "assets/world/page_2017.webp",
+   "why": "one blank page of the 2017 paper, cut from the same render: it lifts off the stack when the next idea begins (round 7)"
+  },
+  "title_2017": {
+   "src": "assets/world/title_2017.webp",
+   "why": "the paper's first page (title, authors, abstract) as a page of its own, so it can be turned (round 7)"
+  },
+  "wall_2017_l": {
+   "src": "assets/world/wall_2017_l.png",
+   "why": "the 2017 room's left wall: the render's own darks, lighter toward the lamp at the back"
+  },
+  "wall_2017_r": {
+   "src": "assets/world/wall_2017_r.png",
+   "why": "the 2017 room's right wall (mirror of the left)"
+  },
+  "ceil_2017": {
+   "src": "assets/world/ceil_2017.png",
+   "why": "the 2017 room's ceiling"
+  },
+  "roof_2017": {
+   "src": "assets/world/roof_2017.png",
+   "why": "the roof over the 2017 room, in the city's roof colour, so the room cannot be seen from above"
+  },
+  "room_2017_blank_soft": {
+   "src": "assets/world/room_2017_blank_soft.webp"
+  },
+  "page_2017_soft": {
+   "src": "assets/world/page_2017_soft.webp"
+  },
+  "title_2017_soft": {
+   "src": "assets/world/title_2017_soft.webp"
+  },
+  "wall_2017_l_soft": {
+   "src": "assets/world/wall_2017_l_soft.png"
+  },
+  "wall_2017_r_soft": {
+   "src": "assets/world/wall_2017_r_soft.png"
+  },
+  "ceil_2017_soft": {
+   "src": "assets/world/ceil_2017_soft.png"
   }
  },
  "units": [
@@ -603,14 +686,14 @@
    ],
    "stems_why": "the pulse stem is left out: it is a low beat (3.5 hits a second, crest 21 dB), and a beat under a calm explanation tells the viewer to hurry, which is the sharpness Hadi asked us to remove",
    "edit": {
-    "start": -1.35,
+    "start": -0.66,
     "pieces": [
      [
       0.56,
-      65.72
+      56.67
      ],
      [
-      47.62,
+      36.76,
       116.4
      ],
      [
@@ -619,7 +702,7 @@
      ]
     ],
     "xfade": 0.04,
-    "why": "The score is placed so that its own full stop (source 80.5-81.5 s) falls at 96.65-97.65 s, inside the pause after 'I tied my boat at the...' (96.54-97.76 s): the music goes quiet exactly while the viewer is invited to answer, and comes back with 'You probably thought dock'. To get there, bars 13-17 play twice (spliced on a bar line where the harmony matches, 0.90). After the stop, 3.5 bars are skipped (116.40 -> 129.07, harmony match 0.93) so the score's last section, the brightest one, begins at 132.55 s, at the end of the series promise, carries the invitation, and its last chord dies away at 152.94 s, as the film ends (153.0 s). The film starts 1.91 s into the score; the fade-in covers that."
+    "why": "The score is placed so that its own full stop (source 80.5-81.5 s) falls at 99.15-100.15 s, inside the pause after 'I tied my boat at the...' (99.04-100.26 s): the music goes quiet exactly while the viewer is invited to answer, and comes back with 'You probably thought dock'. To get there, 5.5 bars play twice (spliced on a half bar where the harmony matches, 0.93, at the same level). After the stop, 3.5 bars are skipped (116.40 -> 129.07, harmony match 0.97) so the score's last section, the brightest one, begins at 135.05 s, at the end of the series promise, carries the invitation, and its last chord dies away at 155.44 s, as the film ends (155.5 s). The film starts 1.22 s into the score; the fade-in covers that."
    },
    "under_voice_db": 22,
    "duck": {
@@ -638,11 +721,11 @@
      0
     ],
     [
-     152.2,
+     154.7,
      0
     ],
     [
-     153.0,
+     155.5,
      -40
     ]
    ],

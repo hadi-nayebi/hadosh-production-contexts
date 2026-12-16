@@ -21,8 +21,11 @@ def resolve(ref):
             k -= 1
             if k == 0: return off + (w['e'] if m.group(4) == 'end' else w['s']) + add
     raise KeyError(ref)
+def _glide(t, a=.25):
+    V = 1/(1-a); f = lambda u: V*(u/2 - a/(2*math.pi)*math.sin(math.pi*u/a))
+    return f(t) if t < a else 1 - f(1-t) if t > 1-a else V*(a/2 + t - a)
 EASE = {'linear': lambda t: t, 'in': lambda t: t**3, 'out': lambda t: 1-(1-t)**3, 'inout': lambda t: 4*t**3 if t < .5 else 1-(-2*t+2)**3/2,
-        'sine': lambda t: -(math.cos(math.pi*t)-1)/2, 'quint': lambda t: 1-(1-t)**5, 'inoutquint': lambda t: 16*t**5 if t < .5 else 1-(-2*t+2)**5/2,
+        'sine': lambda t: -(math.cos(math.pi*t)-1)/2, 'glide': lambda t: _glide(t), 'quint': lambda t: 1-(1-t)**5, 'inoutquint': lambda t: 16*t**5 if t < .5 else 1-(-2*t+2)**5/2,
         'hold': lambda t: 0}
 def track(keys):
     k = sorted([[resolve(x[0]), x[1], x[2] if len(x) > 2 else 'inoutquint', x[3] if len(x) > 3 else None, x[4] if len(x) > 4 else None] for x in keys], key=lambda z: z[0])

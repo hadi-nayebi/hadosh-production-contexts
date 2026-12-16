@@ -4,6 +4,7 @@
 import json, math, sys, re
 from PIL import ImageFont
 sys.path.insert(0, '/home/claude/q4/wt/tools/author')
+import camsim
 ROOT = '/home/claude/q4/wt/'
 W, H, FOV = 1920, 1080, 40.0
 Fpx = (H/2)/math.tan(math.radians(FOV/2))
@@ -37,28 +38,75 @@ X17, X26 = -300.0, 700.0
 def XY(year): return X17 + (year - 2017)*(X26 - X17)/9.0
 XEND = 760.0                       # the river ends at today's street (act 2's four windows stand at x 752-798)
 RIVER_Y = 9.0                      # above the street lamps (y 6), below the second-floor windows' tops
-GLASS_Z = -20.5; WIN_Y = 6.0; ROOM_Z = GLASS_Z - 1.6; CAM_D = 7.8
+# ---------------- the 2017 room (round 7) ----------------
+# Review r6 (B1): act 3 read as a slideshow on a window. The camera now comes down the trail and through the 2017 window into the
+# room behind it, a lamp-lit desk with the paper standing on it (the Blender render, room_2017_blank), and each idea is written in ink
+# on its own page of the paper; a page lifts away when the next idea begins. The room is a box built from plates: the render is its
+# back wall (14.25 x 8.55 m, its bottom on the floor), two side walls, a ceiling, and over it a roof, so it is a room from every angle
+# the camera takes. One sentence per page, one slow eased move per idea (motion-graphics-explainer s5).
+GLASS_Z = -20.5; WIN_Y = 6.0; CAM_D = 7.8
+ROOM_D = 9.0; PL_Z = GLASS_Z - ROOM_D          # the back wall (the render) 9 m behind the glass
+RW, RH = 14.25, 8.55; PM = RW/1600              # the render is 1600 x 960 px: 8.9 mm per px
+def plate_pt(px, py, dz=0.0): return [X17 + (px - 800)*PM, RH/2 + (480 - py)*PM, PL_Z + dz]
+PAGE_C = plate_pt(838, 441); PAGE_W, PAGE_H = 500*PM, 682*PM     # the sheet's front face in the render (room2017_pages.py crop 588-1088, 100-782)
+PX = PAGE_C[0]
+PAPER = plate_pt(840, 318)                      # the paper's title (paper2017.py prints it at px 840, 250-376)
+YT = 5.35                                       # the writing line on every page: the upper middle of the sheet, at the camera's height
 city = world['city']
 city['hero'] += [
-  {"x": X17, "z": -41.0, "w": 30.0, "d": 30.0, "h": 18.0, "plain": True, "why": "the 2017 building: one window on the avenue, set back so its room stands between it and the window plate"},
+  {"x": X17, "z": -45.0, "w": 30.0, "d": 30.0, "h": 18.0, "plain": True, "why": "the 2017 building: its front face 9.5 m behind its street face, so the room (9 m deep) stands between them"},
   {"x": X17 - 35.0, "z": -35.5, "w": 40.0, "d": 30.0, "h": 12.0, "why": "street wall, west neighbour: low (the west is the past)"},
   {"x": X17 + 35.0, "z": -35.5, "w": 40.0, "d": 30.0, "h": 15.0, "why": "street wall, east neighbour"},
 ]
-STACK_C = [X17 + 6.5, 6.0, GLASS_Z + 2.5]
+STACK_C = [PX + 3.4, 4.4, PL_Z + 1.2]           # the Transformer stands on the desk, right of the paper, in the lamp's light
 plates = world['plates']
+PAPER_GAIN = 0.88   # the lamp-lit paper stays a warm mid-light (about 200,175,145), so dark ink reads at 6:1 and amber ink at 4.5:1 or more
+FLIP_D = [0.0, 6.4, 0.5]; FLIP_T = 0.9
+def flip_tracks(base, events):
+    # a page lifts up and toward the viewer (6.4 m up: out of the frame's top, 0.5 m forward: clear of the page under it) over 0.9 s,
+    # eased in and out, fading only in its last third; a page that comes back down does the same in reverse
+    at, op, up = [[0, r3(base)]], [[0, 1]], False
+    for ref, go_up in events:
+        t = camsim.resolve(ref); a, b = (base, add(base, FLIP_D)) if go_up else (add(base, FLIP_D), base)
+        at += [[round(t, 3), r3(a)], [round(t + FLIP_T, 3), r3(b), "inout"]]
+        op += ([[round(t + 0.55, 3), 1], [round(t + FLIP_T, 3), 0, "in"]] if go_up else [[round(t, 3), 0], [round(t + 0.35, 3), 1, "out"]])
+    return at, op
+PAGES = {   # front to back: the title page, then three blank pages, then the sheet in the render itself
+  "title": (0.06, "title_2017", [("@hope.People", True), ("@team.A", False), ("@lookback.Before", True)],
+            "the paper's first page (its title, authors, abstract): read as it is named; it lifts as 'People had long hoped' begins, comes back down for 'A team at Google built...' (the team and its idea are on it) and lifts again for 'look back'"),
+  "p1": (0.05, "page_2017", [("@predict.One", True)], "page 1: the hope (understand and translate); it lifts as 'One way in' begins"),
+  "p2": (0.04, "page_2017", [("@tryit.Try", True)], "page 2: predict the next word, then look back (the same sentence); it lifts as 'Try it' begins"),
+  "p3": (0.03, "page_2017", [("@tested.Tested", True)], "page 3: the viewer's own guess (boat, horse); it lifts as 'Tested on translation' begins"),
+}
+POFF = {}
+for k, (dz, asset, ev, why) in PAGES.items():
+    base = [PX, PAGE_C[1], PL_Z + dz]; at, op = flip_tracks(base, ev)
+    POFF[k] = [[x[0], r3(sub(x[1], base))] + x[2:] for x in at]
+    plates.append({"id": "page17_" + k, "asset": asset, "at": r3(base), "size": [round(PAGE_W, 3), round(PAGE_H, 3)], "gain": PAPER_GAIN, "opacity": op, "tracks": {"at": at},
+                   "why": why + " (a page of the paper, cut from the same render, so it is lit like the sheet under it)"})
+POFF["base"] = [[0, [0, 0, 0]]]
 plates += [
+  {"id": "room17", "asset": "room_2017_blank", "at": r3([X17, RH/2, PL_Z]), "size": [RW, RH], "gain": PAPER_GAIN,
+   "why": "the room's back wall: the desk under the lamp with the paper standing on it (the Blender render), its front sheet blank; the last idea is written on it"},
+  {"id": "room17_wl", "asset": "wall_2017_l", "at": r3([X17 - RW/2, RH/2, PL_Z + ROOM_D/2]), "size": [ROOM_D, RH], "yaw": 90, "gain": 1.0,
+   "why": "the room's left wall (faces in), in the render's own darks, lighter toward the lamp at the back"},
+  {"id": "room17_wr", "asset": "wall_2017_r", "at": r3([X17 + RW/2, RH/2, PL_Z + ROOM_D/2]), "size": [ROOM_D, RH], "yaw": -90, "gain": 1.0,
+   "why": "the room's right wall (faces in)"},
+  {"id": "room17_c", "asset": "ceil_2017", "at": r3([X17, RH, PL_Z + ROOM_D/2]), "size": [RW, ROOM_D], "pitch": 90, "gain": 1.0,
+   "why": "the room's ceiling (faces down), on the render's top edge"},
+  {"id": "roof17", "asset": "roof_2017", "at": r3([X17, 18.0, PL_Z + ROOM_D/2 - 0.25]), "size": [30.0, ROOM_D + 0.5], "pitch": -90, "gain": 1.0,
+   "why": "the roof between the street face and the building behind it (faces up), so the room cannot be seen from above as the camera comes down"},
+  {"id": "side17_w", "asset": "roof_2017", "at": r3([X17 - 15.0, 9.0, PL_Z + ROOM_D/2 - 0.25]), "size": [ROOM_D + 0.5, 18.0], "yaw": -90, "gain": 1.0,
+   "why": "closes the gap above the west neighbour (12 m) between the street face and the building"},
+  {"id": "side17_e", "asset": "roof_2017", "at": r3([X17 + 15.0, 9.0, PL_Z + ROOM_D/2 - 0.25]), "size": [ROOM_D + 0.5, 18.0], "yaw": 90, "gain": 1.0,
+   "why": "closes the gap above the east neighbour (15 m)"},
   {"id": "facade17", "asset": "facade_2017", "at": [X17, 9.0, GLASS_Z], "size": [30.0, 18.0], "gain": 1.0, "alphaTest": 0.5,
    "why": "the 2017 building's street face: the same stone and window grid as act 2's building (one city), its upper windows dark, one large window lit"},
-  {"id": "room17", "asset": "room_2017", "at": [X17 + 0.0, WIN_Y, ROOM_Z], "size": [7.5, 4.5], "gain": 0.9,
-   "why": "the room behind the 2017 window: a desk under a lamp with a paper on it (the Blender render), out of focus while the camera reads the glass"},
-  {"id": "room17s", "asset": "room_2017_sharp", "at": [X17 + 0.0, WIN_Y, ROOM_Z + 0.01], "size": [7.5, 4.5], "gain": 0.9,
-   "opacity": [[0, 0], ["@begin.Attention", 0], ["@begin.Is", 1, "inout"], ["@hope.People", 1], ["@hope.understand-0.4", 0, "inout"],
-               ["@team.team", 0], ["@team.design", 1, "inout"], ["@lookback.Before-0.2", 1], ["@lookback.guessing", 0, "inout"]],
-   "why": "rack focus: the paper on the desk comes into focus when it is named (L18, the camera pushes in to read its title) and again when the team that wrote it is named (L21); it goes soft whenever words are written on the glass, so the glass and the room are never both sharp"},
   {"id": "frame17", "asset": "window_frame_shop", "at": [X17, WIN_Y, GLASS_Z + 0.05], "size": [6.0, 3.6], "gain": 1.0, "alphaTest": 0.5,
-   "why": "the same one-pane frame as act 2 (round 6: the transom bar crossed the paper's title, 'Attention Is', as the camera pushed in): the glass is a surface the words are written on"},
+   "why": "the same one-pane frame as act 2: the window the camera passes through, and at the end the glass the name is written on"},
 ]
-PAPER = [X17 + 0.19, WIN_Y + 0.76, ROOM_Z]    # the paper's title on the room plate (paper2017.py prints it at plate px 840, 318)
+CUT3 = "@minds:end+0.85"     # round 7: 0.85 s into the paragraph break, after the 'hands' and 'minds' captions have gone (text check: they were still there at the cut)
+
 
 # ---------------- the river of years ----------------
 # Tributaries: every year more sources feed the river (windows along the avenue near that year's place). Each tributary keeps its own
@@ -78,10 +126,10 @@ def river_paths(born):
             oz, oy = ring(i)
             if year == 2017:
                 if born:
-                    pts = [[STACK_C[0] + 2.0, STACK_C[1], STACK_C[2]], [X17 + 16, 7.5, -10.0], [X17 + 45, RIVER_Y + oy, oz]]
-                    why = "the first thread: born at the Transformer in front of the 2017 window, it turns east into the avenue"
+                    pts = [[STACK_C[0], 5.7, STACK_C[2]], [STACK_C[0] - 0.6, 8.0, STACK_C[2] + 2.0], [X17 + 2.0, 7.4, GLASS_Z + 0.5], [X17 + 16, 7.5, -10.0], [X17 + 45, RIVER_Y + oy, oz]]
+                    why = "the first thread: born at the Transformer on the desk, it rises under the ceiling, leaves through the top of the 2017 window and turns east into the avenue"
                 else:
-                    pts = [[X17 + 2.6, WIN_Y - 1.2, GLASS_Z + 0.3], [STACK_C[0] + 2.0, STACK_C[1], STACK_C[2]], [X17 + 16, 7.5, -10.0], [X17 + 45, RIVER_Y + oy, oz]]
+                    pts = [[X17 + 2.0, 7.4, GLASS_Z + 0.5], [X17 + 16, 7.5, -10.0], [X17 + 45, RIVER_Y + oy, oz]]
                     why = "the first thread: out of the 2017 window, east along the avenue"
             else:
                 side = -1 if (i % 2) else 1                    # alternate north and south faces of the avenue
@@ -100,7 +148,7 @@ rpaths0, rpaths1 = river_paths(False), river_paths(True)
 RSPEED = 60.0
 T0 = round(plen(rpaths0[0]['points'])/RSPEED, 2)
 river = {"id": "river", "count": RIVER_N, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.5, "streak": 0.12, "maxStreak": 4, "t0": round(LT['begin']['start'] - 30.0, 2),
-  "gain": [[0, 0], ["@minds:end+0.4", 0], ["@begin.How", 0.4, "inout"]],
+  "gain": [[0, 0], [CUT3, 0], ["@begin.How", 0.4, "inout"]],
   "gain_why": "the river is drawn from the moment the narration asks what set all this in motion (the camera is coming down to it)",
   "near": [[0, [3, 8]]], "near_why": "the camera flies low over the river: motes within 3-8 m fade so none smears across the lens",
   "start": {"kind": "ball", "center": [X17, RIVER_Y, 0], "radius": 1, "alpha": 0},
@@ -120,24 +168,31 @@ river = {"id": "river", "count": RIVER_N, "color": "#f2a64a", "hot": "#ffcf7a", 
   "why": "The river of years: the token stream from 2017 (west) to today (east, where act 2's windows are). It starts as one thread out of the 2017 window and widens as each year's new sources join it."}
 river['flock'] = next(p for p in world['populations'] if p['id'] == 'amber')['flock']
 world['populations'] = [p for p in world['populations'] if p['id'] not in ('river', 'attn', 'corpus')] + [river]
-
-# ---------------- the words on the 2017 glass ----------------
-# measured with the font the words are drawn in: round3_soft.py sets the must/amber/title tiers to Lora 600 (Lora-SemiBold.ttf),
-# 70 px and 104 px. Measuring with Plex Sans left the amber word with no space before it ('Once upon atime') in the round 5 review.
+# ---------------- the words on the 2017 paper's pages (round 7) ----------------
+# measured with the font the words are drawn in: round3_soft.py sets the ink tiers to Lora 600 (Lora-SemiBold.ttf), 70 px.
 FONT = ROOT + 'assets/fonts/Lora-SemiBold.ttf'
 def tw(text, size=70): return ImageFont.truetype(FONT, size).getlength(text)
 REF = CAM_D
-PXM = Fpx/REF          # px per metre on the glass at the reference distance
-def G(px, py, ref=REF): f = Fpx/ref; return [round(X17 + px/f, 3), round(WIN_Y - py/f, 3), round(GLASS_Z + 0.1, 3)]   # glass pixel offset -> world
-BACK = {"fill": "rgba(6,8,14,0.78)", "pad": [30, 16], "feather": 22}   # the room behind the glass is bright where the lamp falls
-def gpin(id, at_px, children, t_out, why, ref=REF, t_in=None):
-    n = {"type": "pin", "id": id, "at3d": G(at_px[0], at_px[1], ref), "scaleWithDepth": ref, "out": {"at": t_out, "dur": "quick"}, "pinned": children,
-         "why": why + " (written on the 2017 window's glass)"}
+REFP = 6.0; FP = Fpx/REFP   # the page words are sized for the camera's reading distance in the room (5.6-6.0 m): 247 px per metre. Round 7 stills: read from 5 m the page filled the frame like a slide; from 6 m the sheet's edges, the desk and the lamp light stay in the frame
+def ppt(px, py, dz): return [PX + px/FP, YT - py/FP, PL_Z + dz]
+def ride(page, p):   # a point on a page follows the page when it lifts
+    return [[x[0], r3(add(p, x[1]))] + x[2:] for x in POFF[page]] if len(POFF[page]) > 1 else r3(p)
+def ppin(id, page, at_px, children, t_out, why, ref=REFP, t_in=None):
+    dz = PAGES[page][0] + 0.005 if page != "base" else 0.01
+    n = {"type": "pin", "id": id, "at3d": ride(page, ppt(at_px[0], at_px[1], dz)), "scaleWithDepth": ref, "out": {"at": t_out, "dur": "quick"}, "pinned": children,
+         "why": why + " (written in ink on the paper's %s)" % ("first sheet, under the pages" if page == "base" else "page " + page[1] if page != "title" else "title page")}
     if t_in: n["in"] = {"at": t_in, "dur": "std", "preset": "fade"}
     return n
-def words_node(tier, words, backing=True, wrap=1400):
+INK_A = "#6a2c00"   # the model's words: the token colour as a deep amber ink (at least 4.5:1 on the lamp-lit page)
+WASH = "rgba(242,166,74,0.28)"
+def wash(x_left, w, t_in, t_out=None, why="the model's word sits on a soft amber wash, like a highlighter: the token colour on paper"):
+    g = {"type": "rect", "box": [round(x_left - 14, 1), -62, round(w + 28, 1), 84], "radius": 16, "fill": WASH, "shadow": ["rgba(242,166,74,0.35)", 18, 0],
+         "in": {"at": t_in, "dur": "quick", "preset": "fade"}, "why": why}
+    if t_out: g["out"] = t_out
+    return g
+def words_node(tier, words, wrap=1400, color=None):
     t = {"type": "text", "tier": tier, "at": [0, 0], "text": " ".join(w for w, _ in words), "words": [{"text": w, "t": round(tt, 3)} for w, tt in words], "wrap": wrap}
-    if backing: t["backing"] = BACK
+    if color: t["color"] = color
     return t
 def typed(text, t0, rate): return [(w, t0 + i*rate) for i, w in enumerate(text.split())]
 def layout(words, size=70):
@@ -148,44 +203,24 @@ def layout(words, size=70):
     return out, x - sp
 s = wt
 kids = []
-# S18: the paper's title is read on the paper itself (rack focus); the glass carries only where it came from
-# a label at a fixed reading size (like act 1's labels), not scaled with depth: the camera pushes in from 16 m to 4.3 m while it is up,
-# and scaled with depth it was under 48 px for all but its last second (round 5 review)
-# round 6: no source label on the glass here. The year is on the counter as it is said, the paper shows its own title and authors, and
-# the narration names Google eight seconds later ('A team at Google'); the old label 'Google · 2017' repeated the year and sat on the
-# abstract (round 5 review, note 16).
-# S19: the holy grail: understand and translate; the translation is not there yet
-kids.append(gpin("grail", (0, -60), [words_node("must", typed("The cat sat on the mat.", s('hope', 'understand'), 0.09)),
-  {"type": "text", "tier": "source", "at": [0, 80], "text": "in French: …", "in": {"at": "@hope.translate", "dur": "std", "preset": "fade"}}],
-  "@predict.One-0.3", "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal, not yet reached; the same sentence is translated in S23"))
-# S20: predict the next word
-once, once_w = layout(["Once", "upon", "a"])
-x0 = -(once_w + tw(' ') + tw('time'))/2
-kids.append(gpin("once", (x0, 0), [
-  {"type": "text", "tier": "mustL", "at": [0, 0], "text": "Once upon a", "words": [{"text": w, "t": round(s('predict', 'learn') + 0.16*i, 3)} for i, w in enumerate(["Once", "upon", "a"])], "wrap": 1400, "backing": BACK},
-  {"type": "text", "tier": "amberL", "at": [round(once_w + tw(' '), 1), 0], "text": "time", "words": [{"text": "time", "t": round(s('predict', 'word'), 3)}], "wrap": 400}],
-  "@team.A", "S20: 'learning to predict the next word': a sentence a person began (cream) and the next word the model writes (amber), on 'next word'"))
+# L18: the paper's own title is read on its title page as it is named (the camera arrives in the room on 'Attention Is All You Need')
+# S19: the hope, on page 1: an English sentence (understand) and the empty place where its French should be (translate)
+kids.append(ppin("grail", "p1", (0, -60), [words_node("ink", typed("The cat sat on the mat.", s('hope', 'understand'), 0.09)),
+  {"type": "text", "tier": "inkS", "at": [0, 80], "text": "in French: …", "in": {"at": "@hope.translate", "dur": "std", "preset": "fade"}}],
+  "@predict.One", "S19: an English sentence (understand) and the empty place where its French should be (translate): the goal, not yet reached; the same sentence is translated in S23"))
 
-# S22 and S29: attention. Each earlier word sends a stream of motes to the blank; its width (its share of motes) is how much the
-# model attends to that word. The weights are an illustration chosen for each sentence's meaning, not measured from a model.
-YS = 90                    # sentence baseline, px below the glass centre: the arcs rise above the words, so the words sit low enough
-                           # that the highest arc stays inside the upper glass, clear of the frame (round 6 stills: at 0 they were pressed into a flat band)
+# S22 and S29: attention, drawn on the page: one arc from the blank back to every earlier word, then an even stream of beads along
+# every arc from the word to the blank, on one phase grid. An arc's width and its number of beads are that word's weight. The weights
+# are an illustration chosen for each sentence's meaning, not measured from a model, and the page says so.
+YS = 90                    # sentence baseline, px below the writing line: the arcs rise above the words
 def att_sentence(words, blank_w=170):
     lay, wl = layout(words); x0 = -(wl + tw(' ') + blank_w)/2
     return lay, wl, x0, x0 + wl + tw(' ') + blank_w/2
-# the streams leave each word from above it and land on the blank from above (85 px over the baseline: Lora's ascenders reach about
-# 52 px and the dark backing 16 px more), so no mote crosses a written word (round 5 review: at 60 px they ran through the letters' tops)
-LIFT0 = 85
-# Attention, drawn in the glass's own plane (round 6; round 5 review: the 3D motes read as a drizzle of sparks crossing the words, and
-# attention was not visible). One arc from the blank back to every earlier word: it is drawn from the blank outward, because the place
-# being predicted is the one that looks back (the narration: "it could look back"); then an even stream of beads runs along every arc
-# from the word to the blank (what each word gives to the guess), on one phase grid, so the streams read as one current, not sparks.
-# An arc's width and its number of beads are that word's weight. The weights are an illustration chosen for each sentence's meaning,
-# not measured from a model, and the glass says so.
+LIFT0 = 85                 # the arcs leave each word 85 px over its baseline (Lora's ascenders reach about 52 px), so no bead crosses a letter
 ARC_Y = -LIFT0
-ARC = {"lift": 40, "liftK": 0.15, "minWidth": 3, "maxWidth": 11, "color": "#f2a64a", "glow": 10, "strokeAlpha": 0.75,
-       "beads": {"per": 5, "rate": 0.45, "size": 3.5, "grow": 3.5, "color": "#ffcf7a"}}
-ARC_WHY = ("arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours, and the highest stays inside the glass, clear of the frame; "
+ARC = {"lift": 40, "liftK": 0.15, "minWidth": 3, "maxWidth": 11, "color": "#9a4a10", "glow": 0, "strokeAlpha": 0.85,
+       "beads": {"per": 5, "rate": 0.45, "size": 3.5, "grow": 3.5, "color": "#a8551a"}}
+ARC_WHY = ("arc lift 40 px + 0.15 of its span: each arc stands clear of its neighbours; drawn in amber ink with no glow (ink on paper does not glow); "
            "beads cross an arc in 2.2 s (0.45 a second), slower than reading, so they drift like a current rather than flick")
 def arcs_node(lay, blank_local_x, wts, t_draw, t_weigh, why, t_in=None, t_out=None, draw_dur=0.9):
     top = max(wts)
@@ -198,102 +233,100 @@ def arcs_node(lay, blank_local_x, wts, t_draw, t_weigh, why, t_in=None, t_out=No
     if t_out: n["out"] = t_out
     n["why"] = why + "; " + ARC_WHY
     return n
-def note_node(x_center, t_in, t_out=None):
-    n = {"type": "text", "tier": "source", "at": [round(x_center, 1), 112], "text": "illustration · a thicker line means that word counts more",
-         "style": {"align": "center"}, "backing": BACK, "in": {"at": t_in, "dur": "std", "preset": "fade"},
-         "why": "the weights are invented to show the idea (plan/facts.md), so the glass says it is an illustration"}
-    if t_out: n["out"] = t_out
-    return n
-def glow_node(x_left, word, t_in, t_out, why):
-    w = tw(word)
-    g = {"type": "rect", "box": [round(x_left - 14, 1), -62, round(w + 28, 1), 84], "radius": 18, "fill": "rgba(242,166,74,0.20)",
-            "shadow": ["rgba(242,166,74,0.6)", 34, 0], "in": {"at": t_in, "dur": "std", "preset": "fade"}, "why": why}
-    if t_out: g["out"] = t_out
-    return g
-# L22: once upon a time -> there
+def note_nodes(x_center, t_in, t_out=None):
+    # the weights are invented to show the idea (plan/facts.md), so the page says it is an illustration; two short lines under the
+    # sentence (one line ran 1278 px, wider than the page)
+    out = []
+    for y, txt in ((120, "an illustration · a thicker line"), (180, "means that word counts more")):
+        n = {"type": "text", "tier": "inkS", "at": [round(x_center, 1), y], "text": txt, "style": {"align": "center"}, "in": {"at": t_in, "dur": "std", "preset": "fade"},
+             "why": "the weights are an illustration (plan/facts.md), so the page says so, in two short lines under the sentence"}
+        if t_out: n["out"] = t_out
+        out.append(n)
+    return out
+# L20 and L22 share page 2 and one sentence: 'Once upon a' and the next word the model writes ('time'), then, after the title page has
+# come down for the team and gone up again, the same words wait for a next word and look back at each other
 A_words = ["Once", "upon", "a", "time"]; A_wts = [3, 2, 1, 5]
 layA, wlA, x0A, bA = att_sentence(A_words)
-kids.append(gpin("attA", (x0A, YS), [
-  {"type": "text", "tier": "mustL", "at": [0, 0], "text": "Once upon a time", "wrap": 1400, "backing": BACK, "in": {"at": "@lookback.Before", "dur": "std", "preset": "fade"}},
-  {"type": "rect", "box": [round(bA - x0A - 85, 1), 14, 170, 8], "radius": 4, "fill": "#f2a64a", "in": {"at": "@lookback.Before+0.3", "dur": "std", "preset": "fade"}},
-  {"type": "text", "tier": "amberL", "at": [round(bA - x0A - tw('there')/2, 1), 0], "text": "there", "words": [{"text": "there", "t": round(s('lookback', 'most'), 3)}], "wrap": 400},
+once, once_w = layout(["Once", "upon", "a"])
+kids.append(ppin("once", "p2", (x0A, YS), [
+  {"type": "text", "tier": "inkL", "at": [0, 0], "text": "Once upon a", "words": [{"text": w, "t": round(s('predict', 'learn') + 0.16*i, 3)} for i, w in enumerate(["Once", "upon", "a"])], "wrap": 1400},
+  wash(round(once_w + tw(' '), 1), tw('time'), round(s('predict', 'word'), 3)),
+  {"type": "text", "tier": "inkL", "color": INK_A, "at": [round(once_w + tw(' '), 1), 0], "text": "time", "words": [{"text": "time", "t": round(s('predict', 'word'), 3)}], "wrap": 400}],
+  "@team.A-0.3", "S20: 'learn to predict the next word': a sentence a person began (dark ink) and the next word the model writes (amber ink), on 'next word'; it leaves before the title page comes back down over it"))
+kids.append(ppin("attA", "p2", (x0A, YS), [
+  {"type": "text", "tier": "inkL", "at": [0, 0], "text": "Once upon a time", "wrap": 1400, "in": {"at": "@lookback.Before", "dur": "std", "preset": "fade"}},
+  {"type": "rect", "box": [round(bA - x0A - 85, 1), 14, 170, 8], "radius": 4, "fill": INK_A, "in": {"at": "@lookback.Before+0.3", "dur": "std", "preset": "fade"}},
+  wash(round(bA - x0A - tw('there')/2, 1), tw('there'), round(s('lookback', 'most'), 3)),
+  {"type": "text", "tier": "inkL", "color": INK_A, "at": [round(bA - x0A - tw('there')/2, 1), 0], "text": "there", "words": [{"text": "there", "t": round(s('lookback', 'most'), 3)}], "wrap": 400},
   arcs_node(layA, bA - x0A, A_wts, s('lookback', 'look'), s('lookback', 'mattered'),
             "S22: on 'look back' the blank looks back at every earlier word (the arcs are drawn from it); on 'mattered most' they part: 'time' and 'Once' carry the most"),
-  note_node((bA - x0A + 85)/2, "@lookback.mattered")],
-  "@tryit.I-0.5", "S22 (held through 'Try it', gone as 'I' is written, so the glass is not left bare): a sentence and the blank after it; streams from each earlier word into the blank, widest from the words that matter most; the next word is written on 'predicting the next word'"))
-# N29: I tied my boat at the -> dock; boat -> horse -> post
+  *note_nodes((bA - x0A + 85)/2, "@lookback.mattered")],
+  "@tryit.Try", "S22: the same sentence, now whole, and the blank after it; arcs from each earlier word into the blank, widest from the words that matter most; it lifts away with its page on 'Try it'",
+  t_in="@lookback.Before"))
+# N29: I tied my boat at the -> dock; boat -> horse -> post (page 3)
 B_words = ["I", "tied", "my", "boat", "at", "the"]; B_wts = [1, 3, 1, 9, 2, 1]
 C_words = ["I", "tied", "my", "horse", "at", "the"]; C_wts = [1, 4, 1, 9, 2, 1]
 layB, wlB, x0B, bB = att_sentence(B_words)
 layC, wlC, x0C, bC = att_sentence(C_words)
 xB = x0B
-# the horse sentence keeps the boat sentence's left edge, so in the cross-fade "I tied my" stays where it is and only the changed word
-# moves (round 5 review: re-centred, the two lines sat 20 px apart and the words doubled at 102.5 s)
-x0C = x0B; bC = x0B + wlC + tw(' ') + 170/2
+x0C = x0B; bC = x0B + wlC + tw(' ') + 170/2     # the horse sentence keeps the boat sentence's left edge: only the changed word moves
 n29 = [s('tryit', 'i'), s('tryit', 'tied'), s('tryit', 'my'), s('tryit', 'boat'), s('tryit', 'at'), s('tryit', 'the')]
-# One pin holds both sentences (round 5 review: two whole sentences cross-faded and the shared words doubled at 102.5 s). Only what the
-# narration changes changes, in the order it is said: "I tied my" stays; on "boat" that word fades and "at the" with the blank slides
-# right by the extra width of "horse" (one shared ease and duration, so the outgoing and incoming copies stay on top of each other);
-# on "horse" the new word is written in the room that was made; "post" is written at the new blank. The dark backing is held by two clear copies of the whole sentences, so the pieces' backings do not overlap.
 HB = "@horse.horse"; HC = "@horse.boat"
 DX = round(tw('horse') - tw('boat'), 1)
 left = {w: round(cx - wl/2, 1) for w, cx, wl in layB}
 SLIDE = {"at": HC, "dur": "quick", "ease": "inout"}
-CLEAR = "rgba(0,0,0,0)"
-kids.append(gpin("attB", (xB, YS), [
-  {"type": "text", "tier": "mustL", "at": [0, 0], "text": "I tied my boat at the", "color": CLEAR, "words": [{"text": w, "t": round(t, 3)} for w, t in zip(B_words, n29)],
-   "wrap": 1400, "backing": BACK, "out": {"at": HC, "dur": "std", "preset": "fade", "ease": "inout"}, "why": "backing of the boat sentence, revealed with its words"},
-  {"type": "text", "tier": "mustL", "at": [0, 0], "text": "I tied my horse at the", "color": CLEAR, "wrap": 1400, "backing": BACK,
-   "in": {"at": HC, "dur": "std", "preset": "fade", "ease": "inout"}, "why": "backing of the horse sentence"},
-  {"type": "text", "tier": "mustL", "at": [0, 0], "text": "I tied my", "words": [{"text": w, "t": round(t, 3)} for w, t in zip(B_words[:3], n29[:3])], "wrap": 1400,
+kids.append(ppin("attB", "p3", (xB, YS), [
+  wash(left["boat"], tw("boat"), "@dock.boat", {"at": HC, "dur": "quick", "preset": "fade"}, "'The word boat led you there': the attention colour gathers on 'boat' as it is said"),
+  wash(left["boat"], tw("horse"), HB, None, "the new word takes the light as it is said"),
+  wash(round(bB - xB - tw('dock')/2, 1), tw('dock'), round(s('dock', 'dock'), 3), {"at": s('horse', 'change'), "dur": "quick"}),
+  wash(round(bC - x0C - tw('post')/2, 1), tw('post'), round(s('horse', 'post'), 3)),
+  {"type": "text", "tier": "inkL", "at": [0, 0], "text": "I tied my", "words": [{"text": w, "t": round(t, 3)} for w, t in zip(B_words[:3], n29[:3])], "wrap": 1400,
    "why": "the words both sentences share stay put"},
-  {"type": "text", "tier": "mustL", "at": [left["boat"], 0], "text": "boat", "words": [{"text": "boat", "t": round(n29[3], 3)}], "wrap": 400,
+  {"type": "text", "tier": "inkL", "at": [left["boat"], 0], "text": "boat", "words": [{"text": "boat", "t": round(n29[3], 3)}], "wrap": 400,
    "out": {"at": HC, "dur": "quick", "preset": "fade"}, "why": "the word the narration changes, leaving as it is named"},
-  {"type": "text", "tier": "mustL", "at": [left["boat"], 0], "text": "horse", "wrap": 400,
+  {"type": "text", "tier": "inkL", "at": [left["boat"], 0], "text": "horse", "wrap": 400,
    "in": {"at": HB, "dur": "quick", "preset": "fade"}, "why": "written in the same place as 'horse' is said"},
-  {"type": "text", "tier": "mustL", "at": [left["at"], 0], "text": "at the", "words": [{"text": w, "t": round(t, 3)} for w, t in zip(B_words[4:], n29[4:])], "wrap": 400,
+  {"type": "text", "tier": "inkL", "at": [left["at"], 0], "text": "at the", "words": [{"text": w, "t": round(t, 3)} for w, t in zip(B_words[4:], n29[4:])], "wrap": 400,
    "out": dict(SLIDE, preset="fade", to={"x": DX}), "why": "slides right by the extra width of 'horse'"},
-  {"type": "text", "tier": "mustL", "at": [left["at"] + DX, 0], "text": "at the", "wrap": 400,
+  {"type": "text", "tier": "inkL", "at": [left["at"] + DX, 0], "text": "at the", "wrap": 400,
    "in": dict(SLIDE, preset="fade", **{"from": {"x": -DX}}), "why": "the same words, arriving where the outgoing copy goes"},
-  {"type": "rect", "box": [round(bB - xB - 85, 1), 14, 170, 8], "radius": 4, "fill": "#f2a64a",
+  {"type": "rect", "box": [round(bB - xB - 85, 1), 14, 170, 8], "radius": 4, "fill": INK_A,
    "in": {"at": "@tryit.the:end", "dur": "std", "preset": "fade"}, "out": dict(SLIDE, preset="fade", to={"x": DX}),
    "tracks": {"opacity": [[0, 1], ["@tryit.the:end+0.5", 1], ["@dock.You-0.45", 0.45, "inout"], ["@dock.You", 1, "inout"]]},
    "why": "the blank, sliding with 'at the'; in the pause it dims and returns once, like a cursor waiting for the viewer's answer"},
-  {"type": "rect", "box": [round(bB - xB - 85 + DX, 1), 14, 170, 8], "radius": 4, "fill": "#f2a64a",
+  {"type": "rect", "box": [round(bB - xB - 85 + DX, 1), 14, 170, 8], "radius": 4, "fill": INK_A,
    "in": dict(SLIDE, preset="fade", **{"from": {"x": -DX}}), "why": "the blank after the slide"},
-  {"type": "text", "tier": "amberL", "at": [round(bB - xB - tw('dock')/2, 1), 0], "text": "dock", "words": [{"text": "dock", "t": round(s('dock', 'dock'), 3)}], "wrap": 400,
+  {"type": "text", "tier": "inkL", "color": INK_A, "at": [round(bB - xB - tw('dock')/2, 1), 0], "text": "dock", "words": [{"text": "dock", "t": round(s('dock', 'dock'), 3)}], "wrap": 400,
    "out": {"at": s('horse', 'change'), "dur": "quick"}},
-  {"type": "text", "tier": "amberL", "at": [round(bC - x0C - tw('post')/2, 1), 0], "text": "post", "words": [{"text": "post", "t": round(s('horse', 'post'), 3)}], "wrap": 400},
-  glow_node(left["boat"], "boat", "@dock.boat", {"at": HC, "dur": "quick", "preset": "fade"},
-            "'The word boat led you there': the attention colour gathers on 'boat' as it is said"),
-  glow_node(left["boat"], "horse", HB, None, "the new word takes the light as it is said"),
+  {"type": "text", "tier": "inkL", "color": INK_A, "at": [round(bC - x0C - tw('post')/2, 1), 0], "text": "post", "words": [{"text": "post", "t": round(s('horse', 'post'), 3)}], "wrap": 400},
   arcs_node(layB, bB - xB, B_wts, s('dock', 'the'), s('dock', 'boat'),
             "N29: after 'You probably thought dock', on 'The word boat' the blank (now 'dock') looks back; on 'boat' the arcs part and the widest runs from 'boat'",
             t_out={"at": HC, "dur": "quick", "preset": "fade"}),
   arcs_node(layC, bC - xB, C_wts, s('horse', 'horse'), s('horse', 'horse') + 0.01,
             "'Change boat to horse': the arcs are drawn again from the new blank; 'horse' is widest and 'tied' gains (one ties a horse to a post)",
             draw_dur=0.7),
-  note_node((bB - xB + 85)/2, "@dock.The")],
-  "@tested.Tested-0.2", "S22: 'finish the sentence': typed as it is read and 'dock' written as it is said; then 'change boat to horse': only that word changes, the rest of the line makes room, the streams move with it, and 'post' is written"))
-# the light on 'boat' and 'horse' sits behind the words, over the backing: drawn after the two backing holders, before any word
-_pin = kids[-1]['pinned']; _glows = [c for c in _pin if c['type'] == 'rect' and c.get('shadow')]
-kids[-1]['pinned'] = _pin[:2] + _glows + [c for c in _pin[2:] if c not in _glows]
-# N30: the same sentence as S19, now translated; the paper's two records
+  *note_nodes((bB - xB + 85)/2, "@dock.The")],
+  "@tested.Tested", "S22: 'Try it': typed as it is read and 'dock' written as it is said; then 'change boat to horse': only that word changes, the rest of the line makes room, the arcs move with it, and 'post' is written; it lifts away with its page on 'Tested'"))
+# N30: the same sentence as S19, now translated, on the sheet under the pages; the paper's two records, each under its line
 EN, DE, FR = "The cat sat on the mat.", "Die Katze saß auf der Matte.", "Le chat était assis sur le tapis."
-kids.append(gpin("trans", (0, 0), [
-  {"type": "text", "tier": "must", "at": [0, -215], "text": EN, "backing": BACK, "in": {"at": "@tested.translation", "dur": "std", "preset": "fade"}},
-  {"type": "text", "tier": "amber", "at": [0, -80], "text": DE, "words": [{"text": w, "t": round(s('tested', 'german') + 0.07*i, 3)} for i, w in enumerate(DE.split())], "wrap": 1400, "backing": BACK},
-  {"type": "text", "tier": "source", "at": [0, -15], "text": "translation score 28.4 · a new record", "in": {"at": "@tested.records", "dur": "std", "preset": "fade"}},
-  {"type": "text", "tier": "amber", "at": [0, 120], "text": FR, "words": [{"text": w, "t": round(s('tested', 'french') + 0.07*i, 3)} for i, w in enumerate(FR.split())], "wrap": 1400, "backing": BACK},
-  {"type": "text", "tier": "source", "at": [0, 185], "text": "translation score 41.8 · a new single-model record", "in": {"at": "@tested.records+0.25", "dur": "std", "preset": "fade"}}],
-  "@named.Transformer-0.5", "S23: S19's sentence, now written in German and French as each is named; the paper's two scores, named in plain words, 'translation score' (round 5 review: 'BLEU' is jargon; arXiv 1706.03762 abstract: 28.4 BLEU English-German, 41.8 English-French single model) on 'set new records'; held until just before the name is said, so the glass is never empty while 'They named it' is spoken (round 5 review: a bare window for 1 s at 109.5)"))
+kids.append(ppin("trans", "base", (0, 0), [
+  {"type": "text", "tier": "ink", "at": [0, -330], "text": EN, "in": {"at": "@tested.translation", "dur": "std", "preset": "fade"}},
+  {"type": "text", "tier": "ink", "color": INK_A, "at": [0, -228], "text": DE, "words": [{"text": w, "t": round(s('tested', 'german') + 0.07*i, 3)} for i, w in enumerate(DE.split())], "wrap": 560,
+   "why": "two lines ('Die Katze saß' / 'auf der Matte.', wrap 560 px): on one line (943 px) it nearly filled the page"},
+  {"type": "text", "tier": "inkS", "at": [0, -48], "text": "translation score 28.4", "in": {"at": "@tested.records", "dur": "std", "preset": "fade"}},
+  {"type": "text", "tier": "inkS", "at": [0, 4], "text": "a new record", "in": {"at": "@tested.records", "dur": "std", "preset": "fade"}},
+  {"type": "text", "tier": "ink", "color": INK_A, "at": [0, 105], "text": FR, "words": [{"text": w, "t": round(s('tested', 'french') + 0.07*i, 3)} for i, w in enumerate(FR.split())], "wrap": 600,
+   "why": "two lines ('Le chat était assis' / 'sur le tapis.', wrap 600 px)"},
+  {"type": "text", "tier": "inkS", "at": [0, 262], "text": "translation score 41.8", "in": {"at": "@tested.records+0.25", "dur": "std", "preset": "fade"}},
+  {"type": "text", "tier": "inkS", "at": [0, 314], "text": "a new single-model record", "in": {"at": "@tested.records+0.25", "dur": "std", "preset": "fade"}}],
+  "@named.They-0.3", "S23: S19's sentence, now written in German and French (amber ink: the model writes them) as each is named; the paper's two scores in plain words, 'translation score' (arXiv 1706.03762 abstract: 28.4 BLEU English-German, 41.8 English-French single model) on 'set new records'; each score on two short lines under its sentence"))
 
 # ---------------- attention motes ----------------
 ATT_N = 1200
 # the Transformer: two towers (encoder and decoder), six layers each, the paper's base model (N = 6); the motes that did the attending become it
 def towers(n):
-    pts = []; per = n//12; wd, th, dp, gap = 1.5, 0.28, 1.0, 0.24
-    for tower, cx in enumerate([STACK_C[0] - 0.95, STACK_C[0] + 0.95]):
+    pts = []; per = n//12; wd, th, dp, gap = 1.2, 0.28, 1.0, 0.24
+    for tower, cx in enumerate([STACK_C[0] - 0.8, STACK_C[0] + 0.8]):
         for layer in range(6):
             cy = STACK_C[1] - 2.5*(th + gap) + layer*(th + gap)
             nx, ny, nz = 15, 2, 5
@@ -308,15 +341,34 @@ def towers(n):
 TW = towers(ATT_N)
 attn = {"id": "attn", "count": ATT_N, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.32, "streak": 0.05, "maxStreak": 0.6, "gain": 0.9, "t0": round(s('lookback', 'Before') - 1.0, 2),
   "near": [[0, [0.8, 1.6]]], "near_why": "the camera is 6-11 m away; only a mote that passes within 1.6 m of the lens fades",
-  "start": {"kind": "ball", "center": r3(G(0, -60)), "radius": 0.6, "alpha": 0},
+  "start": {"kind": "ball", "center": r3([PX + 1.6, YT + 0.9, PL_Z + 0.1]), "radius": 0.6, "alpha": 0},
   "phases": [
     {"id": "tf", "at": "@named.Transformer", "mode": "form", "agents": [0, ATT_N], "shape": {"kind": "points", "points": TW, "center": STACK_C}, "order": {"by": "distance", "from": STACK_C},
      "stagger": 0.9, "arrive": 0.45, "sway": 0.02, "swayRate": 0.3, "alpha": 1, "fade": 0.6,
-     "why": "S24 'the Transformer was born': motes leave the glass where the attention was drawn and gather into it beside the window (form: a stated fact), two towers of six layers, the paper's encoder and decoder"},
+     "why": "S24 'the Transformer was born': motes leave the paper, where attention was drawn, and gather into it on the desk beside it (form: a stated fact), two towers of six layers, the paper's encoder and decoder"},
   ],
   "why": "The motes of the first Transformer: they leave the glass, where attention was drawn as arcs, and form the two towers (round 6: the sentence-scale streams are now arcs in the glass's plane)."}
 attn['flock'] = river['flock']
 world['populations'].append(attn)
+
+# dust in the lamp's light: the room's ambient layer (motion-graphics-explainer s2: three motion layers in every shot). Points on a
+# Halton grid (even, not random) in the beam right of the sheet, so no mote crosses a written word; each drifts slowly about its place.
+def halton(i, b):
+    f, r = 1.0, 0.0
+    while i > 0: f /= b; r += f*(i % b); i //= b
+    return r
+DUST_N = 70
+DUSTP = [[round(PX + 2.35 + 2.25*halton(i + 1, 2), 3), round(3.0 + 3.2*halton(i + 1, 3), 3), round(PL_Z + 0.5 + 2.5*halton(i + 1, 5), 3)] for i in range(DUST_N)]
+dust = {"id": "dust", "count": DUST_N, "color": "#e9cfa4", "hot": "#f3dfbb", "size": 0.06, "streak": 0.0, "maxStreak": 0.05, "gain": 0.28, "t0": round(LT['begin']['start'], 2),
+  "near": [[0, [0.6, 1.2]]], "start": {"kind": "ball", "center": r3([PX + 3.6, 5.2, PL_Z + 1.7]), "radius": 1.2, "alpha": 0},
+  "phases": [{"id": "hang", "at": CUT3, "mode": "form", "agents": [0, DUST_N], "shape": {"kind": "points", "points": DUSTP, "center": r3([PX + 3.6, 5.2, PL_Z + 1.7])},
+              "stagger": 0.0, "arrive": 2.0, "sway": 0.12, "swayRate": 0.08, "alpha": 1, "fade": 2.0,
+              "why": "dust hanging in the lamp's beam, drifting 12 cm about its place at a slow rate: the room is alive while the words are read (it settles before the camera arrives)"},
+             {"id": "settle", "at": "@inside:end", "mode": "form", "keep": True, "agents": {"phase": "hang"}, "shape": {"kind": "ball", "center": [0, 0, 0], "radius": 1}, "alpha": 0, "fade": 0.8,
+              "why": "outside, the dust is not seen"}],
+  "why": "the room's ambient life: faint dust in the lamp light over the desk, right of the paper (round 7 stills: 160 bright motes up to the ceiling read as snow; now 70, faint, only in the lit air under the lamp) (x from 2.35 m right of its centre: the words end 1.9 m right of it)"}
+dust['flock'] = river['flock']
+world['populations'].append(dust)
 
 # the corpus: cream motes (text people wrote) stream into the Transformer from windows up and down the avenue on 'learn from vast collections of text'
 CORP_N = 2400
@@ -327,9 +379,11 @@ for k in range(16):
     csrc.append([round(x, 1), round(8.0 + 9.0*((k*0.382) % 1.0), 1), side*20.5])
 cpaths = []
 for k, sp in enumerate(csrc):
-    tgt = add(STACK_C, [(-1.6 if sp[0] < STACK_C[0] else 1.6), 1.2 - 2.4*((k*0.618) % 1.0), 0.0])
-    mid = [(sp[0] + tgt[0])/2, max(sp[1], tgt[1]) + 10.0, (sp[2] + tgt[2])/2]
-    cpaths.append({"points": [r1(sp), r1(mid), r3(tgt)], "share": 1, "why": "a window on the avenue: text people wrote, carried to the model"})
+    tgt = add(STACK_C, [(-1.5 if k % 2 else 1.5), 1.2 - 2.4*((k*0.618) % 1.0), 0.0])
+    ent = [X17 + 0.8 + 2.0*((k*0.618) % 1.0), 6.6 + 1.0*((k*0.382) % 1.0), GLASS_Z - 0.3]   # in through the upper right of the 2017 window (golden-ratio spacing: even, not random)
+    outp = [ent[0], ent[1] + 2.0, GLASS_Z + 6.0]
+    mid = [(sp[0] + outp[0])/2, max(sp[1], outp[1]) + 10.0, (sp[2] + outp[2])/2]
+    cpaths.append({"points": [r1(sp), r1(mid), r3(outp), r3(ent), r3(tgt)], "share": 1, "why": "a window on the avenue: text people wrote, carried in through the 2017 window to the model on the desk"})
 corpus = {"id": "corpus", "count": CORP_N, "color": "#e3c48e", "hot": "#efd9ae", "size": 0.45, "streak": 0.1, "maxStreak": 2.0, "gain": 0.6, "t0": round(s('named', 'learn') - 1.0, 2),
   "near": [[0, [1.0, 2.5]]], "start": {"kind": "ball", "center": [X17, 10, 0], "radius": 1, "alpha": 0},
   "phases": [{"id": "feed", "at": "@named.learn", "mode": "stream", "agents": [0, CORP_N], "paths": cpaths, "lanes": 7, "radius": 0.25, "speed": 22.0, "slow": {"last": 6.0, "speed": 3.0},
@@ -349,60 +403,51 @@ win['coldGain'] = win['coldGain'] + [["@begin.trail", 4.0], ["@begin.seventeen",
 win['coldLit'] = win['coldLit'] + [["@begin.trail", 0.75], ["@begin.seventeen", 0, "inout"]]
 world['fog']['density'] = world['fog']['density'] + [["@begin.trail", 0.00024], ["@begin.Attention", 0.0009, "inout"]]
 world['fog']['density_why'] += "; low over the avenue (act 3) the haze returns, so the far end of the river fades into the distance (depth)"
-
 # ---------------- camera ----------------
 cam = world['camera']; pos, tgt = cam['pos'], cam['target']
 def key(lst, t, v, e=None, *extra): lst.append([t, r1(v) if max(abs(x) for x in v) > 50 else r3(v)] + ([e] if e else []) + list(extra))
-# S18 (round 4, soft): acts are joined by a cut on the paragraph break, each act one continuous shot. From the widest frame to
-# the 2017 window is about 2.8 km; one move in the 6.5 s before the paper is named would cross 1.4 times its depth per second.
-# So: cut after 'minds' to low over the river near 2019, looking west along it to the 2017 building (the trail), and come down the
-# trail to the paper on the desk in one orbit-dolly about the paper (227 m to 5.9 m, under 0.8 of its depth per second), arriving as
-# 'People had long hoped' begins; the title is in reading size while 'Attention Is All You Need' is said (5 m out).
-PAPp = [PAPER[0], PAPER[1] + 0.1, GLASS_Z + 4.3]      # 4.3 m from the glass: the paper's title reads at 68 px
-W17p, W17t = [X17, WIN_Y + 0.4, GLASS_Z + CAM_D], [X17, WIN_Y, GLASS_Z]
-CUT3 = "@minds:end+0.4"
-# round 6 (review: a hard cut from the aerial city to a low street, nothing shared): the first frame of act 3 looks down on the
-# lit avenue and the river from 70 m, like act 2's last frame looks down on the city, and the sky comes into view only as the camera
-# comes down the trail
-R3 = add(PAPER, [XY(2018.8) - PAPER[0], 70.0, 30.0])
+# S18: a cut on the paragraph break to high over the river near 2019, looking west along it to the 2017 building (the trail); one
+# orbit-dolly about the paper's title (glide: even speed in its middle) comes down the trail, through the 2017 window and into the
+# room, landing 7 m from the paper as 'Attention Is All You Need' ends, so the title is read on the page as it is named.
+R3 = [XY(2018.8), 76.76, 7.9]
+IN_T = [PX, PAPER[1] + 0.15, PL_Z + 7.0]
 key(pos, CUT3, R3, "hold"); key(tgt, CUT3, PAPER, "hold")
-key(pos, "@hope.People", PAPp, "sine", "dolly", r3(PAPER)); key(tgt, "@hope.People", PAPER, "sine")
-# reading the glass: the camera holds with a slow push (0.3 m per beat) so the frame is never frozen
-key(pos, "@hope.understand-0.3", W17p, "sine", "dolly"); key(tgt, "@hope.understand-0.3", W17t, "sine")
-key(pos, "@predict.learn-0.5", add(W17p, [0, 0, -0.6]), "sine"); key(tgt, "@predict.learn-0.5", W17t, "sine")
-key(pos, "@team.team", add(W17p, [0, 0, -0.9]), "sine"); key(tgt, "@team.team", W17t, "sine")
-# S21: the paper comes back into focus (the rack focus does the work; the camera keeps its slow push)
-key(pos, "@team.attention:end", add(W17p, [0, 0, -1.2]), "sine"); key(tgt, "@team.attention:end", W17t, "sine")
-# S22: back to the glass, a little closer than before (the sentence is the subject: 6.5 m)
-ATp, ATt = [X17, WIN_Y + 0.35, GLASS_Z + 6.5], [X17, WIN_Y + 0.15, GLASS_Z]
-# round 6 (review: a near-freeze from 'Try it' to 'led you there'): one slow move per idea, all one way. The camera trucks right, the
-# way the sentences are read, while it looks at the glass, so the room 1.6 m behind the glass slides against the window (parallax,
-# about 30 px over the example): 'look back' and its arcs, then the viewer's guess, then why 'dock', then the changed word.
-key(pos, "@lookback.Before", add(ATp, [-0.45, 0, 0]), "sine"); key(tgt, "@lookback.Before", ATt, "sine")
-key(pos, "@tryit.Try", add(ATp, [-0.15, 0, -0.3]), "sine"); key(tgt, "@tryit.Try", ATt, "sine")
-key(pos, "@dock.The", add(ATp, [0.1, 0, -0.45]), "sine"); key(tgt, "@dock.The", ATt, "sine")
-key(pos, "@horse.Change", add(ATp, [0.3, 0, -0.6]), "sine"); key(tgt, "@horse.Change", ATt, "sine")
-key(pos, "@horse.post:end", add(ATp, [0.4, 0, -0.65]), "sine"); key(tgt, "@horse.post:end", ATt, "sine")
-key(pos, "@tested.Tested", W17p, "sine"); key(tgt, "@tested.Tested", W17t, "sine")
-key(pos, "@tested.records", add(W17p, [0, 0, -0.3]), "sine"); key(tgt, "@tested.records", W17t, "sine")
-# S24-S25: back and to the right, so the window and the Transformer beside it share the frame (11 m from the glass)
-# round 6 (review note 8: the right tower ran off the frame's right edge): 12.5 m from the glass and 3.3 m right of the window's centre,
-# so the window's left edge stands 160 px in from the left and the right tower ends at about 1750 px, inside action-safe (1786)
-TWOp, TWOt = [X17 + 3.3, WIN_Y + 0.9, GLASS_Z + 12.5], [X17 + 3.3, WIN_Y + 0.3, GLASS_Z]
-key(pos, "@named.They-0.2", add(W17p, [0, 0, -0.3]), "sine"); key(tgt, "@named.They-0.2", W17t, "sine")   # held until the translations have gone (the text check found them shrinking to 45 px when the step back began on 'records')
-key(pos, "@named.learn", TWOp, "sine", "dolly"); key(tgt, "@named.learn", TWOt, "sine")     # 2.1 s, as 'They called it the Transformer, and it could learn' is said
-key(pos, "@tee.The-0.4", add(TWOp, [0, 0, -0.5]), "sine"); key(tgt, "@tee.The-0.4", TWOt, "sine")
-key(pos, "@tee.Transformer:end+0.4", add(TWOp, [0, 0, -0.8]), "sine"); key(tgt, "@tee.Transformer:end+0.4", TWOt, "sine")
-cam['why'] += (" Act 3: a cut on the paragraph break to low over the river near 2019, looking west along it to 2017 (the trail); it comes down the trail "
-  "to the paper on the desk as it is named (L18); it reads the glass with a slow push, refocuses on it when its authors are named (L21), "
-  "comes back to the glass for attention (L22, N29) and the translations (N30), then steps back so the Transformer forming beside the window shares the frame (L23, N32).")
+key(pos, "@begin.Need:end", IN_T, "glide", "dolly", r3(PAPER)); key(tgt, "@begin.Need:end", PAPER, "glide")
+key(pos, "@hope.People", add(IN_T, [0, 0, -0.25]), "sine"); key(tgt, "@hope.People", PAPER, "sine")
+# reading the pages: one slow eased move per idea. Each page is read from 6.0 m with the writing line a little below the frame's centre,
+# and the camera eases 0.3-0.4 m closer while the idea is said, so the frame is never frozen and the move ends as the idea does.
+def PG(D): return [PX, YT + 0.35, PL_Z + D]
+PGt = [PX, YT + 0.2, PL_Z]   # the writing line a little below the frame's centre, the sheet's top edge near the frame's top
+TT = [PX, PAPER[1] + 0.15, PL_Z + 6.6]
+key(pos, "@hope.understand", PG(6.0), "sine"); key(tgt, "@hope.understand", PGt, "sine")
+key(pos, "@hope:end", PG(5.6), "sine"); key(tgt, "@hope:end", PGt, "sine")
+key(pos, "@predict.One+0.9", PG(6.0), "sine"); key(tgt, "@predict.One+0.9", PGt, "sine")   # a small step back while page 1 lifts
+key(pos, "@predict.word:end", PG(5.6), "sine"); key(tgt, "@predict.word:end", PGt, "sine")
+key(pos, "@team.design", TT, "sine"); key(tgt, "@team.design", PAPER, "sine")              # up to the title as the title page comes back
+key(pos, "@team:end", add(TT, [0, 0, -0.35]), "sine"); key(tgt, "@team:end", PAPER, "sine")
+key(pos, "@lookback.Before+0.6", PG(6.0), "sine"); key(tgt, "@lookback.Before+0.6", PGt, "sine")
+key(pos, "@lookback.most:end", PG(5.6), "sine"); key(tgt, "@lookback.most:end", PGt, "sine")
+key(pos, "@tryit.Try+0.9", PG(6.0), "sine"); key(tgt, "@tryit.Try+0.9", PGt, "sine")
+key(pos, "@dock.boat", PG(5.8), "sine"); key(tgt, "@dock.boat", PGt, "sine")
+key(pos, "@horse.post:end", PG(5.5), "sine"); key(tgt, "@horse.post:end", PGt, "sine")
+key(pos, "@tested.Tested+0.9", PG(6.0), "sine"); key(tgt, "@tested.Tested+0.9", PGt, "sine")
+key(pos, "@tested:end", PG(5.65), "sine"); key(tgt, "@tested:end", PGt, "sine")
+key(pos, "@named.They-0.2", PG(5.6), "sine"); key(tgt, "@named.They-0.2", PGt, "sine")
+# S24: the camera steps back and to the right as the name is said, so the Transformer forming on the desk beside the paper shares the frame
+ROOMW = [PX + 2.0, YT + 0.3, PL_Z + 8.0]; ROOMWt = [PX + 2.0, 4.0, PL_Z]   # aimed low enough that the desk under the towers and their label are in the frame
+key(pos, "@named.learn", ROOMW, "sine"); key(tgt, "@named.learn", ROOMWt, "sine")
+key(pos, "@inside.That", add(ROOMW, [0, 0, -0.3]), "sine"); key(tgt, "@inside.That", ROOMWt, "sine")
+# S25: back out through the window to the street, 10 m from the glass, where the name of today's model is written on it
+TWOp, TWOt = [X17 - 0.5, WIN_Y + 0.6, GLASS_Z + 10.0], [X17 - 0.2, WIN_Y - 0.3, GLASS_Z]
+key(pos, "@inside:end", TWOp, "sine"); key(tgt, "@inside:end", TWOt, "sine")
+key(pos, "@tee.Transformer:end+0.4", add(TWOp, [0, 0, -0.5]), "sine"); key(tgt, "@tee.Transformer:end+0.4", TWOt, "sine")
+cam['why'] += (" Act 3: a cut on the paragraph break to high over the river near 2019, looking west along it to 2017 (the trail); one move comes down the trail, "
+  "through the 2017 window and into the lamp-lit room, landing on the paper as its title is said (L18); each idea is read on its own page with one slow push, "
+  "the title page coming back for the team (L21); it steps back so the Transformer forming on the desk shares the frame (L23), then backs out through the window to the street for the name (N32).")
 
-# the year we are flying over: one counter at the top of the frame, its value keyed with the same times and easings as the camera's
-# x, so it is the year at the camera's place on the river (111 m per year), counting back from today to 2017
 # the trail leads back: one counter at the top of the frame counts from today (2026, where act 2 ended) to 2017 while the camera
 # comes down the trail, keyed to the camera's distance from the paper on a log scale (the scale the descent itself moves on), so
 # the count slows as the camera slows and reaches 2017 as 'twenty seventeen' is said (round 5 review: it began at 2019, the camera's place on the river, which the viewer had no way to know)
-import camsim
 Pc, _ = camsim.track(pos)
 t0c, t1c = camsim.resolve(CUT3), camsim.resolve("@begin.seventeen")   # 2017 is reached as the year is said
 d0, d1 = dist(R3, PAPER), dist(Pc(t1c), PAPER)
@@ -410,33 +455,48 @@ def yr_d(t): return round(2017 + 9.0*max(0.0, math.log(max(dist(Pc(t), PAPER), d
 yk = [[0, 2026], [CUT3, 2026, "hold"]] + [[round(t0c + (t1c - t0c)*i/16, 3), yr_d(t0c + (t1c - t0c)*i/16), "linear"] for i in range(1, 17)]
 kids.append({"type": "counter", "id": "yearc", "tier": "title", "at": [960, 190], "format": {"style": "year"},
   "tracks": {"value": yk},
-  "in": {"at": CUT3, "dur": "quick", "preset": "fade"}, "out": {"at": "@begin.Attention+0.5", "dur": "std"},
+  "in": {"at": CUT3, "dur": "quick", "preset": "fade"}, "out": {"at": "@begin.seventeen+0.5", "dur": "quick"},
   "why": "S18: the trail leads back from today: the year counts down from 2026 to 2017 with the camera's descent to the 2017 window (sampled every sixteenth of the move)"})
 # S24: 'Transformer' on the glass; S25: the T in ChatGPT
 REF2 = 12.5   # the glass words of S24-S25 are sized for the camera's distance in that shot (TWOp, 12.5 m)
 ct1, ct2 = tw("ChatGP", 104), tw("T", 104)
 x0 = -(ct1 + ct2)/2
 # 'Transformer' leaves as the sentence about today ends, so it is gone (quick, 0.5 s) before 'ChatGP' is written on "The":
-# leaving 0.3 s before "The", the two names overlapped on the glass (round 5 review, 117.5 s)
-kids.append(gpin("tfname", (0, -95*REF2/REF2), [{"type": "text", "tier": "amber", "at": [0, 0], "text": "Transformer", "words": [{"text": "Transformer", "t": round(s('named', 'transformer'), 3)}], "wrap": 900, "backing": BACK}],
-  "@inside:end", "S24: the model's name, as it is said, in amber (it is the token machine)", ref=REF2))
+# L21: the team's one idea: an amber wash over 'Attention' in the paper's title, like a highlighter, as 'attention' is said (title page)
+_hl = plate_pt(810.2, 282, 0.065)    # 'Attention' in the title (Liberation Serif Bold 58 at px 692-928, 261-303 on the render)
+_k = PM*FP                            # screen px per render px at the reading distance
+kids.append({"type": "pin", "id": "attn_hl", "at3d": ride("title", _hl), "scaleWithDepth": REFP,
+  "in": {"at": "@team.attention", "dur": "std", "preset": "fade"}, "out": {"at": "@lookback.Before", "dur": "quick"},
+  "pinned": [{"type": "rect", "box": [round(-251*_k/2, 1), round(-62*_k/2, 1), round(251*_k, 1), round(62*_k, 1)], "radius": 24, "fill": WASH, "shadow": ["rgba(242,166,74,0.35)", 22, 0]}],
+  "why": "L21: 'a new design around one idea, attention': the word in the paper's own title is marked in the token colour as it is said; it lifts away with the title page"})
+# S24: the name, written in amber ink on the sheet under the pages as it is said (sized for the step back to 8 m)
+kids.append(ppin("tfname", "base", (0, 0), [wash(round(-tw('Transformer')/2, 1), tw('Transformer'), round(s('named', 'transformer'), 3)),
+  {"type": "text", "tier": "ink", "color": INK_A, "at": [0, 0], "text": "Transformer", "words": [{"text": "Transformer", "t": round(s('named', 'transformer'), 3)}], "wrap": 900}],
+  "@inside.That+0.3", "S24: the model's name, as it is said, in amber ink (it is the token machine)", ref=8.0))
+# S25: the T in ChatGPT, on the 2017 window's glass, seen from the street
+REF2 = 10.0   # the camera is 10 m from the glass in this shot
+def G(px, py, ref): f = Fpx/ref; return [round(X17 + px/f, 3), round(WIN_Y - py/f, 3), round(GLASS_Z + 0.1, 3)]
+BACK = {"fill": "rgba(6,8,14,0.78)", "pad": [30, 16], "feather": 22}   # the room behind the glass is bright where the lamp falls
+def gpin(id, at_px, children, t_out, why, ref):
+    return {"type": "pin", "id": id, "at3d": G(at_px[0], at_px[1], ref), "scaleWithDepth": ref, "out": {"at": t_out, "dur": "quick"}, "pinned": children,
+            "why": why + " (written on the 2017 window's glass)"}
+ct1, ct2 = tw("ChatGP", 104), tw("T", 104)
+x0 = -(ct1 + ct2)/2
 kids.append(gpin("gpt", (x0, -40), [
   {"type": "text", "tier": "titleL", "at": [0, 0], "text": "ChatGP", "words": [{"text": "ChatGP", "t": round(s('tee', 'the'), 3)}], "wrap": 1400, "backing": BACK},
   {"type": "text", "tier": "titleAmberL", "at": [round(ct1, 1), 0], "text": "T", "words": [{"text": "T", "t": round(s('tee', 't'), 3)}], "wrap": 300}],
-  "@series.In-0.3", "S25: 'the T in ChatGPT': the name, with its T in the token colour", ref=REF2))
+  "@series.In-0.3", "S25: 'the T in ChatGPT': the name, with its T in the token colour", REF2))
 g1 = "Generative Pre-trained"
-# two centred lines inside the glass: on one line the three words ran past the window's frame and out of title-safe (text check);
-# 'Transformer' is the word the narration lands on, so it takes the reading size in amber, under the source-sized expansion
 kids.append(gpin("gptx", (0, 60), [
   {"type": "text", "tier": "source", "at": [0, 0], "text": g1, "style": {"align": "center"}, "in": {"at": "@tee.stands", "dur": "std", "preset": "fade"}},
   {"type": "text", "tier": "amber", "at": [0, 85], "text": "Transformer", "style": {"align": "center"}, "in": {"at": "@tee.Transformer", "dur": "std", "preset": "fade"}}],
-  "@series.In-0.3", "S25: what GPT stands for; 'Transformer' in amber as it is said", ref=REF2))
+  "@series.In-0.3", "S25: what GPT stands for; 'Transformer' in amber as it is said", REF2))
+kids.append({"type": "pin", "id": "towers", "at3d": [STACK_C[0], round(STACK_C[1] - 1.8, 3), STACK_C[2]],   # 0.34 m under the towers' lowest layer, so no mote crosses the words
+  "in": {"at": "@named.Transformer+1.0", "dur": "std", "preset": "fade"}, "out": {"at": "@inside.That", "dur": "quick"},
+  "pinned": [{"type": "text", "tier": "inkS", "at": [0, 0], "text": "two stacks of six layers,", "style": {"align": "center"}},
+             {"type": "text", "tier": "inkS", "at": [0, 56], "text": "as in the 2017 paper", "style": {"align": "center"}}],
+  "why": "S24: says what the two towers are: the paper's encoder and decoder are each a stack of N = 6 identical layers (section 3.1), drawn as six layers of motes each; on the desk under the towers, in ink, once they have formed"})
 
-kids.append({"type": "pin", "id": "towers", "at3d": [STACK_C[0], round(STACK_C[1] - 2.5*(0.28 + 0.24) - 0.6, 3), STACK_C[2]],
-  "in": {"at": "@named.Transformer+1.0", "dur": "std", "preset": "fade"}, "out": {"at": "@series.In-0.3", "dur": "quick"},
-  "pinned": [{"type": "text", "tier": "source", "at": [0, 34], "text": "two stacks of six layers, as in the 2017 paper", "wrap": 560,
-              "words": [{"text": w, "t": -1e9} for w in "two stacks of six layers, as in the 2017 paper".split()], "style": {"align": "center"}, "backing": BACK}],
-  "why": "S24: says what the two towers are (round 5 review, note 8: rows of motes with no stated meaning): the paper's encoder and decoder are each a stack of N = 6 identical layers (section 3.1), drawn as six layers of motes each; under the towers, once they have formed"})
 a3 = {"type": "group", "id": "a3", "chapter": "Origin", "time": ["@minds:end", "@tee:end+0.6"], "children": kids,
   "why": "Act 3 words: the year markers, then what is written on the 2017 window's glass (cream: people's text; amber: what the model writes)."}
 json.dump(world, open(ROOT + 'units/world.json', 'w'), indent=1)

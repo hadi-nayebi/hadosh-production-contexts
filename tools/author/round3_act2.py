@@ -45,13 +45,17 @@ def wt(line, word, n=1, end=False):
 # one frame the camera holds still and the eye moves from window to window as each job is written.
 HERO_X, HERO_W, HERO_H = 775.0, 46.0, 26.0
 GLASS_Z = -20.5
-WINS = [(771.05, 10.6), (778.95, 10.6), (771.05, 6.0), (778.95, 6.0)]   # window centres (facade.py holes at 19.05 / 26.95 m from the left edge, y 6.0 and 10.6)
+# Round 7 (review r6, blocker 2: "a 2 x 2 grid of text cards on a flat facade"): the four shops stand in one row along the street, and
+# the camera walks from one to the next, so each job has the frame to itself while it is named. The narration now pauses between the
+# jobs (take_pace_v4.py: 1.3 s after 'answer' and 'summary', a 0.8 s breath at 'text;'), and each walk takes 1.6-1.8 s: 6.2 m at 8.5 m
+# from the glass peaks under 0.8 of its distance per second.
+WINS = [(765.7, 6.0), (771.9, 6.0), (778.1, 6.0), (784.3, 6.0)]   # window centres (facade.py holes at 13.7, 19.9, 26.1, 32.3 m from the left edge, y 6.0)
 WIN = [x for x, y in WINS]
-SWIN, HWIN = 7.0, 3.8                     # shop windows 7 x 3.8 m, 0.9 m of stone between columns, 0.8 m between rows
+SWIN, HWIN = 5.4, 3.8                     # shop windows 5.4 x 3.8 m, 0.8 m of stone between them (6.2 m apart)
 WIN_Y = 6.0
-GRID = [HERO_X, 8.3, -20.5]               # centre of the 2 x 2 block
-ROOM_Z = GLASS_Z - 1.6                     # rooms 1.6 m behind the glass: from the camera's 7.8 m the hole shows 7.3 m of room, inside one 7.5 m plate
-CAM_D = 12.9                              # camera distance from the glass: the block (14.9 x 8.4 m) fills 89% of the frame's width and height; each window is 805 x 437 px
+GRID = [HERO_X, WIN_Y, -20.5]             # centre of the row
+ROOM_Z = GLASS_Z - 1.2                     # rooms 1.2 m behind the glass, side by side (6.2 m each, one per shop): from 8.5 m the hole shows 6.2 m of room
+CAM_D = 8.5                               # camera distance from the glass: a window (5.4 x 3.8 m) is 942 x 663 px, 49% of the frame's width and 61% of its height
 city = world['city']
 city['hero'] = [
     {"x": HERO_X, "z": -41.0, "w": HERO_W, "d": 30.0, "h": HERO_H, "plain": True, "why": "the hero building; its street face is set back to z -26 so the rooms can stand between it and the window plate"},
@@ -67,12 +71,19 @@ city['lights']['inset_why'] = "the avenue's lamps stand 16 m in from each kerb (
 plates = []
 plates.append({"id": "facade", "asset": "hero_facade", "at": [HERO_X, HERO_H/2, GLASS_Z], "size": [HERO_W, HERO_H], "gain": 1.0, "alphaTest": 0.5,
   "why": "the hero facade: dark wall, upper windows on the city's own 3.0 x 3.4 m window grid (same as every building), four large shop windows cut out"})
-rooms = ["room_search", "room_voice", "room_document", "room_language"]
+rooms = ["room_search_row", "room_voice_row", "room_document_row", "room_language_row"]
 for k, ((x, y), a) in enumerate(zip(WINS, rooms)):
-    plates.append({"id": "room%d" % (k+1), "asset": a, "at": [x, y, ROOM_Z - 0.02*k], "size": [8.4, 4.9], "gain": 0.9,
-      "why": "the room behind window %d, out of focus behind the glass (depth of field), lamp-lit: a person is at work there; 0.7 m wider than the glass each side so no edge shows through it from 12.9 m" % (k+1)})
+    plates.append({"id": "room%d" % (k+1), "asset": a, "at": [x, y, ROOM_Z], "size": [6.2, 4.9], "gain": 0.9,
+      "why": "the room behind shop %d, out of focus behind the glass (depth of field), lamp-lit: a person is at work there; the middle 6.2 m of the room render, so the four shops stand side by side and, while the camera walks, the next shop's room shows at the edge of the glass" % (k+1)})
     plates.append({"id": "frame%d" % (k+1), "asset": "window_frame_shop", "at": [x, y, GLASS_Z + 0.05], "size": [SWIN, HWIN], "gain": 1.0, "alphaTest": 0.5,
       "why": "a shop window's frame, one pane with no transom (round 6: a transom bar ran between the two lines of each question): the glass is a surface the words are written on"})
+# round 7 (B3): the sky over the old industrial district glows cold blue while 'run a factory' is said, so the factories read at 2 km
+# as a lit district, the way a powered town lights the haze above it. Additive light (it brightens, never covers), facing the
+# avenue camera (yaw 76 deg), its horizon line on the district's roofs (16 m); it fades as the token stream takes over the story.
+plates.append({"id": "factory_glow", "asset": "glow_cold", "at": [-1150, 142, -520], "size": [1500, 450], "yaw": 76.4, "blend": "add",
+  "depthWrite": False, "alphaTest": 0.0, "fog": False, "gain": 1.0,
+  "opacity": [[0, 0], ["@power.run", 0], ["@power.factory:end", 0.55, "inout"], ["@stream.Tokens+1.0", 0.55], ["@stream.stream:end", 0, "inout"]],
+  "why": "the sky glow of a powered district: shows where the current 'runs a factory' (cold blue = the industrial past)"})
 world['plates'] = plates
 
 # ---------------- the work streams ----------------
@@ -100,13 +111,13 @@ for k, end in enumerate(ends):
     # hero streams use the four sources nearest the street (west-front corner), so they do not cross the others
     src = srcs[[0, 1, 6, 7][k]] if k < 4 else srcs[k]
     if k < 4:
-        side = -1 if k % 2 == 0 else 1          # left column enters from the left, right column from the right: the block's middle stays clear
-        xo = end[0] + side*5.5
+        side = -1                               # round 7: every stream comes down on the stone pier to its window's left and runs in along the sill, so walking left to right the stream is met before the words
+        xo = end[0] + side*(SWIN/2 + 0.4)
         # over the roofs to a point 120 m above the block's outer edge, then straight down past the facade 2 m outside the window
         # frames (so they fall through the frame after the cut, beside the windows, never across them), then in along the sill line.
         # The point at 120 m makes the stream vertical by 70 m, so the bend never swings out toward the camera.
         pts = [src, [src[0] + (end[0]-src[0])*0.12, src[1]*0.62, src[2] + (end[2]-src[2])*0.12], [xo, 120.0, GLASS_Z + 2.0], [xo, 70.0, GLASS_Z + 2.0],
-               [xo, end[1], GLASS_Z + 2.0], [end[0] + side*1.5, end[1], GLASS_Z + 0.6], end]
+               [xo, end[1], GLASS_Z + 1.2], [end[0] + side*1.5, end[1], GLASS_Z + 0.5], end]
     else:
         pts = [src, [src[0] + (end[0]-src[0])*0.12, src[1]*0.62, src[2] + (end[2]-src[2])*0.12], [src[0] + (end[0]-src[0])*0.75, end[1] + 45, src[2] + (end[2]-src[2])*0.75], end]
     paths.append({"points": [r1(p) for p in pts], "share": 7 if k < 4 else 1, "why": why_end[k]})
@@ -128,7 +139,7 @@ for _ in range(60):
     else: hi = mid
 SPEED = round(hi, 1)
 work = {"id": "work", "at": "@where.So", "mode": "stream", "agents": [0, 6000], "order": {"by": "axis", "axis": [0, -1, 0]}, "paths": paths,
-  "lanes": 19, "radius": 2.2, "widthAlong": [[0, 1], [0.85, 1], [1, 0.45]], "speed": SPEED, "transit": round(T_ARRIVE - T_START, 3), "transit_why": "every stream takes the same %.2f s from the month to its window, so the month drains evenly from its lowest layer up (a level floor rising), from the question 'so where does it all go?' until the first tokens reach the first window as 'a search' is spoken" % (T_ARRIVE - T_START), "slow": SLOW, "slow_why": "work arriving: a stream runs fast through the sky and eases down to 8 m/s over its last 80 m, so the last stretch past the facade takes about two seconds and each token is seen going in (the motes close up as they slow, like traffic, so the ribbon thickens at the glass)", "loop": True, "edge": 0.005, "edge_why": "motes fade in and out over the first and last 2.5 m of a stream (0.5% of its length), so they are seen going in through the glass", "arrive": 0.12, "arrive_why": "a mote follows its lane closely (0.12 s spring), so a stream stays laminar through its bends", "alpha": 1,
+  "lanes": 19, "radius": 1.2, "radius_why": "1.2 m: a stream falling on a 0.8 m pier, seen from 8.5 m, stays off the glass beside it", "widthAlong": [[0, 1], [0.85, 1], [1, 0.45]], "speed": SPEED, "transit": round(T_ARRIVE - T_START, 3), "transit_why": "every stream takes the same %.2f s from the month to its window, so the month drains evenly from its lowest layer up (a level floor rising), from the question 'so where does it all go?' until the first tokens reach the first window as 'a search' is spoken" % (T_ARRIVE - T_START), "slow": SLOW, "slow_why": "work arriving: a stream runs fast through the sky and eases down to 8 m/s over its last 80 m, so the last stretch past the facade takes about two seconds and each token is seen going in (the motes close up as they slow, like traffic, so the ribbon thickens at the glass)", "loop": True, "edge": 0.005, "edge_why": "motes fade in and out over the first and last 2.5 m of a stream (0.5% of its length), so they are seen going in through the glass", "arrive": 0.12, "arrive_why": "a mote follows its lane closely (0.12 s spring), so a stream stays laminar through its bends", "alpha": 1,
   "tint": 0, "tintFade": 0.6,
   "share_why": "the four streams the camera follows into the windows carry 7 parts each and the twenty others 1 part, so a stream seen from 8 m is dense enough to read as a flow; seen from the sky all 24 read as threads", "speed_why": "one speed profile for every stream (%.0f m/s in the sky): the first tokens reach the first window as 'a search' is spoken (path 1 is %.0f m, from 'and' at %.2f s to %.2f s)" % (SPEED, L1, T_START, T_ARRIVE),
   "widthAlong_why": "each stream narrows to 45% as it enters a window: the same density through a smaller opening",
@@ -157,21 +168,19 @@ win['wave'] = {"center": [HERO_X, GLASS_Z], "radius": [[0, 0], ["@power.light", 
   "why": "S14: 'one current could light a room': from the street the camera leaves, a wave of lit rooms spreads slowly across the whole city (2.6 km, from 'light' to the end of 'many kinds of work'): one current, every room"}
 win['gain'] = [[0, 0.55], ["@stream.Tokens", 0.55], ["@stream.work:end", 0.8, "inout"], ["@minds.If", 0.8], ["@minds.hands:end", 0.45, "inout"]]
 win['gain_why'] = "brighter while the tokens' 'many kinds of work' is said; dimmed for the last line of the act so the two eras can be lit in turn"
-win['coldGain'] = [[0, 1], ["@power.run", 1], ["@power.factory:end", 2.5, "inout"], ["@stream.Tokens", 2.5], ["@stream.stream:end", 1, "inout"], ["@minds.strength", 1], ["@minds.hands:end", 4.0, "inout"], ["@minds.reach", 4.0], ["@minds.minds:end", 1.4, "inout"]]
-win['coldGain_why'] = "the old industrial district (north-west, cold blue) is where the current 'ran a factory': it glows on 'run a factory', rests, and lights fully on 'the strength of our hands' before it gives way to the minds"
+win['coldGain'] = [[0, 1], ["@power.run", 1], ["@power.factory:end", 3.5, "inout"], ["@stream.Tokens", 3.5], ["@stream.stream:end", 1, "inout"], ["@minds.strength", 1], ["@minds.hands:end", 4.0, "inout"], ["@minds.reach", 4.0], ["@minds.minds:end", 1.4, "inout"]]
+win['coldGain_why'] = "the old industrial district (north-west, cold blue) is where the current 'ran a factory': it glows on 'run a factory' (3.5x: at 2.2 km, the left third of the frame, it has to read through the haze), rests, and lights fully on 'the strength of our hands' before it gives way to the minds"
 city['tint'] = {"color": "#ffb347", "zone": [[0, [1050, -260, 0, 450]], ["@stream.many", [1050, -260, 0, 450]], ["@stream.work:end", [1050, -260, 420, 450], "inout"], ["@minds.reach", [1050, -260, 420, 450]], ["@minds.minds:end+0.6", [1050, -260, 1100, 450], "inout"]],
   "gain": [[0, 0], ["@stream.many", 0], ["@stream.many+0.6", 1, "inout"]],
   "why": "amber windows spread outward from where the token streams went (the sunflower centre, 1050/-260): first on 'many kinds of work' (420 m), then wider on 'the reach of our minds'; a soft disc that grows, so it reads as spreading, not as a box switching on"}
-win['coldLit'] = [[0, 0], ["@power.run", 0], ["@power.factory:end", 0.5, "inout"], ["@minds.strength", 0.5], ["@minds.hands:end", 0.75, "inout"]]
+win['coldLit'] = [[0, 0], ["@power.run", 0], ["@power.factory:end", 0.65, "inout"], ["@minds.strength", 0.65], ["@minds.hands:end", 0.75, "inout"]]
 win['coldLit_why'] = "the old industrial district fills with cold electric light on 'run a factory' and fills further on 'the strength of our hands' (more windows, not only brighter ones), so it reads at 3.5 km"
-world['fog']['density'] = [[0, 0.00062], ["@stream.Tokens", 0.00062], ["@minds.strength", 0.00024, "inout"]]
-world['fog']['density_why'] = "the haze thins for the widest shot of the film (both eras, 4 km apart, in one frame); elsewhere it keeps far blocks quiet"
+world['fog']['density'] = [[0, 0.00062], ["@power.run", 0.00062], ["@power.factory:end+0.5", 0.0004, "inout"], ["@stream.Tokens", 0.0004], ["@minds.strength", 0.00024, "inout"]]
+world['fog']['density_why'] = "the haze thins a little on 'run a factory', so the factory district on the horizon (2.2 km) can be seen lighting, and more for the widest shot of the film (both eras, 4 km apart, in one frame); elsewhere it keeps far blocks quiet"
 
 # ---------------- camera ----------------
 cam = world['camera']
 pos, tgt = cam['pos'], cam['target']
-GP, GT = [GRID[0], GRID[1] + 0.3, GLASS_Z + CAM_D + 0.7], list(GRID)   # 0.7 m further than the words' reference distance: at 12.9 m the top window's words sat 53 px from the top edge (text check, title-safe starts at 54); here they keep 66 px and stay inside title-safe     # the block, straight on, from across the street
-CUp, CUt = [520.0, 190.0, 250.0], [760.0, 10.0, -420.0]     # S14: up and back over the east district; the street's ribbon falls on the right third, the left third stays clear for the words
 WIDEp, WIDEt = [-50.0, 1500.0, 2400.0], [-50.0, 0.0, -600.0]  # S17: the whole city; the camera sits on the midline between the two districts so the old one lands on the left third (past = left) and the new one on the right third
 for nm, p in (("west district", [-1150, 40, -520]), ("east", [1300, 60, -400]), ("street", [HERO_X, 10, GLASS_Z])):
     print('WIDE sees', nm, [round(v) for v in project(WIDEp, WIDEt, p)])
@@ -190,17 +199,58 @@ B0 = add(GRID, [0, 22*0.2588, 22*0.9659])
 CUT = "@where.small"  # cut as "a small job" is said (the jobs are seen as they are named); measured on the real take (Dec 15): the first hero tokens cross the new frame's top edge (y 16 m at the facade) at 37.8 s (lower windows) and 38.0 s (upper), so at the cut they are falling into it; at "part" (37.38) the frame stayed empty for 0.4 s
 key(pos, "@where.Each", add(pos[-1][1], [-2, -4, 4]), "sine"); key(tgt, "@where.Each", TA, "sine")
 key(pos, CUT, B0, "hold"); key(tgt, CUT, GRID, "hold")
-key(pos, "@search.comes", GP, "sine", "dolly", r1(GRID)); key(tgt, "@search.comes", GT, "sine")
-key(pos, "@power.became", add(GP, [0, 0, -0.6]), "sine"); key(tgt, "@power.became", GT, "sine")   # held until the window words have gone (they leave on "Electricity"): the text check found them shrinking to 55 px when the pull began at the end of the line before
-# the pull-back for electricity: one orbit-dolly about the block (12.9 m out to 310 m, up and back over the east district) over the
-# 'became a general kind of energy, one current could light a room or run...', ending as 'run' is said (it starts once the window words have left)
-CUp = add(GRID, mul(sub(CUp, GRID), 0.75))
-key(pos, "@power.run", CUp, "sine", "dolly", r1(GRID)); key(tgt, "@power.run", CUt, "sine")
-key(pos, "@stream.Tokens", add(CUp, [-20, 25, 40]), "sine"); key(tgt, "@stream.Tokens", CUt, "sine")
-key(pos, "@minds.strength", WIDEp, "sine", "dolly"); key(tgt, "@minds.strength", WIDEt, "sine")
+# round 7: one shop at a time. In to the first shop as 'a search comes back' is said, then a walk along the street to each next shop in the
+# pause after its job (sine, 1.5-1.6 s for 6.2 m), once the job's last word has been written and read (0.35-0.6 s after the line ends),
+# landing as the next job is named; between walks a slow 0.2-0.25 m push keeps it alive. Each shop's words fade as the walk leaves it
+# (0.35 s into the walk, before they reach the frame edge), so no word is ever cut by the frame; the last shop's stay until 'Electricity'
+P = lambda k: [WINS[k][0], WIN_Y + 0.35, GLASS_Z + CAM_D]
+T = lambda k: [WINS[k][0], WIN_Y, GLASS_Z]
+key(pos, "@search.back+0.1", P(0), "sine", "dolly", r1(T(0))); key(tgt, "@search.back+0.1", T(0), "sine")   # 2.3 s from the cut: arrives as the question finishes typing, under 0.8 of depth per second
+key(pos, "@search.answer:end+0.35", add(P(0), [0, 0, -0.25]), "sine"); key(tgt, "@search.answer:end+0.35", T(0), "sine")
+key(pos, "@voice.voice+0.3", P(1), "sine"); key(tgt, "@voice.voice+0.3", T(1), "sine")
+key(pos, "@voice.text:end+0.45", add(P(1), [0, 0, -0.2]), "sine"); key(tgt, "@voice.text:end+0.45", T(1), "sine")
+key(pos, "@voice.document+0.45", P(2), "sine"); key(tgt, "@voice.document+0.45", T(2), "sine")
+key(pos, "@voice.summary:end+0.6", add(P(2), [0, 0, -0.2]), "sine"); key(tgt, "@voice.summary:end+0.6", T(2), "sine")
+key(pos, "@lang.written+0.2", P(3), "sine"); key(tgt, "@lang.written+0.2", T(3), "sine")
+# round 7 (review B3: the old pull-back ended looking east, so the factory that 'one current could run' was never in frame).
+# Electricity is shown as the avenue: its street lights are the grid, and they run west, out of the lit street, to the old factory
+# district on the horizon. The camera leaves the last shop by flying back along the avenue: it steps out to the avenue's middle
+# (z +6; the avenue is 40 m wide, so the path never enters a block: at 80 m up a straight pull-back passed through one), and rises
+# to 100 m (above the avenue's roofs, so the horizon shows over them) as it travels 236 m east, turning to look back west down the avenue. Distance from the shop grows geometrically (glide:
+# even speed, eased ends, compiler.js), keyed every 0.25 s. It starts once the Spanish sentence is written (0.15 s after the line ends;
+# the words fade on 'Electricity') and lands 1.0 s into 'Tokens' (most of the way there as 'factory' is said). At the end (project(), Dec 15) the street
+# where the jobs were is right of centre (1298, 738), the avenue's lights lead from it west, and the factory district 1.7-2.4 km away
+# lies over the roofs on the horizon (1270-1835, 259-292), where a cold sky glow (plate factory_glow) rises on 'run a factory'; on the way the rooms along the avenue light ('light a room').
+# The view turns from the shop to the west evenly over the whole move.
+sys.path.insert(0, ROOT + 'tools/author'); import camsim
+CUp = [1020.0, 100.0, 6.0]
+_az, _el = math.radians(-97.5), math.radians(-13.0)
+CUt = r1([CUp[0] + 500*math.sin(_az)*math.cos(_el), CUp[1] + 500*math.sin(_el), CUp[2] - 500*math.cos(_az)*math.cos(_el)])
+FLY0 = 0.45   # round 7: the fly-back starts 0.45 s after the last shop's line, so the Spanish line is read at full size (2 s) before the camera leaves (text check: it shrank under 63 px at 54.5 s)
+_ts, _t1 = camsim.resolve("@lang:end+%.2f" % FLY0), camsim.resolve("@stream.Tokens+1.3")   # round 7: lands 0.3 s later, so the later start keeps it under 0.8 of its depth per second
+key(pos, "@lang:end+%.2f" % FLY0, add(P(3), [0, 0, -0.4]), "sine"); key(tgt, "@lang:end+%.2f" % FLY0, T(3), "sine")
+_p0 = add(P(3), [0, 0, -0.4]); _D0 = dist(_p0, T(3)); _D1 = dist(CUp, T(3)); _m = int(round((_t1 - _ts)/0.25))
+for _k in range(1, _m + 1):
+    _e = camsim.EASE['glide'](_k/_m); _D = _D0*(_D1/_D0)**_e
+    _Z = CUp[2] - T(3)[2]; _z = T(3)[2] + _D0 + (_Z - _D0)*math.tanh((_D - _D0)/(_Z - _D0))   # out to the avenue's middle first (eased: tanh), then along it
+    _y = _p0[1] + (CUp[1] - _p0[1])*((_D - _D0)/(_D1 - _D0))**1.5   # the rise comes mostly in the second half, when the camera is far enough that it reads as slow
+    _x = T(3)[0] + math.sqrt(max(0.0, _D*_D - (_z - T(3)[2])**2 - (_y - T(3)[1])**2))   # the rest of the distance along the avenue
+    key(pos, "@lang:end+%.3f" % (FLY0 + (_t1 - _ts)*_k/_m), [_x, _y, _z] if _k < _m else CUp, "linear")
+# the turn west: the view direction is turned evenly (slerp, glide-eased) from the shop to the final view over the same time; the target is keyed every
+# 0.25 s on that direction, as far ahead as the shop is (the depth the viewer sees), so the turn rate stays even
+_P, _T, _ = camsim.camera(world)
+_t0 = _ts
+_d0 = norm(sub(T(3), _P(_t0))); _d1 = norm(sub(CUt, CUp)); _w = math.acos(sum(_d0[i]*_d1[i] for i in range(3)))
+_n = int(round((_t1 - _t0)/0.25))
+for _k in range(1, _n + 1):
+    _tt = _t0 + (_t1 - _t0)*_k/_n; _e = camsim.EASE['glide'](_k/_n)
+    _dir = [(math.sin((1-_e)*_w)*_d0[i] + math.sin(_e*_w)*_d1[i])/math.sin(_w) for i in range(3)]
+    _pp = _P(_tt); _dist = max(8.0, dist(_pp, T(3)))
+    key(tgt, "@lang:end+%.3f" % (FLY0 + _tt - _t0), add(_pp, mul(_dir, _dist)) if _k < _n else CUt, "linear")
+key(pos, "@minds.strength", WIDEp, "glide", "dolly"); key(tgt, "@minds.strength", WIDEt, "glide")   # glide: the turn from the avenue to the whole city stays under 25 deg/s
 key(pos, "@minds.minds:end", add(WIDEp, [0, -20, -60]), "sine"); key(tgt, "@minds.minds:end", WIDEt, "sine")
 cam['why'] = cam['why'] + (" Act 2: it tilts down from the month as the streams fall, cuts late in the paragraph break to 22 m from the block of four windows as the streams fall into the frame beside them, and comes in to it, "
-  "holds still while the four jobs are written one after another, pulls up and back while electricity lights the city's rooms, "
+  "holds still while the four jobs are written one after another, pulls up and back while electricity lights the rooms around the street and the old factory district, "
   "drifts over the lit city while tokens are compared to that current, and rises slowly over the whole of 'Tokens are becoming...' to the widest frame, so both eras are in one frame for 'hands' and 'minds'. "
   "Soft: every move eases in and out (cubic, not quint), and the long moves take a whole sentence.")
 
@@ -208,10 +258,11 @@ json.dump(world, open(ROOT + 'units/world.json', 'w'), indent=1)
 
 # ---------------- act 2 words ----------------
 REF = CAM_D
-OUT = "@power.Electricity"     # all four jobs stay written, four kinds of work at once in one building, until "Electricity" is said; the camera pulls away only after they have gone
+OUT = "@power.Electricity-0.1"     # the last shop's words stay until "Electricity" is said (round 7: and leave quickly, before the fly-back has taken them under 63 px) (the earlier shops' words fade as the camera walks on); the camera pulls away only after they have gone
 def glass(id, k, dy, tier, words, why, wrap=700, t_out=OUT):
     x, y = WINS[k]
-    return {"type": "pin", "id": id, "at3d": [x, round(y + dy, 3), GLASS_Z + 0.1], "scaleWithDepth": REF, "out": {"at": t_out, "dur": "std"},
+    return {"type": "pin", "id": id, "at3d": [x, round(y + dy, 3), GLASS_Z + 0.1], "scaleWithDepth": REF, "out": {"at": t_out, "dur": "quick"},   # quick: a shop's words are gone before the walk takes them to the frame edge (text check)
+     
       "pinned": [{"type": "text", "tier": tier, "at": [0, 0], "text": " ".join(w[0] for w in words), "words": [{"text": w[0], "t": w[1]} for w in words], "wrap": wrap,
                   "backing": {"fill": "rgba(6,8,14,0.62)", "pad": [30, 16], "feather": 22}}],
       "why": why + " (written on the glass: it scales with the window as the camera moves)"}
@@ -221,40 +272,43 @@ def spoken(pairs): return [(w, round(t, 3)) for w, t in pairs]
 # layout inside a 7 x 3.8 m window seen from 12.9 m (115 px per metre, window 805 x 437 px; text 70 px, wrap 700 px):
 # the person's words on the upper half (two lines, baseline 1.25 m above centre), the answer on the lower half (baseline 0.53 m below),
 # the stream lands on the sill under both, so nothing crosses a word
-YI, YO = 1.25, -0.53
+# round 7 layout inside a 5.4 x 3.8 m shop window seen from 8.5 m (174.5 px per metre, window 942 x 663 px; text 70 px, wrap 700 px,
+# at least 120 px from the frame at the sides): the person's words on the upper half (first baseline 1.10 m above centre, its tops 79 px
+# under the frame), the answer on the lower half (first baseline 0.25 m below centre); the stream lands on the sill under both
+YI, YO = 1.10, -0.25
 s = wt
 kids = [
-  glass("w1-in", 0, YI, "must", typed("how far away is the moon?", s('search', 'search')), "window 1 (top left), a search: the question a person typed, in cream (people's text)"),
+  glass("w1-in", 0, YI, "must", typed("how far away is the Moon?", s('search', 'search')), "shop 1, a search: the question a person typed, in cream (people's text)", t_out="@search.answer:end+0.7"),
   glass("w1-out", 0, YO, "amber", spoken([("About", s('search', 'back')), ("384,400", s('search', 'as')), ("km", s('search', 'written')), ("on", s('search', 'answer')), ("average.", s('search', 'answer') + 0.2)]),
-        "window 1: the answer is written word by word in amber as the stream arrives (tokens out); Moon's mean distance 384,400 km (NASA)"),
+        "shop 1: the answer is written word by word in amber as the stream arrives (tokens out); Moon's mean distance 384,400 km (NASA)", t_out="@search.answer:end+0.7"),
 ]
 # window 2: a voice, drawn as a cream waveform (what a person said), then the amber text
 env = [0.30, 0.55, 0.85, 0.70, 0.40, 0.20, 0.60, 0.95, 0.80, 0.50, 0.25, 0.15, 0.45, 0.75, 1.00, 0.65, 0.35, 0.20, 0.55, 0.85, 0.60, 0.30, 0.15, 0.10]
 t0, t1 = s('voice', 'voice'), s('voice', 'becomes')
 bars = [{"type": "rect", "box": [-358 + 30*i, -int(52*e), 16, int(104*e)], "radius": 8, "fill": "#f3e7d3", "in": {"at": round(t0 + (t1 - t0)*i/len(env), 3), "dur": 0.15, "preset": "fade"}} for i, e in enumerate(env)]
-kids.append({"type": "pin", "id": "w2-in", "at3d": [WINS[1][0], round(WINS[1][1] + 1.06, 3), GLASS_Z + 0.1], "scaleWithDepth": REF, "out": {"at": OUT, "dur": "std"}, "pinned": bars,
-  "why": "window 2 (top right), a voice: the spoken words as a cream waveform (24 bars, 720 px), drawn left to right while 'a voice' is said, on the line the person's words take in the other windows; its envelope follows the words below (one cluster per word), not noise"})
+kids.append({"type": "pin", "id": "w2-in", "at3d": [WINS[1][0], round(WINS[1][1] + 0.95, 3), GLASS_Z + 0.1], "scaleWithDepth": REF, "out": {"at": "@voice.text:end+0.8", "dur": "quick"}, "pinned": bars,
+  "why": "shop 2, a voice: the spoken words as a cream waveform (24 bars, 720 px), drawn left to right while 'a voice' is said, on the line the person's words take in the other windows; its envelope follows the words below (one cluster per word), not noise"})
 kids.append(glass("w2-out", 1, YO, "amber", spoken([("Running", s('voice', 'text')), ("ten", s('voice', 'text') + 0.18), ("minutes", s('voice', 'text') + 0.36), ("late.", s('voice', 'text') + 0.54)]),
-  "window 2: the same words as text, in amber"))
-kids.append(glass("w3-in", 2, 1.3, "must", typed("Residential lease", s('voice', 'long'), 0.2), "window 3 (bottom left), a long document: names the lease on the desk behind the glass"))
+  "shop 2: the same words as text, in amber", t_out="@voice.text:end+0.8"))
+kids.append(glass("w3-in", 2, 1.15, "must", typed("Residential lease", s('voice', 'long'), 0.2), "shop 3, a long document: names the lease on the desk behind the glass", t_out="@voice.summary:end+0.95"))
 for j, (line, word, dt) in enumerate([("12-month lease", 'summary', 0.0), ("Rent due on the 1st", 'summary', 0.3), ("60 days' notice", 'summary', 0.6)]):
-    kids.append(glass("w3-out%d" % j, 2, round(0.43 - 0.74*j, 2), "amber", typed(line, s('voice', word) + dt, 0.07),
-      "window 3: the summary, three one-line terms, written as 'a summary' is said; they are clauses 1, 2 and 5 printed on the lease asset (term, rent day, notice)"))
-kids.append(glass("w4-in", 3, YI, "must", typed("Where is the train station?", s('lang', 'written'), 0.09), "window 4 (bottom right): words written in one language (cream)"))
+    kids.append(glass("w3-out%d" % j, 2, round(0.45 - 0.49*j, 2), "amber", typed(line, s('voice', word) + dt, 0.035),
+      "shop 3: the summary, three one-line terms, written as 'a summary' is said; they are clauses 1, 2 and 5 printed on the lease asset (term, rent day, notice)", t_out="@voice.summary:end+0.95"))
+kids.append(glass("w4-in", 3, YI, "must", typed("Where is the train station?", s('lang', 'written'), 0.09), "shop 4: words written in one language (cream)"))
 kids.append(glass("w4-out", 3, YO, "amber", spoken([(w, s('lang', 'read') + 0.12*i) for i, w in enumerate("¿Dónde está la estación de tren?".split())]),
-  "window 4: read in another, written in amber as 'are read in another' is spoken"))
+  "shop 4: read in another, written in amber as 'are read in another' is spoken"))
 def screen(id, tier, y, txt, t_in, t_out, why, x=960, wrap=None, align=None):
     ex = {}
     if wrap: ex["wrap"] = wrap; ex["words"] = [{"text": w, "t": -1e9} for w in txt.split()]
     if align: ex["style"] = {"align": align}
     return {"type": "text", "id": id, "tier": tier, "at": [x, y], "text": txt, **ex, "in": {"at": t_in, "dur": "std", "preset": "rise"}, "out": {"at": t_out, "dur": "quick"}, "why": why}
 kids += [
-  screen("s15-e", "cold", 150, "electricity · one current, many uses", "@power.became", "@minds.If-0.3", "S15: names what the brightening street lights are, while the line about electricity is said; upper left, clear of the city's centre", x=150, align="left"),
-  screen("s15-t", "amber", 240, "tokens · one stream, many kinds of work", "@stream.Tokens", "@minds.If-0.3", "S15: the other half of the comparison, under it, in the token colour, as 'Tokens are becoming something like that' is said", x=150, align="left"),
-  {"type": "pin", "id": "s17-phys", "at3d": [-880, 300, -520], "in": {"at": "@minds.strength", "dur": "std", "preset": "fade"}, "out": {"at": "@minds.minds:end+0.6", "dur": "quick"},
-   "pinned": [{"type": "text", "tier": "cold", "at": [0, 0], "text": "the strength of our hands", "style": {"align": "center"}, "backing": "rgba(6,8,14,0.62)"}], "why": "S17: over the old industrial district (where the current ran the factories) as 'the strength of our hands' is said"},
-  {"type": "pin", "id": "s17-cog", "at3d": [800, 300, -260], "in": {"at": "@minds.reach", "dur": "std", "preset": "fade"}, "out": {"at": "@minds.minds:end+0.6", "dur": "quick"},
-   "pinned": [{"type": "text", "tier": "amber", "at": [0, 0], "text": "the reach of our minds", "style": {"align": "center"}, "backing": "rgba(6,8,14,0.62)"}], "why": "S17: over the east district the token streams went into, as 'the reach of our minds' is said"},
+  screen("s15-e", "cold", 150, "electricity · one current", "@power.factory:end+0.2", "@minds.If-0.3", "S15: names what the brightening street lights are, while the line about electricity is said; upper left, clear of the city's centre. Round 7: shortened to the comparison itself (the narration says the uses), so it ends at x 870, left of the streams that fall into the street (x 1300); it waits until the camera has pulled back far enough that those streams are right of it (while the camera is close they fill the frame)", x=150, align="left"),
+  screen("s15-t", "amber", 240, "tokens · one stream", "@stream.Tokens+0.3", "@minds.If-0.3", "S15: the other half of the comparison, under it, in the token colour, as 'Tokens are becoming something like that' is said", x=150, align="left"),
+  {"type": "pin", "id": "s17-phys", "at3d": [-820, 0, 120], "in": {"at": "@minds.strength", "dur": "std", "preset": "fade"}, "out": {"at": "@minds.minds:end+0.3", "dur": "quick"},
+   "pinned": [{"type": "text", "tier": "cold", "at": [0, 0], "text": "the strength of our hands", "style": {"align": "center"}, "backing": "rgba(6,8,14,0.62)"}], "why": "S17: a caption on the near edge of the old industrial district (where the current ran the factories), as 'the strength of our hands' is said. Round 7: both S17 captions follow one rule, ground level on the same street line (z 120) under their own district, so they read as a left/right pair (past/present) with 70 px between them instead of floating over the sky and nearly touching"},
+  {"type": "pin", "id": "s17-cog", "at3d": [760, 0, 120], "in": {"at": "@minds.reach", "dur": "std", "preset": "fade"}, "out": {"at": "@minds.minds:end+0.3", "dur": "quick"},
+   "pinned": [{"type": "text", "tier": "amber", "at": [0, 0], "text": "the reach of our minds", "style": {"align": "center"}, "backing": "rgba(6,8,14,0.62)"}], "why": "S17: the caption on the near edge of the east district the token streams went into, as 'the reach of our minds' is said; same street line as the hands caption (see s17-phys)"},
 ]
 a2 = {"type": "group", "id": "a2", "chapter": "Work", "time": ["@where.So", "@begin:start"], "children": kids,
   "why": "Act 2 words: on the glass, what a person gave (cream) and what the tokens gave back (amber), each written as it is spoken; then only the scales and names the narration says."}

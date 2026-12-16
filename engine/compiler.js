@@ -16,6 +16,10 @@ const Q = (() => {
     linear: t => t, 'in': t => t*t*t, 'out': t => 1-Math.pow(1-t,3),
     inout: t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2,
     sine: t => -(Math.cos(Math.PI*t)-1)/2,
+    // glide: speeds up over the first quarter and slows over the last (sine-shaped), at an even speed between; its top speed is 1.33x
+    // the average (sine's is 1.57x), for long camera moves that should feel even, not rushed in the middle
+    glide: t => { const a = .25, V = 1/(1-a), f = u => V*(u/2 - a/(2*Math.PI)*Math.sin(Math.PI*u/a));
+                  return t < a ? f(t) : t > 1-a ? 1 - f(1-t) : V*(a/2 + t - a); },
     quint: t => 1-Math.pow(1-t,5), inquint: t => t*t*t*t*t,
     inoutquint: t => t<.5 ? 16*Math.pow(t,5) : 1-Math.pow(-2*t+2,5)/2,
     back: t => { const c1 = 1.2, c3 = c1+1; return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2); },
