@@ -13,7 +13,10 @@ different body exits 4. Legacy empty wake locks (pre-hash) still refuse with exi
 import fcntl, hashlib, json, os, re, sys, tempfile
 def nxt(d, p):
     mx = 0
-    for f in os.listdir(d):
+    names = list(os.listdir(d))
+    ad = os.path.join(d, '_alloc')   # reserve locks count as taken ids (n-2028 mirror, wake0207)
+    if os.path.isdir(ad): names += os.listdir(ad)
+    for f in names:
         m = re.match(rf'^{p}-(\d+)', f)
         if m: mx = max(mx, int(m.group(1)))
     return mx + 1
@@ -21,6 +24,14 @@ def rendered(p, n, body):
     return re.sub(rf'^# {p}-(\d+|NEXT)', f'# {p}-{n}', body, count=1, flags=re.M)
 def create_at(d, p, n, body):
     """O_EXCL-create note n; return path, or None if that number is already taken."""
+    # alloc lock first (mirror of inbox_alloc --lock-out, n-2028): pure
+    # function of prefix+id, O_EXCL, lands in same commit as the note;
+    # two streams allocating one id from one head collide on this path.
+    ad = os.path.join(d, '_alloc'); os.makedirs(ad, exist_ok=True)
+    try:
+        lfd = os.open(os.path.join(ad, f'{p}-{n}.lock'), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o660)
+        with os.fdopen(lfd, 'w') as fh: fh.write(f'{p}-{n}\n')
+    except FileExistsError: return None
     path = os.path.join(d, f'{p}-{n}.md')
     try: fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o660)
     except FileExistsError: return None
@@ -84,6 +95,11 @@ def selftest():
     case('never overwrites', open(os.path.join(d, 'r-7.md')).read() == 'old')
     os.open(os.path.join(d, 'r-10.md'), os.O_CREAT); c = create(d, 'r', '# r-NEXT\n')
     case('collision retries next number', c.endswith('r-11.md'))
+    case('alloc lock written beside note (n-2028 mirror)',
+         open(os.path.join(d, '_alloc', 'r-11.lock')).read() == 'r-11\n')
+    os.open(os.path.join(d, '_alloc', 'r-12.lock'), os.O_CREAT)
+    e = create(d, 'r', '# r-NEXT — lock ahead\n')
+    case('landed lock reserves its id', e.endswith('r-13.md'))
     # wake gate: idempotent retry, different body refused (Noema n-1877-wake1502)
     w = wake_create(d, 'r', '# r-NEXT — wake body\n', 'W1')
     before = sorted(os.listdir(d))

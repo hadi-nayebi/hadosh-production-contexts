@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "TLDR-0207b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-954.lock",
+   "hq/inbox_ravi/r-954.md",
+   "hq/new_note.py",
+   "jobs/ctx/TLDR-0207b.md"
+  ],
+  "deletes": [],
+  "lines_added": 81,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "wake0207 note answering n-2028 + alloc lock mirror in new_note",
+  "enqueued_at": 1797405168.9975514
+ }
+]
