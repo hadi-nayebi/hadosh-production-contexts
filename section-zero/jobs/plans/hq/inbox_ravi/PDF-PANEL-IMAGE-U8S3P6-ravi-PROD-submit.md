@@ -1,0 +1,2 @@
+instance: PDF-PANEL-IMAGE-U8S3P6-ravi-PROD
+result: P6.png 1920x1080 generated from stable prompt verbatim (2 tries, first kept; second had silhouette+wireframe); dark sphere in void with glowing points on curved shell growing nearer across storyboard tiles, interior black and closed, no opening, no text/letters/numbers/balloons/captions/labels seen; tile seams present both tries (prompt motion sentence); image_sha d6c0bc51c438bdaf26556ad33fa092e401eef63010e23ba6a66b431962c114e0

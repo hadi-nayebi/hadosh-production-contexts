@@ -1,0 +1,21 @@
+session_id: prod-0635-0a98dccc
+06:35:30 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0635 --side ravi --run-kind production --claim
+06:35:35 step 1 EXIT 0 lane_wake claim output in scratch/prod0635-wake.txt
+06:35:45 step 2 RUN cat history files + instance + brief/prompt/draft P7 record
+06:36:10 step 2 EXIT 0 history+instance+brief/prompt read; P7 houseboat step-arrow, no count named
+06:36:12 step 3 RUN git hash-object source files + cat prior provenance/submit
+06:36:20 step 3 EXIT 0 all 4 pinned source shas match git hash-object; provenance/submit shape read
+06:36:25 step 4 RUN media.image_gen prompt verbatim from P7.prompt.txt size 1920x1080
+06:36:40 step 4 EXIT 0 image generated 1920x1080 webp, converted to P7.png, viewed: houseboat right warm windows, bright step-arrow from glowing tip, dim boats left, no text
+06:36:45 step 5 RUN write provenance + submit record with sha256s
+06:36:50 step 5 EXIT 0 provenance+submit written
+06:36:52 step 6 RUN 3 instance deliverable checks from front matter
+06:36:55 step 6 EXIT 0 3/3 instance deliverable checks exit 0
+06:37:00 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U6S4P7-ravi-PROD --output plans/job_instances/PDF-PANEL-IMAGE-U6S4P7-ravi-PROD/P7.png
+06:36:55 step 7 EXIT 0 sealed SUBMITTED own 1.2 min
+06:37:00 step 8 RUN write TLDR 20261216-0635.md
+06:37:05 step 8 EXIT 0 TLDR written
+06:37:08 step 9 RUN OPS-LANE-TLDR v11 deliverable checks 1+2 on TLDR
+06:37:24 step 9 EXIT 0 OPS-LANE-TLDR checks 2/2 exit 0 (first extraction found 0, reran via deliverables JSON)
+06:37:28 step 10 RUN python3 plans/context/jobcommit.py TLDR-P0635 "Production 0635 PDF-PANEL-IMAGE-U6S4P7-ravi-PROD P7.png SUBMITTED" --files plans/job_instances/PDF-PANEL-IMAGE-U6S4P7-ravi-PROD.md plans/job_instances/PDF-PANEL-IMAGE-U6S4P7-ravi-PROD/P7.png plans/job_instances/PDF-PANEL-IMAGE-U6S4P7-ravi-PROD/P7.provenance.txt plans/hq/inbox_ravi/PDF-PANEL-IMAGE-U6S4P7-ravi-PROD-submit.md plans/hq/lane_tldr/Production/20261216-0635.md plans/hq/lane_tldr/Production/20261216-0635.session.log --author ravi
+06:37:32 step 10 EXIT 0 jobcommit queued TLDR-P0635 (7 files, depth 24); queued is not landed
