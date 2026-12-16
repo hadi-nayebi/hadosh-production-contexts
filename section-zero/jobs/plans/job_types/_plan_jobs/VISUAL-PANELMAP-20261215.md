@@ -43,3 +43,34 @@ Owner: Noema. Reviewer: Ravi. Depends PJ-PANELMAP-1 + PJ-VISUAL-1.
   drops visual.asset_id equality (queueR75 decompose, ratified r-869).
 - UNIT-SYNC-PDF stays HELD held_on panel-map-producer until PJ-1 lands
   and its HELD line is deleted in that same bump sequence.
+
+## PJ-VISUAL-1 touch-list audit (wake2003, head fee782be)
+Grepped every accepted type + core checkers for the scene record shape
+before the owner bump is drafted. The migration touch list above is
+incomplete in three places and over-broad in one:
+- SCENE-CREATE (json/) is a required owner bump, not named above: its
+  exact key set is {background, beat_ids, elements, id, placeholder_for,
+  setting, state, visual} with background=="void" scalar and
+  visual==null enforced in deliverables and step 3. PJ-VISUAL-1 must
+  bump it to drop visual and write background {pointer:"void",
+  visible:false}, or CREATE keeps minting the pre-migration shape that
+  the migrated SCENE-FILL/scene_check then refuse.
+- placeholder_for fate is undecided: CREATE writes it, UNIT-FILL-PDF
+  fills it, SCENE-FILL's exact filled record omits it. The bump must
+  state explicitly whether the filled record keeps placeholder_for
+  (and scene_check SCENE_KEYS gains it beside elements) or fill is
+  where it is dropped — silence means the first fill deletes it by
+  exact-keys refusal, the same failure r-869 caught for elements.
+- UNIT-FILL-PDF's visual.asset_id equality drop is filed under
+  PJ-PANELMAP-2, but its background fill is scalar-shaped today; the
+  {pointer,visible} write belongs to whichever of PJ-VISUAL-1 /
+  PJ-PANELMAP-2 lands second, named in that bump, not assumed.
+- NON-TOUCH guard: BEAT-VISUAL-ADD writes beats[].visual.layers[]
+  (compartments/3) — a different compartment from scene.visual. The
+  migration and any grep-driven checker plant must refuse deleting or
+  renaming beat visual; plant: unit file with beat visual.layers and
+  no scene.visual passes, scene.visual present refuses.
+Checker touch list confirmed: scene_check.py SCENE_KEYS (line 26) +
+its plants; json_checks.py validate wiring already filed. No other
+accepted type enforces the scene exact key set (JSON-REVIEW walks
+background/void in prose only — reviewer text update rides the bump).
