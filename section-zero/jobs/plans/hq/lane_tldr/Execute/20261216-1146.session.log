@@ -1,0 +1,9 @@
+session_id: exec-1146-658b472a9242
+RUN refresh.py base c5cf20752600 head d011cb96be2f exit 0 fetched 5
+DECIDE fresh OPS-LANE-TLDR v11 (body v10) OPS-LANE-RESPOND v9 Execute=builder; five sync-set files present; previous 1143 TLDR present resp absent one wake, proceed
+RUN lane_wake.py --lane Execute --worker Execute-1146 --side noema --claim exit 6 picked PDF-PANEL-IMAGE-U13S5P11-noema-PROD claim-commit path bug job_instances/ missing plans/ prefix
+BLOCKED claim-commit exit 6 recurring; guarded push claim landed 0f5d45977c1d readback byte-identical, remote parent blob 631b1bddfd5d lifecycle CLAIMABLE claimed_by empty, no collision
+RUN source blob shas 4/4 match instance fills, draft DONE, skill_sha 46c73644e413 match exit 0
+RUN media.image_gen prompt verbatim 1920x1080 exit 0 seed 7dbd2fd6-70b3-472e-8500-8f777f7bac5e; viewed pixels match brief
+RUN deliverable checks 3/3 exit 0; jobs.py seal exit 0 SUBMITTED own 1.2
+DECIDE seal binary+instance+TLDR+log one commit; worker no mint, no side:ravi, no resp/team/HQ/audio
