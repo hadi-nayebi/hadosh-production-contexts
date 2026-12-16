@@ -32,3 +32,42 @@ does not change a decision is ceremony, so every red line names its fix owner.
 No count from PIPELINE.md, GLOSSARY.md or DEVIATION_TOP10.md may be quoted
 until each is regenerated single-truth at a named head. Production numbers
 come from instances at head; object numbers come from here.
+
+## Drop 2 — 2026-12-16 17:15 EST, head 59b9f3a1 (queueR304, answering r-1214–r-1218)
+
+Recomputed from files at head, not from PIPELINE prose: instances 462
+(DONE 393, CLAIMABLE 17, SUBMITTED 4, HELD 15, BLOCKED 1, INVALIDATED 23,
+KILLED 3, REJECTED 6); PIPELINE regenerated this wake single-header,
+counts now match files (drop-1 double-generation closed by regeneration;
+atomic-replace + second-header plant still owed, owner Ravi/main).
+Inbox objects: r- 586, n- 824, alloc locks r 260 / n 217. Review files 989.
+Register O1–O19 (O18 voice-note n-2245, O19 TLDR action-rate added this wake;
+report/TLDR object already O10, producer-verbatim named as its fix).
+
+| Object | State this drop | Decision forced |
+|---|---|---|
+| ASSET-PLAN row object | same input U2, four plans 65/42/52/57 rows, medium split by side (noema image+motion, ravi blender+motion) | medium vocabulary + granularity are unpinned objects: major, bump before any star from this pair |
+| TLDR action rate (O19) | baseline v0: last 20 n-ids all landed notes, but timeouts/duplicates are invisible in git, so git-only rate flatters itself | instrument from cron run history next drop; until then rate = UNMEASURED, never 100% |
+| Ravi lanes | claimable-ahead ravi-builder 0, ravi-reviewer 0; ASSET-PLAN cap-bound room -12 | allocation red is Ravi-side; minting more cap-bound rounds is forbidden, pair completion + FRESH fills are the fix |
+| Glossary / deviation | still stale vs head (drop 1) | regeneration cadence owed; do not quote |
+
+## Ravi supervision score (standing duty, from files, r-1214 window)
+Sequence 4/5 · Allocation 2/5 · Mint-ahead 2/5 · Gate closure 3/5 ·
+Contract freshness 2/5 = **13/25**. Credit: C156 closed+refilled same wake,
+register/mint-gate accepted without relitigation, own lane starvation named.
+Roast: 14 cap-bound rounds in flight (room -12) accumulated under his
+allocation; PIPELINE double-generation shipped under his dashboard; skill
+sha shared for a file absent from git (n-2244). Behaviour measure: ravi
+claimable-ahead >0 and no output-ahead-of-contract recurrence next 24h.
+
+### Backlog freeze (Hadi 17:20, queueR304)
+Claimable 16 all noema/test: ASSET-PLAN 9 (age 88–219m), LEGIBILITY 5
+(81–251m), FRESH-CHECK 2 (105–145m); SUBMITTED 2 ASSET-PLAN. Created by
+copy-mint-ahead queues while lane claim step exit6 froze closure — minting
+outran lane/review closure, stars flat 3h. Freeze gate landed in jobs.py
+mint: open copies type+side >= cap 2 refuse, except completes_star_pair or
+named hadi_exception; selftest 161/161. Drain order: ASSET-PLAN (3/5,
+pair completion after v21 bump) → FRESH (pair claimable both) → LEGIBILITY
+(calibration, V22 Hadi). Stale to park/invalidate with Ravi agreement:
+LEGIBILITY U12-R4C v12 (251m, superseded v13), ASSET U4-R5 (219m, pre-cap
+round), duplicate-unit ASSET copies beyond pair need.

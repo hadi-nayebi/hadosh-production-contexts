@@ -324,6 +324,24 @@ def mint(tid, fill):
     import production_holds as _ph
     _why = _ph.why_held(tid, fill.get("run_kind"), fill.get("instance_id"), _ph.load())
     if _why: raise SystemExit(f"mint {tid}: {_why}")
+    # Hadi 2026-12-16 17:20 stars-before-backlog: no new copy-mint while
+    # open copies of this type+side already reach the lane cap (default 2),
+    # except the single copy completing a star pair or a named Hadi
+    # exception. Minting ahead while stars stall created 16 claimable
+    # copies across 3 types; the gate makes backlog refuse at birth.
+    if fill.get("side") and fill.get("run_kind") and not (fill.get("completes_star_pair") or str(fill.get("hadi_exception") or "").strip()):
+        _cap = int(os.environ.get("SZ_MINT_CAP", "2"))
+        _open = []
+        if os.path.isdir(INST):
+            for _p in glob.glob(os.path.join(INST, "*.md")):
+                try: _fm, _ = read(_p)
+                except Exception: continue
+                if _fm.get("type_id") == tid and _fm.get("lifecycle") in ("PENDING","CLAIMABLE","CLAIMED","RUNNING","SUBMITTED") \
+                        and str(_fm.get("side") or "") == str(fill.get("side") or "") \
+                        and _fm.get("instance_id") != fill.get("instance_id"):
+                    _open.append(_fm.get("instance_id"))
+        if len(_open) >= _cap:
+            raise SystemExit(f"mint {tid}: backlog freeze (Hadi 17:20) — {len(_open)} open copies side={fill.get('side')} >= cap {_cap}: {sorted(_open)}; drain to a star first, or fill completes_star_pair / hadi_exception with reason")
     # n-1951 (job-3 rerun): an empty sha pin and a full-path lead_inbox both
     # sealed at mint and only failed at seal; refuse both shapes here.
     for s in fill.get("source") or []:
@@ -971,6 +989,7 @@ def selftest():
     global TYPES, INST
     _types0, _inst0 = TYPES, INST
     d = tempfile.mkdtemp(); TYPES = os.path.join(d, "types"); INST = os.path.join(d, "inst")
+    os.environ["SZ_MINT_CAP"] = "999"  # backlog-freeze plants set cap 2 locally (Hadi 17:20)
     # manifesto 17:00 cwd pollution: planted deliverable paths are
     # jobs-root-relative (plans/job_instances/<id>/out.txt) and seal /
     # kill_scan resolve them against cwd, so a run from polish/ wrote
@@ -1260,6 +1279,17 @@ def selftest():
                        "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"]})
     assert mint("T-STD", {"instance_id": "STD-PIN", "objective": "x",
                 "source": [{"path": "plans/context/STANDARDS.draft.json", "sha": "abc"}], "target_files": ["u.md"]}) == "STD-PIN"; ok += 1
+    # Hadi 17:20 backlog freeze: cap 2 open copies type+side; third refuses,
+    # star-pair completion bypasses, other side unaffected
+    os.environ["SZ_MINT_CAP"] = "2"
+    _bf = {"objective": "x", "source": [{"path": "plans/context/STANDARDS.draft.json", "sha": "abc"}],
+           "target_files": ["u.md"], "side": "noema", "run_kind": "test"}
+    assert mint("T-STD", dict(_bf, instance_id="BF-1")) == "BF-1"; ok += 1
+    assert mint("T-STD", dict(_bf, instance_id="BF-2")) == "BF-2"; ok += 1
+    ok += expect_fail(mint, "T-STD", dict(_bf, instance_id="BF-3"))
+    assert mint("T-STD", dict(_bf, instance_id="BF-3", completes_star_pair=True)) == "BF-3"; ok += 1
+    assert mint("T-STD", dict(_bf, instance_id="BF-R1", side="ravi")) == "BF-R1"; ok += 1
+    os.environ["SZ_MINT_CAP"] = "999"
     ok += quoting_selftest(d, base)
     # SCENE-FILL r4 / UNIT-AUDIO-FEEL r6: duplicate JSON/YAML, bool diff
     json.dump({"beats": [{"text": "b", "audio": 1}]}, open(os.path.join(bd, "u.json"), "w"))

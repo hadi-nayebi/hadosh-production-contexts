@@ -29,6 +29,8 @@ A weakness is ranked by what it corrupts downstream, not by how annoying it look
 
 | O18 | Voice note (audio rendering) | lead → Hadi (often driving) | decision he can act on without reading | fresh audio attached, spoken form carries no links/ids | Written and spoken renderings drift: audio reading hashes, or written carrying what audio should, or audio missing until asked (2026-12-15). Two renderings, one report; missing audio = report not delivered. Added r-1214 proposal, accepted. |
 
+| O19 | TLDR action-rate object | scheduled run → chat agent → landed unit | verdict trace / claim / mint / fix | acted, or failed-named with mechanism changed | A report producing only a response is ceremony with a timestamp. Rate must count timeouts and duplicates, not only landed notes, or it flatters itself. Owner: Noema dashboard. |
+
 ## Ranked weaknesses (fix order)
 
 1. **O6 mint gate** — ungraduated production mints corrupt picker, lane reports and
