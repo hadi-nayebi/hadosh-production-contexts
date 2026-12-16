@@ -1,0 +1,11 @@
+session_id: worker-forward-0603-b0f4f8c2
+RUN sync.py (gh_push call/R, changed-files vs 0557 tree) exit 0 head 5d7d096789fddcff0c0db220706d6d35916b7cbb fetch 102
+RUN verify five sync-set files present exit 0 (hq_append.py clock.py HQ.json LESSONS.md team_post.py)
+DECIDE OPS-LANE-TLDR v11 at head vs body v10: follow fresh v11; OPS-LANE-RESPOND v9; Forward builder max_claimed 1
+RUN read previous Forward 0557 TLDR (resp missing, one wake) + 0548 resp (accept) exit 0
+RUN lane_wake.py --lane Forward --worker Forward-0603 --side noema --claim exit 3 NONE claimable running own none blocked own none
+RUN recount remote instances exit 0: 191 files 0 missing local, 19 CLAIMABLE all side:ravi, 0 side:noema
+RUN inspect 4 HELD side:noema exit 0: superseded/parked, re-mint owed by leads
+SKIP picking side:ravi CLAIMABLE (lane picks side:noema only; leads mint)
+DECIDE picked none mint gap proven, not sync/held gap; MINIMAL TLDR
+RUN write TLDR 20261216-0603.md + session log, v11 deliverable check, one commit, readback
