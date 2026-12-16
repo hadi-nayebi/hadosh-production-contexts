@@ -473,6 +473,33 @@ def mint(tid, fill):
                 _diff = sorted({a for a, _ in _mine} ^ {a for a, _ in _theirs} |
                                {a for a, b in _mine if (a, b) not in _theirs})
                 raise SystemExit(f"mint {tid}: source differs from same-round {_fm['instance_id']} at {_diff} — both sides copy the round source list exactly, never re-pin fresh shas (watchdog1203, ASSEMBLE R3)")
+    # n-2212/n-2213 (ASSET-PLAN R8): beat_ids minted off-by-one (B021..
+    # against a compartment starting B022) sealed CLAIMABLE and only
+    # refused at seal, on both sides (copy-mint carried it). Every minted
+    # beat_id must appear as a whole token in its transcript source, at
+    # mint. Transcript named by unit_transcript/transcript fill (or
+    # resolve); path resolved as-is, cwd-relative, or plans-root-relative
+    # (plans/ prefix stripped). Unresolvable transcript refuses: mint on a
+    # synced tree, never seal unverifiable beat_ids.
+    for src in (fill, fill.get("resolve") or {}):
+        _bids = src.get("beat_ids")
+        if _bids is None: continue
+        _bids = [b.strip() for b in str(_bids).split(",")] if isinstance(_bids, str) else [str(b).strip() for b in _bids]
+        _bids = [b for b in _bids if b]
+        if not _bids: continue
+        _tpath = src.get("unit_transcript") or src.get("transcript") or fill.get("unit_transcript") or fill.get("transcript")
+        if not _tpath:
+            raise SystemExit(f"mint {tid}: beat_ids {_bids} with no unit_transcript/transcript fill — name the transcript source so beat_ids verify at mint (n-2212)")
+        _plans = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        _cands = [str(_tpath), os.path.join(_plans, re.sub(r"^plans/", "", str(_tpath))),
+                  os.path.join(os.path.dirname(_plans), str(_tpath))]
+        _tfile = next((c for c in _cands if os.path.isfile(c)), None)
+        if not _tfile:
+            raise SystemExit(f"mint {tid}: transcript {_tpath} not found (tried {_cands}) — beat_ids unverifiable, mint on a synced tree (n-2212)")
+        _ttext = open(_tfile, encoding="utf-8", errors="replace").read()
+        _bad = [b for b in _bids if not re.search(r"(?<![A-Za-z0-9.])" + re.escape(b) + r"(?![A-Za-z0-9.])", _ttext)]
+        if _bad:
+            raise SystemExit(f"mint {tid}: beat_ids {_bad} do not appear as whole tokens in {_tpath} — off-by-one mint refuses here, not at seal (n-2212, ASSET-PLAN R8)")
     if tfm.get("subgroup", "").startswith("containers") is False and tfm.get("kind") == "atomic" and not (fill.get("target_paths") or fill.get("may_create_paths")) and any(f.endswith(".json") for f in fill["target_files"]):
         raise SystemExit(f"mint {tid}: JSON target without target_paths/may_create_paths")
     fm = dict(tfm)
@@ -952,6 +979,10 @@ def selftest():
     ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="FONTOK-noema-R4", caption_font="Helvetica"))  # r13-1 same-round differing caption_font refused
     assert mint("T-DECL", dict(_pinbase, instance_id="FONTOK-noema-R4", caption_font="DejaVuSans")) == "FONTOK-noema-R4"; ok += 1  # r13-1 exact font pin copy mints
     ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="FONTBAD-ravi-R5", caption_font="DejaVu Sans"))  # r13-3 non-canonical pin form refused
+    _tx = os.path.join(d, "src", "tx.json"); open(_tx, "w").write('{"beats": ["B022", "B035.1", "B036"]}')
+    ok += expect_fail(mint, "T-FILL", {"instance_id": "BEATBAD", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "unit_transcript": _tx, "beat_ids": "B021,B022"})  # n-2212 off-by-one beat_id refused at mint (R8 shape)
+    ok += expect_fail(mint, "T-FILL", {"instance_id": "BEATNOTX", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "beat_ids": ["B022"]})  # n-2212 beat_ids without transcript refused
+    assert mint("T-FILL", {"instance_id": "BEATOK", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "unit_transcript": _tx, "beat_ids": "B022,B035.1,B036"}) == "BEATOK"; ok += 1  # n-2212 whole-token beat_ids mint (B035.1 not matched by B035)
     ok += expect_fail(mint, "T-FILL", {"instance_id": "SRC64", "objective": "x", "source": [{"path": "src/t.md", "sha": "a" * 64}], "target_files": ["u.md"]})  # watchdog1203 sha256-form source pin refused
     ok += expect_fail(mint, "T-FILL", {"instance_id": "TSHA64", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "transcript_sha": "b" * 64})  # watchdog1203 sha256-form *_sha refused (SEG-IMAGE U13 shape)
     a = mint("T-FILL", {"instance_id": "A", "objective": "fill", "source": [{"path": os.path.join(d, "src", "t.md")}],

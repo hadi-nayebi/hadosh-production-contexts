@@ -1,0 +1,18 @@
+session_id: 9379659c-aba3-4b73-b335-1355a9894615
+14:37:11 step 1 RUN ls plans/job_types/ops/OPS-LANE-TLDR.md; date; ls plans/hq/lane_tldr/TestB/
+14:37:11 step 1 EXIT 0 OPS-LANE-TLDR exists, stamp 20261216-1437, previous 1432 TLDR no resp yet
+14:37:20 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+14:37:20 step 2 EXIT 0 v11 read; picked-none stamps none/none, handoff-free stamps, actions non-empty
+14:37:37 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+14:37:38 step 3 EXIT 0 fresh FETCH_HEAD checked
+14:37:43 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1437 --side ravi --claim
+14:37:55 step 4 EXIT 4 lane_wake output saved scratch/testb-1437-lane_wake.txt
+14:38:23 step 5 RUN cat plans/hq/lane_tldr/TestB/20261216-1432.session.log
+14:38:23 step 5 EXIT 0 prior wake shape read
+DECIDE picked none exit 4 all candidates noema-side, third consecutive wake; stop per OPS-LANE-TLDR, no hand-pick
+14:38:23 step 6 RUN write plans/hq/lane_tldr/TestB/20261216-1437.md
+14:38:23 step 6 EXIT 0 TLDR written
+14:38:37 step 7 RUN OPS-LANE-TLDR v11 deliverable-1 check on 20261216-1437.md
+14:38:38 step 7 EXIT 0 deliverable-1 check
+14:38:44 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1437 "TestB 1437 lane TLDR picked none" --files plans/hq/lane_tldr/TestB/20261216-1437.md plans/hq/lane_tldr/TestB/20261216-1437.session.log --author ravi
+14:38:44 step 8 EXIT 0 jobcommit queued TLDR-B1437

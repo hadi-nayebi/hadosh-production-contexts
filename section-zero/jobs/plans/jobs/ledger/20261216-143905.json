@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-1438a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "beat_ids mint gate: whole-token in transcript or mint refuses (n-2212/n-2213, ASSET-PLAN R8); selftest 137/137; PIPELINE regen",
+  "enqueued_at": 1797449914.7713864
+ },
+ {
+  "job_id": "TLDR-B1437",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1437.md",
+   "hq/lane_tldr/TestB/20261216-1437.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1437 lane TLDR picked none",
+  "enqueued_at": 1797449924.6647651
+ },
+ {
+  "job_id": "SWEEP-1439",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1435-resp.md",
+   "hq/team_ravi/production-20261216-1436__production__1436.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
