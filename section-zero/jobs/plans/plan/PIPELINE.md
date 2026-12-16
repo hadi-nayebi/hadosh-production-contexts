@@ -1,4 +1,4 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T21:48:30Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T21:56:57Z by core/jobs/pipeline.py; do not hand-edit)
 
 Instances 462: BLOCKED 1, CLAIMABLE 26, DONE 393, HELD 10, INVALIDATED 23, KILLED 3, REJECTED 6. Claimable now 26 (noema/production 3, noema/test 21, ravi/production 2); awaiting cross-review 0.
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
