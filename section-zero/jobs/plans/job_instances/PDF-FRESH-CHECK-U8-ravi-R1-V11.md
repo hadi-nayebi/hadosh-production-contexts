@@ -81,7 +81,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-ravi-R1-V11
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 supersede of PDF-FRESH-CHECK-U8-ravi-R1-R (v10 shared unit_dir seal target; v11 per-instance seal targets, n-2218/n-2219 ask): independently score the DONE PDF-ASSEMBLE output
   plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/unit-08.pdf (sha256 95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3) cold against transcript/visual/structure standards and the locked transcript;
@@ -108,8 +108,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: PDF-FRESH-CHECK-U8-ravi-R1-R
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-1622
+claimed_at: '2026-12-16T21:23:11+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -140,7 +140,9 @@ lead_inbox: inbox_ravi
 history:
 - 2026-12-16T20:24:45+00:00 PLANNED->PENDING minted
 - 2026-12-16T20:24:57+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-16T21:23:11+00:00 CLAIMABLE->CLAIMED by TestB-1622
+kill_at: '2026-12-16T21:43:11+00:00'
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

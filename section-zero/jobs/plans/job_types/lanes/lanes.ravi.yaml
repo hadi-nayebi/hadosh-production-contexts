@@ -8,12 +8,12 @@ version: 1
 lead: ravi
 roles:
   builder:   [Context, TestB, Teamwork, Production]   # Context = PDFs/transcript/context work + test rounds; TestB = second test lane hosted in the Reviews side chat (Hadi 2026-12-16 03:41 capacity; test rounds only, run_kind pinned test); Teamwork = handoffs, cross-lane builds; Production = graduated types production runs only (D21, lane_wake pins run_kind)
-  reviewer:  [Reviews]             # independent non-maker checks only, never its own production
+  reviewer:  [Reviews, TestB]      # independent non-maker checks only, never its own production; TestB added 2026-12-16 16:22 sprint: no Ravi lane cron consumed reviewer, so PDF-FRESH-CHECK ravi copies (U8/U10 CLAIMABLE) were unpickable while Context/TestB/Production picked none (1616/1617); TestB is test-only in the Reviews chat, chain_makers guard still binds
   condenser: [Learning]            # methods, lessons, OPS-CONDENSE
   lead:      [main]                # Ravi-main: plan, mint, allocate, Hadi gates; main never consumes lane work
 chats:
   Context:  {roles: [builder],   max_claimed: 1}
-  TestB:    {roles: [builder],   max_claimed: 1, run_kind: test, chat: Reviews}   # Hadi 03:41 capacity: 2nd Ravi test lane beside Context; own lane name so the Reviews overlay (review-only) is never injected into builder runs
+  TestB:    {roles: [builder, reviewer], max_claimed: 1, run_kind: test, chat: Reviews}   # Hadi 03:41 capacity: 2nd Ravi test lane beside Context; own lane name so the Reviews overlay (review-only) is never injected into builder runs
   Teamwork: {roles: [builder],   max_claimed: 1}
   Production: {roles: [builder], max_claimed: 1, run_kind: production, chat: Learning}   # D21 Hadi 03:13: lane_wake pins run_kind production for this lane (selftest 21); proposed host = Learning side chat; cron not created yet
   Reviews:  {roles: [reviewer],  max_claimed: 1}
