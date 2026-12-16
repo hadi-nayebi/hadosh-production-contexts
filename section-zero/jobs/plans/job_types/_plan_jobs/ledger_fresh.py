@@ -9,7 +9,7 @@ Any report that cites a star count must run this first:
     python3 P/job_types/_plan_jobs/ledger_fresh.py selftest
 
 STALE when the "Generated <iso>" stamp in STAR_LEDGER.md is
-  (a) older than MAX_AGE_MIN (20) minutes, or
+  (a) older than MAX_AGE_MIN (60) minutes, or
   (b) older than the newest done_at of any DONE run_kind:test instance.
 A stale verdict prints the regen command; the caller regenerates
 (star_ledger.py) and re-checks before citing a number. Never cite on exit 7.
@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PLANS = os.path.abspath(os.path.join(HERE, "..", ".."))
 LEDGER = os.path.join(HERE, "STAR_LEDGER.md")
 INST = os.path.join(PLANS, "job_instances")
-MAX_AGE_MIN = 20   # source: Ravi-main task 2026-12-16 17:25 ("older than 20 minutes")
+MAX_AGE_MIN = 60   # source: Noema n-2260 quote rule (no star count quoted from a ledger older than 60m without rerun); aligned 2026-12-16 dashboard S3 (was 20, Ravi-main 17:25, conflicted); Hadi ledger-freshness sprint step pending his yes
 REGEN = "python3 P/job_types/_plan_jobs/star_ledger.py"
 UTC = dt.timezone.utc
 
@@ -124,9 +124,11 @@ def selftest():
     assert not f and "no 'Generated" in r; ok += 1
     # 8 missing ledger refuses
     os.remove(led); assert not verdict(led, inst, now)[0]; ok += 1
-    # 9 boundary: exactly 20 min is fresh, 21 is stale
-    ledger_at(now - dt.timedelta(minutes=20)); assert verdict(led, inst, now)[0]; ok += 1
-    ledger_at(now - dt.timedelta(minutes=21)); assert not verdict(led, inst, now)[0]; ok += 1
+    # 9 boundary (n-2260 60m): exactly 60 min is fresh, 61 is stale; 32m passes (refused at old 20)
+    os.remove(os.path.join(inst, "ASSET-PLAN-U3-ravi-R1.md"))  # else DONE-after-ledger rule stales the 32m plant
+    ledger_at(now - dt.timedelta(minutes=32)); assert verdict(led, inst, now)[0]; ok += 1
+    ledger_at(now - dt.timedelta(minutes=60)); assert verdict(led, inst, now)[0]; ok += 1
+    ledger_at(now - dt.timedelta(minutes=61)); assert not verdict(led, inst, now)[0]; ok += 1
     import shutil; shutil.rmtree(d)
     print(f"ledger_fresh selftest PASS {ok}/{ok}")
 

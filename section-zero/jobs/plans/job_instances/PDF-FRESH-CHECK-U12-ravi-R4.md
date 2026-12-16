@@ -59,7 +59,7 @@ deliverables:
   path: plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R4.md
   check: python3 plans/core/jobs/pdf_fresh_check.py blind plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R4.md --instances-dir plans/job_instances --pdf plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf
     --sha 30c767fc778bbb7b2a51eb43d44d38de367c4fe5b2ace41176ca436c642f00e4 --transcript plans/context/units/unit-12/TRANSCRIPT_LOCKED.md --transcript-sha fb4caa91ae928d9f53b0ed5c1dfa3bb1e181715b3a3f68b041fa998b28f4aadd
-    --video-json plans/context/STANDARDS.draft.json --video-json-sha 2e94a43691abd42278a06a103fcf1276e626aacb0a5531a04cc98d22bf1617ba
+    --video-json plans/context/STANDARDS.draft.json --video-json-sha b04207904d6e01f4e118d5bdd870f5b6302955a9eac876621c8d799b3c8d1169
 - kind: file
   path: plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R4/fresh_check_30c767fc778bbb7b2a51eb43d44d38de367c4fe5b2ace41176ca436c642f00e4.md
   check: python3 plans/core/jobs/pdf_fresh_check.py report plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R4/fresh_check_30c767fc778bbb7b2a51eb43d44d38de367c4fe5b2ace41176ca436c642f00e4.md --pdf plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf
@@ -81,16 +81,15 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U12-ravi-R4
 type_version: 11
-lifecycle: BLOCKED
-held_on: 'step1 source sha mismatch: minted STANDARDS.draft.json 2e94a43691abd42278a06a103fcf1276e626aacb0a5531a04cc98d22bf1617ba != actual b04207904d6e01f4e118d5bdd870f5b6302955a9eac876621c8d799b3c8d1169;
-  blind exit1; do-not-start per type'
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 4 unit-12 (new input; R1 unit-08, R2 unit-10): independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf (sha256 30c767fc778bbb7b2a51eb43d44d38de367c4fe5b2ace41176ca436c642f00e4)
   cold against transcript/visual/structure standards and the locked transcript; blind, non-maker; both sides run this same input (noema copy-mint at claim); mint-ahead fill enqueued 2026-12-16 (ravi-reviewer
   FRESH-CHECK 0/2)'
 source:
 - plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf @30c767fc778bbb7b2a51eb43d44d38de367c4fe5b2ace41176ca436c642f00e4
 - plans/context/units/unit-12/TRANSCRIPT_LOCKED.md @fb4caa91ae928d9f53b0ed5c1dfa3bb1e181715b3a3f68b041fa998b28f4aadd
-- plans/context/STANDARDS.draft.json @2e94a43691abd42278a06a103fcf1276e626aacb0a5531a04cc98d22bf1617ba
+- plans/context/STANDARDS.draft.json @b04207904d6e01f4e118d5bdd870f5b6302955a9eac876621c8d799b3c8d1169
 scope:
   video: section-zero
   unit: unit-12
@@ -109,14 +108,12 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: TestB-1824
-claimed_at: '2026-12-16T23:26:24+00:00'
 maker_run: ''
 held_since: '2026-12-16T23:28:22+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 unit: unit-12
 unit_dir: plans/context/units/unit-12
 pdf: plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf
@@ -124,7 +121,7 @@ sha: 30c767fc778bbb7b2a51eb43d44d38de367c4fe5b2ace41176ca436c642f00e4
 transcript: plans/context/units/unit-12/TRANSCRIPT_LOCKED.md
 transcript_sha: fb4caa91ae928d9f53b0ed5c1dfa3bb1e181715b3a3f68b041fa998b28f4aadd
 video_json: plans/context/STANDARDS.draft.json
-video_json_sha: 2e94a43691abd42278a06a103fcf1276e626aacb0a5531a04cc98d22bf1617ba
+video_json_sha: b04207904d6e01f4e118d5bdd870f5b6302955a9eac876621c8d799b3c8d1169
 panel_list: plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json
 segments_sha: a9dbd575c380fa70d6f2c1251d767fa8ca9941975f5e0ad3c3ff27ea411f1581
 panel_map: plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/panel_map.json
@@ -137,7 +134,7 @@ chain_makers:
 lead_inbox: inbox_ravi
 side: ravi
 run_kind: test
-priority: 5
+priority: 2
 input_sha: b630ab34aa7801b9d6745dbdc141df0366b563e7
 history:
 - 2026-12-16T23:21:05+00:00 PLANNED->PENDING minted
@@ -145,10 +142,19 @@ history:
 - 2026-12-16T23:26:24+00:00 CLAIMABLE->CLAIMED by TestB-1824
 - '2026-12-16T23:28:22+00:00 CLAIMED->BLOCKED step1 source sha mismatch: minted STANDARDS.draft.json 2e94a43691abd42278a06a103fcf1276e626aacb0a5531a04cc98d22bf1617ba != actual b04207904d6e01f4e118d5bdd870f5b6302955a9eac876621c8d799b3c8d1169;
   blind exit1; do-not-start per type'
-kill_at: '2026-12-16T23:46:24+00:00'
-skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
-skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
-style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+- '2026-12-16T23:33:17+00:00 BLOCKED->CLAIMABLE attempt 1: repinned STANDARDS b0420790 current; all source shas verified match 18:3x sprint; A-15'
+attempt_history:
+- id: PDF-FRESH-CHECK-U12-ravi-R4
+  by: TestB-1824
+  at: '2026-12-16T23:33:17+00:00'
+  verdict: killed/reactivated
+  cause: repinned STANDARDS b0420790 current; all source shas verified match 18:3x sprint; A-15
+changes:
+- repinned STANDARDS b0420790 current; all source shas verified match 18:3x sprint; A-15
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+chain_strikes: 0
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

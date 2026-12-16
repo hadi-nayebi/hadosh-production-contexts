@@ -1,0 +1,164 @@
+[
+ {
+  "job_id": "TLDR-P1829",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Production/20261216-1829.md",
+   "hq/lane_tldr/Production/20261216-1829.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1829 picked none exit 4 pool starved",
+  "enqueued_at": 1797463918.6003587
+ },
+ {
+  "job_id": "TLDR-1830",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-1829-resp.md",
+   "hq/lane_tldr/TestB/20261216-1829-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1829 idle",
+  "enqueued_at": 1797463921.020626
+ },
+ {
+  "job_id": "MAIN-1800v",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md",
+   "job_types/pdf/PDF-LEGIBILITY.md",
+   "jobs/ctx/MAIN-1800v.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "record",
+  "status": "done",
+  "what": "Standards as sourced ranges (Hadi 17:59): V22 video-label range 37/44-50/63 (CPS 0.2deg + BBC 9.2.1), new V43 PDF lettering cap 9/11 from Hadi LETTERING_STANDARD + 31 approved pages, PDF-LEGIBILITY v16 mints from V43, V10/A10/A11 sourced, V12 needs-measurement; NUMBERS_AUDIT 38/59 unsourced (was 44/58)",
+  "enqueued_at": 1797463931.518213
+ },
+ {
+  "job_id": "MAIN-1831d",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R4.md",
+   "job_instances/PDF-FRESH-CHECK-U9-ravi-R3.md",
+   "job_types/_plan_jobs/ledger_fresh.py"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 33,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "dashboard A0: FRESH ravi U9-R3/U12-R4 re-pinned standards sha + reactivated CLAIMABLE prio1/2; ledger age 20->60 aligned n-2260 both gates, plants updated",
+  "enqueued_at": 1797464083.3947341
+ },
+ {
+  "job_id": "CLAIM-TestB-1831",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 238,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 by TestB-1831 before work",
+  "enqueued_at": 1797464083.3975685
+ },
+ {
+  "job_id": "TLDR-P1832",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Production/20261216-1832.md",
+   "hq/lane_tldr/Production/20261216-1832.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1832 picked none exit 4 pool starved",
+  "enqueued_at": 1797464120.291597
+ },
+ {
+  "job_id": "TLDR-1839d",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1271.lock",
+   "hq/inbox_ravi/r-1271.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "dashboard a0",
+  "enqueued_at": 1797464120.2925417
+ },
+ {
+  "job_id": "TLDR-1835a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1272.lock",
+   "hq/inbox_ravi/r-1272.md",
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R4.md",
+   "job_instances/PDF-FRESH-CHECK-U9-ravi-R3.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "FRESH U9/U12 reactivated CLAIMABLE + r-1272 answers n-2274..2279",
+  "enqueued_at": 1797464152.2057266
+ },
+ {
+  "job_id": "SWEEP-1839",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1829-resp.md",
+   "hq/lane_tldr/Production/20261216-1832-resp.md",
+   "hq/team_ravi/production-20261216-1832__production__1832.md",
+   "hq/team_ravi/production-20261216-1835__production__1835.md",
+   "hq/team_ravi/testb-20261216-1831__testb__1831.md"
+  ],
+  "deletes": [],
+  "lines_added": 67,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

@@ -70,3 +70,10 @@
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "production", "ts": "2026-12-16T23:32:10Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-16T23:32:57Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-16T23:32:58Z"}
+{"ev": "add", "id": "A-17", "job": "sz-ctx-lane-tldr", "kind": "WORKER", "resp": "production", "what": "Fix PDF-PANEL-IMAGE v9 fm hq_note path to plans/job_instances/<instance_id>.files/submit.md (check+path); every v9 instance seal refuses until then", "evidence": "Context 1828 seal exit1 deliverable absent PDF-PANEL-IMAGE-u4p2-P1-ravi-R1.files/submit.md; submit at target path; 4/5 checks pass comp0.782 halo0.036", "ts": "2026-12-16T23:36:08Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-16T23:37:30Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-16T23:37:30Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-16T23:37:55Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "production", "ts": "2026-12-16T23:37:55Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-16T23:39:06Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-16T23:39:06Z"}
