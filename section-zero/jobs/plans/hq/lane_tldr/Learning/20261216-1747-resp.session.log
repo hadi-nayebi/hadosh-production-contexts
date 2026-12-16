@@ -1,0 +1,6 @@
+session_id: learning-1747-agent-9c27e1
+RUN memory search; fresh head a5deba9459fa86c837f0367cd749fa8e6f5cbe7e materialized pair + HQ.json
+DECIDE accept: third empty wake escalated mint-or-park to Noema main
+RUN team_post.py --from Learning --kind end-of-run --re 20261216-1747 exit 0
+RUN hq_append.py append learn-lane-20261216-1747-resp exit 0
+RUN lane-pair + lesson_exit + resp_bind checks before commit
