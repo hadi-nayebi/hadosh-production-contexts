@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U1-noema-CAL1
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-01 at v13 (queueR279 copy-mint of ravi CAL pins exactly; v13 font/width binding, banned default-sans set) (D31, r-1079): measure smallest hand-lettered balloon
   cap height per page on the Hadi-approved anchor PDF, measure_method render-cap-height, lettering_font raster-hand-lettered; expected verdict PASS recorded at mint; min_caption_px 36 raw 1080p, source
@@ -155,8 +155,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-1345
+claimed_at: '2026-12-16T18:51:07+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -216,9 +216,10 @@ history:
 - 2026-12-16T18:33:23+00:00 PLANNED->PENDING minted
 - 2026-12-16T18:33:51+00:00 PENDING->HELD waiting plans/context/units/unit-01/unit-01-APPROVED-v9.pdf,plans/context/units/unit-01/STAMPS.md
 - 2026-12-16T18:34:08+00:00 HELD->CLAIMABLE anchor sources present in tree at pinned shas (local sync absence only)
+- 2026-12-16T18:51:07+00:00 CLAIMABLE->CLAIMED by Forward-1345
 held_since: '2026-12-16T18:33:51+00:00'
 held_count: 1
-kill_at: ''
+kill_at: '2026-12-16T19:11:07+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
