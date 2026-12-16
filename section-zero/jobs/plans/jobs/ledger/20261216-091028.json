@@ -1,0 +1,77 @@
+[
+ {
+  "job_id": "TLDR-0905",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0905-resp.md",
+   "hq/lane_tldr/Context/20261216-0905-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0905 picked none",
+  "enqueued_at": 1797430170.149974
+ },
+ {
+  "job_id": "TLDR-0903a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1032.lock",
+   "hq/inbox_ravi/r-1032.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S3P11-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S3P12-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S3P13-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S3P14-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S3P15-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S4P16-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S4P17-ravi-PROD.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S4P18-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P11.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P11.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P12.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P12.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P13.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P13.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P14.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P14.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P15.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-PROD/briefs/P15.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S4-ravi-PROD/briefs/P16.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S4-ravi-PROD/briefs/P16.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S4-ravi-PROD/briefs/P17.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S4-ravi-PROD/briefs/P17.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S4-ravi-PROD/briefs/P18.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S4-ravi-PROD/briefs/P18.txt",
+   "jobs/ctx/TLDR-0903a.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 1271,
+  "lines_removed": 23,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "mint U10S3/S4 panels P11-P18 ravi production, collage wording fix, r-1032 answering n-2131/2132/2133",
+  "enqueued_at": 1797430182.2920938
+ },
+ {
+  "job_id": "SWEEP-0910",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-0908__testb__0908.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 12 drifted text files"
+ }
+]
