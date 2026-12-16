@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-1714",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1714.md",
+   "hq/lane_tldr/Context/20261216-1714.session.log",
+   "hq/lane_tldr/TestB/20261216-1713-resp.md",
+   "hq/lane_tldr/TestB/20261216-1713-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1713 idle"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1714 picked none exit4",
+  "enqueued_at": 1797459294.4024942
+ },
+ {
+  "job_id": "TLDR-P1714",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1714.md",
+   "hq/lane_tldr/Production/20261216-1714.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1714 picked none exit4",
+  "enqueued_at": 1797459339.8459482
+ },
+ {
+  "job_id": "SWEEP-1715",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1713__context__1713.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/deviation_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 29,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

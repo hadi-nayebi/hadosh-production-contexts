@@ -1,0 +1,9 @@
+session_id: prod-worker-20261216-1714-1797459284-118769
+17:14:49 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+17:14:55 step 1 EXIT 0 FETCH_HEAD 62850ea47a24; previous 1711 TLDR+resp paired
+17:14:55 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1714 --side ravi --run-kind production --claim
+17:15:35 step 2 EXIT 4 NONE claimable; 15 candidates skipped side noema != ravi; unlocked 0 running own none blocked own none
+17:15:35 DECIDE picked none MINIMAL per body exit 4; repeat starvation is mint fault for agent/Ravi-main
+17:15:35 step 3 RUN write TLDR plans/hq/lane_tldr/Production/20261216-1714.md
+17:15:35 step 3 EXIT 0 TLDR written
+17:15:39 step 4 RUN python3 plans/context/jobcommit.py TLDR-P1714 "Production 1714 picked none exit4" --files plans/hq/lane_tldr/Production/20261216-1714.md plans/hq/lane_tldr/Production/20261216-1714.session.log --author ravi
