@@ -7,6 +7,7 @@ Do not edit by hand. Rebuild: `python3 build_index.py`. Check: `python3 build_in
 
 **By owner (writer):** Noema 52 · Ravi 46
 
+**Verdict now:** accept 90 · problems 8  ·  **Kind:** atomic 91 · composite 7
 **Verdict now:** accept 89 · problems 8 · stale 1  ·  **Kind:** atomic 91 · composite 7
 
 Verdict = latest review by the assigned reviewer: accept, problems, or stale (it reviewed an older version).
@@ -43,7 +44,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [VIDEO-CREATE](json/VIDEO-CREATE.md) | Create the video root file | Ravi | Noema | atomic | 8 | conversation->standards | video | 9 | accept (r9) | 1 |
 | [UNIT-CREATE](json/UNIT-CREATE.md) | Create one empty unit file and point to it | Ravi | Noema | atomic | 6 | transcript | unit | 8 | accept (r7) | 0 |
 | [BEAT-CREATE](json/BEAT-CREATE.md) | Create the beat containers for one unit | Ravi | Noema | atomic | 6 | transcript | unit | 9 | accept (r11) | 3 |
-| [SCENE-CREATE](json/SCENE-CREATE.md) | Create empty scene container | Noema | Ravi | atomic | 8 | assets+PDF->JSON | scene | 7 | stale (r7) | 3 |
+| [SCENE-CREATE](json/SCENE-CREATE.md) | Create empty scene container | Noema | Ravi | atomic | 8 | assets+PDF->JSON | scene | 7 | accept (r8) | 3 |
 | [BEAT-TEXT-FILL](json/BEAT-TEXT-FILL.md) | Fill beat text from locked transcript | Noema | Ravi | atomic | 5 | transcript | beat | 5 | accept (r4) | 1 |
 | [BEAT-AUDIO-LINK](json/BEAT-AUDIO-LINK.md) | Link one beat's voice take and word timings | Ravi | Noema | atomic | 6 | assets->JSON | beat | 7 | accept (r8) | 0 |
 | [UNIT-AUDIO-FEEL](json/UNIT-AUDIO-FEEL.md) | Set the unit's pauses by ear for rhythm | Ravi | Noema | atomic | 10 | assets->JSON | unit | 8 | accept (r9) | 2 |
