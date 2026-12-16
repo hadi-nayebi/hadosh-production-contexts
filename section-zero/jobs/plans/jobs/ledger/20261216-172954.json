@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "TLDR-1106a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSEMBLE R3 star3 stamp + 8 production stamps + U11S6 SEG-IMAGE mint + ASSEMBLE U10 R4 v11 mint with score pin + ledger/pipeline",
+  "enqueued_at": 1797438861.312019
+ },
+ {
+  "job_id": "TLDR-1321a",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "tldr1321 stamp CONTEXT U7S4, mint ASSET-PLAN v20 R4 + ASSEMBLE v12 R6, D32 row, note r-1089",
+  "enqueued_at": 1797445676.826961
+ },
+ {
+  "job_id": "TLDR-B1728",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1728.md",
+   "hq/lane_tldr/TestB/20261216-1728.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1728 TLDR picked none",
+  "enqueued_at": 1797460174.2527368
+ },
+ {
+  "job_id": "SWEEP-1729",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1726-resp.md",
+   "hq/team_ravi/context-20261216-1727__context__1727.md",
+   "hq/team_ravi/production-20261216-1727__production__1727.md"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
