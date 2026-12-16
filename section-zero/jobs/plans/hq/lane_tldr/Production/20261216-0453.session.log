@@ -1,0 +1,17 @@
+session_id: prod-worker-20261216-0453-83ffa412
+04:53:34 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+04:53:36 step 1 EXIT 0 head 9f53d8015
+04:53:39 step 2 RUN read OPS-LANE-TLDR.md v10 + plans/AGENTS.md + job_types/AGENTS.md + prev 0450 TLDR/resp presence
+04:53:39 step 2 EXIT 0 prev answered, claim allowed
+04:53:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0453 --side ravi --run-kind production --claim
+04:53:43 step 3 EXIT 0 lane_wake claim
+04:53:46 step 4 RUN read history+instance+sources
+04:54:00 step 4 EXIT 0 history+instance+sources read, blob shas match FETCH_HEAD
+04:54:13 step 5 RUN write context_pack.md + submit note (cites @9f53d8015, blob shas match source pins)
+04:54:17 step 6 RUN SZ_GIT_ROOT=~/workspace/section-zero/repo pdf_checks context + purpose-count + container_checks note
+04:54:18 step 6 EXIT 0/0 pdf+purpose and note checks
+04:54:22 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U14S1-ravi-PROD --output plans/job_instances/PDF-SEG-CONTEXT-U14S1-ravi-PROD/context_pack.md
+04:54:22 step 7 EXIT 0 seal
+04:54:31 DECIDE checks 2/2 = 2 deliverable checks (pdf+purpose, note); TLDR-P kept per Production body despite OPS-LANE-TLDR regex, reported F1
+04:54:31 step 8 RUN write TLDR + jobcommit TLDR-P0453
+04:54:32 step 8 EXIT 0 jobcommit TLDR-P0453

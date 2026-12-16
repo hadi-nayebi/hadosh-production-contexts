@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261216-0453-a1
+04:53:30 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; read previous TLDR+resp
+04:53:35 step 1 EXIT 0 fetched 9f53d8015; previous 0450 resp present accept
+04:53:35 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0453 --side ravi --claim
+04:53:39 step 2 EXIT 0 lane_wake output in scratch/context-0453-wake.txt
+04:53:43 step 3 RUN read history files + instance + type v12
+04:53:47 step 3 EXIT 0 history+instance read
+04:53:47 step 4 RUN read segments/transcript/example pack U11S1
+04:53:52 step 4 EXIT 0 sources read S1 B099-B099.2
+04:53:52 step 5 RUN verify source blobs at FETCH_HEAD vs pinned shas
+04:54:04 step 5 EXIT 0 blobs match pinned at FETCH_HEAD 9f53d8015
+04:54:04 DECIDE cite all claims at FETCH_HEAD 9f53d80152546b452df39f3a225580d6b5a038ab where blobs match pinned; verbatim/close paraphrase per _later
+04:54:04 step 6 RUN write context_pack.md + submit note
+04:54:08 step 6 EXIT 0 pack+note written 15 claims purpose 1
+04:54:08 step 7 RUN deliverable checks pdf_checks context SZ_GIT_ROOT=mirror + note check
+04:54:11 step 7 EXIT 0/0 context PASS note PASS
+04:54:11 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U12S1-ravi-PROD --output plans/job_instances/PDF-SEG-CONTEXT-U12S1-ravi-PROD/context_pack.md
+04:54:18 step 8 EXIT 0 seal SUBMITTED own 0.6
+04:54:18 step 9 RUN write TLDR + jobcommit TLDR-0453 --author ravi
+04:54:22 step 9 EXIT 0 jobcommit TLDR-0453 queued

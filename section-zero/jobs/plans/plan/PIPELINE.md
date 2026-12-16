@@ -1,22 +1,25 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T09:49:46Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T09:54:26Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 122: CLAIMABLE 7, DONE 82, HELD 21, INVALIDATED 8, REJECTED 3, SUBMITTED 1. Claimable now 7 (noema/test 1, ravi/production 5, ravi/test 1); awaiting cross-review 1.
+Instances 131: BLOCKED 2, CLAIMABLE 5, DONE 83, HELD 25, INVALIDATED 8, REJECTED 3, SUBMITTED 5. Claimable now 5 (noema/production 1, ravi/production 4); awaiting cross-review 5.
 
 ## TESTING (in star rounds, not graduated)
 
 - OPS-LANE-RESPOND v9 stars 0/5 | no instances
 - OPS-LANE-TLDR v10 stars 0/5 | no instances
-- PDF-SEG-IMAGE v10 stars 3/5 | CLAIMABLE 2, DONE 6, REJECTED 1
-  - PDF-SEG-IMAGE-U6S1-noema-R4 CLAIMABLE
-  - PDF-SEG-IMAGE-U6S1-ravi-R4 CLAIMABLE
+- PDF-SEG-IMAGE v10 stars 3/5 | BLOCKED 2, DONE 6, REJECTED 1
 
 ## GRADUATED (production instances minted for this video)
 
 - PDF-PANEL-IMAGE v8 stars 5/5 | DONE 2
-- PDF-SEG-CONTEXT v12 stars 5/5 | CLAIMABLE 5, HELD 6, INVALIDATED 2
-  - PDF-SEG-CONTEXT-U10S2-ravi-PROD-R CLAIMABLE
-  - PDF-SEG-CONTEXT-U11S1-ravi-PROD CLAIMABLE
-  - PDF-SEG-CONTEXT-U11S2-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U11S1-ravi-PROD
+- PDF-SEG-CONTEXT v12 stars 5/5 | CLAIMABLE 4, DONE 1, HELD 8, INVALIDATED 2, SUBMITTED 4
+  - PDF-SEG-CONTEXT-U10S2-ravi-PROD-R SUBMITTED
+  - PDF-SEG-CONTEXT-U10S3-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U10S2-ravi-PROD-R
+  - PDF-SEG-CONTEXT-U11S2-ravi-PROD SUBMITTED
+  - PDF-SEG-CONTEXT-U11S3-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U11S2-ravi-PROD
+  - PDF-SEG-CONTEXT-U12S1-ravi-PROD SUBMITTED
+  - PDF-SEG-CONTEXT-U13S1-noema-PROD CLAIMABLE
+  - PDF-SEG-CONTEXT-U13S2-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U13S1-noema-PROD
+  - PDF-SEG-CONTEXT-U14S1-ravi-PROD SUBMITTED
   - PDF-SEG-CONTEXT-U6S1-ravi-PROD CLAIMABLE
   - PDF-SEG-CONTEXT-U6S2-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U6S1-ravi-PROD
   - PDF-SEG-CONTEXT-U8S1-ravi-PROD CLAIMABLE
@@ -25,8 +28,11 @@ Instances 122: CLAIMABLE 7, DONE 82, HELD 21, INVALIDATED 8, REJECTED 3, SUBMITT
   - PDF-SEG-CONTEXT-U9S3-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U9S2-ravi-PROD
   - PDF-SEG-CONTEXT-U9S4-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U9S3-ravi-PROD
   - PDF-SEG-CONTEXT-U9S5-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U9S4-ravi-PROD
-- PDF-SEG-DRAFT v14 stars 5/5 | DONE 1, HELD 7, INVALIDATED 1
-  - PDF-SEG-DRAFT-U11S1-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U11S1-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U11S1-ravi-PROD/context_pack.md
+- PDF-SEG-DRAFT v14 stars 5/5 | CLAIMABLE 1, DONE 1, HELD 9, INVALIDATED 1
+  - PDF-SEG-DRAFT-U10S2-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U10S2-ravi-PROD-R
+  - PDF-SEG-DRAFT-U11S1-ravi-PROD CLAIMABLE
+  - PDF-SEG-DRAFT-U11S2-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U11S2-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U11S2-ravi-PROD/context_pack.md
+  - PDF-SEG-DRAFT-U13S1-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U13S1-noema-PROD,plans/job_instances/PDF-SEG-CONTEXT-U13S1-noema-PROD/context_pack.md
   - PDF-SEG-DRAFT-U6S1-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U6S1-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U6S1-ravi-PROD/context_pack.md
   - PDF-SEG-DRAFT-U8S1-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U8S1-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U8S1-ravi-PROD/context_pack.md
   - PDF-SEG-DRAFT-U9S2-ravi-PROD HELD held_on PDF-SEG-CONTEXT-U9S2-ravi-PROD,plans/job_instances/PDF-SEG-CONTEXT-U9S2-ravi-PROD/context_pack.md
@@ -36,7 +42,7 @@ Instances 122: CLAIMABLE 7, DONE 82, HELD 21, INVALIDATED 8, REJECTED 3, SUBMITT
 - PDF-SEGMENT v16 stars 5/5 | DONE 8, REJECTED 2, SUBMITTED 1
   - PDF-SEGMENT-U7-ravi-PROD-R-R SUBMITTED
 
-## NEXT-TO-TEST (94 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
+## NEXT-TO-TEST (95 catalog types, no instance yet; upstream group first, rank inside a group by instances graduation unlocks — set at mint planning)
 
 - OPS-COMMS (ops/comms)
 - OPS-CONDENSE (ops/condense)
@@ -58,6 +64,7 @@ Instances 122: CLAIMABLE 7, DONE 82, HELD 21, INVALIDATED 8, REJECTED 3, SUBMITT
 - PDF-STAMP80 (pdf/hadi-gate)
 - UNIT-PDF (pdf/composite)
 - TX-AMEND (transcript/readiness)
+- ASSET-ADOPT (asset/readiness)
 - ASSET-PACK (asset/pack)
 - ASSET-PACK-REVIEW (asset/readiness)
 - ASSET-PLAN (asset/plan)
