@@ -8171,6 +8171,10 @@
 {"id": "ctx-lane-20261216-0841-resp", "lane": "Context", "tldr": "20261216-0841", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0841-resp.md", "at": "2026-12-16 08:46 EST"},
 {"id": "ctx-lane-20261216-0844-resp", "lane": "Context", "tldr": "20261216-0844", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0844-resp.md", "at": "2026-12-16 08:50 EST"},
 {"id": "ctx-lane-20261216-0847-resp", "lane": "Context", "tldr": "20261216-0847", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0847-resp.md", "at": "2026-12-16 08:57 EST"},
-{"id": "ctx-lane-20261216-0856-resp", "lane": "Context", "tldr": "20261216-0856", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0856-resp.md", "at": "2026-12-16 09:02 EST"}
+{"id": "ctx-lane-20261216-0856-resp", "lane": "Context", "tldr": "20261216-0856", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0856-resp.md", "at": "2026-12-16 09:02 EST"},
+{"id": "ctx-lane-20261216-0902-resp", "lane": "Context", "tldr": "20261216-0902", "decision": "accept", "flow": "none", "findings_routed": "F1 [L:engine]", "resp": "plans/hq/lane_tldr/Context/20261216-0902-resp.md", "at": "2026-12-16 09:06 EST"},
+{"id": "ctx-lane-20261216-0905-resp", "lane": "Context", "tldr": "20261216-0905", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0905-resp.md", "at": "2026-12-16 09:09 EST"},
+{"id": "ctx-lane-20261216-0908-resp", "lane": "Context", "tldr": "20261216-0908", "decision": "accept", "flow": "none", "findings_routed": "none", "resp": "plans/hq/lane_tldr/Context/20261216-0908-resp.md", "at": "2026-12-16 09:14 EST"},
+{"id": "liaison-esc-0913-1216", "kind": "liaison-escalation", "to": "HQ (main chat)", "body": "brief hq/team_ravi/liaison-20261216-0915__liaison__0915.md re n-2134..n-2137 unanswered oldest ~12m; mint-ahead resolved U10S5/S6, ASSEMBLE noema R1 CLAIMABLE, U13S5P12 prompt decision owed", "at": "2026-12-16 09:15 EST"}
 ]
 }

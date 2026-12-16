@@ -77,20 +77,19 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U8S4P8-ravi-PROD
 type_version: 8
-lifecycle: BLOCKED
-held_on: 'step 2: pinned P8 prompt verbatim twice both collage-split (gen1 bottom 4 sub-panels, gen2 sphere + 3 insets, Earth/spaceship not in brief); skill forbids quiet re-prompt; reactivate only after
-  upstream prompt wording changes'
+lifecycle: CLAIMABLE
+held_on: ''
 objective: PANEL-IMAGE production panel P8 image for Unit 8 S4 from DONE PDF-SEG-DRAFT-U8S4-ravi-PROD draft; graduated type, even-unit Ravi scope; mint-ahead tldr0835 (ravi claimable low, lanes picking);
   CLAIMABLE for lane pick, not a star round, no hand run
 source:
 - path: plans/job_instances/PDF-SEG-DRAFT-U8S4-ravi-PROD/draft.json
-  sha: ccb2605c9835d6f0f34093811171c18cf43bd856a4f7f4ddeecd2b938ea2ed6e
+  sha: c7f203b03e38645feb1b3898107dde81e297f3ef
 - path: plans/job_instances/PDF-SEG-DRAFT-U8S4-ravi-PROD/briefs/P8.txt
-  sha: 9dce222a09c16d3ce27d759620ed0fe56fdf69905b6d8616a547b37f5fdb63b9
+  sha: 94f2a785bf6ea0dee6c31e590d0e651242e82d40
 - path: plans/job_instances/PDF-SEG-DRAFT-U8S4-ravi-PROD/briefs/P8.prompt.txt
-  sha: cec54a257e57a936239b018250e8bfbb056379017bc108ee25cf2721684f61d4
+  sha: f51e1ad39bd82f9acf6ecfe13487adf1429353f9
 - path: plans/context/STANDARDS.draft.json
-  sha: 2e94a43691abd42278a06a103fcf1276e626aacb0a5531a04cc98d22bf1617ba
+  sha: 903f9070b37e40fd317949a1bc73db23c023922d
 scope:
   video: section-zero
   unit: unit-08
@@ -109,11 +108,9 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Production-0840
-claimed_at: '2026-12-16T13:40:41+00:00'
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Ravi
 reviewer_writer: Ravi
 side: ravi
@@ -135,10 +132,20 @@ history:
 - 2026-12-16T13:40:41+00:00 CLAIMABLE->CLAIMED by Production-0840
 - '2026-12-16T13:43:05+00:00 CLAIMED->BLOCKED step 2: pinned P8 prompt verbatim twice both collage-split (gen1 bottom 4 sub-panels, gen2 sphere + 3 insets, Earth/spaceship not in brief); skill forbids quiet
   re-prompt; reactivate only after upstream prompt wording changes'
-kill_at: '2026-12-16T13:50:41+00:00'
-skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
-skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
+- '2026-12-16T14:15:21+00:00 BLOCKED->CLAIMABLE attempt 1: upstream P8 brief+prompt rewritten single full-frame (collage/fly-over wording removed, tldr0912); source shas re-pinned'
 held_since: '2026-12-16T13:43:05+00:00'
+attempt_history:
+- id: PDF-PANEL-IMAGE-U8S4P8-ravi-PROD
+  by: Production-0840
+  at: '2026-12-16T14:15:21+00:00'
+  verdict: killed/reactivated
+  cause: upstream P8 brief+prompt rewritten single full-frame (collage/fly-over wording removed, tldr0912); source shas re-pinned
+changes:
+- upstream P8 brief+prompt rewritten single full-frame (collage/fly-over wording removed, tldr0912); source shas re-pinned
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+chain_strikes: 0
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start

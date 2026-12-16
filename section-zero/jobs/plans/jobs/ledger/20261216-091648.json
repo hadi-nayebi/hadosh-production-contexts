@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "LIAISON-0913",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/team_ravi/liaison-20261216-0915__liaison__0915.md",
+   "hq/team_ravi/liaison-20261216-0916__liaison__0916.md",
+   "jobs/ctx/LIAISON-0913.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison sweep n-2129..2137 brief n-2134..2137",
+  "enqueued_at": 1797430562.8010085
+ },
+ {
+  "job_id": "TLDR-0912a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1033.lock",
+   "hq/inbox_ravi/r-1033.md",
+   "job_instances/PDF-PANEL-IMAGE-U8S4P8-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U8S4-ravi-PROD/briefs/P8.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U8S4-ravi-PROD/briefs/P8.txt",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "U8S4P8 upstream prompt fix + reactivate CLAIMABLE; r-1033 answering n-2134-2137",
+  "enqueued_at": 1797430575.7905195
+ },
+ {
+  "job_id": "SWEEP-0916",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-0914__context__0914.md",
+   "hq/team_ravi/testb-20261216-0914__testb__0914.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 13 drifted text files"
+ }
+]
