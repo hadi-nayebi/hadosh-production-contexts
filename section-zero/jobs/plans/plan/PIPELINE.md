@@ -1,6 +1,6 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-16T13:22:51Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-16T13:25:05Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 265: CLAIMABLE 15, DONE 225, HELD 8, INVALIDATED 10, REJECTED 6, SUBMITTED 1. Claimable now 15 (noema/production 8, ravi/production 7); awaiting cross-review 1.
+Instances 266: CLAIMABLE 14, DONE 228, HELD 8, INVALIDATED 10, REJECTED 6. Claimable now 14 (noema/production 9, ravi/production 5); awaiting cross-review 0.
 
 ## TESTING (in star rounds, not graduated)
 
@@ -9,20 +9,18 @@ Instances 265: CLAIMABLE 15, DONE 225, HELD 8, INVALIDATED 10, REJECTED 6, SUBMI
 
 ## GRADUATED (production instances minted for this video)
 
-- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 5, DONE 48, REJECTED 2, SUBMITTED 1
+- PDF-PANEL-IMAGE v8 stars 5/5 | CLAIMABLE 6, DONE 49, REJECTED 2
   - PDF-PANEL-IMAGE-U11S2P6-noema-PROD CLAIMABLE held_on prompt fix landed upstream queueR221, awaiting reactivate
-  - PDF-PANEL-IMAGE-U11S3P7-noema-PROD SUBMITTED
   - PDF-PANEL-IMAGE-U11S3P8-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P10-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P11-noema-PROD CLAIMABLE
   - PDF-PANEL-IMAGE-U11S4P9-noema-PROD CLAIMABLE
+  - PDF-PANEL-IMAGE-U9S5P12-noema-PROD CLAIMABLE
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 44, INVALIDATED 2
 - PDF-SEG-DRAFT v15 stars 5/5 post-star versions [15] | DONE 45, INVALIDATED 1
-- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 10, DONE 5
+- PDF-SEG-IMAGE v11 stars 5/5 | CLAIMABLE 8, DONE 7
   - PDF-SEG-IMAGE-U10S1-ravi-PROD CLAIMABLE
-  - PDF-SEG-IMAGE-U12S6-ravi-PROD CLAIMABLE
   - PDF-SEG-IMAGE-U6S4-ravi-PROD CLAIMABLE
-  - PDF-SEG-IMAGE-U8S2-ravi-PROD CLAIMABLE
   - PDF-SEG-IMAGE-U8S3-ravi-PROD CLAIMABLE
   - PDF-SEG-IMAGE-U9S2-noema-PROD CLAIMABLE
   - PDF-SEG-IMAGE-U9S3-noema-PROD CLAIMABLE
