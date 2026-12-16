@@ -4,6 +4,8 @@ limit is never hit). Nobody else commits to this branch: jobcommit.py only enque
 
   pusher.py --once        one cycle, then exit
   pusher.py --loop [60]   cycle forever every N seconds (run under the supervisor)
+  pusher.py --loop adaptive   ADAPT-1905: interval from the rate budget (60-300 s, idle 180 s, pause <300)
+  pusher.py --selftest-adaptive   planted test of the interval rule (no GitHub)
   pusher.py --status      queue depth, budget, last cycle
   pusher.py --selftest-noema-pull   planted-fixture test of the Noema row pull (no GitHub)
 
@@ -48,7 +50,12 @@ CACHE = HID + 'cache/'          # blob-sha -> content we pushed/read (for +A -D 
 STOP = HID + 'STOP'             # touch to pause the pusher (saved stop state)
 HOUR_CAP = 320                  # FIX-2235 raised 2026-12-13 21:13 (Ravi): queue 22 while GitHub remaining ~4734/5000; sync pulls + batches shared the 160 cap and starved landings ~15 min. Still under the <=500/h Ravi-side budget.
 REGIME_START = 1797047310       # 22:48:30 EST reset: calls before the batch regime do not count against the new cap
-FLOOR = 800
+FLOOR = 300                     # ADAPT-1905 (Hadi 19:02): pause only under 300 left (was 800)
+# ADAPT-1905 (Hadi 19:02: push as close to real time as the budget allows). The loop interval is
+# computed every cycle from the free /rate_limit read: projected pusher use until reset stays within
+# BUDGET_SHARE of what remains (the rest is left for Noema and readers). Floor/ceiling below.
+BUDGET_SHARE = 0.40
+INTERVAL_MIN, INTERVAL_MAX, INTERVAL_IDLE, IDLE_TICK = 60, 300, 180, 60
 NOEMA_PULL_FLOOR = 1500         # NOEMA-ROW-SYNC-0108: extra row/beat pull-down only above this
 NOEMA_PULL_MAX_BLOBS = 40       # cache-miss blob GETs per cycle for that pull (never contents GETs)
 MAX_COMMITS = 8                 # FIX-2220: was 40; a 19-commit chain took ~40 s to build while
@@ -101,11 +108,54 @@ def save_state(s):
     json.dump(s, open(STATE + '.tmp', 'w')); os.replace(STATE + '.tmp', STATE)
 
 
+def adaptive_interval(remaining, reset, now, calls_per_cycle, queue_depth, share=BUDGET_SHARE):
+    """ADAPT-1905: seconds until the next cycle, and why. Pure function (selftested).
+    remaining < FLOOR -> pause until reset; empty queue -> idle (local queue checked every 60 s);
+    else the shortest interval whose projected use until reset fits share * remaining."""
+    to_reset = max(0, (reset or 0) - now)
+    if remaining is not None and remaining < FLOOR:
+        return max(INTERVAL_MIN, to_reset + 5), f'pause: remaining {remaining} < {FLOOR} until reset'
+    if queue_depth == 0:
+        return INTERVAL_IDLE, f'idle: queue empty (local check every {IDLE_TICK}s)'
+    cpc = max(1.0, calls_per_cycle or 10.0)
+    budget = share * max(1, remaining or 0)
+    need = to_reset * cpc / budget if to_reset else INTERVAL_MIN
+    secs = int(min(INTERVAL_MAX, max(INTERVAL_MIN, need)))
+    return secs, (f'budget: {cpc:.1f} calls/cycle x {to_reset/60:.0f} min to reset vs {share:.0%} of '
+                  f'{remaining} -> {need:.0f}s, clamped {secs}s')
+
+
+def own_cap(st):
+    """ADAPT-1905: own rolling-hour cap = max(HOUR_CAP, share of remaining at the last rate read)."""
+    return max(HOUR_CAP, int(BUDGET_SHARE * (st.get('rl') or {}).get('remaining', 0)))
+
+
+def selftest_adaptive():
+    """Planted: lots left -> floor 60; little left -> long (ceiling); under 300 -> pause; empty -> idle."""
+    now = 1_000_000; ok = True
+    cases = [('lots left', (4900, now + 2400, now, 11, 3), lambda s, r: s == 60 and r.startswith('budget')),
+             ('little left', (320, now + 3600, now, 11, 3), lambda s, r: s == 300 and r.startswith('budget')),
+             ('middle', (1500, now + 3600, now, 30, 3), lambda s, r: 60 < s < 300),
+             ('under 300', (250, now + 1200, now, 11, 3), lambda s, r: s == 1205 and r.startswith('pause')),
+             ('empty queue', (4900, now + 2400, now, 11, 0), lambda s, r: s == 180 and r.startswith('idle')),
+             ('reset passed', (4900, now - 5, now, 11, 2), lambda s, r: s == 60)]
+    for name, args, good in cases:
+        s, r = adaptive_interval(*args)
+        res = good(s, r); ok &= res
+        print(f"{'PASS' if res else 'FAIL'} {name}: {s}s ({r})")
+    st = {'rl': {'remaining': 4900}}; c = own_cap(st); res = c == 1960; ok &= res
+    print(f"{'PASS' if res else 'FAIL'} own cap at 4900 left: {c}")
+    res = own_cap({}) == HOUR_CAP; ok &= res
+    print(f"{'PASS' if res else 'FAIL'} own cap with no rate read: {own_cap({})}")
+    print('selftest-adaptive', 'PASS' if ok else 'FAIL'); return 0 if ok else 1
+
+
 class API:
     def __init__(self, st): self.st, self.n = st, 0
     def __call__(self, method, path, body=None):
-        if len([t for t in self.st['calls'] if t > max(time.time() - 3600, REGIME_START)]) >= HOUR_CAP:
-            raise Stop(f'own cap {HOUR_CAP}/hr reached')
+        cap = own_cap(self.st)
+        if len([t for t in self.st['calls'] if t > max(time.time() - 3600, REGIME_START)]) >= cap:
+            raise Stop(f'own cap {cap}/hr reached')
         code, res = gh.call(method, path, body)
         self.n += 1; self.st['calls'].append(time.time())
         if code in (403, 429):
@@ -697,6 +747,7 @@ def cycle(dry=False):
         code, rl = gh.call('GET', '/rate_limit')      # free: does not count against the 5,000/h
         core = (rl or {}).get('resources', {}).get('core', {}) if code == 200 else {}
         remaining, reset = core.get('remaining', 0), core.get('reset', 0)
+        if code == 200: st['rl'] = {'remaining': remaining, 'reset': reset, 'at': time.time()}
         if code != 200 or remaining < FLOOR:
             st['paused_until'] = reset; save_state(st)
             msg = f'PAUSED remaining {remaining} < {FLOOR}, reset {datetime.datetime.fromtimestamp(reset, NY):%H:%M:%S} | queue {gitq.depth()}'
@@ -895,10 +946,11 @@ def cycle(dry=False):
     if dry: return 'DRY-RUN: ' + '; '.join(notes)
     gitq.done_inflight()
     st['last'] = {'at': now_ny().isoformat(), 'commits': 1 if sha else 0, 'jobs': landed, 'calls': api.n, 'sha': sha}
+    if api.n: st['cpc_hist'] = (st.get('cpc_hist', []) + [api.n])[-10:]   # ADAPT-1905: calls per cycle
     save_state(st)
     hour = len([t for t in st['calls'] if t > max(time.time() - 3600, REGIME_START)])
     summary = (f'BATCH {sha[:7] if sha else "-"} jobs {landed} ({", ".join(e["job_id"] for e in ledger)[:500]}) | calls {api.n} | '
-               f'own last hr {hour}/{HOUR_CAP} | remaining ~{remaining - api.n} | queue {gitq.depth()} | unowned drift {unowned}'
+               f'own last hr {hour}/{own_cap(st)} | remaining ~{remaining - api.n} | queue {gitq.depth()} | unowned drift {unowned}'
                + (f' | {"; ".join(notes)}' if notes else ''))
     if sha or notes or entries: log_line(summary)
     return summary
@@ -910,19 +962,39 @@ def main(a):
         print(json.dumps({'queue': gitq.depth(), 'own_calls_last_hour': hour, 'last': st.get('last'),
                           'paused_until': st.get('paused_until'), 'stop_file': os.path.exists(STOP)}, indent=1)); return 0
     if '--loop' in a:
-        i = a.index('--loop'); every = int(a[i + 1]) if len(a) > i + 1 and a[i + 1].isdigit() else 60
+        i = a.index('--loop'); arg = a[i + 1] if len(a) > i + 1 else '60'
+        adaptive = arg == 'adaptive'                       # ADAPT-1905
+        every = int(arg) if arg.isdigit() else 60
         open(HID + 'pusher.pid', 'w').write(str(os.getpid()))
         n = gitq.recover_inflight()
         if n: log_line(f'START: {n} in-flight entries from a killed cycle put back in the queue')
+        if adaptive: log_line(f'START adaptive interval: share {BUDGET_SHARE:.0%}, floor {INTERVAL_MIN}s, ceiling {INTERVAL_MAX}s, idle {INTERVAL_IDLE}s, pause under {FLOOR}')
         while True:
             t0 = time.time()
             try: cycle()
             except Exception as ex: log_line(f'LOOP ERROR {type(ex).__name__}: {ex}')
             open(HID + 'heartbeat', 'w').write(now_ny().isoformat())
             st = load_state(); pu = st.get('paused_until') or 0
+            if adaptive:
+                rl = st.get('rl') or {}
+                h = sorted(st.get('cpc_hist') or [10]); cpc = h[len(h) // 2]
+                secs, why = adaptive_interval(rl.get('remaining'), rl.get('reset'), time.time(), cpc, gitq.depth())
+                wait = max(5, secs - (time.time() - t0))
+                line = f'{now_ny():%Y-%m-%d %H:%M:%S} | INTERVAL {secs}s | remaining {rl.get("remaining")} | queue {gitq.depth()} | {why}'
+                try:
+                    with open(HID + 'interval.log', 'a') as f: f.write(line + '\n')
+                except OSError: pass
+                if st.get('last_interval') != (secs, why.split(':')[0]):
+                    log_line(line.split(' | ', 1)[1]); st['last_interval'] = (secs, why.split(':')[0]); save_state(st)
+                end = time.time() + wait
+                while time.time() < end:                    # idle: local queue check every 60 s, no API
+                    time.sleep(min(IDLE_TICK, max(1, end - time.time())))
+                    if why.startswith('idle') and gitq.depth() > 0: break
+                continue
             wait = max(5, every - (time.time() - t0))
             if pu and pu > time.time(): wait = max(wait, min(pu - time.time() + 5, 900))
             time.sleep(wait)
+    if '--selftest-adaptive' in a: return selftest_adaptive()
     if '--selftest-noema-pull' in a: return selftest_noema_pull()
     if '--selftest-inbox-create-only' in a: return selftest_inbox_create_only()
     if '--selftest-delete' in a: return selftest_delete()

@@ -40,6 +40,6 @@ if [ -f "$HID/pusher.pid" ] && kill -0 "$(cat "$HID/pusher.pid")" 2>/dev/null; t
   kill "$(cat "$HID/pusher.pid")" 2>/dev/null; sleep 1
 fi
 [ -f "$HID/STOP" ] && { echo "pusher stopped by STOP file; not starting"; exit 0; }
-GH_CALLER=pusher setsid nohup python3 "$P" --loop 180 >> "$HID/pusher.out" 2>&1 < /dev/null &
+GH_CALLER=pusher setsid nohup python3 "$P" --loop adaptive >> "$HID/pusher.out" 2>&1 < /dev/null &
 sleep 3
 echo "pusher started pid $(cat "$HID/pusher.pid" 2>/dev/null)"

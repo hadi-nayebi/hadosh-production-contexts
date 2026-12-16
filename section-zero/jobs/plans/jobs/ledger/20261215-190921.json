@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "GATE-1905a",
+  "author": "ravi",
+  "files": [
+   "context/pusher.py",
+   "context/pusher_supervise.sh",
+   "jobs/ctx/GATE-1905a.md"
+  ],
+  "deletes": [],
+  "lines_added": 93,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "pusher: adaptive interval 60-300s from rate budget (40% share), idle 180s w/ 60s local check, pause <300; selftest",
+  "enqueued_at": 1797379680.534052
+ }
+]
