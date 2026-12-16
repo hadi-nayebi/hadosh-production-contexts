@@ -1,0 +1,29 @@
+[
+ {
+  "job_id": "MANIFESTO-2200-1215",
+  "author": "ravi",
+  "files": [
+   "context/reports/MANIFESTO-2200-1215.md",
+   "hq/team_ravi/manifesto-20261215-2201-2__manifesto__2201.md",
+   "hq/team_ravi/manifesto-20261215-2201__manifesto__2201.md",
+   "job_types/_explainers/PDF-SEG-DRAFT/README.md",
+   "job_types/_explainers/PDF-SEG-DRAFT/job03-PDF-SEG-DRAFT.md",
+   "jobs/ctx/MANIFESTO-2200-1215.md",
+   "manifesto/20261215-22.md"
+  ],
+  "deletes": [],
+  "lines_added": 136,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "MANIFESTO-2200-1215.md": [
+    0,
+    435
+   ]
+  },
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 22:00 stars 2 graduated 0/98 job3 explainer",
+  "enqueued_at": 1797390205.4402766
+ }
+]
