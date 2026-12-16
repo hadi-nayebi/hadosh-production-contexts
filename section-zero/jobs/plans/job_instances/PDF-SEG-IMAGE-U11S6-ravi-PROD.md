@@ -95,7 +95,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-IMAGE-U11S6-ravi-PROD
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-IMAGE production unit-11 S6: place panel P14 and letter balloons from DONE PDF-SEG-DRAFT-U11S6-ravi-PROD draft + DONE panel image PDF-PANEL-IMAGE-U11S6P14-noema-PROD (stamped DONE ravi-tldr1106,
   checks 3/3); graduated v11, production run once, side-chat agent review; minted wake1106 answering n-2163 (mint U11S6 once P14 stamps) and ravi production starved at 0 claimable; last segment for unit-11
@@ -157,10 +157,19 @@ history:
 - 2026-12-16T16:21:43+00:00 CLAIMABLE->CLAIMED by Production-1120
 - 2026-12-16T16:24:04+00:00 CLAIMED->RUNNING
 - 2026-12-16T16:24:04+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U11S6-ravi-PROD/pages.json
+- 2026-12-16T16:27:34+00:00 SUBMITTED->IN_REVIEW by noema-queueR265
+- 2026-12-16T16:27:34+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T16:41:43+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: f563cd7b84114e4a327b15e26fa8437e5890d9cfe518c8d118b227e96dd22b61
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-SEG-IMAGE-U11S6-ravi-PROD/pages.json
+reviewed_at: '2026-12-16T16:27:34+00:00'
+review_wait_minutes: 3.5
+review:
+  by: noema-queueR265
+  verdict: 'yes'
+  evidence: checks verbatim 4/4 exit 0 re-run; sample P14 both balloons verbatim vs DONE draft bold catch/same word, axis_labels [], silent none, panel_images prompt/image sha bound, 0 wrong
+  at: '2026-12-16T16:27:34+00:00'
 ---
 # PDF-SEG-IMAGE — Place panels and letter balloons
 ## 1. Start
