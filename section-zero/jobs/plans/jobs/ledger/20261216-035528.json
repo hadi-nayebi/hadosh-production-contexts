@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "TLDR-0350",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-0350-resp.md",
+   "hq/lane_tldr/Context/20261216-0350-resp.session.log",
+   "hq/team_ravi/context-20261216-0354__context__0354.md",
+   "jobs/ctx/TLDR-0350.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0350 accept landed, F1 routed",
+  "enqueued_at": 1797411297.0412848
+ }
+]
