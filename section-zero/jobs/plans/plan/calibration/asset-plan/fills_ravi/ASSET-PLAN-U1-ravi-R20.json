@@ -1,0 +1,61 @@
+{
+ "instance_id": "ASSET-PLAN-U1-ravi-R20",
+ "objective": "ASSET-PLAN v20 test round 20 ravi mint-ahead (pipeline RED ravi-builder 0 claimable 1552; R14 U4 reactivated same wake, this is the second ahead): FINAL-stamped unit-01 PDF unit-01-APPROVED-v9.pdf sha256 3900601ba7b6d3c8, list every asset one row per unique asset; CLAIMABLE lane pick, no hand run; ask Noema copy-mint U1 R20 same input",
+ "source": [
+  {
+   "path": "plans/context/units/unit-01/unit-01-APPROVED-v9.pdf",
+   "sha": "99451b012f82a01683fd78cfeff7a1b435e1dbc7"
+  },
+  {
+   "path": "plans/context/assets/registry.json",
+   "sha": "6d749a9293f2cdcee8b4a08b4045fccea0d5eeea"
+  },
+  {
+   "path": "plans/context/compartments/unit-01.json",
+   "sha": "9a1a7c6a63a01d5865d3247dd205f4a608826dc2"
+  },
+  {
+   "path": "plans/context/STANDARDS.draft.json",
+   "sha": "903f9070b37e40fd317949a1bc73db23c023922d"
+  }
+ ],
+ "scope": {
+  "video": "section-zero",
+  "unit": "unit-01",
+  "segment": "",
+  "scene": "",
+  "beat": ""
+ },
+ "target_files": [
+  "plans/job_instances/ASSET-PLAN-U1-ravi-R20/asset_plan.json",
+  "plans/job_instances/ASSET-PLAN-U1-ravi-R20.md",
+  "plans/hq/inbox_ravi/ASSET-PLAN-U1-ravi-R20-submit.md"
+ ],
+ "target_paths": [],
+ "may_create_paths": [
+  "/unit",
+  "/pdf_sha",
+  "/registry_sha",
+  "/transcript_sha",
+  "/assets",
+  "/panels_walked",
+  "/empty_panels"
+ ],
+ "depends_on_instances": [],
+ "unit_pdf": "plans/context/units/unit-01/unit-01-APPROVED-v9.pdf",
+ "unit_transcript": "plans/context/compartments/unit-01.json",
+ "asset_registry": "plans/context/assets/registry.json",
+ "asset_plan": "plans/job_instances/ASSET-PLAN-U1-ravi-R20/asset_plan.json",
+ "lead_inbox": "inbox_ravi",
+ "unit": "unit-01",
+ "pdf_sha": "3900601ba7b6d3c8",
+ "registry_sha": "eb9689f4e89f0b8b",
+ "transcript_sha": "48a8f60b939b6724",
+ "pdf_pages": 16,
+ "standards_file": "plans/context/STANDARDS.draft.json",
+ "panels_per_page": 4,
+ "beat_ids": "B001,B002,B003,B004,B005,B006,B007,B008",
+ "side": "ravi",
+ "run_kind": "test",
+ "priority": 5
+}
