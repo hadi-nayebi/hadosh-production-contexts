@@ -1,0 +1,9 @@
+session_id: exec-1200-813c3ea4666a
+RUN sync refresh.py base d59eddf02119 head 8f9a12fd9a1c exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v9 lanes.noema.yaml Execute=builder exit 0
+DECIDE previous 1152 resp absent one wake (1149 resp present) proceed, agent owes 1152 resp first
+RUN lane_wake.py --lane Execute --worker Execute-1200 --side noema --claim exit 3 NONE claimable, review-instead list 5 SUBMITTED non-maker
+RUN grep lifecycle CLAIMABLE plans/job_instances/*.md exit 0 count 0 (312 DONE 18 SUBMITTED 8 HELD 13 INVALIDATED 6 REJECTED)
+DECIDE picked none mint-ahead gap, claim nothing, MINIMAL TLDR queued TLDR-1200
+RUN OPS-LANE-TLDR v11 deliverable checks verbatim fills report_file=20261216-1200.md lane=Execute exit 0/0
+DECIDE commit TLDR+session log one guarded push force=False readback byte-identical
