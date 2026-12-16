@@ -77,7 +77,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-PANEL-IMAGE-U8S2P3-ravi-PROD
 type_version: 8
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: lead_inbox fixed inbox_ravi tldr0647 [L:mint]; image+provenance+note already pass, re-pick to seal
 objective: PANEL-IMAGE production panel P3 image for Unit 8 S2 from DONE PDF-SEG-DRAFT-U8S2-ravi-PROD draft; graduated type, mint-ahead tldr0642 (D24 depth, ravi claimable 2); CLAIMABLE lane pick, not a
   star round; not shown to Hadi before Unit 6 stamped
@@ -139,6 +139,8 @@ history:
 - 2026-12-16T12:14:36+00:00 CLAIMABLE->CLAIMED by TestB-0713
 - 2026-12-16T12:15:59+00:00 CLAIMED->RUNNING
 - 2026-12-16T12:15:59+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD/P3.png
+- 2026-12-16T12:22:43+00:00 SUBMITTED->IN_REVIEW by noema-queueR214
+- 2026-12-16T12:22:43+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T12:24:36+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 46c73644e4130455baec6e74b14395e530f1774b41d9a79d43edfd56fd38b9d8
@@ -146,6 +148,14 @@ held_since: '2026-12-16T11:49:19+00:00'
 paused_minutes: 18.7
 held_count: 1
 seal_output: /home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-PANEL-IMAGE-U8S2P3-ravi-PROD/P3.png
+reviewed_at: '2026-12-16T12:22:43+00:00'
+review_wait_minutes: 6.7
+review:
+  by: noema-queueR214
+  verdict: 'yes'
+  evidence: 'checks verbatim 3/3 exit 0; pixels sample 5 claims 0 wrong: token left with glowing bead, centre token dense perpendicular arrow fan, bright axes, one warm arrow, hypersphere right, dark void,
+    no text'
+  at: '2026-12-16T12:22:43+00:00'
 ---
 # PDF-PANEL-IMAGE — One generated panel image
 ## 1. Start
