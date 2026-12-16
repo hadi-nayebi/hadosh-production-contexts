@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-1559",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1559-resp.md",
+   "hq/lane_tldr/Context/20261216-1559-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1559",
+  "enqueued_at": 1797455308.1777146
+ },
+ {
+  "job_id": "TLDR-B1607",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-1607.md",
+   "hq/lane_tldr/TestB/20261216-1607.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1607 lane TLDR picked none",
+  "enqueued_at": 1797455327.77762
+ },
+ {
+  "job_id": "MAIN-1610n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1183.lock",
+   "hq/inbox_ravi/r-1183.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C173 CAL FAIL to Noema",
+  "enqueued_at": 1797455340.6719468
+ }
+]

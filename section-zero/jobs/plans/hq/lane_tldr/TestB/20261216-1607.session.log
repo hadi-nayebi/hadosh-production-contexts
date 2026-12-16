@@ -1,0 +1,9 @@
+session_id: TestB-20261216-1607-worker
+16:08:02 step 1 RUN git fetch fresh muse/sz-jobs + read prev TLDR 1601 (resp pending, one wake) + OPS-LANE-TLDR v11
+16:08:04 step 1 EXIT 0 prev 1601 TLDR present resp pending one wake, type v11 read
+16:08:04 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1607 --side ravi --claim
+16:08:46 step 2 EXIT 4 NONE claimable, 18 SKIPPED side noema != ravi, blocked own PDF-FRESH-CHECK-U8-ravi-R1
+16:08:46 DECIDE picked none MINIMAL per OPS-LANE-TLDR v11 exit 4, no hand pick, review candidate ASSET-PLAN-U4-ravi-R14 is agent work not worker claim
+16:08:46 step 3 RUN write TLDR 20261216-1607.md picked none stamps none/none
+16:08:46 step 3 EXIT 0 TLDR written
+16:08:46 step 4 RUN python3 plans/context/jobcommit.py TLDR-B1607 "TestB 1607 lane TLDR picked none" --files plans/hq/lane_tldr/TestB/20261216-1607.md plans/hq/lane_tldr/TestB/20261216-1607.session.log --author ravi
