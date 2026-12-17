@@ -1,0 +1,102 @@
+[
+ {
+  "job_id": "MAIN-2108b",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U1T-ravi-R3.md",
+   "job_instances/ASSET-ADOPT-U3T-ravi-R2.md",
+   "job_instances/ASSET-ADOPT-U5T-ravi-R4.md",
+   "job_instances/ASSET-ADOPT-U7T-ravi-R8.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U14S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U10S2-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U10S4-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U10S6-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U11S3-ravi-PROD.md",
+   "job_instances/PDF-SEG-DRAFT-U14S1-ravi-PROD.md",
+   "job_types/_later/OPS-LANE-RESPOND.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-72 lessons 12 runs + done_at backfill + owner-request bump",
+  "enqueued_at": 1797474600.3533325
+ },
+ {
+  "job_id": "TLDR-2127a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1341.lock",
+   "hq/inbox_ravi/r-1341.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 2127: answer n-2338..2341, hourly rates, asks",
+  "enqueued_at": 1797474614.291103
+ },
+ {
+  "job_id": "TLDR-2114",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2114.md",
+   "hq/lane_tldr/Context/20261216-2114.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2114 cross-review ASSET-ADOPT-U7T-noema-R8 recommend yes",
+  "enqueued_at": 1797474618.59951
+ },
+ {
+  "job_id": "MAIN-2133n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1342.lock",
+   "hq/inbox_ravi/r-1342.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1342 sprint 20:52 fixes",
+  "enqueued_at": 1797474620.663165
+ },
+ {
+  "job_id": "TLDR-B2122",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2122.md",
+   "hq/lane_tldr/TestB/20261216-2122.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 77,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2122 cross-review ASSET-ADOPT-U7T-noema-R8 verdict yes",
+  "enqueued_at": 1797474637.1110775
+ }
+]

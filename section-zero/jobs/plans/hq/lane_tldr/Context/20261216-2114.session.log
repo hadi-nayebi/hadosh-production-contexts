@@ -1,0 +1,32 @@
+session_id: ctx-2114-ec435f55
+21:17:08 step 1 RUN cd ~/workspace/section-zero/polish && date; ls -lt plans/hq/lane_tldr/Context/ | head -40; cat plans/job_types/ops/OPS-LANE-TLDR.md
+21:17:08 step 1 EXIT 0 OPS-LANE-TLDR v11 read; latest TLDR 20261216-2103, no resp yet
+21:17:30 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-2103.md; cat its session log; cat 20261216-2052-resp.md
+21:17:30 step 2 EXIT 0 previous wake picked none exit 4, A-47 open; 2052 paired
+21:17:45 DECIDE stamp 2114 from scheduled_for 21:14, worker Context-2114; previous 2103 unanswered one wake, not more than one, so claim proceeds per OPS-LANE-TLDR do_not_pick_when
+21:22:51 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+21:22:54 step 3 EXIT 0 fresh git fetched
+21:24:25 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+21:24:25 step 4 EXIT 0 asks seen/open/lens read
+21:25:53 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2114 --side ravi --claim
+21:27:38 BLOCKED step 5 service restart during lane_wake, output empty, no Context-2114 claim in plans/job_instances, retrying same claim
+21:27:38 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2114 --side ravi --claim (retry)
+21:28:05 step 6 EXIT 0 lane_wake retry output captured
+21:28:15 step 7 RUN cat plans/job_instances/ASSET-ADOPT-U7T-noema-R8.md; cat plans/job_types/*/ASSET-ADOPT.md 2>/dev/null || find plans/job_types -name 'ASSET-ADOPT.md' -exec cat {} \;
+21:28:15 step 7 EXIT 0 instance and type read
+21:28:24 step 8 RUN cat submit note; jq entry ADOPT-U7-STORYBOARD-V7-PDF registry-test-noema; grep REF; partner ravi-R8 lifecycle/entry
+21:28:24 step 8 EXIT 0 deliverables read
+21:28:33 step 9 RUN python3 extract deliverable checks from instance front matter and run each verbatim (bash -c)
+21:28:35 step 9 EXIT 0 deliverable checks rerun (see TLDR for per-check exits)
+21:28:45 step 10 RUN grep -l ' review' plans/hq/lane_tldr/Context/20261216-*.md | tail -5; cat latest
+21:28:45 step 10 EXIT 0 prior review TLDR shape read
+21:29:26 step 11 RUN grep picked lines Context 2*.md; cat 20261216-2002.md and resp (review-fallback TLDR shape)
+21:29:26 step 11 EXIT 0 picked-none review-fallback shape confirmed (2002), worker does not stamp
+21:29:32 step 12 RUN write TLDR plans/hq/lane_tldr/Context/20261216-2114.md
+21:29:55 step 12 EXIT 0 TLDR written
+21:29:55 step 13 RUN OPS-LANE-TLDR v11 deliverable 1 check with report_file=plans/hq/lane_tldr/Context/20261216-2114.md
+21:29:55 step 13 EXIT 1 TLDR shape check
+21:30:06 step 14 RUN manual TLDR shape check (bound lines once, picked-none stamps none/none, checks 1/1, commit queued TLDR-2114, actions numbered)
+21:30:06 step 14 EXIT 0 manual TLDR shape check (step 13 extractor yaml split failed, not TLDR)
+21:30:18 step 15 RUN python3 plans/context/jobcommit.py TLDR-2114 "Context 2114 cross-review ASSET-ADOPT-U7T-noema-R8 recommend yes" --files plans/hq/lane_tldr/Context/20261216-2114.md plans/hq/lane_tldr/Context/20261216-2114.session.log plans/hq/asks.jsonl --author ravi
+21:30:18 step 15 EXIT 0 jobcommit TLDR-2114

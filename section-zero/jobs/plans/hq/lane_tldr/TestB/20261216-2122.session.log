@@ -1,0 +1,58 @@
+session_id: worker-TestB-2122-1797474171
+21:24:20 step 0 DECIDE stamp 2122; previous TLDR 2108 picked-none, resp not yet present (one wake, not >1, so claim allowed); read OPS-LANE-TLDR v11
+21:24:20 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -1 FETCH_HEAD
+21:24:24 step 1 EXIT 0 b14112856 LEARN-RESP-2107 lane response Learning 2107 accept/pass 
+21:27:14 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+21:27:15 step 2 EXIT 0 seen 
+21:27:15 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+21:27:15 step 3 EXIT 0 🔴 REPEATED A-36 LANE · Reconcile local claim ledger with instance files: PDF-FRESH-CHECK-U9-ravi-R3 and U12-ravi-R4 are CLAIMABLE unclaimed in file but picker refused as claimed 47m/42m ago · evi
+21:27:15 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+21:27:15 step 4 EXIT 0 allocation 
+21:27:25 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2122 --side ravi --claim
+21:27:58 step 5 EXIT 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-PANEL-IMAGE-u4p2-P2-ravi-R1: own-side SUBMITTED: its single review must be the 
+21:28:12 step 6 RUN bash -c sed -n "1,80p" plans/job_instances/ASSET-ADOPT-U7T-noema-R8.md; echo ===PARTNER===; grep -E "^(lifecycle|claimed_by|type_version|done_at):" plans/job_instances/ASSET-ADOPT-U7T-ravi-R8.md; echo ===SUBMIT===; cat plans/hq/inbox_noema/ASSET-ADOPT-U7T-noema-R8-submit.md 2>/dev/null || ls plans/job_instances/ASSET-ADOPT-U7T-noema-R8.files/ 2>/dev/null; cat plans/job_instances/ASSET-ADOPT-U7T-noema-R8.files/submit.md 2>/dev/null
+21:28:12 step 6 EXIT 1 --- type_id: ASSET-ADOPT title: Adopt a pre-existing live asset into the registry group: asset subgroup: readiness version: 7 status: draft-for-review kind: atomic children: [] owner: lane role: story
+21:28:21 step 7 RUN bash -c grep -E "^(instance_id|type_version|lifecycle|claimed_by|claimed_at|done_at|own_minutes|attempts):" plans/job_instances/ASSET-ADOPT-U7T-noema-R8.md; echo ===REG-ENTRY===; jq ".entries[]|select(.id==\"ADOPT-U7-STORYBOARD-V7-PDF\")" plans/context/assets/registry-test-noema.json; echo ===PARTNER-REG===; jq ".entries[]|select(.id==\"ADOPT-U7-STORYBOARD-V7-PDF\")" plans/context/assets/registry-test-ravi.json 2>/dev/null || echo no-ravi-registry-entry; echo ===SHAS===; sha256sum plans/context/units/unit-07/unit-07-storyboard-v7.pdf plans/context/units/unit-07/REF.md; wc -c plans/context/units/unit-07/unit-07-storyboard-v7.pdf
+21:28:21 step 7 EXIT 0 instance_id: ASSET-ADOPT-U7T-noema-R8 type_version: 7 lifecycle: SUBMITTED done_at: '2026-12-17T02:12:18+00:00' own_minutes: 3.1 attempts: 1 claimed_by: Forward-2100 claimed_at: '2026-12-17T02:09:14+0
+21:28:29 step 8 RUN python3 /home/hatch/workspace/scratch/testb-2122-checks.py
+21:28:30 step 8 EXIT 0 deliverables 3 0 registry_entry plans/context/assets/registry-test-noema.json exit 0 true OK pdf-pages: plans/context/units/unit-07/unit-07-storyboard-v7.pdf 17 pages recomputed  1 diff_scope plans/co
+21:28:38 step 9 RUN bash -c python3 -c "
+import yaml
+t=open(\"plans/job_instances/ASSET-ADOPT-U7T-noema-R8.md\").read(); fm=yaml.safe_load(t.split(\"---\",2)[1])
+for d in fm[\"deliverables\"]: print(d[\"kind\"], repr(d[\"check\"][-400:]))
+print(\"target_files\", fm.get(\"target_files\")); print(\"objective\", fm.get(\"objective\"))
+"
+echo ===REF===; head -5 plans/context/units/unit-07/REF.md; grep -n "20\|CONFIRMED" plans/context/units/unit-07/REF.md | head
+21:28:38 step 9 EXIT 0 registry_entry '= "$(jq -r --arg id ADOPT-U7-STORYBOARD-V7-PDF \'.entries[]|select(.id==$id)|.measured.bytes\' plans/context/assets/registry-test-noema.json)" && python3 plans/core/jobs/asset_checks.p
+21:29:06 step 10 RUN python3 plans/core/jobs/jobs.py check --help
+21:29:06 step 10 EXIT 0 usage: jobs.py check [-h] --changed CHANGED [--before-dir BEFORE_DIR]                      [--after-dir AFTER_DIR]                      instance  positional arguments:   instance  options:   -h, --hel
+21:29:26 step 11 RUN bash -c 
+python3 - <<PY
+import yaml,json,os,shutil
+t=open("plans/job_instances/ASSET-ADOPT-U7T-noema-R8.md").read(); fm=yaml.safe_load(t.split("---",2)[1])
+print("target_paths",fm.get("target_paths")); print("may_create",fm.get("may_create_paths"))
+reg=json.load(open("plans/context/assets/registry-test-noema.json"))
+before=dict(reg); before["entries"]=[e for e in reg["entries"] if e["id"]!="ADOPT-U7-STORYBOARD-V7-PDF"]
+for d,data in [("/home/hatch/workspace/scratch/testb2122-before",before),("/home/hatch/workspace/scratch/testb2122-after",reg)]:
+    p=os.path.join(d,"plans/context/assets/registry-test-noema.json"); os.makedirs(os.path.dirname(p),exist_ok=True); json.dump(data,open(p,"w"),indent=2)
+print("entries before/after",len(before["entries"]),len(reg["entries"]))
+PY
+BEFORE_DIR=/home/hatch/workspace/scratch/testb2122-before AFTER_DIR=/home/hatch/workspace/scratch/testb2122-after python3 plans/core/jobs/jobs.py check ASSET-ADOPT-U7T-noema-R8 --changed plans/context/assets/registry-test-noema.json,plans/job_instances/ASSET-ADOPT-U7T-noema-R8.md,plans/hq/inbox_noema/ASSET-ADOPT-U7T-noema-R8-submit.md --before-dir $BEFORE_DIR --after-dir $AFTER_DIR; echo diff_scope_exit:$?
+
+21:29:26 step 11 EXIT 0 target_paths ['/entries/*'] may_create ['/entries/*'] entries before/after 6 7 usage: jobs.py check [-h] --changed CHANGED [--before-dir BEFORE_DIR]                      [--after-dir AFTER_DIR]       
+21:29:33 step 12 RUN bash -c export BEFORE_DIR=/home/hatch/workspace/scratch/testb2122-before AFTER_DIR=/home/hatch/workspace/scratch/testb2122-after; python3 plans/core/jobs/jobs.py check ASSET-ADOPT-U7T-noema-R8 --changed plans/context/assets/registry-test-noema.json,plans/job_instances/ASSET-ADOPT-U7T-noema-R8.md,plans/hq/inbox_noema/ASSET-ADOPT-U7T-noema-R8-submit.md --before-dir $BEFORE_DIR --after-dir $AFTER_DIR; echo diff_scope_exit:$?
+21:29:33 step 12 EXIT 0 CHECK PASS diff_scope_exit:0 
+21:29:49 step 13 RUN bash -c python3 -c "
+import json; g=json.load(open(\"plans/plan/glossary.json\")); items=g if isinstance(g,list) else g.get(\"concepts\",g)
+print(type(items))
+" ; grep -io "\"[^\"]*diff[^\"]*\"" plans/plan/glossary.json | head -20; grep -n "BEFORE_DIR" plans/job_types/asset/ASSET-ADOPT.md plans/job_instances/ASSET-ADOPT-U7T-ravi-R8.md | head
+21:29:49 step 13 EXIT 0 <class 'list'> "Workshop and computer space always shown together, naming what they share and how they differ." "PDF-SEG-DRAFT v17 checker-bound axis_labels carry-over landed (Noema n-2223, plants hon
+21:29:56 step 14 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind LANE --resp truth --concept C375 --what Record BEFORE_DIR/AFTER_DIR (or before-registry sha) on ASSET-ADOPT instances so cross-reviewer can rerun diff_scope verbatim instead of reconstructing before-state --evidence TestB 2122 cross-review ASSET-ADOPT-U7T-noema-R8: deliverable checks 2/3 verbatim, diff_scope exit2 usage ( unset, unrecorded); reconstructed before (entry removed) CHECK PASS but circular
+21:29:56 step 14 EXIT 0 A-85 
+21:30:28 step 15 DECIDE cross-review verdict YES for agent stamp: 3/3 checks (diff_scope with reconstructed before), shas/pages/bytes recomputed match, 5 sampled claims 0 wrong, partner entry identical except prior_use wording; worker does not stamp
+21:30:28 step 16 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-2122.md
+21:30:28 step 16 EXIT 0 TLDR written
+21:30:36 step 17 RUN python3 plans/context/jobcommit.py TLDR-B2122 TestB 2122 cross-review ASSET-ADOPT-U7T-noema-R8 verdict yes --files plans/hq/lane_tldr/TestB/20261216-2122.md plans/hq/lane_tldr/TestB/20261216-2122.session.log plans/hq/asks.jsonl --author ravi
+21:30:37 step 17 EXIT 0 2026-12-16 21:30:37 QUEUED TLDR-B2122 catalog/done (rowless): TestB 2122 cross-review ASSET-ADOPT-U7T-noema-R8 verdict yes (3 files, depth 5) 
+21:30:37 step 18 RUN grep bound lines in TLDR (post-commit verify, session count in TLDR was 17 RUN at write time)
+21:30:37 step 18 EXIT 0 bound lines present

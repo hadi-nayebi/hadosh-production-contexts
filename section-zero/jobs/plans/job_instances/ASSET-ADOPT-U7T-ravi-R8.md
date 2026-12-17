@@ -131,6 +131,7 @@ maker_run: ''
 held_since: ''
 held_minutes: 0
 done_at: '2026-12-17T01:01:34+00:00'
+lesson: a run claimed before its pinned input lands in git reads as broken on the other side; commit refuses a CLAIMABLE instance whose pinned inputs are unlanded | L×I=16 | landed owner-request plans/job_types/_later/OPS-LANE-RESPOND.md
 own_minutes: 2.8
 attempts: 0
 plan_row: ADOPT-U7-STORYBOARD-V7-PDF

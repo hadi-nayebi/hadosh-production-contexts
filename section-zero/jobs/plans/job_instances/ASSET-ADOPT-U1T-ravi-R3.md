@@ -124,7 +124,8 @@ claimed_at: '2026-12-16T22:55:06+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
+done_at: '2026-12-16T23:25:27+00:00'
+lesson: none — clean pass, registry checks 3/3, cross-review yes; no new defect (recorded 2026-12-16 21:08 EST, A-72; done_at backfilled from history DONE stamp)
 own_minutes: ''
 attempts: 0
 plan_row: ADOPT-U1-APPROVED-PDF

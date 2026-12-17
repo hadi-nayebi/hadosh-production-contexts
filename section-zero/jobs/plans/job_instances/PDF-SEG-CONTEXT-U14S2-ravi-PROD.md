@@ -103,7 +103,8 @@ redo_of: ''
 deadline: ''
 claimed_by: TestB-0458
 claimed_at: '2026-12-16T10:00:50+00:00'
-done_at: ''
+done_at: '2026-12-16T11:08:01+00:00'
+lesson: none — clean production pass; no new defect (recorded 2026-12-16 21:08 EST, A-72; done_at backfilled from history DONE stamp)
 own_minutes: ''
 attempts: 0
 writer: Ravi
