@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "RD-Context-22532296",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U10-ravi-R21.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 1 (REVFALLBACK-0034)",
+  "enqueued_at": 1797548004.4746885
+ },
+ {
+  "job_id": "MINTPDF2-1753",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U9S5-noema-REG12.md",
+   "job_instances/PDF-SEG-CONTEXT-U9S5-ravi-REG12.md",
+   "job_instances/PDF-SEGMENT-U8-noema-REG11.md",
+   "job_instances/PDF-SEGMENT-U8-ravi-REG11.md"
+  ],
+  "deletes": [],
+  "lines_added": 722,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint-pdf2: regression pairs SEGMENT U8 REG11 v16 + SEG-CONTEXT U9S5 REG12 v12, both sides, pass1 critique ravi, pass2 owed noema",
+  "enqueued_at": 1797548018.78485
+ },
+ {
+  "job_id": "SWEEP-1754",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1748-resp.md",
+   "hq/team_ravi/context-20261217-1751__context__1751.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
