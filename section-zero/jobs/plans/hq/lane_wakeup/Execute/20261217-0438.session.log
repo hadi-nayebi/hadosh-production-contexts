@@ -1,0 +1,9 @@
+session_id: execute-0438-ab37acb1f7bd4495
+RUN sync.py exit 0 head d682bfa2c7c078dfc093bd78e6932154a6fc93de fetch_changed 32 syncset 5/5 present
+DECIDE fresh types OPS-LANE-WAKEUP v15 / OPS-LANE-RESPOND v15 / OPS-LANE-TLDR v12 override scheduled v10/v9; report lane_wakeup/Execute
+RUN lane_wake.py --lane Execute --worker Execute-0438 --side noema --claim exit 0 REVIEW-DEADLINE fallback PDF-SEGMENT-U12-ravi-REG7 resp-debt debt=6 oldest 20261217-0355
+SKIP 8 side-ravi CLAIMABLE unlocked (side!=noema builder pick) and own-side SUBMITTED (cross-review only)
+RUN fetch.py exit 0 segments+submit note+compartment+transcript from tree blobs; partner segments/note ABSENT (HELD)
+RUN checks.py exit 0 3/3 deliverable checks verbatim PASS/true/OK, 5 segments 16 panels beats B099-B102.3
+RUN transcript read exit 0 boundaries S1-S5 each one scene, sampled 5/5
+DECIDE verdict yes recommended; worker does not stamp, responder stamps fallback review
