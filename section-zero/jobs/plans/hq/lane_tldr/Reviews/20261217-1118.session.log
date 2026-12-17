@@ -1,0 +1,17 @@
+session_id: reviews-1118-10dab18a
+RUN sync.py head 8997185ab8cee2eaf14fc85cf83105419228408f fetched 49/147 exit 0 sync set verified
+RUN read fresh OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema Reviews=reviewer exit 0
+RUN read previous landed WAKEUP 20261217-1058 resp missing exit 0
+RUN lane_wake Reviews-1118 exit 4 CLAIM REFUSED U14+U9 SKILL/STYLE local style PDFs missing (remote present)
+RUN filled 6 style PDFs + 2 target PDFs from local copies blob-sha verified vs fresh tree exit 0
+RUN lane_wake Reviews-1118 exit 0 CLAIMED PDF-LEGIBILITY-U9-noema-R14 kill 16:43:51Z (U14 refused Execute-1121 ledger)
+RUN gh_batch claim commit exit 3 pace guard 198/200 wait ~100s
+BLOCKED claim commit pace guard; read instructions only, no generation before claim lands
+RUN gh_batch claim commit retry exit 3 lifecycle DONE->CLAIMED refused
+DECIDE collision loser: Context-1116 claimed U9 16:18:12Z DONE 16:20:10Z reviewed 16:22:41Z at head ea345371; abandon local claim, never work it
+RUN sync.py head ea345371d2e9d48cd02b55b67ccfa34c6a565474 fetched 49/136 exit 0 local U9 restored DONE Context-1116
+RUN lane_wake Reviews-1118 exit 4 NONE claimable U14 CLAIM REFUSED Execute-1121 ledger 4m ago; resp-debt debt=3 oldest 20261216-2248
+RUN remote verify head 10dab18acdf533a14e55e2c6b4891d37c2bff840 U14 CLAIMABLE claimed_by empty (ledger claim unlanded) U9 DONE Context-1116 exit 0
+SKIP minting, SKIP side:ravi, SKIP stealing ledger-held U14, SKIP stamp/own-production review
+DECIDE picked none honest; WAKEUP+log direct commit gh_batch force=False read back byte-identical
+RUN wakeup shape check OPS-LANE-WAKEUP v15 deliverables tldr+instance exit 0
