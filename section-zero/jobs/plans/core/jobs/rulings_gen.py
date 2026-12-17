@@ -14,7 +14,7 @@ Usage:
   rulings_gen.py --selftest
 Exit 0 ok, 1 refusal (duplicate/malformed row, stale projection), 2 usage.
 """
-import re, sys
+import os, re, sys
 
 ROW = re.compile(r"^\|\s*(D\d+)\s*\|(.*)\|\s*$")
 
@@ -23,6 +23,9 @@ def parse(text):
     for ln in text.splitlines():
         m = ROW.match(ln.strip())
         if not m:
+            if re.match(r"^\|\s*d\d+\s*\|", ln.strip()):
+                raise ValueError(f"lowercase ruling id row refuses, never "
+                                 f"silently dropped: {ln.strip()[:60]}")
             continue
         rid, rest = m.group(1), m.group(2)
         cells = [c.strip() for c in rest.split("|")]
@@ -44,25 +47,41 @@ def parse(text):
         raise ValueError("no D-rows found; empty rulings source refuses")
     return "\n".join(rows) + "\n"
 
+def _read(path):
+    try:
+        with open(path) as f:
+            return f.read()
+    except (OSError, UnicodeDecodeError) as e:
+        raise ValueError(f"unreadable {path}: {e}")
+
 def main(argv):
     if argv == ["--selftest"]:
         return selftest()
+    if any(a.startswith("--") for a in argv) and not (
+            len(argv) == 3 and argv[0] == "--check"
+            and not any(a.startswith("--") for a in argv[1:])):
+        print(__doc__); return 2
     if len(argv) == 3 and argv[0] == "--check":
         try:
-            want = parse(open(argv[1]).read())
+            want = parse(_read(argv[1])); have = _read(argv[2])
         except ValueError as e:
             print(f"REFUSED: {e}"); return 1
-        have = open(argv[2]).read()
         if have != want:
             print("REFUSED: RULINGS.md stale vs DESIGN_LOG; regenerate, "
                   "never hand-edit the projection"); return 1
         print(f"OK rulings fresh ({want.count(chr(10))} rows)"); return 0
     if len(argv) == 2:
+        if os.path.realpath(argv[0]) == os.path.realpath(argv[1]):
+            print("REFUSED: output is the DESIGN_LOG source itself; "
+                  "generating onto it would destroy the log"); return 1
         try:
-            out = parse(open(argv[0]).read())
+            out = parse(_read(argv[0]))
+            with open(argv[1], "w") as f:
+                f.write(out)
         except ValueError as e:
             print(f"REFUSED: {e}"); return 1
-        open(argv[1], "w").write(out)
+        except OSError as e:
+            print(f"REFUSED: unwritable {argv[1]}: {e}"); return 1
         print(f"OK wrote {out.count(chr(10))} ruling rows to {argv[1]}")
         return 0
     print(__doc__); return 2
@@ -89,6 +108,21 @@ def selftest():
         cases.append(("check fresh", main(["--check", log, rul]) == 0))
         open(rul, "a").write("ruling: D9 hand edited stale row here\n")
         cases.append(("check stale refuses", main(["--check", log, rul]) == 1))
+        cases.append(("same-file refuses intact",
+                      main([log, log]) == 1 and open(log).read() == ok))
+        link = os.path.join(d, "link.md"); os.symlink(log, link)
+        cases.append(("symlink-to-source refuses intact",
+                      main([log, link]) == 1 and open(log).read() == ok))
+        cases.append(("missing source refuses",
+                      main([os.path.join(d, "nope.md"), rul]) == 1))
+        cases.append(("missing projection refuses",
+                      main(["--check", log, os.path.join(d, "nope.md")]) == 1))
+        cases.append(("unknown flag usage", main(["--bogus", rul]) == 2))
+        try:
+            parse(ok + "| d9 | t | lowercase ruling row vanishes | x | r | v | OPEN |\n")
+            cases.append(("lowercase id refuses", False))
+        except ValueError:
+            cases.append(("lowercase id refuses", True))
     bad = [n for n, p in cases if not p]
     print(f"rulings_gen selftest {len(cases)-len(bad)}/{len(cases)}"
           + (f" FAIL {bad}" if bad else ""))
