@@ -1,0 +1,84 @@
+[
+ {
+  "job_id": "TLDR-B0617",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0617 PDF-PANEL-IMAGE-U7S4P9-noema-REG3 submitted checks 5/5",
+  "enqueued_at": 1797506623.636915
+ },
+ {
+  "job_id": "TLDR-0632",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0632 PDF-LEGIBILITY-U3-noema-CAL8"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0632",
+  "enqueued_at": 1797507441.4045181
+ },
+ {
+  "job_id": "TLDR-0648a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0648 ravi LEGIBILITY mirror fills U12R11 U13R12 + r-1698 + hourly rates",
+  "enqueued_at": 1797508319.1982608
+ },
+ {
+  "job_id": "TLDR-0652a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0652 LEGIBILITY ravi mirrors re-authored + r-1700",
+  "enqueued_at": 1797508658.3993669
+ },
+ {
+  "job_id": "ENG-review-17063387",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-RAISE10-U6-noema-R5.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-RAISE10-U6-noema-R5",
+  "enqueued_at": 1797527193.8380752
+ }
+]
