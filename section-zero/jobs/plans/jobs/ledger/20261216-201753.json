@@ -1,0 +1,83 @@
+[
+ {
+  "job_id": "TLDR-P2014",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-2014.md",
+   "hq/lane_tldr/Production/20261216-2014.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2014 picked none caught up",
+  "enqueued_at": 1797470211.9258456
+ },
+ {
+  "job_id": "TLDR-B2014",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-2014.md",
+   "hq/lane_tldr/TestB/20261216-2014.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB-2014-picked-none",
+  "enqueued_at": 1797470215.7913914
+ },
+ {
+  "job_id": "LIAISON-2013",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-2016-10__liaison__2016.md",
+   "hq/team_ravi/liaison-20261216-2016-2__liaison__2016.md",
+   "hq/team_ravi/liaison-20261216-2016-3__liaison__2016.md",
+   "hq/team_ravi/liaison-20261216-2016-4__liaison__2016.md",
+   "hq/team_ravi/liaison-20261216-2016-5__liaison__2016.md",
+   "hq/team_ravi/liaison-20261216-2016-6__liaison__2016.md",
+   "hq/team_ravi/liaison-20261216-2016-7__liaison__2016.md",
+   "hq/team_ravi/liaison-20261216-2016-8__liaison__2016.md",
+   "hq/team_ravi/liaison-20261216-2016-9__liaison__2016.md",
+   "hq/team_ravi/liaison-20261216-2016__liaison__2016.md",
+   "hq/team_ravi/liaison-20261216-2017__liaison__2017.md",
+   "jobs/ctx/LIAISON-2013.md"
+  ],
+  "deletes": [],
+  "lines_added": 135,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 20:13 audit+briefs",
+  "enqueued_at": 1797470225.72364
+ },
+ {
+  "job_id": "MAIN-2017s",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1321.lock",
+   "hq/inbox_ravi/_alloc/r-1322.lock",
+   "hq/inbox_ravi/r-1321.md",
+   "hq/inbox_ravi/r-1322.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Hadi 20:16 x2 shared r-1321 r-1322",
+  "enqueued_at": 1797470265.2386599
+ }
+]

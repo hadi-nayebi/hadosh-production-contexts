@@ -1,0 +1,11 @@
+session_id: prod-16d533350125
+20:14:28 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-TLDR v11; check previous Production TLDR pair
+20:14:28 step 1 EXIT 0 fetch_ok; previous 20261216-2011 TLDR+resp present
+20:15:00 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+20:15:35 step 2 EXIT 0 seen/open done; A-49 A-54 REPEATED; lens production
+20:15:35 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2014 --side ravi --run-kind production --claim
+20:16:21 step 3 EXIT 3 NONE claimable; review-instead ASSET-ADOPT-U7T-ravi-R8 PDF-PANEL-IMAGE-u4p2-P2-ravi-R1
+20:16:21 step 4 RUN grep PIPELINE/coverage production open gaps held
+20:16:45 step 4 EXIT 0 PIPELINE 01:05Z PRODUCTION CAUGHT UP 267 DONE 0 open; coverage gaps 0 held 15
+20:16:45 DECIDE picked none is caught-up not mint fault; no new MINT ask
+20:16:45 step 5 RUN jobcommit TLDR-P2014 TLDR+session log

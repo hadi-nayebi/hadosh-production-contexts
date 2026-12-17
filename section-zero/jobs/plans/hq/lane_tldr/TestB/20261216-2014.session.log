@@ -1,0 +1,16 @@
+session_id: TestB-2014-c17cd98c
+20:14:26 step 1 RUN ls plans/hq/lane_tldr/TestB/; date
+20:14:26 step 1 EXIT 0 prev 2012 TLDR present, no 2012-resp yet (one wake, not >1)
+20:14:40 step 2 RUN cat 20261216-2012.md + session.log; head OPS-LANE-TLDR.md v11
+20:14:40 step 2 EXIT 0 prev picked none exit4 11 SKIPPED; type v11 read
+20:15:11 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+20:15:24 step 3 EXIT 0 fresh fetch ok HEAD 163fb3756
+20:15:24 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2014 --side ravi --claim
+20:15:56 step 4 EXIT 4 NONE claimable, 10 SKIPPED all own-side SUBMITTED awaiting noema cross-review (6 PDF-PANEL-IMAGE, 2 ASSET-ADOPT, 2 PDF-FRESH-CHECK); noema candidate from 2012 gone
+20:15:56 step 5 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+20:15:57 step 5 EXIT 0 open A-36,37 age10, A-50,51 age7, A-59 age5, A-61,62 age4, A-66 age3 all REPEATED; lens truth
+20:16:09 DECIDE picked none exit4; reprint A-37 not duplicate; truth lens: counts recomputed from lane_wake SKIPPED lines, stamps none/none, commit queued not landed
+20:16:45 step 6 RUN python3 TLDR shape check picked-none stamps/actions/worker_session
+20:16:55 step 6 EXIT 0 tldr_shape_ok
+20:16:55 step 7 RUN python3 plans/context/jobcommit.py TLDR-B2014 TestB-2014-picked-none --files plans/hq/lane_tldr/TestB/20261216-2014.md plans/hq/lane_tldr/TestB/20261216-2014.session.log plans/hq/asks.jsonl --author ravi
+20:17:05 step 7 EXIT 0 QUEUED TLDR-B2014 depth 2
