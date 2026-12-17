@@ -1,0 +1,11 @@
+session_id: reviews-1938-worker-48cb4ac0-ef49-4241-9a85-c5ba50aa9ae0
+RUN sync copy 13934 from lane-reviews-1928 exit 0
+BLOCKED GET muse/sz-jobs head 403 API rate limit exceeded 2026-12-17T00:39:12Z exit 1 hard stop no retry
+RUN read last-local OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Reviews=reviewer exit 0
+RUN sync-set local verify all present exit 0
+RUN stale census CLAIMABLE 3 SUBMITTED 15 exit 0
+DECIDE picked none, claim nothing without fresh head, commit queued only
+SKIP side:ravi PDF-FRESH-CHECK-U12-ravi-R4
+SKIP builder CLAIMABLE PDF-PANEL-IMAGE copies
+UNCLEAR 1928-resp landed state unverifiable at fresh head
+RUN OPS-LANE-TLDR v11 deliverable shape check (see check output)

@@ -1,0 +1,15 @@
+session_id: reviews-1928-worker-7458e9f3-4556-4875-881d-cc521d15c845
+RUN sync diff-first fetch 21 head fa62ab6a12163083e64457ae8ce3b42f13c21319 exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous 20261216-1918 TLDR+resp exit 0
+RUN lane_wake --top 10 exit 0 NEXT builder PDF-PANEL-IMAGE-u5p6-P3-noema-R2
+RUN lane_wake --tags review --claim exit 0 REVIEW fallback U9 do-not-claim
+DECIDE picked none: no CLAIMABLE side:noema reviewer; fallback stamp is agent layer, maker same lane
+SKIP side:ravi PDF-FRESH-CHECK-U12-ravi-R4
+SKIP builder CLAIMABLE PDF-PANEL-IMAGE copies
+RUN U9 sha256 pdf/transcript/standards match exit 0
+RUN U9 deliverable checks blind/report/status/note exit 0/0/0/0
+RUN pdfinfo/pdfimages/pdftotext sample V8 V5 T1 P5 correct, V22 wrong pinned video-frame only exit 0
+DECIDE sample 1/5 wrong at threshold, agent stamps
+RUN OPS-LANE-TLDR v11 deliverable checks (see tldr check output)
+DECIDE commit TLDR+session log only, readback byte-identical
