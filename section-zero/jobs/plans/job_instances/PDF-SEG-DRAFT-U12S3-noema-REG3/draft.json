@@ -1,0 +1,72 @@
+{
+ "unit": "unit-12",
+ "segment": "S3",
+ "panels": [
+  {
+   "panel_id": "P7",
+   "beat_ids": [
+    "B100.2"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P7",
+     "text": "It's still adding, but not one simple sum anymore."
+    },
+    {
+     "panel_id": "P7",
+     "text": "Every word takes a little from every word before it, and its direction keeps turning."
+    }
+   ],
+   "purpose": "threads from every word to every earlier word; whole sentence re-points at once",
+   "panel_brief": "Comic panel inside computer space: a row of word tiles for one sentence, fine glowing threads running from every word tile back to every earlier word tile, every tile tilted a little differently as the whole sentence re-points at once; purpose: threads from every word to every earlier word; whole sentence re-points at once.",
+   "effect": "threads from every word to every earlier word, whole sentence re-points at once, each word tile turning slightly",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U12S3-noema-REG3/briefs/P7.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U12S3-noema-REG3/briefs/P7.prompt.txt"
+  },
+  {
+   "panel_id": "P8",
+   "beat_ids": [
+    "B100.3"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P8",
+     "text": "Not every word lends the same amount."
+    },
+    {
+     "panel_id": "P8",
+     "text": "River lends a lot."
+    }
+   ],
+   "purpose": "thread thickness shows how much is borrowed, never labelled",
+   "panel_brief": "Comic panel inside computer space: the word bank receiving threads of clearly different thickness, one thick bright thread from river, one hair-thin thread from the, the rest in between, none of them marked; purpose: thread thickness shows how much is borrowed, never labelled.",
+   "effect": "thread thickness varies by lender, thick from river, hair-thin from the, never labelled",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U12S3-noema-REG3/briefs/P8.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U12S3-noema-REG3/briefs/P8.prompt.txt"
+  },
+  {
+   "panel_id": "P9",
+   "beat_ids": [
+    "B100.4"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P9",
+     "text": "And they don't look back just once."
+    },
+    {
+     "panel_id": "P9",
+     "text": "Again and again, each word looks back, and its meaning gets deeper."
+    }
+   ],
+   "purpose": "stacked copies of the sentence, threads redrawn on each; bank's arrow settles further into the river family",
+   "panel_brief": "Comic panel inside computer space: three stacked copies of the same sentence one above another, the backward threads redrawn on each copy a little cleaner, and bank's arrow settling further toward the river family on each layer; purpose: stacked copies of the sentence, threads redrawn on each; bank's arrow settles further into the river family.",
+   "effect": "stacked sentence copies with threads redrawn each layer, bank arrow settles further into the river family",
+   "axis_labels": [],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U12S3-noema-REG3/briefs/P9.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U12S3-noema-REG3/briefs/P9.prompt.txt"
+  }
+ ]
+}

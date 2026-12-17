@@ -1,0 +1,14 @@
+session_id: reviews-0148-1ce8abbc
+RUN sync.py exit 0 head 4651efc85159a19a6ac49bb8f411066b818bdda1 fetch 49/110 want gate<50 sync set verified
+DECIDE previous landed 0118 WAKEUP+resp present; 0128/0138 WAKEUP absent remote; resp-debt debt=1 oldest 20261216-2248 escalation-only
+RUN lane_wake --lane Reviews --worker Reviews-0148 --side noema --claim exit 0 CLAIMED PDF-SEG-DRAFT-U12S3-noema-REG3 kill 07:13:49Z WARN not-on-FETCH_HEAD RD-Reviews-06534823 queued
+RUN remote verify instance CLAIMABLE claimed_by empty side noema at 4651efc8
+BLOCKED claim-commit gh_batch exit 3 pace guard 200/rolling hour cap, 4 refusals while other streams took freed slots
+RUN claim-commit gh_batch exit 0 commit dfb04bd562bc32dea0a4c567f5453757c99d4417 readback byte-identical CLAIMED Reviews-0148
+DECIDE generation only after claim landed in git
+RUN draft.json + briefs P7 P8 P9 + prompts written from context pack + locked transcript
+RUN deliverable checks panel_beat_map exit 0, balloons_verbatim exit 0, brief_files exit 0, hq_note exit 0
+RUN balloons_effects_briefs verbatim exit 2 shell syntax embedded single quote; jq half exit 0, python half exit 0 separately
+DECIDE check-string quoting defect named, instance not hand-edited to pass
+RUN jobs.py seal exit 0 SUBMITTED done_at 2026-12-17T07:10:45Z own 16.9 ENG-seal-07104584 queued
+SKIP minting, side:ravi, own-production review, team/HQ posts, voice note (agent layer)
