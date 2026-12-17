@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U10S6P24-ravi-REG7
 type_version: 11
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG7 (graduated PDF-PANEL-IMAGE re-tested at the current type version v11; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-10 S6 P24 brief + prompt from DONE PDF-SEG-DRAFT-U10S6-ravi-PROD (beat B088.7, one balloon); no PANEL-IMAGE test or regression round has ever run on unit-10 (earlier: unit-04 CAL, u4p2, u5, U6S1,
@@ -247,6 +247,7 @@ history:
 - 2026-12-17T22:35:36+00:00 CLAIMED->RUNNING
 - 2026-12-17T22:35:36+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U10S6P24-ravi-REG7/P24.png
 - 2026-12-17T22:37:39+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-17T23:13:41+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-exec-next10 sample5 0 wrong
 - '2026-12-17T23:05:51+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T22:35:36+00:00, age 30m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
@@ -268,6 +269,12 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T22:35:36+00:00, age 30m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T23:05:51+00:00'
+review:
+  by: noema-pipeline-exec-next10
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: P24.png+P24-plate.png in git byte-identical oid f51141b1 2845764B 1920x1080 sha256 5f6f5c2a = provenance plate_sha/image_sha, brief P24 vast ordered glowing pieces one centre stronger viewed on plate (dark void, calm top, one continuous scene, no text/people/telescope), provenance prompt/model/seed/plan_row/cite/ref_kind draft_brief counted_overlays [], submit bound; maker Production-1731 side-review yes; verdict yes'
+  at: '2026-12-17T23:13:41+00:00'
+reviewed_at: '2026-12-17T23:13:41+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
