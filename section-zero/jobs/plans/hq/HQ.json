@@ -36757,11 +36757,80 @@
    "resp": "plans/hq/lane_tldr/Reviews/20261216-2318-resp.md",
    "at": "2026-12-16 23:18 EST"
   },
-{"id": "ctx-lane-20261216-2327-resp", "lane": "Context", "tldr": "20261216-2327", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:mint] A-47, F2 [L:respond] A-99, F3 [L:picker] A-89 Ravi-main", "resp": "plans/hq/lane_wakeup/Context/20261216-2327-resp.md", "at": "2026-12-16 23:29 EST"},
-{"id": "learn-lane-20261216-2317-resp", "lane": "Learning", "tldr": "20261216-2317", "decision": "accept", "exit": "pass", "resp": "plans/hq/lane_wakeup/Learning/20261216-2317-resp.md", "body": "Learning 2317 accept; resp plans/hq/lane_wakeup/Learning/20261216-2317-resp.md", "at": "2026-12-16 23:35 EST"},
-{"id": "fwd-lane-20261216-2330-resp", "lane": "Forward", "tldr": "20261216-2330", "decision": "accept", "flow": "none", "findings_routed": "claim watch to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-2330-resp.md", "at": "2026-12-16 23:36 EST"},
-{"id": "fwd-lane-20261216-2336-resp", "lane": "Forward", "tldr": "20261216-2336", "decision": "accept", "flow": "none", "findings_routed": "claim watch to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-2336-resp.md", "at": "2026-12-16 23:39 EST"},
-{"id": "ctx-lane-20261216-2332-resp", "lane": "Context", "tldr": "20261216-2332", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:mint] A-47, F2 [L:respond] A-99 Ravi-main", "resp": "plans/hq/lane_wakeup/Context/20261216-2332-resp.md", "at": "2026-12-16 23:34 EST"},
-{"id": "ctx-lane-20261216-2335-resp", "lane": "Context", "tldr": "20261216-2335", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:mint] A-47, F2 [L:respond] A-99 Ravi-main", "resp": "plans/hq/lane_wakeup/Context/20261216-2335-resp.md", "at": "2026-12-16 23:37 EST"}
+  {
+   "id": "ctx-lane-20261216-2327-resp",
+   "lane": "Context",
+   "tldr": "20261216-2327",
+   "decision": "accept",
+   "flow": "none",
+   "exit": "pass",
+   "lesson": "none",
+   "findings_routed": "F1 [L:mint] A-47, F2 [L:respond] A-99, F3 [L:picker] A-89 Ravi-main",
+   "resp": "plans/hq/lane_wakeup/Context/20261216-2327-resp.md",
+   "at": "2026-12-16 23:29 EST"
+  },
+  {
+   "id": "learn-lane-20261216-2317-resp",
+   "lane": "Learning",
+   "tldr": "20261216-2317",
+   "decision": "accept",
+   "exit": "pass",
+   "resp": "plans/hq/lane_wakeup/Learning/20261216-2317-resp.md",
+   "body": "Learning 2317 accept; resp plans/hq/lane_wakeup/Learning/20261216-2317-resp.md",
+   "at": "2026-12-16 23:35 EST"
+  },
+  {
+   "id": "fwd-lane-20261216-2330-resp",
+   "lane": "Forward",
+   "tldr": "20261216-2330",
+   "decision": "accept",
+   "flow": "none",
+   "findings_routed": "claim watch to leads",
+   "resp": "plans/hq/lane_tldr/Forward/20261216-2330-resp.md",
+   "at": "2026-12-16 23:36 EST"
+  },
+  {
+   "id": "fwd-lane-20261216-2336-resp",
+   "lane": "Forward",
+   "tldr": "20261216-2336",
+   "decision": "accept",
+   "flow": "none",
+   "findings_routed": "claim watch to leads",
+   "resp": "plans/hq/lane_tldr/Forward/20261216-2336-resp.md",
+   "at": "2026-12-16 23:39 EST"
+  },
+  {
+   "id": "ctx-lane-20261216-2332-resp",
+   "lane": "Context",
+   "tldr": "20261216-2332",
+   "decision": "accept",
+   "flow": "none",
+   "exit": "pass",
+   "lesson": "none",
+   "findings_routed": "F1 [L:mint] A-47, F2 [L:respond] A-99 Ravi-main",
+   "resp": "plans/hq/lane_wakeup/Context/20261216-2332-resp.md",
+   "at": "2026-12-16 23:34 EST"
+  },
+  {
+   "id": "ctx-lane-20261216-2335-resp",
+   "lane": "Context",
+   "tldr": "20261216-2335",
+   "decision": "accept",
+   "flow": "none",
+   "exit": "pass",
+   "lesson": "none",
+   "findings_routed": "F1 [L:mint] A-47, F2 [L:respond] A-99 Ravi-main",
+   "resp": "plans/hq/lane_wakeup/Context/20261216-2335-resp.md",
+   "at": "2026-12-16 23:37 EST"
+  },
+  {
+   "id": "rev-lane-20261216-2348-resp",
+   "lane": "Reviews",
+   "tldr": "20261216-2348",
+   "decision": "blocked",
+   "flow": "escalated owner",
+   "resp": "plans/hq/lane_tldr/Reviews/20261216-2348-resp.md",
+   "at": "2026-12-16 23:48 EST"
+  }
  ]
 }
