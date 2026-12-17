@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U11-ravi-R23
 type_version: 16
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 23 unit-11 at v16, ravi side: judge the v15 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf (sha256 8a423921c83366501a97931afab66380923988ecc8918a638e034e778e633277)
   produced by DONE PDF-ASSEMBLE-U11-ravi-REG6, this pdf_sha never legibility-judged (R15 judged the REG5 sha whose cover carried the maker score); per-panel verdicts at the v16 V43 pin (min_caption_px 9
@@ -259,6 +259,7 @@ history:
 - 2026-12-17T22:51:09+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U11-ravi-R23/checklist.json
 - 2026-12-17T22:53:12+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 - '2026-12-17T23:23:16+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T22:51:09+00:00, age 32m, no cross-review stamp
+- 2026-12-17T23:24:24+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-exec1822 sample5 0 wrong
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
@@ -279,6 +280,12 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T22:51:09+00:00, age 32m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T23:23:16+00:00'
+review:
+  by: noema-pipeline-exec1822
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: checklist pdf_sha 8a423921 = instance pin, 13/13 panels exact ids pass V43 caption_px 8.06 render400 normalised 21.76 vs floor 9 PatrickHand-Regular not banned, reader Production-1747 not maker Context-1646 nor chain_makers, submit fail_count 0 verdict pass bound, renders 1-5 present expected_pages 5; side_review yes Production-agent; verdict yes'
+  at: '2026-12-17T23:24:24+00:00'
+reviewed_at: '2026-12-17T23:24:24+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
