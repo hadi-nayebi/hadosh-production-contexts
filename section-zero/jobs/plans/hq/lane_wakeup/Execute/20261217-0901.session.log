@@ -1,0 +1,10 @@
+session_id: exec0855-39103f66a89b4397
+RUN sync changed-files fetch 25 head 5cbe8d2ab185 exit 0
+RUN read fresh types OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema Execute=builder exit 0
+RUN read previous 0851 WAKEUP + resp (blocked routed, no review stamp) exit 0
+RUN lane_wake.py --lane Execute --worker Execute-0901 --side noema --claim exit 0 (fallback review OPS-LANE-WAKEUP-noema-R3, no engine mutations)
+RUN jobs.py run-checks OPS-LANE-WAKEUP-noema-R3 exit 1 (tldr 0, instance 1)
+RUN source pins 4/4 blob-sha match exit 0
+DECIDE worker does not stamp fallback review; responder stamps per picker WORKER line
+BLOCKED check2 lane mismatch F1 (Execute lane/report, claimed Forward-0454) seventh wake
+SKIP mint-on-empty 69 entries (lane mismatch / production hold / pool gate fail-closed)
