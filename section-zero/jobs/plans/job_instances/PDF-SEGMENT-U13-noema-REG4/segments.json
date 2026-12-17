@@ -1,0 +1,209 @@
+{
+ "transcript_sha": "488d3f029de7db0a78ede58e71da295b69a67f91",
+ "unit": "unit-13",
+ "segments": [
+  {
+   "id": "S1",
+   "beats": [
+    "B103",
+    "B103.1",
+    "B103.2"
+   ],
+   "panels": [
+    {
+     "id": "P1",
+     "beats": [
+      "B103"
+     ]
+    },
+    {
+     "id": "P2",
+     "beats": [
+      "B103.1"
+     ]
+    },
+    {
+     "id": "P3",
+     "beats": [
+      "B103.2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "beats": [
+    "B103.3",
+    "B103.4"
+   ],
+   "panels": [
+    {
+     "id": "P4",
+     "beats": [
+      "B103.3"
+     ]
+    },
+    {
+     "id": "P5",
+     "beats": [
+      "B103.4"
+     ]
+    }
+   ],
+   "boundary_reason": {
+    "criterion": "place",
+    "beat": "B103.3",
+    "why": "world changes from river sentence blank to concept sphere surface"
+   }
+  },
+  {
+   "id": "S3",
+   "beats": [
+    "B103.5",
+    "B103.6",
+    "B103.7"
+   ],
+   "panels": [
+    {
+     "id": "P6",
+     "beats": [
+      "B103.5"
+     ]
+    },
+    {
+     "id": "P7",
+     "beats": [
+      "B103.6"
+     ]
+    },
+    {
+     "id": "P8",
+     "beats": [
+      "B103.7"
+     ]
+    }
+   ],
+   "boundary_reason": {
+    "criterion": "argument",
+    "beat": "B103.5",
+    "why": "turn from guess point existing to zoom revealing nearby candidate words"
+   }
+  },
+  {
+   "id": "S4",
+   "beats": [
+    "B103.8",
+    "B103.9"
+   ],
+   "panels": [
+    {
+     "id": "P9",
+     "beats": [
+      "B103.8",
+      "B103.9"
+     ]
+    }
+   ],
+   "consolidations": [
+    {
+     "panel": "P9",
+     "beats": [
+      "B103.8",
+      "B103.9"
+     ],
+     "why": "ghost pages pull and bias naming hold one picture"
+    }
+   ],
+   "boundary_reason": {
+    "criterion": "argument",
+    "beat": "B103.8",
+    "why": "question turns from which word picked to why town leaning exists"
+   }
+  },
+  {
+   "id": "S5",
+   "beats": [
+    "B104",
+    "B104.1"
+   ],
+   "panels": [
+    {
+     "id": "P10",
+     "beats": [
+      "B104"
+     ]
+    },
+    {
+     "id": "P11",
+     "beats": [
+      "B104.1"
+     ]
+    }
+   ],
+   "boundary_reason": {
+    "criterion": "argument",
+    "beat": "B104",
+    "why": "single guess becomes repeated generation loop writing answers word by word"
+   }
+  },
+  {
+   "id": "S6",
+   "beats": [
+    "B104.2",
+    "B104.3"
+   ],
+   "panels": [
+    {
+     "id": "P12",
+     "beats": [
+      "B104.2"
+     ]
+    },
+    {
+     "id": "P13",
+     "beats": [
+      "B104.3"
+     ]
+    }
+   ],
+   "boundary_reason": {
+    "criterion": "time",
+    "beat": "B104.2",
+    "why": "time turns back to training where real next word known"
+   }
+  },
+  {
+   "id": "S7",
+   "beats": [
+    "B104.4",
+    "B104.5",
+    "B104.6"
+   ],
+   "panels": [
+    {
+     "id": "P14",
+     "beats": [
+      "B104.4"
+     ]
+    },
+    {
+     "id": "P15",
+     "beats": [
+      "B104.5"
+     ]
+    },
+    {
+     "id": "P16",
+     "beats": [
+      "B104.6"
+     ]
+    }
+   ],
+   "boundary_reason": {
+    "criterion": "argument",
+    "beat": "B104.4",
+    "why": "landing turn small guessing job required learning all written language"
+   }
+  }
+ ]
+}
