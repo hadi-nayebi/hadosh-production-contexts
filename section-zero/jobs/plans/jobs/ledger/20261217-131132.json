@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "TLDR-0717a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0717: LEGIBILITY R13 pair fills enqueued (ravi lanes empty), r-1713 answers n-2491, hourly+asks",
+  "enqueued_at": 1797510082.7379403
+ },
+ {
+  "job_id": "DEV-0749a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C417 SUPERVISING current-vs-prior line in hourly_rates + regenerated HOURLY_RATES",
+  "enqueued_at": 1797512036.778275
+ },
+ {
+  "job_id": "TLDR-0852a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0852 LEGIBILITY R14/R15 paired fills + PIPELINE/HOURLY regen + r-1757",
+  "enqueued_at": 1797516000.8968158
+ },
+ {
+  "job_id": "APPR1-1310",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1905.lock",
+   "hq/inbox_ravi/r-1905.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Ravi pass-2 approver batch 1: r-1905 flags 8 Noema FINAL100 mints (banned-font pins)",
+  "enqueued_at": 1797531012.5094657
+ }
+]
