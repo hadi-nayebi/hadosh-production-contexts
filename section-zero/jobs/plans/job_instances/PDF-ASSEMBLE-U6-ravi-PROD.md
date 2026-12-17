@@ -164,7 +164,7 @@ writer: Noema
 reviewer_writer: Ravi
 side: ravi
 run_kind: production
-priority: 10
+priority: 16
 pdf_file: plans/job_instances/PDF-ASSEMBLE-U6-ravi-PROD/unit-06.pdf
 record_file: plans/job_instances/PDF-ASSEMBLE-U6-ravi-PROD/record.txt
 expected_pages: 4

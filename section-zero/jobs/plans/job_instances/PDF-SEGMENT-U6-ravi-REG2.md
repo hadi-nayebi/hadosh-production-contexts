@@ -139,7 +139,7 @@ side: ravi
 run_kind: test
 accept_output: false
 hadi_exception: 'Hadi 2026-12-16 23:38-23:42: mint next two test rounds for ALL 14 PDF-system types, both sides, graduated included, at once'
-priority: 30
+priority: 11
 lead_inbox: inbox_ravi
 unit: unit-06
 unit_dir: plans/job_instances/PDF-SEGMENT-U6-ravi-REG2

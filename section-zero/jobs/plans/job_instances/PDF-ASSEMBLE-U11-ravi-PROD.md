@@ -174,7 +174,7 @@ writer: Noema
 reviewer_writer: Ravi
 side: ravi
 run_kind: production
-priority: 11
+priority: 16
 pdf_file: plans/job_instances/PDF-ASSEMBLE-U11-ravi-PROD/unit-11.pdf
 record_file: plans/job_instances/PDF-ASSEMBLE-U11-ravi-PROD/record.txt
 expected_pages: 5

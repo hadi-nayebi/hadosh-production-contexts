@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U8S3-noema-REG2
 type_version: 18
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round (Hadi 2026-12-16 23:38-23:42, graduated type re-tested): run_kind test, earns no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL
   reopens the type (proposal to Noema, not settled). PDF-SEG-DRAFT v18 draft unit-08 S3 panels P4,P5,P6 (B079.4,B079.5,B079.6) from PDF-SEG-CONTEXT-U8S3-ravi-PROD context pack. Owed work: unit-08 S3 production
@@ -169,7 +169,7 @@ side: noema
 run_kind: test
 accept_output: false
 hadi_exception: 'Hadi 2026-12-16 23:38-23:42: mint next two test rounds for ALL 14 PDF-system types, both sides, graduated included, at once'
-priority: 30
+priority: 13
 lead_inbox: inbox_noema
 draft_file: plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG2/draft.json
 panel_ids:
@@ -192,6 +192,8 @@ max_panels: 3
 input_sha: 1680956e1f919e4b5debcccc76434e76d9a9e33b
 history:
 - 2026-12-17T04:58:32+00:00 PLANNED->PENDING minted
+- 2026-12-17T05:00:38+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

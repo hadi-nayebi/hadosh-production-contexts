@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S1-ravi-REG1
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round (Hadi 2026-12-16 23:38-23:42, graduated type re-tested): run_kind test, earns no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL
   reopens the type (proposal to Noema, not settled). PDF-SEG-CONTEXT v12 context pack unit-07 S1 from DONE PDF-SEGMENT-U7-ravi-R4. Owed work: unit-07 S1 (B066,B067) has no production context pack - only
@@ -103,8 +103,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-0001
+claimed_at: '2026-12-17T05:01:50+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -114,7 +114,7 @@ side: ravi
 run_kind: test
 accept_output: false
 hadi_exception: 'Hadi 2026-12-16 23:38-23:42: mint next two test rounds for ALL 14 PDF-system types, both sides, graduated included, at once'
-priority: 30
+priority: 12
 lead_inbox: inbox_ravi
 unit_dir: plans/context/units/unit-07
 transcript: plans/context/units/unit-07/TRANSCRIPT_LOCKED.md
@@ -128,7 +128,10 @@ input_sha: f3bef0d88fdf419c7cbc7e04ca043c73171cba57
 history:
 - 2026-12-17T04:52:58+00:00 PLANNED->PENDING minted
 - 2026-12-17T04:54:16+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T05:01:50+00:00 CLAIMABLE->CLAIMED by TestB-0001
+kill_at: '2026-12-17T05:21:50+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

@@ -168,7 +168,7 @@ side: noema
 run_kind: test
 accept_output: false
 lead_inbox: inbox_noema
-priority: 10
+priority: 16
 hadi_exception: 'Hadi 2026-12-16 23:38-23:42 PDF focus: all 14 PDF-system types tested incl graduated, first block next two rounds both sides in git within the hour, real owed input, regression earns no
   star, FAIL reopens type (proposal to Noema, not settled)'
 pdf_file: plans/job_instances/PDF-ASSEMBLE-U6-noema-REG1/unit-06.pdf

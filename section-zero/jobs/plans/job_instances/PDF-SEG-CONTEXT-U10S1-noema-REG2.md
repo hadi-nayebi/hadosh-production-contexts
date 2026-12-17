@@ -115,7 +115,7 @@ side: noema
 run_kind: test
 accept_output: false
 hadi_exception: 'Hadi 2026-12-16 23:38-23:42: mint next two test rounds for ALL 14 PDF-system types, both sides, graduated included, at once'
-priority: 30
+priority: 12
 lead_inbox: inbox_noema
 unit_dir: plans/context/units/unit-10
 transcript: plans/context/units/unit-10/TRANSCRIPT_LOCKED.md

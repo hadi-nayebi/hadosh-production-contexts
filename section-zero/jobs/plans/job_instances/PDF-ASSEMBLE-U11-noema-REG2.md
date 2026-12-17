@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U11-noema-REG2
 type_version: 13
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION (graduated PDF-ASSEMBLE v13, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   2 objective: different unit, assemble owed unit-11 (coverage gap, every segment SEG-IMAGE DONE; S1 pages from noema R5, the side of the S2-S5 production chain); 6 segments/14 panels, scene-lines from
@@ -178,7 +178,7 @@ side: noema
 run_kind: test
 accept_output: false
 lead_inbox: inbox_noema
-priority: 10
+priority: 16
 hadi_exception: 'Hadi 2026-12-16 23:38-23:42 PDF focus: all 14 PDF-system types tested incl graduated, first block next two rounds both sides in git within the hour, real owed input, regression earns no
   star, FAIL reopens type (proposal to Noema, not settled)'
 pdf_file: plans/job_instances/PDF-ASSEMBLE-U11-noema-REG2/unit-11.pdf
@@ -209,6 +209,8 @@ caption_font: DejaVuSans
 input_sha: f73c447c759aaf487124d2ce6ae326819451cfed
 history:
 - 2026-12-17T04:57:15+00:00 PLANNED->PENDING minted
+- 2026-12-17T05:00:38+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

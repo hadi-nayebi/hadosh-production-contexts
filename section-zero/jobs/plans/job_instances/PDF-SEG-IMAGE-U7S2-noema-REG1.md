@@ -155,7 +155,7 @@ run_kind: test
 accept_output: false
 writer: Ravi
 lead_inbox: inbox_noema
-priority: 10
+priority: 15
 hadi_exception: 'Hadi 2026-12-16 23:38-23:42 PDF focus: all 14 PDF-system types tested incl graduated, first block next two rounds both sides in git within the hour, real owed input, regression earns no
   star, FAIL reopens type (proposal to Noema, not settled)'
 pages_file: plans/job_instances/PDF-SEG-IMAGE-U7S2-noema-REG1/pages.json
