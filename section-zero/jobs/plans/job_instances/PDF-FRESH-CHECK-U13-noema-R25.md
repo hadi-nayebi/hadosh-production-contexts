@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U13-noema-R25
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R25 v12, noema side, unit-13: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG6/unit-13.pdf (sha256 b217123b3ba105aae1543635113a3a37ccd4458bc2bf13f125662176a6415486)
   produced by DONE PDF-ASSEMBLE-U13-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first
@@ -113,13 +113,14 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: noema-pipeline-exec1835
+claimed_at: '2026-12-17T23:37:08+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T23:37:08+00:00'
+own_minutes: 12
+seal_output: plans/job_instances/PDF-FRESH-CHECK-U13-noema-R25/fresh_check_b217123b3ba105aae1543635113a3a37ccd4458bc2bf13f125662176a6415486.md
 attempts: 0
 side: noema
 run_kind: test
@@ -167,6 +168,8 @@ critique:
 history:
 - 2026-12-17T22:20:10+00:00 PLANNED->PENDING minted
 - 2026-12-17T23:30:59+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1830
+- 2026-12-17T23:37:08+00:00 CLAIMABLE->CLAIMED by noema-pipeline-exec1835 (clean CLAIMABLE Noema pri1 star-pair copy, ravi copy CLAIMABLE unclaimed at probe, checker not in chain_makers; no movable Ravi seal: FRESH U12-ravi-R101 REJECTED, R101-R CLAIMED TestB-1831, recent Ravi seals already DONE n-2654..n-2660, Noema seals not self-reviewed)
+- 2026-12-17T23:37:08+00:00 CLAIMED->SUBMITTED output fresh_check_b217123b3ba105aae1543635113a3a37ccd4458bc2bf13f125662176a6415486.md done 0.789 (standards 15 pass 6 fail 47 N/A, panels 15 pass 2 fail P3/P7, report+note checks PASS locally, status done math verified weight1 30/38, pdfscore not importable in sparse local layout)
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
