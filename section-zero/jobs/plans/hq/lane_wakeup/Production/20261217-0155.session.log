@@ -1,0 +1,20 @@
+session_id: prod0155-worker-060b28da
+01:55:32 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15 + prev 0150 TLDR; asks.py seen
+01:55:32 step 1 EXIT 0 FETCH_HEAD 4651efc85 (gc/shallow.lock stderr, A-122); seen ok
+01:55:32 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr; asks.py lens --next
+01:55:41 step 2 EXIT 0 open asks 20 lines; lens production
+01:55:41 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0155 --side ravi --run-kind production --claim
+01:57:57 step 3 EXIT 0 CLAIMED PDF-PANEL-IMAGE-U7S3P8-ravi-REG2 kill 07:17Z; WARN instance not on FETCH_HEAD
+01:57:57 DECIDE run claimed instance exactly; test REG on Production is A-135 repeat, finding not reroute
+01:58:43 step 4 RUN read instructions+instance+brief/prompt+history files; verify source shas
+01:58:43 step 4 EXIT 0 4/4 source shas match pins; claimed_by Production-0155; target dir absent (worker creates)
+01:58:43 DECIDE prompt verbatim + COMPUTER SPACE style line only; arrow heads must converge to origin (A-191 direction floor)
+01:58:43 step 5 RUN media.image_gen 1920x1080 prompt-file verbatim + style line
+01:59:34 step 5 EXIT 0 attempt1 viewed: boats left, homes right, 3+3 arrow heads converging into central origin, no text, one scene
+01:59:34 step 6 RUN convert webp to P8-plate.png + byte-identical P8.png + blank P8-mask.png + provenance + submit.md
+01:59:57 step 6 EXIT 0 deliverables written, plate_sha 51d3faf3
+01:59:57 step 7 RUN 5 deliverable checks from instance front matter
+02:00:56 step 7 EXIT 0 checks 5/5 seam 0.222 inset 0.278
+02:00:56 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U7S3P8-ravi-REG2 --output plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-ravi-REG2/P8-plate.png
+02:01:40 step 8 EXIT 0 sealed SUBMITTED own 3.5 ENG-seal-02005830 queued
+02:01:40 step 9 RUN write TLDR 20261217-0155.md + jobcommit TLDR-P0155

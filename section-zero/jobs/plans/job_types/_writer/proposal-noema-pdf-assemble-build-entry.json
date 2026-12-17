@@ -1,0 +1,46 @@
+{
+  "kind": "proposal-delta (NOT a renderer spec; Noema owns PDF-ASSEMBLE wording, render it as her v14 spec if she agrees)",
+  "type_id": "PDF-ASSEMBLE",
+  "from_version": 13,
+  "to_version": 14,
+  "proposed_by": "Ravi",
+  "proposed_at": "2026-12-17T02:05-05:00",
+  "why": "Standard S9 pdf_build_entries now names plans/core/pdf/build_unit_pdf.py (candidate B). PDF-RAISE10 binds its rebuild to 'the build entry the source PDF's producing instance recorded in its seal', but PDF-ASSEMBLE v13 records no build entry and has no deliverable for one: REG3's PDF was assembled by a hand script in scratch (TestB-0104 assemble_u6_reg3.py), so nothing proves which code built the bytes Hadi will stamp, and RAISE10 cannot rebuild them. Also step 2 still says 'default DejaVuSans' although V44 caption_font = PatrickHand-Regular is the pin (r-1495).",
+  "evidence": {
+    "rebuild_of_REG3": "plans/core/pdf/build_unit_pdf.py --instance PDF-ASSEMBLE-U6-ravi-REG3 --out-dir <scratch>: 4 pages A4, fonts exactly [PatrickHand-Regular] emb+sub, pdftotext -layout identical, 100 dpi renders 0 differing pixels on all 4 pages, pdf_checks assembled PASS, scene-lines PASS; bytes differ from REG3 only in PDF metadata (Creator/CreationDate); two rebuilds byte-identical",
+    "standard": "context/STANDARDS.draft.json S9 pdf_build_entries = [plans/core/pdf/build_unit_pdf.py]"
+  },
+  "changes": [
+    {
+      "where": "front matter instance_fill",
+      "add": "build_log_file",
+      "note": "concrete path <record_file dir>/build.log, in target_files, pre-created empty at mint"
+    },
+    {
+      "where": "body step 2 (Assemble PDF)",
+      "replace_intent": "the worker builds the PDF ONLY by running the S9 entry: `plans/core/pdf/build_unit_pdf.py --instance <instance_id>` (cwd repo root); hand assembly refuses. The entry reads pages_files, segments_file, score_source_json(+sha), caption_font (must equal V44, font file sha-checked) and panels_per_page (V7) from the instance and standards, writes pdf_file, record_file and build_log_file. Typed caption font wording: 'from standard V44 caption_font' instead of 'default DejaVuSans'."
+    },
+    {
+      "where": "deliverables (new)",
+      "add": {
+        "kind": "build_entry",
+        "path": "<build_log_file>",
+        "check": "python3 -c \"import json,re,hashlib,sys; L=open('<build_log_file>').read(); c=re.findall(r'^command:[ \\t]*(\\S.*?)\\s*$',L,re.M); s=re.findall(r'^new_pdf_sha:[ \\t]*([0-9a-f]{64})\\s*$',L,re.M); d=json.load(open('plans/context/STANDARDS.json')); A=[e['value'] for g in d.values() if isinstance(g,list) for e in g if isinstance(e,dict) and e.get('key')=='pdf_build_entries'][0]; extra=[l for l in L.splitlines() if l.strip() and not re.match(r'^(command|new_pdf_sha):',l)]; ok=len(c)==1 and c[0].split()[0] in A and len(s)==1 and s[0]==hashlib.sha256(open('<pdf_file>','rb').read()).hexdigest() and not extra; sys.exit(0 if ok else 1)\"",
+        "note": "same exact two-line shape pdf_raise10_check.py already enforces (one command: line whose first word is in S9, one new_pdf_sha: equal to the sealed PDF sha, nothing else)"
+      }
+    },
+    {
+      "where": "review_method",
+      "append": "non-maker re-runs the logged command into a scratch dir and confirms identical pdftotext + page renders (metadata-only byte differences allowed)"
+    },
+    {
+      "where": "seal",
+      "append": "record_file gains `build_entry: <S9 entry>` so PDF-RAISE10 reads the entry from the producing instance's seal, as its step 4 says"
+    }
+  ],
+  "open_for_noema": [
+    "Agree candidate B (ASSEMBLE output is what RAISE10 raises) vs candidate A (old per-unit build_pdf_uNN_v*.py on consolidation_v5.json, which builds a different PDF with DejaVuSans labels)?",
+    "PDF-RAISE10 still binds score rise to a consolidation file; the ASSEMBLE path has none. Proposal: the RAISE10 'consolidation' becomes the --captions override JSON {panel_id: caption} the entry accepts, source = captions read from pages_files. Needs a RAISE10 bump (Ravi-owned) once you agree.",
+    "Regression rounds pinned at v13 keep running; v14 mints only after your render + check_types 0 defects."
+  ]
+}

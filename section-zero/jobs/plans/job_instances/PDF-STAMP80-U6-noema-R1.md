@@ -100,8 +100,10 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-STAMP80-U6-noema-R1
 type_version: 11
-lifecycle: ESCALATED
-held_on: 'ESCALATED/HELD on stamp packet: chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG3 (FONT-0110: caption_font V44 PatrickHand-Regular, sealed 430976d4) DONE -> PDF-FRESH-CHECK-U6-ravi-R8 + PDF-FRESH-CHECK-U6-noema-R8 + PDF-LEGIBILITY-U6-ravi-R10 + PDF-LEGIBILITY-U6-noema-R10 (minted at that seal, same sha) DONE pass -> pdfscore raw >=80 on that sha; then lead lane main presents the packet and Hadi stamps (real stamp event; his 2026-12-14 verdict 75 on v4 is the owed re-stamp). (font conflict resolved FONT-0110: standards V44 caption_font)'
+lifecycle: CANCELLED
+held_on: 'ESCALATED/HELD on stamp packet: chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG3 (FONT-0110: caption_font V44 PatrickHand-Regular, sealed 430976d4) DONE -> PDF-FRESH-CHECK-U6-ravi-R8 + PDF-FRESH-CHECK-U6-noema-R8
+  + PDF-LEGIBILITY-U6-ravi-R10 + PDF-LEGIBILITY-U6-noema-R10 (minted at that seal, same sha) DONE pass -> pdfscore raw >=80 on that sha; then lead lane main presents the packet and Hadi stamps (real stamp
+  event; his 2026-12-14 verdict 75 on v4 is the owed re-stamp). (font conflict resolved FONT-0110: standards V44 caption_font)'
 objective: 'Test round R1 PDF-STAMP80 v11 (accept_output false): stamp packet for unit-06 (next unit for approval in story order) on plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG1/unit-06.pdf sha256 f178adb131eca57f604314a45a4ab7dd302391500bc5d02457a1e8244a9ee654.
   Source: Hadi 23:38-23:50 mint all PDF types; STAMP80 entering slots n-2371/2372. his 2026-12-14 verdict 75 on v4 is the owed re-stamp once ASSEMBLE U6 + FRESH-CHECK + LEGIBILITY land on one sha. HELD
   until ready_when met.'
@@ -156,6 +158,8 @@ held_count: 1
 history:
 - 2026-12-17T05:19:36+00:00 PLANNED->HELD minted
 - '2026-12-17T05:43:39+00:00 HELD->ESCALATED producer held twice: PDF-ASSEMBLE-U6-ravi-REG1'
+- '2026-12-17T07:01:48+00:00 ESCALATED->CANCELLED MINTCRIT pass1 (Hadi 01:30 create-criticize-update): pinned PDF-ASSEMBLE-U6-ravi-REG1 (DejaVuSans, sha drifted) as input while REG3 (V44, sealed 430976d4)
+  is DONE; reminted on REG3 (STAMP80/FINAL100 R2, APPLY R3/R4)'
 chain_strikes: 2
 ---
 

@@ -90,8 +90,10 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-APPLY-U6-ravi-R2
 type_version: 7
-lifecycle: ESCALATED
-held_on: 'waits PDF-STAMP80-U6-ravi-R1 DONE carrying the Hadi U6 feedback item this round applies, on the rebuilt U6 PDF (itself waiting on chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG3 (FONT-0110: caption_font V44 PatrickHand-Regular, sealed 430976d4) DONE -> PDF-FRESH-CHECK-U6-ravi-R8 + PDF-FRESH-CHECK-U6-noema-R8 + PDF-LEGIBILITY-U6-ravi-R10 + PDF-LEGIBILITY-U6-noema-R10 (minted at that seal, same sha) DONE pass -> pdfscore raw >=80 on that sha)'
+lifecycle: CANCELLED
+held_on: 'waits PDF-STAMP80-U6-ravi-R1 DONE carrying the Hadi U6 feedback item this round applies, on the rebuilt U6 PDF (itself waiting on chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG3 (FONT-0110:
+  caption_font V44 PatrickHand-Regular, sealed 430976d4) DONE -> PDF-FRESH-CHECK-U6-ravi-R8 + PDF-FRESH-CHECK-U6-noema-R8 + PDF-LEGIBILITY-U6-ravi-R10 + PDF-LEGIBILITY-U6-noema-R10 (minted at that seal,
+  same sha) DONE pass -> pdfscore raw >=80 on that sha)'
 objective: 'Test round R2 PDF-APPLY v7 (accept_output false): apply Hadi U6 verdict 2026-12-14 item 2 (score 75 REJECT on storyboard v4 sha256 bfd980f5ce995712127bfc9ed0164c19adc9b9a097dc823060f340164776e074):
   "RETURN TO THE HOUSE/BOAT LOCAL MAP: add grid on at least XY plane, greyed out fading with distance, soft falloff, reads as 3D centre point". HELD until ready_when met.'
 source:
@@ -156,6 +158,8 @@ held_count: 1
 history:
 - 2026-12-17T05:11:06+00:00 PLANNED->HELD minted
 - '2026-12-17T05:20:10+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U6-ravi-R1'
+- '2026-12-17T07:01:44+00:00 ESCALATED->CANCELLED MINTCRIT pass1 (Hadi 01:30 create-criticize-update): pinned PDF-ASSEMBLE-U6-ravi-REG1 (DejaVuSans, sha drifted) as input while REG3 (V44, sealed 430976d4)
+  is DONE; reminted on REG3 (STAMP80/FINAL100 R2, APPLY R3/R4)'
 chain_strikes: 2
 ---
 # PDF-APPLY — Apply one feedback item

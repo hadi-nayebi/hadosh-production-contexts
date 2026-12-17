@@ -1,0 +1,531 @@
+#!/usr/bin/env python3
+"""mint_critique.py -- create -> criticize -> update, at least twice (Hadi 2026-12-17 01:30).
+
+Hadi 01:30: "Everything you create whether it's a minted job or even the
+responses ... they all must be at least iterated twice ... Stop waiting for me
+to criticize it."  Hadi 01:31: "continue to do the same thing proactively
+rather than waiting for me".
+
+This module is the shared critique layer for TEST rounds:
+  * audit(inst)        -> list of findings (deterministic checks C1..C10)
+  * passes(inst)       -> recorded critique passes from front matter `critique:`
+  * critique_ok(inst)  -> True when >=2 passes recorded and the newest pass is
+                          clean or every finding it names was fixed
+  * record(id, n, by, note) -> append one pass (front matter `critique:` list)
+
+The gate (jobs.py readiness / lane_wake) calls critique_ok; only run_kind test
+instances are gated (production mints are reviewed by the side chat only,
+Hadi 2026-12-16 20:19).  Pass 2 must not be recorded by the stream that minted
+the round (the minting side never criticises its own mint twice alone).
+
+CLI:
+  mint_critique.py audit [--types T,..] [--json]       one pass over open rounds
+  mint_critique.py record <id> --pass N --by <who> --note "..."
+  mint_critique.py ok <id>                              exit 0 ok / 1 not
+  mint_critique.py selftest
+"""
+import argparse, datetime as dt, glob, hashlib, json, os, re, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PLANS = os.path.abspath(os.path.join(HERE, "..", ".."))           # .../polish/plans
+ROOT = os.path.dirname(PLANS)                                     # .../polish
+INST = os.path.join(PLANS, "job_instances")
+
+PDF_TYPES = ["PDF-SEGMENT", "PDF-SEG-CONTEXT", "PDF-SEG-DRAFT", "PDF-PANEL-IMAGE",
+             "PDF-SEG-IMAGE", "PDF-ASSEMBLE", "PDF-FRESH-CHECK", "PDF-LEGIBILITY",
+             "PDF-RAISE10", "PDF-APPLY", "PDF-STAMP80", "PDF-FINAL100",
+             "OPS-LANE-WAKEUP", "OPS-LANE-RESPOND"]
+OPEN = {"PLANNED", "PENDING", "CLAIMABLE", "HELD", "ESCALATED", "BLOCKED"}
+MIN_PASSES = 2                       # Hadi 01:30 "at least iterated twice"
+V44_FONT = "PatrickHand-Regular"     # STANDARDS V44 caption_font (FONT-0110)
+FEEDBACK_TYPES = {"PDF-RAISE10", "PDF-APPLY"}   # type inputs name HADI_FEEDBACK_*.md
+
+
+# ---------------------------------------------------------------- front matter
+def split_fm(text):
+    if not text.startswith("---\n"):
+        return None, text
+    end = text.find("\n---\n", 4)
+    if end < 0:
+        return None, text
+    return text[4:end], text[end + 5:]
+
+def load(path):
+    import yaml
+    text = open(path, encoding="utf-8").read()
+    fm, body = split_fm(text)
+    if fm is None:
+        return {}, text
+    return (yaml.safe_load(fm) or {}), body
+
+def scalar(fm_text, key):
+    m = re.search(r"^" + re.escape(key) + r":\s*'?([^'\n]*)", fm_text or "", re.M)
+    return (m.group(1).strip() if m else "")
+
+def inst_path(iid):
+    return os.path.join(INST, iid + ".md")
+
+def type_version(t):
+    for p in glob.glob(os.path.join(PLANS, "job_types", "*", t + ".md")):
+        if "/_later/" in p or "/_reviews/" in p:
+            continue
+        m = re.search(r"^version:\s*(\d+)", open(p, encoding="utf-8").read(), re.M)
+        if m:
+            return int(m.group(1))
+    return None
+
+
+# ---------------------------------------------------------------- passes
+def passes(fm):
+    c = fm.get("critique") or []
+    return [p for p in c if isinstance(p, dict) and p.get("pass")]
+
+def critique_ok(fm):
+    """True when the instance needs no more critique before it is claimable."""
+    if str(fm.get("run_kind", "")).strip() != "test":
+        return True
+    ps = passes(fm)
+    nums = {int(p.get("pass")) for p in ps if str(p.get("pass")).isdigit()}
+    if len(nums) < MIN_PASSES:
+        return False
+    last = max(ps, key=lambda p: int(p.get("pass")))
+    return str(last.get("verdict", "")).lower() in ("clean", "fixed")
+
+def critique_needed(fm):
+    """Pass number owed next, or 0 when none is owed."""
+    if str(fm.get("run_kind", "")).strip() != "test":
+        return 0
+    if critique_ok(fm):
+        return 0
+    ps = passes(fm)
+    return (max([int(p["pass"]) for p in ps]) + 1) if ps else 1
+
+def _side_of(x):
+    x = str(x or "").strip().lower()
+    for side in ("ravi", "noema"):
+        if x == side or x.startswith(side + "-") or x.startswith(side + " "):
+            return side
+    return ""
+
+def minting_side(fm):
+    """Side that ran the mint: minted_by (stamped by jobs.py mint), else writer."""
+    return _side_of(fm.get("minted_by")) or _side_of(fm.get("writer"))
+
+def may_record(fm, n, by, by_side=""):
+    """Hadi 01:30/01:31: pass 2+ is never recorded by the minting side, and never by the
+    critic who recorded an earlier pass (an iteration needs a second look)."""
+    if n < 1:
+        return False, "pass numbers start at 1"
+    owed = critique_needed(fm) or (max([int(p["pass"]) for p in passes(fm)] or [0]) + 1)
+    if n != owed and n > owed:
+        return False, f"pass {n} refused: pass {owed} is owed first"
+    if n >= 2:
+        side = _side_of(by_side) or _side_of(by)
+        ms = minting_side(fm)
+        if ms and not side:
+            return False, f"pass {n} refused: critic side unknown (pass --side ravi|noema); pass 2+ must be shown non-minting"
+        if ms and side == ms:
+            return False, f"pass {n} refused: {by} is on the minting side ({ms}); pass 2+ needs a non-minting critic"
+        if by and any(str(p.get("by", "")).strip().lower() == by.strip().lower() for p in passes(fm)):
+            return False, f"pass {n} refused: {by} already recorded a pass on this round; pass 2 needs another critic"
+    return True, ""
+
+def record(iid, n, by, note, verdict="clean", fixes=None, path=None, by_side=""):
+    """Append one pass to front matter `critique:` (text edit, rest of file byte-identical)."""
+    path = path or inst_path(iid)
+    text = open(path, encoding="utf-8").read()
+    fm_text, body = split_fm(text)
+    if fm_text is None:
+        raise SystemExit(f"no front matter: {path}")
+    import yaml
+    fm = yaml.safe_load(fm_text) or {}
+    ok, why = may_record(fm, n, by, by_side)
+    if not ok:
+        raise SystemExit(why)
+    entry = {"pass": int(n), "by": by, "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+             "verdict": verdict, "note": note}
+    if by_side:
+        entry["side"] = by_side
+    if fixes:
+        entry["fixes"] = list(fixes)
+    line = yaml.safe_dump([entry], width=10000, sort_keys=False, allow_unicode=True).rstrip("\n")
+    if re.search(r"^critique:\s*\[\]\s*$", fm_text, re.M):
+        fm_text = re.sub(r"^critique:\s*\[\]\s*$", "critique:\n" + line, fm_text, count=1, flags=re.M)
+    elif re.search(r"^critique:\s*$", fm_text, re.M):
+        # append after the last item of the existing block
+        lines = fm_text.split("\n"); i = lines.index("critique:") + 1
+        while i < len(lines) and (lines[i].startswith("- ") or lines[i].startswith("  ")):
+            i += 1
+        lines[i:i] = line.split("\n"); fm_text = "\n".join(lines)
+    else:
+        fm_text = fm_text.rstrip("\n") + "\ncritique:\n" + line
+    yaml.safe_load(fm_text)  # must still parse
+    open(path, "w", encoding="utf-8").write("---\n" + fm_text + "\n---\n" + body)
+    return entry
+
+
+# ---------------------------------------------------------------- audit checks
+def git_blob(path):
+    try:
+        return subprocess.run(["git", "hash-object", path], capture_output=True, text=True, timeout=20).stdout.strip()
+    except Exception:
+        return ""
+
+def pair_id(iid):
+    if "-ravi-" in iid:
+        return iid.replace("-ravi-", "-noema-")
+    if "-noema-" in iid:
+        return iid.replace("-noema-", "-ravi-")
+    return ""
+
+def _fm_of(iid, cache):
+    if iid not in cache:
+        p = inst_path(iid)
+        cache[iid] = load(p)[0] if os.path.exists(p) else None
+    return cache[iid]
+
+def segment_roots(iid, cache, seen=None):
+    """PDF-SEGMENT instances reachable upstream through depends_on_instances."""
+    seen = seen if seen is not None else set()
+    if iid in seen:
+        return set()
+    seen.add(iid)
+    fm = _fm_of(iid, cache)
+    if not fm:
+        return set()
+    if fm.get("type_id") == "PDF-SEGMENT":
+        return {iid}
+    out = set()
+    for d in fm.get("depends_on_instances") or []:
+        out |= segment_roots(str(d), cache, seen)
+    sf = str(fm.get("segments_file") or "")
+    m = re.search(r"job_instances/(PDF-SEGMENT-[^/]+)/", sf)
+    if m:
+        out.add(m.group(1))
+    return out
+
+_SEG_OVERRIDE = {}
+
+def _nearest_plan(deps, cache, seen):
+    """segments_file plan of the nearest upstream assembler (the plan the PDF was built on)."""
+    for d in deps:
+        if d in seen:
+            continue
+        seen.add(d)
+        fm = _fm_of(d, cache) or {}
+        m = re.search(r"job_instances/(PDF-SEGMENT-[^/]+)/", str(fm.get("segments_file") or ""))
+        if m:
+            return m.group(1)
+    for d in deps:
+        fm = _fm_of(d, cache) or {}
+        r = _nearest_plan([str(x) for x in fm.get("depends_on_instances") or []], cache, seen)
+        if r:
+            return r
+    return None
+
+def _root_segs(iid, cache, seg, seen):
+    """(segment-plan root, segment carried on this path) pairs upstream of iid."""
+    if iid in seen:
+        return set()
+    seen = seen | {iid}
+    fm = _fm_of(iid, cache)
+    if not fm:
+        return set()
+    seg = seg or str((fm.get("scope") or {}).get("segment", "") or "")
+    if fm.get("type_id") == "PDF-SEGMENT":
+        return {(iid, seg)}
+    out = set()
+    for d in fm.get("depends_on_instances") or []:
+        out |= _root_segs(str(d), cache, seg, seen)
+    m = re.search(r"job_instances/(PDF-SEGMENT-[^/]+)/", str(fm.get("segments_file") or ""))
+    if m:
+        out.add((m.group(1), seg))
+    return out
+
+def _segments(seg_iid):
+    if seg_iid in _SEG_OVERRIDE:
+        return _SEG_OVERRIDE[seg_iid]
+    p = os.path.join(INST, seg_iid, "segments.json")
+    if not os.path.exists(p):
+        return {} if not seg_iid.startswith("PDF-SEGMENT") else None
+    d = json.load(open(p))
+    segs = d.get("segments", []) if isinstance(d, dict) else d
+    return {str(x.get("id")): {k: x.get(k) for k in ("panels", "beats", "scene_id")} for x in segs if isinstance(x, dict)}
+
+def _consumes(fm, seg, deps, cache):
+    """Does this round consume segment `seg`? Unit-level rounds consume all."""
+    sc = str((fm.get("scope") or {}).get("segment", "") or "")
+    return (not sc) or sc == seg
+
+
+def audit(iid, fm, cache, tv):
+    """Deterministic critique checks.  Each finding = (code, text, fix_hint)."""
+    f = []
+    t = fm.get("type_id"); lc = fm.get("lifecycle"); side = str(fm.get("side", "")).split()[0] if fm.get("side") else ""
+    # C1 inputs exist at pinned sha.  Pass-2 refinement (critique of the checker):
+    # STANDARDS.* evolve and are injected at pickup, so their pin drift is not a
+    # defect; a missing output of a producer that is not DONE yet is the expected
+    # HELD wait (C2 covers producers that do not exist or are dead).
+    deps = [str(d) for d in fm.get("depends_on_instances") or []]
+    for s in fm.get("source") or []:
+        if not isinstance(s, dict):
+            continue
+        sp = str(s.get("path", ""))
+        if "/context/STANDARDS" in sp:
+            continue
+        p = os.path.join(ROOT, sp)
+        m = re.search(r"job_instances/([^/]+)/", sp)
+        prod = m.group(1) if m else ""
+        pfm = _fm_of(prod, cache) if prod else None
+        waiting = bool(prod) and pfm is not None and pfm.get("lifecycle") not in ("DONE",)
+        if not os.path.exists(p):
+            if not waiting:
+                f.append(("C1", f"source missing: {sp}", "hold on exact producer or remint"))
+        elif s.get("sha") and not waiting:
+            b = git_blob(p)
+            if b and b != str(s.get("sha")):
+                f.append(("C1s", f"source sha drift: {sp}", "repin or remint"))
+    # C2 depends_on exist and are not dead
+    for d in deps:
+        dfm = _fm_of(d, cache)
+        if dfm is None:
+            f.append(("C2", f"depends_on missing instance {d}", "remint on real producer"))
+        elif dfm.get("lifecycle") in ("INVALIDATED", "KILLED", "REJECTED"):
+            f.append(("C2", f"depends_on {d} is {dfm.get('lifecycle')} (input can never arrive)", "remint on live producer"))
+    # C3 same input both sides
+    pid = pair_id(iid)
+    if pid and t not in ("OPS-LANE-WAKEUP", "OPS-LANE-RESPOND"):
+        pfm = _fm_of(pid, cache)
+        if pfm is None:
+            f.append(("C3", f"no paired copy {pid}", "mint other side on same input (or claim-deadline covers)"))
+        else:
+            # pass-2 refinement: a side-own upstream chain (CAL/REG chains each side runs itself) differs
+            # only by the side token in producer paths; that is the same input, not a repin fault
+            _n = lambda x: re.sub(r"-(ravi|noema)-", "-SIDE-", x)
+            a = sorted(_n(str(s.get("path"))) for s in fm.get("source") or [] if isinstance(s, dict))
+            b = sorted(_n(str(s.get("path"))) for s in pfm.get("source") or [] if isinstance(s, dict))
+            if a != b and pfm.get("lifecycle") not in ("INVALIDATED", "KILLED"):
+                f.append(("C3", f"paired copy {pid} pins different inputs", "repin both to one input"))
+    # C4 single producer chain (A-138 mixed segment plans).  Pass-2 refinement:
+    # two plans upstream are a defect only when they DISAGREE on a segment this
+    # round consumes (U6 S1 is identical in both U6 plans, so S1 from the noema
+    # chain beside S2-S4 from ravi-PROD is one consistent input).
+    pairs = set()
+    for d in deps:
+        pairs |= _root_segs(d, cache, "", set())
+    m = re.search(r"job_instances/(PDF-SEGMENT-[^/]+)/", str(fm.get("segments_file") or ""))
+    ref = m.group(1) if m else _nearest_plan(deps, cache, set())
+    roots = {r for r, _ in pairs} | ({ref} if ref else set())
+    roots.discard(iid)
+    if len(roots) > 1:
+        ref = ref or sorted(roots)[0]
+        refplan = _segments(ref)
+        bad = []
+        for r, seg in sorted(pairs):
+            if r == ref:
+                continue
+            other = _segments(r)
+            if refplan is None or other is None:
+                bad.append(f"{r}:unreadable"); continue
+            segs = [seg] if seg else sorted(set(refplan) | set(other))
+            for sg in segs:
+                if json.dumps(refplan.get(sg), sort_keys=True) != json.dumps(other.get(sg), sort_keys=True):
+                    bad.append(f"{sg} via {r}")
+        if bad:
+            f.append(("C4", f"input chain mixes segment plans that disagree vs {ref}: {sorted(set(bad))}", "repoint to one plan (A-138)"))
+    # C5 held_on exact
+    if lc in ("HELD", "ESCALATED"):
+        ho = str(fm.get("held_on") or "").strip()
+        if not ho:
+            f.append(("C5", "held with empty held_on", "name the exact instance/state"))
+        else:
+            for ref in re.findall(r"\b((?:PDF|OPS|ASSET)-[A-Z0-9-]+-(?:ravi|noema|pool)-[A-Za-z0-9-]+)", ho):
+                if _fm_of(ref, cache) is None:
+                    f.append(("C5", f"held_on names unknown instance {ref}", "fix held_on"))
+    # C6 font V44
+    if t == "PDF-ASSEMBLE" and str(fm.get("caption_font", "")).strip() not in ("", V44_FONT):
+        f.append(("C6", f"caption_font {fm.get('caption_font')} != V44 {V44_FONT} (LEGIBILITY V5 ban: fails by construction)", "invalidate; REG3 carries V44"))
+    if t in ("PDF-FRESH-CHECK", "PDF-LEGIBILITY"):
+        for d in deps:
+            dfm = _fm_of(d, cache) or {}
+            if dfm.get("type_id") == "PDF-ASSEMBLE" and str(dfm.get("caption_font", "")).strip() not in ("", V44_FONT):
+                f.append(("C6", f"checks a DejaVuSans PDF from {d}", "invalidate; remint on V44 PDF"))
+    # C7 feedback source
+    if t in FEEDBACK_TYPES:
+        unit = str((fm.get("scope") or {}).get("unit", ""))
+        if not glob.glob(os.path.join(PLANS, "context", "units", unit, "HADI_FEEDBACK_*.md")):
+            f.append(("C7", f"no Hadi feedback file for {unit}", "invalidate; remint on a unit with feedback"))
+    # C8 PDF focus
+    if str(t).startswith("ASSET-") and fm.get("run_kind") == "test" and lc in ("CLAIMABLE", "PENDING"):
+        f.append(("C8", "ASSET test round open during PDF focus (Hadi 23:28)", "park HELD on PDF focus"))
+    # C9 superseded version
+    try:
+        v = int(fm.get("type_version") or 0)
+    except Exception:
+        v = 0
+    cur = tv.get(t)
+    if cur and v and v < cur and fm.get("run_kind") == "test" and lc in ("HELD", "CLAIMABLE", "PENDING"):
+        f.append(("C9", f"pinned v{v} < current v{cur}", "invalidate superseded round"))
+    # C10 objective present
+    if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
+        f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
+    out = []
+    for x in f:
+        if x not in out:
+            out.append(x)
+    return out
+
+
+def open_rounds(types=None):
+    types = types or PDF_TYPES
+    out = []
+    for p in sorted(glob.glob(os.path.join(INST, "*.md"))):
+        try:
+            fm = load(p)[0]
+        except Exception:
+            continue
+        if fm.get("type_id") in types and fm.get("lifecycle") in OPEN and fm.get("run_kind") == "test":
+            out.append((os.path.basename(p)[:-3], fm))
+    return out
+
+
+# ---------------------------------------------------------------- selftest
+def selftest():
+    import tempfile, yaml
+    ok = 0; bad = 0
+    def chk(name, cond):
+        nonlocal ok, bad
+        if cond: ok += 1
+        else: bad += 1; print("FAIL", name)
+    d = tempfile.mkdtemp()
+    p = os.path.join(d, "X-ravi-R1.md")
+    open(p, "w").write("---\ntype_id: PDF-SEGMENT\nrun_kind: test\nwriter: Ravi\nlifecycle: CLAIMABLE\ncritique: []\n---\nbody\n")
+    fm = load(p)[0]
+    chk("0 passes not ok", not critique_ok(fm))
+    chk("needs pass 1", critique_needed(fm) == 1)
+    try:
+        record("X", 2, "Context-0130", "skip", path=p, by_side="noema"); chk("pass 2 before pass 1 refused", False)
+    except SystemExit:
+        chk("pass 2 before pass 1 refused", True)
+    record("X", 1, "Ravi", "pass1 clean", path=p, by_side="ravi")
+    fm = load(p)[0]
+    chk("1 pass not ok", not critique_ok(fm))
+    chk("needs pass 2", critique_needed(fm) == 2)
+    try:
+        record("X", 2, "Ravi", "self pass2", path=p); chk("minter pass2 refused", False)
+    except SystemExit:
+        chk("minter pass2 refused", True)
+    for _by, _sd, _nm in (("Execute-0130", "ravi", "minting-side lane pass2 refused"),
+                          ("Context-0130", "", "unknown-side pass2 refused (fail closed)"),
+                          ("Ravi", "noema", "same critic as pass1 refused")):
+        try:
+            record("X", 2, _by, "x", path=p, by_side=_sd); chk(_nm, False)
+        except SystemExit:
+            chk(_nm, True)
+    record("X", 2, "Context-0130", "pass2 clean", path=p, by_side="noema")
+    fm = load(p)[0]
+    chk("2 passes ok", critique_ok(fm))
+    chk("body kept", open(p).read().endswith("---\nbody\n"))
+    record("X", 3, "Reviews-1", "flagged", verdict="flagged", path=p, by_side="noema")
+    chk("side stamped on entry", load(p)[0]["critique"][1].get("side") == "noema")
+    chk("minted_by beats writer", minting_side({"minted_by": "noema", "writer": "Ravi"}) == "noema")
+    chk("flagged latest not ok", not critique_ok(load(p)[0]))
+    prod = {"run_kind": "production"}
+    chk("production not gated", critique_ok(prod) and critique_needed(prod) == 0)
+    # audit plants
+    tv = {"PDF-ASSEMBLE": 13, "PDF-RAISE10": 9}
+    a = audit("A-ravi-R1", {"type_id": "PDF-ASSEMBLE", "lifecycle": "CLAIMABLE", "run_kind": "test", "caption_font": "DejaVuSans",
+                             "type_version": 13, "objective": "x" * 50}, {}, tv)
+    chk("C6 DejaVuSans flagged", any(c == "C6" for c, *_ in a))
+    a = audit("A-ravi-R1", {"type_id": "PDF-ASSEMBLE", "lifecycle": "CLAIMABLE", "run_kind": "test", "caption_font": V44_FONT,
+                             "type_version": 13, "objective": "x" * 50}, {}, tv)
+    chk("C6 V44 clean", not any(c == "C6" for c, *_ in a))
+    a = audit("R-ravi-R1", {"type_id": "PDF-RAISE10", "lifecycle": "CLAIMABLE", "run_kind": "test", "scope": {"unit": "unit-99"},
+                             "type_version": 9, "objective": "x" * 50}, {}, tv)
+    chk("C7 no feedback flagged", any(c == "C7" for c, *_ in a))
+    a = audit("R-ravi-R1", {"type_id": "PDF-ASSEMBLE", "lifecycle": "HELD", "run_kind": "test", "held_on": "",
+                             "type_version": 12, "objective": "x" * 50, "caption_font": V44_FONT}, {}, tv)
+    chk("C5 empty held_on", any(c == "C5" for c, *_ in a))
+    chk("C9 superseded", any(c == "C9" for c, *_ in a))
+    a = audit("Z-ravi-R1", {"type_id": "ASSET-ADOPT", "lifecycle": "CLAIMABLE", "run_kind": "test", "objective": "x" * 50}, {}, {})
+    chk("C8 asset in focus", any(c == "C8" for c, *_ in a))
+    _SEG_OVERRIDE.update({"S-a": {"S1": {"panels": ["P1"]}, "S3": {"panels": ["P6", "P7"]}},
+                          "S-b": {"S1": {"panels": ["P1"]}, "S3": {"panels": ["P6"]}},
+                          "S-c": {"S1": {"panels": ["P1"]}}, "S-d": {"S1": {"panels": ["P1"]}},
+                          "PDF-SEGMENT-x": {"S1": {"panels": ["P1"]}, "S3": {"panels": ["P6"]}}})
+    cache = {"S-a": {"type_id": "PDF-SEGMENT"}, "S-b": {"type_id": "PDF-SEGMENT"},
+             "I-1": {"type_id": "PDF-SEG-IMAGE", "scope": {"segment": "S3"}, "depends_on_instances": ["S-a"]}}
+    a = audit("M-ravi-R1", {"type_id": "PDF-ASSEMBLE", "lifecycle": "CLAIMABLE", "run_kind": "test", "caption_font": V44_FONT,
+                             "type_version": 13, "objective": "x" * 50, "depends_on_instances": ["I-1", "S-b"],
+                             "segments_file": "plans/job_instances/PDF-SEGMENT-x/segments.json"}, cache, tv)
+    chk("C4 mixed plans", any(c == "C4" for c, *_ in a))
+    cache2 = {"S-a": {"type_id": "PDF-SEGMENT"}, "I-1": {"type_id": "PDF-SEG-IMAGE", "depends_on_instances": ["S-a"]}}
+    a = audit("M-ravi-R1", {"type_id": "PDF-ASSEMBLE", "lifecycle": "CLAIMABLE", "run_kind": "test", "caption_font": V44_FONT,
+                             "type_version": 13, "objective": "x" * 50, "depends_on_instances": ["I-1", "S-a"]}, cache2, tv)
+    chk("C4 one plan clean", not any(c == "C4" for c, *_ in a))
+    cache3 = {"S-c": {"type_id": "PDF-SEGMENT"}, "S-d": {"type_id": "PDF-SEGMENT"},
+              "I-2": {"type_id": "PDF-SEG-IMAGE", "scope": {"segment": "S1"}, "depends_on_instances": ["S-c"]}}
+    a = audit("M-ravi-R1", {"type_id": "PDF-ASSEMBLE", "lifecycle": "CLAIMABLE", "run_kind": "test", "caption_font": V44_FONT,
+                             "type_version": 13, "objective": "x" * 50, "depends_on_instances": ["I-2", "S-d"]}, cache3, tv)
+    chk("C4 two plans agreeing = clean (U6 S1 case)", not any(c == "C4" for c, *_ in a))
+    _c3 = {"type_id": "PDF-SEG-IMAGE", "lifecycle": "HELD", "run_kind": "test", "type_version": 12, "objective": "y" * 50,
+           "source": [{"path": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL/P1.png"}]}
+    _c3n = dict(_c3, source=[{"path": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.png"}])
+    _cc = {"S-ravi-CAL": _c3, "S-noema-CAL": _c3n}
+    chk("C3 side-own chain not a repin", not any(c == "C3" for c, *_ in audit("S-ravi-CAL", _c3, _cc, {"PDF-SEG-IMAGE": 12})))
+    _c3x = dict(_c3n, source=[{"path": "plans/job_instances/PDF-PANEL-IMAGE-U5S1P1-noema-CAL/P1.png"}])
+    chk("C3 different unit still flagged", any(c == "C3" for c, *_ in audit("S-ravi-CAL", _c3, {"S-ravi-CAL": _c3, "S-noema-CAL": _c3x}, {"PDF-SEG-IMAGE": 12})))
+    print(f"mint_critique selftest {ok}/{ok + bad}")
+    return 0 if bad == 0 else 1
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    s = ap.add_subparsers(dest="cmd", required=True)
+    a = s.add_parser("audit"); a.add_argument("--types"); a.add_argument("--json", action="store_true"); a.add_argument("--ids", help="comma list of instance ids (CRITIQUE job)")
+    r = s.add_parser("record"); r.add_argument("instance"); r.add_argument("--pass", dest="n", type=int, required=True)
+    r.add_argument("--by", required=True); r.add_argument("--note", required=True)
+    r.add_argument("--verdict", default="clean", choices=["clean", "fixed", "flagged"]); r.add_argument("--fix", action="append")
+    r.add_argument("--side", default="", choices=["", "ravi", "noema"], help="critic's side; pass 2+ must be non-minting")
+    o = s.add_parser("ok"); o.add_argument("instance")
+    s.add_parser("selftest")
+    x = ap.parse_args()
+    if x.cmd == "selftest":
+        return selftest()
+    if x.cmd == "record":
+        print(json.dumps(record(x.instance, x.n, x.by, x.note, x.verdict, x.fix, by_side=x.side)))
+        return 0
+    if x.cmd == "ok":
+        fm = load(inst_path(x.instance))[0]
+        ok = critique_ok(fm); print("ok" if ok else f"needs pass {critique_needed(fm)}")
+        return 0 if ok else 1
+    types = x.types.split(",") if x.types else None
+    ids = [i.strip() for i in x.ids.split(",")] if x.ids else None
+    if ids:
+        sel = [(i, load(inst_path(i))[0]) for i in ids]
+        types = sorted({fm.get("type_id") for _, fm in sel})
+    tv = {t: type_version(t) for t in (types or PDF_TYPES + ["ASSET-ADOPT", "ASSET-PLAN"])}
+    cache = {}; rows = []
+    for iid, fm in (sel if ids else open_rounds(types)):
+        cache[iid] = fm
+        rows.append({"id": iid, "type": fm.get("type_id"), "lifecycle": fm.get("lifecycle"),
+                     "passes": len(passes(fm)), "findings": [list(t) for t in audit(iid, fm, cache, tv)]})
+    # C11 (pass 2 refinement): two open test rounds of one type+side on the same input identity
+    # teach nothing new (Hadi 23:40 "every round a different real input"); flag the younger one.
+    seen = {}
+    for r in rows:
+        fm = cache[r["id"]]
+        key = (fm.get("type_id"), fm.get("side"), fm.get("input_sha"))
+        if key[2] and key in seen:
+            r["findings"].append(["C11", f"same input_sha {str(key[2])[:12]} as open round {seen[key]}", ""])
+        else:
+            seen[key] = r["id"]
+    if x.json:
+        print(json.dumps(rows, indent=1))
+    else:
+        for r in rows:
+            print(f"{r['id']:45s} {r['lifecycle']:10s} p{r['passes']} " + ("; ".join(f"{c}:{t}" for c, t, _ in r["findings"]) or "clean"))
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

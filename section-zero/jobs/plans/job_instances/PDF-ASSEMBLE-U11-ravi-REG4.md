@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U11-ravi-REG4
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION (graduated PDF-ASSEMBLE v13, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   4 (MINTCRIT pass1 remint: REG2 noema copy pinned unsourced DejaVuSans, LEGIBILITY-banned; this round changes only caption_font to V44 pdf_caption_font PatrickHand-Regular, same unit-11 inputs both sides)
@@ -233,10 +233,20 @@ history:
 - 2026-12-17T07:01:10+00:00 CLAIMABLE->CLAIMED by Context-0158
 - 2026-12-17T07:05:17+00:00 CLAIMED->RUNNING
 - 2026-12-17T07:05:17+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4/unit-11.pdf
+- 2026-12-17T07:07:12+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 kill_at: '2026-12-17T07:21:10+00:00'
 skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4/unit-11.pdf
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: 5 pages 14 panels PatrickHand checks 8/8 Context 0158
+  at: '2026-12-17T07:07:12+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T07:07:12+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

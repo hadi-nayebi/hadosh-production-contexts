@@ -107,8 +107,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FINAL100-U6-ravi-R1
 type_version: 11
-lifecycle: ESCALATED
-held_on: 'waits PDF-STAMP80-U6-ravi-R1 DONE >=80 (itself waiting on chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG3 (FONT-0110: caption_font V44 PatrickHand-Regular, sealed 430976d4) DONE -> PDF-FRESH-CHECK-U6-ravi-R8 + PDF-FRESH-CHECK-U6-noema-R8 + PDF-LEGIBILITY-U6-ravi-R10 + PDF-LEGIBILITY-U6-noema-R10 (minted at that seal, same sha) DONE pass -> pdfscore raw >=80 on that sha); lead lane main, real Hadi final stamp'
+lifecycle: CANCELLED
+held_on: 'waits PDF-STAMP80-U6-ravi-R1 DONE >=80 (itself waiting on chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG3 (FONT-0110: caption_font V44 PatrickHand-Regular, sealed 430976d4) DONE -> PDF-FRESH-CHECK-U6-ravi-R8
+  + PDF-FRESH-CHECK-U6-noema-R8 + PDF-LEGIBILITY-U6-ravi-R10 + PDF-LEGIBILITY-U6-noema-R10 (minted at that seal, same sha) DONE pass -> pdfscore raw >=80 on that sha); lead lane main, real Hadi final stamp'
 objective: 'Test round R1 PDF-FINAL100 v11 (accept_output false): final-100 packet for unit-06 on plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG1/unit-06.pdf sha256 f178adb131eca57f604314a45a4ab7dd302391500bc5d02457a1e8244a9ee654;
   first units lacking final approval (U1-U5 adopted DONE). HELD until ready_when met.'
 source:
@@ -166,6 +167,8 @@ held_count: 1
 history:
 - 2026-12-17T05:20:35+00:00 PLANNED->HELD minted
 - '2026-12-17T05:22:48+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U6-ravi-R1'
+- '2026-12-17T07:01:33+00:00 ESCALATED->CANCELLED MINTCRIT pass1 (Hadi 01:30 create-criticize-update): pinned PDF-ASSEMBLE-U6-ravi-REG1 (DejaVuSans, sha drifted) as input while REG3 (V44, sealed 430976d4)
+  is DONE; reminted on REG3 (STAMP80/FINAL100 R2, APPLY R3/R4)'
 chain_strikes: 2
 ---
 

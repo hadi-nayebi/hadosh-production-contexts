@@ -108,7 +108,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S3P7-ravi-REG2
 type_version: 9
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   2 objective: different segment/panel (unit-07 S3P7, first panel of a 4-panel segment, coverage owed-after-calibration C173, draft DONE); continuity of set/characters with S2 at segment boundary, no lettering
@@ -204,10 +204,20 @@ history:
 - 2026-12-17T06:53:10+00:00 CLAIMABLE->CLAIMED by TestB-0151
 - 2026-12-17T06:56:53+00:00 CLAIMED->RUNNING
 - 2026-12-17T06:56:53+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7.png
+- 2026-12-17T07:02:22+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 kill_at: '2026-12-17T07:13:10+00:00'
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7.png
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 5/5, viewed 7/10 invented badges
+  at: '2026-12-17T07:02:22+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-17T07:02:22+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U4-noema-CAL2
 type_version: 13
-lifecycle: HELD
+lifecycle: CANCELLED
 held_on: V22 sourced-range research running (Hadi 17:59); release when range binds
 objective: 'LEGIBILITY anchor calibration unit-04 at v13 (queueR279 copy-mint of ravi CAL pins exactly; v13 font/width binding, banned default-sans set) (D31, r-1079): measure smallest hand-lettered balloon
   cap height per page on the Hadi-approved anchor PDF, measure_method render-cap-height, lettering_font raster-hand-lettered; expected verdict PASS recorded at mint; min_caption_px 36 raw 1080p, source
@@ -248,10 +248,11 @@ history:
   no verdict for a caption-less anchor page (caption_px null forbids pass); (3) no deterministic render-cap-height tool: hand measurement of 16-29 pages cannot fit kill_at 20. Release: Hadi V22 decision
   + type bump naming description-page handling + measurement script; then reactivate --change.'
 - 2026-12-16T23:05:42+00:00 BLOCKED->HELD V22 sourced-range research running (Hadi 17:59); release when range binds
+- '2026-12-17T07:03:53+00:00 HELD->CANCELLED MINTCRIT pass1: held at v13 on V22 range research that has bound (V22/V43 split); v16 calibration reminted on U2/U3 (CAL5) — two calibration rounds per side'
 held_since: '2026-12-16T23:05:42+00:00'
 held_count: 2
-kill_at: '2026-12-16T22:58:12+00:00'
-paused_minutes: 0.0
+kill_at: '2026-12-17T06:56:23+00:00'
+paused_minutes: 478.2
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

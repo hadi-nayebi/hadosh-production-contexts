@@ -813,6 +813,13 @@ def mint(tid, fill):
     fm.update(fill)
     fm["type_version"] = tfm.get("version", 1)
     fm["input_sha"] = input_sha_of(fm)  # C143: round input identity, checked at next round mint
+    # MINTCRIT (Hadi 2026-12-17 01:30 "every minted job ... iterated twice ... create once, then
+    # iterate"): a test round carries critique passes; readiness keeps it off CLAIMABLE until
+    # mint_critique.critique_ok (>=2 passes, pass 2+ by a non-minting-side critic).
+    if str(fm.get("run_kind") or "").strip() == "test":
+        fm.setdefault("critique", [])
+        fm.setdefault("minted_by", fill.get("minted_by") or os.environ.get("SZ_AUTHOR")
+                      or str(fill.get("writer") or fm.get("side") or "").strip().lower())
     fm.setdefault("attempts", 0)
     est = tfm.get("estimated_minutes", 10); b = bucket(est)
     fm["size_bucket"], fm["kill_at_minutes"] = b, 2 * b
@@ -898,7 +905,7 @@ def mint_commit(iid, fill, fill_path=None):
 # review_deadline, side_review) keep their own commits and are not touched, so
 # nothing is double-committed. Opt out: --no-commit or SZ_MINT_NO_COMMIT=1.
 ENG_COMMIT_CMDS = ("readiness", "claim", "state", "seal", "review", "review-claim",
-                   "kill-scan", "reactivate", "invalidate")
+                   "kill-scan", "reactivate", "invalidate", "critique")
 
 def inst_snapshot(inst_dir=None):
     import hashlib
@@ -1110,8 +1117,27 @@ def readiness(root="."):
             continue
         if fm["lifecycle"] == "HELD" and not held:
             continue
+        if not critique_gate_ok(fm):
+            # MINTCRIT gate (Hadi 01:30): inputs ready but <2 critique passes -> stays PENDING/HELD;
+            # lane_wake offers it as a CRITIQUE job to an idle non-minting lane (Hadi 01:31).
+            continue
         fm["held_on"] = ""; move(fm, "CLAIMABLE", "inputs ready"); write(p, fm, body); out.append(fm["instance_id"])
     return out
+
+def critique_gate_ok(fm):
+    """True when a round may become CLAIMABLE as far as critique is concerned (production: always)."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import mint_critique
+    except Exception:
+        return str(fm.get("run_kind") or "").strip() != "test" or len(fm.get("critique") or []) >= 2
+    return mint_critique.critique_ok(fm)
+
+def critique(iid, n, by, note, verdict="clean", fixes=None, side=""):
+    """Append critique pass n to a round (jobs.py critique). Refusals come from mint_critique.may_record."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import mint_critique
+    return mint_critique.record(iid, n, by, note, verdict, fixes, path=inst_path(iid), by_side=side)
 
 # ---------- next / claim ----------
 def busy_scopes():
@@ -2243,6 +2269,29 @@ def selftest():
     # reactivate an escalated job whose producer is not ready -> HELD on it, not CLAIMABLE
     reactivate("M2", "ENG-CHAINWAIT engine fix")
     _m2 = read(inst_path("M2"))[0]; assert _m2["lifecycle"] == "HELD" and _m2["held_on"] == "M1" and _m2["chain_strikes"] == 0; ok += 1
+    # MINTCRIT gate plants (Hadi 2026-12-17 01:30 create -> criticize -> update, at least twice)
+    _src = os.path.join(d, "src", "t.md"); assert INST.startswith(d)  # never plant into the real tree
+    if os.path.exists(inst_path("DUP")): os.remove(inst_path("DUP"))  # duplicate-key plant (temp tree) would refuse every later mint scan
+    _ct = mint("T-FILL", {"instance_id": "CRIT-ravi-R1", "objective": "c", "source": [{"path": _src}], "target_files": ["c.json"],
+                          "target_paths": ["/c"], "scope": {"unit": "u91"}, "run_kind": "test", "side": "ravi", "writer": "Ravi"})
+    _cf = read(inst_path(_ct))[0]
+    assert _cf.get("critique") == [] and _cf.get("minted_by") == "ravi"; ok += 1            # mint writes critique: [] + minted_by on test rounds
+    _cp = mint("T-FILL", {"instance_id": "CRIT-PROD", "objective": "c", "source": [{"path": _src}], "target_files": ["c2.json"],
+                          "target_paths": ["/c2"], "scope": {"unit": "u92"}, "run_kind": "production", "side": "ravi"})
+    assert "critique" not in read(inst_path(_cp))[0]; ok += 1                                  # production mints carry no critique gate
+    _un = readiness("/")
+    assert "CRIT-ravi-R1" not in _un and read(inst_path(_ct))[0]["lifecycle"] in ("PENDING", "HELD"); ok += 1  # 0 passes: inputs ready, refused CLAIMABLE
+    assert critique_gate_ok(read(inst_path(_cp))[0]) and not critique_gate_ok(read(inst_path(_ct))[0]); ok += 1  # gate binds test rounds only (production held by graduation, not critique)
+    critique(_ct, 1, "MINTCRIT", "pass1 clean", side="ravi")
+    assert "CRIT-ravi-R1" not in readiness("/"); ok += 1                                        # 1 pass still refused
+    ok += expect_fail(critique, _ct, 2, "Execute-0150", "own side", "clean", None, "ravi")     # minting side never records pass 2
+    ok += expect_fail(critique, _ct, 2, "MINTCRIT", "same critic", "clean", None, "noema")     # pass-1 critic cannot be pass-2 critic
+    ok += expect_fail(critique, _ct, 2, "Context-0150", "no side", "clean", None, "")          # side unknown fails closed
+    critique(_ct, 2, "Forward-0150", "pass2 flagged objective", "flagged", None, "noema")
+    assert "CRIT-ravi-R1" not in readiness("/"); ok += 1                                        # newest pass flagged: still refused
+    critique(_ct, 3, "TestB-0151", "pass3 fixed", "fixed", ["reminted objective"], "noema")
+    assert "CRIT-ravi-R1" in readiness("/") and read(inst_path(_ct))[0]["lifecycle"] == "CLAIMABLE"; ok += 1  # >=2 passes, newest clean/fixed -> CLAIMABLE
+    assert [x["pass"] for x in read(inst_path(_ct))[0]["critique"]] == [1, 2, 3]; ok += 1
     os.chdir(_cwd0); TYPES, INST = _types0, _inst0
     assert os.getcwd() == _cwd0; ok += 1                          # manifesto 17:00 cwd restored
     assert _planted_snapshot() == _before, \
@@ -2447,6 +2496,9 @@ def main():
     x = s.add_parser("kill-scan"); x.add_argument("--now"); x.add_argument("--side", choices=["ravi", "noema"])
     x = s.add_parser("reactivate"); x.add_argument("instance"); x.add_argument("--change", required=True)
     x = s.add_parser("invalidate"); x.add_argument("instance"); x.add_argument("--reason", required=True)
+    x = s.add_parser("critique"); x.add_argument("instance"); x.add_argument("--pass", dest="n", type=int, required=True)
+    x.add_argument("--by", required=True); x.add_argument("--note", required=True); x.add_argument("--side", default="", choices=["", "ravi", "noema"])
+    x.add_argument("--verdict", default="clean", choices=["clean", "fixed", "flagged"]); x.add_argument("--fix", action="append")
     x = s.add_parser("children"); x.add_argument("instance"); x.add_argument("--all-done", action="store_true")
     x.add_argument("--expect-types", default="",
                    help="comma list: each type must have a DONE/LANDED/CONDENSED child (Noema UNIT-PDF r1)")
@@ -2505,6 +2557,9 @@ def _run(a):
     elif a.cmd == "kill-scan": print("\n".join(kill_scan(a.now, a.side)) or "none")
     elif a.cmd == "reactivate": reactivate(a.instance, a.change); print(read(inst_path(a.instance))[0].get("lifecycle"))
     elif a.cmd == "invalidate": print("\n".join(invalidate(a.instance, a.reason)))
+    elif a.cmd == "critique":
+        e = critique(a.instance, a.n, a.by, a.note, a.verdict, a.fix, a.side)
+        print(f"CRITIQUE {a.instance} pass {e['pass']} {e['verdict']} by {e['by']}")
     elif a.cmd == "children":   # composite close proof: every child with parent_instance == instance is finished
         kids = [(fm["instance_id"], fm.get("lifecycle", ""), fm.get("type_id", ""))
                 for _, fm, _ in all_inst() if fm.get("parent_instance") == a.instance]

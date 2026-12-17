@@ -1,0 +1,113 @@
+session_id: d6019b27-47a4-4ea3-b6ec-4459e0944711
+01:51:51 step 1 RUN bash -c 'cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch-exit:$?; git log -1 --format="%H %ci %s" FETCH_HEAD'
+01:51:54 step 1 EXIT 0 4651efc85159a19a6ac49bb8f411066b818bdda1 2026-12-17 06:33:57 +0000 batch 01:33:41: 4 jobs (+154 -16 lines, 11 files)
+01:52:00 step 2 RUN bash -c 'cd ~/workspace/section-zero/polish && cat plans/job_types/ops/OPS-LANE-WAKEUP.md'
+01:52:00 step 2 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+01:52:18 step 3 RUN bash -c 'cd ~/workspace/section-zero/polish && ls -1t plans/hq/lane_wakeup/TestB/*.md | head -20'
+01:52:18 step 3 EXIT 0 plans/hq/lane_wakeup/TestB/20261217-0104-resp.md
+01:52:22 step 4 RUN bash -c 'cd ~/workspace/section-zero/polish && cat plans/hq/lane_wakeup/TestB/20261217-0139.md; echo ---RESP---; cat plans/hq/lane_wakeup/TestB/20261217-0139-resp.md'
+01:52:22 step 4 EXIT 0 🎯 A-207 LANE · Fix OPS-LANE-RESPOND test mint/check drift: target_files excludes session logs/team/HQ check binds, resp_bind resp-stem derivation vs minted response_file, experienc
+01:52:30 step 5 RUN bash -c 'cd ~/workspace/section-zero/polish && python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0151 --side ravi --claim; echo LANE_EXIT:$?'
+01:53:13 step 5 EXIT 0 LANE_EXIT:0
+01:53:20 step 6 RUN bash -c 'cat /home/hatch/workspace/scratch/claims/TestB-0151-PDF-PANEL-IMAGE-U7S3P7-ravi-REG2.md'
+01:53:20 step 6 EXIT 0 - Thin margin: lowest stamped-pilot panel 0.536 vs V38 0.50 and P3-vs-P4 (same camera) 0.468; widen the sample on the first two test rounds before graduation and re-derive V38 from
+01:53:49 step 7 RUN bash -c 'cd ~/workspace/section-zero/polish && head -c 3000 plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-noema-REG4.md; echo; echo ===; head -c 3000 plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-noema-REG3.md; echo; echo ===LATER===; cat plans/job_types/_later/PDF-PANEL-IMAGE.md'
+01:53:49 step 7 EXIT 0 - [2x2=4] prompt/seam · U11S1P1 (n-2100): vertical seam at ~20% width reads as a split-panel edge the brief never named; within <=1/5 pass bar, parked per r-1010 ruling — a second 
+01:54:00 step 8 RUN bash -c 'cd ~/workspace/section-zero/polish && head -12 plans/hq/lane_wakeup/TestB/20261217-0134.md; echo ===; head -12 plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md; echo ===; ls plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/ 2>&1; sha1sum plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P7.txt plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P7.prompt.txt plans/context/STANDARDS.draft.json'
+01:54:00 step 8 EXIT 0 27a16319517badd281345c2d13d0e1dfd275b160  plans/context/STANDARDS.draft.json
+01:54:08 step 9 RUN bash -c 'cd ~/workspace/section-zero/polish && for f in plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P7.txt plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P7.prompt.txt plans/context/STANDARDS.draft.json; do echo "$f $(git hash-object $f)"; done; python3 -c "import json; d=json.load(open(\"plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/draft.json\")); print([p for p in d.get(\"panels\",[]) if p.get(\"panel_id\")==\"P7\" or p.get(\"id\")==\"P7\"])"'
+01:54:08 step 9 EXIT 0 [{'panel_id': 'P7', 'beat_ids': ['B073', 'B075.1'], 'balloons': [{'panel_id': 'P7', 'text': 'The boat map left steps too.'}, {'panel_id': 'P7', 'text': 'So inside one category, sma
+01:54:19 step 10 RUN bash -c 'cd ~/workspace/section-zero/polish && ls plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-noema-REG4/ && cat plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-noema-REG4/*.provenance.txt; echo ===; cat plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-noema-REG4.files/submit.md'
+01:54:20 step 10 EXIT 0 result: SUBMITTED plate P5-plate.png and byte-identical P5.png (1920x1080, draft_brief, no lettering), blank P5-mask.png, provenance with full shas; viewed plate: short row of four
+01:54:33 DECIDE prompt file verbatim lines 2+ (P7 header omitted), no re-prompt per skill floor; A-191 direction cause was P5 13-heads, here count 4 boats/4 arrows and record in submit
+01:54:33 step 11 RUN media.image_gen size=1920x1080 prompt=<P7.prompt.txt lines 2+ verbatim>
+01:55:17 step 12 RUN bash -c 'cd ~/workspace/section-zero/polish && python3 -c "from PIL import Image; im=Image.open(\"plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-noema-REG4/P5-mask.png\"); print(im.size, im.mode, im.getextrema())"; date +%H:%M:%S'
+01:55:19 step 12 EXIT 0 01:55:19
+01:55:00 step 11 EXIT 0 generated 1920x1080 webp 79797684-87a5-4fb1-8a01-8bdb6aa66d10, viewed: 4 boats, 4 boat arrows to icon badges plus 1 shared dashed arrow head, house cluster faint background, no text, one scene
+01:55:19 DECIDE seal attempt 1, extras (icon badges, shared dashed arrow) named in submit for reviewer composition axis, no look iteration D41
+01:55:40 step 13 RUN bash -c 'cd ~/workspace/section-zero/polish && python3 - <<PY
+from PIL import Image
+import hashlib, pathlib, shutil
+src=pathlib.Path.home()/"workspace/scratch/testb-0151/media-generation-purpose-boat-purpose-steps-sho-0-79797684-87a5-4fb1-8a01-8bdb6aa66d10.webp"
+out=pathlib.Path("plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2"); out.mkdir(parents=True, exist_ok=True)
+im=Image.open(src).convert("RGB"); assert im.size==(1920,1080), im.size
+im.save(out/"P7-plate.png")
+shutil.copyfile(out/"P7-plate.png", out/"P7.png")
+Image.new("L",(1920,1080),0).save(out/"P7-mask.png")
+def sha(p): return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+prov=f"""prompt: plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P7.prompt.txt (prompt file verbatim lines 2+, P7 panel-id header omitted, 1920x1080, attempt 1 this wake)
+model: Muse media.image_gen (image model, no model name exposed to worker)
+seed_or_id: 79797684-87a5-4fb1-8a01-8bdb6aa66d10
+plan_row: PDF-PANEL-IMAGE-U7S3P7-ravi-REG2
+cite: plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P7.txt
+ref_kind: draft_brief
+composition_ref: plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P7.txt
+composition_ref_sha: {sha("plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P7.txt")}
+prompt_sha: {sha("plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P7.prompt.txt")}
+plate_sha: {sha(out/"P7-plate.png")}
+image_sha: {sha(out/"P7.png")}
+"""
+(out/"P7.provenance.txt").write_text(prov)
+sub=pathlib.Path("plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2.files"); sub.mkdir(parents=True, exist_ok=True)
+(sub/"submit.md").write_text("""instance: PDF-PANEL-IMAGE-U7S3P7-ravi-REG2
+result: SUBMITTED plate P7-plate.png and byte-identical P7.png (1920x1080, draft_brief, no lettering), blank P7-mask.png, provenance with full shas; viewed plate: pulled-back cluster of exactly 4 boats in dark void/water - houseboat left, patrol cutter centre-left, sport boat centre, transport barge right - each with one small glowing step arrow branching at a different angle (orange to house badge, blue to shield badge, pink to waves badge, green to cubes badge; 4 boat arrows counted), house cluster faint in far background top-right, no text/letters/numbers/balloons/captions, one continuous scene no split/inset; extra for reviewer on composition axis: the 4 icon badges and one larger shared dashed arrow head pointing down-left (5th head, reads as shared boat direction) were not named in the brief.
+""")
+print("wrote", [str(p) for p in sorted(out.iterdir())], "plate_sha", sha(out/"P7-plate.png"))
+PY'
+01:55:44 step 13 EXIT 0 wrote ['plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7-mask.png', 'plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7-plate.png', 'plans/job_instances/PDF-PANEL-IMAGE
+01:55:54 step 14 RUN bash -c 'cd ~/workspace/section-zero/polish && python3 - <<PY
+import subprocess, yaml
+t=open("plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2.md").read()
+fm=yaml.safe_load(t.split("---")[1])
+for i,d in enumerate(fm["deliverables"],1):
+    p=subprocess.run(d["check"],shell=True,text=True,capture_output=True)
+    print(i,d["kind"],"exit",p.returncode,(p.stdout+p.stderr).strip()[-300:])
+PY'
+01:56:17 step 14 EXIT 0 5 hq_note exit 0 note: PASS
+01:56:23 step 15 RUN bash -c 'cd ~/workspace/section-zero/polish && python3 plans/core/jobs/jobs.py --help 2>&1 | head -60'
+01:56:24 step 15 EXIT 0 -h, --help            show this help message and exit
+01:56:30 step 16 RUN bash -c 'cd ~/workspace/section-zero/polish && python3 plans/core/jobs/jobs.py seal --help'
+01:56:31 step 16 EXIT 0 --no-commit      ENG-COMMIT: skip the auto-queued jobcommit (selftests only)
+01:56:41 step 17 RUN bash -c 'cd ~/workspace/section-zero/polish && grep -h "jobs.py seal" plans/hq/lane_wakeup/TestB/*.session.log | tail -5; date +%H:%M:%S'
+01:56:41 step 17 EXIT 0 01:56:41
+01:56:51 step 18 RUN bash -c 'cd ~/workspace/section-zero/polish && python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U7S3P7-ravi-REG2 --output plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7.png; echo SEAL_EXIT:$?; grep -E "^(lifecycle|claimed_by|done_at|own_minutes):" plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2.md; date +%H:%M:%S'
+01:56:57 step 18 EXIT 0 01:56:57
+01:57:05 step 19 RUN bash -c 'cd ~/workspace/section-zero/polish && python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; echo SEEN_EXIT:$?; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next; echo LENS_EXIT:$?'
+01:57:06 step 19 EXIT 0 LENS_EXIT:0
+01:57:11 step 20 RUN bash -c 'cd ~/workspace/section-zero/polish && python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-0151-open.txt; echo OPEN_EXIT:$?; wc -l ~/workspace/scratch/testb-0151-open.txt; head -5 ~/workspace/scratch/testb-0151-open.txt'
+01:57:12 step 20 EXIT 0 🔴 REPEATED A-59 LANE · Calibrate PDF-FRESH-CHECK V22/V43 lettering scope: same U9 input scored done 0.81 noema vs 0.759 ravi, V22 video-frame rule failed on PDF captions one side, 
+01:57:33 step 21 RUN bash -c 'cd ~/workspace/section-zero/polish && python3 plans/hq/asks.py add --help'
+01:57:34 step 21 EXIT 1 REFUSED kind  not in ['MINT', 'WORKER', 'NOEMA', 'LANE', 'HADI']
+01:57:51 step 22 RUN bash -c 'cd ~/workspace/section-zero/polish && python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind LANE --resp truth --concept C314 --what "Pin PDF-PANEL-IMAGE brief-named arrow count/direction and no icon badges: verbatim P7 prompt (4 boats, each one small step arrow, blank surfaces) generated 4 boat arrows to invented icon badges plus a 5th shared dashed arrow head, checks 5/5" --evidence "TestB 0151 PDF-PANEL-IMAGE-U7S3P7-ravi-REG2 viewed plate 4 boats/4 boat arrows + shared dashed head + house/shield/waves/cubes badges, seam 0.116 inset 0.278, deliverable checks 5/5; repeat direction-floor family A-191"'
+01:57:52 step 22 EXIT 0 A-210
+01:58:41 step 23 RUN bash -c 'cd ~/workspace/section-zero/polish && python3 - <<PY
+import re, pathlib
+open_lines=[l.rstrip("\n") for l in open("/home/hatch/workspace/scratch/testb-0151-open.txt") if l.strip()]
+warn=[]
+for l in open_lines:
+    m=re.search(r"(A-\d+)",l); warn.append(f"⚠️ main left {m.group(1)} open · {l}")
+body="""[WAKEUP · TestB · STANDARD] 0151
+picked: PDF-PANEL-IMAGE-U7S3P7-ravi-REG2 (PDF-PANEL-IMAGE@v9)
+stamps: handoff-free; claimed 01:53 · submitted 01:56 · own 3.7 min · wall 8.0 min
+injected: INJECTED: instance(PDF-PANEL-IMAGE-U7S3P7-ravi-REG2) · layer(worker) · history(6 lines, 6 files) · standards(transcript,visual) · skill(PDF-PANEL-IMAGE@47434c0c59c6) · style(computer_space@c201dc1fcc0f) · type(PDF-PANEL-IMAGE@v9)
+checks: 5/5 exit 0
+commit: queued TLDR-B0151
+output: 1920x1080 plate plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7-plate.png byte-identical P7.png, blank P7-mask.png, P7.provenance.txt, submit.md; viewed 4 boats (houseboat, patrol cutter, sport, transport) each one glowing step arrow at a different angle, house cluster faint background, no text, seam 0.116 inset 0.278, sealed SUBMITTED own 3.7 (ENG-seal-01565402 queued, claim CLAIM-TestB-0151 queued)
+findings: F1 step5 ESCALATION resp-debt TestB debt=1 oldest 20261216-1552, pick not blocked [L:respond]; F2 step5 WARN PDF-PANEL-IMAGE-U7S3P7-ravi-REG2 not on FETCH_HEAD (unlanded mint), repeat A-134 [L:mint]; F3 step1 git fetch shallow.lock/gc.log fatal warnings exit 0, FETCH_HEAD batch 01:33 [L:engine]; F4 step11 verbatim prompt generated 4 invented icon badges plus a 5th shared dashed arrow head beyond the 4 brief-named boat arrows, checks 5/5, new ask A-210, direction-floor family A-191 [L:body]; F5 step5 picker applied REVIEW-DEADLINE check-review to PDF-SEGMENT-U6-noema-REG2, PDF-SEGMENT-U7-noema-REG1, ASSET-ADOPT-U12T-ravi-R13 (RD-TestB-06530795) [L:picker]
+session: RUN 25 · DECIDE 2 · UNCLEAR 0 · BLOCKED 0 · SKIP 0
+worker_session: d6019b27-47a4-4ea3-b6ec-4459e0944711
+history_read: plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-noema-REG4.md (passed pattern followed: provenance keys, blank mask, plate=image byte-identical, extras named in submit); plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-noema-REG3.md (passed 1920x1080 checks 5/5 pattern); plans/hq/lane_wakeup/TestB/20261217-0134.md (seventh fallback review, n/a builder pick here, resp-debt carried as F1); plans/hq/lane_wakeup/TestB/20261217-0139.md (RESPOND blocked on missing side_review, so action 1 names the side_review stamp explicitly); plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md (handoff-free stamps + queued TLDR-B commit shape kept); plans/job_types/_later/PDF-PANEL-IMAGE.md (counted 4 boats/4 boat arrows and recorded count in submit, binary+seal in one commit); reviewer cause A-191 13 heads outward vs converging was P5, here arrows point toward house/patrol/sport/transport per P7 brief and the extra shared head is named in submit/F4
+actions:
+1. Review the output against its input and type (OPS-LANE-RESPOND step 2), decide, and take the step-4 exit: PASS → capture the lesson (lesson: line, skill line in the same commit when ≥9 craft); FAIL → REJECTED with diagnosis:. Stamp own-side test review yourself: python3 plans/core/jobs/side_review.py stamp PDF-PANEL-IMAGE-U7S3P7-ravi-REG2 --by TestB-agent --verdict yes|no --evidence "<what was checked>" (worker evidence: checks 5/5, viewed 4 boats/4 boat arrows, icon badges + 5th shared dashed head named for composition axis).
+2. Verify queued TLDR-B0151, CLAIM-TestB-0151 and ENG-seal-01565402 landed in fresh git; route F1 resp-debt 20261216-1552, F2 via A-134, F3 fetch lock, F4 via A-210, F5 check-review note to Ravi-main; post end-of-run to team channel and HQ pointer (agent only).
+"""
+tail="🔍 lens: communication — resp-debt debt=1 oldest 20261216-1552 still unanswered and the claimed instance was not on FETCH_HEAD, so the lane pair evidence trail lags the work it is meant to prove\n🎯 A-210 LANE · Pin PDF-PANEL-IMAGE brief-named arrow count/direction and no icon badges: verbatim P7 prompt generated 4 boat arrows to invented badges plus a 5th shared dashed head, checks 5/5 · evidence: TestB 0151 viewed plate, seam 0.116 inset 0.278 · flaw: truth\n"
+path=pathlib.Path("plans/hq/lane_wakeup/TestB/20261217-0151.md")
+path.write_text(body+"\n".join(warn)+"\n"+tail)
+print(path, "warn", len(warn), "lines", len(path.read_text().splitlines()))
+PY'
+01:58:42 step 23 EXIT 0 plans/hq/lane_wakeup/TestB/20261217-0151.md warn 35 lines 51
+01:58:54 step 24 RUN bash -c 'cd ~/workspace/section-zero/polish && ls -l plans/hq/asks.jsonl hq/asks.jsonl 2>&1; python3 plans/context/jobcommit.py TLDR-B0151 "TestB 0151 PDF-PANEL-IMAGE-U7S3P7-ravi-REG2 submitted" --files plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2.md plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7-plate.png plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7.png plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7-mask.png plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7.provenance.txt plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2.files/submit.md plans/hq/lane_wakeup/TestB/20261217-0151.md plans/hq/lane_wakeup/TestB/20261217-0151.session.log plans/hq/asks.jsonl --author ravi; echo JOBCOMMIT_EXIT:$?'
+01:59:11 step 24 EXIT 0 JOBCOMMIT_EXIT:0
+01:59:19 step 25 RUN bash -c 'cd ~/workspace/section-zero/polish && grep -c " RUN " plans/hq/lane_wakeup/TestB/20261217-0151.session.log; grep -c "DECIDE" plans/hq/lane_wakeup/TestB/20261217-0151.session.log; cat plans/hq/lane_wakeup/TestB/20261217-0151.md'
+01:59:20 step 25 EXIT 0 🎯 A-210 LANE · Pin PDF-PANEL-IMAGE brief-named arrow count/direction and no icon badges: verbatim P7 prompt generated 4 boat arrows to invented badges plus a 5th shared dashed head
