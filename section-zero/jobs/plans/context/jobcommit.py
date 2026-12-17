@@ -1423,6 +1423,23 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
                 for k in (r, tldr, r[:-len('.md')] + '.session.log'):
                     try: resp_contents[PRE + k] = open(os.path.join(L, k), errors='ignore').read()
                     except OSError: pass  # absent content = unproven refusal in validate
+    # Rule 22 asks content (r-1398 residual, queueR331): batch_gate
+    # resp_bind_errs verifies a routed A-<n> cite only when asks.jsonl
+    # CONTENT is supplied; this route passed resp/WAKEUP/log/HQ contents
+    # only, so an invented A-999 was accepted on asks-in-tree alone
+    # (gh_batch route already supplies it). Supply it here too: test
+    # contents first, then the local ledger, then landed mirror text.
+    # Unreadable everywhere stays absent = batch_gate's named unproven
+    # bound (token accepted, resp_bind_check --landed re-checks).
+    if any(_LANE_RESP_GATE_RX.match(r) for r in rels):
+        _asks = None
+        if contents is not None:
+            _asks = contents.get('hq/asks.jsonl')
+        else:
+            try: _asks = open(os.path.join(L, 'hq/asks.jsonl'), errors='ignore').read()
+            except OSError: _asks = _landed_content('hq/asks.jsonl')
+        if _asks is not None:
+            resp_contents[PRE + 'hq/asks.jsonl'] = _asks
     # Rule 9 mirror (n-2089 queueR196): HQ.json in manifest must parse,
     # messages a list; content from local file / contents, absent = refusal.
     if 'hq/HQ.json' in rels:
@@ -1667,6 +1684,21 @@ def test_inbox_batch_gate():
          inbox_batch_gate_errors([resp], set(), [], {}))
     case('landed lane resp exempt',
          inbox_batch_gate_errors([resp], {PRE + resp}, [], {}) == [])
+    # Rule 22 asks content (r-1398 residual, queueR331): routed A-<n>
+    # cites verify against asks.jsonl content on this route too.
+    _asks_c = json.dumps({'ev': 'add', 'id': 'A-102', 'job': 'x'}) + '\n'
+    _routed = good + 'a2: routed Ravi-main A-102\n'
+    _good_t2 = good_t + '2. route\n'
+    case('rule22: routed real ask ok (asks content supplied)',
+         inbox_batch_gate_errors([resp, rlog], set(), [],
+             {resp: _routed, tldr: _good_t2, rlog: 'session_id: s1\nRUN y exit 0\n',
+              'hq/asks.jsonl': _asks_c}) == [])
+    case('rule22: routed invented ask refused (asks content supplied)',
+         any('no such ask' in e and 'rule 22' in e for e in
+             inbox_batch_gate_errors([resp, rlog], {PRE + 'hq/asks.jsonl'}, [],
+                 {resp: _routed.replace('A-102', 'A-999'), tldr: _good_t2,
+                  rlog: 'session_id: s1\nRUN y exit 0\n',
+                  'hq/asks.jsonl': _asks_c})))
     # tldr0604: local-read path (contents=None) must load the resp session
     # log itself; omitting it refused every honest resp commit as unproven.
     global L
@@ -1682,6 +1714,19 @@ def test_inbox_batch_gate():
             open(os.path.join(d, rlog), 'w').write('session_id: other\n')
             case('lane resp local-read wrong session refused (tldr0604)',
                  inbox_batch_gate_errors([resp, rlog], set(), []))
+            # Rule 22 local-read: asks.jsonl loaded from L itself, so an
+            # invented routed ask refuses on the real enqueue path.
+            open(os.path.join(d, rlog), 'w').write('session_id: s1\nRUN y exit 0\n')
+            os.makedirs(os.path.join(d, 'hq'), exist_ok=True)
+            open(os.path.join(d, 'hq', 'asks.jsonl'), 'w').write(_asks_c)
+            open(os.path.join(d, tldr), 'w').write(_good_t2)
+            open(os.path.join(d, resp), 'w').write(_routed)
+            case('rule22: local-read routed real ask ok',
+                 inbox_batch_gate_errors([resp, rlog], set(), []) == [])
+            open(os.path.join(d, resp), 'w').write(_routed.replace('A-102', 'A-999'))
+            case('rule22: local-read routed invented ask refused',
+                 any('no such ask' in e for e in
+                     inbox_batch_gate_errors([resp, rlog], {PRE + 'hq/asks.jsonl'}, [])))
         finally:
             L = old_L
     return ok
