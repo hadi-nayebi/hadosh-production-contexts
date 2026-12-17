@@ -1,0 +1,14 @@
+session_id: learning-2307-worker-6e2ee2df42d5
+RUN sync diff-first from learning-20261216-2257 base; head d5d3556a9fe33375fbbe9e1a33e0e02226693df1, targeted fetch 8 + relevant diff 31 = 39 (<50) exit 0, sync-set sha-ok all named
+RUN read OPS-LANE-WAKEUP v13 + OPS-LANE-RESPOND v14 + lanes.noema.yaml (Learning=condenser) exit 0
+RUN read previous Learning 20261216-2257 wakeup + resp at head; pairing 33/33
+DECIDE resp-debt none for Learning; claim attempted
+RUN SZ_HEAD_SHA=d5d3556a9fe33375fbbe9e1a33e0e02226693df1 lane_wake.py --lane Learning --worker Learning-2307 --side noema --claim exit 3 (none claimable, review-instead reviewer work)
+DECIDE exit-3 bounded audit instead of idle: lifecycle/condenser/duplicate-key/pairing/mint_queue/LESSONS census exit 0
+BLOCKED condenser mint starvation: 0 condenser instances ever, mint_queue 2 entries zero CONDENSE/LIAISON, 34th empty wake, owner lead mint-or-park
+SKIP review-instead list (reviewer role, not condenser); no mint by lane (stars before backlog)
+RUN read n-2359 + r-1382 + n-2363: Learning park consented, cron stop is main's act, cron still firing exit 0
+DECIDE findings updated: settled-but-unexecuted cron stop, owner Noema main
+RUN gh_batch commit attempt exit 3 pace guard 198/200 wait ~534s, no retry-loop
+RUN deliverable 1 check verbatim exit 0 before commit
+DECIDE report in lane_wakeup path + WAKEUP first line per v13
