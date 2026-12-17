@@ -1,0 +1,16 @@
+session_id: prod-worker-20261217-0630-886d2432
+06:31:01 DECIDE worker PART A only; prev wake 20261217-0626 + resp read (picked none, resp exit:none repeat A-298); OPS-LANE-WAKEUP v15 read
+06:31:09 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=12 FETCH_HEAD
+06:31:18 step 1 EXIT 0 fetch_exit=0 FETCH_HEAD 9df6a41d6775, gc.log/shallow.lock repack fatal repeat A-122
+06:31:18 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0630 --side ravi --run-kind production --claim
+06:31:56 step 2 EXIT 4 NONE claimable, other-side top PDF-LEGIBILITY-U3-noema-CAL8 92m CLAIM REFUSED already SUBMITTED fresh git Execute-0504; blocked own PDF-FRESH-CHECK-U6-noema-R12 unlocked 0
+06:31:56 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+06:32:05 step 3 EXIT 0 seen; open 49 asks all REPEATED; lens communication
+06:32:05 step 4 RUN grep PIPELINE claimable/graduated sections; cat 20261217-0626-resp.md exit/lesson lines
+06:32:25 step 4 EXIT 0 PIPELINE 11:21Z claimable 6 noema/test ravi 0, ASSEMBLE U6/U11 PROD calibration-held, PANEL-IMAGE 1 CLAIMED; 0626 resp exit:none 0 asks
+06:32:25 step 5 RUN python3 write TLDR 20261217-0630.md + append open asks
+06:32:32 step 5 EXIT 0 TLDR written, 49 asks appended all REPEATED
+06:32:32 step 6 RUN python3 shape check TLDR bound lines exactly once
+06:32:37 step 6 EXIT 0 shape_ok True all bound lines once
+06:32:37 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0630 Production-0630-picked-none --files plans/hq/lane_wakeup/Production/20261217-0630.md plans/hq/lane_wakeup/Production/20261217-0630.session.log plans/hq/asks.jsonl --author ravi
+06:32:59 step 7 EXIT 0 QUEUED TLDR-P0630 depth 221

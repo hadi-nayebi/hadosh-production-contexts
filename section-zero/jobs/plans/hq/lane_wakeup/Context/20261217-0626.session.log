@@ -1,0 +1,25 @@
+session_id: ctx-worker-20261217-0626-414778df
+06:26:46 step 1 RUN read OPS-LANE-WAKEUP v15 + prev 0621/0621-resp
+06:26:46 step 1 EXIT 0 prev 0621 picked none, resp exists
+06:26:46 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:26:47 step 2 EXIT 0 fetch done
+06:26:53 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0626 --side ravi --claim
+06:27:24 step 3 EXIT 0 lane_wake output scratch ctx-0626-lane_wake.txt
+06:27:35 step 4 RUN read instructions file + instance front matter + sources
+06:27:49 step 4 EXIT 0 sources 4/4 pins match, context_pack header unit-04/S1, dep DONE per history
+06:28:35 step 5 RUN write draft.json + briefs + prompt files + submit note via python
+06:28:35 step 5 EXIT 0 draft+briefs+prompts+submit written
+06:28:45 step 6 RUN deliverable checks verbatim from instance front matter (5 checks)
+06:28:45 step 6 EXIT 0 checks output scratch ctx-0626-checks.txt
+06:28:58 step 7 RUN check2 halves separately (jq half + python half, A-148 quoting)
+06:28:58 step 7 EXIT 0 both halves checked separately
+06:29:32 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U4S1-noema-CAL --output plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json
+06:29:34 step 8 EXIT 0 seal output scratch
+06:29:51 step 9 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+06:29:52 step 9 EXIT 0 asks captured scratch ctx-0626-asks.txt
+06:30:11 step 10 RUN scan HISTORY-listed files (picked/decision/findings lines) + _later
+06:30:11 step 10 EXIT 0 history files scanned
+06:31:03 step 11 RUN write TLDR 20261217-0626.md
+06:31:03 step 11 EXIT 0 TLDR written
+06:31:17 step 12 RUN jobcommit TLDR-0626 instance+TLDR+session log
+06:31:18 step 12 EXIT 0 jobcommit queued TLDR-0626

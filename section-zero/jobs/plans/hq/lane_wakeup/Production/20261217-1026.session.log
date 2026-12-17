@@ -1,0 +1,21 @@
+session_id: 0b153368-beb2-441b-8030-e2e830d0eb30
+10:26:34 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py; mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch
+10:26:34 step 1 EXIT 0 stamp 20261217-1026, type/lane_wake/asks present
+10:26:50 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md; read plans/AGENTS.md plans/job_types/AGENTS.md
+10:26:50 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read; handoff-free stamps, resp-debt escalation-only
+10:26:50 step 3 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20; cat plans/hq/lane_wakeup/Production/20261217-1023.md; cat plans/hq/lane_wakeup/Production/20261217-1023.session.log
+10:27:07 step 3 EXIT 0 prev 1023 picked none caught up, no 1023-resp yet in ls; worker_session uuid generated
+10:27:32 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+10:27:34 step 4 EXIT 0 FETCH_HEAD 604aa919513d
+10:27:41 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod1026-asks-open.txt; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:27:49 step 5 EXIT 0 seen ok, open 50 lines, lens production
+10:27:49 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1026 --side ravi --run-kind production --claim
+10:28:29 step 6 EXIT 4 NONE claimable; skipped PDF-LEGIBILITY-U6-noema-R10 side noema; blocked own PDF-FRESH-CHECK-U6-noema-R12 unlocked 0
+10:28:29 step 7 RUN grep -m8 -E "generated|PRODUCTION|claimable|stars|CAUGHT" plans/plan/PIPELINE.md; ls plans/hq/lane_wakeup/Production/20261217-1023-resp.md 2>&1; ls plans/job_instances/*.md | wc -l
+10:28:51 step 7 EXIT 0 PIPELINE gen 2026-12-17T15:25:10Z claimable 1 stars 37/505 queued production 39; 1023-resp exists exit none; local instances 743
+10:28:51 step 8 RUN grep exit/lesson 20261217-1023-resp.md; grep caught-up PIPELINE.md
+10:29:19 step 8 EXIT 0 prev 1023-resp exit none no lesson/diagnosis; PIPELINE no caught-up line, graduated section present
+10:29:19 DECIDE exit 4 picked none per PART A step1 stop; caught up graduation bottleneck, no new MINT ask (repeats A-305/A-208)
+10:29:19 step 9 RUN assemble TLDR 20261217-1026.md with open asks verbatim
+10:29:19 step 9 EXIT 0 TLDR written, 50 open asks all repeated
+10:29:19 step 10 RUN python3 plans/context/jobcommit.py TLDR-P1026 "Production wakeup 1026 picked none caught up" --files plans/hq/lane_wakeup/Production/20261217-1026.md plans/hq/lane_wakeup/Production/20261217-1026.session.log --author ravi
