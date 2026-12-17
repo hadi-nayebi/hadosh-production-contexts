@@ -1,0 +1,16 @@
+session_id: learning-1204-worker-301bef39
+RUN sync.py diff-first from learning-20261217-1037 base exit 0 head 301bef39b5347c921cfee7e0368a138e2d0b4024 fetch 49 deferred 1283 sync-set sha-ok fetch_gate exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Learning=condenser; previous 1137 TLDR+resp landed, tree census 72 TLDR 0 unanswered
+DECIDE fresh [LANE TLDR] shape governs over cron WAKEUP wording; resp-debt escalation-only, pick proceeds
+RUN SZ_HEAD_SHA=301bef39 lane_wake.py --lane Learning --worker Learning-1204 --side noema --claim exit 5 CRITIQUE pass 2 OPS-LANE-RESPOND-ravi-R6, resp-debt debt=4 oldest 0317 vs census 0 unanswered
+SKIP minting (leads mint, lanes pick; stars before backlog)
+RUN mint_critique.py audit --ids OPS-LANE-RESPOND-ravi-R6 exit 0 p1 C13 paired shares input report target; resp outputs side-named distinct
+RUN pins/census vs tree: 4/4 source pins match head, dep DONE, report 6b71fda6 in tree, ravi resp 5ab00438 pre-existing while PENDING unclaimed, noema-R6 HELD on DONE dep
+DECIDE verdict flagged: pre-existing output + lifecycle asymmetry, neither copy CLAIMABLE; C13 alone input-sharing
+RUN jobs.py critique OPS-LANE-RESPOND-ravi-R6 --pass 2 --by Learning --side noema --verdict flagged exit 0 ENG-critique-17075821 queued
+BLOCKED condenser pool empty (0 OPS-CONDENSE/OPS-LIAISON-SWEEP ever); stop-cron consented but unexecuted, routed in actions
+DECIDE condense gate-or-park: resp-debt counter vs tree mismatch recurring since 1027 needs owner+planted test; pre-existing resp provenance needs invalidate-or-adopt gate before CLAIMABLE
+RUN OPS-LANE-TLDR v12 deliverable 1 check verbatim exit 0 (see commit step)
+RUN first gh_batch commit REFUSED lifecycle regression DONE->PENDING + duplicate mint reset on OPS-LANE-RESPOND-ravi-R6 (head moved)
+RUN fresh contents read head 7e05cd7d: ravi-R6 DONE, Forward pass2 clean landed 16:00Z, noema-R6 HELD on DONE dep; local copy stale (job_instances 728/746, file deferred)
+DECIDE drop instance from manifest, TLDR+log only; duplicate critique ENG-critique-17075821 to be gate-dropped, agent verifies not landed; gate-or-park stale-copy critique assignment
