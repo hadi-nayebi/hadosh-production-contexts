@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-STAMP80-U6-ravi-R5
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: PDF-RAISE10-U6-ravi-R5 DONE same side, then re-pin/remint to the raised PDF sha with FRESH-CHECK pass >=80 and LEGIBILITY pass on that sha (R5 pins REG3 sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2
   whose fresh score 0.679 <80; ready_when cannot pass on this sha, so readiness must never flip this CLAIMABLE on deps alone)
 objective: 'Test round R5 PDF-STAMP80 v11 (accept_output false; R3 invalidated: no depends_on the live RAISE10 round, held_on empty though ready_when cannot pass): stamp packet for unit-06 only after PDF-RAISE10-U6-ravi-R5
@@ -167,11 +167,14 @@ critique:
   by: a307
   at: '2026-12-17T11:23:04+00:00'
   verdict: flagged
-  note: 'pass1 Ravi A-307: depends_on live PDF-RAISE10-U6-ravi-R5 same side, HELD on RAISE10 DONE + re-pin raised sha fresh>=80 legibility pass; same input_sha both sides; accept_output false; C13 shared canonical targets STAMPS.md + pdf_score file (same shape as R4, A-294) flagged for pass 2; pass 2 owed Noema lanes'
+  note: 'pass1 Ravi A-307: depends_on live PDF-RAISE10-U6-ravi-R5 same side, HELD on RAISE10 DONE + re-pin raised sha fresh>=80 legibility pass; same input_sha both sides; accept_output false; C13 shared
+    canonical targets STAMPS.md + pdf_score file (same shape as R4, A-294) flagged for pass 2; pass 2 owed Noema lanes'
   side: ravi
 held_count: 1
 history:
 - 2026-12-17T11:20:29+00:00 PLANNED->HELD minted
+- 2026-12-17T18:54:26+00:00 HELD->INVALIDATED superseded by PDF-STAMP80-U6-ravi-R10 pinned to the RAISE10-raised PDF sha256 defb3b2bfe5c (R5 pinned pre-raise REG3 430976d4, fresh 0.679 <80; ready_when could
+  never pass); U6PREREQ-1342
 ---
 
 # PDF-STAMP80 — Bring an honest-80 unit PDF to Hadi and record his stamp

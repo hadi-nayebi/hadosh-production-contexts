@@ -398,3 +398,25 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "Are the side chain lanes picking up the jobs how many jobs have been picked up. Improve your dashboard... What stage are we right now explain it to me" 02:23 (r-1543)
   - where: core/jobs/pipeline.py PICKUP FUNNEL line; dashboard top; sprint stage line
   - prove: `dashboard top shows queued->claimable->picked->awaiting-review->done + stars recomputed from instances each refresh`
+
+## 100 MINTED / CROSS-APPROVAL / RIGHT FIRST TIME (12:48-13:35)
+- **R-85** 100 minted PDF jobs, one shared target (not 50/50): 1-2 regression per graduated PDF type, rest star-farming pairs on ungraduated types, different real input/aspect each; live minted stat; complete brief at completion on what was done and how quality matches the ask
+  - Hadi: "I want 100 minted job to be used to farm for stars for all PDF related jobs" 12:48 (r-1892); complete brief 12:49 (r-1893); "give me a stat live stat" 12:55 (r-1898)
+  - where: job_instances both sides; plan/PIPELINE.md; completion brief
+  - prove: `100 minted instances in fresh git with critique records, claimable/picked/reviewed/starred funnel, brief delivered`
+- **R-86** Cross-approve minted jobs, same mint strategy both sides, same directory, push every 10 minted jobs to the public repo; as many workers as possible, half producing and half approving the other side's, both lanes at once; a job is pickable only after both sides approve its definition and input
+  - Hadi: "Are you checking each other's minted jobs" 12:56 (r-1899); same strategy/approve 13:03 (r-1900); every-10 push + parallel workers 13:05-13:06 (r-1901/r-1902)
+  - where: mint gate critique pass2 by non-minting side; pusher; worker allocation
+  - prove: `mint batches of 10 land in fresh git; pass2 records by non-minting side before CLAIMABLE; produce/approve workers both active`
+- **R-87** Jobs right first time; a placeholder input names its dependency/producer; a complete PDF supplies an input for every stage toward raise-100; pending jobs start and finish
+  - Hadi: "jobs to be done the right way the first time... it has a placeholder then it has a dependency" 13:19 (r-1914); complete PDF = input every stage 13:24
+  - where: mint gate placeholder/dependency refusal; engine readiness; held_on
+  - prove: `mint gate refuses placeholder without named producer (planted test); pending count falls, claimable >0 both sides`
+- **R-88** Minute stat: every minute show pushes, approvals and mints for both leads; Noema pushes, approves and mints at the same time, main checks continuously
+  - Hadi: "Is Noema working or not? How many approval has been done How many pushes are coming? every minute I want to see" 13:35
+  - where: sprint/dashboard minute check; git push log
+  - prove: `per-minute push/approve/mint counts from fresh git, both sides, no stale minute`
+- **R-89** Landing path is plain git push, never only the REST API pusher: a 403/burst block on the API is not a reason to stop landing; never tell workers "no GitHub at all" when only the API is blocked
+  - Hadi: 13:36-13:44 API pusher burst-blocked 13:19, 0 Ravi pushes for 25 min while Noema landed by git push; "if it didn't find every way, it's sabotage"
+  - where: pusher/landing path; worker instructions
+  - prove: `commits land by git push while API blocked; no worker instruction bans GitHub wholesale on an API block`

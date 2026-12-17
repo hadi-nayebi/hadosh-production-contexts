@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-STAMP80-U6-noema-R5
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: PDF-RAISE10-U6-noema-R5
 objective: 'Test round R5 PDF-STAMP80 v11 (accept_output false; R3 invalidated: no depends_on the live RAISE10 round, held_on empty though ready_when cannot pass): stamp packet for unit-06 only after PDF-RAISE10-U6-noema-R5
   DONE same side and re-pin to the raised PDF sha (fresh >=80 + legibility pass on that sha). Current pins stay on REG3 sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2 (ASSEMBLE
@@ -173,6 +173,8 @@ history:
 - '2026-12-17T11:23:24+00:00 HELD->ESCALATED producer held twice: PDF-RAISE10-U6-noema-R5'
 - '2026-12-17T11:34:09+00:00 ESCALATED->CLAIMABLE attempt 1: A-307 producer PDF-RAISE10-U6-noema-R5 stale held_on cleared, now PENDING p1 clean; chain wait is by design (RAISE10 DONE same side)'
 - 2026-12-17T11:34:46+00:00 CLAIMABLE->HELD waiting PDF-RAISE10-U6-noema-R5
+- 2026-12-17T18:55:50+00:00 HELD->INVALIDATED superseded by PDF-STAMP80-U6-noema-R10 pinned to the RAISE10-raised PDF sha256 defb3b2bfe5c (R5 pinned pre-raise REG3 430976d4, fresh 0.679 <80; ready_when
+  could never pass); U6PREREQ-1342
 chain_strikes: 0
 attempt_history:
 - id: PDF-STAMP80-U6-noema-R5
