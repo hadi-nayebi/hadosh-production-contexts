@@ -217,6 +217,12 @@ critique:
   verdict: flagged
   note: 'independent second look: audit PENDING p1 C3 pair ravi-CAL DONE v8 pins different inputs (ravi vs noema SEG-DRAFT chain, STANDARDS sha differs) C9 pinned v9<current v11 C46 source draft/brief/prompt unpinned; superseded by CAL2 v11 PENDING yet still in critique queue; picker also assigned same pass1 to Context+Production concurrently (A-380 class, Context ENG-critique-18020121 landed first); invalidate stale CAL, do not run as-is (A-492/A-495 class, P4)'
   side: ravi
+- pass: 3
+  by: ravi-sprint1822-pass2
+  at: '2026-12-17T23:30:13+00:00'
+  verdict: flagged
+  note: 'sprint1822 pass3 audit: C3 paired ravi-CAL pins different inputs + STANDARDS.draft.json sha differs, C9 pinned v9<current v11, C46 draft/brief/prompt sources unpinned; sources exist, priority 30, PDF-focus calibration objective distinct, held_on empty PENDING; stale CAL superseded by CAL2, invalidate, do not approve'
+  side: ravi
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

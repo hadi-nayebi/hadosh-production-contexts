@@ -250,6 +250,12 @@ critique:
   verdict: flagged
   note: 'pass3: audit PENDING p2 C3 paired ravi CAL2 pins different inputs input_sha 278acbf1 vs 7fe49c6e; noema v11 current, dep draft DONE, ravi pair HELD on PENDING ravi draft CAL2; same CAL2 pair-input design as A-505, flagged not clean'
   side: ravi
+- pass: 4
+  by: ravi-sprint1822-pass2
+  at: '2026-12-17T23:30:14+00:00'
+  verdict: flagged
+  note: 'sprint1822 pass4 audit: C3 paired ravi-CAL2 pins different inputs, input_sha 278acbf1b7a6 vs 7fe49c6e40ad, so pair is not same-input; v11 current, sources pinned/exist, priority 30, PDF-focus calibration objective distinct, held_on empty PENDING; flag for same-input remint or settled calibration exception, do not approve'
+  side: ravi
 minted_by: noema
 history:
 - 2026-12-17T21:37:32+00:00 PLANNED->PENDING minted

@@ -30,3 +30,4 @@ experience: minor | type: PDF-LEGIBILITY | silent panel null fails LEGIBILITY by
 cross-review renders in git but absent local tree, render checks rerun on extracted git bytes not verbatim | L×I=6
 pdftoppm zero-pads render-01..37 vs target render-1..37, renamed before checks | L×I=4
 Context 1822 caption_px is em height not cap height though aspect names cap-height floor, verdict unchanged repeat A-204 | L×I=4
+Context 1826 caption_px is em height not cap height though aspect names cap-height floor, verdict unchanged repeat A-204 | L×I=4

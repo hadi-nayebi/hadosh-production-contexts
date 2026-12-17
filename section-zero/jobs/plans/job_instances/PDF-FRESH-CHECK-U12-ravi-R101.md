@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U12-ravi-R101
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: REJECTED
 held_on: ''
 objective: 'PDF-FRESH-CHECK star-farm round R101 v12, ravi side, real owed work: independently score the current V44 unit-12 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf (sha256
   a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd, PatrickHand-only per pdffonts) against transcript and standards. No two-sided fresh check exists on this sha: PDF-FRESH-CHECK-U12-ravi-R15
@@ -175,6 +175,10 @@ history:
 - 2026-12-17T22:55:45+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R101/fresh_check_a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd.md
 - '2026-12-17T23:27:33+00:00 SUBMITTED->SUBMITTED review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T22:55:45+00:00, age 32m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T23:30:50+00:00 SUBMITTED->IN_REVIEW by TestB-agent
+- '2026-12-17T23:30:50+00:00 IN_REVIEW->REJECTED side-review no: run-checks CHECKS FAIL gate exit1 chain_makers omits registry maker Production-1650 (PDF-ASSEMBLE-U12-ravi-REG6 DONE 21:57Z, before claim
+  22:49Z and submit 22:55Z) so blindness incomplete; report/status/note checks exit0 and sample T1/V8/V44 verified true, substance ok but deterministic gate fails; redo must carry updated chain_makers incl
+  Production-1650 before claim'
 killed_count: 1
 attempt_history:
 - id: PDF-FRESH-CHECK-U12-ravi-R101
@@ -197,6 +201,15 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T22:55:45+00:00, age 32m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T23:27:33+00:00'
+reviewed_at: '2026-12-17T23:30:50+00:00'
+reviewed_by_fallback: testb after ?m deadline
+review_wait_minutes: 35.1
+review:
+  by: TestB-agent
+  verdict: 'no'
+  evidence: 'side-review no: run-checks CHECKS FAIL gate exit1 chain_makers omits registry maker Production-1650 (PDF-ASSEMBLE-U12-ravi-REG6 DONE 21:57Z, before claim 22:49Z and submit 22:55Z) so blindness
+    incomplete; report/status/note checks exit0 and sample T1/V8/V44 verified true, substance ok but deterministic gate fails; redo must carry updated chain_makers incl Production-1650 before claim'
+  at: '2026-12-17T23:30:50+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

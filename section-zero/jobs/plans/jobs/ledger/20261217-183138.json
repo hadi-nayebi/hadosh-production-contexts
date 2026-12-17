@@ -1,0 +1,143 @@
+[
+ {
+  "job_id": "TLDR-1826b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1826-resp.md",
+   "hq/lane_wakeup/Context/20261217-1826-resp.session.log",
+   "job_types/_later/PDF-LEGIBILITY.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1826 resp + LEGIBILITY U10 noema DONE",
+  "enqueued_at": 1797550223.4686666
+ },
+ {
+  "job_id": "TLDR-P1826",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-1826.md",
+   "hq/lane_wakeup/Production/20261217-1826.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1826 critique PDF-APPLY-U6-noema-R6 pass1 flagged",
+  "enqueued_at": 1797550231.4670172
+ },
+ {
+  "job_id": "TLDR-1822p",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL2.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "pass2 critique 6 Noema-minted PANEL-IMAGE CAL/CAL2 rounds flagged C3/C9/C46",
+  "enqueued_at": 1797550234.632281
+ },
+ {
+  "job_id": "TLDR-1822s",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 548,
+  "lines_removed": 330,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger rerun",
+  "enqueued_at": 1797550259.5791323
+ },
+ {
+  "job_id": "ENG-review-23310090",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U10-noema-R21.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-FRESH-CHECK-U10-noema-R21",
+  "enqueued_at": 1797550261.0406175
+ },
+ {
+  "job_id": "TLDR-1822r",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R101-R.md",
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R101.md"
+  ],
+  "deletes": [],
+  "lines_added": 246,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "side-review no PDF-FRESH-CHECK-U12-ravi-R101 blind gate chain_makers omits Production-1650, REJECTED + redo R101-R PENDING",
+  "enqueued_at": 1797550264.663562
+ },
+ {
+  "job_id": "TLDR-1824",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1823-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1823-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1823 accept",
+  "enqueued_at": 1797550267.4346504
+ },
+ {
+  "job_id": "SWEEP-1831",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2030.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

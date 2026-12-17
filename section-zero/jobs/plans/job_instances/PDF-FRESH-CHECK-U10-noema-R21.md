@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U10-noema-R21
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R21 v12, noema side, unit-10: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG6/unit-10.pdf (sha256 67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5)
   produced by DONE PDF-ASSEMBLE-U10-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first
@@ -157,19 +157,37 @@ critique:
   by: ravi-mint-pdf2
   at: '2026-12-17T22:05:50+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + pdf_fresh_check blind PASS on a probe-claimed copy): input = DONE PDF-ASSEMBLE-U10-ravi-REG6 unit-10.pdf sha256 67757ff522cf (git blob fd4a51a1 at fresh head a6afb32b6), pdffonts PatrickHand-Regular only emb/sub, page 1 score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS; source exactly [PDF, transcript, standards] at sha256; chain_makers = 6 registry makers of unit-10 ASSEMBLE/RAISE10 (Forward-1148, Execute-0410, Context-1132, Production-0436, Production-1643, Teamwork-W101640); pair identical; type v12 current; round R21 unused for this type; minted_by ravi; accept_output false. Caveat: input_sha ba10a386 equals R14''s because input_identity ignores string-form source entries (the PDF sha differs: 67757ff5 vs 03c271a4). Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + pdf_fresh_check blind PASS on a probe-claimed copy): input = DONE PDF-ASSEMBLE-U10-ravi-REG6 unit-10.pdf sha256 67757ff522cf (git blob fd4a51a1
+    at fresh head a6afb32b6), pdffonts PatrickHand-Regular only emb/sub, page 1 score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS; source exactly [PDF, transcript, standards] at
+    sha256; chain_makers = 6 registry makers of unit-10 ASSEMBLE/RAISE10 (Forward-1148, Execute-0410, Context-1132, Production-0436, Production-1643, Teamwork-W101640); pair identical; type v12 current;
+    round R21 unused for this type; minted_by ravi; accept_output false. Caveat: input_sha ba10a386 equals R14''s because input_identity ignores string-form source entries (the PDF sha differs: 67757ff5
+    vs 03c271a4). Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1716
   at: '2026-12-17T22:13:18+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: pair identical input_sha ba10a386, source PDF ASSEMBLE-U10-ravi-REG6 unit-10.pdf sha256 67757ff5 record pdf_sha binds it, transcript a22f723d + STANDARDS cd3798bd pinned, dep ASSEMBLE-U10-ravi-REG6 DONE, panel_map/record pins in deliverable checks, targets side-disjoint own R21 dirs, chain_makers filled, no MISSING placeholder; inputs ready'
+  note: 'pass2 noema targeted: pair identical input_sha ba10a386, source PDF ASSEMBLE-U10-ravi-REG6 unit-10.pdf sha256 67757ff5 record pdf_sha binds it, transcript a22f723d + STANDARDS cd3798bd pinned,
+    dep ASSEMBLE-U10-ravi-REG6 DONE, panel_map/record pins in deliverable checks, targets side-disjoint own R21 dirs, chain_makers filled, no MISSING placeholder; inputs ready'
   side: noema
 history:
 - 2026-12-17T22:05:12+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:13:18+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1716
-- 2026-12-17T23:22:02+00:00 CLAIMABLE->CLAIMED by noema-pipeline-exec-next16 (next clean CLAIMABLE Noema pri1 star-pair copy, ravi copy DONE, checker not in chain_makers; LEGIBILITY U11-ravi-R23 SUBMITTED no side-review so not cross-reviewable yet)
-- 2026-12-17T23:22:02+00:00 CLAIMED->SUBMITTED output fresh_check_67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5.md done 0.844 (standards 14 pass 6 fail 48 N/A, panels 24 pass 1 fail P4, report+status+note checks PASS locally)
+- 2026-12-17T23:22:02+00:00 CLAIMABLE->CLAIMED by noema-pipeline-exec-next16 (next clean CLAIMABLE Noema pri1 star-pair copy, ravi copy DONE, checker not in chain_makers; LEGIBILITY U11-ravi-R23 SUBMITTED
+  no side-review so not cross-reviewable yet)
+- 2026-12-17T23:22:02+00:00 CLAIMED->SUBMITTED output fresh_check_67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5.md done 0.844 (standards 14 pass 6 fail 48 N/A, panels 24 pass 1 fail P4,
+  report+status+note checks PASS locally)
+- 2026-12-17T23:31:00+00:00 SUBMITTED->IN_REVIEW by ravi-sprint1822-xreview
+- 2026-12-17T23:31:00+00:00 IN_REVIEW->DONE
+reviewed_at: '2026-12-17T23:31:00+00:00'
+review_wait_minutes: 9.0
+review:
+  by: ravi-sprint1822-xreview
+  verdict: 'yes'
+  evidence: 'cross-review stream5: run-checks CHECKS GREEN (gate/file/file/hq_note exit 0); axis sample 5/5 corroborated vs ravi partner DONE same sha 67757ff5: V1 FAIL unlabelled arrows, V2 FAIL flat illustrations,
+    V26 FAIL zero labels first rig, V27 FAIL later rigs unlabelled, P4 FAIL ness never shown; done 0.844 vs ravi 0.786 judgment divergence on V5/V8/V25+P21/P22/P25 noted, sampled verdicts 0/5 wrong within
+    <=1/5 rule; maker noema-pipeline-exec-next16 not reviewer'
+  at: '2026-12-17T23:31:00+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
