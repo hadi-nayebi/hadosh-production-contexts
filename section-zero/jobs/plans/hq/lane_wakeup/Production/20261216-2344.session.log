@@ -1,0 +1,16 @@
+session_id: prod-worker-20261216-2344-a1
+23:44:17 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md; date; ls Production lane dir
+23:44:17 step 1 EXIT 0 previous wake 2341 paired resp present
+23:44:20 step 2 RUN read OPS-LANE-WAKEUP.md v14 + 2341 TLDR/resp
+23:44:20 step 2 EXIT 0 picked-none shape confirmed
+23:44:30 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+23:44:30 step 3 EXIT 0 seen ok, 8 open REPEATED A-49 A-54 A-86 A-96 A-111 A-122 A-123 A-125, lens truth
+23:44:35 step 4 RUN git fetch -q --depth 1500 origin muse/sz-jobs; lane_wake.py --lane Production --worker Production-2344 --side ravi --run-kind production --claim
+23:45:10 step 4 EXIT 3 FETCH_HEAD 8915f3ceabd3 (shallow.lock/gc.log repack fatal, A-122); NONE claimable
+23:45:25 step 5 RUN head PIPELINE.md; ls 2247 resp
+23:45:25 step 5 EXIT 0 PRODUCTION CAUGHT UP 0 open gen 04:31:31Z; testing still ASSET-ADOPT/PDF-FRESH-CHECK/PDF-LEGIBILITY; 2247-resp present lane_tldr
+23:45:40 step 6 RUN write 20261216-2344.md + session.log
+23:45:40 step 6 EXIT 0 TLDR MINIMAL picked none
+23:45:45 step 7 RUN jobcommit TLDR-P2344
+23:45:45 step 7 EXIT 0 queued (see commit line)
+DECIDE caught up, no duplicate MINT ask; capacity to PDF-chain graduation per Hadi 23:28/23:32

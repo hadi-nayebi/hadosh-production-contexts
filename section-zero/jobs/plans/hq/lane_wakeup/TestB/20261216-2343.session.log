@@ -1,0 +1,17 @@
+session_id: testb-2343-f1d9cc7931c1
+23:44:00 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+23:44:10 step 1 EXIT 0 fetched muse/sz-jobs
+23:44:10 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+23:44:20 step 2 EXIT 0 seen
+23:44:20 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+23:44:30 step 3 EXIT 0 open asks listed
+23:44:30 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+23:44:40 step 4 EXIT 0 lens communication
+23:44:40 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2343 --side ravi --claim
+23:45:00 step 5 EXIT 4 NONE claimable mint-on-empty placeholders SKIPPED ASSET-ADOPT-U10T-ravi-R11
+23:45:00 DECIDE picked none MINIMAL, reuse A-124 no duplicate ask
+23:45:00 step 6 RUN git status --porcelain -- plans/hq/asks.jsonl plans/hq/lane_wakeup/TestB/20261216-2343.session.log
+23:44:55 step 6 EXIT 128 polish not a git repo, jobcommit is commit route
+23:45:05 step 7 RUN write plans/hq/lane_wakeup/TestB/20261216-2343.md from asks-open
+23:45:10 step 7 EXIT 0 TLDR written
+23:45:10 step 8 RUN python3 plans/context/jobcommit.py TLDR-B2343 "TestB 2343 wakeup picked none" --files plans/hq/lane_wakeup/TestB/20261216-2343.md plans/hq/lane_wakeup/TestB/20261216-2343.session.log plans/hq/asks.jsonl --author ravi
