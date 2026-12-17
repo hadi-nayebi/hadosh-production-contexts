@@ -1,0 +1,16 @@
+session_id: fwd0121-4c3b4eb49637482782e55452a109e337
+RUN read custom skill multi_agent_video_studio + previous forward-20261217-0115 WAKEUP/session/sync.py exit 0
+DECIDE copy 0115 repo hardlink base into forward-20261217-0121 (python hardlink walk 16001 linked, cp -al aborted at 192 on ownership), break hardlinks on plans text files (15646) so picker flips cannot mutate 0115 tree exit 0
+RUN python3 forward-20261217-0121/sync.py exit 0: head c75e8e560b6adc043b13ed3b927913678692bd95, fetch 24 under fetch_gate <50 exit 0, deferred 0, unclosed_remote ancient xreview x3 only (0109 and 0115 resps landed)
+RUN sync-set + stale check exit 0: sync_missing [], TRANSCRIPT_LOCKED.md x12, stale side:noema instances [], OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v14 / lanes.noema.yaml Forward builder max_claimed 1 at head
+RUN SZ_HEAD_SHA=c75e8e560b6adc043b13ed3b927913678692bd95 python3 plans/core/jobs/lane_wake.py --lane Forward --worker Forward-0121 --side noema --claim exit 0: claimed PDF-LEGIBILITY-U10-noema-R8 claimed_at 2026-12-17T06:25:21+00:00 kill_at 2026-12-17T06:45:21+00:00; REVIEW-DEADLINE apply failed (review_deadline.apply_due missing); MINT-ON-CLAIM review-deadline reassign MAIN ACTIONs for PDF-LEGIBILITY-U9-ravi-R7, U10-ravi-R8, U8-noema-R6 (waiting 81-94m)
+RUN claim-commit via gh_batch.py muse/sz-jobs force=False exit 0: commit c59dcf5d7499889ec4f507264af91bcfe9dfb75a, readback at remote head identical 21400 bytes exit 0, before any generation work
+RUN source sha verify exit 0: pdf, record, 6 pages.json hash to minted shas; STANDARDS.draft.json pin adc2efa65dbe670ad9ad9750bf4a9a50335ef394 stale vs head 443b3db78fb022e352cd6f03c0f6f6b2c4d87cc2 (additive V44 caption_font, picker injected current transcript/visual groups incl V43/V44)
+RUN history files read exit 0: U9-noema-R7, U8-noema-R6, TestB 1345/1348/1350 session logs, _later/PDF-LEGIBILITY.md
+RUN pdftoppm -png -scale-to-x 400 render exit 0: 8 renders; pdffonts Helvetica + Helvetica-Bold; pdftotext -bbox caption word height 9.25pt, panel labels 10.18pt, captions absent under P1/P13/P16; render-2.png read visually, typed captions under panels, no balloons
+DECIDE checklist text-operators: 25/25 fail V5 banned Helvetica, caption_px 4.75 at 400 (12.8 normalised passes V43 min 9), null for S1:P1/S3:P13/S4:P16, fix_type PDF-ASSEMBLE all
+RUN fetch panel_ids.txt from remote tree exit 0 (25th fetch, under gate; file absent from local mirror)
+RUN 6 deliverable checks verbatim exit 0: checklist true, pdf_binding OK, render_width 400, render_set 8x400, font_binding [Helvetica, Helvetica-Bold] text-operators, hq_note PASS
+RUN jobs.py seal PDF-LEGIBILITY-U10-noema-R8 --output checklist.json exit 0: lifecycle SUBMITTED, done_at 2026-12-17T06:27:18+00:00, Own-Minutes 1.9
+DECIDE write STANDARD TLDR + this log, land instance+checklist+8 renders+submit note+TLDR+log in one gh_batch commit, read back byte-identical
+SKIP team/HQ/inbox/dashboard post, voice note, resp writing, minting — worker layer only, agent actions listed
