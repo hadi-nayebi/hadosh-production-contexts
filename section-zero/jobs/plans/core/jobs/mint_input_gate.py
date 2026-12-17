@@ -376,6 +376,37 @@ def banned_pdf_errors(tid, fill, root=".", banned=None, fonts_of=pdf_fonts, read
     return errs
 
 
+# ---------------------------------------------------------------- (f) blind input
+BLIND_CONSUMERS = ("PDF-FRESH-CHECK",)
+
+def blind_leak_errors(tid, fill, root=".", text_of=None):
+    """(f) ENGFIX2-1528: a FRESH-CHECK round must judge a PDF that carries no maker score. The
+    ASSEMBLE cover printed the pdfscore pin (score/raw/label/cap) on page 1 of every V44 input, so
+    the blind checker saw it. Refuse the mint when any pinned input PDF's text matches
+    pdf_fresh_check.MAKER_SCORE_RX; unreadable text fails closed. Absent PDFs are (c)'s to judge."""
+    if tid not in BLIND_CONSUMERS:
+        return []
+    from pdf_fresh_check import maker_score_hits, pdf_text
+    text_of = text_of or pdf_text
+    iid = fill.get("instance_id"); outs = _outputs(fill); errs = []
+    cands = [p for p in _source_paths(fill) if p.lower().endswith(".pdf")]
+    for k in PDF_KEYS:
+        v = _field(fill, k)
+        if isinstance(v, str) and v.lower().endswith(".pdf"): cands.append(v)
+    for p in dict.fromkeys(cands):
+        fp = os.path.join(root, p)
+        if p in outs or not os.path.isfile(fp): continue
+        txt = text_of(fp)
+        if txt is None:
+            errs.append(f"{iid}: pinned PDF {p} text unreadable (pdftotext) -- blindness unprovable (MINTGATE f fail-closed)")
+            continue
+        hits = maker_score_hits(txt)
+        if hits:
+            errs.append(f"{iid}: pinned PDF {p} renders a maker score {sorted(set(hits))[:4]} -- a blind FRESH-CHECK "
+                        f"would read it; re-assemble without the cover score (PDF-ASSEMBLE v15) and re-mint (MINTGATE f)")
+    return errs
+
+
 # ---------------------------------------------------------------- (d) raise headroom
 RAISE_RESERVED = {"fresh_check", "approval"}  # pdf_raise10_check.RESERVED
 UNSTAMPED_CAP = 79
@@ -500,7 +531,7 @@ def placeholder_errors(tid, fill):
             f"when the input exists (MINTGATE e)"]
 
 
-def errors(tid, fill, root=".", reader=None, banned=None, fonts_of=pdf_fonts):
+def errors(tid, fill, root=".", reader=None, banned=None, fonts_of=pdf_fonts, text_of=None):
     if str(fill.get("run_kind") or "") != "test":
         return []
     # Real job tree only (cwd = polish root with the type catalog); engine
@@ -511,6 +542,7 @@ def errors(tid, fill, root=".", reader=None, banned=None, fonts_of=pdf_fonts):
         input_exists_errors(tid, fill, root, reader)
         + chain_errors(tid, fill, root, reader)
         + banned_pdf_errors(tid, fill, root, banned, fonts_of, reader)
+        + blind_leak_errors(tid, fill, root, text_of)
         + raise_headroom_errors(tid, fill, root)
         + placeholder_errors(tid, fill)))
 
@@ -690,9 +722,16 @@ def selftest():
     hv = lambda p: ["Helvetica", "Helvetica-Bold"]
     ffr = dict(fc, instance_id="PDF-FRESH-CHECK-U12-ravi-R9")
     t("g1 FRESH-CHECK on Helvetica PDF refused (U12-noema-R1 shape)", any("MINTGATE c" in x for x in errors("PDF-FRESH-CHECK", ffr, d, R, banned=BAN, fonts_of=hv)))
-    t("g2 FRESH-CHECK on PatrickHand PDF mints", errors("PDF-FRESH-CHECK", ffr, d, R, banned=BAN, fonts_of=lambda p: ["PatrickHand-Regular"]) == [])
+    t("g2 FRESH-CHECK on PatrickHand PDF mints", errors("PDF-FRESH-CHECK", ffr, d, R, banned=BAN, fonts_of=lambda p: ["PatrickHand-Regular"], text_of=lambda p: "scene: S1") == [])
     t("g3 off-ban-list sans refused by V44 allow-list", any("MINTGATE c" in x for x in errors("PDF-LEGIBILITY", fc, d, R, banned=BAN, fonts_of=lambda p: ["NotoSans"])))
     t("g4 allow-list applies with empty ban list", any("MINTGATE c" in x for x in banned_pdf_errors("PDF-LEGIBILITY", fc, d, [], hv)))
+    # ENGFIX2-1528 (f): blind FRESH input must not render a maker score (U14 bf53f85a cover shape)
+    _lk = lambda p: "Unit 14\nscore: 66.0 raw: 66.0 label: held\u226479 ver: v9\nchanges: visuals not stamped \u2192 cap 79\nscene: S1\n"
+    _cl = lambda p: "Unit 14\nscore: withheld (blind input)\nchanges: withheld\ngaps: withheld\nscene: S1\n"
+    t("f1 FRESH-CHECK on cover-score PDF refused", any("MINTGATE f" in x for x in blind_leak_errors("PDF-FRESH-CHECK", ffr, d, _lk)))
+    t("f2 FRESH-CHECK on withheld-score PDF mints", blind_leak_errors("PDF-FRESH-CHECK", ffr, d, _cl) == [])
+    t("f3 unreadable text fails closed", any("fail-closed" in x for x in blind_leak_errors("PDF-FRESH-CHECK", ffr, d, lambda p: None)))
+    t("f4 LEGIBILITY not a blind consumer", blind_leak_errors("PDF-LEGIBILITY", fc, d, _lk) == [])
     t("g5 FRESH-CHECK cannot declare honest fail", any("MINTGATE c" in x for x in errors("PDF-FRESH-CHECK", dict(ffr, expected_verdict="FAIL", expected_verdict_reason="x"), d, R, banned=BAN, fonts_of=hv)))
     # submit path: PDF-FRESH-CHECK real shape (reviewer lane)
     fmx = {"instance_id": "PDF-FRESH-CHECK-U6-ravi-R8", "lead_inbox": "inbox_ravi",

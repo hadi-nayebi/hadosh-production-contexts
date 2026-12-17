@@ -101,6 +101,17 @@ def pin_hash_form(t, pk, sk):
             txt = open(p, encoding="utf-8").read()
             if re.search(r"git hash-object <%s>\)? *= *<%s>" % (re.escape(pk), re.escape(sk)), txt):
                 form = "git"
+            elif str(sk).endswith("_sha"):
+                # ENGFIX2-1528 fix 6: same rule as jobs.py mint (jobs.s256_keys) -- a *_sha the type's
+                # checks do not bind through a sha256 tool is a git blob id (40 hex), never sha256 by
+                # default; before, C54 demanded 64-hex where mint refused it (SEG-CONTEXT
+                # transcript_sha, PANEL-IMAGE standards_sha).
+                try:
+                    import jobs as _jobs
+                    _tfm, _ = _jobs.read(p)
+                    form = "sha256" if sk in _jobs.s256_keys(_tfm) else "git"
+                except (Exception, SystemExit):
+                    pass   # unreadable type file: keep the sha256 default (C54 fails closed on mismatch)
             break
         _PIN_FORM_CACHE[key] = form
     return _PIN_FORM_CACHE[key]
@@ -3297,6 +3308,15 @@ def selftest():
     _real_form = PIN_FORMS_OF
     chk("G4 C54 SEG-IMAGE type file reads as git form", pin_hash_form("PDF-SEG-IMAGE", "transcript", "transcript_sha") == "git")
     chk("G4 C54 SEG-DRAFT type file reads as git form", pin_hash_form("PDF-SEG-DRAFT", "transcript", "transcript_sha") == "git")
+    # ENGFIX2-1528 fix 6: C54 form = jobs.py mint form (jobs.s256_keys), both ways on the real type files
+    import jobs as _jb6
+    for _t6, _pk6, _sk6 in (("PDF-SEG-CONTEXT", "transcript", "transcript_sha"), ("PDF-PANEL-IMAGE", "standards_file", "standards_sha"),
+                            ("PDF-FRESH-CHECK", "transcript", "transcript_sha"), ("PDF-SEG-IMAGE", "video_json", "video_json_sha")):
+        _tf6 = glob.glob(os.path.join(PLANS, "job_types", "*", _t6 + ".md"))[0]
+        _want6 = "sha256" if _sk6 in _jb6.s256_keys(_jb6.read(_tf6)[0]) else "git"
+        chk(f"G6 C54 form of {_t6} {_sk6} equals jobs.py mint form ({_want6})", pin_hash_form(_t6, _pk6, _sk6) == _want6)
+    chk("G6 SEG-CONTEXT transcript_sha is git form (mint refuses 64-hex there)", pin_hash_form("PDF-SEG-CONTEXT", "transcript", "transcript_sha") == "git")
+    chk("G6 PANEL-IMAGE standards_sha is sha256 (counted-bind reads sha256)", pin_hash_form("PDF-PANEL-IMAGE", "standards_file", "standards_sha") == "sha256")
     _c54 = lambda sha, form: (globals().__setitem__("PIN_FORMS_OF", lambda *a: form),
                               any(c == "C54" for c, *_ in audit("PDF-SEG-IMAGE-U7S1-ravi-REG4",
                                   {"type_id": "PDF-SEG-IMAGE", "run_kind": "test", "lifecycle": "CLAIMABLE",

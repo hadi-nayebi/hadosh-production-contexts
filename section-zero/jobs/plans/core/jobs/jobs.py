@@ -167,7 +167,7 @@ def bucket(m):
         if m <= b: return b
     raise SystemExit(f"estimate {m} min > 60: split the type first")
 
-def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudication=False, via_review=False, via_claim=False, via_seal=False, via_readiness=False, via_in_review=False):
+def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudication=False, via_review=False, via_claim=False, via_seal=False, via_readiness=False, via_in_review=False, via_terminal=False):
     old = fm.get("lifecycle") or "PLANNED"
     # queueR222: BLOCKED->CLAIMABLE only through reactivate --change, never plain state
     # GAPS-0336 C193: KILLED->SUBMITTED only through unkill (seal evidence gated), never plain state
@@ -227,6 +227,17 @@ def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudicat
         raise SystemExit(f"{fm.get('instance_id')}: CLAIMED is a claim hand-off — use claim --by <Lane>-HHMM so claimed_by/claimed_at/kill_at/skill pin land on the instance")
     if new == "SUBMITTED" and not (via_seal or via_unkill):
         raise SystemExit(f"{fm.get('instance_id')}: SUBMITTED is a seal hand-off — use seal <output> so seal_output/done_at and the deliverable/step-stamp gates land on the instance")
+    # GAPS-1536 C110/C203: SEALED/LANDED/CONDENSED are terminal marks,
+    # never plain state moves. Census 2026-12-17 15:36: 882 instances, 0 in
+    # any of the three and 0 history moves to them, yet LANDED/CONDENSED
+    # count as DONE in deps/composite/coverage/mint_followons -- plain
+    # REJECTED/INVALIDATED->CONDENSED flipped a failed job to done-counted
+    # reasonless (planted ALLOWED), DONE->LANDED faked a landed commit
+    # (C203 queued is not landed), SUBMITTED->SEALED faked a seal mark.
+    # No engine mover exists yet; via_terminal is reserved for the future
+    # condense/land/seal engine that stamps its evidence on the instance.
+    if new in ("SEALED", "LANDED", "CONDENSED") and not via_terminal:
+        raise SystemExit(f"{fm.get('instance_id')}: {new} is a terminal mark with no engine mover yet — plain state would fake it (LANDED/CONDENSED count as DONE); it needs the condense/land/seal engine stamping its evidence")
     if new in ("DONE", "REJECTED") and not (via_review or via_adjudication):
         raise SystemExit(f"{fm.get('instance_id')}: {new} is a review verdict — use review --by <Lane>-agent --verdict {'yes' if new == 'DONE' else 'no'} --evidence TEXT so the stamp (and redo) lands on the instance")
     if new in ("KILLED", "INVALIDATED", "CANCELLED", "FAILED",
@@ -655,11 +666,7 @@ def mint(tid, fill):
     # A-307: same edge at PDF-RAISE10 R5 remint — source_sha/source_consolidation_sha
     # bind through pdf_raise10_check.py (sha256(pdf) == --source-sha, checklist
     # pdf_sha sha256); refusing them made the type unmintable.
-    _s256 = {k for d in (tfm.get("deliverables") or []) if isinstance(d, dict)
-             for k in re.findall(r"<([A-Za-z0-9_]+_sha)>", str(d.get("check") or ""))
-             if "sha256sum" in str(d.get("check") or "")
-             or "pdf_fresh_check.py" in str(d.get("check") or "")
-             or "pdf_raise10_check.py" in str(d.get("check") or "")}
+    _s256 = s256_keys(tfm)   # ENGFIX2-1528: one rule shared with mint_critique.pin_hash_form (C54)
     for src in (fill, fill.get("resolve") or {}):
         for k, v in src.items():
             if k.endswith("_sha") and k not in _s256 and isinstance(v, str) and re.fullmatch(r"[0-9a-f]{64}", v):
@@ -1372,6 +1379,29 @@ class _ClaimLock:
         try: os.unlink(self.path)
         except FileNotFoundError: pass
 
+# ENGFIX2-1528 (fix 6): the *_sha hash-form rule lives here once. jobs.py mint refused a 64-hex
+# *_sha unless the type's check bound it through a sha256 tool, while mint_critique.pin_hash_form
+# defaulted to sha256 (C54 demanded 64-hex) unless a check ran `git hash-object` -- so SEG-CONTEXT
+# transcript_sha and PANEL-IMAGE standards_sha failed one gate or the other and neither type could
+# mint. Both gates now call s256_keys(). asset_checks.py counted-bind reads standards_sha from the
+# instance file (sha256 of the standards bytes) without naming <standards_sha> in the check string,
+# so it is listed by the key it reads.
+S256_CHECK_TOOLS = ("sha256sum", "pdf_fresh_check.py", "pdf_raise10_check.py")
+S256_TOOL_KEYS = {"asset_checks.py counted-bind": ("standards_sha",)}
+
+def s256_keys(tfm):
+    """*_sha keys the type's deliverable checks compare as full sha256 (64 hex); every other
+    *_sha fill is a git blob sha1 (40 hex)."""
+    out = set()
+    for d in (tfm.get("deliverables") or []):
+        if not isinstance(d, dict): continue
+        c = str(d.get("check") or "")
+        if any(t in c for t in S256_CHECK_TOOLS):
+            out |= set(re.findall(r"<([A-Za-z0-9_]+_sha)>", c))
+        for tool, keys in S256_TOOL_KEYS.items():
+            if tool in c: out |= set(keys)
+    return out
+
 def claim(iid, by, skill=None, style=None):
     with _ClaimLock(iid):
         return _claim_locked(iid, by, skill, style)
@@ -1380,6 +1410,11 @@ def _claim_locked(iid, by, skill=None, style=None):
     p = inst_path(iid); fm, body = read(p)
     if fm.get("lifecycle") != "CLAIMABLE": raise SystemExit(f"{iid} is {fm.get('lifecycle')}, not CLAIMABLE")
     if fm.get("redo_of") and by in (fm.get("not_by") or []): raise SystemExit(f"{iid}: {by} may not redo this (maker/failed worker)")
+    # ENGFIX2-1528: the claim itself enforces the GATE4 critique gate (pickable_state's rule), so a
+    # direct `jobs.py claim` can never take a self-passed test round; lane_wake.claim_first turns this
+    # refusal into a logged skip to the next candidate (A-414/A-415), never a wake abort.
+    if "critique" in fm and not critique_gate_ok(fm):
+        raise SystemExit(f"{iid}: critique gate not met (needs a genuine non-minting pass >=2; GATE4 self-pass refused)")
     # D18: skill_sha pinned at claim (path, sha256) so both sides of a round
     # provably ran the same craft; no skill file -> no stale pin survives.
     if skill is None: skill = convention_skill(fm)
@@ -2379,6 +2414,14 @@ def selftest():
         ok += expect_fail(move, _rc, "CLAIMABLE", "attempt 2: changed input")
         assert _rc["lifecycle"] == _old and _rc["history"] == []; ok += 1
         move(_rc, "CLAIMABLE", "attempt 2: changed", via_reactivate=True); assert _rc["lifecycle"] == "CLAIMABLE"; ok += 1
+    # GAPS-1536: SEALED/LANDED/CONDENSED only via terminal engine, never plain
+    for _old, _new in (("SUBMITTED", "SEALED"), ("DONE", "LANDED"), ("DONE", "CONDENSED"),
+                       ("REJECTED", "CONDENSED"), ("INVALIDATED", "CONDENSED"), ("LANDED", "CONDENSED")):
+        _tm = {"instance_id": "TERMINALMARK", "lifecycle": _old, "history": []}
+        ok += expect_fail(move, _tm, _new)
+        ok += expect_fail(move, _tm, _new, "landed abc1234 / condensed")
+        assert _tm["lifecycle"] == _old and _tm["history"] == []; ok += 1
+        move(_tm, _new, "engine evidence", via_terminal=True); assert _tm["lifecycle"] == _new; ok += 1
     _hr = {"instance_id": "HELDREACT", "lifecycle": "HELD", "history": []}
     move(_hr, "CLAIMABLE", "attempt 2: changed", via_reactivate=True); assert _hr["lifecycle"] == "CLAIMABLE"; ok += 1  # HELD reactivate not blocked by readiness gate
     ok += expect_fail(reactivate, "C", "")                                                   # no unchanged re-run
@@ -2952,6 +2995,10 @@ def selftest():
     _adj_fm("ADJ5", "false", run_kind="production")
     ok += expect_fail(review, "ADJ5", "ravi-adjudication", "no", "production DONE owes redo design")  # production scope refused
     os.chdir(_ecwd); INST = _einst; shutil.rmtree(_ed)
+    # ENGFIX2-1528 fix 6: one *_sha hash-form rule (mint + C54); counted-bind binds standards_sha as sha256
+    assert s256_keys({"deliverables": [{"check": "python3 plans/core/jobs/asset_checks.py counted-bind plans/job_instances/<instance_id>.md <provenance_file> --standards <standards_file>"}]}) == {"standards_sha"}; ok += 1
+    assert s256_keys({"deliverables": [{"check": "python3 plans/core/jobs/pdf_checks.py context <context_pack> --unit <scope.unit>"}]}) == set(); ok += 1
+    assert s256_keys({"deliverables": [{"check": "test \"$(sha256sum < <pdf_file> | cut -c1-64)\" = <pdf_sha>"}]}) == {"pdf_sha"}; ok += 1
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")
 
 def _os_p(*a): return os.path.join(*a)

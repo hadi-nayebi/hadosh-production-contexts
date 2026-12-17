@@ -1,0 +1,162 @@
+---
+type_id: PDF-SEG-CONTEXT
+title: Segment context pack
+group: pdf
+subgroup: production
+version: 12
+status: draft-for-review
+graduated_version: 12
+graduated_at: '2026-12-16T11:08:01+00:00'
+kind: atomic
+children: []
+owner: lane
+role: builder
+default_lane: builder
+ready_when: depends_on PDF-SEGMENT instance DONE at source sha; pdf_checks segments <unit_dir>/segments.json --transcript <transcript> --standards <standards_file> exits 0 at source sha; locked transcript
+  present at sha; previous segment PDF-SEG-CONTEXT instance DONE at sha when segment_index > 1
+pick_when: lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on same scope
+do_not_pick_when: held_on input missing, frozen span, maker would review own work
+filter_tags:
+- pdf
+- forward
+- transcript-or-pdf-ready
+side_chats:
+- builder
+- reviewer
+inputs:
+- PDF-SEGMENT instance DONE at sha
+- segments.json at sha
+- locked transcript at sha
+output: 'context pack file: header unit/segment/segment_index equals scope, every claim line ends cite: <repo-path> @<sha> resolving in git, carry_in: none only at segment_index 1 else names previous segment
+  in same unit, exactly one cited ''- Purpose: <story purpose> cite: <repo-path> @<sha>'' claim (r-933: DRAFT copies purpose verbatim from the pack, a pack without one forces a structural purpose downstream);
+  proven by pdf_checks context plus the purpose-count grep in the deliverable check'
+estimated_minutes: 7
+size_bucket: 10
+kill_at_minutes: 20
+reviewer: non-maker
+review_method: sample 5 claims from the pack (not the report), resolve each cite at its sha; pass only if <=1/5 wrong, with evidence
+film_or_system: film
+skills_to_load: []
+standards_groups:
+- transcript
+- visual
+instance_fill:
+- objective
+- source
+- scope (scope.unit canonical unit-NN, two digits, e.g. unit-06; U6/unit-6/unit-006 refuse at seal)
+- target_files
+- target_paths
+- unit_dir
+- transcript
+- standards_file
+- context_pack
+- segment_index
+- prev_segment
+- git_root (fill '.' — the picking lane's sync root; NEVER a machine absolute path
+- mint refuses it queueR159; pdf_checks resolves $SZ_GIT_ROOT/.git ancestors
+- lane sync provisions the cited repo)
+- standards_ids (space-joined ids, e.g. T1 T2 V5 V7; the deliverable check quotes it so the space form stays one argument)
+- lead_inbox
+ab_role: none
+ab_existing: refuse
+compartment: segment
+info_flow: transcript->PDF
+deliverables:
+- kind: context_pack
+  path: plans/job_instances/PDF-SEG-CONTEXT-U13S8-ravi-REG8/context_pack.md
+  check: 'python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U13S8-ravi-REG8/context_pack.md --unit unit-13 --segment S8 --segment-index 8 --prev-segment S7 --standards-ids
+    "T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44" --root . && test
+    "$(grep -c ''^- Purpose: '' plans/job_instances/PDF-SEG-CONTEXT-U13S8-ravi-REG8/context_pack.md)" = 1'
+- kind: hq_note
+  path: plans/job_instances/PDF-SEG-CONTEXT-U13S8-ravi-REG8.files/submit.md
+  check: python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-SEG-CONTEXT-U13S8-ravi-REG8.files/submit.md --instance PDF-SEG-CONTEXT-U13S8-ravi-REG8 --keys result
+git_schema: {}
+written_by: Noema
+instance_id: PDF-SEG-CONTEXT-U13S8-ravi-REG8
+type_version: 12
+lifecycle: PENDING
+held_on: ''
+objective: 'REGRESSION round REG8 (graduated PDF-SEG-CONTEXT re-tested at the current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-13
+  S8 from DONE PDF-SEGMENT-U13-ravi-PROD, the LAST segment of an 8-segment unit (prev S7, no next segment); no SEG-CONTEXT test or regression round has ever run on unit-13 (earlier: U4S1 CAL, U6S1, U7S1,
+  U8S1, U9S1/S3, U10S1, U12S2/S4, U14S2). Aspect: closing-segment context - the pack must carry the S7->S8 hand-off and what unit-13 closes on for unit-14 to pick up, using only S8''s own beats from the
+  locked transcript, never inventing a next segment. Same input both sides.'
+source:
+- path: plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json
+  sha: 5f9da1b0a8e0fc9a0fc1d3086920c393e1fc03ae
+- path: plans/context/units/unit-13/TRANSCRIPT_LOCKED.md
+  sha: 488d3f029de7db0a78ede58e71da295b69a67f91
+- path: plans/context/STANDARDS.draft.json
+  sha: 51d0bd7672cae558b47a8ee2b412b6fe8527f61f
+scope:
+  video: section-zero
+  unit: unit-13
+  segment: S8
+  scene: ''
+  beat: ''
+target_files:
+- plans/job_instances/PDF-SEG-CONTEXT-U13S8-ravi-REG8.md
+- plans/job_instances/PDF-SEG-CONTEXT-U13S8-ravi-REG8/context_pack.md
+- plans/job_instances/PDF-SEG-CONTEXT-U13S8-ravi-REG8.files/submit.md
+target_paths: []
+may_create_paths: []
+depends_on_instances:
+- PDF-SEGMENT-U13-ravi-PROD
+parent_instance: ''
+redo_of: ''
+deadline: ''
+claimed_by: ''
+claimed_at: ''
+done_at: ''
+own_minutes: ''
+attempts: 0
+writer: Noema
+reviewer_writer: Ravi
+side: ravi
+run_kind: test
+accept_output: false
+hadi_exception: 'Hadi 2026-12-17 14:52 EST main chat: flawed minted rounds deleted and reminted from scratch under the new conditions (V44 PatrickHand input only, distinct input per round, exact producer
+  dependencies, minted_by real minter); renews Hadi 12:48/13:06 100 shared PDF-chain test jobs'
+priority: 12
+lead_inbox: inbox_ravi
+unit_dir: plans/context/units/unit-13
+transcript: plans/context/units/unit-13/TRANSCRIPT_LOCKED.md
+standards_file: plans/context/STANDARDS.draft.json
+context_pack: plans/job_instances/PDF-SEG-CONTEXT-U13S8-ravi-REG8/context_pack.md
+segment_index: 8
+prev_segment: S7
+git_root: .
+standards_ids: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44
+minted_by: ravi
+input_space: unit-13 S8 closing segment (PDF-SEGMENT-U13-ravi-PROD); first unit-13 context regression
+held_minutes: 0
+held_since: ''
+hadi_verdict: false
+maker_run: ''
+transcript_sha: 488d3f029de7db0a78ede58e71da295b69a67f91
+input_sha: 22781df96400f700b1c51c7459b8b083cc60efa9
+critique:
+- pass: 1
+  by: ravi-engfix2-1528
+  at: '2026-12-17T20:47:19+00:00'
+  verdict: clean
+  note: 'pass1 ENGFIX2-1528: audit clean (C54 form now = mint form: SEG-CONTEXT transcript_sha git blob 488d3f02 = source pin; PANEL standards_sha sha256 cd3798bd = sha256(STANDARDS.draft.json), counted-bind form); same source both sides, every source sha hashes its file; regression round of graduated type, distinct real input (U13 S8 / U11 S2 P4); overlay paths in target_files+may_create_paths as PROD shape. Pass 2 owed by Noema.'
+  side: ravi
+history:
+- 2026-12-17T20:45:45+00:00 PLANNED->PENDING minted
+---
+# PDF-SEG-CONTEXT — Segment context pack
+## 1. Start
+Build the segment context pack. Ready only when PDF-SEGMENT instance is DONE at sha; otherwise HELD naming it.
+## 2. Context
+Instance front matter; producer outputs for depends_on; locked transcript + injected standards; template/lifecycle. Nothing else needed.
+## 3. Steps
+1. Claim: `python3 plans/core/jobs/jobs.py claim <instance_id> --by <worker>` (non-zero = stop, race loser); claimed_by/at commit before work. Mint rule: <scope.unit>/<scope.segment> in the deliverable check substitute from mint scope at mint (jobs.py resolve scope.*); a minted check still carrying a <scope.*> token is a mint defect, stop. ab_role none / ab_existing refuse: one pack per segment per source sha; refuse when a variant fork is open on the segment. target_files must include every deliverable path + note path, mint refuses otherwise. (~1 min)
+2. Harvest reference frames, fixed camera/rig rules named in injected visual standards, and standards; pack shape: header lines unit:/segment:/segment_index: equal to scope (unit canonical unit-NN only; pdf_checks context refuses any other spelling in header or --unit), a 'standards: <ids>' line whose token set equals minted standards_ids (space-joined, from injected transcript+visual groups, e.g. standards_ids = 'T1 T2 V5 V7' and the pack line reads 'standards: T1 T2 V5 V7'; the deliverable check quotes "<standards_ids>" so the space form is one argument, never unquoted argv splitting), carry_in: none at segment_index 1 else carry_in: <unit>/<prev_segment> <state> (first token exact), exactly one '- Purpose: <story purpose> cite: <repo-path> @<sha>' claim naming what the segment does in the story (never structural 'Segment S1 holds beats...' wording; DRAFT copies this line verbatim as panel purpose, r-933), then each other claim as one '- <claim> cite: <repo-path> @<sha>' line (repo-path is relative to the repository root, e.g. section-zero/jobs/plans/...; it must exist at that commit in <git_root>). Every non-empty line is a named header line or a cited '- ' claim; uncited prose refuses (r4). prev_segment fill is 'none' at index 1, else previous segment id; mint STOP if missing. (~5 min)
+3. Seal final commit; readback `git show FETCH_HEAD:<path> | cmp - <path>` per target file; submit note carries `instance: <instance_id>` and `result: <...>` lines. (~1 min)
+## 4. Done-check (deterministic)
+- Commit touches exactly target_files; JSON diff inside target_paths (+may_create_paths CREATE only); FILL/LINK no key add/remove.
+- Deliverable checks pass; pdf_checks context refuses fake cite, uncited claim, non-claim prose line, duplicate header, carry_in substring (U10/seg-10 for U1/seg-1), standards ids != minted set (X9 Z9 plant), header segment != scope, non-canonical unit spelling in header or --unit (U6/unit-6/unit-006 plants, r7); CRLF pack passes; empty note refuses; good pack with space-joined standards_ids substituted into the quoted check exits 0 (r5: unquoted space form exited 2 'unrecognized arguments'); pack with no Purpose claim or two Purpose claims refuses (r-933 plants: Ravi U8S1 R5 pack purpose count 0, Noema U8S1 R5 pack count 1).
+## 5. Report + git stamp
+Subject instance_id change. Trailers Job-Type:PDF-SEG-CONTEXT@v12 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
+## 6. Failure
+Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.

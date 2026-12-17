@@ -36,6 +36,21 @@ GIT_REF = os.environ.get("SZ_PIN_REF", "FETCH_HEAD")
 CACHE = os.environ.get("SZ_PINCACHE") or os.path.join(POLISH, ".pincache")
 HIST_DEPTH = 400        # commits of one path searched for a sha256 pin (mirror fetch depth is 1500)
 CHECK_TIMEOUT = 180     # same bound review_deadline.run_checks uses
+# ENGFIX2-1528: the PDF-FRESH-CHECK blind gate (pdf_fresh_check.py blind) parses every instance in
+# the registry (~1,000+ files) and ran past 180 s, so a green check timed out (rc 124) on loaded lane
+# VMs. Source, measured 2026-12-17 (n=9 blind runs): session-log step times 86 s (Context 02:23:02->
+# 02:24:28), 42 s (Production 05:12:29->05:13:11), 27 s (Production 06:12:10->06:12:37); lane wakeup
+# reports TestB 14:10 "blind registry scan ~6 min" (360 s) and TestB 14:40 "~2.9 min" (174 s); local
+# in-process runs 15:45 EST on U14-noema-R100 / U12-ravi-R101 / U10-ravi-R14 / U11-ravi-R18 =
+# 29.4 / 35.5 / 38.2 / 38.4 s. p95 (nearest rank, n=9) = 360 s; +25% margin = 450 s. Only the blind
+# command gets the longer bound; every other check keeps CHECK_TIMEOUT.
+BLIND_CHECK_TIMEOUT = 450
+BLIND_CHECK_RX = re.compile(r"pdf_fresh_check\.py\s+blind\b")
+
+
+def check_timeout(cmd):
+    """Timeout (s) for one deliverable check command."""
+    return BLIND_CHECK_TIMEOUT if BLIND_CHECK_RX.search(str(cmd or "")) else CHECK_TIMEOUT
 
 
 # ---------- digests / cache ----------
@@ -214,10 +229,10 @@ def run_checks(fm, root=None, live=False, runner=subprocess.run, cache=None, git
             if "$BEFORE_DIR" in cmd or "$AFTER_DIR" in cmd:
                 lines.append(f"skip {d.get('kind')}: needs before/after dirs, not rerun receiver-side"); continue
             try:
-                r = runner(cmd, shell=True, cwd=cwd, capture_output=True, text=True, timeout=CHECK_TIMEOUT)
+                r = runner(cmd, shell=True, cwd=cwd, capture_output=True, text=True, timeout=check_timeout(cmd))
                 rc, tail = r.returncode, ((r.stdout or "") + (r.stderr or "")).strip()[-300:]
             except subprocess.TimeoutExpired:
-                rc, tail = 124, f"timeout {CHECK_TIMEOUT}s"
+                rc, tail = 124, f"timeout {check_timeout(cmd)}s"
             lines.append(f"check {d.get('kind')} exit {rc}")
             if rc != 0: green = False; lines.append(tail)
     finally:
@@ -349,6 +364,8 @@ def selftest():
         os.unlink(os.path.join(root, "plans/job_instances/X-1.files/submit.md"))
         fmc = {"instance_id": "X-1", "deliverables": [{"kind": "hq_note", "path": "plans/job_instances/X-1.files/submit.md"}]}
         T("MINTGATE contract submit not yet written is not 'missing'", seal_manifest(fmc, root)[1] == [])
+    T("ENGFIX2-1528 blind gate gets the measured 450 s bound", check_timeout("python3 plans/core/jobs/pdf_fresh_check.py blind plans/job_instances/X.md --instances-dir plans/job_instances") == 450)
+    T("ENGFIX2-1528 other checks keep 180 s", check_timeout("python3 plans/core/jobs/pdf_fresh_check.py report r.md") == 180 and check_timeout("sha256sum x") == 180)
     bad = [n for n, c in ok if not c]
     print(f"pinned_checks selftest {len(ok) - len(bad)}/{len(ok)}" + (" FAIL: " + "; ".join(bad) if bad else " PASS"))
     return not bad

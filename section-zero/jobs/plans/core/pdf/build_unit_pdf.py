@@ -116,6 +116,21 @@ def resolve_inputs(fills, stds, captions_override=None):
                 panels=panels, unit_num=fills["unit_num"])
 
 
+COVER_LINES = ("score: withheld from the PDF (blind input; pinned value in record_file score_source)",
+               "changes: withheld (record_file score_source why[])",
+               "gaps: withheld (record_file score_source why[], fresh, stamped)")
+
+
+def cover_lines(sc):
+    """Page-1 marker lines (ENGFIX2-1528). `sc` (the pinned score JSON) is deliberately not
+    rendered; the self-check STOPs if any cover line would carry a maker score."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "jobs"))
+    from pdf_fresh_check import maker_score_hits
+    hits = [h for line in COVER_LINES for h in maker_score_hits(line)]
+    if hits: raise SystemExit(f"STOP: cover would render a maker score {hits} (blind FRESH input)")
+    return list(COVER_LINES)
+
+
 def build(inp, pdf_path):
     import matplotlib
     matplotlib.use("Agg")
@@ -160,14 +175,15 @@ def build(inp, pdf_path):
     with PdfPages(pdf_path, metadata=meta) as pdf:
         fig = plt.figure(figsize=A4)
         draw_line(fig, 0.7, 10.9, f"Unit {inp['unit_num']}", 22)
-        draw_line(fig, 0.7, 10.35, f"score: {sc.get('score')} raw: {sc.get('raw')} label: {sc.get('label')} ver: {sc.get('ver')}", 14)
-        y = 9.85
-        why = sc.get("why") or []
-        for line in textwrap.wrap("changes: " + "; ".join(why), 62):
+        # ENGFIX2-1528 (PDF-ASSEMBLE v15): the cover never renders the score pin. v<=14 drew
+        # "score: 66.0 raw: 66.0 label: held<=79" and why[] lines ("cap 79") here, so the blind
+        # PDF-FRESH-CHECK read the maker-side score on page 1. The pinned JSON (score, raw,
+        # label, why, fresh, stamped) stays whole in record_file `score_source:`; page 1 keeps
+        # only the markers. cover_lines() refuses any line matching MAKER_SCORE_RX.
+        y = 10.35
+        for line in cover_lines(sc):
             draw_line(fig, 0.7, y, line, 13); y -= 0.32
-        gaps = "; ".join(why) + f"; fresh: {sc.get('fresh')}; stamped: {sc.get('stamped')}"
-        for line in textwrap.wrap("gaps: " + gaps, 62):
-            draw_line(fig, 0.7, y, line, 13); y -= 0.32
+        y -= 0.18
         y -= 0.3
         for sid in inp["scene_ids"]:
             draw_line(fig, 0.7, y, f"scene: {sid}", 13); y -= 0.32
@@ -277,6 +293,11 @@ def selftest():
         png("p2.png")
         json.dump({"segments": [{"id": "S1", "panels": [{"id": "P2"}, {"id": "P1"}]}]}, open("seg.json", "w"))
         check("panel order mismatch", "panel order" in (stops(lambda: resolve_inputs(fills, stds)) or ""))
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "jobs"))
+        from pdf_fresh_check import maker_score_hits as _msh
+        _cov = cover_lines({"score": 66.0, "raw": 66.0, "label": "held\u226479", "why": ["visuals not stamped \u2192 cap 79"]})
+        check("cover renders no maker score (ENGFIX2-1528)", not any(_msh(x) for x in _cov) and _cov[0].startswith("score:"))
+        check("leak regex catches the v14 cover line", bool(_msh("score: 66.0 raw: 66.0 label: held\u226479 ver: v9")))
         b3 = dict(fills); b3.pop("caption_font")
         check("missing fill", "caption_font missing" in (stops(lambda: resolve_inputs(b3, stds)) or ""))
     finally:

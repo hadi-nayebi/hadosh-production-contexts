@@ -1,0 +1,113 @@
+[
+ {
+  "job_id": "ENG-seal-15490087",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U9-ravi-R13.files/submit.md",
+   "job_instances/PDF-FRESH-CHECK-U9-ravi-R13.md",
+   "job_instances/PDF-FRESH-CHECK-U9-ravi-R13/fresh_check_6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38.md",
+   "job_instances/PDF-FRESH-CHECK-U9-ravi-R13/fresh_status_6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38.json"
+  ],
+  "deletes": [],
+  "lines_added": 111,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-FRESH-CHECK-U9-ravi-R13, fresh_check_6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38, fresh_status_6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38.j, submit",
+  "enqueued_at": 1797540540.7460818
+ },
+ {
+  "job_id": "ENGFIX2-1548a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "core/jobs/lane_wake.py",
+   "core/jobs/mint_critique.py",
+   "hq/_workclaims/jobs-engine.lock",
+   "hq/_workclaims/lane-wake.lock"
+  ],
+  "deletes": [],
+  "lines_added": 118,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "fix1 claim skips refused candidates (claim_first, CLAIM REFUSED log, critique gate in _claim_locked) + fix6 one *_sha hash-form rule (jobs.s256_keys used by mint and mint_critique C54; counted-bind binds standards_sha sha256)",
+  "enqueued_at": 1797540554.964654
+ },
+ {
+  "job_id": "ENGFIX2-1548b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/mint_input_gate.py",
+   "core/jobs/pdf_checks.py",
+   "core/jobs/pdf_fresh_check.py",
+   "core/pdf/build_unit_pdf.py",
+   "job_types/pdf/PDF-ASSEMBLE.md"
+  ],
+  "deletes": [],
+  "lines_added": 122,
+  "lines_removed": 18,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "fix2 blindness leak: ASSEMBLE v15 cover withholds maker score (build_unit_pdf cover_lines STOP), assembled --refuse-maker-score, mint_input_gate (f) refuses FRESH input PDF carrying a maker score, maker_score_hits in pdf_fresh_check; fix4 plant: HELD producer without maker_run key skipped",
+  "enqueued_at": 1797540562.078843
+ },
+ {
+  "job_id": "ENGFIX2-1548c",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pinned_checks.py"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "fix5 FRESH blind check timeout 450s from measured p95 360s + 25% (n=9, 2026-12-17), other deliverable checks keep 180s",
+  "enqueued_at": 1797540562.5413072
+ },
+ {
+  "job_id": "MINTCLEAN-1549",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U11S2P4-noema-REG5.md",
+   "job_instances/PDF-PANEL-IMAGE-U11S2P4-ravi-REG5.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S8-noema-REG8.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S8-ravi-REG8.md"
+  ],
+  "deletes": [],
+  "lines_added": 866,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint 4 regression rounds after fix6: PDF-SEG-CONTEXT U13S8 REG8 + PDF-PANEL-IMAGE U11S2P4 REG5 (ravi+noema), critique pass1 clean by ravi, pass2 owed by Noema",
+  "enqueued_at": 1797540569.0680802
+ },
+ {
+  "job_id": "SWEEP-1550",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1539-resp.md",
+   "hq/team_ravi/context-20261217-1546__context__1546.md",
+   "hq/team_ravi/production-20261217-1546__production__1546.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

@@ -602,6 +602,25 @@ def _load_role_map():
                    if "lead" not in ((v or {}).get("roles") or [])}
     return cfgs
 
+def claim_first(ordered, refusal_fn, claim_fn):
+    """ENGFIX2-1528 (A-414 Production 1423 / A-415 TestB 1428 / Context 1425: lane_wake --claim
+    exit 1 on PDF-LEGIBILITY-U14-ravi-R26 and PDF-FRESH-CHECK-U9-ravi-R18, GATE4 critique gate not
+    met, nothing claimed while other candidates waited). Root cause: the claim step called
+    jobs.claim on ordered[0] only; any SystemExit it raised (critique gate, lifecycle moved since
+    the pick, redo not_by, claim lock) aborted the wake rc=1. Now each candidate runs the refusal
+    checks, then the claim; a claim refusal is logged and the next candidate is tried.
+    Returns (chosen, claimed_fm, [(iid, why)]). Pure: selftest plants it."""
+    refused = []
+    for c in ordered:
+        why = refusal_fn(c)
+        if why: refused.append((c[2], why)); continue
+        try:
+            return c, claim_fn(c), refused
+        except SystemExit as e:
+            refused.append((c[2], f"claim refused: {e}"))
+    return None, None, refused
+
+
 def first_unrefused(ordered, refusal_fn):
     """(chosen, [(iid, refusal)]): a claim refusal on the top candidate (stale local
     claim ledger after kill+reactivate, fresh-git claim by another) must fall through
@@ -1554,6 +1573,16 @@ def selftest():
     assert _ch[2] == "B-ravi-R20" and _ref == [("A-ravi-R14", "ledger")]; ok += 1  # 62 top refusal falls through, never picked-none
     _ch, _ref = first_unrefused(_ord, lambda c: "no")
     assert _ch is None and len(_ref) == 3; ok += 1  # 63 all refused = none, every refusal named
+    def _cl62(c):   # ENGFIX2-1528 plant: jobs.claim raising the GATE4 SystemExit on the top candidate
+        if c[2] == "A-ravi-R14": raise SystemExit("A-ravi-R14: critique gate not met (GATE4 self-pass refused)")
+        return {"instance_id": c[2], "lifecycle": "CLAIMED"}
+    _ch, _cfm, _ref = claim_first(_ord, lambda c: None, _cl62)
+    assert _ch[2] == "B-ravi-R20" and _cfm["lifecycle"] == "CLAIMED" and _ref[0][0] == "A-ravi-R14" \
+        and "critique gate" in _ref[0][1]; ok += 1  # 63a claim SystemExit on top skips to next, never rc=1 (A-414/A-415)
+    _ch, _cfm, _ref = claim_first(_ord, lambda c: None, lambda c: (_ for _ in ()).throw(SystemExit("no")))
+    assert _ch is None and _cfm is None and len(_ref) == 3; ok += 1  # 63b every claim refused = none, each named
+    assert pickable_state({"lifecycle": "CLAIMABLE", "run_kind": "test", "critique": []}) and \
+        pickable_state({"lifecycle": "CLAIMABLE"}) is None; ok += 1  # 63c claim-time refusal reuses pickable_state
     record_release("T-U1-ravi-R1", "sprint", path=_lp, now=1200.0)
     assert claim_ledger_refusal("T-U1-ravi-R1", "TestB-1443", path=_lp, now=1300.0) is None; ok += 1  # 64 release unblocks reactivated instance
     record_claim("T-REACT", "Forward-2003", path=_lp, now=1000.0)
@@ -2362,11 +2391,12 @@ def main():
         if r: return r
         r, note = fresh_claim_state(c[2], a.worker)
         if note: print(f"WARN {c[2]}: {note}")
-        return f"{r} (stale local sync)" if r else None
-    chosen, refused = first_unrefused(ordered, _refuse)
-    for _iid, _why in refused: print(f"CLAIM REFUSED {_iid}: {_why} (trying next candidate)")
-    if not chosen: print("NONE claimable: every eligible candidate refused (see CLAIM REFUSED)."); sys.exit(4)
-    _, _, iid, p, fm, body = chosen
+        if r: return f"{r} (stale local sync)"
+        # ENGFIX2-1528: re-read the local file at claim time -- the same pickable_state rule
+        # as listing/pick (critique gate, lifecycle, held_on, claimed_by), never a crash.
+        try: _lf, _ = jobs.read(jobs.inst_path(c[2]))
+        except (Exception, SystemExit) as e: return f"unreadable at claim: {e}"
+        return pickable_state(_lf)
     stale = jobcommit_stale()
     if stale:
         healed, hd = heal_stale_jobcommit()
@@ -2374,9 +2404,14 @@ def main():
         stale = None if healed else f"{stale}; heal failed: {hd}"
     if stale:
         print(f"CLAIM-COMMIT STALE {iid} by {a.worker}: {stale} — picked none, instance NOT claimed/burned; {EXIT6_ROUTE}"); sys.exit(6)
-    sk = skill_for(fm); st = style_for(fm)
-    fm = jobs.claim(iid, a.worker, skill=(sk[0], sk[2]) if sk else None,
-                    style=st[2] if st else False)   # D18 skill_sha + D32 style_sha pinned at claim
+    def _do_claim(c):
+        sk = skill_for(c[4]); st = style_for(c[4])
+        return jobs.claim(c[2], a.worker, skill=(sk[0], sk[2]) if sk else None,
+                          style=st[2] if st else False)   # D18 skill_sha + D32 style_sha pinned at claim
+    chosen, fm, refused = claim_first(ordered, _refuse, _do_claim)
+    for _iid, _why in refused: print(f"CLAIM REFUSED {_iid}: {_why} (skipped, trying next candidate)")
+    if not chosen: print("NONE claimable: every eligible candidate refused (see CLAIM REFUSED)."); sys.exit(4)
+    _, _, iid, p, _fm0, body = chosen
     if iid in os_ages:   # CLAIM DEADLINE: record who ran it and who may never review it
         _pp = jobs.inst_path(iid); _f2, _b2 = jobs.read(_pp)
         _pm = [a.lane]

@@ -43,6 +43,35 @@ STD_NA_LINE = re.compile(r"^-\s+(\S+)\s+N/A\s*:\s*(\S.*)$")  # v12 A-137: standa
 NA_PASS = re.compile(r"^\W*(n\s*/\s*a\b|na\b|not\s+applicable\b|does\s+not\s+apply\b)", re.I)
 MUST_APPLY_KEYS = ("must_apply", "must-apply", "mustApply")
 
+# ENGFIX2-1528 blindness leak: PDF-ASSEMBLE (core/pdf/build_unit_pdf.py, type v<=14 step 2) drew the
+# pdfscore pin on the cover -- "score: 66.0 raw: 66.0 label: held<=79 ver: v9" and "cap 79" in the
+# changes/gaps lines -- so a PDF-FRESH-CHECK worker, which must judge the PDF blind, read the
+# maker-side score on page 1 of all eight V44 inputs (U6 430976d4 ... U14 bf53f85a, pdftotext p1
+# 2026-12-17 15:40 EST). One rule, shared by the mint gate (mint_input_gate f) and the assembler
+# self-check: any of these patterns in the PDF text is a maker score rendered into the PDF.
+MAKER_SCORE_RX = re.compile(
+    r"\b(?:score|raw)\s*:\s*\d"                    # score: 66.0 / raw: 81.4
+    r"|\blabel\s*:\s*\S*\d"                        # label: held<=79
+    r"|\bheld\s*(?:\u2264|<=|<)\s*\d"               # held<=79 anywhere
+    r"|\bcap\s+\d{2,3}\b"                            # visuals not stamped -> cap 79
+    r"|\b\d{1,3}(?:\.\d+)?\s*/\s*(?:100|72)\b",    # 66/100, 66/72
+    re.I)
+
+
+def maker_score_hits(text):
+    """Matched maker-score fragments in PDF text (empty list = blind-safe)."""
+    return [m.group(0) for m in MAKER_SCORE_RX.finditer(text or "")]
+
+
+def pdf_text(path, last_page=None):
+    """pdftotext of the PDF (first `last_page` pages when given); None when unreadable."""
+    cmd = ["pdftotext"] + (["-l", str(last_page)] if last_page else []) + [path, "-"]
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL)
+    except Exception:
+        return None
+    return r.stdout if r.returncode == 0 else None
+
 
 def must_apply_ids(path):
     """Ids the standards file marks must-apply (v12 A-137). Reads a
@@ -932,6 +961,11 @@ def selftest():
         w(os.path.join(REG2, "B-4.md"),
           f"---\ninstance_id: B-4\ntype_id: PDF-APPLY\nlifecycle: {lc}\nmaker_run: ''\nclaimed_by: ''\nclaimed_at: ''\ndone_at: ''\nscope: {{unit: unit-07}}\n---\n")
         assert blind(ok2, REG2, MINTED) == [], (lc, blind(ok2, REG2, MINTED)); n += 1
+    # ENGFIX2-1528 fix 4: PDF-ASSEMBLE-U11-ravi-PROD shape -- HELD production instance with NO maker_run
+    # key at all (only claimed_by/claimed_at/done_at empty) never ran: skipped like the empty-string shape.
+    w(os.path.join(REG2, "B-4.md"),
+      "---\ninstance_id: B-4\ntype_id: PDF-ASSEMBLE\nlifecycle: HELD\nclaimed_by: ''\nclaimed_at: ''\ndone_at: ''\nscope: {unit: unit-07}\n---\n")
+    assert blind(ok2, REG2, MINTED) == [], blind(ok2, REG2, MINTED); n += 1
     w(os.path.join(REG2, "B-4.md"),
       "---\ninstance_id: B-4\ntype_id: PDF-APPLY\nlifecycle: RUNNING\nmaker_run: ''\nclaimed_by: ''\nscope: {unit: unit-07}\n---\n")
     bad(blind(ok2, REG2, MINTED), "empty maker_run")

@@ -155,12 +155,18 @@ def pdf_pages(path):
             return pages, []
     return _raw_pages(data)
 
-def assembled(path, pages, require_page1):
+def assembled(path, pages, require_page1, refuse_maker_score=False):
     texts, errs = pdf_pages(path)
     if errs: return errs
     if len(texts) != pages: errs.append(f"page count {len(texts)} != expected {pages}")
     for w in [x for x in (require_page1 or "").split(",") if x]:
         if w.lower() not in texts[0].lower(): errs.append(f"page 1 missing marker: {w}")
+    if refuse_maker_score:   # ENGFIX2-1528 / PDF-ASSEMBLE v15: no maker score rendered into the PDF (blind FRESH input)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from pdf_fresh_check import maker_score_hits
+        for i, t in enumerate(texts):
+            h = maker_score_hits(t)
+            if h: errs.append(f"page {i + 1} renders a maker score {sorted(set(h))[:4]} (blind FRESH input; values belong in record_file score_source)")
     return errs
 
 SCENE_LINE = re.compile(r"^\s*scene:\s*(\S+)\s*$", re.M)
@@ -590,6 +596,10 @@ def selftest():
     assert assembled(pdf, 2, "score,missing") != []; ok += 1
     fake = os.path.join(d, "f.pdf"); open(fake, "w").write("not a pdf")
     assert assembled(fake, 1, "") != []; ok += 1
+    _lk = mkpdf("lk.pdf", ["score: 66.0 raw: 66.0 label: held 79 cap 79 changes gaps", "panel two"])
+    assert assembled(_lk, 2, "score,changes,gaps") == [] and any("maker score" in e for e in assembled(_lk, 2, "score,changes,gaps", True)); ok += 1  # ENGFIX2-1528 leak refused only with the flag
+    _wh = mkpdf("wh.pdf", ["score: withheld changes: withheld gaps: withheld", "panel two"])
+    assert assembled(_wh, 2, "score,changes,gaps", True) == []; ok += 1  # ENGFIX2-1528 withheld cover passes
     sha = hashlib.sha256(open(pdf, "rb").read()).hexdigest()
     assert apply_diff(pdf, sha, "i1") != []; ok += 1
     pdf2 = mkpdf("b.pdf", ["score 80 changes gaps", "panel two fixed"])
@@ -791,7 +801,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); s = ap.add_subparsers(dest="cmd", required=True)
     x = s.add_parser("segments"); x.add_argument("file"); x.add_argument("--transcript", required=True); x.add_argument("--standards", required=True)
     x = s.add_parser("changes"); x.add_argument("file"); x.add_argument("--each-cited", action="store_true")
-    x = s.add_parser("assembled"); x.add_argument("file"); x.add_argument("--pages", type=int, required=True); x.add_argument("--require-page1", default="")
+    x = s.add_parser("assembled"); x.add_argument("file"); x.add_argument("--pages", type=int, required=True); x.add_argument("--require-page1", default=""); x.add_argument("--refuse-maker-score", action="store_true")
     x = s.add_parser("scene-lines"); x.add_argument("file"); x.add_argument("--expect-count", type=int, default=None)
     x.add_argument("--expect-count-from", default=None); x.add_argument("--status", default=None)
     x.add_argument("--expect-ids-from", default=None)
@@ -811,7 +821,7 @@ if __name__ == "__main__":
     a = ap.parse_args()
     e = (segments(a.file, a.transcript, a.standards) if a.cmd == "segments" else
          changes(a.file) if a.cmd == "changes" else
-         assembled(a.file, a.pages, a.require_page1) if a.cmd == "assembled" else
+         assembled(a.file, a.pages, a.require_page1, a.refuse_maker_score) if a.cmd == "assembled" else
          scene_lines(a.file, a.expect_count, a.expect_count_from, a.status, a.expect_ids_from) if a.cmd == "scene-lines" else
          apply_diff(a.file, a.before_sha, a.item, a.before_file, a.allowed_pages) if a.cmd == "apply-diff" else
          context(a.file, a.unit, a.segment, a.segment_index, a.prev_segment, a.root, a.standards_ids) if a.cmd == "context" else
