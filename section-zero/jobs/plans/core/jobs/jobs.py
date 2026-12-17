@@ -20,7 +20,7 @@ Subcommands (all local file operations; committing is left to the caller / pushe
   seal      INSTANCE --output PATH           CLAIMED/RUNNING -> SUBMITTED; stamps done_at, own_minutes; prints the git stamp
   review    INSTANCE --by W --verdict yes|no --evidence TEXT
                                              SUBMITTED/SEALED -> DONE, or REJECTED + mints <id>-R; stamps reviewed_at, review_wait_minutes (D15)
-  kill-scan [--now ISO]                      CLAIMED/RUNNING past kill_at -> KILLED (prints what to investigate)
+  kill-scan [--now ISO] [--side ravi|noema]                      CLAIMED/RUNNING past kill_at -> KILLED (prints what to investigate)
   reactivate INSTANCE --change TEXT          KILLED/ESCALATED/BLOCKED -> CLAIMABLE as attempt+1; refuses without a stated change; clears held_on, refreshes source pins
   selftest                                   planted cases for every rule above
 
@@ -1114,7 +1114,14 @@ def seal_evidence(fm):
     if not outs or not all(_deliverable_present(o) for o in outs): return None
     return f"submit note {notes[0]} + {len(outs)} deliverable(s) present"
 
-def kill_scan(at=None):
+def kill_scan(at=None, side=None):
+    """watchdog1913 (r-1294): owner side kills its own. A sided instance past
+    kill_at with no in-tree seal evidence is UNDECIDED for any scanner whose
+    --side does not match fm side (incl. no --side): the owning side may have
+    sealed it with the push still lagging (u4p2-P1-ravi-R1 was killed twice
+    cross-side that way). Seal-evidence flip to SUBMITTED stays cross-side:
+    it only records what is already in tree. Side-less legacy instances keep
+    the old behaviour so manual scans still clear them."""
     t = parse_t(at) if at else now(); out = []
     for p, fm, body in all_inst():
         if fm.get("lifecycle") in ("CLAIMED", "RUNNING") and fm.get("kill_at") and parse_t(fm["kill_at"]) <= t:
@@ -1134,6 +1141,9 @@ def kill_scan(at=None):
                 move(fm, "SUBMITTED", f"kill-scan seal evidence ({ev}) past kill_at {fm['kill_at']}")
                 write(p, fm, body)
                 print(f"kill-scan flipped {fm['instance_id']} -> SUBMITTED: seal evidence ({ev}); past kill_at {fm['kill_at']}")
+                continue
+            if fm.get("side") and fm["side"] != side:
+                print(f"kill-scan undecided {fm['instance_id']}: side={fm['side']} scanner side={side or 'none'} past kill_at {fm['kill_at']} — owner side kills its own (r-1294)")
                 continue
             move(fm, "KILLED", f"passed kill_at {fm['kill_at']} ({fm['kill_at_minutes']} min)")
             fm["killed_count"] = fm.get("killed_count", 0) + 1; write(p, fm, body); out.append(fm["instance_id"])
@@ -1432,6 +1442,16 @@ def selftest():
     assert "SEALED1" not in _killed and read(inst_path("SEALED1"))[0]["lifecycle"] == "SUBMITTED"; ok += 1  # seal evidence flips, never deadlocks CLAIMED
     assert read(inst_path("SEALED1"))[0].get("done_at") and read(inst_path("SEALED1"))[0].get("seal_output"); ok += 1  # flip stamps seal fields
     assert sorted(_killed) == ["NOTEONLY", "OUTONLY", "STALE1"]; ok += 1  # half/stale evidence still kills
+    # watchdog1913 (r-1294): sided instance past kill_at is undecided for a
+    # no-side and a wrong-side scanner, killed only by its owner side.
+    mint("T-FILL", {"instance_id": "SIDED1", "objective": "s", "side": "ravi",
+                    "source": [{"path": os.path.join(d, "src", "t.md")}],
+                    "target_files": ["sided.txt"], "target_paths": ["/x"], "scope": {"unit": "sided1"}})
+    readiness("/"); claim("SIDED1", "w1")
+    _later = iso(now() + dt.timedelta(minutes=21))
+    assert "SIDED1" not in kill_scan(_later) and read(inst_path("SIDED1"))[0]["lifecycle"] == "CLAIMED"; ok += 1  # no-side scanner: undecided
+    assert "SIDED1" not in kill_scan(_later, "noema") and read(inst_path("SIDED1"))[0]["lifecycle"] == "CLAIMED"; ok += 1  # wrong side: undecided
+    assert kill_scan(_later, "ravi") == ["SIDED1"] and read(inst_path("SIDED1"))[0]["lifecycle"] == "KILLED"; ok += 1  # owner side kills
     # r-1050: seal refuses absent deliverable, seals when present
     mint("T-FILL", {"instance_id": "SEALGATE", "objective": "s", "source": [{"path": os.path.join(d, "src", "t.md")}],
                     "target_files": ["plans/job_instances/SEALGATE/out.txt"],
@@ -1770,7 +1790,7 @@ def main():
     x = s.add_parser("check"); x.add_argument("instance"); x.add_argument("--changed", required=True); x.add_argument("--before-dir"); x.add_argument("--after-dir")
     x = s.add_parser("seal"); x.add_argument("instance"); x.add_argument("--output", required=True)
     x = s.add_parser("review"); x.add_argument("instance"); x.add_argument("--by", required=True); x.add_argument("--verdict", choices=["yes", "no"], required=True); x.add_argument("--evidence", required=True); x.add_argument("--hold", default="")
-    x = s.add_parser("kill-scan"); x.add_argument("--now")
+    x = s.add_parser("kill-scan"); x.add_argument("--now"); x.add_argument("--side", choices=["ravi", "noema"])
     x = s.add_parser("reactivate"); x.add_argument("instance"); x.add_argument("--change", required=True)
     x = s.add_parser("invalidate"); x.add_argument("instance"); x.add_argument("--reason", required=True)
     x = s.add_parser("children"); x.add_argument("instance"); x.add_argument("--all-done", action="store_true")
@@ -1808,7 +1828,7 @@ def main():
         print("\n".join(e) or "CHECK PASS"); sys.exit(1 if e else 0)
     elif a.cmd == "seal": print(seal(a.instance, a.output))
     elif a.cmd == "review": print(review(a.instance, a.by, a.verdict, a.evidence, a.hold) or "DONE")
-    elif a.cmd == "kill-scan": print("\n".join(kill_scan(a.now)) or "none")
+    elif a.cmd == "kill-scan": print("\n".join(kill_scan(a.now, a.side)) or "none")
     elif a.cmd == "reactivate": reactivate(a.instance, a.change); print(read(inst_path(a.instance))[0].get("lifecycle"))
     elif a.cmd == "invalidate": print("\n".join(invalidate(a.instance, a.reason)))
     elif a.cmd == "children":   # composite close proof: every child with parent_instance == instance is finished
