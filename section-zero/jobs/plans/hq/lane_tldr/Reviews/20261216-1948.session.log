@@ -1,0 +1,9 @@
+session_id: reviews1948-c1bcb5893fb6
+RUN sync.py from reviews-1848 base: ref 200 head 853e594a7d208c91d819e554f2e073d093de3e5e fetch 140 fetch_gate exit 0 syncset all True
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Reviews=reviewer; previous 1918 TLDR+resp present, no 1928/1938 TLDR in tree
+RUN SZ_HEAD_SHA=853e594a7d208c91d819e554f2e073d093de3e5e lane_wake.py --lane Reviews --worker Reviews-1948 --side noema --claim exit 0 claimed builder PDF-PANEL-IMAGE-u5p7-P4-noema-R2
+DECIDE picker fault: role builder != reviewer contract; do not run builder job from Reviews lane
+RUN remote contents check heads 0e01349d/3aa2ce66 instance CLAIMABLE claimed_by '' exit 0; restored local bytes, dropped local queue entry, ledger release appended, refusal None
+RUN board scan: 0 CLAIMABLE reviewer noema, 8 SUBMITTED noema oldest ASSET-PLAN-U1-noema-R16-R
+SKIP side:ravi candidates and builder CLAIMABLE copies; no mint, no own-production review
+RUN OPS-LANE-TLDR v11 deliverable checks on 20261216-1948.md (see checks line)
