@@ -112,7 +112,12 @@ def collect(plans=PLANS):
 
 TEST_SLOTS = 3   # Hadi 2026-12-16 12:19: up to three non-TLDR types in testing at all times
 MINT_AHEAD = 2   # Hadi 2026-12-16 12:19: each minted >=2 rounds ahead
-OPEN_STATES = ("CLAIMABLE", "CLAIMED", "RUNNING", "SUBMITTED", "HELD")
+# MAIN-2021p (C147 mint-ahead / C110 lifecycle): a run SEALED or IN_REVIEW (own side chat
+# reviewed, cross-review owed) is still in flight: it fills mint-ahead depth and the graduation
+# cap, never claimable (pickable_lanes stays CLAIMABLE-only). Omitting it read Ravi FRESH-CHECK
+# R3/R4 (IN_REVIEW) as depth 0/2 and demanded mints the backlog freeze refused. Same set as
+# lane_wake.INFLIGHT_STATES and jobs.mint backlog freeze (+PENDING there).
+OPEN_STATES = ("CLAIMABLE", "CLAIMED", "RUNNING", "SUBMITTED", "SEALED", "IN_REVIEW", "HELD")
 GAP_EVERY = 10   # Hadi 2026-12-16 12:40: every 10 graduated jobs, review for a missing type (0+ added)
 
 def gap_due(n_grad, existing):
@@ -745,7 +750,15 @@ def main(argv):
                       open(os.path.join(td, "plan", "deviation_queue.json"), "w"))
             _vc, _vm = deviation_consumer(td)
             assert _vc == 1 and "two truths" in _vm  # 38 drift refuses
-        print("pipeline selftest 38/38 PASS"); return 0
+        # 39 MAIN-2021p: own-side IN_REVIEW/SEALED test runs fill depth, never claimable
+        ir_inst = [{"type_id": "FC", "instance_id": f"FC-U{n}-ravi-R{n}", "lifecycle": lc,
+                    "side": "ravi", "default_lane": "reviewer", "run_kind": "test"}
+                   for n, lc in ((9, "IN_REVIEW"), (12, "SEALED"))] + fc_inst
+        s39 = render(ir_inst, {"FC": {"stars": []}}, fc_cat, now="T", gaps=set(), queue={})
+        assert "ravi-reviewer FC" not in s39 and "RED LANE EMPTY ravi-reviewer" not in s39, s39
+        assert "ravi-reviewer 0" in s39, s39   # depth 2/2, claimable 0 (IN_REVIEW never pickable)
+        assert not pickable_lanes(ir_inst[0])
+        print("pipeline selftest 39/39 PASS"); return 0
     _inst, _ledger, _catalog, _drafts, _queue, _holds = collect()
     _fresh, _why = ledger_freshness(PLANS, _inst)
     if not _fresh:

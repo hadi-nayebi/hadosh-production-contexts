@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "MAIN-2021p",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pipeline.py",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C147/C110: IN_REVIEW+SEALED count as in-flight mint-ahead depth (never claimable); pipeline selftest 39/39; PIPELINE regen",
+  "enqueued_at": 1797470804.5780413
+ },
+ {
+  "job_id": "TLDR-B2025",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2025.md",
+   "hq/lane_tldr/TestB/20261216-2025.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2025 lane TLDR picked none exit4 7 skipped awaiting cross-review",
+  "enqueued_at": 1797470838.1197226
+ },
+ {
+  "job_id": "SWEEP-2028",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-2025__testb__2025.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
