@@ -1,0 +1,12 @@
+session_id: reviews-1238-e4a9605d
+RUN sync diff-first fetch 14 head e4a9605d640c16a06f7f84c6622b867ac693ccc1 exit 0; sync set verified (first sync interrupted by service restart after head de0ab8a4, rerun read-only to e4a9605d)
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer
+RUN read previous WAKEUP 20261217-1218 (resp missing) + landed 1208-resp generic blocked template; resp-debt escalation-only
+RUN SZ_HEAD_SHA=e4a9605d640c16a06f7f84c6622b867ac693ccc1 lane_wake.py --lane Reviews --worker Reviews-1238 --side noema --claim exit 4 style PDF missing locally
+DECIDE fetch declared style/source PDFs targeted (6 blobs, blob-sha verified) instead of running without craft or stopping silently
+RUN fetch_style.py exit 0; unit-14 sha256 bf53f85ae1bce04d matches pin
+RUN lane_wake.py --lane Reviews --worker Reviews-1238 --side noema --claim exit 4 claimed by Execute-1221 local ledger, NONE claimable
+RUN backlog recount exit 0: IN_REVIEW/SUBMITTED/SEALED 0, CLAIMABLE noema 1 (LEGIBILITY-U14-noema-R13) ravi 1; RAISE10-U6-ravi-R5 DONE Forward fallback 17:22:35Z
+DECIDE picked none honest; claim-absent-from-git + third Execute claim is the finding, not worker evidence
+SKIP side:ravi PDF-LEGIBILITY-U14-ravi-R13; SKIP minting/claiming/stamping (worker layer)
+RUN WAKEUP v15 deliverable check + commit queued TLDR-1238 + readback (see commit result)
