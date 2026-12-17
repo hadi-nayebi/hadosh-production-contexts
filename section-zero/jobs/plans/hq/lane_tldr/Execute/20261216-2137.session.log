@@ -1,0 +1,10 @@
+session_id: exec2137-3bb3edd6bf4885bd
+RUN sync.py (changed-files-only from Execute-2131 base) exit 0 head be7d323d99a31f17f79c4a64935ef1de3573bea2 fetch 11
+RUN grep type versions OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 lanes.noema.yaml Execute=builder exit 0
+RUN sync-set five files present + team_post PLANS relative exit 0
+RUN resp presence at fresh head: 2104/2107/2125 TLDR+log landed, no -resp; 2131 TLDR+log absent (queued, pace-refused) exit 0
+DECIDE resp debt three wakes > one: MINIMAL, claim nothing per OPS-LANE-TLDR v11 do_not_pick_when
+SKIP lane_wake.py --claim picker not run, resp-debt gate before claim
+DECIDE attempt one commit landing queued 2131 pair + this 2137 pair byte-identical; pace refusal = queued, no retry-loop
+RUN deliverable check v11 report_file=plans/hq/lane_tldr/Execute/20261216-2137.md (see checks.out)
+RUN gh_batch.py muse/sz-jobs manifest 2131+2137 pairs exit 3 REFUSED pace guard 198 writes/rolling hour + 3 planned > cap 200 wait ~715s; queued TLDR-2137, no retry-loop

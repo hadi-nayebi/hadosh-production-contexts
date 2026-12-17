@@ -1,0 +1,9 @@
+session_id: exec2131-14bc0dfaec0f4b3d
+RUN ls recent execute/queue dirs + read execute-2037 TLDR/log exit 0 (2037 queued rate-limit blocked; later pairs 2040/2055 complete, 2104/2107/2125 unanswered)
+RUN cp -al reviews-20261216-2128 repo to fresh execute-20261216-2131/repo exit 1 ownership-preserve errors only, 10187 files present
+RUN sync.py (changed-files-only, Execute lane_tldr latest + inbox latest) exit 0 head bcddd2e80b5178a2e9a1a3d7b7b280b45b0ab1e9 fetch 23, all five sync-set files present, execute_tldr_last ends 2125 no resp
+RUN read fresh OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v13 / lanes.noema.yaml Execute=builder + 2125/2107 TLDRs + 2104 head exit 0
+DECIDE resp debt three wakes (2104/2107/2125 no -resp at head) = MINIMAL claim nothing per v11 do_not_pick_when; picker --claim not run
+SKIP picker/instance run/seal — resp-debt gate before claim, claimed nothing
+RUN write TLDR 20261216-2131 + session log, run v11 deliverable checks, v11 deliverable checks exit 0/0; gh_batch commit REFUSED pace guard exit 3 three times (198/200 writes, waits 45s+75s), TLDR queued locally not landed
+DECIDE actions close all four pairs oldest-first, route resp-debt escalation to main, v13 resp + team/HQ comms to Execute agent
