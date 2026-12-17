@@ -169,6 +169,8 @@ history:
 - 2026-12-17T06:47:18+00:00 CLAIMED->RUNNING
 - 2026-12-17T06:47:18+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R8/fresh_check_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2.md
 - 2026-12-17T06:50:02+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- '2026-12-17T07:17:39+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T06:47:18+00:00, age 30m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 held_count: 1
 kill_at: '2026-12-17T07:01:45+00:00'
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
@@ -184,6 +186,10 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-17T06:50:02+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T06:47:18+00:00, age 30m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T07:17:39+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
