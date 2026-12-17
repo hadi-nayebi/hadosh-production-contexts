@@ -1,0 +1,10 @@
+session_id: learning-2217-worker-2da2783bad67
+RUN sync1.py seed lane-learning-2147+execute-2219+forward-2210+execute-2204, head 08348f57acf2e6cce6d5b33126c58ced640e07fc, tree 34593 trunc False, wanted diff 1485 exit 0
+RUN fetch.py targeted 27 exit 0 (<50 fetch_gate); sync-set sha-ok all named files; dirs present; TRANSCRIPT_LOCKED x12 + STANDARDS.draft.json present; deferred other-lane lane_tldr content named, pairing from head tree
+DECIDE previous Learning 2207 TLDR+resp pair present at head, pairing 29/29; no resp-debt block (v12 escalation-only anyway)
+RUN lane_wake.py --lane Learning --worker Learning-2217 --side noema --claim SZ_HEAD_SHA=08348f57acf2e6cce6d5b33126c58ced640e07fc exit 3 NONE claimable; review-instead list is reviewer work
+SKIP review-instead instances: condenser lane, not reviewer; never pick side:ravi, never mint
+RUN audit.py exit 0: instances 501 CLAIMABLE 0 CLAIMED 0, condenser 0 ever, dupkeys 0, pairing Learning 29/29, mint_queue 4 builder/reviewer 0 condenser, LESSONS stale 13:00 EST
+RUN read r-1372..r-1375 n-2351 n-2352 exit 0; WAKEUP rename final form, gates-accept-both is cutover step 1, v12 check still requires old prefix
+BLOCKED genesis condenser mint absent thirtieth wake; routed in actions, not minted by lane
+DECIDE bounded audit is the exit-3 unit; report STANDARD, deliverable-1 check verbatim before commit
