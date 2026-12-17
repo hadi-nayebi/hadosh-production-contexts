@@ -53,15 +53,23 @@ def lane_side(by):
     if t in NOEMA_LANES: return "noema", True
     return "", False
 
+def _tok(v):
+    return v.strip().lower() if isinstance(v, str) else ""
+
 def inst_side(fm):
-    s = (fm.get("side") or "").lower()
+    s = _tok(fm.get("side"))
     if s in SIDES or s == "pool": return s
-    m = re.search(r"-(ravi|noema)(-|$)", fm.get("instance_id", ""))
+    iid = fm.get("instance_id", "")
+    m = re.search(r"-(ravi|noema)(-|$)", iid if isinstance(iid, str) else "")
     return m.group(1) if m else ""
 
 def is_test(fm):
     iid = fm.get("instance_id", "")
-    return (fm.get("run_kind") or "test") != "production" and "-PROD" not in iid and inst_side(fm) in SIDES
+    iid = iid if isinstance(iid, str) else ""
+    # run_kind normalised: "Production"/" production " is production, never a
+    # test round polluting the agreement measure [agreement-run-kind-case];
+    # a non-string run_kind/side must not crash the measure either.
+    return _tok(fm.get("run_kind") or "test") != "production" and "-PROD" not in iid and inst_side(fm) in SIDES
 
 def norm_verdict(v):
     v = str(v or "").strip().lower()
@@ -230,6 +238,11 @@ def selftest():
       [{"iid": "T-U9-noema-R1", "lane": "Execute", "verdict": "yes", "text": "accept", "src": "x"}])}
     assert rows9["T-U9-noema-R1"]["agree"] is True and rows9["T-U9-noema-R1"]["lane"] == "Execute"; ok += 1
     md = render(list(rows.values())); assert "Headline" in md and "T-U2-ravi-R1" in md; ok += 1
+    prod = {"instance_id": "T-U6-ravi-R1", "type_id": "T", "side": "ravi", "run_kind": "Production",
+            "side_review": {"by": "Context-agent", "verdict": "yes", "evidence": "ok"},
+            "review": {"by": "noema-x", "verdict": "yes", "evidence": "ok"}}
+    assert not is_test(prod) and collect([prod], []) == []; ok += 1
+    assert collect([dict(prod, run_kind="test", side=["ravi"])], [])[0]["agree"] is True; ok += 1
     print(f"review_agreement selftest {ok}/{ok} PASS")
 
 if __name__ == "__main__":
