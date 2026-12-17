@@ -1,0 +1,24 @@
+session_id: exec1858-0ce15c78ead7
+RUN sync head ee6e6d0480c5eeb10c60b45ad101c9f2cd612b63 exit 0 fetch 89 changed-files-only
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Execute=builder exit 0
+RUN read previous 20261216-1855 TLDR + resp accept exit 0
+DECIDE previous resp landed, picking allowed; follow fresh v11/v12 over body v10/v9
+RUN lane_wake --lane Execute --worker Execute-1858 --side noema --claim exit 4 (6 CLAIM REFUSED SKILL/STYLE unit-04/unit-05 APPROVED pdf missing locally)
+DECIDE missing approved PDFs are sync gap not pool-empty; fetch declared files hash-verified, never claim without craft/examples
+RUN fetch unit-04-APPROVED-v7.pdf + unit-05-APPROVED-v7.pdf blobs hash_match True exit 0
+RUN fetch panel-refs 6 png hash-verified exit 0
+RUN lane_wake --claim exit 4 (STYLE_BAD unit-06-storyboard-v4.pdf missing locally)
+RUN fetch unit-06-storyboard-v4.pdf hash-verified (unit-01/unit-03/unit-12 style examples already local hash ok) exit 0
+RUN lane_wake --claim exit 0 CLAIMED PDF-PANEL-IMAGE-u4p2-P2-noema-R1 kill 2026-12-17T00:25:52Z; P1 refused claimed Forward-1857 ledger; claim-commit queued CLAIM-Execute-1858; WARN fresh-git instance not on FETCH_HEAD half 1 no evidence
+RUN read HISTORY block + plans/job_types/_later/PDF-PANEL-IMAGE.md exit 0
+RUN view composition_ref u4p2-P2-ref.png exit 0
+RUN media.image_gen edit ref -> plate 1920x1080 seed_or_id 3a304c6c-76d3-4325-bbd5-8efc1d27d4ef exit 0
+RUN plate checks dims/content/single/comp exit 0 (seam 0.356 inset 0.449 comp edge-ssim 0.742)
+RUN view plate pixels no text one scene exit 0
+RUN overlay balloon+card component mask hole-filled feathered -> P2.png + P2-mask.png exit 0
+RUN halo check exit 0 (0.0234 <= 0.15)
+RUN view final P2.png composition kept text legible exit 0
+RUN write provenance + submit.md exit 0
+RUN all 5 instance deliverable checks verbatim exit 0
+RUN jobs.py seal PDF-PANEL-IMAGE-u4p2-P2-noema-R1 exit 0 SUBMITTED own 2.7
+SKIP minting (leads mint, lanes pick); side:ravi instances not picked

@@ -106,7 +106,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P2-noema-R1
 type_version: 9
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PANEL-IMAGE v9 test round R1 (noema side, same input both sides): remake approved panel P2 of Unit 4 page 2 (2x2, tray/boats/grid), Hadi-stamped D40 pilot page (D42 anchor 1). ref_kind approved_panel,
   style_category WORKSHOP (V41 map in fill). One generated plate image, composition from composition_ref, balloons/cards/labels overlaid from approved pixels, no look score (D41). composition_ref_sha in
@@ -144,13 +144,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-1858
+claimed_at: '2026-12-17T00:05:52+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T00:08:32+00:00'
+own_minutes: 2.7
 attempts: 0
 side: noema
 run_kind: test
@@ -195,7 +195,14 @@ input_sha: 3bf5be413936bf9b1efb514655892ee1cc942605
 history:
 - 2026-12-16T23:31:43+00:00 PLANNED->PENDING minted
 - 2026-12-16T23:34:11+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T00:05:52+00:00 CLAIMABLE->CLAIMED by Execute-1858
+- 2026-12-17T00:08:32+00:00 CLAIMED->RUNNING
+- 2026-12-17T00:08:32+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-noema-R1/P2.png
+kill_at: '2026-12-17T00:25:52+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
+style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-noema-R1/P2.png
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
