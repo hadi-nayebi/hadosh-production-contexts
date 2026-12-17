@@ -1,0 +1,21 @@
+session_id: 3edc9c33-22d8-4727-b442-fa1094ee36e3
+22:41:18 step 1 RUN date; ls OPS-LANE-TLDR lane_wake asks; mkdir lane dir
+22:41:18 step 1 EXIT 0 stamp 20261216-2241
+22:41:25 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+22:41:25 step 2 EXIT 0 v12 read; stamps handoff-free shape bound
+22:41:37 step 3 RUN ls previous TLDR/resp; git fetch repo muse/sz-jobs
+22:41:45 step 3 EXIT 0 prev 2239 paired resp; fetch head 3f829ccd2
+22:41:45 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+22:41:50 step 4 EXIT 0 open A-47,53,56,58,89,99,100,101 REPEATED; lens allocation
+22:41:50 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2241 --side ravi --claim
+22:42:16 step 5 EXIT 0 REVIEW PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 v9 IN_REVIEW own Context-agent yes; resp-debt 5
+22:42:16 step 6 RUN cat instance + ls deliverables
+22:42:23 step 6 EXIT 0 IN_REVIEW claimed TestB-1831 side_review Context-agent yes
+22:42:23 step 7 RUN 5 deliverable checks verbatim from instance fm
+22:42:46 step 7 EXIT 0 checks 5/5 comp0.735 seam0.378 inset0.486 halo0.0303 provenance shas match
+22:42:46 step 8 RUN view P2.png vs u4p2-P2-ref.png; read plans/AGENTS.md plans/context/AGENTS.md
+22:42:46 step 8 EXIT 0 composition kept, balloon+[6,2,0] legible, no forbidden traits; provenance sample 0/5 wrong
+22:42:46 DECIDE review evidence passes; worker does not stamp, responder stamps fallback cross-review per lane_wake+fm reassigned_to fallback-lane
+22:43:02 step 9 RUN write TLDR plans/hq/lane_tldr/Context/20261216-2241.md
+22:43:02 step 9 EXIT 0 TLDR written
+22:43:07 step 10 RUN python3 plans/context/jobcommit.py TLDR-2241 Context2241-review-P2 --files TLDR sessionlog asks.jsonl --author ravi

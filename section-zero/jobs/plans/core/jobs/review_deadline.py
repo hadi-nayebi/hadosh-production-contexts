@@ -84,6 +84,8 @@ def overdue(fm, now=None):
     past the deadline. Unparseable submit stamp never expires (age unproven)."""
     if fm.get("lifecycle") not in ("SUBMITTED", "IN_REVIEW") or fm.get("review"):
         return False, None
+    if fm.get("reassigned_to"):
+        return False, None  # deadline already acted; fallback lane owns it now
     age = age_min(fm, now)
     return (age is not None and age > deadline_min()), age
 
@@ -177,7 +179,13 @@ def reassign(iid, now=None, cwd=None):
 def sweep(now=None, apply=False, cwd=None):
     """All overdue instances oldest first; apply=True reassigns each."""
     out = []
-    if os.path.isdir(jobs.INST):
+    if not os.path.isdir(jobs.INST):
+        # cwd trap (sprint 2241): run from plans/ the relative INST path
+        # missed and sweep printed "no overdue" over 4 overdue reviews.
+        # An absent instance dir is a fault, never an empty result.
+        raise SystemExit(f"review_deadline: instance dir {jobs.INST!r} not found "
+                         f"(cwd {os.getcwd()}); refusing silent empty sweep")
+    if True:
         for name in sorted(os.listdir(jobs.INST)):
             if not name.endswith(".md"):
                 continue
@@ -259,13 +267,30 @@ def selftest():
             raise AssertionError("own-side stamped without reassignment")
         except SystemExit:
             ok += 1
+        # 8 already-reassigned is not overdue again (deadline acted once)
+        mk("T-REASSIGNED-ravi-R1", "PDF-LEGIBILITY", old)
+        fm, body = jobs.read(jobs.inst_path("T-REASSIGNED-ravi-R1"))
+        fm["reassigned_to"] = "fallback-lane"; jobs.write(jobs.inst_path("T-REASSIGNED-ravi-R1"), fm, body)
+        assert overdue(fm)[0] is False; ok += 1
+        # 9 missing instance dir refuses, never silent-empty (cwd trap)
+        jobs.INST = os.path.join(d, "missing")
+        try:
+            sweep()
+            raise AssertionError("silent empty sweep")
+        except SystemExit:
+            ok += 1
+        jobs.INST = os.path.join(d, "inst")
     finally:
         jobs.INST = saved
-    print(f"review_deadline selftest {ok}/7 OK")
+    print(f"review_deadline selftest {ok}/9 OK")
     return 0
 
 
 if __name__ == "__main__":
+    # INST is polish-root-relative; anchor cwd to this file so the sweeper
+    # works from any directory (sprint 2241 cwd trap).
+    os.chdir(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                           "..", "..", "..")))
     if "--selftest" in sys.argv:
         sys.exit(selftest())
     if len(sys.argv) > 2 and sys.argv[1] == "reassign":

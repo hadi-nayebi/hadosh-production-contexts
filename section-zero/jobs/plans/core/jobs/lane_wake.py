@@ -320,6 +320,27 @@ def review_instead(fms, lane, side):
         out.append(fm["instance_id"])
     return out
 
+def review_banner(fm, iid, side, lane):
+    """Review-pick injection lines. Sprint 2241: a deadline-reassigned own-side
+    judgment run was offered as 'CROSS-review fallback for the ravi side' with
+    stamp by=ravi-Context-agent (uppercase lane fails the ledger by-regex,
+    A-91), so Context re-reviewed u4p2-P2 three wakes and never stamped,
+    waiting on a cross-review the deadline had already reassigned. Name the
+    reassignment and the stamp that closes it."""
+    if fm.get("reassigned_to") == "fallback-lane":
+        return [f"REVIEW {iid} ({fm.get('type_id')}@v{fm.get('type_version')}, maker {fm.get('claimed_by')}) — "
+                f"DEADLINE-REASSIGNED fallback review: cross-review expired ({fm.get('reassign_reason','')}); "
+                f"this lane is the independent reviewer, do NOT claim, rebuild, or wait for the other side.",
+                f"RESPONDER stamps the fallback review: python3 plans/core/jobs/jobs.py review {iid} "
+                f"--by {lane}-agent --verdict yes|no --evidence \"<what was checked>\" "
+                f"(judgment fallback drains lifecycle; star stays other-side, D59)"]
+    return [f"REVIEW {iid} ({fm.get('type_id')}@v{fm.get('type_version')}, maker {fm.get('claimed_by')}) — "
+            f"no claimable own-side build work; CROSS-review fallback for the {side_of(fm)} side's run "
+            f"(MAIN-1945u), do NOT claim or rebuild it.",
+            f"RESPONDER (side-chat agent) stamps the cross-review: python3 plans/core/jobs/jobs.py review {iid} "
+            f"--by {side}-{str(lane).lower()}-agent --verdict yes|no --evidence \"<what was checked>\""]
+
+
 _WAKE_RX = None
 def resp_debt(names):
     """Missing-resp debt in one lane dir's filenames (lane_pair_check.census rule): a wake is
@@ -1120,6 +1141,11 @@ def selftest():
            "reassigned_to": "fallback-lane"}
     _c = (0, 5, "J-ravi-R1", "x", _re, "")
     assert pick([_c], side="ravi", gate=lambda fm: None, grads={}, holds={}, lane="Reviews")[0] is _c; ok += 1  # 115b expired judgment offered to independent fallback lane
+    _b = review_banner({"type_id": "PDF-PANEL-IMAGE", "type_version": 9, "claimed_by": "TestB-1",
+                        "reassigned_to": "fallback-lane", "reassign_reason": "deadline"}, "X-ravi-R1", "ravi", "Context")
+    assert "DEADLINE-REASSIGNED" in _b[0] and "--by Context-agent" in _b[1] and "wait for the other side" in _b[0]; ok += 1  # 115c reassigned banner names fallback stamp
+    _b2 = review_banner({"type_id": "PDF-PANEL-IMAGE", "type_version": 9, "claimed_by": "TestB-1", "side": "noema"}, "X-noema-R1", "ravi", "Context")
+    assert "CROSS-review" in _b2[0] and "--by ravi-context-agent" in _b2[1]; ok += 1  # 115d cross banner by-vocabulary lowercase (A-91)
     assert pick([_c], side="ravi", gate=lambda fm: None, grads={}, holds={}, lane="Context")[0] is None; ok += 1  # 115c maker lane never offered its own run
     _fms = [{"instance_id": "A-U7T-ravi-R8", "lifecycle": "SUBMITTED", "claimed_by": "TestB-1"},
             {"instance_id": "P-u4p2-P2-ravi-R1", "lifecycle": "IN_REVIEW", "claimed_by": "Context-1"},
@@ -1149,7 +1175,7 @@ def selftest():
     assert not _okp and "untouched" in _det and open(_pd).read() == "X = 2\n", _det; ok += 1  # A-96 broken candidate refused, dest byte-identical
     _okp, _det = atomic_promote(_pd, _pd)
     assert not _okp and open(_pd).read() == "X = 2\n" and not [f for f in os.listdir(d) if f.startswith(".lane_wake.promote-")], _det; ok += 1  # A-96 in-place refused, no temp left
-    print(f"lane_wake selftest PASS {ok}/132")
+    print(f"lane_wake selftest PASS {ok}/134")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
@@ -1405,9 +1431,8 @@ def main():
         _delivs = [d.get("path") for d in fm.get("deliverables") or [] if isinstance(d, dict) and d.get("path")]
         print(f"INJECTED: review({iid}) · type({fm.get('type_id')}@v{fm.get('type_version')})")
         _partner = _re_moc.sub(r"-(ravi|noema)-R", lambda m: "-" + a.side + "-R", iid, count=1) if a.side else ""
-        print(f"REVIEW {iid} ({fm.get('type_id')}@v{fm.get('type_version')}, maker {fm.get('claimed_by')}) — "
-              f"no claimable own-side build work; CROSS-review fallback for the {side_of(fm)} side's run "
-              f"(MAIN-1945u), do NOT claim or rebuild it.")
+        _banner = review_banner(fm, iid, a.side, a.lane)
+        print(_banner[0])
         print(f"objective: {fm.get('objective', '')}")
         print(f"deliverables: {_delivs or 'see instance file'}")
         print(f"review_method: {fm.get('review_method', 'rerun every deliverable check')}")
@@ -1420,8 +1445,7 @@ def main():
         # v13 step 4) closes the cross-review; the engine refuses a worker claim id as reviewer.
         print(f"WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its "
               f"deliverable checks, and write findings (each with its command) into your TLDR under `picked: {iid} review`. "
-              f"RESPONDER (side-chat agent) stamps the cross-review: python3 plans/core/jobs/jobs.py review {iid} "
-              f"--by {a.side}-{a.lane}-agent --verdict yes|no --evidence \"<what was checked>\"")
+              + _banner[1])
         sys.exit(0)
     if not a.claim: print(f"NEXT {iid} ({fm.get('type_id')}, {fm.get('estimated_minutes')}m)"); sys.exit(0)
     def _refuse(c):
