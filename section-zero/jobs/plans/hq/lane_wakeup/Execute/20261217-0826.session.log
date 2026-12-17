@@ -1,0 +1,12 @@
+session_id: exec0816-f14a9e3d6c67
+RUN sync.py first filter over-broad (hq/inbox+job_types+job_instances thousands) killed, narrowed to picker set, parallel fetch exit 0 head be601716412d fetch 908
+DECIDE fresh types WAKEUP v15 / RESPOND v15 / TLDR v12 over scheduled body v10/v9; report in lane_wakeup/Execute
+RUN fetch HQ.json explicitly (size-skipped) exit 0; all five sync-set files present
+RUN lane_wake.py --lane Execute --worker Execute-0826 --side noema --claim exit 0: fallback review OPS-LANE-WAKEUP-noema-R3, REVIEW-DEADLINE commit RD-Execute-13265710 exit 2, blocked own PDF-RAISE10-U6-noema-R4
+DECIDE resp-debt 1 oldest 20261217-0815 escalation-only, pick proceeds (v12+)
+RUN source pins 4/4 blob-sha match at synced head exit 0
+RUN deliverable checks verbatim from type fills: check1 exit 0, check2 exit 1 (1/2)
+BLOCKED check2 lane mismatch F1: lane fill Execute, claimed_by Forward-0454; worker stamps nothing, responder stamps
+SKIP picker engine mutations (11 files) not committed: RD commit exit 2, stale-blind landing refused, re-derive at fresh head
+SKIP team/HQ/voice/resp: worker layer only
+DECIDE commit WAKEUP+session log only via gh_batch, read back at remote head
