@@ -1206,7 +1206,10 @@ def critique_gate_ok(fm):
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import mint_critique
     except Exception:
-        return str(fm.get("run_kind") or "").strip() != "test" or len(fm.get("critique") or []) >= 2
+        # queueR389 answering r-1632: fail closed. The old len>=2 fallback
+        # reopened the duplicate-pass hole C430 closed whenever the import
+        # failed (LEGIBILITY-U3 duplicate pass 2 read ok by count alone).
+        return str(fm.get("run_kind") or "").strip() != "test"
     return mint_critique.critique_ok(fm)
 
 def critique(iid, n, by, note, verdict="clean", fixes=None, side=""):
