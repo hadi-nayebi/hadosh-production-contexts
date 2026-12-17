@@ -19,7 +19,10 @@ backfill resps were invented. Pending (newest wake, resp may still
 land) is named, never debt -- objquest21 measure bound: pending
 exempt forever meant a lane that dies after its newest wake never
 becomes debt (no later wake lands to promote it), so the consumer
-measured zero while the lane was dead. Pending older than
+measured zero while the lane was dead. A pending stamp ahead of now
+has negative age and never crosses that bound either -- a typo'd or
+skewed future stamp read pending forever (objquest119) -- so future
+beyond FUTURE_SKEW_MIN of clock skew is debt the same way. Pending older than
 PENDING_MAX_MIN (30m = 3x the slowest 10m lane cadence; resp turns
 run ~5m) is debt. Wake stamps are America/New_York wall time.
 Verdict carries the measure (wakes/closed/debt/pending-age per
@@ -43,6 +46,7 @@ import lane_pair_check
 NOEMA_LANES = ("Execute", "Forward", "Reviews", "Learning")
 LANE_TLDR = os.path.join("hq", "lane_tldr")
 PENDING_MAX_MIN = 30
+FUTURE_SKEW_MIN = 5  # wake stamp ahead of now beyond this is not pending
 WAKE_TZ = ZoneInfo("America/New_York")
 
 
@@ -81,8 +85,9 @@ def verdict(plans, now=None, pending_max_min=PENDING_MAX_MIN):
     refuse, named, pending, measure = [], [], [], []
     for lane, n, debt, pend in rows:
         age = _wake_age_min(pend[0], now) if pend else None
-        if pend and (age is None or age > pending_max_min):
-            debt = debt + pend  # stale pending is debt: dead lane shape
+        if pend and (age is None or age > pending_max_min
+                     or age < -FUTURE_SKEW_MIN):
+            debt = debt + pend  # stale/future pending is debt: dead lane
             pend = []
         if lane in NOEMA_LANES:
             measure.append(f"{lane} {n - len(debt) - len(pend)}/{n} closed"
@@ -141,6 +146,10 @@ def selftest():
          _tree({**clean, "Reviews": ["20261216-0930.md"]}), 1),
         ("unparseable pending stamp refuses",
          _tree({**clean, "Reviews": ["20261316-1010.md"]}), 1),
+        ("future pending stamp refuses (never ages into debt)",
+         _tree({**clean, "Reviews": ["20261217-1000.md"]}), 1),
+        ("pending within clock skew passes named",
+         _tree({**clean, "Reviews": clean["Reviews"] + ["20261216-1023.md"]}), 0),
     ]
     now = datetime(2026, 12, 16, 15, 20, tzinfo=timezone.utc)  # 10:20 EST
     fails = 0
