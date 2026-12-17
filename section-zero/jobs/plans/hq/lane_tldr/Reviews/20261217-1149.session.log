@@ -1,0 +1,12 @@
+session_id: reviews-1149-39582bf8
+RUN sync.py seed-from-1140 diff-first fetch 45 head 39582bf8eb025bf09a635468c97a1cd646991cde exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous WAKEUP 20261217-1140 + 1135-resp exit 0
+DECIDE resp-debt escalation-only per TLDR v12, pick proceeds
+RUN SZ_HEAD_SHA=39582bf8 lane_wake.py --lane Reviews --worker Reviews-1149 --side noema --claim exit 4 CLAIM REFUSED U14 SKILL/STYLE unit-01-APPROVED-v9.pdf missing
+RUN fetch 4 declared binary inputs at pinned blob shas (cumulative 49<50) exit 0
+RUN lane_wake.py same args exit 4 CLAIM REFUSED unit-03-APPROVED-v5.pdf missing, workshop set also unit-04
+BLOCKED exit 4 contract STOP claim nothing; fetching both breaks fetch_gate, sync set names no approved PDFs
+SKIP PDF-LEGIBILITY-U14-ravi-R13 side ravi
+RUN verify unit-14.pdf sha256=pin=record, pdffonts PatrickHand-Regular, no side:noema SUBMITTED exit 0
+DECIDE picked none BLOCKED sync mechanism, WAKEUP STANDARD with routed fix
