@@ -1,0 +1,12 @@
+session_id: exec0504-5577b9fe148b4aef
+RUN sync.py changed-files fetch 48 exit 0 head 880df592e7053c5fb222301329cb6a81aaa0eef3 sync-set 5/5 present
+DECIDE fresh types WAKEUP v15 RESPOND v15 TLDR v12 over scheduled v10/v9; report lane_wakeup/Execute
+RUN lane_wake.py --lane Execute --worker Execute-0504 --side noema --claim exit 0 claimed PDF-LEGIBILITY-U3-noema-CAL8
+SKIP Forward-bound + own-side SUBMITTED OPS-LANE-WAKEUP copies; U2-CAL8 claim refused Forward-0503
+RUN verify pdf sha256 550d38bd 19 pages pdffonts empty; fetch panel_ids.txt; restore pinned anchor-record blob absent at CAL8 path
+RUN pdftoppm 400px 19 renders exit 0; read contact sheet + p2/p6 zoom; 1600px cap components 21-22px = 5.25-5.5px at 400
+DECIDE balloon p2-p7 pass V43, non-balloon 13 null fail; expected PASS impossible by construction, calibration finding
+RUN write checklist.json + submit.md fail_count 13 verdict fail
+RUN jobs.py run-checks exit 1 unresolved STAMPS pin (6/6 checks exit 0); fetch pinned STAMPS; rerun CHECKS GREEN exit 0
+RUN jobs.py seal --no-commit exit 0 SUBMITTED own 4.6
+RUN write wakeup 20261217-0504.md + session log; push one commit; readback byte-identical
