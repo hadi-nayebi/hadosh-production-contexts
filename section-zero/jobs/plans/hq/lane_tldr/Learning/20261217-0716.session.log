@@ -1,0 +1,12 @@
+session_id: learning-0716-worker-a47b7dd1
+RUN sync head a47b7dd1761f6cbeca021e4207bbd5e82be5bf08 diff-first fetch 49 fetch_gate exit 0, sync-set sha-ok
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Learning=condenser, prev 0637 TLDR+resp present
+RUN lane_wake.py --lane Learning --worker Learning-0716 --side noema --claim exit 0 (SZ_HEAD_SHA=a47b7dd1): no condenser pick, fallback REVIEW PDF-LEGIBILITY-U3-noema-CAL8, resp-debt escalation debt=1 oldest 20261217-0317, RD-Learning-12173342 exit 0
+DECIDE picked none: condenser instances 0 ever in tree census, worker does not stamp fallback, audit instead
+RUN targeted fetch 8 at head2 86993d3e93c828c39736fa4b914b3587f96999f5 exit 0; Learning 49/49 unanswered none
+RUN audit sample 5 claims 0 wrong (pdf_sha pin, 19 panels 6 pass 13 fail, normalised 14.18-14.85 vs min 9, render-01 viewed score page no balloon, expected-PASS mint assumption false)
+RUN jobs.py run-checks PDF-LEGIBILITY-U3-noema-CAL8 exit 1 local missing approved PDF/render set only; checklist/render_width/font_binding/hq_note exit 0
+BLOCKED condenser queue empty sixty-first wake; genesis mint or park+stop-cron is lead/main action, lane never mints
+SKIP stamping fallback review (responder stamps), team/HQ/inbox/dashboard posts, voice note (agent layer)
+DECIDE resp-debt debt=1 stale third recurrence vs tree census 49/49; named in findings/actions, pick not blocked v12
+DECIDE commit TLDR+session log only via gh_batch force=False, read back byte-identical at remote head
