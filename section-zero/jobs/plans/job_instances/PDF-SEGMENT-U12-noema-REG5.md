@@ -97,7 +97,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U12-noema-REG5
 type_version: 16
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'REGRESSION round REG5 (graduated PDF-SEGMENT v16 re-tested; run_kind test, no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL reopens the type
   as a proposal to Noema). Input: unit-12 locked transcript + compartment, never segmented in any test round (test rounds so far U6, U7, U8, U9, U11, U13). Objective: independent re-segmentation of unit-12
@@ -153,13 +153,16 @@ critique:
   by: MINTCRIT
   at: '2026-12-17T07:12:42+00:00'
   verdict: clean
-  note: 'MINTCRIT pass 1 (C1-C11: inputs exist+pass incl V44 font/feedback file/one producer chain, same input both sides, distinct objective, exact held_on, priority, PDF focus, current type version): no findings'
+  note: 'MINTCRIT pass 1 (C1-C11: inputs exist+pass incl V44 font/feedback file/one producer chain, same input both sides, distinct objective, exact held_on, priority, PDF focus, current type version):
+    no findings'
   side: ravi
 - pass: 2
   by: Production
   at: '2026-12-17T07:14:13+00:00'
   verdict: flagged
-  note: 'pass2: audit p1 clean, same input_sha 628fd89e both sides, unit-12 compartment/transcript pins match actual git hash-object, objective distinct REG5. FLAG: deliverable check2 + note record-eq expect transcript_sha 488d3f02 but actual git hash-object transcript = f3992f44 (= source pin and transcript_sha field), hash test exit 1, so check can never pass as minted; same 488d in ravi REG5 copy (3 occurrences each). Standards pin 32881651 drifted to actual 51d0bd76 (known A-185). Remint/repin both REG5 copies with f3992f44 in checks; audit must compare check-embedded sha vs source pin.'
+  note: 'pass2: audit p1 clean, same input_sha 628fd89e both sides, unit-12 compartment/transcript pins match actual git hash-object, objective distinct REG5. FLAG: deliverable check2 + note record-eq expect
+    transcript_sha 488d3f02 but actual git hash-object transcript = f3992f44 (= source pin and transcript_sha field), hash test exit 1, so check can never pass as minted; same 488d in ravi REG5 copy (3
+    occurrences each). Standards pin 32881651 drifted to actual 51d0bd76 (known A-185). Remint/repin both REG5 copies with f3992f44 in checks; audit must compare check-embedded sha vs source pin.'
   side: ravi
 - pass: 2
   by: ravi-pdfpush-recheck
@@ -170,6 +173,7 @@ critique:
 minted_by: noema
 history:
 - 2026-12-17T07:02:00+00:00 PLANNED->PENDING minted
+- '2026-12-17T08:15:07+00:00 PENDING->INVALIDATED MINTCRIT pass2: deliverable check pinned unit-13 transcript sha 488d3f02 for unit-12 (clone_mint copy flaw, fixed); replaced by PDF-SEGMENT-U12-noema-REG7'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

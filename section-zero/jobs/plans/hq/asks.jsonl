@@ -1340,3 +1340,29 @@
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T08:13:57Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-17T08:13:58Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-17T08:14:06Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T08:14:30Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T08:14:30Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T08:14:39Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T08:16:11Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T08:16:12Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T08:16:33Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T08:16:33Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T08:17:20Z"}
+{"ev": "add", "id": "A-243", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "remint/repin PDF-LEGIBILITY U3 CAL7 pair embedded type snapshot version 13 to type_version 16; mint_critique audit must compare embedded version vs type_version (sweep CAL7 all units, A-242 was U2)", "evidence": "Production 0314 critique pass1 PDF-LEGIBILITY-U3-noema-CAL7 flagged ENG-critique-03172904 queued: audit p0 clean, 4/4 pins match both copies, V43/min9/render aligned, embedded version:13 vs type_version:16 both copies", "concept": "C317", "ts": "2026-12-17T08:17:34Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-17T08:17:44Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "production", "ts": "2026-12-17T08:17:44Z"}
+{"ev": "add", "id": "A-244", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Deadline-fallback review offered by lane_wake was stamped DONE by sprint0315 during the same pick, wasting a lane wake and risking a double stamp; picker/sprint need a review claim lock", "evidence": "Context 0316 lane_wake REVIEW PDF-PANEL-IMAGE-U7S3P8-ravi-REG2 age 31m; instance history IN_REVIEW->DONE 2026-12-17T08:17:31Z reviewed_by_fallback sprint0315 while worker reran checks 5/5", "concept": "C278", "ts": "2026-12-17T08:18:06Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T08:19:15Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T08:19:15Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T08:19:41Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T08:19:41Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T08:19:49Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T08:19:50Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T08:20:56Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T08:20:56Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T08:21:20Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T08:21:20Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T08:21:32Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T08:21:32Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T08:21:45Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T08:21:46Z"}

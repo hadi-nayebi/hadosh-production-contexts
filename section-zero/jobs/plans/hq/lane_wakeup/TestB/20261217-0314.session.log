@@ -1,0 +1,18 @@
+session_id: sz-testb-20261217-0314-worker
+03:14:38 step 1 RUN asks seen/open + date
+03:14:39 step 1 EXIT 0 asks read
+03:14:46 step 2 RUN git fetch origin muse/sz-jobs
+03:14:46 step 2 EXIT 0 fetch ok gc shallow.lock warning
+03:14:50 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0314 --side ravi --claim
+03:16:10 step 3 EXIT 1 service restart killed lane_wake, no claim recorded, output empty
+03:16:15 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0314 --side ravi --claim (retry)
+03:17:13 step 4 EXIT 0 REVIEW OPS-LANE-WAKEUP-ravi-R1 fallback seventh repeat
+03:17:13 step 5 RUN rerun deliverable checks verbatim + lens
+03:17:20 step 5 EXIT 0 checks 0/2 lens production
+03:17:30 DECIDE seventh repeat fallback review, no new ask for repeated A-240/A-157 problem
+03:17:35 step 6 RUN write TLDR 20261217-0314.md
+03:17:36 step 6 EXIT 0 TLDR written
+03:17:40 step 7 RUN jobcommit TLDR-B0314
+03:17:50 step 7 EXIT 0 jobcommit TLDR-B0314 queued
+03:18:00 step 7 EXIT 35 jobcommit refused instance not in files
+03:18:05 step 8 RUN jobcommit TLDR-B0314 with instance file

@@ -646,10 +646,10 @@
    "source": "decided 2026-12-15 01:08",
    "where": "context/video.json",
    "status": "DESCRIBED-ONLY",
-   "evidence": "2026-12-17 02:40 fresh git 5cd928218 ls-tree: no video.json",
+   "evidence": "round10 2026-12-17 fresh git 2a3d044bb ls-tree: no video.json in tree; A-10 REPEATED",
    "aliases": "",
    "id": "C050",
-   "last_checked": "2026-12-17T02:41",
+   "last_checked": "2026-12-17T03:19",
    "last_checked_by": "ravi r-1481"
   },
   {
@@ -1200,10 +1200,10 @@
    "source": "catalog",
    "where": "context/assets/registry.json",
    "status": "PARTIAL",
-   "evidence": "round9 fresh git 91df62a64: canonical registry.json entries [] still; ASSET-ADOPT parked under PDF focus n-2372",
+   "evidence": "round10 2026-12-17 fresh git 2a3d044bb: canonical registry.json entries [] still; ASSET-ADOPT parked under PDF focus n-2372",
    "aliases": "",
    "id": "C092",
-   "last_checked": "2026-12-17T01:04",
+   "last_checked": "2026-12-17T03:19",
    "last_checked_by": "ravi r-1481"
   },
   {
@@ -2416,10 +2416,10 @@
    "source": "Ravi r-1079",
    "where": "calibration rounds",
    "status": "PARTIAL",
-   "evidence": "round9 fresh git 91df62a64: cal_verdict.py landed 8915f3cea; C173 re-hold 4/4 n-2375, CONTEXT CAL CLAIMABLE n-2378; no non-maker >=80 CAL pass yet, holds stay",
+   "evidence": "round10 2026-12-17 fresh git 2a3d044bb: cal_verdict.py in tree; no non-maker >=80 CAL pass landed yet, holds stay",
    "aliases": "",
    "id": "C173",
-   "last_checked": "2026-12-17T01:04",
+   "last_checked": "2026-12-17T03:19",
    "last_checked_by": "ravi r-1481"
   },
   {
@@ -5776,7 +5776,7 @@
    "source": "Hadi 2026-12-16 17:34 \"How many production jobs are being run every hour how many graduation attempt jobs are being run every hour? … How many of these in parallel are you pushing and orchestrating\" (r-1236)",
    "where": "sprint/dashboard hourly rate table (3 buckets x 2 sides) + side-quest worker ledger; core/jobs/lane_speed.py partial input",
    "status": "PARTIAL",
-   "evidence": "round9 fresh git 91df62a64: HOURLY_RATES gen 2026-12-17T05:53Z prod0/h caught-up grad6/h gap2/h; parallel/supervising partial",
+   "evidence": "round10 2026-12-17 fresh git 2a3d044bb: HOURLY_RATES gen 2026-12-17T08:16Z throughput prod1/h grad8/h gap15/h, worker-side table present; parallel/supervising line owed, worker DEV-0317a launched",
    "aliases": "R-57 hourly rates",
    "id": "C417",
    "spec_rules": [
@@ -5789,7 +5789,7 @@
     "R-60": "sprint report opens with throughput line, red at production 0/h",
     "R-61": "throughput line caught-up at production 0; RED only starvation"
    },
-   "last_checked": "2026-12-17T01:04",
+   "last_checked": "2026-12-17T03:19",
    "last_checked_by": "ravi r-1481"
   },
   {
