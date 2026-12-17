@@ -131,7 +131,18 @@ def _stage_input_errors(tid, iid, fill):
             # replace at consumption). A placeholder is an absence with
             # a name, not an input: counting it present lets the fill
             # mint before its stage input exists [placeholder-is-presence].
-            if isinstance(v, str) and "MISSING" in v:
+            # Nested shapes carry the same placeholder: a list or dict
+            # wrapping "MISSING-..." is still an absence with a name
+            # (planted queueR383: both passed present() before this).
+            def placeholder(x):
+                if isinstance(x, str):
+                    return "MISSING" in x
+                if isinstance(x, (list, tuple)):
+                    return any(placeholder(i) for i in x)
+                if isinstance(x, dict):
+                    return any(placeholder(i) for i in x.values())
+                return False
+            if placeholder(v):
                 return False
             return True
         if not any(present(k) for k in keys):
@@ -796,6 +807,25 @@ def selftest():
                                  legibility_checklist=tr))
         errs = validate_entry({"type": "PDF-STAMP80", "fill": real}, tree)
         run("real legibility input passes stage check",
+            not any("stage input" in e for e in errs), errs)
+        # Nested placeholder (queueR383): list/dict wrapping MISSING
+        # must refuse like the bare string; real nested input passes.
+        for label, legv in (("list", ["MISSING-no-DONE-legibility.json"]),
+                            ("dict", {"id": "MISSING-no-DONE-legibility"})):
+            nest = dict(ph, instance_id=f"PDF-STAMP80-U8-noema-R3{label}",
+                        resolve=dict(ph["resolve"],
+                                     legibility_instance=legv,
+                                     legibility_checklist=legv))
+            errs = validate_entry({"type": "PDF-STAMP80", "fill": nest}, tree)
+            run(f"nested {label} MISSING legibility input refused",
+                any("missing stage input 'legibility verdict" in e
+                    for e in errs), errs)
+        nest = dict(ph, instance_id="PDF-STAMP80-U8-noema-R3real",
+                    resolve=dict(ph["resolve"],
+                                 legibility_instance=["PDF-LEGIBILITY-U8-noema-R6"],
+                                 legibility_checklist=tr))
+        errs = validate_entry({"type": "PDF-STAMP80", "fill": nest}, tree)
+        run("nested real legibility input passes stage check",
             not any("stage input" in e for e in errs), errs)
 
         # A-138: ASSEMBLE plan consistency (plant = U6 mismatched pairing).
