@@ -32,10 +32,13 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 PLANS = os.path.abspath(os.path.join(HERE, "..", ".."))
 
 SIDES = ("ravi", "noema")
-# Ravi's side-chat lanes write hq/lane_tldr/<Lane>/ in this repo. Noema's lane
-# responses are not in this git tree (her side review is visible only when stamped).
-RAVI_LANES = {"context", "testb", "production", "reviews", "learning", "execute", "forward"}
-NOEMA_LANES = set()
+# Both leads' side-chat lanes write hq/lane_tldr/<Lane>/ in this repo.
+# Ravi: Context/TestB/Production. Noema: Execute/Forward/Reviews/Learning
+# (queueR321 fix: Noema lanes were coded as Ravi's, so every Noema side
+# review was invisible and per-side paired read noema 0 — lane ownership is
+# a fact about the studio, not about whose VM wrote the file).
+RAVI_LANES = {"context", "testb", "production"}
+NOEMA_LANES = {"execute", "forward", "reviews", "learning"}
 STOP = set("""about above after again against because before being below between could
 during every from have having into itself more most other ought same should some such
 than that their them then there these they this those through under until very what
@@ -166,7 +169,7 @@ def render(rows):
         out.append(f"- `{r['iid']}` own {r['own']} ({r['lane']}, {r['own_src']}) vs cross {r['cross']} ({r['cross_by']})")
         for c, f in r["missed"][:4]: out.append(f"  - {c}: {f}")
     out += ["", "## Caveats", "",
-            "- Noema's side-chat resp files are not in this git tree; her side reviews count only when stamped (`side_review:` or own-side lane `review:`). Noema-side 'cross-only' rows are therefore largely uninstrumented, not proven misses.",
+            "- Both leads' lane resp files are in this tree (Ravi Context/TestB/Production; Noema Execute/Forward/Reviews/Learning). 'Cross-only' rows are uninstrumented (no own-side record found), not proven misses.",
             "- Miss detection is word overlap (>=50% mentioned, 20-50% unsure, <20% miss); read the evidence before calling a miss real.",
             "- Before MAIN-1950r (2026-12-16 ~20:06 EST) test runs had no side-review stamp; resp files are the only own-side record for older runs.", ""]
     return "\n".join(out)
@@ -220,6 +223,12 @@ def selftest():
     assert agg["ravi"]["paired"] == 3 and agg["ravi"]["agree"] == 1 and agg["ravi"]["miss"] == 1 and agg["ravi"]["side_only"] == 1; ok += 1
     assert agg["noema"]["cross_only"] == 1; ok += 1
     assert lane_side("Context-agent") == ("ravi", True) and lane_side("noema-queueR262")[0] == "noema" and lane_side("main")[0] == ""; ok += 1
+    assert lane_side("Execute-agent") == ("noema", True) and lane_side("Forward") == ("noema", True) and lane_side("Reviews-agent") == ("noema", True) and lane_side("Learning-agent") == ("noema", True); ok += 1
+    rows9 = {r["iid"]: r for r in collect(
+      [{"instance_id": "T-U9-noema-R1", "type_id": "T", "side": "noema", "run_kind": "test",
+        "review": {"by": "ravi-main", "verdict": "yes", "evidence": "ok"}}],
+      [{"iid": "T-U9-noema-R1", "lane": "Execute", "verdict": "yes", "text": "accept", "src": "x"}])}
+    assert rows9["T-U9-noema-R1"]["agree"] is True and rows9["T-U9-noema-R1"]["lane"] == "Execute"; ok += 1
     md = render(list(rows.values())); assert "Headline" in md and "T-U2-ravi-R1" in md; ok += 1
     print(f"review_agreement selftest {ok}/{ok} PASS")
 
