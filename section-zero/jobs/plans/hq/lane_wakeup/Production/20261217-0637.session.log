@@ -1,0 +1,16 @@
+session_id: prod-worker-20261217-0637-b4d794cf
+06:37:15 step 1 RUN cd ~/workspace/section-zero/polish && mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch && date; cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+06:37:17 step 1 EXIT 0 FETCH_HEAD b4d794cf7; gc.log/shallow.lock repack fatal on stderr (F3, A-122)
+06:37:24 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15); python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+06:37:24 step 2 EXIT 0 seen; 49 open asks all REPEATED; lens truth
+06:37:31 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0637 --side ravi --run-kind production --claim
+06:38:02 step 3 EXIT 4 NONE claimable, 4 distinct candidates skipped side noema != ravi (2 also named-lane mismatch); blocked own PDF-FRESH-CHECK-U6-noema-R12; review instead PDF-LEGIBILITY-U3-noema-CAL8 + PDF-PANEL-IMAGE-U7S4P9-noema-REG3
+06:38:10 step 4 RUN head -80 plans/plan/PIPELINE.md; head -25 plans/hq/lane_wakeup/Production/20261217-0633-resp.md; grep lifecycle/claimed_by/run_kind CAL8/PANEL-REG3/FRESH-R12
+06:38:10 step 4 EXIT 0 PIPELINE gen 2026-12-17T11:21:33Z claimable 6 noema/test ravi/test 0; prev resp exit:none (F4, A-298); both review candidates IN_REVIEW test; blocked own BLOCKED
+06:38:26 step 5 RUN grep -n GRADUATED/PRODUCTION/CAUGHT plans/plan/PIPELINE.md; sed -n '81,140p' plans/plan/PIPELINE.md
+06:38:26 step 5 EXIT 0 graduated ASSEMBLE U6/U11 PROD calibration-held, rest DONE/HELD/ESCALATED/BLOCKED; caught up
+06:38:38 step 6 RUN grep lifecycle PDF-SEG-DRAFT-U4S1-noema-CAL.md; count open asks in ~/workspace/scratch/prod0637-asks.txt
+06:38:38 step 6 EXIT 0 SEG-DRAFT CAL DONE vs PIPELINE CLAIMABLE (F5 truth lens); 49 asks
+06:38:38 step 6 DECIDE picked none caught up/calibration-held, no production mint fault, no new ask (all findings repeats A-54/A-86/A-122/A-208/A-298/A-305); graduation bottleneck, capacity to graduation work
+06:39:00 step 7 RUN write TLDR 20261217-0637.md + session log, append asks, shape check, jobcommit TLDR-P0637
+06:39:00 step 7 EXIT 0 pending jobcommit result recorded in TLDR commit line as queued TLDR-P0637

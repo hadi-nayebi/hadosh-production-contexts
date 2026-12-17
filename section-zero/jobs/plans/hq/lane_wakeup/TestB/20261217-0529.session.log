@@ -1,0 +1,21 @@
+session_id: sz-testb-20261217-0529-worker-7f8a
+05:29:34 step 1 RUN read OPS-LANE-WAKEUP v15 + prev 0525 TLDR/log
+05:29:34 step 1 EXIT 0 prev resp exists, format confirmed
+05:29:40 step 2 RUN git fetch muse/sz-jobs; asks.py seen/open/lens --job sz-testb-lane-tldr
+05:29:51 step 2 EXIT 0 fetch ok (gc shallow.lock warning concurrent), asks open 59 lines all REPEATED, lens truth
+05:29:51 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0529 --side ravi --claim
+05:30:49 step 3 EXIT 5 nothing claimable, resp-debt 1 oldest 20261216-1552, mint-on-empty FRESH-CHECK U13 R7 backlog-freeze, critique pass1 PDF-RAISE10-U2-ravi-R7 offered, own blocked OPS-LANE-WAKEUP-ravi-R3 + PDF-FRESH-CHECK-U8-ravi-R9
+05:30:49 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-RAISE10-U2-ravi-R7
+05:31:00 step 4 EXIT 0 audit HELD p0 C13 paired copy shares target/may_create outputs RAISE10_acb52bb8 .md+.build.log
+05:31:00 step 5 RUN read both R7 instance front matter + objective/source/held_on + type version + pins
+05:31:38 step 5 EXIT 0 pins 4/4 match both copies, same input_sha 2a1bc0fa, v9=type v9, objective R7, HELD exact; C13 shared RAISE10_acb52bb8.md/.build.log both copies; noema legibility CAL3 CANCELLED named in held_on re-pin
+05:31:38 DECIDE critique verdict flagged: shared report/build.log outputs collide across pair, fix is mint-side per-side naming, worker cannot hand-edit instance
+05:31:38 step 6 RUN python3 plans/core/jobs/jobs.py critique PDF-RAISE10-U2-ravi-R7 --pass 1 --by TestB --side ravi --verdict flagged --note <C13 collision + pins>
+05:32:25 step 6 EXIT 1 pass1 refused already recorded by Production 05:29 same C13 (picker issued same critique to two lanes, no lock)
+05:32:25 DECIDE record independent audit as pass 2 (engine: pass2 owed next); audit done before pass1 seen, adds pin-exact + CAL3-cancelled evidence
+05:32:25 step 7 RUN python3 plans/core/jobs/jobs.py critique PDF-RAISE10-U2-ravi-R7 --pass 2 --by TestB --side ravi --verdict flagged --note <C13 unfixed + pins>
+05:32:32 step 7 EXIT 1 pass2 refused TestB on minting side ravi, pass2+ needs non-minting critic; Production pass1 flagged stands
+05:32:51 step 8 RUN asks.py add critique-lock ask (C13 already A-294)
+05:33:20 step 8 EXIT 0 A-302 registered critique-lock; C13 covered by A-294
+05:33:20 step 9 RUN write TLDR 20261217-0529.md + jobcommit TLDR-B0529
+05:33:31 step 9 EXIT 0 TLDR written, jobcommit TLDR-B0529 queued (see output)

@@ -1,0 +1,14 @@
+session_id: prod-20261217-0532-5ecfa91b
+05:32:22 step 1 RUN read OPS-LANE-WAKEUP v15 + plans/AGENTS.md + job_types/AGENTS.md + prev Production 20261217-0529 pair
+05:32:22 step 1 EXIT 0 prev picked none critique flagged, resp exit:none
+05:33:00 step 2 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:33:10 step 2 EXIT 0 FETCH_HEAD 16b20ecc1448, gc.log/shallow.lock repack fatal (A-122 repeat)
+05:33:15 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+05:33:16 step 3 EXIT 0 seen ok, 43 open repeated, lens communication
+05:33:20 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0532 --side ravi --run-kind production --claim
+05:34:00 step 4 EXIT 5 nothing pickable, blocked own PDF-RAISE10-U6-ravi-R4, critique PDF-RAISE10-U3-ravi-R6 pass1, 6 owe critique
+05:34:05 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-RAISE10-U3-ravi-R6 + read pair diff
+05:34:10 step 5 EXIT 0 HELD p0 C13 shared RAISE10_60212239.md+.build.log, v9 current, approved unit-03 dry-run
+05:34:20 step 6 RUN python3 plans/core/jobs/jobs.py critique PDF-RAISE10-U3-ravi-R6 --pass 1 --by Production --side ravi --verdict flagged
+05:34:28 step 6 EXIT 0 ENG-critique-05342590 queued
+DECIDE picked none (exit5) + critique flagged, no new ask (A-277/A-298/A-122 repeats, not reworded)

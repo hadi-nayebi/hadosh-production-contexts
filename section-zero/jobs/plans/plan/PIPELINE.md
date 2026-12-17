@@ -1,13 +1,15 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-17T14:17:59Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-17T15:25:10Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 740: BLOCKED 8, CANCELLED 11, CLAIMABLE 4, DONE 536, ESCALATED 9, HELD 41, INVALIDATED 102, KILLED 6, PENDING 9, REJECTED 14. Claimable now 4 (noema/test 4, ravi/test 0); awaiting review 0 (side-chat reviewed, cross-review only: 0).
+Instances 743: BLOCKED 8, CANCELLED 11, CLAIMABLE 1, DONE 538, ESCALATED 9, HELD 41, INVALIDATED 102, KILLED 6, PENDING 11, REJECTED 15, SUBMITTED 1. Claimable now 1 (noema/test 1, ravi/test 0); awaiting review 1 (side-chat reviewed, cross-review only: 0).
 Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
 
-PICKUP FUNNEL: queued 72 (test 33 + production 39) -> pending 9 -> claimable 4 -> picked 0 -> awaiting-review 0 -> done 536 | held 41 | blocked 17 | stars 37/505
+PICKUP FUNNEL: queued 71 (test 32 + production 39) -> pending 11 -> claimable 1 -> picked 0 -> awaiting-review 1 -> done 538 | held 41 | blocked 17 | stars 37/505
+
+RED REVIEW OVERDUE 1 (>30m awaiting cross-review, oldest first): OPS-LANE-WAKEUP-noema-R4 SUBMITTED 108m — Reviews stamps oldest-first this wake; deadline fallback reassigns, a star cannot land while its pair sits here
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 8/3: ASSET-ADOPT, OPS-LANE, PDF-APPLY, PDF-FINAL100, PDF-FRESH-CHECK, PDF-LEGIBILITY, PDF-RAISE10, PDF-STAMP80, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
 MINT-AHEAD THIN (<2 open+queued test depth): OPS-LANE 0 open + 0 queued, per-lane owed: ravi-builder PDF-LEGIBILITY 1/2 (open 0 + queued 1), ravi-reviewer PDF-LEGIBILITY 1/2 (open 0 + queued 1) — mint-on-claim consumes queue fills at claim and queued fills count toward depth; still thin = lead/sprint enqueues fills for the owed side
-CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 4, noema-reviewer 4 (role x side, picker classification: test rounds side-bound, production pool both sides)
+CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 1, noema-reviewer 1 (role x side, picker classification: test rounds side-bound, production pool both sides)
 HELD-BY-DESIGN ASSET-ADOPT: owed depth ravi-builder 0/2, ravi-reviewer 0/2, noema-builder 1/2, noema-reviewer 1/2 waits on ASSET-ADOPT-U12T-noema-R13 held_on MINTCRIT pass1 (Hadi 01:30 create-criticize-update): PDF focus Hadi 2026-12-16 23:28 - asset-layer test rounds wait; release when focus lifts — mint-ahead/RED LANE EMPTY yield until the named input lands (r-1624, agreed n-2430)
 HELD-BY-DESIGN PDF-APPLY: owed depth ravi-builder 0/2, ravi-reviewer 0/2, noema-builder 0/2, noema-reviewer 0/2 waits on PDF-APPLY-U6-noema-R6 held_on reservoir round R6 (spare beyond 5 stars) waits PDF-STAMP80-U6-noema-R1 DONE carrying the Hadi U6 feedback item this round applies and PDF-APPLY-U6-noema-R5 DON — mint-ahead/RED LANE EMPTY yield until the named input lands (r-1624, agreed n-2430)
 HELD-BY-DESIGN PDF-FRESH-CHECK: owed depth ravi-reviewer 1/2, noema-reviewer 1/2 waits on PDF-FRESH-CHECK-U11-noema-R8 held_on blind check exit 1: chain_makers omits Context-0158 (PDF-ASSEMBLE-U11-ravi-REG4) and registry producers PDF-ASSEMBLE-U11-noema-REG4/PDF-ASSEMBLE-U11-ravi-PROD e — mint-ahead/RED LANE EMPTY yield until the named input lands (r-1624, agreed n-2430)
@@ -24,14 +26,13 @@ RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: PDF-LEGIBILITY (sta
   - ASSET-ADOPT-U4-ravi-R1 HELD since 2026-12-16T21:59:45+00:00 held_on ASSET-ADOPT not graduated: absent from star ledger (0 stars; graduated 6/101 are the PDF types), so lane_wake run_kind_gate refuses run_kind production; minted early sprint 1638. Release: ASSET-ADOPT earns 5 stars + real-path confirmation at this pinned v4 (or re-mint at graduated version), then HELD->CLAIMABLE; do not run as production before that
   - ASSET-ADOPT-U5-noema-R1 HELD since 2026-12-16T22:07:19+00:00 held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
 - OPS-LANE v? stars 0/5 | no instances
-- OPS-LANE-RESPOND v15 stars 0/5 post-star versions [15] | CLAIMABLE 1, HELD 1, INVALIDATED 7, PENDING 2, REJECTED 1
-  - OPS-LANE-RESPOND-noema-R5 CLAIMABLE since 2026-12-17T10:02:00+00:00
+- OPS-LANE-RESPOND v15 stars 0/5 post-star versions [15] | DONE 1, HELD 1, INVALIDATED 7, PENDING 3, REJECTED 2
   - OPS-LANE-RESPOND-ravi-R2-R PENDING since 2026-12-17T08:20:46+00:00
   - OPS-LANE-RESPOND-ravi-R5 HELD since 2026-12-17T07:56:18+00:00 held_on OPS-LANE-WAKEUP-ravi-R1
+  - OPS-LANE-RESPOND-ravi-R5-R PENDING since 2026-12-17T14:23:38+00:00
   - OPS-LANE-RESPOND-ravi-R6 PENDING since 2026-12-17T11:29:22+00:00
-- OPS-LANE-WAKEUP v15 stars 0/5 post-star versions [15] | BLOCKED 1, CLAIMABLE 2, DONE 4, REJECTED 2
-  - OPS-LANE-WAKEUP-noema-R3-R CLAIMABLE since 2026-12-17T10:17:05+00:00
-  - OPS-LANE-WAKEUP-noema-R4 CLAIMABLE since 2026-12-17T10:02:00+00:00
+- OPS-LANE-WAKEUP v15 stars 0/5 post-star versions [15] | BLOCKED 1, DONE 5, REJECTED 2, SUBMITTED 1
+  - OPS-LANE-WAKEUP-noema-R4 SUBMITTED since 2026-12-17T13:37:13+00:00
   - OPS-LANE-WAKEUP-ravi-R3 BLOCKED since 2026-12-17T10:06:24+00:00 held_on step9 deliverable check2 cannot pass: lane Production report Production/ claimed_by TestB-0502, check2 requires claimed_by Production (A-291)
 - PDF-APPLY v7 stars 0/5 | CANCELLED 4, ESCALATED 2, INVALIDATED 6
   - PDF-APPLY-U6-noema-R1 CANCELLED since 2026-12-17T07:02:01+00:00 held_on waits PDF-STAMP80-U6-noema-R1 DONE carrying the Hadi U6 feedback item this round applies, on the rebuilt U6 PDF (itself waiting on chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG3 (FONT-0110:
@@ -56,7 +57,8 @@ RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: PDF-LEGIBILITY (sta
   - PDF-FRESH-CHECK-U6-ravi-R12 PENDING since 2026-12-17T10:03:19+00:00
   - PDF-FRESH-CHECK-U8-noema-R9 BLOCKED since 2026-12-17T09:53:40+00:00 held_on blind check exit 1: chain_makers omits registry makers Forward-0406 (PDF-ASSEMBLE-U8-noema-REG5 DONE) and Production-0332 (PDF-ASSEMBLE-U8-ravi-REG5 DONE) for unit-08; lead must fix chain_makers
   - PDF-FRESH-CHECK-U8-ravi-R9 BLOCKED since 2026-12-17T09:05:12+00:00 held_on blind check exit 1: chain_makers omits Production-0332 and registry producer PDF-ASSEMBLE-U8-noema-REG5 empty maker_run+claimed_by; lead must fix mint/registry, never hand-edit
-- PDF-LEGIBILITY v16 stars 0/5 post-star versions [13, 14, 15, 16] | CANCELLED 3, CLAIMABLE 1, DONE 33, INVALIDATED 22, KILLED 2, PENDING 3, REJECTED 2
+- PDF-LEGIBILITY v16 stars 0/5 post-star versions [14, 15, 16] | CANCELLED 3, CLAIMABLE 1, DONE 33, INVALIDATED 22, KILLED 2, PENDING 4, REJECTED 2
+  - PDF-LEGIBILITY-U14-noema-R13 PENDING since 2026-12-17T14:36:34+00:00
   - PDF-LEGIBILITY-U14-ravi-R13 PENDING since 2026-12-17T12:23:14+00:00
   - PDF-LEGIBILITY-U2-noema-CAL3 CANCELLED since 2026-12-17T06:59:00+00:00 held_on V22 sourced-range research running (Hadi 17:59); release when range binds
   - PDF-LEGIBILITY-U3-noema-CAL4 CANCELLED since 2026-12-17T07:03:39+00:00 held_on V22 sourced-range research running (Hadi 17:59); release when range binds
@@ -110,7 +112,7 @@ RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: PDF-LEGIBILITY (sta
 - PDF-SEG-DRAFT v18 stars 5/5 post-star versions [17, 18] | DONE 48, INVALIDATED 1
   - PDF-SEG-DRAFT-U6S1-noema-R4 HELD since 2026-12-16T04:30:48+00:00 held_on vary-input ruling Hadi 23:28: round 4 takes new real input unit-07, never same unit twice; U6 R4 superseded, re-mint on unit-07
 - PDF-SEG-IMAGE v12 stars 5/5 post-star versions [12] | DONE 42, INVALIDATED 3
-  - PDF-SEG-IMAGE-U4S1-noema-CAL ESCALATED since 2026-12-17T04:54:36+00:00 held_on PDF-SEG-DRAFT-U4S1-noema-CAL,PDF-PANEL-IMAGE-U4S1P1-noema-CAL,PDF-PANEL-IMAGE-U4S1P2-noema-CAL,PDF-PANEL-IMAGE-U4S1P3-noema-CAL,PDF-PANEL-IMAGE-U4S1P4-noema-CAL,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL/P3.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL/P4.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL/P3.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL/P4.provenance.txt
+  - PDF-SEG-IMAGE-U4S1-noema-CAL ESCALATED since 2026-12-17T13:53:35+00:00 held_on PDF-SEG-DRAFT-U4S1-noema-CAL,PDF-PANEL-IMAGE-U4S1P1-noema-CAL,PDF-PANEL-IMAGE-U4S1P2-noema-CAL,PDF-PANEL-IMAGE-U4S1P3-noema-CAL,PDF-PANEL-IMAGE-U4S1P4-noema-CAL,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL/P3.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL/P4.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL/P3.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL/P4.provenance.txt
   - PDF-SEG-IMAGE-U7S2-noema-REG1 HELD since 2026-12-17T04:54:16+00:00 held_on PDF-PANEL-IMAGE-U7S2P3-noema-REG1,PDF-PANEL-IMAGE-U7S2P4-noema-REG1,plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-noema-REG1/P3.png,plans/job_instances/PDF-PANEL-IMAGE-U7S2P4-noema-REG1/P4.png,plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-noema-REG1/P3.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S2P4-noema-REG1/P4.provenance.txt
   - PDF-SEG-IMAGE-U7S2-ravi-REG1 HELD since 2026-12-17T04:54:16+00:00 held_on PDF-PANEL-IMAGE-U7S2P3-ravi-REG1,PDF-PANEL-IMAGE-U7S2P4-ravi-REG1,plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.png,plans/job_instances/PDF-PANEL-IMAGE-U7S2P4-ravi-REG1/P4.png,plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S2P4-ravi-REG1/P4.provenance.txt
   - PDF-SEG-IMAGE-U7S3-noema-REG2 HELD since 2026-12-17T04:56:52+00:00 held_on PDF-PANEL-IMAGE-U7S3P5-noema-REG2,PDF-PANEL-IMAGE-U7S3P6-noema-REG2,PDF-PANEL-IMAGE-U7S3P7-noema-REG2,PDF-PANEL-IMAGE-U7S3P8-noema-REG2,plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2/P5.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-noema-REG2/P6.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-noema-REG2/P7.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-noema-REG2/P8.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2/P5.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-noema-REG2/P6.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-noema-REG2/P7.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-noema-REG2/P8.provenance.txt

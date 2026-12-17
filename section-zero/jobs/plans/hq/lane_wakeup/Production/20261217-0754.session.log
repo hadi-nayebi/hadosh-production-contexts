@@ -1,0 +1,10 @@
+session_id: prod-worker-20261217-0754-a1
+07:54:58 step 1 RUN git fetch repo muse/sz-jobs + asks seen/open/lens
+07:54:59 step 1 EXIT 0 fetch done
+07:55:09 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0754 --side ravi --run-kind production --claim
+07:55:30 step 2 EXIT 4 lane_wake output in scratch/prod0754-wake.txt
+07:56:02 step 3 RUN python build TLDR 0754 + asks open append
+07:56:02 step 3 EXIT 0 TLDR written
+07:56:02 DECIDE caught-up not mint fault: PIPELINE ravi claimable 0, candidates all noema test
+07:56:11 step 4 RUN jobcommit TLDR-P0754
+07:56:12 step 4 EXIT 0 jobcommit TLDR-P0754

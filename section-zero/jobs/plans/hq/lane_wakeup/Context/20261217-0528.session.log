@@ -1,0 +1,19 @@
+session_id: ctx-worker-20261217-0528-fbaff3df
+05:28:46 step 1 RUN git fetch repo muse/sz-jobs + read OPS-LANE-WAKEUP.md
+05:28:48 step 1 EXIT 0 fetched; type file present
+05:28:52 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0528 --side ravi --claim
+05:29:13 step 2 EXIT 0 picker output saved
+05:29:24 DECIDE lane_wake exit 5 nothing claimable; do critique pass 4 on PDF-LEGIBILITY-U6-noema-R10 per picker CRITIQUE JOB
+05:29:24 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U6-noema-R10
+05:29:31 step 3 EXIT 0 audit p3 clean CLAIMABLE
+05:29:31 step 4 RUN read instance PDF-LEGIBILITY-U6-noema-R10 + partner ravi copy objective/sources/held_on
+05:29:50 step 4 EXIT 0 same input both sides partner DONE, pdf sha matches pin, held_on empty, priority 17, v16
+05:29:50 step 5 RUN python3 plans/core/jobs/jobs.py critique PDF-LEGIBILITY-U6-noema-R10 --pass 4 --by Context --side ravi --verdict clean
+05:29:59 step 5 EXIT 34 critique pass4 clean recorded locally, ENG-critique-05295069 commit refused exit34
+05:29:59 step 6 RUN asks.py seen+open+lens --job sz-ctx-lane-tldr
+05:30:27 step 6 EXIT 0 seen/open/lens exit0 lens truth 41 repeated
+05:30:27 step 7 RUN write TLDR 20261217-0528.md + jobcommit TLDR-0528
+05:30:33 step 7 EXIT 0 TLDR written 41 ask lines; committing
+05:30:48 DECIDE jobcommit with instance refused rule21 stale pin; commit TLDR+log+asks only, critique stranded flagged F5
+05:30:48 step 8 RUN jobcommit TLDR-0528 TLDR+log+asks
+05:30:54 step 8 EXIT 0 QUEUED TLDR-0528 depth 64

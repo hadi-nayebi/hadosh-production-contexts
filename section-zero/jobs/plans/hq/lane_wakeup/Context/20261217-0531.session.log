@@ -1,0 +1,21 @@
+session_id: 035d604f-2215-466c-8bea-95b97dde9260
+05:31:55 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:31:57 step 1 EXIT 0 fresh git fetched
+05:32:08 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0531 --side ravi --claim
+05:32:27 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+05:32:32 step 2 EXIT 5 lane_wake output in scratch ctx-0531
+05:32:41 step 3 EXIT 0 asks seen/open lens=production
+05:32:41 DECIDE exit5 critique job offered; run critique pass1 PDF-RAISE10-U3-noema-R6 instead of idle
+05:32:41 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-RAISE10-U3-noema-R6
+05:32:54 step 4 EXIT 0 audit C13 shared outputs flagged
+05:32:54 step 5 RUN read instance+partner front matter objective sources held priority type_version
+05:33:02 step 5 EXIT 0 same sources both sides, shared RAISE10 outputs, HELD priority18 v9
+05:33:02 step 6 RUN check type version + source existence
+05:33:09 step 6 EXIT 0 type v9 current sources exist
+05:33:09 step 7 RUN python3 plans/core/jobs/jobs.py critique PDF-RAISE10-U3-noema-R6 --pass 1 --by Context --side ravi --verdict flagged --note ...
+05:34:10 step 7 EXIT 0 critique flagged queued ENG-critique-05331105
+05:34:10 step 8 RUN asks.py add C13 shared outputs ask
+05:34:30 step 8 EXIT 0 ask A-303 added
+05:34:30 step 9 RUN write TLDR 20261217-0531.md with asks appended
+05:34:40 step 9 EXIT 0 TLDR written stamps handoff-free none/none
+05:34:40 step 10 RUN python3 plans/context/jobcommit.py TLDR-0531 ... --files TLDR session.log asks.jsonl --author ravi
