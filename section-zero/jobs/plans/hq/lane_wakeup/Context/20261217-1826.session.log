@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261217-1826-1797550018-316460
+18:26:58 step 1 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+18:27:22 step 1 EXIT 0 fetch ok asks open 51 lens growth
+18:27:22 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1826 --side ravi --claim
+18:27:51 step 2 EXIT 0 REVIEW PDF-LEGIBILITY-U10-noema-R22 cross-review fallback
+18:27:51 step 3 RUN jobs.py run-checks PDF-LEGIBILITY-U10-noema-R22; instance head; partner lifecycle
+18:28:11 step 3 EXIT 0 run-checks 6/6 GREEN SUBMITTED partner DONE
+18:28:11 step 4 RUN sha256sum pdf; pdfinfo; pdffonts; checklist vs partner python
+18:29:09 step 4 EXIT 0 sha/pages/font/caption/partner sampled 0 wrong renders 6-7 viewed clear
+18:29:09 DECIDE cross-review evidence supports yes stamp by responder; worker does not stamp
+18:29:09 step 5 RUN write TLDR 20261217-1826.md with asks lines
+18:29:10 step 5 EXIT 0 TLDR written
+18:29:10 step 6 RUN python3 plans/context/jobcommit.py TLDR-1826 ... --files TLDR session asks --author ravi
+18:29:11 step 6 EXIT 0 jobcommit queued TLDR-1826

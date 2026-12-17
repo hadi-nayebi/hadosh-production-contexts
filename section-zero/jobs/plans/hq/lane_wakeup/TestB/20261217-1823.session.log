@@ -1,0 +1,13 @@
+session_id: 47d2efa5-1f18-4861-83de-c5fe4722f8c7
+18:23:22 step 1 RUN ls TestB lane_wakeup + date + read OPS-LANE-WAKEUP v15 + prev 1819 pair + MULTITASKING.md + plans AGENTS files
+18:24:14 step 1 EXIT 0 prev 1819 resp present, wakeup type v15 read
+18:24:25 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+18:24:27 step 2 EXIT 0 fresh head 4e48c600
+18:24:27 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1823 --side ravi --claim
+18:24:52 step 3 EXIT 0 REVIEW PDF-FRESH-CHECK-U10-noema-R21 cross-review fallback, resp-debt=2, blocked own R11
+18:24:52 step 4 RUN read instance+type+deliverables+partner; jobs.py run-checks; sample 5
+18:25:00 step 4 EXIT 0 checks GREEN 4/4 sample 5/5 correct (V1/V8/V44/P21/P24) partner DONE 0.786 diff V5/V8/V25/P21/P22/P25
+18:27:10 step 5 RUN grep SUBMITTED/IN_REVIEW + asks.py seen/open/lens --job sz-testb-lane-tldr
+18:27:46 step 5 EXIT 0 SUBMITTED 3 (this, U12-ravi-R101, legibility-U10-noema-R22) IN_REVIEW 0 asks open 61 lens communication
+18:27:46 DECIDE verdict evidence supports yes, worker does not stamp (agent stamps cross-review); partner diffs are judgment divergence, sampled verdicts correct
+18:27:46 step 6 RUN write TLDR 20261217-1823.md critique x2 + jobcommit TLDR-B1823

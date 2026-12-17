@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "ENG-critique-18285992",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-APPLY-U6-noema-R6.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-APPLY-U6-noema-R6, PDF-LEGIBILITY-U11-noema-R23",
+  "enqueued_at": 1797550141.7781017
+ },
+ {
+  "job_id": "TLDR-B1823",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1823.md",
+   "hq/lane_wakeup/TestB/20261217-1823.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB wakeup 1823 cross-review PDF-FRESH-CHECK-U10-noema-R21"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1823 asks ledger seen/open",
+  "enqueued_at": 1797550146.0578377
+ },
+ {
+  "job_id": "TLDR-1826",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1826.md",
+   "hq/lane_wakeup/Context/20261217-1826.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 82,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1826 cross-review PDF-LEGIBILITY-U10-noema-R22 evidence 6/6",
+  "enqueued_at": 1797550151.293029
+ },
+ {
+  "job_id": "MANIFESTO-1829",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/manifesto-20261217-1829__manifesto__1829.md",
+   "jobs/ctx/MANIFESTO-1829.md",
+   "manifesto/20261217-18.md"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 18:00 stars 39 A-468 D76-D78 A-507",
+  "enqueued_at": 1797550185.8694446
+ },
+ {
+  "job_id": "ENG-review-23300857",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U10-noema-R22.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U10-noema-R22",
+  "enqueued_at": 1797550209.7815297
+ }
+]

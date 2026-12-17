@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-noema-R22
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 22 unit-10 at v16, noema side: judge the v15 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG6/unit-10.pdf (sha256 67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5)
   produced by DONE PDF-ASSEMBLE-U10-ravi-REG6, this pdf_sha never legibility-judged (R15 judged the REG5 sha whose cover carried the maker score); per-panel verdicts at the v16 V43 pin (min_caption_px 9
@@ -253,23 +253,37 @@ critique:
   by: ravi-mint-pdf2
   at: '2026-12-17T22:05:50+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): input = DONE PDF-ASSEMBLE-U10-ravi-REG6 unit-10.pdf sha256 67757ff522cf + record.txt + the 6 DONE PDF-SEG-IMAGE-U10S1..S6-ravi-PROD pages.json (same pages_files the REG6 assembly consumed) + standards, git-blob pinned at fresh head a6afb32b6; fonts PatrickHand-Regular only; maker_run Production-1643 (REG6 claimer); chain_makers = REG6 maker + 6 SEG-IMAGE claimers; 22 lettered panel_ids, silent S1:P1/S3:P13/S4:P16 excluded, expected_pages 8 (pdfinfo 8); pair input_sha b482990a identical; type v16 current; round R22 unused for this type; minted_by ravi; accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): input = DONE PDF-ASSEMBLE-U10-ravi-REG6 unit-10.pdf sha256 67757ff522cf + record.txt + the 6 DONE PDF-SEG-IMAGE-U10S1..S6-ravi-PROD
+    pages.json (same pages_files the REG6 assembly consumed) + standards, git-blob pinned at fresh head a6afb32b6; fonts PatrickHand-Regular only; maker_run Production-1643 (REG6 claimer); chain_makers
+    = REG6 maker + 6 SEG-IMAGE claimers; 22 lettered panel_ids, silent S1:P1/S3:P13/S4:P16 excluded, expected_pages 8 (pdfinfo 8); pair input_sha b482990a identical; type v16 current; round R22 unused for
+    this type; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1716
   at: '2026-12-17T22:13:18+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: pair identical input_sha b482990a, source pins unit-10.pdf fd4a51a1 + record d0da1c61 + 6 SEG-IMAGE U10 pages.json exact, deps ASSEMBLE-U10-ravi-REG6 + SEG-IMAGE U10S1-S6 PROD DONE, expected_pages 8 record, 22 lettered panels, targets side-disjoint own R22 dirs, banned fonts listed, no MISSING placeholder; inputs ready'
+  note: 'pass2 noema targeted: pair identical input_sha b482990a, source pins unit-10.pdf fd4a51a1 + record d0da1c61 + 6 SEG-IMAGE U10 pages.json exact, deps ASSEMBLE-U10-ravi-REG6 + SEG-IMAGE U10S1-S6
+    PROD DONE, expected_pages 8 record, 22 lettered panels, targets side-disjoint own R22 dirs, banned fonts listed, no MISSING placeholder; inputs ready'
   side: noema
 history:
 - 2026-12-17T22:05:23+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:13:18+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1716
 - 2026-12-17T23:25:42+00:00 CLAIMABLE->CLAIMED by noema-pipeline-exec1825 (pri2 Noema star-pair copy, reader not in chain_makers)
 - 2026-12-17T23:25:42+00:00 CLAIMED->RUNNING
-- 2026-12-17T23:25:42+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U10-noema-R22/checklist.json (22/22 pass V43 caption_px 8.06 render400 PatrickHand-Regular, renders 1-8 landed, submit fail_count 0 verdict pass)
+- 2026-12-17T23:25:42+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U10-noema-R22/checklist.json (22/22 pass V43 caption_px 8.06 render400 PatrickHand-Regular, renders 1-8 landed, submit
+  fail_count 0 verdict pass)
+- 2026-12-17T23:30:08+00:00 SUBMITTED->IN_REVIEW by ravi-Context-agent
+- 2026-12-17T23:30:08+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T23:45:42+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-LEGIBILITY-U10-noema-R22/checklist.json
+reviewed_at: '2026-12-17T23:30:08+00:00'
+review_wait_minutes: 4.4
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: cross-review checks 6/6 sample 5 clear
+  at: '2026-12-17T23:30:08+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

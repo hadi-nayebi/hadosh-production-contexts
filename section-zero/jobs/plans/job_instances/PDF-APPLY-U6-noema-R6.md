@@ -160,6 +160,12 @@ critique:
   verdict: flagged
   note: 'pass 2 (noema): pair input_sha identical, no MISSING, lifecycle ESCALATED awaiting STAMP80 DONE naming feedback item; not claimable, owner stamp chain'
   side: noema
+- pass: 1
+  by: Production
+  at: '2026-12-17T23:28:58+00:00'
+  verdict: flagged
+  note: audit HELD p1 C2 deps PDF-STAMP80-U6-noema-R1 CANCELLED + PDF-APPLY-U6-noema-R5 INVALIDATED can never arrive, held_on names PDF-STAMP80-U6-noema-R10 DONE not in depends_on_instances; C32 hadi_verdict None C38 held_minutes None C43 maker_run None; v7 current, ravi R6 pair same objective/sources HELD same stale deps; remint/repair deps to R10 chain or invalidate reservoir R6
+  side: ravi
 minted_by: ravi
 held_since: '2026-12-17T21:09:53+00:00'
 held_count: 2
