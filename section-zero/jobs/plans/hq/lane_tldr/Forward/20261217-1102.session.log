@@ -1,0 +1,9 @@
+session_id: fwd1102-7b3a7345130647f7
+RUN sync muse/sz-jobs head 50cfa5731eb25a4e1ebfd1323d3823a1034dedae exit 0; diff-first targeted fetch 18 blobs vs 1057 tree all 200; critical blob-sha verify True
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v15 + lanes.noema.yaml Forward builder max_claimed 1 + previous 20261217-1057 exit 0
+RUN SZ_HEAD_SHA=50cfa573 lane_wake.py --lane Forward --worker Forward-1102 --side noema --claim exit 5 picked none critique offered
+DECIDE critique pass 3 OPS-LANE-RESPOND-ravi-R2-R; mint_critique audit exit 0 flagged C1s/C9/C17/C43
+RUN jobs.py critique OPS-LANE-RESPOND-ravi-R2-R --pass 3 --by Forward --side noema --verdict flagged exit 0 ENG-critique-16052734
+BLOCKED no CLAIMABLE side:noema builder; blocked own PDF-PANEL-IMAGE-u5p6-P3-noema-R2 + u5p7-P4-noema-R2; FETCH_HEAD gate + production holds
+SKIP claim/mint/side:ravi/resp/team post/voice note (worker layer only)
+DECIDE resp-debt escalation-only v12; unclosed pairs carried to actions for responding agent
