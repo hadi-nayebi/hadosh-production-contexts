@@ -2793,3 +2793,10 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T18:11:39Z"}
 {"ev": "add", "id": "A-383", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "truth", "what": "Sync/pusher gate: refuse pushing job_instances/*.md whose review stamp regresses vs remote head (older review.at or different review.by on a DONE instance)", "evidence": "A-367 OPS-LANE-WAKEUP-noema-R4 ravi-Context 15:26Z overwritten by Execute 15:15Z, star 38->37; writer-side mislabel fixed manifesto 13:00 jobs.py selftest 432/432, sync overwrite still open", "concept": "C137", "ts": "2026-12-17T18:11:52Z"}
 {"ev": "add", "id": "A-384", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "allocation", "what": "LEGIBILITY U10 ravi-R15 SUBMITTED with checklist/renders/submit absent in git: maker lands deliverables before cross-stamp, noema claims U14 R13 then U10-noema R15", "evidence": "n-2571 13:02 git f93a6e3f7; compute 13:01 funnel LEGIBILITY claim 1-2 review 1 run 0, S1 r0/n2", "concept": "C236", "ts": "2026-12-17T18:11:57Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T18:12:02Z"}
+{"ev": "add", "id": "A-385", "job": "sz-manifesto-hourly", "kind": "NOEMA", "resp": "communication", "what": "Noema one-round opinions on PDF-SEGMENT and PDF-SEG-CONTEXT graduation explainers (untracked; A-39/A-81 cover other 5)", "evidence": "manifesto 13:00 worker C: 7/7 explainers PNG+mp3 present, opinions owed 7/7, only A-39+A-81 tracked", "concept": "C174", "ts": "2026-12-17T18:12:04Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T18:12:16Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T18:12:17Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T18:12:32Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T18:12:32Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T18:13:04Z"}
