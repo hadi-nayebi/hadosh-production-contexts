@@ -148,8 +148,8 @@ rpaths0, rpaths1 = river_paths(False), river_paths(True)
 RSPEED = 60.0
 T0 = round(plen(rpaths0[0]['points'])/RSPEED, 2)
 river = {"id": "river", "count": RIVER_N, "color": "#f2a64a", "hot": "#ffcf7a", "size": 0.5, "streak": 0.12, "maxStreak": 4, "t0": round(LT['begin']['start'] - 30.0, 2),
-  "gain": [[0, 0], [CUT3, 0], ["@begin.How", 0.4, "inout"]],
-  "gain_why": "the river is drawn from the moment the narration asks what set all this in motion (the camera is coming down to it)",
+  "gain": [[0, 0], [CUT3, 0], ["@minds:end+0.851", 0.4, "hold"]],
+  "gain_why": "round 13 (r12 review B2: the river faded up from 0 after the cut, so the first street frame had no stream and the cut from the city's amber stream was unmatched): the river is at full strength on the first frame after the cut, so the stream is the element the two shots share",
   "near": [[0, [3, 8]]], "near_why": "the camera flies low over the river: motes within 3-8 m fade so none smears across the lens",
   "start": {"kind": "ball", "center": [X17, RIVER_Y, 0], "radius": 1, "alpha": 0},
   "phases": [
@@ -579,7 +579,10 @@ kids.append({"type": "pin", "id": "towers", "at3d": [STACK_C[0], round(STACK_C[1
 # the times come from the title page's own fall and lift (FLIP_D 6.4 m over FLIP_T 0.9 s, the compiler's inout ease): its lower edge
 # passes the hope line at +0.36 s and the 'Once upon a' line at +0.46 s on the way down, and uncovers them at +0.46 to +0.57 s on the way up
 COVER = [[0, 1], ["@team.A+0.25", 1], ["@team.A+0.45", 0, "in"], ["@lookback.Before+0.5", 0], ["@lookback.Before+0.8", 1, "out"]]
-COVER_TOP = COVER[:3] + [["@lookback.Before+0.62", 0], ["@lookback.Before+0.88", 1, "out"]]
+# round 13 (r12 review B6): the falling page's lower edge reaches the hope line at +0.35 s (frame 87.60 in the r12 strip at 30 fps), and with
+# the 'in' ease the hope was still about half visible there, so for 4 frames the cat line sat on top of the sliding title page. The hope now
+# fades over +0.10 to +0.30 s with a symmetric ease, so it is gone a frame before the edge arrives; page 1's lower lines keep COVER
+COVER_TOP = [[0, 1], ["@team.A+0.10", 1], ["@team.A+0.30", 0, "inout"], ["@lookback.Before+0.62", 0], ["@lookback.Before+0.88", 1, "out"]]
 for _n in kids:
     if _n.get("id") in ("grail", "once", "attA"):
         # the hope sits highest on the page, so the lifting page uncovers it last (r9 stills: at +0.53 s its lower edge still crossed the hope line)

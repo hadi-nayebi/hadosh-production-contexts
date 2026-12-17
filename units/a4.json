@@ -558,8 +558,9 @@
     "preset": "rise"
    },
    "out": {
-    "at": "@along:end-0.2",
-    "dur": "quick"
+    "at": "@along:end-0.3",
+    "dur": 0.6,
+    "ease": "sine"
    },
    "pinned": [
     {
@@ -580,7 +581,7 @@
     }
    ],
    "why": "S27: what the series gives the viewer, as it is said, over the river near 2017, where the design began",
-   "out_why": "round 12 (r11 review B5: the phrases were cut off by the cut at @along:end+0.3): the half-second fade ends as the cut comes, after the last phrase is said"
+   "out_why": "round 13 (r12 review B5: the round 12 half-second fade used the default accelerating exit ease, so on screen it lasted 0.15 s and still read as a cut): a 0.6 s fade on a sine ease, half gone as the last word ends and fully gone as the cut comes at @along:end+0.3"
   },
   {
    "type": "pin",
@@ -596,8 +597,9 @@
     "preset": "rise"
    },
    "out": {
-    "at": "@along:end-0.2",
-    "dur": "quick"
+    "at": "@along:end-0.3",
+    "dur": 0.6,
+    "ease": "sine"
    },
    "pinned": [
     {
@@ -618,7 +620,7 @@
     }
    ],
    "why": "S27: the second part, under the river in its middle years (writing, conversation)",
-   "out_why": "round 12 (r11 review B5: the phrases were cut off by the cut at @along:end+0.3): the half-second fade ends as the cut comes, after the last phrase is said"
+   "out_why": "round 13 (r12 review B5: the round 12 half-second fade used the default accelerating exit ease, so on screen it lasted 0.15 s and still read as a cut): a 0.6 s fade on a sine ease, half gone as the last word ends and fully gone as the cut comes at @along:end+0.3"
   },
   {
    "type": "pin",
@@ -634,8 +636,9 @@
     "preset": "rise"
    },
    "out": {
-    "at": "@along:end-0.2",
-    "dur": "quick"
+    "at": "@along:end-0.3",
+    "dur": 0.6,
+    "ease": "sine"
    },
    "pinned": [
     {
@@ -656,7 +659,7 @@
     }
    ],
    "why": "S27: the third part, over the river near today, as the city's rooms brighten",
-   "out_why": "round 12 (r11 review B5: the phrases were cut off by the cut at @along:end+0.3): the half-second fade ends as the cut comes, after the last phrase is said"
+   "out_why": "round 13 (r12 review B5: the round 12 half-second fade used the default accelerating exit ease, so on screen it lasted 0.15 s and still read as a cut): a 0.6 s fade on a sine ease, half gone as the last word ends and fully gone as the cut comes at @along:end+0.3"
   },
   {
    "type": "text",

@@ -258,26 +258,41 @@ for _k in range(1, _n + 1):
     _dir = [(math.sin((1-_e)*_w)*_d0[i] + math.sin(_e*_w)*_d1[i])/math.sin(_w) for i in range(3)]
     _pp = _P(_tt); _dist = max(8.0, dist(_pp, T(3)))
     key(tgt, "@lang:end+%.3f" % (FLY0 + _tt - _t0), add(_pp, mul(_dir, _dist)) if _k < _n else CUt, "linear")
-key(pos, "@stream.work:end+0.2", CUp, "sine"); key(tgt, "@stream.work:end+0.2", CUt, "sine")   # round 9 (r8 B2): held still while both S15 captions are read (they leave at If-0.3)
+if __import__("os").environ.get("CR_A", "@stream.stream:end+0.3") == "@stream.work:end+0.2": key(pos, "@stream.work:end+0.2", CUp, "sine"); key(tgt, "@stream.work:end+0.2", CUt, "sine")   # round 9 (r8 B2): held still while both S15 captions are read (they leave at If-0.3)
 # round 12 (r11 review B1: the round 11 crane stayed near roof height while it travelled, so it passed 20 m from a 270 m tower at 67.5 s and a
 # tower clipped into the frame on 'hands'; it also moved while both captions were read). Now one move that rises first and travels second:
 # the height climbs (in its logarithm) mostly in the first half, above the tallest roofs (276 m) before most of the sideways travel, and the
 # travel comes late, when the roofs are far below and pass slowly. Its speed follows one smooth bell (a beta curve, a 1.2 / b 2.5): a gentle
 # start from the held frame, a peak early, then a long slow landing, so the camera is all but still when 'hands' is said and stops 1.55 s
 # later; it holds still through 'the reach of our minds' until both captions leave. Keyed every other frame.
-_ta, _tb = camsim.resolve("@stream.work:end+0.2"), camsim.resolve("@minds.reach-0.1"); _m = int(round((_tb - _ta)*15))
-_N = 2000; _v = [((i + 0.5)/_N)**1.5*(1 - (i + 0.5)/_N)**2.2 for i in range(_N)]; _cum = [0.0]
+# round 13 (r12 review B1: the round 12 crane was still the fastest move in the film, 13.8 per frame at 65.4 s, because its 500 m climb and
+# 40-degree turn were packed into 5.3 s with the speed peak early). It now starts 0.3 s after 'one stream' is said, inside the held caption frame
+# (the captions sit at the frame's top left and the move starts from rest), so it has 6.4 s; its speed is one symmetric bell (beta 2 / 2) and
+# the climb is less front-loaded (height exponent 2.4, travel 2.0). Measured on the ground-grid flow proxy: peak 9.9 per frame (was 13.9),
+# nearest building 66 m (round 11: 20 m); stills every 0.4 s show no building near the lens and the stream in or at the edge of the frame
+# throughout. The CR_* environment knobs exist only to measure variants; the defaults are the decision.
+import os as _os
+_A = _os.environ.get("CR_A", "@stream.stream:end+0.3"); _B = _os.environ.get("CR_B", "@minds.reach-0.1")
+_al, _be = float(_os.environ.get("CR_AL", "2")), float(_os.environ.get("CR_BE", "2"))
+_eh, _ex = float(_os.environ.get("CR_QH", "2.4")), float(_os.environ.get("CR_QX", "2.0")); _TG = _os.environ.get("CR_TG", "old")
+_ta, _tb = camsim.resolve(_A), camsim.resolve(_B); _m = int(round((_tb - _ta)*15))
+if _A != "@stream.work:end+0.2": key(pos, _A, CUp, "sine"); key(tgt, _A, CUt, "sine")
+_N = 2000; _v = [((i + 0.5)/_N)**_al*(1 - (i + 0.5)/_N)**_be for i in range(_N)]; _cum = [0.0]
 for _x in _v: _cum.append(_cum[-1] + _x)
 _P = lambda s: _cum[int(round(s*_N))]/_cum[-1]
 _d0 = norm(sub(CUt, CUp)); _d1 = norm(sub(WIDEt, WIDEp)); _w = math.acos(sum(_d0[i]*_d1[i] for i in range(3)))
 for _k in range(1, _m + 1):
-    _u = _P(_k/_m); _qh = 1 - (1 - _u)**3.2; _qx = _u**2.4
+    _u = _P(_k/_m); _qh = 1 - (1 - _u)**_eh; _qx = _u**_ex
     _h = CUp[1]*(WIDEp[1]/CUp[1])**_qh
     _p = [CUp[0] + (WIDEp[0] - CUp[0])*_qx, _h, CUp[2] + (WIDEp[2] - CUp[2])*_qx]
-    _dir = [(math.sin((1-_u)*_w)*_d0[i] + math.sin(_u*_w)*_d1[i])/math.sin(_w) for i in range(3)]
-    _lbl = "@stream.work:end+%.3f" % (0.2 + (_tb - _ta)*_k/_m)
+    _lbl = "%s+%.3f" % (_A, (_tb - _ta)*_k/_m) if "+" not in _A else "%s+%.3f" % (_A.split("+")[0], float(_A.split("+")[1]) + (_tb - _ta)*_k/_m)
+    if _TG == "ground":
+        _g = [CUt[0] + (WIDEt[0] - CUt[0])*_u, CUt[1] + (WIDEt[1] - CUt[1])*_u, CUt[2] + (WIDEt[2] - CUt[2])*_u]
+    else:
+        _dir = [(math.sin((1-_u)*_w)*_d0[i] + math.sin(_u*_w)*_d1[i])/math.sin(_w) for i in range(3)]
+        _g = add(_p, mul(_dir, 500 + (dist(WIDEp, WIDEt) - 500)*_qx))
     key(pos, _lbl, _p if _k < _m else WIDEp, "linear")
-    key(tgt, _lbl, add(_p, mul(_dir, 500 + (dist(WIDEp, WIDEt) - 500)*_qx)) if _k < _m else WIDEt, "linear")
+    key(tgt, _lbl, _g if _k < _m else WIDEt, "linear")
 key(pos, "@minds.minds:end+0.3", WIDEp, "linear"); key(tgt, "@minds.minds:end+0.3", WIDEt, "linear")
 cam['why'] = cam['why'] + (" Act 2: it tilts down from the month as the streams fall, cuts late in the paragraph break to 22 m from the block of four windows as the streams fall into the frame beside them, and comes in to it, "
   "holds still while the four jobs are written one after another, pulls up and back while electricity lights the rooms around the street and the old factory district, "
