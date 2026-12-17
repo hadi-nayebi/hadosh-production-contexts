@@ -1,0 +1,15 @@
+session_id: fwd0443-4f0356547b7c40c38df0c76594326970
+RUN sync head/tree via gh_push.call API exit 0 head c5d2934799b797c5074a45fc14eee484978fa18d entries 38041 truncated false fetch_changed 43 rate remaining 4395
+RUN read fresh OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN resp-debt recompute from tree names exit 0 lane_wakeup 0436+TEST-R2 lane_tldr 3 xreview
+RUN SZ_HEAD_SHA=c5d2934799b797c5074a45fc14eee484978fa18d lane_wake.py --lane Forward --worker Forward-0443 --side noema --claim exit 0 assigned REVIEW-DEADLINE fallback PDF-SEGMENT-U14-ravi-REG8, RD-Forward-09442014
+RUN targeted fetch 3 review files (segments.json, submit note, unit-14 compartment) exit 0
+RUN deliverable check1 pdf_segment_check.py exit 0 PASS
+RUN deliverable check2 transcript hash+jq exit 0 true
+RUN deliverable check3 asset_checks note+record-eq exit 0 OK
+RUN partner PDF-SEGMENT-U14-noema-REG8 front matter HELD, no segments at head exit 0
+DECIDE verdict yes recommended: boundaries S1-S4 coherent scenes, P5 consolidation one thing, sampled claims 5/5; worker does not stamp, responder stamps
+DECIDE report in lane_wakeup/Forward per fresh v15, resp debt escalation-only not pick block
+UNCLEAR whether TEST-OPS-LANE-WAKEUP-noema-R2 is owed a resp
+SKIP minting (lane never mints), side:ravi builder pick, claim/stamp, team/HQ/inbox/dashboard, voice note, self-review
+RUN OPS-LANE-WAKEUP v15 deliverable0 tldr-shape check exit 0; deliverable1 instance check exit 1 expected for deadline-fallback review (claimed_by TestB-0407, worker must not claim/stamp)
