@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "TLDR-2132a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pipeline.py",
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1348.lock",
+   "hq/inbox_ravi/r-1348.md",
+   "plan/HOURLY_RATES.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 85,
+  "lines_removed": 33,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "pipeline enumeration n-2342 fix+regen, r-1348 A-78 accept",
+  "enqueued_at": 1797474972.3813233
+ },
+ {
+  "job_id": "SWEEP-2137",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1347.md",
+   "hq/lane_tldr/Context/20261216-2133.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

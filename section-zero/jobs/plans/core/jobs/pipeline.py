@@ -246,9 +246,21 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
             out.append(f"- {t} v{max(_vs) if _vs else '?'} stars {stars}/5"
                        + (f" post-star versions {j['versions_since_last_star']}" if j.get("versions_since_last_star") else "")
                        + " | " + (", ".join(f"{k} {v}" for k, v in sorted(c.items())) or "no instances"))
-            for i in sorted(live, key=lambda x: x.get("instance_id", "")):
-                if i.get("lifecycle") in ("CLAIMABLE", "SUBMITTED", "HELD", "CLAIMED", "RUNNING", "ESCALATED"):
-                    out.append(f"  - {i.get('instance_id')} {i.get('lifecycle')}"
+            # named rows cover ALL kinds: graduated types' test-kind
+            # calibration rounds (PANEL u4p2-P2 SUBMITTED, u5p7-P4
+            # IN_REVIEW) were awaiting review yet invisible (n-2342)
+            for i in sorted(by_type.get(t, []), key=lambda x: x.get("instance_id", "")):
+                # n-2342: IN_REVIEW/SEALED/BLOCKED were counted but never
+                # named, so oldest-first drain could not be executed from
+                # this board. Name every non-terminal instance + since
+                # (last history transition into its current lifecycle).
+                if i.get("lifecycle") not in ("DONE", "INVALIDATED", "REJECTED", "KILLED"):
+                    since = ""
+                    for h in reversed(i.get("history") or []):
+                        m = re.match(r"(\S+)\s+\S+->(\S+)", str(h))
+                        if m and m.group(2) == i.get("lifecycle"):
+                            since = f" since {m.group(1)}"; break
+                    out.append(f"  - {i.get('instance_id')} {i.get('lifecycle')}{since}"
                                + (f" held_on {i['held_on']}" if i.get("held_on") else ""))
     # a type in its first star round has test instances before any ledger row
     # exists (PDF-ASSEMBLE R1 was invisible here); testing = ledger rows not
@@ -536,6 +548,11 @@ def main(argv):
         assert "## TESTING" in s and "- A v5 stars 2/5" in s and "A-1 CLAIMABLE" in s  # queueR294 ledger-lag plant: catalog v5 > ledger v3
         assert "- B v2 stars 5/5" in s and "- C (asset/?)" in s and "Claimable now 2" in s
         assert "- D v7 stars 0/5" in s and "D-1 CLAIMABLE" in s  # first-round type, no ledger row yet
+        # n-2342 plant: IN_REVIEW counted but unnamed hid the drain queue
+        s_ir = render([{"type_id": "A", "instance_id": "A-9", "lifecycle": "IN_REVIEW",
+                        "side": "ravi", "history": ["2026-12-17T01:01:30+00:00 SUBMITTED->IN_REVIEW side stamp"]}],
+                      led, cat, now="T")
+        assert "A-9 IN_REVIEW since 2026-12-17T01:01:30+00:00" in s_ir, s_ir
         assert s.count("# PIPELINE") == 1 and s.count("## GRADUATED") == 1
         import tempfile
         with tempfile.TemporaryDirectory() as td:
