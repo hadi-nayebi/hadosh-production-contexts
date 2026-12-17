@@ -472,6 +472,15 @@ def audit(iid, fm, cache, tv):
     if ev and v and ev != v and fm.get("run_kind") == "test" and lc in OPEN:
         f.append(("C12", f"embedded version {ev} != type_version {v}",
                   "invalidate; remint so embedded snapshot matches pin (A-282)"))
+    # C14 test output is never accepted into production (Hadi 2026-12-16 23:41,
+    # reservoir fills carry accept_output: false; queueR401): audit never read
+    # the field, so a test round minted/cloned with accept_output true audited
+    # clean and pass-2 critics checked it by hand every time. Explicit true
+    # only — absent/false is the normal test shape, production may accept.
+    if fm.get("run_kind") == "test" and lc in OPEN and \
+            str(fm.get("accept_output")).strip().lower() in ("true", "yes", "1"):
+        f.append(("C14", "test round carries accept_output true (test output must not enter production)",
+                  "set accept_output false both copies; re-mint owed work as production after graduation"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -702,6 +711,17 @@ def selftest():
     a = audit("PDF-ASSEMBLE-U6-ravi-REG5", _d,
               {"PDF-SEG-DRAFT-U6-ravi-REG5": {"lifecycle": "DONE"}}, {"PDF-ASSEMBLE": 14})
     chk("C2 done producer clean", not any(c == "C2" for c, *_ in a))
+    # C14 plants: test round must not accept output into production (queueR401)
+    _a = {"type_id": "PDF-FRESH-CHECK", "lifecycle": "PENDING", "run_kind": "test",
+          "type_version": 12, "objective": "x" * 50}
+    a = audit("F-ravi-R1", dict(_a, accept_output=True), {}, {"PDF-FRESH-CHECK": 12})
+    chk("C14 test accept_output true flagged", any(c == "C14" for c, *_ in a))
+    a = audit("F-ravi-R1", dict(_a, accept_output="true"), {}, {"PDF-FRESH-CHECK": 12})
+    chk("C14 test accept_output string true flagged", any(c == "C14" for c, *_ in a))
+    a = audit("F-ravi-R1", dict(_a, accept_output=False), {}, {"PDF-FRESH-CHECK": 12})
+    chk("C14 test accept_output false clean", not any(c == "C14" for c, *_ in a))
+    a = audit("F-ravi-R1", dict(_a, run_kind="production", accept_output=True), {}, {"PDF-FRESH-CHECK": 12})
+    chk("C14 production accept_output true clean", not any(c == "C14" for c, *_ in a))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
