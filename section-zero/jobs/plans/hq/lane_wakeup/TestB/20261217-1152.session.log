@@ -1,0 +1,16 @@
+session_id: testb-worker-20261217-1152
+11:52:44 step 1 RUN cd ~/workspace/section-zero/polish && mkdir -p plans/hq/lane_wakeup/TestB && ls plans/job_types/ops/OPS-LANE-WAKEUP.md
+11:52:44 step 1 EXIT 0 type file exists, stamp 20261217-1152
+11:52:47 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; git fetch repo
+11:52:51 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read; fetch head 51b8598fb3 (gc shallow.lock warning)
+11:52:51 step 3 RUN asks seen/open/lens; ls previous TestB
+11:52:54 step 3 EXIT 0 asks seen/open many REPEATED, lens truth, prev 1149 resp exists
+11:52:54 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1152 --side ravi --claim
+11:53:22 step 4 EXIT 4 NONE claimable, resp-debt=2 oldest 20261216-1552, mint-on-empty backlog freeze
+11:53:22 step 5 RUN grep lifecycle SKIPPED ravi instances
+11:53:25 step 5 EXIT 0 2/3 ravi SKIPPED labelled SUBMITTED are IN_REVIEW (A-356 repeat); 1552 not in lane_wakeup
+11:53:34 step 6 RUN write TLDR 20261217-1152.md from asks open ages
+11:53:40 step 6 EXIT 0 TLDR written, 73 open asks on warn line
+11:53:40 step 7 RUN grep -c RUN session log; jobcommit TLDR-B1152
+11:53:43 step 7 EXIT 0 RUN count 7 corrected in TLDR
+11:53:43 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1152 picked-none --files plans/hq/lane_wakeup/TestB/20261217-1152.md plans/hq/lane_wakeup/TestB/20261217-1152.session.log --author ravi
