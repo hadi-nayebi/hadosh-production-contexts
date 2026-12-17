@@ -1,0 +1,13 @@
+session_id: learning-0757-worker-32d39a7c
+RUN sync merge_sync.py head 32d39a7c48333457f86a19ac57e698b14817e0f6 merged_from_local 130 priority_fetch 7 rest 49 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Learning=condenser exit 0
+RUN read previous TLDR 20261217-0747 resp absent debt=1 exit 0
+RUN lane_wake.py --lane Learning --worker Learning-0757 --side noema --claim exit 0 fallback REVIEW PDF-LEGIBILITY-U3-noema-CAL8 assigned, no condenser pick
+RUN jobs.py run-checks PDF-LEGIBILITY-U3-noema-CAL8 CHECKS GREEN 6/6 exit 0
+RUN tree census instances 729 condense 0 liaison 0 today TLDR 20 unanswered 0747 exit 0
+RUN sha256sum unit-03-APPROVED-v5.pdf 550d38bd matches checklist pdf_sha exit 0
+DECIDE picked none honest shape, fallback audited not claimed, worker does not stamp
+DECIDE verdict evidence YES routed to responder, fifth consecutive assignment named as recurrence
+DECIDE no mint by this lane, stars before backlog
+BLOCKED condenser queue empty 64th consecutive wake, genesis mint or park+stop-cron owed by lead/main
+SKIP stamp (responder layer), team/HQ/inbox/dashboard, voice note (agent layer)
