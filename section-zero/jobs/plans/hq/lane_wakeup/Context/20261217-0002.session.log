@@ -1,0 +1,34 @@
+session_id: ctx-worker-20261217-0002-1797483756
+00:02:42 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+00:02:42 step 1 EXIT 0 type file read
+00:02:50 step 2 RUN git fetch repo muse/sz-jobs; ls previous Context wakeup files; asks seen/open/lens
+00:02:52 step 2 EXIT 0 fetch+prev+asks done
+00:02:58 step 3 RUN cat previous 2355 wakeup+resp head
+00:02:58 step 3 EXIT 0 previous pair read
+00:03:05 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0002 --side ravi --claim
+00:03:34 step 4 EXIT 0 lane_wake claim output in scratch/ctx-0002-lane_wake.txt
+00:03:41 step 5 RUN head/grep lane_wake output
+00:03:41 step 5 EXIT 0 picked instance identified from head
+00:03:49 step 6 RUN read history 6 files + instance
+00:03:49 step 6 EXIT 0 history+instance read
+00:03:57 step 7 RUN grep instance fills/deliverables + transcript + source shas
+00:03:57 step 7 EXIT 0 instance fills and transcript read
+00:04:04 step 8 RUN sed deliverables + previous unit segments granularity + existing U6 segmentations list
+00:04:13 step 8 EXIT 0 deliverables read
+00:04:27 step 9 RUN cat passed U13 segments.json shape
+00:04:28 step 9 EXIT 0 schema example read
+00:04:28 DECIDE 5 segments S1 B057-058 limit/question, S2 B059-060 choose different three, S3 B061 sort examples, S4 B062-063 house step to origin, S5 B064-065 house idea/cluster; one panel per beat, B061 one grouping picture
+00:04:38 step 10 RUN write segments.json + submit note via python
+00:04:38 step 10 EXIT 0 segments+note written
+00:04:48 step 11 RUN deliverable checks 1-3 verbatim
+00:04:49 step 11 EXIT 0 checks run (exits in output)
+00:05:00 step 12 RUN jobs.py --help seal usage
+00:05:00 step 12 EXIT 0 seal usage read
+00:05:05 step 13 RUN jobs.py seal PDF-SEGMENT-U6-ravi-REG2 --output segments.json
+00:05:05 step 13 EXIT 0 seal
+00:05:48 step 14 RUN write TLDR 20261217-0002.md
+00:05:48 step 14 EXIT 0 TLDR written
+00:05:56 step 15 RUN jobcommit TLDR-0002 instance+segments+note+TLDR+log
+00:05:56 step 15 EXIT 0 jobcommit queued TLDR-0002
+00:06:04 step 16 RUN verify lifecycle SUBMITTED claimed_by Context-0002 + files present
+00:06:04 step 16 EXIT 0 verified SUBMITTED

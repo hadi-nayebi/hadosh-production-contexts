@@ -1,0 +1,41 @@
+session_id: prod2359-20261216-worker-a1
+23:59:28 step 1 RUN date; ls OPS-LANE-WAKEUP.md ASK_CONTRACT.md; mkdir -p lane_wakeup/Production scratch
+23:59:28 step 1 EXIT 0 stamp 20261216-2359 EST, files present
+23:59:35 step 2 RUN read OPS-LANE-WAKEUP.md v14 + bounded_agent_jobs SKILL.md + plans/AGENTS.md + job_types/AGENTS.md
+23:59:40 step 2 EXIT 0 worker layer: pick/execute/seal/commit/report only; resp-debt escalates, never blocks pick
+23:59:45 step 3 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20
+23:59:45 step 3 EXIT 0 previous 2353 report+resp present, no resp debt visible locally
+23:59:50 step 4 RUN cat 20261216-2353.md + -resp.md
+23:59:50 step 4 EXIT 0 prev picked PDF-SEG-CONTEXT-U10S1-ravi-REG2 test regression, resp accept IN_REVIEW, lesson none
+00:00:00 step 5 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+00:00:05 step 5 EXIT 0 FETCH_HEAD 445e652fabe5 fresh, gc.log+shallow.lock fatal again A-122 [L:engine]
+00:00:05 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr; lens --job sz-prod-lane-tldr --next
+00:00:10 step 6 EXIT 0 seen/open/lens exit 0; 9 open asks all REPEATED (A-49 A-54 A-86 A-96 A-111 A-122 A-123 A-125 A-135); lens communication
+00:00:10 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2359 --side ravi --run-kind production --claim
+00:00:41 step 7 EXIT 0 CLAIMED PDF-ASSEMBLE-U11-ravi-REG2 PDF-ASSEMBLE@v13 test regression accept_output false; claim-commit queued CLAIM-Production-2359; kill 05:20:40Z; unlocked 6; skips: noema-side + ASSEMBLE PROD v13 unproven
+00:01:00 step 8 RUN read history 6 files + instance front matter (head)
+00:01:10 step 8 EXIT 0 history read; U13 R6 both passed 8/8; _later page-order parked; prev wakes test-on-Production A-135
+00:01:15 step 9 RUN python alignment+source check: segments vs pages panel_ids/scene ids; git hash-object sources vs pins
+00:01:30 step 9 EXIT 0 alignment exact S1-S6/P1-P14, all 8 source pins match hash-object; scene ids = segment ids S1..S6
+00:01:35 step 10 RUN inspect U13 R6 record/pdf text/fonts + pdf_checks assembled/scene-lines source
+00:01:40 step 10 EXIT 0 matplotlib pattern, page1 score/changes/gaps+scene lines, 2x2 panels, DejaVuSans emb+sub
+00:02:00 step 11 RUN python3 ~/workspace/scratch/prod2359/assemble_u11.py (matplotlib, image_sha asserted per panel, lettering verbatim sans **, page1 pinned score)
+00:02:15 step 11 EXIT 0 unit-11.pdf sha256 65eb160ee3ceaad4816ad57da2a74fa46390c3ef33a575cd8d0d375f2bb09538, 14 panels image_sha all match
+00:02:15 step 12 RUN pdftoppm -png -r 60 -f 1 -l 2 unit-11.pdf scratch/prod2359/pg; pdftotext head; pdffonts
+00:02:30 step 12 EXIT 0 looked: p1 score 72.0 held<=79 changes/gaps scene S1-S6; p2 P1-P4 upright captions legible, no blank/dup page; 5 pages letter, DejaVuSans emb+sub
+00:02:30 step 13 RUN write record.txt (pdf_sha, segment_ids, panel_count, expected_pages, score_source exact fill) + panel-map --emit + submit note
+00:02:45 step 13 EXIT 0 record.txt written, panel-map --emit PASS P1-P14, submit note written
+00:02:45 step 14 RUN 8 deliverable checks verbatim from instance front matter
+00:03:00 step 14 EXIT 0 checks 8/8 exit 0 (pdf sha_record segment_coverage scene_lines panel_map hq_note score_source caption_font)
+00:03:00 step 15 RUN python3 plans/core/jobs/jobs.py --help | head -30
+00:03:35 step 15 EXIT 0 jobs.py seal <instance> --output <path>
+00:03:35 step 16 RUN python3 plans/core/jobs/jobs.py seal PDF-ASSEMBLE-U11-ravi-REG2 --output plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/unit-11.pdf
+00:03:45 step 16 EXIT 0 sealed SUBMITTED done_at 05:03:41Z own 3.0 min
+00:03:45 step 17 RUN grep glossary PDF-ASSEMBLE concept; asks.py open to scratch for TLDR
+00:04:00 step 17 EXIT 0 glossary PDF-ASSEMBLE=C316; 9 open asks saved
+00:04:00 step 18 RUN asks.py add panel_map not pre-created at mint (C316)
+00:04:10 DECIDE assemble with matplotlib 2x2 + typed lettering captions per U13 R6 pattern, pinned score verbatim, panel_map only via checker --emit
+00:04:10 step 18 EXIT 0 ask A-140 added
+00:04:15 step 19 RUN generate TLDR 20261216-2359.md from asks.py open + counts
+00:04:40 step 19 EXIT 0 TLDR written, 10 ask lines + lens communication
+00:04:40 step 20 RUN python3 plans/context/jobcommit.py TLDR-P2359 "Production 2359 PDF-ASSEMBLE-U11-ravi-REG2 assembled sealed SUBMITTED checks 8/8" --files instance pdf record panel_map submit TLDR session-log asks.jsonl --author ravi

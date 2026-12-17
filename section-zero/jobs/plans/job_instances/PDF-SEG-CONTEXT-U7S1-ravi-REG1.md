@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S1-ravi-REG1
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round (Hadi 2026-12-16 23:38-23:42, graduated type re-tested): run_kind test, earns no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL
   reopens the type (proposal to Noema, not settled). PDF-SEG-CONTEXT v12 context pack unit-07 S1 from DONE PDF-SEGMENT-U7-ravi-R4. Owed work: unit-07 S1 (B066,B067) has no production context pack - only
@@ -105,8 +105,8 @@ redo_of: ''
 deadline: ''
 claimed_by: TestB-0001
 claimed_at: '2026-12-17T05:01:50+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T05:03:39+00:00'
+own_minutes: 1.8
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -129,9 +129,44 @@ history:
 - 2026-12-17T04:52:58+00:00 PLANNED->PENDING minted
 - 2026-12-17T04:54:16+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T05:01:50+00:00 CLAIMABLE->CLAIMED by TestB-0001
+- 2026-12-17T05:03:39+00:00 CLAIMED->RUNNING
+- 2026-12-17T05:03:39+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U7S1-ravi-REG1/context_pack.md
+- 2026-12-17T05:05:46+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- '2026-12-17T05:37:59+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-17T05:03:39+00:00, age 34m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T05:38:02+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T05:21:50+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U7S1-ravi-REG1/context_pack.md
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 2/2, context pack 13 cited claims
+  at: '2026-12-17T05:05:46+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-17T05:05:46+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: check-review
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T05:03:39+00:00, age 34m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T05:37:59+00:00'
+reassign_check_evidence:
+- check context_pack exit 0
+- check hq_note exit 0
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U7S1-ravi-REG1/context_pack.md 73db406514d7ef017c4a623b29b11cd8596738d9f3f86d473bc6d6b724f42e42
+- sha256 plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U7S1-ravi-REG1-submit.md dc5633c9231669c4b498a03689b913ba2f624c71553b7f8a50626f794a10dacc
+- sha256 plans/job_instances/PDF-SEG-CONTEXT-U7S1-ravi-REG1/context_pack.md 73db406514d7ef017c4a623b29b11cd8596738d9f3f86d473bc6d6b724f42e42
+reviewed_at: '2026-12-17T05:38:02+00:00'
+review_wait_minutes: 34.4
+review:
+  by: check-review
+  verdict: 'yes'
+  evidence: 'check-review after review-deadline reassignment from noema-cross-review (age 34m > 30m): deliverable checks rerun verbatim green + output hashes recomputed; check context_pack exit 0; check
+    hq_note exit 0; sha256 plans/job_instances/PDF-SEG-CONTEXT-U7S1-ravi-REG1/context_pack.md 73db406514d7ef017c4a623b29b11cd8596738d9f3f86d473bc6d6b724f42e42; sha256 plans/hq/inbox_ravi/PDF-SEG-CONTEXT-U7S1-ravi-REG1-submit.md
+    dc5633c9231669c4b498a03689b913ba2f624c71553b7f8a50626f794a10dacc; sha256 plans/job_instances/PDF-SEG-CONTEXT-U7S1-ravi-REG1/context_pack.md 73db406514d7ef017c4a623b29b11cd8596738d9f3f86d473bc6d6b724f42e42'
+  at: '2026-12-17T05:38:02+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

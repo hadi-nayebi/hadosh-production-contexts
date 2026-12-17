@@ -356,3 +356,21 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "create this production site so that as soon as we start to make changes they get picked up by the production lane and fixed up and lined up and nothing is blocked" 23:32 (r-1419)
   - where: PDF feedback intake type (feedback->mint) + lane routing; glossary gaps in that machinery in focus
   - prove: `a Hadi PDF description mints a change job within one wake, claimed by the right lane, no blocked queue; intake type graduated both sides`
+
+## MINT ALL / NO WAITING (23:38-00:35)
+- **R-76** Mint all PDF-system test rounds now, graduated included, dependency order, real owed inputs, varied objectives; test outputs not accepted until graduation; first two rounds both sides within ~1h, then pickup/review/cross-review backlogs cleared in order
+  - Hadi: "including the graduated ones... define minted jobs for them to be tested all of them" 23:40 (r-1425); "mint them in the dependency order" 23:50 (r-1433)
+  - where: job_instances test mints for all 14 PDF-system types both sides; plan/PIPELINE.md
+  - prove: `every PDF-system type has R1+R2 minted both sides in fresh git, upstream priority first, real inputs; no test output consumed pre-graduation`
+- **R-77** A mint is not done until it lands in shared git; no local-only minted jobs, no uncommitted ready-flips; root cause prevented in code, not explained
+  - Hadi: "why the fuck that worker didn't push it for half an hour... understand why... and prevent it" 00:05 (r-1445); "Why the fuck your copy stay in your fucking repo" 00:07 (r-1448)
+  - where: mint auto-commit per file + unlanded >10min red check; pusher
+  - prove: `minted instance visible in fresh git within minutes; planted unlanded job trips the check`
+- **R-78** No idle waiting: with a deep ready pool both sides work in parallel and flip; waiting is removed, never reported as a cause
+  - Hadi: "if you have 100 minted jobs you just do work on them and it never you need to wait because in that 100 that you are busy the other side also does its own. And then you flip around. Why the fuck you have to stay idle" 00:13 (r-1456)
+  - where: mint-ahead depth per lane; plan/PIPELINE.md claimable-ahead lines
+  - prove: `claimable-ahead >0 every lane; no lane wake picks none while owed rounds exist`
+- **R-79** Sharing with Noema is never a wait: objectively correct unblocking changes are built and landed same turn, shared with open question, reverted only on evidence
+  - Hadi: "Stop making me the bottleneck If it is objectively correct you do it stop asking it" 00:33 (r-1462)
+  - where: AGENTS standing rule; DESIGN_LOG; inbox notes
+  - prove: `no report says a fix waits for Noema/Hadi view when objectively correct; landed commit + shared note same turn`

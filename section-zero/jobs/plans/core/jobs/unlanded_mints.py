@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""unlanded_mints.py — local job instances older than N minutes that are not on muse/sz-jobs.
+
+MINT-0005 (Hadi 2026-12-17 00:05 root cause): a mint worker wrote ~28
+instances from 23:31 and committed none until 00:02, so lanes saw nothing
+for ~30 min. jobs.py mint now queues its own commit; this gate catches any
+instance written by another path (hand edit, older minter, failed queue).
+
+Reads the EXISTING FETCH_HEAD of the local mirror (never fetches: the sprint
+fetches; this stays off the GitHub budget). Compares by file name.
+
+  python3 plans/core/jobs/unlanded_mints.py [--minutes 10] [--repo DIR] [--inst DIR]
+  python3 plans/core/jobs/unlanded_mints.py --selftest
+exit 0 = none unlanded, 1 = unlanded listed, 2 = cannot read FETCH_HEAD.
+"""
+import os, sys, time, subprocess, tempfile, shutil, argparse
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PLANS = os.path.normpath(os.path.join(HERE, "..", ".."))
+REPO = os.path.expanduser("~/workspace/section-zero/repo")
+TREE = "section-zero/jobs/plans/job_instances/"
+
+
+def remote_names(repo, tree=TREE):
+    r = subprocess.run(["git", "-C", repo, "ls-tree", "--name-only", "FETCH_HEAD", tree],
+                       capture_output=True, text=True)
+    if r.returncode:
+        return None
+    return {os.path.basename(l) for l in r.stdout.splitlines() if l.strip()}
+
+
+def fetch_head_age_min(repo):
+    p = os.path.join(repo, ".git", "FETCH_HEAD")
+    return (time.time() - os.path.getmtime(p)) / 60 if os.path.exists(p) else None
+
+
+def unlanded(inst, names, minutes, now=None):
+    now = now or time.time(); out = []
+    for f in sorted(os.listdir(inst)):
+        if not f.endswith(".md"):
+            continue
+        age = (now - os.path.getmtime(os.path.join(inst, f))) / 60
+        if age >= minutes and f not in names:
+            out.append((f[:-3], round(age)))
+    return out
+
+
+def selftest():
+    ok = 0; d = tempfile.mkdtemp()
+    try:
+        repo = os.path.join(d, "repo"); inst = os.path.join(d, "inst"); os.makedirs(inst)
+        subprocess.run(["git", "init", "-q", repo], check=True)
+        os.makedirs(os.path.join(repo, TREE))
+        open(os.path.join(repo, TREE, "LANDED-1.md"), "w").write("x")
+        env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+        subprocess.run(["git", "-C", repo, "add", "-A"], check=True)
+        subprocess.run(["git", "-C", repo, "commit", "-qm", "t"], check=True, env=env)
+        sha = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        open(os.path.join(repo, ".git", "FETCH_HEAD"), "w").write(f"{sha}\t\tbranch 'x'\n")
+        names = remote_names(repo); assert names == {"LANDED-1.md"}, names; ok += 1
+        old = time.time() - 30 * 60
+        for n in ("LANDED-1", "LOCAL-OLD", "LOCAL-NEW"):
+            open(os.path.join(inst, n + ".md"), "w").write("x")
+        os.utime(os.path.join(inst, "LANDED-1.md"), (old, old))
+        os.utime(os.path.join(inst, "LOCAL-OLD.md"), (old, old))
+        os.makedirs(os.path.join(inst, "LOCAL-OLD.files"))          # sidecar dirs ignored
+        u = unlanded(inst, names, 10)
+        assert [x[0] for x in u] == ["LOCAL-OLD"], u; ok += 1     # planted unlanded caught, landed + fresh skipped
+        assert unlanded(inst, names | {"LOCAL-OLD.md"}, 10) == []; ok += 1
+        assert remote_names(os.path.join(d, "nope")) is None; ok += 1  # unreadable -> None -> exit 2
+    finally:
+        shutil.rmtree(d)
+    print(f"selftest PASS {ok}/{ok}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--minutes", type=float, default=10)
+    ap.add_argument("--repo", default=REPO)
+    ap.add_argument("--inst", default=os.path.join(PLANS, "job_instances"))
+    ap.add_argument("--selftest", action="store_true")
+    a = ap.parse_args()
+    if a.selftest:
+        return selftest()
+    names = remote_names(a.repo)
+    if names is None:
+        print(f"UNLANDED-MINTS cannot read FETCH_HEAD in {a.repo}"); sys.exit(2)
+    age = fetch_head_age_min(a.repo)
+    u = unlanded(a.inst, names, a.minutes)
+    print(f"FETCH_HEAD age {age:.0f}m" if age is not None else "FETCH_HEAD age ?")
+    for iid, m in u:
+        print(f"UNLANDED {iid} local {m}m")
+    print(f"UNLANDED-MINTS {len(u)} (older than {a.minutes:g}m, absent from FETCH_HEAD)")
+    sys.exit(1 if u else 0)
+
+
+if __name__ == "__main__":
+    main()

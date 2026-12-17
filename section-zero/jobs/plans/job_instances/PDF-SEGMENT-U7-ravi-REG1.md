@@ -97,7 +97,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U7-ravi-REG1
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round (Hadi 2026-12-16 23:38-23:42, graduated type re-tested): run_kind test, earns no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL
   reopens the type (proposal to Noema, not settled). PDF-SEGMENT v16 segment unit-07 locked transcript. Owed work: unit-07 production segmentation PDF-SEGMENT-U7-ravi-PROD and its -R/-R-R retries are all
@@ -127,13 +127,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-0007
+claimed_at: '2026-12-17T05:07:54+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T05:09:31+00:00'
+own_minutes: 1.6
 attempts: 0
 side: ravi
 run_kind: test
@@ -150,7 +150,48 @@ input_sha: 56aa4753876adfab81d9073ae42996f829f9a6d3
 history:
 - 2026-12-17T04:51:38+00:00 PLANNED->PENDING minted
 - 2026-12-17T04:54:16+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T05:07:54+00:00 CLAIMABLE->CLAIMED by Context-0007
+- 2026-12-17T05:09:31+00:00 CLAIMED->RUNNING
+- 2026-12-17T05:09:31+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U7-ravi-REG1/segments.json
+- 2026-12-17T05:11:09+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- '2026-12-17T05:52:23+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-17T05:09:31+00:00, age 43m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T05:52:25+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-17T05:27:54+00:00'
+skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
+skill_sha: cb0499f58e8d86e1030337f4cad177b80a5e2ec4d7d60a2cf2ece1618efc55bd
+seal_output: plans/job_instances/PDF-SEGMENT-U7-ravi-REG1/segments.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 3/3, 7 segments 13 panels, regression run, Context 0007
+  at: '2026-12-17T05:11:09+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T05:11:09+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: check-review
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T05:09:31+00:00, age 43m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T05:52:23+00:00'
+reassign_check_evidence:
+- check file exit 0
+- check file exit 0
+- check hq_note exit 0
+- sha256 plans/job_instances/PDF-SEGMENT-U7-ravi-REG1/segments.json 322209f5f6eb8c131c1bc636f477fcdd09dafb87f47f75123a2d3e9eac2b1662
+- sha256 plans/job_instances/PDF-SEGMENT-U7-ravi-REG1/segments.json 322209f5f6eb8c131c1bc636f477fcdd09dafb87f47f75123a2d3e9eac2b1662
+- sha256 plans/hq/inbox_ravi/PDF-SEGMENT-U7-ravi-REG1-submit.md db921d2a351f08472813a0180a9ae9084f6aff9329c77494c129bd1292753d34
+- sha256 plans/job_instances/PDF-SEGMENT-U7-ravi-REG1/segments.json 322209f5f6eb8c131c1bc636f477fcdd09dafb87f47f75123a2d3e9eac2b1662
+reviewed_at: '2026-12-17T05:52:25+00:00'
+review_wait_minutes: 42.9
+review:
+  by: check-review
+  verdict: 'yes'
+  evidence: 'check-review after review-deadline reassignment from noema-cross-review (age 43m > 30m): deliverable checks rerun verbatim green + output hashes recomputed; check file exit 0; check file exit
+    0; check hq_note exit 0; sha256 plans/job_instances/PDF-SEGMENT-U7-ravi-REG1/segments.json 322209f5f6eb8c131c1bc636f477fcdd09dafb87f47f75123a2d3e9eac2b1662; sha256 plans/job_instances/PDF-SEGMENT-U7-ravi-REG1/segments.json
+    322209f5f6eb8c131c1bc636f477fcdd09dafb87f47f75123a2d3e9eac2b1662; sha256 plans/hq/inbox_ravi/PDF-SEGMENT-U7-ravi-REG1-submit.md db921d2a351f08472813a0180a9ae9084f6aff9329c77494c129bd1292753d34; sha256
+    plans/job_instances/PDF-SEGMENT-U7-ravi-REG1/segments.json 322209f5f6eb8c131c1bc636f477fcdd09dafb87f47f75123a2d3e9eac2b1662'
+  at: '2026-12-17T05:52:25+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

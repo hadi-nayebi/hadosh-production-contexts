@@ -1593,3 +1593,43 @@ Wall clock 900.0 min · main active 413.6 min · 441 turns.
 Spiral 27.1 min; top: TLDR / manifesto / notes / voice 7.6 min, Job-type catalog / deep review (plan-first critical path) 5.5 min, Audio gate / ear checks / live audio 4.4 min.
 Biggest sinks: CATALOG · delivery: sz-tldr-5min 92.0 min; FILM · Audio gate / ear checks / live audio 61.2 min; FILM · Unit PDFs (Unit 6/7 panels, arrows) 51.5 min.
 Worker minutes (parallel, not main time): none.
+
+### Last hour (manifesto 2026-12-17 00:02) — 2026-12-16 23:02 – 00:02 EST
+
+Wall clock 60.0 min · main active 30.2 min · 34 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 8.1 | 13.6 | 27.0 |
+| FILM | 11.4 | 19.0 | 37.8 |
+| SYSTEM | 0.0 | 0.0 | 0.0 |
+| SUPERVISE | 6.0 | 10.1 | 20.1 |
+| COMMS-PLUMBING | 0.0 | 0.0 | 0.0 |
+| REPORTING | 2.8 | 4.6 | 9.2 |
+| SIDE-QUEST | 1.8 | 3.0 | 6.0 |
+| SPIRAL | 0.0 | 0.0 | 0.0 |
+| IDLE | 29.8 | 49.7 | — |
+
+Spiral 0.0 min; top: none.
+Biggest sinks: FILM · Unit PDFs (Unit 6/7 panels, arrows) 10.9 min; CATALOG · delivery: sz-tldr-5min 8.1 min; SUPERVISE · Noema queue / rows / lanes 6.0 min.
+Worker minutes (parallel, not main time): none.
+
+### Day (manifesto 2026-12-17 00:02) — 2026-12-16 08:00 – 00:02 EST
+
+Wall clock 962.0 min · main active 448.9 min · 474 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 114.7 | 11.9 | 25.5 |
+| FILM | 130.4 | 13.6 | 29.1 |
+| SYSTEM | 4.2 | 0.4 | 0.9 |
+| SUPERVISE | 53.7 | 5.6 | 12.0 |
+| COMMS-PLUMBING | 8.9 | 0.9 | 2.0 |
+| REPORTING | 87.9 | 9.1 | 19.6 |
+| SIDE-QUEST | 21.9 | 2.3 | 4.9 |
+| SPIRAL | 27.1 | 2.8 | 6.0 |
+| IDLE | 513.1 | 53.3 | — |
+
+Spiral 27.1 min; top: TLDR / manifesto / notes / voice 7.6 min, Job-type catalog / deep review (plan-first critical path) 5.5 min, Audio gate / ear checks / live audio 4.4 min.
+Biggest sinks: CATALOG · delivery: sz-tldr-5min 105.2 min; FILM · Unit PDFs (Unit 6/7 panels, arrows) 62.5 min; FILM · Audio gate / ear checks / live audio 61.7 min.
+Worker minutes (parallel, not main time): none.

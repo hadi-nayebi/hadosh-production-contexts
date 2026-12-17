@@ -1818,10 +1818,11 @@
    "source": "Hadi 2026-12-15 21:07",
    "where": "star_ledger.py",
    "status": "PARTIAL",
-   "evidence": "GAPS-2036: history-only cross-review no longer counts (star_ledger planted selftest 80/80, stars 39); legacy PDF-SEG-CONTEXT-U6S1-noema transcribed to review stamp; remaining: by vocabulary for no/production stamps free-text (star_ledger review_ok first-token)",
+   "evidence": "GAPS-2036 history-only cross-review no longer counts (star_ledger 80/80); GAPS-0036 by-vocabulary gate written+planted (jobs selftest 272/272, r-1468) but commit blocked by jobs-engine claim ENG-0005b to 06:09Z; PARTIAL until queued+landed+verified",
    "aliases": "",
    "id": "C137",
-   "last_checked": "2026-12-16T20:56"
+   "last_checked": "2026-12-17T00:42",
+   "last_checked_by": "ravi r-1468"
   },
   {
    "term": "Five stars to graduate",
@@ -1988,16 +1989,17 @@
    "source": "Hadi 2026-12-16 03:49",
    "where": "sprint",
    "status": "PARTIAL",
-   "evidence": "lanes starved many times today; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged; rechecked 2026-12-16 22:38 fresh git 14e4b48eb + glossary_link no failures since 21:38 + newest commits sampled (review_deadline, WAKEUP dual-accept), status unchanged",
+   "evidence": "2026-12-17 00:40 R-78 fresh git c6e68c436 PIPELINE 04:31Z: claimable-ahead ravi-builder 0 ravi-reviewer 0, RED LANE EMPTY both; no-idle not yet true",
    "aliases": "",
    "id": "C147",
    "spec_rules": [
-    "R-01"
+    "R-01",
+    "R-78"
    ],
    "spec_prove": {
     "R-01": "grep MINT_AHEAD core/jobs/pipeline.py; claimable per test lane >0"
    },
-   "last_checked": "2026-12-16T22:38"
+   "last_checked": "2026-12-17T00:37"
   },
   {
    "term": "Rolling refill",
@@ -3641,18 +3643,20 @@
    "definition": "Every shared mechanism gets Noema's view before it's settled.",
    "source": "Hadi 2026-12-16 00:19",
    "where": "DESIGN_LOG.md",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "R-43 DESCRIBED-ONLY: prose; D28-D33 OPEN, rows duplicated | was: log exists; several rows BUILT-SOLO/OPEN; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged; rechecked 2026-12-16 22:38 fresh git 14e4b48eb + glossary_link no failures since 21:38 + newest commits sampled (review_deadline, WAKEUP dual-accept), status unchanged",
+   "status": "PARTIAL",
+   "evidence": "2026-12-17 R-79 sharing same turn firing r-1423..r-1463 but became a wait 00:33; no gate yet",
    "aliases": "",
    "id": "C260",
    "spec_rules": [
-    "R-43"
+    "R-43",
+    "R-79"
    ],
    "status_before_fold": "PARTIAL",
    "spec_prove": {
     "R-43": "SETTLED rows cite n-id"
    },
-   "last_checked": "2026-12-16T22:38"
+   "last_checked": "2026-12-17T00:37",
+   "last_checked_by": "ravi r-1462"
   },
   {
    "term": "Never keep Noema in the dark",
@@ -4353,11 +4357,11 @@
    "definition": "Segment context pack. Owner Noema, atomic.",
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/pdf/PDF-SEG-CONTEXT.md",
-   "status": "IMPLEMENTED",
-   "evidence": "graduated 5/5 via both lane pairs; production running; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "status": "PARTIAL",
+   "evidence": "regressed 2026-12-17 00:40: glossary_link PDF-SEG-CONTEXT-U4S1-noema-CAL KILLED past 20min kill_at, no later pass supersedes; fresh git c6e68c436",
    "aliases": "",
    "id": "C312",
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-17T00:37"
   },
   {
    "term": "PDF-SEG-DRAFT",
@@ -5950,6 +5954,38 @@
     "R-75"
    ],
    "last_checked": "2026-12-16T23:36"
+  },
+  {
+   "term": "Mint all PDF test rounds (dependency order)",
+   "level": "SYSTEM",
+   "group": "supervision",
+   "definition": "All 14 PDF-system types incl graduated get test rounds minted both sides in dependency order on real owed inputs, varied objectives; outputs not accepted until graduation; pickup, side review, cross-review backlogs cleared in order.",
+   "source": "Hadi 2026-12-16 23:40 r-1425, 23:50 r-1433 'mint them in the dependency order'",
+   "where": "job_instances R1/R2 both sides; plan/PIPELINE.md",
+   "status": "PARTIAL",
+   "evidence": "2026-12-17 00:40 fresh git c6e68c436 PIPELINE 04:31Z: claimable only 3 (noema/test), ravi lanes 0 claimable, ASSET-ADOPT still in test slots; mint block not yet landed in fresh git",
+   "aliases": "",
+   "id": "C428",
+   "spec_rules": [
+    "R-76"
+   ],
+   "last_checked": "2026-12-17T00:40"
+  },
+  {
+   "term": "Mint lands in git (no local-only jobs)",
+   "level": "SYSTEM",
+   "group": "supervision",
+   "definition": "Minting is file creation plus landing in shared git; a mint or ready-flip staying local is not done; prevention is code (auto-commit, unlanded check), not explanation.",
+   "source": "Hadi 2026-12-17 00:05 r-1445, 00:07 r-1448",
+   "where": "mint auto-commit; unlanded >10min check; pusher",
+   "status": "PARTIAL",
+   "evidence": "2026-12-17 00:40: fix built local per r-1449/r-1456, not in fresh git c6e68c436; 28 mints held ~30min local 23:59 r-1439",
+   "aliases": "",
+   "id": "C429",
+   "spec_rules": [
+    "R-77"
+   ],
+   "last_checked": "2026-12-17T00:40"
   }
  ],
  "flows": [

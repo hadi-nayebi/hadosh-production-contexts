@@ -32,7 +32,7 @@ used to seal picked-none on a full queue (queueR112/R138 cwd trap); now main() c
 to the script's jobs root when the cwd-relative defaults are missing, or refuses exit 2.
 """
 import time
-import sys, os, re, json, glob, argparse, shlex, datetime as dt, tempfile, shutil, copy
+import sys, os, re, json, glob, argparse, subprocess, shlex, datetime as dt, tempfile, shutil, copy
 import yaml
 
 TYPES = os.environ.get("JOBS_TYPES_DIR", "plans/job_types")
@@ -737,20 +737,14 @@ def mint(tid, fill):
     # readiness cannot flip it CLAIMABLE, and graduation + reactivate is
     # the named release. Ledger unreadable = fail closed (HELD).
     if fill.get("run_kind") == "production" and not fill.get("held_on"):
-        _grad = set()
-        for _cand in (os.environ.get("SZ_STAR_LEDGER"),
-                      os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
-                          os.path.abspath(__file__)))), "job_types", "_plan_jobs",
-                          "star_ledger.json"),
-                      "plans/job_types/_plan_jobs/star_ledger.json"):
-            if _cand and os.path.exists(_cand):
-                try:
-                    _grad = {j["type"] for j in json.load(open(_cand)).get("jobs") or []
-                             if j.get("graduated")}
-                except Exception:
-                    _grad = set()
-                break
-        if tid not in _grad:
+        # TLDR-0022a: graduated is a VERSION fact, not only a type fact.
+        # PDF-ASSEMBLE graduated at v12, type bumped to v13, and this gate
+        # (type-only) minted U6/U11 PROD CLAIMABLE at v13 while lane_wake
+        # correctly refused them (pinned != graduated version): the same
+        # CLAIMABLE-but-unpickable class queueR302 closed, one dimension on.
+        _grad = graduated_versions()   # {type: graduated version or None}
+        _gv = _grad.get(tid)
+        if tid not in _grad or _gv is None or str(tfm.get("version", 1)) != _gv:
             # queueR303 (r-1213 item 5, Ravi proposal accepted): a visible
             # exception beats silent picker skips. production_exception must
             # name a DESIGN_LOG row AND both leads; anything else is not an
@@ -762,6 +756,10 @@ def mint(tid, fill):
             elif _exc:
                 fill = dict(fill, held_on=f"{tid} not graduated and production_exception "
                             f"{_exc!r} names no DESIGN_LOG row + both leads (r-1213) — held")
+            elif tid in _grad:
+                fill = dict(fill, held_on=f"{tid} not graduated at v{tfm.get('version', 1)} "
+                            f"(star ledger graduated v{_gv}; post-graduation bump unproven) — production "
+                            "instance held until that version is proven, then released by readiness (TLDR-0022a)")
             else:
                 fill = dict(fill, held_on=f"{tid} not graduated (star ledger) — production "
                             "instance held until graduation, then released by readiness (r-1208, MAIN-1945p)")
@@ -815,6 +813,88 @@ def mint(tid, fill):
             raise SystemExit(f"mint {tid}: deliverable check reads {tok} — not in target_files, not a source, not on disk; mint the file or fix the check (queueR273, LEGIBILITY R1 panel_ids)")
     write(p, fm, body); return iid
 
+
+# MINT-0005 (Hadi 2026-12-17 00:05, root cause): mint wrote the instance
+# file locally and nothing committed it; a mint worker held ~28 instances
+# for ~30 min (23:31 -> 00:02) so lanes saw none. The CLI mint now queues
+# its own jobcommit (rowless, id MINT-<iid>) with the instance, its .files
+# sidecars and the fill when it lives under plans/. Queue failure exits
+# nonzero so the minter sees it. Gate: core/jobs/unlanded_mints.py.
+def mint_files(iid, fill_path=None):
+    files = [inst_path(iid)]
+    sd = os.path.join(INST, f"{iid}.files")
+    if os.path.isdir(sd):
+        for r, _, fs in os.walk(sd):
+            files += [os.path.join(r, f) for f in sorted(fs)]
+    if fill_path:
+        ap_ = os.path.abspath(fill_path); root = os.path.abspath("plans") + os.sep
+        if ap_.startswith(root): files.append(os.path.relpath(ap_))
+    return files
+
+def mint_commit(iid, fill, fill_path=None):
+    side = str(fill.get("side") or "ravi")
+    side = side if side in ("ravi", "noema") else "ravi"
+    jc = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "context", "jobcommit.py")
+    cmd = ["python3", os.path.normpath(jc), f"MINT-{iid}", f"mint {fill.get('type_id') or ''} {iid}".strip(),
+           "--files", *mint_files(iid, fill_path), "--author", side]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    out = (r.stdout + r.stderr).strip().splitlines()
+    print(f"MINT-COMMIT {'QUEUED' if r.returncode == 0 else 'FAILED exit %d' % r.returncode} MINT-{iid} " + (out[-1] if out else ""))
+    return 0 if r.returncode in (0, 4) else r.returncode   # 4 = duplicate id: already queued
+
+# ENG-COMMIT (Hadi 2026-12-17 00:05-00:08, same root cause as MINT-0005): every
+# CLI path that changes an instance's lifecycle (readiness PENDING->CLAIMABLE,
+# claim, state, seal, review incl. the -R remint, review-claim, kill-scan,
+# reactivate, invalidate) wrote the file locally and nothing committed it, so
+# lanes on the other VM never saw the job claimable/claimed/done. The CLI now
+# snapshots job_instances/*.md content before and after the command and queues
+# ONE jobcommit (rowless, id ENG-<cmd>-<HHMMSS><pid>) with exactly the files whose
+# content changed or appeared. Library callers (lane_wake claim/mint-on-claim,
+# review_deadline, side_review) keep their own commits and are not touched, so
+# nothing is double-committed. Opt out: --no-commit or SZ_MINT_NO_COMMIT=1.
+ENG_COMMIT_CMDS = ("readiness", "claim", "state", "seal", "review", "review-claim",
+                   "kill-scan", "reactivate", "invalidate")
+
+def inst_snapshot(inst_dir=None):
+    import hashlib
+    d = inst_dir or INST; out = {}
+    try: names = os.listdir(d)
+    except OSError: return out
+    for n in names:
+        if not n.endswith(".md"): continue
+        fp = os.path.join(d, n)
+        try:
+            with open(fp, "rb") as fh: out[fp] = hashlib.sha1(fh.read()).hexdigest()
+        except OSError: pass
+    return out
+
+def snapshot_changed(before, after):
+    return sorted(p for p, h in after.items() if before.get(p) != h)
+
+def eng_author(paths, env=None):
+    env = os.environ if env is None else env
+    a = env.get("SZ_AUTHOR", "")
+    if a in ("ravi", "noema"): return a
+    sides = set()
+    for p in paths:
+        try: sides.add(str((read(p)[0] or {}).get("side") or ""))
+        except (Exception, SystemExit): sides.add("")
+    return sides.pop() if len(sides) == 1 and sides <= {"ravi", "noema"} else "ravi"
+
+def eng_commit(cmd, paths, runner=subprocess.run, stamp=None):
+    if not paths: return 0
+    jc = os.environ.get("SZ_JOBCOMMIT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "context", "jobcommit.py")
+    stamp = stamp or (dt.datetime.now().strftime("%H%M%S") + "%02d" % (os.getpid() % 100))
+    jid = f"ENG-{cmd}-{stamp}"
+    ids = [os.path.basename(p)[:-3] for p in paths]
+    what = f"engine {cmd}: {', '.join(ids[:6])}" + (f" +{len(ids)-6} more" if len(ids) > 6 else "")
+    r = runner(["python3", os.path.normpath(jc), jid, what, "--files", *paths, "--author", eng_author(paths)],
+               capture_output=True, text=True)
+    out = ((r.stdout or "") + (r.stderr or "")).strip().splitlines()
+    print(f"ENG-COMMIT {'QUEUED' if r.returncode in (0, 4) else 'FAILED exit %d' % r.returncode} {jid} "
+          f"{len(paths)} file(s) " + (out[-1] if out else ""), file=sys.stderr)
+    return 0 if r.returncode in (0, 4) else r.returncode
+
 # ---------- readiness ----------
 DEAD_OR_STUCK = {"ESCALATED", "REJECTED", "INVALIDATED", "CANCELLED", "KILLED", "FAILED", "CONDENSED"}
 
@@ -850,17 +930,42 @@ def _chain_wait(d, fms, st, root="."):
 # CLAIMABLE or HELD-on-inputs in the same pass. A stale pin stays HELD with a
 # remint note (never runs an old version as production). Ledger or type
 # unreadable = stay HELD (fail closed).
-def graduated_set():
+def graduated_versions():
+    """{type: graduated version str or None} from the star ledger; the
+    version the last star (confirmation) round ran, mirroring
+    lane_wake._graduated_version (the picker refuses production pinned at
+    any other version). Graduated with no derivable version = None, and
+    callers fail closed. Unreadable ledger = {} (fail closed)."""
     for _cand in (os.environ.get("SZ_STAR_LEDGER"),
                   os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
                       os.path.abspath(__file__)))), "job_types", "_plan_jobs", "star_ledger.json"),
                   "plans/job_types/_plan_jobs/star_ledger.json"):
         if _cand and os.path.exists(_cand):
             try:
-                return {j["type"] for j in json.load(open(_cand)).get("jobs") or [] if j.get("graduated")}
+                out = {}
+                for j in json.load(open(_cand)).get("jobs") or []:
+                    if not j.get("graduated"):
+                        continue
+                    runs = {r.get("instance"): str(r.get("version")) for r in j.get("runs") or []}
+                    v = None
+                    mixed = False
+                    for r in reversed([r for r in j.get("rounds") or [] if r.get("result") == "star"]):
+                        vers = {runs[i] for i in (r.get("ravi"), r.get("noema")) if i in runs}
+                        if len(vers) == 1:
+                            v = vers.pop(); break
+                        if vers:
+                            mixed = True; break   # two versions proves neither: fail closed
+                    if v is None and not mixed:
+                        stars = j.get("stars") or []
+                        v = str(stars[-1]["version_ravi"]) if stars and stars[-1].get("version_ravi") else None
+                    out[j["type"]] = v
+                return out
             except Exception:
-                return set()
-    return set()
+                return {}
+    return {}
+
+def graduated_set():
+    return set(graduated_versions())
 
 def release_condition(fm):
     """The type a HELD production instance waits to graduate, or None."""
@@ -876,7 +981,9 @@ LAST_RELEASED = []   # MAIN-1945p: ids the last release_graduated() flipped, for
 
 def release_graduated(grad=None, holds=None, insts=None):
     global LAST_RELEASED
-    if grad is None: grad = graduated_set()
+    # TLDR-0022a: grad is {type: graduated version} (a bare set from older
+    # callers/plants means version unknown, legacy current-version check).
+    if grad is None: grad = graduated_versions()
     if holds is None:
         try:
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -891,6 +998,20 @@ def release_graduated(grad=None, holds=None, insts=None):
         try:
             cur = read(type_path(fm["type_id"]))[0].get("version")
         except (SystemExit, Exception):
+            continue
+        gv = grad.get(t) if isinstance(grad, dict) else None
+        if isinstance(grad, dict) and (gv is None or str(fm.get("type_version")) != gv
+                                       or str(cur) != gv):
+            # TLDR-0022a: pin == current is not enough (ASSEMBLE pin v13 ==
+            # current v13, graduated v12): releasing that mints the
+            # CLAIMABLE-but-unpickable state lane_wake then skips. Release
+            # only when pin, current and graduated version all agree.
+            note = (f"{t} not graduated at the pinned/current version (pin v{fm.get('type_version')}, "
+                    f"type current v{cur}, star ledger graduated v{gv}; post-graduation bump "
+                    f"unproven) — held until the pinned version is proven or reminted at the "
+                    f"graduated version (TLDR-0022a)")
+            if fm.get("held_on") != note:
+                fm["held_on"] = note; write(p, fm, body)
             continue
         if str(fm.get("type_version")) != str(cur):
             note = f"{t} graduated at v{cur}; instance pinned v{fm.get('type_version')} - remint at v{cur}, never run the old pin as production (MAIN-1945p)"
@@ -1182,6 +1303,58 @@ def seal(iid, output):
 
 _LANE_WORKER_RX = re.compile(r"^(?:(?:ravi|noema)-)?(?:Context|Execute|Forward|Learning|Production|Reviews|TestB)-\d{3,4}[a-z]?$", re.I)
 
+# REVFALLBACK-0034 (Hadi 2026-12-17 00:33 "If it is objectively correct you do it";
+# 00:13 idle ruling): a deadline-reassigned test run's review is open to ANY lane
+# that neither made it nor produced its inputs, either side. Both targets accepted:
+# 'fallback-lane' (22:08, Ravi-side judgment fallback) and 'any-non-maker' (00:33).
+FALLBACK_TARGETS = ("fallback-lane", "any-non-maker")
+
+def _lane_tok(x):
+    """Lane token of a claim id / reviewer id: Context-0011, ravi-Context-agent,
+    noema-reviews-agent -> 'context' / 'reviews'. Side prefix dropped, lowercased."""
+    t = [p for p in str(x or "").lower().split("-") if p]
+    if len(t) > 1 and t[0] in ("ravi", "noema"): t = t[1:]
+    return t[0] if t else ""
+
+def input_producer_lanes(fm, reader=None):
+    """Lane tokens that produced this instance's inputs (depends_on_instances claimed_by).
+    Unreadable dependency = unknown producer, skipped (never invents a lane)."""
+    out = set()
+    deps = fm.get("depends_on_instances") or []
+    if isinstance(deps, str): deps = [deps]
+    for d in deps:
+        try:
+            dfm = reader(d) if reader else read(inst_path(str(d)))[0]
+        except Exception:
+            continue
+        t = _lane_tok((dfm or {}).get("claimed_by"))
+        if t: out.add(t)
+    return out
+
+def fallback_refusal(fm, by, reader=None):
+    """None if `by` may stamp the reassigned review; else the reason. Refuses the maker
+    (same claim id or same lane token) and any lane that produced the run's inputs."""
+    if by == fm.get("claimed_by"): return "reviewer is the maker"
+    bt, mt = _lane_tok(by), _lane_tok(fm.get("claimed_by"))
+    if bt and mt and bt == mt: return f"reviewer lane {bt} is the maker lane"
+    if bt and bt in input_producer_lanes(fm, reader):
+        return f"reviewer lane {bt} produced this run's inputs"
+    return None
+
+# GAPS-0036 (C137, A-76): reviewer identity vocabulary. A stamp whose `by`
+# names no side and no side-chat agent (bare main/Context/queueR311/tldr1222/
+# watchdog0643 in the census) can never be attributed or counted, so the
+# hand-off leaves an unreadable mark. Valid: side-prefixed (ravi-..., noema,
+# Noema-wake0145), a lane agent (<Lane>-agent), or check-review after a
+# recorded deadline reassignment.
+_REVIEW_BY_RX = re.compile(
+    r"^(?:(?:ravi|noema)(?:-.+)?|(?:Context|Execute|Forward|Learning|Production|Reviews|TestB)-agent)$", re.I)
+
+def _review_by_ok(fm, by):
+    if by == "check-review":
+        return bool(fm.get("reassigned_from"))
+    return bool(_REVIEW_BY_RX.match(by or ""))
+
 def _review_gate(fm, by, verdict):
     """MAIN-1950r (Hadi 2026-12-16 19:47: review is the side chat's responsibility).
     `review` is the instance's single closing stamp. Two rules:
@@ -1196,11 +1369,22 @@ def _review_gate(fm, by, verdict):
     if _LANE_WORKER_RX.match(by or ""):
         raise SystemExit(f"review refused: {by} is a lane worker claim id — workers never review; "
                          f"the side-chat agent stamps (--by <Lane>-agent / <side>-<Lane>-agent)")
+    # GAPS-0036 (C137/A-76): verdict-no and production stamps had no identity
+    # vocabulary at all (test-yes is already side-checked below), so bare
+    # main/Context/queue ids sealed and rejected runs unattributably.
+    if (verdict == "no" or (fm.get("run_kind") or "test") != "test") and not _review_by_ok(fm, by):
+        raise SystemExit(f"review refused: {by!r} names no side or side-chat agent — stamp as "
+                         f"--by ravi-.../noema-... or <Lane>-agent (check-review only after a "
+                         f"recorded deadline reassignment)")
     # Hadi 22:08 review-deadline reassignment: with reassignment recorded on
     # the instance, check-review (deterministic, checks rerun green) or an
     # independent fallback reviewer agent (never the maker) may close DONE.
     if verdict == "yes" and fm.get("reassigned_from") and by != fm.get("claimed_by") \
-            and (by == "check-review" or fm.get("reassigned_to") == "fallback-lane"):
+            and by == "check-review":
+        return
+    if verdict == "yes" and fm.get("reassigned_from") and fm.get("reassigned_to") in FALLBACK_TARGETS:
+        _why = fallback_refusal(fm, by) or (None if _review_by_ok(fm, by) else f"{by!r} names no side or side-chat agent")
+        if _why: raise SystemExit(f"review refused: {fm.get('instance_id')} deadline fallback — {_why} (REVFALLBACK-0034)")
         return
     if verdict == "yes" and (fm.get("run_kind") or "test") == "test":
         s = (fm.get("side") or "").lower()
@@ -1243,6 +1427,9 @@ def review_claim(iid, by, ttl_min=REVIEW_CLAIM_TTL_MIN):
     if _LANE_WORKER_RX.match(by or ""):
         raise SystemExit(f"review-claim refused: {by} is a lane worker claim id — workers never review; "
                          f"the side-chat agent claims (--by <Lane>-agent / <side>-<Lane>-agent)")
+    if not _review_by_ok(fm, by):  # GAPS-0036: the claim mark must name its holder's side/agent too
+        raise SystemExit(f"review-claim refused: {by!r} names no side or side-chat agent — claim as "
+                         f"--by ravi-.../noema-... or <Lane>-agent")
     live = _live_review_claim(fm)
     if live and live.get("by") != by:
         raise SystemExit(f"review-claim refused: {iid} already review-claimed by {live.get('by')} "
@@ -1269,6 +1456,11 @@ def review(iid, by, verdict, evidence, hold=""):
     fm.pop("review_claim", None)  # stamp releases the claim (MAIN-2022l)
     if fm.get("lifecycle") in ("SUBMITTED", "SEALED"): move(fm, "IN_REVIEW", f"by {by}")
     t = now(); fm["reviewed_at"] = iso(t)  # D15: top-level stamp, wait decomposition
+    if fm.get("reassigned_from") and fm.get("reassigned_to") in FALLBACK_TARGETS and by != "check-review":
+        # REVFALLBACK-0034: visible record for star_ledger (D59: judgment fallback drains, no star
+        # unless the stamp is the other side's own cross-review).
+        _age = fm.get("review_wait_minutes")
+        fm["reviewed_by_fallback"] = f"{_lane_tok(by) or by} after {round(_age) if _age is not None else '?'}m deadline"
     if fm.get("done_at"):
         fm["review_wait_minutes"] = round((t - parse_t(fm["done_at"])).total_seconds() / 60, 1)
     fm["review"] = {"by": by, "verdict": verdict, "evidence": evidence, "at": fm["reviewed_at"]}
@@ -1467,6 +1659,30 @@ def selftest():
     _efm, _ = read(inst_path("DECLEXC")); assert _efm["lifecycle"] == "PENDING"; ok += 1
     assert mint("T-DECL", dict(_decl, instance_id="DECLBADEXC", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="production", side="noema", production_exception="ravi said ok")) == "DECLBADEXC"; ok += 1  # queueR303 vague exception mints HELD
     _bfm, _ = read(inst_path("DECLBADEXC")); assert _bfm["lifecycle"] == "HELD" and "production_exception" in str(_bfm.get("held_on")); ok += 1
+    # TLDR-0022a plants (ASSEMBLE v13 shape): type graduated at an older
+    # version than current -> production mints HELD naming the unproven
+    # bump, never CLAIMABLE-but-unpickable; graduated at current -> live.
+    _led22 = os.path.join(d, "ledger22.json"); _env22 = os.environ.get("SZ_STAR_LEDGER")
+    def _led_at(v):
+        json.dump({"jobs": [{"type": "T-DECL", "graduated": True,
+                             "runs": [{"instance": "T-DECL-ravi-R1", "version": v},
+                                      {"instance": "T-DECL-noema-R1", "version": v}],
+                             "rounds": [{"ravi": "T-DECL-ravi-R1", "noema": "T-DECL-noema-R1",
+                                         "result": "star"}]}]}, open(_led22, "w"))
+        os.environ["SZ_STAR_LEDGER"] = _led22
+    try:
+        _led_at("0")   # T-DECL current v1, graduated v0: bump unproven
+        assert graduated_versions() == {"T-DECL": "0"}; ok += 1
+        assert mint("T-DECL", dict(_decl, instance_id="DECLBUMP", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="production", side="noema")) == "DECLBUMP"; ok += 1
+        _ufm, _ = read(inst_path("DECLBUMP"))
+        assert _ufm["lifecycle"] == "HELD" and "not graduated at v1" in str(_ufm.get("held_on")) \
+            and "graduated v0" in str(_ufm.get("held_on")); ok += 1  # TLDR-0022a unproven bump HELD
+        _led_at("1")   # graduated at current version: production mints live
+        assert mint("T-DECL", dict(_decl, instance_id="DECLGRAD", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="production", side="noema")) == "DECLGRAD"; ok += 1
+        assert read(inst_path("DECLGRAD"))[0]["lifecycle"] == "PENDING"; ok += 1
+    finally:
+        if _env22 is None: os.environ.pop("SZ_STAR_LEDGER", None)
+        else: os.environ["SZ_STAR_LEDGER"] = _env22
     import hashlib as _hpin2
     _pinj = '{"unit": 10, "score": 75.8}'; _pins = _hpin2.sha256(_pinj.encode()).hexdigest()
     _pinbase = dict(_decl, panel_ids='["P1"]', lead_inbox="inbox_noema", unit_num=10)
@@ -1613,17 +1829,17 @@ def selftest():
     assert any("unlisted" in e for e in check("A", ["u.json", "x.md"])); ok += 1             # extra file refused
     stamp = seal("A", "u.json"); assert "Job-Type: T-FILL@v1" in stamp; ok += 1
     ok += expect_fail(review, "A", "w1", "yes", "self")                                      # maker can't review
-    rid = review("A", "w2", "no", "wrong text"); assert rid == "A-R"; ok += 1                 # redo minted
+    rid = review("A", "Reviews-agent", "no", "wrong text"); assert rid == "A-R"; ok += 1                 # redo minted
     _af = read(inst_path("A"))[0]; assert _af["reviewed_at"] == _af["review"]["at"] and _af["review_wait_minutes"] >= 0; ok += 1  # D15 stamp+wait
     assert "reviewed_at" not in read(inst_path("A-R"))[0]; ok += 1                            # D15 redo clears stamp
     fm = read(inst_path("A-R"))[0]; assert fm["not_by"] == ["w1"] and fm["redo_of"] == "A"; ok += 1
     readiness("/"); ok += expect_fail(claim, "A-R", "w1")                                    # failed worker can't redo
     claim("A-R", "w3"); seal("A-R", "u.json")
-    assert review("A-R", "w2", "no", "still wrong").startswith("ESCALATE"); ok += 1          # 2nd failure escalates
+    assert review("A-R", "Reviews-agent", "no", "still wrong").startswith("ESCALATE"); ok += 1          # 2nd failure escalates
     mint("T-FILL", {"instance_id": "H", "objective": "h", "source": [{"path": os.path.join(d, "src", "t.md")}], "target_files": ["h.json"], "target_paths": ["/x"], "scope": {"unit": "u9"}})
     readiness("/"); claim("H", "w1"); seal("H", "h.json")
-    ok += expect_fail(review, "H", "w2", "yes", "ok", "wait")                               # C113 hold with yes refused
-    assert review("H", "w2", "no", "bad", "owner fix first") == "H-R"; ok += 1               # C113 held redo minted
+    ok += expect_fail(review, "H", "Reviews-agent", "yes", "ok", "wait")                               # C113 hold with yes refused
+    assert review("H", "Reviews-agent", "no", "bad", "owner fix first") == "H-R"; ok += 1               # C113 held redo minted
     _hf = read(inst_path("H-R"))[0]; assert _hf["lifecycle"] == "HELD" and "owner fix first" in _hf["held_on"]; ok += 1  # C113 redo born HELD
     readiness("/"); assert read(inst_path("H-R"))[0]["lifecycle"] == "HELD"; ok += 1         # C113 readiness never unlocks manual hold
     ok += expect_fail(claim, "H-R", "w3")                                                    # C113 held redo unclaimable
@@ -1901,8 +2117,20 @@ def selftest():
     assert read(inst_path("REL-A"))[0]["lifecycle"] == "PENDING" and not read(inst_path("REL-A"))[0]["held_on"]; ok += 1
     readiness("/"); assert read(inst_path("REL-A"))[0]["lifecycle"] == "CLAIMABLE"; ok += 1                          # readiness carries it to CLAIMABLE same pass
     assert release_condition({"type_id": "X", "run_kind": "production", "held_on": "manual hold"}) is None; ok += 1  # manual holds never auto-release
+    # TLDR-0022a release plant (ASSEMBLE shape): pin v3 == current v3 but
+    # graduated v2 -> stays HELD naming all three; graduated v3 -> releases.
+    _held("REL-BUMP", "RT-A", 3)
+    assert release_graduated(grad={"RT-A": "2"}, holds={}) == []; ok += 1
+    _rfm = read(inst_path("REL-BUMP"))[0]
+    assert _rfm["lifecycle"] == "HELD" and "graduated v2" in str(_rfm.get("held_on")); ok += 1
+    assert release_graduated(grad={"RT-A": "3"}, holds={}) == ["REL-BUMP"]; ok += 1
+    assert read(inst_path("REL-BUMP"))[0]["lifecycle"] == "PENDING"; ok += 1
     _held("REL-SP", "RT-B", 1); _lg = os.path.join(d, "ledger.json")
-    json.dump({"jobs": [{"type": "RT-B", "graduated": True}]}, open(_lg, "w"))
+    json.dump({"jobs": [{"type": "RT-B", "graduated": True,
+                         "runs": [{"instance": "RT-B-ravi-R1", "version": "1"},
+                                  {"instance": "RT-B-noema-R1", "version": "1"}],
+                         "rounds": [{"ravi": "RT-B-ravi-R1", "noema": "RT-B-noema-R1",
+                                     "result": "star"}]}]}, open(_lg, "w"))
     _env0 = os.environ.get("SZ_STAR_LEDGER"); _h0 = os.environ.get("SZ_PRODUCTION_HOLDS")
     os.environ["SZ_STAR_LEDGER"] = _lg; os.environ["SZ_PRODUCTION_HOLDS"] = os.path.join(d, "noholds.json")
     try:
@@ -1912,7 +2140,7 @@ def selftest():
         else: os.environ["SZ_STAR_LEDGER"] = _env0
         if _h0 is None: os.environ.pop("SZ_PRODUCTION_HOLDS", None)
         else: os.environ["SZ_PRODUCTION_HOLDS"] = _h0
-    for _i in ("REL-A", "REL-B", "REL-STALE", "REL-LEG", "REL-TEST", "REL-SP"): os.remove(inst_path(_i))
+    for _i in ("REL-A", "REL-B", "REL-STALE", "REL-LEG", "REL-TEST", "REL-SP", "REL-BUMP"): os.remove(inst_path(_i))
     # wake0353 read cache: mutation of a returned fm must not poison later reads,
     # an external rewrite (new size) must be seen, write() must invalidate.
     _cp = os.path.join(INST, "CACHE.md"); write(_cp, {"instance_id": "CACHE", "lifecycle": "CLAIMABLE"}, "# b\n")
@@ -1974,6 +2202,15 @@ def selftest():
     assert not _rg(_tn, "ravi-Context-1942", "yes"); ok += 1        # worker claim id never reviews
     assert not _rg({"instance_id": "P-pool-PROD", "run_kind": "production"}, "Production-1913", "yes"); ok += 1  # worker never seals production
     assert _rg({"instance_id": "P-pool-PROD", "run_kind": "production"}, "Production-agent", "yes"); ok += 1    # side chat seals production
+    # GAPS-0036 by-vocabulary plants (C137/A-76): bare ids refused on no/production, real vocab passes
+    _pp = {"instance_id": "P-pool-PROD", "run_kind": "production"}
+    for _bad in ("main", "main-1805s", "Context", "queueR311", "tldr1222", "watchdog0643", ""):
+        assert not _rg(_pp, _bad, "yes") and not _rg(_tr, _bad, "no"); ok += 1  # unattributable stamp refused
+    assert not _rg(_pp, "check-review", "yes"); ok += 1                     # check-review needs a recorded reassignment
+    assert _rg(dict(_pp, reassigned_from="noema-cross-review"), "check-review", "yes"); ok += 1
+    for _good in ("ravi", "noema-queueR199", "ravi-tldr2156", "Noema-wake0145", "Reviews-agent"):
+        assert _rg(_pp, _good, "yes"); ok += 1                              # census vocabulary still seals
+    assert _rg(_tr, "noema-xreview-queueR177", "no"); ok += 1               # cross-side FAIL stamp passes
     # MAIN-2022l review-claim plants (C110/C194): live/expired/bad claims
     _t0 = dt.datetime(2026, 12, 16, 20, 0, tzinfo=dt.timezone.utc)
     assert REVIEW_CLAIM_TTL_MIN == 30; ok += 1  # A-87 plant: sourced TTL (n-2318/r-1349), change needs a new source
@@ -1982,7 +2219,59 @@ def selftest():
     assert _live_review_claim(_rc, at=_t0 + dt.timedelta(minutes=REVIEW_CLAIM_TTL_MIN + 1)) is None; ok += 1                      # expired -> takeover allowed
     assert _live_review_claim({"review_claim": {"by": "x", "expires": "garbage"}}, at=_t0) is None; ok += 1  # bad claim never blocks
     assert _live_review_claim({}, at=_t0) is None; ok += 1                                                  # no claim, no block
+    # MINT-0005 planted: mint auto-commit file set = instance + every sidecar + fill under plans/; fill outside plans/ excluded;
+    # CLI --no-commit flag exists; mint() itself never commits (selftest mints above queued nothing)
+    _t5, _i5, _c5 = TYPES, INST, os.getcwd(); _d5 = tempfile.mkdtemp(); os.chdir(_d5)
+    TYPES, INST = "plans/job_types", "plans/job_instances"
+    os.makedirs("plans/job_instances/X-1.files/sub"); open("plans/job_instances/X-1.md", "w").write("---\n---\n")
+    open("plans/job_instances/X-1.files/a.txt", "w").write("a"); open("plans/job_instances/X-1.files/sub/b.txt", "w").write("b")
+    os.makedirs("plans/fills"); open("plans/fills/X-1.json", "w").write("{}"); open("outside.json", "w").write("{}")
+    _mf = mint_files("X-1", "plans/fills/X-1.json")
+    assert _mf == ["plans/job_instances/X-1.md", "plans/job_instances/X-1.files/a.txt", "plans/job_instances/X-1.files/sub/b.txt", "plans/fills/X-1.json"], _mf; ok += 1
+    assert mint_files("X-1", os.path.abspath("outside.json")) == _mf[:3]; ok += 1
+    assert mint_files("X-1") == _mf[:3]; ok += 1
+    os.chdir(_c5); TYPES, INST = _t5, _i5; shutil.rmtree(_d5)
+    assert "--no-commit" in open(os.path.abspath(__file__)).read() and "mint_commit(" not in mint.__code__.co_names; ok += 1
+    # ENG-COMMIT planted: lifecycle-changing CLI commands queue one commit with exactly the changed/new instance files
+    _d6 = tempfile.mkdtemp(); _sa = {_os_p(_d6, "A.md"): "1", _os_p(_d6, "B.md"): "2"}
+    for _p6, _v6 in _sa.items(): open(_p6, "w").write(_v6)
+    _b6 = inst_snapshot(_d6)
+    open(_os_p(_d6, "B.md"), "w").write("2-claimable"); open(_os_p(_d6, "C.md"), "w").write("new -R")
+    open(_os_p(_d6, "A.md"), "w").write("1")                                   # rewritten, same content
+    open(_os_p(_d6, "notes.txt"), "w").write("x")                              # not an instance
+    # REVFALLBACK-0034 planted (Hadi 00:33): deadline-reassigned test run open to any non-maker lane
+    _deps = {"UP-1": {"claimed_by": "Execute-2300"}}
+    _rf = {"instance_id": "RF-ravi-R1", "claimed_by": "TestB-2346", "depends_on_instances": ["UP-1"],
+           "run_kind": "test", "side": "ravi", "reassigned_from": "noema-cross-review", "reassigned_to": "any-non-maker"}
+    assert fallback_refusal(_rf, "TestB-agent", reader=_deps.get) == "reviewer lane testb is the maker lane"; ok += 1     # maker refused
+    assert "produced this run's inputs" in fallback_refusal(_rf, "ravi-Execute-agent", reader=_deps.get); ok += 1        # input producer refused
+    assert fallback_refusal(_rf, "Context-agent", reader=_deps.get) is None; ok += 1                                      # own-side non-maker allowed
+    assert _lane_tok("noema-reviews-agent") == "reviews" and _lane_tok("Context-0011") == "context"; ok += 1
+    _g = dict(_rf); _g["depends_on_instances"] = []
+    _review_gate(_g, "Context-agent", "yes"); ok += 1                                                                    # after deadline+reassignment: allowed
+    _pre = {k: v for k, v in _g.items() if not k.startswith("reassigned")}
+    try:
+        _review_gate(_pre, "Context-agent", "yes"); raise AssertionError("own-side stamped before deadline")
+    except SystemExit: ok += 1                                                                                            # before deadline: refused
+    try:
+        _review_gate(dict(_g, claimed_by="Context-2350"), "Context-agent", "yes"); raise AssertionError("maker lane stamped")
+    except SystemExit: ok += 1                                                                                            # gate refuses maker lane too
+    _old = dict(_g, reassigned_to="fallback-lane"); _review_gate(_old, "Reviews-agent", "yes"); ok += 1                   # 22:08 target still honoured
+    assert snapshot_changed(_b6, inst_snapshot(_d6)) == [_os_p(_d6, "B.md"), _os_p(_d6, "C.md")]; ok += 1
+    _calls = []
+    class _R:  # fake jobcommit runner
+        def __init__(s_, rc): s_.returncode, s_.stdout, s_.stderr = rc, "queued", ""
+    assert eng_commit("readiness", [], runner=lambda *a_, **k_: _calls.append(a_) or _R(0)) == 0 and not _calls; ok += 1  # nothing changed -> no commit
+    assert eng_commit("readiness", [_os_p(_d6, "B.md")], runner=lambda c, **k_: _calls.append(c) or _R(0), stamp="000500") == 0; ok += 1
+    assert _calls[-1][2] == "ENG-readiness-000500" and _calls[-1][4:6] == ["--files", _os_p(_d6, "B.md")]; ok += 1
+    assert eng_commit("review", ["x.md"], runner=lambda c, **k_: _R(4), stamp="1") == 0; ok += 1        # duplicate id = already queued
+    assert eng_commit("review", ["x.md"], runner=lambda c, **k_: _R(33), stamp="2") == 33; ok += 1      # queue failure surfaces
+    assert eng_author([], env={"SZ_AUTHOR": "noema"}) == "noema" and eng_author([], env={"SZ_AUTHOR": "bob"}) == "ravi"; ok += 1
+    assert set(ENG_COMMIT_CMDS) >= {"readiness", "claim", "state", "seal", "review", "reactivate", "kill-scan", "invalidate"}; ok += 1
+    shutil.rmtree(_d6)
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")
+
+def _os_p(*a): return os.path.join(*a)
 
 def quoting_selftest(d, base):
     """planted cases for quote-aware substitution: each minted check is RUN with bash; correct records exit 0,
@@ -2085,6 +2374,7 @@ def quoting_selftest(d, base):
 def main():
     ap = argparse.ArgumentParser(); s = ap.add_subparsers(dest="cmd", required=True)
     x = s.add_parser("mint"); x.add_argument("type"); x.add_argument("--fill", required=True)
+    x.add_argument("--no-commit", action="store_true", help="MINT-0005: skip the auto-queued jobcommit (selftests only)")
     x.add_argument("--same-input-reason", default="",
                    help="C143: deliberate rerun of the previous round's input; reason is stamped on the instance")
     s.add_parser("readiness")
@@ -2103,7 +2393,24 @@ def main():
     x.add_argument("--expect-types", default="",
                    help="comma list: each type must have a DONE/LANDED/CONDENSED child (Noema UNIT-PDF r1)")
     s.add_parser("selftest")
+    for _c in ENG_COMMIT_CMDS:   # ENG-COMMIT opt-out, selftests only
+        s.choices[_c].add_argument("--no-commit", action="store_true", help="ENG-COMMIT: skip the auto-queued jobcommit (selftests only)")
     a = ap.parse_args()
+    if a.cmd != "selftest":
+        for _k in ("fill", "output", "before_dir", "after_dir"):  # keep caller-relative paths valid across the chdir
+            if getattr(a, _k, None): setattr(a, _k, os.path.abspath(getattr(a, _k)))
+    if a.cmd in ENG_COMMIT_CMDS and not a.no_commit and not os.environ.get("SZ_MINT_NO_COMMIT"):
+        ensure_root(); _before = inst_snapshot(); _rc = 0
+        try:
+            _run(a)
+        finally:
+            _changed = snapshot_changed(_before, inst_snapshot())
+            _rc = eng_commit(a.cmd, _changed)
+        if _rc: sys.exit(_rc)
+        return
+    _run(a)
+
+def _run(a):
     if a.cmd != "selftest":
         for _k in ("fill", "output", "before_dir", "after_dir"):  # keep caller-relative paths valid across the chdir
             if getattr(a, _k, None): setattr(a, _k, os.path.abspath(getattr(a, _k)))
@@ -2111,7 +2418,9 @@ def main():
     if a.cmd == "mint":
         _fill = json.load(open(a.fill))
         if a.same_input_reason: _fill["same_input_reason"] = a.same_input_reason
-        print(mint(a.type, _fill))
+        _iid = mint(a.type, _fill); print(_iid)
+        if not a.no_commit and not os.environ.get("SZ_MINT_NO_COMMIT"):
+            sys.exit(mint_commit(_iid, _fill, a.fill))
     elif a.cmd == "readiness": print("\n".join(readiness()) or "none unlocked")
     elif a.cmd == "list":
         for _, fm, _ in all_inst():

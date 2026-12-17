@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U11-ravi-REG2
 type_version: 13
-lifecycle: CLAIMED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION (graduated PDF-ASSEMBLE v13, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   2 objective: different unit, assemble owed unit-11 (coverage gap, every segment SEG-IMAGE DONE; S1 pages from noema R5, the side of the S2-S5 production chain); 6 segments/14 panels, scene-lines from
@@ -169,8 +169,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Production-2359
 claimed_at: '2026-12-17T05:00:40+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T05:03:41+00:00'
+own_minutes: 3.0
 attempts: 0
 writer: Ravi
 reviewer_writer: Ravi
@@ -211,10 +211,61 @@ history:
 - 2026-12-17T04:56:59+00:00 PLANNED->PENDING minted
 - 2026-12-17T05:00:38+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T05:00:40+00:00 CLAIMABLE->CLAIMED by Production-2359
+- 2026-12-17T05:03:41+00:00 CLAIMED->RUNNING
+- 2026-12-17T05:03:41+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/unit-11.pdf
+- 2026-12-17T05:06:21+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- '2026-12-17T05:38:02+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-17T05:03:41+00:00, age 34m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T05:38:06+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T05:20:40+00:00'
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/unit-11.pdf
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: unit-11.pdf 5 pages checks 8/8
+  at: '2026-12-17T05:06:21+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-17T05:06:21+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: check-review
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T05:03:41+00:00, age 34m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T05:38:02+00:00'
+reassign_check_evidence:
+- check pdf exit 0
+- check sha_record exit 0
+- check segment_coverage exit 0
+- check scene_lines exit 0
+- check panel_map exit 0
+- check hq_note exit 0
+- check score_source exit 0
+- check caption_font exit 0
+- sha256 plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/unit-11.pdf 65eb160ee3ceaad4816ad57da2a74fa46390c3ef33a575cd8d0d375f2bb09538
+- sha256 plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/record.txt 0b61d85b7ad56a567a550a3038837ca6f855ec3ea0799716e1dbe5fb20000540
+- sha256 plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/record.txt 0b61d85b7ad56a567a550a3038837ca6f855ec3ea0799716e1dbe5fb20000540
+- sha256 plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/unit-11.pdf 65eb160ee3ceaad4816ad57da2a74fa46390c3ef33a575cd8d0d375f2bb09538
+- sha256 plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/panel_map.json 87774864d68dc1fbdb6a0aea579e1ddeb50f038ddbe0cde13041604496c897ec
+- sha256 plans/hq/inbox_ravi/PDF-ASSEMBLE-U11-ravi-REG2-submit.md 2f02d95a7240c4438f3ddab0dd89ac8c90e3f1f007dd6c2b7a3eaa02fcc1c5ac
+- sha256 plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/record.txt 0b61d85b7ad56a567a550a3038837ca6f855ec3ea0799716e1dbe5fb20000540
+- sha256 plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/unit-11.pdf 65eb160ee3ceaad4816ad57da2a74fa46390c3ef33a575cd8d0d375f2bb09538
+- sha256 plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/unit-11.pdf 65eb160ee3ceaad4816ad57da2a74fa46390c3ef33a575cd8d0d375f2bb09538
+reviewed_at: '2026-12-17T05:38:06+00:00'
+review_wait_minutes: 34.4
+review:
+  by: check-review
+  verdict: 'yes'
+  evidence: 'check-review after review-deadline reassignment from noema-cross-review (age 34m > 30m): deliverable checks rerun verbatim green + output hashes recomputed; check pdf exit 0; check sha_record
+    exit 0; check segment_coverage exit 0; check scene_lines exit 0; check panel_map exit 0; check hq_note exit 0; check score_source exit 0; check caption_font exit 0; sha256 plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/unit-11.pdf
+    65eb160ee3ceaad4816ad57da2a74fa46390c3ef33a575cd8d0d375f2bb09538; sha256 plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/record.txt 0b61d85b7ad56a567a550a3038837ca6f855ec3ea0799716e1dbe5fb20000540; sha256
+    plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/record.txt 0b61d85b7ad56a567a550a3038837ca6f855ec3ea0799716e1dbe5fb20000540; sha256 plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/unit-11.pdf 65eb160ee3ceaad4816ad57da2a74fa46390c3ef33a575cd8d0d375f2bb09538;
+    sha256 plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/panel_map.json 87774864d68dc1fbdb6a0aea579e1ddeb50f038ddbe0cde13041604496c897ec; sha256 plans/hq/inbox_ravi/PDF-ASSEMBLE-U11-ravi-REG2-submit.md
+    2f02d95a7240c4438f3ddab0dd89ac8c90e3f1f007dd6c2b7a3eaa02fcc1c5ac; sha256 plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/record.txt 0b61d85b7ad56a567a550a3038837ca6f855ec3ea0799716e1dbe5fb20000540; sha256
+    plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/unit-11.pdf 65eb160ee3ceaad4816ad57da2a74fa46390c3ef33a575cd8d0d375f2bb09538; sha256 plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/unit-11.pdf 65eb160ee3ceaad4816ad57da2a74fa46390c3ef33a575cd8d0d375f2bb09538'
+  at: '2026-12-17T05:38:06+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
