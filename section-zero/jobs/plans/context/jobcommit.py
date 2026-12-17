@@ -183,7 +183,7 @@ def seal_without_instance(rels_texts):
     rels = {r for r, _ in rels_texts}
     out = []
     for rel, text in rels_texts:
-        if not re.match(r'^hq/lane_tldr/[^/]+/\d{8}-\d{4}\.md$', rel): continue
+        if not re.match(r'^hq/lane_(?:tldr|wakeup)/[^/]+/\d{8}-\d{4}\.md$', rel): continue
         m = re.search(r'^picked: ([A-Z][A-Za-z0-9-]+) \(', text, re.M)
         s = re.search(r'^stamps:.*\bsubmitted\b', text, re.M)
         if m and s and f'job_instances/{m.group(1)}.md' not in rels:
@@ -1095,7 +1095,7 @@ def test_delete_queue():
 ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^hq/inbox_ravi/r-\d+\.md$'),
               re.compile(r'^hq/inbox_ravi/_alloc/r-\d+\.lock$'),  # alloc lock rides its note rowless (batch-gate pairing, n-2036)
-              re.compile(r'^hq/lane_tldr/[A-Za-z0-9_./-]+\.(?:md|session\.log)$'),
+              re.compile(r'^hq/lane_(?:tldr|wakeup)/[A-Za-z0-9_./-]+\.(?:md|session\.log)$'),
               re.compile(r'^hq/FOCUS\.md$'),
               re.compile(r'^hq/HADI_SHARED\.jsonl$'),
               re.compile(r'^hq/asks\.jsonl$'),  # D49 ask ledger (asks.py is the only writer), rowless
@@ -1206,6 +1206,8 @@ def test_rowless():
          rowless_ok(['hq/HQ.json', 'context/hq_append.py', 'context/jobcommit.py'])
          and not rowless_ok(['hq/HQ.json.bak']) and not rowless_ok(['hq/HQ2.json']))
     case('lane TLDR non-report refused', not rowless_ok(['hq/lane_tldr/Context/state.json']))
+    case('lane WAKEUP report rowless (Hadi 22:19-22:22 rename)', rowless_ok(['hq/lane_wakeup/Context/20261216-2230.md', 'hq/lane_wakeup/Context/20261216-2230.session.log']))
+    case('lane WAKEUP non-report refused', not rowless_ok(['hq/lane_wakeup/Context/state.json']))
     case('job instance refused', not rowless_ok(['job_types/_reviews/X.md', 'job_instances/X-1/instance.md']))
     case('production row refused', not rowless_ok(['jobs/ctx/123.md']))
     case('beat file refused', not rowless_ok(['context/B036.md']))
@@ -1254,7 +1256,7 @@ def test_rowless():
 # (inbox_create_only_offender); a twin-slug/pairing recheck there is NOT in
 # this file and remains owed in pusher.py.
 _INBOX_GATE_RX = re.compile(r'^hq/inbox_(?:ravi|noema)/(?:_alloc/)?[nr]-\d+(?:-[^/]*)?\.(?:md|lock)$', re.I)
-_LANE_RESP_GATE_RX = re.compile(r'^hq/lane_tldr/[^/]+/[^/]+-resp\.md$')
+_LANE_RESP_GATE_RX = re.compile(r'^hq/lane_(?:tldr|wakeup)/[^/]+/[^/]+-resp\.md$')
 
 def _batch_gate_module():
     import importlib.util
@@ -1685,7 +1687,7 @@ def test_inbox_batch_gate():
     return ok
 
 
-REPORT_ID = re.compile(r'^((TLDR-[A-Z]?\d{4}[a-z]?)|(LIAISON|MANIFESTO)-\d{4}[a-z]?)$')  # lane ids TLDR-B0630/TLDR-P0629 (TestB 0628+0630 F1 repeat)
+REPORT_ID = re.compile(r'^(((?:TLDR|WAKEUP)-[A-Z]?\d{4}[a-z]?)|(LIAISON|MANIFESTO)-\d{4}[a-z]?)$')  # WAKEUP- ids accepted beside legacy TLDR- (Hadi 22:19-22:22)  # lane ids TLDR-B0630/TLDR-P0629 (TestB 0628+0630 F1 repeat)
 
 def test_report_phantom():
     """PHANTOM GATE (Context 0030 + 0100 F3, same mechanism twice): a

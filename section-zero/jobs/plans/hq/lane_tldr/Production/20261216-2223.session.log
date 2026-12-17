@@ -1,0 +1,28 @@
+session_id: prod2223-ec6928b53635
+22:24:19 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+22:24:23 step 1 EXIT 0 fresh git fetch muse/sz-jobs
+22:24:30 step 2 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-prod-lane-tldr
+22:24:30 step 2 EXIT 0 asks seen
+22:24:35 step 3 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py open --job sz-prod-lane-tldr
+22:24:35 step 3 EXIT 0 asks open listed
+22:24:39 step 4 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+22:24:39 step 4 EXIT 0 asks lens next
+22:24:43 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2223 --side ravi --run-kind production --claim
+22:24:57 step 5 EXIT 3 lane_wake claim production
+22:25:04 step 6 RUN bash -c ls -l plans/plan/PIPELINE.md plans/plan/GRADUATED_COVERAGE.md 2>/dev/null; head -60 plans/plan/PIPELINE.md; echo ---COVERAGE---; head -20 plans/plan/GRADUATED_COVERAGE.md
+22:25:04 step 6 EXIT 0 pipeline and coverage headers
+22:25:13 step 7 RUN ls -l plans/hq/lane_tldr/Production/20261216-2220.md plans/hq/lane_tldr/Production/20261216-2220-resp.md
+22:25:13 step 7 EXIT 0 previous TLDR resp pair exists
+22:25:33 DECIDE picked none exit 3; PIPELINE 2026-12-17T03:23:20Z PRODUCTION CAUGHT UP 0 open, so caught up not mint fault; no new MINT ask, reprint open asks
+22:26:03 step 8 RUN python3 -c 
+import re,sys
+t=open('plans/hq/lane_tldr/Production/20261216-2223.md').read(); L=t.splitlines()
+ok=L[0].startswith('[LANE TLDR · MINIMAL] Production 2223')
+for p in ('picked','stamps','injected','checks','commit','output','findings','session','worker_session','history_read','actions'):
+    ok=ok and sum(1 for x in L if re.match(r'^'+p+r':',x))==1
+ok=ok and 'stamps: handoff-free; claimed none · submitted none' in t and 'checks: 1/1 exit 0' in t and 'commit: queued TLDR-P2223' in t
+print('TLDR shape ok' if ok else 'TLDR shape FAIL'); sys.exit(0 if ok else 1)
+
+22:26:03 step 8 EXIT 0 TLDR bound-line shape check
+22:26:07 step 9 RUN python3 plans/context/jobcommit.py TLDR-P2223 Production 2223 picked none caught up --files plans/hq/lane_tldr/Production/20261216-2223.md plans/hq/lane_tldr/Production/20261216-2223.session.log plans/hq/asks.jsonl --author ravi
+22:26:07 step 9 EXIT 0 jobcommit TLDR-P2223 queued

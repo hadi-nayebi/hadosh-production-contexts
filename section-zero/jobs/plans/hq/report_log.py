@@ -47,14 +47,19 @@ JOB_TAGS = {
     "sz-dashboard-30min": ("DASHBOARD", True),
     "sz-deviation-top10": ("DEVIATION", True),
 }
-TAG_RE = re.compile(r"^\[(?:TLDR · )?([A-Z][A-Z0-9-]*) · (MINIMAL|STANDARD|FULL)\]")
+# WAKEUP rename (Hadi 2026-12-16 22:19-22:22): TLDR jobs are now wakeup jobs.
+# Cutover: the gate accepts BOTH `[WAKEUP · X · T]` and legacy `[TLDR · X · T]`
+# until both sides have switched and one clean WAKEUP round lands; --fix
+# prepends the new WAKEUP form. Tightening (refuse TLDR) is a later step.
+FORM_WORDS = ("WAKEUP", "TLDR")
+TAG_RE = re.compile(r"^\[(?:(?:WAKEUP|TLDR) · )?([A-Z][A-Z0-9-]*) · (MINIMAL|STANDARD|FULL)\]")
 
 
 def expected_tag(job, tier):
     name, tldr = JOB_TAGS.get(job, (None, True))
     if name is None:
-        return f"[TLDR · <NAME> · {tier}]"
-    return f"[TLDR · {name} · {tier}]" if tldr else f"[{name} · {tier}]"
+        return f"[WAKEUP · <NAME> · {tier}]"
+    return f"[WAKEUP · {name} · {tier}]" if tldr else f"[{name} · {tier}]"
 
 
 def prefix_problem(job, tier, body):
@@ -64,8 +69,8 @@ def prefix_problem(job, tier, body):
         return f"report does not start with {expected_tag(job, tier)}"
     name, tag_tier = m.group(1), m.group(2)
     want_name, tldr_required = JOB_TAGS.get(job, (None, False))
-    if tldr_required and not body.startswith("[TLDR · "):
-        return f"report tag {m.group(0)} lacks the TLDR form {expected_tag(job, tier)}"
+    if tldr_required and not body.startswith(tuple(f"[{w} · " for w in FORM_WORDS)):
+        return f"report tag {m.group(0)} lacks the WAKEUP form {expected_tag(job, tier)}"
     if want_name and name != want_name:
         return f"report tag name {name} != {want_name} for {job} (want {expected_tag(job, tier)})"
     if tag_tier != tier:
@@ -195,14 +200,19 @@ def selftest():
     # --fix repairs a tagless body-file in place, then logs; wrong tag not guessed
     rc, logged, fixed = run("sz-spec-gap-audit", "STANDARD",
                             "deviation 238 (unchanged)", fix=True)
-    assert (rc, logged) == (0, True) and fixed.startswith("[TLDR · SPEC-GAP · STANDARD]\ndeviation"), fixed
+    assert (rc, logged) == (0, True) and fixed.startswith("[WAKEUP · SPEC-GAP · STANDARD]\ndeviation"), fixed
     assert run("sz-tldr-5min", "STANDARD", "[TLDR · STANDARD] x", fix=True)[0] == 2
     rc, logged, fixed = run("sz-deviation-top10", "MINIMAL", "deviation 238", fix=True)
-    assert (rc, logged) == (0, True) and fixed.startswith("[TLDR · DEVIATION · MINIMAL]\ndeviation"), fixed
+    assert (rc, logged) == (0, True) and fixed.startswith("[WAKEUP · DEVIATION · MINIMAL]\ndeviation"), fixed
     # unknown job: generic tag at position 0 passes, summary refuses
     assert run("sz-new-job", "FULL", "[TLDR · NEWJOB · FULL] x")[:2] == (0, True)
     assert run("sz-new-job", "FULL", "New job completed. [TLDR · NEWJOB · FULL]")[0] == 2
-    print("report_log selftest 18/18 OK")
+    # WAKEUP cutover (Hadi 22:19-22:22): new form passes, legacy still passes, WAKE (no UP) refuses
+    assert run("sz-tldr-5min", "STANDARD", "[WAKEUP · SPRINT · STANDARD]\nlinks")[:2] == (0, True)
+    assert run("sz-noema-liaison", "MINIMAL", "[WAKEUP · LIAISON · MINIMAL] x")[:2] == (0, True)
+    assert run("sz-tldr-5min", "STANDARD", "[WAKE · SPRINT · STANDARD] x")[0] == 2
+    assert run("sz-tldr-5min", "FULL", "[WAKEUP · SPRINT · STANDARD] x")[0] == 2
+    print("report_log selftest 22/22 OK")
     return 0
 
 

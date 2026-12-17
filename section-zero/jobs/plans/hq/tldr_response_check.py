@@ -78,7 +78,7 @@ def sql(since, seq, page):
         "role::text AS r, message_source AS src, "
         "substring(text_content from 'job_id: ([A-Za-z0-9_.-]+)') AS job, "
         "left(regexp_replace(coalesce(text_content,''), '\\s+', ' ', 'g'), 160) AS head, "
-        "CASE WHEN strpos(coalesce(text_content,''), '[TLDR') > 0 THEN 1 ELSE 0 END AS has_tldr, "
+        "CASE WHEN strpos(coalesce(text_content,''), '[TLDR') > 0 OR strpos(coalesce(text_content,''), '[WAKEUP') > 0 THEN 1 ELSE 0 END AS has_tldr, "
         "CASE WHEN strpos(coalesce(text_content,''), '[RAVI →') > 0 THEN "
         "left(regexp_replace(substr(text_content, strpos(text_content, '[RAVI →')), '\\s+', ' ', 'g'), 900) "
         "ELSE '' END AS ravi_line, "
@@ -266,7 +266,8 @@ JOB_TAG_NAMES = {  # job_id -> tag name its body requires (report_log.JOB_TAGS)
     "sz-noema-liaison": "LIAISON", "sz-manifesto-hourly": "MANIFESTO",
     "sz-dashboard-30min": "DASHBOARD", "sz-deviation-top10": "DEVIATION",
 }
-TAG_START_RE = re.compile(r"^\[(?:TLDR · )?([A-Z][A-Z0-9-]*) · (?:MINIMAL|STANDARD|FULL)\]")
+# WAKEUP rename (Hadi 2026-12-16 22:19-22:22): accept [WAKEUP · X · T] and legacy [TLDR · X · T] during cutover
+TAG_START_RE = re.compile(r"^\[(?:(?:WAKEUP|TLDR) · )?([A-Z][A-Z0-9-]*) · (?:MINIMAL|STANDARD|FULL)\]")
 
 
 def prefixed_ok(t):
@@ -300,7 +301,7 @@ def prefix_miss(t):
     job = t.get("job") or "?"
     worker = _norm(t.get("worker_head"))
     if not worker:
-        return (f"no [TLDR prefix (prefix owner: producer {job}; "
+        return (f"no [WAKEUP prefix (prefix owner: producer {job}; "
                 f"no worker_message in record, paste unattributed)")
     want = JOB_TAG_NAMES.get(job)
     m = TAG_START_RE.match(worker)
@@ -479,7 +480,12 @@ def selftest():
     assert len(m28) == 1 and "did not paste verbatim" in m28[0], m28                             # 28 tagless + summarised: both named
     m29 = judge(aturn("sz-deviation-top10", "", "Deviation round done"))[2]
     assert len(m29) == 1 and "prefix owner: producer sz-deviation-top10" in m29[0], m29          # 29 no evidence: producer named owner
-    print("selftest 35/35 OK")
+    assert prefixed_ok(turn("sz-tldr-5min", "[WAKEUP · SPRINT · STANDARD] links"))              # 30 WAKEUP form passes (Hadi 22:19-22:22)
+    assert not prefixed_ok(turn("sz-tldr-5min", "[WAKE · SPRINT · STANDARD] links"))             # 31 WAKE without UP refuses
+    assert not prefixed_ok(turn("sz-spec-gap-audit", "[WAKEUP · SPRINT · STANDARD] x"))         # 32 wrong job's tag, new form
+    assert judge(aturn("sz-tldr-5min", "[WAKEUP · SPRINT · STANDARD] links",
+                       "[WAKEUP · SPRINT · STANDARD] links"))[2] == []                           # 33 WAKEUP verbatim: clean
+    print("selftest 39/39 OK")
 
 
 if __name__ == "__main__":

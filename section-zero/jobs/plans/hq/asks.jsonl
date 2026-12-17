@@ -585,3 +585,11 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T03:23:54Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T03:23:54Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T03:24:30Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T03:24:39Z"}
+{"ev": "add", "id": "A-98", "job": "sz-tldr-5min", "kind": "MINT", "resp": "production", "what": "ASSET-ADOPT R10 fill blocked: unit-10 brief cites storyboard-v3 sha b27c7f8d but local PDF sha256 d4d0b462; reconcile bytes/evidence before enqueueing U10 pair, depth stays 1/2", "evidence": "sprint 2222 grep brief b27c7f8d vs sha256sum d4d0b462; U9 R9 unblocked landing PDF 7a9a4a8d8", "concept": "C375", "ts": "2026-12-17T03:25:57Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T03:25:59Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T03:25:59Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T03:26:08Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T03:26:08Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T03:27:03Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T03:27:03Z"}

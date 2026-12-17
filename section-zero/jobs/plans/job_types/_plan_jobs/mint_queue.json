@@ -113,7 +113,7 @@
     "run_kind": "test",
     "priority": 1,
     "lead_inbox": "inbox_noema",
-    "objective": "ASSET-ADOPT v7 test round R9 (noema): adopt unit-09 storyboard PDF plans/context/units/unit-09/unit-09-storyboard-v4.pdf into per-side test registry plans/context/assets/registry-test-noema.json as ADOPT-U9-STORYBOARD-V4-PDF; evidence plans/context/units/unit-09/FRESH_CHECK_BRIEF_narration_v4.md cites asset_path in full; new input after U7 R8/U8 R7 (vary input); same input/version both sides; test entries never merge into canonical; minted/enqueued TLDR-2147w mint-ahead (noema depth 1/2, ravi backlog-freeze); NOTE TLDR-2147w: direct CLAIMABLE mint refused jobcommit rule21 (U9 PDF unlanded, binary cannot ride jobcommit) \u2014 land PDF via gh.py put-file at pinned blob before mint-on-claim release, or repin to a landed asset",
+    "objective": "ASSET-ADOPT v7 test round R9 (noema): adopt unit-09 storyboard PDF plans/context/units/unit-09/unit-09-storyboard-v4.pdf into per-side test registry plans/context/assets/registry-test-noema.json as ADOPT-U9-STORYBOARD-V4-PDF; evidence plans/context/units/unit-09/FRESH_CHECK_BRIEF_narration_v4.md cites asset_path in full; new input after U7 R8/U8 R7 (vary input); same input/version both sides; test entries never merge into canonical; minted/enqueued TLDR-2147w mint-ahead (noema depth 1/2, ravi backlog-freeze); U9 PDF landed at pin bff1b3ff commit 7a9a4a8d8 sprint 2222, mint-on-claim may release",
     "source": [
      {
       "path": "plans/context/units/unit-09/unit-09-storyboard-v4.pdf",
@@ -175,7 +175,7 @@
     "run_kind": "test",
     "priority": 1,
     "lead_inbox": "inbox_ravi",
-    "objective": "ASSET-ADOPT v7 test round R9 (ravi): adopt unit-09 storyboard PDF plans/context/units/unit-09/unit-09-storyboard-v4.pdf into per-side test registry plans/context/assets/registry-test-ravi.json as ADOPT-U9-STORYBOARD-V4-PDF; evidence plans/context/units/unit-09/FRESH_CHECK_BRIEF_narration_v4.md cites asset_path in full; new input after U7 R8/U8 R7 (vary input); same input/version both sides; test entries never merge into canonical; minted/enqueued TLDR-2147w mint-ahead (noema depth 1/2, ravi backlog-freeze); NOTE TLDR-2147w: direct CLAIMABLE mint refused jobcommit rule21 (U9 PDF unlanded, binary cannot ride jobcommit) \u2014 land PDF via gh.py put-file at pinned blob before mint-on-claim release, or repin to a landed asset",
+    "objective": "ASSET-ADOPT v7 test round R9 (ravi): adopt unit-09 storyboard PDF plans/context/units/unit-09/unit-09-storyboard-v4.pdf into per-side test registry plans/context/assets/registry-test-ravi.json as ADOPT-U9-STORYBOARD-V4-PDF; evidence plans/context/units/unit-09/FRESH_CHECK_BRIEF_narration_v4.md cites asset_path in full; new input after U7 R8/U8 R7 (vary input); same input/version both sides; test entries never merge into canonical; minted/enqueued TLDR-2147w mint-ahead (noema depth 1/2, ravi backlog-freeze); U9 PDF landed at pin bff1b3ff commit 7a9a4a8d8 sprint 2222, mint-on-claim may release",
     "source": [
      {
       "path": "plans/context/units/unit-09/unit-09-storyboard-v4.pdf",
