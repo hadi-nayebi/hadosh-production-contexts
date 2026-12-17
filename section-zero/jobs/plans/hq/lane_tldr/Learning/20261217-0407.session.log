@@ -1,0 +1,14 @@
+session_id: learning-0407-worker-ab69a227
+RUN sync merge_sync.py head ab69a22791778dae7d88c307f8d8f66055b900f6 exit 0 priority_fetch 19 fetched_rest 49 named all sha-ok syncset_missing_final 2291
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Learning=condenser exit 0
+RUN read previous 20261217-0357 TLDR+resp pair present exit 0
+DECIDE resp-debt none; proceed to pick
+RUN SZ_HEAD_SHA=ab69a22791778dae7d88c307f8d8f66055b900f6 lane_wake.py --lane Learning --worker Learning-0407 --side noema --claim exit 0 (DEADLINE-REASSIGNED fallback REVIEW PDF-ASSEMBLE-U8-ravi-REG5, no claim)
+DECIDE worker reviews, does not stamp; responder stamps jobs.py review
+RUN fetch deliverables panel_map.json record.txt unit-08.pdf blobs exit 0
+RUN pdf_checks.py scene-lines unit-08.pdf --expect-ids-from PDF-SEGMENT-U8-ravi-PROD/segments.json PASS exit 0
+BLOCKED font_pin_check --glyphs exit 1 font file missing from sync set; fetched PatrickHand-Regular.ttf blob exit 0
+RUN font_pin_check.py --glyphs unit-08.pdf --overlay-ok OK exit 0
+RUN pdf_checks.py assembled unit-08.pdf --pages 5 PASS exit 0
+RUN sha256sum unit-08.pdf matches record.txt exit 0; panel_map 15 panels; census 37 TLDR 37 resp all picked none
+SKIP minting (stars before backlog, lane never mints); SKIP team/HQ/inbox/voice (agent layer)
