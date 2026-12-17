@@ -3,6 +3,7 @@
 
   asset_checks.py duration <file> [--min S] [--max S]      media length within bounds (ffprobe)
   asset_checks.py dims <file> --min-w W --min-h H          image/video frame size at least W x H
+  asset_checks.py pdf-pages <file> --exact N               PDF page count recomputed, equals N
   asset_checks.py provenance <file> --require k1,k2,...    every key present with a non-empty value;
                                                            *_url keys must be http(s) URLs
   asset_checks.py signal <audio> --min-db D                mean volume above D dBFS (refuses silence)
@@ -188,6 +189,37 @@ def dims(path, w, h, exact=False, frame_aspect=False):
         return False, f"{W}x{H} != exact frame {w}x{h} (Noema VID-EDIT r2)"
     if W < w or H < h: return False, f"{W}x{H} < {w}x{h}"
     return True, f"{W}x{H} ok"
+
+def pdf_pages(path, exact=None):
+    """Page count recomputed from the PDF itself, never claimed
+    (objquest22: ASSET-ADOPT measured.pages was a positive-int claim
+    while measured.bytes was recomputed -- a wrong page count sealed).
+    pdfinfo primary; raw /Type /Page count fallback for hosts without
+    poppler. Unparseable or zero pages refuses."""
+    if not path or not os.path.isfile(path):
+        return False, f"pdf-pages: missing file {path}"
+    n = None
+    try:
+        out = subprocess.run(["pdfinfo", path], capture_output=True,
+                             text=True, timeout=30)
+        m = re.search(r"^Pages:\s*(\d+)", out.stdout, re.M)
+        if out.returncode == 0 and m:
+            n = int(m.group(1))
+    except Exception:
+        n = None
+    if n is None:
+        try:
+            data = open(path, "rb").read()
+        except Exception as e:
+            return False, f"pdf-pages: unreadable {path}: {e}"
+        if not data.startswith(b"%PDF"):
+            return False, f"pdf-pages: {path} is not a PDF"
+        n = len(re.findall(rb"/Type\s*/Page(?![s\w])", data)) or None
+    if not n:
+        return False, f"pdf-pages: no page count recomputable from {path}"
+    if exact is not None and n != exact:
+        return False, f"pdf-pages: {path} has {n} pages, claimed {exact}"
+    return True, f"pdf-pages: {path} {n} pages recomputed"
 
 def still_format(path):
     # Noema IMG-FIND r3: a 1920x1080 mp4 renamed .png passed dims,
@@ -2941,6 +2973,17 @@ def selftest():
     open(rv, "w").write("lufs: -16\nlead_s: 0.2\nvoice: ravi\n")
     t(main(["record-values", rv, "--numeric", "lufs:-20:-12", "--numeric", "lead_s:0:0.5",
             "--pattern", "voice=^ravi$"]) == 0, "all repeated flags in bounds accepted")
+
+    # objquest22: measured.pages recomputed, never claimed
+    _pdf = os.path.join(d, "two.pdf")
+    open(_pdf, "wb").write(b"%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n"
+        b"2 0 obj<</Type/Pages/Kids[3 0 R 4 0 R]/Count 2>>endobj\n"
+        b"3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]>>endobj\n"
+        b"4 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]>>endobj\n%%EOF\n")
+    t(pdf_pages(_pdf, 2)[0], "pdf-pages honest count accepted (objquest22)")
+    t(not pdf_pages(_pdf, 16)[0], "pdf-pages claimed 16 vs real 2 refused (objquest22)")
+    t(not pdf_pages(png, 1)[0], "pdf-pages non-PDF refused (objquest22)")
+    t(not pdf_pages(os.path.join(d, "none.pdf"), 1)[0], "pdf-pages missing refused (objquest22)")
     print(f"selftest {ok}/{n}"); return 0 if ok == n else 3
 
 def main(a):
@@ -2958,6 +3001,7 @@ def main(a):
     elif cmd == "dims": r = dims(f, arg(a, "--min-w", int), arg(a, "--min-h", int), "--exact" in a, "--frame-aspect" in a)
     elif cmd == "edit-record": r = edit_record(f, a[2], arg(a, "--source-dur"))
     elif cmd == "still-format": r = still_format(f)
+    elif cmd == "pdf-pages": r = pdf_pages(f, arg(a, "--exact", int))
     elif cmd == "provenance" and "--require" in a:
         lic = arg(a, "--licences", str); fb = arg(a, "--forbid", str)
         r = provenance(f, arg(a, "--require", str).split(","), lic.split(",") if lic else None, arg(a, "--track", str), fb.split(",") if fb else None)
