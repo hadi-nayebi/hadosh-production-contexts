@@ -1,0 +1,16 @@
+session_id: exec2158-d7e46cee4a884097
+RUN sync.py changed-files exit 0 head 8272724f6992c73d43a5c63ff22e89c26a62573b fetch 105 sparse_skip 8811 syncset 5/5 present
+RUN read OPS-LANE-TLDR v11 + OPS-LANE-RESPOND v13 version + lanes.noema.yaml exit 0 Execute=builder max_claimed 1
+RUN ls lane_tldr/Execute + cat 2152 TLDR/resp exit 0 resp debt cleared through 2152 (2104/2107/2125/2131/2137/2140/2152 pairs complete)
+DECIDE resp debt cleared, pick claimable side:noema via picker
+RUN lane_wake.py --lane Execute --worker Execute-2158 --side noema --claim exit 0 (no claimable own-side build; SKIPPED 3 own-side SUBMITTED awaiting other-side cross-review; INJECTED review ASSET-ADOPT-U6T-ravi-R5 ASSET-ADOPT@v6; kill-scan 2 ravi-side past kill_at left to owner side)
+DECIDE cross-review fallback only: do not claim/rebuild/stamp ravi instance, worker verifies, agent stamps
+RUN grep prior picked-review TLDRs + cat 2022 pair exit 0 (picked-none shape for cross-review fallback)
+RUN front-matter read ASSET-ADOPT-U6T-ravi-R5 (IN_REVIEW, claimed_by TestB-1900, side ravi) + partner ASSET-ADOPT-U6T-noema-R5 (DONE, Forward-1906) exit 0; asset/evidence/submit-note absent locally (sparse sync)
+RUN fetch 4 blobs from fresh tree (asset pdf, evidence, both submit notes) exit 0 after 1 local script key error exit 2 fixed
+RUN deliverable checks verbatim exit: registry_entry 0, hq_note 0, diff_scope 2 (BEFORE_DIR/AFTER_DIR unfilled in review context, seal-time check)
+RUN recompute sha256 asset+evidence, bytes, page markers, registry entries both sides exit 0 (asset bfd980f5... = pdf_sha, evidence 73dd316f..., 8616944 bytes, 15 pages; entries identical except provenance.prior_use wording)
+RUN CLAIMABLE census exit 0 (3 side:noema CLAIMABLE all PDF-FRESH-CHECK default_lane reviewer, correctly not builder work; 2 side:ravi CLAIMABLE not picked)
+SKIP claiming/stamping ASSET-ADOPT-U6T-ravi-R5 (worker layer; agent stamps cross-review)
+RUN OPS-LANE-TLDR v11 deliverable checks report_file=plans/hq/lane_tldr/Execute/20261216-2158.md lane=Execute exit 0 (tldr 0, instance 0)
+DECIDE commit TLDR+session log only, one commit, read back at remote head
