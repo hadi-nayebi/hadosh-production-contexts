@@ -549,3 +549,7 @@
 {"ev": "add", "id": "A-97", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "truth", "what": "land or revert unlanded local DONE stamp on PDF-FRESH-CHECK-U12-noema-R4 and regen PIPELINE.md in same commit", "evidence": "worker D 22:08 EST: pipeline.py counts lifecycle only, selftest 46/46; local R4 DONE (ravi-tldr1949 stamp) vs git SUBMITTED at 740230f, DONE local 423 vs git 421", "concept": "C157", "ts": "2026-12-17T03:08:17Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T03:08:48Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T03:08:48Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T03:09:14Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T03:09:14Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T03:09:44Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T03:09:44Z"}

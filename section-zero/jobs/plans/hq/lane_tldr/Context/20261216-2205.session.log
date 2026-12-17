@@ -1,0 +1,44 @@
+session_id: ctx-worker-20261216-2205-a179a536
+22:06:15 step 1 RUN python3 -c "import pathlib,secrets; p=pathlib.Path('plans/hq/lane_tldr/Context/20261216-2205.session.log'); t=p.read_text(); t=t.replace('ctx-worker-20261216-2205-\n','ctx-worker-20261216-2205-'+secrets.token_hex(4)+'\n',1); p.write_text(t); print(p.read_text().splitlines()[0])"
+22:06:15 step 1 EXIT 0 session_id: ctx-worker-20261216-2205-a179a536
+22:06:38 step 2 RUN cat plans/AGENTS.md
+22:06:38 step 2 EXIT 0 - 2026-12-12 SWEEP-0135-B: removed: pointer to deleted superseded lines → removed
+22:06:43 step 3 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+22:06:43 step 3 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+22:06:43 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%H %ci %s' FETCH_HEAD
+22:06:45 step 4 EXIT 0 67603bc7e23555aef109c2b6cd03868081ef57a9 2026-12-16 22:06:32 -0500 Execute 2158 resp accept cross-review yes
+22:06:54 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2205 --side ravi --claim
+22:07:19 step 5 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+22:07:28 step 6 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; echo ---OPEN---; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+22:07:28 step 6 EXIT 0 allocation
+22:07:36 step 7 RUN ls -t plans/hq/lane_tldr/Context/*.md | head -8; echo ---; for f in $(ls -t plans/hq/lane_tldr/Context/20261216-2*.md | grep -v resp | head -3); do echo ==$f; cat $f; echo; done
+22:07:36 step 7 EXIT 0 🎯 A-89 LANE · Picker review-instead fallback lists own-side SUBMITTED runs ravi side cannot cross-review · evidence Context 2156 lane_wake exit 4 review-instead ASSET-ADOPT-U7T-rav
+22:07:52 step 8 RUN echo "$(date +%H:%M:%S) DECIDE picked none exit 4; route via existing open asks A-47/A-89, no new ask (repeat); carry resp-debt debt=5 oldest 20261216-0944 into findings/actions per OPS-LANE-TLDR v12" >> plans/hq/lane_tldr/Context/20261216-2205.session.log; date '+%H:%M:%S'; grep -c ' RUN ' plans/hq/lane_tldr/Context/20261216-2205.session.log; cat plans/hq/lane_tldr/Context/20261216-2205.session.log
+22:07:52 DECIDE picked none exit 4; route via existing open asks A-47/A-89, no new ask (repeat); carry resp-debt debt=5 oldest 20261216-0944 into findings/actions per OPS-LANE-TLDR v12
+22:07:52 step 8 EXIT 0 22:07:52 DECIDE picked none exit 4; route via existing open asks A-47/A-89, no new ask (repeat); carry resp-debt debt=5 oldest 20261216-0944 into findings/actions per OPS-LANE-TLDR
+22:08:33 step 9 RUN python3 - <<'PY'
+import re, subprocess, json
+t=open('plans/job_types/ops/OPS-LANE-TLDR.md').read()
+fm=t.split('---',2)[1]
+m=re.search(r'^deliverables: (\[.*\])$', fm, re.M)
+d=json.loads(m.group(1))
+chk=d[0]['check'].replace('<report_file>','plans/hq/lane_tldr/Context/20261216-2205.md')
+print('check cmd:', chk[:120],'...')
+p=subprocess.run(chk, shell=True)
+print('TLDR deliverable1 check exit', p.returncode)
+PY
+git -C ~/workspace/section-zero/repo status --porcelain 2>/dev/null | head; ls -l plans/hq/asks.jsonl
+22:08:33 step 9 EXIT 0 -rw-rw---- 1 root nogroup 77755 Dec 16 22:08 plans/hq/asks.jsonl
+22:08:56 step 10 RUN python3 - <<'PY'
+import subprocess, json, sys
+lines=open('plans/job_types/ops/OPS-LANE-TLDR.md').read().splitlines()
+dl=[l for l in lines if l.startswith('deliverables: ')][0]
+d=json.loads(dl[len('deliverables: '):])
+chk=d[0]['check'].replace('<report_file>','plans/hq/lane_tldr/Context/20261216-2205.md')
+p=subprocess.run(chk, shell=True)
+print('TLDR deliverable1 check exit', p.returncode)
+sys.exit(p.returncode)
+PY
+22:08:57 step 10 EXIT 0 TLDR deliverable1 check exit 0
+22:09:01 step 11 RUN python3 plans/context/jobcommit.py TLDR-2205 'Context 2205 picked none exit 4, resp-debt 5' --files plans/hq/lane_tldr/Context/20261216-2205.md plans/hq/lane_tldr/Context/20261216-2205.session.log plans/hq/asks.jsonl --author ravi
+22:09:02 step 11 EXIT 0 2026-12-16 22:09:02 QUEUED TLDR-2205 catalog/done (rowless): Context 2205 picked none exit 4, resp-debt 5 (3 files, depth 4)

@@ -1,0 +1,98 @@
+[
+ {
+  "job_id": "TLDR-2207",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2206-resp.md",
+   "hq/lane_tldr/TestB/20261216-2206-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2206 accept",
+  "enqueued_at": 1797476929.0207164
+ },
+ {
+  "job_id": "MANIFESTO-2210",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pipeline.py",
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261216-2208-2__manifesto__2208.md",
+   "hq/team_ravi/manifesto-20261216-2208__manifesto__2208.md",
+   "jobs/ctx/MANIFESTO-2210.md",
+   "manifesto/20261216-22.md"
+  ],
+  "deletes": [],
+  "lines_added": 85,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 22:00 pipeline lifecycle hardening selftest 46/46 time ledger asks A-97",
+  "enqueued_at": 1797476938.5246513
+ },
+ {
+  "job_id": "MAIN-2212h",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1368.lock",
+   "hq/inbox_ravi/r-1368.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 22:08 x2 + root cause + review deadline fallback, r-1368",
+  "enqueued_at": 1797476942.3038318
+ },
+ {
+  "job_id": "TLDR-2205",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2205-resp.md",
+   "hq/lane_tldr/Context/20261216-2205-resp.session.log",
+   "hq/lane_tldr/Context/20261216-2205.md",
+   "hq/lane_tldr/Context/20261216-2205.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 91,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 2205 picked none exit 4, resp-debt 5"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2205",
+  "enqueued_at": 1797476942.506437
+ },
+ {
+  "job_id": "SWEEP-2210",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1367.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

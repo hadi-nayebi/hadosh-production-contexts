@@ -38,7 +38,12 @@ def fm(path):
             if re.fullmatch(r"\[[A-Za-z0-9_, '\"]*\]", v):
                 d[key] = [x.strip(" '\"") for x in v[1:-1].split(",") if x.strip()]
             elif v:
-                d[key] = v.strip("'\"")
+                # A-82: lifecycle is the authoritative state and one token;
+                # a trailing YAML comment must not mint a phantom state
+                # ("SUBMITTED # owed" counted as neither SUBMITTED nor DONE),
+                # and done_at/status/history never override it.
+                d[key] = v.split()[0].strip("'\"") if key == "lifecycle" \
+                    else v.strip("'\"")
             else:
                 d[key] = []
         elif key and isinstance(d.get(key), list):
@@ -903,7 +908,22 @@ def main(argv):
             assert _sc == 0 and "1 violation(s) across 1 skill" in _sm  # 44 debt counted
             os.unlink(os.path.join(td, "job_types", "_skills", "X.skill.md"))
             assert skill_bias_consumer(td)[0] == 1  # 45 missing refuses
-        print("pipeline selftest 45/45 PASS"); return 0
+        # A-82 plant: lifecycle authoritative over done_at/status/history;
+        # trailing comment on lifecycle must not mint a phantom state
+        with tempfile.TemporaryDirectory() as td:
+            os.makedirs(os.path.join(td, "job_instances"))
+            open(os.path.join(td, "job_instances", "FC-U12-noema-R4.md"),
+                 "w").write(
+                "---\ntype_id: FC\ninstance_id: FC-U12-noema-R4\n"
+                "lifecycle: SUBMITTED # cross-review owed\nstatus: DONE\n"
+                "done_at: '2026-12-17T00:20:05+00:00'\nhistory:\n"
+                "- 2026-12-17T00:56:14+00:00 IN_REVIEW->DONE\n---\n")
+            _i82, _l82, _c82, _d82, _q82, _h82 = collect(plans=td)
+            assert _i82[0]["lifecycle"] == "SUBMITTED", _i82  # 46
+            s82 = render(_i82, {}, {"FC": {"group": "pdf"}}, now="T")
+            assert "Instances 1: SUBMITTED 1" in s82, s82
+            assert "awaiting review 1" in s82, s82
+        print("pipeline selftest 46/46 PASS"); return 0
     _inst, _ledger, _catalog, _drafts, _queue, _holds = collect()
     _fresh, _why = ledger_freshness(PLANS, _inst)
     if not _fresh:
