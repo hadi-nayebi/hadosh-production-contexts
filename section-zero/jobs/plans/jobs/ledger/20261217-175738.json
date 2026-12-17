@@ -1,0 +1,21 @@
+[
+ {
+  "job_id": "TLDR-1753a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2023.lock",
+   "hq/inbox_ravi/r-2023.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1753 noema note r-2023 n-2646 n-2647",
+  "enqueued_at": 1797548185.3479757
+ }
+]
