@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "TLDR-1918",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-1918-resp.md",
+   "hq/lane_tldr/Context/20261216-1918-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1918",
+  "enqueued_at": 1797466972.2310424
+ },
+ {
+  "job_id": "MAIN-1912f",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 67,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-29 builder-lane review fallback in lane_wake pick_all: own-side SUBMITTED review work when no claimable build work; selftest 99/99",
+  "enqueued_at": 1797467009.8257723
+ },
+ {
+  "job_id": "SYNC-MERGE-1924",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1924",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

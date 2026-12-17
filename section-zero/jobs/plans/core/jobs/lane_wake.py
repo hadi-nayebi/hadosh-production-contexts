@@ -130,12 +130,29 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
     Returns (chosen or None, skipped [(id, reason)]). Pure: the selftest plants every rule.
     Test lane: best pickable test instance first; graduated production only as fallback when
     no test instance is pickable (production never outranks test, whatever its priority).
-    Production lane: production only. Ineligible production is reported skipped either way."""
-    tests, prods, skipped, spare = [], [], [], []
+    Production lane: production only. Ineligible production is reported skipped either way.
+    Builder-lane review fallback (A-29, MAIN-1912f): with no pickable own-side build work, a
+    builder (test) lane is offered own-side SUBMITTED instances awaiting review/stamp instead
+    of idling beside them (Context picked none 18:55 while ravi calibration panels sat
+    SUBMITTED and the only claimable panels were noema-side). Same rules as the MAIN-1905r
+    production fallback: never cross-side (unknown side never passes), never claimed
+    (CLAIMED/RUNNING is live build work, never offered; an already-stamped SUBMITTED is not
+    offered again), standards gate still binds. Review never outranks build work."""
+    tests, prods, skipped, spare, reviews = [], [], [], [], []
     if grads is None: grads = graduated_types()
     if holds is None: holds = production_holds.load()   # C173: held types offer no production (test/CAL still offered)
     for c in cands:
         fm = c[4]
+        if fm.get("lifecycle") == "SUBMITTED":
+            if run_kind == "production":
+                skipped.append((c[2], "SUBMITTED review work: production lane takes production/test fallback, not review")); continue
+            if not side or side_of(fm) != side:
+                skipped.append((c[2], f"side {side_of(fm)} != {side}: review fallback is own-side only")); continue
+            if fm.get("review"):
+                skipped.append((c[2], "SUBMITTED but already review-stamped: not offered again")); continue
+            why = gate(fm)
+            if why: skipped.append((c[2], why)); continue
+            reviews.append(c); continue
         # watchdog1243 (Hadi 12:47, r-1070, D28 ruled): ONE production pool —
         # graduated production is minted once and any lane either side claims
         # it, so the side filter binds test rounds only. side=pool also passes.
@@ -163,7 +180,7 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
         ids = {c[2] for c in spare}
         skipped = [(i, w) for i, w in skipped if i not in ids]
         return spare, skipped
-    return tests + prods, skipped
+    return (tests + prods) or reviews, skipped
 
 def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None):
     ordered, skipped = pick_all(cands, side, gate, run_kind, grads, holds)
@@ -888,7 +905,27 @@ def selftest():
     ch, sk = pick([C("B-ravi-R1", run_kind="test", type_id="T", type_version=10)], side="ravi",
                   gate=lambda fm: "standards gate: refused", run_kind="production", grads=G, holds={})
     assert ch is None and sk; ok += 1                                     # 92 fallback still obeys the standards gate
-    print(f"lane_wake selftest PASS {ok}/93")
+    # A-29 planted: builder lane with no own-side build work falls back to own-side review
+    _sub = lambda iid, **k: C(iid, lifecycle="SUBMITTED", claimed_by="Context-1838", **k)
+    ch, sk = pick([_sub("P-ravi-R1"), C("Q-ravi-R2", run_kind="test", type_id="T", type_version=10)],
+                  side="ravi", gate=lambda fm: None, grads=G, holds={})
+    assert ch[2] == "Q-ravi-R2"; ok += 1                                  # 93 build work outranks review fallback
+    ch, sk = pick([C("P-noema-R1", run_kind="test", type_id="T", type_version=10), _sub("P-ravi-R1")],
+                  side="ravi", gate=lambda fm: None, grads=G, holds={})
+    assert ch[2] == "P-ravi-R1" and len(sk) == 1; ok += 1                 # 94 only cross-side build work -> own SUBMITTED review picked
+    ch, sk = pick([_sub("P-noema-R1"), _sub("P-R9")], side="ravi", gate=lambda fm: None, grads=G, holds={})
+    assert ch is None and len(sk) == 2; ok += 1                           # 95 review fallback never cross-side, unknown side never passes
+    ch, sk = pick([C("P-ravi-R1", lifecycle="CLAIMED", claimed_by="Context-1"),
+                   _sub("P-ravi-R2", review={"by": "Context-agent", "verdict": "yes"})],
+                  side="ravi", gate=lambda fm: None, grads=G, holds={})
+    assert ch is None and len(sk) == 2; ok += 1                           # 96 never steals claimed work, never re-offers stamped review
+    ch, sk = pick([_sub("P-ravi-R1")], side="ravi",
+                  gate=lambda fm: "standards gate: refused", grads=G, holds={})
+    assert ch is None and sk; ok += 1                                     # 97 review fallback still obeys the standards gate
+    ch, sk = pick([_sub("P-ravi-R1")], side="ravi", gate=lambda fm: None,
+                   run_kind="production", grads=G, holds={})
+    assert ch is None and sk; ok += 1                                     # 98 production lane does not take review fallback
+    print(f"lane_wake selftest PASS {ok}/99")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
@@ -1066,6 +1103,18 @@ def main():
     # MAIN-1250p: the side filter lives in pick() only. next_for(side=a.side) dropped every other-side
     # instance before pick saw it, so the watchdog1243 pool rule was dead live (Production 1250 picked none).
     cands = jobs.next_for(a.lane, a.tags.split(",") if a.tags else None, top=200, side=None) or []
+    if a.run_kind != "production":
+        # A-29: next_for offers CLAIMABLE only, so SUBMITTED review work never reached pick_all
+        # and a builder lane idled beside its own side's submitted panels. Feed this lane's
+        # SUBMITTED instances (same lane/tag fit as next_for) after the build candidates;
+        # pick_all offers them only when no own-side build work is pickable.
+        _names = jobs.lane_names(a.lane)
+        _subs = [(fm.get("deadline") or "9999", fm.get("estimated_minutes", 10), fm["instance_id"], p, fm, body)
+                 for p, fm, body in jobs.all_inst() if fm.get("lifecycle") == "SUBMITTED"
+                 and (set(fm.get("side_chats") or []) | {fm.get("default_lane")}) & _names
+                 and (not a.tags or set(a.tags.split(",")) <= set(fm.get("filter_tags") or []))]
+        _subs.sort(key=lambda c: (int(c[4].get("priority", 50)), c[0], c[1], c[2]))
+        cands = cands + _subs
     ordered, skipped = pick_all(cands, a.side, run_kind=a.run_kind)
     chosen = ordered[0] if ordered else None
     for iid, why in skipped: print(f"SKIPPED {iid}: {why}")
@@ -1080,6 +1129,20 @@ def main():
         print("NONE claimable." + (" Every candidate was skipped (see SKIPPED)." if skipped else "") +
               (f" Review instead (non-maker): {subs[:5]}" if subs else "")); sys.exit(4 if skipped else 3)
     _, _, iid, p, fm, body = chosen
+    if fm.get("lifecycle") == "SUBMITTED":
+        # A-29 review fallback pick: not a build claim (jobs.claim refuses non-CLAIMABLE and
+        # claiming would corrupt the submitted state). Hand the lane agent the review/stamp
+        # act directly; the maker (claimed_by) never reviews their own submit.
+        _delivs = [d.get("path") for d in fm.get("deliverables") or [] if isinstance(d, dict) and d.get("path")]
+        print(f"INJECTED: review({iid}) · type({fm.get('type_id')}@v{fm.get('type_version')})")
+        print(f"REVIEW {iid} ({fm.get('type_id')}@v{fm.get('type_version')}, maker {fm.get('claimed_by')}) — "
+              f"no claimable own-side build work; review fallback (A-29), do NOT claim or rebuild it.")
+        print(f"objective: {fm.get('objective', '')}")
+        print(f"deliverables: {_delivs or 'see instance file'}")
+        print(f"Review the deliverables against the type's steps and the pinned input, rerun its "
+              f"deliverable checks, then stamp: python3 plans/core/jobs/jobs.py review {iid} "
+              f"--by {a.lane}-agent --verdict yes|no --evidence \"<what you checked>\"")
+        sys.exit(0)
     if not a.claim: print(f"NEXT {iid} ({fm.get('type_id')}, {fm.get('estimated_minutes')}m)"); sys.exit(0)
     def _refuse(c):
         try: skill_for(c[4]); style_for(c[4])
