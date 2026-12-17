@@ -1,0 +1,14 @@
+session_id: fwd0742-0a444fae12304dc2b7ae3ac76cf73878
+RUN sync head 0c39a6ea4d2b4545d26e429a36701c359731040c blobs 37436 truncated False exit 0
+RUN targeted fetch 13 under fetch_gate exit 0
+RUN lane_wake.py --lane Forward --worker Forward-0742 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U7S4P9-noema-REG3 kill 2026-12-17T13:08:25+00:00
+RUN poll claim 3x remote PENDING claimed_by empty head 48284d5b449d
+DECIDE claim queue lag repeats 0645/0715: land CLAIMED flip directly via gh_batch before generation
+RUN commit_batch claim exit 0 commit e544fd1274458f665c84af946b64e62c4bc377eb (one stale-head retry)
+RUN source pins 4/4 gitsha match exit 0
+RUN media.image_gen P9.prompt.txt verbatim 1920x1080 exit 0 seed d4913e59-cf47-4d78-869c-e4ca2e33fdce
+RUN view plate: boat + ageing house, growing hulls, 3 bright new arrows, no text, no split
+RUN jobs.py run-checks --live exit 0 checks 5/5
+RUN jobs.py seal SUBMITTED exit 0 own 4.2 queued ENG-seal-12523888
+DECIDE seal SUBMITTED, binary+seal+WAKEUP+log one batch commit, read back byte-identical
+SKIP own-side SUBMITTED cross-review candidates per picker; resp debt escalation-only
