@@ -16,7 +16,14 @@ until resps close. Ravi-lane debt (Context/TestB/Production) is named
 in the verdict but does not refuse: own rule, own owner, and refusing
 on another lead's historical debt would red every quote until fake
 backfill resps were invented. Pending (newest wake, resp may still
-land) is named, never debt. A tree whose sync set never fetched
+land) is named, never debt -- objquest21 measure bound: pending
+exempt forever meant a lane that dies after its newest wake never
+becomes debt (no later wake lands to promote it), so the consumer
+measured zero while the lane was dead. Pending older than
+PENDING_MAX_MIN (30m = 3x the slowest 10m lane cadence; resp turns
+run ~5m) is debt. Wake stamps are America/New_York wall time.
+Verdict carries the measure (wakes/closed/debt/pending-age per
+Noema lane), not only a binary. A tree whose sync set never fetched
 hq/lane_tldr/ refuses as blind (objquest10 shape): census needs
 filenames only, so sync templates materialize names, no blob fetch.
 
@@ -25,6 +32,8 @@ Exit 0 pass, 1 refuse (named), 2 usage.
 import os
 import sys
 import tempfile
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLANS = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -33,9 +42,20 @@ import lane_pair_check
 
 NOEMA_LANES = ("Execute", "Forward", "Reviews", "Learning")
 LANE_TLDR = os.path.join("hq", "lane_tldr")
+PENDING_MAX_MIN = 30
+WAKE_TZ = ZoneInfo("America/New_York")
 
 
-def verdict(plans):
+def _wake_age_min(stamp, now):
+    try:
+        t = datetime.strptime(stamp, "%Y%m%d-%H%M").replace(tzinfo=WAKE_TZ)
+    except ValueError:
+        return None
+    return (now - t.astimezone(timezone.utc)).total_seconds() / 60
+
+
+def verdict(plans, now=None, pending_max_min=PENDING_MAX_MIN):
+    now = now or datetime.now(timezone.utc)
     d = os.path.join(plans, LANE_TLDR)
     if not os.path.isdir(d):
         return 1, (f"REFUSED blind sync: {LANE_TLDR}/ absent from this tree -- "
@@ -53,8 +73,15 @@ def verdict(plans):
                    f"lane dir(s) {missing} absent -- partial sync cannot "
                    "prove resp-debt zero")
     rows = lane_pair_check.census(by)
-    refuse, named, pending = [], [], []
-    for lane, _n, debt, pend in rows:
+    refuse, named, pending, measure = [], [], [], []
+    for lane, n, debt, pend in rows:
+        age = _wake_age_min(pend[0], now) if pend else None
+        if pend and (age is None or age > pending_max_min):
+            debt = debt + pend  # stale pending is debt: dead lane shape
+            pend = []
+        if lane in NOEMA_LANES:
+            measure.append(f"{lane} {n - len(debt) - len(pend)}/{n} closed"
+                           + (f" pending-age {age:.0f}m" if pend and age is not None else ""))
         if debt and lane in NOEMA_LANES:
             refuse.append(f"{lane} resp-debt {len(debt)} oldest {debt[0]} "
                           "(lane pick-blocked until resps close)")
@@ -65,7 +92,7 @@ def verdict(plans):
             pending.append(f"{lane} pending {pend[0]}")
     if refuse:
         return 1, "REFUSED " + "; ".join(refuse + named)
-    msg = "resp-debt ok: noema lanes 0"
+    msg = "resp-debt ok: noema lanes 0 [" + ", ".join(measure) + "]"
     if named:
         msg += "; named " + "; ".join(named)
     if pending:
@@ -104,9 +131,16 @@ def selftest():
                 ["20261216-1010-xreview-noema.md", "20261216-1020.md",
                  "20261216-1020-resp.md"]}), 0),
     ]
+    cases += [
+        ("stale pending is debt (dead lane shape)",
+         _tree({**clean, "Reviews": ["20261216-0930.md"]}), 1),
+        ("unparseable pending stamp refuses",
+         _tree({**clean, "Reviews": ["20261316-1010.md"]}), 1),
+    ]
+    now = datetime(2026, 12, 16, 15, 20, tzinfo=timezone.utc)  # 10:20 EST
     fails = 0
     for name, td, want in cases:
-        code, msg = verdict(td)
+        code, msg = verdict(td, now=now)
         ok = (code == want)
         print(("PASS " if ok else "FAIL ") + name + f" exit {code}: {msg}")
         fails += not ok
@@ -117,7 +151,10 @@ def selftest():
 if __name__ == "__main__":
     if "--selftest" in sys.argv[1:]:
         sys.exit(selftest())
-    plans = sys.argv[1] if len(sys.argv) > 1 else PLANS
-    code, msg = verdict(plans)
+    args = [a for a in sys.argv[1:] if not a.startswith("--pending-max-min=")]
+    bound = next((int(a.split("=", 1)[1]) for a in sys.argv[1:]
+                  if a.startswith("--pending-max-min=")), PENDING_MAX_MIN)
+    plans = args[0] if args else PLANS
+    code, msg = verdict(plans, pending_max_min=bound)
     print(msg)
     sys.exit(code)
