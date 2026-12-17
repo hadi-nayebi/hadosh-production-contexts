@@ -1,0 +1,14 @@
+session_id: fwd0109-6e303c27ffd149d9bf549f389a167bfa
+RUN read custom skill multi_agent_video_studio + custom.github-actions connector doc + previous forward-20261217-0100 WAKEUP/session/sync.py exit 0
+DECIDE copy 0100 repo hardlink base into forward-20261217-0109, break hardlinks on plans text files (15760) so picker flips cannot mutate 0100 tree exit 0
+RUN python3 forward-20261217-0109/sync.py exit 0: head 862b06102f57390ca593f0a40441a17812830209, fetch 49 under fetch_gate <50 exit 0, deferred 9 all side:ravi, unclosed_remote ancient xreview x3 + 20261216-2339 + 20261217-0100
+RUN sync-set + census check exit 0: sync_missing [], TRANSCRIPT_LOCKED.md x12, stale side:noema instances [], CLAIMABLE side:noema 21 (builder 15, reviewer 1, unroled 5), CLAIMED/RUNNING none; OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v14 / lanes.noema.yaml Forward builder max_claimed 1 at head
+RUN SZ_HEAD_SHA=862b06102f57390ca593f0a40441a17812830209 python3 plans/core/jobs/lane_wake.py --lane Forward --worker Forward-0109 --side noema --claim exit 0: claimed PDF-SEGMENT-U11-noema-REG3 claimed_at 2026-12-17T06:12:11+00:00 kill_at 2026-12-17T06:32:11+00:00; picker refused PDF-LEGIBILITY-U10-noema-R8 (Forward-0100 local claim ledger 7m) and OPS-LANE-WAKEUP-noema-R1/R2 (Execute claims); resp-debt ESCALATION debt=1 oldest 20261216-2339, pick not blocked per OPS-LANE-TLDR v12
+RUN claim-commit via gh_batch.py muse/sz-jobs force=False exit 0: commit a0972a06fcdf139a04765333bd8c74aaaafcf560 after one stale-head 422 retry on fresh head; readback at remote head 615c8ce68ad723f40588412c6f96f125f2f567a5 identical 22059 bytes exit 0, before any generation work
+RUN source sha verify exit 0: compartment unit-11.json, TRANSCRIPT_LOCKED.md, STANDARDS.draft.json all hash to minted source shas; unit id unit-11
+DECIDE blind cut before reading Ravi U11 segmentation: read unit-11 transcript straight through, previous-unit U10 segments granularity (6 segments), history files named in TLDR; cut 6 segments / 14 panels at meaning turns, beats flat transcript order B095..B098.3
+RUN deliverable check 1 pdf_segment_check.py exit 0 PASS; check 2 transcript_sha hash+jq exit 0; check 3 asset_checks note + record-eq exit 0
+RUN post-cut comparison vs PDF-SEGMENT-U11-ravi-PROD/segments.json exit 0: segment boundaries and panel beat groups identical 6/6 segments, 14/14 panels — production segmentation confirmed, no ambiguity finding
+RUN jobs.py seal PDF-SEGMENT-U11-noema-REG3 --output segments.json exit 0: lifecycle SUBMITTED, done_at 2026-12-17T06:14:30+00:00, Own-Minutes 2.3
+DECIDE write STANDARD WAKEUP + this log, land instance+segments+submit note+WAKEUP+log in one gh_batch commit, read back byte-identical
+SKIP team/HQ/inbox/dashboard post, voice note, resp writing, minting — worker layer only, agent actions listed
