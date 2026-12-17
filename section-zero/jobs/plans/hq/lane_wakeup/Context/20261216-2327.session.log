@@ -1,0 +1,18 @@
+session_id: ctx-worker-202612162327-7503f822
+23:27:54 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git log --oneline -3 FETCH_HEAD
+23:27:55 step 2 RUN 6
+23:27:55 step 2 EXIT 127 /bin/sh: 1: 6: not found
+23:27:56 step 1 EXIT 0 fetch_exit:0
+23:27:58 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+23:27:58 step 3 EXIT 0 seen
+23:27:59 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+23:27:59 step 4 EXIT 0 🔴 REPEATED A-47 MINT · Mint a ravi-side Context-lane instance so Context lane stops idling; all 5 candidates are noema-side · evidence: lane_wake exit 4 at 1918, SKIPPED ASSET-ADOP
+23:27:59 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+23:27:59 step 5 EXIT 0 allocation
+23:28:01 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2327 --side ravi --claim
+23:28:21 step 6 EXIT 4 [lane Context] killed now: none · unlocked: 1 ['PDF-SEG-CONTEXT-U4S1-noema-CAL'] · running own: none · blocked own (agent's to route): none
+23:28:31 step 7 RUN cd ~/workspace/section-zero/repo && git log --oneline -1 FETCH_HEAD; cd ~/workspace/section-zero/polish && ls -l plans/hq/asks.jsonl; date "+%H:%M:%S"
+23:28:31 step 7 EXIT 0 06b77a16a wakeup2318: R9 submitted, R10 phantom, R11 fills unreleasable, D31 view (n-2367)
+23:28:51 DECIDE picked none per lane_wake exit 4; no hand-pick, route mint fault via existing A-47
+23:28:55 step 8 RUN python3 plans/context/jobcommit.py TLDR-2327 "Context wakeup 2327 picked none lane_wake exit 4" --files plans/hq/lane_wakeup/Context/20261216-2327.md plans/hq/lane_wakeup/Context/20261216-2327.session.log plans/hq/asks.jsonl --author ravi
+23:28:55 step 8 EXIT 0 2026-12-16 23:28:55 QUEUED TLDR-2327 catalog/done (rowless): Context wakeup 2327 picked none lane_wake exit 4 (3 files, depth 6)

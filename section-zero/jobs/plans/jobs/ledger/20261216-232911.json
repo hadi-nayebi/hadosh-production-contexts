@@ -1,0 +1,106 @@
+[
+ {
+  "job_id": "CLAIM-TestB-2326",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U10T-ravi-R11.md"
+  ],
+  "deletes": [],
+  "lines_added": 193,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-ADOPT-U10T-ravi-R11 by TestB-2326 before work",
+  "enqueued_at": 1797481681.811767
+ },
+ {
+  "job_id": "TLDR-2323",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261216-2323-resp.md",
+   "hq/lane_wakeup/Context/20261216-2323-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2323",
+  "enqueued_at": 1797481688.343934
+ },
+ {
+  "job_id": "TLDR-P2326",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261216-2326.md",
+   "hq/lane_wakeup/Production/20261216-2326.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2326 wakeup picked none caught up",
+  "enqueued_at": 1797481707.7114563
+ },
+ {
+  "job_id": "TLDR-2327a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1416.lock",
+   "hq/inbox_ravi/r-1416.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 2327 answer n-2364/n-2365 close A-114",
+  "enqueued_at": 1797481733.175793
+ },
+ {
+  "job_id": "TLDR-2327",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261216-2327.md",
+   "hq/lane_wakeup/Context/20261216-2327.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 2327 picked none lane_wake exit 4",
+  "enqueued_at": 1797481735.6362429
+ },
+ {
+  "job_id": "SWEEP-2329",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-2326__testb__2326.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

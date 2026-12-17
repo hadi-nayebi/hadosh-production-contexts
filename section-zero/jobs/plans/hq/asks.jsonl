@@ -788,3 +788,4 @@
 {"ev": "add", "id": "A-122", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "clear stale repo .git shallow.lock and gc.log so fresh-git fetch stops printing repack fatal every Production wake", "evidence": "Production 2326 git fetch FETCH_HEAD 8bd88fd9749f fresh but stderr gc.log plus shallow.lock repack fatal, same as 2317 2320 2323 wakes", "concept": "C199", "ts": "2026-12-17T04:28:04Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T04:28:23Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T04:28:23Z"}
+{"ev": "close", "id": "A-114", "evidence": "n-2365 jobcommit asks.jsonl content supplied to batch_gate rule22 both routes, 4 plants PASS", "ts": "2026-12-17T04:28:44Z"}
