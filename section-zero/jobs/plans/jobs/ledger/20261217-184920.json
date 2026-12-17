@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "TLDR-1840b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1840-resp.md",
+   "hq/lane_wakeup/Context/20261217-1840-resp.session.log",
+   "job_instances/OPS-LANE-RESPOND-ravi-R5-R.md",
+   "job_types/_later/OPS-LANE-RESPOND.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1840 resp + RESPOND R5-R IN_REVIEW",
+  "enqueued_at": 1797551275.7319138
+ },
+ {
+  "job_id": "LIAISON-1843",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261217-1847__liaison__1847.md",
+   "hq/team_ravi/liaison-20261217-1848__liaison__1848.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 18:43 brief audit",
+  "enqueued_at": 1797551286.8702335
+ },
+ {
+  "job_id": "ENG-seal-18483578",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U10S3-noema-REG5.files/submit.md",
+   "job_instances/PDF-SEG-DRAFT-U10S3-noema-REG5.md",
+   "job_instances/PDF-SEG-DRAFT-U10S3-noema-REG5/briefs/P11.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-noema-REG5/briefs/P11.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-noema-REG5/briefs/P12.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-noema-REG5/briefs/P12.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-noema-REG5/briefs/P13.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-noema-REG5/briefs/P13.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-noema-REG5/briefs/P14.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-noema-REG5/briefs/P14.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-noema-REG5/briefs/P15.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-noema-REG5/briefs/P15.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-noema-REG5/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 145,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-DRAFT-U10S3-noema-REG5, draft.j, P11.prompt., P11., P12.prompt., P12. +7 more",
+  "enqueued_at": 1797551316.2576215
+ }
+]
