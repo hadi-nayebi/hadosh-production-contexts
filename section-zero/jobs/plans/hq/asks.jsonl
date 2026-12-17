@@ -574,3 +574,5 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T03:17:51Z"}
 {"ev": "close", "id": "A-48", "evidence": "r-1361", "ts": "2026-12-17T03:17:51Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T03:17:51Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T03:19:11Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T03:19:11Z"}
