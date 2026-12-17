@@ -972,6 +972,23 @@ def audit(iid, fm, cache, tv):
                 any(not isinstance(_v, str) for _v in _sc.values()):
             f.append(("C37", f"scope {_sc!r} is not a dict of video|unit|segment|scene|beat strings (where this round writes)",
                       "stamp scope from the instance compartment, both copies"))
+    # C38 instance counters name the round's history (queueR425):
+    # TEMPLATE attempts counts tries and held_minutes is queue-measured
+    # held time (kill clock excludes it) -- but audit never read either,
+    # so an open test round with both missing, string counters, negative
+    # counters, floats or bools audited with identical findings on
+    # pristine code, all shapes planted [c38-counters-blind]. A negative
+    # or forged held_minutes stretches the kill clock; a string attempts
+    # breaks the killed-twice escalation count. Sampled live
+    # PDF-FRESH-CHECK-U11-noema-R8, PDF-SEGMENT-U9-ravi-R6 and
+    # OPS-LANE-WAKEUP-ravi-R4 carry attempts 0, held_minutes 0.
+    # Production exempt like C14/C16-C37.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        for _cnt in ("attempts", "held_minutes"):
+            _v = fm.get(_cnt)
+            if not isinstance(_v, int) or isinstance(_v, bool) or _v < 0:
+                f.append(("C38", f"{_cnt} {_v!r} is not a non-negative integer (round history counter)",
+                          "stamp attempts/held_minutes as queue-measured integers, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1717,6 +1734,39 @@ def selftest():
         _c37({"scope": dict(_scope, panel="p1")}))
     chk("C37 production missing scope clean",
         not _c37({"run_kind": "production"}))
+    # C38 plants: attempts/held_minutes counters present (queueR425)
+    def _c38(mut):
+        return any(c == "C38" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, git_schema={},
+                        scope={"video": "section-zero", "unit": "unit-06",
+                               "segment": "", "scene": "", "beat": ""},
+                        **dict(_pick), **dict(_io), **dict(_shelf), **mut),
+                   {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C38 honest counters clean",
+        not _c38({"attempts": 0, "held_minutes": 0}))
+    chk("C38 counted counters clean",
+        not _c38({"attempts": 2, "held_minutes": 15}))
+    chk("C38 missing counters flagged", _c38({}))
+    chk("C38 string counters flagged",
+        _c38({"attempts": "0", "held_minutes": "0"}))
+    chk("C38 negative counters flagged",
+        _c38({"attempts": -1, "held_minutes": -5}))
+    chk("C38 float counters flagged",
+        _c38({"attempts": 0.5, "held_minutes": 1.5}))
+    chk("C38 bool counters flagged",
+        _c38({"attempts": True, "held_minutes": False}))
+    chk("C38 production missing counters clean",
+        not _c38({"run_kind": "production"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
