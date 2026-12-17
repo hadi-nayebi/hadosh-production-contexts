@@ -183,6 +183,7 @@ history:
 - 2026-12-17T04:24:55+00:00 PLANNED->PENDING minted
 - 2026-12-17T13:09:18+00:00 PENDING->HELD waiting PDF-SEG-DRAFT-U4S1-noema-CAL,PDF-PANEL-IMAGE-U4S1P1-noema-CAL,PDF-PANEL-IMAGE-U4S1P2-noema-CAL,PDF-PANEL-IMAGE-U4S1P3-noema-CAL,PDF-PANEL-IMAGE-U4S1P4-noema-CAL,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL/P3.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL/P4.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL/P3.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL/P4.provenance.txt
 held_count: 1
+chain_strikes: 1
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

@@ -1,0 +1,12 @@
+session_id: exec0834-443df67caee747e0
+RUN cp base repo from execute-20261217-0715 exit 1 ownership-preserve only, files copied
+RUN sync.py head 32802b0553f586252edacc990372f4ac5c7a04d5 fetch_changed 37 exit 0 sync-set 5/5 present
+DECIDE fresh types WAKEUP v15 RESPOND v15 TLDR v12 over body v10/v9; resp-debt escalation-only v15, pick not blocked
+RUN read previous 0826+0815 WAKEUPs exit 0 both -resp missing
+RUN lane_wake.py --lane Execute --worker Execute-0834 --side noema --claim exit 0 REVIEW OPS-LANE-WAKEUP-noema-R3 deadline-reassigned fallback, RD-Execute-13371356 exit 0
+SKIP claim/rebuild/stamp reviewed instance (worker never stamps)
+RUN jobs.py run-checks OPS-LANE-WAKEUP-noema-R3 exit 1 check tldr 0 check instance 1
+RUN source pins blob-sha 4/4 match exit 0
+DECIDE checks 1/2 BLOCKED shape, F1/F2 confirmed fourth wake, verdict evidence to actions
+BLOCKED resp stamp owed by Execute agent; duplicate fallback review until stamped
+SKIP team/HQ post, voice note, mint, lead inbox (agent/lead layers)

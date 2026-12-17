@@ -97,12 +97,12 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U14-noema-REG8
 type_version: 16
-lifecycle: PENDING
-held_on: ''
+lifecycle: HELD
+held_on: plans/context/compartments/unit-14.json
 objective: 'REGRESSION round REG8 (graduated PDF-SEGMENT v16 re-tested; run_kind test, no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL reopens the type
-  as a proposal to Noema). Input: unit-14 locked transcript + compartment, same input as REG6, reminted after the clone_mint deliverable-check flaw (same_input_reason); distinctness is the corrected checks, not a new input. Objective: independent re-segmentation of unit-14
-  from the locked transcript and compartment beats, compared afterwards against the production plan PDF-SEGMENT-U14-ravi-PROD only by the reviewer (never read by the maker). Same input both sides; MINTCRIT
-  pass1 mint (Hadi 01:30 create-criticize-update: SEGMENT had 0 open test rounds on either side).'
+  as a proposal to Noema). Input: unit-14 locked transcript + compartment, same input as REG6, reminted after the clone_mint deliverable-check flaw (same_input_reason); distinctness is the corrected checks,
+  not a new input. Objective: independent re-segmentation of unit-14 from the locked transcript and compartment beats, compared afterwards against the production plan PDF-SEGMENT-U14-ravi-PROD only by the
+  reviewer (never read by the maker). Same input both sides; MINTCRIT pass1 mint (Hadi 01:30 create-criticize-update: SEGMENT had 0 open test rounds on either side).'
 source:
 - path: plans/context/compartments/unit-14.json
   sha: d2420e7119c7053f94db1a637d375f705d61f482
@@ -130,7 +130,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T13:37:13+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -155,22 +155,30 @@ critique:
   by: Context
   at: '2026-12-17T08:34:29+00:00'
   verdict: clean
-  note: audit p0 clean; type v16 current matches type_version 16; partner PDF-SEGMENT-U14-ravi-REG8 identical objective hash f3cf298e9659 and same 3 source pins, all local hash-object match pins (unit-14.json d2420e7119c7, TRANSCRIPT_LOCKED c7f202d1bdd4, STANDARDS 51d0bd7672ca); held_on empty priority 11; distinct objective U14 never segmented in test rounds; REG6 wording in objective identical both sides, no run effect
+  note: audit p0 clean; type v16 current matches type_version 16; partner PDF-SEGMENT-U14-ravi-REG8 identical objective hash f3cf298e9659 and same 3 source pins, all local hash-object match pins (unit-14.json
+    d2420e7119c7, TRANSCRIPT_LOCKED c7f202d1bdd4, STANDARDS 51d0bd7672ca); held_on empty priority 11; distinct objective U14 never segmented in test rounds; REG6 wording in objective identical both sides,
+    no run effect
   side: ravi
 - pass: 1
   by: TestB
   at: '2026-12-17T08:34:58+00:00'
   verdict: flagged
-  note: 'pass1 TestB: audit p0 clean, source pins 3/3 match git hash-object both copies, embedded version16=type_version16, same input_sha 3acf381c both sides, held_on empty priority11; FLAG objective text says REGRESSION round REG6 on REG8 instance ids both copies (REG6 pair INVALIDATED, same input_sha) - stale round label can confuse maker/reviewer and distinct-objective check; fix objective label to REG8 both copies before claimable'
+  note: 'pass1 TestB: audit p0 clean, source pins 3/3 match git hash-object both copies, embedded version16=type_version16, same input_sha 3acf381c both sides, held_on empty priority11; FLAG objective text
+    says REGRESSION round REG6 on REG8 instance ids both copies (REG6 pair INVALIDATED, same input_sha) - stale round label can confuse maker/reviewer and distinct-objective check; fix objective label to
+    REG8 both copies before claimable'
   side: ravi
 - pass: 2
   by: Production
   at: '2026-12-17T08:37:25+00:00'
   verdict: flagged
-  note: 'audit p2 clean; 3/3 source pins match git hash-object both copies, same input both sides, type_version 16 = embedded 16, held_on empty/deps [] correct, priority 11; FLAGGED objective stale both copies: says REGRESSION round REG6 and unit-14 never segmented in any test round (rounds so far U6,U7,U8,U9,U11,U13) on REG8 instances, REG6 pair exists INVALIDATED; objective must state true round REG8 and distinct objective vs REG6 remint; mint_critique audit must compare objective round vs instance id (A-247 class, U12 REG7)'
+  note: 'audit p2 clean; 3/3 source pins match git hash-object both copies, same input both sides, type_version 16 = embedded 16, held_on empty/deps [] correct, priority 11; FLAGGED objective stale both
+    copies: says REGRESSION round REG6 and unit-14 never segmented in any test round (rounds so far U6,U7,U8,U9,U11,U13) on REG8 instances, REG6 pair exists INVALIDATED; objective must state true round
+    REG8 and distinct objective vs REG6 remint; mint_critique audit must compare objective round vs instance id (A-247 class, U12 REG7)'
   side: ravi
 history:
 - 2026-12-17T08:06:33+00:00 PLANNED->PENDING minted
+- 2026-12-17T13:37:13+00:00 PENDING->HELD waiting plans/context/compartments/unit-14.json
+held_count: 1
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
