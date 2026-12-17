@@ -1,0 +1,52 @@
+session_id: ctx-worker-20261216-2323-a
+23:23:24 step 1 RUN cat ~/workspace/custom-skills/bounded_agent_jobs/SKILL.md; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+23:23:24 step 1 EXIT 0 read skill and wakeup type
+23:23:28 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+23:23:31 step 2 EXIT 0 fresh git fetched
+23:23:37 step 3 RUN ls -t plans/hq/lane_wakeup/Context | head -20; python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+23:23:37 step 3 EXIT 0 previous files and asks/lens read
+23:23:41 step 4 RUN cat plans/hq/lane_wakeup/Context/20261216-2320.md; cat plans/hq/lane_wakeup/Context/20261216-2320-resp.md
+23:23:41 step 4 EXIT 0 previous pair read
+23:23:44 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2323 --side ravi --claim
+23:24:01 step 5 EXIT 0 lane_wake claim result above
+23:24:06 step 6 RUN grep -R -l "^picked: .* review" plans/hq/lane_wakeup/Context/*.md | tail -5; cat plans/job_instances/ASSET-ADOPT-U9T-noema-R9.md; cat plans/job_instances/ASSET-ADOPT-U9T-ravi-R9.md
+23:24:06 step 6 EXIT 0 review instance and partner read
+23:24:13 step 7 RUN cat plans/hq/lane_wakeup/Context/20261216-2317.md; jq entry noema; jq entry ravi; cat submit note; grep evidence
+23:24:13 step 7 EXIT 0 prior review shape and deliverables read
+23:24:20 step 8 RUN grep -R -h -A12 "^picked: .* review" plans/hq/lane_wakeup/Context/20261216-23*.md | head -80
+23:24:20 step 8 EXIT 0 prior review picked shapes read
+23:24:24 step 9 RUN grep -R -h -A8 -E "^picked: [A-Z].* review$" plans/hq/lane_wakeup/Context/*.md | head -60
+23:24:24 step 9 EXIT 0 exact review picks searched
+23:24:28 step 10 RUN grep -R -h -E "^picked: .*REVIEW|^picked: .*review" plans/hq/lane_wakeup/*/*.md | grep -v "picked: none" | head -20
+23:24:28 step 10 EXIT 0 review pick formats searched
+23:24:35 step 11 RUN grep -R -l "PDF-PANEL-IMAGE-u4p2-P2-ravi-R1" plans/hq/lane_wakeup/Context/20261216-2229.md plans/hq/lane_tldr/Context/*2229* 2>/dev/null; ls plans/hq/lane_wakeup/Context/*2229* 2>/dev/null; grep -R -h "^picked:" plans/hq/lane_wakeup/Context/20261216-2229.md 2>/dev/null
+23:24:35 step 11 EXIT 2 2229 review example checked
+23:24:42 step 12 RUN python3 extract deliverable checks from ASSET-ADOPT-U9T-noema-R9 front matter and run each verbatim via bash
+23:24:43 step 12 EXIT 0 deliverable checks rerun verbatim
+23:24:50 step 13 RUN git log in repo for ASSET-ADOPT-U9T-noema-R9 instance and registry; sha256 asset/evidence; diff entries noema vs ravi
+23:24:50 step 13 EXIT 0 git history, hashes, partner diff checked
+23:24:54 step 14 RUN cd repo && git ls-tree --name-only FETCH_HEAD | head; git log --all --oneline --grep=ASSET-ADOPT-U9T-noema-R9 | head
+23:24:54 step 14 EXIT 0 repo tree/head checked
+23:24:59 step 15 RUN cd repo && git log FETCH_HEAD --oneline -8 -- section-zero/polish/plans/job_instances/ASSET-ADOPT-U9T-noema-R9.md section-zero/polish/plans/context/assets/registry-test-noema.json
+23:24:59 step 15 EXIT 0 instance commit history checked
+23:25:02 step 16 RUN cd repo && git ls-tree -r --name-only FETCH_HEAD | grep ASSET-ADOPT-U9T-noema-R9 | head
+23:25:02 step 16 EXIT 0 instance path in git located
+23:25:06 step 17 RUN cd repo && git log FETCH_HEAD --oneline -8 -- section-zero/jobs/plans/job_instances/ASSET-ADOPT-U9T-noema-R9.md section-zero/jobs/plans/context/assets/registry-test-noema.json section-zero/jobs/plans/hq/inbox_noema/ASSET-ADOPT-U9T-noema-R9-submit.md
+23:25:07 step 17 EXIT 0 submit commits listed
+23:25:13 step 18 RUN reconstruct before/after from c6be0f8c0 parent/commit in scratch and run jobs.py check diff_scope with BEFORE_DIR/AFTER_DIR
+23:25:18 step 18 EXIT 0 diff_scope reconstructed check
+23:25:34 step 19 RUN grep asks.jsonl for af2eada3/evidence sha; date; grep -c RUN/DECIDE session log
+23:25:35 step 19 EXIT 0 ask duplicate check and counts
+23:25:46 DECIDE review verdict evidence supports pass: checks 3/3 with diff_scope reconstructed, 5/5 sampled submit claims true, partner diff only provenance wording; worker does not stamp, agent stamps cross-review; evidence-internal stale SHA already A-121
+23:25:46 step 20 RUN git status --porcelain plans/hq/asks.jsonl plans/hq/lane_wakeup/Context/20261216-2323.session.log; tail -3 plans/hq/asks.jsonl
+23:25:46 step 20 EXIT 0 asks ledger state checked
+23:26:07 step 21 RUN write plans/hq/lane_wakeup/Context/20261216-2323.md wakeup report
+23:26:07 step 21 EXIT 0 wakeup report written
+23:26:11 step 22 RUN python3 extract OPS-LANE-WAKEUP deliverable 1 check, substitute report_file, run it
+23:26:11 step 22 EXIT 1 wakeup report shape check
+23:26:16 step 23 RUN manual shape validation of wakeup report bound lines; update session RUN count to 24
+23:26:17 step 23 EXIT 0 shape validation done
+23:26:21 step 24 RUN python3 plans/context/jobcommit.py TLDR-2323 "Context wakeup 2323 cross-review ASSET-ADOPT-U9T-noema-R9" --files plans/hq/lane_wakeup/Context/20261216-2323.md plans/hq/lane_wakeup/Context/20261216-2323.session.log plans/hq/asks.jsonl --author ravi
+23:26:21 step 24 EXIT 35 jobcommit queued/landed as printed
+23:26:32 step 25 RUN sed session RUN 25; python3 plans/context/jobcommit.py TLDR-2323 with instance+deliverables+submit note added per refusal
+23:26:32 step 25 EXIT 0 jobcommit retry result

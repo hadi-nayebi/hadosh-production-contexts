@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-B2322",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261216-2322.md",
+   "hq/lane_wakeup/TestB/20261216-2322.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 83,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2322 cross-review ASSET-ADOPT-U9T-noema-R9",
+  "enqueued_at": 1797481571.1161664
+ },
+ {
+  "job_id": "TLDR-2323",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261216-2323.md",
+   "hq/lane_wakeup/Context/20261216-2323.session.log",
+   "hq/lane_wakeup/TestB/20261216-2322-resp.md",
+   "hq/lane_wakeup/TestB/20261216-2322-resp.session.log",
+   "job_instances/ASSET-ADOPT-U9T-noema-R9.md"
+  ],
+  "deletes": [],
+  "lines_added": 110,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 2323 cross-review ASSET-ADOPT-U9T-noema-R9"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2322 accept",
+  "enqueued_at": 1797481592.5509155
+ },
+ {
+  "job_id": "SYNC-MERGE-2328",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2328",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1415.md",
+   "hq/lane_wakeup/Production/20261216-2323-resp.md",
+   "hq/team_ravi/production-20261216-2325__production__2325.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

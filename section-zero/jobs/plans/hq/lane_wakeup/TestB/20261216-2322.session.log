@@ -1,0 +1,46 @@
+session_id: 10909089-3ea2-4263-a01c-c01b00782a0a
+23:23:03 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+23:23:03 step 1 EXIT 0 read OPS-LANE-WAKEUP
+23:23:08 step 2 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+23:23:11 step 2 EXIT 0 git
+23:23:11 step 3 RUN ls plans/hq/lane_wakeup/TestB/20261216-2319-resp.md
+23:23:11 step 3 EXIT 0 ls
+23:23:11 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+23:23:11 step 4 EXIT 0 asks seen
+23:23:11 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+23:23:11 step 5 EXIT 0 asks open
+23:23:11 step 6 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+23:23:11 step 6 EXIT 0 asks lens
+23:23:16 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2322 --side ravi --claim
+23:23:29 step 7 EXIT 0 lane_wake claim
+23:23:48 step 8 RUN grep review lane_pair_check side_review
+23:23:48 step 8 EXIT 0 grep review checks
+23:23:52 step 9 RUN cat instance ASSET-ADOPT-U9T-noema-R9 and partner
+23:23:52 step 9 EXIT 0 read instances
+23:23:57 step 10 RUN grep lifecycle partner, cat submit note, jq entry both registries
+23:23:57 step 10 EXIT 0 read deliverables partner
+23:24:02 step 11 RUN python extract deliverable checks and run registry_entry+hq_note verbatim
+23:24:03 step 11 EXIT 0 deliverable checks registry+note
+23:24:09 step 12 RUN diff_scope verbatim unset BEFORE_DIR/AFTER_DIR
+23:24:09 step 12 EXIT 2 diff_scope verbatim
+23:24:20 step 13 RUN reconstruct before registry minus entry, diff_scope check
+23:24:20 step 13 EXIT 0 diff_scope reconstructed
+23:24:25 step 14 RUN sample 5 claims sha evidence canonical duplicates partner diff
+23:24:26 step 14 EXIT 0 sample claims
+23:24:31 step 15 RUN fresh git head instance lifecycle at FETCH_HEAD
+23:24:31 step 15 EXIT 0 fresh git check
+23:24:39 step 16 RUN fresh git instance with section-zero/jobs prefix
+23:24:41 step 16 EXIT 0 fresh git prefixed
+23:25:15 step 17 RUN grep evidence internal sha af2eada in unit-09
+23:25:15 step 17 EXIT 0 evidence sha search
+23:25:15 DECIDE review verdict evidence for agent: registry+note pass, diff_scope reconstructed pass, verbatim exit2 A-85 repeat; worker does not stamp
+23:25:28 step 18 RUN asks.py add evidence sha mismatch C375
+23:25:28 step 18 EXIT 0 asks add
+23:25:52 step 19 RUN write TLDR plans/hq/lane_wakeup/TestB/20261216-2322.md
+23:25:52 step 19 EXIT 0 wrote TLDR
+23:25:56 step 20 RUN OPS-LANE-WAKEUP deliverable1 check on TLDR
+23:25:56 step 20 EXIT 1 TLDR deliverable1
+23:26:06 step 21 RUN manual bound-line validation TLDR (yaml split failed step20)
+23:26:06 step 21 EXIT 0 bound-line validation
+23:26:10 step 22 RUN python3 plans/context/jobcommit.py TLDR-B2322 TestB cross-review ASSET-ADOPT-U9T-noema-R9 --files plans/hq/lane_wakeup/TestB/20261216-2322.md plans/hq/lane_wakeup/TestB/20261216-2322.session.log plans/hq/asks.jsonl --author ravi
+23:26:11 step 22 EXIT 0 jobcommit TLDR-B2322

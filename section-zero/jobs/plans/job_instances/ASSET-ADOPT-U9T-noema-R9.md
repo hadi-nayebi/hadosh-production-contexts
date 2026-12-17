@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U9T-noema-R9
 type_version: 7
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-ADOPT v7 test round R9 (noema): adopt unit-09 storyboard PDF plans/context/units/unit-09/unit-09-storyboard-v4.pdf into per-side test registry plans/context/assets/registry-test-noema.json
   as ADOPT-U9-STORYBOARD-V4-PDF; evidence plans/context/units/unit-09/FRESH_CHECK_BRIEF_narration_v4.md cites asset_path in full; new input after U7 R8/U8 R7 (vary input); same input/version both sides;
@@ -156,9 +156,18 @@ history:
 - 2026-12-17T04:09:21+00:00 CLAIMABLE->CLAIMED by Reviews-2308
 - 2026-12-17T04:10:05+00:00 CLAIMED->RUNNING
 - 2026-12-17T04:10:05+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-noema.json
+- 2026-12-17T04:25:18+00:00 SUBMITTED->IN_REVIEW by ravi-Production-agent
+- 2026-12-17T04:25:18+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T04:19:21+00:00'
 claimed_head: 3afbfc4ac82f4352b91f037c59549fc3b1cb1ebc
 seal_output: plans/context/assets/registry-test-noema.json
+reviewed_at: '2026-12-17T04:25:18+00:00'
+review_wait_minutes: 15.2
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: cross-review production agent
+  at: '2026-12-17T04:25:18+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

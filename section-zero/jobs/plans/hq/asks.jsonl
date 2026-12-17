@@ -779,3 +779,12 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T04:23:37Z"}
 {"ev": "add", "id": "A-121", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "ASSET-ADOPT evidence check binds asset_path grep only, not evidence-internal SHA: U9 brief cites PDF SHA af2eada3 while adopted asset/pdf_sha is a46f5d65, so evidence may prove a different PDF version", "evidence": "TestB 2322 cross-review ASSET-ADOPT-U9T-noema-R9: grep evidence line17 SHA af2eada32a4b vs sha256sum asset a46f5d65bec2, registry_entry check exit0", "concept": "C375", "ts": "2026-12-17T04:25:28Z"}
 {"ev": "close", "id": "A-68", "evidence": "--evidence closed: A-68→r-1415 HQ.json parses clean", "ts": "2026-12-17T04:25:41Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T04:26:42Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T04:26:42Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T04:27:05Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T04:27:05Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T04:27:58Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T04:27:59Z"}
+{"ev": "add", "id": "A-122", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "clear stale repo .git shallow.lock and gc.log so fresh-git fetch stops printing repack fatal every Production wake", "evidence": "Production 2326 git fetch FETCH_HEAD 8bd88fd9749f fresh but stderr gc.log plus shallow.lock repack fatal, same as 2317 2320 2323 wakes", "concept": "C199", "ts": "2026-12-17T04:28:04Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T04:28:23Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T04:28:23Z"}
