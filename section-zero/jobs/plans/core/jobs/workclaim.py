@@ -18,6 +18,7 @@ Usage (cwd = plans/ or any; paths resolve from this file):
 import datetime as dt
 import json
 import os
+import re
 import sys
 import tempfile
 
@@ -55,7 +56,27 @@ def write_atomic(path, obj):
     os.replace(tmp, path)
 
 
+SLUG = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+
+
+def _valid(slug, stream=None, ttl=None):
+    """Slug is a filename inside _workclaims, never a path: '../escape'
+    wrote a lock outside the claims dir on the pristine writer (queueR382
+    plant). Empty stream makes a lock anyone can renew; ttl<=0 makes a
+    claim that is expired at birth. All three refuse before any write."""
+    if not SLUG.match(slug or ""):
+        return f"REFUSED slug {slug!r}: must match [a-z0-9][a-z0-9-]*"
+    if stream is not None and not str(stream).strip():
+        return "REFUSED empty stream"
+    if ttl is not None and not (isinstance(ttl, (int, float)) and ttl > 0):
+        return f"REFUSED ttl {ttl!r}: must be > 0"
+    return None
+
+
 def take(slug, stream, ttl=30, claims=CLAIMS):
+    bad = _valid(slug, stream, ttl)
+    if bad:
+        return 2, bad
     path = os.path.join(claims, slug + ".lock")
     lock, state = read(path)
     if state == "live" and lock.get("stream") != stream:
@@ -67,6 +88,9 @@ def take(slug, stream, ttl=30, claims=CLAIMS):
 
 
 def release(slug, stream, claims=CLAIMS):
+    bad = _valid(slug, stream)
+    if bad:
+        return 2, bad
     path = os.path.join(claims, slug + ".lock")
     lock, state = read(path)
     if state == "live" and lock.get("stream") != stream:
@@ -102,6 +126,15 @@ def selftest():
     chk("release own", release("jobs-engine", "C", d)[0] == 0 and read(p)[1] == "expired")
     chk("take after release", take("jobs-engine", "B", 30, d)[0] == 0)
     chk("no tmp left", not [n for n in os.listdir(d) if n.endswith(".tmp")])
+    # planted queueR382: slug traversal / empty stream / dead ttl wrote locks on pristine
+    chk("traversal slug refused", take("../escape", "A", 30, d)[0] == 2
+        and not os.path.exists(os.path.join(os.path.dirname(d), "escape.lock")))
+    chk("slash slug refused", take("a/b", "A", 30, d)[0] == 2)
+    chk("empty stream refused", take("ok-slug", "", 30, d)[0] == 2
+        and not os.path.exists(os.path.join(d, "ok-slug.lock")))
+    chk("negative ttl refused", take("ok2", "A", -5, d)[0] == 2
+        and not os.path.exists(os.path.join(d, "ok2.lock")))
+    chk("release traversal refused", release("../escape", "A", d)[0] == 2)
     print(f"workclaim selftest {'PASS' if not fail else 'FAIL'} {ok}/{ok + fail}")
     return 0 if not fail else 1
 
@@ -115,6 +148,9 @@ def main(a):
     elif len(a) >= 3 and a[0] == "release":
         rc, msg = release(a[1], a[2])
     elif len(a) >= 2 and a[0] == "status":
+        bad = _valid(a[1])
+        if bad:
+            print(bad); return 2
         lock, state = read(os.path.join(CLAIMS, a[1] + ".lock"))
         rc, msg = 0, f"{a[1]} {state} {json.dumps(lock) if lock else ''}"
     else:
