@@ -1,0 +1,24 @@
+session_id: prod-20261217-1229-w370
+12:29:40 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md; date
+12:29:40 step 1 EXIT 0 type present stamp 20261217-1229
+12:29:50 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15
+12:29:50 step 2 EXIT 0 read
+12:29:50 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+12:29:52 step 3 EXIT 0 FETCH_HEAD 96a7d52973 fresh, shallow.lock/gc.log repack fatal in stderr
+12:30:01 step 4 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20; cat 20261217-1226.md + resp
+12:30:01 step 4 EXIT 0 prev 1226 picked CRITIQUE flagged, resp exit none no lesson
+12:30:23 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1229 --side ravi --run-kind production --claim
+12:31:02 step 5 EXIT 4 NONE claimable; SKIPPED PDF-LEGIBILITY-U6-noema-R10 + U14-noema-R13 side noema != ravi; blocked own PDF-FRESH-CHECK-U6-noema-R12; no CRITIQUE job offered
+12:31:10 step 6 RUN asks.py seen + lens --next --job sz-prod-lane-tldr
+12:31:10 step 6 EXIT 0 seen; lens production
+12:31:15 step 7 RUN asks.py open --job sz-prod-lane-tldr > scratch/prod1229-asks.txt
+12:31:15 step 7 EXIT 0 53 open ask lines
+12:31:20 step 8 RUN grep PIPELINE.md + GRADUATED_COVERAGE.md generated/claimable
+12:31:20 step 8 EXIT 0 PIPELINE 2026-12-17T15:48:42Z claimable 3 noema/test ravi 0 stars 38/505; coverage 2026-12-16T22:36Z duplicate header
+12:31:30 step 9 RUN cat 20261217-1226.session.log; grep CRITIQUE lane_wake.py
+12:31:30 step 9 EXIT 0 exit 5 = critique owed, exit 4 = none claimable and no critique offered
+12:31:42 step 10 RUN grep caught-up/production PIPELINE.md; extract ask ids
+12:31:42 step 10 EXIT 0 production held on graduation/calibration, no owed-unminted graduated production shown
+12:32:00 DECIDE picked none minimal, caught up -> graduation bottleneck, no new MINT ask (repeats A-208/A-305/A-122/A-298/A-54/A-86)
+12:32:00 step 11 RUN assemble TLDR 20261217-1229.md + session log
+12:32:00 step 11 EXIT 0 assembled
