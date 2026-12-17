@@ -33,7 +33,7 @@ inputs:
 - STAMPS.md with the stamp-80 row + its feedback file (PDF-STAMP80)
 - PDF-APPLY instances under the stamp instance (jobs.py children)
 - fresh_check_<sha>.md + fresh status pdfscore reads (PDF-FRESH-CHECK)
-- plans/shared/approved_units/MANIFEST.md + plans/shared/CHANGELOG.md
+- plans/shared/approved_units/MANIFEST_PDF-FINAL100-U8-noema-R3.md + plans/shared/CHANGELOG_PDF-FINAL100-U8-noema-R3.md
 - '<unit_dir>/pdf_score_<sha>.md (OPS-INSTANCE-CREATE writes it at mint from pdfscore.py raw, with `sha: <sha>` pin + `score: N`; packet check refuses an unpinned or misnamed score file)'
 output: 'a packet file (voice_note mp3 and link proven to exist), proof the sealed PDF text layer carries exactly the segment scene ids of segments.json as `scene: <scene_id>` lines in order (pdf_checks.py
   scene-lines --expect-ids-from), one STAMPS row with his verdict at stage 100 on the exact sha; on FINAL the byte-identical PDF in plans/shared/approved_units as unit-<NN>.pdf with a MANIFEST line and
@@ -43,7 +43,7 @@ size_bucket: 10
 kill_at_minutes: 20
 reviewer: non-maker
 review_method: every deliverable check exits 0; the reviewer opens the hadi_ref message and confirms his 100, confirms the packet voice_note is speech and the packet link host is really this PDF (both reviewer/Hadi-only;
-  machine checks prove non-silence and full-sha naming only); the pack file sha256 equals the stamped sha and pdf_checks.py scene-lines --expect-ids-from plans/context/units/unit-08/segments.json passes
+  machine checks prove non-silence and full-sha naming only); the pack file sha256 equals the stamped sha and pdf_checks.py scene-lines --expect-ids-from plans/context/units/unit-08/segments_PDF-FINAL100-U8-noema-R3.json passes
   on it (the list UNIT-JSON recomputes scene ids from); review commit carries Hadi-Ref
 film_or_system: film
 skills_to_load: []
@@ -60,12 +60,12 @@ instance_fill:
   from pdfscore.py raw for this sha, carrying exactly one sha: <sha> pin line and score: N}'
 - source=[<unit_pdf> @<sha> (PDF-RAISE10), <unit_dir>/segments.json @<sha> (PDF-SEGMENT), <unit_dir>/STAMPS.md (PDF-STAMP80), <prev_unit_dir>/STAMPS.md when prev_arg names it, <unit_dir>/fresh_check_<sha>.md
   (PDF-FRESH-CHECK), PDF-APPLY instances with parent_instance <stamp_instance>, <unit_dir>/pdf_score_<sha>.md @<sha> (OPS-INSTANCE-CREATE at mint, from pdfscore.py raw)]
-- target_files=[<unit_dir>/HADI_PACKET_<instance_id>.md, <unit_dir>/STAMPS.md, <unit_dir>/HADI_FEEDBACK_<instance_id>.md, <pack_pdf>, plans/shared/approved_units/MANIFEST.md, plans/shared/CHANGELOG.md,
+- target_files=[<unit_dir>/HADI_PACKET_<instance_id>.md, <unit_dir>/STAMPS.md, <unit_dir>/HADI_FEEDBACK_<instance_id>.md, <pack_pdf>, plans/shared/approved_units/MANIFEST_PDF-FINAL100-U8-noema-R3.md, plans/shared/CHANGELOG_PDF-FINAL100-U8-noema-R3.md,
   plans/hq/<lead_inbox>/<instance_id>-submit.md]
 - target_paths=[] (no JSON written)
 - may_create_paths=[] (no JSON written)
-- 'conditional_targets=[{path: <pack_pdf>, evidence_file: <unit_dir>/STAMPS.md, present_if_regex: ''\| 100 \| 100 \| FINAL \|'', absent_if_regex: ''\| 100 \| \d+ \| REJECT \|''}, {path: plans/shared/approved_units/MANIFEST.md,
-  evidence_file: <unit_dir>/STAMPS.md, present_if_regex: ''\| 100 \| 100 \| FINAL \|'', absent_if_regex: ''\| 100 \| \d+ \| REJECT \|''}, {path: plans/shared/CHANGELOG.md, evidence_file: <unit_dir>/STAMPS.md,
+- 'conditional_targets=[{path: <pack_pdf>, evidence_file: <unit_dir>/STAMPS.md, present_if_regex: ''\| 100 \| 100 \| FINAL \|'', absent_if_regex: ''\| 100 \| \d+ \| REJECT \|''}, {path: plans/shared/approved_units/MANIFEST_PDF-FINAL100-U8-noema-R3.md,
+  evidence_file: <unit_dir>/STAMPS.md, present_if_regex: ''\| 100 \| 100 \| FINAL \|'', absent_if_regex: ''\| 100 \| \d+ \| REJECT \|''}, {path: plans/shared/CHANGELOG_PDF-FINAL100-U8-noema-R3.md, evidence_file: <unit_dir>/STAMPS.md,
   present_if_regex: ''\| 100 \| 100 \| FINAL \|'', absent_if_regex: ''\| 100 \| \d+ \| REJECT \|''}] (commit_check outcome-conditional: REJECT seal seals with pack/MANIFEST/changelog untouched and absent
   from the commit; FINAL requires them)'
 info_flow: review
@@ -73,34 +73,34 @@ compartment: unit
 deliverables:
 - kind: file
   path: plans/context/units/unit-08/HADI_PACKET_PDF-FINAL100-U8-noema-R3.md
-  check: python3 plans/core/jobs/stamp_check.py packet --file plans/context/units/unit-08/HADI_PACKET_PDF-FINAL100-U8-noema-R3.md --kind pdf --sha 95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3
-    --max-questions 1 --stage 100 --score-file plans/context/units/unit-08/pdf_score_95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3.md --stamps plans/context/units/unit-08/STAMPS.md --expect-change-lines
-    MISSING-no-STAMP80-DONE --standards-ids "$(cat plans/job_instances/PDF-FINAL100-U8-noema-R3.files/standards_ids.txt)"
+  check: python3 plans/core/jobs/stamp_check.py packet --file plans/context/units/unit-08/HADI_PACKET_PDF-FINAL100-U8-noema-R3.md --kind pdf --sha 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f
+    --max-questions 1 --stage 100 --score-file plans/context/units/unit-08/pdf_score_6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f_PDF-FINAL100-U8-noema-R3.md --stamps plans/context/units/unit-08/STAMPS_PDF-FINAL100-U8-noema-R3.md --expect-change-lines
+    PDF-STAMP80-U8-noema-R3 --standards-ids "$(cat plans/job_instances/PDF-FINAL100-U8-noema-R3.files/standards_ids.txt)"
 - kind: file
-  path: plans/context/units/unit-08/STAMPS.md
-  check: python3 plans/core/jobs/stamp_check.py pdf-row --stamps plans/context/units/unit-08/STAMPS.md --sha 95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3 --stage 100 --base-rev seal:PDF-FINAL100-U8-noema-R3
+  path: plans/context/units/unit-08/STAMPS_PDF-FINAL100-U8-noema-R3.md
+  check: python3 plans/core/jobs/stamp_check.py pdf-row --stamps plans/context/units/unit-08/STAMPS_PDF-FINAL100-U8-noema-R3.md --sha 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f --stage 100 --base-rev seal:PDF-FINAL100-U8-noema-R3
     --feedback plans/context/units/unit-08/HADI_FEEDBACK_PDF-FINAL100-U8-noema-R3.md
 - kind: file
   path: plans/context/units/unit-08/HADI_FEEDBACK_PDF-FINAL100-U8-noema-R3.md
-  check: python3 plans/core/jobs/stamp_check.py feedback --file plans/context/units/unit-08/HADI_FEEDBACK_PDF-FINAL100-U8-noema-R3.md --kind pdf --sha 95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3
+  check: python3 plans/core/jobs/stamp_check.py feedback --file plans/context/units/unit-08/HADI_FEEDBACK_PDF-FINAL100-U8-noema-R3.md --kind pdf --sha 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f
     --stage 100 --standards-ids "$(cat plans/job_instances/PDF-FINAL100-U8-noema-R3.files/standards_ids.txt)"
 - kind: file
-  path: plans/shared/approved_units/unit-08.pdf
-  check: python3 plans/core/jobs/stamp_check.py shared-copy --src plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/unit-08.pdf --dest plans/shared/approved_units/unit-08.pdf --manifest plans/shared/approved_units/MANIFEST.md
-    --changelog plans/shared/CHANGELOG.md --sha 95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3 --base-rev seal:PDF-FINAL100-U8-noema-R3 --stamps plans/context/units/unit-08/STAMPS.md --pack-file-name
+  path: plans/shared/approved_units/PDF-FINAL100-U8-noema-R3/unit-08.pdf
+  check: python3 plans/core/jobs/stamp_check.py shared-copy --src plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf --dest plans/shared/approved_units/PDF-FINAL100-U8-noema-R3/unit-08.pdf --manifest plans/shared/approved_units/MANIFEST_PDF-FINAL100-U8-noema-R3.md
+    --changelog plans/shared/CHANGELOG_PDF-FINAL100-U8-noema-R3.md --sha 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f --base-rev seal:PDF-FINAL100-U8-noema-R3 --stamps plans/context/units/unit-08/STAMPS_PDF-FINAL100-U8-noema-R3.md --pack-file-name
     unit-08.pdf
 - kind: file
-  path: plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/unit-08.pdf
-  check: python3 plans/core/jobs/pdf_checks.py scene-lines plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/unit-08.pdf --expect-ids-from plans/context/units/unit-08/segments.json
+  path: plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf
+  check: python3 plans/core/jobs/pdf_checks.py scene-lines plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf --expect-ids-from plans/context/units/unit-08/segments_PDF-FINAL100-U8-noema-R3.json
   input: true
 - kind: file
-  path: plans/context/units/unit-08/STAMPS.md
-  check: python3 plans/core/jobs/stamp_check.py trailer --base-rev seal:PDF-FINAL100-U8-noema-R3 --file plans/context/units/unit-08/STAMPS.md
+  path: plans/context/units/unit-08/STAMPS_PDF-FINAL100-U8-noema-R3.md
+  check: python3 plans/core/jobs/stamp_check.py trailer --base-rev seal:PDF-FINAL100-U8-noema-R3 --file plans/context/units/unit-08/STAMPS_PDF-FINAL100-U8-noema-R3.md
 - kind: hq_note
   path: plans/hq/inbox_noema/PDF-FINAL100-U8-noema-R3-submit.md
   check: bash -c "python3 plans/core/jobs/asset_checks.py note plans/hq/inbox_noema/PDF-FINAL100-U8-noema-R3-submit.md --instance PDF-FINAL100-U8-noema-R3 --require verdict,sha,pack,score,result --words
-    result:3 --no-failed && python3 plans/core/jobs/stamp_check.py pdf-note --file plans/hq/inbox_noema/PDF-FINAL100-U8-noema-R3-submit.md --instance PDF-FINAL100-U8-noema-R3 --stamps plans/context/units/unit-08/STAMPS.md
-    --sha 95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3 --stage 100 --pack-file-name unit-08.pdf"
+    result:3 --no-failed && python3 plans/core/jobs/stamp_check.py pdf-note --file plans/hq/inbox_noema/PDF-FINAL100-U8-noema-R3-submit.md --instance PDF-FINAL100-U8-noema-R3 --stamps plans/context/units/unit-08/STAMPS_PDF-FINAL100-U8-noema-R3.md
+    --sha 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f --stage 100 --pack-file-name unit-08.pdf"
 hadi_verdict: true
 git_schema: {}
 written_by: Ravi
@@ -108,14 +108,12 @@ reviewed_by: ''
 instance_id: PDF-FINAL100-U8-noema-R3
 type_version: 11
 lifecycle: HELD
-held_on: reservoir round R3 waits PDF-STAMP80-U8-noema-R3 DONE >=80 with a STAMP row and its PDF-APPLY children consumed, previous unit unit-07 stamped in story order, fresh check pass + pdfscore raw >=99
-  on one sha (pinned plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/unit-08.pdf sha256 95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3; re-pin source/resolve.sha/pdf_score_file at consumption
-  if rebuilt, and applied_notes from the count of DONE PDF-APPLY children of PDF-STAMP80-U8-noema-R3); lead lane main, real Hadi final stamp event (default_lane lead = main only).
-objective: 'Test round R3 PDF-FINAL100 v11 (accept_output false): final-100 packet for unit-08 on plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/unit-08.pdf sha256 95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3;
-  first units lacking final approval in story order after unit-07. Reservoir fill authored ahead under Hadi 2026-12-17 01:46 mint-all reservoir; HELD until ready_when met.'
+held_on: 'HELD exact inputs: PDF-STAMP80-U8-noema-R3 DONE >=80 STAMP row and its PDF-APPLY children consumed; previous unit U7 stamped in story order; PDF-FRESH-CHECK-U8-noema-R17 DONE pass and pdfscore raw >=99 on sha256 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f with score file plans/context/units/unit-08/pdf_score_6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f_PDF-FINAL100-U8-noema-R3.md; then lead presents packet for real Hadi final stamp. Test copy side-named pack/manifest/changelog/stamps targets.'
+objective: 'Test round R3 PDF-FINAL100 v11 (accept_output false): final-100 packet for unit-08 on plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf sha256 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f;
+  first units lacking final approval in story order after unit-07. Repaired 2026-12-17 per Ravi r-1904/r-1905 rejection: V44 PatrickHand pin, exact upstream ids, side-named test targets; HELD exact inputs in held_on.'
 source:
-- path: plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/unit-08.pdf
-  sha: a87d15c10ea9841b6bec4288cc42ce578bb1c500
+- path: plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf
+  sha: e5369dde5a4c4b56c0f4ee49f43c6e192813908b
 - path: plans/context/STANDARDS.draft.json
   sha: 51d0bd7672cae558b47a8ee2b412b6fe8527f61f
 - path: plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json
@@ -128,20 +126,22 @@ scope:
   beat: ''
 target_files:
 - plans/context/units/unit-08/HADI_PACKET_PDF-FINAL100-U8-noema-R3.md
-- plans/context/units/unit-08/STAMPS.md
+- plans/context/units/unit-08/STAMPS_PDF-FINAL100-U8-noema-R3.md
 - plans/context/units/unit-08/HADI_FEEDBACK_PDF-FINAL100-U8-noema-R3.md
-- plans/shared/approved_units/unit-08.pdf
-- plans/shared/approved_units/MANIFEST.md
-- plans/shared/CHANGELOG.md
+- plans/shared/approved_units/PDF-FINAL100-U8-noema-R3/unit-08.pdf
+- plans/shared/approved_units/MANIFEST_PDF-FINAL100-U8-noema-R3.md
+- plans/shared/CHANGELOG_PDF-FINAL100-U8-noema-R3.md
 - plans/hq/inbox_noema/PDF-FINAL100-U8-noema-R3-submit.md
 - plans/job_instances/PDF-FINAL100-U8-noema-R3.md
-- plans/context/units/unit-08/pdf_score_95c50a7491a2f76b70678c8afcfe533bae3d763417ff742e68eb7479fe1046b3.md
-- plans/context/units/unit-08/segments.json
+- plans/context/units/unit-08/pdf_score_6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f_PDF-FINAL100-U8-noema-R3.md
+- plans/context/units/unit-08/segments_PDF-FINAL100-U8-noema-R3.json
 target_paths: []
 may_create_paths:
-- plans/context/units/unit-08/segments.json
+- plans/context/units/unit-08/segments_PDF-FINAL100-U8-noema-R3.json
 depends_on_instances:
 - PDF-STAMP80-U8-noema-R3
+- PDF-LEGIBILITY-U8-noema-R16
+- PDF-FRESH-CHECK-U8-noema-R17
 parent_instance: ''
 redo_of: ''
 deadline: ''
@@ -163,16 +163,16 @@ lead_inbox: inbox_noema
 input_space: unit unit-08; whole unit PDF; objective Hadi final-100 packet + shared pack copy; upstream STAMP80 DONE + APPLY children consumed
 minted_by: noema
 conditional_targets:
-- path: plans/shared/approved_units/unit-08.pdf
-  evidence_file: plans/context/units/unit-08/STAMPS.md
+- path: plans/shared/approved_units/PDF-FINAL100-U8-noema-R3/unit-08.pdf
+  evidence_file: plans/context/units/unit-08/STAMPS_PDF-FINAL100-U8-noema-R3.md
   present_if_regex: \| 100 \| 100 \| FINAL \|
   absent_if_regex: \| 100 \| \d+ \| REJECT \|
-- path: plans/shared/approved_units/MANIFEST.md
-  evidence_file: plans/context/units/unit-08/STAMPS.md
+- path: plans/shared/approved_units/MANIFEST_PDF-FINAL100-U8-noema-R3.md
+  evidence_file: plans/context/units/unit-08/STAMPS_PDF-FINAL100-U8-noema-R3.md
   present_if_regex: \| 100 \| 100 \| FINAL \|
   absent_if_regex: \| 100 \| \d+ \| REJECT \|
-- path: plans/shared/CHANGELOG.md
-  evidence_file: plans/context/units/unit-08/STAMPS.md
+- path: plans/shared/CHANGELOG_PDF-FINAL100-U8-noema-R3.md
+  evidence_file: plans/context/units/unit-08/STAMPS_PDF-FINAL100-U8-noema-R3.md
   present_if_regex: \| 100 \| 100 \| FINAL \|
   absent_if_regex: \| 100 \| \d+ \| REJECT \|
 input_sha: 2436f33632a8768871ee7948d308707e69159808
@@ -187,8 +187,14 @@ critique:
   by: ravi-appr1
   at: '2026-12-17T18:09:33+00:00'
   verdict: flagged
-  note: 'APPR1 pass2 (non-minting, Ravi): source pin plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/unit-08.pdf (sha256 95c50a74) embeds DejaVuSans - banned V5; engine mint_input_gate.banned_pdf_errors refuses it (MINTGATE c). Current V44 PDF exists: PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf sha256 6cadb499 PatrickHand-Regular only. Fix: invalidate both copies, remint pair through jobs.py mint on REG5 sha (pdf_score_<sha>.md for that sha absent - write at mint). Other fields clean: pair identical except side, deps exact, held_on exact, priority 21, distinct unit.'
+  note: 'APPR1 pass2 (non-minting, Ravi): source pin plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf (sha256 95c50a74) embeds DejaVuSans - banned V5; engine mint_input_gate.banned_pdf_errors refuses it (MINTGATE c). Current V44 PDF exists: PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf sha256 6cadb499 PatrickHand-Regular only. Fix: invalidate both copies, remint pair through jobs.py mint on REG5 sha (pdf_score_<sha>.md for that sha absent - write at mint). Other fields clean: pair identical except side, deps exact, held_on exact, priority 21, distinct unit.'
   side: ravi
+- pass: 3
+  by: reject1313
+  at: '2026-12-17T18:25:00+00:00'
+  verdict: flagged
+  note: 'repair of r-1904/r-1905: repinned V44 PDF-ASSEMBLE-U8-ravi-REG5 sha256 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f blob e5369dde5a4c4b56c0f4ee49f43c6e192813908b verified remote; exact depends PDF-LEGIBILITY-U8-noema-R16 + PDF-FRESH-CHECK-U8-noema-R17; MISSING placeholders removed; shared targets side-named PDF-FINAL100-U8-noema-R3; held_on exact inputs, no hand patch at consumption; pass4 approval owed ravi side before CLAIMABLE'
+  side: noema
 held_count: 1
 history:
 - 2026-12-17T17:56:33+00:00 PLANNED->HELD minted

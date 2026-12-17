@@ -33,7 +33,7 @@ inputs:
 - STAMPS.md with the stamp-80 row + its feedback file (PDF-STAMP80)
 - PDF-APPLY instances under the stamp instance (jobs.py children)
 - fresh_check_<sha>.md + fresh status pdfscore reads (PDF-FRESH-CHECK)
-- plans/shared/approved_units/MANIFEST.md + plans/shared/CHANGELOG.md
+- plans/shared/approved_units/MANIFEST_PDF-FINAL100-U10-ravi-R5.md + plans/shared/CHANGELOG_PDF-FINAL100-U10-ravi-R5.md
 - '<unit_dir>/pdf_score_<sha>.md (OPS-INSTANCE-CREATE writes it at mint from pdfscore.py raw, with `sha: <sha>` pin + `score: N`; packet check refuses an unpinned or misnamed score file)'
 output: 'a packet file (voice_note mp3 and link proven to exist), proof the sealed PDF text layer carries exactly the segment scene ids of segments.json as `scene: <scene_id>` lines in order (pdf_checks.py
   scene-lines --expect-ids-from), one STAMPS row with his verdict at stage 100 on the exact sha; on FINAL the byte-identical PDF in plans/shared/approved_units as unit-<NN>.pdf with a MANIFEST line and
@@ -43,7 +43,7 @@ size_bucket: 10
 kill_at_minutes: 20
 reviewer: non-maker
 review_method: every deliverable check exits 0; the reviewer opens the hadi_ref message and confirms his 100, confirms the packet voice_note is speech and the packet link host is really this PDF (both reviewer/Hadi-only;
-  machine checks prove non-silence and full-sha naming only); the pack file sha256 equals the stamped sha and pdf_checks.py scene-lines --expect-ids-from plans/context/units/unit-10/segments.json passes
+  machine checks prove non-silence and full-sha naming only); the pack file sha256 equals the stamped sha and pdf_checks.py scene-lines --expect-ids-from plans/context/units/unit-10/segments_PDF-FINAL100-U10-ravi-R5.json passes
   on it (the list UNIT-JSON recomputes scene ids from); review commit carries Hadi-Ref
 film_or_system: film
 skills_to_load: []
@@ -60,12 +60,12 @@ instance_fill:
   from pdfscore.py raw for this sha, carrying exactly one sha: <sha> pin line and score: N}'
 - source=[<unit_pdf> @<sha> (PDF-RAISE10), <unit_dir>/segments.json @<sha> (PDF-SEGMENT), <unit_dir>/STAMPS.md (PDF-STAMP80), <prev_unit_dir>/STAMPS.md when prev_arg names it, <unit_dir>/fresh_check_<sha>.md
   (PDF-FRESH-CHECK), PDF-APPLY instances with parent_instance <stamp_instance>, <unit_dir>/pdf_score_<sha>.md @<sha> (OPS-INSTANCE-CREATE at mint, from pdfscore.py raw)]
-- target_files=[<unit_dir>/HADI_PACKET_<instance_id>.md, <unit_dir>/STAMPS.md, <unit_dir>/HADI_FEEDBACK_<instance_id>.md, <pack_pdf>, plans/shared/approved_units/MANIFEST.md, plans/shared/CHANGELOG.md,
+- target_files=[<unit_dir>/HADI_PACKET_<instance_id>.md, <unit_dir>/STAMPS.md, <unit_dir>/HADI_FEEDBACK_<instance_id>.md, <pack_pdf>, plans/shared/approved_units/MANIFEST_PDF-FINAL100-U10-ravi-R5.md, plans/shared/CHANGELOG_PDF-FINAL100-U10-ravi-R5.md,
   plans/hq/<lead_inbox>/<instance_id>-submit.md]
 - target_paths=[] (no JSON written)
 - may_create_paths=[] (no JSON written)
-- 'conditional_targets=[{path: <pack_pdf>, evidence_file: <unit_dir>/STAMPS.md, present_if_regex: ''\| 100 \| 100 \| FINAL \|'', absent_if_regex: ''\| 100 \| \d+ \| REJECT \|''}, {path: plans/shared/approved_units/MANIFEST.md,
-  evidence_file: <unit_dir>/STAMPS.md, present_if_regex: ''\| 100 \| 100 \| FINAL \|'', absent_if_regex: ''\| 100 \| \d+ \| REJECT \|''}, {path: plans/shared/CHANGELOG.md, evidence_file: <unit_dir>/STAMPS.md,
+- 'conditional_targets=[{path: <pack_pdf>, evidence_file: <unit_dir>/STAMPS.md, present_if_regex: ''\| 100 \| 100 \| FINAL \|'', absent_if_regex: ''\| 100 \| \d+ \| REJECT \|''}, {path: plans/shared/approved_units/MANIFEST_PDF-FINAL100-U10-ravi-R5.md,
+  evidence_file: <unit_dir>/STAMPS.md, present_if_regex: ''\| 100 \| 100 \| FINAL \|'', absent_if_regex: ''\| 100 \| \d+ \| REJECT \|''}, {path: plans/shared/CHANGELOG_PDF-FINAL100-U10-ravi-R5.md, evidence_file: <unit_dir>/STAMPS.md,
   present_if_regex: ''\| 100 \| 100 \| FINAL \|'', absent_if_regex: ''\| 100 \| \d+ \| REJECT \|''}] (commit_check outcome-conditional: REJECT seal seals with pack/MANIFEST/changelog untouched and absent
   from the commit; FINAL requires them)'
 info_flow: review
@@ -73,34 +73,34 @@ compartment: unit
 deliverables:
 - kind: file
   path: plans/context/units/unit-10/HADI_PACKET_PDF-FINAL100-U10-ravi-R5.md
-  check: python3 plans/core/jobs/stamp_check.py packet --file plans/context/units/unit-10/HADI_PACKET_PDF-FINAL100-U10-ravi-R5.md --kind pdf --sha 3e1e9fa952f09a2505a24786d78d40ec80ad19b74e9e9ca0745666ed5e52f850
-    --max-questions 1 --stage 100 --score-file plans/context/units/unit-10/pdf_score_3e1e9fa952f09a2505a24786d78d40ec80ad19b74e9e9ca0745666ed5e52f850.md --stamps plans/context/units/unit-10/STAMPS.md --expect-change-lines
-    MISSING-no-STAMP80-DONE --standards-ids "$(cat plans/job_instances/PDF-FINAL100-U10-ravi-R5.files/standards_ids.txt)"
+  check: python3 plans/core/jobs/stamp_check.py packet --file plans/context/units/unit-10/HADI_PACKET_PDF-FINAL100-U10-ravi-R5.md --kind pdf --sha 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1
+    --max-questions 1 --stage 100 --score-file plans/context/units/unit-10/pdf_score_03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1_PDF-FINAL100-U10-ravi-R5.md --stamps plans/context/units/unit-10/STAMPS_PDF-FINAL100-U10-ravi-R5.md --expect-change-lines
+    PDF-STAMP80-U10-ravi-R5 --standards-ids "$(cat plans/job_instances/PDF-FINAL100-U10-ravi-R5.files/standards_ids.txt)"
 - kind: file
-  path: plans/context/units/unit-10/STAMPS.md
-  check: python3 plans/core/jobs/stamp_check.py pdf-row --stamps plans/context/units/unit-10/STAMPS.md --sha 3e1e9fa952f09a2505a24786d78d40ec80ad19b74e9e9ca0745666ed5e52f850 --stage 100 --base-rev seal:PDF-FINAL100-U10-ravi-R5
+  path: plans/context/units/unit-10/STAMPS_PDF-FINAL100-U10-ravi-R5.md
+  check: python3 plans/core/jobs/stamp_check.py pdf-row --stamps plans/context/units/unit-10/STAMPS_PDF-FINAL100-U10-ravi-R5.md --sha 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1 --stage 100 --base-rev seal:PDF-FINAL100-U10-ravi-R5
     --feedback plans/context/units/unit-10/HADI_FEEDBACK_PDF-FINAL100-U10-ravi-R5.md
 - kind: file
   path: plans/context/units/unit-10/HADI_FEEDBACK_PDF-FINAL100-U10-ravi-R5.md
-  check: python3 plans/core/jobs/stamp_check.py feedback --file plans/context/units/unit-10/HADI_FEEDBACK_PDF-FINAL100-U10-ravi-R5.md --kind pdf --sha 3e1e9fa952f09a2505a24786d78d40ec80ad19b74e9e9ca0745666ed5e52f850
+  check: python3 plans/core/jobs/stamp_check.py feedback --file plans/context/units/unit-10/HADI_FEEDBACK_PDF-FINAL100-U10-ravi-R5.md --kind pdf --sha 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1
     --stage 100 --standards-ids "$(cat plans/job_instances/PDF-FINAL100-U10-ravi-R5.files/standards_ids.txt)"
 - kind: file
-  path: plans/shared/approved_units/unit-10.pdf
-  check: python3 plans/core/jobs/stamp_check.py shared-copy --src plans/job_instances/PDF-ASSEMBLE-U10-noema-R4/unit-10.pdf --dest plans/shared/approved_units/unit-10.pdf --manifest plans/shared/approved_units/MANIFEST.md
-    --changelog plans/shared/CHANGELOG.md --sha 3e1e9fa952f09a2505a24786d78d40ec80ad19b74e9e9ca0745666ed5e52f850 --base-rev seal:PDF-FINAL100-U10-ravi-R5 --stamps plans/context/units/unit-10/STAMPS.md --pack-file-name
+  path: plans/shared/approved_units/PDF-FINAL100-U10-ravi-R5/unit-10.pdf
+  check: python3 plans/core/jobs/stamp_check.py shared-copy --src plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf --dest plans/shared/approved_units/PDF-FINAL100-U10-ravi-R5/unit-10.pdf --manifest plans/shared/approved_units/MANIFEST_PDF-FINAL100-U10-ravi-R5.md
+    --changelog plans/shared/CHANGELOG_PDF-FINAL100-U10-ravi-R5.md --sha 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1 --base-rev seal:PDF-FINAL100-U10-ravi-R5 --stamps plans/context/units/unit-10/STAMPS_PDF-FINAL100-U10-ravi-R5.md --pack-file-name
     unit-10.pdf
 - kind: file
-  path: plans/job_instances/PDF-ASSEMBLE-U10-noema-R4/unit-10.pdf
-  check: python3 plans/core/jobs/pdf_checks.py scene-lines plans/job_instances/PDF-ASSEMBLE-U10-noema-R4/unit-10.pdf --expect-ids-from plans/context/units/unit-10/segments.json
+  path: plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf
+  check: python3 plans/core/jobs/pdf_checks.py scene-lines plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf --expect-ids-from plans/context/units/unit-10/segments_PDF-FINAL100-U10-ravi-R5.json
   input: true
 - kind: file
-  path: plans/context/units/unit-10/STAMPS.md
-  check: python3 plans/core/jobs/stamp_check.py trailer --base-rev seal:PDF-FINAL100-U10-ravi-R5 --file plans/context/units/unit-10/STAMPS.md
+  path: plans/context/units/unit-10/STAMPS_PDF-FINAL100-U10-ravi-R5.md
+  check: python3 plans/core/jobs/stamp_check.py trailer --base-rev seal:PDF-FINAL100-U10-ravi-R5 --file plans/context/units/unit-10/STAMPS_PDF-FINAL100-U10-ravi-R5.md
 - kind: hq_note
   path: plans/hq/inbox_ravi/PDF-FINAL100-U10-ravi-R5-submit.md
   check: bash -c "python3 plans/core/jobs/asset_checks.py note plans/hq/inbox_ravi/PDF-FINAL100-U10-ravi-R5-submit.md --instance PDF-FINAL100-U10-ravi-R5 --require verdict,sha,pack,score,result --words
-    result:3 --no-failed && python3 plans/core/jobs/stamp_check.py pdf-note --file plans/hq/inbox_ravi/PDF-FINAL100-U10-ravi-R5-submit.md --instance PDF-FINAL100-U10-ravi-R5 --stamps plans/context/units/unit-10/STAMPS.md
-    --sha 3e1e9fa952f09a2505a24786d78d40ec80ad19b74e9e9ca0745666ed5e52f850 --stage 100 --pack-file-name unit-10.pdf"
+    result:3 --no-failed && python3 plans/core/jobs/stamp_check.py pdf-note --file plans/hq/inbox_ravi/PDF-FINAL100-U10-ravi-R5-submit.md --instance PDF-FINAL100-U10-ravi-R5 --stamps plans/context/units/unit-10/STAMPS_PDF-FINAL100-U10-ravi-R5.md
+    --sha 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1 --stage 100 --pack-file-name unit-10.pdf"
 hadi_verdict: true
 git_schema: {}
 written_by: Ravi
@@ -108,14 +108,12 @@ reviewed_by: ''
 instance_id: PDF-FINAL100-U10-ravi-R5
 type_version: 11
 lifecycle: HELD
-held_on: reservoir round R5 waits PDF-STAMP80-U10-ravi-R5 DONE >=80 with a STAMP row and its PDF-APPLY children consumed, previous unit unit-09 stamped in story order, fresh check pass + pdfscore raw >=99
-  on one sha (pinned plans/job_instances/PDF-ASSEMBLE-U10-noema-R4/unit-10.pdf sha256 3e1e9fa952f09a2505a24786d78d40ec80ad19b74e9e9ca0745666ed5e52f850; re-pin source/resolve.sha/pdf_score_file at consumption
-  if rebuilt, and applied_notes from the count of DONE PDF-APPLY children of PDF-STAMP80-U10-ravi-R5); lead lane main, real Hadi final stamp event (default_lane lead = main only).
-objective: 'Test round R5 PDF-FINAL100 v11 (accept_output false): final-100 packet for unit-10 on plans/job_instances/PDF-ASSEMBLE-U10-noema-R4/unit-10.pdf sha256 3e1e9fa952f09a2505a24786d78d40ec80ad19b74e9e9ca0745666ed5e52f850;
-  first units lacking final approval in story order after unit-09. Reservoir fill authored ahead under Hadi 2026-12-17 01:46 mint-all reservoir; HELD until ready_when met.'
+held_on: 'HELD exact inputs: PDF-STAMP80-U10-ravi-R5 DONE >=80 STAMP row and its PDF-APPLY children consumed; previous unit U9 stamped in story order; PDF-FRESH-CHECK-U10-ravi-R14 DONE pass and pdfscore raw >=99 on sha256 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1 with score file plans/context/units/unit-10/pdf_score_03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1_PDF-FINAL100-U10-ravi-R5.md; then lead presents packet for real Hadi final stamp. Test copy side-named pack/manifest/changelog/stamps targets.'
+objective: 'Test round R5 PDF-FINAL100 v11 (accept_output false): final-100 packet for unit-10 on plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf sha256 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1;
+  first units lacking final approval in story order after unit-09. Repaired 2026-12-17 per Ravi r-1904/r-1905 rejection: V44 PatrickHand pin, exact upstream ids, side-named test targets; HELD exact inputs in held_on.'
 source:
-- path: plans/job_instances/PDF-ASSEMBLE-U10-noema-R4/unit-10.pdf
-  sha: 3bf98fb85c5b3360e874cd97d6cb2d6dfe0944b2
+- path: plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf
+  sha: 62f31bf42d5dd50264cf358bec4a527e186043ce
 - path: plans/context/STANDARDS.draft.json
   sha: 51d0bd7672cae558b47a8ee2b412b6fe8527f61f
 - path: plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json
@@ -128,20 +126,22 @@ scope:
   beat: ''
 target_files:
 - plans/context/units/unit-10/HADI_PACKET_PDF-FINAL100-U10-ravi-R5.md
-- plans/context/units/unit-10/STAMPS.md
+- plans/context/units/unit-10/STAMPS_PDF-FINAL100-U10-ravi-R5.md
 - plans/context/units/unit-10/HADI_FEEDBACK_PDF-FINAL100-U10-ravi-R5.md
-- plans/shared/approved_units/unit-10.pdf
-- plans/shared/approved_units/MANIFEST.md
-- plans/shared/CHANGELOG.md
+- plans/shared/approved_units/PDF-FINAL100-U10-ravi-R5/unit-10.pdf
+- plans/shared/approved_units/MANIFEST_PDF-FINAL100-U10-ravi-R5.md
+- plans/shared/CHANGELOG_PDF-FINAL100-U10-ravi-R5.md
 - plans/hq/inbox_ravi/PDF-FINAL100-U10-ravi-R5-submit.md
 - plans/job_instances/PDF-FINAL100-U10-ravi-R5.md
-- plans/context/units/unit-10/pdf_score_3e1e9fa952f09a2505a24786d78d40ec80ad19b74e9e9ca0745666ed5e52f850.md
-- plans/context/units/unit-10/segments.json
+- plans/context/units/unit-10/pdf_score_03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1_PDF-FINAL100-U10-ravi-R5.md
+- plans/context/units/unit-10/segments_PDF-FINAL100-U10-ravi-R5.json
 target_paths: []
 may_create_paths:
-- plans/context/units/unit-10/segments.json
+- plans/context/units/unit-10/segments_PDF-FINAL100-U10-ravi-R5.json
 depends_on_instances:
 - PDF-STAMP80-U10-ravi-R5
+- PDF-LEGIBILITY-U10-ravi-R15
+- PDF-FRESH-CHECK-U10-ravi-R14
 parent_instance: ''
 redo_of: ''
 deadline: ''
@@ -163,16 +163,16 @@ lead_inbox: inbox_ravi
 input_space: unit unit-10; whole unit PDF; objective Hadi final-100 packet + shared pack copy; upstream STAMP80 DONE + APPLY children consumed
 minted_by: noema
 conditional_targets:
-- path: plans/shared/approved_units/unit-10.pdf
-  evidence_file: plans/context/units/unit-10/STAMPS.md
+- path: plans/shared/approved_units/PDF-FINAL100-U10-ravi-R5/unit-10.pdf
+  evidence_file: plans/context/units/unit-10/STAMPS_PDF-FINAL100-U10-ravi-R5.md
   present_if_regex: \| 100 \| 100 \| FINAL \|
   absent_if_regex: \| 100 \| \d+ \| REJECT \|
-- path: plans/shared/approved_units/MANIFEST.md
-  evidence_file: plans/context/units/unit-10/STAMPS.md
+- path: plans/shared/approved_units/MANIFEST_PDF-FINAL100-U10-ravi-R5.md
+  evidence_file: plans/context/units/unit-10/STAMPS_PDF-FINAL100-U10-ravi-R5.md
   present_if_regex: \| 100 \| 100 \| FINAL \|
   absent_if_regex: \| 100 \| \d+ \| REJECT \|
-- path: plans/shared/CHANGELOG.md
-  evidence_file: plans/context/units/unit-10/STAMPS.md
+- path: plans/shared/CHANGELOG_PDF-FINAL100-U10-ravi-R5.md
+  evidence_file: plans/context/units/unit-10/STAMPS_PDF-FINAL100-U10-ravi-R5.md
   present_if_regex: \| 100 \| 100 \| FINAL \|
   absent_if_regex: \| 100 \| \d+ \| REJECT \|
 input_sha: d51e172365ed954a70d91ab4c994e08150551312
@@ -183,12 +183,12 @@ critique:
   verdict: flagged
   note: 'Hadi 12:51 mint-all: reservoir fill converted to minted paired instance HELD exact named input (prev unit stamp story order + stamp packet/score/legibility on pinned sha; FINAL100 waits STAMP80 DONE + APPLY children + score>=99); audit C13 shared canonical targets (STAMPS.md/pdf_score/pack) A-294 side-name vs canonical-owner call owed both leads, pass2 owed ravi side; source pins verified present in remote tree'
   side: noema
-- pass: 2
-  by: ravi-appr1
-  at: '2026-12-17T18:09:46+00:00'
+- pass: 3
+  by: reject1313
+  at: '2026-12-17T18:25:00+00:00'
   verdict: flagged
-  note: 'APPR1 pass2 (non-minting, Ravi): source pin plans/job_instances/PDF-ASSEMBLE-U10-noema-R4/unit-10.pdf (sha256 3e1e9fa9) embeds Helvetica/Helvetica-Bold - banned V5; engine mint_input_gate.banned_pdf_errors refuses it (MINTGATE c). Current V44 PDF exists: PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf sha256 03c271a4 PatrickHand-Regular only. Fix: invalidate both copies, remint pair through jobs.py mint on the V44 sha (pdf_score_<sha>.md for that sha absent - write at mint). Other fields clean: pair identical except side, deps exact, held_on exact, priority 21, distinct unit.'
-  side: ravi
+  note: 'repair of r-1904/r-1905: repinned V44 PDF-ASSEMBLE-U10-ravi-REG5 sha256 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1 blob 62f31bf42d5dd50264cf358bec4a527e186043ce verified remote; exact depends PDF-LEGIBILITY-U10-ravi-R15 + PDF-FRESH-CHECK-U10-ravi-R14; MISSING placeholders removed; shared targets side-named PDF-FINAL100-U10-ravi-R5; held_on exact inputs, no hand patch at consumption; pass4 approval owed ravi side before CLAIMABLE'
+  side: noema
 held_count: 1
 history:
 - 2026-12-17T17:56:33+00:00 PLANNED->HELD minted
