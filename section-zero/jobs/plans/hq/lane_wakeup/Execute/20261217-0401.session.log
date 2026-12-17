@@ -1,0 +1,15 @@
+session_id: execute-0401-6b669f30583c4dbb
+RUN sync fresh head 5467507e7f9c5a48cf50f6c778e722484a60620d changed-files fetch 34 exit 0; sync-set five files present; STANDARDS.json fetched (picker previously skipped ASSEMBLE for its absence)
+RUN read OPS-LANE-WAKEUP v15 / OPS-LANE-RESPOND v15 / OPS-LANE-TLDR v12 fresh, lanes.noema.yaml Execute=builder max_claimed 1 exit 0
+RUN previous 0355 WAKEUP present, no -resp at head (0351 resp landed); resp-debt=1 escalation only, pick not blocked
+RUN lane_wake --lane Execute --worker Execute-0401 --side noema --claim exit 0 CLAIMED PDF-ASSEMBLE-U12-noema-REG5 kill_at 2026-12-17T09:23:13+00:00
+RUN read instructions file full + HISTORY exit 0
+RUN verify all 11 source blob pins match remote tree exit 0; panel images P1-P16 present
+RUN fetch plans/core/pdf/build_unit_pdf.py blob 3f471e8bab41 (absent from sync set) exit 0
+RUN build_unit_pdf --instance PDF-ASSEMBLE-U12-noema-REG5 exit 0 pdf_sha a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd, glyph 8594 warning (A-212)
+RUN font_pin_check --glyphs strict exit 1 REFUSE U+2192; --glyphs --overlay-ok exit 0 (vector overlay route per objective)
+RUN pdf_checks panel-map --emit exit 0 PASS, 16 keys
+RUN render page1+panel page, viewed: score block, arrow overlay, panels upright P1-P4 exit 0
+RUN deliverable checks 1-8 verbatim exit 0 all (8/8)
+RUN jobs.py seal --no-commit exit 0 SUBMITTED own 1.9
+SKIP mint/team-post/HQ/voice/review-own: worker layer, routed in actions
