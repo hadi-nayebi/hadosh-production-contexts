@@ -1,0 +1,10 @@
+session_id: reviews-1028-7da5eef6
+RUN sync diff-first head 7da5eef63581b7ec715bd9dd94a06758c4f0c499 fetch 49 under fetch_gate <50 exit 0 (seed reviews-20261217-0958, wanted_diff 429 deferred 380, job_instances 656/741 sha-ok, core/jobs 74/74)
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer; previous WAKEUP 20261217-1018 + resp read, missing resps 20261216-2248+20261217-1008
+RUN SZ_HEAD_SHA=7da5eef63581b7ec715bd9dd94a06758c4f0c499 lane_wake --lane Reviews --worker Reviews-1028 --side noema --claim exit 0 fallback review OPS-LANE-WAKEUP-noema-R4, resp-debt debt=10 oldest 20261216-2018 escalation-only, blocked own PDF-FRESH-CHECK-U11-noema-R8+U8-noema-R9
+DECIDE verify candidate against fresh tree before reviewing (0928 stale-sync lesson): instance d4854198 sha-ok SUBMITTED, report f54ff17f sha-ok
+RUN jobs.py run-checks OPS-LANE-WAKEUP-noema-R4 --live exit 0 CHECKS GREEN 2/2
+RUN sample 5 claims: picked/lifecycle/claimed_by Forward, checks 2/2, 4 pins match fresh tree + session id match, claim commit e29a121a GET 200 + stamps match but own 27.0 vs 12.6 mismatch, F1-F3 routed actions 1-4 (4/5); targeted fetch REG7 DONE, R3-R DONE locally sha-ok
+DECIDE recommend agent verdict yes, own-minutes mismatch minor; worker never stamps
+SKIP minting (54 MINT-ON-EMPTY refused/held/lane-mismatch, left), SKIP side:ravi, SKIP own-production review
+RUN wakeup shape check exit 0
