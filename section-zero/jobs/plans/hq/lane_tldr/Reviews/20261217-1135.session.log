@@ -1,0 +1,12 @@
+session_id: reviews-1135-cb5113f8
+RUN sync seeded from reviews-20261217-1118 diff-first fetch 49/106 head cb5113f83e367d4f39ed2b3b59a06f7c3fe0c50a exit 0
+RUN read fresh OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous WAKEUP 20261217-1118 resp missing exit 0
+DECIDE resp-debt escalation-only per v12, pick not blocked
+RUN SZ_HEAD_SHA=cb5113f8 lane_wake --lane Reviews --worker Reviews-1135 --side noema --claim exit 0 REVIEW OPS-LANE-WAKEUP-ravi-R2 fallback, resp-debt debt=4 oldest 20261216-2248, blocked own U11-R8 U8-R9
+SKIP claim/stamp: picker do-not-claim fallback, worker never stamps
+RUN targeted blob fetch TEST-OPS-LANE-WAKEUP-ravi-R2.md blob 6b71fda6 exit 0 (seed gap lane_wakeup, remote-present)
+RUN deliverable checks verbatim check1 exit 0 check2 exit 1 type fault reproduced
+RUN source pins vs fresh tree lanes match, type/standards moved since claim exit 0
+DECIDE verdict recommendation yes, F5/F6/F8 routing minor, A-157/A-158 mismatch route
+RUN WAKEUP shape check + gh_batch commit + readback (see commit result)
