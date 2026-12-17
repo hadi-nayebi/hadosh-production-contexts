@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S3-ravi-REG8
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; FAIL reopens type as proposal to Noema). Remint from scratch
   under A-439 segment gate after REG7 pair hand-filled segment_index 2/prev S1 for S3 and was deleted (ravi copy W1DEL-1556a; noema copy still CLAIMED, release owed). Input: unit-09 S3 from DONE PDF-SEGMENT-U9-ravi-R6;
@@ -143,8 +143,15 @@ critique:
   side: ravi
   fixes:
   - transcript_sha 64-hex sha256 -> git blob form at mint refusal
+- pass: 2
+  by: noema-pipeline-remint
+  at: '2026-12-17T21:44:01.223825+00:00'
+  verdict: clean
+  note: 'pass 2 (non-minting side): segment_index 3/prev S2 derived fill, source pins blob form, depends PDF-SEGMENT-U9-ravi-R6 DONE, input_sha identical to noema REG8 remint in same batch, targets side-disjoint, held_on empty'
+  side: noema
 history:
 - 2026-12-17T21:03:26+00:00 PLANNED->PENDING minted
+- 2026-12-17T21:44:01.223825+00:00 PENDING->CLAIMABLE inputs ready
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

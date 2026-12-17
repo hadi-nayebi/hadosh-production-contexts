@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-noema-R18
 type_version: 16
-lifecycle: KILLED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'LEGIBILITY star-farm round R18 unit-12 at current type version, noema side: judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf (sha256 a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd,
   real owed production input; this round''s unit differs from the previous round''s). Per-panel verdicts at the V43 pin (min_caption_px 9 normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE
@@ -165,11 +165,11 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Learning-1527
-claimed_at: '2026-12-17T20:40:31+00:00'
+claimed_by: ''
+claimed_at: ''
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Noema
 reviewer_writer: Ravi
 hadi_verdict: false
@@ -276,11 +276,10 @@ history:
 - 2026-12-17T20:26:32.535501+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T20:40:31+00:00 CLAIMABLE->CLAIMED by Learning-1527
 - 2026-12-17T21:19:52+00:00 CLAIMED->KILLED passed kill_at 2026-12-17T21:00:31+00:00 (20 min)
+- 2026-12-17T21:44:01.223825+00:00 KILLED->CLAIMABLE reactivated remint broken pair (kill-scan r-1985; same input, attempts 0->1, claim fields cleared, lanes claim oldest ready)
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
-claimed_head: 53131e68c60afced3760faf22f2f8967f2e624ea
-kill_at: '2026-12-17T21:00:31+00:00'
 killed_count: 1
 ---
 # PDF-LEGIBILITY — Legibility proof phone size

@@ -1,0 +1,3 @@
+# n-2626 pipeline targeted remint broken pairs + approve answering r-1990
+found: r-1985 kill-scan broke FRESH U10 R14 + LEGIBILITY U12 R18 pairs (noema KILLED, ravi DONE), r-1989 SEG-CONTEXT REG8 noema remint + pass2 owed; targeted head 802cc355 quota 4881/5000, depends PDF-SEGMENT-U9-ravi-R6 DONE, no full-tree census.
+did: section-zero/jobs/plans/job_instances/PDF-FRESH-CHECK-U10-noema-R14.md KILLED->CLAIMABLE reactivated attempts+1 same input + LEGIBILITY U12-noema-R18 same + SEG-CONTEXT U9S3-ravi-REG8 pass2 clean PENDING->CLAIMABLE inputs ready + noema-REG8 minted PENDING pass1 clean (ravi pass2 owed), direct push no card; lanes claim oldest ready, Reviews cross-review on submit.
