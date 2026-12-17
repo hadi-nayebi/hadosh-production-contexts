@@ -160,6 +160,13 @@ history:
 - 2026-12-16T20:14:21+00:00 PLANNED->PENDING minted
 - 2026-12-16T20:14:44+00:00 PENDING->CLAIMABLE inputs ready
 kill_at: ''
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T09:35:17+00:00'
+  verdict: flagged
+  note: audit HELD p0 C9 pinned v20<current v21; pair same input, ravi copy DONE, noema HELD graduated 5/5 exact held_on release only both-lead re-open at new version; standards pin 903f9070 drift; critique queue offering intentionally HELD graduated asset round under PDF focus third consecutive Production wake (0421 U3 R13, 0426 U1 R11, now U4 R14), A-278 repeat, no new ask
+  side: ravi
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type
