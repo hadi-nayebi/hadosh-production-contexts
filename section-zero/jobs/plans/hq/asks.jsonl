@@ -3289,3 +3289,7 @@
 {"ev": "add", "id": "A-470", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S7 pickup imbalance: claimable r9/n37, 11 unclaimed pairs oldest 1638m, 0 stars/3h; Noema lanes claim oldest pairs, cross-review same wake", "evidence": "compute 17:01 git 3550c2058 S1/S2 red picked 24/60m run 5 review 9", "concept": "C188", "ts": "2026-12-17T22:08:06Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T22:08:53Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T22:08:53Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T22:09:38Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T22:09:38Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T22:09:54Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T22:09:54Z"}

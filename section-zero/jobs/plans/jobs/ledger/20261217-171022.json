@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-P1627",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1627 PDF-PANEL-IMAGE-U11S2P4-ravi-REG5 plate sealed",
+  "enqueued_at": 1797543222.5555353
+ },
+ {
+  "job_id": "MANIFESTO-1708",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261217-1708__manifesto__1708.md",
+   "jobs/ctx/MANIFESTO-1708.md",
+   "manifesto/20261217-17.md"
+  ],
+  "deletes": [],
+  "lines_added": 99,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 17:00 streams DONE572 claimable46 PENDING37 stars38",
+  "enqueued_at": 1797545334.632666
+ },
+ {
+  "job_id": "A-458",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "hq/_workclaims/lane-wake.lock"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: claim lane-wake work-claim lock for LIVE_CAP source comment (W12)"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "source LIVE_CAP=2 at definition: A-445 ruling + 2026-12-17 measurement, plants 203-205 cover cap both ways; selftest 241/241",
+  "enqueued_at": 1797545339.9664817
+ },
+ {
+  "job_id": "RD-TestB-22091636",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R7.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 1 (REVFALLBACK-0034)",
+  "enqueued_at": 1797545357.8539603
+ }
+]

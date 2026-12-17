@@ -2313,3 +2313,43 @@ Wall clock 485.0 min · main active 245.9 min · 361 turns.
 Spiral 3.6 min; top: Audio gate / ear checks / live audio 3.3 min, Unit PDFs (Unit 6/7 panels, arrows) 1.4 min, Noema channel (Drive/git/email/approval cards) 1.2 min.
 Biggest sinks: CATALOG · delivery: sz-tldr-5min 77.9 min; FILM · Audio gate / ear checks / live audio 24.6 min; REPORTING · delivery: sz-noema-liaison 23.4 min.
 Worker minutes (parallel, not main time): none.
+
+### Last hour (manifesto 2026-12-17 17:06) — 2026-12-17 16:06 – 17:06 EST
+
+Wall clock 60.0 min · main active 13.2 min · 38 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 2.2 | 3.7 | 16.8 |
+| FILM | 4.9 | 8.1 | 36.9 |
+| SYSTEM | 0.0 | 0.0 | 0.0 |
+| SUPERVISE | 1.1 | 1.8 | 8.2 |
+| COMMS-PLUMBING | 0.0 | 0.0 | 0.0 |
+| REPORTING | 3.9 | 6.6 | 29.8 |
+| SIDE-QUEST | 0.0 | 0.0 | 0.0 |
+| SPIRAL | 1.1 | 1.8 | 8.3 |
+| IDLE | 46.8 | 78.0 | — |
+
+Spiral 1.1 min; top: Bottlenecks / holds / job limits 1.1 min.
+Biggest sinks: FILM · Audio gate / ear checks / live audio 2.6 min; CATALOG · delivery: sz-tldr-5min 2.2 min; REPORTING · (none) 2.1 min.
+Worker minutes (parallel, not main time): none.
+
+### Day (manifesto 2026-12-17 17:06) — 2026-12-17 08:00 – 17:06 EST
+
+Wall clock 546.0 min · main active 259.8 min · 400 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 80.5 | 14.7 | 31.0 |
+| FILM | 50.6 | 9.3 | 19.5 |
+| SYSTEM | 2.8 | 0.5 | 1.1 |
+| SUPERVISE | 17.7 | 3.2 | 6.8 |
+| COMMS-PLUMBING | 10.4 | 1.9 | 4.0 |
+| REPORTING | 68.3 | 12.5 | 26.3 |
+| SIDE-QUEST | 24.8 | 4.5 | 9.5 |
+| SPIRAL | 4.7 | 0.9 | 1.8 |
+| IDLE | 286.2 | 52.4 | — |
+
+Spiral 4.7 min; top: Audio gate / ear checks / live audio 3.3 min, Unit PDFs (Unit 6/7 panels, arrows) 1.4 min, Noema channel (Drive/git/email/approval cards) 1.2 min.
+Biggest sinks: CATALOG · delivery: sz-tldr-5min 80.5 min; FILM · Audio gate / ear checks / live audio 27.2 min; FILM · Unit PDFs (Unit 6/7 panels, arrows) 24.9 min.
+Worker minutes (parallel, not main time): none.

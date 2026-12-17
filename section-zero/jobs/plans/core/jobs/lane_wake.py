@@ -72,7 +72,14 @@ def standards_for(fm):
 
 # ── the picker: one place that decides WHAT a side-chat worker gets (Hadi 2026-12-15 23:50: "an important hub… keep it objectively correct")
 OPEN = ("CLAIMED", "RUNNING")            # live work; own BLOCKED is reported, the agent owns it (2330 stall)
-LIVE_CAP = 2                             # A-445: max live (CLAIMED/RUNNING) jobs per lane before FINISH-OWN-FIRST
+# LIVE_CAP source (A-458, 2026-12-17): ruling A-445 (sprint 16:02 EST) -- a lane with
+# one live job must still pick a second claimable job (parallel claim, or the live job
+# deadline-reclaims); cap 2 is exactly that shape: one running + one parallel. No cap
+# was measured wrong the same day: 16:34-16:47 EST four pre-claims sat unworked while
+# lanes took other jobs (claims accumulate, work does not); at cap 2, lanes
+# Context/TestB/Production finished 4 jobs by 17:00 EST. Plants 203/204/205 pin all
+# three behaviours (1 live other-worker picks; same-worker finish-first; 2 live cap).
+LIVE_CAP = 2                             # A-445/A-458: max live (CLAIMED/RUNNING) jobs per lane before FINISH-OWN-FIRST (source above)
 
 def live_pick_block(live_entries, worker, cap=LIVE_CAP):
     """A-445 (2026-12-17): TestB picked none because its own live job
