@@ -1,0 +1,212 @@
+[
+ {
+  "job_id": "TLDR-B0617",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0617 PDF-PANEL-IMAGE-U7S4P9-noema-REG3 submitted checks 5/5",
+  "enqueued_at": 1797506623.636915
+ },
+ {
+  "job_id": "TLDR-0632",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0632 PDF-LEGIBILITY-U3-noema-CAL8"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0632",
+  "enqueued_at": 1797507441.4045181
+ },
+ {
+  "job_id": "TLDR-0648a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0648 ravi LEGIBILITY mirror fills U12R11 U13R12 + r-1698 + hourly rates",
+  "enqueued_at": 1797508319.1982608
+ },
+ {
+  "job_id": "TLDR-0652a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0652 LEGIBILITY ravi mirrors re-authored + r-1700",
+  "enqueued_at": 1797508658.3993669
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1143-N2555",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/72713.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-17 12:52 EST",
+  "enqueued_at": 1797528168.1578555
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0843-N2516-N2518",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/72431.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 12:52 EST (62028)",
+  "enqueued_at": 1797528169.6355555
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1043-N2537-N2538",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/72619.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 12:52 EST (62028)",
+  "enqueued_at": 1797528170.7940297
+ },
+ {
+  "job_id": "SYNC-MERGE-1227",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1227",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1853.md",
+   "hq/inbox_ravi/r-1854.md",
+   "hq/inbox_ravi/r-1855.md",
+   "hq/inbox_ravi/r-1856.md",
+   "hq/inbox_ravi/r-1857.md",
+   "hq/inbox_ravi/r-1858.md",
+   "hq/inbox_ravi/r-1859.md",
+   "hq/inbox_ravi/r-1860.md",
+   "hq/inbox_ravi/r-1861.md",
+   "hq/lane_wakeup/Context/20261217-1208-resp.md",
+   "hq/lane_wakeup/Context/20261217-1211-resp.md",
+   "hq/lane_wakeup/Context/20261217-1211.md",
+   "hq/lane_wakeup/Context/20261217-1214-resp.md",
+   "hq/lane_wakeup/Context/20261217-1214.md",
+   "hq/lane_wakeup/Context/20261217-1217-resp.md",
+   "hq/lane_wakeup/Context/20261217-1217.md",
+   "hq/lane_wakeup/Context/20261217-1220-resp.md",
+   "hq/lane_wakeup/Context/20261217-1220.md",
+   "hq/lane_wakeup/Context/20261217-1223-resp.md",
+   "hq/lane_wakeup/Context/20261217-1223.md",
+   "hq/lane_wakeup/Production/20261217-1208-resp.md",
+   "hq/lane_wakeup/Production/20261217-1208.md",
+   "hq/lane_wakeup/Production/20261217-1211-resp.md",
+   "hq/lane_wakeup/Production/20261217-1211.md",
+   "hq/lane_wakeup/Production/20261217-1214-resp.md",
+   "hq/lane_wakeup/Production/20261217-1214.md",
+   "hq/lane_wakeup/Production/20261217-1217-resp.md",
+   "hq/lane_wakeup/Production/20261217-1217.md",
+   "hq/lane_wakeup/Production/20261217-1220-resp.md",
+   "hq/lane_wakeup/Production/20261217-1220.md",
+   "hq/lane_wakeup/Production/20261217-1223.md",
+   "hq/lane_wakeup/TestB/20261217-1208-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1210-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1210.md",
+   "hq/lane_wakeup/TestB/20261217-1213-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1213.md",
+   "hq/lane_wakeup/TestB/20261217-1216-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1216.md",
+   "hq/lane_wakeup/TestB/20261217-1219-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1219.md",
+   "hq/lane_wakeup/TestB/20261217-1222-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1222.md",
+   "hq/team_ravi/context-20261217-1211__context__1211.md",
+   "hq/team_ravi/context-20261217-1213__context__1213.md",
+   "hq/team_ravi/context-20261217-1216__context__1216.md",
+   "hq/team_ravi/context-20261217-1219__context__1219.md",
+   "hq/team_ravi/context-20261217-1222__context__1222.md",
+   "hq/team_ravi/context-20261217-1225__context__1225.md",
+   "hq/team_ravi/liaison-20261217-1214__liaison__1214.md",
+   "hq/team_ravi/production-20261217-1211__production__1211.md",
+   "hq/team_ravi/production-20261217-1213__production__1213.md",
+   "hq/team_ravi/production-20261217-1216__production__1216.md",
+   "hq/team_ravi/production-20261217-1219__production__1219.md",
+   "hq/team_ravi/production-20261217-1222__production__1222.md",
+   "hq/team_ravi/testb-20261217-1210__testb__1210.md",
+   "hq/team_ravi/testb-20261217-1212__testb__1212.md",
+   "hq/team_ravi/testb-20261217-1216__testb__1216.md",
+   "hq/team_ravi/testb-20261217-1218__testb__1218.md",
+   "hq/team_ravi/testb-20261217-1221__testb__1221.md",
+   "hq/team_ravi/testb-20261217-1224__testb__1224.md",
+   "plan/DESIGN_LOG.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/GLOSSARY.md",
+   "plan/deviation_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 1435,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 65 drifted text files"
+ }
+]
