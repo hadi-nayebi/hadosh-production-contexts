@@ -2564,3 +2564,11 @@
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "production", "ts": "2026-12-17T16:33:00Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T16:33:01Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T16:33:02Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T16:33:10Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T16:33:12Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T16:33:15Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T16:33:19Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T16:33:20Z"}
+{"ev": "add", "id": "A-363", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "production", "what": "Readiness flips must land: RAISE10 U6 R5 pair critique_ok both copies still PENDING, engine readiness in partial tree flips HELD artifact and ENG-COMMIT exit 34; run readiness in faithful tree / fix commit path with plants", "evidence": "n-2549 LEGIBILITY flips unlanded ENG-COMMIT exit34; n-2552 RAISE10 pass2 fixed critique_ok True, readiness HELD flips reverted; compute 11:31 git 7c4406939 S1 claimable r0 n3 reservoir 69", "concept": "C188", "ts": "2026-12-17T16:33:20Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T16:33:39Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T16:33:40Z"}
