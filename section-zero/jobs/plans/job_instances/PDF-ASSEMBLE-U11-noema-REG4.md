@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U11-noema-REG4
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION (graduated PDF-ASSEMBLE v13, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   4 (MINTCRIT pass1 remint: REG2 noema copy pinned unsourced DejaVuSans, LEGIBILITY-banned; this round changes only caption_font to V44 pdf_caption_font PatrickHand-Regular, same unit-11 inputs both sides)
@@ -168,10 +168,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Execute-0346
+claimed_at: '2026-12-17T08:48:29+00:00'
+done_at: '2026-12-17T08:49:52+00:00'
+own_minutes: 1.4
 attempts: 0
 writer: Ravi
 reviewer_writer: Ravi
@@ -211,7 +211,14 @@ input_sha: f73c447c759aaf487124d2ce6ae326819451cfed
 history:
 - 2026-12-17T06:48:24+00:00 PLANNED->PENDING minted
 - 2026-12-17T06:49:18+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T08:48:29+00:00 CLAIMABLE->CLAIMED by Execute-0346
+- 2026-12-17T08:49:52+00:00 CLAIMED->RUNNING
+- 2026-12-17T08:49:52+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-ASSEMBLE-U11-noema-REG4/unit-11.pdf
+kill_at: '2026-12-17T09:08:29+00:00'
+skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
+skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-ASSEMBLE-U11-noema-REG4/unit-11.pdf
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

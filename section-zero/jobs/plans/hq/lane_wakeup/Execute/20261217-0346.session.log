@@ -1,0 +1,11 @@
+session_id: execute-0346-621675802da44782
+RUN sync muse/sz-jobs head ec09c2f6bde2e20c0de336a25a5bb4887d9e1725 changed-files fetch 32 exit 0; sync-set five present
+RUN read OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema.yaml Execute=builder exit 0; previous 0340 WAKEUP present, no -resp yet (0335 resp landed)
+RUN lane_wake --lane Execute --worker Execute-0346 --side noema --claim exit 0 CLAIMED PDF-ASSEMBLE-U11-noema-REG4 kill_at 2026-12-17T09:08:29+00:00; claim refused U7S3P8 Forward-0345 then next candidate
+RUN read instructions file Execute-0346-PDF-ASSEMBLE-U11-noema-REG4.md full exit 0; history files U6-REG3 U8-REG5 0340 wakeup+log TestB-0139 _later/PDF-ASSEMBLE
+RUN verify source pins segments+6 pages blob-sha match; STANDARDS.draft.json pin 443b3db7 drifted head 51d0bd76 exit 0; font sha256 matches V44
+RUN assemble unit-11.pdf 5 pages PatrickHand-Regular only, page1 score pin verbatim, scene S1-S6, 14 panels 2x2 exit 0; viewed page1+storyboard1/4 upright no blank
+RUN panel-map --emit exit 0 PASS 14 keys; record.txt pdf_sha+segment_ids+score_source lines; submit note exit 0
+RUN deliverable checks verbatim 8/8 exit 0
+RUN jobs.py seal --no-commit exit 0 SUBMITTED own 1.4
+SKIP PDF-ASSEMBLE REG5 candidates standards file plans/context/STANDARDS.json absent locally (picker skip, not worker pick)

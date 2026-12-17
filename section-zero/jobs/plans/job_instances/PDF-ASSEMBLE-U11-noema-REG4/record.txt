@@ -1,0 +1,4 @@
+instance: PDF-ASSEMBLE-U11-noema-REG4
+pdf_sha: c25dd774c6c19d9e02d520f6a834433185fd22430f4c87f6aca23c829c2d5c55
+segment_ids: ["S1","S2","S3","S4","S5","S6"]
+score_source: {"unit":11,"ver":"v2","raw":72.0,"score":72.0,"label":"held≤79","fresh":"none","fresh_same_pdf":false,"narration":true,"stamped":false,"pdf_sha256":"06eb97c41b01e184aef735862d5c2ffeee3e955b64ea1cd156845f178cfbd86f","why":["visuals not stamped → cap 79"]}
