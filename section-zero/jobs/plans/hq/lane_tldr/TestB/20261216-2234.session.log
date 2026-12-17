@@ -1,0 +1,16 @@
+session_id: testb-worker-20261216-2234-d8a776a2
+22:34:59 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+22:35:02 step 1 EXIT 0 fetch done
+22:35:02 step 2 RUN ls -t plans/hq/lane_tldr/TestB/ | head -8; cat plans/hq/lane_tldr/TestB/20261216-2231.md | head -5
+22:35:02 step 2 EXIT 0 prev 2231 TLDR+resp present
+22:35:06 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+22:35:06 step 3 EXIT 0 asks seen/open/lens
+22:35:10 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2234 --side ravi --claim
+22:35:38 step 4 EXIT 4 lane_wake output in scratch
+22:35:43 step 5 RUN for i in PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 PDF-FRESH-CHECK-U9-ravi-R3 PDF-FRESH-CHECK-U12-ravi-R4 PDF-FRESH-CHECK-U14-ravi-R5; do grep -m1 lifecycle plans/job_instances/$i.md; done
+22:35:44 step 5 EXIT 0 all IN_REVIEW
+22:35:44 DECIDE picked none exit4 repeats A-37/A-70, no new ask, reprint A-37 MINT
+22:36:03 step 6 RUN grep -E '^(picked|stamps|checks|commit|session|worker_session):' plans/hq/lane_tldr/TestB/20261216-2234.md
+22:36:03 step 6 EXIT 0 TLDR bound lines present
+22:36:03 step 7 RUN python3 plans/context/jobcommit.py TLDR-B2234 "TestB 2234 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-2234.md plans/hq/lane_tldr/TestB/20261216-2234.session.log --author ravi
+22:36:03 step 7 EXIT 0 queued TLDR-B2234

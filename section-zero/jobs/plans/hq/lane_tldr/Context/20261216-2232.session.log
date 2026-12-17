@@ -1,0 +1,22 @@
+session_id: sz-ctx-20261216-2232-f38c1c49
+22:32:53 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in ../repo); cat plans/job_types/ops/OPS-LANE-TLDR.md
+22:32:56 step 1 EXIT 0 fetch done
+22:33:01 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+22:33:01 step 2 EXIT 0 asks seen/open/lens printed
+22:33:07 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2232 --side ravi --claim
+22:33:24 step 3 EXIT 0 lane_wake output saved scratch
+22:33:34 step 4 RUN head -60 plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.md; cat plans/hq/lane_tldr/Context/20261216-2229-resp.md
+22:33:34 step 4 EXIT 0 instance+prev resp read
+22:33:42 step 5 RUN python3 extract lifecycle/claimed_by/deliverables from instance front matter
+22:33:43 step 5 EXIT 0 deliverables listed
+22:33:49 step 6 RUN rerun all 5 deliverable checks verbatim from instance front matter
+22:33:56 step 6 EXIT 0 checks rerun, per-check exits in scratch
+22:34:05 step 7 RUN cat P2.provenance.txt and submit.md; sha256sum ref plate image
+22:34:05 step 7 EXIT 0 provenance sampled
+22:34:05 DECIDE review evidence supports yes; worker does not stamp, agent stamps cross-review
+22:34:16 step 8 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp communication --concept C278 --what 'Context 2229 resp mismatched its TLDR and never stamped the cross-review, so picker re-offered same instance at 2232' --evidence '2229-resp verified: picked none, A-4 open vs TLDR picked PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 review; instance still IN_REVIEW at 2232 lane_wake REVIEW same id'
+22:34:16 step 8 EXIT 0 ask added
+22:34:37 step 9 RUN write plans/hq/lane_tldr/Context/20261216-2232.md TLDR
+22:34:37 step 9 EXIT 0 TLDR written
+22:34:37 step 10 RUN python3 plans/context/jobcommit.py TLDR-2232 'Context 2232 cross-review evidence PDF-PANEL-IMAGE-u4p2-P2-ravi-R1' --files plans/hq/lane_tldr/Context/20261216-2232.md plans/hq/lane_tldr/Context/20261216-2232.session.log plans/hq/asks.jsonl --author ravi
+22:34:38 step 10 EXIT 0 jobcommit queued TLDR-2232

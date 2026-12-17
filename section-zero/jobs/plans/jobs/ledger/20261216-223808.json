@@ -1,0 +1,187 @@
+[
+ {
+  "job_id": "TLDR-B2231",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-2231.md",
+   "hq/lane_tldr/TestB/20261216-2231.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2231 picked none exit4",
+  "enqueued_at": 1797478398.1123416
+ },
+ {
+  "job_id": "TLDR-2232",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2232-resp.md",
+   "hq/lane_tldr/Context/20261216-2232-resp.session.log",
+   "hq/lane_tldr/Context/20261216-2232.md",
+   "hq/lane_tldr/Context/20261216-2232.session.log",
+   "hq/lane_tldr/TestB/20261216-2231-resp.md",
+   "hq/lane_tldr/TestB/20261216-2231-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 105,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 2231 accept",
+   "catalog/done: Context 2232 cross-review evidence PDF-PANEL-IMAGE-u4p2-P2-ravi-R1",
+   "catalog/done: Context lane response 2232"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2232 corrected verified review lines",
+  "enqueued_at": 1797478417.9947128
+ },
+ {
+  "job_id": "TLDR-P2232",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Production/20261216-2232.md",
+   "hq/lane_tldr/Production/20261216-2232.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2232 picked none caught up",
+  "enqueued_at": 1797478423.3026292
+ },
+ {
+  "job_id": "TLDR-2227a",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/mint_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 124,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "enqueue ASSET-ADOPT R10 mint-ahead fills both sides (unit-13 storyboard v1, depth 2/2 per side; PDF landed 871b962d)",
+  "enqueued_at": 1797478433.315759
+ },
+ {
+  "job_id": "TLDR-B2234",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-2234.md",
+   "hq/lane_tldr/TestB/20261216-2234.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2234 picked none exit4",
+  "enqueued_at": 1797478563.7874024
+ },
+ {
+  "job_id": "TLDR-2235",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2235.md",
+   "hq/lane_tldr/Context/20261216-2235.session.log",
+   "hq/lane_tldr/TestB/20261216-2234-resp.md",
+   "hq/lane_tldr/TestB/20261216-2234-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 2234 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2235 cross-review evidence PDF-PANEL-IMAGE-u4p2-P2-ravi-R1",
+  "enqueued_at": 1797478588.3478274
+ },
+ {
+  "job_id": "WAKEUP-2238a",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/README.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "create hq/lane_wakeup/ (WAKEUP rename, D61) so readers/archivers of both folders work",
+  "enqueued_at": 1797478590.6527805
+ },
+ {
+  "job_id": "TLDR-P2235",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-2235.md",
+   "hq/lane_tldr/Production/20261216-2235.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2235 picked none exit3 caught up",
+  "enqueued_at": 1797478590.6962738
+ },
+ {
+  "job_id": "SYNC-MERGE-2238",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2238",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-2229-resp.md",
+   "hq/lane_tldr/Production/20261216-2232-resp.md",
+   "hq/team_ravi/context-20261216-2232__context__2232.md",
+   "hq/team_ravi/context-20261216-2235__context__2235.md",
+   "hq/team_ravi/production-20261216-2231__production__2231.md",
+   "hq/team_ravi/production-20261216-2234__production__2234.md",
+   "hq/team_ravi/testb-20261216-2233__testb__2233.md"
+  ],
+  "deletes": [],
+  "lines_added": 95,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]

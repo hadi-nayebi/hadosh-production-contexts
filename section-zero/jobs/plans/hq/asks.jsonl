@@ -611,3 +611,22 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T03:33:01Z"}
 {"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T03:34:07Z"}
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "truth", "ts": "2026-12-17T03:34:07Z"}
+{"ev": "add", "id": "A-101", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "communication", "what": "Context 2229 resp mismatched its TLDR and never stamped the cross-review, so picker re-offered same instance at 2232", "evidence": "2229-resp verified: picked none, A-4 open vs TLDR picked PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 review; instance still IN_REVIEW at 2232 lane_wake REVIEW same id", "concept": "C278", "ts": "2026-12-17T03:34:16Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T03:35:06Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T03:35:06Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T03:35:15Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T03:35:16Z"}
+{"ev": "add", "id": "A-102", "job": "sz-dashboard-30min", "kind": "MINT", "resp": "production", "what": "S1 mint ASSET-ADOPT next copy both sides, claimable 0-0, lanes empty", "evidence": "compute 22:31 fresh git 5ab67007 S1 red ASSET-ADOPT ravi+noema next copy owed; n-2353/n-2354 claimable 0 depth 1/2", "concept": "C149", "ts": "2026-12-17T03:35:30Z"}
+{"ev": "add", "id": "A-103", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "S3 delete or source STAMP_DEADLINE_MIN=30 in lane_wake.py (second unsourced 30)", "evidence": "compute 22:31 S3 red UNSOURCED STAMP_DEADLINE_MIN=30 + REVIEW_CLAIM_TTL_MIN=30 (A-87)", "concept": "C125", "ts": "2026-12-17T03:35:30Z"}
+{"ev": "add", "id": "A-104", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "implement D59 star split in review_ok: deterministic check-review counts only with recorded guards, judgment never", "evidence": "n-2354 split + n-2356 merged shape; star_ledger review_ok today earns no star for check-review", "concept": "C237", "ts": "2026-12-17T03:35:31Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T03:35:31Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T03:35:32Z"}
+{"ev": "close", "id": "A-94", "evidence": "--evidence review_deadline.py built+tested MAIN-2212r (deadline replaced mint-block per Hadi 22:08)", "ts": "2026-12-17T03:37:12Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-17T03:37:23Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "truth", "ts": "2026-12-17T03:37:23Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T03:37:44Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T03:37:44Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T03:38:34Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T03:38:34Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T03:38:38Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T03:38:38Z"}
