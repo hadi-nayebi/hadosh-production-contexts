@@ -1,0 +1,60 @@
+[
+ {
+  "job_id": "TLDR-1536",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1536.md",
+   "hq/lane_wakeup/Context/20261217-1536.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 126,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1536 PDF-LEGIBILITY-U12-ravi-R18 SUBMITTED",
+  "enqueued_at": 1797540279.2310984
+ },
+ {
+  "job_id": "ENG-seal-15444900",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R19.files/submit.md",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R19.md",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R19/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R19/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R19/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R19/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R19/render-4.png",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R19/render-5.png",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R19/render-6.png"
+  ],
+  "deletes": [],
+  "lines_added": 138,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-LEGIBILITY-U13-ravi-R19, checklist.j, render-1., render-2., render-3., render-4. +3 more",
+  "enqueued_at": 1797540291.0571272
+ },
+ {
+  "job_id": "SWEEP-1545",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md",
+   "plan/WORKFLOW_SPEC.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -442,3 +442,17 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "Are you working at 80% capacity with all the lanes being worked on, explain to me exactly how you are working right now, how we are supervising, how we are moving this project forward" 14:18 (r-1942)
   - where: dashboard active-time line; lane wakeup logs; sprint strategy
   - prove: `measured active share per lane from run logs at/near 80% with every lane picking real work; supervision explanation matches the numbers`
+
+## EFFECTIVE WORK / FILE TRANSFORMATION / DELETE-AND-REMINT (14:42-14:53)
+- **R-95** Effective work, both leads, since last prompt: active/production/useful work is measured by output (approvals, pickups, reviews, stars), not activity; neither lead sabotages by motion without movement
+  - Hadi: "is Noima doing any active work any production any useful work, any effective work or is it continue to sabotage... Have you done any effective work since my last prompt" 14:42 (r-1949/r-1950)
+  - where: dashboard/sprint effective-vs-overhead lines; minute stat
+  - prove: `per-lead effective output since last Hadi prompt recomputed from fresh git (mints approved, pickups, reviews, stars), overhead separated`
+- **R-96** Never call it paperwork: every job is a file transformation, information moved from one form to the next; bad output goes back to approval to be checked
+  - Hadi: "Stop fucking calling this paperwork. We are fucking processing information... moving information from one form to another form. It's just file fucking transformation. If something is bad goes back to the approval to be checked" 14:50 (r-1955)
+  - where: SOUL/AGENTS/SHARED_INSTRUCTIONS + all cron/report instructions; report gate scan
+  - prove: `no instruction or report calls the work paperwork; every job described as approved input -> checked output, fail returns to approval`
+- **R-97** Batch flaw = delete and remint, never repair: open minted jobs sharing a flaw are all deleted both sides, maker told plainly they were garbage, condition added as a gate, reminted from scratch under it
+  - Hadi: "delete anything that is garbage stop fixing them. If you change something delete all the garbage and start over" 14:52 (r-1956); "Tell Noema that all these fucking jobs were garbage delete them and start from scratch giving this new condition" 14:52 (r-1957); "if someone gives you 40 files with the same mistake you delete all of them, say all of these are garbage and go fix them based on this condition" 14:52 (r-1958)
+  - where: mint/engine gates; job_instances deletion + remint batches both sides; maker note
+  - prove: `flawed open batch deleted in fresh git both sides with condition gate landed planted-tested, remints from scratch CLAIMABLE; no hand-repaired flawed batch`
