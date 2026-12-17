@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "TLDR-2317",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261216-2317-resp.md",
+   "hq/lane_wakeup/Context/20261216-2317-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2317",
+  "enqueued_at": 1797481150.4085622
+ },
+ {
+  "job_id": "TLDR-2317b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "job_types/_plan_jobs/mint_queue.json",
+   "jobs/ctx/TLDR-2317b.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 139,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "mint-ahead ASSET-ADOPT U10 R11 fills both sides; Context idle root cause queue held only cap-bound FRESH-CHECK",
+  "enqueued_at": 1797481202.0328653
+ }
+]

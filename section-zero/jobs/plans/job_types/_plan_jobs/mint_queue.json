@@ -2,6 +2,128 @@
  "_about": "Next-input fills authored ahead by leads/sprint, consumed by lane_wake mint-on-claim (claim tops each side to >=2 open test instances). Entry: {type, fill} with fill in jobs.mint shape, run_kind test, instance_id <TYPE>-<scope>-<side>-R<n>. No entry = picker mints nothing and logs why; inputs are never guessed.",
  "queue": [
   {
+   "type": "ASSET-ADOPT",
+   "fill": {
+    "instance_id": "ASSET-ADOPT-U10T-ravi-R11",
+    "side": "ravi",
+    "run_kind": "test",
+    "priority": 1,
+    "lead_inbox": "inbox_ravi",
+    "objective": "ASSET-ADOPT v7 test round R11 (ravi): adopt unit-10 storyboard PDF plans/context/units/unit-10/unit-10-storyboard-v3.pdf into per-side test registry plans/context/assets/registry-test-ravi.json as ADOPT-U10-STORYBOARD-V3-PDF; evidence plans/context/units/unit-10/FRESH_CHECK_BRIEF_narration_v3.md cites asset_path in full; new input after U9 R9/U13 R10 (vary input); same input/version both sides; test entries never merge into canonical; enqueued sprint TLDR-2317 mint-ahead: mint_queue held only cap-bound PDF-FRESH-CHECK fills so Context builder picked none 2314/2317 (A-47/A-109 root cause)",
+    "source": [
+     {
+      "path": "plans/context/units/unit-10/unit-10-storyboard-v3.pdf",
+      "sha": "3f4b4695f18ce1816a448d08441922f6cd609b71"
+     },
+     {
+      "path": "plans/context/units/unit-10/FRESH_CHECK_BRIEF_narration_v3.md",
+      "sha": "2b095d471f722beb485b2c4913844aa770c5f5d1"
+     },
+     {
+      "path": "plans/context/assets/registry-test-ravi.json",
+      "sha": "212bc08cf4addc1c953e4906a41b59c4094972ef"
+     },
+     {
+      "path": "plans/context/STANDARDS.draft.json",
+      "sha": "adc2efa65dbe670ad9ad9750bf4a9a50335ef394"
+     }
+    ],
+    "scope": {
+     "video": "section-zero",
+     "unit": "unit-10",
+     "segment": "",
+     "scene": "",
+     "beat": ""
+    },
+    "target_files": [
+     "plans/context/assets/registry-test-ravi.json",
+     "plans/job_instances/ASSET-ADOPT-U10T-ravi-R11.md",
+     "plans/hq/inbox_ravi/ASSET-ADOPT-U10T-ravi-R11-submit.md"
+    ],
+    "target_paths": [
+     "/entries/*"
+    ],
+    "may_create_paths": [
+     "/entries/*"
+    ],
+    "registry_file": "plans/context/assets/registry-test-ravi.json",
+    "plan_row": "ADOPT-U10-STORYBOARD-V3-PDF",
+    "medium": "pdf",
+    "role": "storyboard-pdf",
+    "unit": "unit-10",
+    "pdf_sha": "d4d0b462eabe5473a1322388d0bde0200b00ffb782f2ac55df9269e99ac5743a",
+    "pdf_path": "plans/context/units/unit-10/unit-10-storyboard-v3.pdf",
+    "asset_path": "plans/context/units/unit-10/unit-10-storyboard-v3.pdf",
+    "evidence_path": "plans/context/units/unit-10/FRESH_CHECK_BRIEF_narration_v3.md",
+    "evidence_sha": "5782d9f3d48f42311519bdd36c8415db7ef5116f22f82ce9550025d6213f0479",
+    "image_min_px": [
+     1920,
+     1080
+    ]
+   }
+  },
+  {
+   "type": "ASSET-ADOPT",
+   "fill": {
+    "instance_id": "ASSET-ADOPT-U10T-noema-R11",
+    "side": "noema",
+    "run_kind": "test",
+    "priority": 1,
+    "lead_inbox": "inbox_noema",
+    "objective": "ASSET-ADOPT v7 test round R11 (noema): adopt unit-10 storyboard PDF plans/context/units/unit-10/unit-10-storyboard-v3.pdf into per-side test registry plans/context/assets/registry-test-noema.json as ADOPT-U10-STORYBOARD-V3-PDF; evidence plans/context/units/unit-10/FRESH_CHECK_BRIEF_narration_v3.md cites asset_path in full; new input after U9 R9/U13 R10 (vary input); same input/version both sides; test entries never merge into canonical; enqueued sprint TLDR-2317 mint-ahead: mint_queue held only cap-bound PDF-FRESH-CHECK fills so Context builder picked none 2314/2317 (A-47/A-109 root cause)",
+    "source": [
+     {
+      "path": "plans/context/units/unit-10/unit-10-storyboard-v3.pdf",
+      "sha": "3f4b4695f18ce1816a448d08441922f6cd609b71"
+     },
+     {
+      "path": "plans/context/units/unit-10/FRESH_CHECK_BRIEF_narration_v3.md",
+      "sha": "2b095d471f722beb485b2c4913844aa770c5f5d1"
+     },
+     {
+      "path": "plans/context/assets/registry-test-noema.json",
+      "sha": "2641bdcaf43220bb7ac3af91664490ba28d9ea67"
+     },
+     {
+      "path": "plans/context/STANDARDS.draft.json",
+      "sha": "adc2efa65dbe670ad9ad9750bf4a9a50335ef394"
+     }
+    ],
+    "scope": {
+     "video": "section-zero",
+     "unit": "unit-10",
+     "segment": "",
+     "scene": "",
+     "beat": ""
+    },
+    "target_files": [
+     "plans/context/assets/registry-test-noema.json",
+     "plans/job_instances/ASSET-ADOPT-U10T-noema-R11.md",
+     "plans/hq/inbox_noema/ASSET-ADOPT-U10T-noema-R11-submit.md"
+    ],
+    "target_paths": [
+     "/entries/*"
+    ],
+    "may_create_paths": [
+     "/entries/*"
+    ],
+    "registry_file": "plans/context/assets/registry-test-noema.json",
+    "plan_row": "ADOPT-U10-STORYBOARD-V3-PDF",
+    "medium": "pdf",
+    "role": "storyboard-pdf",
+    "unit": "unit-10",
+    "pdf_sha": "d4d0b462eabe5473a1322388d0bde0200b00ffb782f2ac55df9269e99ac5743a",
+    "pdf_path": "plans/context/units/unit-10/unit-10-storyboard-v3.pdf",
+    "asset_path": "plans/context/units/unit-10/unit-10-storyboard-v3.pdf",
+    "evidence_path": "plans/context/units/unit-10/FRESH_CHECK_BRIEF_narration_v3.md",
+    "evidence_sha": "5782d9f3d48f42311519bdd36c8415db7ef5116f22f82ce9550025d6213f0479",
+    "image_min_px": [
+     1920,
+     1080
+    ]
+   }
+  },
+  {
    "type": "PDF-FRESH-CHECK",
    "fill": {
     "instance_id": "PDF-FRESH-CHECK-U13-noema-R6",
