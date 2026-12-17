@@ -904,6 +904,32 @@ def audit(iid, fm, cache, tv):
             if not isinstance(fm.get(_io), str) or not fm.get(_io).strip():
                 f.append(("C34", f"{_io} {fm.get(_io)!r} is not a non-empty string (what exists / how it is checked)",
                           f"stamp {_io} from the type, both copies"))
+    # C35 shelf/routing edges name where the round sits and what it
+    # loads (queueR423): TEMPLATE subgroup is the readiness line or
+    # medium inside the group, filter_tags the routing tags and
+    # skills_to_load the skills seeded at claim -- but audit never
+    # read any of them, so an open test round with all three missing,
+    # an empty subgroup, a string filter_tags, or a numeric
+    # skills_to_load entry audited clean of any such check on pristine
+    # code, all shapes planted [c35-shelf-routing-blind]. A round
+    # whose shelf is unnamed is invisible to graduation counting by
+    # subgroup, and a malformed skills list seeds nothing or crashes
+    # the claim injection. Sampled live PDF-FRESH-CHECK-U11-noema-R8
+    # carries subgroup pdf-80-path, filter_tags [pdf, review, fresh,
+    # atomic], skills_to_load []; PDF-SEGMENT-U9-ravi-R6 subgroup
+    # transcript-ready with list tags. Empty tag/skill lists are
+    # honest (TEMPLATE []); missing or malformed is not. Production
+    # exempt like C14/C16-C34.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        if not isinstance(fm.get("subgroup"), str) or not fm.get("subgroup").strip():
+            f.append(("C35", f"subgroup {fm.get('subgroup')!r} is not a non-empty string (readiness line inside the group)",
+                      "stamp subgroup from the type, both copies"))
+        for _lst in ("filter_tags", "skills_to_load"):
+            _v = fm.get(_lst)
+            if not isinstance(_v, list) or \
+                    any(not isinstance(_i, str) or not _i.strip() for _i in _v):
+                f.append(("C35", f"{_lst} {_v!r} is not a list of non-empty strings (empty list is honest)",
+                          f"stamp {_lst} from the type, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1564,6 +1590,36 @@ def selftest():
         _c34(dict(_io, review_method=["sample 5"])))
     chk("C34 production missing io/review trio clean",
         not _c34({"run_kind": "production"}))
+    # C35 plants: subgroup/filter_tags/skills_to_load present (queueR423)
+    _shelf = {"subgroup": "pdf-80-path",
+              "filter_tags": ["pdf", "review", "fresh", "atomic"],
+              "skills_to_load": []}
+    def _c35(mut):
+        return any(c == "C35" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, **dict(_pick), **dict(_io), **mut),
+                   {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C35 shelf/routing trio clean", not _c35(dict(_shelf)))
+    chk("C35 missing shelf/routing trio flagged", _c35({}))
+    chk("C35 empty subgroup flagged",
+        _c35(dict(_shelf, subgroup="  ")))
+    chk("C35 string filter_tags flagged",
+        _c35(dict(_shelf, filter_tags="pdf")))
+    chk("C35 numeric skills_to_load entry flagged",
+        _c35(dict(_shelf, skills_to_load=[123])))
+    chk("C35 empty tag/skill lists clean",
+        not _c35(dict(_shelf, filter_tags=[], skills_to_load=[])))
+    chk("C35 production missing shelf/routing trio clean",
+        not _c35({"run_kind": "production"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
