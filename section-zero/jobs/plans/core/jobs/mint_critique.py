@@ -522,6 +522,21 @@ def audit(iid, fm, cache, tv):
         if not any(_tf):
             f.append(("C16", "open test round has empty target_files (nothing to seal)",
                       "name target_files both copies, or invalidate"))
+    # C17 targets name this instance, not another (queueR405): queueR403 found
+    # OPS-LANE-RESPOND-ravi-R2-R target_files[0] naming its REJECTED predecessor
+    # R2.md by hand — a run would edit/seal against the rejected copy. Audit
+    # never read target identity (C13 compares pair overlap only), so the
+    # foreign-instance target audited [] clean [c17-foreign-target-blind].
+    # Own instance file/dir is the normal shape; shared unit-dir canonical
+    # targets stay C13/A-294 territory, not flagged here.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        for _k in ("target_files", "may_create_paths"):
+            for _v in fm.get(_k) or []:
+                _tp = str(_v.get("path", "") if isinstance(_v, dict) else _v).strip()
+                _tm = re.search(r"job_instances/([A-Za-z0-9-]+-(?:ravi|noema|pool)-[A-Za-z0-9-]+?)(?:\.md|\.files/|/|$)", _tp)
+                if _tm and _tm.group(1) != iid:
+                    f.append(("C17", f"{_k} names foreign instance {_tm.group(1)} (run would seal against another copy)",
+                              "retarget to this instance both copies, or remint"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -808,6 +823,27 @@ def selftest():
     chk("C16 blank source entries flagged", _c16({"source": ["", {"sha": "a" * 40}]}))
     chk("C16 empty target_files flagged", _c16({"target_files": []}))
     chk("C16 production empty contract clean", not _c16({"run_kind": "production", "source": [], "target_files": []}))
+    # C17 plants: target naming a foreign instance (queueR405, R403 shape)
+    _c17base = {"type_id": "OPS-LANE-RESPOND", "lifecycle": "PENDING", "run_kind": "test",
+                "type_version": 15, "version": 15, "side": "ravi",
+                "instance_id": "OPS-LANE-RESPOND-ravi-R2-R", "objective": "x" * 60,
+                "source": [{"path": "plans/context/STANDARDS.draft.json", "sha": "a" * 40}],
+                "target_files": ["plans/job_instances/OPS-LANE-RESPOND-ravi-R2-R.md"]}
+    def _c17(mut):
+        return any(c == "C17" for c, *_ in audit("OPS-LANE-RESPOND-ravi-R2-R",
+                   dict(_c17base, **mut), {}, {"OPS-LANE-RESPOND": 15}))
+    chk("C17 own instance target clean", not _c17({}))
+    chk("C17 predecessor instance target flagged",
+        _c17({"target_files": ["plans/job_instances/OPS-LANE-RESPOND-ravi-R2.md"]}))
+    chk("C17 foreign instance dir may_create flagged",
+        _c17({"may_create_paths": ["plans/job_instances/OPS-LANE-RESPOND-noema-R2-R/report.md"]}))
+    chk("C17 foreign .files dir target flagged",
+        _c17({"target_files": ["plans/job_instances/OPS-LANE-RESPOND-ravi-R2.files/panel_ids.txt"]}))
+    chk("C17 shared unit-dir target clean (C13 owns)",
+        not _c17({"target_files": ["plans/context/units/unit-06/STAMPS.md"]}))
+    chk("C17 production foreign target clean",
+        not _c17({"run_kind": "production",
+                  "target_files": ["plans/job_instances/OPS-LANE-RESPOND-ravi-R2.md"]}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
