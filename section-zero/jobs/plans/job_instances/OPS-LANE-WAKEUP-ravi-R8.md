@@ -160,6 +160,8 @@ history:
 - 2026-12-17T22:33:05+00:00 CLAIMED->RUNNING
 - 2026-12-17T22:33:05+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R8.md
 - 2026-12-17T22:34:21+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- '2026-12-17T23:05:51+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T22:33:05+00:00, age 33m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 kill_at: '2026-12-17T22:51:19+00:00'
 step_stamps_missing: true
 seal_output: plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R8.md
@@ -172,6 +174,10 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-17T22:34:21+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T22:33:05+00:00, age 33m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T23:05:51+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions
