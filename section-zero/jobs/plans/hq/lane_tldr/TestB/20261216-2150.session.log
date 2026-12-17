@@ -1,0 +1,20 @@
+session_id: sz-testb-20261216-2150-1797475870
+21:51:10 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-TLDR + previous TLDR 2146 (resp pending, one wake)
+21:51:14 step 1 EXIT 0 fetch done, type v11 read, prev 2146 picked ASSET-ADOPT-U8T-ravi-R7 no resp yet (one wake, not >1)
+21:51:22 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2150 --side ravi --claim
+21:51:53 step 2 EXIT 0 lane_wake output saved scratch/testb-2150-wake.txt
+21:52:03 step 3 RUN read history 6 files + instance fm + type deliverables
+21:52:18 step 3 EXIT 0 history read; all 6 pinned shas match; PDF 4 pages
+21:52:19 step 4 RUN render pdftoppm -r 100 + read transcript + segments + panel_map + standards ids
+21:54:24 step 4 EXIT 0 rendered 4 pages viewed, transcript read, 67 standards + 10 panels, images 960x540
+21:54:24 DECIDE scope: PDF-surface standards judged, video/blender/clip surfaces PASS when absent (approved-anchor calibration, A-59); V22 video-frame not applied to PDF, V43 applied
+21:55:05 step 5 RUN write fresh_check + fresh_status + submit note (python verdict table)
+21:55:05 step 5 EXIT 0 report+status+note written
+21:55:29 step 6 RUN 4 deliverable checks verbatim (blind/report/status/note)
+21:55:51 step 6 EXIT 0 checks 4/4 PASS
+21:55:51 step 7 RUN jobs.py seal help + seal PDF-FRESH-CHECK-U14-ravi-R5
+21:56:18 step 7 EXIT 0 sealed SUBMITTED own 4.2
+21:56:18 step 8 RUN write TLDR 20261216-2150.md + count session lines
+21:56:51 step 8 EXIT 0 TLDR written
+21:56:51 step 9 RUN jobcommit TLDR-B2150 --files instance report status note TLDR session-log asks.jsonl
+21:56:51 step 9 EXIT 0 jobcommit queued TLDR-B2150
