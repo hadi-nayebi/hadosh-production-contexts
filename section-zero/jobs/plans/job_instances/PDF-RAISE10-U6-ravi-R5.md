@@ -205,6 +205,8 @@ history:
 - 2026-12-17T16:29:22+00:00 CLAIMED->RUNNING
 - 2026-12-17T16:29:22+00:00 RUNNING->SUBMITTED output plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf
 - 2026-12-17T16:30:17+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- '2026-12-17T16:59:50+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T16:29:22+00:00, age 30m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 held_count: 1
 kill_at: '2026-12-17T16:47:08+00:00'
 step_stamps_missing: true
@@ -218,6 +220,10 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-17T16:30:17+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T16:29:22+00:00, age 30m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T16:59:50+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
