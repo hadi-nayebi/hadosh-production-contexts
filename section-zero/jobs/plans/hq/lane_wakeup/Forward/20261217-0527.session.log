@@ -1,0 +1,12 @@
+session_id: fwd0527-acaac40866644b188971a6efbc4980bd
+RUN sync.py head 16b20ecc1448e7de0ce4a57dd625f7ecced0a357 blobs 37145 targeted_fetch 14 exit 0
+RUN read OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read 20261217-0515.md + 20261217-0515-resp.md exit 0
+RUN lane_wake.py --lane Forward --worker Forward-0527 --side noema --claim SZ_HEAD_SHA=16b20ecc exit 0 picked review PDF-PANEL-IMAGE-U7S4P12-ravi-REG3
+RUN fetch_review.py 6 files exit 0
+RUN deliverable checks verbatim x5 exit 0 seam 0.178 inset 0.281
+RUN cmp P12-plate.png P12.png exit 0
+DECIDE verdict yes recommended, worker does not stamp, responder stamps
+DECIDE arrow count 13 head by head meets A-209 floor
+SKIP partner comparison, partner CLAIMABLE no plate at head
+RUN WAKEUP v15 check1 verbatim (see below) ; check2 expected exit 1 fallback review
