@@ -159,7 +159,13 @@ lead_inbox: inbox_ravi
 input_space: unit unit-06; whole unit PDF; objective Hadi stamp-80 packet; upstream ASSEMBLE/FRESH-CHECK/LEGIBILITY on one sha consumed
 minted_by: ravi
 input_sha: 7f902268b3d17dfa85f80d580e59a6179ef43e2e
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T08:48:55+00:00'
+  verdict: flagged
+  note: 'audit p0 clean; pair same input/objective v11, 6 source pins present, deps ASSEMBLE-REG3/LEGIBILITY-R10/FRESH-R8 DONE, PDF sha256 430976d4 matches; BUT cannot run as minted: stamp_check ready-pdf exit 1 no fresh PASS on newest PDF (fresh_check R8 carries V1/V2/V3/V5/V6 FAILs), held_on empty though objective says HELD until ready_when met, unit-06 STAMPS.md + pdf_score_430976d4.md absent; mint_critique audit p0 clean does not run ready_when. Same pair gap as noema-R3 critique 0344, ask A-263 already open.'
+  side: ravi
 history:
 - 2026-12-17T08:23:01+00:00 PLANNED->PENDING minted
 ---

@@ -17,7 +17,9 @@ def nxt(d, p):
     ad = os.path.join(d, '_alloc')   # reserve locks count as taken ids (n-2028 mirror, wake0207)
     if os.path.isdir(ad): names += os.listdir(ad)
     for f in names:
-        m = re.match(rf'^{p}-(\d+)', f)
+        # any prefix counts: batch_gate refuses r-N colliding with n-N in the
+        # same inbox (r-1587 vs Dec-14 n-1587 in inbox_ravi, sprint 0331)
+        m = re.match(r'^[rn]-(\d+)', f)
         if m: mx = max(mx, int(m.group(1)))
     return mx + 1
 def rendered(p, n, body):
@@ -100,6 +102,9 @@ def selftest():
     os.open(os.path.join(d, '_alloc', 'r-12.lock'), os.O_CREAT)
     e = create(d, 'r', '# r-NEXT — lock ahead\n')
     case('landed lock reserves its id', e.endswith('r-13.md'))
+    open(os.path.join(d, 'n-20.md'), 'w').write('other prefix')
+    f2 = create(d, 'r', '# r-NEXT — cross prefix\n')
+    case('other-prefix note reserves its number (r-1587/n-1587)', f2.endswith('r-21.md'))
     # wake gate: idempotent retry, different body refused (Noema n-1877-wake1502)
     w = wake_create(d, 'r', '# r-NEXT — wake body\n', 'W1')
     before = sorted(os.listdir(d))

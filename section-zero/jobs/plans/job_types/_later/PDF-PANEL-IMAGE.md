@@ -13,3 +13,4 @@ Format: `- [L×I=score] class · why · source` then the finding text.
   Skill line added (count heads, retry once, record count in submit note); at next bump consider submit-note count key so review samples it mechanically. Owner to score.
 - [2x2=4] prompt/seam · U11S1P1 (n-2100): vertical seam at ~20% width reads as a split-panel edge the brief never named; within <=1/5 pass bar, parked per r-1010 ruling — a second panel with the same seam promotes it to a prompt-line finding at next bump, not a one-off · tldr0632
 - OWNER-REQUEST lane worker stall, no output, no session log in git: PDF-PANEL-IMAGE-U7S2P3-noema-REG1 CLAIMED Reviews-0238 2026-12-17T08:12:50Z, KILLED past kill_at 08:34:44Z; ravi copy sealed own 3.8 min vs 20-min kill, budget is not the fault · A-252, proposal job_types/_writer/proposal-noema-kill-sweep-stall.json · owner scores first
+house cluster at arrow tail not centre | L×I=6

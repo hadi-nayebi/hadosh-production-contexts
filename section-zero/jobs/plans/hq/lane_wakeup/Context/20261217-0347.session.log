@@ -1,0 +1,32 @@
+session_id: ctx-worker-20261217-0347-a1
+03:47:28 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs
+03:47:30 step 1 EXIT 0 fetch done
+03:47:30 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+03:47:30 step 2 EXIT 0
+03:47:30 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx0347-open.txt
+03:47:30 step 3 EXIT 0 32 lines
+03:47:30 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+03:47:30 step 4 EXIT 0
+03:47:33 step 5 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+03:47:33 step 5 EXIT 0 wakeup type read
+03:47:39 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0347 --side ravi --claim
+03:48:13 step 6 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1']
+03:48:18 step 7 RUN sed instance + ls deliverables + cat provenance/submit
+03:48:18 step 7 EXIT 0 instance read
+03:48:26 step 8 RUN brief/prompt/partner + source sha check
+03:48:26 step 8 EXIT 0 brief/partner/sources read
+03:48:31 step 9 RUN deliverable checks verbatim local
+03:48:32 step 9 EXIT 0 verbatim checks run
+03:48:32 step 10 RUN git ls-tree FETCH_HEAD instance dir
+03:48:32 step 10 EXIT 0 ls-tree done
+03:48:39 step 11 RUN extract git PNGs to scratch + checks on git bytes
+03:48:46 step 11 EXIT 0 git-byte checks run
+03:49:01 step 12 RUN grep open asks centre/cluster + count mint-on-empty + date
+03:49:01 step 12 EXIT 0 ask dedupe checked
+03:49:05 DECIDE step1 fetch actually fatal shallow.lock (PIPESTATUS mislogged exit 0); FETCH_HEAD 27ade16ea used, repeats A-166
+03:49:08 step 13 RUN python3 plans/hq/asks.py add cluster-centre
+03:49:08 step 13 EXIT 0 ask added
+03:49:22 step 14 RUN write TLDR 20261217-0347.md assembling open asks
+03:49:22 step 14 EXIT 0 TLDR written
+03:49:25 step 15 RUN python3 plans/context/jobcommit.py TLDR-0347 --files TLDR session-log asks
+03:49:27 step 15 EXIT 0 jobcommit done

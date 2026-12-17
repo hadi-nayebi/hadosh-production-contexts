@@ -1,0 +1,20 @@
+session_id: sz-testb-0346-worker-20261217
+03:46:55 step 1 RUN git fetch fresh muse/sz-jobs + read OPS-LANE-WAKEUP v15
+03:46:57 step 1 EXIT 0 fetched fresh, type read
+03:46:57 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0346 --side ravi --claim
+03:47:30 step 2 EXIT 5 critique job PDF-SEG-CONTEXT-U12S2-noema-REG6 pass 2, resp-debt 1, mint-on-empty backlog freeze
+03:47:30 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U12S2-noema-REG6
+03:47:30 step 3 EXIT 0 audit done
+03:47:34 step 4 RUN read REG6 tail + partner ravi + critique record + source existence
+03:47:34 step 4 EXIT 0 read done
+03:47:41 step 5 RUN jobs.py critique --help + type version + partner input_sha compare
+03:47:42 step 5 EXIT 0 checked
+03:47:46 step 6 RUN jobs.py critique REG6 pass2 flagged stale objective unfixed
+03:47:47 step 6 EXIT 0 critique recorded
+03:47:50 step 7 RUN asks.py seen/open/lens
+03:47:51 step 7 EXIT 0 asks done
+03:47:56 step 8 RUN asks.py add REG6 objective stale
+03:47:56 step 8 EXIT 0 ask added
+03:48:22 DECIDE critique verdict flagged: pass1 stale-objective flag still unfixed on both copies, clean would bury it
+03:48:22 step 9 RUN jobcommit TLDR-B0346
+03:48:22 step 9 EXIT 0 jobcommit queued TLDR-B0346
