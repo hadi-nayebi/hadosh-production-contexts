@@ -989,6 +989,23 @@ def audit(iid, fm, cache, tv):
             if not isinstance(_v, int) or isinstance(_v, bool) or _v < 0:
                 f.append(("C38", f"{_cnt} {_v!r} is not a non-negative integer (round history counter)",
                           "stamp attempts/held_minutes as queue-measured integers, both copies"))
+    # C39 target_paths names the JSON pointers this round may change
+    # (watchdog0803): TEMPLATE target_paths is the list of JSON pointers
+    # the job may change (done-check: JSON diff stays inside it), but
+    # audit never read the field, so an open test round with it missing,
+    # a string, a dict, or numeric/empty entries audited with identical
+    # findings on pristine code, all shapes planted
+    # [c39-target-paths-blind]. A malformed pointer list is a write
+    # boundary nobody can enforce at seal. Sampled live
+    # PDF-FRESH-CHECK-U11-noema-R8 and PDF-LEGIBILITY-U6-noema-R10 carry
+    # target_paths [] (empty is honest: no JSON writes). Production
+    # exempt like C14/C16-C38.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        _tp = fm.get("target_paths")
+        if not isinstance(_tp, list) or \
+                any(not isinstance(_v, str) or not _v.strip() for _v in _tp):
+            f.append(("C39", f"target_paths {_tp!r} is not a list of JSON-pointer strings (write boundary)",
+                      "stamp target_paths as pointer strings, [] if no JSON writes, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1767,6 +1784,36 @@ def selftest():
         _c38({"attempts": True, "held_minutes": False}))
     chk("C38 production missing counters clean",
         not _c38({"run_kind": "production"}))
+    # C39 plants: target_paths pointer list present (watchdog0803)
+    def _c39(mut):
+        return any(c == "C39" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, git_schema={},
+                        scope={"video": "section-zero", "unit": "unit-06",
+                               "segment": "", "scene": "", "beat": ""},
+                        attempts=0, held_minutes=0,
+                        **dict(_pick), **dict(_io), **dict(_shelf), **mut),
+                   {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C39 empty target_paths clean", not _c39({"target_paths": []}))
+    chk("C39 pointer target_paths clean",
+        not _c39({"target_paths": ["/panels", "/pdf_sha"]}))
+    chk("C39 missing target_paths flagged", _c39({}))
+    chk("C39 string target_paths flagged", _c39({"target_paths": "/panels"}))
+    chk("C39 dict target_paths flagged",
+        _c39({"target_paths": {"/panels": 1}}))
+    chk("C39 numeric entry flagged", _c39({"target_paths": [7]}))
+    chk("C39 empty entry flagged", _c39({"target_paths": ["  "]}))
+    chk("C39 production missing target_paths clean",
+        not _c39({"run_kind": "production"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
