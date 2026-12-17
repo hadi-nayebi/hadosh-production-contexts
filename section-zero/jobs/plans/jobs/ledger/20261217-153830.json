@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-1536a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1967.lock",
+   "hq/inbox_ravi/r-1967.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1536 share Hadi 15:24 briefing ask r-1967 main missed share",
+  "enqueued_at": 1797539843.6693912
+ },
+ {
+  "job_id": "TLDR-B1527",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1527.md",
+   "hq/lane_wakeup/TestB/20261217-1527.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1527 PDF-FRESH-CHECK-U13-ravi-R19 done 0.737",
+  "enqueued_at": 1797539888.339898
+ },
+ {
+  "job_id": "SWEEP-1538",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-1535__context__1535.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

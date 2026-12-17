@@ -1,0 +1,15 @@
+session_id: testb-worker-20261217-1527-15d06d39
+15:28:01 step 1 RUN git fetch repo muse/sz-jobs; read OPS-LANE-WAKEUP; asks seen/open/lens
+15:28:19 step 1 EXIT 0 fetch ok, type v15 read, asks/lens read
+15:28:19 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1527 --side ravi --claim
+15:29:00 step 2 EXIT 0 CLAIMED PDF-FRESH-CHECK-U13-ravi-R19
+15:29:00 step 3 RUN read instructions file head/history/objective
+15:29:56 step 3 EXIT 0 objective/type read
+15:29:56 step 4 RUN history files + blind check + render + transcript/standards/panels
+15:33:02 step 4 EXIT 0 blind PASS, 6 pages viewed, PatrickHand embedded
+15:33:02 step 5 RUN write fresh_check/fresh_status/submit and run 4 deliverable checks
+15:36:22 step 5 EXIT 0 checks 4/4 exit 0 done 0.737
+15:36:22 step 6 RUN jobs.py seal PDF-FRESH-CHECK-U13-ravi-R19
+15:37:32 step 6 EXIT 0 seal SUBMITTED own 8.0 queued ENG-seal-15362362
+15:37:32 step 7 RUN write TLDR + jobcommit TLDR-B1527
+15:38:07 step 7 EXIT 0 TLDR written, committing
