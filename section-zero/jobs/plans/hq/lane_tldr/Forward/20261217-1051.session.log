@@ -1,0 +1,12 @@
+session_id: fwd1051-a8e7153af367427b
+RUN sync.py head GET git/ref/heads/muse/sz-jobs exit 0 head 5bb242b68dfb5016dcec3f82f32c8d1b05eb0978 (prior 1048 wake rate-limited, budget returned)
+RUN fetch_critical.py exit 0 OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v15 / lanes.noema.yaml Forward builder max_claimed 1 blob-sha fresh; unclosed 0418/0421/0424-xreview-noema + 20261217-1041
+RUN freshness check exit 0 job_instances 743/743, job_types/ops 15/15, core/jobs 76/76 at head
+RUN lane_wake.py --lane Forward --worker Forward-1051 --side noema --claim exit 0 CLAIMED PDF-LEGIBILITY-U9-noema-R14 15:54:45Z
+BLOCKED collision: Execute-1051 claimed same instance 15:54:09Z earlier; Forward race loser
+DECIDE withdraw: removed local CLAIM-Forward-1051 queue entry, restored instance to Execute claim, landed nothing, no generation work started
+RUN lane_wake.py re-pick exit 5 picked none, critique offered OPS-LANE-WAKEUP-ravi-R3-R pass 1
+RUN mint_critique.py audit --ids OPS-LANE-WAKEUP-ravi-R3-R exit 0 C13/C17 foreign targets
+RUN jobs.py critique OPS-LANE-WAKEUP-ravi-R3-R --pass 1 --by Forward --side noema --verdict flagged exit 0 ENG-critique-15554154
+DECIDE resp-debt escalation-only per fresh OPS-LANE-TLDR v12 do_not_pick_when, not a pick block
+SKIP minting (lane never mints), side:ravi pick, team/HQ/inbox post, voice note, resp writing (worker layer only)
