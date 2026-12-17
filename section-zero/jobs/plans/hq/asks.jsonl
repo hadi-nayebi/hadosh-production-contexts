@@ -2753,3 +2753,13 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T17:39:04Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T17:41:01Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T17:41:02Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T17:43:09Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T17:43:10Z"}
+{"ev": "add", "id": "A-373", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side CLAIMABLE path outside jobs.py readiness()/reactivate(); name any plain-state release use", "evidence": "LIFECYCLE_GAPS row 25; census 746 CLAIMABLE2 HELD42 PENDING6; GAPS-1236 gate selftest 427/427", "concept": "C192", "ts": "2026-12-17T17:43:31Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T17:43:37Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T17:43:39Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T17:43:48Z"}
+{"ev": "add", "id": "A-374", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-1236 CLAIMABLE gate (via_readiness/via_reactivate, planted 15, selftest 427/427) when jobs-engine work-claim frees from watchdog1233; lock in same manifest", "evidence": "jobcommit GAPS-1236a refused work-claim held by watchdog1233; LIFECYCLE_GAPS row 25; gate in local tree", "concept": "C192", "ts": "2026-12-17T17:44:44Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T17:44:47Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-17T17:44:50Z"}
+{"ev": "add", "id": "A-375", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "8 Hadi msgs 12:38-12:42 UNSHARED per-id, gist r-1876 only", "evidence": "share_hadi.py check: 8 UNSHARED ids 850ddd5a..d5fc9660; r-1876 gist exists", "concept": "C266", "ts": "2026-12-17T17:45:39Z"}
