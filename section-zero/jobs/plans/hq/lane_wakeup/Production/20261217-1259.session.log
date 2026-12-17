@@ -1,0 +1,63 @@
+session_id: prod-20261217-1259-3524c038
+12:59:38 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+12:59:45 step 1 EXIT 0 no output
+12:59:47 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+12:59:49 step 2 EXIT 0 seen
+13:00:06 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+13:00:08 step 3 EXIT 0 🔴 REPEATED A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Production 19
+13:00:09 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+13:00:12 step 4 EXIT 0 growth
+13:00:26 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1259 --side ravi --run-kind production --claim
+13:06:10 step 5 EXIT 5 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-FRESH-CHECK-U6-noema-R12']
+13:06:24 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FRESH-CHECK-U10-noema-R14
+13:06:31 step 6 EXIT 0 PDF-FRESH-CHECK-U10-noema-R14                 PENDING    p0 C51:skill_path 'plans/job_types/_skills/PDF-FRESH-CHECK.skill.md' / skill_sha None is not a whole sk
+13:06:47 step 7 RUN python3 -c 
+import re
+for side in ('noema','ravi'):
+ p=f'plans/job_instances/PDF-FRESH-CHECK-U10-{side}-R14.md'; t=open(p).read(); fm=t.split('---')[1]
+ print('==',p)
+ for k in ('instance_id','type_version','version','lifecycle','held_on','objective','source','depends_on_instances','skill_path','skill_sha','priority','run_kind','accept_output','side','lane','hadi_verdict','held_minutes','held_since'):
+  m=re.search(rf'^{k}:.*$',fm,re.M); print(m.group(0)[:600] if m else k+': MISSING')
+ print('checks mentions V43/min/render:', [x for x in re.findall(r'V\d+|min\w*[:= ]\d+|render\w*[:= ]\d+',t)][:20])
+
+13:06:48 step 7 EXIT 0 == plans/job_instances/PDF-FRESH-CHECK-U10-noema-R14.md
+13:07:05 step 8 RUN python3 -c 
+import re,hashlib,os
+for side in ('noema','ravi'):
+ p=f'plans/job_instances/PDF-FRESH-CHECK-U10-{side}-R14.md'; t=open(p).read(); fm=t.split('---')[1]
+ print('==',side)
+ obj=re.search(r'^objective: (.*)$',fm,re.M).group(1); print('objective:',obj)
+ src=re.findall(r'-\s+path: (\S+)\s*\n\s+sha256: (\S+)',fm)
+ print('sources',len(src))
+ for path,sha in src:
+  if os.path.exists(path):
+   actual=hashlib.sha256(open(path,'rb').read()).hexdigest(); print(path, 'MATCH' if actual==sha else f'MISMATCH pin={sha[:12]} actual={actual[:12]}')
+  else: print(path,'MISSING')
+ deps=re.findall(r'depends_on_instances:\s*\n((?:\s+- .*\n)+)',fm)
+ print('deps raw:',deps)
+ for d in re.findall(r'-\s+(\S+)',deps[0]) if deps else []:
+  dp=f'plans/job_instances/{d}.md'
+  print(d, re.search(r'^lifecycle: (\S+)',open(dp).read(),re.M).group(1) if os.path.exists(dp) else 'MISSING FILE')
+
+13:07:06 step 8 EXIT 0 == noema
+13:07:31 step 9 RUN python3 -c 
+import hashlib,os,re
+pins=[('plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf','03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1'),('plans/context/units/unit-10/TRANSCRIPT_LOCKED.md','a22f723d4a9db7be87fd7c90cdf587869c92ae002e237ddbbbc73346f830793a'),('plans/context/STANDARDS.draft.json','cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d'),('plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json','080bab1ed5bcf63adc5a45cc045814e484c2365c5bf7d96ee0bf48be912ba972'),('plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/panel_map.json','b2e48ddf597549d2e050b38eadb17f54ec54dbd7e96edc2bf776a9dea3a80a75'),('plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/record.txt','535eb887e40e9709be4ba5ad5b3da1dfb11e93f7077ac6f22a80b65a08fc0c97')]
+for p,s in pins:
+ a=hashlib.sha256(open(p,'rb').read()).hexdigest() if os.path.exists(p) else 'MISSING'
+ print(p, 'MATCH' if a==s else 'MISMATCH '+a[:12])
+dep=open('plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5.md').read(); print('dep lifecycle',re.search(r'^lifecycle: (\S+)',dep,re.M).group(1))
+for side in ('noema','ravi'):
+ t=open(f'plans/job_instances/PDF-FRESH-CHECK-U10-{side}-R14.md').read()
+ print(side,'skill_sha in file:', 'skill_sha' in t, 'chain_makers:', re.findall(r'chain_makers:\n((?:- .*\n)+)',t))
+
+13:07:32 step 9 EXIT 0 plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf MATCH
+13:08:23 step 10 RUN grep -E generated|RED|CLAIMABLE-AHEAD|claimable|PRODUCTION|stars|PDF-FRESH-CHECK plans/plan/PIPELINE.md
+13:08:23 step 10 EXIT 0 # PIPELINE — testing / graduated / next (generated 2026-12-17T17:42:02Z by core/jobs/pipeline.py; do not hand-edit)
+13:08:51 step 11 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --concept C319 --what pin skill_path+skill_sha together (or drop path) on PDF-FRESH-CHECK U10 R14 pair before CLAIMABLE; mint must emit whole skill pin pair --evidence Production 1259 critique pass1 PDF-FRESH-CHECK-U10-noema-R14 audit PENDING p0 C51 skill_path plans/job_types/_skills/PDF-FRESH-CHECK.skill.md skill_sha None, both copies path-only; 6/6 pins match, dep DONE, v12 current; TestB pass1 flagged same 18:06:46Z
+13:08:52 step 11 EXIT 0 A-379
+13:09:02 step 12 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp production --concept C188 --what picker must not assign same critique pass to two lanes concurrently, or must recheck critique records after its long claim scan before naming the critique job --evidence Production 1259 lane_wake took ~346s and assigned critique pass1 PDF-FRESH-CHECK-U10-noema-R14; TestB recorded that pass1 flagged at 2026-12-17T18:06:46Z during the scan, so Production verification duplicated it
+13:09:02 step 12 EXIT 0 A-380
+13:09:30 DECIDE pass1 already recorded flagged by TestB 18:06:46Z during lane_wake scan; do not duplicate critique record, verify independently and report flagged
+13:09:55 step 13 RUN python3 plans/context/jobcommit.py TLDR-P1259 Production wakeup 1259 critique flagged U10 R14 --files plans/hq/lane_wakeup/Production/20261217-1259.md plans/hq/lane_wakeup/Production/20261217-1259.session.log plans/hq/asks.jsonl --author ravi
+13:09:55 step 13 EXIT 0 2026-12-17 13:09:55 QUEUED TLDR-P1259 catalog/done (rowless): Production wakeup 1259 critique flagged U10 R14 (3 files, depth 9)

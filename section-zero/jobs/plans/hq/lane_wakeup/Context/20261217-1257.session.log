@@ -1,0 +1,42 @@
+session_id: ctx-worker-20261217-1257-96108-16200
+12:58:05 step 1 RUN read OPS-LANE-WAKEUP type and check git freshness
+12:58:05 step 1 EXIT 0 read type file
+12:58:18 step 2 RUN git fetch muse/sz-jobs depth1500; asks seen/open/lens; head previous TLDR
+12:58:29 step 2 EXIT 0 fetch/asks/lens/prev read
+12:58:38 step 3 RUN wc asks-open; cat lens; head prev TLDR 1246
+12:58:38 step 3 EXIT 0 lens/prev read
+12:58:51 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1257 --side ravi --claim
+13:05:49 step 4 EXIT 5 lane_wake output 64 lines
+13:06:04 step 5 RUN tail lane_wake output; grep INJECTED/CLAIMED/REVIEW/own
+13:06:04 step 5 EXIT 0 lane_wake tail read exit5
+13:06:26 step 6 RUN grep prior CRITIQUE TLDR shape; mint_critique audit PDF-FRESH-CHECK-U10-noema-R14
+13:06:39 step 6 EXIT 0 critique audit
+13:06:45 step 7 RUN read instance PDF-FRESH-CHECK-U10-noema-R14 front matter + partner list
+13:06:45 step 7 EXIT 0 instance read
+13:06:59 step 8 RUN instance tail fields; partner source diff; sha256 inputs; skill pin fields
+13:06:59 step 8 EXIT 0 inputs/partner checked
+13:07:10 step 9 RUN jobs.py critique --help; check existing critique pass1 by TestB
+13:07:11 step 9 EXIT 0 critique help/existing read
+13:07:30 step 10 RUN jobs.py critique PDF-FRESH-CHECK-U10-noema-R14 pass1 Context ravi flagged
+13:07:31 step 10 EXIT 1 critique record attempt
+13:07:43 step 11 RUN find prior CRITIQUE TLDR example head
+13:07:47 step 11 EXIT 0 prior critique TLDR read
+13:08:07 step 12 DECIDE pass1 already recorded by TestB during picker run; record owed pass2 as independent second look per Context 1226 precedent
+13:08:07 step 12 RUN jobs.py critique PDF-FRESH-CHECK-U10-noema-R14 pass2 Context ravi flagged
+13:08:10 step 12 EXIT 1 critique pass2 record
+13:08:44 step 13 RUN grep asks-open for A-99 A-209 A-301 A-370 C51 skill pin; list open ids
+13:08:44 step 13 EXIT 0 asks grep
+13:09:05 step 14 RUN glossary C51 lookup; asks.py add --help
+13:09:05 step 14 EXIT 0 glossary/asks help
+13:09:15 step 15 RUN glossary concept C51 exact
+13:09:15 step 15 EXIT 0 glossary C51
+13:09:27 step 16 RUN glossary skill concepts
+13:09:27 step 16 EXIT 0 glossary skill
+13:09:45 step 17 RUN grep latency asks; asks.py add C163 skill pin
+13:09:45 step 17 EXIT 0 ask add attempt
+13:10:00 step 18 RUN tail prior TLDR ask lines; asks add picker latency
+13:10:01 step 18 EXIT 0 latency ask
+13:10:49 step 19 RUN write TLDR 20261217-1257.md with asks/lens
+13:10:49 step 19 EXIT 0 TLDR written
+13:11:06 step 20 RUN jobcommit TLDR-1257 TLDR+session+asks.jsonl
+13:11:07 step 20 EXIT 0 jobcommit queued TLDR-1257

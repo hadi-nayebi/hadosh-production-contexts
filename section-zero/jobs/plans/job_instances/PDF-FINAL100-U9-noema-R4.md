@@ -183,6 +183,12 @@ critique:
   verdict: flagged
   note: 'Hadi 12:51 mint-all: reservoir fill converted to minted paired instance HELD exact named input (prev unit stamp story order + stamp packet/score/legibility on pinned sha; FINAL100 waits STAMP80 DONE + APPLY children + score>=99); audit C13 shared canonical targets (STAMPS.md/pdf_score/pack) A-294 side-name vs canonical-owner call owed both leads, pass2 owed ravi side; source pins verified present in remote tree'
   side: noema
+- pass: 2
+  by: ravi-appr1
+  at: '2026-12-17T18:09:43+00:00'
+  verdict: flagged
+  note: 'APPR1 pass2 (non-minting, Ravi): source pin plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf (sha256 80090bf8) embeds Helvetica/Helvetica-Bold - banned V5; engine mint_input_gate.banned_pdf_errors refuses it (MINTGATE c). Current V44 PDF exists: PDF-ASSEMBLE-U9-ravi-REG5/unit-09.pdf sha256 6c5ca92d PatrickHand-Regular only. Fix: invalidate both copies, remint pair through jobs.py mint on the V44 sha (pdf_score_<sha>.md for that sha absent - write at mint). Other fields clean: pair identical except side, deps exact, held_on exact, priority 21, distinct unit.'
+  side: ravi
 held_count: 1
 history:
 - 2026-12-17T17:56:33+00:00 PLANNED->HELD minted

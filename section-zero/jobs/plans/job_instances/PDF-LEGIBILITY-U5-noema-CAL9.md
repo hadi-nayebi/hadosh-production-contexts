@@ -76,7 +76,7 @@ deliverables:
 - kind: pdf_binding
   path: plans/context/units/unit-05-APPROVED-v7.pdf
   check: test "$(sha256sum plans/context/units/unit-05-APPROVED-v7.pdf | cut -d' ' -f1)" = "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d" && python3 plans/core/jobs/asset_checks.py record-sha-full
-    plans/job_instances/PDF-LEGIBILITY-U5-noema-CAL9/anchor-record.txt pdf_sha plans/context/units/unit-05-APPROVED-v7.pdf
+    plans/job_instances/PDF-LEGIBILITY-U5-ravi-CAL9/anchor-record.txt pdf_sha plans/context/units/unit-05-APPROVED-v7.pdf
 - kind: render_width
   path: plans/job_instances/PDF-LEGIBILITY-U5-noema-CAL9/render-1.png
   check: python3 -c "import struct,json; d=open('plans/job_instances/PDF-LEGIBILITY-U5-noema-CAL9/render-1.png','rb').read(24); assert d[:8]==bytes([137,80,78,71,13,10,26,10]); w=struct.unpack('>I',d[16:20])[0];
@@ -111,7 +111,7 @@ objective: 'LEGIBILITY anchor calibration unit-05 at current version, noema side
 source:
 - path: plans/context/units/unit-05-APPROVED-v7.pdf
   sha: ca143188f46419e9f2af2e5b1360f0f61c333402
-- path: plans/job_instances/PDF-LEGIBILITY-U5-noema-CAL9/anchor-record.txt
+- path: plans/job_instances/PDF-LEGIBILITY-U5-ravi-CAL9/anchor-record.txt
   sha: f9176b4cf5c0a0b37017d550099d3fa568275266
 - path: plans/context/units/unit-05/STAMPS.md
   sha: 8a862e03d3cfb04f0550b8025f25d28f682cc791
@@ -185,7 +185,7 @@ reviewer_writer: Ravi
 checklist_file: plans/job_instances/PDF-LEGIBILITY-U5-noema-CAL9/checklist.json
 pdf_file: plans/context/units/unit-05-APPROVED-v7.pdf
 pdf_sha256: cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d
-record_file: plans/job_instances/PDF-LEGIBILITY-U5-noema-CAL9/anchor-record.txt
+record_file: plans/job_instances/PDF-LEGIBILITY-U5-ravi-CAL9/anchor-record.txt
 panel_ids:
 - anchor-p1
 - anchor-p2
@@ -261,7 +261,7 @@ accept_output: false
 hadi_verdict: false
 held_minutes: 0
 held_since: ''
-input_sha: 485bb22a106bf8423b42454d4c0c141165b1d09b
+input_sha: 76bce8644b2b7e831475b033c715b2e007662141
 critique: []
 history:
 - 2026-12-17T18:06:58+00:00 PLANNED->PENDING minted

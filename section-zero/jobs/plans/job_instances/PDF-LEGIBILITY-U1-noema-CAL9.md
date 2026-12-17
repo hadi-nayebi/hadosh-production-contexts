@@ -77,7 +77,7 @@ deliverables:
 - kind: pdf_binding
   path: plans/context/units/unit-01/unit-01-APPROVED-v9.pdf
   check: test "$(sha256sum plans/context/units/unit-01/unit-01-APPROVED-v9.pdf | cut -d' ' -f1)" = "3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98" && python3 plans/core/jobs/asset_checks.py
-    record-sha-full plans/job_instances/PDF-LEGIBILITY-U1-noema-CAL9/anchor-record.txt pdf_sha plans/context/units/unit-01/unit-01-APPROVED-v9.pdf
+    record-sha-full plans/job_instances/PDF-LEGIBILITY-U1-ravi-CAL9/anchor-record.txt pdf_sha plans/context/units/unit-01/unit-01-APPROVED-v9.pdf
 - kind: render_width
   path: plans/job_instances/PDF-LEGIBILITY-U1-noema-CAL9/render-1.png
   check: python3 -c "import struct,json; d=open('plans/job_instances/PDF-LEGIBILITY-U1-noema-CAL9/render-1.png','rb').read(24); assert d[:8]==bytes([137,80,78,71,13,10,26,10]); w=struct.unpack('>I',d[16:20])[0];
@@ -112,7 +112,7 @@ objective: 'LEGIBILITY anchor calibration unit-01 at current version, noema side
 source:
 - path: plans/context/units/unit-01/unit-01-APPROVED-v9.pdf
   sha: 99451b012f82a01683fd78cfeff7a1b435e1dbc7
-- path: plans/job_instances/PDF-LEGIBILITY-U1-noema-CAL9/anchor-record.txt
+- path: plans/job_instances/PDF-LEGIBILITY-U1-ravi-CAL9/anchor-record.txt
   sha: aba87e703091d6ffa9b717387a37eb454c764a3e
 - path: plans/context/units/unit-01/STAMPS.md
   sha: e5f751ae8af36e576a0277147154fd86578b6181
@@ -165,7 +165,7 @@ reviewer_writer: Ravi
 checklist_file: plans/job_instances/PDF-LEGIBILITY-U1-noema-CAL9/checklist.json
 pdf_file: plans/context/units/unit-01/unit-01-APPROVED-v9.pdf
 pdf_sha256: 3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98
-record_file: plans/job_instances/PDF-LEGIBILITY-U1-noema-CAL9/anchor-record.txt
+record_file: plans/job_instances/PDF-LEGIBILITY-U1-ravi-CAL9/anchor-record.txt
 panel_ids:
 - anchor-p1
 - anchor-p2
@@ -220,7 +220,7 @@ accept_output: false
 hadi_verdict: false
 held_minutes: 0
 held_since: ''
-input_sha: 3518973f5f008894df24c6cfb6544a31d0392713
+input_sha: 25517bf0ce51982145570075d3fbb57ed58725e4
 critique: []
 history:
 - 2026-12-17T18:07:06+00:00 PLANNED->PENDING minted
