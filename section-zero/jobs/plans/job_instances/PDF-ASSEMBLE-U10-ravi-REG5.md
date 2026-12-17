@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U10-ravi-REG5
 type_version: 14
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'V44 ASSEMBLE unit-10 (Hadi 2026-12-17 02:12-02:15 PDF push: every unit PDF within hours): assemble the whole unit from one consistent DONE ravi chain (same inputs both sides) (segments_file
   PDF-SEGMENT-U10-ravi-PROD, SEG-IMAGE PDF-SEG-IMAGE-U10S1-ravi-PROD, PDF-SEG-IMAGE-U10S2-ravi-PROD, PDF-SEG-IMAGE-U10S3-ravi-PROD, PDF-SEG-IMAGE-U10S4-ravi-PROD, PDF-SEG-IMAGE-U10S5-ravi-PROD, PDF-SEG-IMAGE-U10S6-ravi-PROD),
@@ -183,8 +183,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0436
+claimed_at: '2026-12-17T09:38:15+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -230,7 +230,9 @@ critique:
   by: W2-ravi
   at: '2026-12-17T07:47:00+00:00'
   verdict: clean
-  note: 'pass1 mint critique: deps DONE, source blob shas match tree, segment_ids==segments_file in order, panel sum==target_paths, expected_pages=1+ceil(n/4), score pin sha+unit ok, caption_font PatrickHand-Regular (V44), held_on empty, sibling same-round copy identical on source/pages/segments/pin/font/ids; page-1 text needs A-212 U+2192 substitution (objective names font_pin_check.safe_text / overlay + --glyphs check)'
+  note: 'pass1 mint critique: deps DONE, source blob shas match tree, segment_ids==segments_file in order, panel sum==target_paths, expected_pages=1+ceil(n/4), score pin sha+unit ok, caption_font PatrickHand-Regular
+    (V44), held_on empty, sibling same-round copy identical on source/pages/segments/pin/font/ids; page-1 text needs A-212 U+2192 substitution (objective names font_pin_check.safe_text / overlay + --glyphs
+    check)'
   side: ravi
 - pass: 2
   by: noema-queueR386
@@ -241,6 +243,12 @@ critique:
 minted_by: ravi
 history:
 - 2026-12-17T07:34:48+00:00 PLANNED->PENDING minted
+- 2026-12-17T09:38:13+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T09:38:15+00:00 CLAIMABLE->CLAIMED by Production-0436
+kill_at: '2026-12-17T09:58:15+00:00'
+skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
+skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

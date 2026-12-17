@@ -1375,11 +1375,11 @@
    "definition": "A type counts only with an ASSIGNMENT row and a valid cross-review; drafts are listed separately.",
    "source": "Ravi denominator decision 12-16",
    "where": "star_ledger.py, check_types.py",
-   "status": "IMPLEMENTED",
-   "evidence": "ledger prints 101 counted + unlisted drafts; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 22:38 fresh git 14e4b48eb + glossary_link no failures since 21:38 + newest commits sampled (review_deadline, WAKEUP dual-accept), status unchanged",
+   "status": "PARTIAL",
+   "evidence": "regressed: PDF-LEGIBILITY-U2-noema-CAL7 REJECTED 2026-12-17T08:42:48Z cross-review 4/6 renders missing, fail_count 11 vs expected PASS, embedded v13 vs type v16; fresh git 68d3bb0bd (glossary_link)",
    "aliases": "",
    "id": "C105",
-   "last_checked": "2026-12-16T22:38"
+   "last_checked": "2026-12-17T04:38"
   },
   {
    "term": "ASSIGNMENT table",
@@ -4371,11 +4371,11 @@
    "definition": "Segment draft layout+balloons+effects. Owner Noema, atomic.",
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/pdf/PDF-SEG-DRAFT.md",
-   "status": "IMPLEMENTED",
-   "evidence": "graduated 5/5 via both lane pairs; production running; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "status": "PARTIAL",
+   "evidence": "regressed: PDF-SEG-DRAFT-U7S1-noema-REG1 KILLED 2026-12-17T08:42:34Z past kill_at (20min), fresh git 68d3bb0bd, no later pass supersedes (glossary_link --since 2026-12-17T08:38Z)",
    "aliases": "",
    "id": "C313",
-   "last_checked": "2026-12-17T02:40"
+   "last_checked": "2026-12-17T04:38"
   },
   {
    "term": "PDF-PANEL-IMAGE",
