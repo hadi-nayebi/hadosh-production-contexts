@@ -106,7 +106,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u5p6-P3-noema-R2
 type_version: 9
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PANEL-IMAGE v9 test round R2 (noema side, same input both sides): remake approved panel P3 of Unit 5 approved v5 panels P3 (page 6 top) and P4 (page 7 bottom); pages 6/7 are not 2x2 and their
   TARGET diagrams are multi-frame by design, excluded (D42 anchor 2). ref_kind approved_panel, style_category COMPUTER SPACE (V41 map in fill). One generated plate image, composition from composition_ref,
@@ -140,8 +140,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-2010
+claimed_at: '2026-12-17T01:13:44+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -191,7 +191,12 @@ input_sha: a29e506fe19bf02ee858a6300086777c05ea9c2e
 history:
 - 2026-12-16T23:37:06+00:00 PLANNED->PENDING minted
 - 2026-12-16T23:37:28+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T01:13:44+00:00 CLAIMABLE->CLAIMED by Forward-2010
+kill_at: '2026-12-17T01:33:44+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+claimed_head: 6ab2e324cdd93703ad2f2ca67108b5c8896aec02
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
