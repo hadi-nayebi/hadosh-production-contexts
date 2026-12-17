@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U14-ravi-REG5
 type_version: 14
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'V44 ASSEMBLE unit-14 (Hadi 2026-12-17 02:12-02:15 PDF push: every unit PDF within hours): assemble the whole unit from one consistent DONE ravi chain (same inputs both sides) (segments_file
   PDF-SEGMENT-U14-ravi-PROD, SEG-IMAGE PDF-SEG-IMAGE-U14S1-ravi-PROD, PDF-SEG-IMAGE-U14S2-ravi-PROD, PDF-SEG-IMAGE-U14S3-ravi-PROD, PDF-SEG-IMAGE-U14S4-ravi-PROD), caption_font PatrickHand-Regular per standard
@@ -222,11 +222,21 @@ history:
 - 2026-12-17T09:45:13+00:00 CLAIMED->RUNNING
 - 2026-12-17T09:45:13+00:00 RUNNING->SUBMITTED output unit-14.pdf 4 pages 10 panels sha256 bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2 PatrickHand-Regular only, panel_map checker-emitted,
   checks 8/8
+- 2026-12-17T09:46:39+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 kill_at: '2026-12-17T10:02:59+00:00'
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 seal_output: unit-14.pdf 4 pages 10 panels sha256 bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2 PatrickHand-Regular only, panel_map checker-emitted, checks 8/8
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: checks 8/8; PDF bf53f85a byte-identical partner
+  at: '2026-12-17T09:46:39+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-17T09:46:39+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

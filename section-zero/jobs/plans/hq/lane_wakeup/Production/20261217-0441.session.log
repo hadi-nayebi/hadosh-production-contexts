@@ -1,0 +1,17 @@
+session_id: prod-worker-0441-1797500543
+04:42:23 step 1 RUN git fetch repo muse/sz-jobs
+04:42:25 step 1 EXIT 0 fetch done
+04:42:28 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0441 --side ravi --run-kind production --claim
+04:43:07 step 2 EXIT 0 CLAIMED PDF-ASSEMBLE-U14-ravi-REG5
+04:43:50 step 3 RUN history+partner check, build_unit_pdf --help
+04:43:58 step 4 RUN python3 plans/core/pdf/build_unit_pdf.py --instance PDF-ASSEMBLE-U14-ravi-REG5 --log ~/workspace/scratch/prod0441-build.log
+04:44:18 step 4 EXIT 0 pdf bf53f85a byte-identical partner
+04:44:18 step 5 RUN pdf_checks panel-map --emit
+04:44:46 step 6 RUN 8 deliverable checks verbatim from instance front matter
+04:45:13 step 7 RUN jobs.py seal PDF-ASSEMBLE-U14-ravi-REG5 --output unit-14.pdf sha bf53f85a
+04:45:24 step 8 RUN asks seen/open/lens
+04:45:38 step 5 EXIT 0 panel-map emit PASS identical partner; font overlay-ok exit0; looked p1+p2
+04:45:38 step 6 EXIT 0 checks 8/8
+04:45:38 step 7 EXIT 0 SUBMITTED own 2.2 ENG-seal-04451355 queued
+04:45:38 step 8 EXIT 0 asks open 41 lens production
+04:45:38 step 9 RUN write TLDR + jobcommit TLDR-P0441

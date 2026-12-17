@@ -108,7 +108,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S4P10-ravi-REG3
 type_version: 9
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production; FAIL reopens type as proposal to Noema): regression round 3 objective: completes
   unit-07 for the PDF push - segment S4 panel P10 (S4 = P9-P12 on PDF-SEGMENT-U7-ravi-R4, the one producer chain every U7 CONTEXT/DRAFT PROD and REG round uses; draft PDF-SEG-DRAFT-U7S4-ravi-PROD DONE),
@@ -149,8 +149,8 @@ claimed_at: '2026-12-17T09:44:22+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T09:46:43+00:00'
+own_minutes: 2.4
 attempts: 0
 side: ravi
 run_kind: test
@@ -213,10 +213,14 @@ history:
 - 2026-12-17T07:41:45+00:00 PLANNED->PENDING minted
 - 2026-12-17T09:38:13+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T09:44:22+00:00 CLAIMABLE->CLAIMED by Context-0443
+- 2026-12-17T09:46:43+00:00 CLAIMED->RUNNING
+- 2026-12-17T09:46:43+00:00 RUNNING->SUBMITTED output P10 plate 1920x1080 three clusters wood/stone, boat/house/bricks, three plain arrows size/age/speed, no text, checks 5/5 seam 0.197 inset 0.259, plate_sha
+  436784d6ab7c4e37917afa5dd3b6193b1a229b1ea2c9faf2c9215d409d695fd7
 kill_at: '2026-12-17T10:04:22+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: P10 plate 1920x1080 three clusters wood/stone, boat/house/bricks, three plain arrows size/age/speed, no text, checks 5/5 seam 0.197 inset 0.259, plate_sha 436784d6ab7c4e37917afa5dd3b6193b1a229b1ea2c9faf2c9215d409d695fd7
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

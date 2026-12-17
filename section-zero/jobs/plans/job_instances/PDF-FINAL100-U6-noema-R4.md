@@ -107,9 +107,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FINAL100-U6-noema-R4
 type_version: 11
-lifecycle: ESCALATED
-held_on: PDF-STAMP80-U6-noema-R4 DONE same side, then re-pin/remint to the Hadi-stamped PDF sha (R4 pins REG3 sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2, fresh 0.679 <80 and
-  unstamped; ready_when cannot pass on this sha, so readiness must never flip this CLAIMABLE on deps alone)
+lifecycle: HELD
+held_on: PDF-STAMP80-U6-noema-R4
 objective: 'Test round R4 PDF-FINAL100 v11 (accept_output false; R3 cascade-invalidated when PDF-STAMP80-U6-noema-R3 was invalidated): final-100 packet for unit-06 only after PDF-STAMP80-U6-noema-R4 DONE
   same side and re-pin to the Hadi-stamped PDF sha. Current pins stay on REG3 sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2 (plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf,
   fresh 0.679 <80, unstamped) so the round is honestly HELD, never CLAIMABLE before STAMP80 DONE. First unit lacking final approval (U1-U5 adopted DONE). Source: Hadi 2026-12-16 23:38 mint all PDF types.'
@@ -147,14 +146,12 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
 maker_run: ''
-held_since: '2026-12-17T09:31:09+00:00'
+held_since: '2026-12-17T09:46:22+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 side: noema
 run_kind: test
 accept_output: false
@@ -175,11 +172,25 @@ critique:
     (REG3 sha fresh 0.679<80 unstamped, ready_when cannot pass as pinned, readiness cannot flip CLAIMABLE on deps alone), same input both sides input_sha 50a4ab02, accept_output false, standards pin current
     51d0bd76; pass 2 owed Noema lanes'
   side: ravi
-held_count: 1
+held_count: 2
 history:
 - 2026-12-17T09:31:09+00:00 PLANNED->HELD minted
 - '2026-12-17T09:34:30+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U6-noema-R4'
-chain_strikes: 2
+- '2026-12-17T09:46:01+00:00 ESCALATED->CLAIMABLE attempt 1: FINAL100U6-0444 engine fix: _chain_wait treats producer held_on naming live dep + re-pin note as chain wait (STAMP80-U6-noema-R4 shape), so HELD-on-STAMP80
+  no longer escalates producer-held-twice'
+- 2026-12-17T09:46:22+00:00 CLAIMABLE->HELD waiting PDF-STAMP80-U6-noema-R4
+chain_strikes: 0
+attempt_history:
+- id: PDF-FINAL100-U6-noema-R4
+  by: ''
+  at: '2026-12-17T09:46:01+00:00'
+  verdict: killed/reactivated
+  cause: 'FINAL100U6-0444 engine fix: _chain_wait treats producer held_on naming live dep + re-pin note as chain wait (STAMP80-U6-noema-R4 shape), so HELD-on-STAMP80 no longer escalates producer-held-twice'
+changes:
+- 'FINAL100U6-0444 engine fix: _chain_wait treats producer held_on naming live dep + re-pin note as chain wait (STAMP80-U6-noema-R4 shape), so HELD-on-STAMP80 no longer escalates producer-held-twice'
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
 ---
 
 # PDF-FINAL100 — Take a Hadi-stamped unit PDF to a real 99 and record his final 100
