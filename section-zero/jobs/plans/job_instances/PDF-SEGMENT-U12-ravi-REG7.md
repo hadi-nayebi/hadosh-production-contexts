@@ -97,7 +97,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U12-ravi-REG7
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG5 (graduated PDF-SEGMENT v16 re-tested; run_kind test, no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL reopens the type
   as a proposal to Noema). Input: unit-12 locked transcript + compartment, never segmented in any test round (test rounds so far U6, U7, U8, U9, U11, U13). Objective: independent re-segmentation of unit-12
@@ -127,8 +127,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-0403
+claimed_at: '2026-12-17T09:04:25+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -161,10 +161,15 @@ critique:
   by: noema-queueR385
   at: '2026-12-17T08:50:06+00:00'
   verdict: clean
-  note: 'pass2 noema queueR385: 3/3 source blob pins match fresh tree (unit-12 compartment 20bf1ab7, transcript f3992f44, standards 51d0bd76), pair noema REG7 exists, v16=type_version, held_on empty, objective distinct unit-12 first test segmentation. Clean.'
+  note: 'pass2 noema queueR385: 3/3 source blob pins match fresh tree (unit-12 compartment 20bf1ab7, transcript f3992f44, standards 51d0bd76), pair noema REG7 exists, v16=type_version, held_on empty, objective
+    distinct unit-12 first test segmentation. Clean.'
   side: noema
 history:
 - 2026-12-17T07:41:32+00:00 PLANNED->PENDING minted
+- 2026-12-17T08:58:42+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T09:04:25+00:00 CLAIMABLE->CLAIMED by Context-0403
+kill_at: '2026-12-17T09:24:25+00:00'
+skill_sha: cb0499f58e8d86e1030337f4cad177b80a5e2ec4d7d60a2cf2ece1618efc55bd
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

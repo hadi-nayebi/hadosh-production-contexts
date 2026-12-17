@@ -82,8 +82,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-ravi-R9
 type_version: 12
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'blind check exit 1: chain_makers omits Production-0332 and registry producer PDF-ASSEMBLE-U8-noema-REG5 empty maker_run+claimed_by; lead must fix mint/registry, never hand-edit'
 objective: 'PDF-FRESH-CHECK v12 round 9, real owed work: unit-08 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/unit-08.pdf (sha256 123dac0fc06f697b9e0ce845e1e0e82bae99440980862c731f2e067d94640f69)
   has no fresh check on this exact sha yet and needs one before pdfscore can score unit-08 toward the 80 gate; independently score it against transcript/visual/structure standards. Same input both sides.
   R1 judged the ravi-assembled unit-08 variant (95c50a74); this noema-assembled variant sha was never fresh-checked, and pairs with the LEGIBILITY R10 reservoir fill on the same sha. Hadi 2026-12-16 23:41:
@@ -114,7 +114,7 @@ deadline: ''
 claimed_by: TestB-0357
 claimed_at: '2026-12-17T08:58:44+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T09:05:12+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -169,6 +169,8 @@ history:
 - 2026-12-17T07:34:28+00:00 PLANNED->PENDING minted
 - 2026-12-17T08:58:42+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T08:58:44+00:00 CLAIMABLE->CLAIMED by TestB-0357
+- '2026-12-17T09:05:12+00:00 CLAIMED->BLOCKED blind check exit 1: chain_makers omits Production-0332 and registry producer PDF-ASSEMBLE-U8-noema-REG5 empty maker_run+claimed_by; lead must fix mint/registry,
+  never hand-edit'
 kill_at: '2026-12-17T09:18:44+00:00'
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
