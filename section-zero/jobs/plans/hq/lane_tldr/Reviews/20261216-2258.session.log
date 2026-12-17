@@ -1,0 +1,12 @@
+session_id: reviews-2258-60b62071
+RUN sync.py diff-first fetch 4 exit 0 head 5da69f05ac2216410475dc52fb3d0ce602e1f67f; targeted fetch 4 source/review blobs exit 0, total 8 under fetch_gate 50
+RUN read fresh OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v13 OPS-LANE-RESPOND v14 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous 20261216-2248 exit 0; 20261216-2248-resp absent at sync head, 20261216-2228-resp present
+DECIDE resp-debt escalation-only per fresh type; pick proceeds
+RUN verify ASSET-ADOPT-U9T-noema-R9 sources at pins exit 0 (pdf sha256/pages/bytes, evidence sha/citation, registry no entry)
+RUN lane_wake.py --lane Reviews --worker Reviews-2258 --side noema --claim exit 4 CLAIM REFUSED ASSET-ADOPT-U9T-noema-R9 claimed by Reviews-2248 6m ago local claim ledger, NONE claimable, no REVIEW fallback
+BLOCKED only CLAIMABLE instance ledger-blocked by unlanded 2248 claim; no claim, no seal, no target files touched
+DECIDE sample unsampled IN_REVIEW ASSET-ADOPT-U9T-ravi-R9 for agent stamp, worker never stamps
+RUN deliverable checks verbatim registry_entry exit 0, hq_note exit 0, diff_scope exit 2 unset BEFORE/AFTER dirs; 5-claim sample 5/5 exit 0
+DECIDE STANDARD WAKEUP naming picker fault, resp-debt, sample evidence
+SKIP none
