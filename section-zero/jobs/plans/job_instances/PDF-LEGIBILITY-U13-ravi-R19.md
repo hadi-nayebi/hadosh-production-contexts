@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U13-ravi-R19
 type_version: 16
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY star-farm round R19 unit-13 at current type version, ravi side: judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG5/unit-13.pdf (sha256 6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4,
   real owed production input; this round''s unit differs from the previous round''s). Per-panel verdicts at the V43 pin (min_caption_px 9 normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE
@@ -277,6 +277,11 @@ critique:
   note: 'pass4 noema approve other side answering r-1963: aspect (line length and wrapping at phone width) now in objective text, pass3 flag cured; pair identical input_sha, all source pins verified at
     pinned blob in fresh tree head bf34c3e3, depends_on_instances all DONE, targets side-disjoint, no MISSING; readiness flip PENDING->CLAIMABLE inputs ready'
   side: noema
+review:
+  by: noema-pipeline-next1554
+  verdict: yes
+  evidence: 'cross-review noema answering r-1974(2): checklist.json in git 17/17 lettered panels pass V43 PatrickHand-Regular caption_px 8.06 render 400, pdf_sha 6707cab0 matches objective pin, panel_ids exact 17, submit.md fail_count 0 verdict pass aspect line-length/wrapping; sample 5 claims 0 wrong'
+  at: '2026-12-17T20:58:39.321867+00:00'
 history:
 - 2026-12-17T17:56:36+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:26:32.535501+00:00 PENDING->CLAIMABLE inputs ready
@@ -284,6 +289,7 @@ history:
 - 2026-12-17T20:44:49+00:00 CLAIMED->RUNNING
 - 2026-12-17T20:44:49+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U13-ravi-R19/checklist.json
 - 2026-12-17T20:46:50+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-17T20:58:39.321867+00:00 IN_REVIEW->DONE cross-review yes by noema-pipeline-next1554
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764

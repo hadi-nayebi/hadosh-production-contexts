@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U10S3-noema-REG5
 type_version: 18
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round 5 (graduated PDF-SEG-DRAFT re-tested at current version; test, no star, accept_output false, FAIL reopens type). Input: unit-10 S3 panels P11,P12,P13,P14,P15 (beats B091.3 B091.4
   B091.5 B094 B094.3) from DONE PDF-SEG-CONTEXT-U10S3-ravi-PROD, a 5-panel segment (earlier regressions were 2-3 panel segments of U7/U8/U12/U13). Objective: redo at current version as calibration evidence;
@@ -206,8 +206,15 @@ critique:
   verdict: flagged
   note: 'pass2 noema: pair input_sha identical, targets side-disjoint, no MISSING; C54 transcript_sha 40-hex vs sha256 gate/type conflict stands, owner decision owed, not fake-clean'
   side: noema
+- pass: 3
+  by: noema-pipeline-next1554
+  at: '2026-12-17T20:58:39.321867+00:00'
+  verdict: clean
+  note: 'pass 3 noema answering r-1974(1): C54 hash-form fix landed ENGFIX2 (mint_critique pin_hash_form git form for SEG-IMAGE/SEG-DRAFT transcript_sha, one s256_keys rule r-1972(6)); pair input_sha identical, targets side-disjoint, all depends DONE verified targeted, no MISSING; PENDING->CLAIMABLE inputs ready'
+  side: noema
 history:
 - 2026-12-17T18:04:12+00:00 PLANNED->PENDING minted
+- 2026-12-17T20:58:39.321867+00:00 PENDING->CLAIMABLE inputs ready
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

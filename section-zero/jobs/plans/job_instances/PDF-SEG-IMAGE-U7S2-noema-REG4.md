@@ -104,7 +104,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S2-noema-REG4
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION (graduated PDF-SEG-IMAGE v12, no star, accept_output false): regression round 4, unit-07 segment S2, panels [''P3'', ''P4''] lettered from draft PDF-SEG-DRAFT-U7S2-ravi-PROD onto
   FINISHED panel images (Hadi 13:24: finished jobs at every stage are valid inputs): P3<-PDF-PANEL-IMAGE-U7S2P3-ravi-REG1, P4<-PDF-PANEL-IMAGE-U7S2P4-noema-REG1. Opens the U7 assembled V44 PDF that STAMP80-U7
@@ -187,8 +187,15 @@ critique:
   verdict: flagged
   note: 'pass 2 (noema, other side): pair input_sha identical, deps exact DONE producers per pass1, panel_ids match segment; flag stands: C54 64-hex transcript_sha vs type git hash-object 40-hex checker conflict (r-1908 class) - owner/checker fix, do not hand-edit pin; stays PENDING until C54 fix lands'
   side: noema
+- pass: 3
+  by: noema-pipeline-next1554
+  at: '2026-12-17T20:58:39.321867+00:00'
+  verdict: clean
+  note: 'pass 3 noema answering r-1974(1): C54 hash-form fix landed ENGFIX2 (mint_critique pin_hash_form git form for SEG-IMAGE/SEG-DRAFT transcript_sha, one s256_keys rule r-1972(6)); pair input_sha identical, targets side-disjoint, all depends DONE verified targeted, no MISSING; PENDING->CLAIMABLE inputs ready'
+  side: noema
 history:
 - 2026-12-17T19:22:38+00:00 PLANNED->PENDING minted
+- 2026-12-17T20:58:39.321867+00:00 PENDING->CLAIMABLE inputs ready
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons
