@@ -1,0 +1,11 @@
+session_id: learning-0357-worker-90a356c3
+RUN sync merge_sync head 90a356c3e7c71240c05579bfee1157ccb9b0e5ce priority_fetch 30 rest 49 named sha-ok exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 OPS-LANE-WAKEUP v15 lanes.noema.yaml Learning=condenser
+RUN read previous 20261217-0347 TLDR+resp pair present, resp-debt 0
+RUN lane_wake --lane Learning --worker Learning-0357 --side noema --claim exit 5 CRITIQUE OPS-LANE-RESPOND-noema-R4 pass2 (61 rounds owe)
+RUN mint_critique audit --ids OPS-LANE-RESPOND-noema-R4 p1 clean exit 0; 4/4 pins match hash-object; dep WAKEUP-noema-R2 DONE; TEST report exists
+DECIDE verdict flagged: confirm pass1 embedded v14 vs type_version 15, objective R2 v14, held_on empty; audit misses embedded-vs-type_version
+RUN jobs.py critique pass2 flagged exit 0 ENG-critique-09005116 queued
+RUN bounded audit census Learning 36 TLDR 36 resp 0 unanswered all picked none condenser 0 ever
+BLOCKED no CLAIMABLE condenser instance, OPS-CONDENSE/OPS-LIAISON-SWEEP 0 ever (48th empty)
+SKIP mint (lane never mints), resp/team/HQ/voice (agent layer)

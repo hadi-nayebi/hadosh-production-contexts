@@ -133,6 +133,12 @@ critique:
   verdict: flagged
   note: audit p0 clean; 4/4 source pins match actual both copies, deps WAKEUP-R2 DONE both sides, TEST wakeup reports exist, pair same pins distinct lane objective; BUT embedded snapshot version 14 vs type_version 15 and current type v15 (source pin is v15 file), objective says Test round R2 v14 not R4, held_on empty despite HELD-until-report text; audit missed embedded-vs-type_version (A-242/A-243 class)
   side: ravi
+- pass: 2
+  by: Learning
+  at: '2026-12-17T09:00:51+00:00'
+  verdict: flagged
+  note: 'pass2 Learning: audit p1 clean exit 0; 4/4 source pins match git hash-object (RESPOND e4e21fd2, lanes.ravi 94df39f0, lanes.noema 167ebc3f, STANDARDS 51d0bd76), dep OPS-LANE-WAKEUP-noema-R2 DONE, TEST wakeup report exists; CONFIRM pass1 flag: embedded version 14 vs type_version 15/current v15, objective Test round R2 v14 not R4, held_on empty despite HELD-until-report text; audit misses embedded-vs-type_version. Align/remint before claimable; stays PENDING p10.'
+  side: noema
 history:
 - 2026-12-17T08:02:42+00:00 PLANNED->PENDING minted
 ---
