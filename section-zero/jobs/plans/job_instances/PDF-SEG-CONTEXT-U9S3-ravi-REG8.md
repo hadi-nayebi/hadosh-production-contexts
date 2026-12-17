@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S3-ravi-REG8
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; FAIL reopens type as proposal to Noema). Remint from scratch
   under A-439 segment gate after REG7 pair hand-filled segment_index 2/prev S1 for S3 and was deleted (ravi copy W1DEL-1556a; noema copy still CLAIMED, release owed). Input: unit-09 S3 from DONE PDF-SEGMENT-U9-ravi-R6;
@@ -158,6 +158,7 @@ history:
 - 2026-12-17T22:19:21+00:00 CLAIMED->RUNNING
 - 2026-12-17T22:19:21+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG8/context_pack.md
 - 2026-12-17T22:22:14+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-17T22:37:27+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-exec1755 sample5 0 wrong
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 kill_at: '2026-12-17T22:36:08+00:00'
@@ -172,6 +173,12 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-17T22:22:14+00:00'
+review:
+  by: noema-pipeline-exec1755
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: context_pack+submit in git, header unit-09/S3/index3, carry_in unit-09/S2, standards token set = minted T1-T4 V1-V44, S3 beats B086.2/B086.3 panels P8/P9 = segments.json 58959399, one Purpose claim, B086.2/B086.3 narration+visual verbatim vs TRANSCRIPT_LOCKED, every claim cited; maker TestB-1714 side-review yes TestB-agent; verdict yes'
+  at: '2026-12-17T22:37:27+00:00'
+reviewed_at: '2026-12-17T22:37:27+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
