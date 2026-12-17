@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U11-noema-REG4
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION (graduated PDF-ASSEMBLE v13, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   4 (MINTCRIT pass1 remint: REG2 noema copy pinned unsourced DejaVuSans, LEGIBILITY-banned; this round changes only caption_font to V44 pdf_caption_font PatrickHand-Regular, same unit-11 inputs both sides)
@@ -216,6 +216,8 @@ history:
 - 2026-12-17T08:49:52+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-ASSEMBLE-U11-noema-REG4/unit-11.pdf
 - '2026-12-17T09:20:11+00:00 SUBMITTED->SUBMITTED review reassigned ravi-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-17T08:49:52+00:00, age 30m, no cross-review stamp (Hadi
   22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T09:39:04+00:00 SUBMITTED->IN_REVIEW by ravi-TestB-agent
+- 2026-12-17T09:39:04+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T09:08:29+00:00'
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
@@ -247,6 +249,14 @@ reassign_check_evidence:
 - sha256 plans/job_instances/PDF-ASSEMBLE-U11-noema-REG4/panel_map.json 87774864d68dc1fbdb6a0aea579e1ddeb50f038ddbe0cde13041604496c897ec
 - sha256 plans/hq/inbox_noema/PDF-ASSEMBLE-U11-noema-REG4-submit.md 180b7192ebf32f10803705374ad9b905e57a95ba301565cd8b5eab26ee89c212
 - sha256 plans/job_instances/PDF-ASSEMBLE-U11-noema-REG4/record.txt 6e8c47ab52647077bf495435401ea23ddae952b7fab7456228f4739551c8456b
+reviewed_at: '2026-12-17T09:39:04+00:00'
+reviewed_by_fallback: testb after ?m deadline
+review_wait_minutes: 49.2
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: cross-review checks 8/8 extracted pdf sample 5/5
+  at: '2026-12-17T09:39:04+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
