@@ -1,0 +1,8 @@
+session_id: fwd2048-af05778fa11746a7932edc38f39cb78e
+RUN sync fresh muse/sz-jobs head 790d131e89398a401230c8b6c578d98fcb14592a via gh_push call/R diff-first fetch 12<50 fetch_gate exit 0; OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 lanes.noema.yaml Forward builder max_claimed 1; full sync set verified present locally
+RUN history: 2045/2042/2039 local rate-limit TLDRs read; 2030 TLDR+resp, 2024 resp, 2003 TLDR read at fresh head; unclosed at head only old 0418/0421/0424 xreview
+RUN lane_wake.py --lane Forward --worker Forward-2048 --side noema --claim SZ_HEAD_SHA=790d131e89398a401230c8b6c578d98fcb14592a exit 4: CLAIM REFUSED ASSET-ADOPT-U7T-noema-R8 claimed by Forward-2003 43m ago (local claim ledger); NONE claimable
+RUN verified instance at head lifecycle CLAIMABLE claimed_by empty; CLAIM_WINDOW_S=3600 in lane_wake.py; blocked own PDF-PANEL-IMAGE-u5p6-P3-noema-R2, PDF-PANEL-IMAGE-u5p7-P4-noema-R2; cross-review ravi-R2 DONE at head
+DECIDE picked none, do not bypass picker refusal; defect is reactivate not releasing local claim ledger, route to leads via actions
+DECIDE TLDR shape check run verbatim before commit (see checks.log)
+SKIP minting, side:ravi pick, team/HQ/inbox/dashboard, voice note, resp pre-write (worker layer)
