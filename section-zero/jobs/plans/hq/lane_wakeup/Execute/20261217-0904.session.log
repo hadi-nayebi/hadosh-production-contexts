@@ -1,0 +1,10 @@
+session_id: exec0904-0082dcaa3abb46f5
+RUN sync changed-files fetch 29 head a178ed64e36be30779a8f80ce138dd34f5aa0a2e exit 0
+RUN read fresh types OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema Execute=builder exit 0
+RUN read previous 0901 WAKEUP, resp missing one wake exit 0
+DECIDE follow fresh v15/v12 over scheduled v10/v9, report lane_wakeup/Execute
+RUN lane_wake.py --lane Execute --worker Execute-0904 --side noema --claim exit 0 picked OPS-LANE-WAKEUP-noema-R3 review, no engine mutations
+RUN jobs.py run-checks OPS-LANE-WAKEUP-noema-R3 exit 1 (tldr 0, instance 1)
+RUN source pins 4/4 blob-sha match at synced head exit 0
+BLOCKED check instance exit 1 F1 lane mismatch, worker does not stamp fallback review
+SKIP minting, team/HQ post, voice note (agent layer)
