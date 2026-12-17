@@ -42,9 +42,15 @@ def verdict(base: str, local_sha: str, tree: str) -> tuple:
 
 
 def check(base: str, local_path: str, tree: str) -> int:
-    if not os.path.exists(local_path):
+    if not os.path.lexists(local_path):
         print(f"OK {local_path}: absent locally, nothing to overwrite")
         return 0
+    if os.path.islink(local_path) or not os.path.isfile(local_path):
+        # Directory crashed open() with IsADirectoryError; a fifo would
+        # block it; a symlink (broken or not) reads/writes its target, not
+        # the named path. None is a blob a sync may overwrite: refuse.
+        print(f"REFUSED {local_path}: not a regular file (directory, fifo or symlink), sync must not overwrite")
+        return 3
     local_sha = blob_sha(open(local_path, "rb").read())
     code, why = verdict(base, local_sha, tree)
     tag = "OK" if code == 0 else "REFUSED"
@@ -67,6 +73,13 @@ def selftest() -> int:
         open(p, "wb").write(edit_data)
         cases.append(("local edit, tree unmoved -> refused", check(base, p, base) == 3))
         cases.append(("absent local -> safe", check(base, os.path.join(td, "nope.md"), tree) == 0))
+        os.mkdir(os.path.join(td, "dir"))
+        cases.append(("local directory -> refused, no crash", check(base, os.path.join(td, "dir"), tree) == 3))
+        os.symlink(os.path.join(td, "gone.md"), os.path.join(td, "broken.md"))
+        cases.append(("broken symlink -> refused", check(base, os.path.join(td, "broken.md"), tree) == 3))
+        open(p, "wb").write(base_data)
+        os.symlink(p, os.path.join(td, "link.md"))
+        cases.append(("symlink to file -> refused", check(base, os.path.join(td, "link.md"), tree) == 3))
     ok = all(v for _, v in cases)
     for name, v in cases:
         print(("PASS " if v else "FAIL ") + name)
