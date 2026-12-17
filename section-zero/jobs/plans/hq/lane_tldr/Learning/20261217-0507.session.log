@@ -1,0 +1,14 @@
+session_id: learning-0507-worker-880df592
+RUN sync merge_sync.py head 880df592e7053c5fb222301329cb6a81aaa0eef3 exit 0 merged_from_local 89 priority 10 rest 49 named sha-ok
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Learning=condenser exit 0
+RUN tree census Learning 42 TLDR 42 resp unanswered none, condenser instances 0 exit 0
+RUN read prev Learning 0457 TLDR + resp exit 0
+RUN SZ_HEAD_SHA=880df592 lane_wake.py --lane Learning --worker Learning-0507 --side noema --claim exit 0 fallback review PDF-ASSEMBLE-U10-ravi-REG5 assigned, unlocked 0
+DECIDE no condenser claimable; audit assigned fallback, worker never stamps, never mint
+RUN targeted fetch head instance md (local stale) exit 0 lifecycle IN_REVIEW at head
+RUN pdf_checks.py scene-lines unit-10.pdf --expect-ids-from segments.json PASS exit 0
+RUN sample 5 claims pdfinfo/panel_map/record/pdffonts+font_pin_check/sha256+partner diff exit 0 5/5
+RUN jobs.py run-checks PDF-ASSEMBLE-U10-ravi-REG5 exit 1 pin unresolved, 8 deliverable checks exit 0
+BLOCKED condenser pool empty 54th wake, genesis mint / park-stop-cron owed by lead
+SKIP minting, review stamp, team/HQ/inbox/dashboard, voice note (worker layer)
+DECIDE TLDR picked none shape, audit in findings, actions route stamp decision + empty-pool closure
