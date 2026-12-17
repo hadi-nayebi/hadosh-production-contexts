@@ -2,8 +2,8 @@
 """Mirror-completeness gate (objquest23, mirror-lag route hole).
 
 batch_gate.py validate() is the Noema-route landing gate; Ravi's
-jobcommit.py mirrors a named subset by enumeration (rules 15-19:
-pipeline/workclaim/note-action/expiry/registry). Every new rule
+jobcommit.py mirrors a named subset by enumeration (rules 15-20:
+pipeline/workclaim/note-action/expiry/registry/consumer). Every new rule
 added to batch_gate is a hole in jobcommit until someone enumerates
 it there -- rule 19 sat unmirrored while a registry clobber through
 jobcommit returned [] (planted objquest23), and the rule-18 plant
@@ -26,7 +26,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLANS = os.path.normpath(os.path.join(HERE, "..", ".."))
 REQUIRED = ("pipeline_errs", "workclaim_errs", "note_action_errs",
-            "expiry_errs", "registry_errs")
+            "expiry_errs", "registry_errs", "consumer_errs")
 CARRIERS = ("batch_gate.py", "jobcommit.py")
 
 
@@ -71,7 +71,7 @@ def verdict(batch_text, jobcommit_text):
                     f"vs jobcommit {sorted(j_ex)}")
     if errs:
         return 1, "REFUSED " + "; ".join(errs)
-    return 0, (f"mirror ok: rules 15-19 wired both routes {list(REQUIRED)}; "
+    return 0, (f"mirror ok: rules 15-20 wired both routes {list(REQUIRED)}; "
                f"expiry carriers {sorted(b_ex)}")
 
 

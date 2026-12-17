@@ -534,6 +534,55 @@ def registry_errs(paths, existing, contents, existing_contents=None):
                 errs.append(f"registry entry {e['id']} mutated (append-only, rule 19): {p}")
     return errs
 
+# queueR323 rule 20: checker-without-consumer (third instance in one
+# evening: deviation_check queueR317, mirror_check queueR322 -- each
+# landed, each sat unwired until a later stream noticed; live audit
+# 2026-12-17 found 2 older orphans, isolation_check + skill_bias_check,
+# referenced only in notes/reviews, never by an executable consumer).
+# A NEW plans/core/jobs/<name>_check(s).py must land in the same
+# manifest as an executable consumer naming it: a .py file importing
+# or invoking it, or a catalog type file (job_types/<group>/*.md, not
+# _reviews/_plan_jobs/_claims/_writer) whose check command names it.
+# An inbox note naming it is prose, not a consumer. Edits to an
+# existing checker are exempt (its consumer already landed or its
+# orphan debt is named, not retro-refused here).
+CHECKER_RX = re.compile(r"(^|/)plans/core/jobs/([a-z0-9_]+_checks?)\.py$")
+_NONCONSUMER = ("/_reviews/", "/_plan_jobs/", "/_claims/", "/_writer/",
+                "/_retired", "/_gate_attacks/", "/_later/", "/_skills/",
+                "/inbox_noema/", "/inbox_ravi/", "/lane_tldr/")
+def consumer_errs(paths, existing, contents):
+    errs = []
+    pathset = [p for p in paths if isinstance(p, str)]
+    for p in pathset:
+        m = CHECKER_RX.search(p)
+        if not m:
+            continue
+        if existing is None:
+            errs.append(f"new checker consumer unproven (no tree given, rule 20): {p}")
+            continue
+        if not existing:
+            continue  # empty tree = gh_batch pre-flight shape; push-time gate binds
+        if p in existing:
+            continue
+        name = m.group(2)
+        wired = False
+        for q in pathset:
+            if q == p or any(s in q for s in _NONCONSUMER):
+                continue
+            if not (q.endswith(".py") or ("/job_types/" in q and q.endswith(".md"))):
+                continue
+            text = (contents or {}).get(q)
+            if text and (f"{name}.py" in text
+                         or re.search(rf"\b(import|from)\s+{name}\b", text)):
+                wired = True
+                break
+        if not wired:
+            errs.append(f"new checker without executable consumer in same "
+                        f"manifest (rule 20): {p} -- wire it into pipeline/"
+                        f"batch_gate/jobcommit/lane_wake/jobs or a type "
+                        f"deliverable check in this commit")
+    return errs
+
 def validate(paths, existing=None, contents=None, existing_contents=None, now=None):
     errs = []
     for p in paths:
@@ -665,6 +714,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += note_action_errs(paths, existing, contents)
     errs += expiry_errs(paths, existing, contents, now)
     errs += registry_errs(paths, existing, contents, existing_contents)
+    errs += consumer_errs(paths, existing, contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -930,7 +980,19 @@ def selftest():
     assert validate([reg], {reg}, {reg: "{bad"}, {reg: old_reg}); ok += 1                       # unparseable refused
     assert validate([reg], {reg}, {reg: old_reg}); ok += 1                                      # overwrite unproven refused
     assert validate([reg], set(), {reg: R([E("ADOPT-U1", 1)])}) == []; ok += 1                   # first registry ok
-    print(f"batch_gate selftest {ok}/133 PASS"); return 0
+    # queueR323 rule 20 checker-without-consumer plants
+    chk = "section-zero/jobs/plans/core/jobs/newthing_check.py"
+    pipe = "section-zero/jobs/plans/core/jobs/pipeline.py"
+    typ = "section-zero/jobs/plans/job_types/pdf/PDF-NEWTHING.md"
+    note20 = "section-zero/jobs/plans/hq/inbox_noema/n-9999-x.md"
+    assert validate([chk], {"section-zero/other.md"}, {chk: "x"}); ok += 1        # orphan checker refused
+    assert validate([chk], set(), {chk: "x"}) == []; ok += 1                      # empty-tree preflight shape, push-time binds
+    assert validate([chk, pipe], set(), {chk: "x", pipe: "import newthing_check\n"}) == []; ok += 1  # py consumer ok
+    assert validate([chk, typ], set(), {chk: "x", typ: "check: python3 plans/core/jobs/newthing_check.py\n"}) == []; ok += 1  # type check consumer ok
+    assert validate([chk, note20], {"section-zero/other.md"}, {chk: "x", note20: "found: newthing_check.py\ndid: plans/core/jobs/newthing_check.py\n"}); ok += 1  # note prose is not a consumer
+    assert validate([chk], {chk}, {chk: "x"}) == []; ok += 1                      # existing checker edit exempt
+    assert validate([chk], None, {chk: "x"}); ok += 1                             # no tree unproven refused
+    print(f"batch_gate selftest {ok}/140 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
@@ -949,7 +1011,7 @@ def main(argv):
         except Exception as e: print(f"usage: bad tree file: {e}", file=sys.stderr); return 2
     contents = {}
     for path, local in files.items():
-        if LANE_RESP_RX.search(path) or LANE_TLDR_RX.search(path) or INSTANCE_RX.search(path) or CLAIM_RX.search(path) or SUBMIT_RX.search(path) or path.endswith("plans/hq/HQ.json") or path.endswith("plans/plan/PIPELINE.md") or WORKCLAIM_RX.search(path) or NOTE_RX.search(path) or REGISTRY_RX.search(path) or any(path.endswith(s) for s in SINGLETONS):
+        if LANE_RESP_RX.search(path) or LANE_TLDR_RX.search(path) or INSTANCE_RX.search(path) or CLAIM_RX.search(path) or SUBMIT_RX.search(path) or path.endswith("plans/hq/HQ.json") or path.endswith("plans/plan/PIPELINE.md") or WORKCLAIM_RX.search(path) or NOTE_RX.search(path) or REGISTRY_RX.search(path) or CHECKER_RX.search(path) or path.endswith(".py") or ("/job_types/" in path and path.endswith(".md")) or any(path.endswith(s) for s in SINGLETONS):
             try: contents[path] = open(local, encoding="utf-8", errors="replace").read()
             except Exception: pass  # missing content -> refused unproven in validate
             # paired TLDR: in manifest, else beside the resp local file
