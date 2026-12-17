@@ -1,0 +1,13 @@
+session_id: fwd0906-5267038aa6754c5591c5a7ccddab4a66
+RUN read skill multi_agent_video_studio exit 0
+RUN sync fresh head 1a8f8b39a48faab37d469f782f7067b70085fad5, 38868 tree entries truncated False, sync set present at head, OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15, lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN diff-first targeted fetch 6 priority blobs under fetch_gate exit 0; previous 20261217-0854 resp absent at head (stamp landed), debt 0854 + TEST R2/R4 + lane_tldr xreview x3 exit 0
+RUN lane_wake.py --lane Forward --worker Forward-0906 --side noema --claim exit 0 REVIEW OPS-LANE-RESPOND-noema-R5 fallback reassigned
+RUN materialize pair vs head tree, fetch team_post 1 blob exit 0; resp session log derived TEST-OPS-LANE-WAKEUP-noema-R1-resp.session.log present
+RUN jobs.py run-checks OPS-LANE-RESPOND-noema-R5 --live exit 1 CHECKS FAIL; pinned run-checks exit 1 CHECKS FAIL
+RUN sub-checks lane-pair exit 0, lesson_exit exit 0, side_review exit 0, resp_bind exit 1 (asks.jsonl sync gap + hq_pointer absent)
+RUN fetch plans/hq/asks.jsonl from head tree exit 0; resp_bind rerun exit 1 only hq_pointer execute-lane-20261217-0548-respond-r5-accept-b not in HQ.json
+BLOCKED deliverable check exit 1 at fresh head: hq_pointer absent from HQ.json (2769 messages, id+stem absent), accept cannot seal
+DECIDE verdict evidence NO for responder fallback stamp once; worker stamps nothing
+DECIDE resp-debt escalation-only per v15, pick not blocked
+SKIP mint/claim/team/HQ/inbox/dashboard/voice/self-review (worker layer)
