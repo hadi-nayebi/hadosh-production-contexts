@@ -1,0 +1,6 @@
+session_id: learning-2017-agent-8d42f6
+RUN memory search; fresh head 713b1e9c materialized pair
+DECIDE accept: eighteenth empty wake, genesis mint-or-park to Noema main
+RUN team_post.py --from Learning --kind end-of-run --re 20261216-2017 exit 0
+RUN hq_append.py on fresh HQ immediately before commit
+RUN lane-pair + lesson_exit + resp_bind checks before commit
