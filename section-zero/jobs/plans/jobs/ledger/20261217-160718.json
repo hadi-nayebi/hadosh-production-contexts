@@ -1,0 +1,41 @@
+[
+ {
+  "job_id": "S1MINT-1606c",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R11.md",
+   "job_instances/OPS-LANE-RESPOND-ravi-R11.md",
+   "job_instances/PDF-APPLY-U11-noema-R6.md",
+   "job_instances/PDF-APPLY-U11-ravi-R6.md",
+   "job_instances/UNIT-PDF-U6-noema-R2.md",
+   "job_instances/UNIT-PDF-U6-ravi-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 1224,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "S1 owed copies minted clean pairs pass1: OPS-LANE-RESPOND R11 (Execute R3-R report), PDF-APPLY U11 R6 HELD on STAMP80 R6 item1, UNIT-PDF U6 R2 v11 side-named; audit clean twice all six, pass2 Noema only; RAISE10 no mint (U6 at 79 cap, U8 no V44 score/DONE legibility, U11-U14 consolidation item ids null)",
+  "enqueued_at": 1797541595.3838363
+ },
+ {
+  "job_id": "SWEEP-1607",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261217-1604__testb__1604.md",
+   "plan/calibration/C173/verdict-PDF-ASSEMBLE.json",
+   "plan/calibration/C173/verdict-PDF-SEG-DRAFT.json",
+   "plan/calibration/C173/verdict-PDF-SEG-IMAGE.json"
+  ],
+  "deletes": [],
+  "lines_added": 73,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

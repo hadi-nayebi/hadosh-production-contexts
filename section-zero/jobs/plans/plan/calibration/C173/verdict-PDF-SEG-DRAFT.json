@@ -1,0 +1,26 @@
+{
+ "type": "PDF-SEG-DRAFT",
+ "deterministic": "no deterministic calibration round yet",
+ "release_ready": false,
+ "existing_cal_instances": [
+  {
+   "iid": "PDF-SEG-DRAFT-U4S1-noema-CAL",
+   "side": "noema",
+   "lifecycle": "DONE",
+   "type_version": 18
+  },
+  {
+   "iid": "PDF-SEG-DRAFT-U4S1-ravi-CAL",
+   "side": "ravi",
+   "lifecycle": "DONE",
+   "type_version": 16
+  }
+ ],
+ "needed": "a registered deterministic scorer in cal_verdict.SCORERS for PDF-SEG-DRAFT plus one DONE calibration instance per lead side on an approved anchor, e.g. PDF-SEG-DRAFT-<approved-scope>-<side>-CAL with the anchor sha256 pinned in front matter and its type's deliverable check thresholds filled",
+ "not_ready_because": [
+  "no deterministic scorer / calibration round on approved anchors"
+ ],
+ "generated_at": "2026-12-17T21:04:58+00:00",
+ "git_head": "ba0c2c8c3bea031b6bf314a1b172d8458d345c0a",
+ "git_head_time": "2026-12-17T16:02:14-05:00"
+}
