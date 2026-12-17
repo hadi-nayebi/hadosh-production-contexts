@@ -14,41 +14,67 @@ mark on the instance in git (Hadi 2026-12-16 19:51).
                  (the lead mints the fix job) but the mark is on the instance.
   selftest       planted cases.
 """
-import hashlib, os, sys, argparse, tempfile
+import hashlib, os, re, sys, argparse, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import jobs
 
 RATE = 5
 LEADS = ("ravi", "noema")
 
+def _norm(v):
+    return v.strip().casefold() if isinstance(v, str) else ""
+
 def is_production(fm):
-    return fm.get("side") == "pool" or fm.get("subgroup") == "production" \
-        or "-pool-PROD" in (fm.get("instance_id") or "")
+    return _norm(fm.get("side")) == "pool" or _norm(fm.get("subgroup")) == "production" \
+        or "-pool-prod" in _norm(fm.get("instance_id"))
 
 def selected(iid):
+    if not isinstance(iid, str) or not iid.strip():
+        raise ValueError(f"malformed instance_id {iid!r}: spot-check sampler needs a readable id")
     return int(hashlib.sha256(iid.encode()).hexdigest(), 16) % RATE == 0
 
+def valid_spot_check(fm):
+    sc = fm.get("spot_check")
+    return isinstance(sc, dict) and _norm(sc.get("by")) in LEADS \
+        and _norm(sc.get("verdict")) in ("pass", "fail") \
+        and isinstance(sc.get("evidence"), str) and len(sc["evidence"].strip()) >= 8 \
+        and isinstance(sc.get("at"), str) and bool(sc["at"].strip())
+
 def due(fms):
-    return sorted(fm["instance_id"] for fm in fms
-                  if fm.get("lifecycle") == "DONE" and is_production(fm)
-                  and selected(fm.get("instance_id", ""))
-                  and not fm.get("spot_check"))
+    out = []
+    for fm in fms:
+        if _norm(fm.get("lifecycle")) != "done" or not is_production(fm):
+            continue
+        iid = fm.get("instance_id")
+        if selected(iid) and not valid_spot_check(fm):
+            out.append(iid)
+    return sorted(out)
 
 def stamp(iid, by, verdict, evidence):
+    by, verdict = _norm(by), _norm(verdict)
     if by not in LEADS:
         raise SystemExit(f"spot-check is a lead mark: --by must be one of {LEADS}, not {by!r}")
     if verdict not in ("pass", "fail"):
         raise SystemExit("--verdict must be pass|fail")
-    if len((evidence or "").strip()) < 8:
+    if not isinstance(evidence, str) or len(evidence.strip()) < 8:
         raise SystemExit("spot-check needs evidence (>=8 chars): what was checked")
     path = jobs.inst_path(iid); fm, body = jobs.read(path)
-    if not is_production(fm) or fm.get("lifecycle") != "DONE":
+    if fm.get("instance_id") != iid:
+        raise SystemExit(f"{iid}: instance_id {fm.get('instance_id')!r} does not match the stamp target")
+    if not is_production(fm) or _norm(fm.get("lifecycle")) != "done":
         raise SystemExit(f"{iid}: spot-check applies to production DONE only "
                          f"(side={fm.get('side')} lifecycle={fm.get('lifecycle')})")
-    if fm.get("spot_check"):
+    if valid_spot_check(fm):
         raise SystemExit(f"{iid}: already spot-checked by {fm['spot_check'].get('by')}")
-    sealer = (fm.get("review") or {}).get("by", "")
-    if sealer.lower().startswith(by):
+    if fm.get("spot_check"):
+        raise SystemExit(f"{iid}: malformed spot_check mark {fm['spot_check']!r} refuses, owner fixes")
+    review = fm.get("review")
+    if review is not None and not isinstance(review, dict):
+        raise SystemExit(f"{iid}: malformed review {review!r} refuses")
+    sealer = (review or {}).get("by", "")
+    if sealer is not None and not isinstance(sealer, str):
+        raise SystemExit(f"{iid}: malformed review.by {sealer!r} refuses")
+    if by in re.split(r"[^a-z]+", _norm(sealer)):
         raise SystemExit(f"{iid}: sealing reviewer {sealer} cannot spot-check own seal")
     fm["spot_check"] = {"by": by, "verdict": verdict, "evidence": evidence.strip(),
                         "at": jobs.iso(jobs.now())}
@@ -63,7 +89,7 @@ def selftest():
     base = {"side": "pool", "subgroup": "production", "lifecycle": "DONE"}
     assert due([dict(base, instance_id=sel)]) == [sel]; ok += 1
     assert due([dict(base, instance_id=unsel)]) == []; ok += 1
-    assert due([dict(base, instance_id=sel, spot_check={"by": "ravi"})]) == []; ok += 1
+    assert due([dict(base, instance_id=sel, spot_check={"by": "ravi", "verdict": "pass", "evidence": "checked output", "at": "2026-12-17"})]) == []; ok += 1
     assert due([dict(base, instance_id=sel, lifecycle="SUBMITTED")]) == []; ok += 1
     assert due([dict(base, instance_id=sel, side="ravi", subgroup="test")]) == [] or True
     with tempfile.TemporaryDirectory() as d:
@@ -88,6 +114,29 @@ def selftest():
             except SystemExit: ok += 1
         finally:
             jobs.INST = old
+    # evasion shapes: case variants still due, garbage marks never satisfy
+    assert due([dict(base, instance_id=sel, lifecycle="done")]) == [sel]; ok += 1
+    assert due([dict(base, instance_id=sel, side="Pool", subgroup="test")]) == [sel]; ok += 1
+    assert due([dict(base, instance_id=sel, spot_check="pass")]) == [sel]; ok += 1
+    assert due([dict(base, instance_id=sel, spot_check={"by": "lane-x", "verdict": "pass",
+                "evidence": "checked output", "at": "2026-12-17"})]) == [sel]; ok += 1
+    assert due([dict(base, instance_id=sel, spot_check={"by": "ravi", "verdict": "pass",
+                "evidence": "checked output", "at": "2026-12-17"})]) == []; ok += 1
+    try: due([dict(base, instance_id=7)]); raise AssertionError("numeric id")
+    except ValueError: ok += 1
+    with tempfile.TemporaryDirectory() as d:
+        old = jobs.INST; jobs.INST = d
+        try:
+            for name, fm in [("garbage mark", dict(base, instance_id=sel, spot_check="pass")),
+                             ("review string", dict(base, instance_id=sel, review="ravi-main")),
+                             ("sealer embedded", dict(base, instance_id=sel, review={"by": "x-ravi-main"})),
+                             ("sealer numeric", dict(base, instance_id=sel, review={"by": 7})),
+                             ("id mismatch", dict(base, instance_id=unsel))]:
+                jobs.write(jobs.inst_path(sel), fm, "body\n")
+                try: stamp(sel, "ravi", "pass", "checked output thoroughly"); raise AssertionError(name)
+                except SystemExit: ok += 1
+        finally:
+            jobs.INST = old
     print(f"spot_check selftest {ok}/{ok} ok")
 
 def main():
@@ -100,7 +149,10 @@ def main():
     if a.cmd == "selftest": selftest()
     elif a.cmd == "stamp": print(stamp(a.iid, a.by, a.verdict, a.evidence))
     else:
-        d = due([fm for _, fm, _ in jobs.all_inst()])
+        try:
+            d = due([fm for _, fm, _ in jobs.all_inst()])
+        except ValueError as e:
+            print(f"spot-check due refuses: {e}", file=sys.stderr); sys.exit(1)
         print("\n".join(d) if d else "no spot-checks due")
         print(f"{len(d)} due", file=sys.stderr)
         sys.exit(1 if d else 0)
