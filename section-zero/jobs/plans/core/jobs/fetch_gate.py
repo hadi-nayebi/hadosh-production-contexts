@@ -17,9 +17,10 @@ raises FetchRefused. An override must name its reason (e.g. catch-up
 after a rate-limit freeze); a bare override refuses, so the reason
 lands in the wake note instead of being silently waved through.
 """
-import sys
+import re, sys
 
 DEFAULT_LIMIT = 50
+_INT = re.compile(r"-?[0-9]+\Z")
 
 
 class FetchRefused(Exception):
@@ -29,11 +30,14 @@ class FetchRefused(Exception):
 def assert_fetch_count(count, limit=DEFAULT_LIMIT, allow_large=None):
     if not isinstance(count, int) or isinstance(count, bool) or count < 0:
         raise FetchRefused(f"bad fetch count {count!r}")
-    if not isinstance(limit, int) or limit <= 0:
+    if not isinstance(limit, int) or isinstance(limit, bool) or limit <= 0:
         raise FetchRefused(f"bad fetch limit {limit!r}")
     if count < limit:
         return count
-    if allow_large and str(allow_large).strip():
+    # objquest125 plant: a non-string allow_large (123, object()) passed
+    # as a "named" reason via str(); a reason is text or it is nothing.
+    if isinstance(allow_large, str) and allow_large.strip() \
+            and not allow_large.strip().startswith("--"):
         return count
     raise FetchRefused(
         f"fetch count {count} >= limit {limit}: stop before fetching; "
@@ -57,6 +61,9 @@ def selftest():
         (-1, 50, None, False),
         (10, 0, None, False),
         (10, 50, None, True),
+        (0, True, None, False),        # bool limit is not a limit
+        (6143, 50, 123, False),        # non-string reason names nothing
+        (6143, 50, "--limit", False),  # a flag is not a named reason
     ]
     ok = 0
     for count, limit, allow, want in cases:
@@ -75,19 +82,24 @@ def main(argv):
     if argv == ["--selftest"]:
         return selftest()
     if len(argv) >= 2 and argv[0] == "check":
-        try:
-            count = int(argv[1])
-        except ValueError:
+        # objquest125 plants: int() accepted "1_0"; a repeated --limit
+        # silently last-won, so `--limit 50 --limit 999999` raised the cap
+        # the first flag named. Strict digits, each flag at most once.
+        if not _INT.match(argv[1]):
             print(f"bad count {argv[1]!r}", file=sys.stderr)
             return 2
-        limit, allow, rest = DEFAULT_LIMIT, None, argv[2:]
+        count = int(argv[1])
+        limit, allow, rest, seen = DEFAULT_LIMIT, None, argv[2:], set()
         while rest:
+            if rest[0] in seen:
+                print(f"duplicate flag {rest[0]}", file=sys.stderr)
+                return 2
+            seen.add(rest[0])
             if rest[0] == "--limit" and len(rest) > 1:
-                try:
-                    limit = int(rest[1])
-                except ValueError:
+                if not _INT.match(rest[1]):
                     print(f"bad limit {rest[1]!r}", file=sys.stderr)
                     return 2
+                limit = int(rest[1])
                 rest = rest[2:]
             elif rest[0] == "--allow-large" and len(rest) > 1:
                 allow, rest = rest[1], rest[2:]
