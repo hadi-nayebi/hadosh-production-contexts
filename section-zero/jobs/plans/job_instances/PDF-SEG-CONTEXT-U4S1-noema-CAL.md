@@ -72,7 +72,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U4S1-noema-CAL
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-SEG-CONTEXT context pack unit-04 S1 (beats B036 B037) from the approved-page segmentation; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production): expected output
   is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed captions under
@@ -135,11 +135,20 @@ history:
 - 2026-12-17T08:31:40+00:00 CLAIMABLE->CLAIMED by Execute-0325
 - 2026-12-17T08:33:21+00:00 CLAIMED->RUNNING
 - 2026-12-17T08:33:21+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U4S1-noema-CAL/context_pack.md
+- 2026-12-17T08:37:15+00:00 SUBMITTED->IN_REVIEW by ravi-Context-agent
+- 2026-12-17T08:37:15+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T08:51:40+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 killed_count: 1
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U4S1-noema-CAL/context_pack.md
+reviewed_at: '2026-12-17T08:37:15+00:00'
+review_wait_minutes: 3.9
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: checks 2/2 context pack B036 B037 P1-P4 Context 0335
+  at: '2026-12-17T08:37:15+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
