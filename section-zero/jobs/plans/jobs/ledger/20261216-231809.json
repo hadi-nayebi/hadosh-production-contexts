@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-2317a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1410.lock",
+   "hq/inbox_ravi/r-1410.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 2317 n-2362/2363 answered stars40",
+  "enqueued_at": 1797481043.25717
+ },
+ {
+  "job_id": "TLDR-B2316",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261216-2316.md",
+   "hq/lane_wakeup/TestB/20261216-2316.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2316 wakeup picked none exit4",
+  "enqueued_at": 1797481078.6554544
+ },
+ {
+  "job_id": "SWEEP-2318",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1407.md",
+   "hq/lane_wakeup/Production/20261216-2314-resp.md",
+   "hq/team_ravi/production-20261216-2315__production__2315.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
