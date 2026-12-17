@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-noema-R18
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY star-farm round R18 unit-12 at current type version, noema side: judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf (sha256 a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd,
   real owed production input; this round''s unit differs from the previous round''s). Per-panel verdicts at the V43 pin (min_caption_px 9 normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE
@@ -279,12 +279,24 @@ history:
 - 2026-12-17T21:44:01.223825+00:00 KILLED->CLAIMABLE reactivated remint broken pair (kill-scan r-1985; same input, attempts 0->1, claim fields cleared, lanes claim oldest ready)
 - 2026-12-17T22:27:27+00:00 CLAIMABLE->CLAIMED by noema-pipeline-exec1752 (oldest priority-1 reactivated star-pair copy, ravi copy DONE, reader not in chain_makers)
 - 2026-12-17T22:27:27+00:00 CLAIMED->SUBMITTED output checklist.json (16/16 pass V43 caption_px 8.06 render400 PatrickHand-Regular, renders 1-5 landed, submit fail_count 0 verdict pass)
+- 2026-12-17T22:36:26+00:00 review-claim by ravi-approve2 expires 2026-12-17T23:06:26+00:00
+- 2026-12-17T22:36:46+00:00 SUBMITTED->IN_REVIEW by ravi-approve2
+- 2026-12-17T22:36:46+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T22:47:27+00:00'
 seal_output: checklist.json
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 killed_count: 1
+reviewed_at: '2026-12-17T22:36:46+00:00'
+review_wait_minutes: 9.3
+review:
+  by: ravi-approve2
+  verdict: 'yes'
+  evidence: 'cross-review ravi-approve2 (not maker Context-0438, not input producer): checklist 16/16 panels pass V43 caption_px 8.06, pdf_sha a3ccfc77 = sha256 of pinned REG5 unit-12.pdf verified, pdffonts
+    sole PatrickHand-Regular embedded, submit fail_count 0 verdict pass; run-checks checklist/pdf_binding/font_binding/hq_note exit 0; render_width/render_set fail locally only because render-1..5.png binary
+    sync lag — all 5 present in fresh git d9a79ff84, PNG width 400 each verified from git blobs'
+  at: '2026-12-17T22:36:46+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

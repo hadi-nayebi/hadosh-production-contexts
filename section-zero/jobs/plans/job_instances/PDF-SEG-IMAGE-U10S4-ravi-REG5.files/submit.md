@@ -1,0 +1,5 @@
+instance: PDF-SEG-IMAGE-U10S4-ravi-REG5
+result: S4 one partly-filled page (3 panels P16-P18 on 4-per-page grid, no stretch), P16 silent (draft balloons []), P17 2 balloons, P18 1 balloon, lettering verbatim from draft with bold keyword only, axis_labels [] all panels exactly as draft; panel_images sha-bound to prompt_file and image bytes, both in provenance records; plates viewed: P16 boat among parallel blue arrows diagonal, P17 winding glowing-step route behind boat, P18 straight bright line through glass steps to boat - one dark boat/route family, subjects centre/diagonal, top zone dark so top balloons cover no subject; overlays registered in pages.json only, never baked into plates, no halo/background carried; arrangement pass, cohesion pass within segment (photoreal cinematic plate family is upstream PANEL-IMAGE style, noted for reviewer, A-457 class); composition is plate-owned.
+overlay: P17 sha256 dc83c6af36ee5f816329701b17fdac658caed8fcfd0867cbd98bdcc957cc5063
+overlay: P17 sha256 7365a81e5a7b444360cfd3eac16d84062fa36d0c2b50898d5b3b42b62e3ee67d
+overlay: P18 sha256 87cc1767941f3a3f3ba44218dd097f472c70ff43180bdf1b277eca304a148404

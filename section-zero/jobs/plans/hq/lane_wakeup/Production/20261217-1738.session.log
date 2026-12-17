@@ -1,0 +1,18 @@
+session_id: prod-worker-1738-1797547118
+17:37:41 step 1 RUN read OPS-LANE-WAKEUP v15 + git fetch muse/sz-jobs + plans AGENTS
+17:37:41 step 1 EXIT 0 FETCH_HEAD 0d88a7bbf
+17:38:19 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr + read prev 1731 TLDR/resp
+17:38:19 step 2 EXIT 0 seen ok, 27 REPEATED + A-480 open, lens production, prev resp exists
+17:38:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1738 --side ravi --run-kind production --claim
+17:38:39 step 3 EXIT 0 CLAIMED PDF-SEG-IMAGE-U10S4-ravi-REG5 v12, CLAIM-Production-1738 queued, no review/xrev/pass2 offered
+17:39:00 step 4 RUN read instructions file + instance fm + draft.json + provenance + history files + pin check 9 sources
+17:39:00 step 4 EXIT 0 pins 9/9 match, P16 silent, P17 2 balloons, P18 1, axis [] all
+17:40:00 step 5 RUN view P16 P17 P18 plates
+17:40:00 step 5 EXIT 0 one dark boat/route family, subjects centre/diagonal, top dark, no text
+17:40:00 DECIDE one partly-filled page 3/4, bold keyword only, overlays in pages.json with sha in submit, silent [P16]
+17:40:30 step 6 RUN write pages.json + submit.md (sha-bound panel_images)
+17:40:30 step 6 EXIT 0 written
+17:41:00 step 7 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-IMAGE-U10S4-ravi-REG5
+17:41:00 step 7 EXIT 0 checks 4/4 green
+17:41:05 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U10S4-ravi-REG5 --output plans/job_instances/PDF-SEG-IMAGE-U10S4-ravi-REG5/pages.json
+17:41:08 step 8 EXIT 0 SUBMITTED, ENG-seal-17410613 queued

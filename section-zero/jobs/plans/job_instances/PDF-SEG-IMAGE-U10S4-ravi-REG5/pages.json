@@ -1,0 +1,72 @@
+{
+  "segment": "S4",
+  "panel_ids": [
+    "P16",
+    "P17",
+    "P18"
+  ],
+  "panel_count": 3,
+  "panel_images": [
+    {
+      "panel_id": "P16",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S4P16-ravi-PROD/P16.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S4P16-ravi-PROD/P16.provenance.txt",
+      "prompt_sha": "5a8228a1b2a80b92982268fdbd9f983a550595f7c75eb985fa3ec4d9bdae82ac",
+      "image_sha": "6047dac569e721e8935ab935b65a90fa45e912075f92f0e6b47df7caeecb32e3"
+    },
+    {
+      "panel_id": "P17",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S4P17-ravi-PROD/P17.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S4P17-ravi-PROD/P17.provenance.txt",
+      "prompt_sha": "01ffd8d66f273c4de9daea2788651d616885b9acb7c4ef0362114225b5db70e4",
+      "image_sha": "dc54f8f464b0ef103fd458f36054a55c1f27f2bbc28fdb157bf1a46e26af4a73"
+    },
+    {
+      "panel_id": "P18",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S4P18-ravi-PROD/P18.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U10S4P18-ravi-PROD/P18.provenance.txt",
+      "prompt_sha": "bfbc3af33c09411dc6d0fe923ebf82b9f66f457bd7982f155f1cfa0baf8db913",
+      "image_sha": "159ade5d4642a1e9b663bc371045a9b9ebe1844de974ef51318150c167f12934"
+    }
+  ],
+  "silent_panel_ids": [
+    "P16"
+  ],
+  "pages": [
+    {
+      "panel_ids": [
+        "P16",
+        "P17",
+        "P18"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P17",
+          "lettering": "As we step back from the **center**,"
+        },
+        {
+          "panel_id": "P17",
+          "lettering": "the **path** we just traveled comes into view."
+        },
+        {
+          "panel_id": "P18",
+          "lettering": "Every step of that ride was **boat's direction**."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P16",
+          "labels": []
+        },
+        {
+          "panel_id": "P17",
+          "labels": []
+        },
+        {
+          "panel_id": "P18",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

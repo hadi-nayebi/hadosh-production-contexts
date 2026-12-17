@@ -1,0 +1,32 @@
+session_id: ctx-worker-20261217-1733-1797546829
+17:33:49 step 1 RUN read OPS-LANE-WAKEUP.md v15 and previous Context 1727 pair
+17:33:49 step 1 EXIT 0 type and previous pair read
+17:34:08 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+17:34:11 step 2 EXIT 0 fresh fetch
+17:34:11 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+17:34:11 step 3 EXIT 0 asks read
+17:34:17 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1733 --side ravi --claim
+17:34:38 step 4 EXIT 0 lane_wake output scratch ctx1733-lane
+17:34:46 step 5 RUN cat plans/job_instances/OPS-LANE-RESPOND-ravi-R12.md
+17:34:46 step 5 EXIT 0 instance read
+17:35:21 step 6 RUN cat Context 20261217-0332.md + session log head; ls resp; verify source pins
+17:35:21 step 6 EXIT 0 0332 pair inspected pins checked
+17:35:37 step 7 RUN git ls-tree FETCH_HEAD roots; hash-object source pins local; check critique instance + blocked own + TLDR-0332 landed search
+17:35:37 step 7 EXIT 0 pins/critique/blocked checked
+17:35:53 step 8 RUN cat prior TEST resp examples + team_post/hq_append help
+17:35:53 step 8 EXIT 0 prior resp shape read
+17:37:15 step 9 RUN team_post end-of-run re 20261217-0332; hq_append pointer respond-r12
+17:37:23 step 9 EXIT 0 team_post+hq pointer done
+17:37:51 step 10 RUN write TEST-OPS-LANE-RESPOND-ravi-R12-resp.md + 20261217-0332-resp.session.log
+17:37:51 step 10 EXIT 0 resp written
+17:38:03 step 11 RUN python3 plans/core/jobs/jobs.py run-checks OPS-LANE-RESPOND-ravi-R12
+17:38:08 step 11 EXIT 1 run-checks R12
+17:38:17 step 12 RUN fix findings routed ask ids to TLDR-owned A-99/A-47; rerun checks
+17:38:18 step 12 EXIT 0 checks rerun
+17:38:35 step 13 RUN python3 plans/core/jobs/jobs.py seal OPS-LANE-RESPOND-ravi-R12 --output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R12-resp.md
+17:38:36 step 13 EXIT 0 seal R12
+17:38:47 step 14 RUN read history files heads R7/R6/TestB1730/R2/R8/_later
+17:38:47 step 14 EXIT 0 history heads read
+17:39:35 DECIDE resp accept/pass picked-none mint fault, findings routed to TLDR-owned asks
+17:39:47 step 15 RUN python3 plans/context/jobcommit.py TLDR-1733 --files instance resp resp-log team_post HQ TLDR session-log asks --author ravi
+17:39:53 step 15 EXIT 0 jobcommit TLDR-1733
