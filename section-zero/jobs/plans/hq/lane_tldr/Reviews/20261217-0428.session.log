@@ -1,0 +1,13 @@
+session_id: reviews-0428-9f31c2
+RUN sync diff-first fetch 49/440 fetch_gate exit 0 head 92fd340d3de45c0670ccd40d5b399af22cfe10a6 syncset sha-ok
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer prev 0358 (resp missing) 0348-resp
+RUN SZ_HEAD_SHA=92fd340d lane_wake --lane Reviews --worker Reviews-0428 --side noema --claim exit 0 REVIEW fallback PDF-SEG-CONTEXT-U12S2-ravi-REG6
+DECIDE picked none (no claimable reviewer instance; fallback review, worker never stamps)
+RUN fetch context_pack+submit+partner+type blobs exit 0
+RUN deliverable check1 pdf_checks context verbatim exit 1 cite root unprovisioned only; check2 container_checks note exit 0 PASS
+RUN cite resolution API: commit 2dd80efd exists, 3 cited blobs = source pins exit 0
+RUN sample 5 claims vs transcript/segments/standards 5/5 correct; Purpose count 1; no S3+ beats
+SKIP own-side SUBMITTED PDF-ASSEMBLE-U9/U10/U14-noema-REG5 (other side cross-review)
+SKIP PDF-ASSEMBLE-U9-ravi-REG5 standards unreadable in picker sync
+BLOCKED none
+UNCLEAR none
