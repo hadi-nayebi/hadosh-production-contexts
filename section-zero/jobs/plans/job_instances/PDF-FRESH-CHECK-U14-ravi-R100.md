@@ -57,62 +57,62 @@ info_flow: review
 compartment: unit
 deliverables:
 - kind: gate
-  path: plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R7.md
-  check: python3 plans/core/jobs/pdf_fresh_check.py blind plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R7.md --instances-dir plans/job_instances --pdf plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf
-    --sha 15b6a7d802a55951e5efc62efaa7f45ab3e9ea48f203a41189abc18997bd3a32 --transcript plans/context/units/unit-13/TRANSCRIPT_LOCKED.md --transcript-sha 891091586b0b068682b802edec3de8a8dee53aabd6b800b49771fd1f278d3d3f
+  path: plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R100.md
+  check: python3 plans/core/jobs/pdf_fresh_check.py blind plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R100.md --instances-dir plans/job_instances --pdf plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf
+    --sha bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2 --transcript plans/context/units/unit-14/TRANSCRIPT_LOCKED.md --transcript-sha 4036b1c277339a77966eef5d54d2bd2ce8378996784dbf81c3c86fea321c5b10
     --video-json plans/context/STANDARDS.draft.json --video-json-sha cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d
 - kind: file
-  path: plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R7/fresh_check_15b6a7d802a55951e5efc62efaa7f45ab3e9ea48f203a41189abc18997bd3a32.md
-  check: python3 plans/core/jobs/pdf_fresh_check.py report plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R7/fresh_check_15b6a7d802a55951e5efc62efaa7f45ab3e9ea48f203a41189abc18997bd3a32.md --pdf plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf
-    --standards plans/context/STANDARDS.draft.json --panels plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json --panels-sha a9bef04f76b6afeb7481178ceaac32df51101e1f91b7d731fd876a62670dc4b5 --panel-map
-    plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/panel_map.json --panel-map-sha 8b1d8d7984afd9aa762ea8c43018db0a0835a0b7a7f0d699ef710e7238a5c98f --assemble-record plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/record.txt
-    --assemble-record-sha 447bc8952db761aa2255bf9d116b6884b1db4f1f5012f21fd6305709fc2e9ce3
+  path: plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R100/fresh_check_bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2.md
+  check: python3 plans/core/jobs/pdf_fresh_check.py report plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R100/fresh_check_bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2.md --pdf plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf
+    --standards plans/context/STANDARDS.draft.json --panels plans/job_instances/PDF-SEGMENT-U14-ravi-PROD/segments.json --panels-sha f24a162d158ea988c9c42e3fe2d9ed599eb70c9f26c2fa32f6ba809441552c26 --panel-map
+    plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/panel_map.json --panel-map-sha 489cf07b26b0b4c1144059784a32557c4e4c7a964c7588d7bc5de22e33411eef --assemble-record plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/record.txt
+    --assemble-record-sha 44276e2922c42f86b63f655e154aa81b158c6a2ef937bf40905ade9029a95264
 - kind: file
-  path: plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R7/fresh_status_15b6a7d802a55951e5efc62efaa7f45ab3e9ea48f203a41189abc18997bd3a32.json
-  check: python3 plans/core/jobs/pdf_fresh_check.py status plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R7/fresh_status_15b6a7d802a55951e5efc62efaa7f45ab3e9ea48f203a41189abc18997bd3a32.json --pdf plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf
-    --report plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R7/fresh_check_15b6a7d802a55951e5efc62efaa7f45ab3e9ea48f203a41189abc18997bd3a32.md --standards plans/context/STANDARDS.draft.json --panels plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json
-    --panels-sha a9bef04f76b6afeb7481178ceaac32df51101e1f91b7d731fd876a62670dc4b5 --panel-map plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/panel_map.json --panel-map-sha 8b1d8d7984afd9aa762ea8c43018db0a0835a0b7a7f0d699ef710e7238a5c98f
-    --assemble-record plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/record.txt --assemble-record-sha 447bc8952db761aa2255bf9d116b6884b1db4f1f5012f21fd6305709fc2e9ce3
+  path: plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R100/fresh_status_bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2.json
+  check: python3 plans/core/jobs/pdf_fresh_check.py status plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R100/fresh_status_bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2.json --pdf plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf
+    --report plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R100/fresh_check_bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2.md --standards plans/context/STANDARDS.draft.json --panels plans/job_instances/PDF-SEGMENT-U14-ravi-PROD/segments.json
+    --panels-sha f24a162d158ea988c9c42e3fe2d9ed599eb70c9f26c2fa32f6ba809441552c26 --panel-map plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/panel_map.json --panel-map-sha 489cf07b26b0b4c1144059784a32557c4e4c7a964c7588d7bc5de22e33411eef
+    --assemble-record plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/record.txt --assemble-record-sha 44276e2922c42f86b63f655e154aa81b158c6a2ef937bf40905ade9029a95264
 - kind: hq_note
-  path: plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R7.files/submit.md
-  check: python3 plans/core/jobs/pdf_fresh_check.py note plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R7.files/submit.md --instance PDF-FRESH-CHECK-U13-ravi-R7 --status plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R7/fresh_status_15b6a7d802a55951e5efc62efaa7f45ab3e9ea48f203a41189abc18997bd3a32.json
+  path: plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R100.files/submit.md
+  check: python3 plans/core/jobs/pdf_fresh_check.py note plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R100.files/submit.md --instance PDF-FRESH-CHECK-U14-ravi-R100 --status plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R100/fresh_status_bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2.json
 hadi_verdict: false
 git_schema: {}
 written_by: Ravi
 reviewed_by: ''
-instance_id: PDF-FRESH-CHECK-U13-ravi-R7
+instance_id: PDF-FRESH-CHECK-U14-ravi-R100
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: PENDING
 held_on: ''
-objective: 'PDF-FRESH-CHECK v11 round 7, real owed work: unit-13 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf (sha256 15b6a7d802a55951e5efc62efaa7f45ab3e9ea48f203a41189abc18997bd3a32)
-  has no fresh check yet (its production fresh check PDF-FRESH-CHECK-U13-pool-PROD is HELD until this type graduates) and needs one before pdfscore can score unit-13 toward the 80 gate; independently score
-  it against transcript/visual/structure standards. Same input both sides; different PDF sha from R6 (noema-side assembly a2f7ce63). Hadi 2026-12-16 23:41: test output is NOT accepted into production (accept_output
-  false); judged only to learn if the template is good, the owed fresh check is minted as production after graduation. Queued PDFFOCUS: mint-on-claim consumes only when graduation-cap room opens (a round
-  resolves without a star); if R5+R6 earn stars 4+5 this fill never mints.'
+objective: 'PDF-FRESH-CHECK star-farm round R100 v12, ravi side, real owed work: independently score the current V44 unit-14 assembled PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf (sha256
+  bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2, PatrickHand-only per pdffonts) against transcript and standards; no fresh_status exists for this sha (every earlier U14 round on it was
+  deleted unrun at 14:56). Aspect: the closing unit - judge the final recall/landing of the arc (carry-in from unit-13, last-page close) as well as every standard; unit-14 has one neighbour only. chain_makers
+  = every claimed_by of unit-14 ASSEMBLE/RAISE10/APPLY producers (registry-complete). Same input both sides. accept_output false.'
 source:
-- plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf @15b6a7d802a55951e5efc62efaa7f45ab3e9ea48f203a41189abc18997bd3a32
-- plans/context/units/unit-13/TRANSCRIPT_LOCKED.md @891091586b0b068682b802edec3de8a8dee53aabd6b800b49771fd1f278d3d3f
+- plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf @bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2
+- plans/context/units/unit-14/TRANSCRIPT_LOCKED.md @4036b1c277339a77966eef5d54d2bd2ce8378996784dbf81c3c86fea321c5b10
 - plans/context/STANDARDS.draft.json @cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d
 scope:
   video: section-zero
-  unit: unit-13
+  unit: unit-14
   segment: ''
   scene: ''
   beat: ''
 target_files:
-- plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R7/fresh_check_15b6a7d802a55951e5efc62efaa7f45ab3e9ea48f203a41189abc18997bd3a32.md
-- plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R7/fresh_status_15b6a7d802a55951e5efc62efaa7f45ab3e9ea48f203a41189abc18997bd3a32.json
-- plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R7.files/submit.md
+- plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R100/fresh_check_bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2.md
+- plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R100/fresh_status_bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2.json
+- plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R100.files/submit.md
 target_paths: []
 may_create_paths:
-- plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R7/fresh_check_15b6a7d802a55951e5efc62efaa7f45ab3e9ea48f203a41189abc18997bd3a32.md
-- plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R7/fresh_status_15b6a7d802a55951e5efc62efaa7f45ab3e9ea48f203a41189abc18997bd3a32.json
-depends_on_instances: []
+- plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R100/fresh_check_bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2.md
+- plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R100/fresh_status_bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2.json
+depends_on_instances:
+- PDF-ASSEMBLE-U14-ravi-REG5
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: TestB.sf5-1436
-claimed_at: '2026-12-17T19:42:28+00:00'
+claimed_by: ''
+claimed_at: ''
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -121,51 +121,42 @@ own_minutes: ''
 attempts: 0
 side: ravi
 run_kind: test
-priority: 2
+priority: 1
 lead_inbox: inbox_ravi
-unit: unit-13
-unit_dir: plans/context/units/unit-13
-pdf: plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf
-sha: 15b6a7d802a55951e5efc62efaa7f45ab3e9ea48f203a41189abc18997bd3a32
-transcript: plans/context/units/unit-13/TRANSCRIPT_LOCKED.md
-transcript_sha: 891091586b0b068682b802edec3de8a8dee53aabd6b800b49771fd1f278d3d3f
+accept_output: false
+hadi_exception: 'Hadi 2026-12-17 14:52 EST main chat: flawed minted rounds deleted and reminted from scratch under the new conditions (V44 PatrickHand input only, distinct input per round, exact producer
+  dependencies, minted_by real minter); renews Hadi 12:48/13:06 100 shared PDF-chain test jobs'
+unit: unit-14
+unit_dir: plans/context/units/unit-14
+pdf: plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf
+sha: bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2
+transcript: plans/context/units/unit-14/TRANSCRIPT_LOCKED.md
+transcript_sha: 4036b1c277339a77966eef5d54d2bd2ce8378996784dbf81c3c86fea321c5b10
 video_json: plans/context/STANDARDS.draft.json
 video_json_sha: cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d
-panel_list: plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json
-segments_sha: a9bef04f76b6afeb7481178ceaac32df51101e1f91b7d731fd876a62670dc4b5
-panel_map: plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/panel_map.json
-panel_map_sha: 8b1d8d7984afd9aa762ea8c43018db0a0835a0b7a7f0d699ef710e7238a5c98f
-assemble_record: plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/record.txt
-assemble_record_sha: 447bc8952db761aa2255bf9d116b6884b1db4f1f5012f21fd6305709fc2e9ce3
+panel_list: plans/job_instances/PDF-SEGMENT-U14-ravi-PROD/segments.json
+segments_sha: f24a162d158ea988c9c42e3fe2d9ed599eb70c9f26c2fa32f6ba809441552c26
+panel_map: plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/panel_map.json
+panel_map_sha: 489cf07b26b0b4c1144059784a32557c4e4c7a964c7588d7bc5de22e33411eef
+assemble_record: plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/record.txt
+assemble_record_sha: 44276e2922c42f86b63f655e154aa81b158c6a2ef937bf40905ade9029a95264
 chain_makers:
-- Forward-1330
-- TestB-1325
-accept_output: false
-hadi_exception: 'Hadi 2026-12-17 12:51 EST direct order: mint ALL PDF star-farming jobs now, not 2-3 at a time'
-same_input_reason: 'reservoir R7 deliberate: judged PDF differs from R6 (ravi-R6 assembly 15b6a7d8 vs noema-R6 a2f7ce63); engine input identity reads source strings as empty so unit-only identity repeats'
-input_sha: 9a6f1e90d63608befb90d5024fed6bb3883959f7
+- Context-1102
+- Execute-1149
+- Execute-0416
+- Production-0441
+input_space: unit-14 whole-unit PDF bf53f85ae1bc (current V44 ASSEMBLE PDF-ASSEMBLE-U14-ravi-REG5); closing-unit recall aspect
+minted_by: ravi
+input_sha: 98a295a186e65f937e7a6d63f81f21210416d975
 critique:
 - pass: 1
-  by: mint-legfresh
-  at: '2026-12-17T18:01:48+00:00'
+  by: ravi-mintclean
+  at: '2026-12-17T20:15:59+00:00'
   verdict: clean
-  note: reservoir fill audit clean, source pins verified in tree, same input both sides
+  note: 'pass 1 (minting side, critiqued twice): mint_critique audit clean; input plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf sha256 bf53f85a V44 PatrickHand-only (pdffonts), git==local for pdf/panel_map/record/segments/transcript/standards; no fresh_status or open/DONE FRESH-CHECK on bf53f85a; input_sha identical both copies; chain_makers registry-complete (4 U14 ASSEMBLE producers, source producer last); minted_by ravi; new id R100 above every deleted U14 round; accept_output false'
   side: ravi
-- pass: 2
-  by: mint-legfresh-p2
-  at: '2026-12-17T18:01:54+00:00'
-  verdict: clean
-  note: 'second-pass cross-side audit clean (same mint stream, disclosed): identical input both copies'
-  side: noema
-minted_by: ravi
 history:
-- 2026-12-17T18:01:38+00:00 PLANNED->PENDING minted
-- 2026-12-17T18:01:55+00:00 PENDING->CLAIMABLE inputs ready
-- 2026-12-17T19:42:28+00:00 CLAIMABLE->CLAIMED by TestB.sf5-1436
-kill_at: '2026-12-17T20:02:28+00:00'
-skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
-skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
-style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+- 2026-12-17T20:14:59+00:00 PLANNED->PENDING minted
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

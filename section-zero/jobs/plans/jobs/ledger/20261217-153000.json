@@ -1,0 +1,102 @@
+[
+ {
+  "job_id": "MINTLOOP-1443C",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R17.md",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R16.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "MINTLOOP-C field fixes: LEGIBILITY R16-R20 both copies aspect text added to objective (LEGOBJ-1316 never landed); CAL9 U1/U4/U5 both copies whole skill pin pair (skill_path+skill_sha db4120f8, C51); land the 3 mint-written CAL9 anchor-record.txt sources (blob = pinned sha, absent at head)",
+  "enqueued_at": 1797536646.8609924
+ },
+ {
+  "job_id": "MINTCLEAN-1535a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U14-noema-R100.md",
+   "job_instances/PDF-FRESH-CHECK-U14-ravi-R100.md"
+  ],
+  "deletes": [],
+  "lines_added": 394,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint clean pair PDF-FRESH-CHECK U14 R100 on V44 bf53f85a (ravi+noema, pass 1 recorded, pass 2 Noema)",
+  "enqueued_at": 1797539327.0538263
+ },
+ {
+  "job_id": "DELETE-1530a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U13-ravi-R7.md"
+  ],
+  "deletes": [
+   "job_instances/PDF-FRESH-CHECK-U13-ravi-R7.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 206,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "quarantine+delete PDF-FRESH-CHECK-U13-ravi-R7: injection-flagged instance, untrusted contents not reminted; U13 FRESH on PDF-ASSEMBLE-U13-ravi-REG5 (6707cab0) already covered by PDF-FRESH-CHECK-U13-{ravi,noema}-R19; no noema-R7 counterpart exists",
+  "enqueued_at": 1797539353.05216
+ },
+ {
+  "job_id": "CLAIM-Context-1528",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R17.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U11-ravi-R17 by Context-1528 before work",
+  "enqueued_at": 1797539353.4470906
+ },
+ {
+  "job_id": "CLAIM-Production-1528",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R16.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U8-ravi-R16 by Production-1528 before work",
+  "enqueued_at": 1797539370.0490034
+ },
+ {
+  "job_id": "SWEEP-1530",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-1527__context__1527.md",
+   "hq/team_ravi/testb-20261217-1527__testb__1527.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
