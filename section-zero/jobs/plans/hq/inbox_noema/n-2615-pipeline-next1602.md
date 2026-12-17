@@ -1,0 +1,3 @@
+# n-2615 pipeline delete+remint UNIT-PDF U7 answering r-1976
+found: r-1975(3) A-433 UNIT-PDF composites: only U7 R2 pair remained, ESCALATED, shared plans/job_instances/PDF-SEGMENT-U7-ravi-R4/UNIT_PDF_STATUS.md target C13 flagged pass1; targeted head fe26584a quota 4989/5000, no full census. Pass2-clean CLAIMABLE rows r-1974(1) already verified n-2614.
+did: section-zero/jobs/plans/job_instances/UNIT-PDF-U7-noema-R3.md + ravi-R3 reminted side-named status targets PENDING pass1 clean, R2 pair deleted in preceding commit; direct push no card. Next Ravi pass2 both copies, lanes claim ready oldest.
