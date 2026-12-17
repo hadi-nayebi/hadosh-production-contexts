@@ -1,7 +1,8 @@
 # Deviation top 10 — round 8 MERGED re-rank (2026-12-16 22:45, fresh git 3825b8afe)
 
-Round 7 scored DONE 0/10. Deviation 256/425 vs 249/419 round 7: +7 deviation,
-+6 concepts, 0 closures — additions still outrunning closures (A-75, r-1300/n-2316
+Round 7 scored DONE 0/10. Deviation 261/429 (glossary recompute queueR375 2026-12-17T06:05Z: 247 PARTIAL +
+14 DESCRIBED-ONLY of 429; was 256/425 round 8, +5 deviation, +4 concepts,
+0 closures named this recompute) — additions still outrunning closures (A-75, r-1300/n-2316
 agreed defect). No new Noema list since round-3 keep-order + n-2305/n-2307 C417
 swap (applied round 7); order kept, no unilateral re-rank (Hadi 14:00). 10 agreed /
 0 contested. Cadence measured n=8 median136 floor5 ceiling1360 rerank136;

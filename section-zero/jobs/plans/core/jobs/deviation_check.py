@@ -86,6 +86,28 @@ def verdict(plans):
         errs.append(f"deviation headline top10 {th.group(1)}/{th.group(2)} != queue {qh.group(1)}/{qh.group(2)} -- two truths")
     elif int(th.group(1)) > int(th.group(2)):
         errs.append(f"deviation headline {th.group(1)}/{th.group(2)} numerator exceeds denominator")
+    # queueR375 glossary binding: headline bound to each other (objquest30)
+    # still quoted stale 256/425 after glossary moved to 429 concepts --
+    # bind to the recomputed truth: deviation = PARTIAL + DESCRIBED-ONLY
+    # over all concepts. Absent/unparseable/unknown-status glossary fails
+    # closed; a stale headline refuses naming both numbers.
+    try:
+        gloss = json.loads(open(os.path.join(plans, "plan", "glossary.json"),
+                                encoding="utf-8").read())
+        concepts = gloss["concepts"]
+        known = {"IMPLEMENTED", "PARTIAL", "DESCRIBED-ONLY", "N-A"}
+        statuses = [c.get("status") for c in concepts]
+        if not concepts or any(st not in known for st in statuses):
+            raise ValueError("empty or unknown status")
+        truth = (sum(1 for st in statuses if st in ("PARTIAL", "DESCRIBED-ONLY")),
+                 len(concepts))
+    except Exception:
+        errs.append("plan/glossary.json absent/unparseable/unknown-status -- "
+                    "deviation headline unbound to glossary truth")
+    else:
+        if th and (int(th.group(1)), int(th.group(2))) != truth:
+            errs.append(f"deviation headline {th.group(1)}/{th.group(2)} != "
+                        f"glossary recompute {truth[0]}/{truth[1]} -- stale headline")
     if errs:
         return 1, "REFUSED " + "; ".join(errs)
     return 0, (f"deviation ok: top10 {head} == queue head, queue {len(queue)}, "
@@ -96,13 +118,19 @@ def selftest():
     import tempfile
     ids = [f"C{100 + i}" for i in range(10)]
 
-    def run(rows, queue, gated=(), top_head="Deviation 249/419", q_head="deviation 249/419"):
+    def run(rows, queue, gated=(), top_head="Deviation 249/419", q_head="deviation 249/419",
+            gloss=(249, 419)):
         with tempfile.TemporaryDirectory() as td:
             os.makedirs(os.path.join(td, "plan"))
             body = top_head + "\n" + "\n".join(
                 f"| {n} | {cid} concept | both | owner | done-when | {st} |"
                 for n, cid, st in rows)
             open(os.path.join(td, "plan", "DEVIATION_TOP10.md"), "w").write(body)
+            if gloss is not None:
+                dev, tot = gloss
+                json.dump({"concepts": [{"id": f"C{i}", "status": "PARTIAL" if i < dev else "IMPLEMENTED"}
+                                       for i in range(tot)]},
+                          open(os.path.join(td, "plan", "glossary.json"), "w"))
             json.dump({"t": "2026-12-16T19:05", "source": "plant " + q_head,
                        "hadi_gated_excluded": list(gated), "queue": queue},
                       open(os.path.join(td, "plan", "deviation_queue.json"), "w"))
@@ -122,6 +150,10 @@ def selftest():
         ("headline mismatch refuse", run(honest, ids + ["C200"], q_head="deviation 253/419") == 1),
         ("headline missing refuse", run(honest, ids + ["C200"], top_head="no headline") == 1),
         ("headline over denominator refuse", run(honest, ids + ["C200"], top_head="Deviation 420/419", q_head="deviation 420/419") == 1),
+        ("stale headline vs glossary refuse", run(honest, ids + ["C200"], gloss=(261, 429)) == 1),
+        ("glossary absent refuse", run(honest, ids + ["C200"], gloss=None) == 1),
+        ("headline matches glossary pass", run(honest, ids + ["C200"], top_head="Deviation 261/429",
+                                              q_head="deviation 261/429", gloss=(261, 429)) == 0),
     ]
     bad = [n for n, ok in cases if not ok]
     print(f"deviation_check selftest {len(cases) - len(bad)}/{len(cases)}"
