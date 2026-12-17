@@ -135,6 +135,12 @@ critique:
   verdict: flagged
   note: 'pass2 TestB 1130: audit p1 C13 paired ravi-R6 shares target_files input plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md; resp outputs distinct side-named, same input_sha 46b2de65, v15 pins e4e21fd2/94df39f0/167ebc3f/51d0bd76 current, priority 10, objective identical R6; but lifecycle HELD held_on OPS-LANE-WAKEUP-ravi-R2 while objective says dep DONE runnable now and ravi copy already SUBMITTED 1125; mint/engine must drop input TLDR from target_files and release hold before CLAIMABLE; flag left, no hand-edit'
   side: ravi
+- pass: 3
+  by: Context
+  at: '2026-12-17T16:48:44+00:00'
+  verdict: flagged
+  note: 'pass3 Context 1147: audit HELD p2 C13 paired ravi-R6 shares target_files input plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md; resp outputs distinct side-named, sources 4/4 blob pins match (type e4e21fd2, lanes 94df39f0/167ebc3f, STANDARDS 51d0bd76), v15, priority 10, objective identical R6; but lifecycle HELD held_on OPS-LANE-WAKEUP-ravi-R2 while dep is DONE claimed_by TestB-0021 and objective says runnable now, partner ravi-R6 SUBMITTED with resp present, noema resp absent; mint/engine must drop input TLDR from target_files both copies and release stale hold before CLAIMABLE; flag left, no hand-edit'
+  side: ravi
 minted_by: noema
 history:
 - 2026-12-17T16:26:24+00:00 PLANNED->PENDING minted

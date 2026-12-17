@@ -2614,3 +2614,7 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T16:48:15Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T16:48:15Z"}
 {"ev": "add", "id": "A-365", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix OPS-LANE-RESPOND R6 pair: drop shared input TLDR TEST-OPS-LANE-WAKEUP-ravi-R2.md from target_files both copies and release stale HELD on noema-R6 (dep OPS-LANE-WAKEUP-ravi-R2 DONE, partner ravi-R6 SUBMITTED) so noema copy can claim", "evidence": "Context 1147 critique pass3 flagged ENG-critique-11484438, audit HELD p2 C13 shared target, sources 4/4 pins match, dep DONE TestB-0021", "concept": "C407", "ts": "2026-12-17T16:48:47Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T16:50:04Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T16:50:04Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T16:50:33Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T16:50:33Z"}

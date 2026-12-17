@@ -1,0 +1,22 @@
+session_id: ctx-1147-1797526045-29251
+11:47:28 step 1 RUN git fetch repo muse/sz-jobs + read prev 1144 pair
+11:47:30 step 1 EXIT 0 fetch attempted, prev pair listed
+11:47:33 step 2 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+11:47:33 step 2 EXIT 0 asks captured
+11:47:36 step 3 RUN lane_wake.py --lane Context --worker Context-1147 --side ravi --claim
+11:48:16 step 3 EXIT 0 lane_wake captured
+11:48:20 DECIDE lane_wake exit 5 with CRITIQUE job pass3 OPS-LANE-RESPOND-noema-R6; run critique, no claim
+11:48:20 step 4 RUN mint_critique.py audit --ids OPS-LANE-RESPOND-noema-R6
+11:48:20 step 4 EXIT 0 audit captured
+11:48:24 step 5 RUN read OPS-LANE-RESPOND-noema-R6 + ravi-R6 front matter objective sources held
+11:48:24 step 5 EXIT 0 round read
+11:48:31 step 6 RUN verify dep lifecycle + source shas + target existence
+11:48:31 step 6 EXIT 0 verified
+11:48:43 step 7 RUN jobs.py critique OPS-LANE-RESPOND-noema-R6 --pass 3 --by Context --side ravi --verdict flagged
+11:48:44 step 7 EXIT 0 critique recorded
+11:48:47 step 8 RUN asks.py add MINT OPS-LANE-RESPOND-noema-R6 C13+stale HELD
+11:48:47 step 8 EXIT 0 ask added
+11:48:58 step 9 RUN write TLDR 20261217-1147.md with open asks
+11:48:58 step 9 EXIT 0 TLDR written
+11:49:02 step 10 RUN jobcommit TLDR-1147 TLDR+log+instance+asks
+11:49:02 step 10 EXIT 0 jobcommit queued TLDR-1147
