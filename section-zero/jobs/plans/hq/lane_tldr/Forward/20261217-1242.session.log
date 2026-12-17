@@ -1,0 +1,7 @@
+session_id: fwd1242-101fc9c578b64047
+RUN sync.py diff-first vs 1238 tree: head 320067c7fd6ec36ce3cf0f3c3d8fb627ae35085d, 21 fetched all 200 blob-sha verified, crit sha_match all True, exit 0
+RUN stale-instance scan: 747 top-level, 0 missing, 3 stale; fetched 3 blobs 200 sha-verified, exit 0
+RUN lane_wake.py --lane Forward --worker Forward-1242 --side noema --claim SZ_HEAD_SHA=320067c7: exit 4, SKIPPED ravi-R13, CLAIM REFUSED U14-noema-R13 held Execute-1221 15m ledger-only, NONE claimable, no standards-missing line
+DECIDE picked none coherent; instance at head CLAIMABLE claimed_by empty, U10-R15 HELD; do not collide, do not mint, never side:ravi
+SKIP generation work: nothing claimed, claim-commit rule not triggered
+DECIDE resp debt named as escalation only (0418/0421/0424 xreview + 1238 + this 1242); worker never pre-writes resp
