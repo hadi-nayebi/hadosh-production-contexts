@@ -1,0 +1,45 @@
+session_id: testb-20261217-0357-2f085168
+03:57:46 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:57:48 step 1 EXIT 0 fresh git fetched
+03:57:53 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+03:57:53 step 2 EXIT 0 type file read
+03:58:02 step 3 RUN ls -t plans/hq/lane_wakeup/TestB/ | head -20
+03:58:02 step 3 EXIT 0 previous lane files listed
+03:58:20 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0357 --side ravi --claim
+03:58:47 step 4 EXIT 0 picker output in scratch/testb-0357-claim.txt
+03:59:16 step 5 EXIT 0 instructions file read in full (744 lines)
+03:59:16 step 6 RUN cat history files (6 listed)
+03:59:16 step 6 EXIT 0 history heads captured
+03:59:37 step 7 RUN inspect instance front matter fills and source shas
+03:59:37 step 7 EXIT 0 instance and shas inspected
+03:59:52 step 8 RUN render pdf pages + pdftotext + panel_map/segments/record + transcript
+03:59:58 step 8 EXIT 0 rendered and maps read
+04:00:16 step 9 RUN cat transcript + pdffonts + extract deliverable checks
+04:00:16 step 9 EXIT 0 transcript fonts checks read
+04:00:30 step 10 RUN blind check verbatim
+04:01:20 step 10 EXIT 1 blind check
+04:01:31 step 11 RUN python3 plans/core/jobs/jobs.py --help; seal --help
+04:01:32 step 11 EXIT 0 jobs help read
+04:01:32 DECIDE blind exit1 is mint/input fault, seal BLOCKED, do not hand-edit chain_makers, do not write fresh report that would seal fake
+04:01:49 step 12 RUN grep BLOCKED jobs.py seal logic + prior U11 blocked instance state
+04:01:49 step 12 EXIT 0 blocked seal path inspected
+04:02:41 step 13 RUN cat prior submit note example
+04:02:41 step 13 EXIT 0 note shape read
+04:03:42 step 14 RUN write fresh_check + fresh_status + submit note (BLOCKED)
+04:03:42 step 14 EXIT 0 report status note written done 0.571
+04:04:05 step 15 RUN report+status+note checks verbatim
+04:04:06 step 15 EXIT 0 report/status/note checks run (exits in output)
+04:04:19 step 16 RUN status check correct panel-map-sha + grep note tokens
+04:04:19 step 16 EXIT 0 status rerun, note token inspected
+04:04:40 step 17 RUN fix note token SUBMITTED + run all 4 deliverable checks extracted verbatim from instance
+04:05:03 step 17 EXIT 0 all checks extracted verbatim run
+04:05:12 step 18 RUN jobs.py state PDF-FRESH-CHECK-U8-ravi-R9 BLOCKED --note blind...
+04:05:13 step 18 EXIT 0 instance BLOCKED
+04:05:23 step 19 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+04:05:23 step 19 EXIT 0 asks seen open lens
+04:05:32 step 20 RUN asks.py add blind chain_makers mint fault
+04:05:32 step 20 EXIT 0 ask added
+04:06:05 step 21 RUN write TLDR plans/hq/lane_wakeup/TestB/20261217-0357.md
+04:06:05 step 21 EXIT 0 TLDR written
+04:06:17 step 22 RUN jobcommit TLDR-B0357 --files instance deliverables TLDR session asks
+04:06:17 step 22 EXIT 0 jobcommit queued TLDR-B0357

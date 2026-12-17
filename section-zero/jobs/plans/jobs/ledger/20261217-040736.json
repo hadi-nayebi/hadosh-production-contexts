@@ -1,0 +1,137 @@
+[
+ {
+  "job_id": "TLDR-0107a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided binds real producer shape (n-2380 major): presence + claimed_by side token, plants 116/116; answer n-2379/80/81 r-1486",
+  "enqueued_at": 1797487831.0290856
+ },
+ {
+  "job_id": "TLDR-0137a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided presence gate landed from local tree (n-2388/n-2389 flag verified) + r-1504 answering n-2388/n-2389",
+  "enqueued_at": 1797489273.559698
+ },
+ {
+  "job_id": "TLDR-0142a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0142: land D64 one_sided star_ledger + ledger 37 + hourly + asks + r-1510 answering n-2389",
+  "enqueued_at": 1797489775.4446046
+ },
+ {
+  "job_id": "TLDR-0144a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "land D64 one_sided star gate (n-2389 correction) + r-1513 + asks + hourly rates",
+  "enqueued_at": 1797490089.1534991
+ },
+ {
+  "job_id": "TLDR-B0357",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/PDF-FRESH-CHECK-U8-ravi-R9-submit.md",
+   "hq/lane_wakeup/TestB/20261217-0357.md",
+   "hq/lane_wakeup/TestB/20261217-0357.session.log",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R9/fresh_check_123dac0fc06f697b9e0ce845e1e0e82bae99440980862c731f2e067d94640f69.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R9/fresh_status_123dac0fc06f697b9e0ce845e1e0e82bae99440980862c731f2e067d94640f69.json"
+  ],
+  "deletes": [],
+  "lines_added": 174,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup PDF-FRESH-CHECK-U8-ravi-R9 BLOCKED blind gate done 0.571",
+  "enqueued_at": 1797498377.7209897
+ },
+ {
+  "job_id": "TLDR-P0400",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "job_instances/PDF-ASSEMBLE-U9-ravi-REG5.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0400 PDF-ASSEMBLE-U9-ravi-REG5 submitted checks 8/8",
+  "enqueued_at": 1797498389.8451443
+ },
+ {
+  "job_id": "TLDR-0404a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1611.lock",
+   "hq/inbox_ravi/r-1611.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0404: answer n-2423-2425 r-1611, hourly rates, asks",
+  "enqueued_at": 1797498397.1278427
+ },
+ {
+  "job_id": "SWEEP-0407",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1610.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

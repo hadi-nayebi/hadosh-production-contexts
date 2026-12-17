@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U9-ravi-REG5
 type_version: 14
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'V44 ASSEMBLE unit-09 (Hadi 2026-12-17 02:12-02:15 PDF push: every unit PDF within hours): assemble the whole unit from one consistent DONE ravi chain (segments_file PDF-SEGMENT-U9-ravi-R6, SEG-IMAGE
   PDF-SEG-IMAGE-U9S1-ravi-R3, PDF-SEG-IMAGE-U9S2-ravi-PROD, PDF-SEG-IMAGE-U9S3-ravi-PROD, PDF-SEG-IMAGE-U9S4-ravi-PROD, PDF-SEG-IMAGE-U9S5-ravi-PROD), caption_font PatrickHand-Regular per standard V44,
@@ -230,11 +230,21 @@ history:
 - 2026-12-17T09:01:42+00:00 CLAIMABLE->CLAIMED by Production-0400
 - 2026-12-17T09:04:41+00:00 CLAIMED->RUNNING
 - 2026-12-17T09:04:41+00:00 RUNNING->SUBMITTED output unit-09.pdf 4pp 12 panels PatrickHand-Regular embedded subset pdf_sha 6c5ca92d7633 checks 8/8 overlay-ok exit0
+- 2026-12-17T09:07:26+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 kill_at: '2026-12-17T09:21:42+00:00'
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: unit-09.pdf 4pp 12 panels PatrickHand-Regular embedded subset pdf_sha 6c5ca92d7633 checks 8/8 overlay-ok exit0
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: checks 8/8; PDF sha 6c5ca92d 4p 12 panels PatrickHand only; F4 font wording A-271
+  at: '2026-12-17T09:07:26+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-17T09:07:26+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
