@@ -1,0 +1,33 @@
+session_id: prod-worker-20261217-0400-a1
+04:00:37 step 1 RUN date; ls Production tail; cat 0355 resp head
+04:00:37 step 1 EXIT 0 stamp 0400 free, prev 0355 paired resp exists
+04:00:45 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) ; git rev-parse FETCH_HEAD
+04:00:50 step 2 EXIT 0 head 89e1e0da0, gc.log/shallow.lock repack fatal repeat A-122
+04:00:55 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+04:01:00 step 3 EXIT 0 seen, 38 open, lens allocation
+04:01:05 step 4 RUN lane_wake.py --lane Production --worker Production-0400 --side ravi --run-kind production --claim
+04:01:46 step 4 EXIT 0 CLAIMED PDF-ASSEMBLE-U9-ravi-REG5, injected type v14 skill 9cd0b787
+04:02:10 step 5 RUN read instructions file full; inspect instance front matter + history files heads
+04:02:40 step 5 EXIT 0 v14, 12 panels, 4 pages, run_kind test hadi_exception, target dir absent (A-140 class)
+04:02:45 step 6 RUN source sha verify; deps lifecycle; pages.json inspect; build_unit_pdf head
+04:03:20 step 6 EXIT 0 9/9 pins match, deps DONE, panels P1-P12, scene ids S1-S5
+04:03:25 step 7 RUN mkdir target dir; panel_map nulls; build_unit_pdf.py --instance PDF-ASSEMBLE-U9-ravi-REG5 --log scratch
+04:03:40 step 7 EXIT 0 pdf sha 6c5ca92d, glyph8594 warning (overlay path)
+04:03:45 step 8 RUN pdf_checks panel-map --emit; font_pin_check --glyphs and --overlay-ok; pdffonts; pdfinfo
+04:04:10 step 9 RUN font_pin_check --glyphs pdf --overlay-ok; render p1+p2 png scratch; pdftotext head
+04:04:40 step 9 EXIT 0 overlay-ok exit0, p1 score+scene S1-S5, p2 P1-P4 upright captions
+04:04:45 step 10 RUN write submit note; run 8 deliverable checks verbatim
+04:05:00 step 10 EXIT 0 checks 8/8 exit 0
+04:05:05 step 11 RUN jobs.py --help seal usage
+04:04:40 step 11 EXIT 0 seal usage --output
+04:04:45 step 12 RUN jobs.py seal PDF-ASSEMBLE-U9-ravi-REG5 --output ...
+04:04:50 step 12 EXIT 0 SUBMITTED own 3.0 ENG-seal-04044154 queued
+04:05:00 step 13 RUN asks.py add WORKER C316 overlay-ok wording
+04:05:10 step 13 EXIT 0 A-271
+04:05:15 step 14 RUN write TLDR 20261217-0400.md with open asks reprinted
+04:05:20 step 14 EXIT 0 TLDR written 38 open asks, 37 repeated
+04:05:25 step 15 RUN jobcommit TLDR-P0400 TLDR+log+asks.jsonl
+04:05:30 step 15 EXIT 0 queued TLDR-P0400 (see jobcommit output)
+04:05:35 step 15 EXIT 35 jobcommit refused instance not in files
+04:05:40 step 16 RUN jobcommit TLDR-P0400 with instance+pdf+record+panel_map+submit+TLDR+log+asks
+04:06:15 step 16 EXIT 0 QUEUED TLDR-P0400 8 files depth 8; session count corrected to RUN 16
