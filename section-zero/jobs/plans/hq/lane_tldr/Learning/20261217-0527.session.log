@@ -1,0 +1,11 @@
+session_id: learning-0527-worker-a51f4e89
+RUN sync.py head a51f4e8992cf1ec289a40c95ebb41fb42683b15b fetch 49 fetch_gate exit 0 syncset all sha-ok
+DECIDE fresh OPS-LANE-TLDR v12 shape governs; Learning=condenser
+RUN lane_wake.py --lane Learning --worker Learning-0527 --side noema --claim exit 0 fallback REVIEW PDF-PANEL-IMAGE-U7S4P10-ravi-REG3, RD-Learning-10285069 exit 0
+SKIP 4 PDF-ASSEMBLE REG5 standards unreadable STANDARDS.json missing locally
+BLOCKED no CLAIMABLE side:noema condenser instance, 56th empty wake, zero condenser instances ever
+RUN targeted fetch 7 fetch_gate exit 0 (instance+partner+deliverables head-identical)
+DECIDE target IN_REVIEW fresh, not stale-mirror DONE; audit verdict evidence yes, worker does not stamp
+RUN jobs.py run-checks PDF-PANEL-IMAGE-U7S4P10-ravi-REG3 exit 0 CHECKS GREEN 5/5
+RUN sha256sum+PIL P10.png=plate 436784d6 1920x1080 matches provenance; viewed image composition kept no text/collage
+RUN head-tree census Learning 44/44 resp-debt 0, condenser 0, pairing gaps Execute1 Forward3 Reviews2
