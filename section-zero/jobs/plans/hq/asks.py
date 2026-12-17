@@ -5,10 +5,10 @@ Append-only event ledger hq/asks.jsonl. Every scheduled TLDR job turns problems 
 cannot fix itself into asks for Ravi-main (MINT|WORKER|NOEMA|LANE|HADI), tagged with
 the supervising responsibility that failed. Main closes an ask only with an action id.
 
-  asks.py add --job J --kind K --resp R --what "..." --evidence "..." [--concept C###|NEW:<term>]  -> A-<n>
-  asks.py concept A-<n> C###|NEW:<term>  # append-only: tag an ask with its glossary concept
-  asks.py suggest "<text>"              # 3 closest glossary concepts by token match
-  asks.py backfill [--write]            # best concept for every open untagged ask
+  asks.py add --job J --kind K --resp R --what "..." --evidence "..." [--concept C110|NEW:<term>]
+      -> A-<n>  (r-1315/n-2315: every ask names its glossary C-id or proposes
+      NEW:<term>; missing/unknown concept WARNS in this phase, malformed refuses.
+      Refuse-on-missing only after one clean cycle both sides.)
   asks.py seen --job J                  # one run of J happened (ages its asks)
   asks.py open --job J                  # open asks of J with age; REPEATED at >=2 runs
   asks.py close A-<n> <evidence>        # refuses empty / noted / verifying / will ...
@@ -16,12 +16,7 @@ the supervising responsibility that failed. Main closes an ask only with an acti
   asks.py lens --job J --next           # rotate production>growth>communication>allocation>truth
   asks.py score                         # per RESP open/closed/repeated + median close minutes
   asks.py --selftest
-Env ASKS_LEDGER overrides the ledger path (tests); ASKS_GLOSSARY the glossary path.
-
-Glossary link (Hadi 2026-12-16 19:59: "investigate the gap glossary... and address those
-within that context. You have created that context for a reason use it"): an ask names the
-plan/glossary.json concept it touches. Draft mode: a missing or unknown id WARNs with the
-3 closest concepts; it does not refuse (strict mode waits on Noema's view, r-1315).
+Env ASKS_LEDGER overrides the ledger path (tests).
 """
 import json, os, re, sys, statistics, tempfile
 from datetime import datetime, timezone
@@ -31,79 +26,12 @@ KINDS = ["MINT", "WORKER", "NOEMA", "LANE", "HADI"]
 RESPS = ["production", "growth", "communication", "allocation", "truth"]
 REPEAT_RUNS = 2
 WEASEL = re.compile(r"^\s*(noted|verifying|verify|will\b|will do|todo|later|ack|acknowledged|ok|looking|checking|tbd|pending)", re.I)
+CONCEPT = re.compile(r"^(C\d{3,4}|NEW:.{3,})$")
 ACTION_ID = re.compile(r"([0-9a-f]{7,40}|[A-Z]+-\d{3,4}[a-z]?|r-\d+|n-\d+|[A-Z][A-Z0-9-]+-(ravi|noema)-[A-Za-z0-9]+|worker[:\s]\S+|[A-Za-z0-9_.\-/]+\.(md|py|json))")
 
 
 def ledger():
     return os.environ.get("ASKS_LEDGER") or os.path.join(HERE, "asks.jsonl")
-
-
-def glossary_path():
-    return os.environ.get("ASKS_GLOSSARY") or os.path.join(HERE, "..", "plan", "glossary.json")
-
-
-_GL = {}
-
-
-def concepts():
-    p = glossary_path()
-    if p not in _GL:
-        try:
-            with open(p) as f:
-                _GL[p] = json.load(f).get("concepts", [])
-        except (OSError, ValueError):
-            _GL[p] = []
-    return _GL[p]
-
-
-STOP = set("the a an and or of to in on for is are be by with at from as it its this that not no "
-           "into than then via per same both side sides one two ravi noema main mint run runs".split())
-
-
-def toks(s):
-    return {w for w in re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", (s or "").lower())
-            if len(w) > 2 and w not in STOP and not w.isdigit()}
-
-
-def closest(text, n=3):
-    """Closest concepts: term/alias tokens weigh 3, definition 1, plus a bonus when the
-    exact term (e.g. a type name) appears in the text."""
-    t, low, out = toks(text), (text or "").lower(), []
-    for c in concepts():
-        if c.get("status") == "N-A":
-            continue
-        term = c.get("term", "")
-        head = toks(term + " " + (c.get("aliases") or ""))
-        sc = 3 * len(t & head) + len(t & toks(c.get("definition", "")))
-        if term and len(term) > 4 and re.search(r"(?<![a-z0-9-])" + re.escape(term.lower()) + r"(?![a-z0-9-])", low):
-            sc += 10
-        if sc:
-            out.append((sc, c["id"], term))
-    out.sort(key=lambda x: (-x[0], x[1]))
-    return out[:n]
-
-
-def check_concept(cid, text=""):
-    """Returns (ok, warn_line). Draft mode never refuses."""
-    if cid and cid.startswith("NEW:") and len(cid) > 5:
-        return True, ""
-    ids = {c["id"]: c.get("term", "") for c in concepts()}
-    if cid and cid in ids:
-        return True, ""
-    near = ", ".join("%s %s" % (i, t) for _, i, t in closest(text)) or "none"
-    why = "unknown concept %s" % cid if cid else "no --concept"
-    return False, "WARN %s; closest: %s" % (why, near)
-
-
-def concept_term(cid):
-    if not cid:
-        return ""
-    if cid.startswith("NEW:"):
-        return cid
-    for c in concepts():
-        if c["id"] == cid:
-            return "%s %s [%s]" % (cid, c.get("term", ""), c.get("status", ""))
-    return cid + " (unknown)"
 
 
 def now():
@@ -141,8 +69,6 @@ def state(events):
             asks[e["id"]] = dict(e, status="open", idx=i)
         elif t == "seen":
             seen.setdefault(e["job"], []).append(i)
-        elif t == "concept" and e.get("id") in asks:
-            asks[e["id"]]["concept"] = e.get("concept")
         elif t in ("close", "reject") and e.get("id") in asks:
             asks[e["id"]].update(status="closed" if t == "close" else "rejected",
                                  closed_ts=e["ts"], closed_by=e.get("evidence") or e.get("why"))
@@ -167,6 +93,15 @@ def norm(s):
     return re.sub(r"\s+", " ", s.strip().lower())
 
 
+def known_concepts():
+    """Glossary C-ids beside this file (../plan/glossary.json); empty if absent."""
+    try:
+        g = json.load(open(os.path.join(HERE, "..", "plan", "glossary.json")))
+        return {c.get("id") for c in g.get("concepts", [])}
+    except Exception:
+        return set()
+
+
 def cmd_add(job, kind, resp, what, evidence, concept=None):
     kind, resp = kind.upper(), resp.lower()
     if kind not in KINDS:
@@ -175,49 +110,26 @@ def cmd_add(job, kind, resp, what, evidence, concept=None):
         raise SystemExit("REFUSED resp %s not in %s" % (resp, RESPS))
     if not what.strip() or not evidence.strip():
         raise SystemExit("REFUSED what and evidence are required")
+    concept = (concept or "").strip() or None
+    if concept and not CONCEPT.match(concept):
+        raise SystemExit("REFUSED concept %r not C<nnn> or NEW:<term> (r-1315)" % concept)
+    if not concept:
+        print("WARN ask without --concept C<nnn>|NEW:<term>: glossary not consulted "
+              "(r-1315 warn phase; refuse after one clean cycle)", file=sys.stderr)
+    elif concept.startswith("C") and known_concepts() and concept not in known_concepts():
+        print("WARN concept %s not in glossary.json (r-1315 warn phase)" % concept,
+              file=sys.stderr)
     ev = load()
     for a in state(ev).values():
         if a["status"] == "open" and a["job"] == job and norm(a["what"]) == norm(what):
             return a["id"], False
     aid = next_id(ev)
-    rec = {"ev": "add", "id": aid, "job": job, "kind": kind, "resp": resp,
-           "what": what.strip(), "evidence": evidence.strip()}
-    ok, warn = check_concept(concept, what + " " + evidence)
+    ev_add = {"ev": "add", "id": aid, "job": job, "kind": kind, "resp": resp,
+              "what": what.strip(), "evidence": evidence.strip()}
     if concept:
-        rec["concept"] = concept
-    if warn:
-        print(warn, file=sys.stderr)
-    append(rec)
+        ev_add["concept"] = concept
+    append(ev_add)
     return aid, True
-
-
-def cmd_concept(aid, cid):
-    st = state(load())
-    if aid not in st:
-        raise SystemExit("REFUSED unknown %s" % aid)
-    if not cid:
-        raise SystemExit("REFUSED concept id required")
-    ok, warn = check_concept(cid, st[aid]["what"] + " " + st[aid]["evidence"])
-    if warn:
-        print(warn, file=sys.stderr)
-    if st[aid].get("concept") == cid:
-        return False
-    append({"ev": "concept", "id": aid, "concept": cid})
-    return True
-
-
-def cmd_backfill(write=False):
-    rows = []
-    for a, _ in cmd_open(None):
-        if a.get("concept"):
-            rows.append((a["id"], a["concept"], "kept", a["what"]))
-            continue
-        near = closest(a["what"] + " " + a["evidence"], 1)
-        cid = near[0][1] if near else None
-        if cid and write:
-            append({"ev": "concept", "id": a["id"], "concept": cid, "by": "backfill"})
-        rows.append((a["id"], cid, "backfill" if cid else "none", a["what"]))
-    return rows
 
 
 def cmd_seen(job):
@@ -234,9 +146,10 @@ def cmd_open(job):
 
 
 def fmt_open(a, rep):
-    return "%s%s %s · %s · evidence: %s · flaw: %s · concept: %s · age %d runs / %dm" % (
-        "🔴 REPEATED " if rep else "", a["id"], a["kind"], a["what"], a["evidence"],
-        a["resp"], concept_term(a.get("concept")) or "NONE", a["age_runs"], mins(a["ts"]))
+    return "%s%s %s · %s · evidence: %s · flaw: %s · age %d runs / %dm" % (
+        "🔴 REPEATED " if rep else "", a["id"], a["kind"],
+        ("[%s] " % a["concept"] if a.get("concept") else "") + a["what"], a["evidence"],
+        a["resp"], a["age_runs"], mins(a["ts"]))
 
 
 def cmd_close(aid, evidence):
@@ -348,41 +261,15 @@ def selftest():
     check("score empty resp", s["truth"] == {"open": 0, "closed": 0, "rejected": 0, "repeated": 0, "median_close_min": None})
     cmd_add("j3", "WORKER", "truth", "w1", "e"); cmd_seen("j3"); cmd_seen("j3")
     check("score repeated count", cmd_score()["truth"]["repeated"] == 1)
-    # glossary link (Hadi 19:59)
-    gp = os.path.join(d, "glossary.json")
-    with open(gp, "w") as f:
-        json.dump({"concepts": [
-            {"id": "C407", "term": "OPS-LANE-RESPOND", "status": "PARTIAL", "aliases": "",
-             "definition": "Side-chat agent reviews every job its TLDR job did"},
-            {"id": "C375", "term": "ASSET-ADOPT", "status": "PARTIAL", "aliases": "",
-             "definition": "register an asset in the registry"},
-            {"id": "C050", "term": "video.json", "status": "DESCRIBED-ONLY", "aliases": "",
-             "definition": "root json of the video"},
-            {"id": "C001", "term": "Section Zero", "status": "N-A", "aliases": "", "definition": "film review"}]}, f)
-    os.environ["ASKS_GLOSSARY"] = gp
-    _GL.clear()
-    ok1, w1 = check_concept("C407")
-    check("valid concept ok, no warn", ok1 and w1 == "")
-    ok2, w2 = check_concept("C999", "OPS-LANE-RESPOND review stamp missing")
-    check("bad id warns not refuses", not ok2 and w2.startswith("WARN unknown concept C999") and "C407" in w2)
-    ok3, w3 = check_concept("NEW:review-mark-on-instance")
-    check("NEW:<term> ok", ok3 and w3 == "")
-    check("NEW: bare refused as ok", not check_concept("NEW:")[0])
-    near = closest("remint ASSET-ADOPT R6 evidence registry path")
-    check("closest lists exact type first", near and near[0][1] == "C375")
-    check("closest skips N-A", all(i != "C001" for _, i, _ in closest("Section Zero film review")))
-    a5, _ = cmd_add("j4", "MINT", "truth", "responder left no OPS-LANE-RESPOND stamp", "lane resp 1942", "C407")
-    check("add stores concept", state(load())[a5].get("concept") == "C407")
-    a6, _ = cmd_add("j4", "MINT", "production", "remint ASSET-ADOPT R6 registry", "blocked")
-    check("add without concept still adds (draft)", a6 in state(load()))
-    bf = dict((r[0], r[1]) for r in cmd_backfill(write=True))
-    check("backfill maps untagged ask", bf.get(a6) == "C375" and state(load())[a6].get("concept") == "C375")
-    check("backfill keeps tagged", bf.get(a5) == "C407")
-    check("concept retag appends event", cmd_concept(a6, "C050") and state(load())[a6]["concept"] == "C050")
-    check("concept unknown ask refused", refuses(cmd_concept, "A-999", "C050"))
-    check("open line shows concept", "concept: C050 video.json" in fmt_open(state(load())[a6], False))
-    del os.environ["ASKS_GLOSSARY"]
-    _GL.clear()
+    a5, _ = cmd_add("j4", "WORKER", "truth", "review mark missing", "e", concept="C110")
+    check("concept C-id stored", state(load())[a5].get("concept") == "C110")
+    a6, _ = cmd_add("j4", "WORKER", "truth", "new thing", "e", concept="NEW:review-mark")
+    check("concept NEW stored", state(load())[a6].get("concept") == "NEW:review-mark")
+    check("bad concept refused", refuses(cmd_add, "j4", "WORKER", "truth", "w", "e", "lifecycle"))
+    check("bare NEW refused", refuses(cmd_add, "j4", "WORKER", "truth", "w", "e", "NEW:"))
+    a7, _ = cmd_add("j4", "WORKER", "truth", "no concept warn phase", "e")
+    check("missing concept still adds (warn phase)", state(load())[a7].get("concept") is None)
+    check("open fmt shows concept", "[C110]" in fmt_open(state(load())[a5], False))
     del os.environ["ASKS_LEDGER"]
     print("SELFTEST %s %d/%d" % ("PASS" if not fail else "FAIL", ok, ok + fail))
     return 0 if not fail else 1
@@ -404,7 +291,8 @@ def main(argv):
     c, a = argv[0], argv[1:]
     if c == "add":
         aid, new = cmd_add(opt(a, "--job", ""), opt(a, "--kind", ""), opt(a, "--resp", ""),
-                           opt(a, "--what", ""), opt(a, "--evidence", ""), opt(a, "--concept"))
+                           opt(a, "--what", ""), opt(a, "--evidence", ""),
+                           concept=opt(a, "--concept"))
         print(aid if new else "%s (existing open ask, not re-added)" % aid)
     elif c == "seen":
         cmd_seen(opt(a, "--job") or sys.exit("--job required")); print("seen")
@@ -422,16 +310,6 @@ def main(argv):
         if len(a) < 1:
             raise SystemExit("usage: reject A-<n> <why>")
         cmd_reject(a[0], " ".join(a[1:])); print("rejected", a[0])
-    elif c == "concept":
-        if len(a) < 2:
-            raise SystemExit("usage: concept A-<n> C###|NEW:<term>")
-        print("tagged" if cmd_concept(a[0], a[1]) else "unchanged", a[0], a[1])
-    elif c == "suggest":
-        for sc, i, t in closest(" ".join(a)):
-            print("%s %s (score %d)" % (i, t, sc))
-    elif c == "backfill":
-        for aid, cid, how, what in cmd_backfill("--write" in a):
-            print("%s -> %s (%s) · %s" % (aid, concept_term(cid) or "NONE", how, what[:90]))
     elif c == "lens":
         print(cmd_lens(opt(a, "--job") or sys.exit("--job required")))
     elif c == "score":
