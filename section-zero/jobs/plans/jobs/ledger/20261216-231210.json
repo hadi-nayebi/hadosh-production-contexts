@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-B2310",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261216-2310.md",
+   "hq/lane_wakeup/TestB/20261216-2310.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2310 wakeup picked none exit4",
+  "enqueued_at": 1797480703.1809762
+ },
+ {
+  "job_id": "SWEEP-2312",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261216-2308-resp.md",
+   "hq/team_ravi/context-20261216-2309__context__2309.md",
+   "hq/team_ravi/production-20261216-2309__production__2309.md",
+   "hq/team_ravi/testb-20261216-2309__testb__2309.md"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
