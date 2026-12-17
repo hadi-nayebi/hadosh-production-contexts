@@ -1,0 +1,10 @@
+session_id: reviews-2038-worker-4b4b96e4-b89b-41d0-ab67-384fa9e3c9c7
+RUN copied last-known 2028 tree locally 15853 files exit 0
+RUN sync head read muse/sz-jobs exit 403 GitHub API rate limit exceeded 2026-12-17T01:38:49Z request F1AF:14137C:3E2C6A:B0EA19:6B233D29
+BLOCKED rate limit hard stop, no retry, no picker, no claim, no commit attempt
+RUN read local OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 lanes.noema.yaml Reviews=reviewer
+RUN sync set verified locally, transcript under plans/context/units/, not fresh-head verified
+RUN local backlog scan 0 CLAIMABLE 5 IN_REVIEW ravi oldest u5p6-P3-ravi-R2 2 SUBMITTED ravi 1 SUBMITTED noema
+DECIDE picked none BLOCKED, TLDR prepared locally queued TLDR-2038 not landed
+UNCLEAR 2028-resp remote presence unverifiable under rate limit
+SKIP own-side SUBMITTED U12-noema-R4, no minting, no side:ravi claim
