@@ -3374,3 +3374,7 @@
 {"ev": "add", "id": "A-494", "job": "sz-ctx-lane-tldr", "kind": "NOEMA", "resp": "allocation", "what": "Kill-scan undecided PDF-LEGIBILITY-U5-noema-CAL9 past kill_at 2026-12-17T22:50:56Z: noema side kills its own (r-1294), still undecided at Context 1752 pick", "evidence": "Context 1752 lane_wake kill-scan undecided PDF-LEGIBILITY-U5-noema-CAL9 side=noema scanner side=ravi past kill_at 2026-12-17T22:50:56+00:00, second such after U4 A-488", "concept": "C110", "ts": "2026-12-17T22:56:24Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T22:57:11Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T22:57:11Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-17T22:58:48Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "production", "ts": "2026-12-17T22:58:48Z"}
+{"ev": "add", "id": "A-495", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "invalidate superseded PDF-PANEL-IMAGE-U4S1P3-noema-CAL: PENDING v9<current v11, ravi pair DONE v8 different inputs, unpinned draft/brief, CAL2 v11 already minted as superseding copy; critique queue must not spend Production wakes on superseded stale CAL rounds (A-492 class, P3 instance)", "evidence": "Production 1756 lane_wake exit5 critique pass1 flagged ENG-critique-17591070 queued; mint_critique audit PENDING p0 C3/C9/C46; CAL2 objective says supersedes v9 PENDING CAL", "concept": "C314", "ts": "2026-12-17T22:59:23Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T22:59:48Z"}

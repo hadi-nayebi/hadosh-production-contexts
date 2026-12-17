@@ -238,6 +238,12 @@ critique:
   verdict: flagged
   note: 'W9 pass1 flagged C3-by-design: calibration chain inputs are side-specific (own SEG-CONTEXT/SEG-DRAFT CAL), anchor objective thresholds identical; current version, sources pinned where producer DONE, ravi panels HELD until ravi draft CAL2 DONE then repin'
   side: ravi
+- pass: 2
+  by: sprint1753-pass2
+  at: '2026-12-17T22:59:03+00:00'
+  verdict: flagged
+  note: 'pass2 audit 17:55: C3 paired ravi copy pins different inputs / input_sha differs, so pair does not run same input; batch flaw across CAL2 panels, flag for delete+remint under same-input gate, do not approve'
+  side: ravi
 minted_by: noema
 history:
 - 2026-12-17T21:37:54+00:00 PLANNED->PENDING minted

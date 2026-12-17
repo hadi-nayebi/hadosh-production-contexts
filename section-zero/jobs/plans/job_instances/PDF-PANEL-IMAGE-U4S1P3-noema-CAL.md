@@ -204,6 +204,13 @@ history:
 - 2026-12-17T04:37:09+00:00 PENDING->HELD waiting PDF-SEG-DRAFT-U4S1-noema-CAL,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P3.txt,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P3.prompt.txt
 - '2026-12-17T21:02:50+00:00 HELD->PENDING released W3 C173 calibration: producer PDF-SEG-DRAFT-U4S1-noema-CAL DONE v18 + sources in fresh git 8f8dfedb; critique owed before CLAIMABLE'
 held_count: 1
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T22:59:10+00:00'
+  verdict: flagged
+  note: 'Production 1756 pass1: audit PENDING p0 C3 paired ravi-CAL DONE v8 pins different inputs + STANDARDS sha differs, C9 pinned v9<current v11, C46 draft/brief/prompt sources unpinned; sources exist; superseded by PDF-PANEL-IMAGE-U4S1P3-noema-CAL2 v11 PENDING (objective says supersedes v9 CAL) so invalidate old CAL, do not run; same stale-CAL class as A-492 P2'
+  side: ravi
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "TLDR-1753s",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 1740,
+  "lines_removed": 1032,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger rerun",
+  "enqueued_at": 1797548329.7782915
+ },
+ {
+  "job_id": "TLDR-1748",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1747-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1747-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1747 blocked",
+  "enqueued_at": 1797548332.3092873
+ },
+ {
+  "job_id": "ENG-critique-17591070",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-PANEL-IMAGE-U4S1P3-noema-CAL",
+  "enqueued_at": 1797548351.4968293
+ },
+ {
+  "job_id": "TLDR-1753p",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL2.md",
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.review.v11.lock"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "pass2 flagged CAL2 panel pairs C3 same-input batch flaw",
+  "enqueued_at": 1797548358.284315
+ },
+ {
+  "job_id": "SWEEP-1800",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1753-resp.md",
+   "hq/team_ravi/production-20261217-1756__production__1756.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
