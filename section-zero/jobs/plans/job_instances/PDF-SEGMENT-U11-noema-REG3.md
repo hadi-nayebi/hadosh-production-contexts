@@ -97,7 +97,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U11-noema-REG3
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round 3 (graduated PDF-SEGMENT v16 re-tested; run_kind test, no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL reopens the type as
   a proposal to Noema). Input: unit-11 locked transcript + compartment, never segmented in any test round (rounds so far U6-U9). Objective: independent re-segmentation compared against PDF-SEGMENT-U11-ravi-PROD
@@ -126,8 +126,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-0109
+claimed_at: '2026-12-17T06:12:11+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -150,7 +150,11 @@ input_sha: 225ae60ebe053e0ed4ccd5f9fad746632d465f39
 history:
 - 2026-12-17T05:36:00+00:00 PLANNED->PENDING minted
 - 2026-12-17T05:37:06+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T06:12:11+00:00 CLAIMABLE->CLAIMED by Forward-0109
+kill_at: '2026-12-17T06:32:11+00:00'
+skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
+skill_sha: cb0499f58e8d86e1030337f4cad177b80a5e2ec4d7d60a2cf2ece1618efc55bd
+claimed_head: 862b06102f57390ca593f0a40441a17812830209
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
