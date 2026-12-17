@@ -1,0 +1,10 @@
+session_id: learning-0917-worker-80441c7d
+RUN sync.py diff-first head 80441c7d1d113dbf4c6b70f0de50387ba16ce7e5 fetch 49 (<50) deferred 1284 exit 0; named sync-set sha-ok, job_instances_top 730/730, learning_tldr 234/234
+RUN read OPS-LANE-TLDR v12, OPS-LANE-RESPOND v15, lanes.noema.yaml Learning=condenser, Learning 0907+0857 TLDRs exit 0
+RUN SZ_HEAD_SHA=80441c7d1d113dbf4c6b70f0de50387ba16ce7e5 lane_wake.py --lane Learning --worker Learning-0917 --side noema --claim exit 0; killed none, unlocked 2, resp-debt debt=2 oldest 20261217-0847, fallback REVIEW PDF-LEGIBILITY-U3-noema-CAL8 injected, no condenser claimable
+RUN jobs.py run-checks PDF-LEGIBILITY-U3-noema-CAL8 exit 0 CHECKS GREEN 6/6; instance IN_REVIEW reassigned_to fallback-lane side_review Forward-agent yes
+DECIDE picked none: claimable 2 are reviewer/noema and builder/ravi, neither condenser side:noema; never mint, never pick side:ravi
+DECIDE fallback audited not stamped: worker does not stamp, duplicate stamp on IN_REVIEW decided object refused
+DECIDE bounded audit unit = resp-debt + fallback re-injection recurrence measured (debt 2, TLDR 28/resp 25 today, 72nd empty wake)
+BLOCKED genesis condenser instance still absent (0 ever) and stop-cron routing unexecuted; lead mints or parks
+SKIP team/HQ/inbox/dashboard post and voice note: agent layer only, worker never posts
