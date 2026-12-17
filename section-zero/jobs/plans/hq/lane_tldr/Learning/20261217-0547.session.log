@@ -1,0 +1,14 @@
+session_id: learning-0547-worker-fc33c70c
+RUN sync.py head fc33c70cb54a32722106e81dc8e12a3739169ef9 fetch 49+49 fetch_gate exit 0 syncset sha-ok
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Learning=condenser
+RUN read previous 20261217-0537 TLDR + resp, 0527 resp
+DECIDE resp-debt escalation-only v12, pick not blocked
+RUN SZ_HEAD_SHA=fc33c70c lane_wake.py --lane Learning --worker Learning-0547 --side noema --claim exit 0 RD-Learning-11061158
+BLOCKED no CLAIMABLE side:noema condenser instance, OPS-CONDENSE/OPS-LIAISON-SWEEP zero ever, fifty-eighth empty wake
+RUN targeted fetch 4 at head afe3b476c50c69d0fe0be252a4321094556833fa exit 0
+DECIDE fallback P10-ravi-REG3 already DONE fresh, audit only, no duplicate stamp
+SKIP stamp PDF-PANEL-IMAGE-U7S4P10-ravi-REG3 (already DONE) and ravi kill-scan (owner side)
+RUN jobs.py run-checks PDF-PANEL-IMAGE-U7S4P10-ravi-REG3 exit 0 CHECKS GREEN 5/5
+RUN sha256 P10.png=P10-plate.png=436784d6ab7c match provenance, 1920x1080, viewed vs brief P10.txt composition kept
+RUN head-tree census Learning 46/46 condenser 0 instances 729
+DECIDE picked none TLDR queued TLDR-0547, actions route park/stop-cron + resp-debt reconcile
