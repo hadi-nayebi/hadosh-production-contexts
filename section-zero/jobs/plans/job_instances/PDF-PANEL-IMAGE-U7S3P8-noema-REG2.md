@@ -108,7 +108,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S3P8-noema-REG2
 type_version: 9
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   2 objective: different segment/panel (unit-07 S3P8, first panel of a 4-panel segment, coverage owed-after-calibration C173, draft DONE); continuity of set/characters with S2 at segment boundary, no lettering
@@ -144,8 +144,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-0345
+claimed_at: '2026-12-17T08:48:08+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -198,7 +198,11 @@ input_sha: 8dd8edcdc888fa7ce43ae14f27edcdeaf17fd798
 history:
 - 2026-12-17T06:48:17+00:00 PLANNED->PENDING minted
 - 2026-12-17T06:49:18+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T08:48:08+00:00 CLAIMABLE->CLAIMED by Forward-0345
+kill_at: '2026-12-17T09:08:08+00:00'
+skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+claimed_head: ec09c2f6bde2e20c0de336a25a5bb4887d9e1725
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
