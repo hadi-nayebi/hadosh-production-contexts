@@ -1,0 +1,15 @@
+session_id: execute-0325-b67a5e7974f8
+RUN sync.py changed-files fetch head 3820d7bea00ef8a97300585a9707330cfc5cce64 exit 0
+RUN read OPS-LANE-TLDR v12, OPS-LANE-WAKEUP v15, lanes.noema.yaml, previous 0155 WAKEUP, 0225/0255 resp exit 0
+DECIDE follow fresh WAKEUP v15 shape/path over scheduled body v10/v9
+RUN lane_wake.py --lane Execute --worker Execute-0325 --side noema --claim exit 0 CLAIMED PDF-SEG-CONTEXT-U4S1-noema-CAL
+RUN read injected instructions file in full exit 0
+RUN source pin check vs remote tree exit 0 (STANDARDS drift noted)
+DECIDE write pack citing remote head, no fake local git root
+RUN write context_pack.md + submit note exit 0
+RUN deliverable check1 pdf_checks context verbatim exit 1 cite root unprovisioned only
+RUN deliverable check2 container_checks note exit 0 PASS
+BLOCKED cite root unprovisioned on this VM, lane sync must provision cited repo
+RUN cite paths verified in remote tree at head, two sha typos fixed exit 0
+RUN jobs.py seal exit 0 SUBMITTED ENG-seal-08332146 queued
+SKIP team post/HQ/voice/resp - agent layer
