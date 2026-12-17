@@ -189,6 +189,12 @@ critique:
   side: ravi
   fixes:
   - scope.beat side-neutral; maker_run empty string; held_on names item 1 without item-id instance shape
+- pass: 2
+  by: noema-pipeline-next1611
+  at: '2026-12-17T21:13:37.021205+00:00'
+  verdict: clean
+  note: 'pass2 noema approve other side answering r-1977: pair identical input_sha a616bef5, targets side-disjoint own instance folder, exact dep PDF-STAMP80-U11-ravi-R6, held_on exact chain FRESH+LEGIBILITY on ASSEMBLE-U11-ravi-REG4 sha256 4d342f34 to STAMP80 packet to Hadi stamp, item1 pinned at stamp time, no MISSING; stays ESCALATED until STAMP80 DONE, no readiness flip'
+  side: noema
 held_count: 1
 history:
 - 2026-12-17T21:04:58+00:00 PLANNED->HELD minted
