@@ -1169,6 +1169,41 @@ def audit(iid, fm, cache, tv):
     if fm.get("run_kind") == "test" and lc in OPEN and not minting_side(fm):
         f.append(("C45", f"minted_by {fm.get('minted_by')!r} / writer {fm.get('writer')!r} name no minting side (pass 2 non-minting check cannot bind)",
                   "stamp minted_by ravi|noema at mint, both copies"))
+    # C46 source/target identity names the locked inputs and the seal
+    # boundary (watchdog0843): TEMPLATE source is [{path, sha}] locked
+    # inputs (a sha change invalidates dependents) and target_files is
+    # every file the commit must touch -- but audit only iterated them
+    # (C1/C3/C13/C16/C17), never validated shape, so an open test round
+    # with source as a bare string, a dict entry with no sha, a bare
+    # path entry with no @sha, a numeric entry, target_files as a bare
+    # string, or a numeric target entry audited with findings identical
+    # to the pinned shape on pristine code (selftest 278/278), all shapes
+    # planted [c45-source-target-shape-blind]. An unpinned source can
+    # drift without ever firing C1s or invalidation, so the round tests
+    # an input nobody locked; a string target_files iterates
+    # per-character in C13/C16/C17, so the seal boundary is
+    # unenforceable. Entries: source dict {path, sha} or "path @<sha>"
+    # string, sha 40-64 hex; target path strings or {path: ...} dicts
+    # (the shapes C13/C16/C17 already read). Sampled live
+    # PDF-FRESH-CHECK-U11-noema-R8 (string @sha64 sources) and
+    # PDF-LEGIBILITY-U6-noema-R10 (dict path+sha40 sources) both pass.
+    # Production exempt like C14/C16-C45.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        _srcs = fm.get("source")
+        def _src_ok(_v):
+            _p, _pin = _src(_v)
+            return bool(_p.strip()) and bool(re.fullmatch(r"[0-9a-f]{40,64}", _pin or ""))
+        if not isinstance(_srcs, list) or any(not _src_ok(_v) for _v in _srcs):
+            f.append(("C46", f"source {_srcs!r} is not a list of path+sha locked inputs (input identity)",
+                      "pin every source as {path, sha} or 'path @<sha>', both copies"))
+        _tfs = fm.get("target_files")
+        def _tf_ok(_v):
+            if isinstance(_v, dict):
+                _v = _v.get("path")
+            return isinstance(_v, str) and bool(_v.strip())
+        if not isinstance(_tfs, list) or any(not _tf_ok(_v) for _v in _tfs):
+            f.append(("C46", f"target_files {_tfs!r} is not a list of target path strings (seal boundary)",
+                      "stamp target_files as path strings, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -2216,6 +2251,52 @@ def selftest():
         _c45({"minted_by": None, "writer": ["Ravi"]}))
     chk("C45 production missing minting side clean",
         not _c45({"run_kind": "production", "minted_by": None}))
+    # C46 plants: source/target shape present (watchdog0843)
+    def _c46(mut):
+        _fm = dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, git_schema={},
+                        scope={"video": "section-zero", "unit": "unit-06",
+                               "segment": "", "scene": "", "beat": ""},
+                        attempts=0, held_minutes=0, target_paths=[],
+                        may_create_paths=[], parent_instance="", redo_of="",
+                        deadline="", depends_on_instances=[],
+                        claimed_by="", maker_run="", claimed_at="",
+                        held_since="", done_at="", own_minutes="",
+                        held_on="",
+                        **dict(_pick), **dict(_io), **dict(_shelf))
+        for _k, _v in mut.items():
+            if _v is None:
+                _fm.pop(_k, None)
+            else:
+                _fm[_k] = _v
+        return any(c == "C46" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   _fm, {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C46 pinned source + target clean", not _c46({}))
+    chk("C46 string @sha source clean",
+        not _c46({"source": ["plans/context/STANDARDS.draft.json @" + "a" * 64]}))
+    chk("C46 dict target clean",
+        not _c46({"target_files": [{"path": "plans/job_instances/PDF-FRESH-CHECK-U6-noema-R10.md"}]}))
+    chk("C46 bare string source flagged", _c46({"source": "plans/x.pdf"}))
+    chk("C46 source dict no sha flagged", _c46({"source": [{"path": "plans/x.pdf"}]}))
+    chk("C46 source bare path entry flagged", _c46({"source": ["plans/x.pdf"]}))
+    chk("C46 source numeric entry flagged", _c46({"source": [123]}))
+    chk("C46 source short sha flagged",
+        _c46({"source": [{"path": "plans/x.pdf", "sha": "abc123"}]}))
+    chk("C46 bare string target_files flagged", _c46({"target_files": "plans/x.md"}))
+    chk("C46 numeric target entry flagged", _c46({"target_files": [123]}))
+    chk("C46 target dict no path flagged", _c46({"target_files": [{"sha": "abc"}]}))
+    chk("C46 production unpinned source clean",
+        not _c46({"run_kind": "production", "source": "plans/x.pdf",
+                  "target_files": "plans/x.md"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
