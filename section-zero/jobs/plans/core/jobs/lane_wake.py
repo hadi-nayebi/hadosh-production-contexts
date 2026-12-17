@@ -338,6 +338,18 @@ def critique_cands(insts, lane, side):
     out.sort(key=lambda c: c[:4])
     return [(c[2], c[3], c[4]) for c in out]
 
+def critique_preempts(insts, lane, side):
+    """r-1571: owed critique pass 2+ outranks own build work ONLY while the other side has
+    zero CLAIMABLE test rounds (its lanes starve on our critique debt). Pure; returns
+    (pass_n, iid, fm) or None. Pass 1 never preempts; other side fed -> normal order."""
+    if side not in ("ravi", "noema"): return None
+    other = "noema" if side == "ravi" else "ravi"
+    if any(fm.get("lifecycle") == "CLAIMABLE" and str(fm.get("run_kind") or "") == "test"
+           and side_of(fm) == other for _p, fm, _b in insts): return None
+    for n, iid, fm in critique_cands(insts, lane, side):
+        if n >= 2: return (n, iid, fm)
+    return None
+
 def critique_job_text(n, iid, lane, side):
     return (f"CRITIQUE JOB: pass {n} on {iid} (no claim; Hadi 01:30 create->criticize->update, 01:31 proactive).\n"
             f"  1. python3 plans/core/jobs/mint_critique.py audit --ids {iid}   (C1-C11: inputs exist+pass, same input both sides,\n"
@@ -1641,6 +1653,13 @@ def selftest():
     assert "jobs.py critique K1-ravi-R1 --pass 2 --by Forward --side noema" in critique_job_text(2, "K1-ravi-R1", "Forward", "noema"); ok += 1
     _src_lw = open(os.path.abspath(__file__)).read()
     assert _src_lw.index("critique_cands(jobs.all_inst()") < _src_lw.index("_fb, fb_roles = idle_fallback_cands(jobs.all_inst()"); ok += 1  # ranked ahead of idle FALLBACK
+    # r-1571 critique-preempts plants: other side at 0 claimable -> pass 2 preempts; fed -> never
+    _starved = _cins + [_cr("M-noema-R1", lc="CLAIMABLE", writer="Noema", crit=_p12)]
+    assert critique_preempts(_starved, "Reviews", "noema")[1] == "K1-ravi-R1"; ok += 1  # ravi 0 claimable, pass 2 owed preempts
+    _fed = _starved + [_cr("N-ravi-R1", lc="CLAIMABLE", crit=_p12)]
+    assert critique_preempts(_fed, "Reviews", "noema") is None; ok += 1              # other side fed: build order stands
+    assert critique_preempts([_cr("K0-ravi-R1")], "Reviews", "noema") is None; ok += 1  # pass 1 never preempts
+    assert "critique_preempts(jobs.all_inst()" in _src_lw; ok += 1                    # wired into the pick path, not dead code
     # IDLE FALLBACK plants (Hadi 2026-12-17 00:13): a lane never idles beside its side's claimable work
     def _fi(iid, lane, side="ravi", lc="CLAIMABLE", prio=50, deps=None, claimed=""):
         return ("p/" + iid, {"instance_id": iid, "lifecycle": lc, "default_lane": lane, "side": side,
@@ -2012,6 +2031,13 @@ def main():
                                          for f in os.listdir(_p)])
     if _esc: print(_esc)   # TLDR-2210a/n-2348: escalation stamp, pick proceeds regardless of debt
     ordered, skipped = pick_all(cands, a.side, run_kind=a.run_kind, lane=a.lane)
+    if ordered and a.side in ("ravi", "noema") and a.run_kind != "production":
+        # r-1571: critique pass-2 debt starving the other side (0 claimable) outranks own build work
+        try: _pre = critique_preempts(jobs.all_inst(), a.lane, a.side)
+        except Exception as e: _pre = None; print(f"CRITIQUE preempt scan failed ({e}); build pick stands")
+        if _pre:
+            print(f"CRITIQUE PREEMPTS: other side has 0 claimable test rounds; owed pass {_pre[0]} on {_pre[1]} ranks ahead of own build work {ordered[0][2]}")
+            print(critique_job_text(_pre[0], _pre[1], a.lane, a.side)); sys.exit(5)
     if a.claim and a.run_kind != "production" and not any(
             c[4].get("lifecycle") not in ("SUBMITTED", "IN_REVIEW") for c in ordered):
         # A-109 mint-on-empty: no build work pickable (only review fallback or
