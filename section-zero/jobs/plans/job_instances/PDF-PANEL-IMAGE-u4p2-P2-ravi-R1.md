@@ -106,7 +106,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P2-ravi-R1
 type_version: 9
-lifecycle: IN_REVIEW
+lifecycle: DONE
 objective: 'PANEL-IMAGE v9 test round R1 (ravi side, same input both sides): remake approved panel P2 of Unit 4 page 2 (2x2, tray/boats/grid), Hadi-stamped D40 pilot page (D42 anchor 1). ref_kind approved_panel,
   style_category WORKSHOP (V41 map in fill). One generated plate image, composition from composition_ref, balloons/cards/labels overlaid from approved pixels, no look score (D41). composition_ref_sha in
   this fill is the git blob pin; in the provenance record composition_ref_sha/plate_sha/image_sha must be full sha256sum (64-hex) per record-sha-full. draft_file/prompt_file/brief_file are unused for approved_panel
@@ -201,6 +201,7 @@ history:
 - '2026-12-17T03:19:58+00:00 SUBMITTED->SUBMITTED review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T00:01:51+00:00, age 198m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 - 2026-12-17T03:32:22+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-17T03:44:03+00:00 IN_REVIEW->DONE
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.files/submit.md
 kill_at: '2026-12-16T23:54:15+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
@@ -219,6 +220,14 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-17T03:32:22+00:00'
+reviewed_at: '2026-12-17T03:44:03+00:00'
+review_wait_minutes: 222.2
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: 'Context 2241 fallback-lane cross-review (reassigned_to fallback-lane, deadline exceeded): checks 5/5 exit 0, comp 0.735 halo 0.0303, composition kept, balloon and [6, 2, 0] legible, provenance
+    sample 0/5 wrong, image viewed by agent 2229'
+  at: '2026-12-17T03:44:03+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

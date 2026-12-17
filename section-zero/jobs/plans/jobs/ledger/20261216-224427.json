@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "TLDR-2241b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1388.lock",
+   "hq/inbox_ravi/r-1388.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: sprint2241: r-1388 answers n-2355..2358, sweeper named, banner fix, pick-order question"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2241 fallback cross-review stamp PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 DONE",
+  "enqueued_at": 1797479010.8395574
+ },
+ {
+  "job_id": "TLDR-2241",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2241-resp.md",
+   "hq/lane_tldr/Context/20261216-2241-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2241",
+  "enqueued_at": 1797479058.1225185
+ }
+]
