@@ -1216,7 +1216,7 @@ def _review_gate(fm, by, verdict):
 # A-87 sourced (r-1349): 30m = the agreed claim/expiry TTL (n-2318
 # expiry agreement, same bound as workclaim locks) -- one reviewer
 # wake cadence to stamp, then takeover is visible, never silent.
-REVIEW_CLAIM_TTL_MIN = 30
+REVIEW_CLAIM_TTL_MIN = 30  # source: agreed claim/expiry TTL n-2318 (r-1349), same bound as workclaim locks
 
 def _live_review_claim(fm, at=None):
     """MAIN-2022l: the live review_claim dict, or None (absent/expired/bad)."""
@@ -1976,9 +1976,10 @@ def selftest():
     assert _rg({"instance_id": "P-pool-PROD", "run_kind": "production"}, "Production-agent", "yes"); ok += 1    # side chat seals production
     # MAIN-2022l review-claim plants (C110/C194): live/expired/bad claims
     _t0 = dt.datetime(2026, 12, 16, 20, 0, tzinfo=dt.timezone.utc)
-    _rc = {"review_claim": {"by": "Production-agent", "at": iso(_t0), "expires": iso(_t0 + dt.timedelta(minutes=30))}}
-    assert _live_review_claim(_rc, at=_t0 + dt.timedelta(minutes=29))["by"] == "Production-agent"; ok += 1  # live inside TTL
-    assert _live_review_claim(_rc, at=_t0 + dt.timedelta(minutes=31)) is None; ok += 1                      # expired -> takeover allowed
+    assert REVIEW_CLAIM_TTL_MIN == 30; ok += 1  # A-87 plant: sourced TTL (n-2318/r-1349), change needs a new source
+    _rc = {"review_claim": {"by": "Production-agent", "at": iso(_t0), "expires": iso(_t0 + dt.timedelta(minutes=REVIEW_CLAIM_TTL_MIN))}}
+    assert _live_review_claim(_rc, at=_t0 + dt.timedelta(minutes=REVIEW_CLAIM_TTL_MIN - 1))["by"] == "Production-agent"; ok += 1  # live inside TTL
+    assert _live_review_claim(_rc, at=_t0 + dt.timedelta(minutes=REVIEW_CLAIM_TTL_MIN + 1)) is None; ok += 1                      # expired -> takeover allowed
     assert _live_review_claim({"review_claim": {"by": "x", "expires": "garbage"}}, at=_t0) is None; ok += 1  # bad claim never blocks
     assert _live_review_claim({}, at=_t0) is None; ok += 1                                                  # no claim, no block
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")

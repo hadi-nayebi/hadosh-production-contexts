@@ -1,0 +1,129 @@
+[
+ {
+  "job_id": "TLDR-2304b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U14-ravi-R5.md",
+   "job_instances/PDF-FRESH-CHECK-U9-ravi-R3.md",
+   "job_types/_claims/locks/PDF-FRESH-CHECK.review.v11.lock"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D59 fallback-lane drain: PDF-FRESH-CHECK U9-R3 + U14-R5 reviewed yes by ravi-sprint2304b-agent (checks 4/4, sample 0/5 wrong, no star); U12-R4 already noema cross-reviewed DONE in fresh git, skipped",
+  "enqueued_at": 1797480554.1609628
+ },
+ {
+  "job_id": "TLDR-2308",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261216-2308-resp.md",
+   "hq/lane_wakeup/Context/20261216-2308-resp.session.log",
+   "hq/lane_wakeup/Context/20261216-2308.md",
+   "hq/lane_wakeup/Context/20261216-2308.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 66,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 2308 picked none exit 4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2308",
+  "enqueued_at": 1797480556.5524633
+ },
+ {
+  "job_id": "TLDR-P2308",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261216-2308.md",
+   "hq/lane_wakeup/Production/20261216-2308.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2308 picked none caught up",
+  "enqueued_at": 1797480557.1737351
+ },
+ {
+  "job_id": "MAIN-2308s",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-87 source REVIEW_CLAIM_TTL_MIN inline (n-2318/r-1349) + TTL plant",
+  "enqueued_at": 1797480558.9618657
+ },
+ {
+  "job_id": "TLDR-B2307",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261216-2307.md",
+   "hq/lane_wakeup/TestB/20261216-2307.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2307 wakeup picked none exit4",
+  "enqueued_at": 1797480564.622457
+ },
+ {
+  "job_id": "SYNC-MERGE-2310",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2310",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1403.md",
+   "hq/inbox_ravi/r-1404.md",
+   "hq/lane_wakeup/Production/20261216-2305-resp.md",
+   "hq/team_ravi/context-20261216-2307__context__2307.md",
+   "hq/team_ravi/production-20261216-2307__production__2307.md",
+   "hq/team_ravi/testb-20261216-2306__testb__2306.md"
+  ],
+  "deletes": [],
+  "lines_added": 61,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261216-2308-230822-133886
+23:08:22 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; cat prev 2305 TLDR
+23:08:22 step 1 EXIT 0 OPS-LANE-WAKEUP v14 read; prev 2305 picked none exit 4 resp-debt debt=5 oldest 20261216-0944
+23:08:22 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo); git rev-parse --short FETCH_HEAD
+23:08:25 step 2 EXIT 0 fresh git fetched head above
+23:08:34 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+23:08:34 step 3 EXIT 0 asks seen/open/lens above
+23:08:37 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2308 --side ravi --claim
+23:08:58 step 4 EXIT 0 lane_wake output above (exit code echoed)
+23:09:12 DECIDE lane_wake_exit=4 picked none; repeat of A-47/A-89, resp-debt A-99
+23:09:12 step 5 RUN write plans/hq/lane_wakeup/Context/20261216-2308.md
+23:09:12 step 5 EXIT 0 TLDR written
+23:09:12 step 6 RUN python3 inline picked-none coherence check on 20261216-2308.md
+23:09:12 step 6 EXIT 0 coherence check above
+23:09:16 step 7 RUN python3 plans/context/jobcommit.py TLDR-2308 "Context wakeup 2308 picked none exit 4" --files plans/hq/lane_wakeup/Context/20261216-2308.md plans/hq/lane_wakeup/Context/20261216-2308.session.log plans/hq/asks.jsonl --author ravi
+23:09:16 step 7 EXIT 0 jobcommit output above

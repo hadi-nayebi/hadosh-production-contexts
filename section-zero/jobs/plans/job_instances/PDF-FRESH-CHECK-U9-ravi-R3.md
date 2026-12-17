@@ -81,7 +81,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U9-ravi-R3
 type_version: 11
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 3 unit-09 (new input; R1 unit-08, R2 unit-10): independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf (sha256 80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e)
   cold against transcript/visual/structure standards and the locked transcript; blind, non-maker; both sides run this same input (noema copy-mint at claim); mint-ahead fill enqueued 2026-12-16 (ravi-reviewer
@@ -149,6 +149,7 @@ history:
 - 2026-12-17T01:01:31+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent (C110, MAIN-1950r)
 - '2026-12-17T03:19:58+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T00:33:23+00:00, age 167m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T04:08:46+00:00 IN_REVIEW->DONE
 attempt_history:
 - id: PDF-FRESH-CHECK-U9-ravi-R3
   by: TestB-1819
@@ -178,6 +179,15 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T00:33:23+00:00, age 167m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T03:19:58+00:00'
+reviewed_at: '2026-12-17T04:08:46+00:00'
+review_wait_minutes: 215.4
+review:
+  by: ravi-sprint2304b-agent
+  verdict: 'yes'
+  evidence: 'sprint2304b fallback-lane cross-review (reassigned_from noema-cross-review, reassigned_to fallback-lane, 30m deadline exceeded, D59 judgment drain, no star): deliverable checks 4/4 rerun verbatim
+    exit 0, pdf sha256 80090bf8 recomputed match, done 0.759; sampled 5 verdicts vs rendered p2/p4 0 wrong: V5 FAIL typed captions no balloons, V8 FAIL pdfimages 760x428, V40 FAIL P3 torn-paper left edge,
+    P11 FAIL blank sheets no 2017 paper identity, P3 PASS boat on globe Spanish caption'
+  at: '2026-12-17T04:08:46+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

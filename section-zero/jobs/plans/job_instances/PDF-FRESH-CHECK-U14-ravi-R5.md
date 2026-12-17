@@ -81,7 +81,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U14-ravi-R5
 type_version: 11
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 5 unit-14 (new input; R1 U8, R2 U10, R3 U9, R4 U12): independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U14-noema-R3/unit-14.pdf (sha256
   285de95c9332b188e614dffb62fb986992283f0afacd5e77d4083ed78d807826) against transcript/visual/structure standards; same input both sides; noema assembly chosen so the U14 production pre-mint (ravi assembly)
@@ -148,6 +148,7 @@ history:
 - 2026-12-17T02:57:42+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 - '2026-12-17T03:41:33+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T02:56:02+00:00, age 46m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T04:08:46+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T03:11:52+00:00'
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
@@ -166,6 +167,15 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T02:56:02+00:00, age 46m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T03:41:33+00:00'
+reviewed_at: '2026-12-17T04:08:46+00:00'
+review_wait_minutes: 72.7
+review:
+  by: ravi-sprint2304b-agent
+  verdict: 'yes'
+  evidence: 'sprint2304b fallback-lane cross-review (reassigned_from noema-cross-review, reassigned_to fallback-lane, 30m deadline exceeded, D59 judgment drain, no star): deliverable checks 4/4 rerun verbatim
+    exit 0, pdf sha256 285de95c recomputed match, done 0.779; sampled 5 verdicts vs rendered p2/p3 0 wrong: V8 FAIL pdfimages 960x540, V25 FAIL P3 two arrows never thirteen, V41 FAIL dark void vs workshop
+    space, P6 FAIL blank glowing paper transformer unlettered, P3 PASS canoe kayak two tray arrows'
+  at: '2026-12-17T04:08:46+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

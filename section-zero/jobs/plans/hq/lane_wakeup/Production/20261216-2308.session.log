@@ -1,0 +1,14 @@
+session_id: sz-prod-lane-tldr-20261216-230812-worker
+23:08:15 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py asks.py
+23:08:15 step 1 EXIT 0 stamp 20261216-2308 files present
+23:08:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md
+23:08:20 step 2 EXIT 0 v14 read
+23:08:25 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+23:08:25 step 3 EXIT 0 open A-49 A-54 A-86 A-96 A-111 REPEATED; lens communication
+23:08:36 step 4 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo); ls lane_wakeup/Production
+23:08:36 step 4 EXIT 0 fresh; previous 2305 + resp present
+23:08:40 step 5 RUN cat 20261216-2305.md; python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2308 --side ravi --run-kind production --claim
+23:09:00 step 5 EXIT 4 NONE claimable; skipped ASSET-ADOPT-U9T-noema-R9 and ASSET-ADOPT-U13T-noema-R10 side noema != ravi
+23:09:02 step 6 RUN grep PIPELINE.md; ls 2247-resp.md 2305-resp.md
+23:09:02 step 6 EXIT 0 PIPELINE gen 2026-12-17T03:59:26Z PRODUCTION CAUGHT UP 267 DONE 0 open; both resp present
+23:09:05 step 7 DECIDE picked none caught up, no MINT ask, capacity to graduation

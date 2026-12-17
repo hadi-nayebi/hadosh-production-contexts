@@ -1,0 +1,26 @@
+session_id: testb-worker-20261216-2307-15362be5
+23:08:11 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs
+23:08:13 step 1 EXIT 0 no output
+23:08:13 step 2 RUN sed -n 1,200p plans/job_types/ops/OPS-LANE-WAKEUP.md
+23:08:13 step 2 EXIT 0 ---
+23:08:17 step 3 RUN cat plans/hq/lane_wakeup/TestB/20261216-2304.md
+23:08:17 step 3 EXIT 0 [WAKEUP · TestB · MINIMAL] 2304
+23:08:17 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+23:08:17 step 4 EXIT 0 seen
+23:08:18 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+23:08:18 step 5 EXIT 0 🔴 REPEATED A-36 LANE · Reconcile local claim ledger with instance files: PDF-FRESH-CHECK-U9-ravi-R3 and U12-ravi-R4 are CLAIMABLE unclaimed in file but picker r
+23:08:18 step 6 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+23:08:18 step 6 EXIT 0 growth
+23:08:22 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2307 --side ravi --claim
+23:08:38 step 7 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+23:08:42 step 8 RUN grep -H -m1 ^lifecycle: plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R3.md plans/job_instances/ASSET-ADOPT-U9T-ravi-R9.md plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R5.md plans/job_instances/ASSET-ADOPT-U13T-ravi-R10.md
+23:08:42 step 8 EXIT 0 plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R3.md:lifecycle: IN_REVIEW
+23:08:51 DECIDE picked none exit4; no job to run, TLDR MINIMAL with A-37 mint ask repeated not reworded
+23:09:02 step 9 RUN write TLDR plans/hq/lane_wakeup/TestB/20261216-2307.md
+23:09:02 step 9 EXIT 0 TLDR written
+23:09:07 step 10 RUN python3 -c import re,sys; t=open('plans/hq/lane_wakeup/TestB/20261216-2307.md').read(); L=t.splitlines(); ok=all(sum(1 for x in L if re.match(r'^'+p+r':',x))==1 for p in ('picked','stamps','checks','commit','findings','session','history_read','actions','worker_session')) and bool(re.match(r'^stamps: handoff-free; claimed none · submitted none · own [0-9.]+ min · wall [0-9.]+ min',t,re.M)); print('TLDR shape OK' if ok else 'TLDR shape FAIL'); sys.exit(0 if ok else 1)
+23:09:07 step 10 EXIT 1 TLDR shape FAIL
+23:09:18 step 11 RUN python3 -c import re,sys; t=open('plans/hq/lane_wakeup/TestB/20261216-2307.md').read(); L=t.splitlines(); ok=all(sum(1 for x in L if re.match(r'^'+p+r':',x))==1 for p in ('picked','stamps','checks','commit','findings','session','history_read','actions','worker_session')) and bool(re.search(r'^stamps: handoff-free; claimed none · submitted none · own [0-9.]+ min · wall [0-9.]+ min',t,re.M)); print('TLDR shape OK' if ok else 'TLDR shape FAIL'); sys.exit(0 if ok else 1)
+23:09:18 step 11 EXIT 0 TLDR shape OK
+23:09:24 step 12 RUN python3 plans/context/jobcommit.py TLDR-B2307 TestB 2307 wakeup picked none exit4 --files plans/hq/lane_wakeup/TestB/20261216-2307.md plans/hq/lane_wakeup/TestB/20261216-2307.session.log plans/hq/asks.jsonl --author ravi
+23:09:24 step 12 EXIT 0 2026-12-16 23:09:24 QUEUED TLDR-B2307 catalog/done (rowless): TestB 2307 wakeup picked none exit4 (3 files, depth 5)
