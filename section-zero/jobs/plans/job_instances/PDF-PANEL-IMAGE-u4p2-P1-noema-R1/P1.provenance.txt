@@ -1,0 +1,12 @@
+prompt: Recreate the first image as ONE single generated illustration with exactly the same composition, camera angle, framing and object positions, but with ALL lettering removed. Keep: warm wooden desk surface filling the frame; a large mint-green rectangular tray with rounded corners centered, containing a pale cream graph-paper surface with a fine green grid; thin green axis lines on the grid (one vertical line rising from lower center, one horizontal line) with NO labels; a small white toy boat with brown cabin blocks on the grid at lower center-left; two thin wooden sticks forming a small triangle beside it; a teal-green covered boat-shaped object on a white oval dish on the grid at lower right; a brown book partly visible at the left edge; two small cream cards at bottom left, one with a green leaf drawing and one with a brass key drawing (drawings only, no words). Remove completely: the speech balloon at top, the "[6, 2]" card at bottom, and the words History and Size - leave those zones calm and empty, showing plain desk or plain grid. No text, no letters, no numbers anywhere in the image. One shared warm light, real soft contact shadows under tray, boats and book, nothing pasted on, no collage, no split panels, no inset. Hand-painted comic illustration style matching the reference, clean shapes, warm workshop palette. Wide 16:9 panel.
+model: Muse media.image_gen (image-to-image from composition_ref)
+seed_or_id: media-generation-recreate-the-first-image-as-on-0-b083955e-4e48-40d1-a310-f7a1dc623696
+plan_row: PDF-PANEL-IMAGE-u4p2-P1-noema-R1
+cite: Hadi D40/D41/D42 2026-12-16; PDF-PANEL-IMAGE@v9; skill PDF-PANEL-IMAGE@47434c0c59c6
+ref_kind: approved_panel
+composition_ref: plans/context/units/panel-refs/u4p2-P1-ref.png
+composition_ref_sha: ceb6f9419227d3434eaca3a392e9698344062d1c9ce8c17906f56d0b488ecf2b
+plate_sha: 2b6a53fb61e5bbb97bb34ef5d186a289febeb4b755be8ef22139d4ae93edbba7
+image_sha: 5bb77bb3a8222a4f3e0f35b802360aafe4f2c78ceda8c1665d688d8bf64796e2
+style_category: WORKSHOP
+overlay: balloon, [6, 2] card and History/Size labels composited from approved reference pixels (cream/ink component mask, hole-filled, feathered); mask P1-mask.png
