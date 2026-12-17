@@ -623,6 +623,33 @@ def audit(iid, fm, cache, tv):
         elif _kill != 2 * _bucket:
             f.append(("C21", f"kill_at_minutes {fm.get('kill_at_minutes')!r} != 2 x size_bucket {_bucket} (kill clock unbound)",
                       "restamp kill_at_minutes to twice the bucket, both copies"))
+    # C22 estimate fits the bucket (queueR410): the bucket is the estimate
+    # rounded up (TEMPLATE sizing), so estimated_minutes must be present,
+    # positive and no larger than size_bucket — but audit never read it, so
+    # an open test round estimating 45 minutes inside bucket 10 (kill 20),
+    # or carrying estimated_minutes 0 / "soon" / nothing, audited [] clean
+    # on pristine code [c22-estimate-blind]. An estimate above the bucket
+    # means the kill clock understates the work and fires mid-run on a
+    # healthy lane; a missing/garbage estimate means the bucket was never
+    # derived from anything. Sampled live instances carry 6-10 in bucket
+    # 10. Production exempt like C14/C16-C21.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        def _pos_int22(x):
+            if isinstance(x, bool):
+                return 0
+            try:
+                n = int(str(x).strip())
+            except Exception:
+                return 0
+            return n if n > 0 else 0
+        _est = _pos_int22(fm.get("estimated_minutes"))
+        _bkt = _pos_int22(fm.get("size_bucket"))
+        if not _est:
+            f.append(("C22", f"estimated_minutes {fm.get('estimated_minutes')!r} is missing/not a positive estimate",
+                      "stamp estimated_minutes from the type estimate, both copies"))
+        elif _bkt in (5, 10, 20, 30, 60) and _est > _bkt:
+            f.append(("C22", f"estimated_minutes {_est} exceeds size_bucket {_bkt} (kill clock understates the work)",
+                      "re-bucket to the estimate rounded up and restamp kill_at_minutes, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1009,6 +1036,20 @@ def selftest():
     chk("C21 missing sizing flagged", _c21({}))
     chk("C21 production bad sizing clean",
         not _c21({"run_kind": "production", "size_bucket": 90, "kill_at_minutes": 999}))
+    # C22 plants: estimate present, positive, fits bucket (queueR410)
+    def _c22(mut):
+        return any(c == "C22" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, size_bucket=10, kill_at_minutes=20, **mut),
+                   {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C22 estimate fits bucket clean", not _c22({"estimated_minutes": 9}))
+    chk("C22 estimate equals bucket clean", not _c22({"estimated_minutes": 10}))
+    chk("C22 estimate above bucket flagged", _c22({"estimated_minutes": 45}))
+    chk("C22 zero estimate flagged", _c22({"estimated_minutes": 0}))
+    chk("C22 garbage estimate flagged", _c22({"estimated_minutes": "soon"}))
+    chk("C22 missing estimate flagged", _c22({}))
+    chk("C22 production bad estimate clean",
+        not _c22({"run_kind": "production", "estimated_minutes": 45}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
