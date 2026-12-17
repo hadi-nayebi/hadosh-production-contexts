@@ -421,3 +421,24 @@ PIPELINE enumeration fix naming awaiting-review 6 oldest-first
 (r-1348), A-78 predicate accepted; roast cross-review queue
 undrained oldest 00:01Z, claimable 0 mint-ahead thin, genesis
 OPS-CONDENSE mint-or-park owed, skill debt 128 measured.
+
+## Drop 30 — 2026-12-16 22:37 EST (objquest30)
+Deviation headline bound: deviation_check.py now refuses when
+DEVIATION_TOP10.md and deviation_queue.json carry different or
+missing deviation N/M headlines (252 quoted vs 253 recomputed,
+watchdog2118; live pair agrees 249/419, verdict exit 0; plants
+mismatch/missing/over-denominator, selftest 10/10). WAKEUP naming
+live both sides: report_log dual-accepts WAKEUP/TLDR prefixes
+(n-2356 verified 22/22), D61 staged cutover; batch-gate
+lane_wakeup mirror claimed WAKEUP-2245a in parallel, not duplicated.
+Census PIPELINE gen 03:23Z: instances 501, DONE 427, CLAIMABLE 0,
+SUBMITTED 1, IN_REVIEW 4, HELD 22, BLOCKED 2, awaiting review 5;
+stars 39, graduated 7/101, production caught up, graduation the
+bottleneck, mint-ahead depth 1/2 all four lanes.
+Ravi supervision 18/25 stands (sequence 4, allocation 3,
+mint-ahead 3, gate closure 4, contract freshness 4): credit WAKEUP
+gate dual-accept landed same evening as naming, D59/D61 rows in,
+U9 PDF landed at exact pin, deadline sweep awaiting 8->5;
+roast claimable 0 with depth 1/2 every lane, resp debt 5 oldest
+0944, deviation headline unbound until this drop, genesis
+OPS-CONDENSE mint-or-park still owed main.

@@ -75,6 +75,17 @@ def verdict(plans):
         errs.append(f"hadi-gated {sorted(leak)} in top10/queue -- excluded means excluded")
     if not str(q.get("t") or "").strip() or not str(q.get("source") or "").strip():
         errs.append("queue missing t/source stamp -- unstamped re-rank cannot be quoted")
+    # objquest30 headline binding: deviation N/M was quoted 252 in one
+    # file and recomputed 253 from glossary (watchdog2118) -- the two
+    # deviation truths must carry the same headline or neither is quoted.
+    th = re.search(r"[Dd]eviation (\d+)/(\d+)", top)
+    qh = re.search(r"[Dd]eviation (\d+)/(\d+)", str(q.get("source") or ""))
+    if not th or not qh:
+        errs.append("deviation headline missing in top10 or queue source -- unbound headline cannot be quoted")
+    elif th.groups() != qh.groups():
+        errs.append(f"deviation headline top10 {th.group(1)}/{th.group(2)} != queue {qh.group(1)}/{qh.group(2)} -- two truths")
+    elif int(th.group(1)) > int(th.group(2)):
+        errs.append(f"deviation headline {th.group(1)}/{th.group(2)} numerator exceeds denominator")
     if errs:
         return 1, "REFUSED " + "; ".join(errs)
     return 0, (f"deviation ok: top10 {head} == queue head, queue {len(queue)}, "
@@ -85,14 +96,14 @@ def selftest():
     import tempfile
     ids = [f"C{100 + i}" for i in range(10)]
 
-    def run(rows, queue, gated=()):
+    def run(rows, queue, gated=(), top_head="Deviation 249/419", q_head="deviation 249/419"):
         with tempfile.TemporaryDirectory() as td:
             os.makedirs(os.path.join(td, "plan"))
-            body = "\n".join(
+            body = top_head + "\n" + "\n".join(
                 f"| {n} | {cid} concept | both | owner | done-when | {st} |"
                 for n, cid, st in rows)
             open(os.path.join(td, "plan", "DEVIATION_TOP10.md"), "w").write(body)
-            json.dump({"t": "2026-12-16T19:05", "source": "plant",
+            json.dump({"t": "2026-12-16T19:05", "source": "plant " + q_head,
                        "hadi_gated_excluded": list(gated), "queue": queue},
                       open(os.path.join(td, "plan", "deviation_queue.json"), "w"))
             return verdict(td)[0]
@@ -108,6 +119,9 @@ def selftest():
         ("queue duplicate refuse", run(honest, ids + [ids[0]]) == 1),
         ("gated leak refuse", run(honest, ids + ["C223"], gated=["C223"]) == 1),
         ("nine rows refuse", run(honest[:9], ids[:9]) == 1),
+        ("headline mismatch refuse", run(honest, ids + ["C200"], q_head="deviation 253/419") == 1),
+        ("headline missing refuse", run(honest, ids + ["C200"], top_head="no headline") == 1),
+        ("headline over denominator refuse", run(honest, ids + ["C200"], top_head="Deviation 420/419", q_head="deviation 420/419") == 1),
     ]
     bad = [n for n, ok in cases if not ok]
     print(f"deviation_check selftest {len(cases) - len(bad)}/{len(cases)}"
