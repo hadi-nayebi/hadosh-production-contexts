@@ -1009,12 +1009,28 @@ def canon_type(v):
     return re.sub(r"[^a-z0-9]", "", _norm_id(v))
 
 
+def _side_of(fm):
+    s = str(fm.get("side") or "").strip().casefold()
+    return s if s in ("ravi", "noema") else ""
+
+
 def cmd_one_open(a):
     want = canon_unit(a["unit"])
     try:
         insts = all_inst()
     except ValueError as e:
         return refuse(str(e))
+    # UNIT-PDF v11 (side-named targets): one-open counts per side for
+    # UNIT-PDF test copies — the ravi and noema copies of one round are
+    # two parents by design, each sealing into its own instance folder.
+    # A copy with no side (production/pool) counts against every side,
+    # and every other composite type keeps the per-unit rule.
+    named = [fm for fm in insts if fm.get("instance_id") == a["instance"]]
+    my_side = _side_of(named[0]) if named else ""
+    per_side = canon_type(a["type"]) == canon_type("UNIT-PDF") and bool(my_side)
+
+    def other_side(fm):
+        return per_side and _side_of(fm) not in ("", my_side)
     # r10: a second pack reusing instance_id P1 was excluded by the
     # != instance filter; duplicate identity refuses outright.
     # UNIT-PDF r8: the named instance itself was never read (missing /
@@ -1027,7 +1043,8 @@ def cmd_one_open(a):
                 fm.get("instance_id") != a["instance"]:
             # r10: CANCELLED pack carrying Lifecycle: RUNNING beside it
             err = record_key_error(fm, f"instance {fm.get('instance_id')}")
-            if err and canon_unit(unit_of(fm)) in (want, ""):
+            if err and canon_unit(unit_of(fm)) in (want, "") \
+                    and not (other_side(fm) and canon_unit(unit_of(fm)) == want):
                 return refuse(err)
         if (canon_type(fm.get("type_id")) == canon_type(a["type"])
                 and fm.get("instance_id") != a["instance"]
@@ -1041,7 +1058,7 @@ def cmd_one_open(a):
             # is half-minted and unbound, so it could be this unit and
             # refuses for every unit until bound or terminally closed.
             got = canon_unit(unit_of(fm))
-            if got == want or not got:
+            if (got == want and not other_side(fm)) or not got:
                 return refuse(f"another open-or-done {a['type']} for unit {a['unit']}: "
                               f"{fm['instance_id']} ({fm.get('lifecycle')}, "
                               f"scope.unit {unit_of(fm)!r})")
@@ -1072,7 +1089,7 @@ def selftest():
     def inst(iid, typ, life="DONE", parent="P1", unit="7",
              src="plans/context/units/unit-07/TRANSCRIPT_LOCKED.md @abc123",
               obj="", redo="", done_at=None, maker=None, claimed=None,
-              claimed_at="2026-12-15T09:00:00+00:00"):
+              claimed_at="2026-12-15T09:00:00+00:00", side=""):
         if done_at is None:  # register after producer, review last (r6 sequence)
             done_at = {"ASSET-REGISTER": "2026-12-15T10:30:00+00:00",
                        "ASSET-PACK-REVIEW": "2026-12-15T11:00:00+00:00"}.get(
@@ -1084,7 +1101,8 @@ def selftest():
                     f"claimed_by: '{claimed if claimed is not None else 'worker-' + iid}'\n"
                     f"claimed_at: '{claimed_at}'\n"
                     f"maker_run: '{maker if maker is not None else 'run-' + iid}'\n"
-                    f"done_at: '{done_at}'\n---\n")
+                    f"done_at: '{done_at}'\n"
+                    + (f"side: {side}\n" if side else "") + "---\n")
 
     def run(fn, a, want, label, stdin=None):
         old = sys.stdin
@@ -1168,6 +1186,25 @@ def selftest():
     inst("P2", "UNIT-PDF", life="CLAIMABLE", parent="")
     run(cmd_one_open, {"type": "UNIT-PDF", "unit": "7", "instance": "P1"}, 3, "second open parent")
     os.remove(os.path.join(INST, "P2.md"))
+    # v11 per-side one-open plants: other-side test copy is clean,
+    # same-side second and side-less (pool) copies still refuse, and a
+    # non-UNIT-PDF composite keeps the per-unit rule.
+    inst("P1", "UNIT-PDF", life="RUNNING", parent="", side="ravi")
+    inst("P2", "UNIT-PDF", life="CLAIMABLE", parent="", side="noema")
+    run(cmd_one_open, {"type": "UNIT-PDF", "unit": "7", "instance": "P1"}, 0,
+        "v11 other-side UNIT-PDF copy clean")
+    run(cmd_one_open, {"type": "UNIT-PDF", "unit": "7", "instance": "P2"}, 0,
+        "v11 other-side UNIT-PDF copy clean (mirror)")
+    inst("P3", "UNIT-PDF", life="CLAIMABLE", parent="", side="ravi")
+    run(cmd_one_open, {"type": "UNIT-PDF", "unit": "7", "instance": "P1"}, 3,
+        "v11 same-side second UNIT-PDF refused")
+    os.remove(os.path.join(INST, "P3.md"))
+    inst("P3", "UNIT-PDF", life="CLAIMABLE", parent="")
+    run(cmd_one_open, {"type": "UNIT-PDF", "unit": "7", "instance": "P1"}, 3,
+        "v11 side-less pool UNIT-PDF counts against a side")
+    os.remove(os.path.join(INST, "P3.md"))
+    os.remove(os.path.join(INST, "P2.md"))
+    inst("P1", "UNIT-PDF", life="RUNNING", parent="")
 
     inst("P1", "ASSET-PACK", life="RUNNING", parent="")  # r9: parent binds
     # ASSET-PACK: plan 2 produced + 1 reuse

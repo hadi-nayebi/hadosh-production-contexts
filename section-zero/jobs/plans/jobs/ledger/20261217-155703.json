@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "S1MINT-1555a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/composite_check.py",
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/UNIT-PDF.fix.v10.lock",
+   "job_types/_writer/specs_ravi_unitpdf_sidenamed_v11.json",
+   "job_types/pdf/UNIT-PDF.md"
+  ],
+  "deletes": [],
+  "lines_added": 186,
+  "lines_removed": 24,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "UNIT-PDF v11 side-named target rule: each side writes plans/job_instances/<instance_id>/UNIT_PDF_STATUS.md, transcript+video_json pinned in source, no target inside another round folder, one-open counts per side (composite_check per-side for UNIT-PDF test copies, pool counts against all, selftest 237/237); claim lock fix v10; spec specs_ravi_unitpdf_sidenamed_v11",
+  "enqueued_at": 1797540959.1553023
+ },
+ {
+  "job_id": "CLAIM-Context-1555",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R6.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-WAKEUP-ravi-R6 by Context-1555 before work",
+  "enqueued_at": 1797541009.650573
+ },
+ {
+  "job_id": "CLAIM-TestB-1555",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R101.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-FRESH-CHECK-U12-ravi-R101 by TestB-1555 before work",
+  "enqueued_at": 1797541011.1221545
+ },
+ {
+  "job_id": "SWEEP-1557",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261217-1554__testb__1554.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

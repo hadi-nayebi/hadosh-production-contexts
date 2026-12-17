@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R6
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R6 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of Context runs as this test instance; report judged against git. Aspect this round: the first wake of the primary
   lanes after the 100-job reservoir lands (full priority-sorted pick list, many CLAIMABLE PDF test rounds): priority sort, side filter and input-producer guard under a full queue, unlike R4 which woke on
@@ -115,8 +115,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1555
+claimed_at: '2026-12-17T20:56:47+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -149,11 +149,14 @@ critique:
   by: noema-wake1528
   at: '2026-12-17T20:44:12+00:00'
   verdict: clean
-  note: 'pass 2 (non-minting side, minted_by ravi, answering r-1962): verified targeted GraphQL head 2b9f449e, YAML parses, no MISSING, all source pins at pinned blob, pair noema-R6 identical input_sha/source, same aspect (primary lanes after reservoir, lane-named objective), targets side-disjoint, report target absent, lane Context lead ravi; no defect found, readiness flip PENDING->CLAIMABLE inputs ready'
+  note: 'pass 2 (non-minting side, minted_by ravi, answering r-1962): verified targeted GraphQL head 2b9f449e, YAML parses, no MISSING, all source pins at pinned blob, pair noema-R6 identical input_sha/source,
+    same aspect (primary lanes after reservoir, lane-named objective), targets side-disjoint, report target absent, lane Context lead ravi; no defect found, readiness flip PENDING->CLAIMABLE inputs ready'
   side: noema
 history:
 - 2026-12-17T18:29:18+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:44:12+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T20:56:47+00:00 CLAIMABLE->CLAIMED by Context-1555
+kill_at: '2026-12-17T21:16:47+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions
