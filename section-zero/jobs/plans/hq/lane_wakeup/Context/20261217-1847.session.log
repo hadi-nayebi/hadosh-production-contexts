@@ -1,0 +1,27 @@
+session_id: ctx-worker-20261217-1847-11ebd381
+18:47:40 step 1 RUN cd ~/workspace/section-zero/polish && date; ls/sed OPS-LANE-WAKEUP.md
+18:47:40 step 1 EXIT 0 type v15 read
+18:48:00 step 2 RUN git fetch muse/sz-jobs; cat prev 1840 report+resp; asks seen/open/lens
+18:48:20 step 2 EXIT 0 fetch ok prev pair read asks seen/open lens=truth
+18:48:20 step 3 RUN asks open > scratch/ctx1847-asks.txt; lane_wake --lane Context --worker Context-1847 --side ravi --claim
+18:48:45 step 3 EXIT 0 REVIEW cross-review PDF-SEG-DRAFT-U10S3-noema-REG5 injected, resp-debt6, kill-scan x6
+18:48:45 step 4 RUN grep prior review-pick TLDR shapes; read instance front matter + type PDF-SEG-DRAFT v18 head
+18:49:00 step 4 EXIT 0 instance SUBMITTED v18 files present
+18:49:00 step 5 RUN sed instance tail fields; jq draft panels; cat submit; partner lifecycle/draft compare
+18:49:30 step 5 EXIT 0 draft P11-P15 read partner DONE
+18:49:30 step 6 RUN context_pack cat; transcript grep beats; partner draft jq diff summary; source sha hash-objects
+18:50:00 step 6 EXIT 0 pins 4/4 match panels/balloons vs transcript+pack correct no readouts named
+18:50:00 step 7 RUN python yaml extract deliverable checks and run each (5 checks)
+18:50:20 step 7 EXIT 2 check2 sh syntax (jq parens) other 4 exit0
+18:50:20 step 8 RUN rerun all 5 deliverable checks under /bin/bash
+18:51:00 step 8 EXIT 2 check2 quoting breaks extracted; engine run-checks exists
+18:51:00 step 9 RUN jobs.py run-checks PDF-SEG-DRAFT-U10S3-noema-REG5
+18:51:20 step 9 EXIT 1 run-checks FAIL check2 syntax exit2 others 0
+18:51:20 step 10 RUN manual jq substance check (quote repaired in scratch only) + owed reviews scan
+18:52:00 step 10 EXIT 2 manual quote repair failed; root cause unescaped single-quote panel-?s at check offset2083; owed own SUBMITTED ravi FRESH-CHECK-U13-R25, xrev U13/U14 noema + this
+18:52:00 step 11 RUN jq part alone + python substance equivalent for check2 second half
+18:52:30 step 11 EXIT 0 jq exit0 python substance True; A-148 is check2 fault repeat
+18:52:30 step 12 RUN asks add NOEMA kill-scan OPS-LANE-RESPOND-noema-R12 concept C110
+18:52:40 step 12 EXIT 0 A-521 added
+18:52:40 step 13 RUN write TLDR 20261217-1847.md with asks appended; jobcommit TLDR-1847
+18:53:00 DECIDE recommend cross-review yes: output correct, check2 fault is known type/mint A-148 not maker

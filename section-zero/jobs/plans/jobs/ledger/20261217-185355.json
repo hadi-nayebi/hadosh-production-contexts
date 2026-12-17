@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "CLAIM-Production-1851",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U14-noema-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-ASSEMBLE-U14-noema-REG6 by Production-1851 before work",
+  "enqueued_at": 1797551572.2785525
+ },
+ {
+  "job_id": "TLDR-1847",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1847.md",
+   "hq/lane_wakeup/Context/20261217-1847.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 100,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1847 cross-review PDF-SEG-DRAFT-U10S3-noema-REG5 evidence",
+  "enqueued_at": 1797551612.5837498
+ },
+ {
+  "job_id": "CLAIM-TestB-1852",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U14-ravi-R26.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-FRESH-CHECK-U14-ravi-R26 by TestB-1852 before work",
+  "enqueued_at": 1797551615.5867813
+ },
+ {
+  "job_id": "SWEEP-1853",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1844-resp.md",
+   "hq/team_ravi/production-20261217-1851__production__1851.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
