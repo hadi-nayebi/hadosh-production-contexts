@@ -1,0 +1,11 @@
+session_id: reviews-1208-6eae5183
+RUN sync diff-first fetch 24 head 6eae5183129b2b51506ce37b032d30b4121f8ee6 exit 0; sync set verified
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer
+RUN read previous WAKEUP 20261217-1158 + 1149; resps missing, resp-debt escalation-only
+RUN SZ_HEAD_SHA=6eae5183129b2b51506ce37b032d30b4121f8ee6 lane_wake.py --lane Reviews --worker Reviews-1208 --side noema --claim exit 0 fallback review PDF-RAISE10-U6-ravi-R5
+DECIDE worker never stamps; re-verify 5 deliverable checks verbatim + partner same-input comparison (partner DONE since 1158)
+RUN fetch 5 declared PDF blobs at pinned shas (cumulative 29 <50) exit 0; sha256 recomputed source/new/neighbours/partner
+RUN deliverable checks 0-4 verbatim exit 0 0 0 0 0; readers pdf_fresh_check exit 1 known H-PDF-READER-PIN, other 3 exit 0
+DECIDE verdict recommendation yes for ravi-R5; partner noema build.log sha mismatch routed as finding, not ravi defect
+SKIP side:ravi build PDF-LEGIBILITY-U14-ravi-R13; SKIP minting/claiming/stamping (worker layer)
+RUN WAKEUP v15 deliverable check + commit queued TLDR-1208 + readback (see commit result)
