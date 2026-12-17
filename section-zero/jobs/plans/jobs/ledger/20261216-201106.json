@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-P2008",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Production/20261216-2008.md",
+   "hq/lane_tldr/Production/20261216-2008.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2008 picked none caught up",
+  "enqueued_at": 1797469798.0049412
+ },
+ {
+  "job_id": "MAIN-2010n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1319.lock",
+   "hq/inbox_ravi/r-1319.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1319 review stamps design + rule19 landed",
+  "enqueued_at": 1797469810.170397
+ },
+ {
+  "job_id": "SWEEP-2011",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-2006-resp.md",
+   "hq/team_ravi/production-20261216-2008__production__2008.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

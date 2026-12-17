@@ -309,3 +309,8 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T01:08:55Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T01:08:58Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T01:08:58Z"}
+{"ev": "add", "id": "A-67", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "regen star ledger: 79m old at 20:09, +1 ledger-only star and graduated 7 vs 6 inst unreconciled", "evidence": "fresh git 6190ebee5 ledger generated 2026-12-16T23:50Z git_ref 44489f826; compute ledger_check stars 39 vs instances 38; n-2313 asks ledger regen", "ts": "2026-12-17T01:10:11Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T01:10:20Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T01:10:20Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T01:10:45Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "truth", "ts": "2026-12-17T01:10:46Z"}
