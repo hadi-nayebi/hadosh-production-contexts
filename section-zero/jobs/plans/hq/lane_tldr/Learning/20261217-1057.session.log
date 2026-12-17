@@ -1,0 +1,10 @@
+session_id: learning-1057-worker-0061a192
+RUN sync.py diff-first fetch_gate<50 exit 0 — head 0061a192f87aa29f5864629f86f919c3b070d8e8, fetch 46 deferred 1624, named sync-set sha-ok, learning_tldr 262/262
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v15 + lanes.noema.yaml exit 0 — Learning=condenser max_claimed 1, resp-debt escalation-only
+RUN lane_wake.py --lane Learning --worker Learning-1057 --side noema --claim (SZ_HEAD_SHA=0061a192) exit 0 — ESCALATION resp-debt debt=1 oldest 1037, no condenser claimable, fallback REVIEW PDF-SEGMENT-U12-noema-REG7 assigned
+RUN jobs.py run-checks PDF-SEGMENT-U12-noema-REG7 exit 0 — file/file/hq_note exit 0 CHECKS GREEN
+RUN targeted blob fetch instance file at head exit 0 — lifecycle DONE, fallback verdict yes Forward-agent 2026-12-17T15:40:02Z; lane_wake assignment was stale-local
+DECIDE picked none, do not stamp duplicate review; bounded audit = stale-instance fallback recurrence, gate routed in actions
+DECIDE resp debt 1037 + unlanded 1047 pair routed to agent; empty condenser wake, stop-cron/genesis routed
+DECIDE STANDARD TLDR queued TLDR-1057
+SKIP audio/team/HQ/inbox (worker layer only)
