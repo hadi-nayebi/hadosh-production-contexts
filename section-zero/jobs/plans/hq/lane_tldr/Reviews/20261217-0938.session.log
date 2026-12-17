@@ -1,0 +1,14 @@
+session_id: reviews-0938-cec7bb26
+RUN sync diff-first targeted fetch 31 fetch_gate exit 0 head cec7bb26d2f040639dd3ce549157be524867bd0d seed reviews-20261217-0918 remainder 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer
+RUN read previous WAKEUP 20261217-0928 resp missing resp-debt escalation-only
+DECIDE resp-debt picker debt=7 oldest 20261216-2248 escalation-only v12 pick not blocked
+RUN verify local sha job_instances 731/731 core/jobs 75/75 lane_tldr/Reviews 240/240 exit 0
+RUN SZ_HEAD_SHA=cec7bb26d2f040639dd3ce549157be524867bd0d lane_wake.py --lane Reviews --worker Reviews-0938 --side noema --claim exit 0
+DECIDE picker fallback OPS-LANE-WAKEUP-noema-R4 third re-verification 0908/0918 undrained stamp owed
+RUN jobs.py run-checks OPS-LANE-WAKEUP-noema-R4 --live exit 0 checks 2/2 CHECKS GREEN
+RUN sample 5 claims pins 4/4 claim commit e29a121a status 200 stamps own 27.0 vs engine 12.6 wrong 4/5
+DECIDE recommend agent verdict yes minor own-minutes mismatch worker never stamps
+SKIP minting stars team post HQ inbox voice note worker layer only
+SKIP claim side:ravi build own-production review none picked
+RUN WAKEUP deliverable check exit 0 before commit
