@@ -1006,6 +1006,29 @@ def audit(iid, fm, cache, tv):
                 any(not isinstance(_v, str) or not _v.strip() for _v in _tp):
             f.append(("C39", f"target_paths {_tp!r} is not a list of JSON-pointer strings (write boundary)",
                       "stamp target_paths as pointer strings, [] if no JSON writes, both copies"))
+    # C40 may_create_paths names the create boundary (watchdog0813):
+    # TEMPLATE may_create_paths is CREATE types only -- the paths/pointers
+    # a round may bring into existence (key_add_remove_outside_may_create
+    # at seal) -- but audit only intersected it (C13) and identity-checked
+    # it (C17), never validated its shape, so an open test round with it
+    # missing, a string, or numeric/empty entries audited with findings
+    # identical to a clean [] on pristine code, all shapes planted
+    # [c40-may-create-blind]. A string value iterates per-character in
+    # C13/C17, so the create boundary is unenforceable and pair overlap
+    # compares characters, not paths. Entries may be path strings or
+    # {path: ...} dicts (the shape C13/C17 already read); empty list is
+    # honest (no creates). Production exempt like C14/C16-C39. Sampled
+    # live PDF-FRESH-CHECK-U11-noema-R8 (two instance paths) and
+    # PDF-LEGIBILITY-U6-noema-R10 (JSON pointers) carry string lists.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        _mc = fm.get("may_create_paths")
+        def _mc_ok(_v):
+            if isinstance(_v, dict):
+                _v = _v.get("path")
+            return isinstance(_v, str) and bool(_v.strip())
+        if not isinstance(_mc, list) or any(not _mc_ok(_v) for _v in _mc):
+            f.append(("C40", f"may_create_paths {_mc!r} is not a list of create-path strings (create boundary)",
+                      "stamp may_create_paths as path strings, [] if no creates, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1814,6 +1837,38 @@ def selftest():
     chk("C39 empty entry flagged", _c39({"target_paths": ["  "]}))
     chk("C39 production missing target_paths clean",
         not _c39({"run_kind": "production"}))
+    # C40 plants: may_create_paths create list present (watchdog0813)
+    def _c40(mut):
+        return any(c == "C40" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, git_schema={},
+                        scope={"video": "section-zero", "unit": "unit-06",
+                               "segment": "", "scene": "", "beat": ""},
+                        attempts=0, held_minutes=0, target_paths=[],
+                        **dict(_pick), **dict(_io), **dict(_shelf), **mut),
+                   {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C40 empty may_create_paths clean", not _c40({"may_create_paths": []}))
+    chk("C40 path may_create_paths clean",
+        not _c40({"may_create_paths": ["plans/x.md", "/panels"]}))
+    chk("C40 dict-path may_create_paths clean",
+        not _c40({"may_create_paths": [{"path": "plans/x.md"}]}))
+    chk("C40 missing may_create_paths flagged", _c40({}))
+    chk("C40 string may_create_paths flagged",
+        _c40({"may_create_paths": "plans/x.md"}))
+    chk("C40 numeric entry flagged", _c40({"may_create_paths": [7]}))
+    chk("C40 empty entry flagged", _c40({"may_create_paths": ["  "]}))
+    chk("C40 dict without path flagged", _c40({"may_create_paths": [{}]}))
+    chk("C40 production missing may_create_paths clean",
+        not _c40({"run_kind": "production"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
