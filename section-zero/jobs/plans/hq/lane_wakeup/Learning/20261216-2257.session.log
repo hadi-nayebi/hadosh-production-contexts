@@ -1,0 +1,11 @@
+session_id: learning-2257-worker-f2d9fbf86ea3
+RUN sync diff-first from lane-learning-2237 base; first head ceaaa795 fetch-gate 127 on stale 2007 base exit 2, rebased, head 5da69f05ac2216410475dc52fb3d0ce602e1f67f, targeted fetch 38 (<50) exit 0, sync-set sha-ok all named
+RUN read OPS-LANE-WAKEUP v13 + OPS-LANE-RESPOND v14 + lanes.noema.yaml (Learning=condenser) exit 0
+RUN read previous Learning 20261216-2237 wakeup + resp at head; pairing 32/32; 2247 wake absent at head
+DECIDE resp-debt none for Learning; 2247 skipped cycle named in findings, v13 escalation-only, claim attempted
+RUN SZ_HEAD_SHA=5da69f05ac2216410475dc52fb3d0ce602e1f67f lane_wake.py --lane Learning --worker Learning-2257 --side noema --claim exit 3 (none claimable, review-instead reviewer work)
+DECIDE exit-3 bounded audit instead of idle: lifecycle/condenser/duplicate-key/pairing/mint_queue/LESSONS census exit 0
+BLOCKED condenser mint starvation: 0 condenser instances ever, mint_queue 2 entries zero CONDENSE/LIAISON, 33rd empty wake, owner lead mint-or-park
+SKIP review-instead list (reviewer role, not condenser); no mint by lane (stars before backlog)
+RUN deliverable 1 check verbatim exit 0 before commit
+DECIDE report in new lane_wakeup path + WAKEUP first line per v13
