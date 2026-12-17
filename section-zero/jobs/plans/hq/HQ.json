@@ -8280,6 +8280,7 @@
 {"id": "ctx-lane-20261217-0502-resp", "lane": "Context", "tldr": "20261217-0502", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:respond] A-99, F2 [L:engine] A-166, F3 [L:claim] A-209, F4 [L:mint] A-156, F5 [L:mint] A-197", "resp": "plans/hq/lane_wakeup/Context/20261217-0502-resp.md", "at": "2026-12-17 05:07 EST"},
 {"id": "fwd-lane-20261217-0503-resp", "lane": "Forward", "tldr": "20261217-0503", "decision": "blocked", "flow": "escalated", "findings_routed": "F1 F2 to leads", "resp": "plans/hq/lane_wakeup/Forward/20261217-0503-resp.md", "at": "2026-12-17 05:12 EST"},
 {"id": "learn-lane-20261217-0507-resp", "lane": "Learning", "tldr": "20261217-0507", "decision": "accept", "exit": "pass", "resp": "plans/hq/lane_tldr/Learning/20261217-0507-resp.md", "body": "Learning 0507 accept", "at": "2026-12-17 05:13 EST"},
-{"id": "fwd-lane-20261217-0511-resp", "lane": "Forward", "tldr": "20261217-0511", "decision": "accept", "flow": "none", "findings_routed": "F1 to leads", "resp": "plans/hq/lane_wakeup/Forward/20261217-0511-resp.md", "at": "2026-12-17 05:18 EST"}
+{"id": "fwd-lane-20261217-0511-resp", "lane": "Forward", "tldr": "20261217-0511", "decision": "accept", "flow": "none", "findings_routed": "F1 to leads", "resp": "plans/hq/lane_wakeup/Forward/20261217-0511-resp.md", "at": "2026-12-17 05:18 EST"},
+{"id": "learn-lane-20261217-0517-resp", "lane": "Learning", "tldr": "20261217-0517", "decision": "accept", "exit": "pass", "resp": "plans/hq/lane_tldr/Learning/20261217-0517-resp.md", "body": "Learning 0517 accept", "at": "2026-12-17 05:24 EST"}
 ]
 }
