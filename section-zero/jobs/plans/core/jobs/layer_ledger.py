@@ -32,7 +32,32 @@ def tags(text, unknown=None):
         elif unknown is not None: unknown[t] += 1
     return out
 
+def validate_backfill(backfill):
+    # Backfill is curated data, not findings text: a malformed shape must refuse,
+    # never count. A string value ("picker") used to Counter() into single
+    # letters and print "improve next: p, i" exit 0; an unknown layer ("banana")
+    # used to print as the hottest layer [layer-ledger-backfill-blind].
+    if not isinstance(backfill, dict):
+        raise ValueError(f"backfill must be a JSON object of run -> [layers], got {type(backfill).__name__}")
+    out = {}
+    for stem, ls in backfill.items():
+        if not isinstance(stem, str) or not stem:
+            raise ValueError(f"backfill run key must be a non-empty string, got {stem!r}")
+        if not isinstance(ls, list):
+            raise ValueError(f"backfill[{stem!r}] must be a list of layers, got {type(ls).__name__}")
+        norm = []
+        for t in ls:
+            if not isinstance(t, str):
+                raise ValueError(f"backfill[{stem!r}] layer must be a string, got {t!r}")
+            t = ALIASES.get(t.lower(), t.lower())
+            if t not in LAYERS:
+                raise ValueError(f"backfill[{stem!r}] unknown layer {t!r} (fix the tag or add the layer)")
+            norm.append(t)
+        out[stem] = norm
+    return out
+
 def ledger(files, backfill, unknown=None):
+    backfill = validate_backfill(backfill)
     runs = collections.OrderedDict()
     for stem, ls in sorted(backfill.items()): runs[stem] = collections.Counter(ls)
     for f in sorted(files):
@@ -64,14 +89,51 @@ def selftest():
     r = ledger([f"{d}/20990101-0030.md"], {}); assert r["20990101-0030"] == {"claim": 1}; ok += 1  # r-1034 tag counted, not refused
     open(f"{d}/20990101-0040.md", "w").write("[L:wakeup] [L:OPS-LANE-WAKEUP] [L:tldr]")  # WAKEUP rename: new names fold to the same layer
     r = ledger([f"{d}/20990101-0040.md"], {}); assert r["20990101-0040"] == {"tldr": 3}; ok += 1
-    print(f"layer_ledger selftest PASS {ok}/5")
+    for bad in ({"20990101-0000": "picker"},          # string value: was Counter() of letters, "improve next: p, i"
+                {"20990101-0000": ["banana", "picker"]},  # unknown layer: was printed hottest
+                {"20990101-0000": [7]}, ["picker"], "picker", None):
+        try: ledger([], bad); raise AssertionError(f"backfill {bad!r} accepted")
+        except ValueError: pass
+    ok += 1  # malformed backfill refuses, never counts
+    r = ledger([], {"20990101-0000": ["type-body", "PICKER"]})
+    assert r["20990101-0000"] == {"body": 1, "picker": 1}; ok += 1  # backfill aliases/case fold like tags
+    assert parse_args(["--bogus"]) is None and parse_args(["--dir"]) is None \
+        and parse_args(["--selftest", "extra"]) is None and parse_args(["--dir", "x", "--dir", "y"]) is None; ok += 1  # CLI exact
+    assert parse_args([]) == {} and parse_args(["--selftest"]) == {"selftest": True} \
+        and parse_args(["--dir", "x"]) == {"dir": "x"}; ok += 1
+    print(f"layer_ledger selftest PASS {ok}/9")
+
+def parse_args(argv):
+    """{} | {'selftest': True} | {'dir':..,'backfill':..} subset; None = usage error.
+    An unknown flag used to be silently ignored and print the default ledger exit 0."""
+    if argv == ["--selftest"]: return {"selftest": True}
+    out = {}; i = 0
+    while i < len(argv):
+        if argv[i] not in ("--dir", "--backfill") or i + 1 >= len(argv) or argv[i][2:] in out:
+            return None
+        out[argv[i][2:]] = argv[i + 1]; i += 2
+    return out
+
+def main(argv):
+    args = parse_args(argv)
+    if args is None:
+        print("usage: layer_ledger.py [--dir DIR] [--backfill FILE] | --selftest", file=sys.stderr); return 2
+    if args.get("selftest"): selftest(); return 0
+    os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+    d = args.get("dir", "plans/hq/lane_tldr")
+    if not os.path.isdir(d):
+        print(f"layer_ledger: --dir {d!r} is not a directory; refusing a backfill-only ledger", file=sys.stderr); return 1
+    bf = args.get("backfill", f"{d}/LAYER_BACKFILL.json")
+    if "backfill" in args and not os.path.isfile(bf):
+        print(f"layer_ledger: --backfill {bf!r} is not a file", file=sys.stderr); return 1
+    try:
+        back = json.load(open(bf)) if os.path.exists(bf) else BACKFILL
+        unk = collections.Counter()
+        _files = glob.glob(f"{d}/*/*.md") + ([] if "dir" in args else glob.glob("plans/hq/lane_wakeup/*/*.md"))  # WAKEUP rename (Hadi 22:19-22:22)
+        show(ledger([f for f in _files if re.search(r"\d{8}-\d{4}(-resp)?\.md$", f)], back, unk), unk)
+    except (OSError, ValueError) as e:  # unreadable/bad-JSON backfill or report: named refusal, no traceback
+        print(f"layer_ledger: {e}", file=sys.stderr); return 1
+    return 0
 
 if __name__ == "__main__":
-    if "--selftest" in sys.argv: selftest(); sys.exit()
-    os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-    d = sys.argv[sys.argv.index("--dir") + 1] if "--dir" in sys.argv else "plans/hq/lane_tldr"
-    bf = sys.argv[sys.argv.index("--backfill") + 1] if "--backfill" in sys.argv else f"{d}/LAYER_BACKFILL.json"
-    back = json.load(open(bf)) if os.path.exists(bf) else BACKFILL
-    unk = collections.Counter()
-    _files = glob.glob(f"{d}/*/*.md") + ([] if "--dir" in sys.argv else glob.glob("plans/hq/lane_wakeup/*/*.md"))  # WAKEUP rename (Hadi 22:19-22:22)
-    show(ledger([f for f in _files if re.search(r"\d{8}-\d{4}(-resp)?\.md$", f)], back, unk), unk)
+    sys.exit(main(sys.argv[1:]))
