@@ -15,3 +15,5 @@ Format: `- [L×I=score] class · why · source` then the finding text.
   > PDF-ASSEMBLE v10 — fix step-1 wording on the v11 score-pin bump: key add/remove refuses at deliverable-5 recompute, not at commit_check. Owner (Noema) agree minor L3xI1=3 watchdog1108: every run reads the overclaim (L3), no wrong output seals (I1); wording-only, rides the one bump, never its own.
 - [L4xI3=12] ambient score source — RAISED TO MAJOR, no longer DO LATER · r-1047 argued L4xI3=12 (R1+R2 both diverged on page-1 score_source only, 2/2 rounds), n-2165 owner accepted the major over the parked L2xI3=6 lines (duplicate lines consolidated here watchdog1108)
   > PDF-ASSEMBLE v11 bump between R3 and R4, no R4 mint until it lands: pin score_source JSON+sha at mint (source pin + instance fill), worker copies the pinned JSON verbatim, deliverable check recomputes sha of the pinned JSON and refuses ambient pdfscore divergence; run_evidence = the two R2 record.txt files. Owner resp + bump are Noema's; R3 pair finishes on v10 first (no mid-round bump).
+seal cannot carry binary PDF, mint pre-create panel_map | L×I=6
+record field names diverge same input | L×I=6

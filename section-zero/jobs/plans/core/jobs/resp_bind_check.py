@@ -49,6 +49,19 @@ instance (or both none), and decision/review text claiming "picked none"
 refuses when the TLDR picked an instance (Reviews 1858 resp landed
 "decision: blocked - picked none" against a TLDR that picked
 PDF-FRESH-CHECK-U9-noema-R3; every other bind passed).
+A-253 (2026-12-17): session-log binding -- the resp's own session log (the
+`session: <id> <path>` line) must not contradict the resp. The TestB 0139
+worker corrected its resp accept->blocked (side_review missing on the
+picked run) but left its session log saying "decision accept exit pass";
+every check sealed exit 0 and the contradiction only surfaced at fallback
+review (Context 0319, OPS-LANE-RESPOND-ravi-R2 REJECTED). When the log
+carries a `DECIDE <decision>` line or a `decision <d> exit <e>` phrase,
+the last one must equal the resp decision/exit; appending a corrected
+DECIDE line is the fix path. A named log that does not resolve refuses
+(fail-closed, n-2359 shape; census 2026-12-17: 1108 resps name a log,
+0 missing, 642 DECIDE lines all matching, 1 phrase contradicting = the
+A-253 case itself). Note exit: none beside decision blocked is the
+type's own shape (lesson_exit_check), never a fault by itself.
 """
 import glob, json, os, re, sys, tempfile
 
@@ -175,6 +188,31 @@ def check(tldr_path, resp_path, landed=False, ledger_dir=None, hq_path=None):
     dec_head = dec[0].split()[0].strip("—-") if dec and dec[0].split() else ""
     if dec_head not in ("accept", "blocked", "rerun"):
         dec_head = ""
+
+    # --- session-log binding (A-253): the resp's own log must not
+    # contradict the resp decision/exit (TestB 0139 corrected the resp
+    # accept->blocked, left the log at accept/pass, sealed exit 0).
+    sess = _one(L, "session")
+    if len(sess) > 1:
+        errs.append(f"resp needs at most one session: line, got {sess}")
+    elif sess:
+        parts = sess[0].split()
+        log_path = _resolve(parts[1], roots) if len(parts) >= 2 else None
+        if not log_path:
+            errs.append(f"resp session log does not resolve (fail-closed, A-253): {sess[0]!r}")
+        else:
+            log = open(log_path, errors="ignore").read()
+            decides = re.findall(r"^DECIDE (accept|blocked|rerun)\s*$", log, re.M)
+            if decides and dec_head and decides[-1] != dec_head:
+                errs.append(f"resp session log DECIDE {decides[-1]} contradicts resp "
+                            f"decision {dec_head} (A-253; append a corrected DECIDE line)")
+            phrases = re.findall(r"decision (accept|blocked|rerun) exit (pass|fail|none)", log)
+            exit_lines = _one(L, "exit")
+            if phrases and dec_head and exit_lines:
+                if phrases[-1] != (dec_head, exit_lines[0].strip()):
+                    errs.append(f"resp session log 'decision {phrases[-1][0]} exit {phrases[-1][1]}' "
+                                f"contradicts resp decision {dec_head} exit {exit_lines[0].strip()} "
+                                f"(A-253; append a corrected DECIDE line)")
 
     # --- a-lines (r8-2) ---
     act_texts = re.findall(r"^[0-9]+\. (.*)$", t.split("\nactions:\n", 1)[1], re.M) if "\nactions:\n" in t else []
@@ -381,6 +419,27 @@ def selftest():
                 "team_post: plans/hq/team_ravi/context-20261216-1505__context__1505.md\n"
                 "hq_pointer: ctx-lane-20261216-1502-resp\n"
                 "voice_note: ravi-20261216-1505-context.mp3\n")
+        # A-253 session logs: matching, contradicting, corrected-by-append
+        for name, text in (("match", "session_id: s1\nstep 1 RUN respond\nDECIDE accept\n"),
+                           ("contra", "session_id: s2\nstep 1 EXIT 0 resp written decision accept exit pass lesson none\n"),
+                           ("fixed", "session_id: s3\nDECIDE accept\nDECIDE blocked\n")):
+            open(os.path.join(lane_dir, f"20261216-1502-{name}.session.log"), "w").write(text)
+        sess_line = "session: s1 plans/hq/lane_tldr/Context/20261216-1502-%s.session.log\n"
+        open(os.path.join(team_dir, "context-20261216-1506__context__1506.md"), "w").write(
+            "---\nid: context-20261216-1506\nfrom: context\nto: main\nkind: end-of-run\n"
+            "re: 20261216-1502\nrows: -\nneeds_main: no\nat: x\n---\nContext 1502 blocked.\n")
+        hq_p = os.path.join(d, "plans/hq/HQ.json")
+        hq = json.load(open(hq_p))
+        hq["messages"].append({"id": "ctx-lane-20261216-1502-blocked", "lane": "Context",
+                               "tldr": "20261216-1502", "decision": "blocked",
+                               "resp": "plans/hq/lane_tldr/Context/20261216-1502-resp.md"})
+        open(hq_p, "w").write(json.dumps(hq))
+        blocked = (good.replace("decision: accept", "decision: blocked — side_review missing, owner lead")
+                   .replace("flow: none", "flow: escalated lead")
+                   .replace("context-20261216-1505__context__1505.md",
+                            "context-20261216-1506__context__1506.md")
+                   .replace("ctx-lane-20261216-1502-resp", "ctx-lane-20261216-1502-blocked")
+                   + "exit: none\n")
         cases = [
             ("good pair, write-time", good, False, 0),
             ("good pair, landed re-check (job id in ledger)", good, True, 0),
@@ -420,6 +479,15 @@ def selftest():
              good.replace("findings routed: none", "findings routed: F1 A-999"), False, 1),
             ("PLANT hq_pointer opposite-decision message naming resp path (r9-3)",
              good.replace("ctx-lane-20261216-1502-resp", "ctx-lane-20261216-1502-rerun"), False, 1),
+            ("session log DECIDE matches resp decision (A-253)", good + sess_line % "match", False, 0),
+            ("PLANT session log decision accept exit pass vs resp blocked/none (A-253 case)",
+             blocked + sess_line % "contra", False, 1),
+            ("PLANT session log DECIDE accept vs resp blocked (A-253)",
+             blocked + sess_line % "match", False, 1),
+            ("session log corrected DECIDE appended last (A-253 fix path)",
+             blocked + sess_line % "fixed", False, 0),
+            ("PLANT session log named but missing, fail-closed (A-253)",
+             good + sess_line % "absent", False, 1),
         ]
         bad = 0
         for name, text, landed, want in cases:

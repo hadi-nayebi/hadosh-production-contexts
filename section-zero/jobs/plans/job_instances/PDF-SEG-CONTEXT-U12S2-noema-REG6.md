@@ -136,6 +136,12 @@ critique:
   verdict: flagged
   note: audit p0 clean; 3/3 pins match git hash-object both copies, dep PDF-SEGMENT-U12-ravi-PROD DONE, v12 aligned; objective says REGRESSION round 5 and is verbatim REG5 same input U12S2, stale for REG6 and not distinct - fix objective both copies, audit must compare objective round vs instance id (A-247/A-251 class)
   side: ravi
+- pass: 2
+  by: TestB
+  at: '2026-12-17T08:47:46+00:00'
+  verdict: flagged
+  note: 'audit p1 clean; inputs exist, dep PDF-SEGMENT-U12-ravi-PROD DONE, same input_sha 452f7b70 both sides, type v12 current, priority 12, held_on empty, PDF-chain; but pass1 flag unfixed: objective still says REGRESSION round 5 verbatim REG5 on REG6 instance both copies, not distinct as written - fix objective both copies via engine/owner before claim, audit should compare objective round vs instance id'
+  side: ravi
 history:
 - 2026-12-17T08:07:47+00:00 PLANNED->PENDING minted
 ---

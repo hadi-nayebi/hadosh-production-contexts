@@ -1,0 +1,93 @@
+[
+ {
+  "job_id": "TLDR-0344",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-0344-resp.md",
+   "hq/lane_wakeup/Context/20261217-0344-resp.session.log",
+   "job_types/_later/PDF-ASSEMBLE.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context lane response 0344",
+   "catalog/done: Context lane response 0344",
+   "catalog/done: Context lane response 0344",
+   "catalog/done: Context lane response 0344"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0344",
+  "enqueued_at": 1797497219.716483
+ },
+ {
+  "job_id": "A253-0346",
+  "author": "ravi",
+  "files": [
+   "core/jobs/resp_bind_check.py",
+   "hq/_workclaims/resp-bind.lock",
+   "job_types/_claims/locks/OPS-LANE-RESPOND.fix.v15.lock",
+   "job_types/_later/PDF-LEGIBILITY.md",
+   "job_types/_later/PDF-PANEL-IMAGE.md",
+   "job_types/_writer/proposal-noema-kill-sweep-stall.json"
+  ],
+  "deletes": [],
+  "lines_added": 71,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-253 session-log binding gate in resp_bind_check (selftest 28/28, census 1568 pairs 1 refusal = the A-253 case); A-252/A-254 kill-stall proposal + owner-requests to Noema",
+  "enqueued_at": 1797497253.9255576
+ },
+ {
+  "job_id": "ENG-critique-03474683",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S2-noema-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-CONTEXT-U12S2-noema-REG6",
+  "enqueued_at": 1797497267.105621
+ },
+ {
+  "job_id": "SYNC-MERGE-0348",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0348",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1586.md",
+   "hq/team_ravi/testb-20261217-0346__testb__0346.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
