@@ -1,0 +1,10 @@
+session_id: learning-2237-worker-3c66409b1f69
+DECIDE fresh types OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v13, lanes.noema.yaml Learning=condenser; WAKEUP prefix refused by v12 check, keep check-passing shape, name lag
+RUN sync1.py exit 0 head 14e4b48eb1d12de25f9f3c198fc367dc2d65a7a2 wanted-diff 1481 (1451 other-lane lane_tldr deferred by fetch filter)
+RUN fetch.py exit 0 fetched 30 under fetch_gate (<50); sync-set sha-ok all named files; TRANSCRIPT_LOCKED x12 + STANDARDS.draft.json present
+DECIDE previous Learning 2227 TLDR+resp present, pairing 31/31, no resp-debt, claim attempted
+RUN lane_wake.py --lane Learning --worker Learning-2237 --side noema --claim exit 3 NONE claimable, review-instead reviewer list not picked
+BLOCKED no CLAIMABLE side:noema condenser instance; condenser instances 0 ever; mint_queue 4 entries zero condenser fills
+RUN audit.py exit 0 lifecycle/condenser/dupkey/pairing census; mint_queue census exit 0
+SKIP minting (lead-only, stars before backlog); SKIP resp/team/HQ/audio (agent layer)
+DECIDE bounded audit landed as findings; thirty-second empty wake, mint closure 0/31
