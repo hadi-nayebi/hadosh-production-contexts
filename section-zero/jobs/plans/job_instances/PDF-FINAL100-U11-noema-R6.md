@@ -107,7 +107,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FINAL100-U11-noema-R6
 type_version: 11
-lifecycle: ESCALATED
+lifecycle: HELD
 held_on: 'HELD exact inputs: PDF-STAMP80-U11-noema-R6 DONE >=80 STAMP row and its PDF-APPLY children consumed; previous unit U10 stamped in story order; PDF-FRESH-CHECK-U11-noema-R18 DONE pass and pdfscore
   raw >=99 on sha256 4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f with score file plans/context/units/unit-11/pdf_score_4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f.md;
   then lead presents packet for real Hadi final stamp. Both copies target the canonical unit STAMPS.md, pdf_score, segments.json and shared pack (one Hadi final stamp per unit; STAMPFIX A-294).'
@@ -151,7 +151,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: '2026-12-17T21:09:52+00:00'
+held_since: '2026-12-17T21:18:38+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -216,7 +216,7 @@ critique:
   side: ravi
   fixes:
   - STAMPFIX-1400
-held_count: 2
+held_count: 3
 history:
 - 2026-12-17T17:56:33+00:00 PLANNED->HELD minted
 - '2026-12-17T18:53:46+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U11-noema-R6'
@@ -224,7 +224,12 @@ history:
   DONE pass and pdfscore raw >=99 on sha256 4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f with score file plans/context/units/unit-11/pdf_score_4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f.md;
   then lead presents packet for real Hadi final stamp. Both copies target the canonical unit STAMPS.md, pdf_score, segments.json and shared pack (one Hadi final stamp per unit; STAMPFIX A-294).'
 - '2026-12-17T21:10:58+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U11-noema-R6'
-chain_strikes: 2
+- '2026-12-17T21:18:38+00:00 ESCALATED->HELD HELD exact inputs: PDF-STAMP80-U11-noema-R6 DONE >=80 STAMP row and its PDF-APPLY children consumed; previous unit U10 stamped in story order; PDF-FRESH-CHECK-U11-noema-R18
+  DONE pass and pdfscore raw >=99 on sha256 4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f with score file plans/context/units/unit-11/pdf_score_4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f.md;
+  then lead presents packet for real Hadi final stamp. Both copies target the canonical unit STAMPS.md, pdf_score, segments.json and shared pack (one Hadi final stamp per unit; STAMPFIX A-294).'
+chain_strikes: 0
+rehold_ack:
+- PDF-STAMP80-U11-noema-R6
 ---
 
 # PDF-FINAL100 — Take a Hadi-stamped unit PDF to a real 99 and record his final 100

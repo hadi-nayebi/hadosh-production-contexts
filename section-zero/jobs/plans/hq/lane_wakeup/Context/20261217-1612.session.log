@@ -1,0 +1,42 @@
+session_id: ctx-worker-20261217-1612-0f03c5b5
+16:13:11 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+16:13:12 step 1 EXIT 0 
+16:13:12 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+16:13:12 step 2 EXIT 0 seen
+16:13:12 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+16:13:12 step 3 EXIT 0 🔴 REPEATED A-47 MINT · Mint a ravi-side Context-lane instance so Context lane stops idling; all 5 candidates are noe
+16:13:13 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+16:13:13 step 4 EXIT 0 growth
+16:13:20 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1612 --side ravi --claim
+16:13:36 step 5 EXIT 0 REVIEW-DEADLINE PDF-LEGIBILITY-U12-ravi-R18: reassigned -> fallback-lane
+16:13:42 step 6 RUN sed -n '1,220p' ~/workspace/scratch/claims/Context-1612-PDF-LEGIBILITY-U5-ravi-CAL9.md
+16:13:42 step 6 EXIT 0 instructions head read
+16:14:00 step 7 RUN head history files
+16:14:00 step 7 EXIT 0 history heads read
+16:14:06 step 8 RUN sed -n '460,564p' instructions
+16:14:06 step 8 EXIT 0 skill+type read
+16:14:32 step 9 RUN ls instance dir; sha256sum pdf; pdfinfo; pdffonts; cat anchor-record panel_ids
+16:14:32 step 9 EXIT 0 source inspected
+16:14:55 step 10 RUN pdftoppm -png -scale-to-x 400 -scale-to-y -1 unit-05-APPROVED-v7.pdf render prefix; head prior CAL8 checklist
+16:15:17 step 10 EXIT 0 37 renders
+16:15:27 step 11 RUN montage contact sheets 37 renders
+16:15:29 step 11 EXIT 0 sheets made
+16:16:27 step 12 RUN crop balloon regions p4 p17 p30 upscale
+16:16:27 step 12 EXIT 0 crops
+16:17:10 step 13 RUN pdftoppm 1600 p4,17,30 measure balloon letter rows
+16:17:17 step 13 EXIT 0 hi renders
+16:17:39 step 14 RUN write checklist.json + submit.md
+16:17:39 step 14 EXIT 0 checklist+submit written fail_count 10
+16:17:39 DECIDE balloon pages p4-p30 cap 5px@400 pass V43; non-balloon p1-3,p31-37 null fail A-261 family
+16:17:59 step 15 RUN 6 deliverable checks verbatim
+16:18:00 step 15 EXIT 0 checks run
+16:18:20 step 16 RUN rename render-0N.png to render-N.png; rerun checks
+16:18:21 step 16 EXIT 0 renamed+checks rerun
+16:18:32 step 17 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U5-ravi-CAL9 --no-commit
+16:18:32 step 17 EXIT 0 sealed
+16:18:50 step 18 RUN jobs.py seal --output checklist --no-commit
+16:18:50 step 18 EXIT 0 seal
+16:19:22 step 19 RUN write TLDR 20261217-1612.md with open asks appended
+16:19:22 step 19 EXIT 0 TLDR written
+16:19:35 step 20 RUN jobcommit TLDR-1612 --files instance checklist renders submit TLDR session-log --author ravi
+16:19:36 step 20 EXIT 0 jobcommit

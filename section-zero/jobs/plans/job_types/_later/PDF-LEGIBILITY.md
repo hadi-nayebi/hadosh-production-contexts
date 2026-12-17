@@ -28,3 +28,4 @@ caption_px glyph class ambiguous cap vs x-height | L×I=6
 
 experience: minor | type: PDF-LEGIBILITY | silent panel null fails LEGIBILITY by construction | L×I=6 | parked: plans/job_types/_later/PDF-LEGIBILITY.md
 cross-review renders in git but absent local tree, render checks rerun on extracted git bytes not verbatim | L×I=6
+pdftoppm zero-pads render-01..37 vs target render-1..37, renamed before checks | L×I=4

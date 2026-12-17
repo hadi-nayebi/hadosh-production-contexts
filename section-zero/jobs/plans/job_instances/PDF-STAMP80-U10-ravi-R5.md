@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-STAMP80-U10-ravi-R5
 type_version: 11
-lifecycle: ESCALATED
+lifecycle: HELD
 held_on: 'HELD exact inputs: previous unit U9 stamped in story order; PDF-LEGIBILITY-U10-ravi-R15 DONE verdict pass fail_count 0 on sha256 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1;
   PDF-FRESH-CHECK-U10-ravi-R14 DONE pass on same sha; pdfscore raw >=80 on same sha with score file plans/context/units/unit-10/pdf_score_03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1.md
   written from pdfscore raw; then lead presents packet for real Hadi stamp. Both copies target the canonical unit STAMPS.md (Hadi stamps a unit once; the second copy re-reads the same row; STAMPFIX A-294).'
@@ -137,7 +137,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: '2026-12-17T21:09:51+00:00'
+held_since: '2026-12-17T21:18:37+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -201,7 +201,7 @@ critique:
   side: ravi
   fixes:
   - STAMPFIX-1400
-held_count: 2
+held_count: 3
 history:
 - 2026-12-17T17:56:25+00:00 PLANNED->HELD minted
 - '2026-12-17T18:52:21+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U9-ravi-R4'
@@ -209,7 +209,12 @@ history:
   PDF-FRESH-CHECK-U10-ravi-R14 DONE pass on same sha; pdfscore raw >=80 on same sha with score file plans/context/units/unit-10/pdf_score_03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1.md
   written from pdfscore raw; then lead presents packet for real Hadi stamp. Both copies target the canonical unit STAMPS.md (Hadi stamps a unit once; the second copy re-reads the same row; STAMPFIX A-294).'
 - '2026-12-17T21:10:52+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U9-ravi-R4'
-chain_strikes: 2
+- '2026-12-17T21:18:37+00:00 ESCALATED->HELD HELD exact inputs: previous unit U9 stamped in story order; PDF-LEGIBILITY-U10-ravi-R15 DONE verdict pass fail_count 0 on sha256 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1;
+  PDF-FRESH-CHECK-U10-ravi-R14 DONE pass on same sha; pdfscore raw >=80 on same sha with score file plans/context/units/unit-10/pdf_score_03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1.md
+  written from pdfscore raw; then lead presents packet for real Hadi stamp. Both copies target the canonical unit STAMPS.md (Hadi stamps a unit once; the second copy re-reads the same row; STAMPFIX A-294).'
+chain_strikes: 0
+rehold_ack:
+- PDF-STAMP80-U9-ravi-R4
 ---
 
 # PDF-STAMP80 — Bring an honest-80 unit PDF to Hadi and record his stamp

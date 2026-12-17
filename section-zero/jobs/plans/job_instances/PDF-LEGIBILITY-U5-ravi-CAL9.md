@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U5-ravi-CAL9
 type_version: 16
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-05 at current version, ravi side (D31 calibration on known answers, Hadi 2026-12-16 12:53): judge the Hadi-approved anchor plans/context/units/unit-05-APPROVED-v7.pdf
   (sha256 cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d, pinned in plans/context/units/unit-05/STAMPS.md); expected verdict PASS on every page (approved pages never fail a standard);
@@ -177,8 +177,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-1612
 claimed_at: '2026-12-17T21:13:31+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T21:18:50+00:00'
+own_minutes: 5.3
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -290,8 +290,22 @@ history:
 - 2026-12-17T18:06:49+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:27:53.537571+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T21:13:31+00:00 CLAIMABLE->CLAIMED by Context-1612
+- 2026-12-17T21:18:50+00:00 CLAIMED->RUNNING
+- 2026-12-17T21:18:50+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U5-ravi-CAL9/checklist.json
+- 2026-12-17T21:20:23+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-17T21:33:31+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-LEGIBILITY-U5-ravi-CAL9/checklist.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 6/6, checklist fail_count 10 non-balloon pages by construction A-261, 37 renders
+  at: '2026-12-17T21:20:23+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T21:20:23+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

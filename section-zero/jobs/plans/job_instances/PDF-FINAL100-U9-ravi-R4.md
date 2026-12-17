@@ -107,7 +107,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FINAL100-U9-ravi-R4
 type_version: 11
-lifecycle: ESCALATED
+lifecycle: HELD
 held_on: 'HELD exact inputs: PDF-STAMP80-U9-ravi-R4 DONE >=80 STAMP row and its PDF-APPLY children consumed; previous unit U8 stamped in story order; PDF-FRESH-CHECK-U9-ravi-R13 DONE pass and pdfscore raw
   >=99 on sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38 with score file plans/context/units/unit-09/pdf_score_6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38.md;
   then lead presents packet for real Hadi final stamp. Both copies target the canonical unit STAMPS.md, pdf_score, segments.json and shared pack (one Hadi final stamp per unit; STAMPFIX A-294).'
@@ -151,7 +151,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: '2026-12-17T21:09:52+00:00'
+held_since: '2026-12-17T21:18:37+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -216,7 +216,7 @@ critique:
   side: ravi
   fixes:
   - STAMPFIX-1400
-held_count: 2
+held_count: 3
 history:
 - 2026-12-17T17:56:33+00:00 PLANNED->HELD minted
 - '2026-12-17T18:52:20+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U9-ravi-R4'
@@ -224,7 +224,12 @@ history:
   DONE pass and pdfscore raw >=99 on sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38 with score file plans/context/units/unit-09/pdf_score_6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38.md;
   then lead presents packet for real Hadi final stamp. Both copies target the canonical unit STAMPS.md, pdf_score, segments.json and shared pack (one Hadi final stamp per unit; STAMPFIX A-294).'
 - '2026-12-17T21:10:52+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U9-ravi-R4'
-chain_strikes: 2
+- '2026-12-17T21:18:37+00:00 ESCALATED->HELD HELD exact inputs: PDF-STAMP80-U9-ravi-R4 DONE >=80 STAMP row and its PDF-APPLY children consumed; previous unit U8 stamped in story order; PDF-FRESH-CHECK-U9-ravi-R13
+  DONE pass and pdfscore raw >=99 on sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38 with score file plans/context/units/unit-09/pdf_score_6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38.md;
+  then lead presents packet for real Hadi final stamp. Both copies target the canonical unit STAMPS.md, pdf_score, segments.json and shared pack (one Hadi final stamp per unit; STAMPFIX A-294).'
+chain_strikes: 0
+rehold_ack:
+- PDF-STAMP80-U9-ravi-R4
 ---
 
 # PDF-FINAL100 — Take a Hadi-stamped unit PDF to a real 99 and record his final 100

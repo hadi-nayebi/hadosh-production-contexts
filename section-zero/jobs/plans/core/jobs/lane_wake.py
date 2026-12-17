@@ -5,11 +5,13 @@
 
 1. kill-scan     : anything past kill_at -> KILLED (reported, never silently continued)
 2. readiness     : PENDING/HELD -> CLAIMABLE where inputs are ready
-3. own state     : this lane's RUNNING/CLAIMED/BLOCKED instances (finish before picking new)
+3. own state     : this lane's RUNNING/CLAIMED/BLOCKED instances (A-445: one live job from an
+                   earlier session no longer blocks the lane; a second parallel claim is
+                   allowed up to LIVE_CAP=2 live, same-worker or cap reached = finish first)
 4. next          : the next CLAIMABLE instance for this lane (deadline, then smallest)
 5. --claim       : claim it and print the INSTRUCTION INJECTION: instance objective, targets,
                    kill time, lane overlay (plans/job_types/lanes/<lane>.md if present), type body
-Exit codes: 0 = claimed/printed · 3 = nothing claimable · 4 = candidates exist but all skipped (side/standards; see SKIPPED) · 5 = own live job, finish it · 2 = usage.
+Exit codes: 0 = claimed/printed · 3 = nothing claimable · 4 = candidates exist but all skipped (side/standards; see SKIPPED) · 5 = own live job(s) at cap / same worker, finish first · 2 = usage.
 Injection pipeline: INJECTORS (instance, history, lane+role overlay, standards) in fixed order, headed by one INJECTED: manifest line.
 EDITING THIS FILE (A-96/C188): never edit lane_wake.py in place -- lanes import it every wake and a
 half-written file is an IndentationError in a live lane (Production 2205). Edit a copy beside it
@@ -69,7 +71,28 @@ def standards_for(fm):
 
 
 # ── the picker: one place that decides WHAT a side-chat worker gets (Hadi 2026-12-15 23:50: "an important hub… keep it objectively correct")
-OPEN = ("CLAIMED", "RUNNING")            # only live work blocks a new pick; own BLOCKED is reported, the agent owns it (2330 stall)
+OPEN = ("CLAIMED", "RUNNING")            # live work; own BLOCKED is reported, the agent owns it (2330 stall)
+LIVE_CAP = 2                             # A-445: max live (CLAIMED/RUNNING) jobs per lane before FINISH-OWN-FIRST
+
+def live_pick_block(live_entries, worker, cap=LIVE_CAP):
+    """A-445 (2026-12-17): TestB picked none because its own live job
+    PDF-FRESH-CHECK-U12-ravi-R101 (CLAIMED TestB-1555, kill_at +20m) blocked
+    the whole lane at exit 5 while claimable work sat waiting; busy lanes
+    fell to 3. One live job from an EARLIER session of this lane no longer
+    blocks: the lane takes a second parallel claim (the live job still
+    deadline-reclaims via kill_scan at kill_at, and the wake output names
+    it so the agent can finish it first). Still blocked (exit 5) when the
+    live job is THIS worker's own claim (in-session re-pick = finish it)
+    or the lane already holds `cap` live jobs (no unbounded accumulation).
+    live_entries = [(instance_id, claimed_by)] already filtered to OPEN.
+    Returns the block reason, or None = pick may proceed."""
+    if not live_entries: return None
+    own = [i for i, by in live_entries if by == worker]
+    if own: return f"own live job {', '.join(own)} claimed by this worker {worker}"
+    if len(live_entries) >= cap:
+        return (f"lane already holds {len(live_entries)} live jobs (cap {cap}): "
+                + ", ".join(f"{i} by {by}" for i, by in live_entries))
+    return None
 
 def side_of(fm):
     """Explicit `side`, else read from the instance id (-ravi- / -noema-), else None. Unknown never passes a --side filter."""
@@ -78,6 +101,27 @@ def side_of(fm):
     for s in ("ravi", "noema"):
         if f"-{s}-" in iid or iid.endswith(f"-{s}"): return s
     return None
+
+_LEAD_LANES = {}
+def lead_lanes(side):
+    """Lane names in one lead's map (job_types/lanes/lanes.<side>.yaml chats).
+    Empty when unreadable: callers fail closed."""
+    if side not in _LEAD_LANES:
+        names = set()
+        try:
+            txt = open(os.path.join(HERE, "..", "..", "job_types", "lanes",
+                                    f"lanes.{side}.yaml")).read()
+            in_chats = False
+            for line in txt.splitlines():
+                if line.startswith("chats:"): in_chats = True; continue
+                if in_chats:
+                    if line and not line[0].isspace(): break
+                    m = __import__("re").match(r"\s{2}([A-Za-z][A-Za-z0-9]*):", line)
+                    if m: names.add(m.group(1))
+        except OSError:
+            names = set()
+        _LEAD_LANES[side] = names
+    return _LEAD_LANES[side]
 
 def standards_gate(fm):
     """None if the instance can run, else the reason it can't (checked BEFORE claim, never after)."""
@@ -276,7 +320,16 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
         _bound = next((k for k in ("report_file", "response_file", "tldr_file")
                        if f"/{_nl}/" in str(fm.get(k) or "")), None) if _nl else None
         if lane and _nl and _nl != lane and _bound:
-            skipped.append((c[2], f"named lane {_nl} != {lane}: {_bound} binds this instance to {_nl}")); continue
+            # W4 backlog: a RESPOND round's lane names the REPORT's lane, and
+            # cross-side rounds respond to the other lead's report
+            # (OPS-LANE-RESPOND-ravi-R8 lane Forward, -noema-R7 lane Context):
+            # binding those to a lane the instance's own lead does not have
+            # made both copies unpickable forever. Bind only when the named
+            # lane is one of the instance side's own lanes (WAKEUP shape);
+            # unknown side / unreadable map fails closed (binds).
+            _own = lead_lanes(side_of(fm)) if side_of(fm) in ("ravi", "noema") else set()
+            if not _own or _nl in _own:
+                skipped.append((c[2], f"named lane {_nl} != {lane}: {_bound} binds this instance to {_nl}")); continue
         # sprint1439 (Context 1425 + TestB 1428, A-415): GATE4 put the critique check in
         # pickable_state (fallback) and the claim path, but not pick_all, so the picker offered
         # a critique-gated CLAIMABLE round first, the claim refused exit 1, and the lane idled
@@ -525,14 +578,23 @@ def idle_audit(insts, lane_cfgs, gate=standards_gate, grads=None, holds=None):
 CLAIM_DEADLINE_MIN = 30   # source: Hadi 2026-12-17 00:13/00:40 no-idle rulings; same bound as the 30m review deadline (Hadi 22:08, review p90 28m)
 
 def claimable_since(fm):
-    """datetime of the newest '->CLAIMABLE' history line, or None."""
+    """datetime the round became CLAIMABLE+approved, or None.
+    Newest '->CLAIMABLE' history line; W4 fallback: rounds flipped without
+    that line (FRESH-U6/LEG-U6 pairs) were invisible to the D64 claim
+    deadline forever -- age them from the newest non-minting critique pass
+    (the approval that made them pickable), never from mint time."""
     import datetime as _dt
     for h in reversed(fm.get("history") or []):
         h = str(h)
         if "->CLAIMABLE" in h:
             try: return _dt.datetime.fromisoformat(h.split()[0])
             except Exception: return None
-    return None
+    ats = []
+    for c in fm.get("critique") or []:
+        if isinstance(c, dict) and int(c.get("pass") or 0) >= 2 and c.get("at"):
+            try: ats.append(_dt.datetime.fromisoformat(str(c["at"]).replace("Z", "+00:00")))
+            except Exception: pass
+    return max(ats) if ats else None
 
 # OVERDUE-FIRST (W3 2026-12-17 02:30 EST; Noema flag: picker priority-sorted, not oldest-first —
 # PDF-SEG-CONTEXT-U4S1-noema-CAL priority 30 sat CLAIMABLE since 05:08Z, ~2.4 h, while fresher priority-17
@@ -2000,6 +2062,35 @@ def selftest():
             tldr_file="plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R2.md")
     ch, sk = pick([_nt], side="noema", gate=lambda fm: None, grads={}, holds={}, lane="Forward")
     assert ch is None and "tldr_file" in sk[0][1]; ok += 1           # 193 tldr_file alone also binds
+    # W4 plants: cross-lead named lane (RESPOND to other lead's report) never binds
+    _xr = C("OPS-LANE-RESPOND-ravi-R8", lane="Forward",
+            response_file="plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-RESPOND-ravi-R8-resp.md")
+    ch, sk = pick([_xr], side="ravi", gate=lambda fm: None, grads={}, holds={}, lane="Reviews")
+    assert ch and ch[2] == "OPS-LANE-RESPOND-ravi-R8"; ok += 1   # 194 ravi copy bound to Noema lane Forward is pickable by a Ravi lane
+    _xn = C("OPS-LANE-RESPOND-noema-R7", lane="Context",
+            response_file="plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-noema-R7-resp.md")
+    ch, sk = pick([_xn], side="noema", gate=lambda fm: None, grads={}, holds={}, lane="Reviews")
+    assert ch and ch[2] == "OPS-LANE-RESPOND-noema-R7"; ok += 1   # 195 noema copy bound to Ravi lane Context is pickable by a Noema lane
+    _nh = _ci("N-noema-R1", "noema", 60)
+    _nh[1]["history"] = ["2026-12-17T04:00:00+00:00 PLANNED->PENDING minted"]
+    _nh[1]["minted_by"] = "noema"
+    _nh[1]["critique"] = [{"pass": 1, "by": "noema-mint", "side": "noema", "verdict": "clean",
+                           "note": "n", "at": "2026-12-17T04:10:00+00:00"},
+                          {"pass": 2, "by": "ravi-x", "side": "ravi", "verdict": "clean",
+                           "note": "n", "at": "2026-12-17T04:55:00+00:00"}]
+    _oc2, _oa2 = other_side_cands([_nh], "Context", "ravi",
+                                  now=_dtc.datetime(2026, 12, 17, 5, 40, tzinfo=_dtc.timezone.utc))
+    assert [c[2] for c in _oc2] == ["N-noema-R1"] and _oa2["N-noema-R1"] == 45; ok += 1   # 197 no CLAIMABLE history line: D64 ages from approval pass
+    _ow = C("OPS-LANE-WAKEUP-ravi-R6", lane="Context",
+            report_file="plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R6.md")
+    ch, sk = pick([_ow], side="ravi", gate=lambda fm: None, grads={}, holds={}, lane="TestB")
+    assert ch is None and "named lane Context" in sk[0][1]; ok += 1   # 196 own-lead named lane still binds
+    # A-445 plants: one earlier-session live job no longer blocks the lane
+    assert live_pick_block([], "TestB-1605") is None; ok += 1                     # 202 no live job picks
+    assert live_pick_block([("PDF-FRESH-CHECK-U12-ravi-R101", "TestB-1555")], "TestB-1605") is None; ok += 1  # 203 A-445 replay: second parallel claim allowed
+    assert "this worker" in live_pick_block([("X-ravi-R1", "TestB-1605")], "TestB-1605"); ok += 1            # 204 same-worker re-pick still finishes own first
+    assert "cap 2" in live_pick_block([("X-ravi-R1", "TestB-1555"), ("Y-ravi-R1", "TestB-1540")], "TestB-1605"); ok += 1  # 205 cap reached blocks, no accumulation
+    assert live_pick_block([("X-ravi-R1", "TestB-1555")], "TestB-1605", cap=1) is not None; ok += 1          # 206 cap is the binding number
     print(f"lane_wake selftest PASS {ok}/{ok}")   # ENGFIX-1507a: denominator was a stale literal 196 (ok was already 211)
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
@@ -2237,12 +2328,19 @@ def main():
     if getattr(jobs, "LAST_RELEASED", None):   # MAIN-1945p graduated production released -> commit so both sides see it
         _rok, _rdet = release_commit(jobs.LAST_RELEASED, a.lane, a.side or "ravi")
         print(f"[lane {a.lane}] released at graduation: {jobs.LAST_RELEASED} · commit {'queued' if _rok else 'FAILED: ' + _rdet}")
-    own = [(fm["instance_id"], fm["lifecycle"]) for _, fm, _ in jobs.all_inst()
+    own = [(fm["instance_id"], fm["lifecycle"], fm.get("claimed_by") or "") for _, fm, _ in jobs.all_inst()
            if fm.get("lifecycle") in OPEN + ("BLOCKED",) and (fm.get("claimed_by") or "").split("-")[0] == a.lane]
-    live = [i for i, l in own if l in OPEN]; blocked = [i for i, l in own if l == "BLOCKED"]
+    live_entries = [(i, by) for i, l, by in own if l in OPEN]
+    live = [i for i, _ in live_entries]; blocked = [i for i, l, _ in own if l == "BLOCKED"]
     print(f"[lane {a.lane}] killed now: {killed or 'none'} · unlocked: {len(unlocked)} {unlocked or '[]'} · "
           f"running own: {live or 'none'} · blocked own (agent's to route): {blocked or 'none'}")
-    if live: print("FINISH OWN FIRST:", ", ".join(live)); sys.exit(5)
+    _block = live_pick_block(live_entries, a.worker)   # A-445 parallel claim under LIVE_CAP
+    if _block: print("FINISH OWN FIRST:", ", ".join(live), f"({_block})"); sys.exit(5)
+    if live_entries:
+        print(f"PARALLEL CLAIM (A-445): lane holds {len(live_entries)} live job(s) "
+              + ", ".join(f"{i} by {by}" for i, by in live_entries)
+              + f" (cap {LIVE_CAP}); picking a second claimable job instead of idling - "
+                "finish the live job first if it is yours to finish, it deadline-reclaims at kill_at")
     # MAIN-1250p: the side filter lives in pick() only. next_for(side=a.side) dropped every other-side
     # instance before pick saw it, so the watchdog1243 pool rule was dead live (Production 1250 picked none).
     def _cands():

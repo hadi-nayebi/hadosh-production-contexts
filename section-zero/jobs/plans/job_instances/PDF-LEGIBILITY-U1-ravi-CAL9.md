@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U1-ravi-CAL9
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-01 at current version, ravi side (D31 calibration on known answers, Hadi 2026-12-16 12:53): judge the Hadi-approved anchor plans/context/units/unit-01/unit-01-APPROVED-v9.pdf
   (sha256 3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98, pinned in plans/context/units/unit-01/STAMPS.md); expected verdict PASS on every page (approved pages never fail a standard);
@@ -155,8 +155,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-1618
+claimed_at: '2026-12-17T21:19:17+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -227,16 +227,21 @@ critique:
   by: approve-half
   at: '2026-12-17T18:44:18.907012+00:00'
   verdict: flagged
-  note: 'pass 2 (noema): pair input_sha identical both copies, no MISSING, lifecycle PENDING; flagged skill pin half-pair (skill_path without skill_sha, C51/A-379) on copies carrying it - mint side fix pin pair before CLAIMABLE; deliverable source verified present in remote at head 1c87843e'
+  note: 'pass 2 (noema): pair input_sha identical both copies, no MISSING, lifecycle PENDING; flagged skill pin half-pair (skill_path without skill_sha, C51/A-379) on copies carrying it - mint side fix
+    pin pair before CLAIMABLE; deliverable source verified present in remote at head 1c87843e'
   side: noema
 - pass: 1
   by: ravi-W4
   at: '2026-12-17T21:07:52+00:00'
   verdict: clean
-  note: 'pass1 minting side recorded late (W4: CLAIMABLE but critique gate refused, no pass1 on file; engine fix critique_needed owed=1): mint_critique audit clean; pair input_sha 25517bf0 identical; skill pin pair present equal db4120f88ba2 resolving pass2 flagged half-pair; 4/4 sources present incl approved unit-01 PDF + STAMPS; accept_output false'
+  note: 'pass1 minting side recorded late (W4: CLAIMABLE but critique gate refused, no pass1 on file; engine fix critique_needed owed=1): mint_critique audit clean; pair input_sha 25517bf0 identical; skill
+    pin pair present equal db4120f88ba2 resolving pass2 flagged half-pair; 4/4 sources present incl approved unit-01 PDF + STAMPS; accept_output false'
   side: ravi
 history:
 - 2026-12-17T18:06:48+00:00 PLANNED->PENDING minted
+- 2026-12-17T21:19:17+00:00 CLAIMABLE->CLAIMED by TestB-1618
+style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
+kill_at: '2026-12-17T21:39:17+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
