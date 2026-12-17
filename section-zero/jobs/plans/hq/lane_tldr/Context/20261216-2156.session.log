@@ -1,0 +1,18 @@
+session_id: ctx-worker-097efaf8bb3deb40
+21:56:25 step 1 RUN ls plans/hq/lane_tldr/Context/ | tail -20; cat plans/job_types/ops/OPS-LANE-TLDR.md
+21:56:25 step 1 EXIT 0 OPS-LANE-TLDR v11 read; previous 2153 TLDR paired with resp
+21:56:25 step 2 RUN cat plans/hq/lane_tldr/Context/20261216-2153.md; head -30 its session log; date
+21:56:25 step 2 EXIT 0 previous wake picked none exit 4; format confirmed
+21:56:46 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+21:56:49 step 3 EXIT 0 fresh git fetched
+21:56:49 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+21:56:56 step 4 EXIT 0 asks seen/open: A-47,A-53,A-56,A-58,A-89 REPEATED; lens production
+21:56:56 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2156 --side ravi --claim
+21:57:44 step 5 EXIT 4 lane_wake NONE claimable, 6 SKIPPED (1 noema-side, 5 own-side SUBMITTED), review-instead own-side only
+21:57:44 DECIDE picked none per exit 4; no hand pick, no review stamp by worker
+21:57:44 step 6 RUN write plans/hq/lane_tldr/Context/20261216-2156.md (picked none TLDR)
+21:57:44 step 6 EXIT 0 TLDR written 3396 bytes
+21:57:52 step 7 RUN OPS-LANE-TLDR v11 deliverable-1 check extracted from type front matter with report_file=plans/hq/lane_tldr/Context/20261216-2156.md
+21:58:28 step 7 EXIT 0 deliverable-1 check exit 0 (checks 1/1); two extraction-script faults before correct line-delimited front-matter parse, TLDR itself unchanged
+21:58:28 step 8 RUN python3 plans/context/jobcommit.py TLDR-2156 "Context 2156 picked none lane_wake exit 4" --files plans/hq/lane_tldr/Context/20261216-2156.md plans/hq/lane_tldr/Context/20261216-2156.session.log plans/hq/asks.jsonl --author ravi
+21:58:36 step 8 EXIT 0 QUEUED TLDR-2156 (3 files, depth 4)
