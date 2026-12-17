@@ -1,4 +1,233 @@
 {
  "_about": "Next-input fills authored ahead by leads/sprint, consumed by lane_wake mint-on-claim (claim tops each side to >=2 open test instances). Entry: {type, fill} with fill in jobs.mint shape, run_kind test, instance_id <TYPE>-<scope>-<side>-R<n>. No entry = picker mints nothing and logs why; inputs are never guessed.",
- "queue": []
+ "queue": [
+  {
+   "type": "PDF-FRESH-CHECK",
+   "fill": {
+    "instance_id": "PDF-FRESH-CHECK-U13-noema-R6",
+    "side": "noema",
+    "run_kind": "test",
+    "priority": 2,
+    "lead_inbox": "inbox_noema",
+    "objective": "PDF-FRESH-CHECK v11 round 6 unit-13 (new input; R1 U8, R2 U10, R3 U9, R4 U12, R5 U14): independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf (sha256 a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770) against transcript/visual/structure standards; same input both sides; enqueued TLDR-2147w mint-ahead (noema depth 1/2; graduation cap room 0 at enqueue, mint-on-claim consumes only when a round resolves)",
+    "source": [
+     "plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf @a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770",
+     "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md @891091586b0b068682b802edec3de8a8dee53aabd6b800b49771fd1f278d3d3f",
+     "plans/context/STANDARDS.draft.json @b04207904d6e01f4e118d5bdd870f5b6302955a9eac876621c8d799b3c8d1169"
+    ],
+    "scope": {
+     "video": "section-zero",
+     "unit": "unit-13",
+     "segment": "",
+     "scene": "",
+     "beat": ""
+    },
+    "target_files": [
+     "plans/job_instances/PDF-FRESH-CHECK-U13-noema-R6/fresh_check_a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770.md",
+     "plans/job_instances/PDF-FRESH-CHECK-U13-noema-R6/fresh_status_a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770.json",
+     "plans/hq/inbox_noema/PDF-FRESH-CHECK-U13-noema-R6-submit.md"
+    ],
+    "target_paths": [],
+    "may_create_paths": [
+     "plans/job_instances/PDF-FRESH-CHECK-U13-noema-R6/fresh_check_a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770.md",
+     "plans/job_instances/PDF-FRESH-CHECK-U13-noema-R6/fresh_status_a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770.json"
+    ],
+    "depends_on_instances": [],
+    "unit": "unit-13",
+    "unit_dir": "plans/context/units/unit-13",
+    "pdf": "plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf",
+    "sha": "a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770",
+    "transcript": "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md",
+    "transcript_sha": "891091586b0b068682b802edec3de8a8dee53aabd6b800b49771fd1f278d3d3f",
+    "video_json": "plans/context/STANDARDS.draft.json",
+    "video_json_sha": "b04207904d6e01f4e118d5bdd870f5b6302955a9eac876621c8d799b3c8d1169",
+    "panel_list": "plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json",
+    "segments_sha": "a9bef04f76b6afeb7481178ceaac32df51101e1f91b7d731fd876a62670dc4b5",
+    "panel_map": "plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/panel_map.json",
+    "panel_map_sha": "8b1d8d7984afd9aa762ea8c43018db0a0835a0b7a7f0d699ef710e7238a5c98f",
+    "assemble_record": "plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/record.txt",
+    "assemble_record_sha": "42f4a0465b87ced5bd1e0d70c0de2fc85695a78d4e3e393e282ddb11d78ee7ca",
+    "chain_makers": [
+     "Forward-1330",
+     "TestB-1325"
+    ]
+   }
+  },
+  {
+   "type": "PDF-FRESH-CHECK",
+   "fill": {
+    "instance_id": "PDF-FRESH-CHECK-U13-ravi-R6",
+    "side": "ravi",
+    "run_kind": "test",
+    "priority": 2,
+    "lead_inbox": "inbox_ravi",
+    "objective": "PDF-FRESH-CHECK v11 round 6 unit-13 (new input; R1 U8, R2 U10, R3 U9, R4 U12, R5 U14): independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf (sha256 a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770) against transcript/visual/structure standards; same input both sides; enqueued TLDR-2147w mint-ahead (noema depth 1/2; graduation cap room 0 at enqueue, mint-on-claim consumes only when a round resolves)",
+    "source": [
+     "plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf @a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770",
+     "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md @891091586b0b068682b802edec3de8a8dee53aabd6b800b49771fd1f278d3d3f",
+     "plans/context/STANDARDS.draft.json @b04207904d6e01f4e118d5bdd870f5b6302955a9eac876621c8d799b3c8d1169"
+    ],
+    "scope": {
+     "video": "section-zero",
+     "unit": "unit-13",
+     "segment": "",
+     "scene": "",
+     "beat": ""
+    },
+    "target_files": [
+     "plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R6/fresh_check_a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770.md",
+     "plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R6/fresh_status_a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770.json",
+     "plans/hq/inbox_ravi/PDF-FRESH-CHECK-U13-ravi-R6-submit.md"
+    ],
+    "target_paths": [],
+    "may_create_paths": [
+     "plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R6/fresh_check_a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770.md",
+     "plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R6/fresh_status_a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770.json"
+    ],
+    "depends_on_instances": [],
+    "unit": "unit-13",
+    "unit_dir": "plans/context/units/unit-13",
+    "pdf": "plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf",
+    "sha": "a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770",
+    "transcript": "plans/context/units/unit-13/TRANSCRIPT_LOCKED.md",
+    "transcript_sha": "891091586b0b068682b802edec3de8a8dee53aabd6b800b49771fd1f278d3d3f",
+    "video_json": "plans/context/STANDARDS.draft.json",
+    "video_json_sha": "b04207904d6e01f4e118d5bdd870f5b6302955a9eac876621c8d799b3c8d1169",
+    "panel_list": "plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json",
+    "segments_sha": "a9bef04f76b6afeb7481178ceaac32df51101e1f91b7d731fd876a62670dc4b5",
+    "panel_map": "plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/panel_map.json",
+    "panel_map_sha": "8b1d8d7984afd9aa762ea8c43018db0a0835a0b7a7f0d699ef710e7238a5c98f",
+    "assemble_record": "plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/record.txt",
+    "assemble_record_sha": "42f4a0465b87ced5bd1e0d70c0de2fc85695a78d4e3e393e282ddb11d78ee7ca",
+    "chain_makers": [
+     "Forward-1330",
+     "TestB-1325"
+    ]
+   }
+  },
+  {
+   "type": "ASSET-ADOPT",
+   "fill": {
+    "instance_id": "ASSET-ADOPT-U9T-noema-R9",
+    "side": "noema",
+    "run_kind": "test",
+    "priority": 1,
+    "lead_inbox": "inbox_noema",
+    "objective": "ASSET-ADOPT v7 test round R9 (noema): adopt unit-09 storyboard PDF plans/context/units/unit-09/unit-09-storyboard-v4.pdf into per-side test registry plans/context/assets/registry-test-noema.json as ADOPT-U9-STORYBOARD-V4-PDF; evidence plans/context/units/unit-09/FRESH_CHECK_BRIEF_narration_v4.md cites asset_path in full; new input after U7 R8/U8 R7 (vary input); same input/version both sides; test entries never merge into canonical; minted/enqueued TLDR-2147w mint-ahead (noema depth 1/2, ravi backlog-freeze); NOTE TLDR-2147w: direct CLAIMABLE mint refused jobcommit rule21 (U9 PDF unlanded, binary cannot ride jobcommit) \u2014 land PDF via gh.py put-file at pinned blob before mint-on-claim release, or repin to a landed asset",
+    "source": [
+     {
+      "path": "plans/context/units/unit-09/unit-09-storyboard-v4.pdf",
+      "sha": "bff1b3ff3e67cffc97ab3c87d052837f70a99f02"
+     },
+     {
+      "path": "plans/context/units/unit-09/FRESH_CHECK_BRIEF_narration_v4.md",
+      "sha": "ec60a656b97bfa2a597568e264350cded40b4293"
+     },
+     {
+      "path": "plans/context/assets/registry-test-noema.json",
+      "sha": "1c800725ff02ccc7853cd25f24702e379a507ea9"
+     },
+     {
+      "path": "plans/context/STANDARDS.draft.json",
+      "sha": "adc2efa65dbe670ad9ad9750bf4a9a50335ef394"
+     }
+    ],
+    "scope": {
+     "video": "section-zero",
+     "unit": "unit-09",
+     "segment": "",
+     "scene": "",
+     "beat": ""
+    },
+    "target_files": [
+     "plans/context/assets/registry-test-noema.json",
+     "plans/job_instances/ASSET-ADOPT-U9T-noema-R9.md",
+     "plans/hq/inbox_noema/ASSET-ADOPT-U9T-noema-R9-submit.md"
+    ],
+    "target_paths": [
+     "/entries/*"
+    ],
+    "may_create_paths": [
+     "/entries/*"
+    ],
+    "registry_file": "plans/context/assets/registry-test-noema.json",
+    "plan_row": "ADOPT-U9-STORYBOARD-V4-PDF",
+    "medium": "pdf",
+    "role": "storyboard-pdf",
+    "unit": "unit-09",
+    "pdf_sha": "a46f5d65bec209109a3062554a6edff129052d0867b4b48b765104d07ab912ab",
+    "pdf_path": "plans/context/units/unit-09/unit-09-storyboard-v4.pdf",
+    "asset_path": "plans/context/units/unit-09/unit-09-storyboard-v4.pdf",
+    "evidence_path": "plans/context/units/unit-09/FRESH_CHECK_BRIEF_narration_v4.md",
+    "evidence_sha": "70d743c53b544476eceb7bcd284305fd3ef9339144428e6cfe8998d99d7ced66",
+    "image_min_px": [
+     1920,
+     1080
+    ],
+    "depends_on_instances": []
+   }
+  },
+  {
+   "type": "ASSET-ADOPT",
+   "fill": {
+    "instance_id": "ASSET-ADOPT-U9T-ravi-R9",
+    "side": "ravi",
+    "run_kind": "test",
+    "priority": 1,
+    "lead_inbox": "inbox_ravi",
+    "objective": "ASSET-ADOPT v7 test round R9 (ravi): adopt unit-09 storyboard PDF plans/context/units/unit-09/unit-09-storyboard-v4.pdf into per-side test registry plans/context/assets/registry-test-ravi.json as ADOPT-U9-STORYBOARD-V4-PDF; evidence plans/context/units/unit-09/FRESH_CHECK_BRIEF_narration_v4.md cites asset_path in full; new input after U7 R8/U8 R7 (vary input); same input/version both sides; test entries never merge into canonical; minted/enqueued TLDR-2147w mint-ahead (noema depth 1/2, ravi backlog-freeze); NOTE TLDR-2147w: direct CLAIMABLE mint refused jobcommit rule21 (U9 PDF unlanded, binary cannot ride jobcommit) \u2014 land PDF via gh.py put-file at pinned blob before mint-on-claim release, or repin to a landed asset",
+    "source": [
+     {
+      "path": "plans/context/units/unit-09/unit-09-storyboard-v4.pdf",
+      "sha": "bff1b3ff3e67cffc97ab3c87d052837f70a99f02"
+     },
+     {
+      "path": "plans/context/units/unit-09/FRESH_CHECK_BRIEF_narration_v4.md",
+      "sha": "ec60a656b97bfa2a597568e264350cded40b4293"
+     },
+     {
+      "path": "plans/context/assets/registry-test-ravi.json",
+      "sha": "07d94304cdc0c115898cb3db922e42326f4ff8fa"
+     },
+     {
+      "path": "plans/context/STANDARDS.draft.json",
+      "sha": "adc2efa65dbe670ad9ad9750bf4a9a50335ef394"
+     }
+    ],
+    "scope": {
+     "video": "section-zero",
+     "unit": "unit-09",
+     "segment": "",
+     "scene": "",
+     "beat": ""
+    },
+    "target_files": [
+     "plans/context/assets/registry-test-ravi.json",
+     "plans/job_instances/ASSET-ADOPT-U9T-ravi-R9.md",
+     "plans/hq/inbox_ravi/ASSET-ADOPT-U9T-ravi-R9-submit.md"
+    ],
+    "target_paths": [
+     "/entries/*"
+    ],
+    "may_create_paths": [
+     "/entries/*"
+    ],
+    "registry_file": "plans/context/assets/registry-test-ravi.json",
+    "plan_row": "ADOPT-U9-STORYBOARD-V4-PDF",
+    "medium": "pdf",
+    "role": "storyboard-pdf",
+    "unit": "unit-09",
+    "pdf_sha": "a46f5d65bec209109a3062554a6edff129052d0867b4b48b765104d07ab912ab",
+    "pdf_path": "plans/context/units/unit-09/unit-09-storyboard-v4.pdf",
+    "asset_path": "plans/context/units/unit-09/unit-09-storyboard-v4.pdf",
+    "evidence_path": "plans/context/units/unit-09/FRESH_CHECK_BRIEF_narration_v4.md",
+    "evidence_sha": "70d743c53b544476eceb7bcd284305fd3ef9339144428e6cfe8998d99d7ced66",
+    "image_min_px": [
+     1920,
+     1080
+    ],
+    "depends_on_instances": []
+   }
+  }
+ ]
 }

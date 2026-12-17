@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-2147w",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/mint_queue.json",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 238,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint-ahead fills: queue PDF-FRESH-CHECK U13 R6 pair + ASSET-ADOPT U9T R9 pair; MINT-AHEAD OK, noema claimable builder1 reviewer2; ravi ASSET mint backlog-freeze refused (3 open), direct noema R9 CLAIMABLE refused rule21 unlanded U9 PDF",
+  "enqueued_at": 1797476075.4683273
+ },
+ {
+  "job_id": "SYNC-MERGE-2155",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "jobs/ctx/71404.md",
+   "jobs/ctx/71451.md",
+   "jobs/ctx/71538.md"
+  ],
+  "deletes": [],
+  "lines_added": 117,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 4 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2155",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-2153__context__2153.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
