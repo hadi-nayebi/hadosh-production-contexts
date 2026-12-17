@@ -198,6 +198,12 @@ critique:
   - item_id -> <unit>-STAMP80-<round>-item-1 in item_id/held_on/objective (C5)
   - scope.beat side-neutral HADI-ITEM-STAMP80-<round>, input_sha recomputed, pair equal (C3)
   - maker_run None -> empty string (C43)
+- pass: 2
+  by: noema-pipeline-next1735
+  at: '2026-12-17T22:21:55+00:00'
+  verdict: flagged
+  note: 'pass2 noema flagged honest: pair identical input_sha 52882b45, targets side-disjoint own instance folders, dep STAMP80-U13 side R8 exact, held_on exact FRESH+LEGIBILITY on ASSEMBLE-U13-ravi-REG5 sha256 6707cab0 -> STAMP80 packet -> Hadi stamp; pass1 C7 stands no HADI_FEEDBACK yet, item-1 pinned at stamp time, before_sha REG5 not REG6 re-pin at consumption; stays ESCALATED no readiness flip'
+  side: noema
 held_count: 1
 history:
 - 2026-12-17T18:35:19+00:00 PLANNED->HELD minted
