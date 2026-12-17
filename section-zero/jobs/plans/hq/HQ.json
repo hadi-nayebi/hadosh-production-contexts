@@ -37318,6 +37318,7 @@
    "at": "2026-12-16 11:40 EST"
   },
 {"id": "ctx-lane-20261217-1156-resp", "lane": "Context", "tldr": "20261217-1156", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:mint] A-301, F2 [L:respond] A-99, F3 [L:claim] A-209, F4 [L:engine] A-166", "resp": "plans/hq/lane_wakeup/Context/20261217-1156-resp.md", "at": "2026-12-17 11:57 EST"},
-{"id": "fwd-lane-20261217-1142-resp", "lane": "Forward", "tldr": "20261217-1142", "decision": "accept", "flow": "none", "findings_routed": "check2 fault to leads", "resp": "plans/hq/lane_tldr/Forward/20261217-1142-resp.md", "at": "2026-12-17 12:02 EST"}
+{"id": "fwd-lane-20261217-1142-resp", "lane": "Forward", "tldr": "20261217-1142", "decision": "accept", "flow": "none", "findings_routed": "check2 fault to leads", "resp": "plans/hq/lane_tldr/Forward/20261217-1142-resp.md", "at": "2026-12-17 12:02 EST"},
+{"id": "fwd-lane-20261217-1155-resp", "lane": "Forward", "tldr": "20261217-1155", "decision": "accept", "flow": "none", "findings_routed": "resp debt to leads", "resp": "plans/hq/lane_tldr/Forward/20261217-1155-resp.md", "at": "2026-12-17 12:05 EST"}
  ]
 }
