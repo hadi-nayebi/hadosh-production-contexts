@@ -28,6 +28,15 @@ PLANS = os.path.normpath(os.path.join(HERE, "..", ".."))
 REQUIRED = ("pipeline_errs", "workclaim_errs", "note_action_errs",
             "expiry_errs", "registry_errs", "consumer_errs",
             "pin_landed_errs")
+# Validate rules covered on the jobcommit route by its bg.validate(...)
+# call rather than an explicit bg.<fn>(...) mirror with shaped inputs.
+# watchdog0103: REQUIRED was hand-enumerated, so a NEW validate rule
+# (planted newrule_errs) passed this checker silently -- the exact
+# mirror-lag class one level up. Every validate *_errs call must now
+# be classified REQUIRED or LOCAL_ONLY; unclassified refuses, forcing
+# the mirror decision to be recorded when the rule lands.
+LOCAL_ONLY = ("claim_errs", "lifecycle_errs", "result_freshness_errs",
+              "mint_reset_errs", "resp_bind_errs")
 CARRIERS = ("batch_gate.py", "jobcommit.py")
 
 
@@ -63,6 +72,17 @@ def verdict(batch_text, jobcommit_text):
             errs.append(f"{fn} not in batch_gate validate() (required mirror list stale)")
         if not re.search(rf"\bbg\.{fn}\(", jobcommit_text):
             errs.append(f"{fn} not wired in jobcommit (bg.{fn}( absent; route hole)")
+    for fn in sorted(calls - set(REQUIRED) - set(LOCAL_ONLY)):
+        errs.append(f"{fn} in batch_gate validate() but unclassified in "
+                    f"mirror_check (add to REQUIRED with jobcommit wiring, "
+                    f"or LOCAL_ONLY if bg.validate covers it; mirror-lag)")
+    for fn in LOCAL_ONLY:
+        if fn not in calls:
+            errs.append(f"{fn} in LOCAL_ONLY but not in batch_gate validate() "
+                        f"(local-only list stale)")
+    if LOCAL_ONLY and not re.search(r"\bbg\.validate\(", jobcommit_text):
+        errs.append("LOCAL_ONLY rules claimed covered by bg.validate(...) "
+                    "but jobcommit never calls it (route hole)")
     b_ex = _exempt_carriers_batch(batch_text)
     j_ex = _exempt_carriers_jobcommit(jobcommit_text)
     if b_ex is None or j_ex is None:
@@ -79,14 +99,15 @@ def verdict(batch_text, jobcommit_text):
 def selftest():
     batch = (
         "def validate(paths):\n    errs = []\n"
-        + "".join(f"    errs += {fn}(paths)\n" for fn in REQUIRED)
+        + "".join(f"    errs += {fn}(paths)\n" for fn in REQUIRED + LOCAL_ONLY)
         + "    return errs\n"
         "def expiry_errs(paths):\n"
         "    if p.endswith(\"batch_gate.py\") or p.endswith(\"jobcommit.py\"):\n"
         "        continue\n")
     job = ("_pys = [r for r in rels if r not in "
            "('context/jobcommit.py', 'core/jobs/batch_gate.py')]\n"
-           + "".join(f"mirror_errs += bg.{fn}(manifest)\n" for fn in REQUIRED))
+           + "".join(f"mirror_errs += bg.{fn}(manifest)\n" for fn in REQUIRED)
+           + "errs = bg.validate(manifest, pool, contents)\n")
     cases = [
         ("honest pass", verdict(batch, job)[0] == 0),
         ("missing wiring refuse",
@@ -96,6 +117,15 @@ def selftest():
         ("exemption drift refuse",
          verdict(batch.replace(' or p.endswith("jobcommit.py")', ""), job)[0] == 1),
         ("no validate refuse", verdict("x = 1\n", job)[0] == 1),
+        ("unclassified new rule refuse",
+         verdict(batch.replace("    return errs\n",
+                               "    errs += newrule_errs(paths)\n    return errs\n"),
+                 job)[0] == 1),
+        ("local-only without bg.validate refuse",
+         verdict(batch, job.replace("bg.validate(", "bg.other("))[0] == 1),
+        ("stale local-only refuse",
+         verdict(batch.replace("    errs += resp_bind_errs(paths)\n", ""),
+                 job)[0] == 1),
     ]
     bad = [n for n, ok in cases if not ok]
     print(f"mirror_check selftest {len(cases) - len(bad)}/{len(cases)}"
