@@ -1,0 +1,8 @@
+session_id: fwd1927-5f1307f034fb43f1
+RUN sync diff-first targeted fetch 14<50 fetch_gate exit 0 head 8e6f91bbaa6a; OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Forward builder max_claimed 1; sync set verified present; 1918-resp closed at head
+RUN lane_wake.py --lane Forward --worker Forward-1927 --side noema --claim exit 0 local CLAIMED PDF-PANEL-IMAGE-u5p6-P3-noema-R2 kill 00:51:46Z; WARN not on FETCH_HEAD mirror
+RUN claim-commit attempt exit 1 KeyError tree; probe GET ref exit 403 API rate limit exceeded 00:32:14Z
+BLOCKED GitHub 403 rate limit = hard stop; claim not landed, no generation, no seal, TLDR queued local only
+DECIDE picked none at remote (local claim invisible/unlanded); do not run instance until exactly one claim lands at remote head
+RUN history files read (u4p2-P3/P4 SUBMITTED, TestB 0845/0848+resp, _later parked)
+SKIP minting, side:ravi, generation, team/HQ posts, voice note (agent layer)

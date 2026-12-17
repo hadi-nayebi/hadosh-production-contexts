@@ -1,0 +1,9 @@
+session_id: fwd1948-9430afadb19f4272
+RUN read OPS-LANE-TLDR v11 + OPS-LANE-RESPOND v12 + lanes.noema.yaml (Forward builder max_claimed 1) exit 0
+RUN python3 sync.py fresh muse/sz-jobs head 853e594a7d208c91d819e554f2e073d093de3e5e fetch 2<50 fetch_gate exit 0
+RUN sync-set presence check exit 0 (all named paths present)
+RUN read previous 1945 TLDR in full + 1918 TLDR/resp at fresh head exit 0
+DECIDE picked none: missing -resp for 1927/1936/1939/1942/1945 (>1 wake), claim nothing per OPS-LANE-TLDR v11 do_not_pick_when
+SKIP lane_wake --claim (missing-response rule)
+RUN OPS-LANE-TLDR v11 deliverable-1 TLDR shape check on 20261216-1948.md exit 0
+RUN gh_batch one commit landing queued 1927/1936/1939/1942/1945 + 1948 TLDR/session logs, then readback at remote head (sha in delivered report)

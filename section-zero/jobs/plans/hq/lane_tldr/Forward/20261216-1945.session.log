@@ -1,0 +1,9 @@
+session_id: fwd1945-90ec4f6adbbcf958
+RUN read OPS-LANE-TLDR v11 + lanes.noema.yaml (Forward builder max_claimed 1) from local seed head 8e6f91bbaa6a (1927 wake) exit 0
+RUN read previous 1942 TLDR + 1927 TLDR + 1918-resp from local seed/forward dirs exit 0
+RUN python3 sync.py (single fresh-head probe muse/sz-jobs) exit 1 GitHub 403 rate limit exceeded 2026-12-17T00:46:49Z
+BLOCKED rate-limit hard stop: no retry, no lane_wake, no claim, no generation, no seal, no commit, no readback
+DECIDE picked none: missing -resp for 1927/1936/1939/1942 (>1 wake) + fresh head unreadable, claim nothing per OPS-LANE-TLDR do_not_pick_when
+SKIP lane_wake --claim (hard stop + missing-response rule)
+RUN local sync-set presence check in seed exit 0 (all named paths present locally, not fresh-head verified)
+RUN OPS-LANE-TLDR v11 deliverable-1 TLDR shape check on 20261216-1945.md (see check.log)

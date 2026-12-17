@@ -1,0 +1,8 @@
+session_id: fwd1939-c0d112d92baa323e
+RUN read custom skill + github-actions connector doc + goal guide exit 0
+RUN read 1936 TLDR+session log+sync.py and 1927 TLDR+sync.log as text exit 0
+DECIDE missing 1927+1936 responses (>1 wake) => MINIMAL TLDR, claim nothing even if sync succeeded; synced repo code not executed, text reads only
+RUN python3 ~/workspace/forward-20261216-1939/sync.py (own script, gh_push.call GET ref muse/sz-jobs) exit 1: GitHub API 403 rate limit exceeded 2026-12-17T00:40:24Z
+BLOCKED fresh head/sync set/claim/land unavailable; rate limit = hard stop, no further GitHub calls this wake
+SKIP lane_wake picker, generation, seal, commit, readback, team/HQ/inbox/dashboard, voice note (worker layer; blocked or agent layer)
+RUN own TLDR shape check exit 0 (see check.log)

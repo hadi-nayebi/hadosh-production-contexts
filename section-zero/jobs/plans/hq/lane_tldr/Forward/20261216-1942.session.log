@@ -1,0 +1,8 @@
+session_id: fwd1942-2910872afb264175
+RUN read custom skill multi_agent_video_studio + github-actions connector doc exit 0
+RUN read 1939, 1936 and 1927 TLDRs + sync logs as text exit 0; local base OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Forward builder max_claimed 1
+DECIDE missing 1927+1936+1939 responses (>1 wake) => MINIMAL TLDR, claim nothing even if sync succeeded
+RUN python3 ~/workspace/forward-20261216-1942/sync.py (own script, gh_push.call GET ref muse/sz-jobs) exit 1: GitHub API 403 rate limit exceeded 2026-12-17T00:43:31Z
+BLOCKED fresh head/sync set/claim/land unavailable; rate limit = hard stop, no further GitHub calls this wake
+SKIP lane_wake picker, generation, seal, commit, readback, team/HQ/inbox/dashboard, voice note (worker layer; blocked or agent layer)
+RUN TLDR deliverable-1 shape check verbatim exit 0 (see check.log)

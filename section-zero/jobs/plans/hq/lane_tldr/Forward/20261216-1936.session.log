@@ -1,0 +1,10 @@
+session_id: fwd1936-cf3d8db235ea2489
+RUN read custom skill + github-actions connector doc exit 0
+RUN ls previous forward sync dirs exit 0 (1927 latest, head 8e6f91bbaa6a in its sync.log, fetch 14<50)
+DECIDE execution-risk check blocks executing synced repo code: text reads only, no lane_wake/jobs.py execution, API helper route per body
+RUN python3 ~/workspace/forward-20261216-1936/sync.py (own script, gh_push.call GET ref muse/sz-jobs) exit 1: GitHub API 403 rate limit exceeded 2026-12-17T00:37:46Z
+BLOCKED fresh head/sync set/claim/land unavailable; rate limit = hard stop, no further GitHub calls this wake
+RUN read 1927 TLDR, 1918 TLDR+resp, OPS-LANE-TLDR v11 shape, lanes.noema.yaml as text exit 0
+DECIDE missing 1927 response + hard stop => MINIMAL TLDR picked none, claim nothing, queue TLDR+log local
+SKIP lane_wake picker, generation, seal, commit, readback, team/HQ/inbox/dashboard, voice note (worker layer; all blocked or agent layer)
+RUN own TLDR shape check exit 0 (see check.log)
