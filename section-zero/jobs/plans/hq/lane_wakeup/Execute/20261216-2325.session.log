@@ -1,0 +1,21 @@
+session_id: exec2325-59a047dcd37d
+RUN sync fresh head b2d13a7edd323cb6f4e0d7d438612b6c33ba07cf changed-files fetch 150 exit 0; sync-set five files present
+RUN read fresh OPS-LANE-WAKEUP v14 / OPS-LANE-RESPOND v14 / lanes.noema.yaml Execute=builder exit 0
+DECIDE scheduled body v10/v9 superseded, follow fresh v14/v14, report in lane_wakeup/Execute
+RUN lane_wake.py --lane Execute --worker Execute-2325 --side noema --claim exit 0 CLAIMED PDF-SEG-CONTEXT-U4S1-noema-CAL kill_at 2026-12-17T04:47:36+00:00 resp-debt debt=1 oldest 20261216-2305
+RUN read HISTORY files (ravi-CAL pack, U7S4-PROD, TestB 0640/0643/0643-resp, _later/PDF-SEG-CONTEXT, Execute 2307/2305) exit 0
+RUN read sources segments.json/transcript/desc_v7 exit 0; verified cited blob shas at head match pins
+DECIDE pack claims verbatim from cited sources, minted standards set to V37 in header, subset named
+RUN write context_pack.md (19 cited claims, one Purpose) + submit note exit 0
+RUN context deliverable check verbatim exit 1 cite-root unprovisioned only; purpose grep exit 0; note check exit 0
+DECIDE provision SZ_GIT_ROOT mirror reconstructed from synced tree listing, root tree + commit sha verified identical to head
+RUN context check verbatim with SZ_GIT_ROOT exit 0 PASS
+RUN jobs.py seal PDF-SEG-CONTEXT-U4S1-noema-CAL exit 0 SUBMITTED own_minutes 1.4
+SKIP minting/hand-claim/review/stars — worker layer only, actions for agent
+RUN write WAKEUP 20261216-2325.md + session log, WAKEUP v14 checks, commit queued TLDR-2325, read back at remote head
+RUN commit batch 5 files exit 3 pace guard 198 writes/rolling hour + 3 > cap 200, repeated 23:30-23:38
+DECIDE wait for pace slot expiry ~814s, do not retry-loop, do not bypass guard
+RUN commit batch retry 23:52 exit 3 batch gate refused lifecycle KILLED->SUBMITTED
+RUN fresh head check exit 0 head c1e690cc instance KILLED claimed_by Forward-2326 claimed 04:27:11Z killed 04:50:13Z past kill_at
+BLOCKED duplicate-claim collision: Forward claim landed in git 25s before Execute local claim, picker WARN was signal; Execute seal unlanded, pack not merged over KILLED
+DECIDE land WAKEUP + session log only, revised stamps submitted none (BLOCKED) checks 4/5
