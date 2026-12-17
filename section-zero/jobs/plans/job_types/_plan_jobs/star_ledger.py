@@ -261,11 +261,12 @@ def parse_attempt(fm):
     if isinstance(rv, dict) and rv.get('by'):
         reviews.append({'by': str(rv.get('by')), 'verdict': str(rv.get('verdict', '')),
                         'at': ts(rv.get('at'))})
-    for h in hist:  # paperwork reviews recorded only in history
-        m = re.match(r"^'?(\S+) cross-review by (\w+) (PASS|FAIL)", h)
-        if m and not any(r['by'].lower() == m.group(2).lower() for r in reviews):
-            reviews.append({'by': m.group(2).lower(), 'verdict': 'yes' if m.group(3) == 'PASS' else 'no',
-                            'at': ts(m.group(1))})
+    # GAPS-2036 C137 (Hadi 2026-12-16 19:51: a hand-off leaves a gated mark on
+    # the instance or it did not happen): a hand-written history line
+    # 'cross-review by X PASS' is NOT a review. Only the engine-written
+    # `review` stamp (jobs.py review / _review_gate) counts toward a star.
+    # The one legacy history-only instance (PDF-SEG-CONTEXT-U6S1-noema) was
+    # transcribed into a review stamp in the same commit.
     minted = None
     for h in hist:
         m = re.match(r"^'?(\S+) PLANNED->", h)
@@ -1127,7 +1128,7 @@ def selftest():
     check('binary blob git show decodes, no crash',
           'run_evidence: none' in out, True)
     fm = front_matter("---\ninstance_id: X-ravi\ntype_id: T\nhistory:\n- '2026-12-16T01:33:00+00:00 cross-review by Noema PASS: ok'\n---\n")
-    check('history-only cross-review parsed', review_ok(parse_attempt(fm)), True)
+    check('history-only cross-review NOT counted (C137 gated mark)', review_ok(parse_attempt(fm)), False)
     # MAIN-1950r: side chat's own review is shown, never counts as the cross-review
     fm = front_matter("---\ninstance_id: X-ravi-R1\ntype_id: T\nlifecycle: SUBMITTED\nside_review: {by: Context-agent, verdict: 'yes', at: '2026-12-16T23:00:00+00:00'}\n---\n")
     _pa = parse_attempt(fm)

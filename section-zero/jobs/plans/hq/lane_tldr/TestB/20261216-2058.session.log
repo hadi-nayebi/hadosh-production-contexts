@@ -1,0 +1,20 @@
+session_id: worker-TestB-2058-1797472755
+21:00:44 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -1 FETCH_HEAD
+21:00:48 step 1 EXIT 0 4044ed0cb TLDR-2057 Forward picked none ledger refusal 
+21:00:48 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+21:00:48 step 2 EXIT 0 seen 
+21:00:48 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+21:00:48 step 3 EXIT 0 🔴 REPEATED A-36 LANE · Reconcile local claim ledger with instance files: PDF-FRESH-CHECK-U9-ravi-R3 and U12-ravi-R4 are CLAIMABLE unclaimed in file but picker refused as claimed 47m/42m ago · evi
+21:00:48 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+21:00:48 step 4 EXIT 0 growth 
+21:01:33 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2058 --side ravi --claim
+21:01:48 step 5 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED ASSET-ADOPT-U7T-noema-R8: side noema != ravi SKIPPED PDF-PANEL-IMAGE-u4p2-P2-ravi-R1: own-side SUBMITTED: its single review must be the other side's cross-review (a lane stamp would c
+21:03:32 step 6 RUN grep lifecycle on 7 SKIPPED instances
+21:03:32 step 6 EXIT 0 lifecycles checked
+21:03:32 step 7 DECIDE picked none exit4; re-print A-37 mint ask, no duplicate; lens growth = lane idle, no new graduation work minted
+21:05:03 step 8 RUN write TLDR 20261216-2058.md
+21:05:03 step 8 EXIT 0 TLDR written
+21:06:31 step 9 RUN python3 plans/context/jobcommit.py TLDR-B2058 "TestB 2058 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-2058.md plans/hq/lane_tldr/TestB/20261216-2058.session.log plans/hq/asks.jsonl --author ravi
+21:06:32 step 9 EXIT 0 jobcommit queued TLDR-B2058
+21:06:32 step 10 RUN grep bound lines in TLDR
+21:06:32 step 10 EXIT 0 bound lines present

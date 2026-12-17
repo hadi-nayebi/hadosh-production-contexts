@@ -101,6 +101,10 @@ def repair_missing_commas(t):
         mailbox dedupe is id+hash, never id alone, plans/AGENTS.md)
       * stray array+root close: `}` `]` `},` `{` -> replace `]},` span
         with `,` (same file, tail: last message sat after the closers)
+      * stray array close at EOF: `]` `]` `}` -> drop the second `]`
+        (A-68, 2026-12-16 20:52 HQ.json line 37567: pretty copy spliced
+        with a compact copy; the compact copy closed the array, then the
+        pretty copy's own ` ]` + `}` followed. All 5,223 entries kept.)
     Any other corruption (truncated file, garbage) re-raises, nothing
     guessed, nothing dropped: the caller refuses and leaves HQ untouched."""
     try:
@@ -141,6 +145,13 @@ def repair_missing_commas(t):
                         fixed = fixed[:m.start()] + ',' + fixed[i + 1:]
                         n += 1
                         continue
+            # stray array close at EOF: `] ] }` -> drop second `]` (A-68)
+            if (i < len(fixed) and fixed[i] == ']' and j >= 0
+                    and fixed[j] == ']'
+                    and re.match(r'\]\s*\}\s*$', fixed[i:])):
+                fixed = fixed[:i] + fixed[i + 1:]
+                n += 1
+                continue
             raise
     json.loads(fixed)  # still broken: raise the real error
     return fixed, n
@@ -976,6 +987,26 @@ if __name__ == '__main__':
                 assert main(['append', _msgf], _delay_s=0,
                             _sleep_fn=lambda _s: None) == 0, 'splice closers must self-heal'
                 assert _read_ids() == ['a-1', 'a-1', 'a-2', 'r-601'], _read_ids()
+                # 10d. A-68 planted (2026-12-16 20:52 real file shape):
+                # stray root close mid-messages, compact second copy, then
+                # `]\n ]\n}` double array close at EOF self-heals keeping
+                # EVERY entry (duplicates preserved, id+hash dedupe only).
+                _a68 = ('{"messages": [\n'
+                        '{"id": "a-1", "body": "pretty copy", "status": "taken"}\n'
+                        '},\n'
+                        '{"id": "a-1", "body": "pretty copy", "status": "taken"},\n'
+                        '{"id": "a-2", "body": "compact-only tail"}\n'
+                        ']\n ]\n}\n')
+                open(HQ, 'w').write(_a68)
+                try:
+                    json.load(open(HQ)); raise AssertionError('planted A-68 file parsed')
+                except json.JSONDecodeError:
+                    pass
+                json.dump({'id': 'r-603', 'from': 'ravi', 're': 'a-2',
+                           'body': 'append after A-68 splice'}, open(_msgf, 'w'))
+                assert main(['append', _msgf], _delay_s=0,
+                            _sleep_fn=lambda _s: None) == 0, 'A-68 splice must self-heal'
+                assert _read_ids() == ['a-1', 'a-1', 'a-2', 'r-603'], _read_ids()
                 # 10c. HQ-SPLICE-2022 planted: truncated HQ is NOT guessed
                 # at and NOT silently dropped: exit 1, bytes unchanged.
                 _trunc = '{"messages": [{"id": "a-1", "body": "cut off mid-messa'

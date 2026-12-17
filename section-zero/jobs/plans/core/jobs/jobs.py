@@ -20,6 +20,8 @@ Subcommands (all local file operations; committing is left to the caller / pushe
   seal      INSTANCE --output PATH           CLAIMED/RUNNING -> SUBMITTED; stamps done_at, own_minutes; prints the git stamp
   review    INSTANCE --by W --verdict yes|no --evidence TEXT
                                              SUBMITTED/SEALED -> DONE, or REJECTED + mints <id>-R; stamps reviewed_at, review_wait_minutes (D15)
+  review-claim INSTANCE --by W               take the visible review claim (review_claim {by,at,expires+30m}, MAIN-2022l C110/C194)
+                                             before reviewing a pool/production instance; second reviewer refused, stamp releases
   kill-scan [--now ISO] [--side ravi|noema]                      CLAIMED/RUNNING past kill_at -> KILLED (prints what to investigate)
   reactivate INSTANCE --change TEXT          KILLED/ESCALATED/BLOCKED -> CLAIMABLE as attempt+1; refuses without a stated change; clears held_on, refreshes source pins
   selftest                                   planted cases for every rule above
@@ -1199,11 +1201,57 @@ def _review_gate(fm, by, verdict):
                              f"own review is: python3 plans/core/jobs/side_review.py stamp {fm.get('instance_id')} "
                              f"--by <Lane>-agent --verdict yes --evidence ...")
 
+REVIEW_CLAIM_TTL_MIN = 30
+
+def _live_review_claim(fm, at=None):
+    """MAIN-2022l: the live review_claim dict, or None (absent/expired/bad)."""
+    rc = fm.get("review_claim")
+    if not isinstance(rc, dict) or not rc.get("by") or not rc.get("expires"): return None
+    try: exp = parse_t(str(rc["expires"]))
+    except Exception: return None
+    if exp.tzinfo is None: exp = exp.replace(tzinfo=dt.timezone.utc)
+    return rc if exp > (at or now()) else None
+
+def review_claim(iid, by, ttl_min=REVIEW_CLAIM_TTL_MIN):
+    """MAIN-2022l double-review lock (Noema n-2318, C110/C194): 60 pool/production
+    instances were reviewed DONE by BOTH sides (pusher stuck files) because the
+    single review slot had no visible claim -- each side ran its checks blind.
+    Before reviewing, the reviewer takes this claim: review_claim {by, at, expires}
+    in the instance front matter, committed so the other side sees the named holder.
+    A second reviewer while the claim is live is refused (here and at review()
+    stamp time); the same reviewer re-entering refreshes it; an expired claim is
+    taken over with the previous holder named in history; the stamp releases it."""
+    p = inst_path(iid); fm, body = read(p)
+    if fm.get("lifecycle") not in ("SUBMITTED", "SEALED", "IN_REVIEW"):
+        raise SystemExit(f"review-claim {iid} refused: lifecycle {fm.get('lifecycle')} (only SUBMITTED/SEALED/IN_REVIEW runs are reviewed)")
+    if by == fm.get("claimed_by"): raise SystemExit("reviewer is the maker")
+    if _LANE_WORKER_RX.match(by or ""):
+        raise SystemExit(f"review-claim refused: {by} is a lane worker claim id — workers never review; "
+                         f"the side-chat agent claims (--by <Lane>-agent / <side>-<Lane>-agent)")
+    live = _live_review_claim(fm)
+    if live and live.get("by") != by:
+        raise SystemExit(f"review-claim refused: {iid} already review-claimed by {live.get('by')} "
+                         f"until {live.get('expires')} (MAIN-2022l, C110/C194) — one reviewer at a time")
+    t = now(); exp = t + dt.timedelta(minutes=ttl_min)
+    prev = (fm.get("review_claim") or {}).get("by")
+    fm["review_claim"] = {"by": by, "at": iso(t), "expires": iso(exp)}
+    note = f"review-claim by {by} expires {iso(exp)}"
+    if prev and prev != by: note += f" (takeover from expired claim by {prev})"
+    fm.setdefault("history", []).append(f"{iso(t)} {note}")
+    write(p, fm, body)
+    return f"{iid} review-claimed by {by} until {iso(exp)} — commit the instance so the other side sees the claim"
+
 def review(iid, by, verdict, evidence, hold=""):
     if hold and verdict != "no": raise SystemExit("review --hold only with verdict no (C113 held redo)")
     p = inst_path(iid); fm, body = read(p)
     if by == fm.get("claimed_by"): raise SystemExit("reviewer is the maker")
     _review_gate(fm, by, verdict)
+    _rc = _live_review_claim(fm)
+    if _rc and _rc.get("by") != by:
+        raise SystemExit(f"review refused: {iid} review-claimed by {_rc.get('by')} until {_rc.get('expires')} "
+                         f"(MAIN-2022l double-review lock, C110/C194) — one reviewer at a time; "
+                         f"take the claim first: side_review.py claim {iid} --by <Lane>-agent")
+    fm.pop("review_claim", None)  # stamp releases the claim (MAIN-2022l)
     if fm.get("lifecycle") in ("SUBMITTED", "SEALED"): move(fm, "IN_REVIEW", f"by {by}")
     t = now(); fm["reviewed_at"] = iso(t)  # D15: top-level stamp, wait decomposition
     if fm.get("done_at"):
@@ -1215,7 +1263,7 @@ def review(iid, by, verdict, evidence, hold=""):
     if iid.endswith("-R"):
         return f"ESCALATE {iid}: second failure — diagnose type vs input, no third blind retry"
     new = dict(fm); rid = iid + "-R"
-    for k in ("claimed_by", "claimed_at", "done_at", "own_minutes", "kill_at", "review", "reviewed_at", "review_wait_minutes", "history", "seal_output", "skill_path", "skill_sha", "style_sha"): new.pop(k, None)
+    for k in ("claimed_by", "claimed_at", "done_at", "own_minutes", "kill_at", "review", "reviewed_at", "review_wait_minutes", "history", "seal_output", "skill_path", "skill_sha", "style_sha", "review_claim"): new.pop(k, None)
     trail = list(fm.get("attempt_history") or []) + [{"id": iid, "by": fm.get("claimed_by"), "at": fm["review"]["at"], "verdict": verdict, "cause": evidence}]
     new.update(instance_id=rid, redo_of=iid, not_by=[fm.get("claimed_by")], reviewer_cause=evidence, attempt_history=trail, lifecycle="PLANNED")
     move(new, "PENDING", f"redo of {iid}")
@@ -1900,6 +1948,13 @@ def selftest():
     assert not _rg(_tn, "ravi-Context-1942", "yes"); ok += 1        # worker claim id never reviews
     assert not _rg({"instance_id": "P-pool-PROD", "run_kind": "production"}, "Production-1913", "yes"); ok += 1  # worker never seals production
     assert _rg({"instance_id": "P-pool-PROD", "run_kind": "production"}, "Production-agent", "yes"); ok += 1    # side chat seals production
+    # MAIN-2022l review-claim plants (C110/C194): live/expired/bad claims
+    _t0 = dt.datetime(2026, 12, 16, 20, 0, tzinfo=dt.timezone.utc)
+    _rc = {"review_claim": {"by": "Production-agent", "at": iso(_t0), "expires": iso(_t0 + dt.timedelta(minutes=30))}}
+    assert _live_review_claim(_rc, at=_t0 + dt.timedelta(minutes=29))["by"] == "Production-agent"; ok += 1  # live inside TTL
+    assert _live_review_claim(_rc, at=_t0 + dt.timedelta(minutes=31)) is None; ok += 1                      # expired -> takeover allowed
+    assert _live_review_claim({"review_claim": {"by": "x", "expires": "garbage"}}, at=_t0) is None; ok += 1  # bad claim never blocks
+    assert _live_review_claim({}, at=_t0) is None; ok += 1                                                  # no claim, no block
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")
 
 def quoting_selftest(d, base):
@@ -2013,6 +2068,7 @@ def main():
     x = s.add_parser("check"); x.add_argument("instance"); x.add_argument("--changed", required=True); x.add_argument("--before-dir"); x.add_argument("--after-dir")
     x = s.add_parser("seal"); x.add_argument("instance"); x.add_argument("--output", required=True)
     x = s.add_parser("review"); x.add_argument("instance"); x.add_argument("--by", required=True); x.add_argument("--verdict", choices=["yes", "no"], required=True); x.add_argument("--evidence", required=True); x.add_argument("--hold", default="")
+    x = s.add_parser("review-claim"); x.add_argument("instance"); x.add_argument("--by", required=True)
     x = s.add_parser("kill-scan"); x.add_argument("--now"); x.add_argument("--side", choices=["ravi", "noema"])
     x = s.add_parser("reactivate"); x.add_argument("instance"); x.add_argument("--change", required=True)
     x = s.add_parser("invalidate"); x.add_argument("instance"); x.add_argument("--reason", required=True)
@@ -2051,6 +2107,7 @@ def main():
         print("\n".join(e) or "CHECK PASS"); sys.exit(1 if e else 0)
     elif a.cmd == "seal": print(seal(a.instance, a.output))
     elif a.cmd == "review": print(review(a.instance, a.by, a.verdict, a.evidence, a.hold) or "DONE")
+    elif a.cmd == "review-claim": print(review_claim(a.instance, a.by))
     elif a.cmd == "kill-scan": print("\n".join(kill_scan(a.now, a.side)) or "none")
     elif a.cmd == "reactivate": reactivate(a.instance, a.change); print(read(inst_path(a.instance))[0].get("lifecycle"))
     elif a.cmd == "invalidate": print("\n".join(invalidate(a.instance, a.reason)))

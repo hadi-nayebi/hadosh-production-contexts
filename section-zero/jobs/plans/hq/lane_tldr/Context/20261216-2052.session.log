@@ -1,0 +1,12 @@
+session_id: aac24541-6d57-4ac4-b125-7378ad3b1ae3
+20:53:35 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+20:53:38 step 1 EXIT 0 fresh fetch
+20:54:50 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+20:54:50 step 2 EXIT 0 asks seen/open/lens printed
+20:56:20 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2052 --side ravi --claim
+20:56:43 step 3 EXIT 4 lane_wake claim output in scratch
+20:59:19 DECIDE picked none exit 4; re-print open A-47 not duplicate ask
+20:59:19 step 4 RUN write TLDR plans/hq/lane_tldr/Context/20261216-2052.md
+21:02:55 step 4 EXIT 0 TLDR written
+21:02:55 step 5 RUN python3 plans/context/jobcommit.py TLDR-2052 "Context 2052 picked none lane_wake exit 4" --files plans/hq/lane_tldr/Context/20261216-2052.md plans/hq/lane_tldr/Context/20261216-2052.session.log --author ravi
+21:02:56 step 5 EXIT 0 jobcommit queued TLDR-2052

@@ -1,0 +1,16 @@
+session_id: ctx-2103-9d26f60a
+21:06:35 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs; read OPS-LANE-TLDR v11
+21:06:35 step 1 EXIT 0 fetch ok type v11 read
+21:06:35 DECIDE session id regenerated (uuidgen absent) before any claim
+21:06:35 step 2 RUN ls -t plans/hq/lane_tldr/Context/ | head -20; asks seen/open/lens
+21:06:36 step 2 EXIT 0 prev lane files and asks listed
+21:08:21 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2103 --side ravi --claim
+21:08:35 step 3 EXIT 4 lane_wake output captured
+21:09:29 step 4 RUN grep -l "picked: none" plans/hq/lane_tldr/Context/20261216-*.md | tail -3; cat latest picked-none TLDR
+21:09:29 step 4 EXIT 0 picked-none shape read from plans/hq/lane_tldr/Context/20261216-2052.md
+21:11:55 step 5 RUN write TLDR 20261216-2103.md; git status asks ledger
+21:11:55 step 5 EXIT 0 status checked
+21:14:23 step 6 RUN TLDR shape check (bound lines, picked-none stamps, commit shape)
+21:14:23 step 6 EXIT 0 TLDR shape check
+21:15:04 step 7 RUN python3 plans/context/jobcommit.py TLDR-2103 "Context 2103 picked none lane_wake exit 4" --files plans/hq/lane_tldr/Context/20261216-2103.md plans/hq/lane_tldr/Context/20261216-2103.session.log --author ravi
+21:15:05 step 7 EXIT 0 jobcommit queued TLDR-2103

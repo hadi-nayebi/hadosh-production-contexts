@@ -1,0 +1,20 @@
+session_id: worker-TestB-2108-1797473515
+21:12:41 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -1 FETCH_HEAD
+21:12:44 step 1 EXIT 0 fresh head checked
+21:13:20 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+21:13:21 step 2 EXIT 0 seen
+21:13:21 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+21:13:21 step 3 EXIT 0 open asks listed
+21:13:21 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+21:13:21 step 4 EXIT 0 lens returned
+21:13:59 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2108 --side ravi --claim
+21:14:14 step 5 EXIT 4 lane_wake result in scratch
+21:14:50 step 6 RUN grep lifecycle on 7 SKIPPED instances
+21:14:50 step 6 EXIT 0 lifecycles checked
+21:15:50 step 7 DECIDE picked none exit4; re-print A-37 mint ask, no duplicate; lens communication = picker SKIPPED label misstates IN_REVIEW state
+21:15:50 step 8 RUN write TLDR 20261216-2108.md
+21:15:50 step 8 EXIT 0 TLDR written
+21:16:57 step 9 RUN python3 plans/context/jobcommit.py TLDR-B2108 "TestB 2108 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-2108.md plans/hq/lane_tldr/TestB/20261216-2108.session.log plans/hq/asks.jsonl --author ravi
+21:16:58 step 9 EXIT 0 jobcommit queued TLDR-B2108
+21:17:40 step 10 RUN grep bound lines in TLDR
+21:17:40 step 10 EXIT 0 bound lines present

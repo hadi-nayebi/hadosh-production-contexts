@@ -1,0 +1,379 @@
+[
+ {
+  "job_id": "MAIN-2022h",
+  "author": "ravi",
+  "files": [
+   "context/hq_append.py"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "hq_append splice-closer self-heal + truncated refusal (C194); liaison 20:13 pointers rerun",
+  "enqueued_at": 1797471923.9757175
+ },
+ {
+  "job_id": "DEV-2039b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation round7: DONE 0/10, 249/419 +9 regressions, C417 swap in, cadence 136m",
+  "enqueued_at": 1797472679.8848188
+ },
+ {
+  "job_id": "TLDR-2047",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2046-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2046 accept",
+  "enqueued_at": 1797472685.3167384
+ },
+ {
+  "job_id": "TLDR-2052",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2052-resp.session.log",
+   "hq/lane_tldr/Context/20261216-2052.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 2052 picked none lane_wake exit 4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2052",
+  "enqueued_at": 1797472976.2854075
+ },
+ {
+  "job_id": "GAPS-2036a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1332.lock",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-noema.md",
+   "job_types/_plan_jobs/star_ledger.py"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C137 history-only cross-review no longer counts for star; legacy instance transcribed to review stamp; selftest 80/80 stars 39",
+  "enqueued_at": 1797473024.2014203
+ },
+ {
+  "job_id": "SPEC-2100a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 252",
+  "enqueued_at": 1797473026.0242515
+ },
+ {
+  "job_id": "DEV-2039a",
+  "author": "ravi",
+  "files": [
+   "job_types/_skills/PDF-STAMP80.skill.md"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C412 judge skill: PDF-STAMP80 skill defines honest-80 good from U1-U5 anchors (D31/D39/D40/D41), picker injects by convention, no type edit",
+  "enqueued_at": 1797473027.2929978
+ },
+ {
+  "job_id": "TLDR-P2053",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Production/20261216-2053.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2053 picked none caught up",
+  "enqueued_at": 1797473028.4883254
+ },
+ {
+  "job_id": "MAIN-2104s",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1333.lock"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1333 Hadi 21:03 briefing request",
+  "enqueued_at": 1797473074.9187603
+ },
+ {
+  "job_id": "TLDR-B2058",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2058.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2058 picked none exit4",
+  "enqueued_at": 1797473192.5659902
+ },
+ {
+  "job_id": "TLDR-2059",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2058-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2058 accept",
+  "enqueued_at": 1797473368.2876365
+ },
+ {
+  "job_id": "LIAISON-2043",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "jobs/ctx/LIAISON-2043.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 20:43 briefs n-2326..2330 + ask A-80",
+  "enqueued_at": 1797473463.9118488
+ },
+ {
+  "job_id": "MAIN-2108n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1334.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1334 dashboard peer audit",
+  "enqueued_at": 1797473468.10171
+ },
+ {
+  "job_id": "TLDR-2056",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1335.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 2056 r-1335 D57 view pipeline+hourly regen",
+  "enqueued_at": 1797473514.0910382
+ },
+ {
+  "job_id": "MAIN-2022l",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "core/jobs/side_review.py",
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 90,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "double-review lock: review_claim {by,at,expires+30m}, second reviewer refused holder named, stamp releases (C110/C194, n-2318)",
+  "enqueued_at": 1797473532.6247776
+ },
+ {
+  "job_id": "TLDR-2103",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2103-resp.md",
+   "hq/lane_tldr/Context/20261216-2103-resp.session.log",
+   "hq/lane_tldr/Context/20261216-2103.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 2103 picked none lane_wake exit 4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2103",
+  "enqueued_at": 1797473705.2765176
+ },
+ {
+  "job_id": "TLDR-2056b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pipeline.py"
+  ],
+  "deletes": [],
+  "lines_added": 67,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-54 verify pipeline coverage-complete rule: graduated gaps=0 not RED, gaps>0 RED (planted 43), regen PIPELINE no ASSET-PLAN RED",
+  "enqueued_at": 1797473739.6786985
+ },
+ {
+  "job_id": "TLDR-B2108",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2108.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2108 picked none exit4",
+  "enqueued_at": 1797473818.1914194
+ },
+ {
+  "job_id": "MAIN-2042f",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pipeline.py"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "restore A-40 coverage-aware caught-up in pipeline.py (queueR317 overwrite dropped MAIN-1928m); false RED ASSET-PLAN gone, selftest 43/43, C155/C219",
+  "enqueued_at": 1797473830.1920598
+ },
+ {
+  "job_id": "MAIN-2117n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1336.lock",
+   "hq/inbox_ravi/r-1336.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1336 spec-gap deviation 252",
+  "enqueued_at": 1797473931.617775
+ },
+ {
+  "job_id": "TLDR-P2106",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Production/20261216-2106.md",
+   "hq/lane_tldr/Production/20261216-2106.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2106 picked none caught up",
+  "enqueued_at": 1797473933.6781206
+ },
+ {
+  "job_id": "SWEEP-2119",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/team_ravi/context-20261216-2117__context__2117.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

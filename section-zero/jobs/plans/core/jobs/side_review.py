@@ -26,6 +26,14 @@ This module gives the side chat its own stamp, separate from the cross-review sl
           by this lane on it (or the instance is already DONE by the other side);
           on production it must be DONE. exit 1 names what is missing.
   waiting  list SUBMITTED test instances: side-reviewed (waiting cross-review only) vs not.
+  claim    <iid> --by <Lane>-agent
+          MAIN-2022l double-review lock (Noema n-2318, C110/C194): before REVIEWING
+          a pool/production instance (or cross-reviewing a test run), take the visible
+          review claim -- review_claim {by, at, expires+30m} in the instance front
+          matter, committed so the other side sees it. A second reviewer while the
+          claim is live is refused with the holder named (jobs.review enforces it at
+          stamp time too); an expired claim can be taken over; the stamp releases it.
+          60 pool instances were double-DONE by both sides before this lock.
   selftest planted cases.
 """
 import os, re, sys, argparse, tempfile, shutil
@@ -180,6 +188,27 @@ def selftest():
         open(tl, "w").write("[LANE TLDR] Production 1900\npicked: T-P-pool-PROD\n")
         assert any("production" in e for e in check(tl, rs)); ok += 1  # production accept not DONE flagged
         w = waiting(); assert "T-A2-ravi-R1" in w["side_reviewed"] and "T-G-ravi-R1" in w["not_side_reviewed"]; ok += 1
+        # MAIN-2022l double-review lock plants (C110/C194, n-2318)
+        mk("T-P2-pool-PROD", run_kind="production")
+        print(jobs.review_claim("T-P2-pool-PROD", "Production-agent"))
+        fm, _ = jobs.read(jobs.inst_path("T-P2-pool-PROD"))
+        assert fm["review_claim"]["by"] == "Production-agent" and fm["review_claim"]["expires"] > fm["review_claim"]["at"]; ok += 1  # visible claim, named holder, expiry
+        try: jobs.review_claim("T-P2-pool-PROD", "noema-queueR262"); raise AssertionError("second claim")
+        except SystemExit as e: assert "Production-agent" in str(e); ok += 1  # second reviewer refused, holder named
+        try: jobs.review("T-P2-pool-PROD", "noema-queueR262", "yes", "double DONE"); raise AssertionError("second stamp")
+        except SystemExit as e: assert "Production-agent" in str(e); ok += 1  # stamp under another's live claim refused
+        jobs.review_claim("T-P2-pool-PROD", "Production-agent"); ok += 1  # same reviewer re-entry refreshes, no refusal
+        jobs.review("T-P2-pool-PROD", "Production-agent", "yes", "sealed")
+        fm, _ = jobs.read(jobs.inst_path("T-P2-pool-PROD"))
+        assert fm["lifecycle"] == "DONE" and "review_claim" not in fm; ok += 1  # stamp releases the claim
+        mk("T-P3-pool-PROD", run_kind="production",
+           review_claim={"by": "noema-queueR262", "at": "2026-12-16T20:00:00+00:00", "expires": "2026-12-16T20:30:00+00:00"})
+        jobs.review_claim("T-P3-pool-PROD", "Production-agent")
+        fm, _ = jobs.read(jobs.inst_path("T-P3-pool-PROD"))
+        assert fm["review_claim"]["by"] == "Production-agent"; ok += 1  # expired claim taken over
+        mk("T-P4-pool-PROD", run_kind="production")
+        try: jobs.review_claim("T-P4-pool-PROD", "Production-1913"); raise AssertionError("worker claim")
+        except SystemExit: ok += 1  # lane worker never claims a review either
     finally:
         jobs.INST = old; shutil.rmtree(d, ignore_errors=True)
     print(f"side_review selftest {ok}/{ok} PASS"); return 0
@@ -190,6 +219,7 @@ def main():
     x.add_argument("--verdict", choices=["yes", "no"], required=True); x.add_argument("--evidence", required=True)
     x = s.add_parser("revert"); x.add_argument("instance"); x.add_argument("--reason", required=True)
     x = s.add_parser("check"); x.add_argument("tldr"); x.add_argument("resp")
+    x = s.add_parser("claim"); x.add_argument("instance"); x.add_argument("--by", required=True)
     s.add_parser("waiting"); s.add_parser("selftest")
     a = ap.parse_args()
     if a.cmd == "selftest": sys.exit(selftest())
@@ -197,6 +227,7 @@ def main():
         if getattr(a, k, None): setattr(a, k, os.path.abspath(getattr(a, k)))
     jobs.ensure_root()
     if a.cmd == "stamp": print(stamp(a.instance, a.by, a.verdict, a.evidence))
+    elif a.cmd == "claim": print(jobs.review_claim(a.instance, a.by))
     elif a.cmd == "revert": print(revert(a.instance, a.reason))
     elif a.cmd == "check":
         e = check(a.tldr, a.resp)
