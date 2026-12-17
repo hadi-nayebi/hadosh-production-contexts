@@ -1,0 +1,11 @@
+session_id: fwd0848-415d81a222dd4609a2678076fa222a0a
+RUN read skill multi_agent_video_studio + github-actions connector exit 0
+RUN sync fresh head 4d454f97f684994d510953d5d203794f3b659e33, 38825 tree entries truncated False, sync set present at head, OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12, lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN diff-first targeted fetch 6 changed priority blobs under fetch_gate exit 0; previous 20261217-0842 resp missing at head, 0837 resp present, debt TEST R2/R4 + lane_tldr xreview x3 + 0842 exit 0
+RUN lane_wake.py --lane Forward --worker Forward-0848 --side noema --claim exit 0 REVIEW PDF-LEGIBILITY-U3-noema-CAL8 fallback duplicate of 0842, RD-Forward-13520689
+RUN deliverable blobs vs head tree 25/25 byte-identical exit 0
+RUN jobs.py run-checks PDF-LEGIBILITY-U3-noema-CAL8 --live exit 0 CHECKS GREEN 6/6; pinned run-checks exit 0 CHECKS GREEN 6/6
+RUN sample 5 claims + visual render-03 exit 0, 0 wrong
+DECIDE verdict evidence YES for responder stamp once across 0842+0848; worker stamps nothing
+DECIDE duplicate pick named as finding; resp-debt escalation-only per v15, pick not blocked
+SKIP mint/claim/team/HQ/inbox/dashboard/voice/self-review (worker layer)
