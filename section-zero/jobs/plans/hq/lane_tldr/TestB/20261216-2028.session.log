@@ -1,0 +1,27 @@
+session_id: testb-2028-074d5f73
+20:29:22 DECIDE stamp 2028 scheduled wake; previous 2025 resp exists, claim allowed; read OPS-LANE-TLDR v11
+20:29:39 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+20:29:39 step 3 EXIT 0 seen 
+20:29:39 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+20:29:39 step 4 EXIT 0 🔴 REPEATED A-36 LANE · Reconcile local claim ledger with instance files: PDF-FRESH-CHECK-U9-ravi-R3 and U12-ravi-R4 are CLAIMABLE unclaimed in file but picker refused as claimed 47m/42m ago · evi
+20:29:39 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+20:29:39 step 5 EXIT 0 allocation 
+20:30:58 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo; log path relative fault, lines restored)
+20:30:58 step 1 EXIT 0
+20:30:58 step 2 RUN git log -1 --oneline FETCH_HEAD
+20:30:58 step 2 EXIT 0 67f77426a Forward 2024 lane TLDR cross-review
+20:30:58 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+20:30:58 step 3 EXIT 0 seen
+20:30:58 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+20:30:58 step 4 EXIT 0 9 open asks, all REPEATED, oldest A-36/A-37 age 14 runs/80m
+20:30:58 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+20:30:58 step 5 EXIT 0 allocation
+20:30:58 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2028 --side ravi --claim
+20:31:18 step 6 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED ASSET-ADOPT-U7T-noema-R8: side noema != ravi SKIPPED PDF-PANEL-IMAGE-u4p2-P2-ravi-R1: own-side SUBMITTED: its single review must be the other side's cross-review (a lane stamp would c
+20:32:42 DECIDE picked none exit4; duplicate step3-5 log lines are restored copies after relative-path fault, commands ran once; reprint A-37, no new ask
+20:32:42 step 7 RUN write plans/hq/lane_tldr/TestB/20261216-2028.md
+20:32:42 step 7 EXIT 0 TLDR written
+20:32:42 step 8 RUN python3 TLDR shape check (picked-none stamps, bound lines once, commit queued TLDR-B2028)
+20:32:42 step 8 EXIT 0 shape check
+20:33:46 step 9 RUN python3 plans/context/jobcommit.py TLDR-B2028 "TestB 2028 lane TLDR picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-2028.md plans/hq/lane_tldr/TestB/20261216-2028.session.log plans/hq/asks.jsonl --author ravi
+20:33:46 step 9 EXIT 0 jobcommit TLDR-B2028

@@ -5,7 +5,7 @@ Append-only event ledger hq/asks.jsonl. Every scheduled TLDR job turns problems 
 cannot fix itself into asks for Ravi-main (MINT|WORKER|NOEMA|LANE|HADI), tagged with
 the supervising responsibility that failed. Main closes an ask only with an action id.
 
-  asks.py add --job J --kind K --resp R --what "..." --evidence "..." [--concept C###|NEW:<term>]  -> A-<n>
+  asks.py add --job J --kind K --resp R --what "..." --evidence "..." --concept C###|NEW:<term>  (required, strict)  -> A-<n>
   asks.py concept A-<n> C###|NEW:<term>  # append-only: tag an ask with its glossary concept
   asks.py suggest "<text>"              # 3 closest glossary concepts by token match
   asks.py backfill [--write]            # best concept for every open untagged ask
@@ -20,8 +20,9 @@ Env ASKS_LEDGER overrides the ledger path (tests); ASKS_GLOSSARY the glossary pa
 
 Glossary link (Hadi 2026-12-16 19:59: "investigate the gap glossary... and address those
 within that context. You have created that context for a reason use it"): an ask names the
-plan/glossary.json concept it touches. Draft mode: a missing or unknown id WARNs with the
-3 closest concepts; it does not refuse (strict mode waits on Noema's view, r-1315).
+plan/glossary.json concept it touches. Strict mode (Noema n-2324/n-2325, Hadi 2026-12-16
+20:16, r-1321): a missing or unknown C### REFUSES, naming the 3 closest concepts;
+NEW:<term> is a valid tag (passes, and the stored NEW: tag queues the glossary add).
 """
 import json, os, re, sys, statistics, tempfile
 from datetime import datetime, timezone
@@ -84,7 +85,7 @@ def closest(text, n=3):
 
 
 def check_concept(cid, text=""):
-    """Returns (ok, warn_line). Draft mode never refuses."""
+    """Returns (ok, refuse_line). Strict: missing/unknown refuses; NEW:<term> passes."""
     if cid and cid.startswith("NEW:") and len(cid) > 5:
         return True, ""
     ids = {c["id"]: c.get("term", "") for c in concepts()}
@@ -92,7 +93,7 @@ def check_concept(cid, text=""):
         return True, ""
     near = ", ".join("%s %s" % (i, t) for _, i, t in closest(text)) or "none"
     why = "unknown concept %s" % cid if cid else "no --concept"
-    return False, "WARN %s; closest: %s" % (why, near)
+    return False, "REFUSED %s; closest: %s (or NEW:<term>)" % (why, near)
 
 
 def concept_term(cid):
@@ -175,6 +176,9 @@ def cmd_add(job, kind, resp, what, evidence, concept=None):
         raise SystemExit("REFUSED resp %s not in %s" % (resp, RESPS))
     if not what.strip() or not evidence.strip():
         raise SystemExit("REFUSED what and evidence are required")
+    ok, refuse = check_concept(concept, what + " " + evidence)
+    if not ok:
+        raise SystemExit(refuse)
     ev = load()
     for a in state(ev).values():
         if a["status"] == "open" and a["job"] == job and norm(a["what"]) == norm(what):
@@ -182,11 +186,9 @@ def cmd_add(job, kind, resp, what, evidence, concept=None):
     aid = next_id(ev)
     rec = {"ev": "add", "id": aid, "job": job, "kind": kind, "resp": resp,
            "what": what.strip(), "evidence": evidence.strip()}
-    ok, warn = check_concept(concept, what + " " + evidence)
-    if concept:
-        rec["concept"] = concept
-    if warn:
-        print(warn, file=sys.stderr)
+    rec["concept"] = concept
+    if concept.startswith("NEW:"):
+        print("NEW concept %s queued for glossary add" % concept, file=sys.stderr)
     append(rec)
     return aid, True
 
@@ -197,9 +199,11 @@ def cmd_concept(aid, cid):
         raise SystemExit("REFUSED unknown %s" % aid)
     if not cid:
         raise SystemExit("REFUSED concept id required")
-    ok, warn = check_concept(cid, st[aid]["what"] + " " + st[aid]["evidence"])
-    if warn:
-        print(warn, file=sys.stderr)
+    ok, refuse = check_concept(cid, st[aid]["what"] + " " + st[aid]["evidence"])
+    if not ok:
+        raise SystemExit(refuse)
+    if cid.startswith("NEW:"):
+        print("NEW concept %s queued for glossary add" % cid, file=sys.stderr)
     if st[aid].get("concept") == cid:
         return False
     append({"ev": "concept", "id": aid, "concept": cid})
@@ -288,6 +292,18 @@ def cmd_score():
 def selftest():
     d = tempfile.mkdtemp(dir=os.path.expanduser("~/workspace/scratch") if os.path.isdir(os.path.expanduser("~/workspace/scratch")) else None)
     os.environ["ASKS_LEDGER"] = os.path.join(d, "asks.jsonl")
+    gp = os.path.join(d, "glossary.json")
+    with open(gp, "w") as f:
+        json.dump({"concepts": [
+            {"id": "C407", "term": "OPS-LANE-RESPOND", "status": "PARTIAL", "aliases": "",
+             "definition": "Side-chat agent reviews every job its TLDR job did"},
+            {"id": "C375", "term": "ASSET-ADOPT", "status": "PARTIAL", "aliases": "",
+             "definition": "register an asset in the registry"},
+            {"id": "C050", "term": "video.json", "status": "DESCRIBED-ONLY", "aliases": "",
+             "definition": "root json of the video"},
+            {"id": "C001", "term": "Section Zero", "status": "N-A", "aliases": "", "definition": "film review"}]}, f)
+    os.environ["ASKS_GLOSSARY"] = gp
+    _GL.clear()
     ok = fail = 0
 
     def check(name, cond):
@@ -305,11 +321,11 @@ def selftest():
         except SystemExit as e:
             return str(e).startswith("REFUSED")
 
-    a1, new1 = cmd_add("sz-dashboard-30min", "MINT", "production", "mint PANEL R1 both sides", "PIPELINE.md prod 0/h")
+    a1, new1 = cmd_add("sz-dashboard-30min", "MINT", "production", "mint PANEL R1 both sides", "PIPELINE.md prod 0/h", "C407")
     check("add returns A-1", a1 == "A-1" and new1)
-    a2, new2 = cmd_add("sz-dashboard-30min", "mint", "production", "  Mint PANEL  R1 both sides ", "other")
+    a2, new2 = cmd_add("sz-dashboard-30min", "mint", "production", "  Mint PANEL  R1 both sides ", "other", "C407")
     check("dedupe same job+what open", a2 == "A-1" and not new2)
-    a3, _ = cmd_add("sz-tldr-5min", "MINT", "production", "mint PANEL R1 both sides", "x")
+    a3, _ = cmd_add("sz-tldr-5min", "MINT", "production", "mint PANEL R1 both sides", "x", "C407")
     check("same what other job is new", a3 == "A-2")
     check("bad kind refused", refuses(cmd_add, "j", "BUILD", "truth", "w", "e"))
     check("bad resp refused", refuses(cmd_add, "j", "MINT", "vibes", "w", "e"))
@@ -333,7 +349,7 @@ def selftest():
     cmd_close("A-1", "PDF-PANEL-IMAGE-U4-ravi-R1 minted TLDR-1801t")
     check("closed not open", "A-1" not in [a["id"] for a, _ in cmd_open(None)])
     check("double close refused", refuses(cmd_close, "A-1", "TLDR-1801t"))
-    a4, new4 = cmd_add("sz-dashboard-30min", "MINT", "production", "mint PANEL R1 both sides", "again")
+    a4, new4 = cmd_add("sz-dashboard-30min", "MINT", "production", "mint PANEL R1 both sides", "again", "C407")
     check("re-add after close is new id", a4 == "A-3" and new4)
     check("reject short reason refused", refuses(cmd_reject, "A-2", "no"))
     cmd_reject("A-2", "duplicate of A-1, same mint")
@@ -346,25 +362,13 @@ def selftest():
     check("score production closed 2", s["production"]["closed"] == 2 and s["production"]["rejected"] == 1)
     check("score median numeric", s["production"]["median_close_min"] is not None)
     check("score empty resp", s["truth"] == {"open": 0, "closed": 0, "rejected": 0, "repeated": 0, "median_close_min": None})
-    cmd_add("j3", "WORKER", "truth", "w1", "e"); cmd_seen("j3"); cmd_seen("j3")
+    cmd_add("j3", "WORKER", "truth", "w1", "e", "C407"); cmd_seen("j3"); cmd_seen("j3")
     check("score repeated count", cmd_score()["truth"]["repeated"] == 1)
     # glossary link (Hadi 19:59)
-    gp = os.path.join(d, "glossary.json")
-    with open(gp, "w") as f:
-        json.dump({"concepts": [
-            {"id": "C407", "term": "OPS-LANE-RESPOND", "status": "PARTIAL", "aliases": "",
-             "definition": "Side-chat agent reviews every job its TLDR job did"},
-            {"id": "C375", "term": "ASSET-ADOPT", "status": "PARTIAL", "aliases": "",
-             "definition": "register an asset in the registry"},
-            {"id": "C050", "term": "video.json", "status": "DESCRIBED-ONLY", "aliases": "",
-             "definition": "root json of the video"},
-            {"id": "C001", "term": "Section Zero", "status": "N-A", "aliases": "", "definition": "film review"}]}, f)
-    os.environ["ASKS_GLOSSARY"] = gp
-    _GL.clear()
     ok1, w1 = check_concept("C407")
-    check("valid concept ok, no warn", ok1 and w1 == "")
+    check("valid concept ok, no refuse", ok1 and w1 == "")
     ok2, w2 = check_concept("C999", "OPS-LANE-RESPOND review stamp missing")
-    check("bad id warns not refuses", not ok2 and w2.startswith("WARN unknown concept C999") and "C407" in w2)
+    check("bad id refuses with closest", not ok2 and w2.startswith("REFUSED unknown concept C999") and "C407" in w2)
     ok3, w3 = check_concept("NEW:review-mark-on-instance")
     check("NEW:<term> ok", ok3 and w3 == "")
     check("NEW: bare refused as ok", not check_concept("NEW:")[0])
@@ -373,8 +377,16 @@ def selftest():
     check("closest skips N-A", all(i != "C001" for _, i, _ in closest("Section Zero film review")))
     a5, _ = cmd_add("j4", "MINT", "truth", "responder left no OPS-LANE-RESPOND stamp", "lane resp 1942", "C407")
     check("add stores concept", state(load())[a5].get("concept") == "C407")
-    a6, _ = cmd_add("j4", "MINT", "production", "remint ASSET-ADOPT R6 registry", "blocked")
-    check("add without concept still adds (draft)", a6 in state(load()))
+    check("add missing concept refused (strict)", refuses(cmd_add, "j4", "MINT", "production", "remint ASSET-ADOPT R6 registry", "blocked"))
+    check("add unknown C999 refused (strict)", refuses(cmd_add, "j4", "MINT", "production", "remint ASSET-ADOPT R6 registry", "blocked", "C999"))
+    a_new, _ = cmd_add("j4", "MINT", "truth", "brand new gap", "seen", "NEW:brand-new-gap")
+    check("add NEW:<term> passes + queues", state(load())[a_new].get("concept") == "NEW:brand-new-gap")
+    check("concept unknown C999 refused (strict)", refuses(cmd_concept, a5, "C999"))
+    check("concept NEW:<term> passes", cmd_concept(a_new, "NEW:other-gap") and state(load())[a_new]["concept"] == "NEW:other-gap")
+    append({"ev": "add", "id": "A-900", "job": "j4", "kind": "MINT", "resp": "production",
+            "what": "remint ASSET-ADOPT R6 registry", "evidence": "blocked"})
+    a6 = "A-900"
+    check("legacy untagged ask present for backfill", a6 in state(load()))
     bf = dict((r[0], r[1]) for r in cmd_backfill(write=True))
     check("backfill maps untagged ask", bf.get(a6) == "C375" and state(load())[a6].get("concept") == "C375")
     check("backfill keeps tagged", bf.get(a5) == "C407")

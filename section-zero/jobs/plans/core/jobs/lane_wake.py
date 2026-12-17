@@ -231,7 +231,7 @@ def first_unrefused(ordered, refusal_fn):
 MINT_QUEUE = os.path.join(HERE, "..", "..", "job_types", "_plan_jobs", "mint_queue.json")
 MINT_AHEAD_DEPTH = 2
 DEPTH_STATES = ("CLAIMABLE", "HELD", "PENDING")          # open ahead: claimable now + HELD-chain
-INFLIGHT_STATES = DEPTH_STATES + ("CLAIMED", "RUNNING", "SUBMITTED")
+INFLIGHT_STATES = DEPTH_STATES + ("CLAIMED", "RUNNING", "SUBMITTED", "SEALED", "IN_REVIEW")   # MAIN-2021p: IN_REVIEW/SEALED rounds still in flight for the graduation cap (C110/C147)
 import re as _re_moc
 # Suffix (group 3, preserved verbatim by the pair copy-mint swap): optional variant
 # letter (R4C) and/or hyphen segments (redo -R1-R, version -R2-V11; 15:00 manifesto:
@@ -794,6 +794,9 @@ def selftest():
     minted, logs, _ = mint_on_claim(claimed, [claimed, MF("T-U1-noema-R1")], mint_fn=boom, grads={},
                                     holds={}, stars=4, queue=list(queue), type_version=3)
     assert minted == [] and any("reach graduation" in l for l in logs); ok += 1  # 54 stars+inflight cap: no round past the 5th star
+    minted, logs, _ = mint_on_claim(claimed, [claimed, MF("T-U1-noema-R1"), MF("T-U9-ravi-R9", "IN_REVIEW"), MF("T-U9-noema-R9", "SEALED")],
+                                    mint_fn=boom, grads={}, holds={}, stars=3, queue=list(queue), type_version=3)
+    assert minted == [] and any("reach graduation" in l for l in logs), logs; ok += 1  # 54b MAIN-2021p: IN_REVIEW/SEALED round still in flight for the cap (C110)
     after = [claimed] + [MF(i) for i in ("T-U1-noema-R1", "T-U2-ravi-R2", "T-U2-noema-R2", "T-U3-ravi-R3")]
     minted, logs, _ = mint_on_claim(claimed, after, mint_fn=boom, grads={}, holds={}, stars=0,
                                     queue=[Q("T-U3-noema-R3")], type_version=3)
@@ -968,7 +971,7 @@ def selftest():
     assert release_commit(["FR-U13-pool-PROD"], "Context", "ravi", runner=_fake_rel)[0] and _rc[0][2].startswith("RELEASE-Context-") \
         and "plans/job_instances/FR-U13-pool-PROD.md" in _rc[0] and _rc[0][-2:] == ["--author", "ravi"]; ok += 1
     assert release_commit(["X"], "Context", "ravi", runner=lambda *a, **k: R(3, "lost"))[0] is False; ok += 1
-    print(f"lane_wake selftest PASS {ok}/113")
+    print(f"lane_wake selftest PASS {ok}/114")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can

@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "MAIN-2021p3",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "hq/_workclaims/lane-wake.lock"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C110/C147: lane_wake INFLIGHT_STATES += SEALED, IN_REVIEW (graduation cap room counts side-reviewed rounds); plant 54b, selftest 114/114",
+  "enqueued_at": 1797471202.8067389
+ },
+ {
+  "job_id": "TLDR-2027b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.py",
+   "plan/glossary_link.py"
+  ],
+  "deletes": [],
+  "lines_added": 69,
+  "lines_removed": 35,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "asks strict concept flip",
+  "enqueued_at": 1797471219.9000962
+ },
+ {
+  "job_id": "TLDR-B2028",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2028.md",
+   "hq/lane_tldr/TestB/20261216-2028.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2028 lane TLDR picked none exit4",
+  "enqueued_at": 1797471226.8784595
+ },
+ {
+  "job_id": "TLDR-2027c",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1328.lock",
+   "hq/inbox_ravi/r-1328.md",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D55-D57 rows, asks backfill, r-1328 n-2324/2325",
+  "enqueued_at": 1797471252.941106
+ }
+]

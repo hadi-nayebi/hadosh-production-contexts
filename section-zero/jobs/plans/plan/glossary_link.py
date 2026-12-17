@@ -24,6 +24,12 @@ sys.path.insert(0, os.path.join(PLANS, "hq"))
 import asks  # noqa: E402  (shared glossary loader + closest())
 
 FAIL = ("BLOCKED", "REJECTED", "KILLED")
+# Infra failure (Noema n-2325 auto-regress plant): the run died of its environment,
+# not of the concept's mechanism, so it must NOT downgrade a glossary concept.
+# A concept failure (check/evidence/mechanism wrong) still suggests the regress.
+INFRA = re.compile(r"\b(timeout|timed out|quota|rate.?limit|429|403|5\d\d|network|dns|"
+                   r"connection (refused|reset|error)|oom|out of memory|disk full|"
+                   r"no space left|fetch failed|push failed|server error)\b", re.I)
 HIST = re.compile(r"^- (\d{4}-\d\d-\d\dT[\d:]+)\S*\s+(\S+)->(BLOCKED|REJECTED|KILLED)\s*(.*)$")
 
 
@@ -91,6 +97,11 @@ def suggest(info):
         rc = concept_by_id(near[0][1])
         if rc:
             targets.append(("reason", rc))
+    if INFRA.search(reason):
+        for why, c in targets:
+            out.append("%s [%s\u2192%s] infra failure \u2014 no downgrade; cite only: --concept %s \u00b7 %s" % (
+                c["id"], why, c.get("term"), c["id"], ev))
+        return out
     for why, c in targets:
         st = c.get("status")
         if st == "IMPLEMENTED":
@@ -139,6 +150,10 @@ def selftest():
         "---\ntype_id: ASSET-ADOPT\nlifecycle: SUBMITTED\n---\nrun_history:\n- 2026-12-17T00:05:00+00:00 CLAIMED->SUBMITTED ok\n"
         "reverted_history:\n- 2026-12-17T00:06:00+00:00 CLAIMED->KILLED kill race\nkill_reverted: x\n")
     mk("ASSET-ADOPT-U6T-ravi-R5", "ASSET-ADOPT", "DONE", "- 2026-12-17T00:20:00+00:00 SUBMITTED->DONE ok")
+    mk("ASSET-ADOPT-U8T-ravi-R1", "ASSET-ADOPT", "KILLED",
+       "- 2026-12-17T00:40:00+00:00 CLAIMED->KILLED timeout: github quota 403 rate limit")
+    mk("ASSET-ADOPT-U9T-ravi-R1", "ASSET-ADOPT", "REJECTED",
+       "- 2026-12-17T00:41:00+00:00 SUBMITTED->REJECTED register check failed: asset path not in registry")
     ok = fail = 0
 
     def check(n, c):
@@ -157,8 +172,15 @@ def selftest():
     e = suggest(parse(path_of("ASSET-ADOPT-U6T-ravi-R5")))
     check("DONE instance not linked", "nothing to link" in e[0])
     s = [i["iid"] for i in scan_since("2026-12-17T00:00")]
-    check("since scan picks recent failures only", s == ["ASSET-ADOPT-U7T-ravi-R6", "OPS-LANE-RESPOND-X-ravi-R1"])
+    check("since scan picks recent failures only", s == ["ASSET-ADOPT-U7T-ravi-R6", "ASSET-ADOPT-U8T-ravi-R1", "ASSET-ADOPT-U9T-ravi-R1", "OPS-LANE-RESPOND-X-ravi-R1"])
     check("reverted kill not linked", "nothing to link" in suggest(parse(path_of("PDF-X-ravi-R1")))[0])
+    infra = suggest(parse(path_of("ASSET-ADOPT-U8T-ravi-R1")))
+    check("infra failure does not downgrade IMPLEMENTED concept",
+          any("infra failure" in l and "no downgrade" in l for l in infra)
+          and not any("set C375 PARTIAL" in l for l in infra))
+    concept_fail = suggest(parse(path_of("ASSET-ADOPT-U9T-ravi-R1")))
+    check("concept failure downgrades IMPLEMENTED concept",
+          any("set C375 PARTIAL" in l for l in concept_fail))
     check("suggest never writes glossary", json.load(open(gp))["concepts"][1]["status"] == "IMPLEMENTED")
     del os.environ["ASKS_GLOSSARY"], os.environ["GLINK_INSTANCES"]
     asks._GL.clear()
