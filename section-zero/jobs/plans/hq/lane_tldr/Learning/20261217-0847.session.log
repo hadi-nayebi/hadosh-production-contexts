@@ -1,0 +1,14 @@
+session_id: learning-0847-worker-e0151345
+RUN merge_sync.py diff-first from learning-20261217-0837 base priority_fetch 13 head e01513456d87d1f0590aef5abcf5b1fbffdb9076 then BLOB FAIL 403 lane_wakeup/TestB/20261217-0131.md exit 1
+RUN single blob retry exit 403 API rate limit exceeded for user ID 22618520 timestamp 2026-12-17 13:49:17 UTC
+BLOCKED GitHub rate-limit hard stop: no further GitHub requests, lane_wake --claim/commit/readback not attempted
+DECIDE fresh types OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 OPS-LANE-WAKEUP v15 lanes.noema.yaml Learning=condenser; [LANE TLDR] shape governs
+RUN named sync-set sha check exit 0 all 13 named files sha-ok at head
+RUN census tree.json + local instances exit 0 top_instances 729 condenser_instances [] claimable 0 resp-debt 0
+RUN jobs.py run-checks PDF-LEGIBILITY-U3-noema-CAL8 exit 0 CHECKS GREEN 6/6 lifecycle SUBMITTED side noema
+RUN grep 'fallback verdict yes routed' Learning resps exit 0 count 12 (0507..0837) stamps 0/12
+DECIDE picked none: claimable 0, condenser 0 ever, never mint, never pick side:ravi
+BLOCKED sixty-ninth empty condenser wake; park consented in 0837 resp but cron still fired 0847, stop-cron/genesis mint is lead action
+SKIP stamp (worker never stamps fallback), team/HQ/inbox/dashboard posts, voice note, resp pre-write
+SKIP lane_wake --claim (would commit via GitHub during rate-limit hard stop)
+DECIDE gate candidate: resp check refuses closure while named stamp target SUBMITTED

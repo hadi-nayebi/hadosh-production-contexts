@@ -1,0 +1,10 @@
+session_id: learning-0907-worker-15d38a7d
+RUN sync.py diff-first from learning-20261217-0857 base exit 0 head 15d38a7d01ee55ded9083ef0ab9d00d4778b07d7 fetch 49 deferred 1324 named sync-set all sha-ok job_types 2643/2644 (mint_queue.json deferred) job_instances_top 729/729 learning_tldr 228/228; first sync attempt interrupted by service restart after head/tree, rerun diff-first completed
+DECIDE fresh types OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Learning=condenser max_claimed 1; v12 resp-debt is escalation-only not a pick block, fresh [LANE TLDR] shape governs over WAKEUP wording in cron body
+RUN census exit 0 top_instances 729 claimable 0 condenser_instances [] git today TLDR 25 resp 25 through 0837, local unlanded 0847+0857
+RUN SZ_HEAD_SHA=15d38a7d01ee55ded9083ef0ab9d00d4778b07d7 lane_wake.py --lane Learning --worker Learning-0907 --side noema --claim exit 0 killed none unlocked 1 PDF-SEG-IMAGE-U7S4-ravi-REG3 ESCALATION resp-debt debt=1 oldest 20261217-0847 fallback REVIEW PDF-LEGIBILITY-U3-noema-CAL8 injected age 181m own side review Forward-agent yes
+DECIDE picked none: no CLAIMABLE side:noema condenser instance, never mint, never pick side:ravi; fallback audited not claimed, worker does not stamp
+RUN jobs.py run-checks PDF-LEGIBILITY-U3-noema-CAL8 exit 0 CHECKS GREEN 6/6 checklist pdf_binding render_width render_set font_binding hq_note; lifecycle IN_REVIEW reassigned_to fallback-lane side_review Forward-agent yes 2026-12-17T13:48:44+00:00
+DECIDE fallback re-injected third wake running after side-review yes (0847 SUBMITTED, 0857 IN_REVIEW, 0907 IN_REVIEW): reassigned_to not cleared, injection does not refuse IN_REVIEW/side_reviews; gate candidate stands, responder must not duplicate-stamp
+BLOCKED condenser instances 0 ever seventy-first empty wake; genesis mint or park/stop-cron is lead action; 0847+0857 TLDR pairs stranded local-only, landed unchanged in this wake batch
+SKIP stamp, team/HQ/inbox/dashboard posts, voice note, resp pre-write

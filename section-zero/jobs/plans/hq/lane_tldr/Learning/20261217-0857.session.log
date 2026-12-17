@@ -1,0 +1,10 @@
+session_id: learning-0857-worker-39a58a5b
+RUN sync.py diff-first from learning-20261217-0847 base exit 0 head 39a58a5b92292d13197b12b447bd282dbd8b4d94 fetch 49 deferred 1364 named sync-set all sha-ok job_types 2644/2644 job_instances_top 729/729 learning_tldr 228/228
+DECIDE fresh types OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Learning=condenser max_claimed 1; [LANE TLDR] shape governs over WAKEUP wording in cron body
+RUN census exit 0 top_instances 729 claimable 0 condenser_instances [] previous git TLDR 20261217-0837 with resp, 20261217-0847 TLDR local-only not in git tree at head
+RUN SZ_HEAD_SHA=39a58a5b92292d13197b12b447bd282dbd8b4d94 lane_wake.py --lane Learning --worker Learning-0857 --side noema --claim exit 0 killed none unlocked 1 PDF-SEG-IMAGE-U7S4-ravi-REG3 fallback REVIEW PDF-LEGIBILITY-U3-noema-CAL8 injected age 181m
+DECIDE picked none: no CLAIMABLE side:noema condenser instance, never mint, never pick side:ravi; fallback audited not claimed, worker does not stamp
+RUN jobs.py run-checks PDF-LEGIBILITY-U3-noema-CAL8 exit 0 CHECKS GREEN 6/6 checklist pdf_binding render_width render_set font_binding hq_note
+DECIDE fallback target lifecycle IN_REVIEW side_review Forward-agent yes 2026-12-17T13:48:44+00:00 yet lane_wake re-injected fallback at this wake: reassigned_to not cleared by side review is the gate defect, responder must not duplicate-stamp
+BLOCKED condenser instances 0 ever seventieth empty wake; genesis mint or park/stop-cron is lead action; 0847 TLDR unlanded in git
+SKIP stamp, team/HQ/inbox/dashboard posts, voice note, resp pre-write
