@@ -1,0 +1,17 @@
+session_id: reviews-2018-worker-9af940d1-d7ee-4fc3-84a6-356f5d5f6bfa
+RUN sync diff-first fetch 16 head b1e2a3f0871d5b451308c171588e80c82f53662f exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous 20261216-2008 TLDR + resp present exit 0
+DECIDE previous pair complete, no missing-resp block
+RUN lane_wake --lane Reviews --worker Reviews-2018 --side noema --top 5 exit 0 REVIEW P4-ravi-R1
+RUN lane_wake --tags review --top 5 exit 0 REVIEW U9-ravi-R3
+SKIP own-side SUBMITTED U12-noema-R4 cross-review owed other side
+SKIP claim side:ravi / builder work, 0 CLAIMABLE scan
+DECIDE drain oldest IN_REVIEW P1-ravi-R1 over picker-injected P4
+RUN fetch P1 plate/image/mask targeted 3 exit 0
+RUN P1 deliverable checks verbatim 4/5 exit 0, hq_note exit 1 path-prefix fault
+RUN container_checks note at target_files path exit 0 PASS
+RUN sha256sum ref/plate/image match provenance exit 0
+RUN viewed ref/plate/final composition+text, sample 5/5
+DECIDE recommend cross-review yes, worker never stamps
+RUN write TLDR 20261216-2018 + session log
