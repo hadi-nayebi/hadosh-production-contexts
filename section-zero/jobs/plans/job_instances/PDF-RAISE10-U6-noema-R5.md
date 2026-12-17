@@ -98,7 +98,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U6-noema-R5
 type_version: 9
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R5 PDF-RAISE10 v9 (accept_output false; R3 invalidated: legibility gate pinned git-blob sha vs checklist sha256, noema side pinned HELD PDF-LEGIBILITY-U6-noema-R10, placeholder build_entry,
   empty chain_makers, neighbours only inside changes check): final raise of unit-06 PDF to the unstamped cap 79 (work score 74.35, headroom 4.65 < pdf_raise_min 5; A-307 cap-landing required rise = headroom)
@@ -157,8 +157,8 @@ claimed_at: '2026-12-17T16:57:04+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T17:00:32+00:00'
+own_minutes: 3.5
 attempts: 0
 side: noema
 run_kind: test
@@ -204,11 +204,15 @@ history:
 - 2026-12-17T11:23:24+00:00 HELD->PENDING A-307 stale held_on cleared at mint critique pass1; deps DONE, awaiting critique pass 2
 - 2026-12-17T16:26:21+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T16:57:04+00:00 CLAIMABLE->CLAIMED by Production-1156
+- 2026-12-17T17:00:32+00:00 CLAIMED->RUNNING
+- 2026-12-17T17:00:32+00:00 RUNNING->SUBMITTED output plans/context/units/unit-06/unit-06-raise10-noema-r5.pdf
 kill_at: '2026-12-17T17:17:04+00:00'
 run_by_other_side: ravi-Production after 30m claim deadline
 paired_makers:
 - Production
 - Context
+step_stamps_missing: true
+seal_output: plans/context/units/unit-06/unit-06-raise10-noema-r5.pdf
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

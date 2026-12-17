@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "ENG-seal-12003200",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U6-noema-R5.files/captions.json",
+   "job_instances/PDF-RAISE10-U6-noema-R5.files/submit.md",
+   "job_instances/PDF-RAISE10-U6-noema-R5.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-RAISE10-U6-noema-R5, submit, captions.j, neighbours.",
+  "enqueued_at": 1797526833.1971784
+ },
+ {
+  "job_id": "TLDR-B1158",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1158.md",
+   "hq/lane_wakeup/TestB/20261217-1158.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1158 wakeup picked none backlog freeze",
+  "enqueued_at": 1797526837.3150268
+ },
+ {
+  "job_id": "TLDR-1159",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1158-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1158-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 1158 accept",
+  "enqueued_at": 1797526864.7252328
+ },
+ {
+  "job_id": "SWEEP-1201",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/inbox_ravi/r-1847.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

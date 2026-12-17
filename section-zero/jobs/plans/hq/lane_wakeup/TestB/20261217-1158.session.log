@@ -1,0 +1,12 @@
+session_id: worker-TestB-1158-1797526730
+11:58:50 step 1 RUN git fetch muse/sz-jobs
+11:58:52 step 1 EXIT 0 fetch done
+11:58:52 step 2 RUN asks seen/open/lens
+11:58:52 step 2 EXIT 0 asks done
+11:58:57 step 3 RUN lane_wake --lane TestB --worker TestB-1158 --side ravi --claim
+12:00:00 step 3 EXIT 0 lane_wake done
+12:00:33 DECIDE correction: step 3 lane_wake real exit 4 (picked none), log EXIT line captured echo status
+12:00:33 step 4 RUN verify fm lifecycles + write TLDR
+12:00:33 step 4 EXIT 0 IN_REVIEW/SUBMITTED/IN_REVIEW verified
+12:00:33 step 5 RUN jobcommit TLDR-B1158
+12:00:37 step 5 EXIT 0 jobcommit done
