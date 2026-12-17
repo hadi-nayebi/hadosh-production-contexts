@@ -97,7 +97,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U14-noema-REG6
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG6 (graduated PDF-SEGMENT v16 re-tested; run_kind test, no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL reopens the type
   as a proposal to Noema). Input: unit-14 locked transcript + compartment, never segmented in any test round (test rounds so far U6, U7, U8, U9, U11, U13). Objective: independent re-segmentation of unit-14
@@ -148,10 +148,25 @@ transcript_sha: c7f202d1bdd409bf52b4c0c71abdfb293973e734
 video_json: plans/context/STANDARDS.draft.json
 skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
 input_sha: 3acf381cb4fb2d42b91f320b060d1a41860e2a94
-critique: []
+critique:
+- pass: 1
+  by: MINTCRIT
+  at: '2026-12-17T07:12:43+00:00'
+  verdict: clean
+  note: 'MINTCRIT pass 1 (C1-C11: inputs exist+pass incl V44 font/feedback file/one producer chain, same input both sides, distinct objective, exact held_on, priority, PDF focus, current type version):
+    no findings'
+  side: ravi
+- pass: 2
+  by: ravi-pdfpush-recheck
+  at: '2026-12-17T07:36:51+00:00'
+  verdict: clean
+  note: 'pass2 non-minting-side recheck: audit re-run clean after pass1, objective/input pins re-read against instance sources; Hadi 02:15 reservoir'
+  side: ravi
 minted_by: noema
 history:
 - 2026-12-17T07:05:07+00:00 PLANNED->PENDING minted
+- 2026-12-17T07:39:35+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

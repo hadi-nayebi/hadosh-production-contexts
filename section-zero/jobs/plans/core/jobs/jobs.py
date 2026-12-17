@@ -612,14 +612,16 @@ def mint(tid, fill):
         if _cf is None: continue
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]*", str(_cf)):
             raise SystemExit(f"mint {tid}: caption_font {_cf!r} is not canonical pdffonts name form (no spaces, e.g. DejaVuSans) — the deliverable check compares pdffonts names exactly (r13-3)")
-        _iid3 = str(fill.get("instance_id") or ""); _rm3 = re.search(r"-R(\d+)$", _iid3)
+        # S9 fix: REG<n> regression rounds were skipped by -R(\d+)$; the
+        # round key is (kind, n) so REG3 pairs with REG3, never with R3.
+        _iid3 = str(fill.get("instance_id") or ""); _rm3 = re.search(r"-(R|REG)(\d+)$", _iid3, re.I)
         _un3 = src.get("unit_num", fill.get("unit_num"))
         if _rm3 and _un3 is not None and os.path.isdir(INST):
             for _p, _fm, _b in all_inst():
                 if _fm.get("instance_id") == _iid3 or _fm.get("type_id") != tid: continue
                 if _fm.get("unit_num") != _un3: continue
-                _om3 = re.search(r"-R(\d+)$", str(_fm.get("instance_id") or ""))
-                if _om3 and _om3.group(1) == _rm3.group(1) and _fm.get("caption_font") and _fm["caption_font"] != str(_cf):
+                _om3 = re.search(r"-(R|REG)(\d+)$", str(_fm.get("instance_id") or ""), re.I)
+                if _om3 and (_om3.group(1).upper(), _om3.group(2)) == (_rm3.group(1).upper(), _rm3.group(2)) and _fm.get("caption_font") and _fm["caption_font"] != str(_cf):
                     raise SystemExit(f"mint {tid}: caption_font {str(_cf)!r} differs from same-round {_fm['instance_id']} pin {_fm['caption_font']!r} — both sides copy the round pin exactly (r13-1)")
     # watchdog1203 (r-1051/n-2182): ASSEMBLE R3 earned no star not because
     # the noema side was killed-then-resealed, but because the two sides
@@ -1255,6 +1257,10 @@ def _claim_locked(iid, by, skill=None, style=None):
             _head = ""
     if re.fullmatch(r"[0-9a-f]{40}", _head): fm["claimed_head"] = _head
     else: fm.pop("claimed_head", None)
+    try:  # ENGPIN: cache pinned source bytes so later reruns read the pin, not the moved working file
+        import pinned_checks as _pc; _pc.cache_sources(fm)
+    except Exception:
+        pass
     t = now(); fm["claimed_by"], fm["claimed_at"] = by, iso(t)
     fm["kill_at"] = iso(t + dt.timedelta(minutes=fm["kill_at_minutes"]))
     move(fm, "CLAIMED", f"by {by}"); write(p, fm, body); return fm
@@ -1381,6 +1387,28 @@ def seal(iid, output):
     return (f"{iid} {fm.get('objective','')}\n\nJob-Type: {fm['type_id']}@v{fm.get('type_version',1)}\nLifecycle: SUBMITTED\n"
             f"Film-Delta: <none|what>\nSystem-Delta: <none|what>\nSeal-Output: {output}\nSeal-Review: pending\n"
             f"Own-Minutes: {fm['own_minutes']}\nSchema-Version: 1")
+
+def cli_seal(iid, output, runner=subprocess.run):
+    """ENGPIN (XREV-0651: PDF-LEGIBILITY-U8-noema-R6 sealed SUBMITTED with its five
+    page renders only on the maker VM; the seal auto-commit carried the instance
+    .md alone). The CLI seal now queues ONE commit holding the instance AND every
+    output file the seal owns (pinned_checks.seal_manifest: deliverables under
+    job_instances/<iid>/ and <iid>.files/, render prefixes expanded, binaries
+    ride the BINARY-ROUTE with their instance). An owned deliverable with no file,
+    or a queue refusal, restores the pre-seal instance bytes: lifecycle never says
+    SUBMITTED for outputs that are not queued for git."""
+    import pinned_checks as _pc
+    p = inst_path(iid); before = open(p, "rb").read()
+    out = seal(iid, output)
+    files, missing = _pc.seal_manifest(read(p)[0], os.getcwd())
+    def _restore(why):
+        with open(p, "wb") as fh: fh.write(before)
+        raise SystemExit(f"seal {iid} refused: {why} — instance restored to its pre-seal state (ENGPIN)")
+    if missing: _restore(f"owned deliverable(s) with no file {missing}")
+    rel = os.path.relpath(p) if os.path.isabs(p) else p
+    rc = eng_commit("seal", [p] + [f for f in files if f not in (p, rel)], runner=runner)
+    if rc: _restore(f"seal commit with its {len(files)} output file(s) not queued (jobcommit exit {rc})")
+    return out
 
 _LANE_WORKER_RX = re.compile(r"^(?:(?:ravi|noema)-)?(?:Context|Execute|Forward|Learning|Production|Reviews|TestB)-\d{3,4}[a-z]?$", re.I)
 
@@ -1787,6 +1815,9 @@ def selftest():
     assert mint("T-DECL", dict(_pinbase, instance_id="REGOK-noema-R6", source=[{"path": "src/t.md", "sha": "abc"}, {"path": "plans/context/assets/registry-test-noema.json", "sha": "bbb"}])) == "REGOK-noema-R6"; ok += 1  # queueR310 mirror with own registry copy+sha mints (U5T R4 shape)
     ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="REGOK-noema-R6", source=[{"path": "src/t.md", "sha": "xyz"}, {"path": "plans/context/assets/registry-test-noema.json", "sha": "bbb"}]))  # queueR310 non-registry source diff still refused
     ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="FONTBAD-ravi-R5", caption_font="DejaVu Sans"))  # r13-3 non-canonical pin form refused
+    assert mint("T-DECL", dict(_pinbase, instance_id="FONTREG-ravi-REG3", caption_font="PatrickHand-Regular")) == "FONTREG-ravi-REG3"; ok += 1  # S9: REG round font pin mints
+    ok += expect_fail(mint, "T-DECL", dict(_pinbase, instance_id="FONTREG-noema-REG3", caption_font="DejaVuSans"))  # S9 planted: same-REG-round differing caption_font refused (was skipped by -R(\d+)$)
+    assert mint("T-DECL", dict(_pinbase, instance_id="FONTREG-noema-REG3", caption_font="PatrickHand-Regular")) == "FONTREG-noema-REG3"; ok += 1  # S9: exact REG pin copy mints
     # C143 vary-the-input: R2 repeating R1 input_sha refused; varied
     # input mints; same-round other side sharing input mints; deliberate
     # rerun with same_input_reason mints; input_sha stamped on instance.
@@ -2390,6 +2421,33 @@ def selftest():
     assert eng_author([], env={"SZ_AUTHOR": "noema"}) == "noema" and eng_author([], env={"SZ_AUTHOR": "bob"}) == "ravi"; ok += 1
     assert set(ENG_COMMIT_CMDS) >= {"readiness", "claim", "state", "seal", "review", "reactivate", "kill-scan", "invalidate"}; ok += 1
     shutil.rmtree(_d6)
+    # ENGPIN planted: seal commit carries outputs; queue refusal / missing render restores pre-seal state
+    import pinned_checks as _pc
+    assert _pc.selftest(); ok += 1
+    _od = os.path.join("plans", "job_instances", "ENGPIN1"); os.makedirs(_od, exist_ok=True)
+    open(os.path.join(_od, "checklist.json"), "w").write("{}")
+    for _i in (1, 2): open(os.path.join(_od, f"render-{_i}.png"), "wb").write(b"\x89PNG" + bytes(20))
+    _efm = {"instance_id": "ENGPIN1", "type_id": "T-FILL", "lifecycle": "CLAIMED", "claimed_by": "TestB-0001",
+            "claimed_at": iso(now()), "deliverables": [
+                {"kind": "checklist", "path": "plans/job_instances/ENGPIN1/checklist.json", "check": "true"},
+                {"kind": "render_set", "path": "plans/job_instances/ENGPIN1/render", "check": "true"}]}
+    write(inst_path("ENGPIN1"), dict(_efm), "# body\n"); _eb = open(inst_path("ENGPIN1"), "rb").read()
+    _seen = []
+    try:
+        cli_seal("ENGPIN1", "plans/job_instances/ENGPIN1/checklist.json", runner=lambda c, **k_: _seen.append(c) or _R(33))
+        raise AssertionError("seal survived a queue refusal")
+    except SystemExit: ok += 1                                                                            # queue refused -> refused
+    assert open(inst_path("ENGPIN1"), "rb").read() == _eb and read(inst_path("ENGPIN1"))[0]["lifecycle"] == "CLAIMED"; ok += 1  # restored
+    assert "plans/job_instances/ENGPIN1/render-2.png" in _seen[-1]; ok += 1                                # renders were in the manifest
+    _seen.clear(); cli_seal("ENGPIN1", "plans/job_instances/ENGPIN1/checklist.json", runner=lambda c, **k_: _seen.append(c) or _R(0))
+    assert read(inst_path("ENGPIN1"))[0]["lifecycle"] == "SUBMITTED" and "plans/job_instances/ENGPIN1/render-1.png" in _seen[-1] \
+        and "plans/job_instances/ENGPIN1/checklist.json" in _seen[-1]; ok += 1                             # sealed with outputs queued
+    write(inst_path("ENGPIN2"), dict(_efm, instance_id="ENGPIN2", deliverables=[
+        {"kind": "render_set", "path": "plans/job_instances/ENGPIN2/render", "check": "true"}]), "# body\n")
+    try:
+        cli_seal("ENGPIN2", "x", runner=lambda c, **k_: _R(0)); raise AssertionError("sealed with no renders")
+    except SystemExit: ok += 1                                                                            # the LEGIBILITY-U8 fault refused
+    assert read(inst_path("ENGPIN2"))[0]["lifecycle"] == "CLAIMED"; ok += 1
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")
 
 def _os_p(*a): return os.path.join(*a)
@@ -2505,6 +2563,8 @@ def main():
     x = s.add_parser("state"); x.add_argument("instance"); x.add_argument("new"); x.add_argument("--note", default="")
     x = s.add_parser("check"); x.add_argument("instance"); x.add_argument("--changed", required=True); x.add_argument("--before-dir"); x.add_argument("--after-dir")
     x = s.add_parser("seal"); x.add_argument("instance"); x.add_argument("--output", required=True)
+    x = s.add_parser("run-checks", help="ENGPIN: rerun deliverable checks against the PINNED sources")
+    x.add_argument("instance"); x.add_argument("--live", action="store_true", help="read the working tree instead of the pins (named in output)")
     x = s.add_parser("review"); x.add_argument("instance"); x.add_argument("--by", required=True); x.add_argument("--verdict", choices=["yes", "no"], required=True); x.add_argument("--evidence", required=True); x.add_argument("--hold", default="")
     x = s.add_parser("review-claim"); x.add_argument("instance"); x.add_argument("--by", required=True)
     x = s.add_parser("kill-scan"); x.add_argument("--now"); x.add_argument("--side", choices=["ravi", "noema"])
@@ -2523,6 +2583,8 @@ def main():
     if a.cmd != "selftest":
         for _k in ("fill", "output", "before_dir", "after_dir"):  # keep caller-relative paths valid across the chdir
             if getattr(a, _k, None): setattr(a, _k, os.path.abspath(getattr(a, _k)))
+    if a.cmd == "seal" and not a.no_commit and not os.environ.get("SZ_MINT_NO_COMMIT"):
+        ensure_root(); print(cli_seal(a.instance, a.output)); return   # ENGPIN: outputs ride the seal commit
     if a.cmd in ENG_COMMIT_CMDS and not a.no_commit and not os.environ.get("SZ_MINT_NO_COMMIT"):
         ensure_root(); _before = inst_snapshot(); _rc = 0
         try:
@@ -2566,6 +2628,10 @@ def _run(a):
         e = check(a.instance, a.changed.split(","), a.before_dir, a.after_dir)
         print("\n".join(e) or "CHECK PASS"); sys.exit(1 if e else 0)
     elif a.cmd == "seal": print(seal(a.instance, a.output))
+    elif a.cmd == "run-checks":
+        import pinned_checks as _pc
+        _g, _ls = _pc.run_checks(read(inst_path(a.instance))[0], os.getcwd(), live=a.live)
+        print("\n".join(_ls)); print("CHECKS GREEN" if _g else "CHECKS FAIL"); sys.exit(0 if _g else 1)
     elif a.cmd == "review": print(review(a.instance, a.by, a.verdict, a.evidence, a.hold) or "DONE")
     elif a.cmd == "review-claim": print(review_claim(a.instance, a.by))
     elif a.cmd == "kill-scan": print("\n".join(kill_scan(a.now, a.side)) or "none")

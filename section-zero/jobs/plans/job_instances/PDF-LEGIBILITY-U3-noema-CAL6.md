@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U3-noema-CAL6
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-03 at v16 (D31 calibration on known answers, Hadi 2026-12-16 12:53; MINTCRIT pass2 remint (CAL5 carried v13 deliverable checks: V22, 360-430px render, min
   36px; flagged by lane critiques): the CAL4 noema copy sat HELD at v13 on ''V22 sourced-range research'', which has bound as the V22/V43 split, and the ravi copy ran at superseded v13): measure the smallest
@@ -222,9 +222,23 @@ paused_minutes: 0.0
 hadi_exception: Hadi 2026-12-17 01:30 create-criticize-update + 2026-12-16 12:53 calibrate judges on approved PDFs (D31)
 minted_by: noema
 input_sha: d0359b2c150eecece8a84e4b0bd7bf20b68a55f0
-critique: []
+critique:
+- pass: 1
+  by: ravi-pdfpush-audit
+  at: '2026-12-17T07:35:53+00:00'
+  verdict: clean
+  note: pass1 deterministic audit C1-C10 clean (inputs exist, same input both sides, pins, version, held_on) at 02:3x EST
+  side: ravi
+- pass: 2
+  by: ravi-pdfpush-recheck
+  at: '2026-12-17T07:36:05+00:00'
+  verdict: clean
+  note: 'pass2 non-minting-side recheck: audit re-run clean after pass1, objective/input pins re-read against instance sources; Hadi 02:15 reservoir'
+  side: ravi
 history:
 - 2026-12-17T07:18:17+00:00 PLANNED->PENDING minted
+- 2026-12-17T07:41:57+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

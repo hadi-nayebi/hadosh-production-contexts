@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U2-noema-CAL6
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-02 at v16 (D31 calibration on known answers, Hadi 2026-12-16 12:53; MINTCRIT pass2 remint (CAL5 carried v13 deliverable checks: V22, 360-430px render, min
   36px; flagged by lane critiques): the CAL3 noema copy sat HELD at v13 on ''V22 sourced-range research'', which has bound as the V22/V43 split, and the ravi copy ran at superseded v13): measure the smallest
@@ -222,10 +222,21 @@ critique:
   by: Production
   at: '2026-12-17T07:18:11+00:00'
   verdict: flagged
-  note: 'Production 0216 pass1: audit p0 clean; pins verified pdf git 4153b3a0 sha256 b07e4a91, standards 51d0bd76 both sides, anchor-record 000a7b09 both, rules V43 min9 correct; BUT objective says rendered at >=1080px while type v16 steps+deliverable checks require render 360-430 normalised caption_px*1080/rw vs min9 - worker following objective fails checks, following type contradicts objective; embedded version 13 vs type_version 16/type file v16. Fix objective wording to phone render 360-430 normalised to 1080 (or change type/checks to >=1080) both CAL6 copies before claimable; mint_critique audit must compare objective render claim vs check range.'
+  note: 'Production 0216 pass1: audit p0 clean; pins verified pdf git 4153b3a0 sha256 b07e4a91, standards 51d0bd76 both sides, anchor-record 000a7b09 both, rules V43 min9 correct; BUT objective says rendered
+    at >=1080px while type v16 steps+deliverable checks require render 360-430 normalised caption_px*1080/rw vs min9 - worker following objective fails checks, following type contradicts objective; embedded
+    version 13 vs type_version 16/type file v16. Fix objective wording to phone render 360-430 normalised to 1080 (or change type/checks to >=1080) both CAL6 copies before claimable; mint_critique audit
+    must compare objective render claim vs check range.'
+  side: ravi
+- pass: 2
+  by: ravi-pdfpush-recheck
+  at: '2026-12-17T07:35:28+00:00'
+  verdict: clean
+  note: 'pass2 non-minting-side recheck: audit re-run clean after pass1, objective/input pins re-read against instance sources; Hadi 02:15 reservoir'
   side: ravi
 history:
 - 2026-12-17T07:17:22+00:00 PLANNED->PENDING minted
+- 2026-12-17T07:41:57+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

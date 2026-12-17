@@ -1,0 +1,14 @@
+session_id: d58e786a-b9ba-450f-bade-88f2bd395610
+02:27:19 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; git fetch repo
+02:27:30 step 1 EXIT 0 read wakeup type and fetched fresh git
+02:27:39 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0227 --side ravi --claim
+02:32:41 step 2 EXIT 1 lane_wake claim output in scratch/testb-0227-claim.txt
+02:32:53 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+02:33:00 step 3 EXIT 0 asks seen/open/lens printed
+02:33:14 step 4 RUN asks.py add picker claim-race next-candidate
+02:33:16 step 4 EXIT 0 ask added
+02:33:42 DECIDE picked none: claim refused CLAIMED not CLAIMABLE, per body TLDR MINIMAL picked none, no hand pick
+02:33:42 step 5 RUN write TLDR plans/hq/lane_wakeup/TestB/20261217-0227.md and deliverable check1
+02:33:43 step 5 EXIT 0 TLDR written, shape check
+02:33:51 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0227 TestB wakeup picked none claim race --files TLDR session-log asks.jsonl --author ravi
+02:34:46 step 6 EXIT 0 jobcommit TLDR-B0227

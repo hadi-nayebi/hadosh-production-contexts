@@ -1,0 +1,28 @@
+session_id: prod-20261217-0229-3f6ca617
+02:29:57 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?
+02:30:02 step 1 EXIT 0 remove the file manually to continue.
+02:30:03 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+02:30:03 step 2 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+02:30:19 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0229 --side ravi --run-kind production --claim
+02:30:44 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+02:30:48 step 4 EXIT 0 communication
+02:32:03 step 5 RUN ls -t plans/hq/lane_wakeup/Production/*.md | head -20
+02:32:03 step 5 EXIT 0 plans/hq/lane_wakeup/Production/20261217-0135.md
+02:35:08 step 3 EXIT 5   report: picked: CRITIQUE PDF-FRESH-CHECK-U11-ravi-R8 pass 1 — <verdict>
+02:35:18 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FRESH-CHECK-U11-ravi-R8
+02:35:22 step 6 EXIT 0 PDF-FRESH-CHECK-U11-ravi-R8                   PENDING    p1 clean
+02:35:32 step 7 RUN sed -n '1,120p' plans/job_instances/PDF-FRESH-CHECK-U11-ravi-R8.md; echo ---PAIR---; ls plans/job_instances/PDF-FRESH-CHECK-U11-noema-R8.md 2>&1; grep -E '^(objective|source|depends_on|held_on|lifecycle|type_version|run_kind|priority):' plans/job_instances/PDF-FRESH-CHECK-U11-noema-R8.md 2>/dev/null | head -20
+02:35:32 step 7 EXIT 0 priority: 2
+02:35:45 step 8 RUN sha256sum plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/unit-11.pdf plans/context/units/unit-11/TRANSCRIPT_LOCKED.md plans/context/STANDARDS.draft.json plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/panel_map.json plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/record.txt; grep -A4 '^source:' plans/job_instances/PDF-FRESH-CHECK-U11-noema-R8.md; grep -E '^(version|type_version|lifecycle|run_kind|priority):' plans/job_instances/PDF-FRESH-CHECK-U11-ravi-R8.md plans/job_instances/PDF-FRESH-CHECK-U11-noema-R8.md plans/job_types/pdf/PDF-FRESH-CHECK.md 2>/dev/null; ls plans/job_types/*/PDF-FRESH-CHECK.md
+02:35:46 step 8 EXIT 0 plans/job_types/pdf/PDF-FRESH-CHECK.md
+02:35:57 step 9 RUN grep -n 'chain_makers\|abf1da27\|cd3798bd' plans/job_instances/PDF-FRESH-CHECK-U11-ravi-R8.md plans/job_instances/PDF-FRESH-CHECK-U11-noema-R8.md; grep -E '^(lifecycle|maker_run|claimed_by):' plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2.md
+02:35:57 step 9 EXIT 0 claimed_by: Production-2359
+02:36:06 step 10 RUN python3 plans/core/jobs/jobs.py critique PDF-FRESH-CHECK-U11-ravi-R8 --pass 1 --by Production --side ravi --verdict flagged --note 'audit p1 clean, but manual pin check: pdf/transcript/segments/panel_map/record sha256 all match pins and pair same input both sides v12 priority2; FLAG blind check+video_json_sha abf1da27 vs STANDARDS.draft.json source pin and actual sha256 cd3798bd both copies, blind check will refuse; objective says v11 vs type_version12; ravi PENDING vs noema CLAIMABLE asymmetry. Remint/repin standards sha in check+resolve both copies, align objective version.'
+02:36:22 step 10 EXIT 0 ENG-COMMIT QUEUED ENG-critique-02360962 1 file(s) 2026-12-17 02:36:21 QUEUED ENG-critique-02360962 catalog/done (rowless): engine critique: PDF-FRESH-CHECK-U11-
+02:36:34 step 11 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --concept C319 --what 'remint/repin PDF-FRESH-CHECK U11 R8 pair standards sha: blind check video_json_sha abf1da27 vs STANDARDS source pin/actual cd3798bd both copies; align objective v11 to type v12; mint_critique audit must compare check-embedded shas vs source pins' --evidence 'Production 0229 critique pass1 PDF-FRESH-CHECK-U11-ravi-R8 flagged ENG-critique-02360962 queued: audit p1 clean, 5 other pins match actual sha256, pair same input, standards check sha mismatch both copies'
+02:36:35 step 11 EXIT 0 A-229
+02:37:14 step 12 RUN python3 ~/workspace/scratch/make_tldr.py
+02:37:15 step 12 EXIT 0 history_read: no
+02:37:23 DECIDE critique verdict flagged: standards check-sha mismatch both copies despite audit clean
+02:37:23 step 13 RUN python3 plans/context/jobcommit.py TLDR-P0229 'Production 0229 wakeup picked none critique U11 R8 flagged' --files plans/hq/lane_wakeup/Production/20261217-0229.md plans/hq/lane_wakeup/Production/20261217-0229.session.log plans/hq/asks.jsonl --author ravi
+02:37:36 step 13 EXIT 0 2026-12-17 02:37:36 QUEUED TLDR-P0229 catalog/done (rowless): Production 0229 wakeup picked none critique U11 R8 flagged (3 files, depth 24)

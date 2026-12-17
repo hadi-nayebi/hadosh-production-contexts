@@ -395,6 +395,29 @@ def claimable_since(fm):
             except Exception: return None
     return None
 
+# OVERDUE-FIRST (W3 2026-12-17 02:30 EST; Noema flag: picker priority-sorted, not oldest-first —
+# PDF-SEG-CONTEXT-U4S1-noema-CAL priority 30 sat CLAIMABLE since 05:08Z, ~2.4 h, while fresher priority-17
+# rounds kept winning every wake). Source of the bound: CLAIM_DEADLINE_MIN, Hadi 2026-12-17 00:40 ("Why no
+# Noema hasn't run it yet fix it right the fuck now") — a CLAIMABLE round unclaimed >= 30 min is overdue.
+# Overdue CLAIMABLE candidates go first, oldest claimable_since first; everything else keeps the
+# next_for priority order (Hadi 2026-12-15 23:26). pick_all still applies every rule (side, run_kind,
+# holds, standards, build-before-review), so this only reorders, never widens what is offered. Pure.
+def overdue_first(cands, now=None, deadline_min=None):
+    import datetime as _dt
+    deadline_min = CLAIM_DEADLINE_MIN if deadline_min is None else deadline_min
+    now = now or _dt.datetime.now(_dt.timezone.utc)
+    over, rest = [], []
+    for c in cands:
+        fm = c[4]
+        since = claimable_since(fm) if fm.get("lifecycle") == "CLAIMABLE" else None
+        if since is not None and since.tzinfo is None: since = since.replace(tzinfo=_dt.timezone.utc)
+        if since is not None and (now - since).total_seconds() / 60.0 >= deadline_min:
+            over.append((since, c))
+        else:
+            rest.append(c)
+    over.sort(key=lambda x: x[0])
+    return [c for _, c in over] + rest
+
 def other_side_cands(insts, lane, side, now=None, deadline_min=CLAIM_DEADLINE_MIN):
     """Idle lane of `side` may take the OTHER side's test instance CLAIMABLE >= deadline_min.
     Returns pick_all-shaped tuples priority-sorted, plus {iid: age_min}. Pure: selftest plants every rule."""
@@ -1700,7 +1723,22 @@ def selftest():
     assert len(_rc) < 1000 and "TYPE INSTRUCTIONS:" not in _rc and "step line" not in _rc; ok += 1  # 172 receipt is compact: no instruction body on stdout
     assert _rc.splitlines()[0].startswith("CLAIMED X-noema-R1") and "INJECTED: OTHER-SIDE:noema 50m" in _rc; ok += 1  # 173 CLAIMED + manifest (OTHER-SIDE tag) kept for the TLDR injected: line
     assert not os.path.exists(_rp + ".tmp"); ok += 1                                                # 174 atomic write leaves no tmp
-    print(f"lane_wake selftest PASS {ok}/182")
+    # OVERDUE-FIRST plants (Noema flag U4S1-noema-CAL claimable 05:08Z starved by priority sort)
+    import datetime as _odt
+    _now = _odt.datetime(2026, 12, 17, 7, 30, tzinfo=_odt.timezone.utc)
+    def _oc_(iid, prio, mins, lc="CLAIMABLE"):
+        t = (_now - _odt.timedelta(minutes=mins)).isoformat()
+        return (prio, 10, iid, "x", {"instance_id": iid, "lifecycle": lc, "priority": prio, "history": [f"{t} PENDING->CLAIMABLE ready"]}, "")
+    _fresh, _old = _oc_("F-noema-R1", 17, 5), _oc_("U4S1-noema-CAL", 30, 142)
+    assert [c[2] for c in overdue_first([_fresh, _old], now=_now)] == ["U4S1-noema-CAL", "F-noema-R1"]; ok += 1   # 183 overdue priority-30 beats fresh priority-17
+    _f2 = _oc_("G-noema-R1", 20, 10)
+    assert [c[2] for c in overdue_first([_fresh, _f2], now=_now)] == ["F-noema-R1", "G-noema-R1"]; ok += 1      # 184 none overdue: priority order kept
+    _o2 = _oc_("H-noema-R1", 5, 40)
+    assert [c[2] for c in overdue_first([_o2, _fresh, _old], now=_now)] == ["U4S1-noema-CAL", "H-noema-R1", "F-noema-R1"]; ok += 1  # 185 overdue among themselves oldest first
+    _sub = _oc_("S-ravi-R1", 1, 300, lc="SUBMITTED")
+    assert [c[2] for c in overdue_first([_fresh, _sub], now=_now)] == ["F-noema-R1", "S-ravi-R1"]; ok += 1      # 186 only CLAIMABLE is reordered (review work untouched)
+    assert [c[2] for c in overdue_first([_oc_("E-noema-R1", 1, 29), _oc_("D-noema-R1", 2, 30)], now=_now)] == ["D-noema-R1", "E-noema-R1"]; ok += 1  # 187 bound is exactly CLAIM_DEADLINE_MIN (30 in, 29 out)
+    print(f"lane_wake selftest PASS {ok}/190")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
@@ -1968,7 +2006,7 @@ def main():
             _subs.sort(key=lambda c: (int(c[4].get("priority", 50)), str(c[4].get("done_at") or "9999"), c[2]))  # oldest wait first
             c = c + _subs
         return c
-    cands = _cands()
+    cands = overdue_first(_cands())   # OVERDUE-FIRST: unclaimed >= CLAIM_DEADLINE_MIN first, oldest first
     _esc = resp_debt_escalation(a.lane, [f for _ld in ("lane_tldr", "lane_wakeup")  # WAKEUP rename: both dirs (Hadi 22:19-22:22)
                                          for _p in [os.path.join(HERE, "..", "..", "hq", _ld, a.lane)] if os.path.isdir(_p)
                                          for f in os.listdir(_p)])
@@ -1988,7 +2026,7 @@ def main():
                 _mok, _mdetail = mint_commit(_minted, a.worker, a.side, _qchanged)
                 print(f"mint-on-empty commit {'queued' if _mok else 'FAILED'} MINTONCLAIM-{a.worker}: {_mdetail}"
                       + ("" if _mok else " — minted files local only, sprint commits them"))
-                cands = _cands()
+                cands = overdue_first(_cands())   # OVERDUE-FIRST: unclaimed >= CLAIM_DEADLINE_MIN first, oldest first
                 ordered, skipped = pick_all(cands, a.side, run_kind=a.run_kind, lane=a.lane)
         except BaseException as e:
             print(f"MINT-ON-EMPTY failed ({e}); review fallback / picked-none stands")

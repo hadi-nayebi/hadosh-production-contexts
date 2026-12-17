@@ -1274,3 +1274,7 @@
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "communication", "ts": "2026-12-17T07:38:33Z"}
 {"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-17T07:38:34Z"}
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "allocation", "ts": "2026-12-17T07:38:39Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T07:40:24Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T07:40:27Z"}
+{"ev": "add", "id": "A-230", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "Fix pdf_funnel crash (str object has no attribute time) so PDF push funnel panel renders data instead of empty no-funnel-data band wasting canvas", "evidence": "compute 02:31 pdf_funnel unavailable; dashboard-20261217-0231.png empty funnel panel", "concept": "NEW:pdf-funnel-panel", "ts": "2026-12-17T07:41:33Z"}
+{"ev": "add", "id": "A-231", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "Fix mint-on-empty commit path and land stranded PDF-LEGIBILITY-U13-ravi-R12: jobcommit --files path job_instances/... missing plans/ prefix, minted instance local-only PENDING", "evidence": "TestB 0235 lane_wake mint-on-empty minted PDF-LEGIBILITY-U13-ravi-R12 then commit FAILED MINTONCLAIM-TestB-0235 path job_instances/PDF-LEGIBILITY-U13-ravi-R12.md,plans/job_types/_plan_jobs/mint_queue.json exists neither locally nor on muse/sz-jobs; instance fm PENDING claimed_by empty; repeat A-110 family on mint-on-empty path", "concept": "C188", "ts": "2026-12-17T07:41:37Z"}

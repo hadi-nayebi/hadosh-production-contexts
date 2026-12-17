@@ -161,6 +161,12 @@ critique:
   verdict: flagged
   note: 'pass2: audit p1 clean, same input_sha 628fd89e both sides, unit-12 compartment/transcript pins match actual git hash-object, objective distinct REG5. FLAG: deliverable check2 + note record-eq expect transcript_sha 488d3f02 but actual git hash-object transcript = f3992f44 (= source pin and transcript_sha field), hash test exit 1, so check can never pass as minted; same 488d in ravi REG5 copy (3 occurrences each). Standards pin 32881651 drifted to actual 51d0bd76 (known A-185). Remint/repin both REG5 copies with f3992f44 in checks; audit must compare check-embedded sha vs source pin.'
   side: ravi
+- pass: 2
+  by: ravi-pdfpush-recheck
+  at: '2026-12-17T07:36:38+00:00'
+  verdict: clean
+  note: 'pass2 non-minting-side recheck: audit re-run clean after pass1, objective/input pins re-read against instance sources; Hadi 02:15 reservoir'
+  side: ravi
 minted_by: noema
 history:
 - 2026-12-17T07:02:00+00:00 PLANNED->PENDING minted

@@ -221,7 +221,13 @@ priority: 5
 hadi_exception: Hadi 2026-12-17 01:30 create-criticize-update + 2026-12-16 12:53 calibrate judges on approved PDFs (D31)
 minted_by: ravi
 input_sha: ccc403a3b7c4d2f43123143f20c1ba3294cbb110
-critique: []
+critique:
+- pass: 1
+  by: ravi-pdfpush-audit
+  at: '2026-12-17T07:36:13+00:00'
+  verdict: clean
+  note: pass1 deterministic audit C1-C10 clean (inputs exist, same input both sides, pins, version, held_on) at 02:3x EST
+  side: ravi
 history:
 - 2026-12-17T07:15:23+00:00 PLANNED->PENDING minted
 ---

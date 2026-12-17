@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U3-noema-CAL5
 type_version: 16
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-03 at v16 (D31 calibration on known answers, Hadi 2026-12-16 12:53; MINTCRIT pass1 remint: the CAL4 noema copy sat HELD at v13 on ''V22 sourced-range research'',
   which has bound as the V22/V43 split, and the ravi copy ran at superseded v13): measure the smallest hand-lettered balloon cap height per page on the Hadi-approved anchor PDF rendered at >=1080px; min_caption_px
@@ -225,11 +225,21 @@ critique:
   by: Production
   at: '2026-12-17T07:10:31+00:00'
   verdict: flagged
-  note: 'Production 0208 critique pass1: audit p0 clean; approved U3 PDF sha 6782d2d6 and anchor-record 67974f2c match pins, same input ravi CAL5; BUT objective v16/V43/render>=1080/min9 vs deliverable check rules V22 no V43, render 360-430, minpx36; embedded version 13 vs type_version 16; standards pin differs sides (noema 51d0bd76 current, ravi 443b3db7). Check contradicts objective; remint/repin check fills, fix audit (A-215 family).'
+  note: 'Production 0208 critique pass1: audit p0 clean; approved U3 PDF sha 6782d2d6 and anchor-record 67974f2c match pins, same input ravi CAL5; BUT objective v16/V43/render>=1080/min9 vs deliverable
+    check rules V22 no V43, render 360-430, minpx36; embedded version 13 vs type_version 16; standards pin differs sides (noema 51d0bd76 current, ravi 443b3db7). Check contradicts objective; remint/repin
+    check fills, fix audit (A-215 family).'
+  side: ravi
+- pass: 2
+  by: ravi-pdfpush-recheck
+  at: '2026-12-17T07:35:40+00:00'
+  verdict: clean
+  note: 'pass2 non-minting-side recheck: audit re-run clean after pass1, objective/input pins re-read against instance sources; Hadi 02:15 reservoir'
   side: ravi
 minted_by: noema
 history:
 - 2026-12-17T07:05:50+00:00 PLANNED->PENDING minted
+- '2026-12-17T07:35:23+00:00 PENDING->INVALIDATED MINTCRIT pass2 (lane critiques Production/Context 07:06-07:10 found it): deliverables/review_method were copied from a template minted at an older type
+  version (clone_mint fixed to re-derive them); reminted with current-version checks'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

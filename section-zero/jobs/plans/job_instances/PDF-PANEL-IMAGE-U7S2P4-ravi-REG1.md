@@ -108,8 +108,8 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S2P4-ravi-REG1
 type_version: 9
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'step 2 arrow count: attempt3 A-209 line counted 15 all-from-origin, retry attempt4 counted 20 red non-origin; 13 or BLOCKED, mechanical checks 5/5'
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   1 objective: owed draft_brief panel completing the segment set for SEG-IMAGE REG (MINTCRIT pass1: SEG-IMAGE U7 REG rounds named panel inputs never minted) of unit-07 (S2P4, coverage owed-after-calibration
   C173, draft DONE) generated from brief+prompt with COMPUTER SPACE style anchors, no lettering in plate, composition/free text zones from the brief. Same input both sides. ref_kind draft_brief; composition_ref
@@ -146,7 +146,7 @@ parent_instance: ''
 redo_of: ''
 deadline: ''
 maker_run: ''
-held_since: '2026-12-17T06:54:03+00:00'
+held_since: '2026-12-17T07:39:34+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -204,6 +204,7 @@ history:
   line ''Exactly thirteen arrows in total, every one starting at the single glowing origin point below the homes; the homes themselves carry no arrows, no arrowheads and no pointers; material groups are
   shown only by which way the homes face.'' Count heads again; 13 or BLOCKED.'
 - 2026-12-17T07:32:32+00:00 CLAIMABLE->CLAIMED by Context-0227
+- '2026-12-17T07:39:34+00:00 CLAIMED->BLOCKED step 2 arrow count: attempt3 A-209 line counted 15 all-from-origin, retry attempt4 counted 20 red non-origin; 13 or BLOCKED, mechanical checks 5/5'
 critique:
 - pass: 1
   by: MINTCRIT
