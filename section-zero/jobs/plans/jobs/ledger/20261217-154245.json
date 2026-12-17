@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1443-N2600",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/72948.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-17 16:12 EST",
+  "enqueued_at": 1797540143.7451975
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1143-N2555",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/72713.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 16:12 EST (62028)",
+  "enqueued_at": 1797540145.2317927
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1343-N2573-N2584",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/72854.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 16:12 EST (62028)",
+  "enqueued_at": 1797540146.4623158
+ }
+]
