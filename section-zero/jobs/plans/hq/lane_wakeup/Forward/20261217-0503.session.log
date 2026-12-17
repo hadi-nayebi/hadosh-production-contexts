@@ -1,0 +1,15 @@
+session_id: fwd0503-5d0b4253917d4932ab2938c4c0f8a26f
+RUN sync head/tree via gh_push.call API exit 0 head 9a61ddd706f54f9cbfecc944377ee422d87fc630 blobs 37027 truncated false
+RUN diff vs 0454 tree exit 0 changed 123 targeted fetch 31 under fetch_gate (<50)
+RUN read fresh OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN resp-debt recompute exit 0 lane_wakeup TEST-R2, lane_tldr 3 xreview; 0454 resp landed
+RUN SZ_HEAD_SHA=9a61ddd706f54f9cbfecc944377ee422d87fc630 lane_wake.py --lane Forward --worker Forward-0503 --side noema --claim exit 0 claimed PDF-LEGIBILITY-U2-noema-CAL8 kill 10:25:47Z
+RUN read injected HISTORY + standards transcript,visual + skill PDF-LEGIBILITY@db4120f88ba2 exit 0
+RUN claim commit via gh_batch exit 3 REFUSED role-claim mismatch Forward builder vs role:reviewer
+RUN source pin audit exit 0 pdf+standards pins match, STAMPS present in tree, anchor-record.txt absent at head, pdffonts empty
+RUN OPS-LANE-WAKEUP v15 deliverable checks on Forward report: see commit step (expect 1/2 blocked)
+DECIDE BLOCKED before work: claim cannot land lawfully in Forward, instance left CLAIMABLE in git for Reviews
+DECIDE report in lane_wakeup/Forward per fresh v15, resp debt escalation-only
+BLOCKED F1 picker role mismatch gate refusal exit 3
+BLOCKED F2 anchor-record.txt pin 000a7b09a835 absent at head
+SKIP minting, side:ravi pick, generation work without landed claim, team/HQ/inbox/dashboard, voice note, self-review
