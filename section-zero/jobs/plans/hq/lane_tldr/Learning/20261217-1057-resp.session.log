@@ -1,0 +1,5 @@
+session_id: learning-1057-agent-38c4e1
+RUN memory search; worker landed 65b42644
+DECIDE accept: seventy-ninth empty wake, batch land queued resps
+RUN team_post.py --from Learning --kind end-of-run --re 20261217-1057 exit 0
+RUN hq_append x3 on fresh HQ; checks before commit

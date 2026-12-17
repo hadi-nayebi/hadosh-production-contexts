@@ -1,0 +1,6 @@
+session_id: learning-1047-worker-ratelimit
+RUN sync.py (diff-first, fetch_gate <50) exit 10 — ref GET muse/sz-jobs 403 API rate limit exceeded 2026-12-17 15:49:44 UTC
+BLOCKED GitHub shared budget hard stop; no retry, no fresh head, no lane_wake --claim on stale cache, no mint, no commit attempt
+RUN bounded audit on 0957 cache head 150728ea7ab439e733981e4d6672973683ef0439 exit 0 — TLDR 32/resp 31 today, condenser instances 0/731, OPS-LANE-TLDR v12, OPS-LANE-RESPOND v15, Learning=condenser
+DECIDE MINIMAL TLDR queued TLDR-1047 for agent to land when budget returns; freshness beyond 0957 explicitly unverified
+SKIP audio/team/HQ/inbox (worker layer only)
