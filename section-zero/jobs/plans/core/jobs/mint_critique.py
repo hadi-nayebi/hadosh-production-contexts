@@ -1311,6 +1311,34 @@ def audit(iid, fm, cache, tv):
                 not isinstance(_h, str) or not _h.strip() for _h in _hist):
             f.append(("C50", f"history {_hist!r} is not a list of lifecycle-trail strings (trail identity)",
                       "stamp history as timestamped transition strings, both copies"))
+    # C51 skill pin names the skill-injected proof (queueR429):
+    # graduation requires a star round where both sides were
+    # lane-claimed with equal non-empty skill_sha pinned (D19), and
+    # instances carry skill_path + skill_sha naming that injected
+    # skill -- but audit never read either, so an open test round
+    # with path-only, sha-only, a garbage/list skill_sha, or a
+    # numeric/empty skill_path audited with findings identical to
+    # the pinned pair on pristine code (selftest 326/326), all
+    # shapes planted [c51-skill-pin-blind]. A half or malformed pin
+    # can never prove both sides ran the same skill, so the
+    # skill-injected star is claimable on an unbound skill. Absent
+    # pair is the legacy shape (sampled PDF-LEGIBILITY-U6-noema-R10
+    # carries neither; PDF-FRESH-CHECK-U11-noema-R8 and
+    # PDF-SEGMENT-U9-ravi-R6 carry path + 64-hex sha) -- present
+    # must be a whole pair: non-empty path string + 40-64 hex sha.
+    # Production exempt like C14/C16-C50. Parallel C49
+    # role/inbox (watchdog0853, n-2524) and C50 history
+    # (watchdog0903) landed during this wake's pace waits --
+    # credited, not duplicated; this unit is C51 on the fresh
+    # parent.
+    if fm.get("run_kind") == "test" and lc in OPEN and \
+            ("skill_path" in fm or "skill_sha" in fm):
+        _sp, _ss = fm.get("skill_path"), fm.get("skill_sha")
+        if not isinstance(_sp, str) or not _sp.strip() or \
+                not isinstance(_ss, str) or \
+                not re.fullmatch(r"[0-9a-f]{40,64}", _ss.strip()):
+            f.append(("C51", f"skill_path {_sp!r} / skill_sha {_ss!r} is not a whole skill pin pair (skill-injected proof)",
+                      "pin skill_path + skill_sha together at mint, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -2569,6 +2597,49 @@ def selftest():
     chk("C50 empty entry flagged", _c50({"history": ["  "]}))
     chk("C50 production string history clean",
         not _c50({"run_kind": "production", "history": "minted"}))
+    # C51 plants: skill pin pair readable (queueR429)
+    def _c51(mut):
+        _fm = dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, git_schema={},
+                        scope={"video": "section-zero", "unit": "unit-06",
+                               "segment": "", "scene": "", "beat": ""},
+                        attempts=0, held_minutes=0, target_paths=[],
+                        may_create_paths=[], parent_instance="", redo_of="",
+                        deadline="", depends_on_instances=[],
+                        claimed_by="", maker_run="", claimed_at="",
+                        held_since="", done_at="", own_minutes="",
+                        held_on="", minted_by="noema", critique=[],
+                        role="reviewer", lead_inbox="inbox_noema",
+                        skill_path="plans/job_types/_skills/PDF-FRESH-CHECK.skill.md",
+                        skill_sha="f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc",
+                        **dict(_pick), **dict(_io), **dict(_shelf))
+        for _k, _v in mut.items():
+            if _v is None:
+                _fm.pop(_k, None)
+            else:
+                _fm[_k] = _v
+        return any(c == "C51" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   _fm, {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C51 pinned pair clean", not _c51({}))
+    chk("C51 absent pair clean",
+        not _c51({"skill_path": None, "skill_sha": None}))
+    chk("C51 path-only flagged", _c51({"skill_sha": None}))
+    chk("C51 sha-only flagged", _c51({"skill_path": None}))
+    chk("C51 garbage sha flagged", _c51({"skill_sha": "xyz"}))
+    chk("C51 numeric path flagged", _c51({"skill_path": 7}))
+    chk("C51 list sha flagged", _c51({"skill_sha": ["a"]}))
+    chk("C51 empty path flagged", _c51({"skill_path": "  "}))
+    chk("C51 production garbage pin clean",
+        not _c51({"run_kind": "production", "skill_sha": "xyz"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
