@@ -1,0 +1,18 @@
+session_id: prod-worker-20261217-0633-7c0d9491
+06:33:40 step 1 RUN cd ~/workspace/section-zero/polish && mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py; cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+06:33:42 step 1 EXIT 0 FETCH_HEAD 7c0d94916; gc.log/shallow.lock repack fatal on stderr (F3, A-122)
+06:33:50 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15); python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+06:33:51 step 2 EXIT 0 seen; 49 open asks all REPEATED; lens allocation
+06:33:56 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0633 --side ravi --run-kind production --claim
+06:34:43 step 3 EXIT 4 NONE claimable, 6 candidates skipped side noema != ravi (2 also named-lane mismatch); blocked own PDF-FRESH-CHECK-U6-noema-R12; review instead PDF-PANEL-IMAGE-U7S4P9-noema-REG3
+06:34:50 step 4 RUN ls -t plans/hq/lane_wakeup/Production/*.md | head -20; cat plans/plan/PIPELINE.md | head -120
+06:34:50 step 4 EXIT 0 PIPELINE gen 2026-12-17T11:21:33Z claimable 6 noema/test, ravi/test 0; RED LANE EMPTY ravi-builder/reviewer
+06:35:00 step 5 RUN cat plans/hq/lane_wakeup/Production/20261217-0630.md (head shape)
+06:35:00 step 5 EXIT 0 prev wake same caught-up shape
+06:35:10 step 6 RUN head -30 plans/hq/lane_wakeup/Production/20261217-0630-resp.md; grep lifecycle/claimed_by PDF-PANEL-IMAGE-U7S4P9-noema-REG3 + PDF-FRESH-CHECK-U6-noema-R12
+06:35:10 step 6 EXIT 0 prev resp exit:none no lesson/diagnosis (F4, A-298); review candidate IN_REVIEW test claimed TestB-0617; blocked own BLOCKED blind check
+06:35:26 step 7 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod0633-asks.txt
+06:35:26 step 7 EXIT 0 49 open asks captured verbatim for TLDR append
+06:35:30 step 7 DECIDE picked none caught up/calibration-held, no production mint fault, no new ask (all findings repeats A-122/A-208/A-298/A-305); graduation bottleneck, capacity to graduation work
+06:36:00 step 8 RUN write TLDR 20261217-0633.md + session log, append asks, shape check, jobcommit TLDR-P0633
+06:36:00 step 8 EXIT 0 pending jobcommit result recorded in TLDR commit line as queued TLDR-P0633

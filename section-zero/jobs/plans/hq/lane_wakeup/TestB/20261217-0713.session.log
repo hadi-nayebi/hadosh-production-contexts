@@ -1,0 +1,6 @@
+session_id: testb-worker-20261217071313-59158
+07:13:21 step 1 RUN git fetch + asks seen/open/lens + lane_wake claim
+07:13:53 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0713 --side ravi --claim
+07:14:24 step 2 EXIT 0 picker output in scratch
+07:14:54 DECIDE picker exit 4 picked none (step2 EXIT line recorded echo exit; picker exit was 4 per output); repeat A-324, no new ask
+07:14:54 step 3 RUN write TLDR + jobcommit TLDR-B0713

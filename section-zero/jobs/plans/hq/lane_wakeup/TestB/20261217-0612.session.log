@@ -1,0 +1,18 @@
+session_id: 68493740-b9e5-45af-aeb1-4bc860e624cb
+06:12:46 step 1 RUN read OPS-LANE-WAKEUP v15 + previous TestB 0606 TLDR/log
+06:12:46 step 1 EXIT 0 type and shape read
+06:13:01 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens --job sz-testb-lane-tldr
+06:13:10 step 2 EXIT 0 fetch d4ee91534ec5 asks open 63 lines lens truth
+06:13:10 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0612 --side ravi --claim
+06:14:07 step 3 EXIT 0 claimed PDF-PANEL-IMAGE-U7S4P12-noema-REG3 other-side kill 11:33:39Z
+06:14:07 step 4 RUN read instructions file + instance fm + brief/prompt + 6 history files + source shas
+06:14:37 step 4 EXIT 0 sources match pinned git shas claimed_by TestB-0612 history 6 files read
+06:14:37 step 5 RUN media.image_gen attempt1 prompt verbatim + A-209 append + flat comic void style line 1920x1080
+06:15:26 step 5 EXIT 0 attempt1 viewed exactly 13 heads all from origin boat house 4 clusters no text
+06:15:26 step 6 RUN convert webp to plate PNG copy image blank mask provenance submit then 5 deliverable checks verbatim
+06:15:53 step 6 EXIT 0 checks 5/5 seam 0.317 inset 0.278
+06:15:53 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U7S4P12-noema-REG3 --output plans/job_instances/PDF-PANEL-IMAGE-U7S4P12-noema-REG3/P12.png
+06:16:40 DECIDE attempt1 counted 13 heads, seal without retry; other-side stamp and run_by_other_side are agent actions
+06:16:40 step 7 EXIT 0 seal SUBMITTED ENG-seal-06155301 queued mask not in seal 5 files
+06:16:40 step 8 RUN write TLDR 20261217-0612.md then jobcommit TLDR-B0612
+06:17:02 step 8 EXIT 0 jobcommit TLDR-B0612 queued 8 files

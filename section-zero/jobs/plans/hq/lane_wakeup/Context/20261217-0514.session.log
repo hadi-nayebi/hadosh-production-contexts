@@ -1,0 +1,19 @@
+session_id: ctx-worker-20261217-0514-1797502482
+05:14:24 step 1 RUN date; ls lane_wakeup/Context; read OPS-LANE-WAKEUP v15 + previous 0508
+05:14:40 step 1 EXIT 0 previous 0508 unpaired at read
+05:14:50 step 2 RUN git fetch repo muse/sz-jobs
+05:15:10 step 2 EXIT 0 shallow.lock/gc warnings, FETCH_HEAD 245ed8ce4
+05:15:20 step 3 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+05:15:30 step 3 EXIT 0 open 37 lines, lens production
+05:15:35 step 4 RUN lane_wake.py --lane Context --worker Context-0514 --side ravi --claim
+05:16:00 step 4 EXIT 0 REVIEW OPS-LANE-WAKEUP-noema-R3 cross-review, resp-debt debt=6, blocked own PDF-PANEL-IMAGE-U7S2P4-ravi-REG1
+05:16:05 step 5 RUN read instance, maker report, partner ravi-R3
+05:16:20 step 5 EXIT 0 report 1/2 BLOCKED stamps, instance SUBMITTED Forward-0454 lane Execute, partner BLOCKED TestB-0502 lane Production
+05:16:25 step 6 RUN rerun both deliverable checks verbatim; source sha verify; git FETCH_HEAD state; maker session log via git
+05:16:45 step 6 EXIT 0 check1 exit0 check2 exit1, 4/4 pins match, seal 0fd121da9, session id matches, log absent local
+DECIDE verdict-no evidence for agent stamp: check2 fails by picker assignment, maker honest, diagnosis lane
+05:16:47 step 7 RUN asks.py add picker cross-lane check2
+05:16:48 step 7 EXIT 0 A-297
+05:17:00 step 8 RUN write TLDR 20261217-0514.md with open asks + lens
+05:17:10 step 8 EXIT 0 written
+05:17:15 step 9 RUN jobcommit TLDR-0514 TLDR+session log+asks.jsonl

@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261217-0518-1797502726
+05:18:57 step 1 RUN date; ls lane_wakeup/Context; read OPS-LANE-WAKEUP v15 + previous 0514
+05:18:57 step 1 EXIT 0 previous 0514 unpaired at read
+05:18:57 step 2 RUN git fetch repo muse/sz-jobs
+05:18:59 step 2 EXIT 0 see scratch fetch
+05:19:05 step 3 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+05:19:05 step 3 EXIT 0 asks captured
+05:19:11 step 4 RUN lane_wake.py --lane Context --worker Context-0518 --side ravi --claim
+05:19:33 step 4 EXIT 0 lane_wake output captured
+05:19:43 step 5 RUN read instance PDF-PANEL-IMAGE-U7S4P11-ravi-REG3, submit, brief, partner noema REG3
+05:20:13 step 5 EXIT 0 plate viewed 3 boats 3 arrows no text, brief/prov read
+05:20:13 step 6 RUN rerun 5 deliverable checks verbatim + source sha verify + git FETCH_HEAD instance state
+05:20:39 step 6 EXIT 0 checks 5/5, sources 4/4, git IN_REVIEW TestB-0444
+DECIDE verdict-yes evidence for agent stamp: composition+text gate D41 passes, cinematic/water style drift noted not reject (skill void line contested parked)
+05:20:39 step 7 RUN asks.py add void-vs-water style floor
+05:20:39 step 7 EXIT 0 ask added
+05:21:04 step 8 RUN write TLDR 20261217-0518.md with open asks + lens
+05:21:04 step 8 EXIT 0 written
+05:21:10 step 9 RUN jobcommit TLDR-0518 TLDR+session log+asks.jsonl
+05:21:12 step 9 EXIT 0 jobcommit queued TLDR-0518

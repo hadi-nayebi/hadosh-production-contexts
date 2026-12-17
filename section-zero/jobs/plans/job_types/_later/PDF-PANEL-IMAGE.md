@@ -16,3 +16,8 @@ Format: `- [L×I=score] class · why · source` then the finding text.
 house cluster at arrow tail not centre | L×I=6
 arrow direction and glyph marks diverge same input | L×I=6
 arrow heads outward vs into origin same input | L×I=6
+
+count thirteen heads before seal held first try L×I=6
+cinematic water vs void anchor | L×I=6
+style anchor partner divergence | L×I=6
+icon cluster blank surface | L×I=6
