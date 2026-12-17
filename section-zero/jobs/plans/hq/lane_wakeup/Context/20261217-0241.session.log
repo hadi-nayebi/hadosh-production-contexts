@@ -1,0 +1,29 @@
+session_id: 565c1c17-43fd-48f4-8429-2c4efea23022
+02:42:00 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+02:42:30 step 1 EXIT 0 read OPS-LANE-WAKEUP v15 and plans/AGENTS.md
+02:42:31 step 2 RUN cat plans/job_types/AGENTS.md; ls -t plans/hq/lane_wakeup/Context/*.md | head
+02:43:00 step 2 EXIT 0 prev 0227 picked PDF-PANEL-IMAGE-U7S2P4 BLOCKED, resp exists
+02:43:01 step 3 RUN git fetch repo muse/sz-jobs; asks.py seen/open/lens
+02:43:20 step 3 EXIT 0 fetch HEAD db01bc8b1 repack fatal repeat A-166; asks open 28 lines; lens communication
+02:43:21 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0241 --side ravi --claim
+02:46:39 step 4 EXIT 0 CLAIMED PDF-LEGIBILITY-U11-ravi-R9 kill 08:06:03Z, resp-debt debt=5 oldest 20261216-0944, picker ~228s
+02:46:40 step 5 RUN read instructions file Context-0241-PDF-LEGIBILITY-U11-ravi-R9.md
+02:47:30 step 5 EXIT 0 instructions read: U11 REG2 pdf, 14 panels 5 pages, V43 min 9, DejaVuSans banned expected fail
+02:47:31 step 6 RUN read history 6 files + instance front matter
+02:48:30 step 6 EXIT 0 history read: U8-noema renders missing rejected, U10/U9 passed fail V5, TestB reviews, _later v16 calibration
+02:48:31 step 7 RUN verify pdf sha, pdffonts, pdfinfo, source blob shas
+02:49:00 step 7 EXIT 0 pdf sha match, 5 pages 792x612, DejaVuSans only, all 9 source pins match
+02:49:01 step 8 RUN pdftoppm render 400 + extract text spans font sizes
+02:50:30 step 8 EXIT 0 renders 5x400px, caption Tf 9pt (labels 11, p1 13), P1 no caption, caption_px 9*400/792=4.55 normalised 12.27, DejaVuSans banned
+02:50:31 DECIDE all 14 fail V5 fix PDF-ASSEMBLE, P1 caption_px null, rest 4.55, size passes V43 but font fails
+02:50:32 step 9 RUN write checklist.json + submit note, run 6 deliverable checks verbatim
+02:51:30 step 9 EXIT 0 checks 6/6 exit 0
+02:51:31 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U11-ravi-R9 --output plans/job_instances/PDF-LEGIBILITY-U11-ravi-R9/checklist.json
+02:49:41 step 10 EXIT 1 seal ENG-COMMIT FAILED jobcommit no job file ENG-seal-02492159, instance restored CLAIMED
+02:49:42 step 11 RUN jobs.py seal --no-commit (BODY commits via jobcommit TLDR-0241 separately)
+02:50:00 step 11 EXIT 0 sealed SUBMITTED own 3.9 done 07:49:55Z via --no-commit
+02:50:01 step 12 RUN asks.py add seal ENG-COMMIT fault
+02:50:20 step 12 EXIT 0 ask A-237 registered
+02:50:21 step 13 RUN write TLDR 20261217-0241.md with asks/lens
+02:50:40 step 13 EXIT 0 TLDR written
+02:50:41 step 14 RUN jobcommit TLDR-0241 instance+checklist+renders+note+TLDR+log+asks

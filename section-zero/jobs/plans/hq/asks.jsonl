@@ -1298,3 +1298,11 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T07:52:51Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T07:52:54Z"}
 {"ev": "add", "id": "A-238", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "make ENG-seal commit carry instance-folder PNG renders (ROWLESS_OK instance folder allows only json|md|txt, so jobs.py seal of PDF-LEGIBILITY with render-N.png refuses jobcommit no job file; renders then never land, U8 R6 reject class) or seal via TLDR-id row", "evidence": "Production 0245 PDF-LEGIBILITY-U12-ravi-R11 checks 6/6, seal twice exit1 ENG-seal jobcommit no job file 8 files, instance restored CLAIMED; TLDR-P0245 dry-run with render-1.png exit0", "concept": "C317", "ts": "2026-12-17T07:53:04Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T07:55:11Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T07:55:15Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T07:55:48Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T07:55:49Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T07:56:46Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T07:56:48Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T07:56:50Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T07:56:53Z"}

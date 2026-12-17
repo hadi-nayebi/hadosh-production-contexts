@@ -97,7 +97,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U14-noema-REG6
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'REGRESSION round REG6 (graduated PDF-SEGMENT v16 re-tested; run_kind test, no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL reopens the type
   as a proposal to Noema). Input: unit-14 locked transcript + compartment, never segmented in any test round (test rounds so far U6, U7, U8, U9, U11, U13). Objective: independent re-segmentation of unit-14
@@ -166,6 +166,8 @@ minted_by: noema
 history:
 - 2026-12-17T07:05:07+00:00 PLANNED->PENDING minted
 - 2026-12-17T07:39:35+00:00 PENDING->CLAIMABLE inputs ready
+- '2026-12-17T07:52:18+00:00 CLAIMABLE->INVALIDATED MINTCRIT pass2 (claimable but unrunnable): deliverable check pins unit-13 transcript sha 488d3f02 for unit-14 (clone_mint copy flaw, fixed); replacement
+  PDF-SEGMENT-U14-noema-REG8 minting'
 kill_at: ''
 ---
 
