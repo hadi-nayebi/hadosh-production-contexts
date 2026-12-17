@@ -242,20 +242,25 @@ def segment_roots(iid, cache, seen=None):
 _SEG_OVERRIDE = {}
 
 def _nearest_plan(deps, cache, seen):
-    """segments_file plan of the nearest upstream assembler (the plan the PDF was built on)."""
-    for d in deps:
-        if d in seen:
-            continue
-        seen.add(d)
-        fm = _fm_of(d, cache) or {}
-        m = re.search(r"job_instances/(PDF-SEGMENT-[^/]+)/", str(fm.get("segments_file") or ""))
-        if m:
-            return m.group(1)
-    for d in deps:
-        fm = _fm_of(d, cache) or {}
-        r = _nearest_plan([str(x) for x in fm.get("depends_on_instances") or []], cache, seen)
-        if r:
-            return r
+    """segments_file plan of the nearest upstream assembler (the plan the PDF was built on).
+
+    Breadth-first with a visited set (queueR406): the old two-loop recursion
+    re-entered on already-seen deps in its second loop, so a self- or
+    cyclic depends_on chain recursed until RecursionError — the audit sweep
+    crashed instead of flagging the cycle [c18-dep-cycle-crash]."""
+    queue = [d for d in deps if d not in seen]
+    while queue:
+        nxt = []
+        for d in queue:
+            if d in seen:
+                continue
+            seen.add(d)
+            fm = _fm_of(d, cache) or {}
+            m = re.search(r"job_instances/(PDF-SEGMENT-[^/]+)/", str(fm.get("segments_file") or ""))
+            if m:
+                return m.group(1)
+            nxt += [str(x) for x in fm.get("depends_on_instances") or []]
+        queue = nxt
     return None
 
 def _root_segs(iid, cache, seg, seen):
@@ -537,6 +542,20 @@ def audit(iid, fm, cache, tv):
                 if _tm and _tm.group(1) != iid:
                     f.append(("C17", f"{_k} names foreign instance {_tm.group(1)} (run would seal against another copy)",
                               "retarget to this instance both copies, or remint"))
+    # C18 dependency graph is acyclic at this round (queueR406): C2 checks a
+    # producer exists and is not dead, but a round depending on itself — or on
+    # a producer that depends back on it — waits on its own output forever,
+    # and pristine audit did worse than pass it clean: _nearest_plan recursed
+    # on the cycle until RecursionError, killing the whole critique sweep
+    # [c18-dep-cycle-crash]. Flag self/direct cycle; traversal is BFS now.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        if iid in deps:
+            f.append(("C18", "depends_on_instances names itself (waits on its own output)",
+                      "drop the self-dependency both copies, or remint on the real producer"))
+        for d in deps:
+            if d != iid and iid in [str(x) for x in (_fm_of(d, cache) or {}).get("depends_on_instances") or []]:
+                f.append(("C18", f"dependency cycle: {d} depends back on {iid} (neither can run first)",
+                          "break the cycle both copies, or remint on a live producer"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -844,6 +863,34 @@ def selftest():
     chk("C17 production foreign target clean",
         not _c17({"run_kind": "production",
                   "target_files": ["plans/job_instances/OPS-LANE-RESPOND-ravi-R2.md"]}))
+    # C18 plants: self/cyclic dependency flagged, audit must not crash (queueR406)
+    _c18base = {"type_id": "PDF-FRESH-CHECK", "lifecycle": "PENDING", "run_kind": "test",
+                "type_version": 12, "version": 12, "side": "noema",
+                "instance_id": "PDF-FRESH-CHECK-U6-noema-R10", "objective": "x" * 60,
+                "source": [{"path": "plans/context/STANDARDS.draft.json", "sha": "a" * 40}],
+                "target_files": ["plans/job_instances/PDF-FRESH-CHECK-U6-noema-R10.md"]}
+    _c18pair = dict(_c18base, side="ravi", instance_id="PDF-FRESH-CHECK-U6-ravi-R10",
+                    target_files=["plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R10.md"])
+    def _c18(deps, cache, **mut):
+        return any(c == "C18" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, depends_on_instances=deps, **mut),
+                   dict({"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair}, **cache),
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C18 self-dependency flagged, no crash",
+        _c18(["PDF-FRESH-CHECK-U6-noema-R10"],
+             {"PDF-FRESH-CHECK-U6-noema-R10": dict(_c18base, depends_on_instances=["PDF-FRESH-CHECK-U6-noema-R10"])}))
+    chk("C18 direct cycle flagged, no crash",
+        _c18(["PDF-ASSEMBLE-U6-noema-REG3"],
+             {"PDF-ASSEMBLE-U6-noema-REG3": {"type_id": "PDF-ASSEMBLE", "lifecycle": "PENDING",
+                                             "depends_on_instances": ["PDF-FRESH-CHECK-U6-noema-R10"]}}))
+    chk("C18 normal done producer clean",
+        not _c18(["PDF-ASSEMBLE-U6-noema-REG3"],
+                 {"PDF-ASSEMBLE-U6-noema-REG3": {"type_id": "PDF-ASSEMBLE", "lifecycle": "DONE",
+                                                 "depends_on_instances": []}}))
+    chk("C18 production self-dependency clean, no crash",
+        not _c18(["PDF-FRESH-CHECK-U6-noema-R10"],
+                 {"PDF-FRESH-CHECK-U6-noema-R10": dict(_c18base, depends_on_instances=["PDF-FRESH-CHECK-U6-noema-R10"])},
+                 run_kind="production"))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
