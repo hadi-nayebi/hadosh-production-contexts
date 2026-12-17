@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R4
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R4 OPS-LANE-WAKEUP v15 (accept_output false; W3 reservoir remint at v15 — v14 R1/R2 ran before the v15 bump, so both sides need v15 rounds): next real wake of Forward runs as this
   test instance; report judged against git. Ready when the Forward wakeup cron fires.'
@@ -114,8 +114,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-0615
+claimed_at: '2026-12-17T11:29:21+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -153,7 +153,9 @@ minted_by: ravi
 history:
 - 2026-12-17T07:45:05+00:00 PLANNED->PENDING minted
 - 2026-12-17T10:02:00+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T11:29:21+00:00 CLAIMABLE->CLAIMED by Forward-0615
+kill_at: '2026-12-17T11:49:21+00:00'
+claimed_head: fb56f61fe2edad161fdeec235102b7fb30b10cb4
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions
