@@ -1,0 +1,10 @@
+session_id: fwd2133-614b4042264d4eb48ac302c6cd79b7a3
+RUN sync muse/sz-jobs head 7b73828b97c7688f59ade587d902e38f2bb02a6d diff-first fetch 16<50 fetch_gate exit 0
+RUN read OPS-LANE-TLDR v11, OPS-LANE-RESPOND v13, lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read previous 20261216-2127.md (resp owed one wake) and 20261216-2121-resp.md (accept) exit 0
+RUN sync-set verify remote tree + local presence exit 0
+RUN lane_wake.py --lane Forward --worker Forward-2133 --side noema --claim SZ_HEAD_SHA=7b73828b97c7688f59ade587d902e38f2bb02a6d exit 0 picked none, ravi cross-review fallback only
+RUN independent job_instances/*.md lifecycle scan: 0 CLAIMABLE exit 0
+DECIDE picked none per contract CLAIMABLE side:noema builder only, never side:ravi; no mint, no stamp
+DECIDE MINIMAL TLDR, allocation gap third consecutive picked-none wake routed in actions
+SKIP ravi cross-review PDF-PANEL-IMAGE-u5p7-P4-ravi-R2 per lane contract
