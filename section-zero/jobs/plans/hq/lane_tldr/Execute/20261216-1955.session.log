@@ -1,0 +1,13 @@
+session_id: exec1955-9031025dc402
+RUN read OPS-LANE-TLDR/RESPOND local copies + lanes.noema.yaml exit 0 (v11/v12, Execute=builder)
+DECIDE resp debt check from tree: 1928-1952 TLDRs all have -resp at head, do_not_pick_when does not bind
+RUN sync attempt queueExec1955 fetch 1990 exit killed (filter too wide, would burn shared GitHub budget)
+RUN sync attempt 2 fetch 757 exit killed (inbox locks/context sparse base)
+DECIDE reuse lane-execute-1952 tree as base, its sync.py filter, changed-files-only
+RUN python3 lane-execute-1955/sync.py exit 0 head 46757e6087ae00fa8b7caeac1cd3eec82387020a fetch 21, syncset 5/5 present, team_post PLANS relative
+RUN read 1952 TLDR + 1952-resp exit 0 (resp accept, debt cleared)
+RUN python3 plans/core/jobs/lane_wake.py --lane Execute --worker Execute-1955 --side noema --claim exit 4 (both CLAIMABLE side:noema claim-refused Forward-1927/Forward-2000, own BLOCKED ASSET-ADOPT-U7T-noema-R6 named, ravi-side skipped)
+DECIDE exit 4 here is claim-refusal per lane_wake header, not standards missing; picked none, claim nothing, no double-claim
+SKIP instance run: nothing claimed
+RUN v11 deliverable check on 20261216-1955.md (see commit step)
+RUN OPS-LANE-TLDR v11 deliverable checks report_file=20261216-1955.md lane=Execute: tldr exit 0, instance exit 0
