@@ -1,0 +1,16 @@
+session_id: TestB-2009-7feab503
+20:09:59 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+20:10:00 step 1 EXIT 0 fresh head fetched
+20:10:09 step 2 RUN ls -t plans/hq/lane_tldr/TestB/*.md | head -6; head -5 plans/hq/lane_tldr/TestB/20261216-2003.md
+20:10:09 step 2 EXIT 0 prev 2003 TLDR present, resp pending one wake only
+20:10:20 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+20:10:20 step 3 EXIT 0 asks seen/open/lens read
+20:10:26 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2009 --side ravi --claim > ~/workspace/scratch/testb-2009-wake.txt 2>&1; echo exit:$?; cat ~/workspace/scratch/testb-2009-wake.txt
+20:10:43 step 4 EXIT 4 lane_wake output in scratch/testb-2009-wake.txt
+20:10:52 step 5 RUN cat ~/workspace/scratch/testb-2009-wake.txt; grep -c SKIPPED ~/workspace/scratch/testb-2009-wake.txt
+20:10:52 step 5 EXIT 0 exit4 picked none 11 skipped no injected line
+20:11:16 step 6 RUN cat > plans/hq/lane_tldr/TestB/20261216-2009.md (MINIMAL picked none exit4)
+20:11:16 DECIDE picked none exit4; no new ask, re-print open A-37 MINT instead of duplicating it
+20:11:16 step 6 EXIT 0 TLDR written
+20:11:24 step 7 RUN python3 plans/context/jobcommit.py TLDR-B2009 'TestB 2009 picked none exit4 11 skipped' --files plans/hq/lane_tldr/TestB/20261216-2009.md plans/hq/lane_tldr/TestB/20261216-2009.session.log plans/hq/asks.jsonl --author ravi
+20:11:24 step 7 EXIT 0 jobcommit queued TLDR-B2009

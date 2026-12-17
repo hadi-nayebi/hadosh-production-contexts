@@ -1,0 +1,38 @@
+session_id: ctx-worker-20261216-200831-33372cef
+20:08:54 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; echo ---OPEN---; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+20:08:54 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+20:08:54 step 3 RUN sed -n "1,240p" plans/job_types/ops/OPS-LANE-TLDR.md
+20:08:54 step 3 EXIT 0 ---
+20:08:55 step 1 EXIT 0 seen
+20:08:58 step 2 EXIT 128 fatal: shallow file has changed since we read it
+20:09:05 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+20:09:07 step 4 EXIT 0 573bfe248 batch 20:09:01: 3 jobs (+107 -0 lines, 8 files)
+20:09:21 step 5 RUN ls -t plans/hq/lane_tldr/Context/*.md | head -12; echo ---; for f in $(ls -t plans/hq/lane_tldr/Context/20261216-*.md | grep -v resp | head -3); do echo ===$f; head -8 "$f"; r=${f%.md}-resp.md; [ -f "$r" ] && echo RESP:$r || echo NORESP:$r; done
+20:09:21 step 5 EXIT 0 plans/hq/lane_tldr/Context/20261216-2002-resp.md
+20:09:28 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2008 --side ravi --claim
+20:09:55 step 6 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+20:10:03 step 7 RUN cat plans/hq/lane_tldr/Context/20261216-2008.session.log; echo ---; git -C ~/workspace/section-zero/repo log -1 --oneline FETCH_HEAD; date +%H:%M:%S
+20:10:03 step 7 EXIT 0 session_id: ctx-worker-20261216-200831-33372cef
+20:10:14 step 8 RUN grep -E "^(session|findings|actions:|[0-9]+\.|⚠️|🔍|🎯)" -A8 plans/hq/lane_tldr/Context/20261216-2002.md; echo ---LOGCOUNTS---; grep -c " RUN " plans/hq/lane_tldr/Context/20261216-2002.session.log; tail -20 plans/hq/lane_tldr/Context/20261216-2002.session.log
+20:10:14 step 8 EXIT 0 findings: F1 step 5 deliverable PNGs absent from local polish tree though present in fresh git sha-matching provenance, verbatim instance-path checks cannot run locally, repeat of 
+20:10:31 step 9 RUN printf "%s DECIDE picked none: lane_wake exit 4 all candidates SKIPPED; no hand pick, no own-side review stamp (would close without star)\n" "$(date +%H:%M:%S)" >> plans/hq/lane_tldr/Context/20261216-2008.session.log && tail -3 plans/hq/lane_tldr/Context/20261216-2008.session.log
+20:10:31 DECIDE picked none: lane_wake exit 4 all candidates SKIPPED; no hand pick, no own-side review stamp (would close without star)
+20:10:31 step 9 EXIT 0 20:10:14 step 8 EXIT 0 findings: F1 step 5 deliverable PNGs absent from local polish tree though present in fresh git sha-matching provenance, verbatim instance-path checks cannot 
+20:10:39 step 10 RUN write TLDR plans/hq/lane_tldr/Context/20261216-2008.md
+20:11:04 step 10 EXIT 0 TLDR written
+20:11:12 step 11 RUN python3 -c "
+import re,sys
+t=open(\"plans/hq/lane_tldr/Context/20261216-2008.md\").read(); L=t.splitlines()
+ok=L[0].startswith(\"[LANE TLDR · MINIMAL] Context 2008\")
+for p in (\"picked\",\"stamps\",\"injected\",\"checks\",\"commit\",\"output\",\"findings\",\"session\",\"worker_session\",\"history_read\",\"actions\"):
+    ok=ok and sum(1 for x in L if x.startswith(p+\":\"))==1
+ok=ok and \"stamps: handoff-free; claimed none · submitted none\" in t
+ok=ok and \"checks: 1/1 exit 0\" in t and \"commit: queued TLDR-2008\" in t
+print(\"TLDR check\", \"PASS\" if ok else \"FAIL\")
+sys.exit(0 if ok else 1)
+"
+20:11:12 step 11 EXIT 0 TLDR check PASS
+20:11:17 step 12 RUN python3 plans/context/jobcommit.py TLDR-2008 "Context 2008 picked none lane_wake exit 4 queue empty A-47" --files plans/hq/lane_tldr/Context/20261216-2008.md plans/hq/lane_tldr/Context/20261216-2008.session.log plans/hq/asks.jsonl --author ravi
+20:11:18 step 12 EXIT 0 2026-12-16 20:11:18 QUEUED TLDR-2008 catalog/done (rowless): Context 2008 picked none lane_wake exit 4 queue empty A-47 (3 files, depth 1)
+20:11:27 step 13 RUN echo RUN=$(grep -c " RUN " plans/hq/lane_tldr/Context/20261216-2008.session.log) DECIDE=$(grep -c " DECIDE " plans/hq/lane_tldr/Context/20261216-2008.session.log); head -1 plans/hq/lane_tldr/Context/20261216-2008.session.log; grep worker_session plans/hq/lane_tldr/Context/20261216-2008.md
+20:11:27 step 13 EXIT 0 RUN=13 DECIDE=3
