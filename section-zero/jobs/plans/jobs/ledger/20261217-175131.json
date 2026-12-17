@@ -1,0 +1,108 @@
+[
+ {
+  "job_id": "ENG-review-22502065",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U10-noema-R14-R.md",
+   "job_instances/PDF-FRESH-CHECK-U10-noema-R14.md"
+  ],
+  "deletes": [],
+  "lines_added": 225,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-FRESH-CHECK-U10-noema-R14-R, PDF-FRESH-CHECK-U10-noema-R14",
+  "enqueued_at": 1797547822.2621963
+ },
+ {
+  "job_id": "ENG-review-22502294",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U11-noema-R18-R.md",
+   "job_instances/PDF-FRESH-CHECK-U11-noema-R18.md"
+  ],
+  "deletes": [],
+  "lines_added": 225,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-FRESH-CHECK-U11-noema-R18-R, PDF-FRESH-CHECK-U11-noema-R18",
+  "enqueued_at": 1797547824.0670931
+ },
+ {
+  "job_id": "TLDR-1748",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1748.md",
+   "hq/lane_wakeup/Context/20261217-1748.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 83,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1748 critique flagged PDF-PANEL-IMAGE-U4S1P1-noema-CAL",
+  "enqueued_at": 1797547824.1650648
+ },
+ {
+  "job_id": "ENG-review-22502403",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U13-noema-R19-R.md",
+   "job_instances/PDF-FRESH-CHECK-U13-noema-R19.md"
+  ],
+  "deletes": [],
+  "lines_added": 226,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-FRESH-CHECK-U13-noema-R19-R, PDF-FRESH-CHECK-U13-noema-R19",
+  "enqueued_at": 1797547825.1742861
+ },
+ {
+  "job_id": "ENG-seal-17510949",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R23.files/submit.md",
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R23.md",
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R23/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R23/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R23/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R23/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R23/render-4.png",
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R23/render-5.png"
+  ],
+  "deletes": [],
+  "lines_added": 123,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-LEGIBILITY-U11-ravi-R23, checklist.j, render-1., render-2., render-3., render-4. +2 more",
+  "enqueued_at": 1797547870.5146527
+ },
+ {
+  "job_id": "SWEEP-1751",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-1748__context__1748.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

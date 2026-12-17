@@ -1,0 +1,19 @@
+session_id: ctx-worker-20261217-1748-a39dc337
+17:48:41 step 1 RUN mkdir+session log+read OPS-LANE-WAKEUP v15 head
+17:48:41 step 1 EXIT 0 type v15 read
+17:48:41 step 2 RUN git fetch muse/sz-jobs depth1500 + asks seen/open/lens
+17:48:51 step 2 EXIT 0 fetch ok asks open many lens truth
+17:48:51 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1748 --side ravi --claim
+17:49:10 step 3 EXIT 5 nothing claimable critique pass1 PDF-PANEL-IMAGE-U4S1P1-noema-CAL resp-debt6
+17:49:10 DECIDE do critique pass1 stream2 instead of idle picked-none
+17:49:10 step 4 RUN mint_critique audit PDF-PANEL-IMAGE-U4S1P1-noema-CAL + read instance head
+17:49:25 step 4 EXIT 0 audit flagged C3 C9 C46
+17:49:25 step 5 RUN check sources exist + partner lifecycle + owed review counts
+17:49:32 step 5 EXIT 0 sources exist partner DONE v8 SUBMITTED0 IN_REVIEW1
+17:49:32 step 6 RUN jobs.py critique PDF-PANEL-IMAGE-U4S1P1-noema-CAL pass1 flagged
+17:49:51 step 6 EXIT 0 critique flagged ENG-critique-17493306 queued
+17:49:51 step 7 RUN asks.py add MINT flagged CAL pair + no claimable Context work
+17:50:22 step 7 EXIT 0 ask A-491
+17:50:22 step 8 RUN write TLDR 1748 with asks open appended
+17:50:22 step 8 EXIT 0 TLDR written
+17:50:22 step 9 RUN jobcommit TLDR-1748 TLDR+session log+asks.jsonl

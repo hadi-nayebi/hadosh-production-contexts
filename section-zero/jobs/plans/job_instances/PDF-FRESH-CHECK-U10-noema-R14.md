@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U10-noema-R14
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: REJECTED
 held_on: ''
 objective: 'PDF-FRESH-CHECK star-farm round R14, noema side, real owed work: independently score the current V44 unit-10 assembled PDF plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf (sha256
   03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1) against transcript and standards; no fresh_status exists for this sha; unit differs from the previous round. chain_makers = every maker_run/claimed_by
@@ -174,16 +174,23 @@ history:
 - 2026-12-17T22:29:50+00:00 CLAIMED->SUBMITTED output fresh_status_03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1.json (done 0.826, panels 23/25 pass P4/P22 fail, standards 15 pass 6 fail
   V1/V2/V4/V5/V26/V27 rest N/A honest, report/status/note checks exit 0)
 - 2026-12-17T22:42:07+00:00 review-claim by ravi-approve2 expires 2026-12-17T23:12:07+00:00
+- 2026-12-17T22:50:20+00:00 SUBMITTED->IN_REVIEW by ravi-approve2
+- '2026-12-17T22:50:20+00:00 IN_REVIEW->REJECTED cross-review ravi-approve2: deliverable gate pdf_fresh_check.py blind exits 1 (run-checks gate FAIL, file/hq_note pass) — pinned pre-v15 PDF cover prints
+  the maker score, so this fresh check was not blind and cannot seal; same batch flaw as deleted STAMP80/FINAL100 pins; replaced by blind REG6 FRESH rounds (U10 R21/U11 R22/U13 R25)'
 kill_at: '2026-12-17T22:49:50+00:00'
 seal_output: fresh_status_03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1.json
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 killed_count: 1
-review_claim:
+reviewed_at: '2026-12-17T22:50:20+00:00'
+review_wait_minutes: 20.5
+review:
   by: ravi-approve2
-  at: '2026-12-17T22:42:07+00:00'
-  expires: '2026-12-17T23:12:07+00:00'
+  verdict: 'no'
+  evidence: 'cross-review ravi-approve2: deliverable gate pdf_fresh_check.py blind exits 1 (run-checks gate FAIL, file/hq_note pass) — pinned pre-v15 PDF cover prints the maker score, so this fresh check
+    was not blind and cannot seal; same batch flaw as deleted STAMP80/FINAL100 pins; replaced by blind REG6 FRESH rounds (U10 R21/U11 R22/U13 R25)'
+  at: '2026-12-17T22:50:20+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
