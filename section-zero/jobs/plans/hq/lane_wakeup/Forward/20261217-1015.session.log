@@ -1,0 +1,11 @@
+session_id: fwd1015-c61e3340ea96444a97bba48de2bf8bd5
+RUN sync.py diff-first head 60269531343e68e361c3b595eb92d6d549a6776a fetch 46 priority + 2 targeted 0948 pair = 48 under fetch_gate (<50) exit 0; sync-set named all sha-ok, job_types 2644/2644 core_jobs 75/75 job_instances_top 732/732
+RUN read OPS-LANE-WAKEUP v15 + OPS-LANE-RESPOND v15 + OPS-LANE-TLDR v12 legacy + lanes.noema.yaml Forward builder max_claimed 1 + prev 20261217-0948 WAKEUP + resp (closed at head) exit 0
+DECIDE fresh type is OPS-LANE-WAKEUP v15, report to plans/hq/lane_wakeup/Forward/; resp-debt not a pick block
+RUN SZ_HEAD_SHA=60269531343e68e361c3b595eb92d6d549a6776a lane_wake.py --lane Forward --worker Forward-1015 --side noema --claim exit 0 injected fallback review PDF-SEGMENT-U12-noema-REG7 (maker Execute-0734); killed none, unlocked ravi REG3 skipped, blocked own 3, resp-debt 0842 stale-local false positive
+RUN freshness check instance+segments.json+submit note+compartment+transcript+standards+checkers all sha-ok vs head tree exit 0
+RUN jobs.py run-checks PDF-SEGMENT-U12-noema-REG7 exit 0 CHECKS GREEN 3/3; run-checks --live exit 0 CHECKS GREEN 3/3
+RUN sample 5 claims vs TRANSCRIPT_LOCKED.md + compartment .unit.id exit 0, 0 wrong; boundaries S1-S5 read as scenes, consolidation S2P1 coherent
+DECIDE verdict evidence YES for responder stamp; worker does not stamp, mints nothing, claims nothing
+SKIP own-side SUBMITTED instances and side:ravi unlocked instance per picker
+RUN write WAKEUP 20261217-1015 + session log, OPS-LANE-WAKEUP v15 deliverable check 1, commit via gh_batch force=False, read back byte-identical
