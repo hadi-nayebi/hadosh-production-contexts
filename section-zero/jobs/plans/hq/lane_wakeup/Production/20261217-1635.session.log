@@ -1,0 +1,112 @@
+session_id: prod-1635-ff88f7ad
+16:35:46 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+16:35:48 step 1 EXIT 0 f3c1714d6
+16:35:49 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+16:35:49 step 2 EXIT 0 seen
+16:35:49 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+16:35:50 step 3 EXIT 0 A-451 WORKER · PDF-PANEL-IMAGE skill style line must carry the negative glossy-3D/cinematic/HUD line: prompt verbatim + flat-comic style line still generated gl
+16:35:50 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+16:35:50 step 4 EXIT 0 growth
+16:35:51 step 5 RUN cat plans/hq/lane_wakeup/Production/20261217-1627.md; echo ---RESP---; cat plans/hq/lane_wakeup/Production/20261217-1627-resp.md
+16:35:51 step 5 EXIT 0 🎯 A-451 WORKER · PDF-PANEL-IMAGE skill style line must carry negative glossy-3D/cinematic/HUD line (attempt1 glossy despite flat-comic style line, negative fixe
+16:36:07 step 6 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod1635-asks.txt; wc -l ~/workspace/scratch/prod1635-asks.txt
+16:36:07 step 6 EXIT 0 65 /home/hatch/workspace/scratch/prod1635-asks.txt
+16:36:07 step 7 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next > ~/workspace/scratch/prod1635-lens.txt; cat ~/workspace/scratch/prod1635-lens.txt
+16:36:08 step 7 EXIT 0 communication
+16:36:15 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1635 --side ravi --run-kind production --claim > ~/workspace/scratch/prod1635-claim.txt 2>&1; echo exit:$?; cat ~/workspace/scratch/prod1635-claim.txt
+16:36:40 step 8 EXIT 0 contents: instance objective/targets, layer contract, history, standards, skill, style, type instructions (written by lane_wake for this claim; read it in full 
+16:37:09 step 9 RUN sed -n '1,120p' plans/job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG4.md
+16:37:09 step 9 EXIT 0 - path: plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-ravi-REG2/P6.png
+16:37:10 step 10 RUN cat plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/draft.json
+16:37:10 step 10 EXIT 0 }
+16:37:28 step 11 RUN sed -n '120,260p' plans/job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG4.md
+16:37:28 step 11 EXIT 0 - Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. R
+16:37:28 step 12 RUN for f in plans/job_instances/PDF-SEG-IMAGE-U7S4-ravi-REG3.md plans/job_instances/PDF-SEG-IMAGE-U4S1-ravi-CAL.md plans/hq/lane_wakeup/TestB/20261217-0525-resp.md plans/hq/lane_wakeup/TestB/20261217-0525.md plans/job_types/_later/PDF-SEG-IMAGE.md; do echo ==$f; grep -E '^(lifecycle|claimed_by|picked|review|decision|exit|lesson|findings|output):' $f | head -12; done; echo ==sessionlog; head -5 plans/hq/lane_wakeup/TestB/20261217-0525.session.log; grep -c RUN plans/hq/lane_wakeup/TestB/20261217-0525.session.log
+16:37:28 step 12 EXIT 0 9
+16:37:37 step 13 RUN cat plans/job_instances/PDF-SEG-IMAGE-U7S4-ravi-REG3/pages.json; echo ---; ls plans/job_instances/PDF-SEG-IMAGE-U7S4-ravi-REG3.files/ 2>/dev/null; cat plans/job_instances/PDF-SEG-IMAGE-U7S4-ravi-REG3.files/submit.md 2>/dev/null || cat plans/hq/inbox_ravi/PDF-SEG-IMAGE-U7S4-ravi-REG3-submit.md
+16:37:37 step 13 EXIT 0 axes (separate, never averaged): composition plate-owned (PDF-PANEL-IMAGE DONE P9-P12); arrangement/overlay pass as above vs approved composite (balloons top, l
+16:38:09 step 14 RUN python3 - <<'PY'
+import subprocess
+src=[('plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/draft.json','7b3c4a068c4239fbd0d6d104c97660fa119a6444'),('plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2/P5.png','a93f1ad5c76ecd5621b296c7beb8fb27b4a1ac6a'),('plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-ravi-REG2/P6.png','1a901d870b96f4372a0de7c7490b983e202ace5b'),('plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7.png','0ebd1245f3d6cf4365916eb0e6039d1a9bc855a3'),('plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-ravi-REG2/P8.png','c29acfafa75a736a5c18cc64b79d2e36f77a8a92'),('plans/context/units/unit-07/TRANSCRIPT_LOCKED.md','b7665d70ee2bad3d31558c253ffbe3f121569a40'),('plans/context/STANDARDS.draft.json','51d0bd7672cae558b47a8ee2b412b6fe8527f61f')]
+for p,s in src:
+ h=subprocess.check_output(['git','hash-object',p],text=True).strip(); print(p, h==s)
+PY
+16:38:09 step 14 EXIT 0 plans/context/STANDARDS.draft.json True
+16:38:58 step 15 RUN python3 - <<'PY'
+import json,hashlib,os
+dr=json.load(open('plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/draft.json'))
+imgs=['plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2/P5.png','plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-ravi-REG2/P6.png','plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7.png','plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-ravi-REG2/P8.png']
+provs=[i.replace('.png','.provenance.txt') for i in imgs]
+bold={'P5':['shared direction for house'],'P6':["don't vanish",'wood, for brick, for stone'],'P7':['boat map','smaller directions'],'P8':['one origin']}
+def sha(p): return hashlib.sha256(open(p,'rb').read()).hexdigest()
+pi=[]; balloons=[]; axis=[]
+for dp,im,pv in zip(dr['panels'],imgs,provs):
+ pi.append({'panel_id':dp['panel_id'],'image_file':im,'provenance_file':pv,'prompt_sha':sha(dp['prompt_file']),'image_sha':sha(im)})
+ for b,k in zip(dp['balloons'],bold[dp['panel_id']]):
+  assert k in b['text'],(dp['panel_id'],k)
+  balloons.append({'panel_id':dp['panel_id'],'lettering':b['text'].replace(k,'**'+k+'**',1)})
+ axis.append({'panel_id':dp['panel_id'],'labels':dp.get('axis_labels') or []})
+pages={'segment':'S3','panel_ids':['P5','P6','P7','P8'],'panel_count':4,'panel_images':pi,'silent_panel_ids':[],'pages':[{'panel_ids':['P5','P6','P7','P8'],'balloons':balloons,'axis_labels':axis}]}
+os.makedirs('plans/job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG4',exist_ok=True)
+os.makedirs('plans/job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG4.files',exist_ok=True)
+json.dump(pages,open('plans/job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG4/pages.json','w'),indent=1)
+ov='; '.join(f"{b['panel_id']} balloon sha256:{hashlib.sha256(b['lettering'].encode()).hexdigest()}" for b in balloons)
+note=f'''instance: PDF-SEG-IMAGE-U7S3-ravi-REG4
+result: SUBMITTED pages.json S3 P5-P8 one page panel_count 4, 6 balloons verbatim from draft with bold shared-direction-for-house/don't-vanish/wood-brick-stone/boat-map/smaller-directions/one-origin, silent [], axis_labels P5-P8 [] exactly as draft, panel_images prompt_sha/image_sha bound to prompt files, placed bytes and provenance lines
+overlay assets (registered, lettering in pages.json only, never baked into plates, no halo/background carried): {ov}
+arrangement: balloons in each plate's dark empty top zone (all four plates viewed; P5 houses+converging arrow centre-right, P6 three material arrow-roads diagonal with top-left void, P7 boats centre with icon chips, P8 boats left houses right origin centre), never covering subjects/arrows
+axes (separate, never averaged): composition plate-owned (finished PDF-PANEL-IMAGE runs P5-P8); arrangement/overlay pass as above vs approved composite (balloons top); aesthetic cohesion FAIL-risk for reviewer: mixed-side plates are four different render families - P5 photoreal miniature, P6 glossy game-3D arrow roads, P7 photoreal cinematic HUD icon chips, P8 flat comic illustration - one balloon style cannot unify them, plate layer not fixable by re-placing overlays
+'''
+open('plans/job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG4.files/submit.md','w').write(note)
+print('pages+submit written',len(balloons),'balloons')
+PY
+16:38:58 step 15 EXIT 0 pages+submit written 6 balloons
+16:39:07 step 16 RUN python3 - <<'PY'
+import yaml,subprocess,sys
+t=open('plans/job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG4.md').read()
+fm=yaml.safe_load(t.split('---')[1])
+ok=0
+for i,d in enumerate(fm['deliverables'],1):
+ p=subprocess.run(d['check'],shell=True,capture_output=True,text=True)
+ print(i,d['kind'],'exit',p.returncode,(p.stdout+p.stderr).strip()[:200])
+ ok+=p.returncode==0
+print(f'checks {ok}/{len(fm["deliverables"])}')
+sys.exit(0 if ok==len(fm['deliverables']) else 1)
+PY
+16:39:31 step 16 EXIT 0 checks 4/4
+16:39:43 step 17 RUN python3 plans/core/jobs/jobs.py --help 2>&1 | head -40; python3 plans/core/jobs/jobs.py seal --help 2>&1 | head -40
+16:39:43 step 17 EXIT 0   --no-commit      ENG-COMMIT: skip the auto-queued jobcommit (selftests only)
+16:39:50 step 18 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U7S3-ravi-REG4 --output plans/job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG4/pages.json
+16:39:51 step 18 EXIT 0 ENG-COMMIT QUEUED ENG-seal-16395187 3 file(s) 2026-12-17 16:39:51 QUEUED ENG-seal-16395187 catalog/done (rowless): engine seal: PDF-SEG-IMAGE-U7S3-ravi-REG4, pa
+16:40:26 step 19 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp production --concept C315 --what 'PDF-SEG-IMAGE/ASSEMBLE needs a plate-cohesion gate: mixed-side finished panels in four render families seal clean 4/4, lettering cannot unify them; style-family check at PANEL-IMAGE accept or SEG-IMAGE ready_when' --evidence 'Production 1635 PDF-SEG-IMAGE-U7S3-ravi-REG4 checks 4/4 sealed SUBMITTED; plates viewed P5 photoreal miniature, P6 glossy game-3D, P7 photoreal cinematic HUD chips, P8 flat comic; objective aspect was consistent balloon style on mixed-side panels'
+16:40:26 step 19 EXIT 0 A-457
+16:41:07 DECIDE bold keywords shared-direction/dont-vanish/wood-brick-stone/boat-map/smaller-directions/one-origin; cohesion fail-risk named in submit, plate layer not overlay-fixable
+16:41:08 step 20 RUN python3 - <<'PY'
+import re
+asks=open('/home/hatch/workspace/scratch/prod1635-asks.txt').read().strip().splitlines()
+rep=[re.search(r'(A-\d+)',a).group(1) for a in asks if 'REPEATED' in a]
+sid=open('/home/hatch/workspace/scratch/prod1635.sid').read().strip()
+head=f'''[WAKEUP · Production · STANDARD] 1635
+picked: PDF-SEG-IMAGE-U7S3-ravi-REG4 (PDF-SEG-IMAGE@v12)
+stamps: handoff-free; claimed 16:36 · submitted 16:39 · own 3.4 min · wall 6 min
+injected: instance(PDF-SEG-IMAGE-U7S3-ravi-REG4) · layer(worker) · history(5 lines, 6 files) · standards(transcript,visual) · skill(PDF-SEG-IMAGE@4b7a9d751534) · style(computer_space@c201dc1fcc0f) · type(PDF-SEG-IMAGE@v12)
+checks: 4/4 exit 0
+commit: queued TLDR-P1635
+output: pages.json plans/job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG4/pages.json segment S3 P5-P8 one page panel_count 4, 6 balloons verbatim bold shared-direction-for-house/dont-vanish/wood-brick-stone/boat-map/smaller-directions/one-origin, silent [], axis_labels P5-P8 [] exactly as draft, panel_images prompt/image shas bound to prompt files, placed bytes and provenance; submit plans/job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG4.files/submit.md with overlay panel_id/text shas; sealed SUBMITTED own 3.4, ENG-seal-16395187 queued, CLAIM-Production-1635 queued
+findings: F1 step8 lane_wake --run-kind production claimed run_kind test REG4 accept_output false, lane body says production never picks test (A-135 repeat), parallel claim while lane holds live PDF-SEG-IMAGE-U7S2-ravi-REG4 by Production-W101636 cap 2 [L:picker]; F2 step8 kill-scan undecided noema PDF-FRESH-CHECK-U10-noema-R14 + PDF-LEGIBILITY-U12-noema-R18 + PDF-LEGIBILITY-U13-noema-R19 past kill_at, owner side kills [L:picker]; F3 step9 objective says graduated PDF-SEG-IMAGE v12 vs front matter graduated_version 11, v12 post-star unproven (A-450 repeat) [L:mint]; F4 step15 plates viewed four render families P5 photoreal miniature P6 glossy game-3D P7 photoreal cinematic HUD chips P8 flat comic, checks 4/4, balloon style consistent but cohesion fail-risk, new ask A-457 [L:body]
+session: RUN 21 · DECIDE 1 · UNCLEAR 0 · BLOCKED 0 · SKIP 0
+worker_session: {sid}
+history_read: PDF-SEG-IMAGE-U7S4-ravi-REG3.md + TestB 20261217-0525.md/-resp.md/.session.log (passed REG3 shape, photoreal plates F3) — copied pages/submit/overlay-sha shape, named cohesion explicitly; PDF-SEG-IMAGE-U4S1-ravi-CAL.md (passed, axis_labels bound, silent none) — axis_labels [] all panels exactly as draft, silent []; _later/PDF-SEG-IMAGE.md — no parked line applied; skill pinned 4b7a9d75 injected, not skill-less like rejected U7S1-R1
+actions:
+1. Review the output against its input and type (OPS-LANE-RESPOND step 2), decide, and take the step-4 exit: PASS → capture the lesson (lesson: line, skill line in the same commit when ≥9 craft); FAIL → REJECTED with diagnosis:. Sample P5-P8 balloons/silent/axis against draft, judge three axes separately, especially aesthetic cohesion F4; this is a regression test round, own-side stamp IN_REVIEW, not production DONE.
+2. Route F1 (A-135 repeat + parallel live claim), F2 owner-side, F3 (A-450 repeat), F4/A-457; verify queued CLAIM-Production-1635, ENG-seal-16395187 and TLDR-P1635 landed in fresh git; post end-of-run + HQ pointer (agent only).
+🔍 lens: communication — last three Production resps 1610/1619/1627 carry exit pass + lesson none with findings routed, prev wake 1627 paired, no new resp-debt this wake; 1547 resp exit none remains the A-298 class
+⚠️ main left {','.join(rep)} open (🔴 REPEATED ≥2 runs)
+'''
+tail='🎯 A-457 WORKER · PDF-SEG-IMAGE/ASSEMBLE plate-cohesion gate: mixed-side finished panels in four render families seal clean 4/4, lettering cannot unify them · evidence Production 1635 REG4 P5 photoreal/P6 glossy/P7 cinematic-HUD/P8 comic checks 4/4 · flaw: production\n'
+open('plans/hq/lane_wakeup/Production/20261217-1635.md','w').write(head+'\n'.join(asks)+'\n'+tail)
+print('tldr written',len(asks),'asks',len(rep),'repeated')
+PY
+16:41:08 step 20 EXIT 0 tldr written 65 asks 64 repeated
+16:41:19 step 21 RUN python3 plans/context/jobcommit.py TLDR-P1635 'Production 1635 PDF-SEG-IMAGE-U7S3-ravi-REG4 pages+submit+TLDR' --files plans/job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG4.md plans/job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG4/pages.json plans/job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG4.files/submit.md plans/hq/lane_wakeup/Production/20261217-1635.md plans/hq/lane_wakeup/Production/20261217-1635.session.log plans/hq/asks.jsonl --author ravi
+16:41:21 step 21 EXIT 0 2026-12-17 16:41:21 QUEUED TLDR-P1635 catalog/done (rowless): Production 1635 PDF-SEG-IMAGE-U7S3-ravi-REG4 pages+submit+TLDR (6 files, depth 31)

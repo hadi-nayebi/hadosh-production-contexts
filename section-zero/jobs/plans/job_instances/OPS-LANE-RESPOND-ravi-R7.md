@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R7
 type_version: 15
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R7 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Context R4 wakeup report (Ravi primary lane, near-empty queue pick), never responded to (report plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md,
   produced by OPS-LANE-WAKEUP-ravi-R4); response judged against git. Same report both sides. Minted per Hadi 2026-12-17 12:48/13:06 100-job order.'
@@ -149,8 +149,18 @@ history:
 - 2026-12-17T21:31:52+00:00 CLAIMABLE->CLAIMED by Context-1631
 - 2026-12-17T21:38:48+00:00 CLAIMED->RUNNING
 - 2026-12-17T21:38:48+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R7-resp.md
+- 2026-12-17T21:46:36+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 kill_at: '2026-12-17T21:51:52+00:00'
 seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R7-resp.md
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 2/2 pins 4/4, team+HQ posted, SUBMITTED
+  at: '2026-12-17T21:46:36+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T21:46:36+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

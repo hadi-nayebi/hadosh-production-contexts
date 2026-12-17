@@ -1,0 +1,176 @@
+[
+ {
+  "job_id": "TLDR-P1635",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1635.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 112,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1635 PDF-SEG-IMAGE-U7S3-ravi-REG4 pages+submit+TLDR",
+  "enqueued_at": 1797543681.850761
+ },
+ {
+  "job_id": "TLDR-B1635",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1635.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1635 PDF-SEG-DRAFT-U10S3-ravi-REG5 submitted",
+  "enqueued_at": 1797543796.6789088
+ },
+ {
+  "job_id": "C173-W9-CAL2",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1991.lock",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P2-ravi-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P3-ravi-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P4-ravi-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P1-noema-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-noema-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P3-noema-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P4-ravi-CAL2.md",
+   "job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2.md",
+   "job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2.md"
+  ],
+  "deletes": [],
+  "lines_added": 4920,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C173 calibration W9: non-maker SCORE SEG-DRAFT noema v18 85 PASS + 18 CAL2 instances current-version critique pass1 + fills rowless class, holds stay r-1991",
+  "enqueued_at": 1797543828.6717372
+ },
+ {
+  "job_id": "TLDR-1636",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1635-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1635 accept",
+  "enqueued_at": 1797543918.099013
+ },
+ {
+  "job_id": "MINTOPS-1645",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R12.md",
+   "job_instances/OPS-LANE-RESPOND-noema-R13.md",
+   "job_instances/OPS-LANE-RESPOND-ravi-R12.md",
+   "job_instances/OPS-LANE-RESPOND-ravi-R13.md",
+   "job_instances/OPS-LANE-WAKEUP-noema-R8.md",
+   "job_instances/OPS-LANE-WAKEUP-noema-R9.md",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R8.md",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R9.md"
+  ],
+  "deletes": [],
+  "lines_added": 1502,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint OPS-LANE-WAKEUP R8+R9 and OPS-LANE-RESPOND R12+R13 test pairs (ravi+noema, minted_by ravi, critique pass1 ravi clean, pass2 Noema owed)",
+  "enqueued_at": 1797543928.594628
+ },
+ {
+  "job_id": "TLDR-1640a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1992.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1640: Noema note r-1992 picking stop, asks, hourly rates",
+  "enqueued_at": 1797543946.8504562
+ },
+ {
+  "job_id": "TLDR-1631b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1631-resp.md",
+   "hq/lane_wakeup/Context/20261217-1631-resp.session.log",
+   "hq/lane_wakeup/Context/20261217-1631.session.log",
+   "job_instances/OPS-LANE-RESPOND-ravi-R7.md",
+   "job_types/_later/OPS-LANE-RESPOND.md"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1631 resp + RESPOND R7 IN_REVIEW",
+  "enqueued_at": 1797544009.1788704
+ },
+ {
+  "job_id": "GAPS-1636a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1993.lock",
+   "hq/inbox_ravi/r-1993.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C110/C116 PENDING/RUNNING gate row 28 (jobs.py local, A-462 lands); r-1993",
+  "enqueued_at": 1797544038.2019832
+ },
+ {
+  "job_id": "SWEEP-1649",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1994.md",
+   "hq/team_ravi/context-20261217-1646__context__1646.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
