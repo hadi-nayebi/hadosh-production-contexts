@@ -728,7 +728,11 @@ def mint_on_empty(side, instances, mint_fn=None, grads=None, holds=None, stars=N
     for a builder (test) lane, mint ONE usable queued fill for this lane's side
     before the review fallback / picked-none; the claim that follows copy-mints
     the pair and tops depth up via mint_on_claim. Same guards as mint_on_claim's
-    queue section: test kind only, fill side == id side == lane side, not already
+    queue section: test fills side == id side == lane side; production reservoir
+    fills (Hadi 2026-12-17 01:46 mint-all, n-2392: 40 pool fills had NO consumer --
+    mint-on-claim/on-empty both refused production, so the reservoir could never
+    drain) mint only when the type is graduated, not production-held, side pool,
+    lane fits and the landed-tree gate passes. Not already
     minted (stale entry dropped), never a graduated or production-held type, and
     never a new round past the graduation cap (stars + distinct rounds in flight
     < 5; completing an in-flight round's pair adds no round, so it may mint at
@@ -756,10 +760,37 @@ def mint_on_empty(side, instances, mint_fn=None, grads=None, holds=None, stars=N
         while i < len(queue):
             entry = queue[i] or {}; fill = entry.get("fill") or {}
             tid = entry.get("type"); fiid = fill.get("instance_id"); fgot = round_of(fiid)
+            if (fill.get("run_kind") or "test") == "production":
+                # reservoir production fill: pool side, graduated + unheld only
+                if not tid or fill.get("side") != "pool":
+                    i += 1; continue
+                if fiid in existing:
+                    logs.append(f"queue {fiid}: already minted — entry dropped"); queue.pop(i); changed = True; continue
+                if tid not in grads:
+                    logs.append(f"queue {fiid}: {tid} not graduated: production reservoir fill left"); i += 1; continue
+                if production_holds.BROKEN in holds or tid in holds:
+                    logs.append(f"queue {fiid}: {tid} under production hold: mint nothing for a held type; entry left"); i += 1; continue
+                if lane_names is not None:
+                    try: tl = type_lanes_fn(tid)
+                    except BaseException as e:
+                        logs.append(f"queue {fiid}: {tid} lanes unreadable ({str(e).splitlines()[0] if str(e) else e}); entry left"); i += 1; continue
+                    if not (tl & set(lane_names)):
+                        logs.append(f"queue {fiid}: {tid} lanes {sorted(x for x in tl if x)} do not fit this lane {sorted(lane_names)}; entry left"); i += 1; continue
+                if on_disk or gate_fn is not None:
+                    gerrs = queue_gate_errs(entry, gate_fn)
+                    if gerrs:
+                        logs.append(f"queue {fiid}: mint_queue gate REFUSED -- " + "; ".join(gerrs) + "; entry left, mint nothing")
+                        i += 1; continue
+                try:
+                    mint_fn(tid, dict(fill))
+                except BaseException as e:
+                    logs.append(f"mint {fiid} failed ({str(e).splitlines()[0] if str(e) else e}); entry left at queue head")
+                    break
+                queue.pop(i); changed = True; minted.append(fiid)
+                logs.append(f"minted {fiid} from mint_queue (mint-on-empty production reservoir: graduated {tid}, pool)")
+                break
             if not tid or not fgot or fgot[0] != side:
                 i += 1; continue   # other side's fill: that side's empty lane mints it
-            if (fill.get("run_kind") or "test") != "test":
-                logs.append(f"queue {fiid}: run_kind {fill.get('run_kind')} — mint-on-empty never mints production; entry left"); i += 1; continue
             if fill.get("side") != fgot[0]:
                 logs.append(f"queue {fiid}: side {fill.get('side')!r} != id side {fgot[0]}; entry left"); i += 1; continue
             if fiid in existing:
@@ -1271,6 +1302,23 @@ def selftest():
                                     queue=[Q("T-U2-ravi-R2"), Q("T-U2-noema-R2")], type_version=3,
                                     gate_fn=lambda e: ["stale pin for plans/registry.json (planted)"])
     assert minted == [] and sum("gate REFUSED" in l for l in logs) == 2, (minted, logs); ok += 1  # 56g mint-on-claim: every gate-refused fill left, nothing minted
+    # 56h-j production reservoir consumer (n-2392 gap): pool production fill mints
+    # only graduated+unheld; held/ungraduated production fills never mint
+    def QP(iid): return {"type": "T", "fill": {"instance_id": iid, "side": "pool",
+                                               "run_kind": "production", "objective": "o",
+                                               "source": [{"path": "s.md"}],
+                                               "target_files": [f"plans/job_instances/{iid}.md"]}}
+    minted, logs, _qc = mint_on_empty("ravi", [], mint_fn=lambda t, f: f["instance_id"], grads={"T": "3"},
+                                      holds={}, stars={"T": 5}, queue=[QP("T-U7-pool-PROD")],
+                                      lane_names={"builder"}, type_lanes_fn=_tl)
+    assert minted == ["T-U7-pool-PROD"] and _qc, (minted, logs); ok += 1  # 56h graduated pool production reservoir fill mints on empty
+    minted, logs, _ = mint_on_empty("ravi", [], mint_fn=boom, grads={"T": "3"},
+                                    holds={"T": {"reason": "calibration"}}, stars={"T": 5},
+                                    queue=[QP("T-U7-pool-PROD")], lane_names={"builder"}, type_lanes_fn=_tl)
+    assert minted == [] and any("production hold" in l for l in logs); ok += 1  # 56i held production reservoir fill never mints
+    minted, logs, _ = mint_on_empty("ravi", [], mint_fn=boom, grads={}, holds={}, stars={},
+                                    queue=[QP("T-U7-pool-PROD")], lane_names={"builder"}, type_lanes_fn=_tl)
+    assert minted == [] and any("not graduated" in l for l in logs); ok += 1  # 56j ungraduated production reservoir fill never mints
     import tempfile as _tf
     _lp = os.path.join(_tf.mkdtemp(), "ledger.jsonl")
     record_claim("T-U1-ravi-R1", "Context-1441", path=_lp, now=1000.0)
