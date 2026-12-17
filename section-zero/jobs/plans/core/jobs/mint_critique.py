@@ -672,6 +672,27 @@ def audit(iid, fm, cache, tv):
         if not _pos_int23(fm.get("priority")):
             f.append(("C23", f"priority {fm.get('priority')!r} is missing/not a positive allocation rank (picker sorts by it)",
                       "stamp priority to the intended rank, both copies"))
+    # C24 every deliverable carries a proof check (queueR412): the type
+    # contract is deliverables each with a proof `check` command (no check
+    # = defect), and the done-check runs those commands — but audit never
+    # read `deliverables`, so an open test round with deliverables empty/
+    # missing, or a deliverable with no/blank check, audited [] clean on
+    # pristine code, all four shapes planted [c24-deliverable-check-blind].
+    # A round with nothing checkable can seal on the maker's word alone,
+    # which is exactly what the proof-check contract exists to refuse.
+    # Sampled live instances carry deliverables with check commands.
+    # Production exempt like C14/C16-C23.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        _delivs = fm.get("deliverables")
+        if not isinstance(_delivs, list) or not _delivs:
+            f.append(("C24", "open test round has empty/missing deliverables (nothing proof-checked to seal)",
+                      "stamp deliverables with proof check commands, both copies"))
+        else:
+            for _dv in _delivs:
+                _chk = str(_dv.get("check") or "").strip() if isinstance(_dv, dict) else ""
+                if not _chk:
+                    f.append(("C24", f"deliverable {_dv!r} carries no proof check command",
+                              "add a check command to every deliverable, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1087,6 +1108,26 @@ def selftest():
     chk("C23 bool priority flagged", _c23({"priority": True}))
     chk("C23 production missing priority clean",
         not _c23({"run_kind": "production"}))
+    # C24 plants: deliverables present, each with a proof check (queueR412)
+    def _c24(mut):
+        return any(c == "C24" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17, **mut),
+                   {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    _dv = [{"kind": "gate", "path": "plans/job_instances/PDF-FRESH-CHECK-U6-noema-R10.md",
+            "check": "python3 plans/core/jobs/pdf_fresh_check.py blind x"}]
+    chk("C24 deliverable with check clean", not _c24({"deliverables": _dv}))
+    chk("C24 missing deliverables flagged", _c24({}))
+    chk("C24 empty deliverables flagged", _c24({"deliverables": []}))
+    chk("C24 deliverable no check flagged",
+        _c24({"deliverables": [{"kind": "file", "path": "x.md"}]}))
+    chk("C24 deliverable blank check flagged",
+        _c24({"deliverables": [{"kind": "file", "path": "x.md", "check": "  "}]}))
+    chk("C24 second deliverable unchecked flagged",
+        _c24({"deliverables": _dv + [{"kind": "file", "path": "y.md"}]}))
+    chk("C24 production missing deliverables clean",
+        not _c24({"run_kind": "production"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
