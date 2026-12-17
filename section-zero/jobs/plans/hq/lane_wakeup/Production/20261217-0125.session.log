@@ -1,0 +1,15 @@
+session_id: prod-20261217-0125-worker
+01:25:26 step 1 RUN read OPS-LANE-WAKEUP v14 + plans AGENTS
+01:25:26 step 1 EXIT 0 type v14 read
+01:25:45 step 2 RUN git fetch + asks seen/open/lens
+01:25:54 step 2 EXIT 0 fetch c59dcf5d gc/shallow warnings A-122; asks open 20 lens truth
+01:25:54 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0125 --side ravi --run-kind production --claim
+01:27:05 step 4 EXIT 0 claimed PDF-SEG-CONTEXT-U12S4-noema-REG3 other-side 45m; history+instance+S3/S4 read; standards pin drift adc2efa6 vs 443b3db7
+01:27:05 step 5 RUN write context_pack + submit note
+01:27:28 step 5 EXIT 0 pack+note written
+01:27:28 step 6 RUN deliverable checks verbatim
+01:27:28 step 6 EXIT 0 check1 PASS check2 PASS 2/2
+01:27:28 step 7 RUN jobs.py seal PDF-SEG-CONTEXT-U12S4-noema-REG3 --output context_pack
+01:27:56 step 7 EXIT 0 sealed SUBMITTED ENG-seal-01272875 queued
+DECIDE other-side test: pack written independently, same-input ravi pack not read
+01:27:56 step 8 RUN jobcommit TLDR-P0125

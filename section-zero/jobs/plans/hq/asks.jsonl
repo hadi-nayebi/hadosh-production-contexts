@@ -1126,3 +1126,8 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T06:26:00Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T06:28:00Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T06:28:00Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T06:28:49Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T06:28:53Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T06:28:59Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T06:28:59Z"}
+{"ev": "add", "id": "A-198", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "OPS-LANE-RESPOND gate must refuse exit: none and decision blocked beside lifecycle SUBMITTED; TestB 0021 resp blocked/escalated with exit none left R2 SUBMITTED until deadline fallback", "evidence": "Context 0127 review OPS-LANE-WAKEUP-ravi-R2: TestB 0021-resp decision blocked flow escalated exit none, instance SUBMITTED claimed_by TestB-0021, checks rerun 1/2 check2 type fault A-158", "concept": "C425", "ts": "2026-12-17T06:29:01Z"}
