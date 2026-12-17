@@ -1,0 +1,11 @@
+session_id: fwd0854-ddd5f6599b4e442a82d9e7c1b51db4e2
+RUN read skill multi_agent_video_studio + github-actions connector exit 0
+RUN sync fresh head 5cbe8d2ab185c74bbcd3f5d64e7f72638d1ab517, 38858 tree entries truncated False, sync set present at head, OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12, lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN diff-first targeted fetch 17 priority blobs + 1 anchor PDF under fetch_gate exit 0; previous 20261217-0848 resp present, 0842 resp present, debt TEST R2/R4 + lane_tldr xreview x3 exit 0
+RUN lane_wake.py --lane Forward --worker Forward-0854 --side noema --claim exit 0 REVIEW PDF-LEGIBILITY-U2-noema-CAL8 fallback reassigned
+RUN deliverable blobs vs head tree 20/20 byte-identical, anchor pdf sha256 matches pin exit 0
+RUN jobs.py run-checks PDF-LEGIBILITY-U2-noema-CAL8 --live exit 0 CHECKS GREEN 6/6; pinned run-checks exit 0 CHECKS GREEN 6/6
+RUN sample 5 claims + visual render-03 exit 0, 0 wrong
+DECIDE verdict evidence YES for responder fallback stamp once; worker stamps nothing
+DECIDE resp-debt escalation-only per v15, pick not blocked
+SKIP mint/claim/team/HQ/inbox/dashboard/voice/self-review (worker layer)
