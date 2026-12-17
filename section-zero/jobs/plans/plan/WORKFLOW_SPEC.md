@@ -420,3 +420,25 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: 13:36-13:44 API pusher burst-blocked 13:19, 0 Ravi pushes for 25 min while Noema landed by git push; "if it didn't find every way, it's sabotage"
   - where: pusher/landing path; worker instructions
   - prove: `commits land by git push while API blocked; no worker instruction bans GitHub wholesale on an API block`
+
+## STAR FARMING NOW / LANDING SOLVED / REPORT QUALITY / CONTINUOUS PIPELINE (13:49-14:18)
+- **R-90** Approved minted jobs feed star farming now: process changes so minted jobs are approved and start the star-farming phase immediately, not promised
+  - Hadi: "When the fuck are you changing your process? I want all these minted jobs to be approved to be starting to feed our star farming activity. We want to start that phase right the fuck now" 13:49 (r-1929)
+  - where: mint approval gate; job_instances CLAIMABLE pool; star ledger
+  - prove: `approved minted jobs CLAIMABLE in fresh git and picked/reviewed/starred counts rising; no approval backlog with zero pickups`
+- **R-91** GitHub landing solved structurally: token/credential route tested live before it is proposed to Hadi; a full batch lands with at most one approve card; push problems do not recur
+  - Hadi: "Why this much into the project we are still dealing with the GitHub pushes... you haven't been able to change your behavior so that this doesn't happen" 13:55 (r-1932); token given again 13:56 (r-1933); "You gave me a solution and now you are telling me that's not the solution" 14:02 (r-1937); "I updated the token... I didn't still receive any approve card for a full batch of GitHub push. Give me stat on minting jobs for star farming" 14:07 (r-1939)
+  - where: pusher/landing path; credential setup; worker instructions
+  - prove: `credential route proven by a live test push before proposing; batches land in fresh git minutes after minting; landing queue near zero and stays there`
+- **R-92** Wakeup report quality: judge what Hadi understands from a report; a side-quest worker investigates and improves the wakeup job instruction alongside main work; main returns to minting/approving and gives the final stat
+  - Hadi: "What do you think about the quality of this report? What am I understanding from this, is this any useful form of report? ... Launch a worker on this and have it investigate and improve this jobs instruction alongside all the other jobs... get back to your main job of minting jobs and approving jobs and give me a final stat" 14:04 (r-1938)
+  - where: wakeup cron bodies/instructions; side-quest worker; report gate
+  - prove: `side-quest findings landed as a changed wakeup instruction in git with a planted report check; reports state what Hadi can decide from them`
+- **R-93** Continuous mint-approve-release: never stop minting production + testing/graduating PDF jobs, approving them and making them ready; wakeup gates open for side-chat pickup and review; work accumulates at the lead approve/star bottleneck
+  - Hadi: "Continue minting the new jobs for production and for testing and graduating PDF jobs and start the wake up jobs for them to be picked up... accumulating in the next bottleneck where you have to go and approve them and provide them stars... you don't stop minting jobs" 14:15 (r-1941)
+  - where: mint/approve batches; lane wakeup picker; PIPELINE funnel
+  - prove: `CLAIMABLE-ahead >0 both sides sustained in fresh git; pickups and side-chat reviews rising; awaiting-approve/star queue is the visible bottleneck, not an empty reservoir`
+- **R-94** 80% capacity with all lanes worked, explained: main states exactly how it is supervising and moving the project forward, measured against the 80% line
+  - Hadi: "Are you working at 80% capacity with all the lanes being worked on, explain to me exactly how you are working right now, how we are supervising, how we are moving this project forward" 14:18 (r-1942)
+  - where: dashboard active-time line; lane wakeup logs; sprint strategy
+  - prove: `measured active share per lane from run logs at/near 80% with every lane picking real work; supervision explanation matches the numbers`

@@ -252,6 +252,12 @@ critique:
   verdict: clean
   note: 'second-pass cross-side audit clean (same mint stream, disclosed)'
   side: ravi
+- pass: 3
+  by: Ravi-MINTLOOP-D
+  at: '2026-12-17T19:50:47+00:00'
+  verdict: flagged
+  note: 'remint on PDF-ASSEMBLE-U12-ravi-REG5: pinned PDF-ASSEMBLE-U12-noema-R1/unit-12.pdf (sha256 7943703b) uses Helvetica + Helvetica-Bold per pdffonts; banned default sans; not V44 PatrickHand (Ravi-MINTLOOP-D 14:5x)'
+  side: ravi
 history:
 - 2026-12-17T19:06:42.385360+00:00 PLANNED->PENDING minted
 - 2026-12-17T19:06:42.385360+00:00 PENDING->CLAIMABLE inputs ready

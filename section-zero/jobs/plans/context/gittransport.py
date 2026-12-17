@@ -73,6 +73,12 @@ class GitAPI:
         # 110 MB tmp_pack in 180 s without finishing; 900 s = 5x that partial download.
         self.seed_timeout, self.cache_ttl, self.fail_backoff = seed_timeout, cache_ttl, fail_backoff
         self.n = 0              # REST calls (what the rate pool sees) -- pusher summary reads .n
+        # PUSHFIX-1429: GET blobs are served from local git objects (cat-file) after an
+        # anonymous fetch: 0 REST calls. branchsync's per-cycle blob budget must cap only
+        # REST fallbacks (object missing locally), never local reads -- capping local reads
+        # at 30/cycle refused every cycle while Noema pushed ~10 blobs/min (queue 154).
+        self.local_blob_free = True
+        self.rest_blob_gets = 0  # GET blobs that fell back to REST (what the pool sees)
         self.git_ops = {'fetch': 0, 'push': 0, 'ls-remote': 0, 'local': 0}
         self.st = getattr(rest, 'st', None)
         self._fetch_ok_at, self._fetch_head = 0.0, None     # success cache (cache_ttl s)
@@ -190,6 +196,7 @@ class GitAPI:
         return self.has(sha)
 
     def _rest(self, method, path, body=None):
+        if method == 'GET' and '/git/blobs/' in path: self.rest_blob_gets += 1
         if self.rest is None: return 404, {'message': 'not found locally'}
         code, res = self.rest(method, path, body); self.n = getattr(self.rest, 'n', self.n + 1)
         return code, res

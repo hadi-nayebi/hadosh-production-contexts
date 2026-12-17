@@ -1687,7 +1687,9 @@ def cycle(dry=False):
             # jobs/ctx/*.md + context/B041-B076.md flips from the SAME tree map + blob cache.
             # Skip = queued + branchsync push/conflict paths, so merges are never overwritten.
             npull = pull_noema_rows(rem, remaining, lambda s: cache_get(api, s),
-                                    skip=queued_rels | queued_deletes | sy['push'] | sy['skip'])
+                                    skip=queued_rels | queued_deletes | sy['push'] | sy['skip'],
+                                    # PUSHFIX-1429: local-object blob reads cost 0 pool; cap only REST
+                                    max_blobs=100000 if getattr(api, 'local_blob_free', False) else NOEMA_PULL_MAX_BLOBS)
             if npull['refused']:
                 notes.append(f"noema-pull refused remaining {remaining} <= {NOEMA_PULL_FLOOR}")
             elif npull['pulled'] or npull['created'] or npull['deferred']:

@@ -216,6 +216,7 @@ hadi_exception: 'Hadi 2026-12-17 12:35-12:42 EST main chat: mint ALL star-farmin
   23:38-23:50 mint-all and D67 reservoir'
 minted_by: ravi
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
+skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 accept_output: false
 hadi_verdict: false
 held_minutes: 0

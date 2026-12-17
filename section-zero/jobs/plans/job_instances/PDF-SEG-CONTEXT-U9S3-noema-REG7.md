@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S3-noema-REG7
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round 7 (graduated PDF-SEG-CONTEXT re-tested; test, no star, accept_output false, FAIL reopens type). Input: unit-09 S3 from DONE PDF-SEGMENT-U9-ravi-R6 (the segmentation ASSEMBLE
   U9 REG5 consumed), a mid-unit segment of a unit never used in SEG-CONTEXT regression (earlier U7S1, U10S1, U12S2, U12S4, U14S2). Objective: continuity carry-in from S2; compare against PDF-SEG-CONTEXT-U9S3-ravi-PROD.
@@ -135,7 +135,8 @@ critique:
   by: ravi-critiqueB-1310
   at: '2026-12-17T18:11:14+00:00'
   verdict: fixed
-  note: 'pass1 critique B: input PDF-SEGMENT-U9-ravi-R6 segments.json S3 same both sides, input_sha unchanged, aspect continuity carry-in from S2 distinct from prior REG rounds (U7S1/U10S1/U12S2/U12S4/U14S2); fixed C43+C54 in place, audit clean'
+  note: 'pass1 critique B: input PDF-SEGMENT-U9-ravi-R6 segments.json S3 same both sides, input_sha unchanged, aspect continuity carry-in from S2 distinct from prior REG rounds (U7S1/U10S1/U12S2/U12S4/U14S2);
+    fixed C43+C54 in place, audit clean'
   side: ravi
   fixes:
   - C43 maker_run stamped '' (string)
@@ -148,8 +149,10 @@ critique:
   side: noema
 history:
 - 2026-12-17T18:03:59+00:00 PLANNED->PENDING minted
+- 2026-12-17T19:41:53+00:00 PENDING->CLAIMABLE inputs ready
 maker_run: ''
 transcript_sha: 42e208e4dfe4cb3d7ae4aa3781bd279801fdae14d55d09937664f2fc4a7d07e1
+kill_at: ''
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

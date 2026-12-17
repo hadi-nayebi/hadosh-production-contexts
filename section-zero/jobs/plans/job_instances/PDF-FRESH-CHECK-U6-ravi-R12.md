@@ -158,6 +158,10 @@ chain_makers:
 - TestB-0634
 - Context-0635
 - TestB-0638
+- Context-1126
+- Execute-0335
+- Production-1156
+- TestB-0044
 input_space: unit-06 whole-unit PDF 430976d4821a (first FRESH-CHECK on unit-06)
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 same_input_reason: 'MINTCRIT pass2 remint on the same input: the earlier copy carried a wrong value inside its deliverable checks (clone_mint flaw, fixed); same input both sides'

@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U14-ravi-R19
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY test round 19 unit-14 at v16, ravi side: judge the unit-14 assembled PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf (sha256 bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2,
   real owed production input, this pdf_sha never legibility-judged; U14 R3 judged the older R3 assembly); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json
@@ -154,10 +154,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Production-1435
+claimed_at: '2026-12-17T19:42:28+00:00'
+done_at: '2026-12-17T19:49:05+00:00'
+own_minutes: 6.6
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -233,7 +233,15 @@ critique:
 history:
 - 2026-12-17T18:04:39+00:00 PLANNED->PENDING minted
 - 2026-12-17T18:05:37+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T19:42:28+00:00 CLAIMABLE->CLAIMED by Production-1435
+- 2026-12-17T19:49:05+00:00 CLAIMED->RUNNING
+- 2026-12-17T19:49:05+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U14-ravi-R19/checklist.json
+kill_at: '2026-12-17T20:02:28+00:00'
+skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
+skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
+style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-LEGIBILITY-U14-ravi-R19/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

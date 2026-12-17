@@ -82,11 +82,11 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U12-ravi-R38
 type_version: 12
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: HELD
+held_on: 'DUP of PDF-FRESH-CHECK-U12-ravi-R22: same PDF sha a3ccfc77 and same aspect ''keyword recall without transcript''; invalidate (or remint with a distinct aspect)'
 objective: 'PDF-FRESH-CHECK v11 round 22, real owed work: unit-12 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf (sha256 a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd)
-  independently score against transcript/visual/structure standards. Same input both sides. Aspect: keyword recall without transcript. Test output not accepted into production (accept_output false). Minted all-at-once per Hadi 2026-12-17 12:51 EST
-  star-farming order.'
+  independently score against transcript/visual/structure standards. Same input both sides. Aspect: keyword recall without transcript. Test output not accepted into production (accept_output false). Minted
+  all-at-once per Hadi 2026-12-17 12:51 EST star-farming order.'
 source:
 - plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf @a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd
 - plans/context/units/unit-12/TRANSCRIPT_LOCKED.md @fb4caa91ae928d9f53b0ed5c1dfa3bb1e181715b3a3f68b041fa998b28f4aadd
@@ -112,7 +112,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T19:50:47+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -151,13 +151,15 @@ critique:
   by: next1350-p2
   at: '2026-12-17T18:44:00+00:00'
   verdict: clean
-  note: 'second-pass cross-side audit clean (same mint stream, disclosed)'
+  note: second-pass cross-side audit clean (same mint stream, disclosed)
   side: noema
 minted_by: ravi
 history:
 - 2026-12-17T18:44:00+00:00 PLANNED->PENDING minted
 - 2026-12-17T18:44:00+00:00 PENDING->CLAIMABLE inputs ready
+- '2026-12-17T19:50:47+00:00 CLAIMABLE->HELD DUP of PDF-FRESH-CHECK-U12-ravi-R22: same PDF sha a3ccfc77 and same aspect ''keyword recall without transcript''; invalidate (or remint with a distinct aspect)'
 kill_at: ''
+held_count: 1
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

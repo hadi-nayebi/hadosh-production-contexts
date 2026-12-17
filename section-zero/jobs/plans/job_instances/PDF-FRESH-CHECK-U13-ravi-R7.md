@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U13-ravi-R7
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 7, real owed work: unit-13 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-ravi-R6/unit-13.pdf (sha256 15b6a7d802a55951e5efc62efaa7f45ab3e9ea48f203a41189abc18997bd3a32)
   has no fresh check yet (its production fresh check PDF-FRESH-CHECK-U13-pool-PROD is HELD until this type graduates) and needs one before pdfscore can score unit-13 toward the 80 gate; independently score
@@ -111,8 +111,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB.sf5-1436
+claimed_at: '2026-12-17T19:42:28+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -161,7 +161,11 @@ minted_by: ravi
 history:
 - 2026-12-17T18:01:38+00:00 PLANNED->PENDING minted
 - 2026-12-17T18:01:55+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T19:42:28+00:00 CLAIMABLE->CLAIMED by TestB.sf5-1436
+kill_at: '2026-12-17T20:02:28+00:00'
+skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
+skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

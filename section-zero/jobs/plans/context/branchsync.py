@@ -218,15 +218,25 @@ def snapshot_api(head, rem, api, in_scope=lambda rel: True, budget=None):
     # while queue 381->616, 0 landing, because the gap could never shrink below
     # the limit without fetching. The budget chunking below is the real guard:
     # fetch budget/cycle, cache persists, refuse the cycle, next cycle continues.
-    for s in need[:budget]:
+    # PUSHFIX-1429: budget caps REST blob GETs (shared pool). An api serving blobs from
+    # local git objects (hybrid transport, anonymous fetch) costs 0 pool per read, so its
+    # reads are uncapped; only its REST fallbacks count against the budget. Capping local
+    # reads at 30/cycle made the gap unclosable whenever it exceeded ~30 + one minute of
+    # Noema pushes: 208->110 needed over 4 refused cycles, queue 154, 0 landed.
+    free_local = bool(getattr(api, 'local_blob_free', False))
+    LAST['free_local'] = free_local
+    for s in need if free_local else need[:budget]:
         code, b = api('GET', REPO + '/git/blobs/' + s); LAST['calls'] += 1
+        if free_local and getattr(api, 'rest_blob_gets', 0) > budget:
+            raise SnapBehind(f'{len(need)} remote blobs needed, REST fallback budget {budget}/cycle '
+                             f'exceeded; cycle refused, rest next cycle')
         if code >= 500: raise _ApiDown(f'blob GET {code}')
         if code != 200 or not isinstance(b, dict) or 'content' not in b:
             raise SnapBehind(f'remote blob {s[:10]} unreadable ({code}); cycle refused')
         d = base64.b64decode(b['content'])
         if blob_sha(d) != s: raise SnapBehind(f'remote blob {s[:10]} content does not match its sha; cycle refused')
         cache_put(d); LAST['fetched'] += 1
-    if len(need) > budget:
+    if not free_local and len(need) > budget:
         raise SnapBehind(f'{len(need)} remote blobs needed, fetched {LAST["fetched"]} (budget {budget}/cycle); '
                          f'cycle refused, rest next cycle')
     open(SNAP, 'w').write(head)
@@ -667,8 +677,36 @@ def selftest_fetch_gate():
     except SnapBehind as e:
         ok2 = (len(calls) == 2 and 'fetched 2' in str(e)
                and all(cache_has(c.rsplit('/', 1)[1]) for c in calls))
-    ok = ok1 and ok2
-    print('branchsync fetch-gate selftest', 'PASS 2/2' if ok else f'FAIL ok1={ok1} ok2={ok2}')
+    # PUSHFIX-1429 plants: local-object reads are free (50 needed, budget 2, all fetched,
+    # no refusal); REST fallbacks still cap (refuse once fallbacks pass the budget).
+    tag2 = uuid.uuid4().hex
+    bodies2 = {blob_sha(f'pushfix-plant-{tag2}-{i}'.encode()): f'pushfix-plant-{tag2}-{i}'.encode()
+               for i in range(50)}
+    rem_free = {PRE + f'pushfix-plant-{tag2}-{i}.md': s for i, s in enumerate(bodies2)}
+    class FreeApi:
+        local_blob_free = True
+        def __init__(self, fallback=False): self.rest_blob_gets = 0; self.fallback = fallback; self.n = 0
+        def __call__(self, method, path):
+            self.n += 1
+            if self.fallback: self.rest_blob_gets += 1
+            return 200, {'content': base64.b64encode(bodies2[path.rsplit('/', 1)[1]]).decode()}
+    fa = FreeApi()
+    try:
+        got = snapshot_api('pushfix-plant-head-' + tag2, rem_free, fa, budget=2)
+        ok3 = got == 50 and fa.n == 50 and fa.rest_blob_gets == 0
+    except SnapBehind:
+        ok3 = False
+    tag3 = uuid.uuid4().hex
+    bodies2 = {blob_sha(f'pushfix-plant-{tag3}-{i}'.encode()): f'pushfix-plant-{tag3}-{i}'.encode()
+               for i in range(50)}
+    rem_fb = {PRE + f'pushfix-plant-{tag3}-{i}.md': s for i, s in enumerate(bodies2)}
+    fb = FreeApi(fallback=True)
+    try:
+        snapshot_api('pushfix-plant-head-' + tag3, rem_fb, fb, budget=2); ok4 = False
+    except SnapBehind as e:
+        ok4 = 'REST fallback budget' in str(e) and fb.rest_blob_gets == 3
+    ok = ok1 and ok2 and ok3 and ok4
+    print('branchsync fetch-gate selftest', 'PASS 4/4' if ok else f'FAIL ok1={ok1} ok2={ok2} ok3={ok3} ok4={ok4}')
     return 0 if ok else 1
 
 

@@ -107,7 +107,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FINAL100-U6-ravi-R5
 type_version: 11
-lifecycle: HELD
+lifecycle: ESCALATED
 held_on: PDF-STAMP80-U6-ravi-R5
 objective: 'Test round R5 PDF-FINAL100 v11 (accept_output false; R3 cascade-invalidated when PDF-STAMP80-U6-ravi-R3 was invalidated): final-100 packet for unit-06 only after PDF-STAMP80-U6-ravi-R5 DONE
   same side and re-pin to the Hadi-stamped PDF sha. Current pins stay on REG3 sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2 (plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf,
@@ -184,17 +184,14 @@ critique:
   by: a307
   at: '2026-12-17T11:23:05+00:00'
   verdict: flagged
-  note: 'pass1 Ravi A-307: depends_on live PDF-STAMP80-U6-ravi-R5 same side, HELD; same input_sha both sides; accept_output false; conditional_targets + standards_ids filled (R4 lacked them); C13 shared canonical targets STAMPS.md/pack/MANIFEST/CHANGELOG (same shape as R4, A-294) flagged for pass 2; pass 2 owed Noema lanes'
+  note: 'pass1 Ravi A-307: depends_on live PDF-STAMP80-U6-ravi-R5 same side, HELD; same input_sha both sides; accept_output false; conditional_targets + standards_ids filled (R4 lacked them); C13 shared
+    canonical targets STAMPS.md/pack/MANIFEST/CHANGELOG (same shape as R4, A-294) flagged for pass 2; pass 2 owed Noema lanes'
   side: ravi
-- pass: 2
-  by: approve1
-  at: '2026-12-17T18:13:55+00:00'
-  verdict: flagged
-  note: 'pass2 Noema approve1 flagged: audit C13 shared canonical targets STAMPS.md/pdf_score/segments.json/CHANGELOG/MANIFEST/unit-06.pdf A-294 side-name vs canonical-owner call owed both leads; depends_on STAMP80-U6 R5 live in fresh tree (C2/C5 sparse artifacts), source pins blob-match, HELD exact; not clean until A-294 call then pass3'
-  side: noema
 held_count: 1
 history:
 - 2026-12-17T11:22:08+00:00 PLANNED->HELD minted
+- '2026-12-17T17:27:25+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U6-ravi-R5'
+chain_strikes: 2
 ---
 
 # PDF-FINAL100 — Take a Hadi-stamped unit PDF to a real 99 and record his final 100

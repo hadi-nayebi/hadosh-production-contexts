@@ -140,6 +140,8 @@ assemble_record_sha: 10f373e6731f28dd1ef7ea62dc95a645d4b50d0299e7b1c0bca216904fd
 chain_makers:
 - TestB-1216
 - Forward-1233
+- Forward-0406
+- Production-0332
 accept_output: false
 hadi_exception: Hadi 2026-12-17 01:46 mint-all reservoir (D67) + 02:15 'Create a reservoir of the minted jobs so that they get picked up' — reservoir minted CLAIMABLE now
 input_sha: 00dbb592b2c280a72f942684282f1a518e35cf39

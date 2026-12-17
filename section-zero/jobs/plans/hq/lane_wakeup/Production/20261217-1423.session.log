@@ -1,0 +1,20 @@
+session_id: prod-worker-20261217-1423-142524-162290
+14:25:47 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+14:25:50 step 1 EXIT 0 FETCH_HEAD 012fc651cd9c835bb4e8ba343addc43ef4f7b0c9 
+14:26:01 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1423 --side ravi --run-kind production --claim
+14:28:54 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+14:28:57 step 3 EXIT 0 asks+lens captured
+14:29:22 step 2 EXIT 1 
+14:30:16 step 4 RUN grep lifecycle/claimed_by/critique plans/job_instances/PDF-LEGIBILITY-U14-ravi-R26.md; ls paired noema-R26
+14:30:16 step 4 EXIT 0 instance inspected
+14:31:20 step 5 RUN git show FETCH_HEAD instance R26 + asks line-start ids
+14:31:21 step 5 EXIT 0 fresh-git+asks checked
+14:31:49 step 6 RUN python3 plans/hq/asks.py add picker critique-gate crash
+14:31:50 step 6 EXIT 1 REFUSED resp picker not in ['production', 'growth', 'communication', 'allocation', 'truth']
+14:32:08 step 6b RUN asks.py add resp production (picker refused)
+14:32:09 step 6b EXIT 0 A-414
+14:32:56 step 7 RUN write TLDR 20261217-1423.md (picked none, asks verbatim)
+14:32:57 step 7 EXIT 0 TLDR written
+14:33:07 DECIDE exit 1 is not 3/4/5: picked none MINIMAL with picker-crash finding A-414, no retry (deterministic top R26), no invented critique assignment
+14:33:26 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1423 picked-none-picker-crash --files plans/hq/lane_wakeup/Production/20261217-1423.md plans/hq/lane_wakeup/Production/20261217-1423.session.log plans/hq/asks.jsonl --author ravi
+14:33:43 step 8 EXIT 0 2026-12-17 14:33:43 QUEUED TLDR-P1423 catalog/done (rowless): Production 1423 picked none picker critique-gate crash A-414 (3 files, depth 4) 

@@ -108,7 +108,7 @@ held_on: ''
 objective: 'LEGIBILITY star-farm round R18 unit-12 at current type version, noema side: judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf (sha256 a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd,
   real owed production input; this round''s unit differs from the previous round''s). Per-panel verdicts at the V43 pin (min_caption_px 9 normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE
   pages.json lettered panels of the pages files PDF-ASSEMBLE-U12-ravi-REG5 consumed (16 lettered, silent none excluded), expected_pages 5 from PDF-ASSEMBLE-U12-ravi-REG5/record.txt; same input both sides.
-  Minted per Hadi 2026-12-17 12:35-12:42 mint-all order. Test output not accepted into production (accept_output false).'
+  Aspect: reading order and caption attachment (caption-panel binding, balloon order); distinct from the other open LEGIBILITY rounds on this unit/input. Minted per Hadi 2026-12-17 12:35-12:42 mint-all order. Test output not accepted into production (accept_output false).'
 source:
 - path: plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf
   sha: 67961c125846d05d46e7b131673af9e3bca516bb

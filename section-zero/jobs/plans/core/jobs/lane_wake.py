@@ -269,9 +269,21 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
         # to Forward; its check2 binds claimed_by to the report-folder lane, so the run
         # could only fail 1/2. Picker must respect the named lane. Generic instances
         # (no lane, or lane without a lane-folder report_file) stay pool/fallback-eligible.
+        # sprint0517 (A-297): OPS-LANE-RESPOND instances bind the same way through
+        # response_file/tldr_file under the lane folder (no report_file field), so the
+        # guard reads all three lane-folder paths, not report_file alone.
         _nl = str(fm.get("lane") or "")
-        if lane and _nl and _nl != lane and f"/{_nl}/" in str(fm.get("report_file") or ""):
-            skipped.append((c[2], f"named lane {_nl} != {lane}: report_file binds this instance to {_nl}")); continue
+        _bound = next((k for k in ("report_file", "response_file", "tldr_file")
+                       if f"/{_nl}/" in str(fm.get(k) or "")), None) if _nl else None
+        if lane and _nl and _nl != lane and _bound:
+            skipped.append((c[2], f"named lane {_nl} != {lane}: {_bound} binds this instance to {_nl}")); continue
+        # sprint1439 (Context 1425 + TestB 1428, A-415): GATE4 put the critique check in
+        # pickable_state (fallback) and the claim path, but not pick_all, so the picker offered
+        # a critique-gated CLAIMABLE round first, the claim refused exit 1, and the lane idled
+        # beside ready work. Skip it here like every other gate; the next candidate runs, and
+        # critique_cands still offers the owed pass to an idle non-minting lane.
+        if "critique" in fm and not jobs.critique_gate_ok(fm):
+            skipped.append((c[2], "critique gate (no genuine non-minting pass): not offered, owed pass is a CRITIQUE job")); continue
         why = (run_kind_gate(fm, run_kind, grads)
                or production_holds.why_held(fm.get("type_id"), fm.get("run_kind"), fm.get("instance_id"), holds) or gate(fm))
         if why:
@@ -345,6 +357,11 @@ def pickable_state(fm, run_kind=None, grads=None, holds=None):
     if fm.get("lifecycle") != "CLAIMABLE": return f"lifecycle {fm.get('lifecycle')}"
     if fm.get("held_on"): return "held_on set"
     if fm.get("claimed_by"): return "already claimed"
+    try:   # GATE4-1415: a self-passed test round is not pickable (CLAIMABLE needs a real non-minting pass)
+        import jobs as _jobs
+        if "critique" in fm and not _jobs.critique_gate_ok(fm): return "critique gate (no genuine non-minting pass)"   # pre-MINTCRIT rounds (no critique key) unchanged
+    except ImportError:
+        pass
     if grads is not None:
         why = run_kind_gate(fm, run_kind, grads)
         if why: return why
@@ -1476,6 +1493,15 @@ def selftest():
     assert claim_ledger_refusal("T-OTHER", "TestB-1443", path=_lp, now=1100.0) is None; ok += 1  # 60 other instance unaffected
     _ord, _ = pick_all([C("A-ravi-R14"), C("B-ravi-R20"), C("P-ravi-PROD", run_kind="production", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None, grads=G)
     assert [c[2] for c in _ord] == ["A-ravi-R14", "B-ravi-R20", "P-ravi-PROD"]; ok += 1  # 61 ordered: tests in priority order, production fallback last
+    _cg = [{"pass": 1, "by": "Execute-0150", "verdict": "clean", "note": "checked"},
+           {"pass": 2, "by": "Forward-0151", "verdict": "clean", "note": "checked", "side": "noema"}]
+    _ord61, _sk61 = pick_all([C("G-ravi-R1", run_kind="test", writer="Ravi", critique=[]),
+                          C("H-ravi-R1", run_kind="test", writer="Ravi", critique=_cg)],
+                         side="ravi", gate=lambda fm: None, grads=G, holds={})
+    assert [c[2] for c in _ord61] == ["H-ravi-R1"] and "critique gate" in _sk61[0][1], (_ord61, _sk61); ok += 1  # 61a critique-gated CLAIMABLE skipped, next runs (Context 1425/TestB 1428)
+    _ord61b, _ = pick_all([C("G-ravi-PROD", run_kind="production", type_id="T", type_version=10, critique=[])],
+                       side="ravi", gate=lambda fm: None, grads=G, holds={})
+    assert [c[2] for c in _ord61b] == ["G-ravi-PROD"]; ok += 1  # 61b production never critique-gated
     _ch, _ref = first_unrefused(_ord, lambda c: "ledger" if c[2] == "A-ravi-R14" else None)
     assert _ch[2] == "B-ravi-R20" and _ref == [("A-ravi-R14", "ledger")]; ok += 1  # 62 top refusal falls through, never picked-none
     _ch, _ref = first_unrefused(_ord, lambda c: "no")
@@ -1855,7 +1881,19 @@ def selftest():
     assert ch and ch[2] == "OPS-LANE-WAKEUP-noema-R3"; ok += 1        # 189 its own lane still picks it
     ch, sk = pick([C("G-noema-R1", lane="Execute")], side="noema", gate=lambda fm: None, grads={}, holds={}, lane="Forward")
     assert ch and ch[2] == "G-noema-R1"; ok += 1                     # 190 lane without lane-folder report stays fallback-eligible
-    print(f"lane_wake selftest PASS {ok}/193")
+    # sprint0517 A-297 plants: RESPOND binds via response_file/tldr_file, no report_file
+    _nr = C("OPS-LANE-RESPOND-noema-R5", lane="Execute",
+            response_file="plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-noema-R5-resp.md",
+            tldr_file="plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1.md")
+    ch, sk = pick([_nr], side="noema", gate=lambda fm: None, grads={}, holds={}, lane="Forward")
+    assert ch is None and "named lane Execute" in sk[0][1] and "response_file" in sk[0][1]; ok += 1   # 191 RESPOND never handed cross-lane
+    ch, sk = pick([_nr], side="noema", gate=lambda fm: None, grads={}, holds={}, lane="Execute")
+    assert ch and ch[2] == "OPS-LANE-RESPOND-noema-R5"; ok += 1      # 192 its own lane still picks it
+    _nt = C("OPS-LANE-RESPOND-noema-R6", lane="Execute",
+            tldr_file="plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R2.md")
+    ch, sk = pick([_nt], side="noema", gate=lambda fm: None, grads={}, holds={}, lane="Forward")
+    assert ch is None and "tldr_file" in sk[0][1]; ok += 1           # 193 tldr_file alone also binds
+    print(f"lane_wake selftest PASS {ok}/196")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can

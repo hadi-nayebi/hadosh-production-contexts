@@ -108,7 +108,7 @@ held_on: ''
 objective: 'LEGIBILITY star-farm round R20 unit-09 at current type version, noema side: judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG5/unit-09.pdf (sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38,
   real owed production input; this round''s unit differs from the previous round''s). Per-panel verdicts at the V43 pin (min_caption_px 9 normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE
   pages.json lettered panels of the pages files PDF-ASSEMBLE-U9-ravi-REG5 consumed (11 lettered, silent [''S2:P5''] excluded), expected_pages 4 from PDF-ASSEMBLE-U9-ravi-REG5/record.txt; same input both
-  sides. Minted per Hadi 2026-12-17 12:35-12:42 mint-all order. Test output not accepted into production (accept_output false).'
+  sides. Aspect: glyph coverage (every lettered glyph renders in PatrickHand, no tofu/fallback glyphs); distinct from the other open LEGIBILITY rounds on this unit/input. Minted per Hadi 2026-12-17 12:35-12:42 mint-all order. Test output not accepted into production (accept_output false).'
 source:
 - path: plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG5/unit-09.pdf
   sha: 532b15c817223a8fe9574a85af746f0e0f8e8d89
