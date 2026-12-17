@@ -1,0 +1,13 @@
+session_id: reviews-1158-2f779bce
+RUN sync.py head 2f779bce9fe70c4282d758e7338d1cd74da8ab44 fetched 16 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous WAKEUP 20261217-1149 + 1135-resp exit 0
+RUN SZ_HEAD_SHA=2f779bce lane_wake.py --lane Reviews --worker Reviews-1158 --side noema --claim exit 0 fallback review PDF-RAISE10-U6-ravi-R5
+DECIDE fallback review, no claim, worker never stamps; verdict recommendation yes for agent
+RUN fetch 5 declared deliverable blobs at tree shas exit 0 (cumulative 21 <50)
+RUN 5 deliverable checks verbatim exit 0/0/0/0/0
+RUN readers pdf_fresh_check exit 1 known H-PDF-READER-PIN; pdf_checks/stamp_check/composite_check exit 0
+RUN sha256 source 430976d4 new defb3b2b match pins/build.log exit 0
+RUN consolidation diff exactly description/clock/comic risen exit 0
+SKIP PDF-LEGIBILITY-U14-ravi-R13 side ravi
+DECIDE resp-debt 3 escalation-only, name in actions
