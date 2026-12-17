@@ -1,0 +1,9 @@
+session_id: learning-1947-5243c3f9
+RUN sync.py fresh head 853e594a7d208c91d819e554f2e073d093de3e5e fetch 49 fetch_gate exit 0, deferred 109
+DECIDE previous 1907 pair closed, no missing-response block; 1917/1927/1937 unlanded named
+RUN lane_wake.py --lane Learning --worker Learning-1947 --side noema --claim exit 3 (none claimable, review-instead reviewer work)
+DECIDE claim nothing: 2 noema CLAIMABLE are builder, 1 ravi, 0 condenser
+RUN audit.py exit 0 (493 instances, CLAIMABLE 3, condenser 0, dup-keys 0, Learning 11/11 picked-none)
+BLOCKED STANDARDS.draft.json stale at head (deferred beyond fetch_gate) — no standards-dependent pick sealed
+UNCLEAR whether 1917/1937 wakes ran unlanded or never fired
+SKIP mint, team/HQ/voice/resp (agent layer), side:ravi and builder picks
