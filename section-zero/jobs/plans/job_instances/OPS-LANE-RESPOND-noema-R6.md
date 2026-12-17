@@ -120,7 +120,13 @@ priority: 10
 side: noema
 run_kind: test
 input_sha: 46b2de6588baeb915123261a408f5bcd06c494e4
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T16:27:35+00:00'
+  verdict: flagged
+  note: 'audit p0 C13: paired ravi-R6 (CLAIMED) shares target_files entry plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md with noema-R6 (PENDING); resp outputs are distinct side-named, objective identical, dep OPS-LANE-WAKEUP-ravi-R2 delivered, v15 both, held_on empty; shared entry is the input TLDR listed as target, so both copies claim write scope over the input - mint must drop input from target_files or side-name before CLAIMABLE'
+  side: ravi
 minted_by: noema
 history:
 - 2026-12-17T16:26:24+00:00 PLANNED->PENDING minted

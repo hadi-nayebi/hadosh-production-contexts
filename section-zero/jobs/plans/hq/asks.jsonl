@@ -2545,3 +2545,8 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T16:26:01Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T16:26:33Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T16:26:33Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T16:27:32Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T16:27:32Z"}
+{"ev": "add", "id": "A-358", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "drop shared input TLDR from target_files (or side-name) on OPS-LANE-RESPOND R6 pair before noema-R6 goes CLAIMABLE; mint audit C13 must block input-as-target", "evidence": "Production 1126 critique pass1 flagged ENG-critique-11273608 queued: audit p0 C13 paired ravi-R6 CLAIMED shares target plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md, resp outputs distinct, objective identical, v15 both", "concept": "C407", "ts": "2026-12-17T16:27:40Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T16:27:46Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T16:27:46Z"}
