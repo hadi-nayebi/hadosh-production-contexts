@@ -1,0 +1,11 @@
+session_id: execute-0022-cd2769e540df
+RUN read skill multi_agent_video_studio exit 0
+RUN ls previous execute workspaces exit 0 (0004 sync.out: 403 rate limit 2026-12-17T05:05:58Z)
+RUN cat execute-20261216-2355 sync.out exit 0 (head 7b5de73418103fbca7dd00b1af4ec3e7d1c2edbc, fetch 4617, fails 176x403, syncset all True)
+DECIDE follow fresh types WAKEUP v14 / RESPOND v14 over scheduled body TLDR v10 / RESPOND v9
+RUN single GET git/ref/heads/muse/sz-jobs via gh_push call exit 403 API rate limit exceeded 2026-12-17T05:23:01Z request 4B3F:3DF096:122E668:34237E5:6B2371B5
+BLOCKED GitHub rate limit hard stop: no further GitHub calls, no sync, no claim, no commit/readback
+SKIP lane_wake picker (rate-limit hard stop + resp-debt >1: 2305/2307/2325/2355 no -resp at last sync)
+RUN verify five sync-set files in 2355 base exit 0 (all present)
+DECIDE MINIMAL WAKEUP picked none, commit queued TLDR-0022, local only not landed
+RUN write 20261217-0022.md + session log exit 0

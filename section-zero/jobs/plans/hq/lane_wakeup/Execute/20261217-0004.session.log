@@ -1,0 +1,12 @@
+session_id: execute-0004-d1ff5d7502b9
+RUN read multi_agent_video_studio SKILL.md exit 0
+RUN inspected previous execute-20261216-2355 sync script/out, worker_session, lane files exit 0
+RUN prepared execute-20261217-0004 workspace, copied previous repo, wrote changed-files sync_diff.py exit 0
+RUN python3 sync_diff.py exit 403 GitHub API rate limit exceeded 2026-12-17T05:05:58Z on first ref call
+BLOCKED GitHub rate limit hard stop: no further GitHub calls, no head re-verify, claim, seal, commit or readback attempted
+DECIDE last synced types OPS-LANE-WAKEUP v14 / OPS-LANE-RESPOND v14 supersede scheduled OPS-LANE-TLDR v10 / RESPOND v9; report in lane_wakeup/Execute
+RUN read previous Execute 2355/2325 WAKEUPs and 2303 resp, resp-debt 2305/2307/2325/2355 exit 0
+RUN verified five sync-set files present locally exit 0
+SKIP lane_wake pick/claim: stale state + unlandable claim repeats 2325 duplicate-claim collision
+DECIDE picked none MINIMAL WAKEUP, commit queued TLDR-0004, local only until budget returns
+RUN OPS-LANE-WAKEUP v14 deliverable check verbatim (see checks line)

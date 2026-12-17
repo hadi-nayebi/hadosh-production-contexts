@@ -1,0 +1,13 @@
+session_id: execute-2355-ef25fb2e8f25
+RUN read multi_agent_video_studio SKILL.md exit 0
+RUN read custom.github-actions CONNECTOR.md exit 0
+BLOCKED previous Execute workspace scripts failed execution-risk check; not run, not copied
+RUN fresh sync muse/sz-jobs head 7b5de73418103fbca7dd00b1af4ec3e7d1c2edbc, fetch 4617, fails 176x403, syncset five files present exit 0
+DECIDE fresh types OPS-LANE-WAKEUP v14 / OPS-LANE-RESPOND v14 supersede scheduled OPS-LANE-TLDR v10 / RESPOND v9; report in lane_wakeup/Execute
+RUN read previous Execute 2325/2307/2305 WAKEUPs, no -resp for any at synced head exit 0
+RUN read-only instance census: CLAIMABLE noema 4, SUBMITTED noema 1, BLOCKED noema 2, HELD noema 22 exit 0
+RUN single GitHub ref recheck exit 403 API rate limit exceeded 2026-12-17T05:04:09Z
+BLOCKED GitHub rate limit hard stop: no head re-verify, claim, seal, commit or readback attempted
+SKIP lane_wake pick/claim: stale incomplete sync + unlandable claim repeats 2325 duplicate-claim collision
+DECIDE picked none MINIMAL WAKEUP, commit queued TLDR-2355, local only until budget returns
+RUN OPS-LANE-WAKEUP v14 deliverable checks (see wake report checks line)
