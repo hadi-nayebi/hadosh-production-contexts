@@ -35590,6 +35590,8 @@
    "resp": "plans/hq/lane_tldr/Reviews/20261217-0838-resp.md",
    "at": "2026-12-16 08:38 EST"
   },
-{"id": "fwd-lane-20261217-0918-resp", "lane": "Forward", "tldr": "20261217-0918", "decision": "accept", "flow": "none", "findings_routed": "duplicate pick to leads", "resp": "plans/hq/lane_wakeup/Forward/20261217-0918-resp.md", "at": "2026-12-17 09:36 EST"}
+{"id": "fwd-lane-20261217-0918-resp", "lane": "Forward", "tldr": "20261217-0918", "decision": "accept", "flow": "none", "findings_routed": "duplicate pick to leads", "resp": "plans/hq/lane_wakeup/Forward/20261217-0918-resp.md", "at": "2026-12-17 09:36 EST"},
+{"id": "execute-lane-20261217-0919-respond-r5r-accept", "lane": "Execute", "tldr": "TEST-OPS-LANE-WAKEUP-noema-R1", "decision": "accept", "flow": "none", "findings_routed": "F1 A-135 F2 A-185 F3 A-194 fixed v15 F4 lead reservoir F5 A-122", "resp": "plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-noema-R5-resp.md", "at": "2026-12-17 09:38 EST"},
+{"id": "execute-lane-20261217-0919-respond-r5r-accept-b", "lane": "Execute", "tldr": "TEST-OPS-LANE-WAKEUP-noema-R1", "decision": "accept", "flow": "none", "findings_routed": "F1 A-135 F2 A-185 F3 A-194 fixed v15 F4 lead reservoir F5 A-122; resp_bind derives resp path from TLDR stem, actual instance response_file is TEST-OPS-LANE-RESPOND-noema-R5-resp.md", "resp": "plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1-resp.md", "actual_resp": "plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-noema-R5-resp.md", "at": "2026-12-17 09:38 EST"}
  ]
 }

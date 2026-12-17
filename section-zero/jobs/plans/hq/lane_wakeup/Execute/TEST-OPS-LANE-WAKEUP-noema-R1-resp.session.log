@@ -1,5 +1,7 @@
-session_id: reviews-respond-0548-a3f5e456
-RUN sync exit 0 head a3f5e456
-RUN lane_wake Reviews-0548 claim OPS-LANE-RESPOND-noema-R5 exit 0
-RUN fetch TEST report blob d4af9a01 exit 0
-DECIDE accept honest BLOCKED report, DONE by other-side cross-review
+session_id: execute-respond-0919-143d0ddf
+RUN sync head eeb06b20efc6 fetch_changed 8 exit 0
+RUN lane_wake Execute-0919 --side noema --claim exit 0 CLAIMED OPS-LANE-RESPOND-noema-R5-R
+RUN jobs.py run-checks OPS-LANE-RESPOND-noema-R5-R before fix exit 1 resp_bind team_post missing hq_pointer absent (reproduces R5 rejection)
+DECIDE accept: R1 DONE cross-reviewed, report honest 1/2 BLOCKED, F1-F5 routed, lesson none experience none
+RUN team_post.py --from Execute --kind end-of-run --re TEST-OPS-LANE-WAKEUP-noema-R1 exit 0
+RUN hq_append.py append execute-lane-20261217-0919-respond-r5r-accept exit 0 readback count 1

@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R5-R
 type_version: 15
-lifecycle: PENDING
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R5 OPS-LANE-RESPOND v15 (accept_output false): respond to the Execute wakeup report produced by OPS-LANE-WAKEUP-noema-R1; response judged against git. That v14 wakeup report is delivered
   in git (real lane wake, never responded at v15: R1 responses were invalidated at the v15 bump), so the round is runnable now; a different input from R3 (which answers the R2 wake). W3 reservoir (Hadi
@@ -155,6 +155,16 @@ attempt_history:
   cause: checks 4/5 resp_bind exit 1 hq_pointer absent HQ.json sample 1/5 wrong
 history:
 - 2026-12-17T14:19:01+00:00 PLANNED->PENDING redo of OPS-LANE-RESPOND-noema-R5
+- 2026-12-17T14:23:36+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T14:23:37+00:00 CLAIMABLE->CLAIMED by Execute-0919
+- 2026-12-17T14:27:03+00:00 CLAIMED->RUNNING
+- 2026-12-17T14:27:03+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-noema-R5-resp.md
+claimed_by: Execute-0919
+claimed_at: '2026-12-17T14:23:37+00:00'
+kill_at: '2026-12-17T14:43:37+00:00'
+done_at: '2026-12-17T14:27:03+00:00'
+own_minutes: 3.4
+seal_output: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-noema-R5-resp.md
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
