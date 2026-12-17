@@ -1,0 +1,4 @@
+session_id: learning-0137-agent-8f41d6
+RUN memory search; worker pair local, pace guard saturated
+DECIDE blocked: resp queued local for batch landing
+RUN team_post.py --from Learning --kind end-of-run --re 20261217-0137 exit 0
