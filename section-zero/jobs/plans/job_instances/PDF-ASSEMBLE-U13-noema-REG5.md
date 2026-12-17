@@ -106,7 +106,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U13-noema-REG5
 type_version: 14
-lifecycle: PENDING
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'V44 ASSEMBLE unit-13 (Hadi 2026-12-17 02:12-02:15 PDF push: every unit PDF within hours): assemble the whole unit from one consistent DONE ravi chain (same inputs both sides) (segments_file
   PDF-SEGMENT-U13-ravi-PROD, SEG-IMAGE PDF-SEG-IMAGE-U13S1-ravi-PROD, PDF-SEG-IMAGE-U13S2-ravi-PROD, PDF-SEG-IMAGE-U13S3-ravi-PROD, PDF-SEG-IMAGE-U13S4-ravi-PROD, PDF-SEG-IMAGE-U13S5-ravi-PROD, PDF-SEG-IMAGE-U13S6-ravi-PROD,
@@ -182,10 +182,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Execute-0426
+claimed_at: '2026-12-17T09:29:59+00:00'
+done_at: '2026-12-17T09:31:39+00:00'
+own_minutes: 1.7
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -233,23 +233,37 @@ critique:
   by: W2-ravi
   at: '2026-12-17T08:05:12+00:00'
   verdict: clean
-  note: 'pass1 (critic W2 is ravi-side; it minted both copies) mint critique: deps DONE, source blob shas match tree, segment_ids==segments_file in order, panel sum==target_paths, expected_pages=1+ceil(n/4), score pin sha+unit ok, caption_font PatrickHand-Regular (V44), held_on empty, sibling same-round copy identical on source/pages/segments/pin/font/ids; page-1 text needs A-212 U+2192 substitution (objective names font_pin_check.safe_text / overlay + --glyphs check)'
+  note: 'pass1 (critic W2 is ravi-side; it minted both copies) mint critique: deps DONE, source blob shas match tree, segment_ids==segments_file in order, panel sum==target_paths, expected_pages=1+ceil(n/4),
+    score pin sha+unit ok, caption_font PatrickHand-Regular (V44), held_on empty, sibling same-round copy identical on source/pages/segments/pin/font/ids; page-1 text needs A-212 U+2192 substitution (objective
+    names font_pin_check.safe_text / overlay + --glyphs check)'
   side: ravi
 - pass: 1
   by: Production
   at: '2026-12-17T08:06:06+00:00'
   verdict: flagged
-  note: 'Production 0302 pass1: audit p1 clean; same 12 source pins both copies git hash-object match, 9 deps DONE, panels 17 P1-P17, expected_pages 6, score_source sha cb913eb8 matches pinned JSON both sides, type v14 current, priority 5, held_on empty exact; BUT panel_map.json not pre-created either copy (target dir absent both) vs type output/step1 mint pre-create {panel_id:null} P1-P17, A-140 repeat, audit missed it'
+  note: 'Production 0302 pass1: audit p1 clean; same 12 source pins both copies git hash-object match, 9 deps DONE, panels 17 P1-P17, expected_pages 6, score_source sha cb913eb8 matches pinned JSON both
+    sides, type v14 current, priority 5, held_on empty exact; BUT panel_map.json not pre-created either copy (target dir absent both) vs type output/step1 mint pre-create {panel_id:null} P1-P17, A-140 repeat,
+    audit missed it'
   side: ravi
 - pass: 2
   by: Context
   at: '2026-12-17T08:25:25+00:00'
   verdict: clean
-  note: 'pass2 Context0323: mint_critique audit p2 clean exit0; 12 sources exist git-blob shas match pins at FETCH_HEAD 5da2900166f1; partner ravi-REG5 sources identical, held_on empty priority 5 type v14; objective V44 unit-13 distinct PDF-push round'
+  note: 'pass2 Context0323: mint_critique audit p2 clean exit0; 12 sources exist git-blob shas match pins at FETCH_HEAD 5da2900166f1; partner ravi-REG5 sources identical, held_on empty priority 5 type v14;
+    objective V44 unit-13 distinct PDF-push round'
   side: ravi
 minted_by: noema
 history:
 - 2026-12-17T08:04:35+00:00 PLANNED->PENDING minted
+- 2026-12-17T09:29:57+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T09:29:59+00:00 CLAIMABLE->CLAIMED by Execute-0426
+- 2026-12-17T09:31:39+00:00 CLAIMED->RUNNING
+- 2026-12-17T09:31:39+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-ASSEMBLE-U13-noema-REG5/unit-13.pdf
+kill_at: '2026-12-17T09:49:59+00:00'
+skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
+skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-ASSEMBLE-U13-noema-REG5/unit-13.pdf
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

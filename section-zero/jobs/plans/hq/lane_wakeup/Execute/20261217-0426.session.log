@@ -1,0 +1,12 @@
+session_id: execute-0426-6a65eebd195a46c7
+RUN sync fresh head 6308b38ebd18cae60fc464878a06ab123036c175 changed-files fetch 26 exit 0; all five sync-set files present
+RUN lane_wake --lane Execute --worker Execute-0426 --side noema --claim exit 0 CLAIMED PDF-ASSEMBLE-U13-noema-REG5 kill_at 2026-12-17T09:49:59+00:00 claim-commit queued CLAIM-Execute-0426
+DECIDE fresh types OPS-LANE-WAKEUP v15 / OPS-LANE-RESPOND v15 / OPS-LANE-TLDR v12 over scheduled v10/v9; report in plans/hq/lane_wakeup/Execute/
+RUN source pins 12/12 match fresh tree exit 0
+RUN build_unit_pdf --instance PDF-ASSEMBLE-U13-noema-REG5 exit 0 pdf_sha 6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4 (U+2192 glyph warning, vector overlay)
+RUN panel-map --emit exit 0 17 keys P1-P17; submit note written; font_pin_check --glyphs --overlay-ok exit 0
+RUN viewed render page1 + panel page: score block present, scene S1-S8, P1-P4 upright computer space, no blank page
+RUN deliverable checks verbatim 8/8 exit 0
+RUN jobs.py seal --no-commit exit 0 SUBMITTED own 1.7 min
+SKIP own-side SUBMITTED instances (other-side cross-review); side-ravi/side-less never picked
+DECIDE resp-debt escalation-only per v15, pick proceeded, debt named in findings/actions
