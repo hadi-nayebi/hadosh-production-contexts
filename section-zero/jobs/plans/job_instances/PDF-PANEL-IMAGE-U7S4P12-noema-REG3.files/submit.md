@@ -1,0 +1,3 @@
+# PDF-PANEL-IMAGE-U7S4P12-noema-REG3 submit
+result: SUBMITTED one generated plate 1920x1080, image byte-identical to plate, mask blank 1920x1080 (draft_brief, no overlay), provenance shas full-match; viewed plate: small house and small boat at centre beside single glowing origin in dark computer-space void, family clusters (nature, made things, describing, people-doing boats) held in one wide arrangement around them, broad empty darkness beyond, no text/letters/numbers/balloons, no collage split/inset, calm dark free-text zones; arrow count: exactly 13 arrowheads counted, every arrow starting at the single glowing origin (A-209 floor met on first generation, no retry needed).
+plate_sha256: ac1dbfee5d57ca276686f20226d81a565bd4bdb359092a4d9115e4529de7b0c1

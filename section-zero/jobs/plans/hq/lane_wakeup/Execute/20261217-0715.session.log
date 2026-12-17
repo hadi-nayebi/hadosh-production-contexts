@@ -1,0 +1,13 @@
+session_id: exec0715-dc1e5f04cb36ab5c
+RUN sync.py exit 0 head bb4959c4e0dd7f88e39c15375691fd0663af8fa2 changed 19 fetched 19 syncset 5/5 present
+DECIDE fresh types OPS-LANE-WAKEUP v15 / RESPOND v15 / TLDR v12 over scheduled body v10/v9; previous 0643 resp present
+RUN lane_wake.py --lane Execute --worker Execute-0715 --side noema --claim exit 0 claimed PDF-PANEL-IMAGE-U7S4P12-noema-REG3 kill 12:40:13Z RD-Execute-12201261
+SKIP own-side SUBMITTED LEGIBILITY-U3/U2-CAL8, WAKEUP-noema-R4, PANEL-IMAGE-U7S4P10/P11-REG3
+RUN source blob-sha verify exit 0, 4/4 pins match; fetch P11 provenance/submit/mask + 0625 wakeup at head exit 0 (sparse gap)
+RUN media.image_gen prompt verbatim + A-209 line 1920x1080 exit 0 seed 7f4503d0-568a-4e8a-aa79-0d61d950a97d
+DECIDE viewed plate: exactly 13 arrowheads all from single glowing origin, boat+house centre, no text, no split; seal without retry
+RUN convert plate PNG + image copy + blank mask + provenance + submit exit 0 plate sha256 ac1dbfee
+RUN jobs.py run-checks PDF-PANEL-IMAGE-U7S4P12-noema-REG3 exit 0 CHECKS GREEN 5/5
+BLOCKED seal attempt 1 exit 1 disk quota exceeded writing instance tmp; freed own files
+RUN jobs.py seal exit 0 SUBMITTED done_at 12:31:48Z ENG-seal-12314828 queued
+RUN write WAKEUP 20261217-0715 + session log, deliverable checks, batch commit + readback
