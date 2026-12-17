@@ -2556,3 +2556,6 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T16:30:03Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T16:30:26Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T16:30:26Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T16:30:58Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T16:30:59Z"}
+{"ev": "add", "id": "A-361", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Picker re-offers side-review-reverted OPS-LANE-WAKEUP-ravi-R2 to Context with stamp instruction Context-agent, recreating the own-side DONE just reverted at 16:28Z; route reverted instances to maker lane TestB side review, not the lane whose stamp was reverted", "evidence": "Context 1130 lane_wake REVIEW OPS-LANE-WAKEUP-ravi-R2 responder stamp Context-agent; instance history DONE->IN_REVIEW 2026-12-17T16:28:16Z revert own-side DONE by ravi-Context-agent, remote FETCH_HEAD still DONE, local IN_REVIEW", "concept": "C188", "ts": "2026-12-17T16:31:42Z"}
