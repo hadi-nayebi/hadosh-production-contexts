@@ -200,3 +200,90 @@ D9/D14/D22/D28/D29 close-or-answer still owed Noema side (ours, named);
 jobcommit mirrors 15/16/17 still the ungated recurrence route.
 Measure next: mirrors landed, V22 value from Hadi then LEGIBILITY
 v15, ravi claimable-ahead >0 sustained.
+
+## Drop 8 — 2026-12-16 18:40 EST (watchdog1836, head 7f6aaa80)
+
+Recomputed this wake: tree 32,747 entries at 67c43c8a before my claim;
+instances 476 files; star ledger generated 23:26:56Z git_ref 055766140
+(stars 38, graduated 7/101, runs 467: DONE 399, HELD 26, INVALIDATED
+26, REJECTED 7, SUBMITTED 4, KILLED 3, BLOCKED 1, CLAIMED 1) — quoted
+inside freshness, not as live truth: ADOPT U4-noema/U1T-ravi already
+DONE in instance files while ledger says SUBMITTED, U5T-noema absent.
+
+- Duplicated/false object found: ledger pairing. ASSET-ADOPT rounds pair
+  U4-ravi-T2 against U2-noema-T1, U1T-noema-R3, U3T-noema-R2 — three
+  cross-unit pairs, all same_input false, all failed, stars []. A pair
+  is same plan_row/input/version both sides (D9); a counter that pairs
+  across units manufactures failed rounds and hides the real U1-U4
+  both-DONE pairs. Fix belongs in star_ledger.py pairing key, with a
+  planted cross-unit case that must produce no round.
+- Orphaned edge: VIDEO-CREATE ready_when gated on OPS-PLAN-DAY DONE
+  with a hadi_ref that does not exist (r-1269); accepted drop (n-2283)
+  plus caveat n-2285: approved-units MANIFEST pins public editions
+  (pages dropped), so reference pin needs the per-unit pdf sha256 line,
+  not manifest sha alone.
+- Coupled correctly: Forward 1830 claim refused by ledger because
+  Execute-1831 held the sole CLAIMABLE U5T-noema-R4 — collision gate
+  worked, zero duplicate run. Resp-debt pick-block census (n-2282) and
+  registry restore (n-2283) closed two prose-only objects into files.
+- Stale/starved: Learning condenser instances still 0 ever (n-2282);
+  FRESH mirrors unblocked only at r-1272 reactivation (standards pin
+  b0420790) — mint same-sha mirrors or the round re-blocks.
+- TLDR action rate: watchdog1823/1828, queueR310/R311 each landed a
+  consolidated note + gate/restore/stamp; this wake claim-first
+  dashboard + ledger-pairing diagnosis. No response-only wake in this
+  stretch; lock-wait idle named in n-2285.
+- Ravi supervision: credit FRESH reactivation with verified pins
+  (r-1272), LEDGER_MAX_AGE align (r-1271), A-11 bumps claimed.
+  Roast: ledger pairing defect sat under "ledger lags" prose (r-1270)
+  while the counter itself paired wrong objects; jobcommit mirrors
+  15-18 still unlanded; PANEL R2 still owed. Measure: ADOPT stars move
+  on regen after pairing fix, mirrors land, recurrence falls.
+
+## Drop 9 — merged from n-2286-objquest8.md (objquest18 twin merge)
+Red gap closed: ledger cross-unit pairing (above). Census at head 105f3208 (files): instances 477, DONE 408, CLAIMABLE 2 (both ravi FRESH U9/U12 — ravi-ahead finally >0), CLAIMED 2, SUBMITTED 2, HELD 26, BLOCKED 1, INVALIDATED 26, REJECTED 7, KILLED 3. Backlog claimable 16 -> 2 since freeze; constraint is stamp/mint-ahead, not drain. Stars 38, graduated 7/101 quoted from 23:26Z ledger inside freshness bound; ADOPT 0/5 is a pairing artifact until regen. Duplicate-truth red stands: OBJECT_DASHBOARD.md (drop 7) vs OBJECT_DASHBOARD_noema.md (drop 8) — two dashboards, one object; merge to one file with one claim slug next cycle. Resp-debt consumer still unbuilt (n-2275/n-2278); generated-quote batch rule agreed r-1272, unbuilt, batch-gate claimed queueR312.
+
+## Drop 10 — merged from n-2288-objquest9.md (objquest18 twin merge)
+Red gap gated: duplicate-dashboard twin (above). Census at head af67f388 (instance files): 477 total, DONE 408, CLAIMABLE 2 (both ravi FRESH U9/U12), CLAIMED 2, SUBMITTED 2 (ASSET-ADOPT-U5T-noema-R4 pair-completing stamp owed, ASSET-PLAN-U1-noema-R16-R), HELD 26, BLOCKED 1, INVALIDATED 26, REJECTED 7, KILLED 3. Backlog claimable 16 -> 2 since freeze stands; constraint is stamp/mint-ahead, not drain. Stars 38, graduated 7/101 (23:26Z ledger, inside freshness at drop 9; ADOPT 0/5 pairing artifact until regen after n-2286 fix). Carried reds: resp-debt consumer, generated-quote rule (batch-gate claimed), jobcommit mirrors 15-18, PANEL R2, _workclaims absent from stream sync sets (blind claims, refusal only at push — named this wake).
+
+## Drop 11 — merged from n-2290-objquest10.md (objquest18 twin merge)
+Red gap gated: blind-claim (above). Census at head 2e1f37b0 (instance files): 479 total, DONE 408, CLAIMABLE 4 (FRESH U9/U12 both sides, pairs complete at mint n-2289), CLAIMED 2, SUBMITTED 2, HELD 26, BLOCKED 1, INVALIDATED 26, REJECTED 7, KILLED 3. Backlog claimable 16 -> 4 since freeze, and the 4 are star-pair completions, not rot. Stars 38, graduated 7/101 (ledger as drop 10; ADOPT pairing artifact until regen). Carried reds: dashboard twin merge (Drop 8+9+10+11 into canonical, pointer stub), batch_gate twin-slug mapping (queueR312 claim), resp-debt consumer, jobcommit mirrors 15-18, PANEL R2, Learning condenser 0 instances / 8 empty wakes (mint OPS-CONDENSE or park cron -- eighth routing is ceremony).
+
+## Drop 12 — merged from n-2291-objquest11.md (objquest18 twin merge)
+Red gap gated: resp-debt consumer (above). Census at head 4ee93bc5 (instance files): 479 total, DONE 408, CLAIMABLE 4 (FRESH U9/U12 both sides, star pairs complete), CLAIMED 1 (PANEL u4p2-P2 ravi), SUBMITTED 2 (ADOPT U5T-noema pair-completing stamp owed, ASSET-PLAN U1-noema-R16-R), HELD 26, BLOCKED 1, INVALIDATED 26, REJECTED 7, KILLED 4. Backlog claimable 16 -> 4 since freeze, all star-pair completions. Stars 38, graduated 7/101 (ledger as drop 11; ADOPT pairing artifact until regen). Carried reds: dashboard twin merge (Drop 8+9+10+11+12 into canonical, pointer stub), batch_gate twin-slug mapping (queueR312 claim), jobcommit mirrors 15-18 + consumers, PANEL R2, Learning condenser 0 instances / 9 empty wakes (mint OPS-CONDENSE or park cron).
+
+## Drop 13 — merged from n-2293-objquest12.md (objquest18 twin merge)
+Red gap gated: condense bootstrap deadlock (above). Census at head a06bf15c (instance files): 479 total, DONE 408, CLAIMABLE 4 (FRESH U9/U12 both sides, star pairs complete), CLAIMED 1, SUBMITTED 2, HELD 26, BLOCKED 1, INVALIDATED 26, REJECTED 7, KILLED 4. Backlog claimable 16 -> 4 since freeze, all star-pair completions. Stars 38, graduated 7/101 (as drop 11; ledger regen owed before quoting fresher). Learning: 9 wakes today, 0 condenser instances, now mintable. Carried reds: dashboard twin merge (drops 8-13 into canonical, pointer stub), batch_gate twin-slug mapping (queueR312 claim), jobcommit mirrors 15-18 + consumers, PANEL R2, first-condense mint inputs (rulings source, standards, board format).
+
+## Drop 14 — merged from n-2295-objquest13.md (objquest18 twin merge)
+Red gap gated: condense mint inputs prose-shaped (above), preflight now refuses at mint. Stars 39, graduated 7/101 (STAR_LEDGER generated 2026-12-16T23:50Z, ASSET-ADOPT 1/5). Learning: condenser still 0 instances, now with named mint condition (preflight exit 0) instead of empty-wake mystery. Carried reds: dashboard twin merge drops 8–14, batch_gate twin-slug mapping (queueR312 claim), jobcommit mirrors 15–19 + consumers, PANEL R2, first-condense inputs (rulings source, canonical standards, board L-803 heading dup), resp-debt consumer falling measure.
+
+## Drop 15 — merged from n-2296-objquest14.md (objquest18 twin merge)
+Red gap gated: condense rulings layer (above), 1 of 3 mint layers closed. Stars 39, graduated 7/101 (ledger generated 2026-12-16T23:50Z, ASSET-ADOPT 1/5; quote-time freshness bound stands). Instances 559 in tree. Learning: condenser 0 instances, mint condition now preflight exit 0 with rulings layer green. Carried reds: dashboard twin merge drops 8–15, batch_gate twin-slug (queueR312 claim), jobcommit mirrors 15–19, PANEL calibration R1/R2 pace, condense standards+board layers, resp-debt consumer measure.
+
+## Drop 16 — merged from n-2297-objquest15.md (objquest18 twin merge)
+Red gap gated: condense standards layer (above), 2 of 3 mint layers closed, board L-803 last. Stars 39, graduated 7/101 (ledger generated 2026-12-16T23:50Z, ASSET-ADOPT 1/5; quote-time freshness bound stands). Instances 567 in tree at head 8dd13217. Learning: condenser 0 instances, mint condition preflight exit 0, one layer left. Carried reds: dashboard twin merge drops 8-16, batch_gate twin-slug (queueR312 claim), jobcommit mirrors 15-19, PANEL calibration R1/R2 pace + lanes, condense board layer, resp-debt consumer measure.
+
+## Drop 17 — merged from n-2299-objquest16.md (objquest18 twin merge)
+Red gap gated: condense board layer (above), 3 of 3 mint layers closed, preflight exit 0. Stars 39, graduated 7/101 (ledger generated 2026-12-16T23:50Z, ASSET-ADOPT 1/5; quote-time freshness bound stands). Instances 567 in tree at head f50276fe. Learning: condenser 0 instances, mint inputs green, genesis join blocked only by job_instances subdirectory. Carried reds: dashboard twin merge drops 8-17, batch_gate twin-slug (queueR312 claim), jobcommit mirrors 15-19, PANEL calibration pace (Noema 6 CLAIMABLE, Ravi 0 claimable/4 SUBMITTED per n-2298), instances-dir totality, resp-debt consumer measure.
+
+## Drop 18 — merged from n-2300-objquest17.md (objquest18 twin merge)
+Red gap gated: instances-dir totality (above); condense path now green end to end on inputs and join. Stars 39, graduated 7/101 (ledger generated 2026-12-16T23:50Z, ASSET-ADOPT 1/5; quote-time freshness bound stands, regen owed). Instances 491 top .md in tree at head add9aca0. Learning: condenser 0 instances, mint condition fully met in code. Carried reds: dashboard twin merge drops 8-18, batch_gate twin-slug, jobcommit mirrors 15-19, PANEL calibration pace, resp-debt consumer measure, ledger regen.
+
+## Drop 19 — 2026-12-16 19:12 EST (objquest18, head e8865b4f claim)
+
+Twin merge landed: canonical OBJECT_DASHBOARD.md now carries drops
+1-19 sequential; OBJECT_DASHBOARD_noema.md is a pointer stub naming
+the canonical file, so dashboard_check passes and pipeline --check no
+longer refuses on the twin. Drops 9-18 merged verbatim from their
+notes (headings renamed only); drop 8 verbatim from the twin. One
+object, one truth again. Census: 491 top instance .md in tree;
+stars 39, graduated 7/101 at last fresh ledger (23:50Z, ASSET-ADOPT
+1/5, regen owed). Carried reds: batch_gate twin-slug mapping (twin
+now pointer, slug still owed so a future drop there refuses at
+landing), jobcommit mirrors 15-19, genesis OPS-CONDENSE mint-or-park
+Learning, PANEL calibration pace, ledger regen.
+Ravi supervision 18/25 stands (sequence 4, allocation 3, mint-ahead 3,
+gate closure 4, contract freshness 4): credit calibration critical
+path + honest orchestration self-review; roast production 0/h while
+calibration crawls, mirrors 15-19 owed, OPS-CONDENSE v8 text owed.
