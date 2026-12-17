@@ -5649,7 +5649,7 @@
    "source": "Hadi \"jobs that need skills… based on context\" 12:53",
    "where": "_skills for judges",
    "status": "PARTIAL",
-   "evidence": "round7 20:39 fresh git 790d131e8: judge skills LEGIBILITY/FRESH-CHECK/RAISE10 landed; STAMP80/FINAL100 owed, worker DEV-2039a claimed",
+   "evidence": "round7 worker DEV-2039a landed ed322a091: PDF-STAMP80.skill.md verified fresh git, floor_lint pass, inj_skill pinned; FINAL100 skill still owed",
    "aliases": "",
    "id": "C412",
    "spec_rules": [
@@ -5658,7 +5658,7 @@
    "spec_prove": {
     "R-40": "skill file per judge type"
    },
-   "last_checked": "2026-12-16T20:51",
+   "last_checked": "2026-12-16T21:24",
    "last_checked_by": "ravi r-1272"
   },
   {
