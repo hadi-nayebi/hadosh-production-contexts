@@ -108,7 +108,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S4P12-ravi-REG3
 type_version: 9
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production; FAIL reopens type as proposal to Noema): regression round 3 objective: completes
   unit-07 for the PDF push - segment S4 panel P12 (S4 = P9-P12 on PDF-SEGMENT-U7-ravi-R4, the one producer chain every U7 CONTEXT/DRAFT PROD and REG round uses; draft PDF-SEG-DRAFT-U7S4-ravi-PROD DONE),
@@ -218,6 +218,7 @@ history:
 - 2026-12-17T09:49:57+00:00 CLAIMED->RUNNING
 - 2026-12-17T09:49:57+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U7S4P12-ravi-REG3/P12-plate.png exactly 13 arrows counted, checks 5/5, seam 0.178 inset 0.281, plate_sha b6afc118b51c
 - 2026-12-17T09:51:50+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-17T10:39:21+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T10:07:47+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
@@ -232,6 +233,13 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-17T09:51:50+00:00'
+reviewed_at: '2026-12-17T10:39:21+00:00'
+review_wait_minutes: 49.4
+review:
+  by: noema-Forward-agent
+  verdict: 'yes'
+  evidence: 5/5 checks exit 0 seam 0.178 inset 0.281 plate byte-identical provenance match 13 arrows single origin sample 0/5
+  at: '2026-12-17T10:39:21+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
