@@ -108,7 +108,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S2P3-noema-REG1
 type_version: 9
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   1 objective: first owed draft_brief panel of unit-07 (S2P3, coverage owed-after-calibration C173, draft DONE) generated from brief+prompt with COMPUTER SPACE style anchors, no lettering in plate, composition/free
@@ -144,8 +144,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Reviews-0238
+claimed_at: '2026-12-17T08:12:50+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -197,7 +197,12 @@ input_sha: ef894f2e6f4237902079e32d5fd9c41c47a84316
 history:
 - 2026-12-17T05:04:55+00:00 PLANNED->PENDING minted
 - 2026-12-17T05:06:36+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T08:12:50+00:00 CLAIMABLE->CLAIMED by Reviews-0238
+kill_at: '2026-12-17T08:32:50+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+claimed_head: 861a35acb2a4849db722b3818ab0912772324382
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
