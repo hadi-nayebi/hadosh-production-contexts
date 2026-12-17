@@ -597,6 +597,32 @@ def audit(iid, fm, cache, tv):
         if not _pos_int(fm.get("version")):
             f.append(("C20", f"embedded version {fm.get('version')!r} is missing/not a positive version snapshot",
                       "remint so the embedded snapshot carries the type version, both copies"))
+    # C21 sizing contract coherent (queueR409): TEMPLATE sizes every type
+    # into bucket 5|10|20|30|60 (no type above 60) with kill_at_minutes =
+    # 2 x bucket, and the kill rule reads those fields — but audit never
+    # read either, so an open test round with size_bucket 90, a non-bucket
+    # 7, kill_at 999 on bucket 10, or both fields missing audited [] clean
+    # on pristine code [c21-sizing-blind]. A round whose kill clock is
+    # unbound or incoherent cannot be killed on the rule, so a stuck lane
+    # run holds its claim past every bound. Sampled live instances carry
+    # coherent 10/20. Production exempt like C14/C16-C20.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        def _pos_int21(x):
+            if isinstance(x, bool):
+                return 0
+            try:
+                n = int(str(x).strip())
+            except Exception:
+                return 0
+            return n if n > 0 else 0
+        _bucket = _pos_int21(fm.get("size_bucket"))
+        _kill = _pos_int21(fm.get("kill_at_minutes"))
+        if _bucket not in (5, 10, 20, 30, 60):
+            f.append(("C21", f"size_bucket {fm.get('size_bucket')!r} is not a sizing bucket 5|10|20|30|60",
+                      "restamp size_bucket to the type bucket, both copies"))
+        elif _kill != 2 * _bucket:
+            f.append(("C21", f"kill_at_minutes {fm.get('kill_at_minutes')!r} != 2 x size_bucket {_bucket} (kill clock unbound)",
+                      "restamp kill_at_minutes to twice the bucket, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -971,6 +997,18 @@ def selftest():
     chk("C20 missing embedded version flagged", _c20({"version": ""}))
     chk("C20 production missing pin clean",
         not _c20({"run_kind": "production", "type_version": "", "version": ""}))
+    # C21 plants: sizing bucket + kill clock coherent (queueR409)
+    def _c21(mut):
+        return any(c == "C21" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, **mut), {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C21 coherent bucket/kill clean", not _c21({"size_bucket": 10, "kill_at_minutes": 20}))
+    chk("C21 bucket above 60 flagged", _c21({"size_bucket": 90, "kill_at_minutes": 180}))
+    chk("C21 non-bucket size flagged", _c21({"size_bucket": 7, "kill_at_minutes": 14}))
+    chk("C21 kill mismatch flagged", _c21({"size_bucket": 10, "kill_at_minutes": 999}))
+    chk("C21 missing sizing flagged", _c21({}))
+    chk("C21 production bad sizing clean",
+        not _c21({"run_kind": "production", "size_bucket": 90, "kill_at_minutes": 999}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
