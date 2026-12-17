@@ -751,3 +751,9 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T04:14:40Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T04:15:53Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T04:15:53Z"}
+{"ev": "close", "id": "A-87", "evidence": "--evidence closed: A-87→r-1408 verified fresh git f537cbbaa", "ts": "2026-12-17T04:16:27Z"}
+{"ev": "close", "id": "A-103", "evidence": "--evidence closed: A-103→r-1408 verified fresh git f537cbbaa", "ts": "2026-12-17T04:16:27Z"}
+{"ev": "close", "id": "A-117", "evidence": "--evidence closed: A-117→r-1408 verified fresh git f537cbbaa", "ts": "2026-12-17T04:16:27Z"}
+{"ev": "close", "id": "A-118", "evidence": "--evidence closed: A-118→r-1408 verified fresh git f537cbbaa", "ts": "2026-12-17T04:16:27Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T04:17:09Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T04:17:09Z"}
