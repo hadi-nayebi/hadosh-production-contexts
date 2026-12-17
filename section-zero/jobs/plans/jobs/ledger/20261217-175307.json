@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-1737b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1737 asks A-490 hourly",
+  "enqueued_at": 1797547931.023707
+ },
+ {
+  "job_id": "TLDR-P1747",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1747.md",
+   "hq/lane_wakeup/Production/20261217-1747.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1747 PDF-LEGIBILITY-U11-ravi-R23 sealed SUBMITTED checks 6/6",
+  "enqueued_at": 1797547932.1815228
+ },
+ {
+  "job_id": "SWEEP-1753",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2022.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

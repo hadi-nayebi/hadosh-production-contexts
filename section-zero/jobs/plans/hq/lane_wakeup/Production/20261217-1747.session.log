@@ -1,0 +1,20 @@
+session_id: prod-worker-20261217-1747-04b02590
+17:47:53 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+17:47:56 step 1 EXIT 0 fetched muse/sz-jobs (see stdout)
+17:48:26 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+17:48:39 step 2 EXIT 0 asks seen/open 28 repeated, lens communication
+17:48:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1747 --side ravi --run-kind production --claim
+17:49:00 step 3 EXIT 0 CLAIMED PDF-LEGIBILITY-U11-ravi-R23 kill 23:08:44Z
+17:49:00 step 4 RUN read history files + instance front matter
+17:49:19 step 4 EXIT 0 history read; 13 lettered panels, silent S1:P1 excluded
+17:49:19 step 5 RUN verify source pins, pdfinfo, pdffonts, sha256, pages.json
+17:49:57 step 5 EXIT 0 9/9 pins match, 5 pages, sole PatrickHand-Regular emb/sub
+17:49:57 step 6 RUN pdftoppm render 400 + extract Tf sizes
+17:50:45 step 6 EXIT 0 renders 1-5 at 400px, Tf {12,13,22}pt, min caption 12pt=8.06px normalised 21.8
+17:50:45 step 7 RUN write checklist.json + submit.md, run deliverable checks
+17:51:08 step 7 EXIT 0 checks 6/6 green live
+17:51:08 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U11-ravi-R23 --output plans/job_instances/PDF-LEGIBILITY-U11-ravi-R23/checklist.json
+17:52:11 step 8 EXIT 0 sealed SUBMITTED ENG-seal-17510949 queued
+17:52:11 DECIDE all 13 lettered panels pass: min Tf 12pt caption_px 8.06 normalised 21.8>=9, PatrickHand not banned, silent S1:P1 excluded at mint
+17:52:11 step 9 RUN write TLDR + jobcommit TLDR-P1747
+17:52:11 step 9 EXIT 0 TLDR written
