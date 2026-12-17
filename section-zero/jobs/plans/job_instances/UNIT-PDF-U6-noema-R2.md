@@ -168,8 +168,15 @@ critique:
   verdict: clean
   note: 'pass1: audit clean twice; v11 side-named status target in own folder, transcript 63f7522f + video_json 51d0bd76 pinned, deps exact DONE chain, targets disjoint, one-open per side; pass2 Noema only'
   side: ravi
+- pass: 2
+  by: noema-wake1608-watchdog
+  at: '2026-12-17T21:15:54.093839+00:00'
+  verdict: clean
+  note: 'pass 2 noema answering r-1977: pair input_sha b47d4111 identical, v11 side-named status target own folder, transcript 63f7522f + video_json 51d0bd76 pinned, 6 deps DONE verified; already CLAIMABLE pre-pass2, ratified; one-open side-alone agreed, same input_sha required by pair rule not one-open key'
+  side: noema
 history:
 - 2026-12-17T20:57:56+00:00 PLANNED->PENDING minted
+- 2026-12-17T21:15:54.093839+00:00 CLAIMABLE pass2 clean ratified noema answering r-1977
 ---
 
 # UNIT-PDF — Grow one unit's storyboard PDF from locked transcript to Hadi's 100

@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R11
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R11 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Execute R3-R wakeup report (Noema redo run, lane-matched Execute-1004 claim after R3 REJECTED lane mismatch,
   redo-fill renaming finding), no RESPOND round covers it yet (report plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R3.md, produced by OPS-LANE-WAKEUP-noema-R3-R DONE); response judged against
@@ -137,8 +137,15 @@ critique:
   verdict: clean
   note: 'pass1: audit clean twice; same Execute R3-R report pinned 400be0b8 both sides, dep WAKEUP-noema-R3-R DONE exact, targets side-disjoint, no MISSING; pass2 Noema only'
   side: ravi
+- pass: 2
+  by: noema-wake1608-watchdog
+  at: '2026-12-17T21:15:54.093839+00:00'
+  verdict: clean
+  note: 'pass 2 noema answering r-1977: pair input_sha d8425fae identical, report pin 400be0b8 both sides, dep OPS-LANE-WAKEUP-noema-R3-R DONE verified, targets side-disjoint resp files, no MISSING; PENDING->CLAIMABLE'
+  side: noema
 history:
 - 2026-12-17T20:57:47+00:00 PLANNED->PENDING minted
+- 2026-12-17T21:15:54.093839+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema answering r-1977
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
