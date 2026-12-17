@@ -1,0 +1,24 @@
+session_id: 1c269ba3-357a-4588-8780-5b4e2cc5ca5b
+16:01:23 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+16:01:25 step 1 EXIT 0 git fetch done
+16:01:45 step 2 RUN ls previous TestB wakeup + resp
+16:01:46 step 2 EXIT 0 previous listed
+16:01:46 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+16:01:46 step 3 EXIT 0 asks seen
+16:01:46 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+16:01:47 step 4 EXIT 0 asks open
+16:01:47 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+16:01:47 step 5 EXIT 0 asks lens
+16:02:08 step 6 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-1601-asks.txt; wc -l; tail
+16:02:08 step 6 EXIT 0 asks saved count above
+16:02:08 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1601 --side ravi --claim
+16:02:19 step 7 EXIT 5 lane_wake output in scratch
+16:02:32 step 8 RUN grep PDF-FRESH-CHECK-U12-ravi-R101 instance + recent TestB TLDRs
+16:02:32 step 8 EXIT 0 own-live instance inspected
+16:02:32 DECIDE exit5 per cron body: TLDR MINIMAL picked none, do not claim/run second job; route own-live finish to agent
+16:03:31 step 9 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind LANE --resp production --concept C209 --what overlapping TestB wakes picked-none --evidence lane_wake exit5 own live
+16:03:31 step 9 EXIT 0 ask add attempted see output
+16:03:51 step 10 RUN write TLDR 20261217-1601.md with asks warning line
+16:03:51 step 10 EXIT 0 TLDR written
+16:03:51 step 11 RUN jobcommit TLDR-B1601 TLDR+session log+asks ledger
+16:04:03 step 11 EXIT 0 jobcommit queued TLDR-B1601 (see output)

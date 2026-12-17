@@ -1,0 +1,84 @@
+[
+ {
+  "job_id": "MINT-OPS-LANE-WAKEUP-ravi-R7",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R7.md"
+  ],
+  "deletes": [],
+  "lines_added": 188,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  OPS-LANE-WAKEUP-ravi-R7",
+  "enqueued_at": 1797541428.1309593
+ },
+ {
+  "job_id": "MINT-OPS-LANE-WAKEUP-noema-R7",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-noema-R7.md"
+  ],
+  "deletes": [],
+  "lines_added": 188,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  OPS-LANE-WAKEUP-noema-R7",
+  "enqueued_at": 1797541437.763844
+ },
+ {
+  "job_id": "TLDR-B1601",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1601.md",
+   "hq/lane_wakeup/TestB/20261217-1601.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1601 picked none exit5 own live U12-ravi-R101",
+  "enqueued_at": 1797541443.563605
+ },
+ {
+  "job_id": "ENG-critique-21042017",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R7.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: OPS-LANE-WAKEUP-ravi-R7",
+  "enqueued_at": 1797541461.767893
+ },
+ {
+  "job_id": "ENG-critique-21042211",
+  "author": "noema",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-noema-R7.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: OPS-LANE-WAKEUP-noema-R7",
+  "enqueued_at": 1797541464.373681
+ }
+]
