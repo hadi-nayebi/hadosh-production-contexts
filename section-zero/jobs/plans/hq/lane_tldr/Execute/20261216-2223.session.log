@@ -1,0 +1,10 @@
+session_id: exec2223-7dd74316d618
+RUN sync.py fresh head 81cf5388bc1ac227dd1d4e356bce0e52855a8a20 fetch 52 sparse_skip 8799 exit 0; sync-set five files present
+DECIDE fresh types OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v13 supersede body v10/v9; lanes.noema Execute=builder max_claimed 1
+DECIDE resp debt: 20261216-2207 TLDR landed, -resp missing at fresh head; 20261216-2219 TLDR+log unlanded (pace guard refused in prior workspace, removed from local copy so picker reads git truth); v12 debt escalation-only, picker still runs
+RUN lane_wake.py --lane Execute --worker Execute-2223 --side noema --claim exit 0 cross-review fallback PDF-PANEL-IMAGE-u5p7-P4-ravi-R2, no claimable own-side build work
+SKIP claim/rebuild/stamp ravi instance (worker never stamps; responder stamps)
+RUN CLAIMABLE census local scan exit 0: only PDF-FRESH-CHECK-U9-noema-R3 (side noema, reviewer lane), no builder work
+RUN deliverable checks verbatim for PDF-PANEL-IMAGE-u5p7-P4-ravi-R2 exit 0: image/composition/overlay/provenance/hq_note all exit 0, comp 0.812, halo 0.0219
+DECIDE visual two axes D41: composition kept vs u5p7-P4-ref.png, balloon text legible, no forbidden trait; partner noema R2 BLOCKED Forward-2000
+DECIDE land unlanded 20261216-2219 TLDR+session log in same commit as 2223 (pace-guard refused prior wake; record preservation, not a resp)
