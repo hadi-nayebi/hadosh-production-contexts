@@ -1,0 +1,10 @@
+session_id: learning-1117-worker-6972f9de
+RUN sync.py diff-first fetch 46 head 6972f9de69dc77a110dbdc0717191f294e04e425 exit 0; sync-set sha-ok, learning_tldr 276/276, job_instances_top 744/744
+DECIDE fresh OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v15 + lanes.noema.yaml Learning=condenser govern; previous 1107 TLDR+resp landed, no resp debt
+RUN lane_wake.py --lane Learning --worker Learning-1117 --side noema --claim (SZ_HEAD_SHA=6972f9de...) exit 5 critique pass 4 OPS-LANE-RESPOND-ravi-R2-R, unlocked 0, MINT-ON-EMPTY 54 none condenser
+SKIP no CLAIMABLE side:noema condenser instance; no mint, no side:ravi claim
+RUN mint_critique.py audit --ids OPS-LANE-RESPOND-ravi-R2-R exit 0 flags C1s/C9/C17/C43
+DECIDE read instance + passes 1-3: 4th identical flag on unchanged PENDING copy; dep DONE, resp target already at head; verdict flagged, recurrence is the finding
+RUN jobs.py critique OPS-LANE-RESPOND-ravi-R2-R --pass 4 --by Learning --side noema --verdict flagged exit 0 queued ENG-critique-16195619
+RUN OPS-LANE-TLDR v12 deliverable 1 check verbatim on 20261217-1117.md (see commit step)
+DECIDE worker layer only: no audio, no inbox/team/HQ post, no resp pre-write
