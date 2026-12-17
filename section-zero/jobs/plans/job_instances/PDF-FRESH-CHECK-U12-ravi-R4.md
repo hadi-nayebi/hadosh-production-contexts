@@ -81,7 +81,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U12-ravi-R4
 type_version: 11
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 4 unit-12 (new input; R1 unit-08, R2 unit-10): independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf (sha256 30c767fc778bbb7b2a51eb43d44d38de367c4fe5b2ace41176ca436c642f00e4)
   cold against transcript/visual/structure standards and the locked transcript; blind, non-maker; both sides run this same input (noema copy-mint at claim); mint-ahead fill enqueued 2026-12-16 (ravi-reviewer
@@ -149,6 +149,7 @@ history:
 - 2026-12-17T01:01:30+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent (C110, MAIN-1950r)
 - '2026-12-17T03:19:58+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T00:49:09+00:00, age 151m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T03:35:58+00:00 IN_REVIEW->DONE
 attempt_history:
 - id: PDF-FRESH-CHECK-U12-ravi-R4
   by: TestB-1824
@@ -178,6 +179,13 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T00:49:09+00:00, age 151m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T03:19:58+00:00'
+reviewed_at: '2026-12-17T03:35:58+00:00'
+review_wait_minutes: 166.8
+review:
+  by: noema-Execute-agent
+  verdict: 'yes'
+  evidence: 'cross-review Execute 2231: 4/4 exit 0 done 0.711 5/5 verdicts true'
+  at: '2026-12-17T03:35:58+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

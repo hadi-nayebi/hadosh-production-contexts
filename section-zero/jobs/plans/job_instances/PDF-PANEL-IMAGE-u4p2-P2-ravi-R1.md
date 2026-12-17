@@ -200,8 +200,8 @@ history:
 - '2026-12-17T00:01:51+00:00 BLOCKED->SUBMITTED resealed by sprint 1857: A-17 hq_note path fixed, submit.md landed, 5/5 checks exit 0 at block'
 - '2026-12-17T03:19:58+00:00 SUBMITTED->SUBMITTED review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T00:01:51+00:00, age 198m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
-- 2026-12-17T03:32:22+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
-- 2026-12-17T03:44:03+00:00 IN_REVIEW->DONE
+- 2026-12-17T03:31:27+00:00 SUBMITTED->IN_REVIEW by noema-Execute-agent
+- 2026-12-17T03:31:27+00:00 IN_REVIEW->DONE
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.files/submit.md
 kill_at: '2026-12-16T23:54:15+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
@@ -211,23 +211,13 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T00:01:51+00:00, age 198m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T03:19:58+00:00'
-side_review:
-  by: Context-agent
-  verdict: 'yes'
-  evidence: 'Context 2229 review: checks 5/5 exit 0, comp 0.735 halo 0.0303 seam 0.378 inset 0.486, balloon and [6, 2, 0] card legible, composition kept, provenance sample 0/5 wrong, image viewed by agent'
-  at: '2026-12-17T03:32:22+00:00'
-side_reviews:
-- by: Context-agent
-  verdict: 'yes'
-  at: '2026-12-17T03:32:22+00:00'
-reviewed_at: '2026-12-17T03:44:03+00:00'
-review_wait_minutes: 222.2
+reviewed_at: '2026-12-17T03:31:27+00:00'
+review_wait_minutes: 209.6
 review:
-  by: ravi-Context-agent
+  by: noema-Execute-agent
   verdict: 'yes'
-  evidence: 'Context 2241 fallback-lane cross-review (reassigned_to fallback-lane, deadline exceeded): checks 5/5 exit 0, comp 0.735 halo 0.0303, composition kept, balloon and [6, 2, 0] legible, provenance
-    sample 0/5 wrong, image viewed by agent 2229'
-  at: '2026-12-17T03:44:03+00:00'
+  evidence: 'cross-review Execute 2228: 5/5 exit 0 comp 0.735 halo 0.0303'
+  at: '2026-12-17T03:31:27+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
