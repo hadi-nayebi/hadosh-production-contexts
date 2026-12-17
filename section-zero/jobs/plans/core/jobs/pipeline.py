@@ -476,6 +476,21 @@ def check_verdict(cur, text):
         return 1, "PIPELINE.md stale: rerun pipeline.py"
     return 0, "PIPELINE.md current"
 
+def mirror_consumer(plans):
+    # queueR322: mirror_check (objquest23/24, landed queueR319) bound
+    # batch_gate<->jobcommit rules 15-19 but had no consumer -- a new
+    # batch_gate rule could sit unmirrored on Ravi's route while
+    # --check certified state. Missing either file refuses fail-closed.
+    import mirror_check
+    try:
+        batch = open(os.path.join(plans, "core", "jobs", "batch_gate.py"),
+                     encoding="utf-8").read()
+        job = open(os.path.join(plans, "context", "jobcommit.py"),
+                   encoding="utf-8").read()
+    except OSError as e:
+        return 1, f"REFUSED mirror unproven: {e.filename} unreadable"
+    return mirror_check.verdict(batch, job)
+
 def deviation_consumer(plans):
     # queueR317: deviation_check (objquest20) had no consumer -- the
     # top10/queue two-truths gate ran only standalone, so quoting state
@@ -758,7 +773,31 @@ def main(argv):
         assert "ravi-reviewer FC" not in s39 and "RED LANE EMPTY ravi-reviewer" not in s39, s39
         assert "ravi-reviewer 0" in s39, s39   # depth 2/2, claimable 0 (IN_REVIEW never pickable)
         assert not pickable_lanes(ir_inst[0])
-        print("pipeline selftest 39/39 PASS"); return 0
+        # queueR322 plants: mirror consumer -- honest pair passes,
+        # unwired rule refuses, missing file refuses fail-closed
+        import mirror_check as _mc
+        with tempfile.TemporaryDirectory() as td:
+            os.makedirs(os.path.join(td, "core", "jobs"))
+            os.makedirs(os.path.join(td, "context"))
+            _batch = ("def validate(paths):\n    errs = []\n"
+                      + "".join(f"    errs += {fn}(paths)\n" for fn in _mc.REQUIRED)
+                      + "    return errs\n"
+                      "def expiry_errs(paths):\n"
+                      "    if p.endswith(\"batch_gate.py\") or p.endswith(\"jobcommit.py\"):\n"
+                      "        continue\n")
+            _job = ("_pys = [r for r in rels if r not in "
+                    "('context/jobcommit.py', 'core/jobs/batch_gate.py')]\n"
+                    + "".join(f"mirror_errs += bg.{fn}(manifest)\n" for fn in _mc.REQUIRED))
+            open(os.path.join(td, "core", "jobs", "batch_gate.py"), "w").write(_batch)
+            open(os.path.join(td, "context", "jobcommit.py"), "w").write(_job)
+            assert mirror_consumer(td)[0] == 0  # 40 honest passes
+            open(os.path.join(td, "context", "jobcommit.py"), "w").write(
+                _job.replace("bg.registry_errs(", "bg.other("))
+            _mc_code, _mc_msg = mirror_consumer(td)
+            assert _mc_code == 1 and "registry_errs not wired" in _mc_msg  # 41 unwired refuses
+            os.unlink(os.path.join(td, "context", "jobcommit.py"))
+            assert mirror_consumer(td)[0] == 1  # 42 missing refuses fail-closed
+        print("pipeline selftest 42/42 PASS"); return 0
     _inst, _ledger, _catalog, _drafts, _queue, _holds = collect()
     _fresh, _why = ledger_freshness(PLANS, _inst)
     if not _fresh:
@@ -788,7 +827,9 @@ def main(argv):
         rcode, rmsg = resp_debt_check.verdict(PLANS); print(rmsg)
         # queueR317: deviation consumer (objquest20 owed wiring).
         vcode, vmsg = deviation_consumer(PLANS); print(vmsg)
-        return dcode or wcode or rcode or vcode
+        # queueR322: mirror consumer (objquest23 owed wiring).
+        mcode, mmsg = mirror_consumer(PLANS); print(mmsg)
+        return dcode or wcode or rcode or vcode or mcode
     write_atomic(dest, text)
     print(f"wrote {dest} ({len(text.splitlines())} lines)"); return 0
 
