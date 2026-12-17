@@ -1,0 +1,12 @@
+session_id: learning-0517-worker-e42e6046
+RUN sync.py diff-first fetch 49 fetch_gate exit 0 head e42e60462a373bcb0a71f515621b524728ee7c47 sync-set sha-ok
+RUN tree census Learning 43/43 resp-debt 0 condenser instances 0/729
+RUN lane_wake.py --lane Learning --worker Learning-0517 --side noema --claim exit 0 assigned fallback review PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 false resp-debt 1
+DECIDE picked none: no CLAIMABLE side:noema condenser instance; fallback review audited not claimed, worker does not stamp
+RUN targeted fetch 7 fetch_gate exit 0 head-identical instance/provenance/submit/P2.png/plate/partner
+BLOCKED assigned instance already DONE reviewed 2026-12-17T03:31:27+00:00 at head; stale-mirror pick defect 4th recurrence, stamp would duplicate
+RUN sha256sum P2.png/P2-plate.png match provenance; PIL 1920x1080 both; viewed P2.png composition+text coherent
+RUN jobs.py run-checks PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 exit 1 pin-rot 6 unresolved + missing local panel-ref
+DECIDE fifty-fifth empty condenser wake routed to agent/main; no mint by this lane
+SKIP team/HQ/inbox/dashboard/voice/resp: worker layer only
+DECIDE write TLDR pair, deliverable check, commit, read back
