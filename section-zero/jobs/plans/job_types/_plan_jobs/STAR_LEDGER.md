@@ -1,6 +1,6 @@
 # Star ledger — 5 stars to graduate
 
-Generated 2026-12-17T08:29:30.330291+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 37 · graduated 7/101 · 468 stars to go. Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
+Generated 2026-12-17T09:10:38.332797+00:00 from git (`muse/sz-jobs`), by `_plan_jobs/star_ledger.py`. Stars 37 · graduated 7/101 · 468 stars to go. Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
 
 ## Stars
 
@@ -49,20 +49,20 @@ Generated 2026-12-17T08:29:30.330291+00:00 from git (`muse/sz-jobs`), by `_plan_
 | Job | Type | Stars | Runs (all) | Rounds failed | Current version | Versions since last ★ | Review/resp files since first mint |
 |---|---|---|---|---|---|---|---|
 | 1 | PDF-SEGMENT | 5/5 | 42 | 0 | v16 | none | 22 |
-| 2 | PDF-SEG-CONTEXT | 5/5 | 82 | 0 | v12 | none | 14 |
+| 2 | PDF-SEG-CONTEXT | 5/5 | 82 | 1 | v12 | none | 14 |
 | 3 | PDF-SEG-DRAFT | 5/5 | 76 | 1 | v18 | v16, v17, v18 | 27 |
-| 4 | PDF-PANEL-IMAGE | 5/5 | 183 | 0 | v9 | none | 13 |
+| 4 | PDF-PANEL-IMAGE | 5/5 | 183 | 0 | v10 | v10 | 14 |
 | 5 | OPS-LANE-WAKEUP | 0/5 | 8 | 0 | v15 | v15 | 0 |
 | 6 | OPS-LANE-RESPOND | 0/5 | 11 | 0 | v15 | v15 | 0 |
 | 7 | PDF-SEG-IMAGE | 5/5 | 67 | 0 | v12 | v12 | 17 |
 | 8 | PDF-ASSEMBLE | 5/5 | 34 | 0 | v14 | v13, v14 | 16 |
 | 9 | ASSET-ADOPT | 1/5 | 31 | 8 | v7 | v6, v7 | 0 |
-| 10 | ASSET-PLAN | 5/5 | 42 | 0 | v21 | v21 | 1 |
+| 10 | ASSET-PLAN | 5/5 | 42 | 0 | v21 | v21 | 20 |
 | 11 | OPS-LANE | 0/5 | 0 | 0 | vNone | none | 43 |
 | 12 | PDF-APPLY | 0/5 | 12 | 0 | v7 | none | 0 |
-| 13 | PDF-FINAL100 | 0/5 | 11 | 0 | v11 | v11 | 11 |
+| 13 | PDF-FINAL100 | 0/5 | 13 | 0 | v11 | v11 | 11 |
 | 14 | PDF-FRESH-CHECK | 1/5 | 29 | 0 | v12 | v12 | 0 |
-| 15 | PDF-LEGIBILITY | 0/5 | 58 | 4 | v16 | v9, v10, v11, v12, v13, v14, v15, v16 | 2 |
+| 15 | PDF-LEGIBILITY | 0/5 | 59 | 4 | v16 | v11, v12, v13, v14, v15, v16 | 15 |
 | 16 | PDF-RAISE10 | 0/5 | 14 | 0 | v9 | none | 0 |
 | 17 | PDF-STAMP80 | 0/5 | 8 | 0 | v11 | none | 0 |
 
@@ -108,7 +108,7 @@ Generated 2026-12-17T08:29:30.330291+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-SEGMENT-U12-noema-REG5 | v16 | INVALIDATED | untimed | 32881651,20bf1ab7,f3992f44 | - | - |
 | PDF-SEGMENT-U14-ravi-REG6 | v16 | INVALIDATED | untimed | 51d0bd76,d2420e71,c7f202d1 | - | - |
 | PDF-SEGMENT-U14-noema-REG6 | v16 | INVALIDATED | untimed | 51d0bd76,d2420e71,c7f202d1 | - | - |
-| PDF-SEGMENT-U12-ravi-REG7 | v16 | PENDING | untimed | 51d0bd76,20bf1ab7,f3992f44 | - | - |
+| PDF-SEGMENT-U12-ravi-REG7 | v16 | CLAIMED | untimed | 51d0bd76,20bf1ab7,f3992f44 | - | - |
 | PDF-SEGMENT-U14-ravi-REG8 | v16 | PENDING | untimed | 51d0bd76,d2420e71,c7f202d1 | - | - |
 | PDF-SEGMENT-U12-noema-REG7 | v16 | PENDING | untimed | 51d0bd76,20bf1ab7,f3992f44 | - | - |
 | PDF-SEGMENT-U14-noema-REG8 | v16 | PENDING | untimed | 51d0bd76,d2420e71,c7f202d1 | - | - |
@@ -181,7 +181,7 @@ Generated 2026-12-17T08:29:30.330291+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-SEG-CONTEXT-U7S2-ravi-PROD | v12 | DONE | 0.9 | 903f9070,b7665d70,535f1016 | 12:36 | Production-agent:yes |
 | PDF-SEG-CONTEXT-U7S3-ravi-PROD | v12 | DONE | 0.7 | 903f9070,b7665d70,535f1016 | 12:39 | Production-agent:yes |
 | PDF-SEG-CONTEXT-U4S1-ravi-CAL | v12 | DONE | 1.5 | 903f9070,706cbec7,d69ac595,75b3bcae,a4f216bc | 14:28 | noema-queueR286:yes |
-| PDF-SEG-CONTEXT-U4S1-noema-CAL | v12 | CLAIMABLE | untimed | adc2efa6,706cbec7,d69ac595,75b3bcae,a4f216bc | - | - |
+| PDF-SEG-CONTEXT-U4S1-noema-CAL | v12 | DONE | 1.7 | adc2efa6,706cbec7,d69ac595,75b3bcae,a4f216bc | 03:33 | ravi-Context-agent:yes |
 | PDF-SEG-CONTEXT-U7S1-ravi-REG1 | v12 | DONE | 1.8 | adc2efa6,b7665d70,535f1016 | 00:03 | check-review:yes |
 | PDF-SEG-CONTEXT-U7S1-noema-REG1 | v12 | DONE | 1.6 | adc2efa6,b7665d70,535f1016 | 01:33 | ravi-Production-agent:yes |
 | PDF-SEG-CONTEXT-U10S1-ravi-REG2 | v12 | DONE | 2.3 | adc2efa6,42c28f33,18763a19 | 23:56 | check-review:yes |
@@ -263,7 +263,7 @@ Generated 2026-12-17T08:29:30.330291+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-SEG-DRAFT-U4S1-ravi-CAL | v16 | DONE | 2.4 | 903f9070,d69ac595,a4f216bc | 14:38 | noema-queueR288:yes |
 | PDF-SEG-DRAFT-U4S1-noema-CAL | v18 | PENDING | untimed | 903f9070,d69ac595,a4f216bc | - | - |
 | PDF-SEG-DRAFT-U7S1-ravi-REG1 | v18 | DONE | 2.9 | adc2efa6,b7665d70,bcfa2230,535f1016 | 00:16 | ravi-TestB-agent:yes |
-| PDF-SEG-DRAFT-U7S1-noema-REG1 | v18 | CLAIMED | untimed | 443b3db7,b7665d70,bcfa2230,535f1016 | - | - |
+| PDF-SEG-DRAFT-U7S1-noema-REG1 | v18 | KILLED | untimed | 443b3db7,b7665d70,bcfa2230,535f1016 | - | - |
 | PDF-SEG-DRAFT-U8S3-ravi-REG2 | v18 | DONE | 2.6 | adc2efa6,f120a07a,be9349ed,b4caca07 | 00:16 | ravi-Context-agent:yes |
 | PDF-SEG-DRAFT-U8S3-noema-REG2 | v18 | DONE | 1.9 | adc2efa6,f120a07a,be9349ed,b4caca07 | 00:56 | ravi-Production-agent:yes |
 | PDF-SEG-DRAFT-U12S3-ravi-REG3 | v18 | DONE | 1.4 | adc2efa6,f3992f44,831f69bb,1d02cb89 | 00:34 | ravi-Context-agent:yes |
@@ -429,7 +429,7 @@ Generated 2026-12-17T08:29:30.330291+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-PANEL-IMAGE-U4S1P3-noema-CAL | v9 | HELD | untimed | b0420790,293bf267,706cbec7,75b3bcae | - | - |
 | PDF-PANEL-IMAGE-U4S1P4-noema-CAL | v9 | HELD | untimed | b0420790,c4e2aa94,706cbec7,75b3bcae | - | - |
 | PDF-PANEL-IMAGE-U7S2P3-ravi-REG1 | v9 | DONE | 3.8 | b0420790,e25e7394,0858be39,f33f6280 | 00:10 | ravi-Context-agent:yes |
-| PDF-PANEL-IMAGE-U7S2P3-noema-REG1 | v9 | CLAIMED | untimed | b0420790,e25e7394,0858be39,f33f6280 | - | - |
+| PDF-PANEL-IMAGE-U7S2P3-noema-REG1 | v9 | KILLED | untimed | b0420790,e25e7394,0858be39,f33f6280 | - | - |
 | PDF-PANEL-IMAGE-U7S3P5-ravi-REG2 | v9 | REJECTED | 4.1 | b0420790,db4a1f60,2039d32a,7b3c4a06 | 00:11 | ravi-Context-agent:no |
 | PDF-PANEL-IMAGE-U7S3P5-noema-REG2 | v9 | DONE | 2.1 | b0420790,db4a1f60,2039d32a,7b3c4a06 | 01:00 | ravi-Production-agent:yes |
 | PDF-PANEL-IMAGE-U12S3P8-ravi-REG3 | v9 | DONE | 2.1 | b0420790,f875a006,e0e57f57,b0aad823 | 00:35 | ravi-TestB-agent:yes |
@@ -441,10 +441,10 @@ Generated 2026-12-17T08:29:30.330291+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-PANEL-IMAGE-U7S3P6-ravi-REG2 | v9 | DONE | 2.6 | abf1da27,7fd512a2,e6a3e63e,7b3c4a06 | 01:53 | ravi-Context-agent:yes |
 | PDF-PANEL-IMAGE-U7S3P7-ravi-REG2 | v9 | DONE | 3.7 | abf1da27,e08c3903,9b70ee0f,7b3c4a06 | 01:56 | ravi-Context-agent:yes |
 | PDF-PANEL-IMAGE-U7S3P8-ravi-REG2 | v9 | DONE | 3.5 | abf1da27,122a6998,cb1cb1b8,7b3c4a06 | 02:00 | ravi-sprint0315-stamp:yes |
-| PDF-PANEL-IMAGE-U7S2P4-noema-REG1 | v9 | CLAIMABLE | untimed | abf1da27,00491878,30f344cf,f33f6280 | - | - |
-| PDF-PANEL-IMAGE-U7S3P6-noema-REG2 | v9 | CLAIMABLE | untimed | abf1da27,7fd512a2,e6a3e63e,7b3c4a06 | - | - |
-| PDF-PANEL-IMAGE-U7S3P7-noema-REG2 | v9 | CLAIMABLE | untimed | abf1da27,e08c3903,9b70ee0f,7b3c4a06 | - | - |
-| PDF-PANEL-IMAGE-U7S3P8-noema-REG2 | v9 | CLAIMABLE | untimed | abf1da27,122a6998,cb1cb1b8,7b3c4a06 | - | - |
+| PDF-PANEL-IMAGE-U7S2P4-noema-REG1 | v9 | DONE | 2.9 | abf1da27,00491878,30f344cf,f33f6280 | 03:45 | ravi-TestB-agent:yes |
+| PDF-PANEL-IMAGE-U7S3P6-noema-REG2 | v9 | DONE | 1.8 | abf1da27,7fd512a2,e6a3e63e,7b3c4a06 | 03:44 | ravi-Context-agent:yes |
+| PDF-PANEL-IMAGE-U7S3P7-noema-REG2 | v9 | DONE | 1.3 | abf1da27,e08c3903,9b70ee0f,7b3c4a06 | 03:45 | ravi-Context-agent:yes |
+| PDF-PANEL-IMAGE-U7S3P8-noema-REG2 | v9 | DONE | 1.5 | abf1da27,122a6998,cb1cb1b8,7b3c4a06 | 03:49 | ravi-Context-agent:yes |
 | PDF-PANEL-IMAGE-U7S4P9-ravi-REG3 | v9 | PENDING | untimed | 51d0bd76,fbb42833,e632648e,697a7dd2 | - | - |
 | PDF-PANEL-IMAGE-U7S4P10-ravi-REG3 | v9 | PENDING | untimed | 51d0bd76,7719e500,cc03115d,697a7dd2 | - | - |
 | PDF-PANEL-IMAGE-U7S4P11-ravi-REG3 | v9 | PENDING | untimed | 51d0bd76,70d8f09b,78ebf845,697a7dd2 | - | - |
@@ -558,19 +558,19 @@ Generated 2026-12-17T08:29:30.330291+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-ASSEMBLE-U11-ravi-REG2 | v13 | DONE | 3.0 | b0420790,7cdce132,5186e42e,afee6c37,f85b1022,990def85,5cc4fcac,633a678c | 00:03 | check-review:yes |
 | PDF-ASSEMBLE-U11-noema-REG2 | v13 | INVALIDATED | untimed | b0420790,7cdce132,5186e42e,afee6c37,f85b1022,990def85,5cc4fcac,633a678c | - | - |
 | PDF-ASSEMBLE-U6-ravi-REG3 | v13 | DONE | 2.5 | 99d03d60,b0420790,fb45ccdb,b8cad0b2,52d2b248,9c9bc657,ae8a8661,3a7e1415 | 01:08 | check-review:yes |
-| PDF-ASSEMBLE-U6-noema-REG3 | v13 | CLAIMABLE | untimed | 99d03d60,b0420790,fb45ccdb,b8cad0b2,52d2b248,9c9bc657,ae8a8661,3a7e1415 | - | - |
+| PDF-ASSEMBLE-U6-noema-REG3 | v13 | DONE | 2.0 | 99d03d60,b0420790,fb45ccdb,b8cad0b2,52d2b248,9c9bc657,ae8a8661,3a7e1415 | 03:39 | ravi-TestB-agent:yes |
 | PDF-ASSEMBLE-U11-ravi-REG4 | v13 | DONE | 4.1 | abf1da27,7cdce132,5186e42e,afee6c37,f85b1022,990def85,5cc4fcac,633a678c | 02:05 | check-review:yes |
-| PDF-ASSEMBLE-U11-noema-REG4 | v13 | CLAIMABLE | untimed | abf1da27,7cdce132,5186e42e,afee6c37,f85b1022,990def85,5cc4fcac,633a678c | - | - |
-| PDF-ASSEMBLE-U8-ravi-REG5 | v13 | PENDING | untimed | 51d0bd76,2054fc45,fb45ccdb,10d7bec0,602a46e7,145ad0c6,9596cf90,ce4665c2,351f083c,b4caca07 | - | - |
-| PDF-ASSEMBLE-U9-ravi-REG5 | v14 | PENDING | untimed | 51d0bd76,2054fc45,fb45ccdb,dc6eea62,17af0a33,e5cded56,dadbf851,c3dcdb71,58959399 | - | - |
+| PDF-ASSEMBLE-U11-noema-REG4 | v13 | SUBMITTED | 1.4 | abf1da27,7cdce132,5186e42e,afee6c37,f85b1022,990def85,5cc4fcac,633a678c | 03:49 | - |
+| PDF-ASSEMBLE-U8-ravi-REG5 | v13 | SUBMITTED | 1.7 | 51d0bd76,2054fc45,fb45ccdb,10d7bec0,602a46e7,145ad0c6,9596cf90,ce4665c2,351f083c,b4caca07 | 03:35 | - |
+| PDF-ASSEMBLE-U9-ravi-REG5 | v14 | IN_REVIEW | 3.0 | 51d0bd76,2054fc45,fb45ccdb,dc6eea62,17af0a33,e5cded56,dadbf851,c3dcdb71,58959399 | 04:04 | - |
 | PDF-ASSEMBLE-U10-ravi-REG5 | v14 | PENDING | untimed | 51d0bd76,2054fc45,fb45ccdb,67367eb6,e3cd8e93,e1a77c7f,ce0d0669,d8fcf85d,ba64f711,18763a19 | - | - |
 | PDF-ASSEMBLE-U12-ravi-REG5 | v14 | PENDING | untimed | 51d0bd76,2054fc45,fb45ccdb,58dbcc31,374d870a,253d78a4,86202867,1fa7bbc6,52fc77e5,5d70bd6b,1d02cb89 | - | - |
 | PDF-ASSEMBLE-U13-ravi-REG5 | v14 | PENDING | untimed | 51d0bd76,2054fc45,fb45ccdb,fd213e42,801718f8,a800e887,66f9c2a0,ee2c22fd,81c3e627,baefd307,e496dbe7,5f9da1b0 | - | - |
 | PDF-ASSEMBLE-U14-ravi-REG5 | v14 | PENDING | untimed | 51d0bd76,2054fc45,fb45ccdb,a8dea155,242dbcf7,a1e6eeb8,0d53961d,4da04a1e | - | - |
-| PDF-ASSEMBLE-U8-noema-REG5 | v14 | CLAIMABLE | untimed | 51d0bd76,2054fc45,fb45ccdb,10d7bec0,602a46e7,145ad0c6,9596cf90,ce4665c2,351f083c,b4caca07 | - | - |
+| PDF-ASSEMBLE-U8-noema-REG5 | v14 | CLAIMED | untimed | 51d0bd76,2054fc45,fb45ccdb,10d7bec0,602a46e7,145ad0c6,9596cf90,ce4665c2,351f083c,b4caca07 | - | - |
 | PDF-ASSEMBLE-U9-noema-REG5 | v14 | CLAIMABLE | untimed | 51d0bd76,2054fc45,fb45ccdb,dc6eea62,17af0a33,e5cded56,dadbf851,c3dcdb71,58959399 | - | - |
 | PDF-ASSEMBLE-U10-noema-REG5 | v14 | PENDING | untimed | 51d0bd76,2054fc45,fb45ccdb,67367eb6,e3cd8e93,e1a77c7f,ce0d0669,d8fcf85d,ba64f711,18763a19 | - | - |
-| PDF-ASSEMBLE-U12-noema-REG5 | v14 | CLAIMABLE | untimed | 51d0bd76,2054fc45,fb45ccdb,58dbcc31,374d870a,253d78a4,86202867,1fa7bbc6,52fc77e5,5d70bd6b,1d02cb89 | - | - |
+| PDF-ASSEMBLE-U12-noema-REG5 | v14 | SUBMITTED | 1.9 | 51d0bd76,2054fc45,fb45ccdb,58dbcc31,374d870a,253d78a4,86202867,1fa7bbc6,52fc77e5,5d70bd6b,1d02cb89 | 04:05 | - |
 | PDF-ASSEMBLE-U13-noema-REG5 | v14 | PENDING | untimed | 51d0bd76,2054fc45,fb45ccdb,fd213e42,801718f8,a800e887,66f9c2a0,ee2c22fd,81c3e627,baefd307,e496dbe7,5f9da1b0 | - | - |
 | PDF-ASSEMBLE-U14-noema-REG5 | v14 | CLAIMABLE | untimed | 51d0bd76,2054fc45,fb45ccdb,a8dea155,242dbcf7,a1e6eeb8,0d53961d,4da04a1e | - | - |
 | ASSET-ADOPT-U3-noema-R1 | v4 | HELD | untimed | 903f9070,6d749a92,6782d2d6,8a12bf85 | - | - |
@@ -650,13 +650,13 @@ Generated 2026-12-17T08:29:30.330291+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-APPLY-U6-noema-R1 | v7 | CANCELLED | untimed | adc2efa6,0ca80619,4a14fde7,3a7e1415 | - | - |
 | PDF-APPLY-U6-ravi-R2 | v7 | CANCELLED | untimed | adc2efa6,0ca80619,4a14fde7,3a7e1415 | - | - |
 | PDF-APPLY-U6-noema-R2 | v7 | CANCELLED | untimed | adc2efa6,0ca80619,4a14fde7,3a7e1415 | - | - |
-| PDF-APPLY-U6-ravi-R3 | v7 | HELD | untimed | 443b3db7,0ca80619,4a14fde7,3a7e1415 | - | - |
-| PDF-APPLY-U6-ravi-R4 | v7 | HELD | untimed | 443b3db7,0ca80619,4a14fde7,3a7e1415 | - | - |
-| PDF-APPLY-U6-noema-R3 | v7 | HELD | untimed | 443b3db7,0ca80619,4a14fde7,3a7e1415 | - | - |
-| PDF-APPLY-U6-noema-R4 | v7 | HELD | untimed | 443b3db7,0ca80619,4a14fde7,3a7e1415 | - | - |
+| PDF-APPLY-U6-ravi-R3 | v7 | INVALIDATED | untimed | 443b3db7,0ca80619,4a14fde7,3a7e1415 | - | - |
+| PDF-APPLY-U6-ravi-R4 | v7 | INVALIDATED | untimed | 443b3db7,0ca80619,4a14fde7,3a7e1415 | - | - |
+| PDF-APPLY-U6-noema-R3 | v7 | INVALIDATED | untimed | 443b3db7,0ca80619,4a14fde7,3a7e1415 | - | - |
+| PDF-APPLY-U6-noema-R4 | v7 | INVALIDATED | untimed | 443b3db7,0ca80619,4a14fde7,3a7e1415 | - | - |
 | PDF-APPLY-U6-ravi-R6 | v7 | ESCALATED | untimed | 51d0bd76,baf43a9c,4a14fde7,3a7e1415 | - | - |
-| PDF-APPLY-U6-noema-R5 | v7 | HELD | untimed | 51d0bd76,93cdae47,4a14fde7,3a7e1415 | - | - |
-| PDF-APPLY-U6-ravi-R5 | v7 | HELD | untimed | 51d0bd76,93cdae47,4a14fde7,3a7e1415 | - | - |
+| PDF-APPLY-U6-noema-R5 | v7 | INVALIDATED | untimed | 51d0bd76,93cdae47,4a14fde7,3a7e1415 | - | - |
+| PDF-APPLY-U6-ravi-R5 | v7 | INVALIDATED | untimed | 51d0bd76,93cdae47,4a14fde7,3a7e1415 | - | - |
 | PDF-APPLY-U6-noema-R6 | v7 | ESCALATED | untimed | 51d0bd76,baf43a9c,4a14fde7,3a7e1415 | - | - |
 | PDF-FINAL100-U01-ravi-ADOPT | v11 | DONE | untimed | - | 13:26 | - |
 | PDF-FINAL100-U03-ravi-ADOPT | v11 | DONE | untimed | - | 16:27 | - |
@@ -667,8 +667,10 @@ Generated 2026-12-17T08:29:30.330291+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-FINAL100-U6-noema-R1 | v11 | CANCELLED | untimed | adc2efa6,8a862e03,35f58203,3a7e1415 | - | - |
 | PDF-FINAL100-U7-ravi-R2 | v11 | ESCALATED | untimed | adc2efa6,6d39bc8a,f422f759 | - | - |
 | PDF-FINAL100-U7-noema-R2 | v11 | ESCALATED | untimed | adc2efa6,6d39bc8a,f422f759 | - | - |
-| PDF-FINAL100-U6-ravi-R2 | v11 | HELD | untimed | 443b3db7,8a862e03,5bad382d,3a7e1415 | - | - |
-| PDF-FINAL100-U6-noema-R2 | v11 | HELD | untimed | 443b3db7,8a862e03,5bad382d,3a7e1415 | - | - |
+| PDF-FINAL100-U6-ravi-R2 | v11 | INVALIDATED | untimed | 443b3db7,8a862e03,5bad382d,3a7e1415 | - | - |
+| PDF-FINAL100-U6-noema-R2 | v11 | INVALIDATED | untimed | 443b3db7,8a862e03,5bad382d,3a7e1415 | - | - |
+| PDF-FINAL100-U6-ravi-R3 | v11 | HELD | untimed | 51d0bd76,8a862e03,5bad382d,3a7e1415 | - | - |
+| PDF-FINAL100-U6-noema-R3 | v11 | HELD | untimed | 51d0bd76,8a862e03,5bad382d,3a7e1415 | - | - |
 | PDF-FRESH-CHECK-U8-ravi-R1 | v9 | INVALIDATED | untimed | - | - | - |
 | PDF-FRESH-CHECK-U10-ravi-R2 | v9 | INVALIDATED | untimed | - | - | - |
 | PDF-FRESH-CHECK-U10-ravi-R2-R | v10 | INVALIDATED | untimed | - | - | - |
@@ -681,7 +683,7 @@ Generated 2026-12-17T08:29:30.330291+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-FRESH-CHECK-U12-ravi-R4 | v11 | DONE | 6.1 | - | 19:49 | noema-Execute-agent:yes |
 | PDF-FRESH-CHECK-U9-noema-R3 | v11 | DONE | 3.0 | - | 19:08 | ravi-TestB-agent:yes |
 | PDF-FRESH-CHECK-U12-noema-R4 | v11 | DONE | 3.9 | - | 19:20 | ravi-tldr1949:yes |
-| PDF-FRESH-CHECK-U14-noema-R5 | v11 | SUBMITTED | 2.2 | - | 22:06 | - |
+| PDF-FRESH-CHECK-U14-noema-R5 | v11 | DONE | 2.2 | - | 22:06 | ravi-TestB-agent:yes |
 | PDF-FRESH-CHECK-U14-ravi-R5 | v11 | DONE | 4.2 | - | 21:56 | ravi-sprint2304b-agent:yes |
 | PDF-FRESH-CHECK-U13-ravi-R6 | v11 | DONE | 4.4 | - | 23:58 | ravi-Context-agent:yes |
 | PDF-FRESH-CHECK-U13-noema-R6 | v11 | REJECTED | 3.4 | - | 01:13 | ravi-main-xreview:no |
@@ -693,10 +695,10 @@ Generated 2026-12-17T08:29:30.330291+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-FRESH-CHECK-U6-ravi-R9 | v12 | INVALIDATED | untimed | - | - | - |
 | PDF-FRESH-CHECK-U6-noema-R9 | v12 | INVALIDATED | untimed | - | - | - |
 | PDF-FRESH-CHECK-U11-ravi-R8 | v12 | PENDING | untimed | - | - | - |
-| PDF-FRESH-CHECK-U11-noema-R8 | v12 | CLAIMABLE | untimed | - | - | - |
+| PDF-FRESH-CHECK-U11-noema-R8 | v12 | BLOCKED | untimed | - | - | - |
 | PDF-FRESH-CHECK-U6-ravi-R10 | v12 | PENDING | untimed | - | - | - |
 | PDF-FRESH-CHECK-U8-noema-R9 | v12 | CLAIMABLE | untimed | - | - | - |
-| PDF-FRESH-CHECK-U8-ravi-R9 | v12 | PENDING | untimed | - | - | - |
+| PDF-FRESH-CHECK-U8-ravi-R9 | v12 | BLOCKED | untimed | - | - | - |
 | PDF-FRESH-CHECK-U6-noema-R10 | v12 | PENDING | untimed | - | - | - |
 | PDF-LEGIBILITY-U10-ravi-R1 | v8 | DONE | 0.8 | 903f9070,7125ffa9,6964f6bc,67367eb6,e3cd8e93,e1a77c7f,ce0d0669,d8fcf85d,ba64f711 | 12:24 | tldr1222:yes |
 | PDF-LEGIBILITY-U9-ravi-R2 | v8 | DONE | 1.1 | 903f9070,edd88029,e84955f1,dc6eea62,17af0a33,e5cded56,dadbf851,c3dcdb71 | 12:27 | noema-queueR272:yes |
@@ -735,7 +737,7 @@ Generated 2026-12-17T08:29:30.330291+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-LEGIBILITY-U6-noema-R9 | v16 | INVALIDATED | untimed | adc2efa6,8e5f1a46,60de1629,b8cad0b2,52d2b248,9c9bc657,ae8a8661 | - | - |
 | PDF-LEGIBILITY-U6-ravi-R10 | v16 | DONE | 2.8 | 443b3db7,01003fcb,5bad382d,b8cad0b2,52d2b248,9c9bc657,ae8a8661 | 01:44 | ravi-sprint0315-stamp:yes |
 | PDF-LEGIBILITY-U6-noema-R10 | v16 | HELD | untimed | 443b3db7,01003fcb,5bad382d,b8cad0b2,52d2b248,9c9bc657,ae8a8661 | - | - |
-| PDF-LEGIBILITY-U8-noema-R6-R | v16 | CLAIMED | untimed | adc2efa6,b84e2b91,a87d15c1,10d7bec0,602a46e7,145ad0c6,9596cf90,ce4665c2,351f083c | - | - |
+| PDF-LEGIBILITY-U8-noema-R6-R | v16 | KILLED | untimed | adc2efa6,b84e2b91,a87d15c1,10d7bec0,602a46e7,145ad0c6,9596cf90,ce4665c2,351f083c | - | - |
 | PDF-LEGIBILITY-U2-ravi-CAL5 | v16 | INVALIDATED | untimed | 443b3db7,4153b3a0,87ee149f,000a7b09 | - | - |
 | PDF-LEGIBILITY-U2-noema-CAL5 | v16 | INVALIDATED | untimed | 443b3db7,4153b3a0,87ee149f,000a7b09 | - | - |
 | PDF-LEGIBILITY-U3-ravi-CAL5 | v16 | INVALIDATED | untimed | 443b3db7,6782d2d6,a22ebf4a,67974f2c | - | - |
@@ -744,18 +746,19 @@ Generated 2026-12-17T08:29:30.330291+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-LEGIBILITY-U3-ravi-CAL6 | v16 | INVALIDATED | untimed | 51d0bd76,6782d2d6,a22ebf4a,67974f2c | - | - |
 | PDF-LEGIBILITY-U2-noema-CAL6 | v16 | INVALIDATED | untimed | 51d0bd76,4153b3a0,87ee149f,000a7b09 | - | - |
 | PDF-LEGIBILITY-U3-noema-CAL6 | v16 | INVALIDATED | untimed | 51d0bd76,6782d2d6,a22ebf4a,67974f2c | - | - |
-| PDF-LEGIBILITY-U8-ravi-R10 | v16 | IN_REVIEW | 3.0 | 51d0bd76,6efe6d00,63514694,10d7bec0,602a46e7,145ad0c6,9596cf90,ce4665c2,351f083c | 02:59 | - |
-| PDF-LEGIBILITY-U11-noema-R9 | v16 | CLAIMABLE | untimed | 51d0bd76,2e4546c8,c2c4a7df,7cdce132,5186e42e,afee6c37,f85b1022,990def85,5cc4fcac | - | - |
-| PDF-LEGIBILITY-U11-ravi-R9 | v16 | IN_REVIEW | 3.9 | 51d0bd76,2e4546c8,c2c4a7df,7cdce132,5186e42e,afee6c37,f85b1022,990def85,5cc4fcac | 02:49 | - |
-| PDF-LEGIBILITY-U12-noema-R11 | v16 | CLAIMABLE | untimed | 51d0bd76,2e41ff9a,c6643ff6,58dbcc31,374d870a,253d78a4,86202867,1fa7bbc6,52fc77e5,5d70bd6b | - | - |
-| PDF-LEGIBILITY-U12-ravi-R11 | v16 | IN_REVIEW | 4.2 | 51d0bd76,2e41ff9a,c6643ff6,58dbcc31,374d870a,253d78a4,86202867,1fa7bbc6,52fc77e5,5d70bd6b | 02:53 | - |
-| PDF-LEGIBILITY-U13-noema-R12 | v16 | CLAIMABLE | untimed | 51d0bd76,57152d7f,58714afc,fd213e42,801718f8,a800e887,66f9c2a0,ee2c22fd,81c3e627,baefd307,e496dbe7 | - | - |
-| PDF-LEGIBILITY-U13-ravi-R12 | v16 | IN_REVIEW | 3.8 | 51d0bd76,57152d7f,58714afc,fd213e42,801718f8,a800e887,66f9c2a0,ee2c22fd,81c3e627,baefd307,e496dbe7 | 02:54 | - |
-| PDF-LEGIBILITY-U8-noema-R10 | v16 | CLAIMABLE | untimed | 51d0bd76,6efe6d00,63514694,10d7bec0,602a46e7,145ad0c6,9596cf90,ce4665c2,351f083c | - | - |
+| PDF-LEGIBILITY-U8-ravi-R10 | v16 | DONE | 3.0 | 51d0bd76,6efe6d00,63514694,10d7bec0,602a46e7,145ad0c6,9596cf90,ce4665c2,351f083c | 02:59 | check-review:yes |
+| PDF-LEGIBILITY-U11-noema-R9 | v16 | SUBMITTED | 2.0 | 51d0bd76,2e4546c8,c2c4a7df,7cdce132,5186e42e,afee6c37,f85b1022,990def85,5cc4fcac | 03:55 | - |
+| PDF-LEGIBILITY-U11-ravi-R9 | v16 | DONE | 3.9 | 51d0bd76,2e4546c8,c2c4a7df,7cdce132,5186e42e,afee6c37,f85b1022,990def85,5cc4fcac | 02:49 | check-review:yes |
+| PDF-LEGIBILITY-U12-noema-R11 | v16 | SUBMITTED | 1.5 | 51d0bd76,2e41ff9a,c6643ff6,58dbcc31,374d870a,253d78a4,86202867,1fa7bbc6,52fc77e5,5d70bd6b | 03:54 | - |
+| PDF-LEGIBILITY-U12-ravi-R11 | v16 | DONE | 4.2 | 51d0bd76,2e41ff9a,c6643ff6,58dbcc31,374d870a,253d78a4,86202867,1fa7bbc6,52fc77e5,5d70bd6b | 02:53 | check-review:yes |
+| PDF-LEGIBILITY-U13-noema-R12 | v16 | SUBMITTED | 1.3 | 51d0bd76,57152d7f,58714afc,fd213e42,801718f8,a800e887,66f9c2a0,ee2c22fd,81c3e627,baefd307,e496dbe7 | 04:00 | - |
+| PDF-LEGIBILITY-U13-ravi-R12 | v16 | DONE | 3.8 | 51d0bd76,57152d7f,58714afc,fd213e42,801718f8,a800e887,66f9c2a0,ee2c22fd,81c3e627,baefd307,e496dbe7 | 02:54 | check-review:yes |
+| PDF-LEGIBILITY-U8-noema-R10 | v16 | SUBMITTED | 2.0 | 51d0bd76,6efe6d00,63514694,10d7bec0,602a46e7,145ad0c6,9596cf90,ce4665c2,351f083c | 04:02 | - |
 | PDF-LEGIBILITY-U2-ravi-CAL7 | v16 | PENDING | untimed | 51d0bd76,4153b3a0,87ee149f,000a7b09 | - | - |
 | PDF-LEGIBILITY-U3-ravi-CAL7 | v16 | PENDING | untimed | 51d0bd76,6782d2d6,a22ebf4a,67974f2c | - | - |
-| PDF-LEGIBILITY-U2-noema-CAL7 | v16 | PENDING | untimed | 51d0bd76,4153b3a0,87ee149f,000a7b09 | - | - |
+| PDF-LEGIBILITY-U2-noema-CAL7 | v16 | REJECTED | 3.4 | 51d0bd76,4153b3a0,87ee149f,000a7b09 | 03:38 | ravi-TestB-agent:no |
 | PDF-LEGIBILITY-U3-noema-CAL7 | v16 | PENDING | untimed | 51d0bd76,6782d2d6,a22ebf4a,67974f2c | - | - |
+| PDF-LEGIBILITY-U2-noema-CAL7-R | v16 | PENDING | untimed | 51d0bd76,4153b3a0,87ee149f,000a7b09 | - | - |
 | PDF-RAISE10-U10-ravi-R1 | v9 | INVALIDATED | untimed | adc2efa6,c2d2f200,6964f6bc | - | - |
 | PDF-RAISE10-U10-noema-R1 | v9 | INVALIDATED | untimed | adc2efa6,c2d2f200,6964f6bc | - | - |
 | PDF-RAISE10-U12-ravi-R2 | v9 | INVALIDATED | untimed | adc2efa6,73186dcc,64288c9a | - | - |
@@ -774,30 +777,30 @@ Generated 2026-12-17T08:29:30.330291+00:00 from git (`muse/sz-jobs`), by `_plan_
 | PDF-STAMP80-U6-noema-R1 | v11 | CANCELLED | untimed | adc2efa6,8a862e03,35f58203 | - | - |
 | PDF-STAMP80-U7-ravi-R2 | v11 | HELD | untimed | adc2efa6,6d39bc8a | - | - |
 | PDF-STAMP80-U7-noema-R2 | v11 | HELD | untimed | adc2efa6,6d39bc8a | - | - |
-| PDF-STAMP80-U6-ravi-R2 | v11 | PENDING | untimed | 443b3db7,8a862e03,5bad382d | - | - |
-| PDF-STAMP80-U6-noema-R2 | v11 | PENDING | untimed | 443b3db7,8a862e03,5bad382d | - | - |
+| PDF-STAMP80-U6-ravi-R2 | v11 | INVALIDATED | untimed | 443b3db7,8a862e03,5bad382d | - | - |
+| PDF-STAMP80-U6-noema-R2 | v11 | INVALIDATED | untimed | 443b3db7,8a862e03,5bad382d | - | - |
 | PDF-STAMP80-U6-ravi-R3 | v11 | PENDING | untimed | 51d0bd76,8a862e03,29ec5b73,5bad382d,c4c3c3fc,9639cbfe | - | - |
 | PDF-STAMP80-U6-noema-R3 | v11 | PENDING | untimed | 51d0bd76,8a862e03,29ec5b73,5bad382d,c4c3c3fc,9639cbfe | - | - |
 
 ## Totals
 
-- Runs: 708 (217 untimed) · failed rounds 13 · copies pending other side 278
-- Cost: worker-minutes per star 28.72 (runs only; cross-reviews and owner fixes carry no start stamp yet, so they are not in this number)
-- Runs per star 19.14 · fix versions per star 0.19
+- Runs: 711 (205 untimed) · failed rounds 14 · copies pending other side 278
+- Cost: worker-minutes per star 29.51 (runs only; cross-reviews and owner fixes carry no start stamp yet, so they are not in this number)
+- Runs per star 19.22 · fix versions per star 0.19
 - Duration: mean wall-minutes per star 69.7 (round start or previous star → star, waits included)
 - Peak concurrent runs measured 7
 
 ## Projection (estimate)
 
-- Throughput across open jobs together: 0.34–1.37 stars per wall-hour (middle 0.35).
-- 468 stars to go → about 340.8–1392.1 wall-hours (middle 1330.2), if the rate holds. An estimate, not a commitment.
+- Throughput across open jobs together: 0.33–1.37 stars per wall-hour (middle 0.35).
+- 468 stars to go → about 340.8–1400.8 wall-hours (middle 1330.2), if the rate holds. An estimate, not a commitment.
 - Ceiling if all three open jobs keep one round in flight at the measured per-star pace: 2.37 stars/h → about 197.2 wall-hours. Not reached yet: rounds have mostly waited on reviews and fixes, not run side by side.
-- Based on 37 stars, 217 untimed run(s); first rounds of easy PDF jobs, so later jobs may be slower.
+- Based on 37 stars, 205 untimed run(s); first rounds of easy PDF jobs, so later jobs may be slower.
 
 ## Capacity check
 
 - Model: 3 open jobs × (2 runs + 2 cross-reviews) = up to 12 concurrent workers; measured peak concurrent runs 7.
-- Machine now: load 2.4 on 4 CPUs = 60% (ceiling 80%) → room.
+- Machine now: load 2.05 on 4 CPUs = 51% (ceiling 80%) → room.
 
 ## How the estimate is computed
 
