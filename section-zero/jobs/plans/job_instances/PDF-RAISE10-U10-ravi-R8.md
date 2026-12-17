@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U10-ravi-R8
 type_version: 10
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R8 PDF-RAISE10 v10 (accept_output false): raise unit-10 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf (sha256 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using consolidation plans/context/units/unit-10/consolidation_v2.json (work 61.75); pre-stamp raise -- unit-10 has no HADI_FEEDBACK (RAISE10
@@ -148,8 +148,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Teamwork-W101640
+claimed_at: '2026-12-17T21:39:04+00:00'
 maker_run: ''
 held_since: '2026-12-17T18:52:21+00:00'
 held_minutes: 0
@@ -182,13 +182,18 @@ critique:
   by: noema-pipeline-next1614
   at: '2026-12-17T21:17:22+00:00'
   verdict: clean
-  note: 'pass2 noema approve: pair identical input_sha 405e0a9e, deps ASSEMBLE-U10-ravi-REG5 + LEGIBILITY-U10 R15 DONE verified targeted, targets side-suffixed disjoint, pass1 fixed ravi; readiness PENDING->CLAIMABLE inputs ready'
+  note: 'pass2 noema approve: pair identical input_sha 405e0a9e, deps ASSEMBLE-U10-ravi-REG5 + LEGIBILITY-U10 R15 DONE verified targeted, targets side-suffixed disjoint, pass1 fixed ravi; readiness PENDING->CLAIMABLE
+    inputs ready'
   side: noema
 history:
 - 2026-12-17T18:49:52+00:00 PLANNED->PENDING minted
 - 2026-12-17T18:52:21+00:00 PENDING->HELD waiting PDF-LEGIBILITY-U10-ravi-R15
 - '2026-12-17T21:02:50+00:00 HELD->PENDING released W3: deps PDF-ASSEMBLE-U10-ravi-REG5 + PDF-LEGIBILITY-U10-ravi-R15 DONE in fresh git 8f8dfedb; critique pass1 preserved, pass2 owed'
+- 2026-12-17T21:39:04+00:00 CLAIMABLE->CLAIMED by Teamwork-W101640
 held_count: 1
+skill_path: plans/job_types/_skills/PDF-RAISE10.skill.md
+skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
+kill_at: '2026-12-17T21:59:04+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
@@ -233,3 +238,6 @@ Trailers: `Job-Type: PDF-RAISE10@v10` · `Lifecycle: SUBMITTED` · `Film-Delta: 
 - A standard pdf_build_entries missing or the pinned build_entry outside it: STOP, HELD with held_on naming the standard key / entry.
 - A reader found globbing PDF versions: not this raise's failure; it is H-PDF-READER-PIN (HARDENING.md) until that reader takes the pinned path@sha.
 - Legibility verdict fail on the source sha: do not claim (HELD, held_on naming the legibility_note); the fail routes by the checklist fix_type to its fix job, and a raise is minted only on the fixed PDF's new sha with its own PDF-LEGIBILITY pass.
+
+## BACKLOG W10 claim note (2026-12-17 16:40 EST)
+Claimed through the picker only (`lane_wake.py --lane Teamwork --worker Teamwork-W101640 --side ravi --claim`) for the Teamwork lane wakeup: this instance is yours, claimed_by Teamwork-W101640, kill_at in front matter. Run THIS instance next wake — do not re-claim it and do not pick a second job until it seals or kill_at reclaims it; the type body above + front matter are the full instruction (picker injection was printed at claim). Seal/submit through the normal engine path for this type.

@@ -1,0 +1,95 @@
+{
+ "segment": "S3",
+ "panel_ids": [
+  "P5",
+  "P6",
+  "P7",
+  "P8"
+ ],
+ "panel_count": 4,
+ "panel_images": [
+  {
+   "panel_id": "P5",
+   "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2/P5.png",
+   "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2/P5.provenance.txt",
+   "prompt_sha": "3a27d85224b44039d291f882926818f50bc646632499f2e49caa9e96267f037b",
+   "image_sha": "2a96ca292000644083867d2f567a773b9d93c499696c9e9bd8bdb61d041f529e"
+  },
+  {
+   "panel_id": "P6",
+   "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-ravi-REG2/P6.png",
+   "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-ravi-REG2/P6.provenance.txt",
+   "prompt_sha": "58c99a11c3617513552b32b83eeaf8e4ab20fb7ad7f7eb5d6a58f6c29ad94cc6",
+   "image_sha": "eafeecd3edbce4490b923bcd38fcfd974b2e591c58da16739ebd584021f434d0"
+  },
+  {
+   "panel_id": "P7",
+   "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7.png",
+   "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-ravi-REG2/P7.provenance.txt",
+   "prompt_sha": "ac51fc7aeca31568d406969247617323c783e85bff6e5f4cf87d59ac29508a5e",
+   "image_sha": "5368b931a198d0790b386dcdcbb2cd6bfde6d407273d274c509c5288a8a59067"
+  },
+  {
+   "panel_id": "P8",
+   "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-ravi-REG2/P8.png",
+   "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-ravi-REG2/P8.provenance.txt",
+   "prompt_sha": "cc004478d7cad7f53bb1899ea2b0afa779fd036da7950699a8e2eb51adb7845e",
+   "image_sha": "51d3faf35708006c3c9f5ecb5891182d4285bdce5b96043c494bd5c949b80a89"
+  }
+ ],
+ "silent_panel_ids": [],
+ "pages": [
+  {
+   "panel_ids": [
+    "P5",
+    "P6",
+    "P7",
+    "P8"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P5",
+     "lettering": "Pulling back from the house local space, the arrows draw together into the **shared direction for house**."
+    },
+    {
+     "panel_id": "P6",
+     "lettering": "But the differences we saw up close **don't vanish**."
+    },
+    {
+     "panel_id": "P6",
+     "lettering": "Each material leaves a small step of its own: a direction for **wood, for brick, for stone**."
+    },
+    {
+     "panel_id": "P7",
+     "lettering": "The **boat map** left steps too."
+    },
+    {
+     "panel_id": "P7",
+     "lettering": "So inside one category, **smaller directions** sort things into kinds."
+    },
+    {
+     "panel_id": "P8",
+     "lettering": "From here, boats and houses trace back to **one origin**."
+    }
+   ],
+   "axis_labels": [
+    {
+     "panel_id": "P5",
+     "labels": []
+    },
+    {
+     "panel_id": "P6",
+     "labels": []
+    },
+    {
+     "panel_id": "P7",
+     "labels": []
+    },
+    {
+     "panel_id": "P8",
+     "labels": []
+    }
+   ]
+  }
+ ]
+}

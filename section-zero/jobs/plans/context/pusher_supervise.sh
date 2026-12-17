@@ -2,9 +2,83 @@
 # GITQ-1837 fallback supervisor: start the pusher loop if it is not running (heartbeat < 3 min = alive).
 # systemd is NOT used: the service manager cannot reach GitHub without copying the egress proxy
 # credentials into a unit/env file, which is forbidden. Run this from any agent turn (cron/hook/chat).
-HID=~/workspace/goals/section-zero-polish-through-language-space/hidden_files/gitq
+HID=${SZ_GITQ_HID:-~/workspace/goals/section-zero-polish-through-language-space/hidden_files/gitq}
 P=~/workspace/section-zero/polish/plans/context/pusher.py
-mkdir -p "$HID"
+mkdir -p "$HID" "$HID/tmp"
+# A-446 (2026-12-17): pusher ENOSPC 15:59+16:00 EST, 0 API calls, workspace disk
+# 94G free; TTS hit ENOSPC ~16:02 too. Shared small fs = /tmp tmpfs (512M,
+# double-mounted over an 800M one): pusher temp writes (merge3 TemporaryDirectory,
+# gittransport mkstemp index, git subprocess) defaulted there. TMPDIR now points
+# at $HID/tmp on the workspace disk, and a watchdog (below) restarts a dead
+# pusher within 60s instead of waiting for the next agent wake (16:00->16:03 gap).
+PUSHER_CMD=${SZ_PUSHER_CMD:-"python3 ~/workspace/section-zero/polish/plans/context/pusher_git.py --transport hybrid --loop adaptive"}
+WATCH_POLL=${SZ_WATCH_POLL:-15}   # dead-pid detection bound: poll + start < 60s
+SELF=$(readlink -f "$0")
+wlog() { echo "$(date '+%F %T') $*" >> "$HID/watch.log"; }
+LAST_HELD=""
+start_pusher() { # respects STOP + REST_BLOCK; held logged once per state, not per poll
+  if [ -f "$HID/STOP" ]; then [ "$LAST_HELD" = STOP ] || wlog "held: STOP file"; LAST_HELD=STOP; return 0; fi
+  if [ -f "$HID/REST_BLOCK_UNTIL" ] && [ "$(date +%s)" -lt "$(cat "$HID/REST_BLOCK_UNTIL" 2>/dev/null || echo 0)" ]; then
+    [ "$LAST_HELD" = REST ] || wlog "held: REST_BLOCK_UNTIL $(cat "$HID/REST_BLOCK_UNTIL")"; LAST_HELD=REST; return 0; fi
+  LAST_HELD=""
+  GH_CALLER=pusher TMPDIR="$HID/tmp" setsid nohup bash -c "$PUSHER_CMD" >> "$HID/pusher.out" 2>&1 < /dev/null &
+  wlog "pusher started (launcher pid $!)"
+}
+check_once() { # one watchdog tick: restart iff pid dead, or alive with heartbeat >1200s
+  local pid age
+  pid=$(cat "$HID/pusher.pid" 2>/dev/null)
+  if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
+    age=$(( $(date +%s) - $(stat -c %Y "$HID/heartbeat" 2>/dev/null || echo 0) ))
+    [ "$age" -lt 1200 ] && return 0
+    wlog "pusher pid $pid heartbeat ${age}s > 1200s: killing and restarting"
+    kill "$pid" 2>/dev/null; sleep 1
+  else
+    wlog "pusher dead (pidfile '${pid:-none}'): restarting"
+  fi
+  start_pusher
+}
+ensure_watcher() { # single detached --watch loop; flock inside it is the real guard
+  local wpid; wpid=$(cat "$HID/watch.pid" 2>/dev/null)
+  [ -n "$wpid" ] && kill -0 "$wpid" 2>/dev/null && return 0
+  setsid nohup bash "$SELF" --watch >> "$HID/watch.log" 2>&1 < /dev/null &
+  echo "pusher watchdog started (launcher pid $!, poll ${WATCH_POLL}s)"
+}
+if [ "$1" = "--watch" ]; then
+  exec 9>"$HID/watch.lock"; flock -n 9 || { wlog "watch: another watcher holds the lock; exiting"; exit 0; }
+  echo $$ > "$HID/watch.pid"; wlog "watch: up pid $$ poll ${WATCH_POLL}s"
+  while true; do check_once; sleep "$WATCH_POLL"; done
+fi
+if [ "$1" = "--selftest-watch" ]; then
+  # Planted test (A-446): fake pusher in a scratch HID; kill it; the watchdog
+  # must restart it inside the bound; alive must not double-start; STOP must hold.
+  T=$(mktemp -d ~/workspace/scratch/a446-watch-test.XXXXXX); fail=0
+  cat > "$T/fake_pusher.sh" <<'EOF'
+#!/bin/bash
+echo $$ > "$SZ_GITQ_HID/pusher.pid"; touch "$SZ_GITQ_HID/heartbeat"
+while true; do touch "$SZ_GITQ_HID/heartbeat"; sleep 1; done
+EOF
+  chmod +x "$T/fake_pusher.sh"
+  SZ_GITQ_HID="$T" SZ_PUSHER_CMD="bash $T/fake_pusher.sh" SZ_WATCH_POLL=1 \
+    setsid nohup bash "$SELF" --watch >> "$T/watch.log" 2>&1 < /dev/null &
+  for i in $(seq 1 20); do [ -f "$T/pusher.pid" ] && break; sleep 0.5; done
+  pid1=$(cat "$T/pusher.pid" 2>/dev/null)
+  [ -n "$pid1" ] && kill -0 "$pid1" 2>/dev/null || { echo "FAIL 1 fake pusher never started"; fail=1; }
+  sleep 3; pid_same=$(cat "$T/pusher.pid")
+  [ "$pid_same" = "$pid1" ] || { echo "FAIL 2 double-start while alive ($pid1 -> $pid_same)"; fail=1; }
+  t0=$(date +%s); kill -9 "$pid1" 2>/dev/null; pid2=""
+  for i in $(seq 1 40); do sleep 0.5; p=$(cat "$T/pusher.pid" 2>/dev/null)
+    if [ -n "$p" ] && [ "$p" != "$pid1" ] && kill -0 "$p" 2>/dev/null; then pid2=$p; break; fi; done
+  dt=$(( $(date +%s) - t0 ))
+  if [ -n "$pid2" ] && [ "$dt" -le 10 ]; then echo "kill->restart: pid $pid1 -> $pid2 in ${dt}s (test poll 1s; production poll ${WATCH_POLL}s, bound 60s)"
+  else echo "FAIL 3 no restart within 10s of kill (pid2='${pid2:-none}')"; fail=1; fi
+  touch "$T/STOP"; kill -9 "$pid2" 2>/dev/null; sleep 4
+  p=$(cat "$T/pusher.pid"); if [ "$p" != "$pid2" ] && kill -0 "$p" 2>/dev/null; then
+    echo "FAIL 4 restarted despite STOP file"; fail=1; else echo "STOP respected: no restart"; fi
+  kill "$(cat "$T/watch.pid" 2>/dev/null)" 2>/dev/null; pkill -f "$T/fake_pusher.sh" 2>/dev/null
+  echo "--- watch.log ---"; cat "$T/watch.log"
+  [ "$fail" = 0 ] && echo "pusher watchdog selftest PASS 4/4" || echo "pusher watchdog selftest FAIL"
+  rm -rf "$T"; exit $fail
+fi
 # REV-1143 L-567: expired waiting dl scan on every wake (gate only fired on commit-set; restart orphaned dl11:30 rows x3)
 python3 -c "import sys; sys.path.insert(0,'$HOME/workspace/section-zero/polish/plans/context'); import claim_gate; e=claim_gate.gate_expired_handoff(); print('expired-handoff wake scan:', 'PASS' if not e else e)" 2>/dev/null || echo "expired-handoff wake scan: ERROR"
 # GATE-COMM-MINTACKS-CONSUMER-1917 (58786): scheduled consumer for comm_audit
@@ -33,13 +107,22 @@ restart_if_stale "$HID/pusher.pid" "$P"
 # PUSHER-INCOMPLETEREAD-0405 (row 38284): pusher imports branchsync once; a
 # branchsync-only fix never reaches the running loop unless it also restarts.
 restart_if_stale "$HID/pusher.pid" ~/workspace/section-zero/polish/plans/context/branchsync.py
+restart_if_stale "$HID/pusher.pid" ~/workspace/section-zero/polish/plans/context/pusher_git.py
+restart_if_stale "$HID/pusher.pid" ~/workspace/section-zero/polish/plans/context/gittransport.py
 if [ -f "$HID/pusher.pid" ] && kill -0 "$(cat "$HID/pusher.pid")" 2>/dev/null; then
   age=$(( $(date +%s) - $(stat -c %Y "$HID/heartbeat" 2>/dev/null || echo 0) ))
   # paused cycles sleep up to 15 min, so a live pid with an old heartbeat is only stale past 20 min
-  if [ "$age" -lt 1200 ]; then echo "pusher alive pid $(cat "$HID/pusher.pid") heartbeat ${age}s"; exit 0; fi
+  if [ "$age" -lt 1200 ]; then echo "pusher alive pid $(cat "$HID/pusher.pid") heartbeat ${age}s"; ensure_watcher; exit 0; fi
   kill "$(cat "$HID/pusher.pid")" 2>/dev/null; sleep 1
 fi
 [ -f "$HID/STOP" ] && { echo "pusher stopped by STOP file; not starting"; exit 0; }
-GH_CALLER=pusher setsid nohup python3 "$P" --loop adaptive >> "$HID/pusher.out" 2>&1 < /dev/null &
+# RESTBLOCK-1345: a GitHub 403/429 naming a rate limit writes REST_BLOCK_UNTIL (epoch); no loop starts
+# before it passes, so restarts never re-hit a refusing provider (13:38 restart re-hit the 13:19 block).
+if [ -f "$HID/REST_BLOCK_UNTIL" ] && [ "$(date +%s)" -lt "$(cat "$HID/REST_BLOCK_UNTIL" 2>/dev/null || echo 0)" ]; then
+  echo "pusher not started: GitHub rate-limit block until $(date -d @"$(cat "$HID/REST_BLOCK_UNTIL")" +%H:%M:%S)"; exit 0; fi
+# HYBRID-1345: reads via anonymous git fetch (0 REST calls), writes = REST tree+commit+PATCH (3/batch, was ~22-30 REST calls/cycle).
+# Full git push (0 REST) needs a github.com credential: Hadi decision. Fallback: --transport rest.
+GH_CALLER=pusher TMPDIR="$HID/tmp" setsid nohup bash -c "$PUSHER_CMD" >> "$HID/pusher.out" 2>&1 < /dev/null &
 sleep 3
 echo "pusher started pid $(cat "$HID/pusher.pid" 2>/dev/null)"
+ensure_watcher

@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U10S3-ravi-REG5
 type_version: 18
-lifecycle: CLAIMABLE
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round 5 (graduated PDF-SEG-DRAFT re-tested at current version; test, no star, accept_output false, FAIL reopens type). Input: unit-10 S3 panels P11,P12,P13,P14,P15 (beats B091.3 B091.4
   B091.5 B094 B094.3) from DONE PDF-SEG-CONTEXT-U10S3-ravi-PROD, a 5-panel segment (earlier regressions were 2-3 panel segments of U7/U8/U12/U13). Objective: redo at current version as calibration evidence;
@@ -154,13 +154,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-1635
+claimed_at: '2026-12-17T21:36:58+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T21:40:44+00:00'
+own_minutes: 3.8
 attempts: 0
 side: ravi
 run_kind: test
@@ -198,7 +198,9 @@ critique:
   by: ravi-critiqueB-1310
   at: '2026-12-17T18:11:27+00:00'
   verdict: flagged
-  note: 'pass1 critique B: input same both sides, skill pin consistent; C54 flags transcript_sha 42c28f33 (40-hex git blob) but this type''s own transcript deliverable check runs ''test $(git hash-object ...TRANSCRIPT_LOCKED.md) = <sha>'' and all prior DONE SEG-DRAFT REG rounds pin 40-hex; a 64-hex pin would break the check. Gate/type edge conflict (C54 watchdog1003 vs SEG-DRAFT v18 transcript check) - owner decision: C54 accept 40-hex git-blob for transcript, or SEG-DRAFT bump to sha256. Not fixed in place.'
+  note: 'pass1 critique B: input same both sides, skill pin consistent; C54 flags transcript_sha 42c28f33 (40-hex git blob) but this type''s own transcript deliverable check runs ''test $(git hash-object
+    ...TRANSCRIPT_LOCKED.md) = <sha>'' and all prior DONE SEG-DRAFT REG rounds pin 40-hex; a 64-hex pin would break the check. Gate/type edge conflict (C54 watchdog1003 vs SEG-DRAFT v18 transcript check)
+    - owner decision: C54 accept 40-hex git-blob for transcript, or SEG-DRAFT bump to sha256. Not fixed in place.'
   side: ravi
 - pass: 2
   by: mintapprove-next1350
@@ -210,11 +212,31 @@ critique:
   by: noema-pipeline-next1554
   at: '2026-12-17T20:58:39.321867+00:00'
   verdict: clean
-  note: 'pass 3 noema answering r-1974(1): C54 hash-form fix landed ENGFIX2 (mint_critique pin_hash_form git form for SEG-IMAGE/SEG-DRAFT transcript_sha, one s256_keys rule r-1972(6)); pair input_sha identical, targets side-disjoint, all depends DONE verified targeted, no MISSING; PENDING->CLAIMABLE inputs ready'
+  note: 'pass 3 noema answering r-1974(1): C54 hash-form fix landed ENGFIX2 (mint_critique pin_hash_form git form for SEG-IMAGE/SEG-DRAFT transcript_sha, one s256_keys rule r-1972(6)); pair input_sha identical,
+    targets side-disjoint, all depends DONE verified targeted, no MISSING; PENDING->CLAIMABLE inputs ready'
   side: noema
 history:
 - 2026-12-17T18:03:37+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:58:39.321867+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T21:36:58+00:00 CLAIMABLE->CLAIMED by TestB-1635
+- 2026-12-17T21:40:44+00:00 CLAIMED->RUNNING
+- 2026-12-17T21:40:44+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U10S3-ravi-REG5/draft.json
+- 2026-12-17T21:45:16+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
+skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-17T21:56:58+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U10S3-ravi-REG5/draft.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: TestB 1635 seg-draft checks 5/5
+  at: '2026-12-17T21:45:16+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-17T21:45:16+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

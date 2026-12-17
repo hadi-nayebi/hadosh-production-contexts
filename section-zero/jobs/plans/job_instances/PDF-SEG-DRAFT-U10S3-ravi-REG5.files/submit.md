@@ -1,0 +1,2 @@
+instance: PDF-SEG-DRAFT-U10S3-ravi-REG5
+result: SUBMITTED draft P11-P15 beats B091.3 B091.4 B091.5 B094 B094.3, balloons verbatim at most 2 per panel (P13 silent, none), purpose verbatim from context pack in every panel_brief, axis_labels empty (no axes shown), brief+prompt per panel with exact no-text and no-axis-labels lines; redo vs PROD fixes comic-collage wording to single full-frame scene and blank chips instead of word tokens

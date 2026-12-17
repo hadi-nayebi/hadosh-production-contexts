@@ -1,0 +1,242 @@
+[
+ {
+  "job_id": "TLDR-1620b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1620 resp + FRESH U9 R13 DONE fallback",
+  "enqueued_at": 1797542748.6503837
+ },
+ {
+  "job_id": "TLDR-P1627",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1627 PDF-PANEL-IMAGE-U11S2P4-ravi-REG5 plate sealed",
+  "enqueued_at": 1797543222.5555353
+ },
+ {
+  "job_id": "TLDR-1628",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1627-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1627 blocked",
+  "enqueued_at": 1797543322.8626933
+ },
+ {
+  "job_id": "CLAIM-Production-W101636",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S2-ravi-REG4.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-IMAGE-U7S2-ravi-REG4 by Production-W101636 before work",
+  "enqueued_at": 1797543328.8349452
+ },
+ {
+  "job_id": "CLAIM-Production-1635",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG4.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-IMAGE-U7S3-ravi-REG4 by Production-1635 before work",
+  "enqueued_at": 1797543392.053994
+ },
+ {
+  "job_id": "CLAIM-TestB-1635",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-REG5.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-DRAFT-U10S3-ravi-REG5 by TestB-1635 before work",
+  "enqueued_at": 1797543420.2303674
+ },
+ {
+  "job_id": "CLAIM-Teamwork-W101640",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U10-ravi-R8.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-RAISE10-U10-ravi-R8 by Teamwork-W101640 before work",
+  "enqueued_at": 1797543545.5381866
+ },
+ {
+  "job_id": "A446-WATCHDOG-1628",
+  "author": "ravi",
+  "files": [
+   "context/pusher_supervise.sh"
+  ],
+  "deletes": [],
+  "lines_added": 87,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-446 pusher ENOSPC root cause (/tmp tmpfs) + watchdog auto-restart gate poll 15s kill->restart planted PASS 4/4 live restart 3s + TMPDIR workspace + rowless exact path",
+  "enqueued_at": 1797543576.2423072
+ },
+ {
+  "job_id": "W10LANES-1640",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U10-ravi-R8.md",
+   "job_instances/PDF-SEG-IMAGE-U7S2-ravi-REG4.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "W10 claim notes: Context/TestB/Production/Teamwork picker claims runnable by lane wakeup",
+  "enqueued_at": 1797543588.685677
+ },
+ {
+  "job_id": "ENG-seal-16395187",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG4.files/submit.md",
+   "job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG4.md",
+   "job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG4/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 99,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-IMAGE-U7S3-ravi-REG4, pages.j, submit",
+  "enqueued_at": 1797543591.6276395
+ },
+ {
+  "job_id": "ENG-seal-16404482",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-REG5.files/submit.md",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-REG5.md",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-REG5/briefs/P11.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-REG5/briefs/P11.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-REG5/briefs/P12.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-REG5/briefs/P12.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-REG5/briefs/P13.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-REG5/briefs/P13.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-REG5/briefs/P14.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-REG5/briefs/P14.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-REG5/briefs/P15.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-REG5/briefs/P15.txt",
+   "job_instances/PDF-SEG-DRAFT-U10S3-ravi-REG5/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 142,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-DRAFT-U10S3-ravi-REG5, draft.j, P11.prompt., P11., P12.prompt., P12. +7 more",
+  "enqueued_at": 1797543646.2394032
+ },
+ {
+  "job_id": "SPEC-1640a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 284",
+  "enqueued_at": 1797543660.1875043
+ },
+ {
+  "job_id": "CLAIM-Production-1643",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U10-ravi-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-ASSEMBLE-U10-ravi-REG6 by Production-1643 before work",
+  "enqueued_at": 1797543885.7136126
+ },
+ {
+  "job_id": "SWEEP-1647",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

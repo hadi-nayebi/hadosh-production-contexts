@@ -3099,3 +3099,5 @@
 {"ev": "add", "id": "A-462", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-1636 PENDING/RUNNING gate (copy scratch/gaps/jobs.py.gaps1636, selftest 500/500) when jobs-engine work-claim frees; lock in same manifest", "evidence": "LIFECYCLE_GAPS row 28; gate in local tree, absent fresh git 57a63021b", "concept": "C110", "ts": "2026-12-17T21:45:38Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T21:46:31Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T21:46:31Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T21:46:48Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T21:46:49Z"}

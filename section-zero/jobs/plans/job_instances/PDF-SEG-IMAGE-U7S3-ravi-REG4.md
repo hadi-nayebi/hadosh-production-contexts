@@ -106,7 +106,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S3-ravi-REG4
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION (graduated PDF-SEG-IMAGE v12, no star, accept_output false): regression round 4, unit-07 segment S3, panels [''P5'', ''P6'', ''P7'', ''P8''] lettered from draft PDF-SEG-DRAFT-U7S3-ravi-PROD
   onto FINISHED panel images (Hadi 13:24: finished jobs at every stage are valid inputs): P5<-PDF-PANEL-IMAGE-U7S3P5-noema-REG2, P6<-PDF-PANEL-IMAGE-U7S3P6-ravi-REG2, P7<-PDF-PANEL-IMAGE-U7S3P7-ravi-REG2,
@@ -157,13 +157,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-1635
+claimed_at: '2026-12-17T21:36:30+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T21:39:51+00:00'
+own_minutes: 3.4
 attempts: 0
 side: ravi
 run_kind: test
@@ -194,23 +194,46 @@ critique:
   by: U7CHAIN-ravi
   at: '2026-12-17T19:25:38+00:00'
   verdict: flagged
-  note: 'pass 1: deps are exact DONE producers (draft + finished panel runs, all png/provenance present, P4 noema png pulled from git a52cf621e), same input_sha both sides, panel_ids match PDF-SEGMENT-U7-ravi-R4, type v12, distinct objective (REG4 = mixed-side finished panels). Only flag: C54 wants 64-hex transcript_sha but PDF-SEG-IMAGE deliverable compares git hash-object (40-hex) - checker conflict, same as r-1908 SEG-DRAFT; changing the pin would break the type check, so left; C54 needs the r-1908 fix'
+  note: 'pass 1: deps are exact DONE producers (draft + finished panel runs, all png/provenance present, P4 noema png pulled from git a52cf621e), same input_sha both sides, panel_ids match PDF-SEGMENT-U7-ravi-R4,
+    type v12, distinct objective (REG4 = mixed-side finished panels). Only flag: C54 wants 64-hex transcript_sha but PDF-SEG-IMAGE deliverable compares git hash-object (40-hex) - checker conflict, same
+    as r-1908 SEG-DRAFT; changing the pin would break the type check, so left; C54 needs the r-1908 fix'
   side: ravi
 - pass: 2
   by: noema-pipeline-flow-1436
   at: '2026-12-17T19:38:11.281534+00:00'
   verdict: flagged
-  note: 'pass 2 (noema, other side): pair input_sha identical, deps exact DONE producers per pass1, panel_ids match segment; flag stands: C54 64-hex transcript_sha vs type git hash-object 40-hex checker conflict (r-1908 class) - owner/checker fix, do not hand-edit pin; stays PENDING until C54 fix lands'
+  note: 'pass 2 (noema, other side): pair input_sha identical, deps exact DONE producers per pass1, panel_ids match segment; flag stands: C54 64-hex transcript_sha vs type git hash-object 40-hex checker
+    conflict (r-1908 class) - owner/checker fix, do not hand-edit pin; stays PENDING until C54 fix lands'
   side: noema
 - pass: 3
   by: noema-pipeline-next1554
   at: '2026-12-17T20:58:39.321867+00:00'
   verdict: clean
-  note: 'pass 3 noema answering r-1974(1): C54 hash-form fix landed ENGFIX2 (mint_critique pin_hash_form git form for SEG-IMAGE/SEG-DRAFT transcript_sha, one s256_keys rule r-1972(6)); pair input_sha identical, targets side-disjoint, all depends DONE verified targeted, no MISSING; PENDING->CLAIMABLE inputs ready'
+  note: 'pass 3 noema answering r-1974(1): C54 hash-form fix landed ENGFIX2 (mint_critique pin_hash_form git form for SEG-IMAGE/SEG-DRAFT transcript_sha, one s256_keys rule r-1972(6)); pair input_sha identical,
+    targets side-disjoint, all depends DONE verified targeted, no MISSING; PENDING->CLAIMABLE inputs ready'
   side: noema
 history:
 - 2026-12-17T19:22:38+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:58:39.321867+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T21:36:30+00:00 CLAIMABLE->CLAIMED by Production-1635
+- 2026-12-17T21:39:51+00:00 CLAIMED->RUNNING
+- 2026-12-17T21:39:51+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG4/pages.json
+- 2026-12-17T21:43:49+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
+skill_sha: 4b7a9d751534efc64d426500d6c6e685e25f42b93ab725887bc69a0485df034f
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-17T21:56:30+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG4/pages.json
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: pages sealed
+  at: '2026-12-17T21:43:49+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-17T21:43:49+00:00'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons
