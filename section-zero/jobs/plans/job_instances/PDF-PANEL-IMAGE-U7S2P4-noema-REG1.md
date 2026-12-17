@@ -108,7 +108,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S2P4-noema-REG1
 type_version: 9
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   1 objective: owed draft_brief panel completing the segment set for SEG-IMAGE REG (MINTCRIT pass1: SEG-IMAGE U7 REG rounds named panel inputs never minted) of unit-07 (S2P4, coverage owed-after-calibration
@@ -145,8 +145,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Reviews-0338
+claimed_at: '2026-12-17T08:42:43+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -198,7 +198,11 @@ input_sha: 22255511cc948b531e31b21ae4b185df905cb85d
 history:
 - 2026-12-17T06:45:25+00:00 PLANNED->PENDING minted
 - 2026-12-17T06:46:16+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T08:42:43+00:00 CLAIMABLE->CLAIMED by Reviews-0338
+kill_at: '2026-12-17T09:02:43+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S1-noema-REG1
 type_version: 18
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'REGRESSION round (Hadi 2026-12-16 23:38-23:42, graduated type re-tested): run_kind test, earns no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL
   reopens the type (proposal to Noema, not settled). PDF-SEG-DRAFT v18 draft unit-07 S1 panels P1,P2 (B066,B067) from PDF-SEG-CONTEXT-U7S1-ravi-R4 context pack. Owed work: unit-07 S1 has no production draft
@@ -196,6 +196,7 @@ history:
 - '2026-12-17T06:18:30+00:00 HELD->CLAIMABLE attempt 2: A-175 repin: STANDARDS.draft.json pin moved from unlanded 3622f907 to landed 443b3db; claim receipt fix (lane_wake 174/174) is the instruction-path
   change'
 - 2026-12-17T07:31:41+00:00 CLAIMABLE->CLAIMED by Reviews-0208
+- 2026-12-17T08:42:34+00:00 CLAIMED->KILLED passed kill_at 2026-12-17T07:51:41+00:00 (20 min)
 run_by_other_side: ravi-Production after 50m claim deadline
 paired_makers:
 - Production
@@ -225,6 +226,7 @@ skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: 7b6fd0276c10d43cdca3c77f2bbee79fdd962bfb
+killed_count: 1
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
