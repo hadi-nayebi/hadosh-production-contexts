@@ -98,7 +98,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U6-ravi-R3
 type_version: 9
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: 'reservoir round R3 held until ready_when met on one sha: PDF-LEGIBILITY DONE pass (fail_count 0) for the source sha (pinned legibility PDF-LEGIBILITY-U6-ravi-R10; replace MISSING/stale pins at
   consumption), pdfscore label held<=79 with score >= pdf_raise_floor and below the unstamped cap, chain_makers filled from the producing instances'' maker_run (empty at authoring, as in R1/R2), build_entry
   resolved from STANDARDS pdf_build_entries (placeholder at authoring, as in R1/R2), and no PDF-STAMP80 DONE on this sha. Correct input (R1/R2 were wrong-input U10/U12, no HADI_FEEDBACK): unit-06 has Hadi
@@ -166,6 +166,8 @@ minted_by: ravi
 held_count: 1
 history:
 - 2026-12-17T08:02:57+00:00 PLANNED->HELD minted
+- '2026-12-17T09:12:28+00:00 HELD->INVALIDATED R4 refill: legibility gate pinned git-blob sha vs checklist sha256 (never passes), placeholder build_entry, empty chain_makers, neighbours not in source; live
+  round PDF-RAISE10-U6-ravi-R4'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

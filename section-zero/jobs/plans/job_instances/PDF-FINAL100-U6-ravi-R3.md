@@ -107,7 +107,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FINAL100-U6-ravi-R3
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: PDF-STAMP80-U6-ravi-R3
 objective: 'Test round R3 (REPIN6: follows PDF-STAMP80-U6-ravi-R3; R2 pinned stale STANDARDS 443b3db7 and STAMP80-R2) PDF-FINAL100 v11 (accept_output false): final-100 packet for unit-06 on plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf
   sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2; first units lacking final approval (U1-U5 adopted DONE). HELD until ready_when met.'
@@ -169,6 +169,7 @@ critique: []
 history:
 - 2026-12-17T08:27:18+00:00 PLANNED->PENDING minted
 - 2026-12-17T08:27:46+00:00 PENDING->HELD waiting PDF-STAMP80-U6-ravi-R3
+- 2026-12-17T09:13:26+00:00 HELD->INVALIDATED upstream PDF-STAMP80-U6-ravi-R3 invalidated
 held_count: 1
 ---
 

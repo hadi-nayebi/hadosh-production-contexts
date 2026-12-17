@@ -97,7 +97,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U14-ravi-REG8
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG6 (graduated PDF-SEGMENT v16 re-tested; run_kind test, no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL reopens the type
   as a proposal to Noema). Input: unit-14 locked transcript + compartment, never segmented in any test round (test rounds so far U6, U7, U8, U9, U11, U13). Objective: independent re-segmentation of unit-14
@@ -170,9 +170,19 @@ history:
 - 2026-12-17T09:08:58+00:00 CLAIMABLE->CLAIMED by TestB-0407
 - 2026-12-17T09:11:44+00:00 CLAIMED->RUNNING
 - 2026-12-17T09:11:44+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U14-ravi-REG8/segments.json
+- 2026-12-17T09:12:59+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 kill_at: '2026-12-17T09:28:58+00:00'
 skill_sha: cb0499f58e8d86e1030337f4cad177b80a5e2ec4d7d60a2cf2ece1618efc55bd
 seal_output: plans/job_instances/PDF-SEGMENT-U14-ravi-REG8/segments.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 3/3, 4 segments 10 panels
+  at: '2026-12-17T09:12:59+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-17T09:12:59+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

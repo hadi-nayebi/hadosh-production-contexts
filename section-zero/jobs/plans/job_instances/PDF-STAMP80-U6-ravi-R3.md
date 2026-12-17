@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-STAMP80-U6-ravi-R3
 type_version: 11
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'Test round R3 (REPIN6 remint: R2 carried legibility_*_MISSING placeholders, stale STANDARDS pin 443b3db7, depends_on ASSEMBLE only; now bound to DONE PDF-LEGIBILITY-U6-ravi-R10 (pass, fail_count
   0) + PDF-FRESH-CHECK-U6-ravi-R8 on REG3 sha 430976d4) PDF-STAMP80 v11 (accept_output false): stamp packet for unit-06 (next unit for approval in story order) on plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf
@@ -164,10 +164,14 @@ critique:
   by: Production
   at: '2026-12-17T08:48:55+00:00'
   verdict: flagged
-  note: 'audit p0 clean; pair same input/objective v11, 6 source pins present, deps ASSEMBLE-REG3/LEGIBILITY-R10/FRESH-R8 DONE, PDF sha256 430976d4 matches; BUT cannot run as minted: stamp_check ready-pdf exit 1 no fresh PASS on newest PDF (fresh_check R8 carries V1/V2/V3/V5/V6 FAILs), held_on empty though objective says HELD until ready_when met, unit-06 STAMPS.md + pdf_score_430976d4.md absent; mint_critique audit p0 clean does not run ready_when. Same pair gap as noema-R3 critique 0344, ask A-263 already open.'
+  note: 'audit p0 clean; pair same input/objective v11, 6 source pins present, deps ASSEMBLE-REG3/LEGIBILITY-R10/FRESH-R8 DONE, PDF sha256 430976d4 matches; BUT cannot run as minted: stamp_check ready-pdf
+    exit 1 no fresh PASS on newest PDF (fresh_check R8 carries V1/V2/V3/V5/V6 FAILs), held_on empty though objective says HELD until ready_when met, unit-06 STAMPS.md + pdf_score_430976d4.md absent; mint_critique
+    audit p0 clean does not run ready_when. Same pair gap as noema-R3 critique 0344, ask A-263 already open.'
   side: ravi
 history:
 - 2026-12-17T08:23:01+00:00 PLANNED->PENDING minted
+- '2026-12-17T09:13:26+00:00 PENDING->INVALIDATED R4 refill: no depends_on live RAISE10 round, held_on empty though fresh 0.679<80 ready_when cannot pass; live PDF-STAMP80-U6-ravi-R4 depends PDF-RAISE10-U6-ravi-R4,
+  HELD until raised sha re-pin'
 ---
 
 # PDF-STAMP80 — Bring an honest-80 unit PDF to Hadi and record his stamp

@@ -1,0 +1,26 @@
+session_id: sz-testb-20261217-0407-worker
+04:07:09 step 1 RUN head OPS-LANE-WAKEUP.md
+04:07:09 step 1 EXIT 0 v15 read
+04:07:40 step 2 RUN git fetch repo muse/sz-jobs + cat prev 0357 TLDR/resp
+04:07:42 step 2 EXIT 0 prev paired, fresh head read
+04:07:58 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+04:07:58 step 3 EXIT 0 asks read
+04:08:04 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0407 --side ravi --claim
+04:09:03 step 4 EXIT 0 claim output saved
+04:09:17 step 5 RUN read history 6 files + instance fm + transcript + compartment
+04:09:17 step 5 EXIT 0 history/instance read
+04:09:28 step 6 RUN verify source shas + unit id + transcript
+04:09:28 step 6 EXIT 0 sources verified, transcript read
+04:10:38 step 7 RUN write segments.json 4 segments 10 panels + submit note
+04:10:38 DECIDE cuts at B106.3 dimensions scale, B107 transformers named, B107.3 Chapter One invite; B106.5 hold consolidates with B106.4
+04:10:39 step 7 EXIT 0 segments+note written
+04:10:48 step 8 RUN three deliverable checks verbatim from instance fm
+04:10:50 step 8 EXIT 0 checks run (exits above)
+04:10:57 step 9 RUN remove consolidation id key, rerun check1
+04:10:58 step 9 EXIT 0 check1 rerun
+04:11:44 step 10 RUN jobs.py seal PDF-SEGMENT-U14-ravi-REG8 --output segments.json
+04:11:45 step 10 EXIT 0 sealed
+04:12:10 step 11 RUN write TLDR 20261217-0407.md
+04:12:32 step 11 EXIT 0 TLDR written
+04:12:32 step 12 RUN jobcommit TLDR-B0407 instance+segments+note+TLDR+log
+04:12:33 step 12 EXIT 0 jobcommit queued
