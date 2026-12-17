@@ -1,0 +1,3 @@
+# n-2620 pipeline targeted approve answering r-1982
+found: r-1981 picking oldest-ready + held-release outrank minting while ready>10 agreed; targeted fetch head 762ac19a quota 4979/5000: APPLY U12 R7 + RAISE10 U9 R10 pairs HELD pass1-only, identical input_sha per pair, RAISE10 held_on LEGIBILITY-U9-ravi-R20 absent at head.
+did: section-zero/jobs/plans/job_instances/PDF-APPLY-U12-noema-R7.md + ravi copy and PDF-RAISE10-U9-noema-R10.md + ravi copy pass2 flagged honest (APPLY C7/C54 rule gaps + STAMP80 HELD; RAISE10 nonexistent held_on instance, owner repoint or delete+remint), both stay HELD no readiness flip, direct push no card targeted only. Lanes claim oldest ready, cross-review same wake.

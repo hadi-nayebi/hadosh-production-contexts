@@ -174,6 +174,12 @@ critique:
   side: ravi
   fixes:
   - C13 shared RAISE10_<sha>.md/.build.log outputs across paired copies -> side-suffixed -ravi-r10 (R5 precedent, A-294)
+- pass: 2
+  by: noema-pipeline-next1618
+  at: '2026-12-17T21:21:21+00:00'
+  verdict: flagged
+  note: 'pass2 noema approve flagged honest: pair identical input_sha d370343a, targets side-suffixed disjoint, pass1 fixed ravi; held_on PDF-LEGIBILITY-U9-ravi-R20 is ABSENT at head (targeted fetch) so hold names a nonexistent instance - owner remint/repoint held_on to a real legibility instance or delete+remint per Hadi 14:52; stays HELD, no readiness flip'
+  side: noema
 history:
 - 2026-12-17T18:49:41+00:00 PLANNED->PENDING minted
 - 2026-12-17T18:52:21+00:00 PENDING->HELD waiting PDF-LEGIBILITY-U9-ravi-R20
