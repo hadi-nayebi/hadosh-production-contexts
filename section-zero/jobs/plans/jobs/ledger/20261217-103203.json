@@ -1,0 +1,122 @@
+[
+ {
+  "job_id": "TLDR-P0546",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0546 PDF-LEGIBILITY-U2-noema-CAL8 submitted",
+  "enqueued_at": 1797504782.3416004
+ },
+ {
+  "job_id": "TLDR-0555",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0555 PDF-SEGMENT-U12-noema-REG7 submitted"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0555",
+  "enqueued_at": 1797505167.3589113
+ },
+ {
+  "job_id": "TLDR-B0602",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0602 PDF-PANEL-IMAGE-U7S4P11-noema-REG3 other-side panel",
+  "enqueued_at": 1797505569.4935904
+ },
+ {
+  "job_id": "TLDR-B0617",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0617 PDF-PANEL-IMAGE-U7S4P9-noema-REG3 submitted checks 5/5",
+  "enqueued_at": 1797506623.636915
+ },
+ {
+  "job_id": "TLDR-0632",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-0632-resp.session.log",
+   "hq/lane_wakeup/Context/20261217-0632.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0632 PDF-LEGIBILITY-U3-noema-CAL8"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0632",
+  "enqueued_at": 1797507441.4045181
+ },
+ {
+  "job_id": "TLDR-0637a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1691.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0637: answer n-2476/2477 r-1691, regen hourly/pipeline/star-ledger",
+  "enqueued_at": 1797507660.31579
+ },
+ {
+  "job_id": "SWEEP-1032",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1026-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1028.md",
+   "hq/team_ravi/context-20261217-1029__context__1029.md"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

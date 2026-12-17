@@ -1,0 +1,28 @@
+session_id: ctx-worker-20261217-0632-10658-1797507143
+06:32:34 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:32:36 step 1 EXIT 0 fresh git fetch
+06:32:36 step 2 RUN cat plans/hq/lane_wakeup/Context/20261217-0626.md and -resp.md
+06:32:36 step 2 EXIT 0 previous pair read, resp present
+06:32:36 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+06:32:37 step 3 EXIT 0 asks seen/open/lens
+06:32:51 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0632 --side ravi --claim
+06:33:40 step 4 EXIT 0 lane_wake claim
+06:33:56 step 5 RUN read instructions file + instance front matter
+06:34:19 step 6 RUN read instance + history files + anchor-record
+06:34:19 step 6 EXIT 0 instance/history read
+06:34:57 step 7 RUN verify source pins + pdffonts/pdfinfo + render 400px
+06:35:01 step 7 EXIT 0 pins/render
+06:35:36 DECIDE honest calibration: p2-p7 main balloon cap 5px@400=13.5 pass, p1/p8-p19 no balloon null fail, expected-PASS mint fault repeat A-261, not approved-unit quality fail
+06:35:36 step 8 RUN write checklist.json + submit.md; jobs.py seal --help
+06:35:37 step 8 EXIT 0 checklist/submit written
+06:35:45 step 9 RUN 6 deliverable checks verbatim from instance fm
+06:35:46 step 9 EXIT 0 checks run
+06:35:54 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U3-noema-CAL8 --output plans/job_instances/PDF-LEGIBILITY-U3-noema-CAL8/checklist.json
+06:35:55 step 10 EXIT 0 seal
+06:36:11 step 11 RUN asks.py open --job sz-ctx-lane-tldr > scratch
+06:36:11 step 11 EXIT 0 asks captured
+06:36:59 step 12 RUN write TLDR 20261217-0632.md with asks appended
+06:36:59 step 13 RUN python3 plans/context/jobcommit.py TLDR-0632 --files TLDR session-log asks.jsonl --author ravi
+06:36:59 step 12 EXIT 0 TLDR written
+06:37:20 step 13 EXIT 35 jobcommit refused missing instance files, retry with instance+deliverables
+06:37:21 step 13 EXIT 0 jobcommit retry
