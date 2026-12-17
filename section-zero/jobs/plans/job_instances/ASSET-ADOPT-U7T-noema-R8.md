@@ -93,11 +93,8 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U7T-noema-R8
 type_version: 7
-lifecycle: BLOCKED
-held_on: 'step2 evidence mismatch at fresh head bcc662239ee1: source REF.md blob at head 8d47e40f39d3 != pinned 9f14e9ad16ef, sha256(REF)=5cc9e14b35bab55bd8072e6f0dcbf4ed00f11dfb8ab32df7ff3b7c718baaf11c
-  != evidence_sha 299ebea7d7e4a86a61cb0db002cd9c5bf91f7363f2da23f43a7e6b513b11a55e, and REF at head does not cite asset_path plans/context/units/unit-07/unit-07-storyboard-v7.pdf verbatim (grep -F exit
-  1); pinned REF blob verified correct (sha256 matches, cites path), head REF regressed; PDF itself matches pdf_sha 2745c885 and blob pin; registry untouched, no entry appended; lead to restore REF citation
-  or remint with new evidence pin, then reactivate-with-change'
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'ASSET-ADOPT v6 test round R8 (noema): remint of BLOCKED R6 (A-52) — adopt unit-07 storyboard PDF plans/context/units/unit-07/unit-07-storyboard-v7.pdf into per-side test registry plans/context/assets/registry-test-noema.json
   as ADOPT-U7-STORYBOARD-V7-PDF; evidence plans/context/units/unit-07/REF.md now cites asset_path in full and PDF is in muse/sz-jobs; same input/version both sides; R7 is the queued U8 round; test entries
   never merge into canonical; CLAIMABLE lane pick, no hand run'
@@ -128,14 +125,12 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Forward-2003
-claimed_at: '2026-12-17T01:06:26+00:00'
 maker_run: ''
 held_since: '2026-12-17T01:08:31+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 registry_file: plans/context/assets/registry-test-noema.json
 plan_row: ADOPT-U7-STORYBOARD-V7-PDF
 medium: pdf
@@ -161,8 +156,23 @@ history:
   != evidence_sha 299ebea7d7e4a86a61cb0db002cd9c5bf91f7363f2da23f43a7e6b513b11a55e, and REF at head does not cite asset_path plans/context/units/unit-07/unit-07-storyboard-v7.pdf verbatim (grep -F exit
   1); pinned REF blob verified correct (sha256 matches, cites path), head REF regressed; PDF itself matches pdf_sha 2745c885 and blob pin; registry untouched, no entry appended; lead to restore REF citation
   or remint with new evidence pin, then reactivate-with-change'
-kill_at: '2026-12-17T01:16:26+00:00'
-claimed_head: bcc662239ee15171cf32de0110a99a2c15fbbf90
+- '2026-12-17T01:30:54+00:00 BLOCKED->CLAIMABLE attempt 1: input: no change needed — pinned REF.md blob 9f14e9ad landed at 8204f1d97 (01:07Z), after this instance landed at 178e41039 (01:04Z); Forward-2003
+  checked head bcc662239, which predates it. Head REF sha256 299ebea7 == evidence_sha, cites asset_path verbatim. Landing-order race, not a regression; gate MAIN-2021r (jobcommit unlanded-pin) prevents
+  recurrence. Same input as ravi R8 (input_sha 53653e1e).'
+attempt_history:
+- id: ASSET-ADOPT-U7T-noema-R8
+  by: Forward-2003
+  at: '2026-12-17T01:30:54+00:00'
+  verdict: killed/reactivated
+  cause: 'input: no change needed — pinned REF.md blob 9f14e9ad landed at 8204f1d97 (01:07Z), after this instance landed at 178e41039 (01:04Z); Forward-2003 checked head bcc662239, which predates it. Head
+    REF sha256 299ebea7 == evidence_sha, cites asset_path verbatim. Landing-order race, not a regression; gate MAIN-2021r (jobcommit unlanded-pin) prevents recurrence. Same input as ravi R8 (input_sha 53653e1e).'
+changes:
+- 'input: no change needed — pinned REF.md blob 9f14e9ad landed at 8204f1d97 (01:07Z), after this instance landed at 178e41039 (01:04Z); Forward-2003 checked head bcc662239, which predates it. Head REF
+  sha256 299ebea7 == evidence_sha, cites asset_path verbatim. Landing-order race, not a regression; gate MAIN-2021r (jobcommit unlanded-pin) prevents recurrence. Same input as ravi R8 (input_sha 53653e1e).'
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+chain_strikes: 0
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

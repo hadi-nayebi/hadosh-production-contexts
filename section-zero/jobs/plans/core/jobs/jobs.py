@@ -470,12 +470,12 @@ def mint(tid, fill):
     # copies across 3 types; the gate makes backlog refuse at birth.
     if fill.get("side") and fill.get("run_kind") and not (fill.get("completes_star_pair") or str(fill.get("hadi_exception") or "").strip()):
         _cap = int(os.environ.get("SZ_MINT_CAP", "2"))
-        _open = []
+        _open = []   # MAIN-2021p: SEALED/IN_REVIEW = not yet a star (C110), same in-flight set as pipeline depth
         if os.path.isdir(INST):
             for _p in glob.glob(os.path.join(INST, "*.md")):
                 try: _fm, _ = read(_p)
                 except Exception: continue
-                if _fm.get("type_id") == tid and _fm.get("lifecycle") in ("PENDING","CLAIMABLE","CLAIMED","RUNNING","SUBMITTED") \
+                if _fm.get("type_id") == tid and _fm.get("lifecycle") in ("PENDING","CLAIMABLE","CLAIMED","RUNNING","SUBMITTED","SEALED","IN_REVIEW") \
                         and str(_fm.get("side") or "") == str(fill.get("side") or "") \
                         and _fm.get("instance_id") != fill.get("instance_id"):
                     _open.append(_fm.get("instance_id"))
@@ -1757,6 +1757,11 @@ def selftest():
     ok += expect_fail(mint, "T-STD", dict(_bf, instance_id="BF-3"))
     assert mint("T-STD", dict(_bf, instance_id="BF-3", completes_star_pair=True)) == "BF-3"; ok += 1
     assert mint("T-STD", dict(_bf, instance_id="BF-R1", side="ravi")) == "BF-R1"; ok += 1
+    # MAIN-2021p: an IN_REVIEW copy (own side chat reviewed, cross-review owed) is not a star yet:
+    # it still counts toward the freeze, same in-flight set as pipeline depth (C110/C147)
+    _fm, _b = read(inst_path("BF-R1")); _fm["lifecycle"] = "IN_REVIEW"; write(inst_path("BF-R1"), _fm, _b)
+    assert mint("T-STD", dict(_bf, instance_id="BF-IRA", side="ravi")) == "BF-IRA"; ok += 1
+    ok += expect_fail(mint, "T-STD", dict(_bf, instance_id="BF-IRB", side="ravi"))
     os.environ["SZ_MINT_CAP"] = "999"
     ok += quoting_selftest(d, base)
     # SCENE-FILL r4 / UNIT-AUDIO-FEEL r6: duplicate JSON/YAML, bool diff

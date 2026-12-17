@@ -781,6 +781,76 @@ def test_review_claim_flip_gate():
     print('REVIEW-CLAIM-FLIP-GATE-TEST', 'PASS' if ok else 'FAIL')
     return ok
 
+# UNLANDED-PIN GATE (MAIN-2021r, A-52 regression 2026-12-16): mint-on-claim
+# TestB-1957 copy-minted ASSET-ADOPT-U7T-noema-R8 CLAIMABLE pinning REF.md
+# blob 9f14e9ad (the A-52 fix, still only in the local tree); the instance
+# landed in batch 178e410 (20:04) and REF.md in 8204f1d (20:07), so Noema's
+# Forward lane claimed at head bcc6622 and BLOCKED R8 on "REF regressed".
+# A CLAIMABLE instance must never land before the inputs it pins. At
+# enqueue: every source pin of a CLAIMABLE instance in the commit set is
+# landed (remote_map blob), already in the set, or auto-added when the local
+# text file's blob equals the pin; an unlanded binary pin or a local blob
+# differing from an unlanded pin refuses (C147 mint / C110 lifecycle).
+PIN_RX = re.compile(r'path:\s*["\']?([^\s"\',}]+)["\']?\s*,?\s*\n?\s*sha:\s*["\']?([0-9a-f]{7,40})')
+
+def unlanded_pin_errors(files, root=None, remote=None):
+    """-> (auto_add_paths, errors). files = realpaths in the commit set."""
+    root = root or L
+    if remote is None:
+        try: remote = json.load(open(REMOTE_MAP))
+        except Exception: remote = {}
+    have = {os.path.realpath(f) for f in files}
+    add, errs = [], []
+    for f in files:
+        if not re.search(r'job_instances/[^/]+\.md$', f): continue
+        try: text = open(f, errors='ignore').read()
+        except OSError: continue
+        m = re.match(r'---\n(.*?)\n---', text, re.S)
+        fm = m.group(1) if m else ''
+        if not re.search(r'^lifecycle:\s*CLAIMABLE\b', fm, re.M): continue
+        src = re.search(r'^source:\s*\n((?:[ -].*\n?)*)', fm, re.M)
+        for path, sha in PIN_RX.findall(src.group(1) if src else ''):
+            rel = path[len('plans/'):] if path.startswith('plans/') else path
+            rb = remote.get(PRE + rel) or ''
+            if rb and rb.startswith(sha): continue
+            lp = os.path.realpath(os.path.join(root, rel))
+            if lp in have: continue
+            try: data = open(lp, 'rb').read()
+            except OSError:
+                errs.append(f'{os.path.basename(f)} pins {path}@{sha[:12]}: not landed and absent locally'); continue
+            if not blob_sha(data).startswith(sha):
+                errs.append(f'{os.path.basename(f)} pins {path}@{sha[:12]}: not landed (remote {rb[:12] or "absent"}) and local blob {blob_sha(data)[:12]} differs - repin or land the pinned input first')
+            elif b'\0' in data[:8000]:
+                errs.append(f'{os.path.basename(f)} pins binary {path}@{sha[:12]} not landed - put it to git (gh.py put-file) before releasing the instance CLAIMABLE')
+            else:
+                add.append(lp); have.add(lp)
+    return add, errs
+
+def test_unlanded_pin():
+    import tempfile
+    d = tempfile.mkdtemp() + '/'
+    os.makedirs(d + 'job_instances'); os.makedirs(d + 'context/units/u7')
+    ref = b'REF cites plans/context/units/u7/sb.pdf\n'; open(d + 'context/units/u7/REF.md', 'wb').write(ref)
+    pdf = b'%PDF\0bin'; open(d + 'context/units/u7/sb.pdf', 'wb').write(pdf)
+    def inst(name, lc, pins):
+        src = ''.join(f'- path: {p}\n  sha: {s}\n' for p, s in pins)
+        open(d + f'job_instances/{name}.md', 'w').write(f'---\ninstance_id: {name}\nlifecycle: {lc}\nsource:\n{src}---\nbody\n')
+        return os.path.realpath(d + f'job_instances/{name}.md')
+    rb, pb = blob_sha(ref), blob_sha(pdf)
+    ok = True
+    a, e = unlanded_pin_errors([inst('R8', 'CLAIMABLE', [('plans/context/units/u7/REF.md', rb)])], d, {})
+    ok &= (a == [os.path.realpath(d + 'context/units/u7/REF.md')] and not e)   # 1 the 178e410 shape: unlanded text pin rides the same commit
+    a, e = unlanded_pin_errors([inst('R8', 'CLAIMABLE', [('plans/context/units/u7/REF.md', rb)])], d, {PRE + 'context/units/u7/REF.md': rb})
+    ok &= (a == [] and not e)                                                   # 2 landed pin: nothing added
+    a, e = unlanded_pin_errors([inst('R8', 'CLAIMABLE', [('plans/context/units/u7/REF.md', '5cc9e14b35ba')])], d, {})
+    ok &= (a == [] and len(e) == 1 and 'differs' in e[0])                       # 3 local differs from unlanded pin: refuse
+    a, e = unlanded_pin_errors([inst('R8', 'CLAIMABLE', [('plans/context/units/u7/sb.pdf', pb)])], d, {})
+    ok &= (a == [] and len(e) == 1 and 'binary' in e[0])                        # 4 unlanded binary pin: refuse
+    a, e = unlanded_pin_errors([inst('R8', 'SUBMITTED', [('plans/context/units/u7/REF.md', '5cc9e14b35ba')])], d, {})
+    ok &= (a == [] and not e)                                                   # 5 only the CLAIMABLE release moment is gated
+    print('unlanded-pin gate', 'PASS 5/5' if ok else 'FAIL')
+    return ok
+
 def binary_offenders(paths):
     """BINARY-QUEUE GATE (GATE-BINARY-QUEUE-0643, row 46020; BINARY-ROUTE
     2026-12-16, Noema n-2017): pusher.py now lands queued binary as a
@@ -1659,6 +1729,7 @@ def main(argv):
         ok = test_rowless() and ok
         ok = test_inbox_batch_gate() and ok
         ok = test_report_phantom() and ok
+        ok = test_unlanded_pin() and ok
         print('jobcommit --test', 'PASS' if ok else 'FAIL')
         return 0 if ok else 1
     if argv == ['--test-binary-queue']:
@@ -1741,6 +1812,13 @@ def main(argv):
             _sv = stale_version_field(_f, open(_f, errors='ignore').read())
             if _sv:
                 print(f'jobcommit: REFUSED {job_id} - {_f} internal version {_sv} != filename version'); return 17
+        _pin_add, _pin_errs = unlanded_pin_errors(_files)   # MAIN-2021r: mint-on-claim commits are rowless (MINTONCLAIM-TestB-1957)
+        if _pin_errs:
+            for _e in _pin_errs: print(f'jobcommit: REFUSED {job_id} - unlanded pin: {_e}')
+            return 36
+        for _pa in _pin_add:
+            print(f'jobcommit: {job_id} auto-adds pinned input {os.path.relpath(_pa, os.path.realpath(L))} (not landed; a CLAIMABLE instance never lands before its pins)')
+            _files.append(_pa)
         if dry_run:
             print(f'jobcommit: DRY-RUN {job_id} rowless files={len(_files)} deletions={len(_drels)}')
             for _f in _files: print('  ' + os.path.relpath(_f, L))
@@ -2093,6 +2171,13 @@ def main(argv):
                 return 30
     # BINARY-QUEUE GATE at enqueue (row 46020): whole commit set, so a
     # binary held in <row>.files before this gate also refuses here.
+    _pin_add, _pin_errs = unlanded_pin_errors(files)
+    if _pin_errs:
+        for _e in _pin_errs: print(f'jobcommit: REFUSED {job_id} - unlanded pin: {_e}')
+        return 36
+    for _pa in _pin_add:
+        print(f'jobcommit: {job_id} auto-adds pinned input {os.path.relpath(_pa, os.path.realpath(L))} (not landed; a CLAIMABLE instance never lands before its pins)')
+        files.append(_pa)
     if refuse_binary(job_id, files):
         return 29
     # CONTROL-ADOPT GATE (row 55103): seal/commit-schema, see control_seal_errors.

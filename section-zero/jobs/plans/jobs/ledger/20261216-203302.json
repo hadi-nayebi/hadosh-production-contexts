@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "MAIN-2021p2",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C110/C147: backlog freeze counts SEALED+IN_REVIEW (not yet a star), same in-flight set as pipeline depth; 2 plants, jobs selftest 227/227",
+  "enqueued_at": 1797471116.5825126
+ },
+ {
+  "job_id": "MAIN-2021r",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "job_instances/ASSET-ADOPT-U7T-noema-R8.md",
+   "job_types/_plan_jobs/mint_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 106,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-52 follow-up: R8 noema BLOCKED was a landing-order race (instance 178e410 landed before REF 8204f1d), not a regression; reactivated CLAIMABLE same input; jobcommit unlanded-pin gate (CLAIMABLE instance auto-carries/refuses unlanded pins, 5 plants); R7 U8T-ravi registry pin 97493153->1a16c799",
+  "enqueued_at": 1797471125.5871365
+ },
+ {
+  "job_id": "SWEEP-2033",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-2026-resp.md",
+   "hq/team_ravi/context-20261216-2029__context__2029.md",
+   "hq/team_ravi/production-20261216-2028__production__2028.md",
+   "hq/team_ravi/testb-20261216-2028__testb__2028.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
