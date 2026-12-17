@@ -72,7 +72,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U4S1-noema-CAL
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-SEG-CONTEXT context pack unit-04 S1 (beats B036 B037) from the approved-page segmentation; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production): expected output
   is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed captions under
@@ -104,8 +104,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-2326
+claimed_at: '2026-12-17T04:27:11+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -127,6 +127,12 @@ standards_ids: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V1
 input_sha: 8060e3ba565c4fefa6b60505d98e1fa4f7ec7fe4
 history:
 - 2026-12-17T04:24:55+00:00 PLANNED->PENDING minted
+- 2026-12-17T04:27:11+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T04:27:11+00:00 CLAIMABLE->CLAIMED by Forward-2326
+kill_at: '2026-12-17T04:47:11+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
+claimed_head: b6c07c8778dfc896571feb715292a5210a76bb98
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
