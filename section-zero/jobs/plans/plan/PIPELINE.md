@@ -1,4 +1,4 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-17T02:03:49Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-17T02:08:21Z by core/jobs/pipeline.py; do not hand-edit)
 
 Instances 497: BLOCKED 2, CLAIMABLE 1, DONE 421, HELD 28, INVALIDATED 29, IN_REVIEW 4, KILLED 3, REJECTED 7, SUBMITTED 2. Claimable now 1 (noema/test 1); awaiting review 6 (side-chat reviewed, cross-review only: 4).
 Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
@@ -7,7 +7,7 @@ TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-ADOPT, PDF-FRESH-CHECK,
 MINT-AHEAD THIN (<2 open+queued test depth): per-lane owed: noema-reviewer PDF-FRESH-CHECK 0/2 (open 0 + queued 0) — mint-on-claim consumes queue fills at claim and queued fills count toward depth; still thin = lead/sprint enqueues fills for the owed side
 CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 1, noema-reviewer 1 (role x side, picker classification: test rounds side-bound, production pool both sides)
 CAP-BOUND PDF-LEGIBILITY: stars 1/5, 5 round(s) in flight, room -1 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
-RED GRADUATED NO PRODUCTION ASSET-PLAN: graduated (stars 5/5) with 0 production instances and no active production hold — mint its production pool this run or record a hold in job_types/_plan_jobs/production_holds.json
+PRODUCTION CAUGHT UP: 7 graduated type(s), 267 production DONE, 0 production open — graduation is the bottleneck; allocate idle production capacity there (Hadi 2026-12-16 19:00)
 
 ## TESTING (in star rounds, not graduated)
 
