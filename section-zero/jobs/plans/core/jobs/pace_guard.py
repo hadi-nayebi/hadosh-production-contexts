@@ -38,6 +38,14 @@ def pace_errs(stamps, now, writes):
     (Infinity in the wait arithmetic) [pace-stamp-nonfinite]."""
     if not isinstance(writes, int) or isinstance(writes, bool) or writes < 0:
         return [f"pace guard: bad planned writes {writes!r}; refuse"]
+    if writes > MIN_CAP:
+        # A batch bigger than the minute cap can never land as one
+        # planned unit; the wait arithmetic below indexes into the
+        # stamp list for a stamp that need not exist, so this shape
+        # crashed the guard instead of refusing [pace-batch-over-cap].
+        return [f"pace guard: {writes} planned writes alone exceed "
+                f"minute cap {MIN_CAP}/VM (hour cap {HOUR_CAP}); "
+                f"split the batch, waiting will not cure"]
     if not _valid_stamp(now):
         return [f"pace guard: bad now {now!r}; refuse"]
     bad = [s for s in stamps if not _valid_stamp(s)]
@@ -92,7 +100,13 @@ def selftest():
     e = pace_errs([now + 10**9] * 500, now, 3)                # future stamp
     assert e and int(e[0].split("wait ~")[1].split("s")[0]) <= 3601; ok += 1
     assert prune([math.nan, now - 10], now) == [now - 10]; ok += 1
-    print(f"pace_guard selftest {ok}/17 PASS")
+    # a batch over the cap alone refuses, never crashes the guard
+    e = pace_errs([], now, MIN_CAP + 1)
+    assert e and "split the batch" in e[0]; ok += 1          # over minute
+    e = pace_errs([], now, HOUR_CAP + 1)
+    assert e and "split the batch" in e[0]; ok += 1          # over hour
+    assert pace_errs([], now, MIN_CAP) == []; ok += 1        # at minute cap
+    print(f"pace_guard selftest {ok}/20 PASS")
     return 0
 
 
