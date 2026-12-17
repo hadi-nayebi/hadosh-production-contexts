@@ -1,0 +1,10 @@
+session_id: fwd0548-2a30c8746f0a491aa914a3b66ea66d17
+RUN sync diff-first head 9e5272ce7281484768f971406cf40bebe665c202 blobs 37219 truncated False fetch 17 exit 0
+RUN read OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema.yaml Forward builder max_claimed 1; prev 20261217-0536 resp landed
+RUN lane_wake --lane Forward --worker Forward-0548 --side noema --claim exit 0 picked PDF-LEGIBILITY-U2-noema-CAL8 kill_at 2026-12-17T11:15:37Z claim queued CLAIM-Forward-0548
+RUN read injected instructions 571 lines + history files (U3-CAL8, U8-R10, Forward 0503 pair, TestB 0139, _later/PDF-LEGIBILITY)
+BLOCKED claim landing polled remote heads 680308972147 e419ba3cd77a fc33c70cb54a bf1a4b9b3020 lifecycle CLAIMABLE claimed_by empty; batch_gate role_claim_errs (batch_gate.py:784) refuses Forward builder claim on role:reviewer instance; repeat of 0503 F1; no generation started
+RUN source pin audit exit 0: pdf git 4153b3a0079c sha256 b07e4a918420 pages 16 pdffonts empty; anchor-record fetched blob 000a7b09a835 = pin; STAMPS 87ee149ff06e; STANDARDS 51d0bd7672ca
+DECIDE BLOCKED report, instance left CLAIMABLE for Reviews; no second pick (picker would re-offer same instance)
+SKIP generation/seal of picked instance (claim never landed)
+DECIDE checks 1/2: WAKEUP shape check verbatim, instance check exit 1 expected
