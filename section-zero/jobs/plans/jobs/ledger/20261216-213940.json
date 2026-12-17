@@ -1,0 +1,92 @@
+[
+ {
+  "job_id": "SPEC-2138a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 574,
+  "lines_removed": 544,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 253",
+  "enqueued_at": 1797475118.388877
+ },
+ {
+  "job_id": "TLDR-2137a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1351.lock",
+   "hq/inbox_ravi/r-1351.md",
+   "plan/HOURLY_RATES.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint2137 n-2343 answered PIPELINE+HOURLY regen A-91 stamp gate",
+  "enqueued_at": 1797475120.9983344
+ },
+ {
+  "job_id": "TLDR-2133b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2133-resp.md",
+   "hq/lane_tldr/Context/20261216-2133-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2133",
+  "enqueued_at": 1797475123.995038
+ },
+ {
+  "job_id": "GAPS-2136a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/asks.py",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 53,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C418 ask-close evidence must exist: verify_evidence gate + planted tests 49/49; LIFECYCLE_GAPS row9",
+  "enqueued_at": 1797475130.3204656
+ },
+ {
+  "job_id": "SWEEP-2139",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1349.md",
+   "hq/inbox_ravi/r-1350.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

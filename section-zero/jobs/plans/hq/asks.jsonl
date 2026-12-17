@@ -463,3 +463,13 @@
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "allocation", "ts": "2026-12-17T02:37:23Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T02:38:02Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T02:38:02Z"}
+{"ev": "add", "id": "A-91", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Stamp-time by-vocabulary refusal + done_at only on IN_REVIEW->DONE transition (n-2343 R8 false stamps)", "evidence": "n-2343: ASSET-ADOPT-U7T-noema-R8 done_at=submit 02:12Z vs reviewed 02:31Z; side_review.by Context-agent, review.by ravi-Context-agent fail A-76 regex", "concept": "C420", "ts": "2026-12-17T02:38:31Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T02:38:31Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T02:38:31Z"}
+{"ev": "seen", "job": "sz-gaps-lane", "ts": "2026-12-17T02:38:45Z"}
+{"ev": "add", "id": "A-92", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "distinguish queued vs landed in asks.py close verification (jobcommit.log QUEUED entries currently pass)", "evidence": "plan/LIFECYCLE_GAPS.md row 9; GAPS-2136 closed invented-id half only", "concept": "C418", "ts": "2026-12-17T02:38:45Z"}
+{"ev": "lens", "job": "sz-gaps-lane", "resp": "growth", "ts": "2026-12-17T02:38:45Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T02:38:46Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T02:38:46Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T02:38:55Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T02:39:14Z"}

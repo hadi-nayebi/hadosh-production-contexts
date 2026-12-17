@@ -22,10 +22,10 @@
    "source": "Hadi 2026-12-13 06:58",
    "where": "context/units/*/TRANSCRIPT_LOCKED.md",
    "status": "IMPLEMENTED",
-   "evidence": "TRANSCRIPT_LOCKED files in git; TX-AMEND type; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "TRANSCRIPT_LOCKED files in git; TX-AMEND type; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C002",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Unit",
@@ -35,10 +35,10 @@
    "source": "Hadi 2026-12-12 12:35",
    "where": "context/units/, context/compartments/unit-NN.json",
    "status": "PARTIAL",
-   "evidence": "13 of 14 unit JSON files in git (unit-04.json missing); rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "13 of 14 unit JSON files in git (unit-04.json missing); rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C003",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Scene",
@@ -48,10 +48,10 @@
    "source": "Hadi 2026-12-15 21:35; D13",
    "where": "PDF-SEGMENT output, unit JSON scenes[]",
    "status": "PARTIAL",
-   "evidence": "segments exist from PDF-SEGMENT; scene-boundary rule undefined (D13); rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "segments exist from PDF-SEGMENT; scene-boundary rule undefined (D13); rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C004",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Beat",
@@ -61,10 +61,10 @@
    "source": "Hadi 2026-12-09",
    "where": "context/B0xx.md, unit JSON beats[]",
    "status": "IMPLEMENTED",
-   "evidence": "beat files B001–B110 and beats[] in unit JSON; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "beat files B001–B110 and beats[] in unit JSON; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C005",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Story order",
@@ -74,10 +74,10 @@
    "source": "Noema WHY_JOBS; D17",
    "where": "compartment beats[] order",
    "status": "PARTIAL",
-   "evidence": "no gate refuses an id-sorted checker; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "no gate refuses an id-sorted checker; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C006",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "ARC skeleton (ARC-1…17)",
@@ -87,10 +87,10 @@
    "source": "Hadi 2026-12-11 16:35",
    "where": "context/HADI_ARC_20261211-1635.md",
    "status": "IMPLEMENTED",
-   "evidence": "ARC file in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "ARC file in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "story skeleton",
    "id": "C007",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Thirteen-arrow rule",
@@ -100,10 +100,10 @@
    "source": "Hadi 2026-12-11 16:47",
    "where": "video standards V1; skills decision lines",
    "status": "PARTIAL",
-   "evidence": "standard V1 in STANDARDS.draft.json; no video.json yet; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "standard V1 in STANDARDS.draft.json; no video.json yet; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C008",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Back to 13",
@@ -113,10 +113,10 @@
    "source": "Hadi 2026-12-11",
    "where": "ARC file",
    "status": "IMPLEMENTED",
-   "evidence": "ARC v1.1; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "ARC v1.1; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C009",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Workshop space",
@@ -126,10 +126,10 @@
    "source": "Hadi 2026-12-13 07:13; D32",
    "where": "style_library/STYLE_PAIRS.md",
    "status": "PARTIAL",
-   "evidence": "draft library in git; not injected; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "draft library in git; not injected; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C010",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Computer space",
@@ -139,10 +139,10 @@
    "source": "Hadi 2026-12-13 07:13; REF-CHECK",
    "where": "style_library/STYLE_PAIRS.md",
    "status": "PARTIAL",
-   "evidence": "draft library in git; not injected; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "draft library in git; not injected; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C011",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Style pair",
@@ -152,7 +152,7 @@
    "source": "Hadi 2026-12-16 13:21",
    "where": "style_library contrast PNG + STYLE_PAIRS.md",
    "status": "DESCRIBED-ONLY",
-   "evidence": "inj_style/floor_lint in lane_wake.py:410-530 fresh git 9031d1ebd, but STYLE_BAD example context/units/unit-06/unit-06-storyboard-v4.pdf missing in git (lane_wake.py:498) so lanes exit 4 STYLE_BAD absent (Execute 1725, Reviews 1728); pair still not reaching workers; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "inj_style/floor_lint in lane_wake.py:410-530 fresh git 9031d1ebd, but STYLE_BAD example context/units/unit-06/unit-06-storyboard-v4.pdf missing in git (lane_wake.py:498) so lanes exit 4 STYLE_BAD absent (Execute 1725, Reviews 1728); pair still not reaching workers; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C012",
    "spec_rules": [
@@ -162,7 +162,7 @@
    "spec_prove": {
     "R-12": "pair injected for U1-U14 jobs"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Material progression",
@@ -172,10 +172,10 @@
    "source": "Hadi 2026-12-10 20:13",
    "where": "MATERIAL_PROGRESSION.md, scene JSON",
    "status": "PARTIAL",
-   "evidence": "written as rule; not checked by a gate; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "written as rule; not checked by a gate; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C013",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Visual grammar standard",
@@ -185,10 +185,10 @@
    "source": "Hadi 2026-12-14 04:06",
    "where": "context/units/VISUAL_GRAMMAR_STANDARD.md",
    "status": "IMPLEMENTED",
-   "evidence": "standard file in git with checks; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "standard file in git with checks; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C014",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Straight local arrows",
@@ -198,10 +198,10 @@
    "source": "Hadi 2026-12-14 14:26",
    "where": "grammar standard",
    "status": "IMPLEMENTED",
-   "evidence": "in grammar standard + checks; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "in grammar standard + checks; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C015",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Fading XY grid",
@@ -211,10 +211,10 @@
    "source": "Hadi 2026-12-14 14:26",
    "where": "grammar standard",
    "status": "IMPLEMENTED",
-   "evidence": "in grammar standard; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "in grammar standard; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C016",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Axis/grid/arrow colour split",
@@ -224,10 +224,10 @@
    "source": "Hadi 2026-12-14 14:26",
    "where": "grammar standard, palette_check.py",
    "status": "IMPLEMENTED",
-   "evidence": "palette_check.py in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "palette_check.py in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C017",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Slot machine",
@@ -237,10 +237,10 @@
    "source": "Hadi 2026-12-14 14:56",
    "where": "unit-06 feedback; asset line",
    "status": "DESCRIBED-ONLY",
-   "evidence": "asset parked plan-first; look still Hadi's open pick; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "asset parked plan-first; look still Hadi's open pick; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C018",
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Concept sphere",
@@ -250,10 +250,10 @@
    "source": "Unit 8 standards",
    "where": "unit standards",
    "status": "PARTIAL",
-   "evidence": "in standards text, no check; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "in standards text, no check; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C019",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Pulse",
@@ -263,10 +263,10 @@
    "source": "Hadi 2026-12-10",
    "where": "BEAT-CHOREO-ADD; scene JSON",
    "status": "IMPLEMENTED",
-   "evidence": "17 word-tied pulses live; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "17 word-tied pulses live; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C020",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "No sound effects (except shutter)",
@@ -276,10 +276,10 @@
    "source": "Hadi 2026-12-10 21:35",
    "where": "audio standards",
    "status": "IMPLEMENTED",
-   "evidence": "live film; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "live film; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C021",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "One continuous music track",
@@ -289,10 +289,10 @@
    "source": "Hadi 2026-12-10 13:55",
    "where": "video-level music",
    "status": "PARTIAL",
-   "evidence": "music bed live; ducking derived not verified as gate; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "music bed live; ducking derived not verified as gate; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C022",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Runtime budget (~20 min)",
@@ -302,10 +302,10 @@
    "source": "Hadi 2026-12-11 22:01",
    "where": "context/RUNTIME_BUDGET.md",
    "status": "IMPLEMENTED",
-   "evidence": "budget file in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "budget file in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C023",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Fixed first 10–12 minutes",
@@ -327,10 +327,10 @@
    "source": "Hadi 2026-12-13",
    "where": "B104.5",
    "status": "IMPLEMENTED",
-   "evidence": "in locked transcript; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "in locked transcript; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C025",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Chapter One",
@@ -340,10 +340,10 @@
    "source": "Hadi 2026-12-13",
    "where": "Unit 14 transcript",
    "status": "IMPLEMENTED",
-   "evidence": "locked v4; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "locked v4; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C026",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Language space",
@@ -437,10 +437,10 @@
    "source": "Hadi 2026-12-09/10",
    "where": "REV-CUT-CHECK",
    "status": "PARTIAL",
-   "evidence": "REV-CUT-CHECK type written, never run; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "REV-CUT-CHECK type written, never run; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C034",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Real 3D only",
@@ -450,10 +450,10 @@
    "source": "Hadi 2026-12-14",
    "where": "visual standards",
    "status": "PARTIAL",
-   "evidence": "rule text; no check; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "rule text; no check; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C035",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "No clone voice until final run",
@@ -463,10 +463,10 @@
    "source": "Hadi 2026-12-13 17:32",
    "where": "FINAL-RUN gate",
    "status": "IMPLEMENTED",
-   "evidence": "clone takes parked; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "clone takes parked; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C036",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "A/B alternative",
@@ -476,10 +476,10 @@
    "source": "Hadi 2026-12-11 21:29",
    "where": "unit variants[]",
    "status": "DESCRIBED-ONLY",
-   "evidence": "round5 18:11 fresh git 5854553de: no A/B variant built or swapped at compartment; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "round5 18:11 fresh git 5854553de: no A/B variant built or swapped at compartment; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C037",
-   "last_checked": "2026-12-16T20:53",
+   "last_checked": "2026-12-16T21:36",
    "last_checked_by": "ravi r-1262"
   },
   {
@@ -490,10 +490,10 @@
    "source": "Hadi 2026-12-15 21:35",
    "where": "AB_MODEL §1",
    "status": "PARTIAL",
-   "evidence": "model doc only; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "model doc only; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C038",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Fork circles UI",
@@ -503,10 +503,10 @@
    "source": "Hadi 2026-12-11 22:23",
    "where": "player",
    "status": "DESCRIBED-ONLY",
-   "evidence": "not in live player; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "not in live player; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C039",
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Unit transition",
@@ -516,10 +516,10 @@
    "source": "catalog",
    "where": "UNIT-TRANSITION type",
    "status": "PARTIAL",
-   "evidence": "type written, never run; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "type written, never run; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C040",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Void",
@@ -529,10 +529,10 @@
    "source": "Hadi 2026-12-14 18:56",
    "where": "scene background state",
    "status": "PARTIAL",
-   "evidence": "in compartment schema; not filled for units; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "in compartment schema; not filled for units; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C041",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Three-way split",
@@ -542,10 +542,10 @@
    "source": "Hadi 2026-12-09",
    "where": "system/compiler, scenes JSON, assets/",
    "status": "IMPLEMENTED",
-   "evidence": "live branch structure; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "live branch structure; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C042",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "If it's not in the JSON it doesn't exist",
@@ -555,10 +555,10 @@
    "source": "Hadi 2026-12-09",
    "where": "JSON",
    "status": "PARTIAL",
-   "evidence": "rule; JSON-CHECK type written, not run; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "rule; JSON-CHECK type written, not run; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C043",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Two kinds of change",
@@ -568,10 +568,10 @@
    "source": "Hadi 2026-12-09",
    "where": "AGENTS.md",
    "status": "PARTIAL",
-   "evidence": "rule text; no gate refuses patches; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "rule text; no gate refuses patches; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C044",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "MP4 is only the final capture",
@@ -581,10 +581,10 @@
    "source": "Hadi 2026-12-09",
    "where": "FINAL-CAPTURE",
    "status": "PARTIAL",
-   "evidence": "type written, never run; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "type written, never run; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C045",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Video-agnostic compiler",
@@ -594,10 +594,10 @@
    "source": "Hadi 2026-12-09",
    "where": "system/compiler/v2",
    "status": "IMPLEMENTED",
-   "evidence": "player.js generic; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "player.js generic; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C046",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Compartment",
@@ -607,10 +607,10 @@
    "source": "Hadi 2026-12-14 13:34–14:12",
    "where": "core/compartments",
    "status": "IMPLEMENTED",
-   "evidence": "compartments_core.py + check_all.py in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "compartments_core.py + check_all.py in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C047",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Information hierarchy, not file type",
@@ -620,10 +620,10 @@
    "source": "Hadi 2026-12-14 13:34",
    "where": "COMPARTMENT_HIERARCHY.md",
    "status": "IMPLEMENTED",
-   "evidence": "placement table in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "placement table in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C048",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Depth where it breaks least",
@@ -633,10 +633,10 @@
    "source": "Hadi 2026-12-14",
    "where": "COMPARTMENT_HIERARCHY.md",
    "status": "IMPLEMENTED",
-   "evidence": "placement table; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "placement table; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C049",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "video.json",
@@ -646,10 +646,10 @@
    "source": "decided 2026-12-15 01:08",
    "where": "context/video.json",
    "status": "DESCRIBED-ONLY",
-   "evidence": "round7 20:39 fresh git 790d131e8: no video.json in tree; A-10 REPEATED",
+   "evidence": "2026-12-16 21:36 fresh git e840d591d ls-tree: no video.json anywhere; A-55 REPEATED age 2 runs",
    "aliases": "",
    "id": "C050",
-   "last_checked": "2026-12-16T20:51",
+   "last_checked": "2026-12-16T21:38",
    "last_checked_by": "ravi r-1262"
   },
   {
@@ -660,10 +660,10 @@
    "source": "decided 2026-12-15 01:08",
    "where": "context/compartments/unit-NN.json",
    "status": "PARTIAL",
-   "evidence": "13 of 14 present, unit-04 missing; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "13 of 14 present, unit-04 missing; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C051",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Option C (flat scenes + beats)",
@@ -673,10 +673,10 @@
    "source": "2026-12-15 01:08",
    "where": "STRUCTURE_OPTIONS_PROPOSAL.md",
    "status": "PARTIAL",
-   "evidence": "decided; scene_id not filled everywhere; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "decided; scene_id not filled everywhere; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C052",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Audio is the only stored time",
@@ -686,10 +686,10 @@
    "source": "Hadi 2026-12-14 13:34",
    "where": "compartments schema",
    "status": "IMPLEMENTED",
-   "evidence": "C01–C25 checks; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "C01–C25 checks; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C053",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Anchor + offset",
@@ -699,10 +699,10 @@
    "source": "Hadi 2026-12-14 13:34",
    "where": "schema, compartment_visual_wire.py",
    "status": "IMPLEMENTED",
-   "evidence": "anchor_check.py, word-tied pulses live; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "anchor_check.py, word-tied pulses live; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C054",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Named offset standard",
@@ -712,10 +712,10 @@
    "source": "Hadi 2026-12-14",
    "where": "standards",
    "status": "PARTIAL",
-   "evidence": "some offsets named; no full audit; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "some offsets named; no full audit; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C055",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Re-time by calculation",
@@ -725,10 +725,10 @@
    "source": "Hadi 2026-12-14",
    "where": "resolver",
    "status": "PARTIAL",
-   "evidence": "resolver exists; not proven on a real swap; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "resolver exists; not proven on a real swap; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C056",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Deterministic timing check",
@@ -738,10 +738,10 @@
    "source": "Hadi 2026-12-14",
    "where": "core/compartments/check_all.py",
    "status": "IMPLEMENTED",
-   "evidence": "25 checks, 43 planted; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "25 checks, 43 planted; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C057",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Beat audio subcompartment",
@@ -751,10 +751,10 @@
    "source": "Hadi 2026-12-14 13:34",
    "where": "unit JSON",
    "status": "IMPLEMENTED",
-   "evidence": "audio base live; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "audio base live; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C058",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Pause as a value",
@@ -764,10 +764,10 @@
    "source": "Hadi 2026-12-13",
    "where": "unit JSON pause_after_s",
    "status": "IMPLEMENTED",
-   "evidence": "live; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "live; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C059",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Audio base layer",
@@ -777,10 +777,10 @@
    "source": "Hadi 2026-12-13 14:04",
    "where": "live branch",
    "status": "IMPLEMENTED",
-   "evidence": "full audio live 2026-12-14; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "full audio live 2026-12-14; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C060",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Ear is never a gate",
@@ -790,10 +790,10 @@
    "source": "Hadi 2026-12-14 13:04",
    "where": "EAR-FINAL.md, AUD-EAR-VERDICT",
    "status": "IMPLEMENTED",
-   "evidence": "ear rows parked; gate removed; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "ear rows parked; gate removed; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C061",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Background belongs to the scene",
@@ -803,10 +803,10 @@
    "source": "Hadi 2026-12-14 18:56",
    "where": "scene JSON",
    "status": "PARTIAL",
-   "evidence": "schema only; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "schema only; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C062",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Visual compartments schema",
@@ -816,10 +816,10 @@
    "source": "2026-12-14",
    "where": "VISUAL_COMPARTMENTS.md + validator",
    "status": "IMPLEMENTED",
-   "evidence": "validator 23/23 in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "validator 23/23 in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C063",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "target_paths / may_create_paths",
@@ -829,10 +829,10 @@
    "source": "2026-12-15",
    "where": "commit_check.py",
    "status": "IMPLEMENTED",
-   "evidence": "commit_check.py in git; untested on JSON jobs; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "commit_check.py in git; untested on JSON jobs; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C064",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Isolation",
@@ -842,10 +842,10 @@
    "source": "Hadi 2026-12-16 02:57; D20",
    "where": "isolation_check.py",
    "status": "PARTIAL",
-   "evidence": "checker exists; JSON jobs never run; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "checker exists; JSON jobs never run; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C065",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "A/B-ability",
@@ -855,10 +855,10 @@
    "source": "D20",
    "where": "AB types",
    "status": "DESCRIBED-ONLY",
-   "evidence": "no variant ever built; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "no variant ever built; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C066",
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Visible choice",
@@ -868,10 +868,10 @@
    "source": "D20",
    "where": "type front matter",
    "status": "PARTIAL",
-   "evidence": "named in rule; no audit gate; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "named in rule; no audit gate; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C067",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Standards (grouped)",
@@ -881,7 +881,7 @@
    "source": "2026-12-15",
    "where": "video.json standards{}",
    "status": "PARTIAL",
-   "evidence": "STANDARDS.draft.json used; video.json missing; inj_standards in picker; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "STANDARDS.draft.json used; video.json missing; inj_standards in picker; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C068",
    "spec_rules": [
@@ -890,7 +890,7 @@
    "spec_prove": {
     "R-14": "standards block in INJECTED"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Unit standards appended",
@@ -900,10 +900,10 @@
    "source": "2026-12-15",
    "where": "picker",
    "status": "PARTIAL",
-   "evidence": "rule; not verified; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "rule; not verified; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C069",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Missing standard = STOP",
@@ -913,10 +913,10 @@
    "source": "catalog 2026-12-15",
    "where": "picker/type",
    "status": "PARTIAL",
-   "evidence": "in TEMPLATE; enforcement not proven; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "in TEMPLATE; enforcement not proven; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C070",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Unit PDF",
@@ -926,10 +926,10 @@
    "source": "Hadi 2026-12-12 12:35",
    "where": "context/units/",
    "status": "PARTIAL",
-   "evidence": "U1–U5 approved; U6–U14 not; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "U1–U5 approved; U6–U14 not; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C071",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Approved PDF anchor",
@@ -939,10 +939,10 @@
    "source": "Hadi 2026-12-12",
    "where": "APPROVED-v*.pdf + STAMPS",
    "status": "IMPLEMENTED",
-   "evidence": "U1–U5 bytes hash-match STAMPS; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "U1–U5 bytes hash-match STAMPS; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C072",
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Comic-collage style",
@@ -952,10 +952,10 @@
    "source": "Hadi 2026-12-12; calibration 12-16",
    "where": "approved PDFs",
    "status": "PARTIAL",
-   "evidence": "approved units have it; new pipeline output does not (~30/100); rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "approved units have it; new pipeline output does not (~30/100); rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C073",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Hand lettering",
@@ -965,10 +965,10 @@
    "source": "Hadi 2026-12-12 13:49",
    "where": "LETTERING_STANDARD.md",
    "status": "PARTIAL",
-   "evidence": "standard in git; pipeline uses typed captions; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "standard in git; pipeline uses typed captions; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C074",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Max 2 balloons per panel",
@@ -978,10 +978,10 @@
    "source": "PANEL_SPEC",
    "where": "unit-01/PANEL_SPEC.md",
    "status": "PARTIAL",
-   "evidence": "spec only; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "spec only; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C075",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Visual narration",
@@ -991,10 +991,10 @@
    "source": "Hadi 2026-12-13 21:41",
    "where": "VISUAL_NARRATION_STANDARD.md",
    "status": "PARTIAL",
-   "evidence": "standard in git; not in new pipeline; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "standard in git; not in new pipeline; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C076",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Transcript first",
@@ -1004,10 +1004,10 @@
    "source": "Hadi 2026-12-12 18:52",
    "where": "UNIT.md",
    "status": "IMPLEMENTED",
-   "evidence": "all transcripts locked first; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "all transcripts locked first; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C077",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Page-1 score",
@@ -1017,10 +1017,10 @@
    "source": "Hadi 2026-12-12 13:24",
    "where": "pdfscore.py",
    "status": "PARTIAL",
-   "evidence": "pdfscore exists; new assembled PDFs lack it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "pdfscore exists; new assembled PDFs lack it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C078",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Segment",
@@ -1030,10 +1030,10 @@
    "source": "WHY_JOBS",
    "where": "PDF-SEGMENT output",
    "status": "IMPLEMENTED",
-   "evidence": "segments for U6–U14; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "segments for U6–U14; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C079",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Context pack",
@@ -1043,10 +1043,10 @@
    "source": "WHY_JOBS",
    "where": "PDF-SEG-CONTEXT",
    "status": "IMPLEMENTED",
-   "evidence": "graduated; ~48 done; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "graduated; ~48 done; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C080",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Panel brief",
@@ -1056,10 +1056,10 @@
    "source": "WHY_JOBS",
    "where": "PDF-SEG-DRAFT",
    "status": "IMPLEMENTED",
-   "evidence": "graduated; ~47 done; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "graduated; ~47 done; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C081",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Same map, same labels",
@@ -1069,10 +1069,10 @@
    "source": "run finding 12-16",
    "where": "_later/PDF-SEG-DRAFT",
    "status": "PARTIAL",
-   "evidence": "PDF-SEG-DRAFT v17 checker-bound axis_labels carry-over landed (Noema n-2223, plants honest/same-empty/same-differing); Ravi r18 review owed before IMPLEMENTED",
+   "evidence": "PDF-SEG-DRAFT v17 checker-bound axis_labels carry-over landed (Noema n-2223, plants honest/same-empty/same-differing); Ravi r18 review owed before IMPLEMENTED; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C082",
-   "last_checked": "2026-12-16T16:01",
+   "last_checked": "2026-12-16T21:36",
    "last_checked_by": "noema n-2223"
   },
   {
@@ -1083,10 +1083,10 @@
    "source": "run finding 12-16",
    "where": "decision",
    "status": "DESCRIBED-ONLY",
-   "evidence": "undecided (r-1066); rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "undecided (r-1066); rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C083",
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Caption font pin",
@@ -1096,10 +1096,10 @@
    "source": "Ravi 12-16 calibration",
    "where": "PDF-ASSEMBLE v12",
    "status": "PARTIAL",
-   "evidence": "pin in prose; not enforced across mints (r13); rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "pin in prose; not enforced across mints (r13); rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C084",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Live film",
@@ -1109,10 +1109,10 @@
    "source": "Hadi 2026-12-13 14:04",
    "where": "muse/section-zero-polish",
    "status": "IMPLEMENTED",
-   "evidence": "hadi-nayebi.github.io/section-zero; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "hadi-nayebi.github.io/section-zero; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C085",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Live promote gate",
@@ -1122,10 +1122,10 @@
    "source": "2026-12-14 08:45",
    "where": "context/live_promote.py",
    "status": "IMPLEMENTED",
-   "evidence": "in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C086",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "No review clips",
@@ -1135,10 +1135,10 @@
    "source": "Hadi 2026-12-13 14:04",
    "where": "reports",
    "status": "IMPLEMENTED",
-   "evidence": "practice; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "practice; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C087",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Player loading page",
@@ -1148,10 +1148,10 @@
    "source": "Hadi 2026-12-11 01:32",
    "where": "player.js",
    "status": "IMPLEMENTED",
-   "evidence": "live v30; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "live v30; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C088",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Portrait/landscape layout",
@@ -1161,10 +1161,10 @@
    "source": "Hadi 2026-12-10",
    "where": "player",
    "status": "IMPLEMENTED",
-   "evidence": "live; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "live; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C089",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Voice modes",
@@ -1174,10 +1174,10 @@
    "source": "2026-12-11",
    "where": "player",
    "status": "IMPLEMENTED",
-   "evidence": "live player; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "live player; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C090",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Beat jump (?t=B021)",
@@ -1187,10 +1187,10 @@
    "source": "2026-12-13",
    "where": "player",
    "status": "IMPLEMENTED",
-   "evidence": "live; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "live; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C091",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Asset registry",
@@ -1214,10 +1214,10 @@
    "source": "catalog",
    "where": "ASSET-PLAN",
    "status": "PARTIAL",
-   "evidence": "in testing 0/5; sides diverge 1256 vs 856 rows; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "in testing 0/5; sides diverge 1256 vs 856 rows; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C093",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Stable prompt",
@@ -1227,10 +1227,10 @@
    "source": "Hadi 2026-12-14 23:51",
    "where": "IMG-GENERATE / PANEL-IMAGE",
    "status": "PARTIAL",
-   "evidence": "used in PANEL-IMAGE; not for final assets; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "used in PANEL-IMAGE; not for final assets; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C094",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Shared pack",
@@ -1240,10 +1240,10 @@
    "source": "Hadi 2026-12-13 15:49",
    "where": "plans/shared/",
    "status": "IMPLEMENTED",
-   "evidence": "in git with U1–U5; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "in git with U1–U5; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C095",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "License split",
@@ -1253,10 +1253,10 @@
    "source": "Hadi 2026-12-13 21:54",
    "where": "LICENSE files",
    "status": "IMPLEMENTED",
-   "evidence": "in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C096",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Pipeline v2 per unit",
@@ -1266,10 +1266,10 @@
    "source": "Hadi 2026-12-13 07:09",
    "where": "hq/PIPELINE_V2.md",
    "status": "PARTIAL",
-   "evidence": "PDF stage running; later stages not; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "evidence": "PDF stage running; later stages not; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C097",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Job type",
@@ -1357,7 +1357,7 @@
    "source": "Hadi 2026-12-15 16:46",
    "where": "ASSIGNMENT.md",
    "status": "IMPLEMENTED",
-   "evidence": "101 types, growing; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "101 types, growing; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C104",
    "spec_rules": [
@@ -1366,7 +1366,7 @@
    "spec_prove": {
     "R-38": "ASSIGNMENT row + valid review"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Counted type",
@@ -1428,7 +1428,7 @@
    "source": "2026-12-15",
    "where": "jobs.py kill_at",
    "status": "PARTIAL",
-   "evidence": "R-18 PARTIAL: jobs.py stamps kill_at; 2x rule not verified; seal race killed 2 sealed jobs 11:36 | was: engine kill scan; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "R-18 PARTIAL: jobs.py stamps kill_at; 2x rule not verified; seal race killed 2 sealed jobs 11:36 | was: engine kill scan; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C109",
    "spec_rules": [
@@ -1438,7 +1438,7 @@
    "spec_prove": {
     "R-18": "kill_at = 2x bucket in claim"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Lifecycle",
@@ -1487,10 +1487,10 @@
    "source": "RESPOND v10 worker 12-16",
    "where": "engine review --hold",
    "status": "IMPLEMENTED",
-   "evidence": "held-redo gate landed 20ce54915: review --hold mints redo born HELD, readiness never unlocks, claim refused; planted tests jobs.py:1025-1029; gate-verified refill 16:16",
+   "evidence": "held-redo gate landed 20ce54915: review --hold mints redo born HELD, readiness never unlocks, claim refused; planted tests jobs.py:1025-1029; gate-verified refill 16:16; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C113",
-   "last_checked": "2026-12-16T16:21",
+   "last_checked": "2026-12-16T21:36",
    "last_checked_by": "noema n-2225"
   },
   {
@@ -1514,7 +1514,7 @@
    "source": "Hadi 23:57; TEMPLATE §7",
    "where": "types",
    "status": "PARTIAL",
-   "evidence": "5 Noema types still write to inbox; pusher exempts them; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "5 Noema types still write to inbox; pusher exempts them; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C115",
    "spec_rules": [
@@ -1523,7 +1523,7 @@
    "spec_prove": {
     "R-17": "no type names inbox_ravi submit"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Claim lock",
@@ -1650,7 +1650,7 @@
    "source": "Hadi 2026-12-16 12:19",
    "where": "types, crons",
    "status": "PARTIAL",
-   "evidence": "rule; numbers_gate covers reports only; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "rule; numbers_gate covers reports only; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C125",
    "spec_rules": [
@@ -1659,7 +1659,7 @@
    "spec_prove": {
     "R-07": "a planted unsourced cap fails a check"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Owner",
@@ -1786,7 +1786,7 @@
    "source": "Hadi 2026-12-15 19:49",
    "where": "sprint, lanes",
    "status": "IMPLEMENTED",
-   "evidence": "rounds running; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "rounds running; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C135",
    "spec_rules": [
@@ -1795,7 +1795,7 @@
    "spec_prove": {
     "R-26": "STAR_LEDGER 'Same input' column"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Ambiguity detector",
@@ -1844,7 +1844,7 @@
    "source": "Ravi 12-16 14:10",
    "where": "star_holds.json",
    "status": "IMPLEMENTED",
-   "evidence": "star_holds.json + star_ledger.py hold exclusion landed 2026-12-16 13:40 EST (selftest 58/58); rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "star_holds.json + star_ledger.py hold exclusion landed 2026-12-16 13:40 EST (selftest 58/58); rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C139",
    "spec_rules": [
@@ -1853,7 +1853,7 @@
    "spec_prove": {
     "R-29": "held ASSEMBLE R5 not counted"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Real-path confirmation",
@@ -1863,7 +1863,7 @@
    "source": "Hadi 2026-12-16 01:27",
    "where": "star ledger",
    "status": "IMPLEMENTED",
-   "evidence": "D19; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "D19; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C140",
    "spec_rules": [
@@ -1872,7 +1872,7 @@
    "spec_prove": {
     "R-31": "graduated requires lane_pair_run both"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "No star loops",
@@ -1882,7 +1882,7 @@
    "source": "Hadi 2026-12-15 21:53",
    "where": "round_check.py",
    "status": "IMPLEMENTED",
-   "evidence": "in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C141",
    "spec_rules": [
@@ -1891,7 +1891,7 @@
    "spec_prove": {
     "R-30": "round_check exit 0"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Two failed rounds → park",
@@ -1914,7 +1914,7 @@
    "source": "Hadi 2026-12-15 23:28",
    "where": "sprint mints",
    "status": "IMPLEMENTED",
-   "evidence": "round6 19:05 fresh git f50276fe4: mint input_sha gate core/jobs/jobs.py landed a2088226e, selftest PASS 197/197; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "round6 19:05 fresh git f50276fe4: mint input_sha gate core/jobs/jobs.py landed a2088226e, selftest PASS 197/197; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C143",
    "spec_rules": [
@@ -1924,7 +1924,7 @@
    "spec_prove": {
     "R-08": "consecutive rounds' input_sha differ"
    },
-   "last_checked": "2026-12-16T20:53",
+   "last_checked": "2026-12-16T21:36",
    "last_checked_by": "ravi r-1293"
   },
   {
@@ -1948,7 +1948,7 @@
    "source": "Ravi 12-16",
    "where": "star_ledger",
    "status": "PARTIAL",
-   "evidence": "divergent seal-verdict gate landed e8de21b95, selftest 68/68, 9-star list in job_types/_plan_jobs/C145_DIVERGENT_STARS.md; content-spread removal needs Hadi ruling; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "divergent seal-verdict gate landed e8de21b95, selftest 68/68, 9-star list in job_types/_plan_jobs/C145_DIVERGENT_STARS.md; content-spread removal needs Hadi ruling; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C145",
    "spec_rules": [
@@ -1957,7 +1957,7 @@
    "spec_prove": {
     "R-28": "planted divergent pair refused"
    },
-   "last_checked": "2026-12-16T20:53",
+   "last_checked": "2026-12-16T21:36",
    "last_checked_by": "noema n-2223"
   },
   {
@@ -1968,7 +1968,7 @@
    "source": "Hadi 2026-12-16 12:19",
    "where": "sprint cron",
    "status": "PARTIAL",
-   "evidence": "R-02 PARTIAL: pipeline.py:142 counts open slots; refill is prose in sprint body, no gate | was: 3/3 filled; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "R-02 PARTIAL: pipeline.py:142 counts open slots; refill is prose in sprint body, no gate | was: 3/3 filled; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C146",
    "spec_rules": [
@@ -1978,7 +1978,7 @@
    "spec_prove": {
     "R-02": "pipeline.py TEST SLOTS OPEN line == 0"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Mint ahead",
@@ -1988,7 +1988,7 @@
    "source": "Hadi 2026-12-16 03:49",
    "where": "sprint",
    "status": "PARTIAL",
-   "evidence": "lanes starved many times today; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "lanes starved many times today; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C147",
    "spec_rules": [
@@ -1997,7 +1997,7 @@
    "spec_prove": {
     "R-01": "grep MINT_AHEAD core/jobs/pipeline.py; claimable per test lane >0"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Rolling refill",
@@ -2007,13 +2007,13 @@
    "source": "Hadi 2026-12-16 12:45",
    "where": "sprint",
    "status": "PARTIAL",
-   "evidence": "R-53: plan/deviation_refill.py landed in fresh git 46536cfb0, selftest 7/7, wired into sz-tldr-5min + sz-deviation-top10 cron bodies, focus=10 open; no real close->refill event observed yet, cadence still hourly fallback until measured closures; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "R-53: plan/deviation_refill.py landed in fresh git 46536cfb0, selftest 7/7, wired into sz-tldr-5min + sz-deviation-top10 cron bodies, focus=10 open; no real close->refill event observed yet, cadence still hourly fallback until measured closures; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C148",
    "spec_rules": [
     "R-53"
    ],
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Starved lane = minting fault",
@@ -2049,7 +2049,7 @@
    "source": "Hadi 04:08",
    "where": "mint_followons.py",
    "status": "PARTIAL",
-   "evidence": "R-04 PARTIAL: mint_followons.py covers SEGMENT chain only; no generic gate (SEG-IMAGE gap 08:02) | was: selftest 10/10; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "R-04 PARTIAL: mint_followons.py covers SEGMENT chain only; no generic gate (SEG-IMAGE gap 08:02) | was: selftest 10/10; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C151",
    "spec_rules": [
@@ -2059,7 +2059,7 @@
    "spec_prove": {
     "R-04": "every graduated type has production minted"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "One production pool",
@@ -2069,7 +2069,7 @@
    "source": "Hadi 2026-12-16 12:47",
    "where": "lane_wake.py next_for(side=None)",
    "status": "IMPLEMENTED",
-   "evidence": "live 13:10; first cross-side claim not yet seen; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "live 13:10; first cross-side claim not yet seen; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C152",
    "spec_rules": [
@@ -2078,7 +2078,7 @@
    "spec_prove": {
     "R-03": "lane_wake.py --selftest 39/39"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Pool conflict",
@@ -2101,7 +2101,7 @@
    "source": "12:29",
    "where": "coverage.py",
    "status": "PARTIAL",
-   "evidence": "2 duplicates found, not resolved; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "2 duplicates found, not resolved; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C154",
    "spec_rules": [
@@ -2110,7 +2110,7 @@
    "spec_prove": {
     "R-05": "coverage.json duplicates == 0"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Graduated coverage",
@@ -2133,7 +2133,7 @@
    "source": "Hadi 04:10",
    "where": "pipeline.py",
    "status": "IMPLEMENTED",
-   "evidence": "unlocks computed in pipeline.py (whole-token ready_when naming, rank by unlocks desc, plant UP=2/LONE=0), selftest 28/28, landed fresh git 59b9f3a1c batch 17:16 (DEV-1709a reland of n-2240 claim); rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "unlocks computed in pipeline.py (whole-token ready_when naming, rank by unlocks desc, plant UP=2/LONE=0), selftest 28/28, landed fresh git 59b9f3a1c batch 17:16 (DEV-1709a reland of n-2240 claim); rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C156",
    "spec_rules": [
@@ -2143,7 +2143,7 @@
    "spec_prove": {
     "R-06": "pipeline.json next[].unlocks not null"
    },
-   "last_checked": "2026-12-16T20:53",
+   "last_checked": "2026-12-16T21:36",
    "last_checked_by": "ravi r-1216"
   },
   {
@@ -2167,7 +2167,7 @@
    "source": "Hadi 2026-12-16 12:40",
    "where": "plan/gap_reviews/README.md",
    "status": "PARTIAL",
-   "evidence": "gate written; not yet triggered; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "gate written; not yet triggered; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C158",
    "spec_rules": [
@@ -2176,7 +2176,7 @@
    "spec_prove": {
     "R-37": "CATALOG GAP REVIEW DUE prints at 10"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Skill",
@@ -2225,7 +2225,7 @@
    "source": "Ravi D32 draft",
    "where": "skill_lint.py",
    "status": "PARTIAL",
-   "evidence": "draft; RESPOND v10 requires it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "draft; RESPOND v10 requires it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C162",
    "spec_rules": [
@@ -2234,7 +2234,7 @@
    "spec_prove": {
     "R-13": "lint refuses copy-this-look line"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Skill pinning (skill_sha)",
@@ -2244,7 +2244,7 @@
    "source": "D18",
    "where": "lane_wake inj_skill",
    "status": "IMPLEMENTED",
-   "evidence": "picker; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "picker; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C163",
    "spec_rules": [
@@ -2253,7 +2253,7 @@
    "spec_prove": {
     "R-32": "skill_sha non-empty+equal"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Style examples injection",
@@ -2263,7 +2263,7 @@
    "source": "D32 draft",
    "where": "lane_wake inj_style",
    "status": "PARTIAL",
-   "evidence": "round5 18:11 fresh git 5854553de: inj_style+floor_lint landed, STYLE_BAD unit-06 storyboard landed c5be5694d, lane_wake selftest 88/88; fm style_examples bumps + untagged skill lines remain; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "round5 18:11 fresh git 5854553de: inj_style+floor_lint landed, STYLE_BAD unit-06 storyboard landed c5be5694d, lane_wake selftest 88/88; fm style_examples bumps + untagged skill lines remain; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C164",
    "spec_rules": [
@@ -2272,7 +2272,7 @@
    "spec_prove": {
     "R-11": "injected text has example paths"
    },
-   "last_checked": "2026-12-16T20:53",
+   "last_checked": "2026-12-16T21:36",
    "last_checked_by": "ravi r-1262"
   },
   {
@@ -2283,7 +2283,7 @@
    "source": "Hadi 2026-12-16 12:29/13:24",
    "where": "RESPOND v10 pass exit",
    "status": "PARTIAL",
-   "evidence": "round5 18:11 fresh git 5854553de: first PASS lesson DEV-1407a only; 47 repeated lessons listed LESSONS_OWNERS.md; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "round5 18:11 fresh git 5854553de: first PASS lesson DEV-1407a only; 47 repeated lessons listed LESSONS_OWNERS.md; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C165",
    "spec_rules": [
@@ -2292,7 +2292,7 @@
    "spec_prove": {
     "R-35": "runs without lesson == 0"
    },
-   "last_checked": "2026-12-16T20:53",
+   "last_checked": "2026-12-16T21:36",
    "last_checked_by": "ravi r-1262"
   },
   {
@@ -2303,7 +2303,7 @@
    "source": "Hadi 12:40, 13:31; D30",
    "where": "OPS-LANE-RESPOND v10, lesson_exit_check.py",
    "status": "PARTIAL",
-   "evidence": "in git; unproven in a real run; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "in git; unproven in a real run; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C166",
    "spec_rules": [
@@ -2312,7 +2312,7 @@
    "spec_prove": {
     "R-22": "lesson: line in every v10 response"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Repeated lesson escalates",
@@ -2322,7 +2322,7 @@
    "source": "D30",
    "where": "RESPOND v10",
    "status": "PARTIAL",
-   "evidence": "written; unproven; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "written; unproven; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C167",
    "spec_rules": [
@@ -2331,7 +2331,7 @@
    "spec_prove": {
     "R-25": "ACTION lessons == 0"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Lessons collector",
@@ -2354,7 +2354,7 @@
    "source": "Hadi 2026-12-16 12:53",
    "where": "CALIBRATION_MAP.md",
    "status": "PARTIAL",
-   "evidence": "CAL1/CAL2 minted; not run; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "CAL1/CAL2 minted; not run; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C169",
    "spec_rules": [
@@ -2363,7 +2363,7 @@
    "spec_prove": {
     "R-39": "CAL rounds DONE before judge star"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Anchor mode",
@@ -2427,7 +2427,7 @@
    "source": "Hadi 2026-12-15",
    "where": "job_types/_explainers/",
    "status": "PARTIAL",
-   "evidence": "explainers landed in fresh git 46536cfb0: job_types/_explainers/{PDF-SEGMENT,PDF-SEG-CONTEXT,PDF-SEG-DRAFT,PDF-PANEL-IMAGE,PDF-SEG-IMAGE} image+audio; ASSEMBLE explainer built 15:00; no gate forcing one per graduation, Noema opinion still owed on some; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "explainers landed in fresh git 46536cfb0: job_types/_explainers/{PDF-SEGMENT,PDF-SEG-CONTEXT,PDF-SEG-DRAFT,PDF-PANEL-IMAGE,PDF-SEG-IMAGE} image+audio; ASSEMBLE explainer built 15:00; no gate forcing one per graduation, Noema opinion still owed on some; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C174",
    "spec_rules": [
@@ -2437,7 +2437,7 @@
    "spec_prove": {
     "R-33": "explainer file per graduated type"
    },
-   "last_checked": "2026-12-16T20:53",
+   "last_checked": "2026-12-16T21:36",
    "last_checked_by": "ravi r-1163"
   },
   {
@@ -2474,7 +2474,7 @@
    "source": "D30",
    "where": "RESPOND v10",
    "status": "PARTIAL",
-   "evidence": "written; unproven; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "written; unproven; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C177",
    "spec_rules": [
@@ -2483,7 +2483,7 @@
    "spec_prove": {
     "R-23": "held -R never claimable"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Hadi gate",
@@ -2532,7 +2532,7 @@
    "source": "Hadi 2026-12-14 14:15",
    "where": "STAMP80",
    "status": "IMPLEMENTED",
-   "evidence": "round6 19:05 fresh git f50276fe4: stamp_check ready-pdf --prev-stamps refuses unstamped prev stages 80+100, PDF-STAMP80/FINAL100 mint prev_arg, selftest PASS 331; round5 scoring missed it; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "round6 19:05 fresh git f50276fe4: stamp_check ready-pdf --prev-stamps refuses unstamped prev stages 80+100, PDF-STAMP80/FINAL100 mint prev_arg, selftest PASS 331; round5 scoring missed it; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C181",
    "spec_rules": [
@@ -2542,7 +2542,7 @@
    "spec_prove": {
     "R-50": "no U7+ image in Hadi report before U6 stamp"
    },
-   "last_checked": "2026-12-16T20:53",
+   "last_checked": "2026-12-16T21:36",
    "last_checked_by": "ravi r-1293"
   },
   {
@@ -2630,7 +2630,7 @@
    "source": "Hadi 2026-12-15 23:50",
    "where": "core/jobs/lane_wake.py",
    "status": "IMPLEMENTED",
-   "evidence": "selftest 39/39; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "selftest 39/39; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "lane_wake",
    "id": "C188",
    "spec_rules": [
@@ -2639,7 +2639,7 @@
    "spec_prove": {
     "R-09": "W-LAYER claim warnings"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Injectors",
@@ -2649,7 +2649,7 @@
    "source": "Hadi 23:50",
    "where": "lane_wake INJECTORS",
    "status": "IMPLEMENTED",
-   "evidence": "inj_instance/history/overlay/standards/skill/layer; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "inj_instance/history/overlay/standards/skill/layer; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C189",
    "spec_rules": [
@@ -2658,7 +2658,7 @@
    "spec_prove": {
     "R-10": "grep INJECTORS lane_wake.py"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "INJECTED manifest line",
@@ -2720,7 +2720,7 @@
    "source": "Hadi 2026-12-15 23:06/23:57",
    "where": "TEMPLATE §7, LAYER_CONTRACT injector, W-LAYER gate",
    "status": "PARTIAL",
-   "evidence": "W-LAYER warns on 40 types; not strict; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "W-LAYER warns on 40 types; not strict; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C194",
    "spec_rules": [
@@ -2729,7 +2729,7 @@
    "spec_prove": {
     "R-16": "check_types W-LAYER == 0"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Session-id inequality",
@@ -2778,7 +2778,7 @@
    "source": "D8",
    "where": "core/jobs/layer_ledger.py",
    "status": "PARTIAL",
-   "evidence": "R-34 PARTIAL: layer_ledger counts (warn on unknown); nothing routes next bump to top layer | was: mint is top; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "R-34 PARTIAL: layer_ledger counts (warn on unknown); nothing routes next bump to top layer | was: mint is top; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C198",
    "spec_rules": [
@@ -2788,7 +2788,7 @@
    "spec_prove": {
     "R-34": "next bump on top layer"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Git is the workplace",
@@ -2928,7 +2928,7 @@
    "source": "Hadi 2026-12-16 03:48",
    "where": "lane crons",
    "status": "PARTIAL",
-   "evidence": "R-15 PARTIAL: all lanes fixed 3m; lane_speed.py measures, nothing sets cadence | was: 3-minute lanes; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "R-15 PARTIAL: all lanes fixed 3m; lane_speed.py measures, nothing sets cadence | was: 3-minute lanes; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C209",
    "spec_rules": [
@@ -2938,7 +2938,7 @@
    "spec_prove": {
     "R-15": "every: recomputed each sprint"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Multiple lanes per side",
@@ -3039,7 +3039,7 @@
    "source": "Hadi 2026-12-13 22:39",
    "where": "REV-GATE-BUILD, many selftests",
    "status": "PARTIAL",
-   "evidence": "R-36 PARTIAL: lessons.py flags ACTION; no enforcement | was: dozens of selftests; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "R-36 PARTIAL: lessons.py flags ACTION; no enforcement | was: dozens of selftests; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C217",
    "spec_rules": [
@@ -3049,7 +3049,7 @@
    "spec_prove": {
     "R-36": "ACTION list empty"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Behaviour fixes are structural",
@@ -3072,7 +3072,7 @@
    "source": "Hadi 2026-12-16 12:50",
    "where": "dashboard",
    "status": "DESCRIBED-ONLY",
-   "evidence": "R-46 DESCRIBED-ONLY: AGENTS prose; no repeat detector | was: applied to Noema staleness; no general gate; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "R-46 DESCRIBED-ONLY: AGENTS prose; no repeat detector | was: applied to Noema staleness; no general gate; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C219",
    "spec_rules": [
@@ -3082,7 +3082,7 @@
    "spec_prove": {
     "R-46": "same RED twice -> fail"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Objectively wrong = removed everywhere",
@@ -3105,13 +3105,13 @@
    "source": "Hadi 2026-12-12 15:00",
    "where": "AGENTS",
    "status": "N-A",
-   "evidence": "behaviour; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "behaviour; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C221",
    "spec_rules": [
     "R-68"
    ],
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Big plans need consent",
@@ -3133,10 +3133,10 @@
    "source": "Hadi 2026-12-14 23:35",
    "where": "plan/multi-day-plan-draft.md",
    "status": "DESCRIBED-ONLY",
-   "evidence": "draft; no Hadi yes; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "draft; no Hadi yes; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C223",
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Plan first, assets after",
@@ -3159,10 +3159,10 @@
    "source": "Hadi 23:51",
    "where": "plan target",
    "status": "DESCRIBED-ONLY",
-   "evidence": "not measured end to end; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "not measured end to end; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C225",
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "10-hour push",
@@ -3185,10 +3185,10 @@
    "source": "Hadi 2026-12-16 12:19",
    "where": "AGENTS, crons",
    "status": "PARTIAL",
-   "evidence": "STRATEGY S3 checks; not all crons audited; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "STRATEGY S3 checks; not all crons audited; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C227",
-   "last_checked": "2026-12-16T20:53",
+   "last_checked": "2026-12-16T21:36",
    "spec_rules": [
     "R-64"
    ]
@@ -3370,7 +3370,7 @@
    "source": "Hadi 2026-12-16 13:31",
    "where": "cron sz-spec-gap-audit, WORKFLOW_SPEC.md",
    "status": "PARTIAL",
-   "evidence": "fresh git 9e42fd564: WORKFLOW_SPEC+glossary in git, this audit running; still no last_checked rotation field, deviation 238; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "fresh git 9e42fd564: WORKFLOW_SPEC+glossary in git, this audit running; still no last_checked rotation field, deviation 238; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C241",
    "spec_rules": [
@@ -3379,7 +3379,7 @@
    "spec_prove": {
     "R-51": "hourly SPEC_GAPS+chart+voice"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Workflow spec",
@@ -3402,7 +3402,7 @@
    "source": "Hadi 2026-12-16 13:33",
    "where": "plan/GLOSSARY.md",
    "status": "PARTIAL",
-   "evidence": "fresh git 9e42fd564: 413 concepts in git (<500), statuses present, no last_checked field on any concept; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "fresh git 9e42fd564: 413 concepts in git (<500), statuses present, no last_checked field on any concept; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C243",
    "spec_rules": [
@@ -3413,7 +3413,7 @@
    "spec_prove": {
     "R-52": "entries with status+last_checked"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Secure Vault / credentials",
@@ -3462,7 +3462,7 @@
    "source": "Hadi 2026-12-16 00:21",
    "where": "hq/share_hadi.py, HADI_SHARED.jsonl",
    "status": "IMPLEMENTED",
-   "evidence": "in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C247",
    "spec_rules": [
@@ -3471,7 +3471,7 @@
    "spec_prove": {
     "R-42": "share_hadi.py check ids -> 0 unshared"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Placeholder ID refusal",
@@ -3494,7 +3494,7 @@
    "source": "Hadi 2026-12-15 14:39",
    "where": "hq/new_note.py --wake",
    "status": "IMPLEMENTED",
-   "evidence": "exit 4 on second; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "exit 4 on second; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C249",
    "spec_rules": [
@@ -3503,7 +3503,7 @@
    "spec_prove": {
     "R-45": "exit 4 on second"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Compartments core",
@@ -3639,7 +3639,7 @@
    "source": "Hadi 2026-12-16 00:19",
    "where": "DESIGN_LOG.md",
    "status": "DESCRIBED-ONLY",
-   "evidence": "R-43 DESCRIBED-ONLY: prose; D28-D33 OPEN, rows duplicated | was: log exists; several rows BUILT-SOLO/OPEN; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "R-43 DESCRIBED-ONLY: prose; D28-D33 OPEN, rows duplicated | was: log exists; several rows BUILT-SOLO/OPEN; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C260",
    "spec_rules": [
@@ -3649,7 +3649,7 @@
    "spec_prove": {
     "R-43": "SETTLED rows cite n-id"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Never keep Noema in the dark",
@@ -3737,10 +3737,10 @@
    "source": "AGENTS",
    "where": "GitHub",
    "status": "DESCRIBED-ONLY",
-   "evidence": "not used; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "not used; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C267",
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Email paused",
@@ -3801,7 +3801,7 @@
    "source": "Hadi 2026-12-16 12:33",
    "where": "dashboard P1/P2",
    "status": "PARTIAL",
-   "evidence": "Ravi side local; Noema flags answered unverified; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "Ravi side local; Noema flags answered unverified; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C272",
    "spec_rules": [
@@ -3810,7 +3810,7 @@
    "spec_prove": {
     "R-44": "peer_to_noema.md each run; her audit note"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Could we have done 10 instead of 5?",
@@ -3832,10 +3832,10 @@
    "source": "Hadi 12:40",
    "where": "D30",
    "status": "DESCRIBED-ONLY",
-   "evidence": "role refinement owed; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "role refinement owed; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C274",
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Three layers per side",
@@ -3858,7 +3858,7 @@
    "source": "Hadi 23:06",
    "where": "OPS-LANE-RESPOND",
    "status": "PARTIAL",
-   "evidence": "R-21 PARTIAL: type exists; 26 missing-response sightings, 12 open, no gate | was: v10; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "R-21 PARTIAL: type exists; 26 missing-response sightings, 12 open, no gate | was: v10; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C276",
    "spec_rules": [
@@ -3869,7 +3869,7 @@
    "spec_prove": {
     "R-21": "every TLDR has a response next wake"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Worker",
@@ -3892,7 +3892,7 @@
    "source": "2026-12-15",
    "where": "reviews",
    "status": "PARTIAL",
-   "evidence": "regressed 2026-12-16 19:59 main: own-side Context stamp closed ASSET-ADOPT-U6T-ravi-R5 DONE 19:23, blocking Noema cross-review and the star; cross-review not offered to any lane until MAIN-1945u (queued)",
+   "evidence": "regressed 2026-12-16 19:59 main: own-side Context stamp closed ASSET-ADOPT-U6T-ravi-R5 DONE 19:23, blocking Noema cross-review and the star; cross-review not offered to any lane until MAIN-1945u (queued); rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C278",
    "spec_rules": [
@@ -3901,7 +3901,7 @@
    "spec_prove": {
     "R-27": "reviewed_at on both instances"
    },
-   "last_checked": "2026-12-16T20:00"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Ready for use",
@@ -4036,7 +4036,7 @@
    "source": "Hadi 2026-12-09",
    "where": "tts + voice_once.py",
    "status": "IMPLEMENTED",
-   "evidence": "every reply; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "every reply; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C289",
    "spec_rules": [
@@ -4045,7 +4045,7 @@
    "spec_prove": {
     "R-48": "voice_once exit 0"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Charts, not text",
@@ -4055,7 +4055,7 @@
    "source": "Hadi 2026-12-16 13:17",
    "where": "dashboard draw.py",
    "status": "PARTIAL",
-   "evidence": "dashboard done; sprint/manifesto/liaison still text; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "dashboard done; sprint/manifesto/liaison still text; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C290",
    "spec_rules": [
@@ -4064,7 +4064,7 @@
    "spec_prove": {
     "R-47": "draw.py budget_check exit 3 >40"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Word budget gate",
@@ -4100,7 +4100,7 @@
    "source": "Hadi 2026-12-15 18:53",
    "where": "cron sz-dashboard-30min",
    "status": "IMPLEMENTED",
-   "evidence": "running; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "running; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C293",
    "spec_rules": [
@@ -4109,7 +4109,7 @@
    "spec_prove": {
     "R-49": "canvas check"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Projection ahead",
@@ -5352,9 +5352,10 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/delivery/RUNTIME-TRIM.md",
    "status": "PARTIAL",
-   "evidence": "contract written and cross-reviewed in git; never run",
+   "evidence": "contract written and cross-reviewed in git; never run; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
-   "id": "C389"
+   "id": "C389",
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "FINAL-CAPTURE",
@@ -5364,9 +5365,10 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/delivery/FINAL-CAPTURE.md",
    "status": "PARTIAL",
-   "evidence": "contract written and cross-reviewed in git; never run",
+   "evidence": "contract written and cross-reviewed in git; never run; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
-   "id": "C390"
+   "id": "C390",
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "PUBLISH-PACK",
@@ -5376,9 +5378,10 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/delivery/PUBLISH-PACK.md",
    "status": "PARTIAL",
-   "evidence": "contract written and cross-reviewed in git; never run",
+   "evidence": "contract written and cross-reviewed in git; never run; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
-   "id": "C391"
+   "id": "C391",
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "CAPTURE-UNIT",
@@ -5388,9 +5391,10 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/delivery/CAPTURE-UNIT.md",
    "status": "PARTIAL",
-   "evidence": "contract written and cross-reviewed in git; never run",
+   "evidence": "contract written and cross-reviewed in git; never run; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
-   "id": "C392"
+   "id": "C392",
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "CAPTURE-JOIN",
@@ -5400,9 +5404,10 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/delivery/CAPTURE-JOIN.md",
    "status": "PARTIAL",
-   "evidence": "contract written and cross-reviewed in git; never run",
+   "evidence": "contract written and cross-reviewed in git; never run; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
-   "id": "C393"
+   "id": "C393",
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "OPS-PLAN-DAY",
@@ -5412,9 +5417,10 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/ops/OPS-PLAN-DAY.md",
    "status": "PARTIAL",
-   "evidence": "contract written and cross-reviewed in git; never run",
+   "evidence": "contract written and cross-reviewed in git; never run; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
-   "id": "C394"
+   "id": "C394",
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "OPS-PLAN-HOUR",
@@ -5424,9 +5430,10 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/ops/OPS-PLAN-HOUR.md",
    "status": "PARTIAL",
-   "evidence": "contract written and cross-reviewed in git; never run",
+   "evidence": "contract written and cross-reviewed in git; never run; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
-   "id": "C395"
+   "id": "C395",
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "OPS-INSTANCE-CREATE",
@@ -5436,9 +5443,10 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/ops/OPS-INSTANCE-CREATE.md",
    "status": "PARTIAL",
-   "evidence": "contract written and cross-reviewed in git; never run",
+   "evidence": "contract written and cross-reviewed in git; never run; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
-   "id": "C396"
+   "id": "C396",
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "OPS-DISPATCH",
@@ -5448,9 +5456,10 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/ops/OPS-DISPATCH.md",
    "status": "PARTIAL",
-   "evidence": "contract written and cross-reviewed in git; never run",
+   "evidence": "contract written and cross-reviewed in git; never run; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
-   "id": "C397"
+   "id": "C397",
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "OPS-QUEUE-REPAIR",
@@ -5460,9 +5469,10 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/ops/OPS-QUEUE-REPAIR.md",
    "status": "PARTIAL",
-   "evidence": "contract written and cross-reviewed in git; never run",
+   "evidence": "contract written and cross-reviewed in git; never run; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
-   "id": "C398"
+   "id": "C398",
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "OPS-TLDR",
@@ -5472,9 +5482,10 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/ops/OPS-TLDR.md",
    "status": "PARTIAL",
-   "evidence": "contract written and cross-reviewed in git; never run",
+   "evidence": "contract written and cross-reviewed in git; never run; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
-   "id": "C399"
+   "id": "C399",
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "OPS-MANIFESTO",
@@ -5484,9 +5495,10 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/ops/OPS-MANIFESTO.md",
    "status": "PARTIAL",
-   "evidence": "contract written and cross-reviewed in git; never run",
+   "evidence": "contract written and cross-reviewed in git; never run; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
-   "id": "C400"
+   "id": "C400",
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "OPS-COMMS",
@@ -5496,9 +5508,10 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/ops/OPS-COMMS.md",
    "status": "PARTIAL",
-   "evidence": "contract written and cross-reviewed in git; never run",
+   "evidence": "contract written and cross-reviewed in git; never run; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
-   "id": "C401"
+   "id": "C401",
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "OPS-LIAISON-SWEEP",
@@ -5508,9 +5521,10 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/ops/OPS-LIAISON-SWEEP.md",
    "status": "PARTIAL",
-   "evidence": "contract written and cross-reviewed in git; never run",
+   "evidence": "contract written and cross-reviewed in git; never run; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
-   "id": "C402"
+   "id": "C402",
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "OPS-SELF-MAINT",
@@ -5520,9 +5534,10 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/ops/OPS-SELF-MAINT.md",
    "status": "PARTIAL",
-   "evidence": "contract written and cross-reviewed in git; never run",
+   "evidence": "contract written and cross-reviewed in git; never run; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
-   "id": "C403"
+   "id": "C403",
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "OPS-INFRA-REPAIR",
@@ -5532,9 +5547,10 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/ops/OPS-INFRA-REPAIR.md",
    "status": "PARTIAL",
-   "evidence": "contract written and cross-reviewed in git; never run",
+   "evidence": "contract written and cross-reviewed in git; never run; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
-   "id": "C404"
+   "id": "C404",
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "OPS-CONDENSE",
@@ -5544,9 +5560,10 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/ops/OPS-CONDENSE.md",
    "status": "PARTIAL",
-   "evidence": "contract written and cross-reviewed in git; never run",
+   "evidence": "contract written and cross-reviewed in git; never run; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
-   "id": "C405"
+   "id": "C405",
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "OPS-LANE-TLDR",
@@ -5556,7 +5573,7 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/ops/OPS-LANE-TLDR.md",
    "status": "PARTIAL",
-   "evidence": "in testing 0/5 (lane pair); rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "in testing 0/5 (lane pair); rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C406",
    "spec_rules": [
@@ -5565,7 +5582,7 @@
    "spec_prove": {
     "R-19": "worker_session bound in TLDR"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "OPS-LANE-RESPOND",
@@ -5575,9 +5592,10 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/ops/OPS-LANE-RESPOND.md",
    "status": "PARTIAL",
-   "evidence": "in testing 0/5; v10 adds lesson exit",
+   "evidence": "in testing 0/5; v10 adds lesson exit; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
-   "id": "C407"
+   "id": "C407",
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "SYS-LENS",
@@ -5587,9 +5605,10 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/system/SYS-LENS.md",
    "status": "PARTIAL",
-   "evidence": "contract written and cross-reviewed in git; never run",
+   "evidence": "contract written and cross-reviewed in git; never run; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
-   "id": "C408"
+   "id": "C408",
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "AD-HOC",
@@ -5599,9 +5618,10 @@
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/system/AD-HOC.md",
    "status": "PARTIAL",
-   "evidence": "contract written and cross-reviewed in git; never run",
+   "evidence": "contract written and cross-reviewed in git; never run; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
-   "id": "C409"
+   "id": "C409",
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Whole-session review",
@@ -5611,7 +5631,7 @@
    "source": "Hadi \"review the full session… where it's hiccuping\" 23:00",
    "where": "sprint cron + ops_checks",
    "status": "PARTIAL",
-   "evidence": "sprint-body prose; ops_checks lane-pair only; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "sprint-body prose; ops_checks lane-pair only; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C410",
    "spec_rules": [
@@ -5620,7 +5640,7 @@
    "spec_prove": {
     "R-20": "a star refused without session review record"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Production seal + lead spot-check",
@@ -5630,7 +5650,7 @@
    "source": "Hadi n-2193 on Hadi 12:40",
    "where": "v10 + spot-check sampler",
    "status": "PARTIAL",
-   "evidence": "v10 says it; spot-check is prose in prod cron, no sampler; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "v10 says it; spot-check is prose in prod cron, no sampler; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C411",
    "spec_rules": [
@@ -5639,7 +5659,7 @@
    "spec_prove": {
     "R-24": "sample log per hour"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Judge skill defines good",
@@ -5669,7 +5689,7 @@
    "source": "Hadi \"use your half built production system\" 12:53",
    "where": "mint inputs",
    "status": "DESCRIBED-ONLY",
-   "evidence": "no mint rule found; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "no mint rule found; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C413",
    "spec_rules": [
@@ -5678,7 +5698,7 @@
    "spec_prove": {
     "R-41": "judge rounds cite stage inputs"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Three-axis image judging",
@@ -5688,7 +5708,7 @@
    "source": "Hadi 2026-12-16 16:14 \"what is a composition problem, what is a arrangement problem, what is a aesthetic and visual quality problem\" (D39, r-1187)",
    "where": "plan/calibration/panel-image/STANDARD_THREE_AXES.md -> PANEL-IMAGE/SEG-IMAGE skill + CAL",
    "status": "PARTIAL",
-   "evidence": "fresh git 557454685: PDF-SEG-IMAGE v12 lines 19/24/82 carry three axes scored separately never averaged; CAL re-run on approved context not yet landed, so PARTIAL; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "fresh git 557454685: PDF-SEG-IMAGE v12 lines 19/24/82 carry three axes scored separately never averaged; CAL re-run on approved context not yet landed, so PARTIAL; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "D39",
    "id": "C414",
    "spec_rules": [
@@ -5697,7 +5717,7 @@
    "spec_prove": {
     "R-54": "CAL score file carries 3 separate axis scores; no averaged verdict"
    },
-   "last_checked": "2026-12-16T20:53",
+   "last_checked": "2026-12-16T21:36",
    "last_checked_by": "ravi r-1272"
   },
   {
@@ -5708,7 +5728,7 @@
    "source": "Hadi 2026-12-16 16:19 \"the image asset creation that is when that becomes complete and ends up in the video through JSON layer\" (r-1190)",
    "where": "STANDARD_THREE_AXES.md layer scope -> PANEL-IMAGE/SEG-IMAGE CAL + ASSET-PLAN",
    "status": "DESCRIBED-ONLY",
-   "evidence": "layer-scope prose in STANDARD_THREE_AXES.md + DESIGN_LOG (fresh 632a70690); CAL re-score on PDF axes and ASSET-PLAN drift rows not landed; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "layer-scope prose in STANDARD_THREE_AXES.md + DESIGN_LOG (fresh 632a70690); CAL re-score on PDF axes and ASSET-PLAN drift rows not landed; rechecked 2026-12-16 16:39 fresh git 632a70690, no landed gate/skill/type closing it; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "layer roles",
    "id": "C415",
    "spec_rules": [
@@ -5717,7 +5737,7 @@
    "spec_prove": {
     "R-55": "PDF CAL fails cite composition/extractability only; drift rows land in ASSET-PLAN"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "PDF panel = one generated image",
@@ -5727,7 +5747,7 @@
    "source": "Hadi 2026-12-16 16:24 \"the whole image should be a generated image so that it is aesthetically clean… text can be overlaid\" (D40, r-1193)",
    "where": "PDF-PANEL-IMAGE v-next + ASSET-PLAN flag rows + approved-remake pilot",
    "status": "PARTIAL",
-   "evidence": "fresh git 557454685: PDF-PANEL-IMAGE v9 one generated plate + composited overlays, no lettering baked; ASSET-PLAN flag rows + approved-remake pilot still owed, so PARTIAL; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "fresh git 557454685: PDF-PANEL-IMAGE v9 one generated plate + composited overlays, no lettering baked; ASSET-PLAN flag rows + approved-remake pilot still owed, so PARTIAL; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "D40",
    "id": "C416",
    "spec_rules": [
@@ -5736,7 +5756,7 @@
    "spec_prove": {
     "R-56": "type requires single generated image + overlay; ASSET-PLAN reason consistency|motion; pilot at ~80"
    },
-   "last_checked": "2026-12-16T20:53",
+   "last_checked": "2026-12-16T21:36",
    "last_checked_by": "ravi r-1272"
   },
   {
@@ -5747,7 +5767,7 @@
    "source": "Hadi 2026-12-16 17:34 \"How many production jobs are being run every hour how many graduation attempt jobs are being run every hour? … How many of these in parallel are you pushing and orchestrating\" (r-1236)",
    "where": "sprint/dashboard hourly rate table (3 buckets x 2 sides) + side-quest worker ledger; core/jobs/lane_speed.py partial input",
    "status": "PARTIAL",
-   "evidence": "round7 20:39 fresh git 790d131e8: HOURLY_RATES fresh 01:25Z graduation 12/h gap 11/h production caught up; parallel+supervising metric partial; swapped into top10 per Noema n-2305/n-2307",
+   "evidence": "round7 20:39 fresh git 790d131e8: HOURLY_RATES fresh 01:25Z graduation 12/h gap 11/h production caught up; parallel+supervising metric partial; swapped into top10 per Noema n-2305/n-2307; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "R-57 hourly rates",
    "id": "C417",
    "spec_rules": [
@@ -5760,7 +5780,7 @@
     "R-60": "sprint report opens with throughput line, red at production 0/h",
     "R-61": "throughput line caught-up at production 0; RED only starvation"
    },
-   "last_checked": "2026-12-16T20:51"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Every TLDR asks: flaw to routed action",
@@ -5770,7 +5790,7 @@
    "source": "Hadi 2026-12-16 17:56 \"their reporting makes visible your flaws in your supervising abilities and request for changing a strategy... ask for a job to be minted for it a worker to be assigned\" (r-1253, D49)",
    "where": "hq/ASK_CONTRACT.md + hq/asks.py + all 9 sz cron bodies",
    "status": "PARTIAL",
-   "evidence": "fresh git 557454685: hq/asks.py + hq/ASK_CONTRACT.md landed, 9 cron bodies carry ask contract; scoreboard chart + all-jobs firing not yet proven in sampled runs, so PARTIAL; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "fresh git 557454685: hq/asks.py + hq/ASK_CONTRACT.md landed, 9 cron bodies carry ask contract; scoreboard chart + all-jobs firing not yet proven in sampled runs, so PARTIAL; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C418",
    "spec_rules": [
@@ -5779,7 +5799,7 @@
    "spec_prove": {
     "R-58": "every sz report carries asks/lens lines; repeated asks re-print"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Sourced ranges, never arbitrary numbers",
@@ -5789,7 +5809,7 @@
    "source": "Hadi 2026-12-16 17:59 \"stop choosing arbitrary numbers, choose ranges based on studies... This is a job for your learning section to learn these concepts and improve the context\" (r-1258)",
    "where": "video.json standards + learning research -> standards context; judge skills",
    "status": "PARTIAL",
-   "evidence": "fresh git 557454685: plan/ARBITRARY_NUMBERS_noema.md audit + PDF-LEGIBILITY skill floor refusing unsourced V22 pin; sourced ranges not yet landed in standards, so PARTIAL; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "evidence": "fresh git 557454685: plan/ARBITRARY_NUMBERS_noema.md audit + PDF-LEGIBILITY skill floor refusing unsourced V22 pin; sourced ranges not yet landed in standards, so PARTIAL; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C419",
    "spec_rules": [
@@ -5798,7 +5818,7 @@
    "spec_prove": {
     "R-59": "each standards number carries study source + range; approved anchors pass"
    },
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Hand-off mark on the job",
@@ -5808,13 +5828,13 @@
    "source": "Hadi 2026-12-16 19:51 (r-1311)",
    "where": "jobs.py stamps; plan/LIFECYCLE_GAPS.md",
    "status": "PARTIAL",
-   "evidence": "2026-12-16 20:53 fresh git b9ed8b51b: LIFECYCLE_GAPS.md in git lists 15 gaps; Context resp 19:42 reviewed u4p2-P1 with no stamp (C110); no gate yet forcing a mark per hand-off",
+   "evidence": "2026-12-16 20:53 fresh git b9ed8b51b: LIFECYCLE_GAPS.md in git lists 15 gaps; Context resp 19:42 reviewed u4p2-P1 with no stamp (C110); no gate yet forcing a mark per hand-off; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
    "aliases": "",
    "id": "C420",
    "spec_rules": [
     "R-63"
    ],
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:36"
   },
   {
    "term": "Gaps side chat (long-term)",
@@ -5824,13 +5844,13 @@
    "source": "Hadi 2026-12-16 20:04 (r-1317)",
    "where": "side chat Section Zero Gaps + hourly sz-gaps-lane cron",
    "status": "PARTIAL",
-   "evidence": "2026-12-16 20:53: sz-gaps-lane hourly cron body exists in goal crons; no gaps run output yet (no scratch/gaps), stop condition unproven",
+   "evidence": "2026-12-16 21:36 fresh git e840d591d: sz-gaps-lane first run landed (scratch/gaps report: gaps 15 was 15, C137 closed, A-76 raised); hourly cadence + stop condition (2 runs no new gaps, deviation 0) unproven",
    "aliases": "",
    "id": "C421",
    "spec_rules": [
     "R-66"
    ],
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:38"
   },
   {
    "term": "Two mint lines; graduation proves side-chat review",
@@ -5840,13 +5860,13 @@
    "source": "Hadi 2026-12-16 20:19 (r-1323)",
    "where": "core/jobs/review_agreement.py; plan/REVIEW_AGREEMENT.md",
    "status": "PARTIAL",
-   "evidence": "2026-12-16 20:53 fresh git b9ed8b51b: review_agreement.py + REVIEW_AGREEMENT.md in git (draft); cross-review still judges output, agree/disagree with side review not yet gating graduation",
+   "evidence": "2026-12-16 21:36 fresh git e840d591d: plan/REVIEW_AGREEMENT.md regenerated, 107 paired, 99% agreement, 1 miss; still DRAFT/read-only, not gating graduation, production-only side review unproven",
    "aliases": "",
    "id": "C422",
    "spec_rules": [
     "R-69"
    ],
-   "last_checked": "2026-12-16T20:53"
+   "last_checked": "2026-12-16T21:38"
   }
  ],
  "flows": [

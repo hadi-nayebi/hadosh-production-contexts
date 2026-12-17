@@ -24,7 +24,7 @@ plan/glossary.json concept it touches. Strict mode (Noema n-2324/n-2325, Hadi 20
 20:16, r-1321): a missing or unknown C### REFUSES, naming the 3 closest concepts;
 NEW:<term> is a valid tag (passes, and the stored NEW: tag queues the glossary add).
 """
-import json, os, re, sys, statistics, tempfile
+import glob, json, os, re, sys, statistics, tempfile
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -243,11 +243,50 @@ def fmt_open(a, rep):
         a["resp"], concept_term(a.get("concept")) or "NONE", a["age_runs"], mins(a["ts"]))
 
 
+def plans_root():
+    return os.environ.get("ASKS_PLANS_ROOT") or os.path.join(HERE, "..")
+
+
+def verify_evidence(evidence):
+    """C418 gate (GAPS-2136): a close must cite an action id that EXISTS in the
+    tree, not merely look like one. Verifiable: r-/n- note file, job instance
+    file, a path under plans/, or a jobcommit id recorded in
+    context/jobcommit.log or the gitq queue. Returns (ok, detail)."""
+    root = plans_root()
+    for tok in re.findall(r"\b([rn]-\d+)\b", evidence):
+        box = "inbox_ravi" if tok[0] == "r" else "inbox_noema"
+        if glob.glob(os.path.join(root, "hq", box, tok + "*.md")):
+            return True, tok + " note exists"
+        return False, "%s has no note file in hq/%s" % (tok, box)
+    for tok in re.findall(r"\b([A-Z][A-Z0-9]+(?:-[A-Z0-9]+)*-(?:ravi|noema)-[A-Za-z0-9]+)\b", evidence):
+        if os.path.exists(os.path.join(root, "job_instances", tok + ".md")):
+            return True, tok + " instance exists"
+        return False, "%s has no job_instances/%s.md" % (tok, tok)
+    for tok in re.findall(r"([A-Za-z0-9_.\-/]+\.(?:md|py|json))\b", evidence):
+        cand = tok[6:] if tok.startswith("plans/") else tok
+        if os.path.exists(os.path.join(root, cand)) or os.path.exists(tok):
+            return True, tok + " exists"
+    for tok in re.findall(r"\b([A-Z][A-Z0-9]*-\d{3,4}[a-z]?)\b", evidence):
+        for rel in ("context/jobcommit.log", "context/gitq/QUEUE.jsonl",
+                    "context/gitq/INFLIGHT.jsonl"):
+            try:
+                with open(os.path.join(root, rel)) as f:
+                    if re.search(r"\b" + re.escape(tok) + r"\b", f.read()):
+                        return True, tok + " recorded in " + rel
+            except OSError:
+                pass
+        return False, "%s not in jobcommit.log/gitq queue (queued or invented?)" % tok
+    return False, "no verifiable action id (note|instance|path|jobcommit id)"
+
+
 def cmd_close(aid, evidence):
     if not evidence or not evidence.strip():
         raise SystemExit("REFUSED close needs action evidence (commit|instance|r-note|worker)")
     if WEASEL.search(evidence) or not ACTION_ID.search(evidence):
         raise SystemExit("REFUSED '%s' is not an action id (commit|instance|r-note|worker)" % evidence)
+    ok, detail = verify_evidence(evidence)
+    if not ok:
+        raise SystemExit("REFUSED close evidence unverifiable: %s" % detail)
     st = state(load())
     if aid not in st:
         raise SystemExit("REFUSED unknown %s" % aid)
@@ -303,6 +342,12 @@ def selftest():
              "definition": "root json of the video"},
             {"id": "C001", "term": "Section Zero", "status": "N-A", "aliases": "", "definition": "film review"}]}, f)
     os.environ["ASKS_GLOSSARY"] = gp
+    os.environ["ASKS_PLANS_ROOT"] = d
+    for rel in ("hq/inbox_ravi", "hq/inbox_noema", "job_instances", "context/gitq"):
+        os.makedirs(os.path.join(d, rel), exist_ok=True)
+    open(os.path.join(d, "hq/inbox_ravi/r-1252.md"), "w").write("note")
+    open(os.path.join(d, "job_instances/PDF-PANEL-IMAGE-U4-ravi-R1.md"), "w").write("inst")
+    open(os.path.join(d, "context/jobcommit.log"), "w").write("QUEUED TLDR-1801t x\n")
     _GL.clear()
     ok = fail = 0
 
@@ -346,6 +391,10 @@ def selftest():
     check("close 'will mint' refused", refuses(cmd_close, "A-1", "will mint it"))
     check("close no action id refused", refuses(cmd_close, "A-1", "done it"))
     check("close unknown refused", refuses(cmd_close, "A-99", "TLDR-1801t"))
+    check("close invented jobcommit id refused (C418)", refuses(cmd_close, "A-1", "MAIN-9999z"))
+    check("close invented r-note refused (C418)", refuses(cmd_close, "A-1", "r-9999"))
+    check("close invented instance refused (C418)", refuses(cmd_close, "A-1", "PDF-PANEL-IMAGE-U9-ravi-R9"))
+    check("close worker-only refused (C418)", refuses(cmd_close, "A-1", "worker:abc123"))
     cmd_close("A-1", "PDF-PANEL-IMAGE-U4-ravi-R1 minted TLDR-1801t")
     check("closed not open", "A-1" not in [a["id"] for a, _ in cmd_open(None)])
     check("double close refused", refuses(cmd_close, "A-1", "TLDR-1801t"))
@@ -393,6 +442,7 @@ def selftest():
     check("concept retag appends event", cmd_concept(a6, "C050") and state(load())[a6]["concept"] == "C050")
     check("concept unknown ask refused", refuses(cmd_concept, "A-999", "C050"))
     check("open line shows concept", "concept: C050 video.json" in fmt_open(state(load())[a6], False))
+    del os.environ["ASKS_PLANS_ROOT"]
     del os.environ["ASKS_GLOSSARY"]
     _GL.clear()
     del os.environ["ASKS_LEDGER"]
