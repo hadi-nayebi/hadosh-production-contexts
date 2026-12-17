@@ -1,0 +1,17 @@
+session_id: reviews-1908-worker-9df92a37-0ca2-4184-8adc-f45b1f978002
+RUN sync head de33bcd45626b6915c2753b844bfc4a14cc4074a diff-first fetch 31 exit 0, sync set verified
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml prev 1858 TLDR+resp exit 0
+DECIDE 1858-resp decision incoherent with picked line, named as finding, resp present so no missing-resp block
+RUN lane_wake --top untagged exit 0 NEXT builder ASSET-ADOPT-U6T-noema-R5
+DECIDE claim with --tags review, Reviews reviewer only, sole candidate PDF-FRESH-CHECK-U12-noema-R4
+SKIP side:ravi ASSET-ADOPT-U6T-ravi-R5 kill-scan flip restored uncommitted, owner lands kill
+RUN restore unit-12.pdf + style PDFs sha-verified vs remote tree exit 0
+RUN lane_wake --lane Reviews --worker Reviews-1908 --side noema --tags review --claim exit 0 claimed 2026-12-17T00:16:09+00:00 kill 00:36:09
+RUN push claim commit 4a0f8c60a5fbc8df5f953099cc8d06d13cb36647 readback true exit 0
+RUN read HISTORY U10/U9 fresh_check _later exit 0, SKIP TestB 1340 files different lane pair
+RUN pdfinfo 5 pages, pdfimages 760x428 x16, pdftoppm render 5 pages, viewed all exit 0
+DECIDE 67 standards 17 FAIL done 0.795, 16 panels PASS, V22 PASS narrowed standard V43 PASS measured cap
+RUN write fresh_check fresh_status submit note exit 0
+RUN pdf_fresh_check blind/report/status/note exit 0/0/0/0
+RUN jobs.py seal SUBMITTED exit 0 done_at 2026-12-17T00:20:05+00:00
+RUN OPS-LANE-TLDR v11 deliverable checks exit 0 (see TLDR checks 6/6)
