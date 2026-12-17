@@ -1,0 +1,26 @@
+session_id: prod-worker-20261217-1805-271523-23654
+18:06:13 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+18:06:14 step 1 EXIT 0 5faea1d9b batch 18:05:58: 2 jobs (+86 -0 lines, 5 files) 
+18:06:14 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+18:06:14 step 2 EXIT 0 seen 
+18:06:14 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+18:06:15 step 3 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+18:06:15 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+18:06:15 step 4 EXIT 0 growth 
+18:06:30 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1805 --side ravi --run-kind production --claim
+18:06:35 step 5 EXIT 5 kill-scan undecided OPS-LANE-RESPOND-noema-R13: side=noema scanner side=ravi past kill_at 2026-12-17T23:02:40+00:00 — owner side kills its own (r-1294) kill-scan undecided PDF-LEGIBILITY-U4-noema-CAL9: side=noema scanner side=ravi past kill_at 2026-12-17T22:38:12+00:00 — owner side kills its own
+18:06:56 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U4S1P1-noema-CAL
+18:06:56 step 6 EXIT 0 PDF-PANEL-IMAGE-U4S1P1-noema-CAL              PENDING    p1 C3:paired copy PDF-PANEL-IMAGE-U4S1P1-ravi-CAL pins different inputs; C3:paired copy PDF-PANEL-IMAGE-U4S1P1-ravi-CAL pins same source at dif
+18:06:56 step 7 RUN bash -c ls plans/job_instances/PDF-PANEL-IMAGE-U4S1P1* 2>/dev/null; for f in plans/job_instances/PDF-PANEL-IMAGE-U4S1P1*.md; do echo "== $f"; sed -n "1,80p" "$f"; done
+18:06:57 step 7 EXIT 0 plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL.md plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL2.md plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL.md plans/job_instances/PDF-PANEL-IM
+18:07:22 step 8 RUN bash -c for f in plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL.md plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL2.md plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL.md; do echo "== $f"; grep -E "^(instance_id|type_version|lifecycle|objective|held_on|depends_on|run_kind|minted_by):" "$f"; done; grep -i -m2 "supersed" plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL2.md; ls plans/plan/PIPELINE.md 2>/dev/null && head -40 plans/plan/PIPELINE.md
+18:07:22 step 8 EXIT 0 == plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL.md instance_id: PDF-PANEL-IMAGE-U4S1P1-noema-CAL type_version: 9 lifecycle: PENDING held_on: '' objective: 'PANEL-IMAGE v9 panel P1 unit-04 S1, 
+18:07:22 DECIDE critique pass2 flagged: PENDING p1 C3/C9/C46, pair DONE v8 different inputs, CAL2 v11 superseding exists (same class A-492/A-495/A-499)
+18:07:22 step 9 RUN python3 plans/core/jobs/jobs.py critique PDF-PANEL-IMAGE-U4S1P1-noema-CAL --pass 2 --by Production --side ravi --verdict flagged --note Production 1805 pass2: audit PENDING p1 C3 pair ravi-CAL DONE v8 pins different inputs (ravi vs noema SEG-DRAFT chain, STANDARDS sha differs) C9 pinned v9<current v11 C46 source draft/brief/prompt unpinned; CAL2 v11 superseding copy exists; invalidate stale CAL, do not run as-is (A-492/A-495/A-499 class)
+18:07:24 step 9 EXIT 0 ENG-COMMIT QUEUED ENG-critique-18072380 1 file(s) 2026-12-17 18:07:24 QUEUED ENG-critique-18072380 catalog/done (rowless): engine critique: PDF-PANEL-IMAGE-U4S1P1-noema-CAL (1 files, depth 1) CRITIQUE
+18:07:37 step 10 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --concept C314 --what invalidate superseded PDF-PANEL-IMAGE-U4S1P1-noema-CAL ...
+18:07:37 step 10 EXIT 0 A-500 
+18:08:48 step 11 RUN write plans/hq/lane_wakeup/Production/20261217-1805.md
+18:08:48 step 11 EXIT 0 TLDR written
+18:08:48 step 12 RUN python3 plans/context/jobcommit.py TLDR-P1805 Production-1805-critique-flagged --files plans/hq/lane_wakeup/Production/20261217-1805.md plans/hq/lane_wakeup/Production/20261217-1805.session.log plans/hq/asks.jsonl --author ravi
+18:08:48 step 12 EXIT 0 2026-12-17 18:08:48 QUEUED TLDR-P1805 catalog/done (rowless): Production 1805 critique flagged (3 files, depth 1) 

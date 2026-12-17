@@ -1,0 +1,27 @@
+session_id: 70b1801b-9798-43c1-bc73-c2b98c8aaf28
+18:05:21 DECIDE stamp 20261217-1801 from scheduled_for 18:01:40 EST, worker TestB-1801, Part A only; Part B is side-chat agent
+18:05:31 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+18:05:33 step 1 EXIT 0 fresh git fetched
+18:05:41 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+18:05:41 step 2 EXIT 0 asks saved scratch/testb-1801-asks.txt
+18:05:46 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1801 --side ravi --claim
+18:05:55 step 3 EXIT 0 lane_wake output scratch/testb-1801-lane_wake.txt
+18:06:16 step 4 RUN ls -l plans/job_instances/OPS-LANE-RESPOND-ravi-R8.md plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-RESPOND-ravi-R8-resp.md plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-WAKEUP-noema-R4.md; sed -n '1,120p' instance; cat resp; cat report
+18:06:16 step 4 EXIT 0 inputs saved
+18:06:31 step 5 RUN grep claimed_by/lifecycle/review fields instance; python3 plans/core/jobs/jobs.py run-checks OPS-LANE-RESPOND-ravi-R8
+18:06:32 step 5 EXIT 0 run-checks saved
+18:06:44 step 6 RUN ops_checks lane-pair; lesson_exit_check resp; resp_bind_check report resp; side_review check report resp
+18:06:44 step 6 EXIT 0 subchecks saved
+18:07:08 step 7 RUN grep lifecycle/claimed_by/review/history OPS-LANE-WAKEUP-noema-R4; ls team_post/voice; grep hq_pointer HQ.json
+18:07:08 step 7 EXIT 0 claims saved
+18:07:27 step 8 RUN git hash-object source pins vs instance source shas; find voice note; grep exit/lesson resp
+18:07:34 step 8 EXIT 0 pins saved
+18:07:42 step 9 RUN grep -n exit/lesson/voice OPS-LANE-RESPOND type body
+18:07:42 step 9 EXIT 0 type exit lines saved
+18:07:56 step 10 RUN grep Execute lanes.ravi.yaml lanes.noema.yaml; grep side_review/review instance R8
+18:07:56 step 10 EXIT 0 execute lane saved
+18:08:52 step 11 RUN write TLDR plans/hq/lane_wakeup/TestB/20261217-1801.md
+18:08:52 DECIDE verdict evidence yes: run-checks GREEN, subchecks 4/4, pins 5/5, blocked resp honest (Execute is noema lane, own-side DONE fault A-478); worker does not stamp
+18:08:52 step 11 EXIT 0 TLDR written
+18:09:18 step 12 RUN python3 plans/context/jobcommit.py TLDR-B1801 'TestB 1801 fallback review OPS-LANE-RESPOND-ravi-R8' --files plans/hq/lane_wakeup/TestB/20261217-1801.md plans/hq/lane_wakeup/TestB/20261217-1801.session.log --author ravi
+18:09:18 step 12 EXIT 0 jobcommit TLDR-B1801

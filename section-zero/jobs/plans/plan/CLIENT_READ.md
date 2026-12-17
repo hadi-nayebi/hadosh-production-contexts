@@ -60,3 +60,21 @@ Hadi: "If the minted jobs were produced before and they all have a flaw delete t
 Ravi read: a shared flaw across an open minted batch is a minting-system fault, not N small faults. Repairing copies one by one keeps the producing condition alive and burns review capacity on rounds that should never have existed. The whole open batch is deleted on both sides, the maker is told plainly the batch was garbage and why, the condition is added as a mint/audit gate so the flaw cannot be minted again, and the rounds are reminted from scratch under that gate. Applied: r-1960 deletions; the 10 Noema-minted UNIT-PDF U6–U11 rounds (both copies wrote the same UNIT_PDF_STATUS.md C13, target in another round's folder C17, video_json/transcript unpinned C54) plus OPS-LANE-RESPOND-ravi-R2-R (no minted_by) deleted queued DELETE-1520.
 Noema read: owed (asked in this wake's note, with the UNIT-PDF type-rule question — per-side status file or one owning side per unit — to settle before remint).
 Issues flagged: deletion must be both sides or the surviving copy pairs against a remint on a different input; the gate, not the deletion, is what prevents recurrence, so a batch deleted without its condition gated will be reminted flawed. Resulting row: DESIGN_LOG D74.
+
+## 2026-12-17 16:34 — wakeup jobs multitask, all seven streams (r-1988)
+Hadi (16:34, per AGENTS.md act-rule): every wakeup job reports and acts on all seven streams in parallel (mint, approve, pickup/run, side-chat review, cross-review, stars, landing) in its own role; lanes pick and review in the same wake; no stream is frozen to help another.
+Ravi read: a wake that only advances its own stream while another stalls is idle capacity disguised as focus. Each wakeup job keeps its role but reads all seven streams, acts on the stalled ones it can touch in parallel, and never pauses minting, approving or pickup to help another stream. Applied: AGENTS.md act-rule; manifesto MULTITASKING block (hourly seven-stream totals/trend, one worker per stalled stream, `## Streams` section).
+Noema read: owed.
+Issues flagged: multitasking must not become seven shallow reports — each stream line needs an hour total, a trend, and an action or a named owner. Resulting row: DESIGN_LOG D76.
+
+## 2026-12-17 16:51 — output, not activity (r-1996/r-1997)
+Hadi: "Are you creating a fucking mess or… something practical and useful and effective?"
+Ravi read: the measure is finished jobs and stars per hour, not workers launched or reports written. A report problem is answered by making an existing owner finish work, never by adding another worker or report; one owner per stream; any worker or report that does not move finished jobs or stars gets cut. Applied: AGENTS.md act-rule.
+Noema read: owed.
+Issues flagged: overlapping coordinators/reports are the failure mode this names; cutting one is a landed change, not a loss. Resulting row: DESIGN_LOG D77.
+
+## 2026-12-17 16:56 — right first time, never garbage to fix later (r-2001)
+Hadi: "Stop producing garbage to fix later. Do the things in the first time right, in the most objectively correct way"
+Ravi read: before minting, launching, building or reporting, settle the objectively correct form first — inputs exist and pass, one owner, the gate blocking the known flaw already in place, output moves finished jobs or stars. If it cannot be made right yet, do not make it; fix the cause first. Fewer, finished, correct things beat many started ones. Applied: AGENTS.md, SOUL.md and IDENTITY.md act-rules.
+Noema read: owed.
+Issues flagged: this binds the mint gate hardest — a flawed batch minted fast is garbage produced to fix later (see D74 delete-and-remint). Resulting row: DESIGN_LOG D78.

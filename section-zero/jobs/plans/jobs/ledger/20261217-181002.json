@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "TLDR-P1805",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-1805.md",
+   "hq/lane_wakeup/Production/20261217-1805.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1805 critique flagged",
+  "enqueued_at": 1797548928.9252017
+ },
+ {
+  "job_id": "TLDR-B1801",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1801.md",
+   "hq/lane_wakeup/TestB/20261217-1801.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1801 fallback review OPS-LANE-RESPOND-ravi-R8",
+  "enqueued_at": 1797548958.772752
+ },
+ {
+  "job_id": "SWEEP-1810",
+  "author": "ravi",
+  "files": [
+   "plan/CLIENT_READ.md",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
