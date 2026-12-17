@@ -823,7 +823,6 @@ def experience_errs(paths, existing, contents):
         get=lambda k:[x[len(k)+2:] for x in text.splitlines() if x.startswith(k+": ")]
         if (get("decision") or [""])[0]!="accept": continue
         pk=get("picked"); m=re.search(r"\(([A-Z0-9-]+)@v\d+\)",pk[0]) if pk else None
-        if not m: continue
         # objquest97: cutover stem = max(self-reported re:, filename stamp)
         # -- a post-cutover resp filename carrying a pre-cutover re: stem
         # evaded the gate [experience-stem-re-only]; filename is not
@@ -832,6 +831,14 @@ def experience_errs(paths, existing, contents):
         stem=max((get("re") or [""])[0], _fn.group(1) if _fn else "")
         exps=get("experience")
         if stem and stem<EXPERIENCE_FROM and not exps: continue
+        if not m:
+            # objquest104: picked naming a job without (TYPE@vN) evaded
+            # the gate entirely [experience-picked-unbound] -- validate
+            # binds picked: count + TLDR copy, never its shape. Fail
+            # closed post-cutover; picked: none (no job) stays exempt.
+            if pk and not re.match(r"none\b",pk[0].strip()):
+                errs.append(f"experience gate: picked shape unbound {pk[0]!r}, want '<instance> (<TYPE>@v<N>) ...' so the experience type can bind: {p}")
+            continue
         if len(exps)!=1:
             errs.append(f"experience gate: accept on {m.group(1)} needs exactly one experience: line (none|upgrade|minor|later-feature | type: {m.group(1)} ...), got {len(exps)}: {p}"); continue
         e=re.fullmatch(r"(none|upgrade|minor|later-feature) \| type: ([A-Z0-9-]+)(.*)",exps[0])
@@ -1343,6 +1350,9 @@ def selftest():
     _ep=_er.replace("20261217-0323","20261217-0130")
     assert experience_errs([_ep],set(),{_ep:_eb.replace("20261217-0323","20261217-0130")})==[]; ok+=1  # pre-cutover filename+re exempt
     assert experience_errs([_er],set(),{_er:_eb.replace("20261217-0323","20261217-0130")}); ok+=1  # objquest97 evasion: post-cutover filename, pre-cutover re: flagged
+    assert experience_errs([_er],set(),{_er:_eb.replace(" (OPS-LANE-WAKEUP@v14)","")}); ok+=1  # objquest104: picked without (TYPE@vN) flagged, not exempt
+    assert experience_errs([_er],set(),{_er:_eb.replace("OPS-LANE-WAKEUP-ravi-R1 (OPS-LANE-WAKEUP@v14) review","none")})==[]; ok+=1  # picked none: no job, exempt
+    assert experience_errs([_ep],set(),{_ep:_eb.replace("20261217-0323","20261217-0130").replace(" (OPS-LANE-WAKEUP@v14)","")})==[]; ok+=1  # pre-cutover unbound picked exempt
     print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 
 def main(argv):
