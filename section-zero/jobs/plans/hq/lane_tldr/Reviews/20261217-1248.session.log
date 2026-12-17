@@ -1,0 +1,12 @@
+session_id: reviews-1248-452c1919
+RUN sync head 82b44bb then 452c191985fafc86333ac73eb5f8c75da0a0190f via gh_push call/R tree+GraphQL targeted fetch exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer exit 0
+DECIDE resp-debt escalation-only v12 n-2348, pick not blocked despite 1218/1238 resp missing
+RUN lane_wake Reviews-1248 exit 4 style_library missing; fetched plan/ text; exit 4 unit-01-APPROVED-v9.pdf missing; fetched declared style PDFs blob-verified
+RUN lane_wake exit 4 U14 Execute-1250 ledger claim, U10 style unit-05 missing; fetched unit-05-APPROVED-v7.pdf + unit-10.pdf sha256 03c271a4 matches pin
+RUN lane_wake exit 0 CLAIMED PDF-LEGIBILITY-U10-noema-R15 kill 2026-12-17T18:20:24Z claim-commit queued CLAIM-Reviews-1248
+BLOCKED claim commit gh_batch pace guard exit 3 three times 198/200 writes/hr; claim in local ledger+queue, lands with seal commit, named in WAKEUP
+RUN pdftoppm 400px 8 renders exit 0; pdffonts PatrickHand-Regular; text-operators 12pt caption_px 8.06 normalised 21.8
+RUN deliverable checks verbatim 6/6 exit 0
+RUN jobs.py seal exit 0 SUBMITTED done 2026-12-17T18:04:36Z own 4.2
+SKIP side:ravi PDF-LEGIBILITY-U14-ravi-R13; SKIP minting; SKIP own-production review

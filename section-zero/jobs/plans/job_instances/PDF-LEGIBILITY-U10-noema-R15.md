@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-noema-R15
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 hadi_verdict: false
 held_minutes: 0
@@ -172,10 +172,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Reviews-1248
+claimed_at: '2026-12-17T18:00:24+00:00'
+done_at: '2026-12-17T18:04:36+00:00'
+own_minutes: 4.2
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -281,7 +281,16 @@ minted_by: noema
 history:
 - 2026-12-17T17:13:05+00:00 PLANNED->PENDING minted paired counterpart of PDF-LEGIBILITY-U10-ravi-R15 (r-1851/A-357)
 - 2026-12-17T17:51:43+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T18:00:24+00:00 CLAIMABLE->CLAIMED by Reviews-1248
+- 2026-12-17T18:04:36+00:00 CLAIMED->RUNNING
+- 2026-12-17T18:04:36+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U10-noema-R15/checklist.json
+kill_at: '2026-12-17T18:20:24+00:00'
+skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
+skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+claimed_head: 452c191985fafc86333ac73eb5f8c75da0a0190f
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-LEGIBILITY-U10-noema-R15/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
