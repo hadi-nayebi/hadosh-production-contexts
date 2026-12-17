@@ -181,6 +181,13 @@ image_min_w: 1920
 image_min_h: 1080
 image_min_std: 12
 input_sha: 33d46f13f66dbc9dfcb9941a308e242837692711
+critique:
+- pass: 1
+  by: noema-pipeline-next1644
+  at: '2026-12-17T21:49:41+00:00'
+  verdict: flagged
+  note: 'pass1 noema targeted: deps draft+PANEL P5-P8 DONE and sources present, draft pin 7b3c4a06 + transcript b7665d70 match, BUT STANDARDS pin adc2efa6 stale vs fresh git 51d0bd76; owner repin or delete+remint, no readiness flip'
+  side: noema
 history:
 - 2026-12-17T04:55:26+00:00 PLANNED->PENDING minted
 - 2026-12-17T04:56:52+00:00 PENDING->HELD waiting PDF-PANEL-IMAGE-U7S3P5-noema-REG2,PDF-PANEL-IMAGE-U7S3P6-noema-REG2,PDF-PANEL-IMAGE-U7S3P7-noema-REG2,PDF-PANEL-IMAGE-U7S3P8-noema-REG2,plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2/P5.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-noema-REG2/P6.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-noema-REG2/P7.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-noema-REG2/P8.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2/P5.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-noema-REG2/P6.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-noema-REG2/P7.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-noema-REG2/P8.provenance.txt

@@ -106,7 +106,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S4-noema-REG3
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION (graduated PDF-SEG-IMAGE v12, no star, accept_output false, test output not accepted into production; FAIL reopens type as proposal to Noema): regression round 3 objective: completes
   unit-07 for the PDF push - segment S4, 4 panels P9-P12 = exactly one page at panels_per_page 4, lettering from draft balloons incl silent-panel marking; one producer chain PDF-SEGMENT-U7-ravi-R4 -> PDF-SEG-DRAFT-U7S4-ravi-PROD.
@@ -187,10 +187,17 @@ critique:
   note: 'W1 pass 1: draft PDF-SEG-DRAFT-U7S4-ravi-PROD DONE (blob pinned), panel_ids [P9..P12] == PDF-SEGMENT-U7-ravi-R4 S4 (one producer chain), held_on = exactly the 4 noema REG3 panel instances + their
     P*.png/provenance paths (none DONE yet, all minted), transcript pinned b7665d70, paired copy on other side, distinct objective (S4 first run), priority 15 as S3, type v12 current'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next1644
+  at: '2026-12-17T21:49:41+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted: deps PDF-SEG-DRAFT-U7S4-ravi-PROD + PANEL P9-P12 noema-REG3 DONE, draft pin 697a7dd2 + transcript b7665d70 + STANDARDS 51d0bd76 match fresh git, panel png/provenance sources present, targets side-disjoint; inputs ready'
+  side: noema
 held_count: 1
 history:
 - 2026-12-17T08:06:02+00:00 PLANNED->HELD minted
 - '2026-12-17T21:02:51+00:00 HELD->PENDING released W3: all panel deps P9-P12 noema-REG3 DONE + sources in fresh git 8f8dfedb; critique pass1 preserved, pass2 owed'
+- '2026-12-17T21:49:41+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1644'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons
