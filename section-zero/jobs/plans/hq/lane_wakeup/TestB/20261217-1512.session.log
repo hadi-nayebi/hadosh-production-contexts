@@ -1,0 +1,26 @@
+session_id: 471ae64f-fadd-4466-9ece-6b1ea9c06ea6
+15:12:21 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:12:44 step 1 EXIT 0 fetched muse/sz-jobs b04eccd12
+15:12:44 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+15:13:01 step 2 EXIT 0 read OPS-LANE-WAKEUP v15
+15:13:01 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1512 --side ravi --claim
+15:15:52 step 3 EXIT 0 CLAIMED PDF-FRESH-CHECK-U11-ravi-R18 kill 20:35:10Z resp-debt=2
+15:15:52 step 4 RUN read instructions file scratch/claims/TestB-1512-PDF-FRESH-CHECK-U11-ravi-R18.md
+15:16:49 step 4 EXIT 0 read instructions 743 lines
+15:16:50 step 5 RUN read instance + history files + verify source shas
+15:18:07 step 5 EXIT 0 sources sha match claimed_by TestB-1512 chain_makers 3
+15:18:07 step 6 RUN pdf_fresh_check blind + render pages + transcript/segments/panel_map
+15:19:54 step 6 EXIT 1 blind crash FileNotFound UNIT-PDF-U10-noema-R5.md registry race; pdf 5pp PatrickHand 14 panels
+15:19:54 DECIDE retry blind once: file absent now, listdir/open race during sync
+15:19:54 step 7 RUN pdf_fresh_check blind retry
+15:20:32 step 7 EXIT 0 blind PASS on retry
+15:20:32 step 8 RUN pdftoppm -r 100 render + pdftotext + transcript
+15:22:22 step 8 EXIT 0 rendered 5 pages, transcript read, panels P1-P14 viewed
+15:22:22 step 9 RUN write fresh_check + fresh_status + submit.md
+15:22:57 step 9 EXIT 0 done 0.594 off 13
+15:22:57 step 10 RUN pdf_fresh_check report/status/note checks
+15:24:38 step 10 EXIT 0 report/status/note PASS (blind PASS earlier, 4/4)
+15:24:38 step 11 RUN jobs.py seal PDF-FRESH-CHECK-U11-ravi-R18 --output fresh_status
+15:25:42 step 11 EXIT 0 seal SUBMITTED queued ENG-seal-15243927; ask A-435 added
+15:25:42 step 12 RUN write TLDR + jobcommit TLDR-B1512
+15:25:57 step 12 EXIT 0 TLDR written, jobcommit TLDR-B1512 queued

@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-B1512",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1512.md",
+   "hq/lane_wakeup/TestB/20261217-1512.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1512 PDF-FRESH-CHECK-U11-ravi-R18 done 0.594",
+  "enqueued_at": 1797539157.0369349
+ },
+ {
+  "job_id": "TLDR-1511",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1511.md",
+   "hq/lane_wakeup/Context/20261217-1511.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 127,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup PDF-LEGIBILITY-U6-ravi-R21 SUBMITTED 10/10 pass",
+  "enqueued_at": 1797539163.7181103
+ },
+ {
+  "job_id": "TLDR-P1520",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-1520.md",
+   "hq/lane_wakeup/Production/20261217-1520.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 109,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1520 PDF-SEG-CONTEXT-U9S1-pool-PROD SUBMITTED",
+  "enqueued_at": 1797539185.329758
+ },
+ {
+  "job_id": "SWEEP-1526",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

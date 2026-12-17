@@ -1,0 +1,43 @@
+session_id: worker-ctx-20261217-1511-311324-1797538444
+15:14:22 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; cat plans/hq/lane_wakeup/Context/20261217-1459.md
+15:14:22 step 1 EXIT 0 read type and example
+15:14:52 step 2 RUN head -40 plans/hq/lane_wakeup/Context/20261217-1459.md; git fetch repo
+15:14:52 step 2 EXIT 0 example head read
+15:14:52 step 3 RUN cd repo git fetch -q --depth 1500 origin muse/sz-jobs
+15:14:55 step 3 EXIT 0 fetch done
+15:15:16 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1511 --side ravi --claim
+15:18:54 step 4 EXIT 1 service restart interrupted lane_wake, no claimed_by Context-1511 found, output empty [L:picker]
+15:18:54 step 5 DECIDE retry lane_wake once, no claim landed so no double claim
+15:18:54 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1511 --side ravi --claim
+15:19:47 step 5 EXIT 0 lane_wake retry output scratch ctx1511-lane.txt
+15:20:30 step 6 RUN read instance head + history files heads
+15:20:30 step 6 EXIT 0 instance and history read
+15:20:47 step 7 RUN sed instance fills + pdfinfo pdffonts sha sources
+15:20:47 step 7 EXIT 0 fills and pdf facts read
+15:21:01 step 8 RUN mkdir instance dir; pdftoppm -png -scale-to-x 400 -scale-to-y -1 pdf render; pdftotext -layout
+15:21:02 step 8 EXIT 0 renders 1-4 at 400 and text extracted
+15:21:17 step 9 RUN python fitz/pdfminer text spans sizes
+15:21:17 step 9 EXIT 0 spans measured
+15:21:38 step 10 RUN which mutool qpdf; python pdfminer/PyPDF2 check; pdftotext -bbox
+15:21:38 step 10 EXIT 0 tool check done
+15:21:53 step 11 RUN cat U10 checklist; bbox heights all pages uniq
+15:21:54 step 11 EXIT 0 prior checklist and bbox heights
+15:22:14 step 12 RUN grep font sizes build log + bbox per page min heights
+15:22:14 step 12 EXIT 0 build log checked
+15:22:57 step 13 RUN qpdf/mutool absent; python zlib stream Tf sizes
+15:22:57 step 13 EXIT 0 Tf sizes counted
+15:23:23 step 14 RUN write checklist.json + submit.md; DECIDE all pass V43 caption_px 8.06
+15:23:23 step 14 EXIT 0 checklist and submit written
+15:23:38 step 15 RUN deliverable checks verbatim from instance front matter
+15:23:39 step 15 EXIT 0 checks run
+15:23:56 step 16 RUN python3 plans/core/jobs/jobs.py --help / seal --help
+15:23:56 step 16 EXIT 0 seal usage read
+15:24:08 step 17 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U6-ravi-R21 --output ...
+15:24:14 step 17 EXIT 0 seal done
+15:24:26 step 18 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+15:24:27 step 18 EXIT 0 asks seen open lens captured
+15:25:27 step 19 RUN write TLDR 20261217-1511.md with asks open + lens
+15:25:27 step 19 EXIT 0 TLDR written
+15:26:03 DECIDE critique pass: TLDR fields exact, DECIDE count includes this line, no new ask (findings are repeats A-99/A-209/A-427 or transient restart)
+15:26:03 step 20 RUN python3 plans/context/jobcommit.py TLDR-1511 ... --files instance TLDR session asks.jsonl --author ravi
+15:26:03 step 20 EXIT 0 jobcommit TLDR-1511 queued

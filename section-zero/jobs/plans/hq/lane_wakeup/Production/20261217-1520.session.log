@@ -1,0 +1,30 @@
+session_id: prod-worker-20261217-1520-m4q8
+15:20:20 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:20:23 step 1 EXIT 0 fresh fetch head recorded
+15:20:40 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+15:20:40 step 2 EXIT 0 asks seen
+15:20:40 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+15:20:40 step 3 EXIT 0 asks open saved
+15:20:40 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+15:20:40 step 4 EXIT 0 lens saved
+15:21:06 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1520 --side ravi --run-kind production --claim
+15:21:13 step 5 EXIT 0 lane_wake claim output saved
+15:21:53 step 6 RUN read history+instance+segments+transcript
+15:21:54 step 6 EXIT 0 history/instance read
+15:22:12 step 7 RUN read U7S1 pack + U9 transcript beats
+15:22:12 step 7 EXIT 0 pack shape + transcript read
+15:22:38 step 8 RUN git ls-tree FETCH_HEAD cite paths + grep history
+15:22:38 step 8 EXIT 0 cites verified at FETCH_HEAD
+15:24:20 step 9 RUN write context_pack.md + submit.md
+15:24:20 step 9 EXIT 0 pack+submit written
+15:24:35 step 10 RUN deliverable check1 pdf_checks context + Purpose count
+15:24:36 step 10 EXIT 0 pdf_checks+purpose
+15:24:36 step 11 RUN deliverable check2 container_checks note
+15:24:36 step 11 EXIT 0 note check
+15:25:07 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U9S1-pool-PROD --output plans/job_instances/PDF-SEG-CONTEXT-U9S1-pool-PROD/context_pack.md
+15:25:08 step 12 EXIT 0 seal
+15:25:42 DECIDE critique pass1/2 pack: purpose story not structural, narration verbatim, visual close paraphrase no added spatial/causal claim, index1/prev none verified segments.json
+15:25:42 step 13 RUN assemble TLDR 20261217-1520.md with asks open + lens allocation
+15:26:11 step 13 EXIT 0 TLDR assembled
+15:26:24 step 14 RUN python3 plans/context/jobcommit.py TLDR-P1520 Production-1520-U9S1-context --files instance pack submit TLDR log asks --author ravi
+15:26:25 step 14 EXIT 0 jobcommit TLDR-P1520
