@@ -97,7 +97,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U6-noema-REG2
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round (Hadi 2026-12-16 23:38-23:42, graduated type re-tested): run_kind test, earns no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL
   reopens the type (proposal to Noema, not settled). PDF-SEGMENT v16 segment unit-06 locked transcript. Owed work: glossary C083 - unit-06 has three segmentations and the canonical one must be chosen before
@@ -127,13 +127,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-0118
+claimed_at: '2026-12-17T06:18:50+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T06:20:32+00:00'
+own_minutes: 1.7
 attempts: 0
 side: noema
 run_kind: test
@@ -150,7 +150,13 @@ input_sha: 23770b4ed8c276148b52b4b957ac1697765db0bf
 history:
 - 2026-12-17T04:52:31+00:00 PLANNED->PENDING minted
 - 2026-12-17T04:54:16+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T06:18:50+00:00 CLAIMABLE->CLAIMED by Execute-0118
+- 2026-12-17T06:20:32+00:00 CLAIMED->RUNNING
+- 2026-12-17T06:20:32+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U6-noema-REG2/segments.json
+kill_at: '2026-12-17T06:38:50+00:00'
+skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
+skill_sha: cb0499f58e8d86e1030337f4cad177b80a5e2ec4d7d60a2cf2ece1618efc55bd
+seal_output: plans/job_instances/PDF-SEGMENT-U6-noema-REG2/segments.json
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

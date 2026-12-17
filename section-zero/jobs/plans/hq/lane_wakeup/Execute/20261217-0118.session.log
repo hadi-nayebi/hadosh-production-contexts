@@ -1,0 +1,17 @@
+session_id: execute-0118-411bee32dc13b4a8
+RUN sync.py fresh head 4a50fa14ab9cd2b930476f5a7f22342d405412b6 fetch_changed 39 exit 0
+RUN read OPS-LANE-WAKEUP v14 / OPS-LANE-RESPOND v14 / lanes.noema.yaml Execute=builder exit 0
+DECIDE previous WAKEUP 0113 resp absent = resp-debt 1 escalation only per v14, pick proceeds
+RUN lane_wake.py --lane Execute --worker Execute-0118 --side noema --claim exit 0 claimed PDF-SEGMENT-U6-noema-REG2 kill_at 2026-12-17T06:38:50+00:00
+RUN fetch compartment unit-06.json single blob exit 0 sha 5417570fa68a917e4123151711507b9dc75a60d5 equals pin; transcript sha equals pin
+RUN compare STANDARDS pin adc2efa vs fresh 443b3db exit 0 diff = added V44 only, panels_per_page unchanged
+DECIDE independent cut before reading existing U6 segmentations
+RUN write segments.json 5 segments + submit note; pdf_segment_check exit 1 boundary after B059.1 splits a sentence
+DECIDE merge B059-B061 into one scene (slot machine, new axes, examples)
+RUN rewrite segments.json 4 segments 10 panels + note segments 4 exit 0
+RUN deliverable check1 pdf_segment_check exit 0 PASS
+RUN deliverable check2 transcript sha + jq exit 0
+RUN deliverable check3 asset_checks note + record-eq exit 0
+RUN compare existing U6 cuts ravi-PROD/noema-R3/noema-orig exit 0 B061 placement + tail split differ
+RUN jobs.py seal PDF-SEGMENT-U6-noema-REG2 exit 0 SUBMITTED claimed_by Execute-0118 ENG-seal-06203277 queued
+SKIP review own output, team/HQ posts, voice note — agent layer
