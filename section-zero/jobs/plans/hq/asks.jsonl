@@ -649,3 +649,11 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T03:43:57Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T03:43:58Z"}
 {"ev": "add", "id": "A-109", "job": "sz-tldr-5min", "kind": "LANE", "resp": "allocation", "what": "Pick order: review fallback starves builder mint-on-claim, ASSET-ADOPT depth 1/2 claimable 0 while R9+R10 fills queued; builder claim before review fallback when depth<2 (Noema view asked r-1388)", "evidence": "PIPELINE 03:23Z depth 1/2 all lanes claimable 0; Context 2229/2232/2235/2237 review picks, no builder claim to trigger mint-on-claim", "concept": "C147", "ts": "2026-12-17T03:44:03Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T03:44:33Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T03:44:33Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-17T03:44:46Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T03:44:56Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T03:44:56Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T03:45:24Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T03:45:24Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "allocation", "ts": "2026-12-17T03:45:41Z"}
