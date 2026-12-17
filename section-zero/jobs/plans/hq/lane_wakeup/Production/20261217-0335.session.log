@@ -1,0 +1,28 @@
+session_id: prod0335-20261217-w1
+03:36:06 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:36:07 step 1 EXIT 0 
+03:36:07 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0335 --side ravi --run-kind production --claim
+03:36:44 step 2 EXIT 5 
+03:36:53 DECIDE exit 5 nothing production-pickable; take picker critique job pass 2 PDF-SEGMENT-U14-noema-REG8 per Hadi 01:30/01:31, picked none caught up
+03:36:53 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEGMENT-U14-noema-REG8
+03:36:53 step 3 EXIT 0 PDF-SEGMENT-U14-noema-REG8                    PENDING    p2 clean 
+03:37:00 step 4 RUN read PDF-SEGMENT-U14-noema-REG8 + ravi pair front matter/objective/sources/deps/held_on and type version
+03:37:00 step 4 EXIT 0 instance+pair+type read
+03:37:05 step 5 RUN sed objective/source pins both REG8 copies + git hash-object transcript + diff objective/source
+03:37:05 step 5 EXIT 0 objective/source/pins compared
+03:37:09 step 6 RUN grep -n objective/source/scope/held_on/depends_on both REG8 copies
+03:37:09 step 6 EXIT 0 keys located
+03:37:12 step 7 RUN sed -n 100,145p both REG8 copies + sha256 source pins
+03:37:12 step 7 EXIT 0 objective/source read verbatim
+03:37:15 step 8 RUN git hash-object 3 source pins + ls prior U14 segment rounds
+03:37:16 step 8 EXIT 0 pins+prior rounds checked
+03:37:19 step 9 RUN grep lifecycle/objective REG6 pair vs REG8
+03:37:19 step 9 EXIT 0 REG6 vs REG8 compared
+03:37:25 step 10 RUN python3 plans/core/jobs/jobs.py critique PDF-SEGMENT-U14-noema-REG8 --pass 2 --by Production --side ravi --verdict flagged --note <stale REG6 objective both copies>
+03:37:26 step 10 EXIT 0 ENG-COMMIT QUEUED ENG-critique-03372552 1 file(s) 2026-12-17 03:37:26 QUEUED ENG-critique-03372552 catalog/done (rowless): engine critique: PDF-SEGMENT-U14-noema-REG8 (1 files, depth 1) CRITIQUE PDF-SEGMENT-U14-noema-REG8 pass 2 flagged by Production 
+03:37:31 step 11 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr; lens --job sz-prod-lane-tldr --next
+03:37:31 step 11 EXIT 0/0/0 seen/open/lens captured
+03:37:37 step 12 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --concept C311 --what <fix U14 REG8 objective> --evidence <critique flagged>
+03:37:38 step 12 EXIT 0 A-251 
+03:37:56 step 13 RUN write TLDR 20261217-0335.md + jobcommit TLDR-P0335 --files TLDR session.log plans/hq/asks.jsonl --author ravi
+03:37:59 step 13 EXIT 0 2026-12-17 03:37:59 QUEUED TLDR-P0335 catalog/done (rowless): Production 0335 wakeup picked none critique PDF-SEGMENT-U14-noema-REG8 pass2 flagged (3 files, depth 10) 

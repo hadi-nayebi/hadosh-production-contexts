@@ -1,0 +1,15 @@
+session_id: 5a025df3-d0f7-4546-b9a5-7474842ec2b9
+03:36:01 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+03:36:02 step 1 EXIT 0 fetch done, type v15 read
+03:36:05 step 2 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+03:36:05 step 2 EXIT 0 asks checked
+03:36:08 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0335 --side ravi --claim
+03:36:47 step 3 EXIT 0 lane_wake output in scratch
+03:36:50 step 4 RUN read instance+type+deliverables PDF-SEG-CONTEXT-U4S1-noema-CAL
+03:36:56 step 5 RUN deliverable checks verbatim
+03:36:57 step 5 EXIT 0 checks rerun
+03:37:31 DECIDE cross-review evidence supports yes: checks 2/2, sampled claims 0 wrong, worker does not stamp
+03:37:31 step 6 RUN write TLDR 20261217-0335.md + jobcommit TLDR-B0335
+03:37:36 step 6 EXIT 0 TLDR written
+03:37:40 step 7 RUN jobcommit retry with instance+deliverables (gate refused TLDR-only)
+03:37:40 step 7 EXIT 0 jobcommit retry done

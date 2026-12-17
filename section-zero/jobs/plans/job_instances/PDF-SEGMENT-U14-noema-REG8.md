@@ -163,6 +163,12 @@ critique:
   verdict: flagged
   note: 'pass1 TestB: audit p0 clean, source pins 3/3 match git hash-object both copies, embedded version16=type_version16, same input_sha 3acf381c both sides, held_on empty priority11; FLAG objective text says REGRESSION round REG6 on REG8 instance ids both copies (REG6 pair INVALIDATED, same input_sha) - stale round label can confuse maker/reviewer and distinct-objective check; fix objective label to REG8 both copies before claimable'
   side: ravi
+- pass: 2
+  by: Production
+  at: '2026-12-17T08:37:25+00:00'
+  verdict: flagged
+  note: 'audit p2 clean; 3/3 source pins match git hash-object both copies, same input both sides, type_version 16 = embedded 16, held_on empty/deps [] correct, priority 11; FLAGGED objective stale both copies: says REGRESSION round REG6 and unit-14 never segmented in any test round (rounds so far U6,U7,U8,U9,U11,U13) on REG8 instances, REG6 pair exists INVALIDATED; objective must state true round REG8 and distinct objective vs REG6 remint; mint_critique audit must compare objective round vs instance id (A-247 class, U12 REG7)'
+  side: ravi
 history:
 - 2026-12-17T08:06:33+00:00 PLANNED->PENDING minted
 ---
