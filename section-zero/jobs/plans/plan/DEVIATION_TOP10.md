@@ -1,5 +1,7 @@
 # Deviation top 10 — round 9 MERGED re-rank (2026-12-17 01:01, fresh git 91df62a64)
 
+Deviation 262/431 current (glossary recompute objquest78: 249 PARTIAL + 13 DESCRIBED-ONLY of 431; supersedes 261/429 below, order kept, no re-rank).
+
 Round 8 scored DONE 1/10 (C412 judge skills: FINAL100 skill landed 2f28b9559, all five judge types now have _skills, picker injects by convention with skill_sha pin). Deviation 261/429 before C412 closure vs 256/425 round 8: +5 deviation, +4 concepts — additions still outrunning closures (A-75 REPEATED). No new Noema list since round-3 keep-order + n-2305/n-2307 C417 swap; order kept, C414 refills for C412 from queue. 10 agreed / 0 contested. Cadence measured n=8 median136 floor5 ceiling1360 rerank136; schedule already 136m, unchanged. Worker DEV-0101a: C413 stage-input mint rule.
 Round 7 scored DONE 0/10. Deviation 261/429 (glossary recompute queueR375 2026-12-17T06:05Z: 247 PARTIAL +
 14 DESCRIBED-ONLY of 429; was 256/425 round 8, +5 deviation, +4 concepts,

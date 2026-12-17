@@ -108,6 +108,28 @@ def verdict(plans):
         if th and (int(th.group(1)), int(th.group(2))) != truth:
             errs.append(f"deviation headline {th.group(1)}/{th.group(2)} != "
                         f"glossary recompute {truth[0]}/{truth[1]} -- stale headline")
+    # objquest78 twin binding: DEVIATION_TOP10_ravi.md is the same
+    # deviation object in a second truth (round-9 Ravi list = merged
+    # order kept). It carried the headline unbound -- r-1494 quoted
+    # 260/429 while merged/queue/glossary said 261/429 and nothing
+    # refused. A present twin must carry the same headline and the
+    # same row ids in order, or neither list is quoted. Absent twin
+    # is a layout without a twin, not a drift, and passes.
+    twin_p = os.path.join(plans, "plan", "DEVIATION_TOP10_ravi.md")
+    if os.path.exists(twin_p):
+        twin = open(twin_p, encoding="utf-8").read()
+        wh = re.search(r"[Dd]eviation (\d+)/(\d+)", twin)
+        if not wh:
+            errs.append("deviation headline missing in DEVIATION_TOP10_ravi.md twin -- unbound twin cannot be quoted")
+        elif th and wh.groups() != th.groups():
+            errs.append(f"deviation headline ravi twin {wh.group(1)}/{wh.group(2)} != top10 {th.group(1)}/{th.group(2)} -- two truths")
+        twin_ids = []
+        for line in twin.splitlines():
+            m = ROW.match(line.strip())
+            if m:
+                twin_ids.append(m.group(2).split("/")[0])
+        if twin_ids != head:
+            errs.append(f"ravi twin row ids {twin_ids} != top10 {head} -- twin drifted from merged order")
     if errs:
         return 1, "REFUSED " + "; ".join(errs)
     return 0, (f"deviation ok: top10 {head} == queue head, queue {len(queue)}, "
@@ -119,7 +141,7 @@ def selftest():
     ids = [f"C{100 + i}" for i in range(10)]
 
     def run(rows, queue, gated=(), top_head="Deviation 249/419", q_head="deviation 249/419",
-            gloss=(249, 419)):
+            gloss=(249, 419), twin_head=None, twin_ids=None):
         with tempfile.TemporaryDirectory() as td:
             os.makedirs(os.path.join(td, "plan"))
             body = top_head + "\n" + "\n".join(
@@ -131,6 +153,12 @@ def selftest():
                 json.dump({"concepts": [{"id": f"C{i}", "status": "PARTIAL" if i < dev else "IMPLEMENTED"}
                                        for i in range(tot)]},
                           open(os.path.join(td, "plan", "glossary.json"), "w"))
+            if twin_head is not None:
+                tids = twin_ids if twin_ids is not None else [cid.split("/")[0] for _, cid, _ in rows]
+                open(os.path.join(td, "plan", "DEVIATION_TOP10_ravi.md"), "w").write(
+                    twin_head + "\n" + "\n".join(
+                        f"| {i + 1} | {cid} concept | both | owner | done-when | OPEN |"
+                        for i, cid in enumerate(tids)))
             json.dump({"t": "2026-12-16T19:05", "source": "plant " + q_head,
                        "hadi_gated_excluded": list(gated), "queue": queue},
                       open(os.path.join(td, "plan", "deviation_queue.json"), "w"))
@@ -154,6 +182,11 @@ def selftest():
         ("glossary absent refuse", run(honest, ids + ["C200"], gloss=None) == 1),
         ("headline matches glossary pass", run(honest, ids + ["C200"], top_head="Deviation 261/429",
                                               q_head="deviation 261/429", gloss=(261, 429)) == 0),
+        ("ravi twin matching pass", run(honest, ids + ["C200"], twin_head="Deviation 249/419") == 0),
+        ("ravi twin headline drift refuse", run(honest, ids + ["C200"], twin_head="Deviation 260/429") == 1),
+        ("ravi twin headline missing refuse", run(honest, ids + ["C200"], twin_head="no headline") == 1),
+        ("ravi twin row drift refuse", run(honest, ids + ["C200"], twin_head="Deviation 249/419",
+                                           twin_ids=ids[::-1]) == 1),
     ]
     bad = [n for n, ok in cases if not ok]
     print(f"deviation_check selftest {len(cases) - len(bad)}/{len(cases)}"
