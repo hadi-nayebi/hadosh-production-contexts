@@ -1,0 +1,24 @@
+session_id: prod-worker-0436-1797500220
+04:37:08 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+04:37:09 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+04:37:09 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+04:37:09 step 2 EXIT 0 seen 
+04:37:09 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+04:37:10 step 3 EXIT 0 🔴 REPEATED A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Production 1913 ASSET-ADOPT-U7T-ravi-R6 BLOCKED:
+04:37:10 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+04:37:10 step 4 EXIT 0 truth 
+04:37:23 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0436 --side ravi --run-kind production --claim
+04:38:18 step 5 EXIT 0 [lane Production] killed now: none · unlocked: 8 ['PDF-ASSEMBLE-U10-ravi-REG5', 'PDF-ASSEMBLE-U12-ravi-REG5', 'PDF-ASSEMBLE-U13-ravi-REG5', 'PDF-ASSEMBLE-U14-ravi-REG5', 'PDF-PANEL-IMAGE-U7S4P10-ravi-REG3', 'PDF-PANEL-IMAGE-U7S4P11-ravi-REG3', 'PDF-PANEL-IMAGE-U7S4P12-ravi-REG3', 'PDF-PANEL-IMAGE-U
+04:38:40 DECIDE claimed PDF-ASSEMBLE-U10-ravi-REG5 v14, read instructions+history files before building
+04:39:21 step 6 RUN source pin verify + mkdir + panel_map nulls + build_unit_pdf --instance PDF-ASSEMBLE-U10-ravi-REG5
+04:39:47 step 6 EXIT 0 pins 10/10 OK, build exit0 sha 03c271a4, glyph8594 overlay warning
+04:39:47 step 7 RUN panel-map --emit; font_pin_check --glyphs --overlay-ok; render p1 p2; pdftotext
+04:40:08 step 7 EXIT 0 panel-map emit PASS, font --glyphs --overlay-ok exit0 strict exit1 A-271, looked p1 score/scene S1-S6 arrow overlay + p2 P1-P4 upright
+04:40:08 step 8 RUN write submit note; run 8 deliverable checks verbatim
+04:40:15 step 8 EXIT 0 checks 8/8 exit 0
+04:40:20 step 9 RUN jobs.py seal PDF-ASSEMBLE-U10-ravi-REG5 --output unit-10.pdf sha
+04:40:47 step 9 EXIT 0 SUBMITTED own 2.1 ENG-seal-04402062 queued
+04:40:47 step 10 RUN write TLDR 20261217-0436.md with open asks reprinted
+04:40:47 step 10 EXIT 0 TLDR written 41 open asks
+04:40:47 step 11 RUN jobcommit TLDR-P0436 instance+pdf+record+panel_map+submit+TLDR+log
+04:40:56 step 11 EXIT 0 QUEUED TLDR-P0436 7 files depth 2

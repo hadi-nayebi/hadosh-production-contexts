@@ -1571,3 +1571,5 @@
 {"ev": "add", "id": "A-282", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "truth", "what": "fix PDF-LEGIBILITY version skew: instance embedded v13 vs type v16, 4/6 renders missing on U2 CAL7; pin current type at mint", "evidence": "PDF-LEGIBILITY-U2-noema-CAL7 REJECTED 2026-12-17T08:42:48Z fresh git 68d3bb0bd; C105 regressed", "concept": "C317", "ts": "2026-12-17T09:38:21Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T09:39:20Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T09:39:20Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T09:41:24Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T09:41:24Z"}
