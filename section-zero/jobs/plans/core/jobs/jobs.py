@@ -1023,10 +1023,21 @@ def _chain_wait(d, fms, st, root="."):
     empty held_on, a dead/escalated dep or a source nothing produces is a real stall and still strikes."""
     fm = fms.get(d)
     if not fm or fm.get("lifecycle") != "HELD": return False
-    held = {x.strip() for x in str(fm.get("held_on") or "").split(",") if x.strip()}
+    held_text = str(fm.get("held_on") or "")
+    held = {x.strip() for x in held_text.split(",") if x.strip()}
     deps = fm.get("depends_on_instances") or []
     srcs = [x.get("path", "") for x in fm.get("source") or [] if isinstance(x, dict)]
-    if not held or not held <= (set(deps) | set(srcs)): return False          # manual / non-input hold
+    if not held: return False
+    if not held <= (set(deps) | set(srcs)):
+        # FINAL100U6-0444: a held_on naming a live not-done dep plus a re-pin
+        # instruction ("PDF-STAMP80-U6-ravi-R4 DONE same side, then re-pin...")
+        # is a chain wait, not a manual stall; the dep-liveness and
+        # source-producer checks below still decide. A held_on naming no live
+        # dep stays a manual hold and strikes.
+        live = [x for x in deps if st.get(x) not in ("DONE", "LANDED", "CONDENSED")]
+        if not any(re.search(r"(?<![A-Za-z0-9-])" + re.escape(x) + r"(?![A-Za-z0-9-])", held_text)
+                   for x in live):
+            return False          # manual / non-input hold
     produced = {t for x in deps for t in ((fms.get(x) or {}).get("target_files") or [])}
     for x in deps:
         if st.get(x) in ("DONE", "LANDED", "CONDENSED"): continue
@@ -2530,6 +2541,14 @@ def selftest():
     # reactivate an escalated job whose producer is not ready -> HELD on it, not CLAIMABLE
     reactivate("M2", "ENG-CHAINWAIT engine fix")
     _m2 = read(inst_path("M2"))[0]; assert _m2["lifecycle"] == "HELD" and _m2["held_on"] == "M1" and _m2["chain_strikes"] == 0; ok += 1
+    # FINAL100U6-0444: producer held_on naming its live dep + re-pin instruction is a chain
+    # wait (STAMP80-U6-R4 shape); its dependent never escalates. Manual hold above still does.
+    mint("T-FILL", {"instance_id": "N0", "objective": "n", "source": [{"path": srcp}], "target_files": ["n0.json"], "target_paths": ["/x"], "scope": {"unit": "n0"}})
+    mint("T-FILL", {"instance_id": "N1", "objective": "n", "source": [{"path": srcp}], "target_files": ["n1.json"], "target_paths": ["/x"], "depends_on_instances": ["N0"], "scope": {"unit": "n1"},
+                    "held_on": "N0 DONE same side, then re-pin/remint to the new sha (ready_when cannot pass as pinned)"})
+    mint("T-FILL", {"instance_id": "N2", "objective": "n", "source": [{"path": srcp}], "target_files": ["n2.json"], "target_paths": ["/x"], "depends_on_instances": ["N1"], "scope": {"unit": "n2"}})
+    for _ in range(4): readiness("/")
+    assert [read(inst_path(x))[0]["lifecycle"] for x in ("N1", "N2")] == ["HELD", "HELD"]; ok += 1  # named-live-dep hold: chain wait, no escalation
     # MINTCRIT gate plants (Hadi 2026-12-17 01:30 create -> criticize -> update, at least twice)
     _src = os.path.join(d, "src", "t.md"); assert INST.startswith(d)  # never plant into the real tree
     if os.path.exists(inst_path("DUP")): os.remove(inst_path("DUP"))  # duplicate-key plant (temp tree) would refuse every later mint scan

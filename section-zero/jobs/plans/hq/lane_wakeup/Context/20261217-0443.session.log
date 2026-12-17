@@ -1,0 +1,19 @@
+session_id: ctx-worker-20261217-0443-23d52ccb
+04:43:41 step 1 RUN git fetch muse/sz-jobs; asks seen/open; lane_wake --claim
+04:43:50 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0443 --side ravi --claim
+04:44:24 step 2 EXIT 0 pick output saved scratch
+04:44:35 step 3 RUN read instance+brief+prompt+history files
+04:44:35 step 3 EXIT 0 instance brief prompt history read
+04:44:43 step 4 RUN sha256sum sources vs pinned
+04:44:43 step 4 EXIT 0 shas compared pinned 697a/cc03/7719/51d0
+04:44:56 step 5 RUN media.image_gen prompt verbatim P10.prompt.txt 1920x1080
+DECIDE generate verbatim, three clusters, no text, count plain arrows third cluster =3
+04:45:30 step 6 RUN convert webp to plate png, copy image, check prior mask shape
+04:45:30 step 6 EXIT 0 plate+image written
+04:46:09 step 7 RUN write mask provenance submit; run 5 deliverable checks
+04:46:30 step 7 EXIT 0 checks run see scratch
+04:46:36 step 8 RUN jobs.py seal --no-commit
+04:46:43 step 8 EXIT 0 sealed no-commit (A-237 pattern)
+04:46:52 step 9 RUN asks lens --next; collect open ids
+04:47:22 step 10 RUN write TLDR + jobcommit TLDR-0443
+04:47:31 step 10 EXIT 0 TLDR written, committing via jobcommit TLDR-0443

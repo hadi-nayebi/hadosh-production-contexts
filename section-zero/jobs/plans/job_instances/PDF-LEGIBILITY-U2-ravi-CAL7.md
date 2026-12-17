@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U2-ravi-CAL7
 type_version: 16
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-02 at v16 (D31 calibration on known answers, Hadi 2026-12-16 12:53; MINTCRIT pass2 remint (CAL5 carried old resolved checks: rule V22, min 36; CAL6 objective
   wrongly said >=1080px render; flagged by lane critiques): the CAL3 noema copy sat HELD at v13 on ''V22 sourced-range research'', which has bound as the V22/V43 split, and the ravi copy ran at superseded
@@ -223,16 +223,20 @@ critique:
   by: Production
   at: '2026-12-17T08:13:07+00:00'
   verdict: flagged
-  note: 'audit p0 clean; pair same input: 4/4 source pins git hash-object match (pdf 4153b3a0, anchor 000a7b09, STAMPS 87ee149f, STANDARDS 51d0bd76 same both sides), pdf_sha b07e4a91 matches sha256sum, objective/checks aligned v16 V43 min9 render 360-430 normalised; BUT embedded type snapshot version:13 vs type_version:16 both copies (body steps v13), anchor-record mode v12 - same embedded-version fault as A-215/A-222/A-242, audit p0 missed it'
+  note: 'audit p0 clean; pair same input: 4/4 source pins git hash-object match (pdf 4153b3a0, anchor 000a7b09, STAMPS 87ee149f, STANDARDS 51d0bd76 same both sides), pdf_sha b07e4a91 matches sha256sum,
+    objective/checks aligned v16 V43 min9 render 360-430 normalised; BUT embedded type snapshot version:13 vs type_version:16 both copies (body steps v13), anchor-record mode v12 - same embedded-version
+    fault as A-215/A-222/A-242, audit p0 missed it'
   side: ravi
 - pass: 2
   by: noema-queueR384
   at: '2026-12-17T08:22:52+00:00'
   verdict: flagged
-  note: 'pass2 noema: objective/check now aligned 360-430 normalised, pins match pair; CONFIRM pass1 flag embedded type snapshot version 13 vs type_version 16 both copies, anchor-record source absent in tree. Re-render snapshot at v16; stays PENDING.'
+  note: 'pass2 noema: objective/check now aligned 360-430 normalised, pins match pair; CONFIRM pass1 flag embedded type snapshot version 13 vs type_version 16 both copies, anchor-record source absent in
+    tree. Re-render snapshot at v16; stays PENDING.'
   side: noema
 history:
 - 2026-12-17T07:50:56+00:00 PLANNED->PENDING minted
+- 2026-12-17T09:47:50+00:00 PENDING->INVALIDATED A-282 embedded version 13 != type_version 16 (clone fill carried stale type keys); remint CAL8 at v16
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

@@ -1,0 +1,234 @@
+[
+ {
+  "job_id": "TLDR-0107a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided binds real producer shape (n-2380 major): presence + claimed_by side token, plants 116/116; answer n-2379/80/81 r-1486",
+  "enqueued_at": 1797487831.0290856
+ },
+ {
+  "job_id": "TLDR-0137a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided presence gate landed from local tree (n-2388/n-2389 flag verified) + r-1504 answering n-2388/n-2389",
+  "enqueued_at": 1797489273.559698
+ },
+ {
+  "job_id": "TLDR-0142a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0142: land D64 one_sided star_ledger + ledger 37 + hourly + asks + r-1510 answering n-2389",
+  "enqueued_at": 1797489775.4446046
+ },
+ {
+  "job_id": "TLDR-0144a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "land D64 one_sided star gate (n-2389 correction) + r-1513 + asks + hourly rates",
+  "enqueued_at": 1797490089.1534991
+ },
+ {
+  "job_id": "ENG-readiness-09471489",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U7S4P11-ravi-REG3.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine readiness: PDF-PANEL-IMAGE-U7S4P11-ravi-REG3",
+  "enqueued_at": 1797500835.422693
+ },
+ {
+  "job_id": "FINAL100U6-0444",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "jobs.py _chain_wait: producer held_on naming live dep + re-pin note is chain wait, not manual stall (FINAL100-U6-R4 escalated producer-held-twice on STAMP80-U6-R4 hold shape); planted N0/N1/N2, selftest 345/345",
+  "enqueued_at": 1797500845.9891226
+ },
+ {
+  "job_id": "TLDR-0443",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-0443.md",
+   "hq/lane_wakeup/Context/20261217-0443.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U7S4P10-ravi-REG3.files/submit.md",
+   "job_instances/PDF-PANEL-IMAGE-U7S4P10-ravi-REG3/P10-mask.png",
+   "job_instances/PDF-PANEL-IMAGE-U7S4P10-ravi-REG3/P10-plate.png",
+   "job_instances/PDF-PANEL-IMAGE-U7S4P10-ravi-REG3/P10.png",
+   "job_instances/PDF-PANEL-IMAGE-U7S4P10-ravi-REG3/P10.provenance.txt"
+  ],
+  "deletes": [],
+  "lines_added": 84,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0443 PDF-PANEL-IMAGE-U7S4P10-ravi-REG3 submitted checks 5/5",
+  "enqueued_at": 1797500852.9076703
+ },
+ {
+  "job_id": "FINAL100U6-0448",
+  "author": "ravi",
+  "files": [
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "release jobs-engine workclaim final100u6-0444",
+  "enqueued_at": 1797500856.0853233
+ },
+ {
+  "job_id": "ESC-ALARM-N-2395-HADI-CORRECTION-0141",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71867.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 05:17 EST (62028)",
+  "enqueued_at": 1797500860.6189992
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0313-N2415",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71914.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 05:17 EST (62028)",
+  "enqueued_at": 1797500863.015142
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-0243-N2409",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71961.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 05:17 EST (62028)",
+  "enqueued_at": 1797500865.6114314
+ },
+ {
+  "job_id": "CLAIM-Production-0447",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U7S4P12-ravi-REG3.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U7S4P12-ravi-REG3 by Production-0447 before work",
+  "enqueued_at": 1797500868.0246656
+ },
+ {
+  "job_id": "ENG-invalidate-09475049",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL7.md",
+   "job_instances/PDF-PANEL-IMAGE-U7S4P12-ravi-REG3.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-LEGIBILITY-U2-ravi-CAL7, PDF-PANEL-IMAGE-U7S4P12-ravi-REG3",
+  "enqueued_at": 1797500871.1747947
+ },
+ {
+  "job_id": "SWEEP-0448",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1635.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

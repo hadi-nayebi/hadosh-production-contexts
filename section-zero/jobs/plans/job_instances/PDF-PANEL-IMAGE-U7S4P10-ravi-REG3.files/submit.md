@@ -1,0 +1,2 @@
+# PDF-PANEL-IMAGE-U7S4P10-ravi-REG3 submit
+result: PASS attempt 1; plate 1920x1080 one continuous dark-void scene, three clusters left-to-right: raw logs+rough stone with green glowing arrows, small boat+small house+stacked bricks with gold arrows, three plain blue arrows beside large-to-small boat, old-to-new house, slow-to-fast wake; no text/letters/numbers/balloons/marks, no split/inset/collage, calm dark text zones top and bottom; P10.png byte-identical to plate (draft_brief), mask empty black 1920x1080; looked at plate pixels before sealing.

@@ -108,7 +108,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S4P12-ravi-REG3
 type_version: 9
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production; FAIL reopens type as proposal to Noema): regression round 3 objective: completes
   unit-07 for the PDF push - segment S4 panel P12 (S4 = P9-P12 on PDF-SEGMENT-U7-ravi-R4, the one producer chain every U7 CONTEXT/DRAFT PROD and REG round uses; draft PDF-SEG-DRAFT-U7S4-ravi-PROD DONE),
@@ -146,8 +146,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0447
+claimed_at: '2026-12-17T09:47:47+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -201,7 +201,9 @@ critique:
   by: W1-ravi
   at: '2026-12-17T08:02:21+00:00'
   verdict: clean
-  note: 'W1 pass 1: inputs exist at tree (PDF-SEG-DRAFT-U7S4-ravi-PROD DONE draft.json + briefs/P12.txt/.prompt.txt blob pins recomputed, STANDARDS.draft.json pinned at current blob), one producer chain PDF-SEGMENT-U7-ravi-R4 (S4=P9-P12), same input both sides (paired copy minted), distinct objective (U7 S4 never run), held_on empty correct (draft DONE), priority 14 as S3 panels, PDF focus, type v9 current; mint_critique audit clean; P12 carries A-209 13-head floor'
+  note: 'W1 pass 1: inputs exist at tree (PDF-SEG-DRAFT-U7S4-ravi-PROD DONE draft.json + briefs/P12.txt/.prompt.txt blob pins recomputed, STANDARDS.draft.json pinned at current blob), one producer chain
+    PDF-SEGMENT-U7-ravi-R4 (S4=P9-P12), same input both sides (paired copy minted), distinct objective (U7 S4 never run), held_on empty correct (draft DONE), priority 14 as S3 panels, PDF focus, type v9
+    current; mint_critique audit clean; P12 carries A-209 13-head floor'
   side: ravi
 - pass: 2
   by: noema-queueR386
@@ -211,6 +213,12 @@ critique:
   side: noema
 history:
 - 2026-12-17T07:48:17+00:00 PLANNED->PENDING minted
+- 2026-12-17T09:38:13+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T09:47:47+00:00 CLAIMABLE->CLAIMED by Production-0447
+kill_at: '2026-12-17T10:07:47+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
