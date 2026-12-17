@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-ravi-R15
 type_version: 16
-lifecycle: PENDING
+lifecycle: SUBMITTED
 held_on: ''
 hadi_verdict: false
 held_minutes: 0
@@ -114,8 +114,9 @@ silent_panel_ids:
 - S4:P16
 objective: 'LEGIBILITY test round 15 unit-10 at v16, ravi side: judge the unit-10 assembled PDF plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf (sha256 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1,
   real owed production input, this pdf_sha never legibility-judged; earlier rounds judged older assemblies); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json
-  V43) plus banned default-sans set; panel_ids from SEG-IMAGE pages.json lettered panels only (22 of 25 panels, 8 pages; silent S1:P1/S3:P13/S4:P16 excluded per SEG-IMAGE silent_panel_ids, sprint1232 fix A-357); same input both sides. Authored sprint 0852: all 5 queued LEGIBILITY fills were noema-side, ravi depth 0/2
-  RED in PIPELINE; this pair refills mint-ahead both sides. Test output not accepted into production (accept_output false, Hadi 2026-12-16 23:41).'
+  V43) plus banned default-sans set; panel_ids from SEG-IMAGE pages.json lettered panels only (22 of 25 panels, 8 pages; silent S1:P1/S3:P13/S4:P16 excluded per SEG-IMAGE silent_panel_ids, sprint1232 fix
+  A-357); same input both sides. Authored sprint 0852: all 5 queued LEGIBILITY fills were noema-side, ravi depth 0/2 RED in PIPELINE; this pair refills mint-ahead both sides. Test output not accepted into
+  production (accept_output false, Hadi 2026-12-16 23:41).'
 source:
 - path: plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf
   sha: 62f31bf42d5dd50264cf358bec4a527e186043ce
@@ -171,10 +172,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-1246
+claimed_at: '2026-12-17T17:51:54+00:00'
+done_at: '2026-12-17T17:55:29+00:00'
+own_minutes: 3.6
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -248,23 +249,38 @@ critique:
   by: Context
   at: '2026-12-17T16:24:59+00:00'
   verdict: flagged
-  note: 'pass1: audit C3 no paired PDF-LEGIBILITY-U10-noema-R15, C32 hadi_verdict None, C38 held_minutes None, C43 held_since None; sources present (ASSEMBLE REG5 pdf/record, SEG-IMAGE pages, panel_ids), objective distinct v16 unit-10 sha never judged, priority2 accept_output false; mint-on-empty commit FAILED comma-joined --files repeat A-241, instance local only'
+  note: 'pass1: audit C3 no paired PDF-LEGIBILITY-U10-noema-R15, C32 hadi_verdict None, C38 held_minutes None, C43 held_since None; sources present (ASSEMBLE REG5 pdf/record, SEG-IMAGE pages, panel_ids),
+    objective distinct v16 unit-10 sha never judged, priority2 accept_output false; mint-on-empty commit FAILED comma-joined --files repeat A-241, instance local only'
   side: ravi
 - pass: 2
   by: Learning
   at: '2026-12-17T16:30:29+00:00'
   verdict: flagged
-  note: 'pass2: audit exit0 C3 no paired PDF-LEGIBILITY-U10-noema-R15 at head d481dff, C32 hadi_verdict None, C38 held_minutes None, C43 held_since None; sources sha-match at head (ASSEMBLE REG5 pdf 62f31bf record 7fe7e55), deps ASSEMBLE+SEG-IMAGE S1-S6 DONE, objective distinct v16 unit-10 pdf_sha never judged, priority2 accept_output false; identical flags to pass1 Context flagged 16:24Z on unchanged copy - unpaired mint cannot teach same-input-both-sides, owner mint pair + fill fields or invalidate'
+  note: 'pass2: audit exit0 C3 no paired PDF-LEGIBILITY-U10-noema-R15 at head d481dff, C32 hadi_verdict None, C38 held_minutes None, C43 held_since None; sources sha-match at head (ASSEMBLE REG5 pdf 62f31bf
+    record 7fe7e55), deps ASSEMBLE+SEG-IMAGE S1-S6 DONE, objective distinct v16 unit-10 pdf_sha never judged, priority2 accept_output false; identical flags to pass1 Context flagged 16:24Z on unchanged
+    copy - unpaired mint cannot teach same-input-both-sides, owner mint pair + fill fields or invalidate'
   side: noema
 - pass: 3
   by: watchdog1238
   at: '2026-12-17T17:45:56+00:00'
   verdict: clean
-  note: 'pass3 watchdog1238 clean re-critique after sprint1232 fix: 9/9 source pins match remote tree blob shas at head 779d8b0a, panel_ids 22 lettered excluding silent S1:P1/S3:P13/S4:P16 (silent_panel_ids field present, panel_ids.txt identical both copies), hadi_verdict false/held_minutes 0/held_since '''' filled, pair same input_sha 51b06e51, pdf sha256 03c271a4 in objective/record; pre-fix pass1/pass2 flags all closed, no new finding'
+  note: 'pass3 watchdog1238 clean re-critique after sprint1232 fix: 9/9 source pins match remote tree blob shas at head 779d8b0a, panel_ids 22 lettered excluding silent S1:P1/S3:P13/S4:P16 (silent_panel_ids
+    field present, panel_ids.txt identical both copies), hadi_verdict false/held_minutes 0/held_since '''' filled, pair same input_sha 51b06e51, pdf sha256 03c271a4 in objective/record; pre-fix pass1/pass2
+    flags all closed, no new finding'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-17T16:24:41+00:00 PLANNED->PENDING minted
+- 2026-12-17T17:51:43+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T17:51:54+00:00 CLAIMABLE->CLAIMED by Context-1246
+- 2026-12-17T17:55:29+00:00 CLAIMED->RUNNING
+- 2026-12-17T17:55:29+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15/checklist.json
+kill_at: '2026-12-17T18:11:54+00:00'
+skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
+skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

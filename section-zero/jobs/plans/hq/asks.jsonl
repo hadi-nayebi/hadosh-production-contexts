@@ -2770,3 +2770,7 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T17:48:44Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T17:48:47Z"}
 {"ev": "add", "id": "A-376", "job": "sz-prod-lane-tldr", "kind": "LANE", "resp": "truth", "what": "stamp overdue cross-review PDF-LEGIBILITY-U14-ravi-R13 IN_REVIEW 82m past 30m deadline (deadline fallback) so its pair star can land", "evidence": "Production 1243 lens truth: PIPELINE generated 2026-12-17T17:42:02Z RED REVIEW OVERDUE 1 PDF-LEGIBILITY-U14-ravi-R13 IN_REVIEW 82m; lane_wake exit 4 claimable 2 noema/test ravi 0 matches PIPELINE", "concept": "C424", "ts": "2026-12-17T17:48:59Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T17:56:17Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T17:56:20Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T17:56:54Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T17:56:59Z"}

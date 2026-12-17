@@ -1,0 +1,18 @@
+session_id: testb-worker-5c3f837e0587
+12:43:03 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+12:43:07 step 1 EXIT 0 af5815e9f
+12:43:07 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+12:43:09 step 2 EXIT 0 seen
+12:43:09 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+12:43:09 step 3 EXIT 0 🔴 REPEATED A-36 LANE · Reconcile local claim ledger with instance files: PDF-FRESH-CHECK-U9-ravi-R3 and U12-ravi-R4 are CLAIMABLE unclaimed in file but picker refused as claimed 47m/42m ago · evidence
+12:43:09 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+12:43:10 step 4 EXIT 0 production
+12:43:10 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1242 --side ravi --claim
+12:46:47 step 5 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['OPS-LANE-WAKEUP-ravi-R3', 'PDF-FRESH-CHECK-U8-ravi-R9']
+12:46:58 step 6 RUN grep -H -E '^(lifecycle|claimed_by):' plans/job_instances/PDF-LEGIBILITY-U14-ravi-R13.md plans/job_instances/PDF-FRESH-CHECK-U11-ravi-R8.md plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R12.md
+12:46:58 step 6 EXIT 0 plans/job_instances/PDF-LEGIBILITY-U14-ravi-R13.md:lifecycle: IN_REVIEW
+12:47:22 DECIDE picked none exit4; repeat A-354 mint ask, no new ask reworded; lens production = lane starved, mint-on-empty refused backlog freeze, zero production this wake
+12:47:22 step 7 RUN grep -c '^picked: none' plans/hq/lane_wakeup/TestB/20261217-1242.md && grep -E '^(stamps|checks|commit|worker_session):' plans/hq/lane_wakeup/TestB/20261217-1242.md
+12:47:22 step 7 EXIT 0 1
+12:47:22 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1242 "TestB wakeup picked none" --files plans/hq/lane_wakeup/TestB/20261217-1242.md plans/hq/lane_wakeup/TestB/20261217-1242.session.log plans/hq/asks.jsonl --author ravi
+12:47:28 step 8 EXIT 0 2026-12-17 12:47:28 QUEUED TLDR-B1242 catalog/done (rowless): TestB wakeup picked none (3 files, depth 1)

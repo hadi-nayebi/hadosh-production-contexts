@@ -1,0 +1,355 @@
+[
+ {
+  "job_id": "TLDR-0648a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0648 ravi LEGIBILITY mirror fills U12R11 U13R12 + r-1698 + hourly rates",
+  "enqueued_at": 1797508319.1982608
+ },
+ {
+  "job_id": "TLDR-0652a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0652 LEGIBILITY ravi mirrors re-authored + r-1700",
+  "enqueued_at": 1797508658.3993669
+ },
+ {
+  "job_id": "TLDR-0717a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0717: LEGIBILITY R13 pair fills enqueued (ravi lanes empty), r-1713 answers n-2491, hourly+asks",
+  "enqueued_at": 1797510082.7379403
+ },
+ {
+  "job_id": "DEV-0749a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C417 SUPERVISING current-vs-prior line in hourly_rates + regenerated HOURLY_RATES",
+  "enqueued_at": 1797512036.778275
+ },
+ {
+  "job_id": "TLDR-0852a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0852 LEGIBILITY R14/R15 paired fills + PIPELINE/HOURLY regen + r-1757",
+  "enqueued_at": 1797516000.8968158
+ },
+ {
+  "job_id": "TLDR-B1046",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB-1046 PDF-LEGIBILITY-U14-ravi-R13 submitted 10/10 pass",
+  "enqueued_at": 1797522628.5626407
+ },
+ {
+  "job_id": "TLDR-B1237",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1237.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1237 picked none backlog freeze",
+  "enqueued_at": 1797529308.2721515
+ },
+ {
+  "job_id": "TLDR-P1238",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-1238.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1238 picked none caught up",
+  "enqueued_at": 1797529351.4985476
+ },
+ {
+  "job_id": "TLDR-1238",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1237-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1237 accept",
+  "enqueued_at": 1797529365.8871655
+ },
+ {
+  "job_id": "GAPS-1236a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1877.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C192/C110 CLAIMABLE gate docs: glossary C192 PARTIAL, LIFECYCLE_GAPS row25, r-1877 (jobs.py gate local, engine claim watchdog1233)",
+  "enqueued_at": 1797529492.9845426
+ },
+ {
+  "job_id": "TLDR-1240",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1240-resp.session.log",
+   "hq/lane_wakeup/Context/20261217-1240.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 1240 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1240",
+  "enqueued_at": 1797529520.4800406
+ },
+ {
+  "job_id": "LIAISON-1243",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 1243: n-2568/2569 brief, 8 Hadi UNSHARED A-375",
+  "enqueued_at": 1797529582.869628
+ },
+ {
+  "job_id": "TLDR-B1242",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1242.md",
+   "hq/lane_wakeup/TestB/20261217-1242.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup picked none",
+  "enqueued_at": 1797529648.6735406
+ },
+ {
+  "job_id": "TLDR-1243",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1242-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1242-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1242 accept",
+  "enqueued_at": 1797529718.160386
+ },
+ {
+  "job_id": "TLDR-P1243",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-1243.md",
+   "hq/lane_wakeup/Production/20261217-1243.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 92,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1243 picked none",
+  "enqueued_at": 1797529808.3672397
+ },
+ {
+  "job_id": "ENG-critique-12500154",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U10-noema-R15.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-LEGIBILITY-U10-noema-R15",
+  "enqueued_at": 1797529823.686917
+ },
+ {
+  "job_id": "A-372",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 222,
+  "lines_removed": 222,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger regen 37: instance-only 4 = FRESH U8R1/U10R2 + LEGIBILITY U13R5 (noema copies run by Ravi, D64) + RAISE10 U6R5 (run_by_other_side); pipeline 38 was 15:48Z PIPELINE counting WAKEUP R4 star dropped in 17:28Z ledger regen (A-367), 17:42Z pipeline=37",
+  "enqueued_at": 1797529833.990277
+ },
+ {
+  "job_id": "LIAISON-1243-ANS",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1880.lock",
+   "hq/inbox_ravi/_alloc/r-1881.lock",
+   "hq/inbox_ravi/_alloc/r-1882.lock",
+   "hq/inbox_ravi/_alloc/r-1883.lock",
+   "hq/inbox_ravi/_alloc/r-1884.lock",
+   "hq/inbox_ravi/_alloc/r-1885.lock",
+   "hq/inbox_ravi/_alloc/r-1886.lock",
+   "hq/inbox_ravi/_alloc/r-1887.lock",
+   "hq/inbox_ravi/_alloc/r-1888.lock",
+   "hq/inbox_ravi/r-1880.md",
+   "hq/inbox_ravi/r-1881.md",
+   "hq/inbox_ravi/r-1882.md",
+   "hq/inbox_ravi/r-1883.md",
+   "hq/inbox_ravi/r-1884.md",
+   "hq/inbox_ravi/r-1885.md",
+   "hq/inbox_ravi/r-1886.md",
+   "hq/inbox_ravi/r-1887.md",
+   "hq/inbox_ravi/r-1888.md"
+  ],
+  "deletes": [],
+  "lines_added": 96,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "liaison: Hadi 12:38-12:42 per-id shares r-1880..r-1887 (A-375) + answer n-2568/n-2569 r-1888",
+  "enqueued_at": 1797529854.4895854
+ },
+ {
+  "job_id": "CLAIM-Context-1246",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R15.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U10-ravi-R15 by Context-1246 before work",
+  "enqueued_at": 1797529936.868081
+ },
+ {
+  "job_id": "SWEEP-1257",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1879.md",
+   "hq/lane_wakeup/Production/20261217-1243-resp.md",
+   "hq/team_ravi/production-20261217-1251__production__1251.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

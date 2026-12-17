@@ -1,0 +1,14 @@
+session_id: prod-5f86d09d2246
+12:38:22 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo mirror) + ls type/lane_wake/asks
+12:38:30 step 1 EXIT 0 fetch ok, files present
+12:38:46 step 2 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20
+12:38:46 step 2 EXIT 0 prev wake 1235 with resp present
+12:39:00 step 3 RUN cat 20261217-1235.md + 20261217-1235-resp.md
+12:39:00 step 3 EXIT 0 prev picked none exit 4; resp exit: none no lesson/diagnosis (F3)
+12:39:30 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+12:39:32 step 4 EXIT 0 seen ok; 53 REPEATED open asks; lens allocation
+12:39:40 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1238 --side ravi --run-kind production --claim
+12:42:10 step 5 EXIT 4 NONE claimable; SKIPPED PDF-LEGIBILITY-U6-noema-R10 + U14-noema-R13 side noema != ravi; blocked own PDF-FRESH-CHECK-U6-noema-R12
+12:41:51 step 6 RUN head/grep plans/plan/PIPELINE.md
+12:41:51 step 6 EXIT 0 generated 2026-12-17T15:48:42Z claimable 3 noema/test ravi 0 stars 38/505 (F2)
+12:42:04 step 7 DECIDE picked none caught up, graduation bottleneck, no new MINT ask (repeats A-208/A-305/A-54/A-298); write TLDR + session log, jobcommit TLDR-P1238

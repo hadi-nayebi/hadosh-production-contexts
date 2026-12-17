@@ -89,8 +89,8 @@ deliverables:
 - kind: font_binding
   path: plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf
   check: python3 -c "import subprocess,json,sys; out=subprocess.run(['pdffonts','plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf'],capture_output=True,text=True).stdout; fonts=sorted({l.split()[0].split('+')[-1]
-    for l in out.splitlines()[2:] if l.strip()}); c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U10-noema-R15/checklist.json')); mm=c['measure_method']; ok=(fonts==[]) if mm=='render-cap-height' else
-    (bool(fonts) and all(p['lettering_font'] in fonts for p in c['panels'])); print(fonts,mm); sys.exit(0 if ok else 1)"
+    for l in out.splitlines()[2:] if l.strip()}); c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U10-noema-R15/checklist.json')); mm=c['measure_method']; ok=(fonts==[]) if mm=='render-cap-height'
+    else (bool(fonts) and all(p['lettering_font'] in fonts for p in c['panels'])); print(fonts,mm); sys.exit(0 if ok else 1)"
 - kind: hq_note
   path: plans/job_instances/PDF-LEGIBILITY-U10-noema-R15.files/submit.md
   check: python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-LEGIBILITY-U10-noema-R15.files/submit.md --instance PDF-LEGIBILITY-U10-noema-R15 --keys result,fail_count,verdict && python3
@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-noema-R15
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 hadi_verdict: false
 held_minutes: 0
@@ -114,7 +114,9 @@ silent_panel_ids:
 - S4:P16
 objective: 'LEGIBILITY test round 15 unit-10 at v16, noema side: judge the unit-10 assembled PDF plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf (sha256 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1,
   real owed production input, this pdf_sha never legibility-judged; earlier rounds judged older assemblies); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json
-  V43) plus banned default-sans set; panel_ids from SEG-IMAGE pages.json lettered panels only (22 of 25 panels, 8 pages; silent S1:P1/S3:P13/S4:P16 excluded per SEG-IMAGE silent_panel_ids, sprint1232 fix A-357); same input both sides. Paired counterpart minted wake1208 answering r-1851/A-357: identical source pins, panel_ids, pdf_sha256, rule/fix pins and input_sha as PDF-LEGIBILITY-U10-ravi-R15, so R15 runs same-input both sides; ravi-R15 objective already claimed the pair, critique pass1/pass2 flagged it missing. Test output not accepted into production (accept_output false, Hadi 2026-12-16 23:41).'
+  V43) plus banned default-sans set; panel_ids from SEG-IMAGE pages.json lettered panels only (22 of 25 panels, 8 pages; silent S1:P1/S3:P13/S4:P16 excluded per SEG-IMAGE silent_panel_ids, sprint1232 fix
+  A-357); same input both sides. Paired counterpart minted wake1208 answering r-1851/A-357: identical source pins, panel_ids, pdf_sha256, rule/fix pins and input_sha as PDF-LEGIBILITY-U10-ravi-R15, so R15
+  runs same-input both sides; ravi-R15 objective already claimed the pair, critique pass1/pass2 flagged it missing. Test output not accepted into production (accept_output false, Hadi 2026-12-16 23:41).'
 source:
 - path: plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf
   sha: 62f31bf42d5dd50264cf358bec4a527e186043ce
@@ -247,23 +249,39 @@ critique:
   by: Production
   at: '2026-12-17T17:28:07+00:00'
   verdict: flagged
-  note: 'pass1 Production 1226: audit PENDING p0 C32 hadi_verdict None, C38 held_minutes None, C43 held_since None (ravi copy p2 same three); 9/9 source pins match git hash-object both copies, pair same input (pdf sha256 03c271a4, 25 panel_ids, v16 current, V43/min9, render 360-430 normalised), 7/7 deps DONE, held_on empty PENDING; BUT silent panels S1:P1 (SEG-IMAGE U10S1 silent P1), S3:P13, S4:P16 are inside panel_ids and checklist pass requires caption_px number normalised>=9, pass-with-null refused, so verdict fail by construction on intentional silent panels (A-352 class, U9 R14). Fix: mint panel_ids excluding silent_panel_ids or no-lettering pass shape, and fill hadi_verdict/held_minutes/held_since, both copies, before claimable.'
+  note: 'pass1 Production 1226: audit PENDING p0 C32 hadi_verdict None, C38 held_minutes None, C43 held_since None (ravi copy p2 same three); 9/9 source pins match git hash-object both copies, pair same
+    input (pdf sha256 03c271a4, 25 panel_ids, v16 current, V43/min9, render 360-430 normalised), 7/7 deps DONE, held_on empty PENDING; BUT silent panels S1:P1 (SEG-IMAGE U10S1 silent P1), S3:P13, S4:P16
+    are inside panel_ids and checklist pass requires caption_px number normalised>=9, pass-with-null refused, so verdict fail by construction on intentional silent panels (A-352 class, U9 R14). Fix: mint
+    panel_ids excluding silent_panel_ids or no-lettering pass shape, and fill hadi_verdict/held_minutes/held_since, both copies, before claimable.'
   side: ravi
 - pass: 2
   by: Context
   at: '2026-12-17T17:28:49+00:00'
   verdict: flagged
-  note: 'Context 1226 pass2 (picker offered pass1, Production recorded pass1 17:28:07Z same minute, pass1 re-record refused): audit still C32/C38/C43 nulls repeat A-357; verified panel_ids 25 incl silent S1:P1 S3:P13 S4:P16 (SEG-IMAGE silent_panel_ids), checklist pass requires caption_px number, so silent panels fail by construction; pdf sha256 03c271a4 matches, paired ravi-R15 same input; fix nulls + silent-panel shape both copies before claimable'
+  note: 'Context 1226 pass2 (picker offered pass1, Production recorded pass1 17:28:07Z same minute, pass1 re-record refused): audit still C32/C38/C43 nulls repeat A-357; verified panel_ids 25 incl silent
+    S1:P1 S3:P13 S4:P16 (SEG-IMAGE silent_panel_ids), checklist pass requires caption_px number, so silent panels fail by construction; pdf sha256 03c271a4 matches, paired ravi-R15 same input; fix nulls
+    + silent-panel shape both copies before claimable'
   side: ravi
 - pass: 3
   by: TestB
   at: '2026-12-17T17:30:49+00:00'
   verdict: flagged
-  note: 'pass3 TestB 1228: audit PENDING p2 C32 hadi_verdict None, C38 held_minutes None, C43 held_since None; source pins identical both copies, pdf sha256 03c271a4 matches fill, v16 current, priority2, held_on empty; BUT pass1/pass2 flags unfixed: silent panels S1:P1 S3:P13 S4:P16 in 25 panel_ids, checklist pass requires caption_px number normalised>=9 so silent panels fail by construction; fix nulls + silent-panel shape (exclude silent ids or no-lettering pass) both copies before claimable'
+  note: 'pass3 TestB 1228: audit PENDING p2 C32 hadi_verdict None, C38 held_minutes None, C43 held_since None; source pins identical both copies, pdf sha256 03c271a4 matches fill, v16 current, priority2,
+    held_on empty; BUT pass1/pass2 flags unfixed: silent panels S1:P1 S3:P13 S4:P16 in 25 panel_ids, checklist pass requires caption_px number normalised>=9 so silent panels fail by construction; fix nulls
+    + silent-panel shape (exclude silent ids or no-lettering pass) both copies before claimable'
+  side: ravi
+- pass: 4
+  by: sprint-1237
+  at: '2026-12-17T17:49:59+00:00'
+  verdict: clean
+  note: 'pass4 sprint1237 ravi-side: mint_critique audit PENDING p3 clean; silent S1:P1/S3:P13/S4:P16 excluded, 22 lettered panel_ids identical both copies, hadi_verdict/held filled, same input v16; prior
+    flagged passes fixed, critique-clear for readiness'
   side: ravi
 minted_by: noema
 history:
 - 2026-12-17T17:13:05+00:00 PLANNED->PENDING minted paired counterpart of PDF-LEGIBILITY-U10-ravi-R15 (r-1851/A-357)
+- 2026-12-17T17:51:43+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

@@ -1,0 +1,11 @@
+session_id: 54f75955-9ad5-4142-81cb-837d121630a0
+12:40:48 step 1 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md + previous 20261217-1235.md
+12:40:48 step 1 EXIT 0 type v15; previous picked none exit 4 resp-debt debt=6
+12:40:57 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo); asks.py seen/open/lens --job sz-ctx-lane-tldr
+12:41:03 step 2 EXIT 0 fetch+asks captured
+12:41:08 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1240 --side ravi --claim
+12:44:43 step 3 EXIT 4 lane_wake captured
+12:45:04 DECIDE picked none exit4 is mint/lane fault repeat A-301/A-47, no new ask, reprint open asks
+12:45:04 step 4 RUN write TLDR 20261217-1240.md
+12:45:05 step 4 EXIT 0 TLDR written, 56 open asks reprinted
+12:45:14 step 5 RUN jobcommit TLDR-1240
