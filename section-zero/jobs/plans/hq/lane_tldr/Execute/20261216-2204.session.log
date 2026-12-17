@@ -1,0 +1,15 @@
+session_id: exec2204-2df4fcf343ac
+RUN sync.py fresh head 0c808cba8c0a2bd9f8a7ee47572db84a95dbf158 fetch 20 sparse_skip 8807 exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 lanes.noema.yaml Execute=builder exit 0
+DECIDE fresh types v11/v13 differ from body v10/v9, follow fresh
+RUN read previous TLDR 20261216-2158 picked none cross-review, resp missing one wake only, claim allowed exit 0
+RUN verify five sync-set files present exit 0
+RUN lane_wake.py --lane Execute --worker Execute-2204 --side noema --claim exit 0 cross-review fallback ASSET-ADOPT-U8T-ravi-R7
+SKIP claim/rebuild/stamp ravi instance, worker evidence only
+RUN census CLAIMABLE: 2 side:noema reviewer PDF-FRESH-CHECK (U12-R4,U9-R3), 2 side:ravi reviewer, no builder exit 0
+RUN materialize asset PDF REF.md registry-test-noema.json asset_checks.py from fresh tree exit 0
+RUN deliverable checks verbatim: registry_entry exit 0, hq_note exit 0, diff_scope exit 2 unfilled $BEFORE_DIR/$AFTER_DIR seal-time only
+RUN sample 5 claims + partner compare exit 0 all true, prior_use wording only difference
+DECIDE picked none, cross-review evidence to responder for stamp
+RUN OPS-LANE-TLDR v11 deliverable checks tldr exit 0 instance exit 0
+RUN gh_batch commit TLDR+log exit 3 pace guard refused 198/200 wait ~628s, queued TLDR-2204 no retry loop

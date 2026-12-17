@@ -1,0 +1,14 @@
+session_id: exec2219-7456fce5f103
+RUN sync.py changed-files fetch from execute-20261216-2204 base exit 0 head fb79744847c55b50349b37b8363771075b276c53 fetch 141 sparse_skip 8805
+DECIDE fresh types OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v13 over body v10/v9; v12 resp-debt escalation-only
+RUN read OPS-LANE-TLDR.md/OPS-LANE-RESPOND.md/lanes.noema.yaml exit 0 Execute=builder max_claimed 1, five sync-set files present
+RUN read previous 20261216-2207 TLDR exit 0 resp missing, debt 1; 2158 pair complete
+SKIP stale local 20261216-2204 TLDR/log removed locally, absent at remote head
+RUN lane_wake.py --lane Execute --worker Execute-2219 --side noema --claim exit 0 cross-review fallback PDF-PANEL-IMAGE-u5p7-P4-ravi-R2, no claim
+DECIDE picked none, no CLAIMABLE side:noema builder work (3 reviewer PDF-FRESH-CHECK only)
+RUN materialize.py exit 1 first (tree key bug, local script) then exit 0 fetched 6 files ref/plate/image/mask/provenance/submit
+RUN checks.py 5 deliverable checks verbatim exit 0 all (image, composition 0.812, overlay halo 0.0219, provenance, hq_note)
+RUN visual read ref/plate/P4 exit 0 composition kept, text legible, no forbidden trait
+RUN CLAIMABLE census grep exit 0 3 reviewer-lane only
+DECIDE cross-review evidence yes for responder stamp; worker does not stamp
+RUN write TLDR 20261216-2219.md + session log
