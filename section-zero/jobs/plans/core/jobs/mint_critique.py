@@ -693,6 +693,32 @@ def audit(iid, fm, cache, tv):
                 if not _chk:
                     f.append(("C24", f"deliverable {_dv!r} carries no proof check command",
                               "add a check command to every deliverable, both copies"))
+    # C25 role-lane contract present and role-named (queueR413): TEMPLATE
+    # default_lane/side_chats carry ROLES (builder|reviewer|condenser|lead),
+    # never team lane names; each lead maps roles to its own side chats.
+    # Audit never read either field, so an open test round with both missing,
+    # side_chats empty, a team lane (Reviews) in place of a role, a default
+    # role outside side_chats, or an unknown role audited [] clean on
+    # pristine code, all five shapes planted [c25-role-lane-blind]. Such a
+    # round is unclaimable by the role picker or claimable by the wrong lane
+    # -- allocation by typo, the lane-pickup failure class. Sampled live
+    # instances carry reviewer/[reviewer] and builder/[builder, reviewer,
+    # condenser]. Production exempt like C14/C16-C24.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        _roles = {"builder", "reviewer", "condenser", "lead"}
+        _default = str(fm.get("default_lane") or "").strip().lower()
+        _allowed_raw = fm.get("side_chats")
+        _allowed = [str(x).strip().lower() for x in _allowed_raw] \
+            if isinstance(_allowed_raw, list) else []
+        if _default not in _roles:
+            f.append(("C25", f"default_lane {fm.get('default_lane')!r} is not a role builder|reviewer|condenser|lead",
+                      "stamp default_lane to a role, never a team lane name, both copies"))
+        if not _allowed or any(x not in _roles for x in _allowed):
+            f.append(("C25", f"side_chats {_allowed_raw!r} is empty or names a non-role (roles allowed to claim)",
+                      "stamp side_chats to the claiming roles, both copies"))
+        elif _default in _roles and _default not in _allowed:
+            f.append(("C25", f"default_lane {_default} is not in side_chats {_allowed} (default lane cannot claim its own round)",
+                      "add the default role to side_chats or restamp default_lane, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1128,6 +1154,27 @@ def selftest():
         _c24({"deliverables": _dv + [{"kind": "file", "path": "y.md"}]}))
     chk("C24 production missing deliverables clean",
         not _c24({"run_kind": "production"}))
+    # C25 plants: default_lane/side_chats name roles, never team lanes (queueR413)
+    def _c25(mut):
+        return any(c == "C25" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, **mut),
+                   {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C25 valid role contract clean",
+        not _c25({"default_lane": "reviewer", "side_chats": ["reviewer"]}))
+    chk("C25 missing role contract flagged", _c25({}))
+    chk("C25 empty side_chats flagged",
+        _c25({"default_lane": "reviewer", "side_chats": []}))
+    chk("C25 team lane name flagged",
+        _c25({"default_lane": "Reviews", "side_chats": ["Reviews"]}))
+    chk("C25 default role not allowed flagged",
+        _c25({"default_lane": "builder", "side_chats": ["reviewer"]}))
+    chk("C25 unknown side role flagged",
+        _c25({"default_lane": "reviewer", "side_chats": ["reviewer", "wizard"]}))
+    chk("C25 production missing role contract clean",
+        not _c25({"run_kind": "production"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
