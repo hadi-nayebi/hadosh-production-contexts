@@ -1,0 +1,29 @@
+session_id: worker-ctx-20261217-1528-17478-1797539314
+15:28:34 step 1 RUN read OPS-LANE-WAKEUP v15 + prev 1511 pair + plans AGENTS
+15:28:34 step 1 EXIT 0 type and prev read
+15:28:36 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs in repo
+15:28:36 step 2 EXIT 0 fetch done
+15:29:03 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1528 --side ravi --claim
+15:29:17 step 3 EXIT 0 lane_wake output 2609 bytes
+15:29:48 step 4 RUN read instructions file Context-1528 claim in full
+15:29:48 step 4 EXIT 0 instructions read, aspect contrast darkest panels
+15:30:40 step 5 RUN read history 6 files heads + pdfinfo pdffonts sha256 record
+15:30:40 step 5 EXIT 0 history and pdf facts read
+15:31:09 step 6 RUN mkdir instance dir; pdftoppm -png -scale-to-x 400 pdf render; pdftotext -layout; python zlib Tf/rg operators
+15:31:10 step 6 EXIT 0 renders 1-5 at 400, text and operators read
+15:32:24 step 7 RUN write checklist.json 13 panels + submit.md; DECIDE captions dark PatrickHand on white below darkest panels, contrast high, 11pt caption_px 7.39 normalised 19.95 pass V43
+15:32:24 step 7 EXIT 0 checklist and submit written
+15:32:24 step 8 RUN deliverable checks verbatim from instance front matter
+15:32:25 step 8 EXIT 0 checks run
+15:32:54 step 9 RUN python3 plans/core/jobs/jobs.py seal --help
+15:32:54 step 9 EXIT 0 seal usage read
+15:33:07 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U11-ravi-R17 --output checklist.json
+15:33:08 step 10 EXIT 0 seal done
+15:33:27 step 11 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+15:33:28 step 11 EXIT 0 asks seen open lens captured
+15:34:29 step 12 RUN write TLDR 20261217-1528.md with asks open + lens growth
+15:34:29 DECIDE critique1 bound lines exact once, picked/stamps/checks/commit shapes, findings layer-tagged repeats named
+15:34:29 DECIDE critique2 no new ask, findings are repeats A-99/A-209/A-427 or owner-side kill-scan; contrast evidence in submit
+15:34:29 step 13 RUN python3 plans/context/jobcommit.py TLDR-1528 --files instance TLDR session asks.jsonl --author ravi
+15:34:29 step 12 EXIT 0 TLDR written
+15:34:47 step 13 EXIT 0 jobcommit TLDR-1528 queued
