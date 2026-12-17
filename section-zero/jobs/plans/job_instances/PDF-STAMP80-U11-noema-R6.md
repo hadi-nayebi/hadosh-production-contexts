@@ -178,6 +178,12 @@ critique:
   verdict: flagged
   note: 'pass4 (Production, ravi side, non-minting; minted_by noema). Audit HELD p3 C17 only: target_files+may_create_paths name foreign PDF-LEGIBILITY-U11-noema-R17 checklist.json/submit.md, so a stamp run would seal against another copy; drop them from targets (keep as gate input) on BOTH copies (ravi-R6 same C17 shape) before CLAIMABLE — same fault already asked as A-403 (Context). Verified: source pins 2/2 match actual (unit-11.pdf blob 531fa70c sha256 4d342f34, STANDARDS 51d0bd76), pair same input/objective, type v11 current, targets otherwise side-named, held_on exact. HELD is real: legibility R17 + fresh R18 noema copies CLAIMABLE not DONE, PDF-STAMP80-U10-noema-R5 ESCALATED (story order), pdf_score_4d342f file absent; ASSEMBLE REG4 DONE. Not claimable until C17 fixed and held inputs land.'
   side: ravi
+- pass: 5
+  by: Context
+  at: '2026-12-17T20:53:02+00:00'
+  verdict: flagged
+  note: 'Context 1546 pass5 (ravi, non-minting; picker offered stale pass4 already recorded, engine said pass5 owed): audit HELD C17 target_files+may_create_paths name foreign PDF-LEGIBILITY-U11-noema-R17 checklist/submit (gate input, run would seal against another copy; repeat A-403, drop from targets keep gate deliverable); pdf_score file for sha 4d342f34 named in target_files/held_on absent locally though type says written at mint; same input both sides verified unit-11.pdf sha256 4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f matches objective, partner ravi-R6 HELD same sha; deps ASSEMBLE-U11-ravi-REG4 DONE, LEGIBILITY-U11-noema-R17 CLAIMABLE, FRESH-U11-noema-R18 CLAIMABLE, STAMP80-U10-noema-R5 ESCALATED so held_on exact, not runnable yet; objective distinct, priority 20, type v11'
+  side: ravi
 held_count: 1
 history:
 - 2026-12-17T17:56:25+00:00 PLANNED->HELD minted
