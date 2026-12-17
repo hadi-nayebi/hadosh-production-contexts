@@ -1,0 +1,18 @@
+session_id: prod-worker-20261216-2208-3c3c74d9
+22:09:03 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+22:09:06 step 1 EXIT 0 fresh fetch done
+22:09:06 step 2 RUN cat plans/hq/lane_tldr/Production/20261216-2205.md plans/hq/lane_tldr/Production/20261216-2205-resp.md
+22:09:06 step 2 EXIT 0 previous pair read
+22:09:13 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+22:09:14 step 3 EXIT 0 asks seen/open/lens read
+22:09:22 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2208 --side ravi --run-kind production --claim
+22:09:39 step 4 EXIT 3 lane_wake claim result above
+22:09:50 step 5 RUN head/grep plans/plan/PIPELINE.md plans/plan/GRADUATED_COVERAGE.md; ls lane resp pairing
+22:09:51 step 5 EXIT 0 pipeline/coverage/resp-pairing read
+22:10:16 DECIDE caught up not mint fault: PIPELINE 2026-12-17T03:07:55Z PRODUCTION CAUGHT UP 0 open; no MINT ask (Hadi 19:00), ask capacity to graduation; cross-review candidate routed to agent
+22:10:46 step 6 RUN write plans/hq/lane_tldr/Production/20261216-2208.md
+22:10:46 step 6 EXIT 0 TLDR written
+22:10:46 step 7 RUN python3 TLDR bound-line/coherence check on 20261216-2208.md
+22:10:47 step 7 EXIT 0 TLDR shape check
+22:10:56 step 8 RUN python3 plans/context/jobcommit.py TLDR-P2208 "Production 2208 picked none caught up" --files plans/hq/lane_tldr/Production/20261216-2208.md plans/hq/lane_tldr/Production/20261216-2208.session.log --author ravi
+22:10:57 step 8 EXIT 0 jobcommit result above
