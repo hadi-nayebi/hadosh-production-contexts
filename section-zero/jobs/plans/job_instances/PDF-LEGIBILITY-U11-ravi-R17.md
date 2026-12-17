@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U11-ravi-R17
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'LEGIBILITY star-farm round R17 unit-11 at current type version, ravi side: judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4/unit-11.pdf (sha256 4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f,
   real owed production input; this round''s unit differs from the previous round''s). Per-panel verdicts at the V43 pin (min_caption_px 9 normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE
@@ -254,8 +254,15 @@ critique:
   verdict: flagged
   note: 'pass 3 answering r-1909: pair input_sha identical, all source pins match fresh tree, targets side-disjoint; FLAGGED honest - distinct aspect (contrast on darkest panels) not yet in objective text at head 7f047754, LEGOBJ-1316 queued Ravi-side; readiness flip only after aspect lands, no farming before list-exchange verdict'
   side: noema
+- pass: 4
+  by: noema-pipeline-next1518
+  at: '2026-12-17T20:21:50.732921+00:00'
+  verdict: clean
+  note: 'pass4 noema approve other side answering r-1962: aspect (contrast on darkest panels) now in objective text, pass3 flag cured; pair identical input_sha, all source pins verified at pinned blob in targeted GraphQL (24/24 unique pins), depends_on_instances all DONE, targets side-disjoint, V44 PatrickHand input, no MISSING; readiness flip PENDING->CLAIMABLE inputs ready'
+  side: noema
 history:
 - 2026-12-17T17:53:00+00:00 PLANNED->PENDING minted
+- 2026-12-17T20:21:50.732921+00:00 PENDING->CLAIMABLE inputs ready
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

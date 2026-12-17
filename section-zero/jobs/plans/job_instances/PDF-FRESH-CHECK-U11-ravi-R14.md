@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U11-ravi-R14
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 14, real owed work: unit-11 assembled PDF plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4/unit-11.pdf (sha256 4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f)
   independently score against transcript/visual/structure standards. Same input both sides. Test output not accepted into production (accept_output false). Minted all-at-once per Hadi 2026-12-17 12:51 EST
@@ -159,11 +159,18 @@ history:
 - 2026-12-17T18:05:36+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T19:07:37+00:00 CLAIMABLE->CLAIMED by TestB.sf2-1403
 - 2026-12-17T19:52:30+00:00 CLAIMED->SUBMITTED kill-scan seal evidence (submit note plans/job_instances/PDF-FRESH-CHECK-U11-ravi-R14.files/submit.md + 3 deliverable(s) present) past kill_at 2026-12-17T19:27:37+00:00
+- 2026-12-17T20:21:50.732921+00:00 SUBMITTED->DONE cross-review noema-pipeline-next1518
 kill_at: '2026-12-17T19:27:37+00:00'
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-FRESH-CHECK-U11-ravi-R14.md
+review:
+  by: noema-pipeline-next1518
+  verdict: 'yes'
+  evidence: 'cross-review targeted verify: fresh_check+fresh_status+submit present in git, sha256_checked 4d342f34 matches objective/deliverable pin, done 0.759, off 7 entries exactly FAIL lines (std V1 V2 V4 V5 V25 V27, panel P2), panels P1-P14 described; sample 5 claims 0 wrong'
+  at: '2026-12-17T20:21:50.732921+00:00'
+reviewed_at: '2026-12-17T20:21:50.732921+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
