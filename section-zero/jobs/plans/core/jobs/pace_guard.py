@@ -16,6 +16,7 @@ Refusal is exit 3 with the wait named -- never a silent retry.
 Caps are per-VM share, not per-stream: every stream on the VM
 shares one log file, or the guard measures nothing.
 """
+import math
 import sys
 
 HOUR_CAP = 200        # writes / rolling hour / VM (40% of 500)
@@ -24,11 +25,29 @@ HOUR = 3600.0
 MINUTE = 60.0
 
 
+def _valid_stamp(s):
+    return (isinstance(s, (int, float)) and not isinstance(s, bool)
+            and math.isfinite(s))
+
+
 def pace_errs(stamps, now, writes):
     """stamps: epoch floats of past content writes on this VM.
-    Returns [] if `writes` more may land now, else [refusal]."""
+    Returns [] if `writes` more may land now, else [refusal].
+    Fail closed: a malformed stamp log must refuse, never evade the
+    cap (NaN compared False against every window) or crash the guard
+    (Infinity in the wait arithmetic) [pace-stamp-nonfinite]."""
+    if not isinstance(writes, int) or isinstance(writes, bool) or writes < 0:
+        return [f"pace guard: bad planned writes {writes!r}; refuse"]
+    if not _valid_stamp(now):
+        return [f"pace guard: bad now {now!r}; refuse"]
+    bad = [s for s in stamps if not _valid_stamp(s)]
+    if bad:
+        return [f"pace guard: {len(bad)} malformed write stamp(s) "
+                f"(e.g. {bad[0]!r}); log corrupt, refuse until repaired"]
     errs = []
-    hour = sorted(s for s in stamps if now - s < HOUR)
+    # A future stamp (clock step) counts as now: conservative, and the
+    # wait arithmetic stays bounded instead of naming a far-future wait.
+    hour = sorted(min(s, now) for s in stamps if now - s < HOUR)
     minute = [s for s in hour if now - s < MINUTE]
     if len(hour) + writes > HOUR_CAP:
         wait = int(hour[len(hour) + writes - HOUR_CAP - 1] + HOUR - now) + 1
@@ -46,7 +65,8 @@ def pace_errs(stamps, now, writes):
 
 
 def prune(stamps, now):
-    return [s for s in stamps if now - s < HOUR]
+    return [min(s, now) for s in stamps
+            if _valid_stamp(s) and now - s < HOUR]
 
 
 def selftest():
@@ -62,7 +82,17 @@ def selftest():
     e = pace_errs([now - 120] * 198, now, 3)
     assert "wait" in e[0] and str(HOUR_CAP) in e[0]; ok += 1   # wait named
     assert prune([now - 3700, now - 10], now) == [now - 10]; ok += 1
-    print(f"pace_guard selftest {ok}/9 PASS")
+    # malformed stamps fail closed, never evade or crash the guard
+    assert pace_errs([math.nan] * 500, now, 3); ok += 1       # NaN evaded
+    assert pace_errs([math.inf] * 500, now, 3); ok += 1       # inf crashed
+    assert pace_errs(["x"] * 500, now, 3); ok += 1            # str crashed
+    assert pace_errs([True] * 500, now, 3); ok += 1           # bool stamp
+    assert pace_errs([now - 5] * 500, now, -1000); ok += 1    # neg writes
+    assert pace_errs([], now, True); ok += 1                  # bool writes
+    e = pace_errs([now + 10**9] * 500, now, 3)                # future stamp
+    assert e and int(e[0].split("wait ~")[1].split("s")[0]) <= 3601; ok += 1
+    assert prune([math.nan, now - 10], now) == [now - 10]; ok += 1
+    print(f"pace_guard selftest {ok}/17 PASS")
     return 0
 
 
