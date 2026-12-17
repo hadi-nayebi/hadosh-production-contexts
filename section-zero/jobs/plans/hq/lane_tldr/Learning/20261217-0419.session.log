@@ -1,0 +1,13 @@
+session_id: learning-0419-worker-65355d74
+RUN sync merge_sync.py head 65355d74e622d361b5c8ef83a22088497108bf02 merged_from_local 85 priority_fetch 0 fetched_rest 49 named all sha-ok syncset_missing_final 2257 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Learning=condenser; previous 0407 TLDR present resp absent debt 1
+DECIDE resp-debt escalation-only per TLDR v12 do_not_pick_when, pick proceeds, debt carried in findings/actions
+RUN SZ_HEAD_SHA=65355d74e622d361b5c8ef83a22088497108bf02 lane_wake.py --lane Learning --worker Learning-0419 --side noema --claim exit 0 REVIEW-DEADLINE RD-Learning-09224569 fallback REVIEW PDF-ASSEMBLE-U11-noema-REG4, no condenser claimable
+BLOCKED no CLAIMABLE side:noema condenser instance, OPS-CONDENSE/OPS-LIAISON-SWEEP zero instances ever, fiftieth empty condenser wake
+RUN pdf_checks scene-lines unit-11.pdf --expect-ids-from PDF-SEGMENT-U11-ravi-PROD/segments.json PASS exit 0
+RUN pdf_checks assembled unit-11.pdf --pages 5 --require-page1 score,changes,gaps PASS exit 0
+RUN pdf_checks panel-map panel_map.json 6 pages files --pdf --record PASS exit 0; sha256 c25dd774 matches record+submit; panel_map 14 P1-P14; BaseFont only PHKOUJ+PatrickHand-Regular
+DECIDE fallback review verdict YES 5/5, worker does not stamp, responder stamps via jobs.py review
+SKIP minting (stars before backlog, lane never mints); SKIP resp/team/HQ/voice (agent layer)
+RUN census Learning TLDR 38 resp 37 unanswered 1 (0407); condenser grep in job_instances none
+RUN TLDR v12 deliverable check verbatim on 20261217-0419.md (see commit step)
