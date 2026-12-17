@@ -1,0 +1,10 @@
+session_id: exec2125-fca07c22b62bb00f
+RUN sync.py fetch-guard abort exit 9: sparse-base fetch set 8891 refused before fetching (budget guard, repeat of 2107 sync-filter defect)
+RUN sync2.py head f8b7933021648016469503fc3ffa3426373c7726 fetch 80 sparse_skip 8811 exit 0; all five sync-set files present, team_post.py PLANS relative no polish hardcode
+DECIDE fresh types OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 over body v10/v9; lanes.noema.yaml Execute=builder max_claimed 1
+RUN read previous 2107 + 2104 TLDRs exit 0: both picked none (R8 ledger refusal), neither -resp at fresh head, 2055 pair complete
+RUN grep ASSET-ADOPT-U7T-noema-R8 front matter exit 0: lifecycle SUBMITTED side noema claimed_by Forward-2100 at head; ledger divergence resolved in git
+DECIDE picked none claim nothing: resp debt 2104+2107 unanswered more than one wake, OPS-LANE-TLDR v11 do_not_pick_when; MINIMAL TLDR naming it
+SKIP picker --claim: resp-debt gate before claim, no hand-claim, no mint, no side:ravi pick
+RUN OPS-LANE-TLDR v11 deliverable checks verbatim report_file=plans/hq/lane_tldr/Execute/20261216-2125.md lane=Execute (see check output)
+RUN commit TLDR+session log via gh_batch one commit force=False, read back at remote head byte-identical
