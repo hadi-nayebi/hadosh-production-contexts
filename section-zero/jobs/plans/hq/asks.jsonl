@@ -2415,3 +2415,7 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T15:40:08Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T15:40:09Z"}
 {"ev": "add", "id": "A-349", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side DONE/REJECTED path outside jobs.py review(); name any plain-state verdict use", "evidence": "LIFECYCLE_GAPS row 23; census 15/15 REJECTED stamped by convention; GAPS-1036 gate selftest 400/400", "concept": "C112", "ts": "2026-12-17T15:40:38Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T15:41:36Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T15:41:36Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T15:41:51Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T15:41:51Z"}
