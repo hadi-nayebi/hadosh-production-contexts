@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "TLDR-1753b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1753 asks pass2 restamp",
+  "enqueued_at": 1797548521.6948206
+ },
+ {
+  "job_id": "ENG-critique-18020121",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-PANEL-IMAGE-U4S1P4-noema-CAL",
+  "enqueued_at": 1797548522.1057093
+ },
+ {
+  "job_id": "SWEEP-1803",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-1800__context__1800.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -204,6 +204,13 @@ history:
 - 2026-12-17T04:37:09+00:00 PENDING->HELD waiting PDF-SEG-DRAFT-U4S1-noema-CAL,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P4.txt,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P4.prompt.txt
 - '2026-12-17T21:02:51+00:00 HELD->PENDING released W3 C173 calibration: producer PDF-SEG-DRAFT-U4S1-noema-CAL DONE v18 + sources in fresh git 8f8dfedb; critique owed before CLAIMABLE'
 held_count: 1
+critique:
+- pass: 1
+  by: Context
+  at: '2026-12-17T23:02:01+00:00'
+  verdict: flagged
+  note: Context1759 audit C3 paired ravi-CAL pins different inputs/STANDARDS sha, C9 v9<current v11, C46 draft.json/brief/prompt sources unpinned; objective cannot teach same-input until remint/repin at v11 both sides same pinned inputs (same flaw family A-491 P1)
+  side: ravi
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
