@@ -1,0 +1,10 @@
+session_id: exec2228-afc09727bc65
+RUN sync.py exit 0 head ba4716728eb30d9cea5ab650cf54f39ec9122d88 fetch 67 sparse_skip 8799 sync-set five present
+DECIDE fresh OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v13 over body v10/v9; Execute=builder max_claimed 1
+RUN lane_wake.py --lane Execute --worker Execute-2228 --side noema --claim exit 0 cross-review fallback PDF-PANEL-IMAGE-u4p2-P2-ravi-R1, no claimable builder work
+DECIDE resp debt one (2223 only; 2207+2219 resps landed) escalation-only, pick not blocked
+RUN materialize.py exit 0 fetched 6 deliverable/ref files from remote tree
+RUN checks.py 5 deliverable checks verbatim exit 0 (seam 0.378 comp 0.735 halo 0.0303 provenance hq_note PASS)
+DECIDE visual D41 two axes pass: composition kept vs u4p2-P2-ref, balloon + [6, 2, 0] legible, no forbidden trait; partner noema R1 DONE
+SKIP stamp/claim/rebuild of ravi instance — responder stamps cross-review
+DECIDE picked none, TLDR-2228 queued commit, actions for Execute agent
