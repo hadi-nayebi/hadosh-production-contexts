@@ -90,10 +90,19 @@ HQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'hq', 'HQ.js
 
 
 def repair_missing_commas(t):
-    """HQ-CORRUPT-0416: return (text, n_inserted). If t parses, unchanged.
-    Else repeatedly insert a comma only where the JSON error sits exactly
-    on a `}` ... `{` message-object boundary (the cross-VM tail-splice
-    signature); any other corruption re-raises, nothing guessed."""
+    """HQ-CORRUPT-0416 + HQ-SPLICE-2022 (liaison 20:13, C194): return
+    (text, n_repairs). If t parses, unchanged. Else repeatedly repair
+    ONLY the cross-VM splice signatures at the exact JSON error position,
+    bounded, and the result must parse or the original error stands:
+      * missing comma: `}` ... `{` message boundary -> insert `,`
+      * stray root close: `}` `},` `{` -> drop the stray `}` (keep `,`)
+        (2026-12-16 HQ.json line 35017: a second spliced copy of the
+        mailbox followed the first; both copies' messages are KEPT --
+        mailbox dedupe is id+hash, never id alone, plans/AGENTS.md)
+      * stray array+root close: `}` `]` `},` `{` -> replace `]},` span
+        with `,` (same file, tail: last message sat after the closers)
+    Any other corruption (truncated file, garbage) re-raises, nothing
+    guessed, nothing dropped: the caller refuses and leaves HQ untouched."""
     try:
         json.loads(t)
         return t, 0
@@ -109,10 +118,30 @@ def repair_missing_commas(t):
             j = i - 1
             while j >= 0 and fixed[j] in ' \t\r\n':
                 j -= 1
-            if i >= len(fixed) or fixed[i] != '{' or j < 0 or fixed[j] != '}':
-                raise
-            fixed = fixed[:j + 1] + ',' + fixed[j + 1:]
-            n += 1
+            # missing comma between message objects
+            if i < len(fixed) and fixed[i] == '{' and j >= 0 and fixed[j] == '}':
+                fixed = fixed[:j + 1] + ',' + fixed[j + 1:]
+                n += 1
+                continue
+            # stray root close between message objects: `} }, {`
+            if (i < len(fixed) and fixed[i] == '}' and j >= 0 and fixed[j] == '}'
+                    and re.match(r'\}\s*,\s*\{', fixed[i:])):
+                fixed = fixed[:i] + fixed[i + 1:]
+                n += 1
+                continue
+            # stray array+root close (parser: Extra data at the comma):
+            # `} ] }, {` -> `}, {`
+            if i < len(fixed) and fixed[i] == ',' and re.match(r',\s*\{', fixed[i:]):
+                m = re.search(r'\]\s*\}\s*$', fixed[:i])
+                if m:
+                    k = m.start() - 1
+                    while k >= 0 and fixed[k] in ' \t\r\n':
+                        k -= 1
+                    if k >= 0 and fixed[k] == '}':
+                        fixed = fixed[:m.start()] + ',' + fixed[i + 1:]
+                        n += 1
+                        continue
+            raise
     json.loads(fixed)  # still broken: raise the real error
     return fixed, n
 
@@ -486,18 +515,27 @@ def restate_id(old_id, messages):
 def main(a, _before_write=None, _attempt=0, _delay_s=None, _sleep_fn=None, _restated=False):
     # flock serializes Ravi lanes on this VM; recheck inside still guards
     # writers that ignore the lock (Drive-side / hand-rolled).
-    if _attempt == 0:
-        with open(HQ + '.lock', 'w') as _lock:
-            fcntl.flock(_lock, fcntl.LOCK_EX)
-            return _main_locked(a, _before_write, _attempt, _delay_s, _sleep_fn, _restated)
-    return _main_locked(a, _before_write, _attempt, _delay_s, _sleep_fn, _restated)
+    try:
+        if _attempt == 0:
+            with open(HQ + '.lock', 'w') as _lock:
+                fcntl.flock(_lock, fcntl.LOCK_EX)
+                return _main_locked(a, _before_write, _attempt, _delay_s, _sleep_fn, _restated)
+        return _main_locked(a, _before_write, _attempt, _delay_s, _sleep_fn, _restated)
+    except json.JSONDecodeError as e:
+        # HQ-SPLICE-2022: unrepairable corruption (e.g. truncated HQ).
+        # Never guess, never silently drop: HQ bytes are untouched, the
+        # caller's message file still holds the pointer, exit 1 loud.
+        print(f'REFUSED corrupt HQ file {HQ}: {e.msg} at line {e.lineno} '
+              f'col {e.colno} (char {e.pos}); nothing written, HQ unchanged, '
+              f'pointer NOT landed -- repair/quarantine HQ, then rerun')
+        return 1
 
 
 def _main_locked(a, _before_write=None, _attempt=0, _delay_s=None, _sleep_fn=None, _restated=False):
     t, _repaired = repair_missing_commas(open(HQ, encoding='utf-8').read())
     if _repaired:
-        print(f'HQ-CORRUPT-0416 self-heal: inserted {_repaired} missing '
-              f'comma(s) between message objects; repair persists on write')
+        print(f'HQ-CORRUPT-0416/HQ-SPLICE-2022 self-heal: {_repaired} splice '
+              f'repair(s) between message objects; repair persists on write')
     spans, close = msg_spans(t)
     byid = {m[0]: m for m in spans}
     edits = []
@@ -917,6 +955,36 @@ if __name__ == '__main__':
                     raise AssertionError('garbage corruption must raise')
                 except json.JSONDecodeError:
                     pass
+                # 10b. HQ-SPLICE-2022 planted (liaison 20:13 real file):
+                # stray root close mid-messages + stray array+root close
+                # before the last message self-heal; EVERY message kept
+                # (duplicate ids preserved, dedupe is id+hash not id).
+                _spliced = ('{"messages": [\n'
+                            '{"id": "a-1", "body": "first copy"}\n'
+                            '},\n'
+                            '{"id": "a-1", "body": "second copy"}\n'
+                            ']\n  },\n'
+                            '{"id": "a-2", "body": "tail after closers"}\n'
+                            ' ]\n}\n')
+                open(HQ, 'w').write(_spliced)
+                try:
+                    json.load(open(HQ)); raise AssertionError('planted spliced file parsed')
+                except json.JSONDecodeError:
+                    pass
+                json.dump({'id': 'r-601', 'from': 'ravi', 're': 'a-2',
+                           'body': 'append after splice closers'}, open(_msgf, 'w'))
+                assert main(['append', _msgf], _delay_s=0,
+                            _sleep_fn=lambda _s: None) == 0, 'splice closers must self-heal'
+                assert _read_ids() == ['a-1', 'a-1', 'a-2', 'r-601'], _read_ids()
+                # 10c. HQ-SPLICE-2022 planted: truncated HQ is NOT guessed
+                # at and NOT silently dropped: exit 1, bytes unchanged.
+                _trunc = '{"messages": [{"id": "a-1", "body": "cut off mid-messa'
+                open(HQ, 'w').write(_trunc)
+                json.dump({'id': 'r-602', 'from': 'ravi', 're': 'a-1',
+                           'body': 'pointer that must not vanish'}, open(_msgf, 'w'))
+                assert main(['append', _msgf], _delay_s=0,
+                            _sleep_fn=lambda _s: None) == 1, 'truncated HQ must refuse exit 1'
+                assert open(HQ).read() == _trunc, 'truncated HQ bytes changed'
                 # 11. HQ-CORRUPT-0416 planted: two CONCURRENT append
                 # processes (separate interpreters, flock + atomic rename):
                 # both land, file stays valid, no temp litter.
@@ -953,6 +1021,6 @@ if __name__ == '__main__':
               '+ delayed-verify clobber-after-readback-restated-new-id/double-clobber-exit1/concurrent-pass (ESC-HQ-VERIFY-DELAY-0640) '
               '+ idless-base no-false-clobber/named-loss-caught (HQ-IDLESS-FALSE-CLOBBER-0030) '
               '+ new-idless-append refused-exit3-unchanged (HQ-ID-REQUIRED-0033) '
-              '+ missing-comma splice self-heals/garbage-raises + two-concurrent-processes both-land-valid (HQ-CORRUPT-0416)')
+              '+ missing-comma splice self-heals/garbage-raises + stray-closer splice self-heals keeping duplicates/truncated-refused-unchanged (HQ-SPLICE-2022) + two-concurrent-processes both-land-valid (HQ-CORRUPT-0416)')
         sys.exit(0)
     sys.exit(main(sys.argv[1:]))

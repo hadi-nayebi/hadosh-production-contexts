@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261216203248-2845b559
+20:33:48 step 1 RUN bash -c cat plans/hq/lane_tldr/Context/20261216-2026.md; echo ---RESP---; cat plans/hq/lane_tldr/Context/20261216-2026-resp.md
+20:33:48 step 1 EXIT 0 🎯 A-47 MINT · Mint a ravi-side Context-lane instance so Context lane stops idling · evidence lane_wake exit 4 at 2026, 5 own-side SUBMITTED SKIPPED awaiting oth
+20:33:48 step 2 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+20:33:50 step 2 EXIT 0 no output
+20:33:50 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+20:33:51 step 3 EXIT 0 seen
+20:33:51 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+20:33:51 step 4 EXIT 0 🔴 REPEATED A-58 LANE · Noema-side deliverable PNGs land in git but not in local polish tree, so cross-review checks cannot run verbatim at instance paths; revie
+20:33:51 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+20:33:51 step 5 EXIT 0 growth
+20:33:51 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2032 --side ravi --claim
+20:34:09 step 6 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED). Review instead (non-maker): ['ASSET-ADOPT-U7T-ravi-R8', 'PDF-PANEL-IMAGE-u4p2-P2-ravi-R1']
+20:34:46 DECIDE lane_wake exit 4 picked none; no new ask, A-47 already open for this exact fault, re-print it; lens growth: no new type can grow while ravi Context queue is empty
+20:34:46 step 7 RUN write TLDR 20261216-2032.md
+20:34:46 step 7 EXIT 0 TLDR written
+20:34:46 step 8 RUN TLDR shape check (bound lines, picked-none stamps, commit shape)
+20:34:46 step 8 EXIT 0 shape ok
+20:34:46 step 9 RUN python3 plans/context/jobcommit.py TLDR-2032 "Context 2032 picked none exit4" --files plans/hq/lane_tldr/Context/20261216-2032.md plans/hq/lane_tldr/Context/20261216-2032.session.log plans/hq/asks.jsonl --author ravi
+20:34:47 step 9 EXIT 0 jobcommit queued TLDR-2032
