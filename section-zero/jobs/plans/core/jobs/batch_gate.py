@@ -100,7 +100,7 @@ tree.json shape: {"entries": [{"path": ...}]} (queue sync shape), or
 {"tree": [...]} (GitHub), or a bare list. Without a tree, resp paths are
 refused outright (existence unproven = not create-only-safe).
 """
-import datetime as dt, json, re, sys
+import datetime as dt, hashlib, json, re, sys
 
 RESP_RX = re.compile(r"(^|/)job_types/_reviews/[^/]+-(noema|ravi)-resp\d+\.md$")
 # queueR152: alloc lock path is a pure function of lead+id; create-only like
@@ -583,7 +583,58 @@ def consumer_errs(paths, existing, contents):
                         f"deliverable check in this commit")
     return errs
 
-def validate(paths, existing=None, contents=None, existing_contents=None, now=None):
+# objquest28 rule 21: input-landed mirror (r-1330). Ravi's jobcommit
+# refuses/auto-adds when a CLAIMABLE instance pins an input that has not
+# landed (R8 race: instance landed 01:04Z, pinned REF 01:07Z, lane
+# claimed in between and BLOCKED on a phantom regression). Noema's
+# batch route had no such gate: planted CLAIMABLE instance pinning an
+# unlanded REF validated [] (objquest28). A CLAIMABLE instance in the
+# manifest may land only when every source pin is already landed at the
+# pinned blob (existing_shas from the push-time tree / remote map) or
+# rides this same manifest at the pinned blob. No auto-add here: the
+# manifest is explicit, so refuse naming the pin to add or repin.
+# Only the CLAIMABLE release moment is gated; later lifecycle edits
+# were gated when they were released.
+PIN_RX = re.compile(r"path:\s*[\"']?([^\s\"',}]+)[\"']?\s*,?\s*\n?\s*sha:\s*[\"']?([0-9a-f]{7,40})")
+def _pin_blob(text):
+    data = text.encode() if isinstance(text, str) else text
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+def pin_landed_errs(paths, existing, contents, existing_shas=None):
+    errs = []
+    for p in paths:
+        if not isinstance(p, str) or not INSTANCE_RX.search(p):
+            continue
+        text = (contents or {}).get(p)
+        if text is None:
+            continue  # duplicate-key check already refuses unproven
+        m = re.match(r"---\n(.*?)\n---", text, re.S)
+        fm = m.group(1) if m else ""
+        if not re.search(r"^lifecycle:\s*CLAIMABLE\b", fm, re.M):
+            continue
+        src = re.search(r"^source:\s*\n((?:[ -].*\n?)*)", fm, re.M)
+        for path, sha in PIN_RX.findall(src.group(1) if src else ""):
+            if path.startswith("section-zero/"):
+                full = path
+            elif path.startswith("plans/"):
+                full = "section-zero/jobs/" + path
+            else:
+                full = "section-zero/jobs/plans/" + path
+            landed = (existing_shas or {}).get(full) or ""
+            if landed.startswith(sha):
+                continue
+            ride = (contents or {}).get(full)
+            if ride is not None and _pin_blob(ride).startswith(sha):
+                continue
+            if existing is None:
+                errs.append(f"CLAIMABLE pin landed unproven (no tree given, rule 21): {p} pins {path}@{sha[:12]}")
+            elif full in existing and existing_shas is None:
+                errs.append(f"CLAIMABLE pin blob unproven (tree paths without shas, rule 21): {p} pins {path}@{sha[:12]} -- gate must pass existing_shas")
+            else:
+                errs.append(f"CLAIMABLE instance pins unlanded input (rule 21): {p} pins {path}@{sha[:12]} (landed {landed[:12] or 'absent'}) -- land the pinned input in this manifest at the pinned blob, or repin")
+    return errs
+
+
+def validate(paths, existing=None, contents=None, existing_contents=None, now=None, existing_shas=None):
     errs = []
     for p in paths:
         if not isinstance(p, str) or not p:
@@ -715,6 +766,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += expiry_errs(paths, existing, contents, now)
     errs += registry_errs(paths, existing, contents, existing_contents)
     errs += consumer_errs(paths, existing, contents)
+    errs += pin_landed_errs(paths, existing, contents, existing_shas)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -992,7 +1044,20 @@ def selftest():
     assert validate([chk, note20], {"section-zero/other.md"}, {chk: "x", note20: "found: newthing_check.py\ndid: plans/core/jobs/newthing_check.py\n"}); ok += 1  # note prose is not a consumer
     assert validate([chk], {chk}, {chk: "x"}) == []; ok += 1                      # existing checker edit exempt
     assert validate([chk], None, {chk: "x"}); ok += 1                             # no tree unproven refused
-    print(f"batch_gate selftest {ok}/140 PASS"); return 0
+    # objquest28 rule 21 input-landed plants
+    _ref = "section-zero/jobs/plans/context/units/u7/REF.md"
+    _refb = _pin_blob("REF body\n")
+    def _inst(lc, sha):
+        return f"---\ninstance_id: X-R8\nlifecycle: {lc}\nsource:\n- path: plans/context/units/u7/REF.md\n  sha: {sha}\n---\nbody\n"
+    _ip = "section-zero/jobs/plans/job_instances/X-R8.md"
+    assert validate([_ip], {"section-zero/other.md"}, {_ip: _inst("CLAIMABLE", _refb)}, existing_shas={}); ok += 1  # unlanded pin refused (R8 shape)
+    assert validate([_ip], {_ref}, {_ip: _inst("CLAIMABLE", _refb)}, existing_shas={_ref: _refb}) == []; ok += 1  # landed pin ok
+    assert validate([_ip, _ref], set(), {_ip: _inst("CLAIMABLE", _refb), _ref: "REF body\n"}, existing_shas={}) == []; ok += 1  # pin rides same manifest ok
+    assert validate([_ip, _ref], set(), {_ip: _inst("CLAIMABLE", _refb), _ref: "other\n"}, existing_shas={}); ok += 1  # riding blob differs refused
+    assert validate([_ip], {_ref}, {_ip: _inst("CLAIMABLE", _refb)}); ok += 1  # tree paths without shas unproven refused
+    assert validate([_ip], None, {_ip: _inst("CLAIMABLE", _refb)}); ok += 1  # no tree unproven refused
+    assert validate([_ip], set(), {_ip: _inst("SUBMITTED", "5cc9e14b35ba")}, existing_shas={}) == []; ok += 1  # only CLAIMABLE gated
+    print(f"batch_gate selftest {ok}/147 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()

@@ -380,3 +380,24 @@ stamp + backfill (r-1319), board regen, kill-scan --side, explainer
 in git (r-1325), honest review-agreement measure (r-1326/r-1327);
 roast FRESH mint owed ravi-reviewer empty, genesis OPS-CONDENSE
 mint-or-park still owed, orch_wake side-less interim.
+
+## Drop 28 — 2026-12-16 21:32 EST (objquest28)
+Input-landed mirror closed (rule 21): Ravi's jobcommit guard (r-1330)
+refused/auto-added a CLAIMABLE instance pinning an unlanded input,
+but Noema's batch route validated the planted R8 shape [] — the race
+was symmetric, the gate was not. batch_gate pin_landed_errs now
+refuses a CLAIMABLE manifest instance whose source pins are neither
+landed at the pinned blob (push-time tree shas) nor riding the same
+manifest at that blob; mirror_check REQUIRED rules 15-21, jobcommit
+wires bg.pin_landed_errs, gh_batch mirror passes tree shas. Census
+PIPELINE gen 02:03Z: instances 497, DONE 421, CLAIMABLE 1,
+SUBMITTED 2, IN_REVIEW 4, HELD 28, BLOCKED 2; stars 39, graduated
+7/101. Production caught up except ASSET-PLAN red (0 production
+instances, no hold); cross-review queue is the wall.
+Ravi supervision 18/25 stands (sequence 4, allocation 3, mint-ahead 3,
+gate closure 4, contract freshness 4): credit D57 view accepted +
+DESIGN_LOG updated (r-1335), ledger-reactivation fix launched not
+hand-deleted, honest lane-ownership roast accepted (r-1334);
+roast cross-review 15 queued oldest 138m, deviation 252 with 9
+regressions (r-1336), ASSET-PLAN production red, genesis
+OPS-CONDENSE mint-or-park now owed Ravi side (r-1334).

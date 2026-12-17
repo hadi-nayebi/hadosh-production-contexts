@@ -1336,6 +1336,10 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
     # must land with an executable consumer naming it in the same
     # commit set (queueR323; mirror_check REQUIRED named this route
     # hole live until objquest27 wired it).
+    # 21 input-landed: a CLAIMABLE instance's source pins must be
+    # landed at the pinned blob or ride the same commit set (r-1330
+    # guard, mirrored objquest28; this route also auto-adds unlanded
+    # text pins in unlanded_pin_errors, the shared check refuses).
     mirror_errs = []
     if bg is not None:
         _singleton_rels = {k[len('plans/'):] for k in bg.SINGLETONS}
@@ -1346,10 +1350,11 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
                 and r not in ('context/jobcommit.py', 'core/jobs/batch_gate.py')]
         _registries = [r for r in rels if bg.REGISTRY_RX.search(PRE + r)]
         _checkers = [r for r in rels if bg.CHECKER_RX.search(PRE + r)]
+        _instances = [r for r in rels if bg.INSTANCE_RX.search(PRE + r)]
         _consumer_cands = [r for r in rels if r.endswith('.py')
                            or (r.startswith('job_types/') and r.endswith('.md'))]
         _cmap = {}
-        for r in _locks + _noema_notes + _pys + _registries + _consumer_cands:
+        for r in _locks + _noema_notes + _pys + _registries + _consumer_cands + _instances:
             _c = _content(r)
             if _c is not None:
                 _cmap[PRE + r] = _c
@@ -1381,6 +1386,10 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
             # so an unprovable new-vs-existing checker refuses (rule 20
             # unproven) instead of silently landing unwired (TLDR-2056c).
             mirror_errs += bg.consumer_errs(manifest, _existing() or None, _cmap)
+        if _instances:
+            _existing()
+            mirror_errs += bg.pin_landed_errs(manifest, set(existing), _cmap,
+                                              existing if isinstance(existing, dict) else (_remote_map_cache[0] or {}))
         mirror_errs = [e.replace(PRE, 'plans/') for e in mirror_errs]
     if not any(_INBOX_GATE_RX.match(r) or _LANE_RESP_GATE_RX.match(r)
                or r == 'hq/HQ.json' for r in rels):
@@ -1610,6 +1619,21 @@ def test_inbox_batch_gate():
     case('rule20: empty tree unproven refused (TLDR-2056c)', any(
         'rule 20' in e and 'unproven' in e for e in inbox_batch_gate_errors(
             [_chk], set(), [], {_chk: '# checker\n'})))
+    # Rule 21 mirror (objquest28): input-landed plants. existing as a
+    # dict is the remote-map shape (path -> landed blob sha).
+    _ref21 = 'context/units/u7/REF.md'
+    _refb21 = blob_sha(b'REF body\n')
+    _inst21 = ('---\ninstance_id: X-R8\nlifecycle: CLAIMABLE\nsource:\n'
+               '- path: plans/context/units/u7/REF.md\n  sha: ' + _refb21 + '\n---\nbody\n')
+    case('rule21: CLAIMABLE pinning unlanded input refused', any(
+        'rule 21' in e for e in inbox_batch_gate_errors(
+            ['job_instances/X-R8.md'], {}, [], {'job_instances/X-R8.md': _inst21})))
+    case('rule21: landed pin ok', inbox_batch_gate_errors(
+        ['job_instances/X-R8.md'], {PRE + _ref21: _refb21}, [],
+        {'job_instances/X-R8.md': _inst21}) == [])
+    case('rule21: pin rides same commit ok', inbox_batch_gate_errors(
+        ['job_instances/X-R8.md', _ref21], {}, [],
+        {'job_instances/X-R8.md': _inst21, _ref21: 'REF body\n'}) == [])
     case('non-numeric note exempt',
          inbox_batch_gate_errors(['hq/inbox_ravi/r-git-123.md'], set(), []) == [])
     resp = 'hq/lane_tldr/Context/20261216-9999-resp.md'
