@@ -1,0 +1,99 @@
+[
+ {
+  "job_id": "MAIN-2125n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1337.lock",
+   "hq/inbox_ravi/r-1337.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1337 A-40 overwrite root cause",
+  "enqueued_at": 1797474446.4067252
+ },
+ {
+  "job_id": "MAIN-2128n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1338.lock",
+   "hq/inbox_ravi/r-1338.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1338 double-review lock landed",
+  "enqueued_at": 1797474487.1915495
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2013-N-2311",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71585.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-16 21:58 EST",
+  "enqueued_at": 1797474516.7717295
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1943-N-2308",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71632.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-16 21:58 EST",
+  "enqueued_at": 1797474518.4142444
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1913-N-2299",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71679.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-16 21:58 EST",
+  "enqueued_at": 1797474520.0260909
+ },
+ {
+  "job_id": "SYNC-MERGE-2129",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]
