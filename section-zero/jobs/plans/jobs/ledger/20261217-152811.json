@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "ENGFIX-1526a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1964.lock",
+   "hq/inbox_ravi/r-1964.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "picker: cross-role test rounds no longer buried by production (role_fallback_tests), chain_makers lane excluded from fallback, --top/pick_all use pickable_state; jobs.read CSafeLoader (picker 88s->3.1s); note r-1964 to Noema",
+  "enqueued_at": 1797539212.4837844
+ },
+ {
+  "job_id": "TLDR-1513",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1512-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1512-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1512 accept",
+  "enqueued_at": 1797539235.665234
+ }
+]

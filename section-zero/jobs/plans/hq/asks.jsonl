@@ -2966,3 +2966,5 @@
 {"ev": "add", "id": "A-435", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Fix pdf_fresh_check blind registry scan crash: FileNotFoundError when an instance file is deleted between listdir and open during sync; retry passed", "evidence": "TestB 1512 blind exit1 FileNotFound plans/job_instances/UNIT-PDF-U10-noema-R5.md at pdf_fresh_check.py:329; file absent on recheck; blind retry PASS", "concept": "C319", "ts": "2026-12-17T20:25:07Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T20:25:41Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T20:25:41Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T20:28:03Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T20:28:03Z"}
