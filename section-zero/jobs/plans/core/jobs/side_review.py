@@ -42,14 +42,27 @@ import jobs
 
 SIDES = ("ravi", "noema")
 
+def _norm(v):
+    return v.strip().lower() if isinstance(v, str) else ""
+
+def _kind(fm):
+    return _norm(fm.get("run_kind")) or "test"
+
+def _lc(fm):
+    return _norm(fm.get("lifecycle")).upper()
+
+def _dict(v):
+    return v if isinstance(v, dict) else {}
+
 def inst_side(fm):
-    s = (fm.get("side") or "").lower()
+    s = _norm(fm.get("side"))
     if s in SIDES or s == "pool": return s
-    m = re.search(r"-(ravi|noema)(-|$)", fm.get("instance_id", ""))
+    iid = fm.get("instance_id")
+    m = re.search(r"-(ravi|noema)(-|$)", iid) if isinstance(iid, str) else None
     return m.group(1) if m else ""
 
 def by_side(by):
-    t = (by or "").split("-")[0].lower()
+    t = _norm(by).split("-")[0] if _norm(by) else ""
     return t if t in SIDES else ""
 
 def is_cross(fm, by):
@@ -60,14 +73,26 @@ def is_cross(fm, by):
 
 def stamp(iid, by, verdict, evidence):
     p = jobs.inst_path(iid); fm, body = jobs.read(p)
-    if (fm.get("run_kind") or "test") == "production":
+    by = by.strip() if isinstance(by, str) else ""
+    verdict = _norm(verdict)
+    if verdict not in ("yes", "no"):
+        raise SystemExit(f"side-review {iid} refused: verdict {verdict!r} (yes|no only — a garbage verdict is not a yes)")
+    if not by:
+        raise SystemExit(f"side-review {iid} refused: --by must name the reviewing lane agent")
+    if _kind(fm) == "production":
         raise SystemExit(f"side-review {iid} refused: production instance — seal with jobs.py review (RESPOND step 5)")
-    if fm.get("lifecycle") not in ("SUBMITTED", "SEALED"):
+    if _kind(fm) != "test":
+        raise SystemExit(f"side-review {iid} refused: run_kind {fm.get('run_kind')!r} unreadable — refusing, not guessing test")
+    if _lc(fm) not in ("SUBMITTED", "SEALED"):
         raise SystemExit(f"side-review {iid} refused: lifecycle {fm.get('lifecycle')} (only SUBMITTED/SEALED runs are side-reviewed)")
-    if by == fm.get("claimed_by"):
+    if _norm(by) == _norm(fm.get("claimed_by")) and _norm(by):
         raise SystemExit("reviewer is the maker")
-    if not evidence or len(evidence.strip()) < 10:
+    if is_cross(fm, by):
+        raise SystemExit(f"side-review {iid} refused: {by} is the OTHER side — that stamp is the cross-review (jobs.py review), not a side_review")
+    if not isinstance(evidence, str) or len(evidence.strip()) < 10:
         raise SystemExit("side-review needs --evidence naming what was checked")
+    if not isinstance(fm.get("side_reviews", []), list):
+        raise SystemExit(f"side-review {iid} refused: side_reviews is not a list — repair the instance, do not overwrite its trail")
     if verdict == "no":
         return jobs.review(iid, by, "no", evidence) or "REJECTED"
     t = jobs.iso(jobs.now())
@@ -79,11 +104,16 @@ def stamp(iid, by, verdict, evidence):
 
 def revert(iid, reason):
     p = jobs.inst_path(iid); fm, body = jobs.read(p)
-    rv = fm.get("review") or {}
-    if (fm.get("run_kind") or "test") != "test":
+    rv = fm.get("review")
+    if _kind(fm) != "test":
         raise SystemExit(f"revert {iid} refused: not a test instance")
-    if fm.get("lifecycle") != "DONE" or not rv:
+    if _lc(fm) != "DONE" or not isinstance(rv, dict) or not rv:
         raise SystemExit(f"revert {iid} refused: not DONE with a review")
+    if _norm(rv.get("verdict")) != "yes" or not _norm(rv.get("by")):
+        raise SystemExit(f"revert {iid} refused: review verdict/by unreadable or not yes — a rejected run is not side-reviewed waiting cross-review")
+    for k in ("side_reviews", "reverted_reviews", "history"):
+        if not isinstance(fm.get(k, []), list):
+            raise SystemExit(f"revert {iid} refused: {k} is not a list — repair the instance, do not overwrite its trail")
     if is_cross(fm, rv.get("by")):
         raise SystemExit(f"revert {iid} refused: its review by {rv.get('by')} IS the cross-review")
     t = jobs.iso(jobs.now())
@@ -96,30 +126,41 @@ def revert(iid, reason):
     jobs.write(p, fm, body)
     return f"{iid} reverted to IN_REVIEW; own-side review kept as side_review"
 
+def _unfenced(text):
+    return re.sub(r"```.*?```", "", text, flags=re.S)
+
+def _field_values(text, name):
+    return [m.group(1) for m in re.finditer(
+        r"^\s*(?:\*\*)?" + name + r"\s*:\s*(?:\*\*)?\s*(.+?)\s*$",
+        _unfenced(text), re.M | re.I)]
+
 def picked_ids(text):
-    m = re.search(r"^picked: (.+)$", text, re.M)
-    if not m: return []
-    ids = re.findall(r"[A-Z][A-Z0-9-]*-(?:ravi|noema|pool)[A-Za-z0-9-]*", m.group(1))
+    ids = []
+    for v in _field_values(text, "picked"):
+        ids += re.findall(r"[A-Z][A-Z0-9-]*-(?:ravi|noema|pool)[A-Za-z0-9-]*", v, re.I)
     return [i for i in dict.fromkeys(ids) if os.path.exists(jobs.inst_path(i))]
 
 def check(tldr_file, resp_file):
     resp = open(resp_file).read(); tldr = open(tldr_file).read()
-    d = re.search(r"^decision: (.+)$", resp, re.M)
-    if not d or d.group(1).strip() != "accept": return []
+    if not any(_norm(v) == "accept" for v in _field_values(resp, "decision")): return []
     lane = os.path.basename(os.path.dirname(os.path.abspath(tldr_file)))
     errs = []
     for iid in picked_ids(tldr):
         fm, _ = jobs.read(jobs.inst_path(iid))
-        lc = fm.get("lifecycle")
-        if (fm.get("run_kind") or "test") == "production":
-            if lc != "DONE": errs.append(f"{iid}: production accepted but lifecycle {lc} — seal with jobs.py review")
+        lc = _lc(fm)
+        if _kind(fm) == "production":
+            if lc != "DONE": errs.append(f"{iid}: production accepted but lifecycle {fm.get('lifecycle')} — seal with jobs.py review")
             continue
-        if lc == "DONE" and is_cross(fm, (fm.get("review") or {}).get("by")): continue
+        if _kind(fm) != "test":
+            errs.append(f"{iid}: run_kind {fm.get('run_kind')!r} unreadable on an accepted run — repair before certifying the resp")
+            continue
+        if lc == "DONE" and is_cross(fm, _dict(fm.get("review")).get("by")): continue
         if lc == "DONE":
-            errs.append(f"{iid}: test closed DONE by own-side review {(fm.get('review') or {}).get('by')} — use side_review.py stamp; revert it")
+            errs.append(f"{iid}: test closed DONE by own-side review {_dict(fm.get('review')).get('by')} — use side_review.py stamp; revert it")
             continue
-        sr = fm.get("side_review") or {}
-        if lc == "IN_REVIEW" and sr.get("verdict") == "yes" and lane.lower() in str(sr.get("by", "")).lower():
+        sr = _dict(fm.get("side_review"))
+        by_tokens = re.split(r"[^a-z0-9]+", _norm(sr.get("by")))
+        if lc == "IN_REVIEW" and _norm(sr.get("verdict")) == "yes" and lane.lower() in by_tokens:
             continue
         errs.append(f"{iid}: resp accepted the run but no side_review by {lane}-agent on the instance "
                     f"(python3 plans/core/jobs/side_review.py stamp {iid} --by {lane}-agent --verdict yes --evidence ...)")
@@ -128,9 +169,9 @@ def check(tldr_file, resp_file):
 def waiting():
     out = {"side_reviewed": [], "not_side_reviewed": []}
     for p, fm, _ in jobs.all_inst():
-        if fm.get("lifecycle") in ("SUBMITTED", "SEALED", "IN_REVIEW") and (fm.get("run_kind") or "test") == "test":
-            sr = (fm.get("side_review") or {}).get("verdict") == "yes"
-            out["side_reviewed" if (sr and fm["lifecycle"] == "IN_REVIEW") else "not_side_reviewed"].append(fm["instance_id"])
+        if _lc(fm) in ("SUBMITTED", "SEALED", "IN_REVIEW") and _kind(fm) == "test" and isinstance(fm.get("instance_id"), str):
+            sr = _norm(_dict(fm.get("side_review")).get("verdict")) == "yes"
+            out["side_reviewed" if (sr and _lc(fm) == "IN_REVIEW") else "not_side_reviewed"].append(fm["instance_id"])
     return out
 
 def selftest():
@@ -209,6 +250,37 @@ def selftest():
         mk("T-P4-pool-PROD", run_kind="production")
         try: jobs.review_claim("T-P4-pool-PROD", "Production-1913"); raise AssertionError("worker claim")
         except SystemExit: ok += 1  # lane worker never claims a review either
+        # evasion plants: case/garbage shapes must not certify a side review
+        mk("T-P5-ravi-PROD", run_kind="Production")
+        try: stamp("T-P5-ravi-PROD", "Context-agent", "yes", "reran checks ok"); raise AssertionError("prod-case")
+        except SystemExit: ok += 1  # production case variant still production
+        mk("T-P6-ravi-R1", run_kind="prod")
+        try: stamp("T-P6-ravi-R1", "Context-agent", "yes", "reran checks ok"); raise AssertionError("kind-garbage")
+        except SystemExit: ok += 1  # unreadable run_kind refuses, never guesses test
+        mk("T-M2-ravi-R1")
+        try: stamp("T-M2-ravi-R1", " context-1800 ", "yes", "reran checks ok"); raise AssertionError("maker-case")
+        except SystemExit: ok += 1  # maker case/pad variant is still the maker
+        mk("T-V2-ravi-R1")
+        try: stamp("T-V2-ravi-R1", "Context-agent", "maybe", "reran checks ok"); raise AssertionError("verdict-garbage")
+        except SystemExit: ok += 1  # garbage verdict is not a yes
+        mk("T-X2-ravi-R1")
+        try: stamp("T-X2-ravi-R1", "noema-Reviews-agent", "yes", "reran checks ok"); raise AssertionError("cross-stamp")
+        except SystemExit: ok += 1  # other side's stamp is cross-review, not side_review
+        mk("T-G2-ravi-R1")
+        open(tl, "w").write("picked: none\nPicked: T-G2-ravi-R1\n")
+        open(rs, "w").write("decision: blocked\n**decision:** Accept\n")
+        assert check(tl, rs); ok += 1  # duplicate/case/bold decision+picked shapes bind
+        mk("T-L2-ravi-R1", lifecycle="IN_REVIEW", side_review={"by": "NotContext-agent", "verdict": "yes"})
+        open(tl, "w").write("picked: T-L2-ravi-R1\n"); open(rs, "w").write("decision: accept\n")
+        assert check(tl, rs); ok += 1  # lane name as substring of another lane is not this lane
+        mk("T-W2-ravi-R1", lifecycle=" submitted ", run_kind="Test", side_review="yes")
+        w = waiting(); assert "T-W2-ravi-R1" in w["not_side_reviewed"]; ok += 1  # case variants counted, string side_review no crash
+        mk("T-N2-ravi-R1", lifecycle="DONE", review={"by": "Context-agent", "verdict": "no", "evidence": "e", "at": "t"})
+        try: revert("T-N2-ravi-R1", "x"); raise AssertionError("revert-no")
+        except SystemExit: ok += 1  # rejected review never reverts to waiting cross-review
+        mk("T-R2-ravi-R1", lifecycle="DONE", review="yes")
+        try: revert("T-R2-ravi-R1", "x"); raise AssertionError("revert-string")
+        except SystemExit: ok += 1  # string review refuses named, no crash
     finally:
         jobs.INST = old; shutil.rmtree(d, ignore_errors=True)
     print(f"side_review selftest {ok}/{ok} PASS"); return 0
@@ -230,7 +302,8 @@ def main():
     elif a.cmd == "claim": print(jobs.review_claim(a.instance, a.by))
     elif a.cmd == "revert": print(revert(a.instance, a.reason))
     elif a.cmd == "check":
-        e = check(a.tldr, a.resp)
+        try: e = check(a.tldr, a.resp)
+        except OSError as ex: sys.exit(f"side-review check refused: unreadable {ex.filename}: {ex.strerror}")
         for x in e: print("SIDE-REVIEW MISSING:", x)
         sys.exit(1 if e else 0)
     elif a.cmd == "spot-due":
