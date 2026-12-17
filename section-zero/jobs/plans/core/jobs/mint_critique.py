@@ -930,6 +930,28 @@ def audit(iid, fm, cache, tv):
                     any(not isinstance(_i, str) or not _i.strip() for _i in _v):
                 f.append(("C35", f"{_lst} {_v!r} is not a list of non-empty strings (empty list is honest)",
                           f"stamp {_lst} from the type, both copies"))
+    # C36 git_schema names the commit contract overrides (queueR424):
+    # TEMPLATE git_schema is read by commit_check.py in the commit
+    # queue, a type lists only keys it overrides ({} = default schema,
+    # git_schema_override accepted as alias) -- but audit never read
+    # it, so an open test round with git_schema missing, a string, a
+    # list, or an invented override key (cliam for claim) audited
+    # clean of any such check on pristine code, all shapes planted
+    # [c36-git-schema-blind]. A typo'd override key silently falls
+    # back to the default schema, so the round seals under a commit
+    # contract nobody chose. Sampled live PDF-FRESH-CHECK-U11-noema-R8
+    # and PDF-SEGMENT-U9-ravi-R6 carry git_schema: {}. Empty dict is
+    # honest; missing or malformed is not. Production exempt like
+    # C14/C16-C35.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        _gs = fm.get("git_schema", fm.get("git_schema_override"))
+        _gs_keys = {"claim", "blocked", "checkpoint", "submit", "review",
+                    "killed", "reactivate", "invalidate", "condense",
+                    "conditional", "merge_order", "inbox_file"}
+        if not isinstance(_gs, dict) or \
+                any(k not in _gs_keys for k in _gs):
+            f.append(("C36", f"git_schema {_gs!r} is not a dict of TEMPLATE override keys ({{}} = default schema)",
+                      "stamp git_schema overrides from the type, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1620,6 +1642,33 @@ def selftest():
         not _c35(dict(_shelf, filter_tags=[], skills_to_load=[])))
     chk("C35 production missing shelf/routing trio clean",
         not _c35({"run_kind": "production"}))
+    # C36 plants: git_schema override dict present (queueR424)
+    def _c36(mut):
+        return any(c == "C36" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, **dict(_pick), **dict(_io),
+                        **dict(_shelf), **mut),
+                   {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C36 empty git_schema clean", not _c36({"git_schema": {}}))
+    chk("C36 override git_schema clean",
+        not _c36({"git_schema": {"submit": {"commits": ["job_file"]}}}))
+    chk("C36 alias git_schema_override clean",
+        not _c36({"git_schema_override": {}}))
+    chk("C36 missing git_schema flagged", _c36({}))
+    chk("C36 string git_schema flagged", _c36({"git_schema": "default"}))
+    chk("C36 invented override key flagged",
+        _c36({"git_schema": {"cliam": {}}}))
+    chk("C36 production missing git_schema clean",
+        not _c36({"run_kind": "production"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
