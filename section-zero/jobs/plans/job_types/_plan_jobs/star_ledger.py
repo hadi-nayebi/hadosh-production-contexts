@@ -266,7 +266,15 @@ def parse_attempt(fm):
     # 'cross-review by X PASS' is NOT a review. Only the engine-written
     # `review` stamp (jobs.py review / _review_gate) counts toward a star.
     # The one legacy history-only instance (PDF-SEG-CONTEXT-U6S1-noema) was
-    # transcribed into a review stamp in the same commit.
+    # transcribed into a review stamp in the same commit. History reviews
+    # stay census-visible (queueR326, r-1332 census ask), never countable.
+    history_reviews = []
+    for h in hist:
+        m = re.match(r"^'?(\S+) cross-review by (\w+) (PASS|FAIL)", h)
+        if m:
+            history_reviews.append({'by': m.group(2).lower(),
+                                    'verdict': 'yes' if m.group(3) == 'PASS' else 'no',
+                                    'at': ts(m.group(1))})
     minted = None
     for h in hist:
         m = re.match(r"^'?(\S+) PLANNED->", h)
@@ -306,7 +314,7 @@ def parse_attempt(fm):
         'input': inp, 'own_minutes': own,
         'minted': minted, 'claimed': ts(fm.get('claimed_at')), 'done': done,
         'claimed_by': str(fm.get('claimed_by') or ''), 'skill_sha': str(fm.get('skill_sha') or ''),
-        'reviews': reviews,
+        'reviews': reviews, 'history_reviews': history_reviews,
         # MAIN-1950r: the side chat's own review (side_review.py stamp) — shown, never a star:
         # only an other-side review in `reviews` (review_ok) closes a round.
         'side_review': (lambda sr: {'by': str(sr.get('by')), 'verdict': str(sr.get('verdict', '')), 'at': ts(sr.get('at'))}
@@ -334,10 +342,19 @@ def confirmation_round(r):
     x, y = r['ravi'], r['noema']
     return (lane_pair_run(x) and lane_pair_run(y)
             and bool(x.get('skill_sha')) and x.get('skill_sha') == y.get('skill_sha'))
+REVIEW_BY = re.compile(r'^(ravi|noema)(-[a-z0-9]+)*$')
+REVIEW_VERDICTS = ('yes', 'no', 'pass', 'fail')
 def review_ok(a):
+    # A-76 by-vocabulary (r-1332): stamp `by` must name a lead or lead
+    # stream ('ravi', 'ravi-tldr2156') of the other side and verdict must
+    # be in yes/no/pass/fail; anything else is not a countable stamp.
     other = 'noema' if a['side'] == 'ravi' else 'ravi'
-    # a lead's stream name ('ravi-tldr2156') is that lead: compare the part before the first '-'
-    return any(r['by'].lower().split('-')[0].strip() == other and r['verdict'].lower() in ('yes', 'pass') for r in a['reviews'])
+    def valid(r):
+        by = r['by'].lower().strip()
+        return (bool(REVIEW_BY.match(by)) and by.split('-')[0] == other
+                and r['verdict'].lower().strip() in REVIEW_VERDICTS)
+    return any(valid(r) and r['verdict'].lower().strip() in ('yes', 'pass')
+               for r in a['reviews'])
 
 
 def review_at(a):
@@ -1128,7 +1145,18 @@ def selftest():
     check('binary blob git show decodes, no crash',
           'run_evidence: none' in out, True)
     fm = front_matter("---\ninstance_id: X-ravi\ntype_id: T\nhistory:\n- '2026-12-16T01:33:00+00:00 cross-review by Noema PASS: ok'\n---\n")
-    check('history-only cross-review NOT counted (C137 gated mark)', review_ok(parse_attempt(fm)), False)
+    _pa = parse_attempt(fm)
+    check('history-only cross-review NOT counted (C137 gated mark)', review_ok(_pa), False)
+    check('C137 history review kept for census', len(_pa['history_reviews']), 1)
+    for _by, _v, _want, _name in [
+            ('Noema', 'yes', True, 'engine stamp counts'),
+            ('noema-queueR326', 'pass', True, 'lead stream stamp counts'),
+            ('Noema', 'no', False, 'verdict-no never counts'),
+            ('Noema', 'maybe', False, 'verdict outside vocabulary refused'),
+            ('mallory', 'yes', False, 'by outside vocabulary refused'),
+            ('noemaoli', 'yes', False, 'by prefix lookalike refused')]:
+        fm = front_matter("---\ninstance_id: X-ravi-R1\ntype_id: T\nreview: {by: %s, verdict: '%s', at: '2026-12-16T23:00:00+00:00'}\n---\n" % (_by, _v))
+        check('A-76 ' + _name, review_ok(parse_attempt(fm)), _want)
     # MAIN-1950r: side chat's own review is shown, never counts as the cross-review
     fm = front_matter("---\ninstance_id: X-ravi-R1\ntype_id: T\nlifecycle: SUBMITTED\nside_review: {by: Context-agent, verdict: 'yes', at: '2026-12-16T23:00:00+00:00'}\n---\n")
     _pa = parse_attempt(fm)
