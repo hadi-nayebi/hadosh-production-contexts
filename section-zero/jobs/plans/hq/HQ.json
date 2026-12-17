@@ -35004,6 +35004,24 @@
    "resp": "plans/hq/lane_tldr/Reviews/20261216-2008-resp.md",
    "at": "2026-12-16 20:08 EST"
   },
-{"id": "learn-lane-20261216-2017-resp", "lane": "Learning", "tldr": "20261216-2017", "decision": "accept", "exit": "pass", "resp": "plans/hq/lane_tldr/Learning/20261216-2017-resp.md", "body": "Learning 2017 accept; resp plans/hq/lane_tldr/Learning/20261216-2017-resp.md", "at": "2026-12-16 20:21 EST"}
+  {
+   "id": "learn-lane-20261216-2017-resp",
+   "lane": "Learning",
+   "tldr": "20261216-2017",
+   "decision": "accept",
+   "exit": "pass",
+   "resp": "plans/hq/lane_tldr/Learning/20261216-2017-resp.md",
+   "body": "Learning 2017 accept; resp plans/hq/lane_tldr/Learning/20261216-2017-resp.md",
+   "at": "2026-12-16 20:21 EST"
+  },
+  {
+   "id": "rev-lane-20261216-2018-resp",
+   "lane": "Reviews",
+   "tldr": "20261216-2018",
+   "decision": "blocked",
+   "flow": "escalated owner",
+   "resp": "plans/hq/lane_tldr/Reviews/20261216-2018-resp.md",
+   "at": "2026-12-16 20:18 EST"
+  }
  ]
 }
