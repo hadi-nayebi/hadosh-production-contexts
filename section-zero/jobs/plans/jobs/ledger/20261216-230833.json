@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-2305",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261216-2305-resp.md",
+   "hq/lane_wakeup/Context/20261216-2305-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2305",
+  "enqueued_at": 1797480441.4679852
+ },
+ {
+  "job_id": "TLDR-2304a",
+  "author": "ravi",
+  "files": [
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/OPS-LANE-WAKEUP.fix.v13.lock",
+   "job_types/_reviews/OPS-LANE-WAKEUP-ravi-resp13.md",
+   "job_types/_writer/specs_ravi_ops-lane-wakeup_sprint2304a_fix_v14.json",
+   "job_types/ops/OPS-LANE-WAKEUP.md"
+  ],
+  "deletes": [],
+  "lines_added": 124,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "OPS-LANE-WAKEUP v14 owner-fix Noema r13-1 major L4xI3=12 first-line seal binds lane/tier/HHMM (legacy LANE TLDR accepted D61) + r13-2 major L3xI3=9 worker_session exactly one 8+ char id; r13-3 major L5xI2=10 rename debt staged D61 not in this bump",
+  "enqueued_at": 1797480480.7504084
+ },
+ {
+  "job_id": "SWEEP-2308",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1401.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

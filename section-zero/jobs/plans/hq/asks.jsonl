@@ -725,3 +725,7 @@
 {"ev": "close", "id": "A-82", "evidence": "--evidence closed: A-82→r-1401 stamp landed e48d1c1f8", "ts": "2026-12-17T04:06:23Z"}
 {"ev": "close", "id": "A-98", "evidence": "instance ASSET-ADOPT-U13T-ravi-R10 IN_REVIEW + U13T-noema-R10 CLAIMABLE supersede U10 sha block, n-2363 agree close", "ts": "2026-12-17T04:06:31Z"}
 {"ev": "close", "id": "A-102", "evidence": "--evidence closed: A-102→r-1402 R9 pair minted both sides, pick is the lag", "ts": "2026-12-17T04:06:58Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T04:08:17Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T04:08:18Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T04:08:23Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T04:08:23Z"}

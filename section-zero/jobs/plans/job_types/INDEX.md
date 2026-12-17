@@ -148,7 +148,7 @@ Later = parked DO LATER findings in `_later/<TYPE>.md`.
 | [OPS-SELF-MAINT](ops/OPS-SELF-MAINT.md) | Self maintenance of own instruction layer | Noema | Ravi | atomic | 9 | ops | none | 5 | accept (r7) | 2 |
 | [OPS-INFRA-REPAIR](ops/OPS-INFRA-REPAIR.md) | Infra repair of a named failing probe (provisioning is a dispatcher probe, not this type) | Noema | Ravi | atomic | 10 | ops | none | 4 | accept (r6) | 1 |
 | [OPS-CONDENSE](ops/OPS-CONDENSE.md) | Condense finished work into lessons, standards and type fixes | Ravi | Noema | atomic | 10 | ops | none | 8 | stale (r9) | 5 |
-| [OPS-LANE-WAKEUP](ops/OPS-LANE-WAKEUP.md) | Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions | Ravi | Noema | atomic | 6 | ops | none | 13 | stale (r12) | 0 |
+| [OPS-LANE-WAKEUP](ops/OPS-LANE-WAKEUP.md) | Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions | Ravi | Noema | atomic | 6 | ops | none | 14 | stale (r13) | 0 |
 | [OPS-LANE-RESPOND](ops/OPS-LANE-RESPOND.md) | Side-chat agent reviews every job its wakeup job did, acts, and communicates | Ravi | Noema | atomic | 10 | review | none | 14 | stale (r10) | 1 |
 
 ## system (2)
