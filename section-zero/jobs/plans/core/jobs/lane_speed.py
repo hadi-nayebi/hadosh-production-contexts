@@ -35,11 +35,17 @@ def parse_tldr(text):
 def tldr_rows(plans=PLANS):
     rows = []
     for lane in LANES:
-        for f in glob.glob(os.path.join(plans, "hq", "lane_tldr", lane, "*.md")) + glob.glob(os.path.join(plans, "hq", "lane_wakeup", lane, "*.md")):  # WAKEUP rename: legacy lane_tldr + new lane_wakeup (Hadi 22:19-22:22)
+        seen = set()
+        # WAKEUP rename: legacy lane_tldr + new lane_wakeup (Hadi 22:19-22:22);
+        # a migrated wake present in both dirs is one wake, not two.
+        for f in glob.glob(os.path.join(plans, "hq", "lane_wakeup", lane, "*.md")) + glob.glob(os.path.join(plans, "hq", "lane_tldr", lane, "*.md")):
             b = os.path.basename(f)
             m = re.match(r"^(\d{8})-(\d{4})\.md$", b)
-            if not m: continue
-            t = dt.datetime.strptime(m.group(1) + m.group(2), "%Y%m%d%H%M").replace(tzinfo=ET)
+            if not m or b in seen: continue
+            seen.add(b)
+            try: t = dt.datetime.strptime(m.group(1) + m.group(2), "%Y%m%d%H%M").replace(tzinfo=ET)
+            except ValueError: continue  # impossible date/time in the name: skip, never crash the report
+            if not os.path.isfile(f) or os.path.islink(f): continue
             r = parse_tldr(open(f, errors="replace").read())
             if r: rows.append(dict(lane=lane, t=t, **r))
     return rows
@@ -53,8 +59,10 @@ def instance_waits(plans=PLANS):
         txt = open(f, errors="replace").read()
         ev = {}
         for ts, a, b in HIST.findall(txt):
-            try: t = dt.datetime.fromisoformat(ts).astimezone(ET)
+            try: t = dt.datetime.fromisoformat(ts)
             except ValueError: continue
+            if t.tzinfo is None: continue  # naive stamp: never guess its timezone
+            t = t.astimezone(ET)
             ev.setdefault(b, t)                       # first time it entered each state
         prod = "PROD" in iid or re.search(r"^run_kind:\s*production", txt, re.M)
         rec = dict(iid=iid, prod=bool(prod))
@@ -119,6 +127,14 @@ def selftest():
         assert abs(w["A-ravi-R1"]["claim_wait"] - 6) < 1e-6 and abs(w["A-ravi-R1"]["review_wait"] - 12) < 1e-6; ok += 1
         assert w["B-ravi-PROD"]["prod"]; ok += 1
         cut = dt.datetime(2026, 12, 16, 3, 49, tzinfo=ET); since = dt.datetime(2026, 12, 15, 22, tzinfo=ET)
+        os.makedirs(os.path.join(d, "hq", "lane_wakeup", "Context"))
+        open(os.path.join(d, "hq/lane_wakeup/Context/20261216-0300.md"), "w").write("picked: A (T@v1)\nstamps: own 2.0 min\n")
+        open(os.path.join(d, "hq/lane_tldr/Context/20261340-9999.md"), "w").write("picked: A\n")
+        assert len(tldr_rows(d)) == 2; ok += 1  # migrated copy deduped; impossible date skipped, no crash
+        open(os.path.join(d, "job_instances/C-noema-R1.md"), "w").write(
+            "- 2026-12-16T08:00:00 PENDING->CLAIMABLE\n- 2026-12-16T08:06:00 CLAIMABLE->CLAIMED\n")
+        w2 = {x["iid"]: x for x in instance_waits(d)}
+        assert "claim_wait" not in w2["C-noema-R1"]; ok += 1  # naive stamps never timezone-guessed
         rep = report(rows, list(w.values()), cut, since)
         assert "before  wakes   1" in rep and "after   wakes   1" in rep and "picked-none 100%" in rep; ok += 1
     finally: shutil.rmtree(d)
