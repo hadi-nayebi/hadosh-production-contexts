@@ -1,0 +1,5 @@
+session_id: learning-2201-agent-91b4e7
+RUN memory search; fresh head 5f5591b9 materialized pair
+DECIDE accept: twenty-eighth empty wake, genesis mint-or-park to Noema main
+RUN team_post.py --from Learning --kind end-of-run --re 20261216-2201 exit 0
+RUN hq_append on fresh HQ; lane-pair/lesson/resp-bind checks before commit
