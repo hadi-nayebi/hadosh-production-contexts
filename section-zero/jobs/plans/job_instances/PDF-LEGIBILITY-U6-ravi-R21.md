@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U6-ravi-R21
 type_version: 16
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY star-farm round R21 unit-06 at type v16, ravi side: judge the RAISE10-raised unit-06 PDF plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf (sha256 defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a,
   made by PDF-RAISE10-U6-ravi-R5 DONE from PDF-ASSEMBLE-U6-ravi-REG3). Aspect: the raise rewrote captions/added beat footers — read every lettered panel again at the V43 pin (min_caption_px 9 normalised
@@ -158,8 +158,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-1511
 claimed_at: '2026-12-17T20:19:38+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T20:24:09+00:00'
+own_minutes: 4.5
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -254,10 +254,14 @@ critique:
 history:
 - 2026-12-17T18:34:31+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:19:38+00:00 CLAIMABLE->CLAIMED by Context-1511
+- 2026-12-17T20:24:09+00:00 CLAIMED->RUNNING
+- 2026-12-17T20:24:09+00:00 RUNNING->SUBMITTED output checklist 10/10 pass V43 caption_px 8.06 at 400 normalised 21.8 PatrickHand only renders 1-4 fail_count 0 checks 6/6
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-17T20:39:38+00:00'
+step_stamps_missing: true
+seal_output: checklist 10/10 pass V43 caption_px 8.06 at 400 normalised 21.8 PatrickHand only renders 1-4 fail_count 0 checks 6/6
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
