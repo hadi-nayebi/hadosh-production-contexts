@@ -1,0 +1,8 @@
+session_id: fwd0242-0f2bc02f1b274d8a8a4099bed02c9146
+RUN probe.py exit 0 head 34a53df95f04 then 0dd0d36a1b26, tree recursive, Forward tldr last landed 20261217-0144 pair, unclosed ancient 3
+RUN fetch1.py exit 0 fetched 7 files: OPS-LANE-TLDR v12, OPS-LANE-RESPOND v15, OPS-LANE-WAKEUP v15, lanes.noema.yaml Forward builder max_claimed 1, 0144 pair, R6-R instance CLAIMED Forward-0212 kill_at 2026-12-17T07:41:46+00:00
+RUN probe2.py exit 0 no 20261217-0212 paths at head, recent batches 02:45/02:49/02:53 EST without 0212 seal
+DECIDE picked none: own open claimed instance past kill_at + max_claimed 1, finish-own-first, claim nothing
+BLOCKED synced-code execution: execution-risk check on previous synced repo copy; API-only path per RESP-DEBT RULE, lane_wake picker not run
+SKIP new pick and any hand-edit of R6-R instance (seal queued TLDR-0212 may land; never merge stale seal blindly)
+DECIDE MINIMAL WAKEUP shape v15 picked-none coherence: checks 1/1, commit queued TLDR-0242, direct gh_batch commit + readback by worker
