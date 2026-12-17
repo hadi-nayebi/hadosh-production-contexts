@@ -1029,6 +1029,37 @@ def audit(iid, fm, cache, tv):
         if not isinstance(_mc, list) or any(not _mc_ok(_v) for _v in _mc):
             f.append(("C40", f"may_create_paths {_mc!r} is not a list of create-path strings (create boundary)",
                       "stamp may_create_paths as path strings, [] if no creates, both copies"))
+    # C41 lineage + deadline name where the round came from and when it
+    # is due (queueR426): TEMPLATE parent_instance is the composite
+    # parent, redo_of is set on -R/reactivated copies, deadline is the
+    # due stamp -- but audit never read any of them, so an open test
+    # round with all three missing, a list parent, a numeric or self
+    # redo_of, or a garbage/numeric deadline audited with identical
+    # findings on pristine code, all shapes planted
+    # [c41-lineage-deadline-blind]. A self redo_of loops the attempt
+    # trail; a deadline no clock can parse can never fire the
+    # claim-deadline star exclusion. Sampled live
+    # PDF-FRESH-CHECK-U11-noema-R8, PDF-LEGIBILITY-U6-noema-R10 and
+    # OPS-LANE-WAKEUP-ravi-R4 carry all three empty (honest: no
+    # parent, no redo, no deadline). Production exempt like
+    # C14/C16-C40.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        for _lin in ("parent_instance", "redo_of"):
+            _v = fm.get(_lin)
+            if not isinstance(_v, str) or _v.strip() == iid:
+                f.append(("C41", f"{_lin} {_v!r} is not an empty or other-instance id string (lineage)",
+                          "stamp parent_instance/redo_of as an instance id or empty, both copies"))
+        _dl = fm.get("deadline")
+        _dl_ok = isinstance(_dl, str) and not _dl.strip()
+        if isinstance(_dl, str) and _dl.strip():
+            try:
+                dt.datetime.fromisoformat(_dl.strip().replace("Z", "+00:00"))
+                _dl_ok = True
+            except ValueError:
+                _dl_ok = False
+        if not _dl_ok:
+            f.append(("C41", f"deadline {_dl!r} is not empty or an ISO timestamp (due stamp)",
+                      "stamp deadline as ISO or empty, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1869,6 +1900,47 @@ def selftest():
     chk("C40 dict without path flagged", _c40({"may_create_paths": [{}]}))
     chk("C40 production missing may_create_paths clean",
         not _c40({"run_kind": "production"}))
+    # C41 plants: lineage/deadline shapes present (queueR426)
+    def _c41(mut):
+        return any(c == "C41" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, git_schema={},
+                        scope={"video": "section-zero", "unit": "unit-06",
+                               "segment": "", "scene": "", "beat": ""},
+                        attempts=0, held_minutes=0, target_paths=[], may_create_paths=[],
+                        **dict(_pick), **dict(_io), **dict(_shelf), **mut),
+                   {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C41 honest lineage clean",
+        not _c41({"parent_instance": "", "redo_of": "", "deadline": ""}))
+    chk("C41 named lineage + ISO deadline clean",
+        not _c41({"parent_instance": "UNIT-PDF-U6-noema-R1",
+                  "redo_of": "PDF-FRESH-CHECK-U6-noema-R9",
+                  "deadline": "2026-12-20T00:00:00+00:00"}))
+    chk("C41 missing lineage flagged", _c41({}))
+    chk("C41 list parent flagged",
+        _c41({"parent_instance": ["UNIT-PDF-U6-noema-R1"],
+              "redo_of": "", "deadline": ""}))
+    chk("C41 numeric redo flagged",
+        _c41({"parent_instance": "", "redo_of": 9, "deadline": ""}))
+    chk("C41 self redo flagged",
+        _c41({"parent_instance": "",
+              "redo_of": "PDF-FRESH-CHECK-U6-noema-R10", "deadline": ""}))
+    chk("C41 garbage deadline flagged",
+        _c41({"parent_instance": "", "redo_of": "",
+              "deadline": "next friday-ish"}))
+    chk("C41 numeric deadline flagged",
+        _c41({"parent_instance": "", "redo_of": "", "deadline": 20261220}))
+    chk("C41 production missing lineage clean",
+        not _c41({"run_kind": "production"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
