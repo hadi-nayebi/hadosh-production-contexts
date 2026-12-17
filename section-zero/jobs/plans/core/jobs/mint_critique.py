@@ -808,6 +808,25 @@ def audit(iid, fm, cache, tv):
         elif _kind == "atomic" and _children:
             f.append(("C29", f"atomic round carries children {_children!r} (children are composite only)",
                       "clear children or stamp kind composite, both copies"))
+    # C30 owner + film_or_system name who runs it and what it credits
+    # (queueR418): TEMPLATE owner is lane (side chats) | main (lead
+    # workers) | adhoc and film_or_system is film | system (credit) --
+    # but audit never read either, so an open test round with both
+    # missing, an invented owner, or an invented film_or_system audited
+    # clean of any such check on pristine code, all three shapes
+    # planted [c30-owner-credit-blind]. A round whose owner is unnamed
+    # is claimable by nobody or everybody -- allocation by typo, the
+    # lane-pickup failure class -- and an unnamed credit axis lets a
+    # star claim film change for system work or the reverse. Sampled
+    # live PDF-FRESH-CHECK + PDF-SEGMENT carry owner lane,
+    # film_or_system film. Production exempt like C14/C16-C29.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        if str(fm.get("owner") or "").strip().lower() not in ("lane", "main", "adhoc"):
+            f.append(("C30", f"owner {fm.get('owner')!r} is not lane|main|adhoc (who may claim this round)",
+                      "stamp owner from the type, both copies"))
+        if str(fm.get("film_or_system") or "").strip().lower() not in ("film", "system"):
+            f.append(("C30", f"film_or_system {fm.get('film_or_system')!r} is not film|system (credit axis)",
+                      "stamp film_or_system from the type, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1346,6 +1365,28 @@ def selftest():
     chk("C29 invented kind flagged", _c29({"kind": "frame", "children": []}))
     chk("C29 production missing kind clean",
         not _c29({"run_kind": "production"}))
+    # C30 plants: owner + film_or_system enums present (queueR418)
+    def _c30(mut):
+        return any(c == "C30" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        **mut),
+                   {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C30 lane/film clean", not _c30({"owner": "lane", "film_or_system": "film"}))
+    chk("C30 main/system clean", not _c30({"owner": "main", "film_or_system": "system"}))
+    chk("C30 missing owner + credit flagged", _c30({}))
+    chk("C30 invented owner flagged",
+        _c30({"owner": "everyone", "film_or_system": "film"}))
+    chk("C30 invented credit flagged",
+        _c30({"owner": "lane", "film_or_system": "both"}))
+    chk("C30 production missing owner/credit clean",
+        not _c30({"run_kind": "production"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
