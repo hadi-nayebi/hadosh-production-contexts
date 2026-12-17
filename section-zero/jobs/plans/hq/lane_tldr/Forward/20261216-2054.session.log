@@ -1,0 +1,10 @@
+session_id: fwd2054-9c644eb10eff441e90cb6334c2e23281
+RUN sync muse/sz-jobs head af7a79f262e4fe1c42bb8c00b746e53609a07480 fetch 7 fetch_gate exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 lanes.noema.yaml Forward builder max_claimed 1
+RUN read previous Forward 20261216-2051 TLDR + resp, unclosed at head none
+RUN lane_wake.py --lane Forward --worker Forward-2054 --side noema --claim SZ_HEAD_SHA=af7a79f262e4fe1c42bb8c00b746e53609a07480 exit 4 CLAIM REFUSED ASSET-ADOPT-U7T-noema-R8 ledger 50m
+RUN verify ASSET-ADOPT-U7T-noema-R8 CLAIMABLE side noema claimed_by empty at head; sync set present
+RUN OPS-LANE-TLDR v11 deliverable check report_file plans/hq/lane_tldr/Forward/20261216-2054.md exit 0
+DECIDE picked none, do not bypass picker or hand-delete ledger
+DECIDE MINIMAL TLDR naming ledger/reactivate defect fourth wake
+SKIP minting, side:ravi, resp writing (worker layer only)
