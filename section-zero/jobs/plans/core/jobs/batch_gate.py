@@ -762,6 +762,99 @@ def resp_bind_errs(paths, existing, contents, existing_contents=None):
                                     f"or manifest (rule 22): {p}")
     return errs
 
+# watchdog0353 rules 23+24: role-claim + experience binding, mirrored
+# from Noema pusher (watchdog0348 role gate, watchdog0353 experience
+# gate; r-1585/r-1605, n-2422/n-2424). Role: Reviews lane claimed
+# builder-role PANEL-IMAGE twice and SEG-DRAFT-U7S1-noema-REG1
+# (Reviews-0208, KILLED at kill_at) while reviewer work sat CLAIMABLE;
+# new claim lane-role != instance role refused, Learning fallback and
+# seal of landed claim exempt. Experience: post-20261217-0300 accept
+# on a picked job without exactly one well-formed experience: line
+# refused (lesson_exit_check EXPERIENCE_FROM shape); existing resp
+# and pre-cutover exempt.
+EXPERIENCE_FROM="20261217-0300"
+LANE_ROLE={"Reviews":"reviewer","Execute":"builder","Forward":"builder"}
+def role_claim_errs(paths, existing, contents, existing_contents):
+    # watchdog0348: reviewer lane claimed builder PANEL job twice
+    # (Reviews-0238 killed, Reviews-0338 submitted) while reviewer-role
+    # LEGIBILITY-U8-noema-R10 sat CLAIMABLE. New claim whose lane role
+    # != instance role refused; Learning (condenser fallback) exempt;
+    # seal of an already-landed claim (same claimed_by) exempt.
+    errs=[]
+    for p in paths:
+        if not INSTANCE_RX.search(p): continue
+        text=(contents or {}).get(p)
+        if text is None: continue
+        role=re.search(r"(?m)^role:\s*(\w+)",text)
+        by=re.search(r"(?m)^claimed_by:\s*'?([A-Za-z]+)-",text)
+        if not role or not by: continue
+        lane_role=LANE_ROLE.get(by.group(1))
+        if not lane_role or lane_role==role.group(1): continue
+        old=(existing_contents or {}).get(p) or ""
+        if re.search(r"(?m)^claimed_by:\s*'?"+by.group(1)+r"-",old): continue
+        errs.append(f"role-claim mismatch: {by.group(1)} lane ({lane_role}) claims role:{role.group(1)} instance {p} -- route to {role.group(1)} lane")
+    return errs
+
+# watchdog0353 experience gate (r-1585, RESPOND v15 / lesson_exit_check
+# EXPERIENCE_FROM=20261217-0300): shared batch_gate and this pusher both
+# carried zero experience binding, so a post-cutover accept on a picked
+# job missing its experience: line landed (TestB 0323/0326/0335 shape).
+# Own RX covering lane_wakeup too: LANE_RESP_RX here is lane_tldr-only
+# (mirror lag vs shared batch_gate lane_(tldr|wakeup)) -- widening it
+# would suddenly bind RESP_KEYS/session-log rules to wakeup resps, a
+# separate change; this gate binds only the experience line.
+EXP_RESP_RX=re.compile(r"(^|/)hq/lane_(?:tldr|wakeup)/[^/]+/[^/]+-resp\.md$")
+EXPERIENCE_FROM="20261217-0300"
+
+def experience_errs(paths, existing, contents):
+    errs=[]
+    for p in paths:
+        if not LANE_RESP_RX.search(p): continue
+        if existing is not None and p in existing: continue
+        text=(contents or {}).get(p)
+        if text is None: continue
+        get=lambda k:[x[len(k)+2:] for x in text.splitlines() if x.startswith(k+": ")]
+        if (get("decision") or [""])[0]!="accept": continue
+        pk=get("picked"); m=re.search(r"\(([A-Z0-9-]+)@v\d+\)",pk[0]) if pk else None
+        if not m: continue
+        stem=(get("re") or [""])[0]
+        exps=get("experience")
+        if stem and stem<EXPERIENCE_FROM and not exps: continue
+        if len(exps)!=1:
+            errs.append(f"experience gate: accept on {m.group(1)} needs exactly one experience: line (none|upgrade|minor|later-feature | type: {m.group(1)} ...), got {len(exps)}: {p}"); continue
+        e=re.fullmatch(r"(none|upgrade|minor|later-feature) \| type: ([A-Z0-9-]+)(.*)",exps[0])
+        if not e:
+            errs.append(f"experience gate: shape refuses {exps[0]!r}: {p}"); continue
+        kind,typ,rest=e.group(1),e.group(2),e.group(3)
+        if typ!=m.group(1):
+            errs.append(f"experience gate: type {typ} != picked type {m.group(1)}: {p}")
+        if kind=="none":
+            fr=" ".join(get("findings routed"))
+            if re.search(r"\[L:(fm|body|check)\b",fr) or ("_later/"+typ+".md") in fr:
+                errs.append(f"experience gate: none but findings routed raise a finding on {typ}: {p}")
+        elif kind=="upgrade":
+            if not re.fullmatch(r" \| .{10,}? \| commit: \S{4,}",rest):
+                errs.append(f"experience gate: upgrade needs | <what changed> | commit: <JOBID or sha>: {p}")
+        else:
+            pm=re.fullmatch(r" \| (.{10,}?) \| L[x\u00d7]I=(\d{1,2}) \| parked: (\S+)",rest)
+            if not pm:
+                errs.append(f"experience gate: {kind} needs | <text> | L\u00d7I=<n> | parked: plans/job_types/_later/{typ}.md: {p}")
+            else:
+                n=int(pm.group(2))
+                if kind=="minor" and n>=9: errs.append(f"experience gate: minor L\u00d7I={n} >=9 must be upgrade: {p}")
+                if not re.fullmatch(r"(plans/)?job_types/_later/"+re.escape(typ)+r"\.md",pm.group(3)):
+                    errs.append(f"experience gate: parked path {pm.group(3)} is not job_types/_later/{typ}.md: {p}")
+                else:
+                    pool=set(existing or ())|set(paths)
+                    suffix="plans/job_types/_later/"+typ+".md"
+                    if existing is not None and not any(q.endswith(suffix) for q in pool):
+                        errs.append(f"experience gate: parked file {suffix} not in tree/manifest: {p}")
+                    ride=[(contents or {}).get(q) for q in paths if q.endswith(suffix)]
+                    if ride and ride[0] is not None:
+                        hit=any(pm.group(1) in line and (f"L\u00d7I={n}" in line or f"LxI={n}" in line) and (kind!="later-feature" or "feature" in line.lower()) for line in ride[0].splitlines())
+                        if not hit: errs.append(f"experience gate: {kind} text not verbatim+score in riding parked file: {p}")
+    return errs
+
 def validate(paths, existing=None, contents=None, existing_contents=None, now=None, existing_shas=None):
     errs = []
     for p in paths:
@@ -896,6 +989,8 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += consumer_errs(paths, existing, contents)
     errs += pin_landed_errs(paths, existing, contents, existing_shas)
     errs += resp_bind_errs(paths, existing, contents, existing_contents)
+    errs += role_claim_errs(paths, existing, contents, existing_contents)
+    errs += experience_errs(paths, existing, contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -988,7 +1083,7 @@ def selftest():
     assert validate([up], {twin}); ok += 1                     # uppercase twin refused (wake0223)
     lr = "section-zero/jobs/plans/hq/lane_tldr/Execute/20261216-0231-resp.md"
     lt = lr[: -len("-resp.md")] + ".md"
-    good_resp = "picked: X (T@v1)\ntldr_commit: queued TLDR-0231\nagent_session: s1\nsession_log: plans/hq/lane_tldr/Execute/20261216-0231.session.log\ndecision: accept\nflow: none\na1: done TLDR-0231\na2: routed Ravi-main A-102\n"
+    good_resp = "re: 20261216-0231\nexperience: none | type: T\npicked: X (T@v1)\ntldr_commit: queued TLDR-0231\nagent_session: s1\nsession_log: plans/hq/lane_tldr/Execute/20261216-0231.session.log\ndecision: accept\nflow: none\na1: done TLDR-0231\na2: routed Ravi-main A-102\n"
     good_tldr = "picked: X (T@v1)\ncommit: queued TLDR-0231\nactions:\n1. review\n2. route\n"
     llog = lr[: -len("-resp.md")] + "-resp.session.log"
     good_log = "session_id: s1\nRUN y exit 0\n"
@@ -1222,7 +1317,18 @@ def selftest():
     assert RB(good_resp.replace("routed Ravi-main A-102", "routed leads r-1386"),
               tree={"section-zero/jobs/plans/hq/inbox_ravi/r-1386-x.md"}) == []; ok += 1         # r-note in tree passes
     assert RB(good_resp.replace("routed Ravi-main A-102", "routed leads r-1386")); ok += 1       # r-note absent refused
-    print(f"batch_gate selftest {ok}/164 PASS"); return 0
+    # watchdog0353 rule23/24 plants
+    _ri="section-zero/jobs/plans/job_instances/PDF-SEG-DRAFT-U7S1-noema-REG1.md"
+    _rc=lambda role,by: "---\nrole: %s\nlifecycle: CLAIMED\nattempts: 0\nclaimed_by: %s\n---\n"%(role,by)
+    assert role_claim_errs([_ri],{_ri},{_ri:_rc("builder","Reviews-0208")},{_ri:_rc("builder","")}); ok+=1
+    assert role_claim_errs([_ri],{_ri},{_ri:_rc("builder","Execute-0353")},{_ri:_rc("builder","")})==[]; ok+=1
+    assert role_claim_errs([_ri],{_ri},{_ri:_rc("reviewer","Reviews-0353")},{_ri:_rc("reviewer","")})==[]; ok+=1
+    _er="section-zero/jobs/plans/hq/lane_wakeup/TestB/20261217-0323-resp.md"
+    _eb="re: 20261217-0323\npicked: OPS-LANE-WAKEUP-ravi-R1 (OPS-LANE-WAKEUP@v14) review\ndecision: accept\n"
+    assert experience_errs([_er],set(),{_er:_eb}); ok+=1
+    assert experience_errs([_er],set(),{_er:_eb+"experience: none | type: OPS-LANE-WAKEUP\n"})==[]; ok+=1
+    assert experience_errs([_er],set(),{_er:_eb.replace("20261217-0323","20261217-0130")})==[]; ok+=1
+    print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
