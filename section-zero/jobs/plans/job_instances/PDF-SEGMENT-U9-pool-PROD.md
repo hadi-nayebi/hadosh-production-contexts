@@ -97,7 +97,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U9-pool-PROD
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-SEGMENT v16 production reservoir unit-09: no production PDF-SEGMENT U9 instance, downstream runs on test PDF-SEGMENT-U9-ravi-R6/CONF DONE; production segmentation missing for unit-09 (test
   output accept_output false). Pool production, either side claims. Not C173-held (SEGMENT/CONTEXT production free).'
@@ -125,8 +125,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1459
+claimed_at: '2026-12-17T20:04:07+00:00'
 maker_run: ''
 held_since: '2026-12-17T18:03:47+00:00'
 held_minutes: 0
@@ -149,6 +149,11 @@ input_sha: 063ffa24051811962e7b52fc34d05364f394edfc
 held_count: 1
 history:
 - 2026-12-17T18:03:47+00:00 PLANNED->HELD minted
+- 2026-12-17T19:53:08+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T20:04:07+00:00 CLAIMABLE->CLAIMED by Context-1459
+kill_at: '2026-12-17T20:24:07+00:00'
+skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
+skill_sha: cb0499f58e8d86e1030337f4cad177b80a5e2ec4d7d60a2cf2ece1618efc55bd
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

@@ -1,0 +1,31 @@
+session_id: prod-worker-20261217-1453-a1
+14:55:01 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+14:55:04 step 1 EXIT 0 f39e5f4c9 batch 14:54:21: 3 jobs (+10 -4 lines, 4 files) 
+14:55:04 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+14:55:05 step 2 EXIT 0 seen 
+14:55:05 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+14:55:05 step 3 EXIT 0 🔴 REPEATED A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Production 1913 ASSET-ADOPT-U7T-ravi-R6 BLOCKED:
+14:55:05 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+14:55:05 step 4 EXIT 0 growth 
+14:55:51 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1453 --side ravi --run-kind production --claim
+14:57:00 step 5 EXIT 0 WARN unreadable instance plans/job_instances/PDF-LEGIBILITY-U12-noema-R21.md: mapping values are not allowed here WARN unreadable instance plans/job_instances/PDF-LEGIBILITY-U12-noema-R25.md: mapping values are not allowed here WARN unreadable instance plans/job_instances/PDF-LEGIBILITY-U12-ravi-R21
+14:58:37 step 6 RUN read history files + transcript + source sha verify
+14:59:49 step 6 EXIT 0 history+transcript read, source shas match pins, no existing pool segments
+14:59:49 DECIDE 5 segments S1 B066-B067 S2 B068-B068.1 S3 B071-B076 S4 B073-B075.1-B072 S5 B078-B079 transcript order, one panel per beat, boundary_reason each
+15:00:42 step 7 RUN write segments.json + submit.md (5 segments, 13 beats transcript order)
+15:00:43 step 7 EXIT 0 segments 5 panels 13 beats 13
+15:01:15 step 8 RUN python3 plans/core/jobs/pdf_segment_check.py plans/job_instances/PDF-SEGMENT-U7-pool-PROD/segments.json --transcript plans/context/units/unit-07/TRANSCRIPT_LOCKED.md --standards plans/context/STANDARDS.draft.json --note plans/job_instances/PDF-SEGMENT-U7-pool-PROD.files/submit.md --unit-from plans/context/compartments/unit-07.json
+15:01:15 step 8 EXIT 1 segment 2 (S3): boundary_reason criterion 'visual' not in place/time/subject/argument 
+15:01:15 step 9 RUN bash -c "test $(git hash-object plans/context/units/unit-07/TRANSCRIPT_LOCKED.md) = b7665d70ee2bad3d31558c253ffbe3f121569a40 && jq -e --arg s b7665d70ee2bad3d31558c253ffbe3f121569a40 '.transcript_sha == \$s' plans/job_instances/PDF-SEGMENT-U7-pool-PROD/segments.json"
+15:01:15 step 9 EXIT 0 true 
+15:01:15 step 10 RUN test -s plans/job_instances/PDF-SEGMENT-U7-pool-PROD.files/submit.md && python3 plans/core/jobs/asset_checks.py note plans/job_instances/PDF-SEGMENT-U7-pool-PROD.files/submit.md --instance PDF-SEGMENT-U7-pool-PROD --require unit,segments,transcript_sha,result --words result:3 --no-failed --exact-keys && python3 plans/core/jobs/asset_checks.py record-eq plans/job_instances/PDF-SEGMENT-U7-pool-PROD.files/submit.md --equal 'unit=unit-07;transcript_sha=b7665d70ee2bad3d31558c253ffbe3f121569a40'
+15:01:15 step 10 EXIT 0 OK note names PDF-SEGMENT-U7-pool-PROD with 4 keys OK 2 values equal 
+15:01:47 DECIDE check1 criterion visual refused, allowed place/time/subject/argument; S3 pull-back is place
+15:01:47 step 11 RUN sed criterion visual->place + rerun check1
+15:01:48 step 11 EXIT 0 check1 rerun
+15:02:16 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-SEGMENT-U7-pool-PROD --output plans/job_instances/PDF-SEGMENT-U7-pool-PROD/segments.json
+15:02:17 step 12 EXIT 0 ENG-COMMIT QUEUED ENG-seal-15021601 3 file(s) 2026-12-17 15:02:17 QUEUED ENG-seal-15021601 catalog/done (rowless): engine seal: PDF-SEGMENT-U7-pool-PROD, segments.j, submit (3 files, depth 5) PDF-SEGMENT-U7-pool-PROD PDF-SEGMENT v16 production reservoir unit-07: PDF-SEGMENT-U7-ravi-PROD/-R/-R-R all 
+15:03:27 step 13 RUN write TLDR 20261217-1453.md with open asks + lens
+15:03:27 step 13 EXIT 0 TLDR written
+15:04:02 step 14 RUN python3 plans/context/jobcommit.py TLDR-P1453 Production-1453 PDF-SEGMENT-U7-pool-PROD segments --files instance segments submit TLDR session-log --author ravi
+15:04:03 step 14 EXIT 0 2026-12-17 15:04:03 QUEUED TLDR-P1453 catalog/done (rowless): Production-1453 PDF-SEGMENT-U7-pool-PROD segments 5/13 checks 3/3 (5 files, depth 6) 
