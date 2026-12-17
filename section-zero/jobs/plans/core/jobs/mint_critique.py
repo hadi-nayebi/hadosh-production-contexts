@@ -569,6 +569,34 @@ def audit(iid, fm, cache, tv):
     if fm.get("run_kind") == "test" and str(lc or "").strip() not in KNOWN_LIFECYCLES:
         f.append(("C19", f"lifecycle {lc!r} is not a known state (round escapes audit sweep and picker)",
                   "restamp lifecycle to a known state both copies, or invalidate"))
+    # C20 version pin present, parseable and not from the future (queueR408):
+    # C9 compares type_version only when it parses to a positive int below
+    # current, and C12 embedded skew only when both parse positive, so an
+    # open test round with no type_version/version, a garbage/zero pin, or a
+    # pin ahead of the current type (v99 vs v12) audited [] clean — planted
+    # all five shapes on pristine code [c20-version-pin-blind]. Star rounds
+    # are version-bound (equal skill/version pairs), so an unbound or future
+    # pin cannot certify which type shape the round tests. TEMPLATE instance
+    # fields carry type_version filled at mint and the embedded type
+    # `version:` snapshot; production exempt like C14/C16-C19.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        def _pos_int(x):
+            if isinstance(x, bool):
+                return 0
+            try:
+                n = int(str(x).strip())
+            except Exception:
+                return 0
+            return n if n > 0 else 0
+        if not _pos_int(fm.get("type_version")):
+            f.append(("C20", f"type_version {fm.get('type_version')!r} is missing/not a positive version pin",
+                      "stamp type_version to the minted type version, both copies"))
+        elif cur and v > cur:
+            f.append(("C20", f"type_version v{v} is ahead of current {t} v{cur} (pin names a type shape that does not exist)",
+                      "remint at the current type version, both copies"))
+        if not _pos_int(fm.get("version")):
+            f.append(("C20", f"embedded version {fm.get('version')!r} is missing/not a positive version snapshot",
+                      "remint so the embedded snapshot carries the type version, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -930,6 +958,19 @@ def selftest():
             globals()["INST"] = _old_inst
     chk("C19 sweep catches typo lifecycle, skips DONE",
         _swept19 == {"PDF-FRESH-CHECK-U6-noema-R10", "PDF-FRESH-CHECK-U7-noema-R10"})
+    # C20 plants: version pin present/parseable/not future (queueR408)
+    def _c20(mut):
+        return any(c == "C20" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, **mut), {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C20 current pin + embedded clean", not _c20({}))
+    chk("C20 missing type_version flagged", _c20({"type_version": ""}))
+    chk("C20 garbage type_version flagged", _c20({"type_version": "v12"}))
+    chk("C20 zero type_version flagged", _c20({"type_version": 0, "version": 0}))
+    chk("C20 future type_version flagged", _c20({"type_version": 99, "version": 99}))
+    chk("C20 missing embedded version flagged", _c20({"version": ""}))
+    chk("C20 production missing pin clean",
+        not _c20({"run_kind": "production", "type_version": "", "version": ""}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
