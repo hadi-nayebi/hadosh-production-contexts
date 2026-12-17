@@ -84,7 +84,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R1
 type_version: 14
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R1 OPS-LANE-WAKEUP v14 (accept_output false): next real wake of Context runs as this test instance; report judged against git. Ready when the Context wakeup cron fires.'
 source:
@@ -141,6 +141,7 @@ history:
 - 2026-12-17T05:26:51+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 - '2026-12-17T05:57:05+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T05:25:11+00:00, age 32m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T08:26:22+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T05:42:50+00:00'
 seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R1.md
 side_review:
@@ -156,6 +157,14 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T05:25:11+00:00, age 32m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T05:57:05+00:00'
+reviewed_at: '2026-12-17T08:26:22+00:00'
+reviewed_by_fallback: testb after ?m deadline
+review_wait_minutes: 181.2
+review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 0/2 are known v14 check fault A-157 fixed in v15, report names it, byte-identical in fresh git
+  at: '2026-12-17T08:26:22+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

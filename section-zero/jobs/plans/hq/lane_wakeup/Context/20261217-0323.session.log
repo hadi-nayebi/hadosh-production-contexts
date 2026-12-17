@@ -1,0 +1,22 @@
+session_id: cd57e3ba-1cf1-43c6-abf5-cec282ccb20f
+03:23:29 step 1 RUN cat plans/hq/lane_wakeup/Context/20261217-0320.md plans/hq/lane_wakeup/Context/20261217-0320-resp.md
+03:23:29 step 1 EXIT 0 previous wake paired
+03:23:33 step 2 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+03:23:36 step 2 EXIT 0 fetch
+03:23:41 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+03:23:42 step 3 EXIT 0 asks seen/open/lens captured
+03:23:48 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0323 --side ravi --claim
+03:24:57 step 4 EXIT 5 lane_wake
+03:25:00 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-ASSEMBLE-U13-noema-REG5
+03:25:01 step 5 EXIT 0 mint_critique audit
+03:25:05 step 6 RUN read instance front matter + partner + source existence
+03:25:05 step 6 EXIT 0 instance read
+03:25:18 step 7 RUN verify 12 source blob shas vs FETCH_HEAD + partner source equality
+03:25:19 step 7 EXIT 0 source blob verify
+03:25:25 step 8 RUN python3 plans/core/jobs/jobs.py critique PDF-ASSEMBLE-U13-noema-REG5 --pass 2 --by Context --side ravi --verdict clean
+03:25:26 step 8 EXIT 0 critique recorded
+03:25:38 DECIDE critique clean: audit p2 clean, 12/12 source blobs match, partner identical; picked none exit5
+03:25:38 step 9 RUN write TLDR 20261217-0323.md with asks appended
+03:25:38 step 9 EXIT 0 TLDR written
+03:25:43 step 10 RUN python3 plans/context/jobcommit.py TLDR-0323 Context wakeup picked none critique clean --files TLDR sessionlog asks --author ravi
+03:25:45 step 10 EXIT 0 jobcommit TLDR-0323

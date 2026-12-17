@@ -1,0 +1,16 @@
+session_id: testb-0323-f9716900
+03:23:35 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; head plans/job_types/ops/OPS-LANE-WAKEUP.md
+03:23:35 step 1 EXIT 0 fresh head 5da290016 batch 03:22:39; OPS-LANE-WAKEUP v15 read; prev 0321 no resp yet
+03:23:35 DECIDE stamp 20261217-0323 worker TestB-0323, prev resp-debt noted not pick block v12
+03:23:39 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+03:23:40 step 2 EXIT 0 asks seen/open/lens captured to scratch
+03:23:47 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0323 --side ravi --claim
+03:24:57 step 3 EXIT 0 kill-scan undecided PDF-LEGIBILITY-U8-noema-R6-R: side=noema scanner side=ravi past kill_at 2026-12-17T07:41:46+00:00 — owner side kills its own (r-1294) kill-scan undecided PDF-SEG-DRAFT-U7S1-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-17T07:51:41+00:00 — owner side kills its 
+03:25:05 step 4 RUN inspect OPS-LANE-WAKEUP-ravi-R1 fm + deliverable checks verbatim + fresh-git sha compare
+03:25:08 step 4 EXIT 0 checks rerun, fresh-git compare done (see TLDR output)
+03:25:15 step 5 RUN rerun deliverable checks verbatim via yaml fm parse
+03:25:15 step 5 EXIT 0 deliverable checks rerun (exits in TLDR)
+03:25:32 step 6 RUN write TLDR 20261217-0323.md; jobcommit TLDR-B0323 --files TLDR session.log asks.jsonl --author ravi
+03:25:36 step 6 EXIT 35 TLDR written, jobcommit REFUSED: instance+deliverables not in --files
+03:26:00 step 7 RUN jobcommit TLDR-B0323 retry with instance+report deliverable in --files
+03:25:50 step 7 EXIT 0 jobcommit retry done
