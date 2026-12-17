@@ -258,6 +258,18 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
                (i.get('side','?') + '/' + (i.get('run_kind') or 'test')) for i in claimable).items())) + ")"
            + f"; awaiting review {len(submitted)} (side-chat reviewed, cross-review only: {len(in_review)}).",
            f"Catalog: {catalog_phrase(len(catalog), list(drafts))}; star denominator {5 * len(catalog)}.", ""]
+    # objquest85: Hadi 02:23 via r-1543 asked how many jobs lanes picked
+    # up and what stage we are at; board counted states scattered, no
+    # funnel. One line: queued reservoir -> claimable -> picked
+    # (CLAIMED+RUNNING) -> awaiting cross-review -> done, plus stars.
+    _queued = sum((queue or {}).values()) if hasattr(queue, "values") else 0
+    _picked = states.get("CLAIMED", 0) + states.get("RUNNING", 0)
+    _stars = sum(len((ledger.get(t) or {}).get("stars") or []) for t in catalog)
+    out.append(f"PICKUP FUNNEL: queued {_queued} -> claimable {len(claimable)} -> "
+               f"picked {_picked} -> awaiting-review {len(submitted)} -> "
+               f"done {states.get('DONE', 0)} | held {states.get('HELD', 0)} | "
+               f"stars {_stars}/{5 * len(catalog)}")
+    out.append("")
     # objquest79: cross-review is the star-farming constraint (awaiting 12,
     # oldest LEGIBILITY IN_REVIEW >90m at 2026-12-17 07:09Z) yet the board
     # only counted awaiting review; a 30m review-deadline breach was
@@ -1079,7 +1091,14 @@ def main(argv):
             ]}, open(os.path.join(td, "job_types", "_plan_jobs", "mint_queue.json"), "w"))
             _q83 = collect(plans=td)[4]
             assert dict(_q83) == {("FC", "ravi"): 1}, _q83  # 55 stale excluded, fresh kept
-        print("pipeline selftest 55/55 PASS"); return 0
+        # objquest85 plants: pickup funnel counts every stage once
+        _if = [{"type_id": "FC", "instance_id": f"FC-{n}", "lifecycle": lc, "side": "noema"}
+               for n, lc in enumerate(["CLAIMABLE", "CLAIMED", "RUNNING", "IN_REVIEW", "DONE", "HELD"])]
+        _sf = render(_if, {"FC": {"stars": [1, 2]}}, {"FC": {"group": "pdf"}},
+                     now="2026-12-17T07:33:00Z", queue={("FC", "noema"): 3})
+        assert "PICKUP FUNNEL: queued 3 -> claimable 1 -> picked 2 -> awaiting-review 1 -> done 1 | held 1 | stars 2/5" in _sf, _sf  # 56 funnel exact
+        assert "PICKUP FUNNEL: queued 0" in render([], {}, {}, now="2026-12-17T07:33:00Z"), "empty"  # 57 empty never crashes
+        print("pipeline selftest 57/57 PASS"); return 0
     _inst, _ledger, _catalog, _drafts, _queue, _holds = collect()
     _fresh, _why = ledger_freshness(PLANS, _inst)
     if not _fresh:
