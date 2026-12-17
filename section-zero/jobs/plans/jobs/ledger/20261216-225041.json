@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-2245a",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U9T-noema-R9.md",
+   "job_instances/ASSET-ADOPT-U9T-ravi-R9.md",
+   "job_types/_plan_jobs/mint_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 385,
+  "lines_removed": 248,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-109 unblock: mint ASSET-ADOPT R9 pair CLAIMABLE from mint_queue (ravi+noema prio1 v7); FRESH R6 + ASSET R10 left queued (FRESH cap-bound stars2+3inflight room0); noema registry pin repinned to landed blob per gate",
+  "enqueued_at": 1797479423.0941737
+ },
+ {
+  "job_id": "CLAIM-TestB-2249",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U9T-ravi-R9.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-ADOPT-U9T-ravi-R9 by TestB-2249 before work",
+  "enqueued_at": 1797479432.4860873
+ },
+ {
+  "job_id": "SWEEP-2250",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-2248__testb__2248.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
