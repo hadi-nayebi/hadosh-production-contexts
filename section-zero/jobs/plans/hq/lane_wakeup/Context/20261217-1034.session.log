@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261217-1034-46098-1797521684
+10:34:44 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:34:47 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+10:34:51 step 2 RUN head -12 plans/hq/lane_wakeup/Context/20261217-1031.md; ls plans/hq/lane_wakeup/Context/20261217-1031-resp.md
+10:34:51 step 2 EXIT 0 previous 1031 picked none, resp present
+10:34:51 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1034 --side ravi --claim
+10:35:25 step 3 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1']
+10:35:34 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx1034-asks-open.txt; wc -l ~/workspace/scratch/ctx1034-asks-open.txt; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+10:35:34 step 4 EXIT 0 seen, asks open captured, lens captured
+10:35:46 DECIDE picked none exit4: only SKIPPED PDF-LEGIBILITY-U6-noema-R10 side noema, mint-on-empty all lane-fit/holds/gate/LEGIBILITY freeze; mint fault not worker choice, route via actions/asks
+10:35:46 step 5 RUN write TLDR 20261217-1034.md from asks-open
+10:35:46 step 5 EXIT 0 wrote 20261217-1034.md asks=51 ids=51
+10:35:50 step 6 RUN grep -c bound lines plans/hq/lane_wakeup/Context/20261217-1034.md
+10:35:50 step 6 EXIT 0 bound lines 9 each once, picked-none stamps none/none, commit queued TLDR-1034
+10:35:57 step 7 RUN python3 plans/context/jobcommit.py TLDR-1034 "Context wakeup 1034 picked none exit4" --files plans/hq/lane_wakeup/Context/20261217-1034.md plans/hq/lane_wakeup/Context/20261217-1034.session.log plans/hq/asks.jsonl --author ravi
+10:35:58 step 7 EXIT 0 queued TLDR-1034
+10:36:08 step 8 RUN python3 plans/context/jobcommit.py TLDR-1034 "Context wakeup 1034 picked none exit4 final log" --files plans/hq/lane_wakeup/Context/20261217-1034.md plans/hq/lane_wakeup/Context/20261217-1034.session.log plans/hq/asks.jsonl --author ravi
+10:36:09 step 8 EXIT 0 queued TLDR-1034 final log

@@ -1,0 +1,17 @@
+session_id: prod-20261217-1032-19ba77c3
+10:33:11 step 1 RUN cat plans/hq/lane_wakeup/Production/20261217-1030.md + resp (prev wake)
+10:33:11 step 1 EXIT 0 prev picked none caught up, resp exit none no lesson (F4 pattern)
+10:33:17 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=12 FETCH_HEAD
+10:33:27 step 2 EXIT 0 FETCH_HEAD 736787ddd493, gc.log/shallow.lock fatal repeat A-122
+10:33:27 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1032 --side ravi --run-kind production --claim
+10:34:36 step 3 EXIT 4 NONE claimable skipped PDF-LEGIBILITY-U6-noema-R10 side noema, blocked own PDF-FRESH-CHECK-U6-noema-R12 unlocked 0
+10:34:36 DECIDE picked none caught up, no production mint fault, graduation bottleneck per Hadi 19:00
+10:34:36 step 4 RUN head -80 plans/plan/PIPELINE.md; ls plans/job_instances/*.md | wc -l
+10:34:44 step 4 EXIT 0 PIPELINE gen 2026-12-17T15:25:10Z funnel queued71 pending11 claimable1 stars37/505 instances743
+10:34:44 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+10:35:07 step 5 EXIT 0 asks seen/open 50 repeated, lens communication
+10:35:07 step 6 RUN write plans/hq/lane_wakeup/Production/20261217-1032.md (python assembly with open asks)
+10:35:07 step 6 EXIT 0 TLDR written
+10:35:16 step 7 RUN grep -c bound lines in TLDR; wc -l TLDR log
+10:35:26 step 7 EXIT 0 bound lines each once
+10:35:26 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1032 "Production 1032 picked none caught up" --files plans/hq/lane_wakeup/Production/20261217-1032.md plans/hq/lane_wakeup/Production/20261217-1032.session.log plans/hq/asks.jsonl --author ravi

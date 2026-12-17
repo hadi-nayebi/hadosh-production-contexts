@@ -1,0 +1,17 @@
+session_id: prod-worker-20261217-1038-a1
+10:38:16 step 1 RUN git fetch muse/sz-jobs + mkdir lane dir
+10:38:19 step 1 EXIT 0 FETCH_HEAD later 00948699a7d8, gc.log/shallow.lock repack fatal on stderr
+10:38:30 step 2 RUN read OPS-LANE-WAKEUP v15, plans AGENTS, prev Production 1036 TLDR+resp
+10:38:40 step 2 EXIT 0 prev resp exit: none no lesson/diagnosis
+10:38:50 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+10:38:50 step 3 EXIT 0 seen
+10:39:00 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1038 --side ravi --run-kind production --claim
+10:39:00 step 4 EXIT 4 NONE claimable, skipped PDF-LEGIBILITY-U6-noema-R10 side noema, blocked own PDF-FRESH-CHECK-U6-noema-R12
+10:39:00 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:39:00 step 5 EXIT 0 truth
+10:39:10 step 6 RUN asks.py open + PIPELINE grep + FETCH_HEAD
+10:39:10 step 6 EXIT 0 50 open asks, PIPELINE claimable 1 stars 38/505
+10:39:30 step 7 RUN grep lifecycle CLAIMABLE plans/job_instances
+10:39:30 step 7 EXIT 0 claimable 1/743 sole PDF-LEGIBILITY-U6-noema-R10, lens truth clean
+10:39:40 step 8 DECIDE picked none caught up, graduation bottleneck, no new asks (all repeats)
+10:39:40 step 8 RUN write TLDR + session log, jobcommit TLDR-P1038

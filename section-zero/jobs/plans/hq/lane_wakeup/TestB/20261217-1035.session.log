@@ -1,0 +1,12 @@
+session_id: testb-1035-1797521749-46790
+10:35:54 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:35:56 step 1 EXIT 0 fetch done
+10:36:08 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1035 --side ravi --claim
+10:36:36 step 2 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['OPS-LANE-WAKEUP-ravi-R3', 'PDF-FRESH-CHECK-U8-ravi-R9'] ESCALATION resp-debt TestB debt=2 olde
+10:36:41 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+10:36:41 step 3 EXIT 0 asks+lens saved
+10:36:59 DECIDE picked none exit4, A-324 repeat not reworded, lens communication starved repeat
+10:36:59 step 4 RUN write TLDR 20261217-1035.md with asks warning line
+10:36:59 step 4 EXIT 0 TLDR written
+10:37:08 step 5 RUN python3 plans/context/jobcommit.py TLDR-B1035 TestB-1035-picked-none --files TLDR session-log asks.jsonl --author ravi
+10:37:09 step 5 EXIT 0 jobcommit done
