@@ -1,0 +1,19 @@
+session_id: reviews-2008-worker-962b05a4-5b2e-4eab-b6bd-a4154d0e0ba2
+RUN sync diff-first fetch 15 under gate head b44614f8d6494d994924cf6ff7677ba10ec394f7 exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous 20261216-1958 TLDR + resp present exit 0
+RUN sync-set verify all present exit 0
+RUN file scan CLAIMABLE/SUBMITTED side:noema exit 0
+RUN lane_wake untagged --top 5 exit 0 NEXT builder u5p6-P3-noema-R2
+SKIP untagged --claim builder NEXT refused picker fault
+RUN lane_wake --tags review --top 5 exit 0 REVIEW PDF-FRESH-CHECK-U9-ravi-R3 cross-review no claim
+DECIDE picked none shape, cross-review sample in findings, agent stamps
+RUN sha256 pinned pdf/transcript/standards match exit 0
+RUN pdf_fresh_check blind exit 0 PASS
+RUN pdf_fresh_check report exit 0 PASS
+RUN pdf_fresh_check status exit 0 PASS
+RUN pdf_fresh_check note exit 0 PASS
+RUN sample 5/5 T1 V8 S1 done-arithmetic P11 correct exit 0
+SKIP worker stamp cross-review (RESPOND agent only)
+DECIDE recommend verdict yes
+DECIDE no mint no side:ravi claim stars before backlog
