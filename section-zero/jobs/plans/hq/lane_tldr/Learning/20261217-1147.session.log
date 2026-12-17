@@ -1,0 +1,11 @@
+session_id: learning-1147-worker-20d4d058
+RUN sync.py diff-first fetch 46 head 20d4d058dafae936089b56e78ee529e2c4f543e8 exit 0; sync-set sha-ok, learning_tldr 286/286, job_instances_top 746/746, deferred 1673 named
+DECIDE fresh OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v15 + lanes.noema.yaml Learning=condenser govern; previous 1137 TLDR landed, resp missing (debt 1, escalation only)
+RUN lane_wake.py --lane Learning --worker Learning-1147 --side noema --claim (SZ_HEAD_SHA=20d4d058...) exit 0 REVIEW OPS-LANE-RESPOND-ravi-R6, unlocked 0, MINT-ON-EMPTY 54 none condenser
+SKIP no CLAIMABLE side:noema condenser instance; no mint, no side:ravi claim, worker does not stamp review
+RUN fetch resp+input report+resp.session.log blobs exit 0 sha-ok (fetch 46+3); read instance, resp, input, partner HELD
+RUN deliverable check verbatim from instance front matter exit 1 lane-pair worker session log missing; tree confirms absent at head
+RUN components: lesson_exit exit 0, side_review exit 0, resp_bind exit 1 sync gaps then exit 0 after fetching asks.jsonl+team_post (46+3+2<50); pins 4/4 sha match
+DECIDE verdict no recommended: honest blocked resp but deliverable check fails on missing session-log artifact; A-359 state moved (input DONE at head) agent rechecks
+RUN OPS-LANE-TLDR v12 deliverable 1 check verbatim on 20261217-1147.md (see commit step)
+DECIDE worker layer only: no audio, no inbox/team/HQ post, no resp pre-write
