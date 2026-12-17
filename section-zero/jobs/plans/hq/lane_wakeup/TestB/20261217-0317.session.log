@@ -1,0 +1,28 @@
+session_id: testb-20261217-0317-1797495478
+03:17:58 step 0 RUN mkdir -p plans/hq/lane_wakeup/TestB and date check
+03:17:58 step 0 EXIT 0 20261217-0317 EST, wakeup type and picker present
+03:18:01 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:18:04 step 1 EXIT 0 fetch done
+03:18:09 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0317 --side ravi --claim
+03:19:03 step 2 EXIT 0 picker output saved scratch/testb-0317-pick.txt
+03:19:08 step 3 RUN cat instance and deliverable
+03:19:08 step 3 EXIT 0 instance+deliverable read
+03:19:15 step 4 RUN python extract deliverable checks from instance front matter and run each; git log check deliverable
+03:19:16 step 4 EXIT 0 checks rerun, repo ls-tree done
+03:19:23 step 5 RUN git ls-tree FETCH_HEAD root and diagnose check1 components
+03:19:23 step 5 EXIT 0 root tree and check components
+03:19:28 step 6 RUN git fetch muse/sz-jobs retry and ls-tree deliverable paths
+03:19:30 step 6 EXIT 0 fetch retry and ls-tree
+03:19:40 step 7 RUN compare local vs FETCH_HEAD blobs for deliverable and instance lifecycle
+03:19:40 step 7 EXIT 0 blob compare done
+03:19:49 step 8 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+03:19:50 step 8 EXIT 0 asks seen/open/lens read
+03:20:00 step 9 RUN read TestB 0303 TLDR/resp precedent for repeat fallback review
+03:20:00 step 9 EXIT 0 fifth fallback review, prior resps blocked escalated no stamp
+03:20:00 DECIDE verdict evidence is type fault not worker fault; worker does not stamp, responder stamps
+03:20:00 step 10 RUN write TLDR plans/hq/lane_wakeup/TestB/20261217-0317.md
+03:20:21 step 10 EXIT 0 TLDR written
+03:20:21 step 11 RUN python3 plans/context/jobcommit.py TLDR-B0317 TestB wakeup fallback review OPS-LANE-WAKEUP-ravi-R1 --files plans/hq/lane_wakeup/TestB/20261217-0317.md plans/hq/lane_wakeup/TestB/20261217-0317.session.log --author ravi
+03:20:22 step 11 EXIT 35 jobcommit TLDR-B0317
+03:20:31 step 12 RUN jobcommit retry with instance and deliverable files
+03:20:31 step 12 EXIT 0 jobcommit retry

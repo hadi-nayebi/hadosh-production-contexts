@@ -1,0 +1,17 @@
+session_id: testb-20261217-0321-8627-1797495665
+03:21:12 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:21:13 step 1 EXIT 0 fresh git fetched
+03:21:20 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+03:21:24 step 2 EXIT 0 asks seen/open 43 repeated, lens communication
+03:21:24 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0321 --side ravi --claim
+03:21:59 step 3 EXIT 0 lane_wake claim
+03:22:05 step 4 RUN inspect instance OPS-LANE-WAKEUP-ravi-R1 fm + report TEST-OPS-LANE-WAKEUP-ravi-R1.md
+03:22:17 step 4 EXIT 0 instance IN_REVIEW Context-0021 v14 report sha 1ac6ad53
+03:22:17 step 5 RUN rerun deliverable checks verbatim from instance fm via yaml
+03:22:23 step 5 EXIT 0 checks rerun 0/2 exit0 (check1 exit1 check2 exit1)
+03:22:23 step 6 RUN verify report+instance in fresh git FETCH_HEAD
+03:22:29 step 6 EXIT 0 fresh git aed08fcfd report+instance byte-identical IN_REVIEW Context-0021
+03:22:50 step 7 RUN write TLDR 20261217-0321.md
+03:22:50 step 7 EXIT 0 TLDR written
+03:22:58 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0321 TestB wakeup fallback review OPS-LANE-WAKEUP-ravi-R1 --files instance report TLDR sessionlog --author ravi
+03:22:58 step 8 EXIT pending jobcommit queued TLDR-B0321

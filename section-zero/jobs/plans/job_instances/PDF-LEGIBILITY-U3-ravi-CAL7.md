@@ -223,7 +223,13 @@ hadi_exception: Hadi 2026-12-17 01:30 create-criticize-update + 2026-12-16 12:53
 minted_by: ravi
 same_input_reason: 'MINTCRIT pass2 remint on the same input: the earlier copy carried a wrong value inside its deliverable checks (clone_mint flaw, fixed); same input both sides'
 input_sha: a095dbaf0e24c5cf08b19a1c9ccddc77fb249236
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T08:19:36+00:00'
+  verdict: flagged
+  note: audit p0 clean; 4/4 source pins match git hash-object both copies, same input both sides, V43/min9/render 360-430 aligned, expected PASS anchor; BUT embedded type snapshot version 13 vs type_version 16 both copies (type file v16) - same fault as noema copy A-243/A-242, audit missed embedded-vs-type_version; remint snapshot to v16 before claimable
+  side: ravi
 history:
 - 2026-12-17T07:55:11+00:00 PLANNED->PENDING minted
 ---

@@ -1,0 +1,18 @@
+session_id: 1f322593-1ab3-490d-9866-f677c2171a9f
+03:16:33 step 1 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr; read OPS-LANE-WAKEUP v15 + prev 0312 TLDR (no resp yet)
+03:16:33 step 1 EXIT 0 asks captured scratch/context-0316-asks.txt
+03:16:38 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:16:42 step 2 EXIT 0 fetch done, output scratch/context-0316-fetch.txt
+03:16:48 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0316 --side ravi --claim
+03:17:27 step 3 EXIT 0 lane_wake output scratch/context-0316-lane.txt
+03:17:30 step 4 RUN read instance + type PDF-PANEL-IMAGE v9 + deliverables
+03:17:46 step 4 EXIT 0 instance DONE by sprint0315 fallback 08:17:31Z during pick, maker Production-0155 side yes, brief/prov/submit read, plate viewed
+03:17:46 step 5 RUN 5 deliverable checks verbatim from instance front matter
+03:17:51 step 5 EXIT 0 checks output scratch/context-0316-checks.txt
+03:18:06 DECIDE recommend verdict yes on evidence, but instance already DONE by sprint0315 fallback during pick; agent must not stamp again
+03:18:06 step 6 RUN asks.py add LANE race finding
+03:18:06 step 6 EXIT 0 new ask registered, output scratch/context-0316-newask.txt
+03:18:19 step 7 RUN write TLDR 0316 + asks append
+03:18:19 step 7 EXIT 0 TLDR written, open asks appended, lens communication
+03:18:28 step 8 RUN python3 plans/context/jobcommit.py TLDR-0316 --files TLDR session.log asks.jsonl --author ravi
+03:18:33 step 8 EXIT 0 QUEUED TLDR-0316 depth 26; requeueing same id with this exit line

@@ -108,7 +108,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S3P5-ravi-REG2-R
 type_version: 9
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   2 objective: different segment/panel (unit-07 S3P5, first panel of a 4-panel segment, coverage owed-after-calibration C173, draft DONE); continuity of set/characters with S2 at segment boundary, no lettering
@@ -206,7 +206,7 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T05:11:27+00:00, age 41m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T05:52:25+00:00'
-reviewed_by_fallback: context after ?m deadline
+reviewed_by_fallback: sprint0315 after ?m deadline
 not_by:
 - Production-0006
 reviewer_cause: 13 heads outward vs brief converging, direction floor A-191, Context 0109
@@ -223,6 +223,7 @@ history:
 - 2026-12-17T06:17:17+00:00 CLAIMED->RUNNING
 - 2026-12-17T06:17:17+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5-plate.png
 - 2026-12-17T06:18:51+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-17T08:17:30+00:00 IN_REVIEW->DONE
 claimed_by: Context-0113
 claimed_at: '2026-12-17T06:14:38+00:00'
 kill_at: '2026-12-17T06:34:38+00:00'
@@ -232,6 +233,14 @@ style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 done_at: '2026-12-17T06:17:17+00:00'
 own_minutes: 2.6
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5-plate.png
+reviewed_at: '2026-12-17T08:17:30+00:00'
+review_wait_minutes: 120.2
+review:
+  by: ravi-sprint0315-stamp
+  verdict: 'yes'
+  evidence: 'deadline fallback (>30m IN_REVIEW): checks rerun verbatim 5/5 exit 0 sprint 0315 seam 0.111 inset 0.204 provenance shas match plate de47494f; side review Context-agent yes 13 inward heads;
+    judgment fallback, star other-side D59'
+  at: '2026-12-17T08:17:30+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

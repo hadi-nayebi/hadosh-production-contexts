@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U6-ravi-R10
 type_version: 16
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 10 unit-06 (R9 on REG1 invalidated: its DejaVuSans captions were in banned_fonts by construction; this PDF uses standards V44 caption_font PatrickHand-Regular) at v16,
   ravi side: judge the unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf (sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2, real owed input, never legibility-judged)
@@ -237,6 +237,7 @@ history:
 - 2026-12-17T06:47:52+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 - '2026-12-17T07:16:21+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T06:44:14+00:00, age 32m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T08:17:29+00:00 IN_REVIEW->DONE
 held_since: '2026-12-17T06:14:29+00:00'
 held_count: 1
 kill_at: '2026-12-17T07:01:26+00:00'
@@ -257,6 +258,15 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T06:44:14+00:00, age 32m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T07:16:21+00:00'
+reviewed_at: '2026-12-17T08:17:29+00:00'
+reviewed_by_fallback: sprint0315 after ?m deadline
+review_wait_minutes: 93.2
+review:
+  by: ravi-sprint0315-stamp
+  verdict: 'yes'
+  evidence: 'deadline fallback (>30m IN_REVIEW, D63/D64): deliverable checks rerun verbatim 6/6 exit 0 sprint 0315; checklist 10/10 pass PatrickHand-Regular caption_px 8.06@400 normalised 21.77 vs V43 floor
+    9, pdf_sha 430976d4821a binds ASSEMBLE REG3 record; side review Context-agent yes; judgment fallback drains lifecycle, star stays other-side D59'
+  at: '2026-12-17T08:17:29+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

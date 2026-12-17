@@ -1,0 +1,20 @@
+session_id: prod-worker-20261217-0320-a1
+03:20:18 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + read OPS-LANE-WAKEUP v15 + prev 0318 TLDR/resp
+03:20:20 step 1 EXIT 0 FETCH_HEAD 651dd7cf8, gc/shallow.lock warning (A-122 class)
+03:20:37 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0320 --side ravi --run-kind production --claim
+03:21:14 step 2 EXIT 5 lane_wake critique OPS-LANE-RESPOND-noema-R4 pass1, 34 owe critique, kill-scan 2 noema undecided
+03:21:14 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids OPS-LANE-RESPOND-noema-R4
+03:21:20 step 3 EXIT 0 audit PENDING p0 clean
+03:21:40 step 4 RUN jobs.py critique OPS-LANE-RESPOND-noema-R4 pass1 flagged (pins/deps/pair checked, embedded v14 vs type_version15)
+03:21:45 step 4 EXIT 0 critique flagged ENG-critique-03214048 queued
+03:21:45 step 5 RUN asks.py seen --job sz-prod-lane-tldr
+03:21:45 step 5 EXIT 0 asks.py seen --job sz-prod-lane-tldr
+03:21:45 step 5 RUN asks.py open --job sz-prod-lane-tldr
+03:21:45 step 5 EXIT 0 asks.py open --job sz-prod-lane-tldr
+03:21:45 step 5 RUN asks.py lens --job sz-prod-lane-tldr --next
+03:21:46 step 5 EXIT 0 asks.py lens --job sz-prod-lane-tldr --next
+03:21:57 step 6 RUN asks.py add MINT OPS-LANE-RESPOND R4 embedded v14
+03:22:08 step 6 EXIT 0 ask A-245 added
+03:22:08 step 6 DECIDE critique flagged, TLDR picked none caught up, capacity to critique/graduation
+03:22:08 step 7 RUN jobcommit TLDR-P0320
+03:22:14 step 7 EXIT 0 jobcommit queued TLDR-P0320

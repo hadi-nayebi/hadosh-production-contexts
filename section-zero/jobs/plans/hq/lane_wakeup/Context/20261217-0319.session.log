@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261217-0319-a7f3
+03:19:09 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:19:11 step 1 EXIT 0 fetch done
+03:19:14 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+03:19:16 step 2 EXIT 0 asks done
+03:19:20 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0319 --side ravi --claim
+03:19:48 step 3 EXIT 0 lane_wake done see scratch
+03:19:51 step 4 RUN inspect OPS-LANE-RESPOND-ravi-R2 instance/resp/type
+03:19:56 step 5 RUN deliverable check components lane-pair/lesson/resp_bind/side_review
+03:20:01 step 6 RUN verbatim deliverable check extracted from instance fm
+03:20:02 step 6 EXIT 0 verbatim done
+03:20:10 DECIDE recommend verdict no: exit none is not pass/fail exit and resp session log contradicts resp decision; checks verbatim pass is gate gap A-198
+03:20:19 step 7 RUN write TLDR 20261217-0319.md with asks appended
+03:20:19 step 7 EXIT 0 TLDR written
+03:20:19 step 8 RUN python3 plans/context/jobcommit.py TLDR-0319 Context wakeup review OPS-LANE-RESPOND-ravi-R2 --files plans/hq/lane_wakeup/Context/20261217-0319.md plans/hq/lane_wakeup/Context/20261217-0319.session.log --author ravi
+03:20:20 step 8 EXIT 0 jobcommit done

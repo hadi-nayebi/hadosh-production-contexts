@@ -1,11 +1,11 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-17T08:18:56Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-17T08:22:32Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 709: BLOCKED 3, CANCELLED 11, CLAIMABLE 18, CLAIMED 3, DONE 488, ESCALATED 9, HELD 49, INVALIDATED 70, IN_REVIEW 5, KILLED 3, PENDING 39, REJECTED 10, SUBMITTED 1. Claimable now 18 (noema/test 18); awaiting review 6 (side-chat reviewed, cross-review only: 5).
+Instances 710: BLOCKED 3, CANCELLED 11, CLAIMABLE 18, CLAIMED 3, DONE 488, ESCALATED 9, HELD 49, INVALIDATED 70, IN_REVIEW 5, KILLED 3, PENDING 40, REJECTED 11. Claimable now 18 (noema/test 18); awaiting review 5 (side-chat reviewed, cross-review only: 5).
 Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
 
-PICKUP FUNNEL: queued 69 (test 30 + production 39) -> pending 39 -> claimable 18 -> picked 3 -> awaiting-review 6 -> done 488 | held 49 | blocked 12 | stars 37/505
+PICKUP FUNNEL: queued 69 (test 30 + production 39) -> pending 40 -> claimable 18 -> picked 3 -> awaiting-review 5 -> done 488 | held 49 | blocked 12 | stars 37/505
 
-RED REVIEW OVERDUE 2 (>30m awaiting cross-review, oldest first): OPS-LANE-WAKEUP-ravi-R1 IN_REVIEW 142m, OPS-LANE-RESPOND-ravi-R2 SUBMITTED 57m — Reviews stamps oldest-first this wake; deadline fallback reassigns, a star cannot land while its pair sits here
+RED REVIEW OVERDUE 1 (>30m awaiting cross-review, oldest first): OPS-LANE-WAKEUP-ravi-R1 IN_REVIEW 145m — Reviews stamps oldest-first this wake; deadline fallback reassigns, a star cannot land while its pair sits here
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 8/3: ASSET-ADOPT, OPS-LANE, PDF-APPLY, PDF-FINAL100, PDF-FRESH-CHECK, PDF-LEGIBILITY, PDF-RAISE10, PDF-STAMP80, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
 MINT-AHEAD THIN (<2 open+queued test depth): ASSET-ADOPT 1 open + 0 queued, OPS-LANE 0 open + 0 queued, per-lane owed: ravi-builder ASSET-ADOPT 0/2 (open 0 + queued 0), ravi-reviewer ASSET-ADOPT 0/2 (open 0 + queued 0), ravi-reviewer PDF-FRESH-CHECK 1/2 (open 0 + queued 1), noema-builder ASSET-ADOPT 1/2 (open 1 + queued 0), noema-reviewer ASSET-ADOPT 1/2 (open 1 + queued 0) — mint-on-claim consumes queue fills at claim and queued fills count toward depth; still thin = lead/sprint enqueues fills for the owed side
@@ -25,10 +25,10 @@ RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: ASSET-ADOPT (stars 
   - ASSET-ADOPT-U4-ravi-R1 HELD since 2026-12-16T21:59:45+00:00 held_on ASSET-ADOPT not graduated: absent from star ledger (0 stars; graduated 6/101 are the PDF types), so lane_wake run_kind_gate refuses run_kind production; minted early sprint 1638. Release: ASSET-ADOPT earns 5 stars + real-path confirmation at this pinned v4 (or re-mint at graduated version), then HELD->CLAIMABLE; do not run as production before that
   - ASSET-ADOPT-U5-noema-R1 HELD since 2026-12-16T22:07:19+00:00 held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
 - OPS-LANE v? stars 0/5 | no instances
-- OPS-LANE-RESPOND v15 stars 0/5 post-star versions [15] | HELD 1, INVALIDATED 5, PENDING 3, SUBMITTED 1
+- OPS-LANE-RESPOND v15 stars 0/5 post-star versions [15] | HELD 1, INVALIDATED 5, PENDING 4, REJECTED 1
   - OPS-LANE-RESPOND-noema-R4 PENDING since 2026-12-17T08:02:42+00:00
   - OPS-LANE-RESPOND-noema-R5 PENDING since 2026-12-17T07:56:59+00:00
-  - OPS-LANE-RESPOND-ravi-R2 SUBMITTED since 2026-12-17T07:22:07+00:00
+  - OPS-LANE-RESPOND-ravi-R2-R PENDING since 2026-12-17T08:20:46+00:00
   - OPS-LANE-RESPOND-ravi-R4 PENDING since 2026-12-17T07:37:24+00:00
   - OPS-LANE-RESPOND-ravi-R5 HELD since 2026-12-17T07:56:18+00:00 held_on OPS-LANE-WAKEUP-ravi-R1
 - OPS-LANE-WAKEUP v15 stars 0/5 post-star versions [15] | DONE 3, IN_REVIEW 1, PENDING 4
@@ -68,7 +68,7 @@ RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: ASSET-ADOPT (stars 
   - PDF-FRESH-CHECK-U8-ravi-R9 PENDING since 2026-12-17T07:34:28+00:00
 - PDF-LEGIBILITY v16 stars 0/5 post-star versions [9, 10, 11, 12, 13, 14, 15, 16] | CANCELLED 3, CLAIMABLE 5, CLAIMED 1, DONE 21, INVALIDATED 18, IN_REVIEW 4, KILLED 1, PENDING 4, REJECTED 1
   - PDF-LEGIBILITY-U11-noema-R9 CLAIMABLE since 2026-12-17T07:45:39+00:00
-  - PDF-LEGIBILITY-U11-ravi-R9 IN_REVIEW since 2026-12-17T07:52:35+00:00
+  - PDF-LEGIBILITY-U11-ravi-R9 IN_REVIEW since 2026-12-17T08:21:35+00:00
   - PDF-LEGIBILITY-U12-noema-R11 CLAIMABLE since 2026-12-17T07:45:39+00:00
   - PDF-LEGIBILITY-U12-ravi-R11 IN_REVIEW since 2026-12-17T07:55:01+00:00
   - PDF-LEGIBILITY-U13-noema-R12 CLAIMABLE since 2026-12-17T07:45:39+00:00

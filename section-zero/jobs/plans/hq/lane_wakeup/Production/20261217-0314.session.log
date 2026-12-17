@@ -1,0 +1,22 @@
+session_id: prod-worker-20261217-0314-807d67d0
+03:14:20 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:14:22 step 1 EXIT 0 fetch done, see scratch/prod0314-fetch.txt
+03:14:30 step 2 RUN asks seen/open/lens sz-prod-lane-tldr
+03:14:30 step 2 EXIT 0 asks read to scratch/prod0314-asks.txt
+03:14:36 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0314 --side ravi --run-kind production --claim
+03:16:19 BLOCKED step 3 service restarted during lane_wake, claim file empty, no Production-0314 claim in instances, retrying once
+03:16:19 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0314 --side ravi --run-kind production --claim
+03:17:02 step 4 EXIT 5 claim output in scratch/prod0314-claim.txt
+03:17:06 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U3-noema-CAL7
+03:17:07 step 5 EXIT 0 audit done
+03:17:13 step 6 RUN read CAL7 U3 pair front matter objective checks diff
+03:17:13 step 6 EXIT 0 pair read
+03:17:18 step 7 RUN verify CAL7 U3 pins objective pair diff
+03:17:19 step 7 EXIT 0 pins/objective verified
+03:17:28 step 8 RUN jobs.py critique PDF-LEGIBILITY-U3-noema-CAL7 pass1 flagged embedded v13 vs type_version16
+03:17:30 step 8 EXIT 0 critique recorded
+03:17:34 step 9 RUN asks add U3 CAL7 embedded version
+03:17:34 step 9 EXIT 0 ask added
+03:17:50 step 10 RUN write TLDR + jobcommit TLDR-P0314
+03:17:50 DECIDE flagged not clean embedded version, new ask A-243 (U3, A-242 was U2)
+03:17:50 step 10 EXIT 0 TLDR written

@@ -126,7 +126,13 @@ lane: Forward
 minted_by: ravi
 same_input_reason: 'MINTCRIT pass2 remint on the same input: the earlier copy carried a wrong value inside its deliverable checks (clone_mint flaw, fixed); same input both sides'
 input_sha: 46b2de6588baeb915123261a408f5bcd06c494e4
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T08:21:40+00:00'
+  verdict: flagged
+  note: audit p0 clean; 4/4 source pins match actual both copies, deps WAKEUP-R2 DONE both sides, TEST wakeup reports exist, pair same pins distinct lane objective; BUT embedded snapshot version 14 vs type_version 15 and current type v15 (source pin is v15 file), objective says Test round R2 v14 not R4, held_on empty despite HELD-until-report text; audit missed embedded-vs-type_version (A-242/A-243 class)
+  side: ravi
 history:
 - 2026-12-17T08:02:42+00:00 PLANNED->PENDING minted
 ---

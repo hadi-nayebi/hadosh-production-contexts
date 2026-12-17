@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261217-0320-b4e1
+03:20:54 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:20:56 step 1 EXIT 0 fetch attempted, see stdout
+03:20:56 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+03:20:56 step 2 EXIT 0 asks captured
+03:21:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0320 --side ravi --claim
+03:21:39 step 3 EXIT 5 lane_wake output captured
+03:21:44 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-ASSEMBLE-U10-noema-REG5
+03:21:45 step 4 EXIT 0 audit captured
+03:21:53 step 5 RUN verify sources exist + partner objective grep
+03:21:53 step 5 EXIT 0 sources verified
+03:22:01 step 6 RUN python3 plans/core/jobs/jobs.py critique PDF-ASSEMBLE-U10-noema-REG5 --pass 2 --by Context --side ravi --verdict clean
+03:22:02 step 6 EXIT 0 critique recorded
+03:22:21 DECIDE critique verdict clean: audit p2 clean, sources blob-match, partner exists
+03:22:21 step 7 RUN write TLDR 20261217-0320.md
+03:22:21 step 7 EXIT 0 TLDR written
+03:22:25 step 8 RUN python3 plans/context/jobcommit.py TLDR-0320 --files TLDR session-log asks.jsonl --author ravi
+03:22:29 step 8 EXIT 0 jobcommit done
