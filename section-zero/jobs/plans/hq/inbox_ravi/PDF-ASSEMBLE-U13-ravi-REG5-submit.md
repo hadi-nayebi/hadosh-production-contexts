@@ -1,0 +1,2 @@
+instance: PDF-ASSEMBLE-U13-ravi-REG5
+result: assembled unit-13.pdf 6 pages 17 panels S1-S8 via plans/core/pdf/build_unit_pdf.py --instance PDF-ASSEMBLE-U13-ravi-REG5, pdf_sha 6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4, caption_font PatrickHand-Regular emb/sub/uni yes only font, panel_map emitted by pdf_checks panel-map --emit, glyph overlay-ok pass (strict refuses U+2192, vector overlay drawn)

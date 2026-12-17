@@ -1574,3 +1574,11 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T09:41:24Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T09:41:24Z"}
 {"ev": "add", "id": "A-283", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "build_unit_pdf.py writes build.log into instance dir but PDF-ASSEMBLE target_files excludes it, so every builder run leaves a stray file worker must delete or commit_check refuses", "evidence": "TestB 0439 PDF-ASSEMBLE-U13-ravi-REG5 build created plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG5/build.log not in target_files; worker deleted it before seal commit", "concept": "C316", "ts": "2026-12-17T09:42:29Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T09:42:58Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T09:42:58Z"}
+{"ev": "add", "id": "A-284", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "PDF-LEGIBILITY-U3-noema-CAL7 CLAIMABLE but newest critique flagged (duplicate pass2 TestB after clean Context): record fixing pass 3 or hold before a lane claims it; verify GAPS-0436 critique gate landed", "evidence": "LIFECYCLE_GAPS row 20; mint_critique selftest 41/41; census flip LEGIBILITY-U3 ok to refused", "concept": "C430", "ts": "2026-12-17T09:43:21Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T09:43:42Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T09:44:10Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T09:44:11Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T09:44:13Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-17T09:44:13Z"}

@@ -1,0 +1,6 @@
+instance: PDF-ASSEMBLE-U13-ravi-REG5
+pdf_sha: 6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4
+segment_ids: ["S1","S2","S3","S4","S5","S6","S7","S8"]
+panel_count: 17
+expected_pages: 6
+score_source: {"unit":13,"ver":"v1","raw":66.0,"score":66.0,"label":"held≤79","fresh":"none","fresh_same_pdf":false,"narration":false,"stamped":false,"pdf_sha256":"00a3fae9227c1251690519f8ca3755bf9f57004666713029e6edc866eb748b57","why":["visuals not stamped → cap 79","no VISUAL_NARRATION for this version → cap 79"]}
