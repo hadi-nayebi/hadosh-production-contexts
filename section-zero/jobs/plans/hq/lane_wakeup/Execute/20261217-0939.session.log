@@ -1,0 +1,12 @@
+session_id: exec0939-699a6214b857c91e
+RUN sync muse/sz-jobs head 1a42aecc7e1436cf93ed0144453b318534316737 fetch_changed 2 exit 0 syncset 5/5 present
+RUN read OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema Execute=builder exit 0
+RUN read previous 0919 WAKEUP resp missing exit 0
+RUN lane_wake.py --lane Execute --worker Execute-0939 --side noema --claim exit 0 REVIEW OPS-LANE-WAKEUP-noema-R3 resp-debt debt=4 oldest 20261217-0901
+DECIDE fallback review only: do not claim rebuild or stamp, responder stamps
+RUN jobs.py run-checks OPS-LANE-WAKEUP-noema-R3 exit 1 check tldr exit 0 check instance exit 1
+RUN source pins blob-sha verify 4/4 exit 0
+BLOCKED check2 lane mismatch Forward-0454 claimed Execute-lane instance F1 confirmed
+SKIP own-side SUBMITTED cross-reviews per picker
+SKIP mint-on-empty non-builder and production-hold entries left
+DECIDE write WAKEUP 0939 checks 1/2 BLOCKED shape, commit queued TLDR-0939
