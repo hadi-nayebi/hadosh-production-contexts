@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U4-ravi-CAL9
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-04 at current version, ravi side (D31 calibration on known answers, Hadi 2026-12-16 12:53): judge the Hadi-approved anchor plans/context/units/unit-04-APPROVED-v7.pdf
   (sha256 f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044, pinned in plans/context/units/unit-04/STAMPS.md); expected verdict PASS on every page (approved pages never fail a standard);
@@ -276,10 +276,20 @@ history:
 - 2026-12-17T21:10:43+00:00 CLAIMABLE->CLAIMED by Production-1610
 - 2026-12-17T21:15:06+00:00 CLAIMED->RUNNING
 - 2026-12-17T21:15:06+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U4-ravi-CAL9/checklist.json
+- 2026-12-17T21:18:41+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 kill_at: '2026-12-17T21:30:43+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-LEGIBILITY-U4-ravi-CAL9/checklist.json
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: checks 6/6 verdict fail by construction A-314
+  at: '2026-12-17T21:18:41+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-17T21:18:41+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

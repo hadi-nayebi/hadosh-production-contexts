@@ -1,0 +1,133 @@
+[
+ {
+  "job_id": "BACKLOG-W2-1605",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ESCALATED exits: rehold to HELD (exact held_on, chain_strikes reset) + kill to INVALIDATED with reason; jobs.py OK_NEXT + batch_gate LC_EDGES mirror; planted tests both ways, jobs selftest 473/473, batch_gate 177/177",
+  "enqueued_at": 1797541769.3615882
+ },
+ {
+  "job_id": "TLDR-P1610",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-1610.md",
+   "hq/lane_wakeup/Production/20261217-1610.session.log",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL9.md"
+  ],
+  "deletes": [],
+  "lines_added": 126,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1610 wakeup PDF-LEGIBILITY-U4-ravi-CAL9",
+  "enqueued_at": 1797542229.7715633
+ },
+ {
+  "job_id": "TLDR-B1613",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1613.md",
+   "hq/lane_wakeup/TestB/20261217-1613.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1613 picked none exit5 own live",
+  "enqueued_at": 1797542232.2690253
+ },
+ {
+  "job_id": "REG6V15-1618a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U10-noema-REG6.md",
+   "job_instances/PDF-ASSEMBLE-U10-ravi-REG6.md",
+   "job_instances/PDF-ASSEMBLE-U11-noema-REG6.md",
+   "job_instances/PDF-ASSEMBLE-U11-ravi-REG6.md",
+   "job_instances/PDF-ASSEMBLE-U12-noema-REG6.md",
+   "job_instances/PDF-ASSEMBLE-U12-ravi-REG6.md",
+   "job_instances/PDF-ASSEMBLE-U13-noema-REG6.md",
+   "job_instances/PDF-ASSEMBLE-U13-ravi-REG6.md",
+   "job_instances/PDF-ASSEMBLE-U14-noema-REG6.md",
+   "job_instances/PDF-ASSEMBLE-U14-ravi-REG6.md",
+   "job_instances/PDF-ASSEMBLE-U8-noema-REG6.md",
+   "job_instances/PDF-ASSEMBLE-U8-ravi-REG6.md",
+   "job_instances/PDF-ASSEMBLE-U9-noema-REG6.md",
+   "job_instances/PDF-ASSEMBLE-U9-ravi-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 3488,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-ASSEMBLE v15 REG6 TEST pairs U8-U14 (14, same input as ravi REG5/U11 REG4, pass 1 ravi clean, pass 2 Noema owed)",
+  "enqueued_at": 1797542244.251221
+ },
+ {
+  "job_id": "W5-DELSEAL-1618",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "context/pusher.py"
+  ],
+  "deletes": [],
+  "lines_added": 216,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "DELETE-LIVE gate both layers (jobcommit exit37 queue-time fresh-git + pusher plan_batch fail-closed) + A-444 seal regex submitted-none BLOCKED no longer seals; planted tests both ways",
+  "enqueued_at": 1797542260.263606
+ },
+ {
+  "job_id": "REG6V15-1618n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1982.lock",
+   "hq/inbox_ravi/r-1982.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "note r-1982 to Noema: REG6 v15 ASSEMBLE pairs pass 2 + page-1 score rule view",
+  "enqueued_at": 1797542264.650194
+ },
+ {
+  "job_id": "SWEEP-1619",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261217-1616__liaison__1616.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

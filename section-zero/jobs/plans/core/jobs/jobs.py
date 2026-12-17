@@ -257,7 +257,18 @@ def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudicat
         fm["paused_minutes"] = round(fm.get("paused_minutes", 0) + paused, 1)
         if fm.get("kill_at"): fm["kill_at"] = iso(parse_t(fm["kill_at"]) + dt.timedelta(minutes=paused))
     if new == "HELD": fm["held_count"] = fm.get("held_count", 0) + 1
-    if old == "ESCALATED" and new == "HELD": fm["chain_strikes"] = 0  # BACKLOG-W2 rehold: strikes that escalated it must not re-escalate on the next readiness pass
+    if old == "ESCALATED" and new == "HELD":
+        fm["chain_strikes"] = 0  # BACKLOG-W2 rehold: strikes that escalated it must not re-escalate on the next readiness pass
+        # BACKLOG-W2: a rehold is the lead's disposition of that escalation (legit
+        # story-order wait, exact held_on). Readiness re-struck it within two lane
+        # wakes because the producer is still HELD non-chain (its own dep missing/
+        # escalated), bouncing STAMP80-U10/FINAL100-U9 pairs back to ESCALATED.
+        # Ack the exact producers named in the escalation; a NEW stalled producer
+        # still strikes. The producer's own state surfaces the stall, not the consumer.
+        for _h in reversed(fm.get("history") or []):
+            _m = re.search(r"producer held twice: (.+)$", str(_h))
+            if _m:
+                fm["rehold_ack"] = [x.strip() for x in _m.group(1).split(",") if x.strip()]; break
     if new == "CLAIMABLE": fm["claimed_by"] = fm["claimed_at"] = fm["kill_at"] = ""  # clear stale claim (2340 reactivation kept Context-2340)
     fm["lifecycle"] = new
     fm.setdefault("history", []).append(f"{iso(t)} {old}->{new}" + (f" {note}" if note else ""))
@@ -1270,7 +1281,8 @@ def readiness(root="."):
         missing = [d for d in deps if st.get(d) not in ("DONE", "LANDED", "CONDENSED")]
         srcs = [s for s in fm.get("source") or [] if isinstance(s, dict) and not os.path.exists(os.path.join(root, s.get("path", "")))]
         if missing or srcs:
-            prod_held = [d for d in missing if st.get(d) == "HELD" and not _chain_wait(d, fms, st, root)]
+            prod_held = [d for d in missing if st.get(d) == "HELD" and not _chain_wait(d, fms, st, root)
+                         and d not in (fm.get("rehold_ack") or [])]  # BACKLOG-W2: reheld disposition, same producers never re-strike
             if prod_held and fm["lifecycle"] == "HELD":
                 fm["chain_strikes"] = fm.get("chain_strikes", 0) + 1
                 if fm["chain_strikes"] >= 2:
@@ -2835,6 +2847,16 @@ def selftest():
     mint("T-FILL", {"instance_id": "N2", "objective": "n", "source": [{"path": srcp}], "target_files": ["n2.json"], "target_paths": ["/x"], "depends_on_instances": ["N1"], "scope": {"unit": "n2"}})
     for _ in range(4): readiness("/")
     assert [read(inst_path(x))[0]["lifecycle"] for x in ("N1", "N2")] == ["HELD", "HELD"]; ok += 1  # named-live-dep hold: chain wait, no escalation
+    # BACKLOG-W2 rehold ack: escalated consumer reheld on exact held_on stays HELD
+    # while the same producer remains held (story-order disposition, no bounce-back)
+    mint("T-FILL", {"instance_id": "P1", "objective": "p", "source": [{"path": srcp}], "target_files": ["p1.json"], "target_paths": ["/x"], "scope": {"unit": "p1"}, "held_on": "manual hold: Hadi stamp story order"})
+    mint("T-FILL", {"instance_id": "P2", "objective": "p", "source": [{"path": srcp}], "target_files": ["p2.json"], "target_paths": ["/x"], "depends_on_instances": ["P1"], "scope": {"unit": "p2"}})
+    for _ in range(3): readiness("/")
+    assert read(inst_path("P2"))[0]["lifecycle"] == "ESCALATED"; ok += 1
+    _pf, _pb = read(inst_path("P2")); move(_pf, "HELD", "P1 DONE (Hadi stamp, story order)"); _pf["held_on"] = "P1 DONE (Hadi stamp, story order)"; write(inst_path("P2"), _pf, _pb)
+    assert _pf.get("rehold_ack") == ["P1"] and _pf["chain_strikes"] == 0; ok += 1
+    for _ in range(4): readiness("/")
+    assert read(inst_path("P2"))[0]["lifecycle"] == "HELD"; ok += 1  # acked producer never re-strikes
     # MINTCRIT gate plants (Hadi 2026-12-17 01:30 create -> criticize -> update, at least twice)
     _src = os.path.join(d, "src", "t.md"); assert INST.startswith(d)  # never plant into the real tree
     if os.path.exists(inst_path("DUP")): os.remove(inst_path("DUP"))  # duplicate-key plant (temp tree) would refuse every later mint scan

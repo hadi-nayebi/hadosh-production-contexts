@@ -11,6 +11,7 @@ Exit 0 = queued, 1 = failed, 3 = claim lost (another owner holds the local claim
 a path missing locally but present on the branch queues as a deletion),
 34 = batch_gate mirror refusal (alloc pairing / duplicate id / rules 15-20),
 35 = lane TLDR claims submitted without the instance file in --files (seal would not land, Context 0508),
+37 = deletion of a live instance (fresh lifecycle CLAIMED/RUNNING/SUBMITTED/IN_REVIEW; W1DEL-1557a),
 --test runs planted tests.
 Old direct-to-GitHub version: jobcommit_direct.DISABLED.py (do not use).
 
@@ -185,7 +186,9 @@ def seal_without_instance(rels_texts):
     for rel, text in rels_texts:
         if not re.match(r'^hq/lane_(?:tldr|wakeup)/[^/]+/\d{8}-\d{4}\.md$', rel): continue
         m = re.search(r'^picked: ([A-Z][A-Za-z0-9-]+) \(', text, re.M)
-        s = re.search(r'^stamps:.*\bsubmitted\b', text, re.M)
+        # A-444: 'submitted none (BLOCKED)' / 'submitted none' is NOT a seal;
+        # only a submitted clock time claims the instance was sealed.
+        s = re.search(r'^stamps:.*\bsubmitted\s+\d{1,2}:\d{2}\b', text, re.M)
         if m and s and f'job_instances/{m.group(1)}.md' not in rels:
             out.append((m.group(1), rel))
     return out
@@ -198,7 +201,10 @@ def test_seal_files_gate():
           and seal_without_instance([('hq/lane_tldr/Context/20261216-0508.md', tldr),
                                      ('job_instances/PDF-SEG-IMAGE-U6S1-ravi-R4-R.md', 'x')]) == []
           and seal_without_instance([('hq/lane_tldr/Context/20261216-0511.md', none_t)]) == []
-          and seal_without_instance([('hq/lane_tldr/Context/20261216-0508-resp.md', tldr)]) == [])
+          and seal_without_instance([('hq/lane_tldr/Context/20261216-0508-resp.md', tldr)]) == []
+          and seal_without_instance([('hq/lane_wakeup/TestB/20261217-1600.md', blocked)]) == []
+          and seal_without_instance([('hq/lane_wakeup/TestB/20261217-1601.md',
+              blocked.replace('submitted none (BLOCKED)', 'submitted none'))]) == [])
     print('SEAL-FILES-GATE-TEST', 'PASS' if ok else 'FAIL')
     return ok
 
@@ -1018,6 +1024,109 @@ def classify_extra(extra, remote_has_fn=None):
             missing.append(p); continue
         (deletes if (remote_has_fn or remote_has)(rel) else missing).append(p)
     return present, deletes, missing
+
+LIVE_LIFECYCLES = ('CLAIMED', 'RUNNING', 'SUBMITTED', 'IN_REVIEW')
+_INST_REL = re.compile(r'^job_instances/[^/]+\.md$')
+
+def _lifecycle_of(text):
+    """(lifecycle, claimed_by) from instance front matter (head fallback)."""
+    m = re.match(r'---\n(.*?)\n---', text or '', re.S)
+    fm = m.group(1) if m else (text or '')[:4000]
+    lc = re.search(r'^lifecycle:\s*["\']?([A-Z_]+)', fm, re.M)
+    by = re.search(r'^claimed_by:\s*["\']?([^"\'\n]*)', fm, re.M)
+    return (lc.group(1) if lc else ''), (by.group(1).strip() if by else '')
+
+def remote_instance_state(rel):
+    """Freshest readable branch state of job_instances/<id>.md:
+    (lifecycle, claimed_by, source) or None when no source can read it.
+    Sources: mirror FETCH_HEAD (only when that fetch was muse/sz-jobs),
+    then the pusher remote_map sha + blob cache. Read-only, no GitHub."""
+    if not _INST_REL.match(rel): return None
+    try:
+        fh = open(os.path.join(MIRROR, '.git', 'FETCH_HEAD')).read()
+        if f"branch '{BR}'" in fh:
+            r = subprocess.run(['git', '-C', MIRROR, 'show', f'FETCH_HEAD:{PRE}{rel}'],
+                               capture_output=True, text=True, timeout=15)
+            if r.returncode == 0 and r.stdout:
+                lc, by = _lifecycle_of(r.stdout)
+                return lc, by, 'fresh git FETCH_HEAD'
+    except Exception:
+        pass
+    try:
+        if _remote_map_cache[0] is None:
+            _remote_map_cache[0] = json.load(open(REMOTE_MAP))
+        sha = _remote_map_cache[0].get(PRE + rel)
+        cache = os.path.join(os.path.dirname(REMOTE_MAP), 'cache', sha or '')
+        if sha and os.path.exists(cache):
+            lc, by = _lifecycle_of(open(cache, errors='ignore').read())
+            return lc, by, 'pusher remote_map+cache'
+    except Exception:
+        pass
+    return None
+
+def live_delete_offenders(delete_rels, state_fn=None):
+    """DELETE-LIVE GATE (W1DEL-1556a/1557a, 2026-12-17): the delete batch
+    deleted OPS-LANE-WAKEUP-ravi-R6 while Context-1555 had CLAIMED it
+    (CLAIM-Context-1555 queued 23 s earlier) and its seal then hit
+    FileNotFound. Refuse queueing a deletion of any instance whose fresh
+    lifecycle is CLAIMED/RUNNING/SUBMITTED/IN_REVIEW. BLOCKED/HELD/
+    CLAIMABLE/PENDING/DONE stay deletable (the batch-flaw rule deletes
+    BLOCKED batches). Unknown state passes HERE (a stale/absent mirror
+    must not block legit deletes on either side); the pusher re-checks
+    against the live head at push time and fails closed there.
+    Returns [(rel, lifecycle, claimed_by, source)]."""
+    out = []
+    for rel in delete_rels:
+        if not _INST_REL.match(rel): continue
+        st = (state_fn or remote_instance_state)(rel)
+        if st and st[0] in LIVE_LIFECYCLES:
+            out.append((rel, st[0], st[1], st[2]))
+    return out
+
+def test_delete_live_gate():
+    """Planted both ways: every live lifecycle refuses; BLOCKED/HELD/
+    CLAIMABLE/PENDING/DONE/unknown/non-instance/.files deletes pass."""
+    states = {'job_instances/A-ravi-R1.md': ('CLAIMED', 'Context-1555', 'planted'),
+              'job_instances/B-ravi-R1.md': ('RUNNING', 'TestB-1', 'planted'),
+              'job_instances/C-ravi-R1.md': ('SUBMITTED', 'TestB-1', 'planted'),
+              'job_instances/D-ravi-R1.md': ('IN_REVIEW', 'TestB-1', 'planted'),
+              'job_instances/E-ravi-R1.md': ('BLOCKED', 'TestB-0', 'planted'),
+              'job_instances/F-ravi-R1.md': ('HELD', '', 'planted'),
+              'job_instances/G-ravi-R1.md': ('CLAIMABLE', '', 'planted'),
+              'job_instances/H-ravi-R1.md': ('DONE', 'TestB-1', 'planted')}
+    rels = list(states) + ['job_instances/UNKNOWN-ravi-R1.md',
+                           'job_instances/A-ravi-R1.files/submit.md', 'hq/note.md']
+    got = live_delete_offenders(rels, state_fn=lambda r: states.get(r))
+    ok = [g[0] for g in got] == rels[:4] and got[0][1:] == ('CLAIMED', 'Context-1555', 'planted')
+    ok = ok and _lifecycle_of("---\nlifecycle: CLAIMED\nclaimed_by: Context-1555\n---\n") == ('CLAIMED', 'Context-1555')
+    ok = ok and _lifecycle_of("---\nlifecycle: BLOCKED\nclaimed_by: ''\n---\n") == ('BLOCKED', '')
+    # main-level plant: queueing the delete of a CLAIMED instance exits 37
+    # before anything enqueues; the same delete at BLOCKED passes the gate.
+    import contextlib, io
+    global L, LOG
+    with tempfile.TemporaryDirectory() as d:
+        old_L, old_LOG, old_rh, old_ris = L, LOG, remote_has, remote_instance_state
+        old_q = (gitq.L, gitq.QD, gitq.QUEUE, gitq.LOCK)
+        L, LOG = d + '/', os.path.join(d, 'jobcommit.log')
+        gitq.L = d + '/'; gitq.QD = d + '/gitq/'
+        gitq.QUEUE = gitq.QD + 'QUEUE.jsonl'; gitq.LOCK = gitq.QD + 'QUEUE.lock'
+        globals()['remote_has'] = lambda rel: True
+        try:
+            for lc, want in (('CLAIMED', 37), ('BLOCKED', None)):
+                globals()['remote_instance_state'] = \
+                    lambda rel, lc=lc: (lc, 'Context-1555', 'planted')
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    rc = main(['PLANTED-DEL', 'planted delete', '--files',
+                               'plans/job_instances/A-ravi-R1.md'])
+                ok = ok and (rc == want if want else rc != 37) \
+                    and (want is None or 'A-ravi-R1' in buf.getvalue())
+        finally:
+            L, LOG = old_L, old_LOG
+            gitq.L, gitq.QD, gitq.QUEUE, gitq.LOCK = old_q
+            globals()['remote_has'], globals()['remote_instance_state'] = old_rh, old_ris
+    print('DELETE-LIVE-GATE-TEST', 'PASS' if ok else f'FAIL {got}')
+    return ok
 
 def test_plans_root():
     """Planted (watchdog1548): env override wins; relative derivation from
@@ -1915,6 +2024,7 @@ def main(argv):
         ok = test_control_gate() and ok
         ok = test_plans_root() and ok
         ok = test_delete_queue() and ok
+        ok = test_delete_live_gate() and ok
         ok = test_rowless() and ok
         ok = test_inbox_batch_gate() and ok
         ok = test_report_phantom() and ok
@@ -1939,6 +2049,8 @@ def main(argv):
         return 0 if test_inbox_batch_gate() else 1
     if argv == ['--test-delete-queue']:
         return 0 if test_delete_queue() else 1
+    if argv == ['--test-delete-live']:
+        return 0 if test_delete_live_gate() else 1
     if argv == ['--test-report-phantom']:
         return 0 if test_report_phantom() else 1
     if len(argv) < 2 or argv[0].startswith('-'):
@@ -1974,6 +2086,15 @@ def main(argv):
                       f'exists neither locally nor on {BR}; fix the path (or fetch the mirror if it '
                       'landed remotely since), then commit again')
             return 33
+        _live_del = live_delete_offenders(
+            [os.path.relpath(p, os.path.realpath(L)) for p in extra_deletes])
+        if _live_del:
+            for _r, _lc, _by, _src in _live_del:
+                print(f'jobcommit: REFUSED {job_id} - deletion of {_r} refused: fresh lifecycle '
+                      f'{_lc} claimed_by {_by or "?"} ({_src}); a live instance is never deleted '
+                      f'under its worker (W1DEL-1557a) - let it finish, or kill/reclaim it first, '
+                      f'then delete and commit again')
+            return 37
     # BATCH-GATE MIRROR (exit 34): alloc pairing + duplicate inbox id,
     # before any row mint/held-locally side effect. See inbox_batch_gate_errors.
     if extra_present and job_only is not True:
@@ -2387,6 +2508,14 @@ def main(argv):
               'lock same --files set; rule 16 work-claim lock; rule 17 found/did '
               'binding; rule 18 expiry; rule 19 append-only registry; rule 20 new checker + executable consumer same --files set), then commit again')
         return 34
+    _live_del = live_delete_offenders(delete_rels)   # held .deletes flush re-checked (exit 37)
+    if _live_del:
+        for _r, _lc, _by, _src in _live_del:
+            print(f'jobcommit: REFUSED {job_id} - deletion of {_r} refused: fresh lifecycle '
+                  f'{_lc} claimed_by {_by or "?"} ({_src}); a live instance is never deleted '
+                  f'under its worker (W1DEL-1557a) - let it finish, or kill/reclaim it first, '
+                  f'then delete and commit again')
+        return 37
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files, deletes=delete_rels)
     _del = f', {len(e["deletes"])} deletions' if e.get('deletes') else ''
     line = f'{datetime.datetime.now(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} QUEUED {job_id} {stage}/{status}: {what} ({len(e["files"])} files{_del}, depth {gitq.depth()})'

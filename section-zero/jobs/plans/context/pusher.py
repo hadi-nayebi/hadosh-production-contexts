@@ -14,6 +14,7 @@ limit is never hit). Nobody else commits to this branch: jobcommit.py only enque
   pusher.py --selftest-seal-atomic   planted A-384 replay: sealed instance lands only in the same commit as its target_files (no GitHub)
   pusher.py --selftest-stamp-regress planted A-383/A-367 replay: review stamp older/different-by vs head never pushes (no GitHub)
   pusher.py --selftest-delete-precedence planted DELETE-PRECEDENCE-1510: newest queued op per path wins, delete vs content both ways (no GitHub)
+  pusher.py --selftest-delete-live planted DELETE-LIVE: queued deletion of a CLAIMED/RUNNING/SUBMITTED/IN_REVIEW instance refused at push (no GitHub)
   pusher.py --selftest-noema-pull   planted-fixture test of the Noema row pull (no GitHub)
 
 Each cycle:
@@ -1262,6 +1263,86 @@ def stamp_offender(rel, rem, data):
     return None
 
 
+LIVE_DELETE_STATES = ('CLAIMED', 'RUNNING', 'SUBMITTED', 'IN_REVIEW')
+
+def delete_live_offender(rel, rem):
+    """DELETE-LIVE GATE (W1DEL-1556a/1557a, 2026-12-17): the queued delete
+    batch deleted OPS-LANE-WAKEUP-ravi-R6 in batch 8e82184f1 while its head
+    lifecycle was CLAIMED by Context-1555 (claim landed one batch earlier);
+    the worker's seal then hit FileNotFound. Authoritative half of the gate:
+    plan_batch reads the LIVE head map `rem`, so a claim landing between
+    queue and push is still caught. Head bytes come from the blob cache
+    snapshot() fills each cycle; a cache miss on an instance refuses
+    (cannot prove it is not live; snapshot fetches missing-locally blobs,
+    so it self-heals next cycle) instead of deleting blind -- the
+    stamp_offender precedent. BLOCKED/HELD/CLAIMABLE/PENDING/DONE delete
+    normally (batch-flaw rule). Returns the refusal reason or None."""
+    if not _INST_RE.match(rel): return None
+    cur = rem.get(PRE + rel)
+    if cur is None: return None   # already gone on the branch: goal state holds
+    if not os.path.exists(CACHE + cur):
+        return 'head blob not in cache, cannot prove instance is not live; delete held one cycle'
+    t = open(CACHE + cur, errors='ignore').read()
+    m = re.search(r'^---\n(.*?)\n---', t, re.S)
+    fm = m.group(1) if m else t[:4000]
+    lc = re.search(r'^lifecycle:\s*["\']?([A-Z_]+)', fm, re.M)
+    if lc and lc.group(1) in LIVE_DELETE_STATES:
+        by = re.search(r'^claimed_by:\s*["\']?([^"\'\n]*)', fm, re.M)
+        return (f'fresh lifecycle {lc.group(1)} claimed_by {(by.group(1).strip() if by else "") or "?"} '
+                f'at head; a live instance is never deleted under its worker (W1DEL-1557a)')
+    return None
+
+
+def selftest_delete_live():
+    """Planted both ways (DELETE-LIVE): CLAIMED + cache-miss instance deletes
+    refused by name and absent from items/ledger; BLOCKED/CLAIMABLE instance
+    and non-instance deletes land as items None."""
+    global L, CACHE
+    import tempfile as _tf
+    old_L, old_CACHE = L, CACHE
+    old_fut, old_rev = gitq.future_updated_offenders, gitq.review_claim_flip_offenders
+    gitq.future_updated_offenders = lambda rels: []
+    gitq.review_claim_flip_offenders = lambda rels, who: []
+    try:
+        with _tf.TemporaryDirectory() as d:
+            L = d + '/'; CACHE = d + '/cache/'; os.makedirs(CACHE)
+            def plant(rel, lc, by='', cache=True):
+                data = f"---\ninstance_id: {rel}\nlifecycle: {lc}\nclaimed_by: {by}\n---\nbody\n".encode()
+                sha = blob_sha(data)
+                if cache: open(CACHE + sha, 'wb').write(data)
+                return sha
+            rem = {PRE + 'job_instances/LIVE-ravi-R6.md': plant('LIVE-ravi-R6', 'CLAIMED', 'Context-1555'),
+                   PRE + 'job_instances/REV-ravi-R1.md': plant('REV-ravi-R1', 'IN_REVIEW', 'TestB-1'),
+                   PRE + 'job_instances/MISS-ravi-R1.md': plant('MISS-ravi-R1', 'CLAIMABLE', cache=False),
+                   PRE + 'job_instances/DEAD-ravi-R1.md': plant('DEAD-ravi-R1', 'BLOCKED', 'TestB-0'),
+                   PRE + 'job_instances/FREE-ravi-R1.md': plant('FREE-ravi-R1', 'CLAIMABLE'),
+                   PRE + 'hq/note.md': blob_sha(b'# note\n')}
+            dels = ['job_instances/LIVE-ravi-R6.md', 'job_instances/REV-ravi-R1.md',
+                    'job_instances/MISS-ravi-R1.md', 'job_instances/DEAD-ravi-R1.md',
+                    'job_instances/FREE-ravi-R1.md', 'hq/note.md']
+            groups = [('PLANTED-DELETE-LIVE',
+                       {'msgs': ['report/done: planted'], 'author': 'ravi', 'entries': [],
+                        'deletes': dels}, [])]
+            items, ledger, (ta, td), _ = plan_batch(groups, [], rem)
+            ok = (PRE + 'job_instances/LIVE-ravi-R6.md' not in items
+                  and PRE + 'job_instances/REV-ravi-R1.md' not in items
+                  and PRE + 'job_instances/MISS-ravi-R1.md' not in items
+                  and items.get(PRE + 'job_instances/DEAD-ravi-R1.md', 'x') is None
+                  and items.get(PRE + 'job_instances/FREE-ravi-R1.md', 'x') is None
+                  and items.get(PRE + 'hq/note.md', 'x') is None
+                  and ledger and ledger[0]['deletes'] == ['hq/note.md',
+                      'job_instances/DEAD-ravi-R1.md', 'job_instances/FREE-ravi-R1.md']
+                  and any('LIVE-ravi-R6' in r and 'CLAIMED' in r and 'Context-1555' in r
+                          for r in DELETES_REFUSED)
+                  and any('MISS-ravi-R1' in r and 'not in cache' in r for r in DELETES_REFUSED))
+            print('pusher delete-live selftest', 'PASS' if ok else
+                  f'FAIL items={list(items)} refused={DELETES_REFUSED} ledger={ledger}')
+            return 0 if ok else 1
+    finally:
+        L, CACHE = old_L, old_CACHE
+        gitq.future_updated_offenders, gitq.review_claim_flip_offenders = old_fut, old_rev
+
+
 def seal_targets(rel, data):
     """SEALATOMIC (A-384). Pure. For job_instances/<IID>.md whose lifecycle is SUBMITTED/IN_REVIEW/DONE,
     return its own target_files as plans-relative rels (the instance itself excluded); else None.
@@ -1475,6 +1556,9 @@ def plan_batch(groups, sweep, rem):
             rp = PRE + rel
             if rel in content_rels and rel not in newest_delete:
                 DELETES_REFUSED.append(rel + ' (newer content queued after the deletion; newest op wins)'); continue
+            _live_why = delete_live_offender(rel, rem)   # DELETE-LIVE (W1DEL-1557a): never delete under a live worker
+            if _live_why:
+                DELETES_REFUSED.append(f'{rel} ({_live_why})'); continue
             if os.path.exists(L + rel) and rel in newest_delete and not (rp in rem and blob_sha(open(L + rel, 'rb').read()) == rem[rp]) \
                     and os.path.getmtime(L + rel) <= delete_ts[rel]:
                 # DELETE-PRECEDENCE-1510: a local copy last written BEFORE the newest queued op (a deletion)
@@ -2096,6 +2180,7 @@ def main(a):
     if '--selftest-noema-pull' in a: return selftest_noema_pull()
     if '--selftest-inbox-create-only' in a: return selftest_inbox_create_only()
     if '--selftest-delete-precedence' in a: return selftest_delete_precedence()
+    if '--selftest-delete-live' in a: return selftest_delete_live()
     if '--selftest-delete' in a: return selftest_delete()
     if '--selftest-binary' in a: return selftest_binary_route()
     if '--selftest-verify' in a: return selftest_verify()

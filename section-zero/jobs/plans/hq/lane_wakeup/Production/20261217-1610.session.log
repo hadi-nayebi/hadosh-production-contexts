@@ -1,0 +1,32 @@
+session_id: prod-worker-20261217-1610-a1
+16:09:27 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py; mkdir -p lane_wakeup/Production scratch
+16:09:27 step 1 EXIT 0 stamp 20261217-1609, files present
+16:09:40 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15)
+16:09:40 step 2 EXIT 0 worker layer only, resp-debt escalation not pick block
+16:09:55 step 3 RUN cat plans/AGENTS.md plans/job_types/AGENTS.md
+16:09:55 step 3 EXIT 0 house rules read
+16:10:00 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+16:10:00 step 4 EXIT 0 seen ok, open list many REPEATED (A-49..A-422), lens allocation
+16:10:05 step 5 RUN ls -t Production/*.md; cat previous 1556 TLDR
+16:10:05 step 5 EXIT 0 previous pair 1556 present, format confirmed
+16:10:16 step 6 RUN git fetch -q --depth 1500 origin muse/sz-jobs in repo; rev-parse FETCH_HEAD
+16:10:16 step 6 EXIT 0 fetch 0 head a9750a835ad4
+16:10:37 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1610 --side ravi --run-kind production --claim
+16:11:08 step 7 EXIT 0 CLAIMED PDF-LEGIBILITY-U4-ravi-CAL9 kill 21:30:43Z claim-commit queued CLAIM-Production-1610
+16:11:00 step 8 RUN read instructions file Production-1610 claim (565 lines) + instance front matter + history files heads
+16:11:00 step 8 EXIT 0 CAL9 anchor U4 29p expected PASS, skill pin pair present, run_kind test accept_output false
+DECIDE render_width 400, measure smallest balloon cap per page on renders; no-lettering pages caption_px null verdict fail (pass-with-null refused, A-314 class)
+16:12:30 step 9 RUN git hash-object 4 sources; pdftoppm -png -scale-to-x 400 approved U4; rename render-01.. to render-1..
+16:12:30 step 9 EXIT 0 4/4 pins match, 29 renders 400x283, pdffonts empty
+16:13:30 step 10 RUN contact sheets + enlarged p2/p6 balloon crops, read renders
+16:13:30 step 10 EXIT 0 balloon p2-p6 cap ~4.5px@400; p1 status, p7-p19 description, p20-p25 stills, p26-p29 appendix no balloon lettering
+16:15:06 step 11 RUN deliverable checks from instance yaml (6 kinds)
+16:15:06 step 11 EXIT 0 checks 6/6 exit 0
+16:15:06 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U4-ravi-CAL9 --output plans/job_instances/PDF-LEGIBILITY-U4-ravi-CAL9/checklist.json
+16:15:10 step 12 EXIT 0 SUBMITTED own 4.4 ENG-seal-16150731 queued 33 files
+16:15:40 step 13 RUN PIPELINE head/grep allocation lens; asks open > scratch, grep CAL9
+16:15:40 step 13 EXIT 0 PIPELINE 20:28Z claimable ravi/test 6 noema/test 9, ravi-builder 3 ravi-reviewer 6, production queued 0; 63 open asks, no U4 CAL9 ask (A-314 covers shape)
+16:16:00 step 14 RUN write TLDR 20261217-1610.md with lens + 63 open asks reprinted
+16:16:00 step 14 EXIT 0 TLDR written
+16:17:08 step 15 RUN python3 plans/context/jobcommit.py TLDR-P1610 Production 1610 wakeup PDF-LEGIBILITY-U4-ravi-CAL9 --files <instance+checklist+29 renders+submit> plans/hq/lane_wakeup/Production/20261217-1610.md plans/hq/lane_wakeup/Production/20261217-1610.session.log plans/hq/asks.jsonl --author ravi
+16:17:09 step 15 EXIT 0 QUEUED TLDR-P1610 35 files depth 5
