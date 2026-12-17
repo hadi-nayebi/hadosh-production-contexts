@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261217-0502-19931359
+05:02:46 step 1 RUN git fetch + asks seen/open/lens
+05:02:51 step 1 EXIT 0 fetch+asks done, outputs saved scratch
+05:02:57 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0502 --side ravi --claim
+05:04:13 step 2 EXIT 0 pick output saved scratch
+05:04:18 step 3 RUN read claim instructions file + history files listed
+05:04:18 step 3 EXIT 0 history section located
+05:04:41 step 4 RUN read history files + instance fields + source sha check
+05:04:41 step 4 EXIT 0 fields+shas checked
+05:04:48 step 5 RUN jobs.py seal --help
+05:04:49 step 5 EXIT 0 seal usage read
+05:05:23 step 6 RUN write TEST report + stamp TLDR identical with open asks appended
+05:05:23 DECIDE report_file is TEST-OPS-LANE-WAKEUP-ravi-R4.md and cron stamp file both required; write identical text to both, duplication finding F5
+05:05:23 step 6 EXIT 0 reports written
+05:05:30 step 7 RUN jobs.py seal OPS-LANE-WAKEUP-ravi-R4 --no-commit --output TEST report
+05:05:31 step 7 EXIT 0 seal done
+05:05:45 step 8 RUN fix stamps to submitted 05:05 own/wall 2.9 + run deliverable checks verbatim from instance
+05:05:45 step 8 EXIT 0 checks run
+05:05:52 step 9 RUN check asks ledger changed + jobcommit TLDR-0502
+05:05:55 step 9 EXIT 0 jobcommit done
+05:06:10 step 10 RUN verify TLDR head + session counts, requeue session log
+05:06:10 step 10 EXIT 0 TLDR verified queued TLDR-0502

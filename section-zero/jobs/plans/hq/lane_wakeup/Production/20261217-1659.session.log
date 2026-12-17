@@ -1,0 +1,24 @@
+session_id: prod-1659-a6d48f0b
+17:00:51 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+17:00:51 step 1 EXIT 0 seen; open asks listed (REPEATED set, newest A-457)
+17:00:51 DECIDE stamp 20261217-1659 free, previous 1650 paired resp exists
+17:01:02 step 2 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+17:01:18 step 2 EXIT 0 lens production
+17:01:18 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1659 --side ravi --run-kind production --claim
+17:01:49 step 3 EXIT 0 CLAIMED PDF-ASSEMBLE-U8-ravi-REG6 kill 22:21:24Z claim-commit queued CLAIM-Production-1659
+17:03:07 step 4 RUN verify source pins + history heads + ls target
+17:03:32 step 4 EXIT 0 10/10 source pins match, history heads read, target dir absent (A-140)
+17:03:32 step 5 RUN mkdir target + python3 plans/core/pdf/build_unit_pdf.py --instance PDF-ASSEMBLE-U8-ravi-REG6
+17:04:26 step 5 EXIT 0 pdf sha 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9 record written 15 panels 5 pages
+17:04:26 step 6 RUN panel-map --emit + write submit.md + pdftotext p1 + render look
+17:05:03 step 6 EXIT 0 panel_map PASS submit written p1 blind withheld p2 viewed upright 2x2 PatrickHand emb+sub only
+17:05:03 step 7 RUN 8 deliverable checks verbatim
+17:05:10 step 7 EXIT 0 checks 8/8 exit 0
+17:05:10 step 8 RUN lens production: PIPELINE head + grep production/awaiting/overdue
+17:05:42 step 8 EXIT 0 PIPELINE gen 2026-12-17T20:28:06Z production queued 0 claimable 15 test-only awaiting-review 6 xrev 3 overdue 1
+17:05:42 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-ASSEMBLE-U8-ravi-REG6 --output unit-08.pdf
+17:06:25 step 9 EXIT 0 sealed SUBMITTED own 4.3 ENG-seal-17054237 queued
+17:06:25 step 10 RUN write TLDR 1659 + asks reprint (27 open)
+17:06:25 step 10 EXIT 0 TLDR written asks 27 repeated
+17:06:25 step 11 RUN jobcommit TLDR-P1659
+17:06:41 step 11 EXIT 0 jobcommit TLDR-P1659 queued (see output)

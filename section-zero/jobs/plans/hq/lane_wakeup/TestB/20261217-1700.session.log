@@ -1,0 +1,16 @@
+session_id: TestB-1700-worker-50c33f9e
+17:01:53 step 1 RUN git fetch + asks seen/open/lens + prev wake read
+17:02:17 step 1 EXIT 0 fetch ok asks 69 open lens production prev 1656+resp present
+17:02:17 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1700 --side ravi --claim
+17:02:47 step 2 EXIT 0 CLAIMED PDF-ASSEMBLE-U9-ravi-REG6 resp-debt2 blocked R11/R20
+17:03:29 step 3 RUN read instance + history 6 files + type deliverables
+17:04:13 step 3 EXIT 0 history 6 read; builder --instance; panel_map dir absent locally
+17:04:13 step 4 RUN python3 plans/core/pdf/build_unit_pdf.py --instance PDF-ASSEMBLE-U9-ravi-REG6
+17:04:53 step 4 EXIT 0 pdf sha 77d63727 record written
+17:04:53 step 5 RUN panel-map --emit + submit.md + 8 deliverable checks
+17:06:04 step 5 EXIT 0 checks 8/8 panel_map emitted looked p1+p2
+17:06:04 step 6 RUN jobs.py seal PDF-ASSEMBLE-U9-ravi-REG6
+17:07:00 step 6 EXIT 0 sealed SUBMITTED own 3.9 ENG-seal queued
+DECIDE assemble via build_unit_pdf.py --instance (v15 withheld cover), panel_map via checker --emit never hand-written, build.log excluded (not in target_files)
+17:07:00 step 7 RUN write TLDR 20261217-1700.md + jobcommit TLDR-B1700
+17:07:20 step 7 EXIT 0 TLDR written, committing

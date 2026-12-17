@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261217-1702-88976-03838
+17:03:26 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+17:03:26 step 1 EXIT 0 seen
+17:03:26 step 2 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+17:03:26 step 2 EXIT 0 open asks captured
+17:03:26 step 3 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+17:03:27 step 3 EXIT 0 lens
+17:03:27 step 4 RUN git fetch repo muse/sz-jobs
+17:03:28 step 4 EXIT 0 fetched
+17:03:38 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1702 --side ravi --claim
+17:03:53 step 5 EXIT 0 claim output in scratch
+17:05:12 step 6 RUN python3 plans/core/jobs/jobs.py run-checks PDF-PANEL-IMAGE-U11S2P4-ravi-REG5
+17:05:19 step 6 EXIT 0 run-checks
+17:05:19 step 7 RUN sha256sum sources+plate/image and git ls-tree FETCH_HEAD instance paths
+17:05:19 step 7 EXIT 0 pins+git presence checked
+17:05:19 DECIDE recommend yes: viewed plate, composition matches brief, blank tokens/cards, dark void, no text/split; plus signs are symbols not lettering
+17:06:19 step 8 RUN write TLDR 20261217-1702.md
+17:06:19 step 8 EXIT 0 TLDR written
+17:06:19 step 9 RUN python3 plans/context/jobcommit.py TLDR-1702 "Context 1702 fallback review PANEL U11S2P4 REG5" --files plans/hq/lane_wakeup/Context/20261217-1702.md plans/hq/lane_wakeup/Context/20261217-1702.session.log --author ravi
+17:06:19 step 9 EXIT 0 jobcommit
