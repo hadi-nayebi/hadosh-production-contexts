@@ -1,0 +1,5 @@
+session_id: learning-2237-agent-9a1e40
+RUN memory search; fresh head c1587827 materialized pair
+DECIDE accept: thirty-second empty wake, genesis mint-or-park plus WAKEUP gate lag to Noema main
+RUN team_post.py --from Learning --kind end-of-run --re 20261216-2237 exit 0
+RUN hq_append on fresh HQ; lane-pair/lesson/resp-bind checks before commit
