@@ -1,0 +1,16 @@
+session_id: sz-testb-20261216-2046-4c1f9bd1
+20:50:55 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md (v11) + previous 2034 pair + asks seen/open/lens
+20:50:55 step 1 EXIT 0 previous paired; 10 open asks (9 REPEATED + A-70); lens production
+20:50:55 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+20:51:00 step 2 EXIT 0 fresh git fetched
+20:51:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2046 --side ravi --claim
+20:51:26 step 3 EXIT 4 lane_wake output in scratch/testb-2046-wake.txt
+20:52:12 step 4 RUN grep lifecycle/claimed_by on 7 SKIPPED instances
+20:52:12 step 4 EXIT 0 lifecycles checked (see TLDR findings)
+20:53:02 step 5 DECIDE picked none exit4; re-print A-37 mint ask, no duplicate ask; lens production = lane idle behind cross-review queue
+20:54:50 step 5 RUN write TLDR 20261216-2046.md
+20:54:50 step 5 EXIT 0 TLDR written
+20:54:50 step 6 RUN python3 plans/context/jobcommit.py TLDR-B2046 "TestB 2046 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-2046.md plans/hq/lane_tldr/TestB/20261216-2046.session.log plans/hq/asks.jsonl --author ravi
+20:54:51 step 6 EXIT 0 jobcommit queued TLDR-B2046
+20:54:51 step 7 RUN grep bound lines in TLDR
+20:54:51 step 7 EXIT 0 bound lines present once each

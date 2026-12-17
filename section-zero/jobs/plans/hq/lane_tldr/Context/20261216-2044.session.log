@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261216204440-3b7b6164
+20:44:40 step 1 RUN git fetch fresh muse/sz-jobs + lane_wake claim Context ravi
+20:44:42 step 1 EXIT 0 fresh git fetched
+20:45:12 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2044 --side ravi --claim
+20:45:32 step 2 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+20:49:10 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+20:49:10 step 3 EXIT 0 open A-47 A-53 A-56 A-58 REPEATED; lens allocation
+20:49:10 DECIDE picked none exit 4; previous 2035 now paired; reprint A-47 not new ask
+20:49:10 step 4 RUN write TLDR plans/hq/lane_tldr/Context/20261216-2044.md
+20:49:10 step 4 EXIT 0 TLDR written
+20:49:10 step 5 RUN python3 plans/context/jobcommit.py TLDR-2044 "Context 2044 lane TLDR picked none" --files plans/hq/lane_tldr/Context/20261216-2044.md plans/hq/lane_tldr/Context/20261216-2044.session.log --author ravi
+20:50:35 step 5 EXIT 0 QUEUED TLDR-2044 catalog/done (rowless) 2 files depth 10

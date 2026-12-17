@@ -1,6 +1,6 @@
 {
- "t": "2026-12-16T19:05",
- "source": "sz-deviation-top10 round 6; C143+C181 closed gate-verified, refill C413/C414 queue order; C417 placement contested r-1293; C418/C419 after C417",
+ "t": "2026-12-16T20:39",
+ "source": "sz-deviation-top10 round 7; DONE 0/10, deviation 249/419 (+9 audit regressions); C417 swap in per Noema n-2305/n-2307, C414 refill-first",
  "hadi_gated_excluded": [
   "C223",
   "C018"
@@ -14,11 +14,11 @@
   "C165",
   "C172",
   "C412",
+  "C417",
   "C413",
   "C414",
   "C415",
   "C416",
-  "C417",
   "C418",
   "C419",
   "C219",

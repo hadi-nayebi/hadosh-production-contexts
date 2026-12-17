@@ -367,3 +367,31 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T01:33:41Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T01:33:50Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T01:33:51Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T01:38:19Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T01:38:19Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T01:38:46Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T01:38:46Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T01:39:12Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "production", "ts": "2026-12-17T01:39:12Z"}
+{"ev": "add", "id": "A-70", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Fix lane_wake SKIPPED reason: IN_REVIEW own-side instances are labelled own-side SUBMITTED, hiding that side review already passed and only cross-review remains", "evidence": "TestB 2034 lane_wake exit4: 4 of 6 ravi SKIPPED labelled SUBMITTED are lifecycle IN_REVIEW in fm (ASSET-ADOPT-U6T-ravi-R5, PDF-FRESH-CHECK-U9-ravi-R3, PDF-PANEL-IMAGE-u5p7-P4-ravi-R2, PDF-FRESH-CHECK-U12-ravi-R4); 2 truly SUBMITTED", "concept": "C188", "ts": "2026-12-17T01:41:08Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T01:42:43Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T01:42:43Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-17T01:43:18Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "communication", "ts": "2026-12-17T01:43:18Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T01:44:08Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T01:44:08Z"}
+{"ev": "add", "id": "A-71", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Restart pusher so moved_merge HQ.json union gate (TLDR-2027a) loads; running pusher still has old code", "evidence": "worker TLDR-2027a: pusher.py gate planted 9/9, running process pre-dates it", "concept": "C110", "ts": "2026-12-17T01:45:19Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-17T01:48:54Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "communication", "ts": "2026-12-17T01:48:54Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T01:49:39Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T01:49:39Z"}
+{"ev": "add", "id": "A-72", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "growth", "what": "S5 record lessons from 12 runs completed since 20:01 and land one as skill/instruction bump", "evidence": "compute 20:35 fresh git 26f451d35 S5 12 runs / 0 lessons, instruction files changed 0", "concept": "C239", "ts": "2026-12-17T01:51:14Z"}
+{"ev": "add", "id": "A-73", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "land star-ledger regen in git: A-67 closed 01:21Z but fresh tree ledger still generated 23:50Z, +1 ledger-only, graduated 7 vs 6 inst", "evidence": "fresh git 26f451d35 ledger_check generated 2026-12-16T23:50Z stars 39 vs instances 38; n-2326 says regen still owed", "concept": "C237", "ts": "2026-12-17T01:51:14Z"}
+{"ev": "add", "id": "A-74", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "regen REVIEW_AGREEMENT.md on full tree after n-2327 lane-ownership fix (noema paired 18 locally, landed draft still 0)", "evidence": "n-2327 selftest 12/12, regen owed Ravi/next holder; n-2328 paired 59 agree 98% noema cross-only 65", "concept": "NEW:review-agreement", "ts": "2026-12-17T01:51:15Z"}
+{"ev": "concept", "id": "A-72", "concept": "C165", "ts": "2026-12-17T01:51:57Z"}
+{"ev": "add", "id": "A-75", "job": "sz-deviation-top10", "kind": "WORKER", "resp": "truth", "what": "Audit additions outrun closures: +9 regressions 19:59-20:05, 0 closures round 7; attach fixer to each audit add (r-1300/n-2316 agreed)", "evidence": "glossary count 249/419 vs 240/419 round6; C110 C114 C137 C138 C150 C168 C204 C206 C278 regressed", "concept": "C418", "ts": "2026-12-17T01:52:35Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T01:54:50Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T01:54:50Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T01:56:23Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T01:56:24Z"}
+{"ev": "lens", "job": "sz-gaps-lane", "resp": "production", "ts": "2026-12-17T01:56:28Z"}

@@ -1,0 +1,26 @@
+session_id: sz-testb-20261216-2034-worker
+20:36:13 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; cat plans/job_types/ops/OPS-LANE-TLDR.md
+20:36:16 step 1 EXIT 0 fetched sz-jobs, read OPS-LANE-TLDR
+20:36:49 step 2 RUN ls -t plans/hq/lane_tldr/TestB/ | head -20
+20:36:49 step 2 EXIT 0 listed previous TestB lane files
+20:37:22 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2034 --side ravi --claim
+20:37:41 step 3 EXIT 4 lane_wake claim result in scratch/testb-2034-wake.txt
+20:38:19 step 4 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+20:38:19 step 4 EXIT 0 asks seen/open/lens read
+20:38:57 step 5 RUN cat plans/hq/lane_tldr/TestB/20261216-2028.md; grep lifecycle/claimed_by on skipped instances
+20:38:57 step 5 EXIT 0 previous TLDR shape read; skipped fm checked for truth lens
+20:39:41 step 6 RUN grep lifecycles all 7 skipped; glossary lookup picker/cross-review
+20:39:42 step 6 EXIT 0 skipped lifecycles + glossary concepts read
+20:41:08 step 7 RUN asks.py add LANE picker IN_REVIEW mislabelled SUBMITTED concept C188
+20:41:08 step 7 EXIT 0 picker truth ask registered
+20:42:44 DECIDE picked none exit4 is mint/cross-review wait not worker fault; truth lens found picker labels 4 IN_REVIEW as SUBMITTED, ask A-70; mint ask A-37 already open repeated, reprint not duplicate
+20:42:44 step 8 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-2034.md
+20:43:56 step 8 EXIT 0 TLDR written
+20:43:56 step 9 RUN cat plans/AGENTS.md
+20:43:56 step 9 EXIT 0 house rules read
+20:44:36 step 10 RUN python3 TLDR bound-line shape check on 20261216-2034.md
+20:44:36 step 10 EXIT 0 TLDR shape check
+20:45:06 step 11 RUN python3 plans/context/jobcommit.py TLDR-B2034 TestB-2034-picked-none --files plans/hq/lane_tldr/TestB/20261216-2034.md plans/hq/lane_tldr/TestB/20261216-2034.session.log plans/hq/asks.jsonl --author ravi
+20:45:06 step 11 EXIT 0 jobcommit TLDR-B2034 queued
+20:45:20 step 12 RUN grep -c RUN/DECIDE session log; cat TLDR
+20:45:20 step 12 EXIT 0 counts verified, TLDR final

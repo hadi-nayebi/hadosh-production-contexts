@@ -671,10 +671,22 @@ def moved_merge(rel, local, base, theirs):
         r = branchsync.instance_resolve(local, base, theirs)
         if r is None: return None, branchsync.instance_conflict_why(local, base, theirs) + ' (no union)'   # MAIN-1958c named reason
         return r[1], 'instance ' + r[0]
+    if rel == 'hq/HQ.json':
+        # A-68 (2026-12-16 20:27): this path --union-spliced a pretty-printed
+        # HQ.json with a compact-appended copy of itself (2,440 identical
+        # duplicate messages, stray '},' at line 35017, json.load dead and
+        # every hq_append with it). HQ is an append-only id log: merge by
+        # id-union only, never textual union; unparseable side -> refuse.
+        hu = branchsync.hq_union(theirs, local)
+        if hu is None: return None, 'HQ id-union failed (unparseable side or tail shape; no textual union)'
+        return hu, 'hq id-union'
     with tempfile.TemporaryDirectory() as d:
         for n, v in (('l', local), ('b', base or b''), ('r', theirs)): open(os.path.join(d, n), 'wb').write(v)
         out = subprocess.run(['git', 'merge-file', '-p', '--union'] + [os.path.join(d, n) for n in 'lbr'], capture_output=True).stdout
     if rel.endswith('.md') and not _fm_parse_ok(out): return None, 'union result front matter unparseable'
+    if rel.endswith('.json'):
+        try: json.loads(out)
+        except Exception: return None, 'union result JSON unparseable'
     return out, 'union'
 
 
@@ -724,8 +736,25 @@ def selftest_moved_merge():
     # 6. plain append-log .md still unions both sides
     out, w = moved_merge('plan/LOG.md', b'a\nb\nL\n', b'a\nb\n', b'a\nb\nR\n')
     if out is None or b'L' not in out or b'R' not in out: why.append(f'6 append log union lost a side ({w})')
+    # 7. A-68 replay: HQ.json pretty (theirs) vs compact-appended (local) must
+    # id-union, never textual-union splice into duplicate/unparseable shape
+    pretty = json.dumps({'messages': [{'id': 'a'}, {'id': 'b'}]}, indent=1).encode()
+    compact = b'{\n"messages": [\n{"id": "a"},\n{"id": "b"},\n{"id": "c"}\n ]\n}\n'
+    out, w = moved_merge('hq/HQ.json', compact, None, pretty)
+    try: ids = [m['id'] for m in json.loads(out)['messages']] if out else []
+    except Exception: ids = []
+    if ids != ['a', 'b', 'c']: why.append(f'7 HQ merge not id-union {ids} ({w})')
+    # 8. A-68 corrupt shape as a side -> refused, never written
+    corrupt = pretty[:-3] + b'},\n{"id": "a"}\n]\n  },\n{"id": "d"}\n ]\n}\n'
+    out, w = moved_merge('hq/HQ.json', corrupt, None, pretty)
+    if out is not None: why.append('8 corrupt HQ side merged instead of refused')
+    # 9. other .json whose union breaks parsing -> refused
+    out, w = moved_merge('plan/X.json', b'{"a": 1}\n', b'{"a": 0}\n', b'{"a": 2}\n')
+    if out is not None:
+        try: json.loads(out)
+        except Exception: why.append('9 unparseable JSON union written')
     ok = not why
-    print('pusher moved-merge selftest', 'PASS 6/6' if ok else 'FAIL ' + '; '.join(why)); return 0 if ok else 1
+    print('pusher moved-merge selftest', 'PASS 9/9' if ok else 'FAIL ' + '; '.join(why)); return 0 if ok else 1
 
 
 def log_line(s):
