@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U8T-noema-R7
 type_version: 7
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'ASSET-ADOPT v7 test round R7 (noema): adopt unit-08 storyboard PDF plans/context/units/unit-08/unit-08-storyboard-v2.pdf into per-side test registry plans/context/assets/registry-test-noema.json
   as ADOPT-U8-STORYBOARD-V2-PDF; evidence plans/context/units/unit-08/REF.md cites asset_path in full (A-52 fix, PDF in git); new input after U7 R6; same input/version both sides; test entries never merge
@@ -125,8 +125,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-2154
+claimed_at: '2026-12-17T02:56:12+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -153,7 +153,9 @@ input_sha: df1fea724187a12aa6a41f51db64d34bb6785ea0
 history:
 - 2026-12-17T02:46:34+00:00 PLANNED->PENDING minted
 - 2026-12-17T02:47:10+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T02:56:12+00:00 CLAIMABLE->CLAIMED by Forward-2154
+kill_at: '2026-12-17T03:06:12+00:00'
+claimed_head: 2bb7eb5b4a384331738f313b86575675fc58a66b
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry
