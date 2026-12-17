@@ -1,0 +1,12 @@
+session_id: ctx-20261216-1913-worker
+19:13:42 step 1 RUN git fetch + read prev TLDR/resp + OPS-LANE-TLDR v11
+19:13:44 step 1 EXIT 0 fresh fetch ok, prev 1909 paired
+19:13:44 step 2 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+19:13:58 step 2 EXIT 0 asks A-29/A-31 REPEATED open, lens communication
+19:13:58 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1913 --side ravi --claim
+19:14:53 step 3 EXIT 4 NONE claimable, 5 SKIPPED side noema != ravi, no unreadable WARN this wake
+19:14:53 step 4 RUN grep -c '^done_at:' plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.md; ls plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.md
+19:15:13 step 4 EXIT 0 done_at count 1, A-31 fault appears fixed, main to close
+19:15:13 DECIDE picked none exit 4, stop per OPS-LANE-TLDR, no hand pick
+19:15:55 step 5 RUN python3 plans/context/jobcommit.py TLDR-1913 'Context 1913 picked none exit 4' --files plans/hq/lane_tldr/Context/20261216-1913.md plans/hq/lane_tldr/Context/20261216-1913.session.log plans/hq/asks.jsonl --author ravi
+19:15:55 step 5 EXIT 0 queued TLDR-1913

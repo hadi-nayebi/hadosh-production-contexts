@@ -11,8 +11,12 @@ Owed is derived from real DONE inputs only (the chain grows as producers land):
   PDF-PANEL-IMAGE  1 per panel listed in a DONE DRAFT's draft.json
   PDF-SEG-IMAGE    1 per segment whose DRAFT is DONE
   PDF-ASSEMBLE     1 per unit whose every segment's SEG-IMAGE is DONE
-  ASSET-PLAN       1 per unit whose context/units/<unit>/STAMPS.md carries a STAMP or FINAL row
-                   (the type's ready_when; a plan on that sha already DONE covers it, test or production)
+  ASSET-PLAN       1 per unit whose STAMPS.md carries a STAMP or FINAL verdict row
+                   (n-2249: owed was '?' with no rule; stamped U1-U5 plans DONE on sha
+                   means owed 5, gaps 0 — unknown is not a gap, and a newly stamped
+                   unit with no plan must flag)
+                   (merged with Noema n-2262 rule: context/units/<unit>/STAMPS.md, the type's
+                   ready_when; a DONE plan on that sha covers it, test or production)
 Graduated types come from the star ledger (job_types/_plan_jobs/star_ledger.json, the same
 source pipeline.py/lane_wake.py read), never a hardcoded list: a type that graduates appears
 here on the next run. Ledger unreadable/empty -> fallback to the known chain types, noted.
@@ -127,9 +131,12 @@ def compute(insts, plans=PLANS):
         u = f"unit-{n:02d}"
         stamps = os.path.join(plans, "context", "units", u, "STAMPS.md")
         try: txt = open(stamps, encoding="utf-8", errors="replace").read()
-        except Exception: continue
-        if re.search(r"(?m)^\|[^\n]*\b(STAMP|FINAL)\b", txt) or re.search(r"(?m)^(STAMP|FINAL)\b", txt):
-            owe(("ASSET-PLAN", u, "", ""), f"{u} STAMPS.md STAMP/FINAL row")
+        except OSError: continue
+        # verdict cell (Ravi n-2249) or a bare STAMP/FINAL line (Noema n-2262). Noema's
+        # any-word-in-row form was not kept: feedback file names like PDF-FINAL would
+        # owe a plan for an unstamped (HOLD) row.
+        if re.search(r"\|\s*(STAMP|FINAL)\s*\|", txt) or re.search(r"(?m)^(STAMP|FINAL)\b", txt):
+            owe(("ASSET-PLAN", u, "", ""), f"{u} STAMPS.md STAMP/FINAL verdict row")
     for u in UNITS:
         owe(("PDF-SEGMENT", u, "", ""), "unit")
         ctx_src = Counter(s for f in live if f.get("type_id") == "PDF-SEG-CONTEXT" and key_of(f)[1] == u
@@ -286,21 +293,44 @@ def selftest():
         assert res3["summary"]["FAKE-GRAD"]["owed_rule"] is False and any("NO OWED RULE FAKE-GRAD" in n for n in res3["notes"]); ok += 1
         assert res3["summary"]["PDF-ASSEMBLE"]["owed"] == 1 and res3["summary"]["PDF-ASSEMBLE"]["done"] == 1; ok += 1
         assert "| FAKE-GRAD | ? |" in render(res3, "T"); ok += 1
-        # planted ASSET-PLAN owed rule: stamped unit with no plan = gap, DONE plan covers
-        ud = os.path.join(pl, "context", "units", "unit-01"); os.makedirs(ud)
-        open(os.path.join(ud, "STAMPS.md"), "w").write("| unit-01 | FINAL | abc123 |\n")
+        # planted ASSET-PLAN owed rule (n-2249): stamped unit with no plan is a
+        # gap; stamped unit with a DONE plan is covered, owed known not '?'
+        for uu in ("unit-06", "unit-07"):
+            ud = os.path.join(pl, "context", "units", uu); os.makedirs(ud)
+            open(os.path.join(ud, "STAMPS.md"), "w").write(
+                "| sha256 | stage | score | verdict |\n| abc | 100 | 100 | FINAL |\n")
+        w("AP-U7-ravi", "ASSET-PLAN", "DONE", "ravi", "test")
+        # w() scopes unit-06; rewrite scope to unit-07 for the covered plant
+        p7 = os.path.join(ji, "AP-U7-ravi.md")
+        txt7 = open(p7).read().replace("unit-06", "unit-07")
+        open(p7, "w").write(txt7)
         json.dump({"jobs": [{"type": "ASSET-PLAN", "graduated": True}]},
                   open(os.path.join(hd, "star_ledger.json"), "w"))
         res4 = compute(load(pl), pl)
-        assert res4["summary"]["ASSET-PLAN"]["owed"] == 1 and res4["summary"]["ASSET-PLAN"]["gaps"] == 1; ok += 1
+        rows4 = {(r["type"], r["unit"]): r for r in res4["rows"]}
+        assert rows4[("ASSET-PLAN", "unit-06")]["minted"] is False; ok += 1
+        assert rows4[("ASSET-PLAN", "unit-07")]["done"] is True; ok += 1
+        assert res4["summary"]["ASSET-PLAN"] == {"owed": 2, "owed_rule": True, "minted": 1,
+               "done": 1, "gaps": 1, "held_gaps": 0, "dups": 0, "prod_by_side": {}}; ok += 1
+        # Noema n-2262 plants (merged): third stamped unit (pipe row form) with no plan
+        # adds a gap; its DONE plan covers it
+        ud = os.path.join(pl, "context", "units", "unit-01"); os.makedirs(ud)
+        open(os.path.join(ud, "STAMPS.md"), "w").write("| unit-01 | FINAL | abc123 |\n")
+        res5 = compute(load(pl), pl)
+        assert res5["summary"]["ASSET-PLAN"]["owed"] == 3 and res5["summary"]["ASSET-PLAN"]["gaps"] == 2; ok += 1
         open(os.path.join(ji, "AP-U1-ravi.md"), "w").write(
             "---\ninstance_id: AP-U1-ravi\ntype_id: ASSET-PLAN\nlifecycle: DONE\nside: ravi\n"
             "run_kind: test\nscope:\n  unit: unit-01\n  segment: ''\nsource: []\n---\nbody\n")
-        res5 = compute(load(pl), pl)
-        assert res5["summary"]["ASSET-PLAN"]["done"] == 1 and res5["summary"]["ASSET-PLAN"]["gaps"] == 0; ok += 1
+        res6 = compute(load(pl), pl)
+        assert res6["summary"]["ASSET-PLAN"]["done"] == 2 and res6["summary"]["ASSET-PLAN"]["gaps"] == 1; ok += 1
+        # planted HOLD row naming a PDF-FINAL feedback file owes nothing
+        ud9 = os.path.join(pl, "context", "units", "unit-09"); os.makedirs(ud9)
+        open(os.path.join(ud9, "STAMPS.md"), "w").write("| abc | 79 | 79 | HOLD | x | HADI_FEEDBACK_PDF-FINAL.md | t |\n")
+        res7 = compute(load(pl), pl)
+        assert res7["summary"]["ASSET-PLAN"]["owed"] == 3; ok += 1
     finally:
         shutil.rmtree(d, ignore_errors=True)
-    print(f"selftest PASS {ok}/17")
+    print(f"selftest PASS {ok}/21")
 
 if __name__ == "__main__":
     main()

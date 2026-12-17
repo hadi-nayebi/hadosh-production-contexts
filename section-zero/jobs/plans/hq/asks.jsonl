@@ -192,3 +192,6 @@
 {"ev": "add", "id": "A-45", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "S3 delete or source LEDGER_MAX_AGE_MIN=20 in pipeline.py, align 60m rule", "evidence": "11 named limits, 1 unsourced, still 20 at fresh head 566434327", "ts": "2026-12-17T00:14:58Z"}
 {"ev": "close", "id": "A-29", "evidence": "ASSET-ADOPT-U7T-ravi-R6 minted sprint1912, CLAIMED Production-1913", "ts": "2026-12-17T00:15:55Z"}
 {"ev": "close", "id": "A-31", "evidence": "PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 duplicate done_at removed, lane_wake top no WARN sprint1912", "ts": "2026-12-17T00:15:55Z"}
+{"ev": "add", "id": "A-46", "job": "sz-manifesto-hourly", "kind": "NOEMA", "resp": "growth", "what": "close OPS-LANE-RESPOND dispute OPEN 14: owner fixed lines (ravi r7-r9, noema r4-r6) + verification rounds with verified-exit lines; fixes landed in v9/v11/v12 prose only", "evidence": "dispute_state.py OPS-LANE-RESPOND OPEN 14, selftest 29/29, resp9 check OK 19:15 EST", "ts": "2026-12-17T00:16:15Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T00:16:46Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T00:16:46Z"}

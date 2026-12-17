@@ -212,7 +212,7 @@ def unlocks(catalog):
         out[t] = sorted(naming)
     return out
 
-def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, holds=()):
+def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, holds=(), cov=None):
     now = now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     by_type = defaultdict(list)
     for i in inst: by_type[i.get("type_id", "?")].append(i)
@@ -370,7 +370,16 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
         for t in graduated:
             prod_n = sum(1 for i in by_type.get(t, [])
                          if (i.get("run_kind") or "test") == "production")
-            if prod_n == 0 and t not in holds:
+            # n-2249: 0 production instances is not a fault when coverage.py
+            # proves every owed unit already covered (ASSET-PLAN: stamped
+            # U1-U5 plans DONE on sha, owed 5 gaps 0; minting duplicates is
+            # the backlog fault). Coverage unknown or gaps>0 keeps the RED.
+            cs = (cov or {}).get(t) or {}
+            if prod_n == 0 and t not in holds and cs.get("owed_rule") \
+                    and cs.get("gaps") == 0 and cs.get("held_gaps") == 0:
+                out.append(f"COVERAGE COMPLETE {t}: graduated, 0 production instances, "
+                           f"coverage owed {cs.get('owed')} gaps 0 — no production mint owed")
+            elif prod_n == 0 and t not in holds:
                 stars = len(ledger.get(t, {}).get("stars") or [])
                 out.append(f"RED GRADUATED NO PRODUCTION {t}: graduated (stars {stars}/5) with "
                            "0 production instances and no active production hold — mint its "
@@ -408,7 +417,7 @@ def write_atomic(dest, text):
         except OSError: pass
         raise
 
-LEDGER_MAX_AGE_MIN = 20  # ledger_fresh.py MAX_AGE_MIN, same bound both gates
+LEDGER_MAX_AGE_MIN = 60  # source: Noema n-2260 quote rule (no star count quoted from a ledger older than 60m without rerun); aligned 2026-12-16 dashboard S3, Hadi ledger-freshness sprint step still pending his yes; ledger_fresh.py MAX_AGE_MIN same bound
 
 def ledger_freshness(plans, inst, now=None):
     """Quote-time gate (objquest2, OBJECT_DASHBOARD drop 3 red): PIPELINE
@@ -601,6 +610,14 @@ def main(argv):
         s8 = render(inst24, led24, cat24, now="T", gaps=set(),
                     holds={production_holds.BROKEN: "h unreadable: production refused (fail closed)"})
         assert "RED PRODUCTION HOLDS UNREADABLE" in s8 and "RED GRADUATED NO PRODUCTION" not in s8, s8
+        # n-2249 plant: coverage-complete graduated type is not a RED;
+        # coverage with a gap keeps it
+        cov_ok = {"G-NOPROD": {"owed_rule": True, "owed": 5, "gaps": 0, "held_gaps": 0}}
+        s8b = render(inst24, led24, cat24, now="T", gaps=set(), holds={"G-HELD": {}}, cov=cov_ok)
+        assert "COVERAGE COMPLETE G-NOPROD" in s8b and "RED GRADUATED NO PRODUCTION" not in s8b, s8b
+        cov_gap = {"G-NOPROD": {"owed_rule": True, "owed": 5, "gaps": 1, "held_gaps": 0}}
+        s8c = render(inst24, led24, cat24, now="T", gaps=set(), holds={"G-HELD": {}}, cov=cov_gap)
+        assert "RED GRADUATED NO PRODUCTION G-NOPROD" in s8c, s8c
         # 25 n-2229: TestB-named copy feeds builder+reviewer; side-less
         # CLAIMABLE is RED UNPICKABLE, not hidden in the total
         assert pickable_lanes({"instance_id": "T-ravi-R1", "lifecycle": "CLAIMABLE",
@@ -680,6 +697,8 @@ def main(argv):
             _lp = os.path.join(td, "job_types", "_plan_jobs", "star_ledger.json")
             json.dump({"generated": (_now - timedelta(minutes=5)).isoformat(), "jobs": []}, open(_lp, "w"))
             assert ledger_freshness(td, [], now=_now)[0]  # 32 fresh passes
+            json.dump({"generated": (_now - timedelta(minutes=32)).isoformat(), "jobs": []}, open(_lp, "w"))
+            assert ledger_freshness(td, [], now=_now)[0]  # 32b 32m passes under n-2260 60m bound (refused at old 20)
             json.dump({"generated": (_now - timedelta(minutes=64)).isoformat(), "jobs": []}, open(_lp, "w"))
             _f, _r = ledger_freshness(td, [], now=_now)
             assert not _f and "64 min ago" in _r  # 33 planted 16:26-ledger case refuses
@@ -692,12 +711,17 @@ def main(argv):
                 "lifecycle": "DONE", "done_at": _now.isoformat()}], now=_now)[0]  # 35 prod DONE quiet
             json.dump({"jobs": []}, open(_lp, "w"))
             assert not ledger_freshness(td, [], now=_now)[0]  # 36 missing stamp fail-closed
-        print("pipeline selftest 36/36 PASS"); return 0
+        print("pipeline selftest 37/37 PASS"); return 0
     _inst, _ledger, _catalog, _drafts, _queue, _holds = collect()
     _fresh, _why = ledger_freshness(PLANS, _inst)
     if not _fresh:
         print(_why); return 7
-    text = render(_inst, _ledger, _catalog, drafts=_drafts, queue=_queue, holds=_holds)
+    try:
+        import coverage as _coverage
+        _cov = _coverage.compute(_coverage.load())["summary"]
+    except Exception:
+        _cov = None   # coverage unreadable: RED stays (fail visible)
+    text = render(_inst, _ledger, _catalog, drafts=_drafts, queue=_queue, holds=_holds, cov=_cov)
     dest = os.path.join(PLANS, "plan", "PIPELINE.md")
     if "--check" in argv:
         try: cur = open(dest, encoding="utf-8").read()
