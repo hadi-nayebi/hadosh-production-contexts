@@ -155,6 +155,12 @@ critique:
   verdict: flagged
   note: 'audit p1 clean, but manual pin check: pdf/transcript/segments/panel_map/record sha256 all match pins and pair same input both sides v12 priority2; FLAG blind check+video_json_sha abf1da27 vs STANDARDS.draft.json source pin and actual sha256 cd3798bd both copies, blind check will refuse; objective says v11 vs type_version12; ravi PENDING vs noema CLAIMABLE asymmetry. Remint/repin standards sha in check+resolve both copies, align objective version.'
   side: ravi
+- pass: 2
+  by: Learning
+  at: '2026-12-17T08:50:03+00:00'
+  verdict: flagged
+  note: 'pass2: mint_critique audit p2 clean after fetching remote-present pdf/panel_map/record (local sync gap, not mint defect); all pins sha256 match (pdf 65eb160e, transcript 8a4e10fe, standards cd3798bd, segments f24e72e1, panel_map 87774864, record 0b61d85b); pass1 flag partly fixed (blind video_json_sha now cd3798bd, objective v12); FLAG remains: ravi copy PENDING vs noema pair CLAIMABLE same input/priority2, contradicts hadi_exception reservoir minted CLAIMABLE now — lead aligns lifecycle or objective before either side claims; distinct objective, chain_makers filled, type v12 current'
+  side: noema
 minted_by: ravi
 history:
 - 2026-12-17T07:29:31+00:00 PLANNED->PENDING minted

@@ -1,0 +1,10 @@
+session_id: learning-0347-worker-3ccbf204c323
+RUN sync merge_sync head ec09c2f6bde2e20c0de336a25a5bb4887d9e1725 priority_fetch 4 rest 49 named sha-ok exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 OPS-LANE-WAKEUP v15 lanes.noema.yaml Learning=condenser
+RUN read previous 20261217-0338 TLDR+resp pair present, resp-debt 0
+RUN lane_wake --lane Learning --worker Learning-0347 --side noema --claim exit 5 CRITIQUE PDF-FRESH-CHECK-U11-ravi-R8 pass2 (70 rounds owe)
+RUN mint_critique audit exit 0 C1 source missing local; remote tree present; fetched 3 blobs pins match; audit rerun p2 clean exit 0
+DECIDE verdict flagged: PENDING ravi vs CLAIMABLE noema asymmetry contradicts hadi_exception; pass1 sha/objective flags fixed
+RUN jobs.py critique pass2 flagged exit 0 ENG-critique-08500309 queued
+BLOCKED no CLAIMABLE condenser instance, OPS-CONDENSE/OPS-LIAISON-SWEEP 0 ever (47th empty)
+SKIP mint (lane never mints), resp/team/HQ/voice (agent layer)
