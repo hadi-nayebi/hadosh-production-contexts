@@ -1,0 +1,10 @@
+session_id: learning-1957-619936bf
+RUN inherited sync.py sed src=dst bug, fetch list 9356, killed before completion (budget guard)
+BLOCKED inherited full-history sync fetch 972 >= fetch_gate 50, killed; replaced with targeted_sync.py named-set only, >=50 exits 2 before blob fetch
+RUN targeted_sync.py fresh head 619936bf84615cf1887e3134f2dafd94ac4d01f0 fetch 8 exit 0, named sync set sha-ok, deferred counts named
+DECIDE previous 1947 pair closed, pairing Learning 15/15, no missing-response block
+RUN lane_wake.py --lane Learning --worker Learning-1957 --side noema --claim exit 3 (none claimable, review-instead reviewer work)
+DECIDE claim nothing: 2 noema CLAIMABLE are builder, 1 ravi, 0 condenser ever
+RUN audit.py exit 0 (493 instances, CLAIMABLE 3, condenser 0, dup-keys 0, Learning 15/15 prior picked-none, LESSONS latest 13:00 EST)
+UNCLEAR whether lead will mint condenser or park Learning; routed 15/15 closed 0/15
+SKIP mint, team/HQ/voice/resp (agent layer), side:ravi and builder picks
