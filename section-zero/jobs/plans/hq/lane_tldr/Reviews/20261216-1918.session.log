@@ -1,0 +1,8 @@
+session_id: reviews-1918-worker-2cb2c0a1-d279-478e-8613-0ae57b002dbf
+sync head f0b509e5bbe0471967452954d1ba901d29da38bb fetch 67 exit 0
+read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Reviews=reviewer exit 0
+read previous 20261216-1908.md + 20261216-1908-resp.md exit 0
+lane_wake --top exit 4 NONE claimable SKIPPED PDF-FRESH-CHECK-U12-ravi-R4 side ravi
+lane_wake --claim exit 4 NONE claimable (all skipped, lane_wake.py:1081)
+DECIDE picked none MINIMAL, no mint, no side:ravi, builder copies not reviewer work
+SKIP builder CLAIMABLE PDF-PANEL-IMAGE copies (role mismatch)
