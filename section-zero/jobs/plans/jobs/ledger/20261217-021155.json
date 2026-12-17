@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "MANIFESTO-0210",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "jobs/ctx/MANIFESTO-0210.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 02:00: stars recount 37/505, A-213/A-214, A-181 closable brief, time ledger",
+  "enqueued_at": 1797491321.584445
+ },
+ {
+  "job_id": "TLDR-0209a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1526.lock",
+   "hq/inbox_ravi/r-1526.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0209: r-1526 n-2399 credited A-195 closed A-218 stale-pin",
+  "enqueued_at": 1797491433.7868001
+ },
+ {
+  "job_id": "TLDR-P0208",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-0208.md",
+   "hq/lane_wakeup/Production/20261217-0208.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0208 picked none exit5; critique pass1 U3 CAL5 flagged",
+  "enqueued_at": 1797491478.0336068
+ },
+ {
+  "job_id": "SWEEP-0211",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1525.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
