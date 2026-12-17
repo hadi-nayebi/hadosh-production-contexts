@@ -357,7 +357,11 @@ def pipeline_errs(paths, contents):
 # objquest5: n-2273 duplicate-unit-no-workclaim -- objquest4 and
 # watchdog1805 built rule17 parity in parallel because claim slugs covered
 # only dashboard/register. Checker/gate objects are singletons too.
+# objquest19: twin pointer OBJECT_DASHBOARD_noema.md had no slug, so a
+# drop landed there ungated (twin-object red, objquest9/18). Same slug:
+# one object, one claim, whichever file a stream touches.
 SINGLETONS = {"plans/plan/OBJECT_DASHBOARD.md": "object-dashboard",
+              "plans/plan/OBJECT_DASHBOARD_noema.md": "object-dashboard",
               "plans/plan/OBJECT_REGISTER.md": "object-register",
               "plans/core/jobs/batch_gate.py": "batch-gate",
               "plans/core/jobs/lane_wake.py": "lane-wake",
@@ -881,6 +885,9 @@ def selftest():
     assert validate([dash, wlock], {dash, wlock}, {dash: "x", wlock: wc("other", "2026-12-16T22:40:00+00:00")}, {wlock: wc("objquest3", "2026-12-16T22:38:34+00:00")}, now=t0); ok += 1  # other stream unexpired refused
     assert validate([dash, wlock], {dash, wlock}, {dash: "x", wlock: wc("other", "2026-12-16T23:20:00+00:00")}, {wlock: wc("objquest3", "2026-12-16T22:38:34+00:00")}, now=t0 + dt.timedelta(minutes=42)) == []; ok += 1  # expired takeover ok
     assert validate([wlock], set(), {wlock: "{bad"}, now=t0); ok += 1                    # bad lock refused
+    twin = "section-zero/jobs/plans/plan/OBJECT_DASHBOARD_noema.md"
+    assert validate([twin], {twin}, {twin: "## Drop 20 rogue\n"}, now=t0); ok += 1          # objquest19 twin no claim refused
+    assert validate([twin, wlock], {twin, wlock}, {twin: "pointer\n", wlock: wc("objquest19", "2026-12-16T22:38:34+00:00")}, {wlock: wc("objquest19", "2026-12-16T22:38:34+00:00")}, now=t0) == []; ok += 1  # twin with claim ok
         # objquest4 rule 17 note action-binding plants
     nn = "section-zero/jobs/plans/hq/inbox_noema/n-3000-x.md"
     nl = "section-zero/jobs/plans/hq/inbox_noema/_alloc/n-3000.lock"
@@ -920,7 +927,7 @@ def selftest():
     assert validate([reg], {reg}, {reg: "{bad"}, {reg: old_reg}); ok += 1                       # unparseable refused
     assert validate([reg], {reg}, {reg: old_reg}); ok += 1                                      # overwrite unproven refused
     assert validate([reg], set(), {reg: R([E("ADOPT-U1", 1)])}) == []; ok += 1                   # first registry ok
-    print(f"batch_gate selftest {ok}/129 PASS"); return 0
+    print(f"batch_gate selftest {ok}/131 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
