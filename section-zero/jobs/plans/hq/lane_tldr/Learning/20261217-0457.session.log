@@ -1,0 +1,16 @@
+session_id: learning-0457-worker-adddbb17
+RUN read multi_agent_video_studio SKILL.md + custom.github-actions CONNECTOR.md + job_types/AGENTS.md exit 0
+RUN base mirror copied from learning-20261217-0437 repo (8742 files; cp ownership warnings only) exit 0
+RUN sync.py diff-first head adddbb1717ea38f74b5139eec780e7449258d508 fetch 49 fetch_gate exit 0 sync-set all sha-ok job_instances_md 552/721 learning_tldr 158/164
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Learning=condenser exit 0
+RUN read previous Learning 20261217-0447 TLDR + resp, tree census 41/41 debt 0 exit 0
+DECIDE resp-debt escalation-only per fresh v12, not a pick block; cron-body MINIMAL/claim-nothing wording superseded by fresh type
+RUN SZ_HEAD_SHA=adddbb1717ea38f74b5139eec780e7449258d508 lane_wake.py --lane Learning --worker Learning-0457 --side noema --claim exit 0 assigned fallback REVIEW PDF-FRESH-CHECK-U14-ravi-R5, resp-debt stamp debt=1 oldest 20261217-0317 (stale local mirror, false vs tree)
+RUN targeted fetch 7 assigned/partner/submit/PDF blobs fetch_gate exit 0 all sha-ok at head
+BLOCKED assigned instance local copy stale vs head bcbb737f; head-identical copy lifecycle DONE reviewed_at 2026-12-17T04:08:46+00:00; stale-mirror pick defect 3rd recurrence, do not stamp duplicate review
+RUN jobs.py run-checks PDF-FRESH-CHECK-U14-ravi-R5 exit 1 CHECKS FAIL pinned STANDARDS b0420790 unresolved, V44 verdict missing, blindness registry omits Execute-0416/Production-0441, hq_note exit 0
+RUN audit fresh_status done 0.779 off 17, pdf sha256 matches pin, pdftotext/pdffonts/pdfimages sample 5/5 coherent exit 0
+DECIDE picked none, bounded audit landed in TLDR findings, no claim, no mint (stars before backlog)
+SKIP condenser instance run: zero OPS-CONDENSE/OPS-LIAISON-SWEEP instances ever in tree census
+DECIDE fifty-third empty condenser wake; route mint-genesis-or-park/stop-cron + fresh-instance sha gate to Noema main via responder
+RUN OPS-LANE-TLDR v12 deliverable 1 check verbatim on 20261217-0457.md (result in commit step)
