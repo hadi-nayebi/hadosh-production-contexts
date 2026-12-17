@@ -13,6 +13,7 @@ limit is never hit). Nobody else commits to this branch: jobcommit.py only enque
   pusher.py --selftest-push-retry   planted MAIN-1915p: bounded in-cycle retry on non-FF 422 (no GitHub)
   pusher.py --selftest-seal-atomic   planted A-384 replay: sealed instance lands only in the same commit as its target_files (no GitHub)
   pusher.py --selftest-stamp-regress planted A-383/A-367 replay: review stamp older/different-by vs head never pushes (no GitHub)
+  pusher.py --selftest-delete-precedence planted DELETE-PRECEDENCE-1510: newest queued op per path wins, delete vs content both ways (no GitHub)
   pusher.py --selftest-noema-pull   planted-fixture test of the Noema row pull (no GitHub)
 
 Each cycle:
@@ -37,7 +38,7 @@ Each cycle:
 Log: hidden_files/gitq/LOG.md (commits, calls, remaining, queue depth).
 """
 import sys as _s0, os as _o0; _s0.path.insert(0, _o0.path.dirname(_o0.path.realpath(__file__)))
-import sys, os, re, json, time, glob, hashlib, difflib, subprocess, tempfile, datetime, base64
+import sys, os, re, json, time, glob, hashlib, difflib, subprocess, tempfile, datetime, base64, shutil
 HERE = os.path.dirname(os.path.realpath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.expanduser('~/workspace/custom-connectors/custom.github-pat/bin'))
@@ -1315,6 +1316,80 @@ def seal_guard(todo, rem):
     return held
 
 
+def latest_op_ts(todo):
+    """DELETE-PRECEDENCE-1510. Pure. todo = [(job_id, g, rels)]. Newest queued timestamp per path for
+    content ops (entry 'files') and delete ops (entry 'deletes'). Paths in an entry-less group (sweep,
+    SYNC-MERGE) or entries without ts get no timestamp (not a timed queued op)."""
+    cts, dts = {}, {}
+    for _, g, rels in todo:
+        for e in g.get('entries', []) or []:
+            ts = e.get('ts')
+            if ts is None: continue
+            for r in e.get('files', []):
+                if r in rels and ts > cts.get(r, float('-inf')): cts[r] = ts
+            for r in e.get('deletes', []):
+                if ts > dts.get(r, float('-inf')): dts[r] = ts
+    return cts, dts
+
+
+def newest_is_delete(cts, dts):
+    """DELETE-PRECEDENCE-1510. Pure. Paths whose newest timed queued op is a deletion (strictly newer
+    than any timed content op). Ties and untimed deletes keep the old rule: content wins."""
+    return {r for r, t in dts.items() if t > cts.get(r, float('-inf'))}
+
+
+def selftest_delete_precedence():
+    """Planted DELETE-PRECEDENCE-1510 (both ways, fake api, no GitHub):
+    (a) content queued 14:40 then delete 14:59 (file gone locally) -> deletion lands (was: 'content wins');
+    (b) delete queued 14:40 then content 14:59 (file recreated locally) -> content lands, delete refused;
+    (c) delete newer, stale local copy older than the delete -> parked in superseded/, deletion lands;
+    (d) untimed same-group content+delete keeps the old rule (content wins)."""
+    global L, CACHE, HID
+    import tempfile as _tf
+    old = (L, CACHE, HID)
+    old_fut, old_rev = gitq.future_updated_offenders, gitq.review_claim_flip_offenders
+    gitq.future_updated_offenders = lambda rels: []
+    gitq.review_claim_flip_offenders = lambda rels, who: []
+    why = []
+    try:
+        with _tf.TemporaryDirectory() as d:
+            L = d + '/'; CACHE = d + '/cache/'; HID = d + '/hid/'; os.makedirs(CACHE); os.makedirs(L + 'ji')
+            t0 = time.time() - 3600
+            rem = {PRE + 'ji/A.md': blob_sha(b'A v1\n'), PRE + 'ji/B.md': blob_sha(b'B v1\n'),
+                   PRE + 'ji/C.md': blob_sha(b'C v1\n'), PRE + 'ji/D.md': blob_sha(b'D v1\n')}
+            # (a) A: content older, delete newer, removed locally
+            # (b) B: delete older, content newer, recreated locally with new bytes
+            open(L + 'ji/B.md', 'w').write('B v2 recreated\n')
+            # (c) C: content older, delete newer, local copy still present but written before the delete
+            open(L + 'ji/C.md', 'w').write('C v2 stale\n'); os.utime(L + 'ji/C.md', (t0 + 100, t0 + 100))
+            # (d) D: untimed group with content + delete
+            open(L + 'ji/D.md', 'w').write('D v2\n')
+            G = lambda j, ents, rels, dels=(): (j, {'msgs': ['x/done: t'], 'author': 'ravi', 'entries': ents,
+                                                    'deletes': set(dels)}, rels)
+            todo = [G('MINT-1440', [{'ts': t0 + 200, 'job_id': 'MINT-1440', 'files': ['ji/A.md', 'ji/C.md'], 'deletes': []},
+                                    {'ts': t0 + 50, 'job_id': 'MINT-1440', 'files': [], 'deletes': ['ji/B.md']}],
+                      ['ji/A.md', 'ji/C.md'], ['ji/B.md']),
+                    G('DELETE-1459', [{'ts': t0 + 900, 'job_id': 'DELETE-1459', 'files': [], 'deletes': ['ji/A.md', 'ji/C.md']}],
+                      [], ['ji/A.md', 'ji/C.md']),
+                    G('FIX-1459', [{'ts': t0 + 900, 'job_id': 'FIX-1459', 'files': ['ji/B.md'], 'deletes': []}], ['ji/B.md']),
+                    G('UNTIMED', [], ['ji/D.md'], ['ji/D.md'])]
+            items, ledger, _, _ = plan_batch(todo, [], rem)
+            if items.get(PRE + 'ji/A.md', 'x') is not None: why.append(f'(a) A not deleted: {items.get(PRE + "ji/A.md", "absent")!r}')
+            if items.get(PRE + 'ji/B.md') != 'B v2 recreated\n': why.append(f'(b) B content not landed: {items.get(PRE + "ji/B.md", "absent")!r}')
+            if not any(r.startswith('ji/B.md') for r in DELETES_REFUSED): why.append('(b) B delete not refused by name')
+            if items.get(PRE + 'ji/C.md', 'x') is not None: why.append(f'(c) C not deleted: {items.get(PRE + "ji/C.md", "absent")!r}')
+            if os.path.exists(L + 'ji/C.md') or not glob.glob(HID + 'superseded/ji__C.md.*'): why.append('(c) stale C not parked in superseded/')
+            if items.get(PRE + 'ji/D.md') != 'D v2\n' or not any(r.startswith('ji/D.md') for r in DELETES_REFUSED):
+                why.append('(d) untimed content+delete no longer content-wins')
+            if not any('ji/A.md' in e['deletes'] for e in ledger if e['job_id'] == 'DELETE-1459'): why.append('(a) ledger lacks A deletion under DELETE-1459')
+    finally:
+        L, CACHE, HID = old
+        gitq.future_updated_offenders, gitq.review_claim_flip_offenders = old_fut, old_rev
+    n = 6
+    print('pusher delete-precedence selftest', f'PASS {n}/{n}' if not why else 'FAIL ' + '; '.join(why))
+    return 0 if not why else 1
+
+
 def plan_batch(groups, sweep, rem):
     """FIX-2235: every queued job -> ONE tree / ONE commit. Returns (items, ledger, totals, size).
     items maps remote path -> text, or None for a queued deletion (land() sends
@@ -1337,6 +1412,11 @@ def plan_batch(groups, sweep, rem):
                                                 'author': 'ravi', 'entries': []}, sweep))
     seal_guard(todo, rem)   # SEALATOMIC (A-384): instance state never lands ahead of its outputs
     content_rels = {rel for _, _, rels in todo for rel in rels}
+    # DELETE-PRECEDENCE-1510: newest queued operation per path wins. Before this, any queued content
+    # for a path beat a queued deletion of it ("content wins"), even when the content was OLDER than
+    # the deletion (14:59 cycle: 105 deletions skipped behind earlier MINTLOOP content, requeued by hand).
+    content_ts, delete_ts = latest_op_ts(todo)
+    newest_delete = newest_is_delete(content_ts, delete_ts)
     for job_id, g, rels in todo:
         e = {'job_id': job_id, 'author': g.get('author', 'ravi'), 'files': [], 'deletes': [],
              'lines_added': 0, 'lines_removed': 0, 'beat_bytes': {}, 'steps': g['msgs'][:-1]}
@@ -1345,6 +1425,8 @@ def plan_batch(groups, sweep, rem):
         for rel in rels:
             p = L + rel
             if not os.path.exists(p): continue
+            if rel in newest_delete:
+                continue   # DELETE-PRECEDENCE-1510: a later queued deletion supersedes this content
             if gitq.future_updated_offenders([rel]):
                 FUTURE_REFUSED.append(rel); continue
             # 47437-R: a direct edit / sweep must not land a status:done
@@ -1391,8 +1473,15 @@ def plan_batch(groups, sweep, rem):
             items[rp] = txt if txt is not None else data; size += len(data)
         for rel in sorted(g.get('deletes', [])):
             rp = PRE + rel
-            if rel in content_rels:
-                DELETES_REFUSED.append(rel + ' (also queued with content; content wins)'); continue
+            if rel in content_rels and rel not in newest_delete:
+                DELETES_REFUSED.append(rel + ' (newer content queued after the deletion; newest op wins)'); continue
+            if os.path.exists(L + rel) and rel in newest_delete and not (rp in rem and blob_sha(open(L + rel, 'rb').read()) == rem[rp]) \
+                    and os.path.getmtime(L + rel) <= delete_ts[rel]:
+                # DELETE-PRECEDENCE-1510: a local copy last written BEFORE the newest queued op (a deletion)
+                # is stale, not a recreation; park it in gitq/superseded (recoverable) and land the deletion.
+                os.makedirs(HID + 'superseded', exist_ok=True)
+                shutil.move(L + rel, HID + 'superseded/' + rel.replace('/', '__') + '.%d' % int(time.time()))
+                RESURRECTED_REMOVED.append(rel)
             if os.path.exists(L + rel):
                 # DELETE-LANDING-1250: a pull-down that ran between enqueue and this
                 # cycle (reconcile of an earlier cycle that drained the queue before
@@ -1740,7 +1829,7 @@ def cycle(dry=False):
             notes.append('queued deletion re-removed after sync resurrection (bytes == branch blob): '
                          + ', '.join(sorted(set(RESURRECTED_REMOVED))))
         if DELETES_REFUSED:
-            notes.append('queued deletion skipped (recreated locally or also queued with content; requeue if still wanted): '
+            notes.append('queued deletion skipped (recreated locally or newer content queued after it; requeue if still wanted): '
                          + ', '.join(sorted(set(DELETES_REFUSED))))
         if not items:
             notes.append('nothing changed vs branch')
@@ -2006,6 +2095,7 @@ def main(a):
     if '--selftest-shared-jsonl' in a: return selftest_shared_jsonl()
     if '--selftest-noema-pull' in a: return selftest_noema_pull()
     if '--selftest-inbox-create-only' in a: return selftest_inbox_create_only()
+    if '--selftest-delete-precedence' in a: return selftest_delete_precedence()
     if '--selftest-delete' in a: return selftest_delete()
     if '--selftest-binary' in a: return selftest_binary_route()
     if '--selftest-verify' in a: return selftest_verify()

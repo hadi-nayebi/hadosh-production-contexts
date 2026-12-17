@@ -90,6 +90,12 @@ _READ_CACHE = {}  # wake0353 (r-974 picker cost): one lane_wake dry-run scans al
 # re-parsing every instance front matter twice (yaml.compose + safe_load). Cache the parse
 # keyed by (abspath, mtime_ns, size); write() invalidates. Callers get a deepcopy so a
 # mutated fm never poisons the cache before write() lands it.
+# ENGFIX-1507a (A-382 picker 3.5-5.5 min): the cold first scan is the cost -- 886 instances
+# x (compose + safe_load) in pure Python measured ~100s of a 132s profiled dry run
+# (kill_scan 115s cum). libyaml's CSafeLoader parses the same documents identically
+# (0 diffs over all 886 instance front matters, 51.1s -> 7.8s safe_load, compose 5.6s);
+# same node classes, so the duplicate-key walk is unchanged. Pure-Python fallback kept.
+_YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 def read(path):
     ap = os.path.abspath(path)
     try: st = os.stat(ap); key = (st.st_mtime_ns, st.st_size)
@@ -113,10 +119,10 @@ def read(path):
                 seen.add(kv); walk(k); walk(v)
         elif isinstance(node, yaml.SequenceNode):
             for v in node.value: walk(v)
-    node = yaml.compose(m.group(1))
+    node = yaml.compose(m.group(1), Loader=_YAML_LOADER)
     if node is not None: walk(node)
     if dupes: raise SystemExit(f"{path}: duplicate front-matter keys {dupes}")
-    fm, body = yaml.safe_load(m.group(1)) or {}, m.group(2)
+    fm, body = yaml.load(m.group(1), Loader=_YAML_LOADER) or {}, m.group(2)
     if key: _READ_CACHE[ap] = (key, copy.deepcopy(fm), body)
     return fm, body
 
@@ -161,7 +167,7 @@ def bucket(m):
         if m <= b: return b
     raise SystemExit(f"estimate {m} min > 60: split the type first")
 
-def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudication=False, via_review=False, via_claim=False, via_seal=False, via_readiness=False):
+def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudication=False, via_review=False, via_claim=False, via_seal=False, via_readiness=False, via_in_review=False):
     old = fm.get("lifecycle") or "PLANNED"
     # queueR222: BLOCKED->CLAIMABLE only through reactivate --change, never plain state
     # GAPS-0336 C193: KILLED->SUBMITTED only through unkill (seal evidence gated), never plain state
@@ -205,8 +211,18 @@ def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudicat
     # evaluation entirely (planted plain move ALLOWED on pristine code).
     # Only readiness() (via_readiness, stamps "inputs ready" history) and
     # reactivate() (via_reactivate, attempts-gated) may land CLAIMABLE.
-    if new == "CLAIMABLE" and old in ("PLANNED", "PENDING", "HELD") and not via_readiness:
-        raise SystemExit(f"{fm.get('instance_id')}: CLAIMABLE is a readiness hand-off — run readiness so critique/deps/held_on are evaluated and the inputs-ready history mark lands")
+    # GAPS-1436 C192/C110 (row 25 owed half, A-374): CLAIMABLE from
+    # KILLED/ESCALATED/FAILED was still plain-state allowed noted, skipping
+    # reactivate's stated change/attempt+1/source re-pin; HELD reactivate
+    # was refused by the readiness gate. Only readiness()/reactivate() land it.
+    # GAPS-1436 C110/C407 (row 26 re-land): GAPS-1336 IN_REVIEW gate was lost
+    # in PUSHFIX-1429 conflicts (absent local+git) while side_review.py:101
+    # already passes via_in_review -> stamp crashed. IN_REVIEW reads
+    # own-side-reviewed; only side_review.stamp()/review() may land it.
+    if new == "CLAIMABLE" and not (via_readiness or via_reactivate):
+        raise SystemExit(f"{fm.get('instance_id')}: CLAIMABLE is a readiness/reactivate hand-off — run readiness (inputs) or reactivate --change TEXT (killed/escalated/failed) so the evaluation/change mark lands")
+    if new == "IN_REVIEW" and not via_in_review:
+        raise SystemExit(f"{fm.get('instance_id')}: IN_REVIEW is a side-review hand-off — use side_review stamp so side_review{{by,verdict,evidence}} lands on the instance")
     if new == "CLAIMED" and not via_claim:
         raise SystemExit(f"{fm.get('instance_id')}: CLAIMED is a claim hand-off — use claim --by <Lane>-HHMM so claimed_by/claimed_at/kill_at/skill pin land on the instance")
     if new == "SUBMITTED" and not (via_seal or via_unkill):
@@ -1852,7 +1868,7 @@ def review(iid, by, verdict, evidence, hold=""):
                          f"(MAIN-2022l double-review lock, C110/C194) — one reviewer at a time; "
                          f"take the claim first: side_review.py claim {iid} --by <Lane>-agent")
     fm.pop("review_claim", None)  # stamp releases the claim (MAIN-2022l)
-    if fm.get("lifecycle") in ("SUBMITTED", "SEALED"): move(fm, "IN_REVIEW", f"by {by}")
+    if fm.get("lifecycle") in ("SUBMITTED", "SEALED"): move(fm, "IN_REVIEW", f"by {by}", via_in_review=True)
     t = now(); fm["reviewed_at"] = iso(t)  # D15: top-level stamp, wait decomposition
     if fm.get("reassigned_from") and fm.get("reassigned_to") in FALLBACK_TARGETS and by != "check-review":
         # REVFALLBACK-0034: visible record for star_ledger (D59: judgment fallback drains, no star
@@ -2350,6 +2366,21 @@ def selftest():
         ok += expect_fail(move, _rr, "CLAIMABLE", "inputs ready")                       # noted plain still refused: no evaluation ran
         assert _rr["lifecycle"] == _old and _rr["history"] == []; ok += 1               # refusal mutates nothing
         move(_rr, "CLAIMABLE", "inputs ready", via_readiness=True); assert _rr["lifecycle"] == "CLAIMABLE"; ok += 1
+    # GAPS-1436: IN_REVIEW only via side_review/review; CLAIMABLE only via readiness/reactivate (all olds)
+    for _old in ("SUBMITTED", "SEALED"):
+        _ir = {"instance_id": "INREVIEWMARK", "lifecycle": _old, "history": []}
+        ok += expect_fail(move, _ir, "IN_REVIEW")
+        ok += expect_fail(move, _ir, "IN_REVIEW", "side-review yes by Context-agent")
+        assert _ir["lifecycle"] == _old and _ir["history"] == []; ok += 1
+        move(_ir, "IN_REVIEW", "side-review yes", via_in_review=True); assert _ir["lifecycle"] == "IN_REVIEW"; ok += 1
+    for _old in ("KILLED", "ESCALATED", "FAILED"):
+        _rc = {"instance_id": "REACTMARK", "lifecycle": _old, "history": []}
+        ok += expect_fail(move, _rc, "CLAIMABLE")
+        ok += expect_fail(move, _rc, "CLAIMABLE", "attempt 2: changed input")
+        assert _rc["lifecycle"] == _old and _rc["history"] == []; ok += 1
+        move(_rc, "CLAIMABLE", "attempt 2: changed", via_reactivate=True); assert _rc["lifecycle"] == "CLAIMABLE"; ok += 1
+    _hr = {"instance_id": "HELDREACT", "lifecycle": "HELD", "history": []}
+    move(_hr, "CLAIMABLE", "attempt 2: changed", via_reactivate=True); assert _hr["lifecycle"] == "CLAIMABLE"; ok += 1  # HELD reactivate not blocked by readiness gate
     ok += expect_fail(reactivate, "C", "")                                                   # no unchanged re-run
     reactivate("C", "split into two beats"); claim("C", "w1"); kill_scan(iso(now() + dt.timedelta(minutes=21)))
     ok += expect_fail(reactivate, "C", "estimate raised")                                     # killed twice -> escalated
@@ -2662,7 +2693,7 @@ def selftest():
                          "rounds": [{"ravi": "RT-B-ravi-R1", "noema": "RT-B-noema-R1",
                                      "result": "star"}]}]}, open(_lg, "w"))
     _env0 = os.environ.get("SZ_STAR_LEDGER"); _h0 = os.environ.get("SZ_PRODUCTION_HOLDS")
-    os.environ["SZ_STAR_LEDGER"] = _lg; os.environ["SZ_PRODUCTION_HOLDS"] = os.path.join(d, "noholds.json")
+    os.environ["SZ_STAR_LEDGER"] = _lg; _nh = os.path.join(d, "noholds.json"); json.dump({"holds": []}, open(_nh, "w")); os.environ["SZ_PRODUCTION_HOLDS"] = _nh  # GAPS-1436 re-land: missing env holds file fails closed, plant writes empty holds
     try:
         _u = readiness("/"); assert "REL-SP" in _u and read(inst_path("REL-SP"))[0]["lifecycle"] == "CLAIMABLE", _u; ok += 1  # readiness alone: graduation -> CLAIMABLE in one pass
     finally:
@@ -2737,6 +2768,7 @@ def selftest():
     assert "CRIT-ravi-R1" not in _un and read(inst_path(_ct))[0]["lifecycle"] in ("PENDING", "HELD"); ok += 1  # 0 passes: inputs ready, refused CLAIMABLE
     assert critique_gate_ok(read(inst_path(_cp))[0]) and not critique_gate_ok(read(inst_path(_ct))[0]); ok += 1  # gate binds test rounds only (production held by graduation, not critique)
     critique(_ct, 1, "MINTCRIT", "pass1 clean", side="ravi")
+    _bf, _bb = read(inst_path(_ct)); _bf["critique"][0]["at"] = iso(now() - dt.timedelta(seconds=180)); write(inst_path(_ct), _bf, _bb)  # GAPS-1436: GATE4-1415 refuses pass>=2 <60s after pass1; plant backdates pass1 (a real second look)
     assert "CRIT-ravi-R1" not in readiness("/"); ok += 1                                        # 1 pass still refused
     ok += expect_fail(critique, _ct, 2, "Execute-0150", "own side", "clean", None, "ravi")     # minting side never records pass 2
     ok += expect_fail(critique, _ct, 2, "MINTCRIT", "same critic", "clean", None, "noema")     # pass-1 critic cannot be pass-2 critic

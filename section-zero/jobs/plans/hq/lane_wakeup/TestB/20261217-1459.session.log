@@ -1,0 +1,22 @@
+session_id: testb-worker-20261217-1459-274291-1797537644
+15:01:11 step 1 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+15:01:11 step 1 EXIT 0 asks seen/open/lens captured
+15:02:00 step 2 RUN git fetch muse/sz-jobs
+15:02:01 step 2 EXIT 0 fresh git fetch attempted
+15:02:47 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1459 --side ravi --claim
+15:03:21 step 3 EXIT 0 lane_wake claim output in scratch
+15:04:10 step 4 RUN read history files + instance fm
+15:05:08 step 4 EXIT 0 history heads + instance read
+15:05:08 step 5 RUN blind check + render + pdftotext + panel_map
+15:07:33 step 5 EXIT 0 blind PASS pages 2-8 viewed
+15:07:33 step 6 RUN write fresh_check/status/submit via python3
+15:07:33 step 6 EXIT 0 report status submit written
+15:08:09 step 7 RUN pdf_fresh_check report/status/note checks
+15:08:13 step 7 EXIT 0 checks done blind0 report/status/note above
+15:08:27 DECIDE first status run used mistyped assemble-record sha and failed, rerun with pinned sha exit0
+15:08:43 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-FRESH-CHECK-U10-ravi-R14 --output fresh_check report
+15:08:59 step 8 EXIT 0 seal attempt done
+15:10:21 step 9 RUN write TLDR plans/hq/lane_wakeup/TestB/20261217-1459.md via python3
+15:10:21 step 9 EXIT 0 TLDR written
+15:10:21 step 10 RUN python3 plans/context/jobcommit.py TLDR-B1459 TestB-1459-U10-R14 --files TLDR session instance deliverables submit --author ravi
+15:10:21 step 10 EXIT 0 jobcommit TLDR-B1459 queued

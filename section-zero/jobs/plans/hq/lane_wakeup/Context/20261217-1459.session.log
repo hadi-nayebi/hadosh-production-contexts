@@ -1,0 +1,40 @@
+session_id: ctx-worker-20261217-1459-1159ec
+15:02:47 step 1 RUN cd ~/workspace/section-zero/polish && date; ls lane_wakeup/Context; cat OPS-LANE-WAKEUP.md
+15:02:47 step 1 EXIT 0 type v15 read; prev 1451 no resp yet
+15:02:47 step 2 RUN head 1451 TLDR; cat 1451 session log; cat 1436-resp
+15:02:47 step 2 EXIT 0 prev BLOCKED REG7 mint fill, resp-debt pattern noted
+15:03:00 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+15:03:01 step 3 EXIT 0 fetch attempted (see output)
+15:03:23 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1459 --side ravi --claim
+15:04:11 step 4 EXIT 0 picker output saved scratch/ctx1459-picker.txt
+15:05:05 step 5 RUN cat plans/job_instances/PDF-SEGMENT-U9-pool-PROD.md
+15:05:06 step 5 EXIT 0 instance read direct
+15:05:22 step 6 RUN ls U9 segment instances; git hash-object sources; jq .unit.id compartment
+15:05:22 step 6 EXIT 0 sources checked
+15:05:42 step 7 RUN stat+jq pool-PROD segments.json; compare R6/CONF segments; git status short
+15:05:42 step 7 EXIT 0 existing segments inspected
+15:05:59 step 8 RUN git -C repo log FETCH_HEAD pool segments path; ls-tree
+15:05:59 step 8 EXIT 0 remote presence checked
+15:06:28 step 9 RUN grep objective/segment fills SEG-CONTEXT-U9 instances
+15:06:28 step 9 EXIT 0 downstream fills read
+15:06:49 step 10 RUN cat unit-09 TRANSCRIPT_LOCKED; diff R6 vs CONF segments
+15:06:49 step 10 EXIT 0 transcript read straight
+15:07:11 step 11 RUN read 6 history files (U7-pool, U12-REG7, TestB 0558 pair, 0937, _later)
+15:07:11 step 11 EXIT 0 history read
+15:07:43 DECIDE transcript read agrees S1 carry/translation S2 language-space reveal S3 learned equations S4 text calculator/paper S5 pivot back; pre-existing local segments.json matches that cut and downstream DONE packs, seal with provenance finding, never overwrite
+15:07:43 step 12 RUN mkdir submit dir; write submit.md bound keys
+15:07:43 step 12 EXIT 0 submit note written segments 5 real count
+15:08:10 step 13 RUN three deliverable checks verbatim from instance front matter
+15:08:13 step 13 EXIT 0 checks run verbatim
+15:08:39 step 14 RUN python3 plans/core/jobs/jobs.py seal PDF-SEGMENT-U9-pool-PROD --no-commit
+15:08:41 step 14 EXIT 0 seal attempted
+15:09:06 step 15 RUN python3 plans/core/jobs/jobs.py seal PDF-SEGMENT-U9-pool-PROD --output plans/job_instances/PDF-SEGMENT-U9-pool-PROD/segments.json --no-commit
+15:09:07 step 15 EXIT 0 seal with output attempted
+15:09:33 step 16 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+15:09:34 step 16 EXIT 0 asks seen open lens saved
+15:10:00 step 17 RUN python3 plans/hq/asks.py add pre-existing pool segments
+15:10:00 step 17 EXIT 0 ask added
+15:10:29 step 18 RUN assemble TLDR 20261217-1459.md from picker+asks scratch
+15:10:29 step 18 EXIT 0 TLDR written
+15:10:42 step 19 RUN python3 plans/context/jobcommit.py TLDR-1459 Context 1459 wakeup U9 pool PROD submitted --files instance segments submit TLDR log asks --author ravi
+15:10:44 step 19 EXIT 0 jobcommit attempted

@@ -13,7 +13,13 @@ Counts PDF-chain TEST instances (run_kind: test; type PDF-* or OPS-LANE-WAKEUP
   minted      instance exists in git, not INVALIDATED/KILLED
   approved    >=2 critique passes, at least one by the non-minting side,
               newest verdict clean/fixed (the "pass 2 by the other side" rule)
-  claimable   lifecycle CLAIMABLE
+  claimable   "ready to pick": lifecycle CLAIMABLE AND approved (genuine
+              other-side pass, same rule) AND good-font pinned PDF AND not an
+              exact duplicate -- the picker (lane_wake.pickable_state) refuses
+              a CLAIMABLE round whose pass 2 was self-recorded, so counting it
+              ready contradicted the picker (43 ready vs 3 approved, 14:37).
+              CLAIMABLE but unapproved counts as not ready yet; the good-font
+              ones carrying a refused self-pass are subcounted for the audit line
   running     lifecycle CLAIMED
   submitted   lifecycle SUBMITTED or IN_REVIEW
   done        lifecycle DONE
@@ -100,6 +106,12 @@ def approved(d):
     return other and real[-1]["verdict"] in OK_VERDICTS
 
 
+def has_self_pass(d):
+    """True when a pass >=2 is a GATE4 self-pass (same stream / <60 s / side mislabel)."""
+    ps = sorted(d["passes"], key=lambda p: p["pass"])
+    return any(p["pass"] >= 2 and self_pass_reason(ps[:i], p) for i, p in enumerate(ps))
+
+
 def dup_key(d):
     """Exact duplicate = same type + unit + input sha + aspect on one side (approver3 note2 #3)."""
     return (d["type_id"], d.get("unit", ""), d.get("input_sha", ""), d.get("aspect", ""), d["side"])
@@ -132,7 +144,8 @@ def count(insts, since, fonts_of=None):
                 continue
             seen.add(k)
         s["minted"] = s.get("minted", 0) + 1
-        if approved(d):
+        ap = approved(d)
+        if ap:
             s["approved"] = s.get("approved", 0) + 1
         stage = ("claimable" if lc == "CLAIMABLE" else "running" if lc == "CLAIMED"
                  else "submitted" if lc in SUBM else "done" if lc == "DONE"
@@ -144,6 +157,13 @@ def count(insts, since, fonts_of=None):
                 if fl is None or font_violations(fl):
                     stage = "bad_font"
                     break
+        if stage == "claimable" and not ap:
+            # DEMANDREADY: CLAIMABLE in the file is not pickable without a genuine
+            # other-side pass -- lane_wake.pickable_state refuses it (critique gate).
+            # It is not ready yet; subcount the self-pass ones for the audit line.
+            stage = "pending"
+            if has_self_pass(d):
+                s["self_pass_refused"] = s.get("self_pass_refused", 0) + 1
         s[stage] = s.get(stage, 0) + 1
         keys[d["side"]].add(round_key(d["instance_id"], d["side"]))
     pairs = len(keys["ravi"] & keys["noema"])
@@ -260,15 +280,28 @@ def selftest():
     sd, _, _ = count(du, DEFAULT_SINCE)
     ok3 = sd["noema"].get("minted") == 2 and sd["noema"].get("duplicates") == 1
     print("selftest G4 duplicates", "PASS" if ok3 else "FAIL", sd["noema"])
-    bf = [parse(mk2("PDF-LEGIBILITY-U12-ravi-R27", "ravi", "CLAIMABLE", [], "pdf_file: plans/job_instances/PDF-ASSEMBLE-U12-noema-R1/unit-12.pdf\n")),
-          parse(mk2("PDF-LEGIBILITY-U12-ravi-R28", "ravi", "CLAIMABLE", [], "pdf_file: plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf\n")),
-          parse(mk2("PDF-LEGIBILITY-U12-ravi-R29", "ravi", "CLAIMABLE", [], "pdf_file: plans/job_instances/GONE/unit-12.pdf\n"))]
+    gp = [(1, "ravi", "clean", "mintx", 10), (2, "noema", "clean", "Noema-Q", 40)]  # genuine approval: font is the only variable
+    bf = [parse(mk2("PDF-LEGIBILITY-U12-ravi-R27", "ravi", "CLAIMABLE", gp, "pdf_file: plans/job_instances/PDF-ASSEMBLE-U12-noema-R1/unit-12.pdf\n")),
+          parse(mk2("PDF-LEGIBILITY-U12-ravi-R28", "ravi", "CLAIMABLE", gp, "pdf_file: plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf\n")),
+          parse(mk2("PDF-LEGIBILITY-U12-ravi-R29", "ravi", "CLAIMABLE", gp, "pdf_file: plans/job_instances/GONE/unit-12.pdf\n"))]
     fo = {"plans/job_instances/PDF-ASSEMBLE-U12-noema-R1/unit-12.pdf": ["Helvetica", "Helvetica-Bold"],
           "plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf": ["PatrickHand-Regular"]}
     sb, _, _ = count(bf, DEFAULT_SINCE, fonts_of=fo.get)
     ok4 = sb["ravi"].get("claimable") == 1 and sb["ravi"].get("bad_font") == 2
     print("selftest G4 bad-font not ready", "PASS" if ok4 else "FAIL", sb["ravi"])
-    ok = ok and ok2 and ok3 and ok4
+    # DEMANDREADY plants, both ways: self-pass CLAIMABLE is NOT ready (picker refuses it),
+    # genuine-pass CLAIMABLE IS ready; same-side/no pass CLAIMABLE is not ready either.
+    sg, _, _ = count(g, DEFAULT_SINCE)
+    h = [parse(mk2("PDF-FRESH-CHECK-U9-ravi-R30", "ravi", "CLAIMABLE",
+                   [(1, "ravi", "clean"), (2, "ravi", "clean")])),          # same-side pass 2
+         parse(mk2("PDF-FRESH-CHECK-U9-ravi-R31", "ravi", "CLAIMABLE", []))]  # no passes
+    sh, _, _ = count(h, DEFAULT_SINCE)
+    ok5 = (sg["noema"].get("claimable") == 1 and sg["noema"].get("pending") == 3
+           and sg["noema"].get("self_pass_refused") == 3 and sg["noema"].get("approved") == 1
+           and sh["ravi"].get("claimable", 0) == 0 and sh["ravi"].get("pending") == 2
+           and sh["ravi"].get("self_pass_refused", 0) == 0)
+    print("selftest DEMANDREADY ready=genuine", "PASS" if ok5 else "FAIL", sg["noema"], sh["ravi"])
+    ok = ok and ok2 and ok3 and ok4 and ok5
     print("selftest", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
@@ -299,8 +332,9 @@ def main(argv):
     else:
         print(line(sides, pairs, one, tot.get("stars", "?"), tot.get("graduated", "?"), age))
         # source line carries a sha: it belongs in the audit block, not Hadi's lines
-        print("audit: demand_stat fresh git %s %s; test instances minted since %s; approved = 2+ critique passes incl. a genuine other-side pass (GATE4 self-pass rule), newest clean; duplicates (type+unit+input+aspect) once; bad-font inputs not ready"
-              % (head[0] if head else "?", head[1][11:16] if len(head) > 1 else "", since[11:16] + "Z"))
+        print("audit: demand_stat fresh git %s %s; test instances minted since %s; approved = 2+ critique passes incl. a genuine other-side pass (GATE4 self-pass rule), newest clean; duplicates (type+unit+input+aspect) once; bad-font inputs not ready; ready to pick = CLAIMABLE + genuine approval + good font (picker gate), good-font CLAIMABLE refused for self-pass: ravi %d · noema %d (counted in not ready yet)"
+              % (head[0] if head else "?", head[1][11:16] if len(head) > 1 else "", since[11:16] + "Z",
+                 sides["ravi"].get("self_pass_refused", 0), sides["noema"].get("self_pass_refused", 0)))
     return 0
 
 

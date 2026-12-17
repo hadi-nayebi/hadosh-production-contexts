@@ -74,8 +74,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S1-pool-PROD
 type_version: 12
-lifecycle: HELD
-held_on: PDF-SEGMENT-U7-pool-PROD,plans/job_instances/PDF-SEGMENT-U7-pool-PROD/segments.json
+lifecycle: DONE
+held_on: ''
 objective: 'PDF-SEG-CONTEXT v12 production reservoir unit-07 S1: only test R4/REG1 context packs, downstream S2 production depended on R4 pack; production context pack missing. Depends on PDF-SEGMENT-U7-pool-PROD
   DONE; segments source is that instance segments.json (sha pinned only if already in tree, never faked). Not C173-held.'
 source:
@@ -101,10 +101,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Production-1505
+claimed_at: '2026-12-17T20:09:24+00:00'
+done_at: '2026-12-17T20:13:16+00:00'
+own_minutes: 3.9
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -130,6 +130,24 @@ history:
 - 2026-12-17T18:03:47+00:00 PLANNED->HELD minted
 - '2026-12-17T19:53:08+00:00 HELD->PENDING released: PDF-SEG-CONTEXT graduated (MAIN-1945p)'
 - 2026-12-17T19:53:08+00:00 PENDING->HELD waiting PDF-SEGMENT-U7-pool-PROD,plans/job_instances/PDF-SEGMENT-U7-pool-PROD/segments.json
+- 2026-12-17T20:09:23+00:00 HELD->CLAIMABLE inputs ready
+- 2026-12-17T20:09:24+00:00 CLAIMABLE->CLAIMED by Production-1505
+- 2026-12-17T20:13:16+00:00 CLAIMED->RUNNING
+- 2026-12-17T20:13:16+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U7S1-pool-PROD/context_pack.md
+- 2026-12-17T20:19:11+00:00 SUBMITTED->IN_REVIEW by Production-agent
+- 2026-12-17T20:19:11+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-17T20:29:24+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U7S1-pool-PROD/context_pack.md
+reviewed_at: '2026-12-17T20:19:11+00:00'
+review_wait_minutes: 5.9
+review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: context pack S1 checks 2/2
+  at: '2026-12-17T20:19:11+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

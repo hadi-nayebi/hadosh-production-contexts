@@ -282,8 +282,14 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
         # a critique-gated CLAIMABLE round first, the claim refused exit 1, and the lane idled
         # beside ready work. Skip it here like every other gate; the next candidate runs, and
         # critique_cands still offers the owed pass to an idle non-minting lane.
-        if "critique" in fm and not jobs.critique_gate_ok(fm):
-            skipped.append((c[2], "critique gate (no genuine non-minting pass): not offered, owed pass is a CRITIQUE job")); continue
+        # ENGFIX-1507a: one pickability rule for listing, pick and claim -- pickable_state
+        # (lifecycle, held_on, claimed_by, GATE4 critique). Before, pick_all re-implemented only
+        # the critique half, so a CLAIMABLE with a stale claimed_by/held_on was still offered
+        # and --top listed it as CANDIDATE although claim would refuse it.
+        _ps = pickable_state(dict(fm, lifecycle=fm.get("lifecycle", "CLAIMABLE")))
+        if _ps:
+            skipped.append((c[2], f"{_ps}: not offered (pickable_state, same rule as claim)"
+                            + ("; owed pass is a CRITIQUE job" if _ps.startswith("critique gate") else ""))); continue
         why = (run_kind_gate(fm, run_kind, grads)
                or production_holds.why_held(fm.get("type_id"), fm.get("run_kind"), fm.get("instance_id"), holds) or gate(fm))
         if why:
@@ -386,10 +392,52 @@ def idle_fallback_cands(insts, lane, own_names, side=None):
         deps = fm.get("depends_on") or []
         deps = [deps] if isinstance(deps, str) else deps
         if any(claimed.get(d) == lane for d in deps if isinstance(d, str)): continue  # never judge own output
+        # ENGFIX-1507a: a reviewer-role round (PDF-FRESH-CHECK) names its makers in chain_makers
+        # (do_not_pick_when: the worker is in chain_makers); a lane that made a sha of the chain
+        # is never handed the check of it through the cross-role path.
+        _cm = fm.get("chain_makers") or []
+        if isinstance(_cm, list) and lane and lane.lower() in {str(x).split("-")[0].strip().lower() for x in _cm}: continue
         out.append((int(fm.get("priority", 50)), fm.get("deadline") or "9999", fm.get("estimated_minutes", 10),
                     fm["instance_id"], p, fm, body)); roles[fm["instance_id"]] = fit[0]
     out.sort(key=lambda c: c[:4])
     return [c[1:] for c in out], roles
+
+def role_fallback_tests(ordered, fb_ordered, lane=None, now=None):
+    """ENGFIX-1507a: the cross-role FALLBACK used to fire only when `ordered` was EMPTY.
+    pick_all returns (tests + prods) or reviews, so one graduated production instance
+    (PDF-SEGMENT-U9-pool-PROD) made ordered non-empty and the lane took production while
+    its own side's gate-passing reviewer-role test rounds (PDF-FRESH-CHECK U9-R13/U11-R18/
+    U13-R19, CLAIMABLE, critique ok) were never offered: next_for filters by lane role
+    (Context = builder; FRESH-CHECK default_lane/side_chats = reviewer) and the fallback
+    that exists for exactly that never ran. Test rounds outrank production on a test lane
+    (D21/D22), so when no own-role test round is claimable the fallback test rounds slot
+    in after any leading overdue reviews and ahead of production; own-role tests keep
+    their place and production stays last. Pure: selftest plants it."""
+    def _is_test(c):
+        return (c[4].get("run_kind") or "test") == "test" and c[4].get("lifecycle") not in ("SUBMITTED", "IN_REVIEW")
+    if any(_is_test(c) for c in ordered):
+        return ordered, []
+    fb = [c for c in fb_ordered if _is_test(c)]
+    if not fb:
+        return ordered, []
+    lead = [c for c in ordered if _overdue_in_review(c[4], lane, now)]
+    lead_ids = {id(c) for c in lead}
+    return lead + fb + [c for c in ordered if id(c) not in lead_ids], fb
+
+def top_listing(cands, skipped, n):
+    """ENGFIX-1507a: --top rows, judged by the same pickable_state as claim/pick.
+    Before, --top printed every candidate not in `skipped` as CANDIDATE, so a
+    self-passed critique round (critique_gate_ok False) and any held/claimed
+    CLAIMABLE read as pickable in the listing while claim refused it.
+    Returns [(iid, why_or_None)]; None = CANDIDATE."""
+    sk = dict(skipped)
+    out = []
+    for c in cands[:n]:
+        why = sk.get(c[2])
+        if why is None and c[4].get("lifecycle") in (None, "CLAIMABLE"):
+            why = pickable_state(dict(c[4], lifecycle=c[4].get("lifecycle", "CLAIMABLE")))
+        out.append((c[2], why))
+    return out
 
 # CRITIQUE JOB (Hadi 2026-12-17 01:30 "every minted job ... iterated twice ... stop waiting for me to
 # criticize it" + 01:31 "continue to do the same thing proactively rather than waiting for me"): jobs.py
@@ -1793,6 +1841,36 @@ def selftest():
     assert [c[2] for c in _fb2] == ["F-ravi-R1", "B-ravi-R1"]; ok += 1             # 152 own-role instances excluded (normal path owns them)
     _o, _ = pick_all(_fb, "ravi", gate=lambda fm: None, grads={}, holds={}, lane="Learning")
     assert _o and _o[0][2] == "B-ravi-R1"; ok += 1                                 # 153 fallback still passes pick_all (gates bind)
+    # ENGFIX-1507a plants: cross-role test rounds must not be buried by production,
+    # chain_makers lanes never get the check, --top judges like claim
+    _prod = C("P-ravi-PROD", run_kind="production", type_id="T", type_version=10, lifecycle="CLAIMABLE")
+    _fbc = C("FC-ravi-R13", run_kind="test", lifecycle="CLAIMABLE")
+    _merged, _taken = role_fallback_tests([_prod], [_fbc], lane="Context")
+    assert [c[2] for c in _merged] == ["FC-ravi-R13", "P-ravi-PROD"] and _taken; ok += 1  # 194 production never buries a gate-passing cross-role test round (FRESH-CHECK beside Context)
+    _own = C("OWN-ravi-R1", run_kind="test", lifecycle="CLAIMABLE")
+    _merged, _taken = role_fallback_tests([_own, _prod], [_fbc], lane="Context")
+    assert [c[2] for c in _merged] == ["OWN-ravi-R1", "P-ravi-PROD"] and not _taken; ok += 1  # 195 own-role test round stands, fallback not consulted
+    _fbr, _ = pick_all([C("FC-ravi-R13", run_kind="test", lifecycle="CLAIMABLE")], "ravi",
+                       gate=lambda fm: None, grads={}, holds={}, lane="Context")
+    _merged, _ = role_fallback_tests([], _fbr, lane="Context")
+    assert [c[2] for c in _merged] == ["FC-ravi-R13"]; ok += 1                     # 196 empty ordered still falls back (old behaviour kept)
+    _cm = _fi("FC-ravi-R18", "reviewer"); _cm[1]["chain_makers"] = ["Context-0158", "Execute-0346"]
+    _fb3, _ = idle_fallback_cands([_cm], "Context", {"Context", "builder"}, "ravi")
+    assert _fb3 == []; ok += 1                                                     # 197 chain_makers lane never handed the check of its own chain
+    _cm2 = _fi("FC-ravi-R13", "reviewer"); _cm2[1]["chain_makers"] = ["TestB-1042", "Forward-1048"]
+    _fb4, _ = idle_fallback_cands([_cm2], "Context", {"Context", "builder"}, "ravi")
+    assert [c[2] for c in _fb4] == ["FC-ravi-R13"]; ok += 1                        # 198 non-maker lane still offered it
+    _tl = top_listing([C("SP-ravi-R1", run_kind="test", lifecycle="CLAIMABLE", writer="Ravi", critique=[]),
+                       C("CL-ravi-R1", run_kind="test", lifecycle="CLAIMABLE", claimed_by="Context-1500"),
+                       C("OK-ravi-R1", run_kind="test", lifecycle="CLAIMABLE")], [], 3)
+    assert _tl[0][1] and "critique gate" in _tl[0][1] and _tl[1][1] and "claimed" in _tl[1][1] \
+        and _tl[2] == ("OK-ravi-R1", None), _tl; ok += 1                          # 199 --top: self-passed + claimed never CANDIDATE (same pickable_state as claim)
+    _o2, _s2 = pick_all([C("CL-ravi-R1", run_kind="test", lifecycle="CLAIMABLE", claimed_by="Context-1500"),
+                         C("OK-ravi-R1", run_kind="test", lifecycle="CLAIMABLE")],
+                        "ravi", gate=lambda fm: None, grads={}, holds={}, lane="Context")
+    assert [c[2] for c in _o2] == ["OK-ravi-R1"] and "claimed" in _s2[0][1]; ok += 1  # 200 pick_all skips claimed CLAIMABLE, next runs
+    _src_lw2 = open(os.path.join(HERE, "lane_wake.py")).read()
+    assert _src_lw2.index("role_fallback_tests(ordered") < _src_lw2.index("chosen = review_choice"); ok += 1  # 201 wired into the pick path, not dead code
     _o3, _ = pick_all(_fb, "ravi", gate=lambda fm: "standards missing", grads={}, holds={}, lane="Learning")
     assert not _o3; ok += 1                                                        # 154 a gated fallback is refused, never forced
     # CLAIM DEADLINE + pickable-only plants (Hadi 2026-12-17 00:13/00:40)
@@ -1893,7 +1971,7 @@ def selftest():
             tldr_file="plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R2.md")
     ch, sk = pick([_nt], side="noema", gate=lambda fm: None, grads={}, holds={}, lane="Forward")
     assert ch is None and "tldr_file" in sk[0][1]; ok += 1           # 193 tldr_file alone also binds
-    print(f"lane_wake selftest PASS {ok}/196")
+    print(f"lane_wake selftest PASS {ok}/{ok}")   # ENGFIX-1507a: denominator was a stale literal 196 (ok was already 211)
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
@@ -2195,6 +2273,22 @@ def main():
         except BaseException as e:
             print(f"MINT-ON-EMPTY failed ({e}); review fallback / picked-none stands")
     fb_roles = {}
+    if a.side in ("ravi", "noema") and a.run_kind != "production":
+        # ENGFIX-1507a: own-role test rounds empty is the trigger, not ordered empty --
+        # a production instance in `ordered` must not bury the side's gate-passing
+        # cross-role test rounds (PDF-FRESH-CHECK reviewer rounds beside Context).
+        try:
+            _fb, fb_roles = idle_fallback_cands(jobs.all_inst(), a.lane, jobs.lane_names(a.lane), a.side)
+            if _fb:
+                _fo, _fsk = pick_all(_fb, a.side, run_kind=a.run_kind, lane=a.lane)
+                ordered, _taken = role_fallback_tests(ordered, _fo, lane=a.lane)
+                if _taken:
+                    skipped = skipped + _fsk
+                    print(f"FALLBACK: no own-role test round claimable for {sorted(jobs.lane_names(a.lane))}; "
+                          f"offering {len(_taken)} cross-role test round(s) ahead of production, "
+                          f"top {_taken[0][2]} ({fb_roles.get(_taken[0][2])})")
+        except Exception as e:
+            print(f"FALLBACK scan failed ({e}); own-role pick stands")
     if not ordered and a.side in ("ravi", "noema"):
         # CRITIQUE JOB (Hadi 01:30/01:31): owed critique passes rank ahead of the idle FALLBACK
         try:
@@ -2226,9 +2320,11 @@ def main():
     chosen = review_choice(ordered, a.lane) if ordered else None
     for iid, why in skipped: print(f"SKIPPED {iid}: {why}")
     if a.top:
-        for c in [c for c in cands if c[2] not in dict(skipped)][:a.top]:
-            own_h, typ_h = history.history_flags(c[4])   # merged from git f0db7419/ba130c6c (r-913): own/redo vs type peers
-            print(f"CANDIDATE {c[2]} ({c[4].get('type_id')}, prio {c[4].get('priority', 50)})"
+        for _iid, _why in top_listing(cands, skipped, a.top):   # ENGFIX-1507a: same pickable_state as claim
+            _c = next(c for c in cands if c[2] == _iid)
+            own_h, typ_h = history.history_flags(_c[4])   # merged from git f0db7419/ba130c6c (r-913): own/redo vs type peers
+            print((f"CANDIDATE {_iid} ({_c[4].get('type_id')}, prio {_c[4].get('priority', 50)})" if not _why
+                   else f"SKIPPED-TOP {_iid}: {_why}")
                   + (" · OWN HISTORY" if own_h else "") + (" · TYPE HISTORY" if typ_h else ""))
     if not chosen:
         subs = review_instead([fm for _, fm, _ in jobs.all_inst()], a.lane, a.side)   # A-89/C188: other-side only

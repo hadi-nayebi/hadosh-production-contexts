@@ -326,7 +326,17 @@ def pair_id(iid):
 def _fm_of(iid, cache):
     if iid not in cache:
         p = inst_path(iid)
-        cache[iid] = load(p)[0] if os.path.exists(p) else None
+        if not os.path.exists(p):
+            cache[iid] = None
+        else:
+            try:
+                fm = load(p)[0]
+                cache[iid] = fm if isinstance(fm, dict) else {"_fm_error": f"front matter is {type(fm).__name__}, not a mapping"}
+            except Exception as e:
+                # ENGFIX-1507b: a sibling with unparseable front matter crashed the whole
+                # audit sweep (yaml error out of _fm_of: pair C3, deps C2, producer C1).
+                # Cache the error; audit() reports it as a C59 finding and continues.
+                cache[iid] = {"_fm_error": f"{type(e).__name__}: {str(e).splitlines()[0] if str(e) else e}"}
     return cache[iid]
 
 def segment_roots(iid, cache, seen=None):
@@ -3288,6 +3298,27 @@ def selftest():
     chk("G4 C54 64-hex clean when check compares sha256", not _c54("b" * 64, "sha256"))
     chk("G4 C54 40-hex still flagged when check compares sha256", _c54("b" * 40, "sha256"))
     PIN_FORMS_OF = _real_form
+    # ENGFIX-1507b plants: unparseable sibling front matter is a finding, never a crash
+    _bd = tempfile.mkdtemp(); _inst0 = globals()["INST"]
+    open(os.path.join(_bd, "BAD-noema-R1.md"), "w").write("---\ntype_id: [unclosed\n  bad: : :\n---\nbody\n")
+    open(os.path.join(_bd, "DEP-ravi-R1.md"), "w").write("---\ntype_id: PDF-SEGMENT\nlifecycle: DONE\n---\nbody\n")
+    globals()["INST"] = _bd
+    try:
+        _bf = audit("BAD-ravi-R1", {"type_id": "PDF-ASSEMBLE", "lifecycle": "CLAIMABLE", "run_kind": "test",
+                                    "caption_font": V44_FONT, "type_version": 13, "objective": "x" * 50,
+                                    "depends_on_instances": ["DEP-ravi-R1"]}, {}, tv)
+        chk("C59 unparseable pair sibling reported, audit continues",
+            any(c == "C59" and "BAD-noema-R1" in t for c, t, *_ in _bf))
+        chk("C59 parseable dep sibling still audited (no C2/C59 on it)",
+            not any(("DEP-ravi-R1" in t) for c, t, *_ in _bf if c in ("C2", "C59")))
+        _bf2 = audit("BAD-ravi-R2", {"type_id": "PDF-ASSEMBLE", "lifecycle": "CLAIMABLE", "run_kind": "test",
+                                     "caption_font": V44_FONT, "type_version": 13, "objective": "x" * 50,
+                                     "depends_on_instances": ["BAD-noema-R1"]}, {}, tv)
+        chk("C59 unparseable depends_on sibling reported, not C2-missing",
+            any(c == "C59" and "BAD-noema-R1" in t for c, t, *_ in _bf2)
+            and not any(c == "C2" for c, *_ in _bf2))
+    finally:
+        globals()["INST"] = _inst0
     SELF_PASS_WINDOW_S, FONTS_OF = _win0, _fo0
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
