@@ -1,0 +1,54 @@
+session_id: prod-worker-20261217-0057-1797487076
+00:57:48 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD; sed -n 1,240p plans/job_types/ops/OPS-LANE-WAKEUP.md
+00:57:51 step 1 EXIT 0 FETCH_HEAD 55e2e3396 batch 00:57:12; OPS-LANE-WAKEUP v14 read; gc shallow.lock warning in stderr
+00:57:56 step 2 RUN cat plans/hq/lane_wakeup/Production/20261217-0053.md; ls plans/hq/lane_wakeup/Production/20261217-0053-resp.md
+00:57:56 step 2 EXIT 0 previous wake read; resp presence per ls output above
+00:58:02 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+00:58:03 step 3 EXIT 0 asks seen/open/lens captured to scratch/prod-0057-asks.txt
+00:58:06 step 4 RUN tail -3 ~/workspace/scratch/prod-0057-asks.txt
+00:58:06 step 4 EXIT 0 lens line read
+00:58:11 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0057 --side ravi --run-kind production --claim > ~/workspace/scratch/prod-0057-claim.txt 2>&1
+00:58:35 step 5 EXIT 0 claim output in scratch/prod-0057-claim.txt
+00:58:42 step 6 RUN sed -n 1,130p ~/workspace/scratch/prod-0057-claim.txt
+00:58:42 step 6 EXIT 0 claim head + history start read
+00:58:48 step 7 RUN cat plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2.md
+00:58:48 step 7 EXIT 0 instance read
+00:58:55 step 8 RUN cat briefs/P5.txt briefs/P5.prompt.txt; git hash-object sources; jq draft panel P5
+00:58:55 step 8 EXIT 0 brief/prompt/shas/draft read
+00:58:59 step 9 RUN cat plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md plans/job_types/_later/PDF-PANEL-IMAGE.md; head history files
+00:58:59 step 9 EXIT 0 skill/later/history read
+00:59:05 step 10 RUN ls plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/ 2>/dev/null; find plans/job_instances -maxdepth 2 -name "*.provenance.txt" | head -3
+00:59:05 step 10 EXIT 0 provenance examples listed (ravi REG2 image not viewed)
+00:59:11 step 11 RUN cat plans/job_instances/PDF-PANEL-IMAGE-U7S1P1-ravi-R2/P1.provenance.txt; ls plans/job_instances/PDF-PANEL-IMAGE-U7S1P1-ravi-R2/; python3 plans/core/jobs/asset_checks.py provenance --help
+00:59:11 step 11 EXIT 0 provenance format read
+00:59:20 step 12 RUN media.image_gen prompt=P5.prompt.txt lines2+ verbatim size=1920x1080 output_dir=scratch/prod-0057-gen
+00:59:20 DECIDE prompt verbatim per skill floor; P5 header line omitted as panel-id header, not scene text; count heads after generation per skill floor
+00:59:37 step 12 EXIT 0 generated webp 1920x1080 id 0ee11f06-abb5-4ace-8436-4b2df595cdf5
+00:59:37 step 13 RUN python3 PIL convert webp to scratch/prod-0057-gen/attempt1.png; identify dims
+00:59:38 step 13 EXIT 0 attempt1.png written
+00:59:48 step 14 RUN asset_checks dims/content/still-ext + pdf_panel_checks single on attempt1.png
+00:59:53 step 14 EXIT 0 checks run, exits above
+00:59:57 step 15 RUN ls plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/ plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/
+00:59:57 step 15 EXIT 0 mask convention checked
+01:00:01 step 16 RUN cat plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1.files/submit.md; python3 plans/core/jobs/container_checks.py note --help
+01:00:01 step 16 EXIT 0 submit format read
+01:00:10 step 17 RUN mkdir instance dirs; cp attempt1 to P5-plate.png and P5.png; blank mask; write provenance + submit.md with sha256s
+01:00:10 step 17 EXIT 0 deliverable files placed
+01:00:16 step 18 RUN python3 extract deliverables[].check from instance front matter and run each verbatim via shell
+01:00:24 step 18 EXIT 0 deliverable checks run, exits above
+01:00:30 step 19 RUN ls plans/hq/lane_wakeup/Production/20261217-00*.md | tail; check resp pairing for 0041 0045 0047 0050 0053
+01:00:30 step 19 EXIT 0 lens communication pairing checked
+01:00:34 step 20 RUN python3 plans/core/jobs/jobs.py --help
+01:00:35 step 20 EXIT 0 jobs.py usage read
+01:00:38 step 21 RUN python3 plans/core/jobs/jobs.py seal --help
+01:00:38 step 21 EXIT 0 seal usage read
+01:00:41 step 22 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U7S3P5-noema-REG2 --output plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2/P5-plate.png
+01:00:53 step 22 EXIT 0 seal run
+01:01:02 step 23 RUN grep -c RUN/DECIDE/UNCLEAR/BLOCKED/SKIP session log; git status --porcelain plans/hq/asks.jsonl plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2.md plans/hq/lane_wakeup/Production/20261217-0057.session.log
+01:01:02 step 23 EXIT 0 counts/status read
+01:01:06 step 24 RUN ls -la plans/hq/asks.jsonl; tail -2 plans/hq/asks.jsonl
+01:01:06 step 24 EXIT 0 asks ledger mtime read
+01:01:23 step 25 RUN python3 write plans/hq/lane_wakeup/Production/20261217-0057.md (head + transformed open asks from scratch/prod-0057-asks.txt)
+01:01:23 step 25 EXIT 0 TLDR written
+01:01:31 step 26 RUN python3 plans/context/jobcommit.py TLDR-P0057 "Production 0057 PDF-PANEL-IMAGE-U7S3P5-noema-REG2 submitted" --files plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2.md plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2/P5-plate.png plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2/P5.png plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2/P5-mask.png plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2/P5.provenance.txt plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2.files/submit.md plans/hq/lane_wakeup/Production/20261217-0057.md plans/hq/lane_wakeup/Production/20261217-0057.session.log plans/hq/asks.jsonl --author ravi
+01:01:36 step 26 EXIT 0 jobcommit queued/landed per output above

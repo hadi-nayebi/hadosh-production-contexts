@@ -1633,3 +1633,43 @@ Wall clock 962.0 min · main active 448.9 min · 474 turns.
 Spiral 27.1 min; top: TLDR / manifesto / notes / voice 7.6 min, Job-type catalog / deep review (plan-first critical path) 5.5 min, Audio gate / ear checks / live audio 4.4 min.
 Biggest sinks: CATALOG · delivery: sz-tldr-5min 105.2 min; FILM · Unit PDFs (Unit 6/7 panels, arrows) 62.5 min; FILM · Audio gate / ear checks / live audio 61.7 min.
 Worker minutes (parallel, not main time): none.
+
+### Last hour (manifesto 2026-12-17 01:01) — 2026-12-17 00:01 – 01:01 EST
+
+Wall clock 60.0 min · main active 25.9 min · 36 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 5.8 | 9.8 | 22.6 |
+| FILM | 5.5 | 9.1 | 21.0 |
+| SYSTEM | 0.2 | 0.4 | 0.8 |
+| SUPERVISE | 7.4 | 12.4 | 28.7 |
+| COMMS-PLUMBING | 1.0 | 1.7 | 3.9 |
+| REPORTING | 3.9 | 6.5 | 15.0 |
+| SIDE-QUEST | 1.7 | 2.9 | 6.7 |
+| SPIRAL | 0.3 | 0.6 | 1.3 |
+| IDLE | 34.1 | 56.8 | — |
+
+Spiral 0.3 min; top: Noema queue / rows / lanes 0.3 min.
+Biggest sinks: SUPERVISE · Noema queue / rows / lanes 6.0 min; CATALOG · delivery: sz-tldr-5min 5.8 min; FILM · Unit PDFs (Unit 6/7 panels, arrows) 3.1 min.
+Worker minutes (parallel, not main time): none.
+
+### Day (manifesto 2026-12-17 01:01) — 2026-12-16 08:00 – 01:01 EST
+
+Wall clock 1021.0 min · main active 474.4 min · 509 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 120.5 | 11.8 | 25.4 |
+| FILM | 135.4 | 13.3 | 28.6 |
+| SYSTEM | 4.5 | 0.4 | 0.9 |
+| SUPERVISE | 61.1 | 6.0 | 12.9 |
+| COMMS-PLUMBING | 9.9 | 1.0 | 2.1 |
+| REPORTING | 91.8 | 9.0 | 19.4 |
+| SIDE-QUEST | 23.7 | 2.3 | 5.0 |
+| SPIRAL | 27.4 | 2.7 | 5.8 |
+| IDLE | 546.6 | 53.5 | — |
+
+Spiral 27.4 min; top: TLDR / manifesto / notes / voice 7.6 min, Job-type catalog / deep review (plan-first critical path) 5.5 min, Audio gate / ear checks / live audio 4.4 min.
+Biggest sinks: CATALOG · delivery: sz-tldr-5min 111.1 min; FILM · Unit PDFs (Unit 6/7 panels, arrows) 65.1 min; FILM · Audio gate / ear checks / live audio 64.0 min.
+Worker minutes (parallel, not main time): none.

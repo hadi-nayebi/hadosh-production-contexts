@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261217-0056-6bf87288
+00:56:25 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls -t plans/hq/lane_wakeup/Context/ | head -20
+00:56:27 step 1 EXIT 0 fresh git fetched, previous lane files listed
+00:56:30 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0056 --side ravi --claim
+00:57:09 step 2 EXIT 0 lane_wake claim output saved to scratch ctx-0056-claim.txt
+00:57:16 step 3 RUN cat instance, type head, deliverables; grep review TLDR example
+00:57:16 step 3 EXIT 0 deliverables read
+00:57:21 step 4 RUN cat fresh_check report; sha256sum pdf transcript standards
+00:57:21 step 4 EXIT 0 report and pinned shas read
+00:57:27 step 5 RUN python extract deliverable checks from instance and run each
+00:57:55 step 5 EXIT 0 deliverable checks rerun
+00:57:59 step 6 RUN pdfinfo pdftotext pdftoppm unit-13.pdf sample pages 1-6
+00:58:02 step 6 EXIT 0 pdf rendered for verdict sampling
+00:58:11 step 7 RUN grep -l review picked in recent Context TLDRs and show one
+00:58:11 step 7 EXIT 0 review TLDR example read
+00:58:14 step 8 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+00:58:14 step 8 EXIT 0 asks seen open lens read
+00:58:26 DECIDE review verdict yes: checks 4/4 exit 0, sampled V5 V25 P7 P8 P17 all match rendered pages, pinned shas match
+00:58:26 step 9 RUN write TLDR 20261217-0056.md; check asks.jsonl changed
+00:58:49 step 9 EXIT 0 TLDR written
+00:58:49 step 10 RUN python3 plans/context/jobcommit.py TLDR-0056 "Context wakeup 0056 review PDF-FRESH-CHECK-U13-ravi-R6" --files plans/hq/lane_wakeup/Context/20261217-0056.md plans/hq/lane_wakeup/Context/20261217-0056.session.log plans/hq/asks.jsonl --author ravi
+00:58:49 step 10 EXIT 35 jobcommit queued TLDR-0056
+00:59:00 step 11 RUN python3 plans/context/jobcommit.py TLDR-0056 with instance deliverables submit note added
+00:59:02 step 11 EXIT 0 jobcommit TLDR-0056 with instance files

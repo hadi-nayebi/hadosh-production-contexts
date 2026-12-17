@@ -108,7 +108,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U12S3P8-noema-REG3
 type_version: 9
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round 3 (graduated PDF-PANEL-IMAGE v9 re-tested; test, no star, accept_output false, FAIL reopens type as proposal to Noema). Input: unit-12 S3 P8 brief from DONE PDF-SEG-DRAFT-U12S3-ravi-PROD
   (style COMPUTER SPACE; earlier REG rounds were unit-07). Owed work: production panel PDF-PANEL-IMAGE-U12S3P8-ravi-PROD was made at v8; objective: v9 plate on the same brief as before/after evidence, ref_kind
@@ -142,13 +142,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0106
+claimed_at: '2026-12-17T06:08:06+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T06:09:41+00:00'
+own_minutes: 1.6
 attempts: 0
 side: noema
 run_kind: test
@@ -195,7 +195,26 @@ input_sha: c9c5e5e32d82348decddef99d15c35408b0fd6d0
 history:
 - 2026-12-17T05:33:33+00:00 PLANNED->PENDING minted
 - 2026-12-17T05:33:35+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T06:08:06+00:00 CLAIMABLE->CLAIMED by Production-0106
+- 2026-12-17T06:09:41+00:00 CLAIMED->RUNNING
+- 2026-12-17T06:09:41+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-noema-REG3/P8-plate.png
+- 2026-12-17T06:11:36+00:00 SUBMITTED->IN_REVIEW by ravi-Production-agent
+- 2026-12-17T06:11:36+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-17T06:28:06+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+run_by_other_side: ravi-Production after 34m claim deadline
+paired_makers:
+- Production
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-noema-REG3/P8-plate.png
+reviewed_at: '2026-12-17T06:11:36+00:00'
+review_wait_minutes: 1.9
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: 1920x1080 plate, checks 5/5
+  at: '2026-12-17T06:11:36+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U13S5-noema-REG4
 type_version: 18
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round 4 (graduated PDF-SEG-DRAFT v18 re-tested; test, no star, accept_output false, FAIL reopens type as proposal to Noema). Input: unit-13 S5 panels P11,P12 (B104,B104.1) from DONE
   PDF-SEG-CONTEXT-U13S5-ravi-PROD. Owed work: the production draft PDF-SEG-DRAFT-U13S5-ravi-PROD was made at v14, before the v15-v18 calibration fixes, and SEG-DRAFT production is under the C173 hold. Objective:
@@ -153,13 +153,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0102
+claimed_at: '2026-12-17T06:04:02+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T06:05:20+00:00'
+own_minutes: 1.3
 attempts: 0
 side: noema
 run_kind: test
@@ -188,7 +188,27 @@ input_sha: cd8abcd0482c47ade9af6a79fac2ea5a135f0d16
 history:
 - 2026-12-17T05:31:52+00:00 PLANNED->PENDING minted
 - 2026-12-17T05:32:46+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T06:04:02+00:00 CLAIMABLE->CLAIMED by Production-0102
+- 2026-12-17T06:05:20+00:00 CLAIMED->RUNNING
+- 2026-12-17T06:05:20+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U13S5-noema-REG4/draft.json
+- 2026-12-17T06:06:39+00:00 SUBMITTED->IN_REVIEW by ravi-Production-agent
+- 2026-12-17T06:06:39+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-17T06:24:02+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
+skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+run_by_other_side: ravi-Production after 31m claim deadline
+paired_makers:
+- Production
+- Context
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U13S5-noema-REG4/draft.json
+reviewed_at: '2026-12-17T06:06:39+00:00'
+review_wait_minutes: 1.3
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: draft.json briefs prompts, checks 5/5 substance
+  at: '2026-12-17T06:06:39+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

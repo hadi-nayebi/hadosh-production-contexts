@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U12S3-ravi-REG3
 type_version: 18
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round 3 (graduated PDF-SEG-DRAFT v18 re-tested; test, no star, accept_output false, FAIL reopens type as proposal to Noema). Input: unit-12 S3 panels P7,P8,P9 (B100.2,B100.3,B100.4)
   from DONE PDF-SEG-CONTEXT-U12S3-ravi-PROD. Owed work: the production draft PDF-SEG-DRAFT-U12S3-ravi-PROD was made at v14, before the v15-v18 calibration fixes, and SEG-DRAFT production is under the C173
@@ -196,6 +196,9 @@ history:
 - 2026-12-17T05:34:10+00:00 CLAIMED->RUNNING
 - 2026-12-17T05:34:10+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-REG3/draft.json
 - 2026-12-17T05:35:32+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- '2026-12-17T06:04:39+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T05:34:10+00:00, age 30m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T06:06:46+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T05:52:48+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
@@ -210,6 +213,18 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-17T05:35:32+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T05:34:10+00:00, age 30m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T06:04:39+00:00'
+reviewed_at: '2026-12-17T06:06:46+00:00'
+reviewed_by_fallback: context after ?m deadline
+review_wait_minutes: 32.6
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: checks logic 5/5, sampled P7-P9 balloons exact, axis empty correct, Context 0102
+  at: '2026-12-17T06:06:46+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

@@ -646,11 +646,11 @@
    "source": "decided 2026-12-15 01:08",
    "where": "context/video.json",
    "status": "DESCRIBED-ONLY",
-   "evidence": "2026-12-16 23:36 fresh git 49d78070e ls-tree: still no video.json anywhere; A-55 REPEATED",
+   "evidence": "round9 fresh git 91df62a64 ls-tree: still no video.json anywhere; A-10 REPEATED",
    "aliases": "",
    "id": "C050",
-   "last_checked": "2026-12-16T23:37",
-   "last_checked_by": "ravi r-1262"
+   "last_checked": "2026-12-17T01:04",
+   "last_checked_by": "ravi r-1481"
   },
   {
    "term": "Unit file (unit-NN.json)",
@@ -1200,11 +1200,11 @@
    "source": "catalog",
    "where": "context/assets/registry.json",
    "status": "PARTIAL",
-   "evidence": "round8 22:45 fresh git 3825b8afe: canonical registry.json entries [] still",
+   "evidence": "round9 fresh git 91df62a64: canonical registry.json entries [] still; ASSET-ADOPT parked under PDF focus n-2372",
    "aliases": "",
    "id": "C092",
-   "last_checked": "2026-12-16T22:46",
-   "last_checked_by": "ravi r-1262"
+   "last_checked": "2026-12-17T01:04",
+   "last_checked_by": "ravi r-1481"
   },
   {
    "term": "Asset plan",
@@ -2415,11 +2415,11 @@
    "source": "Ravi r-1079",
    "where": "calibration rounds",
    "status": "PARTIAL",
-   "evidence": "round8 22:45 fresh git 3825b8afe: no CAL pass landed; D60 CAL-VERDICT release-writer agreed, build owed",
+   "evidence": "round9 fresh git 91df62a64: cal_verdict.py landed 8915f3cea; C173 re-hold 4/4 n-2375, CONTEXT CAL CLAIMABLE n-2378; no non-maker >=80 CAL pass yet, holds stay",
    "aliases": "",
    "id": "C173",
-   "last_checked": "2026-12-16T22:46",
-   "last_checked_by": "ravi r-1262"
+   "last_checked": "2026-12-17T01:04",
+   "last_checked_by": "ravi r-1481"
   },
   {
    "term": "Explainer",
@@ -5675,8 +5675,8 @@
    "definition": "Judgment types get context-based skills defining good.",
    "source": "Hadi \"jobs that need skills… based on context\" 12:53",
    "where": "_skills for judges",
-   "status": "PARTIAL",
-   "evidence": "round8 22:45 fresh git 3825b8afe: STAMP80 skill landed, FINAL100 skill absent; worker DEV-2245a launched",
+   "status": "IMPLEMENTED",
+   "evidence": "round9 2026-12-17 01:01 fresh git 91df62a64: judge skills in job_types/_skills for PDF-STAMP80, PDF-FINAL100 (landed 2f28b9559), PDF-LEGIBILITY, PDF-FRESH-CHECK, PDF-RAISE10; lane_wake inj_skill injects by convention, skill_sha pin STOP",
    "aliases": "",
    "id": "C412",
    "spec_rules": [
@@ -5685,8 +5685,8 @@
    "spec_prove": {
     "R-40": "skill file per judge type"
    },
-   "last_checked": "2026-12-16T22:46",
-   "last_checked_by": "ravi r-1272"
+   "last_checked": "2026-12-17T01:04",
+   "last_checked_by": "ravi r-1481"
   },
   {
    "term": "Stage inputs for judges",
@@ -5774,7 +5774,7 @@
    "source": "Hadi 2026-12-16 17:34 \"How many production jobs are being run every hour how many graduation attempt jobs are being run every hour? … How many of these in parallel are you pushing and orchestrating\" (r-1236)",
    "where": "sprint/dashboard hourly rate table (3 buckets x 2 sides) + side-quest worker ledger; core/jobs/lane_speed.py partial input",
    "status": "PARTIAL",
-   "evidence": "round8 22:45 HOURLY_RATES fresh 03:45Z prod0 caught-up grad7/h gap4/h; parallel/supervising metric partial",
+   "evidence": "round9 fresh git 91df62a64: HOURLY_RATES gen 2026-12-17T05:53Z prod0/h caught-up grad6/h gap2/h; parallel/supervising partial",
    "aliases": "R-57 hourly rates",
    "id": "C417",
    "spec_rules": [
@@ -5787,7 +5787,8 @@
     "R-60": "sprint report opens with throughput line, red at production 0/h",
     "R-61": "throughput line caught-up at production 0; RED only starvation"
    },
-   "last_checked": "2026-12-16T22:46"
+   "last_checked": "2026-12-17T01:04",
+   "last_checked_by": "ravi r-1481"
   },
   {
    "term": "Every TLDR asks: flaw to routed action",

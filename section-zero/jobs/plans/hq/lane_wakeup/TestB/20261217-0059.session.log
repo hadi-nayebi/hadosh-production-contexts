@@ -1,0 +1,17 @@
+session_id: 73e41f1b-5088-4bfa-97cf-76e0cfdd4731
+00:59:37 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:59:38 step 1 EXIT 0 fetch done (see above)
+00:59:38 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0059 --side ravi --claim
+01:00:20 step 2 EXIT 0 picker REVIEW OPS-LANE-WAKEUP-ravi-R1 fallback, resp-debt1, mint-on-empty R7 failed
+01:00:20 step 3 RUN cat instance fm + deliverable report + 0056 resp
+01:00:25 step 3 EXIT 0 report+instance read, 0056 resp blocked no stamp
+01:00:25 step 4 RUN python yaml extract deliverable checks verbatim and run
+01:00:29 step 4 EXIT 0 checks rerun verbatim
+01:00:33 step 5 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+01:00:34 step 5 EXIT 0 asks seen/open/lens done
+01:00:42 step 6 RUN asks add repeats A-176/A-157/A-154
+01:00:42 step 6 EXIT 0 asks added
+01:00:56 step 7 RUN write TLDR file 20261217-0059.md
+01:00:56 step 7 EXIT 0 TLDR written
+01:00:56 step 8 RUN jobcommit TLDR-B0059
+01:01:03 step 8 EXIT 0 jobcommit done (see output)

@@ -1,0 +1,23 @@
+session_id: testb-worker-20261217005639-92307b1f
+00:56:42 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:56:44 step 1 EXIT 0 fetch done
+00:56:47 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0056 --side ravi --claim
+00:57:26 step 2 EXIT 0 picker output saved
+00:57:31 step 3 RUN grep instance front matter + cat deliverable report
+00:57:31 step 3 EXIT 0 instance+report read
+00:57:36 step 4 RUN python extract+run deliverable checks verbatim from instance
+00:57:36 step 4 EXIT 0 checks rerun
+00:57:43 step 5 RUN rerun checks with line-anchored fm split
+00:57:43 step 5 EXIT 0 checks rerun line-anchored
+00:57:48 step 6 RUN sample report claims vs git/files
+00:57:48 step 6 EXIT 0 sampled
+00:57:56 step 7 RUN asks seen/open/lens
+00:57:56 step 7 EXIT 0 asks done
+00:58:04 step 8 RUN asks add A-157/A-154 repeats
+00:58:05 step 8 EXIT 0 asks added
+00:58:20 step 9 RUN write TLDR file
+00:58:20 step 9 EXIT 0 TLDR written
+00:58:24 step 10 RUN jobcommit TLDR-B0056
+00:58:25 step 10 EXIT 0 jobcommit queued
+00:58:30 step 11 RUN jobcommit retry with instance file (gate refused step10 exit35)
+00:58:31 step 11 EXIT 0 jobcommit retry done
