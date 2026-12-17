@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U6-ravi-REG6
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REG6 PDF-ASSEMBLE v15 blindness re-render of unit-06 (ravi side, accept_output false): re-assemble the exact input of PDF-ASSEMBLE-U6-ravi-REG3 (same segments_file, pages_files, score_source_json
   pin, caption_font PatrickHand-Regular V44) plus the raised captions of PDF-RAISE10-U6-ravi-R5 (plans/job_instances/PDF-RAISE10-U6-ravi-R5.files/captions.json, sha256 f11ab7a7c528043630da999f05cd96617335bec6532b793bdf2bf8fb4c257b68,
@@ -235,6 +235,9 @@ history:
 - 2026-12-17T22:27:45+00:00 CLAIMED->RUNNING
 - 2026-12-17T22:27:45+00:00 RUNNING->SUBMITTED output unit-06.pdf 4 pages 10 panels S1-S4 sha256 a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8 v15 cover withheld checks 8/8
 - 2026-12-17T22:31:12+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- '2026-12-17T23:00:24+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-17T22:27:45+00:00, age 33m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T23:00:28+00:00 IN_REVIEW->DONE
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
@@ -250,6 +253,40 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-17T22:31:12+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: check-review
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T22:27:45+00:00, age 33m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T23:00:24+00:00'
+reassign_check_evidence:
+- check pdf exit 0
+- check sha_record exit 0
+- check segment_coverage exit 0
+- check scene_lines exit 0
+- check panel_map exit 0
+- check hq_note exit 0
+- check score_source exit 0
+- check caption_font exit 0
+- sha256 plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8
+- sha256 plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/record.txt 8d1fba8cdcee370fb092224dbfff210e6918ddeaef22384465429ab7fb578169
+- sha256 plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/record.txt 8d1fba8cdcee370fb092224dbfff210e6918ddeaef22384465429ab7fb578169
+- sha256 plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8
+- sha256 plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/panel_map.json db7b04ba2d183385830adb41c1de484d71a3494f9162b6bdd7e28985d1345d84
+- sha256 plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6.files/submit.md 73853baf55f9b6d5e3bf55eacf623bed45dc42b9f9fe1141ea96c512c5557b3f
+- sha256 plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/record.txt 8d1fba8cdcee370fb092224dbfff210e6918ddeaef22384465429ab7fb578169
+- sha256 plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8
+reviewed_at: '2026-12-17T23:00:28+00:00'
+review_wait_minutes: 32.7
+review:
+  by: check-review
+  verdict: 'yes'
+  evidence: 'check-review after review-deadline reassignment from noema-cross-review (age 33m > 30m): deliverable checks rerun verbatim green + output hashes recomputed; check pdf exit 0; check sha_record
+    exit 0; check segment_coverage exit 0; check scene_lines exit 0; check panel_map exit 0; check hq_note exit 0; check score_source exit 0; check caption_font exit 0; sha256 plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf
+    a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8; sha256 plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/record.txt 8d1fba8cdcee370fb092224dbfff210e6918ddeaef22384465429ab7fb578169; sha256
+    plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/record.txt 8d1fba8cdcee370fb092224dbfff210e6918ddeaef22384465429ab7fb578169; sha256 plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8;
+    sha256 plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/panel_map.json db7b04ba2d183385830adb41c1de484d71a3494f9162b6bdd7e28985d1345d84; sha256 plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6.files/submit.md
+    73853baf55f9b6d5e3bf55eacf623bed45dc42b9f9fe1141ea96c512c5557b3f; sha256 plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/record.txt 8d1fba8cdcee370fb092224dbfff210e6918ddeaef22384465429ab7fb578169; sha256
+    plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6/unit-06.pdf a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8'
+  at: '2026-12-17T23:00:28+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

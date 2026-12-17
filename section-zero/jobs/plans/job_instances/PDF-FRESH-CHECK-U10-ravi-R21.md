@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U10-ravi-R21
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R21 v12, ravi side, unit-10: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG6/unit-10.pdf (sha256 67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5)
   produced by DONE PDF-ASSEMBLE-U10-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first
@@ -177,6 +177,8 @@ history:
 - 2026-12-17T22:22:09+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U10-ravi-R21/fresh_check_67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5.md
 - '2026-12-17T22:53:22+00:00 SUBMITTED->SUBMITTED review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T22:22:09+00:00, age 31m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T23:00:11+00:00 SUBMITTED->IN_REVIEW by ravi-Context-agent
+- 2026-12-17T23:00:11+00:00 IN_REVIEW->DONE
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
@@ -187,6 +189,14 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T22:22:09+00:00, age 31m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T22:53:22+00:00'
+reviewed_at: '2026-12-17T23:00:11+00:00'
+reviewed_by_fallback: context after ?m deadline
+review_wait_minutes: 38.0
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: fallback review checks 4/4 sampled 6/6
+  at: '2026-12-17T23:00:11+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

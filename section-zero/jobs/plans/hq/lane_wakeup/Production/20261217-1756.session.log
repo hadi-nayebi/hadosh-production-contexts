@@ -1,0 +1,17 @@
+session_id: prod-worker-20261217-1756-a1
+17:57:11 step 1 RUN git fetch origin muse/sz-jobs (repo)
+17:57:11 step 1 EXIT 0 FETCH_HEAD e1d42e027 prev 1753 resp present
+17:57:11 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+17:57:38 step 2 EXIT 0 asks open 29 (28 repeated + A-492) lens truth
+17:57:38 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1756 --side ravi --run-kind production --claim
+17:58:03 step 3 EXIT 5 nothing production-pickable, CRITIQUE pass1 PDF-PANEL-IMAGE-U4S1P3-noema-CAL, 11 critique owed
+17:58:03 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U4S1P3-noema-CAL
+17:58:35 step 4 EXIT 0 audit PENDING p0 C3/C9/C46
+17:58:35 step 5 RUN ls sources + CAL2 pair + PIPELINE head
+17:59:10 step 5 EXIT 0 sources exist; CAL2 v11 supersedes; PIPELINE gen 2026-12-17T20:28:06Z stale
+17:59:10 DECIDE flagged: C3 pair DONE v8 diff inputs/STANDARDS sha, C9 v9<current v11, C46 unpinned draft/brief; superseded by CAL2 v11 PENDING, old CAL must be invalidated not run
+17:59:10 step 6 RUN python3 plans/core/jobs/jobs.py critique PDF-PANEL-IMAGE-U4S1P3-noema-CAL --pass 1 --by Production --side ravi --verdict flagged
+17:59:22 step 6 EXIT 0 critique flagged ENG-critique-17591070 queued
+17:59:22 step 7 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --concept C314 --what invalidate superseded PDF-PANEL-IMAGE-U4S1P3-noema-CAL
+17:59:47 step 7 EXIT 0 ask A-495 added
+17:59:47 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1756 --files TLDR session-log asks.jsonl --author ravi
