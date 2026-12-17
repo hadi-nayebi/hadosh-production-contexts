@@ -1,0 +1,17 @@
+session_id: prod-20261217-0526-1ef65c0f
+05:27:01 step 1 RUN git fetch + read prev 0522 pair + asks seen/open/lens
+05:27:20 step 1 EXIT 0 fetch FETCH_HEAD 7279346c01a5 prev0522 pair present asks seen/open exit0 lens production
+05:27:20 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0526 --side ravi --run-kind production --claim
+05:27:44 step 2 EXIT 5 lane_wake output in scratch
+05:27:57 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-RAISE10-U2-noema-R7
+05:27:57 step 3 EXIT 0 audit done
+05:28:07 step 4 RUN read both R7 instances frontmatter+objective + PIPELINE RAISE10 line
+05:28:07 step 4 EXIT 0 instances read
+05:28:18 step 5 RUN check PDF-RAISE10 current version + source existence + prev resp exit
+05:28:18 step 5 EXIT 0 version/sources/prev-resp checked
+05:28:29 DECIDE critique verdict flagged: C13 shared outputs pair, HELD spare R7 approved-unit dry-run, v9 current, sources exist
+05:28:29 step 6 RUN python3 plans/core/jobs/jobs.py critique PDF-RAISE10-U2-noema-R7 --pass 1 --by Production --side ravi --verdict flagged --note ...
+05:28:30 step 6 EXIT 0 critique recorded
+05:29:07 step 7 RUN write TLDR 20261217-0526.md with asks-open verbatim
+05:29:07 step 7 EXIT 0 TLDR written
+05:29:14 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0526 Production-0526-wake-picked-none-critique-flagged --files plans/hq/lane_wakeup/Production/20261217-0526.md plans/hq/lane_wakeup/Production/20261217-0526.session.log plans/hq/asks.jsonl --author ravi

@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261217-0522-1797502940
+05:22:20 step 1 RUN date; read OPS-LANE-WAKEUP v15 + previous 0518 TLDR (unpaired at read)
+05:22:20 step 1 EXIT 0 previous 0518 picked PDF-PANEL-IMAGE-U7S4P11-ravi-REG3 review, no resp file yet
+05:22:20 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:22:22 step 2 EXIT 0 fetch exit0 with shallow.lock/gc fatal warnings, FETCH_HEAD 8c9f4752920d, see scratch
+05:22:32 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+05:22:32 step 3 EXIT 0 asks+lens captured to scratch
+05:22:38 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0522 --side ravi --claim
+05:23:07 step 4 EXIT 5 lane_wake output captured scratch/ctx0522-lanewake.txt
+05:23:19 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-CONTEXT-U12S2-noema-REG6
+05:23:20 step 5 EXIT 0 audit captured
+05:23:29 step 6 RUN read PDF-SEG-CONTEXT-U12S2-noema-REG6 + partner ravi-REG6 front matter/objective/sources/held_on
+05:23:29 step 6 EXIT 0 round+partner read
+05:23:53 step 7 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-CONTEXT-U12S2-noema-REG6 --pass 3 --by Context --side ravi --verdict flagged --note <stale REG5 objective>
+05:23:54 step 7 EXIT 0 critique recorded flagged
+DECIDE verdict flagged not clean: C12 stale round label repeats pass1/pass2, inputs themselves runnable
+05:24:17 step 8 RUN asks.py add stale REG6 objective + idle Context mint asks
+05:24:18 step 8 EXIT 0 asks added
+05:24:47 step 9 RUN write TLDR 20261217-0522.md with open asks + lens communication
+05:24:47 step 9 EXIT 0 written
+05:24:47 step 10 RUN jobcommit TLDR-0522 TLDR+session log+asks.jsonl --author ravi
+05:24:54 step 10 EXIT 0 jobcommit queued TLDR-0522

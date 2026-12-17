@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261217-0525-a1d01048
+05:25:46 step 1 RUN git fetch repo muse/sz-jobs + read OPS-LANE-WAKEUP.md
+05:25:48 step 1 EXIT 0 fetched; type file present
+05:26:01 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0525 --side ravi --claim
+05:26:23 step 2 EXIT 5 picker output saved
+05:26:35 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FRESH-CHECK-U6-noema-R12
+05:26:35 step 3 EXIT 0 audit done
+05:26:41 step 4 RUN read instance PDF-FRESH-CHECK-U6-noema-R12 front matter + critique history
+05:26:41 step 4 EXIT 0 read
+05:26:59 step 5 RUN python3 plans/core/jobs/jobs.py critique PDF-FRESH-CHECK-U6-noema-R12 --pass 3 --by Context --side ravi --verdict clean
+05:27:00 step 5 EXIT 0 critique recorded
+05:27:07 step 6 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+05:27:08 step 6 EXIT 0 asks checked
+05:27:32 DECIDE critique verdict clean: audit clean, pins match, objective distinct
+05:27:32 step 7 RUN write TLDR 20261217-0525.md with open asks appended
+05:27:32 step 7 EXIT 0 TLDR written
+05:27:40 step 8 RUN python3 plans/context/jobcommit.py TLDR-0525 --files TLDR session.log --author ravi
+05:27:44 step 8 EXIT 0 jobcommit done

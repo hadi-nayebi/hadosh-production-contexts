@@ -1,0 +1,10 @@
+session_id: sz-testb-0724-worker-a7f3
+07:25:05 step 1 RUN git fetch muse/sz-jobs
+07:25:07 step 1 EXIT 0 git fetch done
+07:25:07 step 2 RUN asks seen/open/lens
+07:25:07 step 2 EXIT 0 asks done
+07:25:18 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0724 --side ravi --claim
+07:25:42 step 3 EXIT 0 lane_wake done see scratch
+07:26:02 DECIDE picked none exit4, no job to run, write MINIMAL TLDR repeat A-324 no new ask
+07:26:02 step 4 RUN write TLDR + jobcommit TLDR-B0724
+07:26:02 step 4 EXIT 0 TLDR written
