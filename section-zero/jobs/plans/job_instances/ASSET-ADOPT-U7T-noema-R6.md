@@ -92,8 +92,9 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U7T-noema-R6
 type_version: 6
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'step1 source missing: plans/context/units/unit-07/unit-07-storyboard-v7.pdf absent from muse/sz-jobs tree at head 4a0f8c60 and pinned blob 6d39bc8a17a0ecefd0a4e8efc958a6de5823c17b GET 404; evidence
+  REF.md names basename only, not asset_path verbatim, step2 grep -F exit 1'
 objective: 'ASSET-ADOPT v6 test round R6 (noema): adopt pre-existing unit-07 storyboard PDF plans/context/units/unit-07/unit-07-storyboard-v7.pdf into per-side test registry plans/context/assets/registry-test-noema.json
   as ADOPT-U7-STORYBOARD-V7-PDF; evidence plans/context/units/unit-07/REF.md names the PDF with SHA 2745c885; new input after U6 R5 (vary input); same input/version both sides; test entries never merge
   into canonical registry.json; CLAIMABLE lane pick, no hand run; minted sprint 1912 to refill Context builder (A-29)'
@@ -124,10 +125,10 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-1917
+claimed_at: '2026-12-17T00:17:49+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T00:20:11+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -152,7 +153,10 @@ input_sha: fcd8b70156d55d079078fc94b0f53e5662cf7aa8
 history:
 - 2026-12-17T00:15:06+00:00 PLANNED->PENDING minted
 - 2026-12-17T00:15:07+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T00:17:49+00:00 CLAIMABLE->CLAIMED by Execute-1917
+- '2026-12-17T00:20:11+00:00 CLAIMED->BLOCKED step1 source missing: plans/context/units/unit-07/unit-07-storyboard-v7.pdf absent from muse/sz-jobs tree at head 4a0f8c60 and pinned blob 6d39bc8a17a0ecefd0a4e8efc958a6de5823c17b
+  GET 404; evidence REF.md names basename only, not asset_path verbatim, step2 grep -F exit 1'
+kill_at: '2026-12-17T00:27:49+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

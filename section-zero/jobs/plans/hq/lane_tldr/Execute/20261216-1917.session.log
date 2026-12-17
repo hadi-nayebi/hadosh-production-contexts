@@ -1,0 +1,15 @@
+session_id: 73b29233-c685-48f9-b136-7a856abfb409
+RUN sync.py first attempt fetch-gate stop exit 3 (src sed error, fetch 6654 refused)
+DECIDE diff-first from nearer lane-execute-1858 base, narrow png fetch to panel-refs
+RUN sync.py head 4a0f8c60a5fbc8df5f953099cc8d06d13cb36647 fetch 28 exit 0, five sync-set files present
+RUN read OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v12 / lanes.noema.yaml Execute=builder exit 0
+RUN read previous 20261216-1858.md + 20261216-1858-resp.md accept exit 0
+RUN python3 plans/core/jobs/lane_wake.py --lane Execute --worker Execute-1917 --side noema --claim exit 0 CLAIMED ASSET-ADOPT-U7T-noema-R6 kill 2026-12-17T00:27:49Z
+RUN source pin check exit 2 asset PDF missing locally, registry stale vs pin a56d8538
+RUN fetch pinned blobs exit 0 registry blob match, asset blob 6d39bc8a GET 404
+RUN tree search exit 0 asset path absent from remote tree at head, REF.md names basename only
+BLOCKED step1 source missing + step2 evidence grep -F full asset_path exit 1, mint defect never hand-edit
+RUN python3 plans/core/jobs/jobs.py state ASSET-ADOPT-U7T-noema-R6 BLOCKED exit 0
+RUN hq_note check exit 0, registry_entry check exit 1, evidence grep exit 1, asset sha256sum exit 1
+SKIP registry append: no asset bytes to recompute, adoption on existence alone forbidden
+DECIDE seal BLOCKED exact step+cause, checks 1/3, route mint fix to agent/leads
