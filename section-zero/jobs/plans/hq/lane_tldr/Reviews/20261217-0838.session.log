@@ -1,0 +1,15 @@
+session_id: reviews-0838-063b3a9c
+DECIDE seed sync from reviews-20261217-0428 repo hardlink copy, diff-first fetch 49 under fetch_gate
+sync.py exit 1 after fetch complete: hardlink-break disk quota exceeded, removed breaktmp, broke only job_instances+Reviews links (326)
+sync head 063b3a9cfdf2636fc531c7595d53db5cb02c06b0 fetch_gate exit 0 syncset extra sha-ok instances_md 545/729
+read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer
+read previous WAKEUP 20261217-0548 + resp both landed
+lane_wake --top 10 exit 0 candidates 5; targeted fetch 8 exit 0 all candidates DONE at head SKIP stale picker state
+lane_wake --top 10 exit 5 critique offered PDF-FRESH-CHECK-U11-ravi-R8; targeted fetch 2 exit 0 PENDING fresh, pair BLOCKED
+SZ_HEAD_SHA=063b3a9cfdf2636fc531c7595d53db5cb02c06b0 lane_wake --lane Reviews --worker Reviews-0838 --side noema --claim exit 0 fallback PDF-SEGMENT-U12-ravi-REG7, RD-Reviews-13450711 queued stale
+targeted fetch 7 exit 0 SEGMENT ravi DONE check-review yes, partner noema SUBMITTED, ASSEMBLE-U9 pair DONE
+DECIDE stamp nothing duplicate; RD queue must not land
+mint_critique audit PDF-FRESH-CHECK-U11-ravi-R8 exit 0 p4 C1 local-sync only
+jobs.py critique PDF-FRESH-CHECK-U11-ravi-R8 --pass 4 --by Reviews --side noema --verdict flagged exit 0 ENG-critique-13471016
+pdf_segment_check verbatim exit 0 PASS; transcript blob sha check exit 0; asset_checks note+record-eq exit 0
+SKIP mint-on-empty fail-closed FETCH_HEAD unreadable; SKIP own-side SUBMITTED reviews; SKIP side:ravi builds

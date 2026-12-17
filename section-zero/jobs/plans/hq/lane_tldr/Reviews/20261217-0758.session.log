@@ -1,0 +1,17 @@
+session_id: reviews-0758-37e121ba
+RUN sync.py seed reviews-20261217-0748 head 37e121ba826e60561560a374b5b06077289e0fdb fetched 49 want 66 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous landed 20261217-0548 WAKEUP + resp exit 0
+DECIDE resp-debt escalation-only v12, pick not blocked; 0608/0638/0708/0728/0748 queued-not-landed named
+RUN SZ_HEAD_SHA=37e121ba826e60561560a374b5b06077289e0fdb lane_wake.py --lane Reviews --worker Reviews-0758 --side noema --claim exit 0 REVIEW PDF-LEGIBILITY-U3-noema-CAL8 RD-Reviews-13022747
+SKIP PDF-LEGIBILITY-U2-noema-CAL8 own-side SUBMITTED cross-review
+SKIP OPS-LANE-RESPOND-noema-R5 own-side SUBMITTED cross-review
+SKIP OPS-LANE-WAKEUP-noema-R4 own-side SUBMITTED cross-review
+SKIP PDF-PANEL-IMAGE-U7S4P10-noema-REG3 own-side SUBMITTED cross-review
+SKIP PDF-PANEL-IMAGE-U7S4P11-noema-REG3 own-side SUBMITTED cross-review
+RUN jobs.py run-checks PDF-LEGIBILITY-U3-noema-CAL8 --live exit 0 CHECKS GREEN 6/6
+RUN sample recompute panels/pass-norm/pdf-sha256/renders/pdffonts/pdfinfo exit 0
+RUN view renders p1 p2 p9 exit 0
+DECIDE sample 5/5 correct, recommend agent fallback verdict yes, worker never stamps
+DECIDE route null-page expected-PASS + thumbnail-scope to type owner/_later
+RUN write WAKEUP 20261217-0758 + session log, deliverable check, jobcommit TLDR-0758

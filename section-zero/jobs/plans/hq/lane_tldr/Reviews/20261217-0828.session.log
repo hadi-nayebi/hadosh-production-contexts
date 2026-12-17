@@ -1,0 +1,8 @@
+session_id: reviews-0828-49053cd8
+RUN sync diff-first fetch 9 exit 0 head 49053cd845983c44c7252087d2a3bd55fc44ea9b seed reviews-20261217-0818
+RUN lane_wake --lane Reviews --worker Reviews-0828 --side noema --claim exit 0 REVIEW OPS-LANE-WAKEUP-noema-R3 fallback, RD-Reviews-13302313
+RUN jobs.py run-checks OPS-LANE-WAKEUP-noema-R3 --live exit 1 tldr 0 instance 1
+RUN pin verify 4/4 match fresh tree exit 0; GET git/commits/9177e27edb0b exit 404; GET claimed_head 2355deb60eb8 exit 200 Forward 0450 resp
+DECIDE sample 3/5 correct 2 wrong (cited claim commit nonexistent, stamps vs instance mismatch) recommend verdict no, credit F1/F2
+SKIP OPS-LANE-RESPOND-noema-R5 + PDF-PANEL-IMAGE-U7S4P9-noema-REG3 own-side cross-review owed
+RUN jobcommit TLDR-0828 WAKEUP+session log

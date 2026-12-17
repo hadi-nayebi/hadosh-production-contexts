@@ -1,0 +1,14 @@
+session_id: reviews-0908-15d38a7d
+RUN sync.py seed reviews-20261217-0858 diff-first fetch 6 exit 0 head 15d38a7d01ee55ded9083ef0ab9d00d4778b07d7
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 OPS-LANE-WAKEUP v15 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous landed 20261217-0548 WAKEUP+resp exit 0
+DECIDE resp-debt escalation-only, pick not blocked; 0608-0858 queued not landed named
+RUN SZ_HEAD_SHA=15d38a7d01ee55ded9083ef0ab9d00d4778b07d7 lane_wake.py --lane Reviews --worker Reviews-0908 --side noema --claim exit 0 fallback review OPS-LANE-WAKEUP-noema-R4
+RUN fetch R4 report+session log targeted blobs exit 0 (absent from sync set)
+RUN jobs.py run-checks OPS-LANE-WAKEUP-noema-R4 --live exit 0 tldr 0 instance 0
+RUN verify 4 source pins vs fresh tree exit 0; GET git/commits/e29a121a856789be383a39eee774705fd21c7642 exit 200; GET claimed_head fb56f61fe2ed exit 200
+DECIDE sample 4/5 correct 1 wrong (own 27.0 vs engine 12.6), recommend verdict yes, worker never stamps
+SKIP minting (lead-only, stars before backlog)
+SKIP own-side OPS-LANE-RESPOND-noema-R5 cross-review owed other side
+RUN WAKEUP shape check exit 0
+RUN jobcommit TLDR-0908 queue WAKEUP+session log
