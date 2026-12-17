@@ -1,0 +1,14 @@
+session_id: learning-0727-worker-a03d04df
+RUN sync merge_sync.py head a03d04dfc14e2488cee7abf2ea0ca1fbed492ce4 exit 0 merged_from_local 99 priority_fetch 18 fetched_rest 49 named sha-ok syncset_missing_final 2274
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Learning=condenser
+RUN read previous Learning 0716 TLDR+resp, 0637 TLDR; head census Learning 50/50 unanswered none
+BLOCKED workspace disk quota exceeded writing lane_wake.out; deleted 8 oldest landed Learning sync copies 0022-0257; write restored
+RUN lane_wake.py --lane Learning --worker Learning-0727 --side noema --claim exit 0 RD-Learning-12432194 unlocked 2 fallback PDF-LEGIBILITY-U3-noema-CAL8
+RUN targeted fetch head2 5e0d3721596e79a7e6c5859826b38d926877935f census Learning 50/50 condenser 0 top_instances_md 729
+RUN jobs.py run-checks PDF-LEGIBILITY-U3-noema-CAL8 exit 0 CHECKS GREEN 6/6
+RUN checklist sample 19 panels 6 pass 13 fail normalised 14.18-14.85 null fails p1+p8-p19
+RUN condense slice Learning today 18 TLDR picked none 18/18
+DECIDE picked none, no condenser claimable, fallback audit only, worker does not stamp
+DECIDE fresh [LANE TLDR] v12 shape governs over cron WAKEUP wording
+DECIDE quota cleanup limited to own landed Learning copies, named as gate candidate
+SKIP minting (stars before backlog, lane never mints)
