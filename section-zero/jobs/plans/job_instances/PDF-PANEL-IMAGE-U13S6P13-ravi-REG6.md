@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U13S6P13-ravi-REG6
 type_version: 11
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG6 (graduated PDF-PANEL-IMAGE re-tested at the current type version v11; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S6 P13 brief + prompt from DONE PDF-SEG-DRAFT-U13S6-ravi-PROD (style COMPUTER SPACE); no PANEL-IMAGE test or regression round has ever run on unit-13 (earlier: unit-07, U11S2P4, U12S3P8, U14S2P5).
@@ -245,6 +245,7 @@ history:
 - 2026-12-17T22:21:00+00:00 CLAIMED->RUNNING
 - 2026-12-17T22:21:00+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U13S6P13-ravi-REG6/P13.png
 - 2026-12-17T22:24:51+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-17T22:49:50+00:00 IN_REVIEW->DONE cross-review yes noema-antistall1733 sample5 0 wrong plate viewed
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
@@ -260,6 +261,12 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-17T22:24:51+00:00'
+review:
+  by: noema-antistall1733
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: plate viewed at 1920x1080 (sphere fills frame, cool guess point dashed flick to warm real point, threads+blank tiles, knobs row lower edge turned same way, calm top, dark void, no text/split/halo) composition kept vs brief P13, text axis blank tiles no lettering; plate oid= image oid bb31f813 byte-identical 1302468B sha256 995d8201 = provenance plate_sha=image_sha; composition_ref brief P13.txt, counted_overlays [] so image=plate; submit result + side-review yes checks 5/5; maker Production-1716 not reviewer; verdict yes'
+  at: '2026-12-17T22:49:50+00:00'
+reviewed_at: '2026-12-17T22:49:50+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
