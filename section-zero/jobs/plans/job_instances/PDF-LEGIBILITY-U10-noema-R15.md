@@ -105,9 +105,16 @@ instance_id: PDF-LEGIBILITY-U10-noema-R15
 type_version: 16
 lifecycle: PENDING
 held_on: ''
+hadi_verdict: false
+held_minutes: 0
+held_since: ''
+silent_panel_ids:
+- S1:P1
+- S3:P13
+- S4:P16
 objective: 'LEGIBILITY test round 15 unit-10 at v16, noema side: judge the unit-10 assembled PDF plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf (sha256 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1,
   real owed production input, this pdf_sha never legibility-judged; earlier rounds judged older assemblies); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json
-  V43) plus banned default-sans set; panel_ids from SEG-IMAGE pages.json (25 panels, 8 pages); same input both sides. Paired counterpart minted wake1208 answering r-1851/A-357: identical source pins, panel_ids, pdf_sha256, rule/fix pins and input_sha as PDF-LEGIBILITY-U10-ravi-R15, so R15 runs same-input both sides; ravi-R15 objective already claimed the pair, critique pass1/pass2 flagged it missing. Test output not accepted into production (accept_output false, Hadi 2026-12-16 23:41).'
+  V43) plus banned default-sans set; panel_ids from SEG-IMAGE pages.json lettered panels only (22 of 25 panels, 8 pages; silent S1:P1/S3:P13/S4:P16 excluded per SEG-IMAGE silent_panel_ids, sprint1232 fix A-357); same input both sides. Paired counterpart minted wake1208 answering r-1851/A-357: identical source pins, panel_ids, pdf_sha256, rule/fix pins and input_sha as PDF-LEGIBILITY-U10-ravi-R15, so R15 runs same-input both sides; ravi-R15 objective already claimed the pair, critique pass1/pass2 flagged it missing. Test output not accepted into production (accept_output false, Hadi 2026-12-16 23:41).'
 source:
 - path: plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf
   sha: 62f31bf42d5dd50264cf358bec4a527e186043ce
@@ -179,7 +186,6 @@ pdf_file: plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf
 pdf_sha256: 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1
 record_file: plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/record.txt
 panel_ids:
-- S1:P1
 - S1:P2
 - S1:P3
 - S1:P4
@@ -191,10 +197,8 @@ panel_ids:
 - S2:P10
 - S3:P11
 - S3:P12
-- S3:P13
 - S3:P14
 - S3:P15
-- S4:P16
 - S4:P17
 - S4:P18
 - S5:P19

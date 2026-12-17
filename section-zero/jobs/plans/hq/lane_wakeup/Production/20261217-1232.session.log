@@ -1,0 +1,20 @@
+session_id: prod-20261217-1232-737d5670
+12:32:51 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:32:54 step 1 EXIT 0 fresh git fetch muse/sz-jobs
+12:32:54 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1232 --side ravi --run-kind production --claim
+12:34:14 step 2 EXIT 4 lane_wake claim (see scratch capture)
+12:34:31 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+12:34:31 step 3 EXIT 0 seen 
+12:34:31 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+12:34:31 step 4 EXIT 0 🔴 REPEATED A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Production 1913 ASSET-ADOPT-U7T-ravi-R6 BLOCKED:
+12:34:31 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+12:34:31 step 5 EXIT 0 growth 
+12:34:36 step 6 RUN grep -m5 -iE "generated|claimable|stars|caught" plans/plan/PIPELINE.md; head -n2 plans/plan/GRADUATED_COVERAGE.md; grep -E "^exit:|^lesson:|^diagnosis:" plans/hq/lane_wakeup/Production/20261217-1229-resp.md
+12:34:36 step 6 EXIT 0 pipeline/coverage/prev-resp check
+12:34:51 DECIDE picked none exit4 = caught up (claimable 3 all noema/test, ravi 0); no new ask, repeats A-208/A-305/A-122/A-298/A-54/A-86
+12:34:51 step 7 RUN python3 ~/workspace/scratch/prod1232_tldr.py (assemble TLDR from asks open output)
+12:34:52 step 7 EXIT 0 TLDR written
+12:35:00 step 8 RUN python3 bound-line/coherence check on 20261217-1232.md
+12:35:00 step 8 EXIT 0 TLDR shape check
+12:35:06 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1232 "Production wakeup 1232 picked none caught up" --files plans/hq/lane_wakeup/Production/20261217-1232.md plans/hq/lane_wakeup/Production/20261217-1232.session.log --author ravi
+12:35:07 step 9 EXIT 0 jobcommit TLDR-P1232
