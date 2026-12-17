@@ -1,0 +1,11 @@
+session_id: learning-2147-worker-323bdbbee929
+RUN sync1.py seed lane-learning-2137+execute-2152+forward-2154, head 9c60d7dfff52d98ab66d11f71323f8cda47f2957, tree 34374 trunc False, wanted diff 1529 exit 0
+RUN fetch.py targeted 11 exit 0; sync-set sha-ok all named files; dirs present; TRANSCRIPT_LOCKED x12 + STANDARDS.draft.json present
+RUN fetch2.py targeted 41 (inbox 4, Learning tldr 24, plan 13) exit 0, each batch <50 fetch_gate
+DECIDE previous Learning 2137 TLDR+resp pair present at head; no missing-response block
+RUN lane_wake.py --lane Learning --worker Learning-2147 --side noema --claim SZ_HEAD_SHA=9c60d7dfff52d98ab66d11f71323f8cda47f2957 exit 3 NONE claimable; review-instead list is reviewer work
+SKIP review-instead instances: condenser lane, not reviewer; never pick side:ravi, never mint
+RUN audit.py exit 0: instances 501 CLAIMABLE 2 builder, condenser 0, dupkeys 0, pairing Learning 26/26, mint_queue 4 builder 0 condenser, LESSONS stale 13:00 EST
+RUN read r-1361 r-1362 n-2345 n-2346 exit 0; r-1362 names Learning 0 instances ever
+BLOCKED genesis condenser mint absent twenty-seventh wake; routed in actions, not minted by lane
+DECIDE bounded audit is the exit-3 unit; TLDR STANDARD, checks 1/1 deliverable-1 verbatim before commit
