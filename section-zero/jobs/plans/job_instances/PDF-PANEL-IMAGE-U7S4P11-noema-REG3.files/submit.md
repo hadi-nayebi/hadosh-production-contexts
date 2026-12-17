@@ -1,0 +1,3 @@
+# PDF-PANEL-IMAGE-U7S4P11-noema-REG3 submit
+result: SUBMITTED one generated plate 1920x1080, image byte-identical to plate, mask blank 1920x1080 (draft_brief, no overlay), provenance shas full-match; viewed plate: patrol boat with searchlight left, sleek sport sailboat centre, cargo transport boat right gathering into one cluster, glowing direction arrows swinging to point together at centre, earlier family clusters glowing softly behind in dark void, no text/letters/numbers/balloons, no collage split/inset, calm dark free-text zones top/bottom; arrow count: brief names no thirteen count, main converging arrows counted 4.
+plate_sha256: 88219b1a4316887ecdc7ecee3ed51f54726d5243ce3c02d76333685355fa6b79
