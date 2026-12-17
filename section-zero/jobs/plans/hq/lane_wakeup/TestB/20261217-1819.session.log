@@ -1,0 +1,12 @@
+session_id: 58e300d9-7929-4289-9918-dab7ca9a6be1
+18:20:27 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 1817 pair
+18:20:27 step 1 EXIT 0 fresh head f9928ed6, prev resp present
+18:20:33 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1819 --side ravi --claim
+18:20:56 step 2 EXIT 0 REVIEW PDF-LEGIBILITY-U8-noema-R16 cross-review fallback
+18:21:32 step 3 RUN jobs.py run-checks PDF-LEGIBILITY-U8-noema-R16 + sample5 sha/pages/fonts/renders/normalised
+18:21:52 step 3 EXIT 0 checks GREEN 6/6 sample 5/5 correct partner identical
+18:21:52 step 4 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+18:22:17 step 4 EXIT 0 asks seen/open 61 lines lens growth
+18:22:17 DECIDE verdict evidence supports yes, worker does not stamp (agent stamps cross-review)
+18:22:17 step 5 RUN write TLDR 20261217-1819.md + jobcommit TLDR-B1819
+18:22:37 step 5 EXIT 0 TLDR written, critique x2 shape/coherence pass

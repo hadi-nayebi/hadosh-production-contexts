@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-B1819",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1819.md",
+   "hq/lane_wakeup/TestB/20261217-1819.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1819 cross-review PDF-LEGIBILITY-U8-noema-R16 evidence yes checks 6/6",
+  "enqueued_at": 1797549758.2275338
+ },
+ {
+  "job_id": "RD-Context-23231641",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R23.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 1 (REVFALLBACK-0034)",
+  "enqueued_at": 1797549797.2195315
+ },
+ {
+  "job_id": "ENG-review-23231963",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-noema-R16.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U8-noema-R16",
+  "enqueued_at": 1797549800.1661148
+ },
+ {
+  "job_id": "TLDR-1820",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1819-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1819-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1819 accept",
+  "enqueued_at": 1797549800.9386775
+ }
+]
