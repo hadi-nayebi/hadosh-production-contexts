@@ -128,6 +128,12 @@ critique:
   verdict: flagged
   note: 'Production 1019 pass1: audit PENDING p0 C13 paired copy OPS-LANE-RESPOND-noema-R5-R shares target/may_create [Execute TEST-OPS-LANE-RESPOND-noema-R5-resp.md, TEST-OPS-LANE-WAKEUP-noema-R1.md, job_instances/OPS-LANE-RESPOND-noema-R5.md] and C17 target_files names foreign instance OPS-LANE-RESPOND-noema-R5; 4/4 source pins match (e4e21fd2/94df39f0/167ebc3f/51d0bd76), v15=current, dep WAKEUP-noema-R1, but ravi copy objective/input identical to noema copy and noema-R5-R already DONE, so ravi run would overwrite/seal against noema resp; side-name ravi resp/target or invalidate redo copy before claimable'
   side: ravi
+- pass: 2
+  by: Learning
+  at: '2026-12-17T15:46:03+00:00'
+  verdict: flagged
+  note: 'Learning 1037 pass2: audit exit 0 flags C13 paired OPS-LANE-RESPOND-noema-R5-R shares target/may_create outputs and C17 target_files names foreign OPS-LANE-RESPOND-noema-R5; 4/4 source pins match fresh tree (e4e21fd2/94df39f0/167ebc3f/51d0bd76), type v15 current, dep OPS-LANE-WAKEUP-noema-R1, held_on empty, but objective/input_sha identical to noema copy which is DONE and its TEST resp already in tree (ec30c841), so ravi run teaches nothing new and would overwrite/seal against noema resp; fix is owner-side: side-name ravi resp/target or invalidate this redo copy before CLAIMABLE, not a lane hand-edit'
+  side: noema
 minted_by: ravi
 history:
 - 2026-12-17T14:23:38+00:00 PLANNED->PENDING minted

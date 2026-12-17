@@ -1,0 +1,9 @@
+session_id: learning-1037-worker-908cf79d
+RUN sync diff-first fetch 49 head 908cf79d32d57b28abde759ca1cf836e2741a29e fetch_gate exit 0 syncset all sha-ok
+DECIDE previous 1027 resp missing 1 wake (not >1) proceed; resp-debt counter debt=2 vs tree 1 unanswered named
+RUN lane_wake --lane Learning --worker Learning-1037 --side noema --claim exit 5 CRITIQUE pass 2 OPS-LANE-RESPOND-ravi-R5-R
+RUN mint_critique audit --ids OPS-LANE-RESPOND-ravi-R5-R exit 0 C13 C17 flagged
+DECIDE pins 4/4 match tree, noema pair DONE, TEST resp in tree: verdict flagged, owner fix side-name or invalidate
+RUN jobs.py critique OPS-LANE-RESPOND-ravi-R5-R --pass 2 --by Learning --side noema --verdict flagged exit 0 ENG-critique-15460309 queued
+BLOCKED no CLAIMABLE side:noema condenser instance ever; park consented 0937, cron still firing
+SKIP no mint, no claim side:ravi, no stamp, no audio (worker layer)
