@@ -542,3 +542,7 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T03:05:50Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T03:06:44Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T03:06:44Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T03:07:28Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T03:07:28Z"}
+{"ev": "close", "id": "A-83", "evidence": "r-1364", "ts": "2026-12-17T03:07:35Z"}
+{"ev": "add", "id": "A-96", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "make picker edits atomic (write-temp+rename or compile-gate before replace) so lane_wake never imports a half-written lane_wake.py", "evidence": "Production 2205 first lane_wake exit 1 IndentationError line 396 during in-place TLDR-2210a edit of plans/core/jobs/lane_wake.py (mtime 22:06:02); fresh-git copy compiled exit 0; retry after wait exit 3 NONE claimable", "concept": "C188", "ts": "2026-12-17T03:07:38Z"}

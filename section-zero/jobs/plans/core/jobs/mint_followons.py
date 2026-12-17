@@ -30,6 +30,7 @@ Exit 0 ok, 2 refused input (prints why).
 import os, sys, re, json, subprocess, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import production_holds   # C173: held graduated types mint no new production
+import lane_wake          # TLDR-2210a/n-2348: stamp-deadline mint-block (C110)
 
 ROOT = os.path.expanduser("~/workspace/section-zero/polish")
 PL = os.path.join(ROOT, "plans")
@@ -191,9 +192,14 @@ def plan(seg_id, insts, minted_ready, holds=None):
     # instance; the note names the hold so the sprint report shows why the chain stopped.
     if holds is None: holds = production_holds.load()
     kept = []
+    blocks = lane_wake.stamp_deadline_blocks(list(insts.values()))   # TLDR-2210a/n-2348 (C110)
     for tid, fill in todo:
         why = production_holds.why_held(tid, fill.get("run_kind"), fill.get("instance_id"), holds)
         if why: notes.append(f"hold  {fill['instance_id']}: {why}")
+        elif tid in blocks:
+            notes.append(f"stamp-block  {fill['instance_id']}: {tid} mint refused, "
+                         f"{len(blocks[tid])} SUBMITTED/IN_REVIEW past {lane_wake.STAMP_DEADLINE_MIN}m green")
+            notes += lane_wake.main_stamp_actions({tid: blocks[tid]})
         else: kept.append((tid, fill))
     return kept, notes
 
@@ -317,11 +323,16 @@ def selftest():
         assert "PDF-SEG-DRAFT-U77S1-ravi-PROD" in [f["instance_id"] for _, f in todo]; ok += 1
         todo, notes = plan("SEG-A", ins11, set(), holds={production_holds.BROKEN: "x unreadable: production refused (fail closed)"})
         assert todo == [] and sum("fail closed" in n for n in notes) == 2; ok += 1   # 13 broken hold file mints no production
+        # 14 TLDR-2210a/n-2348 stamp-deadline mint-block: old green SUBMITTED CONTEXT refuses CONTEXT mint
+        ins14 = {"SEG-A": fm("SEG-A", "PDF-SEGMENT", "DONE"),
+                 "OLD-C": fm("OLD-C", "PDF-SEG-CONTEXT", "SUBMITTED", done_at="2020-01-01T00:00:00+00:00", seal_output="x.md")}
+        todo, notes = plan("SEG-A", ins14, set(), holds={})
+        assert todo == [] and any("stamp-block" in n for n in notes) and any("MAIN ACTION stamp OLD-C" in n for n in notes), notes; ok += 1
         # 6 dry-run default writes nothing
         assert not os.path.exists(FILLS); ok += 1
     finally:
         ROOT, PL, INST, FILLS = keep; shutil.rmtree(d, ignore_errors=True)
-    print(f"selftest PASS {ok}/13")
+    print(f"selftest PASS {ok}/14")
 
 if __name__ == "__main__":
     main()

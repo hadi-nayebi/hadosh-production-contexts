@@ -215,6 +215,84 @@ def first_unrefused(ordered, refusal_fn):
         return c, refused
     return None, refused
 
+
+# ── TLDR-2210a (Noema n-2348 YES x2 + A-89/C188): stamp deadline, resp-debt escalation, review-instead
+STAMP_DEADLINE_MIN = 30   # n-2348: SUBMITTED/IN_REVIEW + green checks older than this blocks minting that type
+
+def _green_checks(fm):
+    """Sealed with checks green: explicit checks k/n must be k==n>0; else seal_output is the seal proof."""
+    c = fm.get("checks")
+    if isinstance(c, str) and "/" in c:
+        try:
+            k, n = (int(x) for x in c.split("/", 1)); return n > 0 and k == n
+        except ValueError:
+            return False
+    if fm.get("checks_failed"): return False
+    return bool(fm.get("seal_output"))
+
+def stamp_deadline_blocks(instances, now=None, deadline_min=STAMP_DEADLINE_MIN):
+    """{type_id: [(instance_id, age_min)]} oldest first: SUBMITTED/IN_REVIEW instances past the
+    stamp deadline with green checks (C110). Minting more of that type while its finished runs
+    wait unstamped only grows the review wall (n-2348: oldest was ~178m); mint paths refuse the
+    type and the block list is main's stamp action list. Unparseable done_at never blocks."""
+    import datetime as _dt
+    now = now or _dt.datetime.now(_dt.timezone.utc)
+    if isinstance(now, str): now = _dt.datetime.fromisoformat(now.replace("Z", "+00:00"))
+    if now.tzinfo is None: now = now.replace(tzinfo=_dt.timezone.utc)
+    blocks = {}
+    for fm in instances:
+        if fm.get("lifecycle") not in ("SUBMITTED", "IN_REVIEW") or not _green_checks(fm): continue
+        try:
+            done = _dt.datetime.fromisoformat(str(fm.get("done_at")).replace("Z", "+00:00"))
+        except (TypeError, ValueError):
+            continue
+        if done.tzinfo is None: done = done.replace(tzinfo=_dt.timezone.utc)
+        age = (now - done).total_seconds() / 60
+        if age > deadline_min:
+            blocks.setdefault(fm.get("type_id"), []).append((fm.get("instance_id"), round(age)))
+    for v in blocks.values(): v.sort(key=lambda x: -x[1])
+    return blocks
+
+def main_stamp_actions(blocks):
+    """Main action list lines for stamp-deadline blocks, oldest instance first across types."""
+    rows = [(age, tid, iid) for tid, v in blocks.items() for iid, age in v]
+    return [f"MAIN ACTION stamp {iid} ({tid}, waiting {age}m > {STAMP_DEADLINE_MIN}m, checks green) "
+            f"— minting {tid} blocked until stamped" for age, tid, iid in sorted(rows, reverse=True)]
+
+def review_instead(fms, lane, side):
+    """A-89/C188: the NONE-branch 'Review instead' list must offer only what this lane can
+    cross-review: other side's SUBMITTED/IN_REVIEW test runs, unstamped, not own lane's make.
+    Context 2130/2133 listed own-side ASSET-ADOPT-U7T-ravi-R8 + PDF-PANEL-IMAGE-u4p2-P2-ravi-R1,
+    which ravi lanes cannot stamp without consuming the cross-review slot (MAIN-1945u)."""
+    out = []
+    for fm in fms:
+        if fm.get("lifecycle") not in ("SUBMITTED", "IN_REVIEW"): continue
+        if not side or side_of(fm) not in ("ravi", "noema") or side_of(fm) == side: continue
+        if (fm.get("run_kind") or "test") != "test" or fm.get("review"): continue
+        if (fm.get("claimed_by") or "").split("-")[0] == lane: continue
+        out.append(fm["instance_id"])
+    return out
+
+_WAKE_RX = None
+def resp_debt(names):
+    """Missing-resp debt in one lane dir's filenames (lane_pair_check.census rule): a wake is
+    debt when a later wake exists without its -resp; newest unanswered is pending, not debt."""
+    global _WAKE_RX
+    if _WAKE_RX is None:
+        import re as _re; _WAKE_RX = _re.compile(r"^(\d{8}-\d{4})\.md$")
+    names = set(names)
+    wakes = sorted(m.group(1) for n in names if (m := _WAKE_RX.match(n)))
+    return [w for w in wakes[:-1] if w + "-resp.md" not in names]
+
+def resp_debt_escalation(lane, names):
+    """n-2348 escalation-only: resp debt never blocks the builder pick (a gate idling the builder
+    for the agent's missing resp punishes the wrong object); it escalates in the wake output so
+    the responding agent/main close resps. Returns the escalation stamp line or None."""
+    debt = resp_debt(names)
+    if not debt: return None
+    return (f"ESCALATION resp-debt {lane} debt={len(debt)} oldest {debt[0]}: builder pick NOT blocked "
+            f"(OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps")
+
 # ── mint-on-claim (sprint 14:27/14:34, Hadi 12:19 mint >=2 rounds ahead): lanes claim faster
 # than the 5-min sprint mints, so depth collapses between sprints and a lane sits empty while
 # rounds are owed. The claim itself tops the type up: after a test claim stands, mint until each
@@ -311,6 +389,11 @@ def mint_on_claim(claimed, instances, mint_fn=None, grads=None, holds=None, star
         if holds is None: holds = production_holds.load()
         if production_holds.BROKEN in holds or tid in holds:
             return [], [f"{tid} under production hold: mint-on-claim mints nothing for a held type"], False
+        _blocks = stamp_deadline_blocks(instances)
+        if tid in _blocks:   # TLDR-2210a/n-2348 stamp-deadline mint-block (C110)
+            return [], ([f"{tid} stamp-deadline mint-block: {len(_blocks[tid])} SUBMITTED/IN_REVIEW "
+                         f"instance(s) past {STAMP_DEADLINE_MIN}m with green checks, mint refused for this type"]
+                        + main_stamp_actions({tid: _blocks[tid]})), False
         got = round_of(iid)
         if not got:
             return [], [f"{iid}: no -(ravi|noema)-R<n> round in id — next round not mechanical, mint nothing"], False
@@ -971,6 +1054,30 @@ def selftest():
     assert review_choice([_ir("S-noema-R2"), _ir("S-noema-R3")], "TestB")[2] == "S-noema-R3"; ok += 1  # 110 IN_REVIEW reviews rotate like SUBMITTED
     assert kill_side("ravi") == "ravi" and kill_side("noema") == "noema"; ok += 1  # 106 kill-scan wired to the lane's own side (n-2307)
     assert kill_side(None) is None and kill_side("pool") is None; ok += 1          # 107 unknown/pool side scans side-less: sided instances undecided, never cross-killed
+    # TLDR-2210a plants (n-2348 stamp mint-block + resp-debt escalation; A-89/C188 review-instead)
+    _now = "2026-12-16T22:10:00+00:00"
+    _old = {"instance_id": "T-U1-ravi-R1", "type_id": "T", "lifecycle": "SUBMITTED",
+            "done_at": "2026-12-16T21:00:00+00:00", "seal_output": "x.json"}
+    _blk = stamp_deadline_blocks([_old], now=_now)
+    assert _blk == {"T": [("T-U1-ravi-R1", 70)]}, _blk; ok += 1        # 111 >30m SUBMITTED green blocks its type
+    assert stamp_deadline_blocks([dict(_old, done_at="2026-12-16T21:50:00+00:00")], now=_now) == {}; ok += 1  # 112 fresh submit no block
+    assert stamp_deadline_blocks([dict(_old, checks="2/3")], now=_now) == {}; ok += 1   # 113 checks not green no block
+    assert "MAIN ACTION stamp T-U1-ravi-R1" in main_stamp_actions(_blk)[0]; ok += 1      # 114 main action list names oldest
+    _claimed = {"instance_id": "T-U2-ravi-R2", "type_id": "T", "type_version": 1, "run_kind": "test"}
+    _m, _logs, _ = mint_on_claim(_claimed, [_claimed, _old], mint_fn=lambda t, f: (_ for _ in ()).throw(AssertionError("minted past stamp block")),
+                                 grads={}, holds={}, stars=0, queue=[], type_version=1)
+    assert _m == [] and any("stamp-deadline mint-block" in l for l in _logs) and any("MAIN ACTION" in l for l in _logs), _logs; ok += 1  # 115 mint refusal + action list
+    _fms = [{"instance_id": "A-U7T-ravi-R8", "lifecycle": "SUBMITTED", "claimed_by": "TestB-1"},
+            {"instance_id": "P-u4p2-P2-ravi-R1", "lifecycle": "IN_REVIEW", "claimed_by": "Context-1"},
+            {"instance_id": "A-U7T-noema-R8", "lifecycle": "SUBMITTED", "claimed_by": "Execute-1"},
+            {"instance_id": "A-U8-noema-PROD", "lifecycle": "SUBMITTED", "run_kind": "production", "claimed_by": "Execute-1"}]
+    assert review_instead(_fms, "Context", "ravi") == ["A-U7T-noema-R8"]; ok += 1        # 116 A-89 own-side never listed, other-side test only
+    _names = ["20261216-2100.md", "20261216-2110.md", "20261216-2120.md", "20261216-2120-resp.md"]
+    _esc = resp_debt_escalation("Context", _names)
+    assert _esc and "debt=2" in _esc and "NOT blocked" in _esc; ok += 1                  # 117 debt=2 escalates
+    ch, sk = pick([C("B-ravi-R1", run_kind="test", type_id="T", type_version=10)], side="ravi",
+                  gate=lambda fm: None, grads=G, holds={})
+    assert ch and ch[2] == "B-ravi-R1"; ok += 1                                          # 118 builder still picks with debt=2 after escalation stamp
     # MAIN-1945p release commit plants: released ids are committed as instance files; none = no call
     _rc = []
     def _fake_rel(cmd, **k): _rc.append(cmd); return R(0, "QUEUED")
@@ -978,7 +1085,7 @@ def selftest():
     assert release_commit(["FR-U13-pool-PROD"], "Context", "ravi", runner=_fake_rel)[0] and _rc[0][2].startswith("RELEASE-Context-") \
         and "plans/job_instances/FR-U13-pool-PROD.md" in _rc[0] and _rc[0][-2:] == ["--author", "ravi"]; ok += 1
     assert release_commit(["X"], "Context", "ravi", runner=lambda *a, **k: R(3, "lost"))[0] is False; ok += 1
-    print(f"lane_wake selftest PASS {ok}/119")
+    print(f"lane_wake selftest PASS {ok}/127")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
@@ -1210,6 +1317,9 @@ def main():
                  and (not a.tags or set(a.tags.split(",")) <= set(fm.get("filter_tags") or []))]
         _subs.sort(key=lambda c: (int(c[4].get("priority", 50)), str(c[4].get("done_at") or "9999"), c[2]))  # oldest wait first
         cands = cands + _subs
+    _esc = resp_debt_escalation(a.lane, os.listdir(os.path.join(HERE, "..", "..", "hq", "lane_tldr", a.lane))
+                                if os.path.isdir(os.path.join(HERE, "..", "..", "hq", "lane_tldr", a.lane)) else [])
+    if _esc: print(_esc)   # TLDR-2210a/n-2348: escalation stamp, pick proceeds regardless of debt
     ordered, skipped = pick_all(cands, a.side, run_kind=a.run_kind)
     chosen = review_choice(ordered, a.lane) if ordered else None
     for iid, why in skipped: print(f"SKIPPED {iid}: {why}")
@@ -1219,8 +1329,7 @@ def main():
             print(f"CANDIDATE {c[2]} ({c[4].get('type_id')}, prio {c[4].get('priority', 50)})"
                   + (" · OWN HISTORY" if own_h else "") + (" · TYPE HISTORY" if typ_h else ""))
     if not chosen:
-        subs = [fm["instance_id"] for _, fm, _ in jobs.all_inst() if fm.get("lifecycle") == "SUBMITTED"
-                and (fm.get("claimed_by") or "").split("-")[0] != a.lane]
+        subs = review_instead([fm for _, fm, _ in jobs.all_inst()], a.lane, a.side)   # A-89/C188: other-side only
         print("NONE claimable." + (" Every candidate was skipped (see SKIPPED)." if skipped else "") +
               (f" Review instead (non-maker): {subs[:5]}" if subs else "")); sys.exit(4 if skipped else 3)
     _, _, iid, p, fm, body = chosen

@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "TLDR-2203",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2202-resp.md",
+   "hq/lane_tldr/TestB/20261216-2202-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2202 accept",
+  "enqueued_at": 1797476784.0716357
+ },
+ {
+  "job_id": "TLDR-2210a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "core/jobs/mint_followons.py",
+   "core/jobs/resp_debt_check.py",
+   "hq/_workclaims/lane-wake.lock",
+   "job_types/_claims/locks/OPS-LANE-TLDR.fix.v11.lock",
+   "job_types/_writer/specs_ravi_ops-lane-tldr_tldr2210a_fix_v12.json",
+   "job_types/ops/OPS-LANE-TLDR.md"
+  ],
+  "deletes": [],
+  "lines_added": 225,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "n-2348: stamp-deadline mint-block + resp-debt escalation-only (OPS-LANE-TLDR v12) + A-89 review-instead other-side only; planted selftests C110/C188",
+  "enqueued_at": 1797476839.7677433
+ },
+ {
+  "job_id": "SWEEP-2207",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-2202-resp.md",
+   "hq/team_ravi/context-20261216-2205__context__2205.md",
+   "hq/team_ravi/production-20261216-2205__production__2205.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

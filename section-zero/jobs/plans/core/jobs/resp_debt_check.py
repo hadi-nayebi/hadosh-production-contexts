@@ -10,9 +10,9 @@ runs is prose with exit codes.
 
 This checker is the consumer-side bind: pipeline.py --check runs it,
 so quoting state refuses while a Noema lane (Execute/Forward/Reviews/
-Learning) carries resp-debt -- debt there is not a statistic, the
-OPS-LANE-TLDR do_not_pick_when rule makes that lane claim nothing
-until resps close. Ravi-lane debt (Context/TestB/Production) is named
+Learning) carries resp-debt -- debt there is not a statistic, resp-debt escalates (OPS-LANE-TLDR v12, n-2348: escalation-only,
+builder pick not blocked) and this consumer gate still refuses
+quoting state until resps close. Ravi-lane debt (Context/TestB/Production) is named
 in the verdict but does not refuse: own rule, own owner, and refusing
 on another lead's historical debt would red every quote until fake
 backfill resps were invented. Pending (newest wake, resp may still
@@ -84,7 +84,7 @@ def verdict(plans, now=None, pending_max_min=PENDING_MAX_MIN):
                            + (f" pending-age {age:.0f}m" if pend and age is not None else ""))
         if debt and lane in NOEMA_LANES:
             refuse.append(f"{lane} resp-debt {len(debt)} oldest {debt[0]} "
-                          "(lane pick-blocked until resps close)")
+                          "(escalation owed; builder pick NOT blocked, OPS-LANE-TLDR v12/n-2348)")
         elif debt:
             named.append(f"{lane} resp-debt {len(debt)} oldest {debt[0]} "
                          "(ravi lane, own rule)")

@@ -3,7 +3,7 @@ type_id: OPS-LANE-TLDR
 title: "Side-chat TLDR wake: pick one pending job, run it, drop a TLDR with actions"
 group: ops
 subgroup: wake
-version: 11
+version: 12
 status: draft-for-review
 kind: atomic
 children: []
@@ -14,7 +14,7 @@ side_chats: ["builder", "reviewer", "condenser"]
 filter_tags: ["ops", "lane", "wake", "tldr"]
 ready_when: "schedule: the side chat's TLDR cron fires (one cron per side chat, on only while that chat is being tested or the plan runs it); previous wake's TLDR has a paired OPS-LANE-RESPOND file or its absence is named"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
-do_not_pick_when: "the chat's previous TLDR is still unanswered by OPS-LANE-RESPOND for more than one wake (report MINIMAL naming the missing response, claim nothing)"
+do_not_pick_when: "resp-debt is escalation-only, never a pick block (v12, Noema n-2348 YES): previous TLDR(s) unanswered by OPS-LANE-RESPOND do not stop the builder pick; lane_wake prints an ESCALATION resp-debt stamp (debt count + oldest) and the worker carries it into the TLDR findings/actions for the agent/main to close the missing resps. Pick is refused only for the usual eligibility reasons (own live job, nothing claimable, standards gate)"
 inputs: ["queue state plans/job_instances/ at fresh sha (OPS-INSTANCE-CREATE)", "lead lanes map job_types/lanes/lanes.<lead>.yaml", "the claimed instance's type file and its ready inputs", "previous TLDR + its response file in plans/hq/lane_tldr/<lane>/"]
 output: "one claimed instance driven to SUBMITTED (or BLOCKED/KILLED with exact step + cause), committed; one TLDR file plans/hq/lane_tldr/<lane>/<stamp>.md with picked job, steps with stamps, checks, commit, findings, session counts and an ACTIONS list for the side-chat agent; the same text delivered to the side chat"
 estimated_minutes: 6
@@ -63,7 +63,7 @@ attempts: 0
 # OPS-LANE-TLDR — Side-chat TLDR wake: pick one pending job, run it, drop a TLDR with actions
 
 ## 1. Start
-Layer: WORKER (Hadi 23:06: compartmentalise; worker does the job, side-chat agent decides and communicates, lead on top). The worker does only what needs the job's hands: pick, execute, seal, commit the instance, write TLDR + session log. It never posts to team channels, HQ, inbox notes or dashboards, never makes a voice note (communication is the agent layer; Context 2310/2320/2330 workers each made one), never reviews its own output, never decides reruns or routing: those go in `actions:` for the side-chat agent (OPS-LANE-RESPOND). Map: job_types/lanes/RESPONSIBILITIES.md. Why (Hadi 2026-12-15 22:55): in production, leads only mint pending jobs; a TLDR job in each side chat wakes, picks one, executes it and drops its TLDR, which wakes the side-chat agent; the agent always responds (OPS-LANE-RESPOND). TLDR and response are always paired. Testing must run this exact path, never a hand-sent handoff. Stamp start (NY clock). Fetch fresh `muse/sz-jobs`. Read the previous TLDR in plans/hq/lane_tldr/<lane>/ and its `-resp` file; missing response for more than one wake = MINIMAL report naming it, claim nothing.
+Layer: WORKER (Hadi 23:06: compartmentalise; worker does the job, side-chat agent decides and communicates, lead on top). The worker does only what needs the job's hands: pick, execute, seal, commit the instance, write TLDR + session log. It never posts to team channels, HQ, inbox notes or dashboards, never makes a voice note (communication is the agent layer; Context 2310/2320/2330 workers each made one), never reviews its own output, never decides reruns or routing: those go in `actions:` for the side-chat agent (OPS-LANE-RESPOND). Map: job_types/lanes/RESPONSIBILITIES.md. Why (Hadi 2026-12-15 22:55): in production, leads only mint pending jobs; a TLDR job in each side chat wakes, picks one, executes it and drops its TLDR, which wakes the side-chat agent; the agent always responds (OPS-LANE-RESPOND). TLDR and response are always paired. Testing must run this exact path, never a hand-sent handoff. Stamp start (NY clock). Fetch fresh `muse/sz-jobs`. Read the previous TLDR in plans/hq/lane_tldr/<lane>/ and its `-resp` file; missing response(s) = resp-debt escalation, not a pick block (v12, n-2348: a gate that idles the builder for the agent's missing resp punishes the wrong object): lane_wake stamps ESCALATION resp-debt debt=<n> oldest <stamp>; the worker still picks and runs, and names the debt in TLDR findings + actions so the responding agent/main close the missing resps. Planted: lane_wake selftest debt=2 escalates and the builder still picks.
 
 If any `source` path is missing or its sha differs: do not start; set `lifecycle: HELD`, `held_on: <exact input>`, seal a BLOCKED note, take other claimable work.
 
@@ -87,10 +87,11 @@ If any `source` path is missing or its sha differs: do not start; set `lifecycle
 - v9: picked none stamps are exactly claimed none / submitted none (own/wall still timed).
 - v10 (D16, queueR150): exactly one `worker_session: <id>` line (8+ chars); OPS-LANE-RESPOND's check refuses a response whose agent_session equals it or whose session logs do not carry the two ids (ops_checks lane-pair). Ids are self-reported: this raises the bar against the worker crossing into the agent layer, it is not proof of authorship.
 - v11: commit line is a 12-40 hex sha, TLDR-[BP]?<HHMM>[a-z] id, or queued plus that id / via-jobcommit-for-picked; unknown TLDR-X family refuses (planted).
+- v12: resp-debt never seals picked-none by itself; a wake with debt>0 carries the ESCALATION resp-debt line in findings/actions and still picks eligible work (n-2348).
 
 ## 5. Report + git stamp
 Subject: `<instance_id> lane TLDR`
-Trailers: `Job-Type: OPS-LANE-TLDR@v11` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
+Trailers: `Job-Type: OPS-LANE-TLDR@v12` · `Lifecycle: SUBMITTED` · `Film-Delta: <none|what>` · `System-Delta: <none|what>` · `Seal-Output: <path>` · `Seal-Review: pending` · `Own-Minutes: <m>` · `Schema-Version: 1`
 Report line: the TLDR file itself, delivered to the side chat
 
 ## 6. Failure
