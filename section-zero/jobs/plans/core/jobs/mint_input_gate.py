@@ -54,7 +54,7 @@ sys.path.insert(0, HERE)
 FEEDBACK_TYPES = ("PDF-RAISE10", "PDF-APPLY")
 # PDF-FRESH-CHECK is NOT a consumer here: it reads consistency, not lettering, and
 # its rounds on typed-sans U8-U14 PDFs were valid DONE runs (critique pass 1).
-PDF_CONSUMERS = ("PDF-LEGIBILITY", "PDF-STAMP80",
+PDF_CONSUMERS = ("PDF-FRESH-CHECK", "PDF-LEGIBILITY", "PDF-STAMP80",
                  "PDF-FINAL100", "PDF-RAISE10", "PDF-APPLY")
 REAL_TREE_MARKER = "plans/job_types/check_types.py"
 HONEST_FAIL_OK = ("PDF-LEGIBILITY",)
@@ -301,6 +301,9 @@ def chain_errors(tid, fill, root=".", reader=None):
     return list(dict.fromkeys(errs))
 
 
+ALLOWED_FONT_PREFIX = "PatrickHand"   # STANDARDS V44 caption_font PatrickHand-Regular (FONT-0110)
+
+
 def banned_fonts(root="."):
     import font_pin_check as fpc
     leg = os.path.join(root, "plans", "job_types", "pdf", "PDF-LEGIBILITY.md")
@@ -322,8 +325,7 @@ def banned_pdf_errors(tid, fill, root=".", banned=None, fonts_of=pdf_fonts, read
         return []
     iid = fill.get("instance_id")
     banned = banned if banned is not None else banned_fonts(root)
-    if not banned:
-        return []
+    banned = list(banned or [])   # GATE4-1415: the V44 allow-list below applies even with no ban list
     outs = _outputs(fill)
     cands = [p for p in _source_paths(fill) if p.lower().endswith(".pdf")]
     for k in PDF_KEYS:
@@ -361,7 +363,9 @@ def banned_pdf_errors(tid, fill, root=".", banned=None, fonts_of=pdf_fonts, read
                         f"font cannot be verified; install poppler-utils / repair the PDF and re-mint "
                         f"(MINTGATE c fail-closed)")
             continue
-        hit = sorted(set(fonts) & set(banned))
+        # GATE4-1415: V44 allow-list, fail closed -- any font that is not PatrickHand* is refused
+        # (raster pages with no fonts pass); the ban list alone let new sans faces through.
+        hit = sorted(set(fonts) & set(banned) | {x for x in fonts if not str(x).startswith(ALLOWED_FONT_PREFIX)})
         if hit and not honest:
             errs.append(f"{iid}: pinned PDF {p} uses {hit}, banned by PDF-LEGIBILITY default-sans "
                         f"set (V5) -- every downstream legibility pass fails by construction; "
@@ -681,6 +685,15 @@ def selftest():
     t("c5 raster PDF (no fonts, approved U1-U5 shape) mints", errors("PDF-LEGIBILITY", fc, d, R, banned=BAN, fonts_of=lambda p: []) == [])
     fo = dict(base, instance_id="PDF-ASSEMBLE-U6-ravi-R10", pdf_file=pdf6, target_files=[pdf6], source=[])
     t("c6 ASSEMBLE output PDF not checked", banned_pdf_errors("PDF-ASSEMBLE", fo, d, BAN, dv) == [])
+    # GATE4-1415: FRESH-CHECK is a PDF consumer (U13 R7 pinned DejaVuSans ASSEMBLE-U13-ravi-R6), and
+    # V44 is an allow-list: any non-PatrickHand font refused even off the ban list, fail closed.
+    hv = lambda p: ["Helvetica", "Helvetica-Bold"]
+    ffr = dict(fc, instance_id="PDF-FRESH-CHECK-U12-ravi-R9")
+    t("g1 FRESH-CHECK on Helvetica PDF refused (U12-noema-R1 shape)", any("MINTGATE c" in x for x in errors("PDF-FRESH-CHECK", ffr, d, R, banned=BAN, fonts_of=hv)))
+    t("g2 FRESH-CHECK on PatrickHand PDF mints", errors("PDF-FRESH-CHECK", ffr, d, R, banned=BAN, fonts_of=lambda p: ["PatrickHand-Regular"]) == [])
+    t("g3 off-ban-list sans refused by V44 allow-list", any("MINTGATE c" in x for x in errors("PDF-LEGIBILITY", fc, d, R, banned=BAN, fonts_of=lambda p: ["NotoSans"])))
+    t("g4 allow-list applies with empty ban list", any("MINTGATE c" in x for x in banned_pdf_errors("PDF-LEGIBILITY", fc, d, [], hv)))
+    t("g5 FRESH-CHECK cannot declare honest fail", any("MINTGATE c" in x for x in errors("PDF-FRESH-CHECK", dict(ffr, expected_verdict="FAIL", expected_verdict_reason="x"), d, R, banned=BAN, fonts_of=hv)))
     # submit path: PDF-FRESH-CHECK real shape (reviewer lane)
     fmx = {"instance_id": "PDF-FRESH-CHECK-U6-ravi-R8", "lead_inbox": "inbox_ravi",
            "target_files": ["plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R8/fresh_check_x.md",

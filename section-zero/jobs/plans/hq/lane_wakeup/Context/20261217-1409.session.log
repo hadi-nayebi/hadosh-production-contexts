@@ -1,0 +1,93 @@
+session_id: ctx1409-0ee1d5ce9fb2
+14:09:46 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+14:09:50 step 1 EXIT 0
+14:10:02 step 2 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-ctx-lane-tldr
+14:10:03 step 2 EXIT 0
+14:10:03 step 3 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py open --job sz-ctx-lane-tldr
+14:10:04 step 3 EXIT 0
+14:10:04 step 4 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+14:10:05 step 4 EXIT 0
+14:10:25 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1409 --side ravi --claim
+14:16:31 step 5 EXIT 0
+14:16:57 step 6 RUN bash -c ls -l plans/job_instances/PDF-LEGIBILITY-U13-ravi-R22.md plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/record.txt; sha256sum plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf; cat plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/record.txt; sed -n "1,120p" plans/job_instances/PDF-LEGIBILITY-U13-ravi-R22.md
+14:16:57 step 6 EXIT 0
+14:17:20 step 7 RUN bash -c grep -E "^(checklist_file|pdf_file|pdf_sha256|record_file|panel_ids|maker_run|chain_makers|rule_ids|fix_type_ids|render_prefix|render_file|lead_inbox|min_caption_px|expected_pages|banned_fonts|claimed_by|claimed_at|target_files):" -A3 plans/job_instances/PDF-LEGIBILITY-U13-ravi-R22.md | head -80; echo ---FONTS---; pdffonts plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf; echo ---INFO---; pdfinfo plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf | head -20
+14:17:20 step 7 EXIT 0
+14:17:32 step 8 RUN bash -c for f in plans/job_instances/PDF-LEGIBILITY-U10-noema-R15.md plans/job_instances/PDF-LEGIBILITY-U9-noema-R14.md plans/hq/lane_wakeup/TestB/20261217-1248.session.log plans/hq/lane_wakeup/TestB/20261217-1310-resp.md plans/hq/lane_wakeup/TestB/20261217-1310.md plans/job_types/_later/PDF-LEGIBILITY.md; do echo "== $f $(wc -l < $f 2>/dev/null || echo MISSING)"; head -c 700 "$f" 2>/dev/null; echo; done; ls plans/job_instances/PDF-LEGIBILITY-U10-noema-R15/ 2>/dev/null; cat plans/job_instances/PDF-LEGIBILITY-U10-noema-R15/checklist.json 2>/dev/null | head -c 1500
+14:17:32 step 8 EXIT 0
+14:17:46 step 9 RUN bash -c mkdir -p plans/job_instances/PDF-LEGIBILITY-U13-ravi-R22 plans/job_instances/PDF-LEGIBILITY-U13-ravi-R22.files && pdftoppm -png -scale-to-x 430 -scale-to-y -1 plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf plans/job_instances/PDF-LEGIBILITY-U13-ravi-R22/render && ls -l plans/job_instances/PDF-LEGIBILITY-U13-ravi-R22/ && python3 - <<PY
+import re,zlib
+data=open("plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf","rb").read()
+sizes=[]
+for m in re.finditer(rb"stream\r?\n(.*?)endstream",data,re.S):
+    try: s=zlib.decompress(m.group(1))
+    except Exception: continue
+    sizes += [float(x) for x in re.findall(rb"/[A-Za-z0-9]+\s+([0-9.]+)\s+Tf",s)]
+print("Tf sizes",sorted(set(sizes)),"count",len(sizes))
+PY
+pdftotext -layout plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf - | head -60
+14:18:00 step 9 EXIT 0
+14:18:19 step 10 RUN python3 -c 
+import importlib.util; print('fitz',bool(importlib.util.find_spec('fitz'))); print('pypdf',bool(importlib.util.find_spec('pypdf'))); print('pdfminer',bool(importlib.util.find_spec('pdfminer')))
+try:
+ import fitz
+ d=fitz.open('plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf')
+ from collections import Counter
+ c=Counter()
+ for p in d:
+  for b in p.get_text('dict')['blocks']:
+   for l in b.get('lines',[]):
+    for s in l['spans']: c[(s['font'],round(s['size'],2))]+=len(s['text'])
+ print(c)
+except Exception as e: print('ERR',e)
+
+14:18:19 step 10 EXIT 0
+14:18:43 step 11 RUN bash -c which qpdf mutool gs; pdftotext -bbox plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf - 2>/dev/null | grep -o "yMax=\"[0-9.]*\"" | head; pdftotext -bbox -f 2 -l 2 plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf - | head -40
+14:18:43 step 11 EXIT 0
+14:19:01 step 12 RUN bash -c pdftotext -bbox plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf - 2>/dev/null | python3 -c "
+import sys,re,collections
+c=collections.Counter()
+for line in sys.stdin:
+ m=re.search(r\"yMin=\\\"([0-9.]+)\\\"[^>]*yMax=\\\"([0-9.]+)\\\"\",line)
+ if m: c[round(float(m.group(2))-float(m.group(1)),2)]+=1
+print(c)
+"
+python3 - <<PY
+import re,zlib
+data=open("plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf","rb").read()
+n=0
+for m in re.finditer(rb"stream\r?\n(.*?)endstream",data,re.S):
+ try: s=zlib.decompress(m.group(1))
+ except Exception: continue
+ if b"Tf" in s or b"BT" in s:
+  n+=1; print(s[:2000])
+print("streams with BT/Tf",n)
+PY
+14:19:03 step 12 EXIT 0
+14:19:19 step 13 RUN bash -c ls plans/job_instances/PDF-ASSEMBLE-U10*/unit-10.pdf 2>/dev/null; for p in 1 2 3 4 5 6; do echo page$p; pdftotext -bbox -f $p -l $p plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf - 2>/dev/null | python3 -c "
+import sys,re,collections
+c=collections.Counter()
+for line in sys.stdin:
+ m=re.search(r\"yMin=\\\"([0-9.]+)\\\"[^>]*yMax=\\\"([0-9.]+)\\\"\",line)
+ if m: c[round(float(m.group(2))-float(m.group(1)),2)]+=1
+print(dict(c))
+"; done
+14:19:24 step 13 EXIT 0
+14:19:45 step 14 RUN bash -c ls -d plans/job_instances/PDF-LEGIBILITY-U10-*-R8* 2>/dev/null; cat plans/job_instances/PDF-LEGIBILITY-U10-ravi-R8/checklist.json 2>/dev/null | head -c 1200; cat plans/job_instances/PDF-LEGIBILITY-U10-noema-R8/checklist.json 2>/dev/null | head -c 1200; echo; grep -l DejaVuSans plans/job_instances/PDF-LEGIBILITY-*/checklist.json 2>/dev/null | head
+14:19:46 step 14 EXIT 0
+14:20:03 step 15 RUN bash -c cat plans/job_instances/PDF-LEGIBILITY-U13-ravi-R12/checklist.json; echo ---; cat plans/job_instances/PDF-LEGIBILITY-U13-ravi-R12.files/submit.md 2>/dev/null
+14:20:03 step 15 EXIT 1
+14:21:04 step 16 RUN python3 -
+14:21:04 step 16 EXIT 0
+14:21:14 step 17 RUN python3 -
+14:21:22 step 17 EXIT 0
+14:21:46 step 18 RUN bash -c python3 plans/core/jobs/jobs.py --help 2>&1 | head -40; python3 plans/core/jobs/jobs.py seal --help 2>&1 | head -40
+14:21:51 step 18 EXIT 0
+14:22:16 step 19 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U13-ravi-R22 --output plans/job_instances/PDF-LEGIBILITY-U13-ravi-R22/checklist.json --no-commit
+14:22:18 step 19 EXIT 0
+14:23:08 step 20 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C314 --what LEGIBILITY mint objective claims pdf_sha never judged but same sha already DONE both sides R12; mint gate should refuse duplicate-sha rounds or objective must name aspect delta --evidence Context 1409 PDF-LEGIBILITY-U13-ravi-R22 objective: this pdf_sha never legibility-judged, sha a2f7ce63; PDF-LEGIBILITY-U13-ravi-R12 and noema-R12 lifecycle DONE checklist pdf_sha a2f7ce63 same 17 panels fail V5
+14:23:09 step 20 EXIT 0
+14:23:46 step 21 RUN python3 -
+14:23:47 step 21 EXIT 0
+14:23:59 step 22 RUN python3 plans/context/jobcommit.py TLDR-1409 PDF-LEGIBILITY-U13-ravi-R22 legibility 17/17 fail V5 DejaVuSans render 430 --files plans/job_instances/PDF-LEGIBILITY-U13-ravi-R22.md plans/job_instances/PDF-LEGIBILITY-U13-ravi-R22/checklist.json plans/job_instances/PDF-LEGIBILITY-U13-ravi-R22/render-1.png plans/job_instances/PDF-LEGIBILITY-U13-ravi-R22/render-2.png plans/job_instances/PDF-LEGIBILITY-U13-ravi-R22/render-3.png plans/job_instances/PDF-LEGIBILITY-U13-ravi-R22/render-4.png plans/job_instances/PDF-LEGIBILITY-U13-ravi-R22/render-5.png plans/job_instances/PDF-LEGIBILITY-U13-ravi-R22/render-6.png plans/job_instances/PDF-LEGIBILITY-U13-ravi-R22.files/submit.md plans/hq/lane_wakeup/Context/20261217-1409.md plans/hq/lane_wakeup/Context/20261217-1409.session.log plans/hq/asks.jsonl --author ravi
+14:24:14 step 22 EXIT 0

@@ -1,0 +1,12 @@
+session_id: testb-worker-20261217-1357-70127-1797533858
+13:57:38 step 1 RUN git fetch + asks seen/open/lens
+13:58:11 step 1 EXIT 0 fetch/asks done lens communication
+13:58:11 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1357 --side ravi --claim
+14:01:01 step 2 EXIT 0 CLAIMED PDF-FRESH-CHECK-U10-ravi-R13
+14:01:01 step 3 RUN read instructions file + history
+14:07:06 step 3 EXIT 0 history read blind exit1 chain_makers omits Context-1132 Execute-0410 Forward-1148 report/status/note exit0 done 0.732
+14:07:06 step 4 RUN python3 plans/core/jobs/jobs.py seal PDF-FRESH-CHECK-U10-ravi-R13 --output <report>
+14:08:23 step 4 EXIT 0 seal SUBMITTED ENG-seal-14070829 queued
+14:08:23 DECIDE blind fail is mint fault, no hand-edit; report/status scored, agent decides seal stands or reject
+14:08:23 step 5 RUN write TLDR + jobcommit TLDR-B1357
+14:08:28 step 5 EXIT 0 TLDR written jobcommit queued TLDR-B1357

@@ -41,7 +41,16 @@ KNOWN_LIFECYCLES = OPEN | {"CLAIMED", "RUNNING", "SUBMITTED", "SEALED", "IN_REVI
                            "CANCELLED", "REJECTED"}
 MIN_PASSES = 2                       # Hadi 01:30 "at least iterated twice"
 V44_FONT = "PatrickHand-Regular"     # STANDARDS V44 caption_font (FONT-0110)
-FEEDBACK_TYPES = {"PDF-RAISE10", "PDF-APPLY"}   # type inputs name HADI_FEEDBACK_*.md
+# STAMPFIX-1400 (A-294, Ravi proposal r-1908, Noema view owed): Hadi stamps a
+# unit once, so the unit-level files his stamp writes are ONE canonical copy
+# that downstream readers (next unit's ready-pdf --prev-stamps, FINAL100,
+# stamp_check pdf_score_<sha>.md basename, shared-pack readers) read; both
+# copies of a test round target them, the second copy re-reads the same row.
+CANON_SHARED_TYPES = {"PDF-STAMP80", "PDF-FINAL100"}
+def _canon_unit_out(p):
+    return bool(re.fullmatch(r"plans/context/units/unit-\d+/(STAMPS\.md|pdf_score_[0-9a-f]{64}\.md|segments\.json)", p)
+                or re.fullmatch(r"plans/shared/(approved_units/(unit-\d+\.pdf|MANIFEST\.md)|CHANGELOG\.md)", p))
+FEEDBACK_TYPES = {"PDF-APPLY"}   # type inputs name HADI_FEEDBACK_*.md; PDF-RAISE10 dropped (RAISEFB Hadi 2026-12-17 13:24: raise precedes STAMP80, the feedback writer; mint_input_gate (a) pins it when present)
 
 
 # ---------------------------------------------------------------- front matter
@@ -78,10 +87,63 @@ def type_version(t):
     return None
 
 
+_PIN_FORM_CACHE = {}
+def pin_hash_form(t, pk, sk):
+    """GATE4-1415 (r-1908): which hash the type's deliverable checks compare for <pk>/<sk>.
+    'git' when a check runs `git hash-object <pk>` against <sk> (40-hex blob id, SEG-DRAFT/SEG-IMAGE),
+    else 'sha256' (64-hex). Read from the type file, never assumed."""
+    key = (t, pk, sk)
+    if key not in _PIN_FORM_CACHE:
+        form = "sha256"
+        for p in glob.glob(os.path.join(PLANS, "job_types", "*", str(t) + ".md")):
+            if "/_later/" in p or "/_reviews/" in p:
+                continue
+            txt = open(p, encoding="utf-8").read()
+            if re.search(r"git hash-object <%s>\)? *= *<%s>" % (re.escape(pk), re.escape(sk)), txt):
+                form = "git"
+            break
+        _PIN_FORM_CACHE[key] = form
+    return _PIN_FORM_CACHE[key]
+PIN_FORMS_OF = pin_hash_form   # selftests swap this
+
+
 # ---------------------------------------------------------------- passes
 def passes(fm):
     c = fm.get("critique") or []
     return [p for p in c if isinstance(p, dict) and p.get("pass")]
+
+# GATE4-1415 (approver3 evidence ~/workspace/scratch/appr3/note1.md, note2.md; Hadi 13:03
+# "inspect and approve each other's"): Noema's mint streams recorded pass 2 themselves --
+# by "<stream>-p2", side "ravi", same second as pass 1 -- so 40+ rounds went CLAIMABLE
+# with no other-side look. A pass >=2 is a self-pass (never counts, never recordable) when
+# its critic is pass 1's stream (after stripping a -p<N> suffix), when it lands within
+# SELF_PASS_WINDOW_S of pass 1, or when its `by` names one lead and its side label the other.
+SELF_PASS_WINDOW_S = 60   # source: same-second self passes (identical at) in approver3 evidence; a real second look takes minutes
+def _stream(by):
+    return re.sub(r"-p\d+$", "", str(by or "").strip().lower())
+def _at(x):
+    try:
+        t = dt.datetime.fromisoformat(str(x).strip().replace("Z", "+00:00"))
+        return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
+    except (TypeError, ValueError):
+        return None
+def self_pass_reason(earlier, p, now=None):
+    """earlier = passes before p (list of dicts). '' when p is a genuine later pass."""
+    by = str(p.get("by", "") or "")
+    st = _stream(by)
+    for e in earlier:
+        es = _stream(e.get("by"))
+        if st and es and (st == es or st.startswith(es + "-") or es.startswith(st + "-")):
+            return f"critic {by!r} is the same stream as earlier pass {e.get('pass')} ({e.get('by')!r})"
+    named, label = _side_of(by), _side_of(p.get("side"))
+    if named and label and named != label:
+        return f"critic {by!r} names {named} but is labelled side {label}"
+    p1 = [e for e in earlier if str(e.get("pass")) == "1"]
+    t = _at(p.get("at")) if now is None else now
+    t1 = _at(p1[0].get("at")) if p1 else None
+    if t and t1 and abs((t - t1).total_seconds()) < SELF_PASS_WINDOW_S:
+        return f"recorded {abs((t - t1).total_seconds()):.0f}s after pass 1 (< {SELF_PASS_WINDOW_S}s: not a second look)"
+    return ""
 
 def critique_ok(fm):
     """True when the instance needs no more critique before it is claimable.
@@ -98,6 +160,9 @@ def critique_ok(fm):
         nums = sorted(int(p.get("pass")) for p in ps)
     except (TypeError, ValueError):
         return False
+    # GATE4-1415: self-passes never count (dropped, not fatal), so a genuine later pass still opens it.
+    ps = [p for i, p in enumerate(ps) if int(p.get("pass")) < 2 or not self_pass_reason(ps[:i], p)]
+    nums = sorted(int(p.get("pass")) for p in ps)
     # Duplicate pass numbers are real (parallel critics both record pass 1:
     # PDF-ASSEMBLE-U13-noema-REG5), so numbering need not be unique; what must
     # hold is a pass 1, a pass >=2, and >=2 distinct critics.
@@ -165,6 +230,14 @@ def may_record(fm, n, by, by_side=""):
             return False, f"pass {n} refused: {by} is on the minting side ({ms}); pass 2+ needs a non-minting critic"
         if by and any(str(p.get("by", "")).strip().lower() == by.strip().lower() for p in passes(fm)):
             return False, f"pass {n} refused: {by} already recorded a pass on this round; pass 2 needs another critic"
+        # GATE4-1415: same stream, side mislabel, or <60 s after pass 1 is a self-pass.
+        _why = self_pass_reason(passes(fm), {"by": by, "side": by_side}, now=dt.datetime.now(dt.timezone.utc))
+        if _why:
+            return False, f"pass {n} refused: {_why} (GATE4 self-pass)"
+        # GATE4-1415: the side label must be the recording lead's (SZ_AUTHOR) when known.
+        _lead = _side_of(os.environ.get("SZ_AUTHOR"))
+        if _lead and side and side != _lead:
+            return False, f"pass {n} refused: labelled side {side} but recorded by lead {_lead} (GATE4 side label)"
     return True, ""
 
 def record(iid, n, by, note, verdict="clean", fixes=None, path=None, by_side=""):
@@ -204,6 +277,37 @@ def record(iid, n, by, note, verdict="clean", fixes=None, path=None, by_side="")
     open(path, "w", encoding="utf-8").write("---\n" + fm_text + "\n---\n" + body)
     return entry
 
+
+# GATE4-1415 font-by-bytes helpers (shared rule with mint_input_gate (c))
+FONT_CONSUMERS = {"PDF-FRESH-CHECK", "PDF-LEGIBILITY", "PDF-STAMP80", "PDF-FINAL100", "PDF-RAISE10", "PDF-APPLY"}
+PDF_FIELD_KEYS = ("pdf", "pdf_path", "pdf_file", "unit_pdf", "source_pdf", "before_file")
+_FONT_CACHE = {}
+def pdf_fonts(path):
+    key = (path, os.path.getmtime(path) if os.path.exists(path) else 0)
+    if key in _FONT_CACHE:
+        return _FONT_CACHE[key]
+    try:
+        out = subprocess.run(["pdffonts", path], capture_output=True, text=True, timeout=60)
+        r = None if out.returncode else sorted({l.split()[0].split("+")[-1] for l in out.stdout.splitlines()[2:] if l.strip()})
+    except Exception:
+        r = None
+    _FONT_CACHE[key] = r
+    return r
+FONTS_OF = pdf_fonts   # selftests swap this
+def font_violations(fonts):
+    """V44: only PatrickHand* allowed; an empty list (raster pages) is clean."""
+    return sorted(x for x in (fonts or []) if not str(x).startswith("PatrickHand"))
+def pinned_pdfs(fm):
+    out = []
+    for s in fm.get("source") or []:
+        sp = str(s.get("path", "")) if isinstance(s, dict) else str(s).strip().split()[0] if str(s).strip() else ""
+        if sp.lower().endswith(".pdf"):
+            out.append(sp)
+    for k in PDF_FIELD_KEYS:
+        v = fm.get(k)
+        if isinstance(v, str) and v.lower().endswith(".pdf"):
+            out.append(v.strip())
+    return list(dict.fromkeys(out))
 
 # ---------------------------------------------------------------- audit checks
 def git_blob(path):
@@ -247,7 +351,15 @@ def segment_roots(iid, cache, seen=None):
 
 _SEG_OVERRIDE = {}
 
-def _nearest_plan(deps, cache, seen):
+def _other_unit(fm, unit):
+    """STAMPFIX-1400: a node scoped to a different unit (story-order prev-unit
+    STAMP80 edge) carries that unit's segment plan; C4 compares plans only
+    within this instance's unit."""
+    sc = fm.get("scope")
+    u = str(sc.get("unit", "") or "") if isinstance(sc, dict) else ""
+    return bool(unit and u and u != unit)
+
+def _nearest_plan(deps, cache, seen, unit=""):
     """segments_file plan of the nearest upstream assembler (the plan the PDF was built on).
 
     Breadth-first with a visited set (queueR406): the old two-loop recursion
@@ -262,6 +374,8 @@ def _nearest_plan(deps, cache, seen):
                 continue
             seen.add(d)
             fm = _fm_of(d, cache) or {}
+            if _other_unit(fm, unit):
+                continue
             m = re.search(r"job_instances/(PDF-SEGMENT-[^/]+)/", str(fm.get("segments_file") or ""))
             if m:
                 return m.group(1)
@@ -269,20 +383,20 @@ def _nearest_plan(deps, cache, seen):
         queue = nxt
     return None
 
-def _root_segs(iid, cache, seg, seen):
+def _root_segs(iid, cache, seg, seen, unit=""):
     """(segment-plan root, segment carried on this path) pairs upstream of iid."""
     if iid in seen:
         return set()
     seen = seen | {iid}
     fm = _fm_of(iid, cache)
-    if not fm:
+    if not fm or _other_unit(fm, unit):
         return set()
     seg = seg or str((fm.get("scope") or {}).get("segment", "") or "")
     if fm.get("type_id") == "PDF-SEGMENT":
         return {(iid, seg)}
     out = set()
     for d in fm.get("depends_on_instances") or []:
-        out |= _root_segs(str(d), cache, seg, seen)
+        out |= _root_segs(str(d), cache, seg, seen, unit)
     m = re.search(r"job_instances/(PDF-SEGMENT-[^/]+)/", str(fm.get("segments_file") or ""))
     if m:
         out.add((m.group(1), seg))
@@ -408,17 +522,21 @@ def audit(iid, fm, cache, tv):
                 # instance's own target file (LEGIBILITY CAL8) — not shared outputs
                 return {v for v in out if v and not v.startswith("/")}
             _shared = sorted(_tgts(fm) & _tgts(pfm))
+            if t in CANON_SHARED_TYPES:
+                _shared = [x for x in _shared if not _canon_unit_out(x)]
             if _shared and pfm.get("lifecycle") not in ("INVALIDATED", "KILLED"):
                 f.append(("C13", f"paired copy {pid} shares target/may_create outputs {_shared}", "side-name outputs both copies"))
     # C4 single producer chain (A-138 mixed segment plans).  Pass-2 refinement:
     # two plans upstream are a defect only when they DISAGREE on a segment this
     # round consumes (U6 S1 is identical in both U6 plans, so S1 from the noema
     # chain beside S2-S4 from ravi-PROD is one consistent input).
+    _c4sc = fm.get("scope")
+    _c4unit = str(_c4sc.get("unit", "") or "") if isinstance(_c4sc, dict) else ""
     pairs = set()
     for d in deps:
-        pairs |= _root_segs(d, cache, "", set())
+        pairs |= _root_segs(d, cache, "", set(), _c4unit)
     m = re.search(r"job_instances/(PDF-SEGMENT-[^/]+)/", str(fm.get("segments_file") or ""))
-    ref = m.group(1) if m else _nearest_plan(deps, cache, set())
+    ref = m.group(1) if m else _nearest_plan(deps, cache, set(), _c4unit)
     roots = {r for r, _ in pairs} | ({ref} if ref else set())
     roots.discard(iid)
     if len(roots) > 1:
@@ -454,10 +572,50 @@ def audit(iid, fm, cache, tv):
             dfm = _fm_of(d, cache) or {}
             if dfm.get("type_id") == "PDF-ASSEMBLE" and str(dfm.get("caption_font", "")).strip() not in ("", V44_FONT):
                 f.append(("C6", f"checks a DejaVuSans PDF from {d}", "invalidate; remint on V44 PDF"))
+    # GATE4-1415 C6 by bytes: pdffonts on every pinned input PDF of a PDF consumer, fail closed.
+    # The caption_font field check above passed LEGIBILITY U12 R16-R50 clean while they pin
+    # PDF-ASSEMBLE-U12-noema-R1/unit-12.pdf (Helvetica, Helvetica-Bold; approver3 note2).
+    # V44: only PatrickHand* (raster pages with no fonts pass). Honest-fail LEGIBILITY (D31,
+    # expected_verdict FAIL + reason) is exempt, same as mint_input_gate (c).
+    if t in FONT_CONSUMERS and str(fm.get("run_kind") or "") == "test" and lc in OPEN:
+        _honest = (t == "PDF-LEGIBILITY" and str(fm.get("expected_verdict") or "").upper() == "FAIL"
+                   and str(fm.get("expected_verdict_reason") or "").strip())
+        _outs = {str(x) for k in ("target_files", "may_create_paths") for x in (fm.get(k) or []) if isinstance(fm.get(k), list)}
+        for _pp in pinned_pdfs(fm):
+            if _pp in _outs or _honest:
+                continue
+            _fp = os.path.join(ROOT, _pp)
+            if not os.path.isfile(_fp):
+                continue   # C1 owns absent sources (and the HELD producer wait)
+            _fonts = FONTS_OF(_fp)
+            if _fonts is None:
+                f.append(("C6", f"pinned PDF {_pp} fonts unreadable (pdffonts failed)", "repair/sync the PDF; fail closed"))
+                continue
+            _bad = font_violations(_fonts)
+            if _bad:
+                f.append(("C6", f"pinned PDF {_pp} uses {_bad}, not V44 {V44_FONT}", "invalidate; remint on a V44 (PatrickHand) PDF"))
+    # GATE4-1415 C58 self pass: a pass >=2 from the minting stream / mislabelled side / <60 s after pass 1
+    if str(fm.get("run_kind") or "") == "test":
+        _ps = passes(fm)
+        for _i, _p in enumerate(_ps):
+            try:
+                _n = int(_p.get("pass"))
+            except (TypeError, ValueError):
+                continue
+            if _n >= 2 and not critique_ok(fm):
+                _why = self_pass_reason(_ps[:_i], _p)
+                if _why:
+                    f.append(("C58", f"pass {_n} is a self-pass: {_why}", "record a real non-minting pass; it does not count toward CLAIMABLE"))
     # C7 feedback source
     if t in FEEDBACK_TYPES:
         unit = str((fm.get("scope") or {}).get("unit", ""))
-        if not glob.glob(os.path.join(PLANS, "context", "units", unit, "HADI_FEEDBACK_*.md")):
+        # STAMPFIX-1400: mint_input_gate (a) accepts a feedback file that a
+        # not-yet-DONE depends_on PDF-STAMP80 producer writes (mint-ahead,
+        # placeholder = dependency, Hadi 13:19); C7 agrees with the gate.
+        _fb_prod = any((_fm_of(str(d), cache) or {}).get("type_id") == "PDF-STAMP80"
+                       and any("HADI_FEEDBACK_" in str(x) for x in ((_fm_of(str(d), cache) or {}).get("target_files") or []))
+                       for d in deps)
+        if not glob.glob(os.path.join(PLANS, "context", "units", unit, "HADI_FEEDBACK_*.md")) and not _fb_prod:
             f.append(("C7", f"no Hadi feedback file for {unit}", "invalidate; remint on a unit with feedback"))
     # C8 PDF focus
     if str(t).startswith("ASSET-") and fm.get("run_kind") == "test" and lc in ("CLAIMABLE", "PENDING"):
@@ -1420,13 +1578,19 @@ def audit(iid, fm, cache, tv):
                          ("panel_map", "panel_map_sha"),
                          ("assemble_record", "assemble_record_sha"),
                          ("pdf", "sha"), ("pdf_file", "pdf_sha256")):
+            if _pk == "pdf_file" and fm.get("type_id") == "PDF-APPLY" and \
+                    str(fm.get("pdf_file") or "").strip() in [str(x).strip() for x in fm.get("target_files") or []] and \
+                    _sk not in fm:
+                continue   # STAMPFIX-1400: APPLY's pdf_file is its OUTPUT (in target_files), not an input; before_file is the input
             if _pk in fm or _sk in fm:
                 _pp, _pin = fm.get(_pk), fm.get(_sk)
+                _form = PIN_FORMS_OF(fm.get("type_id"), _pk, _sk)   # GATE4-1415 r-1908: the form the type check compares
+                _hexn = 40 if _form == "git" else 64
                 if not isinstance(_pp, str) or not _pp.strip() or \
                         not isinstance(_pin, str) or \
-                        not re.fullmatch(r"[0-9a-f]{64}", _pin.strip()):
+                        not re.fullmatch(r"[0-9a-f]{%d}" % _hexn, _pin.strip()):
                     f.append(("C54", f"{_pk} {_pp!r} / {_sk} {_pin!r} is not a whole embedded resolve-pin pair (input identity)",
-                              f"pin {_pk} + {_sk} 64-hex together, both copies"))
+                              f"pin {_pk} + {_sk} {_hexn}-hex together ({'git hash-object' if _form == 'git' else 'sha256'}, as the type check compares), both copies"))
     # C55 graduated mark names the star-ledger graduation
     # (queueR431): TEMPLATE graduated_version is set ONLY when
     # the ledger calls the type graduated, to the last star
@@ -1542,6 +1706,9 @@ def selftest():
         nonlocal ok, bad
         if cond: ok += 1
         else: bad += 1; print("FAIL", name)
+    global SELF_PASS_WINDOW_S, FONTS_OF, PIN_FORMS_OF
+    _win0, _fo0 = SELF_PASS_WINDOW_S, FONTS_OF
+    SELF_PASS_WINDOW_S = 0   # older plants record passes back to back; GATE4 plants below set 60 explicitly
     d = tempfile.mkdtemp()
     p = os.path.join(d, "X-ravi-R1.md")
     open(p, "w").write("---\ntype_id: PDF-SEGMENT\nrun_kind: test\nwriter: Ravi\nlifecycle: CLAIMABLE\ncritique: []\n---\nbody\n")
@@ -1585,9 +1752,12 @@ def selftest():
     a = audit("A-ravi-R1", {"type_id": "PDF-ASSEMBLE", "lifecycle": "CLAIMABLE", "run_kind": "test", "caption_font": V44_FONT,
                              "type_version": 13, "objective": "x" * 50}, {}, tv)
     chk("C6 V44 clean", not any(c == "C6" for c, *_ in a))
+    a = audit("P-ravi-R1", {"type_id": "PDF-APPLY", "lifecycle": "CLAIMABLE", "run_kind": "test", "scope": {"unit": "unit-99"},
+                             "type_version": 9, "objective": "x" * 50}, {}, tv)
+    chk("C7 APPLY no feedback flagged", any(c == "C7" for c, *_ in a))
     a = audit("R-ravi-R1", {"type_id": "PDF-RAISE10", "lifecycle": "CLAIMABLE", "run_kind": "test", "scope": {"unit": "unit-99"},
                              "type_version": 9, "objective": "x" * 50}, {}, tv)
-    chk("C7 no feedback flagged", any(c == "C7" for c, *_ in a))
+    chk("C7 RAISE10 pre-stamp no feedback not flagged (RAISEFB)", not any(c == "C7" for c, *_ in a))
     a = audit("R-ravi-R1", {"type_id": "PDF-ASSEMBLE", "lifecycle": "HELD", "run_kind": "test", "held_on": "",
                              "type_version": 12, "objective": "x" * 50, "caption_font": V44_FONT}, {}, tv)
     chk("C5 empty held_on", any(c == "C5" for c, *_ in a))
@@ -1622,6 +1792,49 @@ def selftest():
     a = audit("M-ravi-R1", {"type_id": "PDF-ASSEMBLE", "lifecycle": "CLAIMABLE", "run_kind": "test", "caption_font": V44_FONT,
                              "type_version": 13, "objective": "x" * 50, "depends_on_instances": ["I-2", "S-d"]}, cache3, tv)
     chk("C4 two plans agreeing = clean (U6 S1 case)", not any(c == "C4" for c, *_ in a))
+    # STAMPFIX-1400 plants: U9 STAMP80 depending on U8 STAMP80 (story-order edge)
+    # whose chain carries U8's plan = clean; a same-unit mixed plan still fails.
+    _SEG_OVERRIDE.update({"S-u8": {"S1": {"panels": ["Q1"]}}, "S-u9": {"S1": {"panels": ["P1"]}},
+                          "S-u9b": {"S1": {"panels": ["P9"]}}})
+    cache4 = {"S-u8": {"type_id": "PDF-SEGMENT", "scope": {"unit": "unit-08"}},
+              "S-u9": {"type_id": "PDF-SEGMENT", "scope": {"unit": "unit-09"}},
+              "S-u9b": {"type_id": "PDF-SEGMENT", "scope": {"unit": "unit-09"}},
+              "A8": {"type_id": "PDF-ASSEMBLE", "scope": {"unit": "unit-08"}, "depends_on_instances": ["S-u8"]},
+              "ST8": {"type_id": "PDF-STAMP80", "scope": {"unit": "unit-08"}, "depends_on_instances": ["A8"]},
+              "A9": {"type_id": "PDF-ASSEMBLE", "scope": {"unit": "unit-09"}, "depends_on_instances": ["S-u9"]},
+              "A9b": {"type_id": "PDF-ASSEMBLE", "scope": {"unit": "unit-09"}, "depends_on_instances": ["S-u9b"]}}
+    _st9 = {"type_id": "PDF-STAMP80", "lifecycle": "HELD", "held_on": "x", "run_kind": "test", "scope": {"unit": "unit-09"},
+            "objective": "x" * 50, "depends_on_instances": ["A9", "ST8"]}
+    a = audit("ST9-ravi-R1", _st9, cache4, {})
+    chk("C4 prev-unit STAMP80 edge = clean (STAMPFIX)", not any(c == "C4" for c, *_ in a))
+    a = audit("ST9-ravi-R1", dict(_st9, depends_on_instances=["A9", "A9b", "ST8"]), cache4, {})
+    chk("C4 same-unit mixed plan still flagged (STAMPFIX)", any(c == "C4" for c, *_ in a))
+    # C7: feedback written by a depends_on STAMP80 producer passes; none fails
+    cache5 = {"STP": {"type_id": "PDF-STAMP80", "target_files": ["plans/context/units/unit-99/HADI_FEEDBACK_STP.md"]},
+              "STQ": {"type_id": "PDF-STAMP80", "target_files": ["plans/context/units/unit-99/STAMPS.md"]}}
+    _ap = {"type_id": "PDF-APPLY", "lifecycle": "HELD", "held_on": "STP", "run_kind": "test", "scope": {"unit": "unit-99"},
+           "type_version": 9, "objective": "x" * 50, "depends_on_instances": ["STP"]}
+    a = audit("P-ravi-R2", _ap, cache5, tv)
+    chk("C7 feedback from depends_on STAMP80 producer = clean (STAMPFIX)", not any(c == "C7" for c, *_ in a))
+    a = audit("P-ravi-R2", dict(_ap, depends_on_instances=["STQ"]), cache5, tv)
+    chk("C7 producer writing no feedback still flagged (STAMPFIX)", any(c == "C7" for c, *_ in a))
+    # C54: APPLY output pdf_file (in target_files) needs no sha; an input pdf_file still does
+    _apo = dict(_ap, pdf_file="plans/job_instances/P-ravi-R2/unit-99.pdf",
+                target_files=["plans/job_instances/P-ravi-R2/unit-99.pdf"])
+    a = audit("P-ravi-R2", _apo, cache5, tv)
+    chk("C54 APPLY output pdf_file no sha = clean (STAMPFIX)", not any(c == "C54" for c, *_ in a))
+    a = audit("P-ravi-R2", dict(_apo, target_files=[]), cache5, tv)
+    chk("C54 APPLY input pdf_file no sha still flagged (STAMPFIX)", any(c == "C54" for c, *_ in a))
+    # C13: canonical STAMPS.md shared by STAMP80 copies = clean; another shared target still flagged
+    _cs = {"STC-ravi-R1": {"type_id": "PDF-STAMP80", "lifecycle": "HELD",
+                           "target_files": ["plans/context/units/unit-09/STAMPS.md", "plans/context/units/unit-09/X.md"]}}
+    a = audit("STC-noema-R1", {"type_id": "PDF-STAMP80", "lifecycle": "HELD", "held_on": "x", "run_kind": "test",
+                               "objective": "x" * 50, "target_files": ["plans/context/units/unit-09/STAMPS.md"]}, _cs, {})
+    chk("C13 canonical STAMPS.md shared = clean (STAMPFIX)", not any(c == "C13" for c, *_ in a))
+    a = audit("STC-noema-R1", {"type_id": "PDF-STAMP80", "lifecycle": "HELD", "held_on": "x", "run_kind": "test",
+                               "objective": "x" * 50, "target_files": ["plans/context/units/unit-09/STAMPS.md",
+                                                                      "plans/context/units/unit-09/X.md"]}, _cs, {})
+    chk("C13 non-canonical shared target still flagged (STAMPFIX)", any(c == "C13" for c, *_ in a))
     _c3 = {"type_id": "PDF-SEG-IMAGE", "lifecycle": "HELD", "run_kind": "test", "type_version": 12, "objective": "y" * 50,
            "source": [{"path": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-ravi-CAL/P1.png"}]}
     _c3n = dict(_c3, source=[{"path": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.png"}])
@@ -3020,6 +3233,62 @@ def selftest():
     chk("C57 production inverted clean",
         not _c57f({"run_kind": "production", "held_since": "",
                    "done_at": "2026-12-17T09:00:00+00:00"}))
+    # ---- GATE4-1415 plants (both ways)
+    SELF_PASS_WINDOW_S = 60
+    _p1 = {"pass": 1, "by": "mintlive2", "at": "2026-12-17T18:43:51+00:00", "verdict": "clean", "note": "n", "side": "noema"}
+    _g = lambda *ps: {"run_kind": "test", "minted_by": "noema", "critique": list(ps)}
+    chk("G4 self -p2 same stream refused", not critique_ok(_g(_p1, dict(_p1, **{"pass": 2, "by": "mintlive2-p2", "side": "ravi", "at": "2026-12-17T18:50:00+00:00"}))))
+    chk("G4 same-second pass 2 refused", not critique_ok(_g(_p1, {"pass": 2, "by": "Ravi-APPR3", "side": "ravi", "at": "2026-12-17T18:43:51+00:00", "verdict": "clean", "note": "n"})))
+    chk("G4 side mislabel refused", not critique_ok(_g(_p1, {"pass": 2, "by": "noema-x", "side": "ravi", "at": "2026-12-17T19:00:00+00:00", "verdict": "clean", "note": "n"})))
+    chk("G4 genuine Ravi pass 2 ok", critique_ok(_g(_p1, {"pass": 2, "by": "Ravi-APPR3", "side": "ravi", "at": "2026-12-17T19:01:21+00:00", "verdict": "clean", "note": "n"})))
+    chk("G4 lane critic pass 2 ok", critique_ok(_g(_p1, {"pass": 2, "by": "Context-1400", "side": "ravi", "at": "2026-12-17T19:05:00+00:00", "verdict": "clean", "note": "n"})))
+    chk("G4 genuine pass 3 rescues a self pass 2", critique_ok(_g(_p1,
+        {"pass": 2, "by": "mintlive2-p2", "side": "ravi", "at": "2026-12-17T18:43:51+00:00", "verdict": "clean", "note": "n"},
+        {"pass": 3, "by": "Ravi-APPR3", "side": "ravi", "at": "2026-12-17T19:08:00+00:00", "verdict": "clean", "note": "n"})))
+    _a = audit("PDF-FRESH-CHECK-U1-noema-R1", dict(_g(_p1, dict(_p1, **{"pass": 2, "by": "mintlive2-p2", "side": "ravi"})), type_id="PDF-FRESH-CHECK", lifecycle="CLAIMABLE"), {}, {})
+    chk("G4 C58 flags self pass in audit", any(c == "C58" for c, *_ in _a))
+    _a = audit("PDF-FRESH-CHECK-U1-noema-R1", dict(_g(_p1, {"pass": 2, "by": "Ravi-APPR3", "side": "ravi", "at": "2026-12-17T19:01:21+00:00", "verdict": "clean", "note": "n"}), type_id="PDF-FRESH-CHECK", lifecycle="CLAIMABLE"), {}, {})
+    chk("G4 C58 silent on genuine pass", not any(c == "C58" for c, *_ in _a))
+    _fm2 = {"pass": 1, "by": "mintx", "at": dt.datetime.now(dt.timezone.utc).isoformat(), "verdict": "clean", "note": "n", "side": "noema"}
+    chk("G4 may_record refuses pass 2 <60s after pass 1", not may_record(_g(_fm2), 2, "Ravi-z", "ravi")[0])
+    chk("G4 may_record refuses same-stream -p2", not may_record(_g(dict(_fm2, at="2026-12-17T10:00:00+00:00")), 2, "mintx-p2", "ravi")[0])
+    chk("G4 may_record allows genuine later pass", may_record(_g(dict(_fm2, at="2026-12-17T10:00:00+00:00")), 2, "Ravi-z", "ravi")[0])
+    _env0 = os.environ.get("SZ_AUTHOR"); os.environ["SZ_AUTHOR"] = "noema"
+    _mr = dict(_g(dict(_fm2, at="2026-12-17T10:00:00+00:00")), minted_by="ravi")
+    chk("G4 may_record refuses side label != recording lead", not may_record(dict(_mr, minted_by="noema"), 2, "Context-9", "ravi")[0])
+    chk("G4 may_record allows side label == recording lead", may_record(_mr, 2, "Context-9", "noema")[0])
+    if _env0 is None: os.environ.pop("SZ_AUTHOR", None)
+    else: os.environ["SZ_AUTHOR"] = _env0
+    # font by bytes
+    _pdfd = os.path.join(d, "fontplant"); os.makedirs(_pdfd, exist_ok=True)
+    _pp = os.path.join(_pdfd, "u.pdf"); open(_pp, "wb").write(b"%PDF")
+    _rel = os.path.relpath(_pp, ROOT)
+    _ff = lambda fonts: dict(run_kind="test", type_id="PDF-LEGIBILITY", lifecycle="CLAIMABLE", minted_by="ravi", pdf_file=_rel, critique=[])
+    FONTS_OF = lambda p: ["Helvetica", "Helvetica-Bold"]
+    chk("G4 C6 Helvetica pinned PDF flagged (U12-noema-R1 shape)", any(c == "C6" and "Helvetica" in t for c, t, *_ in audit("PDF-LEGIBILITY-U12-ravi-R1", _ff(0), {}, {})))
+    FONTS_OF = lambda p: ["PatrickHand-Regular"]
+    chk("G4 C6 PatrickHand pinned PDF clean", not any(c == "C6" for c, *_ in audit("PDF-LEGIBILITY-U12-ravi-R1", _ff(0), {}, {})))
+    FONTS_OF = lambda p: []
+    chk("G4 C6 raster (no fonts) clean", not any(c == "C6" for c, *_ in audit("PDF-LEGIBILITY-U12-ravi-R1", _ff(0), {}, {})))
+    FONTS_OF = lambda p: None
+    chk("G4 C6 unreadable fonts fail closed", any(c == "C6" for c, *_ in audit("PDF-LEGIBILITY-U12-ravi-R1", _ff(0), {}, {})))
+    FONTS_OF = lambda p: ["SomeNewSans"]
+    chk("G4 C6 unknown non-V44 font flagged (allow-list)", any(c == "C6" for c, *_ in audit("PDF-LEGIBILITY-U12-ravi-R1", _ff(0), {}, {})))
+    chk("G4 C6 honest-fail LEGIBILITY exempt", not any(c == "C6" for c, *_ in audit("PDF-LEGIBILITY-U12-ravi-R1", dict(_ff(0), expected_verdict="FAIL", expected_verdict_reason="D31"), {}, {})))
+    # C54 hash form follows the type's check (r-1908): SEG-IMAGE compares git hash-object (40-hex)
+    _real_form = PIN_FORMS_OF
+    chk("G4 C54 SEG-IMAGE type file reads as git form", pin_hash_form("PDF-SEG-IMAGE", "transcript", "transcript_sha") == "git")
+    chk("G4 C54 SEG-DRAFT type file reads as git form", pin_hash_form("PDF-SEG-DRAFT", "transcript", "transcript_sha") == "git")
+    _c54 = lambda sha, form: (globals().__setitem__("PIN_FORMS_OF", lambda *a: form),
+                              any(c == "C54" for c, *_ in audit("PDF-SEG-IMAGE-U7S1-ravi-REG4",
+                                  {"type_id": "PDF-SEG-IMAGE", "run_kind": "test", "lifecycle": "CLAIMABLE",
+                                   "transcript": "plans/context/units/unit-07/TRANSCRIPT_LOCKED.md", "transcript_sha": sha}, {}, {})))[1]
+    chk("G4 C54 40-hex clean when check compares git hash-object", not _c54("b" * 40, "git"))
+    chk("G4 C54 64-hex flagged when check compares git hash-object", _c54("b" * 64, "git"))
+    chk("G4 C54 64-hex clean when check compares sha256", not _c54("b" * 64, "sha256"))
+    chk("G4 C54 40-hex still flagged when check compares sha256", _c54("b" * 40, "sha256"))
+    PIN_FORMS_OF = _real_form
+    SELF_PASS_WINDOW_S, FONTS_OF = _win0, _fo0
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 

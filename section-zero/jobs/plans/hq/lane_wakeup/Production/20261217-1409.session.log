@@ -1,0 +1,24 @@
+session_id: prod-worker-20261217-1409-120435-6824
+14:09:36 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+14:09:39 step 1 EXIT 0 fetch done
+14:09:53 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1409 --side ravi --run-kind production --claim
+14:16:30 step 2 EXIT 0 claim output saved
+14:17:02 step 3 RUN read history+instance front matter
+14:17:02 step 3 EXIT 0 history read
+14:17:33 step 4 RUN verify source pins, pdfinfo, pdffonts, Tf sizes, pages.json silent
+14:17:36 step 4 EXIT 0 verified
+14:17:48 step 5 RUN pdftotext + mutool/qpdf text operators
+14:17:49 step 5 EXIT 0 text layer inspected
+14:18:42 step 6 RUN render 360 + write checklist/submit
+14:18:54 step 6 EXIT 0 checklist written fail16
+14:19:45 step 7 RUN deliverable checks 6
+14:19:52 step 7 EXIT 0 checks run
+14:20:45 step 8 RUN jobs.py seal PDF-LEGIBILITY-U12-ravi-R21
+14:21:04 step 8 EXIT 0 seal
+14:21:18 step 9 RUN asks seen/open/lens
+14:21:22 step 9 EXIT 0 asks
+14:22:03 step 10 RUN write TLDR 1409 + asks append
+14:22:03 step 10 EXIT 0 TLDR written
+14:22:03 DECIDE verdict fail V5 font, size passes; no new ask, F1-F3 repeats/routed
+14:22:13 step 11 RUN jobcommit TLDR-P1409
+14:22:33 step 11 EXIT 0 jobcommit
