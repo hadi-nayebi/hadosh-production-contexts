@@ -1,0 +1,8 @@
+23:23:21 step 1 RUN verify instance lifecycle/held_on + worker session log + fresh git
+23:23:32 step 1 EXIT 0 BLOCKED local, CLAIMED at remote head b0d3ad092 (queued not landed); no video.json at root; session clean
+23:23:32 step 2 RUN team_post end-of-run
+23:23:32 step 2 EXIT 0 team post
+23:23:32 step 3 RUN jobcommit resp + log + team post
+23:23:33 step 3 EXIT 0 resp queued
+23:23:37 step 4 RUN jobcommit via TLDR-2320 row (instance id has no ctx row; F1-adjacent route gap)
+23:23:38 step 4 EXIT 0 resp queued via TLDR row

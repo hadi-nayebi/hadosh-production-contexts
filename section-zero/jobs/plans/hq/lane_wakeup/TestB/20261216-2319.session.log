@@ -1,0 +1,20 @@
+session_id: testb-worker-20261216-2319-533b02b5
+23:19:53 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+23:19:57 step 1 EXIT 0 fresh git fetched
+23:19:57 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+23:19:57 step 2 EXIT 0
+23:19:57 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+23:19:57 step 3 EXIT 0
+23:19:57 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+23:19:57 step 4 EXIT 0
+23:20:02 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2319 --side ravi --claim
+23:20:18 step 5 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt TestB debt=1 oldest 20261216-1552: builder pick NOT blocked (OPS-LANE-
+23:20:21 step 6 RUN grep -H -m1 ^lifecycle: plans/job_instances/ASSET-ADOPT-U9T-ravi-R9.md plans/job_instances/ASSET-ADOPT-U13T-ravi-R10.md
+23:20:21 step 6 EXIT 0 lifecycle lines above
+23:20:21 DECIDE picked none exit4; TLDR MINIMAL, repeat asks A-37/A-61/A-70, mint-on-empty now backlog-freeze cap (A-61 family), no new ask
+23:20:38 step 7 RUN grep -c bound-lines plans/hq/lane_wakeup/TestB/20261216-2319.md; ls -l plans/hq/asks.jsonl
+23:20:38 step 7 EXIT 0 bound lines present, first line WAKEUP TestB MINIMAL 2319
+23:20:38 step 8 RUN python3 plans/context/jobcommit.py TLDR-B2319 "TestB 2319 wakeup picked none exit4" --files plans/hq/lane_wakeup/TestB/20261216-2319.md plans/hq/lane_wakeup/TestB/20261216-2319.session.log plans/hq/asks.jsonl --author ravi
+23:20:39 step 8 EXIT 0 jobcommit TLDR-B2319
+23:20:39 step 9 RUN grep -c RUN plans/hq/lane_wakeup/TestB/20261216-2319.session.log
+23:20:39 step 9 EXIT 0 RUN count matches TLDR session line

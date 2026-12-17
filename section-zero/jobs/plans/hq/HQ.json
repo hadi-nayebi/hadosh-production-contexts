@@ -36669,6 +36669,9 @@
    "flow": "escalated owner",
    "resp": "plans/hq/lane_tldr/Reviews/20261216-2308-resp.md",
    "at": "2026-12-16 23:08 EST"
-  }
+  },
+{"id": "ctx-lane-20261216-2314-resp", "lane": "Context", "tldr": "20261216-2314", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:mint] A-47 A-89, F2 [L:respond] A-99 Ravi-main", "resp": "plans/hq/lane_wakeup/Context/20261216-2314-resp.md", "at": "2026-12-16 23:16 EST"},
+{"id": "ctx-lane-20261216-2317-resp", "lane": "Context", "tldr": "20261216-2317", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:mint] A-47 A-89, F2 [L:respond] A-99, F3 [L:engine] transient fetch lock self-healed Ravi-main", "resp": "plans/hq/lane_wakeup/Context/20261216-2317-resp.md", "at": "2026-12-16 23:19 EST"},
+{"id": "ctx-lane-20261216-2320-resp", "lane": "Context", "tldr": "20261216-2320", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:mint] A-47 A-89, F2 [L:respond] A-99, F3 [L:engine] transient fetch lock self-healed Ravi-main", "resp": "plans/hq/lane_wakeup/Context/20261216-2320-resp.md", "at": "2026-12-16 23:22 EST"}
  ]
 }
