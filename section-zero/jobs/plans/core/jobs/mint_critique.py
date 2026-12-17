@@ -1427,6 +1427,37 @@ def audit(iid, fm, cache, tv):
                         not re.fullmatch(r"[0-9a-f]{64}", _pin.strip()):
                     f.append(("C54", f"{_pk} {_pp!r} / {_sk} {_pin!r} is not a whole embedded resolve-pin pair (input identity)",
                               f"pin {_pk} + {_sk} 64-hex together, both copies"))
+    # C55 graduated mark names the star-ledger graduation
+    # (queueR431): TEMPLATE graduated_version is set ONLY when
+    # the ledger calls the type graduated, to the last star
+    # round version, with graduated_at the round-end ISO stamp
+    # -- but audit never read either, so an open test round
+    # with a half pair, a string/zero/future graduated_version,
+    # or a garbage graduated_at audited with findings identical
+    # to the honest shape on pristine code (selftest 361/361),
+    # all shapes planted [c55-graduated-mark-blind]. A forged
+    # or half graduation mark lets a regression round claim a
+    # graduated type the ledger never graduated. Absent pair
+    # is the ungraduated shape (sampled live
+    # PDF-SEGMENT-U11-noema-REG3 carries graduated_version 16,
+    # graduated_at 2026-12-16T07:08:08+00:00) -- present must
+    # be a whole readable pair. Production exempt like
+    # C14/C16-C54.
+    if fm.get("run_kind") == "test" and lc in OPEN and \
+            ("graduated_version" in fm or "graduated_at" in fm):
+        _gv, _ga = fm.get("graduated_version"), fm.get("graduated_at")
+        _ver = fm.get("version")
+        _gok = isinstance(_gv, int) and not isinstance(_gv, bool) \
+            and _gv >= 1 and (not isinstance(_ver, int)
+                              or isinstance(_ver, bool) or _gv <= _ver)
+        try:
+            _aok = isinstance(_ga, str) and bool(_ga.strip()) and \
+                dt.datetime.fromisoformat(_ga.strip().replace("Z", "+00:00")) is not None
+        except Exception:
+            _aok = False
+        if not _gok or not _aok:
+            f.append(("C55", f"graduated_version {_gv!r} / graduated_at {_ga!r} is not a whole graduated mark (star ledger)",
+                      "stamp graduated_version last star version + graduated_at ISO, or drop both, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -2864,6 +2895,51 @@ def selftest():
         _c54({"transcript_sha": "d" * 64}))
     chk("C54 production garbage pair clean",
         not _c54({"run_kind": "production", "sha": "zz"}))
+    # C55 plants: graduated mark whole pair (queueR431)
+    def _c53(mut):
+        _fm = dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, git_schema={},
+                        scope={"video": "section-zero", "unit": "unit-06",
+                               "segment": "", "scene": "", "beat": ""},
+                        attempts=0, held_minutes=0, target_paths=[],
+                        may_create_paths=[], parent_instance="", redo_of="",
+                        deadline="", depends_on_instances=[],
+                        claimed_by="", maker_run="", claimed_at="",
+                        held_since="", done_at="", own_minutes="",
+                        held_on="", minted_by="noema", critique=[],
+                        role="reviewer", lead_inbox="inbox_noema",
+                        written_by="Ravi", reviewed_by="",
+                        graduated_version=12,
+                        graduated_at="2026-12-16T07:08:08+00:00",
+                        **dict(_pick), **dict(_io), **dict(_shelf))
+        for _k, _v in mut.items():
+            if _v is None:
+                _fm.pop(_k, None)
+            else:
+                _fm[_k] = _v
+        return any(c == "C55" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   _fm, {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C55 honest graduated mark clean", not _c53({}))
+    chk("C55 absent pair clean",
+        not _c53({"graduated_version": None, "graduated_at": None}))
+    chk("C55 half version flagged", _c53({"graduated_at": None}))
+    chk("C55 half at flagged", _c53({"graduated_version": None}))
+    chk("C55 string version flagged", _c53({"graduated_version": "12"}))
+    chk("C55 zero version flagged", _c53({"graduated_version": 0}))
+    chk("C55 bool version flagged", _c53({"graduated_version": True}))
+    chk("C55 future version flagged", _c53({"graduated_version": 99}))
+    chk("C55 garbage at flagged", _c53({"graduated_at": "yesterday"}))
+    chk("C55 production garbage mark clean",
+        not _c53({"run_kind": "production", "graduated_version": "x"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
