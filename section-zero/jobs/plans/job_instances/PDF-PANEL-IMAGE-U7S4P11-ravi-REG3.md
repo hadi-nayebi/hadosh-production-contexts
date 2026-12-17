@@ -108,7 +108,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S4P11-ravi-REG3
 type_version: 9
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production; FAIL reopens type as proposal to Noema): regression round 3 objective: completes
   unit-07 for the PDF push - segment S4 panel P11 (S4 = P9-P12 on PDF-SEGMENT-U7-ravi-R4, the one producer chain every U7 CONTEXT/DRAFT PROD and REG round uses; draft PDF-SEG-DRAFT-U7S4-ravi-PROD DONE),
@@ -215,11 +215,21 @@ history:
 - 2026-12-17T09:44:47+00:00 CLAIMABLE->CLAIMED by TestB-0444
 - 2026-12-17T09:46:51+00:00 CLAIMED->RUNNING
 - 2026-12-17T09:46:51+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U7S4P11-ravi-REG3/P11-plate.png
+- 2026-12-17T09:48:53+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 kill_at: '2026-12-17T10:04:47+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U7S4P11-ravi-REG3/P11-plate.png
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 5/5, 3 boats 3 arrows no text
+  at: '2026-12-17T09:48:53+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-17T09:48:53+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

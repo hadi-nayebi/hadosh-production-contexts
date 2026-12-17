@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U2-noema-CAL7-R
 type_version: 16
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-02 at v16 (D31 calibration on known answers, Hadi 2026-12-16 12:53; MINTCRIT pass2 remint (CAL5 carried old resolved checks: rule V22, min 36; CAL6 objective
   wrongly said >=1080px render; flagged by lane critiques): the CAL3 noema copy sat HELD at v13 on ''V22 sourced-range research'', which has bound as the V22/V43 split, and the ravi copy ran at superseded
@@ -243,6 +243,11 @@ attempt_history:
   cause: cross-review checks 4/6 renders missing, checklist fail_count 11 vs expected PASS, embedded v13 vs type v16
 history:
 - 2026-12-17T08:42:48+00:00 PLANNED->PENDING redo of PDF-LEGIBILITY-U2-noema-CAL7
+- 2026-12-17T08:44:20+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T09:48:18+00:00 CLAIMABLE->INVALIDATED A-282 embedded version 13 != type_version 16 (clone fill carried stale type keys); remint CAL8 at v16
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

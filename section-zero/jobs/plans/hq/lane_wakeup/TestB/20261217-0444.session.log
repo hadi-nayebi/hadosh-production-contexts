@@ -1,0 +1,18 @@
+session_id: worker-testb-20261217-0444-a1
+04:44:08 step 1 RUN git fetch + asks seen/open + lens
+04:44:20 step 1 EXIT 0 asks open many repeated incl A-283, lens communication
+04:44:20 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0444 --side ravi --claim
+04:44:54 step 2 EXIT 0 claimed PDF-PANEL-IMAGE-U7S4P11-ravi-REG3 resp-debt1
+04:44:54 step 3 RUN read instructions file + history
+04:45:33 step 3 EXIT 0 history 6 files read, brief 3 boats centre arrows together, claimed_by TestB-0444
+04:45:33 step 4 RUN media.image_gen prompt verbatim + computer-space style line 1920x1080
+04:46:16 step 4 EXIT 0 viewed plate 3 boats 3 arrows NE together no text/badges one scene
+04:46:16 step 5 RUN convert plate png copy image blank mask provenance submit
+04:46:35 step 5 EXIT 0 plate sha e5f216d6 image identical blank mask provenance submit written
+04:46:35 step 6 RUN 5 deliverable checks verbatim
+04:46:51 step 6 EXIT 0 checks 5/5 seam0.317 inset0.281
+04:46:51 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U7S4P11-ravi-REG3 --output plans/job_instances/PDF-PANEL-IMAGE-U7S4P11-ravi-REG3/P11-plate.png --no-commit
+04:47:17 step 7 EXIT 0 seal SUBMITTED own 2.1
+04:47:17 step 8 RUN asks add cinematic finding + write TLDR
+04:47:56 step 8 EXIT 0 ask A-285 TLDR written
+04:47:56 step 9 RUN jobcommit TLDR-B0444 instance+plate+image+mask+provenance+submit+TLDR+log+asks

@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U3-ravi-CAL7
 type_version: 16
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-03 at v16 (D31 calibration on known answers, Hadi 2026-12-16 12:53; MINTCRIT pass2 remint (CAL5 carried old resolved checks: rule V22, min 36; CAL6 objective
   wrongly said >=1080px render; flagged by lane critiques): the CAL4 noema copy sat HELD at v13 on ''V22 sourced-range research'', which has bound as the V22/V43 split, and the ravi copy ran at superseded
@@ -228,16 +228,19 @@ critique:
   by: Production
   at: '2026-12-17T08:19:36+00:00'
   verdict: flagged
-  note: audit p0 clean; 4/4 source pins match git hash-object both copies, same input both sides, V43/min9/render 360-430 aligned, expected PASS anchor; BUT embedded type snapshot version 13 vs type_version 16 both copies (type file v16) - same fault as noema copy A-243/A-242, audit missed embedded-vs-type_version; remint snapshot to v16 before claimable
+  note: audit p0 clean; 4/4 source pins match git hash-object both copies, same input both sides, V43/min9/render 360-430 aligned, expected PASS anchor; BUT embedded type snapshot version 13 vs type_version
+    16 both copies (type file v16) - same fault as noema copy A-243/A-242, audit missed embedded-vs-type_version; remint snapshot to v16 before claimable
   side: ravi
 - pass: 2
   by: noema-queueR384
   at: '2026-12-17T08:28:06+00:00'
   verdict: flagged
-  note: 'pass2 noema: objective/check aligned 360-430, pins match pair; CONFIRM pass1 flag embedded snapshot version 13 vs type_version 16 both copies, anchor-record source absent in tree. Re-render snapshot v16; stays PENDING.'
+  note: 'pass2 noema: objective/check aligned 360-430, pins match pair; CONFIRM pass1 flag embedded snapshot version 13 vs type_version 16 both copies, anchor-record source absent in tree. Re-render snapshot
+    v16; stays PENDING.'
   side: noema
 history:
 - 2026-12-17T07:55:11+00:00 PLANNED->PENDING minted
+- 2026-12-17T09:48:39+00:00 PENDING->INVALIDATED A-282 embedded version 13 != type_version 16 (clone fill carried stale type keys); remint CAL8 at v16
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
