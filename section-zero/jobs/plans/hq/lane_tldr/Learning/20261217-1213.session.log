@@ -1,0 +1,11 @@
+session_id: learning-1213-worker-6a5676ec
+RUN sync.py diff-first from learning-20261217-1204 base exit 0 head 6a5676eca179ddfcd9713f6f95f5f571263b7c6c fetch 49 deferred named sync-set sha-ok fetch_gate exit 0 job_instances_md 746/746
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Learning=condenser; previous 1204 TLDR landed resp not yet at head
+DECIDE fresh [LANE TLDR] shape governs over cron WAKEUP wording; resp-debt escalation-only, pick proceeds
+RUN SZ_HEAD_SHA=6a5676ec lane_wake.py --lane Learning --worker Learning-1213 --side noema --claim exit 0 DEADLINE-REASSIGNED fallback REVIEW PDF-RAISE10-U6-ravi-R5 resp-debt debt=4 oldest 0317
+RUN targeted fetch 8 deliverable/input files exit 0 sha-verified; deliverable checks verbatim first pass 2/5 exit 0, checks 3-5 exit 1 consolidation_v5.json missing locally
+DECIDE sync gap not instance fault; fetch consolidation_v5 + consolidation-raise10-ravi-r5 + HADI_FEEDBACK_20261214-1426 exit 0
+RUN deliverable checks verbatim rerun 5/5 exit 0; readers exit 1 pdf_fresh_check globbing only (H-PDF-READER-PIN, not instance defect), pdf_checks/stamp_check/composite_check readers exit 0 each
+RUN sha256sum new PDF defb3b2b matches build log, source 430976d4 matches pin; partner noema-R5 DONE verdict yes
+DECIDE verdict yes recommended, worker does not stamp; picked line names review instance per lane_wake instruction
+SKIP minting (stars before backlog, lane never mints); SKIP audio/inbox/team/HQ (worker layer)
