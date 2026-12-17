@@ -1,0 +1,10 @@
+session_id: fwd2321-66ed6afab9344b19acfc90e45853b650
+RUN sync diff-first targeted fetch 6, fetch_gate exit 0; head d1028e85abb401079617f44541075c373469d638
+RUN read OPS-LANE-TLDR v12, OPS-LANE-RESPOND v14, lanes.noema.yaml Forward builder max_claimed 1; sync set verified present, sync_missing []
+RUN read previous 20261216-2318.md + 20261216-2318-resp.md landed (accept, pair closed); 2306-resp also landed
+RUN census job_instances CLAIMABLE 0 DONE 431 HELD 22 INVALIDATED 35 REJECTED 7 KILLED 3 IN_REVIEW 1 SUBMITTED 3 BLOCKED 2
+RUN lane_wake.py --lane Forward --worker Forward-2321 --side noema --claim SZ_HEAD_SHA=d1028e85abb401079617f44541075c373469d638 exit 0 REVIEW ASSET-ADOPT-U13T-ravi-R10 cross-review fallback only, SKIPPED ASSET-ADOPT-U9T-noema-R9 own-side SUBMITTED
+RUN grep prior Forward picked lines: 18 wakes refused ravi cross-review fallback per lane contract
+DECIDE picked none, never pick side:ravi, no claim-commit, no generation work
+DECIDE resp-debt ancient xreview pairs only; agent closes all oldest-first one batch
+SKIP minting (lane never mints, stars before backlog)
