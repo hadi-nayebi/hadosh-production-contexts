@@ -1,0 +1,10 @@
+session_id: exec0851-00cae2b79aba40a3
+RUN sync.py changed-files fetch 19 exit 0 head 103a6b6f2834fbcd6ac6f574b0825048473d10f8 syncset 5/5 present
+RUN read OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema Execute=builder exit 0
+RUN read previous 20261217-0843 WAKEUP + resp exit 0 resp-debt cleared 0815-0843
+RUN lane_wake.py --lane Execute --worker Execute-0851 --side noema --claim exit 0 fallback review OPS-LANE-WAKEUP-noema-R3 RD-Execute-13533524
+DECIDE worker does not claim/rebuild/stamp fallback review; responder stamps
+RUN jobs.py run-checks OPS-LANE-WAKEUP-noema-R3 exit 1 check tldr 0 check instance 1
+RUN source pins blob-sha verify 4/4 exit 0
+BLOCKED reviewed instance check2 lane mismatch F1 sixth wake, stamp owed by responder
+SKIP mint none, team/HQ post none, voice none (worker layer)

@@ -180,10 +180,24 @@ history:
 - 2026-12-17T12:55:15+00:00 CLAIMED->RUNNING
 - '2026-12-17T12:55:15+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/exec0734x/repo/section-zero/jobs/SUBMITTED unit-12 segmentation REG7: 5 segments 15 panels beats B099-B102.3 in transcript order,
   one consolidation B099.3+B100, boundary_reason argument on S2-S5, checks 3/3 exit 0 (pdf_segment_check PASS, transcript_sha pin, submit note exact-keys); regression accept_output false'
+- '2026-12-17T13:53:35+00:00 SUBMITTED->SUBMITTED review reassigned ravi-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-17T12:55:15+00:00, age 58m, no cross-review stamp (Hadi
+  22:08; deadline source review p90 28m, bottleneck audit)'
 kill_at: '2026-12-17T13:13:27+00:00'
 skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
 seal_output: '/home/hatch/workspace/exec0734x/repo/section-zero/jobs/SUBMITTED unit-12 segmentation REG7: 5 segments 15 panels beats B099-B102.3 in transcript order, one consolidation B099.3+B100, boundary_reason
   argument on S2-S5, checks 3/3 exit 0 (pdf_segment_check PASS, transcript_sha pin, submit note exact-keys); regression accept_output false'
+reassigned_from: ravi-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T12:55:15+00:00, age 58m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T13:53:35+00:00'
+reassign_check_evidence:
+- 'UNRESOLVED pin plans/context/compartments/unit-12.json@20bf1ab751a6: no live match, not in pin cache, not in git history — fail closed'
+- check file exit 1
+- '--unit-from plans/context/compartments/unit-12.json: unreadable ([Errno 2] No such file or directory: ''plans/context/compartments/unit-12.json'')'
+- check file exit 2
+- 'jq: error: Could not open file plans/job_instances/PDF-SEGMENT-U12-noema-REG7/segments.json: No such file or directory'
+- check hq_note exit 1
+- ''
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

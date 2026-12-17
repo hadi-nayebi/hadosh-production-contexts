@@ -74,12 +74,12 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S2-noema-REG6
 type_version: 12
-lifecycle: PENDING
-held_on: ''
+lifecycle: HELD
+held_on: plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json
 objective: 'REGRESSION round REG6 (graduated PDF-SEG-CONTEXT v12 re-tested; test, no star, accept_output false, FAIL reopens type as proposal to Noema). Input: unit-12 S2 from DONE PDF-SEGMENT-U12-ravi-PROD,
-  an early segment right after the unit opening (prev S1); earlier rounds used U7S1 opening, U10S1 opening, U12S4 mid-unit, U14S2. Same U12S2 input as REG5, reminted after the clone_mint deliverable-check flaw (same_input_reason); the context pack must carry the S1->S2 hand-off
-  (what S1 established that S2 builds on) and S2''s own beats only, from the locked transcript, never from S3+. Same input both sides. MINTCRIT pass1 mint (Hadi 01:30 create-criticize-update; ravi side
-  had 0 runnable SEG-CONTEXT rounds).'
+  an early segment right after the unit opening (prev S1); earlier rounds used U7S1 opening, U10S1 opening, U12S4 mid-unit, U14S2. Same U12S2 input as REG5, reminted after the clone_mint deliverable-check
+  flaw (same_input_reason); the context pack must carry the S1->S2 hand-off (what S1 established that S2 builds on) and S2''s own beats only, from the locked transcript, never from S3+. Same input both
+  sides. MINTCRIT pass1 mint (Hadi 01:30 create-criticize-update; ravi side had 0 runnable SEG-CONTEXT rounds).'
 source:
 - path: plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json
   sha: 1d02cb89b57f56c72b8367e24f18a57fff289662
@@ -134,16 +134,22 @@ critique:
   by: Production
   at: '2026-12-17T08:39:57+00:00'
   verdict: flagged
-  note: audit p0 clean; 3/3 pins match git hash-object both copies, dep PDF-SEGMENT-U12-ravi-PROD DONE, v12 aligned; objective says REGRESSION round 5 and is verbatim REG5 same input U12S2, stale for REG6 and not distinct - fix objective both copies, audit must compare objective round vs instance id (A-247/A-251 class)
+  note: audit p0 clean; 3/3 pins match git hash-object both copies, dep PDF-SEGMENT-U12-ravi-PROD DONE, v12 aligned; objective says REGRESSION round 5 and is verbatim REG5 same input U12S2, stale for REG6
+    and not distinct - fix objective both copies, audit must compare objective round vs instance id (A-247/A-251 class)
   side: ravi
 - pass: 2
   by: TestB
   at: '2026-12-17T08:47:46+00:00'
   verdict: flagged
-  note: 'audit p1 clean; inputs exist, dep PDF-SEGMENT-U12-ravi-PROD DONE, same input_sha 452f7b70 both sides, type v12 current, priority 12, held_on empty, PDF-chain; but pass1 flag unfixed: objective still says REGRESSION round 5 verbatim REG5 on REG6 instance both copies, not distinct as written - fix objective both copies via engine/owner before claim, audit should compare objective round vs instance id'
+  note: 'audit p1 clean; inputs exist, dep PDF-SEGMENT-U12-ravi-PROD DONE, same input_sha 452f7b70 both sides, type v12 current, priority 12, held_on empty, PDF-chain; but pass1 flag unfixed: objective
+    still says REGRESSION round 5 verbatim REG5 on REG6 instance both copies, not distinct as written - fix objective both copies via engine/owner before claim, audit should compare objective round vs instance
+    id'
   side: ravi
 history:
 - 2026-12-17T08:07:47+00:00 PLANNED->PENDING minted
+- 2026-12-17T13:53:35+00:00 PENDING->HELD waiting plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json
+held_since: '2026-12-17T13:53:35+00:00'
+held_count: 1
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

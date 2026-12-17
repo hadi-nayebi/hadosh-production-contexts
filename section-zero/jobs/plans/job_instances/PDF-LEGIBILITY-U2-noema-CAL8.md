@@ -242,6 +242,8 @@ history:
 - '2026-12-17T12:03:29+00:00 RUNNING->SUBMITTED output anchor calibration U2 v16: p2-p6 balloon pass V43 main-balloon cap normalised 10.8-12.2 vs min 9, small side-panel balloons normalised ~6.8-7.4 disclosed,
   p1/p7-p16 non-balloon null fail by construction, fail_count 11 verdict fail, checks 6/6'
 - 2026-12-17T13:38:50+00:00 SUBMITTED->IN_REVIEW side-review yes by Forward-agent
+- '2026-12-17T13:53:35+00:00 IN_REVIEW->IN_REVIEW review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T12:03:29+00:00, age 110m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 kill_at: '2026-12-17T12:11:08+00:00'
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
@@ -256,6 +258,10 @@ side_reviews:
 - by: Forward-agent
   verdict: 'yes'
   at: '2026-12-17T13:38:50+00:00'
+reassigned_from: ravi-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T12:03:29+00:00, age 110m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T13:53:35+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

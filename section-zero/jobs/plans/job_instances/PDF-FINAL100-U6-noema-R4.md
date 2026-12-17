@@ -107,7 +107,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FINAL100-U6-noema-R4
 type_version: 11
-lifecycle: HELD
+lifecycle: ESCALATED
 held_on: PDF-STAMP80-U6-noema-R4
 objective: 'Test round R4 PDF-FINAL100 v11 (accept_output false; R3 cascade-invalidated when PDF-STAMP80-U6-noema-R3 was invalidated): final-100 packet for unit-06 only after PDF-STAMP80-U6-noema-R4 DONE
   same side and re-pin to the Hadi-stamped PDF sha. Current pins stay on REG3 sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2 (plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf,
@@ -187,7 +187,8 @@ history:
 - '2026-12-17T09:46:01+00:00 ESCALATED->CLAIMABLE attempt 1: FINAL100U6-0444 engine fix: _chain_wait treats producer held_on naming live dep + re-pin note as chain wait (STAMP80-U6-noema-R4 shape), so HELD-on-STAMP80
   no longer escalates producer-held-twice'
 - 2026-12-17T09:46:22+00:00 CLAIMABLE->HELD waiting PDF-STAMP80-U6-noema-R4
-chain_strikes: 1
+- '2026-12-17T13:53:35+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U6-noema-R4'
+chain_strikes: 2
 attempt_history:
 - id: PDF-FINAL100-U6-noema-R4
   by: ''
