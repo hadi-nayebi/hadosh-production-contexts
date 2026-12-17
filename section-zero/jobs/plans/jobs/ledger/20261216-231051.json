@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-2308",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261216-2307-resp.md",
+   "hq/lane_wakeup/TestB/20261216-2307-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2307 accept",
+  "enqueued_at": 1797480591.3222742
+ },
+ {
+  "job_id": "TLDR-2304d",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 2304 asks: A-98 closed, A-119 added",
+  "enqueued_at": 1797480645.6434903
+ }
+]
