@@ -66,6 +66,13 @@
                                                            to the hostname of the provenance source_url
   provenance also: --track <media>                         provenance duration_s must match the measured
                                                            track duration (within 1 s, for integer rounding)
+  asset_checks.py counted-bind <instance.md> <provenance> --standards F --overlay-record R
+                                                           counted-overlay fills bound to minted instance truth:
+                                                           draft_brief only, exactly one entry, entry count_key =
+                                                           count_key fill, prompt_strike substrings of prompt_file
+                                                           (apostrophes safe: parsed from files, never shell-embedded),
+                                                           standards_sha fill = sha256(standards) = overlay record
+                                                           standard.file_sha256 = provenance mirror lines
   asset_checks.py --selftest                               planted good/bad cases
 Bounds come from the video's standards via mint-time tokens; a missing standard stops at mint.
 """
@@ -2128,6 +2135,122 @@ def selftest_adhoc_r9(t, d):
                [("result", 3)], no_failed=True)[0],
       "fix2-3: FAILED result beside STAMP refused (PDF-STAMP80 r8 edge)")
 
+def _fill_vals(path):
+    vals={}
+    for line in open(path, encoding="utf-8-sig"):
+        m=re.match(r"^([A-Za-z_][\w]*):\s*(.*?)\s*$", line)
+        if m and m.group(1) not in vals: vals[m.group(1)]=m.group(2)
+    return vals
+
+def _json_fill(raw):
+    raw=(raw or "").strip()
+    if len(raw)>=2 and raw[0] in "\"'":
+        try: raw=json.loads(raw) if raw[0]=='"' else raw[1:-1]
+        except Exception: pass
+        if isinstance(raw,(list,dict)): return raw
+        raw=str(raw).strip()
+    return json.loads(raw)
+
+def counted_bind(instance, provenance_file, standards, overlay_record):
+    # Noema PDF-PANEL-IMAGE r10 owner fix (watchdog0428): v10 checks read
+    # count_key/standards_file fills alone, so approved_panel+counted, a
+    # second counted entry, and an entry naming another element/key all
+    # sealed unchecked; prompt_strike JSON embedded in shell broke on an
+    # apostrophe; standards bytes were unpinned. Bind every counted claim
+    # to the minted instance front matter, parsed from files.
+    for f in (instance, provenance_file):
+        if not os.path.isfile(f): return False, f"missing {f}"
+    iv=_fill_vals(instance); pv=_fill_vals(provenance_file)
+    try: counted=_json_fill(iv.get("counted_overlays",""))
+    except Exception: return False, "counted_overlays fill is not parseable JSON"
+    if not isinstance(counted, list): return False, "counted_overlays fill is not a list"
+    try: pcounted=_json_fill(pv.get("counted_overlays",""))
+    except Exception: return False, "provenance counted_overlays line missing/unparseable"
+    if pcounted != counted: return False, "provenance counted_overlays != minted counted_overlays"
+    if not counted:
+        return True, "counted_overlays empty: no counted element claimed"
+    ref=(iv.get("ref_kind") or "").strip().strip("\"'")
+    if ref != "draft_brief":
+        return False, f"counted_overlays non-empty with ref_kind {ref or '(none)'}: counted draw is draft_brief only"
+    if len(counted) != 1:
+        return False, f"counted_overlays has {len(counted)} entries: exactly one counted element is drawn/recorded"
+    entry=counted[0]
+    if not isinstance(entry, dict) or not str(entry.get("element") or "").strip():
+        return False, "counted_overlays entry names no element"
+    count_key=(iv.get("count_key") or "").strip().strip("\"'")
+    if not count_key or entry.get("count_key") != count_key:
+        return False, f"counted entry count_key {entry.get('count_key')!r} != count_key fill {count_key!r}"
+    if (pv.get("count_key") or "").strip().strip("\"'") != count_key:
+        return False, "provenance count_key != minted count_key"
+    try: strike=_json_fill(iv.get("prompt_strike",""))
+    except Exception: return False, "prompt_strike fill is not parseable JSON"
+    if not isinstance(strike, list) or not strike or not all(isinstance(x,str) and x for x in strike):
+        return False, "prompt_strike fill is not a non-empty list of clauses"
+    try: pstrike=_json_fill(pv.get("prompt_strike",""))
+    except Exception: return False, "provenance prompt_strike line missing/unparseable"
+    if pstrike != strike: return False, "provenance prompt_strike != minted prompt_strike"
+    prompt_file=(iv.get("prompt_file") or "").strip().strip("\"'")
+    if not prompt_file or not os.path.isfile(prompt_file):
+        return False, f"prompt_file {prompt_file or '(none)'} missing"
+    prompt=open(prompt_file, encoding="utf-8-sig").read()
+    missing=[x for x in strike if x not in prompt]
+    if missing: return False, f"prompt_strike clause not a substring of prompt_file: {missing[0][:60]!r}"
+    pin=(iv.get("standards_sha") or "").strip().strip("\"'").lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", pin):
+        return False, "standards_sha fill missing/not a full sha256 (mint pin)"
+    if not standards or not os.path.isfile(standards):
+        return False, f"standards file {standards or '(none)'} missing"
+    real=hashlib.sha256(open(standards,"rb").read()).hexdigest()
+    if real != pin:
+        return False, f"standards bytes drifted from mint pin {pin[:12]} (now {real[:12]}): verdict would change"
+    if (pv.get("standards_sha") or "").strip().strip("\"'").lower() != pin:
+        return False, "provenance standards_sha != minted standards_sha"
+    if not overlay_record or not os.path.isfile(overlay_record):
+        return False, f"overlay record {overlay_record or '(none)'} missing"
+    try: rec=json.load(open(overlay_record))
+    except Exception: return False, "overlay record is not JSON"
+    if (rec.get("standard") or {}).get("file_sha256") != pin:
+        return False, "overlay record standard.file_sha256 != minted standards_sha"
+    if rec.get("element") != entry["element"]:
+        return False, f"overlay record element {rec.get('element')!r} != counted entry element {entry['element']!r}"
+    if (rec.get("standard") or {}).get("key") not in (None, count_key):
+        return False, "overlay record standard key != count_key"
+    return True, f"counted {entry['element']} bound: one entry, count_key {count_key}, strike substrings, standards pinned {pin[:12]}"
+
+def selftest_counted_bind(t, d):
+    std=os.path.join(d,"cb-std.json"); open(std,"w").write('{"rig_arrow_count":13}')
+    pin=hashlib.sha256(open(std,"rb").read()).hexdigest()
+    prompt=os.path.join(d,"cb-prompt.txt")
+    open(prompt,"w").write("draw 13 arrows from the homes' shared origin point, calm sky")
+    rec=os.path.join(d,"cb-rec.json")
+    json.dump({"element":"arrow","standard":{"file":std,"file_sha256":pin,"key":"rig_arrow_count"}},open(rec,"w"))
+    strike=["13 arrows from the homes' shared origin point"]
+    def case(name, ref="draft_brief", counted=None, count_key="rig_arrow_count",
+             strike_v=None, pin_v=None, prov_counted=None):
+        counted=[{"element":"arrow","count_key":"rig_arrow_count"}] if counted is None else counted
+        inst=os.path.join(d,f"cb-{name}.md"); prov=os.path.join(d,f"cb-{name}.prov")
+        open(inst,"w").write("---\nref_kind: %s\ncounted_overlays: %s\ncount_key: %s\n"
+            "prompt_strike: %s\nprompt_file: %s\nstandards_sha: %s\n---\n" % (
+            ref, json.dumps(counted), count_key, json.dumps(strike if strike_v is None else strike_v),
+            prompt, pin if pin_v is None else pin_v))
+        open(prov,"w").write("counted_overlays: %s\ncount_key: %s\nprompt_strike: %s\nstandards_sha: %s\n" % (
+            json.dumps(counted if prov_counted is None else prov_counted), count_key,
+            json.dumps(strike if strike_v is None else strike_v), pin if pin_v is None else pin_v))
+        return counted_bind(inst, prov, std, rec)[0]
+    t(case("honest"), "counted-bind honest counted route accepted (apostrophe strike, PANEL r10-4)")
+    t(case("empty", counted=[]), "counted-bind empty counted_overlays accepted")
+    t(not case("approved", ref="approved_panel"), "counted-bind approved_panel+counted refused (PANEL r10-1)")
+    t(not case("two", counted=[{"element":"arrow","count_key":"rig_arrow_count"},
+                               {"element":"boat","count_key":"rig_labels_early"}]),
+      "counted-bind second counted entry refused (PANEL r10-2)")
+    t(not case("banana", counted=[{"element":"banana","count_key":"rig_labels_early"}]),
+      "counted-bind entry element/key mismatch refused (PANEL r10-3)")
+    t(not case("strike", strike_v=["clause never in the prompt"]),
+      "counted-bind strike not substring refused (PANEL r10-4)")
+    t(not case("drift", pin_v="0"*64), "counted-bind standards drift from mint pin refused (PANEL r10-5)")
+    t(not case("mirror", prov_counted=[]), "counted-bind provenance mirror mismatch refused (PANEL r10)")
+
+
 def selftest():
     ok = 0; n = 0
     def t(cond, label):
@@ -2962,6 +3085,7 @@ def selftest():
         t(not note(_blnote, "I-1", ["asset", "result", "next"], **_blkw)[0],
           f"r10: note {label} refused (BL-LIGHT-CAMERA r10)")
     selftest_fixd(t, d)
+    selftest_counted_bind(t, d)
     selftest_adhoc_r9(t, d)
     # Ravi AUD-VOICE-TAKE r4: repeated --numeric / --pattern flags must all apply
     rv = os.path.join(d, "take.rec")
@@ -3017,6 +3141,8 @@ def main(a):
     elif cmd == "prompt-derived":
         r = prompt_derived(f, arg(a, "--stable", str), arg(a, "--content-words", str),
                            arg(a, "--stable-sha", str))
+    elif cmd == "counted-bind":
+        r = counted_bind(f, a[2], arg(a, "--standards", str), arg(a, "--overlay-record", str))
     elif cmd == "record-sha": r = record_sha(f, a[2], a[3])
     elif cmd == "ssim": r = ssim(f, a[2], arg(a, "--at") or 0.0, arg(a, "--min"))
     elif cmd == "motion": r = motion(f, arg(a, "--samples", int) or 8, arg(a, "--min-diff") or 2.0)
