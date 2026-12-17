@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U8T-ravi-R7
 type_version: 7
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'ASSET-ADOPT v7 test round R7 (ravi): adopt unit-08 storyboard PDF plans/context/units/unit-08/unit-08-storyboard-v2.pdf into per-side test registry plans/context/assets/registry-test-ravi.json
   as ADOPT-U8-STORYBOARD-V2-PDF; evidence plans/context/units/unit-08/REF.md cites asset_path in full (A-52 fix, PDF in git); new input after U7 R6; same input/version both sides; test entries never merge
@@ -130,8 +130,8 @@ claimed_at: '2026-12-17T02:47:32+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T02:49:27+00:00'
+own_minutes: 1.9
 attempts: 0
 plan_row: ADOPT-U8-STORYBOARD-V2-PDF
 medium: pdf
@@ -155,7 +155,20 @@ history:
 - 2026-12-17T02:46:51+00:00 PLANNED->PENDING minted
 - 2026-12-17T02:47:10+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T02:47:32+00:00 CLAIMABLE->CLAIMED by TestB-2146
+- 2026-12-17T02:49:27+00:00 CLAIMED->RUNNING
+- 2026-12-17T02:49:27+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-ravi.json
+- 2026-12-17T02:50:57+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 kill_at: '2026-12-17T02:57:32+00:00'
+seal_output: plans/context/assets/registry-test-ravi.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 3/3 as reported, sealed SUBMITTED
+  at: '2026-12-17T02:50:57+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-17T02:50:57+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

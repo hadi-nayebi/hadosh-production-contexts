@@ -1,0 +1,23 @@
+[
+ {
+  "job_id": "TLDR-B2146",
+  "author": "ravi",
+  "files": [
+   "context/assets/registry-test-ravi.json",
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/ASSET-ADOPT-U8T-ravi-R7-submit.md",
+   "hq/lane_tldr/TestB/20261216-2146.md",
+   "hq/lane_tldr/TestB/20261216-2146.session.log",
+   "job_instances/ASSET-ADOPT-U8T-ravi-R7.md"
+  ],
+  "deletes": [],
+  "lines_added": 102,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2146 ASSET-ADOPT-U8T-ravi-R7 submitted",
+  "enqueued_at": 1797475815.6659634
+ }
+]

@@ -1,0 +1,33 @@
+session_id: sz-testb-20261216-2146-1797475614
+21:46:54 step 1 RUN git fetch + read OPS-LANE-TLDR
+21:46:55 step 1 EXIT 0 fetch+type located
+21:47:04 step 2 RUN read plans AGENTS + job_types AGENTS + previous TLDR/resp list
+21:47:04 step 2 EXIT 0 house rules + prev list read
+21:47:08 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+21:47:09 step 3 EXIT 0 asks/lens read
+21:47:16 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2146 --side ravi --claim
+21:47:33 step 4 EXIT 0 lane_wake claim (see wake file)
+21:47:41 step 5 RUN read history 6 files + instance + evidence + registry head
+21:47:41 step 5 EXIT 0 history/instance/evidence read
+21:47:53 step 6 RUN extract instance fills + deliverable checks + source shas
+21:47:53 step 6 EXIT 0 fills extracted
+21:48:06 step 7 RUN verify git blob shas + pdf pages + prior entry shape
+21:48:15 step 7 EXIT 0 blob shas computed
+21:48:22 step 8 RUN asset_checks pdf-pages + prior submit note
+21:48:23 step 8 EXIT 0 pages+note shape
+21:48:36 step 9 RUN append registry entry + write submit note (DECIDE prior_use from REF recount, not approved)
+21:48:36 step 9 EXIT 0 entry appended once + note written
+21:48:50 step 10 RUN deliverable checks verbatim from instance fm
+21:48:52 step 10 EXIT 0 checks run (codes above)
+21:49:06 step 11 RUN diff_scope with BEFORE_DIR=scratch before-registry AFTER_DIR=.
+21:49:06 step 11 EXIT 0 diff_scope with recorded before
+21:49:13 step 12 RUN jobs.py --help to find seal verb
+21:49:13 step 12 EXIT 0 help read
+21:49:18 step 13 RUN jobs.py seal --help then seal ASSET-ADOPT-U8T-ravi-R7
+21:49:19 step 13 EXIT 0 seal help
+21:49:27 step 14 RUN jobs.py seal ASSET-ADOPT-U8T-ravi-R7 --output registry-test-ravi.json
+21:49:27 step 14 EXIT 0 sealed
+21:50:14 step 15 RUN write TLDR 20261216-2146.md
+21:50:14 step 15 EXIT 0 TLDR written
+21:50:14 step 16 RUN jobcommit TLDR-B2146 bundle
+21:50:15 step 16 EXIT 0 jobcommit queued TLDR-B2146

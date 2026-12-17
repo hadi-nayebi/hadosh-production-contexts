@@ -146,6 +146,27 @@
     "pages": 17,
     "bytes": 10486349
    }
+  },
+  {
+   "id": "ADOPT-U8-STORYBOARD-V2-PDF",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "pdf",
+   "role": "storyboard-pdf",
+   "unit": "unit-08",
+   "pdf_sha": "94ccdef73c77ae06e48745c0378d913886b6736c032296f4027f0d77313f181a",
+   "asset_path": "plans/context/units/unit-08/unit-08-storyboard-v2.pdf",
+   "asset_sha256": "94ccdef73c77ae06e48745c0378d913886b6736c032296f4027f0d77313f181a",
+   "evidence_path": "plans/context/units/unit-08/REF.md",
+   "evidence_sha": "eb86e166be8126cb7ab3768fee4debd9fb4494cc423c96b6c1eaa4cb25e2d3c3",
+   "provenance": {
+    "adopted_from": "plans/context/units/unit-08/REF.md",
+    "prior_use": "Unit 8 storyboard v2 recount 90/90 cells ok per REF 2026-12-14; not approved, plan_ready=no"
+   },
+   "measured": {
+    "pages": 10,
+    "bytes": 6029425
+   }
   }
  ]
 }
