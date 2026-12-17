@@ -168,6 +168,12 @@ critique:
   verdict: flagged
   note: 'pass3: audit clean except local-sync C1 (sources verified in fresh tree); pins/objective v12 round 8 aligned, pair same input_sha 796a2f15; FLAG chain_makers=[Production-2359] omits Context-0158 (PDF-ASSEMBLE-U11-ravi-REG4) and registry producers with empty maker_run - the exact blind-check exit 1 that BLOCKED the noema pair copy; lead fixes chain_makers/registry both copies and reactivates with change before either side claims; a clean pass here would flip this copy CLAIMABLE into a known block'
   side: noema
+- pass: 4
+  by: Forward
+  at: '2026-12-17T15:43:34+00:00'
+  verdict: flagged
+  note: 'pass4: mint_critique audit p4 clean after fetching remote-present unit-11.pdf (local sync gap); all six pins sha256 match (pdf 65eb160e, transcript 8a4e10fe, standards cd3798bd, segments f24e72e1, panel_map 87774864, record 0b61d85b); type v12 current, pair same input_sha 796a2f15, objective distinct; FLAG blind check verbatim exit 1: chain_makers [Production-2359, Context-0158] omits registry maker Execute-0346 (PDF-ASSEMBLE-U11-noema-REG4 DONE) and a registry producer has empty claimed_by/maker_run (PDF-ASSEMBLE-U11-ravi-PROD HELD) — same block that sealed noema pair BLOCKED; lead fixes chain_makers/registry both copies and reactivates with change before either side claims; clean pass would flip PENDING toward CLAIMABLE into known blind refusal'
+  side: noema
 minted_by: ravi
 history:
 - 2026-12-17T07:29:31+00:00 PLANNED->PENDING minted

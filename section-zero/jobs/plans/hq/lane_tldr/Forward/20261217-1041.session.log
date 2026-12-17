@@ -1,0 +1,11 @@
+session_id: fwd1041-5e2c4e96e80244f4a6351fee2fd95bc1
+RUN sync diff-first muse/sz-jobs head 51f1ad49962eba67079bdf019dbcde3664088bef fetch 130 fetch_gate exit 0 sync-set EXTRA all present
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 OPS-LANE-WAKEUP v15 lanes.noema.yaml Forward builder max_claimed 1; prev 20261217-0333 + resp present
+RUN lane_wake.py --lane Forward --worker Forward-1041 --side noema --claim exit 5 critique offered, nothing claimable, resp-debt debt=11 oldest 20261216-1054
+RUN mint_critique.py audit --ids PDF-FRESH-CHECK-U11-ravi-R8 exit 0 p4 C1 source missing locally (pdf binary excluded from sync)
+DECIDE fetch unit-11.pdf blob from head tree (1 targeted fetch), sha256 all six pins match
+RUN mint_critique audit again exit 0 p4 clean
+RUN pdf_fresh_check.py blind verbatim exit 1 chain_makers omits Execute-0346, claimed_by/maker_run empty
+DECIDE verdict flagged, not clean: clean would flip PENDING toward CLAIMABLE into known blind refusal (noema pair already BLOCKED same cause)
+RUN jobs.py critique PDF-FRESH-CHECK-U11-ravi-R8 --pass 4 --by Forward --side noema --verdict flagged exit 0 ENG-critique-15433444
+SKIP minting (lane never mints, stars before backlog); SKIP side:ravi pick (critique only, no claim)
