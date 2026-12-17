@@ -12,7 +12,7 @@ This checker is the consumer-side bind: pipeline.py --check runs it,
 so quoting state from a tree whose sync set is blind to _workclaims
 refuses and names the missing sync entry. On a seeing tree it also
 refuses malformed locks (bad JSON, slug != filename, missing stream,
-unparseable/future 'at', non-positive ttl) -- a lock the gate cannot
+unparseable/future 'at', non-positive/non-finite/bool ttl) -- a lock the gate cannot
 parse is a claim nobody can honour. Expired locks pass but are named
 (takeover state is legal; silent accumulation is not).
 
@@ -20,6 +20,7 @@ Exit 0 pass, 1 refuse (named), 2 usage.
 """
 import datetime as dt
 import json
+import math
 import os
 import sys
 
@@ -53,7 +54,12 @@ def verdict(plans, now=None):
             at = dt.datetime.fromisoformat(str(lock["at"]).replace("Z", "+00:00"))
             if at.tzinfo is None:
                 at = at.replace(tzinfo=dt.timezone.utc)
-            ttl = float(lock.get("ttl_min") or 30)
+            ttl_raw = lock.get("ttl_min", 30)
+            if isinstance(ttl_raw, bool):
+                raise ValueError("ttl_min bool")
+            ttl = float(ttl_raw)
+            if not math.isfinite(ttl):
+                raise ValueError("ttl_min non-finite")
         except Exception:
             errs.append(f"{n}: unparseable lock (need JSON slug/stream/at/ttl_min)")
             continue
@@ -112,6 +118,16 @@ def selftest():
         d = os.path.join(td, CLAIMS); os.makedirs(d)
         open(os.path.join(d, "a.lock"), "w").write(good + "\n" + old + "\n")
         cases.append(("appended named", "appended lock" in verdict(td, now=now)[1]))
+    # planted objquest109: ttl 0/NaN/Infinity read live forever via
+    # `float(lock.get("ttl_min") or 30)` (0/empty fell back to 30,
+    # NaN/Infinity never age past ttl); bool ttl silently became 1.
+    for label, ttl in (("zero", 0), ("nan", float("nan")),
+                       ("inf", float("inf")), ("true", True),
+                       ("empty", "")):
+        body = json.dumps({"slug": "a", "stream": "s1",
+                           "at": "2026-12-16T23:45:00+00:00",
+                           "ttl_min": ttl})
+        cases.append((f"ttl {label} refuse", run({"a.lock": body}) == 1))
     bad = [n for n, ok in cases if not ok]
     print(f"workclaim_check selftest {len(cases) - len(bad)}/{len(cases)}"
           + (f" FAIL {bad}" if bad else " PASS"))
