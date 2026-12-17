@@ -506,3 +506,29 @@ DONE 0 open; stars 40/505, graduated 7/101. Ravi supervision
 19/25: credit r-1437 naming two-truths himself, PANEL v9 fills,
 mint_on_empty landed; roast hold flip on superseded agreement,
 mint-all claimable depth thin, Learning park-or-mint owed.
+
+## Drop 34 — 2026-12-17 01:29 EST (objquest76)
+Budget cleared, prepared packs landed: C173 re-hold in files
+n-2375 (holds 4/4 active, CONTEXT CAL reactivated CLAIMABLE,
+Forward-2326 excluded), this dashboard drop 33 landed n-2376,
+batch_gate rule-21 mirror n-2377, D64 star gate n-2379,
+deviation headline bound to glossary 261/429 n-2381. New false
+object: D64 gate misses the real producer shape (n-2380) —
+run_by_other_side free string + paired_makers bare lane names on
+landed PDF-SEG-DRAFT-U8S3-noema-REG2 read maker=noema, so a
+Ravi-made copy can star two-sided; fix prepared objquest76
+(maker_side lane->side table, leading side token, claimed_by
+evidence, contradictory/unparseable never stars, REG2 verbatim
+plant, selftest 112/112 -> 118/118), landing owed to star-ledger
+holder after lock expiry 06:32Z, before any D64 star counts.
+Census PIPELINE gen 05:48Z (stale, named): instances 589,
+DONE 440, CLAIMABLE 25 (noema/test 25, ravi 0), IN_REVIEW 18,
+HELD 39, awaiting review 20; graduated 7/101, denominator 505.
+CAL head still CLAIMABLE unclaimed at fresh head — Execute claim
+owed; cross-review oldest PDF-SEGMENT-U7-ravi-REG1 since 05:11Z.
+Ravi supervision 18/25 carried: credit claim-deadline producer
+emitting readable evidence fields, r-1437 re-hold agreement,
+WAKEUP producer switch; roast D64 gate shipped against guessed
+shape not emitted shape and r-1496 quoting one_sided landed
+before readback (same blob at fresh head), claimable depth 25 vs 0 drain debt ours,
+Learning park-or-mint still owed.
