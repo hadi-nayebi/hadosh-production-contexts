@@ -1,0 +1,157 @@
+{
+ "transcript_sha": "b7665d70ee2bad3d31558c253ffbe3f121569a40",
+ "unit": "unit-07",
+ "segments": [
+  {
+   "id": "S1",
+   "beats": [
+    "B066",
+    "B067"
+   ],
+   "panels": [
+    {
+     "id": "P1",
+     "beats": [
+      "B066"
+     ]
+    },
+    {
+     "id": "P2",
+     "beats": [
+      "B067"
+     ]
+    }
+   ],
+   "consolidations": []
+  },
+  {
+   "id": "S2",
+   "beats": [
+    "B068",
+    "B068.1"
+   ],
+   "panels": [
+    {
+     "id": "P3",
+     "beats": [
+      "B068"
+     ]
+    },
+    {
+     "id": "P4",
+     "beats": [
+      "B068.1"
+     ]
+    }
+   ],
+   "consolidations": [],
+   "boundary_reason": {
+    "criterion": "argument",
+    "beat": "B068",
+    "why": "third number material rises: homes split and regroup by what they are built from"
+   }
+  },
+  {
+   "id": "S3",
+   "beats": [
+    "B071",
+    "B076"
+   ],
+   "panels": [
+    {
+     "id": "P5",
+     "beats": [
+      "B071"
+     ]
+    },
+    {
+     "id": "P6",
+     "beats": [
+      "B076"
+     ]
+    }
+   ],
+   "consolidations": [],
+   "boundary_reason": {
+    "criterion": "place",
+    "beat": "B071",
+    "why": "camera pulls back from house local space: arrows converge to shared house direction, material steps remain"
+   }
+  },
+  {
+   "id": "S4",
+   "beats": [
+    "B073",
+    "B075.1",
+    "B072"
+   ],
+   "panels": [
+    {
+     "id": "P7",
+     "beats": [
+      "B073"
+     ]
+    },
+    {
+     "id": "P8",
+     "beats": [
+      "B075.1"
+     ]
+    },
+    {
+     "id": "P9",
+     "beats": [
+      "B072"
+     ]
+    }
+   ],
+   "consolidations": [],
+   "boundary_reason": {
+    "criterion": "argument",
+    "beat": "B073",
+    "why": "boat map steps mirror house: smaller directions sort kinds inside one category, both trace to one origin"
+   }
+  },
+  {
+   "id": "S5",
+   "beats": [
+    "B078",
+    "B081",
+    "B082",
+    "B079"
+   ],
+   "panels": [
+    {
+     "id": "P10",
+     "beats": [
+      "B078"
+     ]
+    },
+    {
+     "id": "P11",
+     "beats": [
+      "B081"
+     ]
+    },
+    {
+     "id": "P12",
+     "beats": [
+      "B082"
+     ]
+    },
+    {
+     "id": "P13",
+     "beats": [
+      "B079"
+     ]
+    }
+   ],
+   "consolidations": [],
+   "boundary_reason": {
+    "criterion": "argument",
+    "beat": "B078",
+    "why": "size age speed join and directions regroup into families, together making concept space with room for more"
+   }
+  }
+ ]
+}

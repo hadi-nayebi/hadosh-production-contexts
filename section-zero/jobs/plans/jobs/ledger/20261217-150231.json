@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "ENG-seal-15021601",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEGMENT-U7-pool-PROD.files/submit.md",
+   "job_instances/PDF-SEGMENT-U7-pool-PROD.md",
+   "job_instances/PDF-SEGMENT-U7-pool-PROD/segments.json"
+  ],
+  "deletes": [],
+  "lines_added": 169,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEGMENT-U7-pool-PROD, segments.j, submit",
+  "enqueued_at": 1797537737.0829954
+ },
+ {
+  "job_id": "SYNC-MERGE-1502",
+  "author": "ravi",
+  "files": [
+   "job_instances/UNIT-PDF-U7-noema-R2.md",
+   "job_instances/UNIT-PDF-U7-ravi-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ }
+]
