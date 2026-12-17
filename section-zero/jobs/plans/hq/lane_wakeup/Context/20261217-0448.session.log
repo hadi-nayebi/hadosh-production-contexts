@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261217-0448-fda6d66b
+04:48:41 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo); asks.py seen/open --job sz-ctx-lane-tldr; read prev TLDR 0443 (resp missing)
+04:48:45 step 1 EXIT 0 fetch/asks done, open asks saved scratch
+04:48:50 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0448 --side ravi --claim
+04:49:43 step 2 EXIT 0 pick output saved scratch
+04:49:55 step 3 RUN read instance+brief+prompt+6 history files; sha256 sources
+04:49:55 step 3 EXIT 0 instance brief prompt history read
+04:50:30 step 4 RUN media.image_gen prompt verbatim P9.prompt.txt lines2+ 1920x1080
+DECIDE generate verbatim; brief: centre boat+house existing arrows, exactly three new arrows size/age/speed, no marks; count new arrows, direction rising/joining
+04:51:08 step 4 EXIT 0 generated attempt1, looked: centre boat+house, 3 big new arrows blue size/ghost hull orange age/ageing wall red speed/wake + thin existing arrows, no text/split
+04:51:08 step 5 RUN convert webp to plate png, copy image, empty mask, provenance, submit, 5 checks
+04:51:22 step 5 EXIT 0 checks run see scratch
+04:51:27 step 6 RUN jobs.py seal --no-commit PDF-PANEL-IMAGE-U7S4P9-ravi-REG3
+04:51:32 step 6 EXIT 0 sealed no-commit (A-237 pattern)
+04:51:37 step 7 RUN asks.py lens --next; collect open ids
+04:51:37 step 7 EXIT 0 lens+asks collected
+04:52:04 step 8 RUN write TLDR 0448 + jobcommit TLDR-0448
+04:52:18 step 8 EXIT 0 TLDR written, committing via jobcommit TLDR-0448

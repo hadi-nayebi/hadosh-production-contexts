@@ -1,0 +1,18 @@
+session_id: prod0451-511b45f4
+04:52:03 step 1 RUN git fetch fresh muse/sz-jobs + read prev wakeup 0447 + resp
+04:52:06 step 1 EXIT 0 prev pair present, fetch attempted
+04:52:12 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0451 --side ravi --run-kind production --claim
+04:52:58 step 2 EXIT 5 nothing pickable, critique job offered in scratch/prod0451-claim.txt
+04:53:28 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U2-noema-CAL8
+04:53:28 step 3 EXIT 0 audit done (see output)
+04:53:35 step 4 RUN read instance PDF-LEGIBILITY-U2-noema-CAL8 + pair listing
+04:53:35 step 4 EXIT 0 read
+04:54:01 step 5 RUN jobs.py critique PDF-LEGIBILITY-U2-noema-CAL8 pass2 clean
+04:54:01 DECIDE verdict clean: same anchor pin both sides, v16 current, held_on empty, priority 5, PDF calibration
+04:54:04 step 5 EXIT 0 critique recorded
+04:54:12 step 6 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+04:54:12 step 6 EXIT 0 asks captured
+04:54:40 step 7 RUN write TLDR 20261217-0451.md + append asks
+04:54:40 step 7 EXIT 0 TLDR written
+04:54:45 step 8 RUN jobcommit TLDR-P0451 TLDR+session log
+04:54:55 step 8 EXIT 0 jobcommit queued TLDR-P0451

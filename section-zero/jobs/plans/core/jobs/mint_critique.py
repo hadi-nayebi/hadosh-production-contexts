@@ -434,6 +434,19 @@ def audit(iid, fm, cache, tv):
     cur = tv.get(t)
     if cur and v and v < cur and fm.get("run_kind") == "test" and lc in ("HELD", "CLAIMABLE", "PENDING"):
         f.append(("C9", f"pinned v{v} < current v{cur}", "invalidate superseded round"))
+    # C12 embedded snapshot skew (A-282, LEGIBILITY U2 CAL7 REJECTED 08:42Z;
+    # A-215/A-222/A-242/A-243/A-245 same fault): clone fills carried the
+    # template's embedded `version:` (13) into a mint whose type_version pin
+    # was current (16); C9 compared only the pin, so audit passed clean and
+    # cross-review rejected the skew after the run. Embedded version must
+    # equal the type_version pin on every open test round.
+    try:
+        ev = int(fm.get("version") or 0)
+    except Exception:
+        ev = 0
+    if ev and v and ev != v and fm.get("run_kind") == "test" and lc in OPEN:
+        f.append(("C12", f"embedded version {ev} != type_version {v}",
+                  "invalidate; remint so embedded snapshot matches pin (A-282)"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -529,6 +542,15 @@ def selftest():
                              "type_version": 12, "objective": "x" * 50, "caption_font": V44_FONT}, {}, tv)
     chk("C5 empty held_on", any(c == "C5" for c, *_ in a))
     chk("C9 superseded", any(c == "C9" for c, *_ in a))
+    # A-282 plants: embedded snapshot skew flagged, matched snapshot clean
+    a = audit("L-ravi-CAL8", {"type_id": "PDF-LEGIBILITY", "lifecycle": "PENDING", "run_kind": "test",
+                              "version": 13, "type_version": 16, "objective": "x" * 50},
+              {}, {"PDF-LEGIBILITY": 16})
+    chk("C12 embedded v13 vs pin v16 flagged", any(c == "C12" for c, *_ in a))
+    a = audit("L-ravi-CAL8", {"type_id": "PDF-LEGIBILITY", "lifecycle": "PENDING", "run_kind": "test",
+                              "version": 16, "type_version": 16, "objective": "x" * 50},
+              {}, {"PDF-LEGIBILITY": 16})
+    chk("C12 embedded v16 = pin clean", not any(c == "C12" for c, *_ in a))
     a = audit("Z-ravi-R1", {"type_id": "ASSET-ADOPT", "lifecycle": "CLAIMABLE", "run_kind": "test", "objective": "x" * 50}, {}, {})
     chk("C8 asset in focus", any(c == "C8" for c, *_ in a))
     _SEG_OVERRIDE.update({"S-a": {"S1": {"panels": ["P1"]}, "S3": {"panels": ["P6", "P7"]}},

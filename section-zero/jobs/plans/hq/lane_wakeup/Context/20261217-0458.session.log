@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261217-0458-241bd3d1
+04:58:30 step 1 RUN git fetch + asks seen/open/lens
+04:58:34 step 1 EXIT 0 fetch+asks done, open asks saved scratch
+04:58:41 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0458 --side ravi --claim
+04:59:15 step 2 EXIT 0 pick output saved scratch
+04:59:23 step 3 RUN grep critique precedent in Context TLDRs
+04:59:24 step 3 EXIT 0 precedent checked
+04:59:36 DECIDE step2 lane_wake exit was 5 (log EXIT line captured cat); critique job offered, checking precedent before running it
+04:59:36 step 4 RUN grep -rl picked CRITIQUE lane_wakeup
+04:59:39 step 4 EXIT 0 precedent search done
+04:59:47 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEGMENT-U12-noema-REG7
+04:59:48 step 5 EXIT 0 audit done
+04:59:54 step 6 RUN read PDF-SEGMENT-U12-noema-REG7 + ravi partner front matter
+04:59:54 step 6 EXIT 0 instance read
+05:00:03 step 7 RUN grep instance fields noema REG7
+05:00:03 step 7 EXIT 0 fields read
+05:00:19 step 8 RUN jobs.py critique PDF-SEGMENT-U12-noema-REG7 pass3 flagged
+05:00:28 step 8 EXIT 0 critique recorded flagged A-275 repeat
+05:00:37 step 9 RUN grep CRITIQUE picked precedent all lanes
+05:00:39 step 9 EXIT 0 precedent search done
+05:01:16 step 10 RUN write TLDR 20261217-0458.md with open asks appended
+05:01:16 step 10 EXIT 0 TLDR written
+05:01:22 step 11 RUN jobcommit TLDR-0458 TLDR+session log
+05:01:26 step 11 EXIT 0 jobcommit queued TLDR-0458

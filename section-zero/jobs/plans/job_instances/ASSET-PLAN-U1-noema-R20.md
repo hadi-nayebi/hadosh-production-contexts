@@ -159,6 +159,13 @@ history:
 - 2026-12-16T20:55:06+00:00 PLANNED->PENDING minted
 - 2026-12-16T20:55:28+00:00 PENDING->CLAIMABLE inputs ready
 kill_at: ''
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T10:01:05+00:00'
+  verdict: flagged
+  note: audit HELD p0 C9 pinned v20<current v21; ravi pair DONE same input (diff only side-named paths/objective/lifecycle), pdf/registry/transcript pins match actual, standards pin 903f9070 vs actual 51d0bd76; held_on exact graduated 5/5 release only both-lead re-open, priority 5, asset-layer not PDF focus; exclude intentionally HELD graduated rounds from critique queue (A-278 class, U3 R13) or invalidate, remint at v21 only on re-open
+  side: ravi
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

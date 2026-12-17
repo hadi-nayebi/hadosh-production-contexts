@@ -37,8 +37,8 @@ estimated_minutes: 10
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: non-maker
-review_method: 'PDF-FRESH-CHECK on the new sha by a different worker who sees neither the previous score, the target, nor RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2-ravi-r4.md; the
-  lead compares fresh scores afterwards (the honest rise). Rendered-diff magnitude/coverage and the unstamped cap are proved by pdf_raise10_check score; panels without a visual are judged by that fresh
+review_method: 'PDF-FRESH-CHECK on the new sha by a different worker who sees neither the previous score, the target, nor RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2-ravi-r4.md;
+  the lead compares fresh scores afterwards (the honest rise). Rendered-diff magnitude/coverage and the unstamped cap are proved by pdf_raise10_check score; panels without a visual are judged by that fresh
   check (reviewer-only). Change-line text meaning and build-log command arguments are reviewer-only residuals: the log is self-reported (exact command/new_pdf_sha shape and sha binding proved, arguments
   not proved), and gibberish change text is judged by the fresh check/reviewer. Reader pinning: the reviewer runs pdf_raise10_check.py readers on the reader scripts this chain feeds (pdf_fresh_check.py,
   pdf_checks.py, stamp_check.py, composite_check.py); known globbing readers pdfscore.py and pdf_fresh_check.py are bound to plan job H-PDF-READER-PIN and are not this instance''s defect.'
@@ -98,7 +98,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U6-ravi-R4
 type_version: 9
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R4 PDF-RAISE10 v9 (accept_output false; R3 invalidated: legibility gate pinned git-blob sha vs checklist sha256, noema side pinned HELD PDF-LEGIBILITY-U6-noema-R10, placeholder build_entry,
   empty chain_makers, neighbours only inside changes check): raise unit-06 PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf (sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2,
@@ -178,13 +178,16 @@ critique:
   by: RAISE10U6-0414
   at: '2026-12-17T09:16:51+00:00'
   verdict: clean
-  note: 'pass1 Ravi: mint_critique audit 0 findings, mint_input_gate OK, same input_sha e2935cee both sides, legibility gate check verbatim exit 0 (sha256 pin, DONE ravi R10 10/10 pass), maker check simulated-claim PASS (chain [TestB-0104], producer identity maker_run-or-claimed_by fix selftest 99/99), build_entry S9 allowlisted, neighbours+checklist+note+build script pinned in source, video_json absent named in objective with STANDARDS substitute, accept_output false; pass 2 owed Noema lanes'
+  note: 'pass1 Ravi: mint_critique audit 0 findings, mint_input_gate OK, same input_sha e2935cee both sides, legibility gate check verbatim exit 0 (sha256 pin, DONE ravi R10 10/10 pass), maker check simulated-claim
+    PASS (chain [TestB-0104], producer identity maker_run-or-claimed_by fix selftest 99/99), build_entry S9 allowlisted, neighbours+checklist+note+build script pinned in source, video_json absent named
+    in objective with STANDARDS substitute, accept_output false; pass 2 owed Noema lanes'
   side: ravi
 - pass: 2
   by: noema-queueR387
   at: '2026-12-17T09:37:26+00:00'
   verdict: clean
-  note: 'pass2 noema queueR387: 9/9 source blob pins match fresh tree a5395112 (source PDF, consolidation, Hadi feedback, STANDARDS 51d0bd76, neighbours unit-05/unit-07, LEGIBILITY-U6-ravi-R10 checklist+submit note, build_entry), pair noema R4 exists same input_sha e2935cee, v9=type_version, chain_makers [TestB-0104], legibility bound DONE ravi R10 sha256 430976d4, held_on empty, accept_output false. Clean.'
+  note: 'pass2 noema queueR387: 9/9 source blob pins match fresh tree a5395112 (source PDF, consolidation, Hadi feedback, STANDARDS 51d0bd76, neighbours unit-05/unit-07, LEGIBILITY-U6-ravi-R10 checklist+submit
+    note, build_entry), pair noema R4 exists same input_sha e2935cee, v9=type_version, chain_makers [TestB-0104], legibility bound DONE ravi R10 sha256 430976d4, held_on empty, accept_output false. Clean.'
   side: noema
 - pass: 3
   by: noema-watchdog0453
@@ -193,9 +196,12 @@ critique:
   note: 'pass3 Noema: same shared-target flag applied to ravi copy (pass2 clean missed it); fixed side-named ravi-r4 raise report + build log, pair shared target/may_create empty, input_sha unchanged'
   side: noema
   fixes:
-  - side-named shared RAISE10 raise report + build log per copy (was same unit-dir path both sides, second run overwrote first evidence); all 8 references per copy rebound, target_files/may_create/checks consistent
+  - side-named shared RAISE10 raise report + build log per copy (was same unit-dir path both sides, second run overwrote first evidence); all 8 references per copy rebound, target_files/may_create/checks
+    consistent
 history:
 - 2026-12-17T09:10:50+00:00 PLANNED->PENDING minted
+- 2026-12-17T10:02:00+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

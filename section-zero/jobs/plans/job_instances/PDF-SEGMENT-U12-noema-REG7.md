@@ -163,6 +163,12 @@ critique:
   verdict: flagged
   note: 'audit p1; pins 3/3 match git blob both copies, embedded v16=type_version16, same input_sha 628fd89e both sides; pass1 Production flag unfixed: objective both copies says REGRESSION round REG5 and unit-12 never segmented, stale on REG7 ids, REG5 pair INVALIDATED same input_sha, distinct-objective claim false; fix objective round/distinctness both copies before claimable (A-250 family: audit must compare objective round label vs instance id)'
   side: ravi
+- pass: 3
+  by: Context
+  at: '2026-12-17T10:00:20+00:00'
+  verdict: flagged
+  note: audit clean p2 PENDING; objective label REG5 != instance REG7 both copies, repeats A-275; sources unit-12 compartment+transcript pinned, same input both sides, held_on empty, priority 11, type v16 current; flag left for mint owner, no engine fix for objective text
+  side: ravi
 history:
 - 2026-12-17T08:04:49+00:00 PLANNED->PENDING minted
 ---

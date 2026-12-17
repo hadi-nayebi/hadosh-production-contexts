@@ -1616,3 +1616,10 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T10:01:17Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T10:01:38Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T10:01:39Z"}
+{"ev": "add", "id": "A-288", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "mint_critique.audit pair target_files/may_create overlap check with planted shared-target pair (n-2436 RAISE10 class)", "evidence": "n-2436: audit C3 compares inputs never pair targets; RAISE10 U6 R4 shared report+log fixed both copies, verified disjoint sprint 0459", "concept": "C430", "ts": "2026-12-17T10:02:28Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T10:02:43Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T10:02:43Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T10:02:50Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T10:02:51Z"}
+{"ev": "add", "id": "A-289", "job": "sz-manifesto-hourly", "kind": "NOEMA", "resp": "truth", "what": "PDF-ASSEMBLE front matter graduated_version 12 != star-ledger graduated version 13: owner syncs one side so check_types returns 0 defects and production version gate stops starving ASSEMBLE PROD", "evidence": "manifesto 05:00 worker B: check_types exit1 sole defect pdf/PDF-ASSEMBLE.md graduated_version 12 != 13, W-LAYER 68; PIPELINE 04:53 ASSEMBLE PROD HELD type_version 13 vs graduated 12", "concept": "C121", "ts": "2026-12-17T10:04:23Z"}
+{"ev": "add", "id": "A-290", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "truth", "what": "FRESH-CHECK-U6 has no live instance: R10 pair invalidated 04:55, R11 pair minted ~05:00 already invalidated by 05:03; diagnose mint/invalidate churn and mint one stable pair on current U6 pdf sha", "evidence": "manifesto 05:00 worker A recount 05:03 EST: FRESH-CHECK-U6 R10+R11 both pairs INVALIDATED, zero live; U6 stamp packet blocked", "concept": "C319", "ts": "2026-12-17T10:04:23Z"}

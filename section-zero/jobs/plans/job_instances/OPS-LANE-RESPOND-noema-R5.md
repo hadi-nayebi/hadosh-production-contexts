@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R5
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R5 OPS-LANE-RESPOND v15 (accept_output false): respond to the Execute wakeup report produced by OPS-LANE-WAKEUP-noema-R1; response judged against git. That v14 wakeup report is delivered
   in git (real lane wake, never responded at v15: R1 responses were invalidated at the v15 bump), so the round is runnable now; a different input from R3 (which answers the R2 wake). W3 reservoir (Hadi
@@ -131,17 +131,21 @@ critique:
   by: W3
   at: '2026-12-17T07:57:53+00:00'
   verdict: clean
-  note: 'W3 pass 1: v15 pinned; input = real delivered v14 wakeup report (ravi: Context TEST-OPS-LANE-WAKEUP-ravi-R1.md, noema: Execute TEST-OPS-LANE-WAKEUP-noema-R1.md), both files exist in tree; distinct from R3/R4 (which answer the R2 wakes); ravi copy readiness-HELD exactly on OPS-LANE-WAKEUP-ravi-R1 (IN_REVIEW, releases when its cross-review stamps DONE); accept_output false'
+  note: 'W3 pass 1: v15 pinned; input = real delivered v14 wakeup report (ravi: Context TEST-OPS-LANE-WAKEUP-ravi-R1.md, noema: Execute TEST-OPS-LANE-WAKEUP-noema-R1.md), both files exist in tree; distinct
+    from R3/R4 (which answer the R2 wakes); ravi copy readiness-HELD exactly on OPS-LANE-WAKEUP-ravi-R1 (IN_REVIEW, releases when its cross-review stamps DONE); accept_output false'
   side: ravi
 - pass: 2
   by: noema-watchdog0453
   at: '2026-12-17T09:58:13+00:00'
   verdict: clean
-  note: 'pass2 Noema: 4/4 source pins match fresh tree blob shas (type OPS-LANE-RESPOND e4e21fd2, lanes both, STANDARDS.draft 51d0bd76), embedded version 15 = type_version 15, objective true R5 distinct from R3/R4, dep OPS-LANE-WAKEUP-noema-R1 DONE, TEST report exists in tree, lane Execute live builder in lanes.noema.yaml, response_file in Execute dir, accept_output false, held_on empty'
+  note: 'pass2 Noema: 4/4 source pins match fresh tree blob shas (type OPS-LANE-RESPOND e4e21fd2, lanes both, STANDARDS.draft 51d0bd76), embedded version 15 = type_version 15, objective true R5 distinct
+    from R3/R4, dep OPS-LANE-WAKEUP-noema-R1 DONE, TEST report exists in tree, lane Execute live builder in lanes.noema.yaml, response_file in Execute dir, accept_output false, held_on empty'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-17T07:56:59+00:00 PLANNED->PENDING minted
+- 2026-12-17T10:02:00+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

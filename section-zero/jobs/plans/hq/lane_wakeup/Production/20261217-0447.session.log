@@ -1,0 +1,19 @@
+session_id: prod-worker-0447-1797500830
+04:46:44 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 0441 pair + asks seen/open/lens
+04:46:44 step 1 EXIT 0 fetch stderr gc.log/shallow.lock repack fatal (A-122 repeat); asks open printed; lens growth
+04:47:47 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0447 --side ravi --run-kind production --claim
+04:47:47 step 2 EXIT 0 CLAIMED PDF-PANEL-IMAGE-U7S4P12-ravi-REG3, 3 noema skips, WARN not on FETCH_HEAD, CLAIM-Production-0447 queued
+04:48:00 step 3 RUN read instructions file + brief/prompt + history files (P11/P10, TestB 0353/0444, TEST R2, _later)
+04:48:00 step 3 EXIT 0 brief thirteen arrows boat+house clusters, A-209 append line noted
+04:48:30 step 4 RUN media.image_gen 1920x1080 prompt verbatim + A-209 line + comic COMPUTER SPACE style line attempt 1
+04:48:30 step 4 EXIT 0 webp 1920x1080 seed 101f9820
+04:49:00 step 5 RUN view plate pixels, count arrowheads
+04:49:00 step 5 EXIT 0 exactly 13 heads all from single origin, boat+house centre, clusters no arrows, no text
+04:49:20 step 6 RUN write P12-plate.png P12.png byte-identical P12-mask.png blank provenance submit.md
+04:49:20 step 6 EXIT 0 plate_sha b6afc118b51c
+04:49:30 step 7 RUN 5 deliverable checks (dims/content/still-ext/single, composition skip, overlay cmp, provenance shas, note)
+04:49:30 step 7 EXIT 0 checks 5/5 seam 0.178 inset 0.281
+04:49:57 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U7S4P12-ravi-REG3 --output plate exactly 13 checks 5/5
+04:49:57 step 8 EXIT 0 SUBMITTED own 2.2 ENG-seal-04495756 queued
+04:50:00 step 9 RUN asks open re-print + write TLDR 20261217-0447.md + session log + jobcommit TLDR-P0447
+04:50:00 step 9 EXIT 0 TLDR written, jobcommit next command

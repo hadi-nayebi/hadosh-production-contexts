@@ -1,0 +1,26 @@
+session_id: ctx-worker-20261217-0453-cef703ed
+04:53:45 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?
+04:53:48 step 1 EXIT 0 fatal: failed to run repack
+04:53:55 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0453 --side ravi --claim > ~/workspace/scratch/ctx0453-lane_wake.txt 2>&1; echo lane_wake_exit:$?; cat ~/workspace/scratch/ctx0453-lane_wake.txt
+04:54:21 step 2 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its command) into your TLDR u
+04:54:43 step 3 RUN sed -n "1,120p" plans/job_instances/PDF-ASSEMBLE-U13-noema-REG5.md; echo ---FILES---; ls -la plans/job_instances/PDF-ASSEMBLE-U13-noema-REG5/ 2>&1; ls plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG5.md && grep -E "^(lifecycle|claimed_by):" plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG5.md
+04:54:43 step 3 EXIT 0 claimed_by: TestB-0439
+04:54:55 step 4 RUN cat plans/job_instances/PDF-ASSEMBLE-U13-noema-REG5/record.txt; echo ---MAP---; cat plans/job_instances/PDF-ASSEMBLE-U13-noema-REG5/panel_map.json; echo ---SRC---; sed -n "120,220p" plans/job_instances/PDF-ASSEMBLE-U13-noema-REG5.md
+04:54:55 step 4 EXIT 0 lead_inbox: inbox_noema
+04:55:02 step 5 RUN cd ~/workspace/section-zero/repo && git ls-tree FETCH_HEAD plans/job_instances/PDF-ASSEMBLE-U13-noema-REG5/ 2>&1; git log -1 --format="%H %ci %s" FETCH_HEAD 2>&1
+04:55:02 step 5 EXIT 0 04380885a9b697410a5cfef7a6dfec454810b7ab 2026-12-17 04:54:44 -0500 TLDR-0449 Execute lane wakeup: cross-review fallback PDF-ASSEMBLE-U10-ravi-REG5 checks 8/8 verdict yes recommende
+04:55:07 step 6 RUN cd ~/workspace/section-zero/repo && git ls-tree -r --name-only FETCH_HEAD | grep PDF-ASSEMBLE-U13-noema-REG5 | head -20
+04:55:07 step 6 EXIT 0 section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U13-noema-REG5/unit-13.pdf
+04:55:21 step 7 RUN mkdir -p ~/workspace/scratch/ctx0453 && cd ~/workspace/section-zero/repo && git show FETCH_HEAD:section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U13-noema-REG5/unit-13.pdf > ~/workspace/scratch/ctx0453/unit-13.pdf && git show FETCH_HEAD:section-zero/jobs/plans/hq/inbox_noema/PDF-ASSEMBLE-U13-noema-REG5-submit.md > ~/workspace/scratch/ctx0453/submit.md && ls -l ~/workspace/scratch/ctx0453/ && sha256sum ~/workspace/scratch/ctx0453/unit-13.pdf && cat ~/workspace/scratch/ctx0453/submit.md
+04:55:30 step 7 EXIT 0 fatal: failed to run repack
+04:55:51 step 8 RUN python3 ~/workspace/scratch/ctx0453/checks.py
+04:55:53 step 8 EXIT 0 pdfinfo exit 0 Page size:       595.44 x 841.68 pts (A4)
+04:56:10 step 9 RUN python3 ~/workspace/scratch/ctx0453/extra.py; pdfinfo ~/workspace/scratch/ctx0453/unit-13.pdf | head -20
+04:56:12 step 9 EXIT 0 PDF version:     1.4
+04:56:24 step 10 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx0453/asks-seen.txt 2>&1; echo seen:$?; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx0453/asks-open.txt 2>&1; echo open:$?; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next > ~/workspace/scratch/ctx0453/lens.txt 2>&1; echo lens:$?; cat ~/workspace/scratch/ctx0453/lens.txt; wc -l ~/workspace/scratch/ctx0453/asks-open.txt; head -5 ~/workspace/scratch/ctx0453/asks-open.txt
+04:56:25 step 10 EXIT 0 🔴 REPEATED A-89 LANE · Picker review-instead fallback lists own-side SUBMITTED runs ravi side cannot cross-review · evidence: Context 2130 and 2133 lane_wake exit 4 review-instead 
+04:57:00 DECIDE cross-review evidence only, worker does not stamp; checks on git bytes (pdf absent local, A-58) + verbatim count both reported; recommend verdict yes to agent
+04:57:00 step 11 RUN write TLDR 20261217-0453.md with asks tail + lens
+04:57:00 step 11 EXIT 0 TLDR written
+04:57:30 step 12 RUN jobcommit TLDR-0453 TLDR+session log+asks.jsonl
+04:57:40 step 12 EXIT 0 jobcommit TLDR-0453

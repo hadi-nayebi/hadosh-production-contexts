@@ -1,0 +1,15 @@
+session_id: prod-0459-2507c623
+04:59:14 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 0455 pair
+04:59:14 step 1 EXIT 0 FETCH_HEAD 2e079004d; fetch stderr gc.log/shallow.lock repack fatal repeat
+04:59:14 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0459 --side ravi --run-kind production --claim
+05:00:14 step 2 EXIT 5 nothing production-pickable; critique pass1 ASSET-PLAN-U1-noema-R20 offered, 13 rounds owe critique
+05:00:14 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids ASSET-PLAN-U1-noema-R20
+05:01:05 step 3 EXIT 0 audit HELD p0 C9 pinned v20<current v21
+05:01:05 step 4 RUN read pair diff + pins: ravi R20 DONE same input diff only side paths; pdf/registry/transcript pins match, standards pin 903f9070 vs actual 51d0bd76; PIPELINE ASSET-PLAN v21 stars 5/5
+05:01:05 step 4 EXIT 0 flagged class A-278
+05:01:05 step 5 RUN python3 plans/core/jobs/jobs.py critique ASSET-PLAN-U1-noema-R20 --pass 1 --by Production --side ravi --verdict flagged --note "..."
+05:01:17 step 5 EXIT 0 critique flagged queued ENG-critique-05010543
+05:01:17 step 6 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+05:01:40 DECIDE critique verdict flagged, A-278 class, no duplicate ask
+05:01:40 step 6 EXIT 0 asks seen/open 41 repeated, lens truth
+05:01:40 step 7 RUN jobcommit TLDR-P0459 TLDR+session log

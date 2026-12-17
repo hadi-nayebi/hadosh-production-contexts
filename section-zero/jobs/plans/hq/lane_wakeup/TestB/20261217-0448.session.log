@@ -1,0 +1,21 @@
+session_id: worker-testb-20261217-0448-b1
+04:49:10 step 1 RUN git fetch + asks seen/open + lens
+04:49:21 step 1 EXIT 0 asks open 55 (54 repeated + A-285), lens allocation
+04:49:21 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0448 --side ravi --claim
+04:50:26 step 2 EXIT 0 claimed PDF-RAISE10-U6-ravi-R4 resp-debt1
+04:50:26 step 3 RUN read instructions file + history
+04:51:06 step 3 EXIT 0 history 4 files read; A-277 shared raise file noted, noema copy PENDING
+04:51:06 step 4 RUN pdfscore + feedback + consolidation + builder help
+04:52:04 step 4 EXIT 0 work 74.35 headroom 4.65 < pdf_raise_min 5 and objective >=10, cap 79: infeasible
+04:52:04 DECIDE seal BLOCKED mint/input fault, no fabricated raise
+04:52:04 step 5 RUN jobs.py seal --help
+04:52:22 step 5 EXIT 0 seal has no BLOCKED form; state transition is route
+04:52:22 step 6 RUN 5 deliverable checks verbatim via fm extraction
+04:53:01 step 6 EXIT 0 checks 2/5 gates pass, score/changes/note fail absent raise files
+04:53:01 step 7 RUN write submit record + asks add MINT infeasible raise
+04:53:11 step 7 EXIT 0 submit written, ask A-286
+04:53:11 step 8 RUN python3 plans/core/jobs/jobs.py state PDF-RAISE10-U6-ravi-R4 BLOCKED --note infeasible-raise-headroom
+04:53:45 step 8 EXIT 0 BLOCKED ENG-state-04531267 queued
+04:53:45 step 9 RUN write TLDR 20261217-0448.md
+04:53:45 step 9 EXIT 0 TLDR written
+04:53:45 step 10 RUN jobcommit TLDR-B0448 instance+submit+TLDR+log+asks

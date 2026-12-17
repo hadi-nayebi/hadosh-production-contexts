@@ -1,0 +1,15 @@
+session_id: prod-0455-735e66d7
+04:55:30 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+04:55:34 step 1 EXIT 0 FETCH_HEAD 04380885a; gc.log+shallow.lock repack fatal (A-122)
+04:55:47 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+04:55:47 step 2 EXIT 0 open asks listed; lens allocation
+04:56:04 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0455 --side ravi --run-kind production --claim
+04:56:30 step 3 EXIT 5 nothing production-pickable; CRITIQUE pass 2 PDF-LEGIBILITY-U3-noema-CAL8, 14 owe critique
+04:56:40 step 4 RUN mint_critique.py audit --ids PDF-LEGIBILITY-U3-noema-CAL8 + read pair
+04:56:41 step 4 EXIT 0 PENDING p1 clean; pair same objective/pins, embedded v16=current
+04:57:00 step 5 RUN verify anchor sha256 + 4/4 blob pins + panel_ids
+04:57:05 step 5 EXIT 0 anchor 550d38bd matches, pins match, 19 panel_ids, V43/min9 aligned
+04:57:21 step 6 RUN jobs.py critique PDF-LEGIBILITY-U3-noema-CAL8 --pass 2 --by Production --side ravi --verdict clean
+04:57:21 step 6 EXIT 0 ENG-critique-04572017 queued
+DECIDE critique clean, no production mint fault, graduation/critique bottleneck
+04:58:00 step 7 RUN write TLDR + session log, jobcommit TLDR-P0455

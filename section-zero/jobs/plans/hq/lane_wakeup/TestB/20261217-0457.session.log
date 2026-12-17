@@ -1,0 +1,18 @@
+session_id: 0b03a831-96cb-4916-81f4-5627a351fea0
+04:57:59 step 1 RUN date; ls TestB; cat OPS-LANE-WAKEUP.md
+04:57:59 step 1 EXIT 0 type v15 read; previous stamps to 0454
+04:58:17 step 2 RUN git fetch; cat previous 0454
+04:58:17 step 2 EXIT 0 head adddbb171; 0454 resp exists
+04:58:27 step 3 RUN asks.py seen/open/lens
+04:58:27 step 3 EXIT 0 lens production; open asks saved
+04:58:27 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0457 --side ravi --claim
+04:59:35 step 4 EXIT 5 critique pass3 PDF-LEGIBILITY-U6-noema-R10; mint-on-empty R7 repeats R6; resp-debt1
+04:59:35 DECIDE do critique, picked none shape per prior wakes
+04:59:35 step 5 RUN mint_critique audit PDF-LEGIBILITY-U6-noema-R10
+05:00:45 step 5 EXIT 0 audit p2 clean but pass2 flag unfixed standards pin 443b3db7 vs actual 51d0bd76
+05:00:45 step 6 RUN jobs.py critique PDF-LEGIBILITY-U6-noema-R10 --pass 3 flagged
+05:01:37 step 6 EXIT 34 critique recorded locally, ENG-COMMIT FAILED ENG-critique-05004672
+05:01:37 step 7 RUN asks.py add critique commit failure
+05:01:37 step 7 EXIT 0 A-287
+05:01:37 step 8 RUN write TLDR 0457 and jobcommit TLDR-B0457
+05:01:41 step 8 EXIT 0 jobcommit TLDR-B0457 attempted
