@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "MAIN-2153g",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1361.lock",
+   "hq/inbox_ravi/r-1361.md",
+   "hq/tldr_response_check.py"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-48 gate: note must predate delivery that cites it; refuse >10min old only; plant 9b; close A-80; r-1361",
+  "enqueued_at": 1797475948.1647902
+ },
+ {
+  "job_id": "TLDR-2150",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-2150.md",
+   "hq/lane_tldr/Context/20261216-2150.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2150 picked none exit4",
+  "enqueued_at": 1797475948.1877341
+ },
+ {
+  "job_id": "SWEEP-2153",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-2147-resp.md",
+   "hq/team_ravi/production-20261216-2150__production__2150.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

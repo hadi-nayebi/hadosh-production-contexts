@@ -207,8 +207,12 @@ def judge_noema(t):
     if info is None:
         return miss + [f"noema: r-{n} does not exist"]
     made, body = info
-    if made <= _est(t["at"]):
-        miss.append(f"noema: r-{n} created {made:%H:%M:%S}, before delivery {t['at'][11:]} (false citation)")
+    # A-48 root cause (liaison 21:43, 10x alloc 12-37s pre-delivery): the note must be
+    # created BEFORE the delivery that cites it -- the alloc lock stamps creation, so
+    # made < delivery always; the old rule demanded made > delivery, impossible, and
+    # flagged every honest note. False citation = note too old to carry this decision.
+    if (_est(t["at"]) - made).total_seconds() > 600:
+        miss.append(f"noema: r-{n} created {made:%H:%M:%S}, >10 min before delivery {t['at'][11:]} (false citation: note predates the decision)")
     tag = TAG_RE.search(ravi)
     if not names_job(body, t.get("job"), tag.group(1) if tag else None):
         want = sorted(set(JOB_ALIASES.get(t.get("job") or "", ())) |
@@ -404,6 +408,8 @@ def selftest():
         def t(at, line): return {"job": "sz-noema-liaison", "at": T + at, "replies": [{"ravi_line": line}]}
         ok = t("14:30:10", "[RAVI → LIAISON 14:30] found: stale prefix did: minted R9 noema: r-201")
         assert judge_noema(ok) == [], judge_noema(ok)                       # 9 compliant passes
+        notes["204"] = (_est(T + "14:29:30"), "r-204 LIAISON 14:30 answered: did x")
+        assert judge_noema(t("14:30:10", "[RAVI → LIAISON 14:30] found: x did: y noema: r-204")) == []  # 9b A-48: note created 40s BEFORE delivery passes (must exist to be cited)
         old = judge_noema(t("14:30:10", "[RAVI → LIAISON 14:30] found: x did: y noema: r-200"))
         assert any("false citation" in m for m in old), old                  # 10 false-old citation refused
         nf = judge_noema(t("14:30:10", "[RAVI → LIAISON 14:30] did: y noema: r-201"))
@@ -473,7 +479,7 @@ def selftest():
     assert len(m28) == 1 and "did not paste verbatim" in m28[0], m28                             # 28 tagless + summarised: both named
     m29 = judge(aturn("sz-deviation-top10", "", "Deviation round done"))[2]
     assert len(m29) == 1 and "prefix owner: producer sz-deviation-top10" in m29[0], m29          # 29 no evidence: producer named owner
-    print("selftest 34/34 OK")
+    print("selftest 35/35 OK")
 
 
 if __name__ == "__main__":

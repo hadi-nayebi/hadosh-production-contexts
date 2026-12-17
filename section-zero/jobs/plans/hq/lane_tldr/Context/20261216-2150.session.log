@@ -1,0 +1,28 @@
+session_id: ctx-worker-20261216-2150-71198196
+21:50:45 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?
+21:50:45 step 2 RUN sed -n '1,220p' plans/job_types/ops/OPS-LANE-TLDR.md
+21:50:45 step 2 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+21:50:48 step 1 EXIT 0 fetch_exit=0
+21:50:52 step 3 RUN cat plans/hq/lane_tldr/Context/20261216-2147.md; echo ---RESP---; cat plans/hq/lane_tldr/Context/20261216-2147-resp.md
+21:50:52 step 3 EXIT 0 🎯 A-89 LANE · Picker review-instead fallback lists own-side SUBMITTED runs ravi side cannot cross-review · evidence Context 2147 lane_wake exit 4 review-instead
+21:50:57 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; echo EXIT_SEEN=$?; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; echo EXIT_OPEN=$?; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next; echo EXIT_LENS=$?
+21:50:57 step 4 EXIT 0 EXIT_LENS=0
+21:51:01 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2150 --side ravi --claim; echo LANE_EXIT=$?
+21:51:34 step 5 EXIT 0 LANE_EXIT=4
+21:51:45 step 6 RUN cat plans/hq/lane_tldr/Context/20261216-2147.session.log
+21:51:45 step 6 EXIT 0 21:49:11 step 9 RUN python3 plans/context/jobcommit.py TLDR-2147 "Context 2147 picked none exit4" --files plans/hq/lane_tldr/Context/20261216-2147.md plans/hq/l
+21:52:09 DECIDE picked none MINIMAL exit 4; repeat asks A-47/A-89 not reworded into new asks
+21:52:09 step 7 RUN write TLDR 20261216-2150.md
+21:52:09 step 7 EXIT 0 TLDR written own/wall 1.5 min
+21:52:17 step 8 RUN python3 - <<'PY'
+import re
+t=open('plans/hq/lane_tldr/Context/20261216-2150.md').read(); L=t.splitlines()
+for p in ('picked','stamps','checks','commit','findings','session','history_read','actions','worker_session'):
+    n=sum(1 for x in L if re.match(r'^'+p+r':',x)); print(p,n); assert n==1
+assert re.match(r'^stamps: handoff-free; claimed none · submitted none · own [0-9.]+ min · wall [0-9.]+ min', [x for x in L if x.startswith('stamps:')][0])
+print('shape ok')
+PY
+git -C ~/workspace/section-zero/polish status --porcelain -- plans/hq/asks.jsonl plans/hq/lane_tldr/Context/20261216-2150.md plans/hq/lane_tldr/Context/20261216-2150.session.log; echo status_exit=$?
+21:52:17 step 8 EXIT 0 Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+21:52:24 step 9 RUN python3 plans/context/jobcommit.py TLDR-2150 'Context 2150 picked none exit4' --files plans/hq/lane_tldr/Context/20261216-2150.md plans/hq/lane_tldr/Context/20261216-2150.session.log plans/hq/asks.jsonl --author ravi; echo JOBCOMMIT_EXIT=$?
+21:52:28 step 9 EXIT 0 JOBCOMMIT_EXIT=0
