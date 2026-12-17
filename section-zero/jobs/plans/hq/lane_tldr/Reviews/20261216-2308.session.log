@@ -1,0 +1,9 @@
+session_id: reviews-2308-1467d6e8
+RUN sync diff-first fetch 9 exit 0 head 3afbfc4ac82f4352b91f037c59549fc3b1cb1ebc
+RUN lane_wake Reviews-2308 --side noema --claim exit 0 CLAIMED ASSET-ADOPT-U9T-noema-R9 claim queued CLAIM-Reviews-2308
+DECIDE resp-debt 2248 escalation-only per OPS-LANE-TLDR v12, pick proceeds
+RUN sha256 asset/evidence recomputed equal pins, pdf-pages 20 exit 0, registry dup count 0
+RUN append entry once indent-preserved, submit note written
+RUN deliverable checks registry_entry/diff_scope/hq_note exit 0/0/0
+RUN jobs.py seal exit 0 SUBMITTED
+DECIDE no mint, no side:ravi, no own-production review

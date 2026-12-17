@@ -167,6 +167,27 @@
     "pages": 10,
     "bytes": 6029425
    }
+  },
+  {
+   "id": "ADOPT-U9-STORYBOARD-V4-PDF",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "pdf",
+   "role": "storyboard-pdf",
+   "unit": "unit-09",
+   "pdf_sha": "a46f5d65bec209109a3062554a6edff129052d0867b4b48b765104d07ab912ab",
+   "asset_path": "plans/context/units/unit-09/unit-09-storyboard-v4.pdf",
+   "asset_sha256": "a46f5d65bec209109a3062554a6edff129052d0867b4b48b765104d07ab912ab",
+   "evidence_path": "plans/context/units/unit-09/FRESH_CHECK_BRIEF_narration_v4.md",
+   "evidence_sha": "70d743c53b544476eceb7bcd284305fd3ef9339144428e6cfe8998d99d7ced66",
+   "provenance": {
+    "adopted_from": "plans/context/units/unit-09/FRESH_CHECK_BRIEF_narration_v4.md",
+    "prior_use": "Unit 9 storyboard v4 PDF cited as rendered PDF in fresh-check brief narration v4, carried as unit-09 storyboard reference"
+   },
+   "measured": {
+    "pages": 20,
+    "bytes": 9533647
+   }
   }
  ]
 }
