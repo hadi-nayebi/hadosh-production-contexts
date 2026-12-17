@@ -1,0 +1,17 @@
+session_id: testb-worker-20261217-0637-a1
+06:38:03 step 1 RUN git fetch origin muse/sz-jobs + read OPS-LANE-WAKEUP@v15
+06:38:03 step 1 EXIT 0 fetch ok head 0a08ab5ab
+06:38:03 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+06:38:11 step 2 EXIT 0 asks seen/open ok lens=growth many REPEATED open incl A-324
+06:38:11 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0637 --side ravi --claim
+06:38:44 step 3 EXIT 0 REVIEW PDF-LEGIBILITY-U3-noema-CAL8 cross-review fallback, resp-debt=1 oldest 20261216-1552
+06:38:44 step 4 RUN read instance fm + submit + checklist + type deliverables
+06:39:06 step 4 EXIT 0 IN_REVIEW maker Context-0632 checklist 19 panels 6 pass 13 fail submit fail_count 13 verdict fail
+06:39:06 step 5 RUN rerun 6 deliverable checks verbatim from instance fm
+06:40:13 step 5 EXIT 0 checks 6/6 exit0 partner ravi-CAL8 DONE identical fail_count 13
+06:40:13 DECIDE no new ask: every-page calibration fault repeats A-258 family, thumbnail silence is A-295, resp-debt repeat
+06:40:13 step 6 RUN write TLDR 20261217-0637.md + jobcommit TLDR-B0637
+06:40:13 step 6 EXIT 0 TLDR written
+06:40:31 step 6 EXIT 35 jobcommit REFUSED seal_without_instance on review pick submitted none, repeat A-266
+06:40:31 step 7 RUN jobcommit retry with instance+checklist+submit in --files
+06:40:40 step 7 EXIT 0 QUEUED TLDR-B0637 depth 241

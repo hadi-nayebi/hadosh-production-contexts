@@ -1,0 +1,29 @@
+session_id: fd1aa748-d846-4ed8-838f-f5757f044173
+06:17:46 step 1 RUN date; ls OPS-LANE-WAKEUP.md; head type file
+06:17:46 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read
+06:18:00 step 2 RUN ls -t plans/hq/lane_wakeup/TestB/ | head -20
+06:18:00 step 2 EXIT 0 previous 0612 resp present
+06:18:19 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo)
+06:18:22 step 3 EXIT 0 fetched
+06:18:22 step 4 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+06:18:32 step 4 EXIT 0 asks seen/open 63 open, lens production
+06:18:32 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0617 --side ravi --claim
+06:19:45 BLOCKED step 5 service restart during lane_wake, scratch empty, no TestB-0617 claim in instances, no process; retry same claim
+06:19:45 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0617 --side ravi --claim (retry)
+06:20:22 step 6 EXIT 0 lane_wake retry output
+06:20:39 step 7 RUN read instructions file + instance fm + brief/prompt + history files
+06:21:01 step 7 EXIT 0 brief P9 three new arrows boat/house centre dark void; claimed_by TestB-0617
+06:21:10 step 8 RUN media.image_gen P9 prompt verbatim + style line flat comic void exactly three new arrows no badges/water/photo
+06:21:10 DECIDE style line appended per P11/P12 precedent and A-285 floor, prompt otherwise verbatim
+06:21:48 step 8 EXIT 0 plate viewed exactly 3 arrows green size/orange age/blue speed boat+house centre void no text
+06:21:48 step 9 RUN convert webp to P9-plate.png, copy P9.png, blank mask, provenance, submit
+06:21:59 step 9 EXIT 0 plate/image/mask/provenance/submit written plate_sha 97da020c6097
+06:21:59 step 10 RUN 5 deliverable checks verbatim from instance fm
+06:22:05 step 10 EXIT 0 checks run
+06:22:23 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U7S4P9-noema-REG3 --output plans/job_instances/PDF-PANEL-IMAGE-U7S4P9-noema-REG3/P9.png
+06:22:26 step 11 EXIT 0 seal
+06:23:00 step 12 RUN asks.py add seal-mask-excluded
+06:23:00 step 12 EXIT 0 ask added
+06:23:25 step 13 RUN write TLDR 20261217-0617.md
+06:23:25 step 13 EXIT 0 TLDR written
+06:23:43 step 13 EXIT 0 jobcommit TLDR-B0617

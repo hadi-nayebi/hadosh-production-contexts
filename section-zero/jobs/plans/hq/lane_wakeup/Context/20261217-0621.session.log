@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261217-0621-f5acb2b3
+06:22:05 step 1 RUN read OPS-LANE-WAKEUP v15 + prev 0617/0613-resp
+06:22:05 step 1 EXIT 0 prev 0617 has no resp yet; 0613 resp accept
+06:22:13 step 2 RUN git fetch muse/sz-jobs depth1500
+06:22:15 step 2 EXIT 0 fetch see scratch
+06:22:27 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0621 --side ravi --claim
+06:22:55 step 3 EXIT 5 lane_wake output scratch
+06:23:03 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-STAMP80-U6-noema-R5
+06:23:03 step 4 EXIT 0 audit done
+06:23:13 step 5 RUN read instance+partner front matter and sources
+06:23:13 step 5 EXIT 0 read done
+06:23:31 step 6 RUN verify source pins, dep lifecycles, type version
+06:23:31 step 6 EXIT 0 pins/deps checked
+06:23:45 step 7 RUN git-blob pin check
+06:23:45 step 7 EXIT 0 blob pins checked
+06:24:21 step 8 RUN asks seen/open/lens
+06:24:21 step 8 EXIT 0 asks captured
+06:24:52 step 9 RUN asks add STAMP80 C13
+06:24:52 step 9 EXIT 0 ask added
+06:25:14 DECIDE critique pass1 already recorded by a307 06:23 during wake; verify not duplicate
+06:25:14 step 10 RUN write TLDR 0621
+06:25:14 step 10 EXIT 0 TLDR written
+06:25:27 step 11 RUN jobcommit TLDR-0621
+06:25:31 step 11 EXIT 0 jobcommit queued
