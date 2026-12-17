@@ -43,8 +43,40 @@ JUDGMENT = {
 }
 
 
+def _norm(v):
+    return v.strip().upper() if isinstance(v, str) else ""
+
+
 def deadline_min():
-    return int(os.environ.get("SZ_REVIEW_DEADLINE_MIN", REVIEW_DEADLINE_MIN))
+    raw = os.environ.get("SZ_REVIEW_DEADLINE_MIN")
+    if raw is None:
+        return REVIEW_DEADLINE_MIN
+    try:
+        v = int(str(raw).strip())
+    except (TypeError, ValueError):
+        raise SystemExit(f"review_deadline: SZ_REVIEW_DEADLINE_MIN {raw!r} is not an "
+                         f"integer minute count; refusing to guess the deadline")
+    if not 1 <= v <= 10080:
+        raise SystemExit(f"review_deadline: SZ_REVIEW_DEADLINE_MIN {v} outside 1..10080; "
+                         f"a zero/negative deadline reassigns instantly and a huge one "
+                         f"never acts — refusing both")
+    return v
+
+
+def _stamped(fm):
+    """A review stamp binds only as a well-formed dict: named reviewer +
+    yes/no verdict. A truthy string/garbage dict is not a stamp and must
+    not block the deadline forever."""
+    r = fm.get("review")
+    return (isinstance(r, dict) and isinstance(r.get("by"), str)
+            and bool(r["by"].strip()) and _norm(r.get("verdict")) in ("YES", "NO"))
+
+
+def _reassigned(fm):
+    """Deadline already acted only for a known reassignment target; a
+    garbage reassigned_to value must not block reassignment forever."""
+    return _norm(fm.get("reassigned_to")).lower() in \
+        tuple(jobs.FALLBACK_TARGETS) + ("check-review",)
 
 
 ANY_NON_MAKER = "any-non-maker"  # REVFALLBACK-0034 (Hadi 2026-12-17 00:33 + 00:13 idle ruling)
@@ -56,7 +88,7 @@ def route(fm):
     opens to any lane either side that neither made it nor produced its inputs
     (jobs.fallback_refusal); D59 star rule unchanged (only the other side's own stamp or a
     guarded deterministic check-review counts)."""
-    if fm.get("type_id") in DETERMINISTIC:
+    if _norm(fm.get("type_id")) in DETERMINISTIC:
         return "check-review"
     # Label stays 'fallback-lane' (every deployed picker/gate reads it; jobs.FALLBACK_TARGETS
     # treats it and 'any-non-maker' identically: any lane, either side, that is neither the
@@ -71,9 +103,16 @@ def submitted_at(fm):
             return jobs.parse_t(str(fm["done_at"]))
         except Exception:
             pass
-    for h in reversed(fm.get("history") or []):
-        parts = str(h).split()
-        if len(parts) >= 2 and parts[1].endswith("->" + str(fm.get("lifecycle"))):
+    hist = fm.get("history")
+    if isinstance(hist, str):
+        hist = [hist]
+    if not isinstance(hist, list):
+        hist = []
+    for h in reversed(hist):
+        if not isinstance(h, str):
+            continue
+        parts = h.split()
+        if len(parts) >= 2 and _norm(parts[1]).endswith("->" + _norm(fm.get("lifecycle"))):
             try:
                 return jobs.parse_t(parts[0])
             except Exception:
@@ -94,19 +133,20 @@ def age_min(fm, now=None):
 def overdue(fm, now=None):
     """(is_overdue, age_minutes|None): SUBMITTED/IN_REVIEW, no review stamp,
     past the deadline. Unparseable submit stamp never expires (age unproven)."""
-    if fm.get("lifecycle") not in ("SUBMITTED", "IN_REVIEW") or fm.get("review"):
+    if _norm(fm.get("lifecycle")) not in ("SUBMITTED", "IN_REVIEW") or _stamped(fm):
         return False, None
-    if fm.get("reassigned_to"):
+    if _reassigned(fm):
         return False, None  # deadline already acted; fallback lane owns it now
     age = age_min(fm, now)
     return (age is not None and age > deadline_min()), age
 
 
 def other_side(fm):
-    s = (fm.get("side") or "").lower()
+    s = _norm(fm.get("side")).lower()
     if s not in ("ravi", "noema"):
         import re
-        m = re.search(r"-(ravi|noema)(-|$)", fm.get("instance_id", ""))
+        iid = fm.get("instance_id")
+        m = re.search(r"-(ravi|noema)(-|$)", iid if isinstance(iid, str) else "")
         s = m.group(1) if m else ""
     return {"ravi": "noema", "noema": "ravi"}.get(s, "other-side")
 
@@ -137,7 +177,7 @@ def reassign(iid, now=None, cwd=None):
     p = jobs.inst_path(iid)
     fm, body = jobs.read(p)
     orig = f"{other_side(fm)}-cross-review"
-    if fm.get("review"):
+    if _stamped(fm):
         return {"iid": iid, "action": "none", "why": "already review-stamped"}
     is_over, age = overdue(fm, now)
     if not is_over:
@@ -152,7 +192,11 @@ def reassign(iid, now=None, cwd=None):
     fm["reassigned_to"] = to
     fm["reassign_reason"] = reason
     fm["reassigned_at"] = jobs.iso(now or jobs.now())
-    fm.setdefault("history", []).append(
+    if isinstance(fm.get("history"), str):
+        fm["history"] = [fm["history"]]
+    elif not isinstance(fm.get("history"), list):
+        fm["history"] = []
+    fm["history"].append(
         f"{fm['reassigned_at']} {fm.get('lifecycle')}->{fm.get('lifecycle')} "
         f"review reassigned {orig} -> {to}: {reason}")
     if to in jobs.FALLBACK_TARGETS:
@@ -185,17 +229,24 @@ def sweep(now=None, apply=False, cwd=None):
         # An absent instance dir is a fault, never an empty result.
         raise SystemExit(f"review_deadline: instance dir {jobs.INST!r} not found "
                          f"(cwd {os.getcwd()}); refusing silent empty sweep")
-    if True:
-        for name in sorted(os.listdir(jobs.INST)):
-            if not name.endswith(".md"):
-                continue
-            try:
-                fm, _ = jobs.read(os.path.join(jobs.INST, name))
-            except Exception:
-                continue
-            is_over, age = overdue(fm, now)
-            if is_over:
-                out.append((round(age), fm.get("instance_id"), fm.get("type_id"), route(fm)))
+    unreadable = []
+    for name in sorted(os.listdir(jobs.INST)):
+        if not name.endswith(".md"):
+            continue
+        try:
+            fm, _ = jobs.read(os.path.join(jobs.INST, name))
+        except Exception:
+            unreadable.append(name)
+            continue
+        is_over, age = overdue(fm, now)
+        if is_over:
+            iid = fm.get("instance_id")
+            out.append((round(age), iid if isinstance(iid, str) and iid else name[:-3],
+                        fm.get("type_id"), route(fm)))
+    if unreadable:
+        raise SystemExit(f"review_deadline: {len(unreadable)} instance file(s) unreadable "
+                         f"({', '.join(unreadable[:5])}); refusing a sweep that could "
+                         f"hide an overdue review")
     out.sort(reverse=True)
     if apply:
         return [reassign(iid, now=now, cwd=cwd) for _, iid, _, _ in out]
@@ -330,9 +381,48 @@ def selftest():
         res, det = apply_due(limit=1, now=now, cwd=d, runner=lambda c, **k: _calls.append(c) or _R())
         assert len(res) == 1 and res[0]["action"] != "none" and len(_calls) == 1 \
             and _calls[0][-1].endswith(res[0]["iid"] + ".md") and "exit 0" in det; ok += 1
+        # 13 case/pad lifecycle still expires; garbage review/reassigned_to
+        #    do not block the deadline forever [review-deadline-evasion]
+        _old_fm = {"instance_id": "T-CASE-ravi-R1", "type_id": "pdf-legibility",
+                   "lifecycle": " in_review ", "side": "ravi", "done_at": old,
+                   "review": "yes", "reassigned_to": "x", "history": []}
+        assert overdue(_old_fm, now)[0] is True
+        assert overdue(dict(_old_fm, review={"by": "Reviews-agent",
+                                             "verdict": "yes"}), now)[0] is False
+        assert overdue(dict(_old_fm, review=None,
+                            reassigned_to="fallback-lane"), now)[0] is False
+        assert route(dict(_old_fm, type_id=" pdf-segment ")) == "check-review"
+        ok += 1
+        # 14 deadline env: zero/negative/huge/garbage refuse named, never
+        #    instant-reassign or crash with a traceback
+        for _v in ("0", "-5", "999999999", "garbage"):
+            os.environ["SZ_REVIEW_DEADLINE_MIN"] = _v
+            try:
+                deadline_min()
+                raise AssertionError(f"deadline env {_v} accepted")
+            except SystemExit:
+                pass
+        os.environ["SZ_REVIEW_DEADLINE_MIN"] = "45"
+        assert deadline_min() == 45
+        del os.environ["SZ_REVIEW_DEADLINE_MIN"]
+        ok += 1
+        # 15 string history is one entry; numeric side/instance_id never crash
+        _h = {"instance_id": 7, "type_id": "PDF-LEGIBILITY", "lifecycle": "IN_REVIEW",
+              "side": 7, "done_at": "", "history": f"{old} RUNNING->IN_REVIEW"}
+        assert overdue(_h, now)[0] is True and other_side(_h) == "other-side"
+        ok += 1
+        # 16 unreadable instance file refuses the sweep named, never silent
+        open(os.path.join(jobs.INST, "T-BROKEN-ravi-R1.md"), "w").write("no front matter\n")
+        try:
+            sweep(now=now)
+            raise AssertionError("silent unreadable sweep")
+        except SystemExit:
+            ok += 1
+        os.remove(os.path.join(jobs.INST, "T-BROKEN-ravi-R1.md"))
     finally:
+        os.environ.pop("SZ_REVIEW_DEADLINE_MIN", None)
         jobs.INST = saved
-    print(f"review_deadline selftest {ok}/12 OK")
+    print(f"review_deadline selftest {ok}/16 OK")
     return 0
 
 
@@ -341,18 +431,28 @@ if __name__ == "__main__":
     # works from any directory (sprint 2241 cwd trap).
     os.chdir(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                            "..", "..", "..")))
-    if "--selftest" in sys.argv:
+    _argv = sys.argv[1:]
+    if _argv == ["--selftest"]:
         sys.exit(selftest())
-    if "--apply-due" in sys.argv:
-        _res, _det = apply_due(limit=int(os.environ.get("SZ_RD_LIMIT", "20")), tag="RDSWEEP")
+    if _argv == ["--apply-due"]:
+        try:
+            _limit = int(os.environ.get("SZ_RD_LIMIT", "20"))
+        except ValueError:
+            print("usage: review_deadline.py [--apply|--apply-due|--selftest|reassign IID]",
+                  file=sys.stderr); sys.exit(2)
+        _res, _det = apply_due(limit=_limit, tag="RDSWEEP")
         for _r in _res: print(_r)
         print(f"commit: {_det}")
         sys.exit(0)
-    if len(sys.argv) > 2 and sys.argv[1] == "reassign":
-        print(reassign(sys.argv[2]))
-    else:
-        rows = sweep(apply="--apply" in sys.argv)
+    if len(_argv) == 2 and _argv[0] == "reassign":
+        print(reassign(_argv[1]))
+    elif _argv in ([], ["--apply"]):
+        rows = sweep(apply=bool(_argv))
         for row in rows:
             print(row)
         if not rows:
             print("no overdue cross-reviews")
+    else:
+        print("usage: review_deadline.py [--apply|--apply-due|--selftest|reassign IID]",
+              file=sys.stderr)
+        sys.exit(2)
