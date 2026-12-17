@@ -1,0 +1,70 @@
+[
+ {
+  "job_id": "ENG-seal-18452628",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R5-R.md",
+   "hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-ravi-R5-resp.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: OPS-LANE-RESPOND-ravi-R5-R",
+  "enqueued_at": 1797551127.2696013
+ },
+ {
+  "job_id": "CLAIM-Production-1844",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U10S3-noema-REG5.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-DRAFT-U10S3-noema-REG5 by Production-1844 before work",
+  "enqueued_at": 1797551144.9943833
+ },
+ {
+  "job_id": "TLDR-1837d",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2038.lock",
+   "hq/inbox_ravi/r-2038.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json"
+  ],
+  "deletes": [],
+  "lines_added": 454,
+  "lines_removed": 394,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1837 note r-2038 asks hourly star ledger",
+  "enqueued_at": 1797551175.7923064
+ },
+ {
+  "job_id": "SWEEP-1846",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/execute-20261217-1844__execute__1844.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

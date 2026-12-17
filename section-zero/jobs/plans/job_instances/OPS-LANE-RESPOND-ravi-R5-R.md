@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R5-R
 type_version: 15
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R5 OPS-LANE-RESPOND v15 (accept_output false), ravi side: respond to the Execute wakeup report produced by OPS-LANE-WAKEUP-noema-R1 (plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1.md);
   response judged against git. Clean remint of the deleted copy whose target_files named the noema copy''s outputs (C13/C17, audit A-467); same input as DONE pair OPS-LANE-RESPOND-noema-R5-R, own response
@@ -112,8 +112,8 @@ claimed_at: '2026-12-17T23:40:56+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T23:45:26+00:00'
+own_minutes: 4.5
 attempts: 0
 side: ravi
 run_kind: test
@@ -149,7 +149,10 @@ history:
 - 2026-12-17T22:19:53+00:00 PLANNED->PENDING minted
 - 2026-12-17T23:39:23+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1840
 - 2026-12-17T23:40:56+00:00 CLAIMABLE->CLAIMED by Context-1840
+- 2026-12-17T23:45:26+00:00 CLAIMED->RUNNING
+- 2026-12-17T23:45:26+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-ravi-R5-resp.md
 kill_at: '2026-12-18T00:00:56+00:00'
+seal_output: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-ravi-R5-resp.md
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
