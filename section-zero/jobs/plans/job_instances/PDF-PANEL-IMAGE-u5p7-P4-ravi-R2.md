@@ -106,7 +106,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u5p7-P4-ravi-R2
 type_version: 9
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'PANEL-IMAGE v9 test round R2 (ravi side, same input both sides): remake approved panel P4 of Unit 5 approved v5 panels P3 (page 6 top) and P4 (page 7 bottom); pages 6/7 are not 2x2 and their
   TARGET diagrams are multi-frame by design, excluded (D42 anchor 2). ref_kind approved_panel, style_category COMPUTER SPACE (V41 map in fill). One generated plate image, composition from composition_ref,
@@ -194,11 +194,21 @@ history:
 - 2026-12-16T23:53:15+00:00 CLAIMABLE->CLAIMED by TestB-1852
 - 2026-12-16T23:56:30+00:00 CLAIMED->RUNNING
 - 2026-12-16T23:56:30+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-u5p7-P4-ravi-R2/P4.png
+- 2026-12-17T01:01:44+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent (C110, MAIN-1950r)
 kill_at: '2026-12-17T00:13:15+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-u5p7-P4-ravi-R2/P4.png
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: 'backfill from hq/lane_tldr/TestB/20261216-1852-resp.md (decision: accept, written after seal): RESPOND v12 gave test runs no stamp (MAIN-1950r)'
+  at: '2026-12-17T00:56:43+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-17T00:56:43+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

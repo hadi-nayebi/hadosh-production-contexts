@@ -306,6 +306,10 @@ def parse_attempt(fm):
         'minted': minted, 'claimed': ts(fm.get('claimed_at')), 'done': done,
         'claimed_by': str(fm.get('claimed_by') or ''), 'skill_sha': str(fm.get('skill_sha') or ''),
         'reviews': reviews,
+        # MAIN-1950r: the side chat's own review (side_review.py stamp) — shown, never a star:
+        # only an other-side review in `reviews` (review_ok) closes a round.
+        'side_review': (lambda sr: {'by': str(sr.get('by')), 'verdict': str(sr.get('verdict', '')), 'at': ts(sr.get('at'))}
+                        if isinstance(sr, dict) and sr.get('by') else None)(fm.get('side_review')),
     }
 
 
@@ -524,7 +528,8 @@ def build(attempts_by_job, versions_by_job, reviews_by_job, now, load=None, tota
                                'lifecycle': a['lifecycle'], 'own_minutes': a['own_minutes'],
                                'input_sha': ','.join(s[:8] for _, s in a['input'] if s),
                                'done': a['done'].isoformat() if a['done'] else None,
-                               'reviews': [r['by'] + ':' + r['verdict'] for r in a['reviews']]} for a in atts],
+                               'reviews': [r['by'] + ':' + r['verdict'] for r in a['reviews']],
+                               'side_review': (a['side_review']['by'] + ':' + a['side_review']['verdict']) if a.get('side_review') else None} for a in atts],
                      'rounds': [{'ravi': r['ravi']['instance'], 'noema': r['noema']['instance'],
                                  'result': r['result'], 'same_input': r['same_input'],
                                  'held': any(hold_matches(h, typ, r) for h in holds),
@@ -1123,6 +1128,11 @@ def selftest():
           'run_evidence: none' in out, True)
     fm = front_matter("---\ninstance_id: X-ravi\ntype_id: T\nhistory:\n- '2026-12-16T01:33:00+00:00 cross-review by Noema PASS: ok'\n---\n")
     check('history-only cross-review parsed', review_ok(parse_attempt(fm)), True)
+    # MAIN-1950r: side chat's own review is shown, never counts as the cross-review
+    fm = front_matter("---\ninstance_id: X-ravi-R1\ntype_id: T\nlifecycle: SUBMITTED\nside_review: {by: Context-agent, verdict: 'yes', at: '2026-12-16T23:00:00+00:00'}\n---\n")
+    _pa = parse_attempt(fm)
+    check('side_review parsed', (_pa['side_review'] or {}).get('by'), 'Context-agent')
+    check('side_review never a cross-review', review_ok(_pa), False)
     print('\n'.join(cases))
     print(f"selftest {len(cases) - fails}/{len(cases)}")
     return 1 if fails else 0

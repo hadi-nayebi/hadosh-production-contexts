@@ -1,0 +1,114 @@
+[
+ {
+  "job_id": "MANIFESTO-2005f",
+  "author": "ravi",
+  "files": [
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "manifesto 20:00 F: regenerate PIPELINE.md (497 instances, IN_REVIEW 8, RED ravi-reviewer empty PDF-FRESH-CHECK mint owed)",
+  "enqueued_at": 1797469567.8050165
+ },
+ {
+  "job_id": "MANIFESTO-2000-EXPLAINERS",
+  "author": "ravi",
+  "files": [
+   "job_types/_explainers/ASSET-PLAN/README.md",
+   "job_types/_explainers/ASSET-PLAN/script.md",
+   "job_types/_explainers/PDF-ASSEMBLE/README.md",
+   "job_types/_explainers/PDF-ASSEMBLE/script.md",
+   "job_types/_explainers/PDF-SEG-DRAFT/script.md"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "explainer drafts landed: ASSET-PLAN + PDF-ASSEMBLE dirs, SEG-DRAFT script (png/mp3 local only, binary refused exit 29); Noema opinion owed",
+  "enqueued_at": 1797469573.434098
+ },
+ {
+  "job_id": "MANIFESTO-2005e",
+  "author": "ravi",
+  "files": [
+   "job_types/_later/PDF-FRESH-CHECK.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "later: PDF-FRESH-CHECK systematic scope splits V3/V6/V22/V38/V43/S1/S6 + panel bar (R3 U9, R4 U12 same-input divergence); fix scope-pinning at next bump",
+  "enqueued_at": 1797469581.7217715
+ },
+ {
+  "job_id": "MAIN-1950r",
+  "author": "ravi",
+  "files": [
+   "core/jobs/side_review.py",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-R1.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P4-ravi-R1.md",
+   "job_instances/PDF-PANEL-IMAGE-u5p6-P3-ravi-R2.md",
+   "job_instances/PDF-PANEL-IMAGE-u5p7-P4-ravi-R2.md",
+   "job_types/_claims/locks/OPS-LANE-RESPOND.fix.v12.lock",
+   "job_types/_plan_jobs/star_ledger.py",
+   "job_types/_writer/specs_ravi_ops-lane-respond_main1950r_v13.json",
+   "job_types/ops/OPS-LANE-RESPOND.md"
+  ],
+  "deletes": [],
+  "lines_added": 358,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review stamps per C110/C276/C278: side chat's own review = side_review -> IN_REVIEW, other side's cross-review closes DONE; engine refuses own-side yes on test runs + worker claim ids; RESPOND v13 + side_review check gate; star ledger reads side_review; 8 ravi runs side-reviewed (2 own-side DONE reverted)",
+  "enqueued_at": 1797469584.7961574
+ },
+ {
+  "job_id": "MAIN-2008g",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1317.lock",
+   "hq/inbox_ravi/_alloc/r-1318.lock",
+   "hq/inbox_ravi/r-1317.md",
+   "hq/inbox_ravi/r-1318.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary 7 regressions; Hadi 20:04 share; r-1318",
+  "enqueued_at": 1797469603.204588
+ },
+ {
+  "job_id": "MAIN-2001g",
+  "author": "ravi",
+  "files": [
+   "hq/asks.py",
+   "plan/glossary_link.py"
+  ],
+  "deletes": [],
+  "lines_added": 360,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary link: asks --concept + failure->concept",
+  "enqueued_at": 1797469609.1338642
+ }
+]
