@@ -2076,7 +2076,10 @@ def cmd_condense(a):
 
 # ---------------------------------------------------------------- note
 def cmd_note(a):
-    if a.get("note-name") and os.path.basename(a["record"]) != a["note-name"]:
+    _nn = a.get("note-name") or ""
+    _contract = (_nn.endswith("-submit.md") and os.path.basename(a.get("record") or "") == "submit.md"
+                 and os.path.basename(os.path.dirname(os.path.abspath(a["record"]))) == _nn[:-len("-submit.md")] + ".files")
+    if a.get("note-name") and os.path.basename(a["record"]) != a["note-name"] and not _contract:   # MINTGATE contract form <id>.files/submit.md
         return fail(f"note filename {os.path.basename(a['record'])!r} is not "
                     f"{a['note-name']!r} (bound to the instance)")
     if a.get("in-dir") and os.path.dirname(os.path.realpath(a["record"])) != os.path.realpath(a["in-dir"]):
@@ -4531,6 +4534,11 @@ def selftest():
       "fix3: submit duplicate contradictory key lines refused (OPS-COMMS r5)")
     t(run(cmd_note, dict(nbase, record=w("plans/hq/other/OPS-C-1-submit.md", submit))) != 0,
       "fix3: submit note in other_inbox refused (OPS-COMMS r5)")
+    _cn = dict(nbase); _cn.pop("in-dir")
+    t(run(cmd_note, dict(_cn, record=w("plans/job_instances/OPS-C-1.files/submit.md", submit))) == 0,
+      "MINTGATE: note-name accepts contract path <id>.files/submit.md")
+    t(run(cmd_note, dict(_cn, record=w("plans/job_instances/OPS-C-2.files/submit.md", submit))) != 0,
+      "MINTGATE: another instance's .files/submit.md refused by note-name")
     os.remove(os.path.join(d, "plans/hq/other/OPS-C-1-submit.md"))
     t(run(cmd_note, dict(nbase, record=w("plans/hq/own/gib.md",
         "gibberish around tokens\n" + submit))) != 0,

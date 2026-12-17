@@ -30,6 +30,11 @@ count, the threshold or the maker list after the fact.
 """
 import json, os, re, shlex, subprocess, sys, tempfile, unicodedata
 
+
+def _contract_note(note, iid):
+    """MINTGATE: layer-contract submit path <iid>.files/submit.md binds the instance by its dir."""
+    return os.path.basename(note) == "submit.md" and os.path.basename(os.path.dirname(os.path.abspath(note))) == f"{iid}.files"
+
 def catalog_ids(root):
     # id -> catalog group, so a fix type can be refused by group (Noema r2:
     # OPS-COMMS sealed as a camera fix when only catalog membership was checked).
@@ -287,7 +292,7 @@ def row_note(note, verdict_file):
     for key in ("instance", "verdict", "reviewed_instance", "submitted_sha", "result"):
         if e := one(nls, key):
             return False, f"note {e} (duplicate keys refuse, last-wins never seals)"
-    if os.path.basename(note) != fields(nls, "instance")[0] + "-submit.md":
+    if os.path.basename(note) != fields(nls, "instance")[0] + "-submit.md" and not _contract_note(note, fields(nls, "instance")[0]):
         return False, f"note filename {os.path.basename(note)!r} != <instance>-submit.md"
     if os.path.basename(verdict_file) != fields(nls, "reviewed_instance")[0] + "-verdict.md":
         return False, f"verdict filename {os.path.basename(verdict_file)!r} != <reviewed_instance>-verdict.md"
@@ -312,7 +317,7 @@ def scene_note(note, unit_file, scene_id, beat_ids_pin=None):
     for key in ("instance", "scene", "range", "background", "result"):
         if e := one(nls, key):
             return False, e
-    if os.path.basename(note) != fields(nls, "instance")[0] + "-submit.md":
+    if os.path.basename(note) != fields(nls, "instance")[0] + "-submit.md" and not _contract_note(note, fields(nls, "instance")[0]):
         return False, f"note filename {os.path.basename(note)!r} != <instance>-submit.md"
     doc, err = _strict_json(unit_file)
     if err:
@@ -467,7 +472,7 @@ def schema_note(note, diagnosis):
     for key in ("instance", "diagnosis", "verdict", "result"):
         if e := one(nls, key):
             return False, e
-    if os.path.basename(note) != fields(nls, "instance")[0] + "-submit.md":
+    if os.path.basename(note) != fields(nls, "instance")[0] + "-submit.md" and not _contract_note(note, fields(nls, "instance")[0]):
         return False, f"note filename {os.path.basename(note)!r} != <instance>-submit.md"
     if os.path.basename(fields(nls, "diagnosis")[0]) != fields(nls, "instance")[0] + "-diagnosis.md":
         return False, "note diagnosis path is not <instance>-diagnosis.md"
@@ -1837,6 +1842,11 @@ def selftest():
                    "submitted_sha: " + "a"*40 + "\nresult: reviewed row against contract\n")
         t(row_note(w("REV-1-submit.md", note_ok), verdict_file)[0],
           "row-note: honest note accepted")
+        os.makedirs(os.path.join(d, "REV-1.files"), exist_ok=True); os.makedirs(os.path.join(d, "REV-9.files"), exist_ok=True)
+        t(row_note(w("REV-1.files/submit.md", note_ok), verdict_file)[0],
+          "row-note: MINTGATE contract path REV-1.files/submit.md accepted")
+        t(not row_note(w("REV-9.files/submit.md", note_ok), verdict_file)[0],
+          "row-note: another instance's .files/submit.md refused")
         t(not row_note(w("REV-1-submit.md", note_ok.replace("not-effective", "effective")), verdict_file)[0],
           "row-note: contradicting note refused (Noema r2)")
         # --- row-verdict/row-note: Noema r4 plants ---

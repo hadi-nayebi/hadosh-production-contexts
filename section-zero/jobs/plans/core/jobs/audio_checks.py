@@ -600,7 +600,11 @@ def cmd_feel_note(note, instance, listen):
     bind to the listen record; filename binds to the instance."""
     if not note or not os.path.isfile(note):
         return [f"note {note!r} missing"]
-    if os.path.basename(note) != f"{instance}-submit.md":
+    # MINTGATE: the layer-contract form <instance>.files/submit.md binds the
+    # instance through its directory name; the legacy inbox form through the file name.
+    _contract = (os.path.basename(note) == "submit.md"
+                 and os.path.basename(os.path.dirname(os.path.abspath(note))) == f"{instance}.files")
+    if os.path.basename(note) != f"{instance}-submit.md" and not _contract:
         return [f"note filename {os.path.basename(note)!r} != {instance}-submit.md"]
     ls = [l.rstrip("\n") for l in open(note, encoding="utf-8")]
     keys = ("instance", "seams_changed", "seams_kept", "render_sha256", "result")
@@ -925,6 +929,14 @@ def selftest():
     open(os.path.join(d, "banana.md"), "w").write(note_ok)
     t(cmd_feel_note(os.path.join(d, "banana.md"), "I-1", good_l) != [],
       "r6: feel-note banana.md refused")
+    os.makedirs(os.path.join(d, "I-1.files"), exist_ok=True)
+    open(os.path.join(d, "I-1.files", "submit.md"), "w").write(note_ok)
+    t(cmd_feel_note(os.path.join(d, "I-1.files", "submit.md"), "I-1", good_l) == [],
+      "MINTGATE: contract path I-1.files/submit.md accepted")
+    os.makedirs(os.path.join(d, "I-2.files"), exist_ok=True)
+    open(os.path.join(d, "I-2.files", "submit.md"), "w").write(note_ok)
+    t(cmd_feel_note(os.path.join(d, "I-2.files", "submit.md"), "I-1", good_l) != [],
+      "MINTGATE: another instance's .files/submit.md refused")
     print(f"audio_checks selftest {ok}/{n}")
     return 0 if ok == n else 1
 

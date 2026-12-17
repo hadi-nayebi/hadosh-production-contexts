@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-ravi-R8
 type_version: 16
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 8 unit-10 at v16, ravi side: judge the noema-assembled unit-10 PDF variant (PDF-ASSEMBLE-U10-noema-R4 unit-10.pdf, real owed production input, this pdf_sha never legibility-judged;
   only the ravi-assembled variant was judged in R1 at v8/v9); objective: scale - largest assembled PDF in the chain (25 panels, 8 pages), render_set completeness and per-panel verdicts at the v16 V43 pin
@@ -249,6 +249,7 @@ history:
 - 2026-12-17T04:53:25+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 - '2026-12-17T05:37:57+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T04:51:02+00:00, age 47m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T08:11:57+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T05:08:51+00:00'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
@@ -267,6 +268,16 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T04:51:02+00:00, age 47m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T05:37:57+00:00'
+reviewed_at: '2026-12-17T08:11:57+00:00'
+reviewed_by_fallback: sprint0310 after ?m deadline
+review_wait_minutes: 200.9
+review:
+  by: ravi-sprint0310-stamp
+  verdict: 'yes'
+  evidence: 'deadline-fallback D63 (reassigned fallback-lane 05:37Z, maker Production-2347, reviewer non-maker/non-producer): run-checks pinned 6/6 exit0 (checklist/pdf_binding/render_width/render_set/font_binding/hq_note);
+    pdf_sha 3e1e9fa9 matches unit-10.pdf, 8pp 842x595, pdffonts Helvetica+Helvetica-Bold only, 8 renders 400px; sample render-2 P1 no caption P2-P4 typed captions under panels no balloons = 25/25 fail V5
+    correct, caption 4.75px@400=12.8@1080 size passes font fails, S1:P1/S3:P13/S4:P16 null correct; submit fail_count25 verdict fail bound'
+  at: '2026-12-17T08:11:57+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

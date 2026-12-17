@@ -746,6 +746,19 @@ def mint(tid, fill):
             _sid, _got = _pdoc.get("segment"), _pdoc.get("panel_ids")
             if _sid not in _want or _got != _want[_sid]:
                 raise SystemExit(f"mint {tid}: pages_file {_pf} segment {_sid} panel_ids {_got} != segments_file {_segf} segment {_sid} panels {_want.get(_sid)} — pages chained to a different segment plan refuse at mint, not at panel-map (A-138, r-1478)")
+    # MINTGATE (Hadi 2026-12-17 01:24 audit "did you take any shortcuts?"):
+    # three first-block test rounds were minted on inputs that could never
+    # pass -- RAISE10 U10/U12 with no HADI_FEEDBACK, FRESH-CHECK/LEGIBILITY U6
+    # on a DejaVuSans PDF LEGIBILITY bans, ASSEMBLE U6 REG1 mixing two segment
+    # plans. A test mint refuses when (a) an input is absent with no named
+    # producer in depends_on (feedback types need non-empty unit feedback),
+    # (b) two segment plans in its input chain disagree, (c) a pinned input
+    # PDF already uses a LEGIBILITY-banned font. core/jobs/mint_input_gate.py.
+    if fill.get("run_kind") == "test":
+        import mint_input_gate as _mig
+        _merr = _mig.errors(tid, fill, root=".")
+        if _merr:
+            raise SystemExit(f"mint {tid}: input gate refused (MINTGATE) — " + " | ".join(_merr))
     # A-52 (ASSET-ADOPT U7T R6 BLOCKED both sides, Context idle 6 wakes):
     # the type's step-2 evidence check (evidence cites asset_path verbatim,
     # evidence_sha recomputed, asset present, no duplicate registry entry)
@@ -853,11 +866,24 @@ def mint(tid, fill):
         resolve_placeholders(tid, fm, fill.get("resolve", {}), fill)
     except SystemExit:
         shutil.rmtree(os.path.join(INST, f"{iid}.files"), ignore_errors=True); raise   # no orphan sidecars
+    # MINTGATE layer (Hadi 2026-12-15 23:57 contract; 01:24 audit found
+    # hq/inbox_ravi/PDF-ASSEMBLE-U6-ravi-REG3-submit.md): a worker-role
+    # type's own submit note is rewritten to <iid>.files/submit.md in every
+    # instance field, then any worker target left under plans/hq/inbox_*
+    # refuses. Lead-role types keep their inbox notes.
+    import mint_input_gate as _mig2
+    _lane = str(tfm.get("default_lane") or "")
+    _mig2.remap_submit(fm, _lane)
+    _lerr = _mig2.inbox_target_errors(fm, _lane)
+    if _lerr:
+        shutil.rmtree(os.path.join(INST, f"{iid}.files"), ignore_errors=True)
+        raise SystemExit(f"mint {tid}: " + " | ".join(_lerr))
     # queueR207 (U9S2P5/P6 BLOCKED, r-1015): hq_note check named
     # plans/hq/ravi/<id>-submit.md while target_files named
     # plans/hq/inbox_ravi/... — seal impossible, found only after claim.
     # Every submit-note path a deliverable check reads must be a target.
     for d in fm.get("deliverables") or []:
+        if isinstance(d, dict) and d.get("input"): continue   # MINTGATE: an input gate reads ANOTHER instance's note (RAISE10 legibility_note); it is never this worker's target
         for note in re.findall(r"plans/hq/[\w.-]+/[\w.-]+-submit\.md", str(d.get("check") or "")):
             if note not in (fm.get("target_files") or []):
                 shutil.rmtree(os.path.join(INST, f"{iid}.files"), ignore_errors=True)
@@ -1331,6 +1357,13 @@ def check(iid, changed, before_dir=None, after_dir=None):
     return errs
 
 # ---------- seal / review / kill ----------
+def _is_submit_note(path):
+    """MINTGATE: a submit record is the legacy lead-inbox <id>-submit.md or the
+    layer-contract <id>.files/submit.md (mint remaps worker types to the latter)."""
+    p = str(path or "")
+    return p.endswith("-submit.md") or (p.endswith("/submit.md") and p.rsplit("/", 2)[-2].endswith(".files"))
+
+
 def _deliverable_present(path):
     """tldr1247 F1 [L:engine]: a deliverable may be a directory (PDF-SEG-DRAFT
     brief_files = <brief_dir>); present = non-empty file, or directory holding
@@ -1377,7 +1410,7 @@ def seal(iid, output):
     # U10 ravi R4 seal landed with no pdf/record. hq_note is exempt: the
     # lane writes it from the stamp this function prints.
     _missing = [d["path"] for d in fm.get("deliverables") or []
-                if isinstance(d, dict) and d.get("path") and not d["path"].endswith("-submit.md")
+                if isinstance(d, dict) and d.get("path") and not _is_submit_note(d["path"])
                 and not _deliverable_present(d["path"])]
     if _missing: raise SystemExit(f"seal {iid} refused: deliverable(s) absent from tree {_missing} — land outputs before sealing")
     if fm.get("lifecycle") == "CLAIMED": move(fm, "RUNNING")
@@ -1601,14 +1634,15 @@ def seal_evidence(fm):
         return f"done_at {fm['done_at']} seal_output {fm['seal_output']}"
     iid = fm.get("instance_id", "")
     hq = os.path.join(os.path.dirname(INST), "hq")
-    notes = sorted(glob.glob(os.path.join(hq, "inbox_*", iid + "-submit.md")))
+    notes = sorted(glob.glob(os.path.join(hq, "inbox_*", iid + "-submit.md"))
+                   + glob.glob(os.path.join(INST, iid + ".files", "submit.md")))   # MINTGATE contract path
     # watchdog1158: a submit note older than this claim is a prior attempt's
     # note (reactivate keeps it); it must not spare a stalled re-claim forever.
     if claimed:
         notes = [n for n in notes if dt.datetime.fromtimestamp(os.path.getmtime(n), dt.timezone.utc) >= claimed]
     if not notes: return None
     outs = [d["path"] for d in fm.get("deliverables") or []
-            if isinstance(d, dict) and d.get("path") and not d["path"].endswith("-submit.md")]
+            if isinstance(d, dict) and d.get("path") and not _is_submit_note(d["path"])]
     if not outs or not all(_deliverable_present(o) for o in outs): return None
     return f"submit note {notes[0]} + {len(outs)} deliverable(s) present"
 
@@ -1634,7 +1668,7 @@ def kill_scan(at=None, side=None):
                         fm["own_minutes"] = round((t - parse_t(fm["claimed_at"])).total_seconds() / 60, 1)
                 if not fm.get("seal_output"):
                     _outs = [d["path"] for d in fm.get("deliverables") or []
-                             if isinstance(d, dict) and d.get("path") and not d["path"].endswith("-submit.md")]
+                             if isinstance(d, dict) and d.get("path") and not _is_submit_note(d["path"])]
                     if _outs: fm["seal_output"] = _outs[0]
                 move(fm, "SUBMITTED", f"kill-scan seal evidence ({ev}) past kill_at {fm['kill_at']}")
                 write(p, fm, body)
@@ -1764,6 +1798,28 @@ def selftest():
     ok += expect_fail(mint, "T-DECL", dict(_decl, instance_id="DECLREGCANON", panel_ids='["P1"]', lead_inbox="inbox_ravi", run_kind="test", side="ravi", registry_file="plans/context/assets/registry.json"))  # MAIN-1743a test round refused canonical registry
     ok += expect_fail(mint, "T-DECL", dict(_decl, instance_id="DECLREGSIDE", panel_ids='["P1"]', lead_inbox="inbox_ravi", run_kind="test", side="ravi", registry_file="plans/context/assets/registry-test-noema.json"))  # MAIN-1743a wrong-side test copy refused
     assert mint("T-DECL", dict(_decl, instance_id="DECLREGOK", panel_ids='["P1"]', lead_inbox="inbox_ravi", run_kind="test", side="ravi", registry_file="plans/context/assets/registry-test-ravi.json")) == "DECLREGOK"; ok += 1  # MAIN-1743a per-side test registry mints
+    # MINTGATE (Hadi 01:24 audit): engine wiring of mint_input_gate -- with the
+    # real-tree marker present a test mint on an absent input refuses at mint,
+    # an existing input mints; production mints are not gated.
+    os.makedirs("plans/job_types", exist_ok=True); open("plans/job_types/check_types.py", "w").write("# marker")
+    os.makedirs("plans/context/units/unit-06", exist_ok=True); open("plans/context/units/unit-06/in.md", "w").write("x")
+    _mg = dict(_decl, panel_ids='["P1"]', lead_inbox="inbox_ravi", run_kind="test", side="ravi", completes_star_pair=True)
+    ok += expect_fail(mint, "T-DECL", dict(_mg, instance_id="MGABSENT", source=[{"path": "plans/context/units/unit-10/HADI_FEEDBACK_x.md", "sha": "abc"}]))  # MINTGATE a: absent input refused
+    assert mint("T-DECL", dict(_mg, instance_id="MGPRESENT", source=[{"path": "plans/context/units/unit-06/in.md", "sha": "abc"}])) == "MGPRESENT"; ok += 1  # MINTGATE: existing input mints
+    write(os.path.join(TYPES, "json", "T-WRK.md"), {"type_id": "T-WRK", "version": 1, "kind": "atomic", "subgroup": "audio-line",
+          "default_lane": "builder", "side_chats": ["context"], "filter_tags": ["md"], "estimated_minutes": 8}, "# body\n")
+    _wk = {"objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md", "plans/hq/inbox_ravi/WRKSUB-submit.md"],
+           "deliverables": [{"kind": "hq_note", "path": "plans/hq/inbox_ravi/WRKSUB-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/WRKSUB-submit.md --instance WRKSUB --keys result"}]}
+    assert mint("T-WRK", dict(_wk, instance_id="WRKSUB")) == "WRKSUB"; ok += 1
+    _wfm, _ = read(inst_path("WRKSUB")); assert "plans/job_instances/WRKSUB.files/submit.md" in _wfm["target_files"] and not any("inbox_" in x for x in _wfm["target_files"]) and "inbox_" not in json.dumps(_wfm["deliverables"]); ok += 1  # MINTGATE: worker submit remapped to <iid>.files/submit.md (target, deliverable path, check)
+    assert mint("T-WRK", {"instance_id": "WRKIN", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"],
+                          "deliverables": [{"kind": "gate", "input": True, "path": "plans/hq/inbox_ravi/LEG-1-submit.md", "check": "grep -q pass plans/hq/inbox_ravi/LEG-1-submit.md"}]}) == "WRKIN"; ok += 1  # MINTGATE: input-gate read of another instance's inbox note needs no target (RAISE10 legibility_note)
+    ok += expect_fail(mint, "T-WRK", {"instance_id": "WRKIN2", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md", "plans/hq/inbox_ravi/LEG-1-submit.md"],
+                          "deliverables": [{"kind": "gate", "input": True, "path": "plans/hq/inbox_ravi/LEG-1-submit.md", "check": "true"}]})  # MINTGATE: worker may not target another instance's inbox note
+    ok += expect_fail(mint, "T-WRK", {"instance_id": "WRKBAD", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md", "plans/hq/inbox_noema/n-1.md"]})  # MINTGATE: worker target under hq/inbox_* refused
+    assert mint("T-DECL", dict(_mg, instance_id="MGPROD", run_kind="production", source=[{"path": "plans/context/units/unit-10/HADI_FEEDBACK_x.md", "sha": "abc"}])) == "MGPROD"; ok += 1  # MINTGATE: production not gated
+    assert subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "mint_input_gate.py"), "--selftest"], capture_output=True).returncode == 0; ok += 1  # MINTGATE a/b/c planted cases
+    os.remove("plans/job_types/check_types.py")
     assert mint("T-DECL", dict(_decl, instance_id="DECLEXC", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="production", side="noema", production_exception="D44 ravi+noema")) == "DECLEXC"; ok += 1  # queueR303 valid exception mints live
     _efm, _ = read(inst_path("DECLEXC")); assert _efm["lifecycle"] == "PENDING"; ok += 1
     assert mint("T-DECL", dict(_decl, instance_id="DECLBADEXC", panel_ids='["P1"]', lead_inbox="inbox_noema", run_kind="production", side="noema", production_exception="ravi said ok")) == "DECLBADEXC"; ok += 1  # queueR303 vague exception mints HELD
@@ -2009,7 +2065,17 @@ def selftest():
     open("plans/job_instances/STALE1/out.txt", "w").write("done attempt 1\n")
     _old = (now() - dt.timedelta(hours=2)).timestamp()
     os.utime(os.path.join(_nd, "STALE1-submit.md"), (_old, _old))
+    # MINTGATE: contract-path submit (<iid>.files/submit.md) is seal evidence too
+    mint("T-FILL", {"instance_id": "SEALED2", "objective": "s", "source": [{"path": os.path.join(d, "src", "t.md")}],
+                    "target_files": ["plans/job_instances/SEALED2/out.txt", "plans/job_instances/SEALED2.files/submit.md"],
+                    "deliverables": [{"kind": "file", "path": "plans/job_instances/SEALED2/out.txt", "check": "true"},
+                                     {"kind": "hq_note", "path": "plans/job_instances/SEALED2.files/submit.md", "check": "true"}],
+                    "scope": {"unit": "SEALED2"}})
+    readiness("/"); claim("SEALED2", "w1")
+    os.makedirs("plans/job_instances/SEALED2", exist_ok=True); open("plans/job_instances/SEALED2/out.txt", "w").write("done\n")
+    os.makedirs(os.path.join(INST, "SEALED2.files"), exist_ok=True); open(os.path.join(INST, "SEALED2.files", "submit.md"), "w").write("sealed\n")
     _killed = kill_scan(iso(now() + dt.timedelta(minutes=21)))
+    assert "SEALED2" not in _killed and read(inst_path("SEALED2"))[0]["lifecycle"] == "SUBMITTED" and read(inst_path("SEALED2"))[0].get("seal_output") == "plans/job_instances/SEALED2/out.txt"; ok += 1  # MINTGATE contract submit = seal evidence, never the seal_output
     assert "SEALED1" not in _killed and read(inst_path("SEALED1"))[0]["lifecycle"] == "SUBMITTED"; ok += 1  # seal evidence flips, never deadlocks CLAIMED
     assert read(inst_path("SEALED1"))[0].get("done_at") and read(inst_path("SEALED1"))[0].get("seal_output"); ok += 1  # flip stamps seal fields
     assert sorted(_killed) == ["NOTEONLY", "OUTONLY", "STALE1"]; ok += 1  # half/stale evidence still kills

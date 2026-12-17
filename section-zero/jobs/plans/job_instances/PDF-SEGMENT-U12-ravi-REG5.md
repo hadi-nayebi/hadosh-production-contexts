@@ -97,7 +97,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U12-ravi-REG5
 type_version: 16
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'REGRESSION round REG5 (graduated PDF-SEGMENT v16 re-tested; run_kind test, no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL reopens the type
   as a proposal to Noema). Input: unit-12 locked transcript + compartment, never segmented in any test round (test rounds so far U6, U7, U8, U9, U11, U13). Objective: independent re-segmentation of unit-12
@@ -148,10 +148,18 @@ transcript_sha: f3992f4494fbbc916955c9bb46e9fb8381077e23
 video_json: plans/context/STANDARDS.draft.json
 skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
 input_sha: 628fd89e89728011784261d4de6fa09ef35a77d5
-critique: []
+critique:
+- pass: 1
+  by: MINTCRIT
+  at: '2026-12-17T07:12:43+00:00'
+  verdict: clean
+  note: 'MINTCRIT pass 1 (C1-C11: inputs exist+pass incl V44 font/feedback file/one producer chain, same input both sides, distinct objective, exact held_on, priority, PDF focus, current type version):
+    no findings'
+  side: ravi
 minted_by: ravi
 history:
 - 2026-12-17T06:59:28+00:00 PLANNED->PENDING minted
+- '2026-12-17T08:11:36+00:00 PENDING->INVALIDATED MINTCRIT pass2: deliverable check pinned unit-13 transcript sha 488d3f02 for unit-12 (clone_mint copy flaw, fixed); replaced by PDF-SEGMENT-U12-ravi-REG7'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

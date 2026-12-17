@@ -1,0 +1,550 @@
+#!/usr/bin/env python3
+"""mint_input_gate.py -- refuse a TEST mint whose inputs can never pass (MINTGATE).
+
+Source: Hadi 2026-12-17 01:24 audit ("did you take any shortcuts?") after three
+first-block test rounds were minted on inputs that could never pass:
+  * PDF-RAISE10 U10/U12 R1/R2 -- no HADI_FEEDBACK file exists for U10/U12 (only
+    U1-U6 have one); the type's instance_fill requires `<unit_dir>/HADI_FEEDBACK_*.md
+    @sha (non-empty)` in source, the fill simply omitted it.
+  * PDF-FRESH-CHECK-U6 R7 / PDF-LEGIBILITY-U6 R9 -- pinned an assembled PDF whose
+    captions are DejaVuSans, a font PDF-LEGIBILITY bans (V5, v13 r11-5); the
+    stamp chain behind them could never get a legibility pass.
+  * PDF-ASSEMBLE-U6 REG1 -- paired Noema's U6 segment plan with page files built on
+    Ravi's PDF-SEGMENT-U6-ravi-PROD plan (A-138); grouping differs.
+
+This module only refuses (never rewrites a fill). jobs.mint calls errors() for
+run_kind == test. Local working tree (cwd = polish root, same as jobs.mint); the
+landed-tree pin check stays in mint_queue_gate.py, whose A-138 ASSEMBLE plan
+check is reused here through a local-tree adapter, not duplicated.
+
+Gates
+ (a) input exists: every `plans/...` source path / input-path fill exists locally,
+     or a depends_on instance names it in target_files/may_create_paths (named
+     producer). Feedback types (PDF-RAISE10, PDF-APPLY) additionally need >=1
+     non-empty `<unit_dir>/HADI_FEEDBACK_*.md` pinned in source and present, unless a
+     depends_on PDF-STAMP80 instance is the named producer of that feedback.
+ (b) one producer chain: all segments.json plans reached from the fill's source and
+     its depends_on chain (depth 3) must agree on panel grouping; PDF-ASSEMBLE also
+     runs mint_queue_gate._assemble_plan_errors on the local tree.
+ (c) pinned PDF not banned by construction: for PDF consumers (FRESH-CHECK,
+     LEGIBILITY, STAMP80, FINAL100, RAISE10, APPLY) an existing pinned input PDF whose
+     pdffonts list contains a font from PDF-LEGIBILITY's banned default-sans set is
+     refused. LEGIBILITY/FRESH-CHECK may still mint it as a declared honest-fail round
+     (D31: "typed sans failing legibility until hand lettering lands is the honest
+     verdict") by filling `expected_verdict: FAIL` + `expected_verdict_reason`.
+
+Usage: mint_input_gate.py --selftest | check <type> <fill.json>
+"""
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+FEEDBACK_TYPES = ("PDF-RAISE10", "PDF-APPLY")
+# PDF-FRESH-CHECK is NOT a consumer here: it reads consistency, not lettering, and
+# its rounds on typed-sans U8-U14 PDFs were valid DONE runs (critique pass 1).
+PDF_CONSUMERS = ("PDF-LEGIBILITY", "PDF-STAMP80",
+                 "PDF-FINAL100", "PDF-RAISE10", "PDF-APPLY")
+REAL_TREE_MARKER = "plans/job_types/check_types.py"
+HONEST_FAIL_OK = ("PDF-LEGIBILITY",)
+PDF_KEYS = ("pdf", "pdf_path", "pdf_file", "unit_pdf", "source_pdf", "before_file")
+# input-path keys checked for existence (outputs such as pdf_file on ASSEMBLE/APPLY
+# are excluded below when they appear in target_files / may_create_paths)
+INPUT_KEYS = ("segments_file", "panel_list", "panel_map", "assemble_record",
+              "source_pdf", "source_consolidation", "unit_transcript", "transcript",
+              "legibility_checklist", "legibility_note", "before_file") + PDF_KEYS
+
+
+def _source_paths(fill):
+    out = []
+    for s in fill.get("source") or []:
+        if isinstance(s, dict):
+            p = s.get("path")
+        elif isinstance(s, str):
+            p = s.rpartition("@")[0].strip() if "@" in s else s.strip()
+        else:
+            p = None
+        if isinstance(p, str) and p.strip():
+            out.append(p.strip())
+    return out
+
+
+def _field(fill, k):
+    r = fill.get("resolve") if isinstance(fill.get("resolve"), dict) else {}
+    return fill.get(k, r.get(k))
+
+
+def _outputs(fill):
+    outs = set()
+    for k in ("target_files", "may_create_paths"):
+        v = _field(fill, k)
+        if isinstance(v, list):
+            outs |= {str(x) for x in v}
+    return outs
+
+
+def _read_inst(root, iid, reader=None):
+    """front matter dict of a local instance, or None."""
+    p = os.path.join(root, "plans", "job_instances", f"{iid}.md")
+    if not os.path.isfile(p):
+        return None
+    if reader:
+        try:
+            return reader(p)[0]
+        except Exception:
+            return None
+    import jobs as _j
+    try:
+        return _j.read(p)[0]
+    except Exception:
+        return None
+
+
+def _deps(fill):
+    d = _field(fill, "depends_on_instances")
+    if isinstance(d, str):
+        d = [x.strip() for x in d.split(",") if x.strip()]
+    return [x for x in (d or []) if isinstance(x, str)]
+
+
+def _matches(path, outputs):
+    return any(path == o or ("*" in o and glob.fnmatch.fnmatch(path, o)) or
+               ("*" in path and glob.fnmatch.fnmatch(o, path)) for o in outputs)
+
+
+def _unit_dir(fill):
+    ud = _field(fill, "unit_dir")
+    if isinstance(ud, str) and ud.strip():
+        return ud.strip().rstrip("/")
+    sc = fill.get("scope") if isinstance(fill.get("scope"), dict) else {}
+    m = re.search(r"-U(\d+)", str(fill.get("instance_id") or ""))
+    for u in (_field(fill, "unit_num"), sc.get("unit"), m.group(1) if m else None):
+        d = re.search(r"(\d+)", str(u)) if u is not None else None
+        if d:
+            return f"plans/context/units/unit-{int(d.group(1)):02d}"
+    return None
+
+
+def input_exists_errors(tid, fill, root=".", reader=None):
+    iid = fill.get("instance_id")
+    errs = []
+    own_outputs = _outputs(fill)
+    dep_outputs = set()
+    dep_fms = {}
+    for d in _deps(fill):
+        fm = _read_inst(root, d, reader)
+        dep_fms[d] = fm
+        if fm:
+            for k in ("target_files", "may_create_paths"):
+                if isinstance(fm.get(k), list):
+                    dep_outputs |= {str(x) for x in fm[k]}
+    cands = list(_source_paths(fill))
+    for k in INPUT_KEYS:
+        v = _field(fill, k)
+        if isinstance(v, str):
+            cands.append(v)
+    for k in ("pages_files",):
+        v = _field(fill, k)
+        if isinstance(v, list):
+            cands += [x for x in v if isinstance(x, str)]
+    seen = set()
+    for p in cands:
+        if p in seen or not p.startswith("plans/") or p in own_outputs:
+            continue
+        seen.add(p)
+        hits = glob.glob(os.path.join(root, p)) if "*" in p else (
+            [p] if os.path.exists(os.path.join(root, p)) else [])
+        if hits:
+            continue
+        if _matches(p, dep_outputs):
+            continue
+        errs.append(f"{iid}: input absent at mint and no depends_on instance produces it: {p} "
+                    f"-- mint on an input that exists, or name its producer in depends_on_instances (MINTGATE a)")
+    if tid in FEEDBACK_TYPES:
+        ud = _unit_dir(fill)
+        stamp_producer = any(
+            (dep_fms.get(d) or {}).get("type_id") == "PDF-STAMP80" or "PDF-STAMP80" in d
+            for d in _deps(fill))
+        fb_src = [p for p in _source_paths(fill) if re.search(r"/HADI_FEEDBACK_[^/]*\.md$", p)]
+        live = []
+        for p in fb_src:
+            fp = os.path.join(root, p)
+            if os.path.isfile(fp) and os.path.getsize(fp) > 0:
+                live.append(p)
+        present = [f for f in glob.glob(os.path.join(root, ud or "\0", "HADI_FEEDBACK_*.md"))
+                   if os.path.getsize(f) > 0] if ud else []
+        if not live and not (stamp_producer and tid == "PDF-APPLY"):
+            why = (f"source pins no HADI_FEEDBACK file" if not fb_src else
+                   f"pinned feedback {fb_src} missing/empty")
+            have = (f"; {ud} has {len(present)} non-empty HADI_FEEDBACK file(s)"
+                    if ud else "; unit_dir unresolvable")
+            errs.append(f"{iid}: {tid} needs Hadi feedback for its unit -- {why}{have}. "
+                        f"Mint it on a unit that has Hadi feedback (MINTGATE a)")
+    return errs
+
+
+def _plan_of(root, seg_path):
+    try:
+        doc = json.load(open(os.path.join(root, seg_path)))
+        segs = doc["segments"] if isinstance(doc, dict) else doc
+        return {s["id"]: [p["id"] if isinstance(p, dict) else p for p in s["panels"]]
+                for s in segs}
+    except Exception:
+        return None
+
+
+def _chain_plans(tid, fill, root, reader=None, depth=3, scopes=None):
+    """{segments.json path: via} reached from fill source + depends_on chain;
+    scopes[path] = segments that path binds ('*' = whole plan)."""
+    plans = {}
+    scopes = {} if scopes is None else scopes
+    for p in _source_paths(fill):
+        if p.endswith("/segments.json"):
+            plans.setdefault(p, "fill source")
+            scopes.setdefault(p, set()).add("*")
+    sf = _field(fill, "segments_file")
+    if isinstance(sf, str) and sf.endswith("segments.json"):
+        plans.setdefault(sf, "fill segments_file")
+        scopes.setdefault(sf, set()).add("*")
+    frontier, seen = list(_deps(fill)), set()
+    for _ in range(depth):
+        nxt = []
+        for d in frontier:
+            if d in seen:
+                continue
+            seen.add(d)
+            fm = _read_inst(root, d, reader)
+            if not fm:
+                continue
+            for p in _source_paths(fm):
+                if p.endswith("/segments.json"):
+                    plans.setdefault(p, f"chain {d}")
+                    sm = re.search(r"-U\d+(S\d+)\b", d)
+                    # a segment-scoped producer (…-U6S1-…) only binds its own
+                    # segment's grouping (mint_queue_gate "material only" rule)
+                    scopes.setdefault(p, set()).add(sm.group(1) if sm else "*")
+            for x in (fm.get("depends_on_instances") or []):
+                if isinstance(x, str):
+                    nxt.append(x)
+        frontier = nxt
+    return plans
+
+
+def chain_errors(tid, fill, root=".", reader=None):
+    iid = fill.get("instance_id")
+    errs = []
+    scopes = {}
+    plans = _chain_plans(tid, fill, root, reader, scopes=scopes)
+    parsed = {p: _plan_of(root, p) for p in plans}
+    known = {p: v for p, v in parsed.items() if v}
+    paths = sorted(known)
+    for i, a in enumerate(paths):
+        for b in paths[i + 1:]:
+            pa, pb = known[a], known[b]
+            sa, sb = scopes.get(a, {"*"}), scopes.get(b, {"*"})
+            if "*" in sa and "*" in sb:      # both bind the whole plan
+                segs = set(pa) | set(pb)
+            elif "*" in sa:                    # b binds only its own segments
+                segs = sb - {"*"}
+            elif "*" in sb:
+                segs = sa - {"*"}
+            else:                              # two scoped pins conflict only where they overlap
+                segs = sa & sb
+            diff = sorted(s for s in segs if pa.get(s) != pb.get(s))
+            if diff:
+                errs.append(f"{iid}: two segment plans in one input chain disagree (A-138): "
+                            f"{a} ({plans[a]}) vs {b} ({plans[b]}) differ at "
+                            f"{diff} -- mint every input from one "
+                            f"producer chain (MINTGATE b)")
+    if tid == "PDF-ASSEMBLE":
+        import mint_queue_gate as g
+
+        class LocalTree:
+            error = None
+
+            def lookup(self, p):
+                return ("blob", "local") if os.path.isfile(os.path.join(root, p)) else None
+
+            def read(self, p):
+                fp = os.path.join(root, p)
+                return open(fp, "rb").read() if os.path.isfile(fp) else None
+        for e in g._assemble_plan_errors(tid, iid, fill, LocalTree()):
+            if "not pinned in source" in e or "plan mismatch" in e or "cover" in e \
+                    or "superseded" in e or "segment_ids" in e:
+                errs.append(e + " (MINTGATE b)")
+    return list(dict.fromkeys(errs))
+
+
+def banned_fonts(root="."):
+    import font_pin_check as fpc
+    leg = os.path.join(root, "plans", "job_types", "pdf", "PDF-LEGIBILITY.md")
+    return fpc.banned_default(leg) if os.path.isfile(leg) else None
+
+
+def pdf_fonts(path):
+    try:
+        out = subprocess.run(["pdffonts", path], capture_output=True, text=True,
+                             timeout=60).stdout
+    except Exception:
+        return None
+    rows = [l for l in out.splitlines()[2:] if l.strip()]
+    return sorted({l.split()[0].split("+")[-1] for l in rows})
+
+
+def banned_pdf_errors(tid, fill, root=".", banned=None, fonts_of=pdf_fonts):
+    if tid not in PDF_CONSUMERS:
+        return []
+    iid = fill.get("instance_id")
+    banned = banned if banned is not None else banned_fonts(root)
+    if not banned:
+        return []
+    outs = _outputs(fill)
+    cands = [p for p in _source_paths(fill) if p.lower().endswith(".pdf")]
+    for k in PDF_KEYS:
+        v = _field(fill, k)
+        if isinstance(v, str) and v.lower().endswith(".pdf"):
+            cands.append(v)
+    honest = (tid in HONEST_FAIL_OK and str(_field(fill, "expected_verdict") or "").upper() == "FAIL"
+              and str(_field(fill, "expected_verdict_reason") or "").strip())
+    errs = []
+    for p in dict.fromkeys(cands):
+        if p in outs:
+            continue
+        fp = os.path.join(root, p)
+        if not os.path.isfile(fp):
+            continue
+        fonts = fonts_of(fp) or []
+        hit = sorted(set(fonts) & set(banned))
+        if hit and not honest:
+            errs.append(f"{iid}: pinned PDF {p} uses {hit}, banned by PDF-LEGIBILITY default-sans "
+                        f"set (V5) -- every downstream legibility pass fails by construction; "
+                        f"rebuild the PDF on standards caption_font (V44) first"
+                        + (", or declare expected_verdict: FAIL + expected_verdict_reason for an "
+                           "honest-fail round (D31)" if tid in HONEST_FAIL_OK else "")
+                        + " (MINTGATE c)")
+    return errs
+
+
+def errors(tid, fill, root=".", reader=None, banned=None, fonts_of=pdf_fonts):
+    if str(fill.get("run_kind") or "") != "test":
+        return []
+    # Real job tree only (cwd = polish root with the type catalog); engine
+    # selftest fixtures mint fake plans/... sources in temp dirs.
+    if not os.path.isfile(os.path.join(root, REAL_TREE_MARKER)):
+        return []
+    return list(dict.fromkeys(
+        input_exists_errors(tid, fill, root, reader)
+        + chain_errors(tid, fill, root, reader)
+        + banned_pdf_errors(tid, fill, root, banned, fonts_of)))
+
+
+
+# ---------------------------------------------------------------- submit path
+# Layer contract (Hadi 2026-12-15 23:57, TEMPLATE §3/§7): a WORKER's submit record
+# lives in plans/job_instances/<instance_id>.files/submit.md; lead inboxes are
+# lead-to-lead only. 65 worker-role types still carry
+# plans/hq/<lead_inbox>/<instance_id>-submit.md in their deliverables/target_files
+# (check_types W-LAYER front-matter flag), which is how
+# hq/inbox_ravi/PDF-ASSEMBLE-U6-ravi-REG3-submit.md got written. Mint rewrites
+# that one path to the contract path in every field of the instance (target_files,
+# may_create_paths, deliverable path AND check string, resolve, top-level strings),
+# then refuses any target still under plans/hq/inbox_* for a worker-role type.
+# Lead-role types (STAMP80, FINAL100, OPS-TLDR ...) keep their inbox notes.
+WORKER_LANES = ("builder", "condenser", "reviewer")
+INBOX_RX = re.compile(r"plans/hq/inbox_[A-Za-z0-9_-]+/")
+
+
+def contract_submit(iid):
+    return f"plans/job_instances/{iid}.files/submit.md"
+
+
+def remap_submit(fm, lane):
+    """Rewrite plans/hq/inbox_*/<iid>-submit.md -> contract path, in place.
+    Returns the number of strings changed. Worker-role lanes only."""
+    if lane not in WORKER_LANES:
+        return 0
+    iid = str(fm.get("instance_id") or "")
+    if not iid:
+        return 0
+    rx = re.compile(r"plans/hq/inbox_[A-Za-z0-9_-]+/" + re.escape(iid) + r"-submit\.md")
+    new = contract_submit(iid)
+    n = 0
+
+    def fix(v):
+        nonlocal n
+        if isinstance(v, str):
+            out = rx.sub(new, v)
+            if out != v:
+                n += 1
+            return out
+        if isinstance(v, list):
+            return [fix(x) for x in v]
+        if isinstance(v, dict):
+            return {k: fix(x) for k, x in v.items()}
+        return v
+    for k in list(fm):
+        if k in ("source", "depends_on_instances", "objective"):
+            continue  # inputs/prose: another instance's note is not this one's target
+        fm[k] = fix(fm[k])
+    return n
+
+
+def inbox_target_errors(fm, lane):
+    if lane not in WORKER_LANES:
+        return []
+    iid = fm.get("instance_id")
+    bad = []
+    for k in ("target_files", "may_create_paths"):
+        for x in fm.get(k) or []:
+            if isinstance(x, str) and INBOX_RX.search(x):
+                bad.append(x)
+    for d in fm.get("deliverables") or []:
+        if isinstance(d, dict) and not d.get("input") and INBOX_RX.search(str(d.get("path") or "")):   # input:true = reads another instance's note (RAISE10 legibility_note)
+            bad.append(str(d.get("path")))
+    return [f"{iid}: worker-role ({lane}) target under a lead inbox: {b} -- the submit record "
+            f"belongs in {contract_submit(iid)}; lead inboxes are lead-to-lead only (MINTGATE layer)"
+            for b in dict.fromkeys(bad)]
+
+def selftest():
+    import tempfile
+    d = tempfile.mkdtemp()
+
+    def W(p, s):
+        fp = os.path.join(d, p)
+        os.makedirs(os.path.dirname(fp), exist_ok=True)
+        open(fp, "w").write(s)
+        return p
+
+    def R(p):  # minimal front-matter reader: JSON body after '---json\n'
+        return json.load(open(p)), ""
+
+    def inst(iid, fm):
+        W(f"plans/job_instances/{iid}.md", json.dumps(dict(fm, instance_id=iid)))
+    ok, bad = 0, []
+
+    def t(name, cond):
+        nonlocal ok
+        if cond:
+            ok += 1
+        else:
+            bad.append(name)
+    W(REAL_TREE_MARKER, "# marker")
+    t("m0 no real-tree marker -> gate inert (engine fixtures)",
+      errors("PDF-RAISE10", dict(run_kind="test", instance_id="Z", source=[{"path": "plans/nope.md"}]), tempfile.mkdtemp(), R) == [])
+    ud = "plans/context/units/unit-10"
+    W(f"{ud}/consolidation_v2.json", "{}")
+    pdf10 = W("plans/job_instances/A-U10/unit-10.pdf", "%PDF")
+    W("plans/context/units/unit-06/HADI_FEEDBACK_20261214-1426.md", "item 1: fix it")
+    base = dict(run_kind="test", side="ravi", target_files=["plans/job_instances/X.md"])
+    # (a) RAISE10 on U10 with no feedback: real shape of PDF-RAISE10-U10-ravi-R1
+    f = dict(base, instance_id="PDF-RAISE10-U10-ravi-R1", unit_dir=ud,
+             source=[{"path": pdf10, "sha": "x"}, {"path": f"{ud}/consolidation_v2.json", "sha": "y"}])
+    e = errors("PDF-RAISE10", f, d, R, banned=[], fonts_of=lambda p: [])
+    t("a1 RAISE10 U10 no feedback refused", any("Hadi feedback" in x for x in e))
+    f6 = dict(f, instance_id="PDF-RAISE10-U6-ravi-R1", unit_dir="plans/context/units/unit-06",
+              source=f["source"] + [{"path": "plans/context/units/unit-06/HADI_FEEDBACK_20261214-1426.md", "sha": "z"}])
+    t("a2 RAISE10 U6 with feedback mints", errors("PDF-RAISE10", f6, d, R, banned=[], fonts_of=lambda p: []) == [])
+    W("plans/context/units/unit-07/HADI_FEEDBACK_empty.md", "")
+    f7 = dict(f6, instance_id="PDF-RAISE10-U7-ravi-R1", unit_dir="plans/context/units/unit-07",
+              source=f["source"] + [{"path": "plans/context/units/unit-07/HADI_FEEDBACK_empty.md", "sha": "z"}])
+    t("a3 empty feedback file refused", any("Hadi feedback" in x for x in errors("PDF-RAISE10", f7, d, R, banned=[], fonts_of=lambda p: [])))
+    fm = dict(base, instance_id="PDF-FRESH-CHECK-U9-ravi-R1", source=[{"path": "plans/job_instances/NOPE/unit-09.pdf", "sha": "x"}])
+    t("a4 absent input refused", any("input absent" in x for x in errors("PDF-FRESH-CHECK", fm, d, R, banned=[], fonts_of=lambda p: [])))
+    inst("PDF-ASSEMBLE-U9-ravi-R1", {"type_id": "PDF-ASSEMBLE", "target_files": ["plans/job_instances/NOPE/unit-09.pdf"]})
+    fm2 = dict(fm, depends_on_instances=["PDF-ASSEMBLE-U9-ravi-R1"])
+    t("a5 absent input with named producer mints", errors("PDF-FRESH-CHECK", fm2, d, R, banned=[], fonts_of=lambda p: []) == [])
+    inst("PDF-STAMP80-U8-ravi-R1", {"type_id": "PDF-STAMP80", "target_files": []})
+    fa = dict(base, instance_id="PDF-APPLY-U8-ravi-R1", unit_dir="plans/context/units/unit-08",
+              depends_on_instances=["PDF-STAMP80-U8-ravi-R1"], source=[])
+    t("a6 APPLY held on STAMP80 producer mints", errors("PDF-APPLY", fa, d, R, banned=[], fonts_of=lambda p: []) == [])
+    t("a7 production mint not gated", errors("PDF-RAISE10", dict(f, run_kind="production"), d, R, banned=[], fonts_of=lambda p: []) == [])
+    # (b) two plans in one chain disagree (U6 shape: S3=P6,P7 vs S3=P6 / S4=P7..)
+    W("plans/job_instances/SEG-N/segments.json", json.dumps({"segments": [
+        {"id": "S1", "panels": ["P1"]}, {"id": "S3", "panels": ["P6", "P7"]}]}))
+    W("plans/job_instances/SEG-R/segments.json", json.dumps({"segments": [
+        {"id": "S1", "panels": ["P1"]}, {"id": "S3", "panels": ["P6"]}, {"id": "S4", "panels": ["P7"]}]}))
+    inst("IMG-R", {"type_id": "PDF-SEG-IMAGE", "source": [{"path": "plans/job_instances/SEG-R/segments.json"}]})
+    fb = dict(base, instance_id="PDF-FRESH-CHECK-U6-ravi-R9",
+              source=[{"path": "plans/job_instances/SEG-N/segments.json", "sha": "a"}],
+              depends_on_instances=["IMG-R"])
+    t("b1 mixed producer chains refused", any("disagree" in x for x in errors("PDF-FRESH-CHECK", fb, d, R, banned=[], fonts_of=lambda p: [])))
+    inst("DRAFT-U6S1-x", {"type_id": "PDF-SEG-DRAFT", "source": [{"path": "plans/job_instances/SEG-N/segments.json"}]})
+    fb4 = dict(base, instance_id="PDF-LEGIBILITY-U6-ravi-R11",
+               source=[{"path": "plans/job_instances/SEG-R/segments.json", "sha": "a"}],
+               depends_on_instances=["DRAFT-U6S1-x"])
+    t("b4 segment-scoped chain pin with identical grouping is provenance, mints",
+      errors("PDF-LEGIBILITY", fb4, d, R, banned=[], fonts_of=lambda p: []) == [])
+    inst("DRAFT-U6S3-x", {"type_id": "PDF-SEG-DRAFT", "source": [{"path": "plans/job_instances/SEG-N/segments.json"}]})
+    fb5 = dict(fb4, instance_id="PDF-LEGIBILITY-U6-ravi-R12", depends_on_instances=["DRAFT-U6S1-x", "DRAFT-U6S3-x"])
+    t("b5 segment-scoped chain pin with differing grouping (S3) refused",
+      any("disagree" in x for x in errors("PDF-LEGIBILITY", fb5, d, R, banned=[], fonts_of=lambda p: [])))
+    t("a8 unit parsed from scope 'unit-10' form", _unit_dir({"scope": {"unit": "unit-10"}}) == "plans/context/units/unit-10")
+    fb2 = dict(fb, source=[{"path": "plans/job_instances/SEG-R/segments.json", "sha": "a"}])
+    t("b2 one producer chain mints", errors("PDF-FRESH-CHECK", fb2, d, R, banned=[], fonts_of=lambda p: []) == [])
+    W("plans/job_instances/IMG-R/pages.json", json.dumps({"segment": "S3", "panel_ids": ["P6"]}))
+    fasm = dict(base, instance_id="PDF-ASSEMBLE-U6-ravi-R9", segments_file="plans/job_instances/SEG-N/segments.json",
+                pages_files=["plans/job_instances/IMG-R/pages.json"],
+                source=[{"path": "plans/job_instances/SEG-N/segments.json", "sha": "a"},
+                        {"path": "plans/job_instances/IMG-R/pages.json", "sha": "b"}])
+    t("b3 ASSEMBLE plan mismatch refused (mint_queue_gate reused)",
+      any("plan mismatch" in x for x in errors("PDF-ASSEMBLE", fasm, d, R, banned=[], fonts_of=lambda p: [])))
+    # (c) pinned PDF uses a banned font
+    BAN = ["Helvetica", "DejaVuSans"]
+    pdf6 = W("plans/job_instances/ASM-U6/unit-06.pdf", "%PDF")
+    fc = dict(base, instance_id="PDF-LEGIBILITY-U6-ravi-R9", pdf_file=pdf6, source=[{"path": pdf6, "sha": "q"}])
+    dv = lambda p: ["DejaVuSans"]
+    t("c1 DejaVuSans PDF refused for LEGIBILITY", any("MINTGATE c" in x for x in errors("PDF-LEGIBILITY", fc, d, R, banned=BAN, fonts_of=dv)))
+    t("c2 PatrickHand PDF mints", errors("PDF-LEGIBILITY", fc, d, R, banned=BAN, fonts_of=lambda p: ["PatrickHand-Regular"]) == [])
+    t("c3 declared honest-fail LEGIBILITY round mints",
+      errors("PDF-LEGIBILITY", dict(fc, expected_verdict="FAIL", expected_verdict_reason="D31 typed-sans measurement"),
+             d, R, banned=BAN, fonts_of=dv) == [])
+    t("c4 STAMP80 cannot declare honest fail",
+      any("MINTGATE c" in x for x in errors("PDF-STAMP80", dict(fc, instance_id="PDF-STAMP80-U6-ravi-R2", expected_verdict="FAIL", expected_verdict_reason="x"), d, R, banned=BAN, fonts_of=dv)))
+    t("c5 raster PDF (no fonts, approved U1-U5 shape) mints", errors("PDF-LEGIBILITY", fc, d, R, banned=BAN, fonts_of=lambda p: []) == [])
+    fo = dict(base, instance_id="PDF-ASSEMBLE-U6-ravi-R10", pdf_file=pdf6, target_files=[pdf6], source=[])
+    t("c6 ASSEMBLE output PDF not checked", banned_pdf_errors("PDF-ASSEMBLE", fo, d, BAN, dv) == [])
+    # submit path: PDF-FRESH-CHECK real shape (reviewer lane)
+    fmx = {"instance_id": "PDF-FRESH-CHECK-U6-ravi-R8", "lead_inbox": "inbox_ravi",
+           "target_files": ["plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R8/fresh_check_x.md",
+                            "plans/hq/inbox_ravi/PDF-FRESH-CHECK-U6-ravi-R8-submit.md"],
+           "deliverables": [{"kind": "hq_note", "path": "plans/hq/inbox_ravi/PDF-FRESH-CHECK-U6-ravi-R8-submit.md",
+                             "check": "python3 plans/core/jobs/pdf_fresh_check.py note plans/hq/inbox_ravi/PDF-FRESH-CHECK-U6-ravi-R8-submit.md --instance PDF-FRESH-CHECK-U6-ravi-R8"}],
+           "source": [{"path": "plans/hq/inbox_ravi/PDF-LEGIBILITY-U6-ravi-R10-submit.md"}]}
+    t("s1 unremapped worker inbox target refused", len(inbox_target_errors(fmx, "reviewer")) == 1)
+    nch = remap_submit(fmx, "reviewer")
+    cs = "plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R8.files/submit.md"
+    t("s2 remap rewrites target, deliverable path and check", nch == 3 and cs in fmx["target_files"]
+      and fmx["deliverables"][0]["path"] == cs and cs in fmx["deliverables"][0]["check"]
+      and "inbox_ravi" not in fmx["deliverables"][0]["check"])
+    t("s3 after remap no inbox target", inbox_target_errors(fmx, "reviewer") == [])
+    t("s4 sources (another instance's note) untouched", fmx["source"][0]["path"].startswith("plans/hq/inbox_ravi/"))
+    lead = {"instance_id": "PDF-STAMP80-U6-ravi-R1", "target_files": ["plans/hq/inbox_ravi/PDF-STAMP80-U6-ravi-R1-submit.md"]}
+    t("s5 lead-role type keeps inbox note", remap_submit(lead, "lead") == 0 and inbox_target_errors(lead, "lead") == [])
+    oth = {"instance_id": "X-1", "target_files": ["plans/hq/inbox_noema/n-9.md"]}
+    t("s6 non-submit inbox write by worker refused", len(inbox_target_errors(oth, "builder")) == 1)
+    rz = {"instance_id": "PDF-RAISE10-U6-ravi-R3", "target_files": ["plans/hq/inbox_ravi/PDF-RAISE10-U6-ravi-R3-submit.md"],
+          "deliverables": [{"kind": "gate", "input": True, "path": "plans/hq/inbox_ravi/PDF-LEGIBILITY-U6-ravi-R9-submit.md", "check": "x"},
+                           {"kind": "hq_note", "path": "plans/hq/inbox_ravi/PDF-RAISE10-U6-ravi-R3-submit.md", "check": "y"}]}
+    remap_submit(rz, "builder")
+    t("s7 input-gate read of another instance's inbox note kept and allowed", rz["deliverables"][0]["path"].startswith("plans/hq/inbox_ravi/PDF-LEGIBILITY")
+      and inbox_target_errors(rz, "builder") == [])
+    n = ok + len(bad)
+    print(f"mint_input_gate selftest {ok}/{n}" + (f" FAIL {bad}" if bad else ""))
+    return 0 if not bad else 1
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a[:1] == ["--selftest"]:
+        sys.exit(selftest())
+    if a[:1] == ["check"] and len(a) == 3:
+        e = errors(a[1], json.load(open(a[2])))
+        print("\n".join(e) or "OK")
+        sys.exit(1 if e else 0)
+    print(__doc__)
+    sys.exit(2)
