@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "MINTLOOP-1443C",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U1-noema-CAL9.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "MINTLOOP-C field fixes: LEGIBILITY R16-R20 both copies aspect text added to objective (LEGOBJ-1316 never landed); CAL9 U1/U4/U5 both copies whole skill pin pair (skill_path+skill_sha db4120f8, C51); land the 3 mint-written CAL9 anchor-record.txt sources (blob = pinned sha, absent at head)",
+  "enqueued_at": 1797536646.8609924
+ },
+ {
+  "job_id": "ENGFIX-1532",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "job_instances/PDF-LEGIBILITY-U1-noema-CAL9.md",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "job_types/_plan_jobs/star_ledger.py",
+   "plan/CLIENT_READ.md",
+   "plan/DESIGN_LOG.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 2232,
+  "lines_removed": 686,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger 38 (LEGIBILITY U10 R15 genuine) + star_ledger.py 3-way merge (branch D64 one-sided + local batch/counting split, selftest 136/136) + CAL9 merge (remote critique, local skill pin) + DESIGN_LOG D74/CLIENT_READ 14:52 batch-flaw + asks closed A-383/A-367/A-329/A-334/A-411/A-423/A-429/A-430 + PIPELINE regen",
+  "enqueued_at": 1797539399.3295567
+ },
+ {
+  "job_id": "SWEEP-1530",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1520-resp.md",
+   "hq/team_ravi/production-20261217-1528__production__1528.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

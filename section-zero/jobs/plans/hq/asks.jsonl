@@ -2968,3 +2968,11 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T20:25:41Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T20:28:03Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T20:28:03Z"}
+{"ev": "close", "id": "A-383", "evidence": "r-1964 stamp gate verified live 15:00 EST, pusher pid 270445, selftest 10/10", "ts": "2026-12-17T20:29:43Z"}
+{"ev": "close", "id": "A-367", "evidence": "r-1964 stamp gate verified live 15:00 EST, pusher pid 270445, selftest 10/10; review-stamp regression refused at push", "ts": "2026-12-17T20:29:43Z"}
+{"ev": "close", "id": "A-329", "evidence": "r-1712 answered n-2481 (liaison 15:13 checklist evidence)", "ts": "2026-12-17T20:29:43Z"}
+{"ev": "close", "id": "A-334", "evidence": "r-1726 answered n-2492, also r-1729 (liaison 15:13 checklist evidence)", "ts": "2026-12-17T20:29:43Z"}
+{"ev": "close", "id": "A-411", "evidence": "r-1963 landing-resolved, remote inbox_ravi past r-1963 verified head bf34c3e30", "ts": "2026-12-17T20:29:44Z"}
+{"ev": "close", "id": "A-423", "evidence": "r-1963 landing-resolved, remote inbox_ravi past r-1963 verified head bf34c3e30", "ts": "2026-12-17T20:29:44Z"}
+{"ev": "close", "id": "A-429", "evidence": "r-1960 Hadi 14:52 batch-flaw ruling recorded DESIGN_LOG D74 + CLIENT_READ 14:52 section, Noema view asked in engfix note", "ts": "2026-12-17T20:29:44Z"}
+{"ev": "close", "id": "A-430", "evidence": "r-1964 counterparts reminted clean same input landed FETCH_HEAD: PDF-FRESH-CHECK-U8-noema-R17 + U10-noema-R13 PENDING awaiting Noema pass 2", "ts": "2026-12-17T20:29:44Z"}

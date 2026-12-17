@@ -235,6 +235,86 @@ def git(repo, *args):
         raise subprocess.CalledProcessError(r.returncode, ['git', *args], r.stdout, r.stderr)
 
 
+def batch_show(repo, specs, runner=None, raw=False):
+    """STARCDL timeout fix (sprint 00:35 killed at 100 s): one `git show` subprocess
+    per instance/submit note/type version cost ~130 ms each on this cell (measured
+    685 shows = 88.6 s of a run that never finished in 280 s). One
+    `git cat-file --batch` process reads every `<rev>:<path>` spec instead.
+    Returns {spec: text or None (missing)}; same bytes `git show` printed."""
+    specs = list(dict.fromkeys(specs))
+    if not specs:
+        return {}
+    if runner is None:
+        # blob:none mirror: a fresh FETCH_HEAD's blobs are not local, and cat-file
+        # lazy-fetches each one in its own round trip (measured: 88.8 s for one
+        # batch). rev-parse resolves <rev>:<path> through trees only (no blob
+        # fetch); one prefetch then makes every read local.
+        pspecs = [x for x in specs if ':' in x]
+        rp = subprocess.run(['git', '-C', repo, 'rev-parse', *pspecs], capture_output=True, text=True)
+        if rp.returncode == 0:
+            shas = dict(zip(pspecs, rp.stdout.split()))
+            shas.update({x: x for x in specs if ':' not in x})
+            prefetch_blobs(repo, list(shas.values()))
+            # A sha absent from the mirror (a pin to a blob that never reached
+            # origin, e.g. an unlanded local edit) costs ~20 s of CPU per lookup
+            # here: git scans every pack (495 packs, auto-gc blocked by gc.log)
+            # then re-prepares and lazy-fetches. Answer those None without asking.
+            have = local_objects(repo)
+            if have is not None:
+                gone = [x for x in specs if shas.get(x) and shas[x] not in have]
+                specs = [x for x in specs if x not in gone]
+                miss = {x: None for x in gone}
+                return {**miss, **batch_show(repo, specs, runner=lambda inp: subprocess.run(
+                    ['git', '-C', repo, 'cat-file', '--batch'], input=inp, capture_output=True), raw=raw)} if specs else miss
+    run = runner or (lambda inp: subprocess.run(['git', '-C', repo, 'cat-file', '--batch'],
+                                                input=inp, capture_output=True))
+    r = run(('\n'.join(specs) + '\n').encode())
+    if r.returncode != 0:
+        raise subprocess.CalledProcessError(r.returncode, ['git', 'cat-file', '--batch'], r.stdout, r.stderr)
+    out, i, got = r.stdout, 0, {}
+    for spec in specs:
+        nl = out.index(b'\n', i)
+        head = out[i:nl].decode(errors='replace').split()
+        i = nl + 1
+        if len(head) == 3 and head[1] in ('blob', 'tree', 'commit', 'tag'):
+            size = int(head[2])
+            got[spec] = out[i:i + size] if raw else out[i:i + size].decode(errors='replace')
+            i += size + 1   # trailing LF after each object
+        else:               # '<spec> missing' / ambiguous
+            got[spec] = None
+    return got
+
+
+def local_objects(repo, runner=None):
+    """Every object id present in the mirror's packs/loose store, without any
+    lazy fetch (~0.1 s for ~99k objects). None if git cannot list them."""
+    run = runner or (lambda: subprocess.run(['git', '-C', repo, 'cat-file', '--batch-all-objects',
+                                              '--batch-check=%(objectname)'], capture_output=True, text=True))
+    try:
+        r = run()
+        return set(r.stdout.split()) if r.returncode == 0 else None
+    except Exception:
+        return None
+
+
+def prefetch_blobs(repo, shas, runner=None):
+    """STARCDL: the mirror is a blob:none partial clone, so each unseen blob read
+    lazy-fetches from origin in its own round trip (measured 12 resolves = 32.5 s,
+    ~2.7 s each, longer when the network is slow: the 00:35 100 s kill). One
+    `git fetch` of every needed blob sha first (git transport, no API token), then
+    reads are local. Best effort: a failed prefetch leaves the old lazy path."""
+    shas = sorted({x for x in shas if re.fullmatch(r'[0-9a-f]{40}', x or '')})
+    if not shas:
+        return 0
+    run = runner or (lambda cmd: subprocess.run(cmd, capture_output=True, timeout=60))
+    try:
+        r = run(['git', '-C', repo, '-c', 'fetch.negotiationAlgorithm=noop', 'fetch', '-q', '--no-tags',
+                 '--no-write-fetch-head', '--recurse-submodules=no', 'origin', *shas])  # no --filter: blob:none drops explicitly wanted blobs too (measured: cat-file still lazy-fetched)
+        return len(shas) if r.returncode == 0 else -1
+    except Exception:
+        return -1
+
+
 def pin_ref(repo, ref):
     """Resolve ref (usually FETCH_HEAD) to a commit sha once, with retry."""
     return git(repo, 'rev-parse', '--verify', f'{ref}^{{commit}}').strip()
@@ -328,6 +408,10 @@ def parse_attempt(fm):
         'input': inp, 'own_minutes': own,
         'minted': minted, 'claimed': ts(fm.get('claimed_at')), 'done': done,
         'claimed_by': str(fm.get('claimed_by') or ''), 'skill_sha': str(fm.get('skill_sha') or ''),
+        # D64 (Hadi 2026-12-17 00:40 claim deadline, CLAIMDL-0041): an idle lane
+        # of the OTHER side ran this copy after the 30m claim deadline; the
+        # side field is unchanged but the run is not this side's evidence.
+        'run_by_other_side': str(fm.get('run_by_other_side') or ''),
         'reviews': reviews, 'history_reviews': history_reviews,
         # D59 deadline drain (r-1376/r-1382, n-2354/n-2356 split):
         # deterministic check-review counts toward a star only with the
@@ -437,6 +521,47 @@ def round_number(inst_id):
     return (m.group(1), int(m.group(2))) if m else None
 
 
+def round_key(inst_id):
+    """STARPAIR (Hadi 01:37 "how many test minted jobs resulted in stars"):
+    a round is the named round -- the instance id with its side token
+    removed. PDF-SEG-CONTEXT-U10S1-ravi-REG2 paired with
+    PDF-SEG-CONTEXT-U6S1-noema-* and PANEL-IMAGE-U14S2P5-ravi-REG4 with three
+    different noema instances, each listed as a 'failed' round: 215 failed
+    rounds, ~95% of them two unrelated jobs. Copies pair only within one
+    key; a copy whose other side has not run is pending, never failed.
+    Redo suffixes (-R, R1-R) and variant letters/versions (R4C, R4B, R4V2,
+    R4-V2) stay inside their round; round<n>/r<n> read as R<n>. Ids with
+    no side token key on the whole id."""
+    s = str(inst_id or '')
+    m = re.match(r'^(.*?)-(ravi|noema)(?:-(.*))?$', s)
+    if not m:
+        return s
+    prefix, suf = m.group(1), (m.group(3) or '')
+    suf = re.sub(r'(?i)(?:-?(?<![a-z])R)+$', '', suf) if re.search(r'(?i)(^|-)R$', suf) else suf
+    suf = suf.strip('-')
+    mm = re.match(r'(?i)^(?:round|r)(\d+)', suf)
+    if mm:
+        suf = 'R' + mm.group(1)
+    else:
+        mm = re.match(r'^([A-Za-z]+?)(\d+)', suf)
+        if mm:
+            suf = mm.group(1).upper() + mm.group(2)
+        else:
+            suf = re.sub(r'(?i)(-R)+$', '', suf).upper()
+    return prefix + '|' + suf
+
+
+def pending_other_side(attempts):
+    """STARPAIR: DONE copies whose round key has no DONE copy on the other
+    side yet -- waiting for the other side, not failed."""
+    live = [a for a in attempts if a['lifecycle'] == 'DONE' and a['done']]
+    def partner(a, b):
+        return b['side'] != a['side'] and (
+            round_key(b['instance']) == round_key(a['instance'])
+            or (norm_side_input(b['input']) == norm_side_input(a['input']) and b['version'] == a['version']))
+    return [a['instance'] for a in live if not any(partner(a, b) for b in live)]
+
+
 def norm_side_input(inp):
     """objquest8 (n-2285): a per-side container path (registry-test-ravi
     vs registry-test-noema, inbox_ravi vs inbox_noema) is where a side
@@ -462,26 +587,30 @@ def maker_side(a):
     return a.get('side')
 
 
-def one_sided(a, pair):
-    """D64 presence-based (r-1486 shape, landed queueR379 after
-    n-2386 contest showed maker_side parse-guess still in git):
-    (1) run_by_other_side present at all on either copy = one-sided
-        (emitted free string 'ravi-Production after 53m claim
-        deadline' on PDF-SEG-DRAFT-U8S3-noema-REG2; presence is the
-        evidence, never parse it);
-    (2) claimed_by explicit leading side token != instance side
-        = one-sided;
-    (3) paired_makers naming one maker side for both copies
-        = one-sided. Bare lane names never guessed."""
-    for x in (a, pair):
-        rbo = x.get('run_by_other_side')
-        if rbo not in (None, False, '') and str(rbo).strip().lower() not in ('false', 'no', '0', 'none'):
+def _rbo(x):
+    r = x.get('run_by_other_side')
+    return r not in (None, False, '') and str(r).strip().lower() not in ('false', 'no', '0', 'none', '')
+
+
+def one_sided(a, pair=None):
+    """D64 union (ENGFIX merge 2026-12-17: local counting split + branch
+    queueR379): one side made both copies -> one-sided, never a star.
+    Single-copy evidence: run_by_other_side present at all (free string
+    'ravi-Production after 53m claim deadline'; presence is evidence,
+    never parse it), or claimed_by explicit leading side token !=
+    instance side. Pair evidence adds: paired_makers naming one maker
+    side for both copies. Bare lane names never guessed."""
+    for x in ((a,) if pair is None else (a, pair)):
+        if _rbo(x):
             return True
         m = re.match(r'\s*(ravi|noema)(?![a-z])', str(x.get('claimed_by') or '').lower())
         if m and x.get('side') and m.group(1) != x.get('side'):
             return True
+    if pair is None:
+        return False
     return bool(maker_side(a) and maker_side(a) == maker_side(pair)
                 and (a.get('paired_makers') or pair.get('paired_makers')))
+
 
 
 def rounds_for(attempts):
@@ -507,7 +636,29 @@ def rounds_for(attempts):
         if a['instance'] in used or not opp:
             continue
         same = [b for b in opp if norm_side_input(b['input']) == norm_side_input(a['input']) and b['version'] == a['version']]
-        pair = same[-1] if same else opp[-1]
+        # D64: prefer a copy its own side ran, so a claim-deadline copy never
+        # hides a genuine two-sided partner.
+        same.sort(key=lambda b: not one_sided(b))   # stable: genuine copies last
+        # STARPAIR: among same-input copies prefer the same named round
+        # (u4p2-P1 with P1, not P4); same input+version is the pairing
+        # evidence itself, so a differently-labelled copy (U9 R6 with CONF)
+        # still pairs. A differing-input copy is a failed round only within
+        # the same named round; otherwise it is another job, and this copy
+        # stays pending the other side (counted by pending_other_side).
+        # a cross-label pair never steals a copy whose own named round has
+        # a same-input partner on this side (u4p2 P4-noema must not take
+        # P1-ravi while P1-noema exists).
+        same = [b for b in same if round_key(b['instance']) == round_key(a['instance'])
+                or not any(c['side'] == a['side'] and c['instance'] not in used
+                           and c['instance'] != a['instance']
+                           and round_key(c['instance']) == round_key(b['instance'])
+                           and norm_side_input(c['input']) == norm_side_input(b['input'])
+                           and c['version'] == b['version'] for c in live)]
+        same.sort(key=lambda b: round_key(b['instance']) == round_key(a['instance']))
+        keyed = [b for b in opp if round_key(b['instance']) == round_key(a['instance'])]
+        if not same and not keyed:
+            continue
+        pair = same[-1] if same else keyed[-1]
         end_t = max([t for t in (review_at(a), review_at(pair), a['done'], pair['done']) if t])
         ok = review_ok(a) and review_ok(pair)
         # D59 pair guards: a round relying on a check-review stamp (no
@@ -534,6 +685,11 @@ def rounds_for(attempts):
             r['result'] = 'one-sided'
         elif same and sv[0] and sv[1] and sv[0] != sv[1]:
             r['result'] = 'divergent'
+        elif same and (one_sided(a) or one_sided(pair)):
+            # D64: one side ran both copies (claim deadline). Counted as runs,
+            # never a two-sided star; attempts not consumed, so a copy the
+            # other side runs itself can still pair into a real star.
+            r['result'] = 'one-sided'
         elif same and ok:
             r['result'] = 'star'
         elif same:
@@ -561,11 +717,11 @@ def version_history(repo, ref, typ, group):
 
 def _version_history_path(repo, ref, path, hist):
     out = git(repo, 'log', ref, '--format=%H %cI', '--', path)
-    for line in out.splitlines():
-        h, t = line.split(' ', 1)
-        try:
-            body = git(repo, 'show', f'{h}:{path}')
-        except subprocess.CalledProcessError:
+    rows = [line.split(' ', 1) for line in out.splitlines() if ' ' in line]
+    bodies = batch_show(repo, [f'{h}:{path}' for h, _ in rows])
+    for h, t in rows:
+        body = bodies.get(f'{h}:{path}')
+        if body is None:
             continue
         m = re.search(r'^version:\s*(\d+)', body, re.M)
         if m:
@@ -651,8 +807,17 @@ def build(attempts_by_job, versions_by_job, reviews_by_job, now, load=None, tota
                    and not any(hold_matches(h, typ, r) for h in holds)]
         proven_v = {int(r[side]['version']) for r in counted
                     for side in ('ravi', 'noema') if str(r[side]['version']).isdigit()}
-        pending_v = sorted(v for v, t in vfirst.items()
-                           if prev_t and t and t > prev_t and v not in proven_v)
+        # TLDR-0022a (PDF-ASSEMBLE v13): pending is a VERSION fact, not a
+        # first-seen-time fact. v13 landed 2026-12-16T18:38Z, before the v12
+        # confirmation round ended 18:57Z, so t > prev_t dropped it:
+        # versions_since_last_star=[] and PIPELINE printed "v13 stars 5/5"
+        # with no post-star flag while lane_wake correctly refused v13
+        # production (graduated v12). Any version above the highest proven
+        # version is unproven whenever it landed; proven and superseded
+        # (<= highest proven) versions never list.
+        pending_v = sorted(v for v in vfirst if proven_v and v > max(proven_v)) \
+            if proven_v else sorted(v for v, t in vfirst.items()
+                                    if prev_t and t and t > prev_t)
         jobs.append({'job': num, 'type': typ, 'first_mint': first_mint.isoformat() if first_mint else None,
                      'runs': [{'instance': a['instance'], 'side': a['side'], 'version': a['version'],
                                'lifecycle': a['lifecycle'], 'own_minutes': a['own_minutes'],
@@ -665,6 +830,7 @@ def build(attempts_by_job, versions_by_job, reviews_by_job, now, load=None, tota
                                  'held': any(hold_matches(h, typ, r) for h in holds),
                                  'same_version': r['same_version'], 'end': r['end'].isoformat()} for r in rds],
                      'stars': stars, 'held': held,
+                     'pending_other_side': pending_other_side(atts),
                      # D19: five stars alone no longer graduate; at least one star
                      # round must be a lane-pair confirmation with skill pinned.
                      # A HELD round confirms nothing.
@@ -713,6 +879,8 @@ def totals(jobs, stars, runs, now, load, total=TOTAL_JOBS):
          'divergent_rounds': sum(1 for j in jobs for r in j['rounds'] if r['result'] == 'divergent'),
          'runs_total': len(runs), 'runs_untimed': sum(1 for a in runs if a['own_minutes'] is None),
          'failed_rounds': sum(1 for j in jobs for r in j['rounds'] if r['result'] == 'failed'),
+         'one_sided_rounds': sum(1 for j in jobs for r in j['rounds'] if r['result'] == 'one-sided'),
+         'pending_other_side': sum(len(j.get('pending_other_side', [])) for j in jobs),
          'worker_min_total': round(sum(a['own_minutes'] or 0 for a in runs), 1),
          'peak_concurrent_runs': peak_concurrency(runs)}
     if n:
@@ -820,7 +988,7 @@ def render(L):
             o.append(f"| {a['instance']} | v{a['version']} | {a['lifecycle']} | {fmt(a['own_minutes']) if a['own_minutes'] is not None else 'untimed'} | "
                      f"{a['input_sha'] or '-'} | {est(ts(a['done']))} | {', '.join(a['reviews']) or '-'} |")
     o += ['', '## Totals', '',
-          f"- Runs: {T['runs_total']} ({T['runs_untimed']} untimed) · failed rounds {T['failed_rounds']}",
+          f"- Runs: {T['runs_total']} ({T['runs_untimed']} untimed) · failed rounds {T['failed_rounds']} · copies pending other side {T.get('pending_other_side', 0)}",
           f"- Cost: worker-minutes per star {fmt(T.get('worker_min_per_star'))} (runs only; cross-reviews and owner fixes carry no start stamp yet, so they are not in this number)",
           f"- Runs per star {fmt(T.get('runs_per_star'))} · fix versions per star {fmt(T.get('fix_versions_per_star'))}",
           f"- Duration: mean wall-minutes per star {fmt(T.get('wall_min_per_star_mean'))} (round start or previous star → star, waits included)",
@@ -839,7 +1007,7 @@ def render(L):
     if 'load_ratio' in C:
         o.append(f"- Machine now: load {C['load1']} on {C['cpus']} CPUs = {int(C['load_ratio']*100)}% (ceiling {int(LOAD_CEILING*100)}%) → {'room' if C['under_ceiling'] else 'over ceiling'}.")
     o += ['', '## How the estimate is computed', '',
-          '- A star = one round: both sides DONE on the same input and version, and both cross-reviews say yes. A pair on different inputs or versions is a failed round and earns nothing, whatever its date (same-input rule since 19:49; Ravi 21:50).',
+          '- A star = one round: both sides DONE on the same input and version, and both cross-reviews say yes. Copies of the same named round (id minus side token) on different inputs or versions are a failed round and earn nothing, whatever its date (same-input rule since 19:49; Ravi 21:50); copies of different named rounds never pair, a copy whose other side has not run is pending the other side (STARPAIR, Hadi 01:37).',
           '- A HELD round (`star_holds.json`, both leads agreed) is listed with its reason and excluded from star, confirmation and graduation totals until its release condition is met and the entry is deleted, with both leads\' agreement recorded in the commit.',
           '- Cost (worker-minutes) sums every run of that job since its previous star, invalidated and failed runs included. Reviews and fixes add nothing until they carry start stamps.',
           '- Duration (wall-minutes) comes from git/instance timestamps: round start (first mint of the pair) or previous star → the later of both DONE and both reviews.',
@@ -911,10 +1079,14 @@ def load_git(repo, ref):
     names = git(repo, 'ls-tree', '--name-only', ref, f'{PREFIX}job_instances/').split()
     by = {}
     types = {t for _, t, _ in JOBS}
+    _bodies = batch_show(repo, [f'{ref}:{p}' for p in names if p.endswith('.md')])
     for p in names:
         if not p.endswith('.md'):
             continue
-        fm = front_matter(git(repo, 'show', f'{ref}:{p}'))
+        _txt = _bodies.get(f'{ref}:{p}')
+        if _txt is None:
+            raise subprocess.CalledProcessError(128, ['git', 'show', f'{ref}:{p}'], '', 'missing in batch')
+        fm = front_matter(_txt)
         a = parse_attempt(fm)
         a['type'] = canon_type(a['type'])
         if a['type'] in types and a['side']:
@@ -923,10 +1095,11 @@ def load_git(repo, ref):
     for inbox in ('hq/inbox_ravi/', 'hq/inbox_noema/'):
         try: notes = git(repo, 'ls-tree', '--name-only', ref, PREFIX + inbox).split()
         except Exception: notes = []
+        _nb = batch_show(repo, [f'{ref}:{x}' for x in notes if x.endswith('-submit.md')])
         for np_ in notes:
             if not np_.endswith('-submit.md'): continue
-            try: body = git(repo, 'show', f'{ref}:{np_}')
-            except Exception: continue
+            body = _nb.get(f'{ref}:{np_}')
+            if body is None: continue
             mi = re.search(r'^instance:\s*(\S+)', body, re.M)
             mv = re.search(r'^verdict:\s*(\S+)', body, re.M)
             mf = re.search(r'^fail_count:\s*(\d+)', body, re.M)
@@ -942,7 +1115,25 @@ def load_git(repo, ref):
     # each missing blob (incl. PNGs) from origin in the partial mirror
     # and the ledger ran >5 min (tldr1202). Pairing only ever compares
     # attempts of one type, so targeted resolution loses nothing.
-    resolve = blob_sha256(repo, {})
+    _cache = {}
+    _need = {sha for typ, atts in by.items()
+             for sp in [{path for a in atts for path, sha in a['input'] if re.fullmatch(r'[0-9a-f]{64}', sha or '')}]
+             for a in atts for path, sha in a['input']
+             if re.fullmatch(r'[0-9a-f]{40}', sha or '') and path in sp}   # exactly the shas resolve() is asked for below
+    _p64 = sorted({f'section-zero/jobs/{path}' for atts in by.values() for a in atts
+                   for path, pin in a['input'] if len(str(pin)) == 64})
+    _refblobs = {}
+    if _p64:
+        try:
+            for ln in git(repo, 'ls-tree', ref, '--', *_p64).splitlines():
+                meta, pth = ln.split('\t', 1)
+                _refblobs[pth] = meta.split()[2]
+        except Exception:
+            pass
+    prefetch_blobs(repo, _need | set(_refblobs.values()))
+    for _sha, _b in batch_show(repo, sorted(_need), raw=True).items():
+        _cache[_sha] = hashlib.sha256(_b).hexdigest() if _b is not None else None
+    resolve = blob_sha256(repo, _cache)
     for typ, atts in by.items():
         sha256_paths = {path for a in atts for path, sha in a['input']
                         if re.fullmatch(r'[0-9a-f]{64}', sha or '')}
@@ -952,9 +1143,12 @@ def load_git(repo, ref):
                 lambda sha, a=a: resolve(sha) if any(
                     path in sha256_paths and pin == sha
                     for path, pin in a['input']) else None)
+    _refbytes = batch_show(repo, [f'{ref}:{p}' for p in _p64], raw=True)
     def _fetch(path):
-        r = subprocess.run(['git', '-C', repo, 'show', f'{ref}:section-zero/jobs/{path}'],
-                           capture_output=True)
+        k = f'{ref}:section-zero/jobs/{path}'
+        if k in _refbytes:
+            return _refbytes[k]
+        r = subprocess.run(['git', '-C', repo, 'show', k], capture_output=True)
         return r.stdout if r.returncode == 0 else None
     for atts in by.values():
         canonicalise_inputs(atts, _fetch)
@@ -1148,6 +1342,13 @@ def selftest():
                {}, ts('2026-12-16T05:00:00Z'))
     check('confirmation version never versions_since_last_star; bump is',
           Lp['jobs'][0]['versions_since_last_star'], [6])
+    # TLDR-0022a plant (PDF-ASSEMBLE shape): bump v6 first seen BEFORE the
+    # confirmation round ends (conf runs done 04:50/04:51) is still the
+    # unproven post-graduation version; the old t > prev_t filter hid it.
+    Lp2 = build({'T': conf}, {'T': {5: ts('2026-12-16T04:40:00Z'), 6: ts('2026-12-16T04:49:00Z')}},
+                {}, ts('2026-12-16T05:00:00Z'))
+    check('bump landed before confirmation end still versions_since_last_star (TLDR-0022a)',
+          Lp2['jobs'][0]['versions_since_last_star'], [6])
     bad = five + [A('T-ravi-c1', '5', 'c', '2026-12-16T04:50:00Z', 'noema', by='Context-0450', skill='abc'),
                   A('T-noema-c1', '5', 'c', '2026-12-16T04:51:00Z', 'ravi', by='noema-queueR142', skill='abc')]
     check('D19 main-claimed confirmation refused', build({'T': bad}, {'T': {}}, {}, ts('2026-12-16T05:00:00Z'))['totals']['graduated'], 0)
@@ -1334,6 +1535,40 @@ def selftest():
     check('D59 pair guards met stars', _pair('s1')[0]['result'], 'star')
     check('D59 pair unequal skill no star',
           _pair('s2')[0]['result'], 'pending-review')
+    # D64 claim-deadline plants: one side ran both copies -> one-sided, never a star
+    _os = A('T-noema-R1', '1', 'x', '2026-12-17T05:55:00Z', 'ravi'); _os['run_by_other_side'] = 'ravi-Production after 50m claim deadline'
+    r = rounds_for([A('T-ravi-R1', '1', 'x', '2026-12-17T05:50:00Z', 'noema'), _os])
+    check('D64 other-side-run copy -> one-sided, no star', [x['result'] for x in r], ['one-sided'])
+    _os2 = A('T-noema-R1', '1', 'x', '2026-12-17T05:52:00Z', 'ravi'); _os2['run_by_other_side'] = 'ravi-Production after 50m claim deadline'
+    r = rounds_for([A('T-ravi-R1', '1', 'x', '2026-12-17T05:50:00Z', 'noema'), _os2,
+                    A('T-noema-R1-R', '1', 'x', '2026-12-17T05:54:00Z', 'ravi')])
+    check('D64 genuine other-side copy still pairs into star', [x['result'] for x in r][-1:], ['star'])
+    _os3 = A('T-noema-R1', '1', 'x', '2026-12-17T05:55:00Z', 'ravi'); _os3['run_by_other_side'] = '  '
+    r = rounds_for([A('T-ravi-R1', '1', 'x', '2026-12-17T05:50:00Z', 'noema'), _os3])
+    check('D64 blank run_by_other_side is not one-sided', [x['result'] for x in r], ['star'])
+    _fm = front_matter("---\ninstance_id: X-noema-R1\ntype_id: T\nrun_by_other_side: ravi-Production after 50m claim deadline\n---\n")
+    check('D64 parse_attempt carries run_by_other_side', one_sided(parse_attempt(_fm)), True)
+    # n-2380 shape plants: claimed_by explicit other-side token, no field
+    _os4 = A('T-noema-R1', '1', 'x', '2026-12-17T05:55:00Z', 'ravi'); _os4['claimed_by'] = 'ravi-Context-0057'
+    r = rounds_for([A('T-ravi-R1', '1', 'x', '2026-12-17T05:50:00Z', 'noema'), _os4])
+    check('D64 claimed_by other-side token -> one-sided, no star', [x['result'] for x in r], ['one-sided'])
+    _os5 = A('T-noema-R1', '1', 'x', '2026-12-17T05:55:00Z', 'ravi'); _os5['claimed_by'] = 'Execute-0106'
+    r = rounds_for([A('T-ravi-R1', '1', 'x', '2026-12-17T05:50:00Z', 'noema'), _os5])
+    check('D64 bare lane claimed_by is not one-sided evidence', [x['result'] for x in r], ['star'])
+    # STARCDL batch_show plants: parses cat-file --batch framing, missing specs -> None, order kept
+    class _R:
+        def __init__(self, out): self.returncode, self.stdout, self.stderr = 0, out, b''
+    _bo = b'aa blob 5\nhello\nx:missing missing\nbb blob 0\n\n'
+    _g = batch_show('.', ['a:p', 'x:missing', 'b:q'], runner=lambda inp: _R(_bo))
+    check('STARCDL batch_show framing + missing', _g, {'a:p': 'hello', 'x:missing': None, 'b:q': ''})
+    check('STARCDL batch_show raw bytes', batch_show('.', ['a:p'], runner=lambda inp: _R(b'aa blob 2\n\xff\x00\n'), raw=True), {'a:p': b'\xff\x00'})
+    _seen = []
+    check('STARCDL prefetch one fetch for all shas', (prefetch_blobs('.', ['a' * 40, 'b' * 40, 'a' * 40, 'short'], runner=lambda c: (_seen.append(c), _R(b''))[1]), len(_seen), _seen[0][-2:]), (2, 1, ['a' * 40, 'b' * 40]))
+    check('STARCDL prefetch failure is best-effort', prefetch_blobs('.', ['c' * 40], runner=lambda c: 1 / 0), -1)
+    _lo = type('R', (), {'returncode': 0, 'stdout': 'a1\nb2\n'})()
+    check('STARCDL local_objects lists ids', local_objects('.', runner=lambda: _lo), {'a1', 'b2'})
+    check('STARCDL local_objects failure -> None (old path kept)', local_objects('.', runner=lambda: 1 / 0), None)
+    check('STARCDL batch_show empty specs no process', batch_show('.', [], runner=lambda inp: 1 / 0), {})
     # D64 plants (r-1476): one side made both copies -> one-sided, no star
     def _d64(pm_a=None, rbo_b=None):
         x = A('T-ravi-R1', '1', 'x', '2026-12-17T01:00:00Z', 'noema')
@@ -1376,6 +1611,34 @@ def selftest():
     _n, _dr, _ph = catalog_denominator('| 1 | OPS-LANE-WAKEUP | ops | Ravi | Noema | w |\n',
                                        ['OPS-LANE-TLDR-noema-r12.md'], ['OPS-LANE-WAKEUP', 'OPS-LANE-TLDR'])
     check('WAKEUP renamed type counted on legacy review', (_n, _dr), (1, ['OPS-LANE-TLDR']))
+    # STARPAIR planted cases (Hadi 01:37): unrelated copies never make a failed round
+    r = rounds_for([A('C-U10S1-ravi-REG2', '1', 'x', '2026-12-17T03:00:00Z', 'noema'),
+                    A('C-U6S1-noema-REG2', '1', 'y', '2026-12-17T03:01:00Z', 'ravi')])
+    check('STARPAIR different named round + different input -> no round (pending)', [x['result'] for x in r], [])
+    _p = [A('C-U10S1-ravi-REG2', '1', 'x', '2026-12-17T03:00:00Z', 'noema'),
+          A('C-U6S1-noema-REG2', '1', 'y', '2026-12-17T03:01:00Z', 'ravi')]
+    check('STARPAIR unpaired copies counted pending_other_side', sorted(pending_other_side(_p)),
+          ['C-U10S1-ravi-REG2', 'C-U6S1-noema-REG2'])
+    r = rounds_for([A('P-U14-ravi-REG4', '1', 'x', '2026-12-17T03:00:00Z', 'noema'),
+                    A('P-U7-noema-REG2', '1', 'a', '2026-12-17T03:01:00Z', 'ravi'),
+                    A('P-U8-noema-REG3', '1', 'b', '2026-12-17T03:02:00Z', 'ravi'),
+                    A('P-U9-noema-R5', '1', 'c', '2026-12-17T03:03:00Z', 'ravi')])
+    check('STARPAIR one copy vs three unrelated other-side jobs -> 0 failed rounds', [x['result'] for x in r], [])
+    r = rounds_for([A('Q-U9-ravi-R2', '1', 'x', '2026-12-17T03:00:00Z', 'noema'),
+                    A('Q-U9-noema-R2', '1', 'y', '2026-12-17T03:01:00Z', 'ravi')])
+    check('STARPAIR same named round, different input -> failed (mint fault stays visible)', [x['result'] for x in r], ['failed'])
+    r = rounds_for([A('S-U4-P1-ravi-R1', '1', 'x', '2026-12-17T03:00:00Z', 'noema'),
+                    A('S-U4-P4-noema-R1', '1', 'x', '2026-12-17T03:01:00Z', 'ravi'),
+                    A('S-U4-P1-noema-R1', '1', 'x', '2026-12-17T03:02:00Z', 'ravi')])
+    check('STARPAIR same input: same named round preferred (P1 with P1)',
+          [(x['result'], x['noema']['instance']) for x in r if x['ravi']['instance'] == 'S-U4-P1-ravi-R1'][-1:],
+          [('star', 'S-U4-P1-noema-R1')])
+    r = rounds_for([A('U-U9-ravi-R6', '1', 'x', '2026-12-17T03:00:00Z', 'noema'),
+                    A('U-U9-noema-CONF', '1', 'x', '2026-12-17T03:01:00Z', 'ravi')])
+    check('STARPAIR same input+version, different label (R6 vs CONF) still stars', [x['result'] for x in r], ['star'])
+    check('STARPAIR round_key strips side, redo, variant', [round_key(i) for i in
+          ('X-U6-ravi-R1-R', 'X-U6-noema-R1', 'X-ravi-R4C', 'X-noema-round4', 'Y-ravi-REG3-R', 'Y-noema-REG3')],
+          ['X-U6|R1', 'X-U6|R1', 'X|R4', 'X|R4', 'Y|REG3', 'Y|REG3'])
     print('\n'.join(cases))
     print(f"selftest {len(cases) - fails}/{len(cases)}")
     return 1 if fails else 0
