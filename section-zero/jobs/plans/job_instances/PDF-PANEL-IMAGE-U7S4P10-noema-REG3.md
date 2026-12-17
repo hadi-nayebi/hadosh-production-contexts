@@ -216,11 +216,17 @@ history:
 - 2026-12-17T11:31:28+00:00 CLAIMABLE->CLAIMED by Execute-0625
 - 2026-12-17T11:38:27+00:00 CLAIMED->RUNNING
 - 2026-12-17T11:38:27+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U7S4P10-noema-REG3/P10.png
+- '2026-12-17T13:15:34+00:00 SUBMITTED->SUBMITTED review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T11:38:27+00:00, age 97m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 kill_at: '2026-12-17T11:51:28+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U7S4P10-noema-REG3/P10.png
+reassigned_from: ravi-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T11:38:27+00:00, age 97m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T13:15:34+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

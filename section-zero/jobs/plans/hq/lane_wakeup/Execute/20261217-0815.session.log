@@ -1,0 +1,13 @@
+session_id: exec0813-caaa763e4c9c
+RUN sync.py exit 0 head ed29d6e153768891aca202d4264f751f1deee903 fetch 6, five sync-set files present
+RUN read OPS-LANE-WAKEUP v15 / OPS-LANE-RESPOND v15 / OPS-LANE-TLDR v12, lanes.noema.yaml Execute=builder exit 0
+DECIDE scheduled body v10/v9 superseded by fresh v15/v15, report in plans/hq/lane_wakeup/Execute/
+RUN previous 0808 WAKEUP landed at head, -resp missing exit 0
+DECIDE resp-debt debt=1 oldest 20261217-0808 escalation-only, pick not blocked
+RUN lane_wake.py --lane Execute --worker Execute-0815 --side noema --claim exit 0 fallback review OPS-LANE-WAKEUP-noema-R3, RD-Execute-13153421 exit 0
+SKIP claim/rebuild/stamp reviewed instance (worker do-not-stamp)
+RUN deliverable checks verbatim from instance front matter: check1 exit 0, check2 exit 1
+RUN source pins 4/4 blob-sha match at synced head exit 0
+BLOCKED check2 lane mismatch Forward-0454 vs Execute lane/report folder (F1 confirmed)
+SKIP team/HQ post and voice note (agent layer)
+RUN write 20261217-0815.md + session log, commit queued TLDR-0815, read back at remote head
