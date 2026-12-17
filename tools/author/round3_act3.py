@@ -476,12 +476,12 @@ key(pos, "@lookback.most:end", PG(5.6, RD, P1_DY), "sine"); key(tgt, "@lookback.
 # past: the viewer looks at the guess from the side of the desk as they make it. Sine-eased over 9.2 s (about 1.3 degrees a second).
 def PGO(D, deg): a = math.radians(deg); c = PGT(0.0); return [c[0] + D*math.sin(a), c[1] + 0.15, c[2] + D*math.cos(a)]
 # round 11 (r10 review B1: at 12 degrees each way the orbit did not show; the page filled 60% of the width and the frame read as frozen,
-# 0.15 per frame): 26 degrees left of square to 16 right (42 degrees over 9.9 s, about 4 degrees a second at most), from 6.5 m in to 6.0, so the
+# 0.15 per frame): 26 degrees left of square to 16 right (42 degrees over 9.9 s, about 4 degrees a second at most), from 6.5 m in to 5.75 (r11 text check: at 6.0 the secondary caption fell to 47 px), so the
 # sheet stands in the room and turns against the window and the street's lights behind it; at 26 degrees the words keep 90% of their width.
 # It ends 16 degrees right so the return to square for 'Tested' (2 s) stays slow.
 key(pos, "@tryit.i", PGO(6.5, -26.0), "sine"); key(tgt, "@tryit.i", PGT(0.0), "sine")
 key(pos, "@dock.boat", PGO(6.25, -5.0), "sine"); key(tgt, "@dock.boat", PGT(0.0), "sine")
-key(pos, "@horse.post:end", PGO(6.0, 16.0), "sine"); key(tgt, "@horse.post:end", PGT(0.0), "sine")
+key(pos, "@horse.post:end", PGO(5.75, 16.0), "sine"); key(tgt, "@horse.post:end", PGT(0.0), "sine")
 key(pos, "@tested.Tested+0.9", PG(6.0, -RD), "sine"); key(tgt, "@tested.Tested+0.9", PGT(-RD), "sine")
 key(pos, "@tested:end", PG(5.6, RD), "sine"); key(tgt, "@tested:end", PGT(RD), "sine")
 key(pos, "@named.They-0.2", PG(5.55, RD), "sine"); key(tgt, "@named.They-0.2", PGT(RD), "sine")
