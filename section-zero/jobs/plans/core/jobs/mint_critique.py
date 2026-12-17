@@ -1204,6 +1204,31 @@ def audit(iid, fm, cache, tv):
         if not isinstance(_tfs, list) or any(not _tf_ok(_v) for _v in _tfs):
             f.append(("C46", f"target_files {_tfs!r} is not a list of target path strings (seal boundary)",
                       "stamp target_files as path strings, both copies"))
+    # C47 title/instance_fill name the round and its fill contract
+    # (watchdog0848): every catalog type carries a title and an
+    # instance_fill list naming each <placeholder> the mint must fill
+    # (check_types W-FILL) -- but audit never read either field, so an
+    # open test round with both missing, an empty/list title, a string
+    # instance_fill, or a numeric fill entry audited with findings
+    # identical to the named shape on pristine code (selftest 290/290),
+    # all shapes planted [c47-title-fill-blind]. A round with no title
+    # is unnamed in every picker/dashboard listing, and a malformed
+    # instance_fill means placeholders in deliverable checks were never
+    # bound to minted values -- the seal check runs against literal
+    # <placeholder> text. Empty instance_fill list is honest (a type
+    # with no placeholders); missing/malformed is not. Sampled live
+    # PDF-FRESH-CHECK-U11-noema-R8, PDF-LEGIBILITY-U6-noema-R10 and
+    # OPS-LANE-WAKEUP-ravi-R4 carry title strings and instance_fill
+    # string lists. Production exempt like C14/C16-C46.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        if not isinstance(fm.get("title"), str) or not fm.get("title").strip():
+            f.append(("C47", f"title {fm.get('title')!r} is not a non-empty string (round name)",
+                      "stamp title from the type, both copies"))
+        _fill = fm.get("instance_fill")
+        if not isinstance(_fill, list) or \
+                any(not isinstance(_v, str) or not _v.strip() for _v in _fill):
+            f.append(("C47", f"instance_fill {_fill!r} is not a list of placeholder-fill strings (fill contract)",
+                      "stamp instance_fill from the type, [] if no placeholders, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -2297,6 +2322,47 @@ def selftest():
     chk("C46 production unpinned source clean",
         not _c46({"run_kind": "production", "source": "plans/x.pdf",
                   "target_files": "plans/x.md"}))
+    # C47 plants: title/instance_fill present (watchdog0848)
+    def _c47(mut):
+        _fm = dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, git_schema={},
+                        scope={"video": "section-zero", "unit": "unit-06",
+                               "segment": "", "scene": "", "beat": ""},
+                        attempts=0, held_minutes=0, target_paths=[],
+                        may_create_paths=[], parent_instance="", redo_of="",
+                        deadline="", depends_on_instances=[],
+                        claimed_by="", maker_run="", claimed_at="",
+                        held_since="", done_at="", own_minutes="",
+                        held_on="", title="Score one exact PDF sha",
+                        instance_fill=["scope.unit"],
+                        **dict(_pick), **dict(_io), **dict(_shelf))
+        for _k, _v in mut.items():
+            if _v is None:
+                _fm.pop(_k, None)
+            else:
+                _fm[_k] = _v
+        return any(c == "C47" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   _fm, {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C47 title + fill clean", not _c47({}))
+    chk("C47 empty fill list clean", not _c47({"instance_fill": []}))
+    chk("C47 missing title flagged", _c47({"title": None}))
+    chk("C47 empty title flagged", _c47({"title": "  "}))
+    chk("C47 list title flagged", _c47({"title": ["x"]}))
+    chk("C47 missing instance_fill flagged", _c47({"instance_fill": None}))
+    chk("C47 string instance_fill flagged", _c47({"instance_fill": "scope.unit"}))
+    chk("C47 numeric fill entry flagged", _c47({"instance_fill": [7]}))
+    chk("C47 production missing title clean",
+        not _c47({"run_kind": "production", "title": None,
+                  "instance_fill": None}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
