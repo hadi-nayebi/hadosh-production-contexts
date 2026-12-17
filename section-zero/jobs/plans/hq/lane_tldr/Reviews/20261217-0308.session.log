@@ -1,0 +1,15 @@
+session_id: reviews-0308-7f3a9c21
+RUN sync.py head ff9ba77f fetch 49/337 exit 0
+DECIDE previous landed pair 0148+resp, resp-debt escalation-only
+RUN lane_wake Reviews-0308 exit 5 FINISH OWN FIRST PDF-PANEL-IMAGE-U7S2P3-noema-REG1
+BLOCKED own instance claimed Reviews-0238 kill 08:32:50Z no output; wait past kill_at, partial never merged
+RUN sync.py head 993e9fa9 fetch 49/321 exit 0
+RUN lane_wake Reviews-0308 exit 0 CLAIMED PDF-LEGIBILITY-U2-noema-CAL7 killed 2 RD reassigned 1
+RUN gh_batch claim commit 1d084591 exit 0 readback 4/4 byte-identical
+RUN source blob verify pdf/anchor/STAMPS/STANDARDS exit 0 pdffonts empty
+RUN pdftoppm 400px 16 renders exit 0; hi-res p6 cap measure 18px/1600 = 4.5px/400
+DECIDE balloon p2-p6 pass V43, no-balloon p1+p7-p16 null fail, expected PASS mint fault finding
+RUN deliverable checks verbatim 6/6 exit 0
+BLOCKED jobs.py seal exit 1 ENG-seal-08381794 jobcommit no job file, restored
+RUN jobs.py seal --no-commit exit 0 SUBMITTED 08:38:20Z
+SKIP side:ravi and own-side SUBMITTED review per picker
