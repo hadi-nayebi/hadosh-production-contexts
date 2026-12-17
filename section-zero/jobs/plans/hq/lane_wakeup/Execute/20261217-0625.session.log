@@ -1,0 +1,11 @@
+session_id: exec0625-2bd284d0a5e2448a
+RUN sync.py changed-files fetch 26 head 9df6a41d6775dd4c91795e328404a5a1aefaea7a exit 0; sync-set 5/5 present
+DECIDE fresh types OPS-LANE-WAKEUP v15 / OPS-LANE-RESPOND v15 / OPS-LANE-TLDR v12 over scheduled v10/v9; previous 0601 pair landed, no resp-debt
+RUN lane_wake.py --lane Execute --worker Execute-0625 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U7S4P10-noema-REG3 kill 2026-12-17T11:51:28+00:00
+SKIP OPS-LANE-WAKEUP-noema-R4 Forward-bound; PDF-LEGIBILITY-U3-noema-CAL8 + OPS-LANE-RESPOND-noema-R5 own-side SUBMITTED; claim-refused U2-noema-CAL8 Reviews-0608
+RUN read injected instructions full (598 lines) + _later/PDF-PANEL-IMAGE.md + 0528 WAKEUP; pinned sources 4/4 sha-verified
+RUN image_gen 1920x1080 prompt verbatim + COMPUTER SPACE style line exit 0; viewed plate three clusters, 3 plain arrows, no text/split
+RUN write plate/image byte-identical sha256 40c190af..., blank mask, provenance, submit.md
+RUN jobs.py run-checks exit 0 CHECKS GREEN 5/5
+RUN jobs.py seal --output P10.png exit 0 SUBMITTED ENG-seal-11382765 queued (summary omits mask)
+DECIDE checks 5/5, submitted 06:38, mask included in wake commit

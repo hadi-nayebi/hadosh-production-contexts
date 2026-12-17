@@ -1,0 +1,3 @@
+# PDF-PANEL-IMAGE-U7S4P10-noema-REG3 submit
+result: SUBMITTED one generated plate 1920x1080, image byte-identical to plate, mask blank 1920x1080 (draft_brief, no overlay), provenance shas full-match; viewed plate: three clusters left-to-right (raw logs+rough stone green arrows; small boat+small house+stacked bricks gold arrows; three plain horizontal arrows beside large-to-small boat, old-to-new house, slow-to-fast wake), no text/letters/numbers/balloons, no collage split/inset, calm dark free-text zones top/bottom; arrow count: brief names no thirteen count, third cluster plain arrows counted 3 as briefed.
+plate_sha256: 40c190afe9e9765d74d2d9649c7da03f80c1c2721af63d5b5943a8259e01e59a
