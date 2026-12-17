@@ -626,3 +626,32 @@ next batch-gate holder. Ravi supervision 18/25 carried: credit
 A-249 + A-237 root cause + v10 review launched; roast claimable
 0 ravi side is shared pass-2 debt, Learning park-or-mint still
 owed, D47-D49/D51-D54/D58/D62 evidence reads still owed.
+
+## Drop 39 — 2026-12-17 04:55 EST (objquest94)
+Critique wall draining, pair completion is the star wall. Census
+PIPELINE gen 09:31:13Z: instances 720, DONE 505, CLAIMABLE 5
+(all noema/test, ravi 0), PENDING 30, HELD 42, IN_REVIEW 4,
+SUBMITTED 4, awaiting review 8, BLOCKED 5, ESCALATED 9.
+PICKUP FUNNEL: queued 69 (test 30 + production 39) -> pending 30
+-> claimable 5 -> picked 0 -> awaiting-review 8 -> done 505 |
+held 42 | blocked 14 | stars 37/505. Since drop 38: MINTCRIT
+pass-2 clean on 6+8+1 Ravi rounds (n-2423/n-2428/n-2430),
+critique_preempts landed (n-2420), experience+role rules 23/24
+bound both commit paths (n-2425/n-2427), PANEL-IMAGE v11
+counted-bind (n-2429), HELD-BY-DESIGN board render (n-2431),
+CAL claimed Execute-0325 and chain running. WAKEUP action-rate
+baseline (D47 remaining item): 111 watchdog notes landed in
+inbox_noema at head 04380885, gap_stamps 103 rows; every
+watchdog WAKEUP dropped in main chat since 2026-12-16 17:23
+answered same-turn with prefix + action (parent ledger), rate
+baseline = notes landed per wake with a named unit, timeouts
+named not hidden (watchdog0203/0218/0233/0248/0303/0401).
+Constraint chain: reservoir depth solved (100 fills n-2392,
+queued 69) -> MINTCRIT pass-2 pending 30 draining -> claimable
+5 vs 0 asymmetry shrinking (21->5 noema side) -> pair
+completion cap-bound (LEGIBILITY 0/5 room 0, FRESH-CHECK 1/5)
+is the star-farming wall, not reservoir depth. Ravi supervision
+18/25 carried: credit v11 review launched + critique_ok gate
+r-1632 + liaison clean r-1636; roast ravi claimable 0 while
+pass-2 debt shared, Learning park-or-mint still owed,
+D48/D49/D51-D54/D57/D58/D61/D62/D68 evidence reads owed.
