@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R12
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R12 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Context wakeup report (critique-only wake: lane_wake exit 5 nothing claimable for Context/builder, worker
   recorded critique pass 1 on PDF-SEGMENT-U14-noema-REG8 as side work, ENG-critique-03342925 + TLDR-0332 queued, resp-debt escalation debt=5; worker session log beside it, never responded) (report plans/hq/lane_wakeup/Context/20261217-0332.md,
@@ -152,6 +152,7 @@ history:
 - 2026-12-17T22:38:35+00:00 CLAIMED->RUNNING
 - 2026-12-17T22:38:35+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R12-resp.md
 - 2026-12-17T22:41:26+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-17T23:16:30+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-exec-next12 sample5 0 wrong
 - '2026-12-17T23:12:48+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T22:38:35+00:00, age 34m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 kill_at: '2026-12-17T22:54:28+00:00'
@@ -169,6 +170,12 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T22:38:35+00:00, age 34m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T23:12:48+00:00'
+review:
+  by: noema-pipeline-exec-next12
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: resp 0529b9db 1975B + tldr 3293124a pin 3293124a + team post in git; re/picked/tldr_commit copied exact (picked none lane_wake exit5 critique clean, queued TLDR-0332), decision accept flow none exit pass lesson none, a1/a2 done queued TLDR-1733 for both TLDR actions, findings F1-F5 routed A-99/A-473 A-166 A-47/A-218 Noema-side A-209 matching TLDR findings, team post re 20261217-0332 body accept bound; maker Context-1733 side-review yes Context-agent; verdict yes'
+  at: '2026-12-17T23:16:30+00:00'
+reviewed_at: '2026-12-17T23:16:30+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
