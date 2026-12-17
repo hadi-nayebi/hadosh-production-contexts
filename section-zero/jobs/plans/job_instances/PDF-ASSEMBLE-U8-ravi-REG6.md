@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U8-ravi-REG6
 type_version: 15
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REG6 PDF-ASSEMBLE v15 blindness re-render of unit-08 (ravi side, accept_output false): re-assemble the exact input of PDF-ASSEMBLE-U8-ravi-REG5 (same depends_on, segments_file, pages_files,
   score_source_json pin, caption_font PatrickHand-Regular V44) with v15 build_unit_pdf.py, which renders ''score/changes/gaps: withheld'' on the cover; the pinned score stays only in record_file (score_source
@@ -242,12 +242,19 @@ history:
 - 2026-12-17T22:01:24+00:00 CLAIMABLE->CLAIMED by Production-1659
 - 2026-12-17T22:05:42+00:00 CLAIMED->RUNNING
 - 2026-12-17T22:05:42+00:00 RUNNING->SUBMITTED output unit-08.pdf
+- 2026-12-17T22:08:31+00:00 SUBMITTED->DONE cross-review yes noema-pipeline-next1707 sample5 0 wrong
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-17T22:21:24+00:00'
 step_stamps_missing: true
 seal_output: unit-08.pdf
+review:
+  by: noema-pipeline-next1707
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: unit-08.pdf in git oid 17085365 1470573B, record pdf_sha 477f9acc matches submit, segment_ids S1-S6 record+submit, panel_count 15 panel_map P1-P15, expected_pages 5 record+submit 5 pages 15 panels; maker Production-1659 non-maker review; verdict yes'
+  at: '2026-12-17T22:08:31+00:00'
+reviewed_at: '2026-12-17T22:08:31+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
