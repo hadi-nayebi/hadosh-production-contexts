@@ -1,0 +1,10 @@
+session_id: exec0449-26bfe80523e04d83
+RUN sync.py changed-files fetch 31 exit 0 head a75c2d70d7a3416b92abf7d642dfceaedb5d6016 sync-set 5/5 present
+DECIDE fresh types WAKEUP v15 RESPOND v15 TLDR v12 over scheduled v10/v9; report lane_wakeup/Execute
+RUN lane_wake.py --lane Execute --worker Execute-0449 --side noema --claim exit 0 picked cross-review PDF-ASSEMBLE-U10-ravi-REG5
+SKIP side-ravi CLAIMABLE side!=noema; own-side SUBMITTED cross-review
+RUN fetch deliverables+inputs+partner outputs exit 0; partner pdf/panel_map blobs identical
+RUN 8 deliverable checks verbatim exit 0 all; font_pin_check glyphs overlay-ok exit 0
+RUN sample 5 claims 5/5; sha256 both sides identical 03c271a4
+DECIDE recommendation verdict yes for agent stamp; worker does not stamp
+RUN write wakeup 20261217-0449.md + session log; WAKEUP shape checks; push one commit; readback byte-identical
