@@ -11,9 +11,10 @@ fetches; this stays off the GitHub budget). Compares by file name.
 
   python3 plans/core/jobs/unlanded_mints.py [--minutes 10] [--repo DIR] [--inst DIR]
   python3 plans/core/jobs/unlanded_mints.py --selftest
-exit 0 = none unlanded, 1 = unlanded listed, 2 = cannot read FETCH_HEAD.
+exit 0 = none unlanded, 1 = unlanded listed, 2 = cannot read FETCH_HEAD,
+bad --minutes (must be finite, > 0), or unreadable instance dir.
 """
-import os, sys, time, subprocess, tempfile, shutil, argparse
+import os, sys, time, subprocess, tempfile, shutil, argparse, math
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLANS = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -35,10 +36,17 @@ def fetch_head_age_min(repo):
 
 
 def unlanded(inst, names, minutes, now=None):
+    # objquest124: a NaN/inf threshold compares False against every age,
+    # so --minutes nan silently reported zero unlanded forever; a
+    # non-positive threshold flags fresh files. Refuse, never guess.
+    if isinstance(minutes, bool) or not isinstance(minutes, (int, float)) \
+            or not math.isfinite(minutes) or minutes <= 0:
+        raise ValueError(f"bad --minutes {minutes!r}: must be finite and > 0")
     now = now or time.time(); out = []
     for f in sorted(os.listdir(inst)):
-        if not f.endswith(".md"):
-            continue
+        path = os.path.join(inst, f)
+        if not f.endswith(".md") or os.path.islink(path) or not os.path.isfile(path):
+            continue  # a directory/symlink named *.md is not an instance
         age = (now - os.path.getmtime(os.path.join(inst, f))) / 60
         if age >= minutes and f not in names:
             out.append((f[:-3], round(age)))
@@ -68,6 +76,14 @@ def selftest():
         assert [x[0] for x in u] == ["LOCAL-OLD"], u; ok += 1     # planted unlanded caught, landed + fresh skipped
         assert unlanded(inst, names | {"LOCAL-OLD.md"}, 10) == []; ok += 1
         assert remote_names(os.path.join(d, "nope")) is None; ok += 1  # unreadable -> None -> exit 2
+        for bad in (float("nan"), float("inf"), -5, 0, True, "10"):
+            try:
+                unlanded(inst, names, bad); raise AssertionError(bad)
+            except ValueError:
+                pass
+        ok += 1  # objquest124: non-finite/non-positive threshold refused, not silent zero
+        os.makedirs(os.path.join(inst, "DIR.md")); os.utime(os.path.join(inst, "DIR.md"), (old, old))
+        assert [x[0] for x in unlanded(inst, names, 10)] == ["LOCAL-OLD"]; ok += 1  # dir named *.md ignored
     finally:
         shutil.rmtree(d)
     print(f"selftest PASS {ok}/{ok}")
@@ -86,7 +102,10 @@ def main():
     if names is None:
         print(f"UNLANDED-MINTS cannot read FETCH_HEAD in {a.repo}"); sys.exit(2)
     age = fetch_head_age_min(a.repo)
-    u = unlanded(a.inst, names, a.minutes)
+    try:
+        u = unlanded(a.inst, names, a.minutes)
+    except (ValueError, OSError) as e:
+        print(f"UNLANDED-MINTS cannot check {a.inst}: {e}"); sys.exit(2)
     print(f"FETCH_HEAD age {age:.0f}m" if age is not None else "FETCH_HEAD age ?")
     for iid, m in u:
         print(f"UNLANDED {iid} local {m}m")
