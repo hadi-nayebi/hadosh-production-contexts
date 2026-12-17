@@ -1,0 +1,9 @@
+session_id: fwd2306-30b8a420d7c1462bbee3eebb1d45f668
+RUN sync diff-first targeted fetch 6, fetch_gate exit 0; head 525d164260369bd8fd1270728d2e876ef3d0b6b0
+RUN read OPS-LANE-TLDR v12, OPS-LANE-RESPOND v14, lanes.noema.yaml Forward builder max_claimed 1; sync set verified present
+RUN read previous 20261216-2303.md + 20261216-2303-resp.md at head (decision accept, pair closed)
+RUN lane_wake.py --lane Forward --worker Forward-2306 --side noema --claim SZ_HEAD_SHA=525d164260369bd8fd1270728d2e876ef3d0b6b0 exit 4 CLAIM REFUSED ASSET-ADOPT-U9T-noema-R9 Reviews-2308 0m ago, NONE claimable
+RUN census job_instances CLAIMABLE 1 DONE 429 HELD 22 INVALIDATED 35 REJECTED 7 KILLED 3 IN_REVIEW 3 SUBMITTED 2 BLOCKED 2
+DECIDE picked none, loser stops, no claim-commit, no generation work; fifth repeat refusal escalated in actions
+DECIDE resp-debt 2303 cleared at head; only ancient xreview pairs remain tree-unclosed
+SKIP minting (lane never mints, stars before backlog)
