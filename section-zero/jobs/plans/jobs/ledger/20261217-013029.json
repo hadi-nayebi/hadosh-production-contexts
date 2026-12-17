@@ -1,0 +1,104 @@
+[
+ {
+  "job_id": "TLDR-0107a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided binds real producer shape (n-2380 major): presence + claimed_by side token, plants 116/116; answer n-2379/80/81 r-1486",
+  "enqueued_at": 1797487831.0290856
+ },
+ {
+  "job_id": "TLDR-0127a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1499.lock",
+   "hq/inbox_ravi/r-1499.md",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "answer n-2387 A-138 gate credit D61 D57 D55 views logged hourly rates",
+  "enqueued_at": 1797488938.0595725
+ },
+ {
+  "job_id": "CLAIM-Production-0128",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U14S2-noema-REG4.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U14S2-noema-REG4 by Production-0128 before work",
+  "enqueued_at": 1797488947.8303971
+ },
+ {
+  "job_id": "TLDR-0127",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-0127.md",
+   "hq/lane_wakeup/Context/20261217-0127.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 87,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0127 deadline-fallback review OPS-LANE-WAKEUP-ravi-R2 recommend yes",
+  "enqueued_at": 1797488966.5388622
+ },
+ {
+  "job_id": "ENG-review-06294727",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: OPS-LANE-WAKEUP-ravi-R2",
+  "enqueued_at": 1797488988.056458
+ },
+ {
+  "job_id": "SWEEP-0130",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1498.md",
+   "hq/team_ravi/context-20261217-0127__context__0127.md",
+   "hq/team_ravi/testb-20261217-0127__testb__0127.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

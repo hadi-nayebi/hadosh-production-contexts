@@ -1,0 +1,50 @@
+session_id: ctx-worker-20261217-0127-a1
+01:27:24 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?
+01:27:26 step 1 EXIT 0 fatal: failed to run repack
+01:27:26 step 2 RUN ls plans/hq/lane_wakeup/Context/20261217-0124.md && cat plans/hq/lane_wakeup/Context/20261217-0124.md
+01:27:26 step 2 EXIT 0 🔍 lens: production — no claimable own-side build; picker fell to cross-review fallback, mint-on-empty PDF-FRESH-CHECK-U13-ravi-R7 left (reviewer lane does not fit Context), resp-de
+01:27:29 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0127 --side ravi --claim
+01:28:07 step 3 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its command) into your TLDR u
+01:28:11 step 4 RUN cat plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md; echo ---REPORT---; cat plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md
+01:28:11 step 4 EXIT 0 🎯 A-157 LANE · Fix OPS-LANE-WAKEUP v14 deliverable check2 front-matter split truncating at --- inside its own check text · evidence: TestB 0021 check1 exit0 check2 exit1, truncated
+01:28:20 step 5 RUN python3 - <<'PY'
+import subprocess, hashlib, pathlib
+try:
+ import yaml
+except: yaml=None
+print('yaml',bool(yaml))
+text=pathlib.Path('plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md').read_text()
+fm=text.split('---',2)[1] if False else None
+# parse front matter by lines
+lines=text.splitlines(); end=lines.index('---',1); fm_text='\n'.join(lines[1:end])
+data=yaml.safe_load(fm_text)
+print(data['lifecycle'],data['claimed_by'],data['done_at'],data['own_minutes'])
+for s in data['source']:
+ p=pathlib.Path(s['path']); h=hashlib.sha1(p.read_bytes()).hexdigest() if p.exists() else 'missing'
+ print(s['path'], 'pin',s['sha'][:12],'local',h[:12], h==s['sha'])
+for i,d in enumerate(data['deliverables']):
+ r=subprocess.run(d['check'],shell=True,capture_output=True,text=True)
+ print(f"check{i+1} {d['kind']} exit={r.returncode} {r.stdout.strip()[:120]} {r.stderr.strip()[:120]}")
+PY
+01:28:20 step 5 EXIT 0 check2 instance exit=1
+01:28:20 step 6 RUN cd ~/workspace/section-zero/repo && git rev-parse FETCH_HEAD && git ls-tree FETCH_HEAD plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md; git log --oneline -5 FETCH_HEAD -- plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md
+01:28:20 step 6 EXIT 0 6b73f6eb0ad4d9f2574782b1fd806a69a99d0ff0
+01:28:25 step 7 RUN for f in plans/job_types/ops/OPS-LANE-WAKEUP.md plans/job_types/lanes/lanes.ravi.yaml plans/context/STANDARDS.draft.json; do echo $f; git -C ~/workspace/section-zero/repo hash-object ~/workspace/section-zero/polish/$f; done; ls ~/workspace/section-zero/polish/plans/hq/lane_wakeup/TestB/ | grep -E '0021|TEST-OPS'; cat plans/hq/lane_wakeup/TestB/20261217-0021.session.log 2>/dev/null | head -5; ls plans/hq/lane_wakeup/TestB/*0021* 2>/dev/null
+01:28:25 step 7 EXIT 0 plans/hq/lane_wakeup/TestB/20261217-0021.session.log
+01:28:25 step 8 RUN cd ~/workspace/section-zero/repo && git ls-tree --name-only FETCH_HEAD | head -30
+01:28:26 step 8 EXIT 0 section-zero
+01:28:31 step 9 RUN cd ~/workspace/section-zero/repo && git ls-tree FETCH_HEAD section-zero/polish/plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md section-zero/polish/plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md section-zero/polish/plans/hq/lane_wakeup/TestB/20261217-0021.md; git log --oneline -3 FETCH_HEAD
+01:28:31 step 9 EXIT 0 edde4a666 batch 01:25:30: 19 jobs (+1273 -40 lines, 57 files)
+01:28:31 step 10 RUN diff plans/hq/lane_wakeup/TestB/20261217-0021.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md && echo IDENTICAL; head -20 plans/hq/lane_wakeup/TestB/20261217-0021-resp.md; grep -c '^.*RUN ' plans/hq/lane_wakeup/TestB/20261217-0021.session.log; grep -E 'DECIDE|UNCLEAR|BLOCKED|SKIP' plans/hq/lane_wakeup/TestB/20261217-0021.session.log | head
+01:28:31 step 10 EXIT 0 00:25:46 step 21 EXIT 1 BLOCKED + reports corrected
+01:28:35 step 11 RUN cd ~/workspace/section-zero/repo && git ls-tree --name-only FETCH_HEAD section-zero/ | head; git ls-tree -r --name-only FETCH_HEAD | grep -E 'OPS-LANE-WAKEUP-ravi-R2|TEST-OPS-LANE-WAKEUP-ravi-R2' | head
+01:28:35 step 11 EXIT 0 section-zero/jobs/plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md
+01:28:40 step 12 RUN cd ~/workspace/section-zero/repo && git ls-tree FETCH_HEAD section-zero/jobs/plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md section-zero/jobs/plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md; git hash-object ~/workspace/section-zero/polish/plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md ~/workspace/section-zero/polish/plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md
+01:28:40 step 12 EXIT 0 6b71fda6d0e77d50becc7c2f43494862fa4ba955
+01:28:49 step 13 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+01:28:49 step 13 EXIT 0 🔴 REPEATED A-196 LANE · ASSET-ADOPT registry_entry check greps evidence path only; evidence report claim sha can be stale vs adopted asset sha and still seal · evidence: Context 01
+01:28:53 step 14 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+01:28:53 step 14 EXIT 0 growth
+01:29:01 step 15 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp truth --concept C425 --what 'OPS-LANE-RESPOND gate must refuse exit: none and decision blocked beside lifecycle SUBMITTED; TestB 0021 resp blocked/escalated with exit none left R2 SUBMITTED until deadline fallback' --evidence 'Context 0127 review OPS-LANE-WAKEUP-ravi-R2: TestB 0021-resp decision blocked flow escalated exit none, instance SUBMITTED claimed_by TestB-0021, checks rerun 1/2 check2 type fault A-158'
+01:29:01 step 15 EXIT 0 A-198
+01:29:09 DECIDE recommend verdict yes: maker honest, check2 failure is type fault A-158, git bytes match, findings routed except F5/F6/F8 noted
