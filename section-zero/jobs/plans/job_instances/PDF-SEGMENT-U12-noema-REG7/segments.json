@@ -1,0 +1,182 @@
+{
+  "transcript_sha": "f3992f4494fbbc916955c9bb46e9fb8381077e23",
+  "unit": "unit-12",
+  "segments": [
+    {
+      "id": "S1",
+      "beats": [
+        "B099",
+        "B099.1",
+        "B099.2"
+      ],
+      "panels": [
+        {
+          "id": "S1P1",
+          "beats": [
+            "B099"
+          ]
+        },
+        {
+          "id": "S1P2",
+          "beats": [
+            "B099.1"
+          ]
+        },
+        {
+          "id": "S1P3",
+          "beats": [
+            "B099.2"
+          ]
+        }
+      ],
+      "consolidations": []
+    },
+    {
+      "id": "S2",
+      "beats": [
+        "B099.3",
+        "B100",
+        "B100.1",
+        "B100.2"
+      ],
+      "panels": [
+        {
+          "id": "S2P1",
+          "beats": [
+            "B099.3",
+            "B100"
+          ]
+        },
+        {
+          "id": "S2P2",
+          "beats": [
+            "B100.1"
+          ]
+        },
+        {
+          "id": "S2P3",
+          "beats": [
+            "B100.2"
+          ]
+        }
+      ],
+      "consolidations": [
+        {
+          "panel": "S2P1",
+          "beats": [
+            "B099.3",
+            "B100"
+          ],
+          "why": "same river sentence picture, earlier words brighten in place"
+        }
+      ],
+      "boundary_reason": {
+        "criterion": "argument",
+        "beat": "B099.3",
+        "why": "meaning turn: context must change bank, words borrow direction"
+      }
+    },
+    {
+      "id": "S3",
+      "beats": [
+        "B100.3",
+        "B100.4"
+      ],
+      "panels": [
+        {
+          "id": "S3P1",
+          "beats": [
+            "B100.3"
+          ]
+        },
+        {
+          "id": "S3P2",
+          "beats": [
+            "B100.4"
+          ]
+        }
+      ],
+      "consolidations": [],
+      "boundary_reason": {
+        "criterion": "argument",
+        "beat": "B100.3",
+        "why": "refinement turn: unequal lending and repeated looking back"
+      }
+    },
+    {
+      "id": "S4",
+      "beats": [
+        "B101",
+        "B101.1",
+        "B101.2"
+      ],
+      "panels": [
+        {
+          "id": "S4P1",
+          "beats": [
+            "B101"
+          ]
+        },
+        {
+          "id": "S4P2",
+          "beats": [
+            "B101.1"
+          ]
+        },
+        {
+          "id": "S4P3",
+          "beats": [
+            "B101.2"
+          ]
+        }
+      ],
+      "consolidations": [],
+      "boundary_reason": {
+        "criterion": "argument",
+        "beat": "B101",
+        "why": "naming turn: attention named, window recalled, knobs posed"
+      }
+    },
+    {
+      "id": "S5",
+      "beats": [
+        "B102",
+        "B102.1",
+        "B102.2",
+        "B102.3"
+      ],
+      "panels": [
+        {
+          "id": "S5P1",
+          "beats": [
+            "B102"
+          ]
+        },
+        {
+          "id": "S5P2",
+          "beats": [
+            "B102.1"
+          ]
+        },
+        {
+          "id": "S5P3",
+          "beats": [
+            "B102.2"
+          ]
+        },
+        {
+          "id": "S5P4",
+          "beats": [
+            "B102.3"
+          ]
+        }
+      ],
+      "consolidations": [],
+      "boundary_reason": {
+        "criterion": "argument",
+        "beat": "B102",
+        "why": "equation turn: translations insufficient, next-word guessing supplies equations"
+      }
+    }
+  ]
+}

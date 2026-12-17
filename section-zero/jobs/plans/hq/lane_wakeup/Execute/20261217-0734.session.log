@@ -1,0 +1,11 @@
+session_id: exec0734-d1bee614-656
+RUN sync head 0c39a6ea4d2b4545d26e429a36701c359731040c targeted fetch 224 exit 0
+DECIDE fresh OPS-LANE-WAKEUP v15 RESPOND v15 over body v10/v9
+RUN previous 0715 wakeup+resp present
+RUN lane_wake.py --lane Execute --worker Execute-0734 --side noema --claim exit 0 claimed PDF-SEGMENT-U12-noema-REG7 kill 13:13:27Z unlocked 3
+SKIP blocked own PDF-PANEL-IMAGE-U11S2P6-noema-PROD PDF-RAISE10-U6-noema-R4 (agent routes)
+RUN source pins: compartment+transcript match, standards local stale fetched pinned blob 51d0bd76 exit 0
+DECIDE 5 segments at argument turns, 15 panels, one consolidation B099.3+B100 same picture
+RUN pdf_segment_check exit 1 boundary_reason string, fixed to object criterion argument, rerun exit 0 PASS
+RUN deliverable checks 2 and 3 exit 0
+RUN jobs.py seal exit 0 SUBMITTED done_at 12:55:15Z own 1.8

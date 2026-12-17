@@ -97,12 +97,12 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U12-noema-REG7
 type_version: 16
-lifecycle: PENDING
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG7 (graduated PDF-SEGMENT v16 re-tested; run_kind test, no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL reopens the type
-  as a proposal to Noema). Input: unit-12 locked transcript + compartment, same input as REG5, reminted after the clone_mint deliverable-check flaw (same_input_reason); distinctness is the corrected checks, not a new input. Objective: independent re-segmentation of unit-12
-  from the locked transcript and compartment beats, compared afterwards against the production plan PDF-SEGMENT-U12-ravi-PROD only by the reviewer (never read by the maker). Same input both sides; MINTCRIT
-  pass1 mint (Hadi 01:30 create-criticize-update: SEGMENT had 0 open test rounds on either side).'
+  as a proposal to Noema). Input: unit-12 locked transcript + compartment, same input as REG5, reminted after the clone_mint deliverable-check flaw (same_input_reason); distinctness is the corrected checks,
+  not a new input. Objective: independent re-segmentation of unit-12 from the locked transcript and compartment beats, compared afterwards against the production plan PDF-SEGMENT-U12-ravi-PROD only by the
+  reviewer (never read by the maker). Same input both sides; MINTCRIT pass1 mint (Hadi 01:30 create-criticize-update: SEGMENT had 0 open test rounds on either side).'
 source:
 - path: plans/context/compartments/unit-12.json
   sha: 20bf1ab751a64b6d7504386a33b6c2db69c83f5d
@@ -127,13 +127,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-0734
+claimed_at: '2026-12-17T12:53:27+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T12:55:15+00:00'
+own_minutes: 1.8
 attempts: 0
 side: noema
 run_kind: test
@@ -155,22 +155,35 @@ critique:
   by: Production
   at: '2026-12-17T08:31:18+00:00'
   verdict: flagged
-  note: audit p0 clean, 3/3 pins match both copies, embedded v16=type_version16, check transcript_sha f3992f44 correct (A-220 sha fault fixed); BUT objective both copies says REGRESSION round REG5 and unit-12 never segmented in any test round, stale for REG7 same U12 input as REG5, so distinct-objective claim is false; fix objective round/distinctness both copies before claimable
+  note: audit p0 clean, 3/3 pins match both copies, embedded v16=type_version16, check transcript_sha f3992f44 correct (A-220 sha fault fixed); BUT objective both copies says REGRESSION round REG5 and unit-12
+    never segmented in any test round, stale for REG7 same U12 input as REG5, so distinct-objective claim is false; fix objective round/distinctness both copies before claimable
   side: ravi
 - pass: 2
   by: TestB
   at: '2026-12-17T08:39:52+00:00'
   verdict: flagged
-  note: 'audit p1; pins 3/3 match git blob both copies, embedded v16=type_version16, same input_sha 628fd89e both sides; pass1 Production flag unfixed: objective both copies says REGRESSION round REG5 and unit-12 never segmented, stale on REG7 ids, REG5 pair INVALIDATED same input_sha, distinct-objective claim false; fix objective round/distinctness both copies before claimable (A-250 family: audit must compare objective round label vs instance id)'
+  note: 'audit p1; pins 3/3 match git blob both copies, embedded v16=type_version16, same input_sha 628fd89e both sides; pass1 Production flag unfixed: objective both copies says REGRESSION round REG5 and
+    unit-12 never segmented, stale on REG7 ids, REG5 pair INVALIDATED same input_sha, distinct-objective claim false; fix objective round/distinctness both copies before claimable (A-250 family: audit must
+    compare objective round label vs instance id)'
   side: ravi
 - pass: 3
   by: Context
   at: '2026-12-17T10:00:20+00:00'
   verdict: flagged
-  note: audit clean p2 PENDING; objective label REG5 != instance REG7 both copies, repeats A-275; sources unit-12 compartment+transcript pinned, same input both sides, held_on empty, priority 11, type v16 current; flag left for mint owner, no engine fix for objective text
+  note: audit clean p2 PENDING; objective label REG5 != instance REG7 both copies, repeats A-275; sources unit-12 compartment+transcript pinned, same input both sides, held_on empty, priority 11, type v16
+    current; flag left for mint owner, no engine fix for objective text
   side: ravi
 history:
 - 2026-12-17T08:04:49+00:00 PLANNED->PENDING minted
+- 2026-12-17T12:53:26+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T12:53:27+00:00 CLAIMABLE->CLAIMED by Execute-0734
+- 2026-12-17T12:55:15+00:00 CLAIMED->RUNNING
+- '2026-12-17T12:55:15+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/exec0734x/repo/section-zero/jobs/SUBMITTED unit-12 segmentation REG7: 5 segments 15 panels beats B099-B102.3 in transcript order,
+  one consolidation B099.3+B100, boundary_reason argument on S2-S5, checks 3/3 exit 0 (pdf_segment_check PASS, transcript_sha pin, submit note exact-keys); regression accept_output false'
+kill_at: '2026-12-17T13:13:27+00:00'
+skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
+seal_output: '/home/hatch/workspace/exec0734x/repo/section-zero/jobs/SUBMITTED unit-12 segmentation REG7: 5 segments 15 panels beats B099-B102.3 in transcript order, one consolidation B099.3+B100, boundary_reason
+  argument on S2-S5, checks 3/3 exit 0 (pdf_segment_check PASS, transcript_sha pin, submit note exact-keys); regression accept_output false'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
