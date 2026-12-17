@@ -1,0 +1,10 @@
+session_id: fwd1203-1f822e10b111404b
+RUN sync.py head 6a08e714b2e612f0c54650e90d625846d10f56a5 exit 0 diff-first 28 changed sync-set blobs vs 1155 tree, all 200 blob-sha verified, critical files sha_match True incl OPS-LANE-TLDR v12, OPS-LANE-RESPOND v15, lanes.noema.yaml Forward builder max_claimed 1; unclosed 0418/0421/0424-xreview-noema only (1142+1155 resp landed)
+RUN targeted fetch 8 review-input blobs (checklist, new/source PDFs, raise file, build log, consolidation, submit, neighbours) all 200 blob-sha verified exit 0; total fetch 36 under <50 gate
+DECIDE resp-debt escalation-only v12: old xreview pairs do not block pick
+RUN lane_wake.py --lane Forward --worker Forward-1203 --side noema --claim SZ_HEAD_SHA=6a08e714 exit 0 fallback REVIEW PDF-RAISE10-U6-ravi-R5 deadline-reassigned, no claim; SKIPPED legibility ravi-R13 side ravi, SKIPPED own raise noema-R5 SUBMITTED
+RUN 5 deliverable checks verbatim from instance front matter exit 0/0/0/0/0 (legibility gate, maker, score, changes, note)
+RUN pdf_raise10_check.py readers pdf_fresh_check/pdf_checks/stamp_check/composite_check exit 1 only pdf_fresh_check:759/761 globbing, known-bound H-PDF-READER-PIN not instance defect
+DECIDE worker verdict YES, responder stamps via jobs.py review --by Forward-agent
+SKIP side:ravi build work; lane never mints; worker does not stamp
+RUN OPS-LANE-TLDR v12 deliverable check1 on 20261217-1203.md (see check.log)
