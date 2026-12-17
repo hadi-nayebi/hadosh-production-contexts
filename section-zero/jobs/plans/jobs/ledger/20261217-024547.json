@@ -1,0 +1,252 @@
+[
+ {
+  "job_id": "TLDR-0107a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided binds real producer shape (n-2380 major): presence + claimed_by side token, plants 116/116; answer n-2379/80/81 r-1486",
+  "enqueued_at": 1797487831.0290856
+ },
+ {
+  "job_id": "TLDR-0137a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided presence gate landed from local tree (n-2388/n-2389 flag verified) + r-1504 answering n-2388/n-2389",
+  "enqueued_at": 1797489273.559698
+ },
+ {
+  "job_id": "TLDR-0142a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0142: land D64 one_sided star_ledger + ledger 37 + hourly + asks + r-1510 answering n-2389",
+  "enqueued_at": 1797489775.4446046
+ },
+ {
+  "job_id": "TLDR-0144a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "land D64 one_sided star gate (n-2389 correction) + r-1513 + asks + hourly rates",
+  "enqueued_at": 1797490089.1534991
+ },
+ {
+  "job_id": "MINTCRIT-0745",
+  "author": "ravi",
+  "files": [
+   "core/jobs/clone_mint.py"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "MINTCRIT pass2: mint_critique C11 + side-token normalisation, clone_mint drops copied deliverables on --set and moves re-pinned shas into checks (SEGMENT U12/U14 carried U13 transcript sha; SEG-CONTEXT U12S2 carried S4 args; LEGIBILITY CAL5 carried min 36/V22); FINAL100 U6 R2 standards_ids with V44",
+  "enqueued_at": 1797493184.825556
+ },
+ {
+  "job_id": "RD-TestB-07394975",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U11-ravi-REG4.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 1 (REVFALLBACK-0034)",
+  "enqueued_at": 1797493193.4653811
+ },
+ {
+  "job_id": "MINT-PDF-ASSEMBLE-U12-ravi-REG5",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U12-ravi-REG5.md"
+  ],
+  "deletes": [],
+  "lines_added": 244,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-ASSEMBLE-U12-ravi-REG5",
+  "enqueued_at": 1797493211.4585555
+ },
+ {
+  "job_id": "TLDR-0227",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-0227.md",
+   "hq/lane_wakeup/Context/20261217-0227.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U7S2P4-ravi-REG1.files/submit.md",
+   "job_instances/PDF-PANEL-IMAGE-U7S2P4-ravi-REG1/P4-plate.png",
+   "job_instances/PDF-PANEL-IMAGE-U7S2P4-ravi-REG1/P4.png",
+   "job_instances/PDF-PANEL-IMAGE-U7S2P4-ravi-REG1/P4.provenance.txt"
+  ],
+  "deletes": [],
+  "lines_added": 99,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "observe",
+  "status": "reviewed-ineffective",
+  "what": "Context wakeup 0227 PDF-PANEL-IMAGE-U7S2P4-ravi-REG1 BLOCKED arrow count 15/20",
+  "enqueued_at": 1797493258.8581038
+ },
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U8-noema-R10",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-noema-R10.md"
+  ],
+  "deletes": [],
+  "lines_added": 265,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U8-noema-R10",
+  "enqueued_at": 1797493272.838629
+ },
+ {
+  "job_id": "MINT-PDF-SEGMENT-U12-ravi-REG7",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEGMENT-U12-ravi-REG7.md"
+  ],
+  "deletes": [],
+  "lines_added": 195,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEGMENT-U12-ravi-REG7",
+  "enqueued_at": 1797493297.5598009
+ },
+ {
+  "job_id": "MINT-PDF-PANEL-IMAGE-U7S4P10-ravi-REG3",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U7S4P10-ravi-REG3.md"
+  ],
+  "deletes": [],
+  "lines_added": 235,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-PANEL-IMAGE-U7S4P10-ravi-REG3",
+  "enqueued_at": 1797493308.0622673
+ },
+ {
+  "job_id": "TLDR-0232a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1549.lock",
+   "hq/inbox_ravi/r-1549.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0232 answer n-2405-n-2408 funnel CAL-first A-138 verified, hourly rates",
+  "enqueued_at": 1797493319.647271
+ },
+ {
+  "job_id": "TLDR-B0235",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-0235.md",
+   "hq/lane_wakeup/TestB/20261217-0235.session.log",
+   "job_instances/PDF-SEG-DRAFT-U13S5-ravi-REG4.md"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0235 fallback review PDF-SEG-DRAFT-U13S5-ravi-REG4 checks 4/5",
+  "enqueued_at": 1797493337.244583
+ },
+ {
+  "job_id": "SYNC-MERGE-0244",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/mint_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 747,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0245",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1548.md",
+   "hq/team_ravi/context-20261217-0242__context__0242.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

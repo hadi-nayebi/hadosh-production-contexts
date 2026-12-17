@@ -52,6 +52,14 @@ def build(template, new_id, subs, sets):
     declared = {k if isinstance(k, str) else list(k)[0] for k in (tf.get("instance_fill") or [])}
     fill = {k: v for k, v in fm.items() if k in declared or k == "instance_id" or
             (k not in RUNTIME and not (k in tf and tf[k] == v))}
+    # pass-2 lesson (Production/Context lane critiques 07:06-07:10 on LEGIBILITY CAL5): deliverables are
+    # resolved at mint from the template's own field values, so a --set override (min_caption_px 36->9,
+    # rule_ids V22->V43) left the old values inside the copied checks. With any --set, drop the copied
+    # deliverables/review_method so mint re-derives them from the current type file (mint refuses on
+    # any unresolved <token>, so a type that cannot re-derive fails closed, never runs stale checks).
+    if sets:
+        for k in ("deliverables", "review_method"):
+            fill.pop(k, None)
     txt = json.dumps(fill, default=str)
     txt = txt.replace(template, new_id)
     for old, new in subs:
@@ -61,12 +69,14 @@ def build(template, new_id, subs, sets):
         fill[k] = v
     fill["instance_id"] = new_id
     # re-hash sources that exist; a missing source refuses (mint-on-unrunnable-input, Hadi 01:24 audit)
-    missing = []
+    missing = []; remap = {}
     for s in fill.get("source") or []:
         if isinstance(s, dict) and s.get("path"):
             p = os.path.join(ROOT, s["path"])
             if os.path.exists(p):
-                s["sha"] = gitsha(p)
+                _new = gitsha(p)
+                if s.get("sha") and s["sha"] != _new: remap[s["sha"]] = _new
+                s["sha"] = _new
             else:
                 prod = re.search(r"job_instances/([^/]+)/", s["path"])
                 if not (prod and os.path.exists(os.path.join(INST, prod.group(1) + ".md"))):
@@ -74,7 +84,15 @@ def build(template, new_id, subs, sets):
     for k in [k for k in fill if k.endswith("_sha") and k[:-4] in fill and isinstance(fill[k[:-4]], str)]:
         p = os.path.join(ROOT, fill[k[:-4]])
         if os.path.exists(p) and len(str(fill[k])) == 40:
+            if fill[k] != gitsha(p): remap[str(fill[k])] = gitsha(p)
             fill[k] = gitsha(p)
+    # MINTCRIT pass2 (SEGMENT U12/U14 REG5/6 carried U13's transcript sha inside the copied check): a
+    # re-pinned sha must move everywhere the old one was written, deliverable checks included.
+    if remap:
+        txt = json.dumps(fill, default=str)
+        for o, n in remap.items():
+            if len(o) >= 12: txt = txt.replace(o, n)
+        fill = json.loads(txt)
     return tid, fill, missing
 
 def main():

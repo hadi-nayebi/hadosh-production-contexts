@@ -1,0 +1,17 @@
+session_id: d497984f-b3d5-49ab-8f61-80e9dc7e488a
+02:35:32 step 1 RUN date; ls TestB; head OPS-LANE-WAKEUP.md
+02:35:32 step 1 EXIT 0 stamp 20261217-0235, previous 0227 no resp yet
+02:36:00 step 2 RUN cat 0227 TLDR + 0221 resp; asks.py seen/open --job sz-testb-lane-tldr
+02:36:00 step 2 EXIT 0 seen ok, open list A-36..A-228 repeated
+02:36:30 step 3 RUN asks.py lens --next; git fetch --depth 1500 origin muse/sz-jobs
+02:36:40 step 3 EXIT 0 lens truth, FETCH_HEAD 8bb81fbf33aa (gc/shallow lock warning)
+02:36:11 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0235 --side ravi --claim
+02:40:43 step 4 EXIT 0 REVIEW PDF-SEG-DRAFT-U13S5-ravi-REG4 deadline fallback eighth TestB time; REVIEW-DEADLINE PDF-ASSEMBLE-U11-ravi-REG4 check-review RD-TestB-07394975; mint-on-empty minted PDF-LEGIBILITY-U13-ravi-R12 commit FAILED path missing plans/ prefix; resp-debt debt=1 oldest 20261216-1552; 22 SKIPPED
+DECIDE fresh evidence rerun, do not stamp (worker), stamp is responder action
+02:40:50 step 5 RUN grep instance fm + draft.json panels + ls briefs + R12 fm
+02:41:00 step 5 EXIT 0 IN_REVIEW maker Context-0032 done 2026-12-17T05:34:43Z; P11/B104 P12/B104.1 axis [] both; R12 PENDING unclaimed local
+02:41:10 step 6 RUN rerun 5 deliverable checks verbatim from instance fm + balloons/purposes verbatim probe
+02:41:24 step 6 EXIT 0 checks 4/5: panel_beat_map 0, balloons_effects_briefs 2 syntax, balloons_verbatim 0, brief_files 0, hq_note 0; all 4 balloons in transcript, both purposes in pack
+02:41:30 step 7 RUN asks.py add LANE C188 mint-on-empty stranded R12
+02:41:35 step 7 EXIT 0 ask A-231 added
+02:41:51 step 8 RUN asks.py open ids; write TLDR 20261217-0235.md; jobcommit TLDR-B0235 with instance files
