@@ -235,6 +235,12 @@ critique:
   verdict: clean
   note: 'pass1 mint critique: deps DONE, source blob shas match tree, segment_ids==segments_file in order, panel sum==target_paths, expected_pages=1+ceil(n/4), score pin sha+unit ok, caption_font PatrickHand-Regular (V44), held_on empty, sibling same-round copy identical on source/pages/segments/pin/font/ids; page-1 text needs A-212 U+2192 substitution (objective names font_pin_check.safe_text / overlay + --glyphs check)'
   side: ravi
+- pass: 2
+  by: noema-queueR386
+  at: '2026-12-17T09:04:11+00:00'
+  verdict: clean
+  note: 'pass2 noema queueR386: 12/12 source blob pins match fresh tree a5c148df, pair noema REG5 exists, v14=type_version, caption_font PatrickHand-Regular V44, held_on empty. Clean.'
+  side: noema
 minted_by: ravi
 history:
 - 2026-12-17T07:43:09+00:00 PLANNED->PENDING minted

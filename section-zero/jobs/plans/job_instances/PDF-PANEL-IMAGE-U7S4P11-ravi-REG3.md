@@ -201,6 +201,12 @@ critique:
   verdict: clean
   note: 'W1 pass 1: inputs exist at tree (PDF-SEG-DRAFT-U7S4-ravi-PROD DONE draft.json + briefs/P11.txt/.prompt.txt blob pins recomputed, STANDARDS.draft.json pinned at current blob), one producer chain PDF-SEGMENT-U7-ravi-R4 (S4=P9-P12), same input both sides (paired copy minted), distinct objective (U7 S4 never run), held_on empty correct (draft DONE), priority 14 as S3 panels, PDF focus, type v9 current; mint_critique audit clean; P12 carries A-209 13-head floor'
   side: ravi
+- pass: 2
+  by: noema-queueR386
+  at: '2026-12-17T09:04:11+00:00'
+  verdict: clean
+  note: 'pass2 noema queueR386: 4/4 source blob pins match fresh tree a5c148df (draft+brief+prompt+standards), pair noema REG3 exists, v9=type_version, held_on empty. Clean.'
+  side: noema
 history:
 - 2026-12-17T07:44:59+00:00 PLANNED->PENDING minted
 ---
