@@ -734,18 +734,19 @@ def selftest_gate(argv, runner=None, env=None):
     A red selftest nobody runs is a gate that does not exist
     (watchdog0438: plants 37/40 stale-red at head while PIPELINE.md
     kept regenerating). Generation and --check both refuse when the
-    selftest fails; the --selftest run itself and the gated child
-    (env marker) skip, so there is no recursion.
+    selftest fails; the --selftest run itself skips (main returns
+    before the gate), so there is no recursion. objquest105: the
+    env-marker skip was redundant for that child and let any caller
+    set PIPELINE_SELFTEST_GATE=done to generate past a red selftest
+    [selftest-gate-env-marker] -- no marker skip remains.
     """
-    env = os.environ if env is None else env
-    if "--selftest" in argv or env.get("PIPELINE_SELFTEST_GATE") == "done":
+    if "--selftest" in argv:
         return 0, ""
     if runner is None:
         import subprocess
         def runner():
-            child_env = dict(os.environ, PIPELINE_SELFTEST_GATE="done")
             r = subprocess.run([sys.executable, os.path.abspath(__file__),
-                                "--selftest"], env=child_env,
+                                "--selftest"],
                                capture_output=True, text=True)
             return r.returncode, (r.stdout + r.stderr).strip()
     code, out = runner()
@@ -1236,9 +1237,10 @@ def main(argv):
         assert selftest_gate([], runner=lambda: (0, "ok"), env={})[0] == 0
         assert selftest_gate(["--selftest"], runner=lambda: (1, "x"),
                              env={})[0] == 0
+        # 62 objquest105: env marker no longer skips a red selftest.
         assert selftest_gate([], runner=lambda: (1, "x"),
-                             env={"PIPELINE_SELFTEST_GATE": "done"})[0] == 0
-        print("pipeline selftest 61/61 PASS"); return 0
+                             env={"PIPELINE_SELFTEST_GATE": "done"})[0] == 1
+        print("pipeline selftest 62/62 PASS"); return 0
     _gc, _gm = selftest_gate(argv)
     if _gm: print(_gm)
     if _gc: return _gc
