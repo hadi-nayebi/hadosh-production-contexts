@@ -23,8 +23,18 @@ OWNERS = {"noema", "ravi", "hadi", "execute", "forward", "reviews",
           "learning", "context", "production", "testb"}
 ACTIONS = ("mint:", "worker:", "discuss:", "side-chat:", "direct:")
 
+def unfenced(text):
+    # A contract quoted inside a code fence is an example, not the
+    # report's own flaw/action/owner lines (objquest136 plant: a fully
+    # fenced good block passed with no real lines at all).
+    return re.sub(r"(?ms)^[ \t]*(```|~~~).*?(?:^[ \t]*\1[^\n]*$|\Z)", "", text)
+
 def field(text, name):
-    return re.findall(rf"(?m)^{name}: (.+)$", text)
+    # Case/indent/bold variants are the same field (objquest136 plants:
+    # "Flaw:", "  flaw:" and "**flaw:**" second lines were invisible,
+    # so a duplicate flaw hid behind typography).
+    return re.findall(rf"(?mi)^[ \t]{{0,3}}\*{{0,2}}{name}\*{{0,2}}:\*{{0,2}}[ \t]+(.+)$",
+                      unfenced(text))
 
 def check(text, prev_text=None):
     errs = []
@@ -46,11 +56,18 @@ def check(text, prev_text=None):
             errs.append(f"action route has empty payload, routes nothing: {vals['action'][:60]!r}")
     if "flaw" in vals and len(vals["flaw"].split()) < 4:
         errs.append("flaw: needs a named gap with evidence (>=4 words), not a label")
+    strat_all = field(text, "strategy")
+    if strat_all and (len(strat_all) != 1 or len(strat_all[0].split()) < 4):
+        # A strategy line present at all must be one real strategy,
+        # repeat or not (objquest136: duplicate/one-word strategy
+        # passed whenever the flaw did not repeat).
+        errs.append("strategy: when present needs exactly one line "
+                    "naming what changes (>=4 words)")
     if prev_text and "flaw" in vals:
         prev = field(prev_text, "flaw")
         slug = vals["flaw"].split()[0].strip("[]").lower()
         if prev and prev[0].split()[0].strip("[]").lower() == slug and slug != "none-found":
-            strat = field(text, "strategy")
+            strat = strat_all
             if len(strat) != 1 or len(strat[0].split()) < 4:
                 errs.append(f"flaw {slug} repeats previous report: needs one strategy: "
                             "line naming what changes, not the same action again")
@@ -83,7 +100,14 @@ def selftest():
                        (["f", "--prev", "p", "--prev", "q"], None),
                        (["f", "--prev", "p"], ("f", "p")), (["f"], ("f", None))]:
         assert parse_args(argv) == want, argv; ok += 1
-    print(f"tldr_flaw_check selftest {ok}/18 PASS"); return 0
+    assert check(good + "Flaw: [other] second flaw hidden by case\n"); ok += 1
+    assert check(good + "  flaw: [other] second flaw indented here\n"); ok += 1
+    assert check(good + "**flaw:** [other] second flaw bolded here\n"); ok += 1
+    assert check("```\n" + good + "```\n"); ok += 1   # fenced example is not the contract
+    assert check(good + "strategy: one two three four\n"
+                        "strategy: five six seven eight\n"); ok += 1
+    assert check(good + "strategy: x\n"); ok += 1
+    print(f"tldr_flaw_check selftest {ok}/24 PASS"); return 0
 
 def parse_args(argv):
     """(file, prev_file|None) or None for usage."""
