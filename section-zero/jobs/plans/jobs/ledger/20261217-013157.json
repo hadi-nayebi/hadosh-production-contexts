@@ -1,0 +1,120 @@
+[
+ {
+  "job_id": "ENG-seal-01295156",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U14S2-noema-REG4.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U14S2-noema-REG4",
+  "enqueued_at": 1797488992.5440774
+ },
+ {
+  "job_id": "TLDR-0127",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-0127-resp.md",
+   "hq/lane_wakeup/Context/20261217-0127-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0127",
+  "enqueued_at": 1797489004.0571344
+ },
+ {
+  "job_id": "TLDR-P0128",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_noema/PDF-SEG-CONTEXT-U14S2-noema-REG4-submit.md",
+   "hq/lane_wakeup/Production/20261217-0128.md",
+   "hq/lane_wakeup/Production/20261217-0128.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U14S2-noema-REG4.md",
+   "job_instances/PDF-SEG-CONTEXT-U14S2-noema-REG4/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 87,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0128 PDF-SEG-CONTEXT-U14S2-noema-REG4 context pack",
+  "enqueued_at": 1797489034.9736798
+ },
+ {
+  "job_id": "TLDR-B0128",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-0128.md",
+   "hq/lane_wakeup/TestB/20261217-0128.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 67,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0128 fallback review PDF-SEG-DRAFT-U13S5-ravi-REG4",
+  "enqueued_at": 1797489043.3417206
+ },
+ {
+  "job_id": "D66-0132",
+  "author": "ravi",
+  "files": [
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "DESIGN_LOG D66 two-pass critique rule",
+  "enqueued_at": 1797489050.2981431
+ },
+ {
+  "job_id": "SYNC-MERGE-0131",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0131",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1500.md",
+   "hq/lane_wakeup/Production/20261217-0125-resp.md",
+   "hq/team_ravi/production-20261217-0128__production__0128.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

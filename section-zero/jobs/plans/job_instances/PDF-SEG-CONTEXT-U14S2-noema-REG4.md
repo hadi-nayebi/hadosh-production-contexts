@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U14S2-noema-REG4
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round 4 (graduated PDF-SEG-CONTEXT v12 re-tested; test, no star, accept_output false, FAIL reopens type as proposal to Noema). Input: unit-14 S2 from DONE PDF-SEGMENT-U14-ravi-PROD,
   a mid-unit segment (prev S1) where earlier rounds used openings (U7S1, U10S1). Objective: continuity carry-over from the previous segment; compare against PDF-SEG-CONTEXT-U14S2-ravi-PROD. Same input both
@@ -132,6 +132,8 @@ history:
 - 2026-12-17T06:29:07+00:00 CLAIMABLE->CLAIMED by Production-0128
 - 2026-12-17T06:29:51+00:00 CLAIMED->RUNNING
 - 2026-12-17T06:29:51+00:00 RUNNING->SUBMITTED output context_pack
+- 2026-12-17T06:31:35+00:00 SUBMITTED->IN_REVIEW by ravi-Production-agent
+- 2026-12-17T06:31:35+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T06:49:07+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
@@ -140,6 +142,13 @@ paired_makers:
 - Production
 - TestB
 seal_output: context_pack
+reviewed_at: '2026-12-17T06:31:35+00:00'
+review_wait_minutes: 1.7
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: context pack, checks 2/2
+  at: '2026-12-17T06:31:35+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

@@ -1,0 +1,18 @@
+session_id: testb-worker-4dda138e4c90
+01:28:57 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+01:28:59 step 1 EXIT 0 fetch+asks done
+01:29:09 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0128 --side ravi --claim
+01:29:39 step 2 EXIT 0 claim output saved scratch
+01:29:45 step 3 RUN inspect instance + draft + type deliverables
+01:29:45 step 3 EXIT 0 inspected
+01:29:52 step 4 RUN deliverable checks verbatim + source pins + transcript/pack grep
+01:29:53 step 4 EXIT 0 checks recorded
+01:30:01 step 5 RUN verbatim balloons/purposes, git blob pins, repaired check2
+01:30:01 step 5 EXIT 0 verified
+01:30:26 step 6 RUN write TLDR 20261217-0128.md with open asks
+01:30:27 step 6 EXIT 0 TLDR written
+01:30:33 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0128 TestB wakeup review --files TLDR session asks
+01:30:33 step 7 EXIT 0 jobcommit done
+01:30:42 DECIDE step7 jobcommit refused exit35 seal-files gate; retry with instance+deliverables+submit note as gate directs, log exit correction
+01:30:42 step 8 RUN jobcommit TLDR-B0128 retry with instance files
+01:30:43 step 8 EXIT 0 jobcommit retry

@@ -1,0 +1,28 @@
+session_id: prod-20261217-0128-worker
+01:28:18 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) + read OPS-LANE-WAKEUP.md head
+01:28:20 step 1 EXIT 0 fetch exit 0 with shallow.lock/gc.log fatal warnings on stderr; type v14 read
+01:28:30 step 2 RUN ls lane_wakeup/Production + date
+01:28:30 step 2 EXIT 0 previous 0125 no resp yet (resp-debt, not pick block)
+01:28:40 step 3 RUN cat 20261217-0125.md + 0122-resp.md head
+01:28:40 step 3 EXIT 0 prev picked PDF-SEG-CONTEXT-U12S4-noema-REG3 other-side TEST, 0 production claimable then
+01:28:38 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0128 --side ravi --run-kind production --claim
+01:29:09 step 4 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U14S2-noema-REG4 other-side 47m, CLAIM-Production-0128 queued, 0 production claimable, 10 noema rounds skipped
+01:29:10 step 5 RUN read instructions file Production-0128-PDF-SEG-CONTEXT-U14S2-noema-REG4.md in full
+01:29:10 step 5 EXIT 0 type v12, skill, standards T1-T4 V1-V44 injected, history 6 files named
+01:29:15 step 6 RUN cat instance + _later + history instance heads
+01:29:15 step 6 EXIT 0 claimed_by Production-0128, standards_ids T1-T4 V1-V43, target files 3
+01:29:20 step 7 RUN segments.json S1/S2 + U12S4 pack + TestB 0119/0123/0125 heads + git hash-object sources
+01:29:20 step 7 EXIT 0 S2 B106.4+B106.5 panel P5 consolidated; segments+transcript pins match, STANDARDS pin adc2efa6 drifted to 443b3db7
+01:29:25 step 8 RUN grep B106 transcript + git rev-parse FETCH_HEAD + ls-tree cited paths
+01:29:25 step 8 EXIT 0 FETCH_HEAD 26fa411b, all 3 cited paths exist there with matching blobs
+01:29:29 step 9 RUN cat U12S4 submit note shape
+01:29:29 step 9 EXIT 0 instance/result two lines
+01:29:35 step 10 RUN write context_pack.md (15 cited claims) + submit note; pdf_checks context verbatim; container_checks note verbatim
+01:29:43 step 10 EXIT 0 CHECK1:0 PASS, CHECK2:0 note PASS
+01:29:51 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U14S2-noema-REG4 --output context_pack
+01:29:52 step 11 EXIT 0 sealed SUBMITTED, ENG-seal-01295156 queued, lifecycle SUBMITTED claimed_by Production-0128
+01:29:55 step 12 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+01:29:55 step 12 EXIT 0 seen ok, 20 open asks all REPEATED, lens production
+DECIDE other-side TEST regression claimed by picker under claim deadline; ran it, did not read ravi REG4 pack (front matter only) to stay independent
+01:30:07 step 13 RUN write TLDR 20261217-0128.md
+01:30:07 step 13 EXIT 0 TLDR written, checks 2/2, findings F1-F3 repeats
