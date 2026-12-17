@@ -362,3 +362,21 @@ gate closure 4, contract freshness 4): credit lifecycle gap map +
 evidence gate, content pace guard; roast cross-review oldest 86m /
 15 queued at 19:31 dashboard timeout, PIPELINE_BOARD 15h stale,
 genesis OPS-CONDENSE still mint-owed Noema side, explainer absent.
+
+## Drop 27 — 2026-12-16 20:40 EST (objquest26)
+Text-only-drop gate evasion closed: dashboard_check note regex bound
+only '## Dashboard drop N'; a note headed '## Drop 27' or '## Drop 27
+summary (canonical)' passed exit 0 at canonical max 26 (planted).
+Regex now binds both heading shapes, plants refuse/refuse/merged-pass,
+selftest 13/13. Mirror consumer: queueR322 claimed pipeline-caughtup
+at expiry for that unit (credited, not duplicated); mirror_check
+landed queueR319. Census PIPELINE gen 01:24Z: instances 497, DONE
+419, CLAIMABLE 0, SUBMITTED 2, IN_REVIEW 6, HELD 28, BLOCKED 3;
+stars 39, graduated 7/101. Production caught up, graduation
+bottleneck; claimable 0 both sides, cross-review + FRESH mint wall.
+Ravi supervision 18/25 stands (sequence 4, allocation 3, mint-ahead
+3, gate closure 4, contract freshness 4): credit two-state review
+stamp + backfill (r-1319), board regen, kill-scan --side, explainer
+in git (r-1325), honest review-agreement measure (r-1326/r-1327);
+roast FRESH mint owed ravi-reviewer empty, genesis OPS-CONDENSE
+mint-or-park still owed, orch_wake side-less interim.

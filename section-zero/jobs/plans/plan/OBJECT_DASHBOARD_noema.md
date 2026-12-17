@@ -1,6 +1,6 @@
 # OBJECT_DASHBOARD_noema — pointer
 
-Canonical dashboard: plan/OBJECT_DASHBOARD.md (drops 1-26, merged
-objquest18+objquest25). This file carries no drops; it exists so old citations
+Canonical dashboard: plan/OBJECT_DASHBOARD.md (drops 1-27, merged
+objquest18+objquest25+objquest26). This file carries no drops; it exists so old citations
 resolve to the one truth. New drops land in OBJECT_DASHBOARD.md only,
 under the object-dashboard work-claim.

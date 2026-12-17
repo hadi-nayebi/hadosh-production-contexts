@@ -14,11 +14,13 @@ Verdict rules:
   unique '## Drop N' headings starting at 1.
 - twin plan/OBJECT_DASHBOARD_noema.md, if present, must be a pointer:
   no '## Drop' headings and it must name the canonical file.
-- no inbox_noema note may claim a '## Dashboard drop N' beyond the
-  canonical max (objquest25: drops 20-25 lived text-only in notes for
-  six quests while this checker passed -- a drop that exists only in a
-  note is a second truth the file pair cannot see). Merged historical
-  note drops (N <= canonical max) pass.
+- no inbox_noema note may claim a '## Dashboard drop N' OR '## Drop N'
+  beyond the canonical max (objquest25: drops 20-25 lived text-only in
+  notes for six quests while this checker passed; objquest26: the
+  bare '## Drop N' / '## Drop N summary' heading shape evaded the
+  Dashboard-word regex, planted exit 0 at canonical max 26 -- bind
+  every heading shape that can claim the next number). Merged
+  historical note drops (N <= canonical max) pass.
 Exit 0 pass, 1 refuse (named), 2 usage.
 """
 import os, re, sys
@@ -28,7 +30,7 @@ PLANS = os.path.normpath(os.path.join(HERE, "..", ".."))
 CANON = os.path.join("plan", "OBJECT_DASHBOARD.md")
 TWIN = os.path.join("plan", "OBJECT_DASHBOARD_noema.md")
 DROP_RX = re.compile(r"(?m)^## Drop (\d+)\b")
-NOTE_DROP_RX = re.compile(r"(?m)^## Dashboard drop (\d+)\b")
+NOTE_DROP_RX = re.compile(r"(?m)^## (?:Dashboard )?[Dd]rop (\d+)\b")
 
 def verdict(plans):
     errs = []
@@ -96,6 +98,9 @@ def selftest():
     cases.append(run("## Drop 1\n", None, "## Dashboard drop 2\n") == 1)        # 8 text-only note drop refuse (live red)
     cases.append(run("## Drop 1\n## Drop 2\n", None, "## Dashboard drop 2\n") == 0)  # 9 merged historical note drop pass
     cases.append(run("## Drop 1\n", None, "mentions drop 9 in prose\n") == 0)    # 10 prose mention pass
+    cases.append(run("## Drop 1\n", None, "## Drop 2\n") == 1)                  # 11 bare Drop note evasion refuse (objquest26 live red)
+    cases.append(run("## Drop 1\n", None, "## Drop 2 summary (canonical)\n") == 1)  # 12 summary-shape evasion refuse
+    cases.append(run("## Drop 1\n## Drop 2\n", None, "## Drop 2 summary (canonical)\n") == 0)  # 13 merged summary pass
     ok = all(cases)
     print(f"dashboard_check selftest {sum(cases)}/{len(cases)} {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1
