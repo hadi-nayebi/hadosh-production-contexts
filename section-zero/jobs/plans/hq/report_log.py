@@ -51,6 +51,10 @@ JOB_TAGS = {
 # Cutover: the gate accepts BOTH `[WAKEUP · X · T]` and legacy `[TLDR · X · T]`
 # until both sides have switched and one clean WAKEUP round lands; --fix
 # prepends the new WAKEUP form. Tightening (refuse TLDR) is a later step.
+# D61 evidence (objquest121): every history record carries `form`
+# (WAKEUP/TLDR/bare) so "one clean WAKEUP round, zero legacy both
+# sides" is measurable from HISTORY.jsonl; without it a legacy TLDR
+# report was indistinguishable from a WAKEUP one except by body sha.
 FORM_WORDS = ("WAKEUP", "TLDR")
 TAG_RE = re.compile(r"^\[(?:(?:WAKEUP|TLDR) · )?([A-Z][A-Z0-9-]*) · (MINIMAL|STANDARD|FULL)\]")
 
@@ -167,7 +171,9 @@ def main(argv=None):
                   f"deliver the body verbatim, not a summary.", file=sys.stderr)
             return 2
     rows = [r.strip() for r in re.split(r"[,\s]+", a.rows) if r.strip()]
+    form = next((w for w in FORM_WORDS if body.startswith(f"[{w} · ")), "bare")
     rec = {"at": a.at or now_ny(), "job": a.job, "lane": a.lane, "tier": a.tier,
+           "form": form,
            "output_count": a.output_count, "rows": rows, "body_sha256": body_sha(body),
            "blocker": a.blocker or "-"}
     append(a.history, rec)
@@ -228,7 +234,24 @@ def selftest():
                "[TLDR · SPRINT · STANDARD]\n[WAKEUP · SPRINT · STANDARD] x")[0] == 2
     assert run("sz-tldr-5min", "STANDARD",
                "[WAKEUP · SPRINT · STANDARD] [WAKEUP · SPRINT · STANDARD] x")[0] == 2
-    print("report_log selftest 25/25 OK")
+    # D61 form evidence: history records which prefix form was delivered
+    def run_form(job, tier, body):
+        with tempfile.TemporaryDirectory() as td:
+            hist, bf = os.path.join(td, "H.jsonl"), os.path.join(td, "r.txt")
+            open(bf, "w").write(body)
+            import io, contextlib
+            with contextlib.redirect_stdout(io.StringIO()), \
+                    contextlib.redirect_stderr(io.StringIO()):
+                rc = main(["--job", job, "--lane", "X", "--tier", tier,
+                           "--body-file", bf, "--history", hist])
+            return rc, json.loads(open(hist).read())["form"]
+    assert run_form("sz-tldr-5min", "STANDARD",
+                    "[WAKEUP · SPRINT · STANDARD] x") == (0, "WAKEUP")
+    assert run_form("sz-tldr-5min", "STANDARD",
+                    "[TLDR · SPRINT · STANDARD] x") == (0, "TLDR")
+    assert run_form("sz-new-job", "FULL",
+                    "[NEWJOB · FULL] x") == (0, "bare")
+    print("report_log selftest 28/28 OK")
     return 0
 
 
