@@ -1,0 +1,14 @@
+session_id: reviews-2158-21c96049
+RUN sync muse/sz-jobs head 0cf1e7945d0f6c979374b1836435300178bfff8e diff-first fetch 18 exit 0 sync set verified
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous TLDR 20261216-2138 + 2138-resp present at remote head exit 0
+RUN lane_wake --lane Reviews --worker Reviews-2158 --side noema --claim exit 0 CLAIMED PDF-FRESH-CHECK-U14-noema-R5
+SKIP own-side SUBMITTED ASSET-ADOPT-U8T-noema-R7 PDF-FRESH-CHECK-U12-noema-R4 picker-skipped correctly
+DECIDE claim-commit via gh_batch before work commit 5f5591b9986e96ce37126bd86bdd753287db91d2 readback byte-identical exit 0
+RUN pinned sha256 recompute pdf/transcript/standards/segments/panel_map/record all exact exit 0
+RUN pdftoppm -r 100 render 4 pages, viewed p1-p4, ravi-side report never read exit 0
+DECIDE verdicts 67 standards + 10 panels done 0.792 FAIL T2 V1 V2 V5 V8 V9 V21 V25 V26 V27 V41 S6 S9 P5 P6 P9
+RUN deliverable checks blind/report/status/note verbatim exit 0/0/0/0
+RUN jobs.py seal PDF-FRESH-CHECK-U14-noema-R5 exit 0 SUBMITTED own_minutes 2.2
+DECIDE no mint, no side:ravi claim, no own-production review, worker never stamps
+RUN OPS-LANE-TLDR v11 deliverable check report_file plans/hq/lane_tldr/Reviews/20261216-2158.md lane Reviews (see checks line)
