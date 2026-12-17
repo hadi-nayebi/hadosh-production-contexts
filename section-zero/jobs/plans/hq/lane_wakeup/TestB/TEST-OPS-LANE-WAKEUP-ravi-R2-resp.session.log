@@ -1,0 +1,7 @@
+session_id: testb-52390e576ab4
+01:45:03 step 1 RUN respond TEST-OPS-LANE-WAKEUP-ravi-R2 (OPS-LANE-RESPOND-ravi-R2 test)
+01:45:03 step 1 EXIT 0 resp written decision accept exit pass lesson none
+11:27:48 step 2 RUN OPS-LANE-RESPOND-ravi-R6 resp rewrite decision accept exit pass lesson none hq_pointer bound
+11:27:48 step 2 EXIT 0 resp written critique x2
+11:28:47 step 3 RUN correction decision blocked exit none side_review stamp refused IN_REVIEW
+11:28:47 step 3 EXIT 0 resp blocked escalated A-359

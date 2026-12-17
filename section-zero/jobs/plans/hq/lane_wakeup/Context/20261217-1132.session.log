@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261217-1132-31eb58b8
+11:32:57 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+11:33:01 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+11:33:01 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+11:33:01 step 2 EXIT 0 seen 
+11:33:01 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+11:33:02 step 3 EXIT 0 🔴 REPEATED A-47 MINT · Mint a ravi-side Context-lane instance so Context lane stops idling; all 5 candidates are noema-side · evidence: lane_wake exit 4 at 1918, SKIPPED ASSET-ADOPT-U7T-noema-R6,
+11:33:02 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+11:33:02 step 4 EXIT 0 production 
+11:33:08 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1132 --side ravi --claim
+11:34:16 step 5 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1'] ESCALATION resp-debt Context debt=6 oldest 20261216-0944:
+11:34:23 step 6 RUN python3 /home/hatch/workspace/scratch/ctx1132_checks.py
+11:34:23 step 6 EXIT 0 lifecycle: IN_REVIEW claimed_by: TestB-0021 type_version: 14 lane: TestB report_file: plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md submitted_at: MISSING claimed_at: '2026-12-17T05:23:26+
+11:34:23 step 7 RUN bash -c git -C /home/hatch/workspace/section-zero/repo log -1 --format="%H %cI" FETCH_HEAD; git -C /home/hatch/workspace/section-zero/repo ls-tree FETCH_HEAD section-zero/jobs/plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md section-zero/jobs/plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md; git hash-object plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md; head -1 plans/hq/lane_wakeup/TestB/20261217-0021.session.log; grep -c " step .* RUN " plans/hq/lane_wakeup/TestB/20261217-0021.session.log
+11:34:23 step 7 EXIT 0 c55848c0f1525e16c582dc0bfe8790d62d364838 2026-12-17T11:32:30-05:00 100644 blob 6b71fda6d0e77d50becc7c2f43494862fa4ba955	section-zero/jobs/plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md 100
+11:34:30 step 8 RUN python3 /home/hatch/workspace/scratch/ctx1132_checks2.py
+11:34:30 step 8 EXIT 0 IN_REVIEW TestB-0021 plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md TestB check1 tldr exit=0 check2 instance exit=1 
+11:34:30 DECIDE same reverted R2 re-offered as 1130; worker stamps nothing, BLOCKED evidence only, route to TestB side review per A-361, do not recreate own-side DONE
+11:34:45 step 9 RUN python3 plans/context/jobcommit.py TLDR-1132 Context-1132-review-wakeup-ravi-r2-blocked-revert --files plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/hq/lane_wakeup/Context/20261217-1132.md plans/hq/lane_wakeup/Context/20261217-1132.session.log plans/hq/asks.jsonl --author ravi
+11:34:46 step 9 EXIT 0 2026-12-17 11:34:46 QUEUED TLDR-1132 report/done: Context-1132-review-wakeup-ravi-r2-blocked-revert (6 files, depth 2) 

@@ -1,0 +1,18 @@
+session_id: c9e02ea5-edc8-4896-ad02-a7af7a220a31
+11:38:06 DECIDE stamp 1137 worker TestB-1137; read OPS-LANE-WAKEUP v15 + plans AGENTS + job_types AGENTS before claim
+11:38:06 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+11:38:08 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause
+11:38:08 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+11:38:08 step 2 EXIT 0 seen
+11:38:08 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+11:38:08 step 3 EXIT 0 🔴 REPEATED A-36 LANE · Reconcile local claim ledger with instance files: PDF-FRESH-CHECK-U9-ravi-R3 and U12-ravi-R4 are CLAIMABLE unclaimed in file but pick
+11:38:08 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+11:38:08 step 4 EXIT 0 truth
+11:38:13 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1137 --side ravi --claim
+11:39:05 step 5 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['OPS-LANE-WAKEUP-ravi-R3', 'PDF-FRESH-CHECK-U8-ravi-R9'
+11:39:09 step 6 RUN grep lifecycle/claimed_by/side_review fm of 4 own-side SKIPPED instances
+11:39:09 step 6 EXIT 0 fm lifecycles read for lens truth
+11:39:23 step 7 RUN python3 ~/workspace/scratch/make_tldr_1137.py
+11:39:24 step 7 EXIT 0 TLDR written
+11:39:28 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1137 "TestB 1137 wakeup picked none exit4 backlog freeze" --files plans/hq/lane_wakeup/TestB/20261217-1137.md plans/hq/lane_wakeup/TestB/20261217-1137.session.log plans/hq/asks.jsonl --author ravi
+11:39:30 step 8 EXIT 0 2026-12-17 11:39:30 QUEUED TLDR-B1137 catalog/done (rowless): TestB 1137 wakeup picked none exit4 backlog freeze (3 files, depth 3)

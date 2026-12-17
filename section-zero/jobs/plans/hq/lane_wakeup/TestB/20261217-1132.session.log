@@ -1,0 +1,16 @@
+session_id: 489d3ee8-569d-4071-898c-9ace4f9a2c84
+11:33:02 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?; git log -1 --oneline FETCH_HEAD
+11:33:07 step 1 EXIT 0 fatal: failed to run repack
+11:33:10 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+11:33:10 step 2 EXIT 0 seen
+11:33:11 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-1132-asks.txt; wc -l ~/workspace/scratch/testb-1132-asks.txt; head -c 2000 ~/workspace/scratch/testb-1132-asks.txt
+11:33:11 step 3 EXIT 0 🔴 REPEATED A-61 MINT · Enqueue ASSET-ADOPT mint fills ahead: mint-on-claim depth short ravi2/noema1, no usable fill in mint_queue.json · evidence: TestB 1957 lane_wake MINT-ON-CLAI
+11:33:11 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+11:33:12 step 4 EXIT 0 growth
+11:33:30 DECIDE lens=growth (first --next call); second call rotated to communication, not used
+11:33:18 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1132 --side ravi --claim > ~/workspace/scratch/testb-1132-wake.txt 2>&1; echo wake_exit=$?; cat ~/workspace/scratch/testb-1132-wake.txt
+11:34:21 step 5 EXIT 0 NONE claimable. Every candidate was skipped (see SKIPPED).
+11:34:31 step 6 RUN python3 ~/workspace/scratch/make_tldr.py > ~/workspace/scratch/testb-1132-tldr.txt; wc -l plans/hq/lane_wakeup/TestB/20261217-1132.md
+11:34:31 step 6 EXIT 0 17 plans/hq/lane_wakeup/TestB/20261217-1132.md
+11:34:39 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1132 "TestB 1132 wakeup picked none exit4 backlog freeze" --files plans/hq/lane_wakeup/TestB/20261217-1132.md plans/hq/lane_wakeup/TestB/20261217-1132.session.log plans/hq/asks.jsonl --author ravi
+11:34:39 step 7 EXIT 0 2026-12-17 11:34:39 QUEUED TLDR-B1132 catalog/done (rowless): TestB 1132 wakeup picked none exit4 backlog freeze (3 files, depth 1)

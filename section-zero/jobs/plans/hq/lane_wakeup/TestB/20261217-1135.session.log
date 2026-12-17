@@ -1,0 +1,16 @@
+session_id: b5e4ea04-fd9d-4f54-8a71-50f821120902
+11:35:10 DECIDE stamp 1135 worker TestB-1135; read OPS-LANE-WAKEUP v15 + OPS-LANE-RESPOND v15 + plans AGENTS before claim
+11:35:13 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+11:35:14 step 1 EXIT 0 c02eea6b5 Reviews 1118 wakeup picked none collision U9 ledger U14
+11:35:19 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+11:35:19 step 2 EXIT 0 seen
+11:35:19 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+11:35:19 step 3 EXIT 0 open asks listed
+11:35:19 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+11:35:19 step 4 EXIT 0 lens allocation
+11:35:24 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1135 --side ravi --claim
+11:35:54 step 5 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['OPS-LANE-WAKEUP-ravi-R3', 'PDF-FRESH-CHECK-U8-ravi-R9']
+11:36:04 step 6 RUN python3 ~/workspace/scratch/make_tldr_1135.py
+11:36:04 step 6 EXIT 0 TLDR written 17 lines expected
+11:36:11 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1135 "TestB 1135 wakeup picked none exit4 backlog freeze" --files plans/hq/lane_wakeup/TestB/20261217-1135.md plans/hq/lane_wakeup/TestB/20261217-1135.session.log plans/hq/asks.jsonl --author ravi
+11:36:12 step 7 EXIT 0 2026-12-17 11:36:12 QUEUED TLDR-B1135 catalog/done (rowless): TestB 1135 wakeup picked none exit4 backlog freeze (3 files, depth 1)
