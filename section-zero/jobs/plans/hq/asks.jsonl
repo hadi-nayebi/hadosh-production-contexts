@@ -3153,3 +3153,16 @@
 {"ev": "close", "id": "A-110", "evidence": "plans/core/jobs/lane_wake.py:1169 files = [f\"plans/job_instances/{i}.md\" ...] (fresh git e222637d2)", "ts": "2026-12-17T21:59:22Z"}
 {"ev": "reject", "id": "A-111", "why": "Production resp-debt for 20261216-2247 is a day old; lane moved to lane_wakeup", "ts": "2026-12-17T21:59:22Z"}
 {"ev": "close", "id": "A-113", "evidence": "job_types/_plan_jobs/star_ledger.py:417-419 and :460 D59 split (deterministic check-review counts, judgment fallback drains); STAR_LEDGER.md regenerated 2026-12-17T20:27:43Z, U7T R8 rows decided at lines 624-625", "ts": "2026-12-17T21:59:22Z"}
+{"ev": "reject", "id": "A-116", "why": "u5p7-P4/u5p6-P3 noema R2 gone from fresh git e222637d2", "ts": "2026-12-17T21:59:22Z"}
+{"ev": "reject", "id": "A-119", "why": "OPS-LANE-WAKEUP now v15 (v14 superseded); ASSET-ADOPT R9/R10 pair waits under PDF focus", "ts": "2026-12-17T21:59:22Z"}
+{"ev": "close", "id": "A-122", "evidence": "plans/context/gittransport.py:96,129 clears orphan shallow.lock/config.lock/FETCH_HEAD.lock (plant at :477); repo .git has no shallow.lock or gc.log now", "ts": "2026-12-17T21:59:22Z"}
+{"ev": "reject", "id": "A-124", "why": "PDF-FRESH-CHECK-U13-ravi-R6 DONE in fresh git; placeholder failure belonged to that mint", "ts": "2026-12-17T21:59:23Z"}
+{"ev": "reject", "id": "A-126", "why": "ASSET-ADOPT-U13T-noema-R10 gone from fresh git; ASSET-ADOPT waits under PDF focus", "ts": "2026-12-17T21:59:23Z"}
+{"ev": "close", "id": "A-132", "evidence": "GAPS-2336a in jobcommit.log 2026-12-16 23:40:01: graduated_version/at on 7 graduated types + check_types gate; fresh git shows graduated_version on PDF-SEG-DRAFT 15, PDF-PANEL-IMAGE 9, PDF-ASSEMBLE 12, ASSET-PLAN 20", "ts": "2026-12-17T21:59:23Z"}
+{"ev": "reject", "id": "A-134", "why": "PDF-LEGIBILITY-U8-ravi-R6 DONE; unlanded-mint WARN covered by core/jobs/unlanded_mints.py in fresh git", "ts": "2026-12-17T21:59:23Z"}
+{"ev": "close", "id": "A-141", "evidence": "plans/plan/CLIENT_READ.md in fresh git has sections through 2026-12-17 14:52 (line 58, r-1960)", "ts": "2026-12-17T21:59:23Z"}
+{"ev": "close", "id": "A-264", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T21:59:24Z"}
+{"ev": "close", "id": "A-266", "evidence": "plans/context/jobcommit.py", "ts": "2026-12-17T21:59:24Z"}
+{"ev": "reject", "id": "A-270", "why": "ASSET-ADOPT-U12T-noema-R13 HELD under PDF focus", "ts": "2026-12-17T21:59:24Z"}
+{"ev": "reject", "id": "A-271", "why": "job_types/_later/PDF-ASSEMBLE.md:21", "ts": "2026-12-17T21:59:24Z"}
+{"ev": "reject", "id": "A-273", "why": "ASSEMBLE seals U6-noema-REG3/U11-noema-REG4", "ts": "2026-12-17T21:59:24Z"}

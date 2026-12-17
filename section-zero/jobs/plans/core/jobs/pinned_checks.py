@@ -278,6 +278,14 @@ def seal_manifest(fm, root=None):
         got = deliverable_files(p, root)
         if got: files += got
         elif not (p.endswith("-submit.md") or p == f"{pre[1]}submit.md" or p.endswith(f"/{iid}.files/submit.md")): missing.append(p)   # submit note (legacy inbox or MINTGATE contract path): lane writes it from the stamp
+    # A-320: an owned target_file that is not a deliverable (PANEL-IMAGE
+    # P9-mask.png) was left out of the seal commit, so the binary set landed
+    # split. Every existing, non-empty owned target_file rides the seal.
+    for p in fm.get("target_files") or []:
+        p = str(p)
+        if p.startswith(pre) and os.path.isfile(os.path.join(root, p)) \
+                and os.path.getsize(os.path.join(root, p)) > 0:
+            files.append(p)
     sd = os.path.join(root, pre[1])
     if os.path.isdir(sd):
         for r, _, fs in os.walk(sd):
@@ -364,6 +372,17 @@ def selftest():
         os.unlink(os.path.join(root, "plans/job_instances/X-1.files/submit.md"))
         fmc = {"instance_id": "X-1", "deliverables": [{"kind": "hq_note", "path": "plans/job_instances/X-1.files/submit.md"}]}
         T("MINTGATE contract submit not yet written is not 'missing'", seal_manifest(fmc, root)[1] == [])
+        os.makedirs(os.path.join(root, "plans/job_instances/M-1"), exist_ok=True)
+        open(os.path.join(root, "plans/job_instances/M-1/P9.png"), "wb").write(b"png")
+        open(os.path.join(root, "plans/job_instances/M-1/P9-mask.png"), "wb").write(b"mask")
+        fmk = {"instance_id": "M-1", "deliverables": [{"kind": "file", "path": "plans/job_instances/M-1/P9.png"}],
+               "target_files": ["plans/job_instances/M-1.md", "plans/job_instances/M-1/P9.png",
+                                "plans/job_instances/M-1/P9-mask.png", "plans/job_instances/M-1/absent.png",
+                                "plans/context/other.txt"]}
+        _mf = seal_manifest(fmk, root)[0]
+        T("A-320 owned non-deliverable target_file (mask) rides the seal; absent/foreign do not",
+          "plans/job_instances/M-1/P9-mask.png" in _mf and "plans/job_instances/M-1/absent.png" not in _mf
+          and "plans/context/other.txt" not in _mf and _mf.count("plans/job_instances/M-1/P9.png") == 1)
     T("ENGFIX2-1528 blind gate gets the measured 450 s bound", check_timeout("python3 plans/core/jobs/pdf_fresh_check.py blind plans/job_instances/X.md --instances-dir plans/job_instances") == 450)
     T("ENGFIX2-1528 other checks keep 180 s", check_timeout("python3 plans/core/jobs/pdf_fresh_check.py report r.md") == 180 and check_timeout("sha256sum x") == 180)
     bad = [n for n, c in ok if not c]

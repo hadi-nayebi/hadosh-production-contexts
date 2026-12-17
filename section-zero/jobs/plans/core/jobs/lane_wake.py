@@ -1108,8 +1108,8 @@ def mint_on_empty(side, instances, mint_fn=None, grads=None, holds=None, stars=N
                 try:
                     mint_fn(tid, dict(fill))
                 except BaseException as e:
-                    logs.append(f"mint {fiid} failed ({str(e).splitlines()[0] if str(e) else e}); entry left at queue head")
-                    break
+                    logs.append(f"mint {fiid} failed ({str(e).splitlines()[0] if str(e) else e}); entry left, next fill tried")
+                    i += 1; continue   # ASKSW2 (A-178): one failing fill must not block every later fill each wake
                 queue.pop(i); changed = True; minted.append(fiid)
                 logs.append(f"minted {fiid} from mint_queue (mint-on-empty production reservoir: graduated {tid}, pool)")
                 break
@@ -1144,8 +1144,8 @@ def mint_on_empty(side, instances, mint_fn=None, grads=None, holds=None, stars=N
             try:
                 mint_fn(tid, dict(fill))
             except BaseException as e:
-                logs.append(f"mint {fiid} failed ({str(e).splitlines()[0] if str(e) else e}); entry left at queue head")
-                break
+                logs.append(f"mint {fiid} failed ({str(e).splitlines()[0] if str(e) else e}); entry left, next fill tried")
+                i += 1; continue   # ASKSW2 (A-178): R7 input_sha repeat left FRESH-CHECK at head and starved the lane
             queue.pop(i); changed = True; minted.append(fiid)
             logs.append(f"minted {fiid} from mint_queue (mint-on-empty: no build work claimable for {side})")
             break   # one fill per wake: the claim copy-mints the pair, mint_on_claim tops up
@@ -1169,7 +1169,7 @@ def mint_commit(iids, worker, side, queue_changed=False, runner=subprocess.run):
     files = [f"plans/job_instances/{i}.md" for i in iids]
     if queue_changed: files.append("plans/job_types/_plan_jobs/mint_queue.json")
     cmd = [sys.executable, jc, f"MINTONCLAIM-{worker}", f"mint-on-claim top-up {', '.join(iids)}",
-           "--files", ",".join(files), "--author", side or "ravi"]
+           "--files"] + files + ["--author", side or "ravi"]   # ASKSW2 (A-241/A-231): one argv per path; jobcommit never splits commas
     try:
         r = runner(cmd, capture_output=True, text=True, timeout=120, env=_jc_env())
     except Exception as e:
@@ -1651,6 +1651,27 @@ def selftest():
     minted, logs, _ = mint_on_empty("ravi", [], mint_fn=boom, grads={}, holds={}, stars={},
                                     queue=[QP("T-U7-pool-PROD")], lane_names={"builder"}, type_lanes_fn=_tl)
     assert minted == [] and any("not graduated" in l for l in logs); ok += 1  # 56j ungraduated production reservoir fill never mints
+    def _failR2(t, f):
+        if "R2" in f["instance_id"]: raise RuntimeError("input_sha repeats R1 (planted)")
+        return f["instance_id"]
+    _q = [Q("T-U2-ravi-R2"), Q("T-U3-ravi-R3")]
+    minted, logs, _qc = mint_on_empty("ravi", [], mint_fn=_failR2, grads={}, holds={}, stars={},
+                                      queue=_q, lane_names={"builder"}, type_lanes_fn=_tl)
+    assert minted == ["T-U3-ravi-R3"] and any("T-U2-ravi-R2 failed" in l for l in logs), (minted, logs); ok += 1  # 56k ASKSW2 A-178: failing test fill skipped, next mints
+    _qp = [QP("T-U7-pool-PROD"), QP("T-U8-pool-PROD")]
+    _failU7 = lambda t, f: (_ for _ in ()).throw(RuntimeError("planted")) if "U7" in f["instance_id"] else f["instance_id"]
+    minted, logs, _qc = mint_on_empty("ravi", [], mint_fn=_failU7, grads={"T": "3"}, holds={}, stars={"T": 5},
+                                      queue=_qp, lane_names={"builder"}, type_lanes_fn=_tl)
+    assert minted == ["T-U8-pool-PROD"], (minted, logs); ok += 1  # 56l ASKSW2 A-178: failing production fill skipped, next mints
+    _cap = []
+    def _jc(cmd, **k):
+        _cap.append(cmd)
+        class _R: returncode = 0; stdout = "QUEUED"; stderr = ""
+        return _R()
+    mint_commit(["T-U2-ravi-R2", "T-U2-noema-R2"], "TestB-0000", "ravi", queue_changed=True, runner=_jc)
+    _fi = _cap[0].index("--files"); _au = _cap[0].index("--author")
+    assert _cap[0][_fi + 1:_au] == ["plans/job_instances/T-U2-ravi-R2.md", "plans/job_instances/T-U2-noema-R2.md",
+                                     "plans/job_types/_plan_jobs/mint_queue.json"] and not any("," in x for x in _cap[0][_fi + 1:_au]), _cap; ok += 1  # 56m ASKSW2 A-241: one argv per --files path
     import tempfile as _tf
     _lp = os.path.join(_tf.mkdtemp(), "ledger.jsonl")
     record_claim("T-U1-ravi-R1", "Context-1441", path=_lp, now=1000.0)

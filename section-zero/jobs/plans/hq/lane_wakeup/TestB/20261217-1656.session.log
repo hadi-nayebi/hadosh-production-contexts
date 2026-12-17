@@ -1,0 +1,15 @@
+session_id: TestB-1656-worker-7821b757
+16:57:02 step 1 RUN git fetch repo muse/sz-jobs
+16:57:06 step 1 EXIT 0 fresh fetch
+16:57:06 step 2 RUN asks.py seen+open+lens sz-testb-lane-tldr
+16:57:08 step 2 EXIT 0 asks captured
+16:57:28 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1656 --side ravi --claim
+16:57:43 step 3 EXIT 0 claim result
+16:57:54 step 4 RUN read instance+type+deliverables PDF-SEG-IMAGE-U7S1-ravi-REG4
+16:58:08 step 5 RUN jobs.py run-checks PDF-SEG-IMAGE-U7S1-ravi-REG4
+16:58:21 step 5 EXIT 0 run-checks
+16:59:45 DECIDE fallback review verdict yes recommend: checks 4/4, pins match, lettering verbatim, three axes pass with plate-cohesion note
+16:59:45 step 6 RUN write TLDR 20261217-1656.md
+16:59:45 step 6 EXIT 0 TLDR written
+16:59:45 step 7 RUN jobcommit TLDR-B1656
+16:59:45 step 7 EXIT 0 jobcommit

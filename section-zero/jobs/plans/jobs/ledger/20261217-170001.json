@@ -1,0 +1,122 @@
+[
+ {
+  "job_id": "TLDR-1620b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1620 resp + FRESH U9 R13 DONE fallback",
+  "enqueued_at": 1797542748.6503837
+ },
+ {
+  "job_id": "TLDR-P1627",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1627 PDF-PANEL-IMAGE-U11S2P4-ravi-REG5 plate sealed",
+  "enqueued_at": 1797543222.5555353
+ },
+ {
+  "job_id": "ASKSW3-1659a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pinned_checks.py"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "seal_manifest includes owned non-deliverable target_files (PANEL-IMAGE P*-mask.png) so the seal commit carries the whole binary set; pinned_checks 18/18 (17/18 before), jobs.py selftest 500/500 (A-320)",
+  "enqueued_at": 1797544761.8786407
+ },
+ {
+  "job_id": "ASKSW2-1659a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "hq/_workclaims/lane-wake.lock"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "lane_wake mint-on-empty: failing fill no longer blocks later fills (A-178); mint_commit passes one argv per --files path, comma-join refused by jobcommit (A-241/A-231); selftest 240/240, planted 56k-56m fail on old code",
+  "enqueued_at": 1797544766.2628405
+ },
+ {
+  "job_id": "TLDR-B1656",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1656.md",
+   "hq/lane_wakeup/TestB/20261217-1656.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1656 fallback review PDF-SEG-IMAGE-U7S1-ravi-REG4 checks 4/4",
+  "enqueued_at": 1797544785.896701
+ },
+ {
+  "job_id": "DEV-1658a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2003.lock",
+   "hq/inbox_ravi/r-2003.md",
+   "plan/DESIGN_LOG.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/deviation_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 30,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Deviation round 16: DONE 0/10, deviation 284/443 +6, order kept, stream-tagged, D75, r-2003, A-465",
+  "enqueued_at": 1797544787.0719938
+ },
+ {
+  "job_id": "SWEEP-1700",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2001.md",
+   "hq/inbox_ravi/r-2002.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
