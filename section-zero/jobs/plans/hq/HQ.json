@@ -37373,6 +37373,14 @@
    "resp": "plans/hq/lane_wakeup/Context/20261217-1202-resp.md",
    "at": "2026-12-17 12:05 EST"
   },
-{"id": "learn-lane-20261217-1204-resp", "lane": "Learning", "tldr": "20261217-1204", "decision": "accept", "exit": "pass", "resp": "plans/hq/lane_tldr/Learning/20261217-1204-resp.md", "body": "Learning 1204 accept", "at": "2026-12-17 12:13 EST"}
+  {
+   "id": "rev-lane-20261217-1149-resp",
+   "lane": "Reviews",
+   "tldr": "20261217-1149",
+   "decision": "blocked",
+   "flow": "escalated owner",
+   "resp": "plans/hq/lane_tldr/Reviews/20261217-1149-resp.md",
+   "at": "2026-12-16 11:49 EST"
+  }
  ]
 }
