@@ -43,8 +43,13 @@ def verdict(plans, now=None):
     errs, expired, live = [], [], []
     for n in names:
         slug = n[:-len(".lock")]
+        raw = open(os.path.join(d, n), encoding="utf-8").read()
+        if len([l for l in raw.splitlines() if l.strip()]) > 1 and raw.lstrip().startswith("{") and raw.count('"slug"') > 1:
+            errs.append(f"{n}: appended lock ({raw.count(chr(10))} JSON lines; a stream wrote >> instead of "
+                        "overwriting) -- take/release only via core/jobs/workclaim.py, which replaces atomically")
+            continue
         try:
-            lock = json.loads(open(os.path.join(d, n), encoding="utf-8").read())
+            lock = json.loads(raw)
             at = dt.datetime.fromisoformat(str(lock["at"]).replace("Z", "+00:00"))
             if at.tzinfo is None:
                 at = at.replace(tzinfo=dt.timezone.utc)
@@ -101,6 +106,12 @@ def selftest():
     cases.append(("slug mismatch refuse",
                   run({"b.lock": good}) == 1))
     cases.append(("future refuse", run({"a.lock": future}) == 1))
+    # planted 06:25Z: jobs-engine.lock held two JSON lines (FONT-0110 + queueR378)
+    cases.append(("appended two-line lock refuse", run({"a.lock": good + "\n" + old + "\n"}) == 1))
+    with tempfile.TemporaryDirectory() as td:
+        d = os.path.join(td, CLAIMS); os.makedirs(d)
+        open(os.path.join(d, "a.lock"), "w").write(good + "\n" + old + "\n")
+        cases.append(("appended named", "appended lock" in verdict(td, now=now)[1]))
     bad = [n for n, ok in cases if not ok]
     print(f"workclaim_check selftest {len(cases) - len(bad)}/{len(cases)}"
           + (f" FAIL {bad}" if bad else " PASS"))

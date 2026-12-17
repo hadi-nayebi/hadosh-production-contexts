@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R1
 type_version: 14
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: wakeup report plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R1.md not yet delivered (depends_on OPS-LANE-WAKEUP-ravi-R1 not DONE)
 objective: 'Test round R1 OPS-LANE-RESPOND v14 (accept_output false): respond to the Context wakeup report produced by OPS-LANE-WAKEUP-ravi-R1; response judged against git. HELD until that report is delivered.'
 source:
@@ -127,6 +127,8 @@ input_sha: 0c9a25e8a954b53307775d41c7ce2d666c02f66a
 held_count: 1
 history:
 - 2026-12-17T05:25:05+00:00 PLANNED->HELD minted
+- '2026-12-17T07:08:34+00:00 HELD->INVALIDATED MINTCRIT pass2 (Hadi 01:30 create-criticize-update): pinned type v14; OPS-LANE-RESPOND is v15 since 06:43Z, lane_wake refuses a claimed round whose type file
+  version differs (lane_wake.py:676) — unrunnable; reminted R3 both sides at v15'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

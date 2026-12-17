@@ -1,0 +1,23 @@
+session_id: testb-20261217-0202-worker
+02:02:20 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP
+02:02:20 step 1 EXIT 0 type read; fetch shallow.lock warning
+02:02:27 step 2 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+02:02:29 step 2 EXIT 0 asks+lens read
+02:02:37 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0202 --side ravi --claim
+02:04:43 step 3 EXIT 0 claim output in scratch/testb-0202-claim.txt
+02:04:53 step 4 RUN ls TestB 0115/0110 TLDRs + instance fm + type PDF-SEG-DRAFT v18
+02:04:53 step 4 EXIT 0 prior TLDR + instance read
+02:05:01 step 5 RUN python parse instance deliverables + lifecycle + draft.json summary
+02:05:02 step 5 EXIT 0 instance+draft parsed
+02:05:10 step 6 RUN rerun 5 deliverable checks verbatim + balloon/purpose grep in transcript/pack
+02:05:10 step 6 EXIT 0 checks rerun (see output)
+02:05:18 step 7 RUN grep -in label context_pack + git hash-object source pins
+02:05:18 step 7 EXIT 0 label context + pins checked
+02:05:37 step 8 DECIDE allocation lens: third fallback review of same IN_REVIEW instance burns lane capacity while resp-debt+mint queue head block new work
+02:05:37 step 8 RUN asks.py add MINT stale-pin mint-on-empty refusal
+02:05:37 step 8 EXIT 0 ask added
+02:06:09 step 9 RUN append open asks + lens + A-211 to TLDR, then jobcommit TLDR-B0202
+02:06:09 step 9 EXIT 0 TLDR tail appended
+02:06:10 step 9 EXIT 0 jobcommit queued TLDR-B0202
+02:06:17 step 10 RUN jobcommit retry with instance+deliverables+submit note per refusal
+02:06:17 step 10 EXIT 0 jobcommit retry

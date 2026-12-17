@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261217-0158-171510-1797490698
+01:58:48 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15 + plans AGENTS
+01:58:48 step 1 EXIT 0 fetch attempted (gc lock warning); type v15 read
+01:58:48 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0158 --side ravi --claim
+02:01:28 step 2 EXIT 0 lane_wake output 3885 bytes
+02:01:46 step 3 RUN read instructions file + instance + history files
+02:02:33 step 4 RUN verify source blob shas + panel image files exist
+02:03:25 step 4 EXIT 0 7/8 source blob shas match; STANDARDS.draft.json drifted since mint (finding, injected V44 matches caption pin)
+02:03:25 DECIDE proceed: picker injected current standards incl V44 PatrickHand pin; drift recorded as finding not block
+02:03:25 step 5 RUN assemble unit-11 PDF via matplotlib PatrickHand, record.txt, panel_map emit
+02:04:42 step 5 EXIT 0 PDF 5 pages sha 4d342f34, viewed p1+p2 upright no blank/dup, arrow/leq glyphs blank in PatrickHand
+02:04:51 step 6 RUN panel-map --emit + write submit note
+02:04:58 step 7 RUN all 8 deliverable checks verbatim
+02:05:16 step 7 EXIT 0 checks 8/8 exit 0
+02:05:16 step 8 RUN jobs.py seal PDF-ASSEMBLE-U11-ravi-REG4 --output unit-11.pdf
+02:05:25 step 8 EXIT 0 sealed SUBMITTED own 4.1 ENG-seal-02051731 queued
+02:05:25 step 9 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+02:06:25 step 9 EXIT 0 seen/open 24 asks lens growth; added A-212 glyph ask
+02:06:25 step 10 RUN write TLDR 20261217-0158.md + jobcommit TLDR-0158
+02:06:25 step 10 EXIT 0 TLDR written

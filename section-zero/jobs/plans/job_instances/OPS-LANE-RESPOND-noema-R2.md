@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R2
 type_version: 14
-lifecycle: CLAIMABLE
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'Test round R2 OPS-LANE-RESPOND v14 (accept_output false): respond to the Forward wakeup report produced by OPS-LANE-WAKEUP-noema-R2; response judged against git. HELD until that report is delivered.'
 source:
@@ -127,6 +127,8 @@ history:
 - 2026-12-17T05:26:01+00:00 PLANNED->HELD minted
 - '2026-12-17T06:38:34+00:00 HELD->CLAIMABLE attempt 1: input: MINTCRIT pass1 — depends_on OPS-LANE-WAKEUP OPS-LANE-WAKEUP-noema-R2 is DONE and its wakeup report exists under plans/hq/lane_wakeup/; hold
   text ''not yet delivered'' is stale, nothing else waited (Hadi 01:30 create-criticize-update)'
+- '2026-12-17T07:07:57+00:00 CLAIMABLE->INVALIDATED MINTCRIT pass2 (Hadi 01:30 create-criticize-update): pinned type v14; OPS-LANE-RESPOND is v15 since 06:43Z, lane_wake refuses a claimed round whose type
+  file version differs (lane_wake.py:676) — unrunnable; reminted R3 both sides at v15'
 attempt_history:
 - id: OPS-LANE-RESPOND-noema-R2
   by: ''
