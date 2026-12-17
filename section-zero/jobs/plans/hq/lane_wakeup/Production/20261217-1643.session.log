@@ -1,0 +1,25 @@
+session_id: prod-1643-a4d0b9d2
+16:43:58 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+16:43:58 step 1 EXIT 0 type read
+16:44:24 step 2 RUN git fetch retry + asks seen/open/lens
+16:44:37 step 2 EXIT 0 fetch2 head 0652714f asks seen/open lens allocation
+16:44:37 step 3 RUN asks open redirect + lane_wake claim Production-1643 production
+16:45:11 step 3 EXIT 0 CLAIMED PDF-ASSEMBLE-U10-ravi-REG6 kill 22:04:44Z parallel live U7S2
+16:45:11 step 4 RUN read history files heads + instance front matter
+16:46:06 step 4 EXIT 0 history read; run_kind test accept_output false; target dir absent A-140 class
+16:46:06 step 5 RUN verify source shas + build_unit_pdf --help
+16:46:16 step 5 EXIT 0 10/10 source pins match
+16:46:16 step 6 RUN mkdir target + build_unit_pdf --instance PDF-ASSEMBLE-U10-ravi-REG6
+16:46:52 step 6 EXIT 0 pdf sha 67757ff5 record written
+16:46:52 step 7 RUN panel-map --emit + submit.md + render p1/p2 look
+16:47:24 step 7 EXIT 0 map emitted PASS submit written p1 blind withheld p2 4 panels upright
+16:47:24 step 8 RUN 8 deliverable checks verbatim + lens allocation PIPELINE grep
+16:47:38 step 8 EXIT 0 checks 8/8 lens allocation claimable15 noema9 ravi6 prod queued0
+16:47:38 step 9 RUN jobs.py seal PDF-ASSEMBLE-U10-ravi-REG6
+16:47:51 step 9 EXIT 2 seal needs --output
+16:47:51 step 10 RUN jobs.py seal --output unit-10.pdf
+16:48:52 step 10 EXIT 0 sealed SUBMITTED own 3.1 ENG-seal-16475139 queued
+16:48:52 DECIDE no new ask: F1=A-135 F2=A-140 F3=A-122 repeats, never reword repeated ask
+16:48:52 step 11 RUN write TLDR 1643 + asks reprint
+16:49:01 step 11 EXIT 0 TLDR 82 lines asks 66 repeated 65
+16:49:01 step 12 RUN jobcommit TLDR-P1643

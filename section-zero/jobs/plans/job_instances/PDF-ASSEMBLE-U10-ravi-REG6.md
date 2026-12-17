@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U10-ravi-REG6
 type_version: 15
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REG6 PDF-ASSEMBLE v15 blindness re-render of unit-10 (ravi side, accept_output false): re-assemble the exact input of PDF-ASSEMBLE-U10-ravi-REG5 (same depends_on, segments_file, pages_files,
   score_source_json pin, caption_font PatrickHand-Regular V44) with v15 build_unit_pdf.py, which renders ''score/changes/gaps: withheld'' on the cover; the pinned score stays only in record_file (score_source
@@ -252,12 +252,22 @@ history:
 - 2026-12-17T21:44:44+00:00 CLAIMABLE->CLAIMED by Production-1643
 - 2026-12-17T21:47:51+00:00 CLAIMED->RUNNING
 - 2026-12-17T21:47:51+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG6/unit-10.pdf
+- 2026-12-17T21:50:42+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-17T22:04:44+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG6/unit-10.pdf
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: checks 8/8 blind cover
+  at: '2026-12-17T21:50:42+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-17T21:50:42+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
