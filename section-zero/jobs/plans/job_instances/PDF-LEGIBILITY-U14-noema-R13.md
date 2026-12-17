@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U14-noema-R13
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'LEGIBILITY test round 13 unit-14 at v16, noema side: judge the unit-14 assembled PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf (sha256 bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2,
   real owed production input, this pdf_sha never legibility-judged; U14 R3 judged the older R3 assembly); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json
@@ -222,13 +222,17 @@ critique:
   by: TestB
   at: '2026-12-17T14:38:51+00:00'
   verdict: clean
-  note: audit p0 clean exit0; same input_sha 8ccba829 both copies, version16=type_version16, objective round13 matches id, held_on empty exact, priority2, PDF sha bf53f85a matches pin and file, ASSEMBLE-U14-ravi-REG5 DONE, sources pinned incl STANDARDS 51d0bd76; distinct new unit-14 input teaches legibility on fresh assembled PDF
+  note: audit p0 clean exit0; same input_sha 8ccba829 both copies, version16=type_version16, objective round13 matches id, held_on empty exact, priority2, PDF sha bf53f85a matches pin and file, ASSEMBLE-U14-ravi-REG5
+    DONE, sources pinned incl STANDARDS 51d0bd76; distinct new unit-14 input teaches legibility on fresh assembled PDF
   side: ravi
 - pass: 2
   by: Forward
   at: '2026-12-17T15:36:28+00:00'
   verdict: flagged
-  note: 'audit p1 exit0: C49 lead_inbox inbox_ravi does not name noema side inbox (evidence misrouted); C32 hadi_verdict None, C38 held_minutes None, C43 held_since None (same 3 on ravi twin R13, mint-template nulls); otherwise runnable: v16=type_version, objective round13 unit-14 distinct new pdf_sha bf53f85a never judged, held_on empty, priority2, same input_sha 8ccba829 both sides, sources pinned incl STANDARDS 51d0bd76, depends_on ASSEMBLE-U14-ravi-REG5 + SEG-IMAGE U14S1-S4; pass1 clean p0 at 14:38Z predates C32/C38/C43/C49 checks. Fix owed by lead/engine: lead_inbox->inbox_noema + hadi_verdict/held_minutes/held_since fills both twins, or audit-rule exemption; worker does not hand-edit instance.'
+  note: 'audit p1 exit0: C49 lead_inbox inbox_ravi does not name noema side inbox (evidence misrouted); C32 hadi_verdict None, C38 held_minutes None, C43 held_since None (same 3 on ravi twin R13, mint-template
+    nulls); otherwise runnable: v16=type_version, objective round13 unit-14 distinct new pdf_sha bf53f85a never judged, held_on empty, priority2, same input_sha 8ccba829 both sides, sources pinned incl
+    STANDARDS 51d0bd76, depends_on ASSEMBLE-U14-ravi-REG5 + SEG-IMAGE U14S1-S4; pass1 clean p0 at 14:38Z predates C32/C38/C43/C49 checks. Fix owed by lead/engine: lead_inbox->inbox_noema + hadi_verdict/held_minutes/held_since
+    fills both twins, or audit-rule exemption; worker does not hand-edit instance.'
   side: noema
 - pass: 3
   by: watchdog1038
@@ -240,6 +244,8 @@ critique:
   - lead_inbox inbox_ravi->inbox_noema (C49); hadi_verdict false, held_minutes 0, held_since empty added (C32/C38/C43)
 history:
 - 2026-12-17T14:36:34+00:00 PLANNED->PENDING minted
+- 2026-12-17T16:08:55+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

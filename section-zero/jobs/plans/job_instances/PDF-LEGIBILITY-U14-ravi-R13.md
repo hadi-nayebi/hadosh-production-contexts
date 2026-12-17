@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U14-ravi-R13
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'LEGIBILITY test round 13 unit-14 at v16, ravi side: judge the unit-14 assembled PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf (sha256 bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2,
   real owed production input, this pdf_sha never legibility-judged; U14 R3 judged the older R3 assembly); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json
@@ -220,7 +220,8 @@ critique:
   by: Context
   at: '2026-12-17T12:23:53+00:00'
   verdict: flagged
-  note: 'audit C1-C11: only C3 flagged - no paired copy PDF-LEGIBILITY-U14-noema-R13, objective claims same input both sides/pair refills mint-ahead; inputs pinned unit-14.pdf sha bf53f85a, 10 panels, held_on empty, priority 2, type v16 current; flag stands until noema copy minted on same input'
+  note: 'audit C1-C11: only C3 flagged - no paired copy PDF-LEGIBILITY-U14-noema-R13, objective claims same input both sides/pair refills mint-ahead; inputs pinned unit-14.pdf sha bf53f85a, 10 panels, held_on
+    empty, priority 2, type v16 current; flag stands until noema copy minted on same input'
   side: ravi
 - pass: 2
   by: watchdog1038
@@ -233,6 +234,8 @@ critique:
 minted_by: ravi
 history:
 - 2026-12-17T12:23:14+00:00 PLANNED->PENDING minted
+- 2026-12-17T16:08:55+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

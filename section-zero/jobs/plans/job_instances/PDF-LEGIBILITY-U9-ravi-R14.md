@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U9-ravi-R14
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'LEGIBILITY test round 14 unit-09 at v16, ravi side: judge the unit-09 assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG5/unit-09.pdf (sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38,
   real owed production input, this pdf_sha never legibility-judged; earlier rounds judged older assemblies); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json
@@ -226,17 +226,21 @@ critique:
   by: Context
   at: '2026-12-17T13:59:18+00:00'
   verdict: flagged
-  note: 'pass1 Context 0857: audit C3 no paired copy PDF-LEGIBILITY-U9-noema-R14; objective says pair refills mint-ahead both sides but only ravi-R14 minted by mint-on-empty, noema copy absent locally; inputs named unit-09 REG5 pdf sha 6c5ca92d 12 panels 4 pages, held_on empty, type v16 current; flag for main to mint paired noema copy on same input (same family A-330)'
+  note: 'pass1 Context 0857: audit C3 no paired copy PDF-LEGIBILITY-U9-noema-R14; objective says pair refills mint-ahead both sides but only ravi-R14 minted by mint-on-empty, noema copy absent locally;
+    inputs named unit-09 REG5 pdf sha 6c5ca92d 12 panels 4 pages, held_on empty, type v16 current; flag for main to mint paired noema copy on same input (same family A-330)'
   side: ravi
 - pass: 2
   by: watchdog1038
   at: '2026-12-17T15:43:10+00:00'
   verdict: clean
-  note: pass2 audit clean exit0 at fresh head; paired U9-noema-R14 exists same input_sha b241feb4 resolving pass1 C3 flag; sources pins match tree, type v16 current, held_on empty, lead_inbox per side, hadi_verdict/held fills present
+  note: pass2 audit clean exit0 at fresh head; paired U9-noema-R14 exists same input_sha b241feb4 resolving pass1 C3 flag; sources pins match tree, type v16 current, held_on empty, lead_inbox per side,
+    hadi_verdict/held fills present
   side: noema
 minted_by: ravi
 history:
 - 2026-12-17T13:58:32+00:00 PLANNED->PENDING minted
+- 2026-12-17T16:08:55+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

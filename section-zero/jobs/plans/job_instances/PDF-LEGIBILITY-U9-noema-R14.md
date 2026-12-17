@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U9-noema-R14
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'LEGIBILITY test round 14 unit-09 at v16, noema side: judge the unit-09 assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG5/unit-09.pdf (sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38,
   real owed production input, this pdf_sha never legibility-judged; earlier rounds judged older assemblies); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json
@@ -227,7 +227,8 @@ critique:
   by: TestB
   at: '2026-12-17T14:12:39+00:00'
   verdict: clean
-  note: audit clean; paired PDF-LEGIBILITY-U9-ravi-R14 same pdf_sha 6c5ca92d7633; held_on empty exact; priority 2; type v16 current; sources present, pdf sha256 matches pin; distinct round-14 objective, pdf never legibility-judged
+  note: audit clean; paired PDF-LEGIBILITY-U9-ravi-R14 same pdf_sha 6c5ca92d7633; held_on empty exact; priority 2; type v16 current; sources present, pdf sha256 matches pin; distinct round-14 objective,
+    pdf never legibility-judged
   side: ravi
 - pass: 2
   by: watchdog1038
@@ -237,6 +238,8 @@ critique:
   side: noema
 history:
 - 2026-12-17T14:08:29+00:00 PLANNED->PENDING minted
+- 2026-12-17T16:08:55+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

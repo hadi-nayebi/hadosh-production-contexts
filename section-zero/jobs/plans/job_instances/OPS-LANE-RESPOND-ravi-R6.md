@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R6
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R6 OPS-LANE-RESPOND v15 (accept_output false): respond to the TestB wakeup report produced by OPS-LANE-WAKEUP-ravi-R2; response judged against git. That report is delivered (dep DONE),
   so the round is runnable now; remint of R2-R flagged n-2464 (v14 pin drift, predecessor target).'
@@ -133,17 +133,21 @@ critique:
   by: sprint-0622
   at: '2026-12-17T11:29:38+00:00'
   verdict: clean
-  note: 'pass1 sprint 0622: audit p0 clean; v15 pins current (type e4e21fd2, STANDARDS 51d0bd76); self target R6; dep OPS-LANE-WAKEUP-ravi-R2 DONE, report file exists; distinct objective (TestB R2 wake) vs R5 (Context R1 wake, dep REJECTED dead); accept_output false; pass2 owed Noema'
+  note: 'pass1 sprint 0622: audit p0 clean; v15 pins current (type e4e21fd2, STANDARDS 51d0bd76); self target R6; dep OPS-LANE-WAKEUP-ravi-R2 DONE, report file exists; distinct objective (TestB R2 wake)
+    vs R5 (Context R1 wake, dep REJECTED dead); accept_output false; pass2 owed Noema'
   side: ravi
 - pass: 2
   by: Forward
   at: '2026-12-17T16:00:47+00:00'
   verdict: clean
-  note: 'pass2 Forward 1057: audit p1 clean exit 0; v15 pins match remote tree (type e4e21fd2, lanes ravi 94df39f0/noema 167ebc3f, STANDARDS 51d0bd76); dep OPS-LANE-WAKEUP-ravi-R2 DONE, TestB wakeup report present at remote head (materialize locally at run, lane_wakeup outside lane sync set); self target/may_create R6 resp only, resp not yet present; distinct objective vs R5; accept_output false; runnable'
+  note: 'pass2 Forward 1057: audit p1 clean exit 0; v15 pins match remote tree (type e4e21fd2, lanes ravi 94df39f0/noema 167ebc3f, STANDARDS 51d0bd76); dep OPS-LANE-WAKEUP-ravi-R2 DONE, TestB wakeup report
+    present at remote head (materialize locally at run, lane_wakeup outside lane sync set); self target/may_create R6 resp only, resp not yet present; distinct objective vs R5; accept_output false; runnable'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-17T11:29:22+00:00 PLANNED->PENDING minted
+- 2026-12-17T16:08:55+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

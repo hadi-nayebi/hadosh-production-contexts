@@ -26,6 +26,13 @@ plans/hq/inbox_<lead>/, and a missing dir is exit 2, never a silent n-1):
   --tree-file   JSON with an "entries" list of {"path": ...} (the queue
                 tree.json shape; a bare list, or GitHub's "tree" list, also
                 accepted). Only paths under .../hq/inbox_<lead>/ count.
+                Fail-closed (watchdog1043): a truncated tree (GitHub
+                "truncated": true, top level or nested), an empty entries
+                list, an entry without a string path, or a tree with zero
+                paths under the lead's inbox refuses exit 2 — each of those
+                previously allocated from a partial/absent census (n-1 or
+                max-of-what-survived), recreating the duplicate-id
+                collision this gate exists to kill.
   --names-file  one filename or path per line; blank lines and #-comments
                 ignored. Only basenames matching the lead count.
 A name counts as an existing id only if it matches ^<n|r>-(\\d+)(-.*)?\\.md$
@@ -130,21 +137,32 @@ def allocate(lead, slug, names, want_id=None):
 def names_from_tree(path, lead):
     with open(path) as f:
         data = json.load(f)
+    # watchdog1043: GitHub marks an incomplete recursive tree
+    # "truncated": true; allocating max+1 from it can reissue a live id.
+    if isinstance(data, dict) and data.get("truncated"):
+        raise ValueError("tree file: truncated tree refused (incomplete census)")
     entries = data.get("entries", data.get("tree", [])) if isinstance(data, dict) else data
     # wake1748: the API tree dump streams actually save is
     # {"head": ..., "tree": {"sha": ..., "tree": [entries]}} — the
     # nested GitHub shape refused exit 2 and forced a names-file
     # workaround. Unwrap one dict level; a non-list still refuses.
     if isinstance(entries, dict):
+        if entries.get("truncated"):
+            raise ValueError("tree file: truncated tree refused (incomplete census)")
         entries = entries.get("tree", entries.get("entries", []))
-    if not isinstance(entries, list):
-        raise ValueError("tree file: no entries/tree list")
+    if not isinstance(entries, list) or not entries:
+        raise ValueError("tree file: no entries/tree list (empty census refused)")
     marker = f"/hq/inbox_{lead}/"  # _alloc locks live under it, included
     out = []
     for e in entries:
-        p = e.get("path", "") if isinstance(e, dict) else str(e)
+        p = e.get("path") if isinstance(e, dict) else e
+        if not isinstance(p, str):
+            raise ValueError(f"tree file: entry without a string path: {e!r:.80}")
         if marker in "/" + p:
             out.append(p)
+    if not out:
+        raise ValueError(f"tree file: no paths under hq/inbox_{lead}/ "
+                         "(wrong or partial tree refused, never a silent n-1)")
     return out
 
 
@@ -327,6 +345,41 @@ def selftest():
                           "--names-file": names}) == 2),
             ]
         cases += cli
+        # watchdog1043 fail-closed tree plants
+        def treefile(name, obj):
+            fp = os.path.join(d, name)
+            with open(fp, "w") as f:
+                json.dump(obj, f)
+            return fp
+        good = [{"path": "section-zero/jobs/plans/hq/inbox_noema/n-5-a.md"}]
+        with contextlib.redirect_stderr(io.StringIO()), \
+                contextlib.redirect_stdout(io.StringIO()):
+            cases += [
+                ("truncated tree refused exit 2 (watchdog1043)",
+                 reserve({"--lead": "noema", "--slug": "x", "--tree-file":
+                          treefile("trunc.json", {"truncated": True,
+                                                  "entries": good})}) == 2),
+                ("nested truncated tree refused exit 2 (watchdog1043)",
+                 reserve({"--lead": "noema", "--slug": "x", "--tree-file":
+                          treefile("ntrunc.json", {"head": "h", "tree": {
+                              "sha": "s", "truncated": True,
+                              "tree": good}})}) == 2),
+                ("entries without paths refused exit 2, never n-1 (watchdog1043)",
+                 reserve({"--lead": "noema", "--slug": "x", "--tree-file":
+                          treefile("nopath.json",
+                                   {"entries": [{"sha": "a"}]})}) == 2),
+                ("empty entries refused exit 2, never n-1 (watchdog1043)",
+                 reserve({"--lead": "noema", "--slug": "x", "--tree-file":
+                          treefile("empty.json", {"entries": []})}) == 2),
+                ("tree with only other lead inbox refused exit 2 (watchdog1043)",
+                 reserve({"--lead": "noema", "--slug": "x", "--tree-file":
+                          treefile("wronglead.json", {"entries": [
+                              {"path": "plans/hq/inbox_ravi/r-1808.md"}]})}) == 2),
+                ("non-string path refused exit 2, no traceback (watchdog1043)",
+                 reserve({"--lead": "noema", "--slug": "x", "--tree-file":
+                          treefile("badpath.json",
+                                   {"entries": [{"path": 123}]})}) == 2),
+            ]
         # watchdog1743 in-flight scan plants (duplicate n-2263 mechanism)
         sib = os.path.join(d, "sibling-stream", "out")
         os.makedirs(sib)
