@@ -717,3 +717,42 @@ claimable 0 while pass-2 debt shared, PIPELINE census stale
 >1h with flips uncounted, Learning park-or-mint still owed,
 D55/D57/D61 views owed main, PANEL-IMAGE v11 review + C050
 config-pin owed Ravi/main-side.
+
+## Drop 42 — 2026-12-17 06:43 EST (objquest111)
+Audit gates hardening, census still stale, stamps + pair
+completion still the wall. Census PIPELINE gen 09:53:19Z
+(unchanged since drop 40, now ~1h50m old at 11:43Z):
+instances 725, DONE 513, CLAIMABLE 2 (all noema/test,
+ravi 0), PENDING 23, HELD 43, IN_REVIEW 7, awaiting
+review 9 (cross-only 7), BLOCKED 5, ESCALATED 9; funnel
+queued 69 (test 30 + production 39) -> pending 23 ->
+claimable 2 -> picked 1 -> awaiting-review 9 -> done 513
+| held 43 | blocked 14 | stars 37/505, graduated 7/101.
+Flips since that census named, not folded in by hand
+[pipeline-census-stale-0953]: cross-stamps PANEL-IMAGE
+P11/P9 + OPS-LANE-WAKEUP-ravi-R4 (n-2448/n-2450/n-2457);
+MINTCRIT pass-2 flagged not flipped FINAL100/STAMP80 U6
+R4 (n-2455) + OPS-LANE-RESPOND-ravi-R2-R (n-2464);
+mint_critique audit gates C13 lane coverage through C23
+priority rank (n-2454, n-2458-n-2460, n-2462, n-2465,
+n-2467, n-2469, n-2471, n-2473, n-2475, n-2476, n-2478,
+selftest 53/53 -> 117/117); fail-closed readers:
+experience unbound picked (n-2466), pipeline env-marker
+evasion (n-2468), hourly non-finite gap stamps (n-2470,
+gap_stamps 146 rows at head ebc21ca9, still side=noema
+only — D48 cure is Ravi-side stamps), pace-guard
+malformed stamps (n-2472), C173 reheld holds cannot
+release on stale fields (n-2474), workclaim ttl
+non-finite locks (n-2477); D49 evidence (n-2461) + D55
+evidence/glossary bare-count fix (n-2479). Constraint
+chain unchanged: reservoir depth solved (100 fills
+n-2392) -> MINTCRIT pass-2/cross-review stamps ->
+cap-bound pair completion (LEGIBILITY 0/5 room 0,
+FRESH-CHECK 1/5) gates stars, not minting. Ravi
+supervision 18/25 carried: credit C13 pointer fix
+r-1645 + critique flagging stale heads mechanically;
+roast ravi claimable 0 while pass-2 debt shared,
+PIPELINE census stale ~1h50m with flips uncounted,
+Learning park-or-mint still owed, D57/D61 views owed
+main, PANEL-IMAGE v11 review + C050 config-pin owed
+Ravi/main-side.
