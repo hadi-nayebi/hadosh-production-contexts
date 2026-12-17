@@ -8276,6 +8276,7 @@
 {"id": "exec-lane-20261217-0734-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0734 resp", "at": "2026-12-17 08:02 EST"},
 {"id": "learn-lane-20261217-0757-resp", "lane": "Learning", "tldr": "20261217-0757", "decision": "accept", "exit": "pass", "resp": "plans/hq/lane_tldr/Learning/20261217-0757-resp.md", "body": "Learning 0757 accept", "at": "2026-12-17 08:06 EST"},
 {"id": "learn-lane-20261217-0807-resp", "lane": "Learning", "tldr": "20261217-0807", "decision": "accept", "exit": "pass", "resp": "plans/hq/lane_tldr/Learning/20261217-0807-resp.md", "body": "Learning 0807 accept", "at": "2026-12-17 08:14 EST"},
-{"id": "fwd-lane-20261217-0742-resp", "lane": "Forward", "tldr": "20261217-0742", "decision": "accept", "flow": "none", "findings_routed": "pace guard to leads", "resp": "plans/hq/lane_wakeup/Forward/20261217-0742-resp.md", "at": "2026-12-17 08:16 EST"}
+{"id": "fwd-lane-20261217-0742-resp", "lane": "Forward", "tldr": "20261217-0742", "decision": "accept", "flow": "none", "findings_routed": "pace guard to leads", "resp": "plans/hq/lane_wakeup/Forward/20261217-0742-resp.md", "at": "2026-12-17 08:16 EST"},
+{"id": "learn-lane-20261217-0817-resp", "lane": "Learning", "tldr": "20261217-0817", "decision": "accept", "exit": "pass", "resp": "plans/hq/lane_tldr/Learning/20261217-0817-resp.md", "body": "Learning 0817 accept", "at": "2026-12-17 08:24 EST"}
 ]
 }
