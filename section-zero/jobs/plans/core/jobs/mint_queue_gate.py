@@ -122,7 +122,18 @@ def _stage_input_errors(tid, iid, fill):
     for label, keys in groups:
         def present(k):
             v = fill.get(k, resolve.get(k))
-            return v not in (None, "", [], {})
+            if v in (None, "", [], {}):
+                return False
+            # Reservoir fills name not-yet-existing stage inputs with a
+            # MISSING placeholder (live shape 2026-12-17: STAMP80 R3
+            # legibility_instance "MISSING-no-DONE-..." +
+            # legibility_checklist "..._MISSING.json", held_on says
+            # replace at consumption). A placeholder is an absence with
+            # a name, not an input: counting it present lets the fill
+            # mint before its stage input exists [placeholder-is-presence].
+            if isinstance(v, str) and "MISSING" in v:
+                return False
+            return True
         if not any(present(k) for k in keys):
             errs.append(
                 f"{iid}: {tid} missing stage input '{label}' "
@@ -764,6 +775,28 @@ def selftest():
         errs = validate_entry({"type": "PDF-STAMP80", "fill": stamp}, tree)
         run("C413 STAMP80 without legibility/score stage inputs refused",
             sum("missing stage input" in e for e in errs) == 2, errs)
+        # Placeholder-is-presence (objquest80): reservoir STAMP80 fill
+        # naming its future legibility input MISSING must refuse, not
+        # pass as present; the same fill with a real legibility input
+        # passes the stage check.
+        ph = dict(fresh, instance_id="PDF-STAMP80-U8-noema-R3",
+                  resolve={"unit_pdf": tr, "pdf_score_file": tr,
+                           "legibility_instance":
+                               "MISSING-no-DONE-PDF-LEGIBILITY-for-unit-08-sha",
+                           "legibility_checklist":
+                               "plans/context/units/unit-08/"
+                               "legibility_checklist_MISSING.json"})
+        errs = validate_entry({"type": "PDF-STAMP80", "fill": ph}, tree)
+        run("placeholder MISSING legibility input refused, stage named",
+            any("missing stage input 'legibility verdict" in e
+                for e in errs), errs)
+        real = dict(ph, instance_id="PDF-STAMP80-U8-noema-R3b",
+                    resolve=dict(ph["resolve"],
+                                 legibility_instance="PDF-LEGIBILITY-U8-noema-R6",
+                                 legibility_checklist=tr))
+        errs = validate_entry({"type": "PDF-STAMP80", "fill": real}, tree)
+        run("real legibility input passes stage check",
+            not any("stage input" in e for e in errs), errs)
 
         # A-138: ASSEMBLE plan consistency (plant = U6 mismatched pairing).
         def _asm(iid, seg_file, page_files):
