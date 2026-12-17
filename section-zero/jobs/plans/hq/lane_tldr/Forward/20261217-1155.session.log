@@ -1,0 +1,9 @@
+session_id: fwd1155-3e97b27c08b3f349
+RUN sync.py head b30a7a5bbe7d9874464bce28a825800e33ba72ec exit 0 (49 stale lane_tldr blobs fetched first, priority flaw named)
+RUN targeted.py diff vs 1142 tree 36 blobs all 200 blob-sha verified exit 0; critical files sha_match True incl HQ.json, OPS-LANE-TLDR v12, OPS-LANE-RESPOND v15, lanes.noema.yaml Forward builder max_claimed 1
+DECIDE resp-debt escalation-only v12: 1142 unclosed does not block pick; unclosed at head 0418/0421/0424-xreview-noema + 1142
+RUN lane_wake.py --lane Forward --worker Forward-1155 --side noema --claim SZ_HEAD_SHA=b30a7a5b exit 4 NONE claimable, CLAIM REFUSED PDF-LEGIBILITY-U14-noema-R13 claimed by Execute-1148 8m ago, SKIPPED ravi-R13 side ravi
+DECIDE exit 4 = claim-refused/none per lane_wake.py:2234, not standards-missing; picked none, no claim taken
+RUN verify legibility R13 file CLAIMABLE claimed_by empty at head; OPS-LANE-WAKEUP-ravi-R2 DONE side_review yes reviewed_at 2026-12-17T16:45:13+00:00 exit 0
+SKIP side:ravi build work; lane never mints
+RUN OPS-LANE-TLDR v12 deliverable check1 on 20261217-1155.md (see check.log)
