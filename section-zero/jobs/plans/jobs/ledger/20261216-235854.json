@@ -1,0 +1,127 @@
+[
+ {
+  "job_id": "TLDR-2347m",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U11-ravi-PROD.md",
+   "job_instances/PDF-ASSEMBLE-U11-ravi-PROD/panel_map.json",
+   "job_instances/PDF-ASSEMBLE-U6-ravi-PROD.md",
+   "job_instances/PDF-ASSEMBLE-U6-ravi-PROD/panel_map.json"
+  ],
+  "deletes": [],
+  "lines_added": 462,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint ASSEMBLE U6/U11 production",
+  "enqueued_at": 1797483328.7432098
+ },
+ {
+  "job_id": "TLDR-2347",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261216-2347-resp.md",
+   "hq/lane_wakeup/Context/20261216-2347-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 2347",
+  "enqueued_at": 1797483378.4556541
+ },
+ {
+  "job_id": "CLAIM-Context-2355",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U6-ravi-REG1.md"
+  ],
+  "deletes": [],
+  "lines_added": 220,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-ASSEMBLE-U6-ravi-REG1 by Context-2355 before work",
+  "enqueued_at": 1797483423.762649
+ },
+ {
+  "job_id": "TLDR-2347a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1434.lock",
+   "hq/inbox_ravi/r-1434.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 2347 note r-1434 + hourly/coverage/asks",
+  "enqueued_at": 1797483440.5849254
+ },
+ {
+  "job_id": "PDFFOCUS-2357a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U11-noema-REG2.md",
+   "job_instances/PDF-ASSEMBLE-U11-ravi-REG2.md",
+   "job_instances/PDF-ASSEMBLE-U6-noema-REG1.md",
+   "job_instances/PDF-ASSEMBLE-U6-ravi-REG1.md",
+   "job_instances/PDF-SEG-IMAGE-U7S2-noema-REG1.md",
+   "job_instances/PDF-SEG-IMAGE-U7S2-ravi-REG1.md",
+   "job_instances/PDF-SEG-IMAGE-U7S3-noema-REG2.md",
+   "job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG2.md",
+   "job_types/_claims/locks/PDF-ASSEMBLE.fix.v13.lock",
+   "job_types/_claims/locks/PDF-SEG-IMAGE.fix.v12.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1530,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "regression rounds SEG-IMAGE v12 U7S2/S3 REG1/REG2 both sides HELD on panel inputs + ASSEMBLE v13 U6/U11 REG1/REG2 both sides, accept_output false",
+  "enqueued_at": 1797483474.963937
+ },
+ {
+  "job_id": "SYNC-MERGE-2358",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2358",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1433.md",
+   "hq/team_ravi/context-20261216-2356__context__2356.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
