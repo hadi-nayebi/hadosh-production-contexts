@@ -53,17 +53,49 @@ EXP_UP = re.compile(r" \| (?P<text>.{10,}?) \| commit: (?P<commit>\S{4,})")
 EXP_PARK = re.compile(r" \| (?P<text>.{10,}?) \| L[x×]I=(?P<n>[0-9]{1,2}) \| parked: (?P<path>\S+)")
 
 
+def field_lines(text):
+    """Lines outside fenced blocks: a quoted example is not the contract
+    (objquest137: a fully fenced resp satisfied decision/exit/lesson)."""
+    out, fence = [], None
+    for line in text.splitlines():
+        m = re.match(r"\s*(```+|~~~+)", line)
+        if m:
+            fence = None if fence else m.group(1)[:3]
+            continue
+        if fence is None:
+            out.append(line)
+    return out
+
+
+def get_fields(L, k):
+    """Bind case/indent/bold variants of a field line (objquest137: a second
+    'Lesson:', '  exit:' or '**decision:**' line was invisible, so a
+    duplicate contract line passed as if absent)."""
+    pat = re.compile(r"^\s*(?:\*\*|__)?\s*" + re.escape(k).replace(r"\ ", r"\s+")
+                     + r"\s*(?:\*\*|__)?:\s*(?:\*\*|__)?\s?(.*)$", re.I)
+    vals = []
+    for x in L:
+        m = pat.match(x)
+        if m:
+            vals.append(re.sub(r"(?:\*\*|__)\s*$", "", m.group(1)).strip())
+    return vals
+
+
 def check_experience(L, lesson_kind, exists, readf):
     """Experience classification for an accept on a real picked job (EXPERIENCE-0140)."""
-    get = lambda k: [x[len(k) + 2:] for x in L if x.startswith(k + ": ")]
+    get = lambda k: get_fields(L, k)
     pk = get("picked")
+    if len(pk) > 1 or len(get("re")) > 1:
+        return [f"exactly one picked:/re: line binds the experience type, got "
+                f"picked={len(pk)} re={len(get('re'))}"]
     m = re.search(r"\(([A-Z0-9-]+)@v\d+\)", pk[0]) if pk else None
     if not m:
         return []                       # no job picked: lane-level wake, nothing to classify
     stem = (get("re") or [""])[0]
     exps = get("experience")
-    if stem and stem < EXPERIENCE_FROM and not exps:
-        return []
+    stem_m = re.match(r"(\d{8}-\d{4})(?![0-9])", stem)
+    if stem_m and stem_m.group(1) < EXPERIENCE_FROM and not exps:
+        return []   # a garbage stem (re: 0) is not a pre-cutover response
     if len(exps) != 1:
         return [f"accept on {m.group(1)} needs exactly one experience: line "
                 f"(experience: none|upgrade|minor|later-feature | type: {m.group(1)} ...), got {len(exps)}"]
@@ -125,12 +157,16 @@ def resolve(path, exists):
 
 
 def check(text, exists=os.path.isfile, readf=lambda p: open(p).read()):
-    L = text.splitlines()
-    get = lambda k: [x[len(k) + 2:] for x in L if x.startswith(k + ": ")]
+    L = field_lines(text)
+    get = lambda k: get_fields(L, k)
     errs = []
     dec, ex, les, dia, flow = get("decision"), get("exit"), get("lesson"), get("diagnosis"), get("flow")
     if len(ex) != 1:
         return [f"need exactly one exit: line, got {len(ex)}"]
+    if len(dec) != 1:
+        errs.append(f"need exactly one decision: line, got {len(dec)}")
+    if len(flow) > 1:
+        errs.append(f"need at most one flow: line, got {len(flow)}")
     d = dec[0] if len(dec) == 1 else ""
     want = "pass" if d == "accept" else "fail" if d.startswith("rerun") else "none" if d.startswith("blocked") else "?"
     if ex[0] != want:
@@ -269,20 +305,51 @@ def selftest():
         ("PLANT fail without diagnosis", "decision: rerun — output wrong shape\nflow: redo X-R\nexit: fail\n", 1),
         ("PLANT type fault unchanged rerun", "decision: rerun — step 3 ambiguous\nflow: redo X-R\nexit: fail\ndiagnosis: type — step 3 leaves font open\n", 1),
         ("PLANT fail with lesson", "decision: rerun — output wrong shape\nflow: redo X-R\nexit: fail\ndiagnosis: input — bad pdf\nlesson: none\n", 1),
+        # objquest137 field-shape: duplicate contract lines hid behind case/indent/bold/fence
+        ("PLANT capital duplicate lesson", base + "lesson: none\nLesson: a second hidden lesson line here\n", 1),
+        ("PLANT indented duplicate exit", base + "lesson: none\n  exit: fail\n", 1),
+        ("PLANT bold duplicate decision", base + "lesson: none\n**decision:** rerun\n", 1),
+        ("PLANT fenced example is not the contract", "```\n" + base + "lesson: none\n```\n", 1),
+        ("PLANT garbage re stem does not exempt experience", "re: 0\npicked: PDF-SEGMENT-U6-ravi-REG2 (PDF-SEGMENT@v16)\n" + base + "lesson: none\n", 1),
+        ("PLANT duplicate re old-first does not exempt experience", "re: 20261217-0130\nre: 20261217-0300\npicked: PDF-SEGMENT-U6-ravi-REG2 (PDF-SEGMENT@v16)\n" + base + "lesson: none\n", 1),
+        ("PLANT duplicate picked binds two types", PK + "picked: PDF-SEG-DRAFT-U6-ravi-REG2 (PDF-SEG-DRAFT@v18)\n" + base + "lesson: none\nexperience: none | type: PDF-SEGMENT\n", 1),
+        ("PLANT duplicate flow hides redo", "decision: rerun — x\nflow: escalated lead\nflow: redo X-R\nexit: fail\ndiagnosis: type — step 3 leaves font open\n", 1),
     ]
     bad = 0
     for name, text, want in cases:
         got = 1 if check(text, ex, rd) else 0
         if got != want:
             bad += 1; print(f"FAIL {name}: {check(text, ex, rd)}")
-    print(f"lesson_exit_check selftest {len(cases) - bad}/{len(cases)}")
+    cli = [("--selftest extra is usage", ["--selftest", "extra"], 2),
+           ("unknown flag is usage", ["--bogus"], 2),
+           ("missing resp refuses named", ["/nonexistent/resp.md"], 1)]
+    for name, argv, want in cli:
+        if main(argv) != want:
+            bad += 1; print(f"FAIL {name}")
+    total = len(cases) + len(cli)
+    print(f"lesson_exit_check selftest {total - bad}/{total}")
     return 1 if bad else 0
 
 
-if __name__ == "__main__":
-    if "--selftest" in sys.argv: sys.exit(selftest())
-    if len(sys.argv) != 2: sys.exit(__doc__)
-    e = check(open(sys.argv[1]).read())
+def main(argv):
+    """CLI is exact (objquest137): RESP | --selftest; --selftest extra used
+    to print PASS, and a missing resp crashed with a traceback."""
+    if argv == ["--selftest"]:
+        return selftest()
+    if len(argv) != 1 or argv[0].startswith("-"):
+        print("usage: lesson_exit_check.py RESP | --selftest", file=sys.stderr)
+        return 2
+    try:
+        with open(argv[0]) as f:
+            text = f.read()
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"REFUSE unreadable resp {argv[0]}: {e}")
+        return 1
+    e = check(text)
     for x in e: print("REFUSE", x)
     if not e: print("lesson-exit OK")
-    sys.exit(1 if e else 0)
+    return 1 if e else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
