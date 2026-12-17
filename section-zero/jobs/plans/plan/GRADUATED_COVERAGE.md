@@ -1,5 +1,4 @@
-# GRADUATED COVERAGE — generated 2026-12-16T22:35:18Z by core/jobs/coverage.py (do not hand-edit)
-# GRADUATED COVERAGE — generated 2026-12-16T22:36:17Z by core/jobs/coverage.py (do not hand-edit)
+# GRADUATED COVERAGE — generated 2026-12-17T21:53:46Z by core/jobs/coverage.py (do not hand-edit)
 
 Hadi 2026-12-16 12:29 (D28): every graduated type's production minted once across both sides, never duplicated; either side claims.
 Owed grows from DONE inputs only. dup = >1 live production instance on one unit of work.
@@ -7,12 +6,12 @@ Production holds (job_types/_plan_jobs/production_holds.json): PDF-ASSEMBLE, PDF
 
 | type | owed | minted | done | gaps | held gaps | dups | production by side |
 |---|---|---|---|---|---|---|---|
-| PDF-SEGMENT | 9 | 9 | 9 | 0 | 0 | 0 | ravi 7 |
-| PDF-SEG-CONTEXT | 50 | 50 | 50 | 0 | 0 | 0 | noema 1, pool 1, ravi 45 |
-| PDF-SEG-DRAFT | 50 | 50 | 50 | 0 | 0 | 0 | ravi 48 |
-| PDF-PANEL-IMAGE | 131 | 121 | 121 | 0 | 10 | 0 | noema 32, ravi 80 |
-| PDF-SEG-IMAGE | 50 | 47 | 47 | 0 | 3 | 0 | noema 4, ravi 38 |
-| PDF-ASSEMBLE | 8 | 6 | 6 | 0 | 2 | 0 |  |
+| PDF-SEGMENT | 9 | 9 | 9 | 0 | 0 | 0 | pool 2, ravi 7 |
+| PDF-SEG-CONTEXT | 50 | 50 | 50 | 0 | 0 | 0 | noema 1, pool 4, ravi 45 |
+| PDF-SEG-DRAFT | 50 | 50 | 50 | 0 | 0 | 0 | pool 2, ravi 48 |
+| PDF-PANEL-IMAGE | 131 | 131 | 131 | 0 | 0 | 0 | noema 32, pool 18, ravi 80 |
+| PDF-SEG-IMAGE | 50 | 50 | 48 | 0 | 0 | 0 | noema 4, pool 8, ravi 38 |
+| PDF-ASSEMBLE | 8 | 8 | 8 | 0 | 0 | 0 | pool 6, ravi 2 |
 | ASSET-PLAN | 5 | 5 | 5 | 0 | 0 | 0 |  |
 
 ## Notes
@@ -29,21 +28,6 @@ Production holds (job_types/_plan_jobs/production_holds.json): PDF-ASSEMBLE, PDF
 
 ## Gaps (0)
 
-## owed-after-calibration (C173 hold) (15)
-- PDF-ASSEMBLE unit-06  (every segment SEG-IMAGE DONE) — owed-after-calibration (C173 hold)
-- PDF-SEG-IMAGE unit-07 S2 (draft DONE) — owed-after-calibration (C173 hold)
-- PDF-PANEL-IMAGE unit-07 S2P3 (draft PDF-SEG-DRAFT-U7S2-ravi-PROD) — owed-after-calibration (C173 hold)
-- PDF-PANEL-IMAGE unit-07 S2P4 (draft PDF-SEG-DRAFT-U7S2-ravi-PROD) — owed-after-calibration (C173 hold)
-- PDF-SEG-IMAGE unit-07 S3 (draft DONE) — owed-after-calibration (C173 hold)
-- PDF-PANEL-IMAGE unit-07 S3P5 (draft PDF-SEG-DRAFT-U7S3-ravi-PROD) — owed-after-calibration (C173 hold)
-- PDF-PANEL-IMAGE unit-07 S3P6 (draft PDF-SEG-DRAFT-U7S3-ravi-PROD) — owed-after-calibration (C173 hold)
-- PDF-PANEL-IMAGE unit-07 S3P7 (draft PDF-SEG-DRAFT-U7S3-ravi-PROD) — owed-after-calibration (C173 hold)
-- PDF-PANEL-IMAGE unit-07 S3P8 (draft PDF-SEG-DRAFT-U7S3-ravi-PROD) — owed-after-calibration (C173 hold)
-- PDF-SEG-IMAGE unit-07 S4 (draft DONE) — owed-after-calibration (C173 hold)
-- PDF-PANEL-IMAGE unit-07 S4P9 (draft PDF-SEG-DRAFT-U7S4-ravi-PROD) — owed-after-calibration (C173 hold)
-- PDF-PANEL-IMAGE unit-07 S4P10 (draft PDF-SEG-DRAFT-U7S4-ravi-PROD) — owed-after-calibration (C173 hold)
-- PDF-PANEL-IMAGE unit-07 S4P11 (draft PDF-SEG-DRAFT-U7S4-ravi-PROD) — owed-after-calibration (C173 hold)
-- PDF-PANEL-IMAGE unit-07 S4P12 (draft PDF-SEG-DRAFT-U7S4-ravi-PROD) — owed-after-calibration (C173 hold)
-- PDF-ASSEMBLE unit-11  (every segment SEG-IMAGE DONE) — owed-after-calibration (C173 hold)
+## owed-after-calibration (C173 hold) (0)
 
 ## Duplicates (0)

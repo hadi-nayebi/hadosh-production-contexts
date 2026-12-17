@@ -165,6 +165,40 @@ def dup_fm_keys(text):
         seen.add(k)
     return dups
 
+def fm_yaml_error(text):
+    """FM-YAML GATE (A-405/A-407/A-418/A-428): instance front matter that a
+    YAML parser refuses ("mapping values are not allowed here", unquoted
+    colon in a critique note) landed three times on 2026-12-17 (repaired
+    STAR-1405a 20 files, STAR-1442y 10 files, deleted W1DEL-1557a 6 files);
+    each time lane_wake could not read the rounds and the review-deadline
+    sweep refused. Refuse at enqueue instead. Line-anchored fences
+    (queueR388: check strings may hold a bare ---). Returns '' when the
+    front matter parses to a mapping (or yaml is unavailable), else the
+    first line of the parser error."""
+    if not text or not text.startswith('---'):
+        return 'no front matter'
+    parts = re.split(r'(?m)^---\s*$', text, maxsplit=2)
+    if len(parts) < 3:
+        return 'front matter not closed by a --- line'
+    try:
+        import yaml
+    except ImportError:
+        return ''
+    try:
+        d = yaml.safe_load(parts[1])
+    except Exception as e:
+        return str(e).splitlines()[0][:160]
+    return '' if isinstance(d, dict) else f'front matter is {type(d).__name__}, not a mapping'
+
+def test_fm_yaml_gate():
+    good = "---\ninstance_id: X-ravi-R1\nlifecycle: CLAIMABLE\ncheck: 'a --- b: c'\ncritique:\n- 'pass 1 ravi: clean'\n---\nbody\n"
+    bad = "---\ninstance_id: X-ravi-R1\nlifecycle: CLAIMABLE\ncritique:\n- pass 1 ravi: flagged C13: shared target\n---\nbody\n"
+    bad2 = "---\ninstance_id: X-ravi-R1\nnote: held_on: OPS-X-R2 DONE\n---\n"
+    ok = (fm_yaml_error(good) == '' and fm_yaml_error(bad) != '' and fm_yaml_error(bad2) != ''
+          and fm_yaml_error('no fm\n') != '' and fm_yaml_error('---\na: 1\n') != '')
+    print('FM-YAML-GATE-TEST', 'PASS' if ok else 'FAIL', repr(fm_yaml_error(bad))[:80])
+    return ok
+
 def test_dup_fm_gate():
     bad = '---\nid: X-1\nupdated: "2026-12-14 09:38 EST"\nupdated: "2026-12-13 19:30 EST"\n---\nbody\n'
     bad2 = '---\nid: X-1\nstatus: pending\nstatus: done\n---\nbody\n'
@@ -2046,6 +2080,7 @@ def main(argv):
         ok = test_esc_claim_gate() and ok
         ok = test_review_claim_flip_gate() and ok
         ok = test_dup_fm_gate() and ok
+        ok = test_fm_yaml_gate() and ok
         ok = test_seal_files_gate() and ok
         ok = test_control_gate() and ok
         ok = test_plans_root() and ok
@@ -2276,6 +2311,12 @@ def main(argv):
             _dk = dup_fm_keys(open(_f, errors='ignore').read())
             if _dk:
                 print(f'jobcommit: REFUSED {job_id} - duplicate front-matter key(s) {", ".join(_dk)} in {os.path.basename(_f)}; dedupe to one key (freshest updated) and commit again'); return 31
+        # FM-YAML GATE (A-405/A-428): an instance whose front matter does not
+        # parse is invisible to lane_wake and blocks the review-deadline sweep.
+        if re.search(r'job_instances/[^/]+\.md$', _f) and os.path.exists(_f):
+            _ye = fm_yaml_error(open(_f, errors='ignore').read())
+            if _ye:
+                print(f'jobcommit: REFUSED {job_id} - front matter of {os.path.basename(_f)} does not parse as YAML ({_ye}); quote values containing ": " and commit again'); return 31
     # ATOM-SRC-CITE GATE (GATE-SRC-CITE-0143): a PLAN-ATOM row enqueue (or any
     # commit carrying a plan atom) refuses when the atom's src file:line cites
     # drifted to a blank or keyword-unrelated line. See atom_src_cite_errors.

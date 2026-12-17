@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U10-ravi-R8
 type_version: 10
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R8 PDF-RAISE10 v10 (accept_output false): raise unit-10 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf (sha256 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using consolidation plans/context/units/unit-10/consolidation_v2.json (work 61.75); pre-stamp raise -- unit-10 has no HADI_FEEDBACK (RAISE10
@@ -153,8 +153,8 @@ claimed_at: '2026-12-17T21:39:04+00:00'
 maker_run: ''
 held_since: '2026-12-17T18:52:21+00:00'
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T21:57:44+00:00'
+own_minutes: 18.7
 attempts: 0
 run_kind: test
 side: ravi
@@ -190,10 +190,14 @@ history:
 - 2026-12-17T18:52:21+00:00 PENDING->HELD waiting PDF-LEGIBILITY-U10-ravi-R15
 - '2026-12-17T21:02:50+00:00 HELD->PENDING released W3: deps PDF-ASSEMBLE-U10-ravi-REG5 + PDF-LEGIBILITY-U10-ravi-R15 DONE in fresh git 8f8dfedb; critique pass1 preserved, pass2 owed'
 - 2026-12-17T21:39:04+00:00 CLAIMABLE->CLAIMED by Teamwork-W101640
+- 2026-12-17T21:57:44+00:00 CLAIMED->RUNNING
+- 2026-12-17T21:57:44+00:00 RUNNING->SUBMITTED output plans/context/units/unit-10/unit-10-raise10-ravi-r8.pdf
 held_count: 1
 skill_path: plans/job_types/_skills/PDF-RAISE10.skill.md
 skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
 kill_at: '2026-12-17T21:59:04+00:00'
+step_stamps_missing: true
+seal_output: plans/context/units/unit-10/unit-10-raise10-ravi-r8.pdf
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

@@ -69,6 +69,11 @@ def concept_by_term(term):
     for c in asks.concepts():
         if c.get("term") == term:
             return c
+    # A-306: a renamed type matches its concept through aliases (C406
+    # OPS-LANE-TLDR alias OPS-LANE-WAKEUP), never a NEW: proposal.
+    for c in asks.concepts():
+        if term and term in [a.strip() for a in re.split(r"[,;]", str(c.get("aliases") or "")) if a.strip()]:
+            return c
     return None
 
 
@@ -139,6 +144,7 @@ def selftest():
         {"id": "C407", "term": "OPS-LANE-RESPOND", "status": "PARTIAL", "aliases": "", "definition": "side-chat reviews"},
         {"id": "C375", "term": "ASSET-ADOPT", "status": "IMPLEMENTED", "aliases": "", "definition": "register asset"},
         {"id": "C201", "term": "Pusher", "status": "IMPLEMENTED", "aliases": "", "definition": "push queue merge conflict"},
+        {"id": "C406", "term": "OPS-LANE-TLDR", "status": "PARTIAL", "aliases": "OPS-LANE-WAKEUP", "definition": "side-chat wake"},
     ]}, open(gp, "w"))
     os.environ["ASKS_GLOSSARY"], os.environ["GLINK_INSTANCES"] = gp, d
     asks._GL.clear()
@@ -179,6 +185,10 @@ def selftest():
     check("reason concept found and regressed", any("set C201 PARTIAL" in l for l in b))
     c = suggest(parse(path_of("NEWTYPE-U1-ravi-R1")))
     check("type without concept -> NEW proposal", any("propose NEW:NEWTYPE" in l for l in c))
+    mk("OPS-LANE-WAKEUP-ravi-R3", "OPS-LANE-WAKEUP", "REJECTED", "- 2026-12-16T09:12:00+00:00 SUBMITTED->REJECTED lane mismatch")
+    w = suggest(parse(path_of("OPS-LANE-WAKEUP-ravi-R3")))
+    check("renamed type matches concept by alias, no NEW (A-306)",
+          not any("propose NEW:OPS-LANE-WAKEUP" in l for l in w) and any(l.startswith("C406") for l in w))
     e = suggest(parse(path_of("ASSET-ADOPT-U6T-ravi-R5")))
     check("DONE instance not linked", "nothing to link" in e[0])
     s = [i["iid"] for i in scan_since("2026-12-17T00:00")]

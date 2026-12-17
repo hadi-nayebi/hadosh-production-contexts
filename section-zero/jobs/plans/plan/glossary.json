@@ -5593,7 +5593,7 @@
    "where": "job_types/ops/OPS-LANE-TLDR.md",
    "status": "PARTIAL",
    "evidence": "fresh git b4d794cf7: OPS-LANE-WAKEUP.md v15 and OPS-LANE-TLDR.md both in tree; glossary term still OPS-LANE-TLDR, rename owed A-306; rechecked 2026-12-17 07:40 fresh git a03d04dfc, changed surface since b4d794cf7 (150 files: mint_critique C23-C32, review_agreement/pipeline hardening) + glossary_link no failures since 11:40Z + newest lane runs sampled (Production/Context 0735 picked none, ravi claimable-ahead 0/0), status holds; rechecked 2026-12-17 13:36 fresh git 3010cc5e0 + glossary_link no failures since 17:37Z + PIPELINE 17:42Z sampled (claimable ravi 0/0 noema 2/2, review overdue 1), status holds; rechecked 2026-12-17 14:36 fresh git 3b5690b68 + glossary_link no failures since 18:36Z + mintapprove batches R65-R99 landing, PIPELINE.md in git stale 17:42Z, status holds; rechecked 2026-12-17 15:36 fresh git 2b9f449e1 PIPELINE 20:28Z stars 38/505 claimable 15 (ravi 6/noema 9), glossary_link 1 BLOCKED seg-context, status holds",
-   "aliases": "",
+   "aliases": "OPS-LANE-WAKEUP",
    "id": "C406",
    "spec_rules": [
     "R-19"
