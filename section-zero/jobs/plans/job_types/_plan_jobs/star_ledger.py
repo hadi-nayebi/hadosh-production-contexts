@@ -343,6 +343,11 @@ def parse_attempt(fm):
         # only an other-side review in `reviews` (review_ok) closes a round.
         'side_review': (lambda sr: {'by': str(sr.get('by')), 'verdict': str(sr.get('verdict', '')), 'at': ts(sr.get('at'))}
                         if isinstance(sr, dict) and sr.get('by') else None)(fm.get('side_review')),
+        # D64 claim-deadline (r-1476): who actually MADE this copy.
+        # paired_makers is the evidence field; run_by_other_side marks a
+        # copy an idle other-side lane ran after the claim deadline.
+        'paired_makers': fm.get('paired_makers'),
+        'run_by_other_side': fm.get('run_by_other_side'),
     }
 
 
@@ -446,6 +451,24 @@ def norm_side_input(inp):
     return tuple(sorted(out))
 
 
+def maker_side(a):
+    """D64: side that actually made this copy, from explicit evidence
+    only (paired_makers tokens / run_by_other_side). Missing evidence
+    returns the instance side (legacy rounds unchanged); claimed_by
+    lane names are never guessed into a maker side."""
+    pm = a.get('paired_makers')
+    toks = set(re.findall(r'(?<![a-z])(ravi|noema)(?![a-z])',
+                          json.dumps(pm).lower())) if pm else set()
+    if len(toks) == 1:
+        return toks.pop()
+    rbo = a.get('run_by_other_side')
+    if rbo is True or str(rbo).strip().lower() in ('true', 'yes', '1'):
+        return 'noema' if a.get('side') == 'ravi' else 'ravi'
+    if isinstance(rbo, str) and rbo.strip().lower() in ('ravi', 'noema'):
+        return rbo.strip().lower()
+    return a.get('side')
+
+
 def rounds_for(attempts):
     """Pair attempts into rounds. Rules (planted in --selftest):
     - INVALIDATED/CANCELLED attempts are runs (cost) but never part of a round;
@@ -488,7 +511,13 @@ def rounds_for(attempts):
         # never content spread inside a pass. Both verdicts present and different
         # on the same input+version -> divergent, no star, attempts not consumed.
         sv = (a.get('seal_verdict'), pair.get('seal_verdict'))
-        if same and sv[0] and sv[1] and sv[0] != sv[1]:
+        # D64 (r-1476): two-sided means two sides MADE the copies. One
+        # side running both (claim-deadline fallback) drains lifecycle
+        # but never stars; attempts stay unconsumed so a later true
+        # other-side copy can still complete the round.
+        if same and maker_side(a) and maker_side(a) == maker_side(pair):
+            r['result'] = 'one-sided'
+        elif same and sv[0] and sv[1] and sv[0] != sv[1]:
             r['result'] = 'divergent'
         elif same and ok:
             r['result'] = 'star'
@@ -1290,6 +1319,26 @@ def selftest():
     check('D59 pair guards met stars', _pair('s1')[0]['result'], 'star')
     check('D59 pair unequal skill no star',
           _pair('s2')[0]['result'], 'pending-review')
+    # D64 plants (r-1476): one side made both copies -> one-sided, no star
+    def _d64(pm_a=None, rbo_b=None):
+        x = A('T-ravi-R1', '1', 'x', '2026-12-17T01:00:00Z', 'noema')
+        y = A('T-noema-R1', '1', 'x', '2026-12-17T01:01:00Z', 'ravi')
+        x['paired_makers'] = y['paired_makers'] = pm_a
+        y['run_by_other_side'] = rbo_b
+        return rounds_for([x, y])[0]['result']
+    check('D64 run_by_other_side both copies one maker -> one-sided',
+          _d64(rbo_b=True), 'one-sided')
+    check('D64 paired_makers same side both -> one-sided',
+          _d64(pm_a=['ravi-Context-0056']), 'one-sided')
+    check('D64 paired_makers two sides -> star',
+          _d64(pm_a=['ravi-Context-0056', 'noema-Execute-0056']), 'star')
+    check('D64 no maker evidence legacy -> star', _d64(), 'star')
+    check('D64 parse paired_makers/run_by_other_side carried',
+          (lambda pa: (pa['paired_makers'], pa['run_by_other_side']))(
+              parse_attempt({'instance_id': 'T-noema-R1',
+                             'paired_makers': ['ravi-Context-0056'],
+                             'run_by_other_side': True})),
+          (['ravi-Context-0056'], True))
     # WAKEUP rename plants (D61): legacy id canonicalises, is never 'untracked', and its reviews keep the type counted
     check('WAKEUP canon legacy id', canon_type('OPS-LANE-TLDR'), 'OPS-LANE-WAKEUP')
     check('WAKEUP canon other id unchanged', canon_type('PDF-SEGMENT'), 'PDF-SEGMENT')
