@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-0107a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided binds real producer shape (n-2380 major): presence + claimed_by side token, plants 116/116; answer n-2379/80/81 r-1486",
+  "enqueued_at": 1797487831.0290856
+ },
+ {
+  "job_id": "TLDR-0129",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-0129.md",
+   "hq/lane_wakeup/Context/20261217-0129.session.log",
+   "hq/lane_wakeup/TestB/20261217-0128-resp.md",
+   "hq/lane_wakeup/TestB/20261217-0128-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 91,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 0128 accept",
+   "catalog/done: Context 0129 cross-review PDF-LEGIBILITY-U10-noema-R8 evidence"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0129 asks ledger seen",
+  "enqueued_at": 1797489074.1476562
+ },
+ {
+  "job_id": "CLAIM-Production-0131",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S1-noema-REG1.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U7S1-noema-REG1 by Production-0131 before work",
+  "enqueued_at": 1797489145.2506511
+ },
+ {
+  "job_id": "SWEEP-0133",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1501.md",
+   "hq/team_ravi/context-20261217-0129__context__0129.md",
+   "hq/team_ravi/testb-20261217-0131__testb__0131.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

@@ -1,0 +1,34 @@
+session_id: ctx-worker-17e3510b-cb1a-4c1c-8348-06f40f817ebb
+01:29:42 step 1 RUN ls plans/hq/lane_wakeup/Context/ | tail -20; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+01:29:42 step 1 EXIT 0 OPS-LANE-WAKEUP v14 read; latest wake 20261217-0127 no -resp yet
+01:29:50 step 2 RUN cat plans/hq/lane_wakeup/Context/20261217-0127.md; head -30 20261217-0127.session.log; cat 20261217-0124.md
+01:29:50 step 2 EXIT 0 prev wake picked OPS-LANE-WAKEUP-ravi-R2 review, resp-debt debt=5 oldest 20261216-0944
+01:29:58 step 3 RUN date '+%Y%m%d-%H%M %H:%M:%S %Z'; python3 -c uuid4
+01:29:58 step 3 EXIT 0 20261217-0129 EST, session uuid minted
+01:30:16 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:30:18 step 4 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home/hatch/workspace/section-zero/repo/.git/shallow.lock': File exists.  Another git process seems to be running in this repository, e.g. an editor opened by 'git commit'. Please make sure all processes are terminated then try again. If it still fails, a git process may have crashed in this repository earlier: remove the file manually to continue. fatal: failed to run repack  fetch_exit=0 006bcc913e 
+01:30:22 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0129 --side ravi --claim
+01:30:39 step 5 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=5 oldest 20261216-0944: builder pick NOT blocked (OPS-L
+01:30:46 step 6 RUN cat instance PDF-LEGIBILITY-U10-noema-R8 + submit note + ls deliverable dirs (noema+ravi partner)
+01:30:46 step 6 EXIT 0 instance+submit+ls read
+01:31:01 step 7 RUN python3 scratch script: parse fm, source shas, rerun 6 deliverable checks verbatim, compare noema vs ravi checklist
+01:31:02 step 7 EXIT 0 checks+compare in scratch/ctx0129-checks.txt
+01:31:15 step 8 RUN git ls-tree FETCH_HEAD instance/checklist/renders/sources; pdfinfo+pdffonts unit-10.pdf; sha256sum pdf
+01:31:16 step 8 EXIT 0 git+pdf info captured
+01:31:23 step 9 RUN cd repo && git log --oneline -3 FETCH_HEAD && git ls-tree --name-only FETCH_HEAD | head -20
+01:31:23 step 9 EXIT 0 FETCH_HEAD tree inspected
+01:31:30 step 10 RUN git ls-tree -r FETCH_HEAD | grep LEGIBILITY-U10-noema-R8 + source paths; render widths from git blobs
+01:31:31 step 10 EXIT 0 git blobs + render widths checked
+01:31:42 step 11 RUN render widths from git blobs (section-zero/jobs prefix); git hash-object local checklist/instance/pdf vs FETCH_HEAD blobs; pdftohtml font sample
+01:31:43 step 11 EXIT 0 git renders + local blob hashes + page1 fonts sampled
+01:31:52 step 12 RUN pdftohtml -xml all pages: fontspecs + P-label/caption text sample; caption_px recompute
+01:31:52 step 12 EXIT 0 caption fonts sampled, normalised 12.825
+01:32:03 step 13 RUN grep P13/P16 context in pdf xml; asks.py seen+open+lens
+01:32:04 step 13 EXIT 0 P13/P16 sampled; asks seen/open/lens run
+01:32:35 DECIDE recommend verdict yes: 5/5 sampled claims match, partner diff only captionless lettering_font (A-136), render checks pass on git bytes
+01:32:35 step 14 RUN write TLDR 20261217-0129.md + append open asks + lens
+01:32:35 step 14 EXIT 0 TLDR written
+01:32:42 step 15 RUN fix TLDR warning-line ask ids from line starts only
+01:32:42 step 15 EXIT 0 warning ids corrected
+01:32:54 step 16 RUN python3 plans/context/jobcommit.py TLDR-0129 ... --files TLDR session.log --author ravi
+01:33:01 step 16 EXIT 0 jobcommit queued TLDR-0129
