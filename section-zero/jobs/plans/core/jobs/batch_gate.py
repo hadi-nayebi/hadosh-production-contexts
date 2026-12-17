@@ -824,7 +824,12 @@ def experience_errs(paths, existing, contents):
         if (get("decision") or [""])[0]!="accept": continue
         pk=get("picked"); m=re.search(r"\(([A-Z0-9-]+)@v\d+\)",pk[0]) if pk else None
         if not m: continue
-        stem=(get("re") or [""])[0]
+        # objquest97: cutover stem = max(self-reported re:, filename stamp)
+        # -- a post-cutover resp filename carrying a pre-cutover re: stem
+        # evaded the gate [experience-stem-re-only]; filename is not
+        # self-reported inside the file it names.
+        _fn=re.search(r"(\d{8}-\d{4})-resp\.md$",p)
+        stem=max((get("re") or [""])[0], _fn.group(1) if _fn else "")
         exps=get("experience")
         if stem and stem<EXPERIENCE_FROM and not exps: continue
         if len(exps)!=1:
@@ -1335,7 +1340,9 @@ def selftest():
     _eb="re: 20261217-0323\npicked: OPS-LANE-WAKEUP-ravi-R1 (OPS-LANE-WAKEUP@v14) review\ndecision: accept\n"
     assert experience_errs([_er],set(),{_er:_eb}); ok+=1
     assert experience_errs([_er],set(),{_er:_eb+"experience: none | type: OPS-LANE-WAKEUP\n"})==[]; ok+=1
-    assert experience_errs([_er],set(),{_er:_eb.replace("20261217-0323","20261217-0130")})==[]; ok+=1
+    _ep=_er.replace("20261217-0323","20261217-0130")
+    assert experience_errs([_ep],set(),{_ep:_eb.replace("20261217-0323","20261217-0130")})==[]; ok+=1  # pre-cutover filename+re exempt
+    assert experience_errs([_er],set(),{_er:_eb.replace("20261217-0323","20261217-0130")}); ok+=1  # objquest97 evasion: post-cutover filename, pre-cutover re: flagged
     print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 
 def main(argv):
