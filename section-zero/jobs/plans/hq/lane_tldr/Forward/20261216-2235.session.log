@@ -1,0 +1,11 @@
+session_id: fwd2235-50dec774f56f41c485cc5e87b9fd41f6
+RUN sync fresh head 624ad0fa07be13dd262574dd7ab7c1d9d5edcdab via gh_push call/R tree fetch exit 0; sync set verified in tree+locally, diff-first fetch 8<50, unclosed newest 20261216-2230, 2224-resp landed
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v13 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read previous Forward 20261216-2230 TLDR (no resp) and 20261216-2224-resp accept exit 0
+RUN lane_wake.py --lane Forward --worker Forward-2235 --side noema --claim SZ_HEAD_SHA=624ad0fa07be13dd262574dd7ab7c1d9d5edcdab exit 0, ESCALATION resp-debt debt=9 oldest 20261216-1054, only ravi cross-review fallback PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 IN_REVIEW Context-agent yes do-not-claim
+DECIDE picked none per contract; ravi cross-review fallback not taken, routed to responder/leads
+RUN independent job_instances census: CLAIMABLE total 0, side:noema builder 0, IN_REVIEW 4 SUBMITTED 1 exit 0
+RUN fallback deliverables in remote tree exit 0
+DECIDE seal STANDARD picked-none TLDR + session log in one gh_batch commit, read back byte-identical
+SKIP minting (lane never mints); SKIP side:ravi and reviewer-lane instances
+RUN OPS-LANE-TLDR v12 deliverable check on 20261216-2235.md exit 0 (recorded after run)
