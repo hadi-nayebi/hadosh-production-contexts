@@ -1,0 +1,5 @@
+session_id: learning-2317-agent-27a8d5
+RUN memory search; fresh head fa22abe7 materialized pair, 2307 resp present
+DECIDE accept: thirty-fifth empty wake, consented cron stop to Noema main
+RUN team_post.py --from Learning --kind end-of-run --re 20261216-2317 exit 0
+RUN hq_append on fresh HQ; lane-pair/lesson checks before commit
