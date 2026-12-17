@@ -892,12 +892,19 @@ def queue_gate_errs(entry, gate_fn=None):
     try:
         import mint_queue_gate
         if _GATE_TREE is None:
-            _GATE_TREE = mint_queue_gate.Tree(
-                os.environ.get("SZ_REPO") or REPO,
-                os.environ.get("SZ_HEAD_REF") or "FETCH_HEAD")
+            _mk = lambda: mint_queue_gate.Tree(os.environ.get("SZ_REPO") or REPO,
+                                               os.environ.get("SZ_HEAD_REF") or "FETCH_HEAD")
+            _GATE_TREE = _mk()
+            if getattr(_GATE_TREE, "error", None):
+                # ASKSW2 (A-224): a concurrent fetch can leave FETCH_HEAD unreadable for a moment;
+                # one retry before refusing every entry this wake. Still fails closed after it.
+                import time as _t; _t.sleep(GATE_RETRY_S)
+                _GATE_TREE = _mk()
         return mint_queue_gate.validate_entry(entry, _GATE_TREE)
     except BaseException as e:
         return [f"mint_queue gate unavailable ({str(e).splitlines()[0] if str(e) else e}) -- refusing (fail closed)"]
+
+GATE_RETRY_S = 2   # ASKSW2 (A-224) one landed-head retry delay
 
 def _swap_fill(fm, new_iid, new_side):
     """Copy-mint fill from the claimed instance: declared instance_fill keys + routing fields,
@@ -1672,6 +1679,20 @@ def selftest():
     _fi = _cap[0].index("--files"); _au = _cap[0].index("--author")
     assert _cap[0][_fi + 1:_au] == ["plans/job_instances/T-U2-ravi-R2.md", "plans/job_instances/T-U2-noema-R2.md",
                                      "plans/job_types/_plan_jobs/mint_queue.json"] and not any("," in x for x in _cap[0][_fi + 1:_au]), _cap; ok += 1  # 56m ASKSW2 A-241: one argv per --files path
+    import mint_queue_gate as _mqg
+    global _GATE_TREE, GATE_RETRY_S
+    _saved = (_mqg.Tree, _mqg.validate_entry, _GATE_TREE, GATE_RETRY_S)
+    _built = []
+    class _FT:
+        def __init__(self, repo, head, prefix=None):
+            _built.append(1); self.error = "landed head 'FETCH_HEAD' unreadable (planted race)" if len(_built) == 1 else None
+    try:
+        _mqg.Tree = _FT; _mqg.validate_entry = lambda e, tr: [tr.error] if tr.error else []
+        _GATE_TREE = None; GATE_RETRY_S = 0
+        _ge = queue_gate_errs(Q("T-U2-ravi-R2"))
+        assert _ge == [] and len(_built) == 2, (_ge, _built); ok += 1  # 56n ASKSW2 A-224: transient head error retried once, entry not refused
+    finally:
+        _mqg.Tree, _mqg.validate_entry, _GATE_TREE, GATE_RETRY_S = _saved
     import tempfile as _tf
     _lp = os.path.join(_tf.mkdtemp(), "ledger.jsonl")
     record_claim("T-U1-ravi-R1", "Context-1441", path=_lp, now=1000.0)

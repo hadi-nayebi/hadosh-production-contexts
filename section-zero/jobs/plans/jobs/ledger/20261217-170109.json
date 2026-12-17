@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "TLDR-1620b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1620 resp + FRESH U9 R13 DONE fallback",
+  "enqueued_at": 1797542748.6503837
+ },
+ {
+  "job_id": "TLDR-P1627",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1627 PDF-PANEL-IMAGE-U11S2P4-ravi-REG5 plate sealed",
+  "enqueued_at": 1797543222.5555353
+ },
+ {
+  "job_id": "ASKSW2-1702b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "hq/_workclaims/lane-wake.lock"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "lane_wake mint_queue gate: one retry when the landed head is transiently unreadable (concurrent fetch) instead of refusing every entry this wake, still fail-closed after (A-224); selftest 241/241, planted 56n fails on old code",
+  "enqueued_at": 1797544819.795403
+ },
+ {
+  "job_id": "TLDR-1650a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1997.lock",
+   "hq/inbox_ravi/_alloc/r-2005.lock",
+   "hq/inbox_ravi/r-2005.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1650 share b92a660a r-1997, answer n-2627 r-2005, hourly rates",
+  "enqueued_at": 1797544847.5252004
+ },
+ {
+  "job_id": "TLDR-1658",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1656-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1656-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1656 accept",
+  "enqueued_at": 1797544850.4349277
+ }
+]
