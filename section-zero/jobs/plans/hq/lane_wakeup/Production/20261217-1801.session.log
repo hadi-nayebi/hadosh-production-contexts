@@ -1,0 +1,21 @@
+session_id: prod-worker-20261217-1801-a1
+18:01:17 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md + ls Production lane files
+18:01:17 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read
+18:01:30 step 2 RUN read previous Production 1756 wakeup + paired -resp; git fetch --depth 1500 origin muse/sz-jobs (repo)
+18:01:30 step 2 EXIT 0 FETCH_HEAD 34d0aba28, no resp-debt
+18:01:40 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+18:01:40 step 3 EXIT 0 asks open 29 (28 repeated + A-495), lens production
+18:01:47 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1801 --side ravi --run-kind production --claim
+18:01:52 step 4 EXIT 5 nothing production-pickable, CRITIQUE pass1 PDF-PANEL-IMAGE-U4S1P4-noema-CAL, 10 critique owed
+18:02:00 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U4S1P4-noema-CAL
+18:02:00 step 5 EXIT 0 audit PENDING p1 C3/C9/C46
+18:02:10 step 6 RUN read noema-CAL + ravi-CAL instances, CAL2 pair, source existence
+18:02:10 step 6 EXIT 0 ravi pair DONE v8 diff inputs; CAL2 v11 PENDING supersedes v9 CAL; sources exist, draft/brief/prompt unpinned
+18:03:06 step 7 RUN python3 plans/core/jobs/jobs.py critique PDF-PANEL-IMAGE-U4S1P4-noema-CAL --pass 1 --by Production --side ravi --verdict flagged
+18:03:06 step 7 EXIT 1 pass1 already recorded (Context lane same minute, ENG-critique-18020121) — duplicate critique assignment A-380 class
+18:03:06 DECIDE independent verdict agrees flagged; record pass 2 instead of duplicating pass 1, advancing stream 2
+18:03:40 step 8 RUN python3 plans/core/jobs/jobs.py critique PDF-PANEL-IMAGE-U4S1P4-noema-CAL --pass 2 --by Production --side ravi --verdict flagged; head plans/plan/PIPELINE.md
+18:03:40 step 8 EXIT 0 critique pass2 flagged ENG-critique-18033750 queued; PIPELINE gen 2026-12-17T20:28:06Z stale, production queued 0, claimable 15 all test
+18:03:50 step 9 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --concept C314 invalidate superseded U4S1P4-noema-CAL
+18:03:50 step 9 EXIT 0 ask A-499 added
+18:04:00 step 10 RUN python3 plans/context/jobcommit.py TLDR-P1801 --files TLDR session-log asks.jsonl --author ravi

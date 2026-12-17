@@ -2353,3 +2353,43 @@ Wall clock 546.0 min · main active 259.8 min · 400 turns.
 Spiral 4.7 min; top: Audio gate / ear checks / live audio 3.3 min, Unit PDFs (Unit 6/7 panels, arrows) 1.4 min, Noema channel (Drive/git/email/approval cards) 1.2 min.
 Biggest sinks: CATALOG · delivery: sz-tldr-5min 80.5 min; FILM · Audio gate / ear checks / live audio 27.2 min; FILM · Unit PDFs (Unit 6/7 panels, arrows) 24.9 min.
 Worker minutes (parallel, not main time): none.
+
+### Last hour (manifesto 2026-12-17 18:03) — 2026-12-17 17:03 – 18:03 EST
+
+Wall clock 60.0 min · main active 18.0 min · 62 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 3.8 | 6.4 | 21.2 |
+| FILM | 2.2 | 3.7 | 12.2 |
+| SYSTEM | 1.6 | 2.7 | 9.0 |
+| SUPERVISE | 0.9 | 1.5 | 4.9 |
+| COMMS-PLUMBING | 0.0 | 0.0 | 0.0 |
+| REPORTING | 9.5 | 15.9 | 52.8 |
+| SIDE-QUEST | 0.0 | 0.0 | 0.0 |
+| SPIRAL | 0.0 | 0.0 | 0.0 |
+| IDLE | 42.0 | 69.9 | — |
+
+Spiral 0.0 min; top: none.
+Biggest sinks: REPORTING · (none) 4.0 min; CATALOG · delivery: sz-tldr-5min 3.8 min; REPORTING · delivery: sz-dashboard-30min 2.9 min.
+Worker minutes (parallel, not main time): none.
+
+### Day (manifesto 2026-12-17 18:03) — 2026-12-17 08:00 – 18:03 EST
+
+Wall clock 603.0 min · main active 301.2 min · 495 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 85.8 | 14.2 | 28.5 |
+| FILM | 58.8 | 9.8 | 19.5 |
+| SYSTEM | 4.7 | 0.8 | 1.6 |
+| SUPERVISE | 23.5 | 3.9 | 7.8 |
+| COMMS-PLUMBING | 10.4 | 1.7 | 3.4 |
+| REPORTING | 82.2 | 13.6 | 27.3 |
+| SIDE-QUEST | 29.6 | 4.9 | 9.8 |
+| SPIRAL | 6.2 | 1.0 | 2.1 |
+| IDLE | 301.8 | 50.0 | — |
+
+Spiral 6.2 min; top: Audio gate / ear checks / live audio 4.8 min, Unit PDFs (Unit 6/7 panels, arrows) 1.4 min, Noema channel (Drive/git/email/approval cards) 1.2 min.
+Biggest sinks: CATALOG · delivery: sz-tldr-5min 85.8 min; FILM · Audio gate / ear checks / live audio 34.4 min; REPORTING · delivery: sz-noema-liaison 26.4 min.
+Worker minutes (parallel, not main time): none.

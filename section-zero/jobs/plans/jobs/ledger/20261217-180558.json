@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "TLDR-P1801",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-1801.md",
+   "hq/lane_wakeup/Production/20261217-1801.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1801 critique PDF-PANEL-IMAGE-U4S1P4-noema-CAL pass2 flagged",
+  "enqueued_at": 1797548690.0552623
+ },
+ {
+  "job_id": "SWEEP-1805",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
