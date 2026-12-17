@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S3-ravi-REG7
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round 7 (graduated PDF-SEG-CONTEXT re-tested; test, no star, accept_output false, FAIL reopens type). Input: unit-09 S3 from DONE PDF-SEGMENT-U9-ravi-R6 (the segmentation ASSEMBLE
   U9 REG5 consumed), a mid-unit segment of a unit never used in SEG-CONTEXT regression (earlier U7S1, U10S1, U12S2, U12S4, U14S2). Objective: continuity carry-in from S2; compare against PDF-SEG-CONTEXT-U9S3-ravi-PROD.
@@ -103,8 +103,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1451
+claimed_at: '2026-12-17T19:53:14+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -150,9 +150,12 @@ critique:
 history:
 - 2026-12-17T18:03:55+00:00 PLANNED->PENDING minted
 - 2026-12-17T19:41:54+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T19:53:14+00:00 CLAIMABLE->CLAIMED by Context-1451
 maker_run: ''
 transcript_sha: 42e208e4dfe4cb3d7ae4aa3781bd279801fdae14d55d09937664f2fc4a7d07e1
-kill_at: ''
+kill_at: '2026-12-17T20:13:14+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
