@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R13
 type_version: 15
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R13 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered TestB wakeup report (picked-none shape: lane_wake exit 4, nothing claimable, mint-on-empty refused by backlog
   freeze; two actions; never responded, no -resp beside it, worker session log present) (report plans/hq/lane_wakeup/TestB/20261217-0713.md, written by the TestB lane wakeup cron, no producing instance);
@@ -111,8 +111,8 @@ claimed_at: '2026-12-17T22:35:40+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T22:40:20+00:00'
+own_minutes: 4.7
 attempts: 0
 side: ravi
 run_kind: test
@@ -149,7 +149,10 @@ history:
 - 2026-12-17T21:42:28+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:05:25+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1701
 - 2026-12-17T22:35:40+00:00 CLAIMABLE->CLAIMED by TestB-1734
+- 2026-12-17T22:40:20+00:00 CLAIMED->RUNNING
+- 2026-12-17T22:40:20+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-ravi-R13-resp.md
 kill_at: '2026-12-17T22:55:40+00:00'
+seal_output: plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-ravi-R13-resp.md
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

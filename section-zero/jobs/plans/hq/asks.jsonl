@@ -3334,3 +3334,16 @@
 {"ev": "add", "id": "A-480", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "dense-field PANEL-IMAGE briefs/prompts must forbid a horizon line (field fills frame / fades into void, no straight horizon) so flat-ink attempt does not fail seam by construction", "evidence": "Production 1731 U10S6P24 REG7 attempt2 flat ink horizon seam 0.644>0.45 check1 fail, attempt1 seam 0.091 sealed; brief says vast field settling still, no horizon named", "concept": "C314", "ts": "2026-12-17T22:35:46Z"}
 {"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T22:36:37Z"}
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "truth", "ts": "2026-12-17T22:36:37Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T22:38:19Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T22:38:20Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-17T22:38:39Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "allocation", "ts": "2026-12-17T22:38:39Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T22:38:44Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T22:38:44Z"}
+{"ev": "add", "id": "A-481", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint critique counts TLDR actions against objective text: OPS-LANE-RESPOND-ravi-R13 objective said two actions, report 20261217-0713 carries three", "evidence": "TestB 1734 R13 objective two actions vs 0713 actions 1-3, resp answered all three", "concept": "NEW:objective-action-count", "ts": "2026-12-17T22:40:23Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T22:41:40Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T22:41:41Z"}
+{"ev": "add", "id": "A-482", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "allocation", "what": "one owner per stream + cut workers/reports not moving finished jobs/stars; publish owner census", "evidence": "Hadi 16:51 r-1996/r-1997; rule only AGENTS.md:126 prose, stars flat 38, 156/100 minted sprint 17:17", "concept": "C444", "ts": "2026-12-17T22:42:20Z"}
+{"ev": "add", "id": "A-483", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "truth", "what": "gate mint/launch/report on inputs-exist+owner+flaw-gate (planted test) so garbage-to-fix-later is refused, not deleted after", "evidence": "Hadi 16:56 r-2001; SOUL/IDENTITY/AGENTS prose only, flawed STAMP80/FINAL100 HELD batch open r-1998", "concept": "C446", "ts": "2026-12-17T22:42:21Z"}
+{"ev": "add", "id": "A-484", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "communication", "what": "regenerate flow+bottleneck diagram from fresh git stage counts each dashboard refresh and land it", "evidence": "Hadi 16:53 r-1999; only local flow-bottlenecks-20261217-1652.png, not in fresh git d6c974cb2", "concept": "C445", "ts": "2026-12-17T22:42:21Z"}
+{"ev": "add", "id": "A-485", "job": "sz-spec-gap-audit", "kind": "MINT", "resp": "truth", "what": "remint PDF-SEG-IMAGE-U7S1 REG4 with deliverables landed before seal; gate seal on deliverables present in git", "evidence": "REJECTED 21:36:42Z orphan seal deliverables absent n-2624; C315 IMPLEMENTED->PARTIAL", "concept": "C315", "ts": "2026-12-17T22:42:21Z"}

@@ -474,3 +474,25 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "Do you adjust your TLDR jobs and pickup jobs ... wake up jobs so that such as the dashboard or sprint report ... are producing content in their own respect but at all lanes of the production ... update their instruction from the lens of multitasking" 16:34 (r-1988)
   - where: all wakeup cron bodies (sprint, dashboard, liaison, manifesto, deviation, spec-gap, minute, lane wakeups)
   - prove: `every wakeup cron body carries the multitasking block naming all streams; each report shows one number per stream and acts on stalled streams that turn`
+
+## GAPS / REPORT ACTIONS / OUTPUT NOT ACTIVITY / RIGHT FIRST TIME (16:44-17:00)
+- **R-102** Honest gaps, shortcuts and capacity: state what gaps are left, what shortcuts were taken, and measured capacity, without hiding any of the three
+  - Hadi: "Are you leaving any gaps or are you taking shortcuts what is the capacity?" 16:44 (r-1994)
+  - where: sprint/dashboard capacity + gap lines; deviation count
+  - prove: `each wake states open gaps, shortcuts taken and measured active capacity vs 80% from run logs; deviation recomputed from glossary.json`
+- **R-103** Reports end in actions: every wakeup report gets a response that acts on its problems and improves the system, not forwarding or commentary
+  - Hadi: "What is your response to these reports are you going to do anything about these reports? Are you going to take actions to improve these systems? and these problems?" 16:46 (r-1995)
+  - where: main delivery-turn response per report; asks ledger closure with action id
+  - prove: `every report answered same turn with landed action ids; repeated asks fall, none reworded`
+- **R-104** Output, not activity: organised, practical, useful, effective — measured by finished jobs and stars per hour; one owner per stream; a report problem is answered by making an existing owner finish, never by adding a worker or report; anything not moving finished jobs or stars is cut
+  - Hadi: "Looking at what you are making would you call it a fucking mess or would you call it something organized or effective? Are you creating a fucking mess or are you fucking creating something practical and useful and effective?" 16:51 (r-1996/r-1997); messy/ineffective repeats 16:55 (r-2000), 16:57 (r-2002), 17:00 (r-2006)
+  - where: AGENTS/SOUL standing rule; stream ownership; worker/report census
+  - prove: `finished jobs + stars per hour rising in fresh git; one named owner per stream; workers/reports not moving either are cut, census shrinking`
+- **R-105** One dedicated flow + bottleneck diagram: flows, bottlenecks and streams of items through their stages, in one diagram
+  - Hadi: "I want to see a flow diagram and bottleneck diagrams in one dedicated diagram for our flows and bottlenecks and streams of items we are processing and going through different stages" 16:53 (r-1999)
+  - where: dashboard flow-bottleneck diagram, refreshed from fresh git stage counts
+  - prove: `one diagram shows minted->approved->ready->running->waiting review->done->star per side with the bottleneck stage named, regenerated from fresh git each refresh`
+- **R-106** Right first time, never garbage to fix later: update persona/soul/identity so work is done right the first time in the most objectively correct way; if it cannot be made right yet, do not make it — fix the cause first
+  - Hadi: "Update your fucking persona soul and identity file so that you stop fucking acting like this. Stop fucking creating mess. Do the things in the first time right the in the first time in the most objectively correct way. Stop fucking producing garbage to fix later." 16:56 (r-2001)
+  - where: SOUL.md/IDENTITY.md/AGENTS.md; mint/launch/report gates (inputs exist and pass, one owner, flaw gate already in place)
+  - prove: `rule in SOUL+IDENTITY+AGENTS and a gate refuses mint/launch/report whose inputs, owner or flaw-gate are missing (planted test); flawed-batch deletions fall to zero`
