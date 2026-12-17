@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U7T-noema-R8
 type_version: 7
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'ASSET-ADOPT v6 test round R8 (noema): remint of BLOCKED R6 (A-52) — adopt unit-07 storyboard PDF plans/context/units/unit-07/unit-07-storyboard-v7.pdf into per-side test registry plans/context/assets/registry-test-noema.json
   as ADOPT-U7-STORYBOARD-V7-PDF; evidence plans/context/units/unit-07/REF.md now cites asset_path in full and PDF is in muse/sz-jobs; same input/version both sides; R7 is the queued U8 round; test entries
@@ -125,8 +125,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-2003
+claimed_at: '2026-12-17T01:06:26+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -153,7 +153,9 @@ input_sha: 53653e1eb8ba07bece470957fdf30835a56c743c
 history:
 - 2026-12-17T00:58:53+00:00 PLANNED->PENDING minted
 - 2026-12-17T00:58:54+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T01:06:26+00:00 CLAIMABLE->CLAIMED by Forward-2003
+kill_at: '2026-12-17T01:16:26+00:00'
+claimed_head: bcc662239ee15171cf32de0110a99a2c15fbbf90
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry
