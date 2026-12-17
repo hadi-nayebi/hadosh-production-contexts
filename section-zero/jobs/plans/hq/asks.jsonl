@@ -2594,3 +2594,4 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T16:41:30Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T16:41:30Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T16:41:30Z"}
+{"ev": "add", "id": "A-364", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side CLAIMED/SUBMITTED path outside jobs.py claim()/seal(); name any plain-state lane use", "evidence": "LIFECYCLE_GAPS row 24; census 746 instances marks by convention; GAPS-1136 gate selftest 408/408", "concept": "C116", "ts": "2026-12-17T16:41:35Z"}
