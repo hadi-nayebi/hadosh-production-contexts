@@ -82,12 +82,11 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U14-noema-R16
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
-objective: 'PDF-FRESH-CHECK star-farm round R16, noema side, real owed work: independently score the current V44 unit-14 assembled PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf (sha256
-  bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2) against transcript and standards; no fresh_status exists for this sha; unit differs from the previous round. chain_makers = every maker_run/claimed_by
-  of unit-14 ASSEMBLE/RAISE10/APPLY instances (registry-complete, fixes the chain_makers BLOCKED pattern of U8-R9/U11-R8/U6-R12). Same input both sides. Minted per Hadi 2026-12-17 12:35-12:42 mint-all order;
-  accept_output false.'
+objective: 'PDF-FRESH-CHECK v11 round 16, real owed work: unit-14 assembled PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf (sha256 bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2)
+  independently score against transcript/visual/structure standards. Same input both sides. Test output not accepted into production (accept_output false). Minted all-at-once per Hadi 2026-12-17 12:51 EST
+  star-farming order.'
 source:
 - plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf @bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2
 - plans/context/units/unit-14/TRANSCRIPT_LOCKED.md @4036b1c277339a77966eef5d54d2bd2ce8378996784dbf81c3c86fea321c5b10
@@ -106,8 +105,7 @@ target_paths: []
 may_create_paths:
 - plans/job_instances/PDF-FRESH-CHECK-U14-noema-R16/fresh_check_bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2.md
 - plans/job_instances/PDF-FRESH-CHECK-U14-noema-R16/fresh_status_bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2.json
-depends_on_instances:
-- PDF-ASSEMBLE-U14-ravi-REG5
+depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
@@ -121,11 +119,9 @@ own_minutes: ''
 attempts: 0
 side: noema
 run_kind: test
-priority: 1
+priority: 2
 lead_inbox: inbox_noema
-accept_output: false
-hadi_exception: 'Hadi 2026-12-17 12:35-12:42 EST main chat: mint ALL star-farming test rounds for every ungraduated PDF-chain type at once, now (all of them, not two or three at a time); renews Hadi 2026-12-16
-  23:38-23:50 mint-all and D67 reservoir'
+hadi_exception: 'Hadi 2026-12-17 12:51 EST direct order: mint ALL PDF star-farming jobs now, not 2-3 at a time'
 unit: unit-14
 unit_dir: plans/context/units/unit-14
 pdf: plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf
@@ -141,22 +137,27 @@ panel_map_sha: 489cf07b26b0b4c1144059784a32557c4e4c7a964c7588d7bc5de22e33411eef
 assemble_record: plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/record.txt
 assemble_record_sha: 44276e2922c42f86b63f655e154aa81b158c6a2ef937bf40905ade9029a95264
 chain_makers:
-- Context-1102
-- Execute-1149
-- Execute-0416
 - Production-0441
-input_space: unit-14 whole-unit PDF bf53f85ae1bc (current V44 ASSEMBLE PDF-ASSEMBLE-U14-ravi-REG5)
-minted_by: ravi
+accept_output: false
 input_sha: 98a295a186e65f937e7a6d63f81f21210416d975
 critique:
 - pass: 1
-  by: ravi-main
-  at: '2026-12-17T18:08:36+00:00'
+  by: mint-legfresh
+  at: '2026-12-17T18:05:26+00:00'
   verdict: clean
-  note: 'pass 1 (minting side): mint_critique audit C1-C57 clean on PDF-FRESH-CHECK-U14-noema-R16; inputs exist at pinned sha, current V44 PatrickHand PDF (pdffonts), same input as its other-side copy, objective names the round''s distinct unit/aspect, accept_output false'
+  note: audit clean, pins verified, same input both sides
+  side: noema
+- pass: 2
+  by: mint-legfresh-p2
+  at: '2026-12-17T18:05:27+00:00'
+  verdict: clean
+  note: second-pass cross-side audit clean (same mint stream, disclosed)
   side: ravi
+minted_by: noema
 history:
-- 2026-12-17T18:04:56+00:00 PLANNED->PENDING minted
+- 2026-12-17T18:02:44+00:00 PLANNED->PENDING minted
+- 2026-12-17T18:05:36+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

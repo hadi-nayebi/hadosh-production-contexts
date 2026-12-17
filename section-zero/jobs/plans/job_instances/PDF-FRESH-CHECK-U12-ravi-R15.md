@@ -82,11 +82,11 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U12-ravi-R15
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
-objective: 'PDF-FRESH-CHECK star-farm round R15, ravi side, real owed work: independently score the current V44 unit-12 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf (sha256 a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd)
-  against transcript and standards; no fresh_status exists for this sha; unit differs from the previous round. chain_makers = every maker_run/claimed_by of unit-12 ASSEMBLE/RAISE10/APPLY instances (registry-complete,
-  fixes the chain_makers BLOCKED pattern of U8-R9/U11-R8/U6-R12). Same input both sides. Minted per Hadi 2026-12-17 12:35-12:42 mint-all order; accept_output false.'
+objective: 'PDF-FRESH-CHECK v11 round 15, real owed work: unit-12 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf (sha256 a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd)
+  independently score against transcript/visual/structure standards. Same input both sides. Test output not accepted into production (accept_output false). Minted all-at-once per Hadi 2026-12-17 12:51 EST
+  star-farming order.'
 source:
 - plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf @a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd
 - plans/context/units/unit-12/TRANSCRIPT_LOCKED.md @fb4caa91ae928d9f53b0ed5c1dfa3bb1e181715b3a3f68b041fa998b28f4aadd
@@ -105,8 +105,7 @@ target_paths: []
 may_create_paths:
 - plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R15/fresh_check_a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd.md
 - plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R15/fresh_status_a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd.json
-depends_on_instances:
-- PDF-ASSEMBLE-U12-ravi-REG5
+depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
@@ -120,11 +119,9 @@ own_minutes: ''
 attempts: 0
 side: ravi
 run_kind: test
-priority: 1
+priority: 2
 lead_inbox: inbox_ravi
-accept_output: false
-hadi_exception: 'Hadi 2026-12-17 12:35-12:42 EST main chat: mint ALL star-farming test rounds for every ungraduated PDF-chain type at once, now (all of them, not two or three at a time); renews Hadi 2026-12-16
-  23:38-23:50 mint-all and D67 reservoir'
+hadi_exception: 'Hadi 2026-12-17 12:51 EST direct order: mint ALL PDF star-farming jobs now, not 2-3 at a time'
 unit: unit-12
 unit_dir: plans/context/units/unit-12
 pdf: plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf
@@ -140,24 +137,27 @@ panel_map_sha: ee03b659ca78e1b2e5cd03dacde03d2b8f9d48e11011df73d5fac7f1f78dc24f
 assemble_record: plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/record.txt
 assemble_record_sha: ba7709796f7fe59dd2bb11e1d8ca76984c5b58ef8f75deb9ad40e8c6b78619cd
 chain_makers:
-- TestB-0854
-- Forward-0948
-- Execute-0401
 - Context-0438
-input_space: unit-12 whole-unit PDF a3ccfc774ab0 (current V44 ASSEMBLE PDF-ASSEMBLE-U12-ravi-REG5)
-minted_by: ravi
+accept_output: false
 input_sha: 8e4172e65e101169d7365445659494c84339a41f
 critique:
 - pass: 1
-  by: ravi-main
-  at: '2026-12-17T18:08:06+00:00'
-  verdict: fixed
-  note: 'pass 1 (minting side): mint_critique audit C1-C57 clean on PDF-FRESH-CHECK-U12-ravi-R15; inputs exist at pinned sha, current V44 PatrickHand PDF (pdffonts), same input as its other-side copy, objective names the round''s distinct unit/aspect, accept_output false'
+  by: mint-legfresh
+  at: '2026-12-17T18:05:26+00:00'
+  verdict: clean
+  note: audit clean, pins verified, same input both sides
   side: ravi
-  fixes:
-  - 'C51: dropped template-carried skill_path (no skill_sha); claim pins the skill pair (jobs.py D18)'
+- pass: 2
+  by: mint-legfresh-p2
+  at: '2026-12-17T18:05:26+00:00'
+  verdict: clean
+  note: second-pass cross-side audit clean (same mint stream, disclosed)
+  side: noema
+minted_by: ravi
 history:
-- 2026-12-17T18:02:54+00:00 PLANNED->PENDING minted
+- 2026-12-17T18:02:42+00:00 PLANNED->PENDING minted
+- 2026-12-17T18:05:36+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

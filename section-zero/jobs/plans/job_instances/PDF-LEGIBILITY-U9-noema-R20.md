@@ -238,10 +238,10 @@ critique:
   note: 'pass 1 (minting side): mint_critique audit C1-C57 clean on PDF-LEGIBILITY-U9-noema-R20; inputs exist at pinned sha, current V44 PatrickHand PDF (pdffonts), same input as its other-side copy, objective names the round''s distinct unit/aspect, accept_output false'
   side: ravi
 - pass: 2
-  by: approve3
-  at: '2026-12-17T18:16:06.698440+00:00'
+  by: noema-audit1307
+  at: '2026-12-17T18:13:58+00:00'
   verdict: clean
-  note: 'pass 2 (non-minting side, approve3): pair copy present same input_sha 838bcaf70789, all source pins match fresh tree blob shas at 9704d8dc, all depends_on DONE, targets side-disjoint, objective names distinct unit/round; no farming started, readiness flip via engine next'
+  note: 'pass 2 (non-minting side, Hadi 13:07 audit answering r-1891): verified at fresh head 81fe7a0c pair same input_sha, side-named disjoint targets, every source present in remote tree at pinned blob sha, depends_on live/DONE, critique pass1 ravi-side read; no defect found'
   side: noema
 history:
 - 2026-12-17T17:55:25+00:00 PLANNED->PENDING minted

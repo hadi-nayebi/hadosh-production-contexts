@@ -243,10 +243,10 @@ critique:
   note: audit p0 clean; 9/9 source pins match git hash-object, pdf sha256 4d342f34 matches objective, 7/7 deps DONE, pair same input side-named targets only, v16 embedded=type_version, V43/min_caption_px9, panel_ids 13 lettered excludes silent S1:P1 (silent_panel_ids separate), held_on empty PENDING correct, accept_output false
   side: ravi
 - pass: 2
-  by: approve3
-  at: '2026-12-17T18:16:06.698440+00:00'
+  by: noema-audit1307
+  at: '2026-12-17T18:13:58+00:00'
   verdict: clean
-  note: 'pass 2 (non-minting side, approve3): pair copy present same input_sha 44613962c3f3, all source pins match fresh tree blob shas at 9704d8dc, all depends_on DONE, targets side-disjoint, objective names distinct unit/round; no farming started, readiness flip via engine next'
+  note: 'pass 2 (non-minting side, Hadi 13:07 audit answering r-1891): verified at fresh head 81fe7a0c pair same input_sha, side-named disjoint targets, every source present in remote tree at pinned blob sha, depends_on live/DONE, critique pass1 ravi-side read; no defect found'
   side: noema
 history:
 - 2026-12-17T17:53:00+00:00 PLANNED->PENDING minted

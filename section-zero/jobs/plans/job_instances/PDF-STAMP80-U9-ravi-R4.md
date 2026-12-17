@@ -103,8 +103,7 @@ type_version: 11
 lifecycle: HELD
 held_on: 'HELD exact inputs: previous unit U8 stamped in story order; PDF-LEGIBILITY-U9-ravi-R20 DONE verdict pass fail_count 0 on sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38; PDF-FRESH-CHECK-U9-ravi-R13 DONE pass on same sha; pdfscore raw >=80 on same sha with score file plans/context/units/unit-09/pdf_score_6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38_PDF-STAMP80-U9-ravi-R4.md written from pdfscore raw; then lead presents packet for real Hadi stamp. Test copy side-named targets STAMPS_PDF-STAMP80-U9-ravi-R4.md; one real stamp seals the canonical copy, this test copy seals on its side-named row.'
 objective: 'Test round R4 PDF-STAMP80 v11 (accept_output false): stamp packet for unit-09 (next unit for approval in story order after unit-08) on plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG5/unit-09.pdf
-  sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38. Reservoir fill authored ahead under Hadi 2026-12-17 01:46 mint-all reservoir; HELD until ready_when met, re-pin at consumption
-  if the PDF is rebuilt.'
+  sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38. Reservoir fill authored ahead under Hadi 2026-12-17 01:46 mint-all reservoir; HELD until ready_when met on the pinned sha above.'
 source:
 - path: plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG5/unit-09.pdf
   sha: 532b15c817223a8fe9574a85af746f0e0f8e8d89
