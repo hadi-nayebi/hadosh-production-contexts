@@ -90,7 +90,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: UNIT-PDF-U7-noema-R3
 type_version: 10
-lifecycle: PENDING
+lifecycle: ESCALATED
 held_on: PDF-ASSEMBLE-U7-pool-PROD
 objective: 'UNIT-PDF v10 composite graduation round 3 (0/5), noema side, same input both sides: grow unit-07 storyboard PDF from locked transcript to Hadi 100; transcript lock predates catalog (TRANSCRIPT_LOCKED.md
   pinned at blob sha), neighbours: unit-06 assembled REG3, unit-08 assembled R5. depends_on names live/DONE representative child-chain instances for the graduated PDF chain; composite close still requires
@@ -128,7 +128,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T21:08:05+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -154,11 +154,19 @@ critique:
   side: noema
   verdict: clean
   note: 'remint from scratch after delete of flawed R2 pair A-433: side-named UNIT_PDF_STATUS target disjoint per copy, identical input_sha both sides, depends unchanged; pass2 owed ravi'
+- pass: 2
+  by: ravi-sprint-1610
+  at: '2026-12-17T21:14:01+00:00'
+  verdict: clean
+  note: 'pass2: identical input_sha both copies, side-named status targets disjoint, depends exact; held on PDF-ASSEMBLE-U7-pool-PROD is the stop, not approval'
+  side: ravi
 minted_by: noema
 history:
 - 2026-12-17T21:06:30.706800+00:00 PLANNED->PENDING reminted R3 after R2 delete A-433
-held_count: 0
-chain_strikes: 0
+- 2026-12-17T21:08:05+00:00 PENDING->HELD waiting PDF-ASSEMBLE-U7-pool-PROD
+- '2026-12-17T21:10:40+00:00 HELD->ESCALATED producer held twice: PDF-ASSEMBLE-U7-pool-PROD'
+held_count: 1
+chain_strikes: 2
 ---
 
 # UNIT-PDF — Grow one unit's storyboard PDF from locked transcript to Hadi's 100

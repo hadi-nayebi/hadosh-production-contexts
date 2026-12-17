@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "ENG-critique-16140069",
+  "author": "ravi",
+  "files": [
+   "job_instances/UNIT-PDF-U7-ravi-R3.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: UNIT-PDF-U7-ravi-R3",
+  "enqueued_at": 1797542041.4410703
+ },
+ {
+  "job_id": "ENG-critique-16140103",
+  "author": "noema",
+  "files": [
+   "job_instances/UNIT-PDF-U7-noema-R3.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: UNIT-PDF-U7-noema-R3",
+  "enqueued_at": 1797542042.7527692
+ },
+ {
+  "job_id": "W4-DEMAND-1614",
+  "author": "ravi",
+  "files": [
+   "core/jobs/demand_stat.py",
+   "core/jobs/mint_critique.py"
+  ],
+  "deletes": [],
+  "lines_added": 85,
+  "lines_removed": 24,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "demand_stat ready=pickable_state exactly (critique_ok, held_on/claimed_by, bad-font subset) + W4 plants; mint_critique late pass1 owed",
+  "enqueued_at": 1797542047.6524343
+ },
+ {
+  "job_id": "SWEEP-1615",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-1612__context__1612.md",
+   "hq/team_ravi/testb-20261217-1613__testb__1613.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

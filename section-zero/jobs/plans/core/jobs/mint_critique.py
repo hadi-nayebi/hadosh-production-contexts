@@ -205,9 +205,17 @@ def critique_needed(fm):
         return 0
     ps = passes(fm)
     try:
-        return (max([int(p["pass"]) for p in ps]) + 1) if ps else 1
+        nums = [int(p["pass"]) for p in ps]
     except (TypeError, ValueError):
         return 1  # C48: unparseable pass mark; owed restarts at pass 1, never crash
+    if 1 not in nums:
+        # W4 backlog (LEGIBILITY CAL9 x5): minted with no pass 1, other side
+        # recorded pass 2/3, gate requires pass 1 but may_record refused it
+        # as "already recorded" -- permanently unpickable. The minting-side
+        # pass 1 is still owed and recordable late; independence rests on
+        # the non-minting pass already on file.
+        return 1
+    return max(nums) + 1
 
 def _side_of(x):
     x = str(x or "").strip().lower()
@@ -232,6 +240,12 @@ def may_record(fm, n, by, by_side=""):
         return False, f"pass {n} refused: pass {owed} is owed first"
     if not str(by or "").strip():
         return False, f"pass {n} refused: critic (by) is empty"
+    if n == 1 and passes(fm):
+        # late pass 1 (see critique_needed): minting side only, shown by side
+        side = _side_of(by_side) or _side_of(by)
+        ms = minting_side(fm)
+        if ms and side != ms:
+            return False, f"pass 1 refused: late pass 1 is the minting side's ({ms}), critic side {side or 'unknown'}"
     if n >= 2:
         side = _side_of(by_side) or _side_of(by)
         ms = minting_side(fm)
@@ -1599,10 +1613,12 @@ def audit(iid, fm, cache, tv):
                          ("panel_map", "panel_map_sha"),
                          ("assemble_record", "assemble_record_sha"),
                          ("pdf", "sha"), ("pdf_file", "pdf_sha256")):
-            if _pk == "pdf_file" and fm.get("type_id") == "PDF-APPLY" and \
+            if _pk == "pdf_file" and \
                     str(fm.get("pdf_file") or "").strip() in [str(x).strip() for x in fm.get("target_files") or []] and \
                     _sk not in fm:
-                continue   # STAMPFIX-1400: APPLY's pdf_file is its OUTPUT (in target_files), not an input; before_file is the input
+                continue   # STAMPFIX-1400: APPLY's pdf_file is its OUTPUT (in target_files), not an input; before_file is the input.
+                           # REG6V15 (2026-12-17 16:20): same for every producer type -- PDF-ASSEMBLE pdf_file is the PDF it seals
+                           # (in target_files), its sha cannot exist at mint; an input pdf_file (not in target_files) still needs the pin.
             if _pk in fm or _sk in fm:
                 _pp, _pin = fm.get(_pk), fm.get(_sk)
                 _form = PIN_FORMS_OF(fm.get("type_id"), _pk, _sk)   # GATE4-1415 r-1908: the form the type check compares
@@ -1854,6 +1870,11 @@ def selftest():
     chk("C54 APPLY output pdf_file no sha = clean (STAMPFIX)", not any(c == "C54" for c, *_ in a))
     a = audit("P-ravi-R2", dict(_apo, target_files=[]), cache5, tv)
     chk("C54 APPLY input pdf_file no sha still flagged (STAMPFIX)", any(c == "C54" for c, *_ in a))
+    _aso = dict(_apo, type_id="PDF-ASSEMBLE")
+    a = audit("P-ravi-R2", _aso, cache5, tv)
+    chk("C54 ASSEMBLE output pdf_file no sha = clean (REG6V15)", not any(c == "C54" for c, *_ in a))
+    a = audit("P-ravi-R2", dict(_aso, target_files=[]), cache5, tv)
+    chk("C54 ASSEMBLE input pdf_file no sha still flagged (REG6V15)", any(c == "C54" for c, *_ in a))
     # C13: canonical STAMPS.md shared by STAMP80 copies = clean; another shared target still flagged
     _cs = {"STC-ravi-R1": {"type_id": "PDF-STAMP80", "lifecycle": "HELD",
                            "target_files": ["plans/context/units/unit-09/STAMPS.md", "plans/context/units/unit-09/X.md"]}}
@@ -3288,6 +3309,19 @@ def selftest():
     chk("G4 may_record allows side label == recording lead", may_record(_mr, 2, "Context-9", "noema")[0])
     if _env0 is None: os.environ.pop("SZ_AUTHOR", None)
     else: os.environ["SZ_AUTHOR"] = _env0
+    # W4 plants: no pass 1 on file, non-minting pass 2/3 recorded (CAL9 shape)
+    _late = {"run_kind": "test", "minted_by": "ravi", "critique": [
+        {"pass": 2, "by": "approve-half", "side": "noema", "verdict": "flagged", "note": "n",
+         "at": "2026-12-17T18:44:18+00:00"},
+        {"pass": 3, "by": "noema-pipeline-x", "side": "noema", "verdict": "clean", "note": "n",
+         "at": "2026-12-17T20:27:53+00:00"}]}
+    chk("W4 missing pass1 owed first", critique_needed(_late) == 1 and not critique_ok(_late))
+    chk("W4 late pass1 minting side allowed", may_record(_late, 1, "ravi-W4", "ravi")[0])
+    chk("W4 late pass1 non-minting refused", not may_record(_late, 1, "noema-x", "noema")[0])
+    _late2 = dict(_late, critique=_late["critique"] + [
+        {"pass": 1, "by": "ravi-W4", "side": "ravi", "verdict": "clean", "note": "n",
+         "at": "2026-12-17T21:10:00+00:00"}])
+    chk("W4 late pass1 clean opens gate", critique_ok(_late2) and critique_needed(_late2) == 0)
     # font by bytes
     _pdfd = os.path.join(d, "fontplant"); os.makedirs(_pdfd, exist_ok=True)
     _pp = os.path.join(_pdfd, "u.pdf"); open(_pp, "wb").write(b"%PDF")

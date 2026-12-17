@@ -61,7 +61,8 @@ def parse(text):
         return None
     end = text.find("\n---", 3)
     fm = text[3:end] if end > 0 else text
-    d = {k: field(fm, k) for k in ("instance_id", "type_id", "side", "run_kind", "lifecycle")}
+    d = {k: field(fm, k) for k in ("instance_id", "type_id", "side", "run_kind", "lifecycle",
+                                   "held_on", "claimed_by")}
     passes = []
     for m in re.finditer(r"^- pass: *(\d+)\n((?:  .*\n?)+)", fm, re.M):
         blk = m.group(2)
@@ -69,11 +70,14 @@ def parse(text):
         ver = re.search(r"^  verdict: *(\S+)", blk, re.M)
         by = re.search(r"^  by: *(.+)$", blk, re.M)
         at = re.search(r"^  at: *(\S+)", blk, re.M)
+        note = re.search(r"^  note: *(\S.*)$", blk, re.M)
         passes.append({"pass": int(m.group(1)),
                        "side": side.group(1).strip("'\"") if side else "",
                        "verdict": ver.group(1).strip("'\"").lower() if ver else "",
                        "by": by.group(1).strip().strip("'\"") if by else "",
-                       "at": at.group(1).strip("'\"") if at else ""})
+                       "at": at.group(1).strip("'\"") if at else "",
+                       "note": note.group(1).strip() if note else "",
+                       "fixes": ["x"] if re.search(r"^  fixes:", blk, re.M) else None})
     d["passes"] = passes
     d["minted_by"] = field(fm, "minted_by").lower()
     d["input_sha"] = field(fm, "input_sha")
@@ -89,26 +93,25 @@ def parse(text):
 
 
 sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
-from mint_critique import self_pass_reason, font_violations   # GATE4-1415: one fake-pass rule, one V44 font rule
+from mint_critique import self_pass_reason, font_violations, critique_ok   # GATE4-1415 + W4: one fake-pass rule, one V44 font rule, one critique gate
 
 
 def approved(d):
-    """>=2 passes, a GENUINE pass >=2 by the non-minting side, newest counted verdict clean.
-    GATE4-1415: a pass from pass 1's stream (-p2), within 60 s of pass 1, or whose `by` names
-    one lead and its side label the other is a self-pass and is not the other side's approval
-    (Noema mint streams wrote '<stream>-p2 side: ravi' same second; approver3 note1/note2)."""
-    ps = sorted(d["passes"], key=lambda p: p["pass"])
-    if len(ps) < 2:
-        return False
-    ms = d.get("minted_by") or d["side"]
-    real = [p for i, p in enumerate(ps) if p["pass"] < 2 or not self_pass_reason(ps[:i], p)]
-    other = any(p["pass"] >= 2 and p["side"] and p["side"] != ms for p in real)
-    return other and real[-1]["verdict"] in OK_VERDICTS
+    """W4 reconcile (Hadi 16:06 capacity): approved == the picker's critique
+    gate (mint_critique.critique_ok, the rule lane_wake.pickable_state
+    applies) on the same marks, in file order. The old local rule sorted by
+    pass number and needed only ANY genuine other-side pass, so a round
+    with pass 2/3 recorded but no pass 1 (LEGIBILITY CAL9 shape) counted
+    ready while the picker refused it; empty notes / fixed-without-fixes /
+    a second minting-side pass >=2 also counted. One gate, both readers."""
+    return critique_ok({"run_kind": d.get("run_kind") or "test",
+                        "minted_by": d.get("minted_by") or d.get("side"),
+                        "critique": d["passes"]})
 
 
 def has_self_pass(d):
     """True when a pass >=2 is a GATE4 self-pass (same stream / <60 s / side mislabel)."""
-    ps = sorted(d["passes"], key=lambda p: p["pass"])
+    ps = d["passes"]
     return any(p["pass"] >= 2 and self_pass_reason(ps[:i], p) for i, p in enumerate(ps))
 
 
@@ -150,12 +153,18 @@ def count(insts, since, fonts_of=None):
         stage = ("claimable" if lc == "CLAIMABLE" else "running" if lc == "CLAIMED"
                  else "submitted" if lc in SUBM else "done" if lc == "DONE"
                  else "held" if lc in HELD else "pending")
+        if stage == "claimable" and (d.get("held_on") or d.get("claimed_by")):
+            # W4: pickable_state refuses held_on/claimed_by CLAIMABLE rows;
+            # counting them ready contradicted the picker the same way.
+            stage = "pending"
         if stage == "claimable" and fonts_of is not None:
-            # GATE4-1415: a round pinned to a non-V44 (non-PatrickHand) or unreadable PDF is not ready to pick
+            # GATE4-1415 audit subcount only: picker offers a bad-font round
+            # (mint gate should have refused it), so ready stays pickable-
+            # exact and bad_font names the subset to remint.
             for pp in d.get("pdfs") or []:
                 fl = fonts_of(pp)
                 if fl is None or font_violations(fl):
-                    stage = "bad_font"
+                    s["bad_font"] = s.get("bad_font", 0) + 1
                     break
         if stage == "claimable" and not ap:
             # DEMANDREADY: CLAIMABLE in the file is not pickable without a genuine
@@ -241,7 +250,7 @@ def line(sides, pairs, one_sided, stars, grad, led_age):
 
 def selftest():
     def mk(iid, side, lc, passes, minted="2026-12-17T18:00:00+00:00", rk="test", t="PDF-LEGIBILITY"):
-        crit = "".join("- pass: %d\n  by: %s\n  at: '2026-12-17T18:%02d:00+00:00'\n  verdict: %s\n  side: %s\n"
+        crit = "".join("- pass: %d\n  by: %s\n  at: '2026-12-17T18:%02d:00+00:00'\n  verdict: %s\n  side: %s\n  note: checked\n"
                        % (p[0], (p[3] if len(p) > 3 else "%s-crit%d" % (p[1], p[0])), (p[4] if len(p) > 4 else 10 * p[0]), p[2], p[1]) for p in passes)
         return ("---\ntype_id: %s\ninstance_id: %s\nlifecycle: %s\nside: %s\nrun_kind: %s\ncritique:\n%shistory:\n- %s PLANNED->PENDING minted\n---\n"
                 % (t, iid, lc, side, rk, crit, minted))
@@ -287,7 +296,7 @@ def selftest():
     fo = {"plans/job_instances/PDF-ASSEMBLE-U12-noema-R1/unit-12.pdf": ["Helvetica", "Helvetica-Bold"],
           "plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf": ["PatrickHand-Regular"]}
     sb, _, _ = count(bf, DEFAULT_SINCE, fonts_of=fo.get)
-    ok4 = sb["ravi"].get("claimable") == 1 and sb["ravi"].get("bad_font") == 2
+    ok4 = sb["ravi"].get("claimable") == 3 and sb["ravi"].get("bad_font") == 2  # W4: bad-font is a ready subset, picker offers it
     print("selftest G4 bad-font not ready", "PASS" if ok4 else "FAIL", sb["ravi"])
     # DEMANDREADY plants, both ways: self-pass CLAIMABLE is NOT ready (picker refuses it),
     # genuine-pass CLAIMABLE IS ready; same-side/no pass CLAIMABLE is not ready either.
@@ -301,7 +310,25 @@ def selftest():
            and sh["ravi"].get("claimable", 0) == 0 and sh["ravi"].get("pending") == 2
            and sh["ravi"].get("self_pass_refused", 0) == 0)
     print("selftest DEMANDREADY ready=genuine", "PASS" if ok5 else "FAIL", sg["noema"], sh["ravi"])
-    ok = ok and ok2 and ok3 and ok4 and ok5
+    # W4 reconcile plants: ready == pickable_state. No pass 1 (CAL9 shape),
+    # held_on set, claimed_by set: none ready. Late pass 1 appended after a
+    # clean non-minting pass 3: ready (file order, critique_ok).
+    w4 = [parse(mk2("PDF-LEGIBILITY-U1-ravi-CAL9", "ravi", "CLAIMABLE",
+                    [(2, "noema", "flagged", "approve-half", 20), (3, "noema", "clean", "noema-pipe", 40)])),
+          parse(mk2("PDF-LEGIBILITY-U2-ravi-R1", "ravi", "CLAIMABLE", gp, "held_on: PDF-ASSEMBLE-U2\n")),
+          parse(mk2("PDF-LEGIBILITY-U3-ravi-R1", "ravi", "CLAIMABLE", gp, "claimed_by: Context-0001\n")),
+          parse(mk2("PDF-LEGIBILITY-U4-ravi-CAL9", "ravi", "CLAIMABLE",
+                    [(2, "noema", "flagged", "approve-half", 20), (3, "noema", "clean", "noema-pipe", 40),
+                     (1, "ravi", "clean", "ravi-W4", 50)]))]
+    # mk() emits no note: lines; critique_ok requires a note per pass, so
+    # plant notes the way real mints carry them.
+    for d in w4:
+        for p in d["passes"]:
+            p["note"] = "checked"
+    sw, _, _ = count(w4, DEFAULT_SINCE)
+    ok6 = sw["ravi"].get("claimable", 0) == 1 and sw["ravi"].get("pending") == 3
+    print("selftest W4 ready=pickable", "PASS" if ok6 else "FAIL", sw["ravi"])
+    ok = ok and ok2 and ok3 and ok4 and ok5 and ok6
     print("selftest", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
@@ -332,7 +359,7 @@ def main(argv):
     else:
         print(line(sides, pairs, one, tot.get("stars", "?"), tot.get("graduated", "?"), age))
         # source line carries a sha: it belongs in the audit block, not Hadi's lines
-        print("audit: demand_stat fresh git %s %s; test instances minted since %s; approved = 2+ critique passes incl. a genuine other-side pass (GATE4 self-pass rule), newest clean; duplicates (type+unit+input+aspect) once; bad-font inputs not ready; ready to pick = CLAIMABLE + genuine approval + good font (picker gate), good-font CLAIMABLE refused for self-pass: ravi %d · noema %d (counted in not ready yet)"
+        print("audit: demand_stat fresh git %s %s; test instances minted since %s; approved = mint_critique.critique_ok (the picker gate, file order); duplicates (type+unit+input+aspect) once; ready to pick = lane_wake.pickable_state exactly (CLAIMABLE, no held_on/claimed_by, critique gate), bad-font = audit subset of ready, good-font CLAIMABLE refused for self-pass: ravi %d · noema %d (counted in not ready yet)"
               % (head[0] if head else "?", head[1][11:16] if len(head) > 1 else "", since[11:16] + "Z",
                  sides["ravi"].get("self_pass_refused", 0), sides["noema"].get("self_pass_refused", 0)))
     return 0
