@@ -17,7 +17,7 @@ Usage:
   board_gen.py --selftest
 Exit 0 ok, 1 refusal, 2 usage.
 """
-import hashlib, re, sys
+import hashlib, os, re, sys
 
 def parse(text):
     rows, seen = [], set()
@@ -32,7 +32,7 @@ def parse(text):
             raise ValueError(f"duplicate exact board row {lid} in source")
         if len(cells) < 2 or len(set(re.findall(r"[A-Za-z]+", " ".join(cells[1:]).lower()))) < 3:
             raise ValueError(f"{lid}: board row carries no lesson text")
-        if sum(len(re.findall(r"[Aa]pplied[-_ ]by\s*:", c)) for c in cells[1:]) > 1:
+        if sum(len(re.findall(r"applied[-_ ]by\s*:", c, re.I)) for c in cells[1:]) > 1:
             raise ValueError(f"{lid}: more than one Applied-by cell")
         seen.add(lid)
         rows.append(ln.strip())
@@ -44,24 +44,41 @@ def parse(text):
             "| Lesson | Text | Applied-by / stamp |\n|---|---|---|\n")
     return head + "\n".join(rows) + "\n"
 
+def _read(path, what):
+    try:
+        with open(path) as f:
+            return f.read()
+    except (OSError, UnicodeDecodeError) as e:
+        raise ValueError(f"{what} unreadable: {path} ({e.__class__.__name__})")
+
 def main(argv):
     if argv == ["--selftest"]:
         return selftest()
+    if any(a.startswith("--") for a in argv) and not (len(argv) == 3 and argv[0] == "--check"):
+        print(__doc__); return 2
     if len(argv) == 3 and argv[0] == "--check":
         try:
-            want = parse(open(argv[1]).read())
+            want = parse(_read(argv[1], "source"))
+            have = _read(argv[2], "projection")
         except ValueError as e:
             print(f"REFUSED: {e}"); return 1
-        if open(argv[2]).read() != want:
+        if have != want:
             print("REFUSED: CONDENSE_BOARD.md stale vs LESSONS.md; "
                   "regenerate, never hand-edit the projection"); return 1
         print("OK board fresh"); return 0
     if len(argv) == 2:
+        if os.path.realpath(argv[0]) == os.path.realpath(argv[1]):
+            print("REFUSED: output is the source itself; generating would "
+                  "destroy the lessons log, source untouched"); return 1
         try:
-            out = parse(open(argv[0]).read())
+            out = parse(_read(argv[0], "source"))
         except ValueError as e:
             print(f"REFUSED: {e}"); return 1
-        open(argv[1], "w").write(out)
+        try:
+            with open(argv[1], "w") as f:
+                f.write(out)
+        except OSError as e:
+            print(f"REFUSED: output unwritable: {argv[1]} ({e.__class__.__name__})"); return 1
         print(f"OK wrote board projection to {argv[1]}"); return 0
     print(__doc__); return 2
 
@@ -77,7 +94,8 @@ def selftest():
             ("leading zero", "| L-01 | some lesson text here | x |\n"),
             ("no rows", "# prose only\n"),
             ("thin row", "| L-3 | do | x |\n"),
-            ("two applied-by", "| L-4 | some lesson text here | Applied-by: a | Applied-by: b |\n")]:
+            ("two applied-by", "| L-4 | some lesson text here | Applied-by: a | Applied-by: b |\n"),
+            ("two APPLIED-BY", "| L-4 | some lesson text here | APPLIED-BY: a | APPLIED-BY: b |\n")]:
         try:
             parse(bad); cases.append((name, False))
         except ValueError:
@@ -90,6 +108,14 @@ def selftest():
         cases.append(("check-fresh", main(["--check", src, dst]) == 0))
         open(src, "a").write("| L-9 | new lesson text arrives | x |\n")
         cases.append(("check-stale", main(["--check", src, dst]) == 1))
+        before = open(src).read()
+        cases.append(("same-file refused, source intact",
+                      main([src, src]) == 1 and open(src).read() == before))
+        cases.append(("missing source refused",
+                      main([os.path.join(d, "nope.md"), dst]) == 1))
+        cases.append(("missing projection refused",
+                      main(["--check", src, os.path.join(d, "nope.md")]) == 1))
+        cases.append(("unknown flag usage", main(["--bogus", src]) == 2))
     bad = [n for n, v in cases if not v]
     print(f"selftest {len(cases)-len(bad)}/{len(cases)}" + (f" FAIL {bad}" if bad else ""))
     return 1 if bad else 0
