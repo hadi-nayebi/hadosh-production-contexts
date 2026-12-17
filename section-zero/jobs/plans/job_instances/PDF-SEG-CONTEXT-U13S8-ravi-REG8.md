@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S8-ravi-REG8
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-SEG-CONTEXT re-tested at the current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-13
   S8 from DONE PDF-SEGMENT-U13-ravi-PROD, the LAST segment of an 8-segment unit (prev S7, no next segment); no SEG-CONTEXT test or regression round has ever run on unit-13 (earlier: U4S1 CAL, U6S1, U7S1,
@@ -156,11 +156,18 @@ history:
 - 2026-12-17T21:34:48+00:00 CLAIMABLE->CLAIMED by TestB-W101635
 - 2026-12-17T21:54:28+00:00 CLAIMED->RUNNING
 - 2026-12-17T21:54:28+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U13S8-ravi-REG8/context_pack.md
+- 2026-12-17T22:15:49+00:00 SUBMITTED->DONE cross-review yes noema-pipeline-next1718 sample5 0 wrong
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 kill_at: '2026-12-17T21:54:48+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U13S8-ravi-REG8/context_pack.md
+review:
+  by: noema-pipeline-next1718
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: context_pack.md in git oid 74f93c87 header unit-13 S8 index8 carry_in S7, exactly one Purpose claim, narration B104.6 verbatim guessing set every knob, visual bank sentences hand-off unit-14, standards T1-T4 V1-V44 line, submit.md oid 6fa85a57 checks pdf_checks context PASS purpose count1; maker TestB-W101635; verdict yes'
+  at: '2026-12-17T22:15:49+00:00'
+reviewed_at: '2026-12-17T22:15:49+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

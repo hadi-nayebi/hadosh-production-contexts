@@ -104,7 +104,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S2-ravi-REG4
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION (graduated PDF-SEG-IMAGE v12, no star, accept_output false): regression round 4, unit-07 segment S2, panels [''P3'', ''P4''] lettered from draft PDF-SEG-DRAFT-U7S2-ravi-PROD onto
   FINISHED panel images (Hadi 13:24: finished jobs at every stage are valid inputs): P3<-PDF-PANEL-IMAGE-U7S2P3-ravi-REG1, P4<-PDF-PANEL-IMAGE-U7S2P4-noema-REG1. Opens the U7 assembled V44 PDF that STAMP80-U7
@@ -203,12 +203,19 @@ history:
 - 2026-12-17T21:35:27+00:00 CLAIMABLE->CLAIMED by Production-W101636
 - 2026-12-17T21:54:16+00:00 CLAIMED->RUNNING
 - 2026-12-17T21:54:16+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U7S2-ravi-REG4/pages.json
+- 2026-12-17T22:15:49+00:00 SUBMITTED->DONE cross-review yes noema-pipeline-next1718 sample5 0 wrong
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: 4b7a9d751534efc64d426500d6c6e685e25f42b93ab725887bc69a0485df034f
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-17T21:55:27+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-SEG-IMAGE-U7S2-ravi-REG4/pages.json
+review:
+  by: noema-pipeline-next1718
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: pages.json in git oid a719c5e6 segment S2 panel_ids P3-P4 panel_count 2, 4 balloons P3/P4 lettering present, axis_labels P3 floor area/age/what built from P4 empty, silent empty, panel_images P3 ravi-REG1 P4 noema-REG1 prompt/image sha each, submit.md oid 417055ae overlays+axes match pages.json; maker Production-W101636; verdict yes'
+  at: '2026-12-17T22:15:49+00:00'
+reviewed_at: '2026-12-17T22:15:49+00:00'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons
