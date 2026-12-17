@@ -1,0 +1,9 @@
+session_id: fwd2221-02cb33e2e8324c688c94f602820602a5
+RUN sync fresh head 08348f57acf2e6cce6d5b33126c58ced640e07fc diff-first fetch 2 fetch_gate exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v13 lanes.noema.yaml Forward builder max_claimed 1; sync set verified remote+local; 2210 resp missing at head
+RUN independent scan synced job_instances: zero CLAIMABLE total exit 0
+RUN lane_wake --lane Forward --worker Forward-2221 --side noema --claim SZ_HEAD_SHA=08348f57 exit 0 cross-review fallback PDF-PANEL-IMAGE-u5p7-P4-ravi-R2 only, blocked own u5p6-P3/u5p7-P4 unchanged
+RUN remote tree check ravi deliverables P4-plate.png P4.png P4.provenance.txt submit.md present exit 0
+DECIDE refuse ravi fallback per lane contract never pick side:ravi; claim nothing, no claim-commit
+DECIDE resp-debt v12 escalation-only; unclosed 0418/0421/0424/2210 routed in actions
+SKIP minting and ravi pick; stars before backlog
