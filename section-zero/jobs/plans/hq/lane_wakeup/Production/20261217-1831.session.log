@@ -1,0 +1,30 @@
+session_id: prod-worker-1831-1797550299
+18:31:25 step 1 RUN date; ls OPS-LANE-WAKEUP.md; mkdir lane dir; head type v15
+18:31:25 step 1 EXIT 0 type read
+18:31:40 step 2 RUN write session log head; ls lane_wakeup/Production
+18:31:40 step 2 EXIT 0 previous 1826 paired resp present
+18:31:50 step 3 RUN cat 20261217-1826.md and -resp.md
+18:31:50 step 3 EXIT 0 prior critique noema R6 flagged A-508
+18:31:50 step 4 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+18:31:53 step 4 EXIT 0 FETCH_HEAD 391dcd40 batch 18:31:38
+18:32:05 step 5 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+18:32:05 step 5 EXIT 0 35 open (34 repeated + A-508); lens communication
+18:32:26 step 6 RUN lane_wake.py --lane Production --worker Production-1831 --side ravi --run-kind production --claim
+18:32:34 step 6 EXIT 5 nothing production-pickable; CRITIQUE pass1 PDF-APPLY-U6-ravi-R6, 3 critique rounds owed
+18:32:45 step 7 RUN mint_critique.py audit --ids PDF-APPLY-U6-ravi-R6
+18:32:47 step 7 EXIT 0 HELD p1 C2/C32/C38/C43
+18:32:45 step 8 RUN sed instance heads ravi+noema R6
+18:32:45 step 8 EXIT 0 v7 both
+18:33:00 step 9 RUN grep fields + dep lifecycles + type version
+18:33:00 step 9 EXIT 0 deps CANCELLED/INVALIDATED, R10 HELD, v7 current
+18:33:10 step 10 RUN python parse held_on/depends/objective both copies
+18:33:10 step 10 EXIT 0 held_on names R10 not in deps; None fields absent
+18:33:20 step 11 RUN git hash-object 4 source pins
+18:33:20 step 11 EXIT 0 4/4 pins match
+18:33:35 step 12 RUN jobs.py critique PDF-APPLY-U6-ravi-R6 --pass 1 --by Production --side ravi --verdict flagged
+18:33:39 step 12 EXIT 0 ENG-critique-18333697 queued
+18:33:39 DECIDE flagged not fixed: dep repair is mint-owner engine work under existing A-508 (pair), no new ask rewording it
+18:34:00 step 13 RUN write TLDR + session log
+18:34:00 step 13 EXIT 0 files written
+18:34:00 step 14 RUN jobcommit.py TLDR-P1831
+18:34:30 step 14 EXIT 0 jobcommit queued TLDR-P1831 (see stdout)
