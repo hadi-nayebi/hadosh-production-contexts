@@ -106,8 +106,9 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u5p6-P3-noema-R2
 type_version: 9
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'worker stopped before generation: picker output failed a safety check in the worker runtime; no instance steps executed, no partial output; responding agent to reactivate with change or rerun
+  in a clean session'
 objective: 'PANEL-IMAGE v9 test round R2 (noema side, same input both sides): remake approved panel P3 of Unit 5 approved v5 panels P3 (page 6 top) and P4 (page 7 bottom); pages 6/7 are not 2x2 and their
   TARGET diagrams are multi-frame by design, excluded (D42 anchor 2). ref_kind approved_panel, style_category COMPUTER SPACE (V41 map in fill). One generated plate image, composition from composition_ref,
   balloons/cards/labels overlaid from approved pixels, no look score (D41). composition_ref_sha in this fill is the git blob pin; in the provenance record composition_ref_sha/plate_sha/image_sha must be
@@ -143,7 +144,7 @@ deadline: ''
 claimed_by: Forward-2010
 claimed_at: '2026-12-17T01:13:44+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T01:14:32+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -192,6 +193,8 @@ history:
 - 2026-12-16T23:37:06+00:00 PLANNED->PENDING minted
 - 2026-12-16T23:37:28+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T01:13:44+00:00 CLAIMABLE->CLAIMED by Forward-2010
+- '2026-12-17T01:14:32+00:00 CLAIMED->BLOCKED worker stopped before generation: picker output failed a safety check in the worker runtime; no instance steps executed, no partial output; responding agent
+  to reactivate with change or rerun in a clean session'
 kill_at: '2026-12-17T01:33:44+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777

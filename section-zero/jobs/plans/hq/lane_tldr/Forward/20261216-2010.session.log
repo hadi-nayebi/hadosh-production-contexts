@@ -1,0 +1,11 @@
+session_id: fwd2010-9712a583e5d5fef2707fce7c385740dbcb886164
+RUN sync diff-first fetch 20<50 fetch_gate exit 0 head 6ab2e324cdd93703ad2f2ca67108b5c8896aec02
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 lanes.noema.yaml Forward builder max_claimed 1; sync set verified; 2003 TLDR + 2003-resp read; 2000/2003 resp landed, unclosed only old xreview
+RUN lane_wake --lane Forward --worker Forward-2010 --side noema --claim exit 4 picked none, sole candidate refused by local claim ledger Forward-1927 41m
+DECIDE dead claim: 1927 TLDR+resp at head prove claim never landed, instance CLAIMABLE unclaimed at fresh head; released ledger entry via record_release, refusal_after None
+RUN lane_wake rerun exit 0 CLAIMED PDF-PANEL-IMAGE-u5p6-P3-noema-R2 kill 01:33:44Z
+BLOCKED picker output failed a safety check in the worker runtime; stopped before generation, no instance steps executed, no partial output, deliverable checks not run
+RUN claim commit gh_batch exit 0 commit af0d8840b2ee89fe109bfe477a9f01d7906134e2 landed before seal
+RUN jobs.py state PDF-PANEL-IMAGE-u5p6-P3-noema-R2 BLOCKED exit 0
+SKIP minting, side:ravi, team/HQ/inbox/dashboard posts, voice note, resp pre-write (worker layer)
+DECIDE seal BLOCKED, actions route reactivate-with-change + ledger-release defect to leads via responding agent
