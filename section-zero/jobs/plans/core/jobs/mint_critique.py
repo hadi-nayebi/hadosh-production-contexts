@@ -128,7 +128,10 @@ def critique_needed(fm):
     if critique_ok(fm):
         return 0
     ps = passes(fm)
-    return (max([int(p["pass"]) for p in ps]) + 1) if ps else 1
+    try:
+        return (max([int(p["pass"]) for p in ps]) + 1) if ps else 1
+    except (TypeError, ValueError):
+        return 1  # C48: unparseable pass mark; owed restarts at pass 1, never crash
 
 def _side_of(x):
     x = str(x or "").strip().lower()
@@ -1229,6 +1232,39 @@ def audit(iid, fm, cache, tv):
                 any(not isinstance(_v, str) or not _v.strip() for _v in _fill):
             f.append(("C47", f"instance_fill {_fill!r} is not a list of placeholder-fill strings (fill contract)",
                       "stamp instance_fill from the type, [] if no placeholders, both copies"))
+    # C48 critique trail shape names the passes the gate counts
+    # (queueR428): passes() silently drops non-dict entries and a
+    # string critique, and a garbage pass number crashed
+    # critique_needed with ValueError -- audit never read critique,
+    # so an open test round with critique as a string, a string
+    # entry, a garbage/bool pass, an empty by/note, an invented
+    # verdict or a garbage side audited with no such finding on
+    # pristine code (selftest 299/299; first prepared as C46 at 278/278, renumbered C48 after parallel C46 source/target n-2520 + C47 title/fill n-2521 landed, credited not duplicated), all shapes planted
+    # [c48-critique-shape-blind]. A trail the gate cannot read is
+    # not two passes; it is no evidence wearing pass numbers.
+    # Empty list honest (no pass recorded yet). Production exempt
+    # like C14/C16-C47.
+    if fm.get("run_kind") == "test" and lc in OPEN and "critique" in fm:
+        _cr = fm.get("critique")
+        _bad = []
+        if not isinstance(_cr, list):
+            _bad.append(f"critique {_cr!r} is not a list of pass entries")
+        else:
+            for _e in _cr:
+                if not isinstance(_e, dict):
+                    _bad.append(f"critique entry {_e!r} is not a pass dict"); continue
+                _pn = _e.get("pass")
+                if isinstance(_pn, bool) or not isinstance(_pn, int) or _pn < 1:
+                    _bad.append(f"critique pass {_pn!r} is not a positive pass number")
+                for _k in ("by", "note"):
+                    if not isinstance(_e.get(_k), str) or not _e[_k].strip():
+                        _bad.append(f"critique {_k} {_e.get(_k)!r} is not a non-empty string")
+                if "verdict" in _e and str(_e.get("verdict")).lower() not in ("clean", "fixed", "flagged"):
+                    _bad.append(f"critique verdict {_e.get('verdict')!r} is not clean|fixed|flagged")
+                if "side" in _e and _e.get("side") not in ("ravi", "noema"):
+                    _bad.append(f"critique side {_e.get('side')!r} is not ravi|noema")
+        for _b in _bad:
+            f.append(("C48", _b + " (critique trail)", "record passes via mint_critique record, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -2363,6 +2399,49 @@ def selftest():
     chk("C47 production missing title clean",
         not _c47({"run_kind": "production", "title": None,
                   "instance_fill": None}))
+    # C48 plants: critique trail shape readable (queueR428)
+    def _c48(mut):
+        _fm = dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, git_schema={},
+                        scope={"video": "section-zero", "unit": "unit-06",
+                               "segment": "", "scene": "", "beat": ""},
+                        attempts=0, held_minutes=0, target_paths=[],
+                        may_create_paths=[], parent_instance="", redo_of="",
+                        deadline="", depends_on_instances=[],
+                        claimed_by="", maker_run="", claimed_at="",
+                        held_since="", done_at="", own_minutes="",
+                        held_on="", minted_by="noema", critique=[],
+                        **dict(_pick), **dict(_io), **dict(_shelf))
+        for _k, _v in mut.items():
+            if _v is None:
+                _fm.pop(_k, None)
+            else:
+                _fm[_k] = _v
+        return any(c == "C48" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   _fm, {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    _p1 = {"pass": 1, "by": "Noema", "side": "noema", "verdict": "clean", "note": "p1"}
+    chk("C48 empty critique clean", not _c48({}))
+    chk("C48 honest pass clean", not _c48({"critique": [_p1]}))
+    chk("C48 string critique flagged", _c48({"critique": "clean"}))
+    chk("C48 string entry flagged", _c48({"critique": ["pass1 clean"]}))
+    chk("C48 garbage pass flagged", _c48({"critique": [dict(_p1, **{"pass": "x"})]}))
+    chk("C48 bool pass flagged", _c48({"critique": [dict(_p1, **{"pass": True})]}))
+    chk("C48 empty note flagged", _c48({"critique": [dict(_p1, note="  ")]}))
+    chk("C48 invented verdict flagged", _c48({"critique": [dict(_p1, verdict="ok")]}))
+    chk("C48 garbage side flagged", _c48({"critique": [dict(_p1, side="both")]}))
+    chk("C48 production string critique clean",
+        not _c48({"run_kind": "production", "critique": "clean"}))
+    chk("C48 needed garbage pass no crash",
+        critique_needed({"run_kind": "test", "critique": [dict(_p1, **{"pass": "x"})]}) == 1)
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
