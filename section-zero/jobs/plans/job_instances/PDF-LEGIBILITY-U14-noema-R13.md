@@ -202,7 +202,10 @@ fix_type_ids:
 - PDF-ASSEMBLE
 render_prefix: plans/job_instances/PDF-LEGIBILITY-U14-noema-R13/render
 render_file: plans/job_instances/PDF-LEGIBILITY-U14-noema-R13/render-1.png
-lead_inbox: inbox_ravi
+lead_inbox: inbox_noema
+hadi_verdict: false
+held_minutes: 0
+held_since: ''
 min_caption_px: 9
 expected_pages: 4
 banned_fonts:
@@ -227,6 +230,14 @@ critique:
   verdict: flagged
   note: 'audit p1 exit0: C49 lead_inbox inbox_ravi does not name noema side inbox (evidence misrouted); C32 hadi_verdict None, C38 held_minutes None, C43 held_since None (same 3 on ravi twin R13, mint-template nulls); otherwise runnable: v16=type_version, objective round13 unit-14 distinct new pdf_sha bf53f85a never judged, held_on empty, priority2, same input_sha 8ccba829 both sides, sources pinned incl STANDARDS 51d0bd76, depends_on ASSEMBLE-U14-ravi-REG5 + SEG-IMAGE U14S1-S4; pass1 clean p0 at 14:38Z predates C32/C38/C43/C49 checks. Fix owed by lead/engine: lead_inbox->inbox_noema + hadi_verdict/held_minutes/held_since fills both twins, or audit-rule exemption; worker does not hand-edit instance.'
   side: noema
+- pass: 3
+  by: watchdog1038
+  at: '2026-12-17T15:43:11+00:00'
+  verdict: fixed
+  note: 'pass3 after Forward flagged pass2: fixes applied both twins, audit clean exit0; same input_sha 8ccba829 both sides, sources pins match tree, type v16 current'
+  side: noema
+  fixes:
+  - lead_inbox inbox_ravi->inbox_noema (C49); hadi_verdict false, held_minutes 0, held_since empty added (C32/C38/C43)
 history:
 - 2026-12-17T14:36:34+00:00 PLANNED->PENDING minted
 ---

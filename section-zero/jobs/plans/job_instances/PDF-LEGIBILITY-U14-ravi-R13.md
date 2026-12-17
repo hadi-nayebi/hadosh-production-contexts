@@ -203,6 +203,9 @@ fix_type_ids:
 render_prefix: plans/job_instances/PDF-LEGIBILITY-U14-ravi-R13/render
 render_file: plans/job_instances/PDF-LEGIBILITY-U14-ravi-R13/render-1.png
 lead_inbox: inbox_ravi
+hadi_verdict: false
+held_minutes: 0
+held_since: ''
 min_caption_px: 9
 expected_pages: 4
 banned_fonts:
@@ -219,6 +222,14 @@ critique:
   verdict: flagged
   note: 'audit C1-C11: only C3 flagged - no paired copy PDF-LEGIBILITY-U14-noema-R13, objective claims same input both sides/pair refills mint-ahead; inputs pinned unit-14.pdf sha bf53f85a, 10 panels, held_on empty, priority 2, type v16 current; flag stands until noema copy minted on same input'
   side: ravi
+- pass: 2
+  by: watchdog1038
+  at: '2026-12-17T15:43:11+00:00'
+  verdict: fixed
+  note: pass2 audit was C32/C38/C43 mint-template nulls, fixed fills then audit clean; paired U14-noema-R13 exists same input_sha 8ccba829 resolving pass1 C3 flag; sources pins match tree, type v16 current
+  side: noema
+  fixes:
+  - hadi_verdict false, held_minutes 0, held_since empty added (C32/C38/C43)
 minted_by: ravi
 history:
 - 2026-12-17T12:23:14+00:00 PLANNED->PENDING minted
