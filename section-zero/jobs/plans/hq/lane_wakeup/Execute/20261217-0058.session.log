@@ -1,0 +1,19 @@
+session_id: execute-0052-809ee5d06ca4478d
+RUN read skill multi_agent_video_studio + github-actions connector exit 0
+RUN ls previous execute workspaces, read 0022 WAKEUP (403 rate limit) exit 0
+DECIDE follow fresh OPS-LANE-WAKEUP v14 / RESPOND v14 over scheduled TLDR v10 / RESPOND v9
+RUN broad sync exit 2 refused 825 changed (head db6e5a2d), narrowed picker-critical set
+RUN sync.py diff-first exit 0 head f6d78554bdebd98ff917359d3222f76abc8c8017 fetch_changed 92 syncset 5/5 present
+RUN read fresh types v14/v14, lanes.noema.yaml Execute=builder max_claimed 1, previous 2325 WAKEUP+resp exit 0
+SKIP local queued 2355/0004 WAKEUP files moved out of repo copy (unlanded, preserved in queued/)
+RUN lane_wake.py --lane Execute --worker Execute-0058 --side noema --claim exit 0 CLAIMED OPS-LANE-WAKEUP-noema-R1 kill_at 2026-12-17T06:19:12+00:00
+DECIDE picked instance is the WAKEUP v14 test itself; report_file TEST-OPS-LANE-WAKEUP-noema-R1.md plus stamp WAKEUP copy
+RUN verify source pins blob-sha 4/4 exit 0; read HISTORY files exit 0
+RUN write TEST report + 20261217-0058 WAKEUP + session log exit 0
+DECIDE seal SUBMITTED via jobs.py, rerun deliverable checks verbatim, commit instance+reports+log, read back at head
+RUN jobs.py seal OPS-LANE-WAKEUP-noema-R1 exit 0 SUBMITTED done_at 2026-12-17T06:00:40+00:00
+RUN deliverable checks verbatim: check1 exit 0, check2 exit 1 split(---) truncates own front matter (mirror R2 F7)
+BLOCKED check2 type fault at seal-check step; report updated to checks 1/2 submitted none (BLOCKED), instance not hand-edited
+RUN fetch mirror TEST-OPS-LANE-WAKEUP-ravi-R2 report exit 0 confirms F7 shape
+RUN gh_batch instance+reports+log exit 3 REFUSED instance lifecycle unparseable
+DECIDE land reports+log only; instance queued CLAIM-Execute-0058/ENG-seal-06004091 named for agent
