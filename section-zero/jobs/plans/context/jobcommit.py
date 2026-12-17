@@ -1459,9 +1459,21 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
         else:
             try: resp_contents[PRE + 'hq/HQ.json'] = open(os.path.join(L, 'hq/HQ.json'), errors='ignore').read()
             except OSError: pass
-    errs = [e for e in bg.validate(manifest, pool, resp_contents)
+    # Rules 23/24 (n-2422): role-claim needs instance contents + landed
+    # existing_contents to diff claimed_by; experience rides 'lane resp'.
+    _ec2 = {}
+    for r in rels:
+        if r.startswith('job_instances/') and r.endswith('.md'):
+            if contents is not None and r in contents:
+                resp_contents[PRE + r] = contents[r]
+            else:
+                try: resp_contents[PRE + r] = open(os.path.join(L, r), errors='ignore').read()
+                except OSError: pass
+            _old = _landed_content(r)
+            if _old is not None: _ec2[PRE + r] = _old
+    errs = [e for e in bg.validate(manifest, pool, resp_contents, _ec2 or None)
             if 'alloc' in e or 'duplicate inbox id' in e or 'lane resp' in e
-            or 'HQ.json' in e]
+            or 'HQ.json' in e or 'role-claim' in e]
     # Idempotent re-commit of an already-landed note+lock pair: the lock
     # being in the tree is this pair's own reservation, not another
     # stream's; pusher no-ops identical bytes. A landed lock whose note

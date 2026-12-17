@@ -108,7 +108,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S3P8-noema-REG2
 type_version: 9
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   2 objective: different segment/panel (unit-07 S3P8, first panel of a 4-panel segment, coverage owed-after-calibration C173, draft DONE); continuity of set/characters with S2 at segment boundary, no lettering
@@ -201,11 +201,20 @@ history:
 - 2026-12-17T08:48:08+00:00 CLAIMABLE->CLAIMED by Forward-0345
 - 2026-12-17T08:49:38+00:00 CLAIMED->RUNNING
 - 2026-12-17T08:49:38+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-noema-REG2/P8.png
+- 2026-12-17T09:03:02+00:00 SUBMITTED->IN_REVIEW by ravi-Context-agent
+- 2026-12-17T09:03:02+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T09:08:08+00:00'
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: ec09c2f6bde2e20c0de336a25a5bb4887d9e1725
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-noema-REG2/P8.png
+reviewed_at: '2026-12-17T09:03:02+00:00'
+review_wait_minutes: 13.4
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: checks 5/5 git bytes Context 0357
+  at: '2026-12-17T09:03:02+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
