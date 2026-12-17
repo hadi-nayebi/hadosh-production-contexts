@@ -1,0 +1,12 @@
+session_id: reviews-2128-worker-18222984-2629-4110-9947-a60502dc6de9
+RUN sync.py head 61b7041ad889e9346f5fcb9b7f7011f1c6f4391d fetch 1 exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous TLDR 20261216-2118 + resp exit 0
+RUN SZ_HEAD_SHA=61b7041ad889e9346f5fcb9b7f7011f1c6f4391d lane_wake.py --lane Reviews --worker Reviews-2128 --side noema --claim exit 0 REVIEW PDF-PANEL-IMAGE-u5p7-P4-ravi-R2
+SKIP own-side SUBMITTED ASSET-ADOPT-U7T-noema-R8 PDF-FRESH-CHECK-U12-noema-R4 picker-skipped correctly
+RUN fetch_panel.py 4 PNG blobs exit 0
+RUN 5 deliverable checks verbatim PDF-PANEL-IMAGE-u5p7-P4-ravi-R2 exit 0 all
+RUN sha256sum ref/plate/image + PIL dims + backlog scan exit 0 sample 5/5
+DECIDE visual composition kept text legible no forbidden traits recommend verdict yes worker never stamps
+DECIDE picked-none TLDR shape v11 deliverable-2 refuses REVIEW instance shape conflict named in findings
+RUN OPS-LANE-TLDR v11 deliverable check report_file plans/hq/lane_tldr/Reviews/20261216-2128.md lane Reviews (see checks line)
