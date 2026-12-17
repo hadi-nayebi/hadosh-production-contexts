@@ -50,6 +50,37 @@ INSTANCE_KEYS = {"instance_id", "may_create_paths", "depends_on_instances",
                  "parent_instance", "held_on", "objective", "source", "scope",
                  "target_files", "target_paths"}
 
+def normalize_fill(fill, tf, set_keys, new_id):
+    # r-1799/A-330 family: mint clean, critique verifies. lead_inbox is a
+    # declared instance_fill key, so the template's inbox survived a
+    # cross-side clone (ravi template -> noema copy carried inbox_ravi,
+    # C49); held_minutes/held_since are RUNTIME-dropped and hadi_verdict
+    # is absent when the template never carried it, so the clone minted
+    # without the C32/C38/C43 defaults and critique had to fill-fix both
+    # copies (LEGIBILITY U9 R14). Derive/default them here instead.
+    # Explicit --set wins; otherwise the new_id side token is identity
+    # and wins over a stale template side.
+    if "side" not in set_keys:
+        m = re.search(r"-(noema|ravi)(?:-|$)", new_id)
+        if m:
+            fill["side"] = m.group(1)
+    side = fill.get("side")
+    if "lead_inbox" not in set_keys and side in ("noema", "ravi"):
+        fill["lead_inbox"] = f"inbox_{side}"
+    if not isinstance(fill.get("hadi_verdict"), bool):
+        # A type-file bool is mint-derived; only default when neither the
+        # template nor the type carries a readable verdict.
+        if isinstance(tf.get("hadi_verdict"), bool):
+            fill.pop("hadi_verdict", None)
+        else:
+            fill["hadi_verdict"] = False
+    hm = fill.get("held_minutes")
+    if isinstance(hm, bool) or not isinstance(hm, (int, float)) or hm < 0:
+        fill["held_minutes"] = 0
+    if not isinstance(fill.get("held_since"), str):
+        fill["held_since"] = ""
+    return fill
+
 def build(template, new_id, subs, sets):
     fm = fm_of(os.path.join(INST, template + ".md"))
     tid = fm["type_id"]
@@ -81,6 +112,7 @@ def build(template, new_id, subs, sets):
     for k, v in sets:
         fill[k] = v
     fill["instance_id"] = new_id
+    normalize_fill(fill, tf, {k for k, _ in sets}, new_id)
     # Deliverables re-derive from the current type file, whose <token>s
     # resolve from fill.resolve + declared fills. The template instance
     # carries those values top-level (resolve itself is not stored), so
@@ -147,16 +179,46 @@ def main():
     return r.returncode
 
 def selftest():
+    # r-1799 plants: cross-side clone mints clean (pure, no live files).
+    cases = []
+    f = normalize_fill({"side": "noema", "lead_inbox": "inbox_ravi"}, {}, {"side"},
+                       "PDF-LEGIBILITY-U9-noema-R15")
+    cases.append(("cross-side inbox", f["lead_inbox"] == "inbox_noema"
+                  and f["hadi_verdict"] is False and f["held_minutes"] == 0
+                  and f["held_since"] == ""))
+    f = normalize_fill({"side": "ravi", "lead_inbox": "inbox_ravi"}, {}, set(),
+                       "PDF-LEGIBILITY-U9-noema-R15")
+    cases.append(("new-id side wins", f["side"] == "noema"
+                  and f["lead_inbox"] == "inbox_noema"))
+    f = normalize_fill({"side": "noema", "lead_inbox": "inbox_custom"}, {},
+                       {"lead_inbox"}, "X-noema-R1")
+    cases.append(("explicit set wins", f["lead_inbox"] == "inbox_custom"))
+    f = normalize_fill({"side": "ravi", "hadi_verdict": "yes",
+                        "held_minutes": -3, "held_since": 7}, {}, set(), "X-ravi-R1")
+    cases.append(("garbage defaults", f["hadi_verdict"] is False
+                  and f["held_minutes"] == 0 and f["held_since"] == ""
+                  and f["lead_inbox"] == "inbox_ravi"))
+    f = normalize_fill({"side": "noema", "hadi_verdict": True,
+                        "held_minutes": 5, "held_since": "t"}, {}, set(), "X-noema-R1")
+    cases.append(("honest kept", f["hadi_verdict"] is True
+                  and f["held_minutes"] == 5 and f["held_since"] == "t"))
+    f = normalize_fill({"side": "noema"}, {"hadi_verdict": True}, set(), "X-noema-R1")
+    cases.append(("type verdict mint-derived", "hadi_verdict" not in f))
+    bad = [name for name, ok in cases if not ok]
     # A-282 plant: cloning the skewed LEGIBILITY CAL7 template (embedded
     # version 13, type v16) must not carry any type-owned key into the fill.
-    tid, fill, missing = build("PDF-LEGIBILITY-U2-noema-CAL7",
-                               "PDF-LEGIBILITY-U2-noema-CAL8",
-                               [("CAL7", "CAL8")], [])
-    bad = [k for k in ("version", "estimated_minutes", "deliverables",
-                       "review_method", "ready_when", "title") if k in fill]
-    ok = not bad and fill.get("objective") and fill.get("source")
-    print("clone_mint selftest", "PASS" if ok else f"FAIL type-owned keys in fill: {bad}")
-    return 0 if ok else 1
+    # Live-layout only; sparse checkouts skip it instead of crashing.
+    if os.path.exists(os.path.join(INST, "PDF-LEGIBILITY-U2-noema-CAL7.md")):
+        tid, fill, missing = build("PDF-LEGIBILITY-U2-noema-CAL7",
+                                   "PDF-LEGIBILITY-U2-noema-CAL8",
+                                   [("CAL7", "CAL8")], [])
+        bad += [k for k in ("version", "estimated_minutes", "deliverables",
+                            "review_method", "ready_when", "title") if k in fill]
+        if not (fill.get("objective") and fill.get("source")):
+            bad.append("objective/source")
+    print("clone_mint selftest", "PASS" if not bad else f"FAIL {bad}",
+          f"({len(cases)} normalize plants)")
+    return 0 if not bad else 1
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--selftest":
