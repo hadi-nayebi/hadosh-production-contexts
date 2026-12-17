@@ -1,0 +1,13 @@
+session_id: cc9f76b5-688e-4dee-9d59-837d1ac6175c
+12:10:48 step 1 RUN cd ~/workspace/section-zero/polish && mkdir -p plans/hq/lane_wakeup/TestB ~/workspace/scratch && date && uuid && ls plans/job_types/ops/OPS-LANE-WAKEUP.md && git fetch -q --depth 1500 origin muse/sz-jobs (in repo)
+12:10:50 step 1 EXIT 0 stamp 20261217-1210 fetch_exit:0 gc shallow.lock warning
+12:11:04 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next; ls -t plans/hq/lane_wakeup/TestB/ | head -20
+12:11:04 step 2 EXIT 0 asks+lens+prev listing captured
+12:11:15 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1210 --side ravi --claim
+12:11:43 step 3 EXIT 4 lane_wake captured to scratch/testb-1210-lane_wake.txt
+12:11:47 step 4 RUN grep lifecycle/claimed_by plans/job_instances/PDF-LEGIBILITY-U14-ravi-R13.md; date
+12:11:47 step 4 EXIT 0 fm check captured
+12:12:00 step 5 RUN python3 generate TLDR 20261217-1210.md from asks scratch + lane_wake findings
+12:12:00 step 5 EXIT 0 TLDR written
+12:12:14 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1210 "TestB 1210 wakeup picked none backlog freeze" --files plans/hq/lane_wakeup/TestB/20261217-1210.md plans/hq/lane_wakeup/TestB/20261217-1210.session.log plans/hq/asks.jsonl --author ravi
+12:12:14 step 6 EXIT 0 jobcommit queued TLDR-B1210

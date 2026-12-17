@@ -1,0 +1,15 @@
+session_id: prod-worker-20261217-1217-5859f066
+12:17:20 step 1 RUN cd ~/workspace/section-zero/polish && sed OPS-LANE-WAKEUP.md; ls Production lane_wakeup
+12:17:20 step 1 EXIT 0 type v15 read, prev 1214 pair present
+12:17:25 step 2 RUN cat 20261217-1214.md + resp; git fetch -q --depth 1500 origin muse/sz-jobs
+12:17:27 step 2 EXIT 0 FETCH_HEAD 501c1b73b5 fresh, shallow.lock/gc.log repack fatal repeat A-122; prev resp exit none repeat A-298
+12:17:30 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1217 --side ravi --run-kind production --claim
+12:18:06 step 3 EXIT 4 NONE claimable, skips PDF-LEGIBILITY-U6-noema-R10 PDF-LEGIBILITY-U14-noema-R13 side noema, blocked own PDF-FRESH-CHECK-U6-noema-R12
+12:18:10 DECIDE picked none caught up graduation bottleneck, no MINT ask per 19:00 rule; repeats A-208/A-305/A-122/A-298/A-54/A-86
+12:19:00 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; asks.py lens --next; head PIPELINE.md GRADUATED_COVERAGE.md
+12:19:01 step 4 EXIT 0 seen ok, lens growth, PIPELINE 15:48:42Z claimable 3 noema/test ravi 0/0 stars 38/505, coverage stale 2026-12-16T22:36Z duplicate header
+12:20:00 step 5 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr (inside TLDR generation)
+12:20:01 step 5 EXIT 0 52 open-ask lines re-printed in TLDR
+12:20:05 step 6 RUN write plans/hq/lane_wakeup/Production/20261217-1217.md + 20261217-1217.session.log
+12:20:05 step 6 EXIT 0 TLDR MINIMAL picked none checks 1/1
+12:20:10 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1217 --files TLDR session-log --author ravi

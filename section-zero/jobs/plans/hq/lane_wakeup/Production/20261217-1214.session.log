@@ -1,0 +1,17 @@
+session_id: prod-worker-20261217-1214-edbff559
+12:14:17 step 1 RUN cd ~/workspace/section-zero/polish && date; ls OPS-LANE-WAKEUP; ls Production tail
+12:14:17 step 1 EXIT 0 stamp 20261217-1214 prev 1211 present
+12:14:34 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo) ; read OPS-LANE-WAKEUP v15 ; cat prev 1211 TLDR
+12:14:34 step 2 EXIT 0 FETCH_HEAD 29b40dc6f2 fresh, gc.log/shallow.lock repack fatal stderr repeat A-122
+12:14:40 step 3 RUN head plans/AGENTS.md plans/job_types/AGENTS.md; cat 1211-resp; head PIPELINE.md
+12:14:40 step 3 EXIT 0 prev resp exit:none no lesson/diagnosis repeat A-298; PIPELINE 2026-12-17T15:48:42Z claimable 3 noema/test ravi 0
+12:14:40 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1214 --side ravi --run-kind production --claim
+12:15:10 step 4 EXIT 4 NONE claimable skips PDF-LEGIBILITY-U6-noema-R10 PDF-LEGIBILITY-U14-noema-R13 blocked own PDF-FRESH-CHECK-U6-noema-R12
+12:15:10 DECIDE picked none caught up graduation bottleneck no MINT ask (Hadi 19:00)
+12:15:23 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr; lens --job sz-prod-lane-tldr --next
+12:15:23 step 5 EXIT 0 seen ok open 52 lines lens production
+12:15:26 step 6 RUN grep generated GRADUATED_COVERAGE.md PIPELINE.md claimable-ahead
+12:15:26 step 6 EXIT 0 coverage 2026-12-16T22:36Z duplicate header, PIPELINE 15:48:42Z ravi 0/0 noema 3/3
+12:16:00 step 7 RUN write TLDR 20261217-1214.md with open asks appended
+12:16:00 step 7 EXIT 0 TLDR written checks 1/1 queued TLDR-P1214
+12:15:46 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1214 ...

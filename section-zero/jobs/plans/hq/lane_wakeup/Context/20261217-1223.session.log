@@ -1,0 +1,12 @@
+session_id: ctx-1223-1797528211-61313
+12:23:39 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --format='%H %ci' FETCH_HEAD
+12:23:40 step 1 EXIT 0 60d0a3609ef09e420278b5fdea948241cc06a7a8 2026-12-17 12:22:54 -0500 warning: The last gc run reported the following. Please correct the root cause
+12:23:40 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+12:23:40 step 2 EXIT 0 seen 🔴 REPEATED A-47 MINT · Mint a ravi-side Context-lane instance so Context lane stops idling; all 5 candidates are noema-side · evidence: lane_wake exit 4 at 1918, SKIPPED ASSET-ADOPT-U7T-noema-R6, PDF-PANEL-IMAGE-u4p
+12:23:40 DECIDE claim via picker only, take what it gives
+12:23:40 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1223 --side ravi --claim
+12:24:10 step 3 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1'] ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT block
+12:24:33 step 4 RUN write TLDR 20261217-1223.md + bound-line check
+12:24:33 step 4 EXIT 0 TLDR written, 55 open asks reprinted, bound lines once each
+12:24:37 step 5 RUN python3 plans/context/jobcommit.py TLDR-1223 "Context 1223 picked none exit4" --files plans/hq/lane_wakeup/Context/20261217-1223.md plans/hq/lane_wakeup/Context/20261217-1223.session.log plans/hq/asks.jsonl --author ravi
+12:24:38 step 5 EXIT 0 2026-12-17 12:24:38 QUEUED TLDR-1223 report/done: Context 1223 picked none exit4 (4 files, depth 53)

@@ -1,0 +1,11 @@
+session_id: ctx-1220-1797528096-60112
+12:20:15 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:20:17 step 1 EXIT 0 fetch returned; shallow.lock repack fatal warning; FETCH_HEAD 6c740e7c1365 2026-12-17 12:20:29 EST (repeat A-166)
+12:21:00 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+12:21:01 step 2 EXIT 0 asks captured 55 open, lens growth
+12:21:01 DECIDE claim via picker only, take what it gives
+12:21:10 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1220 --side ravi --claim
+12:21:40 step 3 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED); resp-debt debt=6 oldest 20261216-0944; blocked own PDF-PANEL-IMAGE-U7S2P4-ravi-REG1; mint-on-empty all entries left
+12:22:00 step 4 RUN write TLDR 20261217-1220.md + bound-line check
+12:22:00 step 4 EXIT 0 TLDR written, 55 open asks reprinted
+12:22:05 step 5 RUN python3 plans/context/jobcommit.py TLDR-1220 "Context 1220 picked none exit4" --files plans/hq/lane_wakeup/Context/20261217-1220.md plans/hq/lane_wakeup/Context/20261217-1220.session.log plans/hq/asks.jsonl --author ravi

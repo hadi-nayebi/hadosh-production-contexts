@@ -1,0 +1,15 @@
+session_id: prod-worker-20261217-1211-1efcce12
+12:11:32 step 1 RUN git fetch origin muse/sz-jobs (repo mirror)
+12:11:32 step 1 EXIT 0 head 21e016ab 12:11:14
+12:11:32 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15
+12:11:32 step 2 EXIT 0 type read
+12:11:37 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+12:11:41 step 3 EXIT 0 asks seen/open/lens=truth, 50 open asks all REPEATED
+12:11:41 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1211 --side ravi --run-kind production --claim
+12:12:17 step 4 EXIT 4 NONE claimable; 2 noema-side skips; blocked own PDF-FRESH-CHECK-U6-noema-R12
+12:12:17 step 5 RUN grep PIPELINE production/coverage lines + GRADUATED_COVERAGE header (lens truth)
+12:12:58 step 5 EXIT 0 PIPELINE 15:48:42Z claimable 3 noema/test, ravi ahead 0/0, coverage stale 22:36Z dup header
+12:12:58 DECIDE picked none exit4 = caught up, graduation bottleneck, no new MINT ask (A-305 covers ravi starvation)
+12:12:58 step 6 RUN write TLDR 20261217-1211.md + asks append
+12:12:58 step 6 EXIT 0 TLDR written
+12:13:03 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1211 wakeup --files TLDR session.log asks.jsonl --author ravi

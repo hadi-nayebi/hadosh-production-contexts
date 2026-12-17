@@ -1,0 +1,19 @@
+session_id: testb-worker-20261217-1225
+12:25:59 step 1 RUN grep -E ^(type_id|version): plans/job_types/ops/OPS-LANE-WAKEUP.md
+12:25:59 step 1 EXIT 0 type_id: OPS-LANE-WAKEUP
+12:25:59 step 2 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+12:26:01 step 2 EXIT 0 warning: The last gc run reported the following. Please correct the root cause
+12:26:01 step 3 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-testb-lane-tldr
+12:26:01 step 3 EXIT 0 seen
+12:26:01 step 4 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py open --job sz-testb-lane-tldr
+12:26:01 step 4 EXIT 0 🔴 REPEATED A-36 LANE · Reconcile local claim ledger with instance files: PDF-FRESH-CHECK-U9-ravi-R3 and U12-ravi-R4 are CLAIMABLE unclaimed in file but picker refused as claimed 47m/42m ago · evidence: TestB 1907 la
+12:26:01 step 5 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+12:26:01 step 5 EXIT 0 production
+12:26:01 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1225 --side ravi --claim
+12:26:23 step 6 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['OPS-LANE-WAKEUP-ravi-R3', 'PDF-FRESH-CHECK-U8-ravi-R9']
+12:26:49 step 7 RUN grep -E '^(lifecycle|claimed_by):' plans/job_instances/PDF-LEGIBILITY-U14-ravi-R13.md | head -5
+12:26:49 step 7 EXIT 0 lifecycle: IN_REVIEW
+12:26:49 step 8 RUN generate TLDR from asks open + lane_wake exit4 evidence
+12:26:49 step 8 EXIT 0 TLDR written asks=73
+12:26:49 step 9 RUN python3 plans/context/jobcommit.py TLDR-B1225 TestB-1225-wakeup-picked-none --files plans/hq/lane_wakeup/TestB/20261217-1225.md plans/hq/lane_wakeup/TestB/20261217-1225.session.log plans/hq/asks.jsonl --author ravi
+12:26:58 step 9 EXIT 0 QUEUED TLDR-B1225 report/done: TestB-1225-wakeup-picked-none (4 files, depth 1)

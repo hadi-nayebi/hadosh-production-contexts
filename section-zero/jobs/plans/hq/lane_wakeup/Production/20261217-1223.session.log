@@ -1,0 +1,16 @@
+session_id: prod1223-1797528227-worker
+12:23:47 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+12:23:47 step 1 EXIT 0 seen
+12:23:47 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+12:23:47 step 2 EXIT 0 🔴 REPEATED A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Production 1913 ASSET-ADOPT-U7T-r
+12:23:47 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+12:23:47 step 3 EXIT 0 allocation
+12:23:47 step 4 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs; git -C ~/workspace/section-zero/repo rev-parse --short=12 FETCH_HEAD
+12:23:50 step 4 EXIT 0 eaff9fb98b38
+12:23:50 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1223 --side ravi --run-kind production --claim
+12:24:18 step 5 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-FRESH-CHECK-U6-noema-R12']
+12:24:18 step 6 RUN head -5 plans/plan/PIPELINE.md; grep -m3 -E 'claimable|PRODUCTION|stars' plans/plan/PIPELINE.md; head -3 plans/plan/GRADUATED_COVERAGE.md 2>/dev/null || true
+12:24:18 step 6 EXIT 0 # PIPELINE — testing / graduated / next (generated 2026-12-17T15:48:42Z by core/jobs/pipeline.py; do not hand-edit)
+12:24:28 DECIDE picked none caught up, allocation lens repeat A-305/A-208, no new ask
+12:24:34 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1223 wakeup --files plans/hq/lane_wakeup/Production/20261217-1223.md plans/hq/lane_wakeup/Production/20261217-1223.session.log plans/hq/asks.jsonl --author ravi
+12:24:43 step 7 EXIT 0 QUEUED TLDR-P1223 depth51

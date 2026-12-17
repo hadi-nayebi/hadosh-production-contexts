@@ -1,0 +1,12 @@
+session_id: ctx-1217-1797527851-58003
+12:17:34 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo FETCH_HEAD=$(git rev-parse FETCH_HEAD); git log -1 --format="%H %ci %s" FETCH_HEAD
+12:17:36 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+12:17:41 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+12:17:41 step 2 EXIT 0 asks captured 59 lines
+12:17:41 DECIDE claim via picker only, take what it gives
+12:17:52 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1217 --side ravi --claim
+12:18:22 step 3 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+12:18:38 step 4 RUN write TLDR 20261217-1217.md + bound-line check
+12:18:38 step 4 EXIT 0 TLDR written, 55 open asks reprinted
+12:18:43 step 5 RUN python3 plans/context/jobcommit.py TLDR-1217 "Context 1217 picked none exit4" --files plans/hq/lane_wakeup/Context/20261217-1217.md plans/hq/lane_wakeup/Context/20261217-1217.session.log plans/hq/asks.jsonl --author ravi
+12:18:44 step 5 EXIT 0 2026-12-17 12:18:44 QUEUED TLDR-1217 done/done: Context 1217 picked none exit4 (4 files, depth 36)
