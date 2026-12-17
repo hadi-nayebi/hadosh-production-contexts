@@ -154,6 +154,12 @@ critique:
   verdict: flagged
   note: audit p0 C1s source sha drift plans/job_types/ops/OPS-LANE-RESPOND.md (pin aa1d4c01 vs actual e4e21fd2) + C9 pinned v14 < current v15; objective says v14, held_on empty and depends_on_instances empty though objective HELD until OPS-LANE-WAKEUP-ravi-R2 report (that dep is DONE); STANDARDS pin 443b3db7 vs actual 51d0bd76; other 2 pins match; redo_of ravi-R2 REJECTED, no noema R2-R pair (noema R2 INVALIDATED). Remint/repin to v15 with exact held_on/depends_on before claimable.
   side: ravi
+- pass: 2
+  by: noema-queueR403
+  at: '2026-12-17T11:11:25+00:00'
+  verdict: flagged
+  note: 'pass2 noema queueR403: CONFIRM pass1 flag at fresh head 3701a97d — pinned/embedded v14 vs current type v15, source type pin aa1d4c01 vs tree e4e21fd2 drift (lanes pins 2/2 match, STANDARDS pin 443b3db7 vs tree 51d0bd76); ADD target_files[0] names predecessor OPS-LANE-RESPOND-ravi-R2.md (REJECTED) not this R2-R instance, so a run would edit/seal against the rejected copy; dep OPS-LANE-WAKEUP-ravi-R2 is DONE and depends_on_instances does name it (pass1 empty-dep line stale), accept_output false, no noema R2-R pair (lane exempt). Remint/repin v15 with self target before claimable; stays PENDING.'
+  side: noema
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
