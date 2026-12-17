@@ -1,0 +1,11 @@
+session_id: exec2303-f48da372adf7
+RUN sync.py changed-files from execute-20261216-2234 base exit 0 head 60ea0a773d1fcca1f6353f32bdba0dabeefdc26a fetch 270 sparse_skip 8787 syncset 5/5 present
+DECIDE fresh types OPS-LANE-WAKEUP v13 / OPS-LANE-RESPOND v14 supersede body v10/v9; report in lane_wakeup/Execute/
+RUN read OPS-LANE-WAKEUP v13 + OPS-LANE-RESPOND v14 + lanes.noema.yaml (Execute=builder) + previous 2255 WAKEUP / 2234 TLDR exit 0
+RUN lane_wake.py --lane Execute --worker Execute-2303 --side noema --claim exit 4 (candidates skipped/refused, not standards-missing; resp-debt debt=4 oldest 20261216-2223 escalation-only)
+DECIDE picked none: sole builder candidate ASSET-ADOPT-U9T-noema-R9 CLAIM REFUSED ledger Reviews-2248 10m ago; no hand-claim, no mint, no side:ravi/side-less pick
+SKIP cross-review fallback: none offered by picker; PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 already DONE
+RUN census side:noema CLAIMABLE 2 (ASSET-ADOPT-U9T-noema-R9 + reviewer PDF-FRESH-CHECK-U9-noema-R3) SUBMITTED 3 BLOCKED 2 HELD 17 exit 0
+DECIDE claim-limbo unchanged since 2255; route to Reviews agent / Noema main in actions
+RUN OPS-LANE-WAKEUP v13 deliverable checks verbatim report_file plans/hq/lane_wakeup/Execute/20261216-2303.md lane Execute (see checks.out)
+RUN gh_batch commit report+session log, read back at remote head byte-identical (see commit.out)
