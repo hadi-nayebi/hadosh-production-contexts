@@ -1,0 +1,13 @@
+session_id: fwd2003-fb9959d14f4d0e83059582c236c582cfa531c451
+RUN sync diff-first fetch 19<50 fetch_gate exit 0 head bcc662239ee15171cf32de0110a99a2c15fbbf90
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Forward builder max_claimed 1; sync set verified; 2000 TLDR + 1957-resp read
+RUN lane_wake --lane Forward --worker Forward-2003 --side noema --claim exit 0 CLAIMED ASSET-ADOPT-U7T-noema-R8 kill 01:16:26Z
+DECIDE history: R6 PDF-absent and REF-uncited causes checked first, not repeated blindly
+RUN fetch REF+PDF blobs exit 0; sha256 PDF 2745c88571fc matches pdf_sha, REF 5cc9e14b35ba != evidence_sha 299ebea7d7e4; grep -F asset_path REF exit 1
+RUN pinned REF blob 9f14e9ad16ef sha256 matches evidence_sha and cites path exit 0
+BLOCKED step2 evidence mismatch at head, registry untouched, no entry appended
+RUN deliverable registry check verbatim exit 1
+RUN claim commit gh_batch exit 0 commit 29d4a698cc3c88bb7b8634a8fff2deb5da8ab7f1
+RUN jobs.py state ASSET-ADOPT-U7T-noema-R8 BLOCKED exit 0
+SKIP minting, side:ravi, team/HQ/inbox/dashboard posts, voice note, resp pre-write (worker layer)
+DECIDE seal BLOCKED, actions route REF restore/remint to leads via responding agent

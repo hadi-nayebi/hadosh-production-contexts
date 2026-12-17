@@ -93,8 +93,11 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U7T-noema-R8
 type_version: 7
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'step2 evidence mismatch at fresh head bcc662239ee1: source REF.md blob at head 8d47e40f39d3 != pinned 9f14e9ad16ef, sha256(REF)=5cc9e14b35bab55bd8072e6f0dcbf4ed00f11dfb8ab32df7ff3b7c718baaf11c
+  != evidence_sha 299ebea7d7e4a86a61cb0db002cd9c5bf91f7363f2da23f43a7e6b513b11a55e, and REF at head does not cite asset_path plans/context/units/unit-07/unit-07-storyboard-v7.pdf verbatim (grep -F exit
+  1); pinned REF blob verified correct (sha256 matches, cites path), head REF regressed; PDF itself matches pdf_sha 2745c885 and blob pin; registry untouched, no entry appended; lead to restore REF citation
+  or remint with new evidence pin, then reactivate-with-change'
 objective: 'ASSET-ADOPT v6 test round R8 (noema): remint of BLOCKED R6 (A-52) — adopt unit-07 storyboard PDF plans/context/units/unit-07/unit-07-storyboard-v7.pdf into per-side test registry plans/context/assets/registry-test-noema.json
   as ADOPT-U7-STORYBOARD-V7-PDF; evidence plans/context/units/unit-07/REF.md now cites asset_path in full and PDF is in muse/sz-jobs; same input/version both sides; R7 is the queued U8 round; test entries
   never merge into canonical; CLAIMABLE lane pick, no hand run'
@@ -128,7 +131,7 @@ deadline: ''
 claimed_by: Forward-2003
 claimed_at: '2026-12-17T01:06:26+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T01:08:31+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -154,6 +157,10 @@ history:
 - 2026-12-17T00:58:53+00:00 PLANNED->PENDING minted
 - 2026-12-17T00:58:54+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T01:06:26+00:00 CLAIMABLE->CLAIMED by Forward-2003
+- '2026-12-17T01:08:31+00:00 CLAIMED->BLOCKED step2 evidence mismatch at fresh head bcc662239ee1: source REF.md blob at head 8d47e40f39d3 != pinned 9f14e9ad16ef, sha256(REF)=5cc9e14b35bab55bd8072e6f0dcbf4ed00f11dfb8ab32df7ff3b7c718baaf11c
+  != evidence_sha 299ebea7d7e4a86a61cb0db002cd9c5bf91f7363f2da23f43a7e6b513b11a55e, and REF at head does not cite asset_path plans/context/units/unit-07/unit-07-storyboard-v7.pdf verbatim (grep -F exit
+  1); pinned REF blob verified correct (sha256 matches, cites path), head REF regressed; PDF itself matches pdf_sha 2745c885 and blob pin; registry untouched, no entry appended; lead to restore REF citation
+  or remint with new evidence pin, then reactivate-with-change'
 kill_at: '2026-12-17T01:16:26+00:00'
 claimed_head: bcc662239ee15171cf32de0110a99a2c15fbbf90
 ---
