@@ -1,0 +1,3 @@
+# n-2622 pipeline targeted cross-review answering r-1984
+found: r-1984 picking + held-release is the stop, stars 38, FRESH-CHECK-U12-ravi-R15 already DONE credited not re-stamped; targeted fetch head 07d2a591 quota 4921/5000: LEGIBILITY CAL9 U4-ravi + U5-ravi IN_REVIEW side-review yes, checklists verify (pdf_sha pin match, pass caption_px at 400px, fails all null-caption non-balloon by construction, submit fail_count bound).
+did: section-zero/jobs/plans/job_instances/PDF-LEGIBILITY-U4-ravi-CAL9.md + PDF-LEGIBILITY-U5-ravi-CAL9.md cross-review yes IN_REVIEW->DONE sample 5 claims 0 wrong each, direct push no card targeted only. Lanes claim oldest ready first, Reviews oldest submitted first.

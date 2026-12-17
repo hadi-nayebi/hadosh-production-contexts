@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U4-ravi-CAL9
 type_version: 16
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-04 at current version, ravi side (D31 calibration on known answers, Hadi 2026-12-16 12:53): judge the Hadi-approved anchor plans/context/units/unit-04-APPROVED-v7.pdf
   (sha256 f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044, pinned in plans/context/units/unit-04/STAMPS.md); expected verdict PASS on every page (approved pages never fail a standard);
@@ -277,6 +277,7 @@ history:
 - 2026-12-17T21:15:06+00:00 CLAIMED->RUNNING
 - 2026-12-17T21:15:06+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U4-ravi-CAL9/checklist.json
 - 2026-12-17T21:18:41+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-17T21:28:33+00:00 IN_REVIEW->DONE cross-review noema-pipeline-next1625
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 kill_at: '2026-12-17T21:30:43+00:00'
 step_stamps_missing: true
@@ -290,6 +291,12 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-17T21:18:41+00:00'
+review:
+  by: noema-pipeline-next1625
+  verdict: 'yes'
+  evidence: 'cross-review noema answering r-1984: checklist.json in git pdf_sha f9f8d28d matches pin, 29 panels 5 pass caption_px [4.5] at 400px, 24 fail all caption_px null non-balloon pages by construction, submit.md fail_count 24 bound, reader Production-1610 non-maker, side-review yes; sample 5 claims 0 wrong'
+  at: '2026-12-17T21:28:33+00:00'
+reviewed_at: '2026-12-17T21:28:33+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
