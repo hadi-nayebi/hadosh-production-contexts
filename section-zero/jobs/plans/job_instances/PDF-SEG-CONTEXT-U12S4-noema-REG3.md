@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S4-noema-REG3
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round 3 (graduated PDF-SEG-CONTEXT v12 re-tested; test, no star, accept_output false, FAIL reopens type as proposal to Noema). Input: unit-12 S4 from DONE PDF-SEGMENT-U12-ravi-PROD,
   a mid-unit segment (prev S3) where earlier rounds used openings (U7S1, U10S1). Objective: continuity carry-over from the previous segment; compare against PDF-SEG-CONTEXT-U12S4-ravi-PROD. Same input both
@@ -103,8 +103,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0125
+claimed_at: '2026-12-17T06:26:23+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -129,7 +129,14 @@ input_sha: a43486d6917a78504e913fa99a57603d2d9d3065
 history:
 - 2026-12-17T05:39:33+00:00 PLANNED->PENDING minted
 - 2026-12-17T05:40:52+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T06:26:23+00:00 CLAIMABLE->CLAIMED by Production-0125
+kill_at: '2026-12-17T06:46:23+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
+run_by_other_side: ravi-Production after 45m claim deadline
+paired_makers:
+- Production
+- Context
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

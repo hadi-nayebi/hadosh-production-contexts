@@ -1,0 +1,68 @@
+session_id: prod-20261217-0122-a7f3
+01:22:11 DECIDE worker PART A only; stamp 20261217-0122; Production-0122
+01:22:14 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format='%h %ci %s' FETCH_HEAD
+01:22:16 step 1 EXIT 0 20d9fb171 2026-12-17 01:21:49 -0500 Reviews 0118 WAKEUP picked none duplicate-claim refused
+01:22:19 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+01:22:19 step 2 EXIT 0 ---
+01:22:22 step 3 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-prod-lane-tldr; echo ---OPEN---; python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py open --job sz-prod-lane-tldr; echo ---LENS---; python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+01:22:23 step 3 EXIT 0 seen
+01:22:26 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0122 --side ravi --run-kind production --claim
+01:23:02 step 4 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+01:23:08 DECIDE claimed OPS-LANE-WAKEUP-noema-R2 other-side 59m claim-deadline; read instructions file before step 2
+01:23:13 step 5 RUN for f in plans/job_instances/OPS-LANE-WAKEUP-noema-R1.md plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md plans/hq/lane_wakeup/TestB/20261217-0115.session.log plans/hq/lane_wakeup/TestB/20261217-0119.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/job_instances/OPS-LANE-WAKEUP-noema-R2.md; do echo ===== $f; sed -n '1,80p' $f; done
+01:23:13 step 5 EXIT 0 ===== plans/job_instances/OPS-LANE-WAKEUP-noema-R1.md
+01:23:19 step 6 RUN python3 - <<'PY'
+import re
+for f in ['plans/job_instances/OPS-LANE-WAKEUP-noema-R1.md','plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md','plans/job_instances/OPS-LANE-WAKEUP-noema-R2.md']:
+    t=open(f).read(); fm=t.split('---',2)[1]
+    print('=====',f)
+    for k in ['instance_id','type_version','lifecycle','objective','report_file','lane','lead','claimed_by','claimed_at','run_kind','accept_output','side','target_files']:
+        m=re.search(rf'^{k}:.*$',fm,re.M); print(m.group(0)[:300] if m else k+': MISSING')
+    # body tail
+    print('--- body tail ---'); print(t.split('---',2)[2][-1200:])
+for f in ['plans/hq/lane_wakeup/TestB/20261217-0119.md','plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md']:
+    print('=====',f); print(open(f).read()[:4000])
+print('===== session log head/tail')
+s=open('plans/hq/lane_wakeup/TestB/20261217-0115.session.log').read().splitlines(); print(chr(10).join(s[:5]+['...']+s[-5:]))
+PY
+01:23:19 step 6 EXIT 0 ===== plans/job_instances/OPS-LANE-WAKEUP-noema-R1.md
+01:23:25 step 7 RUN python3 - <<'PY'
+import re
+for f in ['plans/job_instances/OPS-LANE-WAKEUP-noema-R1.md','plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md','plans/job_instances/OPS-LANE-WAKEUP-noema-R2.md']:
+    t=open(f).read(); print('=====',f)
+    for k in ['instance_id','type_version','lifecycle','objective','report_file','lane','lead','claimed_by','claimed_at','run_kind','accept_output','side','target_files','may_create_paths','source']:
+        ms=re.findall(rf'^{k}:.*$',t,re.M); print((ms[-1][:400] if ms else k+': MISSING'))
+PY
+ls -la plans/hq/lane_wakeup/Forward/ 2>&1 | head -20; ls plans/hq/lane_wakeup/Production/ | tail -5
+01:23:25 step 7 EXIT 0 ===== plans/job_instances/OPS-LANE-WAKEUP-noema-R1.md
+01:23:29 step 8 RUN cat plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-WAKEUP-noema-R2.md; echo =====; ls -la plans/hq/lane_wakeup/Production/20261217-0119.md plans/hq/lane_wakeup/Production/20261217-0119-resp.md; head -30 plans/hq/lane_wakeup/Production/20261217-0119.md
+01:23:29 step 8 EXIT 0 [WAKEUP · Execute · STANDARD] 0110
+01:23:36 step 9 RUN for f in plans/job_types/ops/OPS-LANE-WAKEUP.md plans/job_types/lanes/lanes.ravi.yaml plans/job_types/lanes/lanes.noema.yaml plans/context/STANDARDS.draft.json; do echo $f $(git -C ~/workspace/section-zero/polish hash-object $f 2>/dev/null || python3 -c "import hashlib,sys; d=open('$f','rb').read(); print(hashlib.sha1(b'blob '+str(len(d)).encode()+b'\\x00'+d).hexdigest())"); done; python3 plans/core/jobs/jobs.py --help 2>&1 | head -40
+01:23:36 step 9 EXIT 0 plans/job_types/ops/OPS-LANE-WAKEUP.md ab5a6c51fae5b2f8b6118a4edf9c0d8366c1f01c
+01:23:41 step 10 RUN python3 plans/core/jobs/jobs.py seal --help; python3 plans/core/jobs/jobs.py check --help
+01:23:41 step 10 EXIT 0 usage: jobs.py seal [-h] --output OUTPUT [--no-commit] instance
+01:23:54 step 11 RUN python3 - <<'PY'
+import yaml
+t=open('plans/job_instances/OPS-LANE-WAKEUP-noema-R2.md').read().splitlines()
+assert t[0]=='---'
+end=[i for i,l in enumerate(t[1:],1) if l=='---'][0]
+fm=yaml.safe_load(chr(10).join(t[1:end]))
+for k in ['instance_id','lifecycle','claimed_by','lane','lead','side','run_kind','report_file','target_files','may_create_paths']:
+    print(k, fm.get(k))
+for i,d in enumerate(fm['deliverables'],1):
+    print('deliverable',i,d['kind'],d['path'],'check_len',len(d['check']))
+    open(f'/home/hatch/workspace/scratch/prod0122-check{i}.sh','w').write(d['check']+chr(10))
+PY
+01:23:54 step 11 EXIT 0 instance_id OPS-LANE-WAKEUP-noema-R2
+01:23:58 step 12 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp production --concept C425 --what 'land or void Execute-0110 claim/seal of OPS-LANE-WAKEUP-noema-R2 so picker stops re-claiming an already-run test instance on another lane' --evidence 'Production 0122 claimed OPS-LANE-WAKEUP-noema-R2 other-side 59m; Forward TEST report already existed from Execute-0110 wake (claimed 01:08, sealed SUBMITTED claimed_by Execute-0110, claim/seal queued CLAIM-Execute-0110/ENG-seal-06091457 never landed, instance still CLAIMABLE in git)'
+01:23:59 step 12 EXIT 0 A-197
+01:24:17 step 13 RUN python3 ~/workspace/scratch/prod0122_reports.py && bash ~/workspace/scratch/prod0122-check1.sh; echo check1_exit=$?; bash ~/workspace/scratch/prod0122-check2.sh; echo check2_exit=$?
+01:24:17 step 13 EXIT 0 wrote reports mins 2.2 counts {'RUN': 13, 'DECIDE': 2, 'UNCLEAR': 0, 'BLOCKED': 0, 'SKIP': 0}
+01:24:21 step 14 RUN python3 plans/core/jobs/jobs.py seal OPS-LANE-WAKEUP-noema-R2 --output plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-WAKEUP-noema-R2.md; echo seal_exit=$?; grep -E '^(lifecycle|claimed_by):' plans/job_instances/OPS-LANE-WAKEUP-noema-R2.md | tail -2
+01:24:22 step 14 EXIT 0 OPS-LANE-WAKEUP-noema-R2 Test round R2 OPS-LANE-WAKEUP v14 (accept_output false): next real wake of Forward runs as this test instance; report judged against gi
+01:24:26 step 15 RUN python3 ~/workspace/scratch/prod0122_reports.py && bash ~/workspace/scratch/prod0122-check1.sh; echo check1_exit=$?
+01:24:26 step 15 EXIT 0 wrote reports mins 2.4 counts {'RUN': 16, 'DECIDE': 3, 'UNCLEAR': 1, 'BLOCKED': 1, 'SKIP': 1}
+01:24:36 step 16 RUN python3 ~/workspace/scratch/prod0122_reports.py && bash ~/workspace/scratch/prod0122-check1.sh; echo check1_exit=$?; cat plans/hq/lane_wakeup/Production/20261217-0122.session.log
+01:24:36 step 16 EXIT 0 wrote reports mins 2.5 counts {'RUN': 16, 'DECIDE': 2, 'UNCLEAR': 0, 'BLOCKED': 0, 'SKIP': 0}
+01:24:41 step 17 RUN sed -i 's/session: RUN 16/session: RUN 17/' plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-WAKEUP-noema-R2.md plans/hq/lane_wakeup/Production/20261217-0122.md && bash ~/workspace/scratch/prod0122-check1.sh && echo check1_exit=0 && python3 plans/context/jobcommit.py TLDR-P0122 'Production wakeup 0122 OPS-LANE-WAKEUP-noema-R2 other-side test' --files plans/job_instances/OPS-LANE-WAKEUP-noema-R2.md plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-WAKEUP-noema-R2.md plans/hq/lane_wakeup/Production/20261217-0122.md plans/hq/lane_wakeup/Production/20261217-0122.session.log plans/hq/asks.jsonl --author ravi
+01:24:48 step 17 EXIT 0 check1_exit=0

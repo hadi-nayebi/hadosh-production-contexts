@@ -1,0 +1,23 @@
+session_id: testb-20261217-0123-62fab273
+01:23:18 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?; git log --oneline -3 FETCH_HEAD
+01:23:19 step 1 EXIT 0 fatal: failed to run repack
+01:23:23 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0123 --side ravi --claim; echo lane_exit=$?
+01:23:56 step 2 EXIT 0 lane_exit=0
+01:23:59 step 3 RUN sed -n '1,120p' plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-REG4.md
+01:23:59 step 3 EXIT 0 lifecycle: IN_REVIEW
+01:24:01 step 4 RUN sed -n '120,220p' plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-REG4.md; echo ---DRAFT; cat plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-REG4/draft.json; echo ---SUBMIT; cat plans/hq/inbox_ravi/PDF-SEG-DRAFT-U13S5-ravi-REG4-submit.md
+01:24:01 step 4 EXIT 0 result: draft.json 2 panels P11/P12 beats B104/B104.1, briefs+prompts written, axis_labels empty (no axes shown), balloons verbatim locked transcript
+01:24:05 step 5 RUN python3 ~/workspace/scratch/testb-0123-checks.py
+01:24:06 step 5 EXIT 0 5 hq_note exit 0 note: PASS
+01:24:11 step 6 RUN python3 ~/workspace/scratch/testb-0123-check2.py; git hash-object plans/job_instances/PDF-SEG-CONTEXT-U13S5-ravi-PROD/context_pack.md plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json plans/context/units/unit-13/TRANSCRIPT_LOCKED.md plans/context/STANDARDS.draft.json; ls plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-REG4/briefs/
+01:24:11 step 6 EXIT 0 P12.txt
+01:24:14 step 7 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; echo seen_exit=$?; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+01:24:14 step 7 EXIT 0 growth
+01:24:16 step 8 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-0123-open.txt; echo open_exit=$?; wc -l ~/workspace/scratch/testb-0123-open.txt; head -5 ~/workspace/scratch/testb-0123-open.txt
+01:24:16 step 8 EXIT 0 🔴 REPEATED A-59 LANE · Calibrate PDF-FRESH-CHECK V22/V43 lettering scope: same U9 input scored done 0.81 noema vs 0.759 ravi, V22 video-frame rule failed on PDF captions one side, V43 balloon rule passed on typed caption
+01:24:36 step 9 RUN python3 ~/workspace/scratch/testb-0123-tldr.py && head -14 plans/hq/lane_wakeup/TestB/20261217-0123.md && tail -3 plans/hq/lane_wakeup/TestB/20261217-0123.md
+01:24:37 step 9 EXIT 0 🔍 lens: growth — no growth this wake: third fallback review of the same IN_REVIEW instance (0110, 0115, 0123) with identical 4/5 evidence, while the mint-on-empty queue head PDF-FRESH-CHECK-U13-ravi-R7 is refused on a st
+01:24:40 step 10 RUN python3 plans/context/jobcommit.py TLDR-B0123 'TestB wakeup 0123 fallback review PDF-SEG-DRAFT-U13S5-ravi-REG4' --files plans/hq/lane_wakeup/TestB/20261217-0123.md plans/hq/lane_wakeup/TestB/20261217-0123.session.log plans/hq/asks.jsonl --author ravi; echo jobcommit_exit=$?; cat plans/hq/lane_wakeup/TestB/20261217-0123.session.log
+01:24:48 step 10 EXIT 0 01:24:40 step 10 RUN python3 plans/context/jobcommit.py TLDR-B0123 'TestB wakeup 0123 fallback review PDF-SEG-DRAFT-U13S5-ravi-REG4' --files plans/hq/lane_wakeup/TestB/20261217-0123.md plans/hq/lane_wakeup/TestB/20261217
+01:24:55 step 11 RUN python3 plans/context/jobcommit.py TLDR-B0123 'TestB wakeup 0123 fallback review PDF-SEG-DRAFT-U13S5-ravi-REG4' --files plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-REG4.md plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-REG4/draft.json plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-REG4/briefs/P11.txt plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-REG4/briefs/P12.txt plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-REG4/briefs/P11.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U13S5-ravi-REG4/briefs/P12.prompt.txt plans/hq/inbox_ravi/PDF-SEG-DRAFT-U13S5-ravi-REG4-submit.md plans/hq/lane_wakeup/TestB/20261217-0123.md plans/hq/lane_wakeup/TestB/20261217-0123.session.log plans/hq/asks.jsonl --author ravi; echo jobcommit_exit=$?
+01:24:57 step 11 EXIT 0 jobcommit_exit=0
