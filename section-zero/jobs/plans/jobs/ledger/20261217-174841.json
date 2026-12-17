@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "ENG-review-claim-22461858",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U13-noema-R19.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review-claim: PDF-LEGIBILITY-U13-noema-R19",
+  "enqueued_at": 1797547579.5633557
+ },
+ {
+  "job_id": "ENG-review-22462714",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U13-noema-R19.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U13-noema-R19",
+  "enqueued_at": 1797547588.7089102
+ },
+ {
+  "job_id": "TLDR-1735",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1734-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1734-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1734 accept",
+  "enqueued_at": 1797547663.9819973
+ }
+]
