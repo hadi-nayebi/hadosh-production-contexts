@@ -728,6 +728,32 @@ def isolation_consumer(iso=None):
         return 1, "REFUSED isolation_check silent outside change passed"
     return 0, "isolation checker wired: honest passes, silent change refuses"
 
+def selftest_gate(argv, runner=None, env=None):
+    """objquest96 (r-1640): generation runs --selftest first.
+
+    A red selftest nobody runs is a gate that does not exist
+    (watchdog0438: plants 37/40 stale-red at head while PIPELINE.md
+    kept regenerating). Generation and --check both refuse when the
+    selftest fails; the --selftest run itself and the gated child
+    (env marker) skip, so there is no recursion.
+    """
+    env = os.environ if env is None else env
+    if "--selftest" in argv or env.get("PIPELINE_SELFTEST_GATE") == "done":
+        return 0, ""
+    if runner is None:
+        import subprocess
+        def runner():
+            child_env = dict(os.environ, PIPELINE_SELFTEST_GATE="done")
+            r = subprocess.run([sys.executable, os.path.abspath(__file__),
+                                "--selftest"], env=child_env,
+                               capture_output=True, text=True)
+            return r.returncode, (r.stdout + r.stderr).strip()
+    code, out = runner()
+    if code:
+        return code, ("REFUSED pipeline selftest red; generation "
+                      f"refused\n{out}")
+    return 0, out
+
 def main(argv):
     if "--selftest" in argv:
         inst = [{"type_id": "A", "instance_id": "A-1", "lifecycle": "CLAIMABLE", "side": "noema"},
@@ -1203,7 +1229,19 @@ def main(argv):
         _spp = render(_ip, {"FC": {"stars": [1, 2]}}, {"FC": {"group": "pdf"}},
                       now="2026-12-17T07:33:00Z", queue={("FC", "noema"): 3})
         assert "-> pending 2 -> claimable 1" in _spp and "| blocked 2 |" in _spp, _spp  # 59 pending/blocked stages visible
-        print("pipeline selftest 59/59 PASS"); return 0
+        # 60-61 objquest96: generation gate refuses on red selftest,
+        # passes on green, and never recurses into itself.
+        _gc, _gm = selftest_gate([], runner=lambda: (1, "plant red"), env={})
+        assert _gc == 1 and "REFUSED pipeline selftest red" in _gm, _gm
+        assert selftest_gate([], runner=lambda: (0, "ok"), env={})[0] == 0
+        assert selftest_gate(["--selftest"], runner=lambda: (1, "x"),
+                             env={})[0] == 0
+        assert selftest_gate([], runner=lambda: (1, "x"),
+                             env={"PIPELINE_SELFTEST_GATE": "done"})[0] == 0
+        print("pipeline selftest 61/61 PASS"); return 0
+    _gc, _gm = selftest_gate(argv)
+    if _gm: print(_gm)
+    if _gc: return _gc
     _inst, _ledger, _catalog, _drafts, _queue, _holds = collect()
     _fresh, _why = ledger_freshness(PLANS, _inst)
     if not _fresh:
