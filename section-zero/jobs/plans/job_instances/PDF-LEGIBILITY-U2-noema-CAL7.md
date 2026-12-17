@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U2-noema-CAL7
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: REJECTED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-02 at v16 (D31 calibration on known answers, Hadi 2026-12-16 12:53; MINTCRIT pass2 remint (CAL5 carried old resolved checks: rule V22, min 36; CAL6 objective
   wrongly said >=1080px render; flagged by lane critiques): the CAL3 noema copy sat HELD at v13 on ''V22 sourced-range research'', which has bound as the V22/V43 split, and the ravi copy ran at superseded
@@ -241,12 +241,21 @@ history:
 - 2026-12-17T08:34:57+00:00 CLAIMABLE->CLAIMED by Reviews-0308
 - 2026-12-17T08:38:20+00:00 CLAIMED->RUNNING
 - 2026-12-17T08:38:20+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U2-noema-CAL7/checklist.json
+- 2026-12-17T08:42:48+00:00 SUBMITTED->IN_REVIEW by ravi-TestB-agent
+- 2026-12-17T08:42:48+00:00 IN_REVIEW->REJECTED cross-review checks 4/6 renders missing, checklist fail_count 11 vs expected PASS, embedded v13 vs type v16
 kill_at: '2026-12-17T08:54:57+00:00'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 claimed_head: 993e9fa9ef5171d832b68b2907ad4144bd6fa034
 seal_output: plans/job_instances/PDF-LEGIBILITY-U2-noema-CAL7/checklist.json
+reviewed_at: '2026-12-17T08:42:48+00:00'
+review_wait_minutes: 4.5
+review:
+  by: ravi-TestB-agent
+  verdict: 'no'
+  evidence: cross-review checks 4/6 renders missing, checklist fail_count 11 vs expected PASS, embedded v13 vs type v16
+  at: '2026-12-17T08:42:48+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-ravi-R10
 type_version: 16
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 10 unit-08 at v16, ravi side: judge the unit-08 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/unit-08.pdf (sha256 123dac0fc06f697b9e0ce845e1e0e82bae99440980862c731f2e067d94640f69,
   real owed production input, this pdf_sha never legibility-judged); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json V43) plus banned default-sans set;
@@ -252,6 +252,7 @@ history:
 - 2026-12-17T08:01:04+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 - '2026-12-17T08:30:35+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T07:59:34+00:00, age 31m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T08:42:19+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T08:16:34+00:00'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
@@ -270,6 +271,14 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T07:59:34+00:00, age 31m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T08:30:35+00:00'
+reviewed_at: '2026-12-17T08:42:19+00:00'
+review_wait_minutes: 42.8
+review:
+  by: check-review
+  verdict: 'yes'
+  evidence: 'deadline-fallback check-review sprint 0332: deliverable checks rerun verbatim 6/6 exit 0 (checklist, pdf_binding, render_width, render_set, font_binding, hq_note), side-review yes by Context-agent
+    stands, submit 15/15 panels fail V5 banned Helvetica on pre-V44 assemble PDF as recorded, review wait ~40m past 30m deadline (submitted 2026-12-17T07:59:34Z, reassigned fallback-lane 08:30:35Z)'
+  at: '2026-12-17T08:42:19+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

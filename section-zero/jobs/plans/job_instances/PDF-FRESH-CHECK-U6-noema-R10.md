@@ -163,7 +163,13 @@ input_space: unit-06 whole-unit PDF 430976d4821a (first FRESH-CHECK on unit-06)
 same_input_reason: 'MINTCRIT pass2 remint on the same input: the earlier copy carried a wrong value inside its deliverable checks (clone_mint flaw, fixed); same input both sides'
 minted_by: noema
 input_sha: b47d41111d5ca4e14d315e8c6cecb1f54a11690f
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T08:42:53+00:00'
+  verdict: flagged
+  note: 'pass1 Production: audit PENDING p0 C1e embedded video_json_sha stale; pair same input, pdf 430976d4 + transcript 5783715d pins match actual, dep PDF-ASSEMBLE-U6-ravi-REG3 DONE, priority17 accept_output false; FLAG standards source pin + blind video_json_sha abf1da27 vs actual STANDARDS cd3798bd both copies, objective v11 round9 vs type_version12 R10, embedded version11; same A-229/A-235 class, stays PENDING'
+  side: ravi
 history:
 - 2026-12-17T07:59:28+00:00 PLANNED->PENDING minted
 ---

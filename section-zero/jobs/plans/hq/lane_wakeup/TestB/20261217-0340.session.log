@@ -1,0 +1,18 @@
+session_id: worker-TestB-20261217-0340-a1
+03:40:48 step 1 RUN git fetch + read OPS-LANE-WAKEUP + last TLDR
+03:40:51 step 1 EXIT 0 read wakeup type and last TLDR
+03:40:59 step 2 RUN asks seen/open/lens + lane_wake claim
+03:41:27 step 2 EXIT 0 asks+lane_wake run, see output
+03:41:33 step 3 RUN grep prior review TLDRs + instance fm/checklist/submit
+03:41:33 step 3 EXIT 0 instance read
+03:41:39 step 4 RUN instance fm tail + rerun deliverable checks verbatim
+03:41:41 step 4 EXIT 0 checks rerun
+03:41:47 step 5 RUN grep picked review TLDR example
+03:41:47 step 5 EXIT 0 example read
+03:41:54 step 6 RUN asks add x2
+03:41:55 step 6 EXIT 0 asks added
+03:42:24 DECIDE cross-review evidence only, worker does not stamp; checks 4/6 honest, verdict no recommended to agent
+03:42:24 step 7 RUN write TLDR + jobcommit TLDR-B0340
+03:42:24 step 7 EXIT 0 TLDR written
+03:42:29 step 8 RUN jobcommit retry with instance+deliverables+submit per gate refusal
+03:42:30 step 8 EXIT 0 jobcommit retry run

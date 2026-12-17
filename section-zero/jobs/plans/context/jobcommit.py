@@ -1105,7 +1105,7 @@ ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^plan/glossary\.json$'),  # 1644 SPEC-1640a refused: glossary refresh (json+md+spec) is paperwork, rowless
               re.compile(r'^plan/deviation_queue\.json$'),  # A-13 DEV-1811c refused: deviation re-rank queue (deviation job is the only writer), exact path rowless
               re.compile(r'^job_instances/[^/]+\.md$'),
-              re.compile(r'^job_instances/[^/]+/(?!instance\.md$)[A-Za-z0-9_./-]+\.(?:json|md|txt)$'),  # 2350 F2: instance deliverable rowless; txt = briefs/prompts (0100 F3: .txt briefs broke rowless, fell into phantom self-mint)
+              re.compile(r'^job_instances/(?!\.\./)[^/]+/(?!instance\.md$)[A-Za-z0-9_./-]+$'),  # 2350 F2: instance deliverable rowless (0100 F3: .txt briefs); A-237: ENGPIN seal_manifest queues instance + every owned output (render .png, .pdf, .files/ sidecars) under ENG-seal-<ts>, so any ext under job_instances/<iid>/ or <iid>.files/ is rowless -- json|md|txt only refused the 0241 LEGIBILITY seal 'no job file ENG-seal-02492159' and restored CLAIMED. Binary still gated by BINARY-ROUTE to this tree.
               re.compile(r'^hq/inbox_ravi/[A-Za-z0-9_.-]+-submit\.md$'),  # 2350 F2: submit note rowless
               re.compile(r'^hq/_workclaims/[a-z0-9][a-z0-9-]*\.lock$'),  # MAIN-1905r: rule 16 demands the work-claim lock in the same commit set, yet the lock itself was refused rowless (lane_wake edit unpushable)
               re.compile(r'^context/assets/registry(-test-(ravi|noema))?\.json$'),  # MAIN-1743a: asset registry + per-side test copies (r-1230/n-2251) are job-system state; seed/entry commits refused rowless without this
@@ -1199,6 +1199,16 @@ def test_rowless():
          'job_instances/X-1/briefs/P1.txt', 'job_instances/X-1/briefs/P1.prompt.txt',
          'hq/lane_tldr/Context/20261216-0100.md',
          'hq/lane_tldr/Context/20261216-0100.session.log']))
+    case('ENGPIN seal set with renders rowless, png outside instance tree refused (A-237)', rowless_ok(
+        ['job_instances/PDF-LEGIBILITY-U11-ravi-R9.md',
+         'job_instances/PDF-LEGIBILITY-U11-ravi-R9/checklist.json']
+        + [f'job_instances/PDF-LEGIBILITY-U11-ravi-R9/render-{i}.png' for i in range(1, 6)]
+        + ['hq/inbox_ravi/PDF-LEGIBILITY-U11-ravi-R9-submit.md',
+           'job_instances/X-1.files/P1-plate.png', 'job_instances/X-1/unit.pdf'])
+        and not rowless_ok(['job_instances/render-1.png'])
+        and not rowless_ok(['hq/render-1.png'])
+        and not rowless_ok(['job_instances/X-1/instance.md'])
+        and not rowless_ok(['job_instances/../hq/render-1.png']))
     case('RAVI_MISTAKES rowless, other hq md + lookalike refused', rowless_ok(['hq/RAVI_MISTAKES.md'])
          and not rowless_ok(['hq/RAVI_MISTAKES.md.bak']) and not rowless_ok(['hq/OTHER_MISTAKES.md']))
     case('hq other refused', not rowless_ok(['hq/NUMBERS.json']))

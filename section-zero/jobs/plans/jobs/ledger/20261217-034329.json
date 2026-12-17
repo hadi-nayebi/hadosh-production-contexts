@@ -1,0 +1,240 @@
+[
+ {
+  "job_id": "TLDR-0107a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided binds real producer shape (n-2380 major): presence + claimed_by side token, plants 116/116; answer n-2379/80/81 r-1486",
+  "enqueued_at": 1797487831.0290856
+ },
+ {
+  "job_id": "TLDR-0137a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided presence gate landed from local tree (n-2388/n-2389 flag verified) + r-1504 answering n-2388/n-2389",
+  "enqueued_at": 1797489273.559698
+ },
+ {
+  "job_id": "TLDR-0142a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0142: land D64 one_sided star_ledger + ledger 37 + hourly + asks + r-1510 answering n-2389",
+  "enqueued_at": 1797489775.4446046
+ },
+ {
+  "job_id": "TLDR-0144a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "land D64 one_sided star gate (n-2389 correction) + r-1513 + asks + hourly rates",
+  "enqueued_at": 1797490089.1534991
+ },
+ {
+  "job_id": "TLDR-0339",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-0338-resp.md",
+   "hq/lane_wakeup/TestB/20261217-0338-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0338 accept",
+  "enqueued_at": 1797496841.1998675
+ },
+ {
+  "job_id": "ASKS-0341",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "close A-159 A-188 A-199 A-216 A-217 A-230 verified evidence",
+  "enqueued_at": 1797496846.6770735
+ },
+ {
+  "job_id": "TLDR-0338",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-0338-resp.md",
+   "hq/lane_wakeup/Context/20261217-0338-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0338",
+  "enqueued_at": 1797496886.2346375
+ },
+ {
+  "job_id": "A237-0342",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-237 seal auto-commit fix: jobcommit ROWLESS_OK instance-deliverable regex was json|md|txt only, so ENGPIN cli_seal manifest (instance + checklist + render-1..5.png + submit note, Context 0241 PDF-LEGIBILITY-U11-ravi-R9) refused 'no job file ENG-seal-02492159' and seal restored CLAIMED; any ext under job_instances/<iid>/ or <iid>.files/ now rowless (BINARY-ROUTE already gates binary to that tree), traversal shape refused; planted exact 8-file seal set + lookalikes in test_rowless. Tests: exact ENG-seal-02492159 dry-run rowless files=8 exit0 (was exit1), pinned_checks 15/15, jobs selftest 324/324, jobcommit --test same 2 pre-existing inbox-batch rule20/rule21 FAILs as pristine git copy, new A-237 case PASS",
+  "enqueued_at": 1797496935.0118883
+ },
+ {
+  "job_id": "ENG-review-08421981",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R10.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U8-ravi-R10",
+  "enqueued_at": 1797496940.7457106
+ },
+ {
+  "job_id": "TLDR-B0340",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-0340.md",
+   "hq/lane_wakeup/TestB/20261217-0340.session.log",
+   "job_instances/PDF-LEGIBILITY-U2-noema-CAL7.md",
+   "job_instances/PDF-LEGIBILITY-U2-noema-CAL7/anchor-record.txt"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0340 cross-review PDF-LEGIBILITY-U2-noema-CAL7 checks 4/6",
+  "enqueued_at": 1797496950.203566
+ },
+ {
+  "job_id": "ENG-review-08424835",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U2-noema-CAL7-R.md",
+   "job_instances/PDF-LEGIBILITY-U2-noema-CAL7.md"
+  ],
+  "deletes": [],
+  "lines_added": 262,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U2-noema-CAL7-R, PDF-LEGIBILITY-U2-noema-CAL7",
+  "enqueued_at": 1797496968.9713557
+ },
+ {
+  "job_id": "TLDR-0341",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-0340-resp.md",
+   "hq/lane_wakeup/TestB/20261217-0340-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0340 blocked",
+  "enqueued_at": 1797496970.0164568
+ },
+ {
+  "job_id": "ENG-critique-03425305",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U6-noema-R10.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-FRESH-CHECK-U6-noema-R10",
+  "enqueued_at": 1797496973.705652
+ },
+ {
+  "job_id": "SWEEP-0343",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-0338-resp.md",
+   "hq/team_ravi/context-20261217-0341__context__0341.md",
+   "hq/team_ravi/production-20261217-0340__production__0340.md",
+   "hq/team_ravi/testb-20261217-0340__testb__0340.md"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
