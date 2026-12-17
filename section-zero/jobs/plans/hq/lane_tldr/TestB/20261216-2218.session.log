@@ -1,0 +1,20 @@
+session_id: sz-testb-20261216-2218-73448-1797477534
+22:18:54 step 1 RUN head -200 plans/job_types/ops/OPS-LANE-TLDR.md; cat previous 2215 TLDR+log
+22:18:54 step 1 EXIT 0 OPS-LANE-TLDR v12 read, previous pair present
+22:19:01 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+22:19:05 step 2 EXIT 0 fb7974484 batch 22:18:30: 2 jobs (+76 -0 lines, 6 files)
+22:19:11 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+22:19:11 step 3 EXIT 0 asks seen/open/lens captured
+22:19:17 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2218 --side ravi --claim
+22:19:32 step 4 EXIT 4 lane_wake claim result in scratch
+22:19:39 step 5 RUN grep lifecycle of 7 SKIPPED instances; ls 2215 pair
+22:19:39 step 5 EXIT 0 lifecycles verified
+22:19:51 DECIDE picked none exit4; no job to run, TLDR MINIMAL, route via existing A-37/A-70, no new ask (repeat)
+22:19:51 step 6 RUN git status --porcelain plans/hq/asks.jsonl; date
+22:19:51 step 6 EXIT 0 status checked
+22:19:57 step 7 RUN ls -l plans/hq/asks.jsonl; tail -1 plans/hq/asks.jsonl
+22:19:57 step 7 EXIT 0 asks ledger checked
+22:20:29 step 8 RUN write plans/hq/lane_tldr/TestB/20261216-2218.md; cat plans/AGENTS.md; python shape check on TLDR bound lines
+22:20:29 step 8 EXIT 0 TLDR written, house rules read, shape check ok
+22:20:35 step 9 RUN python3 plans/context/jobcommit.py TLDR-B2218 'TestB 2218 picked none exit4' --files plans/hq/lane_tldr/TestB/20261216-2218.md plans/hq/lane_tldr/TestB/20261216-2218.session.log plans/hq/asks.jsonl --author ravi
+22:20:35 step 9 EXIT 0 jobcommit queued TLDR-B2218

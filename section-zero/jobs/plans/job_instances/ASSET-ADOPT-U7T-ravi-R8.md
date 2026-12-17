@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U7T-ravi-R8
 type_version: 7
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-ADOPT v6 test round R8 (ravi): remint of BLOCKED R6 (A-52) — adopt unit-07 storyboard PDF plans/context/units/unit-07/unit-07-storyboard-v7.pdf into per-side test registry plans/context/assets/registry-test-ravi.json
   as ADOPT-U7-STORYBOARD-V7-PDF; evidence plans/context/units/unit-07/REF.md now cites asset_path in full and PDF is in muse/sz-jobs; same input/version both sides; R7 is the queued U8 round; test entries
@@ -157,8 +157,34 @@ history:
 - 2026-12-17T00:58:49+00:00 CLAIMABLE->CLAIMED by TestB-1957
 - 2026-12-17T01:01:34+00:00 CLAIMED->RUNNING
 - 2026-12-17T01:01:34+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-ravi.json
+- '2026-12-17T03:19:58+00:00 SUBMITTED->SUBMITTED review reassigned noema-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-17T01:01:34+00:00, age 138m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T03:19:59+00:00 SUBMITTED->IN_REVIEW by check-review
+- 2026-12-17T03:19:59+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T01:08:49+00:00'
 seal_output: plans/context/assets/registry-test-ravi.json
+reassigned_from: noema-cross-review
+reassigned_to: check-review
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T01:01:34+00:00, age 138m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T03:19:58+00:00'
+reassign_check_evidence:
+- check registry_entry exit 0
+- 'skip diff_scope: needs before/after dirs, not rerun receiver-side'
+- check hq_note exit 0
+- sha256 plans/context/assets/registry-test-ravi.json ebeb60d8d2bf5e3b8139267a70aa30202b053a1c81ac6e840ed9603cd60cf2e6
+- sha256 plans/context/assets/registry-test-ravi.json ebeb60d8d2bf5e3b8139267a70aa30202b053a1c81ac6e840ed9603cd60cf2e6
+- sha256 plans/hq/inbox_ravi/ASSET-ADOPT-U7T-ravi-R8-submit.md 88ee3d6787b09acbc7d53e7beefb2c9b4fc2a0612560f68f4a918fff625f6c44
+- sha256 plans/context/assets/registry-test-ravi.json ebeb60d8d2bf5e3b8139267a70aa30202b053a1c81ac6e840ed9603cd60cf2e6
+reviewed_at: '2026-12-17T03:19:59+00:00'
+review_wait_minutes: 138.4
+review:
+  by: check-review
+  verdict: 'yes'
+  evidence: 'check-review after review-deadline reassignment from noema-cross-review (age 138m > 30m): deliverable checks rerun verbatim green + output hashes recomputed; check registry_entry exit 0; skip
+    diff_scope: needs before/after dirs, not rerun receiver-side; check hq_note exit 0; sha256 plans/context/assets/registry-test-ravi.json ebeb60d8d2bf5e3b8139267a70aa30202b053a1c81ac6e840ed9603cd60cf2e6;
+    sha256 plans/context/assets/registry-test-ravi.json ebeb60d8d2bf5e3b8139267a70aa30202b053a1c81ac6e840ed9603cd60cf2e6; sha256 plans/hq/inbox_ravi/ASSET-ADOPT-U7T-ravi-R8-submit.md 88ee3d6787b09acbc7d53e7beefb2c9b4fc2a0612560f68f4a918fff625f6c44;
+    sha256 plans/context/assets/registry-test-ravi.json ebeb60d8d2bf5e3b8139267a70aa30202b053a1c81ac6e840ed9603cd60cf2e6'
+  at: '2026-12-17T03:19:59+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

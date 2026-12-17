@@ -147,6 +147,8 @@ history:
 - 2026-12-17T00:33:23+00:00 CLAIMED->RUNNING
 - 2026-12-17T00:33:23+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R3/fresh_status_80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e.json
 - 2026-12-17T01:01:31+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent (C110, MAIN-1950r)
+- '2026-12-17T03:19:58+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T00:33:23+00:00, age 167m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 attempt_history:
 - id: PDF-FRESH-CHECK-U9-ravi-R3
   by: TestB-1819
@@ -172,6 +174,10 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-17T00:56:44+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T00:33:23+00:00, age 167m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T03:19:58+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

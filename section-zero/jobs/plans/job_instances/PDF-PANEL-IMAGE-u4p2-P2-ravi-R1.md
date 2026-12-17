@@ -198,11 +198,17 @@ history:
 - '2026-12-16T23:41:24+00:00 CLAIMED->BLOCKED step5 seal refused: hq_note deliverable path PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.files/submit.md lacks plans/job_instances prefix (type fm, repeat of P1 Context-1828);
   plate/image/mask/provenance/submit all landed at target_files paths, 5/5 deliverable checks exit 0 (comp 0.735, seam 0.378, inset 0.486, halo 0.0303), seal is the only refusal'
 - '2026-12-17T00:01:51+00:00 BLOCKED->SUBMITTED resealed by sprint 1857: A-17 hq_note path fixed, submit.md landed, 5/5 checks exit 0 at block'
+- '2026-12-17T03:19:58+00:00 SUBMITTED->SUBMITTED review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T00:01:51+00:00, age 198m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.files/submit.md
 kill_at: '2026-12-16T23:54:15+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T00:01:51+00:00, age 198m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T03:19:58+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

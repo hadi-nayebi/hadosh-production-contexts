@@ -1,0 +1,163 @@
+[
+ {
+  "job_id": "TLDR-B2218",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2218.md",
+   "hq/lane_tldr/TestB/20261216-2218.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2218 picked none exit4",
+  "enqueued_at": 1797477635.8368654
+ },
+ {
+  "job_id": "TLDR-2212a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1376.lock",
+   "hq/inbox_ravi/r-1376.md",
+   "job_instances/ASSET-ADOPT-U7T-ravi-R8.md",
+   "job_instances/ASSET-ADOPT-U8T-ravi-R7.md",
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R4.md",
+   "job_instances/PDF-FRESH-CHECK-U9-ravi-R3.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.md",
+   "job_instances/PDF-PANEL-IMAGE-u5p7-P4-ravi-R2.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 106,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review-deadline sweep: 2 check-reviewed DONE, 4 fallback reassign, r-1376 to Noema",
+  "enqueued_at": 1797477637.2184472
+ },
+ {
+  "job_id": "TLDR-2219",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2218-resp.md",
+   "hq/lane_tldr/TestB/20261216-2218-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2218 accept",
+  "enqueued_at": 1797477667.5826309
+ },
+ {
+  "job_id": "MAIN-2222w",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1377.lock",
+   "hq/inbox_ravi/r-1377.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 22:21 WAKEUP final name",
+  "enqueued_at": 1797477689.6589694
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-2113-1",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71726.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-16 22:52 EST",
+  "enqueued_at": 1797477732.9420466
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-2013-N-2311",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71585.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 22:52 EST (62028)",
+  "enqueued_at": 1797477734.1700027
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1943-N-2308",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71632.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 22:52 EST (62028)",
+  "enqueued_at": 1797477735.4971445
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1913-N-2299",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71679.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-16 22:52 EST (62028)",
+  "enqueued_at": 1797477737.6321335
+ },
+ {
+  "job_id": "SWEEP-2223",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-2215.md",
+   "hq/lane_tldr/Production/20261216-2217-resp.md",
+   "hq/team_ravi/production-20261216-2219__production__2219.md",
+   "hq/team_ravi/testb-20261216-2218__testb__2218.md"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
