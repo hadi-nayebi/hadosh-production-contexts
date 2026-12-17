@@ -1,7 +1,7 @@
-THROUGHPUT (last 60 min): production 0/h ✅ caught up → graduation is the bottleneck · graduation 1/h · gap/side-quest 6/h
-# HOURLY RATES — generated 2026-12-17T02:37:48Z by core/jobs/hourly_rates.py; do not hand-edit
+THROUGHPUT (last 60 min): production 0/h ✅ caught up → graduation is the bottleneck · graduation 1/h · gap/side-quest 5/h
+# HOURLY RATES — generated 2026-12-17T02:43:02Z by core/jobs/hourly_rates.py; do not hand-edit
 
-Window: last 60 min (01:37–02:37 UTC). Source: job_instances history stamps.
+Window: last 60 min (01:43–02:43 UTC). Source: job_instances history stamps.
 Buckets: production = run_kind production · graduation = run_kind test (star attempts) · adopted separate.
 Production state: production caught up: coverage gaps 0, 15 held-for-calibration (coverage.py live); idle production capacity → graduation
 
@@ -20,14 +20,13 @@ claimed_by is the last claimer, Reviews/Learning claimers are ambiguous):
 | graduation | noema | 1 | 1 | 1 | 0 |
 Cross-side claims in window (instance side -> worker side): none
 
-GAP / SIDE-QUEST (hq/gap_stamps.jsonl): 6 units, 77 worker-min in window
-- queueR323 rule20-consumer+r1328-D57 n-2333 6m
-- objquest26 dashboard-drop-evasion-gate+drop27+supervision n-2334 28m
+GAP / SIDE-QUEST (hq/gap_stamps.jsonl): 5 units, 68 worker-min in window
 - queueR324 land-corrected-packs-r323+objquest26 n-2335 7m
 - objquest27 rule20-jobcommit-mirror+supervision n-2337 18m
 - queueR325 ledger-reactivation-release+r1329-1333 n-2338 9m
 - queueR326 A76-by-vocab+history-census+r1332-1336 n-2341 9m
-Proxy (lane TLDR files in window, NOT gap units): Context resp 5, Context wake 6, Execute resp 2, Execute wake 5, Forward resp 7, Forward wake 7, Learning resp 5, Learning wake 5, Production resp 6, Production wake 7, Reviews resp 5, Reviews wake 6, TestB resp 6, TestB wake 7
+- objquest28 rule21-input-landed-mirror+drop28+supervision n-2344 25m
+Proxy (lane TLDR files in window, NOT gap units): Context resp 7, Context wake 8, Execute resp 1, Execute wake 4, Forward resp 7, Forward wake 7, Learning resp 5, Learning wake 5, Production resp 7, Production wake 8, Reviews resp 4, Reviews wake 5, TestB resp 9, TestB wake 9
 
 Reading: claimed = started in window; done = cross-reviewed in window (work may predate it).
 Production claimable 0 with coverage complete/held is not starvation; graduation claimable
