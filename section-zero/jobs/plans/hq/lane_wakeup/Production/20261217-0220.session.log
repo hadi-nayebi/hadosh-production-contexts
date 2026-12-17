@@ -1,0 +1,14 @@
+session_id: prod-20261217-0220-209286-23
+02:20:30 step 1 RUN git fetch fresh + asks seen/open/lens + prev report
+02:20:43 step 1 EXIT 0 fetch0 asks seen/open lens=production prev0216+resp present
+02:20:43 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0220 --side ravi --run-kind production --claim
+02:22:24 step 2 EXIT 5 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none CRITIQUE: own role(s) had nothing pickable; 17 test round(s) owe a critique pass this 
+02:22:31 step 3 RUN mint_critique audit PDF-LEGIBILITY-U2-ravi-CAL6 + read ravi/noema CAL6
+02:22:47 step 3 EXIT 0 audit p0 clean; objective >=1080 vs check 360-430; embedded v13 vs type_version16
+02:22:47 step 4 RUN jobs.py critique PDF-LEGIBILITY-U2-ravi-CAL6 pass1 flagged
+02:23:14 step 4 EXIT 0 critique flagged ENG-critique-02224989 queued
+02:23:14 DECIDE picked none caught-up, critique flagged, no new ask (A-222 covers CAL6 pair, ravi copy same flaw)
+02:23:14 step 5 RUN write TLDR 20261217-0220.md + append open asks/lens
+02:23:14 step 5 EXIT 0 TLDR written
+02:23:14 step 6 RUN jobcommit TLDR-P0220
+02:23:22 step 6 EXIT 0 jobcommit TLDR-P0220 queued/landed as printed

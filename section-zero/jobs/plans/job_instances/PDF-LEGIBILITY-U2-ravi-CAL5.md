@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U2-ravi-CAL5
 type_version: 16
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-02 at v16 (D31 calibration on known answers, Hadi 2026-12-16 12:53; MINTCRIT pass1 remint: the CAL3 noema copy sat HELD at v13 on ''V22 sourced-range research'',
   which has bound as the V22/V43 split, and the ravi copy ran at superseded v13): measure the smallest hand-lettered balloon cap height per page on the Hadi-approved anchor PDF rendered at >=1080px; min_caption_px
@@ -219,11 +219,14 @@ critique:
   by: Context
   at: '2026-12-17T07:08:59+00:00'
   verdict: flagged
-  note: audit C1-C11 clean p0, type v16 current, held_on empty, D31 anchor calibration objective distinct; BUT source STANDARDS.draft.json pin 443b3db7 stale vs head blob 51d0bd76 (picker refused same pin all wake) so claim would HELD on source sha; repin from landed head before claimable
+  note: audit C1-C11 clean p0, type v16 current, held_on empty, D31 anchor calibration objective distinct; BUT source STANDARDS.draft.json pin 443b3db7 stale vs head blob 51d0bd76 (picker refused same pin
+    all wake) so claim would HELD on source sha; repin from landed head before claimable
   side: ravi
 minted_by: ravi
 history:
 - 2026-12-17T06:57:07+00:00 PLANNED->PENDING minted
+- '2026-12-17T07:24:44+00:00 PENDING->INVALIDATED MINTCRIT pass2 (lane critiques Production/Context 07:06-07:10 found it): deliverables/review_method were copied from a template minted at an older type
+  version (clone_mint fixed to re-derive them); reminted with current-version checks'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

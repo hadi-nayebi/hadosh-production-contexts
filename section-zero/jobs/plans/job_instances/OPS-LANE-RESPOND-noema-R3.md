@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R3
 type_version: 15
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'Test round R2 OPS-LANE-RESPOND v14 (accept_output false): respond to the Forward wakeup report produced by OPS-LANE-WAKEUP-noema-R2; response judged against git. HELD until that report is delivered.'
 source:
@@ -124,10 +124,19 @@ tldr_file: plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-WAKEUP-noema-R2.md
 response_file: plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-RESPOND-noema-R3-resp.md
 lane: Forward
 input_sha: 46b2de6588baeb915123261a408f5bcd06c494e4
-critique: []
+critique:
+- pass: 1
+  by: MINTCRIT
+  at: '2026-12-17T07:12:37+00:00'
+  verdict: clean
+  note: 'MINTCRIT pass 1 (C1-C11: inputs exist+pass incl V44 font/feedback file/one producer chain, same input both sides, distinct objective, exact held_on, priority, PDF focus, current type version):
+    no findings'
+  side: ravi
 minted_by: ravi
 history:
 - 2026-12-17T07:09:26+00:00 PLANNED->PENDING minted
+- '2026-12-17T07:23:25+00:00 PENDING->INVALIDATED MINTCRIT pass2 (lane critiques Production/Context 07:06-07:10 found it): deliverables/review_method were copied from a template minted at an older type
+  version (clone_mint fixed to re-derive them); reminted with current-version checks'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
