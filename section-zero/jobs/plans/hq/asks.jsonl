@@ -3037,3 +3037,7 @@
 {"ev": "add", "id": "A-449", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S1 RED owed next copies LANE-WAKEUP RAISE10 APPLY UNIT-PDF both sides, claimable r15 n25 picked 13/60m run 3: remint owed pairs from scratch, lanes claim oldest pairs, cross-review same wake", "evidence": "compute 16:01 git ba0c2c8c3 S1 red 9 PDF claim_r15 claim_n25 pick60 13 pick15 1 run 3 review 0 reservoir 51; stars 38 all agree", "concept": "C147", "ts": "2026-12-17T21:08:10Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T21:10:01Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T21:10:01Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T21:10:32Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T21:10:32Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T21:10:41Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T21:10:41Z"}

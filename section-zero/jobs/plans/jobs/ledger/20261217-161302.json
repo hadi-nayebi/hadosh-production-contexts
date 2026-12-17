@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-1606",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1606.md",
+   "hq/lane_wakeup/Context/20261217-1606.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 109,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1606 wakeup review PDF-FRESH-CHECK-U13-ravi-R19",
+  "enqueued_at": 1797541919.7782156
+ },
+ {
+  "job_id": "TLDR-B1610",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1610.md",
+   "hq/lane_wakeup/TestB/20261217-1610.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 37,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1610 wakeup picked none exit5 own live",
+  "enqueued_at": 1797541937.1726265
+ }
+]
