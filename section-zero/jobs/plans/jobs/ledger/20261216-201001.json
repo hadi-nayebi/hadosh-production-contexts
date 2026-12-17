@@ -1,0 +1,89 @@
+[
+ {
+  "job_id": "MANIFESTO-2008",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/manifesto-20261216-2007-2__manifesto__2007.md",
+   "hq/team_ravi/manifesto-20261216-2007__manifesto__2007.md",
+   "jobs/ctx/MANIFESTO-2008.md",
+   "manifesto/20261216-20.md"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 20:00 7/101 39/505 FRESH divergence type fault",
+  "enqueued_at": 1797469727.088555
+ },
+ {
+  "job_id": "TLDR-B2003",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-2003.md",
+   "hq/lane_tldr/TestB/20261216-2003.session.log",
+   "job_instances/ASSET-PLAN-U1-noema-R16-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 128,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2003 cross-review ASSET-PLAN-U1-noema-R16-R DONE yes; picked none",
+  "enqueued_at": 1797469736.1231065
+ },
+ {
+  "job_id": "TLDR-2002",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-2002-resp.md",
+   "hq/lane_tldr/Context/20261216-2002-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2002",
+  "enqueued_at": 1797469754.419918
+ },
+ {
+  "job_id": "TLDR-2002b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2002 cross-review stamp P4-noema",
+  "enqueued_at": 1797469770.8732183
+ },
+ {
+  "job_id": "TLDR-2004",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-2003-resp.md",
+   "hq/lane_tldr/TestB/20261216-2003-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2003 accept",
+  "enqueued_at": 1797469773.5103111
+ }
+]

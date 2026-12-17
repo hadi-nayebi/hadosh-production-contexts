@@ -95,7 +95,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: ASSET-PLAN-U1-noema-R16-R
 type_version: 20
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-PLAN v20 test round 16 mint-ahead (sprint 1512: noema-builder 0 claimable, R13/R14 claimed): list every asset the FINAL-stamped unit-01 PDF needs, one row per unique asset; empty canonical
   registry; CLAIMABLE lane pick, no hand run; Noema copy-mints same input on her side'
@@ -169,6 +169,8 @@ history:
 - 2026-12-16T23:16:12+00:00 CLAIMABLE->CLAIMED by Execute-1813
 - 2026-12-16T23:17:36+00:00 CLAIMED->RUNNING
 - 2026-12-16T23:17:36+00:00 RUNNING->SUBMITTED output plans/job_instances/ASSET-PLAN-U1-noema-R16/asset_plan.json
+- 2026-12-17T01:08:14+00:00 SUBMITTED->IN_REVIEW by ravi-TestB-agent
+- 2026-12-17T01:08:14+00:00 IN_REVIEW->DONE
 claimed_by: Execute-1813
 claimed_at: '2026-12-16T23:16:12+00:00'
 claimed_head: 45bea6f24614e537476e859d34828cf7ad8e739c
@@ -178,6 +180,14 @@ skill_sha: 7aca7dae18b3dfae87f867feef2043cda791bc93c2ac89a1e26c95a857ef99fb
 done_at: '2026-12-16T23:17:36+00:00'
 own_minutes: 1.4
 seal_output: plans/job_instances/ASSET-PLAN-U1-noema-R16/asset_plan.json
+reviewed_at: '2026-12-17T01:08:14+00:00'
+review_wait_minutes: 110.6
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: 'TestB 2003 cross-review: SZ_GIT_ROOT plan_check OK unit-01 39 rows exit0; rendered PDF p2-p5 walked P1-P14, rows cover background/book/CRT+LLM+Google+fork screen/WORDS NUMBERS ENGLISH numerals/LANGUAGE
+    MODELS sign/curl/route card+pencil+fork+ring/inset/lamp/tray/camera-drop arrow/15 balloons/music; divergence vs ravi partner 51 rows producer+granularity recorded as finding, no visible element unrowed'
+  at: '2026-12-17T01:08:14+00:00'
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

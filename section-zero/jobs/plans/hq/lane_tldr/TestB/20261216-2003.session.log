@@ -1,0 +1,99 @@
+session_id: TestB-2003-553f4533
+20:03:42 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+20:03:43 step 1 EXIT 0 9c2331a04 Forward 1957 resp accept
+20:03:52 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+20:03:52 step 2 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+20:04:09 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+20:04:09 step 3 RUN ls -t plans/hq/lane_tldr/TestB/*.md | head -20
+20:04:09 step 3 EXIT 0 plans/hq/lane_tldr/TestB/20261216-1845.md
+20:04:10 step 4 EXIT 0 growth
+20:04:18 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2003 --side ravi --claim > ~/workspace/scratch/testb-2003-wake.txt 2>&1; echo exit:$?; cat ~/workspace/scratch/testb-2003-wake.txt
+20:04:59 step 5 EXIT 0 Review the deliverables against the type's steps and the pinned input, rerun its deliverable checks, then stamp: python3 plans/core/jobs/jobs.py review ASSET-PLAN-U1-noema-R16-R --
+20:05:08 step 6 RUN cat plans/hq/lane_tldr/TestB/20261216-1957.md; echo ---RESP---; cat plans/hq/lane_tldr/TestB/20261216-1957-resp.md
+20:05:08 step 6 EXIT 0 🎯 A-62 MINT · Fix ASSET-ADOPT-U7T-ravi-R8 objective text says v6 test round but instance type_version 7; fresh-git claim WARN instance not on FETCH_HEAD (unlanded mint) · evidence:
+20:05:19 step 7 RUN grep -rl 'cross-review\|REVIEW.*fallback\|picked: none' plans/hq/lane_tldr/TestB/20261216-*.md | tail -20; grep -h '^picked:' plans/hq/lane_tldr/TestB/20261216-1*.md | sort | uniq -c | tail -20
+20:05:19 step 7 EXIT 0       2 picked: none — no claimable ravi-side build work; lane_wake exit 0 cross-review fallback PDF-FRESH-CHECK-U9-noema-R3, 9 SKIPPED (2 noema-side, 7 own-side SUBMITTED)
+20:05:28 step 8 RUN cat plans/hq/lane_tldr/TestB/20261216-1950.md
+20:05:28 step 8 EXIT 0 🎯 A-59 LANE · Calibrate PDF-FRESH-CHECK V22/V43 lettering scope: same U9 input scored done 0.81 noema vs 0.759 ravi, V22 video-frame rule failed on PDF captions one side, V43 ballo
+20:05:40 step 9 RUN ls plans/job_instances/ | grep ASSET-PLAN-U1-noema-R16; ls plans/job_instances/ASSET-PLAN-U1-noema-R16/ 2>/dev/null; ls plans/job_instances/ASSET-PLAN-U1-ravi-R16* 2>/dev/null; grep -E '^(instance_id|lifecycle|claimed_by|type_version|done_at|own_minutes):' plans/job_instances/ASSET-PLAN-U1-noema-R16-R.md plans/job_instances/ASSET-PLAN-U1-noema-R16.md plans/job_instances/ASSET-PLAN-U1-ravi-R16-R.md 2>/dev/null
+20:05:40 step 9 EXIT 2 plans/job_instances/ASSET-PLAN-U1-noema-R16.md:own_minutes: 1.6
+20:05:47 step 10 RUN grep -E '^(instance_id|lifecycle|claimed_by|type_version|done_at):' plans/job_instances/ASSET-PLAN-U1-ravi-R16.md; python3 - <<'PY'
+import json
+for p in ['plans/job_instances/ASSET-PLAN-U1-noema-R16/asset_plan.json','plans/job_instances/ASSET-PLAN-U1-ravi-R16/asset_plan.json']:
+    d=json.load(open(p)); print(p, type(d), list(d)[:10] if isinstance(d,dict) else len(d))
+    rows=d.get('assets') or d.get('rows') or []
+    print(' rows',len(rows))
+PY
+20:05:47 step 10 EXIT 0  rows 51
+20:05:56 step 11 RUN sed -n '1,80p' plans/job_instances/ASSET-PLAN-U1-noema-R16-R.md
+20:05:56 step 11 EXIT 0 ab_role: variant-scoped
+20:06:01 step 12 RUN grep -nE '^(deliverables|objective|asset_plan|lead_inbox|unit_pdf|unit_transcript|asset_registry|pdf_pages|panels_per_page|standards_file|source|target_files):' -A6 plans/job_instances/ASSET-PLAN-U1-noema-R16-R.md | head -120
+20:06:01 step 12 EXIT 0 155-- Forward-1718
+20:06:10 step 13 RUN python3 plans/core/jobs/plan_check.py plans/job_instances/ASSET-PLAN-U1-noema-R16/asset_plan.json plans/context/assets/registry.json plans/job_types --pdf-pages 16 --panels-per-page 4 --beat-ids B001,B002,B003,B004,B005,B006,B007,B008 --pdf-file plans/context/units/unit-01/unit-01-APPROVED-v9.pdf --transcript-file plans/context/compartments/unit-01.json --job-file plans/job_instances/ASSET-PLAN-U1-noema-R16.md --claimed-head job --standards-file plans/context/STANDARDS.draft.json --expect-unit unit-01 --expect-pdf-sha 3900601ba7b6d3c8 --expect-registry-sha eb9689f4e89f0b8b --expect-transcript-sha 48a8f60b939b6724 --row-shape unique --note plans/hq/inbox_noema/ASSET-PLAN-U1-noema-R16-submit.md; echo CHECK_EXIT:$?
+20:06:11 step 13 EXIT 0 CHECK_EXIT:3
+20:06:24 step 14 RUN SZ_GIT_ROOT=~/workspace/section-zero/repo python3 plans/core/jobs/plan_check.py plans/job_instances/ASSET-PLAN-U1-noema-R16/asset_plan.json plans/context/assets/registry.json plans/job_types --pdf-pages 16 --panels-per-page 4 --beat-ids B001,B002,B003,B004,B005,B006,B007,B008 --pdf-file plans/context/units/unit-01/unit-01-APPROVED-v9.pdf --transcript-file plans/context/compartments/unit-01.json --job-file plans/job_instances/ASSET-PLAN-U1-noema-R16.md --claimed-head job --standards-file plans/context/STANDARDS.draft.json --expect-unit unit-01 --expect-pdf-sha 3900601ba7b6d3c8 --expect-registry-sha eb9689f4e89f0b8b --expect-transcript-sha 48a8f60b939b6724 --row-shape unique --note plans/hq/inbox_noema/ASSET-PLAN-U1-noema-R16-submit.md; echo CHECK_EXIT:$?
+20:06:27 step 14 EXIT 0 CHECK_EXIT:0
+20:06:33 step 15 RUN python3 - <<'PY'
+import json, collections
+for name,p in [('noema','plans/job_instances/ASSET-PLAN-U1-noema-R16/asset_plan.json'),('ravi','plans/job_instances/ASSET-PLAN-U1-ravi-R16/asset_plan.json')]:
+ d=json.load(open(p)); print(name, d['unit'], d['pdf_sha'], 'walked',len(d['panels_walked']),'empty',d['empty_panels'],'rows',len(d['assets']))
+ print(collections.Counter((a['medium'],a.get('producer','reuse')) for a in d['assets']))
+ print([a['id'] for a in d['assets']])
+PY
+cat plans/hq/inbox_noema/ASSET-PLAN-U1-noema-R16-submit.md
+20:06:34 step 15 EXIT 0 result: asset plan written and sealed
+20:06:43 step 16 RUN python3 - <<'PY'
+import fitz
+doc=fitz.open('plans/context/units/unit-01/unit-01-APPROVED-v9.pdf')
+print(len(doc))
+for i in range(1,6):
+    pix=doc[i].get_pixmap(dpi=110); pix.save(f'/home/hatch/workspace/scratch/u1-p{i+1}.png'); print(i+1,pix.w,pix.h)
+PY
+20:06:43 step 16 EXIT 1 ModuleNotFoundError: No module named 'fitz'
+20:06:51 step 17 RUN which pdftoppm pdftocairo convert; ls plans/context/units/unit-01/ | head -30
+20:06:51 step 17 EXIT 0 build_pdf_ravi_v2.py
+20:06:59 step 18 RUN pdftoppm -png -r 100 -f 2 -l 5 plans/context/units/unit-01/unit-01-APPROVED-v9.pdf ~/workspace/scratch/u1 && ls ~/workspace/scratch/u1*.png
+20:07:07 step 18 EXIT 0 /home/hatch/workspace/scratch/u1hi-05.png
+20:07:36 step 19 RUN python3 - <<'PY'
+import json
+d=json.load(open('plans/job_instances/ASSET-PLAN-U1-noema-R16/asset_plan.json'))
+for a in d['assets']: print(a)
+PY
+20:07:36 step 19 EXIT 0 {'id': 'music-bed', 'medium': 'audio', 'role': 'continuous-music-bed', 'cite': ['cue:B001'], 'producer': 'AUD-MUSIC-FIND'}
+20:07:43 step 20 RUN python3 - <<'PY'
+import json
+d=json.load(open('plans/job_instances/ASSET-PLAN-U1-ravi-R16/asset_plan.json'))
+for a in d['assets']: print(a['id'],a['medium'],a['role'],a.get('producer'),a['cite'][:4])
+PY
+20:07:43 step 20 EXIT 0 u1-051 motion inset magnified fork crop frame top right MG-ELEMENT ['p3.3']
+20:07:58 step 21 RUN grep -nE 'review|verdict|evidence' plans/job_instances/ASSET-PLAN-U1-ravi-R16.md | head -20; grep -rn 'ASSET-PLAN-U1-noema-R16' plans/hq/lane_tldr/ plans/job_instances/ASSET-PLAN-U1-noema-R16-R.md | grep -iv objective | head -20
+20:07:58 step 21 EXIT 0 plans/hq/lane_tldr/Context/20261216-1805-resp.md:3:picked: none — exit 4, every candidate skipped side noema != ravi (ASSET-ADOPT-U3T-noema-R2, ASSET-ADOPT-U4-noema-T2, ASSET-PLAN-
+20:08:14 step 22 RUN echo "$(date +%H:%M:%S) DECIDE verdict yes: plan_check OK 39 rows, walked PDF p2-p5 P1-P14, every visible element rowed; 39v51 divergence is type ambiguity finding not a miss" >> plans/hq/lane_tldr/TestB/20261216-2003.session.log; python3 plans/core/jobs/jobs.py review ASSET-PLAN-U1-noema-R16-R --by ravi-TestB-agent --verdict yes --evidence 'TestB 2003 cross-review: SZ_GIT_ROOT plan_check OK unit-01 39 rows exit0; rendered PDF p2-p5 walked P1-P14, rows cover background/book/CRT+LLM+Google+fork screen/WORDS NUMBERS ENGLISH numerals/LANGUAGE MODELS sign/curl/route card+pencil+fork+ring/inset/lamp/tray/camera-drop arrow/15 balloons/music; divergence vs ravi partner 51 rows producer+granularity recorded as finding, no visible element unrowed'
+20:08:14 DECIDE verdict yes: plan_check OK 39 rows, walked PDF p2-p5 P1-P14, every visible element rowed; 39v51 divergence is type ambiguity finding not a miss
+20:08:14 step 22 EXIT 0 DONE
+20:08:24 step 23 RUN grep -E '^(lifecycle|reviewed_by):' plans/job_instances/ASSET-PLAN-U1-noema-R16-R.md; python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind LANE --resp truth --what 'Pin ASSET-PLAN producer/granularity rules: same U1 input gave 39 rows noema (IMG-GENERATE objects, 15 balloon rows, music) vs 51 ravi (BL-MODEL objects, 1 balloon row, per-effect rows, no music)' --evidence 'TestB 2003 cross-review ASSET-PLAN-U1-noema-R16-R DONE yes, plan_check OK 39; partner ASSET-PLAN-U1-ravi-R16 DONE 51 rows same pdf_sha 3900601ba7b6d3c8'
+20:08:24 step 23 EXIT 0 WARN no --concept; closest: C349 ASSET-PLAN, C359 IMG-GENERATE, C365 BL-MODEL
+20:08:47 step 24 RUN cat > plans/hq/lane_tldr/TestB/20261216-2003.md <<'EOF'
+[LANE TLDR · STANDARD] TestB 2003
+picked: none — no claimable ravi-side build work; lane_wake exit 0 cross-review fallback ASSET-PLAN-U1-noema-R16-R, 4 SKIPPED (2 noema-side, 2 own-side SUBMITTED awaiting cross-review)
+stamps: handoff-free; claimed none · submitted none · own 6.0 min · wall 6.0 min
+injected: INJECTED: review(ASSET-PLAN-U1-noema-R16-R) · type(ASSET-PLAN@v20)
+checks: 1/1 exit 0
+commit: queued TLDR-B2003
+output: cross-reviewed ASSET-PLAN-U1-noema-R16-R (maker Execute-1813) verdict yes stamped DONE; plan_check OK unit-01 39 rows, rendered PDF p2-p5 walked P1-P14, every visible element rowed
+findings: F1 step5 same-input partner divergence 39 rows noema vs 51 ravi: IMG-GENERATE vs BL-MODEL objects, 15 balloon rows vs 1, per-effect rows and music only one side, glossary C349 ASSET-PLAN [L:body]; F2 step3 deliverable check binds --job-file to original ASSET-PLAN-U1-noema-R16.md not the -R redo instance, submit note names R16 [L:mint]; F3 step3 no claimable ravi build work, 4 candidates skipped, A-37 still open [L:mint]
+session: RUN 25 · DECIDE 1 · UNCLEAR 0 · BLOCKED 0 · SKIP 0
+worker_session: TestB-2003-553f4533
+history_read: none injected
+actions:
+1. Review the output against its input and type (OPS-LANE-RESPOND step 2), decide, and take the step-4 exit: PASS → capture the lesson (lesson: line, skill line in the same commit when ≥9 craft); FAIL → REJECTED with diagnosis:.
+2. Verify TLDR-B2003 landed in fresh git with ASSET-PLAN-U1-noema-R16-R DONE stamp; route F1 via ask A-66 and F3 via open ask A-37 to Ravi-main; post end-of-run to team channel and HQ pointer (agent only).
+⚠️ open asks: 🔴 REPEATED main left A-36 open (age 7 runs) · 🔴 REPEATED main left A-37 open (age 7 runs) · 🔴 REPEATED main left A-50 open (age 4 runs) · 🔴 REPEATED main left A-51 open (age 4 runs) · 🔴 REPEATED main left A-59 open (age 2 runs) · A-61 open (age 1 runs) · A-62 open (age 1 runs)
+🔍 lens: growth — cross-review fallback converted an otherwise starved wake into a DONE stamp for the other side, but ravi build queue stays empty (A-37) and same-input agreement is not yet growth (F1/A-66)
+🎯 A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exit4 NONE claimable; still true 2003, 4 SKIPPED no build work, cross-review fallback only · flaw: production
+🎯 A-66 LANE · Pin ASSET-PLAN producer/granularity rules: same U1 input gave 39 rows noema (IMG-GENERATE objects, 15 balloon rows, music) vs 51 ravi (BL-MODEL objects, 1 balloon row, per-effect rows, no music) · evidence: TestB 2003 cross-review ASSET-PLAN-U1-noema-R16-R DONE yes, plan_check OK 39; partner ASSET-PLAN-U1-ravi-R16 DONE 51 rows same pdf_sha 3900601ba7b6d3c8 · flaw: truth
+EOF
+cat plans/hq/lane_tldr/TestB/20261216-2003.md
+20:08:47 step 24 EXIT 0 🎯 A-66 LANE · Pin ASSET-PLAN producer/granularity rules: same U1 input gave 39 rows noema (IMG-GENERATE objects, 15 balloon rows, music) vs 51 ravi (BL-MODEL objects, 1 balloon row
+20:08:55 step 25 RUN python3 plans/context/jobcommit.py TLDR-B2003 'TestB 2003 cross-review ASSET-PLAN-U1-noema-R16-R DONE yes; picked none' --files plans/job_instances/ASSET-PLAN-U1-noema-R16-R.md plans/hq/lane_tldr/TestB/20261216-2003.md plans/hq/lane_tldr/TestB/20261216-2003.session.log plans/hq/asks.jsonl --author ravi
+20:08:56 step 25 EXIT 0 2026-12-16 20:08:56 QUEUED TLDR-B2003 catalog/done (rowless): TestB 2003 cross-review ASSET-PLAN-U1-noema-R16-R DONE yes; picked none (4 files, depth 2)
