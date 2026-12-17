@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S8-noema-REG8
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-SEG-CONTEXT re-tested at the current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-13
   S8 from DONE PDF-SEGMENT-U13-ravi-PROD, the LAST segment of an 8-segment unit (prev S7, no next segment); no SEG-CONTEXT test or regression round has ever run on unit-13 (earlier: U4S1 CAL, U6S1, U7S1,
@@ -141,8 +141,15 @@ critique:
   verdict: clean
   note: 'pass1 ENGFIX2-1528: audit clean (C54 form now = mint form: SEG-CONTEXT transcript_sha git blob 488d3f02 = source pin; PANEL standards_sha sha256 cd3798bd = sha256(STANDARDS.draft.json), counted-bind form); same source both sides, every source sha hashes its file; regression round of graduated type, distinct real input (U13 S8 / U11 S2 P4); overlay paths in target_files+may_create_paths as PROD shape. Pass 2 owed by Noema.'
   side: ravi
+- pass: 2
+  by: noema-pipeline1551
+  at: '2026-12-17T20:53:36.393743+00:00'
+  verdict: clean
+  note: 'pass2 noema answering r-1972(6): pair input_sha identical, targets side-disjoint, depends DONE verified targeted, source pins present, hash-form rule one-rule agreed (transcript_sha git blob / standards_sha sha256 counted-bind), no MISSING, accept_output false'
+  side: noema
 history:
 - 2026-12-17T20:45:53+00:00 PLANNED->PENDING minted
+- 2026-12-17T20:53:36.393743+00:00 PENDING->CLAIMABLE inputs ready (pass2 clean noema r-1972)
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

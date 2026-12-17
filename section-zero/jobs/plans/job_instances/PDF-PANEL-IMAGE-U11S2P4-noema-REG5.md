@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U11S2P4-noema-REG5
 type_version: 11
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG5 (graduated PDF-PANEL-IMAGE re-tested at the current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-11
   S2 P4 brief + prompt from DONE PDF-SEG-DRAFT-U11S2-ravi-PROD (style COMPUTER SPACE; earlier regression rounds were unit-07, unit-12 S3 P8 and unit-14 S2 P5 WORKSHOP; no PANEL-IMAGE test or regression
@@ -229,8 +229,15 @@ critique:
   verdict: clean
   note: 'pass1 ENGFIX2-1528: audit clean (C54 form now = mint form: SEG-CONTEXT transcript_sha git blob 488d3f02 = source pin; PANEL standards_sha sha256 cd3798bd = sha256(STANDARDS.draft.json), counted-bind form); same source both sides, every source sha hashes its file; regression round of graduated type, distinct real input (U13 S8 / U11 S2 P4); overlay paths in target_files+may_create_paths as PROD shape. Pass 2 owed by Noema.'
   side: ravi
+- pass: 2
+  by: noema-pipeline1551
+  at: '2026-12-17T20:53:36.393743+00:00'
+  verdict: clean
+  note: 'pass2 noema answering r-1972(6): pair input_sha identical, targets side-disjoint, depends DONE verified targeted, source pins present, hash-form rule one-rule agreed (transcript_sha git blob / standards_sha sha256 counted-bind), no MISSING, accept_output false'
+  side: noema
 history:
 - 2026-12-17T20:46:51+00:00 PLANNED->PENDING minted
+- 2026-12-17T20:53:36.393743+00:00 PENDING->CLAIMABLE inputs ready (pass2 clean noema r-1972)
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
