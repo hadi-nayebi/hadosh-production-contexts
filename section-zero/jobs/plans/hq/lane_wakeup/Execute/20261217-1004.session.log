@@ -1,0 +1,12 @@
+session_id: exec1004-cbb36a424eac43c5
+RUN sync fresh muse/sz-jobs head 24223845e8db7fbff54f093961b50aa91a1618df changed-files fetch 24 exit 0; sync-set 5/5 present
+RUN read fresh types OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema.yaml Execute=builder exit 0
+DECIDE scheduled body TLDR v10/RESPOND v9 superseded by fresh v15/v15; reports in plans/hq/lane_wakeup/Execute/
+RUN lane_wake.py --lane Execute --worker Execute-1004 --side noema --claim exit 0 CLAIMED OPS-LANE-WAKEUP-noema-R3-R kill_at 2026-12-17T15:26:30+00:00
+RUN read claim instructions + HISTORY 6 lines + R3 instance + TEST R3 report + 0955 wakeup/resp exit 0
+SKIP own-side SUBMITTED cross-reviews RESPOND-R5-R SEGMENT-U12 PANEL-IMAGE-U7S4P10 per picker
+SKIP kill-scan PDF-LEGIBILITY-U2/U3-ravi-CAL8 owner side kills r-1294; blocked own PDF-RAISE10-U6-noema-R4 routed in actions
+RUN source pins 4/4 match fresh tree (type b57ba357 lanes.ravi 94df39f0 lanes.noema 167ebc3f STANDARDS 51d0bd76) exit 0
+DECIDE redo report_file/target_files still R3 names: write TEST report as minted (overwrite, prior blob c40cfb83 in git history), finding named, never hand-edit instance fills
+RUN jobs.py seal OPS-LANE-WAKEUP-noema-R3-R --output plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R3.md exit 0 lifecycle SUBMITTED claimed_by Execute-1004
+RUN jobs.py run-checks OPS-LANE-WAKEUP-noema-R3-R exit 0 check tldr exit 0 check instance exit 0 CHECKS GREEN 2/2
