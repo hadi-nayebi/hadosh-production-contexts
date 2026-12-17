@@ -1,34 +1,34 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-17T03:23:20Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-17T03:54:49Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 501: BLOCKED 2, DONE 427, HELD 22, INVALIDATED 35, IN_REVIEW 4, KILLED 3, REJECTED 7, SUBMITTED 1. Claimable now 0 (); awaiting review 5 (side-chat reviewed, cross-review only: 4).
-Catalog: 101 counted + 1 unlisted draft (TLDR-NOEMA); star denominator 505.
+Instances 505: BLOCKED 2, CLAIMABLE 2, DONE 429, HELD 22, INVALIDATED 35, IN_REVIEW 5, KILLED 3, REJECTED 7. Claimable now 2 (noema/test 2); awaiting review 5 (side-chat reviewed, cross-review only: 5).
+Catalog: 100 counted + 3 unlisted drafts (OPS-LANE-TLDR, OPS-LANE-WAKEUP, TLDR-NOEMA); star denominator 500.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-ADOPT, PDF-FRESH-CHECK, PDF-LEGIBILITY, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
-MINT-AHEAD THIN (<2 open+queued test depth): per-lane owed: ravi-builder ASSET-ADOPT 1/2 (open 0 + queued 1), ravi-reviewer ASSET-ADOPT 1/2 (open 0 + queued 1), noema-builder ASSET-ADOPT 1/2 (open 0 + queued 1), noema-reviewer ASSET-ADOPT 1/2 (open 0 + queued 1) — mint-on-claim consumes queue fills at claim and queued fills count toward depth; still thin = lead/sprint enqueues fills for the owed side
-CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 0, noema-reviewer 0 (role x side, picker classification: test rounds side-bound, production pool both sides)
+MINT-AHEAD OK (every non-TLDR testing type has >=2 open+queued test depth per lane/side, cap-bound types excepted)
+CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 2, noema-reviewer 2 (role x side, picker classification: test rounds side-bound, production pool both sides)
 CAP-BOUND PDF-FRESH-CHECK: stars 2/5, 3 round(s) in flight, room 0 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
 CAP-BOUND PDF-LEGIBILITY: stars 1/5, 4 round(s) in flight, room 0 — graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields
-RED LANE EMPTY ravi-builder: 0 claimable while rounds owed: ASSET-ADOPT (stars 1/5, ravi open+queued test depth 1/2 = open 0 + queued 1) — mint for ravi-builder this run; another lane's claimable does not feed it
-RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: ASSET-ADOPT (stars 1/5, ravi open+queued test depth 1/2 = open 0 + queued 1) — mint for ravi-reviewer this run; another lane's claimable does not feed it
-RED LANE EMPTY noema-builder: 0 claimable while rounds owed: ASSET-ADOPT (stars 1/5, noema open+queued test depth 1/2 = open 0 + queued 1) — mint for noema-builder this run; another lane's claimable does not feed it
-RED LANE EMPTY noema-reviewer: 0 claimable while rounds owed: ASSET-ADOPT (stars 1/5, noema open+queued test depth 1/2 = open 0 + queued 1) — mint for noema-reviewer this run; another lane's claimable does not feed it
 PRODUCTION CAUGHT UP: 7 graduated type(s), 267 production DONE, 0 production open — graduation is the bottleneck; allocate idle production capacity there (Hadi 2026-12-16 19:00)
 
 ## TESTING (in star rounds, not graduated)
 
-- ASSET-ADOPT v7 stars 1/5 post-star versions [7] | DONE 16, HELD 5, INVALIDATED 2
+- ASSET-ADOPT v7 stars 1/5 post-star versions [7] | CLAIMABLE 2, DONE 16, HELD 5, INVALIDATED 2, IN_REVIEW 2
   - ASSET-ADOPT-U1-noema-R1 HELD since 2026-12-16T22:07:19+00:00 held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
+  - ASSET-ADOPT-U13T-noema-R10 CLAIMABLE since 2026-12-17T03:50:33+00:00
+  - ASSET-ADOPT-U13T-ravi-R10 IN_REVIEW since 2026-12-17T03:53:10+00:00
   - ASSET-ADOPT-U2-ravi-R1 HELD since 2026-12-16T21:59:45+00:00 held_on ASSET-ADOPT not graduated: absent from star ledger (0 stars; graduated 6/101 are the PDF types), so lane_wake run_kind_gate refuses run_kind production; minted early sprint 1638. Release: ASSET-ADOPT earns 5 stars + real-path confirmation at this pinned v4 (or re-mint at graduated version), then HELD->CLAIMABLE; do not run as production before that
   - ASSET-ADOPT-U3-noema-R1 HELD since 2026-12-16T22:07:19+00:00 held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
   - ASSET-ADOPT-U4-ravi-R1 HELD since 2026-12-16T21:59:45+00:00 held_on ASSET-ADOPT not graduated: absent from star ledger (0 stars; graduated 6/101 are the PDF types), so lane_wake run_kind_gate refuses run_kind production; minted early sprint 1638. Release: ASSET-ADOPT earns 5 stars + real-path confirmation at this pinned v4 (or re-mint at graduated version), then HELD->CLAIMABLE; do not run as production before that
   - ASSET-ADOPT-U5-noema-R1 HELD since 2026-12-16T22:07:19+00:00 held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-1208/r-1211, queueR302)
-- OPS-LANE-RESPOND v13 stars 0/5 | no instances
+  - ASSET-ADOPT-U9T-noema-R9 CLAIMABLE since 2026-12-17T03:48:07+00:00
+  - ASSET-ADOPT-U9T-ravi-R9 IN_REVIEW since 2026-12-17T03:52:56+00:00
+- OPS-LANE-RESPOND v14 stars 0/5 | no instances
 - OPS-LANE-TLDR v12 stars 0/5 | no instances
 - PDF-FRESH-CHECK v11 stars 2/5 | DONE 7, HELD 2, INVALIDATED 4, IN_REVIEW 3
   - PDF-FRESH-CHECK-U12-ravi-R4 IN_REVIEW since 2026-12-17T03:19:58+00:00
   - PDF-FRESH-CHECK-U13-pool-PROD HELD since 2026-12-17T00:52:43+00:00 held_on PDF-FRESH-CHECK not graduated (star ledger) — production instance held until graduation, then released by readiness (r-1208, MAIN-1945p)
   - PDF-FRESH-CHECK-U14-pool-PROD HELD since 2026-12-17T00:52:45+00:00 held_on PDF-FRESH-CHECK not graduated (star ledger) — production instance held until graduation, then released by readiness (r-1208, MAIN-1945p)
-  - PDF-FRESH-CHECK-U14-ravi-R5 IN_REVIEW since 2026-12-17T02:57:42+00:00
+  - PDF-FRESH-CHECK-U14-ravi-R5 IN_REVIEW since 2026-12-17T03:41:33+00:00
   - PDF-FRESH-CHECK-U9-ravi-R3 IN_REVIEW since 2026-12-17T03:19:58+00:00
 - PDF-LEGIBILITY v16 stars 1/5 post-star versions [15, 16] | DONE 15, HELD 4, INVALIDATED 7, KILLED 1
   - PDF-LEGIBILITY-U12-noema-R4C HELD held_on superseded v12 (type at v14); parked queueR305 per r-1230 agreement, drain v13/v14 pairs first
@@ -49,10 +49,8 @@ PRODUCTION CAUGHT UP: 7 graduated type(s), 267 production DONE, 0 production ope
 - PDF-ASSEMBLE v13 stars 5/5 | no instances
 - PDF-PANEL-IMAGE v9 stars 5/5 | DONE 112, INVALIDATED 1, REJECTED 2
   - PDF-PANEL-IMAGE-U6S1P2-noema-R1 HELD since 2026-12-16T04:35:52+00:00 held_on real gate (n-2008 queueR132, Ravi agrees 01:02): DRAFT U7S1 R4 DONE both sides, then PANEL-IMAGE U7S1P1 both sides on v14 composition prompts; this U6S1P2 pair stays parked behind that on old lettering-inviting prompts - reactivate only with changed input, never unchanged. Prior park reason (waits for a graduation) stale: SEGMENT+CONTEXT graduated 2/100.
-  - PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 SUBMITTED since 2026-12-17T03:19:58+00:00
   - PDF-PANEL-IMAGE-u5p6-P3-noema-R2 BLOCKED since 2026-12-17T01:14:32+00:00 held_on worker stopped before generation: picker output failed a safety check in the worker runtime; no instance steps executed, no partial output; responding agent to reactivate with change or rerun
   - PDF-PANEL-IMAGE-u5p7-P4-noema-R2 BLOCKED since 2026-12-17T01:02:53+00:00 held_on worker stopped before generation: picker output failed a safety check in the worker runtime; no instance steps executed, no partial output; responding agent to reactivate with change or rerun
-  - PDF-PANEL-IMAGE-u5p7-P4-ravi-R2 IN_REVIEW since 2026-12-17T03:19:58+00:00
 - PDF-SEG-CONTEXT v12 stars 5/5 | DONE 47, INVALIDATED 2
   - PDF-SEG-CONTEXT-U6S1-noema-R4 HELD since 2026-12-16T04:30:47+00:00 held_on vary-input ruling Hadi 23:28: round 4 takes new real input unit-07, never same unit twice; U6 R4 superseded, re-mint on unit-07
 - PDF-SEG-DRAFT v18 stars 5/5 post-star versions [16, 17, 18] | DONE 48, INVALIDATED 1

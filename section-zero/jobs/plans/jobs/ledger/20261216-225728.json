@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "TLDR-2252a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1396.lock",
+   "hq/inbox_ravi/r-1396.md",
+   "plan/HOURLY_RATES.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 22,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 2252: r-1396 to Noema, hourly rates, pipeline regen, asks A-112",
+  "enqueued_at": 1797479727.320077
+ },
+ {
+  "job_id": "TLDR-B2255",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2255.md",
+   "hq/lane_tldr/TestB/20261216-2255.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2255 picked none exit4",
+  "enqueued_at": 1797479810.1807094
+ },
+ {
+  "job_id": "SWEEP-2257",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1395.md",
+   "hq/lane_tldr/Production/20261216-2250-resp.md",
+   "hq/team_ravi/context-20261216-2254__context__2254.md",
+   "hq/team_ravi/production-20261216-2253__production__2253.md",
+   "hq/team_ravi/testb-20261216-2254__testb__2254.md"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
