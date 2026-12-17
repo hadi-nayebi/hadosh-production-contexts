@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "LIAISON-2213",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261216-2216__liaison__2216.md",
+   "jobs/ctx/LIAISON-2213.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 22:13: swept team42 n-2345..2350 email0; sent13 missing0 unanswered0; A-48 evidence closed",
+  "enqueued_at": 1797477371.3795915
+ },
+ {
+  "job_id": "TLDR-P2214",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Production/20261216-2214.md",
+   "hq/lane_tldr/Production/20261216-2214.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2214 picked none caught up",
+  "enqueued_at": 1797477385.5588377
+ },
+ {
+  "job_id": "SWEEP-2217",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-2211-resp.md",
+   "hq/team_ravi/production-20261216-2214__production__2214.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
