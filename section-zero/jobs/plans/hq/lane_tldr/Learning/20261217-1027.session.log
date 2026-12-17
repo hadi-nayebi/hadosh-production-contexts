@@ -1,0 +1,13 @@
+session_id: learning-1027-worker-736787dd
+RUN sync2.py diff-first fetch 49+49 head 736787ddd49336310ec8b84d0f9e6f3c37cea1c1 exit 0; named sync-set sha-ok, job_types_md 1334/1334, job_instances_md 710/743, deferred 1286 named
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v15 + lanes.noema.yaml (Learning=condenser) exit 0
+RUN read previous Learning 20261217-0937.md + 0937-resp.md (accept, park consented) exit 0
+DECIDE resp-debt escalation-only per v12, not a pick block; proceed to picker
+RUN SZ_HEAD_SHA=736787ddd49336310ec8b84d0f9e6f3c37cea1c1 lane_wake.py --lane Learning --worker Learning-1027 --side noema --claim exit 0; killed none, unlocked 0, resp-debt debt=2 printed, fallback review injected, RD-Learning-15334830 queued locally
+DECIDE picked none: local claimable 6 all builder/reviewer, condenser instances 0 ever; never mint, never pick side:ravi
+RUN census top 743 claimable 6, tree resp lane_tldr 63/63 lane_wakeup 14/14 answered exit 0
+RUN fresh blob PDF-LEGIBILITY-U3-noema-CAL8 lifecycle DONE side-review Forward-agent yes exit 0
+RUN jobs.py run-checks PDF-LEGIBILITY-U3-noema-CAL8 exit 1 missing binary unit-03-APPROVED-v5.pdf in partial sync, 4/6 checks exit 0
+BLOCKED fallback gate unlanded recurrence at least 7: injection replays SUBMITTED/320m on DONE object; resp-debt counter disagrees with tree
+SKIP duplicate stamp of PDF-LEGIBILITY-U3-noema-CAL8 (worker does not stamp; DONE, already side-reviewed)
+DECIDE bounded audit unit landed in findings: gate-or-parked routing in actions, stop-cron still not executed
