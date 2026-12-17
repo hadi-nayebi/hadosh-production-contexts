@@ -27,9 +27,15 @@ FAIL = ("BLOCKED", "REJECTED", "KILLED")
 # Infra failure (Noema n-2325 auto-regress plant): the run died of its environment,
 # not of the concept's mechanism, so it must NOT downgrade a glossary concept.
 # A concept failure (check/evidence/mechanism wrong) still suggests the regress.
-INFRA = re.compile(r"\b(timeout|timed out|quota|rate.?limit|429|403|5\d\d|network|dns|"
+# Numeric codes need HTTP-status context: a bare count ("512 assets missing",
+# "403 panels unregistered") is a concept failure, not infra, and must still
+# suggest the regress (objquest110 plant).
+INFRA = re.compile(r"\b(timeout|timed out|quota|rate.?limit|network|dns|"
                    r"connection (refused|reset|error)|oom|out of memory|disk full|"
-                   r"no space left|fetch failed|push failed|server error)\b", re.I)
+                   r"no space left|fetch failed|push failed|server error)\b"
+                   r"|\b(?:http|status|code|error)[:# ]*(?:403|429|5\d\d)\b"
+                   r"|\b(?:403|429|5\d\d)[ ]+(?:forbidden|too many requests|bad gateway|"
+                   r"service unavailable|gateway timeout|internal server error)\b", re.I)
 HIST = re.compile(r"^- (\d{4}-\d\d-\d\dT[\d:]+)\S*\s+(\S+)->(BLOCKED|REJECTED|KILLED)\s*(.*)$")
 
 
@@ -154,6 +160,10 @@ def selftest():
        "- 2026-12-17T00:40:00+00:00 CLAIMED->KILLED timeout: github quota 403 rate limit")
     mk("ASSET-ADOPT-U9T-ravi-R1", "ASSET-ADOPT", "REJECTED",
        "- 2026-12-17T00:41:00+00:00 SUBMITTED->REJECTED register check failed: asset path not in registry")
+    mk("ASSET-ADOPT-U10T-ravi-R1", "ASSET-ADOPT", "REJECTED",
+       "- 2026-12-17T00:42:00+00:00 SUBMITTED->REJECTED register check failed: 512 assets missing from registry")
+    mk("ASSET-ADOPT-U11T-ravi-R1", "ASSET-ADOPT", "KILLED",
+       "- 2026-12-17T00:43:00+00:00 CLAIMED->KILLED github HTTP 503 service unavailable")
     ok = fail = 0
 
     def check(n, c):
@@ -172,7 +182,7 @@ def selftest():
     e = suggest(parse(path_of("ASSET-ADOPT-U6T-ravi-R5")))
     check("DONE instance not linked", "nothing to link" in e[0])
     s = [i["iid"] for i in scan_since("2026-12-17T00:00")]
-    check("since scan picks recent failures only", s == ["ASSET-ADOPT-U7T-ravi-R6", "ASSET-ADOPT-U8T-ravi-R1", "ASSET-ADOPT-U9T-ravi-R1", "OPS-LANE-RESPOND-X-ravi-R1"])
+    check("since scan picks recent failures only", s == ["ASSET-ADOPT-U10T-ravi-R1", "ASSET-ADOPT-U11T-ravi-R1", "ASSET-ADOPT-U7T-ravi-R6", "ASSET-ADOPT-U8T-ravi-R1", "ASSET-ADOPT-U9T-ravi-R1", "OPS-LANE-RESPOND-X-ravi-R1"])
     check("reverted kill not linked", "nothing to link" in suggest(parse(path_of("PDF-X-ravi-R1")))[0])
     infra = suggest(parse(path_of("ASSET-ADOPT-U8T-ravi-R1")))
     check("infra failure does not downgrade IMPLEMENTED concept",
@@ -181,6 +191,11 @@ def selftest():
     concept_fail = suggest(parse(path_of("ASSET-ADOPT-U9T-ravi-R1")))
     check("concept failure downgrades IMPLEMENTED concept",
           any("set C375 PARTIAL" in l for l in concept_fail))
+    check("bare 512 count is concept failure, downgrades",
+          any("set C375 PARTIAL" in l for l in suggest(parse(path_of("ASSET-ADOPT-U10T-ravi-R1")))))
+    check("HTTP 503 status is infra, no downgrade",
+          any("infra failure" in l for l in suggest(parse(path_of("ASSET-ADOPT-U11T-ravi-R1"))))
+          and not any("set C375 PARTIAL" in l for l in suggest(parse(path_of("ASSET-ADOPT-U11T-ravi-R1")))))
     check("suggest never writes glossary", json.load(open(gp))["concepts"][1]["status"] == "IMPLEMENTED")
     del os.environ["ASKS_GLOSSARY"], os.environ["GLINK_INSTANCES"]
     asks._GL.clear()
