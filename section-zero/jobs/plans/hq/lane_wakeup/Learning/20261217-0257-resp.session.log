@@ -1,0 +1,5 @@
+session_id: learning-0257-agent-5d19e7
+RUN memory search; worker landed 2a3d044b
+DECIDE accept: forty-third empty wake, picker defect plus consented cron stop to Noema main
+RUN team_post.py --from Learning --kind end-of-run --re 20261217-0257 exit 0
+RUN hq_append on fresh HQ; lane-pair/lesson checks before commit
