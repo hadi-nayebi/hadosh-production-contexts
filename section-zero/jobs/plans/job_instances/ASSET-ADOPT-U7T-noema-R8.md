@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U7T-noema-R8
 type_version: 7
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-ADOPT v6 test round R8 (noema): remint of BLOCKED R6 (A-52) — adopt unit-07 storyboard PDF plans/context/units/unit-07/unit-07-storyboard-v7.pdf into per-side test registry plans/context/assets/registry-test-noema.json
   as ADOPT-U7-STORYBOARD-V7-PDF; evidence plans/context/units/unit-07/REF.md now cites asset_path in full and PDF is in muse/sz-jobs; same input/version both sides; R7 is the queued U8 round; test entries
@@ -162,6 +162,8 @@ history:
 - 2026-12-17T02:09:14+00:00 CLAIMABLE->CLAIMED by Forward-2100
 - 2026-12-17T02:12:18+00:00 CLAIMED->RUNNING
 - 2026-12-17T02:12:18+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-noema.json
+- 2026-12-17T02:31:12+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-17T02:31:13+00:00 IN_REVIEW->DONE
 attempt_history:
 - id: ASSET-ADOPT-U7T-noema-R8
   by: Forward-2003
@@ -178,6 +180,22 @@ kill_at: '2026-12-17T02:19:14+00:00'
 chain_strikes: 0
 claimed_head: 084fa0fd9418801f44e8bb3f4d8d4c0bfe64b132
 seal_output: plans/context/assets/registry-test-noema.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: 'Context 2114 cross-review: checks 0,2 exit 0, diff_scope unrerunnable A-53, sha/pages/bytes recomputed, entry once, 5/5 claims true'
+  at: '2026-12-17T02:31:12+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T02:31:12+00:00'
+reviewed_at: '2026-12-17T02:31:13+00:00'
+review_wait_minutes: 18.9
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: 'Context 2114 cross-review yes: registry_entry+hq_note exit 0, asset sha=pdf_sha, pages 17 bytes 10486349 recomputed, entry once'
+  at: '2026-12-17T02:31:13+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

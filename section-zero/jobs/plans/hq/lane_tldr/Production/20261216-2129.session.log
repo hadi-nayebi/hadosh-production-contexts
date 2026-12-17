@@ -1,0 +1,11 @@
+session_id: prod-worker-20261216-2129-463ca600
+21:29:55 step 1 RUN asks seen/open/lens + read OPS-LANE-TLDR v11 + prev 2125 (no resp yet, one wake)
+21:30:00 step 1 EXIT 0 open A-49 A-54 REPEATED, lens truth, prev caught up
+21:30:19 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2129 --side ravi --run-kind production --claim
+21:30:33 step 2 EXIT 3 NONE claimable; review-instead ASSET-ADOPT-U7T-noema-R8, ASSET-ADOPT-U7T-ravi-R8, PDF-PANEL-IMAGE-u4p2-P2-ravi-R1
+21:30:40 step 3 RUN head PIPELINE.md; cat GRADUATED_COVERAGE.md
+21:30:44 step 3 EXIT 0 PIPELINE 2026-12-17T02:14:46Z CAUGHT UP 267 DONE 0 open; coverage stale 22:36Z duplicate header gaps0 held15
+DECIDE caught up not mint fault (Hadi 19:00); no MINT ask; truth lens -> A-86
+21:31:00 step 4 RUN asks.py add WORKER C155 stale coverage
+21:31:00 step 4 EXIT 0 A-86
+21:31:30 step 5 RUN write TLDR + jobcommit TLDR-P2129
