@@ -8282,6 +8282,7 @@
 {"id": "exec-lane-20261217-0851-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0851 resp", "at": "2026-12-17 08:57 EST"},
 {"id": "fwd-lane-20261217-0842-resp", "lane": "Forward", "tldr": "20261217-0842", "decision": "accept", "flow": "none", "findings_routed": "resp debt to leads", "resp": "plans/hq/lane_wakeup/Forward/20261217-0842-resp.md", "at": "2026-12-17 08:58 EST"},
 {"id": "fwd-lane-20261217-0848-resp", "lane": "Forward", "tldr": "20261217-0848", "decision": "accept", "flow": "none", "findings_routed": "duplicate pick to leads", "resp": "plans/hq/lane_wakeup/Forward/20261217-0848-resp.md", "at": "2026-12-17 08:59 EST"},
-{"id": "fwd-lane-20261217-0854-resp", "lane": "Forward", "tldr": "20261217-0854", "decision": "accept", "flow": "none", "findings_routed": "calibration to leads", "resp": "plans/hq/lane_wakeup/Forward/20261217-0854-resp.md", "at": "2026-12-17 09:08 EST"}
+{"id": "fwd-lane-20261217-0854-resp", "lane": "Forward", "tldr": "20261217-0854", "decision": "accept", "flow": "none", "findings_routed": "calibration to leads", "resp": "plans/hq/lane_wakeup/Forward/20261217-0854-resp.md", "at": "2026-12-17 09:08 EST"},
+{"id": "fwd-lane-20261217-0906-resp", "lane": "Forward", "tldr": "20261217-0906", "decision": "rerun", "flow": "redo OPS-LANE-RESPOND-noema-R5-R", "findings_routed": "hq pointer to leads", "resp": "plans/hq/lane_wakeup/Forward/20261217-0906-resp.md", "at": "2026-12-17 09:20 EST"}
 ]
 }
