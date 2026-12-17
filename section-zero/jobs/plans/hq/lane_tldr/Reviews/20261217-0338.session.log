@@ -1,0 +1,17 @@
+session_id: reviews-0338-4c1d9a07
+RUN sync.py seed reviews-0308 targeted fetch 49 head e4ac9b0fd667e26568a7b34507370f5948fbb980 exit 0
+DECIDE previous WAKEUP 0308 + resp present; resp-debt oldest 20261216-2248 escalation-only
+RUN lane_wake.py --lane Reviews --worker Reviews-0338 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U7S2P4-noema-REG1 kill 09:02:43Z
+BLOCKED SZ_HEAD_SHA empty first picker call (wrong relative head.txt path) WARN not on FETCH_HEAD; corrected for seal
+SKIP own-side SUBMITTED PDF-LEGIBILITY-U2-noema-CAL7, PDF-ASSEMBLE-U6-noema-REG3 (picker)
+RUN gh_batch claim commit attempt1 exit 1 status 422 stale head
+RUN gh_batch claim commit attempt2 exit 0 commit d1e0dbc6a61cc050897a6803bb44bfa05bcad090
+RUN readback at remote head 2/2 byte-identical exit 0
+DECIDE sources draft/brief/prompt blob sha match; STANDARDS pin drift named in findings
+RUN media.image_gen attempt1 exit 0 about 15 arrowheads non-origin short arrows rejected
+DECIDE one retry negative line exactly 13 arrowheads 4 gold 4 blue 5 red all from origin
+RUN media.image_gen attempt2 exit 0 exactly 13 arrowheads counted on pixels, no text
+RUN convert webp to P4-plate.png 1920x1080, copy P4.png byte-identical, empty mask exit 0
+RUN deliverable checks verbatim 5/5 exit 0 seam 0.156 inset 0.333
+RUN jobs.py seal --no-commit exit 0 SUBMITTED own 2.9 done 08:45:37Z
+DECIDE worker minted nothing, no team/HQ/inbox/voice, actions for Reviews agent
