@@ -211,6 +211,12 @@ critique:
   verdict: flagged
   note: Context1759 audit C3 paired ravi-CAL pins different inputs/STANDARDS sha, C9 v9<current v11, C46 draft.json/brief/prompt sources unpinned; objective cannot teach same-input until remint/repin at v11 both sides same pinned inputs (same flaw family A-491 P1)
   side: ravi
+- pass: 2
+  by: Production
+  at: '2026-12-17T23:03:37+00:00'
+  verdict: flagged
+  note: 'independent second look: audit PENDING p1 C3 pair ravi-CAL DONE v8 pins different inputs (ravi vs noema SEG-DRAFT chain, STANDARDS sha differs) C9 pinned v9<current v11 C46 source draft/brief/prompt unpinned; superseded by CAL2 v11 PENDING yet still in critique queue; picker also assigned same pass1 to Context+Production concurrently (A-380 class, Context ENG-critique-18020121 landed first); invalidate stale CAL, do not run as-is (A-492/A-495 class, P4)'
+  side: ravi
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

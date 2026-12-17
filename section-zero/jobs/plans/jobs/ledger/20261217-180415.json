@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "MINTPDF2-1802",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U9S5P12-noema-REG9.md",
+   "job_instances/PDF-PANEL-IMAGE-U9S5P12-ravi-REG9.md",
+   "job_instances/PDF-SEG-DRAFT-U13S8-noema-REG10.md",
+   "job_instances/PDF-SEG-DRAFT-U13S8-ravi-REG10.md"
+  ],
+  "deletes": [],
+  "lines_added": 1000,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint-pdf2: regression pairs SEG-DRAFT U13S8 REG10 v18 + PANEL-IMAGE U9S5P12 REG9 v11, both sides, pass1 critique ravi, pass2 owed noema",
+  "enqueued_at": 1797548580.6200707
+ },
+ {
+  "job_id": "TLDR-1759",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1759.md",
+   "hq/lane_wakeup/Context/20261217-1759.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 94,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1759 critique PDF-PANEL-IMAGE-U4S1P4-noema-CAL pass1 flagged",
+  "enqueued_at": 1797548582.7419374
+ },
+ {
+  "job_id": "ENG-critique-18033750",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-PANEL-IMAGE-U4S1P4-noema-CAL",
+  "enqueued_at": 1797548620.3724341
+ },
+ {
+  "job_id": "SWEEP-1804",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1756-resp.md",
+   "hq/team_ravi/production-20261217-1801__production__1801.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
