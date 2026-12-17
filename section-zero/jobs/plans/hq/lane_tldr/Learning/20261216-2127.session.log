@@ -1,0 +1,10 @@
+session_id: learning-2127-0762cf1f
+RUN sync diff-first head 0762cf1f8e4b21dacfd2570fe3dae9c6588d14e3 fetch 24 deferred 0 fetch_gate exit 0 sync-set sha-ok
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 lanes.noema.yaml Learning=condenser
+DECIDE previous 2117 resp missing one wake only (2107 resp landed) -> claim attempt allowed, named
+RUN lane_wake.py --lane Learning --worker Learning-2127 --side noema --claim exit 3 NONE claimable
+SKIP review-instead list (reviewer work, not condenser)
+RUN bounded audit exit 0 instances 497 CLAIMABLE 0 condenser 0 dup_keys 0 Learning 24 missing only 2117 resp
+DECIDE twenty-fifth empty wake, mint closure 0/24, route mint-or-park to lead via actions
+RUN deliverable check verbatim (see check.out) before commit
+DECIDE no mint by lane, stars before backlog
