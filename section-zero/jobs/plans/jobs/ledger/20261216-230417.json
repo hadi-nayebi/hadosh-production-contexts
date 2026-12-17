@@ -1,0 +1,145 @@
+[
+ {
+  "job_id": "TLDR-B2301",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261216-2301.md",
+   "hq/lane_wakeup/TestB/20261216-2301.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2301 wakeup picked none exit4",
+  "enqueued_at": 1797480166.6643155
+ },
+ {
+  "job_id": "TLDR-2256a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/batch_gate.py",
+   "core/jobs/resp_bind_check.py",
+   "hq/_workclaims/batch-gate.lock"
+  ],
+  "deletes": [],
+  "lines_added": 169,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "batch_gate rule22 invokes resp_bind_check on lane resps + fail-closed owned-id (n-2359)",
+  "enqueued_at": 1797480182.5757763
+ },
+ {
+  "job_id": "TLDR-2302",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261216-2302.md",
+   "hq/lane_wakeup/Context/20261216-2302.session.log",
+   "hq/lane_wakeup/TestB/20261216-2301-resp.md",
+   "hq/lane_wakeup/TestB/20261216-2301-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 65,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 2301 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 2302 picked none exit 4",
+  "enqueued_at": 1797480189.371995
+ },
+ {
+  "job_id": "MANIFESTO-2303",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261216-2303-2__manifesto__2303.md",
+   "hq/team_ravi/manifesto-20261216-2303__manifesto__2303.md",
+   "job_types/review_census.py",
+   "jobs/ctx/MANIFESTO-2303.md",
+   "manifesto/20261216-23.md"
+  ],
+  "deletes": [],
+  "lines_added": 103,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 23:00: census WAKEUP-rename fix selftest 20/20, D59 consolidated, time pages refreshed",
+  "enqueued_at": 1797480210.0830472
+ },
+ {
+  "job_id": "TLDR-2256c",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1398.lock",
+   "hq/inbox_ravi/r-1398.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1398 answers n-2359/2360/2361; A-112 closed TLDR-2256b; hourly rates regen",
+  "enqueued_at": 1797480222.849335
+ },
+ {
+  "job_id": "TLDR-P2302",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261216-2302.md",
+   "hq/lane_wakeup/Production/20261216-2302.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2302 picked none caught up",
+  "enqueued_at": 1797480227.1796598
+ },
+ {
+  "job_id": "SYNC-MERGE-2304",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2304",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-2301__context__2301.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

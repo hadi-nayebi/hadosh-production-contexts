@@ -42,6 +42,11 @@ ASSIGNMENT_RE = re.compile(
     re.M,
 )
 SHADOW_EXCLUDE = {"_reviews", "_writer", "__pycache__"}
+# WAKEUP rename (Hadi 2026-12-16 22:19, D61): legacy type kept unlisted
+# until phase 4; its old reviews are history, not a census refusal.
+# Mirrors RENAMED in producer_check.py / check_types.py. The exemption
+# holds only while the renamed target has an ASSIGNMENT row.
+RENAMED = {"OPS-LANE-TLDR": "OPS-LANE-WAKEUP"}
 
 
 def catalog_phrase(written, assigned, reviewed):
@@ -130,6 +135,8 @@ def run_census(root=ROOT, checker=None):
     for type_id in sorted(latest):
         group = groups.get(type_id)
         if group is None:
+            if RENAMED.get(type_id) in groups:
+                continue  # legacy renamed type: unlisted draft, reviews are history
             errors.append(f"{type_id}: no ASSIGNMENT.md row")
             continue
         type_path = root / group / f"{type_id}.md"
@@ -165,7 +172,8 @@ def run_census(root=ROOT, checker=None):
             }
         )
 
-    phrase, counted, drafts = catalog_phrase(written_types(root), set(groups), set(latest))
+    reviewed = set(latest) | {RENAMED[r] for r in latest if r in RENAMED}
+    phrase, counted, drafts = catalog_phrase(written_types(root), set(groups), reviewed)
     return {
         "review_files": len(reviews),
         "types_reviewed": len(latest),
@@ -270,6 +278,34 @@ def selftest():
             broken["review_files"] == 2,
             broken["types_reviewed"] == 1,
             broken["noncanonical_files"] == census["noncanonical_files"],
+        ]
+        # Planted WAKEUP rename (D61): legacy OPS-LANE-TLDR file + old
+        # review beside assigned OPS-LANE-WAKEUP must be an unlisted
+        # draft, never a refusal. Without the renamed target assigned,
+        # the same legacy review still errors (checked by removal).
+        (root / "ops").mkdir()
+        (root / "ops" / "OPS-LANE-WAKEUP.md").write_text(
+            "---\ntype_id: OPS-LANE-WAKEUP\n---\ncanonical\n", encoding="utf-8")
+        (root / "ops" / "OPS-LANE-TLDR.md").write_text(
+            "---\ntype_id: OPS-LANE-TLDR\n---\nlegacy\n", encoding="utf-8")
+        (root / "_reviews" / "OPS-LANE-WAKEUP-noema-r1.md").write_text("new\n", encoding="utf-8")
+        (root / "_reviews" / "OPS-LANE-TLDR-noema-r1.md").write_text("old\n", encoding="utf-8")
+        with open(root / "ASSIGNMENT.md", "a", encoding="utf-8") as fh:
+            fh.write("| 2 | OPS-LANE-WAKEUP | ops | Ravi | Noema | written |\n")
+        renamed = run_census(root, checker=checker)
+        checks += [
+            renamed["errors"] == ["unparseable review filename: X-ONE-noema-rX.md"],
+            renamed["counted"] == 2,
+            renamed["unlisted_drafts"] == ["OPS-LANE-TLDR", "TLDR-NOEMA"],
+            renamed["catalog_phrase"]
+            == "2 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA)",
+        ]
+        (root / "ASSIGNMENT.md").write_text(
+            "| 1 | X-ONE | asset | Ravi | Noema | written |\n", encoding="utf-8")
+        orphan_legacy = run_census(root, checker=checker)
+        checks += [
+            "OPS-LANE-TLDR: no ASSIGNMENT.md row" in orphan_legacy["errors"],
+            "OPS-LANE-WAKEUP: no ASSIGNMENT.md row" in orphan_legacy["errors"],
         ]
         print(f"review_census selftest {sum(checks)}/{len(checks)}")
         return 0 if all(checks) else 3

@@ -112,13 +112,21 @@ def _owned_errs(text, roots, what):
     errs = []
     asks = _resolve("plans/hq/asks.jsonl", roots)
     asks_txt = open(asks, errors="replace").read() if asks else None
+    # n-2359 fail-closed: token present + asks.jsonl unresolvable from
+    # roots = refuse. Existence checks used to skip when asks was None,
+    # so a materialized pair without asks.jsonl silently accepted
+    # invented owned ids ("leads n-2359" passed before n-2359 existed).
+    if asks is None:
+        return [f"{what} cites owned item {tok} but hq/asks.jsonl is "
+                f"unresolvable from the resp tree (fail closed, n-2359): {text!r}"
+                for tok in toks]
     for tok in toks:
         if re.fullmatch(r"A-\d+", tok):
-            if asks_txt is not None and f'"id": "{tok}"' not in asks_txt:
+            if f'"id": "{tok}"' not in asks_txt:
                 errs.append(f"{what} cites {tok} but no such ask in hq/asks.jsonl: {text!r}")
         elif re.fullmatch(r"[rn]-\d+", tok):
             inbox = "inbox_ravi" if tok[0] == "r" else "inbox_noema"
-            if _resolve(f"plans/hq/{inbox}/{tok}.md", roots) is None and asks is not None:
+            if _resolve(f"plans/hq/{inbox}/{tok}.md", roots) is None:
                 # note files may carry a slug suffix; accept any <tok>-*.md
                 found = any(glob.glob(os.path.join(r, "plans/hq", inbox, tok + "*.md")) or
                             glob.glob(os.path.join(r, "hq", inbox, tok + "*.md"))
@@ -126,7 +134,7 @@ def _owned_errs(text, roots, what):
                 if not found:
                     errs.append(f"{what} cites {tok} but no such note in hq/{inbox}/: {text!r}")
         else:  # _later / job_instances path
-            if _resolve(tok, roots) is None and asks is not None:
+            if _resolve(tok, roots) is None:
                 errs.append(f"{what} cites {tok} but that file is not in tree: {text!r}")
     return errs
 
@@ -421,7 +429,31 @@ def selftest():
             if got != want:
                 bad += 1
                 print(f"FAIL {name}: {errs}")
-        print(f"resp_bind_check selftest {len(cases) - bad}/{len(cases)}")
+        # n-2359 fail-closed plants, both ways: owned token + asks.jsonl
+        # unresolvable refuses (A- token and r- token alike); the same
+        # resp passes once asks.jsonl is back in the tree.
+        asks_p = os.path.join(d, "plans/hq/asks.jsonl")
+        os.rename(asks_p, asks_p + ".away")
+        cwd0 = os.getcwd(); os.chdir(d)  # cwd root must not resolve the real asks.jsonl
+        fc_cases = [
+            ("PLANT a2 routed Ravi-main A-1, asks.jsonl unresolvable (n-2359 fail-closed)", good, 1),
+            ("PLANT a2 routed leads r-9999, asks.jsonl unresolvable (n-2359 fail-closed)",
+             good.replace("routed Ravi-main A-1", "routed leads r-9999"), 1),
+        ]
+        for name, text, want in fc_cases:
+            open(resp, "w").write(text)
+            errs = check(tldr, resp)
+            if (1 if errs else 0) != want:
+                bad += 1
+                print(f"FAIL {name}: {errs}")
+        os.chdir(cwd0)
+        os.rename(asks_p + ".away", asks_p)
+        open(resp, "w").write(good)
+        if check(tldr, resp):
+            bad += 1
+            print(f"FAIL asks.jsonl restored, good resp passes again: {check(tldr, resp)}")
+        total = len(cases) + len(fc_cases) + 1
+        print(f"resp_bind_check selftest {total - bad}/{total}")
         return 1 if bad else 0
 
 

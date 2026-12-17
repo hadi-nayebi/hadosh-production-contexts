@@ -1,0 +1,15 @@
+session_id: prod-2302-1797480153
+23:02:16 step 1 RUN date; ls OPS-LANE-WAKEUP/lane_wake/asks; mkdir -p lane_wakeup/Production scratch
+23:02:16 step 1 EXIT 0 stamp 20261216-2302, paths present
+DECIDE read OPS-LANE-WAKEUP v13 + plans/job_types AGENTS; previous wake 2259 has resp
+23:02:37 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+23:02:43 step 2 EXIT 0 fetch ok; asks A-49/A-54/A-86/A-96/A-111 REPEATED; lens production
+23:02:43 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2302 --side ravi --run-kind production --claim
+23:03:03 step 4 RUN grep PIPELINE caught-up/generated; ls 2247 resp
+23:03:27 step 3 EXIT 4 NONE claimable; skipped ASSET-ADOPT-U9T-noema-R9, ASSET-ADOPT-U13T-noema-R10 (side noema != ravi)
+23:03:27 step 4 EXIT 0 PIPELINE gen 2026-12-17T03:59:26Z PRODUCTION CAUGHT UP 267 DONE 0 open; 2247-resp present
+DECIDE picked none, caught up, no MINT ask; capacity to graduation
+23:03:40 step 5 RUN python TLDR shape check (bound lines once, picked none stamps)
+23:03:46 step 5 EXIT 0 shape_ok True
+23:03:46 step 6 RUN python3 plans/context/jobcommit.py TLDR-P2302 "Production wakeup 2302 picked none caught up" --files plans/hq/lane_wakeup/Production/20261216-2302.md plans/hq/lane_wakeup/Production/20261216-2302.session.log --author ravi
+23:03:47 step 6 EXIT 0 jobcommit done

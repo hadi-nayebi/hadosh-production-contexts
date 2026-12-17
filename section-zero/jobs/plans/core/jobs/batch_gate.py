@@ -92,6 +92,21 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    caught only by a hand parent-blob check. Legitimate transitions append
    history and keep the mint entry; a fresh mint resets it. Ravi mirrors
    in jobcommit.
+22. Resp routed-binding (n-2359, gaps2236 invocation gap): resp_bind_check
+   existed with _owned_errs but nothing invoked it at landing (this file
+   and lane_pair_check mentioned it only in comments), so a lane resp
+   could land person/place-routed on either side (Forward 2235 "a2:
+   routed leads" / "findings routed: mint ahead to leads", Execute 2219
+   "a2: routed Noema main" / "findings routed: builder starvation to
+   main"). A NEW lane *-resp.md in the manifest now runs the shared
+   resp_bind_check owned-item rule on every routed a-line and the
+   findings routed: line (plus TLDR-findings A-id carry-over): routed
+   text must cite an owned item -- A-<n> ask (verified against asks.jsonl
+   content when supplied; asks.jsonl in tree/manifest without content
+   accepts the token, existence re-checked by resp_bind_check --landed;
+   asks nowhere = fail closed), r-/n- note, _later file or job_instance
+   present in tree/manifest. Existing resp paths exempt (rule 4 mirror);
+   no grace for new resps.
 Usage:
   batch_gate.py --manifest manifest.json [--tree-file tree.json]
   batch_gate.py --selftest
@@ -634,6 +649,89 @@ def pin_landed_errs(paths, existing, contents, existing_shas=None):
     return errs
 
 
+# n-2359 rule 22: resp routed-binding invocation (see docstring). The
+# owned-item token shape is resp_bind_check's OWNED, imported from the
+# sibling file (one shared definition, not a copy); load failure refuses
+# unproven rather than skipping the check.
+def _resp_bind_owned_rx():
+    try:
+        import importlib.util, os
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "resp_bind_check.py")
+        spec = importlib.util.spec_from_file_location("resp_bind_check", p)
+        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        return mod.OWNED
+    except Exception:
+        return None
+
+def resp_bind_errs(paths, existing, contents, existing_contents=None):
+    errs = []
+    pathset = {p for p in paths if isinstance(p, str)}
+    pool = pathset | set(existing or ())
+    asks_txt = None
+    for src in (contents, existing_contents):
+        for k, v in (src or {}).items():
+            if isinstance(k, str) and k.endswith("plans/hq/asks.jsonl") and v is not None:
+                asks_txt = v
+    asks_in_pool = any(p.endswith("plans/hq/asks.jsonl") for p in pool)
+    owned_rx = None
+    for p in sorted(pathset):
+        if not LANE_RESP_RX.search(p):
+            continue
+        if existing is not None and p in existing:
+            continue  # existing resp exempt (rule 4 mirror, corrections)
+        text = (contents or {}).get(p)
+        if text is None:
+            continue  # rule 4 already refuses content-unproven
+        if owned_rx is None:
+            owned_rx = _resp_bind_owned_rx()
+            if owned_rx is None:
+                errs.append(f"lane resp routed-binding unproven (resp_bind_check unloadable, rule 22): {p}")
+                continue
+        routed = [(f"a-line {m.group(1)}", m.group(2))
+                  for m in re.finditer(r"(?m)^a(\d+): routed (.+)$", text)]
+        fr = re.findall(r"(?m)^findings routed: (.+)$", text)
+        tldr = p[: -len("-resp.md")] + ".md"
+        ttext = (contents or {}).get(tldr)
+        t_asks = []
+        if ttext:
+            tf = re.findall(r"(?m)^findings: (.+)$", ttext)
+            t_asks = re.findall(r"\bA-\d+\b", tf[0]) if tf else []
+        if len(fr) == 1 and fr[0].strip().lower() != "none":
+            routed.append(("findings routed", fr[0]))
+            for aid in sorted(set(t_asks)):
+                if aid not in fr[0]:
+                    errs.append(f"lane resp findings routed drops {aid} named in TLDR findings "
+                                f"(carry the owned ask id into the resp, rule 22): {p}")
+        elif t_asks:
+            errs.append(f"lane resp findings routed none/missing but TLDR findings name "
+                        f"{sorted(set(t_asks))} (rule 22): {p}")
+        for what, body in routed:
+            toks = owned_rx.findall(body)
+            if not toks:
+                errs.append(f"lane resp {what} routed to a person/place with no owned item "
+                            f"(cite an existing A-<n> ask, r-/n- note, job_types/_later/<TYPE>.md "
+                            f"or job_instances/<id>; add the ask first if none exists, rule 22): {p} {body!r}")
+                continue
+            for tok in toks:
+                if re.fullmatch(r"A-\d+", tok):
+                    if asks_txt is not None:
+                        if f'"id": "{tok}"' not in asks_txt:
+                            errs.append(f"lane resp {what} cites {tok} but no such ask in hq/asks.jsonl (rule 22): {p}")
+                    elif not asks_in_pool:
+                        errs.append(f"lane resp {what} cites {tok} but hq/asks.jsonl is in neither "
+                                    f"manifest nor tree (fail closed, rule 22): {p}")
+                elif re.fullmatch(r"[rn]-\d+", tok):
+                    inbox = "inbox_ravi" if tok[0] == "r" else "inbox_noema"
+                    if not any(re.search(rf"/hq/{inbox}/{tok}(-[^/]*)?\.md$", q) for q in pool):
+                        errs.append(f"lane resp {what} cites {tok} but no such note in hq/{inbox}/ "
+                                    f"tree or manifest (rule 22): {p}")
+                else:  # _later / job_instances path token
+                    suffix = tok[len("plans/"):] if tok.startswith("plans/") else tok
+                    if not any(q.endswith("plans/" + suffix) or q.endswith("/" + suffix) for q in pool):
+                        errs.append(f"lane resp {what} cites {tok} but that file is not in tree "
+                                    f"or manifest (rule 22): {p}")
+    return errs
+
 def validate(paths, existing=None, contents=None, existing_contents=None, now=None, existing_shas=None):
     errs = []
     for p in paths:
@@ -767,6 +865,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
     errs += registry_errs(paths, existing, contents, existing_contents)
     errs += consumer_errs(paths, existing, contents)
     errs += pin_landed_errs(paths, existing, contents, existing_shas)
+    errs += resp_bind_errs(paths, existing, contents, existing_contents)
     # split seal: new instance output/submit note must carry its instance
     pathset = {p for p in paths if isinstance(p, str)}
     for p in pathset:
@@ -859,15 +958,17 @@ def selftest():
     assert validate([up], {twin}); ok += 1                     # uppercase twin refused (wake0223)
     lr = "section-zero/jobs/plans/hq/lane_tldr/Execute/20261216-0231-resp.md"
     lt = lr[: -len("-resp.md")] + ".md"
-    good_resp = "picked: X (T@v1)\ntldr_commit: queued TLDR-0231\nagent_session: s1\nsession_log: plans/hq/lane_tldr/Execute/20261216-0231.session.log\ndecision: accept\nflow: none\na1: done TLDR-0231\na2: routed Ravi-main\n"
+    good_resp = "picked: X (T@v1)\ntldr_commit: queued TLDR-0231\nagent_session: s1\nsession_log: plans/hq/lane_tldr/Execute/20261216-0231.session.log\ndecision: accept\nflow: none\na1: done TLDR-0231\na2: routed Ravi-main A-102\n"
     good_tldr = "picked: X (T@v1)\ncommit: queued TLDR-0231\nactions:\n1. review\n2. route\n"
     llog = lr[: -len("-resp.md")] + "-resp.session.log"
     good_log = "session_id: s1\nRUN y exit 0\n"
-    assert validate([lr, llog], set(), {lr: good_resp, lt: good_tldr, llog: good_log}) == []; ok += 1   # bound resp+log ok
+    asks_p = "section-zero/jobs/plans/hq/asks.jsonl"
+    asks_c = json.dumps({"ev": "add", "id": "A-102", "job": "x"}) + "\n"  # rule 22 fixture
+    assert validate([lr, llog], set(), {lr: good_resp, lt: good_tldr, llog: good_log, asks_p: asks_c}) == []; ok += 1   # bound resp+log ok
     assert validate([lr, llog], set(), {lr: good_resp + "a3: done resp commit\n", lt: good_tldr, llog: good_log}); ok += 1  # r7 Execute 0658 extra a-line refused
     assert validate([lr, llog], set(), {lr: good_resp.replace("a1: done TLDR-0231", "a1: done resp commit"), lt: good_tldr, llog: good_log}); ok += 1  # r7 unbound done shape refused
-    assert validate([lr, llog], set(), {lr: good_resp.replace("a1: done TLDR-0231", "a1: done queued TLDR-0231"), lt: good_tldr, llog: good_log}) == []; ok += 1  # v11 r8-2 done queued <JOBID> passes mirror
-    assert validate([lr, llog], set(), {lr: good_resp.replace("a1: done TLDR-0231", "a1: done queued DEV-0231a"), lt: good_tldr, llog: good_log}) == []; ok += 1  # v11 r8-2 non-TLDR job id passes mirror
+    assert validate([lr, llog], set(), {lr: good_resp.replace("a1: done TLDR-0231", "a1: done queued TLDR-0231"), lt: good_tldr, llog: good_log, asks_p: asks_c}) == []; ok += 1  # v11 r8-2 done queued <JOBID> passes mirror
+    assert validate([lr, llog], set(), {lr: good_resp.replace("a1: done TLDR-0231", "a1: done queued DEV-0231a"), lt: good_tldr, llog: good_log, asks_p: asks_c}) == []; ok += 1  # v11 r8-2 non-TLDR job id passes mirror
     assert validate([lr, llog], set(), {lr: good_resp.replace("a1: done TLDR-0231", "a1: done queued TLDR-X0231"), lt: good_tldr, llog: good_log}); ok += 1  # invented TLDR-X family refused
     assert validate([lr, llog], set(), {lr: good_resp.replace("flow: none", "flow: redo X-R"), lt: good_tldr, llog: good_log}); ok += 1  # r7 accept+redo converse refused
     assert validate([lr, llog], set(), {lr: good_resp.replace("decision: accept", "decision: blocked"), lt: good_tldr, llog: good_log}); ok += 1  # r7 bare blocked refused
@@ -1057,7 +1158,22 @@ def selftest():
     assert validate([_ip], {_ref}, {_ip: _inst("CLAIMABLE", _refb)}); ok += 1  # tree paths without shas unproven refused
     assert validate([_ip], None, {_ip: _inst("CLAIMABLE", _refb)}); ok += 1  # no tree unproven refused
     assert validate([_ip], set(), {_ip: _inst("SUBMITTED", "5cc9e14b35ba")}, existing_shas={}) == []; ok += 1  # only CLAIMABLE gated
-    print(f"batch_gate selftest {ok}/147 PASS"); return 0
+    # n-2359 rule 22 resp routed-binding plants (Forward 2235 / Execute 2219 real lines)
+    def RB(resp_text, tree=None, asks=True):
+        c = {lr: resp_text, lt: good_tldr, llog: good_log}
+        if asks: c[asks_p] = asks_c
+        return validate([lr, llog], set() if tree is None else tree, c)
+    assert RB(good_resp.replace("routed Ravi-main A-102", "routed leads")); ok += 1            # Forward 2235 a2 refused
+    assert RB(good_resp + "findings routed: mint ahead to leads\n"); ok += 1                    # Forward 2235 findings refused
+    assert RB(good_resp.replace("routed Ravi-main A-102", "routed Noema main")); ok += 1        # Execute 2219 a2 refused
+    assert RB(good_resp + "findings routed: builder starvation to main\n"); ok += 1             # Execute 2219 findings refused
+    assert RB(good_resp + "findings routed: F1 A-102\n") == []; ok += 1                         # routed Ravi-main A-102 passes
+    assert RB(good_resp.replace("A-102", "A-999")); ok += 1                                     # invented ask refused (asks fixture)
+    assert RB(good_resp, asks=False); ok += 1                                                    # A-token, asks nowhere: fail closed
+    assert RB(good_resp.replace("routed Ravi-main A-102", "routed leads r-1386"),
+              tree={"section-zero/jobs/plans/hq/inbox_ravi/r-1386-x.md"}) == []; ok += 1         # r-note in tree passes
+    assert RB(good_resp.replace("routed Ravi-main A-102", "routed leads r-1386")); ok += 1       # r-note absent refused
+    print(f"batch_gate selftest {ok}/156 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
@@ -1092,6 +1208,17 @@ def main(argv):
             if rlocal:
                 try: contents[rlog] = open(rlocal, encoding="utf-8", errors="replace").read()
                 except Exception: pass  # missing -> resp log refused unproven
+            # rule 22: asks.jsonl content so A-<n> cites verify at landing
+            # (manifest copy wins; else beside the resp local tree).
+            if LANE_RESP_RX.search(path) and "plans/" in path:
+                asks_key = path.split("plans/")[0] + "plans/hq/asks.jsonl"
+                if asks_key not in contents:
+                    alocal = files.get(asks_key)
+                    if not alocal and "/plans/hq/" in local:
+                        alocal = local.split("/plans/hq/")[0] + "/plans/hq/asks.jsonl"
+                    if alocal:
+                        try: contents[asks_key] = open(alocal, encoding="utf-8", errors="replace").read()
+                        except Exception: pass  # absent -> rule 22 tree/fail-closed path
     errs = validate(list(files), existing, contents)
     for e in errs: print(f"REFUSED {e}", file=sys.stderr)
     return 3 if errs else 0

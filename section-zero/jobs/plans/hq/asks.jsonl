@@ -707,3 +707,5 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T04:02:43Z"}
 {"ev": "close", "id": "A-112", "evidence": "TLDR-2256b", "ts": "2026-12-17T04:03:38Z"}
 {"ev": "add", "id": "A-114", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "jobcommit mirror pass asks.jsonl content to batch_gate validate so rule22 verifies A-id existence at enqueue, not only CLI/landed", "evidence": "TLDR-2256a worker residual: mirror passes resp/TLDR/log/HQ only; invented A-id accepted on asks-in-tree at enqueue", "concept": "C110", "ts": "2026-12-17T04:03:42Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T04:04:06Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "production", "ts": "2026-12-17T04:04:06Z"}
