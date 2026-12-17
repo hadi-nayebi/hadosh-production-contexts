@@ -1,0 +1,29 @@
+session_id: ctx-worker-20261217-0419-a1
+04:19:17 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+04:19:17 step 1 EXIT 0 read OPS-LANE-WAKEUP
+04:19:30 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+04:19:33 step 2 EXIT 0 fetch
+04:19:33 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+04:19:33 step 3 EXIT 0 asks seen
+04:19:33 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+04:19:33 step 4 EXIT 0 asks open
+04:19:33 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+04:19:33 step 5 EXIT 0 asks lens
+04:19:43 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0419 --side ravi --claim
+04:20:14 step 6 EXIT 0 lane_wake claim
+04:20:27 step 7 RUN ls instance/type/checklist/submit/partner; grep lifecycle/claimed
+04:20:27 step 7 EXIT 0 listed review instance
+04:20:42 step 8 RUN cat checklist+submit; sha256 pdf; parse deliverables
+04:20:42 step 8 EXIT 0 read checklist submit sha
+04:20:59 step 9 RUN rerun 6 deliverable checks verbatim; pdffonts; partner compare; git ls-tree renders
+04:21:00 step 9 EXIT 0 checks rerun
+04:21:09 step 10 RUN git ls-tree FETCH_HEAD search R12 renders; sample 5 claims
+04:21:09 step 10 EXIT 0 git search sample
+04:21:21 step 11 RUN extract renders from FETCH_HEAD to scratch, check widths
+04:21:21 step 11 EXIT 0 git renders verified
+04:22:12 step 12 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > scratch
+04:22:12 step 12 EXIT 0 asks open rerun
+04:22:12 step 13 RUN write TLDR 20261217-0419.md
+04:22:12 step 13 EXIT 0 TLDR written
+04:22:24 step 14 RUN python3 plans/context/jobcommit.py TLDR-0419 Context lane wakeup review PDF-LEGIBILITY-U13-noema-R12 --files plans/hq/lane_wakeup/Context/20261217-0419.md plans/hq/lane_wakeup/Context/20261217-0419.session.log plans/hq/asks.jsonl --author ravi
+04:22:25 step 14 EXIT 0 jobcommit TLDR-0419

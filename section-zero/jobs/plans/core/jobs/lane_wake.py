@@ -162,7 +162,44 @@ def in_pool(fm):
     side-owned; a side-less production instance still passes neither side (wake2348 fail-closed)."""
     return fm.get("run_kind") == "production" and side_of(fm) in ("ravi", "noema", "pool")
 
-def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None, lane=None):
+def _review_wait_min(fm, now=None):
+    """Minutes since submit (done_at, else the history transition into the current
+    lifecycle -- review_deadline.submitted_at's rule), or None when unproven.
+    An unparseable stamp never promotes: age unproven, build order stands."""
+    import datetime as _dt
+    t = None
+    if fm.get("done_at"):
+        try: t = jobs.parse_t(str(fm["done_at"]).replace("Z", "+00:00"))
+        except Exception: t = None
+    if t is None:
+        for h in reversed(fm.get("history") or []):
+            parts = str(h).split()
+            if len(parts) >= 2 and parts[1].endswith("->" + str(fm.get("lifecycle"))):
+                try: t = jobs.parse_t(parts[0].replace("Z", "+00:00"))
+                except Exception: return None
+                break
+    if t is None: return None
+    if t.tzinfo is None: t = t.replace(tzinfo=_dt.timezone.utc)
+    now = now or jobs.now()
+    if isinstance(now, str): now = _dt.datetime.fromisoformat(now.replace("Z", "+00:00"))
+    if now.tzinfo is None: now = now.replace(tzinfo=_dt.timezone.utc)
+    return (now - t).total_seconds() / 60
+
+def _overdue_in_review(fm, lane, now=None):
+    """A-239 (manifesto 03:00): an IN_REVIEW run past the 30m review deadline
+    (STAMP_DEADLINE_MIN, Hadi 22:08) that this lane may stamp -- neither the
+    maker lane nor an input-producer lane (jobs.fallback_refusal) -- outranks
+    new builds. Before this, reviews were offered only with zero build work
+    ((tests + prods) or reviews), so the deadline never drained while builds
+    existed: 7-10 reviews sat 35-146m overdue. No lane named = eligibility
+    unproven = no promotion. SUBMITTED (not yet side-reviewed) stays fallback."""
+    if fm.get("lifecycle") != "IN_REVIEW" or fm.get("review") or not lane: return False
+    if jobs.fallback_refusal(fm, f"{lane}-agent"): return False
+    age = _review_wait_min(fm, now)
+    deadline = int(os.environ.get("SZ_REVIEW_DEADLINE_MIN", STAMP_DEADLINE_MIN))
+    return age is not None and age > deadline
+
+def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None, lane=None, now=None):
     """cands = next_for(top=N) tuples (deadline, est, id, path, fm, body), already priority-sorted.
     Returns (chosen or None, skipped [(id, reason)]). Pure: the selftest plants every rule.
     Test lane: best pickable test instance first; graduated production only as fallback when
@@ -177,7 +214,10 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
     but a history cross-review line). Measured 16:40-19:40: 14 SUBMITTED waited 12-88 min for a
     lead cross-review while the 3 ravi lanes idled 116 of 134 wakes. Rules: other side only
     (unknown/pool side never passes), test run_kind only, never claimed work, never an
-    already-stamped one, standards gate binds, review never outranks build work."""
+    already-stamped one, standards gate binds. Review does not outrank build work --
+    except A-239: an IN_REVIEW run past the 30m review deadline that this lane may
+    stamp (non-maker, non-input-producer) is offered BEFORE new builds, oldest first,
+    or the deadline never drains while build work exists (manifesto 03:00)."""
     tests, prods, skipped, spare, reviews = [], [], [], [], []
     if grads is None: grads = graduated_types()
     if holds is None: holds = production_holds.load()   # C173: held types offer no production (test/CAL still offered)
@@ -210,6 +250,8 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
                 skipped.append((c[2], "SUBMITTED production: not a cross-review round")); continue
             if fm.get("review"):
                 skipped.append((c[2], "SUBMITTED but already review-stamped: not offered again")); continue
+            if lane and jobs._lane_tok(fm.get("claimed_by")) == lane.lower():
+                skipped.append((c[2], "maker lane: never offered its own run to review (A-239)")); continue
             if lane and fm.get("reassigned_to") in jobs.FALLBACK_TARGETS:
                 _fr = jobs.fallback_refusal(fm, f"{lane}-agent")
                 if _fr: skipped.append((c[2], f"deadline fallback refused: {_fr}")); continue
@@ -251,6 +293,13 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
     # field or -CAL id) outranks ordinary test rounds; order inside each class unchanged.
     tests.sort(key=lambda c: 0 if (c[4].get("calibration") or "-CAL" in str(c[2])) else 1)
     reviews.sort(key=lambda c: 0 if c[4].get("lifecycle") == "IN_REVIEW" else 1)   # MAIN-1950r: side-reviewed runs first (one stamp from a star)
+    # A-239: overdue IN_REVIEW this lane may stamp outranks new builds, oldest
+    # wait first; the rest of the review list keeps its fallback place behind builds.
+    overdue = [c for c in reviews if _overdue_in_review(c[4], lane, now)]
+    if overdue:
+        overdue.sort(key=lambda c: -(_review_wait_min(c[4], now) or 0))
+        _ids = {id(c) for c in overdue}
+        return overdue + tests + prods + [c for c in reviews if id(c) not in _ids], skipped
     return (tests + prods) or reviews, skipped
 
 # MAIN-1945u: review picks carry no claim lock, so two same-side lanes waking together would
@@ -260,10 +309,15 @@ REVIEW_LANE_OFFSET = {"Context": 0, "TestB": 1, "Execute": 0, "Forward": 1, "Rev
 
 def review_choice(ordered, lane):
     if not ordered or ordered[0][4].get("lifecycle") not in ("SUBMITTED", "IN_REVIEW"): return ordered[0] if ordered else None
-    return ordered[REVIEW_LANE_OFFSET.get(lane, 0) % len(ordered)]
+    # A-239: rotate only inside the LEADING review block. ordered may now be
+    # [overdue reviews..., builds...]; rotating over the whole list would hand
+    # an offset lane a build and leave the overdue review undrained.
+    n = 0
+    while n < len(ordered) and ordered[n][4].get("lifecycle") in ("SUBMITTED", "IN_REVIEW"): n += 1
+    return ordered[REVIEW_LANE_OFFSET.get(lane, 0) % n]
 
-def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None, lane=None):
-    ordered, skipped = pick_all(cands, side, gate, run_kind, grads, holds, lane=lane)
+def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None, lane=None, now=None):
+    ordered, skipped = pick_all(cands, side, gate, run_kind, grads, holds, lane=lane, now=now)
     return (ordered[0] if ordered else None), skipped
 
 # IDLE FALLBACK (Hadi 2026-12-17 00:13: "if you have 100 minted jobs you just do work on them…
@@ -561,8 +615,8 @@ def review_banner(fm, iid, side, lane):
                 f"--by {lane}-agent --verdict yes|no --evidence \"<what was checked>\" "
                 f"(judgment fallback drains lifecycle; star stays other-side, D59)"]
     return [f"REVIEW {iid} ({fm.get('type_id')}@v{fm.get('type_version')}, maker {fm.get('claimed_by')}) — "
-            f"no claimable own-side build work; CROSS-review fallback for the {side_of(fm)} side's run "
-            f"(MAIN-1945u), do NOT claim or rebuild it.",
+            f"CROSS-review fallback for the {side_of(fm)} side's run "
+            f"(MAIN-1945u; A-239: overdue IN_REVIEW outranks builds), do NOT claim or rebuild it.",
             f"RESPONDER (side-chat agent) stamps the cross-review: python3 plans/core/jobs/jobs.py review {iid} "
             f"--by {side}-{str(lane).lower()}-agent --verdict yes|no --evidence \"<what was checked>\""]
 
@@ -1605,6 +1659,34 @@ def selftest():
     _b2 = review_banner({"type_id": "PDF-PANEL-IMAGE", "type_version": 9, "claimed_by": "TestB-1", "side": "noema"}, "X-noema-R1", "ravi", "Context")
     assert "CROSS-review" in _b2[0] and "--by ravi-context-agent" in _b2[1]; ok += 1  # 115d cross banner by-vocabulary lowercase (A-91)
     assert pick([_c], side="ravi", gate=lambda fm: None, grads={}, holds={}, lane="Context")[0] is None; ok += 1  # 115c maker lane never offered its own run
+    # A-239 plants (manifesto 03:00): overdue IN_REVIEW outranks new builds in pick_all
+    _now239 = "2026-12-17T08:00:00+00:00"
+    _build239 = C("Q-ravi-R2", run_kind="test", type_id="T", type_version=10)
+    _od = lambda iid, done, claimed_by="Execute-0200", **k: C(iid, lifecycle="IN_REVIEW", claimed_by=claimed_by,
+                                   side_review={"by": "Forward-agent", "verdict": "yes"}, done_at=done, **k)
+    ch, sk = pick([_build239, _od("S-noema-R9", "2026-12-17T06:00:00+00:00")],
+                  side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="Context", now=_now239)
+    assert ch[2] == "S-noema-R9"; ok += 1  # A-239 build work + overdue IN_REVIEW (120m) -> review first
+    ch, sk = pick([_build239, _od("S-noema-R9", "2026-12-17T06:00:00+00:00", claimed_by="Context-0200")],
+                  side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="Context", now=_now239)
+    assert ch[2] == "Q-ravi-R2" and any("maker lane" in w for _, w in sk); ok += 1  # A-239 maker lane never offered its own run (build stands)
+    ch, sk = pick([_build239, _od("S-noema-R9", "2026-12-17T07:45:00+00:00")],
+                  side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="Context", now=_now239)
+    assert ch[2] == "Q-ravi-R2"; ok += 1  # A-239 not-yet-due IN_REVIEW (15m) does not outrank builds
+    _ord239, _ = pick_all([_build239, _od("S-noema-R8", "2026-12-17T07:00:00+00:00"),
+                           _od("S-noema-R9", "2026-12-17T06:00:00+00:00")],
+                          side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="Context", now=_now239)
+    assert [c[2] for c in _ord239] == ["S-noema-R9", "S-noema-R8", "Q-ravi-R2"], _ord239; ok += 1  # A-239 oldest overdue first, builds after
+    assert review_choice(_ord239, "TestB")[2] == "S-noema-R8"; ok += 1  # A-239 rotation stays inside the leading review block, never onto a build
+    ch, sk = pick([_build239, C("J-ravi-R7", lifecycle="IN_REVIEW", side="ravi", run_kind="test",
+                                claimed_by="TestB-0200", reassigned_to="fallback-lane",
+                                done_at="2026-12-17T06:30:00+00:00")],
+                  side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="Context", now=_now239)
+    assert ch[2] == "J-ravi-R7"; ok += 1  # A-239 own-side deadline-reassigned overdue also outranks builds (LEGIBILITY-U6-R10 shape)
+    ch, sk = pick([_build239, C("S-noema-R6", lifecycle="SUBMITTED", claimed_by="Execute-0200",
+                                done_at="2026-12-17T06:00:00+00:00")],
+                  side="ravi", gate=lambda fm: None, grads=G, holds={}, lane="Context", now=_now239)
+    assert ch[2] == "Q-ravi-R2"; ok += 1  # A-239 overdue SUBMITTED (not side-reviewed) stays fallback behind builds
     _fms = [{"instance_id": "A-U7T-ravi-R8", "lifecycle": "SUBMITTED", "claimed_by": "TestB-1"},
             {"instance_id": "P-u4p2-P2-ravi-R1", "lifecycle": "IN_REVIEW", "claimed_by": "Context-1"},
             {"instance_id": "A-U7T-noema-R8", "lifecycle": "SUBMITTED", "claimed_by": "Execute-1"},
@@ -2008,15 +2090,17 @@ def main():
             # A-29: next_for offers CLAIMABLE only, so SUBMITTED review work never reached pick_all
             # and a builder lane idled beside its own side's submitted panels. Feed this lane's
             # SUBMITTED instances (same lane/tag fit as next_for) after the build candidates;
-            # pick_all offers them only when no own-side build work is pickable.
+            # pick_all offers them as fallback, or ahead of builds when IN_REVIEW is
+            # past the review deadline and this lane may stamp it (A-239).
             _names = jobs.lane_names(a.lane)
             _subs = [(fm.get("deadline") or "9999", fm.get("estimated_minutes", 10), fm["instance_id"], p, fm, body)
                      for p, fm, body in jobs.all_inst() if fm.get("lifecycle") in ("SUBMITTED", "IN_REVIEW")
                      and (set(fm.get("side_chats") or []) | {fm.get("default_lane")}) & _names
                      and (not a.tags or set(a.tags.split(",")) <= set(fm.get("filter_tags") or []))]
             # REVFALLBACK-0034 (Hadi 00:33): a deadline-reassigned test run is reviewable by ANY
-            # non-maker lane, whatever its role fit; pick_all still ranks review after build work
-            # (so before the idle FALLBACK builder pick) and refuses maker/input-producer lanes.
+            # non-maker lane, whatever its role fit; pick_all refuses maker/input-producer
+            # lanes, and A-239 ranks an overdue IN_REVIEW ahead of new builds so the
+            # 30m deadline drains even while build work exists.
             _have = {x[2] for x in _subs}
             _subs += [(fm.get("deadline") or "9999", fm.get("estimated_minutes", 10), fm["instance_id"], p, fm, body)
                       for p, fm, body in jobs.all_inst() if fm.get("lifecycle") in ("SUBMITTED", "IN_REVIEW")

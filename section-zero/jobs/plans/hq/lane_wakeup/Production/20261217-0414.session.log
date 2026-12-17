@@ -1,0 +1,23 @@
+session_id: 2819a253-4ca1-47ae-a5ad-10256c6185ec
+04:14:11 step 1 RUN date; read OPS-LANE-WAKEUP.md v15; read previous Production 0407 TLDR+log; read plans/AGENTS.md + job_types/AGENTS.md
+04:14:11 step 1 EXIT 0 stamp 20261217-0414, previous 0407 resp present
+04:14:20 step 2 RUN git fetch repo muse/sz-jobs (depth 1500)
+04:14:22 step 2 EXIT 0 FETCH_HEAD 1be64b0b fresh; gc.log/shallow.lock repack fatal repeat (A-122)
+04:14:30 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+04:14:30 step 3 EXIT 0 seen, 39 open all REPEATED, lens production
+04:14:53 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0414 --side ravi --run-kind production --claim
+04:15:28 step 4 EXIT 5 nothing production-pickable; critique pass1 PDF-RAISE10-U6-noema-R4 offered, 20 rounds owe pass
+04:16:02 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-RAISE10-U6-noema-R4
+04:16:02 step 5 EXIT 0 audit PENDING p0 clean
+04:16:10 step 6 RUN read RAISE10 U6 R4 pair front matter/objective/sources/deps/held/checks; diff copies
+04:16:10 step 6 EXIT 0 same input, v9 aligned, objective true R4; only pdf/consolidation/submit side-named, RAISE10 md+build.log shared
+04:17:00 step 7 RUN verify 9 source pins git hash-object; dep lifecycles; legibility gate check; maker check; sha256 source+consolidation
+04:17:10 step 7 EXIT 0 9/9 pins match, deps DONE, gate exit 0; maker exit 1 pre-claim claimed_by empty (expected, binds at claim)
+04:17:40 step 8 RUN fresh_status 430976d4 + standards pdf_raise_floor + HADI_FEEDBACK heads + glossary RAISE10
+04:18:08 step 8 EXIT 0 done 0.679 fits floor 60/held<=79; concept C318
+04:18:08 DECIDE critique verdict flagged: shared RAISE10 report+build.log target/may_create both copies, second run overwrites first, audit misses pair target overlap
+04:18:31 step 9 RUN jobs.py critique PDF-RAISE10-U6-noema-R4 --pass 1 --by Production --side ravi --verdict flagged
+04:18:32 step 9 EXIT 0 critique flagged ENG-critique-04183127 queued
+04:18:40 step 10 RUN asks.py add MINT C318 shared RAISE10 outputs; asks.py open refresh
+04:18:40 step 10 EXIT 0 ask A-277 added, 40 open
+04:19:00 step 11 RUN write TLDR 20261217-0414.md + jobcommit TLDR-P0414

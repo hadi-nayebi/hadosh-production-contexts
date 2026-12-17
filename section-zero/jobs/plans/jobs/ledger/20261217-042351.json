@@ -1,0 +1,175 @@
+[
+ {
+  "job_id": "REVFALLBACK2-0417",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "hq/_workclaims/lane-wake.lock"
+  ],
+  "deletes": [],
+  "lines_added": 95,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: A-239 overdue IN_REVIEW outranks new builds in pick_all (non-maker, non-input-producer, oldest first; merged on objquest91 critique_preempts head); review_choice rotates only leading review block; maker lane never offered own run; 7 planted tests"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-239 picker: overdue IN_REVIEW outranks builds (lane_wake + lane-wake lock)",
+  "enqueued_at": 1797499048.4323778
+ },
+ {
+  "job_id": "TLDR-0414",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-0414-resp.session.log",
+   "hq/lane_wakeup/Context/20261217-0414.session.log",
+   "hq/lane_wakeup/TestB/20261217-0413-resp.session.log",
+   "job_types/_later/PDF-LEGIBILITY.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context WAKEUP 0414 PDF-LEGIBILITY-U11-noema-R9 review",
+   "report/done: TestB response 0413 accept",
+   "report/done: Context lane response 0414"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0414",
+  "enqueued_at": 1797499051.1050556
+ },
+ {
+  "job_id": "TLDR-P0414",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-0414.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0414 picked none critique RAISE10 U6 R4 flagged",
+  "enqueued_at": 1797499167.9753256
+ },
+ {
+  "job_id": "TLDR-0417",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1620.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "sprint 0417 Noema note r-1620 pair completion",
+  "enqueued_at": 1797499208.4105785
+ },
+ {
+  "job_id": "ENG-review-09221422",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-noema-R10.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U8-noema-R10",
+  "enqueued_at": 1797499335.0667224
+ },
+ {
+  "job_id": "TLDR-0418",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-0417-resp.md",
+   "hq/lane_wakeup/TestB/20261217-0417-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0417 accept",
+  "enqueued_at": 1797499335.9715135
+ },
+ {
+  "job_id": "TLDR-0419",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-0419.md",
+   "hq/lane_wakeup/Context/20261217-0419.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 81,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane wakeup review PDF-LEGIBILITY-U13-noema-R12",
+  "enqueued_at": 1797499345.1650717
+ },
+ {
+  "job_id": "TLDR-0417b",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-276 rule24 experience gate scope: landed unchanged resp exempt, new/changed refused, 6 plants",
+  "enqueued_at": 1797499376.5133536
+ },
+ {
+  "job_id": "ENG-review-09230531",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U13-noema-R12.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U13-noema-R12",
+  "enqueued_at": 1797499387.41554
+ },
+ {
+  "job_id": "SWEEP-0423",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-0414-resp.md",
+   "hq/lane_wakeup/TestB/20261217-0417.md",
+   "hq/team_ravi/production-20261217-0421__production__0421.md"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

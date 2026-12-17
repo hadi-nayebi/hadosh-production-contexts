@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261217-041453-95c2c318
+04:14:53 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+04:15:08 step 1 EXIT 0 fetch done
+04:15:18 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0414 --side ravi --claim
+04:15:56 step 2 EXIT 0 lane_wake output in scratch
+04:16:12 step 3 RUN cat instance + checklist + submit + partner head + ls deliverables
+04:16:12 step 3 EXIT 0 inspect saved
+04:16:22 step 4 RUN python verbatim deliverable checks from instance front matter
+04:16:23 step 4 EXIT 0 verbatim checks done
+04:16:28 step 5 RUN git ls-tree FETCH_HEAD renders + extract widths + pdffonts/pdfinfo + sample claims
+04:16:40 step 5 EXIT 0 git renders 5 present, sample claims checked
+04:16:50 step 6 RUN asks seen/open/lens
+04:16:59 step 6 EXIT 0 asks seen/open 36 lines lens allocation
+04:17:21 step 7 RUN write TLDR 20261217-0414.md
+04:17:21 step 7 EXIT 0 TLDR written
+04:17:28 step 8 RUN python3 plans/context/jobcommit.py TLDR-0414 "Context WAKEUP 0414 PDF-LEGIBILITY-U11-noema-R9 review" --files plans/hq/lane_wakeup/Context/20261217-0414.md plans/hq/lane_wakeup/Context/20261217-0414.session.log plans/hq/asks.jsonl --author ravi

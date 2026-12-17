@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U13-noema-R12
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 12 unit-13 at v16, noema side: judge the unit-13 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf (sha256 a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770,
   real owed production input, this pdf_sha never legibility-judged); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json V43) plus banned default-sans set;
@@ -260,11 +260,20 @@ history:
 - 2026-12-17T08:58:47+00:00 CLAIMABLE->CLAIMED by Execute-0355
 - 2026-12-17T09:00:06+00:00 CLAIMED->RUNNING
 - 2026-12-17T09:00:06+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U13-noema-R12/checklist.json
+- 2026-12-17T09:23:05+00:00 SUBMITTED->IN_REVIEW by ravi-Context-agent
+- 2026-12-17T09:23:05+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T09:18:47+00:00'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-LEGIBILITY-U13-noema-R12/checklist.json
+reviewed_at: '2026-12-17T09:23:05+00:00'
+review_wait_minutes: 23.0
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: checks 6/6 git bytes 17/17 fail V5 DejaVuSans Context 0419
+  at: '2026-12-17T09:23:05+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
