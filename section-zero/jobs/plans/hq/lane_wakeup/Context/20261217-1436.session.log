@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261217-1436-198952
+14:36:39 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+14:36:42 step 1 EXIT 0 fetch done
+14:36:42 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+14:36:42 step 2 EXIT 0 type file read
+14:36:57 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1436 --side ravi --claim
+14:42:34 step 3 EXIT 1 picker output saved
+14:42:54 step 4 RUN head -60 plans/job_instances/PDF-LEGIBILITY-U14-ravi-R19.md; git status --short plans/job_instances/PDF-LEGIBILITY-U14-ravi-R19.md plans/hq/lane_wakeup/Context/20261217-1436.session.log
+14:42:55 step 4 EXIT 128 instance inspected
+14:43:09 step 5 RUN grep -nE "^(instance_id|lifecycle|claimed_by|claimed_at|type_version):" plans/job_instances/PDF-LEGIBILITY-U14-ravi-R19.md; tail -5 ~/workspace/scratch/ctx1436-pick.txt
+14:43:09 step 5 EXIT 0 claim state read
+14:43:22 step 6 RUN cat plans/hq/lane_wakeup/Context/20261217-1425.md
+14:43:22 step 6 EXIT 0 previous wake read
+14:43:59 step 7 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+14:44:01 step 7 EXIT 0 seen=0 open=0 lens=0
+14:44:15 step 8 RUN grep -iE "unreadable|claim collision|abort" ~/workspace/scratch/ctx1436-open.txt; grep -c SKIPPED ~/workspace/scratch/ctx1436-pick.txt; grep -c WARN ~/workspace/scratch/ctx1436-pick.txt
+14:44:15 step 8 EXIT 0 duplicate check done
+14:44:37 step 9 RUN python3 plans/hq/asks.py add (picker claim-collision abort; unreadable FRESH-CHECK instances)
+14:44:41 step 9 EXIT 0 asks added e1=0 e2=0
+14:45:27 DECIDE picked none: picker exit 1 claim collision, no rerun (337s scan, wake cadence); report per OPS-LANE-WAKEUP picked-none shape
+14:45:27 step 10 RUN python3 assemble TLDR plans/hq/lane_wakeup/Context/20261217-1436.md
+14:45:27 step 10 EXIT 0 TLDR written
+14:45:54 step 11 RUN python3 plans/context/jobcommit.py TLDR-1436 "Context 1436 wakeup picked none claim collision" --files plans/hq/lane_wakeup/Context/20261217-1436.md plans/hq/lane_wakeup/Context/20261217-1436.session.log plans/hq/asks.jsonl --author ravi
+14:46:09 step 11 EXIT 0 jobcommit done

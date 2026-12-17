@@ -103,11 +103,12 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U6-noema-R29
 type_version: 16
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: HELD
+held_on: remint on plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf (sha256 defb3b2b; REG3 superseded, same sha as R10; Ravi-MINTLOOP-B)
 objective: 'LEGIBILITY test round 29 unit-06 (R9 on REG1 invalidated: its DejaVuSans captions were in banned_fonts by construction; this PDF uses standards V44 caption_font PatrickHand-Regular) at v16,
   noema side: judge the unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf (sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2, real owed input, never legibility-judged)
-  for the STAMP80 packet on one sha; per-panel verdicts at the V43 pin, panel_ids from SEG-IMAGE U6S1-S4 pages.json (10 panels); aspect: render at 390px, keyword emphasis legibility; test output not accepted into production (accept_output false).'
+  for the STAMP80 packet on one sha; per-panel verdicts at the V43 pin, panel_ids from SEG-IMAGE U6S1-S4 pages.json (10 panels); aspect: render at 390px, keyword emphasis legibility; test output not accepted
+  into production (accept_output false).'
 source:
 - path: plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf
   sha: 5bad382d0cfdd6bb2883159290b22fd75bb83527
@@ -230,7 +231,7 @@ skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: d58c32ca5875b03c8156b525f2e391a3886ed3cc
 hadi_verdict: false
 held_minutes: 0
-held_since: '2026-12-17T18:04:27+00:00'
+held_since: '2026-12-17T19:50:56+00:00'
 input_sha: 59c27080aed66c61b20426fbf65111a5f7fc9878
 critique:
 - pass: 1
@@ -243,12 +244,21 @@ critique:
   by: mintprep-local-p2
   at: '2026-12-17T18:46:00+00:00'
   verdict: clean
-  note: 'second-pass cross-side audit clean (same mint stream, disclosed)'
+  note: second-pass cross-side audit clean (same mint stream, disclosed)
+  side: ravi
+- pass: 3
+  by: Ravi-MINTLOOP-B
+  at: '2026-12-17T19:50:54+00:00'
+  verdict: flagged
+  note: pins PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf (sha256 430976d4, PatrickHand) = superseded pre-RAISE10 U6 input, same sha R10 already used; valid U6 input is plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf
+    (sha256 defb3b2b); R18/R24 objectives name no distinct aspect; audit C58 self-pass (+C11 on R29)
   side: ravi
 history:
 - 2026-12-17T18:46:00+00:00 PLANNED->PENDING minted
 - 2026-12-17T18:46:00+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T19:50:56+00:00 CLAIMABLE->HELD remint on plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf (sha256 defb3b2b; REG3 superseded, same sha as R10; Ravi-MINTLOOP-B)
 kill_at: ''
+held_count: 1
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
