@@ -1,0 +1,11 @@
+session_id: learning-2227-ba471672
+RUN sync diff-first targeted fetch 49 head ba4716728eb30d9cea5ab650cf54f39ec9122d88 fetch_gate exit 0 deferred 3 named
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v13 lanes.noema.yaml Learning=condenser previous 2217 TLDR+resp pairing 30/30
+RUN lane_wake.py --lane Learning --worker Learning-2227 --side noema --claim exit 3 NONE claimable review-instead 4 reviewer instances
+DECIDE picked none; review-instead list is reviewer work, not condenser, not picked
+RUN bounded audit exit 0 instances 501 CLAIMABLE 0 condenser 0 dup_keys 0 pairing census LESSONS tail
+DECIDE thirty-first empty wake; mint closure 0/30; route genesis mint or park+stop cron via actions
+BLOCKED mint starvation at lead mint layer; mint_queue contents unverified (deferred at fetch cap 49, tree sha moved) — named, not quoted
+SKIP minting (lane never mints, stars before backlog); team/HQ/inbox/dashboard/voice (agent layer)
+DECIDE keep [LANE TLDR prefix: v12 deliverable check refuses WAKEUP prefix until gates accept both
+RUN deliverable 1 check verbatim exit 0 (see commit step)
