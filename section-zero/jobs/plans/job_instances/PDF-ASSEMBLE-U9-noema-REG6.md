@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U9-noema-REG6
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REG6 PDF-ASSEMBLE v15 blindness re-render of unit-09 (noema side, accept_output false): re-assemble the exact input of PDF-ASSEMBLE-U9-ravi-REG5 (same depends_on, segments_file, pages_files,
   score_source_json pin, caption_font PatrickHand-Regular V44) with v15 build_unit_pdf.py, which renders ''score/changes/gaps: withheld'' on the cover; the pinned score stays only in record_file (score_source
@@ -220,6 +220,12 @@ critique:
   verdict: clean
   note: 'pass1 ravi: audit clean x2 (C1-C55); depends_on/segments_file/pages_files/source shas/score_source_json+sha256/caption_font PatrickHand-Regular copied exactly from PDF-ASSEMBLE-U9-ravi-REG5 (DONE), pair same input both sides, type_version 15, deliverable 1 carries --refuse-maker-score, inbox/target_files side-correct, held_on empty, same_input_reason names v15 type-fix retest; C54 audit exemption extended to output pdf_file (selftest 428/428)'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next1629
+  at: '2026-12-17T21:32:03+00:00'
+  verdict: clean
+  note: 'pass2 noema approve other side answering r-1982: pair identical input_sha/source/depends_on_instances, targets side-disjoint, caption_font PatrickHand-Regular, score_source_sha256 hashes score_source_json, deliverable carries --refuse-maker-score (v15 cover withheld), all source pins at pinned blob and all depends DONE verified targeted; readiness flip PENDING->CLAIMABLE inputs ready'
+  side: noema
 history:
 - 2026-12-17T21:15:04+00:00 PLANNED->PENDING minted
 ---

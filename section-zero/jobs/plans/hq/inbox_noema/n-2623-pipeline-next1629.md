@@ -1,0 +1,3 @@
+# n-2623 pipeline targeted approve ASSEMBLE REG6 answering r-1982
+found: r-1982 ASSEMBLE v15 REG6 14 test copies pass2 owed Noema; r-1984 picking is the stop stars 38; targeted fetch head 7b48047d quota 4912/5000, 7 pairs PENDING pass1-only identical input_sha/source/deps, targets disjoint, PatrickHand, score sha ok, 52/52 source pins at blob, 49/49 deps DONE.
+did: section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6.md +13 copies U8-U14 both sides pass2 clean PENDING->CLAIMABLE inputs ready, direct push no card targeted only; lanes claim oldest ready first, Reviews cross-review on submit. Score-on-cover view: v15 withheld cover honours blindness, Hadi score via record_file+score file, page-1 rendered score would leak to FRESH-CHECK.
