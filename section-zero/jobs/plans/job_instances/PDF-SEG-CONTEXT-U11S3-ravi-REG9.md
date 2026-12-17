@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S3-ravi-REG9
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG9 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S3 (panels P7,P8; beats B096 | B096.1) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 (earlier: U4S1 CAL, U6S1, U7S1, U8S1, U9S1/S3, U10S1,
@@ -104,10 +104,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-1741
+claimed_at: '2026-12-17T22:42:11+00:00'
+done_at: '2026-12-17T22:45:54+00:00'
+own_minutes: 3.7
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -139,17 +139,27 @@ critique:
   by: ravi-mint-pdf
   at: '2026-12-17T21:43:24+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice): audit clean; pair input_sha eeb0ca94 identical; source = DONE PDF-SEGMENT-U11-ravi-PROD segments.json + unit-11 transcript + standards, all git-blob pinned; segment_index 3/prev S2 derived from segments.json (gate f); first unit-11 SEG-CONTEXT regression; targets side-disjoint; no MISSING; minted_by ravi; accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice): audit clean; pair input_sha eeb0ca94 identical; source = DONE PDF-SEGMENT-U11-ravi-PROD segments.json + unit-11 transcript + standards, all git-blob pinned;
+    segment_index 3/prev S2 derived from segments.json (gate f); first unit-11 SEG-CONTEXT regression; targets side-disjoint; no MISSING; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1701
   at: '2026-12-17T22:05:25+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: pair identical input_sha eeb0ca94, source pins segments 633a678c + transcript c3276094 + STANDARDS 51d0bd76 exact at head, dep PDF-SEGMENT-U11-ravi-PROD DONE, segment_index 3/prev S2, targets side-disjoint, no MISSING placeholder; inputs ready'
+  note: 'pass2 noema targeted: pair identical input_sha eeb0ca94, source pins segments 633a678c + transcript c3276094 + STANDARDS 51d0bd76 exact at head, dep PDF-SEGMENT-U11-ravi-PROD DONE, segment_index
+    3/prev S2, targets side-disjoint, no MISSING placeholder; inputs ready'
   side: noema
 history:
 - 2026-12-17T21:40:13+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:05:25+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1701
+- 2026-12-17T22:42:11+00:00 CLAIMABLE->CLAIMED by Context-1741
+- 2026-12-17T22:45:54+00:00 CLAIMED->RUNNING
+- 2026-12-17T22:45:54+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U11S3-ravi-REG9/context_pack.md
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
+kill_at: '2026-12-17T23:02:11+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U11S3-ravi-REG9/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

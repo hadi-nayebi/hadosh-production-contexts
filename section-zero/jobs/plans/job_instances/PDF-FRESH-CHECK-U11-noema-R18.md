@@ -169,15 +169,22 @@ history:
 - 2026-12-17T19:16:17+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T21:32:02+00:00 CLAIMABLE->CLAIMED by Reviews-1618
 - 2026-12-17T22:18:02+00:00 CLAIMED->KILLED passed kill_at 2026-12-17T21:52:02+00:00 (20 min)
-- 2026-12-17T22:20:13+00:00 KILLED->CLAIMABLE reactivated broken pair (kill-scan fb7b8542 stale claim past kill_at, ravi copy DONE identical input, attempts 0->1, claim fields cleared, change: lanes claim oldest ready fresh claim, never merge partial)
+- ? 2026-12-17T22:20:13+00:00 KILLED->CLAIMABLE reactivated broken pair (kill-scan fb7b8542 stale claim past kill_at, ravi copy DONE identical input, attempts 0->1, claim fields cleared, change
+  : lanes claim oldest ready fresh claim, never merge partial)
 - 2026-12-17T22:32:11+00:00 CLAIMABLE->CLAIMED by noema-pipeline-exec-next2 (next oldest CLAIMABLE Noema star-pair copy, ravi copy DONE, checker not in chain_makers)
-- 2026-12-17T22:32:11+00:00 CLAIMED->SUBMITTED output fresh_status_4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f.json (done 0.743, panels 13/14 pass P6 fail, standards 13 pass 8 fail V1/V2/V4/V5/V25/V26/V27/S9 rest N/A honest, report/status/note checks exit 0)
+- 2026-12-17T22:32:11+00:00 CLAIMED->SUBMITTED output fresh_status_4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f.json (done 0.743, panels 13/14 pass P6 fail, standards 13 pass 8 fail
+  V1/V2/V4/V5/V25/V26/V27/S9 rest N/A honest, report/status/note checks exit 0)
+- 2026-12-17T22:43:56+00:00 review-claim by ravi-approve2 expires 2026-12-17T23:13:56+00:00
 kill_at: '2026-12-17T22:52:11+00:00'
 seal_output: fresh_status_4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f.json
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 killed_count: 1
+review_claim:
+  by: ravi-approve2
+  at: '2026-12-17T22:43:56+00:00'
+  expires: '2026-12-17T23:13:56+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

@@ -171,13 +171,19 @@ history:
 - 2026-12-17T21:19:51+00:00 CLAIMED->KILLED passed kill_at 2026-12-17T20:23:14+00:00 (20 min)
 - 2026-12-17T21:44:01.223825+00:00 KILLED->CLAIMABLE reactivated remint broken pair (kill-scan r-1985; same input, attempts 0->1, claim fields cleared, lanes claim oldest ready)
 - 2026-12-17T22:29:50+00:00 CLAIMABLE->CLAIMED by noema-pipeline-exec-next (next oldest CLAIMABLE Noema star-pair copy, ravi copy DONE, checker not in chain_makers)
-- 2026-12-17T22:29:50+00:00 CLAIMED->SUBMITTED output fresh_status_03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1.json (done 0.826, panels 23/25 pass P4/P22 fail, standards 15 pass 6 fail V1/V2/V4/V5/V26/V27 rest N/A honest, report/status/note checks exit 0)
+- 2026-12-17T22:29:50+00:00 CLAIMED->SUBMITTED output fresh_status_03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1.json (done 0.826, panels 23/25 pass P4/P22 fail, standards 15 pass 6 fail
+  V1/V2/V4/V5/V26/V27 rest N/A honest, report/status/note checks exit 0)
+- 2026-12-17T22:42:07+00:00 review-claim by ravi-approve2 expires 2026-12-17T23:12:07+00:00
 kill_at: '2026-12-17T22:49:50+00:00'
 seal_output: fresh_status_03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1.json
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 killed_count: 1
+review_claim:
+  by: ravi-approve2
+  at: '2026-12-17T22:42:07+00:00'
+  expires: '2026-12-17T23:12:07+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

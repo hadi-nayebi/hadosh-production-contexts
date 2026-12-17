@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P3-noema-CAL2
 type_version: 11
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'PANEL-IMAGE v11 CAL2 approved_panel panel P3 unit-04 page 2 (noema side, same input both sides): remake approved panel, composition from composition_ref plans/context/units/panel-refs/u4p2-P3-ref.png,
   balloons/cards/labels overlaid from approved pixels, no look score (D41). CALIBRATION C173 (Hadi 2026-12-16 12:53+13:54; no star, no production): current-version calibration round scored by cal_verdict
@@ -232,9 +232,18 @@ critique:
   verdict: clean
   note: 'W9 pass1: audit clean, v11 current, approved U4p2 anchor sources sha-pinned identical both sides, thresholds V38-V42, calibration C173'
   side: ravi
+- pass: 2
+  by: ravi-sprint1737
+  at: '2026-12-17T22:43:49+00:00'
+  verdict: clean
+  note: 'pass2 sprint1737: mint_critique audit p1 clean re-run 17:44 EST, v11 approved_panel U4p2 P3 same-input pair, sources sha-pinned; pass1 was ravi-w9 cross-look on noema-minted copy, this is distinct-stream
+    second look'
+  side: ravi
 minted_by: noema
 history:
 - 2026-12-17T21:39:22+00:00 PLANNED->PENDING minted
+- 2026-12-17T22:44:11+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

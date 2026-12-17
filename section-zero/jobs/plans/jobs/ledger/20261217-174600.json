@@ -1,0 +1,157 @@
+[
+ {
+  "job_id": "TLDR-1733b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1733-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1733 resp + RESPOND R12 IN_REVIEW",
+  "enqueued_at": 1797547312.8004432
+ },
+ {
+  "job_id": "ENG-review-claim-22420749",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U10-noema-R14.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review-claim: PDF-FRESH-CHECK-U10-noema-R14",
+  "enqueued_at": 1797547331.2601967
+ },
+ {
+  "job_id": "CLAIM-Context-1741",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U11S3-ravi-REG9.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S3-ravi-REG9/context_pack.md",
+   "job_instances/PDF-SEG-CONTEXT-U11S3-ravi-REG9.files/submit.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U11S3-ravi-REG9 by Context-1741 before work",
+  "enqueued_at": 1797547335.9726598
+ },
+ {
+  "job_id": "TLDR-1737p",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P1-noema-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-noema-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P3-noema-CAL2.md",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-CAL2.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "pass2 clean x4 PDF-PANEL-IMAGE-u4p2-P1..P4-noema-CAL2 (audit clean, non-minting ravi second look); pickup diagnosis: lanes ticking, ready pool drained",
+  "enqueued_at": 1797547446.1863909
+ },
+ {
+  "job_id": "ENG-review-claim-22435705",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U11-noema-R18.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review-claim: PDF-FRESH-CHECK-U11-noema-R18",
+  "enqueued_at": 1797547446.1877012
+ },
+ {
+  "job_id": "CLAIM-Production-1743",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U12S4-ravi-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-IMAGE-U12S4-ravi-REG6 by Production-1743 before work",
+  "enqueued_at": 1797547463.1697917
+ },
+ {
+  "job_id": "GAPS-1736a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2020.lock",
+   "hq/inbox_ravi/r-2020.md",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C193/C110 row 29 KILLED/FAILED gate + r-2020 (jobs.py landing A-487)",
+  "enqueued_at": 1797547466.7660565
+ },
+ {
+  "job_id": "MINTPDF2-1744",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U9S5-noema-REG9.md",
+   "job_instances/PDF-SEG-DRAFT-U9S5-ravi-REG9.md",
+   "job_instances/PDF-SEG-IMAGE-U13S3-noema-REG8.md",
+   "job_instances/PDF-SEG-IMAGE-U13S3-ravi-REG8.md"
+  ],
+  "deletes": [],
+  "lines_added": 910,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint-pdf2: regression pairs SEG-DRAFT U9S5 REG9 v18 + SEG-IMAGE U13S3 REG8 v12, both sides, pass1 critique ravi, pass2 owed noema",
+  "enqueued_at": 1797547488.0887425
+ },
+ {
+  "job_id": "SWEEP-1746",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1738-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1734.md",
+   "hq/team_ravi/production-20261217-1743__production__1743.md"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
