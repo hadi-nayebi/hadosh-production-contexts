@@ -90,7 +90,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-APPLY-U6-ravi-R5
 type_version: 7
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: 'reservoir round R5 waits PDF-STAMP80-U6-ravi-R1 DONE carrying the Hadi U6 feedback item this round applies and PDF-APPLY-U6-ravi-R4 DONE (previous apply round, same side), on the rebuilt U6 PDF
   (chain: PDF-ASSEMBLE-U6-ravi-REG3 sealed 430976d4 -> PDF-FRESH-CHECK-U6-ravi-R8 + PDF-FRESH-CHECK-U6-noema-R8 + PDF-LEGIBILITY-U6-ravi-R10 + PDF-LEGIBILITY-U6-noema-R10 DONE pass on one sha -> pdfscore
   raw >=80 -> STAMP80 R1 DONE); also pages_files must cover every segment in segments_file at consumption (pinned pages_files carries only PDF-SEG-IMAGE-U6S2-ravi-PROD/pages.json, copying R1/R2) and before_file/before_sha
@@ -162,6 +162,7 @@ held_since: '2026-12-17T07:52:39+00:00'
 held_count: 1
 history:
 - 2026-12-17T07:52:39+00:00 PLANNED->HELD minted
+- 2026-12-17T08:28:39+00:00 HELD->INVALIDATED upstream PDF-STAMP80-U6-ravi-R2 invalidated
 ---
 # PDF-APPLY — Apply one feedback item
 ## 1. Start

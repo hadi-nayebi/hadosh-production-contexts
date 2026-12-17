@@ -107,7 +107,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FINAL100-U6-ravi-R2
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: PDF-STAMP80-U6-ravi-R2
 objective: 'Test round R1 PDF-FINAL100 v11 (accept_output false): final-100 packet for unit-06 on plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2;
   first units lacking final approval (U1-U5 adopted DONE). HELD until ready_when met.'
@@ -162,11 +162,19 @@ writer: Ravi
 lead_inbox: inbox_ravi
 input_space: unit unit-06; whole unit PDF; objective Hadi final-100 packet + shared pack copy; upstream STAMP80 DONE + APPLY children consumed
 input_sha: 50a4ab0213598ae872257e72b07c4df9e805ea4c
-critique: []
+critique:
+- pass: 1
+  by: MINTCRIT
+  at: '2026-12-17T07:12:38+00:00'
+  verdict: clean
+  note: 'MINTCRIT pass 1 (C1-C11: inputs exist+pass incl V44 font/feedback file/one producer chain, same input both sides, distinct objective, exact held_on, priority, PDF focus, current type version):
+    no findings'
+  side: ravi
 minted_by: ravi
 history:
 - 2026-12-17T06:55:12+00:00 PLANNED->PENDING minted
 - 2026-12-17T06:57:22+00:00 PENDING->HELD waiting PDF-STAMP80-U6-ravi-R2
+- 2026-12-17T08:28:39+00:00 HELD->INVALIDATED upstream PDF-STAMP80-U6-ravi-R2 invalidated
 held_count: 1
 ---
 

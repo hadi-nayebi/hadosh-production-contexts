@@ -1,0 +1,16 @@
+session_id: testb-worker-20261217-0326-7f3a
+03:26:27 step 1 RUN git fetch + read prev 0323 + asks seen/open
+03:26:28 step 1 EXIT 0 fetch done, prev+asks read
+03:26:34 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0326 --side ravi --claim
+03:27:52 step 2 EXIT 0 picker done
+03:27:59 step 3 RUN read instance fm + checklist + submit + type v16 steps
+03:27:59 step 3 EXIT 0 instance read
+03:28:07 step 4 RUN rerun deliverable checks verbatim from instance fm + sample 5 claims
+03:28:09 step 4 EXIT 0 checks rerun (see output)
+03:28:17 step 5 RUN fresh-git FETCH_HEAD compare + asks lens
+03:28:17 step 5 EXIT 0 fresh-git+lens done
+03:28:38 step 6 RUN write TLDR 20261217-0326.md
+03:28:38 DECIDE verdict evidence supports yes stamp by agent; worker does not stamp (fallback rule)
+03:28:38 step 6 EXIT 0 TLDR written
+03:28:45 step 7 RUN jobcommit TLDR-B0326 with instance+deliverables+TLDR+log+asks
+03:28:49 step 7 EXIT 0 jobcommit done

@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-STAMP80-U6-ravi-R2
 type_version: 11
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'Test round R2 (MINTCRIT remint on REG3 V44 PDF; R1 pinned REG1) PDF-STAMP80 v11 (accept_output false): stamp packet for unit-06 (next unit for approval in story order) on plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf
   sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2. Source: Hadi 23:38-23:50 mint all PDF types; STAMP80 entering slots n-2371/2372. his 2026-12-14 verdict 75 on v4 is the owed re-stamp
@@ -152,10 +152,19 @@ writer: Ravi
 lead_inbox: inbox_ravi
 input_space: unit unit-06; whole unit PDF; objective Hadi stamp-80 packet; upstream ASSEMBLE/FRESH-CHECK/LEGIBILITY on one sha consumed
 input_sha: 6864ec16bee458735d34d90b385faadf2cb48ea6
-critique: []
+critique:
+- pass: 1
+  by: MINTCRIT
+  at: '2026-12-17T07:12:43+00:00'
+  verdict: clean
+  note: 'MINTCRIT pass 1 (C1-C11: inputs exist+pass incl V44 font/feedback file/one producer chain, same input both sides, distinct objective, exact held_on, priority, PDF focus, current type version):
+    no findings'
+  side: ravi
 minted_by: ravi
 history:
 - 2026-12-17T06:52:10+00:00 PLANNED->PENDING minted
+- '2026-12-17T08:28:39+00:00 PENDING->INVALIDATED REPIN6: legibility_checklist/note were MISSING placeholders, STANDARDS pin stale 443b3db7, depends_on ASSEMBLE only; superseded by PDF-STAMP80-U6-ravi-R3
+  bound to DONE PDF-LEGIBILITY-U6-ravi-R10 pass + PDF-FRESH-CHECK-U6-ravi-R8 on REG3'
 ---
 
 # PDF-STAMP80 — Bring an honest-80 unit PDF to Hadi and record his stamp

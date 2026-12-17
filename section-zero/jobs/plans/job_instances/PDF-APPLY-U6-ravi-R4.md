@@ -90,7 +90,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-APPLY-U6-ravi-R4
 type_version: 7
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: PDF-STAMP80-U6-ravi-R2
 objective: 'Test round R2 PDF-APPLY v7 (accept_output false): apply Hadi U6 verdict 2026-12-14 item 2 (score 75 REJECT on storyboard v4 sha256 bfd980f5ce995712127bfc9ed0164c19adc9b9a097dc823060f340164776e074):
   "RETURN TO THE HOUSE/BOAT LOCAL MAP: add grid on at least XY plane, greyed out fading with distance, soft falloff, reads as 3D centre point". HELD until ready_when met.'
@@ -151,11 +151,19 @@ pages_files:
 - plans/job_instances/PDF-SEG-IMAGE-U6S2-ravi-PROD/pages.json
 panel_map_file: plans/job_instances/PDF-APPLY-U6-ravi-R4/panel_map.json
 input_sha: 2b961877ae8f84378663e292ad055e523dba5a59
-critique: []
+critique:
+- pass: 1
+  by: MINTCRIT
+  at: '2026-12-17T07:12:37+00:00'
+  verdict: clean
+  note: 'MINTCRIT pass 1 (C1-C11: inputs exist+pass incl V44 font/feedback file/one producer chain, same input both sides, distinct objective, exact held_on, priority, PDF focus, current type version):
+    no findings'
+  side: ravi
 minted_by: ravi
 history:
 - 2026-12-17T06:53:26+00:00 PLANNED->PENDING minted
 - 2026-12-17T06:57:22+00:00 PENDING->HELD waiting PDF-STAMP80-U6-ravi-R2
+- 2026-12-17T08:28:39+00:00 HELD->INVALIDATED upstream PDF-STAMP80-U6-ravi-R2 invalidated
 held_since: '2026-12-17T06:57:22+00:00'
 held_count: 1
 ---

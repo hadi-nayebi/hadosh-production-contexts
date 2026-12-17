@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U2-noema-CAL7
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-02 at v16 (D31 calibration on known answers, Hadi 2026-12-16 12:53; MINTCRIT pass2 remint (CAL5 carried old resolved checks: rule V22, min 36; CAL6 objective
   wrongly said >=1080px render; flagged by lane critiques): the CAL3 noema copy sat HELD at v13 on ''V22 sourced-range research'', which has bound as the V22/V43 split, and the ravi copy ran at superseded
@@ -224,10 +224,21 @@ critique:
   by: Production
   at: '2026-12-17T08:10:20+00:00'
   verdict: flagged
-  note: 'audit p0 clean; pair same input: 4/4 source pins git hash-object match both copies (pdf 4153b3a0, anchor 000a7b09, STAMPS 87ee149f, STANDARDS 51d0bd76 same both sides), pdf_sha b07e4a91 matches sha256sum, objective/checks aligned v16 V43 min9 render 360-430 normalised (CAL5/CAL6 faults fixed); BUT embedded type snapshot version:13 vs type_version:16 both copies (body steps v13), anchor-record mode v12 — same embedded-version fault as A-215/A-222, audit p0 missed it'
+  note: 'audit p0 clean; pair same input: 4/4 source pins git hash-object match both copies (pdf 4153b3a0, anchor 000a7b09, STAMPS 87ee149f, STANDARDS 51d0bd76 same both sides), pdf_sha b07e4a91 matches
+    sha256sum, objective/checks aligned v16 V43 min9 render 360-430 normalised (CAL5/CAL6 faults fixed); BUT embedded type snapshot version:13 vs type_version:16 both copies (body steps v13), anchor-record
+    mode v12 — same embedded-version fault as A-215/A-222, audit p0 missed it'
+  side: ravi
+- pass: 2
+  by: Context
+  at: '2026-12-17T08:28:46+00:00'
+  verdict: clean
+  note: audit p1 clean; type v16 current matches type_version; partner PDF-LEGIBILITY-U2-ravi-CAL7 same 4 source pins and objective; held_on empty priority 5; approved PDF sha256 b07e4a918420 matches deliverable/anchor-record
+    pin; distinct calibration objective vs CAL5/CAL6 faults named in objective
   side: ravi
 history:
 - 2026-12-17T08:09:13+00:00 PLANNED->PENDING minted
+- 2026-12-17T08:29:10+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

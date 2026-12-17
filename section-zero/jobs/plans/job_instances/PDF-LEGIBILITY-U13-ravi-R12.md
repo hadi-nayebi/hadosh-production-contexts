@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U13-ravi-R12
 type_version: 16
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 12 unit-13 at v16, ravi side: judge the unit-13 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf (sha256 a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770,
   real owed production input, this pdf_sha never legibility-judged); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json V43) plus banned default-sans set;
@@ -263,6 +263,7 @@ history:
 - 2026-12-17T07:56:43+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 - '2026-12-17T08:24:52+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T07:54:28+00:00, age 30m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T08:28:37+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T08:10:40+00:00'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
@@ -281,6 +282,13 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T07:54:28+00:00, age 30m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T08:24:52+00:00'
+reviewed_at: '2026-12-17T08:28:37+00:00'
+review_wait_minutes: 34.1
+review:
+  by: check-review
+  verdict: 'yes'
+  evidence: 'deadline-fallback check-review sprint 0325: deliverable checks rerun verbatim 6/6 exit 0, side-review yes stands, panels fail V5 banned font on pre-V44 assemble PDF as recorded'
+  at: '2026-12-17T08:28:37+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

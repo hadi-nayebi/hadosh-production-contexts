@@ -1,0 +1,20 @@
+session_id: prod-20261217-0326-6ed26cb8
+03:26:26 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; cat plans/hq/lane_wakeup/Production/20261217-0323.md; cat plans/hq/lane_wakeup/Production/20261217-0323-resp.md
+03:26:29 step 1 EXIT 0 fresh fetch, previous wake+resp read
+03:26:34 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+03:26:34 step 2 EXIT 0 asks seen/open/lens captured to scratch
+03:26:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0326 --side ravi --run-kind production --claim
+03:27:48 step 3 EXIT 5 lane_wake output captured
+03:27:55 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids OPS-LANE-RESPOND-ravi-R4
+03:27:56 step 4 EXIT 0 critique audit captured
+03:28:01 step 5 RUN read OPS-LANE-RESPOND-ravi-R4 + noema-R4 front matter, type version, source pins vs git hash-object/sha256
+03:28:01 step 5 EXIT 0 round+pair+type read
+03:28:06 step 6 RUN verify source pins vs git hash-object, WAKEUP-ravi-R2 lifecycle, current type version
+03:28:06 step 6 EXIT 0 pins/deps verified
+03:28:06 DECIDE flagged: audit p0 clean but embedded v14 vs type_version15, objective R2/v14, held_on/depends empty - same class A-245 on noema copy; cannot run as R4/v15 test
+03:28:10 step 7 RUN python3 plans/core/jobs/jobs.py critique OPS-LANE-RESPOND-ravi-R4 --pass 1 --by Production --side ravi --verdict flagged --note ...
+03:28:12 step 7 EXIT 0 critique flagged recorded/queued
+03:28:33 step 8 RUN write plans/hq/lane_wakeup/Production/20261217-0326.md with open asks appended
+03:28:33 step 8 EXIT 0 TLDR written
+03:28:39 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0326 Production-0326-picked-none-critique-RESPOND-ravi-R4-flagged --files plans/hq/lane_wakeup/Production/20261217-0326.md plans/hq/lane_wakeup/Production/20261217-0326.session.log plans/hq/asks.jsonl --author ravi
+03:28:40 step 9 EXIT 0 jobcommit TLDR-P0326
