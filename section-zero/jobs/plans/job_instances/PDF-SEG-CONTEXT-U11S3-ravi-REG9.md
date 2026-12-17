@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S3-ravi-REG9
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG9 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S3 (panels P7,P8; beats B096 | B096.1) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 (earlier: U4S1 CAL, U6S1, U7S1, U8S1, U9S1/S3, U10S1,
@@ -156,6 +156,7 @@ history:
 - 2026-12-17T22:45:54+00:00 CLAIMED->RUNNING
 - 2026-12-17T22:45:54+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U11S3-ravi-REG9/context_pack.md
 - 2026-12-17T22:48:44+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-17T23:15:02+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-exec-next11 sample5 0 wrong
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 kill_at: '2026-12-17T23:02:11+00:00'
@@ -170,6 +171,12 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-17T22:48:44+00:00'
+review:
+  by: noema-pipeline-exec-next11
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: pack+submit in git (pack a209da40 3816B), header unit-11/S3/index3 carry_in unit-11/S2 standards T1-T4 V1-V44, exactly one Purpose; sample: S3 third of six P7 B096/P8 B096.1 no consolidations = segments.json, B096 narration+visual verbatim = locked transcript, B096.1 narration+visual verbatim, S2 carry-in dictionary/equation/training = B095.3-B095.5, S4 lead-out sentences add up = B097; cites resolve at e3772721 (transcript/segments/STANDARDS blobs present); maker Context-1741 side-review yes; verdict yes'
+  at: '2026-12-17T23:15:02+00:00'
+reviewed_at: '2026-12-17T23:15:02+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
