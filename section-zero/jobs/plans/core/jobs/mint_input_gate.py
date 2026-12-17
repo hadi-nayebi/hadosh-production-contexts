@@ -302,7 +302,7 @@ def pdf_fonts(path):
     return sorted({l.split()[0].split("+")[-1] for l in rows})
 
 
-def banned_pdf_errors(tid, fill, root=".", banned=None, fonts_of=pdf_fonts):
+def banned_pdf_errors(tid, fill, root=".", banned=None, fonts_of=pdf_fonts, reader=None):
     if tid not in PDF_CONSUMERS:
         return []
     iid = fill.get("instance_id")
@@ -318,13 +318,34 @@ def banned_pdf_errors(tid, fill, root=".", banned=None, fonts_of=pdf_fonts):
     honest = (tid in HONEST_FAIL_OK and str(_field(fill, "expected_verdict") or "").upper() == "FAIL"
               and str(_field(fill, "expected_verdict_reason") or "").strip())
     errs = []
+    deps = {d: _read_inst(root, d, reader) for d in _deps(fill)}
     for p in dict.fromkeys(cands):
         if p in outs:
             continue
         fp = os.path.join(root, p)
         if not os.path.isfile(fp):
+            # MINTGATE-1311 fail-closed: Noema mintall1251 (4a999af3b) minted 8
+            # STAMP80 copies U8-U11 on DejaVuSans/Helvetica PDFs that this gate
+            # refuses on a tree holding the bytes -- on the minting tree the
+            # pinned PDF was absent (or unreadable), so (c) silently skipped.
+            # Absent is allowed only for mint-ahead: a depends_on producer that
+            # writes this path and is not DONE yet. A DONE producer means the
+            # bytes exist in git: sync them, then mint.
+            prods = [d for d, fm in deps.items() if fm and _matches(p, {
+                str(x) for k in ("target_files", "may_create_paths")
+                for x in (fm.get(k) or []) if isinstance(fm.get(k), list)})]
+            pending = [d for d in prods if str((deps[d] or {}).get("lifecycle") or "") != "DONE"]
+            if not pending:
+                errs.append(f"{iid}: pinned PDF {p} absent on the minting tree"
+                            + (f" though its producer {prods} is DONE" if prods else " and no pending producer writes it")
+                            + " -- font cannot be verified; sync the PDF bytes and re-mint (MINTGATE c fail-closed)")
             continue
-        fonts = fonts_of(fp) or []
+        fonts = fonts_of(fp)
+        if fonts is None:
+            errs.append(f"{iid}: pinned PDF {p} fonts unreadable (pdffonts missing or failed) -- "
+                        f"font cannot be verified; install poppler-utils / repair the PDF and re-mint "
+                        f"(MINTGATE c fail-closed)")
+            continue
         hit = sorted(set(fonts) & set(banned))
         if hit and not honest:
             errs.append(f"{iid}: pinned PDF {p} uses {hit}, banned by PDF-LEGIBILITY default-sans "
@@ -421,6 +442,45 @@ def raise_headroom_errors(tid, fill, root="."):
     return errs
 
 
+# ---------------------------------------------------------------- (e) placeholders
+# MINTGATE-1311: the same mintall1251 STAMP80/FINAL100 fills resolved
+# legibility_instance/checklist/note (and FINAL100 applied_notes) to
+# "...MISSING..." placeholder paths and listed them in target_files, so gate
+# (a) read them as the instance's own outputs and passed. A placeholder is not
+# an exact named input: name the producer instance in depends_on_instances
+# (HELD on it) or wait until it exists.
+PLACEHOLDER = re.compile(r"(?:^|[-_/.\s])MISSING(?:[-_/.\s]|$)")
+
+
+def _walk_strings(v):
+    if isinstance(v, str):
+        yield v
+    elif isinstance(v, dict):
+        for x in v.values():
+            yield from _walk_strings(x)
+    elif isinstance(v, list):
+        for x in v:
+            yield from _walk_strings(x)
+
+
+def placeholder_errors(tid, fill):
+    iid = fill.get("instance_id")
+    hits = []
+    for k in ("source", "resolve", "depends_on_instances", "target_files", "may_create_paths") + INPUT_KEYS:
+        if k in ("source", "resolve", "depends_on_instances", "target_files", "may_create_paths"):
+            v = fill.get(k)
+        else:
+            v = _field(fill, k)
+        for x in _walk_strings(v):
+            if PLACEHOLDER.search(x):
+                hits.append(f"{k}={x}")
+    if not hits:
+        return []
+    return [f"{iid}: placeholder input(s) {sorted(set(hits))[:6]} -- a MISSING placeholder is not an exact "
+            f"named input; name the producer instance in depends_on_instances and hold on it, or mint "
+            f"when the input exists (MINTGATE e)"]
+
+
 def errors(tid, fill, root=".", reader=None, banned=None, fonts_of=pdf_fonts):
     if str(fill.get("run_kind") or "") != "test":
         return []
@@ -431,8 +491,9 @@ def errors(tid, fill, root=".", reader=None, banned=None, fonts_of=pdf_fonts):
     return list(dict.fromkeys(
         input_exists_errors(tid, fill, root, reader)
         + chain_errors(tid, fill, root, reader)
-        + banned_pdf_errors(tid, fill, root, banned, fonts_of)
-        + raise_headroom_errors(tid, fill, root)))
+        + banned_pdf_errors(tid, fill, root, banned, fonts_of, reader)
+        + raise_headroom_errors(tid, fill, root)
+        + placeholder_errors(tid, fill)))
 
 
 
@@ -649,6 +710,48 @@ def selftest():
     low = cons_fill("consolidation_low.json", [
         {"id": "comic", "weight": 86, "done": 0.5}, {"id": "fresh_check", "weight": 14, "done": 0.5}])
     t("d4 below pdf_raise_floor refused", any("pdf_raise_floor" in x for x in errors("PDF-RAISE10", low, d, R, banned=[], fonts_of=lambda p: [])))
+    # (c fail-closed / e placeholder) MINTGATE-1311: exact Noema mintall1251
+    # PDF-STAMP80-U8-noema-R3 shape (4a999af3b): source = DONE ASSEMBLE PDF in
+    # DejaVuSans, resolve legibility_* = ...MISSING... placeholders also listed
+    # in target_files/may_create_paths, depends_on ASSEMBLE + previous STAMP80.
+    inst("PDF-ASSEMBLE-U8-ravi-R5", {"type_id": "PDF-ASSEMBLE", "lifecycle": "DONE",
+         "target_files": ["plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/unit-08.pdf"]})
+    inst("PDF-STAMP80-U7-noema-R2", {"type_id": "PDF-STAMP80", "lifecycle": "HELD", "target_files": []})
+    u8 = "plans/context/units/unit-08"
+    pdf8 = "plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/unit-08.pdf"
+    W("plans/context/STANDARDS.draft.json", json.dumps({"structure": []}))
+    ns = dict(run_kind="test", side="noema", instance_id="PDF-STAMP80-U8-noema-R3",
+              source=[{"path": pdf8, "sha": "a87d15c1"}, {"path": "plans/context/STANDARDS.draft.json", "sha": "51d0bd76"}],
+              scope={"unit": "unit-08"},
+              target_files=[f"{u8}/HADI_PACKET_PDF-STAMP80-U8-noema-R3.md", f"{u8}/STAMPS.md",
+                            f"{u8}/legibility_checklist_MISSING.json", f"{u8}/legibility_note_MISSING.md"],
+              may_create_paths=[f"{u8}/legibility_checklist_MISSING.json"],
+              depends_on_instances=["PDF-ASSEMBLE-U8-ravi-R5", "PDF-STAMP80-U7-noema-R2"],
+              resolve={"unit_dir": u8, "unit_pdf": pdf8, "legibility_instance": "MISSING-no-DONE-PDF-LEGIBILITY-for-unit-08-sha",
+                       "legibility_checklist": f"{u8}/legibility_checklist_MISSING.json",
+                       "legibility_note": f"{u8}/legibility_note_MISSING.md"})
+    # e2: PDF absent on minting tree (the bypass), producer DONE -> refused
+    e = errors("PDF-STAMP80", ns, d, R, banned=BAN, fonts_of=dv)
+    t("e2 Noema STAMP80 U8 shape, PDF absent + producer DONE refused fail-closed", any("fail-closed" in x for x in e))
+    t("e5 MISSING placeholders refused", any("MINTGATE e" in x for x in e))
+    W(pdf8, "%PDF")
+    e = errors("PDF-STAMP80", ns, d, R, banned=BAN, fonts_of=dv)
+    t("e1 Noema STAMP80 U8 shape, DejaVuSans PDF present refused (c)", any("MINTGATE c" in x and "DejaVuSans" in x for x in e))
+    t("e4 pdffonts unreadable refused fail-closed", any("unreadable" in x for x in
+      errors("PDF-STAMP80", ns, d, R, banned=BAN, fonts_of=lambda p: None)))
+    clean = dict(ns, target_files=ns["target_files"][:2], may_create_paths=[],
+                 depends_on_instances=ns["depends_on_instances"] + ["PDF-LEGIBILITY-U8-noema-R16"],
+                 resolve={"unit_dir": u8, "unit_pdf": pdf8, "legibility_instance": "PDF-LEGIBILITY-U8-noema-R16"})
+    inst("PDF-LEGIBILITY-U8-noema-R16", {"type_id": "PDF-LEGIBILITY", "lifecycle": "PENDING", "target_files": []})
+    t("e6 clean shape (PatrickHand PDF, named LEGIBILITY producer) mints",
+      errors("PDF-STAMP80", clean, d, R, banned=BAN, fonts_of=lambda p: ["PatrickHand-Regular"]) == [])
+    ahead = dict(clean, instance_id="PDF-STAMP80-U9-noema-R4",
+                 source=[{"path": "plans/job_instances/ASM-U9-pending/unit-09.pdf", "sha": "x"}],
+                 depends_on_instances=["ASM-U9-pending"], resolve={"unit_dir": "plans/context/units/unit-09"}, scope={"unit": "unit-09"})
+    inst("ASM-U9-pending", {"type_id": "PDF-ASSEMBLE", "lifecycle": "CLAIMABLE",
+         "target_files": ["plans/job_instances/ASM-U9-pending/unit-09.pdf"]})
+    t("e3 mint-ahead: absent PDF from a not-yet-DONE producer mints",
+      errors("PDF-STAMP80", ahead, d, R, banned=BAN, fonts_of=dv) == [])
     n = ok + len(bad)
     print(f"mint_input_gate selftest {ok}/{n}" + (f" FAIL {bad}" if bad else ""))
     return 0 if not bad else 1

@@ -2802,3 +2802,7 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T18:13:04Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T18:14:17Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T18:14:17Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T18:16:25Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-17T18:16:27Z"}
+{"ev": "add", "id": "A-386", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "pin skill_path+skill_sha together (or drop path) on PDF-LEGIBILITY U1 CAL9 pair before CLAIMABLE; mint must emit whole skill pin pair (A-379 class recurring)", "evidence": "Production 1310 critique pass1 PDF-LEGIBILITY-U1-noema-CAL9 flagged ENG-critique-13165119 queued: audit PENDING p0 C51 skill_sha None both copies, 4/4 pins match, anchor 3900601b STAMPS match, v16/V43/min9", "concept": "C317", "ts": "2026-12-17T18:17:16Z"}
+{"ev": "add", "id": "A-387", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "Hadi 13:14 kick-out-Noema question UNSHARED per-id ef4fc8ee; main 13:16 keep-Noema decision cites no r-note", "evidence": "share_hadi.py check ef4fc8ee UNSHARED 13:17; r-1910/r-1911 do not name it", "concept": "C266", "ts": "2026-12-17T18:18:34Z"}

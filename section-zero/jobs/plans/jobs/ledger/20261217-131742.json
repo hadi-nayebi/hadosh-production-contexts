@@ -1,0 +1,154 @@
+[
+ {
+  "job_id": "TLDR-0717a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0717: LEGIBILITY R13 pair fills enqueued (ravi lanes empty), r-1713 answers n-2491, hourly+asks",
+  "enqueued_at": 1797510082.7379403
+ },
+ {
+  "job_id": "DEV-0749a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C417 SUPERVISING current-vs-prior line in hourly_rates + regenerated HOURLY_RATES",
+  "enqueued_at": 1797512036.778275
+ },
+ {
+  "job_id": "TLDR-0852a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0852 LEGIBILITY R14/R15 paired fills + PIPELINE/HOURLY regen + r-1757",
+  "enqueued_at": 1797516000.8968158
+ },
+ {
+  "job_id": "TLDR-B1046",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB-1046 PDF-LEGIBILITY-U14-ravi-R13 submitted 10/10 pass",
+  "enqueued_at": 1797522628.5626407
+ },
+ {
+  "job_id": "ENG-critique-18111136",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U1-noema-CAL9.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-LEGIBILITY-U1-noema-CAL9, PDF-LEGIBILITY-U4-noema-CAL9, PDF-LEGIBILITY-U5-noema-CAL9, PDF-SEG-CONTEXT-U9S3-ravi-REG7",
+  "enqueued_at": 1797531073.166197
+ },
+ {
+  "job_id": "LEGOBJ-1316",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U11-noema-R17.md",
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R17.md",
+   "job_instances/PDF-LEGIBILITY-U12-noema-R18.md",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R18.md",
+   "job_instances/PDF-LEGIBILITY-U13-noema-R19.md",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R19.md",
+   "job_instances/PDF-LEGIBILITY-U8-noema-R16.md",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R16.md",
+   "job_instances/PDF-LEGIBILITY-U9-noema-R20.md",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R20.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "LEGIBILITY R16-R20 pairs: distinct per-round aspect in objective (Hadi 12:48), both copies identical aspect, input_sha unchanged, mint_critique audit clean 10/10",
+  "enqueued_at": 1797531250.4739845
+ },
+ {
+  "job_id": "MINTGATE-1311",
+  "author": "ravi",
+  "files": [
+   "core/jobs/mint_input_gate.py"
+  ],
+  "deletes": [],
+  "lines_added": 108,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint_input_gate: (c) fail-closed when pinned PDF absent with DONE producer or fonts unreadable; (e) refuse MISSING placeholder inputs; planted exact Noema mintall1251 STAMP80-U8 shape (e1-e6), selftest 37/37 was 31, jobs 434/434, mint_queue_gate 30/30",
+  "enqueued_at": 1797531347.0608442
+ },
+ {
+  "job_id": "SYNC-MERGE-1316",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1317",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1909.md",
+   "hq/team_ravi/manifesto-20261217-1313__manifesto__1313.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
