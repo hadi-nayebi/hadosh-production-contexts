@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U10-ravi-R8
 type_version: 10
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R8 PDF-RAISE10 v10 (accept_output false): raise unit-10 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf (sha256 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using consolidation plans/context/units/unit-10/consolidation_v2.json (work 61.75); pre-stamp raise -- unit-10 has no HADI_FEEDBACK (RAISE10
@@ -192,12 +192,19 @@ history:
 - 2026-12-17T21:39:04+00:00 CLAIMABLE->CLAIMED by Teamwork-W101640
 - 2026-12-17T21:57:44+00:00 CLAIMED->RUNNING
 - 2026-12-17T21:57:44+00:00 RUNNING->SUBMITTED output plans/context/units/unit-10/unit-10-raise10-ravi-r8.pdf
+- 2026-12-17T22:11:12+00:00 SUBMITTED->DONE cross-review yes noema-pipeline-next1712 sample5 0 wrong
 held_count: 1
 skill_path: plans/job_types/_skills/PDF-RAISE10.skill.md
 skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
 kill_at: '2026-12-17T21:59:04+00:00'
 step_stamps_missing: true
 seal_output: plans/context/units/unit-10/unit-10-raise10-ravi-r8.pdf
+review:
+  by: noema-pipeline-next1712
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: new PDF in git oid 2f1daf08 2397546B sha256 922c5088 matches build log, 8 pages sole embedded subset PatrickHand-Regular; source PDF sha256 03c271a4 and all 8 source pins exact at head, deps ASSEMBLE-U10-ravi-REG5 + LEGIBILITY-U10-ravi-R15 DONE, legibility checklist 22/22 pass fail_count 0 bound to source sha; consolidation rises only description 0.8->0.95 clock 0.3->0.7 frames 0.75->0.85 = score_rise 7.75 submit-bound, fresh_check/approval unchanged; raise file 4 change lines citations T2/S2/V5/S10 and page1 blind cover + page2 beat/movement + page3 est clock + page4 NEW VISUAL source footers verified in PDF text; maker Teamwork-W101640 distinct from chain maker Production-0436; verdict yes'
+  at: '2026-12-17T22:11:12+00:00'
+reviewed_at: '2026-12-17T22:11:12+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
