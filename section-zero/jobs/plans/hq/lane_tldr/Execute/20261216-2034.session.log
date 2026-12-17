@@ -1,0 +1,10 @@
+session_id: exec2034-1e2f9468bfec4186
+RUN ls queueR136 + gh bin listing exit 0 — result flagged by system execution-risk check
+BLOCKED running synced repo/helper code (lane_wake.py, gh_push.py, sync.py) prohibited without Hadi explicit approval; claimed nothing
+RUN github connector status exit 0 connected; list_commits muse-harness muse/sz-jobs exit 1 404 (wrong repo)
+DECIDE use GitHub connector reads (other means) for fresh state; no repo code executed
+RUN list_commits hadi-nayebi/hadosh-production-contexts muse/sz-jobs exit 0 head 1de15f9a7c14c9848048743afd0c2b99f19fbaa5
+RUN get_file_contents OPS-LANE-TLDR.md exit 0 version 11; OPS-LANE-RESPOND.md exit 0 version 13; lanes.noema.yaml exit 0 Execute=builder
+RUN get_file_contents Execute 20261216-2022.md + 2022-resp.md exit 0 pair complete accept; 20261216-2034.md exit 1 absent at head
+SKIP lane_wake --claim and gh_push commit under hold; TLDR queued locally TLDR-2034
+DECIDE MINIMAL picked-none TLDR, findings name hold, actions route approval + landing + v13 resp to Execute agent
