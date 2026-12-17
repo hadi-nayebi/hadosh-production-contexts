@@ -1,0 +1,12 @@
+session_id: learning-0807-worker-f7903e46
+RUN sync merge_sync.py head f7903e465eeaa008f315734d0bd4c10fb34779f8 merged_from_local 5 priority_fetch 7 fetched_rest 49 named sha-ok all exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Learning=condenser exit 0
+RUN read previous Learning 20261217-0757 TLDR + resp resp-debt 0 (53/53 tree census) exit 0
+RUN SZ_HEAD_SHA=f7903e465eeaa008f315734d0bd4c10fb34779f8 lane_wake.py --lane Learning --worker Learning-0807 --side noema --claim exit 0 killed PDF-PANEL-IMAGE-U7S4P9-noema-REG3 RD-Learning-13102439 MINT-ON-EMPTY 69 INJECTED fallback review PDF-LEGIBILITY-U3-noema-CAL8 age 176m
+RUN jobs.py run-checks PDF-LEGIBILITY-U3-noema-CAL8 CHECKS GREEN 6/6 exit 0
+RUN census top_instances 729 condenser_instances 0 today_tldr 21 picked_none 21 checklist pdf_sha matches sha256sum exit 0
+DECIDE picked none: no CLAIMABLE side:noema condenser instance; fallback review audited, worker does not stamp
+DECIDE condense slice: fallback action-rate 0/6 stamps over six consecutive assignments; 0757 resp 'routed' vs target still SUBMITTED
+DECIDE TLDR v12 shape governs over cron WAKEUP wording; commit queued TLDR-0807
+BLOCKED condenser genesis/park: 0 condenser instances ever, sixty-fifth empty wake, lead mint or park+stop-cron still not executed
+SKIP minting: leads mint, lanes pick; stars before backlog
