@@ -1083,6 +1083,46 @@ def audit(iid, fm, cache, tv):
                 not isinstance(_v, str) or not _v.strip() for _v in _dep):
             f.append(("C42", f"depends_on_instances {_dep!r} is not a list of instance-id strings (wait edges)",
                       "stamp depends_on_instances as instance ids, [] if no waits, both copies"))
+    # C43 claim/run stamps name who holds the round and its clocks
+    # (watchdog0828): TEMPLATE claimed_by/maker_run identify the holder
+    # and maker (reviewer must differ from maker_run), claimed_at starts
+    # the kill clock, held_since starts held time, done_at/own_minutes
+    # close it -- but audit never read any of them, so an open test
+    # round with all six missing, a numeric claimed_by, a list
+    # maker_run, garbage claimed_at/done_at, a numeric held_since, or
+    # string/negative own_minutes audited with findings identical to
+    # clean stamps on pristine code (selftest 251/251), all shapes
+    # planted [c43-claim-stamps-blind]. A stamp no clock can parse can
+    # never fire kill_at; a maker_run that is not a run id can never be
+    # checked against the reviewer. Shape only, not emptiness: BLOCKED
+    # rounds legitimately carry claimed_by/claimed_at/held_since and
+    # HELD rounds a prior maker_run. Sampled live
+    # PDF-FRESH-CHECK-U11-noema-R8 (BLOCKED, claimed_by Reviews-0348,
+    # ISO claimed_at/held_since, empty maker_run/done_at/own_minutes)
+    # and PDF-LEGIBILITY-U6-noema-R10 (HELD, maker_run TestB-0104, ISO
+    # held_since, rest empty). Production exempt like C14/C16-C42.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        for _who in ("claimed_by", "maker_run"):
+            if not isinstance(fm.get(_who), str):
+                f.append(("C43", f"{_who} {fm.get(_who)!r} is not a holder/run id string (claim identity)",
+                          "stamp claimed_by/maker_run as id strings, empty if none, both copies"))
+        for _clk in ("claimed_at", "held_since", "done_at"):
+            _v = fm.get(_clk)
+            _ok = isinstance(_v, str) and not _v.strip()
+            if isinstance(_v, str) and _v.strip():
+                try:
+                    dt.datetime.fromisoformat(_v.strip().replace("Z", "+00:00"))
+                    _ok = True
+                except ValueError:
+                    _ok = False
+            if not _ok:
+                f.append(("C43", f"{_clk} {_v!r} is not empty or an ISO timestamp (round clock)",
+                          "stamp claimed_at/held_since/done_at as ISO or empty, both copies"))
+        _om = fm.get("own_minutes")
+        if not (isinstance(_om, str) and not _om.strip()) and not (
+                isinstance(_om, (int, float)) and not isinstance(_om, bool) and _om >= 0):
+            f.append(("C43", f"own_minutes {_om!r} is not empty or a non-negative number (round clock)",
+                      "stamp own_minutes as measured minutes or empty, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1998,6 +2038,53 @@ def selftest():
     chk("C42 empty entry flagged", _c42({"depends_on_instances": ["  "]}))
     chk("C42 production missing depends_on_instances clean",
         not _c42({"run_kind": "production"}))
+    # C43 plants: claim/run stamps present and parseable (watchdog0828)
+    def _c43(mut):
+        _fm = dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, git_schema={},
+                        scope={"video": "section-zero", "unit": "unit-06",
+                               "segment": "", "scene": "", "beat": ""},
+                        attempts=0, held_minutes=0, target_paths=[],
+                        may_create_paths=[], parent_instance="", redo_of="",
+                        deadline="", depends_on_instances=[],
+                        claimed_by="", maker_run="", claimed_at="",
+                        held_since="", done_at="", own_minutes="",
+                        **dict(_pick), **dict(_io), **dict(_shelf))
+        for _k, _v in mut.items():
+            if _v is None:
+                _fm.pop(_k, None)
+            else:
+                _fm[_k] = _v
+        return any(c == "C43" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   _fm, {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C43 empty claim stamps clean", not _c43({}))
+    chk("C43 filled claim stamps clean",
+        not _c43({"claimed_by": "Reviews-0348", "maker_run": "TestB-0104",
+                  "claimed_at": "2026-12-17T08:50:10+00:00",
+                  "held_since": "2026-12-17T08:52:54+00:00",
+                  "done_at": "", "own_minutes": 12}))
+    chk("C43 missing claim stamps flagged",
+        _c43({"claimed_by": None, "maker_run": None, "claimed_at": None,
+              "held_since": None, "done_at": None, "own_minutes": None}))
+    chk("C43 numeric claimed_by flagged", _c43({"claimed_by": 7}))
+    chk("C43 list maker_run flagged", _c43({"maker_run": ["x"]}))
+    chk("C43 garbage claimed_at flagged", _c43({"claimed_at": "yesterday-ish"}))
+    chk("C43 numeric held_since flagged", _c43({"held_since": 20261217}))
+    chk("C43 garbage done_at flagged", _c43({"done_at": "soon"}))
+    chk("C43 string own_minutes flagged", _c43({"own_minutes": "lots"}))
+    chk("C43 negative own_minutes flagged", _c43({"own_minutes": -5}))
+    chk("C43 production garbage stamps clean",
+        not _c43({"run_kind": "production", "claimed_by": 7,
+                  "claimed_at": "yesterday-ish", "own_minutes": "lots"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
