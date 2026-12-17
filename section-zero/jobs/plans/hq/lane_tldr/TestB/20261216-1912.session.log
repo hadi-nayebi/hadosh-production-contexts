@@ -1,0 +1,14 @@
+session_id: sz-testb-20261216-1912-worker-b1
+19:12:04 step 1 RUN read OPS-LANE-TLDR v11 + previous TLDR 1907 + ls TestB
+19:12:04 step 1 EXIT 0 type v11; prev 1907 TLDR present, no 1907-resp in local listing (one wake unanswered)
+19:12:48 step 2 RUN git fetch muse/sz-jobs + asks seen/open/lens
+19:13:02 step 2 EXIT 0 fetch head 6f6252d52; open A-32 A-33 REPEATED age2, A-36 A-37 age1; lens production
+19:13:02 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1912 --side ravi --claim
+19:13:41 step 3 EXIT 4 NONE claimable; 6 noema skipped, 2 ravi CLAIM REFUSED ledger 52m/46m; no WARN unreadable this wake
+19:13:41 step 4 RUN grep lifecycle/claimed_by U9/U12 ravi instances + check 1907-resp in fresh git
+19:14:03 step 4 EXIT 0 both ravi CLAIMABLE claimed_by empty (ledger divergence persists); 1907-resp now present locally
+19:14:03 step 5 DECIDE no new asks: A-36/A-37 already carry this exact picked-none/ledger problem, re-print not reword
+19:14:33 step 6 RUN write TLDR 20261216-1912.md + shape check
+19:14:52 step 6 EXIT 0 TLDR written MINIMAL picked none, shape check exit 0
+19:14:52 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1912 TestB-1912-picked-none --files plans/hq/lane_tldr/TestB/20261216-1912.md plans/hq/lane_tldr/TestB/20261216-1912.session.log plans/hq/asks.jsonl --author ravi
+19:15:12 step 7 EXIT 0 jobcommit queued TLDR-B1912 (3 files, depth 1)

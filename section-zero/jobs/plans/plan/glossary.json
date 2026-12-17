@@ -1913,8 +1913,8 @@
    "definition": "Every round takes a new real input, never the same unit twice in a row.",
    "source": "Hadi 2026-12-15 23:28",
    "where": "sprint mints",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "round5 18:11 fresh git 5854553de: prose only, no mint input_sha check; fix worker DEV-1811a launched",
+   "status": "IMPLEMENTED",
+   "evidence": "round6 19:05 fresh git f50276fe4: mint input_sha gate core/jobs/jobs.py landed a2088226e, selftest PASS 197/197",
    "aliases": "",
    "id": "C143",
    "spec_rules": [
@@ -1924,8 +1924,8 @@
    "spec_prove": {
     "R-08": "consecutive rounds' input_sha differ"
    },
-   "last_checked": "2026-12-16T18:18",
-   "last_checked_by": "ravi r-1262"
+   "last_checked": "2026-12-16T19:12",
+   "last_checked_by": "ravi r-1293"
   },
   {
    "term": "Test output is real film material",
@@ -2399,10 +2399,10 @@
    "source": "D31",
    "where": "standards",
    "status": "PARTIAL",
-   "evidence": "round5 18:11 fresh git 5854553de: Ravi CAL 13.5px vs proposed 36px, Noema CAL owed; D49 sourced-range research owns value, not Hadi pick; not bound",
+   "evidence": "round6 19:05 fresh git f50276fe4: V43 sourced range floor9/typical11 STANDARDS.json + standards_research/V22-lettering.md, LEGIBILITY v16 pins V43; anchor CAL both sides owed",
    "aliases": "",
    "id": "C172",
-   "last_checked": "2026-12-16T18:18",
+   "last_checked": "2026-12-16T19:12",
    "last_checked_by": "ravi r-1262"
   },
   {
@@ -2413,10 +2413,10 @@
    "source": "Ravi r-1079",
    "where": "calibration rounds",
    "status": "PARTIAL",
-   "evidence": "round5 18:11 fresh git 5854553de: CAL FAIL avg50/45 stands, agreed SEG-DRAFT/PANEL bumps not landed, no CAL pass in git; hold stays",
+   "evidence": "round6 19:05 fresh git f50276fe4: census n-2298 Noema 6 CLAIMABLE panels, Ravi 4 SUBMITTED seal owed, P1 KILLED P2 BLOCKED; no CAL pass",
    "aliases": "",
    "id": "C173",
-   "last_checked": "2026-12-16T18:18",
+   "last_checked": "2026-12-16T19:12",
    "last_checked_by": "ravi r-1262"
   },
   {
@@ -2531,8 +2531,8 @@
    "definition": "Units are stamped in story order: Unit 6 next; no Unit 7+ shown first.",
    "source": "Hadi 2026-12-14 14:15",
    "where": "STAMP80",
-   "status": "DESCRIBED-ONLY",
-   "evidence": "round5 18:11 fresh git 5854553de: no story-order approval gate in files; Noema round-2 accepted as gate object",
+   "status": "IMPLEMENTED",
+   "evidence": "round6 19:05 fresh git f50276fe4: stamp_check ready-pdf --prev-stamps refuses unstamped prev stages 80+100, PDF-STAMP80/FINAL100 mint prev_arg, selftest PASS 331; round5 scoring missed it",
    "aliases": "",
    "id": "C181",
    "spec_rules": [
@@ -2542,8 +2542,8 @@
    "spec_prove": {
     "R-50": "no U7+ image in Hadi report before U6 stamp"
    },
-   "last_checked": "2026-12-16T18:18",
-   "last_checked_by": "ravi r-1262"
+   "last_checked": "2026-12-16T19:12",
+   "last_checked_by": "ravi r-1293"
   },
   {
    "term": "Ad-hoc job",

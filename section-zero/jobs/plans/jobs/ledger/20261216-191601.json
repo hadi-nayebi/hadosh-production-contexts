@@ -1,0 +1,90 @@
+[
+ {
+  "job_id": "TLDR-B1912",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-1912.md",
+   "hq/lane_tldr/TestB/20261216-1912.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1912 picked none exit4 ledger divergence",
+  "enqueued_at": 1797466493.0127292
+ },
+ {
+  "job_id": "CLAIM-Production-1913",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U7T-ravi-R6.md"
+  ],
+  "deletes": [],
+  "lines_added": 192,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-ADOPT-U7T-ravi-R6 by Production-1913 before work",
+  "enqueued_at": 1797466505.7891395
+ },
+ {
+  "job_id": "MINTONCLAIM-Production-1913",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U7T-noema-R6.md"
+  ],
+  "deletes": [],
+  "lines_added": 191,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint-on-claim top-up ASSET-ADOPT-U7T-noema-R6",
+  "enqueued_at": 1797466507.904619
+ },
+ {
+  "job_id": "DEV-1905b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1293.lock",
+   "hq/inbox_ravi/r-1293.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/GLOSSARY.md",
+   "plan/deviation_queue.json",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 82,
+  "lines_removed": 73,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation round6: C143+C181 closed gate-verified, refill C413/C414, deviation 240/419, r-1293",
+  "enqueued_at": 1797466511.022217
+ },
+ {
+  "job_id": "SWEEP-1916",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1913__context__1913.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
