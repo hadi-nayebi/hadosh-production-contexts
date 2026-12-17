@@ -31,6 +31,10 @@ hq/lane_tldr/ refuses as blind (objquest10 shape): census needs
 filenames only, so sync templates materialize names, no blob fetch.
 
 Exit 0 pass, 1 refuse (named), 2 usage.
+CLI is exact (watchdog1048): [--pending-max-min=N] [PLANS] | --selftest;
+unknown/duplicate flags, extra positionals and a non-integer or
+non-positive bound are usage exit 2, never a traceback, a silently
+ignored first bound, or --selftest extra printing PASS.
 """
 import os
 import sys
@@ -158,17 +162,52 @@ def selftest():
         ok = (code == want)
         print(("PASS " if ok else "FAIL ") + name + f" exit {code}: {msg}")
         fails += not ok
-    print(f"resp_debt_check selftest {len(cases)-fails}/{len(cases)}")
+    for name, argv, want in [
+            ("cli exact: selftest extra usage", ["--selftest", "extra"], None),
+            ("cli exact: bad bound usage", ["--pending-max-min=abc"], None),
+            ("cli exact: zero bound usage", ["--pending-max-min=0"], None),
+            ("cli exact: duplicate bound usage",
+             ["--pending-max-min=5", "--pending-max-min=999"], None),
+            ("cli exact: unknown flag usage", ["--bogus"], None),
+            ("cli exact: extra positional usage", ["/tmp", "/tmp"], None),
+            ("cli exact: bound+plans ok", ["--pending-max-min=45", "/tmp"], ("/tmp", 45))]:
+        got = parse_args(argv)
+        ok = (got == want)
+        print(("PASS " if ok else "FAIL ") + name + f" -> {got}")
+        fails += not ok
+    print(f"resp_debt_check selftest {len(cases)+7-fails}/{len(cases)+7}")
     return 1 if fails else 0
 
 
+def parse_args(argv):
+    """(plans, bound) or None for usage; --selftest handled by caller exact."""
+    plans, bound, seen_bound = None, PENDING_MAX_MIN, False
+    for a in argv:
+        if a.startswith("--pending-max-min="):
+            if seen_bound:
+                return None
+            seen_bound = True
+            try:
+                bound = int(a.split("=", 1)[1])
+            except ValueError:
+                return None
+            if bound <= 0:
+                return None
+        elif a.startswith("-") or plans is not None:
+            return None
+        else:
+            plans = a
+    return plans or PLANS, bound
+
+
 if __name__ == "__main__":
-    if "--selftest" in sys.argv[1:]:
+    if sys.argv[1:] == ["--selftest"]:
         sys.exit(selftest())
-    args = [a for a in sys.argv[1:] if not a.startswith("--pending-max-min=")]
-    bound = next((int(a.split("=", 1)[1]) for a in sys.argv[1:]
-                  if a.startswith("--pending-max-min=")), PENDING_MAX_MIN)
-    plans = args[0] if args else PLANS
+    parsed = parse_args(sys.argv[1:])
+    if parsed is None:
+        print("usage: resp_debt_check.py [--pending-max-min=N] [PLANS] | --selftest")
+        sys.exit(2)
+    plans, bound = parsed
     code, msg = verdict(plans, pending_max_min=bound)
     print(msg)
     sys.exit(code)

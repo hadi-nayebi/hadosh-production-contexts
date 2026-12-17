@@ -11,6 +11,9 @@ carry strategy: <what changes> -- repeating a flaw with the same action is
 the supervision failure Hadi named. Usage:
   tldr_flaw_check.py <file> [--prev <file>]   exit 0 ok, 1 refused
   tldr_flaw_check.py --selftest
+CLI exact (watchdog1048): unknown/duplicate flags, --prev with no value,
+extra positionals and unreadable files are usage exit 2, never a
+traceback or --selftest extra printing PASS.
 Staged rollout: checker + TLDR-NOEMA v3 clause land first (watchdog1758);
 batch_gate enforcement after Ravi view (DESIGN_LOG D52), so in-flight
 streams are not refused by a contract they have not seen.
@@ -75,14 +78,40 @@ def selftest():
                               "action: direct:")); ok += 1       # empty payload refused
     assert check(good.replace("action: direct:normalize stamp + parser alias + malformed RED",
                               "action: worker:  ")); ok += 1     # blank payload refused
-    print(f"tldr_flaw_check selftest {ok}/11 PASS"); return 0
+    for argv, want in [(["--selftest", "extra"], None), (["f", "--prev"], None),
+                       (["f", "extra"], None), (["--bogus"], None),
+                       (["f", "--prev", "p", "--prev", "q"], None),
+                       (["f", "--prev", "p"], ("f", "p")), (["f"], ("f", None))]:
+        assert parse_args(argv) == want, argv; ok += 1
+    print(f"tldr_flaw_check selftest {ok}/18 PASS"); return 0
+
+def parse_args(argv):
+    """(file, prev_file|None) or None for usage."""
+    file, prev, i = None, None, 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--prev":
+            if prev is not None or i + 1 >= len(argv):
+                return None
+            prev = argv[i + 1]; i += 2; continue
+        if a.startswith("-") or file is not None:
+            return None
+        file = a; i += 1
+    return (file, prev) if file else None
+
 
 if __name__ == "__main__":
-    if "--selftest" in sys.argv: raise SystemExit(selftest())
-    prev = None
-    if "--prev" in sys.argv:
-        prev = open(sys.argv[sys.argv.index("--prev") + 1]).read()
-    errs = check(open(sys.argv[1]).read(), prev)
+    if sys.argv[1:] == ["--selftest"]: raise SystemExit(selftest())
+    parsed = parse_args(sys.argv[1:])
+    if parsed is None:
+        print("usage: tldr_flaw_check.py <file> [--prev <file>] | --selftest")
+        raise SystemExit(2)
+    try:
+        prev = open(parsed[1]).read() if parsed[1] else None
+        text = open(parsed[0]).read()
+    except OSError as e:
+        print(f"REFUSED unreadable: {e}"); raise SystemExit(2)
+    errs = check(text, prev)
     for e in errs: print(f"REFUSED {e}")
     print("OK" if not errs else f"{len(errs)} refusal(s)")
     raise SystemExit(1 if errs else 0)
