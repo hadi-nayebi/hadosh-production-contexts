@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-P1817",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-1817.md",
+   "hq/lane_wakeup/Production/20261217-1817.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1817 wakeup critique pass3 flagged",
+  "enqueued_at": 1797549714.7625785
+ },
+ {
+  "job_id": "TLDR-1817b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1817-resp.md",
+   "hq/lane_wakeup/Context/20261217-1817-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1817 resp + SEG-IMAGE U10S4 already DONE",
+  "enqueued_at": 1797549736.105568
+ },
+ {
+  "job_id": "SWEEP-1822",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2027.md",
+   "hq/team_ravi/testb-20261217-1819__testb__1819.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
