@@ -1,0 +1,34 @@
+session_id: ctx-worker-20261217-0215-b2c9
+02:15:27 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+02:15:29 step 1 EXIT 0 fetch done
+02:15:37 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+02:15:37 step 2 EXIT 0 seen
+02:15:37 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+02:15:37 step 3 EXIT 0 26 lines
+02:15:37 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+02:15:37 step 4 EXIT 0 lens
+02:15:42 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0215 --side ravi --claim
+02:16:38 step 5 EXIT 0 REVIEW-DEADLINE PDF-LEGIBILITY-U6-ravi-R10: reassigned -> fallback-lane
+02:16:46 step 6 RUN cat plans/job_instances/PDF-SEG-DRAFT-U12S3-noema-REG3.md
+02:16:46 step 6 EXIT 0 instance read
+02:16:58 step 7 RUN grep instance fields + ls deliverables + partner
+02:16:58 step 7 EXIT 0 fields listed
+02:17:05 step 8 RUN rerun 5 deliverable checks verbatim via yaml parse
+02:17:08 step 8 EXIT 0 checks rerun
+02:17:19 step 9 RUN check2 halves separately + draft/partner/context/transcript sample
+02:17:21 step 9 EXIT 0 halves+sample
+02:17:28 step 10 RUN context pack + transcript B100 + submit note + git blobs
+02:17:29 step 10 EXIT 0 context/transcript/git
+02:17:36 step 11 RUN git blob compare local vs FETCH_HEAD + brief files
+02:17:36 step 11 EXIT 0 blob compare
+02:17:43 step 12 RUN refetch + ls-tree draft/submit
+02:17:46 step 12 EXIT 0 refetch
+02:18:16 DECIDE recommend verdict yes: 3/3 panels beat/purpose/balloon-verbatim correct, no readout dropped; check2 quoting is type fault A-148 not maker fault; P8 omission + brief-guard divergence are findings for owner, within <=1/5 wrong
+02:18:16 step 13 RUN python3 plans/hq/asks.py add --help
+02:18:16 step 13 EXIT 1 asks help
+02:18:26 step 14 RUN asks.py add LANE C313 SEG-DRAFT brief/balloon divergence
+02:18:26 step 14 EXIT 0 ask added
+02:18:59 step 15 RUN write TLDR 20261217-0215.md from evidence + asks file
+02:18:59 step 15 EXIT 0 TLDR written
+02:19:05 step 16 RUN python3 plans/context/jobcommit.py TLDR-0215 Context-0215-review-PDF-SEG-DRAFT-U12S3-noema-REG3 --files plans/hq/lane_wakeup/Context/20261217-0215.md plans/hq/lane_wakeup/Context/20261217-0215.session.log plans/hq/asks.jsonl --author ravi
+02:19:07 step 16 EXIT 0 jobcommit queued

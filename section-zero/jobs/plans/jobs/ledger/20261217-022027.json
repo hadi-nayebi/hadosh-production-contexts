@@ -1,0 +1,106 @@
+[
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U3-noema-CAL6",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U3-noema-CAL6.files/panel_ids.txt",
+   "job_instances/PDF-LEGIBILITY-U3-noema-CAL6.md"
+  ],
+  "deletes": [],
+  "lines_added": 244,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U3-noema-CAL6",
+  "enqueued_at": 1797491901.663515
+ },
+ {
+  "job_id": "TLDR-P0216",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-0216.md",
+   "hq/lane_wakeup/Production/20261217-0216.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0216 picked none critique CAL6 flagged",
+  "enqueued_at": 1797491941.9579046
+ },
+ {
+  "job_id": "TLDR-0215",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-0215.md",
+   "hq/lane_wakeup/Context/20261217-0215.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 77,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0215 review PDF-SEG-DRAFT-U12S3-noema-REG3",
+  "enqueued_at": 1797491947.4476266
+ },
+ {
+  "job_id": "ENG-invalidate-07192483",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R9.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-FRESH-CHECK-U6-ravi-R9",
+  "enqueued_at": 1797491968.5524633
+ },
+ {
+  "job_id": "TLDR-B0216",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-0216.md",
+   "hq/lane_wakeup/TestB/20261217-0216.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 73,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup fallback review REG4",
+  "enqueued_at": 1797491969.060071
+ },
+ {
+  "job_id": "SWEEP-0220",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1530.md",
+   "hq/inbox_ravi/r-1531.md",
+   "hq/inbox_ravi/r-1532.md",
+   "hq/inbox_ravi/r-1533.md",
+   "hq/inbox_ravi/r-1534.md",
+   "hq/inbox_ravi/r-1535.md"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

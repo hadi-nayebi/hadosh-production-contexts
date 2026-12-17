@@ -1,0 +1,18 @@
+session_id: prod0216-worker-7358bdb7
+02:16:05 step 1 RUN date; git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+02:16:09 step 1 EXIT 0 FETCH_HEAD f6f946a6979c2965eaa24dd17aa3f7f94ac594aa; gc/shallow.lock warning (A-122)
+02:16:20 step 2 RUN read OPS-LANE-WAKEUP.md v15 and previous 0213 wakeup+resp
+02:16:20 step 2 EXIT 0 previous picked none exit5 critique flagged U12 REG5
+02:16:25 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0216 --side ravi --run-kind production --claim
+02:17:30 step 3 EXIT 5 nothing pickable; critique pass1 PDF-LEGIBILITY-U2-noema-CAL6, 18 owe
+02:17:30 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U2-noema-CAL6
+02:18:09 step 4 EXIT 0 audit p0 clean
+02:18:09 step 5 RUN read CAL6 both sides + type v16; verify pins sha256/git hash-object
+02:18:09 step 5 EXIT 0 pins match (pdf 4153b3a0/b07e4a91, standards 51d0bd76 both, anchor-record 000a7b09 both); objective >=1080 contradicts type/check 360-430 normalised; embedded version 13 vs type_version 16
+DECIDE critique verdict flagged, not clean: objective-vs-check mismatch remains in CAL6 remint
+02:18:09 step 6 RUN python3 plans/core/jobs/jobs.py critique PDF-LEGIBILITY-U2-noema-CAL6 --pass 1 --by Production --side ravi --verdict flagged --note <objective/check mismatch>
+02:18:22 step 6 EXIT 0 critique flagged ENG-critique-02181195 queued
+02:18:39 step 7 RUN asks.py seen/open/lens truth; asks.py add A-222
+02:18:39 step 7 EXIT 0 open asks 24 lines, 22 repeated
+02:18:39 step 8 RUN write wakeup report 20261217-0216.md and jobcommit TLDR-P0216
+02:18:59 step 8 EXIT 0 report written
