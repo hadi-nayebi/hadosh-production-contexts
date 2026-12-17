@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-2244",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2244-resp.md",
+   "hq/lane_tldr/Context/20261216-2244-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2244",
+  "enqueued_at": 1797479171.0173397
+ },
+ {
+  "job_id": "SWEEP-2247",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1389.md",
+   "hq/team_ravi/context-20261216-2244__context__2244.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
