@@ -1,0 +1,19 @@
+[
+ {
+  "job_id": "TLDR-1837a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "hq/_workclaims/lane-wake.lock"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-509 D64 before critique exit",
+  "enqueued_at": 1797551102.2891328
+ }
+]

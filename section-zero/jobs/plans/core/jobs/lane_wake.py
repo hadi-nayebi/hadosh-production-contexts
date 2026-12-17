@@ -692,6 +692,29 @@ def other_side_cands(insts, lane, side, now=None, deadline_min=CLAIM_DEADLINE_MI
     out.sort(key=lambda c: c[:4])
     return [c[1:] for c in out], ages
 
+def empty_pick_choice(insts, lane, side, run_kind=None, now=None, gate=standards_gate, grads=None, holds=None):
+    """A-509: own side nothing pickable (`ordered` empty in main). D64 other-side
+    overdue eligible work outranks critique debt: the CRITIQUE exit(5) used to fire
+    first, so Ravi lanes never claimed Noema's overdue CLAIMABLE rounds (32 ready,
+    oldest ~253m, 2026-12-17 18:22) while any critique pass was owed. Critique is
+    still offered when no other-side round is pick_all-eligible (other lanes with
+    no D64 work still drain critique debt). Returns
+    (kind, ordered, os_ages, critique, skipped), kind in other-side|critique|none.
+    Pure: selftest plants every rule."""
+    insts = list(insts)
+    os_c, os_ages = other_side_cands(insts, lane, side, now=now)
+    if os_c:
+        ordered, skipped = pick_all(os_c, None, gate=gate, run_kind=run_kind,
+                                    grads=grads, holds=holds, lane=lane, now=now)
+        if ordered:
+            return "other-side", ordered, os_ages, [], skipped
+    else:
+        skipped = []
+    cq = critique_cands(insts, lane, side)
+    if cq:
+        return "critique", [], os_ages, cq, skipped
+    return "none", [], os_ages, [], skipped
+
 def partner_id(iid, side):
     return _re_moc.sub(r"-(ravi|noema)-", "-" + side + "-", iid, count=1)
 
@@ -1994,7 +2017,7 @@ def selftest():
     assert dict((c[1], c[0]) for c in critique_cands(_cins, "TestB", "noema"))["KF-ravi-R1"] == 3; ok += 1  # flagged pass 2 -> pass 3 owed
     assert "jobs.py critique K1-ravi-R1 --pass 2 --by Forward --side noema" in critique_job_text(2, "K1-ravi-R1", "Forward", "noema"); ok += 1
     _src_lw = open(os.path.abspath(__file__)).read()
-    assert _src_lw.index("critique_cands(jobs.all_inst()") < _src_lw.index("_fb, fb_roles = idle_fallback_cands(jobs.all_inst()"); ok += 1  # ranked ahead of idle FALLBACK
+    assert _src_lw.index("empty_pick_choice(" + "jobs.all_inst()") < _src_lw.index("# IDLE FALLBACK (Hadi 00:13): " + "own role"); ok += 1  # A-509: D64/critique choice ranked ahead of idle FALLBACK in main
     # r-1571 critique-preempts plants: other side at 0 claimable -> pass 2 preempts; fed -> never
     _starved = _cins + [_cr("M-noema-R1", lc="CLAIMABLE", writer="Noema", crit=_p12)]
     assert critique_preempts(_starved, "Reviews", "noema")[1] == "K1-ravi-R1"; ok += 1  # ravi 0 claimable, pass 2 owed preempts
@@ -2086,6 +2109,22 @@ def selftest():
                           "production", {"T": 12}, {}) and not pickable_state(_bl[3][1]); ok += 1  # +9 audit counts only pickable: version-refused production not counted
     _o8, _ = pick_all(_oc, None, gate=lambda fm: None, grads={}, holds={}, run_kind="production", lane="Production")
     assert _o8 and _o8[0][2] == "S-noema-R1"; ok += 1                             # +10 idle production lane takes overdue other-side test round as spare
+    # A-509 plants: ordered empty + critique owed + D64 other-side overdue eligible
+    # => other-side pick offered, not CRITIQUE exit(5); no eligible other-side => critique stands
+    _owed = _cr("K2-noema-R1", writer="Noema", crit=_p1, prio=5)                  # pass 2 owed, Context/ravi may record it
+    _kind, _eo, _ea, _ecq, _esk = empty_pick_choice(
+        [_owed, _ci("S-noema-R1", "noema", 45)], "Context", "ravi", now=_now,
+        gate=lambda fm: None, grads={}, holds={})
+    assert _kind == "other-side" and _eo[0][2] == "S-noema-R1" and _ea["S-noema-R1"] == 45 and not _ecq; ok += 1  # A-509 D64 beats critique debt
+    _kind, _eo, _ea, _ecq, _esk = empty_pick_choice(
+        [_owed, _ci("Y-noema-R1", "noema", 10)], "Context", "ravi", now=_now,
+        gate=lambda fm: None, grads={}, holds={})
+    assert _kind == "critique" and _ecq[0][1] == "K2-noema-R1" and not _eo; ok += 1  # A-509 young other-side (<30m): critique still offered
+    _kind, _eo, _ea, _ecq, _esk = empty_pick_choice(
+        [_owed, _ci("S-noema-R1", "noema", 45)], "Context", "ravi", now=_now,
+        gate=lambda fm: "standards missing", grads={}, holds={})
+    assert _kind == "critique" and _ecq[0][1] == "K2-noema-R1" and _esk; ok += 1  # A-509 gate-refused other-side: critique still offered
+    assert "empty_pick_choice(" + "jobs.all_inst()" in open(os.path.abspath(__file__)).read(); ok += 1  # A-509 wired into main pick path, not dead code
     # REVFALLBACK-0034 (Hadi 00:33): any-non-maker review fallback after the deadline
     _an = dict(_re, reassigned_to="any-non-maker", claimed_by="TestB-2346", depends_on_instances=["UP-ravi-R1"])
     _ca = (0, 5, "J-ravi-R1", "x", _an, "")
@@ -2513,13 +2552,23 @@ def main():
                           f"top {_taken[0][2]} ({fb_roles.get(_taken[0][2])})")
         except Exception as e:
             print(f"FALLBACK scan failed ({e}); own-role pick stands")
+    os_ages = {}
     if not ordered and a.side in ("ravi", "noema"):
-        # CRITIQUE JOB (Hadi 01:30/01:31): owed critique passes rank ahead of the idle FALLBACK
+        # A-509: D64 other-side overdue eligible work before CRITIQUE JOB exit(5)
+        # (critique debt must not starve the claim deadline when own side is empty);
+        # critique (Hadi 01:30/01:31) still ranks ahead of the idle FALLBACK when
+        # no other-side round is eligible.
         try:
-            _cq = critique_cands(jobs.all_inst(), a.lane, a.side)
+            _kind, _eo, os_ages, _cq, _esk = empty_pick_choice(jobs.all_inst(), a.lane, a.side, run_kind=a.run_kind)
         except Exception as e:
-            _cq = []; print(f"CRITIQUE scan failed ({e}); FALLBACK proceeds")
-        if _cq:
+            _kind, _eo, _cq, _esk = "none", [], [], []
+            print(f"CRITIQUE/OTHER-SIDE scan failed ({e}); FALLBACK proceeds")
+        if _kind == "other-side":
+            ordered, skipped = _eo, skipped + _esk
+            print(f"OTHER-SIDE: nothing pickable on side {a.side}; {len(ordered)} other-side test round(s) "
+                  f"unclaimed >= {CLAIM_DEADLINE_MIN}m, top {ordered[0][2]} ({os_ages.get(ordered[0][2])}m) "
+                  f"— D64 ranks ahead of critique debt (A-509)")
+        elif _kind == "critique":
             print(f"CRITIQUE: own role(s) had nothing pickable; {len(_cq)} test round(s) owe a critique pass this lane may record")
             print(critique_job_text(_cq[0][0], _cq[0][1], a.lane, a.side))
             sys.exit(5)
@@ -2532,8 +2581,7 @@ def main():
             skipped = skipped + _fsk
             if ordered: print(f"FALLBACK: own role(s) {sorted(jobs.lane_names(a.lane))} had nothing pickable; "
                               f"offering {len(ordered)} claimable from other roles, top {ordered[0][2]} ({fb_roles.get(ordered[0][2])})")
-    os_ages = {}
-    if not ordered and a.side in ("ravi", "noema"):   # production lanes too: their spare capacity goes to test rounds (Hadi 19:00)
+    if not ordered and not os_ages and a.side in ("ravi", "noema"):   # A-509: already scanned above unless that scan failed; production lanes too (Hadi 19:00)
         # CLAIM DEADLINE (Hadi 00:13/00:40): other side's test round unclaimed >= CLAIM_DEADLINE_MIN
         _os, os_ages = other_side_cands(jobs.all_inst(), a.lane, a.side)
         if _os:
