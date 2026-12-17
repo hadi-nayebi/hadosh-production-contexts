@@ -2396,3 +2396,9 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T15:35:27Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T15:35:34Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T15:35:34Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T15:36:30Z"}
+{"ev": "add", "id": "A-347", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "Reconcile funnel vs PIPELINE census scopes: compute funnel done 487 review 0 vs PIPELINE regen 10:25 done 538 awaiting-review 1, claimable r0/n1 agrees; name scope difference on panel or fix counter", "evidence": "compute 10:31 fresh git 038a825b1 pdf_funnel done487 review0; r-1796 PIPELINE 15:25Z done538 review1 claimable1", "concept": "C237", "ts": "2026-12-17T15:36:30Z"}
+{"ev": "add", "id": "A-348", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "allocation", "what": "Ravi files panel blank 06:00-10:00 then 126 work/213 paper in 10:00 bin: hatch zero-landing bins as landing gap and check pusher batch flush cadence so landed evidence is not 4h stale", "evidence": "eff_series Ravi work/paper zero 06:00-09:30 bins, 126/213 at 10:00; git Ravi commits 0 in hours 6-9 EST, 14 in hour 10; Active Ravi 97% 10:00 bin", "concept": "C236", "ts": "2026-12-17T15:36:30Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T15:36:30Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T15:36:41Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T15:36:41Z"}
