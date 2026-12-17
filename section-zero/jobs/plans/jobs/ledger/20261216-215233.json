@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "BN-2142m",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U8T-noema-R7.md",
+   "job_instances/PDF-FRESH-CHECK-U14-noema-R5.md",
+   "job_instances/PDF-FRESH-CHECK-U14-ravi-R5.md",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R4V11.md",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R3V11.md",
+   "job_types/_plan_jobs/mint_queue.json",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 583,
+  "lines_removed": 150,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "BN-2142 bottleneck removal (Hadi 21:41): mint ASSET-ADOPT U8T R7 pair at v7 (queue fill pinned stale registry sha since R5/R8 landed, could never mint; queue entries consumed), mint PDF-FRESH-CHECK U14 R5 pair on noema assembly (noema lanes had 0 claimable; production pre-mint keeps ravi assembly), invalidate superseded LEGIBILITY R3V11/R4V11 (dead v11 copies counted as in-flight rounds, cap room -1 -> 0), PIPELINE regen",
+  "enqueued_at": 1797475867.4900842
+ },
+ {
+  "job_id": "TLDR-2147",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2146-resp.md",
+   "hq/lane_tldr/TestB/20261216-2146-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2146 accept",
+  "enqueued_at": 1797475871.669273
+ },
+ {
+  "job_id": "CLAIM-TestB-2150",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U14-ravi-R5.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-FRESH-CHECK-U14-ravi-R5 by TestB-2150 before work",
+  "enqueued_at": 1797475912.72735
+ },
+ {
+  "job_id": "SWEEP-2152",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-2149__context__2149.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
