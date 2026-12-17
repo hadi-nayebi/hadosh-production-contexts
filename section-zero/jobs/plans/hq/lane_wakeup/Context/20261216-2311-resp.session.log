@@ -1,0 +1,12 @@
+session_id: ctx-20261216-2311-agent
+23:12:34 step 1 RUN verify TLDR 2311 against fresh git head and lane_wake exit 4 output; read worker session log
+23:12:37 step 1 EXIT 0 picked none verified, queue empty, resp-debt debt=5 oldest 20261216-0944
+23:12:37 step 2 RUN write resp 20261216-2311-resp.md
+23:12:37 step 2 EXIT 0 resp written decision accept exit pass lesson none
+23:12:37 step 3 RUN lane_pair_check + lesson_exit_check + side_review check on 2311 pair
+23:12:38 step 3 EXIT 0 gates run, exits above
+23:12:57 DECIDE side_review check exit 1 is picked_ids parsing skipped ids on picked:none line (also fails 2308 pair); do not stamp noema/own-SUBMITTED skipped instances; route as ask [L:check]
+23:13:08 step 4 RUN rerun lane_pair_check + lesson_exit_check after A-120 line
+23:13:09 step 4 EXIT 0 pair+lesson pass; side_review exit 1 false-positive routed A-120
+23:13:09 step 5 RUN team_post end-of-run + hq_append pointer + jobcommit resp
+23:13:21 step 5 EXIT 0 team/HQ/jobcommit above

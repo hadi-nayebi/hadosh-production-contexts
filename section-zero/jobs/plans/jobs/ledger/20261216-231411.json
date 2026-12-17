@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-2311",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json",
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261216-2311-resp.md",
+   "hq/lane_wakeup/Context/20261216-2311-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2311 accept/pass picked none",
+  "enqueued_at": 1797480801.0113328
+ },
+ {
+  "job_id": "MAIN-2313m",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "hq/_workclaims/lane-wake.lock"
+  ],
+  "deletes": [],
+  "lines_added": 138,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-117 land mint_on_empty (A-109 deadlock fix) + A-103 source STAMP_DEADLINE_MIN inline (Hadi 22:08, p90 28m) + plants; lane_wake selftest 142/142",
+  "enqueued_at": 1797480819.864566
+ },
+ {
+  "job_id": "SWEEP-2314",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1405.md",
+   "hq/team_ravi/testb-20261216-2312__testb__2312.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

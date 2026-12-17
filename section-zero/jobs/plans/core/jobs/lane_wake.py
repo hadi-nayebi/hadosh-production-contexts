@@ -263,7 +263,7 @@ def first_unrefused(ordered, refusal_fn):
 
 
 # ── TLDR-2210a (Noema n-2348 YES x2 + A-89/C188): stamp deadline, resp-debt escalation, review-instead
-STAMP_DEADLINE_MIN = 30   # n-2348: SUBMITTED/IN_REVIEW + green checks older than this blocks minting that type
+STAMP_DEADLINE_MIN = 30   # source: Hadi 2026-12-16 22:08 review deadline 30m (review-wait p90 28m, bottleneck audit 21:42; n-2348) -- overdue green checks trigger reassignment, mint proceeds
 
 def _green_checks(fm):
     """Sealed with checks green: explicit checks k/n must be k==n>0; else seal_output is the seal proof."""
@@ -544,6 +544,84 @@ def mint_on_claim(claimed, instances, mint_fn=None, grads=None, holds=None, star
         return minted, logs, changed
     except BaseException as e:
         logs.append(f"mint-on-claim failed ({str(e).splitlines()[0] if str(e) else e}); claim stands")
+        return minted, logs, False
+
+def mint_on_empty(side, instances, mint_fn=None, grads=None, holds=None, stars=None,
+                  queue=None, queue_path=None, lane_names=None, type_lanes_fn=None):
+    """A-109 mint-on-empty: mint_on_claim only fires after a claim, so a lane with
+    nothing claimable never drains mint_queue (deadlock: claimable 0 on all lanes
+    while authored fills sat queued, sprint 22:42). When pick finds no build work
+    for a builder (test) lane, mint ONE usable queued fill for this lane's side
+    before the review fallback / picked-none; the claim that follows copy-mints
+    the pair and tops depth up via mint_on_claim. Same guards as mint_on_claim's
+    queue section: test kind only, fill side == id side == lane side, not already
+    minted (stale entry dropped), never a graduated or production-held type, and
+    never a new round past the graduation cap (stars + distinct rounds in flight
+    < 5; completing an in-flight round's pair adds no round, so it may mint at
+    room 0). Lane fit: the type's default_lane/side_chats must meet this lane.
+    Returns (minted_ids, log_lines, queue_changed); never raises."""
+    logs, minted = [], []
+    try:
+        if side not in ("ravi", "noema"):
+            return [], [f"side {side!r}: mint-on-empty needs a known lane side, mint nothing"], False
+        if grads is None: grads = graduated_types()
+        if holds is None: holds = production_holds.load()
+        if stars is None: stars = ledger_stars()
+        if mint_fn is None: mint_fn = jobs.mint
+        if type_lanes_fn is None:
+            def type_lanes_fn(tid):
+                tfm, _ = jobs.read(jobs.type_path(tid))
+                return set(tfm.get("side_chats") or []) | {tfm.get("default_lane")}
+        on_disk = queue is None
+        if on_disk:
+            queue, err = load_mint_queue(queue_path)
+            if err: return [], [f"{err}: mint nothing"], False
+        queue = list(queue); changed = False
+        existing = {f.get("instance_id") for f in instances}
+        i = 0
+        while i < len(queue):
+            entry = queue[i] or {}; fill = entry.get("fill") or {}
+            tid = entry.get("type"); fiid = fill.get("instance_id"); fgot = round_of(fiid)
+            if not tid or not fgot or fgot[0] != side:
+                i += 1; continue   # other side's fill: that side's empty lane mints it
+            if (fill.get("run_kind") or "test") != "test":
+                logs.append(f"queue {fiid}: run_kind {fill.get('run_kind')} — mint-on-empty never mints production; entry left"); i += 1; continue
+            if fill.get("side") != fgot[0]:
+                logs.append(f"queue {fiid}: side {fill.get('side')!r} != id side {fgot[0]}; entry left"); i += 1; continue
+            if fiid in existing:
+                logs.append(f"queue {fiid}: already minted — entry dropped"); queue.pop(i); changed = True; continue
+            if tid in grads:
+                logs.append(f"queue {fiid}: {tid} graduated (v{grads[tid]}): no test mint past graduation; entry left"); i += 1; continue
+            if production_holds.BROKEN in holds or tid in holds:
+                logs.append(f"queue {fiid}: {tid} under production hold: mint nothing for a held type; entry left"); i += 1; continue
+            if lane_names is not None:
+                try: tl = type_lanes_fn(tid)
+                except BaseException as e:
+                    logs.append(f"queue {fiid}: {tid} lanes unreadable ({str(e).splitlines()[0] if str(e) else e}); entry left"); i += 1; continue
+                if not (tl & set(lane_names)):
+                    logs.append(f"queue {fiid}: {tid} lanes {sorted(x for x in tl if x)} do not fit this lane {sorted(lane_names)}; entry left"); i += 1; continue
+            inflight = {round_of(f.get("instance_id"))[1] for f in instances
+                        if f.get("type_id") == tid and (f.get("run_kind") or "test") == "test"
+                        and f.get("lifecycle") in INFLIGHT_STATES and round_of(f.get("instance_id"))}
+            room = 5 - stars.get(tid, 0) - len(inflight)
+            if fgot[1] not in inflight and room <= 0:
+                logs.append(f"queue {fiid}: round would pass graduation cap ({tid} stars {stars.get(tid, 0)} + "
+                            f"rounds in flight {sorted(inflight)} reach graduation, room {room}); entry left"); i += 1; continue
+            try:
+                mint_fn(tid, dict(fill))
+            except BaseException as e:
+                logs.append(f"mint {fiid} failed ({str(e).splitlines()[0] if str(e) else e}); entry left at queue head")
+                break
+            queue.pop(i); changed = True; minted.append(fiid)
+            logs.append(f"minted {fiid} from mint_queue (mint-on-empty: no build work claimable for {side})")
+            break   # one fill per wake: the claim copy-mints the pair, mint_on_claim tops up
+        if changed and on_disk:
+            p = queue_path or MINT_QUEUE; tmp = p + ".tmp"
+            with open(tmp, "w") as fh: _j.dump({"_about": MINT_QUEUE_ABOUT, "queue": queue}, fh, indent=1)
+            os.replace(tmp, p)
+        return minted, logs, changed
+    except BaseException as e:
+        logs.append(f"mint-on-empty failed ({str(e).splitlines()[0] if str(e) else e}); picked-none stands")
         return minted, logs, False
 
 MINT_QUEUE_ABOUT = ("Next-input fills authored ahead by leads/sprint, consumed by lane_wake mint-on-claim "
@@ -957,6 +1035,26 @@ def selftest():
     minted, logs, _ = mint_on_claim(prod, [prod], mint_fn=boom, grads={}, holds={}, stars=0,
                                     queue=list(queue), type_version=3)
     assert minted == [] and "test rounds only" in logs[0]; ok += 1  # 56 production claim never tops up
+    # 56a-e A-109 mint-on-empty: empty builder lane drains one usable queued fill, guards hold
+    _tl = lambda tid: {"builder"}
+    minted, logs, _qc = mint_on_empty("ravi", [], mint_fn=lambda t, f: f["instance_id"], grads={}, holds={},
+                                      stars={}, queue=[Q("T-U2-noema-R2"), Q("T-U2-ravi-R2"), Q("T-U3-ravi-R3")],
+                                      lane_names={"builder"}, type_lanes_fn=_tl)
+    assert minted == ["T-U2-ravi-R2"] and _qc, (minted, logs); ok += 1  # 56a empty+queued fill mints own side, one per wake
+    minted, logs, _ = mint_on_empty("ravi", [], mint_fn=boom, grads={"T": "3"}, holds={}, stars={"T": 5},
+                                    queue=[Q("T-U2-ravi-R2")], lane_names={"builder"}, type_lanes_fn=_tl)
+    assert minted == [] and any("graduated" in l for l in logs); ok += 1  # 56b graduated fill does not mint
+    minted, logs, _ = mint_on_empty("ravi", [], mint_fn=boom, grads={}, holds={"T": {"reason": "calibration"}},
+                                    stars={}, queue=[Q("T-U2-ravi-R2")], lane_names={"builder"}, type_lanes_fn=_tl)
+    assert minted == [] and any("production hold" in l for l in logs); ok += 1  # 56c held fill does not mint
+    minted, logs, _qc = mint_on_empty("ravi", [MF("T-U2-ravi-R2")], mint_fn=boom, grads={}, holds={}, stars={},
+                                      queue=[Q("T-U2-ravi-R2")], lane_names={"builder"}, type_lanes_fn=_tl)
+    assert minted == [] and _qc and any("already minted" in l for l in logs); ok += 1  # 56d already-minted fill does not mint, entry dropped
+    minted, logs, _ = mint_on_empty("ravi", [MF("T-U9-ravi-R3", "IN_REVIEW"), MF("T-U9-ravi-R4", "IN_REVIEW"),
+                                             MF("T-U9-ravi-R5", "IN_REVIEW")],
+                                    mint_fn=boom, grads={}, holds={}, stars={"T": 2},
+                                    queue=[Q("T-U2-ravi-R6")], lane_names={"builder"}, type_lanes_fn=_tl)
+    assert minted == [] and any("graduation cap" in l for l in logs), logs; ok += 1  # 56e cap-bound (stars 2 + 3 in flight): no new round
     import tempfile as _tf
     _lp = os.path.join(_tf.mkdtemp(), "ledger.jsonl")
     record_claim("T-U1-ravi-R1", "Context-1441", path=_lp, now=1000.0)
@@ -1131,6 +1229,9 @@ def selftest():
     assert _blk == {"T": [("T-U1-ravi-R1", 70)]}, _blk; ok += 1        # 111 >30m SUBMITTED green blocks its type
     assert stamp_deadline_blocks([dict(_old, done_at="2026-12-16T21:50:00+00:00")], now=_now) == {}; ok += 1  # 112 fresh submit no block
     assert stamp_deadline_blocks([dict(_old, checks="2/3")], now=_now) == {}; ok += 1   # 113 checks not green no block
+    assert STAMP_DEADLINE_MIN == 30; ok += 1  # A-103 plant: sourced deadline (Hadi 22:08, p90 28m), change needs a new source
+    assert stamp_deadline_blocks([dict(_old, done_at="2026-12-16T21:41:00+00:00")], now=_now) == {}; ok += 1  # 29m inside deadline
+    assert stamp_deadline_blocks([dict(_old, done_at="2026-12-16T21:39:00+00:00")], now=_now) == {"T": [("T-U1-ravi-R1", 31)]}; ok += 1  # 31m past deadline
     assert "MAIN ACTION reassign-review T-U1-ravi-R1" in main_stamp_actions(_blk)[0]; ok += 1  # 114 action = reassign review, mint not blocked (Hadi 22:08)
     _claimed = {"instance_id": "T-U2-ravi-R2", "type_id": "T", "type_version": 1, "run_kind": "test"}
     _m, _logs, _ = mint_on_claim(_claimed, [_claimed, _old], mint_fn=lambda t, f: (_ for _ in ()).throw(AssertionError("mint attempted")),
@@ -1175,7 +1276,7 @@ def selftest():
     assert not _okp and "untouched" in _det and open(_pd).read() == "X = 2\n", _det; ok += 1  # A-96 broken candidate refused, dest byte-identical
     _okp, _det = atomic_promote(_pd, _pd)
     assert not _okp and open(_pd).read() == "X = 2\n" and not [f for f in os.listdir(d) if f.startswith(".lane_wake.promote-")], _det; ok += 1  # A-96 in-place refused, no temp left
-    print(f"lane_wake selftest PASS {ok}/134")
+    print(f"lane_wake selftest PASS {ok}/142")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
@@ -1394,24 +1495,45 @@ def main():
     if live: print("FINISH OWN FIRST:", ", ".join(live)); sys.exit(5)
     # MAIN-1250p: the side filter lives in pick() only. next_for(side=a.side) dropped every other-side
     # instance before pick saw it, so the watchdog1243 pool rule was dead live (Production 1250 picked none).
-    cands = jobs.next_for(a.lane, a.tags.split(",") if a.tags else None, top=200, side=None) or []
-    if a.run_kind != "production":
-        # A-29: next_for offers CLAIMABLE only, so SUBMITTED review work never reached pick_all
-        # and a builder lane idled beside its own side's submitted panels. Feed this lane's
-        # SUBMITTED instances (same lane/tag fit as next_for) after the build candidates;
-        # pick_all offers them only when no own-side build work is pickable.
-        _names = jobs.lane_names(a.lane)
-        _subs = [(fm.get("deadline") or "9999", fm.get("estimated_minutes", 10), fm["instance_id"], p, fm, body)
-                 for p, fm, body in jobs.all_inst() if fm.get("lifecycle") in ("SUBMITTED", "IN_REVIEW")
-                 and (set(fm.get("side_chats") or []) | {fm.get("default_lane")}) & _names
-                 and (not a.tags or set(a.tags.split(",")) <= set(fm.get("filter_tags") or []))]
-        _subs.sort(key=lambda c: (int(c[4].get("priority", 50)), str(c[4].get("done_at") or "9999"), c[2]))  # oldest wait first
-        cands = cands + _subs
+    def _cands():
+        c = jobs.next_for(a.lane, a.tags.split(",") if a.tags else None, top=200, side=None) or []
+        if a.run_kind != "production":
+            # A-29: next_for offers CLAIMABLE only, so SUBMITTED review work never reached pick_all
+            # and a builder lane idled beside its own side's submitted panels. Feed this lane's
+            # SUBMITTED instances (same lane/tag fit as next_for) after the build candidates;
+            # pick_all offers them only when no own-side build work is pickable.
+            _names = jobs.lane_names(a.lane)
+            _subs = [(fm.get("deadline") or "9999", fm.get("estimated_minutes", 10), fm["instance_id"], p, fm, body)
+                     for p, fm, body in jobs.all_inst() if fm.get("lifecycle") in ("SUBMITTED", "IN_REVIEW")
+                     and (set(fm.get("side_chats") or []) | {fm.get("default_lane")}) & _names
+                     and (not a.tags or set(a.tags.split(",")) <= set(fm.get("filter_tags") or []))]
+            _subs.sort(key=lambda c: (int(c[4].get("priority", 50)), str(c[4].get("done_at") or "9999"), c[2]))  # oldest wait first
+            c = c + _subs
+        return c
+    cands = _cands()
     _esc = resp_debt_escalation(a.lane, [f for _ld in ("lane_tldr", "lane_wakeup")  # WAKEUP rename: both dirs (Hadi 22:19-22:22)
                                          for _p in [os.path.join(HERE, "..", "..", "hq", _ld, a.lane)] if os.path.isdir(_p)
                                          for f in os.listdir(_p)])
     if _esc: print(_esc)   # TLDR-2210a/n-2348: escalation stamp, pick proceeds regardless of debt
     ordered, skipped = pick_all(cands, a.side, run_kind=a.run_kind, lane=a.lane)
+    if a.claim and a.run_kind != "production" and not any(
+            c[4].get("lifecycle") not in ("SUBMITTED", "IN_REVIEW") for c in ordered):
+        # A-109 mint-on-empty: no build work pickable (only review fallback or
+        # nothing) — drain one usable queued fill for this side before falling
+        # to review/picked-none, else mint_queue deadlocks behind mint-on-claim.
+        try:
+            _minted, _mlogs, _qchanged = mint_on_empty(
+                a.side, [f for _, f, _ in jobs.all_inst()], lane_names=jobs.lane_names(a.lane))
+            for _line in _mlogs: print(f"MINT-ON-EMPTY {_line}")
+            if _minted:
+                jobs.readiness()   # flip the fresh mint CLAIMABLE/HELD-chain before re-pick + commit
+                _mok, _mdetail = mint_commit(_minted, a.worker, a.side, _qchanged)
+                print(f"mint-on-empty commit {'queued' if _mok else 'FAILED'} MINTONCLAIM-{a.worker}: {_mdetail}"
+                      + ("" if _mok else " — minted files local only, sprint commits them"))
+                cands = _cands()
+                ordered, skipped = pick_all(cands, a.side, run_kind=a.run_kind, lane=a.lane)
+        except BaseException as e:
+            print(f"MINT-ON-EMPTY failed ({e}); review fallback / picked-none stands")
     chosen = review_choice(ordered, a.lane) if ordered else None
     for iid, why in skipped: print(f"SKIPPED {iid}: {why}")
     if a.top:
