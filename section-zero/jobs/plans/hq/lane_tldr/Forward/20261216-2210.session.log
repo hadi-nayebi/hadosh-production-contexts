@@ -1,0 +1,8 @@
+session_id: fwd2210-50e0689bd51040f3b7e218d87cf4256a
+RUN sync fresh head d367ae2948b7a27991a61f5be8f0b25571594c2c diff-first fetch 15 fetch_gate exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v13 lanes.noema.yaml Forward builder max_claimed 1; sync set verified remote+local; 2200 and 2154 resp landed accept
+RUN independent scan all job_instances: zero CLAIMABLE total, PDF-FRESH-CHECK-U14-noema-R5 SUBMITTED Reviews-2158, ASSET-ADOPT-U8T-noema-R7 DONE exit 0
+RUN lane_wake --lane Forward --worker Forward-2210 --side noema --claim SZ_HEAD_SHA=d367ae2948 exit 0 cross-review fallback PDF-PANEL-IMAGE-u5p7-P4-ravi-R2 only, blocked own u5p6-P3/u5p7-P4 unchanged
+DECIDE refuse ravi fallback per lane contract never pick side:ravi; claim nothing, no claim-commit
+DECIDE resp-debt v12 escalation-only; only old 0418/0421/0424 xreview pairs unclosed, routed in actions
+SKIP minting and ravi pick; stars before backlog
