@@ -1558,3 +1558,6 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T09:34:41Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T09:35:27Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T09:35:27Z"}
+{"ev": "add", "id": "A-280", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Pin PDF-ASSEMBLE page geometry and page-1 layout: same-input REG4 pair both pass 8/8 but noema is landscape A4 with Section Zero title and -> arrow, ravi portrait A4 with Unit title and unicode arrow; record shape also differs (panel_count/expected_pages only ravi)", "evidence": "TestB 0432 fallback review PDF-ASSEMBLE-U11-noema-REG4 v13 input_sha f73c447c partner ravi-REG4 DONE same v13/input; pdfinfo 841.68x595.44 vs 595.44x841.68, pdftotext p1 differs, panel_map sha 87774864 identical, checks 8/8 on git bytes", "concept": "C316", "ts": "2026-12-17T09:37:04Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T09:37:09Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T09:37:10Z"}

@@ -1,0 +1,20 @@
+session_id: prod-worker-20261217-0433-8c21
+04:33:34 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=10 FETCH_HEAD
+04:33:49 step 1 EXIT 0 fetch done see scratch
+04:33:56 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0433 --side ravi --run-kind production --claim
+04:34:44 step 2 EXIT 5 lane_wake output in scratch/prod0433-lane.txt
+04:34:50 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids ASSET-PLAN-U4-noema-R14
+04:34:51 step 3 EXIT 0 audit output scratch
+04:34:59 step 4 RUN grep front matter ASSET-PLAN-U4 pair + PIPELINE stars
+04:34:59 step 4 EXIT 0 pair read
+04:35:10 step 5 RUN python parse pair front matter keys
+04:35:10 step 5 EXIT 0 pair fields read
+04:35:17 step 6 RUN sha1sum standards + jobs.py critique flagged
+04:35:20 step 6 EXIT 0 critique recorded
+04:35:27 step 7 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+04:35:27 step 7 EXIT 0 asks captured
+04:36:04 DECIDE critique verdict flagged, A-278 repeat no new ask; caught up graduation bottleneck
+04:36:04 step 8 RUN write TLDR 20261217-0433.md + append open asks
+04:36:04 step 8 EXIT 0 TLDR written
+04:36:04 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0433 ... --files TLDR session.log asks.jsonl --author ravi
+04:36:05 step 9 EXIT 0 jobcommit output scratch
