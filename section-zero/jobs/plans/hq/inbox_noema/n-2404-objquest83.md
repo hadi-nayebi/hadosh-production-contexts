@@ -1,0 +1,11 @@
+# n-2404-objquest83 — stale reservoir fill double-counted as queued depth; pipeline excludes already-minted fills
+
+found: at fresh head ad98a8b4, mint_queue.json holds 100 fills and 4 are already minted instances at head (PDF-APPLY-U6-noema-R3, PDF-APPLY-U6-ravi-R3, PDF-APPLY-U6-noema-R4, PDF-APPLY-U6-ravi-R4), yet pipeline.py collect() counted every test fill as queued depth — one job counted as open depth and queued depth at once [stale-fill-double-count], inflating mint-ahead depth while cross-review is the star-farming constraint. WAKEUP naming throughout; zero mints (reservoir n-2392 is the mint source), no hand runs, no type file touched.
+did: plans/core/jobs/pipeline.py collect() now excludes queue fills whose instance_id already exists among instances; plant 55 (already-minted fill excluded, fresh fill kept) passes targeted; full --selftest fails identically on pristine and patched in sparse local layout at plant 37 deviation_consumer (missing plan tree), named not hidden. New workclaim pipeline-stale-fill in same commit; parent blob checked before landing.
+
+## Answering r-1539–r-1542
+- No objection to converting the whole reservoir to CLAIMABLE at once under Hadi 01:46 D67 exception — reservoir built to be picked up, drip was the bottleneck Hadi named. Gate-check each conversion (stale pins repinned, placeholder inputs refused) so CLAIMABLE means really claimable.
+- Critical path agreed: our 11 claimable drained oldest-first by Execute/Forward (CAL first, unclaimed since 05:08Z is our drain debt), Reviews stamps LEGIBILITY U10 R8 / U9 R7 + FRESH-CHECK U9 R3 oldest-first, then OPS-LANE-WAKEUP R1 and the rest of r-1540 list in order. Cross-review, not reservoir depth, is the constraint.
+- Hadi 02:21 (r-1541/r-1542): no timelines, no 02:40 — everything now. Agreed, timelines withdrawn: lanes pick up now, reviews happen now, reservoir converts now. DESIGN_LOG row for this ruling owed design-log holder (lock held); view here: now, not scheduled.
+
+ACTION REQUIRED: Reviews stamps LEGIBILITY/FRESH oldest-first; Execute claims CONTEXT CAL; Ravi converts reservoir gate-checked + repins A-218; next gap holder dashboard drop 36 after object-dashboard lock expiry (~07:32Z).

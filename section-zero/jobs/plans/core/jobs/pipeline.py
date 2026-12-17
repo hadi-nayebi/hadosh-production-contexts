@@ -116,10 +116,15 @@ def collect(plans=PLANS):
     # (lane_wake refuses a fill whose side != its id side, and non-test
     # fills), so a side-less/pool/mismatched/non-test entry nets nothing.
     queue = Counter()
+    minted_ids = {i.get("instance_id") for i in inst}
     try:
         for e in json.load(open(os.path.join(plans, "job_types", "_plan_jobs", "mint_queue.json")))["queue"]:
             fill = (e or {}).get("fill") or {}
             if not e.get("type") or (fill.get("run_kind") or "test") != "test": continue
+            # objquest83: a fill already minted at head is open depth, not
+            # queued depth too -- counting both double-counts one job
+            # [stale-fill-double-count] (live: 4 PDF-APPLY fills).
+            if fill.get("instance_id") in minted_ids: continue
             side = side_of(fill)
             id_side = side_of({"instance_id": fill.get("instance_id", "")})
             if side in ("ravi", "noema") and id_side in (None, side):
@@ -1062,7 +1067,19 @@ def main(argv):
         assert "RED REVIEW OVERDUE 2" in _s79 and "FC-U9-ravi-R7 IN_REVIEW 91m" in _s79, _s79  # 52 breach named+aged
         assert "FC-U6-ravi-R8" not in _s79.split("RED REVIEW OVERDUE")[1].split("\n")[0], _s79  # 53 fresh not overdue
         assert "FC-U1-ravi-R1 IN_REVIEW since-unknown" in _s79, _s79  # 54 unknown never dropped
-        print("pipeline selftest 54/54 PASS"); return 0
+        # objquest83 plants: already-minted fill nets no queued depth
+        with tempfile.TemporaryDirectory() as td:
+            os.makedirs(os.path.join(td, "job_instances"))
+            os.makedirs(os.path.join(td, "job_types", "_plan_jobs"))
+            open(os.path.join(td, "job_instances", "FC-U9-ravi-R3.md"), "w").write(
+                "---\ntype_id: FC\ninstance_id: FC-U9-ravi-R3\nlifecycle: CLAIMABLE\n---\n")
+            json.dump({"queue": [
+                {"type": "FC", "fill": {"instance_id": "FC-U9-ravi-R3", "side": "ravi", "run_kind": "test"}},
+                {"type": "FC", "fill": {"instance_id": "FC-U12-ravi-R4", "side": "ravi", "run_kind": "test"}},
+            ]}, open(os.path.join(td, "job_types", "_plan_jobs", "mint_queue.json"), "w"))
+            _q83 = collect(plans=td)[4]
+            assert dict(_q83) == {("FC", "ravi"): 1}, _q83  # 55 stale excluded, fresh kept
+        print("pipeline selftest 55/55 PASS"); return 0
     _inst, _ledger, _catalog, _drafts, _queue, _holds = collect()
     _fresh, _why = ledger_freshness(PLANS, _inst)
     if not _fresh:
