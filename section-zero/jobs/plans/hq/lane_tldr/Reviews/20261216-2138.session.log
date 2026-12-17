@@ -1,0 +1,13 @@
+session_id: reviews-2138-c29d11f4
+RUN sync.py diff-first from reviews-20261216-2118 base head 3fb9f268d2af3c115878132f591ec2ba91f2bb8f first pass fetch 51 over gate, trimmed inbox notes, fetch 33 exit 0 syncset all True
+RUN read OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v13 / lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous 20261216-2128.md exit 0 DECIDE resp absent at remote head one wake only, local draft unlanded, not over limit
+RUN lane_wake.py --lane Reviews --worker Reviews-2138 --side noema --claim (SZ_HEAD_SHA=3fb9f268) exit 0 REVIEW PDF-PANEL-IMAGE-u5p7-P4-ravi-R2 re-offered
+SKIP duplicate sample u5p7-P4-ravi-R2 already sampled 2048+2128 stamp owed; SKIP own-side SUBMITTED PDF-FRESH-CHECK-U12-noema-R4
+RUN file scan job_instances exit 0 CLAIMABLE 0, IN_REVIEW ravi 4, SUBMITTED ravi 2 + noema 1
+DECIDE sample SUBMITTED ASSET-ADOPT-U7T-ravi-R8 unsampled instead of duplicate; u4p2-P2 oldest submitted PNGs not synced, named next
+RUN fetch REF.md blob 1 (stale local, remote sha mismatch) exit 0 total fetch 34 under gate
+RUN deliverable checks verbatim U7T-ravi-R8 registry_entry exit 0 hq_note exit 0 diff_scope exit 2 env $BEFORE_DIR/$AFTER_DIR unset
+RUN sample 5/5 exit 0 unique id/path, asset sha 2745c885, evidence sha 299ebea7, bytes 10486349 pages 17, provenance matches REF
+DECIDE recommend verdict yes once side-review lands IN_REVIEW; worker never stamps
+RUN OPS-LANE-TLDR v11 deliverable check report_file plans/hq/lane_tldr/Reviews/20261216-2138.md lane Reviews (see checks line)
