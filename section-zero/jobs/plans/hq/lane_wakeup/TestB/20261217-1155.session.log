@@ -1,0 +1,10 @@
+session_id: TestB-1155-worker-20261217
+11:55:51 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens; lane_wake claim
+11:56:00 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1155 --side ravi --claim
+11:56:27 step 2 EXIT 4 NONE claimable mint-on-empty backlog freeze
+11:56:27 step 3 RUN grep lifecycle own-side candidates
+11:56:27 step 3 EXIT 0 IN_REVIEW x2 SUBMITTED x1
+11:56:41 step 4 RUN write TLDR 20261217-1155.md with asks warn line lens production
+11:56:41 step 4 EXIT 0 TLDR written 73 open asks
+11:56:41 step 5 RUN python3 plans/context/jobcommit.py TLDR-B1155 --files TLDR session-log asks.jsonl --author ravi
+11:56:44 step 5 EXIT 0 QUEUED TLDR-B1155 depth 25
