@@ -1376,7 +1376,11 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
         if _pys and any(bg.TEMP_RX.search(_cmap.get(PRE + r, '')) for r in _pys):
             mirror_errs += bg.expiry_errs(manifest, _existing(), _cmap)
         if _checkers:
-            mirror_errs += bg.consumer_errs(manifest, _existing(), _cmap)
+            # Empty tree here = remote_map unavailable, not the gh_batch
+            # pre-flight shape consumer_errs passes on set(): pass None
+            # so an unprovable new-vs-existing checker refuses (rule 20
+            # unproven) instead of silently landing unwired (TLDR-2056c).
+            mirror_errs += bg.consumer_errs(manifest, _existing() or None, _cmap)
         mirror_errs = [e.replace(PRE, 'plans/') for e in mirror_errs]
     if not any(_INBOX_GATE_RX.match(r) or _LANE_RESP_GATE_RX.match(r)
                or r == 'hq/HQ.json' for r in rels):
@@ -1603,6 +1607,9 @@ def test_inbox_batch_gate():
                         'hq/inbox_ravi/r-9001.md': 'zzplant_check.py wired\n'})))
     case('rule20: existing checker edit exempt', inbox_batch_gate_errors(
         [_chk], _tree | {PRE + _chk}, [], {_chk: '# checker v2\n'}) == [])
+    case('rule20: empty tree unproven refused (TLDR-2056c)', any(
+        'rule 20' in e and 'unproven' in e for e in inbox_batch_gate_errors(
+            [_chk], set(), [], {_chk: '# checker\n'})))
     case('non-numeric note exempt',
          inbox_batch_gate_errors(['hq/inbox_ravi/r-git-123.md'], set(), []) == [])
     resp = 'hq/lane_tldr/Context/20261216-9999-resp.md'
@@ -1822,7 +1829,7 @@ def main(argv):
             for _e in _ibg: print(f'jobcommit: REFUSED {job_id} - {_e}')
             print('jobcommit: fix the refused item above (alloc pairing: note + _alloc '
                   'lock same --files set; rule 16 work-claim lock; rule 17 found/did '
-                  'binding; rule 18 expiry; rule 19 append-only registry), then commit again')
+                  'binding; rule 18 expiry; rule 19 append-only registry; rule 20 new checker + executable consumer same --files set), then commit again')
             return 34
     hits = find_jobs(job_id)
     _rl_rels = [os.path.relpath(p, os.path.realpath(L)) for p in extra_present + extra_deletes]
@@ -2224,7 +2231,7 @@ def main(argv):
         for _e in _ibg: print(f'jobcommit: REFUSED {job_id} - {_e}')
         print('jobcommit: fix the refused item above (alloc pairing: note + _alloc '
               'lock same --files set; rule 16 work-claim lock; rule 17 found/did '
-              'binding; rule 18 expiry; rule 19 append-only registry), then commit again')
+              'binding; rule 18 expiry; rule 19 append-only registry; rule 20 new checker + executable consumer same --files set), then commit again')
         return 34
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files, deletes=delete_rels)
     _del = f', {len(e["deletes"])} deletions' if e.get('deletes') else ''
