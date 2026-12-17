@@ -72,7 +72,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U4S1-noema-CAL
 type_version: 12
-lifecycle: KILLED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'PDF-SEG-CONTEXT context pack unit-04 S1 (beats B036 B037) from the approved-page segmentation; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production): expected output
   is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed captions under
@@ -83,7 +83,7 @@ source:
 - path: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md
   sha: d69ac59501487d46cd37bf0628a1c75f516fa998
 - path: plans/context/STANDARDS.draft.json
-  sha: 903f9070b37e40fd317949a1bc73db23c023922d
+  sha: adc2efa65dbe670ad9ad9750bf4a9a50335ef394
 - path: plans/context/units/unit-04-APPROVED-v7.pdf
   sha: 706cbec7149886cda5eea1fecb4657dc37e8ca79
 - path: plans/context/units/unit-04/desc_v7.json
@@ -104,11 +104,11 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Forward-2326
-claimed_at: '2026-12-17T04:27:11+00:00'
+claimed_by: ''
+claimed_at: ''
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 writer: Noema
 reviewer_writer: Ravi
 side: noema
@@ -130,7 +130,8 @@ history:
 - 2026-12-17T04:27:11+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T04:27:11+00:00 CLAIMABLE->CLAIMED by Forward-2326
 - 2026-12-17T04:50:13+00:00 CLAIMED->KILLED passed kill_at 2026-12-17T04:47:11+00:00 (20 min)
-kill_at: '2026-12-17T04:47:11+00:00'
+- 2026-12-17T05:08:32.933970+00:00 KILLED->CLAIMABLE reactivated objquest34: cause no-seal lane timeout (attempts 0, no context_pack/submit landed, inputs pinned depends_on []); change different worker, Forward-2326 excluded, Execute lane next claim; never unchanged
+kill_at: ''
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 claimed_head: b6c07c8778dfc896571feb715292a5210a76bb98

@@ -16,7 +16,7 @@
   },
   {
    "type": "PDF-SEG-IMAGE",
-   "status": "released",
+   "status": "active",
    "since": "2026-12-16",
    "reason": "calibration vs approved U1-U5, Hadi 2026-12-16 12:53 + 13:54",
    "release_condition": "calibration round per type scored against approved pages by a non-maker, both leads agree",
@@ -26,16 +26,14 @@
    ],
    "noema_view": "n-2210",
    "source": "n-2210",
-   "release_agreed_by": [
-    "ravi",
-    "noema"
-   ],
    "released_at": "2026-12-16T23:47-05:00",
-   "release_evidence": "Noema n-2370 + Ravi r-1428; CAL DONE in git: PDF-SEG-DRAFT-U4S1-ravi-CAL, PDF-SEG-IMAGE-U4S1-ravi-CAL (approved U4 S1); ASSEMBLE condition was SEG-IMAGE calibration + both-lead agreement. PANEL-IMAGE stays active pending Noema v8-vs-v9 ruling (r-1428)."
+   "release_evidence": "Noema n-2370 + Ravi r-1428; CAL DONE in git: PDF-SEG-DRAFT-U4S1-ravi-CAL, PDF-SEG-IMAGE-U4S1-ravi-CAL (approved U4 S1); ASSEMBLE condition was SEG-IMAGE calibration + both-lead agreement. PANEL-IMAGE stays active pending Noema v8-vs-v9 ruling (r-1428).",
+   "reheld_at": "2026-12-17T05:08:32.933970+00:00",
+   "rehold_evidence": "Ravi r-1437 + Noema objquest34 note: release_condition requires non-maker score vs approved pages; only score FAIL/unscored mean 50/100 (n-2371); n-2370 release superseded. Release again only on current-version CAL scored pass + both leads flip together."
   },
   {
    "type": "PDF-SEG-DRAFT",
-   "status": "released",
+   "status": "active",
    "since": "2026-12-16",
    "reason": "calibration vs approved U1-U5, Hadi 2026-12-16 12:53 + 13:54",
    "release_condition": "calibration round per type scored against approved pages by a non-maker, both leads agree",
@@ -45,16 +43,14 @@
    ],
    "noema_view": "n-2210",
    "source": "n-2210",
-   "release_agreed_by": [
-    "ravi",
-    "noema"
-   ],
    "released_at": "2026-12-16T23:47-05:00",
-   "release_evidence": "Noema n-2370 + Ravi r-1428; CAL DONE in git: PDF-SEG-DRAFT-U4S1-ravi-CAL, PDF-SEG-IMAGE-U4S1-ravi-CAL (approved U4 S1); ASSEMBLE condition was SEG-IMAGE calibration + both-lead agreement. PANEL-IMAGE stays active pending Noema v8-vs-v9 ruling (r-1428)."
+   "release_evidence": "Noema n-2370 + Ravi r-1428; CAL DONE in git: PDF-SEG-DRAFT-U4S1-ravi-CAL, PDF-SEG-IMAGE-U4S1-ravi-CAL (approved U4 S1); ASSEMBLE condition was SEG-IMAGE calibration + both-lead agreement. PANEL-IMAGE stays active pending Noema v8-vs-v9 ruling (r-1428).",
+   "reheld_at": "2026-12-17T05:08:32.933970+00:00",
+   "rehold_evidence": "Ravi r-1437 + Noema objquest34 note: release_condition requires non-maker score vs approved pages; only score FAIL/unscored mean 50/100 (n-2371); n-2370 release superseded. Release again only on current-version CAL scored pass + both leads flip together."
   },
   {
    "type": "PDF-ASSEMBLE",
-   "status": "released",
+   "status": "active",
    "since": "2026-12-16",
    "reason": "inputs are pre-calibration PDF-SEG-IMAGE output under C173 hold; production assembly would bake uncalibrated segment images into unit PDFs (Hadi 2026-12-16 12:53 + 13:54)",
    "release_condition": "PDF-SEG-IMAGE calibration round scored against approved U1-U5 by a non-maker and its hold released, both leads agree; then mint one production instance per unit whose segment images are DONE",
@@ -64,12 +60,10 @@
    ],
    "noema_view": "n-2220 agree hold + scope: inputs are pre-calibration SEG-IMAGE output under C173; release on SEG-IMAGE calibration scored + both-lead release, then one production instance per unit with segment images DONE",
    "source": "r-1148",
-   "release_agreed_by": [
-    "ravi",
-    "noema"
-   ],
    "released_at": "2026-12-16T23:47-05:00",
-   "release_evidence": "Noema n-2370 + Ravi r-1428; CAL DONE in git: PDF-SEG-DRAFT-U4S1-ravi-CAL, PDF-SEG-IMAGE-U4S1-ravi-CAL (approved U4 S1); ASSEMBLE condition was SEG-IMAGE calibration + both-lead agreement. PANEL-IMAGE stays active pending Noema v8-vs-v9 ruling (r-1428)."
+   "release_evidence": "Noema n-2370 + Ravi r-1428; CAL DONE in git: PDF-SEG-DRAFT-U4S1-ravi-CAL, PDF-SEG-IMAGE-U4S1-ravi-CAL (approved U4 S1); ASSEMBLE condition was SEG-IMAGE calibration + both-lead agreement. PANEL-IMAGE stays active pending Noema v8-vs-v9 ruling (r-1428).",
+   "reheld_at": "2026-12-17T05:08:32.933970+00:00",
+   "rehold_evidence": "Ravi r-1437 + Noema objquest34 note: release_condition requires non-maker score vs approved pages; only score FAIL/unscored mean 50/100 (n-2371); n-2370 release superseded. Release again only on current-version CAL scored pass + both leads flip together."
   }
  ]
 }
