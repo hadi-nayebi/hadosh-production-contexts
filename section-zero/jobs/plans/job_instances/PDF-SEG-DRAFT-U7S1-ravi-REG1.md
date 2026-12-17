@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S1-ravi-REG1
 type_version: 18
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round (Hadi 2026-12-16 23:38-23:42, graduated type re-tested): run_kind test, earns no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL
   reopens the type (proposal to Noema, not settled). PDF-SEG-DRAFT v18 draft unit-07 S1 panels P1,P2 (B066,B067) from PDF-SEG-CONTEXT-U7S1-ravi-R4 context pack. Owed work: unit-07 S1 has no production draft
@@ -194,6 +194,7 @@ history:
 - 2026-12-17T05:18:02+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 - '2026-12-17T05:52:25+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T05:16:04+00:00, age 36m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T05:56:38+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T05:33:09+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
@@ -212,6 +213,14 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T05:16:04+00:00, age 36m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T05:52:25+00:00'
+reviewed_at: '2026-12-17T05:56:38+00:00'
+reviewed_by_fallback: testb after ?m deadline
+review_wait_minutes: 40.6
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: fallback review checks 5/5 sampled P1 P2 correct
+  at: '2026-12-17T05:56:38+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

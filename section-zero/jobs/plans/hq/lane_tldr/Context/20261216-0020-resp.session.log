@@ -13,3 +13,6 @@
 00:23:04 step 6 RUN jobcommit response + log
 00:23:04 step 6 EXIT 0 jobcommit resp queued
 00:23:18 step A1 RUN agent verify checks rerun + git (worker pre-wrote resp: layer breach F4)
+00:23:30 step A1 EXIT 0 checks 2/2, not landed; F4 layer breach recorded
+00:23:30 step A2 RUN team+HQ+commit+voice
+00:23:43 step A2 EXIT 0 above

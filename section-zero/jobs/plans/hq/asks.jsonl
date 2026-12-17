@@ -1030,3 +1030,4 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T05:54:36Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T05:54:36Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T05:54:55Z"}
+{"ev": "add", "id": "A-177", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "truth", "what": "escape the apostrophe in PDF-SEG-DRAFT v18 deliverable-2 check (previous panel'?s) so the parsed check runs in a shell verbatim, or make the check runner transport code via argv", "evidence": "Production 0053 PDF-SEG-DRAFT-U8S3-noema-REG2 check2 parsed from front matter exit 2 shell syntax error at panel'?s; jq part exit 0 and python part via argv exit 0, checks 5/5 in substance", "concept": "C312", "ts": "2026-12-17T05:56:14Z"}

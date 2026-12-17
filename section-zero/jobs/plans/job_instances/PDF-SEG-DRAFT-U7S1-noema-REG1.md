@@ -117,8 +117,8 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S1-noema-REG1
 type_version: 18
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'step2 halted: claim output failed runtime safety check; worker did not execute work introduced by that output; agent/main to reactivate with a changed, verified instruction path'
 objective: 'REGRESSION round (Hadi 2026-12-16 23:38-23:42, graduated type re-tested): run_kind test, earns no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL
   reopens the type (proposal to Noema, not settled). PDF-SEG-DRAFT v18 draft unit-07 S1 panels P1,P2 (B066,B067) from PDF-SEG-CONTEXT-U7S1-ravi-R4 context pack. Owed work: unit-07 S1 has no production draft
   - only test drafts PDF-SEG-DRAFT-U7S1-ravi-R4/noema-R4 at v14 DONE; S2-S4 have production drafts. Objective: first production-grade draft of S1 at current v18 (axis_labels/readout rules) from the existing
@@ -154,10 +154,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0050
+claimed_at: '2026-12-17T05:51:15+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T05:51:54+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -188,7 +188,17 @@ input_sha: 20337a5f8bb6add9b2888bed6d819e0abe3e7b45
 history:
 - 2026-12-17T04:57:53+00:00 PLANNED->PENDING minted
 - 2026-12-17T05:00:38+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T05:51:15+00:00 CLAIMABLE->CLAIMED by Production-0050
+- '2026-12-17T05:51:54+00:00 CLAIMED->BLOCKED step2 halted: claim output failed runtime safety check; worker did not execute work introduced by that output; agent/main to reactivate with a changed, verified
+  instruction path'
+kill_at: '2026-12-17T06:11:15+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
+skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+run_by_other_side: ravi-Production after 50m claim deadline
+paired_makers:
+- Production
+- Context
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

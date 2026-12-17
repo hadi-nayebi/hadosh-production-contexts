@@ -47,10 +47,22 @@ def deadline_min():
     return int(os.environ.get("SZ_REVIEW_DEADLINE_MIN", REVIEW_DEADLINE_MIN))
 
 
+ANY_NON_MAKER = "any-non-maker"  # REVFALLBACK-0034 (Hadi 2026-12-17 00:33 + 00:13 idle ruling)
+
+
 def route(fm):
-    """'check-review' | 'fallback-lane'. Unknown types default to judgment:
-    a human reviews what no list has proven deterministic."""
-    return "check-review" if fm.get("type_id") in DETERMINISTIC else "fallback-lane"
+    """'check-review' | 'any-non-maker' | 'fallback-lane'. Unknown types default to judgment:
+    a human reviews what no list has proven deterministic. A TEST run's judgment review
+    opens to any lane either side that neither made it nor produced its inputs
+    (jobs.fallback_refusal); D59 star rule unchanged (only the other side's own stamp or a
+    guarded deterministic check-review counts)."""
+    if fm.get("type_id") in DETERMINISTIC:
+        return "check-review"
+    # Label stays 'fallback-lane' (every deployed picker/gate reads it; jobs.FALLBACK_TARGETS
+    # treats it and 'any-non-maker' identically: any lane, either side, that is neither the
+    # maker lane nor an input-producer lane). Writing a new label before every picker reads it
+    # would hide the run from own-side lanes on an older lane_wake.
+    return "fallback-lane"
 
 
 def submitted_at(fm):
@@ -155,16 +167,16 @@ def reassign(iid, now=None, cwd=None):
     fm.setdefault("history", []).append(
         f"{fm['reassigned_at']} {fm.get('lifecycle')}->{fm.get('lifecycle')} "
         f"review reassigned {orig} -> {to}: {reason}")
-    if to == "fallback-lane":
+    if to in jobs.FALLBACK_TARGETS:
         jobs.write(p, fm, body)
         return {"iid": iid, "action": "reassigned", "to": to, "age": round(age),
-                "why": "judgment type: claimable by independent Ravi-side reviewer lane (not maker)"}
+                "why": "judgment type: claimable by any non-maker, non-input-producer lane either side"}
     green, lines = run_checks(fm, cwd=cwd)
     fm["reassign_check_evidence"] = lines
     if not green:
         fm["reassigned_to"] = "fallback-lane"
         jobs.write(p, fm, body)
-        return {"iid": iid, "action": "escalated", "to": "fallback-lane", "age": round(age),
+        return {"iid": iid, "action": "escalated", "to": fm["reassigned_to"], "age": round(age),
                 "why": "check-review disagreed (D59): deep review by fallback lane, no stamp",
                 "evidence": lines}
     jobs.write(p, fm, body)
@@ -200,6 +212,29 @@ def sweep(now=None, apply=False, cwd=None):
     if apply:
         return [reassign(iid, now=now, cwd=cwd) for _, iid, _, _ in out]
     return out
+
+
+def apply_due(limit=3, now=None, cwd=None, commit=True, runner=subprocess.run, tag="RD"):
+    """REVFALLBACK-0034: the sweep was only ever printed as a MAIN ACTION, never applied,
+    so overdue runs sat unreassigned (00:31: 8 Ravi runs 31-65m) and no lane could take
+    them. Apply up to `limit` oldest overdue reassignments and queue ONE jobcommit with
+    exactly the changed instance files. Returns (results, commit_detail)."""
+    rows = sweep(now=now, apply=False, cwd=cwd)[:max(0, limit)]
+    res = [reassign(iid, now=now, cwd=cwd) for _, iid, _, _ in rows]
+    changed = [os.path.relpath(jobs.inst_path(r["iid"])) for r in res if r.get("action") != "none"]
+    if not changed or not commit or os.environ.get("SZ_MINT_NO_COMMIT"):
+        return res, "no commit"
+    rel = [c[len("plans/"):] if c.startswith("plans/") else c for c in changed]
+    jc = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "context", "jobcommit.py")
+    cid = f"{tag}-{jobs.now().strftime('%H%M%S')}{os.getpid() % 100}"
+    try:
+        r = runner(["python3", jc, cid, f"review deadline reassign {len(rel)} (REVFALLBACK-0034)",
+                    "--author", os.environ.get("SZ_AUTHOR", "ravi"), "--files"] + rel,
+                   cwd=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."),
+                   capture_output=True, text=True, timeout=120)
+        return res, f"{cid} exit {r.returncode}"
+    except Exception as e:
+        return res, f"{cid} raised {e}"
 
 
 def selftest():
@@ -243,12 +278,12 @@ def selftest():
         r = reassign("T-BAD-ravi-R1", now=now, cwd=d)
         fm, _ = jobs.read(jobs.inst_path("T-BAD-ravi-R1"))
         assert r["action"] == "escalated" and fm["lifecycle"] == "IN_REVIEW" \
-            and fm["reassigned_to"] == "fallback-lane" and not fm.get("review"); ok += 1
+            and fm["reassigned_to"] in jobs.FALLBACK_TARGETS and not fm.get("review"); ok += 1
         # 4 expired judgment goes to fallback lane, unstamped
         mk("T-JUDGE-ravi-R1", "PDF-LEGIBILITY", old)
         r = reassign("T-JUDGE-ravi-R1", now=now, cwd=d)
         fm, _ = jobs.read(jobs.inst_path("T-JUDGE-ravi-R1"))
-        assert r["action"] == "reassigned" and fm["reassigned_to"] == "fallback-lane" \
+        assert r["action"] == "reassigned" and fm["reassigned_to"] in jobs.FALLBACK_TARGETS \
             and fm["lifecycle"] == "IN_REVIEW" and not fm.get("review"); ok += 1
         # 5 maker never reviews, even after reassignment
         try:
@@ -259,7 +294,8 @@ def selftest():
         # 6 independent same-side reviewer lane agent stamps the fallback
         jobs.review("T-JUDGE-ravi-R1", "Reviews-agent", "yes", "fallback deep review")
         fm, _ = jobs.read(jobs.inst_path("T-JUDGE-ravi-R1"))
-        assert fm["lifecycle"] == "DONE" and fm["review"]["by"] == "Reviews-agent"; ok += 1
+        assert fm["lifecycle"] == "DONE" and fm["review"]["by"] == "Reviews-agent" \
+            and fm["reviewed_by_fallback"].startswith("reviews after "); ok += 1
         # 7 without reassignment, own-side yes still refused (gate intact)
         mk("T-OWN-ravi-R1", "PDF-LEGIBILITY", fresh)
         try:
@@ -280,9 +316,35 @@ def selftest():
         except SystemExit:
             ok += 1
         jobs.INST = os.path.join(d, "inst")
+        # 10 REVFALLBACK-0034: input-producer lane refused even after reassignment
+        mk("UP-ravi-R1", "PDF-SEGMENT", old)
+        mk("T-DEP-ravi-R1", "PDF-SEG-DRAFT", old)
+        fm, body = jobs.read(jobs.inst_path("UP-ravi-R1")); fm["claimed_by"] = "Execute-2200"
+        jobs.write(jobs.inst_path("UP-ravi-R1"), fm, body)
+        fm, body = jobs.read(jobs.inst_path("T-DEP-ravi-R1")); fm["depends_on_instances"] = ["UP-ravi-R1"]
+        jobs.write(jobs.inst_path("T-DEP-ravi-R1"), fm, body)
+        reassign("T-DEP-ravi-R1", now=now, cwd=d)
+        try:
+            jobs.review("T-DEP-ravi-R1", "Execute-agent", "yes", "producer")
+            raise AssertionError("input producer stamped")
+        except SystemExit:
+            ok += 1
+        # 11 label stays fallback-lane for test and production (deployed pickers read it)
+        mk("T-PROD-ravi-PROD", "PDF-LEGIBILITY", old)
+        fm, body = jobs.read(jobs.inst_path("T-PROD-ravi-PROD")); fm["run_kind"] = "production"
+        jobs.write(jobs.inst_path("T-PROD-ravi-PROD"), fm, body)
+        assert route(fm) == "fallback-lane" and route(dict(fm, run_kind="test")) == "fallback-lane"; ok += 1
+        # 12 apply_due applies oldest overdue, limit binds, commit runner gets exactly changed files
+        mk("T-AD1-ravi-R1", "PDF-LEGIBILITY", old); mk("T-AD2-ravi-R1", "PDF-LEGIBILITY", old)
+        _calls = []
+        class _R: returncode = 0
+        os.environ.pop("SZ_MINT_NO_COMMIT", None)
+        res, det = apply_due(limit=1, now=now, cwd=d, runner=lambda c, **k: _calls.append(c) or _R())
+        assert len(res) == 1 and res[0]["action"] != "none" and len(_calls) == 1 \
+            and _calls[0][-1].endswith(res[0]["iid"] + ".md") and "exit 0" in det; ok += 1
     finally:
         jobs.INST = saved
-    print(f"review_deadline selftest {ok}/9 OK")
+    print(f"review_deadline selftest {ok}/12 OK")
     return 0
 
 
@@ -293,6 +355,11 @@ if __name__ == "__main__":
                                            "..", "..", "..")))
     if "--selftest" in sys.argv:
         sys.exit(selftest())
+    if "--apply-due" in sys.argv:
+        _res, _det = apply_due(limit=int(os.environ.get("SZ_RD_LIMIT", "20")), tag="RDSWEEP")
+        for _r in _res: print(_r)
+        print(f"commit: {_det}")
+        sys.exit(0)
     if len(sys.argv) > 2 and sys.argv[1] == "reassign":
         print(reassign(sys.argv[2]))
     else:
