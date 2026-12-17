@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "RD-TestB-23174414",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U12S4-ravi-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 1 (REVFALLBACK-0034)",
+  "enqueued_at": 1797549464.674186
+ },
+ {
+  "job_id": "TLDR-1813b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1813-resp.md",
+   "hq/lane_wakeup/Context/20261217-1813-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1813 resp + RESPOND R13 DONE fallback",
+  "enqueued_at": 1797549466.1834693
+ },
+ {
+  "job_id": "SWEEP-1818",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2024.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

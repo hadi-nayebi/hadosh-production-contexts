@@ -3412,3 +3412,10 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T23:14:22Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T23:14:22Z"}
 {"ev": "add", "id": "A-506", "job": "sz-ctx-lane-tldr", "kind": "NOEMA", "resp": "allocation", "what": "Kill-scan undecided PDF-SEG-CONTEXT-U13S8-noema-REG8 past kill_at 2026-12-17T23:13:59Z: noema side kills its own (r-1294), still undecided at Context 1813 pick", "evidence": "Context 1813 lane_wake kill-scan undecided PDF-SEG-CONTEXT-U13S8-noema-REG8 side=noema scanner side=ravi past kill_at 2026-12-17T23:13:59+00:00", "concept": "C110", "ts": "2026-12-17T23:15:34Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T23:17:20Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T23:17:20Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T23:17:54Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-17T23:17:55Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T23:18:04Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T23:18:07Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T23:18:07Z"}
