@@ -1,0 +1,99 @@
+[
+ {
+  "job_id": "ENG-critique-18122721",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL2.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-PANEL-IMAGE-U4S1P4-noema-CAL2",
+  "enqueued_at": 1797549148.3673203
+ },
+ {
+  "job_id": "ENG-review-claim-23124549",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U6-noema-R21.md"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review-claim: PDF-LEGIBILITY-U6-noema-R21",
+  "enqueued_at": 1797549166.5149868
+ },
+ {
+  "job_id": "ENG-review-23124651",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U6-noema-R21.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U6-noema-R21",
+  "enqueued_at": 1797549167.5644798
+ },
+ {
+  "job_id": "RD-TestB-23124845",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R12.md",
+   "job_instances/OPS-LANE-RESPOND-ravi-R13.md",
+   "job_instances/PDF-SEG-IMAGE-U10S4-ravi-REG5.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 3 (REVFALLBACK-0034)",
+  "enqueued_at": 1797549168.5875297
+ },
+ {
+  "job_id": "XREV1804",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-LEGIBILITY.review.v16.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "cross-review PDF-LEGIBILITY-U6-noema-R21 yes + type review lock takeover sprint1804",
+  "enqueued_at": 1797549173.1149397
+ },
+ {
+  "job_id": "SWEEP-1813",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261217-1810__testb__1810.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

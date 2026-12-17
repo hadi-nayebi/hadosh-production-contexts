@@ -238,6 +238,12 @@ critique:
   verdict: flagged
   note: 'W9 pass1 flagged C3-by-design: calibration chain inputs are side-specific (own SEG-CONTEXT/SEG-DRAFT CAL), anchor objective thresholds identical; current version, sources pinned where producer DONE, ravi panels HELD until ravi draft CAL2 DONE then repin'
   side: ravi
+- pass: 2
+  by: Production
+  at: '2026-12-17T23:12:27+00:00'
+  verdict: flagged
+  note: 'Production 1809 pass2: audit PENDING p1 C3 pair ravi-CAL2 pins different inputs input_sha 1f52aa7d vs fb704e5a; noema v11 current, 7/7 source pins match blob, draft noema-CAL DONE; ravi pair HELD on PDF-SEG-DRAFT-U4S1-ravi-CAL2 PENDING (its draft/brief/prompt unpinned/absent in sources) so pair cannot run same-input together; calibration objective says same chain kind paired evidence, audit C3 has no calibration exception - resolve design or remint same-input before claimable'
+  side: ravi
 minted_by: noema
 history:
 - 2026-12-17T21:37:58+00:00 PLANNED->PENDING minted
