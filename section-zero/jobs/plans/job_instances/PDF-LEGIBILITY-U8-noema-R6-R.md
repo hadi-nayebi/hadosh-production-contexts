@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-noema-R6-R
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY test round 6 unit-08 at v16, noema side: first legibility judgment ever of the assembled unit-08 PDF (PDF-ASSEMBLE-U8-ravi-R5 unit-08.pdf, real owed U6-U14 production input, never
   judged at any version); objective: first assembled-PDF run of the v16 V43 pdf_lettering_min_cap_px pin (min_caption_px 9 raw, page width normalised to 1080 in check, source STANDARDS.draft.json V43 floor
@@ -223,7 +223,7 @@ banned_fonts:
 - Arial
 - LiberationSans
 input_sha: 6584d91c81b741ef36efa5cf91a015ac31abb2de
-claimed_head: 07031905ef1d04c75f1dabb61f2cc6471a9a4fea
+claimed_head: 4987afd7e00e95aef572b8bbc0cb652b5b79842f
 reassigned_from: ravi-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T05:04:01+00:00, age 67m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
@@ -243,9 +243,13 @@ attempt_history:
 history:
 - 2026-12-17T06:50:29+00:00 PLANNED->PENDING redo of PDF-LEGIBILITY-U8-noema-R6
 - 2026-12-17T06:50:45+00:00 PENDING->CLAIMABLE inputs ready
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+- 2026-12-17T07:21:46+00:00 CLAIMABLE->CLAIMED by Forward-0212
+claimed_by: Forward-0212
+claimed_at: '2026-12-17T07:21:46+00:00'
+kill_at: '2026-12-17T07:41:46+00:00'
+skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
+skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
