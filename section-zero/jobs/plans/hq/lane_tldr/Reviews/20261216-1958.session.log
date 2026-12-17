@@ -1,0 +1,49 @@
+session_id: reviews-1958-worker-52df2882-fc21-420b-aafe-33b72ac444cc
+RUN sync head 4c275dba6c6f5275020fcfa591ceb6017966c497 fetch23 exit0 syncset-ok
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema Reviews=reviewer exit0
+RUN read previous 20261216-1948 TLDR+resp present exit0 DECIDE no missing-resp block
+DECIDE untagged --claim known picker fault 1948 claims builder PDF-PANEL-IMAGE side_chats reviewer; contract pick only reviewer, probe without claim then tags-review claim
+kill-scan undecided PDF-FRESH-CHECK-U9-ravi-R3: side=ravi scanner side=none past kill_at 2026-12-17T00:41:48+00:00 — owner side kills its own (r-1294)
+[lane Reviews] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+SKIPPED PDF-FRESH-CHECK-U12-ravi-R4: side ravi != noema
+SKIPPED ASSET-ADOPT-U6T-ravi-R5: side ravi != noema: review fallback is own-side only
+SKIPPED PDF-PANEL-IMAGE-u4p2-P1-ravi-R1: side ravi != noema: review fallback is own-side only
+SKIPPED PDF-PANEL-IMAGE-u4p2-P2-ravi-R1: side ravi != noema: review fallback is own-side only
+SKIPPED PDF-PANEL-IMAGE-u4p2-P3-ravi-R1: side ravi != noema: review fallback is own-side only
+SKIPPED PDF-PANEL-IMAGE-u4p2-P4-ravi-R1: side ravi != noema: review fallback is own-side only
+SKIPPED PDF-PANEL-IMAGE-u5p6-P3-ravi-R2: side ravi != noema: review fallback is own-side only
+SKIPPED PDF-PANEL-IMAGE-u5p7-P4-ravi-R2: side ravi != noema: review fallback is own-side only
+CANDIDATE PDF-PANEL-IMAGE-u5p6-P3-noema-R2 (PDF-PANEL-IMAGE, prio 2) · TYPE HISTORY
+CANDIDATE PDF-PANEL-IMAGE-u5p7-P4-noema-R2 (PDF-PANEL-IMAGE, prio 2) · TYPE HISTORY
+CANDIDATE ASSET-ADOPT-U6T-noema-R5 (ASSET-ADOPT, prio 1) · TYPE HISTORY
+CANDIDATE PDF-PANEL-IMAGE-u4p2-P1-noema-R1 (PDF-PANEL-IMAGE, prio 1) · TYPE HISTORY
+CANDIDATE PDF-PANEL-IMAGE-u4p2-P2-noema-R1 (PDF-PANEL-IMAGE, prio 1) · TYPE HISTORY
+NEXT PDF-PANEL-IMAGE-u5p6-P3-noema-R2 (PDF-PANEL-IMAGE, 7m)
+RUN lane_wake untagged --top5 no-claim exit:0
+kill-scan undecided PDF-FRESH-CHECK-U9-ravi-R3: side=ravi scanner side=none past kill_at 2026-12-17T00:41:48+00:00 — owner side kills its own (r-1294)
+[lane Reviews] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+SKIPPED PDF-FRESH-CHECK-U12-ravi-R4: side ravi != noema
+INJECTED: review(PDF-FRESH-CHECK-U9-noema-R3) · type(PDF-FRESH-CHECK@v11)
+REVIEW PDF-FRESH-CHECK-U9-noema-R3 (PDF-FRESH-CHECK@v11, maker Reviews-1858) — no claimable own-side build work; review fallback (A-29), do NOT claim or rebuild it.
+objective: PDF-FRESH-CHECK v11 round 3 unit-09 (new input; R1 unit-08, R2 unit-10): independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf (sha256 80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e) cold against transcript/visual/structure standards and the locked transcript; blind, non-maker; both sides run this same input (noema copy-mint at claim); mint-ahead fill enqueued 2026-12-16 (noema-reviewer FRESH-CHECK 0/2)
+deliverables: ['plans/job_instances/PDF-FRESH-CHECK-U9-noema-R3.md', 'plans/job_instances/PDF-FRESH-CHECK-U9-noema-R3/fresh_check_80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e.md', 'plans/job_instances/PDF-FRESH-CHECK-U9-noema-R3/fresh_status_80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e.json', 'plans/hq/inbox_noema/PDF-FRESH-CHECK-U9-noema-R3-submit.md']
+Review the deliverables against the type's steps and the pinned input, rerun its deliverable checks, then stamp: python3 plans/core/jobs/jobs.py review PDF-FRESH-CHECK-U9-noema-R3 --by Reviews-agent --verdict yes|no --evidence "<what you checked>"
+RUN lane_wake --tags review --claim exit:0
+DECIDE tags-review picker offered own-maker SUBMITTED PDF-FRESH-CHECK-U9-noema-R3 maker Reviews-1858; refused own-production review, no stamp
+SKIP builder candidates u5p6/u5p7 role builder
+DECIDE substantive sample oldest non-own SUBMITTED ASSET-PLAN-U1-noema-R16-R maker Execute-1813 for responding agent decision
+REFUSED job file is not in a git repo and SZ_GIT_ROOT is unset; claimed_head cannot be verified (set SZ_GIT_ROOT to the sibling clone, r-1078)
+RUN ASSET-PLAN deliverable1 plan_check exit:3
+OK note names ASSET-PLAN-U1-noema-R16 with 2 keys
+RUN ASSET-PLAN deliverable2 hq_note exit:0
+claim1 unit/shas unit-01 3900601ba7b6d3c8 eb9689f4e89f0b8b 48a8f60b939b6724 match instance fills unit-01/3900601ba7b6d3c8/eb9689f4e89f0b8b/48a8f60b939b6724: True
+claim2 assets rows 39 note rows 39 unique ids 39
+claim3 panels_walked 64 empty 48 16x4=64
+claim4 non-slug roles []
+claim5 producers {'IMG-GENERATE': 8, 'MG-LABEL': 7, 'MG-ELEMENT': 20, 'MG-EFFECT': 3, 'AUD-MUSIC-FIND': 1}
+producers missing as type file []
+media Counter({'motion': 30, 'image': 8, 'audio': 1})
+RUN sample5 ASSET-PLAN exit:0
+RUN OPS-LANE-TLDR v11 deliverable1 check exit:0
+BLOCKED plan_check SZ_GIT_ROOT no clone (sampled instance)
+RUN commit TLDR+session log via gh helper force=False stale-head retry, readback byte-identical
