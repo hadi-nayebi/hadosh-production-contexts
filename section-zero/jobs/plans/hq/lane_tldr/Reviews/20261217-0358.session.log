@@ -1,0 +1,14 @@
+session_id: reviews-0358-77b290a7
+RUN sync.py diff-first fetch 49/447 fetch_gate exit 0 head a864712f4821c1b482035e98ac545918ec45b8c7 syncset all sha-ok
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous 20261217-0348.md + 0348-resp.md exit 0
+RUN SZ_HEAD_SHA=a864712f lane_wake.py --lane Reviews --worker Reviews-0358 --side noema --claim exit 0 REVIEW fallback PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 unlocked 3 resp-debt debt=4 oldest 20261216-2018
+DECIDE picked none shape: no CLAIMABLE side:noema reviewer picked, fallback review no claim worker never stamps
+RUN fetch_review.py 6 png blobs exit 0
+RUN 5 deliverable checks verbatim exit 0/0/0/0/0 comp 0.735 seam 0.378 inset 0.486 halo 0.0303
+RUN sha256sum plate/image/ref exit 0 7aa249f8 a83ee457 a4b9c695 sample 5/5
+DECIDE visual composition kept text legible no forbidden traits verdict yes recommended
+RUN unlocked diff vs remote blobs exit 0 unlock-only 3 instances
+SKIP minting side:ravi build own-production review stamping
+RUN WAKEUP deliverable check exit 0 (recorded in checks.out)
+DECIDE commit WAKEUP+log+3 unlocked via gh_batch force=False readback byte-identical
