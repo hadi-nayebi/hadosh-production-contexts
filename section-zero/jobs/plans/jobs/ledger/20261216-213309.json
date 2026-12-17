@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "MAIN-2108c",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "close A-72 A-73 A-74",
+  "enqueued_at": 1797474722.5025795
+ },
+ {
+  "job_id": "TLDR-B2131",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2131.md",
+   "hq/lane_tldr/TestB/20261216-2131.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 2131 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2131 picked none exit4",
+  "enqueued_at": 1797474761.2009993
+ }
+]

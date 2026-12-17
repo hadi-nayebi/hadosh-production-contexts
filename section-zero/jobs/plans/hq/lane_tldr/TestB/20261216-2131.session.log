@@ -1,0 +1,14 @@
+session_id: worker-TestB-2131-e6c77a60
+21:31:31 step 1 RUN git fetch repo muse/sz-jobs; read prev 2122 TLDR+resp; read OPS-LANE-TLDR v11
+21:31:33 step 1 EXIT 0 fresh head fetched; 2122 resp present
+21:31:37 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+21:31:43 step 2 EXIT 0 11 open asks (10 REPEATED), lens truth
+21:31:43 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2131 --side ravi --claim
+21:32:15 step 3 EXIT 4 NONE claimable, 6 own-side SKIPPED, no cross-review fallback
+21:32:15 step 4 RUN grep lifecycle of 6 SKIPPED instances
+21:32:35 step 4 EXIT 0 4/6 SKIPPED are IN_REVIEW mislabeled SUBMITTED (A-70)
+21:32:35 DECIDE picked none exit4, no new ask (A-37/A-70 already open, never reword repeated)
+21:32:35 step 5 RUN write TLDR 20261216-2131.md + OPS-LANE-TLDR v11 deliverable1 check
+21:32:40 step 5 EXIT 0 TLDR written, deliverable1 check exit 0
+21:32:40 step 6 RUN python3 plans/context/jobcommit.py TLDR-B2131 "TestB 2131 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-2131.md plans/hq/lane_tldr/TestB/20261216-2131.session.log plans/hq/asks.jsonl --author ravi
+21:32:50 step 6 EXIT 0 QUEUED TLDR-B2131 depth 2; fixing session RUN count 5->6 in TLDR and requeueing same id
