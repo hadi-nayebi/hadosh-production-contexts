@@ -1,0 +1,142 @@
+[
+ {
+  "job_id": "TLDR-1715",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1715.session.log",
+   "hq/lane_wakeup/TestB/20261217-1714-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1715 PDF-LEGIBILITY-U10-ravi-R22 SUBMITTED 22/22 pass"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1714 accept",
+  "enqueued_at": 1797546097.4817595
+ },
+ {
+  "job_id": "TLDR-1718d",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2016.lock",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1718 note r-2016 + asks + hourly",
+  "enqueued_at": 1797546118.2941022
+ },
+ {
+  "job_id": "TLDR-P1716",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-1716.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1716 wakeup PDF-PANEL-IMAGE-U13S6P13-ravi-REG6 sealed SUBMITTED checks 5/5",
+  "enqueued_at": 1797546144.3562145
+ },
+ {
+  "job_id": "TLDR-1715b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1715-resp.session.log",
+   "hq/lane_wakeup/Context/20261217-1715.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1715 resp + LEGIBILITY U10 R22 IN_REVIEW",
+  "enqueued_at": 1797546207.3787937
+ },
+ {
+  "job_id": "MINTPDF2-1724",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U12-noema-R24.md",
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R24.md",
+   "job_instances/PDF-FRESH-CHECK-U13-noema-R25.md",
+   "job_instances/PDF-FRESH-CHECK-U13-ravi-R25.md",
+   "job_instances/PDF-FRESH-CHECK-U14-noema-R26.md",
+   "job_instances/PDF-FRESH-CHECK-U14-ravi-R26.md",
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R23.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R23.md",
+   "job_instances/PDF-FRESH-CHECK-U9-noema-R27.md",
+   "job_instances/PDF-FRESH-CHECK-U9-ravi-R27.md",
+   "job_instances/PDF-LEGIBILITY-U12-noema-R25.md",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R25.md",
+   "job_instances/PDF-LEGIBILITY-U13-noema-R26.md",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R26.md",
+   "job_instances/PDF-LEGIBILITY-U14-noema-R27.md",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R27.md",
+   "job_instances/PDF-LEGIBILITY-U8-noema-R24.md",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R24.md",
+   "job_instances/PDF-LEGIBILITY-U9-noema-R28.md",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R28.md"
+  ],
+  "deletes": [],
+  "lines_added": 4634,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint-pdf2: blind pairs for U8/U9/U12/U13/U14 on DONE ASSEMBLE REG6 v15 PDFs (FRESH-CHECK R23/R27/R24/R25/R26 v12 + LEGIBILITY R24/R28/R25/R26/R27 v16), both sides, pass1 critique ravi, pass2 owed noema",
+  "enqueued_at": 1797546267.12871
+ },
+ {
+  "job_id": "TLDR-B1722",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1722.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1722 PDF-FRESH-CHECK-U11-ravi-R22 done 0.645",
+  "enqueued_at": 1797546554.5054836
+ },
+ {
+  "job_id": "SWEEP-1736",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1730-resp.md",
+   "hq/team_ravi/testb-20261217-1734__testb__1734.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

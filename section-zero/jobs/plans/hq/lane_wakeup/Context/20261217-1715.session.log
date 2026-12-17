@@ -1,0 +1,23 @@
+session_id: 6054ae16-5f48-4308-b937-1057dcd26e57
+17:16:27 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+17:16:36 step 1 EXIT 0 fetch da49844a1e17 asks seen/open ok lens truth
+17:16:36 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1715 --side ravi --claim
+17:17:06 step 2 EXIT 0 CLAIMED PDF-LEGIBILITY-U10-ravi-R22 kill 22:36:47Z
+17:17:43 step 3 RUN read history 6 files + instance fills
+17:18:07 step 3 EXIT 0 history read; anchor null-fail + binary-sync noted, lettered-only panels here
+17:18:07 step 4 RUN sha256/pdffonts/pdfinfo + prior U10 checklist shape
+17:18:20 step 4 EXIT 0 sha matches pin, sole font PatrickHand-Regular, 8pp A4 595.44pt
+17:18:20 step 5 RUN pdftoppm 400px renders + Tf operator sizes
+17:19:20 step 5 EXIT 0 renders 8x400 Tf 12x55/13x34/22x1 min12pt caption_px 8.06 norm 21.77
+17:19:20 DECIDE all 22 pass V43: PatrickHand not banned, dark on white below panels viewed render-6/7 P19/P20/P23, objective balloon-over-plate aspect does not match assembled layout = mint finding
+17:19:34 step 6 RUN write checklist.json + submit.md
+17:19:46 step 6 EXIT 0 checklist 22 panels + submit fail_count 0
+17:19:46 step 7 RUN jobs.py run-checks PDF-LEGIBILITY-U10-ravi-R22
+17:20:02 step 7 EXIT 0 checks 6/6 green
+17:20:02 step 8 RUN jobs.py seal PDF-LEGIBILITY-U10-ravi-R22
+17:20:39 step 8 EXIT 0 SUBMITTED own 3.3 ENG-seal-17200617 queued
+17:20:39 step 9 RUN asks.py add objective aspect mismatch
+17:21:33 step 9 EXIT 0 ask A-476 added
+17:21:33 step 10 RUN write TLDR 20261217-1715.md
+17:21:33 step 10 EXIT 0 TLDR written
+17:21:33 step 11 RUN jobcommit TLDR-1715
