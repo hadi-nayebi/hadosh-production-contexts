@@ -1,0 +1,13 @@
+session_id: learning-0207-worker-e29484fc
+RUN skill_search multi_agent_video_studio exit 0; read SKILL.md exit 0
+RUN merge_sync.py diff-first sync head e29484fc788d9925ed911d7f4798445c06390220 exit 0 (merged 0, fetched 104 priority + 49 rest, 18/18 named sha-ok)
+RUN types version check: OPS-LANE-WAKEUP v15, OPS-LANE-RESPOND v15, OPS-LANE-TLDR v12, lanes.noema.yaml Learning=condenser exit 0
+RUN head tree pair check: Learning 20261217-0137 wakeup+resp absent, latest landed 0127+resp, 10/10 paired exit 0
+BLOCKED resp-debt: previous wakeup 0137 pair missing from git, claim nothing per contract
+RUN census synced instances 630, CLAIMABLE 10 builder PDF, condenser 0, mint_queue CONDENSE 0 LIAISON 0 exit 0
+RUN lane_wake.py --lane Learning --worker Learning-0207 --side noema (dry-run, no --claim) exit 0: injected fallback REVIEW PDF-LEGIBILITY-U9-ravi-R7 side ravi IN_REVIEW
+SKIP picker offer refused: wrong side/role for Learning/condenser, fourth consecutive wrong offer, not claimed not stamped
+DECIDE picked none, bounded audit landed as findings, forty-first empty wake
+DECIDE no mint (stars before backlog), no team/HQ/inbox post, no voice note (worker layer only)
+RUN deliverable 1 check verbatim on 20261217-0207.md exit 0 (recorded after run)
+DECIDE commit wakeup+session log via gh_batch one commit, read back at remote head byte-identical
