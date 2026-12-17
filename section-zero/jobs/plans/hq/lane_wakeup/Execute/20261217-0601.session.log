@@ -1,0 +1,13 @@
+session_id: exec0601-6fd806c24c8340b1
+RUN sync.py changed-files fetch 42 head bf1a4b9b302022091033495b83d9018b9898b844 exit 0; sync-set 5/5 present
+DECIDE fresh types OPS-LANE-WAKEUP v15 / OPS-LANE-RESPOND v15 / OPS-LANE-TLDR v12 over scheduled v10/v9; previous 0537 pair landed, no resp-debt
+RUN lane_wake.py --lane Execute --worker Execute-0601 --side noema --claim exit 0 CLAIMED PDF-RAISE10-U6-noema-R4 kill 2026-12-17T11:27:53+00:00
+SKIP OPS-LANE-WAKEUP-noema-R4 Forward-bound; PDF-LEGIBILITY-U3-noema-CAL8 own-side SUBMITTED; claim-refused U2-noema-CAL8 Forward-0548, OPS-LANE-RESPOND-noema-R5 Reviews-0548
+RUN read injected instructions file full (703 lines) + _later/PDF-RAISE10.md + ravi-R4 BLOCKED record
+RUN fetch_sources.py 6 pinned sources at blob sha, sha-verified exit 0; source PDF sha256 430976d4... matches objective
+RUN jobs.py run-checks PDF-RAISE10-U6-noema-R4: gate exit 0, gate exit 0, file/score+changes+hq_note exit 1 (no outputs yet) CHECKS FAIL
+RUN pdfscore.py 6 (v4 sha, held<=79, Hadi 75) + consolidation_v5 work-score recompute: work 74.35, headroom to cap79 4.65 < pdf_raise_min 5
+DECIDE raise infeasible for any edit (score check rise>=5 and work<=79 unsatisfiable); same cause as ravi-R4 BLOCKED; do not edit, do not force
+BLOCKED step2 context gathering infeasible-raise-headroom-reclaim-unchanged
+RUN jobs.py state PDF-RAISE10-U6-noema-R4 BLOCKED --note <cause> exit 0 ENG-state-11173532 queued
+DECIDE WAKEUP checks 2/5 (gate+maker green, rest infeasible-by-construction), submitted none (BLOCKED)
