@@ -1,0 +1,12 @@
+session_id: learning-0937-worker-1a42aecc
+RUN sync.py diff-first fetch 46 head 1a42aecc7e1436cf93ed0144453b318534316737 exit 0; named sync-set sha-ok, TRANSCRIPT_LOCKED 12/12, job_instances_top 731/731, learning_tldr 246/246, deferred 1233 named
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v15 + lanes.noema.yaml (Learning=condenser) exit 0
+RUN read previous Learning 20261217-0927.md (no resp yet, debt 1) + 0917-resp.md exit 0
+DECIDE resp-debt 1 is escalation-only per v12, not a pick block; proceed to picker
+RUN SZ_HEAD_SHA=1a42aecc7e1436cf93ed0144453b318534316737 lane_wake.py --lane Learning --worker Learning-0937 --side noema --claim exit 0; killed none, unlocked 1 ravi, MINT-ON-EMPTY none condenser, fallback review injected
+DECIDE picked none: claimable census 1 (PDF-SEG-IMAGE-U7S4-ravi-REG3 ravi builder), condenser instances 0 ever; never mint, never pick side:ravi
+RUN census script instances_top 731 claimable 1 today TLDR 30 resp 29 unresponded [20261217-0927.md] exit 0
+RUN jobs.py run-checks PDF-LEGIBILITY-U3-noema-CAL8 exit 0 CHECKS GREEN 6/6; instance IN_REVIEW side noema v16 reassigned_to fallback-lane side-review Forward-agent yes
+BLOCKED fallback gate unlanded recurrence 6: injection replays frozen 181m age on decided IN_REVIEW object
+SKIP duplicate stamp of PDF-LEGIBILITY-U3-noema-CAL8 (worker does not stamp; already side-reviewed)
+DECIDE bounded audit unit landed in findings: 7/7 last-hour Learning wakes picked none, gate-or-parked routing in actions
