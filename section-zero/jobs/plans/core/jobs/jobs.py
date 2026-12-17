@@ -161,7 +161,7 @@ def bucket(m):
         if m <= b: return b
     raise SystemExit(f"estimate {m} min > 60: split the type first")
 
-def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudication=False, via_review=False, via_claim=False, via_seal=False):
+def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudication=False, via_review=False, via_claim=False, via_seal=False, via_readiness=False):
     old = fm.get("lifecycle") or "PLANNED"
     # queueR222: BLOCKED->CLAIMABLE only through reactivate --change, never plain state
     # GAPS-0336 C193: KILLED->SUBMITTED only through unkill (seal evidence gated), never plain state
@@ -199,6 +199,14 @@ def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudicat
     # convention only; planted plain moves both ALLOWED. Only claim()
     # (via_claim), seal()/kill-scan seal-evidence (via_seal) and unkill()
     # may land them.
+    # watchdog1218 answering r-1848 (via_readiness, agreed n-2558/n-2563):
+    # CLAIMABLE release is a readiness hand-off, never plain state -- a plain
+    # PENDING/HELD/PLANNED->CLAIMABLE move skips critique_ok/deps/held_on
+    # evaluation entirely (planted plain move ALLOWED on pristine code).
+    # Only readiness() (via_readiness, stamps "inputs ready" history) and
+    # reactivate() (via_reactivate, attempts-gated) may land CLAIMABLE.
+    if new == "CLAIMABLE" and old in ("PLANNED", "PENDING", "HELD") and not via_readiness:
+        raise SystemExit(f"{fm.get('instance_id')}: CLAIMABLE is a readiness hand-off — run readiness so critique/deps/held_on are evaluated and the inputs-ready history mark lands")
     if new == "CLAIMED" and not via_claim:
         raise SystemExit(f"{fm.get('instance_id')}: CLAIMED is a claim hand-off — use claim --by <Lane>-HHMM so claimed_by/claimed_at/kill_at/skill pin land on the instance")
     if new == "SUBMITTED" and not (via_seal or via_unkill):
@@ -1252,7 +1260,7 @@ def readiness(root="."):
             # MINTCRIT gate (Hadi 01:30): inputs ready but <2 critique passes -> stays PENDING/HELD;
             # lane_wake offers it as a CRITIQUE job to an idle non-minting lane (Hadi 01:31).
             continue
-        fm["held_on"] = ""; move(fm, "CLAIMABLE", "inputs ready"); write(p, fm, body); out.append(fm["instance_id"])
+        fm["held_on"] = ""; move(fm, "CLAIMABLE", "inputs ready", via_readiness=True); write(p, fm, body); out.append(fm["instance_id"])
     return out
 
 def critique_gate_ok(fm):
@@ -2335,6 +2343,13 @@ def selftest():
         ok += expect_fail(move, _cr, _new, "by w1 / output x")                           # noted plain hand-off still refused: no stamps/gates
         assert _cr["lifecycle"] == _old and _cr["history"] == []; ok += 1               # refusal mutates nothing
         move(_cr, _new, "engine", **_kw); assert _cr["lifecycle"] == _new; ok += 1       # engine path succeeds
+    # watchdog1218 via_readiness: plain CLAIMABLE release refused, engine ok
+    for _old in ("PENDING", "HELD"):
+        _rr = {"instance_id": "READYMARK", "lifecycle": _old, "history": []}
+        ok += expect_fail(move, _rr, "CLAIMABLE")                                       # plain release refused
+        ok += expect_fail(move, _rr, "CLAIMABLE", "inputs ready")                       # noted plain still refused: no evaluation ran
+        assert _rr["lifecycle"] == _old and _rr["history"] == []; ok += 1               # refusal mutates nothing
+        move(_rr, "CLAIMABLE", "inputs ready", via_readiness=True); assert _rr["lifecycle"] == "CLAIMABLE"; ok += 1
     ok += expect_fail(reactivate, "C", "")                                                   # no unchanged re-run
     reactivate("C", "split into two beats"); claim("C", "w1"); kill_scan(iso(now() + dt.timedelta(minutes=21)))
     ok += expect_fail(reactivate, "C", "estimate raised")                                     # killed twice -> escalated

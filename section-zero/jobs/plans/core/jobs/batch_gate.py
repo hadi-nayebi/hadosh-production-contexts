@@ -308,6 +308,18 @@ def lifecycle_errs(paths, existing, contents, existing_contents=None):
             m = re.search(r"(?m)^" + name + r":\s*(.+?)\s*$", _fm(_new))
             v = m.group(1).strip("'\"") if m else ""
             return v if v and v not in ("''", '""', "[]", "{}") else ""
+        # watchdog1233 via_readiness parity (r-1848, n-2563 shape; engine +
+        # gh_batch halves prepared watchdog1218 never landed, landed here):
+        # plain CLAIMABLE release skips critique/deps evaluation; readiness()
+        # stamps a NEW history entry "<old>->CLAIMABLE inputs ready" --
+        # require that mark (not present in old content) or an explicit
+        # via_readiness stamp field. Reactivate states above keep their
+        # attempts-increment gate.
+        if nlc == "CLAIMABLE" and olc in ("PLANNED", "PENDING", "HELD"):
+            _hist_new = [ln.strip() for ln in _new.splitlines() if "->CLAIMABLE inputs ready" in ln]
+            _hist_old = {ln.strip() for ln in (old or "").splitlines()}
+            if not _fld("via_readiness") and not [ln for ln in _hist_new if ln not in _hist_old]:
+                errs.append(f"lifecycle {olc}->CLAIMABLE without readiness mark (plain-state release bypass, r-1848): {p}"); continue
         if nlc in ("CLAIMED", "RUNNING") and olc in ("PLANNED", "PENDING", "HELD", "CLAIMABLE"):
             _miss = [k for k in ("claimed_by", "claimed_at", "kill_at") if not _fld(k)]
             if _miss:
@@ -1228,6 +1240,13 @@ def selftest():
     assert validate([inst], {inst}, {inst: LC("DONE",0)}, {inst: LC("CLAIMABLE",0)}); ok += 1            # maker self-DONE refused
     assert validate([inst], {inst}, {inst: LC("REJECTED",0)}, {inst: LC("CLAIMED",0)}); ok += 1          # maker self-REJECT refused
     assert validate([inst], {inst}, {inst: LC("CLAIMABLE",1)}, {inst: LC("SUBMITTED",0)}); ok += 1       # submitted->claimable no path refused
+    # watchdog1233 via_readiness plants (r-1848): plain release refused, mark ok, stale mark refused
+    def RH(lc, entries): return "---\nlifecycle: " + lc + "\nattempts: 0\nhistory:\n" + "".join("- " + e + "\n" for e in entries) + "---\n"
+    _rd = "2026-12-17T17:40:00+00:00 PENDING->CLAIMABLE inputs ready"
+    assert validate([inst], {inst}, {inst: LC("CLAIMABLE",0)}, {inst: LC("PENDING",0)}); ok += 1        # plain PENDING release refused
+    assert validate([inst], {inst}, {inst: LC("CLAIMABLE",0)}, {inst: LC("HELD",0)}); ok += 1           # plain HELD release refused
+    assert validate([inst], {inst}, {inst: RH("CLAIMABLE", [_rd])}, {inst: LC("PENDING",0)}) == []; ok += 1  # honest readiness mark ok
+    assert validate([inst], {inst}, {inst: RH("CLAIMABLE", [_rd])}, {inst: RH("PENDING", [_rd])}); ok += 1   # stale copied mark refused
     # watchdog1048 result-freshness plants (r-1045)
     inst = "section-zero/jobs/plans/job_instances/X-U1-noema-PROD.md"
     sub = "section-zero/jobs/plans/hq/inbox_noema/X-U1-noema-PROD-submit.md"
