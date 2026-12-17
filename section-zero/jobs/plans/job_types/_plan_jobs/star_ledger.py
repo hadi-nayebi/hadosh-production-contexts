@@ -329,15 +329,15 @@ def parse_attempt(fm):
         'minted': minted, 'claimed': ts(fm.get('claimed_at')), 'done': done,
         'claimed_by': str(fm.get('claimed_by') or ''), 'skill_sha': str(fm.get('skill_sha') or ''),
         'reviews': reviews, 'history_reviews': history_reviews,
-        # D59 deadline drain (r-1376 ask 1, queueR329 view): a review
-        # reassigned after the 30m deadline (check-review file-op or
-        # same-side fallback judgment) drains lifecycle, census-visible
-        # here, but never counts toward a star -- check-review counts
-        # only after planted-bad guard per lane x class (D57), judgment
-        # star stays other-side only. review_ok refuses both by-vocab.
+        # D59 deadline drain (r-1376/r-1382, n-2354/n-2356 split):
+        # deterministic check-review counts toward a star only with the
+        # recorded guards (check_review_ok + pair guards in rounds_for);
+        # judgment fallback drains lifecycle, star stays other-side.
         'deadline_drain': (
             {'from': str(fm.get('reassigned_from')), 'to': str(fm.get('reassigned_to') or ''),
-             'reason': str(fm.get('reassign_reason') or '')}
+             'reason': str(fm.get('reassign_reason') or ''),
+             'at': str(fm.get('reassigned_at') or ''),
+             'evidence': [str(x) for x in (fm.get('reassign_check_evidence') or [])]}
             if fm.get('reassigned_from') else None),
         # MAIN-1950r: the side chat's own review (side_review.py stamp) — shown, never a star:
         # only an other-side review in `reviews` (review_ok) closes a round.
@@ -368,10 +368,37 @@ def confirmation_round(r):
             and bool(x.get('skill_sha')) and x.get('skill_sha') == y.get('skill_sha'))
 REVIEW_BY = re.compile(r'^(ravi|noema)(-[a-z0-9]+)*$')
 REVIEW_VERDICTS = ('yes', 'no', 'pass', 'fail')
-def review_ok(a):
-    # A-76 by-vocabulary (r-1332): stamp `by` must name a lead or lead
-    # stream ('ravi', 'ravi-tldr2156') of the other side and verdict must
-    # be in yes/no/pass/fail; anything else is not a countable stamp.
+# D59 closed deterministic set, mirror of review_deadline.DETERMINISTIC
+# (core/jobs/review_deadline.py). Unknown/judgment types never count a
+# check-review stamp: sampled verdicts are not complete proofs.
+DETERMINISTIC_TYPES = {
+    'PDF-SEGMENT', 'PDF-SEG-CONTEXT', 'PDF-ASSEMBLE',
+    'ASSET-ADOPT', 'ASSET-PLAN', 'ASSET-REGISTRY',
+}
+def check_review_ok(a):
+    """D59: a by=check-review stamp counts only when every guard is
+    recorded on the instance: deterministic type, reassignment from the
+    named other-side cross-review to check-review, and check evidence
+    with at least one check rerun exit 0, no nonzero exit, no skipped
+    (env-dependent) check -- a skip is not a complete proof. Pair
+    guards (both lane-claimed, equal non-empty skill_sha) bind in
+    rounds_for, where the pair exists."""
+    d = a.get('deadline_drain') or {}
+    other = 'noema' if a['side'] == 'ravi' else 'ravi'
+    if a.get('type') not in DETERMINISTIC_TYPES:
+        return False
+    if d.get('from') != f'{other}-cross-review' or d.get('to') != 'check-review':
+        return False
+    ev = d.get('evidence') or []
+    checks = [x for x in ev if x.startswith('check ')]
+    if not checks or any(x.startswith('skip ') for x in ev):
+        return False
+    if not all(re.search(r' exit 0$', x) for x in checks):
+        return False
+    return any(r['by'].lower().strip() == 'check-review'
+               and r['verdict'].lower().strip() in ('yes', 'pass')
+               for r in a['reviews'])
+def other_side_ok(a):
     other = 'noema' if a['side'] == 'ravi' else 'ravi'
     def valid(r):
         by = r['by'].lower().strip()
@@ -379,6 +406,11 @@ def review_ok(a):
                 and r['verdict'].lower().strip() in REVIEW_VERDICTS)
     return any(valid(r) and r['verdict'].lower().strip() in ('yes', 'pass')
                for r in a['reviews'])
+def review_ok(a):
+    # A-76 by-vocabulary (r-1332): stamp `by` must name a lead or lead
+    # stream ('ravi', 'ravi-tldr2156') of the other side and verdict must
+    # be in yes/no/pass/fail; anything else is not a countable stamp.
+    return other_side_ok(a) or check_review_ok(a)
 
 
 def review_at(a):
@@ -440,6 +472,14 @@ def rounds_for(attempts):
         pair = same[-1] if same else opp[-1]
         end_t = max([t for t in (review_at(a), review_at(pair), a['done'], pair['done']) if t])
         ok = review_ok(a) and review_ok(pair)
+        # D59 pair guards: a round relying on a check-review stamp (no
+        # other-side stamp on that attempt) stars only as a confirmation
+        # round -- both sides lane-claimed, equal non-empty skill_sha.
+        if ok and any(check_review_ok(x) and not other_side_ok(x)
+                      for x in (a, pair)):
+            _r = {'ravi': a if a['side'] == 'ravi' else pair,
+                  'noema': a if a['side'] == 'noema' else pair}
+            ok = confirmation_round(_r)
         r = {'ravi': a if a['side'] == 'ravi' else pair, 'noema': a if a['side'] == 'noema' else pair,
              'same_input': norm_side_input(pair['input']) == norm_side_input(a['input']), 'same_version': pair['version'] == a['version'],
              'end': end_t, 'reviews_ok': ok}
@@ -1203,6 +1243,53 @@ def selftest():
         check('D59 deadline drain never star ' + _to, review_ok(_pa), False)
     fm = front_matter("---\ninstance_id: X-ravi-R1\ntype_id: T\nreview: {by: Noema, verdict: 'yes', at: '2026-12-16T23:00:00+00:00'}\n---\n")
     check('D59 no reassignment no drain', parse_attempt(fm)['deadline_drain'], None)
+    # D59 counting (queueR330): deterministic check-review with recorded
+    # guards counts; every missing guard refuses.
+    def _d59(typ='ASSET-ADOPT', frm='noema-cross-review', to='check-review',
+             ev=("check deliverable exit 0",), by='check-review'):
+        lines = ["---", "instance_id: X-ravi-R1", f"type_id: {typ}",
+                 "lifecycle: DONE"]
+        if frm:
+            lines += [f"reassigned_from: {frm}", f"reassigned_to: {to}",
+                      "reassign_check_evidence:"] + [f"- '{x}'" for x in ev]
+        lines += [f"review: {{by: {by}, verdict: 'yes', at: '2026-12-16T23:00:00+00:00'}}", "---", ""]
+        return parse_attempt(front_matter("\n".join(lines)))
+    check('D59 deterministic check-review counts', review_ok(_d59()), True)
+    check('D59 judgment check-review never counts',
+          review_ok(_d59(typ='PDF-FRESH-CHECK')), False)
+    check('D59 unknown type check-review never counts',
+          review_ok(_d59(typ='T')), False)
+    check('D59 check-review no reassignment never counts',
+          review_ok(_d59(frm='')), False)
+    check('D59 check-review wrong origin never counts',
+          review_ok(_d59(frm='ravi-cross-review')), False)
+    check('D59 fallback stamp never counts',
+          review_ok(_d59(to='fallback-lane', by='ravi-fallback')), False)
+    check('D59 check evidence nonzero exit refuses',
+          review_ok(_d59(ev=('check deliverable exit 1',))), False)
+    check('D59 check evidence skip refuses (incomplete proof)',
+          review_ok(_d59(ev=('check deliverable exit 0',
+                            'skip diff: needs before/after dirs'))), False)
+    check('D59 check evidence empty refuses', review_ok(_d59(ev=())), False)
+    def _pair(skill_b):
+        def mk(side, by, skill, claimed):
+            fm = front_matter(
+                "---\ninstance_id: X-%s-R1\ntype_id: ASSET-ADOPT\n"
+                "type_version: '7'\nlifecycle: DONE\n"
+                "done_at: '2026-12-16T23:00:00+00:00'\n"
+                "claimed_by: %s\nskill_sha: %s\n"
+                "source: [{path: in.pdf, sha: abc}]\n"
+                "reassigned_from: noema-cross-review\n"
+                "reassigned_to: check-review\n"
+                "reassign_check_evidence: ['check deliverable exit 0']\n"
+                "review: {by: %s, verdict: 'yes', at: '2026-12-16T23:05:00+00:00'}\n---\n"
+                % (side, claimed, skill, by))
+            return parse_attempt(fm)
+        return rounds_for([mk('ravi', 'check-review', 's1', 'Context-2300'),
+                           mk('noema', 'ravi', skill_b, 'Execute-2300')])
+    check('D59 pair guards met stars', _pair('s1')[0]['result'], 'star')
+    check('D59 pair unequal skill no star',
+          _pair('s2')[0]['result'], 'pending-review')
     # WAKEUP rename plants (D61): legacy id canonicalises, is never 'untracked', and its reviews keep the type counted
     check('WAKEUP canon legacy id', canon_type('OPS-LANE-TLDR'), 'OPS-LANE-WAKEUP')
     check('WAKEUP canon other id unchanged', canon_type('PDF-SEGMENT'), 'PDF-SEGMENT')
