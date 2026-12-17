@@ -2763,3 +2763,10 @@
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T17:44:47Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-17T17:44:50Z"}
 {"ev": "add", "id": "A-375", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "8 Hadi msgs 12:38-12:42 UNSHARED per-id, gist r-1876 only", "evidence": "share_hadi.py check: 8 UNSHARED ids 850ddd5a..d5fc9660; r-1876 gist exists", "concept": "C266", "ts": "2026-12-17T17:45:39Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T17:46:58Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T17:47:00Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T17:47:57Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T17:48:13Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T17:48:44Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T17:48:47Z"}
+{"ev": "add", "id": "A-376", "job": "sz-prod-lane-tldr", "kind": "LANE", "resp": "truth", "what": "stamp overdue cross-review PDF-LEGIBILITY-U14-ravi-R13 IN_REVIEW 82m past 30m deadline (deadline fallback) so its pair star can land", "evidence": "Production 1243 lens truth: PIPELINE generated 2026-12-17T17:42:02Z RED REVIEW OVERDUE 1 PDF-LEGIBILITY-U14-ravi-R13 IN_REVIEW 82m; lane_wake exit 4 claimable 2 noema/test ravi 0 matches PIPELINE", "concept": "C424", "ts": "2026-12-17T17:48:59Z"}

@@ -1,0 +1,90 @@
+[
+ {
+  "job_id": "TLDR-0648a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0648 ravi LEGIBILITY mirror fills U12R11 U13R12 + r-1698 + hourly rates",
+  "enqueued_at": 1797508319.1982608
+ },
+ {
+  "job_id": "TLDR-0652a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0652 LEGIBILITY ravi mirrors re-authored + r-1700",
+  "enqueued_at": 1797508658.3993669
+ },
+ {
+  "job_id": "TLDR-0717a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint0717: LEGIBILITY R13 pair fills enqueued (ravi lanes empty), r-1713 answers n-2491, hourly+asks",
+  "enqueued_at": 1797510082.7379403
+ },
+ {
+  "job_id": "SYNC-MERGE-1250",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1252",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1876.md",
+   "hq/inbox_ravi/r-1877.md",
+   "hq/inbox_ravi/r-1878.md",
+   "hq/lane_wakeup/Context/20261217-1240-resp.md",
+   "hq/lane_wakeup/Context/20261217-1240.md",
+   "hq/team_ravi/context-20261217-1246__context__1246.md",
+   "hq/team_ravi/liaison-20261217-1245__liaison__1245.md",
+   "hq/team_ravi/liaison-20261217-1246__liaison__1246.md",
+   "hq/team_ravi/testb-20261217-1248__testb__1248.md",
+   "plan/LIFECYCLE_GAPS.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 150,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]

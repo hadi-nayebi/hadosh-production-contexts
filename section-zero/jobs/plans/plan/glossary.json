@@ -2698,11 +2698,11 @@
    "definition": "The script that moves instances through states: claim, seal, review, kill, reactivate.",
    "source": "2026-12-15",
    "where": "core/jobs/jobs.py",
-   "status": "IMPLEMENTED",
-   "evidence": "in git; rechecked 2026-12-16 22:38 fresh git 14e4b48eb + glossary_link no failures since 21:38 + newest commits sampled (review_deadline, WAKEUP dual-accept), status unchanged; rechecked 2026-12-17 06:36 fresh git b4d794cf7, paths present in fresh tree, status holds; rechecked 2026-12-17 09:36 fresh git be3f26103 + glossary_link no failures since 13:39Z + newest lane runs sampled (Production 0933 picked none exit 4, ravi claimable-ahead 0/0 in PIPELINE 09:53Z), status holds",
+   "status": "PARTIAL",
+   "evidence": "GAPS-1236 plant 2026-12-17 12:36: plain state CLAIMABLE from PENDING/HELD/KILLED/ESCALATED/FAILED allowed, bypassing readiness (deps/sources/manual held_on/C430 critique) and reactivate (change/attempt/re-pin); gate in core/jobs/jobs.py move via_readiness/via_reactivate, selftest planted",
    "aliases": "",
    "id": "C192",
-   "last_checked": "2026-12-17T09:39"
+   "last_checked": "2026-12-17T12:42"
   },
   {
    "term": "Kill scan",
