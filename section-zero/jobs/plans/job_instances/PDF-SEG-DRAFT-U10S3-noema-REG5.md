@@ -200,6 +200,12 @@ critique:
   verdict: flagged
   note: 'pass1 critique B: input same both sides, skill pin consistent; C54 flags transcript_sha 42c28f33 (40-hex git blob) but this type''s own transcript deliverable check runs ''test $(git hash-object ...TRANSCRIPT_LOCKED.md) = <sha>'' and all prior DONE SEG-DRAFT REG rounds pin 40-hex; a 64-hex pin would break the check. Gate/type edge conflict (C54 watchdog1003 vs SEG-DRAFT v18 transcript check) - owner decision: C54 accept 40-hex git-blob for transcript, or SEG-DRAFT bump to sha256. Not fixed in place.'
   side: ravi
+- pass: 2
+  by: mintapprove-next1350
+  at: '2026-12-17T18:50:00+00:00'
+  verdict: flagged
+  note: 'pass2 noema: pair input_sha identical, targets side-disjoint, no MISSING; C54 transcript_sha 40-hex vs sha256 gate/type conflict stands, owner decision owed, not fake-clean'
+  side: noema
 history:
 - 2026-12-17T18:04:12+00:00 PLANNED->PENDING minted
 ---
