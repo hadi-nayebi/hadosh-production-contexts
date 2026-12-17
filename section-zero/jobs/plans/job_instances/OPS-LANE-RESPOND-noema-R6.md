@@ -74,8 +74,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R6
 type_version: 15
-lifecycle: PENDING
-held_on: ''
+lifecycle: HELD
+held_on: OPS-LANE-WAKEUP-ravi-R2
 objective: 'Test round R6 OPS-LANE-RESPOND v15 (accept_output false): respond to the TestB wakeup report produced by OPS-LANE-WAKEUP-ravi-R2; response judged against git. That report is delivered (dep DONE),
   so the round is runnable now; remint of R2-R flagged n-2464 (v14 pin drift, predecessor target).'
 source:
@@ -108,7 +108,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T16:29:57+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -125,11 +125,21 @@ critique:
   by: Production
   at: '2026-12-17T16:27:35+00:00'
   verdict: flagged
-  note: 'audit p0 C13: paired ravi-R6 (CLAIMED) shares target_files entry plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md with noema-R6 (PENDING); resp outputs are distinct side-named, objective identical, dep OPS-LANE-WAKEUP-ravi-R2 delivered, v15 both, held_on empty; shared entry is the input TLDR listed as target, so both copies claim write scope over the input - mint must drop input from target_files or side-name before CLAIMABLE'
+  note: 'audit p0 C13: paired ravi-R6 (CLAIMED) shares target_files entry plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md with noema-R6 (PENDING); resp outputs are distinct side-named, objective
+    identical, dep OPS-LANE-WAKEUP-ravi-R2 delivered, v15 both, held_on empty; shared entry is the input TLDR listed as target, so both copies claim write scope over the input - mint must drop input from
+    target_files or side-name before CLAIMABLE'
+  side: ravi
+- pass: 2
+  by: TestB
+  at: '2026-12-17T16:31:48+00:00'
+  verdict: flagged
+  note: 'pass2 TestB 1130: audit p1 C13 paired ravi-R6 shares target_files input plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md; resp outputs distinct side-named, same input_sha 46b2de65, v15 pins e4e21fd2/94df39f0/167ebc3f/51d0bd76 current, priority 10, objective identical R6; but lifecycle HELD held_on OPS-LANE-WAKEUP-ravi-R2 while objective says dep DONE runnable now and ravi copy already SUBMITTED 1125; mint/engine must drop input TLDR from target_files and release hold before CLAIMABLE; flag left, no hand-edit'
   side: ravi
 minted_by: noema
 history:
 - 2026-12-17T16:26:24+00:00 PLANNED->PENDING minted
+- 2026-12-17T16:29:57+00:00 PENDING->HELD waiting OPS-LANE-WAKEUP-ravi-R2
+held_count: 1
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
