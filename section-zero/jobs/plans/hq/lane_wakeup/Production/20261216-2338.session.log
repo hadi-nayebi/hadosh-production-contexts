@@ -1,0 +1,16 @@
+session_id: prod-worker-20261216-2338-c41a
+23:38:33 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+23:38:35 step 1 EXIT 0 see scratch prod2338-fetch
+23:38:40 step 2 RUN retry git fetch -q --depth 1500 origin muse/sz-jobs in repo
+23:38:42 step 2 EXIT 0 fetch result in scratch prod2338-fetch2
+23:38:47 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+23:38:48 step 3 EXIT 0 asks+lens captured scratch
+23:38:52 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2338 --side ravi --run-kind production --claim
+23:39:29 step 4 EXIT 3 lane_wake output scratch prod2338-lane
+23:39:36 step 5 RUN grep PIPELINE caught-up/testing; ls 2247 resp; date
+23:39:36 step 5 EXIT 0 pipeline+resp checked
+23:39:36 DECIDE picked none exit3, caught up per pipeline, no new MINT ask, capacity to PDF graduation
+23:39:49 step 6 RUN write TLDR 20261216-2338.md from asks scratch
+23:39:49 step 6 EXIT 0 TLDR written
+23:39:54 step 7 RUN jobcommit TLDR-P2338 TLDR+session log (+asks if changed)
+23:40:01 step 7 EXIT 0 jobcommit queued TLDR-P2338 (see stdout)

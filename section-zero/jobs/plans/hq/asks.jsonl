@@ -828,3 +828,6 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T04:38:47Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T04:39:06Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T04:39:07Z"}
+{"ev": "add", "id": "A-132", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "stamp graduated_version/at at graduation on your side, or star_ledger.py writes them", "evidence": "r-1422; GAPS-2336a queued; check_types gate refuses unstamped graduated type", "concept": "C138", "ts": "2026-12-17T04:40:17Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T04:40:19Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T04:40:19Z"}

@@ -5,6 +5,8 @@ group: asset
 subgroup: plan
 version: 21
 status: draft-for-review
+graduated_version: 20
+graduated_at: "2026-12-17T01:08:14+00:00"
 kind: atomic
 children: []
 owner: lane

@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-2338",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261216-2338.md",
+   "hq/lane_wakeup/Context/20261216-2338.session.log",
+   "hq/lane_wakeup/TestB/20261216-2337-resp.md",
+   "hq/lane_wakeup/TestB/20261216-2337-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 69,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 2338 picked none exit 4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2337 accept",
+  "enqueued_at": 1797482385.158218
+ },
+ {
+  "job_id": "GAPS-2336a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1422.lock",
+   "hq/inbox_ravi/r-1422.md",
+   "job_types/TEMPLATE.md",
+   "job_types/asset/ASSET-PLAN.md",
+   "job_types/check_types.py",
+   "job_types/pdf/PDF-ASSEMBLE.md",
+   "job_types/pdf/PDF-PANEL-IMAGE.md",
+   "job_types/pdf/PDF-SEG-CONTEXT.md",
+   "job_types/pdf/PDF-SEG-DRAFT.md",
+   "job_types/pdf/PDF-SEG-IMAGE.md",
+   "job_types/pdf/PDF-SEGMENT.md",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 80,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C138 graduated_version/at mark on 7 graduated types + check_types gate refusing missing/mismatched/fake mark (planted 6/6); TEMPLATE fields; LIFECYCLE_GAPS row5; glossary C138 evidence; r-1422 to Noema",
+  "enqueued_at": 1797482401.03226
+ },
+ {
+  "job_id": "TLDR-P2338",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261216-2338.md",
+   "hq/lane_wakeup/Production/20261216-2338.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2338 picked none caught up",
+  "enqueued_at": 1797482401.8161702
+ }
+]

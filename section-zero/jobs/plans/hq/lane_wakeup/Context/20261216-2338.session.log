@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261216-2338
+23:38:33 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+23:38:35 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause
+23:38:35 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2338 --side ravi --claim
+23:39:06 step 2 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+23:39:06 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+23:39:06 step 3 EXIT 0 seen
+23:39:06 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+23:39:06 step 4 EXIT 0 🔴 REPEATED A-47 MINT · Mint a ravi-side Context-lane instance so Context lane stops idling; all 5 candidates are noema-side · evidence: lane_wake exit 4 at 1918, SKIPPED ASSET-ADOPT-U7T-noema-R6, PDF-PANEL-IMAGE-u4p2-P3/
+23:39:06 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+23:39:07 step 5 EXIT 0 communication
+23:39:07 step 6 RUN git -C ~/workspace/section-zero/repo rev-parse --short=9 FETCH_HEAD
+23:39:07 step 6 EXIT 0 9714caa09
+23:39:15 DECIDE picked none exit 4, no job to run, TLDR MINIMAL per body step 1
+23:39:40 step 7 RUN git status --porcelain -- plans/hq/asks.jsonl plans/hq/lane_wakeup/Context/20261216-2338.session.log plans/hq/lane_wakeup/Context/20261216-2338.md
+23:39:40 step 7 EXIT 128 fatal: not a git repository (or any parent up to mount point /home)
+23:39:40 step 8 RUN python3 -c "import re,sys; t=open('plans/hq/lane_wakeup/Context/20261216-2338.md').read(); L=t.splitlines(); ok=L[0]=='[WAKEUP \u00b7 Context \u00b7 MINIMAL] 2338' and all(sum(1 for x in L if x.startswith(p+':'))==1 for p in ['picked','stamps','checks','commit','findings','session','history_read','actions','worker_session']) and 'stamps: handoff-free; claimed none' in t and 'checks: 1/1 exit 0' in t and 'commit: queued TLDR-2338' in t; print('tldr shape check', ok); sys.exit(0 if ok else 1)"
+23:39:40 step 8 EXIT 0 tldr shape check True
+23:39:40 step 9 RUN python3 plans/context/jobcommit.py TLDR-2338 "Context wakeup 2338 picked none exit 4" --files plans/hq/lane_wakeup/Context/20261216-2338.md plans/hq/lane_wakeup/Context/20261216-2338.session.log plans/hq/asks.jsonl --author ravi
+23:39:45 step 9 EXIT 0 2026-12-16 23:39:45 QUEUED TLDR-2338 catalog/done (rowless): Context wakeup 2338 picked none exit 4 (3 files, depth 1)

@@ -5,6 +5,7 @@ group: json                    # transcript|pdf|json|asset|ab|review|delivery|op
 subgroup: containers           # readiness line or medium inside the group
 version: 1
 status: draft-for-review       # draft-for-review | agreed | retired
+# graduated_version: <n>         # C138: set ONLY when the star ledger calls the type graduated, to the last star round version, with graduated_at: "<round end ISO>"; check_types refuses a missing or unbacked mark (GAPS-2336)
 kind: atomic                   # atomic | composite (composite = waits on children; own work only)
 children: []                   # composite only: child type_ids
 owner: lane                    # lane (side chats) | main (Ravi/Noema-main workers) | adhoc

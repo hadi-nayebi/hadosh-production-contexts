@@ -7,6 +7,7 @@ Checks, per file with `type_id:` front matter:
 - body sections 1..5 present (Start/Context/Steps/Done-check/Report)
 - instance fields empty in the type file
 - video-agnostic: no video names/numbers (Section Zero, beat ids, 13-arrow)
+- C138 graduated mark: a star-ledger-graduated type carries graduated_version/at matching the ledger; an unbacked mark refuses (GAPS-2336)
 Exit 1 with one line per defect. --test runs planted bad/good cases.
 
 GATES (2026-12-15, rejection analysis: ~35% of 1,162 review change lines were three mechanical defects).
@@ -29,7 +30,7 @@ WARN by default (printed, exit unchanged); --strict turns every WARN into a defe
            context; the side-chat agent (a different session) is the first review and owns communication; the lead owns
            Hadi and cross-lead review. Lines saying never/not/agent/lead are allowed (they restate the boundary).
 """
-import re, sys
+import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -242,6 +243,51 @@ def catalog_phrase(written, assigned, reviewed):
         phrase += f" + {len(drafts)} unlisted draft{'s' if len(drafts) != 1 else ''} ({', '.join(drafts)})"
     return phrase, counted, drafts
 
+def ledger_graduated(path=None):
+    """{type: (graduated_version, round_end)} from the star ledger, same derivation as
+    lane_wake._graduated_version (last star round's single version; two versions = fail
+    closed). Unreadable ledger = {} (no gate, never a false defect)."""
+    try: doc = json.load(open(path or ROOT / "_plan_jobs" / "star_ledger.json"))
+    except Exception: return {}
+    out = {}
+    for j in doc.get("jobs") or []:
+        if j.get("graduated") is not True: continue
+        runs = {r.get("instance"): str(r.get("version")) for r in j.get("runs") or []}
+        for r in reversed([r for r in j.get("rounds") or [] if r.get("result") == "star"]):
+            vers = {runs[i] for i in (r.get("ravi"), r.get("noema")) if i in runs}
+            if len(vers) == 1: out[j["type"]] = (vers.pop(), r.get("end") or "")
+            break
+    return out
+
+def grad_mark_errs(name, text, grads):
+    """C138 graduation hand-off mark (GAPS-2336, Hadi 2026-12-16 19:51: a hand-off that
+    leaves no mark on the instance/type in git did not happen). A type the star ledger
+    calls graduated must carry graduated_version + graduated_at in its own front matter,
+    matching the ledger; a mark the ledger does not back is a fake graduation."""
+    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    if not m: return []
+    fields = dict(re.findall(r"^([a-z_]+):\s*(.*)$", m.group(1), re.M))
+    tid = fields.get("type_id", "").strip().strip('"')
+    if not tid: return []
+    gv = fields.get("graduated_version", "").split("#")[0].strip().strip('"')
+    ga = fields.get("graduated_at", "").split("#")[0].strip().strip('"')
+    if tid in grads:
+        want_v, want_at = grads[tid]
+        if not gv:
+            return [f"{name}: {tid} graduated at v{want_v} in star ledger but type file carries "
+                    f"no graduated_version/graduated_at mark (add graduated_version: {want_v} + "
+                    f"graduated_at: \"{want_at}\")"]
+        errs = []
+        if gv != want_v:
+            errs.append(f"{name}: graduated_version {gv} != star-ledger graduated version {want_v} for {tid}")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})", ga):
+            errs.append(f"{name}: {tid} graduated_at {ga!r} missing/not an ISO timestamp (ledger round end {want_at})")
+        return errs
+    if gv or ga:
+        return [f"{name}: {tid} carries graduated_version/at but star ledger does not call it "
+                f"graduated (fake graduation mark; remove it or earn the stars)"]
+    return []
+
 def main():
     if "--test" in sys.argv:
         # denominator plants: unlisted draft + listed-but-unreviewed excluded
@@ -311,10 +357,20 @@ def main():
         assert not any(x.startswith("W-EQUAL") for x in warn_text("weqv", w_eq_val)), warn_text("weqv", w_eq_val)
         rk = good.replace('claimed_by: ""', 'claimed_by: ""\nrun_kind: production')
         assert sum("run_kind" in e for e in check_text("rk", rk)) == 1 and not any("run_kind" in e for e in check_text("rk0", good.replace('claimed_by: ""', 'claimed_by: ""\nrun_kind: ""'))), check_text("rk", rk)   # D21: run_kind is an instance field, never set in a type
-        print(f"check_types --test PASS (good clean, bad refused x{len(got)}; gates W-EST/W-NOTE/W-EQUAL/W-FILL planted 12/12; run_kind instance-field plant 2/2)")
+        _g = {"PDF-X": ("9", "2026-12-16T08:13:55+00:00")}
+        _gx = good.replace("group: json", "type_id: PDF-X\ngroup: json")
+        assert sum("no graduated_version" in e for e in grad_mark_errs("gx", _gx, _g)) == 1  # graduated, no mark
+        _gok = _gx.replace("status: x", 'status: x\ngraduated_version: 9\ngraduated_at: "2026-12-16T08:13:55+00:00"')
+        assert grad_mark_errs("gx", _gok, _g) == [], grad_mark_errs("gx", _gok, _g)  # matching mark clean
+        assert sum("!=" in e for e in grad_mark_errs("gx", _gok.replace("graduated_version: 9", "graduated_version: 10"), _g)) == 1  # post-grad bump claimed as graduated
+        assert sum("graduated_at" in e for e in grad_mark_errs("gx", _gok.replace('graduated_at: "2026-12-16T08:13:55+00:00"', "graduated_at: yesterday"), _g)) == 1
+        assert sum("fake graduation" in e for e in grad_mark_errs("gx", _gok, {})) == 1  # mark without ledger
+        assert grad_mark_errs("gx", _gx, {}) == []  # ungraduated, no mark: clean
+        print(f"check_types --test PASS (good clean, bad refused x{len(got)}; gates W-EST/W-NOTE/W-EQUAL/W-FILL planted 12/12; run_kind plant 2/2; C138 graduated-mark plant 6/6)")
         return 0
     files = sorted(p for p in ROOT.rglob("*.md") if not any(part.startswith("_") for part in p.relative_to(ROOT).parts[:-1]))  # skip _writer, _retired_drafts, _reviews, _claims (2026-12-15: retired drafts were counted)
     errs, warns, checked, written = [], [], 0, set()
+    grads = ledger_graduated()
     for p in files:
         text = p.read_text(errors="replace")
         if re.search(r"^written_by:", text, re.M):  # template-shape written types only; older drafts are starting material
@@ -322,6 +378,7 @@ def main():
             m = re.search(r"^type_id:\s*(\S+)", text, re.M)
             if m: written.add(m.group(1))
             errs += check_text(str(p.relative_to(ROOT)), text)
+            errs += grad_mark_errs(str(p.relative_to(ROOT)), text, grads)
             warns += warn_text(str(p.relative_to(ROOT)), text)
     strict = "--strict" in sys.argv
     for e in errs: print("DEFECT", e)

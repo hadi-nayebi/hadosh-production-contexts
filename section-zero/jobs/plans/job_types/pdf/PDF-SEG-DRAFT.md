@@ -5,6 +5,8 @@ group: pdf
 subgroup: production
 version: 18
 status: draft-for-review
+graduated_version: 15
+graduated_at: "2026-12-16T18:14:57+00:00"
 kind: atomic
 children: []
 owner: lane
