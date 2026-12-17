@@ -36719,6 +36719,6 @@
 {"id": "fwd-lane-20261217-1051-resp", "lane": "Forward", "tldr": "20261217-1051", "decision": "accept", "flow": "none", "findings_routed": "resp debt to leads", "resp": "plans/hq/lane_tldr/Forward/20261217-1051-resp.md", "at": "2026-12-17 11:05 EST"},
 {"id": "fwd-lane-20261217-1057-resp", "lane": "Forward", "tldr": "20261217-1057", "decision": "accept", "flow": "none", "findings_routed": "blocked own to leads", "resp": "plans/hq/lane_tldr/Forward/20261217-1057-resp.md", "at": "2026-12-17 11:07 EST"},
 {"id": "fwd-lane-20261217-1102-resp", "lane": "Forward", "tldr": "20261217-1102", "decision": "accept", "flow": "none", "findings_routed": "remint to leads", "resp": "plans/hq/lane_tldr/Forward/20261217-1102-resp.md", "at": "2026-12-17 11:09 EST"},
-{"id": "fwd-lane-20261217-1107-resp", "lane": "Forward", "tldr": "20261217-1107", "decision": "blocked", "flow": "escalated", "findings_routed": "execution gate to leads", "resp": "plans/hq/lane_tldr/Forward/20261217-1107-resp.md", "at": "2026-12-17 11:12 EST"}
+{"id": "learn-lane-20261217-1107-resp", "lane": "Learning", "tldr": "20261217-1107", "decision": "accept", "exit": "pass", "resp": "plans/hq/lane_tldr/Learning/20261217-1107-resp.md", "body": "Learning 1107 accept", "at": "2026-12-17 11:12 EST"}
  ]
 }
