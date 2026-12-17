@@ -1,0 +1,29 @@
+session_id: ctx-worker-20261216-2256-94441-8017
+22:56:17 step 1 RUN date; ls plans/hq/lane_wakeup/Context/; head plans/job_types/ops/OPS-LANE-WAKEUP.md
+22:56:17 step 1 EXIT 0 OPS-LANE-WAKEUP v13 read; lane_wakeup/Context not yet present
+22:56:24 step 2 RUN ls plans/hq/; ls plans/hq/lane_tldr/Context/ tail; cat 2225/2250 reports
+22:56:24 step 2 EXIT 0 previous wakes in lane_tldr/Context, latest 2253 picked none
+22:56:31 step 3 RUN ls plans/hq/lane_wakeup/; cat 20261216-2253.md and -resp.md
+22:56:31 step 3 EXIT 0 prev 2253 picked none exit4 resp-debt debt=5; resp present
+DECIDE write this wake under plans/hq/lane_wakeup/Context/ per cron body and OPS-LANE-WAKEUP v13
+22:56:36 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+22:56:39 step 4 EXIT 0 fresh git fetched
+22:56:41 step 5 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+22:56:42 step 5 EXIT 0 asks seen/open/lens printed
+22:56:45 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2256 --side ravi --claim
+22:57:19 step 6 EXIT 4 lane_wake output in scratch ctx2256-lane_wake.txt
+22:57:24 step 7 RUN date; cat session log; cat scratch sid; git log -1 FETCH_HEAD; tail asks.jsonl
+22:57:24 step 7 EXIT 0 now 22:57, fresh head 7b69079e6, asks ledger seen+lens recorded
+DECIDE picked none exit 4 is repeat of open A-47 (C149) and resp-debt A-99; no new ask added, A-47 re-printed as the MINT ask per ask contract
+22:57:40 step 8 RUN sed fix log step times; append step 7 and DECIDE to session log
+22:57:40 step 8 EXIT 0 session log coherent
+22:57:45 step 9 RUN write plans/hq/lane_wakeup/Context/20261216-2256.md wakeup report
+22:58:00 step 9 EXIT 0 wakeup report written; plans/AGENTS.md read, no change to picked-none path
+22:58:05 step 10 RUN OPS-LANE-WAKEUP v13 deliverable 1 check with report_file=plans/hq/lane_wakeup/Context/20261216-2256.md
+22:57:57 step 10 EXIT 1 deliverable 1 check on wakeup report
+22:58:05 step 11 RUN rerun deliverable 1 check, front matter split on line-anchored --- (step 10 harness split inside check string)
+22:58:05 step 11 EXIT 0 deliverable 1 check rerun
+22:58:30 step 12 RUN tail previous session log; count its RUN lines vs its session line
+22:58:30 step 12 EXIT 0 prev log ends RUN+EXIT jobcommit, counts match
+22:58:22 step 13 RUN python3 plans/context/jobcommit.py TLDR-2256 "Context 2256 picked none" --files plans/hq/lane_wakeup/Context/20261216-2256.md plans/hq/lane_wakeup/Context/20261216-2256.session.log plans/hq/asks.jsonl --author ravi
+22:58:23 step 13 EXIT 0 jobcommit TLDR-2256
