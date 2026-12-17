@@ -1,0 +1,13 @@
+session_id: fwd0536-a11bd49b3b454cf19ce9f2dba9ad4247
+RUN sync.py head c5d941c32970ded9309c2ba3dbcccd3be406110c blobs 37171 targeted_fetch 14 exit 0
+RUN read OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read 20261217-0527.md + 20261217-0527-resp.md exit 0
+RUN lane_wake.py --lane Forward --worker Forward-0536 --side noema --claim SZ_HEAD_SHA=c5d941c3 exit 0 picked review OPS-LANE-WAKEUP-ravi-R4
+RUN fetch_review.py 5 files exit 0
+RUN deliverable checks verbatim x2 exit 0
+RUN cmp TEST-OPS-LANE-WAKEUP-ravi-R4.md 20261217-0502.md exit 0
+RUN source sha check 4/4 match pinned at head exit 0
+DECIDE verdict yes recommended, worker does not stamp, responder stamps
+DECIDE findings F1-F5 all routed in 0502-resp, review_method pass criteria met
+SKIP partner comparison, partner CLAIMABLE no report at head
+RUN WAKEUP v15 check1 verbatim (see below) ; check2 expected exit 1 fallback review
