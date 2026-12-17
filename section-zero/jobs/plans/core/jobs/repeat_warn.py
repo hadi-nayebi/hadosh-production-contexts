@@ -54,7 +54,9 @@ def norm(s):
 def segments(text):
     """Warning segments from a blocker field or a ⚠️ line."""
     out = []
-    for part in re.split(r"[;]", text or ""):
+    if not isinstance(text, str):
+        return out
+    for part in re.split(r"[;\n|•·]", text):
         n = norm(re.sub(r"⚠️?|warning:?", " ", part, flags=re.I))
         if n not in SKIP and len(n) > 2:
             out.append(n)
@@ -62,10 +64,13 @@ def segments(text):
 
 
 def parse_ts(s):
+    if not isinstance(s, str):
+        return None
     try:
-        return datetime.datetime.fromisoformat((s or "").replace("Z", "+00:00"))
+        dt = datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
     except ValueError:
         return None
+    return dt if dt.tzinfo else dt.replace(tzinfo=datetime.timezone.utc)
 
 
 def load_runs(history_path, bodies_dir=None):
@@ -77,9 +82,13 @@ def load_runs(history_path, bodies_dir=None):
                 r = json.loads(line)
             except ValueError:
                 continue
-            run = {"at": r.get("at", ""), "warnings": set(segments(r.get("blocker")))}
-            runs[r.get("job", "?")].append(run)
-            if r.get("body_sha256"):
+            if not isinstance(r, dict):
+                continue
+            run = {"at": r.get("at") if isinstance(r.get("at"), str) else "",
+                   "warnings": set(segments(r.get("blocker")))}
+            job = r.get("job") if isinstance(r.get("job"), str) and r.get("job") else "?"
+            runs[job].append(run)
+            if isinstance(r.get("body_sha256"), str) and r.get("body_sha256"):
                 by_sha[r["body_sha256"]] = run
     if bodies_dir and os.path.isdir(bodies_dir):
         for f in sorted(glob.glob(os.path.join(bodies_dir, "*report.txt"))):
@@ -111,21 +120,31 @@ def load_fixes(asks_path):
                 a = json.loads(line)
             except ValueError:
                 continue
-            if a.get("ev") == "add":
-                adds[a.get("id")] = a
+            if not isinstance(a, dict):
+                continue
+            aid = a.get("id") if isinstance(a.get("id"), str) else ""
+            if a.get("ev") == "add" and aid:
+                adds[aid] = a
             elif a.get("ev") == "close":
-                src = adds.get(a.get("id"), {})
-                text = norm(f"{src.get('what','')} {src.get('evidence','')} {a.get('evidence','')}")
-                fixes.append({"at": a.get("ts", ""), "id": (a.get("id") or "").lower(),
-                              "tokens": set(text.split())})
+                src = adds.get(aid, {})
+                parts = [x for x in (src.get("what"), src.get("evidence"), a.get("evidence"))
+                         if isinstance(x, str)]
+                text = norm(" ".join(parts))
+                fixes.append({"at": a.get("ts") if isinstance(a.get("ts"), str) else "",
+                              "id": aid.lower(), "tokens": set(text.split())})
     return fixes
 
 
 def fix_between(fixes, warning, t0, t1):
     """A close between two occurrences that matches this warning breaks the streak."""
     wt = set(warning.split())
+    p0, p1 = parse_ts(t0), parse_ts(t1)
     for fx in fixes:
-        if not (t0 < fx["at"] <= t1):
+        pf = parse_ts(fx.get("at"))
+        if p0 is not None and p1 is not None and pf is not None:
+            if not (p0 < pf <= p1):
+                continue
+        elif not (t0 < fx["at"] <= t1):
             continue
         if fx["id"] and fx["id"] in wt:
             return fx
@@ -293,20 +312,58 @@ def selftest():
     assert unlanded_rescue(inst, repo, f"{d}/Q.jsonl", runner=lambda c, **k: calls.append(c) or _R(0)) == ([], [], 0) and len(calls) == n0; ok += 1
     assert unlanded_rescue(inst, f"{d}/nope", f"{d}/Q.jsonl")[2] == 2; ok += 1
     import shutil; shutil.rmtree(d)
-    print(f"repeat_warn selftest PASS {ok}/12")
+    # 13-18 evasion plants (objquest145): newline/pipe segment split, tz fix, naive mix,
+    # malformed history/asks/blocker, exact CLI
+    f, _ = detect(runs_of(["stale field\nqueue empty", "stale field"]), [])
+    assert len(f) == 1 and f[0]["warning"] == "stale field"; ok += 1
+    f, _ = detect(runs_of(["stale field | queue empty", "stale field"]), [])
+    assert len(f) == 1 and f[0]["warning"] == "stale field"; ok += 1
+    fixes = [{"at": "2026-12-16T15:30:00+00:00", "id": "a-48", "tokens": {"citation", "lag"}}]
+    f, r = detect(runs_of(["A-48 citation lag", "A-48 citation lag"]), fixes)
+    assert f == [] and len(r) == 1; ok += 1
+    f, _ = detect({"j": [{"at": "2026-12-16T10:00:00", "warnings": {"stale field"}},
+                         {"at": "2026-12-16T11:00:00-05:00", "warnings": {"stale field"}}]}, [])
+    assert len(f) == 1; ok += 1
+    d = tempfile.mkdtemp()
+    open(f"{d}/h.jsonl", "w").write(
+        '123\n{"at": 9, "job": ["x"], "blocker": ["stale"]}\n'
+        '{"at": "2026-12-16T10:00:00-05:00", "job": "j", "blocker": "stale field"}\n'
+        '{"at": "2026-12-16T11:00:00-05:00", "job": "j", "blocker": "stale field"}\n')
+    open(f"{d}/a.jsonl", "w").write('{"ev": "close", "id": 48, "ts": 9, "evidence": 3}\n')
+    f, _ = detect(load_runs(f"{d}/h.jsonl", None), load_fixes(f"{d}/a.jsonl"))
+    assert len(f) == 1 and segments(123) == []; ok += 1
+    assert main(["--selftest", "extra"]) == 2 and main(["--bogus"]) == 2 \
+        and main(["--history"]) == 2 and main(["--json", "--json"]) == 2; ok += 1
+    shutil.rmtree(d)
+    print(f"repeat_warn selftest PASS {ok}/18")
 
 
 def main(argv):
-    if "--selftest" in argv:
+    if argv == ["--selftest"]:
         selftest(); return 0
+    opts, flags, i = {}, set(), 0
+    while i < len(argv):
+        a = argv[i]
+        if a in ("--history", "--asks", "--bodies"):
+            if a in opts or i + 1 >= len(argv):
+                print(f"usage: repeat_warn.py [--history P] [--asks P] [--bodies D] "
+                      f"[--open-only] [--json] [--no-rescue] | --selftest", file=sys.stderr)
+                return 2
+            opts[a] = argv[i + 1]; i += 2
+        elif a in ("--open-only", "--json", "--no-rescue"):
+            if a in flags:
+                print("usage: duplicate flag " + a, file=sys.stderr); return 2
+            flags.add(a); i += 1
+        else:
+            print("usage: unknown argument " + a, file=sys.stderr); return 2
     def arg(name, default):
-        return argv[argv.index(name) + 1] if name in argv else default
+        return opts.get(name, default)
     runs = load_runs(arg("--history", DEFAULT_HISTORY), arg("--bodies", DEFAULT_BODIES))
     fixes = load_fixes(arg("--asks", DEFAULT_ASKS))
     flagged, resolved = detect(runs, fixes)
-    open_only = "--open-only" in argv
+    open_only = "--open-only" in flags
     shown = [f for f in flagged if f["open"]] if open_only else flagged
-    if "--json" in argv:
+    if "--json" in flags:
         print(json.dumps({"flagged": shown, "resolved": resolved}, indent=1))
     else:
         for f in shown:
@@ -319,8 +376,8 @@ def main(argv):
               f"{' open' if open_only else ''} / {len(flagged)} total streaks, "
               f"{len(resolved)} resolved-by-fix, {sum(len(v) for v in runs.values())} runs scanned")
     rescued = []
-    if open_only and "--json" not in argv:
-        commit = "--no-rescue" not in argv and not os.environ.get("SZ_MINT_NO_COMMIT")
+    if open_only and "--json" not in flags:
+        commit = "--no-rescue" not in flags and not os.environ.get("SZ_MINT_NO_COMMIT")
         try:
             lines, rescued, _rc = unlanded_rescue(commit=commit)
             for l in lines: print(l)
