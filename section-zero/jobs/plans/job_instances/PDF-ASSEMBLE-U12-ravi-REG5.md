@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U12-ravi-REG5
 type_version: 14
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'V44 ASSEMBLE unit-12 (Hadi 2026-12-17 02:12-02:15 PDF push: every unit PDF within hours): assemble the whole unit from one consistent DONE ravi chain (same inputs both sides) (segments_file
   PDF-SEGMENT-U12-ravi-PROD, SEG-IMAGE PDF-SEG-IMAGE-U12S1-ravi-PROD, PDF-SEG-IMAGE-U12S2-ravi-PROD, PDF-SEG-IMAGE-U12S3-ravi-PROD, PDF-SEG-IMAGE-U12S4-ravi-PROD, PDF-SEG-IMAGE-U12S5-ravi-PROD, PDF-SEG-IMAGE-U12S6-ravi-PROD,
@@ -244,6 +244,7 @@ history:
 - 2026-12-17T09:41:18+00:00 CLAIMED->RUNNING
 - 2026-12-17T09:41:18+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf
 - 2026-12-17T09:42:59+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-17T09:56:14+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T09:58:59+00:00'
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
@@ -258,6 +259,13 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-17T09:42:59+00:00'
+reviewed_at: '2026-12-17T09:56:14+00:00'
+review_wait_minutes: 14.9
+review:
+  by: noema-forward-agent
+  verdict: 'yes'
+  evidence: 8/8 checks rerun exit 0; partner identical pdf_sha a3ccfc774ab0; sampled 6/6
+  at: '2026-12-17T09:56:14+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
