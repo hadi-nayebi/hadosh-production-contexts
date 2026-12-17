@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U8-ravi-REG5
 type_version: 13
-lifecycle: PENDING
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'V44 ASSEMBLE unit-08 (Hadi 2026-12-17 02:12-02:15 PDF push: every unit PDF within hours): assemble the whole unit from one consistent DONE ravi chain (segments_file PDF-SEGMENT-U8-ravi-PROD,
   SEG-IMAGE PDF-SEG-IMAGE-U8S1-ravi-R2, PDF-SEG-IMAGE-U8S2-ravi-PROD, PDF-SEG-IMAGE-U8S3-ravi-PROD, PDF-SEG-IMAGE-U8S4-ravi-PROD, PDF-SEG-IMAGE-U8S5-ravi-PROD, PDF-SEG-IMAGE-U8S6-ravi-PROD), caption_font
@@ -173,10 +173,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Production-0332
+claimed_at: '2026-12-17T08:33:19+00:00'
+done_at: '2026-12-17T08:35:01+00:00'
+own_minutes: 1.7
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -221,7 +221,9 @@ critique:
   by: W2-ravi
   at: '2026-12-17T07:26:45+00:00'
   verdict: clean
-  note: 'deps 7/7 DONE (PDF-SEGMENT-U8-ravi-PROD + SEG-IMAGE U8S1-ravi-R2,S2-S6 ravi-PROD; S1 image traces to SEGMENT-U8-ravi-R5 whose S1 entry is byte-identical to ravi-PROD S1), 10 source blob shas match tree, segment_ids==segments_file, panel 15 sum==target_paths P1-P15, pages 5=1+ceil(15/4), pin sha hashes pin, unit 8, caption_font PatrickHand-Regular (V44), held_on empty, no other open V44 U8 copy; page-1 text glyph precheck: U+2192 needs A-212 substitution (in objective)'
+  note: 'deps 7/7 DONE (PDF-SEGMENT-U8-ravi-PROD + SEG-IMAGE U8S1-ravi-R2,S2-S6 ravi-PROD; S1 image traces to SEGMENT-U8-ravi-R5 whose S1 entry is byte-identical to ravi-PROD S1), 10 source blob shas match
+    tree, segment_ids==segments_file, panel 15 sum==target_paths P1-P15, pages 5=1+ceil(15/4), pin sha hashes pin, unit 8, caption_font PatrickHand-Regular (V44), held_on empty, no other open V44 U8 copy;
+    page-1 text glyph precheck: U+2192 needs A-212 substitution (in objective)'
   side: ravi
 - pass: 2
   by: noema-queueR384
@@ -232,6 +234,15 @@ critique:
 minted_by: ravi
 history:
 - 2026-12-17T07:25:54+00:00 PLANNED->PENDING minted
+- 2026-12-17T08:33:16+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T08:33:19+00:00 CLAIMABLE->CLAIMED by Production-0332
+- 2026-12-17T08:35:01+00:00 CLAIMED->RUNNING
+- 2026-12-17T08:35:01+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt
+kill_at: '2026-12-17T08:53:19+00:00'
+skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
+skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
