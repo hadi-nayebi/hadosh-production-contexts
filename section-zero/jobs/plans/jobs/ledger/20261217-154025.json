@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "MINTCLEAN-1539d",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U11S4-noema-REG6.md",
+   "job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 490,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint clean regression pair PDF-SEG-DRAFT U11S4 REG6 (graduated v18; consolidated two-beat P10 aspect; first unit-11 draft regression; pass 1 recorded, pass 2 Noema)",
+  "enqueued_at": 1797539976.437499
+ },
+ {
+  "job_id": "SWEEP-1540",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1528-resp.md",
+   "hq/team_ravi/production-20261217-1538__production__1538.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
