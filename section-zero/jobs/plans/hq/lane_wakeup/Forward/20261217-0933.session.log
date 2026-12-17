@@ -1,0 +1,12 @@
+session_id: fwd0933-81d8100170c4417ca49fefd8c70dc7e5
+RUN read skill multi_agent_video_studio + github-actions connector exit 0
+RUN sync fresh head be3f2610363bb55cf73ac2c49092829db5ca7ee6, 38945 tree entries truncated False, sync set present at head, OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12, lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN diff-first targeted fetch 7 priority blobs under fetch_gate exit 0; previous 20261217-0918 resp present at head; unclosed TEST R2/R4 + lane_tldr xreview x3 exit 0
+RUN lane_wake.py --lane Forward --worker Forward-0933 --side noema --claim exit 0 REVIEW PDF-LEGIBILITY-U3-noema-CAL8 fallback, own side review Forward-agent yes IN_REVIEW (duplicate x4)
+RUN jobs.py run-checks PDF-LEGIBILITY-U3-noema-CAL8 --live exit 0 CHECKS GREEN 6/6; pinned run-checks exit 0 CHECKS GREEN 6/6
+RUN materialize/sample python exit 0: 25/25 blobs byte-identical to head tree; 19 panels 6 pass/13 fail, normalised 14.175-14.85 vs min 9, pdf_sha matches, caption_px null p1+p8-p19
+RUN OPS-LANE-RESPOND-noema-R5-R front matter exit 0 CLAIMABLE lane Execute role reviewer (not Forward builder)
+RUN OPS-LANE-WAKEUP v15 deliverable checks exit 0/1 (shape ok; instance claimed_by Execute-0504 != Forward)
+DECIDE verdict evidence YES already stamped 13:48:44Z; responder must not stamp again
+DECIDE duplicate pick x4 is picker gate defect (IN_REVIEW + side_review yes still injected), route with planted case
+SKIP mint/claim/stamp/team/HQ/inbox/dashboard/voice/self-review (worker layer)
