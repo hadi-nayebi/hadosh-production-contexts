@@ -74,8 +74,9 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S3-ravi-REG7
 type_version: 12
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: step 2 wrong mint fill segment_index 2 prev_segment S1; segments.json S3 is index 3 prev S2, objective carry-in from S2, PROD index3/S2; partner noema-REG7 same flaw; delete pair and remint under
+  segments-order gate, never hand-repair
 objective: 'REGRESSION round 7 (graduated PDF-SEG-CONTEXT re-tested; test, no star, accept_output false, FAIL reopens type). Input: unit-09 S3 from DONE PDF-SEGMENT-U9-ravi-R6 (the segmentation ASSEMBLE
   U9 REG5 consumed), a mid-unit segment of a unit never used in SEG-CONTEXT regression (earlier U7S1, U10S1, U12S2, U12S4, U14S2). Objective: continuity carry-in from S2; compare against PDF-SEG-CONTEXT-U9S3-ravi-PROD.
   Same input both sides.'
@@ -128,7 +129,7 @@ standards_ids: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V1
 minted_by: ravi
 hadi_verdict: false
 held_minutes: 0
-held_since: ''
+held_since: '2026-12-17T19:57:32+00:00'
 input_sha: 4fce4f3094c14edb103d26facd7b62b08bfd445b
 critique:
 - pass: 1
@@ -151,6 +152,8 @@ history:
 - 2026-12-17T18:03:55+00:00 PLANNED->PENDING minted
 - 2026-12-17T19:41:54+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T19:53:14+00:00 CLAIMABLE->CLAIMED by Context-1451
+- 2026-12-17T19:57:32+00:00 CLAIMED->BLOCKED step 2 wrong mint fill segment_index 2 prev_segment S1; segments.json S3 is index 3 prev S2, objective carry-in from S2, PROD index3/S2; partner noema-REG7 same
+  flaw; delete pair and remint under segments-order gate, never hand-repair
 maker_run: ''
 transcript_sha: 42e208e4dfe4cb3d7ae4aa3781bd279801fdae14d55d09937664f2fc4a7d07e1
 kill_at: '2026-12-17T20:13:14+00:00'
