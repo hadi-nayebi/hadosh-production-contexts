@@ -1,0 +1,23 @@
+session_id: prod-20261217-1150-2027543b
+11:50:16 step 1 RUN date; ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py; mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch
+11:50:16 step 1 EXIT 0 files present, 20261217-1150 EST
+11:50:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md, plans/AGENTS.md, plans/job_types/AGENTS.md
+11:50:20 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read
+11:50:24 step 3 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20; cat 20261217-1147.md + session.log
+11:50:24 step 3 EXIT 0 previous wake 1147 picked none, resp present
+11:50:29 step 4 RUN python3 -c uuid worker_session
+11:50:29 step 4 EXIT 0 prod-20261217-1150-2027543b
+11:50:33 step 5 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log --oneline -3 FETCH_HEAD
+11:50:36 step 5 EXIT 0 FETCH_HEAD 39582bf8eb, shallow.lock/gc.log repack fatal on stderr (repeat A-122)
+11:50:39 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1150 --side ravi --run-kind production --claim
+11:51:12 step 6 EXIT 4 NONE claimable, 3 noema-side skips, blocked own PDF-FRESH-CHECK-U6-noema-R12
+11:51:15 step 7 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+11:51:15 step 7 EXIT 0 seen; lens allocation
+11:51:18 step 8 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+11:51:18 step 8 EXIT 0 52 open asks, all REPEATED
+11:51:22 step 9 RUN grep PIPELINE generated/claimable-ahead/stars; grep exit/lesson/diagnosis 20261217-1147-resp.md
+11:51:22 step 9 EXIT 0 PIPELINE 15:48:42Z stale ~63m; claimable-ahead ravi 0/0 vs noema 3/3 stars 38/505; 1147 resp exit: none no lesson/diagnosis
+11:51:25 step 10 RUN grep REPEATED ids from asks open output
+11:51:25 step 10 EXIT 0 52 ids for warning line
+11:51:25 DECIDE picked none, caught up, graduation bottleneck, no new ask (all findings repeats)
+11:51:32 step 11 RUN write TLDR + session log; python3 plans/context/jobcommit.py TLDR-P1150 --files TLDR session-log --author ravi

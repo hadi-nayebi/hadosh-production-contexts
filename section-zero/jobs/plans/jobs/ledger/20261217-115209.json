@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "TLDR-B1149",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1149.md",
+   "hq/lane_wakeup/TestB/20261217-1149.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 80,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1149 wakeup picked none backlog freeze",
+  "enqueued_at": 1797526272.5108058
+ },
+ {
+  "job_id": "TLDR-1150",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1150.md",
+   "hq/lane_wakeup/Context/20261217-1150.session.log",
+   "hq/lane_wakeup/TestB/20261217-1149-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1149-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 111,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1149 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1150 wakeup picked none lane_wake exit4",
+  "enqueued_at": 1797526289.9145327
+ },
+ {
+  "job_id": "TLDR-P1150",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1150.md",
+   "hq/lane_wakeup/Production/20261217-1150.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 91,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1150 wakeup picked none exit4 caught up",
+  "enqueued_at": 1797526295.7335625
+ },
+ {
+  "job_id": "SWEEP-1152",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-1149__context__1149.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

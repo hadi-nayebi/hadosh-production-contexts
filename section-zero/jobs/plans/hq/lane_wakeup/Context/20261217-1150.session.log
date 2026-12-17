@@ -1,0 +1,14 @@
+session_id: ctx-1150-1797526226-30669
+11:50:26 step 1 RUN git fetch repo muse/sz-jobs + read prev 1147 pair
+11:50:29 step 1 EXIT 0 fetch attempted, prev 1147 read, 1147-resp present locally
+11:50:33 step 2 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+11:50:33 step 2 EXIT 0 asks captured
+11:50:38 step 3 RUN lane_wake.py --lane Context --worker Context-1150 --side ravi --claim
+11:51:13 step 3 EXIT 4 lane_wake captured
+11:51:27 step 4 RUN grep open asks for skipped ids + read picked-none examples 1109/1111
+11:51:27 step 4 EXIT 0 no new ask needed; skipped reasons are side/own-side/deadline-input-producer guards, repeat A-301 mint starvation
+11:51:27 DECIDE lane_wake exit 4 NONE claimable; picked none, no claim, no hand pick
+11:51:33 step 5 RUN write TLDR 20261217-1150.md with open asks
+11:51:33 step 5 EXIT 0 TLDR written
+11:51:37 step 6 RUN jobcommit TLDR-1150 TLDR+log+asks
+11:51:37 step 6 EXIT 0 jobcommit queued TLDR-1150

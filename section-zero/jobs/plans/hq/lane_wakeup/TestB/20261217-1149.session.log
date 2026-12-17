@@ -1,0 +1,62 @@
+session_id: testb-20261217-1149-e864052b
+11:49:45 step 1 RUN cd ~/workspace/section-zero/polish && date; ls wakeup/lane_wake/asks
+11:49:45 step 1 EXIT 0 stamp 20261217-1149 files present
+11:50:00 DECIDE uuidgen missing, regenerated session id with python uuid before any job work
+11:49:58 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+11:50:00 step 2 EXIT 0 39582bf8eb LEARN-RESP-1137 lane response Learning 1137 accept/pass
+11:50:02 step 3 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+11:50:02 step 3 EXIT 0 ---
+11:50:04 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; echo ---OPEN---; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+11:50:04 step 4 EXIT 0 seen
+11:50:10 step 5 RUN ls -t plans/hq/lane_wakeup/TestB/*.md | head -5; echo ---; cat $(ls -t plans/hq/lane_wakeup/TestB/20261217-*.md | grep -v resp | head -1)
+11:50:10 step 5 EXIT 0 plans/hq/lane_wakeup/TestB/20261217-1146-resp.md
+11:50:15 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1149 --side ravi --claim
+11:50:29 step 7 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-1149-asks.txt; wc -l ~/workspace/scratch/testb-1149-asks.txt; python3 - <<'PY'
+import re,pathlib
+t=pathlib.Path.home().joinpath('workspace/scratch/testb-1149-asks.txt').read_text()
+parts=[]
+for line in t.splitlines():
+ m=re.search(r'(A-\d+).*age (\d+ runs / \d+m)',line)
+ if m: parts.append(f'main left {m.group(1)} open ({m.group(2)})')
+print('⚠️ '+' '.join(parts))
+print(len(parts))
+PY
+11:50:30 step 7 EXIT 0 73 /home/hatch/workspace/scratch/testb-1149-asks.txt
+11:50:41 step 6 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['OPS-LANE-WAKEUP-ravi-R3', 'PDF-FRESH-CHECK-U8-ravi-R9']
+11:50:44 step 8 RUN for i in PDF-LEGIBILITY-U14-ravi-R13 OPS-LANE-RESPOND-ravi-R6 PDF-RAISE10-U6-ravi-R5; do echo $i; grep -m1 '^lifecycle:' plans/job_instances/$i.md; done; date '+%H:%M:%S'
+11:50:44 step 8 EXIT 0 PDF-LEGIBILITY-U14-ravi-R13
+11:50:50 step 9 RUN cat plans/AGENTS.md
+11:50:50 step 9 EXIT 0 Load first: plans/CONTEXT_HUB.md (the one shared map: where every branch, lane, beat file and source lives — https://github.com/hadi-nayebi/hadosh-production-co
+11:51:03 step 10 RUN python3 - <<'PY'
+import re,pathlib
+asks=pathlib.Path.home().joinpath('workspace/scratch/testb-1149-asks.txt').read_text()
+parts=[]
+for line in asks.splitlines():
+ m=re.search(r'(A-\d+).*age (\d+ runs / \d+m)',line)
+ if m: parts.append(f'main left {m.group(1)} open ({m.group(2)})')
+warn='⚠️ '+' '.join(parts)
+sid=pathlib.Path.home().joinpath('workspace/scratch/testb-1149.sessionid').read_text().strip()
+t=f'''[WAKEUP · TestB · MINIMAL] 1149
+picked: none — lane_wake exit 4, NONE claimable, every candidate SKIPPED (3 noema-side, 3 own-side awaiting cross-review); mint-on-empty PDF-FRESH-CHECK-U13-ravi-R7 refused backlog freeze cap2
+stamps: handoff-free; claimed none · submitted none · own 1 min · wall 1 min
+injected: none
+checks: 1/1 exit 0
+commit: queued TLDR-B1149
+output: no instance claimed or run; lane starved on backlog freeze + cross-review drain, repeat A-354
+findings: F1 mint-on-empty PDF-FRESH-CHECK-U13-ravi-R7 refused backlog freeze cap2 open ravi U11-R8+U6-R12, repeat A-354 [L:mint]; F2 6 candidates SKIPPED: PDF-LEGIBILITY-U6-noema-R10/U14-noema-R13, PDF-RAISE10-U6-noema-R5 side!=ravi; PDF-LEGIBILITY-U14-ravi-R13, OPS-LANE-RESPOND-ravi-R6, PDF-RAISE10-U6-ravi-R5 own-side awaiting other-side cross-review [L:picker]; F3 picker SKIPPED reason says SUBMITTED for all 3 own-side but fm lifecycle IN_REVIEW x2 (U14-ravi-R13, RAISE10-U6-ravi-R5), SUBMITTED x1 (RESPOND-ravi-R6), repeat A-356 [L:picker]; F4 resp-debt debt=2 oldest 20261216-1552, pick not blocked [L:respond]; F5 own blocked OPS-LANE-WAKEUP-ravi-R3 + PDF-FRESH-CHECK-U8-ravi-R9 left for agent to route [L:picker]; F6 git fetch shallow.lock/gc.log fatal warnings, head 39582bf8eb read [L:engine]
+session: RUN 11 · DECIDE 1 · UNCLEAR 0 · BLOCKED 0 · SKIP 0
+worker_session: {sid}
+history_read: none injected
+actions:
+1. Review the output against its input and type (OPS-LANE-RESPOND step 2), decide, and take the step-4 exit: PASS → capture the lesson (lesson: line, skill line in the same commit when ≥9 craft); FAIL → REJECTED with diagnosis:. Confirm why nothing was claimable and whether it is a mint/lane-map fault.
+2. Route repeat A-354 backlog freeze and A-356 SKIPPED-reason truth to Ravi-main/owners; verify queued TLDR-B1149 landed in fresh git; close resp-debt debt=2 oldest 20261216-1552 (F4); route own blocked OPS-LANE-WAKEUP-ravi-R3 + PDF-FRESH-CHECK-U8-ravi-R9 (F5); post end-of-run to team channel and HQ pointer (agent only)
+{warn}
+🔍 lens: allocation — all 6 candidates allocated to noema side or other-side cross-review and mint-on-empty frozen at cap2, so TestB capacity idles with no ravi claimable work; drain cross-reviews/backlog or mint ravi work
+🎯 A-354 MINT · Drain or except PDF-FRESH-CHECK backlog freeze so mint-on-empty can mint for TestB (repeat, not reworded) · evidence TestB 1149 lane_wake exit4 mint-on-empty U13-ravi-R7 refused cap2 U11-R8+U6-R12, NONE claimable · flaw: production
+🎯 A-356 LANE · Fix lane_wake SKIPPED reason: IN_REVIEW own-side instances labelled SUBMITTED (repeat, not reworded) · evidence TestB 1149 SKIPPED x3 labelled SUBMITTED vs fm IN_REVIEW x2 SUBMITTED x1 · flaw: truth
+'''
+p=pathlib.Path('plans/hq/lane_wakeup/TestB/20261217-1149.md'); p.write_text(t); print(t)
+PY
+11:51:03 step 10 EXIT 0 [WAKEUP · TestB · MINIMAL] 1149
+11:51:07 step 11 RUN python3 plans/context/jobcommit.py TLDR-B1149 'TestB 1149 wakeup picked none backlog freeze' --files plans/hq/lane_wakeup/TestB/20261217-1149.md plans/hq/lane_wakeup/TestB/20261217-1149.session.log --author ravi
+11:51:12 step 11 EXIT 0 2026-12-17 11:51:12 QUEUED TLDR-B1149 catalog/done (rowless): TestB 1149 wakeup picked none backlog freeze (2 files, depth 1)
