@@ -418,3 +418,18 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T02:14:23Z"}
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T02:21:15Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-17T02:21:15Z"}
+{"ev": "add", "id": "A-81", "job": "sz-manifesto-hourly", "kind": "NOEMA", "resp": "communication", "what": "Noema one-round opinions on PANEL-IMAGE, SEG-IMAGE, ASSEMBLE, SEG-DRAFT graduation explainers (untracked; A-39 covers ASSET-PLAN only)", "evidence": "manifesto 21:00 worker B: 7 graduated explainers in tree, opinions owed 5, only A-39 in asks.jsonl", "concept": "C174", "ts": "2026-12-17T02:24:17Z"}
+{"ev": "add", "id": "A-82", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "truth", "what": "fix pipeline.py DONE count: counts PDF-FRESH-CHECK-U12-noema-R4 DONE while lifecycle SUBMITTED", "evidence": "recount FETCH_HEAD f02b11601: DONE420 SUBMITTED3 vs PIPELINE DONE421 SUBMITTED2, total 497 both", "concept": "C157", "ts": "2026-12-17T02:24:17Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T02:24:25Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T02:24:25Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T02:27:15Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T02:27:15Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T02:28:03Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T02:28:04Z"}
+{"ev": "add", "id": "A-83", "job": "sz-dashboard-30min", "kind": "MINT", "resp": "production", "what": "S1 mint FRESH-CHECK ravi next copy; both sides 0 claimable, review 2/2", "evidence": "compute 21:25 pin b1411285 S1 red 3/3 claimable ravi 0 noema 0, FRESH ravi next copy owed", "concept": "C236", "ts": "2026-12-17T02:28:04Z"}
+{"ev": "add", "id": "A-84", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S2 unblock cross-review: 0 stars in 3h, 4 jobs waiting oldest 144m (FRESH U12, ASSET-ADOPT U7T both submitted)", "evidence": "compute 21:25 S2 red 0 stars in 3h, s2_current cross-review 4 jobs 144m", "concept": "C236", "ts": "2026-12-17T02:28:04Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T02:29:28Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T02:29:28Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T02:29:55Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T02:29:56Z"}
+{"ev": "add", "id": "A-85", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Record BEFORE_DIR/AFTER_DIR (or before-registry sha) on ASSET-ADOPT instances so cross-reviewer can rerun diff_scope verbatim instead of reconstructing before-state", "evidence": "TestB 2122 cross-review ASSET-ADOPT-U7T-noema-R8: deliverable checks 2/3 verbatim, diff_scope exit2 usage ( unset, unrecorded); reconstructed before (entry removed) CHECK PASS but circular", "concept": "C375", "ts": "2026-12-17T02:29:56Z"}

@@ -1,0 +1,29 @@
+session_id: prod-worker-20261216-2125-74192190
+21:25:37 step 1 RUN date; ls OPS-LANE-TLDR.md lane_wake.py asks.py; mkdir -p lane dir scratch
+21:25:37 step 1 EXIT 0 stamp 20261216-2125, files present
+21:25:50 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md (v11)
+21:25:50 step 2 EXIT 0 read worker type
+21:27:26 step 3 RUN ls -t plans/hq/lane_tldr/Production/ | head -20
+21:27:26 step 3 EXIT 0 previous TLDR 2106 present
+21:27:30 step 4 RUN cat 20261216-2106.md and 20261216-2053.md
+21:27:30 step 4 EXIT 0 both picked none caught up, A-49/A-54 repeated
+21:27:38 step 5 RUN cat 20261216-2106-resp.md; ls 20261216-2125*
+21:27:38 step 5 EXIT 0 previous response present (paired), no stamp collision
+21:27:38 DECIDE stamp 2125, worker Production-2125, proceed to fresh git + asks + lane_wake claim
+21:27:54 step 6 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+21:27:58 step 6 EXIT 0 fresh git fetched
+21:28:03 step 7 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+21:28:04 step 7 EXIT 0 asks seen/open/lens read
+21:28:09 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2125 --side ravi --run-kind production --claim
+21:28:28 step 8 EXIT 3 lane_wake claim result above
+21:28:34 step 9 RUN grep PIPELINE/coverage headers; ls plans/plan/PIPELINE.md plans/plan/GRADUATED_COVERAGE* 2>/dev/null; head -80 plans/plan/PIPELINE.md
+21:28:34 step 9 EXIT 0 pipeline read
+21:28:41 step 10 RUN grep -r coverage gaps/held in plans/plan/*.md | head
+21:28:41 step 10 EXIT 0 coverage grep done
+21:29:09 DECIDE picked none exit 3 is caught up not mint fault: PIPELINE 02:14:46Z 0 production open, coverage gaps 0, 15 held; no new MINT ask
+21:29:09 step 11 RUN write plans/hq/lane_tldr/Production/20261216-2125.md
+21:29:09 step 11 EXIT 0 TLDR written
+21:29:16 step 12 RUN grep bound-line counts in TLDR; ls -l plans/hq/asks.jsonl
+21:29:17 step 12 EXIT 0 bound lines once each
+21:29:22 step 13 RUN python3 plans/context/jobcommit.py TLDR-P2125 "Production 2125 picked none caught up" --files plans/hq/lane_tldr/Production/20261216-2125.md plans/hq/lane_tldr/Production/20261216-2125.session.log plans/hq/asks.jsonl --author ravi
+21:29:23 step 13 EXIT 0 jobcommit done
