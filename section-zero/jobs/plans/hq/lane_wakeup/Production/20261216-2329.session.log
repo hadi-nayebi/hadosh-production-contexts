@@ -1,0 +1,35 @@
+session_id: prod2329-b7c6e11a
+23:29:18 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py; mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch
+23:29:18 step 1 EXIT 0 stamp 20261216-2329, type/picker/asks present
+23:29:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v14) and plans/AGENTS.md, plans/job_types/AGENTS.md
+23:29:25 step 2 EXIT 0 worker layer only: pick, execute, seal, commit, report; no review/voice/team post
+23:29:26 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+23:29:28 step 3 EXIT 0 FETCH_HEAD ca2577592 batch 23:29:11; stderr gc.log/shallow.lock repack fatal (repeat, A-122 already open)
+23:29:31 step 4 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20; ls 20261216-2329*
+23:29:31 step 4 EXIT 0 previous wake 2326 with paired resp; no 2329 files yet
+23:29:33 step 5 RUN cat plans/hq/lane_wakeup/Production/20261216-2326.md and 20261216-2326-resp.md
+23:29:33 step 5 EXIT 0 2326 picked none, caught up, resp present; open asks A-49 A-54 A-86 A-96 A-111 A-122 carried
+23:29:40 DECIDE follow PART A only; if nothing claimable, verify caught-up vs owed-unminted before any MINT ask (PDF focus 23:28: capacity to PDF-chain graduation)
+23:29:54 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+23:29:54 step 6 EXIT 0 seen 
+23:30:01 step 7 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+23:30:01 step 7 EXIT 0 6 lines open asks
+23:30:07 step 8 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+23:30:07 step 8 EXIT 0 truth 
+23:30:10 step 9 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2329 --side ravi --run-kind production --claim
+23:30:30 step 9 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED ASSET-ADOPT-U10T-noema-R11: side noema != ravi SKIPPED ASSET-ADOPT-U13T-noema-R10: side noema != ravi SKIPPED PDF-SEG-CONTEXT-U4S1-noema-CAL: side noema != ravi NONE claimable. E
+23:30:34 step 10 RUN grep -n -i -E 'caught up|production.*open|graduated|generated' plans/plan/PIPELINE.md | head -40; ls -l plans/plan/PIPELINE.md plans/plan/GRADUATED_COVERAGE.md 2>&1
+23:30:34 step 10 EXIT 0 pipeline checked
+23:30:48 step 11 RUN grep -i -n 'PDF-SEG-CONTEXT-U4S1-noema-CAL' plans/job_instances/PDF-SEG-CONTEXT-U4S1-noema-CAL.md | head; head -40 plans/job_instances/PDF-SEG-CONTEXT-U4S1-noema-CAL.md
+23:30:48 step 11 EXIT 0 calibration instance inspected
+23:31:14 step 12 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp allocation --concept C146 --what 'apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it' --evidence 'Production 2329 lane_wake exit 4 NONE claimable (3 Noema-side test skips); PIPELINE.md generated 2026-12-17T03:59:26Z predates 23:28 ruling and lists testing 3/3 ASSET-ADOPT, PDF-FRESH-CHECK, PDF-LEGIBILITY'
+23:31:14 step 12 EXIT 0 A-123 
+23:30:55 step 13 RUN grep lifecycle/run_kind/side on the 3 skipped instances; ls 2247-resp in lane_wakeup vs lane_tldr
+23:30:55 step 13 EXIT 2 all 3 skipped are run_kind test, side noema, CLAIMABLE; 2247-resp present only in legacy lane_tldr/Production (A-111 stale)
+23:31:00 step 14 RUN glossary search pipeline/test slots concepts
+23:31:00 step 14 EXIT 0 C146 Test slots (3 + lanes) [PARTIAL] fits PDF-focus slot ask
+23:31:20 DECIDE picked none is caught up, not a mint fault: 0 production open per PIPELINE, all candidates Noema-side test; no MINT ask; capacity to PDF-chain graduation per Hadi 23:28; new ask A-123 for slot/PIPELINE truth
+23:31:56 step 15 RUN write plans/hq/lane_wakeup/Production/20261216-2329.md from asks open output + A-123
+23:31:56 step 15 EXIT 0 TLDR written, picked none MINIMAL
+23:31:56 step 16 RUN python3 plans/context/jobcommit.py TLDR-P2329 'Production 2329 picked none caught up' --files plans/hq/lane_wakeup/Production/20261216-2329.md plans/hq/lane_wakeup/Production/20261216-2329.session.log plans/hq/asks.jsonl --author ravi
+23:31:58 step 16 EXIT 0 2026-12-16 23:31:58 QUEUED TLDR-P2329 catalog/done (rowless): Production 2329 picked none caught up (3 files, depth 2) 
