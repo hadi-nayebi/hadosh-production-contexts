@@ -1,0 +1,38 @@
+session_id: prod-10a6a2aa0d23
+13:38:26 step 1 RUN cd ~/workspace/section-zero/polish && date && mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch && ls plans/job_types/ops/OPS-LANE-WAKEUP.md && cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+13:38:31 step 1 EXIT 0 stamp 20261217-1338, fetch_exit 0
+13:38:40 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15 and plans/AGENTS.md and plans/job_types/AGENTS.md
+13:39:10 step 2 EXIT 0 wakeup type and house rules read
+13:39:15 step 3 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20
+13:39:15 step 3 EXIT 0 previous 1326 pair present; 1319 session log only, no 1319.md
+13:39:30 step 4 RUN head -30 plans/hq/lane_wakeup/Production/20261217-1326.md and 1326-resp.md and 1319.md
+13:39:30 step 4 EXIT 1 1326 picked none/critique flagged, resp present; 1319.md absent
+DECIDE follow cron body exit 3/4/5 picked-none rule over prior critique deviation
+13:40:22 step 5 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-prod-lane-tldr
+13:40:23 step 5 EXIT 0 seen
+13:40:28 step 6 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod-1338-open.txt
+13:40:29 step 6 EXIT 0 59 open-ask lines saved to scratch
+13:40:38 step 7 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+13:40:38 step 7 EXIT 0 lens production
+13:40:45 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1338 --side ravi --run-kind production --claim
+13:46:26 step 8 EXIT 5 nothing production-claimable, blocked own PDF-FRESH-CHECK-U6-noema-R12, critique pass 1 assigned OPS-LANE-RESPOND-ravi-R7, 27 critique passes owed
+DECIDE run picker-assigned critique (Hadi 01:30) instead of idle picked-none stop; report picked CRITIQUE per picker format
+13:46:43 step 9 RUN python3 plans/core/jobs/mint_critique.py audit --ids OPS-LANE-RESPOND-ravi-R7
+13:46:47 step 9 EXIT 0 PENDING p0 clean
+13:47:03 step 10 RUN read OPS-LANE-RESPOND-ravi/noema-R7 front matter, objective, sources, targets, depends_on
+13:47:21 step 10 EXIT 0 same objective/report both sides, distinct resp targets, v15, priority 10, held_on empty; noema copy pass1 clean by Context 18:45Z
+13:47:49 step 11 RUN verify 4 source pins as git blob shas both copies and dep lifecycle
+13:47:50 step 11 EXIT 1 pins 4/4 match both copies; dep parse split on --- failed in script, rechecked step 12
+13:48:05 step 12 RUN grep lifecycle/claimed_by/done_at OPS-LANE-WAKEUP-ravi-R4 and ls resp target
+13:48:05 step 12 EXIT 0 dep DONE claimed Context-0502, resp target absent as expected
+13:48:16 step 13 RUN python3 plans/core/jobs/jobs.py critique OPS-LANE-RESPOND-ravi-R7 --pass 1 --by Production --side ravi --verdict clean --note <evidence>
+13:49:14 step 13 EXIT 0 critique clean recorded, ENG-critique-13483209 queued
+13:49:31 step 14 RUN grep PIPELINE.md production/coverage and sed graduated section
+13:49:52 step 14 EXIT 0 PIPELINE 17:42Z claimable 2 noema/test ravi 0, graduated production held/calibration, caught up
+13:50:03 step 15 RUN grep A-208/A-305/A-111 and 1319 in open asks, ls 1319 files, tail 1319 session log
+13:50:03 step 15 EXIT 0 1319 session log only, stops step 4 13:20:31, no open ask covered it
+13:50:34 step 16 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind LANE --resp communication --concept C425 --what <missing 1319 wake> --evidence <ls evidence>
+13:50:35 step 16 EXIT 0 A-401 registered
+13:51:00 step 17 RUN assemble TLDR 20261217-1338.md with open asks, lens, warning line
+13:51:28 step 17 EXIT 0 TLDR written, 59 open asks re-printed, 57 repeated
+13:51:35 step 18 RUN python3 plans/context/jobcommit.py TLDR-P1338 "Production 1338 critique clean OPS-LANE-RESPOND-ravi-R7" --files plans/hq/lane_wakeup/Production/20261217-1338.md plans/hq/lane_wakeup/Production/20261217-1338.session.log plans/hq/asks.jsonl --author ravi

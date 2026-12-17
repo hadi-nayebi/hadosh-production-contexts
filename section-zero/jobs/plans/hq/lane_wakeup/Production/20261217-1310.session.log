@@ -1,0 +1,28 @@
+session_id: prod-worker-20261217-1310-a1
+13:11:59 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+13:12:01 step 1 EXIT 0 fetch done
+13:12:16 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+13:12:17 step 2 EXIT 0 asks saved scratch
+13:12:42 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1310 --side ravi --run-kind production --claim
+13:13:59 step 3 EXIT 5 lane_wake output scratch
+13:14:13 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U1-noema-CAL9
+13:14:13 step 4 EXIT 0 audit scratch
+13:14:29 step 5 RUN grep frontmatter pair CAL9 + diff
+13:14:29 step 5 EXIT 0 pair inspected
+13:14:57 step 6 RUN python parse objective/sources/pins CAL9 pair
+13:14:57 step 6 EXIT 0 pins parsed
+13:15:26 step 7 RUN grep source/panel_ids CAL9; sha256sum anchor pdf
+13:15:26 step 7 EXIT 0 anchor checked
+13:15:55 step 8 RUN git hash-object sources both copies; cat anchor-record
+13:15:55 step 8 EXIT 0 source pins checked
+13:16:11 step 9 RUN pdftotext anchor per page head
+13:16:14 step 9 EXIT 0 pages inspected
+13:16:47 step 10 RUN python3 plans/core/jobs/jobs.py critique PDF-LEGIBILITY-U1-noema-CAL9 --pass 1 --by Production --side ravi --verdict flagged
+13:16:56 step 10 EXIT 0 critique recorded
+13:17:15 step 11 RUN python3 plans/hq/asks.py add CAL9 C51
+13:17:16 step 11 EXIT 0 ask added
+13:17:50 step 12 RUN write TLDR 20261217-1310.md from asks open output
+13:17:51 step 12 EXIT 0 TLDR written
+13:18:16 DECIDE critique flagged on C51 only; every-page panel_ids not asserted without page viewing
+13:18:16 step 13 RUN python3 plans/context/jobcommit.py TLDR-P1310 critique CAL9 flagged --files TLDR session asks
+13:18:22 step 13 EXIT 0 jobcommit done

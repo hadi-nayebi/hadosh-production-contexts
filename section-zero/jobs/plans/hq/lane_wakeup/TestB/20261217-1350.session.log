@@ -1,0 +1,12 @@
+session_id: testb-worker-20261217-1350-39661-1797533468
+13:51:33 step 1 RUN git fetch + asks seen/open/lens
+13:51:37 step 1 EXIT 0 fetch/asks done
+13:51:57 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1350 --side ravi --claim
+13:53:57 step 2 EXIT 0 lane_wake done see scratch
+13:54:10 step 3 RUN mint_critique audit PDF-STAMP80-U11-noema-R6
+13:54:23 step 3 EXIT 0 audit done
+13:55:14 step 4 RUN jobs.py critique pass5 flagged
+13:55:16 step 4 EXIT 0 critique recorded
+13:56:33 DECIDE critique flagged C4/C17 pass4 unfixed; Context recorded pass5 flagged same during picker run, TestB record refused already-recorded A-302 repeat, A-403 covers fix
+13:56:33 step 5 RUN write TLDR + jobcommit TLDR-B1350
+13:56:33 step 5 EXIT 0 TLDR written

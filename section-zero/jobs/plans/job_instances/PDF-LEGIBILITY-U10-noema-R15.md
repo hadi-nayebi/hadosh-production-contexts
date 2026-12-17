@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-noema-R15
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 hadi_verdict: false
 held_minutes: 0
@@ -284,6 +284,8 @@ history:
 - 2026-12-17T18:00:24+00:00 CLAIMABLE->CLAIMED by Reviews-1248
 - 2026-12-17T18:04:36+00:00 CLAIMED->RUNNING
 - 2026-12-17T18:04:36+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U10-noema-R15/checklist.json
+- 2026-12-17T18:25:33+00:00 SUBMITTED->IN_REVIEW by ravi-Context-agent
+- 2026-12-17T18:25:33+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T18:20:24+00:00'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
@@ -291,6 +293,13 @@ style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: 452c191985fafc86333ac73eb5f8c75da0a0190f
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-LEGIBILITY-U10-noema-R15/checklist.json
+reviewed_at: '2026-12-17T18:25:33+00:00'
+review_wait_minutes: 20.9
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: checks 6/6, checklist 22/22 pass V43 normalised 21.8 fail_count 0, sampled 5/5, partner ravi-R15 panels identical
+  at: '2026-12-17T18:25:33+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

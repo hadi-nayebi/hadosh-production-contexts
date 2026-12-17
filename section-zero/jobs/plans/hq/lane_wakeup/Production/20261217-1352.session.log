@@ -1,0 +1,28 @@
+session_id: prod1352-bd4e0c97
+13:53:34 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+13:53:37 step 1 EXIT 0
+13:53:37 step 2 RUN cat plans/hq/lane_wakeup/Production/20261217-1338.md
+13:53:37 step 2 EXIT 0
+13:53:37 step 3 RUN cat plans/hq/lane_wakeup/Production/20261217-1338-resp.md
+13:53:37 step 3 EXIT 0
+13:53:45 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1352 --side ravi --run-kind production --claim
+13:55:45 step 4 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-FRESH-CHECK-U6-noema-R12'] SKIPPED PDF-LEGIBILITY-U6-noema-R10: side noema != ravi SK
+13:56:06 step 5 RUN read history files + instance front matter
+13:56:06 step 5 EXIT 0 history+fm read
+13:56:37 step 6 RUN verify sources pdffonts pdfinfo pages.json
+13:56:37 step 6 EXIT 0 sources checked
+13:57:19 step 7 RUN extract Tf sizes + render pdftoppm 400
+13:57:20 step 7 EXIT 0 renders done
+13:57:58 step 8 RUN write checklist.json + submit.md
+13:57:58 step 8 EXIT 0 checklist+submit
+13:58:06 step 9 RUN deliverable checks 1-6 from instance front matter
+13:58:08 step 9 EXIT 0 checks run
+13:58:21 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U14-ravi-R19 --output plans/job_instances/PDF-LEGIBILITY-U14-ravi-R19/checklist.json
+13:58:25 step 10 EXIT 0 seal
+13:58:45 step 11 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+13:58:47 step 11 EXIT 0 asks seen/open/lens
+13:59:36 DECIDE all 10 panels pass V43: 12pt PatrickHand, caption 8.06@400 normalised 21.8>=9, no silent panels
+13:59:36 step 12 RUN write TLDR 20261217-1352.md with open asks
+13:59:36 step 12 EXIT 0 TLDR written
+13:59:50 step 13 RUN python3 plans/context/jobcommit.py TLDR-P1352 --files instance checklist renders submit TLDR log --author ravi
+13:59:55 step 13 EXIT 0 jobcommit TLDR-P1352

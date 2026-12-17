@@ -1,0 +1,36 @@
+session_id: worker-TestB-20261217-1325-a1b58e42
+13:26:45 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+13:26:48 step 1 EXIT 0 3e070a1b6 reject1313 repair FINAL100 8 V44 exact depends side-named r-1905
+13:26:48 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+13:26:49 step 2 EXIT 0 seen
+13:26:49 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+13:26:50 step 3 EXIT 0 open 76 lines
+13:26:50 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+13:26:51 step 4 EXIT 0 lens truth
+13:27:14 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1325 --side ravi --claim
+13:33:10 step 5 EXIT 5 REVIEW-DEADLINE PDF-LEGIBILITY-U10-ravi-R15: reassigned -> fallback-lane REVIEW-DEADLINE commit: RD-TestB-18320052 exit 0 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['OPS-LANE-WAKEUP-ravi-R3', 'PDF-FRESH-CHECK-U8-ravi-R9'] 
+13:33:34 DECIDE critique job assigned by picker exit5, no claim; run audit then read both copies
+13:33:34 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FRESH-CHECK-U6-ravi-R20
+13:33:38 step 6 EXIT 0 PDF-FRESH-CHECK-U6-ravi-R20                   PENDING    p0 C3:no paired copy PDF-FRESH-CHECK-U6-noema-R20 
+13:33:48 step 7 RUN sed -n 1,120p plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R20.md; ls plans/job_instances/ | grep PDF-FRESH-CHECK-U6
+13:33:48 step 7 EXIT 0 read R20 frontmatter
+13:34:00 step 8 RUN grep chain_makers/panel_map/skill + sha256sum pinned inputs + check noema R20 absent in FETCH_HEAD
+13:34:00 step 8 EXIT 0 pins checked, noema R20 absent check done
+13:34:21 step 9 RUN git ls-tree FETCH_HEAD grep FRESH-CHECK-U6-R20 both sides; sed chain_makers block; grep depends lifecycle
+13:34:21 step 9 EXIT 0 pair absence confirmed in git, deps read
+13:34:46 UNCLEAR critique pass1 already recorded by Production 18:34Z during picker run; check jobs.py critique help before recording
+13:34:46 step 10 RUN python3 plans/core/jobs/jobs.py critique --help
+13:34:49 step 10 EXIT 0 help read
+13:35:05 step 11 RUN grep -rl defb3b2b plans/context/units/unit-06/fresh_status*.json; cat assemble record; grep STAMP80-U6 depends
+13:35:06 step 11 EXIT 0 truth lens claims checked
+13:35:40 DECIDE picker assigned pass1 but Production landed pass1 flagged 18:34Z during picker run; record independent check as pass2 flagged, C3 unfixed plus objective truth flaw
+13:35:40 step 12 RUN python3 plans/core/jobs/jobs.py critique PDF-FRESH-CHECK-U6-ravi-R20 --pass 2 --by TestB --side ravi --verdict flagged --note <...>
+13:35:49 step 12 EXIT 1 pass 2 refused: TestB is on the minting side (ravi); pass 2+ needs a non-minting critic 
+13:36:01 step 13 RUN python3 plans/core/jobs/jobs.py critique PDF-FRESH-CHECK-U6-ravi-R20 --pass 1 --by TestB --side ravi --verdict flagged --note <same findings>
+13:36:07 step 13 EXIT 1 pass 1 refused: already recorded (pass 2 is owed next); a re-recorded pass is not a second look 
+13:36:31 step 14 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C319 --what <R20 pair> --evidence <...>
+13:36:33 step 14 EXIT 0 A-392 
+13:37:51 step 15 RUN write TLDR plans/hq/lane_wakeup/TestB/20261217-1325.md
+13:37:51 step 15 EXIT 0 TLDR written
+13:38:05 step 16 RUN python3 plans/context/jobcommit.py TLDR-B1325 "TestB 1325 critique R20 flagged race" --files plans/hq/lane_wakeup/TestB/20261217-1325.md plans/hq/lane_wakeup/TestB/20261217-1325.session.log plans/hq/asks.jsonl --author ravi
+13:38:42 step 16 EXIT 0 2026-12-17 13:38:41 QUEUED TLDR-B1325 report/done: TestB 1325 critique PDF-FRESH-CHECK-U6-ravi-R20 flagged, recording race A-302, new A-392 (4 files, depth 64) 

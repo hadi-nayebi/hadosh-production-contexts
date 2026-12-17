@@ -1,0 +1,37 @@
+session_id: prod-80b98dba68c2
+13:25:22 step 1 RUN date; ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py
+13:25:22 step 1 EXIT 0 files present, stamp 20261217-1326
+13:25:30 step 2 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD
+13:25:34 step 2 EXIT 0 fresh head 4b6d38ad67c0 13:19:09 Forward 1300 TLDR picked none
+13:25:40 step 3 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md + plans/AGENTS.md + plans/job_types/AGENTS.md
+13:25:50 step 3 EXIT 0 OPS-LANE-WAKEUP v15 read
+13:26:16 step 4 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20
+13:26:16 step 4 EXIT 0 prev 1310.md+resp exist; 1319.session.log open with no 1319.md yet
+13:26:30 step 5 RUN cat 20261217-1310.md 20261217-1310-resp.md 20261217-1319.session.log
+13:26:31 step 5 EXIT 0 prev critique flagged A-386, resp exit none; concurrent 1319 worker at step 4
+13:26:31 DECIDE proceed to lane_wake claim; claim lock decides vs concurrent 1319 worker, do not duplicate its work
+13:27:07 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+13:27:20 step 6 EXIT 0 asks seen/open exit 0, 57 open lines, lens truth
+13:27:20 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1326 --side ravi --run-kind production --claim
+13:29:57 step 8 RUN head -60 plans/plan/PIPELINE.md; grep -n 'REVIEW OVERDUE\|PRODUCTION CAUGHT\|claimable' plans/plan/PIPELINE.md | head -20
+13:29:57 step 8 EXIT 0 pipeline read for truth lens
+13:30:20 step 9 RUN grep lifecycle/claimed PDF-LEGIBILITY-U14-ravi-R13 local; git show FETCH_HEAD:section-zero/jobs/plans/job_instances/PDF-LEGIBILITY-U14-ravi-R13.md | head -40
+13:30:20 step 9 EXIT 0 U14 R13 lifecycle checked local+fresh for truth lens
+13:32:21 step 10 RUN git fetch fresh head recheck U14-R13 lifecycle
+13:32:21 step 10 EXIT 0 fresh 3010cc5e0b47 13:29 U14-R13 still CLAIMABLE unclaimed vs local IN_REVIEW
+13:32:28 step 7 EXIT 5 lane_wake output saved scratch/prod1326-lane_wake.txt
+13:32:49 step 11 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FRESH-CHECK-U6-ravi-R20
+13:32:57 step 11 EXIT 0 audit saved scratch/prod1326-audit.txt
+13:33:10 step 12 RUN read PDF-FRESH-CHECK-U6-ravi-R20 front matter; ls pair noema-R20; grep skill pins
+13:33:11 step 12 EXIT 0 instance read, pair absent check done
+13:33:22 step 13 RUN sha256sum 3 sources; print objective+deps
+13:33:23 step 13 EXIT 0 pins compared
+13:34:08 step 14 RUN python3 plans/core/jobs/jobs.py critique PDF-FRESH-CHECK-U6-ravi-R20 --pass 1 --by Production --side ravi --verdict flagged --note <C3 no pair; 3/3 pins match; deps DONE; v12>
+13:34:43 step 14 EXIT 0 critique record output saved
+13:35:15 step 15 RUN asks.py add MINT pair-missing R20; asks.py add WORKER U14-R13 seal not in fresh git
+13:35:18 step 15 EXIT 0 asks added (see output)
+13:35:27 step 16 RUN count session log RUN/DECIDE/UNCLEAR/BLOCKED/SKIP; date
+13:36:01 step 17 RUN write plans/hq/lane_wakeup/Production/20261217-1326.md TLDR + open asks reprint
+13:36:02 step 17 EXIT 0 TLDR written
+13:36:11 step 18 RUN python3 plans/context/jobcommit.py TLDR-P1326 critique flagged FRESH-CHECK-U6-R20 no pair --files TLDR session.log plans/hq/asks.jsonl --author ravi
+13:36:38 step 18 EXIT 0 jobcommit output saved

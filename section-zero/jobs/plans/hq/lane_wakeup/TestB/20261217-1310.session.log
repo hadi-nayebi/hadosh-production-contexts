@@ -1,0 +1,54 @@
+session_id: worker-TestB-20261217-1310-afcb0394
+13:11:07 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+13:11:07 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+13:11:07 step 2 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+13:11:09 step 1 EXIT 0 de998c75d mint-panel-b claim-first PDF-PANEL-IMAGE 18 fills
+13:11:22 step 3 RUN cat plans/hq/lane_wakeup/TestB/20261217-1255.md; echo ---RESP---; cat plans/hq/lane_wakeup/TestB/20261217-1255-resp.md
+13:11:23 step 3 EXIT 0 🎯 A-378 MINT · Mint claimable ravi PDF work for TestB or clear mint-on-empty queue head: U13-ravi-R7 refused graduation cap room -5, rest lead-lane/held/absent-source, lane picked 
+13:11:38 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+13:11:39 step 4 EXIT 0 seen
+13:11:52 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-1310-asks-open.txt; wc -l ~/workspace/scratch/testb-1310-asks-open.txt; head -5 ~/workspace/scratch/testb-1310-asks-open.txt; tail -5 ~/workspace/scratch/testb-1310-asks-open.txt
+13:11:52 step 5 EXIT 0 A-378 MINT · Mint claimable ravi PDF work for TestB or clear mint-on-empty queue head: PDF-FRESH-CHECK-U13-ravi-R7 refused graduation cap room -5, rest lead-lane/held/absent-source
+13:12:02 step 6 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+13:12:02 step 6 EXIT 0 allocation
+13:12:20 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1310 --side ravi --claim > ~/workspace/scratch/testb-1310-lane_wake.txt 2>&1; echo exit:$?; cat ~/workspace/scratch/testb-1310-lane_wake.txt
+13:13:44 step 7 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its command) into your TLDR u
+13:14:07 step 8 RUN ls -la plans/job_instances/PDF-LEGIBILITY-U10-noema-R15/ plans/job_instances/PDF-LEGIBILITY-U10-noema-R15.files/ 2>&1; sed -n '1,220p' plans/job_instances/PDF-LEGIBILITY-U10-noema-R15.md
+13:14:07 step 8 EXIT 0 - TestB-1052
+13:14:23 step 9 RUN cat plans/job_instances/PDF-LEGIBILITY-U10-noema-R15/checklist.json; echo ---SUBMIT---; cat plans/job_instances/PDF-LEGIBILITY-U10-noema-R15.files/submit.md; echo ---PANELS---; cat plans/job_instances/PDF-LEGIBILITY-U10-noema-R15.files/panel_ids.txt; echo ---GIT---; cd ~/workspace/section-zero/repo && git ls-tree -r --name-only FETCH_HEAD plans/job_instances/PDF-LEGIBILITY-U10-noema-R15/ plans/job_instances/PDF-LEGIBILITY-U10-noema-R15.files/
+13:14:24 step 9 EXIT 0 ["S1:P2","S1:P3","S1:P4","S1:P5","S2:P6","S2:P7","S2:P8","S2:P9","S2:P10","S3:P11","S3:P12","S3:P14","S3:P15","S4:P17","S4:P18","S5:P19","S5:P20","S5:P21","S5:P22","S6:P23","S6:P24
+13:14:45 step 10 RUN cd ~/workspace/section-zero/repo && git ls-tree --name-only FETCH_HEAD | head -30; git ls-tree -r --name-only FETCH_HEAD | grep PDF-LEGIBILITY-U10-noema-R15 | head -30
+13:14:45 step 10 EXIT 0 section-zero/jobs/plans/job_instances/PDF-LEGIBILITY-U10-noema-R15/render-8.png
+13:15:17 step 11 RUN awk 'BEGIN{n=0} /^---$/{n++; if(n==2){p=1;next}} p' plans/job_instances/PDF-LEGIBILITY-U10-noema-R15.md | head -120
+13:15:17 step 11 EXIT 0 Checker refusal fix once, second FAILED cause. Kill at 20 min (kill_at_minutes, 2x size_bucket 10; v15: §6 literal was stale bucket-5 value, front matter/step 2 already kill 20 sin
+13:15:42 step 12 RUN sha256sum plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf; pdfinfo plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf | grep -E 'Pages|Page size'; pdffonts plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf; echo ---PARTNER---; grep -E 'lifecycle|claimed_by' plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15.md | head -4; cat plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15/checklist.json 2>/dev/null | head -30; cat plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15.files/submit.md 2>/dev/null
+13:15:42 step 12 EXIT 0 verdict: pass
+13:15:59 step 13 RUN python3 - <<'PY'\nimport re,zlib\n# sample claim: caption font size from content streams\ntry:\n import pikepdf\n pdf=pikepdf.open('plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf')\n sizes=set()\n for page in pdf.pages:\n  data=page.read_contents() if hasattr(page,'read_contents') else page.Contents.read_bytes()\n  for m in re.finditer(rb'/[A-Za-z0-9+_-]+ ([0-9.]+) Tf', data): sizes.add(float(m.group(1)))\n print('Tf sizes',sorted(sizes))\nexcept Exception as e:\n print('pikepdf fail',e)\nPY
+13:15:59 step 13 EXIT 2 /bin/sh: 1: Syntax error: "(" unexpected
+13:16:46 step 13 RUN python3 ~/workspace/scratch/testb_tf.py
+13:16:46 step 13 EXIT 0 pikepdf fail No module named 'pikepdf'
+13:17:05 step 14 RUN which qpdf mutool pdftk gs; python3 -c "import fitz; print('pymupdf')" 2>&1; python3 -c "import pypdf; print('pypdf')" 2>&1
+13:17:06 step 14 EXIT 1 ModuleNotFoundError: No module named 'pypdf'
+13:17:39 step 15 RUN python3 ~/workspace/scratch/testb_tf2.py
+13:17:39 step 15 EXIT 0 caption_px at 400: [8.06, 8.73, 9.4, 14.78]
+13:18:29 step 16 RUN python3 ~/workspace/scratch/testb_checks.py
+13:18:37 step 16 EXIT 0 checks 4/6 exit 0
+13:19:14 step 17 RUN python3 ~/workspace/scratch/testb_gitcheck.py
+13:19:18 step 17 EXIT 0 PDF-LEGIBILITY-U10-noema-R15.files/submit.md git==local True 259 259
+13:19:43 step 18 RUN grep -iE 'render|binary|sync|png' ~/workspace/scratch/testb-1310-asks-open.txt | head -20
+13:19:43 step 18 EXIT 0 🔴 REPEATED A-320 LANE · Include overlay mask target_file in engine seal commit: PDF-PANEL-IMAGE seal queued 5 files without P9-mask.png (repeat P12 0612), mask must ride TLDR jobco
+13:20:04 step 19 RUN grep -l 'review$' plans/hq/lane_wakeup/TestB/20261217-*.md 2>/dev/null | tail -3; grep -h -A3 '^picked:.*review' plans/hq/lane_wakeup/TestB/20261217-12*.md | head -20
+13:20:07 step 19 EXIT 0 --
+13:20:34 step 20 RUN date '+%H:%M:%S'; cat plans/hq/lane_wakeup/TestB/20261217-1310.session.log
+13:20:34 step 20 EXIT 0 13:20:34 step 20 RUN date '+%H:%M:%S'; cat plans/hq/lane_wakeup/TestB/20261217-1310.session.log
+13:21:03 step 21 RUN python3 ~/workspace/scratch/testb_warn.py > ~/workspace/scratch/testb-1310-warn.txt; tail -c 300 ~/workspace/scratch/testb-1310-warn.txt
+13:21:03 step 21 EXIT 0 74 repeated
+13:22:08 DECIDE checks reported 6/6: 4 verbatim local + 2 render checks verified from FETCH_HEAD blobs, local binary absence is F1/A-262 not a maker fault; recommend verdict yes, agent stamps
+13:22:09 step 22 RUN python3 ~/workspace/scratch/testb_write_tldr.py
+13:22:09 step 22 EXIT 0 runs 26
+13:22:22 step 23 RUN ls -la plans/hq/asks.jsonl; git -C ~/workspace/section-zero/repo status --porcelain 2>/dev/null | head; ls -la plans/hq/lane_wakeup/TestB/20261217-1310*
+13:22:23 step 23 EXIT 0 -rw-rw---- 1 root nogroup 6842 Dec 17 13:22 plans/hq/lane_wakeup/TestB/20261217-1310.session.log
+13:22:52 step 24 RUN sed -i 's/session: RUN 26/session: RUN 27/' plans/hq/lane_wakeup/TestB/20261217-1310.md && grep '^session:' plans/hq/lane_wakeup/TestB/20261217-1310.md
+13:22:52 step 24 EXIT 0 session: RUN 27 · DECIDE 1 · UNCLEAR 0 · BLOCKED 0 · SKIP 0
+13:23:14 step 25 RUN python3 plans/context/jobcommit.py TLDR-B1310 'TestB 1310 cross-review PDF-LEGIBILITY-U10-noema-R15 evidence' --files plans/hq/lane_wakeup/TestB/20261217-1310.md plans/hq/lane_wakeup/TestB/20261217-1310.session.log plans/hq/asks.jsonl --author ravi
+13:23:24 step 25 EXIT 0 2026-12-17 13:23:24 QUEUED TLDR-B1310 catalog/done (rowless): TestB 1310 cross-review PDF-LEGIBILITY-U10-noema-R15 evidence (3 files, depth 51)

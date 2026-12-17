@@ -1,0 +1,21 @@
+session_id: testb-worker-20261217133959-21783-32607
+13:39:59 step 0 RUN ls/head OPS-LANE-WAKEUP and date (pre-log exploration)
+13:39:59 step 0 EXIT 0 type v15 read, stamp 20261217-1339
+13:40:08 step 1 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+13:40:15 step 1 EXIT 0 fetch+asks done
+13:40:28 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1339 --side ravi --claim
+13:46:33 step 2 EXIT 5 picker output saved scratch/testb_picker.txt
+13:47:02 step 3 RUN mint_critique audit OPS-LANE-RESPOND-ravi-R7; read ravi+noema R7
+13:47:07 step 3 EXIT 0 audit+read done
+13:47:22 step 4 RUN verify pins/dep/input/distinct R6/type version
+13:47:23 step 4 EXIT 0 verified
+13:47:37 step 5 RUN check prior resp, instance_fill keys, critique records
+13:47:40 step 5 EXIT 0 checks done
+13:48:25 step 6 RUN jobs.py critique OPS-LANE-RESPOND-ravi-R7 pass1 flagged
+13:48:34 step 6 EXIT 0 critique recorded
+13:48:56 step 7 RUN jobs.py critique pass2 attempt (Production pass1 clean raced)
+13:49:03 step 7 EXIT 1 pass2 refused expected
+13:49:30 DECIDE correction: step 6 EXIT line code was echo's; critique pass1 actually exit 1 already-recorded (Production clean 18:48Z)
+13:49:30 step 8 RUN write TLDR + asks add A-400 (done step 7) 
+13:49:31 step 8 EXIT 0 TLDR written
+13:50:00 step 9 RUN jobcommit TLDR-B1339

@@ -183,7 +183,7 @@ beat_ids:
 - B094
 - B094.3
 transcript: plans/context/units/unit-10/TRANSCRIPT_LOCKED.md
-transcript_sha: a22f723d4a9db7be87fd7c90cdf587869c92ae002e237ddbbbc73346f830793a
+transcript_sha: 42c28f334711b98ded90e4fd08584503609501c6
 context_pack: plans/job_instances/PDF-SEG-CONTEXT-U10S3-ravi-PROD/context_pack.md
 segments_file: plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json
 unit: unit-10

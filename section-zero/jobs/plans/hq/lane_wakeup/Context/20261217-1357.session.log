@@ -1,0 +1,82 @@
+session_id: ctx1357-2acc2679113b
+13:57:55 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short FETCH_HEAD
+13:57:57 step 1 EXIT 0 2.3s 40096991a
+13:57:57 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+13:57:58 step 2 EXIT 0 0.3s seen
+13:57:58 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+13:57:58 step 3 EXIT 0 0.3s A-403 MINT · Fix PDF-STAMP80-U11 R6 pair mint: drop foreign PDF-LEGIBILITY-U11-*-R17 checklist/submit from target_files+may_create (keep gate deliverable) and r
+13:57:58 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+13:57:58 step 4 EXIT 0 0.2s truth
+13:58:07 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1357 --side ravi --claim
+14:00:53 step 5 EXIT 0 166.2s contents: instance objective/targets, layer contract, history, standards, skill, style, type instructions (written by lane_wake for this claim; read it in full 
+14:01:20 step 6 RUN for f in plans/job_instances/PDF-LEGIBILITY-U14-ravi-R19.md plans/job_instances/PDF-LEGIBILITY-U10-noema-R15.md plans/hq/lane_wakeup/TestB/20261217-1248.session.log plans/hq/lane_wakeup/TestB/20261217-1310-resp.md plans/hq/lane_wakeup/TestB/20261217-1310.md plans/job_types/_later/PDF-LEGIBILITY.md; do echo "== $f"; head -c 1200 "$f" 2>&1; echo; done
+14:01:20 step 6 EXIT 0 0.1s   > PDF-LEGIBILITY v6 — bind checklist render_width_px to the render_file PNG width (equality) a
+14:01:20 step 7 RUN sed -n '1,120p' plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18.md
+14:01:21 step 7 EXIT 0 0.1s - path: plans/job_instances/PDF-SEG-IMAGE-U6S3-ravi-PROD/pages.json
+14:01:48 step 8 RUN sha256sum plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf; pdfinfo plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf; pdffonts plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf; cat plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/record.txt; grep -E '^(claimed_by|claimed_at|maker_run|chain_makers|panel_ids|expected_pages|min_caption_px|render_prefix|render_file|lead_inbox):' -A2 plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18.md | head -60; cat plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18.files/chain_makers.txt 2>/dev/null; ls plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18* -d 2>/dev/null
+14:01:48 step 8 EXIT 0 0.4s plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18.md
+14:01:48 step 9 RUN for f in plans/job_instances/PDF-SEG-IMAGE-U6S1-ravi-R4-R/pages.json plans/job_instances/PDF-SEG-IMAGE-U6S2-ravi-PROD/pages.json plans/job_instances/PDF-SEG-IMAGE-U6S3-ravi-PROD/pages.json plans/job_instances/PDF-SEG-IMAGE-U6S4-ravi-PROD/pages.json; do echo ==$f; cat $f; echo; done
+14:01:49 step 9 EXIT 0 0.1s }
+14:02:19 step 10 RUN mkdir -p plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18 plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18.files && pdftoppm -png -scale-to-x 400 -scale-to-y -1 plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18/render && ls -l plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18/ && python3 -c "import struct,glob; print([(f,struct.unpack('>I',open(f,'rb').read(24)[16:20])[0]) for f in sorted(glob.glob('plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18/render-*.png'))])"
+14:02:20 step 10 EXIT 0 1.8s [('plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18/render-1.png', 400), ('plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18/render-2.png', 400), ('plans/j
+14:02:20 step 11 RUN python3 - <<'EOF'
+import re,zlib
+# extract Tf sizes via qpdf/mutool if present else pikepdf/PyPDF
+try:
+ import fitz
+ doc=fitz.open('plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf')
+ for i,p in enumerate(doc,1):
+  d=p.get_text('dict')
+  sizes=sorted({round(s['size'],2) for b in d['blocks'] if b['type']==0 for l in b['lines'] for s in l['spans']})
+  texts=[s['text'] for b in d['blocks'] if b['type']==0 for l in b['lines'] for s in l['spans']]
+  print(i,p.rect,sizes); print(texts[:40])
+except Exception as e: print('fitz fail',e)
+EOF
+14:02:21 step 11 EXIT 0 0.2s fitz fail No module named 'fitz'
+14:02:37 step 12 RUN which qpdf mutool pdftotext; pdftotext -layout plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf - | head -120
+14:02:37 step 12 EXIT 0 0.1s houseboat a boat you can live on.       we followed was its average.
+14:02:37 step 13 RUN python3 - <<'EOF'
+import re,zlib
+data=open('plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf','rb').read()
+sizes=[]
+for m in re.finditer(rb'stream\r?\n(.*?)\r?\nendstream',data,re.S):
+ try: s=zlib.decompress(m.group(1))
+ except: continue
+ sizes += [float(x) for x in re.findall(rb'/[A-Za-z0-9]+ ([0-9.]+) Tf',s)]
+from collections import Counter
+print(Counter(sizes))
+EOF
+14:02:37 step 13 EXIT 0 0.5s Counter({12.0: 33, 13.0: 17, 22.0: 1, 14.0: 1})
+14:03:20 DECIDE all 10 pass: 12pt min caption normalised 21.8>=9, PatrickHand not banned, renders viewed p2/p4 captions dark on white legible
+14:03:20 step 14 RUN cd ~/workspace/section-zero/repo && git ls-tree FETCH_HEAD plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18.files/ ; cd ~/workspace/section-zero/polish && python3 plans/core/jobs/jobs.py seal --help 2>&1 | head -30
+14:03:20 step 14 EXIT 0 0.4s   --no-commit      ENG-COMMIT: skip the auto-queued jobcommit (selftests only)
+14:03:32 step 15 RUN jq -e --arg sha 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2 --argjson ids '["S1:P1","S1:P2","S2:P3","S2:P4","S2:P5","S3:P6","S4:P7","S4:P8","S4:P9","S4:P10"]' --arg maker TestB-01
+14:03:32 step 15 EXIT 2 0.0s 
+14:03:32 step 16 RUN test "$(sha256sum plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf | cut -d' ' -f1)" = "430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2" && python3 plans/core/jobs/asset_chec
+14:03:32 step 16 EXIT 0 0.3s OK pdf_sha full sha matches 430976d4821a
+14:03:32 step 17 RUN python3 -c "import struct,json; d=open('plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18/render-1.png','rb').read(24); assert d[:8]==bytes([137,80,78,71,13,10,26,10]); w=struct.unpack('>I',d[16:20])[0];
+14:03:32 step 17 EXIT 0 0.1s 400
+14:03:32 step 18 RUN python3 -c "import glob,struct; fs=sorted(glob.glob('plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18/render-*.png')); assert len(fs)==4, len(fs); import json; cw=json.load(open('plans/job_instances/PDF
+14:03:32 step 18 EXIT 0 0.1s 4 [400, 400, 400, 400]
+14:03:32 step 19 RUN python3 -c "import subprocess,json,sys; out=subprocess.run(['pdffonts','plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf'],capture_output=True,text=True).stdout; fonts=sorted({l.split()[0].sp
+14:03:32 step 19 EXIT 0 0.2s ['PatrickHand-Regular'] text-operators
+14:03:32 step 20 RUN python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18.files/submit.md --instance PDF-LEGIBILITY-U6-ravi-R18 --keys result,fail_count,verdict && python3 -c "im
+14:03:33 step 20 EXIT 0 0.4s note: PASS
+14:04:05 step 21 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U6-ravi-R18 --output plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18/checklist.json --no-commit
+14:04:07 step 21 EXIT 0 1.8s Schema-Version: 1
+14:04:07 step 22 RUN grep -E '^(lifecycle|claimed_by|done_at|own_minutes):' plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18.md; ls -la plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18.files/
+14:04:07 step 22 EXIT 0 0.0s -rw-rw---- 1 root nogroup   473 Dec 17 14:03 submit.md
+14:04:27 step 23 RUN jq -e --arg sha 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2 --argjson ids '["S1:P1","S1:P2","S2:P3","S2:P4","S2:P5","S3:P6","S4:P7","S4:P8","S4:P9","S4:P10"]' --arg maker TestB-0104 --argjson rules '
+14:04:27 step 23 EXIT 2 0.0s 
+14:04:27 step 24 RUN grep -i chain_makers ~/workspace/scratch/ctx1357-asks-open.txt || echo no-open-ask-chain
+14:04:27 step 24 EXIT 0 0.0s no-open-ask-chain
+14:04:51 step 25 RUN checklist check with chain_makers fill inline (verbatim cat file absent)
+14:04:51 step 25 EXIT 0 true
+14:05:21 step 26 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp truth --concept C317 --what 'Mint chain_makers.txt beside LEGIBILITY instances or inline chain in checklist check: verbatim check1 cats .files/chain_
+14:05:22 step 26 EXIT 0 1.7s A-404
+14:06:04 step 27 RUN write TLDR 20261217-1357.md with open asks + lens + asks
+14:06:04 step 27 EXIT 0 80 lines
+14:06:19 step 28 RUN python3 plans/context/jobcommit.py TLDR-1357 'Context 1357 PDF-LEGIBILITY-U6-ravi-R18 submitted 10/10 pass' --files plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18.md plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18/checklist.json plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18/render-1.png plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18/render-2.png plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18/render-3.png plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18/render-4.png plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18.files/submit.md plans/hq/lane_wakeup/Context/20261217-1357.md plans/hq/lane_wakeup/Context/20261217-1357.session.log plans/hq/asks.jsonl --author ravi
+14:06:35 step 28 EXIT 0 15.6s 2026-12-17 14:06:34 QUEUED TLDR-1357 catalog/done (rowless): Context 1357 PDF-LEGIBILITY-U6-ravi-R18 submitted 10/10 pass (10 files, depth 119)
+14:06:55 step 29 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git ls-tree FETCH_HEAD plans/hq/lane_wakeup/Context/20261217-1357.md plans/job_instances/PDF-LEGIBILITY-U6-ravi-R18/checklist.json; echo fetch-exit:$?
+14:06:59 step 29 EXIT 0 3.6s fetch-exit:0

@@ -215,7 +215,6 @@ priority: 1
 hadi_exception: 'Hadi 2026-12-17 12:35-12:42 EST main chat: mint ALL star-farming test rounds for every ungraduated PDF-chain type at once, now (all of them, not two or three at a time); renews Hadi 2026-12-16
   23:38-23:50 mint-all and D67 reservoir'
 minted_by: ravi
-skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 accept_output: false
 hadi_verdict: false
 held_minutes: 0

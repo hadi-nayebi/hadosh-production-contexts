@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261217-1338-a1
+13:38:50 step 0 RUN mkdir -p plans/hq/lane_wakeup/Context ~/workspace/scratch; ls OPS-LANE-WAKEUP.md; date
+13:38:50 step 0 EXIT 0 type file exists, stamp 20261217-133850
+13:39:20 step 1 RUN git fetch muse/sz-jobs; asks seen/open/lens; lane_wake claim
+13:39:40 step 1 EXIT 0 fetch ok, asks open many repeated, lens communication
+13:39:40 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1338 --side ravi --claim
+13:44:32 step 2 EXIT 5 nothing claimable, CRITIQUE pass1 OPS-LANE-RESPOND-noema-R7, resp-debt debt=6 oldest 20261216-0944, FETCH_HEAD unreadable in mint gate
+13:44:32 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids OPS-LANE-RESPOND-noema-R7; read instance head
+13:45:34 step 3 EXIT 0 audit p0 clean; sources 4/4 git-blob match; dep OPS-LANE-WAKEUP-ravi-R4 DONE; partner ravi-R7 same objective distinct resp target; type v15 current
+13:45:34 step 4 RUN python3 plans/core/jobs/jobs.py critique OPS-LANE-RESPOND-noema-R7 --pass 1 --by Context --side ravi --verdict clean
+13:46:56 step 4 EXIT 0 critique pass1 clean recorded, ENG-critique-13454703 queued
+13:46:56 step 5 RUN write TLDR 20261217-1338.md with asks open appended; count session
+13:46:58 step 5 EXIT 0 TLDR written
+13:47:17 step 6 RUN python3 plans/context/jobcommit.py TLDR-1338 ... --files TLDR session log
