@@ -1,0 +1,13 @@
+session_id: execute-0416-9dcfff6037834eaf
+RUN sync.py changed-files fetch 29 head 65355d74e622 exit 0
+DECIDE fresh types OPS-LANE-WAKEUP v15 / RESPOND v15 / TLDR v12 over scheduled v10/v9; report in lane_wakeup/
+DECIDE sync filter extended to all APPROVED/storyboard unit PDFs (0410 CLAIM REFUSED U14 missing unit-03)
+RUN lane_wake.py --lane Execute --worker Execute-0416 --side noema --claim exit 0 claimed PDF-ASSEMBLE-U14-noema-REG5 kill_at 2026-12-17T09:41:52+00:00 resp-debt debt=3 oldest 20261217-0355
+SKIP own-side SUBMITTED instances (other-side cross-review), side-ravi
+RUN source pin check 8/8 git blob sha match exit 0
+RUN build_unit_pdf.py --instance <path> exit 1 (instance id expected, not path) then --instance PDF-ASSEMBLE-U14-noema-REG5 exit 0 pdf sha bf53f85a
+RUN pdf_checks.py panel-map --emit exit 0 keys P1-P10
+RUN font_pin_check.py --glyphs --overlay-ok exit 0 (A-212 arrow substitution)
+RUN pdftoppm render page1+2 viewed: score 66.0, panels upright, no blank
+RUN deliverable checks verbatim 8/8 exit 0
+RUN jobs.py seal --no-commit exit 0 SUBMITTED own 2.7
