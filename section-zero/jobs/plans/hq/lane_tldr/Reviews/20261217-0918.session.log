@@ -1,0 +1,11 @@
+session_id: reviews-0918-54aaffa5
+RUN sync diff-first seed reviews-20261217-0908 head 54aaffa5187a0d2ac7661d0075120452c2af4cef fetch 5 exit 0 sync set verified
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer prev landed 20261217-0548+resp
+RUN SZ_HEAD_SHA=54aaffa5187a0d2ac7661d0075120452c2af4cef lane_wake --lane Reviews --worker Reviews-0918 --side noema --claim exit 0 picked none REVIEW fallback OPS-LANE-WAKEUP-noema-R4
+RUN jobs.py run-checks OPS-LANE-WAKEUP-noema-R4 --live exit 0 2/2 CHECKS GREEN
+RUN blob sha match instance/report/session-log vs fresh tree; GET git/commits e29a121a856789be383a39eee774705fd21c7642 status 200; GET git/commits fb56f61fe2edad161fdeec235102b7fb30b10cb4 status 200
+DECIDE sample 4/5 correct, stamps own/wall 27.0 vs engine own_minutes 12.6 wrong minor, recommend agent verdict yes
+DECIDE resp-debt escalation-only v12, pick not blocked; 0608-0908 WAKEUPs not landed named
+DECIDE worker never stamps, never mints, no own-production review
+SKIP OPS-LANE-RESPOND-noema-R5 own-side cross-review owed other side
+SKIP MINT-ON-EMPTY entries left, worker minted nothing
