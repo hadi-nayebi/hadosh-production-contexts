@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-ravi-R15
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 hadi_verdict: false
 held_minutes: 0
@@ -275,12 +275,22 @@ history:
 - 2026-12-17T17:51:54+00:00 CLAIMABLE->CLAIMED by Context-1246
 - 2026-12-17T17:55:29+00:00 CLAIMED->RUNNING
 - 2026-12-17T17:55:29+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15/checklist.json
+- 2026-12-17T17:58:04+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 kill_at: '2026-12-17T18:11:54+00:00'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15/checklist.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 6/6, checklist 22/22 lettered panels pass V43 caption normalised 21.77 floor 9, fail_count 0, renders 1-8 present
+  at: '2026-12-17T17:58:04+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T17:58:04+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

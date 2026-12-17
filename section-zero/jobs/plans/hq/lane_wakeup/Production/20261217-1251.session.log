@@ -1,0 +1,34 @@
+session_id: prod-37dcc4f361262fea
+12:51:07 step 1 RUN cd polish; date; ls OPS-LANE-WAKEUP lane_wake asks; mkdir Production scratch
+12:51:07 step 1 EXIT 0 stamp 20261217-1251
+12:51:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md
+12:51:20 step 2 EXIT 0 v15 read
+12:51:25 step 3 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:51:30 step 3 EXIT 0 FETCH_HEAD ffd170108
+12:51:40 step 4 RUN ls -t plans/hq/lane_wakeup/Production | head -20
+12:51:40 step 4 EXIT 0 prev 1243 + resp present
+12:51:45 step 5 RUN cat 20261217-1243.md and -resp.md
+12:51:45 step 5 EXIT 0 prev picked none exit4; resp exit none no lesson (A-298 repeat)
+12:51:59 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1251 --side ravi --run-kind production --claim
+12:54:30 step 6 EXIT 5 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-FRESH-CHECK-U6-noema-R12'] CRITIQUE: own role(s) had nothing pickable; 5 test round(s) owe a critique pass this lane may record CRITIQUE JOB: pass 1 on PDF-LEGIBILITY-U11-ravi-R17 (no c
+DECIDE lane_wake exit 5 offered CRITIQUE pass1 PDF-LEGIBILITY-U11-ravi-R17; doing critique (1226 precedent, capacity to graduation) not idle picked-none
+12:54:52 step 7 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U11-ravi-R17
+12:54:57 step 7 EXIT 0 audit done
+12:55:07 step 8 RUN ls/read PDF-LEGIBILITY-U11-ravi-R17 + noema pair front matter objective source depends held
+12:55:08 step 8 EXIT 0 pair read
+12:55:21 step 9 RUN python inspect objective/source/deps/panel_ids/silent/checks both copies + verify pins
+12:55:22 step 9 EXIT 0 inspected
+12:55:40 step 10 RUN verify 9 source pins git hash-object, dep lifecycles, panel_ids in check, silent in pages.json, pdf sha256
+12:55:42 step 10 EXIT 0 verified
+12:56:11 step 11 RUN diff ravi/noema R17 pair
+12:56:11 step 11 EXIT 0 pair same input side-named only
+12:56:21 step 12 RUN python3 plans/core/jobs/jobs.py critique PDF-LEGIBILITY-U11-ravi-R17 --pass 1 --by Production --side ravi --verdict clean --note ...
+12:56:44 step 12 EXIT 0 ENG-COMMIT QUEUED ENG-critique-12563001 1 file(s) 2026-12-17 12:56:43 QUEUED ENG-critique-12563001 catalog/done (rowless): engine critique: PDF-LEGIBILITY-U11-ravi-R17 (1 files, depth 16) CRITIQUE PDF-LEGIBILITY-U11-ravi-R17 pass 1 clean by Production 
+12:56:54 step 13 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+12:57:00 step 13 EXIT 0 asks+lens read
+12:57:07 step 14 RUN head/grep PIPELINE.md production claimable stars overdue
+12:57:07 step 14 EXIT 0 pipeline read
+12:57:25 step 15 RUN write TLDR 20261217-1251.md with asks open lines
+12:57:26 step 15 EXIT 0 TLDR written
+12:57:38 step 16 RUN jobcommit TLDR-P1251 TLDR+session log (+asks.jsonl if changed)
+12:57:48 step 16 EXIT 0 jobcommit done

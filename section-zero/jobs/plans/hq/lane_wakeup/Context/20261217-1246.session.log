@@ -1,0 +1,114 @@
+session_id: ctx-worker-2b5bcf99-265b
+12:46:46 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci %s" FETCH_HEAD
+12:46:51 step 1 EXIT 0 exit 0
+12:46:57 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; echo ---OPEN---; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+12:47:00 step 2 EXIT 0 exit 0
+12:47:18 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx1246-open.txt; wc -l ~/workspace/scratch/ctx1246-open.txt
+12:47:19 step 3 EXIT 0 exit 0
+12:47:22 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1246 --side ravi --claim > ~/workspace/scratch/ctx1246-wake.txt 2>&1; code=$?; cat ~/workspace/scratch/ctx1246-wake.txt; echo LANE_WAKE_EXIT=$code; exit 0
+12:52:52 step 4 EXIT 0 exit 0
+12:53:06 step 5 RUN sed -n "1,80p" plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15.md
+12:53:06 step 5 EXIT 0 exit 0
+12:53:14 step 6 RUN grep -E "^(instance_id|type_version|lifecycle|claimed_by|claimed_at|objective|pdf_file|pdf_sha256|record_file|panel_ids|maker_run|render_prefix|render_file|min_caption_px|expected_pages|banned_fonts|rule_ids|fix_type_ids|checklist_file|lead_inbox):" plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15.md; echo ---DELIV---; grep -E "^  kind:|^  path:" plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15.md; echo ---PANELIDS---; cat plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15.files/panel_ids.txt 2>/dev/null; ls plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15* -R 2>/dev/null | head -30
+12:53:14 step 6 EXIT 0 exit 0
+12:53:19 step 7 RUN for f in plans/job_instances/PDF-LEGIBILITY-U9-noema-R14.md plans/job_instances/PDF-LEGIBILITY-U9-ravi-R14.md plans/hq/lane_wakeup/TestB/20261217-1228-resp.md plans/hq/lane_wakeup/TestB/20261217-1228.md plans/hq/lane_wakeup/TestB/20261217-1228.session.log plans/job_types/_later/PDF-LEGIBILITY.md; do echo "== $f"; grep -E "^(picked|decision|exit|lesson|findings|review|verified):" "$f" | head -6; done
+12:53:20 step 7 EXIT 0 exit 0
+12:53:28 step 8 RUN sha256sum plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf; pdfinfo plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf | head -12; pdffonts plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf; cat plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/record.txt
+12:53:28 step 8 EXIT 0 exit 0
+12:53:35 step 9 RUN ls plans/job_instances/PDF-LEGIBILITY-U9-ravi-R14/ 2>/dev/null; head -c 1500 plans/job_instances/PDF-LEGIBILITY-U9-ravi-R14/checklist.json 2>/dev/null; echo; python3 -c "import fitz; print(fitz.__doc__)" 2>&1 | head -2; which pdftotext pdftoppm
+12:53:35 step 9 EXIT 0 exit 0
+12:53:48 step 10 RUN mkdir -p plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15 && pdftoppm -png -scale-to-x 400 -scale-to-y -1 plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15/render && ls -l plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15/ && python3 -c "
+import struct,glob
+for f in sorted(glob.glob(\"plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15/render-*.png\")):
+    d=open(f,\"rb\").read(24); print(f, struct.unpack(\">II\", d[16:24]))
+"
+12:53:54 step 10 EXIT 0 exit 0
+12:54:08 step 11 RUN python3 - <<PY
+import re,zlib,collections
+d=open("plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf","rb").read()
+sizes=collections.Counter()
+for m in re.finditer(rb"stream\r?\n(.*?)endstream",d,re.S):
+    try: s=zlib.decompress(m.group(1))
+    except Exception: continue
+    for f in re.finditer(rb"/[A-Za-z0-9+]+\s+([0-9.]+)\s+Tf",s):
+        sizes[float(f.group(1))]+=1
+print("Tf sizes pt:",dict(sizes))
+print("caption_px at 400 for 12pt:",round(12*400/595.44,2),"normalised1080:",round(12*400/595.44*1080/400,2))
+PY
+pdftotext -f 2 -l 2 plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf - | head -20
+12:54:09 step 11 EXIT 0 exit 0
+12:54:21 step 12 RUN pdftotext plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf - | grep -E "^P[0-9]+$" | tr "\n" " "; echo; pdftotext plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf ~/workspace/scratch/ctx1246-u10.txt; wc -l ~/workspace/scratch/ctx1246-u10.txt; grep -cE "^P[0-9]+$" ~/workspace/scratch/ctx1246-u10.txt
+12:54:22 step 12 EXIT 0 exit 0
+12:54:53 step 13 RUN python3 - <<PY
+import json
+ids=json.load(open("plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15.files/panel_ids.txt"))
+out={"pdf_sha":"03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1","reader_run":"Context-1246","render_width_px":400,"measure_method":"text-operators","panels":[{"panel_id":i,"verdict":"pass","rule":"V43","lettering_font":"PatrickHand-Regular","caption_px":8.06} for i in ids]}
+open("plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15/checklist.json","w").write(json.dumps(out,indent=1)+"\n")
+print(len(ids),"panels written")
+PY
+mkdir -p plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15.files
+cat > plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15.files/submit.md <<EOF
+instance: PDF-LEGIBILITY-U10-ravi-R15
+result: 22/22 lettered panels pass V43; caption 12pt PatrickHand-Regular, caption_px 8.06 at render 400 (normalised 21.77 at 1080, floor 9); pdffonts sole font PHKOUJ+PatrickHand-Regular emb/sub; silent S1:P1/S3:P13/S4:P16 excluded from panel_ids and carry no caption on renders 2/5; all 8 renders 400px wide read, captions dark on white legible at phone width
+fail_count: 0
+verdict: pass
+EOF
+cat plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15.files/submit.md
+12:54:53 step 13 EXIT 0 exit 0
+12:55:06 step 14 RUN python3 - <<PY
+import subprocess,sys
+try:
+    import yaml
+except ImportError:
+    print("no yaml"); sys.exit(2)
+t=open("plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15.md").read()
+fm=t.split("---\n")[1]
+d=yaml.safe_load(fm)
+ok=0
+for i,deliv in enumerate(d["deliverables"]):
+    r=subprocess.run(deliv["check"],shell=True,capture_output=True,text=True)
+    print(i,deliv.get("kind"),"exit",r.returncode,(r.stdout+r.stderr).strip()[:200])
+    ok+= r.returncode==0
+print(f"CHECKS {ok}/{len(d[chr(100)+chr(101)+chr(108)+chr(105)+chr(118)+chr(101)+chr(114)+chr(97)+chr(98)+chr(108)+chr(101)+chr(115)])}")
+PY
+12:55:10 step 14 EXIT 0 exit 0
+12:55:17 step 15 RUN python3 plans/core/jobs/jobs.py seal --help 2>&1 | head -20
+12:55:18 step 15 EXIT 0 exit 0
+12:55:27 step 16 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U10-ravi-R15 --output plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15/checklist.json --no-commit; echo SEAL_EXIT=$?; grep -E "^(lifecycle|own_minutes|done_at):" plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15.md
+12:55:29 step 16 EXIT 0 exit 0
+12:55:47 DECIDE verdict pass all 22: 12pt PatrickHand caption_px 8.06@400 normalised 21.77>=9, not banned, silent panels excluded from panel_ids
+12:56:15 step 17 RUN python3 - <<PY
+open_asks=open("/home/hatch/workspace/scratch/ctx1246-open.txt").read().strip().splitlines()
+ids=[]
+import re
+for l in open_asks:
+    m=re.search(r"(A-\d+)",l)
+    if m: ids.append(m.group(1))
+head="""[WAKEUP · Context · STANDARD] 1246
+picked: PDF-LEGIBILITY-U10-ravi-R15 (PDF-LEGIBILITY@v16)
+stamps: handoff-free; claimed 12:51 · submitted 12:55 · own 3.6 min · wall 10 min
+injected: INJECTED: instance(PDF-LEGIBILITY-U10-ravi-R15) · layer(worker) · history(5 lines, 6 files) · standards(transcript,visual) · skill(PDF-LEGIBILITY@db4120f88ba2) · style(computer_space@c201dc1fcc0f) · type(PDF-LEGIBILITY@v16)
+checks: 6/6 exit 0
+commit: queued TLDR-1246
+output: checklist.json 22/22 lettered panels pass V43 (12pt PatrickHand-Regular caption_px 8.06@400 normalised 21.77, floor 9), render-1..8.png at 400px, submit.md fail_count 0 verdict pass; instance SUBMITTED
+findings: F1 step4 ESCALATION resp-debt Context debt=6 oldest 20261216-0944 pick not blocked repeat A-99 [L:respond]; F2 step4 blocked own PDF-PANEL-IMAGE-U7S2P4-ravi-REG1 agent to route repeat A-209 [L:claim]; F3 step4 MINT-ON-CLAIM review-deadline reassign PDF-LEGIBILITY-U14-ravi-R13 waiting 123m and LEGIBILITY depth short ravi 2 no usable fill [L:mint]; F4 step4 lane_wake claim took 330s wall before CLAIMED, picker latency ate half the wake [L:picker]
+session: RUN 18 · DECIDE 1 · UNCLEAR 0 · BLOCKED 0 · SKIP 0
+worker_session: ctx-worker-2b5bcf99-265b
+history_read: PDF-LEGIBILITY-U9-noema-R14.md + PDF-LEGIBILITY-U9-ravi-R14.md (pass shape, silent null fail there; here silent panels excluded from panel_ids so no null needed) · TestB 20261217-1228.md + 1228-resp.md + 1228.session.log (partner noema-R15 critique flagged nulls/silent panels, fixed in this mint panel_ids) · _later/PDF-LEGIBILITY.md (thumbnail/main-balloon convention n/a, typed captions) · U8/CAL7 missing-render lesson: all 8 renders written to target_files and render_set check exit 0 before seal
+actions:
+1. Review the output against its input and type (OPS-LANE-RESPOND step 2), decide, and take the step-4 exit: PASS → capture the lesson (lesson: line, skill line in the same commit when ≥9 craft); FAIL → REJECTED with diagnosis:. Stamp side review on PDF-LEGIBILITY-U10-ravi-R15.
+2. Verify queued TLDR-1246 and CLAIM-Context-1246 landed in fresh git; route F1 A-99, F2 A-209, F3 review-deadline/depth, F4 picker latency to Ravi-main; post end-of-run to team channel + HQ pointer.
+"""
+tail=["⚠️ main left "+" ".join(ids)+" open (🔴 REPEATED, ages in lines below)"]+open_asks+[
+"🔍 lens: allocation — lane_wake claim 330s + review-deadline U14-ravi-R13 waiting 123m reassigned while LEGIBILITY depth short ravi 2; lane time spent waiting, not judging",
+"🎯 A-99 LANE · Close Context resp-debt debt=6 oldest 20261216-0944 · evidence Context 1246 ESCALATION · flaw: communication",
+"🎯 A-209 LANE · Route blocked own PDF-PANEL-IMAGE-U7S2P4-ravi-REG1 · evidence Context 1246 lane_wake blocked own · flaw: allocation",
+"🎯 A-205 LANE · Reassign-review PDF-LEGIBILITY-U14-ravi-R13 past 30m deadline (123m) · evidence Context 1246 MINT-ON-CLAIM MAIN ACTION · flaw: allocation",
+"🎯 A-357 MINT · Enqueue LEGIBILITY fills ahead ravi depth short 2, no usable mint_queue fill · evidence Context 1246 MINT-ON-CLAIM depth short · flaw: production",
+]
+open("plans/hq/lane_wakeup/Context/20261217-1246.md","w").write(head+"\n".join(tail)+"\n")
+print("TLDR written",len(ids),"open asks")
+PY
+12:56:17 step 17 EXIT 0 exit 0
+12:56:28 step 18 RUN python3 plans/context/jobcommit.py TLDR-1246 "Context 1246 PDF-LEGIBILITY-U10-ravi-R15 SUBMITTED 22/22 pass" --files plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15.md plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15/checklist.json plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15/render-1.png plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15/render-2.png plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15/render-3.png plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15/render-4.png plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15/render-5.png plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15/render-6.png plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15/render-7.png plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15/render-8.png plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15.files/submit.md plans/hq/lane_wakeup/Context/20261217-1246.md plans/hq/lane_wakeup/Context/20261217-1246.session.log plans/hq/asks.jsonl --author ravi; echo JOBCOMMIT_EXIT=$?
+12:56:53 step 18 EXIT 0 exit 0

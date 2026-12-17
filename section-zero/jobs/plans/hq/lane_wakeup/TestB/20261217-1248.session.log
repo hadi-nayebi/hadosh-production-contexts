@@ -1,0 +1,26 @@
+session_id: testb-worker-af6f799aee5d
+12:48:38 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+12:48:44 step 1 EXIT 0 ffd170108
+12:48:44 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+12:48:44 step 2 EXIT 0 seen
+12:48:44 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+12:48:45 step 3 EXIT 0 🔴 REPEATED A-36 LANE · Reconcile local claim ledger with instance files: PDF-FRESH-CHECK-U9-ravi-R3 and U12-ravi-R4 are CLAIMABLE unclaimed in file but picker refused as claimed 47m/42m ago · evidence
+12:48:45 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+12:48:48 step 4 EXIT 0 growth
+12:48:57 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1248 --side ravi --claim
+12:53:03 step 5 EXIT 5 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['OPS-LANE-WAKEUP-ravi-R3', 'PDF-FRESH-CHECK-U8-ravi-R9']
+12:53:25 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U11-noema-R17
+12:53:30 step 6 EXIT 0 PDF-LEGIBILITY-U11-noema-R17                  PENDING    p0 clean
+12:53:30 step 7 RUN sed -n '1,120p' plans/job_instances/PDF-LEGIBILITY-U11-noema-R17.md
+12:53:31 step 7 EXIT 0 ---
+12:53:48 step 8 RUN sha256sum plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4/unit-11.pdf && grep -H -E '^(lifecycle|pdf_sha256|expected_pages|panel_ids):' plans/job_instances/PDF-LEGIBILITY-U11-noema-R17.md plans/job_instances/PDF-LEGIBILITY-U11-ravi-R17.md plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4.md | head -20
+12:53:48 step 8 EXIT 0 4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f  plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4/unit-11.pdf
+12:53:48 step 9 RUN grep -E 'version:' plans/job_types/pdf/PDF-LEGIBILITY.md | head -1; ls plans/job_types/*/PDF-LEGIBILITY.md 2>/dev/null
+12:53:48 step 9 EXIT 0 version: 16
+12:53:59 step 10 RUN python3 plans/core/jobs/jobs.py critique PDF-LEGIBILITY-U11-noema-R17 --pass 1 --by TestB --side ravi --verdict clean --note "audit p0 clean; read objective/source/depends_on/held_on empty; same V44 U11 PDF both sides sha256 4d342f34 verified on disk, partner ravi-R17 identical pin expected_pages5; silent S1:P1 excluded, 13 lettered panel_ids; type v16 current; priority1 PDF focus; runnable distinct R17 input"
+12:54:06 step 10 EXIT 0 CRITIQUE PDF-LEGIBILITY-U11-noema-R17 pass 1 clean by TestB
+12:54:20 DECIDE critique clean pass1; repeat A-354 mint ask, no new ask reworded; lens growth = clean R17 pair toward claimable, zero build claimable
+12:54:32 step 11 RUN grep -c '^picked: CRITIQUE' plans/hq/lane_wakeup/TestB/20261217-1248.md && grep -E '^(stamps|checks|commit|worker_session):' plans/hq/lane_wakeup/TestB/20261217-1248.md
+12:54:32 step 11 EXIT 0 1
+12:54:32 step 12 RUN python3 plans/context/jobcommit.py TLDR-B1248 "TestB wakeup critique U11-noema-R17 clean" --files plans/hq/lane_wakeup/TestB/20261217-1248.md plans/hq/lane_wakeup/TestB/20261217-1248.session.log plans/hq/asks.jsonl --author ravi
+12:54:41 step 12 EXIT 0 2026-12-17 12:54:40 QUEUED TLDR-B1248 catalog/done (rowless): TestB wakeup critique U11-noema-R17 clean (3 files, depth 9)
