@@ -102,8 +102,8 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U6-ravi-R10
 type_version: 16
-lifecycle: HELD
-held_on: PDF-ASSEMBLE-U6-ravi-REG3
+lifecycle: IN_REVIEW
+held_on: ''
 objective: 'LEGIBILITY test round 10 unit-06 (R9 on REG1 invalidated: its DejaVuSans captions were in banned_fonts by construction; this PDF uses standards V44 caption_font PatrickHand-Regular) at v16,
   ravi side: judge the unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf (sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2, real owed input, never legibility-judged)
   for the STAMP80 packet on one sha; per-panel verdicts at the V43 pin, panel_ids from SEG-IMAGE U6S1-S4 pages.json (10 panels); test output not accepted into production (accept_output false).'
@@ -152,10 +152,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-0138
+claimed_at: '2026-12-17T06:41:26+00:00'
+done_at: '2026-12-17T06:44:14+00:00'
+own_minutes: 2.8
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -230,8 +230,27 @@ input_sha: 4f584dddb461282ecb0e4e57b48d2d7bd575110e
 history:
 - 2026-12-17T06:14:18+00:00 PLANNED->PENDING minted
 - 2026-12-17T06:14:29+00:00 PENDING->HELD waiting PDF-ASSEMBLE-U6-ravi-REG3
+- 2026-12-17T06:41:22+00:00 HELD->CLAIMABLE inputs ready
+- 2026-12-17T06:41:26+00:00 CLAIMABLE->CLAIMED by Context-0138
+- 2026-12-17T06:44:14+00:00 CLAIMED->RUNNING
+- 2026-12-17T06:44:14+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U6-ravi-R10/checklist.json
+- 2026-12-17T06:47:52+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 held_since: '2026-12-17T06:14:29+00:00'
 held_count: 1
+kill_at: '2026-12-17T07:01:26+00:00'
+skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
+skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-LEGIBILITY-U6-ravi-R10/checklist.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: 10/10 pass V43 PatrickHand 12pt normalised 21.77, checks 6/6 Context 0138
+  at: '2026-12-17T06:47:52+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T06:47:52+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

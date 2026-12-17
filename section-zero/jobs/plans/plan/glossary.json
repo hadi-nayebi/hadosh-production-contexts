@@ -5799,7 +5799,7 @@
    "source": "Hadi 2026-12-16 17:56 \"their reporting makes visible your flaws in your supervising abilities and request for changing a strategy... ask for a job to be minted for it a worker to be assigned\" (r-1253, D49)",
    "where": "hq/ASK_CONTRACT.md + hq/asks.py + all 9 sz cron bodies",
    "status": "PARTIAL",
-   "evidence": "fresh git 557454685: hq/asks.py + hq/ASK_CONTRACT.md landed, 9 cron bodies carry ask contract; scoreboard chart + all-jobs firing not yet proven in sampled runs, so PARTIAL; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged; rechecked 2026-12-16 22:38 fresh git 14e4b48eb + glossary_link no failures since 21:38 + newest commits sampled (review_deadline, WAKEUP dual-accept), status unchanged",
+   "evidence": "GAPS-0136: asks.py close refuses cited jobcommit id still QUEUED in gitq (51/51); note/instance/path local-existence + sha unverified remain",
    "aliases": "",
    "id": "C418",
    "spec_rules": [
@@ -5808,7 +5808,7 @@
    "spec_prove": {
     "R-58": "every sz report carries asks/lens lines; repeated asks re-print"
    },
-   "last_checked": "2026-12-16T22:38"
+   "last_checked": "2026-12-17T01:42"
   },
   {
    "term": "Sourced ranges, never arbitrary numbers",
@@ -5965,13 +5965,13 @@
    "source": "Hadi 2026-12-16 23:40 r-1425, 23:50 r-1433 'mint them in the dependency order'",
    "where": "job_instances R1/R2 both sides; plan/PIPELINE.md",
    "status": "PARTIAL",
-   "evidence": "2026-12-17 00:40 fresh git c6e68c436 PIPELINE 04:31Z: claimable only 3 (noema/test), ravi lanes 0 claimable, ASSET-ADOPT still in test slots; mint block not yet landed in fresh git",
+   "evidence": "2026-12-17 01:40 fresh git 4651efc85 PIPELINE 05:48Z: 589 instances, claimable 25 all noema/test, ravi lanes 0 claimable, ASSET-ADOPT still in test slots; mint block landed but ravi side starved",
    "aliases": "",
    "id": "C428",
    "spec_rules": [
     "R-76"
    ],
-   "last_checked": "2026-12-17T00:40"
+   "last_checked": "2026-12-17T01:38"
   },
   {
    "term": "Mint lands in git (no local-only jobs)",
@@ -5988,6 +5988,44 @@
     "R-77"
    ],
    "last_checked": "2026-12-17T00:40"
+  },
+  {
+   "term": "Create-criticize-update twice",
+   "level": "SYSTEM",
+   "group": "supervision",
+   "definition": "Everything created (minted jobs and replies to Hadi) is drafted, critiqued, fixed and critiqued again, at least two iterations, before it goes claimable or is sent; flagged mints are updated in place and minting continues; criticisms are fixed proactively, never waiting for Hadi to criticize.",
+   "source": "Hadi 2026-12-17 01:30 \"You don't create it once you create, criticize and then update. Stop waiting for me to criticize it... at least iterated twice\" (r-1501); 01:31 \"fix them... proactively rather than waiting for me\" (r-1503)",
+   "where": "AGENTS standing rule; mint gate critique record; reply drafting",
+   "status": "PARTIAL",
+   "evidence": "2026-12-17 01:40 fresh git 4651efc85: AGENTS rule + main 01:27 audit fixes running (r-1501/r-1503), but no mint-gate critique record in fresh git tree (no mintcrit path); gate not yet landed",
+   "aliases": "",
+   "id": "C430",
+   "spec_rules": [
+    "R-80"
+   ],
+   "spec_prove": {
+    "R-80": "critique record >=2 passes before CLAIMABLE, planted gate test"
+   },
+   "last_checked": "2026-12-17T01:40"
+  },
+  {
+   "term": "Minted-job funnel census",
+   "level": "REPORTING",
+   "group": "supervision",
+   "definition": "On-demand fresh-git census of minted jobs: when all are ready to launch, how many picked up, reviewed, passing, and how much useful experience they generated (upgrades/minor changes landed now vs features parked for later), plus an audit of what was done vs the request, disobedience and shortcuts.",
+   "source": "Hadi 2026-12-17 01:24 \"did you disobey any aspect... Did you take any shortcuts? How many... picked up\" (r-1497); 01:33 \"how many picked up how many reviewed, how many is passing, how many generated useful experience\" (r-1505)",
+   "where": "plan/PIPELINE.md; dashboard funnel; lesson/_later capture",
+   "status": "PARTIAL",
+   "evidence": "2026-12-17 01:40 fresh git 4651efc85 PIPELINE 05:48Z gives instance-state counts (589 instances, claimable 25 noema/0 ravi) and main answered funnel 01:35, but no standing funnel+experience (now vs later) line recomputed per wake",
+   "aliases": "",
+   "id": "C431",
+   "spec_rules": [
+    "R-81"
+   ],
+   "spec_prove": {
+    "R-81": "minted->picked->reviewed->passed + lessons now vs later from instance files"
+   },
+   "last_checked": "2026-12-17T01:40"
   }
  ],
  "flows": [

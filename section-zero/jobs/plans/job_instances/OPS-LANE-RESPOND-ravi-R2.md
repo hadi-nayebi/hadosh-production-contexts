@@ -74,8 +74,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R2
 type_version: 14
-lifecycle: HELD
-held_on: wakeup report plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md not yet delivered (depends_on OPS-LANE-WAKEUP-ravi-R2 not DONE)
+lifecycle: SUBMITTED
+held_on: ''
 objective: 'Test round R2 OPS-LANE-RESPOND v14 (accept_output false): respond to the TestB wakeup report produced by OPS-LANE-WAKEUP-ravi-R2; response judged against git. HELD until that report is delivered.'
 source:
 - path: plans/job_types/ops/OPS-LANE-RESPOND.md
@@ -85,7 +85,7 @@ source:
 - path: plans/job_types/lanes/lanes.noema.yaml
   sha: 167ebc3f3d3fdc4801509340681847960effa3c5
 - path: plans/context/STANDARDS.draft.json
-  sha: adc2efa65dbe670ad9ad9750bf4a9a50335ef394
+  sha: 443b3db78fb022e352cd6f03c0f6f6b2c4d87cc2
 scope:
   video: section-zero
   unit: ops-lanes
@@ -104,14 +104,12 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
 maker_run: ''
 held_since: '2026-12-17T05:25:40+00:00'
 held_minutes: 0
-done_at: ''
-own_minutes: ''
-attempts: 0
+done_at: '2026-12-17T06:47:39+00:00'
+own_minutes: 6.8
+attempts: 1
 side: ravi
 run_kind: test
 accept_output: false
@@ -127,6 +125,26 @@ input_sha: d8de4f8e23156ab7e5c100612017b2a81d27dbc9
 held_count: 1
 history:
 - 2026-12-17T05:25:40+00:00 PLANNED->HELD minted
+- '2026-12-17T06:39:02+00:00 HELD->CLAIMABLE attempt 1: input: MINTCRIT pass1 — depends_on OPS-LANE-WAKEUP OPS-LANE-WAKEUP-ravi-R2 is DONE and its wakeup report exists under plans/hq/lane_wakeup/; hold
+  text ''not yet delivered'' is stale, nothing else waited (Hadi 01:30 create-criticize-update)'
+- 2026-12-17T06:40:53+00:00 CLAIMABLE->CLAIMED by TestB-0139
+- 2026-12-17T06:47:39+00:00 CLAIMED->RUNNING
+- 2026-12-17T06:47:39+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-ravi-R2-resp.md
+attempt_history:
+- id: OPS-LANE-RESPOND-ravi-R2
+  by: ''
+  at: '2026-12-17T06:39:02+00:00'
+  verdict: killed/reactivated
+  cause: 'input: MINTCRIT pass1 — depends_on OPS-LANE-WAKEUP OPS-LANE-WAKEUP-ravi-R2 is DONE and its wakeup report exists under plans/hq/lane_wakeup/; hold text ''not yet delivered'' is stale, nothing else
+    waited (Hadi 01:30 create-criticize-update)'
+changes:
+- 'input: MINTCRIT pass1 — depends_on OPS-LANE-WAKEUP OPS-LANE-WAKEUP-ravi-R2 is DONE and its wakeup report exists under plans/hq/lane_wakeup/; hold text ''not yet delivered'' is stale, nothing else waited
+  (Hadi 01:30 create-criticize-update)'
+claimed_by: TestB-0139
+claimed_at: '2026-12-17T06:40:53+00:00'
+kill_at: '2026-12-17T07:00:53+00:00'
+chain_strikes: 0
+seal_output: plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-ravi-R2-resp.md
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

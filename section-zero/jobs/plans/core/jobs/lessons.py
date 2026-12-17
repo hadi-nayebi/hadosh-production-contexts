@@ -198,8 +198,71 @@ def s3_coverage(c):
             "owed_after_calibration": owed, "holds": c.get("holds") or [],
             "dups": sum(v["dups"] for v in summ.values())}
 
+EXP_KINDS = ("upgrade", "minor", "later-feature", "none", "unknown")
+EXP_LINE = re.compile(r"^experience:\s*(none|upgrade|minor|later-feature) \| type: ([A-Z0-9-]+)", re.M)
+
+
+def experience(plans, since):
+    """EXPERIENCE-0140 (Hadi 2026-12-17 01:33): per type, what each reviewed run taught the type.
+    Live: `experience:` lines in lane responses (lesson_exit_check requires them on accept from
+    EXPERIENCE_FROM). Older runs: plan/EXPERIENCE_BACKFILL.jsonl (honest: unknown where the
+    finding was raised but never classified). Accept on a picked job with neither = unknown."""
+    runs, finds, seen = defaultdict(Counter), defaultdict(Counter), set()
+    for p in sorted(glob.glob(os.path.join(plans, "hq", "lane_wakeup", "*", "*-resp.md"))):
+        stem = os.path.basename(p)[:13]
+        if stamp_iso(stem) < since: continue
+        t = open(p, errors="replace").read()
+        m = EXP_LINE.search(t)
+        if m:
+            runs[m.group(2)][m.group(1)] += 1; seen.add(os.path.relpath(p, plans))
+    bf = os.path.join(plans, "plan", "EXPERIENCE_BACKFILL.jsonl")
+    if os.path.exists(bf):
+        for line in open(bf):
+            try: o = json.loads(line)
+            except Exception: continue
+            if o.get("kind") == "run" and o["src"] not in seen and stamp_iso(os.path.basename(o["src"])[:13]) >= since:
+                if o["experience"] in EXP_KINDS: runs[o["type"]][o["experience"]] += 1
+                else: runs[o["type"]]["not-accepted"] += 1
+                seen.add(o["src"])
+            elif o.get("kind") == "finding" and to_utc(o.get("ts", "")) >= since:
+                finds[o["type"]][o["experience"]] += 1
+    for p in sorted(glob.glob(os.path.join(plans, "hq", "lane_wakeup", "*", "*-resp.md"))):
+        rel = os.path.relpath(p, plans)
+        if rel in seen or stamp_iso(os.path.basename(p)[:13]) < since: continue
+        t = open(p, errors="replace").read()
+        pk = re.search(r"^picked:.*\(([A-Z0-9-]+)@v\d+\)", t, re.M)
+        if not pk: continue
+        acc = re.search(r"^decision:\s*accept\s*$", t, re.M)
+        runs[pk.group(1)]["unknown" if acc else "not-accepted"] += 1
+    return runs, finds
+
+
+def render_experience(runs, finds, since):
+    cols = EXP_KINDS + ("not-accepted",)
+    out = [f"# EXPERIENCE by type since {since} (core/jobs/lessons.py --experience)", "",
+           "Runs = reviewed lane runs of that type; findings = type-level problems raised from runs (lane plumbing excluded).",
+           "", "| type | " + " | ".join(cols) + " | findings upgrade | findings minor | findings later | findings unknown |",
+           "|---|" + "---|" * (len(cols) + 4)]
+    tot = Counter(); ftot = Counter()
+    for t in sorted(set(runs) | set(finds)):
+        r, f = runs.get(t, Counter()), finds.get(t, Counter())
+        tot.update(r); ftot.update(f)
+        out.append(f"| {t} | " + " | ".join(str(r[c]) for c in cols) +
+                   f" | {f['upgrade']} | {f['minor']} | {f['later-feature']} | {f['unknown']} |")
+    out.append("| **total** | " + " | ".join(str(tot[c]) for c in cols) +
+               f" | {ftot['upgrade']} | {ftot['minor']} | {ftot['later-feature']} | {ftot['unknown']} |")
+    return "\n".join(out) + "\n"
+
+
 def main():
     if "--selftest" in sys.argv: return selftest()
+    if "--experience" in sys.argv:
+        since = to_utc(sys.argv[sys.argv.index("--since") + 1]) if "--since" in sys.argv else "2026-12-17T04:38:00+00:00"
+        runs, finds = experience(PLANS, since)
+        md = render_experience(runs, finds, since)
+        if "--write" in sys.argv:
+            open(os.path.join(PLANS, "plan", "EXPERIENCE_BY_TYPE.md"), "w").write(md)
+        print(md); return
     from datetime import datetime, timezone
     since = "2026-12-16T00:00:00+00:00"
     if "--since" in sys.argv: since = to_utc(sys.argv[sys.argv.index("--since") + 1])
@@ -270,9 +333,22 @@ def selftest():
                          for s in ("S2", "S3", "S4")]}
         s3b = s3_coverage(cov2)
         assert s3b["gaps"] == 3 and s3b["held_gaps"] == 0 and s3b["owed_after_calibration"] == []; ok += 1  # no hold -> plain gaps
+        # EXPERIENCE-0140 planted: live experience line counted; backfill counted once; accept with no line = unknown
+        lw = os.path.join(d, "hq", "lane_wakeup", "Ctx"); os.makedirs(lw); os.makedirs(os.path.join(d, "plan"), exist_ok=True)
+        open(os.path.join(lw, "20261217-0300-resp.md"), "w").write("picked: X-1 (T-A@v3)\ndecision: accept\nexperience: minor | type: T-A | x | L×I=4 | parked: p\n")
+        open(os.path.join(lw, "20261217-0303-resp.md"), "w").write("picked: X-2 (T-A@v3)\ndecision: accept\nlesson: none\n")
+        open(os.path.join(lw, "20261217-0306-resp.md"), "w").write("picked: none — NONE claimable\ndecision: accept\n")
+        open(os.path.join(lw, "20261216-2350-resp.md"), "w").write("picked: X-3 (T-B@v2)\ndecision: accept\nlesson: none\n")
+        with open(os.path.join(d, "plan", "EXPERIENCE_BACKFILL.jsonl"), "w") as fh:
+            fh.write(json.dumps({"kind": "run", "src": "hq/lane_wakeup/Ctx/20261216-2350-resp.md", "type": "T-B", "experience": "none"}) + "\n")
+            fh.write(json.dumps({"kind": "finding", "type": "T-B", "experience": "upgrade", "ts": "2026-12-17T05:00:00Z"}) + "\n")
+        runs, finds = experience(d, "2026-12-17T04:38:00+00:00")
+        assert runs["T-A"]["minor"] == 1 and runs["T-A"]["unknown"] == 1; ok += 1     # live line + missing line
+        assert runs["T-B"]["none"] == 1 and sum(runs["T-B"].values()) == 1; ok += 1   # backfill once, not double
+        assert finds["T-B"]["upgrade"] == 1 and "T-C" not in runs; ok += 1   # finding counted, no phantom type
     finally:
         shutil.rmtree(d, ignore_errors=True)
-    print(f"selftest PASS {ok}/10")
+    print(f"selftest PASS {ok}/13")
 
 if __name__ == "__main__":
     main()

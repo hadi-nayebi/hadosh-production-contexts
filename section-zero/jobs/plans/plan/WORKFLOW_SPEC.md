@@ -374,3 +374,13 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "Stop making me the bottleneck If it is objectively correct you do it stop asking it" 00:33 (r-1462)
   - where: AGENTS standing rule; DESIGN_LOG; inbox notes
   - prove: `no report says a fix waits for Noema/Hadi view when objectively correct; landed commit + shared note same turn`
+
+## CREATE-CRITICIZE-UPDATE / MINTED FUNNEL (01:24-01:33)
+- **R-80** Create, criticize, update at least twice before anything goes out: minted jobs and replies to Hadi are drafted, critiqued, fixed, critiqued again; flagged minted jobs updated in place, minting continues; fix criticisms proactively, never wait for Hadi to criticize
+  - Hadi: "You don't create it once you create, criticize and then update. Stop waiting for me to criticize it... Everything you create whether it's a minted job or even the responses that you are giving to me, they all must be at least iterated twice" 01:30 (r-1501); "fix them. And continue to do the same thing proactively rather than waiting for me" 01:31 (r-1503)
+  - where: AGENTS standing rule; mint gate critique record >=2 passes before CLAIMABLE; reply drafting
+  - prove: `test round carries critique: record of >=2 passes before CLAIMABLE (mint gate refuses otherwise, planted test); replies critiqued twice; flagged mints fixed in place through engine`
+- **R-81** Minted-job funnel census on demand: when all minted jobs are ready to launch, how many picked up, reviewed, passing, and how much useful experience they generated (upgrades/minor changes now vs features for later); audit what was done vs the request, any disobedience or shortcuts
+  - Hadi: "What did you do based on my request and did you disobey any aspect... Did you take any shortcuts? How many of those pending jobs minted jobs have been picked up" 01:24 (r-1497); "are the minted jobs ready when they are going to be all ready?... how many picked up how many reviewed, how many is passing, how many generated useful experience to upgrade them or add features minor changes, or features for later" 01:33 (r-1505)
+  - where: plan/PIPELINE.md + dashboard funnel line; lesson/_later capture per type
+  - prove: `one fresh-git census: minted->claimable->picked->reviewed->passed counts + lessons landed now vs parked later, recomputed from instance files`

@@ -1,0 +1,28 @@
+session_id: ctx-worker-b802915c-0259-4e46-9d8c-7fecadb1da64
+01:34:23 step 1 RUN ls lane_wakeup/Context tail; cat OPS-LANE-WAKEUP.md; cat 20261217-0129.md+log
+01:34:23 step 1 EXIT 0 OPS-LANE-WAKEUP v14 read; prev 0129 no resp yet
+01:34:23 step 2 RUN date; mint worker session uuid; create session log 20261217-0132
+01:34:23 step 2 EXIT 0 stamp 20261217-0132 session minted
+01:34:23 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:34:25 step 3 EXIT 0 fetch done FETCH_HEAD above
+01:34:33 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0132 --side ravi --claim
+01:34:53 step 4 EXIT 0 lane_wake output in scratch/ctx0132-lanewake.txt
+01:35:01 step 5 RUN cat instance PDF-SEGMENT-U11-noema-REG3 + partner ravi-REG3 + submit notes + ls deliverables
+01:35:01 step 5 EXIT 0 instance+partner+submit read
+01:35:20 step 6 RUN rerun 3 deliverable checks verbatim; source hash-objects; compare segments noema vs ravi partner; transcript beats
+01:35:22 step 6 EXIT 0 checks+compare in scratch/ctx0132-checks.txt
+01:35:33 step 7 RUN check2 verbatim direct bash (fix my python $s quoting); git ls-tree FETCH_HEAD instance/segments/submit; partner lifecycle
+01:35:34 step 7 EXIT 0 check2 rerun + git tree checked
+01:35:53 step 8 RUN find PDF-SEGMENT-U11-ravi-PROD segments; asks.py seen+open+lens
+01:36:29 step 8 EXIT 0 prod search + asks seen/open/lens
+01:36:41 step 9 RUN compare PROD segments vs noema REG3; wc asks file
+01:36:42 step 9 EXIT 0 prod compared
+01:36:56 step 10 RUN grep glossary PDF-SEGMENT concept; DECIDE verdict
+01:36:56 DECIDE recommend verdict yes: checks 3/3, noema cut identical to PROD 6seg/14panel, partner divergence is ambiguity finding not maker fault
+01:36:56 step 10 EXIT 0 glossary checked
+01:37:11 step 11 RUN asks.py add F4 partner divergence C311
+01:37:11 step 11 EXIT 0 ask added (see output)
+01:37:40 step 12 RUN write TLDR 20261217-0132.md + append open asks + A-200 + lens
+01:37:41 step 12 EXIT 0 TLDR written
+01:37:52 step 13 RUN python3 plans/context/jobcommit.py TLDR-0132 ... --files TLDR session.log asks.jsonl --author ravi
+01:37:53 step 13 EXIT 0 jobcommit queued TLDR-0132

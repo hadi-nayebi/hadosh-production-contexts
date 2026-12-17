@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U7S1-noema-REG1
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round (Hadi 2026-12-16 23:38-23:42, graduated type re-tested): run_kind test, earns no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL
   reopens the type (proposal to Noema, not settled). PDF-SEG-CONTEXT v12 context pack unit-07 S1 from DONE PDF-SEGMENT-U7-ravi-R4. Owed work: unit-07 S1 (B066,B067) has no production context pack - only
@@ -105,8 +105,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Production-0131
 claimed_at: '2026-12-17T06:32:24+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T06:33:57+00:00'
+own_minutes: 1.6
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -129,6 +129,10 @@ history:
 - 2026-12-17T04:53:29+00:00 PLANNED->PENDING minted
 - 2026-12-17T04:54:16+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T06:32:24+00:00 CLAIMABLE->CLAIMED by Production-0131
+- 2026-12-17T06:33:57+00:00 CLAIMED->RUNNING
+- 2026-12-17T06:33:57+00:00 RUNNING->SUBMITTED output context_pack
+- 2026-12-17T06:35:26+00:00 SUBMITTED->IN_REVIEW by ravi-Production-agent
+- 2026-12-17T06:35:26+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T06:52:24+00:00'
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
@@ -136,6 +140,14 @@ run_by_other_side: ravi-Production after 98m claim deadline
 paired_makers:
 - Production
 - TestB
+seal_output: context_pack
+reviewed_at: '2026-12-17T06:35:26+00:00'
+review_wait_minutes: 1.5
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: context pack, checks 2/2
+  at: '2026-12-17T06:35:26+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

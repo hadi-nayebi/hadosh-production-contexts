@@ -247,12 +247,38 @@ def plans_root():
     return os.environ.get("ASKS_PLANS_ROOT") or os.path.join(HERE, "..")
 
 
+def _queued_job_ids(root):
+    """job_ids still sitting in the gitq queue (QUEUED, not landed). The pusher
+    keeps an entry queued until its files verify in the landed tree
+    (LANDED-VERIFY-1410), so presence here = not yet in git."""
+    ids = set()
+    for rel in ("context/gitq/QUEUE.jsonl", "context/gitq/INFLIGHT.jsonl"):
+        try:
+            with open(os.path.join(root, rel)) as f:
+                for line in f:
+                    try:
+                        jid = json.loads(line).get("job_id")
+                    except ValueError:
+                        jid = None
+                    if jid:
+                        ids.add(jid)
+        except OSError:
+            pass
+    return ids
+
+
 def verify_evidence(evidence):
     """C418 gate (GAPS-2136): a close must cite an action id that EXISTS in the
     tree, not merely look like one. Verifiable: r-/n- note file, job instance
     file, a path under plans/, or a jobcommit id recorded in
-    context/jobcommit.log or the gitq queue. Returns (ok, detail)."""
+    context/jobcommit.log. GAPS-0136 (A-92): queued is not landed — a cited
+    jobcommit id still in the gitq queue refuses, even beside other tokens;
+    in the log and drained from the queue = landed. Returns (ok, detail)."""
     root = plans_root()
+    queued = _queued_job_ids(root)
+    for tok in sorted(queued):  # literal id match: catches ENG-seal-<ts> forms too
+        if re.search(r"\b" + re.escape(tok) + r"\b", evidence):
+            return False, "%s still QUEUED in gitq, not landed (queued != landed)" % tok
     for tok in re.findall(r"\b([rn]-\d+)\b", evidence):
         box = "inbox_ravi" if tok[0] == "r" else "inbox_noema"
         if glob.glob(os.path.join(root, "hq", box, tok + "*.md")):
@@ -267,15 +293,13 @@ def verify_evidence(evidence):
         if os.path.exists(os.path.join(root, cand)) or os.path.exists(tok):
             return True, tok + " exists"
     for tok in re.findall(r"\b([A-Z][A-Z0-9]*-\d{3,4}[a-z]?)\b", evidence):
-        for rel in ("context/jobcommit.log", "context/gitq/QUEUE.jsonl",
-                    "context/gitq/INFLIGHT.jsonl"):
-            try:
-                with open(os.path.join(root, rel)) as f:
-                    if re.search(r"\b" + re.escape(tok) + r"\b", f.read()):
-                        return True, tok + " recorded in " + rel
-            except OSError:
-                pass
-        return False, "%s not in jobcommit.log/gitq queue (queued or invented?)" % tok
+        try:
+            with open(os.path.join(root, "context/jobcommit.log")) as f:
+                if re.search(r"\b" + re.escape(tok) + r"\b", f.read()):
+                    return True, tok + " landed (in jobcommit.log, drained from gitq)"
+        except OSError:
+            pass
+        return False, "%s not in jobcommit.log (invented?)" % tok
     return False, "no verifiable action id (note|instance|path|jobcommit id)"
 
 
@@ -348,6 +372,9 @@ def selftest():
     open(os.path.join(d, "hq/inbox_ravi/r-1252.md"), "w").write("note")
     open(os.path.join(d, "job_instances/PDF-PANEL-IMAGE-U4-ravi-R1.md"), "w").write("inst")
     open(os.path.join(d, "context/jobcommit.log"), "w").write("QUEUED TLDR-1801t x\n")
+    # GAPS-0136 (C418/A-92): TLDR-1801t starts QUEUED in gitq, drains later
+    open(os.path.join(d, "context/gitq/QUEUE.jsonl"), "w").write(
+        json.dumps({"job_id": "TLDR-1801t", "files": []}) + "\n")
     _GL.clear()
     ok = fail = 0
 
@@ -395,6 +422,11 @@ def selftest():
     check("close invented r-note refused (C418)", refuses(cmd_close, "A-1", "r-9999"))
     check("close invented instance refused (C418)", refuses(cmd_close, "A-1", "PDF-PANEL-IMAGE-U9-ravi-R9"))
     check("close worker-only refused (C418)", refuses(cmd_close, "A-1", "worker:abc123"))
+    check("close citing QUEUED jobcommit id refused (C418/A-92)",
+          refuses(cmd_close, "A-1", "TLDR-1801t"))
+    check("queued id beside instance token still refused (C418/A-92)",
+          refuses(cmd_close, "A-1", "PDF-PANEL-IMAGE-U4-ravi-R1 minted TLDR-1801t"))
+    open(os.path.join(d, "context/gitq/QUEUE.jsonl"), "w").write("")  # pusher drained it = landed
     cmd_close("A-1", "PDF-PANEL-IMAGE-U4-ravi-R1 minted TLDR-1801t")
     check("closed not open", "A-1" not in [a["id"] for a, _ in cmd_open(None)])
     check("double close refused", refuses(cmd_close, "A-1", "TLDR-1801t"))

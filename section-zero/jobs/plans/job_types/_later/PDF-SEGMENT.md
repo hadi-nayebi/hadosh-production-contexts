@@ -11,3 +11,6 @@ _No DO LATER findings recorded yet._
 
 ## v14 owner note (Ravi, 2026-12-15 panels-2112)
 - minor L2xI2=4 why: v14 removes the panels_per_page cap per segment (Hadi 21:07), but the checker still validates panels_per_page (defined once, positive integer) and STOPs when it is missing, although this job no longer uses the number; downstream PDF-SEG-IMAGE / PDF-ASSEMBLE read it. Harmless today (V7 is present); take up at this job's next star round: either drop the validation or name the downstream consumer as the reason.
+
+## EXP2 owner score (Ravi, 2026-12-17 01:50, experience backfill)
+- OWNER-REQUEST hinge placement for a promise+catch pair is unpinned: independent U11 cut put steering promise B098.2 with catch B098.3, PROD put it with the prompt segment; source a rule from approved U1–U5 segment boundaries before any type change (no invented rule) | L×I=9 | run_evidence: PDF-SEGMENT-U11-ravi-REG3 vs PDF-SEGMENT-U11-ravi-PROD, A-162. Why: L3 (one boundary in six differed on one input; hinges recur in every unit), I3 (diverging plans broke ASSEMBLE U6 REG1, A-138; contained now by the same-producer-chain mint gate, so a wrong hinge costs one re-segment, not a broken chain). Fix waits on evidence, not on a person: next step is a research job reading U1–U5 approved boundaries.

@@ -97,7 +97,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U11-noema-REG3
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round 3 (graduated PDF-SEGMENT v16 re-tested; run_kind test, no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL reopens the type as
   a proposal to Noema). Input: unit-11 locked transcript + compartment, never segmented in any test round (rounds so far U6-U9). Objective: independent re-segmentation compared against PDF-SEGMENT-U11-ravi-PROD
@@ -153,11 +153,20 @@ history:
 - 2026-12-17T06:12:11+00:00 CLAIMABLE->CLAIMED by Forward-0109
 - 2026-12-17T06:14:30+00:00 CLAIMED->RUNNING
 - 2026-12-17T06:14:30+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U11-noema-REG3/segments.json
+- 2026-12-17T06:39:25+00:00 SUBMITTED->IN_REVIEW by ravi-Context-agent
+- 2026-12-17T06:39:25+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T06:32:11+00:00'
 skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
 skill_sha: cb0499f58e8d86e1030337f4cad177b80a5e2ec4d7d60a2cf2ece1618efc55bd
 claimed_head: 862b06102f57390ca593f0a40441a17812830209
 seal_output: plans/job_instances/PDF-SEGMENT-U11-noema-REG3/segments.json
+reviewed_at: '2026-12-17T06:39:25+00:00'
+review_wait_minutes: 24.9
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: 3/3 checks, matches production cut 6/14, Context 0132
+  at: '2026-12-17T06:39:25+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

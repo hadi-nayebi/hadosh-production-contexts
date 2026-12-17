@@ -1143,3 +1143,51 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T06:33:14Z"}
 {"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T06:33:43Z"}
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "production", "ts": "2026-12-17T06:33:43Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T06:34:26Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T06:35:34Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T06:35:36Z"}
+{"ev": "add", "id": "A-199", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "Active legend reads Ravi 97% Noema 37% while 01:00 bins are both 100% (00:30 Noema 47%); legend/trailing-bin rule lags recovery, name bin it reads", "evidence": "dashboard 01:31 render legend 97/37; active_history 01:00 both 100, 00:30 ravi 100 noema 47", "concept": "C234", "ts": "2026-12-17T06:36:15Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T06:36:28Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T06:36:29Z"}
+{"ev": "add", "id": "A-200", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "PDF-SEGMENT same-input closing cut diverges: ravi-REG3 splits B098.2/B098.3 into S6 P14/P15 (15 panels) while noema-REG3 and ravi-PROD consolidate B098.1+B098.2 in S5 P13, B098.3 alone S6 (14 panels); skill/type needs a floor for tease+hinge beats so segment boundary is not maker taste", "evidence": "Context 0132 review PDF-SEGMENT-U11-noema-REG3: checks 3/3 exit 0, noema segments identical panel beats to PDF-SEGMENT-U11-ravi-PROD 6seg/14panel, partner PDF-SEGMENT-U11-ravi-REG3 DONE 6seg/15panel S5 B098/B098.1 S6 B098.2/B098.3", "concept": "C311", "ts": "2026-12-17T06:37:11Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-17T06:37:24Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "communication", "ts": "2026-12-17T06:37:24Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T06:37:36Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T06:37:36Z"}
+{"ev": "add", "id": "A-201", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "truth", "what": "land mint-gate critique record >=2 passes before CLAIMABLE with planted test; replies critiqued twice", "evidence": "Hadi 01:30 r-1501 01:31 r-1503; fresh git 4651efc85 no mintcrit gate", "concept": "C430", "ts": "2026-12-17T06:38:39Z"}
+{"ev": "add", "id": "A-202", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "standing minted funnel line: minted/picked/reviewed/passed + lessons now vs later, recomputed from instances", "evidence": "Hadi 01:24 r-1497 01:33 r-1505; PIPELINE 05:48Z state counts only, no experience split", "concept": "C431", "ts": "2026-12-17T06:38:39Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T06:38:44Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T06:38:45Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T06:41:17Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T06:41:22Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T06:42:34Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T06:42:35Z"}
+{"ev": "add", "id": "A-203", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "asks.py close: note/instance/path evidence must be landed not merely local, and cited sha token verified", "evidence": "GAPS-0136 closed jobcommit-id half; verify_evidence note/instance/path = local existence, sha unchecked; recent closes cite r-note+sha", "concept": "C418", "ts": "2026-12-17T06:42:52Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T06:44:26Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T06:44:26Z"}
+{"ev": "add", "id": "A-204", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "PDF-LEGIBILITY caption_px is em height (font pt x render/page width) but V43 min_caption_px is cap height; near floor an em-pass can hide a cap-fail, bind cap ratio or rename pin", "evidence": "Context 0138 PDF-LEGIBILITY-U6-ravi-R10: 12pt PatrickHand on 595.44pt page caption_px 8.06@400 normalised 21.77 em vs V43 cap floor 9, cap approx 15.2 normalised still passes; type step2 defines caption_px from font size, V43 source derives floor as 12.8px em x0.70 cap", "concept": "C317", "ts": "2026-12-17T06:44:55Z"}
+{"ev": "add", "id": "A-205", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Main reassign-review for 3 PDF-LEGIBILITY instances past 30m deadline (U9-ravi-R7 110m, U10-ravi-R8 110m, U8-noema-R6 97m) printed as MINT-ON-CLAIM MAIN ACTION, still unstamped", "evidence": "Context 0138 lane_wake MINT-ON-CLAIM review-deadline 3 SUBMITTED/IN_REVIEW past 30m, reassign actions for PDF-LEGIBILITY-U9-ravi-R7/U10-ravi-R8/U8-noema-R6", "concept": "C278", "ts": "2026-12-17T06:44:56Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T06:44:57Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T06:46:00Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-17T06:46:01Z"}
+{"ev": "add", "id": "A-206", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "01:44 sprint response cited r-1510 created before report (lock 01:42:40 < handoff 01:43:57) and missing found:", "evidence": "main chat seq 33563 handoff 01:43:57, seq 33569 reply did/noema r-1510 no found; _alloc/r-1510.lock 01:42:40", "concept": "C261", "ts": "2026-12-17T06:46:22Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T06:47:20Z"}
+{"ev": "add", "id": "A-207", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Fix OPS-LANE-RESPOND test mint/check drift: target_files excludes TEST-stem session logs, team post and HQ.json the deliverable check binds; resp_bind derives resp path from TLDR stem (TEST-OPS-LANE-WAKEUP-ravi-R2-resp.md) not minted response_file (TEST-OPS-LANE-RESPOND-ravi-R2-resp.md); lesson_exit experience line not in v14 type text", "evidence": "TestB 0139 OPS-LANE-RESPOND-ravi-R2 checks first 2/5 (experience missing, HQ resp derived-stem mismatch, side_review missing), 5/5 after blocked decision + corrected HQ pointer; target_files only instance+resp+TLDR", "concept": "C407", "ts": "2026-12-17T06:47:27Z"}
+{"ev": "add", "id": "A-208", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "PDF-FRESH-CHECK blind check refuses every U6 check while unrun PDF-APPLY/PDF-ASSEMBLE U6 producers sit in registry with empty maker_run/claimed_by; exclude unrun producers or fill chain_makers at mint after producers seal", "evidence": "Production 0140 PDF-FRESH-CHECK-U6-ravi-R8 checks 3/4: report/status/note exit 0, blind exit 1 registry producer PDF-APPLY-U6-noema-R1/R2 ravi-R1/R2 + ASSEMBLE-U6-noema-REG3 empty maker_run and claimed_by; sealed SUBMITTED done 0.679", "concept": "C319", "ts": "2026-12-17T06:47:53Z"}
+{"ev": "close", "id": "A-175", "evidence": "A175-0121 landed edde4a666 (lane_wake --claim writes injection file + compact receipt, selftest 174/174), instance reactivated CLAIMABLE in edde4a666", "ts": "2026-12-17T06:48:41Z"}
+{"ev": "close", "id": "A-174", "evidence": "CLAIMDL-0041 content landed: jobs.fallback_refusal in core/jobs/jobs.py + lane_wake.py at fresh head 4651efc85 refuses maker, input-producer and paired-copy lanes at pick time", "ts": "2026-12-17T06:48:41Z"}
+{"ev": "close", "id": "A-138", "evidence": "PDF-ASSEMBLE-U6-ravi-REG3 at fresh head 4651efc85: pages_files on one producer chain, panel_map emitted, checks 8/8, IN_REVIEW; A138-0036 held_on chains + same-chain mint gate", "ts": "2026-12-17T06:48:41Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T06:50:02Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T06:50:03Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T06:50:16Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T06:50:26Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T06:54:11Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T06:54:11Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T06:54:13Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T06:54:13Z"}
+{"ev": "add", "id": "A-209", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "PDF-PANEL-IMAGE thirteen-arrow count still fails after verbatim prompt plus negative exact-thirteen retry (16 then 17 heads, 4 non-origin arrows); type/prompt-producer needs a count remedy beyond a negative line (changed prompt structure on reactivate, or a deterministic count check/edit route) so REG rounds do not BLOCK on generator counting", "evidence": "Context 0147 PDF-PANEL-IMAGE-U7S2P4-ravi-REG1 BLOCKED step2: attempt1 16 arrowheads, attempt2 17 (13 fan + 4 from stone cottage) visual count, mechanical checks 5/5 seam 0.211 inset 0.281", "concept": "C314", "ts": "2026-12-17T06:54:34Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T06:55:25Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T06:55:33Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T06:57:05Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T06:57:06Z"}
+{"ev": "add", "id": "A-210", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Pin PDF-PANEL-IMAGE brief-named arrow count/direction and no icon badges: verbatim P7 prompt (4 boats, each one small step arrow, blank surfaces) generated 4 boat arrows to invented icon badges plus a 5th shared dashed arrow head, checks 5/5", "evidence": "TestB 0151 PDF-PANEL-IMAGE-U7S3P7-ravi-REG2 viewed plate 4 boats/4 boat arrows + shared dashed head + house/shield/waves/cubes badges, seam 0.116 inset 0.278, deliverable checks 5/5; repeat direction-floor family A-191", "concept": "C314", "ts": "2026-12-17T06:57:52Z"}

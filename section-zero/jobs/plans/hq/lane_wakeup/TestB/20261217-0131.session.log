@@ -1,0 +1,15 @@
+session_id: testb-worker-56507dba8819
+01:32:07 step 1 RUN git fetch + asks seen/open/lens
+01:32:11 step 1 EXIT 0 fetch+asks done
+01:32:16 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0131 --side ravi --claim
+01:32:43 step 2 EXIT 0 claim output saved scratch
+01:32:51 step 3 RUN inspect instance + draft + type deliverables
+01:32:51 step 3 EXIT 0 inspected
+01:33:03 step 4 RUN deliverable checks verbatim + source pins + transcript/pack grep
+01:33:04 step 4 EXIT 0 checks recorded
+01:33:13 step 5 RUN repaired check2 panel.?s? + readout scan
+01:33:13 step 5 EXIT 0 verified
+01:33:45 step 6 RUN write TLDR 20261217-0131.md with open asks
+01:33:46 step 6 EXIT 0 TLDR written
+01:33:55 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0131 TestB wakeup review --files TLDR session asks instance deliverables
+01:33:56 step 7 EXIT 0 jobcommit done

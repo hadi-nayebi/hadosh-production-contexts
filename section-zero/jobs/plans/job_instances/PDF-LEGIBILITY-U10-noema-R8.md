@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-noema-R8
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 8 unit-10 at v16, noema side: judge the noema-assembled unit-10 PDF variant (PDF-ASSEMBLE-U10-noema-R4 unit-10.pdf, real owed production input, this pdf_sha never legibility-judged;
   only the ravi-assembled variant was judged in R1 at v8/v9); objective: scale - largest assembled PDF in the chain (25 panels, 8 pages), render_set completeness and per-panel verdicts at the v16 V43 pin
@@ -247,12 +247,21 @@ history:
 - 2026-12-17T06:25:21+00:00 CLAIMABLE->CLAIMED by Forward-0121
 - 2026-12-17T06:27:18+00:00 CLAIMED->RUNNING
 - 2026-12-17T06:27:18+00:00 RUNNING->SUBMITTED output checklist.json
+- 2026-12-17T06:34:06+00:00 SUBMITTED->IN_REVIEW by ravi-Context-agent
+- 2026-12-17T06:34:06+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T06:45:21+00:00'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: c75e8e560b6adc043b13ed3b927913678692bd95
 seal_output: checklist.json
+reviewed_at: '2026-12-17T06:34:06+00:00'
+review_wait_minutes: 6.8
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: checks rerun, pins match, sampled 5/5 Context 0129
+  at: '2026-12-17T06:34:06+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

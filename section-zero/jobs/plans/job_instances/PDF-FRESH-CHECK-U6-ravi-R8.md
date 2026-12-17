@@ -81,8 +81,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-ravi-R8
 type_version: 11
-lifecycle: HELD
-held_on: PDF-ASSEMBLE-U6-ravi-REG3
+lifecycle: IN_REVIEW
+held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 8, real owed work: unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf (sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2)
   is the next unit for approval in story order and needs a fresh check on this exact sha to form the STAMP80 packet (fresh + legibility on one sha). Same input both sides (R1 U8, R2 U10, R3 U9, R4 U12,
   R5 U14, R6 U13, R7 U6 on REG1 invalidated: DejaVuSans font banned by LEGIBILITY, R8 U6 on REG3 V44 PatrickHand-Regular). Test output NOT accepted into production (accept_output false, Hadi 2026-12-16
@@ -110,13 +110,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0140
+claimed_at: '2026-12-17T06:41:45+00:00'
 maker_run: ''
 held_since: '2026-12-17T06:14:29+00:00'
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T06:47:18+00:00'
+own_minutes: 5.5
 attempts: 0
 side: ravi
 run_kind: test
@@ -164,7 +164,26 @@ input_sha: b47d41111d5ca4e14d315e8c6cecb1f54a11690f
 history:
 - 2026-12-17T06:13:37+00:00 PLANNED->PENDING minted
 - 2026-12-17T06:14:29+00:00 PENDING->HELD waiting PDF-ASSEMBLE-U6-ravi-REG3
+- 2026-12-17T06:41:22+00:00 HELD->CLAIMABLE inputs ready
+- 2026-12-17T06:41:45+00:00 CLAIMABLE->CLAIMED by Production-0140
+- 2026-12-17T06:47:18+00:00 CLAIMED->RUNNING
+- 2026-12-17T06:47:18+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R8/fresh_check_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2.md
+- 2026-12-17T06:50:02+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 held_count: 1
+kill_at: '2026-12-17T07:01:45+00:00'
+skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
+skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R8/fresh_check_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2.md
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: fresh check done 0.679 53/78, blind gate fault A-208
+  at: '2026-12-17T06:50:02+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-17T06:50:02+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

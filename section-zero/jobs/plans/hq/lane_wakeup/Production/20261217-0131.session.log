@@ -1,0 +1,19 @@
+session_id: prod-20261217-0131-worker
+01:31:39 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:31:42 step 1 EXIT 0 fetch done (see output)
+01:31:48 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0131 --side ravi --run-kind production --claim
+01:32:27 step 2 EXIT 0 claim output in scratch/prod-0131-claim.txt
+01:32:37 step 3 RUN read instance front matter + history files + sources
+01:33:29 step 4 RUN write context_pack.md + submit note
+DECIDE purpose from B066/B067 only, no lookahead to B068 material axis; standards subset T1/T2/V2/V5/V7/V41 verbatim
+01:33:29 step 4 EXIT 0 pack + submit note written
+01:33:38 step 5 RUN deliverable check1 pdf_checks context + purpose grep
+01:33:39 step 5 EXIT 0 check1
+01:33:39 step 6 RUN deliverable check2 container_checks note
+01:33:39 step 6 EXIT 0 check2
+01:33:56 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U7S1-noema-REG1 --output context_pack
+01:33:58 step 7 EXIT 0 seal
+01:34:07 step 8 RUN asks seen/open/lens (done during claim: seen exit0, open 20 repeated, lens growth)
+01:34:07 step 8 EXIT 0 asks tail ready, no new ask (repeats A-135/A-185/A-122)
+01:34:33 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0131 "Production 0131 PDF-SEG-CONTEXT-U7S1-noema-REG1" --files <instance+pack+submit+TLDR+log> --author ravi
+01:34:34 step 9 EXIT 0 jobcommit TLDR-P0131

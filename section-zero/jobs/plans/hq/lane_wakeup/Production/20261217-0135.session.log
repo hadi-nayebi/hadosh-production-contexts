@@ -1,0 +1,24 @@
+session_id: prod-20261217-0135-worker
+01:35:21 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py
+01:35:21 step 1 EXIT 0 type and picker present, stamp 20261217-0135
+01:35:30 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+01:35:34 step 2 EXIT 0 FETCH_HEAD 4651efc85 batch 01:33:41; shallow.lock/gc.log fatal warnings on stderr
+01:35:40 step 3 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v14 + plans/AGENTS.md + plans/job_types/AGENTS.md
+01:35:45 step 3 EXIT 0 worker layer only: pick, execute, seal, commit, report; no review/voice/team post
+01:35:46 step 4 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20
+01:35:46 step 4 EXIT 0 previous 0131 wakeup + resp paired
+01:35:50 step 5 RUN cat plans/hq/lane_wakeup/Production/20261217-0131.md + 20261217-0131-resp.md
+01:35:50 step 5 EXIT 0 prev picked other-side TEST REG1, resp accept/pass; repeat asks A-122/A-135/A-185 noted
+01:36:17 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0135 --side ravi --run-kind production --claim
+01:37:11 step 6 EXIT 4 claim output in scratch/prod-0135-claim.txt
+01:37:36 step 7 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+01:37:36 step 7 EXIT 0 asks/lens in scratch/prod-0135-asks.txt
+01:37:45 step 8 RUN grep PIPELINE production/caught-up + ls missing 2247 resp
+01:37:45 step 8 EXIT 0 pipeline/resp check done
+01:38:56 DECIDE caught up, no new MINT ask: 25 claimable all noema/test, 0 production, graduation/cross-review bottleneck (A-163/A-135 already open)
+01:38:56 step 9 RUN write plans/hq/lane_wakeup/Production/20261217-0135.md
+01:38:56 step 9 EXIT 0 TLDR written
+01:38:56 step 10 RUN python3 bound-line check on 20261217-0135.md
+01:38:56 step 10 EXIT 0 bound-line check
+01:38:56 step 11 RUN python3 plans/context/jobcommit.py TLDR-P0135 "Production 0135 picked none caught up" --files plans/hq/lane_wakeup/Production/20261217-0135.md plans/hq/lane_wakeup/Production/20261217-0135.session.log plans/hq/asks.jsonl --author ravi
+01:39:00 step 11 EXIT 0 jobcommit TLDR-P0135 queued/landed as printed

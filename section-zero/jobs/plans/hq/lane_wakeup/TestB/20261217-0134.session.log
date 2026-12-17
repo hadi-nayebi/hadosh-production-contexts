@@ -1,0 +1,21 @@
+session_id: testb-88b624c4a849
+01:34:40 step 0 RUN mkdir lane dir; stamp/session; ls type+picker
+01:34:40 step 0 EXIT 0 stamp 20261217-0134 session testb-88b624c4a849
+01:35:05 step 1 RUN git fetch repo muse/sz-jobs depth1500
+01:35:07 step 1 EXIT 0 fetch done
+01:35:17 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0134 --side ravi --claim
+01:35:34 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+01:36:07 step 2 EXIT 0 claim output in scratch/testb-0134-claim.txt
+01:36:33 step 3 EXIT 0 asks seen/open 34 repeated, lens production
+01:36:33 step 4 RUN read instance fm + type deliverables
+01:36:47 step 5 RUN rerun 5 deliverable checks verbatim + draft sample
+01:36:48 step 5 EXIT 0 checks rerun
+01:37:05 step 6 RUN verify balloons/purposes/readouts/source shas
+01:37:06 step 6 EXIT 0 sample verified
+01:36:40 step 4 EXIT 0 instance IN_REVIEW maker Context-0032
+01:37:43 step 7 RUN write TLDR 20261217-0134.md with open asks + lens
+01:37:43 step 7 EXIT 0 TLDR written
+01:37:56 step 8 RUN jobcommit TLDR-B0134 TLDR+session log (+asks ledger if changed)
+01:37:56 step 8 EXIT 35 jobcommit TLDR-B0134
+01:38:05 DECIDE jobcommit refused exit35 missing instance files; requeue with instance+deliverables unchanged
+01:38:06 step 8 EXIT 0 jobcommit retry TLDR-B0134
