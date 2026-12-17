@@ -655,3 +655,33 @@ is the star-farming wall, not reservoir depth. Ravi supervision
 r-1632 + liaison clean r-1636; roast ravi claimable 0 while
 pass-2 debt shared, Learning park-or-mint still owed,
 D48/D49/D51-D54/D57/D58/D61/D62/D68 evidence reads owed.
+
+## Drop 40 — 2026-12-17 05:37 EST (objquest99)
+Critique wall nearly drained, stamps + pair completion are the
+wall. Census PIPELINE gen 09:53:19Z: instances 725, DONE 513,
+CLAIMABLE 2 (all noema/test, ravi 0), PENDING 23, HELD 43,
+IN_REVIEW 7, SUBMITTED 2, awaiting review 9 (cross-only 7),
+BLOCKED 5, ESCALATED 9. PICKUP FUNNEL: queued 69 (test 30 +
+production 39) -> pending 23 -> claimable 2 -> picked 1 ->
+awaiting-review 9 -> done 513 | held 43 | blocked 14 |
+stars 37/505, graduated 7/101. Since drop 39: MINTCRIT pass-2
+clean RESPOND R5 + RAISE10 U6 R4 side-named (n-2436),
+LEGIBILITY CAL8 ravi pair (n-2440), PANEL-IMAGE REG3 noema
+x4 (n-2441); audit gates C12 objective-round (n-2437, 7 stale
+heads flag mechanically) + C13 pair-target overlap (n-2438,
+Ravi pointer refinement r-1645, 50/50); cross-stamps ASSEMBLE
+U10/U14-ravi-REG5 (n-2442/n-2444); FRESH-CHECK-U11-ravi-R8
+pass-3 flagged not flipped into known chain_makers block
+(n-2443); pipeline generation selftest gate (n-2445),
+experience-stem evasion closed (n-2446), D48 evidence read
+gap stamps one-sided (n-2447). Constraint chain: reservoir
+depth solved (100 fills n-2392, queued 69) -> MINTCRIT
+pass-2 pending 23 -> claimable 2 vs 0 (ravi side starved by
+pass-2/cross-stamp debt, not reservoir) -> pair completion
+cap-bound (LEGIBILITY 0/5 room 0, FRESH-CHECK 1/5) +
+awaiting-review 9 stamps gate stars. Ravi supervision 18/25
+carried: credit C13 pointer fix r-1645 + critique passes
+flagging stale heads mechanically; roast ravi claimable 0
+while pass-2 debt shared, Learning park-or-mint still owed,
+D49/D55/D57/D61 views owed main, PANEL-IMAGE v11 review +
+C050 config-pin owed Ravi/main-side.
