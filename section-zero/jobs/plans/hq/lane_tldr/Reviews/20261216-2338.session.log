@@ -1,0 +1,10 @@
+session_id: reviews-2338-5bb480f3
+RUN sync diff-first targeted fetch 39 exit 0 (full sync-set diff 1452 over gate, other-lane TLDR/inbox excluded) + 2 sample blobs exit 0, head 1ba26dcd8bdb976808fc97de7b3c30867d458cbc
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v14 OPS-LANE-RESPOND v14 lanes.noema.yaml Reviews=reviewer
+RUN lane_wake.py --lane Reviews --worker Reviews-2338 --side noema --claim exit 0 REVIEW fallback ASSET-ADOPT-U10T-ravi-R11, resp-debt debt=1 oldest 20261216-2248, MINT-ON-EMPTY noema partner asset missing
+DECIDE no claim/stamp by worker; cross-review sample only
+RUN deliverable checks verbatim registry_entry exit 1 asset missing, hq_note exit 0, diff_scope not run BEFORE/AFTER unset; WAKEUP tldr check exit 0 instance check exit 1 review-fallback shape
+RUN sample 5 claims: entry once true, evidence sha/cite true, asset live/sha false at head, measured unverifiable, submit note true = 2/5 wrong
+BLOCKED asset plans/context/units/unit-10/unit-10-storyboard-v3.pdf absent remote tree at head; verdict no/blocked recommended
+DECIDE name 2328 queued CAL duplicate-claim collision with Forward-2326 landed claim; queued seal must not merge
+SKIP minting, side:ravi claim, own-production review, team/HQ/inbox/dashboard, voice note, resp pre-write
