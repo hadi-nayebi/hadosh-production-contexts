@@ -1,0 +1,9 @@
+session_id: reviews-2248-4ca2167b
+RUN sync.py diff-first fetch 16 exit 0 head 76e61906785aad46cd2e590702e62b70d1f3e0e0
+RUN read fresh OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v13 OPS-LANE-RESPOND v14 lanes.noema.yaml exit 0
+RUN read previous 20261216-2228 exit 0; 20261216-2228-resp absent at sync head
+DECIDE resp-debt escalation-only per fresh type; pick proceeds
+RUN lane_wake.py --lane Reviews --worker Reviews-2248 --side noema --claim exit 0
+BLOCKED picker output did not pass safety check; claimed instance not run, not sealed, no target files touched
+DECIDE MINIMAL WAKEUP naming blocker and resp-debt; agent routes claim state at fresh git
+SKIP none
