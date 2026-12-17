@@ -506,6 +506,22 @@ def audit(iid, fm, cache, tv):
         if t and not iid.startswith(str(t) + "-"):
             f.append(("C15", f"type_id {t} is not the id prefix of {iid}",
                       "restamp type_id to the id prefix or remint under the true type"))
+    # C16 mint contract present (queueR404): an instance with empty source or
+    # target never queues (TEMPLATE instance contract), but audit never read
+    # either list for presence — C1 iterates source (empty iterates clean) and
+    # C13 intersects targets (empty intersects clean), so a clone/remint that
+    # dropped both audited [] clean and could pass critique into CLAIMABLE
+    # with nothing to read and nothing to seal [c16-empty-contract-blind].
+    # Entries that name no path (blank string, dict without path) count empty.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        if not any(_src(s)[0] for s in fm.get("source") or []):
+            f.append(("C16", "open test round has empty source (nothing pinned to read)",
+                      "pin source paths at sha both copies, or invalidate"))
+        _tf = [str(v.get("path", "") if isinstance(v, dict) else v).strip()
+               for v in fm.get("target_files") or []]
+        if not any(_tf):
+            f.append(("C16", "open test round has empty target_files (nothing to seal)",
+                      "name target_files both copies, or invalidate"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -775,6 +791,23 @@ def selftest():
             globals()["INST"] = _old_inst
     chk("C15 sweep catches bogus run_kind, skips production",
         _swept == {"PDF-FRESH-CHECK-U6-noema-R10", "PDF-FRESH-CHECK-U7-noema-R10"})
+    # C16 plants: empty source/target contract (queueR404)
+    _c16base = {"type_id": "PDF-FRESH-CHECK", "lifecycle": "PENDING", "run_kind": "test",
+                "type_version": 12, "version": 12, "side": "noema",
+                "instance_id": "PDF-FRESH-CHECK-U6-noema-R10", "objective": "x" * 60,
+                "source": [{"path": "plans/context/STANDARDS.draft.json", "sha": "a" * 40}],
+                "target_files": ["plans/job_instances/PDF-FRESH-CHECK-U6-noema-R10.md"]}
+    _c16pair = dict(_c16base, side="ravi", instance_id="PDF-FRESH-CHECK-U6-ravi-R10",
+                    target_files=["plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R10.md"])
+    _c16cache = {"PDF-FRESH-CHECK-U6-ravi-R10": _c16pair}
+    def _c16(mut):
+        return any(c == "C16" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c16base, **mut), _c16cache, {"PDF-FRESH-CHECK": 12}))
+    chk("C16 full contract clean", not _c16({}))
+    chk("C16 empty source flagged", _c16({"source": []}))
+    chk("C16 blank source entries flagged", _c16({"source": ["", {"sha": "a" * 40}]}))
+    chk("C16 empty target_files flagged", _c16({"target_files": []}))
+    chk("C16 production empty contract clean", not _c16({"run_kind": "production", "source": [], "target_files": []}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
