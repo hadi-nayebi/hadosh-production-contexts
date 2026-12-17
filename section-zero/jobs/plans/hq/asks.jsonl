@@ -1312,3 +1312,9 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T08:01:01Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T08:01:25Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T08:01:55Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T08:01:57Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T08:02:55Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T08:02:55Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T08:03:40Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T08:03:41Z"}
+{"ev": "add", "id": "A-239", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "allocation", "what": "picker routes overdue fallback reviews only when lane has zero build work, so 30-min deadline reassignment never drains: give overdue IN_REVIEW priority over new builds in lane_wake pick_all with planted test", "evidence": "manifesto 03:00 worker C: lane_wake pick_all return (tests+prods) or reviews; 7 reviews overdue 35-139m at PIPELINE 02:56 EST despite fallback-lane reassignment 00:37/00:57 EST, pairs DONE", "concept": "C424", "ts": "2026-12-17T08:05:47Z"}

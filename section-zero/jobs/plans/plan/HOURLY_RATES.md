@@ -1,32 +1,29 @@
-THROUGHPUT (last 60 min): production 0/h ✅ caught up → graduation is the bottleneck · graduation 8/h · gap/side-quest 19/h
-# HOURLY RATES — generated 2026-12-17T07:52:06Z by core/jobs/hourly_rates.py; do not hand-edit
+THROUGHPUT (last 60 min): production 0/h ✅ caught up → graduation is the bottleneck · graduation 5/h · gap/side-quest 19/h
+# HOURLY RATES — generated 2026-12-17T08:00:04Z by core/jobs/hourly_rates.py; do not hand-edit
 
-Window: last 60 min (06:52–07:52 UTC). Source: job_instances history stamps.
+Window: last 60 min (07:00–08:00 UTC). Source: job_instances history stamps.
 Buckets: production = run_kind production · graduation = run_kind test (star attempts) · adopted separate.
 Production state: production caught up: coverage gaps 0, 1 held-for-calibration (coverage.py live); idle production capacity → graduation
 
 | bucket | side | claimed | submitted | done | rejected | claimable now | claimed now |
 |---|---|---:|---:|---:|---:|---:|---:|
-| graduation | noema | 3 | 2 | 4 | 0 | 19 | 2 |
-| graduation | ravi | 7 | 5 | 4 | 0 | 1 | 2 |
+| graduation | noema | 2 | 1 | 2 | 0 | 16 | 2 |
+| graduation | ravi | 6 | 6 | 3 | 0 | 0 | 0 |
 | **production total** | both | 0 | 0 | 0 | 0 | 0 | 0 |
-| **graduation total** | both | 10 | 7 | 8 | 0 | 20 | 4 |
+| **graduation total** | both | 8 | 7 | 5 | 0 | 16 | 2 |
 
-DONE by type in window: PDF-SEGMENT (graduation) 2, PDF-SEG-DRAFT (graduation) 2, PDF-SEG-CONTEXT (graduation) 1, PDF-FRESH-CHECK (graduation) 1, PDF-ASSEMBLE (graduation) 1, ASSET-ADOPT (graduation) 1
+DONE by type in window: PDF-SEG-DRAFT (graduation) 2, PDF-SEG-CONTEXT (graduation) 1, PDF-FRESH-CHECK (graduation) 1, PDF-ASSEMBLE (graduation) 1
 
 By worker side (claimed_by, n-2265: instance side != worker side;
 claimed_by is the last claimer, Reviews/Learning claimers are ambiguous):
 | bucket | worker side | claimed | submitted | done | rejected |
 |---|---|---:|---:|---:|---:|
-| graduation | ravi | 7 | 5 | 4 | 0 |
-| graduation | noema | 1 | 1 | 3 | 0 |
-| graduation | ambiguous | 2 | 1 | 1 | 0 |
+| graduation | ravi | 6 | 6 | 3 | 0 |
+| graduation | noema | 1 | 0 | 1 | 0 |
+| graduation | ambiguous | 1 | 1 | 1 | 0 |
 Cross-side claims in window (instance side -> worker side): none
 
-GAP / SIDE-QUEST (hq/gap_stamps.jsonl): 19 units, 272 worker-min in window
-- mintall-census pdf-mint-all-reservoir-census n-2390 8m
-- queueR379 d64-one-sided-presence+r1492 n-2391 10m
-- mintall-pdf pdf-reservoir-100-fills-hadi-0146 n-2392 15m
+GAP / SIDE-QUEST (hq/gap_stamps.jsonl): 19 units, 269 worker-min in window
 - reservoir-verify production-reservoir-consumer-mint-on-empty n-2393 12m
 - objquest77 object-dashboard-drop35+d64-verified n-2394 20m
 - hadi-correction-0141 hadi-no-multi-day-plan-production-already-happening-pdf-focus+r1501 n-2395 6m
@@ -43,7 +40,10 @@ GAP / SIDE-QUEST (hq/gap_stamps.jsonl): 19 units, 272 worker-min in window
 - objquest86 mint-queue-repin n-2409 12m
 - queueR381 d45-evidence-read-design-log n-2410 10m
 - objquest87 pipeline-funnel-production n-2411 12m
-Proxy (lane TLDR files in window, NOT gap units): Context resp 6, Context wake 7, Execute resp 1, Learning resp 1, Learning wake 1, Production resp 9, Production wake 9, TestB resp 7, TestB wake 7
+- queueR382 workclaim-slug-traversal-gate n-2412 10m
+- objquest88 pipeline-funnel-pending n-2413 10m
+- queueR383 nested-missing-placeholder-gate n-2414 10m
+Proxy (lane TLDR files in window, NOT gap units): Context resp 6, Context wake 7, Execute resp 1, Forward wake 1, Learning resp 1, Learning wake 2, Production resp 9, Production wake 9, TestB resp 8, TestB wake 8
 
 Reading: claimed = started in window; done = cross-reviewed in window (work may predate it).
 Production claimable 0 with coverage complete/held is not starvation; graduation claimable

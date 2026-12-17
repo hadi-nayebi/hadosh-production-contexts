@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U2-noema-CAL6
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-02 at v16 (D31 calibration on known answers, Hadi 2026-12-16 12:53; MINTCRIT pass2 remint (CAL5 carried v13 deliverable checks: V22, 360-430px render, min
   36px; flagged by lane critiques): the CAL3 noema copy sat HELD at v13 on ''V22 sourced-range research'', which has bound as the V22/V43 split, and the ravi copy ran at superseded v13): measure the smallest
@@ -236,6 +236,7 @@ critique:
 history:
 - 2026-12-17T07:17:22+00:00 PLANNED->PENDING minted
 - 2026-12-17T07:41:57+00:00 PENDING->CLAIMABLE inputs ready
+- '2026-12-17T07:59:37+00:00 CLAIMABLE->INVALIDATED MINTCRIT pass2 (claimable but unrunnable): objective says render >=1080px but v16 check requires 360-430px normalised; replacement CAL7 minting'
 kill_at: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size

@@ -1,0 +1,29 @@
+session_id: 4a66c3b0-af44-4c03-b828-418251892014
+02:52:49 DECIDE worker PART A only; stamp 20261217-0252; prev 0241 no resp = resp-debt carried, not pick block
+02:52:57 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short FETCH_HEAD
+02:53:05 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home/hatch/workspace/section-zero/repo/.git/shallow.lock': File exists.  Another git process seems to be running in this repository, e.g. an editor opened by 'git commit'. Please make sure all processes are terminated then try again. If it still fails, a git process may have crashed in this repository earlier: remove the file manually to continue. fatal: failed to run repack  fetch_exit:0 2ae729dd5 
+02:53:12 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0252 --side ravi --claim
+02:55:47 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+02:55:50 step 3 EXIT 0 asks 33 lines
+02:57:01 step 2 EXIT 0 kill-scan undecided PDF-LEGIBILITY-U8-noema-R6-R: side=noema scanner side=ravi past kill_at 2026-12-17T07:41:46+00:00 — owner side kills its own (r-1294) kill-scan undecided PDF-SEG-DRAFT-U7S1-noema-REG1: side=noema scanner side=ravi past kill_at 2026-12-17T07:51:41+00:00 — owner side kills its 
+02:57:16 step 4 RUN read history 6 files + instance front matter
+02:57:26 step 5 RUN instance fills; pdfinfo; pdffonts; sha256; record
+02:57:27 step 5 EXIT 0 pdf measured
+02:57:42 step 6 RUN pdftotext -layout pages; python libs check
+02:57:43 step 6 EXIT 0 text extracted
+02:57:53 step 7 RUN python zlib stream Tf/Tj parse
+02:57:54 step 7 EXIT 0 Tf sizes parsed
+02:58:15 step 8 RUN pdftohtml -xml -hidden
+02:58:16 step 8 EXIT 0 fontspec read
+02:58:32 step 9 RUN pdftoppm -png -scale-to-x 400 -scale-to-y -1 unit-08.pdf render prefix
+02:58:37 step 9 EXIT 0 renders listed
+02:58:59 step 10 RUN write checklist.json + submit note
+02:59:00 step 10 EXIT 0 checklist+note written
+02:59:08 step 11 RUN deliverable checks verbatim from instance
+02:59:16 step 11 EXIT 0 CHECKS 6/6
+02:59:33 step 12 RUN jobs.py seal PDF-LEGIBILITY-U8-ravi-R10 --no-commit (A-237 auto-commit fault) --output checklist
+02:59:35 step 12 EXIT 0 seal
+02:59:57 step 13 RUN write TLDR 20261217-0252.md with asks lines
+02:59:58 step 13 EXIT 0 TLDR written
+03:00:05 step 14 RUN jobcommit TLDR-0252 --files instance checklist renders submit TLDR sessionlog asks --author ravi
+03:00:17 step 14 EXIT 0 jobcommit queued
