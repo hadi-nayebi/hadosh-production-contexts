@@ -820,6 +820,13 @@ def selftest():
     assert _ch is None and len(_ref) == 3; ok += 1  # 63 all refused = none, every refusal named
     record_release("T-U1-ravi-R1", "sprint", path=_lp, now=1200.0)
     assert claim_ledger_refusal("T-U1-ravi-R1", "TestB-1443", path=_lp, now=1300.0) is None; ok += 1  # 64 release unblocks reactivated instance
+    record_claim("T-REACT", "Forward-2003", path=_lp, now=1000.0)
+    assert claim_ledger_refusal("T-REACT", "Execute-2100", path=_lp, now=1600.0) is not None; ok += 1  # 64a dead claim refuses without reactivation evidence
+    assert claim_ledger_refusal("T-REACT", "Execute-2100", path=_lp, now=1600.0, reactivated_at=1500.0) is None; ok += 1  # 64b BLOCKED->CLAIMABLE reactivation supersedes older ledger row (watchdog2053)
+    record_claim("T-REACT", "Forward-2105", path=_lp, now=1550.0)
+    assert claim_ledger_refusal("T-REACT", "Execute-2100", path=_lp, now=1600.0, reactivated_at=1500.0) is not None; ok += 1  # 64c claim after reactivation still refuses
+    assert reactivated_at({"history": ["2026-12-17T01:30:54+00:00 BLOCKED->CLAIMABLE attempt 1: x"]}) == 1797471054.0; ok += 1  # 64d history transition parses
+    assert reactivated_at({"history": ["2026-12-17T01:00:00+00:00 CLAIMABLE->BLOCKED x"]}) is None; ok += 1  # 64e non-CLAIMABLE transition ignored
     redo = MF("PDF-FRESH-CHECK-U8-ravi-R1-R", "CLAIMED", objective="redo ravi side",
               source=[{"path": "s.md"}], lead_inbox="inbox_ravi",
               target_files=["plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R1-R.md"],
@@ -971,7 +978,7 @@ def selftest():
     assert release_commit(["FR-U13-pool-PROD"], "Context", "ravi", runner=_fake_rel)[0] and _rc[0][2].startswith("RELEASE-Context-") \
         and "plans/job_instances/FR-U13-pool-PROD.md" in _rc[0] and _rc[0][-2:] == ["--author", "ravi"]; ok += 1
     assert release_commit(["X"], "Context", "ravi", runner=lambda *a, **k: R(3, "lost"))[0] is False; ok += 1
-    print(f"lane_wake selftest PASS {ok}/114")
+    print(f"lane_wake selftest PASS {ok}/119")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
@@ -1021,7 +1028,26 @@ import time as _time
 CLAIM_LEDGER = os.environ.get("SZ_CLAIM_LEDGER") or os.path.expanduser("~/.sz_claim_ledger.jsonl")
 CLAIM_WINDOW_S = 3600  # kill rule: instances run <=60m; older claim = dead, re-claimable
 
-def claim_ledger_refusal(iid, worker, path=None, now=None):
+def reactivated_at(fm):
+    """Epoch of the latest ->CLAIMABLE history transition, or None.
+
+    watchdog2053: BLOCKED->CLAIMABLE reactivation (often by the other
+    lead, on another VM) writes no local ledger release, so the dead
+    claim kept refusing the picker for the full window beside a
+    CLAIMABLE instance. The instance history is the landed truth the
+    picker can read: a ledger row older than the latest reactivation
+    is superseded by it."""
+    import datetime as _dt, re as _re
+    best = None
+    for h in (fm or {}).get("history") or []:
+        m = _re.match(r"\s*(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[+-]\d{2}:\d{2}|Z)?)\s+\S+->CLAIMABLE\b", str(h))
+        if not m: continue
+        try: ts = _dt.datetime.fromisoformat(m.group(1).replace("Z", "+00:00")).timestamp()
+        except ValueError: continue
+        best = ts if best is None else max(best, ts)
+    return best
+
+def claim_ledger_refusal(iid, worker, path=None, now=None, reactivated_at=None):
     path = path or CLAIM_LEDGER; now = now or _time.time()
     try: lines = open(path).read().splitlines()
     except OSError: return None
@@ -1030,6 +1056,7 @@ def claim_ledger_refusal(iid, worker, path=None, now=None):
         except Exception: continue
         if r.get("iid") != iid: continue
         if r.get("released"): return None  # kill+reactivate release: dead claim no longer blocks
+        if reactivated_at and float(r.get("ts", 0)) < reactivated_at: return None  # superseded by landed reactivation (watchdog2053)
         if now - float(r.get("ts", 0)) > CLAIM_WINDOW_S: return None
         if r.get("worker") and r["worker"] != worker:
             return f"claimed by {r['worker']} {int((now-float(r['ts']))/60)}m ago (local claim ledger; instance file may have been sync-overwritten)"
@@ -1226,7 +1253,7 @@ def main():
     def _refuse(c):
         try: skill_for(c[4]); style_for(c[4])
         except Exception as e: return f"SKILL/STYLE: {e} — do not run without the declared craft/examples"
-        r = claim_ledger_refusal(c[2], a.worker)
+        r = claim_ledger_refusal(c[2], a.worker, reactivated_at=reactivated_at(c[4]))
         if r: return r
         r, note = fresh_claim_state(c[2], a.worker)
         if note: print(f"WARN {c[2]}: {note}")
