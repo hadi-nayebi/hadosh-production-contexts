@@ -1,0 +1,11 @@
+session_id: exec1043-e5a85463a5bb
+RUN read multi_agent_video_studio SKILL.md exit 0
+RUN ls prior sync dirs exit 0 (one listing flagged execution-risk; that directory not used)
+DECIDE use reviews-20261217-1038 repo/tree as base, fresh sync into execute-20261217-1043
+RUN sync.py (gh_push call/R, muse/sz-jobs) head d8917edb167e3f26b4e3e457260241f15e2a0d72 tree 40736 entries fetch 16212
+BLOCKED GitHub 403 rate limit during blob fetch (114 FAIL lines); sync killed, GitHub hard stop for this run, no further GitHub calls
+RUN read OPS-LANE-TLDR v12, OPS-LANE-WAKEUP v15, OPS-LANE-RESPOND v15, lanes.noema.yaml (Execute=builder) exit 0
+DECIDE follow fresh v15 WAKEUP shape/path lane_wakeup/Execute over body v10/v9 lane_tldr shape, name versions in WAKEUP
+RUN tree.json scan exit 0: Execute wakeups today to 20261217-1010; 1004+1010 no -resp, resp-debt=2
+SKIP lane_wake picker: local tree partial/stale and claim cannot land visibly under GitHub hard stop; picking would risk collision
+DECIDE picked none BLOCKED, WAKEUP+log local only queued TLDR-1043, landing + resp-debt + fetch-set fix in actions for Execute agent

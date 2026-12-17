@@ -1,0 +1,10 @@
+session_id: exec1026-dc9070d090e74898
+RUN sync.py changed-files fetch 66 head 604aa919513d9d925d2ee116519ef88fa831e65a exit 0; sync-set five files present
+DECIDE fresh types OPS-LANE-WAKEUP v15 / OPS-LANE-RESPOND v15 / OPS-LANE-TLDR v12 differ from scheduled body v10/v9; follow fresh, report in plans/hq/lane_wakeup/Execute/
+RUN read previous wakes 1013 (not at remote head, local only), 1010, 1004; resp-debt oldest 1004, escalation-only, pick not blocked
+RUN lane_wake.py --lane Execute --worker Execute-1029 --side noema --claim exit 0; ESCALATION resp-debt debt=2 oldest 20261217-1004; INJECTED review(OPS-LANE-WAKEUP-noema-R4)
+DECIDE duplicate fallback review third wake (1010, 1013 same verdict yes); do review, worker stamps nothing, responder stamps once
+RUN jobs.py run-checks OPS-LANE-WAKEUP-noema-R4 exit 0 (check tldr 0, check instance 0, CHECKS GREEN 2/2)
+RUN pin/blob sample vs fresh tree exit 0 (pins 4/4 match, report blob f54ff17f45c2, instance blob d485419890b0, 1013 absent at head)
+SKIP mint-on-empty entries (reviewer/lead lanes, production holds, FETCH_HEAD gate fail-closed); own-side R3-R cross-review skip
+RUN write 20261217-1026.md + session log; validate WAKEUP shape; commit via gh_push helper refused by pace guard 3x (198-199/200 writes, waits 71-150s), NOT landed, files held locally for agent/main

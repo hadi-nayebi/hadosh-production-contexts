@@ -1,0 +1,9 @@
+session_id: exec1013-cf7301687a9d4b63
+RUN sync.py changed-files fetch 2 head c0a20b22e45806fd42213fb3c0212788d089e753 exit 0
+DECIDE fresh types WAKEUP v15 RESPOND v15 TLDR v12 supersede scheduled body v10/v9; resp-debt escalation-only, pick not blocked
+RUN lane_wake.py --lane Execute --worker Execute-1013 --side noema --claim exit 0 picked review OPS-LANE-WAKEUP-noema-R4 deadline-reassigned fallback
+DECIDE duplicate of 1010 fallback review (unstamped); re-verify independently, worker stamps nothing
+RUN jobs.py run-checks OPS-LANE-WAKEUP-noema-R4 exit 0 checks 2/2
+RUN blob/pin verification vs fresh tree exit 0 report f54ff17f45c2 instance d485419890b0 pins 4/4
+SKIP builder claim none offered; mint-on-empty entries left (holds/lane mismatch/FETCH_HEAD gate)
+RUN write WAKEUP 1013 + session log, deliverable-shape self-check, commit + readback (see commit)
