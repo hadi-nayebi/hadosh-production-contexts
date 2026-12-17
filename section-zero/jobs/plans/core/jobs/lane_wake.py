@@ -243,6 +243,13 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
         ids = {c[2] for c in spare}
         skipped = [(i, w) for i, w in skipped if i not in ids]
         return spare, skipped
+    # CAL-FIRST on test lanes too (Hadi 2026-12-17 01:42, lane-pickup diagnostic): the
+    # calibration chain head (PDF-SEG-CONTEXT-U4S1-noema-CAL, priority 30) sat CLAIMABLE
+    # behind ~25 PDF rounds at priority 1-16 because CAL-first sorting existed only in the
+    # production-lane spare branch above; Execute/Forward are test lanes, so the chain that
+    # releases the C173 holds never reached the front. A calibration instance (calibration
+    # field or -CAL id) outranks ordinary test rounds; order inside each class unchanged.
+    tests.sort(key=lambda c: 0 if (c[4].get("calibration") or "-CAL" in str(c[2])) else 1)
     reviews.sort(key=lambda c: 0 if c[4].get("lifecycle") == "IN_REVIEW" else 1)   # MAIN-1950r: side-reviewed runs first (one stamp from a star)
     return (tests + prods) or reviews, skipped
 
@@ -1241,6 +1248,14 @@ def selftest():
     assert ch and ch[2] == "Q-ravi-R5"; ok += 1                                               # 43 test round of a held type still offered
     ch, sk = pick([C("T-U4S1-ravi-CAL", run_kind="test", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None, grads=G, holds=H)
     assert ch and ch[2] == "T-U4S1-ravi-CAL"; ok += 1                                         # 44 calibration instance still offered
+    ch, sk = pick([C("L-ravi-R8", run_kind="test", type_id="U", type_version=1, priority=1),
+                   C("T-U4S1-ravi-CAL", run_kind="test", type_id="T", type_version=10, priority=30, calibration="C173")],
+                  side="ravi", gate=lambda fm: None, grads=G, holds=H)
+    assert ch and ch[2] == "T-U4S1-ravi-CAL"; ok += 1                                         # 44b CAL-first on a test lane: chain head outranks priority-1 rounds (01:42 diagnostic)
+    ch, sk = pick([C("L-ravi-R8", run_kind="test", type_id="U", type_version=1, priority=1),
+                   C("M-ravi-R9", run_kind="test", type_id="U", type_version=1, priority=2)],
+                  side="ravi", gate=lambda fm: None, grads=G, holds=H)
+    assert ch and ch[2] == "L-ravi-R8"; ok += 1                                               # 44c no CAL present: priority order unchanged
     ch, sk = pick([C("P-ravi-PROD", run_kind="production", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None, run_kind="production", grads=G,
                   holds={production_holds.BROKEN: "h unreadable: production refused (fail closed)"})
     assert ch is None and "fail closed" in sk[0][1]; ok += 1                                  # 45 broken hold file: production refused
