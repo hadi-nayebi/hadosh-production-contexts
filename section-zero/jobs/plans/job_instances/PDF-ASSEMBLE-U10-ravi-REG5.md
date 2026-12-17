@@ -225,7 +225,13 @@ accept_output: false
 same_input_reason: PDF-ASSEMBLE-U10-ravi-R4 assembled this input without the V44 font pin (Helvetica/DejaVuSans, banned by LEGIBILITY V5); REG5 changes only caption_font to PatrickHand-Regular and adds
   the A-212 glyph rule
 input_sha: 239601719a49eeb141c9ab2df5d90a71cffd5bf9
-critique: []
+critique:
+- pass: 1
+  by: W2-ravi
+  at: '2026-12-17T07:47:00+00:00'
+  verdict: clean
+  note: 'pass1 mint critique: deps DONE, source blob shas match tree, segment_ids==segments_file in order, panel sum==target_paths, expected_pages=1+ceil(n/4), score pin sha+unit ok, caption_font PatrickHand-Regular (V44), held_on empty, sibling same-round copy identical on source/pages/segments/pin/font/ids; page-1 text needs A-212 U+2192 substitution (objective names font_pin_check.safe_text / overlay + --glyphs check)'
+  side: ravi
 minted_by: ravi
 history:
 - 2026-12-17T07:34:48+00:00 PLANNED->PENDING minted

@@ -1,0 +1,255 @@
+[
+ {
+  "job_id": "TLDR-0107a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided binds real producer shape (n-2380 major): presence + claimed_by side token, plants 116/116; answer n-2379/80/81 r-1486",
+  "enqueued_at": 1797487831.0290856
+ },
+ {
+  "job_id": "TLDR-0137a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided presence gate landed from local tree (n-2388/n-2389 flag verified) + r-1504 answering n-2388/n-2389",
+  "enqueued_at": 1797489273.559698
+ },
+ {
+  "job_id": "TLDR-0142a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0142: land D64 one_sided star_ledger + ledger 37 + hourly + asks + r-1510 answering n-2389",
+  "enqueued_at": 1797489775.4446046
+ },
+ {
+  "job_id": "TLDR-0144a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "land D64 one_sided star gate (n-2389 correction) + r-1513 + asks + hourly rates",
+  "enqueued_at": 1797490089.1534991
+ },
+ {
+  "job_id": "ENGPIN-0745",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "core/jobs/pinned_checks.py",
+   "core/jobs/review_deadline.py"
+  ],
+  "deletes": [],
+  "lines_added": 381,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "catalog/done: ENGPIN engine faults (XREV-0651). (1) seal: CLI seal queues one commit with the instance AND every owned output (pinned_checks.seal_manifest: job_instances/<iid>/ + <iid>.files/, render prefixes expanded, binaries via BINARY-ROUTE); missing owned deliverable or queue refusal restores pre-seal bytes, never SUBMITTED (PDF-LEGIBILITY-U8-noema-R6 class). (2) pinned checks: new pinned_checks.py reruns deliverable checks in an overlay holding the PINNED source bytes (source pins + --X-sha check pins, resolved from pin cache or mirror git history, unresolved fails closed); jobs.py run-checks <iid> [--live]; claim caches pinned sources; review_deadline.run_checks uses it (PDF-FRESH-CHECK-U13 V44 class: pinned GREEN, live FAIL). Plants: jobs selftest 307/307, pinned_checks 15/15, review_deadline 12/12",
+  "enqueued_at": 1797493508.3546464
+ },
+ {
+  "job_id": "ENG-critique-07463570",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U9-ravi-REG5.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-ASSEMBLE-U9-ravi-REG5",
+  "enqueued_at": 1797493604.2263923
+ },
+ {
+  "job_id": "ENG-critique-07470053",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U10-ravi-REG5.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-ASSEMBLE-U10-ravi-REG5",
+  "enqueued_at": 1797493627.325578
+ },
+ {
+  "job_id": "ENG-critique-07472562",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U12-ravi-REG5.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-ASSEMBLE-U12-ravi-REG5",
+  "enqueued_at": 1797493654.5617924
+ },
+ {
+  "job_id": "ENG-readiness-07473638",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U10-ravi-REG5.md",
+   "job_instances/PDF-ASSEMBLE-U12-ravi-REG5.md",
+   "job_instances/PDF-ASSEMBLE-U14-ravi-REG5.md",
+   "job_instances/PDF-ASSEMBLE-U9-ravi-REG5.md",
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R9.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine readiness: PDF-ASSEMBLE-U10-ravi-REG5, PDF-ASSEMBLE-U12-ravi-REG5, PDF-ASSEMBLE-U14-ravi-REG5, PDF-ASSEMBLE-U9-ravi-REG5, PDF-LEGIBILITY-U11-ravi-R9",
+  "enqueued_at": 1797493662.558622
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U12S2-ravi-REG6",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S2-ravi-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 151,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U12S2-ravi-REG6",
+  "enqueued_at": 1797493667.9491708
+ },
+ {
+  "job_id": "MINT-PDF-PANEL-IMAGE-U7S4P12-ravi-REG3",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U7S4P12-ravi-REG3.md"
+  ],
+  "deletes": [],
+  "lines_added": 237,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-PANEL-IMAGE-U7S4P12-ravi-REG3",
+  "enqueued_at": 1797493701.2521696
+ },
+ {
+  "job_id": "MINT-OPS-LANE-WAKEUP-ravi-R3",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R3.md"
+  ],
+  "deletes": [],
+  "lines_added": 190,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  OPS-LANE-WAKEUP-ravi-R3",
+  "enqueued_at": 1797493736.5344477
+ },
+ {
+  "job_id": "TLDR-0250a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1556.lock",
+   "hq/inbox_ravi/r-1556.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 67,
+  "lines_removed": 37,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0250: r-1556 answers n-2409/n-2410, A-218 verified closed, PIPELINE funnel live, D45 split accepted",
+  "enqueued_at": 1797493736.8311617
+ },
+ {
+  "job_id": "MINT-PDF-ASSEMBLE-U8-noema-REG5",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U8-noema-REG5.md"
+  ],
+  "deletes": [],
+  "lines_added": 244,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-ASSEMBLE-U8-noema-REG5",
+  "enqueued_at": 1797493794.168834
+ },
+ {
+  "job_id": "SWEEP-0253",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1553.md",
+   "hq/inbox_ravi/r-1554.md",
+   "hq/inbox_ravi/r-1555.md",
+   "hq/inbox_ravi/r-1557.md",
+   "hq/team_ravi/liaison-20261217-0247-2__liaison__0247.md",
+   "hq/team_ravi/liaison-20261217-0247__liaison__0247.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

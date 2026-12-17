@@ -2424,6 +2424,9 @@ def selftest():
     # ENGPIN planted: seal commit carries outputs; queue refusal / missing render restores pre-seal state
     import pinned_checks as _pc
     assert _pc.selftest(); ok += 1
+    # own temp root: the main block restored cwd/INST to the caller's tree above
+    _ecwd, _einst = os.getcwd(), INST
+    _ed = tempfile.mkdtemp(); os.chdir(_ed); INST = os.path.join(_ed, "plans", "job_instances")
     _od = os.path.join("plans", "job_instances", "ENGPIN1"); os.makedirs(_od, exist_ok=True)
     open(os.path.join(_od, "checklist.json"), "w").write("{}")
     for _i in (1, 2): open(os.path.join(_od, f"render-{_i}.png"), "wb").write(b"\x89PNG" + bytes(20))
@@ -2448,6 +2451,7 @@ def selftest():
         cli_seal("ENGPIN2", "x", runner=lambda c, **k_: _R(0)); raise AssertionError("sealed with no renders")
     except SystemExit: ok += 1                                                                            # the LEGIBILITY-U8 fault refused
     assert read(inst_path("ENGPIN2"))[0]["lifecycle"] == "CLAIMED"; ok += 1
+    os.chdir(_ecwd); INST = _einst; shutil.rmtree(_ed)
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")
 
 def _os_p(*a): return os.path.join(*a)

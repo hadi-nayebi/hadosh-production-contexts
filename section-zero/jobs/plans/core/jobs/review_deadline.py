@@ -119,22 +119,10 @@ def run_checks(fm, cwd=None):
     cwd = cwd or os.environ.get(
         "SZ_POLISH_ROOT",
         os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")))
-    lines, green = [], True
-    for d in fm.get("deliverables") or []:
-        if not isinstance(d, dict):
-            continue
-        cmd = str(d.get("check") or "")
-        if not cmd:
-            continue
-        if "$BEFORE_DIR" in cmd or "$AFTER_DIR" in cmd:
-            lines.append(f"skip {d.get('kind')}: needs before/after dirs, not rerun receiver-side")
-            continue
-        r = subprocess.run(cmd, shell=True, cwd=cwd, capture_output=True,
-                           text=True, timeout=180)
-        lines.append(f"check {d.get('kind')} exit {r.returncode}")
-        if r.returncode != 0:
-            green = False
-            lines.append((r.stdout + r.stderr).strip()[-300:])
+    # ENGPIN: checks read the PINNED source bytes (pinned_checks overlay), never the
+    # moved working file; an unresolvable pin fails closed (escalates to deep review).
+    import pinned_checks as _pc
+    green, lines = _pc.run_checks(fm, cwd)
     for p in [d.get("path") for d in fm.get("deliverables") or [] if isinstance(d, dict)] \
             + [fm.get("seal_output")]:
         if p and os.path.isfile(os.path.join(cwd, str(p))):
