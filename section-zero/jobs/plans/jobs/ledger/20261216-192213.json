@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-1918",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-1918.md",
+   "hq/lane_tldr/Context/20261216-1918.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1918 picked none exit 4",
+  "enqueued_at": 1797466861.3001301
+ },
+ {
+  "job_id": "SWEEP-1922",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/ASSET-ADOPT-U7T-ravi-R6-submit.md",
+   "hq/team_ravi/testb-20261216-1919__testb__1919.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

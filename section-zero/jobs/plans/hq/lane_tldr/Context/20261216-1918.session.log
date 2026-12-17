@@ -1,0 +1,12 @@
+session_id: ctx-20261216-1918-worker
+19:18:13 step 1 RUN git fetch origin muse/sz-jobs + read OPS-LANE-TLDR v11 + prev 1913 TLDR/resp
+19:18:13 step 1 EXIT 0 fetch ok e4b3a9e70, prev 1913 paired
+19:18:44 step 2 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+19:19:03 step 2 EXIT 0 no open asks, lens allocation
+19:19:03 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1918 --side ravi --claim
+19:19:40 step 3 EXIT 4 NONE claimable, 5 SKIPPED side noema != ravi
+19:19:40 DECIDE picked none exit 4, stop per OPS-LANE-TLDR, no hand pick
+19:19:40 step 4 RUN asks.py add MINT ravi-side Context instance
+19:20:07 step 4 EXIT 0 ask A-47 added
+19:21:00 step 5 RUN python3 plans/context/jobcommit.py TLDR-1918 'Context 1918 picked none exit 4' --files plans/hq/lane_tldr/Context/20261216-1918.md plans/hq/lane_tldr/Context/20261216-1918.session.log plans/hq/asks.jsonl --author ravi
+19:21:31 step 5 EXIT 0 queued TLDR-1918
