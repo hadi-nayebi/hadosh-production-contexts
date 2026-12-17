@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "CLAIM-Production-1650",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U12-ravi-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-ASSEMBLE-U12-ravi-REG6 by Production-1650 before work",
+  "enqueued_at": 1797544312.3810954
+ },
+ {
+  "job_id": "ENG-state-16520292",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R11.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: OPS-LANE-RESPOND-ravi-R11",
+  "enqueued_at": 1797544325.1859038
+ },
+ {
+  "job_id": "ASKSW3-1712a",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "jobcommit body_claim_future_stamp: bare HH:MM EST in prior-day ctx row not read as today (TLDR-0811 vs Dec-13 row 13623); planted test fails old/passes new (A-337)",
+  "enqueued_at": 1797544338.5607986
+ },
+ {
+  "job_id": "TLDR-1646",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1646.md",
+   "hq/lane_wakeup/Context/20261217-1646.session.log",
+   "job_instances/PDF-ASSEMBLE-U11-ravi-REG6.files/submit.md",
+   "job_instances/PDF-ASSEMBLE-U11-ravi-REG6.md",
+   "job_instances/PDF-ASSEMBLE-U11-ravi-REG6/panel_map.json",
+   "job_instances/PDF-ASSEMBLE-U11-ravi-REG6/record.txt",
+   "job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf"
+  ],
+  "deletes": [],
+  "lines_added": 104,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1646 PDF-ASSEMBLE-U11-ravi-REG6 submitted checks 8/8",
+  "enqueued_at": 1797544339.415532
+ }
+]

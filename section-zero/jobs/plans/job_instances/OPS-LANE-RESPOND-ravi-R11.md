@@ -74,8 +74,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R11
 type_version: 15
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'mint fault: deliverable path/check names Forward TEST-OPS-LANE-RESPOND-ravi-R8-resp + Forward WAKEUP-noema-R4, target/objective Execute TEST-OPS-LANE-RESPOND-ravi-R11-resp + Execute WAKEUP-noema-R3;
+  run-checks exit1 FileNotFound Forward R8 resp; remint pair retargeted, never hand-edit'
 objective: 'Test round R11 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Execute R3-R wakeup report (Noema redo run, lane-matched Execute-1004 claim after R3 REJECTED lane mismatch,
   redo-fill renaming finding), no RESPOND round covers it yet (report plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R3.md, produced by OPS-LANE-WAKEUP-noema-R3-R DONE); response judged against
   git. Same report both sides. Minted per Hadi 2026-12-17 12:48/13:06 100-job order.'
@@ -110,7 +111,7 @@ deadline: ''
 claimed_by: TestB-1646
 claimed_at: '2026-12-17T21:47:02+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T21:52:02+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -147,6 +148,8 @@ history:
 - 2026-12-17T20:57:38+00:00 PLANNED->PENDING minted
 - 2026-12-17T21:15:54.093839+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema answering r-1977
 - 2026-12-17T21:47:02+00:00 CLAIMABLE->CLAIMED by TestB-1646
+- '2026-12-17T21:52:02+00:00 CLAIMED->BLOCKED mint fault: deliverable path/check names Forward TEST-OPS-LANE-RESPOND-ravi-R8-resp + Forward WAKEUP-noema-R4, target/objective Execute TEST-OPS-LANE-RESPOND-ravi-R11-resp
+  + Execute WAKEUP-noema-R3; run-checks exit1 FileNotFound Forward R8 resp; remint pair retargeted, never hand-edit'
 kill_at: '2026-12-17T22:07:02+00:00'
 ---
 

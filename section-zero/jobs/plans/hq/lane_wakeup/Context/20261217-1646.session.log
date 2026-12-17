@@ -1,0 +1,56 @@
+session_id: ctx-worker-20261217-1646-11633
+16:46:45 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?
+16:46:47 step 1 EXIT 0 fetch_exit:0
+16:46:47 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+16:46:48 step 2 EXIT 0 seen
+16:46:48 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+16:46:48 step 3 EXIT 0 A-453 LANE · resp_bind_check derives HQ resp path from TLDR stem, so TEST RESPOND resp files (TEST-OPS-LANE-RESPOND-*-resp.md) cannot bind HQ pointer with their
+16:46:48 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+16:46:49 step 4 EXIT 0 production
+16:47:18 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1646 --side ravi --claim
+16:47:35 step 5 EXIT 0 contents: instance objective/targets, layer contract, history, standards, skill, style, type instructions (written by lane_wake for this claim; read it in full 
+16:47:50 step 6 RUN sed -n "1,120p" plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6.md
+16:47:50 step 6 EXIT 0   sha: 5186e42e260170ebfbe84ab7d1a09d65c1fd831b
+16:47:50 step 7 RUN for f in plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5.md plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG5.md plans/hq/lane_wakeup/TestB/20261217-0454-resp.md plans/hq/lane_wakeup/TestB/20261217-0454.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/job_types/_later/PDF-ASSEMBLE.md; do echo "== $f"; head -n 25 "$f"; done
+16:47:50 step 7 EXIT 0 arrow glyph blank strict refuse | L×I=6
+16:48:14 step 8 RUN sed -n "120,220p" plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6.md
+16:48:14 step 8 EXIT 0 - pass: 1
+16:48:14 step 9 RUN ls plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/ plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4/ 2>&1; cat plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4/record.txt 2>/dev/null; cat plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4.files/submit.md 2>/dev/null
+16:48:14 step 9 EXIT 1 score_source: {"unit":11,"ver":"v2","raw":72.0,"score":72.0,"label":"held≤79","fresh":"none","fresh_same_pdf":false,"narration":true,"stamped":false,"pdf_sha256
+16:48:14 step 10 RUN find plans -name build_unit_pdf.py | head; python3 plans/context/build_unit_pdf.py --help 2>&1 | head -n 60
+16:48:23 step 10 EXIT 0 python3: can't open file '/home/hatch/workspace/section-zero/polish/plans/context/build_unit_pdf.py': [Errno 2] No such file or directory
+16:48:42 step 11 RUN python3 plans/core/pdf/build_unit_pdf.py --help 2>&1 | head -n 80
+16:48:43 step 11 EXIT 0   --selftest
+16:48:43 step 12 RUN grep -rn "build_unit_pdf" plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4.files/ plans/hq/lane_wakeup/Context/*.md 2>/dev/null | head -20; ls plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4.files/ 2>/dev/null; cat plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4.files/submit.md 2>/dev/null
+16:48:43 step 12 EXIT 1 no output
+16:49:24 step 13 RUN python3 - <<PY
+import hashlib
+src=[("plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json","633a678c2d3675007b9d3210df0af5bfeb294a02"),("plans/job_instances/PDF-SEG-IMAGE-U11S1-noema-R5/pages.json","7cdce13236e37f19c172285f85ac5a5133d1b26f"),("plans/job_instances/PDF-SEG-IMAGE-U11S2-noema-PROD/pages.json","5186e42e260170ebfbe84ab7d1a09d65c1fd831b"),("plans/job_instances/PDF-SEG-IMAGE-U11S3-noema-PROD/pages.json","afee6c3723732444e50dd9f9017fa5bf7950d1d9"),("plans/job_instances/PDF-SEG-IMAGE-U11S4-noema-PROD/pages.json","f85b1022931bac7b24aef695cfa463fb6787d97b"),("plans/job_instances/PDF-SEG-IMAGE-U11S5-noema-PROD/pages.json","990def85b784acadf5532920a47a4874ea9ce479"),("plans/job_instances/PDF-SEG-IMAGE-U11S6-ravi-PROD/pages.json","5cc4fcac935163b25a3a6692deb139b09a472f3b"),("plans/context/STANDARDS.draft.json","51d0bd7672cae558b47a8ee2b412b6fe8527f61f")]
+for p,s in src:
+ d=open(p,"rb").read(); g=hashlib.sha1(b"blob %d\0"%len(d)+d).hexdigest(); print(p, g==s)
+PY
+16:49:24 step 13 EXIT 0 plans/context/STANDARDS.draft.json True
+16:49:24 step 14 RUN python3 plans/core/pdf/build_unit_pdf.py --instance PDF-ASSEMBLE-U11-ravi-REG6 --log ~/workspace/scratch/ctx1646-build.log; echo build_exit:$?; ls -la plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/; cat plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/record.txt
+16:49:46 step 14 EXIT 0 score_source: {"unit":11,"ver":"v2","raw":72.0,"score":72.0,"label":"held≤79","fresh":"none","fresh_same_pdf":false,"narration":true,"stamped":false,"pdf_sha256
+16:50:01 step 15 RUN python3 plans/core/jobs/pdf_checks.py panel-map plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/panel_map.json --segments plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json --pages plans/job_instances/PDF-SEG-IMAGE-U11S1-noema-R5/pages.json,plans/job_instances/PDF-SEG-IMAGE-U11S2-noema-PROD/pages.json,plans/job_instances/PDF-SEG-IMAGE-U11S3-noema-PROD/pages.json,plans/job_instances/PDF-SEG-IMAGE-U11S4-noema-PROD/pages.json,plans/job_instances/PDF-SEG-IMAGE-U11S5-noema-PROD/pages.json,plans/job_instances/PDF-SEG-IMAGE-U11S6-ravi-PROD/pages.json --pdf plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf --map-name panel_map.json --record plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/record.txt --emit; echo emit_exit:$?; head -c 400 plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/panel_map.json
+16:50:01 step 15 EXIT 0  "P6": "5dea8ea3e8b1f58
+16:50:01 step 16 RUN mkdir -p plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6.files && printf "instance: PDF-ASSEMBLE-U11-ravi-REG6\nresult: assembled unit-11 v15 blindness re-render, 5 pages, 14 panels, cover score/changes/gaps withheld, pdf_sha 8a423921c83366501a97931afab66380923988ecc8918a638e034e778e633277, checks 8/8 exit 0\n" > plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6.files/submit.md && pdftoppm -png -r 60 -f 1 -l 2 plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf ~/workspace/scratch/ctx1646-u11 && ls ~/workspace/scratch/ctx1646-u11*
+16:50:03 step 16 EXIT 0 /home/hatch/workspace/scratch/ctx1646-u11-2.png
+16:50:33 step 17 RUN python3 - <<PY
+import yaml,subprocess
+t=open("plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6.md").read()
+fm=yaml.safe_load(t.split("---")[1])
+ok=0
+for i,d in enumerate(fm["deliverables"],1):
+ p=subprocess.run(d["check"],shell=True,capture_output=True,text=True)
+ print(i,d["kind"],"exit",p.returncode,(p.stdout+p.stderr).strip()[:200])
+ ok+=p.returncode==0
+print(f"checks {ok}/{len(fm[chr(100)+chr(101)+chr(108)+chr(105)+chr(118)+chr(101)+chr(114)+chr(97)+chr(98)+chr(108)+chr(101)+chr(115)])}")
+PY
+16:50:38 step 17 EXIT 0 checks 8/8
+16:50:59 step 18 RUN python3 plans/core/jobs/jobs.py seal PDF-ASSEMBLE-U11-ravi-REG6 --output plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf --no-commit; echo seal_exit:$?; grep -E "^(lifecycle|claimed_by|claimed_at|done_at|own_minutes):" plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6.md
+16:50:59 step 18 EXIT 0 own_minutes: 3.5
+16:51:29 step 19 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C316 --what "Pre-create panel_map.json {panel_id:null} and instance dir at PDF-ASSEMBLE mint as type step1 requires; REG6 dir absent at claim so worker created outputs from nothing, target_paths key-add gate never exercised" --evidence "Context 1646 PDF-ASSEMBLE-U11-ravi-REG6 ls dir No such file at claim, build created pdf/record, panel-map --emit created map, checks 8/8"
+16:51:29 step 19 EXIT 0 A-463
+16:52:17 step 20 RUN python3 plans/context/jobcommit.py TLDR-1646 "Context 1646 PDF-ASSEMBLE-U11-ravi-REG6 submitted checks 8/8" --files plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6.md plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/record.txt plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/panel_map.json plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6.files/submit.md plans/hq/lane_wakeup/Context/20261217-1646.md plans/hq/lane_wakeup/Context/20261217-1646.session.log plans/hq/asks.jsonl --author ravi; echo jobcommit_exit:$?
+16:52:19 step 20 EXIT 0 jobcommit_exit:0

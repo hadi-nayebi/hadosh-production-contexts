@@ -433,6 +433,13 @@ def body_claim_future_stamp(text, now=None):
     now = now or _dt.datetime.now(_ZI("America/New_York")).replace(tzinfo=None)
     m = re.match(r'---\n.*?\n---\n?(.*)', text, re.S)
     body = m.group(1) if m else text
+    _row_day = None
+    _um = re.search(r'^updated:\s*["\']?(\d{4}-\d{2}-\d{2})', text[:len(text) - len(body)] if m else '', re.M)
+    if _um:
+        try:
+            _row_day = _dt.datetime.strptime(_um.group(1), '%Y-%m-%d').date()
+        except ValueError:
+            _row_day = None
     verb = re.compile(r'\b(claimed|claim|report|done|reviewed|flipped|landed)\b', re.I)
     for ln in body.splitlines():
         low = ln.lower()
@@ -452,6 +459,12 @@ def body_claim_future_stamp(text, now=None):
         # AUDIO-GATE-0715: a dated stamp was already judged above; the bare loop
         # re-read its HH:MM as TODAY (old '2026-12-13 18:47 EST' refused at 07:40).
         ln2 = re.sub(r'\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}', '', ln2)
+        # A-337: a bare HH:MM EST in a row whose fm updated: is a PRIOR day is
+        # that day's clock, not today's (TLDR-0811 collided with Dec-13 row
+        # 13623 'done-unreviewed 08:22 EST' and refused every lane commit
+        # exit 28 until 08:22 on Dec-17).
+        if _row_day is not None and _row_day < now.date():
+            continue
         for dm in re.finditer(r'(?<!\d)(\d{2}):(\d{2})\s*EST\b', ln2):
             stamp = now.replace(hour=int(dm.group(1)), minute=int(dm.group(2)), second=0, microsecond=0)
             if stamp > now.replace(second=0, microsecond=0):
@@ -468,8 +481,14 @@ def test_body_claim_future_stamp():
     bad2 = '---\nid: X\nstatus: claimed\n---\n- claimed 2026-12-14 10:25 EST by dispatcher\n'
     good = '---\nid: X\nstatus: claimed\n---\n- claimed 2026-12-14 05:46 EST by learning\n'
     exempt = '---\nid: X\nstatus: pending\n---\n- claimed slot, deadline 2026-12-14 06:45 EST, waiting_for dl 2026-12-14 07:00 EST\n'
+    # A-337 plants: prior-day row's bare HH:MM EST is not today's clock; a
+    # same-day row's bare future HH:MM EST still refuses.
+    old_row = '---\nid: TLDR-0811\nupdated: "2026-12-13 08:45"\n---\nresult: done-unreviewed 08:22 EST; plan-ready\n'
+    today_row = old_row.replace('2026-12-13 08:45', '2026-12-14 05:40')
     ok = (bool(body_claim_future_stamp(bad, now)) and bool(body_claim_future_stamp(bad2, now))
-          and not body_claim_future_stamp(good, now) and not body_claim_future_stamp(exempt, now))
+          and not body_claim_future_stamp(good, now) and not body_claim_future_stamp(exempt, now)
+          and body_claim_future_stamp(old_row, _dt.datetime(2026, 12, 17, 8, 14)) is None
+          and bool(body_claim_future_stamp(today_row, now)))
     print('BODY-FUTURE-STAMP-TEST', 'PASS' if ok else 'FAIL')
     return ok
 
