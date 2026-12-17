@@ -1,0 +1,11 @@
+session_id: fwd0345-df3e7c38b7814a38a3a38000cb8b0b18
+RUN sync.py exit 0 head ec09c2f6bde2e20c0de336a25a5bb4887d9e1725 fetch_changed 27 syncset verified
+RUN lane_wake.py --lane Forward --worker Forward-0345 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U7S3P8-noema-REG2 kill_at 2026-12-17T09:08:08+00:00 resp-debt debt=1 oldest 20261217-0333
+RUN push_files.py claim exit 0 commit 66b6265dfe8d89efae5e13f296c668eb5a7f80b0 landed before generation (one stale-head retry)
+DECIDE fresh OPS-LANE-WAKEUP v15 wins over scheduled body lane_tldr path; resp-debt escalation-only, pick proceeds
+RUN media.image_gen attempt 1 1920x1080 plate viewed: boats left, homes right, trails meet one origin centre, no text, one scene
+DECIDE seal attempt 1: composition per brief, extras named in submit.md, no retry iteration (D41)
+RUN deliverable checks 5/5 exit 0 seam 0.222 inset 0.241 provenance shas full-match
+RUN jobs.py seal --no-commit exit 0 lifecycle SUBMITTED own_minutes 1.5
+SKIP resp/team/HQ/voice (agent layer), minting, side:ravi
+DECIDE WAKEUP STANDARD filed lane_wakeup/Forward per fresh v15, commit queued TLDR-0345
