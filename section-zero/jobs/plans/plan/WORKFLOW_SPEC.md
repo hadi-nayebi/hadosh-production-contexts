@@ -291,3 +291,38 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "If there is no production job left that is not a bad thing that's actually a good… if all production jobs are completed then it means that you have to focus on the other bottleneck graduate more jobs and allocate more resources over there" 19:00 (r-1288)
   - where: plan/HOURLY_RATES.md throughput line (core/jobs/hourly_rates.py) + sprint report + lane fallback to test work
   - prove: `throughput line reads production 0/h caught up -> graduation bottleneck; RED only when coverage gaps>0 or claimable production sits unclaimed`
+
+## REVIEW / CAPACITY / GLOSSARY (19:47-20:19)
+
+- **R-62** Review is the side chat's responsibility: a picked-up job is reviewed by its own side chat
+  - Hadi: "What do you mean by jobs needs to be reviewed isn't the review part of the side chat responsibility so a picked up job gets reviewed by its side chat" 19:47 (r-1306)
+  - where: OPS-LANE-RESPOND + jobs.py review stamp on the instance
+  - prove: `every SUBMITTED instance carries its own side chat's review stamp; no separate review queue`
+- **R-63** Every hand-off leaves a gated mark on the job instance in git, or it did not happen
+  - Hadi: "Don't you see all the gaps if the reviewers are not going to the side chats after review they're not going to leave a mark" 19:51 (r-1311)
+  - where: lifecycle steps mint->claim->run->submit->own-review->cross-review->star->graduate->release; plan/LIFECYCLE_GAPS.md
+  - prove: `each lifecycle step writes a gated stamp on the instance; audit list of unmarked steps is empty`
+- **R-64** Double production capacity gradually, in increments, checking stability each step, until 80%; strategize with Noema (graduating, production, new jobs, side quests)
+  - Hadi: "Start doubling production capacity slowly not all of a sudden and gradually started to double every some time double it see if it is stable and if it is managed and then double it again. Or start to add at specific increments. Until you get to 80%." 19:47 (r-1307, r-1308)
+  - where: capacity ramp plan with Noema; mint-ahead depth, lane cadence/count
+  - prove: `ramp steps recorded with stability checks (blocked/killed, review lag, push queue, GitHub budget); active share reaches 80%`
+- **R-65** Problems are investigated inside the gap glossary and addressed within that context
+  - Hadi: "when you discover problems in your jobs failing or any other issues investigate the gap glossary that you are building 500 or so and address those within that context. You have created that context for a reason use it." 19:59 (r-1315)
+  - where: plan/glossary.json; every ask/finding/failed run/worker brief names its C-id or proposes NEW
+  - prove: `asks.py add --concept on every ask; failed runs regress their concept; no untagged asks`
+- **R-66** Long-term gaps side chat: actively discovers deviations, fixes them, regular job, until it cannot find any more gaps
+  - Hadi: "create a side chat for gap analysis that side chat is actively analyzing the gaps in the system deviations from what we have discussed and to produce and create a regular job for it to continue to discover gaps and fix them... Until it cannot find any more gaps." 20:04 (r-1317)
+  - where: side chat Section Zero Gaps + hourly sz-gaps-lane cron
+  - prove: `gaps lane runs hourly, fixes top Ravi-owned gap with planted gate; stops after two runs with no new gaps and deviation 0`
+- **R-67** Glossary line in all nine sz jobs
+  - Hadi: "Yes, add the glossary line to all nine jobs" 20:16 (r-1321)
+  - where: all 9 sz cron bodies (asks --concept + glossary_link where named)
+  - prove: `grep --concept hits all 9 sz cron bodies; open asks carry concept tags`
+- **R-68** Obvious decisions are Ravi's, not Hadi's bottleneck
+  - Hadi: "Stop making me bottleneck for obvious decisions if something objectively correct do it." 20:16 (r-1322)
+  - where: AGENTS standing rule; cron bodies, gates, report lines applied and reported
+  - prove: `objectively correct changes applied+verified+reported without an options ask; Hadi asked only story/PDF/look/big restructure`
+- **R-69** Two mint lines; graduation proves the side-chat review: production mints (graduated, one pool) reviewed by side chat only; test mints get two reviews (own side chat, then leads/other team review the whole session including the side chat's review)
+  - Hadi: "you're minting jobs for two different things... production... test... they go through two reviews. One with their own side chat review and the whole process gets reviewed by you and the other team... during the graduation, you're making sure that the side chat is effective in reviewing the jobs so that they are not paperwork" 20:19 (r-1323)
+  - where: core/jobs/review_agreement.py + plan/REVIEW_AGREEMENT.md; star/graduation gate
+  - prove: `each test cross-review records agree/disagree with side review; graduation requires review agreement, production mints carry side-chat review only`

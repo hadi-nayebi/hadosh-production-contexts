@@ -1,0 +1,20 @@
+[
+ {
+  "job_id": "SWEEP-2100",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-2046-resp.md",
+   "hq/team_ravi/testb-20261216-2058__testb__2058.md",
+   "plan/WORKFLOW_SPEC.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 670,
+  "lines_removed": 449,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
