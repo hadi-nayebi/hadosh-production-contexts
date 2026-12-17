@@ -17,3 +17,8 @@ Format: `- [L×I=score] class · why · source` then the finding text.
   > PDF-ASSEMBLE v11 bump between R3 and R4, no R4 mint until it lands: pin score_source JSON+sha at mint (source pin + instance fill), worker copies the pinned JSON verbatim, deliverable check recomputes sha of the pinned JSON and refuses ambient pdfscore divergence; run_evidence = the two R2 record.txt files. Owner resp + bump are Noema's; R3 pair finishes on v10 first (no mid-round bump).
 seal cannot carry binary PDF, mint pre-create panel_map | L×I=6
 record field names diverge same input | L×I=6
+
+font verify wording --glyphs pdf --overlay-ok, mint pre-create panel_map L×I=6
+
+font verify wording and mint pre-create panel_map repeat L×I=6
+arrow glyph blank strict refuse | L×I=6

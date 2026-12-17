@@ -81,15 +81,42 @@ def passes(fm):
     return [p for p in c if isinstance(p, dict) and p.get("pass")]
 
 def critique_ok(fm):
-    """True when the instance needs no more critique before it is claimable."""
+    """True when the instance needs no more critique before it is claimable.
+
+    GAPS-0436 C430: the gate validates the marks themselves, not only their
+    count. may_record() enforces independence at record time, but a hand-edited
+    critique: block (same critic twice, minting-side pass 2, passes 2+3 with no
+    pass 1, fixed with no fixes) previously read as ok and opened CLAIMABLE --
+    the hand-off mark existed with no gate behind it (Hadi 19:51)."""
     if str(fm.get("run_kind", "")).strip() != "test":
         return True
     ps = passes(fm)
-    nums = {int(p.get("pass")) for p in ps if str(p.get("pass")).isdigit()}
-    if len(nums) < MIN_PASSES:
+    try:
+        nums = sorted(int(p.get("pass")) for p in ps)
+    except (TypeError, ValueError):
         return False
-    last = max(ps, key=lambda p: int(p.get("pass")))
-    return str(last.get("verdict", "")).lower() in ("clean", "fixed")
+    # Duplicate pass numbers are real (parallel critics both record pass 1:
+    # PDF-ASSEMBLE-U13-noema-REG5), so numbering need not be unique; what must
+    # hold is a pass 1, a pass >=2, and >=2 distinct critics.
+    if 1 not in nums or max(nums) < MIN_PASSES:
+        return False
+    bys = [str(p.get("by", "")).strip().lower() for p in ps]
+    if not all(bys) or len(set(bys)) < MIN_PASSES:
+        return False
+    ms = minting_side(fm)
+    for p in ps:
+        if not str(p.get("note") or "").strip():
+            return False
+        if str(p.get("verdict", "")).lower() == "fixed" and not p.get("fixes"):
+            return False
+        if int(p.get("pass")) >= 2:
+            side = _side_of(p.get("side")) or _side_of(p.get("by"))
+            if not side or (ms and side == ms):
+                return False
+    # List order is append order: the newest mark decides. max(pass) took the
+    # first of duplicate pass-2 entries, so a flagged pass 2 recorded after a
+    # clean pass 2 still read ok (PDF-LEGIBILITY-U3-noema-CAL7, CLAIMABLE).
+    return str(ps[-1].get("verdict", "")).lower() in ("clean", "fixed")
 
 def critique_needed(fm):
     """Pass number owed next, or 0 when none is owed."""
@@ -117,8 +144,12 @@ def may_record(fm, n, by, by_side=""):
     if n < 1:
         return False, "pass numbers start at 1"
     owed = critique_needed(fm) or (max([int(p["pass"]) for p in passes(fm)] or [0]) + 1)
+    if n < owed:
+        return False, f"pass {n} refused: already recorded (pass {owed} is owed next); a re-recorded pass is not a second look"
     if n != owed and n > owed:
         return False, f"pass {n} refused: pass {owed} is owed first"
+    if not str(by or "").strip():
+        return False, f"pass {n} refused: critic (by) is empty"
     if n >= 2:
         side = _side_of(by_side) or _side_of(by)
         ms = minting_side(fm)
@@ -142,6 +173,10 @@ def record(iid, n, by, note, verdict="clean", fixes=None, path=None, by_side="")
     ok, why = may_record(fm, n, by, by_side)
     if not ok:
         raise SystemExit(why)
+    if not str(note or "").strip():
+        raise SystemExit(f"pass {n} refused: note is empty (the mark must say what was checked)")
+    if str(verdict).lower() == "fixed" and not fixes:
+        raise SystemExit(f"pass {n} refused: verdict fixed with no --fix lines (name what was fixed)")
     entry = {"pass": int(n), "by": by, "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
              "verdict": verdict, "note": note}
     if by_side:
@@ -507,6 +542,39 @@ def selftest():
     chk("C1e embedded video_json_sha stale flagged", any(c == "C1e" for c, *_ in a))
     a = audit("F-ravi-R1", dict(_base, source=[f"{_tf} @{_good}"], video_json_sha=_good), {}, {"PDF-FRESH-CHECK": 12})
     chk("C1 string-source + embedded fresh clean", not any(c in ("C1", "C1s", "C1e") for c, *_ in a))
+    # GAPS-0436 C430 plants: hand-edited marks must not open the gate
+    _g = {"run_kind": "test", "minted_by": "ravi", "critique": [
+        {"pass": 1, "by": "Ravi", "side": "ravi", "verdict": "clean", "note": "p1"},
+        {"pass": 2, "by": "Context-1", "side": "noema", "verdict": "clean", "note": "p2"}]}
+    chk("C430 genuine two-pass ok", critique_ok(_g))
+    import copy as _cp2
+    _f = _cp2.deepcopy(_g); _f["critique"][1]["by"] = "Ravi"
+    chk("C430 same critic twice refused by gate", not critique_ok(_f))
+    _f = _cp2.deepcopy(_g); _f["critique"].insert(1, {"pass": 1, "by": "Production", "side": "ravi", "verdict": "flagged", "note": "parallel p1"})
+    chk("C430 duplicate pass1 then clean pass2 ok", critique_ok(_f))
+    _f = _cp2.deepcopy(_g); _f["critique"].append({"pass": 2, "by": "TestB", "side": "noema", "verdict": "flagged", "note": "later flag"})
+    chk("C430 flagged after clean same pass refused by gate", not critique_ok(_f))
+    _f = _cp2.deepcopy(_g); _f["critique"][1]["side"] = "ravi"
+    chk("C430 minting-side pass2 refused by gate", not critique_ok(_f))
+    _f = _cp2.deepcopy(_g); _f["critique"][0]["pass"] = 3
+    chk("C430 passes 2+3 no pass1 refused by gate", not critique_ok(_f))
+    _f = _cp2.deepcopy(_g); _f["critique"][1].update(verdict="fixed", fixes=[])
+    chk("C430 fixed-no-fixes refused by gate", not critique_ok(_f))
+    _f = _cp2.deepcopy(_g); _f["critique"][1]["note"] = "  "
+    chk("C430 empty-note pass refused by gate", not critique_ok(_f))
+    _f = _cp2.deepcopy(_g); del _f["critique"][1]["side"]
+    chk("C430 pass2 unknown side refused by gate", not critique_ok(_f))
+    for _args, _nm in (((1, "Other", "again"), "C430 re-recorded pass1 refused"),
+                       ((4, "Reviews-2", "  "), "C430 empty note refused at record")):
+        try:
+            record("X", _args[0], _args[1], _args[2], path=p, by_side="noema"); chk(_nm, False)
+        except SystemExit:
+            chk(_nm, True)
+    try:
+        record("X", 4, "Reviews-2", "fixed it", verdict="fixed", path=p, by_side="noema")
+        chk("C430 fixed-no-fix refused at record", False)
+    except SystemExit:
+        chk("C430 fixed-no-fix refused at record", True)
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 

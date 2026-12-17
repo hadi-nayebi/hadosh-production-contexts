@@ -5998,7 +5998,7 @@
    "source": "Hadi 2026-12-17 01:30 \"You don't create it once you create, criticize and then update. Stop waiting for me to criticize it... at least iterated twice\" (r-1501); 01:31 \"fix them... proactively rather than waiting for me\" (r-1503)",
    "where": "AGENTS standing rule; mint gate critique record; reply drafting",
    "status": "PARTIAL",
-   "evidence": "2026-12-17 02:40 fresh git 5cd928218 MINTCRIT held_on firing (ASSET-ADOPT-U12T-noema-R13 held MINTCRIT pass1) but no mintcrit gate path in tree; critique>=2 before CLAIMABLE unproven",
+   "evidence": "GAPS-0436: critique_ok trusted hand-edited marks (same critic/minting-side pass2/fixed-no-fixes read ok; flagged duplicate pass2 after clean read ok on CLAIMABLE PDF-LEGIBILITY-U3-noema-CAL7); gate now validates marks, mint_critique selftest 41/41, census 357 test ok 40->40, 1 genuine flip; landing unverified",
    "aliases": "",
    "id": "C430",
    "spec_rules": [
@@ -6007,7 +6007,7 @@
    "spec_prove": {
     "R-80": "critique record >=2 passes before CLAIMABLE, planted gate test"
    },
-   "last_checked": "2026-12-17T02:41"
+   "last_checked": "2026-12-17T04:42"
   },
   {
    "term": "Minted-job funnel census",

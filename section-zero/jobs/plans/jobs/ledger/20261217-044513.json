@@ -1,0 +1,123 @@
+[
+ {
+  "job_id": "TLDR-0438",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-0438-resp.md",
+   "hq/lane_wakeup/Context/20261217-0438-resp.session.log",
+   "job_instances/PDF-ASSEMBLE-U12-ravi-REG5.md",
+   "job_types/_later/PDF-ASSEMBLE.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0438",
+  "enqueued_at": 1797500621.8623857
+ },
+ {
+  "job_id": "TLDR-0442a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1631.lock",
+   "hq/inbox_ravi/r-1631.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0442 answer n-2429 n-2430 hourly asks",
+  "enqueued_at": 1797500642.5203166
+ },
+ {
+  "job_id": "GAPS-0436a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/mint_critique.py",
+   "hq/inbox_ravi/_alloc/r-1632.lock",
+   "hq/inbox_ravi/r-1632.md",
+   "plan/GLOSSARY.md",
+   "plan/LIFECYCLE_GAPS.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 85,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C430 critique gate validates marks (newest decides, distinct critics, non-minting pass2); selftest 41/41; LEGIBILITY-U3 flagged-latest flip; note r-1632, ask A-284",
+  "enqueued_at": 1797500656.204707
+ },
+ {
+  "job_id": "RD-Context-09442045",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S2-ravi-REG6.md",
+   "job_instances/PDF-SEGMENT-U14-ravi-REG8.md"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 2 (REVFALLBACK-0034)",
+  "enqueued_at": 1797500661.1752634
+ },
+ {
+  "job_id": "CLAIM-Context-0443",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U7S4P10-ravi-REG3.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U7S4P10-ravi-REG3 by Context-0443 before work",
+  "enqueued_at": 1797500663.520982
+ },
+ {
+  "job_id": "CLAIM-TestB-0444",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U7S4P11-ravi-REG3.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U7S4P11-ravi-REG3 by TestB-0444 before work",
+  "enqueued_at": 1797500688.3765366
+ },
+ {
+  "job_id": "SWEEP-0445",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-0443__context__0443.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
