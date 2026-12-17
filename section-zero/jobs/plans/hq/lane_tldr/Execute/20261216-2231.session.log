@@ -1,0 +1,13 @@
+session_id: exec2231-b5671e729816
+RUN sync.py exit 0 head 957eb470ed111724969317c3ce6db7f410a91615 fetch 57 sparse_skip 8793 sync-set 5/5 present
+DECIDE fresh types OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v13 supersede body v10/v9; resp-debt escalation-only never pick block (v12)
+DECIDE resp debt 2 (2223, 2228) named, still pick per v12
+RUN lane_wake.py --lane Execute --worker Execute-2231 --side noema --claim exit 4 NONE claimable, ESCALATION resp-debt debt=1 oldest 20261216-2223, review-instead 3 ravi FRESH-CHECK
+DECIDE exit 4 here = skipped candidates exist, none claimable (lane_wake.py:1399), not standards-missing; CLAIMABLE census 1 reviewer-lane PDF-FRESH-CHECK-U9-noema-R3 only
+DECIDE cross-review fallback first listed PDF-FRESH-CHECK-U12-ravi-R4 (IN_REVIEW, maker TestB-1937), partner noema-R4 DONE; worker does not claim/rebuild/stamp
+RUN materialize deliverables exit 0 fetched 3
+RUN deliverable checks first pass exit 1/1/1/0 - local STANDARDS.draft.json stale vs tree blob (sync skip assumed pristine local)
+DECIDE refetched 3 context mismatches vs tree blob shas; standards sha256 now b0420790 = minted pin
+RUN deliverable checks rerun exit 0/0/0/0 PASS blind/report/status/note, done 0.711
+RUN pdftoppm unit-12.pdf pages 2-4 exit 0, sampled 5 verdicts T1/V43/P5/P8/P11 all true
+SKIP minting, side:ravi claim, stamping - agent layer
