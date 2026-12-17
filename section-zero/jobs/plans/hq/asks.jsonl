@@ -1573,3 +1573,4 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T09:39:20Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T09:41:24Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T09:41:24Z"}
+{"ev": "add", "id": "A-283", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "build_unit_pdf.py writes build.log into instance dir but PDF-ASSEMBLE target_files excludes it, so every builder run leaves a stray file worker must delete or commit_check refuses", "evidence": "TestB 0439 PDF-ASSEMBLE-U13-ravi-REG5 build created plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG5/build.log not in target_files; worker deleted it before seal commit", "concept": "C316", "ts": "2026-12-17T09:42:29Z"}

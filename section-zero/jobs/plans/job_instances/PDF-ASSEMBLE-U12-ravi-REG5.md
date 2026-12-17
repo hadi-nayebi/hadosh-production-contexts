@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U12-ravi-REG5
 type_version: 14
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'V44 ASSEMBLE unit-12 (Hadi 2026-12-17 02:12-02:15 PDF push: every unit PDF within hours): assemble the whole unit from one consistent DONE ravi chain (same inputs both sides) (segments_file
   PDF-SEGMENT-U12-ravi-PROD, SEG-IMAGE PDF-SEG-IMAGE-U12S1-ravi-PROD, PDF-SEG-IMAGE-U12S2-ravi-PROD, PDF-SEG-IMAGE-U12S3-ravi-PROD, PDF-SEG-IMAGE-U12S4-ravi-PROD, PDF-SEG-IMAGE-U12S5-ravi-PROD, PDF-SEG-IMAGE-U12S6-ravi-PROD,
@@ -179,8 +179,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-0438
 claimed_at: '2026-12-17T09:38:59+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T09:41:18+00:00'
+own_minutes: 2.3
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -241,10 +241,13 @@ history:
 - 2026-12-17T07:40:02+00:00 PLANNED->PENDING minted
 - 2026-12-17T09:38:13+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T09:38:59+00:00 CLAIMABLE->CLAIMED by Context-0438
+- 2026-12-17T09:41:18+00:00 CLAIMED->RUNNING
+- 2026-12-17T09:41:18+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf
 kill_at: '2026-12-17T09:58:59+00:00'
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

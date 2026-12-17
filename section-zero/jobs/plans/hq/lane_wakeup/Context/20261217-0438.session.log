@@ -1,0 +1,32 @@
+session_id: ctx-worker-20261217-043827-d3ba0a5e
+04:38:27 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0438 --side ravi --claim
+04:39:02 step 1 EXIT 0 REVIEW-DEADLINE PDF-ASSEMBLE-U9-ravi-REG5: check-reviewed -> check-review
+04:39:24 step 2 RUN cat plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5.md
+04:39:24 step 2 EXIT 0 ---
+04:39:36 step 3 RUN python3 $HOME/workspace/scratch/ctx0438/probe.py; python3 plans/core/pdf/build_unit_pdf.py --help 2>&1 | head -80
+04:39:36 step 3 EXIT 0 plans/job_instances/PDF-ASSEMBLE-U13-noema-REG5.md True 24139
+04:39:46 step 4 RUN grep -n "def \|record\|panel_map\|score_source\|scene:\|safe_text\|Patrick" plans/core/pdf/build_unit_pdf.py | head -120; ls plans/job_instances/PDF-PANEL-IMAGE-U12S1P1-ravi-PROD/ 2>&1; ls plans/job_instances/ | grep ASSEMBLE-U12
+04:39:46 step 4 EXIT 0 13:  score_source_json  page-1 score pin (sha256 must equal score_source_sha256)
+04:39:55 step 5 RUN mkdir -p plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5 && python3 plans/core/pdf/build_unit_pdf.py --instance plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5.md --out-dir plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5 --log $HOME/workspace/scratch/ctx0438/build.log; echo rc:$?; cat $HOME/workspace/scratch/ctx0438/build.log 2>/dev/null; ls -l plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5; cat plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/record.txt
+04:39:55 step 5 EXIT 1 rc:1
+04:40:03 step 6 RUN python3 plans/core/pdf/build_unit_pdf.py --instance PDF-ASSEMBLE-U12-ravi-REG5 --out-dir plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5 --log $HOME/workspace/scratch/ctx0438/build.log; echo rc:$?; cat $HOME/workspace/scratch/ctx0438/build.log 2>/dev/null; ls -l plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5; cat plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/record.txt 2>/dev/null
+04:40:11 step 6 EXIT 0 pdf plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf sha a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd log /home/hatch/workspace/sc
+04:40:19 step 7 RUN python3 plans/core/jobs/font_pin_check.py --glyphs plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf; echo glyphs:$?; python3 plans/core/jobs/font_pin_check.py --glyphs plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf --overlay-ok; echo overlay:$?; pdffonts plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf; pdftotext -f 1 -l 1 plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf - | head -40
+04:40:19 step 7 EXIT 0 REFUSE glyph coverage: PatrickHand-Regular.ttf lacks '→' U+2192 - renders blank (A-212)
+04:40:34 step 8 RUN printf "instance: PDF-ASSEMBLE-U12-ravi-REG5\nresult: assembled unit-12.pdf 5 pages 16 panels PatrickHand-Regular emb+sub, score 66.0 raw 66.0 label held<=79 ver v2, scene S1-S7, pdf_sha a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd\n" > plans/hq/inbox_ravi/PDF-ASSEMBLE-U12-ravi-REG5-submit.md && python3 $HOME/workspace/scratch/ctx0438/checks.py; ls -l plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5; cat plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/panel_map.json
+04:40:35 step 8 EXIT 0 8 checks
+04:40:42 step 9 RUN pdftoppm -png -r 60 -f 1 -l 2 plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf $HOME/workspace/scratch/ctx0438/pg && ls $HOME/workspace/scratch/ctx0438/pg* && pdfinfo plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf | head
+04:40:42 step 9 EXIT 0 /home/hatch/workspace/scratch/ctx0438/pg-1.png
+04:40:57 step 10 RUN python3 plans/core/jobs/jobs.py --help 2>&1 | head -60; python3 plans/core/jobs/jobs.py submit --help 2>&1 | head -40
+04:40:58 step 10 EXIT 0 usage: jobs.py [-h]
+04:41:03 step 11 RUN python3 plans/core/jobs/jobs.py seal --help
+04:41:03 step 11 EXIT 0 usage: jobs.py seal [-h] --output OUTPUT [--no-commit] instance
+04:41:17 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-ASSEMBLE-U12-ravi-REG5 --output "plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf"
+04:41:18 step 12 EXIT 0 PDF-ASSEMBLE-U12-ravi-REG5 V44 ASSEMBLE unit-12 (Hadi 2026-12-17 02:12-02:15 PDF push: every unit PDF within hours): assemble the whole unit from one consistent
+04:41:24 step 13 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr > $HOME/workspace/scratch/ctx0438/seen.txt 2>&1; echo seen:$?; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > $HOME/workspace/scratch/ctx0438/open.txt 2>&1; echo open:$?; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next; wc -l $HOME/workspace/scratch/ctx0438/open.txt; head -3 $HOME/workspace/scratch/ctx0438/open.txt
+04:41:24 step 13 EXIT 0 seen:0
+04:42:05 step 14 RUN python3 $HOME/workspace/scratch/ctx0438/make_tldr.py
+04:42:05 DECIDE seal via builder output; strict glyph REFUSE is known A-212, overlay-ok PASS, route to agent/main, do not hand-patch builder/type
+04:42:05 step 14 EXIT 0 [WAKEUP · Context · STANDARD] 0438
+04:42:17 step 15 RUN python3 plans/context/jobcommit.py TLDR-0438 "Context lane wakeup PDF-ASSEMBLE-U12-ravi-REG5" --files plans/hq/lane_wakeup/Context/20261217-0438.md plans/hq/lane_wakeup/Context/20261217-0438.session.log plans/hq/asks.jsonl --author ravi
+04:42:18 step 15 EXIT 0 2026-12-17 04:42:18 QUEUED TLDR-0438 report/done: Context lane wakeup PDF-ASSEMBLE-U12-ravi-REG5 (4 files, depth 2)
