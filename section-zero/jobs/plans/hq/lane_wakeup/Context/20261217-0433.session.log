@@ -1,0 +1,34 @@
+session_id: ctx-worker-20261217-043305-a21c26b1
+04:33:16 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+04:33:16 step 1 EXIT 0 read OPS-LANE-WAKEUP type file
+04:33:31 step 2 RUN git fetch muse/sz-jobs; ls previous Context wakeup; asks seen/open/lens
+04:33:35 step 2 EXIT 0 fetch+prev+asks checked (exits in output)
+04:33:40 step 3 RUN cat previous TLDR 0426
+04:33:40 step 3 EXIT 0 previous TLDR read
+04:33:48 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0433 --side ravi --claim
+04:34:40 step 4 EXIT 0 lane_wake claim output in scratch ctx-0433-pick.txt
+04:34:52 step 5 RUN read instance+type deliverables, ls deliverable dir local+git
+04:34:52 step 5 EXIT 0 instance/type/deliverables read
+04:35:09 step 6 RUN extract git bytes unit-14.pdf+submit+partner state; sha256 local record/panel_map
+04:35:09 step 6 EXIT 128 git bytes extracted to scratch/ctx0433
+04:35:15 step 7 RUN git ls-tree FETCH_HEAD top + search U14-noema-REG5 paths
+04:35:15 step 7 EXIT 0 git tree searched
+04:35:23 step 8 RUN git refs/branches in repo; retry fetch once
+04:35:25 step 8 EXIT 0 refs checked fetch retried
+04:35:34 step 9 RUN git ls-tree FETCH_HEAD U14 paths + extract pdf/record/panel_map/submit
+04:35:34 step 9 EXIT 0 extraction attempted see OK/FAIL
+04:35:43 step 10 RUN extract with section-zero/jobs prefix; sha256; cat submit+panel_map
+04:35:45 step 10 EXIT 0 git bytes extracted prefix corrected
+04:35:54 step 11 RUN extract remaining via commit 968d193403eff2f9aa8618d1799a78badb0a3628
+04:35:56 step 11 EXIT 0 extracted via pinned commit
+04:36:13 step 12 RUN 8 deliverable checks verbatim local + git-bytes scratch paths + glyphs strict/overlay + source shas
+04:36:15 step 12 EXIT 0 checks run see counts
+04:36:24 step 13 RUN font_pin_check usage + glyphs overlay-ok correct arg order
+04:36:24 step 13 EXIT 0 glyph overlay checked
+04:36:38 step 14 RUN date; session counts; asks open refresh for TLDR tail
+04:36:38 step 14 EXIT 0 counts+asks refreshed
+04:37:02 DECIDE extract git bytes via pinned commit 968d1934 after FETCH_HEAD vanished mid-run (A-166), checks on git bytes + verbatim count both reported
+04:37:02 step 15 RUN write TLDR 20261217-0433.md with asks tail + lens
+04:37:02 step 15 EXIT 0 TLDR written
+04:37:15 step 16 RUN jobcommit TLDR-0433 TLDR+session log (+asks.jsonl if changed)
+04:37:16 step 16 EXIT 0 jobcommit TLDR-0433

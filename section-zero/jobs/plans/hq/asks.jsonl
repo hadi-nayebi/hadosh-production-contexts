@@ -1561,3 +1561,11 @@
 {"ev": "add", "id": "A-280", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Pin PDF-ASSEMBLE page geometry and page-1 layout: same-input REG4 pair both pass 8/8 but noema is landscape A4 with Section Zero title and -> arrow, ravi portrait A4 with Unit title and unicode arrow; record shape also differs (panel_count/expected_pages only ravi)", "evidence": "TestB 0432 fallback review PDF-ASSEMBLE-U11-noema-REG4 v13 input_sha f73c447c partner ravi-REG4 DONE same v13/input; pdfinfo 841.68x595.44 vs 595.44x841.68, pdftotext p1 differs, panel_map sha 87774864 identical, checks 8/8 on git bytes", "concept": "C316", "ts": "2026-12-17T09:37:04Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T09:37:09Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T09:37:10Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-17T09:37:42Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "production", "ts": "2026-12-17T09:37:42Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T09:38:17Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "growth", "ts": "2026-12-17T09:38:18Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T09:38:19Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T09:38:20Z"}
+{"ev": "add", "id": "A-281", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "diagnose PDF-SEG-DRAFT-U7S1-noema-REG1 kill past kill_at; graduated type must finish or hand off in budget, remint/fix", "evidence": "KILLED 2026-12-17T08:42:34Z fresh git 68d3bb0bd; C313 regressed IMPLEMENTED->PARTIAL", "concept": "C313", "ts": "2026-12-17T09:38:21Z"}
+{"ev": "add", "id": "A-282", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "truth", "what": "fix PDF-LEGIBILITY version skew: instance embedded v13 vs type v16, 4/6 renders missing on U2 CAL7; pin current type at mint", "evidence": "PDF-LEGIBILITY-U2-noema-CAL7 REJECTED 2026-12-17T08:42:48Z fresh git 68d3bb0bd; C105 regressed", "concept": "C317", "ts": "2026-12-17T09:38:21Z"}
