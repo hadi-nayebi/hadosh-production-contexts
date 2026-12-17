@@ -672,3 +672,12 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T03:50:41Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T03:50:42Z"}
 {"ev": "add", "id": "A-110", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "Fix mint-on-claim commit path: jobcommit --files first path job_instances/ASSET-ADOPT-U13T-noema-R10.md missing plans/ prefix, commit FAILED, minted U13T pair local-only", "evidence": "TestB 2249 lane_wake mint-on-claim commit FAILED MINTONCLAIM-TestB-2249 path exists neither locally nor on muse/sz-jobs", "concept": "C188", "ts": "2026-12-17T03:51:48Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T03:53:11Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T03:53:11Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T03:53:31Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T03:53:31Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T03:53:32Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T03:53:33Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T03:53:55Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T03:53:56Z"}
+{"ev": "add", "id": "A-111", "job": "sz-prod-lane-tldr", "kind": "LANE", "resp": "communication", "what": "close missing OPS-LANE-RESPOND resp for Production 20261216-2247 TLDR (resp-debt debt=1)", "evidence": "Production 2253 lane_wake exit 4 ESCALATION resp-debt debt=1 oldest 20261216-2247; ls shows 2247.md + session.log, no 2247-resp.md", "concept": "C407", "ts": "2026-12-17T03:54:23Z"}
