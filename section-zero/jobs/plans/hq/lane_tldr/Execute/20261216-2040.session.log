@@ -1,0 +1,6 @@
+session_id: exec2040-3114fbf8e5f3
+RUN sync.py (copy of execute-20261216-1949 sync, changed-files-only, full sync set incl hq_append.py clock.py HQ.json LESSONS.md team_post.py) exit 10: GET git/ref/heads/muse/sz-jobs 403 API rate limit exceeded for user ID 22618520 at 2026-12-17 01:40:28 UTC
+BLOCKED GitHub shared 5000/hr pool exhausted; 403 rate-limit = hard stop per body, no retry, no fresh head, cannot verify types/picker/resp state at head, claim nothing
+DECIDE picked none: stale local base is execute-20261216-1949 head 853e594a7d208c91d819e554f2e073d093de3e5e (types OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v12 there); picking from stale state risks duplicate claim, and 1949 TLDR already recorded resp debt 1928-1946 unanswered more than one wake (claim nothing)
+SKIP lane_wake --claim, instance run, commit, readback: all need fresh GitHub state or budget
+RUN wrote local queued TLDR 20261216-2040.md + session log exit 0
