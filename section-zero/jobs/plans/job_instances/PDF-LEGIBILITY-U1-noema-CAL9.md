@@ -228,6 +228,12 @@ critique:
   verdict: flagged
   note: audit PENDING p0 C51 skill_path plans/job_types/_skills/PDF-LEGIBILITY.skill.md skill_sha None both CAL9 copies, not whole pin pair; 4/4 source pins match git hash-object both copies, same input, anchor sha256 3900601b matches STAMPS, v16 V43 minpx9, deps none; fix mint emit skill_path+skill_sha together before CLAIMABLE (A-379 class)
   side: ravi
+- pass: 2
+  by: approve-half
+  at: '2026-12-17T18:44:18.907012+00:00'
+  verdict: flagged
+  note: 'pass 2 (noema): pair input_sha identical both copies, no MISSING, lifecycle PENDING; flagged skill pin half-pair (skill_path without skill_sha, C51/A-379) on copies carrying it - mint side fix pin pair before CLAIMABLE; deliverable source verified present in remote at head 1c87843e'
+  side: noema
 history:
 - 2026-12-17T18:07:06+00:00 PLANNED->PENDING minted
 ---

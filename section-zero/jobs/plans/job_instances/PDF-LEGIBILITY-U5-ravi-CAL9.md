@@ -262,7 +262,13 @@ hadi_verdict: false
 held_minutes: 0
 held_since: ''
 input_sha: 76bce8644b2b7e831475b033c715b2e007662141
-critique: []
+critique:
+- pass: 2
+  by: approve-half
+  at: '2026-12-17T18:44:18.907012+00:00'
+  verdict: flagged
+  note: 'pass 2 (noema): pair input_sha identical both copies, no MISSING, lifecycle PENDING; flagged skill pin half-pair (skill_path without skill_sha, C51/A-379) on copies carrying it - mint side fix pin pair before CLAIMABLE; deliverable source verified present in remote at head 1c87843e'
+  side: noema
 history:
 - 2026-12-17T18:06:49+00:00 PLANNED->PENDING minted
 ---

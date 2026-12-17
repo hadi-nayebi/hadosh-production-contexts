@@ -155,7 +155,13 @@ pages_files:
 - plans/job_instances/PDF-SEG-IMAGE-U6S2-ravi-PROD/pages.json
 panel_map_file: plans/job_instances/PDF-APPLY-U6-noema-R6/panel_map.json
 input_sha: 4bc2d39ccc92111d20c74aebc41da97d243ad295
-critique: []
+critique:
+- pass: 2
+  by: approve-half
+  at: '2026-12-17T18:44:18.907012+00:00'
+  verdict: flagged
+  note: 'pass 2 (noema): pair input_sha identical, no MISSING, lifecycle ESCALATED awaiting STAMP80 DONE naming feedback item; not claimable, owner stamp chain'
+  side: noema
 minted_by: ravi
 held_since: '2026-12-17T07:52:55+00:00'
 held_count: 1
