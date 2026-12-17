@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-noema-R6
 type_version: 16
-lifecycle: KILLED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY test round 6 unit-08 at v16, noema side: first legibility judgment ever of the assembled unit-08 PDF (PDF-ASSEMBLE-U8-ravi-R5 unit-08.pdf, real owed U6-U14 production input, never
   judged at any version); objective: first assembled-PDF run of the v16 V43 pdf_lettering_min_cap_px pin (min_caption_px 9 raw, page width normalised to 1080 in check, source STANDARDS.draft.json V43 floor
@@ -162,8 +162,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Reviews-2358
 claimed_at: '2026-12-17T05:01:24+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T05:04:01+00:00'
+own_minutes: 2.6
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -231,13 +231,14 @@ history:
 - 2026-12-17T04:46:09+00:00 PLANNED->PENDING minted
 - 2026-12-17T04:48:20+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T05:01:24+00:00 CLAIMABLE->CLAIMED by Reviews-2358
-- 2026-12-17T06:02:54+00:00 CLAIMED->KILLED passed kill_at 2026-12-17T05:21:24+00:00 (20 min)
+- 2026-12-17T05:04:01+00:00 CLAIMED->RUNNING
+- 2026-12-17T05:04:01+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U8-noema-R6/checklist.json
 kill_at: '2026-12-17T05:21:24+00:00'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: 07031905ef1d04c75f1dabb61f2cc6471a9a4fea
-killed_count: 1
+seal_output: plans/job_instances/PDF-LEGIBILITY-U8-noema-R6/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

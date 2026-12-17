@@ -1,0 +1,12 @@
+session_id: reviews-2358-57c510f9
+RUN sync diff-first targeted fetch 49 exit 0 head 07031905ef1d04c75f1dabb61f2cc6471a9a4fea want_total 200, pruned unlanded local 2338 pair, sync set verified
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v14 OPS-LANE-RESPOND v14 lanes.noema.yaml Reviews=reviewer, previous 2348+2348-resp
+RUN lane_wake.py --lane Reviews --worker Reviews-2358 --side noema --claim exit 0 CLAIMED PDF-LEGIBILITY-U8-noema-R6 resp-debt debt=1 oldest 20261216-2248
+RUN claim batch pace-refused exit 3 (198/hr), waited 25s, claim commit 5bc82ddb08ca1c9843b2e1fb677f9db348f5d774 exit 0, readback byte-identical exit 0
+DECIDE claim landed before any rendering/review work
+RUN sha256sum unit-08.pdf 95c50a74 matches record, pdfinfo 5p 792x612, pdffonts DejaVuSans only, text operators caption 9pt
+RUN pdftoppm -png -scale-to-x 400 exit 0, read renders 2-5: typed captions all panels except S6:P11/S6:P14 blank
+DECIDE 15/15 fail V5 banned DejaVuSans + cap 3.31px normalised 8.94 < V43 9, fix PDF-ASSEMBLE; partner ravi R6 not read
+RUN deliverable checks verbatim 6/6 exit 0
+RUN jobs.py seal PDF-LEGIBILITY-U8-noema-R6 exit 0 SUBMITTED own 2.6
+SKIP minting, side:ravi claim, own-production review, team/HQ/inbox/dashboard, voice note, resp pre-write
