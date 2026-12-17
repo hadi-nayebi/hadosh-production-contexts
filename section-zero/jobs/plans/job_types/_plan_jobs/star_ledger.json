@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T20:27:43.709520+00:00",
+ "generated": "2026-12-17T21:35:50.644333+00:00",
  "jobs": [
   {
    "job": "1",
@@ -537,6 +537,28 @@
       "ravi-Context-agent:yes"
      ],
      "side_review": null
+    },
+    {
+     "instance": "PDF-SEGMENT-U10-ravi-REG9",
+     "side": "ravi",
+     "version": "16",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,90be32dc,42c28f33",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-SEGMENT-U10-noema-REG9",
+     "side": "noema",
+     "version": "16",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,90be32dc,42c28f33",
+     "done": null,
+     "reviews": [],
+     "side_review": null
     }
    ],
    "rounds": [
@@ -846,91 +868,91 @@
    "review_files": [
     [
      "PDF-SEGMENT-noema-r1.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r10.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r11.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r12.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r13.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r14.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r15.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r16.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r17.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r18.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r2.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r3.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r4.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r5.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r6.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r7.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r8.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEGMENT-noema-r9.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEGMENT-ravi-resp12.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEGMENT-ravi-resp14.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEGMENT-ravi-resp15.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEGMENT-ravi-resp16.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ]
    ]
   },
@@ -1990,10 +2012,10 @@
      "side_review": "Context-agent:yes"
     },
     {
-     "instance": "PDF-SEG-CONTEXT-U9S3-ravi-REG7",
-     "side": "ravi",
+     "instance": "PDF-SEG-CONTEXT-U9S3-noema-REG7",
+     "side": "noema",
      "version": "12",
-     "lifecycle": "BLOCKED",
+     "lifecycle": "KILLED",
      "own_minutes": null,
      "input_sha": "51d0bd76,c0e02195,58959399",
      "done": null,
@@ -2001,10 +2023,32 @@
      "side_review": null
     },
     {
-     "instance": "PDF-SEG-CONTEXT-U9S3-noema-REG7",
+     "instance": "PDF-SEG-CONTEXT-U13S8-ravi-REG8",
+     "side": "ravi",
+     "version": "12",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,488d3f02,5f9da1b0",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-SEG-CONTEXT-U13S8-noema-REG8",
      "side": "noema",
      "version": "12",
-     "lifecycle": "CLAIMED",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,488d3f02,5f9da1b0",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-SEG-CONTEXT-U9S3-ravi-REG8",
+     "side": "ravi",
+     "version": "12",
+     "lifecycle": "PENDING",
      "own_minutes": null,
      "input_sha": "51d0bd76,c0e02195,58959399",
      "done": null,
@@ -2368,59 +2412,59 @@
    "review_files": [
     [
      "PDF-SEG-CONTEXT-noema-resp11.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-noema-resp7.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r1.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r10.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r11.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r12.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r2.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r3.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r4.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r5.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r6.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r7.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r8.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-CONTEXT-ravi-r9.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ]
    ]
   },
@@ -3413,7 +3457,7 @@
      "instance": "PDF-SEG-DRAFT-U10S3-ravi-REG5",
      "side": "ravi",
      "version": "18",
-     "lifecycle": "PENDING",
+     "lifecycle": "CLAIMABLE",
      "own_minutes": null,
      "input_sha": "51d0bd76,42c28f33,e0a9f9d7,18763a19",
      "done": null,
@@ -3424,9 +3468,33 @@
      "instance": "PDF-SEG-DRAFT-U10S3-noema-REG5",
      "side": "noema",
      "version": "18",
-     "lifecycle": "PENDING",
+     "lifecycle": "CLAIMABLE",
      "own_minutes": null,
      "input_sha": "51d0bd76,42c28f33,e0a9f9d7,18763a19",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-SEG-DRAFT-U11S4-ravi-REG6",
+     "side": "ravi",
+     "version": "18",
+     "lifecycle": "DONE",
+     "own_minutes": 4.3,
+     "input_sha": "51d0bd76,c3276094,83800df7,633a678c",
+     "done": "2026-12-17T21:02:41+00:00",
+     "reviews": [
+      "noema-pipeline-next1607:yes"
+     ],
+     "side_review": "Production-agent:yes"
+    },
+    {
+     "instance": "PDF-SEG-DRAFT-U11S4-noema-REG6",
+     "side": "noema",
+     "version": "18",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,c3276094,83800df7,633a678c",
      "done": null,
      "reviews": [],
      "side_review": null
@@ -3773,7 +3841,8 @@
     "PDF-SEG-DRAFT-U8S6-ravi-PROD",
     "PDF-SEG-DRAFT-U7S3-ravi-PROD",
     "PDF-SEG-DRAFT-U7S4-ravi-PROD",
-    "PDF-SEG-DRAFT-U7S1-ravi-REG1"
+    "PDF-SEG-DRAFT-U7S1-ravi-REG1",
+    "PDF-SEG-DRAFT-U11S4-ravi-REG6"
    ],
    "confirmation": true,
    "graduated": true,
@@ -3784,79 +3853,79 @@
    "review_files": [
     [
      "PDF-SEG-DRAFT-noema-crossreview-U7S1-R4.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-noema-resp10.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-noema-resp13.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-noema-resp14.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-noema-resp17.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-noema-resp18.md",
-     "2026-12-16T20:00:09-05:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-noema-resp5.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-noema-resp8.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-crossreview-job3.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r1.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r10.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r11.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r12.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r13.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r14.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r15.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r16.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r17.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r18.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r19.md",
@@ -3864,35 +3933,35 @@
     ],
     [
      "PDF-SEG-DRAFT-ravi-r2.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r3.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r4.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r5.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r6.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r7.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r8.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-DRAFT-ravi-r9.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ]
    ]
   },
@@ -5857,17 +5926,6 @@
      "side_review": "Context-agent:yes"
     },
     {
-     "instance": "PDF-PANEL-IMAGE-u5p6-P3-noema-R2",
-     "side": "noema",
-     "version": "9",
-     "lifecycle": "BLOCKED",
-     "own_minutes": null,
-     "input_sha": "b0420790,7cb3dde3,cb012fe9,ca143188",
-     "done": null,
-     "reviews": [],
-     "side_review": null
-    },
-    {
      "instance": "PDF-PANEL-IMAGE-u5p7-P4-ravi-R2",
      "side": "ravi",
      "version": "9",
@@ -5881,21 +5939,10 @@
      "side_review": "TestB-agent:yes"
     },
     {
-     "instance": "PDF-PANEL-IMAGE-u5p7-P4-noema-R2",
-     "side": "noema",
-     "version": "9",
-     "lifecycle": "BLOCKED",
-     "own_minutes": null,
-     "input_sha": "b0420790,7cb3dde3,cb012fe9,ca143188",
-     "done": null,
-     "reviews": [],
-     "side_review": null
-    },
-    {
      "instance": "PDF-PANEL-IMAGE-U4S1P1-noema-CAL",
      "side": "noema",
      "version": "9",
-     "lifecycle": "HELD",
+     "lifecycle": "PENDING",
      "own_minutes": null,
      "input_sha": "b0420790,cce2e863,706cbec7,75b3bcae",
      "done": null,
@@ -5906,7 +5953,7 @@
      "instance": "PDF-PANEL-IMAGE-U4S1P2-noema-CAL",
      "side": "noema",
      "version": "9",
-     "lifecycle": "HELD",
+     "lifecycle": "PENDING",
      "own_minutes": null,
      "input_sha": "b0420790,8e9517cd,706cbec7,75b3bcae",
      "done": null,
@@ -5917,7 +5964,7 @@
      "instance": "PDF-PANEL-IMAGE-U4S1P3-noema-CAL",
      "side": "noema",
      "version": "9",
-     "lifecycle": "HELD",
+     "lifecycle": "PENDING",
      "own_minutes": null,
      "input_sha": "b0420790,293bf267,706cbec7,75b3bcae",
      "done": null,
@@ -5928,7 +5975,7 @@
      "instance": "PDF-PANEL-IMAGE-U4S1P4-noema-CAL",
      "side": "noema",
      "version": "9",
-     "lifecycle": "HELD",
+     "lifecycle": "PENDING",
      "own_minutes": null,
      "input_sha": "b0420790,c4e2aa94,706cbec7,75b3bcae",
      "done": null,
@@ -6049,17 +6096,6 @@
       "ravi-sprint0315-stamp:yes"
      ],
      "side_review": "Context-agent:yes"
-    },
-    {
-     "instance": "PDF-PANEL-IMAGE-U7S2P4-ravi-REG1",
-     "side": "ravi",
-     "version": "9",
-     "lifecycle": "BLOCKED",
-     "own_minutes": null,
-     "input_sha": "51d0bd76,00491878,30f344cf,f33f6280",
-     "done": null,
-     "reviews": [],
-     "side_review": null
     },
     {
      "instance": "PDF-PANEL-IMAGE-U7S3P6-ravi-REG2",
@@ -6255,6 +6291,28 @@
       "ravi-sprint0617:yes"
      ],
      "side_review": "TestB-agent:yes"
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U11S2P4-ravi-REG5",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,365d1aae,d010cda3,a503a353",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-PANEL-IMAGE-U11S2P4-noema-REG5",
+     "side": "noema",
+     "version": "11",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,365d1aae,d010cda3,a503a353",
+     "done": null,
+     "reviews": [],
+     "side_review": null
     }
    ],
    "rounds": [
@@ -6781,7 +6839,7 @@
    "review_files": [
     [
      "PDF-PANEL-IMAGE-noema-r10.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-PANEL-IMAGE-noema-resp10.md",
@@ -6789,19 +6847,19 @@
     ],
     [
      "PDF-PANEL-IMAGE-noema-resp6.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-PANEL-IMAGE-noema-resp7.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-PANEL-IMAGE-noema-resp8.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-PANEL-IMAGE-ravi-r1.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-PANEL-IMAGE-ravi-r10.md",
@@ -6813,35 +6871,35 @@
     ],
     [
      "PDF-PANEL-IMAGE-ravi-r2.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-PANEL-IMAGE-ravi-r3.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-PANEL-IMAGE-ravi-r4.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-PANEL-IMAGE-ravi-r5.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-PANEL-IMAGE-ravi-r6.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-PANEL-IMAGE-ravi-r7.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-PANEL-IMAGE-ravi-r8.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-PANEL-IMAGE-ravi-r9.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ]
    ]
   },
@@ -6942,17 +7000,6 @@
      "side_review": null
     },
     {
-     "instance": "OPS-LANE-WAKEUP-ravi-R3",
-     "side": "ravi",
-     "version": "15",
-     "lifecycle": "BLOCKED",
-     "own_minutes": null,
-     "input_sha": "51d0bd76,167ebc3f,94df39f0,b57ba357",
-     "done": null,
-     "reviews": [],
-     "side_review": null
-    },
-    {
      "instance": "OPS-LANE-WAKEUP-noema-R3-R",
      "side": "noema",
      "version": "15",
@@ -6966,10 +7013,10 @@
      "side_review": null
     },
     {
-     "instance": "OPS-LANE-WAKEUP-ravi-R3-R",
+     "instance": "OPS-LANE-WAKEUP-ravi-R7",
      "side": "ravi",
      "version": "15",
-     "lifecycle": "PENDING",
+     "lifecycle": "CLAIMABLE",
      "own_minutes": null,
      "input_sha": "51d0bd76,167ebc3f,94df39f0,b57ba357",
      "done": null,
@@ -6977,43 +7024,10 @@
      "side_review": null
     },
     {
-     "instance": "OPS-LANE-WAKEUP-noema-R6",
+     "instance": "OPS-LANE-WAKEUP-noema-R7",
      "side": "noema",
      "version": "15",
-     "lifecycle": "PENDING",
-     "own_minutes": null,
-     "input_sha": "51d0bd76,167ebc3f,94df39f0,b57ba357",
-     "done": null,
-     "reviews": [],
-     "side_review": null
-    },
-    {
-     "instance": "OPS-LANE-WAKEUP-ravi-R5",
-     "side": "ravi",
-     "version": "15",
-     "lifecycle": "PENDING",
-     "own_minutes": null,
-     "input_sha": "51d0bd76,167ebc3f,94df39f0,b57ba357",
-     "done": null,
-     "reviews": [],
-     "side_review": null
-    },
-    {
-     "instance": "OPS-LANE-WAKEUP-noema-R5",
-     "side": "noema",
-     "version": "15",
-     "lifecycle": "PENDING",
-     "own_minutes": null,
-     "input_sha": "51d0bd76,167ebc3f,94df39f0,b57ba357",
-     "done": null,
-     "reviews": [],
-     "side_review": null
-    },
-    {
-     "instance": "OPS-LANE-WAKEUP-ravi-R6",
-     "side": "ravi",
-     "version": "15",
-     "lifecycle": "PENDING",
+     "lifecycle": "CLAIMABLE",
      "own_minutes": null,
      "input_sha": "51d0bd76,167ebc3f,94df39f0,b57ba357",
      "done": null,
@@ -7212,7 +7226,7 @@
      "instance": "OPS-LANE-RESPOND-noema-R6",
      "side": "noema",
      "version": "15",
-     "lifecycle": "HELD",
+     "lifecycle": "PENDING",
      "own_minutes": null,
      "input_sha": "51d0bd76,167ebc3f,94df39f0,e4e21fd2",
      "done": null,
@@ -7223,7 +7237,7 @@
      "instance": "OPS-LANE-RESPOND-noema-R7",
      "side": "noema",
      "version": "15",
-     "lifecycle": "PENDING",
+     "lifecycle": "CLAIMABLE",
      "own_minutes": null,
      "input_sha": "51d0bd76,167ebc3f,94df39f0,e4e21fd2",
      "done": null,
@@ -7234,29 +7248,7 @@
      "instance": "OPS-LANE-RESPOND-ravi-R7",
      "side": "ravi",
      "version": "15",
-     "lifecycle": "PENDING",
-     "own_minutes": null,
-     "input_sha": "51d0bd76,167ebc3f,94df39f0,e4e21fd2",
-     "done": null,
-     "reviews": [],
-     "side_review": null
-    },
-    {
-     "instance": "OPS-LANE-RESPOND-noema-R9",
-     "side": "noema",
-     "version": "15",
-     "lifecycle": "HELD",
-     "own_minutes": null,
-     "input_sha": "51d0bd76,167ebc3f,94df39f0,e4e21fd2",
-     "done": null,
-     "reviews": [],
-     "side_review": null
-    },
-    {
-     "instance": "OPS-LANE-RESPOND-ravi-R9",
-     "side": "ravi",
-     "version": "15",
-     "lifecycle": "HELD",
+     "lifecycle": "CLAIMABLE",
      "own_minutes": null,
      "input_sha": "51d0bd76,167ebc3f,94df39f0,e4e21fd2",
      "done": null,
@@ -7267,31 +7259,9 @@
      "instance": "OPS-LANE-RESPOND-noema-R8",
      "side": "noema",
      "version": "15",
-     "lifecycle": "PENDING",
+     "lifecycle": "CLAIMABLE",
      "own_minutes": null,
      "input_sha": "51d0bd76,f54ff17f,167ebc3f,94df39f0,e4e21fd2",
-     "done": null,
-     "reviews": [],
-     "side_review": null
-    },
-    {
-     "instance": "OPS-LANE-RESPOND-noema-R10",
-     "side": "noema",
-     "version": "15",
-     "lifecycle": "HELD",
-     "own_minutes": null,
-     "input_sha": "51d0bd76,167ebc3f,94df39f0,e4e21fd2",
-     "done": null,
-     "reviews": [],
-     "side_review": null
-    },
-    {
-     "instance": "OPS-LANE-RESPOND-ravi-R10",
-     "side": "ravi",
-     "version": "15",
-     "lifecycle": "HELD",
-     "own_minutes": null,
-     "input_sha": "51d0bd76,167ebc3f,94df39f0,e4e21fd2",
      "done": null,
      "reviews": [],
      "side_review": null
@@ -7300,9 +7270,31 @@
      "instance": "OPS-LANE-RESPOND-ravi-R8",
      "side": "ravi",
      "version": "15",
-     "lifecycle": "PENDING",
+     "lifecycle": "CLAIMABLE",
      "own_minutes": null,
      "input_sha": "51d0bd76,f54ff17f,167ebc3f,94df39f0,e4e21fd2",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "OPS-LANE-RESPOND-ravi-R11",
+     "side": "ravi",
+     "version": "15",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,400be0b8,167ebc3f,94df39f0,e4e21fd2",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "OPS-LANE-RESPOND-noema-R11",
+     "side": "noema",
+     "version": "15",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,400be0b8,167ebc3f,94df39f0,e4e21fd2",
      "done": null,
      "reviews": [],
      "side_review": null
@@ -8086,7 +8078,7 @@
      "instance": "PDF-SEG-IMAGE-U4S1-noema-CAL",
      "side": "noema",
      "version": "12",
-     "lifecycle": "ESCALATED",
+     "lifecycle": "HELD",
      "own_minutes": null,
      "input_sha": "903f9070,706cbec7,d69ac595,75b3bcae",
      "done": null,
@@ -8130,7 +8122,7 @@
      "instance": "PDF-SEG-IMAGE-U7S3-noema-REG2",
      "side": "noema",
      "version": "12",
-     "lifecycle": "HELD",
+     "lifecycle": "PENDING",
      "own_minutes": null,
      "input_sha": "adc2efa6,b7665d70,7b3c4a06",
      "done": null,
@@ -8165,7 +8157,7 @@
      "instance": "PDF-SEG-IMAGE-U7S4-noema-REG3",
      "side": "noema",
      "version": "12",
-     "lifecycle": "HELD",
+     "lifecycle": "PENDING",
      "own_minutes": null,
      "input_sha": "51d0bd76,b7665d70,697a7dd2",
      "done": null,
@@ -8176,10 +8168,10 @@
      "instance": "PDF-SEG-IMAGE-U7S1-ravi-REG4",
      "side": "ravi",
      "version": "12",
-     "lifecycle": "PENDING",
-     "own_minutes": null,
+     "lifecycle": "SUBMITTED",
+     "own_minutes": 2.7,
      "input_sha": "51d0bd76,b7665d70,be6c8da6,78cd2793,b99a2308,d231afb1,55fb2f9a",
-     "done": null,
+     "done": "2026-12-17T21:22:27+00:00",
      "reviews": [],
      "side_review": null
     },
@@ -8187,7 +8179,7 @@
      "instance": "PDF-SEG-IMAGE-U7S1-noema-REG4",
      "side": "noema",
      "version": "12",
-     "lifecycle": "PENDING",
+     "lifecycle": "CLAIMABLE",
      "own_minutes": null,
      "input_sha": "51d0bd76,b7665d70,be6c8da6,78cd2793,b99a2308,d231afb1,55fb2f9a",
      "done": null,
@@ -8198,7 +8190,7 @@
      "instance": "PDF-SEG-IMAGE-U7S3-noema-REG4",
      "side": "noema",
      "version": "12",
-     "lifecycle": "PENDING",
+     "lifecycle": "CLAIMABLE",
      "own_minutes": null,
      "input_sha": "51d0bd76,b7665d70,a93f1ad5,eba34300,1a901d87,957b7898,0ebd1245,891ab75e,c29acfaf,69b9a454,7b3c4a06",
      "done": null,
@@ -8209,7 +8201,7 @@
      "instance": "PDF-SEG-IMAGE-U7S2-noema-REG4",
      "side": "noema",
      "version": "12",
-     "lifecycle": "PENDING",
+     "lifecycle": "CLAIMABLE",
      "own_minutes": null,
      "input_sha": "51d0bd76,b7665d70,fce371de,5af93236,2c5ac1ef,ecd30386,f33f6280",
      "done": null,
@@ -8220,7 +8212,7 @@
      "instance": "PDF-SEG-IMAGE-U7S3-ravi-REG4",
      "side": "ravi",
      "version": "12",
-     "lifecycle": "PENDING",
+     "lifecycle": "CLAIMABLE",
      "own_minutes": null,
      "input_sha": "51d0bd76,b7665d70,a93f1ad5,eba34300,1a901d87,957b7898,0ebd1245,891ab75e,c29acfaf,69b9a454,7b3c4a06",
      "done": null,
@@ -8231,7 +8223,7 @@
      "instance": "PDF-SEG-IMAGE-U7S2-ravi-REG4",
      "side": "ravi",
      "version": "12",
-     "lifecycle": "PENDING",
+     "lifecycle": "CLAIMABLE",
      "own_minutes": null,
      "input_sha": "51d0bd76,b7665d70,fce371de,5af93236,2c5ac1ef,ecd30386,f33f6280",
      "done": null,
@@ -8524,39 +8516,39 @@
    "review_files": [
     [
      "PDF-SEG-IMAGE-noema-resp10.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-IMAGE-noema-resp12.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-IMAGE-noema-resp7.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-IMAGE-noema-resp8.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-IMAGE-noema-resp9.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-IMAGE-ravi-r1.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-IMAGE-ravi-r10.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-IMAGE-ravi-r11.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-IMAGE-ravi-r12.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-IMAGE-ravi-r13.md",
@@ -8564,35 +8556,35 @@
     ],
     [
      "PDF-SEG-IMAGE-ravi-r2.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-IMAGE-ravi-r3.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-IMAGE-ravi-r4.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-IMAGE-ravi-r5.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-IMAGE-ravi-r6.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-IMAGE-ravi-r7.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-IMAGE-ravi-r8.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-SEG-IMAGE-ravi-r9.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ]
    ]
   },
@@ -9034,6 +9026,160 @@
       "ravi-Context-agent:yes"
      ],
      "side_review": null
+    },
+    {
+     "instance": "PDF-ASSEMBLE-U8-ravi-REG6",
+     "side": "ravi",
+     "version": "15",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,2054fc45,fb45ccdb,10d7bec0,602a46e7,145ad0c6,9596cf90,ce4665c2,351f083c,b4caca07",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-ASSEMBLE-U8-noema-REG6",
+     "side": "noema",
+     "version": "15",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,2054fc45,fb45ccdb,10d7bec0,602a46e7,145ad0c6,9596cf90,ce4665c2,351f083c,b4caca07",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-ASSEMBLE-U9-ravi-REG6",
+     "side": "ravi",
+     "version": "15",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,2054fc45,fb45ccdb,dc6eea62,17af0a33,e5cded56,dadbf851,c3dcdb71,58959399",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-ASSEMBLE-U9-noema-REG6",
+     "side": "noema",
+     "version": "15",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,2054fc45,fb45ccdb,dc6eea62,17af0a33,e5cded56,dadbf851,c3dcdb71,58959399",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-ASSEMBLE-U10-ravi-REG6",
+     "side": "ravi",
+     "version": "15",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,2054fc45,fb45ccdb,67367eb6,e3cd8e93,e1a77c7f,ce0d0669,d8fcf85d,ba64f711,18763a19",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-ASSEMBLE-U10-noema-REG6",
+     "side": "noema",
+     "version": "15",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,2054fc45,fb45ccdb,67367eb6,e3cd8e93,e1a77c7f,ce0d0669,d8fcf85d,ba64f711,18763a19",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-ASSEMBLE-U11-ravi-REG6",
+     "side": "ravi",
+     "version": "15",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,7cdce132,5186e42e,afee6c37,f85b1022,990def85,5cc4fcac,633a678c",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-ASSEMBLE-U11-noema-REG6",
+     "side": "noema",
+     "version": "15",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,7cdce132,5186e42e,afee6c37,f85b1022,990def85,5cc4fcac,633a678c",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-ASSEMBLE-U12-ravi-REG6",
+     "side": "ravi",
+     "version": "15",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,2054fc45,fb45ccdb,58dbcc31,374d870a,253d78a4,86202867,1fa7bbc6,52fc77e5,5d70bd6b,1d02cb89",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-ASSEMBLE-U12-noema-REG6",
+     "side": "noema",
+     "version": "15",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,2054fc45,fb45ccdb,58dbcc31,374d870a,253d78a4,86202867,1fa7bbc6,52fc77e5,5d70bd6b,1d02cb89",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-ASSEMBLE-U13-ravi-REG6",
+     "side": "ravi",
+     "version": "15",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,2054fc45,fb45ccdb,fd213e42,801718f8,a800e887,66f9c2a0,ee2c22fd,81c3e627,baefd307,e496dbe7,5f9da1b0",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-ASSEMBLE-U13-noema-REG6",
+     "side": "noema",
+     "version": "15",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,2054fc45,fb45ccdb,fd213e42,801718f8,a800e887,66f9c2a0,ee2c22fd,81c3e627,baefd307,e496dbe7,5f9da1b0",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-ASSEMBLE-U14-ravi-REG6",
+     "side": "ravi",
+     "version": "15",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,2054fc45,fb45ccdb,a8dea155,242dbcf7,a1e6eeb8,0d53961d,4da04a1e",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-ASSEMBLE-U14-noema-REG6",
+     "side": "noema",
+     "version": "15",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,2054fc45,fb45ccdb,a8dea155,242dbcf7,a1e6eeb8,0d53961d,4da04a1e",
+     "done": null,
+     "reviews": [],
+     "side_review": null
     }
    ],
    "rounds": [
@@ -9353,40 +9499,42 @@
    ],
    "confirmation": true,
    "graduated": true,
-   "current_version": 14,
-   "versions_since_last_star": [],
+   "current_version": 15,
+   "versions_since_last_star": [
+    15
+   ],
    "review_files": [
     [
      "PDF-ASSEMBLE-noema-resp10.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-ASSEMBLE-noema-resp12.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-ASSEMBLE-noema-resp13.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-ASSEMBLE-ravi-r1.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-ASSEMBLE-ravi-r10.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-ASSEMBLE-ravi-r11.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-ASSEMBLE-ravi-r12.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-ASSEMBLE-ravi-r13.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-ASSEMBLE-ravi-r14.md",
@@ -9394,35 +9542,35 @@
     ],
     [
      "PDF-ASSEMBLE-ravi-r2.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-ASSEMBLE-ravi-r3.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-ASSEMBLE-ravi-r4.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-ASSEMBLE-ravi-r5.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-ASSEMBLE-ravi-r6.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-ASSEMBLE-ravi-r7.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-ASSEMBLE-ravi-r8.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-ASSEMBLE-ravi-r9.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ]
    ]
   },
@@ -9967,31 +10115,31 @@
    "review_files": [
     [
      "ASSET-ADOPT-noema-resp1.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-ADOPT-noema-resp2.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-ADOPT-noema-resp3.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-ADOPT-ravi-r1.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-ADOPT-ravi-r2.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-ADOPT-ravi-r3.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-ADOPT-ravi-r4.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-ADOPT-ravi-r5.md",
@@ -10799,83 +10947,83 @@
    "review_files": [
     [
      "ASSET-PLAN-noema-r1.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-PLAN-noema-r10.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-PLAN-noema-r11.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-PLAN-noema-r12.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-PLAN-noema-r13.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-PLAN-noema-r14.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-PLAN-noema-r15.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-PLAN-noema-r16.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-PLAN-noema-r17.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-PLAN-noema-r18.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-PLAN-noema-r19.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-PLAN-noema-r2.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-PLAN-noema-r3.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-PLAN-noema-r4.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-PLAN-noema-r5.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-PLAN-noema-r6.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-PLAN-noema-r7.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-PLAN-noema-r8.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-PLAN-noema-r9.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "ASSET-PLAN-ravi-resp16.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ]
    ]
   },
@@ -10895,167 +11043,167 @@
    "review_files": [
     [
      "OPS-LANE-RESPOND-noema-r1.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-RESPOND-noema-r10.md",
-     "2026-12-16T20:00:09-05:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-RESPOND-noema-r2.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-RESPOND-noema-r7.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-RESPOND-noema-r8.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-RESPOND-noema-r9.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-RESPOND-noema-resp3.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-RESPOND-noema-resp4.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-RESPOND-noema-resp5.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-RESPOND-noema-resp6.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-RESPOND-ravi-r1.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-RESPOND-ravi-r3.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-RESPOND-ravi-r4.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-RESPOND-ravi-r5.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-RESPOND-ravi-r6.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-RESPOND-ravi-resp1.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-RESPOND-ravi-resp7.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-RESPOND-ravi-resp8.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-RESPOND-ravi-resp9.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-noema-r1.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-noema-r10.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-noema-r12.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-noema-r2.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-noema-r3.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-noema-r4.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-noema-r5.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-noema-r6.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-noema-r7.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-noema-r8.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-noema-r9.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-noema-resp11.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-ravi-r11.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-ravi-resp1.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-ravi-resp2.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-ravi-resp3.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-ravi-resp4.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-ravi-resp5.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-ravi-resp6.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-ravi-resp7.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-ravi-resp8.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-TLDR-ravi-resp9.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "OPS-LANE-WAKEUP-noema-r13.md",
@@ -11164,7 +11312,7 @@
      "instance": "PDF-APPLY-U6-ravi-R6",
      "side": "ravi",
      "version": "7",
-     "lifecycle": "ESCALATED",
+     "lifecycle": "HELD",
      "own_minutes": null,
      "input_sha": "51d0bd76,baf43a9c,4a14fde7,3a7e1415",
      "done": null,
@@ -11197,7 +11345,7 @@
      "instance": "PDF-APPLY-U6-noema-R6",
      "side": "noema",
      "version": "7",
-     "lifecycle": "ESCALATED",
+     "lifecycle": "HELD",
      "own_minutes": null,
      "input_sha": "51d0bd76,baf43a9c,4a14fde7,3a7e1415",
      "done": null,
@@ -11208,7 +11356,7 @@
      "instance": "PDF-APPLY-U6-ravi-R7",
      "side": "ravi",
      "version": "7",
-     "lifecycle": "ESCALATED",
+     "lifecycle": "HELD",
      "own_minutes": null,
      "input_sha": "51d0bd76,0ca80619,01003fcb,5bad382d,b8cad0b2,52d2b248,9c9bc657,ae8a8661,3a7e1415",
      "done": null,
@@ -11277,6 +11425,28 @@
      "lifecycle": "HELD",
      "own_minutes": null,
      "input_sha": "51d0bd76,ed687e24,4df3daf8,a8dea155,242dbcf7,a1e6eeb8,0d53961d,4da04a1e",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-APPLY-U11-ravi-R6",
+     "side": "ravi",
+     "version": "7",
+     "lifecycle": "ESCALATED",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,a08708d3,531fa70c,162bcfd7,5186e42e,afee6c37,f85b1022,990def85,5cc4fcac,633a678c",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-APPLY-U11-noema-R6",
+     "side": "noema",
+     "version": "7",
+     "lifecycle": "ESCALATED",
+     "own_minutes": null,
+     "input_sha": "51d0bd76,a08708d3,531fa70c,162bcfd7,5186e42e,afee6c37,f85b1022,990def85,5cc4fcac,633a678c",
      "done": null,
      "reviews": [],
      "side_review": null
@@ -11375,28 +11545,6 @@
      "side_review": null
     },
     {
-     "instance": "PDF-FINAL100-U7-ravi-R2",
-     "side": "ravi",
-     "version": "11",
-     "lifecycle": "ESCALATED",
-     "own_minutes": null,
-     "input_sha": "adc2efa6,6d39bc8a,f422f759",
-     "done": null,
-     "reviews": [],
-     "side_review": null
-    },
-    {
-     "instance": "PDF-FINAL100-U7-noema-R2",
-     "side": "noema",
-     "version": "11",
-     "lifecycle": "ESCALATED",
-     "own_minutes": null,
-     "input_sha": "adc2efa6,6d39bc8a,f422f759",
-     "done": null,
-     "reviews": [],
-     "side_review": null
-    },
-    {
      "instance": "PDF-FINAL100-U6-ravi-R2",
      "side": "ravi",
      "version": "11",
@@ -11466,7 +11614,7 @@
      "instance": "PDF-FINAL100-U6-ravi-R5",
      "side": "ravi",
      "version": "11",
-     "lifecycle": "ESCALATED",
+     "lifecycle": "HELD",
      "own_minutes": null,
      "input_sha": "51d0bd76,8a862e03,5bad382d,3a7e1415",
      "done": null,
@@ -11499,7 +11647,7 @@
      "instance": "PDF-FINAL100-U11-noema-R6",
      "side": "noema",
      "version": "11",
-     "lifecycle": "ESCALATED",
+     "lifecycle": "HELD",
      "own_minutes": null,
      "input_sha": "51d0bd76,531fa70c,633a678c",
      "done": null,
@@ -11510,7 +11658,7 @@
      "instance": "PDF-FINAL100-U11-ravi-R6",
      "side": "ravi",
      "version": "11",
-     "lifecycle": "ESCALATED",
+     "lifecycle": "HELD",
      "own_minutes": null,
      "input_sha": "51d0bd76,531fa70c,633a678c",
      "done": null,
@@ -11543,7 +11691,7 @@
      "instance": "PDF-FINAL100-U9-noema-R4",
      "side": "noema",
      "version": "11",
-     "lifecycle": "ESCALATED",
+     "lifecycle": "HELD",
      "own_minutes": null,
      "input_sha": "51d0bd76,532b15c8,58959399",
      "done": null,
@@ -11554,7 +11702,7 @@
      "instance": "PDF-FINAL100-U9-ravi-R4",
      "side": "ravi",
      "version": "11",
-     "lifecycle": "ESCALATED",
+     "lifecycle": "HELD",
      "own_minutes": null,
      "input_sha": "51d0bd76,532b15c8,58959399",
      "done": null,
@@ -11669,47 +11817,47 @@
    "review_files": [
     [
      "PDF-FINAL100-noema-r1.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-FINAL100-noema-r10.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-FINAL100-noema-r11.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-FINAL100-noema-r2.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-FINAL100-noema-r3.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-FINAL100-noema-r4.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-FINAL100-noema-r5.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-FINAL100-noema-r6.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-FINAL100-noema-r7.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-FINAL100-noema-r8.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-FINAL100-noema-r9.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ]
    ]
   },
@@ -11987,43 +12135,10 @@
      "side_review": null
     },
     {
-     "instance": "PDF-FRESH-CHECK-U11-noema-R8",
-     "side": "noema",
-     "version": "12",
-     "lifecycle": "BLOCKED",
-     "own_minutes": null,
-     "input_sha": "",
-     "done": null,
-     "reviews": [],
-     "side_review": null
-    },
-    {
      "instance": "PDF-FRESH-CHECK-U6-ravi-R10",
      "side": "ravi",
      "version": "12",
      "lifecycle": "INVALIDATED",
-     "own_minutes": null,
-     "input_sha": "",
-     "done": null,
-     "reviews": [],
-     "side_review": null
-    },
-    {
-     "instance": "PDF-FRESH-CHECK-U8-noema-R9",
-     "side": "noema",
-     "version": "12",
-     "lifecycle": "BLOCKED",
-     "own_minutes": null,
-     "input_sha": "",
-     "done": null,
-     "reviews": [],
-     "side_review": null
-    },
-    {
-     "instance": "PDF-FRESH-CHECK-U8-ravi-R9",
-     "side": "ravi",
-     "version": "12",
-     "lifecycle": "BLOCKED",
      "own_minutes": null,
      "input_sha": "",
      "done": null,
@@ -12064,17 +12179,6 @@
      "side_review": null
     },
     {
-     "instance": "PDF-FRESH-CHECK-U6-noema-R12",
-     "side": "noema",
-     "version": "12",
-     "lifecycle": "BLOCKED",
-     "own_minutes": null,
-     "input_sha": "",
-     "done": null,
-     "reviews": [],
-     "side_review": null
-    },
-    {
      "instance": "PDF-FRESH-CHECK-U9-noema-R13",
      "side": "noema",
      "version": "12",
@@ -12089,10 +12193,10 @@
      "instance": "PDF-FRESH-CHECK-U9-ravi-R13",
      "side": "ravi",
      "version": "12",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
+     "lifecycle": "DONE",
+     "own_minutes": 5.7,
      "input_sha": "",
-     "done": null,
+     "done": "2026-12-17T20:49:00+00:00",
      "reviews": [],
      "side_review": null
     },
@@ -12119,36 +12223,29 @@
      "side_review": null
     },
     {
-     "instance": "PDF-FRESH-CHECK-U13-ravi-R7",
-     "side": "ravi",
-     "version": "12",
-     "lifecycle": "CLAIMED",
-     "own_minutes": null,
-     "input_sha": "",
-     "done": null,
-     "reviews": [],
-     "side_review": null
-    },
-    {
      "instance": "PDF-FRESH-CHECK-U11-ravi-R18",
      "side": "ravi",
      "version": "12",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 9.5,
      "input_sha": "",
      "done": "2026-12-17T20:24:39+00:00",
-     "reviews": [],
+     "reviews": [
+      "noema-pipeline-r1965:yes"
+     ],
      "side_review": null
     },
     {
      "instance": "PDF-FRESH-CHECK-U13-ravi-R19",
      "side": "ravi",
      "version": "12",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
+     "lifecycle": "DONE",
+     "own_minutes": 8.0,
      "input_sha": "",
-     "done": null,
-     "reviews": [],
+     "done": "2026-12-17T20:36:23+00:00",
+     "reviews": [
+      "noema-pipeline-next1540:yes"
+     ],
      "side_review": null
     },
     {
@@ -12181,18 +12278,20 @@
      "instance": "PDF-FRESH-CHECK-U12-ravi-R15",
      "side": "ravi",
      "version": "12",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 9.9,
      "input_sha": "",
      "done": "2026-12-17T19:56:42+00:00",
-     "reviews": [],
+     "reviews": [
+      "noema-pipeline-r1965:yes"
+     ],
      "side_review": null
     },
     {
      "instance": "PDF-FRESH-CHECK-U10-noema-R14",
      "side": "noema",
      "version": "12",
-     "lifecycle": "CLAIMED",
+     "lifecycle": "KILLED",
      "own_minutes": null,
      "input_sha": "",
      "done": null,
@@ -12216,11 +12315,13 @@
      "instance": "PDF-FRESH-CHECK-U10-ravi-R14",
      "side": "ravi",
      "version": "12",
-     "lifecycle": "IN_REVIEW",
+     "lifecycle": "DONE",
      "own_minutes": 5.5,
      "input_sha": "",
      "done": "2026-12-17T20:08:45+00:00",
-     "reviews": [],
+     "reviews": [
+      "noema-pipeline-r1965:yes"
+     ],
      "side_review": "TestB-agent:yes"
     },
     {
@@ -12246,10 +12347,10 @@
      "side_review": null
     },
     {
-     "instance": "PDF-FRESH-CHECK-U8-noema-R17",
-     "side": "noema",
+     "instance": "PDF-FRESH-CHECK-U14-ravi-R100",
+     "side": "ravi",
      "version": "12",
-     "lifecycle": "PENDING",
+     "lifecycle": "CLAIMABLE",
      "own_minutes": null,
      "input_sha": "",
      "done": null,
@@ -12257,10 +12358,43 @@
      "side_review": null
     },
     {
-     "instance": "PDF-FRESH-CHECK-U10-noema-R13",
+     "instance": "PDF-FRESH-CHECK-U14-noema-R100",
      "side": "noema",
      "version": "12",
-     "lifecycle": "PENDING",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-FRESH-CHECK-U8-noema-R17",
+     "side": "noema",
+     "version": "12",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-FRESH-CHECK-U12-ravi-R101",
+     "side": "ravi",
+     "version": "12",
+     "lifecycle": "CLAIMED",
+     "own_minutes": null,
+     "input_sha": "",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "PDF-FRESH-CHECK-U12-noema-R101",
+     "side": "noema",
+     "version": "12",
+     "lifecycle": "CLAIMABLE",
      "own_minutes": null,
      "input_sha": "",
      "done": null,
@@ -12357,9 +12491,14 @@
    ],
    "held": [],
    "pending_other_side": [
+    "PDF-FRESH-CHECK-U9-ravi-R13",
+    "PDF-FRESH-CHECK-U11-ravi-R18",
+    "PDF-FRESH-CHECK-U13-ravi-R19",
     "PDF-FRESH-CHECK-U10-ravi-R13",
     "PDF-FRESH-CHECK-U11-ravi-R14",
-    "PDF-FRESH-CHECK-U8-ravi-R17"
+    "PDF-FRESH-CHECK-U12-ravi-R15",
+    "PDF-FRESH-CHECK-U8-ravi-R17",
+    "PDF-FRESH-CHECK-U10-ravi-R14"
    ],
    "confirmation": false,
    "graduated": false,
@@ -12370,43 +12509,43 @@
    "review_files": [
     [
      "PDF-FRESH-CHECK-noema-r1.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-FRESH-CHECK-noema-r10.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-FRESH-CHECK-noema-r2.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-FRESH-CHECK-noema-r3.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-FRESH-CHECK-noema-r4.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-FRESH-CHECK-noema-r5.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-FRESH-CHECK-noema-r6.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-FRESH-CHECK-noema-r7.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-FRESH-CHECK-noema-r8.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-FRESH-CHECK-noema-r9.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ]
    ]
   },
@@ -13210,7 +13349,7 @@
      "instance": "PDF-LEGIBILITY-U14-noema-R13",
      "side": "noema",
      "version": "16",
-     "lifecycle": "CLAIMABLE",
+     "lifecycle": "CLAIMED",
      "own_minutes": null,
      "input_sha": "51d0bd76,ed687e24,4df3daf8,a8dea155,242dbcf7,a1e6eeb8,0d53961d",
      "done": null,
@@ -13247,11 +13386,13 @@
      "instance": "PDF-LEGIBILITY-U12-ravi-R18",
      "side": "ravi",
      "version": "16",
-     "lifecycle": "PENDING",
-     "own_minutes": null,
+     "lifecycle": "DONE",
+     "own_minutes": 4.2,
      "input_sha": "51d0bd76,8d53cd05,67961c12,58dbcc31,374d870a,253d78a4,86202867,1fa7bbc6,52fc77e5,5d70bd6b",
-     "done": null,
-     "reviews": [],
+     "done": "2026-12-17T20:42:44+00:00",
+     "reviews": [
+      "noema-pipeline-next1545:yes"
+     ],
      "side_review": null
     },
     {
@@ -13280,7 +13421,7 @@
      "instance": "PDF-LEGIBILITY-U12-noema-R18",
      "side": "noema",
      "version": "16",
-     "lifecycle": "PENDING",
+     "lifecycle": "KILLED",
      "own_minutes": null,
      "input_sha": "51d0bd76,8d53cd05,67961c12,58dbcc31,374d870a,253d78a4,86202867,1fa7bbc6,52fc77e5,5d70bd6b",
      "done": null,
@@ -13291,53 +13432,35 @@
      "instance": "PDF-LEGIBILITY-U8-ravi-R16",
      "side": "ravi",
      "version": "16",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
+     "lifecycle": "DONE",
+     "own_minutes": 4.4,
      "input_sha": "51d0bd76,6e0845db,e5369dde,10d7bec0,602a46e7,145ad0c6,9596cf90,ce4665c2,351f083c",
-     "done": null,
-     "reviews": [],
+     "done": "2026-12-17T20:33:52+00:00",
+     "reviews": [
+      "noema-pipeline-next1540:yes"
+     ],
      "side_review": null
     },
     {
      "instance": "PDF-LEGIBILITY-U11-ravi-R17",
      "side": "ravi",
      "version": "16",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
+     "lifecycle": "DONE",
+     "own_minutes": 3.9,
      "input_sha": "51d0bd76,a08708d3,531fa70c,7cdce132,5186e42e,afee6c37,f85b1022,990def85,5cc4fcac",
-     "done": null,
-     "reviews": [],
-     "side_review": null
+     "done": "2026-12-17T20:33:07+00:00",
+     "reviews": [
+      "noema-pipeline-next1540:yes"
+     ],
+     "side_review": "Context-agent:yes"
     },
     {
      "instance": "PDF-LEGIBILITY-U13-noema-R19",
      "side": "noema",
      "version": "16",
-     "lifecycle": "PENDING",
+     "lifecycle": "CLAIMED",
      "own_minutes": null,
      "input_sha": "51d0bd76,50276f04,4128f980,fd213e42,801718f8,a800e887,66f9c2a0,ee2c22fd,81c3e627,baefd307,e496dbe7",
-     "done": null,
-     "reviews": [],
-     "side_review": null
-    },
-    {
-     "instance": "PDF-LEGIBILITY-U9-noema-R20",
-     "side": "noema",
-     "version": "16",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
-     "input_sha": "51d0bd76,39b4df10,532b15c8,dc6eea62,17af0a33,e5cded56,dadbf851,c3dcdb71",
-     "done": null,
-     "reviews": [],
-     "side_review": null
-    },
-    {
-     "instance": "PDF-LEGIBILITY-U9-ravi-R20",
-     "side": "ravi",
-     "version": "16",
-     "lifecycle": "CLAIMABLE",
-     "own_minutes": null,
-     "input_sha": "51d0bd76,39b4df10,532b15c8,dc6eea62,17af0a33,e5cded56,dadbf851,c3dcdb71",
      "done": null,
      "reviews": [],
      "side_review": null
@@ -13346,29 +13469,33 @@
      "instance": "PDF-LEGIBILITY-U13-ravi-R19",
      "side": "ravi",
      "version": "16",
-     "lifecycle": "PENDING",
-     "own_minutes": null,
+     "lifecycle": "DONE",
+     "own_minutes": 4.1,
      "input_sha": "51d0bd76,50276f04,4128f980,fd213e42,801718f8,a800e887,66f9c2a0,ee2c22fd,81c3e627,baefd307,e496dbe7",
-     "done": null,
-     "reviews": [],
-     "side_review": null
+     "done": "2026-12-17T20:44:49+00:00",
+     "reviews": [
+      "noema-pipeline-next1554:True"
+     ],
+     "side_review": "Production-agent:yes"
     },
     {
      "instance": "PDF-LEGIBILITY-U14-ravi-R19",
      "side": "ravi",
      "version": "16",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 6.6,
      "input_sha": "51d0bd76,ed687e24,4df3daf8,a8dea155,242dbcf7,a1e6eeb8,0d53961d",
      "done": "2026-12-17T19:49:05+00:00",
-     "reviews": [],
+     "reviews": [
+      "noema-pipeline-next1524:yes"
+     ],
      "side_review": null
     },
     {
      "instance": "PDF-LEGIBILITY-U12-noema-R16",
      "side": "noema",
      "version": "16",
-     "lifecycle": "CLAIMED",
+     "lifecycle": "KILLED",
      "own_minutes": null,
      "input_sha": "51d0bd76,2e41ff9a,c6643ff6,58dbcc31,374d870a,253d78a4,86202867,1fa7bbc6,52fc77e5,5d70bd6b",
      "done": null,
@@ -13379,18 +13506,20 @@
      "instance": "PDF-LEGIBILITY-U4-ravi-CAL9",
      "side": "ravi",
      "version": "16",
-     "lifecycle": "PENDING",
-     "own_minutes": null,
+     "lifecycle": "DONE",
+     "own_minutes": 4.4,
      "input_sha": "51d0bd76,706cbec7,5a43665f,268253ec",
-     "done": null,
-     "reviews": [],
-     "side_review": null
+     "done": "2026-12-17T21:15:06+00:00",
+     "reviews": [
+      "noema-pipeline-next1625:yes"
+     ],
+     "side_review": "Production-agent:yes"
     },
     {
      "instance": "PDF-LEGIBILITY-U1-ravi-CAL9",
      "side": "ravi",
      "version": "16",
-     "lifecycle": "PENDING",
+     "lifecycle": "CLAIMED",
      "own_minutes": null,
      "input_sha": "51d0bd76,e5f751ae,99451b01,aba87e70",
      "done": null,
@@ -13401,18 +13530,20 @@
      "instance": "PDF-LEGIBILITY-U5-ravi-CAL9",
      "side": "ravi",
      "version": "16",
-     "lifecycle": "PENDING",
-     "own_minutes": null,
+     "lifecycle": "DONE",
+     "own_minutes": 5.3,
      "input_sha": "51d0bd76,ca143188,8a862e03,f9176b4c",
-     "done": null,
-     "reviews": [],
-     "side_review": null
+     "done": "2026-12-17T21:18:50+00:00",
+     "reviews": [
+      "noema-pipeline-next1625:yes"
+     ],
+     "side_review": "Context-agent:yes"
     },
     {
      "instance": "PDF-LEGIBILITY-U4-noema-CAL9",
      "side": "noema",
      "version": "16",
-     "lifecycle": "PENDING",
+     "lifecycle": "CLAIMABLE",
      "own_minutes": null,
      "input_sha": "51d0bd76,706cbec7,5a43665f,268253ec",
      "done": null,
@@ -13423,7 +13554,7 @@
      "instance": "PDF-LEGIBILITY-U5-noema-CAL9",
      "side": "noema",
      "version": "16",
-     "lifecycle": "PENDING",
+     "lifecycle": "CLAIMABLE",
      "own_minutes": null,
      "input_sha": "51d0bd76,ca143188,8a862e03,f9176b4c",
      "done": null,
@@ -13434,7 +13565,7 @@
      "instance": "PDF-LEGIBILITY-U1-noema-CAL9",
      "side": "noema",
      "version": "16",
-     "lifecycle": "PENDING",
+     "lifecycle": "CLAIMABLE",
      "own_minutes": null,
      "input_sha": "51d0bd76,e5f751ae,99451b01,aba87e70",
      "done": null,
@@ -13456,12 +13587,14 @@
      "instance": "PDF-LEGIBILITY-U6-ravi-R21",
      "side": "ravi",
      "version": "16",
-     "lifecycle": "SUBMITTED",
+     "lifecycle": "DONE",
      "own_minutes": 4.5,
      "input_sha": "51d0bd76,211212b6,c1b69160,b8cad0b2,52d2b248,9c9bc657,ae8a8661",
      "done": "2026-12-17T20:24:09+00:00",
-     "reviews": [],
-     "side_review": null
+     "reviews": [
+      "noema-pipeline-r1965:yes"
+     ],
+     "side_review": "Context-agent:yes"
     }
    ],
    "rounds": [
@@ -13651,7 +13784,15 @@
     "PDF-LEGIBILITY-U3-ravi-CAL4",
     "PDF-LEGIBILITY-U8-ravi-R6",
     "PDF-LEGIBILITY-U6-ravi-R10",
-    "PDF-LEGIBILITY-U14-ravi-R13"
+    "PDF-LEGIBILITY-U14-ravi-R13",
+    "PDF-LEGIBILITY-U12-ravi-R18",
+    "PDF-LEGIBILITY-U8-ravi-R16",
+    "PDF-LEGIBILITY-U11-ravi-R17",
+    "PDF-LEGIBILITY-U13-ravi-R19",
+    "PDF-LEGIBILITY-U14-ravi-R19",
+    "PDF-LEGIBILITY-U4-ravi-CAL9",
+    "PDF-LEGIBILITY-U5-ravi-CAL9",
+    "PDF-LEGIBILITY-U6-ravi-R21"
    ],
    "confirmation": true,
    "graduated": false,
@@ -13660,31 +13801,31 @@
    "review_files": [
     [
      "PDF-LEGIBILITY-noema-resp11.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-LEGIBILITY-noema-resp7.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-LEGIBILITY-noema-resp8.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-LEGIBILITY-noema-resp9.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-LEGIBILITY-ravi-r1.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-LEGIBILITY-ravi-r10.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-LEGIBILITY-ravi-r11.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-LEGIBILITY-ravi-r12.md",
@@ -13692,35 +13833,35 @@
     ],
     [
      "PDF-LEGIBILITY-ravi-r2.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-LEGIBILITY-ravi-r3.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-LEGIBILITY-ravi-r4.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-LEGIBILITY-ravi-r5.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-LEGIBILITY-ravi-r6.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-LEGIBILITY-ravi-r7.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-LEGIBILITY-ravi-r8.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ],
     [
      "PDF-LEGIBILITY-ravi-r9.md",
-     "2026-12-17T00:30:40+00:00"
+     "2026-12-16T20:11:18-05:00"
     ]
    ]
   },
@@ -13869,9 +14010,9 @@
      "instance": "PDF-RAISE10-U10-noema-R8",
      "side": "noema",
      "version": "10",
-     "lifecycle": "HELD",
+     "lifecycle": "CLAIMABLE",
      "own_minutes": null,
-     "input_sha": "51d0bd76,c2d2f200,3f471e8b,62f31bf4,531fa70c,532b15c8,5eaed9f8,78eedf16",
+     "input_sha": "51d0bd76,c2d2f200,95321ae8,62f31bf4,531fa70c,532b15c8,5eaed9f8,78eedf16",
      "done": null,
      "reviews": [],
      "side_review": null
@@ -13880,9 +14021,9 @@
      "instance": "PDF-RAISE10-U10-ravi-R8",
      "side": "ravi",
      "version": "10",
-     "lifecycle": "HELD",
+     "lifecycle": "CLAIMABLE",
      "own_minutes": null,
-     "input_sha": "51d0bd76,c2d2f200,3f471e8b,62f31bf4,531fa70c,532b15c8,5eaed9f8,78eedf16",
+     "input_sha": "51d0bd76,c2d2f200,95321ae8,62f31bf4,531fa70c,532b15c8,5eaed9f8,78eedf16",
      "done": null,
      "reviews": [],
      "side_review": null
@@ -14029,7 +14170,7 @@
      "instance": "PDF-STAMP80-U8-noema-R3",
      "side": "noema",
      "version": "11",
-     "lifecycle": "ESCALATED",
+     "lifecycle": "HELD",
      "own_minutes": null,
      "input_sha": "51d0bd76,e5369dde",
      "done": null,
@@ -14040,7 +14181,7 @@
      "instance": "PDF-STAMP80-U8-ravi-R3",
      "side": "ravi",
      "version": "11",
-     "lifecycle": "ESCALATED",
+     "lifecycle": "HELD",
      "own_minutes": null,
      "input_sha": "51d0bd76,e5369dde",
      "done": null,
@@ -14073,7 +14214,7 @@
      "instance": "PDF-STAMP80-U10-noema-R5",
      "side": "noema",
      "version": "11",
-     "lifecycle": "ESCALATED",
+     "lifecycle": "HELD",
      "own_minutes": null,
      "input_sha": "51d0bd76,62f31bf4",
      "done": null,
@@ -14084,7 +14225,7 @@
      "instance": "PDF-STAMP80-U10-ravi-R5",
      "side": "ravi",
      "version": "11",
-     "lifecycle": "ESCALATED",
+     "lifecycle": "HELD",
      "own_minutes": null,
      "input_sha": "51d0bd76,62f31bf4",
      "done": null,
@@ -14226,10 +14367,32 @@
   {
    "job": "18",
    "type": "UNIT-PDF",
-   "first_mint": "2026-12-17T18:05:18+00:00",
+   "first_mint": "2026-12-17T20:57:52+00:00",
    "runs": [
     {
-     "instance": "UNIT-PDF-U7-noema-R2",
+     "instance": "UNIT-PDF-U6-ravi-R2",
+     "side": "ravi",
+     "version": "11",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "UNIT-PDF-U6-noema-R2",
+     "side": "noema",
+     "version": "11",
+     "lifecycle": "CLAIMABLE",
+     "own_minutes": null,
+     "input_sha": "",
+     "done": null,
+     "reviews": [],
+     "side_review": null
+    },
+    {
+     "instance": "UNIT-PDF-U7-noema-R3",
      "side": "noema",
      "version": "10",
      "lifecycle": "ESCALATED",
@@ -14240,7 +14403,7 @@
      "side_review": null
     },
     {
-     "instance": "UNIT-PDF-U7-ravi-R2",
+     "instance": "UNIT-PDF-U7-ravi-R3",
      "side": "ravi",
      "version": "10",
      "lifecycle": "ESCALATED",
@@ -14257,7 +14420,7 @@
    "pending_other_side": [],
    "confirmation": false,
    "graduated": false,
-   "current_version": 10,
+   "current_version": 11,
    "versions_since_last_star": [],
    "review_files": []
   }
@@ -14270,15 +14433,15 @@
   "remaining_stars": 467,
   "held_rounds": 0,
   "divergent_rounds": 0,
-  "runs_total": 832,
-  "runs_untimed": 275,
+  "runs_total": 843,
+  "runs_untimed": 276,
   "failed_rounds": 16,
   "one_sided_rounds": 20,
-  "pending_other_side": 277,
-  "worker_min_total": 1323.6,
+  "pending_other_side": 291,
+  "worker_min_total": 1370.6,
   "peak_concurrent_runs": 7,
-  "worker_min_per_star": 34.83,
-  "runs_per_star": 21.89,
+  "worker_min_per_star": 36.07,
+  "runs_per_star": 22.18,
   "fix_versions_per_star": 0.05,
   "wall_min_per_star_mean": 107.4,
   "projection": {
@@ -14287,19 +14450,19 @@
    "rate_low": 0.31,
    "rate_mid": 0.32,
    "rate_high": 0.9,
-   "hours_low_rate": 1499.7,
+   "hours_low_rate": 1513.6,
    "hours_mid_rate": 1474.6,
    "hours_high_rate": 518.0,
    "ceiling_rate_3_open": 1.54,
    "hours_ceiling": 302.5,
-   "busy_run_min": 1001.9
+   "busy_run_min": 1035.3
   },
   "capacity": {
    "max_concurrent_workers_model": 12,
    "peak_concurrent_runs_measured": 7,
-   "load1": 3.76,
+   "load1": 6.45,
    "cpus": 4,
-   "load_ratio": 0.94,
+   "load_ratio": 1.61,
    "under_ceiling": false
   },
   "catalog_phrase": "101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA)",
@@ -14310,6 +14473,6 @@
   "OPS-LANE-TLDR",
   "TLDR-NOEMA"
  ],
- "git_ref": "f80c9bb38",
+ "git_ref": "8328a7cea",
  "untracked_test_types": []
 }
