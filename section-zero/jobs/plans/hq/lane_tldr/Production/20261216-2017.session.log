@@ -1,0 +1,15 @@
+session_id: prod-22e2a5f68254
+20:17:23 step 1 RUN read OPS-LANE-TLDR v11; list Production lane dir; read previous 20261216-2014 TLDR+session log
+20:17:40 step 1 EXIT 0 previous 2014 TLDR+resp present; no 2017 files yet
+20:19:01 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo); asks.py seen/open/lens --job sz-prod-lane-tldr
+20:19:14 step 2 EXIT 0 fetch_ok FETCH_HEAD daad0b048; A-49 A-54 REPEATED; lens growth
+20:19:14 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2017 --side ravi --run-kind production --claim
+20:19:50 step 3 EXIT 3 NONE claimable; review-instead ASSET-ADOPT-U7T-ravi-R8 PDF-PANEL-IMAGE-u4p2-P2-ravi-R1
+20:19:50 step 4 RUN grep PIPELINE/coverage production open gaps held graduated
+20:21:15 step 4 EXIT 0 PIPELINE 01:05Z PRODUCTION CAUGHT UP 267 DONE 0 open; coverage gaps 0 held 15; RED LANE EMPTY ravi-reviewer FRESH-CHECK 2/5 depth 0/2
+20:21:15 step 5 RUN python3 plans/hq/asks.py open (all jobs, growth-lens duplicate check)
+20:21:15 step 5 EXIT 0 growth bottleneck already asked A-50 A-60 A-65; no duplicate ask
+20:21:15 DECIDE picked none is caught-up not mint fault; no new MINT ask
+20:21:15 step 6 RUN write TLDR 20261216-2017.md; TLDR bound-line shape check
+20:21:29 step 6 EXIT 0 tldr_shape_ok checks 1/1
+20:21:29 step 7 RUN python3 plans/context/jobcommit.py TLDR-P2017 "Production 2017 picked none caught up" --files plans/hq/lane_tldr/Production/20261216-2017.md plans/hq/lane_tldr/Production/20261216-2017.session.log plans/hq/asks.jsonl --author ravi
