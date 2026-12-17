@@ -1,0 +1,10 @@
+session_id: reviews-0958-9ff79b36
+RUN sync diff-first head 9ff79b364907ede75f9787adc717331128c66850 fetch 49 under fetch_gate <50 exit 0 (seed reviews-20261217-0948, wanted_diff 398 deferred 349, job_instances 643/731 sha-ok, core/jobs 73/73)
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer; previous WAKEUP 20261217-0948 + resp read, missing resps 20261216-2248+20261217-0938
+RUN SZ_HEAD_SHA=9ff79b364907ede75f9787adc717331128c66850 lane_wake --lane Reviews --worker Reviews-0958 --side noema --claim exit 0 fallback review OPS-LANE-RESPOND-noema-R5-R, resp-debt debt=10 oldest 20261216-2018 escalation-only, blocked own PDF-FRESH-CHECK-U11-noema-R8+U8-noema-R9
+DECIDE targeted-freshen candidate before reviewing (0928 stale-sync lesson): instance 5e851adf sha-ok SUBMITTED, fetched resp ec30c841 + wake d4af9a01 + logs exit 0
+RUN jobs.py run-checks OPS-LANE-RESPOND-noema-R5-R --live exit 1 twice on local sync gaps (team_post, asks.jsonl missing locally, both sha-ok at head), fetched both, rerun exit 0 CHECKS GREEN; resp_bind --landed exit 1 ledger not synced
+RUN sample 5 claims: re/picked/tldr_commit exact, head eeb06b20 GET 200 + R1 DONE stamps match, 4 pins match fresh tree, a1/a2 + asks A-135/A-185/A-194/A-122 present, team_post/HQ bound + session ids differ (5/5)
+DECIDE recommend agent verdict yes, redo fixed R5 resp_bind cause; stale reassigned age metadata routed; worker never stamps
+SKIP minting (MINT-ON-EMPTY all refused/held/lane-mismatch, left), SKIP side:ravi, SKIP own-production review
+RUN wakeup shape check exit 0
