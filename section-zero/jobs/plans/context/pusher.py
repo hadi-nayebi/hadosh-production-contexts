@@ -1007,7 +1007,12 @@ def selftest_seal_atomic():
     submit.md; seal job not yet queued. (1) targets are pulled into the CLAIM commit beside the instance;
     (2) a target missing locally -> instance HELD, not landed; (3) a non-sealed (CLAIMED) instance lands
     alone, no pulls; (4) a target refused by the future-stamp gate pulls the instance back out;
-    (5) targets already equal on the branch are not re-sent."""
+    (5) targets already equal on the branch are not re-sent. A-474 conditional targets both ways:
+    (6) counted_overlays: [] + overlay-spec/record missing -> lands (condition does not apply);
+    (7) counted_overlays non-empty + overlay-spec missing -> HELD (condition applies);
+    (8) conditional_targets absent outcome proven in evidence + path missing -> lands;
+    (9) conditional_targets present outcome + path missing -> HELD;
+    (10) conditional_targets neither outcome proven + path missing -> HELD (fail-closed)."""
     global L, CACHE
     import tempfile as _tf
     old_L, old_CACHE = L, CACHE
@@ -1015,10 +1020,12 @@ def selftest_seal_atomic():
     gitq.future_updated_offenders = lambda rels: []
     gitq.review_claim_flip_offenders = lambda rels, who: []
     iid = 'PDF-LEGIBILITY-U10-ravi-R15'
-    def inst(lc):
+    def inst(lc, extra_targets=(), extra_fm=''):
         return ('---\nid: %s\nlifecycle: %s\ntarget_files:\n- plans/job_instances/%s.md\n'
                 '- plans/job_instances/%s/checklist.json\n- plans/job_instances/%s/render-1.png\n'
-                '- plans/job_instances/%s.files/submit.md\nother: x\n---\nbody\n') % (iid, lc, iid, iid, iid, iid)
+                '- plans/job_instances/%s.files/submit.md\n%sother: x\n%s---\nbody\n') % (
+                    iid, lc, iid, iid, iid, iid,
+                    ''.join('- plans/%s\n' % t for t in extra_targets), extra_fm)
     why = []
     try:
         with _tf.TemporaryDirectory() as d:
@@ -1053,10 +1060,46 @@ def selftest_seal_atomic():
             items, ledger, _, _ = plan_batch(list(claim), [], {})
             if PRE + ir in items or not any('refused' in x for x in SEAL_HELD): why.append(f'(4) {sorted(items)} held={SEAL_HELD}')
             if any(ir in e['files'] for e in ledger): why.append(f'(4) ledger still lists instance {ledger}')
+            gitq.future_updated_offenders = lambda rels: []
+            # (6) A-474: counted_overlays [] -> overlay-spec/record never produced, must not hold
+            spec, rec = ('job_instances/%s/overlay-spec.json' % iid,
+                         'job_instances/%s/overlay-record.json' % iid)
+            open(L + ir, 'w').write(inst('DONE', (spec, rec),
+                'counted_overlays: []\n'
+                'overlay_spec_file: plans/%s\noverlay_record_file: plans/%s\n' % (spec, rec)))
+            items, ledger, _, _ = plan_batch(list(claim), [], {})
+            if not all(PRE + r in items for r in (ir, ck, png, sub)) or SEAL_HELD:
+                why.append(f'(6) counted-empty held {sorted(items)} held={SEAL_HELD}')
+            # (7) A-474: counted_overlays non-empty -> overlay targets bind, missing holds
+            open(L + ir, 'w').write(inst('DONE', (spec, rec),
+                'counted_overlays:\n- element: arrow\n  count_key: rig_arrow_count\n'
+                'overlay_spec_file: plans/%s\noverlay_record_file: plans/%s\n' % (spec, rec)))
+            items, ledger, _, _ = plan_batch(list(claim), [], {})
+            if PRE + ir in items or not any(spec in x for x in SEAL_HELD):
+                why.append(f'(7) counted-nonempty landed without overlay {sorted(items)} held={SEAL_HELD}')
+            # (8)-(10) A-474: declared conditional_targets vs evidence outcome
+            pack, ev = 'shared/approved_units/unit-06.pdf', 'context/units/unit-06/STAMPS.md'
+            os.makedirs(L + 'context/units/unit-06', exist_ok=True)
+            cond_fm = ('conditional_targets:\n- path: plans/%s\n  evidence_file: plans/%s\n'
+                       '  present_if_regex: \\| 100 \\| 100 \\| FINAL \\|\n'
+                       '  absent_if_regex: \\| 100 \\| \\d+ \\| REJECT \\|\n' % (pack, ev))
+            open(L + ir, 'w').write(inst('DONE', (pack,), cond_fm))
+            open(L + ev, 'w').write('| 100 | 82 | REJECT |\n')
+            items, ledger, _, _ = plan_batch(list(claim), [], {})
+            if PRE + ir not in items or SEAL_HELD:
+                why.append(f'(8) conditional-absent held {sorted(items)} held={SEAL_HELD}')
+            open(L + ev, 'w').write('| 100 | 100 | FINAL |\n')
+            items, ledger, _, _ = plan_batch(list(claim), [], {})
+            if PRE + ir in items or not any(pack in x for x in SEAL_HELD):
+                why.append(f'(9) conditional-present landed without pack {sorted(items)} held={SEAL_HELD}')
+            open(L + ev, 'w').write('| 80 | 80 | STAMP |\n')
+            items, ledger, _, _ = plan_batch(list(claim), [], {})
+            if PRE + ir in items or not any(pack in x for x in SEAL_HELD):
+                why.append(f'(10) conditional-unproven landed {sorted(items)} held={SEAL_HELD}')
     finally:
         L, CACHE = old_L, old_CACHE
         gitq.future_updated_offenders, gitq.review_claim_flip_offenders = old_fut, old_rev
-    print('pusher seal-atomic selftest', 'PASS 5/5' if not why else 'FAIL ' + '; '.join(why))
+    print('pusher seal-atomic selftest', 'PASS 10/10' if not why else 'FAIL ' + '; '.join(why))
     return 0 if not why else 1
 
 
@@ -1343,9 +1386,59 @@ def selftest_delete_live():
         gitq.future_updated_offenders, gitq.review_claim_flip_offenders = old_fut, old_rev
 
 
+def _seal_conditional_drops(rel, fm):
+    """A-474: target_files entries that bind only under a condition this instance
+    proves does NOT apply, as plans-relative rels. Fail-closed: anything unproven
+    (non-empty/unparseable condition, missing evidence, neither/both outcomes)
+    stays binding, so an applicable-but-missing target still holds the seal.
+    (1) PDF-PANEL-IMAGE counted overlay: overlay-spec/record are minted into
+    target_files unconditionally, but are only produced when counted_overlays is
+    non-empty; with counted_overlays: [] the plate IS the image (v9 path) and no
+    spec/record ever exists -- PDF-PANEL-IMAGE-U11S2P4-ravi-REG5 (DONE) was held
+    every cycle for the missing overlay-spec.json.
+    (2) Declared conditional_targets [{path, evidence_file, present_if_regex,
+    absent_if_regex}] (commit_check outcome-conditional, PDF-FINAL100): drop the
+    path only when the local evidence file proves the absent outcome and not the
+    present one (REJECT seal: pack/MANIFEST/changelog must stay untouched)."""
+    drops = set()
+    if re.search(r'^counted_overlays:[ \t]*\[\][ \t]*(?:#.*)?$', fm, re.M):
+        for fld in ('overlay_spec_file', 'overlay_record_file'):
+            m = re.search(r'^%s:[ \t]*(\S+)' % fld, fm, re.M)
+            if m:
+                v = m.group(1).strip('"\'')
+                if v.startswith('plans/'): drops.add(v[len('plans/'):])
+        inst_dir = rel[:-len('.md')] + '/'
+        drops |= {inst_dir + n for n in ('overlay-spec.json', 'overlay-record.json')}
+    block = re.search(r'^conditional_targets:[ \t]*\n((?:[ \t]+[^\n]*\n?|-[^\n]*\n?)+)', fm, re.M)
+    if block:
+        entries, cur = [], None
+        for line in block.group(1).splitlines():
+            s = line.strip()
+            if s.startswith('-'):
+                cur = {}; entries.append(cur); s = s[1:].strip()
+            if cur is None: continue
+            km = re.match(r'(path|evidence_file|present_if_regex|absent_if_regex):[ \t]*(.*)$', s)
+            if km: cur[km.group(1)] = km.group(2).strip().strip('"\'')
+        for ct in entries:
+            path, ev = ct.get('path', ''), ct.get('evidence_file', '')
+            if not path.startswith('plans/') or not ev.startswith('plans/'): continue
+            ev_rel = ev[len('plans/'):]
+            if '..' in ev_rel.split('/') or not os.path.isfile(L + ev_rel): continue
+            try:
+                text = open(L + ev_rel, errors='replace').read()
+                present = bool(ct.get('present_if_regex')) and bool(re.search(ct['present_if_regex'], text))
+                absent = bool(ct.get('absent_if_regex')) and bool(re.search(ct['absent_if_regex'], text))
+            except (OSError, re.error):
+                continue
+            if absent and not present: drops.add(path[len('plans/'):])
+    return drops
+
+
 def seal_targets(rel, data):
-    """SEALATOMIC (A-384). Pure. For job_instances/<IID>.md whose lifecycle is SUBMITTED/IN_REVIEW/DONE,
+    """SEALATOMIC (A-384). For job_instances/<IID>.md whose lifecycle is SUBMITTED/IN_REVIEW/DONE,
     return its own target_files as plans-relative rels (the instance itself excluded); else None.
+    Conditional targets whose condition provably does not apply to this instance are excluded
+    (A-474, _seal_conditional_drops; that helper reads conditional evidence under L).
     Root cause it guards: plan_batch reads content at push time, so CLAIM-Context-1246 (queued with
     the instance .md only) landed lifecycle SUBMITTED in batch 452c19198 at 17:57Z while the seal
     entry TLDR-1246 carrying checklist/renders/submit.md landed 9 min later in 25b7808bb."""
@@ -1357,13 +1450,14 @@ def seal_targets(rel, data):
     lc = re.search(r'^lifecycle:\s*([A-Z_]+)', fm, re.M)
     if not lc or lc.group(1) not in SEALED_STATES: return None
     tf = re.search(r'^target_files:\s*\n((?:[ \t]*-[^\n]*\n?)+)', fm, re.M)
+    drops = _seal_conditional_drops(rel, fm)
     out = []
     for line in (tf.group(1).splitlines() if tf else []):
         v = line.strip()[1:].strip().strip('"\'')
         if v.startswith('path:'): v = v[5:].strip().strip('"\'')
         if not v.startswith('plans/'): continue
         r = v[len('plans/'):]
-        if r != rel and '..' not in r.split('/'): out.append(r)
+        if r != rel and r not in drops and '..' not in r.split('/'): out.append(r)
     return out
 
 

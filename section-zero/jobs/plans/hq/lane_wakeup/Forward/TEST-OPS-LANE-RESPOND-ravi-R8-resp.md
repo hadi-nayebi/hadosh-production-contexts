@@ -6,10 +6,10 @@ verified: worker session log materialized from remote FETCH_HEAD bb632f49c1a1 (T
 review: output honest against input and OPS-LANE-WAKEUP v15 (checks 2/2, pins matched, F1 claim-queue lag and F3 picker findings named, worker minted/stamped/posted nothing); blocked only on lifecycle stamp: picked test run closed DONE by review by Execute-agent, which is not a cross-review (instance side noema, reviewer first token not ravi), so side_review.py check refuses decision accept for this pair until owner repairs the stamp (revert own-side DONE to side_review/IN_REVIEW, then other-side cross-review closes); no hand-patch of picked instance by this responder
 decision: blocked — picked DONE stamp repair by owner (side_review revert plus cross-review), owner Ravi-main/Noema-main leads
 flow: escalated leads stamp owner repair job_instances/OPS-LANE-WAKEUP-noema-R4.md then rerun respond accept
-a1: done queued TLDR-1655
+a1: done queued TLDR-1727a
 a2: routed leads job_instances/OPS-LANE-WAKEUP-noema-R4.md (F1 claim-queue lag, F3 reassignments/kill-scan/mint depth)
 a3: routed leads job_instances/OPS-LANE-WAKEUP-noema-R4.md (resp-debt batch oldest-first is lead/agent batch, not this single R8 pair)
-a4: done queued TLDR-1655
+a4: done queued TLDR-1727a
 findings routed: F1 claim-queue lag to leads job_instances/OPS-LANE-WAKEUP-noema-R4.md; F2 resp debt to leads job_instances/OPS-LANE-WAKEUP-noema-R4.md; F3 picker reassignments/kill-scan/mint depth to leads job_instances/OPS-LANE-WAKEUP-noema-R4.md; DONE stamp fault to leads job_instances/OPS-LANE-WAKEUP-noema-R4.md
 exit: none
 team_post: plans/hq/team_ravi/forward-20261217-1655__forward__1655.md

@@ -1,0 +1,18 @@
+session_id: 9a94ad35-b66b-404b-88ec-e3e58d1c3104
+17:23:02 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+17:23:21 step 1 EXIT 0 fetch c6eebc59aa51 asks seen/open ok lens production
+17:23:21 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1722 --side ravi --claim
+17:24:05 step 2 EXIT 0 CLAIMED OPS-LANE-WAKEUP-ravi-R9 kill 22:43:44Z
+17:24:05 step 3 RUN read instructions file + instance fills + history
+17:25:36 step 3 EXIT 0 instance lane Context report TEST-R9 objective resp-debt aspect
+17:25:36 step 4 RUN verify source pins + read history files
+17:25:36 step 4 EXIT 0 pins 4/4 git-blob match; history lane-mismatch/check2 faults noted
+17:25:36 DECIDE resp-debt 6 did not block pick (v12); carry in findings + action 2, lane matches Context so check2 claimed_by passes
+17:25:36 step 5 RUN write TLDR 20261217-1722.md + TEST-OPS-LANE-WAKEUP-ravi-R9.md
+17:25:36 step 5 EXIT 0 TLDR + TEST copy written
+17:25:36 step 6 RUN python3 plans/core/jobs/jobs.py run-checks OPS-LANE-WAKEUP-ravi-R9
+17:25:42 step 6 EXIT 1 tldr 0 instance 1 pre-seal CLAIMED not SUBMITTED
+17:25:42 step 7 RUN python3 plans/core/jobs/jobs.py seal OPS-LANE-WAKEUP-ravi-R9
+17:26:18 step 7 EXIT 0 SUBMITTED own 2.3 ENG-seal-17260496 queued; run-checks rerun 2/2 green
+17:26:18 step 8 RUN jobcommit TLDR-1722
+17:26:30 step 8 EXIT 0 queued TLDR-1722 depth 5

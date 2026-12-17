@@ -83,8 +83,8 @@ deliverables:
   check: 'python3 -c ''import json,sys; d=json.load(open("plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/draft.json")); seg=[x for x in json.load(open("plans/plan/calibration/C173/unit-04-approved-S1-segments.json"))["segments"]
     if x["id"]=="S1"]; pids=["P1","P2","P3","P4"]; bids=["B036","B036","B037","B037"]; sp=[q["id"] for q in seg[0]["panels"]] if len(seg)==1 else []; i=sp.index(pids[0]) if pids and pids[0] in sp else -1;
     ok=len(seg)==1 and bool(pids) and sp[i:i+len(pids)]==pids and [b for q in seg[0]["panels"][i:i+len(pids)] for b in q["beats"]]==bids and [q["panel_id"] for q in d["panels"]]==pids and sorted(b for q
-    in d["panels"] for b in q["beat_ids"])==sorted(bids) and len([b for q in d["panels"] for b in q["beat_ids"]])==len(bids); sys.exit(0 if ok else 1)'' && grep -qx ''unit: unit-04'' plans/job_instances/PDF-SEG-CONTEXT-U4S1-ravi-CAL/context_pack.md
-    && grep -qx ''segment: S1'' plans/job_instances/PDF-SEG-CONTEXT-U4S1-ravi-CAL/context_pack.md'
+    in d["panels"] for b in q["beat_ids"])==sorted(bids) and len([b for q in d["panels"] for b in q["beat_ids"]])==len(bids); sys.exit(0 if ok else 1)'' && grep -qx ''unit: unit-04'' plans/job_instances/PDF-SEG-CONTEXT-U4S1-noema-CAL/context_pack.md
+    && grep -qx ''segment: S1'' plans/job_instances/PDF-SEG-CONTEXT-U4S1-noema-CAL/context_pack.md'
 - kind: balloons_effects_briefs
   path: plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/draft.json
   check: 'jq -e --argjson max 2 --argjson maxp 4 --arg bd plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs ''(.panels|length)>0 and (.panels|length)<=$maxp and (([.panels[].panel_id]|length)==([.panels[].panel_id]|unique|length))
@@ -93,7 +93,7 @@ deliverables:
     bubble")) or (.axis_labels|type)!="array" or ([.axis_labels[]|select((type!="string") or (length==0))]|length>0) or ((.axis_labels|length)!=([.axis_labels[]]|unique|length)) or (((.panel_brief+" "+.effect)|ascii_downcase|test("(^|[^a-z])(ax(i|e)s|scale|scales|spread|dimension|dimensions)([^a-z]|$)"))
     and (.axis_labels|length)==0) or (.purpose|type)!="string" or (.purpose|length)==0 or .brief_file!=($bd+"/"+.panel_id+".txt") or .prompt_file!=($bd+"/"+.panel_id+".prompt.txt"))]|length==0) and ([.panels[]|.panel_id
     as $pid|.balloons[]|select((type!="object") or (.panel_id!=$pid) or ((.text|type)!="string") or ((.text|length)==0))]|length==0) and ([.panels[]|select(. as $p|(($p.panel_brief|contains($p.purpose))|not))]|length==0)''
-    plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/draft.json && python3 -c ''import json,sys,re; pack=open("plans/job_instances/PDF-SEG-CONTEXT-U4S1-ravi-CAL/context_pack.md").read(); d=json.load(open("plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/draft.json"));
+    plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/draft.json && python3 -c ''import json,sys,re; pack=open("plans/job_instances/PDF-SEG-CONTEXT-U4S1-noema-CAL/context_pack.md").read(); d=json.load(open("plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/draft.json"));
     trig=lambda p: bool(re.search(r"(^|[^a-z])same +([a-z]+ +){0,2}(map|axes|axis|chart|graph|plot)([^a-z]|$)|(^|[^a-z])same point on the (map|chart|graph|plot)([^a-z]|$)|(^|[^a-z])(continuation|continuing|established)([^a-z]|$)[^.]{0,30}[^a-z](map|axes|axis|chart|graph|plot)([^a-z]|$)|(^|[^a-z])(map|axes|axis|chart|graph|plot)([^a-z]|$)[^.]{0,30}[^a-z](continuation|continuing|returns|again)([^a-z]|$)|(^|[^a-z])previous
     panel''?s? +([a-z]+ +){0,2}(map|axes|axis|chart|graph|plot)([^a-z]|$)",(p["panel_brief"]+" "+p["effect"]).lower())); sys.exit(0 if d["panels"] and all(p["purpose"] in pack for p in d["panels"]) and
     all(l in pack or l in open("plans/context/units/unit-04/TRANSCRIPT_LOCKED.md").read() for p in d["panels"] for l in p["axis_labels"]) and all(not trig(p) or (len(p["axis_labels"])>0 and (i==0 or p["axis_labels"]==d["panels"][i-1]["axis_labels"]))
@@ -119,13 +119,11 @@ instance_id: PDF-SEG-DRAFT-U4S1-ravi-CAL2
 type_version: 18
 lifecycle: PENDING
 held_on: ''
-objective: 'PDF-SEG-DRAFT draft unit-04 S1 panels P1,P2,P3,P4 (B036,B036,B037,B037) from PDF-SEG-CONTEXT-U4S1-ravi-CAL; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production):
-  expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed
-  captions under panels), warm illustrated workshop set continuous with Units 1-4, per-panel footer ''Pn · Bnnn · spoken … · frame …''. Scored against that page by a non-maker. CAL2 current-version v18
-  rerun (ravi CAL was v16, scored 55 FAIL readout-drop; v18 names readouts).'
+objective: 'PDF-SEG-DRAFT draft unit-04 S1 panels P1,P2,P3,P4 (B036,B036,B037,B037) from PDF-SEG-CONTEXT-U4S1-noema-CAL context_pack (same input both sides; ravi copy reminted onto the pair input after
+  A-467 audit C3 input_sha differed on side-specific context packs); CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production): expected answer is the approved unit-04 S1 draft.'
 source:
-- path: plans/job_instances/PDF-SEG-CONTEXT-U4S1-ravi-CAL/context_pack.md
-  sha: 15379f2377150d38d496d37acd5f7cc8ec59a678
+- path: plans/job_instances/PDF-SEG-CONTEXT-U4S1-noema-CAL/context_pack.md
+  sha: 4032756408509beef9b83493dc82aada65249d4d
 - path: plans/plan/calibration/C173/unit-04-approved-S1-segments.json
   sha: a4f216bcbb90da61da2a590e40bc0bc9297466ee
 - path: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md
@@ -154,7 +152,7 @@ target_paths: []
 may_create_paths:
 - plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/draft.json
 depends_on_instances:
-- PDF-SEG-CONTEXT-U4S1-ravi-CAL
+- PDF-SEG-CONTEXT-U4S1-noema-CAL
 parent_instance: ''
 redo_of: ''
 deadline: ''
@@ -169,7 +167,7 @@ attempts: 0
 side: ravi
 priority: 30
 run_kind: test
-writer: Ravi
+writer: Noema
 lead_inbox: inbox_ravi
 calibration: C173
 draft_file: plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/draft.json
@@ -185,27 +183,26 @@ beat_ids:
 - B037
 transcript: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md
 transcript_sha: d69ac59501487d46cd37bf0628a1c75f516fa998
-context_pack: plans/job_instances/PDF-SEG-CONTEXT-U4S1-ravi-CAL/context_pack.md
+context_pack: plans/job_instances/PDF-SEG-CONTEXT-U4S1-noema-CAL/context_pack.md
 segments_file: plans/plan/calibration/C173/unit-04-approved-S1-segments.json
 unit: unit-04
 segment: S1
 brief_dir: plans/job_instances/PDF-SEG-DRAFT-U4S1-ravi-CAL2/briefs
 max_balloons: 2
 max_panels: 4
-hadi_exception: 'C173 calibration exempt from mint freeze (parent task BACKLOG W9 2026-12-17; Hadi 2026-12-16 12:53+13:54): current-version CAL chain, no star, no production; supersedes stale-version CAL
-  evidence (SEG-DRAFT ravi v16, PANEL v9 vs type v11, SEG-IMAGE ravi v11)'
-same_input_reason: C173 CAL2 current-version v18 calibration rerun on approved U4S1 anchor; previous ravi CAL v16 scored 55 FAIL, release requires current-version non-maker score
-input_sha: 6de78d0d0bc795464fab706feeebfe8c658b8d61
+hadi_exception: 'Hadi 2026-12-17 14:52 EST: batch flaw deleted + reminted clean, never repaired; coordinator A-467 pass-2 drain audit 17:15; C173 calibration'
+minted_by: ravi
+accept_output: false
+input_sha: 1802a4bec340c64acff8d03edc224d8a78687a23
 critique:
 - pass: 1
-  by: ravi-w9
-  at: '2026-12-17T21:40:08+00:00'
-  verdict: flagged
-  note: 'W9 pass1 flagged C3-by-design: calibration chain inputs are side-specific (own SEG-CONTEXT/SEG-DRAFT CAL), anchor objective thresholds identical; current version, sources pinned where producer DONE, ravi panels HELD until ravi draft CAL2 DONE then repin'
+  by: ravi-approve2
+  at: '2026-12-17T22:20:13+00:00'
+  verdict: clean
+  note: 'pass1 ravi approve2 (A-467): clean remint after DEL-1722; audit clean x2, same input as pair, own targets, current type version; pass2 owed noema'
   side: ravi
-minted_by: ravi
 history:
-- 2026-12-17T21:33:32+00:00 PLANNED->PENDING minted
+- 2026-12-17T22:19:59+00:00 PLANNED->PENDING minted
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

@@ -1,0 +1,2 @@
+instance: PDF-ASSEMBLE-U6-ravi-REG6
+result: unit-06.pdf 4 pages 10 panels S1-S4 sha256 a7974b9a252ed0700f154b53e2d20493a18207a8eac6ab24ae2e4f1bfedcd2c8, v15 cover score/changes/gaps withheld (pinned score only in record.txt score_source), scene S1-S4, panel_map P1-P10 checker-emitted, PatrickHand-Regular emb/sub yes, raised captions PDF-RAISE10-U6-ravi-R5; looked p1 withheld + p2 P1-P4 upright captions legible

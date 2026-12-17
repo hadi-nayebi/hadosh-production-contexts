@@ -57,17 +57,17 @@ ab_role: none
 ab_existing: record
 deliverables:
 - kind: response
-  path: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-noema-R5-resp.md
-  check: 'python3 -c ''import re,sys,os; r=open("plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-noema-R5-resp.md").read(); t=open("plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1.md").read();
+  path: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-ravi-R5-resp.md
+  check: 'python3 -c ''import re,sys,os; r=open("plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-ravi-R5-resp.md").read(); t=open("plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1.md").read();
     L=r.splitlines(); one=lambda k: [x[len(k)+2:] for x in L if x.startswith(k+": ")]; req=["re","picked","tldr_commit","verified","review","decision","flow","findings routed"]; v={k:one(k) for k in req};
     ok=bool(L) and re.fullmatch(r"\[LANE RESPONSE\] Execute [0-9]{4}",L[0]) and all(len(v[k])==1 and len(v[k][0].strip())>=3 for k in req); stem=os.path.basename("plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1.md")[:-3];
     tp=re.findall(r"^picked: (.+)$",t,re.M); tc=re.findall(r"^commit: (.+)$",t,re.M); ok=ok and len(tp)==1 and len(tc)==1 and v["re"][0]==stem and v["picked"][0]==tp[0].strip() and v["tldr_commit"][0]==tc[0].strip();
     d=v["decision"][0] if v["decision"] else ""; ok=ok and bool(re.fullmatch(r"accept|blocked \u2014 .{10,}|rerun \u2014 .{10,}",d)); ok=ok and bool(re.fullmatch(r"none|redo \S+-R|reactivated \S+|escalated
     .{3,}",v["flow"][0] if v["flow"] else "")) and ((d=="accept")==(v["flow"][0]=="none")); acts=re.findall(r"^([0-9]+)\. ",t.split("\nactions:\n",1)[1],re.M) if "\nactions:\n" in t else []; none="actions:
     none" in t.splitlines(); al=[x for x in L if re.match(r"a[0-9]+: ",x)]; ok=ok and (none and not al or not none and len(al)==len(acts)>0 and all(re.fullmatch(r"a%d: (done (queued )?(?!TLDR-(?![BP]?[0-9]{4}[a-z]?$))[A-Za-z][A-Za-z0-9]*(-[A-Za-z0-9]+)+|routed
-    .{3,})"%(i+1),al[i]) for i in range(len(al)))); sys.exit(0 if ok else 1)'' && python3 plans/core/jobs/ops_checks.py lane-pair "plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1.md" --resp "plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-noema-R5-resp.md"
-    && python3 plans/core/jobs/lesson_exit_check.py "plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-noema-R5-resp.md" && python3 plans/core/jobs/resp_bind_check.py "plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1.md"
-    "plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-noema-R5-resp.md" && python3 plans/core/jobs/side_review.py check "plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1.md" "plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-noema-R5-resp.md"'
+    .{3,})"%(i+1),al[i]) for i in range(len(al)))); sys.exit(0 if ok else 1)'' && python3 plans/core/jobs/ops_checks.py lane-pair "plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1.md" --resp "plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-ravi-R5-resp.md"
+    && python3 plans/core/jobs/lesson_exit_check.py "plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-ravi-R5-resp.md" && python3 plans/core/jobs/resp_bind_check.py "plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1.md"
+    "plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-ravi-R5-resp.md" && python3 plans/core/jobs/side_review.py check "plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1.md" "plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-ravi-R5-resp.md"'
 hadi_verdict: false
 git_schema: {}
 written_by: Ravi
@@ -76,9 +76,9 @@ instance_id: OPS-LANE-RESPOND-ravi-R5-R
 type_version: 15
 lifecycle: PENDING
 held_on: ''
-objective: 'Test round R5 OPS-LANE-RESPOND v15 (accept_output false): respond to the Execute wakeup report produced by OPS-LANE-WAKEUP-noema-R1; response judged against git. That v14 wakeup report is delivered
-  in git (real lane wake, never responded at v15: R1 responses were invalidated at the v15 bump), so the round is runnable now; a different input from R3 (which answers the R2 wake). W3 reservoir (Hadi
-  2026-12-17 02:12).'
+objective: 'Test round R5 OPS-LANE-RESPOND v15 (accept_output false), ravi side: respond to the Execute wakeup report produced by OPS-LANE-WAKEUP-noema-R1 (plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1.md);
+  response judged against git. Clean remint of the deleted copy whose target_files named the noema copy''s outputs (C13/C17, audit A-467); same input as DONE pair OPS-LANE-RESPOND-noema-R5-R, own response
+  file. Aspect: Execute-lane report, response binds every claimed action to git evidence.'
 source:
 - path: plans/job_types/ops/OPS-LANE-RESPOND.md
   sha: e4e21fd27436b106de1a68182db75a0eff3ac836
@@ -88,6 +88,8 @@ source:
   sha: 167ebc3f3d3fdc4801509340681847960effa3c5
 - path: plans/context/STANDARDS.draft.json
   sha: 51d0bd7672cae558b47a8ee2b412b6fe8527f61f
+- path: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1.md
+  sha: d4af9a01e285a9b5e7d531927ad3d36d815c77aa
 scope:
   video: section-zero
   unit: ops-lanes
@@ -95,12 +97,11 @@ scope:
   scene: ''
   beat: ''
 target_files:
-- plans/job_instances/OPS-LANE-RESPOND-noema-R5.md
-- plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-noema-R5-resp.md
-- plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1.md
+- plans/job_instances/OPS-LANE-RESPOND-ravi-R5-R.md
+- plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-ravi-R5-resp.md
 target_paths: []
 may_create_paths:
-- plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-noema-R5-resp.md
+- plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-ravi-R5-resp.md
 depends_on_instances:
 - OPS-LANE-WAKEUP-noema-R1
 parent_instance: ''
@@ -114,35 +115,29 @@ held_minutes: 0
 done_at: ''
 own_minutes: ''
 attempts: 0
-tldr_file: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1.md
-response_file: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-noema-R5-resp.md
-lane: Execute
-priority: 10
 side: ravi
 run_kind: test
-input_sha: 8dbe4ba682360fde548136d52e0222e40d7e77ad
+accept_output: false
+priority: 10
+hadi_exception: 'Hadi 2026-12-17 14:52 EST: batch flaw deleted + reminted clean, never repaired; coordinator A-467 pass-2 drain audit 17:15'
+writer: Ravi
+lead_inbox: inbox_ravi
+input_space: unit ops-lanes; lane Execute; report TEST-OPS-LANE-WAKEUP-noema-R1; paired response; upstream wakeup report consumed
+tldr_file: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1.md
+response_file: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-ravi-R5-resp.md
+lane: Execute
+minted_by: ravi
+step_stamps_missing: true
+input_sha: 55378e71c29c3b112ef372d655b68ea536b8fe67
 critique:
 - pass: 1
-  by: Production
-  at: '2026-12-17T15:21:25+00:00'
-  verdict: flagged
-  note: 'Production 1019 pass1: audit PENDING p0 C13 paired copy OPS-LANE-RESPOND-noema-R5-R shares target/may_create [Execute TEST-OPS-LANE-RESPOND-noema-R5-resp.md, TEST-OPS-LANE-WAKEUP-noema-R1.md, job_instances/OPS-LANE-RESPOND-noema-R5.md] and C17 target_files names foreign instance OPS-LANE-RESPOND-noema-R5; 4/4 source pins match (e4e21fd2/94df39f0/167ebc3f/51d0bd76), v15=current, dep WAKEUP-noema-R1, but ravi copy objective/input identical to noema copy and noema-R5-R already DONE, so ravi run would overwrite/seal against noema resp; side-name ravi resp/target or invalidate redo copy before claimable'
+  by: ravi-approve2
+  at: '2026-12-17T22:20:13+00:00'
+  verdict: clean
+  note: 'pass1 ravi approve2 (A-467): clean remint after DEL-1722; audit clean x2, same input as pair, own targets, current type version; pass2 owed noema'
   side: ravi
-- pass: 2
-  by: Learning
-  at: '2026-12-17T15:46:03+00:00'
-  verdict: flagged
-  note: 'Learning 1037 pass2: audit exit 0 flags C13 paired OPS-LANE-RESPOND-noema-R5-R shares target/may_create outputs and C17 target_files names foreign OPS-LANE-RESPOND-noema-R5; 4/4 source pins match fresh tree (e4e21fd2/94df39f0/167ebc3f/51d0bd76), type v15 current, dep OPS-LANE-WAKEUP-noema-R1, held_on empty, but objective/input_sha identical to noema copy which is DONE and its TEST resp already in tree (ec30c841), so ravi run teaches nothing new and would overwrite/seal against noema resp; fix is owner-side: side-name ravi resp/target or invalidate this redo copy before CLAIMABLE, not a lane hand-edit'
-  side: noema
-- pass: 3
-  by: Forward
-  at: '2026-12-17T16:12:41+00:00'
-  verdict: flagged
-  note: 'audit exit 0: C13 paired copy OPS-LANE-RESPOND-noema-R5-R shares target/may_create outputs (TEST-OPS-LANE-RESPOND-noema-R5-resp.md, TEST-OPS-LANE-WAKEUP-noema-R1.md, OPS-LANE-RESPOND-noema-R5.md) + C17 target_files names foreign instance OPS-LANE-RESPOND-noema-R5; response target already present and paired copy DONE claimed Execute-0919, so run would seal/overwrite against another copy; lifecycle stays PENDING reviewer side:ravi, not Forward-claimable; needs remint with self target and fresh resp path'
-  side: noema
-minted_by: ravi
 history:
-- 2026-12-17T14:23:38+00:00 PLANNED->PENDING minted
+- 2026-12-17T22:19:53+00:00 PLANNED->PENDING minted
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

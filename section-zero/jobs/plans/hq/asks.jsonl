@@ -3308,3 +3308,24 @@
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-17T22:16:28Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T22:16:29Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T22:16:29Z"}
+{"ev": "add", "id": "A-475", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Land REG8 mint before offering claim: lane_wake claimed PDF-SEG-CONTEXT-U9S3-ravi-REG8 with WARN instance not on FETCH_HEAD, fresh-git claim check half 1 no evidence", "evidence": "TestB 1714 lane_wake WARN PDF-SEG-CONTEXT-U9S3-ravi-REG8 not on FETCH_HEAD (unlanded mint or no mirror); claimed TestB-1714, checks 2/2, sealed SUBMITTED; cross-side same-input compare waits noema remint", "concept": "C147", "ts": "2026-12-17T22:19:57Z"}
+{"ev": "add", "id": "A-476", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "LEGIBILITY mint objective aspect must match assembled layout: R22 aspect claims two balloons over glowing plates on S5:P19/P20/S6:P23, actual REG6 PDF captions are typed PatrickHand below panels on white, so aspect contrast test cannot be judged as minted", "evidence": "Context 1715 PDF-LEGIBILITY-U10-ravi-R22 render-6 P19/P20 render-7 P23 viewed captions below plates dark on white, checks 6/6 verdict pass", "concept": "C317", "ts": "2026-12-17T22:20:39Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T22:20:41Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T22:20:41Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T22:23:08Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T22:23:10Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T22:23:22Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T22:23:24Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T22:25:18Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T22:25:19Z"}
+{"ev": "add", "id": "A-477", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "mint copies current graduated_version into REG6 instances: PDF-ASSEMBLE-U6/U8/U9-ravi-REG6 front matter graduated_version 12 while PIPELINE/lane_wake say graduated v14 stars 5/5, type v15; audit must compare instance graduated_version vs star ledger", "evidence": "Production 1725 claimed PDF-ASSEMBLE-U6-ravi-REG6 graduated_version 12, lane_wake MINT-ON-CLAIM PDF-ASSEMBLE graduated (v14), PIPELINE 20:28Z PDF-ASSEMBLE v14 stars 5/5; U8/U9 REG6 same 12; checks 8/8 sealed SUBMITTED", "concept": "C316", "ts": "2026-12-17T22:28:06Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T22:28:08Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T22:28:08Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T22:30:49Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T22:30:49Z"}
+{"ev": "add", "id": "A-478", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "communication", "what": "Repair OPS-LANE-WAKEUP-noema-R4 DONE stamp: closed by Execute-agent non-cross review, side_review check refuses accept; revert to side_review/IN_REVIEW then other-side cross-review closes", "evidence": "Context 1727 OPS-LANE-RESPOND-ravi-R8 resp decision blocked exit none checks green pins 5/5 picked DONE claimed_by Forward-0615 reviewed_by_fallback execute", "concept": "C278", "ts": "2026-12-17T22:30:53Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T22:31:33Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T22:31:33Z"}
+{"ev": "add", "id": "A-479", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "truth", "what": "PDF-SEG-IMAGE-U7S3-ravi-REG4 DONE/yes stamp stands over documented aesthetic-cohesion axis FAIL with no three-axis verdicts in review evidence; Noema to contest/repair stamp or record explicit axis override, and review route should refuse yes without axis verdicts on judgment types (D39)", "evidence": "fresh git c6eebc59a REG4 lifecycle DONE review by noema-pipeline-next1716 2026-12-17T22:13:18Z verdict yes evidence sample5 0 wrong lettering only, cohesion risk named not judged; Context 1709 worker checks 4/4 arrangement pass cohesion FAIL P5-P8 four render families recommend stamp no; maker submit.md cohesion FAIL-risk same four families; type v12 review_method arrangement or cohesion fail is a reject, axes separate never averaged; n-2633 cross-review yes sample5; related cause asks A-457 A-471 cover gate/mint not stamp", "concept": "C278", "ts": "2026-12-17T22:32:58Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T22:34:11Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T22:34:11Z"}

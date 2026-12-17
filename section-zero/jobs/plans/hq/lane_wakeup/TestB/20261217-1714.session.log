@@ -1,0 +1,117 @@
+session_id: eba240a0-0d9a-4319-8a6f-2a5d7aff2063
+17:15:17 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+17:15:20 step 1 EXIT 0 089b165e3 batch 17:14:24: 8 jobs (+1529 -3 lines, 26 files)
+17:15:25 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+17:15:25 step 2 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+17:15:44 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; echo EXIT_SEEN:$?; python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-1714-asks-open.txt; echo EXIT_OPEN:$?; wc -l ~/workspace/scratch/testb-1714-asks-open.txt; tail -20 ~/workspace/scratch/testb-1714-asks-open.txt; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+17:15:44 step 3 EXIT 0 communication
+17:16:00 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1714 --side ravi --claim > ~/workspace/scratch/testb-1714-lanewake.txt 2>&1; echo EXIT:$?; cat ~/workspace/scratch/testb-1714-lanewake.txt
+17:16:12 step 4 EXIT 0 contents: instance objective/targets, layer contract, history, standards, skill, style, type instructions (written by lane_wake for this claim; read it in full with the read tool b
+17:16:19 step 5 RUN cat ~/workspace/scratch/claims/TestB-1714-PDF-SEG-CONTEXT-U9S3-ravi-REG8.md
+17:16:19 step 5 EXIT 0 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R d
+17:16:37 step 6 RUN for f in plans/job_instances/PDF-SEG-CONTEXT-U13S8-ravi-REG8.md plans/job_instances/PDF-SEG-CONTEXT-U9S1-pool-PROD.md plans/hq/lane_wakeup/TestB/20261217-0346.md plans/hq/lane_wakeup/TestB/20261217-0606-resp.md plans/hq/lane_wakeup/TestB/20261217-0606.md plans/job_types/_later/PDF-SEG-CONTEXT.md; do echo ===$f; head -c 2500 $f; echo; done
+17:16:37 step 6 EXIT 0 cite sha truncation | L×I=6
+17:16:55 step 7 RUN python3 - <<'PY'
+import re,json,pathlib
+p=pathlib.Path('plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG8.md'); t=p.read_text()
+fm=t.split('---')[1]
+for k in ['instance_id','type_version','lifecycle','claimed_by','claimed_at','objective','scope','target_files','unit_dir','transcript','standards_file','context_pack','segment_index','prev_segment','git_root','standards_ids','lead_inbox','depends_on_instances','source']:
+    m=re.search(rf'^{k}:.*(?:\n[ -].*)*',fm,re.M)
+    print(k,':',m.group(0)[:600] if m else 'MISSING')
+print('---deliverables---')
+i=fm.find('deliverables:'); print(fm[i:i+2500])
+PY
+17:16:56 step 7 EXIT 0 o
+17:17:10 step 8 RUN python3 - <<'PY'
+import json,hashlib,pathlib,re
+for p,sha in [('plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json','589593996184f63b2319c49a0c17a88c38c2d8de'),('plans/context/units/unit-09/TRANSCRIPT_LOCKED.md','c0e021955a241ad5c656ccdcf1f85d74431e20f1'),('plans/context/STANDARDS.draft.json','51d0bd7672cae558b47a8ee2b412b6fe8527f61f')]:
+    b=pathlib.Path(p).read_bytes(); print(p,hashlib.sha1(b).hexdigest(), 'match' if hashlib.sha1(b).hexdigest()==sha else 'DIFF pinned '+sha)
+d=json.load(open('plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json'))
+print(type(d), list(d)[:10] if isinstance(d,dict) else len(d))
+segs=d.get('segments',d) if isinstance(d,dict) else d
+for i,s in enumerate(segs): print(i+1, json.dumps(s)[:900])
+print('---transcript---'); print(open('plans/context/units/unit-09/TRANSCRIPT_LOCKED.md').read()[:6000])
+PY
+ls plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-PROD/ 2>/dev/null; cat plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-PROD/context_pack.md 2>/dev/null; grep -E '^(lifecycle|claimed_by):' plans/job_instances/PDF-SEGMENT-U9-ravi-R6.md | head
+17:17:11 step 8 EXIT 0 claimed_by: Context-0140
+17:17:32 step 9 RUN cd ~/workspace/section-zero/repo && git rev-parse FETCH_HEAD && git ls-tree FETCH_HEAD section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md section-zero/jobs/plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json section-zero/jobs/plans/context/STANDARDS.draft.json; git ls-tree FETCH_HEAD plans/context/units/unit-09/TRANSCRIPT_LOCKED.md; ls -d .git; cd ~/workspace/section-zero/polish && git rev-parse --show-toplevel 2>&1; ls -a | head
+17:17:32 step 9 EXIT 0 DECISIONS.md
+17:17:54 step 10 RUN ls plans/job_instances/PDF-SEG-CONTEXT-U13S8-ravi-REG8/ 2>/dev/null; cat plans/job_instances/PDF-SEG-CONTEXT-U13S8-ravi-REG8/context_pack.md 2>/dev/null | head -30; grep -E '^(lifecycle|claimed_by):' plans/job_instances/PDF-SEG-CONTEXT-U13S8-ravi-REG8.md
+17:17:54 step 10 EXIT 0 claimed_by: TestB-W101635
+17:18:29 step 11 RUN mkdir -p plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG8 plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG8.files && cat > plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG8/context_pack.md <<'EOF'
+unit: unit-09
+segment: S3
+segment_index: 3
+carry_in: unit-09/S2 language space revealed wide, the same boat idea waiting in each language direction: bateau, Boot, fune, ghayegh
+standards: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44
+- Purpose: explain that no one drew the language directions, a model learns them from millions of translated sentence pairs, and training solves those pairs like equations until the directions settle cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @da49844a1e17548588839554b8c73ee053afb6e3
+- S3 is the third of five segments in unit-09 and holds beats B086.2 and B086.3 in panels P8 (B086.2) and P9 (B086.3), with no consolidations cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U9-ravi-R6/segments.json @da49844a1e17548588839554b8c73ee053afb6e3
+- Carry-in state from S2 (B085.1-B086.1): local clusters fade into averages, more languages appear and family clusters form, every language has a direction of its own with the same idea waiting in each, then the wide reveal names it language space cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @da49844a1e17548588839554b8c73ee053afb6e3
+- Narration B086.2 verbatim: "No one drew these directions. A model learns them from translations: books, laws, websites, subtitles. Millions of sentences, said in multiple languages." cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @da49844a1e17548588839554b8c73ee053afb6e3
+- Visual B086.2: sentence pairs stream between directions cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @da49844a1e17548588839554b8c73ee053afb6e3
+- Narration B086.3 verbatim: "Each pair is a small equation the directions have to satisfy. Like in algebra, one equation can't pin the unknowns down. Millions can. Training is that solving, and because languages lean so alike, each pair tightens many directions at once." cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @da49844a1e17548588839554b8c73ee053afb6e3
+- Visual B086.3: directions wobble, settle tighter cite: section-zero/jobs/plans/context/units/unit-09/TRANSCRIPT_LOCKED.md @da49844a1e17548588839554b8c73ee053afb6e3
+- T1: All 14 unit transcripts are locked; changes enter only as A/B alternates and never block building cite: section-zero/jobs/plans/context/STANDARDS.draft.json @da49844a1e17548588839554b8c73ee053afb6e3
+- T2: Narration adds meaning; the picture carries motion. Recall phrases echo the earlier exact wording. Reveals are slow and planted. Truth beats symmetry. No repetition cite: section-zero/jobs/plans/context/STANDARDS.draft.json @da49844a1e17548588839554b8c73ee053afb6e3
+- V1: Every local space is an object with 13 arrows; every switch from a local view to the fourth dimension uses 13 directions. All 13 labelled early, 5-8 labels later cite: section-zero/jobs/plans/context/STANDARDS.draft.json @da49844a1e17548588839554b8c73ee053afb6e3
+- V5: PDF panels use one generated comic/collage image style from one stable prompt; lettering is Noema's handwritten dyslexia-friendly style, toned down, at most two balloons, never covering the picture cite: section-zero/jobs/plans/context/STANDARDS.draft.json @da49844a1e17548588839554b8c73ee053afb6e3
+- V7: Unit PDF pages use a 2x2 grid: at most 4 panels per page cite: section-zero/jobs/plans/context/STANDARDS.draft.json @da49844a1e17548588839554b8c73ee053afb6e3
+- V41: unit-09 style category is COMPUTER SPACE, taken as style from the approved anchor pair, never composition cite: section-zero/jobs/plans/context/STANDARDS.draft.json @da49844a1e17548588839554b8c73ee053afb6e3
+- V44: Typed lettering in an assembled unit PDF uses the approved Unit 1 hand-lettering font, embedded and subset; default sans is never the lettering font cite: section-zero/jobs/plans/context/STANDARDS.draft.json @da49844a1e17548588839554b8c73ee053afb6e3
+EOF
+cat plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG8/context_pack.md
+17:18:29 step 11 EXIT 0 - V44: Typed lettering in an assembled unit PDF uses the approved Unit 1 hand-lettering font, embedded and subset; default sans is never the lettering font cite: section-zero/jobs/
+17:18:40 step 12 RUN cat > plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG8.files/submit.md <<'EOF'
+instance: PDF-SEG-CONTEXT-U9S3-ravi-REG8
+result: context_pack.md unit-09 S3 segment_index 3 carry_in unit-09/S2, beats B086.2/B086.3 panels P8/P9, one Purpose claim, standards T1-T4 V1-V44; REG8 regression, accept_output false
+EOF
+python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG8/context_pack.md --unit unit-09 --segment S3 --segment-index 3 --prev-segment S2 --standards-ids "T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44" --root . && test "$(grep -c '^- Purpose: ' plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG8/context_pack.md)" = 1; echo CHECK1:$?
+python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG8.files/submit.md --instance PDF-SEG-CONTEXT-U9S3-ravi-REG8 --keys result; echo CHECK2:$?
+17:18:42 step 12 EXIT 0 CHECK2:0
+17:19:03 step 13 RUN python3 plans/core/jobs/jobs.py --help 2>&1 | head -40
+17:19:03 step 13 EXIT 0   -h, --help            show this help message and exit
+17:19:07 step 14 RUN python3 plans/core/jobs/jobs.py seal --help 2>&1 | head -30; grep -h 'jobs.py seal' plans/hq/lane_wakeup/TestB/20261217-1700.session.log plans/hq/lane_wakeup/TestB/20261217-1656.session.log 2>/dev/null | head
+17:19:07 step 14 EXIT 0 17:06:04 step 6 RUN jobs.py seal PDF-ASSEMBLE-U9-ravi-REG6
+17:19:20 step 15 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U9S3-ravi-REG8 --output plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG8/context_pack.md; echo SEAL:$?; grep -E '^(lifecycle|claimed_by|done_at):' plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG8.md | head; date '+%H:%M %H:%M:%S'
+17:19:23 step 15 EXIT 0 ENG-COMMIT QUEUED ENG-seal-17192153 3 file(s) 2026-12-17 17:19:23 QUEUED ENG-seal-17192153 catalog/done (rowless): engine seal: PDF-SEG-CONTEXT-U9S3-ravi-REG8, context_pack, submit
+17:19:30 step 16 RUN python3 - <<'PY'
+import re
+t=open('/home/hatch/workspace/scratch/testb-1714-asks-open.txt').read()
+items=re.findall(r'(A-\d+).*?age (\d+) runs / (\d+)m',t)
+print(len(items)); print(' '.join(f'main left {a} open ({r} runs / {m}m)' for a,r,m in items))
+PY
+17:19:30 step 16 EXIT 0 main left A-37 open (296 runs / 1326m) main left A-50 open (293 runs / 1302m) main left A-51 open (293 runs / 1302m) main left A-59 open (291 runs / 1280m) main left A-66 open (289
+17:19:57 step 17 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C147 --what 'Land REG8 mint before offering claim: lane_wake claimed PDF-SEG-CONTEXT-U9S3-ravi-REG8 with WARN instance not on FETCH_HEAD, fresh-git claim check half 1 no evidence' --evidence 'TestB 1714 lane_wake WARN PDF-SEG-CONTEXT-U9S3-ravi-REG8 not on FETCH_HEAD (unlanded mint or no mirror); claimed TestB-1714, checks 2/2, sealed SUBMITTED; cross-side same-input compare waits noema remint' ; echo ASK:$?; git -C ~/workspace/section-zero/repo log -1 --oneline FETCH_HEAD
+17:19:58 step 17 EXIT 0 fb7b85428 Reviews-1713 claim PDF-LEGIBILITY-U4-noema-CAL9 + kill-scan expired
+17:20:39 step 18 RUN python3 - <<'PY'
+import re,pathlib
+asks=open('/home/hatch/workspace/scratch/testb-1714-asks-open.txt').read()
+items=re.findall(r'(A-\d+).*?age (\d+) runs / (\d+)m',asks)
+warn=' '.join(f'main left {a} open ({r} runs / {m}m)' for a,r,m in items)
+sid=open('/home/hatch/workspace/scratch/testb-1714-session.txt').read().strip()
+t=f'''[WAKEUP · TestB · STANDARD] 1714
+picked: PDF-SEG-CONTEXT-U9S3-ravi-REG8 (PDF-SEG-CONTEXT@v12)
+stamps: handoff-free; claimed 17:16 · submitted 17:19 · own 3 min · wall 6 min
+injected: INJECTED: instance(PDF-SEG-CONTEXT-U9S3-ravi-REG8) · layer(worker) · history(2 lines, 6 files) · standards(transcript,visual) · skill(PDF-SEG-CONTEXT@80910dfcd282) · type(PDF-SEG-CONTEXT@v12)
+checks: 2/2 exit 0
+commit: queued TLDR-B1714
+output: context_pack.md unit-09 S3 index3 carry_in unit-09/S2, beats B086.2/B086.3 panels P8/P9, one Purpose, 14 cited claims (carry, verbatim narration/visual, T1/T2/V1/V5/V7/V41/V44), standards T1-T4 V1-V44, cites @da49844a; vs PROD same purpose/carry, fuller standards; sealed SUBMITTED, ENG-seal-17192153 queued
+🔀 streams: 3 picked/running 1 sealed SUBMITTED · 4 reviews owed 1 (this) · 5 xrev owed 5 own-side SUBMITTED awaiting other side · 2 pass2 owed 1 (PDF-FRESH-CHECK-U14-ravi-R100 critique gate) · 7 commit queued
+findings: F1 resp-debt debt=2 oldest 20261216-1552, pick not blocked [L:respond]; F2 own blocked OPS-LANE-RESPOND-ravi-R11 agent-routed, repeat A-464 [L:mint]; F3 lane_wake WARN instance not on FETCH_HEAD, fresh-git claim check half 1 no evidence, claimed anyway, new A-475 [L:mint]; F4 kill-scan undecided noema PDF-FRESH-CHECK-U11-noema-R18 + U13-noema-R19 past kill_at, owner side kills [L:picker]
+session: RUN 18 · DECIDE 1 · UNCLEAR 0 · BLOCKED 0 · SKIP 0
+worker_session: {sid}
+history_read: PDF-SEG-CONTEXT-U13S8-ravi-REG8.md (REG8 pack shape, full standards line — followed); PDF-SEG-CONTEXT-U9S1-pool-PROD.md + U9S3-ravi-PROD pack (same purpose/carry, older standards to V37 — REG8 line T1-T4 V1-V44); TestB 20261217-0346.md (stale REG label on REG6 pair — REG8 label correct here); TestB 20261217-0606.md/-resp.md (cross-review 5-claim sample, claim-coverage divergence — claims copy cited text only, no embellishment); _later/PDF-SEG-CONTEXT.md (embellishment + standards-subset parked — verbatim narration, named T1/T2/V1/V5/V7/V41/V44); REG7 flaw segment_index 2/prev S1 for S3 — verified fm 3/S2 from segments.json order before writing
+actions:
+1. Review the output against its input and type (OPS-LANE-RESPOND step 2), decide, and take the step-4 exit: PASS → capture the lesson (lesson: line, skill line in the same commit when ≥9 craft); FAIL → REJECTED with diagnosis:. Own-side TEST stamp: python3 plans/core/jobs/side_review.py stamp PDF-SEG-CONTEXT-U9S3-ravi-REG8 --by TestB-agent --verdict yes|no --evidence "<evidence>" (worker evidence: checks 2/2, index3/S2, Purpose 1, cites @da49844a)
+2. Verify queued TLDR-B1714 + ENG-seal-17192153 landed; close resp-debt debt=2 oldest 20261216-1552 (F1); route blocked R11 repeat A-464, unlanded-mint A-475, noema kill-scan F4; stamp/list owed stream 4/5/2 items in streams line; post end-of-run to team channel and HQ pointer (agent only)
+⚠️ {warn}
+🔍 lens: communication — pack, TLDR and asks all name the same S3/3/S2 facts and A-475, but resp-debt debt=2 oldest 20261216-1552 still breaks the paired-response chain this lane communicates through
+🎯 A-475 MINT · Land REG8 mint before offering claim: lane_wake claimed PDF-SEG-CONTEXT-U9S3-ravi-REG8 with WARN instance not on FETCH_HEAD, fresh-git claim check half 1 no evidence · evidence TestB 1714 claimed TestB-1714 checks 2/2 sealed SUBMITTED, cross-side compare waits noema remint · flaw: production
+'''
+pathlib.Path('plans/hq/lane_wakeup/TestB/20261217-1714.md').write_text(t)
+print(t[:400])
+PY
+17:20:39 step 18 EXIT 0 commit
+17:20:00 DECIDE pack claims copy cited text only, purpose first, carry_in S2, standards whole T1-T4 V1-V44, no S4 lookahead (skill floor + _later embellishment)
+17:20:48 step 19 RUN python3 plans/context/jobcommit.py TLDR-B1714 'TestB 1714 PDF-SEG-CONTEXT-U9S3-ravi-REG8 SUBMITTED checks 2/2' --files plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG8.md plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG8/context_pack.md plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG8.files/submit.md plans/hq/lane_wakeup/TestB/20261217-1714.md plans/hq/lane_wakeup/TestB/20261217-1714.session.log plans/hq/asks.jsonl --author ravi; echo JOBCOMMIT:$?
+17:20:49 step 19 EXIT 0 JOBCOMMIT:0

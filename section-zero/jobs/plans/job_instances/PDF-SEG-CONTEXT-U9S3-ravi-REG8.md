@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S3-ravi-REG8
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; FAIL reopens type as proposal to Noema). Remint from scratch
   under A-439 segment gate after REG7 pair hand-filled segment_index 2/prev S1 for S3 and was deleted (ravi copy W1DEL-1556a; noema copy still CLAIMED, release owed). Input: unit-09 S3 from DONE PDF-SEGMENT-U9-ravi-R6;
@@ -106,8 +106,8 @@ redo_of: ''
 deadline: ''
 claimed_by: TestB-1714
 claimed_at: '2026-12-17T22:16:08+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T22:19:21+00:00'
+own_minutes: 3.2
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -155,9 +155,23 @@ history:
 - 2026-12-17T21:03:26+00:00 PLANNED->PENDING minted
 - 2026-12-17T21:44:01.223825+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T22:16:08+00:00 CLAIMABLE->CLAIMED by TestB-1714
+- 2026-12-17T22:19:21+00:00 CLAIMED->RUNNING
+- 2026-12-17T22:19:21+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG8/context_pack.md
+- 2026-12-17T22:22:14+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 kill_at: '2026-12-17T22:36:08+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG8/context_pack.md
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: TestB 1714 seg-context checks 2/2
+  at: '2026-12-17T22:22:14+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-17T22:22:14+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

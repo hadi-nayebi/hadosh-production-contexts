@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U11S2P4-ravi-REG5
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG5 (graduated PDF-PANEL-IMAGE re-tested at the current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-11
   S2 P4 brief + prompt from DONE PDF-SEG-DRAFT-U11S2-ravi-PROD (style COMPUTER SPACE; earlier regression rounds were unit-07, unit-12 S3 P8 and unit-14 S2 P5 WORKSHOP; no PANEL-IMAGE test or regression
@@ -164,13 +164,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-1627
+claimed_at: '2026-12-17T21:27:46+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T21:32:26+00:00'
+own_minutes: 4.7
 attempts: 0
 side: ravi
 run_kind: test
@@ -227,17 +227,54 @@ critique:
   by: ravi-engfix2-1528
   at: '2026-12-17T20:47:19+00:00'
   verdict: clean
-  note: 'pass1 ENGFIX2-1528: audit clean (C54 form now = mint form: SEG-CONTEXT transcript_sha git blob 488d3f02 = source pin; PANEL standards_sha sha256 cd3798bd = sha256(STANDARDS.draft.json), counted-bind form); same source both sides, every source sha hashes its file; regression round of graduated type, distinct real input (U13 S8 / U11 S2 P4); overlay paths in target_files+may_create_paths as PROD shape. Pass 2 owed by Noema.'
+  note: 'pass1 ENGFIX2-1528: audit clean (C54 form now = mint form: SEG-CONTEXT transcript_sha git blob 488d3f02 = source pin; PANEL standards_sha sha256 cd3798bd = sha256(STANDARDS.draft.json), counted-bind
+    form); same source both sides, every source sha hashes its file; regression round of graduated type, distinct real input (U13 S8 / U11 S2 P4); overlay paths in target_files+may_create_paths as PROD
+    shape. Pass 2 owed by Noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline1551
   at: '2026-12-17T20:53:36.393743+00:00'
   verdict: clean
-  note: 'pass2 noema answering r-1972(6): pair input_sha identical, targets side-disjoint, depends DONE verified targeted, source pins present, hash-form rule one-rule agreed (transcript_sha git blob / standards_sha sha256 counted-bind), no MISSING, accept_output false'
+  note: 'pass2 noema answering r-1972(6): pair input_sha identical, targets side-disjoint, depends DONE verified targeted, source pins present, hash-form rule one-rule agreed (transcript_sha git blob /
+    standards_sha sha256 counted-bind), no MISSING, accept_output false'
   side: noema
 history:
 - 2026-12-17T20:46:47+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:53:36.393743+00:00 PENDING->CLAIMABLE inputs ready (pass2 clean noema r-1972)
+- 2026-12-17T21:27:46+00:00 CLAIMABLE->CLAIMED by Production-1627
+- 2026-12-17T21:32:26+00:00 CLAIMED->RUNNING
+- 2026-12-17T21:32:26+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U11S2P4-ravi-REG5/P4.png
+- 2026-12-17T21:35:04+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- '2026-12-17T22:03:49+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T21:32:26+00:00, age 31m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T22:08:41+00:00 IN_REVIEW->DONE
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-17T21:47:46+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-U11S2P4-ravi-REG5/P4.png
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: checks 5/5 flat comic
+  at: '2026-12-17T21:35:04+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-17T21:35:04+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T21:32:26+00:00, age 31m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T22:03:49+00:00'
+reviewed_at: '2026-12-17T22:08:41+00:00'
+reviewed_by_fallback: context after ?m deadline
+review_wait_minutes: 36.2
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: checks 5/5, plate matches brief, blank tokens/cards, dark void, no text
+  at: '2026-12-17T22:08:41+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

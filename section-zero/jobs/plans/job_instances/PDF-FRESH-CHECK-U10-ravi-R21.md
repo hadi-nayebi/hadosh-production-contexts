@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U10-ravi-R21
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R21 v12, ravi side, unit-10: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG6/unit-10.pdf (sha256 67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5)
   produced by DONE PDF-ASSEMBLE-U10-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first
@@ -117,8 +117,8 @@ claimed_at: '2026-12-17T22:17:43+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T22:22:09+00:00'
+own_minutes: 4.4
 attempts: 0
 side: ravi
 run_kind: test
@@ -173,10 +173,14 @@ history:
 - 2026-12-17T22:04:03+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:13:18+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1716
 - 2026-12-17T22:17:43+00:00 CLAIMABLE->CLAIMED by TestB-1717
+- 2026-12-17T22:22:09+00:00 CLAIMED->RUNNING
+- 2026-12-17T22:22:09+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U10-ravi-R21/fresh_check_67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5.md
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-17T22:37:43+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-FRESH-CHECK-U10-ravi-R21/fresh_check_67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5.md
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

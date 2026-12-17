@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R9
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R9 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of the named lane runs as this test instance; report judged against git. Aspect this round: resp-debt escalation path
   (v12 do_not_pick_when, Noema n-2348): unanswered previous wakeup reports in the lane never block the pick; lane_wake prints the ESCALATION resp-debt stamp (count + oldest) and the run carries it into
@@ -116,13 +116,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1722
+claimed_at: '2026-12-17T22:23:44+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T22:26:04+00:00'
+own_minutes: 2.3
 attempts: 0
 side: ravi
 run_kind: test
@@ -143,17 +143,36 @@ critique:
   by: ravi-mint-ops
   at: '2026-12-17T21:44:52+00:00'
   verdict: clean
-  note: 'pass1 ravi (mint-ops, two own audit passes p0 clean): same input both sides input_sha 12f3a20d34f5, primary lanes Context/Execute, resp-debt escalation aspect (v12 do_not_pick_when) distinct from R7/R8, report_file in own lane folder absent, targets side-disjoint, deliverable path/check re-derived to own R9 report, type v15 current, source pins match, minted_by ravi, no MISSING; pass2 Noema only'
+  note: 'pass1 ravi (mint-ops, two own audit passes p0 clean): same input both sides input_sha 12f3a20d34f5, primary lanes Context/Execute, resp-debt escalation aspect (v12 do_not_pick_when) distinct from
+    R7/R8, report_file in own lane folder absent, targets side-disjoint, deliverable path/check re-derived to own R9 report, type v15 current, source pins match, minted_by ravi, no MISSING; pass2 Noema
+    only'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1701
   at: '2026-12-17T22:05:25+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: pair identical input_sha 12f3a20d, type v15 pin b57ba357 + lanes + STANDARDS 51d0bd76 exact at head, report targets side-disjoint own R9 (Execute/Context), aspect resp-debt escalation distinct R8, no MISSING placeholder; inputs ready'
+  note: 'pass2 noema targeted: pair identical input_sha 12f3a20d, type v15 pin b57ba357 + lanes + STANDARDS 51d0bd76 exact at head, report targets side-disjoint own R9 (Execute/Context), aspect resp-debt
+    escalation distinct R8, no MISSING placeholder; inputs ready'
   side: noema
 history:
 - 2026-12-17T21:44:22+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:05:25+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1701
+- 2026-12-17T22:23:44+00:00 CLAIMABLE->CLAIMED by Context-1722
+- 2026-12-17T22:26:04+00:00 CLAIMED->RUNNING
+- 2026-12-17T22:26:04+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R9.md
+- 2026-12-17T22:27:21+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+kill_at: '2026-12-17T22:43:44+00:00'
+step_stamps_missing: true
+seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R9.md
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 2/2, pins 4/4, resp-debt 6 carried not blocking
+  at: '2026-12-17T22:27:21+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T22:27:21+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

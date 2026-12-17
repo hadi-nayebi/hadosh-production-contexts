@@ -34,7 +34,7 @@ Output: 4 demand lines (paste above the audit marker) + one 'audit:' source line
 (paste below the '— audit' marker; it carries the git sha).
   demand_stat.py selftest
 """
-import json, re, subprocess, sys, datetime as dt
+import json, re, subprocess, sys, time, datetime as dt
 
 REPO = "/home/hatch/workspace/section-zero/repo"
 PREFIX = "section-zero/jobs/plans/"
@@ -44,6 +44,28 @@ DEAD = {"INVALIDATED", "KILLED", "CANCELLED"}
 HELD = {"HELD", "BLOCKED", "ESCALATED", "REJECTED"}
 SUBM = {"SUBMITTED", "IN_REVIEW"}
 OK_VERDICTS = {"clean", "fixed", "pass", "approved"}
+
+
+def pin_ref(ref, run=subprocess.run, sleep=time.sleep, attempts=5):
+    """rev-parse ref -> sha, retrying transient failures (BACKLOG-W13).
+
+    FETCH_HEAD in the shared mirror is rewritten by concurrent fetches
+    (pusher + lanes); a mid-rewrite read fails rev-parse and, with
+    check=True and no retry, killed the pulse (17:15 check; green again
+    17:17). Retry up to `attempts` with short backoff, then raise."""
+    last = None
+    for i in range(attempts):
+        try:
+            sha = run(["git", "-C", REPO, "rev-parse", ref],
+                      capture_output=True, text=True, check=True).stdout.strip()
+            if sha:
+                return sha
+            last = subprocess.CalledProcessError(1, "git rev-parse %s" % ref)
+        except subprocess.CalledProcessError as e:
+            last = e
+        if i + 1 < attempts:
+            sleep(0.1 * 2 ** i)
+    raise last
 
 
 def is_chain(type_id):
@@ -369,7 +391,28 @@ def selftest():
     sw, _, _ = count(w4, DEFAULT_SINCE)
     ok6 = sw["ravi"].get("claimable", 0) == 1 and sw["ravi"].get("pending") == 3
     print("selftest W4 ready=pickable", "PASS" if ok6 else "FAIL", sw["ravi"])
-    ok = ok and ok2 and ok3 and ok4 and ok5 and ok6
+    # BACKLOG-W13 pin_ref plants: rev-parse failing mid-FETCH_HEAD-rewrite
+    # then succeeding returns the sha; persistent failure raises after 5.
+    class _R:  # subprocess.run result stand-in
+        def __init__(self, out): self.stdout = out
+    calls, sleeps = [], []
+    def flaky(cmd, **kw):
+        calls.append(cmd)
+        if len(calls) < 3:
+            raise subprocess.CalledProcessError(128, cmd)
+        return _R("abc123\n")
+    ok7 = pin_ref("FETCH_HEAD", run=flaky, sleep=sleeps.append) == "abc123" \
+        and len(calls) == 3 and sleeps == [0.1, 0.2]
+    calls.clear(); sleeps.clear()
+    def dead(cmd, **kw):
+        calls.append(cmd)
+        raise subprocess.CalledProcessError(128, cmd)
+    try:
+        pin_ref("FETCH_HEAD", run=dead, sleep=sleeps.append); ok7 = False
+    except subprocess.CalledProcessError:
+        ok7 = ok7 and len(calls) == 5 and len(sleeps) == 4
+    print("selftest pin_ref retry", "PASS" if ok7 else "FAIL", len(calls), sleeps)
+    ok = ok and ok2 and ok3 and ok4 and ok5 and ok6 and ok7
     print("selftest", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
@@ -386,7 +429,7 @@ def main(argv):
         print("unknown arg", argv[i]); return 2
     # GATE4-1415: FETCH_HEAD in the shared mirror is rewritten by other fetches mid-run (two reads of one
     # "FETCH_HEAD" gave 1069 vs 450 instances, 14:28) -- pin the ref to one sha before reading anything.
-    ref = subprocess.run(["git", "-C", REPO, "rev-parse", ref], capture_output=True, text=True, check=True).stdout.strip()
+    ref = pin_ref(ref)   # BACKLOG-W13: retry mid-rewrite FETCH_HEAD reads
     insts, head, led = load(ref)
     sides, pairs, one = count(insts, since, fonts_of=git_fonts(ref))
     tot = led.get("totals", {})
