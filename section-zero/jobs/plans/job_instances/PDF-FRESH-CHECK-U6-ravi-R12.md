@@ -170,6 +170,12 @@ critique:
   verdict: clean
   note: 'audit p0 clean: embedded 12=type_version 12, video_json_sha rehashed sha256, same REG3 sha both sides; R10/R11 invalidated'
   side: ravi
+- pass: 2
+  by: watchdog1113
+  at: '2026-12-17T16:21:28+00:00'
+  verdict: flagged
+  note: 'pass2 watchdog1113 flagged: audit p1 C1 unit-06.pdf local-sync gap (present remote blob 5bad382d) + C51 skill_path without skill_sha; blind check verbatim exit 1 this wake: chain_makers [TestB-0104,TestB-0401,Context-0502] omits registry makers Execute-0335/TestB-0044 and a registry producer has empty claimed_by/maker_run — same block that sealed noema pair BLOCKED; clean pass would flip PENDING toward CLAIMABLE into known blind refusal. Owner fix: chain_makers/registry + skill_sha pin both copies, reactivate with change, before either side claims'
+  side: noema
 history:
 - 2026-12-17T10:03:19+00:00 PLANNED->PENDING minted
 ---

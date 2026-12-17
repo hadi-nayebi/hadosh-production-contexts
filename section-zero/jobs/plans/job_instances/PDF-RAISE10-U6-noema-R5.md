@@ -155,7 +155,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: '2026-12-17T11:16:44+00:00'
+held_since: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -173,6 +173,7 @@ chain_makers:
 minted_by: ravi
 same_input_reason: 'R5 refill of R4 (invalidated A-307 infeasible objective >=10): same owed unit-06 input, objective corrected to cap-landing final raise'
 skill_path: plans/job_types/_skills/PDF-RAISE10.skill.md
+skill_sha: 6f3e1f4934b0263cc7282188e15ae932ab7fc6c6
 paused_minutes: 13.2
 input_sha: e2935ceea7ae2cbb379eebd442a1a463ce681f2a
 critique:
@@ -186,7 +187,18 @@ critique:
   side: ravi
   fixes:
   - side-named raise report + build log per copy (C13 shared target from type template); stale held_on cleared on noema copy
-held_count: 1
+- pass: 2
+  by: watchdog1113
+  at: '2026-12-17T16:19:09+00:00'
+  verdict: fixed
+  note: 'pass2 watchdog1113: audit p1 remaining C1/C7 are local-sync gaps only — all 9 source pins verified present at pinned blob shas in fresh remote tree head 6972f9de (unit-06.pdf 5bad382d, consolidation
+    05692674, HADI_FEEDBACK 0ca80619, STANDARDS 51d0bd76, unit-05.pdf 312ff402, unit-07 storyboard 6d39bc8a, legibility checklist 9639cbfe, submit note 29ec5b73, build_unit_pdf 3f471e8b); deps PDF-ASSEMBLE-U6-ravi-REG3
+    + PDF-LEGIBILITY-U6-ravi-R10 DONE, same input_sha e2935cee both sides, held_on empty, type v9 current; FLAG fixed: C51 skill_path without skill_sha both copies — pinned skill_sha 6f3e1f4934b0263cc7282188e15ae932ab7fc6c6
+    (remote blob of plans/job_types/_skills/PDF-RAISE10.skill.md) equal both sides, re-audit C51 gone'
+  side: noema
+  fixes:
+  - pinned skill_sha 6f3e1f4934b0263cc7282188e15ae932ab7fc6c6 beside skill_path, both copies (C51)
+held_count: 2
 history:
 - 2026-12-17T11:16:44+00:00 PLANNED->HELD minted
 - 2026-12-17T11:23:24+00:00 HELD->PENDING A-307 stale held_on cleared at mint critique pass1; deps DONE, awaiting critique pass 2
