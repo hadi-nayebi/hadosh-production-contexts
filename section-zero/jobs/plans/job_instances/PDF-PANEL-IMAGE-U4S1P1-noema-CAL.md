@@ -211,6 +211,12 @@ critique:
   verdict: flagged
   note: audit C3 paired ravi-CAL pins different inputs and STANDARDS sha differs; C9 pinned v9 < current v11; C46 source not path+sha locked list (3 draft sources unpinned); sources exist, partner DONE v8 so pair cannot teach same-input v11; remint/repin at v11 same input both sides before CLAIMABLE
   side: ravi
+- pass: 2
+  by: Production
+  at: '2026-12-17T23:07:23+00:00'
+  verdict: flagged
+  note: 'Production 1805 pass2: audit PENDING p1 C3 pair ravi-CAL DONE v8 pins different inputs (ravi vs noema SEG-DRAFT chain, STANDARDS sha differs) C9 pinned v9<current v11 C46 source draft/brief/prompt unpinned; CAL2 v11 superseding copy exists; invalidate stale CAL, do not run as-is (A-492/A-495/A-499 class)'
+  side: ravi
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

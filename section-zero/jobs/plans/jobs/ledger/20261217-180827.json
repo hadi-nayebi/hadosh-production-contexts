@@ -1,0 +1,35 @@
+[
+ {
+  "job_id": "ENG-critique-18072380",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-PANEL-IMAGE-U4S1P1-noema-CAL",
+  "enqueued_at": 1797548844.4870553
+ },
+ {
+  "job_id": "SWEEP-1808",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1801-resp.md",
+   "hq/team_ravi/production-20261217-1805__production__1805.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
