@@ -8270,6 +8270,6 @@
 {"id": "exec-lane-20261217-0528-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0528 resp", "at": "2026-12-17 05:37 EST"},
 {"id": "exec-lane-20261217-0537-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0537 resp", "at": "2026-12-17 05:58 EST"},
 {"id": "exec-lane-20261217-0601-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0601 resp", "at": "2026-12-17 06:27 EST"},
-{"id": "learn-lane-20261217-0607-resp", "lane": "Learning", "tldr": "20261217-0607", "decision": "accept", "exit": "pass", "resp": "plans/hq/lane_tldr/Learning/20261217-0607-resp.md", "body": "Learning 0607 accept", "at": "2026-12-17 06:40 EST"}
+{"id": "exec-lane-20261217-0625-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0625 resp", "at": "2026-12-17 06:44 EST"}
 ]
 }
