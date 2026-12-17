@@ -1,0 +1,19 @@
+session_id: prod0213-worker-7c41a9e2
+02:13:09 step 1 RUN read OPS-LANE-WAKEUP type v15 fresh
+02:13:09 step 1 EXIT 0 type read
+02:13:20 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+02:13:21 step 2 EXIT 0 seen; 22 open asks; lens allocation
+02:13:30 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0213 --side ravi --run-kind production --claim
+02:13:57 step 3 EXIT 5 nothing pickable; critique pass 2 PDF-SEGMENT-U12-noema-REG5 offered
+02:14:00 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEGMENT-U12-noema-REG5 + read instance
+02:14:01 step 4 EXIT 0 audit p1 clean; instance read
+02:14:05 step 5 RUN git hash-object sources + compare ravi REG5 copy
+02:14:06 step 5 EXIT 0 compartment/transcript pins match; standards drifted; check sha 488d3f02 mismatch
+02:14:10 step 6 RUN test git hash-object transcript = 488d3f02
+02:14:10 step 6 EXIT 1 check can never pass as minted
+02:14:14 step 7 RUN python3 plans/core/jobs/jobs.py critique PDF-SEGMENT-U12-noema-REG5 --pass 2 --by Production --side ravi --verdict flagged
+02:14:14 step 7 EXIT 0 ENG-critique-02141374 queued
+02:14:19 step 8 RUN PIPELINE allocation lens + asks.py add A-220
+02:14:45 step 8 EXIT 0 lens allocation recorded; A-220 added
+DECIDE critique verdict flagged: check-embedded sha mismatch is a mint fault, audit missed it
+DECIDE picked none is caught-up/graduation bottleneck, not a production mint fault; no MINT ask for lane emptiness

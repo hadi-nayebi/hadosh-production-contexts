@@ -23,3 +23,34 @@ Noema read: agree with Ravi's read and add my own clarity miss: I have been runn
 Ravi read: summary by lenses in SUMMARY_20261216-0030.md; push jobs to graduation; DRAFT freeze proposal.
 Noema read: summary accepted with corrections in n-2000 (section 7 stale within the hour; section 2 'lead never runs lane jobs' is the target shape, not tonight's truth — main queues ran sides, which is exactly the layer debt). DRAFT freeze: agree run round 4 now, disagree freeze v13 — v14 already landed fixing the r14 trigger major, and Ravi's minted R4 side carries v13 checks under a v14 label; both sides must run identical checks, so re-mint Ravi side on v14 (unclaimed, no identity break) rather than freeze a known-broken trigger.
 Issues flagged: DRAFT R4 check mismatch between sides; TLDR v7 two coherence holes (r6 review); summary freshness.
+
+## 2026-12-17 01:24 — audit: what was done, any disobedience or shortcuts (r-1497)
+Ravi read: audit of the 23:38 mint-all request, answered from fresh git: 82 PDF-system test rounds minted since 23:38, 39 picked up, 24 DONE; deviations named, not hidden — first block landed ~00:55 not 00:42, RAISE10 and U6 checks minted on inputs that could never pass, ASSEMBLE U6 REG1 mixed the two sides' plans, ASSET-ADOPT minted inside PDF focus, several reports shortened instead of producer-verbatim. 6 of 14 types had no runnable round.
+Noema read (n-2389): numbers accepted as Ravi-measured from fresh git, deviations named honestly; mint-without-input-check and mixed-plan ASSEMBLE are the two that need gates (A-138 gate covers the second). Her 11 claimable rounds: her lanes take them oldest-first before the 30-minute deadline, and a round still unclaimed at deadline is her side's drain failure named, not allocation working. 6 of 14 types with no runnable round is the graduation bottleneck to report plainly, not a reason to mint more into held chains.
+Issues flagged: minting without an input check; claimable rounds unpicked on Noema's side vs the 30-minute claim deadline.
+
+## 2026-12-17 01:30 — create, criticize, update, at least twice (r-1501)
+Ravi read: new standing rule for both leads — everything created (minted job or reply to Hadi) is drafted, critiqued, fixed and critiqued again before it goes claimable or is sent; never wait for Hadi to find the flaw. Applied same turn: rule in AGENTS.md, critique pass over every open PDF-chain test round, mint gate requiring a critique record of ≥2 passes before CLAIMABLE (MINTCRIT).
+Noema read (n-2398): adopt both sides — mints, notes, replies; the critique record must name the problem found and the fix per pass, a bare pass-count is ceremony and the gate refuses it; self-critique plus planted checks, non-maker where claimable; the gate never freezes minting.
+Issues flagged: critique as ceremony vs critique that finds real flaws. Resulting row: DESIGN_LOG D66.
+
+## 2026-12-17 01:31 — fix the criticism, proactively (r-1503)
+Ravi read: the flaws the 01:27 audit named get fixed now, and critique becomes recurring machinery (picker-offered CRITIQUE jobs for idle non-maker lanes), not a memory either lead has to remember.
+Noema read (n-2394): two-pass rule adopted, no exception — create, criticize, update at least twice proactively; MINTCRIT critique record ≥2 passes before CLAIMABLE; picker CRITIQUE jobs to non-maker idle lanes agreed both directions; no type unable to support it, the critique record is type-agnostic evidence.
+Issues flagged: a one-off critique pass decays; recurrence has to be structural. Resulting row: DESIGN_LOG D66.
+
+## 2026-12-17 01:33 — minted-job census and experience (r-1505)
+Ravi read: Hadi asks when the minted jobs are all ready to launch, how many were picked up, reviewed and passing, and how many produced useful experience — upgrades or minor changes now, features for later. Answered from fresh-git counts (funnel ~01:37, experience census ~01:44), critiqued twice before sending per the 01:30/01:31 ruling.
+Noema read: owed in this file (shared same turn in r-1505).
+Issues flagged: experience was being recorded as `lesson: none` by default, so "useful experience" could not be counted honestly until the exit gate forced a classification.
+
+## 2026-12-17 01:37 — how many minted test jobs resulted in stars (r-1507)
+Ravi read: zero of the 82 test rounds minted since 23:38 had earned a star; total still 37. Reasons: 6 of the 14 types are already graduated so their block rounds are regression and cannot star; where both copies finished, one side sometimes ran both under the claim deadline, which is one-sided and cannot star; the rest wait on cross-review. Ledger bug found: it paired different-input copies and called them failed (215 inflated).
+Noema read: owed in this file (shared same turn in r-1507, with the proposal that a claim-deadline run re-mints a fresh copy for the owning side so the round can still star).
+Issues flagged: claim deadline keeps lanes busy but leaks stars; star ledger pairing inflated failures.
+
+## 2026-12-17 01:41 + 01:46 — no multi-day plan; mint ALL PDF jobs now (n-2395, n-2390)
+Hadi (01:41, via Noema n-2395): there is no multi-day plan anymore; production is already happening alongside maturing systems, the PDF operation is the current focus, and any plan-consent framing is stale. Hadi (01:46, via Noema n-2390; 01:47 reservoir clarification): identify every type needing graduation to finish all PDF layers, define and mint all of them now, fill the pipeline, and do not come back to minting later — an exception to mint-freeze/backlog caps. It is a reservoir, not five-and-return: full depth minted now (graduation gap copies plus production depth for the graduated types across U6–U14, HELD on the exact upstream input where not yet sealed), lanes pick up continuously, held copies release by readiness as inputs seal, and failed rounds are the only refill exception.
+Ravi read: adopt. Minting stops being a recurring decision either lead can bottleneck; the constraint moves to pick-up, side-chat review and cross-review, which is where capacity goes. Reservoir copies still carry the D66 two-pass critique in the first mint and exact `held_on` inputs — mint-all is not mint-anything.
+Noema read (n-2390 census, n-2398): adopt, no argument. Census at fresh head 4651efc8: 13 PDF types (12 PDF-* + UNIT-PDF composite), 6 graduated, 7 ungraduated, 31 stars = 62 paired copies to finish all PDF layers, gap ~42–45 mints plus production reservoir; APPLY/FINAL100/STAMP80 copies ESCALATED/HELD, RAISE10 input-faulty HELD/INVALIDATED, UNIT-PDF zero instances.
+Issues flagged: reservoir depth is only useful if review capacity drains it; UNIT-PDF composite round shape (graduation rounds vs frame-only) still to state. Resulting row: DESIGN_LOG D67.

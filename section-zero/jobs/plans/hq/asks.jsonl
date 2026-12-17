@@ -1231,3 +1231,8 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T07:13:14Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T07:13:14Z"}
 {"ev": "add", "id": "A-220", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "remint/repin PDF-SEGMENT U12 REG5 pair so deliverable checks embed transcript_sha f3992f44 (actual git hash-object + source pin) not 488d3f02; mint_critique audit must compare check-embedded shas vs source pins", "evidence": "Production 0213 critique pass2 PDF-SEGMENT-U12-noema-REG5 flagged ENG-critique-02141374 queued: audit p1 clean, check2 hash test exit 1 (488d3f02 vs actual f3992f44), same in ravi copy", "concept": "C311", "ts": "2026-12-17T07:14:36Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T07:15:37Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T07:15:37Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T07:16:00Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-17T07:16:01Z"}
+{"ev": "add", "id": "A-221", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "Hadi 02:12 message not shared to Noema (no HADI_SHARED ledger entry; last entry 01:37 r-1507)", "evidence": "main chat seq33666 02:12:54 user; HADI_SHARED.jsonl tail 01:37; checked 02:16", "concept": "C247", "ts": "2026-12-17T07:16:18Z"}
