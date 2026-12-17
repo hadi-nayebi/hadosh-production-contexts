@@ -105,7 +105,7 @@ instance_id: PDF-LEGIBILITY-U12-ravi-R18
 type_version: 16
 lifecycle: PENDING
 held_on: ''
-objective: 'LEGIBILITY star-farm round R18 unit-12 at current type version, ravi side: judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf (sha256 a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd,
+objective: 'LEGIBILITY star-farm round R18 unit-12 at current type version, ravi side: ASPECT reading order: on this 16-panel unit check each caption binds to its own panel and reads in page order, report any caption that a phone reader would attach to the wrong panel (aspect focuses the reader; every type check still runs unchanged; Hadi 12:48 each round targets a different aspect); judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf (sha256 a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd,
   real owed production input; this round''s unit differs from the previous round''s). Per-panel verdicts at the V43 pin (min_caption_px 9 normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE
   pages.json lettered panels of the pages files PDF-ASSEMBLE-U12-ravi-REG5 consumed (16 lettered, silent none excluded), expected_pages 5 from PDF-ASSEMBLE-U12-ravi-REG5/record.txt; same input both sides.
   Minted per Hadi 2026-12-17 12:35-12:42 mint-all order. Test output not accepted into production (accept_output false).'

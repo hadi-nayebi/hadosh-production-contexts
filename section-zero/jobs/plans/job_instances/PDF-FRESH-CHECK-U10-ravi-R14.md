@@ -145,10 +145,15 @@ chain_makers:
 - Execute-0410
 - Production-0436
 input_space: unit-10 whole-unit PDF 03c271a4fb3e (current V44 ASSEMBLE PDF-ASSEMBLE-U10-ravi-REG5)
-skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 minted_by: ravi
 input_sha: ba10a386fdefed212fff9ed3fa0c78cbbb9e7c2b
-critique: []
+critique:
+- pass: 1
+  by: ravi-main
+  at: '2026-12-17T18:08:22+00:00'
+  verdict: clean
+  note: 'pass 1 (minting side): mint_critique audit C1-C57 clean on PDF-FRESH-CHECK-U10-ravi-R14; inputs exist at pinned sha, current V44 PatrickHand PDF (pdffonts), same input as its other-side copy, objective names the round''s distinct unit/aspect, accept_output false'
+  side: ravi
 history:
 - 2026-12-17T18:03:03+00:00 PLANNED->PENDING minted
 ---

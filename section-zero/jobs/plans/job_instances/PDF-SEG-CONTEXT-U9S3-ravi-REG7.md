@@ -125,15 +125,25 @@ segment_index: 2
 prev_segment: S1
 git_root: .
 standards_ids: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43
-skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 minted_by: ravi
 hadi_verdict: false
 held_minutes: 0
 held_since: ''
 input_sha: 4fce4f3094c14edb103d26facd7b62b08bfd445b
-critique: []
+critique:
+- pass: 1
+  by: ravi-critiqueB-1310
+  at: '2026-12-17T18:11:10+00:00'
+  verdict: fixed
+  note: 'pass1 critique B: input PDF-SEGMENT-U9-ravi-R6 segments.json S3 same both sides, input_sha unchanged, aspect continuity carry-in from S2 distinct from prior REG rounds (U7S1/U10S1/U12S2/U12S4/U14S2); fixed C43+C54 in place, audit clean'
+  side: ravi
+  fixes:
+  - C43 maker_run stamped '' (string)
+  - C54 transcript_sha pinned sha256 of unit-09 TRANSCRIPT_LOCKED.md
 history:
 - 2026-12-17T18:03:55+00:00 PLANNED->PENDING minted
+maker_run: ''
+transcript_sha: 42e208e4dfe4cb3d7ae4aa3781bd279801fdae14d55d09937664f2fc4a7d07e1
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

@@ -221,7 +221,13 @@ hadi_verdict: false
 held_minutes: 0
 held_since: ''
 input_sha: 25517bf0ce51982145570075d3fbb57ed58725e4
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T18:16:50+00:00'
+  verdict: flagged
+  note: audit PENDING p0 C51 skill_path plans/job_types/_skills/PDF-LEGIBILITY.skill.md skill_sha None both CAL9 copies, not whole pin pair; 4/4 source pins match git hash-object both copies, same input, anchor sha256 3900601b matches STAMPS, v16 V43 minpx9, deps none; fix mint emit skill_path+skill_sha together before CLAIMABLE (A-379 class)
+  side: ravi
 history:
 - 2026-12-17T18:07:06+00:00 PLANNED->PENDING minted
 ---

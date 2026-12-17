@@ -145,10 +145,17 @@ chain_makers:
 - Execute-0426
 - TestB-0439
 input_space: unit-13 whole-unit PDF 6707cab0a8d9 (current V44 ASSEMBLE PDF-ASSEMBLE-U13-ravi-REG5)
-skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 minted_by: ravi
 input_sha: 9a6f1e90d63608befb90d5024fed6bb3883959f7
-critique: []
+critique:
+- pass: 1
+  by: ravi-main
+  at: '2026-12-17T18:07:30+00:00'
+  verdict: fixed
+  note: 'pass 1 (minting side): mint_critique audit C1-C57 clean on PDF-FRESH-CHECK-U13-ravi-R19; inputs exist at pinned sha, current V44 PatrickHand PDF (pdffonts), same input as its other-side copy, objective names the round''s distinct unit/aspect, accept_output false'
+  side: ravi
+  fixes:
+  - 'C51: dropped template-carried skill_path (no skill_sha); claim pins the skill pair (jobs.py D18)'
 history:
 - 2026-12-17T18:02:22+00:00 PLANNED->PENDING minted
 ---

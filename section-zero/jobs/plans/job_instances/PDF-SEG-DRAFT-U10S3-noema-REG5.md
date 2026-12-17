@@ -183,7 +183,7 @@ beat_ids:
 - B094
 - B094.3
 transcript: plans/context/units/unit-10/TRANSCRIPT_LOCKED.md
-transcript_sha: 42c28f334711b98ded90e4fd08584503609501c6
+transcript_sha: a22f723d4a9db7be87fd7c90cdf587869c92ae002e237ddbbbc73346f830793a
 context_pack: plans/job_instances/PDF-SEG-CONTEXT-U10S3-ravi-PROD/context_pack.md
 segments_file: plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json
 unit: unit-10
@@ -191,10 +191,15 @@ segment: S3
 brief_dir: plans/job_instances/PDF-SEG-DRAFT-U10S3-noema-REG5/briefs
 max_balloons: 5
 max_panels: 5
-skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 minted_by: ravi
 input_sha: d7d999856d1637ce534c04926108f916e57771b4
-critique: []
+critique:
+- pass: 1
+  by: ravi-critiqueB-1310
+  at: '2026-12-17T18:11:32+00:00'
+  verdict: flagged
+  note: 'pass1 critique B: input same both sides, skill pin consistent; C54 flags transcript_sha 42c28f33 (40-hex git blob) but this type''s own transcript deliverable check runs ''test $(git hash-object ...TRANSCRIPT_LOCKED.md) = <sha>'' and all prior DONE SEG-DRAFT REG rounds pin 40-hex; a 64-hex pin would break the check. Gate/type edge conflict (C54 watchdog1003 vs SEG-DRAFT v18 transcript check) - owner decision: C54 accept 40-hex git-blob for transcript, or SEG-DRAFT bump to sha256. Not fixed in place.'
+  side: ravi
 history:
 - 2026-12-17T18:04:12+00:00 PLANNED->PENDING minted
 ---

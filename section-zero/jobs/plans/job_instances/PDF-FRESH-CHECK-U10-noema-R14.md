@@ -146,7 +146,6 @@ chain_makers:
 - Execute-0410
 - Production-0436
 input_space: unit-10 whole-unit PDF 03c271a4fb3e (current V44 ASSEMBLE PDF-ASSEMBLE-U10-ravi-REG5)
-skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 minted_by: ravi
 input_sha: ba10a386fdefed212fff9ed3fa0c78cbbb9e7c2b
 critique:

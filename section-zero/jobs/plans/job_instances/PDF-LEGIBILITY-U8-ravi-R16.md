@@ -105,7 +105,7 @@ instance_id: PDF-LEGIBILITY-U8-ravi-R16
 type_version: 16
 lifecycle: PENDING
 held_on: ''
-objective: 'LEGIBILITY star-farm round R16 unit-08 at current type version, ravi side: judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf (sha256 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f,
+objective: 'LEGIBILITY star-farm round R16 unit-08 at current type version, ravi side: ASPECT cap-height floor: measure caption_px on the SMALLEST lettered panel of each page and report the min normalised value against the V43 floor 9 (typical 11), naming the panel (aspect focuses the reader; every type check still runs unchanged; Hadi 12:48 each round targets a different aspect); judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf (sha256 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f,
   real owed production input; this round''s unit differs from the previous round''s). Per-panel verdicts at the V43 pin (min_caption_px 9 normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE
   pages.json lettered panels of the pages files PDF-ASSEMBLE-U8-ravi-REG5 consumed (13 lettered, silent [''S6:P11'', ''S6:P14''] excluded), expected_pages 5 from PDF-ASSEMBLE-U8-ravi-REG5/record.txt; same
   input both sides. Minted per Hadi 2026-12-17 12:35-12:42 mint-all order. Test output not accepted into production (accept_output false).'

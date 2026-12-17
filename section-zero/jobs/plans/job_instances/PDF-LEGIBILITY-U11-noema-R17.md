@@ -105,7 +105,7 @@ instance_id: PDF-LEGIBILITY-U11-noema-R17
 type_version: 16
 lifecycle: PENDING
 held_on: ''
-objective: 'LEGIBILITY star-farm round R17 unit-11 at current type version, noema side: judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4/unit-11.pdf (sha256 4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f,
+objective: 'LEGIBILITY star-farm round R17 unit-11 at current type version, noema side: ASPECT contrast: judge lettering contrast where captions sit over or beside the darkest panel art, report the lowest-contrast caption per page (aspect focuses the reader; every type check still runs unchanged; Hadi 12:48 each round targets a different aspect); judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4/unit-11.pdf (sha256 4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f,
   real owed production input; this round''s unit differs from the previous round''s). Per-panel verdicts at the V43 pin (min_caption_px 9 normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE
   pages.json lettered panels of the pages files PDF-ASSEMBLE-U11-ravi-REG4 consumed (13 lettered, silent [''S1:P1''] excluded), expected_pages 5 from PDF-ASSEMBLE-U11-ravi-REG4/record.txt; same input both
   sides. Minted per Hadi 2026-12-17 12:35-12:42 mint-all order. Test output not accepted into production (accept_output false).'
