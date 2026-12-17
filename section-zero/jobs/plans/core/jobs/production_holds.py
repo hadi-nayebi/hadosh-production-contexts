@@ -18,7 +18,7 @@ every production instance refused (a broken hold file must never silently releas
 Readers: mint_followons.plan() (no new production of a held type), lane_wake.pick() (CLAIMABLE
 production of a held type not offered), jobs.mint() (ad-hoc production mints of a held type refused).
 Deviation C173 (Hadi 2026-12-16 12:53 + 13:54); agreed by Noema n-2210.
-Tests: `production_holds.py` (reader, 18 cases); `production_holds.py --selftest-mint [jobs.py]` (engine mint hook, 4 cases;
+Tests: `production_holds.py` (reader, 28 cases); `production_holds.py --selftest-mint [jobs.py]` (engine mint hook, 4 cases;
 FAILS on a jobs.py without the hook).
 """
 import os, json, re
@@ -28,12 +28,25 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 HOLDS = os.path.join(HERE, "..", "..", "job_types", "_plan_jobs", "production_holds.json")
 BROKEN = "__broken__"
 
+def _no_dup_keys(pairs):
+    out = {}
+    for k, v in pairs:
+        if k in out: raise ValueError(f"duplicate key {k!r}")
+        out[k] = v
+    return out
+
 def load(path=None):
     """{type: entry} of active holds; {BROKEN: why} if the file exists but cannot be read."""
-    p = path or os.environ.get("SZ_PRODUCTION_HOLDS") or HOLDS
-    if not os.path.exists(p): return {}
+    env = os.environ.get("SZ_PRODUCTION_HOLDS")
+    p = path or env or HOLDS
+    if not os.path.exists(p):
+        # An explicit env override naming a missing file is a broken pointer,
+        # not "no holds": it must never silently release every hold.
+        if path is None and env:
+            return {BROKEN: f"SZ_PRODUCTION_HOLDS={env} does not exist: production refused (fail closed)"}
+        return {}
     try:
-        doc = json.load(open(p))
+        doc = json.load(open(p), object_pairs_hook=_no_dup_keys)
         out = {}
         seen = set()
         for h in doc["holds"]:
@@ -41,16 +54,23 @@ def load(path=None):
             if not isinstance(t, str) or not t.strip() or t != t.strip():
                 return {BROKEN: f"{os.path.basename(p)} hold type {t!r} not an exact type id: "
                                 "production refused (fail closed)"}
-            if t in seen:
+            # Type ids bind case-insensitively: a lowercase "pdf-panel-image"
+            # hold entry must bind PDF-PANEL-IMAGE, not silently match nothing.
+            key = t.casefold()
+            if key in seen:
                 return {BROKEN: f"{os.path.basename(p)} duplicate hold for {t}: production refused (fail closed)"}
-            seen.add(t)
-            if h.get("status", "active") not in ("active", "released"):
+            seen.add(key)
+            status = h.get("status", "active")
+            status = status.strip().lower() if isinstance(status, str) else status
+            if status not in ("active", "released"):
                 return {BROKEN: f"{os.path.basename(p)} hold {t} status {h.get('status')!r} "
                                 "not active/released: production refused (fail closed)"}
-            if h.get("status", "active") != "released":
+            if status != "released":
                 out[t] = h
                 continue
             agreed = h.get("release_agreed_by") or []
+            if isinstance(agreed, list):
+                agreed = [a.strip().lower() if isinstance(a, str) else a for a in agreed]
             fresh = True
             if h.get("reheld_at"):
                 try:
@@ -72,15 +92,22 @@ def load(path=None):
         return {BROKEN: f"{os.path.basename(p)} unreadable ({type(e).__name__}): production refused (fail closed)"}
 
 def is_cal(iid):
-    # CAL is a token (-CAL, -CAL7, -CAL-...), not a substring: a production
-    # id containing -CALENDAR must not slip the hold as "calibration".
-    return bool(re.search(r"-CAL(?:\d|-|$)", str(iid or "")))
+    # CAL is the final token (-CAL, -CAL7, -CAL7-R redo), not a substring or a
+    # mid-id segment: -CALENDAR and -CAL-PROD must not slip the hold as
+    # "calibration" (live CAL ids all end -CAL<digits>[-R]).
+    return bool(re.search(r"-CAL\d*(?:-R)?$", str(iid or "")))
 
 def why_held(type_id, run_kind, iid, holds):
     """None if allowed, else the reason. Only production of a held type (non-CAL) is held."""
-    if str(run_kind or "test").strip().lower() != "production" or is_cal(iid): return None
+    rk = run_kind.strip().lower() if isinstance(run_kind, str) else ("" if run_kind is None else None)
+    # Absent/empty run_kind keeps the legacy test default; a present but
+    # unreadable kind ("prod", numeric) reads as production for hold
+    # purposes (fail closed), never a free pass past an active hold.
+    if rk in ("", "test") or is_cal(iid): return None
     if BROKEN in holds: return holds[BROKEN]
-    h = holds.get(type_id)
+    h = next((v for k, v in holds.items()
+              if isinstance(k, str) and isinstance(type_id, str)
+              and k.casefold() == type_id.strip().casefold()), None)
     if not h: return None
     return (f"production hold on {type_id}: {h.get('reason', '')} — released when {h.get('release_condition', '?')} "
             f"(agreed_by {h.get('agreed_by')}, noema_view {h.get('noema_view', '?')})")
@@ -124,7 +151,26 @@ def selftest():
     assert why_held("T", "production", "T-U6-ravi-CALENDAR-PROD", H); ok += 1          # 16 -CALENDAR is not calibration
     assert why_held("T", "Production", "T-PROD", H); ok += 1                           # 17 run_kind case cannot evade
     assert why_held("T", "production", "T-U2-ravi-CAL7", H) is None; ok += 1           # 18 -CAL7 still calibration
-    print(f"production_holds selftest PASS {ok}/18")
+    json.dump({"holds": [{"type": "t", "status": "active", "reason": "cal"}]}, open(p, "w"))
+    assert why_held("T", "production", "T-PROD", load(p)); ok += 1                     # 19 lowercase hold type still binds
+    open(p, "w").write('{"holds": [{"type": "T", "status": "active"}], "holds": []}')
+    assert "fail closed" in why_held("T", "production", "T-PROD", load(p)); ok += 1    # 20 duplicate top-level key refuses
+    open(p, "w").write('{"holds": [{"type": "T", "status": "active", "status": "released",'
+                       ' "release_agreed_by": ["ravi", "noema"], "release_condition": "x",'
+                       ' "release_evidence": "y"}]}')
+    assert "fail closed" in why_held("T", "production", "T-PROD", load(p)); ok += 1    # 21 duplicate entry key refuses
+    assert why_held("T", "prod", "T-PROD", H); ok += 1                                # 22 garbage run_kind fails closed
+    assert why_held("T", 7, "T-PROD", H); ok += 1                                     # 23 numeric run_kind fails closed
+    assert why_held("t", "production", "T-PROD", H); ok += 1                          # 24 caller type case still binds
+    assert why_held("T", "production", "T-U6-ravi-CAL-PROD", H); ok += 1              # 25 mid-id -CAL- is not calibration
+    assert why_held("T", "production", "T-U2-ravi-CAL7-R", H) is None; ok += 1        # 26 -CAL7-R redo still calibration
+    json.dump({"holds": [dict(rel, type="T", status=" Released ",
+                               release_agreed_by=["Ravi", "Noema"])]}, open(p, "w"))
+    assert load(p) == {}; ok += 1                                                      # 27 honest release binds case/pad
+    os.environ["SZ_PRODUCTION_HOLDS"] = os.path.join(d, "missing.json")
+    try: assert BROKEN in load(); ok += 1                                              # 28 env override to missing file refuses
+    finally: del os.environ["SZ_PRODUCTION_HOLDS"]
+    print(f"production_holds selftest PASS {ok}/28")
 
 def selftest_mint(jobs_py=None):
     """Planted: jobs.mint refuses held production, mints test/-CAL, mints after release (fails on an unhooked jobs.py)."""
@@ -173,5 +219,8 @@ def selftest_mint(jobs_py=None):
 
 if __name__ == "__main__":
     import sys
-    if len(sys.argv) > 1 and sys.argv[1] == "--selftest-mint": selftest_mint(sys.argv[2] if len(sys.argv) > 2 else None)
-    else: selftest()
+    if sys.argv[1:] == []: selftest()
+    elif sys.argv[1] == "--selftest-mint" and len(sys.argv) <= 3:
+        selftest_mint(sys.argv[2] if len(sys.argv) > 2 else None)
+    else:
+        print("usage: production_holds.py [--selftest-mint [jobs.py]]", file=sys.stderr); sys.exit(2)
