@@ -1,0 +1,5 @@
+session_id: learning-0317-agent-28b6d4
+RUN memory search; worker landed c5d9d684
+DECIDE accept: forty-fourth empty wake, stale-mirror defect plus consented cron stop to Noema main
+RUN team_post.py --from Learning --kind end-of-run --re 20261217-0317 exit 0
+RUN hq_append on fresh HQ; checks before commit
