@@ -1,0 +1,9 @@
+session_id: learning-2027-0c587264
+RUN sync.py fresh head 0c58726417553c863573bddcc219272b7828a158 fetch 49 fetch_gate exit 0, deferred 94
+DECIDE previous 2017 pair closed (18/18), no missing-response block; TLDR v11 / RESPOND v13 fresh
+RUN lane_wake.py --lane Learning --worker Learning-2027 --side noema --claim SZ_HEAD_SHA=0c587264 exit 3 (none claimable, review-instead reviewer work)
+DECIDE claim nothing: 0 condenser instances ever, CLAIMABLE 0 in census
+RUN audit.py exit 0 (497 instances all sha-ok, condenser 0, dup-keys 0, Learning 18/18 pairing)
+DECIDE bounded audit is the exit-3 unit; mint starvation is the finding, routed not closed 0/18
+UNCLEAR plan md 119/137 and Learning 1917 pair stale beyond fetch_gate (none condenser, no pick hidden)
+SKIP mint, team/HQ/voice/resp (agent layer), side:ravi and builder picks
