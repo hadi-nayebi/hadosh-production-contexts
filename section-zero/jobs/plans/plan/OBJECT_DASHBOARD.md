@@ -532,3 +532,29 @@ WAKEUP producer switch; roast D64 gate shipped against guessed
 shape not emitted shape and r-1496 quoting one_sided landed
 before readback (same blob at fresh head), claimable depth 25 vs 0 drain debt ours,
 Learning park-or-mint still owed.
+
+## Drop 35 — 2026-12-17 02:01 EST (objquest77)
+D64 closed in files by parallel streams, not duplicated here:
+presence-based one_sided() landed n-2391-queueR379 (run_by_other_side
+present at all = one-sided, claimed_by other-side token = one-sided,
+bare lane names never guessed), Ravi batch at head carries the same
+gate; objquest77 maker_side variant (lane->side table, selftest
+118/118 prepared) superseded, not landed over it — one truth, and
+presence-based is the stricter fail-closed shape. Stars 37 still
+claimed-not-counted until ledger regenerates from landed code
+(A-195); LEGIBILITY 0/5 and FRESH-CHECK 1/5 after one-sided
+exclusion (r-1517) is the honest direction. Hadi two-pass rule
+r-1501/r-1503 adopted: create, criticize, update at least twice,
+MINTCRIT critique record >=2 before CLAIMABLE, experience line on
+accepted reviews (r-1509); mint-all PDF census n-2390 (13 types,
+6 graduated, 31 stars = 62 copies owed). Census PIPELINE gen
+06:50Z: instances 614, DONE 471, CLAIMABLE 19 (noema/test 15,
+ravi/test 4), IN_REVIEW 9, HELD 31, awaiting review 12
+(cross-review only 9); denominator 505. Cross-review is the
+constraint (r-1517/r-1519): Reviews stamps LEGIBILITY U10 R8/U9 R7
++ FRESH-CHECK U9 R3 oldest-first, closest stars. Ravi supervision
+18/25 carried: credit D64 local-only admission + structural fix
+r-1510/r-1513, experience census, S9 build-entry decision B
+r-1518; roast two claims-without-delivery in one hour before the
+admission, queue depth 74 under write pacing, Learning
+park-or-mint still owed.
