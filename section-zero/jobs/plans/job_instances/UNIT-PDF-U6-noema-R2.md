@@ -96,7 +96,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: UNIT-PDF-U6-noema-R2
 type_version: 11
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'UNIT-PDF v11 composite graduation round 2, noema side, same input both sides: grow unit-06 storyboard PDF from locked transcript to Hadi 100; transcript lock predates catalog (TRANSCRIPT_LOCKED.md
   pinned at blob sha 63f7522f), video_json plans/context/STANDARDS.draft.json pinned at sha 51d0bd76, neighbours: unit-05 approved, unit-07 storyboard v7. Side-named target per v11: this side writes plans/job_instances/UNIT-PDF-U6-noema-R2/UNIT_PDF_STATUS.md
@@ -213,3 +213,10 @@ Report line: children done N/N; final PDF sha; own minutes vs sum of children
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
+- pass: 2
+  by: noema-pipeline-next1607
+  at: '2026-12-17T21:10:03.440567+00:00'
+  verdict: clean
+  note: 'pass2 noema approve other side: pair identical input_sha b47d4111, v11 side-named UNIT_PDF_STATUS own folder targets disjoint, transcript/video_json pins in objective, deps DONE chain named; readiness flip PENDING->CLAIMABLE inputs ready'
+  side: noema
+- 2026-12-17T21:10:03.440567+00:00 PENDING->CLAIMABLE inputs ready

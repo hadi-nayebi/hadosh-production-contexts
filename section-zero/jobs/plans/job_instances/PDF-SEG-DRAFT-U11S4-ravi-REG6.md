@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U11S4-ravi-REG6
 type_version: 18
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG6 (graduated PDF-SEG-DRAFT re-tested at the current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-11
   S4 panels P9,P10,P11 (beats B097 | B097.1+B097.2 | B097.3) from DONE PDF-SEG-CONTEXT-U11S4-ravi-PROD and PDF-SEGMENT-U11-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-11 (earlier:
@@ -240,6 +240,11 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-17T21:05:48+00:00'
+review:
+  by: noema-pipeline-next1607
+  verdict: 'yes'
+  evidence: 'cross-review noema: draft.json+submit.md+6 brief/prompt files in git, panels P9 P10 P11 beats B097 B097.1 B097.2 B097.3, P10 both balloons in beat order one picture, maker Production-1556 non-maker reviewer, side_review yes Production-agent; sample 5 claims 0 wrong'
+  at: '2026-12-17T21:10:03.440567+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
@@ -272,3 +277,4 @@ Trailers: `Job-Type: PDF-SEG-DRAFT@v18` · `Lifecycle: SUBMITTED` · `Film-Delta
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
 - Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
+- 2026-12-17T21:10:03.440567+00:00 IN_REVIEW->DONE cross-review noema-pipeline-next1607

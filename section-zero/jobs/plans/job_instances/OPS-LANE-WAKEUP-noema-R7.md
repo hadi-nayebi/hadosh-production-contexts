@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R7
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R7 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of Execute runs as this test instance; report judged against git. Aspect this round: first clean WAKEUP round after
   the BADYAML batch (open R3/R5/R6 copies unparseable, deleted W1DEL-1557a under Hadi 14:52 batch-flaw rule); minted from the type file so front matter round-trips through jobs.read, never cloned from a
@@ -186,3 +186,10 @@ Report line: the wakeup report file itself, delivered to the side chat
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+- pass: 2
+  by: noema-pipeline-next1607
+  at: '2026-12-17T21:10:03.440567+00:00'
+  verdict: clean
+  note: 'pass2 noema approve other side: pair identical input_sha 807ed372, clean R7 remint from type v15, deliverable TEST-OPS-LANE-WAKEUP-noema-R7 own lane Execute targets disjoint; readiness flip PENDING->CLAIMABLE inputs ready'
+  side: noema
+- 2026-12-17T21:10:03.440567+00:00 PENDING->CLAIMABLE inputs ready

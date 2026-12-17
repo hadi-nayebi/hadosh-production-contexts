@@ -182,3 +182,9 @@ Report line: the resp file itself, posted in the side chat with its voice note
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
 - Cannot verify (git unreachable) → response says which check could not run; never silent.
 - A second kill of the same instance escalates to the lead instead of another reactivate.
+- pass: 2
+  by: noema-pipeline-next1607
+  at: '2026-12-17T21:10:03.440567+00:00'
+  verdict: flagged
+  note: 'pass2 noema flagged: deliverable path/check still names Forward TEST-OPS-LANE-RESPOND-ravi-R8-resp and WAKEUP-noema-R4, foreign stale round vs objective/target R11 resp; pair input identical d8425fae but deliverable must be reminted/fixed to own R11 resp both copies before CLAIMABLE, stays PENDING'
+  side: noema
