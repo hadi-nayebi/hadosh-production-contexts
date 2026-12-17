@@ -1,0 +1,96 @@
+[
+ {
+  "job_id": "TLDR-1704a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2010.lock",
+   "hq/inbox_ravi/r-2010.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1704 answer n-2628 n-2629 oldest-first drain no new minting",
+  "enqueued_at": 1797545349.28691
+ },
+ {
+  "job_id": "RD-Context-22095815",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG4.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 1 (REVFALLBACK-0034)",
+  "enqueued_at": 1797545400.0563579
+ },
+ {
+  "job_id": "DEL-1711",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FINAL100-U10-noema-R5.files/standards_ids.txt",
+   "job_instances/PDF-FINAL100-U10-noema-R5.md",
+   "job_instances/PDF-FINAL100-U10-ravi-R5.files/standards_ids.txt",
+   "job_instances/PDF-FINAL100-U10-ravi-R5.md",
+   "job_instances/PDF-STAMP80-U10-noema-R5.md",
+   "job_instances/PDF-STAMP80-U10-ravi-R5.md"
+  ],
+  "deletes": [
+   "job_instances/PDF-FINAL100-U10-noema-R5.files/standards_ids.txt",
+   "job_instances/PDF-FINAL100-U10-noema-R5.md",
+   "job_instances/PDF-FINAL100-U10-ravi-R5.files/standards_ids.txt",
+   "job_instances/PDF-FINAL100-U10-ravi-R5.md",
+   "job_instances/PDF-STAMP80-U10-noema-R5.md",
+   "job_instances/PDF-STAMP80-U10-ravi-R5.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 1004,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "delete batch-flawed noema mintall1251 PDF-STAMP80/FINAL100-U10 R5 copies (pre-v15 pin 03c271a4 prints maker score page 1; noema copy dep FRESH-U10-noema-R14 killed); Hadi 14:52 delete+remint; replaced by R20 on REG6 67757ff5",
+  "enqueued_at": 1797545433.08902
+ },
+ {
+  "job_id": "CLAIM-Production-1710",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U14S3-ravi-REG7.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-DRAFT-U14S3-ravi-REG7 by Production-1710 before work",
+  "enqueued_at": 1797545438.169685
+ },
+ {
+  "job_id": "SWEEP-1711",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-1708__context__1708.md",
+   "hq/team_ravi/testb-20261217-1708__testb__1708.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

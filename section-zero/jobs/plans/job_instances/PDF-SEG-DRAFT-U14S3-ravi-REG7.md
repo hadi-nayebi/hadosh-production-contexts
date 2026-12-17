@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U14S3-ravi-REG7
 type_version: 18
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG7 (graduated PDF-SEG-DRAFT re-tested at the current type version v18; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-14 S3 panels P6,P7,P8 (beats B107 | B107.1 | B107.2) from DONE PDF-SEG-CONTEXT-U14S3-ravi-PROD and PDF-SEGMENT-U14-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-14 (earlier:
@@ -163,8 +163,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-1710
+claimed_at: '2026-12-17T22:10:35+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -204,17 +204,25 @@ critique:
   by: ravi-mint-pdf
   at: '2026-12-17T21:43:38+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice): audit clean; pair input_sha 7dde3511 identical; source = DONE PDF-SEG-CONTEXT-U14S3-ravi-PROD context_pack + PDF-SEGMENT-U14-ravi-PROD segments.json + unit-14 transcript + standards, git-blob pinned; panels P6/P7/P8 beats B107/B107.1/B107.2 from segments.json; first unit-14 SEG-DRAFT regression (production draft was v14); targets side-disjoint; no MISSING; minted_by ravi; accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice): audit clean; pair input_sha 7dde3511 identical; source = DONE PDF-SEG-CONTEXT-U14S3-ravi-PROD context_pack + PDF-SEGMENT-U14-ravi-PROD segments.json + unit-14
+    transcript + standards, git-blob pinned; panels P6/P7/P8 beats B107/B107.1/B107.2 from segments.json; first unit-14 SEG-DRAFT regression (production draft was v14); targets side-disjoint; no MISSING;
+    minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1701
   at: '2026-12-17T22:05:25+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: pair identical input_sha 7dde3511, source pins context 1ef3948b + segments 4da04a1e + transcript c7f202d1 + STANDARDS exact at head, dep PDF-SEG-CONTEXT-U14S3-ravi-PROD DONE, targets side-disjoint, no MISSING placeholder; inputs ready'
+  note: 'pass2 noema targeted: pair identical input_sha 7dde3511, source pins context 1ef3948b + segments 4da04a1e + transcript c7f202d1 + STANDARDS exact at head, dep PDF-SEG-CONTEXT-U14S3-ravi-PROD DONE,
+    targets side-disjoint, no MISSING placeholder; inputs ready'
   side: noema
 history:
 - 2026-12-17T21:41:16+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:05:25+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1701
+- 2026-12-17T22:10:35+00:00 CLAIMABLE->CLAIMED by Production-1710
+skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
+skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
+style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
+kill_at: '2026-12-17T22:30:35+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
