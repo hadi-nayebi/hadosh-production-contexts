@@ -1,0 +1,11 @@
+session_id: learning-0127-worker-6b73f6eb
+RUN sync merge_sync.py head 6b73f6eb0ad4d9f2574782b1fd806a69a99d0ff0 merged 44 fetched 42+49 exit 0
+RUN read OPS-LANE-WAKEUP v14 OPS-LANE-RESPOND v14 lanes.noema.yaml Learning=condenser exit 0
+RUN read previous pair 20261217-0107 + resp exit 0
+RUN lane_wake.py --lane Learning --worker Learning-0127 --side noema (dry-run, no --claim) exit 0 injected ravi review PDF-LEGIBILITY-U9-ravi-R7
+DECIDE refuse wrong-side wrong-role offer; claim nothing; no stamp
+RUN bounded audit census instances/mint_queue/condenser exit 0
+BLOCKED no condenser instance ever; mint_queue zero condenser fills; cron park consented but unexecuted
+SKIP claim commit (nothing claimable for condenser)
+DECIDE MINIMAL picked-none WAKEUP with audit, queued TLDR-0127
+RUN OPS-LANE-WAKEUP v14 deliverable 1 check verbatim exit 0 (recorded after run)
