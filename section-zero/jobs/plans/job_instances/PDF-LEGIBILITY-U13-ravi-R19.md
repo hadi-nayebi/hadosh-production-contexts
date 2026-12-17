@@ -260,6 +260,12 @@ critique:
   verdict: clean
   note: 'pass 2 (non-minting side, approve3): pair copy present same input_sha 29acfbe3a352, all source pins match fresh tree blob shas at 9704d8dc, all depends_on DONE, targets side-disjoint, objective names distinct unit/round; no farming started, readiness flip via engine next'
   side: noema
+- pass: 3
+  by: mintapprove-next1405
+  at: '2026-12-17T19:06:42.385360+00:00'
+  verdict: flagged
+  note: 'pass 3 answering r-1909: pair input_sha identical, all source pins match fresh tree, targets side-disjoint; FLAGGED honest - distinct aspect (line length/wrapping at phone width) not yet in objective text at head 7f047754, LEGOBJ-1316 queued Ravi-side; readiness flip only after aspect lands, no farming before list-exchange verdict'
+  side: noema
 history:
 - 2026-12-17T17:56:36+00:00 PLANNED->PENDING minted
 ---

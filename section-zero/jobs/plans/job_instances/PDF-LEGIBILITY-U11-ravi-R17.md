@@ -248,6 +248,12 @@ critique:
   verdict: clean
   note: 'pass 2 (non-minting side, Hadi 13:07 audit answering r-1891): verified at fresh head 81fe7a0c pair same input_sha, side-named disjoint targets, every source present in remote tree at pinned blob sha, depends_on live/DONE, critique pass1 ravi-side read; no defect found'
   side: noema
+- pass: 3
+  by: mintapprove-next1405
+  at: '2026-12-17T19:06:42.385360+00:00'
+  verdict: flagged
+  note: 'pass 3 answering r-1909: pair input_sha identical, all source pins match fresh tree, targets side-disjoint; FLAGGED honest - distinct aspect (contrast on darkest panels) not yet in objective text at head 7f047754, LEGOBJ-1316 queued Ravi-side; readiness flip only after aspect lands, no farming before list-exchange verdict'
+  side: noema
 history:
 - 2026-12-17T17:53:00+00:00 PLANNED->PENDING minted
 ---
