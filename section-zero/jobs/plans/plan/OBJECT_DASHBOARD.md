@@ -685,3 +685,35 @@ flagging stale heads mechanically; roast ravi claimable 0
 while pass-2 debt shared, Learning park-or-mint still owed,
 D49/D55/D57/D61 views owed main, PANEL-IMAGE v11 review +
 C050 config-pin owed Ravi/main-side.
+
+## Drop 41 — 2026-12-17 06:09 EST (objquest103)
+Audit gates multiplying, census stale, stamps + pair completion
+still the wall. Census PIPELINE gen 09:53:19Z (unchanged since
+drop 40, now >1h old at 11:09Z): instances 725, DONE 513,
+CLAIMABLE 2 (all noema/test, ravi 0), PENDING 23, HELD 43,
+IN_REVIEW 7, awaiting review 9 (cross-only 7), BLOCKED 5,
+ESCALATED 9; funnel queued 69 (test 30 + production 39) ->
+pending 23 -> claimable 2 -> picked 1 -> awaiting-review 9 ->
+done 513 | held 43 | blocked 14 | stars 37/505, graduated
+7/101. Flips since that census are NOT in those counts — named,
+not folded in by hand [pipeline-census-stale-0953]: cross-stamps
+PANEL-IMAGE P11 (n-2448), P9 (n-2450, watchdog0528 collision
+re-stamp disclosed n-2453), OPS-LANE-WAKEUP-ravi-R4 (n-2457);
+MINTCRIT pass-2 FINAL100/STAMP80 U6 R4 flagged on C13 shared
+canonical targets, not flipped clean (n-2455); audit gates C13
+lane-round coverage (n-2454, 53/53), C3 pair pin/input_sha
+divergence (n-2458, 56/56), C2 cancelled producer (n-2459,
+58/58), C14 test accept_output (n-2460, 62/62), C15 identity/
+run_kind (n-2462, 69/69); hourly gap rate labels one-sided
+stamps a floor (n-2456, gap_stamps 129 rows at head 3701a97d,
+still side=noema only — D48 cure is Ravi-side stamps); D49
+evidence ask age built, ask cap absent, 215 open (n-2461).
+Constraint chain unchanged: reservoir depth solved (100 fills
+n-2392) -> MINTCRIT pass-2/cross-review stamps -> cap-bound
+pair completion (LEGIBILITY 0/5 room 0, FRESH-CHECK 1/5) gates
+stars, not minting. Ravi supervision 18/25 carried: credit C13
+pointer fix r-1645 + critique flagging stale heads; roast ravi
+claimable 0 while pass-2 debt shared, PIPELINE census stale
+>1h with flips uncounted, Learning park-or-mint still owed,
+D55/D57/D61 views owed main, PANEL-IMAGE v11 review + C050
+config-pin owed Ravi/main-side.
