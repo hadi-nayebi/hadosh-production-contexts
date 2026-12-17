@@ -1,0 +1,11 @@
+session_id: fwd0333-8f92f079f5004f8f9221b203e54fb676
+RUN sync.py diff-first fetch 49/439 wanted, fetch_gate exit 0, head fbb42c212569811ffcef35aba5fdba432a2e7098
+RUN targeted fetch 2 blobs (R6-R instance, OPS-LANE-WAKEUP@v15) exit 0
+RUN read OPS-LANE-TLDR v12, OPS-LANE-RESPOND v15, OPS-LANE-WAKEUP v15, lanes.noema.yaml Forward builder max_claimed 1
+RUN read previous WAKEUP 20261217-0330 (resp pending, one wake old) + 20261217-0324-resp accept
+DECIDE own claim R6-R CLAIMED past kill_at 2026-12-17T07:41:46+00:00 blocks pick (finish-own-first, max_claimed 1); run picker --top 5 without --claim first
+RUN lane_wake.py --lane Forward --worker Forward-0333 --side noema --top 5 exit 0: killed now R6-R, running own none, resp-debt escalation debt=11
+RUN diff R6-R vs head blob: engine fields only (lifecycle KILLED, history line, killed_count 1) exit 0
+DECIDE land KILLED instance + WAKEUP + session log in one batch; pick nothing new until kill at head and instances sha-fresh (519/714)
+BLOCKED new claim this wake: 195 job_instances stale deferred under fetch_gate; picker candidates not claim-trusted
+SKIP minting (lane never mints), side:ravi, resp writing (agent layer), voice note (agent layer)
