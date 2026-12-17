@@ -1,0 +1,33 @@
+{
+ "ref": [
+  "0204041cd",
+  "2026-12-17T22:53:08+00:00"
+ ],
+ "since": "2026-12-17T17:48:00+00:00",
+ "sides": {
+  "ravi": {
+   "minted": 99,
+   "approved": 44,
+   "done": 35,
+   "duplicates": 10,
+   "held": 33,
+   "submitted": 11,
+   "pending": 20
+  },
+  "noema": {
+   "minted": 94,
+   "approved": 49,
+   "claimable": 41,
+   "done": 2,
+   "held": 29,
+   "running": 3,
+   "pending": 19,
+   "duplicates": 10
+  }
+ },
+ "pairs": 92,
+ "one_sided": 9,
+ "stars": 38,
+ "graduated": 7,
+ "ledger_age": "39m"
+}

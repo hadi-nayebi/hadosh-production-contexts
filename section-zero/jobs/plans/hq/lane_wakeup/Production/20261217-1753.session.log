@@ -1,0 +1,22 @@
+session_id: prod-worker-20261217-1753-232395
+17:53:46 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev wake 1747 paired
+17:53:46 step 1 EXIT 0 prev paired, fetch exit 0
+17:53:52 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1753 --side ravi --run-kind production --claim
+17:53:58 step 2 EXIT 5 kill-scan undecided PDF-LEGIBILITY-U4-noema-CAL9: side=noema scanner side=ravi past kill_at 2026-12-17T22:38:12+00:00 — owner side kills its own (r-1294) kill-scan undecided PDF-LEGIBILITY-U5-noema-
+17:54:07 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+17:54:07 step 3 EXIT 0 done
+17:54:07 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+17:54:07 step 3 EXIT 0 done
+17:54:07 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+17:54:07 step 3 EXIT 0 done
+17:54:07 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U4S1P2-noema-CAL
+17:54:07 step 3 EXIT 0 done
+17:54:18 step 4 RUN read critique instance + ravi pair front matter, check inputs exist
+17:54:18 step 4 EXIT 0 instance read
+17:54:47 step 5 RUN jobs.py critique PDF-PANEL-IMAGE-U4S1P2-noema-CAL pass1 flagged + PIPELINE allocation lens
+17:54:50 step 5 EXIT 0 critique recorded
+17:55:10 step 6 RUN asks.py add MINT stale CAL critique
+17:55:10 step 6 EXIT 0 ask added
+17:55:45 step 7 RUN write TLDR 20261217-1753.md + jobcommit TLDR-P1753
+17:55:45 DECIDE critique flagged, production caught up (0 queued production in PIPELINE), capacity to graduation support
+17:55:45 step 7 EXIT 0 TLDR written
