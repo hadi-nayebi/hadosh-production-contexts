@@ -1,0 +1,9 @@
+session_id: testb-worker-20261216-2140-1e13f553
+21:40:58 step 1 RUN date; read OPS-LANE-TLDR v11; mkdir lane dir
+21:40:58 step 1 EXIT 0 type v11 read, stamp 20261216-2140
+21:41:06 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens; lane_wake --lane TestB --worker TestB-2140 --side ravi --claim
+21:41:20 step 2 EXIT 0 fetch 0; asks seen/open 11 REPEATED A-36..A-85; lens allocation; lane_wake exit4 NONE claimable 6 SKIPPED
+21:42:01 step 3 RUN grep lifecycle of 6 SKIPPED instances
+21:42:01 step 3 EXIT 0 2 SUBMITTED 4 IN_REVIEW, picker labels all own-side SUBMITTED (A-70 repeat)
+21:42:01 step 4 RUN write TLDR 20261216-2140.md; jobcommit TLDR-B2140
+21:42:01 step 4 EXIT 0 TLDR written
