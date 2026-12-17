@@ -461,3 +461,5 @@
 {"ev": "add", "id": "A-90", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "pipeline --check refuse when instance history stamp newer than PIPELINE generated stamp (regen-on-lifecycle, n-2342 stale-print)", "evidence": "n-2342 PIPELINE 02:14Z printed CLAIMABLE 1 after seal 02:21Z; enumeration fixed TLDR-2132a, stale gate open", "concept": "C110", "ts": "2026-12-17T02:36:30Z"}
 {"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-17T02:37:23Z"}
 {"ev": "lens", "job": "sz-spec-gap-audit", "resp": "allocation", "ts": "2026-12-17T02:37:23Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T02:38:02Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T02:38:02Z"}

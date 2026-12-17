@@ -1,0 +1,23 @@
+session_id: testb-20261216-2135-e51e1bc9
+21:35:42 step 1 RUN date; mkdir -p plans/hq/lane_tldr/TestB; ls plans/hq/lane_tldr/TestB | tail -20
+21:35:42 step 1 EXIT 0 stamp 20261216-2135, previous 2133 pair present
+21:35:50 step 2 RUN cat plans/hq/lane_tldr/TestB/20261216-2133.md; head -40 20261216-2133.session.log; cat plans/job_types/ops/OPS-LANE-TLDR.md
+21:35:50 step 2 EXIT 0 OPS-LANE-TLDR v11 read; previous picked none exit4
+21:36:01 step 3 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs; head -20 plans/hq/lane_tldr/TestB/20261216-2133-resp.md
+21:36:03 step 3 EXIT 0 fetch, resp head exit 0
+21:36:10 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+21:36:10 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+21:36:10 step 6 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+21:36:17 step 4 EXIT 0 seen
+21:36:17 step 5 EXIT 0 11 open asks all REPEATED
+21:36:17 step 6 EXIT 0 lens growth
+21:36:17 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2135 --side ravi --claim
+21:36:37 step 7 EXIT 4
+21:36:49 step 8 RUN grep -H -m1 ^lifecycle: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.md plans/job_instances/ASSET-ADOPT-U6T-ravi-R5.md plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R3.md plans/job_instances/ASSET-ADOPT-U7T-ravi-R8.md plans/job_instances/PDF-PANEL-IMAGE-u5p7-P4-ravi-R2.md plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R4.md; date
+21:36:49 step 8 EXIT 0
+21:37:04 step 9 RUN write plans/hq/lane_tldr/TestB/20261216-2135.md
+21:37:04 step 9 EXIT 0 TLDR written
+21:37:13 step 10 RUN TLDR shape check python3 regex bound lines; git status --porcelain plans/hq/asks.jsonl
+21:37:13 step 10 EXIT 0
+21:37:20 step 11 RUN python3 plans/context/jobcommit.py TLDR-B2135 "TestB 2135 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-2135.md plans/hq/lane_tldr/TestB/20261216-2135.session.log plans/hq/asks.jsonl --author ravi
+21:37:20 step 11 EXIT 0
