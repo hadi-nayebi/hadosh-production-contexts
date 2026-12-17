@@ -1,0 +1,21 @@
+session_id: sz-testb-20261216-2202-worker-19371-1797476582
+22:03:02 step 1 RUN git fetch origin muse/sz-jobs; read OPS-LANE-TLDR.md head; asks seen/open/lens; check 2200 resp
+22:03:11 step 1 EXIT 0 fetch ok, OPS-LANE-TLDR v11 read, 2200 resp present, asks seen ok
+22:03:11 step 2 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr; asks.py lens --job sz-testb-lane-tldr --next
+22:03:18 step 2 EXIT 0 11 open asks all REPEATED, lens truth
+22:03:18 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2202 --side ravi --claim
+22:03:58 step 3 EXIT 0 REVIEW fallback ASSET-ADOPT-U8T-noema-R7, 9 SKIPPED (1 noema, 8 ravi own-side)
+22:03:58 DECIDE cross-review evidence only, worker never stamps; verdict for agent action 2
+22:03:58 step 4 RUN read instance ASSET-ADOPT-U8T-noema-R7.md + submit report + ASSET-ADOPT type deliverables
+22:04:08 step 4 EXIT 2 instance+submit read (SUBMITTED, maker Forward-2154, own 3.9m); ls .files absent exit2, submit is inbox_noema note per deliverable
+22:04:08 step 5 RUN extract 3 deliverable checks from instance fm and run each verbatim
+22:04:30 step 5 EXIT 0 registry_entry exit0, diff_scope exit2 usage (BEFORE_DIR unset, A-85 repeat), hq_note exit0
+22:04:30 step 6 RUN reconstruct before (entry removed) + jobs.py check diff_scope; recompute sha256 PDF/REF, bytes, pages; entry + partner ravi-R7 entry compare; REF.md head
+22:04:43 step 6 EXIT 0 diff_scope reconstructed CHECK PASS exit0 (7->8 entries), sha PDF 94ccdef7..181a REF eb86e166..3c3 match, pages10 bytes6029425, partner identical except prior_use wording
+22:04:43 step 7 RUN canonical registry grep ADOPT-U8; lifecycles of 8 ravi SKIPPED
+22:05:16 step 7 EXIT 0 canonical registry 0 matches; 6/8 ravi SKIPPED are IN_REVIEW labelled SUBMITTED (A-70 repeat)
+22:05:16 DECIDE cross-review verdict YES for agent stamp: 3/3 checks (diff_scope reconstructed-before), shas/pages/bytes match, 5 sampled claims 0 wrong, partner identical except prior_use wording; worker does not stamp; no new ask (A-37/A-85 already cover)
+22:05:16 step 8 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-2202.md
+22:05:17 step 8 EXIT 0 TLDR written
+22:05:17 step 9 RUN python3 plans/context/jobcommit.py TLDR-B2202 --files TLDR session-log --author ravi
+22:05:32 step 9 EXIT 0 QUEUED TLDR-B2202 catalog/done rowless, 2 files, depth 2

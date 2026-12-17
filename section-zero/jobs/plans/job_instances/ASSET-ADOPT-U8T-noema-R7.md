@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U8T-noema-R7
 type_version: 7
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-ADOPT v7 test round R7 (noema): adopt unit-08 storyboard PDF plans/context/units/unit-08/unit-08-storyboard-v2.pdf into per-side test registry plans/context/assets/registry-test-noema.json
   as ADOPT-U8-STORYBOARD-V2-PDF; evidence plans/context/units/unit-08/REF.md cites asset_path in full (A-52 fix, PDF in git); new input after U7 R6; same input/version both sides; test entries never merge
@@ -156,9 +156,28 @@ history:
 - 2026-12-17T02:56:12+00:00 CLAIMABLE->CLAIMED by Forward-2154
 - 2026-12-17T03:00:03+00:00 CLAIMED->RUNNING
 - 2026-12-17T03:00:03+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-noema.json
+- 2026-12-17T03:05:37+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-17T03:05:38+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T03:06:12+00:00'
 claimed_head: 2bb7eb5b4a384331738f313b86575675fc58a66b
 seal_output: plans/context/assets/registry-test-noema.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: 'Context 2202 cross-review: registry_entry and hq_note checks exit 0 rerun, sha256 asset and evidence recomputed matching entry, pages 10 bytes 6029425 matching, entry once, canonical registry
+    0 copies, 5/5 sampled claims true, partner entry identical on bound fields; diff_scope unrerunnable at review A-53'
+  at: '2026-12-17T03:05:37+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T03:05:37+00:00'
+reviewed_at: '2026-12-17T03:05:38+00:00'
+review_wait_minutes: 5.6
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: 'Context 2202 cross-review evidence supports yes: checks 0 and 2 exit 0, shas/pages/bytes recomputed matching, 0/5 sampled claims wrong, partner identical bound fields'
+  at: '2026-12-17T03:05:38+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

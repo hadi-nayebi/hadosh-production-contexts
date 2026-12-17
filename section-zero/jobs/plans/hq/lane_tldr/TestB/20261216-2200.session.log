@@ -1,0 +1,11 @@
+session_id: sz-testb-20261216-2200-worker-17552-1797476438
+22:00:49 step 1 RUN git fetch + read prev TLDR 2157 + asks seen/open/lens
+22:00:52 step 1 EXIT 0 fetch done, prev 2157 unanswered one wake, asks/lens read
+22:00:59 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2200 --side ravi --claim
+22:01:22 step 2 EXIT 4 NONE claimable, 9 SKIPPED (1 noema, 8 ravi own-side)
+22:01:22 step 3 RUN grep lifecycle of 8 ravi SKIPPED + tail 2157 TLDR ask format
+22:01:22 step 3 EXIT 0 lifecycles read
+22:01:53 step 4 RUN write TLDR 20261216-2200.md (picked none, MINIMAL)
+22:01:53 DECIDE picked none exit4 -> MINIMAL, no new ask (A-37 already covers, never reword repeated), reprint open asks
+22:01:53 step 4 EXIT 0 TLDR written
+22:02:04 step 5 RUN python3 plans/context/jobcommit.py TLDR-B2200 --files TLDR session-log asks.jsonl --author ravi

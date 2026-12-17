@@ -1,0 +1,19 @@
+session_id: prod2159-55eaf7874cd2
+21:59:33 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+21:59:36 step 1 EXIT 0 git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+21:59:36 step 2 RUN head -n 30 plans/hq/lane_tldr/Production/20261216-2156.md
+21:59:36 step 2 EXIT 0 head -n 30 plans/hq/lane_tldr/Production/20261216-2156.md
+21:59:36 step 3 RUN head -n 30 plans/hq/lane_tldr/Production/20261216-2156-resp.md
+21:59:36 step 3 EXIT 0 head -n 30 plans/hq/lane_tldr/Production/20261216-2156-resp.md
+21:59:42 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+21:59:42 step 4 EXIT 0 seen 
+21:59:42 step 5 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+21:59:42 step 5 EXIT 0 🔴 REPEATED A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Production 1913 ASSET-ADOPT-U7T-ravi-R6 BLOCKED:
+21:59:42 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2159 --side ravi --run-kind production --claim
+21:59:56 step 6 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED ASSET-ADOPT-U8T-noema-R7: side noema != ravi NONE claimable. Every candidate w
+22:00:06 step 7 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+22:00:06 step 7 EXIT 0 truth 
+22:00:06 step 8 RUN grep -E generated|PRODUCTION|graduated|production DONE|production open|claimable|TESTING|ASSET-ADOPT|PDF-FRESH|PDF-LEGIBILITY|claimable-ahead plans/plan/PIPELINE.md
+22:00:06 step 8 EXIT 0 # PIPELINE — testing / graduated / next (generated 2026-12-17T02:55:20Z by core/jobs/pipeline.py; do not hand-edit) TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-ADOPT, PDF-FRESH-CHECK, P
+22:00:35 DECIDE picked none exit4, caught up per PIPELINE 02:55:20Z 0 production open, no new MINT ask (Hadi 19:00)
+22:00:44 step 9 RUN python3 plans/context/jobcommit.py TLDR-P2159 Production-2159-picked-none-caught-up --files plans/hq/lane_tldr/Production/20261216-2159.md plans/hq/lane_tldr/Production/20261216-2159.session.log --author ravi

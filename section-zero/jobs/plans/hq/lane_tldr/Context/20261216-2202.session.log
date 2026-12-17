@@ -1,0 +1,24 @@
+session_id: worker-ctx-20261216-2202-a1
+22:02:32 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+22:02:32 step 1 EXIT 0 type file read
+22:02:38 step 2 RUN git fetch repo + ls previous lane files
+22:02:41 step 2 EXIT 0 fresh head + prev list
+22:02:48 step 3 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+22:02:48 step 3 EXIT 0 asks read
+22:02:53 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2202 --side ravi --claim
+22:03:18 step 4 EXIT 0 lane_wake claim
+22:03:29 step 5 RUN grep review TLDR examples + cat instance
+22:03:29 step 5 EXIT 0 instance read
+22:03:35 step 6 RUN cat submit note + jq entry + partner entry
+22:03:35 step 6 EXIT 0 deliverables read
+22:03:42 step 7 RUN sha256 asset+evidence, wc, pdf-pages, grep REF claims
+22:03:42 step 7 EXIT 0 claims sampled
+22:03:51 step 8 RUN rerun deliverable checks 0,2 verbatim + 1 diff_scope attempt
+22:03:51 step 8 EXIT 0 checks rerun recorded
+22:03:58 step 9 RUN canonical registry grep + duplicate counts + example review TLDR
+22:03:58 step 9 EXIT 0 canonical clean
+22:04:44 DECIDE cross-review evidence supports yes; worker does not stamp, responder stamps
+22:04:44 step 10 RUN write TLDR 20261216-2202.md
+22:04:44 step 10 EXIT 0 TLDR written
+22:04:51 step 11 RUN python3 plans/context/jobcommit.py TLDR-2202 Context 2202 cross-review ASSET-ADOPT-U8T-noema-R7 --files TLDR sessionlog asks --author ravi
+22:04:51 step 11 EXIT 0 jobcommit queued

@@ -519,3 +519,26 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T02:58:06Z"}
 {"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-17T02:58:26Z"}
 {"ev": "lens", "job": "sz-manifesto-hourly", "resp": "allocation", "ts": "2026-12-17T02:58:27Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T02:59:42Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T02:59:54Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T02:59:55Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T03:00:06Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T03:00:52Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T03:00:52Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T03:02:48Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T03:02:48Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T03:02:53Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T03:02:53Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T03:02:59Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "allocation", "ts": "2026-12-17T03:03:00Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T03:03:05Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T03:03:12Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T03:03:26Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T03:03:27Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T03:03:48Z"}
+{"ev": "add", "id": "A-94", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "build n-2348 yes-gated stamp-deadline mint-block + resp-debt escalation bump with planted tests", "evidence": "n-2348 watchdog2158 YES both; oldest stamp wait 181m compute 22:01 pin 84405103", "concept": "C110", "ts": "2026-12-17T03:05:36Z"}
+{"ev": "add", "id": "A-95", "job": "sz-dashboard-30min", "kind": "NOEMA", "resp": "allocation", "what": "claim ASSET-ADOPT-U8T-noema-R7 + FRESH-CHECK-U14-noema-R5 and stamp oldest cross-reviews; claimable exists, stamps are the wall", "evidence": "n-2347/n-2348 claimable 2 at 02:55Z, awaiting review 7, oldest u4p2-P2-ravi-R1 181m; compute claimable noema 1", "concept": "C236", "ts": "2026-12-17T03:05:36Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T03:05:50Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T03:05:50Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T03:06:44Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T03:06:44Z"}

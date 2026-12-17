@@ -1,0 +1,13 @@
+session_id: testb-worker-20261216-2157-f9b74607
+21:57:56 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-TLDR
+21:57:58 step 1 EXIT 0 fetch done
+21:58:05 step 2 RUN asks seen+open+lens sz-testb-lane-tldr; prev TLDR 2150 resp check
+21:58:16 step 2 EXIT 0 asks seen/open 11 repeated, lens communication, prev 2150 resp present
+21:58:16 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2157 --side ravi --claim
+21:58:38 step 3 EXIT 4 NONE claimable, 10 SKIPPED (2 noema side, 8 own-side SUBMITTED awaiting cross-review)
+21:58:53 step 4 RUN grep lifecycle of 8 ravi SKIPPED instances
+21:59:05 step 4 EXIT 0 6/8 ravi SKIPPED are IN_REVIEW in fm, 2 SUBMITTED
+21:59:05 DECIDE picked none is mint/cross-review wait, repeat A-37/A-70, no new ask minted
+21:59:05 step 5 RUN write TLDR 20261216-2157.md + OPS-LANE-TLDR deliverable-1 check
+21:59:47 step 5 EXIT 0 TLDR written, deliverable-1 check exit 0
+21:59:47 step 6 RUN python3 plans/context/jobcommit.py TLDR-B2157 TestB-2157-picked-none --files plans/hq/lane_tldr/TestB/20261216-2157.md plans/hq/lane_tldr/TestB/20261216-2157.session.log plans/hq/asks.jsonl --author ravi
