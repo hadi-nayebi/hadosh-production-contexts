@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U12-ravi-R101-R
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-FRESH-CHECK star-farm round R101 v12, ravi side, real owed work: independently score the current V44 unit-12 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf (sha256
   a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd, PatrickHand-only per pdffonts) against transcript and standards. No two-sided fresh check exists on this sha: PDF-FRESH-CHECK-U12-ravi-R15
@@ -189,9 +189,13 @@ reviewer_cause: 'side-review no: run-checks CHECKS FAIL gate exit1 chain_makers 
 history:
 - 2026-12-17T23:30:50+00:00 PLANNED->PENDING redo of PDF-FRESH-CHECK-U12-ravi-R101
 - 2026-12-17T23:31:25+00:00 PENDING->CLAIMABLE inputs ready
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+- 2026-12-17T23:32:39+00:00 CLAIMABLE->CLAIMED by TestB-1831
+claimed_by: TestB-1831
+claimed_at: '2026-12-17T23:32:39+00:00'
+kill_at: '2026-12-17T23:52:39+00:00'
+skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
+skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
