@@ -305,6 +305,42 @@ def idle_fallback_cands(insts, lane, own_names, side=None):
     out.sort(key=lambda c: c[:4])
     return [c[1:] for c in out], roles
 
+# CRITIQUE JOB (Hadi 2026-12-17 01:30 "every minted job ... iterated twice ... stop waiting for me to
+# criticize it" + 01:31 "continue to do the same thing proactively rather than waiting for me"): jobs.py
+# readiness keeps a test round off CLAIMABLE until it carries >=2 critique passes (mint_critique.critique_ok).
+# So nobody has to remember the critique, an idle lane is offered the owed pass as a CRITIQUE job, ranked
+# after its own build/review work and AHEAD of the idle FALLBACK. Pass 1 may come from either side; pass 2+
+# never from the minting side (mint_critique.may_record also refuses it) nor from the lane that recorded an
+# earlier pass. The critic runs `mint_critique.py audit --ids <id>`, records via `jobs.py critique`, and fixes
+# a flagged round only through the engine (invalidate/reactivate/re-mint) or flags it.
+CRITIQUE_STATES = ("PENDING", "HELD", "CLAIMABLE")
+
+def critique_cands(insts, lane, side):
+    """insts = [(path, fm, body)] -> [(pass_n, iid, fm)] owed passes this lane may record, best first. Pure."""
+    import mint_critique as _mc
+    out = []
+    for p, fm, body in insts:
+        if fm.get("lifecycle") not in CRITIQUE_STATES or str(fm.get("run_kind") or "") != "test": continue
+        n = _mc.critique_needed(fm)
+        if not n: continue
+        prev = [str(x.get("by", "")).split("-")[0].lower() for x in _mc.passes(fm)]
+        if lane.lower() in prev: continue                                    # a second look, never the same lane
+        if n >= 2 and _mc.minting_side(fm) in (side, ""): continue           # minting side never records pass 2+
+        rank = {"PENDING": 0, "CLAIMABLE": 1, "HELD": 2}[fm["lifecycle"]]   # inputs-ready mints first
+        out.append((rank, int(fm.get("priority", 50)), n, fm.get("instance_id"), fm))
+    out.sort(key=lambda c: c[:4])
+    return [(c[2], c[3], c[4]) for c in out]
+
+def critique_job_text(n, iid, lane, side):
+    return (f"CRITIQUE JOB: pass {n} on {iid} (no claim; Hadi 01:30 create->criticize->update, 01:31 proactive).\n"
+            f"  1. python3 plans/core/jobs/mint_critique.py audit --ids {iid}   (C1-C11: inputs exist+pass, same input both sides,\n"
+            f"     distinct objective, exact held_on, priority, PDF focus, current type version)\n"
+            f"  2. read the round: objective, sources, depends_on, held_on; judge whether it can run and teaches something new\n"
+            f"  3. python3 plans/core/jobs/jobs.py critique {iid} --pass {n} --by {lane} --side {side} "
+            f"--verdict clean|fixed|flagged --note \"<what you checked, what you found>\" [--fix \"<engine op>\"]\n"
+            f"  4. flagged -> fix through the engine only (jobs.py invalidate/reactivate/mint) and record the fix, or leave the flag\n"
+            f"  report: picked: CRITIQUE {iid} pass {n} — <verdict>")
+
 def idle_audit(insts, lane_cfgs, gate=standards_gate, grads=None, holds=None):
     """Per side: claimable count and each lane's pick (normal / fallback / none + why). Pure-ish."""
     lines = []
@@ -1547,6 +1583,26 @@ def selftest():
     assert not _okp and "untouched" in _det and open(_pd).read() == "X = 2\n", _det; ok += 1  # A-96 broken candidate refused, dest byte-identical
     _okp, _det = atomic_promote(_pd, _pd)
     assert not _okp and open(_pd).read() == "X = 2\n" and not [f for f in os.listdir(d) if f.startswith(".lane_wake.promote-")], _det; ok += 1  # A-96 in-place refused, no temp left
+    # CRITIQUE JOB plants (Hadi 2026-12-17 01:30/01:31)
+    def _cr(iid, lc="PENDING", rk="test", writer="Ravi", crit=None, prio=50):
+        return ("p/" + iid, {"instance_id": iid, "lifecycle": lc, "run_kind": rk, "writer": writer,
+                             "critique": crit or [], "priority": prio}, "")
+    _p1 = [{"pass": 1, "by": "Execute-0150", "verdict": "clean"}]
+    _p12 = _p1 + [{"pass": 2, "by": "Forward-0151", "verdict": "clean"}]
+    _cins = [_cr("K0-ravi-R1", prio=30), _cr("K1-ravi-R1", crit=_p1, prio=10), _cr("K2-noema-R1", writer="Noema", crit=_p1, prio=5),
+             _cr("KD-ravi-R1", crit=_p12), _cr("KP-ravi-PROD", rk="production"), _cr("KX-ravi-R1", lc="DONE"),
+             _cr("KH-ravi-R1", lc="HELD", prio=1), _cr("KF-ravi-R1", crit=_p12[:1] + [{"pass": 2, "by": "Forward-0151", "verdict": "flagged"}])]
+    _cq = [c[1] for c in critique_cands(_cins, "Context", "ravi")]
+    assert "K1-ravi-R1" not in _cq and "KF-ravi-R1" not in _cq, _cq; ok += 1          # minting side never offered pass 2+
+    assert "K2-noema-R1" in _cq and "K0-ravi-R1" in _cq and "KH-ravi-R1" in _cq; ok += 1  # pass 1 any side; pass 2 on other side's mint
+    assert "KD-ravi-R1" not in _cq and "KP-ravi-PROD" not in _cq and "KX-ravi-R1" not in _cq; ok += 1  # done critique / production / closed never offered
+    assert _cq.index("K0-ravi-R1") < _cq.index("KH-ravi-R1"); ok += 1                  # inputs-ready PENDING before HELD
+    _cqn = [c[1] for c in critique_cands(_cins, "Forward", "noema")]
+    assert "K1-ravi-R1" in _cqn and "KF-ravi-R1" not in _cqn and "K2-noema-R1" not in _cqn; ok += 1  # non-minting side gets pass 2; earlier critic lane refused
+    assert dict((c[1], c[0]) for c in critique_cands(_cins, "TestB", "noema"))["KF-ravi-R1"] == 3; ok += 1  # flagged pass 2 -> pass 3 owed
+    assert "jobs.py critique K1-ravi-R1 --pass 2 --by Forward --side noema" in critique_job_text(2, "K1-ravi-R1", "Forward", "noema"); ok += 1
+    _src_lw = open(os.path.abspath(__file__)).read()
+    assert _src_lw.index("critique_cands(jobs.all_inst()") < _src_lw.index("_fb, fb_roles = idle_fallback_cands(jobs.all_inst()"); ok += 1  # ranked ahead of idle FALLBACK
     # IDLE FALLBACK plants (Hadi 2026-12-17 00:13): a lane never idles beside its side's claimable work
     def _fi(iid, lane, side="ravi", lc="CLAIMABLE", prio=50, deps=None, claimed=""):
         return ("p/" + iid, {"instance_id": iid, "lifecycle": lc, "default_lane": lane, "side": side,
@@ -1629,7 +1685,7 @@ def selftest():
     assert len(_rc) < 1000 and "TYPE INSTRUCTIONS:" not in _rc and "step line" not in _rc; ok += 1  # 172 receipt is compact: no instruction body on stdout
     assert _rc.splitlines()[0].startswith("CLAIMED X-noema-R1") and "INJECTED: OTHER-SIDE:noema 50m" in _rc; ok += 1  # 173 CLAIMED + manifest (OTHER-SIDE tag) kept for the TLDR injected: line
     assert not os.path.exists(_rp + ".tmp"); ok += 1                                                # 174 atomic write leaves no tmp
-    print(f"lane_wake selftest PASS {ok}/174")
+    print(f"lane_wake selftest PASS {ok}/182")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
@@ -1922,6 +1978,16 @@ def main():
         except BaseException as e:
             print(f"MINT-ON-EMPTY failed ({e}); review fallback / picked-none stands")
     fb_roles = {}
+    if not ordered and a.side in ("ravi", "noema"):
+        # CRITIQUE JOB (Hadi 01:30/01:31): owed critique passes rank ahead of the idle FALLBACK
+        try:
+            _cq = critique_cands(jobs.all_inst(), a.lane, a.side)
+        except Exception as e:
+            _cq = []; print(f"CRITIQUE scan failed ({e}); FALLBACK proceeds")
+        if _cq:
+            print(f"CRITIQUE: own role(s) had nothing pickable; {len(_cq)} test round(s) owe a critique pass this lane may record")
+            print(critique_job_text(_cq[0][0], _cq[0][1], a.lane, a.side))
+            sys.exit(5)
     if not ordered:
         # IDLE FALLBACK (Hadi 00:13): own role had nothing pickable; take the side's claimable work
         # from another lane role before waking idle (all pick_all rules still bind).

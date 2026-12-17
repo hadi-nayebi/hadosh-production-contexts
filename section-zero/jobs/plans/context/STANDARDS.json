@@ -2,7 +2,7 @@
  "meta": {
   "generated_by": "core/jobs/standards_gen.py",
   "generated_from": "context/STANDARDS.draft.json",
-  "source_blob_sha": "443b3db78fb022e352cd6f03c0f6f6b2c4d87cc2",
+  "source_blob_sha": "51d0bd7672cae558b47a8ee2b412b6fe8527f61f",
   "counts": {
    "transcript": 4,
    "audio": 24,
@@ -698,10 +698,10 @@
     "rule": "Allowlist of build entry scripts a unit PDF may be produced by.",
     "key": "pdf_build_entries",
     "value": [
-     "<named at plan: the unit-PDF build entry script>"
+     "plans/core/pdf/build_unit_pdf.py"
     ],
     "status": "proposed",
-    "source": "placeholder, lead names the script at planning; proposed, Ravi 2026-12-15 15:15 (FIX-1515b; key named by a type, missing from the draft; for Hadi with the set)"
+    "source": "Ravi 2026-12-17 01:58 EST (S9-build, candidate B: RAISE10 raises the PDF Hadi stamps = the PDF-ASSEMBLE output, e.g. PDF-ASSEMBLE-U6-ravi-REG3, not the old per-unit build_pdf_uNN_v*.py storyboards which build a different PDF and pin DejaVuSans). Entry = committed form of the TestB-0104 hand assembly (scratch assemble_u6_reg3.py); rebuild of REG3 from its own fills: 4 pages, PatrickHand-Regular only embedded+subset, pdftotext identical, 100 dpi renders 0 differing pixels on all 4 pages, bytes differ only in metadata; same inputs give same bytes. Replaces the FIX-1515b placeholder."
    },
    {
     "id": "S10",

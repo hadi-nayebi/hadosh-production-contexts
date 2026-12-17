@@ -1195,3 +1195,13 @@
 {"ev": "lens", "job": "sz-manifesto-hourly", "resp": "communication", "ts": "2026-12-17T06:59:19Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T06:59:46Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T06:59:47Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T07:02:28Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T07:02:29Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T07:05:25Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T07:05:25Z"}
+{"ev": "add", "id": "A-211", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Repin mint-on-empty PDF-FRESH-CHECK-U13-ravi-R7 queue entry: mint_queue gate refused stale STANDARDS.draft.json pin b0420790 vs head abf1da27, entry left at head, TestB got only a third fallback re-review", "evidence": "TestB 0202 lane_wake MINT-ON-EMPTY gate REFUSED stale pin source[2] STANDARDS.draft.json b0420790 != head abf1da27; then REVIEW PDF-SEG-DRAFT-U13S5-ravi-REG4 third time after 0110/0115", "concept": "C319", "ts": "2026-12-17T07:05:37Z"}
+{"ev": "add", "id": "A-212", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "PDF-ASSEMBLE page-1 score label/why glyphs ≤ and → are missing from PatrickHand-Regular, so held≤79 and cap arrow render blank though text layer carries them; type needs a glyph-safe page-1 rendering rule (substitute words) under the V44 pin", "evidence": "Context 0158 PDF-ASSEMBLE-U11-ravi-REG4 matplotlib UserWarning glyph 8594 missing, rendered p1 shows held?79 / not stamped cap 79 blank glyphs, checks 8/8 exit 0", "concept": "C084", "ts": "2026-12-17T07:05:41Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T07:05:56Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T07:05:56Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T07:06:35Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T07:06:35Z"}
