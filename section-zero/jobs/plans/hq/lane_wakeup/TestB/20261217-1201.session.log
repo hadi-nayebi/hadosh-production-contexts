@@ -1,0 +1,34 @@
+session_id: b1fc92ab-3441-4e00-87b2-a967ebfa7e9a
+12:01:56 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:01:58 step 1 EXIT 0 fresh git fetch muse/sz-jobs
+12:02:02 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+12:02:02 step 2 EXIT 0 read OPS-LANE-WAKEUP type
+12:02:06 step 3 RUN cat plans/hq/lane_wakeup/TestB/20261217-1158.md plans/hq/lane_wakeup/TestB/20261217-1158-resp.md
+12:02:06 step 3 EXIT 0 previous wake+resp read
+12:02:10 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1201 --side ravi --claim
+12:03:15 step 4 EXIT 0 lane_wake claim result in scratch/testb-1201-lane_wake.txt
+12:03:23 DECIDE cross-review pick PDF-RAISE10-U6-noema-R5: worker reviews only, never stamps; responder stamps
+12:03:23 step 5 RUN cat plans/job_instances/PDF-RAISE10-U6-noema-R5.md
+12:03:23 step 5 EXIT 0 instance read
+12:03:32 step 6 RUN cat submit.md RAISE10 file build.log neighbours.txt; ls -l deliverables; grep partner fm
+12:03:32 step 6 EXIT 0 deliverables+partner read
+12:03:43 step 7 RUN python3 extract+run 5 deliverable checks from PDF-RAISE10-U6-noema-R5 front matter
+12:04:26 step 7 EXIT 0 deliverable checks rerun (per-check exits in output)
+12:04:33 step 8 RUN python3 plans/core/jobs/pdf_raise10_check.py readers --help; ls reader scripts
+12:04:33 step 8 EXIT 0 readers usage+paths
+12:04:40 step 9 RUN python3 plans/core/jobs/pdf_raise10_check.py readers plans/core/jobs/pdf_fresh_check.py plans/core/jobs/pdf_checks.py plans/core/jobs/stamp_check.py plans/core/jobs/composite_check.py
+12:04:40 step 9 EXIT 1 readers check
+12:04:40 step 10 RUN diff consolidation source vs new; grep captions
+12:04:40 step 10 EXIT 0 consolidation diff read
+12:04:45 step 11 RUN cat captions.json; partner submit+raise; verify source pins in fresh git
+12:04:56 step 11 EXIT 1 captions+partner read; fresh-git ls-tree empty for instance/pdf/submit, LOG append failed after cd (relative path) [L:cron]
+12:04:56 step 12 RUN git ls-tree FETCH_HEAD grep RAISE10-U6-noema-R5; git log FETCH_HEAD -- instance path
+12:05:04 step 12 EXIT 0 instance+pdf+submit present at FETCH_HEAD under section-zero/jobs/plans/ prefix
+12:05:04 step 13 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+12:05:04 step 13 EXIT 0 asks seen/open/lens
+12:05:16 step 14 RUN grep lifecycle PDF-LEGIBILITY-U14-ravi-R13 PDF-RAISE10-U6-ravi-R5; ls repo/.git/shallow.lock gc.log
+12:05:16 step 14 EXIT 0 skipped-truth+lock check
+12:05:43 step 15 RUN write plans/hq/lane_wakeup/TestB/20261217-1201.md (TLDR, ask lines from asks-open)
+12:05:44 step 15 EXIT 0 TLDR written
+12:05:48 step 16 RUN python3 plans/context/jobcommit.py TLDR-B1201 "TestB 1201 cross-review PDF-RAISE10-U6-noema-R5 5/5 checks" --files plans/hq/lane_wakeup/TestB/20261217-1201.md plans/hq/lane_wakeup/TestB/20261217-1201.session.log plans/hq/asks.jsonl --author ravi
+12:05:50 step 16 EXIT 0 jobcommit TLDR-B1201

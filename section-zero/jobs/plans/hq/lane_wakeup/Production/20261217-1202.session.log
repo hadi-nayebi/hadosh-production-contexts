@@ -1,0 +1,29 @@
+session_id: prod-20261217-1202-7c41a9e2
+12:02:33 DECIDE worker PART A only; prev 1156 TLDR read, no 1156 resp yet; prev resp 1153 exit:none repeat A-298
+12:02:38 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo FETCH_HEAD $(git rev-parse FETCH_HEAD)
+12:02:40 step 1 EXIT 0 fatal: shallow file has changed since we read it FETCH_HEAD d939b215fcb32a6f72c099f35d7e7048d8974b15 
+12:02:45 DECIDE step1 fetch fatal shallow-file-changed masked by echo; retry once with true exit (repeat A-122)
+12:02:45 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse FETCH_HEAD
+12:02:49 step 2 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+12:02:57 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+12:02:57 step 3 EXIT 0 seen
+12:02:57 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+12:02:57 step 4 EXIT 0 52 open lines saved scratch
+12:02:57 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+12:02:58 step 5 EXIT 0 growth
+12:03:03 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1202 --side ravi --run-kind production --claim
+12:04:23 step 6 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-FRESH-CHECK-U6-noema-R12'] SKIPPED PDF-LEGIBILITY-U6-noema-R10: side noema != ravi SKIPPED PDF-LEGIBILITY-U14-noema-R13: side noema != ravi NONE claimable. Every candidate was skipped (
+12:04:31 step 7 RUN head -30 plans/hq/lane_wakeup/Production/20261217-1153.md; grep -m1 -i generated plans/plan/PIPELINE.md; grep -n -i -A6 -B2 'PRODUCTION CAUGHT UP\|claimable\|TESTING' plans/plan/PIPELINE.md | head -80
+12:04:31 step 7 EXIT 0 prev picked-none shape + PIPELINE head saved
+12:04:39 step 8 RUN grep -n 'CAUGHT UP\|GRADUATED\|production' plans/plan/PIPELINE.md | head -30; ls plans/hq/lane_wakeup/Production/20261217-1156-resp.md 2>&1; date -u +%H:%M:%SZ
+12:04:39 step 8 EXIT 0 caught-up lines + 1156 resp absence checked
+12:04:42 step 9 RUN cat plans/hq/lane_wakeup/Production/20261217-1156-resp.md
+12:04:42 step 9 EXIT 0 prev resp read
+12:04:51 step 10 RUN grep -o 'A-[0-9]*' ~/workspace/scratch/prod1202-asks-open.txt | sort -u | tr '\n' ' '; echo; tail -2 ~/workspace/scratch/prod1202-asks-open.txt | cut -c1-160
+12:04:51 step 10 EXIT 0 ask ids extracted
+12:04:58 step 11 RUN grep -o '^🔴 REPEATED A-[0-9]*' ~/workspace/scratch/prod1202-asks-open.txt | grep -o 'A-[0-9]*' | tr '\n' ',' | sed 's/,$//'; echo
+12:04:58 step 11 EXIT 0 open ask ids line-start only
+12:05:25 step 12 RUN cat ~/workspace/scratch/prod1202-asks-open.txt >> plans/hq/lane_wakeup/Production/20261217-1202.md && python3 -c "import re,sys; L=open('plans/hq/lane_wakeup/Production/20261217-1202.md').read().splitlines(); ok=L[0]=='[WAKEUP · Production · MINIMAL] 1202' and all(sum(1 for x in L if re.match(r'^'+p+r':',x))==1 for p in ('picked','stamps','checks','commit','findings','session','history_read','actions','worker_session')) and 'checks: 1/1 exit 0' in L and 'commit: queued TLDR-P1202' in L; print('tldr shape',ok,'lines',len(L)); sys.exit(0 if ok else 1)"
+12:05:25 step 12 EXIT 0 tldr shape True lines 68
+12:05:31 step 13 RUN python3 plans/context/jobcommit.py TLDR-P1202 "Production 1202 picked none caught up graduation bottleneck" --files plans/hq/lane_wakeup/Production/20261217-1202.md plans/hq/lane_wakeup/Production/20261217-1202.session.log plans/hq/asks.jsonl --author ravi
+12:05:32 step 13 EXIT 0 2026-12-17 12:05:32 QUEUED TLDR-P1202 catalog/done (rowless): Production 1202 picked none caught up graduation bottleneck (3 files, depth 2) 
