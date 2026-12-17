@@ -1,0 +1,11 @@
+session_id: exec0528-6f3351f527684afe
+RUN sync.py exit 0 head 4031f6a2a038477f5318a0d67ede368bb7f42a20 changed 9 fetched 9 syncset 5/5 present
+DECIDE fresh types OPS-LANE-WAKEUP v15 / RESPOND v15 / TLDR v12 over scheduled body v10/v9
+RUN lane_wake.py --lane Execute --worker Execute-0528 --side noema --claim exit 0 picked fallback review PDF-PANEL-IMAGE-U7S4P10-ravi-REG3, resp-debt debt=2 oldest 0504
+SKIP OPS-LANE-WAKEUP-noema-R4 Forward-bound; PDF-LEGIBILITY-U3-noema-CAL8 own-side SUBMITTED
+RUN jobs.py run-checks PDF-PANEL-IMAGE-U7S4P10-ravi-REG3 exit 1 missing output dir locally (sync gap)
+RUN fetch.py instance outputs at head exit 0 (5 files)
+RUN jobs.py run-checks PDF-PANEL-IMAGE-U7S4P10-ravi-REG3 exit 0 CHECKS GREEN 5/5
+RUN sha256sum plate/png/brief + PIL dims exit 0, 5/5 claims true
+DECIDE plate vs brief composition kept, no text, verdict evidence yes, responder stamps
+RUN write WAKEUP 20261217-0528 + session log, deliverable checks, batch commit + readback
