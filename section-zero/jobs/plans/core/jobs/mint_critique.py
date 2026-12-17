@@ -267,10 +267,18 @@ def audit(iid, fm, cache, tv):
     # defect; a missing output of a producer that is not DONE yet is the expected
     # HELD wait (C2 covers producers that do not exist or are dead).
     deps = [str(d) for d in fm.get("depends_on_instances") or []]
+    # TLDR-0310b: sources also arrive as strings "path @<sha256>" (PDF-FRESH-CHECK);
+    # skipping non-dict entries made C1 blind to every pin on those rounds, so a
+    # stale embedded video_json_sha passed pass1+pass2 clean (U11-R8/U8-R9).
+    def _src(s):
+        if isinstance(s, dict):
+            return str(s.get("path", "")), str(s.get("sha") or "")
+        m = re.match(r"^(\S+)\s+@([0-9a-f]{40,64})$", str(s).strip())
+        return (m.group(1), m.group(2)) if m else (str(s).strip(), "")
     for s in fm.get("source") or []:
-        if not isinstance(s, dict):
+        sp, spin = _src(s)
+        if not sp:
             continue
-        sp = str(s.get("path", ""))
         if "/context/STANDARDS" in sp:
             continue
         p = os.path.join(ROOT, sp)
@@ -281,10 +289,24 @@ def audit(iid, fm, cache, tv):
         if not os.path.exists(p):
             if not waiting:
                 f.append(("C1", f"source missing: {sp}", "hold on exact producer or remint"))
-        elif s.get("sha") and not waiting:
-            b = git_blob(p)
-            if b and b != str(s.get("sha")):
+        elif spin and not waiting:
+            if len(spin) == 64:
+                b = hashlib.sha256(open(p, "rb").read()).hexdigest()
+            else:
+                b = git_blob(p)
+            if b and b != spin:
                 f.append(("C1s", f"source sha drift: {sp}", "repin or remint"))
+    # C1e embedded resolve pins: blind/done checks enforce *_sha fields against the
+    # file itself, so a stale one refuses at run time even when source pins are fresh
+    # (U11-R8: video_json_sha abf1da27 vs STANDARDS.draft.json actual cd3798bd).
+    for _pk, _sk in (("video_json", "video_json_sha"), ("transcript", "transcript_sha"),
+                     ("panel_list", "segments_sha"), ("panel_map", "panel_map_sha"),
+                     ("assemble_record", "assemble_record_sha"), ("pdf", "sha")):
+        _pp, _pin = str(fm.get(_pk) or ""), str(fm.get(_sk) or "")
+        if _pp and re.fullmatch(r"[0-9a-f]{64}", _pin):
+            _fp = os.path.join(ROOT, _pp)
+            if os.path.exists(_fp) and hashlib.sha256(open(_fp, "rb").read()).hexdigest() != _pin:
+                f.append(("C1e", f"embedded {_sk} stale vs {_pp}", "repin embedded sha both copies"))
     # C2 depends_on exist and are not dead
     for d in deps:
         dfm = _fm_of(d, cache)
@@ -302,8 +324,8 @@ def audit(iid, fm, cache, tv):
             # pass-2 refinement: a side-own upstream chain (CAL/REG chains each side runs itself) differs
             # only by the side token in producer paths; that is the same input, not a repin fault
             _n = lambda x: re.sub(r"-(ravi|noema)-", "-SIDE-", x)
-            a = sorted(_n(str(s.get("path"))) for s in fm.get("source") or [] if isinstance(s, dict))
-            b = sorted(_n(str(s.get("path"))) for s in pfm.get("source") or [] if isinstance(s, dict))
+            a = sorted(_n(_src(s)[0]) for s in fm.get("source") or [])
+            b = sorted(_n(_src(s)[0]) for s in pfm.get("source") or [])
             if a != b and pfm.get("lifecycle") not in ("INVALIDATED", "KILLED"):
                 f.append(("C3", f"paired copy {pid} pins different inputs", "repin both to one input"))
     # C4 single producer chain (A-138 mixed segment plans).  Pass-2 refinement:
@@ -475,6 +497,16 @@ def selftest():
     chk("C3 side-own chain not a repin", not any(c == "C3" for c, *_ in audit("S-ravi-CAL", _c3, _cc, {"PDF-SEG-IMAGE": 12})))
     _c3x = dict(_c3n, source=[{"path": "plans/job_instances/PDF-PANEL-IMAGE-U5S1P1-noema-CAL/P1.png"}])
     chk("C3 different unit still flagged", any(c == "C3" for c, *_ in audit("S-ravi-CAL", _c3, {"S-ravi-CAL": _c3, "S-noema-CAL": _c3x}, {"PDF-SEG-IMAGE": 12})))
+    # TLDR-0310b plants: string-form source pins + embedded *_sha (U11-R8 fault)
+    _tf = os.path.join(d, "std.json"); open(_tf, "wb").write(b"{}")
+    _good = hashlib.sha256(b"{}").hexdigest()
+    _base = {"type_id": "PDF-FRESH-CHECK", "lifecycle": "PENDING", "run_kind": "test",
+             "type_version": 12, "objective": "x" * 50, "video_json": _tf}
+    a = audit("F-ravi-R1", dict(_base, source=[f"{_tf} @{'0' * 64}"], video_json_sha="0" * 64), {}, {"PDF-FRESH-CHECK": 12})
+    chk("C1s string-source sha drift flagged", any(c == "C1s" for c, *_ in a))
+    chk("C1e embedded video_json_sha stale flagged", any(c == "C1e" for c, *_ in a))
+    a = audit("F-ravi-R1", dict(_base, source=[f"{_tf} @{_good}"], video_json_sha=_good), {}, {"PDF-FRESH-CHECK": 12})
+    chk("C1 string-source + embedded fresh clean", not any(c in ("C1", "C1s", "C1e") for c, *_ in a))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 

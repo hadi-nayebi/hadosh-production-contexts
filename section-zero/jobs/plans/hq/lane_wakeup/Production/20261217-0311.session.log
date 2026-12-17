@@ -1,0 +1,21 @@
+session_id: prod-worker-20261217-0311-a1
+03:11:31 step 1 RUN git fetch repo muse/sz-jobs
+03:11:33 step 1 EXIT 0 fetch done, see scratch/prod0311-fetch.txt
+03:11:37 step 2 RUN cat previous 0307 tldr+resp
+03:11:37 step 2 EXIT 0 previous paired, resp exit none
+03:11:37 step 3 RUN asks seen/open/lens sz-prod-lane-tldr
+03:11:37 step 3 EXIT 0 asks read to scratch/prod0311-asks.txt
+03:11:41 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0311 --side ravi --run-kind production --claim
+03:12:31 step 4 EXIT 5 claim output in scratch/prod0311-claim.txt
+03:12:38 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U2-ravi-CAL7
+03:12:39 step 5 EXIT 0 audit done
+03:12:44 step 6 RUN read CAL7 pair front matter objective checks diff
+03:12:44 step 6 EXIT 0 pair read
+03:12:50 step 7 RUN verify CAL7 sources pins objective full pair diff
+03:12:50 step 7 EXIT 0 pins/objective verified
+03:12:56 step 8 RUN git hash-object 4 source pins + sha256 pdf
+03:12:57 step 8 EXIT 0 pins verified
+03:13:06 step 9 RUN jobs.py critique CAL7 ravi pass1 flagged embedded v13 vs type_version16
+03:13:09 step 9 EXIT 0 critique recorded
+03:13:31 step 10 RUN write TLDR + jobcommit TLDR-P0311
+03:13:33 step 10 EXIT 0 TLDR written; DECIDE flagged not clean embedded version, no new ask A-242 covers pair

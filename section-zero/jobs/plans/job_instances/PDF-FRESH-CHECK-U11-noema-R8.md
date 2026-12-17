@@ -60,7 +60,7 @@ deliverables:
   path: plans/job_instances/PDF-FRESH-CHECK-U11-noema-R8.md
   check: python3 plans/core/jobs/pdf_fresh_check.py blind plans/job_instances/PDF-FRESH-CHECK-U11-noema-R8.md --instances-dir plans/job_instances --pdf plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/unit-11.pdf
     --sha 65eb160ee3ceaad4816ad57da2a74fa46390c3ef33a575cd8d0d375f2bb09538 --transcript plans/context/units/unit-11/TRANSCRIPT_LOCKED.md --transcript-sha 8a4e10fea16a0a3f5261308a62677acb03f2b128565d063ac38538191ac31787
-    --video-json plans/context/STANDARDS.draft.json --video-json-sha abf1da2736c8126d673a5c4d7b6eda288135f103386f3a29ef8ee4039b5f5896
+    --video-json plans/context/STANDARDS.draft.json --video-json-sha cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d
 - kind: file
   path: plans/job_instances/PDF-FRESH-CHECK-U11-noema-R8/fresh_check_65eb160ee3ceaad4816ad57da2a74fa46390c3ef33a575cd8d0d375f2bb09538.md
   check: python3 plans/core/jobs/pdf_fresh_check.py report plans/job_instances/PDF-FRESH-CHECK-U11-noema-R8/fresh_check_65eb160ee3ceaad4816ad57da2a74fa46390c3ef33a575cd8d0d375f2bb09538.md --pdf plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/unit-11.pdf
@@ -84,7 +84,7 @@ instance_id: PDF-FRESH-CHECK-U11-noema-R8
 type_version: 12
 lifecycle: CLAIMABLE
 held_on: ''
-objective: 'PDF-FRESH-CHECK v11 round 8, real owed work: unit-11 assembled PDF plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/unit-11.pdf (sha256 65eb160ee3ceaad4816ad57da2a74fa46390c3ef33a575cd8d0d375f2bb09538)
+objective: 'PDF-FRESH-CHECK v12 round 8, real owed work: unit-11 assembled PDF plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/unit-11.pdf (sha256 65eb160ee3ceaad4816ad57da2a74fa46390c3ef33a575cd8d0d375f2bb09538)
   has no fresh check on this exact sha yet and needs one before pdfscore can score unit-11 toward the 80 gate; independently score it against transcript/visual/structure standards. Same input both sides.
   Unit-11 has no fresh-check instance at all (R1 U8, R2 U10, R3 U9, R4 U12, R5 U14, R6 U13 noema assembly, R7 queued U13 ravi assembly); distinct from the PDF-FRESH-CHECK-U6-*-R8 stamp-chain pair on unit-06.
   Hadi 2026-12-16 23:41: test output is NOT accepted into production (accept_output false); judged only to learn if the template is good, the owed fresh check is minted as production after graduation. Reservoir
@@ -130,7 +130,7 @@ sha: 65eb160ee3ceaad4816ad57da2a74fa46390c3ef33a575cd8d0d375f2bb09538
 transcript: plans/context/units/unit-11/TRANSCRIPT_LOCKED.md
 transcript_sha: 8a4e10fea16a0a3f5261308a62677acb03f2b128565d063ac38538191ac31787
 video_json: plans/context/STANDARDS.draft.json
-video_json_sha: abf1da2736c8126d673a5c4d7b6eda288135f103386f3a29ef8ee4039b5f5896
+video_json_sha: cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d
 panel_list: plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json
 segments_sha: f24e72e107c29ce6f07c0882be8144e9bfcc91f1ba9fd3e6d484d2babf87ff1d
 panel_map: plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/panel_map.json

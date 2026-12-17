@@ -60,7 +60,7 @@ deliverables:
   path: plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R9.md
   check: python3 plans/core/jobs/pdf_fresh_check.py blind plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R9.md --instances-dir plans/job_instances --pdf plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/unit-08.pdf
     --sha 123dac0fc06f697b9e0ce845e1e0e82bae99440980862c731f2e067d94640f69 --transcript plans/context/units/unit-08/TRANSCRIPT_LOCKED.md --transcript-sha e82e52929242358b36795ad95f5824b4b3412738056e60ae73ed99a6f5a16df0
-    --video-json plans/context/STANDARDS.draft.json --video-json-sha abf1da2736c8126d673a5c4d7b6eda288135f103386f3a29ef8ee4039b5f5896
+    --video-json plans/context/STANDARDS.draft.json --video-json-sha cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d
 - kind: file
   path: plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R9/fresh_check_123dac0fc06f697b9e0ce845e1e0e82bae99440980862c731f2e067d94640f69.md
   check: python3 plans/core/jobs/pdf_fresh_check.py report plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R9/fresh_check_123dac0fc06f697b9e0ce845e1e0e82bae99440980862c731f2e067d94640f69.md --pdf plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/unit-08.pdf
@@ -84,7 +84,7 @@ instance_id: PDF-FRESH-CHECK-U8-ravi-R9
 type_version: 12
 lifecycle: PENDING
 held_on: ''
-objective: 'PDF-FRESH-CHECK v11 round 9, real owed work: unit-08 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/unit-08.pdf (sha256 123dac0fc06f697b9e0ce845e1e0e82bae99440980862c731f2e067d94640f69)
+objective: 'PDF-FRESH-CHECK v12 round 9, real owed work: unit-08 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/unit-08.pdf (sha256 123dac0fc06f697b9e0ce845e1e0e82bae99440980862c731f2e067d94640f69)
   has no fresh check on this exact sha yet and needs one before pdfscore can score unit-08 toward the 80 gate; independently score it against transcript/visual/structure standards. Same input both sides.
   R1 judged the ravi-assembled unit-08 variant (95c50a74); this noema-assembled variant sha was never fresh-checked, and pairs with the LEGIBILITY R10 reservoir fill on the same sha. Hadi 2026-12-16 23:41:
   test output is NOT accepted into production (accept_output false); judged only to learn if the template is good, the owed fresh check is minted as production after graduation. Reservoir fill (Hadi 2026-12-17
@@ -130,7 +130,7 @@ sha: 123dac0fc06f697b9e0ce845e1e0e82bae99440980862c731f2e067d94640f69
 transcript: plans/context/units/unit-08/TRANSCRIPT_LOCKED.md
 transcript_sha: e82e52929242358b36795ad95f5824b4b3412738056e60ae73ed99a6f5a16df0
 video_json: plans/context/STANDARDS.draft.json
-video_json_sha: abf1da2736c8126d673a5c4d7b6eda288135f103386f3a29ef8ee4039b5f5896
+video_json_sha: cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d
 panel_list: plans/job_instances/PDF-SEGMENT-U8-ravi-PROD/segments.json
 segments_sha: 1608aec9a313887c7b480a682f20eb35cbfcb9a87a10aeba247179d2c30da324
 panel_map: plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/panel_map.json

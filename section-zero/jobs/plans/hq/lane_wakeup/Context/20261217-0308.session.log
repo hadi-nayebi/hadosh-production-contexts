@@ -1,0 +1,16 @@
+session_id: 2ebb3d7a-ecf5-4589-80a4-a02b915cb699
+03:08:44 step 1 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr; read OPS-LANE-WAKEUP v15 + prev 0301 TLDR (no resp yet)
+03:08:46 step 1 EXIT 0 asks captured to scratch/context-0308-asks.txt
+03:08:51 step 2 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:08:55 step 2 EXIT 0 fetch output in scratch/context-0308-fetch.txt
+03:08:59 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0308 --side ravi --claim
+03:10:48 step 3 EXIT 0 REVIEW PDF-PANEL-IMAGE-U7S3P6-ravi-REG2 deadline-fallback, resp-debt debt=5
+03:10:48 step 4 RUN read instance + type PDF-PANEL-IMAGE v9 + deliverables list
+03:10:52 step 4 EXIT 0 instance IN_REVIEW maker Production-0150 side yes, brief/prov read
+03:10:56 step 5 RUN 5 deliverable checks verbatim from instance front matter
+03:11:06 step 5 EXIT 0 checks rerun (see TLDR)
+03:11:28 DECIDE recommend verdict yes: composition kept vs brief P6, 3 outward branch heads, no lettering/forbidden traits, provenance sample 0/5 wrong; worker does not stamp
+03:11:28 step 6 RUN viewed P6-plate.png beside brief P6.txt; write TLDR 0308 + asks append
+03:11:43 step 6 EXIT 0 TLDR written, 30 open asks appended, lens production
+03:11:43 step 7 RUN python3 plans/context/jobcommit.py TLDR-0308 --files TLDR session.log asks.jsonl --author ravi
+03:11:53 step 7 EXIT 0 QUEUED TLDR-0308 depth 5; fixing TLDR session RUN 6->7 to match log and requeueing same id

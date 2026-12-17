@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S2-ravi-REG5
 type_version: 12
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'REGRESSION round 5 (graduated PDF-SEG-CONTEXT v12 re-tested; test, no star, accept_output false, FAIL reopens type as proposal to Noema). Input: unit-12 S2 from DONE PDF-SEGMENT-U12-ravi-PROD,
   an early segment right after the unit opening (prev S1); earlier rounds used U7S1 opening, U10S1 opening, U12S4 mid-unit, U14S2. Objective distinct from those: the context pack must carry the S1->S2 hand-off
@@ -127,10 +127,18 @@ git_root: .
 standards_ids: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 input_sha: 452f7b70a86280662f9e195cad89a2b274ec31ab
-critique: []
+critique:
+- pass: 1
+  by: MINTCRIT
+  at: '2026-12-17T07:12:41+00:00'
+  verdict: clean
+  note: 'MINTCRIT pass 1 (C1-C11: inputs exist+pass incl V44 font/feedback file/one producer chain, same input both sides, distinct objective, exact held_on, priority, PDF focus, current type version):
+    no findings'
+  side: ravi
 minted_by: ravi
 history:
 - 2026-12-17T07:01:24+00:00 PLANNED->PENDING minted
+- '2026-12-17T08:13:19+00:00 PENDING->INVALIDATED MINTCRIT pass2: deliverable check carried --segment S4 --segment-index 4 --prev-segment S3 for an S2 round (clone_mint copy flaw, fixed); replaced by PDF-SEG-CONTEXT-U12S2-ravi-REG6'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

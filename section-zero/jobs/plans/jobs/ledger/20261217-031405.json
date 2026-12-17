@@ -1,0 +1,239 @@
+[
+ {
+  "job_id": "TLDR-0107a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided binds real producer shape (n-2380 major): presence + claimed_by side token, plants 116/116; answer n-2379/80/81 r-1486",
+  "enqueued_at": 1797487831.0290856
+ },
+ {
+  "job_id": "TLDR-0137a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided presence gate landed from local tree (n-2388/n-2389 flag verified) + r-1504 answering n-2388/n-2389",
+  "enqueued_at": 1797489273.559698
+ },
+ {
+  "job_id": "TLDR-0142a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0142: land D64 one_sided star_ledger + ledger 37 + hourly + asks + r-1510 answering n-2389",
+  "enqueued_at": 1797489775.4446046
+ },
+ {
+  "job_id": "TLDR-0144a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "land D64 one_sided star gate (n-2389 correction) + r-1513 + asks + hourly rates",
+  "enqueued_at": 1797490089.1534991
+ },
+ {
+  "job_id": "TLDR-B0307",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-0307.md",
+   "hq/lane_wakeup/TestB/20261217-0307.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: wakeup TestB 0307 fallback review OPS-LANE-WAKEUP-ravi-R1 checks 0/2"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "wakeup TestB 0307 fallback review OPS-LANE-WAKEUP-ravi-R1 checks 0/2 amended F7",
+  "enqueued_at": 1797495079.1565866
+ },
+ {
+  "job_id": "TLDR-0308",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-0308-resp.md",
+   "hq/lane_wakeup/Context/20261217-0308-resp.session.log",
+   "hq/lane_wakeup/Context/20261217-0308.md",
+   "hq/lane_wakeup/Context/20261217-0308.session.log",
+   "hq/lane_wakeup/TestB/20261217-0307-resp.md",
+   "hq/lane_wakeup/TestB/20261217-0307-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 105,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 0308 deadline-fallback review PDF-PANEL-IMAGE-U7S3P6-ravi-REG2 checks 5/5 recommend yes",
+   "catalog/done: Context 0308 deadline-fallback review PDF-PANEL-IMAGE-U7S3P6-ravi-REG2 checks 5/5 recommend yes",
+   "catalog/done: TestB response 0307 blocked",
+   "catalog/done: Context lane response 0308"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0308",
+  "enqueued_at": 1797495104.566936
+ },
+ {
+  "job_id": "ENG-invalidate-08121604",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEGMENT-U14-ravi-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-LEGIBILITY-U10-ravi-R8, PDF-LEGIBILITY-U9-ravi-R7, PDF-SEGMENT-U14-ravi-REG6",
+  "enqueued_at": 1797495137.3582253
+ },
+ {
+  "job_id": "ENG-review-08122065",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U7S3P6-ravi-REG2.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-PANEL-IMAGE-U7S3P6-ravi-REG2",
+  "enqueued_at": 1797495141.540353
+ },
+ {
+  "job_id": "ENG-critique-03130790",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL7.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-LEGIBILITY-U2-ravi-CAL7",
+  "enqueued_at": 1797495189.4501774
+ },
+ {
+  "job_id": "TLDR-0310b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/mint_critique.py",
+   "job_instances/PDF-FRESH-CHECK-U11-noema-R8.md",
+   "job_instances/PDF-FRESH-CHECK-U11-ravi-R8.md",
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R9.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R9.md",
+   "job_types/_claims/locks/PDF-FRESH-CHECK.fix.v12.lock"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 19,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "MINTCRIT C1 string-source+embedded-sha audit fix (planted) + repin FRESH-CHECK U11/U8 pairs video_json_sha; ravi PENDING = owed noema pass2 critique, not queue/pair freeze",
+  "enqueued_at": 1797495191.553107
+ },
+ {
+  "job_id": "ENG-invalidate-08132061",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U11-noema-R8.md",
+   "job_instances/PDF-FRESH-CHECK-U11-ravi-R8.md",
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R9.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R9.md",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL7.md",
+   "job_instances/PDF-PANEL-IMAGE-U7S3P6-ravi-REG2.md",
+   "job_instances/PDF-SEG-CONTEXT-U12S2-ravi-REG5.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-FRESH-CHECK-U11-noema-R8, PDF-FRESH-CHECK-U11-ravi-R8, PDF-FRESH-CHECK-U8-noema-R9, PDF-FRESH-CHECK-U8-ravi-R9, PDF-LEGIBILITY-U2-ravi-CAL7, PDF-PANEL-IMAGE-U7S3P6-ravi-REG2 +1 more",
+  "enqueued_at": 1797495201.5384698
+ },
+ {
+  "job_id": "TLDR-P0311",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-0311.md",
+   "hq/lane_wakeup/Production/20261217-0311.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 66,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0311 picked none critique CAL7 ravi flagged",
+  "enqueued_at": 1797495213.0374181
+ },
+ {
+  "job_id": "SWEEP-0314",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1565.md",
+   "hq/inbox_ravi/r-1566.md",
+   "hq/lane_wakeup/Production/20261217-0307-resp.md",
+   "hq/team_ravi/production-20261217-0311__production__0311.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

@@ -1,0 +1,25 @@
+session_id: 934576c1-66d7-499f-b55b-b513a7f78036
+03:07:32 step 1 RUN cd ~/workspace/section-zero/polish && pwd && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py && date
+03:07:32 step 1 EXIT 0 polish tree present, stamp 20261217-0307
+03:07:40 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) + plans/AGENTS.md + plans/job_types/AGENTS.md
+03:07:40 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read; worker layer only, no review/post/voice
+03:07:45 step 3 RUN ls -t plans/hq/lane_wakeup/TestB | head -20
+03:07:45 step 3 EXIT 0 previous wake 20261217-0303.md present, no -resp yet (resp-debt, not a pick block per v12/v15)
+03:07:48 step 4 RUN read plans/hq/lane_wakeup/TestB/20261217-0303.md
+03:07:48 step 4 EXIT 0 previous picked OPS-LANE-WAKEUP-ravi-R1 review, queued TLDR-B0303, actions for agent
+DECIDE stamp 20261217-0307, worker TestB-0307, jobcommit TLDR-B0307 (scheduled 03:04, run start 03:07)
+03:08:00 step 5 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:08:04 step 5 EXIT 0 fresh git fetched
+03:08:08 step 6 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+03:08:15 step 6 EXIT 0 seen ok, open 41 asks (40 REPEATED + A-240), lens allocation
+03:08:15 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0307 --side ravi --claim
+03:10:34 step 7 EXIT 0 REVIEW OPS-LANE-WAKEUP-ravi-R1 fallback fifth time, resp-debt=1 oldest 20261216-1552, mint-on-empty backlog freeze
+03:10:34 step 8 RUN read plans/job_instances/OPS-LANE-WAKEUP-ravi-R1.md fm + deliverables
+03:10:46 step 8 EXIT 0 instance IN_REVIEW claimed_by Context-0021 type_version 14 report TEST-OPS-LANE-WAKEUP-ravi-R1.md
+03:10:46 step 9 RUN deliverable checks verbatim from instance fm (2 checks) + read report + fresh-git presence
+03:10:53 step 9 EXIT 0 checks verbatim 0/2 (check1 exit1 checks1/2 no BLOCKED token; check2 exit1 v14 split/IN_REVIEW), report+instance in fresh git FETCH_HEAD d54748602
+03:11:12 step 10 RUN python3 plans/context/jobcommit.py TLDR-B0307 wakeup-TestB-0307-review-OPS-LANE-WAKEUP-ravi-R1 --files plans/hq/lane_wakeup/TestB/20261217-0307.md plans/hq/lane_wakeup/TestB/20261217-0307.session.log plans/hq/asks.jsonl --author ravi
+03:11:17 step 10 EXIT 35 jobcommit REFUSED: claims submitted for OPS-LANE-WAKEUP-ravi-R1 but instance not in --files; retry adding instance + report deliverable unchanged (worker does not stamp/edit)
+03:11:17 step 11 RUN python3 plans/context/jobcommit.py TLDR-B0307 ... --files TLDR session.log asks.jsonl plans/job_instances/OPS-LANE-WAKEUP-ravi-R1.md plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R1.md --author ravi
+03:11:32 step 11 EXIT 0 QUEUED TLDR-B0307 depth 2 (5 files); amend TLDR F7+session counts and requeue same id
+03:11:32 step 12 RUN python3 plans/context/jobcommit.py TLDR-B0307 amended --files TLDR session.log asks.jsonl instance report --author ravi
