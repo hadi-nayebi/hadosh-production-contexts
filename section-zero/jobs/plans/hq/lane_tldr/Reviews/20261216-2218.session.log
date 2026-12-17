@@ -1,0 +1,11 @@
+session_id: reviews-2218-worker-fc2d49fa-e59f-4d82-8f99-c05f287ca5b1
+RUN sync diff-first fetch 18 under fetch_gate 50 head 62fd788c31bc716bf1506699a3b123fc187e343a exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v13 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous 20261216-2208 (picked none, u4p2 sampled) and 20261216-2158 (U14-noema-R5 SUBMITTED, resp owed) exit 0
+RUN SZ_HEAD_SHA=62fd788c lane_wake.py --lane Reviews --worker Reviews-2218 --side noema --claim exit 0 REVIEW fallback PDF-FRESH-CHECK-U12-ravi-R4 duplicate of 2118 sample, ESCALATION resp-debt debt=1 oldest 20261216-2158
+DECIDE no CLAIMABLE in file scan; sample unsampled IN_REVIEW PDF-FRESH-CHECK-U14-ravi-R5 instead of duplicate U12; worker never stamps
+RUN fetch inbox_ravi/PDF-FRESH-CHECK-U14-ravi-R5-submit.md blob exit 0
+RUN 4 deliverable checks verbatim (blind/report/status/note) exit 0 0 0 0
+RUN sha256sum unit-14.pdf = 285de95c pinned exit 0; pdfimages all 10 panels 960x540; pdftotext cover+P5 exit 0
+DECIDE sample 5/5 correct V8 S1 T1 P6 P9, recommend agent cross-review verdict yes
+SKIP minting, side:ravi claim/build, own-production review, stamping, team/HQ/inbox post, voice note (worker layer)
