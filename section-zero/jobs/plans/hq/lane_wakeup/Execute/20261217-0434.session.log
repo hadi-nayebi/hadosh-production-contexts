@@ -1,0 +1,10 @@
+session_id: execute-0434-2c42fb91592bae22
+RUN sync.py exit 0 head a539511285c0b9159505e5cac573084ce9cb2bb2 fetch_changed 18 syncset 5/5 present
+DECIDE fresh types OPS-LANE-WAKEUP v15 / OPS-LANE-RESPOND v15 / OPS-LANE-TLDR v12 override scheduled v10/v9; report lane_wakeup/Execute
+RUN lane_wake.py --lane Execute --worker Execute-0434 --side noema --claim exit 0 REVIEW-DEADLINE fallback PDF-ASSEMBLE-U9-ravi-REG5 resp-debt debt=5 oldest 20261217-0355
+SKIP 8 side-ravi CLAIMABLE unlocked (side!=noema builder pick) and own-side SUBMITTED (cross-review only)
+RUN fetch.py exit 0 deliverables+segments+partner record from tree blobs
+RUN checks.py exit 0 8/8 deliverable checks verbatim, scene-lines PASS, font_pin_check --glyphs --overlay-ok exit 0
+RUN pdfinfo/pdffonts/sha256sum/panel_map keys exit 0 4 pages PatrickHand-Regular only sha matches P1-P12
+RUN pdftoppm render pages 1-2 exit 0 viewed score 79.0 raw 91.0 held≤79 scenes S1-S5 panels P1-P4 upright
+DECIDE verdict yes recommended; worker does not stamp, responder stamps fallback review
