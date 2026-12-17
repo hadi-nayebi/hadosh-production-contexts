@@ -1,0 +1,42 @@
+session_id: prod-20261216-1913-81504b15
+19:13:38 step 1 RUN cd ~/workspace/section-zero/polish && date ... && ls plans/hq/lane_tldr/Production | tail -20 && sed -n 1,240p plans/job_types/ops/OPS-LANE-TLDR.md
+19:13:38 step 1 EXIT 0 previous Production 1908 TLDR+resp present; OPS-LANE-TLDR v11 read
+19:14:12 step 2 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+19:14:17 step 2 EXIT 0 
+19:14:17 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+19:14:17 step 3 EXIT 0 seen
+19:14:17 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+19:14:18 step 4 EXIT 0 🔴 REPEATED A-34 MINT · mint graduated production instances claimable by ravi side into shared pool, or confirm production is caught up/held (Hadi 19:00) and
+19:14:18 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+19:14:18 step 5 EXIT 0 truth
+19:14:30 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1913 --side ravi --run-kind production --claim
+19:15:09 step 6 EXIT 0 [lane Production] killed now: none · unlocked: 1 ['ASSET-ADOPT-U7T-ravi-R6'] · running own: none · blocked own (agent's to route): none
+19:15:36 DECIDE claimed instance objective says ASSET-ADOPT v6 test round R6, conflicting with Production lane production-only rule; inspect instance/history before any execution
+19:15:36 step 7 RUN sed -n 1,220p plans/job_instances/ASSET-ADOPT-U7T-ravi-R6.md; grep -R "run_kind" -n plans/job_instances/ASSET-ADOPT-U7T-ravi-R6.md plans/hq/lane_tldr/Production/20261216-1908.md plans/hq/lane_tldr/Production/20261216-1908-resp.md
+19:15:36 step 7 EXIT 0 type_id: ASSET-ADOPT type_version: 6 lifecycle: CLAIMED claimed_by: Production-1913 run_kind: test 
+19:15:55 step 8 RUN for f in plans/job_instances/ASSET-ADOPT-U6T-ravi-R5.md plans/job_instances/ASSET-ADOPT-U5T-noema-R4.md plans/hq/lane_tldr/TestB/20261216-1845.md plans/hq/lane_tldr/TestB/20261216-1900-resp.md plans/hq/lane_tldr/TestB/20261216-1900.md plans/job_types/_later/ASSET-ADOPT.md; do echo ===$f===; sed -n 1,160p $f; done
+19:15:55 step 8 EXIT 0 history files read; bytes=24945
+19:16:14 step 9 RUN python3 plans/core/jobs/jobs.py --help; python3 plans/core/jobs/jobs.py seal --help
+19:16:14 step 9 EXIT 0 usage: jobs.py [-h]
+19:16:26 step 10 RUN python3 plans/core/jobs/jobs.py state --help; grep -R "BLOCKED" -n plans/core/jobs/jobs.py plans/core/jobs/lane_wake.py | head -80
+19:16:26 step 10 EXIT 0 usage: jobs.py state [-h] [--note NOTE] instance new
+19:16:49 step 11 RUN grep -n "run_kind\|run-kind" plans/core/jobs/lane_wake.py | head -100
+19:16:49 step 11 EXIT 0 55:# run_kind: production and picked continuously by a production lane. Test-first fallback (03:59):
+19:16:59 step 12 RUN sed -n 45,175p plans/core/jobs/lane_wake.py
+19:16:59 step 12 EXIT 0 # run_kind: production and picked continuously by a production lane. Test-first fallback (03:59):
+19:18:16 DECIDE picker MAIN-1905r fallback is deliberate: production caught up, idle capacity to graduation (Hadi 19:00); execute claimed test round, flag stale cron-body wording in TLDR
+19:18:16 step 13 RUN cat plans/context/units/unit-07/REF.md; jq . plans/context/assets/registry-test-ravi.json; sha256sum plans/context/units/unit-07/unit-07-storyboard-v7.pdf plans/context/units/unit-07/REF.md; pdfinfo plans/context/units/unit-07/unit-07-storyboard-v7.pdf | grep -E "^(Pages|File size):"; wc -c plans/context/units/unit-07/unit-07-storyboard-v7.pdf
+19:18:16 step 13 EXIT 0 2745c88571fc2e83dd31801928e69b1dfc1368366f49b7ce6221535bb5c7c8e6  plans/context/units/unit-07/unit-07-storyboard-v7.pdf
+19:18:35 step 14 RUN grep -F plans/context/units/unit-07/unit-07-storyboard-v7.pdf plans/context/units/unit-07/REF.md; grep -F unit-07-storyboard-v7.pdf plans/context/units/unit-07/REF.md | head -3; jq -e "[.entries[]|select(.id=="ADOPT-U7-STORYBOARD-V7-PDF" or .asset_path=="plans/context/units/unit-07/unit-07-storyboard-v7.pdf")]|length==0" plans/context/assets/registry-test-ravi.json
+19:18:35 step 14 EXIT 0 FULLPATH_GREP_EXIT:1 DUP_CHECK_EXIT:0 
+19:19:08 step 15 RUN cat plans/hq/inbox_ravi/ASSET-ADOPT-U6T-ravi-R5-submit.md
+19:19:08 step 15 EXIT 0 instance: ASSET-ADOPT-U6T-ravi-R5
+19:19:33 BLOCKED step 2 evidence REF.md cites basename+SHA but not asset_path verbatim; type forbids adoption
+19:19:33 step 16 RUN printf submit note > plans/hq/inbox_ravi/ASSET-ADOPT-U7T-ravi-R6-submit.md && python3 plans/core/jobs/jobs.py state ASSET-ADOPT-U7T-ravi-R6 BLOCKED --note "evidence plans/context/units/unit-07/REF.md does not cite asset_path verbatim"
+19:19:33 step 16 EXIT 0 BLOCKED
+19:19:58 step 17 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --what "remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA" --evidence "Production 1913 ASSET-ADOPT-U7T-ravi-R6 BLOCKED: REF.md names unit-07-storyboard-v7.pdf SHA 2745c885 but grep -F full asset_path exit 1; asset/evidence sha256 recomputed match pins"
+19:19:58 step 17 EXIT 0 A-49
+19:20:57 step 18 RUN write plans/hq/lane_tldr/Production/20261216-1913.md TLDR
+19:22:30 step 18 EXIT 0 TLDR written checks 3/4 blocked
+19:22:30 step 19 RUN python3 plans/context/jobcommit.py TLDR-P1913 "Production 1913 ASSET-ADOPT-U7T-ravi-R6 BLOCKED evidence verbatim path" --files plans/job_instances/ASSET-ADOPT-U7T-ravi-R6.md plans/hq/inbox_ravi/ASSET-ADOPT-U7T-ravi-R6-submit.md plans/hq/lane_tldr/Production/20261216-1913.md plans/hq/lane_tldr/Production/20261216-1913.session.log plans/hq/asks.jsonl --author ravi
+19:22:31 step 19 EXIT 0 2026-12-16 19:22:31 QUEUED TLDR-P1913 catalog/done (rowless): Production 1913 ASSET-ADOPT-U7T-ravi-R6 BLOCKED evidence verbatim path (5 files, depth 3)

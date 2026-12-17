@@ -1,0 +1,76 @@
+[
+ {
+  "job_id": "CLAIM-TestB-1919",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U9-ravi-R3.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-FRESH-CHECK-U9-ravi-R3 by TestB-1919 before work",
+  "enqueued_at": 1797466911.630628
+ },
+ {
+  "job_id": "TLDR-1935g",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1297.lock",
+   "hq/inbox_ravi/r-1297.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "pdf dropdown note",
+  "enqueued_at": 1797466938.8751967
+ },
+ {
+  "job_id": "TLDR-P1913",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Production/20261216-1913.md",
+   "hq/lane_tldr/Production/20261216-1913.session.log",
+   "job_instances/ASSET-ADOPT-U7T-ravi-R6.md"
+  ],
+  "deletes": [],
+  "lines_added": 68,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1913 ASSET-ADOPT-U7T-ravi-R6 BLOCKED evidence verbatim path",
+  "enqueued_at": 1797466951.468874
+ },
+ {
+  "job_id": "SWEEP-1922",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-1920-2__liaison__1920.md",
+   "hq/team_ravi/liaison-20261216-1920-3__liaison__1920.md",
+   "hq/team_ravi/liaison-20261216-1920-4__liaison__1920.md",
+   "hq/team_ravi/liaison-20261216-1920-5__liaison__1920.md",
+   "hq/team_ravi/liaison-20261216-1920-6__liaison__1920.md",
+   "hq/team_ravi/liaison-20261216-1920-7__liaison__1920.md",
+   "hq/team_ravi/liaison-20261216-1920-8__liaison__1920.md",
+   "hq/team_ravi/liaison-20261216-1920__liaison__1920.md"
+  ],
+  "deletes": [],
+  "lines_added": 88,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

@@ -81,7 +81,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U9-ravi-R3
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 3 unit-09 (new input; R1 unit-08, R2 unit-10): independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf (sha256 80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e)
   cold against transcript/visual/structure standards and the locked transcript; blind, non-maker; both sides run this same input (noema copy-mint at claim); mint-ahead fill enqueued 2026-12-16 (ravi-reviewer
@@ -143,6 +143,7 @@ history:
 - '2026-12-16T23:23:32+00:00 CLAIMED->BLOCKED step1 source sha mismatch: minted STANDARDS.draft.json 2e94a43691abd42278a06a103fcf1276e626aacb0a5531a04cc98d22bf1617ba != actual 887720cd17a0f89dc35293a38b9d40632348addf464614c884e2cc3ac82f0975;
   blind check exit1; owner mint remint at current standards sha'
 - '2026-12-16T23:32:10+00:00 BLOCKED->CLAIMABLE attempt 1: repinned STANDARDS b0420790 current; all source shas verified match 18:3x sprint; A-14'
+- 2026-12-17T00:21:48+00:00 CLAIMABLE->CLAIMED by TestB-1919
 attempt_history:
 - id: PDF-FRESH-CHECK-U9-ravi-R3
   by: TestB-1819
@@ -151,10 +152,13 @@ attempt_history:
   cause: repinned STANDARDS b0420790 current; all source shas verified match 18:3x sprint; A-14
 changes:
 - repinned STANDARDS b0420790 current; all source shas verified match 18:3x sprint; A-14
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: TestB-1919
+claimed_at: '2026-12-17T00:21:48+00:00'
+kill_at: '2026-12-17T00:41:48+00:00'
 chain_strikes: 0
+skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
+skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

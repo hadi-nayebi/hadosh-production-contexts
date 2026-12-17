@@ -92,8 +92,8 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U7T-ravi-R6
 type_version: 6
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: evidence plans/context/units/unit-07/REF.md does not cite asset_path verbatim
 objective: 'ASSET-ADOPT v6 test round R6 (ravi): adopt pre-existing unit-07 storyboard PDF plans/context/units/unit-07/unit-07-storyboard-v7.pdf into per-side test registry plans/context/assets/registry-test-ravi.json
   as ADOPT-U7-STORYBOARD-V7-PDF; evidence plans/context/units/unit-07/REF.md names the PDF with SHA 2745c885; new input after U6 R5 (vary input); same input/version both sides; test entries never merge
   into canonical registry.json; CLAIMABLE lane pick, no hand run; minted sprint 1912 to refill Context builder (A-29)'
@@ -127,7 +127,7 @@ deadline: ''
 claimed_by: Production-1913
 claimed_at: '2026-12-17T00:15:04+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T00:19:33+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -153,6 +153,7 @@ history:
 - 2026-12-17T00:14:39+00:00 PLANNED->PENDING minted
 - 2026-12-17T00:15:03+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T00:15:04+00:00 CLAIMABLE->CLAIMED by Production-1913
+- 2026-12-17T00:19:33+00:00 CLAIMED->BLOCKED evidence plans/context/units/unit-07/REF.md does not cite asset_path verbatim
 kill_at: '2026-12-17T00:25:04+00:00'
 ---
 
