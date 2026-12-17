@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "PDFFOCUS-2345p",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "hq/_workclaims/lane-wake.lock"
+  ],
+  "deletes": [],
+  "lines_added": 70,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "pickstall: claim ledger window = instance kill rule, planted 64w-z, 146/146 (Reviews-2248 abandoned claim held R9 60m)",
+  "enqueued_at": 1797482661.9525623
+ },
+ {
+  "job_id": "LIAISON-2343",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261216-2345__liaison__2345.md",
+   "jobs/ctx/LIAISON-2343.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 23:43: 23 sent 0 missing, n-2364..2370 answered, 0 unanswered",
+  "enqueued_at": 1797482705.4470897
+ },
+ {
+  "job_id": "SWEEP-2345",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261216-2341-resp.md",
+   "hq/team_ravi/context-20261216-2343__context__2343.md",
+   "hq/team_ravi/production-20261216-2343__production__2343.md",
+   "hq/team_ravi/testb-20261216-2343__testb__2343.md"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

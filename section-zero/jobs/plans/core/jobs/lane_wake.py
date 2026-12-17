@@ -406,6 +406,27 @@ def load_mint_queue(path=None):
     except Exception as e:
         return [], f"mint_queue.json unreadable ({e})"
 
+_GATE_TREE = None
+def queue_gate_errs(entry, gate_fn=None):
+    """A-126 landed-tree gate (n-2367, third recurrence): a queued fill whose
+    source is absent at the landed head or whose pin is stale vs head must
+    not mint silently. Returns [named errors]; empty = may mint. Refusal
+    leaves the entry queued for the lead -- never guess a repin (registry
+    re-pin at mint-on-claim, n-2359, is a separate decision, not here).
+    Gate unreadable = refuse (fail closed), named in the log."""
+    if gate_fn is not None:
+        return list(gate_fn(entry) or [])
+    global _GATE_TREE
+    try:
+        import mint_queue_gate
+        if _GATE_TREE is None:
+            _GATE_TREE = mint_queue_gate.Tree(
+                os.environ.get("SZ_REPO") or REPO,
+                os.environ.get("SZ_HEAD_REF") or "FETCH_HEAD")
+        return mint_queue_gate.validate_entry(entry, _GATE_TREE)
+    except BaseException as e:
+        return [f"mint_queue gate unavailable ({str(e).splitlines()[0] if str(e) else e}) -- refusing (fail closed)"]
+
 def _swap_fill(fm, new_iid, new_side):
     """Copy-mint fill from the claimed instance: declared instance_fill keys + routing fields,
     instance id and lead inbox swapped everywhere they occur. Same source pins, same input."""
@@ -441,7 +462,7 @@ def _swap_fill(fm, new_iid, new_side):
     return fill
 
 def mint_on_claim(claimed, instances, mint_fn=None, grads=None, holds=None, stars=None,
-                  queue=None, queue_path=None, type_version=None):
+                  queue=None, queue_path=None, type_version=None, gate_fn=None):
     """Top up after a test claim stands. instances = fm dicts (claimed included, CLAIMED).
     Returns (minted_ids, log_lines, queue_changed). Never raises: a mint failure logs, claim stands.
     queue given = in-memory (selftest; caller owns it, mutated copy returned via queue_changed flag
@@ -522,6 +543,11 @@ def mint_on_claim(claimed, instances, mint_fn=None, grads=None, holds=None, star
                 logs.append(f"queue {fiid}: round {fgot[1]} <= claimed round {rnd}; entry left for lead"); i += 1; continue
             if fgot[1] not in inflight_rounds and fgot[1] not in new_rounds and len(new_rounds) >= room:
                 logs.append(f"queue {fiid}: round would pass graduation cap (stars {stars}, room {room}); entry left"); i += 1; continue
+            if on_disk or gate_fn is not None:
+                gerrs = queue_gate_errs(entry, gate_fn)
+                if gerrs:
+                    logs.append(f"queue {fiid}: mint_queue gate REFUSED -- " + "; ".join(gerrs) + "; entry left, mint nothing")
+                    i += 1; continue
             try:
                 mint_fn(tid, dict(fill))
             except BaseException as e:
@@ -547,7 +573,7 @@ def mint_on_claim(claimed, instances, mint_fn=None, grads=None, holds=None, star
         return minted, logs, False
 
 def mint_on_empty(side, instances, mint_fn=None, grads=None, holds=None, stars=None,
-                  queue=None, queue_path=None, lane_names=None, type_lanes_fn=None):
+                  queue=None, queue_path=None, lane_names=None, type_lanes_fn=None, gate_fn=None):
     """A-109 mint-on-empty: mint_on_claim only fires after a claim, so a lane with
     nothing claimable never drains mint_queue (deadlock: claimable 0 on all lanes
     while authored fills sat queued, sprint 22:42). When pick finds no build work
@@ -607,6 +633,11 @@ def mint_on_empty(side, instances, mint_fn=None, grads=None, holds=None, stars=N
             if fgot[1] not in inflight and room <= 0:
                 logs.append(f"queue {fiid}: round would pass graduation cap ({tid} stars {stars.get(tid, 0)} + "
                             f"rounds in flight {sorted(inflight)} reach graduation, room {room}); entry left"); i += 1; continue
+            if on_disk or gate_fn is not None:
+                gerrs = queue_gate_errs(entry, gate_fn)
+                if gerrs:
+                    logs.append(f"queue {fiid}: mint_queue gate REFUSED -- " + "; ".join(gerrs) + "; entry left, mint nothing")
+                    i += 1; continue
             try:
                 mint_fn(tid, dict(fill))
             except BaseException as e:
@@ -1055,6 +1086,17 @@ def selftest():
                                     mint_fn=boom, grads={}, holds={}, stars={"T": 2},
                                     queue=[Q("T-U2-ravi-R6")], lane_names={"builder"}, type_lanes_fn=_tl)
     assert minted == [] and any("graduation cap" in l for l in logs), logs; ok += 1  # 56e cap-bound (stars 2 + 3 in flight): no new round
+    # 56f-g A-126 mint_queue gate at consume (n-2367): refused fill never mints, entry left
+    _gate = lambda e: ["source absent at head: plans/x.pdf (planted)"] if "R2" in e["fill"]["instance_id"] else []
+    minted, logs, _qc = mint_on_empty("ravi", [], mint_fn=lambda t, f: f["instance_id"], grads={}, holds={},
+                                      stars={}, queue=[Q("T-U2-ravi-R2"), Q("T-U3-ravi-R3")],
+                                      lane_names={"builder"}, type_lanes_fn=_tl, gate_fn=_gate)
+    assert minted == ["T-U3-ravi-R3"] and any("gate REFUSED" in l and "absent at head" in l for l in logs), (minted, logs); ok += 1  # 56f mint-on-empty: gate-refused fill skipped named, next usable mints
+    minted, logs, _ = mint_on_claim(claimed, [claimed, MF("T-U1-noema-R1")],
+                                    mint_fn=lambda t, f: f["instance_id"], grads={}, holds={}, stars=0,
+                                    queue=[Q("T-U2-ravi-R2"), Q("T-U2-noema-R2")], type_version=3,
+                                    gate_fn=lambda e: ["stale pin for plans/registry.json (planted)"])
+    assert minted == [] and sum("gate REFUSED" in l for l in logs) == 2, (minted, logs); ok += 1  # 56g mint-on-claim: every gate-refused fill left, nothing minted
     import tempfile as _tf
     _lp = os.path.join(_tf.mkdtemp(), "ledger.jsonl")
     record_claim("T-U1-ravi-R1", "Context-1441", path=_lp, now=1000.0)
@@ -1075,6 +1117,13 @@ def selftest():
     assert claim_ledger_refusal("T-REACT", "Execute-2100", path=_lp, now=1600.0, reactivated_at=1500.0) is None; ok += 1  # 64b BLOCKED->CLAIMABLE reactivation supersedes older ledger row (watchdog2053)
     record_claim("T-REACT", "Forward-2105", path=_lp, now=1550.0)
     assert claim_ledger_refusal("T-REACT", "Execute-2100", path=_lp, now=1600.0, reactivated_at=1500.0) is not None; ok += 1  # 64c claim after reactivation still refuses
+    # 64w-z pickstall-2320: window is the instance kill rule (Reviews-2248 held U9T-noema-R9 60 m on a 10 m job)
+    _lp3 = os.path.join(_tf.mkdtemp(), "ledger.jsonl"); record_claim("ADOPT-noema-R9", "Reviews-2248", path=_lp3, now=5000.0)
+    assert claim_window_s({"kill_at_minutes": 10}) == 600 and claim_window_s({}) == CLAIM_WINDOW_S \
+        and claim_window_s({"kill_at_minutes": "x"}) == CLAIM_WINDOW_S and claim_window_s({"kill_at_minutes": 999}) == CLAIM_WINDOW_S; ok += 1  # 64w window from kill_at, fallback + ceiling
+    assert "Reviews-2248" in (claim_ledger_refusal("ADOPT-noema-R9", "Forward-2254", path=_lp3, now=5000.0 + 300, window_s=600) or ""); ok += 1  # 64x live claim inside kill window still refuses
+    assert claim_ledger_refusal("ADOPT-noema-R9", "Forward-2302", path=_lp3, now=5000.0 + 601, window_s=600) is None; ok += 1  # 64y dead past kill_at: freed (was refused to 3600 s)
+    assert claim_ledger_refusal("ADOPT-noema-R9", "Forward-2302", path=_lp3, now=5000.0 + 601) is not None; ok += 1  # 64z default call keeps old 3600 s behaviour (callers opt in)
     assert reactivated_at({"history": ["2026-12-17T01:30:54+00:00 BLOCKED->CLAIMABLE attempt 1: x"]}) == 1797471054.0; ok += 1  # 64d history transition parses
     assert reactivated_at({"history": ["2026-12-17T01:00:00+00:00 CLAIMABLE->BLOCKED x"]}) is None; ok += 1  # 64e non-CLAIMABLE transition ignored
     redo = MF("PDF-FRESH-CHECK-U8-ravi-R1-R", "CLAIMED", objective="redo ravi side",
@@ -1276,7 +1325,7 @@ def selftest():
     assert not _okp and "untouched" in _det and open(_pd).read() == "X = 2\n", _det; ok += 1  # A-96 broken candidate refused, dest byte-identical
     _okp, _det = atomic_promote(_pd, _pd)
     assert not _okp and open(_pd).read() == "X = 2\n" and not [f for f in os.listdir(d) if f.startswith(".lane_wake.promote-")], _det; ok += 1  # A-96 in-place refused, no temp left
-    print(f"lane_wake selftest PASS {ok}/142")
+    print(f"lane_wake selftest PASS {ok}/148")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
@@ -1345,8 +1394,22 @@ def reactivated_at(fm):
         best = ts if best is None else max(best, ts)
     return best
 
-def claim_ledger_refusal(iid, worker, path=None, now=None, reactivated_at=None):
+def claim_window_s(fm):
+    """pickstall-2320: the ledger window is the instance's own kill rule, never a flat hour.
+    Reviews-2248 claimed ASSET-ADOPT-U9T-noema-R9 (kill_at_minutes 10), abandoned it before
+    the claim commit landed, and the flat 3600 s window refused Forward/Execute/Reviews for
+    ~60 min (eight wakes 22:54-23:05+) beside a CLAIMABLE instance. A claim older than the
+    instance's kill_at_minutes is dead by the engine's kill rule (template kill_at = 2x size
+    bucket). Missing/invalid kill_at_minutes falls back to CLAIM_WINDOW_S (60 m kill rule)."""
+    try:
+        k = float((fm or {}).get("kill_at_minutes") or 0)
+    except (TypeError, ValueError):
+        k = 0
+    return min(CLAIM_WINDOW_S, k * 60) if k > 0 else CLAIM_WINDOW_S
+
+def claim_ledger_refusal(iid, worker, path=None, now=None, reactivated_at=None, window_s=None):
     path = path or CLAIM_LEDGER; now = now or _time.time()
+    window_s = CLAIM_WINDOW_S if window_s is None else window_s
     try: lines = open(path).read().splitlines()
     except OSError: return None
     for line in reversed(lines):
@@ -1355,7 +1418,7 @@ def claim_ledger_refusal(iid, worker, path=None, now=None, reactivated_at=None):
         if r.get("iid") != iid: continue
         if r.get("released"): return None  # kill+reactivate release: dead claim no longer blocks
         if reactivated_at and float(r.get("ts", 0)) < reactivated_at: return None  # superseded by landed reactivation (watchdog2053)
-        if now - float(r.get("ts", 0)) > CLAIM_WINDOW_S: return None
+        if now - float(r.get("ts", 0)) > window_s: return None  # per-instance kill window (pickstall-2320)
         if r.get("worker") and r["worker"] != worker:
             return f"claimed by {r['worker']} {int((now-float(r['ts']))/60)}m ago (local claim ledger; instance file may have been sync-overwritten)"
         return None
@@ -1573,7 +1636,7 @@ def main():
     def _refuse(c):
         try: skill_for(c[4]); style_for(c[4])
         except Exception as e: return f"SKILL/STYLE: {e} — do not run without the declared craft/examples"
-        r = claim_ledger_refusal(c[2], a.worker, reactivated_at=reactivated_at(c[4]))
+        r = claim_ledger_refusal(c[2], a.worker, reactivated_at=reactivated_at(c[4]), window_s=claim_window_s(c[4]))
         if r: return r
         r, note = fresh_claim_state(c[2], a.worker)
         if note: print(f"WARN {c[2]}: {note}")
