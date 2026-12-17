@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U1-ravi-CAL9
 type_version: 16
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-01 at current version, ravi side (D31 calibration on known answers, Hadi 2026-12-16 12:53): judge the Hadi-approved anchor plans/context/units/unit-01/unit-01-APPROVED-v9.pdf
   (sha256 3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98, pinned in plans/context/units/unit-01/STAMPS.md); expected verdict PASS on every page (approved pages never fail a standard);
@@ -244,6 +244,7 @@ history:
 - '2026-12-17T21:23:57+00:00 RUNNING->SUBMITTED output anchor U1 CAL9: 5 balloon pages pass V43 (5px@400=13.5 norm, p16 10px), 11 non-balloon pages fail null by construction - type/mint fault not PDF; checks
   6/6'
 - 2026-12-17T21:26:48+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-17T21:40:49+00:00 IN_REVIEW->DONE cross-review noema-pipeline-next1638 sample5 0 wrong honest fail_count 11 type/mint fault
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 kill_at: '2026-12-17T21:39:17+00:00'
 step_stamps_missing: true
@@ -257,6 +258,12 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-17T21:26:48+00:00'
+review:
+  by: noema-pipeline-next1638
+  verdict: 'yes'
+  evidence: 'cross-review noema answering r-1987 oldest-in-review: sample 5 claims 0 wrong - checklist pdf_sha 3900601b matches approved anchor pin, 16 panels anchor-p1..p16 complete, pass p2-p5+p16 (5px@400=13.5 norm vs V43 floor 9, p16 10px), 11 non-balloon pages fail caption_px null by construction, submit fail_count 11 verdict fail consistent, render_width 400 reader TestB-1618 non-maker; expected PASS-every-page impossible on anchor panel_ids covering non-balloon pages = type/mint fault A-261 family not PDF/worker, honest calibration result; verdict yes'
+  at: '2026-12-17T21:40:49+00:00'
+reviewed_at: '2026-12-17T21:40:49+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
