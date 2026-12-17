@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261216-2259-111715-27898
+22:59:12 step 1 RUN ls plans/hq/lane_wakeup/Context/; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+22:59:20 step 1 EXIT 0 OPS-LANE-WAKEUP v13 read; previous 2256 pair present
+22:59:24 step 2 RUN cat 20261216-2256.md; head 20261216-2256.session.log; date
+22:59:24 step 2 EXIT 0 prev 2256 picked none exit 4 resp-debt debt=5 oldest 20261216-0944, resp present
+22:59:33 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+22:59:37 step 3 EXIT 0 01c7d542a Forward 2254 resp accept
+22:59:42 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+22:59:43 step 4 EXIT 0 asks seen/open/lens in scratch ctx2259-asks.txt
+22:59:47 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2259 --side ravi --claim
+23:00:24 step 5 EXIT 4 lane_wake output in scratch ctx2259-lane_wake.txt
+DECIDE picked none exit 4 is repeat of open A-47 (C149) and resp-debt A-99; no new ask added, A-47 re-printed as the MINT ask per ask contract
+23:00:35 step 6 RUN write plans/hq/lane_wakeup/Context/20261216-2259.md wakeup report
+23:00:53 step 6 EXIT 0 wakeup report written 4100 bytes
+23:00:53 step 7 RUN grep -c bound lines in 20261216-2259.md (picked/stamps/checks/commit/findings/session/history_read/actions/worker_session)
+23:00:53 step 7 EXIT 0 each bound line exactly once
+23:00:58 step 8 RUN python3 plans/context/jobcommit.py TLDR-2259 "Context wakeup 2259 picked none exit 4" --files plans/hq/lane_wakeup/Context/20261216-2259.md plans/hq/lane_wakeup/Context/20261216-2259.session.log plans/hq/asks.jsonl --author ravi
+23:00:59 step 8 EXIT 0 2026-12-16 23:00:59 QUEUED TLDR-2259 catalog/done (rowless): Context wakeup 2259 picked none exit 4 (3 files, depth 3) 
