@@ -745,6 +745,29 @@ def audit(iid, fm, cache, tv):
             elif len(set(_sg)) != len(_sg):
                 f.append(("C26", f"standards_groups {_sg_raw!r} duplicates a group",
                           "dedupe standards_groups, both copies"))
+    # C27 compartment + info_flow name the layer this round writes in
+    # (queueR415): TEMPLATE compartment is the depth the type WRITES at
+    # (video|unit|segment|scene|beat|none; checker: target_paths must sit
+    # at this depth) and info_flow is one named production stage. Audit
+    # never read either, so an open test round with both missing, a typo'd
+    # compartment (segmnt), or an invented info_flow stage audited [] clean
+    # on pristine code, all three shapes planted
+    # [c27-compartment-info-flow-blind]. A round whose layer is unnamed or
+    # misspelled cannot be checked for writing at the wrong depth -- the
+    # compartment edge is exactly what keeps change local. Sampled live
+    # PDF-FRESH-CHECK carries compartment unit / info_flow review.
+    # Production exempt like C14/C16-C26.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        _compartment = str(fm.get("compartment") or "").strip().lower()
+        if _compartment not in ("video", "unit", "segment", "scene", "beat", "none"):
+            f.append(("C27", f"compartment {fm.get('compartment')!r} is not a write depth video|unit|segment|scene|beat|none",
+                      "stamp compartment to the depth this type writes at, both copies"))
+        _flow = str(fm.get("info_flow") or "").strip()
+        if _flow not in ("conversation->standards", "transcript", "transcript->PDF",
+                         "PDF->assets", "assets->JSON", "JSON->live", "A/B",
+                         "review", "ops"):
+            f.append(("C27", f"info_flow {fm.get('info_flow')!r} is not a named production stage",
+                      "stamp info_flow to one TEMPLATE stage, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1222,6 +1245,28 @@ def selftest():
         _c26({"standards_groups": ["visual", "visual"]}))
     chk("C26 production missing groups clean",
         not _c26({"run_kind": "production"}))
+    # C27 plants: compartment + info_flow name the write layer (queueR415)
+    def _c27(mut):
+        return any(c == "C27" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        **mut),
+                   {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C27 unit/review layer clean",
+        not _c27({"compartment": "unit", "info_flow": "review"}))
+    chk("C27 none/ops layer clean",
+        not _c27({"compartment": "none", "info_flow": "ops"}))
+    chk("C27 missing compartment + info_flow flagged", _c27({}))
+    chk("C27 typo compartment flagged",
+        _c27({"compartment": "segmnt", "info_flow": "review"}))
+    chk("C27 invented info_flow flagged",
+        _c27({"compartment": "unit", "info_flow": "pdf-to-live"}))
+    chk("C27 production missing layer clean",
+        not _c27({"run_kind": "production"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
