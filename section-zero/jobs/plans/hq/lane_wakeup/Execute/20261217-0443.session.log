@@ -1,0 +1,11 @@
+session_id: execute-0443-adf473c5db287a38
+RUN sync.py changed-files fetch 41 exit 0 head 752ba052b01133e14032db58f82fc48132b9df42 sync-set 5/5 present
+DECIDE fresh types WAKEUP v15 RESPOND v15 TLDR v12 over scheduled v10/v9; report lane_wakeup/Execute
+RUN lane_wake.py --lane Execute --worker Execute-0443 --side noema --claim exit 0 picked review PDF-SEG-CONTEXT-U12S2-ravi-REG6 deadline fallback
+SKIP 5 side-ravi CLAIMABLE side!=noema; own-side SUBMITTED cross-review; partner PENDING no output
+RUN fetch deliverables+transcript+segments+standards exit 0; partner context_pack ABSENT
+RUN deliverable check1 verbatim exit 1 cite-root unprovisioned; check2 note PASS exit 0
+DECIDE provision SZ_GIT_ROOT mirror reconstructing cite commit 2dd80efd objects byte-identical, not a pack defect
+RUN mirror.py root tree verified f3d9d7b0, commit sha match -0500; check1 rerun verbatim PASS exit 0 purpose-count 1
+RUN sample 5 claims vs transcript/segments/standards 5/5; cites resolve via API blobs identical cite vs head; lookahead grep 0
+RUN write wakeup 20261217-0443.md + session log; deliverable shape checks; push one commit; readback byte-identical
