@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U14-noema-R26
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R26 v12, noema side, unit-14: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG6/unit-14.pdf (sha256 33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9)
   produced by DONE PDF-ASSEMBLE-U14-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first
@@ -113,13 +113,14 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: noema-pipeline-next1848
+claimed_at: '2026-12-17T23:43:44+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T23:43:44+00:00'
+own_minutes: 10
+seal_output: plans/job_instances/PDF-FRESH-CHECK-U14-noema-R26/fresh_check_33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9.md
 attempts: 0
 side: noema
 run_kind: test
@@ -167,6 +168,8 @@ critique:
 history:
 - 2026-12-17T22:20:28+00:00 PLANNED->PENDING minted
 - 2026-12-17T23:32:17+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1835
+- 2026-12-17T23:43:44+00:00 CLAIMABLE->CLAIMED by noema-pipeline-next1848 (clean CLAIMABLE Noema pri1 blind copy, ravi copy CLAIMABLE at probe, checker not in chain_makers; no movable Ravi seal after 0d1dba94 n-2669: recent batches dcbbc4dc/abadd477 carry no Ravi seal, OPS-LANE-RESPOND-ravi-R5-R CLAIMED Context-1840, FRESH U12-ravi-R101-R BLOCKED TestB-1831, Noema seals not self-reviewed)
+- 2026-12-17T23:43:44+00:00 CLAIMED->SUBMITTED output fresh_check_33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9.md done 0.645 (standards 14 pass 7 fail 47 N/A, panels 6 pass 4 fail P5/P6/P7/P9, report+note checks PASS locally, status done math verified weight1 20/31, pdfscore not importable in sparse local layout)
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
