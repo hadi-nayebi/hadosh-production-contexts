@@ -1,0 +1,12 @@
+session_id: learning-0447-worker-8c54303f
+RUN sync merge_sync.py head 8c54303f5231baf6dc64e8e749edfc132e1a95bc exit 0 merged_from_local 92 priority 30 rest 49 named sha-ok
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Learning=condenser exit 0
+RUN read prev Learning 0437 + 0419 TLDRs, resp absent both exit 0
+RUN SZ_HEAD_SHA=8c54303f lane_wake.py --lane Learning --worker Learning-0447 --side noema --claim exit 5 critique assigned, unlocked 2, resp-debt stamped debt=1 (tree debt 2)
+DECIDE no condenser claimable; do assigned critique pass 2, never mint
+RUN mint_critique.py audit --ids OPS-LANE-RESPOND-noema-R5 exit 0 clean p1
+RUN read instance + dependency DONE + input exists + 4 source shas match exit 0
+RUN jobs.py critique OPS-LANE-RESPOND-noema-R5 --pass 2 --by Learning --side noema --verdict clean exit 0 ENG-critique-09504626 queued
+BLOCKED condenser pool empty 52nd wake, genesis mint / park-stop-cron owed by lead
+SKIP minting, team/HQ/inbox/dashboard, voice note (worker layer)
+DECIDE TLDR picked none shape, critique in findings, actions route debt + empty-pool closure
