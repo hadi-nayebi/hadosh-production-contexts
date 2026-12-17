@@ -1,0 +1,61 @@
+session_id: worker-2054895f-c4e4-4244-a676-6823824c4b54
+01:24:28 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0124 --side ravi --claim
+01:25:13 step 1 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+01:25:18 step 2 RUN ls -la plans/job_instances/PDF-LEGIBILITY-U9-noema-R7/ plans/job_instances/PDF-LEGIBILITY-U9-ravi-R7/ 2>&1; echo ---INSTANCE---; cat plans/job_instances/PDF-LEGIBILITY-U9-noema-R7.md
+01:25:18 step 2 EXIT 0 plans/job_instances/PDF-LEGIBILITY-U9-noema-R7/:
+01:25:24 step 3 RUN cat plans/job_instances/PDF-LEGIBILITY-U9-noema-R7/checklist.json; echo; echo ---PARTNER---; cat plans/job_instances/PDF-LEGIBILITY-U9-ravi-R7/checklist.json; echo; echo ---SUBMIT---; cat plans/hq/inbox_noema/PDF-LEGIBILITY-U9-noema-R7-submit.md 2>&1; echo ---PDF---; ls -l plans/job_instances/PDF-ASSEMBLE-U9-noema-R2/unit-09.pdf plans/job_instances/PDF-ASSEMBLE-U9-noema-R2/record.txt 2>&1; cat plans/job_instances/PDF-ASSEMBLE-U9-noema-R2/record.txt 2>&1
+01:25:24 step 3 EXIT 0 {
+01:25:30 step 4 RUN python3 - <<'PY'
+import subprocess, re
+try:
+ import yaml
+except: yaml=None
+t=open('plans/job_instances/PDF-LEGIBILITY-U9-noema-R7.md').read()
+fm=t.split('---',2)[1]
+import yaml as y
+d=y.safe_load(fm)
+for i,dl in enumerate(d['deliverables']):
+ p=subprocess.run(dl['check'],shell=True,text=True,capture_output=True)
+ print(i,dl['kind'],'exit',p.returncode,(p.stdout+p.stderr).strip()[:200])
+PY
+01:25:32 step 4 EXIT 0 0 checklist exit 0 true
+01:25:37 step 5 RUN cd ~/workspace/section-zero/repo && git ls-tree -r --name-only FETCH_HEAD | grep -E 'PDF-LEGIBILITY-U9-noema-R7|PDF-ASSEMBLE-U9-noema-R2/unit-09' | head -20; git log -1 --oneline FETCH_HEAD
+01:25:37 step 5 EXIT 0 section-zero/jobs/plans/hq/inbox_noema/PDF-LEGIBILITY-U9-noema-R7-submit.md
+01:25:42 step 6 RUN mkdir -p ~/workspace/scratch/ctx0124 && cd ~/workspace/section-zero/repo && for i in 1 2 3 4; do git show FETCH_HEAD:section-zero/jobs/plans/job_instances/PDF-LEGIBILITY-U9-noema-R7/render-$i.png > ~/workspace/scratch/ctx0124/render-$i.png; done && git show FETCH_HEAD:section-zero/jobs/plans/job_instances/PDF-LEGIBILITY-U9-noema-R7/checklist.json > ~/workspace/scratch/ctx0124/checklist.json && python3 -c "
+import struct,glob,hashlib
+for f in sorted(glob.glob('/home/hatch/workspace/scratch/ctx0124/render-*.png')):
+ d=open(f,'rb').read(); print(f.split('/')[-1], struct.unpack('>I',d[16:20])[0], struct.unpack('>I',d[20:24])[0], len(d))
+print('checklist git==local', open('/home/hatch/workspace/scratch/ctx0124/checklist.json','rb').read()==open('/home/hatch/workspace/section-zero/polish/plans/job_instances/PDF-LEGIBILITY-U9-noema-R7/checklist.json','rb').read())
+" && cd ~/workspace/section-zero/polish && sha256sum plans/job_instances/PDF-ASSEMBLE-U9-noema-R2/unit-09.pdf && pdffonts plans/job_instances/PDF-ASSEMBLE-U9-noema-R2/unit-09.pdf && pdfinfo plans/job_instances/PDF-ASSEMBLE-U9-noema-R2/unit-09.pdf | head -20
+01:25:43 step 6 EXIT 0 render-1.png 400 283 8300
+01:25:48 step 7 RUN python3 - <<'PY'
+import json
+c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U9-noema-R7/checklist.json'))
+p=json.load(open('plans/job_instances/PDF-LEGIBILITY-U9-ravi-R7/checklist.json'))
+print('panels',len(c['panels']),'fails',sum(x['verdict']=='fail' for x in c['panels']),'rules',set(x['rule'] for x in c['panels']),'fix',set(x['fix_type'] for x in c['panels']))
+print('norm 5.46*1080/400',5.46*1080/400,'5.23 norm',5.23*1080/400)
+print('partner diffs',[(a['panel_id'],a,b) for a,b in zip(c['panels'],p['panels']) if a!=b])
+print('reader',c['reader_run'],'partner reader',p['reader_run'],'same pdf_sha',c['pdf_sha']==p['pdf_sha'])
+# caption_px derivation: 11.5pt *400/842 page width? cap height ratio?
+print('11.5*400/842',11.5*400/842)
+PY
+pdftotext -layout plans/job_instances/PDF-ASSEMBLE-U9-noema-R2/unit-09.pdf - | head -60
+01:25:48 step 7 EXIT 0 panels 12 fails 12 rules {'V5'} fix {'PDF-ASSEMBLE'}
+01:25:59 step 8 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; echo ---OPEN---; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+01:26:00 step 8 EXIT 0 seen
+01:26:08 step 9 RUN python3 - <<'PY'
+import hashlib, yaml
+d=yaml.safe_load(open('plans/job_instances/PDF-LEGIBILITY-U9-noema-R7.md').read().split('---',2)[1])
+for s in d['source']:
+ try:
+  h=hashlib.sha1(open(s['path'],'rb').read()).hexdigest()[:40]
+  # git blob sha
+  import subprocess; g=subprocess.check_output(['git','hash-object',s['path']],text=True).strip()
+  print(s['path'], 'match' if g==s['sha'] else f"MISMATCH pinned {s['sha'][:12]} local {g[:12]}")
+ except Exception as e: print(s['path'],e)
+PY
+date '+%H:%M:%S'
+01:26:09 step 9 EXIT 0 plans/job_instances/PDF-ASSEMBLE-U9-noema-R2/unit-09.pdf match
+01:26:30 DECIDE recommend verdict yes: sampled claims match, partner diff is A-136 captionless-panel shape only, render checks pass on git bytes
+01:26:34 step 10 RUN python3 plans/context/jobcommit.py TLDR-0124 'Context wakeup 0124 cross-review PDF-LEGIBILITY-U9-noema-R7 evidence' --files plans/hq/lane_wakeup/Context/20261217-0124.md plans/hq/lane_wakeup/Context/20261217-0124.session.log plans/hq/asks.jsonl --author ravi
+01:26:35 step 10 EXIT 0 2026-12-17 01:26:35 QUEUED TLDR-0124 catalog/done (rowless): Context wakeup 0124 cross-review PDF-LEGIBILITY-U9-noema-R7 evidence (3 files, depth 1)

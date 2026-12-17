@@ -1,0 +1,108 @@
+[
+ {
+  "job_id": "TLDR-0107a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided binds real producer shape (n-2380 major): presence + claimed_by side token, plants 116/116; answer n-2379/80/81 r-1486",
+  "enqueued_at": 1797487831.0290856
+ },
+ {
+  "job_id": "TLDR-0124",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-0124-resp.md",
+   "hq/lane_wakeup/Context/20261217-0124-resp.session.log",
+   "hq/lane_wakeup/Context/20261217-0124.md",
+   "hq/lane_wakeup/Context/20261217-0124.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 120,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0124 cross-review PDF-LEGIBILITY-U9-noema-R7 evidence"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0124",
+  "enqueued_at": 1797488795.842229
+ },
+ {
+  "job_id": "ENG-review-06271350",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U9-noema-R7.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U9-noema-R7",
+  "enqueued_at": 1797488834.3027928
+ },
+ {
+  "job_id": "TLDR-B0125",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-0125.md",
+   "hq/lane_wakeup/TestB/20261217-0125.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 63,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0125 fallback review PDF-SEG-DRAFT-U13S5-ravi-REG4",
+  "enqueued_at": 1797488836.3392773
+ },
+ {
+  "job_id": "ENG-seal-01272875",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S4-noema-REG3.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U12S4-noema-REG3",
+  "enqueued_at": 1797488849.5497136
+ },
+ {
+  "job_id": "SWEEP-0128",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-0122-resp.md",
+   "hq/team_ravi/production-20261217-0125__production__0125.md",
+   "hq/team_ravi/testb-20261217-0125__testb__0125.md"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
