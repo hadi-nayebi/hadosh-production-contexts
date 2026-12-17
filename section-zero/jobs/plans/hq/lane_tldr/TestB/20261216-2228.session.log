@@ -1,0 +1,14 @@
+session_id: sz-testb-20261216-2228-78771-1797478154
+22:29:14 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+22:29:16 step 1 EXIT 0 fresh git fetched
+22:29:22 step 2 RUN ls plans/hq/lane_tldr/TestB/20261216-2225.md plans/hq/lane_tldr/TestB/20261216-2225-resp.md; python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+22:29:22 step 2 EXIT 0 previous pair present, asks/lens read
+22:29:32 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2228 --side ravi --claim
+22:29:55 step 3 EXIT 4 lane_wake result in scratch/testb-2228-lane_wake.txt
+22:30:05 step 4 RUN grep -H -m1 "^lifecycle:" plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.md plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R3.md plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R4.md plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R5.md
+22:30:05 step 4 EXIT 0 lifecycles read
+22:30:05 DECIDE picked none exit4; no instance work; write MINIMAL TLDR, reprint open asks, lens allocation, A-37 mint ask repeat (no new ask)
+22:30:45 step 5 RUN write plans/hq/lane_tldr/TestB/20261216-2228.md (picked-none MINIMAL TLDR) and verify bound lines
+22:30:45 step 5 EXIT 0 TLDR written
+22:30:55 step 6 RUN python3 plans/context/jobcommit.py TLDR-B2228 "TestB 2228 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-2228.md plans/hq/lane_tldr/TestB/20261216-2228.session.log plans/hq/asks.jsonl --author ravi
+22:30:56 step 6 EXIT 0 jobcommit queued TLDR-B2228

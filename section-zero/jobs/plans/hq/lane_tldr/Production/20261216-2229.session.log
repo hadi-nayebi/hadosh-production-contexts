@@ -1,0 +1,14 @@
+session_id: prod-worker-2229-1797478188
+22:29:48 step 1 RUN read OPS-LANE-TLDR v12 + previous TLDR/resp 2226; git fetch fresh muse/sz-jobs
+22:29:51 step 1 EXIT 0 fresh git fetched
+22:29:58 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+22:29:58 step 2 EXIT 0 asks seen/open/lens read
+22:30:05 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2229 --side ravi --run-kind production --claim
+22:30:19 step 3 EXIT 3 lane_wake claim
+22:30:24 step 4 RUN head PIPELINE.md GRADUATED_COVERAGE.md; grep production/testing lines
+22:30:24 step 4 EXIT 0 pipeline/coverage read
+22:30:55 step 5 RUN write TLDR 20261216-2229.md
+22:30:55 DECIDE caught up not mint fault: PIPELINE 0 production open, 267 DONE, testing 3/3; no new ask, repeated asks re-printed
+22:30:55 step 5 EXIT 0 TLDR written
+22:31:09 step 6 RUN python3 plans/context/jobcommit.py TLDR-P2229 "Production 2229 picked none caught up" --files plans/hq/lane_tldr/Production/20261216-2229.md plans/hq/lane_tldr/Production/20261216-2229.session.log plans/hq/asks.jsonl --author ravi
+22:31:09 step 6 EXIT 0 jobcommit queued TLDR-P2229; TLDR present verified
