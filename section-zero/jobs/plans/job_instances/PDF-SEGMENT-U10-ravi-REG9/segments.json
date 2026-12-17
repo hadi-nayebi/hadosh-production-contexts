@@ -1,0 +1,280 @@
+{
+ "transcript_sha": "42c28f334711b98ded90e4fd08584503609501c6",
+ "unit": "unit-10",
+ "segments": [
+  {
+   "id": "S1",
+   "beats": [
+    "B087",
+    "B087.1",
+    "B087.2",
+    "B087.3",
+    "B087.4"
+   ],
+   "panels": [
+    {
+     "id": "P1",
+     "beats": [
+      "B087"
+     ]
+    },
+    {
+     "id": "P2",
+     "beats": [
+      "B087.1"
+     ]
+    },
+    {
+     "id": "P3",
+     "beats": [
+      "B087.2"
+     ]
+    },
+    {
+     "id": "P4",
+     "beats": [
+      "B087.3"
+     ]
+    },
+    {
+     "id": "P5",
+     "beats": [
+      "B087.4"
+     ]
+    }
+   ],
+   "consolidations": []
+  },
+  {
+   "id": "S2",
+   "beats": [
+    "B090",
+    "B090.1"
+   ],
+   "panels": [
+    {
+     "id": "P6",
+     "beats": [
+      "B090"
+     ]
+    },
+    {
+     "id": "P7",
+     "beats": [
+      "B090.1"
+     ]
+    }
+   ],
+   "consolidations": [],
+   "boundary_reason": {
+    "criterion": "argument",
+    "beat": "B090",
+    "why": "question turns to following boat home"
+   }
+  },
+  {
+   "id": "S3",
+   "beats": [
+    "B091",
+    "B091.1",
+    "B091.2"
+   ],
+   "panels": [
+    {
+     "id": "P8",
+     "beats": [
+      "B091"
+     ]
+    },
+    {
+     "id": "P9",
+     "beats": [
+      "B091.1"
+     ]
+    },
+    {
+     "id": "P10",
+     "beats": [
+      "B091.2"
+     ]
+    }
+   ],
+   "consolidations": [],
+   "boundary_reason": {
+    "criterion": "place",
+    "beat": "B091",
+    "why": "ride reaches inventions family halo"
+   }
+  },
+  {
+   "id": "S4",
+   "beats": [
+    "B091.3",
+    "B091.4"
+   ],
+   "panels": [
+    {
+     "id": "P11",
+     "beats": [
+      "B091.3"
+     ]
+    },
+    {
+     "id": "P12",
+     "beats": [
+      "B091.4"
+     ]
+    }
+   ],
+   "consolidations": [],
+   "boundary_reason": {
+    "criterion": "argument",
+    "beat": "B091.3",
+    "why": "inventions turn into ideas themselves"
+   }
+  },
+  {
+   "id": "S5",
+   "beats": [
+    "B091.5",
+    "B094",
+    "B094.3"
+   ],
+   "panels": [
+    {
+     "id": "P13",
+     "beats": [
+      "B091.5"
+     ]
+    },
+    {
+     "id": "P14",
+     "beats": [
+      "B094"
+     ]
+    },
+    {
+     "id": "P15",
+     "beats": [
+      "B094.3"
+     ]
+    }
+   ],
+   "consolidations": [],
+   "boundary_reason": {
+    "criterion": "subject",
+    "beat": "B091.5",
+    "why": "arrows combine words fall away ness"
+   }
+  },
+  {
+   "id": "S6",
+   "beats": [
+    "B094.2",
+    "B088",
+    "B088.1"
+   ],
+   "panels": [
+    {
+     "id": "P16",
+     "beats": [
+      "B094.2"
+     ]
+    },
+    {
+     "id": "P17",
+     "beats": [
+      "B088"
+     ]
+    },
+    {
+     "id": "P18",
+     "beats": [
+      "B088.1"
+     ]
+    }
+   ],
+   "consolidations": [],
+   "boundary_reason": {
+    "criterion": "place",
+    "beat": "B094.2",
+    "why": "pull back begins whole path"
+   }
+  },
+  {
+   "id": "S7",
+   "beats": [
+    "B088.2",
+    "B088.3",
+    "B088.4",
+    "B088.5"
+   ],
+   "panels": [
+    {
+     "id": "P19",
+     "beats": [
+      "B088.2"
+     ]
+    },
+    {
+     "id": "P20",
+     "beats": [
+      "B088.3"
+     ]
+    },
+    {
+     "id": "P21",
+     "beats": [
+      "B088.4"
+     ]
+    },
+    {
+     "id": "P22",
+     "beats": [
+      "B088.5"
+     ]
+    }
+   ],
+   "consolidations": [],
+   "boundary_reason": {
+    "criterion": "argument",
+    "beat": "B088.2",
+    "why": "explanation of phantom origins begins"
+   }
+  },
+  {
+   "id": "S8",
+   "beats": [
+    "B088.6",
+    "B088.7",
+    "B094.1"
+   ],
+   "panels": [
+    {
+     "id": "P23",
+     "beats": [
+      "B088.6"
+     ]
+    },
+    {
+     "id": "P24",
+     "beats": [
+      "B088.7"
+     ]
+    },
+    {
+     "id": "P25",
+     "beats": [
+      "B094.1"
+     ]
+    }
+   ],
+   "consolidations": [],
+   "boundary_reason": {
+    "criterion": "argument",
+    "beat": "B088.6",
+    "why": "straight direction token space reveal"
+   }
+  }
+ ]
+}

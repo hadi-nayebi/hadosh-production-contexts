@@ -1,0 +1,103 @@
+{
+ "scope": {
+  "video": "section-zero",
+  "unit": "unit-04",
+  "segment": "S1",
+  "scene": "",
+  "beat": ""
+ },
+ "side": "noema",
+ "priority": 30,
+ "run_kind": "test",
+ "writer": "Noema",
+ "lead_inbox": "inbox_noema",
+ "calibration": "C173",
+ "instance_id": "PDF-SEG-DRAFT-U4S1-noema-CAL2",
+ "objective": "PDF-SEG-DRAFT draft unit-04 S1 panels P1,P2,P3,P4 (B036,B036,B037,B037) from PDF-SEG-CONTEXT-U4S1-noema-CAL; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production): expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed captions under panels), warm illustrated workshop set continuous with Units 1-4, per-panel footer 'Pn · Bnnn · spoken … · frame …'. Scored against that page by a non-maker. CAL2 paired current-version v18 rerun with ravi CAL2 (pairing C3; noema CAL v18 DONE scored separately).",
+ "source": [
+  {
+   "path": "plans/job_instances/PDF-SEG-CONTEXT-U4S1-noema-CAL/context_pack.md",
+   "sha": "4032756408509beef9b83493dc82aada65249d4d"
+  },
+  {
+   "path": "plans/plan/calibration/C173/unit-04-approved-S1-segments.json",
+   "sha": "a4f216bcbb90da61da2a590e40bc0bc9297466ee"
+  },
+  {
+   "path": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
+   "sha": "d69ac59501487d46cd37bf0628a1c75f516fa998"
+  },
+  {
+   "path": "plans/context/STANDARDS.draft.json",
+   "sha": "51d0bd7672cae558b47a8ee2b412b6fe8527f61f"
+  }
+ ],
+ "target_files": [
+  "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2.md",
+  "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/draft.json",
+  "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/briefs/P1.txt",
+  "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/briefs/P2.txt",
+  "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/briefs/P3.txt",
+  "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/briefs/P4.txt",
+  "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/briefs/P1.prompt.txt",
+  "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/briefs/P2.prompt.txt",
+  "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/briefs/P3.prompt.txt",
+  "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/briefs/P4.prompt.txt",
+  "plans/hq/inbox_noema/PDF-SEG-DRAFT-U4S1-noema-CAL2-submit.md"
+ ],
+ "target_paths": [],
+ "may_create_paths": [
+  "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/draft.json"
+ ],
+ "depends_on_instances": [
+  "PDF-SEG-CONTEXT-U4S1-noema-CAL"
+ ],
+ "draft_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/draft.json",
+ "panel_ids": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "beat_ids": [
+  "B036",
+  "B036",
+  "B037",
+  "B037"
+ ],
+ "transcript": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
+ "transcript_sha": "d69ac59501487d46cd37bf0628a1c75f516fa998",
+ "context_pack": "plans/job_instances/PDF-SEG-CONTEXT-U4S1-noema-CAL/context_pack.md",
+ "segments_file": "plans/plan/calibration/C173/unit-04-approved-S1-segments.json",
+ "unit": "unit-04",
+ "segment": "S1",
+ "brief_dir": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/briefs",
+ "max_balloons": 2,
+ "max_panels": 4,
+ "resolve": {
+  "lead_inbox": "inbox_noema",
+  "draft_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/draft.json",
+  "panel_ids": [
+   "P1",
+   "P2",
+   "P3",
+   "P4"
+  ],
+  "beat_ids": [
+   "B036",
+   "B036",
+   "B037",
+   "B037"
+  ],
+  "transcript": "plans/context/units/unit-04/TRANSCRIPT_LOCKED.md",
+  "transcript_sha": "d69ac59501487d46cd37bf0628a1c75f516fa998",
+  "context_pack": "plans/job_instances/PDF-SEG-CONTEXT-U4S1-noema-CAL/context_pack.md",
+  "segments_file": "plans/plan/calibration/C173/unit-04-approved-S1-segments.json",
+  "unit": "unit-04",
+  "segment": "S1",
+  "brief_dir": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL2/briefs",
+  "max_balloons": 2,
+  "max_panels": 4
+ },
+ "hadi_exception": "C173 calibration exempt from mint freeze (parent task BACKLOG W9 2026-12-17; Hadi 2026-12-16 12:53+13:54): current-version CAL chain, no star, no production; supersedes stale-version CAL evidence (SEG-DRAFT ravi v16, PANEL v9 vs type v11, SEG-IMAGE ravi v11)"
+}

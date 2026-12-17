@@ -23,6 +23,15 @@ Usage:
 exit 1 if any flagged, else 0. Default prints every streak in history, exit 0.
 Cron line to add (sprint/dashboard body, one command):
   python3 P/core/jobs/repeat_warn.py --open-only   # ⚠️ line per repeat; exit 1 = repeats open
+
+A-442 citation flags: report_log.py records `citation_flags` in HISTORY when a
+response cites an r-note older than the report (or missing). Those become
+warning segments here (so repeats streak like any warning) and the latest
+run's flags print as ⚠️ CITATION lines under --open-only, exit 1.
+A-311 inbox freshness: --open-only also runs hq/inbox_fresh.py sync (git
+fetch + create-only pull-down of inbox_noema) so the wake reads a fresh
+inbox instead of claiming from a stale directory; --no-inbox-sync or
+SZ_NO_INBOX_SYNC=1 opts out (selftests, offline).
 """
 import collections, datetime, glob, hashlib, json, os, re, sys
 
@@ -84,8 +93,16 @@ def load_runs(history_path, bodies_dir=None):
                 continue
             if not isinstance(r, dict):
                 continue
+            flags = r.get("citation_flags") if isinstance(r.get("citation_flags"), list) else []
+            flags = [f for f in flags if isinstance(f, dict) and f.get("note")]
+            warns = set(segments(r.get("blocker")))
+            for f in flags:  # A-442: stale/missing citation is a warning segment
+                warns.update(segments(
+                    f"stale noema citation {f['note']} predates report"
+                    if f.get("reason") == "stale_citation"
+                    else f"missing noema citation {f['note']}"))
             run = {"at": r.get("at") if isinstance(r.get("at"), str) else "",
-                   "warnings": set(segments(r.get("blocker")))}
+                   "warnings": warns, "citation_flags": flags}
             job = r.get("job") if isinstance(r.get("job"), str) and r.get("job") else "?"
             runs[job].append(run)
             if isinstance(r.get("body_sha256"), str) and r.get("body_sha256"):
@@ -109,6 +126,31 @@ def load_runs(history_path, bodies_dir=None):
     for job in runs:
         runs[job].sort(key=lambda r: r["at"])
     return runs
+
+
+def open_citations(runs):
+    """A-442: citation flags on each job's LATEST run (still-open false citations)."""
+    out = []
+    for job, rs in sorted(runs.items()):
+        if rs:
+            for f in rs[-1].get("citation_flags") or []:
+                out.append({"job": job, "at": rs[-1].get("at", ""), **f})
+    return out
+
+
+def inbox_sync_line():
+    """A-311: sync local inbox_noema from fresh git; (lines, bad)."""
+    sys.path.insert(0, os.path.join(PLANS, "hq"))
+    import inbox_fresh
+    try:
+        r = inbox_fresh.sync()
+    except Exception as e:
+        return [f"⚠️ INBOX-FRESH unknown: {e} (do not claim inbox is fresh)"], True
+    line = (f"inbox_fresh: remote n-{r['remote_newest']} local "
+            f"n-{r['local_before']}->n-{r['local_after']} lag {r['lag_notes']} "
+            f"materialised {len(r['materialised'])} conflicts {len(r['conflicts'])}")
+    bad = bool(r["conflicts"]) or r["local_after"] < r["remote_newest"]
+    return [("⚠️ " if bad else "") + line], bad
 
 
 def load_fixes(asks_path):
@@ -335,7 +377,21 @@ def selftest():
     assert main(["--selftest", "extra"]) == 2 and main(["--bogus"]) == 2 \
         and main(["--history"]) == 2 and main(["--json", "--json"]) == 2; ok += 1
     shutil.rmtree(d)
-    print(f"repeat_warn selftest PASS {ok}/18")
+    # 19-20 A-442: citation_flags become a repeatable warning + open citation line
+    d = tempfile.mkdtemp()
+    hist = [json.dumps({"at": f"2026-12-17T15:{m}:00-05:00", "job": "sz-x",
+                        "blocker": "-",
+                        "citation_flags": [{"note": f"r-{n}", "reason": "stale_citation",
+                                            "age_s": 600}]})
+            for m, n in (("22", 1962), ("42", 1966))]
+    open(f"{d}/H.jsonl", "w").write("\n".join(hist))
+    runs = load_runs(f"{d}/H.jsonl", None)
+    f, _ = detect(runs, [])
+    assert len(f) == 1 and "stale noema citation" in f[0]["warning"] and f[0]["count"] == 2; ok += 1
+    oc = open_citations(runs)
+    assert len(oc) == 1 and oc[0]["note"] == "r-1966" and oc[0]["job"] == "sz-x"; ok += 1
+    shutil.rmtree(d)
+    print(f"repeat_warn selftest PASS {ok}/20")
 
 
 def main(argv):
@@ -347,10 +403,10 @@ def main(argv):
         if a in ("--history", "--asks", "--bodies"):
             if a in opts or i + 1 >= len(argv):
                 print(f"usage: repeat_warn.py [--history P] [--asks P] [--bodies D] "
-                      f"[--open-only] [--json] [--no-rescue] | --selftest", file=sys.stderr)
+                      f"[--open-only] [--json] [--no-rescue] [--no-inbox-sync] | --selftest", file=sys.stderr)
                 return 2
             opts[a] = argv[i + 1]; i += 2
-        elif a in ("--open-only", "--json", "--no-rescue"):
+        elif a in ("--open-only", "--json", "--no-rescue", "--no-inbox-sync"):
             if a in flags:
                 print("usage: duplicate flag " + a, file=sys.stderr); return 2
             flags.add(a); i += 1
@@ -361,14 +417,20 @@ def main(argv):
     runs = load_runs(arg("--history", DEFAULT_HISTORY), arg("--bodies", DEFAULT_BODIES))
     fixes = load_fixes(arg("--asks", DEFAULT_ASKS))
     flagged, resolved = detect(runs, fixes)
+    citations = open_citations(runs)
     open_only = "--open-only" in flags
     shown = [f for f in flagged if f["open"]] if open_only else flagged
     if "--json" in flags:
-        print(json.dumps({"flagged": shown, "resolved": resolved}, indent=1))
+        print(json.dumps({"flagged": shown, "resolved": resolved,
+                          "citations": citations}, indent=1))
     else:
         for f in shown:
             print(f"⚠️ REPEAT {f['job']} ×{f['count']} {f['first']}..{f['last']}"
                   f"{' OPEN' if f['open'] else ''}: {f['warning']}")
+        for c in citations:
+            print(f"⚠️ CITATION {c['job']} {c['at']}: {c['note']} {c.get('reason')}"
+                  + (f" {c['age_s']}s before report" if c.get("age_s") is not None else "")
+                  + " -- cite via hq/cite_noema.py")
         for r in resolved:
             print(f"✅ resolved-by-fix {r['job']} ×{r['count']} {r['first']}..{r['last']}"
                   f" fix={r['fix']}: {r['warning']}")
@@ -376,6 +438,14 @@ def main(argv):
               f"{' open' if open_only else ''} / {len(flagged)} total streaks, "
               f"{len(resolved)} resolved-by-fix, {sum(len(v) for v in runs.values())} runs scanned")
     rescued = []
+    inbox_bad = False
+    if open_only and "--json" not in flags and "--no-inbox-sync" not in flags \
+            and not os.environ.get("SZ_NO_INBOX_SYNC"):
+        try:
+            lines, inbox_bad = inbox_sync_line()
+            for l in lines: print(l)
+        except Exception as e:
+            print(f"⚠️ INBOX-FRESH gate failed: {e}"); inbox_bad = True
     if open_only and "--json" not in flags:
         commit = "--no-rescue" not in flags and not os.environ.get("SZ_MINT_NO_COMMIT")
         try:
@@ -383,7 +453,7 @@ def main(argv):
             for l in lines: print(l)
         except Exception as e:
             print(f"⚠️ UNLANDED gate failed: {e}")
-    return 1 if (open_only and (shown or rescued)) else 0
+    return 1 if (open_only and (shown or rescued or citations or inbox_bad)) else 0
 
 
 if __name__ == "__main__":

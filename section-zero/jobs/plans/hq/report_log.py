@@ -25,6 +25,17 @@ it (the delivered message must be this body verbatim, not a summary of it).
 expected tag (tier from --tier, name from JOB_TAGS); a present-but-wrong tag
 still refuses, because which of name/tier is wrong is the run's call.
 `--selftest` runs the planted cases.
+
+CITATION GATE (A-442, 2026-12-17: main cited r-notes older than the report
+8x in one window -- a note written before the report cannot carry the
+decision answering it, so the citation is false). A body citing
+`noema: r-<N>` is checked against the report time (--report-at, else --at,
+else the body-file mtime): the note's _alloc lock mtime (fallback note
+mtime) must be >= report time. Stale or missing citations do not refuse
+the log (the delivery already happened); they are flagged in the HISTORY
+record as `citation_flags` and surfaced by repeat_warn.py. The compliant
+path is hq/cite_noema.py: create the note after the report, paste the
+exact `noema: r-<N>` line it prints.
 """
 import argparse, datetime, fcntl, hashlib, json, os, re, sys
 
@@ -141,6 +152,45 @@ def shape_problem(job, body):
     return None
 
 
+CITATION_RE = re.compile(r"noema:\s*r-(\d+)")
+DEFAULT_INBOX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "inbox_ravi")
+
+
+def _epoch(iso):
+    try:
+        dt = datetime.datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+    except (ValueError, TypeError):
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=datetime.timezone.utc)
+    return dt.timestamp()
+
+
+def citation_flags(body, report_epoch, inbox=None):
+    """[{note, reason, note_at, report_at, age_s}] for each cited r-note
+    that is missing or predates the report (A-442). Fresh notes pass."""
+    inbox = inbox or DEFAULT_INBOX
+    flags, seen = [], set()
+    for m in CITATION_RE.finditer(body or ""):
+        n = m.group(1)
+        if n in seen:
+            continue
+        seen.add(n)
+        lock = os.path.join(inbox, "_alloc", f"r-{n}.lock")
+        note = os.path.join(inbox, f"r-{n}.md")
+        src = lock if os.path.exists(lock) else note
+        if not os.path.exists(src):
+            flags.append({"note": f"r-{n}", "reason": "missing",
+                          "report_at": report_epoch})
+            continue
+        mt = os.path.getmtime(src)
+        if report_epoch is not None and mt < report_epoch:
+            flags.append({"note": f"r-{n}", "reason": "stale_citation",
+                          "note_at": mt, "report_at": report_epoch,
+                          "age_s": round(report_epoch - mt, 1)})
+    return flags
+
+
 def normalise(text):
     t = text
     for p in _TS:
@@ -181,6 +231,8 @@ def main(argv=None):
     ap.add_argument("--body-file")
     ap.add_argument("--history", default=os.environ.get("REPORT_HISTORY", DEFAULT))
     ap.add_argument("--at")
+    ap.add_argument("--report-at", help="report/delivery time the citation must postdate (A-442); default --at, else body-file mtime")
+    ap.add_argument("--inbox", default=os.environ.get("REPORT_INBOX", DEFAULT_INBOX))
     ap.add_argument("--fix", action="store_true",
                     help="prepend the expected tag to a tagless --body-file, then log")
     a = ap.parse_args(argv)
@@ -221,6 +273,17 @@ def main(argv=None):
            "form": form,
            "output_count": a.output_count, "rows": rows, "body_sha256": body_sha(body),
            "blocker": a.blocker or "-"}
+    report_epoch = _epoch(a.report_at or a.at)
+    if report_epoch is None and a.body_file:
+        report_epoch = os.path.getmtime(os.path.expanduser(a.body_file))
+    flags = citation_flags(body, report_epoch, a.inbox)
+    if flags:
+        rec["citation_flags"] = flags
+        for f in flags:
+            print(f"report_log: CITATION FLAG {f['note']} {f['reason']}"
+                  + (f" ({f['age_s']}s before report)" if "age_s" in f else "")
+                  + "; create the note after the report via hq/cite_noema.py "
+                    "and cite the line it prints", file=sys.stderr)
     append(a.history, rec)
     print(json.dumps(rec))
     return 0
@@ -317,7 +380,41 @@ def selftest():
     assert run("sz-tldr-5min", "STANDARD", W + OK.replace("— audit", "✅ a\n✅ b\n✅ c\n✅ d\n✅ e\n— audit"))[0] == 2  # too long
     assert run("sz-tldr-5min", "STANDARD", W + OK)[:2] == (0, True)                    # ids below marker fine
     assert run("sz-spec-gap-audit", "STANDARD", "[WAKEUP · SPEC-GAP · STANDARD] r-1930 c7a3db770")[:2] == (0, True)  # other jobs unaffected
-    print("report_log selftest 39/39 OK")
+    # A-442 citation gate: old note flagged in HISTORY, fresh note passes,
+    # missing note flagged; flagging never refuses the log itself.
+    import time as _time
+    def run_cite(body, note_age_s, report_age_s=0):
+        with tempfile.TemporaryDirectory() as td:
+            hist, bf = os.path.join(td, "H.jsonl"), os.path.join(td, "r.txt")
+            inbox = os.path.join(td, "inbox_ravi")
+            os.makedirs(os.path.join(inbox, "_alloc"))
+            now = _time.time()
+            if note_age_s is not None:
+                lock = os.path.join(inbox, "_alloc", "r-7.lock")
+                open(lock, "w").write("r-7\n")
+                open(os.path.join(inbox, "r-7.md"), "w").write("# r-7\n")
+                os.utime(lock, (now - note_age_s, now - note_age_s))
+            open(bf, "w").write(body)
+            at = datetime.datetime.fromtimestamp(
+                now - report_age_s, datetime.timezone.utc).isoformat()
+            import io, contextlib
+            with contextlib.redirect_stdout(io.StringIO()), \
+                    contextlib.redirect_stderr(io.StringIO()):
+                rc = main(["--job", "sz-noema-liaison", "--lane", "X",
+                           "--tier", "MINIMAL", "--body-file", bf,
+                           "--history", hist, "--at", at, "--inbox", inbox])
+            return rc, json.loads(open(hist).read())
+    B = "[WAKEUP · LIAISON · MINIMAL] [RAVI → LIAISON] found: x did: y noema: r-7"
+    rc, rec = run_cite(B, note_age_s=3600)            # note 1h before report
+    assert rc == 0 and rec["citation_flags"][0]["reason"] == "stale_citation" \
+        and rec["citation_flags"][0]["note"] == "r-7", rec
+    rc, rec = run_cite(B, note_age_s=0, report_age_s=60)  # note after report
+    assert rc == 0 and "citation_flags" not in rec, rec
+    rc, rec = run_cite(B, note_age_s=None)            # cited note does not exist
+    assert rc == 0 and rec["citation_flags"][0]["reason"] == "missing", rec
+    rc, rec = run_cite("[WAKEUP · LIAISON · MINIMAL] no citation", note_age_s=3600)
+    assert rc == 0 and "citation_flags" not in rec, rec
+    print("report_log selftest 43/43 OK")
     return 0
 
 

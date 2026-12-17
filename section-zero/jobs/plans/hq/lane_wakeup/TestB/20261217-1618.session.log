@@ -1,0 +1,28 @@
+session_id: worker-TestB-20261217-1618-3eb61229
+16:18:38 step 1 RUN git fetch repo muse/sz-jobs; read OPS-LANE-WAKEUP.md; asks seen/open/lens
+16:19:01 step 1 EXIT 128 fetch shallow-changed; type v15 read; asks seen/open/lens done
+16:19:01 step 2 RUN git fetch retry; asks open/seen to scratch
+16:19:09 step 2 EXIT 0 fetch ok 829cde0b5; asks open 86 lines
+16:19:09 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1618 --side ravi --claim
+16:19:47 step 3 EXIT 0 CLAIMED PDF-LEGIBILITY-U1-ravi-CAL9 kill 21:39Z; resp-debt 2; killed U12-ravi-R101 by picker
+16:19:47 step 4 RUN read instance + 6 history files + anchor-record + pdffonts/pdfinfo/sha256
+16:20:06 step 4 EXIT 0 sha matches pin, 16pp A4, pdffonts empty, history read
+16:20:06 step 5 RUN pdftoppm -png -scale-to-x 400 render-1..16; grep fills claimed_by/render_prefix/min_caption
+16:20:31 step 5 EXIT 0 renders zero-padded render-01..16, rename to render-1..16 target names
+16:20:31 step 6 RUN rename renders; PIL contact sheets
+16:21:16 step 6 EXIT 0 sheets read: p2-5,16 balloons; p1,6-15 text/appendix no balloons
+16:21:16 step 7 RUN inspect prior anchor checklists U5-CAL9/U13-R19 lifecycle+panels convention
+16:21:40 step 7 EXIT 0 U5-CAL9 convention balloon pass 5.0 null fail others
+16:21:40 step 8 RUN pdftoppm 1600w p2 crop balloon enlarge measure
+16:23:38 step 8 EXIT 0 balloon ascender-baseline 20px@1600=5.0@400 p2; CAL1 same pages 5/10
+16:23:38 step 9 RUN write checklist.json + submit.md
+16:23:45 step 9 EXIT 0 checklist+submit written fail_count 11
+16:23:45 step 10 RUN deliverable checks verbatim from instance fm
+16:23:51 step 10 EXIT 0 checks 6/6
+16:23:51 step 11 RUN jobs.py seal help then seal
+16:24:22 step 11 EXIT 0 sealed SUBMITTED own 4.7 ENG-seal-16235709 queued
+16:25:19 step 12 RUN write TLDR 20261217-1618.md with open-ask line + lens
+16:25:19 DECIDE no new ask: non-balloon fault repeats A-258, unlanded WARN repeats A-134
+16:25:26 step 12 EXIT 0 TLDR written, 86 asks on warn line
+16:25:26 step 13 RUN jobcommit TLDR-B1618 TLDR+session log+asks.jsonl
+16:25:43 step 13 EXIT 35 jobcommit refused instance not in files; retry with instance+deliverables

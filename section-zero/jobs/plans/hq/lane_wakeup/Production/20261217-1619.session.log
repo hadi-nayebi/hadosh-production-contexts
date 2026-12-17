@@ -1,0 +1,24 @@
+session_id: prod-worker-20261217-1619-a1
+16:19:23 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15 + previous 20261217-1610.md (no -resp yet)
+16:19:23 step 1 EXIT 0 FETCH_HEAD 829cde0b5; previous resp missing = resp-debt finding
+16:19:40 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1619 --side ravi --run-kind production --claim
+16:19:49 step 2 EXIT 0 kill-scan undecided PDF-FRESH-CHECK-U10-noema-R14: side=noema scanner side=ravi past kill_at 2026-12-17T20:23:14+00:00 — owner side kills its own (r-1294) kill-scan undecided PDF-LEGIBILITY-U12-noema-R18: side=noema scanner side=ravi past kill_at 2026-12-17T21:00:31+00:00 — owner side kills its 
+16:19:55 step 3 RUN read instructions file /home/hatch/workspace/scratch/claims/Production-1619-PDF-SEG-IMAGE-U7S1-ravi-REG4.md in full
+16:20:25 step 3 EXIT 0 instructions 570 lines read; claimed PDF-SEG-IMAGE-U7S1-ravi-REG4 test REG4 accept_output false on production lane
+16:20:25 step 4 RUN read history 6 files + instance + draft.json; verify source pins
+16:21:54 step 4 EXIT 0 history 6 files read; 7/7 source pins match; P1 bright map axes unlabelled top sky clear, P2 night cabin+cottage top sky clear, style differs day/night
+16:21:54 step 5 RUN write pages.json + submit.md from draft (bold keywords only, axis exact, sha-bound panel_images)
+16:21:54 step 5 EXIT 0 pages.json+submit.md written
+16:22:02 step 6 RUN deliverable checks verbatim from instance front matter (4 checks)
+16:22:11 step 6 EXIT 0 checks 4/4
+16:22:27 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U7S1-ravi-REG4 --output plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-REG4/pages.json
+16:22:28 step 7 EXIT 0 ENG-COMMIT QUEUED ENG-seal-16222723 3 file(s) 2026-12-17 16:22:28 QUEUED ENG-seal-16222723 catalog/done (rowless): engine seal: PDF-SEG-IMAGE-U7S1-ravi-REG4, pages.j, submit (3 files, depth 1) PDF-SEG-IMAGE-U7S1-ravi-REG4 REGRESSION (graduated PDF-SEG-IMAGE v12, no star, accept_output false): regres
+16:22:36 step 8 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+16:22:37 step 8 EXIT 0 asks output 68 lines
+16:23:48 step 9 RUN asks.py add graduated-version objective mismatch
+16:23:48 step 9 EXIT 0 A-450
+16:24:25 DECIDE bold keyword per balloon, top-zone overlay arrangement, plates not regenerated (plate axis to reviewer)
+16:24:25 step 10 RUN write TLDR 20261217-1619.md with open asks + lens truth + A-450
+16:24:25 step 10 EXIT 0 TLDR written
+16:24:35 step 11 RUN python3 plans/context/jobcommit.py TLDR-P1619 --files instance pages submit TLDR session-log asks.jsonl --author ravi
+16:24:36 step 11 EXIT 0 2026-12-17 16:24:36 QUEUED TLDR-P1619 catalog/done (rowless): Production 1619 PDF-SEG-IMAGE-U7S1-ravi-REG4 submitted (6 files, depth 10) 

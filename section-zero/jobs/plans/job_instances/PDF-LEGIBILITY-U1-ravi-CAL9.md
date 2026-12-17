@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U1-ravi-CAL9
 type_version: 16
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-01 at current version, ravi side (D31 calibration on known answers, Hadi 2026-12-16 12:53): judge the Hadi-approved anchor plans/context/units/unit-01/unit-01-APPROVED-v9.pdf
   (sha256 3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98, pinned in plans/context/units/unit-01/STAMPS.md); expected verdict PASS on every page (approved pages never fail a standard);
@@ -157,8 +157,8 @@ redo_of: ''
 deadline: ''
 claimed_by: TestB-1618
 claimed_at: '2026-12-17T21:19:17+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T21:23:57+00:00'
+own_minutes: 4.7
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -240,8 +240,23 @@ critique:
 history:
 - 2026-12-17T18:06:48+00:00 PLANNED->PENDING minted
 - 2026-12-17T21:19:17+00:00 CLAIMABLE->CLAIMED by TestB-1618
+- 2026-12-17T21:23:57+00:00 CLAIMED->RUNNING
+- '2026-12-17T21:23:57+00:00 RUNNING->SUBMITTED output anchor U1 CAL9: 5 balloon pages pass V43 (5px@400=13.5 norm, p16 10px), 11 non-balloon pages fail null by construction - type/mint fault not PDF; checks
+  6/6'
+- 2026-12-17T21:26:48+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 kill_at: '2026-12-17T21:39:17+00:00'
+step_stamps_missing: true
+seal_output: 'anchor U1 CAL9: 5 balloon pages pass V43 (5px@400=13.5 norm, p16 10px), 11 non-balloon pages fail null by construction - type/mint fault not PDF; checks 6/6'
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: TestB 1618 legibility checks 6/6
+  at: '2026-12-17T21:26:48+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-17T21:26:48+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

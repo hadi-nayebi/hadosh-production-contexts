@@ -3056,3 +3056,28 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T21:19:03Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T21:21:05Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T21:21:06Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T21:22:36Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T21:22:37Z"}
+{"ev": "add", "id": "A-450", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "truth", "what": "fix PDF-SEG-IMAGE REG4 pair objective graduated v12 claim vs front matter graduated_version 11 (v12 is post-star unproven per PIPELINE), mint audit must compare objective graduation claim vs graduated_version", "evidence": "Production 1619 PDF-SEG-IMAGE-U7S1-ravi-REG4 objective REGRESSION graduated PDF-SEG-IMAGE v12, instance graduated_version 11 graduated_at 2026-12-16, lane_wake MINT-ON-CLAIM graduated v11, PIPELINE v12 stars 5/5 post-star versions [12]; checks 4/4 sealed SUBMITTED", "concept": "C315", "ts": "2026-12-17T21:23:48Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T21:25:41Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T21:25:41Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T21:26:05Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T21:26:05Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T21:26:42Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T21:26:42Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T21:27:25Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T21:27:25Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T21:32:43Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T21:32:43Z"}
+{"ev": "add", "id": "A-451", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "PDF-PANEL-IMAGE skill style line must carry the negative glossy-3D/cinematic/HUD line: prompt verbatim + flat-comic style line still generated glossy tech illustration on U11S2P4 REG5 attempt 1, negative line fixed it attempt 2", "evidence": "Production 1627 PDF-PANEL-IMAGE-U11S2P4-ravi-REG5 attempt1 glossy 3D HUD rings/city particles despite flat comic style line; attempt2 with negative line flat ink comic, checks 5/5 seam 0.325 inset 0.481", "concept": "C314", "ts": "2026-12-17T21:32:58Z"}
+{"ev": "add", "id": "A-452", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix PDF-FRESH-CHECK-U6 R20 pair mint: chain_makers omits Execute-0335 Production-1156 TestB-0044 and source pdf filename raise10 trips blind leak check, both copies fail by construction; remint with complete chain and blind-safe pdf path", "evidence": "TestB 1627 blind exit1 chain_makers omits [Execute-0335, Production-1156, TestB-0044] unit-06; source leaks non-blind inputs unit-06-raise10-ravi-r5.pdf; report/status/note exit0 done 0.414", "concept": "C319", "ts": "2026-12-17T21:33:12Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T21:34:49Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "growth", "ts": "2026-12-17T21:34:50Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "communication", "ts": "2026-12-17T21:35:10Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T21:35:43Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T21:35:43Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T21:35:49Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T21:35:50Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T21:36:08Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T21:36:24Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T21:36:26Z"}

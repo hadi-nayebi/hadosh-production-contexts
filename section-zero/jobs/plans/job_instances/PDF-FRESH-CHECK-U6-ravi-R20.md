@@ -82,8 +82,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-ravi-R20
 type_version: 12
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'blind exit1 mint fault: chain_makers omits Execute-0335 Production-1156 TestB-0044; source pdf filename raise10 leaks non-blind; report/status/note pass done 0.414; remint A-452'
 objective: 'PDF-FRESH-CHECK star-farm round R20 v12, ravi side, unit-06: independently score the RAISE10-raised unit-06 PDF plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf (sha256 defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a,
   made by PDF-RAISE10-U6-ravi-R5 DONE from PDF-ASSEMBLE-U6-ravi-REG3 with raised captions; no fresh_status exists for this sha). Aspect: does the raise really lift the unit to raw >=80 — judge the new beat/movement
   footers on pages 2-4 against T2/S2 and the counted-arrow direction line, as well as every standard. Stamp-gate prerequisite: PDF-STAMP80-U6 R5 consumes this exact instance. Layout binds through plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2-ravi-r5.record.txt
@@ -113,10 +113,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-1627
+claimed_at: '2026-12-17T21:27:55+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T21:33:23+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -171,16 +171,26 @@ critique:
   by: Production
   at: '2026-12-17T18:34:17+00:00'
   verdict: flagged
-  note: 'audit PENDING p0 C3:no paired copy PDF-FRESH-CHECK-U6-noema-R20 (ls: only ravi R20); 3/3 source pins sha256 match actual (pdf defb3b2b, transcript 5783715d, standards cd3798bd); deps PDF-RAISE10-U6-ravi-R5 + PDF-ASSEMBLE-U6-ravi-REG3 DONE; type_version 12 = embedded 12 = current 12; objective R20/v12 distinct aspect (raise lift raw>=80, footers p2-4); held_on empty PENDING; mint paired noema copy same input or record single-side exception before CLAIMABLE'
+  note: 'audit PENDING p0 C3:no paired copy PDF-FRESH-CHECK-U6-noema-R20 (ls: only ravi R20); 3/3 source pins sha256 match actual (pdf defb3b2b, transcript 5783715d, standards cd3798bd); deps PDF-RAISE10-U6-ravi-R5
+    + PDF-ASSEMBLE-U6-ravi-REG3 DONE; type_version 12 = embedded 12 = current 12; objective R20/v12 distinct aspect (raise lift raw>=80, footers p2-4); held_on empty PENDING; mint paired noema copy same
+    input or record single-side exception before CLAIMABLE'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1440
   at: '2026-12-17T19:44:06+00:00'
   verdict: clean
-  note: 'pass2 noema approve other side: pair present both sides identical input_sha, RAISE10-raised U6 PDF in tree PatrickHand pin defb3b2b, targets side-disjoint, no MISSING outside pass1 note text, deps DONE per pass1 audit; readiness flip PENDING->CLAIMABLE inputs ready'
+  note: 'pass2 noema approve other side: pair present both sides identical input_sha, RAISE10-raised U6 PDF in tree PatrickHand pin defb3b2b, targets side-disjoint, no MISSING outside pass1 note text, deps
+    DONE per pass1 audit; readiness flip PENDING->CLAIMABLE inputs ready'
   side: noema
 history:
 - 2026-12-17T18:28:59+00:00 PLANNED->PENDING minted
+- 2026-12-17T21:27:55+00:00 CLAIMABLE->CLAIMED by TestB-1627
+- '2026-12-17T21:33:23+00:00 CLAIMED->BLOCKED blind exit1 mint fault: chain_makers omits Execute-0335 Production-1156 TestB-0044; source pdf filename raise10 leaks non-blind; report/status/note pass done
+  0.414; remint A-452'
+skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
+skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-17T21:47:55+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

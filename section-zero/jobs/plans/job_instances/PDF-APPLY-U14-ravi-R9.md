@@ -91,7 +91,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-APPLY-U14-ravi-R9
 type_version: 7
-lifecycle: HELD
+lifecycle: ESCALATED
 held_on: 'PDF-STAMP80-U14-ravi-R9 DONE (chain: PDF-FRESH-CHECK + PDF-LEGIBILITY on PDF-ASSEMBLE-U14-ravi-REG5 sha256 bf53f85ae1bc -> STAMP80 packet -> Hadi stamp) writing plans/context/units/unit-14/HADI_FEEDBACK_PDF-STAMP80-U14-ravi-R9.md;
   item_id U14-STAMP80-R9-item-1 = the first item in that file -- confirm/re-fill item_id and allowed_pages from it before claim; if Hadi''s verdict carries no feedback item, invalidate this round (no apply
   owed).'
@@ -178,22 +178,20 @@ critique:
   by: applyops-worker-1340
   at: '2026-12-17T18:50:38+00:00'
   verdict: flagged
-  note: 'pass1 audit: fixed C5 (item_id id-shaped token in held_on), C3 (side token in scope.beat split pair input_sha), C43 (maker_run None); open C7 = no HADI_FEEDBACK yet for the unit, honest: HELD on PDF-STAMP80 producer which names the verdict file in target_files (mint gate a6 exemption; C7 ignores it); open C54 = pdf_file is APPLY''s OUTPUT path, no sha256 can exist before the run (C54 treats it as an input pin). Both are critique-rule gaps, not fill faults.'
+  note: 'pass1 audit: fixed C5 (item_id id-shaped token in held_on), C3 (side token in scope.beat split pair input_sha), C43 (maker_run None); open C7 = no HADI_FEEDBACK yet for the unit, honest: HELD on
+    PDF-STAMP80 producer which names the verdict file in target_files (mint gate a6 exemption; C7 ignores it); open C54 = pdf_file is APPLY''s OUTPUT path, no sha256 can exist before the run (C54 treats
+    it as an input pin). Both are critique-rule gaps, not fill faults.'
   side: ravi
   fixes:
   - item_id -> <unit>-STAMP80-<round>-item-1 in item_id/held_on/objective (C5)
   - scope.beat side-neutral HADI-ITEM-STAMP80-<round>, input_sha recomputed, pair equal (C3)
   - maker_run None -> empty string (C43)
-- pass: 2
-  by: noema-pipeline-next1622
-  at: '2026-12-17T21:24:11+00:00'
-  verdict: flagged
-  note: 'pass2 noema approve flagged honest: pair identical input_sha f7f6a43f, targets side-disjoint, pass1 flagged C7/C54 rule gaps stand (no HADI_FEEDBACK yet, pdf_file is output path); HELD on STAMP80 U14 R9 pair HELD pass1 verified targeted; stays HELD, no readiness flip'
-  side: noema
 held_count: 1
 history:
 - 2026-12-17T18:40:00+00:00 PLANNED->HELD minted
+- '2026-12-17T20:04:06+00:00 HELD->ESCALATED producer held twice: PDF-STAMP80-U14-ravi-R9'
 maker_run: ''
+chain_strikes: 2
 ---
 # PDF-APPLY — Apply one feedback item
 ## 1. Start

@@ -1,0 +1,28 @@
+session_id: ctx-worker-20261217-1620-7f3a
+16:21:04 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+16:21:05 step 1 EXIT 0 fresh head fetched
+16:21:05 step 2 RUN cat plans/hq/lane_wakeup/Context/20261217-1612.md and -resp.md
+16:21:05 step 2 EXIT 0 previous wake+resp read
+16:21:05 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+16:21:06 step 3 EXIT 0 asks seen/open/lens done
+16:21:17 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx-1620-asks.txt; wc -l
+16:21:17 step 4 EXIT 0 open asks saved to scratch
+16:21:17 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1620 --side ravi --claim
+16:21:22 step 5 EXIT 0 lane_wake claim done, output in scratch ctx-1620-claim.txt
+16:21:30 step 6 RUN sed instance + type PDF-FRESH-CHECK + ls deliverables
+16:21:31 step 6 EXIT 0 instance/type/deliverables listed
+16:21:53 step 7 RUN rerun 4 deliverable checks verbatim from instance front matter
+16:22:24 step 9 RUN grep communication lens: resp-debt + team_post presence in lane files
+16:22:24 step 9 EXIT 0 lens communication: resp-debt debt=6 oldest 20261216-0944 persists, pairing broken
+16:22:26 step 7 EXIT 0 deliverable checks rerun
+16:22:26 step 8 RUN cat fresh_check report + fresh_status + submit.md; sha256sum pinned pdf; pdfinfo
+16:22:26 step 8 EXIT 0 report/status/submit read, pinned shas verified
+16:22:39 step 10 RUN pdftotext + pdffonts + render p2-p4 at 100dpi to scratch for verdict sample
+16:22:40 step 10 EXIT 0 text/fonts extracted, pages rendered
+16:23:36 step 11 RUN git ls-tree FETCH_HEAD deliverables + DECIDE recommend stamp yes
+16:23:36 DECIDE sampled 5/5 correct, checks 4/4, pins 3/3; recommend responder stamp yes, worker does not stamp
+16:23:36 step 11 EXIT 0 fresh git listing done
+16:24:17 step 12 RUN write TLDR 20261217-1620.md with asks appended; ls asks.jsonl mtime
+16:24:17 step 12 EXIT 0 TLDR written with open asks + lens
+16:24:25 step 13 RUN python3 plans/context/jobcommit.py TLDR-1620 "Context 1620 fallback review PDF-FRESH-CHECK-U9-ravi-R13" --files plans/hq/lane_wakeup/Context/20261217-1620.md plans/hq/lane_wakeup/Context/20261217-1620.session.log plans/hq/asks.jsonl --author ravi
+16:24:26 step 13 EXIT 0 jobcommit done
