@@ -37,7 +37,8 @@ import re
 import sys
 import tempfile
 
-BULLET = re.compile(r"^- (.*\S)\s*$")
+BULLET = re.compile(r"^[ \t]*[-*+] (.*\S)\s*$")
+FENCE = re.compile(r"^[ \t]*(```|~~~)")
 FLOOR = re.compile(r"^\[floor:\s*([^\]]+)\]\s*(.+)$", re.I)
 DECISION = re.compile(r"^\[decision:\s*([^\]]+)\]\s*(.+)$", re.I)
 EXAMPLE = re.compile(r"^example:\s*(.+)$", re.I)
@@ -72,17 +73,31 @@ DEFECT_WORDS = re.compile(
 def check_text(text, name="<text>", known_notes=None):
     errs = []
     counts = {"floor": 0, "decision": 0, "example": 0, "untagged": 0}
+    in_fence = False
     for i, raw in enumerate(text.splitlines(), 1):
+        if FENCE.match(raw):
+            in_fence = not in_fence
+            continue
+        if in_fence:  # quoted example is not a craft line
+            continue
         m = BULLET.match(raw)
         if not m:
             continue
         body = m.group(1).strip()
+        # A bold-wrapped tag is still the tag: **[floor: x]** / **example:**
+        body = re.sub(r"^\*\*(\[(?:floor|decision):[^\]]+\])\*\*\s*", r"\1 ", body, flags=re.I)
+        body = re.sub(r"^\*\*(example:)\*\*\s*", r"\1 ", body, flags=re.I)
         if body.startswith("("):  # placeholder lines like "(none yet...)"
             continue
         ex = EXAMPLE.match(body)
         if ex:
             counts["example"] += 1
-            fields = dict(re.findall(r"(\w+)=([^\s]+(?: [^=\s]+)*?)(?=\s+\w+=|$)", ex.group(1)))
+            pairs = re.findall(r"(\w+)=([^\s]+(?: [^=\s]+)*?)(?=\s+\w+=|$)", ex.group(1))
+            keys = [k for k, _ in pairs]
+            for k in sorted(set(keys)):
+                if keys.count(k) > 1:
+                    errs.append(f"{name}:{i}: example field {k}= given {keys.count(k)} times (last value must not hide the first)")
+            fields = dict(pairs)
             cat = fields.get("category", "")
             verdict = fields.get("verdict", "")
             if cat not in ("workshop", "computer-space"):
@@ -146,6 +161,13 @@ def selftest():
     cases += [
         ("- [decision: r-1085] Thirteen arrows.\n", True, "decision existing note ok"),
         ("- [decision: r-9999] Thirteen arrows.\n", False, "decision nonexistent note refused (r-1094)"),
+        ("  - Always use the same composition as the example.\n", False, "indented untagged refused"),
+        ("* Always use the same composition as the example.\n", False, "star bullet untagged refused"),
+        ("+ Always use the same composition as the example.\n", False, "plus bullet untagged refused"),
+        ("\t- [floor: illegible captions] Balloons stay readable. [U6]\n", True, "indented floor ok"),
+        ("```\n- Always use the same composition.\n```\n", True, "fenced example is not a craft line"),
+        ("- example: category=space category=workshop verdict=bad trait=x ref=y\n", False, "duplicate example field refused"),
+        ("- **[floor: illegible captions]** Always match the reference framing. [U6]\n", False, "bold floor tag narrowing refused"),
     ]
     ok = 0
     for text, should_pass, label in cases:
@@ -155,16 +177,20 @@ def selftest():
             ok += 1
         else:
             print(f"FAIL {label}: expected pass={should_pass} errs={errs}")
-    print(f"selftest {ok}/{len(cases)}")
-    return 0 if ok == len(cases) else 1
+    cli = [main(["--selftest", "extra"]) == 2, main(["--bogus", "x.md"]) == 2,
+           main(["--audit", "--audit", "x.md"]) == 2]
+    ok += sum(cli)
+    total = len(cases) + len(cli)
+    print(f"selftest {ok}/{total}")
+    return 0 if ok == total else 1
 
 
 def main(argv):
-    if "--selftest" in argv:
+    if argv == ["--selftest"]:
         return selftest()
-    audit = "--audit" in argv
-    files = [a for a in argv if not a.startswith("--")]
-    if not files:
+    audit = argv[:1] == ["--audit"]
+    files = argv[1:] if audit else argv
+    if not files or any(a.startswith("--") for a in files):
         print(__doc__)
         return 2
     known = set()
@@ -181,7 +207,12 @@ def main(argv):
         if not os.path.isfile(f):
             print(f"{f}: not a file")
             return 2
-        errs, counts = check_text(open(f, encoding="utf-8").read(), f, known_notes=known or None)
+        try:
+            text = open(f, encoding="utf-8").read()
+        except (OSError, UnicodeDecodeError) as exc:
+            print(f"{f}: unreadable ({exc.__class__.__name__})")
+            return 2
+        errs, counts = check_text(text, f, known_notes=known or None)
         print(f"{f}: floor={counts['floor']} decision={counts['decision']} "
               f"example={counts['example']} untagged={counts['untagged']} violations={len(errs)}")
         all_errs += errs
