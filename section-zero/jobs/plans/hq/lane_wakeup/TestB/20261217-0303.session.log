@@ -1,0 +1,22 @@
+session_id: d8eb240d-bb07-4cfb-8aeb-e4983b1d1c6a
+03:03:36 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:03:40 step 1 EXIT 0 fresh git fetch
+03:03:40 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+03:03:41 step 2 EXIT 0 asks seen/open/lens printed
+03:03:50 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0303 --side ravi --claim
+03:05:56 step 3 EXIT 0 lane_wake output in scratch/testb-0303-lane_wake.txt
+03:06:05 step 4 RUN sed -n '1,80p' plans/job_instances/OPS-LANE-WAKEUP-ravi-R1.md; ls -l plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R1.md; cat plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R1.md
+03:06:05 step 4 EXIT 0 instance and report read
+03:06:13 step 5 RUN python3 extract deliverable checks from OPS-LANE-WAKEUP-ravi-R1 fm and run verbatim via sh
+03:06:14 step 5 EXIT 0 deliverable checks rerun
+03:06:20 step 6 RUN git -C ~/workspace/section-zero/repo ls-tree FETCH_HEAD plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R1.md plans/job_instances/OPS-LANE-WAKEUP-ravi-R1.md; grep side_review -A5 instance
+03:06:21 step 6 EXIT 0 fresh git ls-tree + side_review read
+03:06:26 step 7 RUN git -C repo ls-tree FETCH_HEAD | head; ls-tree FETCH_HEAD:plans/hq/lane_wakeup/Context/ | grep TEST
+03:06:27 step 7 EXIT 0 repo tree searched
+03:06:37 step 8 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind LANE --resp truth --concept C188 --what 'Fix picker deadline-fallback age text: OPS-LANE-WAKEUP-ravi-R1 submitted 2026-12-17T05:25:11+00:00, picker at 03:05 EST said age 32m (actual ~160m), fourth fallback review of same instance after 0056/0059/0101' --evidence 'TestB 0303 lane_wake REVIEW OPS-LANE-WAKEUP-ravi-R1 age 32m submitted 05:25:11Z; checks rerun 0/2 identical v14 fault A-157/A-180'
+03:06:38 step 8 EXIT 0 ask added
+03:06:52 DECIDE worker does not stamp fallback review; evidence checks 0/2 v14 type fault, agent stamps yes|no
+03:06:52 step 9 RUN write TLDR plans/hq/lane_wakeup/TestB/20261217-0303.md
+03:06:52 step 9 EXIT 0 TLDR written
+03:06:57 step 10 RUN python3 plans/context/jobcommit.py TLDR-B0303 'TestB 0303 fallback review OPS-LANE-WAKEUP-ravi-R1 checks 0/2' --files plans/hq/lane_wakeup/TestB/20261217-0303.md plans/hq/lane_wakeup/TestB/20261217-0303.session.log plans/hq/asks.jsonl plans/job_instances/OPS-LANE-WAKEUP-ravi-R1.md plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R1.md --author ravi
+03:07:01 step 10 EXIT 0 jobcommit TLDR-B0303

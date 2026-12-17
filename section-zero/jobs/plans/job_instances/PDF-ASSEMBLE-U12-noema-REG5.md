@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U12-noema-REG5
 type_version: 14
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'V44 ASSEMBLE unit-12 (Hadi 2026-12-17 02:12-02:15 PDF push: every unit PDF within hours): assemble the whole unit from one consistent DONE ravi chain (same inputs both sides) (segments_file
   PDF-SEGMENT-U12-ravi-PROD, SEG-IMAGE PDF-SEG-IMAGE-U12S1-ravi-PROD, PDF-SEG-IMAGE-U12S2-ravi-PROD, PDF-SEG-IMAGE-U12S3-ravi-PROD, PDF-SEG-IMAGE-U12S4-ravi-PROD, PDF-SEG-IMAGE-U12S5-ravi-PROD, PDF-SEG-IMAGE-U12S6-ravi-PROD,
@@ -226,7 +226,9 @@ critique:
   by: W2-ravi
   at: '2026-12-17T08:03:07+00:00'
   verdict: clean
-  note: 'pass1 (critic W2 is ravi-side; it minted both copies) mint critique: deps DONE, source blob shas match tree, segment_ids==segments_file in order, panel sum==target_paths, expected_pages=1+ceil(n/4), score pin sha+unit ok, caption_font PatrickHand-Regular (V44), held_on empty, sibling same-round copy identical on source/pages/segments/pin/font/ids; page-1 text needs A-212 U+2192 substitution (objective names font_pin_check.safe_text / overlay + --glyphs check)'
+  note: 'pass1 (critic W2 is ravi-side; it minted both copies) mint critique: deps DONE, source blob shas match tree, segment_ids==segments_file in order, panel sum==target_paths, expected_pages=1+ceil(n/4),
+    score pin sha+unit ok, caption_font PatrickHand-Regular (V44), held_on empty, sibling same-round copy identical on source/pages/segments/pin/font/ids; page-1 text needs A-212 U+2192 substitution (objective
+    names font_pin_check.safe_text / overlay + --glyphs check)'
   side: ravi
 - pass: 2
   by: ravi-pdfpush-recheck
@@ -237,6 +239,8 @@ critique:
 minted_by: noema
 history:
 - 2026-12-17T08:01:49+00:00 PLANNED->PENDING minted
+- 2026-12-17T08:10:24+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

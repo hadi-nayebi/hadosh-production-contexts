@@ -1330,3 +1330,4 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T08:08:09Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T08:08:45Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T08:08:46Z"}
+{"ev": "add", "id": "A-242", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "remint/repin PDF-LEGIBILITY U2 CAL7 pair embedded type snapshot version 13 to type_version 16 (body steps v13, anchor-record mode v12); mint_critique audit must compare embedded version vs type_version", "evidence": "Production 0307 critique pass1 PDF-LEGIBILITY-U2-noema-CAL7 flagged ENG-critique-03102032 queued: audit p0 clean, pins/V43/min9/render aligned, embedded version:13 vs type_version:16 both copies, same fault A-215/A-222", "concept": "C317", "ts": "2026-12-17T08:10:39Z"}

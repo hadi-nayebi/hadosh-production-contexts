@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U9-noema-REG5
 type_version: 14
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'V44 ASSEMBLE unit-09 (Hadi 2026-12-17 02:12-02:15 PDF push: every unit PDF within hours): assemble the whole unit from one consistent DONE ravi chain (same inputs both sides) (segments_file
   PDF-SEGMENT-U9-ravi-R6, SEG-IMAGE PDF-SEG-IMAGE-U9S1-ravi-R3, PDF-SEG-IMAGE-U9S2-ravi-PROD, PDF-SEG-IMAGE-U9S3-ravi-PROD, PDF-SEG-IMAGE-U9S4-ravi-PROD, PDF-SEG-IMAGE-U9S5-ravi-PROD), caption_font PatrickHand-Regular
@@ -211,11 +211,21 @@ critique:
   by: W2-ravi
   at: '2026-12-17T07:54:24+00:00'
   verdict: clean
-  note: 'pass1 (critic W2 is ravi-side; it minted both copies) mint critique: deps DONE, source blob shas match tree, segment_ids==segments_file in order, panel sum==target_paths, expected_pages=1+ceil(n/4), score pin sha+unit ok, caption_font PatrickHand-Regular (V44), held_on empty, sibling same-round copy identical on source/pages/segments/pin/font/ids; page-1 text needs A-212 U+2192 substitution (objective names font_pin_check.safe_text / overlay + --glyphs check)'
+  note: 'pass1 (critic W2 is ravi-side; it minted both copies) mint critique: deps DONE, source blob shas match tree, segment_ids==segments_file in order, panel sum==target_paths, expected_pages=1+ceil(n/4),
+    score pin sha+unit ok, caption_font PatrickHand-Regular (V44), held_on empty, sibling same-round copy identical on source/pages/segments/pin/font/ids; page-1 text needs A-212 U+2192 substitution (objective
+    names font_pin_check.safe_text / overlay + --glyphs check)'
+  side: ravi
+- pass: 2
+  by: ravi-pdfpush-recheck
+  at: '2026-12-17T08:08:15+00:00'
+  verdict: clean
+  note: 'pass2 non-minting-side recheck: audit re-run clean after pass1, objective/input pins re-read against instance sources; Hadi 02:15 reservoir'
   side: ravi
 minted_by: noema
 history:
 - 2026-12-17T07:53:34+00:00 PLANNED->PENDING minted
+- 2026-12-17T08:10:25+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

@@ -1,0 +1,20 @@
+session_id: prod-worker-20261217-0302-c7
+03:02:47 step 1 RUN git fetch repo muse/sz-jobs; asks seen/open/lens; read previous wake 0254
+03:03:01 step 1 EXIT 0 fetch FETCH_HEAD fcd84b3fba6b repack fatal A-122; asks seen ok; lens growth
+03:03:01 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > scratch
+03:03:08 step 2 EXIT 0 asks open 28 lines all repeated
+03:03:08 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0302 --side ravi --run-kind production --claim
+03:05:09 step 3 EXIT 5 lane_wake output in scratch prod0302-lane_wake.txt
+03:05:14 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-ASSEMBLE-U13-noema-REG5
+03:05:21 step 4 EXIT 0 audit output scratch prod0302-audit.txt
+03:05:26 step 5 RUN read PDF-ASSEMBLE-U13-noema-REG5 + ravi pair front matter, check target dir panel_map, source pins
+03:06:04 step 5 EXIT 2 ls target dirs absent both copies (expected finding); pins/deps/panels verified in step 6
+03:06:04 step 6 RUN verify pins git hash-object, deps DONE, panel total, score_source sha via yaml
+03:06:04 step 6 EXIT 0 12/12 pins match both copies, 9 deps DONE, panels 17 P1-P17, score_source cb913eb8 matches
+DECIDE critique flagged not clean: panel_map pre-create missing both copies A-140 repeat
+03:06:04 step 7 RUN python3 plans/core/jobs/jobs.py critique PDF-ASSEMBLE-U13-noema-REG5 --pass 1 --by Production --side ravi --verdict flagged --note <panel_map missing>
+03:06:08 step 7 EXIT 0 critique recorded scratch prod0302-critique.txt
+03:06:13 step 8 RUN grep PIPELINE production/testing/growth lines; extract open ask ids
+03:06:17 step 8 EXIT 0 PIPELINE gen 08:03:48Z stars 37/505 testing 8 types; ask ids extracted
+03:06:32 step 9 RUN write TLDR 20261217-0302.md + jobcommit TLDR-P0302
+03:06:32 step 9 EXIT 0 TLDR written, committing
