@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U13-noema-R19
 type_version: 16
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'LEGIBILITY star-farm round R19 unit-13 at current type version, noema side: judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG5/unit-13.pdf (sha256 6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4,
   real owed production input; this round''s unit differs from the previous round''s). Per-panel verdicts at the V43 pin (min_caption_px 9 normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE
@@ -281,11 +281,13 @@ history:
 - 2026-12-17T17:55:24+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:26:32.535501+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T21:14:04+00:00 CLAIMABLE->CLAIMED by Learning-1557
+- 2026-12-17T21:46:43+00:00 CLAIMED->KILLED passed kill_at 2026-12-17T21:34:04+00:00 (20 min)
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: 3d5e174d00eab0a33fdd9206fc1fad45d67287be
 kill_at: '2026-12-17T21:34:04+00:00'
+killed_count: 1
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

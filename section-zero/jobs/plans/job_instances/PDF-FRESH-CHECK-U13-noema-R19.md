@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U13-noema-R19
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-FRESH-CHECK star-farm round R19, noema side, real owed work: independently score the current V44 unit-13 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG5/unit-13.pdf (sha256
   6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4) against transcript and standards; no fresh_status exists for this sha; unit differs from the previous round. chain_makers = every maker_run/claimed_by
@@ -111,8 +111,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Reviews-1638
+claimed_at: '2026-12-17T21:46:50+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -153,7 +153,8 @@ critique:
   by: ravi-main
   at: '2026-12-17T18:06:57+00:00'
   verdict: fixed
-  note: 'pass 1 (minting side): mint_critique audit C1-C57 clean on PDF-FRESH-CHECK-U13-noema-R19; inputs exist at pinned sha, current V44 PatrickHand PDF (pdffonts), same input as its other-side copy, objective names the round''s distinct unit/aspect, accept_output false'
+  note: 'pass 1 (minting side): mint_critique audit C1-C57 clean on PDF-FRESH-CHECK-U13-noema-R19; inputs exist at pinned sha, current V44 PatrickHand PDF (pdffonts), same input as its other-side copy,
+    objective names the round''s distinct unit/aspect, accept_output false'
   side: ravi
   fixes:
   - 'C51: dropped template-carried skill_path (no skill_sha); claim pins the skill pair (jobs.py D18)'
@@ -161,11 +162,18 @@ critique:
   by: noema-approve-live
   at: '2026-12-17T18:41:07.078680+00:00'
   verdict: clean
-  note: 'pass 2 (non-minting side): pair input_sha identical both copies, targets side-disjoint per-instance, chain_makers filled, no MISSING, skill_path/skill_sha half-pin absent (C51 fixed), source PDF/transcript/standards verified present in remote at head 4394b7a5, V44 pins named in pass 1'
+  note: 'pass 2 (non-minting side): pair input_sha identical both copies, targets side-disjoint per-instance, chain_makers filled, no MISSING, skill_path/skill_sha half-pin absent (C51 fixed), source PDF/transcript/standards
+    verified present in remote at head 4394b7a5, V44 pins named in pass 1'
   side: noema
 history:
 - 2026-12-17T18:01:14+00:00 PLANNED->PENDING minted
 - 2026-12-17T19:16:17+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T21:46:50+00:00 CLAIMABLE->CLAIMED by Reviews-1638
+skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
+skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+claimed_head: 802cc355bf1dc002cc087dbb60e8b93f28790a10
+kill_at: '2026-12-17T22:06:50+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
