@@ -1,0 +1,38 @@
+session_id: worker-0a350b84-2b60-4bd3-8f94-4da06e733bcf
+01:19:09 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?; git log -1 --format='%H %ci %s' FETCH_HEAD
+01:19:12 step 1 EXIT 0 fetch_exit=0
+01:19:19 step 2 RUN ls plans/hq/lane_wakeup/Context/20261217-0113* ; head -5 plans/hq/lane_wakeup/Context/20261217-0113.md
+01:19:19 step 2 EXIT 0 plans/hq/lane_wakeup/Context/20261217-0113-resp.md
+01:19:23 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0119 --side ravi --claim
+01:20:10 step 3 EXIT 0 REVIEW-DEADLINE PDF-ASSEMBLE-U6-ravi-REG1: check-reviewed -> check-review
+01:20:14 step 4 RUN ls -la plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-ravi-REG4* plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-ravi-REG4.files/ 2>&1; sed -n '1,120p' plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-ravi-REG4.md
+01:20:14 step 4 EXIT 0 -rw-rw---- 1 root nogroup 17865 Dec 17 01:12 plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-ravi-REG4.md
+01:20:19 step 5 RUN sed -n '120,260p' plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-ravi-REG4.md; echo ---BRIEF---; cat plans/job_instances/PDF-SEG-DRAFT-U14S2-ravi-PROD/briefs/P5.txt; echo ---PROMPT---; cat plans/job_instances/PDF-SEG-DRAFT-U14S2-ravi-PROD/briefs/P5.prompt.txt; echo ---PROV---; cat plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-ravi-REG4/P5.provenance.txt; echo ---SUBMIT---; cat plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-ravi-REG4.files/submit.md
+01:20:19 step 5 EXIT 0 sha: 3059a2436617931ab73a3b4d9ba557d47a362d7e
+01:20:24 step 6 RUN python3 - <<'PY'
+import pathlib, subprocess, sys
+try:
+ import yaml
+except Exception as e:
+ print('no yaml',e); sys.exit(2)
+t=pathlib.Path('plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-ravi-REG4.md').read_text()
+fm=yaml.safe_load(t.split('---')[1])
+for i,d in enumerate(fm['deliverables'],1):
+ print(f"CHECK{i} {d['kind']} {d['path']}")
+ p=subprocess.run(d['check'],shell=True,text=True,capture_output=True)
+ print(p.stdout,p.stderr,'exit',p.returncode)
+PY
+01:20:30 step 6 EXIT 0 CHECK1 image plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-ravi-REG4/P5-plate.png
+01:20:41 DECIDE review verdict evidence pass: 4 small plain tiles left + larger centre tile, 1 bright arrow, threads from each earlier tile to arrow area, no text/split/halo; worker does not stamp, agent stamps fallback
+01:20:42 step 7 RUN git hash-object plans/job_instances/PDF-SEG-DRAFT-U14S2-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U14S2-ravi-PROD/briefs/P5.txt plans/job_instances/PDF-SEG-DRAFT-U14S2-ravi-PROD/briefs/P5.prompt.txt plans/context/STANDARDS.draft.json; sha256sum plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-ravi-REG4/P5-plate.png plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-ravi-REG4/P5.png; ls -l plans/job_instances/PDF-PANEL-IMAGE-U14S2P5-ravi-REG4/P5-mask.png
+01:20:42 step 7 EXIT 0 47d6cdfc888456d3ccad5e625a32a836ef7caaae
+01:20:46 step 8 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+01:20:47 step 8 EXIT 0 seen
+01:20:47 step 9 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+01:20:47 step 9 EXIT 0 🔴 REPEATED A-47 MINT · Mint a ravi-side Context-lane instance so Context lane stops idling; all 5 candidates are noema-side · evidence: lane_wake exit 4 at 1918
+01:20:47 step 10 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+01:20:47 step 10 EXIT 0 allocation
+01:21:08 step 11 RUN write TLDR 20261217-0119.md
+01:21:08 step 11 EXIT 0 TLDR written
+01:21:12 step 12 RUN python3 plans/context/jobcommit.py TLDR-0119 'Context wakeup 0119 fallback review PDF-PANEL-IMAGE-U14S2P5-ravi-REG4' --files plans/hq/lane_wakeup/Context/20261217-0119.md plans/hq/lane_wakeup/Context/20261217-0119.session.log plans/hq/asks.jsonl --author ravi
+01:21:12 step 12 EXIT 0 2026-12-17 01:21:12 QUEUED TLDR-0119 catalog/done (rowless): Context wakeup 0119 fallback review PDF-PANEL-IMAGE-U14S2P5-ravi-REG4 (3 files, depth 3)

@@ -79,6 +79,7 @@ reviewed_by: ''
 instance_id: PDF-SEGMENT-U6-noema
 type_version: 10
 lifecycle: DONE
+superseded_for_production: 'canonical U6 plan is PDF-SEGMENT-U6-ravi-PROD (v16, S3=P6, S4=P7-P10); this v10 plan (S3=P6,P7) stays DONE as test evidence, never mint production/ASSEMBLE on it (A-138, Noema n-2384; mint_queue_gate refuses)'
 held_on: ''
 objective: 'Job 1 test (r-867/r-870): segment Unit 6 locked transcript, timed, cross-reviewed'
 source:

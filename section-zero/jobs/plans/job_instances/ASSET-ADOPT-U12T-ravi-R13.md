@@ -93,8 +93,8 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U12T-ravi-R13
 type_version: 7
-lifecycle: HELD
-held_on: ASSET-ADOPT-U11T-ravi-R12
+lifecycle: IN_REVIEW
+held_on: ''
 objective: 'ASSET-ADOPT v7 test round R13 (ravi): adopt unit-12 storyboard PDF plans/context/units/unit-12/unit-12-storyboard-v2.pdf into per-side test registry plans/context/assets/registry-test-ravi.json
   as ADOPT-U12-STORYBOARD-V2-PDF; evidence plans/context/reports/UPDF-MATCH-U12V1.md cites asset_path in full; new input after U10 R11 (vary input); same input/version both sides; test entries never merge
   into canonical; minted sprint TLDR-0041 mint-ahead (ravi-builder/reviewer 0 claimable, ASSET-ADOPT depth 1/2, R11 DONE 05:37Z); depends_on R12 so registry-test-ravi writes serialise (mint_queue gate refused
@@ -127,13 +127,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-0119
+claimed_at: '2026-12-17T06:20:15+00:00'
 maker_run: ''
 held_since: '2026-12-17T05:49:23+00:00'
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T06:21:14+00:00'
+own_minutes: 1.0
 attempts: 0
 side: ravi
 run_kind: test
@@ -156,7 +156,23 @@ input_sha: 512376729d9ecaf4c2933fae6a57078311794b56
 history:
 - 2026-12-17T05:48:13+00:00 PLANNED->PENDING minted
 - 2026-12-17T05:49:23+00:00 PENDING->HELD waiting ASSET-ADOPT-U11T-ravi-R12
+- 2026-12-17T06:20:14+00:00 HELD->CLAIMABLE inputs ready
+- 2026-12-17T06:20:15+00:00 CLAIMABLE->CLAIMED by TestB-0119
+- 2026-12-17T06:21:14+00:00 CLAIMED->RUNNING
+- 2026-12-17T06:21:14+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-ravi.json
+- 2026-12-17T06:23:04+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 held_count: 1
+kill_at: '2026-12-17T06:30:15+00:00'
+seal_output: plans/context/assets/registry-test-ravi.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 3/3 as reported
+  at: '2026-12-17T06:23:04+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-17T06:23:04+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

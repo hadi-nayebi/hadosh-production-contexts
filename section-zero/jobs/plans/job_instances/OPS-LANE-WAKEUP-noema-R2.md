@@ -84,7 +84,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R2
 type_version: 14
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R2 OPS-LANE-WAKEUP v14 (accept_output false): next real wake of Forward runs as this test instance; report judged against git. Ready when the Forward wakeup cron fires.'
 source:
@@ -112,13 +112,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0122
+claimed_at: '2026-12-17T06:22:58+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T06:24:21+00:00'
+own_minutes: 1.4
 attempts: 0
 side: noema
 run_kind: test
@@ -135,7 +135,24 @@ input_sha: a3dafdb475afd16c46dda41ccb2de608d4505030
 history:
 - 2026-12-17T05:23:22+00:00 PLANNED->PENDING minted
 - 2026-12-17T05:23:26+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T06:22:58+00:00 CLAIMABLE->CLAIMED by Production-0122
+- 2026-12-17T06:24:21+00:00 CLAIMED->RUNNING
+- 2026-12-17T06:24:21+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-WAKEUP-noema-R2.md
+- 2026-12-17T06:25:33+00:00 SUBMITTED->IN_REVIEW by ravi-Production-agent
+- 2026-12-17T06:25:33+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-17T06:42:58+00:00'
+run_by_other_side: ravi-Production after 59m claim deadline
+paired_makers:
+- Production
+- TestB
+seal_output: plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-WAKEUP-noema-R2.md
+reviewed_at: '2026-12-17T06:25:33+00:00'
+review_wait_minutes: 1.2
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: TEST report, check2 fault A-194, duplication A-197
+  at: '2026-12-17T06:25:33+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

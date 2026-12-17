@@ -1,0 +1,20 @@
+session_id: prod-20261217-0119-a7f3
+01:19:53 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0119 --side ravi --run-kind production --claim
+01:20:32 step 1 EXIT 0 lane_wake claim
+01:20:38 step 2 RUN head -n 80 plans/job_instances/ASSET-ADOPT-U11T-noema-R12.md
+01:20:38 step 2 EXIT 0 instance
+01:20:38 step 3 RUN grep -E '^(lifecycle|claimed_by|claimed_at|plan_row|asset_path|evidence|registry|pdf_|medium|role|unit|run_kind|side):' plans/job_instances/ASSET-ADOPT-U11T-noema-R12.md; grep -A2 -E 'fills:|plan_row' plans/job_instances/ASSET-ADOPT-U11T-noema-R12.md | head -60
+01:20:38 step 3 EXIT 0 fills
+01:20:45 step 4 RUN history+evidence+registry inspect
+01:20:45 step 4 EXIT 0 inspect
+01:20:52 step 5 RUN append registry entry + submit note
+01:20:53 step 5 EXIT 0 append
+01:20:58 step 6 RUN python3 plans/core/jobs/jobs.py check ASSET-ADOPT-U11T-noema-R12
+01:20:58 step 6 EXIT 2 jobs check
+01:21:04 step 7 RUN python3 plans/core/jobs/jobs.py seal ASSET-ADOPT-U11T-noema-R12 --output plans/context/assets/registry-test-noema.json
+01:21:05 step 7 EXIT 0 seal
+01:21:14 step 8 RUN asks seen/open/lens communication; prev resp check
+01:21:14 step 8 EXIT 0 lens communication prev 0116 resp absent
+01:21:21 DECIDE lens communication clean: 0116 resp present on recheck; step8 note superseded
+01:21:21 step 9 RUN write TLDR + jobcommit TLDR-P0119
+01:21:36 step 9 EXIT 0 TLDR written

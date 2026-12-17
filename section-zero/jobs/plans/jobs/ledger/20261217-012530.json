@@ -1,0 +1,356 @@
+[
+ {
+  "job_id": "TLDR-0107a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided binds real producer shape (n-2380 major): presence + claimed_by side token, plants 116/116; answer n-2379/80/81 r-1486",
+  "enqueued_at": 1797487831.0290856
+ },
+ {
+  "job_id": "RD-Context-06200447",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U11T-ravi-R12.md",
+   "job_instances/PDF-ASSEMBLE-U6-ravi-REG1.md"
+  ],
+  "deletes": [],
+  "lines_added": 65,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 2 (REVFALLBACK-0034)",
+  "enqueued_at": 1797488406.5484622
+ },
+ {
+  "job_id": "CLAIM-TestB-0119",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U12T-ravi-R13.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-ADOPT-U12T-ravi-R13 by TestB-0119 before work",
+  "enqueued_at": 1797488416.4600637
+ },
+ {
+  "job_id": "A175-0121",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py",
+   "hq/_workclaims/lane-wake.lock"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-175 lane_wake claim receipt: --claim writes the full injection to ~/workspace/scratch/claims/<worker>-<iid>.md (atomic tmp+rename) and prints CLAIMED + INJECTED manifest + path/sha256/size; --inline keeps old stdout; planted +5 (174/174). Root cause: Production 0050 halted on runtime safety check over 36 KB instruction-dense claim stdout; 0053 same path via file finished",
+  "enqueued_at": 1797488428.2509773
+ },
+ {
+  "job_id": "CLAIM-Production-0119",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U11T-noema-R12.md"
+  ],
+  "deletes": [],
+  "lines_added": 208,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-ADOPT-U11T-noema-R12 by Production-0119 before work",
+  "enqueued_at": 1797488429.5453138
+ },
+ {
+  "job_id": "FONT-0110",
+  "author": "ravi",
+  "files": [
+   "context/reports/FONT-0110.md",
+   "core/jobs/font_pin_check.py",
+   "core/jobs/jobs.py",
+   "hq/_workclaims/jobs-engine.lock",
+   "job_instances/PDF-APPLY-U6-noema-R1.md",
+   "job_instances/PDF-APPLY-U6-noema-R2.md",
+   "job_instances/PDF-APPLY-U6-ravi-R1.md",
+   "job_instances/PDF-APPLY-U6-ravi-R2.md",
+   "job_instances/PDF-FINAL100-U6-noema-R1.md",
+   "job_instances/PDF-FINAL100-U6-ravi-R1.md",
+   "job_instances/PDF-STAMP80-U6-noema-R1.md",
+   "job_instances/PDF-STAMP80-U6-ravi-R1.md",
+   "job_types/_claims/locks/PDF-ASSEMBLE.fix.v13.lock",
+   "jobs/ctx/FONT-0110.md"
+  ],
+  "deletes": [],
+  "lines_added": 89,
+  "lines_removed": 9,
+  "beat_bytes": {
+   "FONT-0110.md": [
+    0,
+    357
+   ]
+  },
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "A-138 font conflict: ASSEMBLE caption_font default DejaVuSans was unsourced (comparability pin only) and banned by LEGIBILITY v16 (V5 handwritten lettering), so every assembled PDF failed legibility by construction (U10 R8 25/25). New standard V44 caption_font = PatrickHand-Regular (approved Unit 1 lettering font, build_pdf.py FONT_FILES + dyslexic-typography-spec.md); jobs.py r-984 F1 mint gate refuses any other caption_font pin either side (planted FONTSTD-BAD/OK) and mint of ASSEMBLE/LEGIBILITY runs font_pin_check.py (selftest 5/5); jobs selftest 282/282. Minted PDF-ASSEMBLE-U6-{ravi,noema}-REG3; invalidated FRESH-CHECK-U6-*-R7 + LEGIBILITY-U6-*-R9 (DejaVuSans REG1 PDF), reminted R8/R10 both sides on REG3; STAMP80/FINAL100/APPLY U6 held_on repointed.",
+  "enqueued_at": 1797488450.1294715
+ },
+ {
+  "job_id": "ENG-seal-01210401",
+  "author": "noema",
+  "files": [
+   "job_instances/ASSET-ADOPT-U11T-noema-R12.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: ASSET-ADOPT-U11T-noema-R12",
+  "enqueued_at": 1797488465.9449432
+ },
+ {
+  "job_id": "RAISE10U6-0110",
+  "author": "ravi",
+  "files": [
+   "core/jobs/remint/mint_raise10_u6.py",
+   "jobs/ctx/RAISE10U6-0110.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "blocked",
+  "what": "RAISE10 U10 R1 / U12 R2 both sides invalidated through engine (no HADI_FEEDBACK for those units); Unit 6 R1/R2 remint gated by core/jobs/remint/mint_raise10_u6.py, BLOCKED on ASSEMBLE-U6-ravi-REG3 DONE, a U6 LEGIBILITY R10 pass on its sha, and S9 pdf_build_entries placeholder",
+  "enqueued_at": 1797488465.9725373
+ },
+ {
+  "job_id": "TLDR-0119",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-0119-resp.md",
+   "hq/lane_wakeup/Context/20261217-0119-resp.session.log",
+   "hq/lane_wakeup/Context/20261217-0119.md",
+   "hq/lane_wakeup/Context/20261217-0119.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 96,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 0119 fallback review PDF-PANEL-IMAGE-U14S2P5-ravi-REG4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 0119",
+  "enqueued_at": 1797488472.8064978
+ },
+ {
+  "job_id": "ENG-seal-01211440",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U12T-ravi-R13.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: ASSET-ADOPT-U12T-ravi-R13",
+  "enqueued_at": 1797488474.4971895
+ },
+ {
+  "job_id": "TLDR-P0119",
+  "author": "ravi",
+  "files": [
+   "context/assets/registry-test-noema.json",
+   "hq/inbox_noema/ASSET-ADOPT-U11T-noema-R12-submit.md",
+   "hq/lane_wakeup/Production/20261217-0119.md",
+   "hq/lane_wakeup/Production/20261217-0119.session.log",
+   "job_instances/ASSET-ADOPT-U11T-noema-R12.md"
+  ],
+  "deletes": [],
+  "lines_added": 80,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 0119 ASSET-ADOPT-U11T-noema-R12 submitted",
+  "enqueued_at": 1797488496.8316805
+ },
+ {
+  "job_id": "ENG-review-06215498",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U14S2P5-ravi-REG4.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-PANEL-IMAGE-U14S2P5-ravi-REG4",
+  "enqueued_at": 1797488515.2832248
+ },
+ {
+  "job_id": "TLDR-B0119",
+  "author": "ravi",
+  "files": [
+   "context/assets/registry-test-ravi.json",
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/ASSET-ADOPT-U12T-ravi-R13-submit.md",
+   "hq/lane_wakeup/TestB/20261217-0119.md",
+   "hq/lane_wakeup/TestB/20261217-0119.session.log",
+   "job_instances/ASSET-ADOPT-U12T-ravi-R13.md"
+  ],
+  "deletes": [],
+  "lines_added": 126,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 0119 ASSET-ADOPT-U12T-ravi-R13 submitted",
+  "enqueued_at": 1797488521.96518
+ },
+ {
+  "job_id": "CLAIM-Production-0122",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-noema-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-WAKEUP-noema-R2 by Production-0122 before work",
+  "enqueued_at": 1797488580.346969
+ },
+ {
+  "job_id": "TLDR-0120",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-0119-resp.md",
+   "hq/lane_wakeup/TestB/20261217-0119-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB response 0119 accept",
+  "enqueued_at": 1797488588.2906468
+ },
+ {
+  "job_id": "TLDR-0120a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/mint_queue_gate.py",
+   "job_instances/PDF-SEGMENT-U6-noema.md"
+  ],
+  "deletes": [],
+  "lines_added": 244,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-138 ASSEMBLE mint plan-consistency gate in mint_queue_gate (pages grouping + producer-chain pin + superseded_for_production refusal, plants 25/25) and mark PDF-SEGMENT-U6-noema superseded-for-production, lifecycle DONE unchanged",
+  "enqueued_at": 1797488595.8722072
+ },
+ {
+  "job_id": "TLDR-0121",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-0121.md",
+   "hq/lane_wakeup/Context/20261217-0121.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 0121 cross-review ASSET-ADOPT-U11T-noema-R12 evidence, recommend yes",
+  "enqueued_at": 1797488628.157643
+ },
+ {
+  "job_id": "SYNC-MERGE-0125",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0125",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1493.md",
+   "hq/inbox_ravi/r-1494.md",
+   "hq/inbox_ravi/r-1495.md",
+   "hq/lane_wakeup/Production/20261217-0116-resp.md",
+   "hq/lane_wakeup/Production/20261217-0119-resp.md",
+   "hq/team_ravi/context-20261217-0118__context__0118.md",
+   "hq/team_ravi/context-20261217-0122__context__0122.md",
+   "hq/team_ravi/production-20261217-0120__production__0120.md",
+   "hq/team_ravi/production-20261217-0122__production__0122.md",
+   "hq/team_ravi/testb-20261217-0119__testb__0119.md",
+   "hq/team_ravi/testb-20261217-0123__testb__0123.md"
+  ],
+  "deletes": [],
+  "lines_added": 123,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]

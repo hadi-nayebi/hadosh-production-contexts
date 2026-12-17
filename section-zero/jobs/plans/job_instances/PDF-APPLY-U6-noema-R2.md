@@ -91,7 +91,7 @@ written_by: Noema
 instance_id: PDF-APPLY-U6-noema-R2
 type_version: 7
 lifecycle: ESCALATED
-held_on: 'waits PDF-STAMP80-U6-noema-R1 DONE carrying the Hadi U6 feedback item this round applies, on the rebuilt U6 PDF (itself waiting on chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG1 CLAIMABLE -> SUBMITTED/DONE (new sealed pdf sha replaces the f178adb pin) -> PDF-FRESH-CHECK-U6-ravi-R7 + PDF-FRESH-CHECK-U6-noema-R7 + PDF-LEGIBILITY-U6-ravi-R9 + PDF-LEGIBILITY-U6-noema-R9 (minted at that seal, same sha) DONE pass -> pdfscore raw >=80 on that sha)'
+held_on: 'waits PDF-STAMP80-U6-noema-R1 DONE carrying the Hadi U6 feedback item this round applies, on the rebuilt U6 PDF (itself waiting on chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG3 (FONT-0110: caption_font V44 PatrickHand-Regular, sealed 430976d4) DONE -> PDF-FRESH-CHECK-U6-ravi-R8 + PDF-FRESH-CHECK-U6-noema-R8 + PDF-LEGIBILITY-U6-ravi-R10 + PDF-LEGIBILITY-U6-noema-R10 (minted at that seal, same sha) DONE pass -> pdfscore raw >=80 on that sha)'
 objective: 'Test round R2 PDF-APPLY v7 (accept_output false): apply Hadi U6 verdict 2026-12-14 item 2 (score 75 REJECT on storyboard v4 sha256 bfd980f5ce995712127bfc9ed0164c19adc9b9a097dc823060f340164776e074):
   "RETURN TO THE HOUSE/BOAT LOCAL MAP: add grid on at least XY plane, greyed out fading with distance, soft falloff, reads as 3D centre point". HELD until ready_when met.'
 source:

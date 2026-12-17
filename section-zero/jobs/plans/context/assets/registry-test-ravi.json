@@ -251,6 +251,27 @@
         "pages": 10,
         "bytes": 5793106
       }
+    },
+    {
+      "id": "ADOPT-U12-STORYBOARD-V2-PDF",
+      "status": "registered",
+      "origin": "adopted",
+      "medium": "pdf",
+      "role": "storyboard-pdf",
+      "unit": "unit-12",
+      "pdf_sha": "03c543a1cb7d6f0dbb785b3ae268a6233a8fe27c8a9fb15e9eef26a14db38d95",
+      "asset_path": "plans/context/units/unit-12/unit-12-storyboard-v2.pdf",
+      "asset_sha256": "03c543a1cb7d6f0dbb785b3ae268a6233a8fe27c8a9fb15e9eef26a14db38d95",
+      "evidence_path": "plans/context/reports/UPDF-MATCH-U12V1.md",
+      "evidence_sha": "03a43a711272f0c52d754e61b400677b8632eba3c708ffede9d5bdc9d17b0561",
+      "provenance": {
+        "adopted_from": "plans/context/reports/UPDF-MATCH-U12V1.md",
+        "prior_use": "Unit 12 storyboard v2 PDF cited in full in UPDF-MATCH-U12V1 (17/17 panels CONFIRMED, score 66 cap 79); registration only, not approval"
+      },
+      "measured": {
+        "pages": 16,
+        "bytes": 9107077
+      }
     }
   ]
 }

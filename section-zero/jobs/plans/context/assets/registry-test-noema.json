@@ -188,6 +188,27 @@
     "pages": 20,
     "bytes": 9533647
    }
+  },
+  {
+   "id": "ADOPT-U11-STORYBOARD-V1-PDF",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "pdf",
+   "role": "storyboard-pdf",
+   "unit": "unit-11",
+   "pdf_sha": "7bc23cbec8e6bcfcc185d742b08c21854748b80993f36f824c344efa193db29b",
+   "asset_path": "plans/context/units/unit-11/unit-11-storyboard-v1.pdf",
+   "asset_sha256": "7bc23cbec8e6bcfcc185d742b08c21854748b80993f36f824c344efa193db29b",
+   "evidence_path": "plans/context/reports/UPDF-MATCH-U11V1.md",
+   "evidence_sha": "fcf51acc6ea28ce69779c94bad38696780040488cf9c64ac4586c76e31b6430d",
+   "provenance": {
+    "adopted_from": "plans/context/reports/UPDF-MATCH-U11V1.md",
+    "prior_use": "Unit 11 PDF v1 storyboard, 10 pages, fresh_check 17/17 CONFIRMED, honest score 66 (evidence report)"
+   },
+   "measured": {
+    "pages": 10,
+    "bytes": 5793106
+   }
   }
  ]
 }

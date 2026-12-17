@@ -1104,3 +1104,23 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T06:19:28Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T06:19:32Z"}
 {"ev": "add", "id": "A-195", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Reconcile star count: regenerated STAR_LEDGER 06:18Z says 37 stars 7/101, sprint/manifesto reports said 40; recompute from raw stamps and name which rounds dropped and why", "evidence": "STAR_LEDGER.md generated 2026-12-17T06:18Z Stars 37; main 01:11/01:16 reports Stars 40", "concept": "C237", "ts": "2026-12-17T06:19:45Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T06:20:47Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T06:20:47Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T06:21:10Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T06:21:10Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T06:22:22Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T06:22:22Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T06:23:10Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T06:23:10Z"}
+{"ev": "add", "id": "A-196", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "ASSET-ADOPT registry_entry check greps evidence path only; evidence report claim sha can be stale vs adopted asset sha and still seal", "evidence": "Context 0121 ASSET-ADOPT-U11T-noema-R12: UPDF-MATCH-U11V1 claim1 sha256 7af40a830815 vs asset/entry 7bc23cbec8e6, checks registry_entry+hq_note exit 0", "concept": "C375", "ts": "2026-12-17T06:23:24Z"}
+{"ev": "add", "id": "A-197", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "land or void Execute-0110 claim/seal of OPS-LANE-WAKEUP-noema-R2 so picker stops re-claiming an already-run test instance on another lane", "evidence": "Production 0122 claimed OPS-LANE-WAKEUP-noema-R2 other-side 59m; Forward TEST report already existed from Execute-0110 wake (claimed 01:08, sealed SUBMITTED claimed_by Execute-0110, claim/seal queued CLAIM-Execute-0110/ENG-seal-06091457 never landed, instance still CLAIMABLE in git)", "concept": "C425", "ts": "2026-12-17T06:23:59Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T06:24:09Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T06:24:09Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T06:24:14Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T06:24:14Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T06:25:48Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T06:25:48Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T06:25:59Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T06:25:59Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T06:25:59Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T06:26:00Z"}

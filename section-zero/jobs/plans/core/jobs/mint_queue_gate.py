@@ -9,6 +9,17 @@ its inputs are not landed in git: every source path exists at the landed
 head, every pin equals the head blob, or the fill is refused with the
 missing/stale path named. Never guess a repin.
 
+PDF-ASSEMBLE plan consistency (A-138, Noema n-2384): two DONE segment
+plans for one unit can coexist (U6: noema v10 S3=P6,P7 vs ravi-PROD v16
+S3=P6,S4=P7-P10) and a mint pairing segments_file from one with
+pages_files chained to the other passes every pin check, then fails at
+panel_map. An ASSEMBLE fill is refused when (a) segments_file/pages_files
+are not pinned in source, (b) a pages_file's segment->panel_ids grouping
+differs from segments_file's, (c) the pages_files' producer chain
+(SEG-IMAGE -> SEG-DRAFT -> ...) pins a different segments.json, or
+(d) segments_file's producer instance is marked
+superseded_for_production in its front matter.
+
 NOT implemented here: registry re-pin at mint-on-claim (n-2359) -- that is
 a separate decision; this gate only refuses, it never rewrites a pin.
 
@@ -182,6 +193,15 @@ class Tree:
         treepath = f"{self.prefix}/{p}" if self.prefix else p
         return self._lookup_raw(treepath)
 
+    def read(self, path):
+        """Bytes of a fill path at head, or None if absent/unreadable."""
+        got = self.lookup(path)
+        if not got or got[0] != "blob":
+            return None
+        r = subprocess.run(["git", "-C", self.repo, "cat-file", "blob", got[1]],
+                           capture_output=True, timeout=60)
+        return r.stdout if r.returncode == 0 else None
+
     def sha256_of(self, blob_sha):
         if blob_sha not in self._sha256:
             r = subprocess.run(["git", "-C", self.repo, "cat-file", "blob", blob_sha],
@@ -248,6 +268,122 @@ def _pins_of(fill):
     return out
 
 
+def _producer_id(path):
+    """Instance id owning plans/job_instances/<id>/<file>, else None."""
+    m = re.match(r"plans/job_instances/([^/]+)/[^/]+$", path or "")
+    return m.group(1) if m else None
+
+
+def _chain_segment_pins(tree, pages_file):
+    """segments.json paths pinned by pages_file's producer chain
+    (SEG-IMAGE instance -> its draft producer -> ...), BFS depth 3."""
+    pins, seen, frontier = set(), set(), [_producer_id(pages_file)]
+    for _ in range(3):
+        nxt = []
+        for pid in frontier:
+            if not pid or pid in seen:
+                continue
+            seen.add(pid)
+            raw = tree.read(f"plans/job_instances/{pid}.md")
+            if raw is None:
+                continue
+            fm = raw.decode("utf-8", "replace").split("\n---", 1)[0]
+            for src in re.findall(r"^- path:\s*(\S+)\s*$", fm, re.M):
+                if src.endswith("/segments.json"):
+                    pins.add(src)
+                nxt.append(_producer_id(src))
+        frontier = nxt
+    return pins
+
+
+def _assemble_plan_errors(tid, iid, fill, tree):
+    """A-138: refuse an ASSEMBLE mint whose pages_files do not chain to
+    the same segment plan as segments_file (see module docstring)."""
+    if tid != "PDF-ASSEMBLE":
+        return []
+    resolve = fill.get("resolve") if isinstance(fill.get("resolve"), dict) else {}
+
+    def field(k):
+        return fill.get(k, resolve.get(k))
+
+    seg_file, pages = field("segments_file"), field("pages_files")
+    if not isinstance(seg_file, str) or _bad_path(seg_file):
+        return [f"{iid}: PDF-ASSEMBLE segments_file missing/unusable ({seg_file!r}) "
+                f"-- plan consistency unverifiable, refusing (A-138)"]
+    if (not isinstance(pages, list) or not pages
+            or any(not isinstance(p, str) or _bad_path(p) for p in pages)):
+        return [f"{iid}: PDF-ASSEMBLE pages_files missing/unusable ({pages!r}) "
+                f"-- plan consistency unverifiable, refusing (A-138)"]
+    errs = []
+    pinned = {path for _f, path, _p in _pins_of(fill)}
+    for p in [seg_file] + pages:
+        if p not in pinned:
+            errs.append(f"{iid}: {p} not pinned in source -- an ASSEMBLE mint "
+                        f"pins segments_file and every pages_file (A-138)")
+    raw = tree.read(seg_file)
+    try:
+        doc = json.loads(raw) if raw is not None else None
+        segs = doc["segments"] if isinstance(doc, dict) else doc
+        plan = {s["id"]: [p["id"] if isinstance(p, dict) else p
+                           for p in s["panels"]] for s in segs}
+        if not plan or any(not v for v in plan.values()):
+            raise ValueError("empty segment/panels")
+    except Exception as e:
+        return errs + [f"{iid}: segments_file {seg_file} unreadable at head "
+                       f"({e}) -- refusing (A-138)"]
+    seg_ids = field("segment_ids")
+    if isinstance(seg_ids, list) and seg_ids != list(plan):
+        errs.append(f"{iid}: segment_ids {seg_ids} != segments_file {seg_file} "
+                    f"order {list(plan)} (A-138)")
+    pid = _producer_id(seg_file)
+    if pid:
+        raw = tree.read(f"plans/job_instances/{pid}.md")
+        m = re.search(r"^superseded_for_production:\s*(.+?)\s*$",
+                      raw.decode("utf-8", "replace"), re.M) if raw else None
+        if m and m.group(1).strip("'\"").lower() not in ("", "false", "no"):
+            errs.append(f"{iid}: segments_file {seg_file} producer {pid} is "
+                        f"superseded_for_production ({m.group(1)}) -- mint on "
+                        f"the canonical plan (A-138)")
+    seen = []
+    for pf in pages:
+        raw = tree.read(pf)
+        try:
+            page = json.loads(raw) if raw is not None else None
+            seg, pids = page["segment"], list(page["panel_ids"])
+        except Exception as e:
+            errs.append(f"{iid}: pages_file {pf} unreadable at head ({e}) "
+                        f"-- refusing (A-138)")
+            continue
+        seen.append(seg)
+        if plan.get(seg) != pids:
+            errs.append(f"{iid}: plan mismatch (A-138): {pf} segment {seg} "
+                        f"panel_ids {pids} != segments_file {seg_file} "
+                        f"{seg} panels {plan.get(seg)} -- pages_files chain "
+                        f"to a different segment plan than segments_file")
+        for pin in sorted(_chain_segment_pins(tree, pf)):
+            if pin == seg_file:
+                continue
+            # Material only: a chain pin to another plan whose grouping
+            # for this segment is identical (U6 S1: P1,P2 in both plans)
+            # is provenance, not a mismatch; differing grouping refuses.
+            try:
+                pdoc = json.loads(tree.read(pin))
+                psegs = pdoc["segments"] if isinstance(pdoc, dict) else pdoc
+                pplan = {s["id"]: [p["id"] if isinstance(p, dict) else p
+                                    for p in s["panels"]] for s in psegs}
+                material = pplan.get(seg) != plan.get(seg)
+            except Exception:
+                material = True
+            if material:
+                errs.append(f"{iid}: plan mismatch (A-138): {pf} producer "
+                            f"chain pins {pin} != segments_file {seg_file} "
+                            f"and segment {seg} grouping differs between plans")
+    if sorted(seen) != sorted(plan):
+        errs.append(f"{iid}: pages_files segments {seen} do not cover "
+                    f"segments_file {seg_file} segments {list(plan)} (A-138)")
+    return errs
+
+
 def validate_entry(entry, tree):
     """[error, ...] for one {type, fill} entry against the landed tree.
     Empty = the fill may be enqueued / consumed."""
@@ -295,6 +431,7 @@ def validate_entry(entry, tree):
                             f"pinned sha256 {pin} != head sha256 {head256} "
                             f"(head blob {blob}) -- repin from landed head")
     errs += _stage_input_errors(tid, iid, fill)
+    errs += _assemble_plan_errors(tid, iid, fill, tree)
     for k in INPUT_PATH_KEYS:
         p = fill.get(k)
         if isinstance(p, str) and "/" in p and not _bad_path(p):
@@ -458,7 +595,67 @@ def selftest():
             "job_instances/T-U9-noema-R9.md": b"already minted\n",
             "job_types/_plan_jobs/mint_queue.json": b'{"_about": "t", "queue": [], "dropped": []}\n',
         }
+        # A-138 plants: U6 two DONE plans differing at P7 (S3/S4 boundary).
+        def _plan(s3, s4):
+            return json.dumps({"unit": "unit-06", "segments": [
+                {"id": s, "panels": [{"id": p} for p in ps]} for s, ps in
+                (("S1", ["P1", "P2"]), ("S2", ["P3", "P4", "P5"]),
+                 ("S3", s3), ("S4", s4))]}).encode()
+
+        def _pages(seg, pids):
+            return json.dumps({"segment": seg, "panel_ids": pids,
+                               "panel_count": len(pids)}).encode()
+
+        files.update({
+            "job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json":
+                _plan(["P6"], ["P7", "P8", "P9", "P10"]),
+            "job_instances/PDF-SEGMENT-U6-noema/segments.json":
+                _plan(["P6", "P7"], ["P8", "P9", "P10"]),
+            "job_instances/PDF-SEGMENT-U6-noema.md": (
+                b"---\ninstance_id: PDF-SEGMENT-U6-noema\nlifecycle: DONE\n"
+                b"superseded_for_production: 'canonical U6 plan is "
+                b"PDF-SEGMENT-U6-ravi-PROD (n-2384)'\n---\n"),
+            "job_instances/PDF-SEG-IMAGE-U6S1-ravi-PROD/pages.json":
+                _pages("S1", ["P1", "P2"]),
+            "job_instances/PDF-SEG-IMAGE-U6S2-ravi-PROD/pages.json":
+                _pages("S2", ["P3", "P4", "P5"]),
+            "job_instances/PDF-SEG-IMAGE-U6S3-ravi-PROD/pages.json":
+                _pages("S3", ["P6"]),
+            "job_instances/PDF-SEG-IMAGE-U6S4-ravi-PROD/pages.json":
+                _pages("S4", ["P7", "P8", "P9", "P10"]),
+            "job_instances/PDF-SEG-IMAGE-U6S1-noema/pages.json":
+                _pages("S1", ["P1", "P2"]),
+            "job_instances/PDF-SEG-IMAGE-U6S1-noema.md": (
+                b"---\ninstance_id: PDF-SEG-IMAGE-U6S1-noema\nsource:\n"
+                b"- path: plans/job_instances/PDF-SEG-DRAFT-U6S1-noema/draft.json\n"
+                b"  sha: " + b"0" * 40 + b"\n---\n"),
+            "job_instances/PDF-SEG-DRAFT-U6S1-noema.md": (
+                b"---\ninstance_id: PDF-SEG-DRAFT-U6S1-noema\nsource:\n"
+                b"- path: plans/job_instances/PDF-SEGMENT-U6-noema/segments.json\n"
+                b"  sha: " + b"0" * 40 + b"\n---\n"),
+            "job_instances/PDF-SEG-IMAGE-U6S3-noema/pages.json":
+                _pages("S3", ["P6", "P7"]),
+            "job_instances/PDF-SEG-IMAGE-U6S4-noema/pages.json":
+                _pages("S4", ["P8", "P9", "P10"]),
+            "job_instances/PDF-SEG-IMAGE-U6S3-ravi-PROD.md": (
+                b"---\ninstance_id: PDF-SEG-IMAGE-U6S3-ravi-PROD\nsource:\n"
+                b"- path: plans/job_instances/PDF-SEG-DRAFT-U6S3-ravi-PROD/draft.json\n"
+                b"  sha: " + b"0" * 40 + b"\n---\n"),
+            "job_instances/PDF-SEG-DRAFT-U6S3-ravi-PROD.md": (
+                b"---\ninstance_id: PDF-SEG-DRAFT-U6S3-ravi-PROD\nsource:\n"
+                b"- path: plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json\n"
+                b"  sha: " + b"0" * 40 + b"\n---\n"),
+            "job_instances/PDF-SEG-IMAGE-U6S3-noema.md": (
+                b"---\ninstance_id: PDF-SEG-IMAGE-U6S3-noema\nsource:\n"
+                b"- path: plans/job_instances/PDF-SEG-DRAFT-U6S3-noema/draft.json\n"
+                b"  sha: " + b"0" * 40 + b"\n---\n"),
+            "job_instances/PDF-SEG-DRAFT-U6S3-noema.md": (
+                b"---\ninstance_id: PDF-SEG-DRAFT-U6S3-noema\nsource:\n"
+                b"- path: plans/job_instances/PDF-SEGMENT-U6-noema/segments.json\n"
+                b"  sha: " + b"0" * 40 + b"\n---\n"),
+        })
         for rel, data in files.items():
+            os.makedirs(os.path.dirname(os.path.join(base, rel)), exist_ok=True)
             with open(os.path.join(base, rel), "wb") as fh:
                 fh.write(data)
         subprocess.run(["git", "init", "-q", repo], capture_output=True, env=env)
@@ -567,6 +764,52 @@ def selftest():
         errs = validate_entry({"type": "PDF-STAMP80", "fill": stamp}, tree)
         run("C413 STAMP80 without legibility/score stage inputs refused",
             sum("missing stage input" in e for e in errs) == 2, errs)
+
+        # A-138: ASSEMBLE plan consistency (plant = U6 mismatched pairing).
+        def _asm(iid, seg_file, page_files):
+            pins = [seg_file] + page_files
+            return {"instance_id": iid, "side": "ravi", "run_kind": "test",
+                    "objective": "o", "segments_file": seg_file,
+                    "pages_files": page_files,
+                    "segment_ids": ["S1", "S2", "S3", "S4"],
+                    "source": [{"path": p,
+                                "sha": blob(p[len("plans/"):])} for p in pins]}
+
+        seg_r = "plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json"
+        seg_n = "plans/job_instances/PDF-SEGMENT-U6-noema/segments.json"
+        pg_r = [f"plans/job_instances/PDF-SEG-IMAGE-U6S{k}-ravi-PROD/pages.json"
+                for k in (1, 2, 3, 4)]
+        pg_n = pg_r[:2] + [f"plans/job_instances/PDF-SEG-IMAGE-U6S{k}-noema/pages.json"
+                           for k in (3, 4)]
+        errs = validate_entry({"type": "PDF-ASSEMBLE",
+                               "fill": _asm("PDF-ASSEMBLE-U6-ravi-T1", seg_r, pg_r)}, tree)
+        run("A-138 clean ASSEMBLE pairing passes", errs == [], errs)
+        plant = _asm("PDF-ASSEMBLE-U6-ravi-T2", seg_r, pg_n)
+        errs = validate_entry({"type": "PDF-ASSEMBLE", "fill": plant}, tree)
+        run("A-138 plant (ravi segments_file, noema-chained pages) refused",
+            any("plan mismatch (A-138)" in e and "S3" in e for e in errs)
+            and any("producer chain pins" in e and seg_n in e for e in errs), errs)
+        code, _ = enqueue("PDF-ASSEMBLE", plant, queue, tree)
+        run("A-138 plant enqueue exits nonzero, queue unchanged",
+            code == 1 and len(json.load(open(queue))["queue"]) == 1)
+        errs = validate_entry({"type": "PDF-ASSEMBLE",
+                               "fill": _asm("PDF-ASSEMBLE-U6-ravi-T3", seg_n, pg_r)}, tree)
+        run("A-138 reverse pairing (noema segments_file, ravi pages) refused",
+            any("plan mismatch (A-138)" in e for e in errs), errs)
+        errs = validate_entry({"type": "PDF-ASSEMBLE",
+                               "fill": _asm("PDF-ASSEMBLE-U6-noema-T4", seg_n, pg_n)}, tree)
+        run("A-138 superseded-for-production plan refused even when consistent",
+            any("superseded_for_production" in e for e in errs)
+            and not any("plan mismatch" in e for e in errs), errs)
+        pg_s1n = ["plans/job_instances/PDF-SEG-IMAGE-U6S1-noema/pages.json"] + pg_r[1:]
+        errs = validate_entry({"type": "PDF-ASSEMBLE",
+                               "fill": _asm("PDF-ASSEMBLE-U6-ravi-T6", seg_r, pg_s1n)}, tree)
+        run("A-138 identical-grouping chain pin (U6 S1) passes", errs == [], errs)
+        unpinned_asm = _asm("PDF-ASSEMBLE-U6-ravi-T5", seg_r, pg_r)
+        unpinned_asm["source"] = unpinned_asm["source"][1:]
+        errs = validate_entry({"type": "PDF-ASSEMBLE", "fill": unpinned_asm}, tree)
+        run("A-138 unpinned segments_file refused",
+            any("not pinned in source" in e and seg_r in e for e in errs), errs)
 
         dead = Tree(repo, "refs/does/not/exist")
         errs = validate_entry({"type": "T", "fill": fresh}, dead)

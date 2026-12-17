@@ -108,7 +108,7 @@ reviewed_by: ''
 instance_id: PDF-FINAL100-U6-noema-R1
 type_version: 11
 lifecycle: ESCALATED
-held_on: 'waits PDF-STAMP80-U6-noema-R1 DONE >=80 (itself waiting on chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG1 CLAIMABLE -> SUBMITTED/DONE (new sealed pdf sha replaces the f178adb pin) -> PDF-FRESH-CHECK-U6-ravi-R7 + PDF-FRESH-CHECK-U6-noema-R7 + PDF-LEGIBILITY-U6-ravi-R9 + PDF-LEGIBILITY-U6-noema-R9 (minted at that seal, same sha) DONE pass -> pdfscore raw >=80 on that sha); lead lane main, real Hadi final stamp'
+held_on: 'waits PDF-STAMP80-U6-noema-R1 DONE >=80 (itself waiting on chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG3 (FONT-0110: caption_font V44 PatrickHand-Regular, sealed 430976d4) DONE -> PDF-FRESH-CHECK-U6-ravi-R8 + PDF-FRESH-CHECK-U6-noema-R8 + PDF-LEGIBILITY-U6-ravi-R10 + PDF-LEGIBILITY-U6-noema-R10 (minted at that seal, same sha) DONE pass -> pdfscore raw >=80 on that sha); lead lane main, real Hadi final stamp'
 objective: 'Test round R1 PDF-FINAL100 v11 (accept_output false): final-100 packet for unit-06 on plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG1/unit-06.pdf sha256 f178adb131eca57f604314a45a4ab7dd302391500bc5d02457a1e8244a9ee654;
   first units lacking final approval (U1-U5 adopted DONE). HELD until ready_when met.'
 source:

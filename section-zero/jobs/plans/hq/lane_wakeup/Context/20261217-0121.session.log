@@ -1,0 +1,19 @@
+session_id: worker-bb9accf0-0041-4796-9f78-db6023ec3a85
+01:21:58 step 1 RUN ls plans/hq/lane_wakeup/Context/ | tail -20; sed OPS-LANE-WAKEUP.md
+01:21:58 step 1 EXIT 0 type v14 read; prev 0119 no resp yet
+01:22:00 step 2 RUN git fetch muse/sz-jobs; head prev TLDR
+01:22:00 step 2 EXIT 0 FETCH_HEAD 20d9fb1717a8 01:21:49; shallow.lock fatal repeat A-166
+01:22:08 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0121 --side ravi --claim
+01:22:45 step 3 EXIT 0 see pick output
+01:22:50 step 4 RUN read instance ASSET-ADOPT-U11T-noema-R12 + type + partner front matter
+01:22:59 step 4 EXIT 0 instance SUBMITTED v7, files present locally
+01:22:59 step 5 RUN python extract+run deliverable checks 1,3; diff_scope env check; jq entry; sha256 asset+evidence; cat evidence+submit note; partner lifecycle/entry
+01:23:10 step 5 EXIT 0 checks registry_entry+hq_note exit0, diff_scope unrerunnable A-53, entry=partner except prior_use wording, evidence claim sha stale
+01:23:10 step 6 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+01:23:24 step 6 EXIT 0 seen/open 19 asks, lens truth
+01:23:24 step 7 RUN asks.py add evidence-sha ask C375
+01:23:32 step 7 EXIT 0 A-196 added
+01:23:32 step 8 RUN asks.py open refresh + write TLDR 20261217-0121.md
+01:23:47 DECIDE recommend yes: 1 stale evidence claim within review_method <=1/5, entry exact vs partner
+01:23:47 step 8 EXIT 0 TLDR written
+01:23:47 step 9 RUN jobcommit TLDR-0121 --files TLDR session.log asks.jsonl

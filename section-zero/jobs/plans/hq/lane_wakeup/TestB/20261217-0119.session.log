@@ -1,0 +1,49 @@
+session_id: testb-20261217-0119-31cac0f3
+01:19:21 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?
+01:19:25 step 1 EXIT 0 fatal: failed to run repack
+01:19:28 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+01:19:28 step 2 EXIT 0 seen
+01:19:28 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > ~/workspace/scratch/testb-0119-asks.txt; wc -l ~/workspace/scratch/testb-0119-asks.txt; head -c 3000 ~/workspace/scratch/testb-0119-asks.txt
+01:19:29 step 3 EXIT 0 🔴 REPEATED A-69 LANE · Gate live edits to plans/core/jobs/jo
+01:19:32 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+01:19:32 step 4 EXIT 0 production
+01:19:34 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0119 --side ravi --claim > ~/workspace/scratch/testb-0119-lanewake.txt 2>&1; echo lane_exit=$?; cat ~/workspace/scratch/testb-0119-lanewake.txt
+01:20:19 step 5 EXIT 0 contents: instance objective/targets, layer contract, history, standards, skill, style, type instructions (written by lane_wake for this claim; read it in full with the read tool b
+01:20:26 step 6 RUN for f in plans/job_instances/ASSET-ADOPT-U11T-ravi-R12.md plans/job_instances/ASSET-ADOPT-U10T-ravi-R11.md plans/hq/lane_wakeup/TestB/20261217-0110.md plans/hq/lane_wakeup/TestB/20261217-0115.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/job_types/_later/ASSET-ADOPT.md; do echo ==$f; wc -l $f; head -n 60 $f; done > ~/workspace/scratch/testb-0119-history.txt 2>&1; wc -l ~/workspace/scratch/testb-0119-history.txt; grep -E '^==|lifecycle:|claimed_by:|review|findings:' ~/workspace/scratch/testb-0119-history.txt | head -80
+01:20:27 step 6 EXIT 0 - [L2xI2=4] nested extra keys pass · provenance/measured extra keys (approved, position) seal exit 0 in r4 plants; top-level extra key refuses · _reviews/ASSET-ADOPT-ravi-r4.md, fi
+01:20:27 step 7 RUN sed -n '1,120p' plans/job_instances/ASSET-ADOPT-U12T-ravi-R13.md
+01:20:27 step 7 EXIT 0 - plans/hq/inbox_ravi/ASSET-ADOPT-U12T-ravi-R13-submit.md
+01:20:31 step 8 RUN sed -n '120,260p' plans/job_instances/ASSET-ADOPT-U12T-ravi-R13.md
+01:20:31 step 8 EXIT 0 - Registry shape mismatch (test copy in production, canonical in test, wrong side's copy): mint refuses; never hand-edit around it.
+01:20:31 step 9 RUN cat plans/context/reports/UPDF-MATCH-U12V1.md; echo ===; sha256sum plans/context/reports/UPDF-MATCH-U12V1.md plans/context/units/unit-12/unit-12-storyboard-v2.pdf; wc -c plans/context/units/unit-12/unit-12-storyboard-v2.pdf; python3 plans/core/jobs/asset_checks.py pdf-pages plans/context/units/unit-12/unit-12-storyboard-v2.pdf
+01:20:32 step 9 EXIT 0 OK pdf-pages: plans/context/units/unit-12/unit-12-storyboard-v2.pdf 16 pages recomputed
+01:20:37 step 10 RUN jq '.entries[-3:]' plans/context/assets/registry-test-ravi.json; jq '[.entries[]|select(.id=="ADOPT-U12-STORYBOARD-V2-PDF" or .asset_path=="plans/context/units/unit-12/unit-12-storyboard-v2.pdf")]|length' plans/context/assets/registry-test-ravi.json; git -C ~/workspace/section-zero/repo ls-tree FETCH_HEAD plans/context/units/unit-12/unit-12-storyboard-v2.pdf plans/context/reports/UPDF-MATCH-U12V1.md plans/context/assets/registry-test-ravi.json plans/context/STANDARDS.draft.json 2>/dev/null || true; ls plans/context/assets/registry.json 2>/dev/null && jq '[.entries[]?|select(.id=="ADOPT-U12-STORYBOARD-V2-PDF")]|length' plans/context/assets/registry.json
+01:20:37 step 10 EXIT 0 0
+01:20:40 step 11 RUN for f in plans/context/units/unit-12/unit-12-storyboard-v2.pdf plans/context/reports/UPDF-MATCH-U12V1.md plans/context/assets/registry-test-ravi.json plans/context/STANDARDS.draft.json; do echo $f $(git hash-object $f); done
+01:20:40 step 11 EXIT 0 plans/context/STANDARDS.draft.json 443b3db78fb022e352cd6f03c0f6f6b2c4d87cc2
+01:20:46 step 12 RUN ls plans/hq/inbox_ravi/ASSET-ADOPT-U11T-ravi-R12-submit.md && cat plans/hq/inbox_ravi/ASSET-ADOPT-U11T-ravi-R12-submit.md; python3 plans/core/jobs/jobs.py check --help 2>&1 | head -40
+01:20:46 step 12 EXIT 0   --after-dir AFTER_DIR
+01:20:49 step 13 RUN mkdir -p ~/workspace/scratch/testb-0119-before/plans/context/assets ~/workspace/scratch/testb-0119-before/plans/job_instances ~/workspace/scratch/testb-0119-before/plans/hq/inbox_ravi ~/workspace/scratch/testb-0119-after/plans/context/assets ~/workspace/scratch/testb-0119-after/plans/job_instances ~/workspace/scratch/testb-0119-after/plans/hq/inbox_ravi && cp plans/context/assets/registry-test-ravi.json ~/workspace/scratch/testb-0119-before/plans/context/assets/ && cp plans/job_instances/ASSET-ADOPT-U12T-ravi-R13.md ~/workspace/scratch/testb-0119-before/plans/job_instances/ && head -20 plans/context/assets/registry-test-ravi.json
+01:20:49 step 13 EXIT 0         "pages": 16,
+01:20:56 step 14 RUN python3 ~/workspace/scratch/testb-0119-append.py && cp plans/context/assets/registry-test-ravi.json ~/workspace/scratch/testb-0119-after/plans/context/assets/ && cp plans/job_instances/ASSET-ADOPT-U12T-ravi-R13.md ~/workspace/scratch/testb-0119-after/plans/job_instances/ && cp plans/hq/inbox_ravi/ASSET-ADOPT-U12T-ravi-R13-submit.md ~/workspace/scratch/testb-0119-after/plans/hq/inbox_ravi/ && jq '.entries[-1]' plans/context/assets/registry-test-ravi.json
+01:20:56 step 14 EXIT 0 }
+01:21:00 step 15 RUN python3 ~/workspace/scratch/testb-0119-checks.py
+01:21:01 step 15 EXIT 0   EXIT 0
+01:21:03 step 16 RUN python3 plans/core/jobs/jobs.py --help 2>&1 | head -60
+01:21:03 step 16 EXIT 0   -h, --help            show this help message and exit
+01:21:07 step 17 RUN python3 plans/core/jobs/jobs.py seal --help
+01:21:08 step 17 EXIT 0   --no-commit      ENG-COMMIT: skip the auto-queued jobcommit (selftests only)
+01:21:10 step 18 RUN grep -E 'lifecycle:|claimed_by:|history:|SUBMITTED|seal|own_minutes|done_at' -A6 plans/job_instances/ASSET-ADOPT-U11T-ravi-R12.md | tail -30; date '+%H:%M:%S %Z'
+01:21:10 step 18 EXIT 0 01:21:10 EST
+01:21:13 step 19 RUN python3 plans/core/jobs/jobs.py seal ASSET-ADOPT-U12T-ravi-R13 --output plans/context/assets/registry-test-ravi.json; echo seal_exit=$?; grep -E '^lifecycle:|^claimed_by:|^seal_output:' plans/job_instances/ASSET-ADOPT-U12T-ravi-R13.md
+01:21:14 step 19 EXIT 0 ENG-COMMIT QUEUED ENG-seal-01211440 1 file(s) 2026-12-17 01:21:14 QUEUED ENG-seal-01211440 catalog/done (rowless): engine seal: ASSET-ADOPT-U12T-ravi-R13 (1 files, depth 4)
+01:21:32 step 20 RUN ls -l plans/hq/asks.jsonl; tail -2 plans/hq/asks.jsonl; date '+%H:%M:%S %Z'
+01:21:32 step 20 EXIT 0 01:21:32 EST
+01:21:48 step 21 RUN python3 ~/workspace/scratch/testb-0119-tldr.py && head -14 plans/hq/lane_wakeup/TestB/20261217-0119.md
+01:21:48 step 21 EXIT 0 2. Verify queued TLDR-B0119 and ENG-seal-01211440 landed in fresh git; route F1 resp-debt 20261216-1552, F2 via A-61/A-110 (noema R13 pair local-only), F3 via A-121, F4 pin drift, 
+01:21:51 step 22 RUN python3 ~/workspace/scratch/testb-0119-tldrcheck.py
+01:21:52 step 22 EXIT 1                                          ^
+01:21:56 step 23 RUN python3 ~/workspace/scratch/testb-0119-tldrcheck.py
+01:21:56 step 23 EXIT 0 2 instance EXIT 0
+01:22:00 step 24 RUN sed -i 's/session: RUN 23/session: RUN 24/' plans/hq/lane_wakeup/TestB/20261217-0119.md && python3 plans/context/jobcommit.py TLDR-B0119 'TestB wakeup 0119 ASSET-ADOPT-U12T-ravi-R13 submitted' --files plans/context/assets/registry-test-ravi.json plans/job_instances/ASSET-ADOPT-U12T-ravi-R13.md plans/hq/inbox_ravi/ASSET-ADOPT-U12T-ravi-R13-submit.md plans/hq/lane_wakeup/TestB/20261217-0119.md plans/hq/lane_wakeup/TestB/20261217-0119.session.log plans/hq/asks.jsonl --author ravi; echo jobcommit_exit=$?
+01:22:01 step 24 EXIT 0 jobcommit_exit=0

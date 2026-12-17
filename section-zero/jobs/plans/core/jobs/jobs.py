@@ -528,6 +528,14 @@ def mint(tid, fill):
                     if k in kv and v != kv[k]:
                         raise SystemExit(f"mint {tid}: fill {k}={v!r} differs from standards {k}={kv[k]!r} — standards are the one source (r-984 F1)")
             break
+    # FONT-0110 (A-138): the lettering font ASSEMBLE mints must never sit in
+    # the default-sans set LEGIBILITY bans, or every assembled PDF fails by
+    # construction (U10 R8 25/25). Checked at mint of either type when the
+    # real standards + LEGIBILITY type are present (cwd = polish/).
+    if tid in ("PDF-ASSEMBLE", "PDF-LEGIBILITY") and os.path.exists("plans/context/STANDARDS.draft.json") and os.path.exists("plans/job_types/pdf/PDF-LEGIBILITY.md"):
+        _fp = subprocess.run([sys.executable, "plans/core/jobs/font_pin_check.py", "plans/context/STANDARDS.draft.json", "plans/job_types/pdf/PDF-LEGIBILITY.md"], capture_output=True, text=True)
+        if _fp.returncode != 0:
+            raise SystemExit(f"mint {tid}: font_pin_check refused — {_fp.stdout.strip()} (FONT-0110)")
     # queueR253 (U14S1/S2 BLOCKED): transcript_sha minted as plain sha1 of
     # the file bytes while the deliverable check compares `git hash-object`
     # (blob form) — seal impossible, found only after claim. A *_sha fill
@@ -2060,6 +2068,13 @@ def selftest():
     try:
         ok += expect_fail(mint, "T-PH", dict(base, instance_id="PPP-BAD", resolve={"panels_per_page": 2, "unit file": "u.json", "video config": os.path.join(d, "v.json")}))
         mint("T-PH", dict(base, instance_id="PPP-OK", resolve={"panels_per_page": 4, "unit file": "u.json", "video config": os.path.join(d, "v.json")})); ok += 1
+        # FONT-0110 (A-138): ASSEMBLE caption_font is the standards V44
+        # key caption_font (approved U1 hand-lettering font); the unsourced
+        # DejaVuSans default that LEGIBILITY bans now refuses at mint.
+        json.dump({"visual": [{"id": "V7", "key": "panels_per_page", "value": 4}, {"id": "V44", "key": "caption_font", "value": "PatrickHand-Regular"}]}, open(os.path.join(d, "plans", "context", "STANDARDS.draft.json"), "w"))
+        ok += expect_fail(mint, "T-PH", dict(base, instance_id="FONTSTD-BAD", caption_font="DejaVuSans", resolve={"unit file": "u.json", "video config": os.path.join(d, "v.json")}))
+        mint("T-PH", dict(base, instance_id="FONTSTD-OK", caption_font="PatrickHand-Regular", resolve={"unit file": "u.json", "video config": os.path.join(d, "v.json")})); ok += 1
+        json.dump([{"id": "V7", "key": "panels_per_page", "value": 4}], open(os.path.join(d, "plans", "context", "STANDARDS.draft.json"), "w"))
     finally: os.chdir(_cwd2)
     # TLDR-1337: standards_groups type minted without STANDARDS pin refused;
     # the same mint with the pin in source mints (LEGIBILITY CAL1/CAL2 shape)
