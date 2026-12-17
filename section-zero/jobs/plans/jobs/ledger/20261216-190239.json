@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-P1858",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1858.md",
+   "hq/lane_tldr/Production/20261216-1858.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1858 picked none exit 4",
+  "enqueued_at": 1797465680.4394233
+ },
+ {
+  "job_id": "CLAIM-TestB-1900",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U6T-ravi-R5.md"
+  ],
+  "deletes": [],
+  "lines_added": 193,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-ADOPT-U6T-ravi-R5 by TestB-1900 before work",
+  "enqueued_at": 1797465726.101664
+ },
+ {
+  "job_id": "MAIN-1928a",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U6T-noema-R5.md",
+   "job_instances/ASSET-ADOPT-U6T-ravi-R5.md"
+  ],
+  "deletes": [],
+  "lines_added": 192,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint ASSET-ADOPT U6T R5 pair both sides v6 (A-5)",
+  "enqueued_at": 1797465729.3290212
+ }
+]
