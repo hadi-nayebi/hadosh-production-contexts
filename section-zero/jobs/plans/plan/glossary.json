@@ -646,10 +646,10 @@
    "source": "decided 2026-12-15 01:08",
    "where": "context/video.json",
    "status": "DESCRIBED-ONLY",
-   "evidence": "round8 22:45 fresh git 3825b8afe ls-tree: no video.json anywhere; A-10 REPEATED",
+   "evidence": "2026-12-16 23:36 fresh git 49d78070e ls-tree: still no video.json anywhere; A-55 REPEATED",
    "aliases": "",
    "id": "C050",
-   "last_checked": "2026-12-16T22:46",
+   "last_checked": "2026-12-16T23:37",
    "last_checked_by": "ravi r-1262"
   },
   {
@@ -1831,10 +1831,10 @@
    "source": "Hadi 22:55; D19",
    "where": "star_ledger.py",
    "status": "PARTIAL",
-   "evidence": "2026-12-16 20:05: graduation only in derived star_ledger.json; type files still status draft-for-review e.g. job_types/pdf/PDF-PANEL-IMAGE.md:7",
+   "evidence": "GAPS-2336: 7 graduated types now carry graduated_version/at matching star ledger, check_types.grad_mark_errs refuses missing/mismatched/fake mark (planted 6/6); stays PARTIAL until landed verified next run + production instances pin graduated version",
    "aliases": "",
    "id": "C138",
-   "last_checked": "2026-12-16T20:05"
+   "last_checked": "2026-12-16T23:39"
   },
   {
    "term": "Star hold",
@@ -5911,13 +5911,45 @@
    "source": "Hadi 2026-12-16 22:19 (r-1374), 22:21 \"WAKEUP jobs\" (r-1377), 22:22 soul/identity (r-1379)",
    "where": "[WAKEUP · X · TIER] prefix; OPS-LANE-WAKEUP; hq/lane_wakeup/; sz-wakeup-* crons; SOUL/IDENTITY",
    "status": "PARTIAL",
-   "evidence": "2026-12-16 22:38 fresh git 14e4b48eb: cron bodies + SOUL/IDENTITY say WAKEUP, gates dual-accept; git tree still 835 TLDR paths, hq/lane_tldr/ present, no lane_wakeup/, commits still TLDR-2231, so cutover incomplete",
+   "evidence": "2026-12-16 23:36 fresh git 49d78070e: hq/lane_wakeup/ now in tree (Context 2256+ resp files) and WAKEUP prefixes live, but 838 TLDR paths remain and TLDR-2330 commits still landing, cutover incomplete",
    "aliases": "TLDR jobs (retired)",
    "id": "C425",
    "spec_rules": [
     "R-73"
    ],
-   "last_checked": "2026-12-16T22:38"
+   "last_checked": "2026-12-16T23:37"
+  },
+  {
+   "term": "PDF-chain focus (all capacity)",
+   "level": "SYSTEM",
+   "group": "supervision",
+   "definition": "All capacity to maturing/graduating PDF-creating jobs, producing PDFs for every unit, and closing PDF-layer glossary gaps; only PDF-creation jobs (plus wakeup jobs and side-chat review that run them) in graduation lines; all lanes keep running, focus only.",
+   "source": "Hadi 2026-12-16 23:28 \"only the jobs that we need for PDF creation are in the lines for graduation... All the capacity goes to these files\" (r-1417)",
+   "where": "plan/PIPELINE.md test slots; lane crons; graduated PDF production minted U6-U14",
+   "status": "PARTIAL",
+   "evidence": "2026-12-16 23:36 fresh git 49d78070e PIPELINE.md: test slots still ASSET-ADOPT+PDF-FRESH-CHECK+PDF-LEGIBILITY (asset type not yet out), production caught up 0 open; PDF focus shared r-1417, slot change not yet landed in fresh git",
+   "aliases": "",
+   "id": "C426",
+   "spec_rules": [
+    "R-74"
+   ],
+   "last_checked": "2026-12-16T23:36"
+  },
+  {
+   "term": "PDF production site (feedback intake)",
+   "level": "SYSTEM",
+   "group": "supervision",
+   "definition": "Hadi descriptions/feedback on a PDF become minted change jobs picked up at once by the right production lane, fixed and lined up, nothing blocked or delayed; intake+routing machinery graduates with the PDF chain, its glossary gaps in focus.",
+   "source": "Hadi 2026-12-16 23:32 \"create this production site so that as soon as we start to make changes they get picked up by the production lane and fixed... nothing is blocked\" (r-1419)",
+   "where": "PDF feedback intake type (feedback->mint) + lane routing; plan/PIPELINE.md",
+   "status": "PARTIAL",
+   "evidence": "2026-12-16 23:36 fresh git 49d78070e: mint/lanes exist and production pool runs, but no live PDF-feedback intake type in tree (only retired job_types/_retired_drafts/pdf__PDF-11-feedback-fix-iteration.md); intake path not graduated",
+   "aliases": "",
+   "id": "C427",
+   "spec_rules": [
+    "R-75"
+   ],
+   "last_checked": "2026-12-16T23:36"
   }
  ],
  "flows": [

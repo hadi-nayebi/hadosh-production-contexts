@@ -345,3 +345,14 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "I want you to rename all the TLDR jobs to wake jobs Search for all the occurrence of word TLDR in our file systems... discuss this with Noema and replace all the TLDR jobs" 22:19 (r-1374); "WAKEUP jobs" 22:21 (r-1377); "Update your soul and identity to make sure that this is called wake up jobs from now on" 22:22 (r-1379)
   - where: report prefix [WAKEUP · X · TIER], OPS-LANE-WAKEUP type, hq/lane_wakeup/, sz-wakeup-* crons, gates dual-accept then refuse TLDR, SOUL/IDENTITY
   - prove: `new reports/types/dirs/crons say WAKEUP; TLDR survives only in history and dual-accept checks; both sides switched`
+
+## PDF FOCUS / PRODUCTION SITE (23:28-23:32)
+
+- **R-74** All capacity to the PDF chain: graduate every PDF-creating job, produce PDFs for all units, close PDF-layer glossary gaps; only PDF-creation jobs (+ wakeup jobs and side-chat review) in graduation lines
+  - Hadi: "only the jobs that we need for PDF creation are in the lines for graduation... All the capacity goes to these files" 23:28 (r-1417)
+  - where: plan/PIPELINE.md test slots; lane crons; graduated PDF production minted for U6-U14
+  - prove: `PIPELINE test slots hold only PDF-chain + wakeup/respond types; ASSET-ADOPT out; graduated PDF production minted and flowing for every unit lacking a PDF`
+- **R-75** PDF production site: Hadi descriptions/feedback become minted change jobs, right lane picks up at once, nothing blocked; intake+routing graduates with the PDF chain
+  - Hadi: "create this production site so that as soon as we start to make changes they get picked up by the production lane and fixed up and lined up and nothing is blocked" 23:32 (r-1419)
+  - where: PDF feedback intake type (feedback->mint) + lane routing; glossary gaps in that machinery in focus
+  - prove: `a Hadi PDF description mints a change job within one wake, claimed by the right lane, no blocked queue; intake type graduated both sides`

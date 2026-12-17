@@ -13,7 +13,8 @@
  "lead_inbox": "inbox_noema",
  "calibration": "C173",
  "instance_id": "PDF-PANEL-IMAGE-U4S1P2-noema-CAL",
- "objective": "PANEL-IMAGE panel P2 unit-04 S1 from PDF-SEG-DRAFT-U4S1-noema-CAL; compare to approved U4 page 2 panel P2; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production): expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed captions under panels), warm illustrated workshop set continuous with Units 1-4, per-panel footer 'Pn \u00b7 Bnnn \u00b7 spoken \u2026 \u00b7 frame \u2026'. Scored against that page by a non-maker.",
+ "hadi_exception": "C173 calibration (Hadi 2026-12-16 12:53+13:54 deviation, 23:28 PDF focus; Noema n-2366): v9 CAL fills authored by Ravi (type owner) completing the paired CAL chain PDF-SEG-IMAGE-U4S1-noema-CAL already HELD on these four panels; all four HELD on the same draft, no claimable backlog",
+ "objective": "PANEL-IMAGE v9 panel P2 unit-04 S1, ref_kind draft_brief from PDF-SEG-DRAFT-U4S1-noema-CAL (same chain kind as Ravi v8 CAL, paired evidence); compare to approved U4 page 2 panel P2; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production): expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed captions under panels), warm illustrated workshop set continuous with Units 1-4, per-panel footer 'Pn · Bnnn · spoken … · frame …'. Scored against that page by a non-maker. v9 fills: composition_ref is the approved panel crop plans/context/units/panel-refs/u4p2-P2-ref.png (composition/overlay reference for scoring; draft_brief plate is generated from the draft brief+prompt, image_file = plate byte-for-byte, lettering stays PDF-SEG-IMAGE's, overlay_mask_file unused for draft_brief); composition_ref_sha in this fill is the git blob pin, in the provenance record composition_ref_sha/plate_sha/image_sha/prompt_sha must be full sha256sum (64-hex) per record-sha-full. Numbers, each sourced in STANDARDS.draft.json: width/height 1920x1080 = V8 image_min_px, std_min 12 = V10 image_min_std, comp_min 0.5 = V38 panel_comp_min, halo_max 0.15 = V39 overlay_halo_max, seam_max 0.45 = V40 panel_seam_max, inset_max 0.75 = V42 panel_inset_max, style_category map = V41 (unit-04 WORKSHOP).",
  "source": [
   {
    "path": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json"
@@ -26,7 +27,7 @@
   },
   {
    "path": "plans/context/STANDARDS.draft.json",
-   "sha": "903f9070b37e40fd317949a1bc73db23c023922d"
+   "sha": "adc2efa65dbe670ad9ad9750bf4a9a50335ef394"
   },
   {
    "path": "plans/context/units/unit-04-APPROVED-v7.pdf",
@@ -35,19 +36,31 @@
   {
    "path": "plans/context/units/unit-04/desc_v7.json",
    "sha": "75b3bcaea632df45f8ab7e5d751d062bc989ebe4"
+  },
+  {
+   "path": "plans/context/units/panel-refs/u4p2-P2-ref.png",
+   "sha": "8e9517cd63a418438d10e3c8aa39e0180e7164fa"
   }
  ],
  "target_files": [
   "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL.md",
+  "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2-plate.png",
   "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.png",
+  "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2-mask.png",
   "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.provenance.txt",
-  "plans/hq/inbox_noema/PDF-PANEL-IMAGE-U4S1P2-noema-CAL-submit.md"
+  "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL.files/submit.md"
  ],
  "target_paths": [],
  "may_create_paths": [],
  "depends_on_instances": [
   "PDF-SEG-DRAFT-U4S1-noema-CAL"
  ],
+ "ref_kind": "draft_brief",
+ "composition_ref": "plans/context/units/panel-refs/u4p2-P2-ref.png",
+ "composition_ref_sha": "8e9517cd63a418438d10e3c8aa39e0180e7164fa",
+ "composition_ref_sha256": "a4b9c6957d4d7ad55798d81c4ac18a12f05d2fe8d8c91d6430c5f3b0f9f3758f",
+ "overlay_mask_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2-mask.png",
+ "plate_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2-plate.png",
  "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.png",
  "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.provenance.txt",
  "draft_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json",
@@ -57,8 +70,33 @@
  "width": 1920,
  "height": 1080,
  "std_min": 12,
+ "comp_min": 0.5,
+ "halo_max": 0.15,
+ "seam_max": 0.45,
+ "inset_max": 0.75,
+ "style_category": {
+  "unit-01": "WORKSHOP",
+  "unit-02": "WORKSHOP",
+  "unit-03": "WORKSHOP",
+  "unit-04": "WORKSHOP",
+  "unit-05": "COMPUTER SPACE",
+  "unit-06": "COMPUTER SPACE",
+  "unit-07": "COMPUTER SPACE",
+  "unit-08": "COMPUTER SPACE",
+  "unit-09": "COMPUTER SPACE",
+  "unit-10": "COMPUTER SPACE",
+  "unit-11": "COMPUTER SPACE",
+  "unit-12": "COMPUTER SPACE",
+  "unit-13": "COMPUTER SPACE",
+  "unit-14": "WORKSHOP"
+ },
  "resolve": {
   "lead_inbox": "inbox_noema",
+  "ref_kind": "draft_brief",
+  "composition_ref": "plans/context/units/panel-refs/u4p2-P2-ref.png",
+  "composition_ref_sha": "8e9517cd63a418438d10e3c8aa39e0180e7164fa",
+  "overlay_mask_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2-mask.png",
+  "plate_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2-plate.png",
   "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.png",
   "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.provenance.txt",
   "draft_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json",
@@ -67,6 +105,26 @@
   "panel_id": "P2",
   "width": 1920,
   "height": 1080,
-  "std_min": 12
+  "std_min": 12,
+  "comp_min": 0.5,
+  "halo_max": 0.15,
+  "seam_max": 0.45,
+  "inset_max": 0.75,
+  "style_category": {
+   "unit-01": "WORKSHOP",
+   "unit-02": "WORKSHOP",
+   "unit-03": "WORKSHOP",
+   "unit-04": "WORKSHOP",
+   "unit-05": "COMPUTER SPACE",
+   "unit-06": "COMPUTER SPACE",
+   "unit-07": "COMPUTER SPACE",
+   "unit-08": "COMPUTER SPACE",
+   "unit-09": "COMPUTER SPACE",
+   "unit-10": "COMPUTER SPACE",
+   "unit-11": "COMPUTER SPACE",
+   "unit-12": "COMPUTER SPACE",
+   "unit-13": "COMPUTER SPACE",
+   "unit-14": "WORKSHOP"
+  }
  }
 }

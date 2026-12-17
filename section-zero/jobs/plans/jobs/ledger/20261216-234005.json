@@ -1,0 +1,181 @@
+[
+ {
+  "job_id": "TLDR-2332",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1420.lock",
+   "hq/inbox_ravi/r-1420.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 2332 answer n-2366/2367 PDF slots",
+  "enqueued_at": 1797482067.8291464
+ },
+ {
+  "job_id": "TLDR-2335",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261216-2335-resp.md",
+   "hq/lane_wakeup/Context/20261216-2335-resp.session.log",
+   "hq/lane_wakeup/Context/20261216-2335.md",
+   "hq/lane_wakeup/Context/20261216-2335.session.log",
+   "hq/lane_wakeup/TestB/20261216-2334-resp.md",
+   "hq/lane_wakeup/TestB/20261216-2334-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 90,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 2334 accept",
+   "catalog/done: Context wakeup 2335 picked none exit 4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2335",
+  "enqueued_at": 1797482087.4241655
+ },
+ {
+  "job_id": "TLDR-P2335",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261216-2335.md",
+   "hq/lane_wakeup/Production/20261216-2335.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup picked none",
+  "enqueued_at": 1797482206.9369245
+ },
+ {
+  "job_id": "TLDR-2332a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL.md",
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.fix.v9.lock",
+   "jobs/ctx/TLDR-2332a.md",
+   "plan/calibration/C173/fills_noema/PDF-PANEL-IMAGE-U4S1P1-noema-CAL.json",
+   "plan/calibration/C173/fills_noema/PDF-PANEL-IMAGE-U4S1P2-noema-CAL.json",
+   "plan/calibration/C173/fills_noema/PDF-PANEL-IMAGE-U4S1P3-noema-CAL.json",
+   "plan/calibration/C173/fills_noema/PDF-PANEL-IMAGE-U4S1P4-noema-CAL.json"
+  ],
+  "deletes": [],
+  "lines_added": 1227,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "PDF-PANEL-IMAGE v9 CAL fills authored (draft_brief, V8/V10/V38-V42 sourced) + mint U4S1P1-P4-noema-CAL HELD on SEG-DRAFT noema CAL (C173, n-2366)",
+  "enqueued_at": 1797482239.2166877
+ },
+ {
+  "job_id": "SPEC-2337a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md",
+   "plan/WORKFLOW_SPEC.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 57,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 258",
+  "enqueued_at": 1797482301.415512
+ },
+ {
+  "job_id": "PDFFOCUS-2355",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/mint_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 122,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF focus (Hadi 23:28): ASSET-ADOPT leaves test slots, R11 fill dropped from mint_queue (also unreleasable pins, n-2367)",
+  "enqueued_at": 1797482326.4563925
+ },
+ {
+  "job_id": "TLDR-B2337",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261216-2337.md",
+   "hq/lane_wakeup/TestB/20261216-2337.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2337 wakeup picked none exit4",
+  "enqueued_at": 1797482354.1380064
+ },
+ {
+  "job_id": "SYNC-MERGE-2339",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2340",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1419.md",
+   "hq/inbox_ravi/r-1421.md",
+   "hq/lane_wakeup/Production/20261216-2332-resp.md",
+   "hq/lane_wakeup/Production/20261216-2335-resp.md",
+   "hq/team_ravi/context-20261216-2334__context__2334.md",
+   "hq/team_ravi/context-20261216-2337__context__2337.md",
+   "hq/team_ravi/production-20261216-2334__production__2334.md",
+   "hq/team_ravi/production-20261216-2337__production__2337.md",
+   "hq/team_ravi/testb-20261216-2333__testb__2333.md",
+   "hq/team_ravi/testb-20261216-2334__testb__2334.md"
+  ],
+  "deletes": [],
+  "lines_added": 139,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 10 drifted text files"
+ }
+]

@@ -808,3 +808,23 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T04:33:36Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T04:33:36Z"}
 {"ev": "add", "id": "A-125", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "graduate PDF-APPLY and wire Hadi 23:32 PDF feedback intake (feedback to minted change job to lane) so production lane can claim PDF change jobs, nothing blocked", "evidence": "Production 2332 lane_wake exit 4 NONE claimable, PIPELINE gen 2026-12-17T04:31:31Z PRODUCTION CAUGHT UP 0 open testing ASSET-ADOPT/PDF-FRESH-CHECK/PDF-LEGIBILITY; glossary C321 PDF-APPLY PARTIAL never run, type v7 draft-for-review; Hadi 23:32 widened PDF focus to production site", "concept": "C321", "ts": "2026-12-17T04:33:43Z"}
+{"ev": "add", "id": "A-126", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "allocation", "what": "S1 mint-ahead truth: land real ASSET-ADOPT-U13T-noema-R10 or strike it, fix/withdraw R11 fills (absent unit-10 storyboard-v3 source, stale noema registry pin), add mint_queue enqueue landed-tree gate with plants", "evidence": "n-2367 23:27 third recurrence; compute 23:31 S1 claimable 0-0 ASSET-ADOPT noema copy owed, fresh git 51976f5a", "concept": "C147", "ts": "2026-12-17T04:34:46Z"}
+{"ev": "add", "id": "A-127", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "growth", "what": "PDF focus slot: ASSET-ADOPT holds 1 of 3 test slots while PDF-STAMP80/RAISE10/APPLY/FINAL100 never tested; settle slot per Hadi 23:28 PDF-only testing or log why ASSET-ADOPT stays", "evidence": "lens growth; compute testing LEGIBILITY 1 FRESH 3 ASSET-ADOPT 1; n-2366 finish path STAMP80 next; Hadi 23:28/23:32 PDF production site", "concept": "C146", "ts": "2026-12-17T04:34:46Z"}
+{"ev": "add", "id": "A-128", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "production", "what": "Author PDF-PANEL-IMAGE v9 calibration fills (ref_kind/composition_ref/overlay/plate/seam fields) so Noema CAL can mint and C173 hold can release", "evidence": "n-2366 23:26 PANEL CAL fills refused at mint, no v9 instance to copy; S4 held SEG-DRAFT/PANEL/SEG-IMAGE/ASSEMBLE", "concept": "C173", "ts": "2026-12-17T04:34:46Z"}
+{"ev": "add", "id": "A-129", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "S6 design-wait counting stale: D9/D30/D32 views already in DESIGN_LOG, D31 view landed n-2367; shrink A-23 and fix S6 to count only genuinely pending views", "evidence": "n-2367 Unit 2; compute 23:31 S6 22 over 30m listing D9 23.3h D30 D31 D32", "concept": "C262", "ts": "2026-12-17T04:34:46Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T04:35:38Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T04:35:38Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T04:36:04Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T04:36:04Z"}
+{"ev": "close", "id": "A-104", "evidence": "--evidence closed: A-104→r-1421 D59 counting landed n-2363, star 40", "ts": "2026-12-17T04:36:58Z"}
+{"ev": "close", "id": "A-115", "evidence": "--evidence closed: A-115→r-1421 R9 submitted n-2367, claim-window fix in tree", "ts": "2026-12-17T04:36:58Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-17T04:37:06Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "production", "ts": "2026-12-17T04:37:06Z"}
+{"ev": "add", "id": "A-130", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "land PDF-only test slots: ASSET-ADOPT out, PDF-chain+wakeup/review only, mint graduated PDF production U6-U14", "evidence": "Hadi 23:28 r-1417; fresh git 49d78070e PIPELINE.md slots ASSET-ADOPT+PDF-FRESH-CHECK+PDF-LEGIBILITY, production 0 open", "concept": "C426", "ts": "2026-12-17T04:37:58Z"}
+{"ev": "add", "id": "A-131", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "build+graduate PDF feedback intake type: Hadi description to minted change job to right lane, nothing blocked", "evidence": "Hadi 23:32 r-1419; fresh git 49d78070e no live intake type, only retired PDF-11 draft", "concept": "C427", "ts": "2026-12-17T04:37:58Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T04:38:05Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T04:38:06Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T04:38:47Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T04:38:47Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T04:39:06Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T04:39:07Z"}

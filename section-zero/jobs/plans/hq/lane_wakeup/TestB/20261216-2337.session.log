@@ -1,0 +1,15 @@
+session_id: 5edbf193-2308-49e9-8669-9d3c8a4251dd
+23:37:53 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; ls TestB lane files
+23:37:53 step 1 EXIT 0 OPS-LANE-WAKEUP v14 read, latest pair 2334
+23:37:53 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs; cat 20261216-2334.md and resp
+23:37:53 step 2 EXIT 0 FETCH_HEAD 30c31700d, 2334 picked none exit4, resp present; gc shallow.lock warning
+23:38:05 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+23:38:10 step 3 EXIT 0 asks seen/open 14 open, lens production
+23:38:10 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2337 --side ravi --claim
+23:38:34 step 4 EXIT 4 NONE claimable, 1 SKIPPED ASSET-ADOPT-U10T-ravi-R11, mint-on-empty placeholder failure, resp-debt debt=1 oldest 20261216-1552
+23:38:34 step 5 RUN grep lifecycle/claimed_by plans/job_instances/ASSET-ADOPT-U10T-ravi-R11.md
+23:38:56 step 5 EXIT 0 ASSET-ADOPT-U10T-ravi-R11 lifecycle IN_REVIEW claimed_by TestB-2326 (SKIPPED label says SUBMITTED)
+23:38:56 DECIDE picked none exit4, stop per OPS-LANE-WAKEUP, repeat asks A-124/A-37/A-70 not reworded
+23:38:56 step 6 RUN write TLDR 20261216-2337.md from asks-open + lane_wake output
+23:39:02 step 6 EXIT 0 TLDR written 14 open asks reprinted, lens production, A-124 repeated
+23:39:02 step 7 RUN python3 plans/context/jobcommit.py TLDR-B2337 "TestB 2337 wakeup picked none exit4" --files plans/hq/lane_wakeup/TestB/20261216-2337.md plans/hq/lane_wakeup/TestB/20261216-2337.session.log plans/hq/asks.jsonl --author ravi
