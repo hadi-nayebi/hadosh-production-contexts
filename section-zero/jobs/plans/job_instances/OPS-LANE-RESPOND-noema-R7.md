@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R7
 type_version: 15
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'Test round R7 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Context R4 wakeup report (Ravi primary lane, near-empty queue pick), never responded to (report plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md,
   produced by OPS-LANE-WAKEUP-ravi-R4); response judged against git. Same report both sides. Minted per Hadi 2026-12-17 12:48/13:06 100-job order.'
@@ -147,8 +147,10 @@ history:
 - 2026-12-17T18:33:14+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:44:12+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T21:58:17+00:00 CLAIMABLE->CLAIMED by Learning-1637
+- 2026-12-17T22:30:47+00:00 CLAIMED->KILLED passed kill_at 2026-12-17T22:18:17+00:00 (20 min)
 claimed_head: a46fd8cecaeb7eb55a5c436829a7401d4aa6be21
 kill_at: '2026-12-17T22:18:17+00:00'
+killed_count: 1
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
