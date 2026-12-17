@@ -29,29 +29,38 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PLANS = os.path.normpath(os.path.join(HERE, "..", ".."))
 CANON = os.path.join("plan", "OBJECT_DASHBOARD.md")
 TWIN = os.path.join("plan", "OBJECT_DASHBOARD_noema.md")
-DROP_RX = re.compile(r"(?m)^## Drop (\d+)\b")
-NOTE_DROP_RX = re.compile(r"(?m)^## (?:Dashboard )?[Dd]rop (\d+)\b")
+# objquest133: heading shape must not evade -- case, heading depth,
+# extra spaces and bold around the number all still claim a drop.
+DROP_RX = re.compile(r"(?mi)^[ \t]{0,3}#{1,6}[ \t]+(?:\*\*)?drop[ \t]+(?:\*\*)?(\d+)\b")
+NOTE_DROP_RX = re.compile(r"(?mi)^[ \t]{0,3}#{1,6}[ \t]+(?:\*\*)?(?:dashboard[ \t]+)?drop[ \t]+(?:\*\*)?(\d+)\b")
 
 def verdict(plans):
     errs = []
     canon_path = os.path.join(plans, CANON)
     try:
         canon = open(canon_path, encoding="utf-8").read()
-    except OSError:
-        return 1, f"REFUSED canonical dashboard missing: {CANON}"
+    except (OSError, UnicodeDecodeError):
+        return 1, f"REFUSED canonical dashboard missing/unreadable: {CANON}"
     drops = [int(n) for n in DROP_RX.findall(canon)]
-    if drops != list(range(1, len(drops) + 1)):
+    if not drops:
+        errs.append("canonical drops empty: no Drop headings")
+    elif drops != list(range(1, len(drops) + 1)):
         errs.append(f"canonical drops not sequential from 1: {drops}")
     twin_path = os.path.join(plans, TWIN)
-    if os.path.exists(twin_path):
-        twin = open(twin_path, encoding="utf-8").read()
+    if os.path.lexists(twin_path):
+        try:
+            twin = open(twin_path, encoding="utf-8").read()
+        except (OSError, UnicodeDecodeError):
+            errs.append(f"twin dashboard {TWIN} unreadable -- merge drops "
+                        f"into canonical and leave a pointer")
+            twin = ""
         twin_drops = DROP_RX.findall(twin)
         if twin_drops:
             errs.append(
                 f"twin dashboard {TWIN} carries Drop {', '.join(twin_drops)} "
                 f"beside canonical {CANON} drops {drops} -- one object, two "
                 "truths; merge drops into canonical and leave a pointer")
-        elif "OBJECT_DASHBOARD.md" not in twin:
+        elif twin and "OBJECT_DASHBOARD.md" not in twin:
             errs.append(f"twin {TWIN} is not a pointer to {CANON}")
     canon_max = max(drops) if drops else 0
     inbox = os.path.join(plans, "hq", "inbox_noema")
@@ -61,7 +70,9 @@ def verdict(plans):
                 continue
             try:
                 text = open(os.path.join(inbox, fn), encoding="utf-8").read()
-            except OSError:
+            except (OSError, UnicodeDecodeError):
+                errs.append(f"note {fn} unreadable -- a drop claim in it "
+                            f"cannot be checked; fix or remove it")
                 continue
             for n in NOTE_DROP_RX.findall(text):
                 if int(n) > canon_max:
@@ -101,14 +112,35 @@ def selftest():
     cases.append(run("## Drop 1\n", None, "## Drop 2\n") == 1)                  # 11 bare Drop note evasion refuse (objquest26 live red)
     cases.append(run("## Drop 1\n", None, "## Drop 2 summary (canonical)\n") == 1)  # 12 summary-shape evasion refuse
     cases.append(run("## Drop 1\n## Drop 2\n", None, "## Drop 2 summary (canonical)\n") == 0)  # 13 merged summary pass
+    cases.append(run("## Drop 1\n", "see OBJECT_DASHBOARD.md\n## drop 8\n") == 1)  # 14 lowercase twin evasion refuse
+    cases.append(run("## Drop 1\n", None, "##  Drop 2\n") == 1)                    # 15 double-space note evasion refuse
+    cases.append(run("## Drop 1\n", None, "### Drop 2\n") == 1)                    # 16 h3 note evasion refuse
+    cases.append(run("## Drop 1\n", None, "## Drop **2**\n") == 1)                # 17 bold-number note evasion refuse
+    cases.append(run("", None) == 1)                                                 # 18 empty canonical refuse
+    cases.append(run("## Drop 1\n## drop 2\n## Drop 2\n", None) == 1)              # 19 lowercase canon duplicate refuse
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()):
+        cases.append(main(["--check", "extra"]) == 2)                                # 20 trailing arg usage
+        cases.append(main(["--bogus"]) == 2)                                         # 21 unknown flag usage
+        cases.append(main(["--selftest", "extra"]) == 2)                             # 24 selftest trailing arg usage
+    with tempfile.TemporaryDirectory() as td:                                        # 22 twin directory refuse, no crash
+        os.makedirs(os.path.join(td, "plan"))
+        open(os.path.join(td, CANON), "w").write("## Drop 1\n")
+        os.makedirs(os.path.join(td, TWIN))
+        cases.append(verdict(td)[0] == 1)
+    with tempfile.TemporaryDirectory() as td:                                        # 23 invalid-utf8 note refuse, no crash
+        os.makedirs(os.path.join(td, "plan")); os.makedirs(os.path.join(td, "hq", "inbox_noema"))
+        open(os.path.join(td, CANON), "w").write("## Drop 1\n")
+        open(os.path.join(td, "hq", "inbox_noema", "n-1-x.md"), "wb").write(b"## Drop 2 \xff\n")
+        cases.append(verdict(td)[0] == 1)
     ok = all(cases)
     print(f"dashboard_check selftest {sum(cases)}/{len(cases)} {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1
 
 def main(argv):
-    if "--selftest" in argv:
+    if argv == ["--selftest"]:
         return selftest()
-    if argv and argv[0] not in ("--check",):
+    if argv not in ([], ["--check"]):
         print(__doc__); return 2
     code, msg = verdict(PLANS)
     print(msg)
