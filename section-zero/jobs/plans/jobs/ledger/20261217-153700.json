@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "TLDR-P1528",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1528.md",
+   "hq/lane_wakeup/Production/20261217-1528.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 114,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1528 PDF-LEGIBILITY-U8-ravi-R16 sealed",
+  "enqueued_at": 1797539769.0486186
+ },
+ {
+  "job_id": "TLDR-1528b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1528-resp.md",
+   "hq/lane_wakeup/Context/20261217-1528-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1528 resp + LEGIBILITY U11 R17 IN_REVIEW",
+  "enqueued_at": 1797539777.6098416
+ },
+ {
+  "job_id": "ENG-seal-15362362",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U13-ravi-R19.files/submit.md",
+   "job_instances/PDF-FRESH-CHECK-U13-ravi-R19.md",
+   "job_instances/PDF-FRESH-CHECK-U13-ravi-R19/fresh_check_6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4.md",
+   "job_instances/PDF-FRESH-CHECK-U13-ravi-R19/fresh_status_6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4.json"
+  ],
+  "deletes": [],
+  "lines_added": 115,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-FRESH-CHECK-U13-ravi-R19, fresh_check_6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4, fresh_status_6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4.j, submit",
+  "enqueued_at": 1797539784.815794
+ },
+ {
+  "job_id": "MINTCLEAN-1536c",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U12-noema-R101.md",
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R101.md"
+  ],
+  "deletes": [],
+  "lines_added": 396,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint clean pair PDF-FRESH-CHECK U12 R101 on V44 a3ccfc77 (mid-arc carry + balloon-transcript aspect; pass 1 recorded, pass 2 Noema)",
+  "enqueued_at": 1797539802.9464054
+ }
+]

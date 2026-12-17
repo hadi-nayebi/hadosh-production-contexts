@@ -1,0 +1,35 @@
+session_id: prod-worker-20261217-1528-a1
+15:28:08 step 1 RUN cd ~/workspace/section-zero/polish && pwd && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py && mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch
+15:28:08 step 1 EXIT 0 polish tree present, stamp 20261217-1528
+15:28:46 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+15:28:46 step 2 EXIT 0 read v15 wakeup type
+15:28:46 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls -t plans/hq/lane_wakeup/Production/*.md | head
+15:28:57 step 3 EXIT 0 fresh head b763dadf, prev pair 1520 present
+15:28:57 step 4 RUN cat plans/hq/lane_wakeup/Production/20261217-1520.md; cat plans/hq/lane_wakeup/Production/20261217-1520-resp.md
+15:29:25 step 4 EXIT 0 prev 1520 pair present, resp accept
+15:29:25 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1528 --side ravi --run-kind production --claim
+15:30:12 step 5 EXIT 0 claimed PDF-LEGIBILITY-U8-ravi-R16 test round despite production request, CLAIM-Production-1528 queued
+15:30:12 step 6 RUN read instructions file + history files (6) via grep/head
+15:30:30 step 6 EXIT 0 history read; renders must land, checklist bound, V43 9
+15:30:30 step 7 RUN sed instance fills; sha256sum pdf; pdffonts; pdfinfo; pdftotext -layout | head
+15:30:47 step 7 EXIT 0 pdf sha matches, PatrickHand-Regular, 5 pages A4 portrait 595.44pt wide
+15:30:47 step 8 RUN cat prior checklist U10-noema-R15; python pdfminer/pypdf text font sizes
+15:31:19 step 8 EXIT 0 prior caption_px 8.06 at 400 (=12pt em); fitz absent
+15:31:19 step 9 RUN pdftotext -bbox heights; check pdfminer/pypdf
+15:31:50 step 9 EXIT 0 Tf sizes 12x36 13x24 22 14; caption 12pt
+15:31:50 step 10 RUN mkdir instance dir; pdftoppm -png -scale-to-x 400 -scale-to-y -1 pdf render; ls renders
+15:33:02 step 10 EXIT 0 renders 1-5 at 400px, read p2/p5 captions legible PatrickHand
+15:33:02 step 11 RUN write checklist.json (13 panels pass V43 8.06) + submit.md; jobs.py --help
+15:33:20 step 11 EXIT 0 checklist+submit written
+15:33:20 step 12 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U8-ravi-R16
+15:33:51 step 12 EXIT 0 checks 6/6 green
+15:33:51 step 13 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U8-ravi-R16 --output plans/job_instances/PDF-LEGIBILITY-U8-ravi-R16/checklist.json
+15:34:23 step 13 EXIT 0 sealed SUBMITTED own 4.4 ENG-seal-15335238 queued
+15:34:23 step 14 RUN asks.py seen/open/lens --job sz-prod-lane-tldr (open to scratch file)
+15:35:04 step 14 EXIT 0 asks seen/open 63 lines all REPEATED, lens truth; A-135 already covers test-on-production, no new ask
+15:35:04 step 15 RUN write TLDR 20261217-1528.md with open asks appended
+15:36:07 step 15 EXIT 0 TLDR written, 63 open asks appended
+15:36:07 step 16 RUN python3 plans/context/jobcommit.py TLDR-P1528 "Production wakeup 1528 PDF-LEGIBILITY-U8-ravi-R16 sealed" --files instance checklist renders submit TLDR session-log --author ravi
+15:36:25 step 16 EXIT 0 queued TLDR-P1528 10 files
+15:36:25 step 17 RUN grep lifecycle instance; grep -c RUN session log; wc -l TLDR
+15:36:25 step 17 EXIT 0 SUBMITTED Production-1528, RUN 17, TLDR lines ok

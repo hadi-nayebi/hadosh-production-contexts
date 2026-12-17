@@ -1,0 +1,90 @@
+sha256: 6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4
+## Standards
+- T1 PASS p2: captions follow locked unit thirteen narration wording
+- T2 PASS p2: river recall opens then prediction blank follows
+- T3 PASS p5: five thousand years writing twelve thousand dimensions exact
+- T4 N/A: transformers are not mentioned in this unit PDF
+- V1 FAIL p3: sphere panels show no thirteen labelled arrows
+- V2 FAIL p3: flat glowing tiles pretend three dimensional geometry
+- V3 N/A: pulse timing belongs to video not static PDF
+- V4 FAIL p2: word blocks are grey slabs not cream stickers
+- V5 FAIL p2: dark cinematic plates captions below no balloons
+- V6 N/A: void background state is JSON decision invisible here
+- V7 PASS p2: two by two grid four panels maximum
+- V8 N/A: film image pixel size not judged from PDF
+- V9 N/A: image provenance keys are not printed in PDF
+- V10 PASS p2: every plate carries rich nonblank visual content
+- V11 N/A: video frame sampling cannot apply to PDF
+- V12 N/A: no Blender render or approved still in PDF
+- V13 N/A: no edited video clip appears in this PDF
+- V14 N/A: Blender sample count is absent from PDF pages
+- V15 N/A: pulse spacing timing cannot appear in static PDF
+- V16 N/A: pulse duration timing cannot appear in static PDF
+- V17 N/A: rendered frame proof score is outside this PDF
+- V18 N/A: animated scene delta cannot appear in static PDF
+- V19 N/A: no vector image elements appear in PDF
+- V20 N/A: no vector stroke widths appear in PDF
+- V21 FAIL p2: caption lettering is PatrickHand not Lexend labels
+- V22 N/A: video frame label height excludes PDF lettering
+- V23 PASS p2: black captions on white exceed contrast requirement
+- V24 N/A: label animation states cannot appear in static PDF
+- V25 FAIL p3: local space sphere carries no thirteen arrow rig
+- V26 FAIL p3: first sphere view shows zero rig labels
+- V27 FAIL p4: later sphere views show zero rig labels
+- V28 N/A: effect preset blend modes absent from PDF
+- V29 N/A: effect feather pixels absent from PDF pages
+- V30 N/A: found video clip width absent from PDF
+- V31 N/A: found video clip height absent from PDF
+- V32 N/A: film frame width is not PDF page width
+- V33 N/A: film frame height is not PDF page height
+- V34 N/A: planned clip duration absent from PDF pages
+- V35 N/A: planned clip duration absent from PDF pages
+- V36 N/A: camera anchor offsets absent from static PDF
+- V37 N/A: Blender colour token absent from PDF pages
+- V38 N/A: approved composition reference is not inside PDF
+- V39 PASS p2: captions sit below plates without halo fringe
+- V40 PASS p2: each plate reads one continuous generated image
+- V41 FAIL p2: dark cinematic style misses approved computer space
+- V42 PASS p3: plates show no inset quadrant collage corners
+- V43 PASS p2: caption lettering is large and clearly readable
+- V44 PASS p2: embedded PatrickHand Regular captions throughout assembled PDF
+- S1 N/A: compiler JSON decision structure invisible in PDF
+- S2 N/A: audio stored time invisible in static PDF
+- S3 N/A: video unit scene linking invisible in PDF
+- S4 N/A: found media licences are not printed here
+- S5 N/A: found media provenance is not printed here
+- S6 N/A: published pack licence line absent from PDF
+- S7 N/A: found clip byte size absent from PDF
+- S8 N/A: live branch byte budget absent from PDF
+- S9 PASS p1: cover PDF built by allowlisted build entry
+- S10 N/A: fresh scoring weight is checker configuration only
+- S11 N/A: minimal report line cap outside this PDF
+- S12 N/A: standard report line cap outside this PDF
+- S13 N/A: full report line cap outside this PDF
+- S14 N/A: chart image columns absent from PDF
+- S15 N/A: chart image width absent from PDF
+- S16 N/A: raise score rise absent from PDF
+- S17 N/A: raise change count absent from PDF
+- S18 N/A: raise floor decision absent from PDF
+- S19 N/A: raise changed pixels absent from PDF
+- S20 N/A: live promotion proof absent from PDF
+## Panels
+- P1 p2 PASS: night river glowing word blocks blank frame
+- P2 p2 PASS: two silhouettes face grey blocks orange blank
+- P3 p2 PASS: pages emit bright arrow toward blank
+- P4 p2 PASS: glowing path rises toward huge sphere
+- P5 p3 PASS: bright guess point strikes dark sphere surface
+- P6 p3 PASS: closer sphere surface linked glowing nodes
+- P7 p3 FAIL: two blank tiles no fields town village labels
+- P8 p3 PASS: orange nearest tile circled beside dimmer tiles
+- P9 p4 PASS: bank pages pull toward circled town tile
+- P10 p4 PASS: bank book path reaches glowing bias tile
+- P11 p4 PASS: word chain loops toward concept sphere point
+- P12 p4 PASS: glowing word tiles stream into bright distance
+- P13 p5 PASS: sphere guess points above row training knobs
+- P14 p5 PASS: text pages stream around dense glowing sphere
+- P15 p5 PASS: sea of text tiles stretches to horizon
+- P16 p5 PASS: whole sphere dense with writing points
+- P17 p6 PASS: books stream colours into concept sphere
+## Panels without a visual
+none

@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U13-ravi-R19
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-FRESH-CHECK star-farm round R19, ravi side, real owed work: independently score the current V44 unit-13 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG5/unit-13.pdf (sha256 6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4)
   against transcript and standards; no fresh_status exists for this sha; unit differs from the previous round. chain_makers = every maker_run/claimed_by of unit-13 ASSEMBLE/RAISE10/APPLY instances (registry-complete,
@@ -115,8 +115,8 @@ claimed_at: '2026-12-17T20:28:26+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T20:36:23+00:00'
+own_minutes: 8.0
 attempts: 0
 side: ravi
 run_kind: test
@@ -168,10 +168,14 @@ history:
 - 2026-12-17T18:02:22+00:00 PLANNED->PENDING minted
 - 2026-12-17T19:16:17+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T20:28:26+00:00 CLAIMABLE->CLAIMED by TestB-1527
+- 2026-12-17T20:36:23+00:00 CLAIMED->RUNNING
+- 2026-12-17T20:36:23+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R19/fresh_status_6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4.json
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-17T20:48:26+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R19/fresh_status_6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4.json
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
