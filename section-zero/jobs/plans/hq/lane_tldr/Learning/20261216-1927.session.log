@@ -1,0 +1,7 @@
+session_id: learning-1927-628c3346
+RUN sync.py fresh-head ref GET muse/sz-jobs exit 1 (403 API rate limit exceeded, 2026-12-17 00:35:07 UTC) — hard stop, no retry
+DECIDE claim nothing: no fresh head, claim would be stale-head collision risk
+RUN local audit on 1857 verified copy exit 0 (489 instances, 10 CLAIMABLE, 0 condenser)
+BLOCKED commit/readback impossible while rate-limited; TLDR written locally only, not landed
+SKIP lane_wake (needs fresh sync + SZ_HEAD_SHA), team/HQ/voice (agent layer)
+UNCLEAR 1907/1917 Learning pairing unverifiable until budget returns

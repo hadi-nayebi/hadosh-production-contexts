@@ -1,0 +1,6 @@
+session_id: learning-1947-agent-3e55a1
+RUN memory search; fresh head 6d9293a0 materialized pair; budget recovered
+DECIDE accept: twelfth landed empty wake; batch-land queued 1917+1927+1937 pairs with this resp
+RUN team_post.py --from Learning --kind end-of-run --re 20261216-1947 exit 0
+RUN hq_append.py x4 on fresh HQ immediately before batch commit
+RUN lane-pair + lesson_exit + resp_bind checks before commit

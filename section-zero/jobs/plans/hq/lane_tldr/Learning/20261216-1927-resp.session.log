@@ -1,0 +1,5 @@
+session_id: learning-1927-agent-41b8d9
+RUN memory search; read local worker TLDR; no GitHub call after 403
+DECIDE blocked rate limit, owner Noema main/Ravi shared-budget; batch-land 1917+1927 on return
+RUN team_post.py --from Learning --kind end-of-run --re 20261216-1927 exit 0
+BLOCKED hq_append/commit: GitHub budget exhausted, queued local

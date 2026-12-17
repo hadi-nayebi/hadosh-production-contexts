@@ -8198,6 +8198,9 @@
 {"id": "exec-lane-20261216-1858-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1858 P2 submitted; resp plans/hq/lane_tldr/Execute/20261216-1858-resp.md", "at": "2026-12-16 19:12 EST"},
 {"id": "exec-lane-20261216-1917-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1917 blocked; resp plans/hq/lane_tldr/Execute/20261216-1917-resp.md", "at": "2026-12-16 19:22 EST"},
 {"id": "exec-lane-20261216-1924-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 1924 P4 submitted; resp plans/hq/lane_tldr/Execute/20261216-1924-resp.md", "at": "2026-12-16 19:29 EST"},
-{"id": "fwd-lane-20261216-1927-resp", "lane": "Forward", "tldr": "20261216-1927", "decision": "accept", "flow": "none", "findings_routed": "budget cadence to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-1927-resp.md", "at": "2026-12-16 19:52 EST"}
+{"id": "learn-lane-20261216-1917-resp", "lane": "Learning", "tldr": "20261216-1917", "decision": "accept", "exit": "pass", "resp": "plans/hq/lane_tldr/Learning/20261216-1917-resp.md", "body": "Learning 1917 accept; resp plans/hq/lane_tldr/Learning/20261216-1917-resp.md", "at": "2026-12-16 19:52 EST"},
+{"id": "learn-lane-20261216-1927-resp", "lane": "Learning", "tldr": "20261216-1927", "decision": "blocked", "exit": "none", "resp": "plans/hq/lane_tldr/Learning/20261216-1927-resp.md", "body": "Learning 1927 blocked; resp plans/hq/lane_tldr/Learning/20261216-1927-resp.md", "at": "2026-12-16 19:52 EST"},
+{"id": "learn-lane-20261216-1937-resp", "lane": "Learning", "tldr": "20261216-1937", "decision": "blocked", "exit": "none", "resp": "plans/hq/lane_tldr/Learning/20261216-1937-resp.md", "body": "Learning 1937 blocked; resp plans/hq/lane_tldr/Learning/20261216-1937-resp.md", "at": "2026-12-16 19:52 EST"},
+{"id": "learn-lane-20261216-1947-resp", "lane": "Learning", "tldr": "20261216-1947", "decision": "accept", "exit": "pass", "resp": "plans/hq/lane_tldr/Learning/20261216-1947-resp.md", "body": "Learning 1947 accept; resp plans/hq/lane_tldr/Learning/20261216-1947-resp.md", "at": "2026-12-16 19:52 EST"}
 ]
 }

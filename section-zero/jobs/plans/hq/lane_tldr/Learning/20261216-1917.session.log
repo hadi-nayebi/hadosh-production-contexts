@@ -1,0 +1,9 @@
+session_id: learning-1917-worker-810d92e7
+sync: copied base execute-20261216-1912 repo; head 810d92e7fe281821d9e387ff8e26a77c14ef3ca5 (objquest20 deviation-check gate drop21 supervision n-2305); tree 33187 entries not truncated; wanted diff 2132 (fetch_gate <50 breached by widening lane_tldr to all lanes - worker defect, named); blob fetch failed 403 at plans/hq/lane_tldr/Production/20261216-1617.md exit 1 - treated as GitHub hard stop, no retry, no commit attempted
+verify: OPS-LANE-TLDR v11 + OPS-LANE-RESPOND v12 + lanes.noema.yaml + Learning 1907 TLDR/resp local sha == remote@head; sync-set named files all present; job_instances md 570/572 sha-ok, core/jobs py 57/57, Learning tldr md 22/22, job_types md 1318/1318 (pre-picker)
+picker: SZ_HEAD_SHA=810d92e7fe281821d9e387ff8e26a77c14ef3ca5 python3 plans/core/jobs/lane_wake.py --lane Learning --worker Learning-1917 --side noema --claim exit 3 NONE claimable; local kill-scan flips not landed, not claimed as landed
+audit: top instances 493 post-local-killscan; CLAIMABLE 6 (4 side:noema builder, 2 side:ravi, 0 condenser); condenser instances 0 ever; duplicate front-matter keys 0 (was 1 at 1907); Learning pairing 11/11 resp present incl 1907
+DECIDE 3: exit-3 bounded audit path; 403 = hard stop, no GitHub retry/commit; twelfth empty wake routed as mint-or-park, lane never mints
+BLOCKED 1: TLDR commit/readback blocked by GitHub 403 during sync; files local only at workspace learning-20261216-1917
+SKIP 1: review-instead list is reviewer work, not picked
+UNCLEAR 0

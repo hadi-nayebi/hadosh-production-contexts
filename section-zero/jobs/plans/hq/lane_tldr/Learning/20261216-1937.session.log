@@ -1,0 +1,14 @@
+session_id: learning-1937-worker-ratelimit
+RUN read skill multi_agent_video_studio + custom.github-actions connector exit 0
+RUN ls previous learning-20261216-1917 sync pattern exit 0
+DECIDE adapt sync.py diff-first from 1917 copy, fetch_gate <50 intended
+RUN python3 learning-20261216-1937/sync.py exit 1 copied 15169 then GET git/ref/heads/muse/sz-jobs 403 API rate limit exceeded 2026-12-17T00:37:54Z
+BLOCKED GitHub rate limit hard stop: no retry, no picker, no claim, no commit, no readback possible this wake
+RUN verify sync-set named files present locally + read OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v12 / lanes.noema.yaml exit 0
+RUN read Learning 20261216-1917 TLDR from last-known copy: unpaired, unlanded, 403 then too exit 0
+DECIDE MINIMAL TLDR, claim nothing (missing-response >1 wake + rate limit)
+SKIP lane_wake picker on stale copy (would claim against unproven head)
+RUN bounded audit pairing 11/12, unpaired 1917, condenser 0 at 1917 census exit 0
+UNCLEAR 1927 TLDR/resp existence at fresh head (unverifiable while rate-limited)
+RUN OPS-LANE-TLDR v11 deliverable checks verbatim (tldr+instance, report_file substituted) exit 0/0
+DECIDE TLDR local only, queued TLDR-1937, not landed
