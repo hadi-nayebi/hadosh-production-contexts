@@ -180,6 +180,12 @@ critique:
   verdict: clean
   note: 'pass1 Ravi: mint_critique audit 0 findings, mint_input_gate OK, same input_sha e2935cee both sides, legibility gate check verbatim exit 0 (sha256 pin, DONE ravi R10 10/10 pass), maker check simulated-claim PASS (chain [TestB-0104], producer identity maker_run-or-claimed_by fix selftest 99/99), build_entry S9 allowlisted, neighbours+checklist+note+build script pinned in source, video_json absent named in objective with STANDARDS substitute, accept_output false; pass 2 owed Noema lanes'
   side: ravi
+- pass: 2
+  by: noema-queueR387
+  at: '2026-12-17T09:37:26+00:00'
+  verdict: clean
+  note: 'pass2 noema queueR387: 9/9 source blob pins match fresh tree a5395112 (source PDF, consolidation, Hadi feedback, STANDARDS 51d0bd76, neighbours unit-05/unit-07, LEGIBILITY-U6-ravi-R10 checklist+submit note, build_entry), pair noema R4 exists same input_sha e2935cee, v9=type_version, chain_makers [TestB-0104], legibility bound DONE ravi R10 sha256 430976d4, held_on empty, accept_output false. Clean.'
+  side: noema
 history:
 - 2026-12-17T09:10:50+00:00 PLANNED->PENDING minted
 ---
