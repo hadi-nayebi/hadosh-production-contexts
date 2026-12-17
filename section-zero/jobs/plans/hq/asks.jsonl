@@ -1633,3 +1633,8 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T10:06:18Z"}
 {"ev": "add", "id": "A-293", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "picker must not re-claim an instance sealed BLOCKED whose state commit is still queued: PDF-RAISE10-U6-ravi-R4 BLOCKED by TestB-0448 (ENG-state-04531267 queued 04:53) was re-claimed unchanged by Production-0502 at 05:04 and re-blocked on identical infeasible headroom; land/void queued state before re-claim or check queue in picker", "evidence": "Production 0502 claimed PDF-RAISE10-U6-ravi-R4 run_kind test; 9/9 pins match, work 74.35 headroom 4.65 < pdf_raise_min 5, checks 2/5, re-sealed BLOCKED ENG-state-05061126 queued; A-286 (TestB) covers mint headroom, A-197 covers a different unlanded seal", "concept": "C188", "ts": "2026-12-17T10:06:47Z"}
 {"ev": "add", "id": "A-294", "job": "sz-tldr-5min", "kind": "MINT", "resp": "production", "what": "Side-name shared canonical outputs on C13-flagged HELD pairs (RAISE10 U2/U3/U4/U5, FINAL100 U6/U7) both copies, then re-critique", "evidence": "sprint 0504 audit: C13 flags 12 HELD/ESCALATED copies sharing unit-dir report/log/STAMPS/shared outputs; LEGIBILITY JSON-pointer false positives fixed sprint 0504 selftest 50/50", "concept": "C430", "ts": "2026-12-17T10:07:16Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T10:07:50Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T10:07:50Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T10:08:07Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T10:08:27Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T10:08:27Z"}

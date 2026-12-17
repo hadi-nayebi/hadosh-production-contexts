@@ -1,0 +1,128 @@
+[
+ {
+  "job_id": "TLDR-0107a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided binds real producer shape (n-2380 major): presence + claimed_by side token, plants 116/116; answer n-2379/80/81 r-1486",
+  "enqueued_at": 1797487831.0290856
+ },
+ {
+  "job_id": "TLDR-0137a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided presence gate landed from local tree (n-2388/n-2389 flag verified) + r-1504 answering n-2388/n-2389",
+  "enqueued_at": 1797489273.559698
+ },
+ {
+  "job_id": "TLDR-0142a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0142: land D64 one_sided star_ledger + ledger 37 + hourly + asks + r-1510 answering n-2389",
+  "enqueued_at": 1797489775.4446046
+ },
+ {
+  "job_id": "TLDR-0144a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "land D64 one_sided star gate (n-2389 correction) + r-1513 + asks + hourly rates",
+  "enqueued_at": 1797490089.1534991
+ },
+ {
+  "job_id": "TLDR-0502",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-0502.md",
+   "hq/lane_wakeup/Context/20261217-0502.session.log",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R4.md"
+  ],
+  "deletes": [],
+  "lines_added": 139,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "end/review-failed: Context wakeup OPS-LANE-WAKEUP-ravi-R4 SUBMITTED checks 2/2"
+  ],
+  "stage": "end",
+  "status": "review-failed",
+  "what": "Context wakeup 0502 session log final",
+  "enqueued_at": 1797501955.8108165
+ },
+ {
+  "job_id": "MANIFESTO-0505",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "jobs/ctx/MANIFESTO-0505.md",
+   "manifesto/20261217-05.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 05:00 ledger regen A-289 A-290",
+  "enqueued_at": 1797501961.5626822
+ },
+ {
+  "job_id": "A282-0507b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/clone_mint.py",
+   "core/jobs/mint_critique.py",
+   "job_instances/OPS-LANE-RESPOND-ravi-R4.md",
+   "job_instances/PDF-LEGIBILITY-U2-noema-CAL8/anchor-record.txt",
+   "job_instances/PDF-LEGIBILITY-U2-ravi-CAL8/anchor-record.txt",
+   "job_instances/PDF-LEGIBILITY-U3-noema-CAL8/anchor-record.txt",
+   "job_instances/PDF-LEGIBILITY-U3-ravi-CAL8/anchor-record.txt"
+  ],
+  "deletes": [],
+  "lines_added": 75,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-282 clone_mint drops type snapshot + resolve synth + sha256 rehash, mint_critique C12 audit, CAL8 anchor records, RESPOND R4 invalidate (jobs.py mint gate follows under jobs-engine lock)",
+  "enqueued_at": 1797502013.3449461
+ }
+]

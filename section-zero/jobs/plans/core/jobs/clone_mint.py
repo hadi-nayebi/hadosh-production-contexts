@@ -44,14 +44,27 @@ def type_fm(tid):
 def gitsha(p):
     return subprocess.run(["git", "hash-object", p], capture_output=True, text=True, cwd=ROOT).stdout.strip()
 
+# Instance-owned keys that also appear as placeholders in type front matter:
+# the template's value is the instance's, never the type's.
+INSTANCE_KEYS = {"instance_id", "may_create_paths", "depends_on_instances",
+                 "parent_instance", "held_on", "objective", "source", "scope",
+                 "target_files", "target_paths"}
+
 def build(template, new_id, subs, sets):
     fm = fm_of(os.path.join(INST, template + ".md"))
     tid = fm["type_id"]
     tf = type_fm(tid)
-    # keep instance values; drop keys copied verbatim from the type file (mint re-derives them)
-    declared = {k if isinstance(k, str) else list(k)[0] for k in (tf.get("instance_fill") or [])}
-    fill = {k: v for k, v in fm.items() if k in declared or k == "instance_id" or
-            (k not in RUNTIME and not (k in tf and tf[k] == v))}
+    # Keep instance values; drop every type-owned key (mint re-derives them
+    # from the CURRENT type file). A-282: the old filter kept a type key when
+    # the template's value differed from the current type file -- exactly the
+    # stale case -- so LEGIBILITY CAL7 cloned version:13/estimated_minutes:10
+    # into a type_version:16 mint and cross-review rejected the skew.
+    # instance_fill entries may be "source=[...]" / "scope.unit" forms: the
+    # declared key is the head token (FRESH-CHECK source dropped otherwise).
+    declared = {re.split(r"[=.(\s]", k if isinstance(k, str) else list(k)[0])[0]
+                for k in (tf.get("instance_fill") or [])}
+    fill = {k: v for k, v in fm.items() if k in declared or k in INSTANCE_KEYS or
+            (k not in RUNTIME and k not in tf)}
     # pass-2 lesson (Production/Context lane critiques 07:06-07:10 on LEGIBILITY CAL5): deliverables are
     # resolved at mint from the template's own field values, so a --set override (min_caption_px 36->9,
     # rule_ids V22->V43) left the old values inside the copied checks. With any --set, drop the copied
@@ -68,6 +81,13 @@ def build(template, new_id, subs, sets):
     for k, v in sets:
         fill[k] = v
     fill["instance_id"] = new_id
+    # Deliverables re-derive from the current type file, whose <token>s
+    # resolve from fill.resolve + declared fills. The template instance
+    # carries those values top-level (resolve itself is not stored), so
+    # synthesise resolve from the fill's scalar/list values (A-282:
+    # FRESH-CHECK R11 clone refused unresolved placeholders without it).
+    fill["resolve"] = {k: v for k, v in fill.items()
+                       if isinstance(v, (str, int, float, list)) and k != "resolve"}
     # re-hash sources that exist; a missing source refuses (mint-on-unrunnable-input, Hadi 01:24 audit)
     missing = []; remap = {}
     for s in fill.get("source") or []:
@@ -86,6 +106,13 @@ def build(template, new_id, subs, sets):
         if os.path.exists(p) and len(str(fill[k])) == 40:
             if fill[k] != gitsha(p): remap[str(fill[k])] = gitsha(p)
             fill[k] = gitsha(p)
+        elif os.path.exists(p) and len(str(fill[k])) == 64:
+            # sha256-form pins (video_json_sha/transcript_sha) re-hash too:
+            # FRESH-CHECK R11 clone carried a stale video_json_sha (C1e).
+            import hashlib
+            _new = hashlib.sha256(open(p, "rb").read()).hexdigest()
+            if fill[k] != _new: remap[str(fill[k])] = _new
+            fill[k] = _new
     # MINTCRIT pass2 (SEGMENT U12/U14 REG5/6 carried U13's transcript sha inside the copied check): a
     # re-pinned sha must move everywhere the old one was written, deliverable checks included.
     if remap:
@@ -119,5 +146,19 @@ def main():
     print("MINT", a.new_id, "exit", r.returncode, (r.stdout + r.stderr).strip()[-600:])
     return r.returncode
 
+def selftest():
+    # A-282 plant: cloning the skewed LEGIBILITY CAL7 template (embedded
+    # version 13, type v16) must not carry any type-owned key into the fill.
+    tid, fill, missing = build("PDF-LEGIBILITY-U2-noema-CAL7",
+                               "PDF-LEGIBILITY-U2-noema-CAL8",
+                               [("CAL7", "CAL8")], [])
+    bad = [k for k in ("version", "estimated_minutes", "deliverables",
+                       "review_method", "ready_when", "title") if k in fill]
+    ok = not bad and fill.get("objective") and fill.get("source")
+    print("clone_mint selftest", "PASS" if ok else f"FAIL type-owned keys in fill: {bad}")
+    return 0 if ok else 1
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "--selftest":
+        sys.exit(selftest())
     sys.exit(main())

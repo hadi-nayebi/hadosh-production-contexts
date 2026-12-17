@@ -370,7 +370,9 @@ def audit(iid, fm, cache, tv):
                 for k in ("target_files", "may_create_paths"):
                     for v in x.get(k) or []:
                         out.add(str(v.get("path", "") if isinstance(v, dict) else v).strip())
-                return {v for v in out if v}
+                # may_create_paths also holds JSON pointers (/panels, /pdf_sha) into the
+                # instance's own target file (LEGIBILITY CAL8) — not shared outputs
+                return {v for v in out if v and not v.startswith("/")}
             _shared = sorted(_tgts(fm) & _tgts(pfm))
             if _shared and pfm.get("lifecycle") not in ("INVALIDATED", "KILLED"):
                 f.append(("C13", f"paired copy {pid} shares target/may_create outputs {_shared}", "side-name outputs both copies"))
@@ -585,6 +587,10 @@ def selftest():
     _t3 = dict(_c3n, target_files=["plans/context/units/unit-06/RAISE10_x-noema-r4.md"], may_create_paths=["plans/context/units/unit-06/RAISE10_x-noema-r4.build.log"])
     _t1s = dict(_c3, target_files=["plans/context/units/unit-06/RAISE10_x-ravi-r4.md"], may_create_paths=["plans/context/units/unit-06/RAISE10_x-ravi-r4.build.log"])
     chk("C13 side-named targets clean", not any(c == "C13" for c, *_ in audit("S-ravi-CAL", _t1s, {"S-ravi-CAL": _t1s, "S-noema-CAL": _t3}, {"PDF-SEG-IMAGE": 12})))
+    _jp = ["/measure_method", "/panels", "/pdf_sha"]
+    _j1 = dict(_c3, target_files=["plans/job_instances/S-ravi-CAL.md"], may_create_paths=_jp)
+    _j2 = dict(_c3n, target_files=["plans/job_instances/S-noema-CAL.md"], may_create_paths=_jp)
+    chk("C13 shared JSON pointers clean", not any(c == "C13" for c, *_ in audit("S-ravi-CAL", _j1, {"S-ravi-CAL": _j1, "S-noema-CAL": _j2}, {"PDF-SEG-IMAGE": 12})))
     # TLDR-0310b plants: string-form source pins + embedded *_sha (U11-R8 fault)
     _tf = os.path.join(d, "std.json"); open(_tf, "wb").write(b"{}")
     _good = hashlib.sha256(b"{}").hexdigest()
