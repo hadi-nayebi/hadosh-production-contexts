@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S3-ravi-REG8
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; FAIL reopens type as proposal to Noema). Remint from scratch
   under A-439 segment gate after REG7 pair hand-filled segment_index 2/prev S1 for S3 and was deleted (ravi copy W1DEL-1556a; noema copy still CLAIMED, release owed). Input: unit-09 S3 from DONE PDF-SEGMENT-U9-ravi-R6;
@@ -104,8 +104,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-1714
+claimed_at: '2026-12-17T22:16:08+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -139,7 +139,8 @@ critique:
   by: ravi-backlog-w1
   at: '2026-12-17T21:04:17+00:00'
   verdict: fixed
-  note: 'pass1 ravi (backlog W1): A-439 remint from scratch; segment_index 3/prev S2 derived from PDF-SEGMENT-U9-ravi-R6 segments.json order via derive_segment_fields, gate MINTGATE f refuses mismatch; source pins blob-sha verified, transcript_sha git form; noema REG7 copy still CLAIMED with flawed fill - pair completes only after her release/delete + remint, pass2 owed'
+  note: 'pass1 ravi (backlog W1): A-439 remint from scratch; segment_index 3/prev S2 derived from PDF-SEGMENT-U9-ravi-R6 segments.json order via derive_segment_fields, gate MINTGATE f refuses mismatch;
+    source pins blob-sha verified, transcript_sha git form; noema REG7 copy still CLAIMED with flawed fill - pair completes only after her release/delete + remint, pass2 owed'
   side: ravi
   fixes:
   - transcript_sha 64-hex sha256 -> git blob form at mint refusal
@@ -147,11 +148,16 @@ critique:
   by: noema-pipeline-remint
   at: '2026-12-17T21:44:01.223825+00:00'
   verdict: clean
-  note: 'pass 2 (non-minting side): segment_index 3/prev S2 derived fill, source pins blob form, depends PDF-SEGMENT-U9-ravi-R6 DONE, input_sha identical to noema REG8 remint in same batch, targets side-disjoint, held_on empty'
+  note: 'pass 2 (non-minting side): segment_index 3/prev S2 derived fill, source pins blob form, depends PDF-SEGMENT-U9-ravi-R6 DONE, input_sha identical to noema REG8 remint in same batch, targets side-disjoint,
+    held_on empty'
   side: noema
 history:
 - 2026-12-17T21:03:26+00:00 PLANNED->PENDING minted
 - 2026-12-17T21:44:01.223825+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T22:16:08+00:00 CLAIMABLE->CLAIMED by TestB-1714
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
+kill_at: '2026-12-17T22:36:08+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

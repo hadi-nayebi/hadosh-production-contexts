@@ -3303,3 +3303,8 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T22:15:44Z"}
 {"ev": "add", "id": "A-474", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "production", "what": "seal_targets treats conditional overlay-spec/record as mandatory when counted_overlays empty; DONE cannot land (PANEL-IMAGE U11S2P4 REG5), fix pusher seal_targets subtract may_create/conditional + planted case, mint keep out of target_files", "evidence": "stream7 worker 1711: overlay-spec nowhere local/git, counted_overlays [], local DONE branch CLAIMABLE, pusher.py seal_targets ~1348", "concept": "C110", "ts": "2026-12-17T22:15:55Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T22:16:04Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T22:16:26Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T22:16:28Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-17T22:16:28Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T22:16:29Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T22:16:29Z"}
