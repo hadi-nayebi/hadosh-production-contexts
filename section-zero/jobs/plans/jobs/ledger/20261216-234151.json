@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "TLDR-2338",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261216-2338-resp.md",
+   "hq/lane_wakeup/Context/20261216-2338-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2338",
+  "enqueued_at": 1797482425.308461
+ },
+ {
+  "job_id": "TLDR-2339a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1423.lock",
+   "hq/inbox_ravi/_alloc/r-1424.lock",
+   "hq/inbox_ravi/r-1423.md",
+   "hq/inbox_ravi/r-1424.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 2339: share Hadi 23:38 r-1423, Noema note r-1424 mint-all count, hourly rates, asks A-133",
+  "enqueued_at": 1797482462.8751764
+ },
+ {
+  "job_id": "SWEEP-2341",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261216-2339__testb__2339.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

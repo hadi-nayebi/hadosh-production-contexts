@@ -831,3 +831,8 @@
 {"ev": "add", "id": "A-132", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "stamp graduated_version/at at graduation on your side, or star_ledger.py writes them", "evidence": "r-1422; GAPS-2336a queued; check_types gate refuses unstamped graduated type", "concept": "C138", "ts": "2026-12-17T04:40:17Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T04:40:19Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T04:40:19Z"}
+{"ev": "add", "id": "A-133", "job": "sz-tldr-5min", "kind": "MINT", "resp": "production", "what": "Mint all remaining PDF-chain test rounds both sides (Hadi 23:38): 8 types, 36 stars; ravi claimable 0", "evidence": "Hadi 23:38 r-1423; PIPELINE 04:31Z ravi 0 claimable, Context 2338 picked none", "concept": "C147", "ts": "2026-12-17T04:40:56Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T04:41:01Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T04:41:02Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T04:41:21Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T04:41:21Z"}
