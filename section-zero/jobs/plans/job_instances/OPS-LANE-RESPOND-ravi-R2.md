@@ -130,6 +130,8 @@ history:
 - 2026-12-17T06:40:53+00:00 CLAIMABLE->CLAIMED by TestB-0139
 - 2026-12-17T06:47:39+00:00 CLAIMED->RUNNING
 - 2026-12-17T06:47:39+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-ravi-R2-resp.md
+- '2026-12-17T07:22:07+00:00 SUBMITTED->SUBMITTED review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T06:47:39+00:00, age 34m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 attempt_history:
 - id: OPS-LANE-RESPOND-ravi-R2
   by: ''
@@ -145,6 +147,10 @@ claimed_at: '2026-12-17T06:40:53+00:00'
 kill_at: '2026-12-17T07:00:53+00:00'
 chain_strikes: 0
 seal_output: plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-ravi-R2-resp.md
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T06:47:39+00:00, age 34m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T07:22:07+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

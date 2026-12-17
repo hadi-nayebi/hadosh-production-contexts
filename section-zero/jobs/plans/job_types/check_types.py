@@ -107,6 +107,7 @@ def step_minutes(body):
 LAYER_BAD = re.compile(r"team_post|hq_append|HQ\.json|voice note|send (?:the |a |it |this )?\S* ?(?:to|with) (?:Hadi|Noema)|message (?:Hadi|Noema)|(?:decide|choose) (?:accept|reject|rerun)", re.I)
 LAYER_CLAIM = re.compile(r"jobs\.py claim|write `?claimed_by`?", re.I)
 LAYER_INBOX = re.compile(r"note to the lead inbox|<lead_inbox>", re.I)
+LAYER_FM_INBOX = re.compile(r"plans/hq/<lead_inbox>/<instance_id>-submit\.md")
 LAYER_OK = re.compile(r"\b(?:never|not|no|agent|lead|reviewer)\b", re.I)
 def layer_warn(name, text):
     m = re.match(r"---\n(.*?)\n---\n", text, re.S)
@@ -114,6 +115,13 @@ def layer_warn(name, text):
     lane = (re.search(r"^default_lane:\s*(\w+)", m.group(1), re.M) or [None, ""])[1]
     if lane not in ("builder", "condenser"): return []
     out = []
+    # MINTGATE (Hadi 2026-12-17 01:24 audit): body-only scan missed the real
+    # writer -- a deliverable/target_files entry plans/hq/<lead_inbox>/<id>-submit.md
+    # in front matter is minted into every instance and the worker writes it
+    # there (PDF-ASSEMBLE-U6-ravi-REG3-submit.md landed in inbox_ravi). Flag it
+    # so the type joins LAYER_MIGRATION and moves at its next bump.
+    if LAYER_FM_INBOX.search(m.group(1)):
+        out.append(f"W-LAYER {name}: front matter deliverable/target_files puts the submit note in plans/hq/<lead_inbox>/ — the submit record belongs in plans/job_instances/<instance_id>.files/submit.md (move at next version; readers of the old path move with it)")
     for n, line in enumerate(text[m.end():].splitlines(), 1):
         hit = LAYER_BAD.search(line)
         if hit and not LAYER_OK.search(line):
@@ -351,6 +359,9 @@ def main():
         assert not layer_warn("lo", _lb.replace("1. post", "1. never post").replace("2. send the PDF to Hadi", "2. the agent sends the PDF to Hadi"))   # boundary restated: clean
         assert sum("claim" in x for x in layer_warn("lc", _lb + "3. jobs.py claim <instance_id> (1 min)\n4. Seal: one-line note to the lead inbox (1 min)\n")) >= 1 and sum("lead inbox" in x for x in layer_warn("li", _lb + "4. Seal: one-line note to the lead inbox (1 min)\n")) == 1   # self-claim + inbox seal planted
         assert not layer_warn("lr", _lb.replace("builder", "reviewer"))   # agent/lead roles may communicate
+        _fmi = "---\ntype_id: X\ndefault_lane: builder\ndeliverables: [{\"kind\": \"hq_note\", \"path\": \"plans/hq/<lead_inbox>/<instance_id>-submit.md\"}]\n---\n## 3\n1. build (1 min)\n"
+        assert sum("front matter" in x for x in layer_warn("lfm", _fmi)) == 1, layer_warn("lfm", _fmi)   # MINTGATE plant: lead-inbox submit in deliverables flagged
+        assert not layer_warn("lfm2", _fmi.replace("plans/hq/<lead_inbox>/<instance_id>-submit.md", "plans/job_instances/<instance_id>.files/submit.md"))   # .files/submit.md clean
         assert not any(x.startswith("W-EST") for x in warn_text("wg", w_good)), warn_text("wg", w_good)
         w_bad = good.replace("## 3. Steps", "## 3. Steps\n1. Claim (1 min).\n2. Work (5 min).\n3. Rule with no time.")
         we = [x for x in warn_text("wb", w_bad) if x.startswith("W-EST")]

@@ -216,7 +216,13 @@ priority: 5
 hadi_exception: Hadi 2026-12-17 01:30 create-criticize-update + 2026-12-16 12:53 calibrate judges on approved PDFs (D31)
 minted_by: ravi
 input_sha: 5427644459b8b50708908ea45958933e0a3adcdd
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T07:22:49+00:00'
+  verdict: flagged
+  note: audit p0 clean; pins match noema copy (pdf 4153b3a0, anchor-record same shape), V43/min9 correct, held_on empty exact, priority5 PDF focus; FLAG objective rendered >=1080px contradicts type v16 steps/checks render 360-430 normalised caption_px*1080/rw (worker following objective fails render_width check, following check contradicts objective); embedded version 13 vs type_version 16; same pair flaw as noema CAL6 A-222, audit missed objective-vs-check mismatch
+  side: ravi
 history:
 - 2026-12-17T07:15:01+00:00 PLANNED->PENDING minted
 ---
