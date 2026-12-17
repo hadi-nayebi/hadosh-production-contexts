@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U12S3-noema-REG3
 type_version: 18
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round 3 (graduated PDF-SEG-DRAFT v18 re-tested; test, no star, accept_output false, FAIL reopens type as proposal to Noema). Input: unit-12 S3 panels P7,P8,P9 (B100.2,B100.3,B100.4)
   from DONE PDF-SEG-CONTEXT-U12S3-ravi-PROD. Owed work: the production draft PDF-SEG-DRAFT-U12S3-ravi-PROD was made at v14, before the v15-v18 calibration fixes, and SEG-DRAFT production is under the C173
@@ -155,8 +155,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Reviews-0148
+claimed_at: '2026-12-17T06:53:49+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -192,7 +192,12 @@ input_sha: 341924de10c74dc45538cba75e74e3726e1b6f96
 history:
 - 2026-12-17T05:31:04+00:00 PLANNED->PENDING minted
 - 2026-12-17T05:32:46+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T06:53:49+00:00 CLAIMABLE->CLAIMED by Reviews-0148
+kill_at: '2026-12-17T07:13:49+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
+skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+claimed_head: 4651efc85159a19a6ac49bb8f411066b818bdda1
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
