@@ -710,6 +710,12 @@ def mint(tid, fill):
         if isinstance(_pages, str):
             try: _pages = json.loads(_pages)
             except Exception: _pages = [x.strip() for x in _pages.split(",") if x.strip()]
+        # queueR380 (watchdog0123 holes, mint-all reservoir): an empty
+        # pages_files list chained to a segments_file verified nothing
+        # and sealed CLAIMABLE; naming the chain with no pages is a
+        # broken fill, refuse at mint.
+        if not _pages:
+            raise SystemExit(f"mint {tid}: segments_file {_segf} named with empty pages_files — pages chain unverifiable, mint the pages or drop the chain (A-138, queueR380)")
         _plans138 = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         def _res138(x):
             cands = [str(x), os.path.join(_plans138, re.sub(r"^plans/", "", str(x))),
@@ -723,6 +729,10 @@ def mint(tid, fill):
             raise SystemExit(f"mint {tid}: segments_file {_segf} is not JSON ({_e}) (A-138)")
         _want = {}
         for _sg in (_segdoc.get("segments") or []):
+            # queueR380: duplicate segment ids silently overwrote the
+            # first plan row, so pages could chain to either reading.
+            if _sg.get("id") in _want:
+                raise SystemExit(f"mint {tid}: segments_file {_segf} has duplicate segment id {_sg.get('id')} — ambiguous plan, fix the segments file (A-138, queueR380)")
             _want[_sg.get("id")] = _sg.get("panel_ids") or [q.get("id") for q in (_sg.get("panels") or [])]
         for _pf in _pages:
             _pp = _res138(_pf)
@@ -1850,6 +1860,10 @@ def selftest():
     json.dump({"segment": "S3", "panel_ids": ["P6", "P7"]}, open(_pg138b, "w"))
     ok += expect_fail(mint, "T-FILL", {"instance_id": "SEGBAD138", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "segments_file": _seg138, "pages_files": [_pg138]})  # A-138 pages chained to other plan refused at mint (U6 REG1 shape)
     assert mint("T-FILL", {"instance_id": "SEGOK138", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "segments_file": _seg138, "pages_files": [_pg138b]}) == "SEGOK138"; ok += 1  # A-138 matching chain mints
+    ok += expect_fail(mint, "T-FILL", {"instance_id": "SEGEMPTY138", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "segments_file": _seg138, "pages_files": []})  # queueR380 empty pages_files refused
+    _segdup138 = os.path.join(d, "segmentsdup138.json")
+    json.dump({"segments": [{"id": "S3", "panels": [{"id": "P6"}]}, {"id": "S3", "panels": [{"id": "P6"}, {"id": "P7"}]}]}, open(_segdup138, "w"))
+    ok += expect_fail(mint, "T-FILL", {"instance_id": "SEGDUP138", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "segments_file": _segdup138, "pages_files": [_pg138b]})  # queueR380 duplicate segment id refused
     _evbase = {"objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"],
                "asset_path": _assetp, "plan_row": "ADOPT-PLANT",
                "resolve": {"asset_path": _assetp, "evidence_path": _evgood,
