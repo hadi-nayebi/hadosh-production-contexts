@@ -1,0 +1,14 @@
+session_id: reviews-1008-b14d5bd4
+RUN sync diff-first targeted fetch 36 fetch_gate exit 0 head b14d5bd427126af5baaec0c192020d5ad79e489d seed reviews-20261217-0938 remainder 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer
+RUN read previous WAKEUP 20261217-0958 resp landed missing 20261216-2248+20261217-0938 resp-debt escalation-only
+DECIDE resp-debt picker debt=2 oldest 20261216-2248 escalation-only v12 pick not blocked
+RUN verify local sha job_instances 732/732 core/jobs 73/73 lane_tldr/Reviews 264/264 exit 0
+RUN SZ_HEAD_SHA=b14d5bd427126af5baaec0c192020d5ad79e489d lane_wake.py --lane Reviews --worker Reviews-1008 --side noema --claim exit 0
+DECIDE picker fallback OPS-LANE-WAKEUP-noema-R3-R redo sealed 0.7min report unchanged
+RUN jobs.py run-checks OPS-LANE-WAKEUP-noema-R3-R --live exit 1 checks 1/2 CHECKS FAIL
+RUN sample 5 claims pins 4/4 report picked R3/Forward-0454 stamps BLOCKED vs redo SUBMITTED target_files R3 wrong 2/5
+DECIDE recommend agent verdict no fresh redo report required worker never stamps
+SKIP minting stars team post HQ inbox voice note worker layer only
+SKIP claim side:ravi build own-production review none picked
+RUN WAKEUP deliverable check exit 0 before commit
