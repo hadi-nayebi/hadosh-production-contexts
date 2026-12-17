@@ -1,0 +1,13 @@
+session_id: execute-0410-a363fb1a7c614919
+RUN sync.py exit 0 head cf39f43f9c556361025154edffcf4dd8d50d9573 fetch_changed 31 syncset 5/5 present
+DECIDE fresh types OPS-LANE-WAKEUP v15 / OPS-LANE-RESPOND v15 / OPS-LANE-TLDR v12 over scheduled body v10/v9; report in plans/hq/lane_wakeup/Execute/
+DECIDE resp-debt 0355+0401+0404 unanswered at head is escalation not pick block per v15
+RUN lane_wake --lane Execute --worker Execute-0410 --side noema --claim exit 0 CLAIMED PDF-ASSEMBLE-U10-noema-REG5 kill_at 2026-12-17T09:34:50+00:00; ESCALATION resp-debt debt=2 oldest 20261217-0355; CLAIM REFUSED U14 missing unit-03-APPROVED-v5.pdf in sync set (unit-01 now present); unlocked U10/U13
+RUN read instructions Execute-0410-PDF-ASSEMBLE-U10-noema-REG5.md full exit 0
+RUN source pins 10/10 match, panels 25 P1-P25 segments S1-S6 exit 0
+RUN build_unit_pdf --instance PDF-ASSEMBLE-U10-noema-REG5 exit 0 pdf sha 03c271a4fb3e (U+2192 glyph warning, vector overlay A-212)
+RUN panel-map --emit exit 0 25 keys P1-P25; submit note written
+RUN deliverable checks 8/8 exit 0; font_pin_check --glyphs --overlay-ok exit 0; pdffonts PatrickHand-Regular emb yes sub yes; pdfinfo 8 pages
+RUN render pages 1-2 viewed: score block present, panels upright, no blank page exit 0
+RUN jobs.py seal --no-commit exit 0 SUBMITTED own_minutes 2.1
+SKIP own-side SUBMITTED legibility/assemble (other-side cross-review), side-ravi instances
