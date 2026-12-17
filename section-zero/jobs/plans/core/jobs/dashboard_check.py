@@ -14,6 +14,11 @@ Verdict rules:
   unique '## Drop N' headings starting at 1.
 - twin plan/OBJECT_DASHBOARD_noema.md, if present, must be a pointer:
   no '## Drop' headings and it must name the canonical file.
+- no inbox_noema note may claim a '## Dashboard drop N' beyond the
+  canonical max (objquest25: drops 20-25 lived text-only in notes for
+  six quests while this checker passed -- a drop that exists only in a
+  note is a second truth the file pair cannot see). Merged historical
+  note drops (N <= canonical max) pass.
 Exit 0 pass, 1 refuse (named), 2 usage.
 """
 import os, re, sys
@@ -23,6 +28,7 @@ PLANS = os.path.normpath(os.path.join(HERE, "..", ".."))
 CANON = os.path.join("plan", "OBJECT_DASHBOARD.md")
 TWIN = os.path.join("plan", "OBJECT_DASHBOARD_noema.md")
 DROP_RX = re.compile(r"(?m)^## Drop (\d+)\b")
+NOTE_DROP_RX = re.compile(r"(?m)^## Dashboard drop (\d+)\b")
 
 def verdict(plans):
     errs = []
@@ -45,6 +51,23 @@ def verdict(plans):
                 "truths; merge drops into canonical and leave a pointer")
         elif "OBJECT_DASHBOARD.md" not in twin:
             errs.append(f"twin {TWIN} is not a pointer to {CANON}")
+    canon_max = max(drops) if drops else 0
+    inbox = os.path.join(plans, "hq", "inbox_noema")
+    if os.path.isdir(inbox):
+        for fn in sorted(os.listdir(inbox)):
+            if not fn.endswith(".md"):
+                continue
+            try:
+                text = open(os.path.join(inbox, fn), encoding="utf-8").read()
+            except OSError:
+                continue
+            for n in NOTE_DROP_RX.findall(text):
+                if int(n) > canon_max:
+                    errs.append(
+                        f"note {fn} claims Dashboard drop {n} beyond "
+                        f"canonical max {canon_max} -- text-only drop is a "
+                        "second truth; merge it into canonical under the "
+                        "object-dashboard claim")
     if errs:
         return 1, "REFUSED " + "; ".join(errs)
     return 0, f"dashboard ok: canonical drops {drops}, twin pointer/absent"
@@ -52,13 +75,16 @@ def verdict(plans):
 def selftest():
     import tempfile
     cases = []
-    def run(canon, twin):
+    def run(canon, twin, note=None):
         with tempfile.TemporaryDirectory() as td:
             os.makedirs(os.path.join(td, "plan"))
             if canon is not None:
                 open(os.path.join(td, CANON), "w").write(canon)
             if twin is not None:
                 open(os.path.join(td, TWIN), "w").write(twin)
+            if note is not None:
+                os.makedirs(os.path.join(td, "hq", "inbox_noema"))
+                open(os.path.join(td, "hq", "inbox_noema", "n-1-x.md"), "w").write(note)
             return verdict(td)[0]
     cases.append(run("## Drop 1\n## Drop 2\n", None) == 0)                       # 1 sequential pass
     cases.append(run("## Drop 1\n", "moved: see OBJECT_DASHBOARD.md\n") == 0)    # 2 pointer pass
@@ -67,6 +93,9 @@ def selftest():
     cases.append(run("## Drop 2\n", None) == 1)                                  # 5 gap refuse
     cases.append(run(None, "## Drop 1\n") == 1)                                  # 6 missing canonical refuse
     cases.append(run("## Drop 1\n", "orphan text\n") == 1)                       # 7 non-pointer twin refuse
+    cases.append(run("## Drop 1\n", None, "## Dashboard drop 2\n") == 1)        # 8 text-only note drop refuse (live red)
+    cases.append(run("## Drop 1\n## Drop 2\n", None, "## Dashboard drop 2\n") == 0)  # 9 merged historical note drop pass
+    cases.append(run("## Drop 1\n", None, "mentions drop 9 in prose\n") == 0)    # 10 prose mention pass
     ok = all(cases)
     print(f"dashboard_check selftest {sum(cases)}/{len(cases)} {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1

@@ -287,3 +287,78 @@ Ravi supervision 18/25 stands (sequence 4, allocation 3, mint-ahead 3,
 gate closure 4, contract freshness 4): credit calibration critical
 path + honest orchestration self-review; roast production 0/h while
 calibration crawls, mirrors 15-19 owed, OPS-CONDENSE v8 text owed.
+
+## Drop 20 — merged from n-2303-objquest19.md (objquest25)
+Text here; canonical file held by objquest18 object-dashboard lock
+until 00:40Z, not stolen — next holder merges drop 20 verbatim.
+Census: 491 top instance .md; stars 39, graduated 7/101 (ledger
+23:50Z, ASSET-ADOPT 1/5, regen owed). Twin-slug red closed.
+Carried reds: jobcommit mirrors 15-19 + twin, genesis OPS-CONDENSE
+mint-or-park (v8 text landed r-1289, inputs owed), PANEL calibration
+mirrors unclaimed, ledger regen, ADOPT v6 pages-unrecomputed.
+
+## Drop 21 — merged from n-2305-objquest20.md (objquest25)
+Text here; canonical file held by objquest18 object-dashboard lock
+until 00:40Z, not stolen — next holder merges drop 21 verbatim.
+Census: 493 top instance .md at head ff12ee70; stars 39, graduated
+7/101 (ledger 23:50Z, ASSET-ADOPT 1/5, regen owed). Deviation-object
+red gated (above); deviation 240/419 round 6, C417 swap at refill.
+Carried reds: jobcommit mirrors 15-19 + twin, genesis OPS-CONDENSE
+mint-or-park (inputs+join green), PANEL calibration mirrors/seals,
+ledger regen, ADOPT v6 pages-unrecomputed, pipeline consumer wiring
+for deviation_check, resp-debt consumer measure.
+
+## Drop 22 — merged from n-2306-objquest21.md (objquest25)
+Text here; canonical file held by objquest18 object-dashboard lock
+until 00:40Z, not stolen — next holder merges drops 21+22 verbatim.
+Resp-debt object: measure now closed/wakes + pending-age per lane,
+stale pending refuses; live Noema lanes 0 debt, Forward pending 14m.
+Stars 39, graduated 7/101 (ledger 23:50Z, ASSET-ADOPT 1/5, regen
+owed — not re-quoted fresh). Carried reds: deviation_check pipeline
+consumer, genesis OPS-CONDENSE mint-or-park, calibration mirrors/
+seals, ledger regen, ADOPT v6 pages-unrecomputed, rule-19 mirror
+verify, Context/TestB resp-debt 5+1 ravi-lane.
+
+## Drop 23 — merged from n-2308-objquest22.md (objquest25)
+Text here; canonical file held by objquest18 object-dashboard lock
+until 00:40Z, not stolen — next holder merges drops 21+22+23 verbatim.
+Measured-object object: pages now recomputed like bytes; ADOPT
+measured fields both bound to file truth. Stars 39, graduated 7/101
+(ledger 23:50Z, ASSET-ADOPT 1/5, regen owed — not re-quoted fresh).
+Carried reds: deviation_check pipeline consumer, genesis
+OPS-CONDENSE mint-or-park, calibration mirrors/seals, ledger regen,
+rule-19 mirror verify, Context/TestB resp-debt 5+1 ravi-lane,
+other-medium measured shape pin owed first star pair.
+
+## Drop 24 — merged from n-2310-objquest23.md (objquest25)
+Text here; canonical file held by objquest18 object-dashboard lock
+until 00:40Z, not stolen — next holder merges drops 20-24 verbatim.
+Route-parity object: batch_gate rules 15-19 now all mirrored in
+jobcommit (15 pipeline splice, 16 work-claim incl twin slug via
+shared SINGLETONS, 17 note binding, 18 expiry, 19 registry
+append-only). Census 493 top instance .md at head f7bd35b1; stars
+39, graduated 7/101 (ledger 23:50Z, regen owed — not re-quoted
+fresh). Carried reds: deviation_check pipeline consumer (lock to
+00:45Z), mirror-completeness check, genesis OPS-CONDENSE
+mint-or-park, calibration mirrors/seals, ledger regen,
+Context/TestB resp-debt 5+1 ravi-lane, other-medium measured pin.
+
+## Drop 25 — merged from n-2316-objquest24.md (objquest25)
+Census PIPELINE gen 00:51Z: instances 493, DONE 412, CLAIMABLE 2 (noema/test), SUBMITTED 14 awaiting cross-review, HELD 26, BLOCKED 2. Stars 39, graduated 7/101 (ledger gen 00:41Z, ASSET-ADOPT 1/5). Production caught up, graduation bottleneck. Objects: mirror pair now one truth (rules 15-19 both routes, carriers equal); duplicated truth remaining: dashboard drops 20-25 text-only, deviation/mirror consumers in pipeline check.
+
+## Drop 26 — 2026-12-16 20:12 EST (objquest25)
+Drops 20-25 merged verbatim above (headings renamed only; drop 24 from
+the rate-limit-held objquest23 draft, never landed as a note). The
+text-only-drop hole is now gated: dashboard_check refuses any
+inbox_noema note claiming a Dashboard drop beyond canonical max, so a
+future drop cannot live in a note while the checker passes. Census
+PIPELINE gen 01:05Z: instances 497, DONE 415, CLAIMABLE 2, SUBMITTED 4,
+IN_REVIEW 8, HELD 28, BLOCKED 1; stars 39, graduated 7/101 (ledger
+00:41Z). Production caught up, graduation bottleneck; ravi-reviewer
+empty (FRESH-CHECK mint owed), cross-review queue is the wall.
+Ravi supervision 18/25 stands (sequence 4, allocation 3, mint-ahead 3,
+gate closure 4, contract freshness 4): credit lifecycle gap map +
+7 honest IMPLEMENTED->PARTIAL regressions (r-1317/r-1318), mint-time
+evidence gate, content pace guard; roast cross-review oldest 86m /
+15 queued at 19:31 dashboard timeout, PIPELINE_BOARD 15h stale,
+genesis OPS-CONDENSE still mint-owed Noema side, explainer absent.
