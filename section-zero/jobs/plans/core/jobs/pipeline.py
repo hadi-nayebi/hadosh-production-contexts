@@ -130,6 +130,7 @@ def collect(plans=PLANS):
     return inst, ledger, counted, drafts, queue, holds
 
 TEST_SLOTS = 3   # Hadi 2026-12-16 12:19: up to three non-TLDR types in testing at all times
+REVIEW_DEADLINE_MIN = 30  # cross-review deadline; breach named RED (objquest79)
 MINT_AHEAD = 2   # Hadi 2026-12-16 12:19: each minted >=2 rounds ahead
 # MAIN-2021p (C147 mint-ahead / C110 lifecycle): a run SEALED or IN_REVIEW (own side chat
 # reviewed, cross-review owed) is still in flight: it fills mint-ahead depth and the graduation
@@ -252,6 +253,39 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
                (i.get('side','?') + '/' + (i.get('run_kind') or 'test')) for i in claimable).items())) + ")"
            + f"; awaiting review {len(submitted)} (side-chat reviewed, cross-review only: {len(in_review)}).",
            f"Catalog: {catalog_phrase(len(catalog), list(drafts))}; star denominator {5 * len(catalog)}.", ""]
+    # objquest79: cross-review is the star-farming constraint (awaiting 12,
+    # oldest LEGIBILITY IN_REVIEW >90m at 2026-12-17 07:09Z) yet the board
+    # only counted awaiting review; a 30m review-deadline breach was
+    # invisible as a breach, so oldest-first drain had no RED forcing line.
+    # Name every SUBMITTED/IN_REVIEW older than REVIEW_DEADLINE_MIN, oldest
+    # first, with age; unparseable/missing since is named, never dropped.
+    try:
+        _now_dt = datetime.fromisoformat(str(now).replace("Z", "+00:00"))
+    except Exception:
+        _now_dt = None
+    if _now_dt is not None:
+        _overdue = []
+        for i in submitted:
+            _since = None
+            for h in reversed(i.get("history") or []):
+                m = re.match(r"(\S+)\s+\S+->(\S+)", str(h))
+                if m and m.group(2) == i.get("lifecycle"):
+                    try: _since = datetime.fromisoformat(m.group(1).replace("Z", "+00:00"))
+                    except Exception: _since = None
+                    break
+            if _since is None:
+                _overdue.append((float("inf"), f"{i.get('instance_id')} {i.get('lifecycle')} since-unknown"))
+            else:
+                _age = (_now_dt - _since).total_seconds() / 60
+                if _age > REVIEW_DEADLINE_MIN:
+                    _overdue.append((_age, f"{i.get('instance_id')} {i.get('lifecycle')} {_age:.0f}m"))
+        if _overdue:
+            _overdue.sort(key=lambda x: -x[0])
+            out.append(f"RED REVIEW OVERDUE {len(_overdue)} (>{REVIEW_DEADLINE_MIN}m awaiting cross-review, "
+                       "oldest first): " + ", ".join(x[1] for x in _overdue)
+                       + " \u2014 Reviews stamps oldest-first this wake; deadline fallback reassigns, "
+                         "a star cannot land while its pair sits here")
+            out.append("")
     def rows(types, kind=None):
         for t in types:
             j = ledger.get(t, {})
@@ -1017,7 +1051,18 @@ def main(argv):
             def check(b, a, allow, deps): return [], []
         _ic, _im = isolation_consumer(iso=_BrokenIso)
         assert _ic == 1 and "silent" in _im, _im  # 48 broken refuses
-        print("pipeline selftest 51/51 PASS"); return 0
+        # objquest79 plants: review-overdue RED line
+        _ir = [{"type_id": "FC", "instance_id": "FC-U9-ravi-R7", "lifecycle": "IN_REVIEW",
+                "side": "ravi", "history": ["2026-12-17T05:37:57+00:00 SUBMITTED->IN_REVIEW stamp"]},
+               {"type_id": "FC", "instance_id": "FC-U6-ravi-R8", "lifecycle": "IN_REVIEW",
+                "side": "ravi", "history": ["2026-12-17T06:50:02+00:00 SUBMITTED->IN_REVIEW stamp"]},
+               {"type_id": "FC", "instance_id": "FC-U1-ravi-R1", "lifecycle": "IN_REVIEW",
+                "side": "ravi", "history": []}]
+        _s79 = render(_ir, {}, {"FC": {"group": "pdf"}}, now="2026-12-17T07:09:00Z")
+        assert "RED REVIEW OVERDUE 2" in _s79 and "FC-U9-ravi-R7 IN_REVIEW 91m" in _s79, _s79  # 52 breach named+aged
+        assert "FC-U6-ravi-R8" not in _s79.split("RED REVIEW OVERDUE")[1].split("\n")[0], _s79  # 53 fresh not overdue
+        assert "FC-U1-ravi-R1 IN_REVIEW since-unknown" in _s79, _s79  # 54 unknown never dropped
+        print("pipeline selftest 54/54 PASS"); return 0
     _inst, _ledger, _catalog, _drafts, _queue, _holds = collect()
     _fresh, _why = ledger_freshness(PLANS, _inst)
     if not _fresh:
