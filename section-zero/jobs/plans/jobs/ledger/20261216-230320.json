@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-2256b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pipeline.py",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 180,
+  "lines_removed": 157,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "one catalog counting rule pipeline+star_ledger, denominator agrees (A-112)",
+  "enqueued_at": 1797480105.1744783
+ },
+ {
+  "job_id": "TLDR-2259",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261216-2259-resp.md",
+   "hq/lane_wakeup/Context/20261216-2259-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2259",
+  "enqueued_at": 1797480106.9139614
+ },
+ {
+  "job_id": "SWEEP-2303",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/lane_wakeup/Production/20261216-2259-resp.md",
+   "hq/team_ravi/production-20261216-2301__production__2301.md",
+   "hq/team_ravi/testb-20261216-2300-2__testb__2300.md",
+   "hq/team_ravi/testb-20261216-2300__testb__2300.md"
+  ],
+  "deletes": [],
+  "lines_added": 93,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

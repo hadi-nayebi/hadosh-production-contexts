@@ -1,7 +1,7 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-17T03:54:49Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-17T03:59:26Z by core/jobs/pipeline.py; do not hand-edit)
 
 Instances 505: BLOCKED 2, CLAIMABLE 2, DONE 429, HELD 22, INVALIDATED 35, IN_REVIEW 5, KILLED 3, REJECTED 7. Claimable now 2 (noema/test 2); awaiting review 5 (side-chat reviewed, cross-review only: 5).
-Catalog: 100 counted + 3 unlisted drafts (OPS-LANE-TLDR, OPS-LANE-WAKEUP, TLDR-NOEMA); star denominator 500.
+Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-ADOPT, PDF-FRESH-CHECK, PDF-LEGIBILITY, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
 MINT-AHEAD OK (every non-TLDR testing type has >=2 open+queued test depth per lane/side, cap-bound types excepted)
@@ -23,7 +23,7 @@ PRODUCTION CAUGHT UP: 7 graduated type(s), 267 production DONE, 0 production ope
   - ASSET-ADOPT-U9T-noema-R9 CLAIMABLE since 2026-12-17T03:48:07+00:00
   - ASSET-ADOPT-U9T-ravi-R9 IN_REVIEW since 2026-12-17T03:52:56+00:00
 - OPS-LANE-RESPOND v14 stars 0/5 | no instances
-- OPS-LANE-TLDR v12 stars 0/5 | no instances
+- OPS-LANE-WAKEUP v13 stars 0/5 | no instances
 - PDF-FRESH-CHECK v11 stars 2/5 | DONE 7, HELD 2, INVALIDATED 4, IN_REVIEW 3
   - PDF-FRESH-CHECK-U12-ravi-R4 IN_REVIEW since 2026-12-17T03:19:58+00:00
   - PDF-FRESH-CHECK-U13-pool-PROD HELD since 2026-12-17T00:52:43+00:00 held_on PDF-FRESH-CHECK not graduated (star ledger) — production instance held until graduation, then released by readiness (r-1208, MAIN-1945p)
@@ -47,7 +47,7 @@ PRODUCTION CAUGHT UP: 7 graduated type(s), 267 production DONE, 0 production ope
   - ASSET-PLAN-U4-noema-R14 HELD held_on ASSET-PLAN graduated 5/5 (star ledger 17:24 EST, stars 35); further test rounds earn nothing and starve PDF-LEGIBILITY/PDF-FRESH-CHECK pairs. Release only if both leads re-open ASSET-PLAN testing at a new version (Ravi main 17:25, Hadi 17:20 no-star blocker)
   - ASSET-PLAN-U4-noema-R5 HELD held_on ASSET-PLAN graduated 5/5 (star ledger 17:24 EST, stars 35); further test rounds earn nothing and starve PDF-LEGIBILITY/PDF-FRESH-CHECK pairs. Release only if both leads re-open ASSET-PLAN testing at a new version (Ravi main 17:25, Hadi 17:20 no-star blocker)
 - PDF-ASSEMBLE v13 stars 5/5 | no instances
-- PDF-PANEL-IMAGE v9 stars 5/5 | DONE 112, INVALIDATED 1, REJECTED 2
+- PDF-PANEL-IMAGE v9 stars 5/5 post-star versions [9] | DONE 112, INVALIDATED 1, REJECTED 2
   - PDF-PANEL-IMAGE-U6S1P2-noema-R1 HELD since 2026-12-16T04:35:52+00:00 held_on real gate (n-2008 queueR132, Ravi agrees 01:02): DRAFT U7S1 R4 DONE both sides, then PANEL-IMAGE U7S1P1 both sides on v14 composition prompts; this U6S1P2 pair stays parked behind that on old lettering-inviting prompts - reactivate only with changed input, never unchanged. Prior park reason (waits for a graduation) stale: SEGMENT+CONTEXT graduated 2/100.
   - PDF-PANEL-IMAGE-u5p6-P3-noema-R2 BLOCKED since 2026-12-17T01:14:32+00:00 held_on worker stopped before generation: picker output failed a safety check in the worker runtime; no instance steps executed, no partial output; responding agent to reactivate with change or rerun
   - PDF-PANEL-IMAGE-u5p7-P4-noema-R2 BLOCKED since 2026-12-17T01:02:53+00:00 held_on worker stopped before generation: picker output failed a safety check in the worker runtime; no instance steps executed, no partial output; responding agent to reactivate with change or rerun

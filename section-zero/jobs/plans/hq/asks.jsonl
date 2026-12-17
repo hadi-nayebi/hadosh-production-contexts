@@ -700,3 +700,10 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T03:59:43Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T04:01:58Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T04:01:58Z"}
+{"ev": "add", "id": "A-113", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "truth", "what": "regen star_ledger deciding ASSET-ADOPT R7/R8 candidate stars and land D59 counting split (deterministic check-review counts, judgment fallback drains only)", "evidence": "manifesto 23:00 recount FETCH_HEAD 5da69f05a: ledger generated 22:11 stars 39/505, R7 U8T + R8 U7T pairs DONE both sides absent from ledger rounds (39->41 if both count); n-2358/n-2360 ledger refuses both vocabularies", "concept": "C137", "ts": "2026-12-17T04:02:29Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T04:02:39Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T04:02:39Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T04:02:42Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T04:02:43Z"}
+{"ev": "close", "id": "A-112", "evidence": "TLDR-2256b", "ts": "2026-12-17T04:03:38Z"}
+{"ev": "add", "id": "A-114", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "jobcommit mirror pass asks.jsonl content to batch_gate validate so rule22 verifies A-id existence at enqueue, not only CLI/landed", "evidence": "TLDR-2256a worker residual: mirror passes resp/TLDR/log/HQ only; invented A-id accepted on asks-in-tree at enqueue", "concept": "C110", "ts": "2026-12-17T04:03:42Z"}

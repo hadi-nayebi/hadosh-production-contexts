@@ -51,9 +51,21 @@ def fm(path):
             if m: d[key].append(m.group(1).strip("'\""))
     return d
 
+# WAKEUP rename (Hadi 2026-12-16 22:19-22:22, D61): legacy id -> current id.
+# Identical predicate to star_ledger.catalog_denominator (A-112): one counting
+# rule in both places -- counted = ASSIGNMENT row AND canonical cross-review,
+# where a review filed under a legacy id counts for the renamed type, the
+# renamed type counts once, and every other written file (incl. the kept
+# legacy file) is an unlisted draft excluded from the star denominator.
+LEGACY = {"OPS-LANE-TLDR": "OPS-LANE-WAKEUP"}
+
+def canon_type(t):
+    return LEGACY.get(t, t)
+
 def catalog_phrase(counted_n, drafts):
-    """Denominator rule (Ravi 2026-12-16): counted = ASSIGNMENT row AND
-    canonical cross-review; other written files are unlisted drafts."""
+    """Denominator rule (Ravi 2026-12-16, A-112): counted = ASSIGNMENT row AND
+    canonical cross-review (legacy-id reviews canonicalised, see LEGACY);
+    other written files are unlisted drafts."""
     phrase = f"{counted_n} counted"
     if drafts:
         phrase += f" + {len(drafts)} unlisted draft{'s' if len(drafts) != 1 else ''} ({', '.join(drafts)})"
@@ -82,8 +94,9 @@ def collect(plans=PLANS):
                 # (2026-12-16 12:00 manifesto); a real type_id is one token
                 if d.get("type_id") and re.fullmatch(r"[A-Z][A-Z0-9-]*", d["type_id"]):
                     catalog[d["type_id"]] = d
-    # Denominator rule: only ASSIGNMENT + canonical cross-review counts;
-    # TLDR-NOEMA (neither) is an unlisted draft, never NEXT-TO-TEST.
+    # Denominator rule (identical to star_ledger.catalog_denominator, A-112):
+    # only ASSIGNMENT + canonical cross-review counts; TLDR-NOEMA (neither)
+    # is an unlisted draft, never NEXT-TO-TEST.
     assigned = set()
     try:
         assigned = set(re.findall(r"^\|\s*\d+\s*\|\s*([A-Z0-9-]+)\s*\|",
@@ -95,6 +108,7 @@ def collect(plans=PLANS):
     for f in os.listdir(rdir) if os.path.isdir(rdir) else []:
         m = re.match(r"(.+)-(?:ravi|noema)-r\d+\.md$", f)
         if m: reviewed.add(m.group(1))
+    reviewed |= {canon_type(r) for r in reviewed}  # WAKEUP rename: legacy-id reviews count for the renamed type
     counted = {t: d for t, d in catalog.items() if t in assigned and t in reviewed}
     drafts = sorted(set(catalog) - set(counted))
     # mint-on-claim next-input source: fills authored ahead, consumed at claim.
@@ -626,10 +640,18 @@ def main(argv):
             os.makedirs(os.path.join(td, "job_types", "tldr"))
             open(os.path.join(td, "job_types", "tldr", "TLDR-NOEMA.md"), "w").write(
                 "---\ntype_id: TLDR-NOEMA\ngroup: tldr\n---\n")
+            # A-112 plant: renamed type (ASSIGNMENT row = new id, review only
+            # under legacy id, legacy file kept) counts once, legacy = draft
+            os.makedirs(os.path.join(td, "job_types", "ops"))
+            for _t in ("OPS-LANE-WAKEUP", "OPS-LANE-TLDR"):
+                open(os.path.join(td, "job_types", "ops", _t + ".md"), "w").write(
+                    f"---\ntype_id: {_t}\ngroup: ops\n---\n")
             open(os.path.join(td, "job_types", "ASSIGNMENT.md"), "w").write(
-                "| 1 | REAL-TYPE | pdf | Ravi | Noema | written |\n")
+                "| 1 | REAL-TYPE | pdf | Ravi | Noema | written |\n"
+                "| 2 | OPS-LANE-WAKEUP | ops | Ravi | Noema | written |\n")
             os.makedirs(os.path.join(td, "job_types", "_reviews"))
             open(os.path.join(td, "job_types", "_reviews", "REAL-TYPE-noema-r1.md"), "w").write("review\n")
+            open(os.path.join(td, "job_types", "_reviews", "OPS-LANE-TLDR-noema-r12.md"), "w").write("review\n")
             os.makedirs(os.path.join(td, "job_types", "_plan_jobs"))
             json.dump({"holds": [{"type": "REAL-TYPE", "status": "active"}]},
                       open(os.path.join(td, "job_types", "_plan_jobs",
@@ -646,10 +668,11 @@ def main(argv):
             _, _, cat2, drafts2, _q2, holds2 = collect(plans=td)
             assert dict(_q2) == {("FC", "ravi"): 2}, _q2
             assert set(holds2) == {"REAL-TYPE"}, holds2  # collect reads active holds
-            assert list(cat2) == ["REAL-TYPE"], cat2  # template placeholder is not a type
+            assert list(cat2) == ["OPS-LANE-WAKEUP", "REAL-TYPE"], cat2  # template placeholder is not a type; renamed type counted once on its legacy review (A-112)
             # 16-18 denominator: unlisted+unreviewed draft excluded + named
-            assert drafts2 == ["TLDR-NOEMA"], drafts2
-            assert catalog_phrase(len(cat2), drafts2) == "1 counted + 1 unlisted draft (TLDR-NOEMA)"
+            assert drafts2 == ["OPS-LANE-TLDR", "TLDR-NOEMA"], drafts2
+            assert catalog_phrase(len(cat2), drafts2) == "2 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA)"
+            assert "star denominator 10" in render([], {}, cat2, now="T", gaps=set(), drafts=drafts2)
             assert "TLDR-NOEMA" not in render([], {}, cat2, now="T", gaps=set(), drafts=drafts2).split("NEXT-TO-TEST")[1]
         # 9-11 MAIN-1213 slot guard: planted 1 atomic + 2 lane types -> 2 open, thin flagged
         led2 = {"X": {"stars": []}, "OPS-LANE-TLDR": {"stars": []}, "OPS-LANE-RESPOND": {"stars": []}}
