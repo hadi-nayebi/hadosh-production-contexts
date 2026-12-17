@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261217-0338-c4bcf723
+03:38:23 step 1 RUN git fetch repo + read OPS-LANE-WAKEUP + asks seen/open/lens
+03:38:26 step 1 EXIT 0 fetch/type/asks read
+03:38:30 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0338 --side ravi --claim
+03:39:32 step 2 EXIT 5 claim output saved scratch
+03:39:45 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEGMENT-U12-noema-REG7
+03:39:45 step 3 EXIT 0 audit done
+03:39:45 step 4 RUN sed instance + partner ls
+03:39:45 step 4 EXIT 0 instance read
+03:39:56 step 5 RUN python3 verify partner pins/objective/critique/type-version
+03:39:56 step 5 EXIT 0 verify done
+03:40:07 DECIDE critique pass2 already recorded flagged by TestB 08:39:52Z during this wake (objective REG5 stale on REG7, pass1 flag unfixed); do not duplicate-record, report picked none + concurrent-critique finding
+03:40:16 step 6 RUN write TLDR 20261217-0338.md with asks appended
+03:40:16 step 6 EXIT 0 TLDR written
+03:40:20 step 7 RUN python3 plans/context/jobcommit.py TLDR-0338 "Context wakeup picked none critique concurrent" --files plans/hq/lane_wakeup/Context/20261217-0338.md plans/hq/lane_wakeup/Context/20261217-0338.session.log plans/hq/asks.jsonl --author ravi
+03:40:20 step 7 EXIT 0 jobcommit done

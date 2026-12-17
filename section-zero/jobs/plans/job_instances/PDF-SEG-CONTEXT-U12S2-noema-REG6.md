@@ -129,7 +129,13 @@ skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 minted_by: noema
 same_input_reason: 'MINTCRIT pass2 remint on the same input: the earlier copy carried a wrong value inside its deliverable checks (clone_mint flaw, fixed); same input both sides'
 input_sha: 452f7b70a86280662f9e195cad89a2b274ec31ab
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T08:39:57+00:00'
+  verdict: flagged
+  note: audit p0 clean; 3/3 pins match git hash-object both copies, dep PDF-SEGMENT-U12-ravi-PROD DONE, v12 aligned; objective says REGRESSION round 5 and is verbatim REG5 same input U12S2, stale for REG6 and not distinct - fix objective both copies, audit must compare objective round vs instance id (A-247/A-251 class)
+  side: ravi
 history:
 - 2026-12-17T08:07:47+00:00 PLANNED->PENDING minted
 ---

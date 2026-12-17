@@ -1,0 +1,8 @@
+session_id: prod-worker-20261217-0338-a1
+03:38:25 step 1 RUN git fetch + asks seen/open/lens
+03:38:30 step 2 RUN lane_wake Production claim production
+03:39:33 step 2 EXIT 5 critique PDF-SEG-CONTEXT-U12S2-noema-REG6 pass1
+03:39:33 step 3 RUN mint_critique audit
+03:39:57 step 4 RUN jobs.py critique flagged + asks add
+03:40:12 step 4 EXIT 0 critique flagged ENG-critique-03395757, ask A-255
+03:40:12 step 5 RUN jobcommit TLDR-P0338
