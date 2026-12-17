@@ -1,0 +1,26 @@
+session_id: ctx-worker-20261217-1451-af447f
+14:51:33 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+14:52:11 step 1 EXIT 0 fetch done
+14:52:11 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md plans/hq/lane_wakeup/Context/20261217-1436.md
+14:52:11 step 2 EXIT 0 type+prev wake read
+14:52:11 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1451 --side ravi --claim
+14:53:18 step 3 EXIT 0 picker output saved 67s
+14:54:10 step 4 RUN cat instance + history files (6) + segments/transcript sources
+14:55:27 step 4 EXIT 0 history 6 files read; REG7 pair index2/prevS1 vs segments S3 index3 prevS2 and PROD index3/S2
+14:55:27 DECIDE wrong fill segment_index/prev_segment is mint finding; seal BLOCKED, never hand-edit instance or build false pack to pass check
+14:55:27 step 5 RUN python3 plans/core/jobs/jobs.py --help; grep V44 plans/context/STANDARDS.draft.json
+14:57:00 step 5 EXIT 0 jobs.py seal/state help read; V44 present in STANDARDS, absent from minted standards_ids
+14:57:00 step 6 RUN mkdir submit dir; write submit.md BLOCKED; run deliverable checks verbatim
+14:57:31 step 6 EXIT 0 checks 1/2 (context_pack absent exit1, submit note PASS exit0)
+14:57:31 step 7 RUN python3 plans/core/jobs/jobs.py state PDF-SEG-CONTEXT-U9S3-ravi-REG7 BLOCKED --note <wrong segment_index/prev_segment fill>
+14:57:33 step 7 EXIT 0 state BLOCKED
+14:57:53 step 8 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+14:58:11 step 8 EXIT 0 seen/open/lens done, lens allocation, no duplicate REG7 ask
+14:58:11 step 9 RUN python3 plans/hq/asks.py add (REG7 pair wrong segment_index/prev)
+14:58:12 step 9 EXIT 0 ask added
+14:58:48 step 10 RUN python3 plans/hq/asks.py add (unreadable LEGIBILITY batch)
+14:58:48 step 10 EXIT 0 ask added
+14:59:25 step 11 RUN python3 assemble TLDR plans/hq/lane_wakeup/Context/20261217-1451.md
+14:59:25 step 11 EXIT 0 TLDR written
+14:59:55 step 12 RUN python3 plans/context/jobcommit.py TLDR-1451 "Context 1451 wakeup REG7 BLOCKED mint fill" --files instance submit TLDR log asks --author ravi
+14:59:55 step 12 EXIT 0 jobcommit done
