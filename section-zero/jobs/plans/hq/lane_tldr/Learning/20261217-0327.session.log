@@ -1,0 +1,10 @@
+session_id: learning-0327-worker-9c41e7a2b3d0
+RUN merge_sync.py diff-first priority_fetch 23 fetched_rest 49 exit 0 head 0ca16a515b6ccad870d1c197c876e786a477cc1e named sync-set all sha-ok syncset_missing_final 2337
+DECIDE previous Learning 20261217-0317 TLDR+resp pair present, no resp-debt, claim attempt allowed
+RUN lane_wake.py --lane Learning --worker Learning-0327 --side noema --claim exit 0 review-assignment PDF-LEGIBILITY-U8-ravi-R10, killed 3 expired, RD-Learning-08355849 exit 0
+BLOCKED no CLAIMABLE condenser instance; OPS-CONDENSE/OPS-LIAISON-SWEEP zero instances ever, forty-fifth empty wake
+RUN fetch checklist.json + render-1..5 blobs (6, in remote tree, missing local mirror) exit 0
+RUN jobs.py run-checks PDF-LEGIBILITY-U8-ravi-R10 first exit 1 render files missing locally, after fetch exit 0 CHECKS GREEN 6/6
+RUN sample 5 claims exit 0 all correct (sha, 15 fail V5, fail_count, normalised 13.635, nulls S6:P11/S6:P14)
+SKIP review stamp (worker never stamps; responder stamps)
+DECIDE picked none shape, findings carry review verdict yes; actions route stamp + mint-or-park/cron-stop
