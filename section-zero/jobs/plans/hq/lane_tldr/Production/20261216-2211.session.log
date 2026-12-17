@@ -1,0 +1,20 @@
+session_id: prod-worker-20261216-2211-db514a46
+22:11:41 step 1 RUN head plans/job_types/ops/OPS-LANE-TLDR.md (v12)
+22:11:41 step 1 EXIT 0 type read
+22:11:55 step 2 RUN ls plans/hq/lane_tldr/Production/ | head; asks.py seen/open/lens --job sz-prod-lane-tldr
+22:11:55 step 2 EXIT 0 previous 2208 paired; open A-49 A-54 A-86 A-96 REPEATED; lens allocation
+22:12:00 step 3 RUN cat 20261216-2208.md and -resp.md
+22:12:00 step 3 EXIT 0 previous picked none caught up, review PDF-FRESH-CHECK-U14-noema-R5
+22:12:11 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2211 --side ravi --run-kind production --claim
+22:12:33 step 4 EXIT 3 NONE claimable; review instead PDF-FRESH-CHECK-U14-noema-R5
+22:12:33 step 5 RUN head plans/plan/PIPELINE.md; grep generated/coverage plans/plan/GRADUATED_COVERAGE.md
+22:12:41 step 5 EXIT 0 PIPELINE 2026-12-17T03:07:55Z caught up 267 DONE 0 open; coverage stale 22:36Z duplicate header
+22:12:41 step 6 RUN grep lifecycle/claimed_by plans/job_instances/PDF-FRESH-CHECK-U14-noema-R5.md
+22:13:10 step 6 EXIT 0 PDF-FRESH-CHECK-U14-noema-R5 lifecycle SUBMITTED claimed_by Reviews-2158 run_kind test (PIPELINE 03:07:55Z still showed CLAIMED)
+22:13:17 step 7 RUN write plans/hq/lane_tldr/Production/20261216-2211.md
+22:13:17 DECIDE picked none exit 3 is caught up not mint fault: PIPELINE 267 production DONE 0 open claimable 0; no new MINT ask per Hadi 19:00
+22:13:52 step 7 EXIT 0 TLDR written
+22:14:00 step 8 RUN python3 plans/context/jobcommit.py TLDR-P2211 "Production 2211 picked none caught up" --files plans/hq/lane_tldr/Production/20261216-2211.md plans/hq/lane_tldr/Production/20261216-2211.session.log --author ravi
+22:14:00 step 9 RUN verify TLDR bound lines once
+22:14:13 step 8 EXIT 0 QUEUED TLDR-P2211 depth 1 (2 files)
+22:14:13 step 9 EXIT 0 bound lines picked/commit each once

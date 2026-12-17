@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261216-2211-b3e84acf
+22:12:31 DECIDE stamp 2211 from scheduled_for 22:11; read OPS-LANE-TLDR v12 and previous 2208 pair before claim
+22:12:38 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format=%H%ci%s FETCH_HEAD
+22:12:39 step 1 EXIT 0 1e8b95e916ba59d3823c9bab2e42e289a319d15e 2026-12-17 03:12:24 +0000 batch 22:12:21: 4 jobs (+381 -178 lines, 13 files)
+22:12:48 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2211 --side ravi --claim
+22:13:02 step 2 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=5 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps SKIPPED PDF-PANEL-IMAGE-u4
+22:13:10 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+22:13:10 step 3 EXIT 0 open asks and lens captured to scratch
+22:13:22 step 4 RUN grep -H -E "^(instance_id|lifecycle|claimed_by|side):" plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.md plans/job_instances/ASSET-ADOPT-U7T-ravi-R8.md plans/job_instances/ASSET-ADOPT-U8T-ravi-R7.md plans/job_instances/PDF-PANEL-IMAGE-u5p7-P4-ravi-R2.md
+22:13:22 step 4 EXIT 0 4 skipped instances verified in local tree
+22:13:48 DECIDE picked none exit 4; route via existing open asks A-47/A-89, no new ask (repeat); carry resp-debt into actions
+22:13:48 step 5 RUN write plans/hq/lane_tldr/Context/20261216-2211.md (TLDR heredoc)
+22:13:48 step 5 EXIT 0 TLDR written
+22:13:56 step 6 RUN OPS-LANE-TLDR deliverable1 check on 20261216-2211.md
+22:13:56 step 6 EXIT 1 TLDR deliverable1 check exit 1
+22:14:14 step 6 RUN OPS-LANE-TLDR deliverable1 check retry (line extraction) on 20261216-2211.md
+22:14:14 step 6 EXIT 0 TLDR deliverable1 check exit 0
+22:14:35 DECIDE corrected session counts to RUN 8 DECIDE 3 (check-extraction retry was an extra RUN); deliverable1 recheck exit 0
+22:14:41 step 7 RUN python3 plans/context/jobcommit.py TLDR-2211 Context-2211-picked-none-exit-4-resp-debt-5 --files plans/hq/lane_tldr/Context/20261216-2211.md plans/hq/lane_tldr/Context/20261216-2211.session.log plans/hq/asks.jsonl --author ravi
+22:14:42 step 7 EXIT 0 2026-12-16 22:14:42 QUEUED TLDR-2211 catalog/done (rowless): Context-2211-picked-none-exit-4-resp-debt-5 (3 files, depth 4)

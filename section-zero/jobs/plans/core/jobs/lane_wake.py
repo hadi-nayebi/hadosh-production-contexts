@@ -11,11 +11,48 @@
                    kill time, lane overlay (plans/job_types/lanes/<lane>.md if present), type body
 Exit codes: 0 = claimed/printed · 3 = nothing claimable · 4 = candidates exist but all skipped (side/standards; see SKIPPED) · 5 = own live job, finish it · 2 = usage.
 Injection pipeline: INJECTORS (instance, history, lane+role overlay, standards) in fixed order, headed by one INJECTED: manifest line.
+EDITING THIS FILE (A-96/C188): never edit lane_wake.py in place -- lanes import it every wake and a
+half-written file is an IndentationError in a live lane (Production 2205). Edit a copy beside it
+(lane_wake.py.candidate), run its --selftest, then `python3 core/jobs/lane_wake.py --promote
+core/jobs/lane_wake.py.candidate`: compile-gated, temp+fsync+os.replace, dest never truncated.
 """
 import os, sys, argparse, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import jobs, history, json as _j
 import production_holds   # C173 production hold (read in pick)
+
+
+def atomic_promote(candidate, dest=None):
+    """A-96/C188: replace dest (default: this file) with candidate atomically.
+    The candidate is compile-gated first, then copied to a temp file in dest's
+    directory, fsynced and os.replace()d over dest, so a lane importing dest
+    at any instant sees the whole old file or the whole new one, never a
+    half-written edit. Any failure leaves dest byte-identical. Returns
+    (ok, detail). Editing dest in place is the fault this replaces."""
+    import tempfile
+    dest = os.path.abspath(dest or __file__)
+    if os.path.abspath(candidate) == dest:
+        return False, "candidate is dest itself: edit a copy, then promote it (in-place edit is the A-96 fault)"
+    try:
+        with open(candidate, "rb") as fh: data = fh.read()
+    except OSError as e:
+        return False, f"candidate unreadable, {dest} untouched: {e}"
+    try:
+        compile(data, dest, "exec")
+    except SyntaxError as e:
+        return False, f"candidate does not compile, {dest} untouched: {e}"
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(dest), prefix=".lane_wake.promote-", suffix=".py")
+    try:
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(data); fh.flush(); os.fsync(fh.fileno())
+        try: os.chmod(tmp, os.stat(dest).st_mode)
+        except OSError: pass
+        os.replace(tmp, dest)
+    except OSError as e:
+        try: os.unlink(tmp)
+        except OSError: pass
+        return False, f"promote failed, {dest} untouched: {e}"
+    return True, f"promoted {candidate} -> {dest} atomically ({len(data)} bytes, compile-gated)"
 
 
 def standards_for(fm):
@@ -125,7 +162,7 @@ def in_pool(fm):
     side-owned; a side-less production instance still passes neither side (wake2348 fail-closed)."""
     return fm.get("run_kind") == "production" and side_of(fm) in ("ravi", "noema", "pool")
 
-def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None):
+def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None, lane=None):
     """cands = next_for(top=N) tuples (deadline, est, id, path, fm, body), already priority-sorted.
     Returns (chosen or None, skipped [(id, reason)]). Pure: the selftest plants every rule.
     Test lane: best pickable test instance first; graduated production only as fallback when
@@ -152,6 +189,15 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
             if not side or side_of(fm) not in ("ravi", "noema"):
                 skipped.append((c[2], f"side {side_of(fm)}: cross-review fallback needs a known other side")); continue
             if side_of(fm) == side:
+                # Hadi 22:08: review-deadline reassignment to fallback-lane makes an
+                # own-side judgment run claimable by an independent reviewer lane
+                # (never the maker lane); without reassignment the cross slot binds.
+                if fm.get("reassigned_to") == "fallback-lane" and not fm.get("review") \
+                        and (fm.get("run_kind") or "test") == "test" \
+                        and not (lane and str(fm.get("claimed_by") or "").split("-")[0] == lane):
+                    why = gate(fm)
+                    if why: skipped.append((c[2], why)); continue
+                    reviews.append(c); continue
                 skipped.append((c[2], "own-side SUBMITTED: its single review must be the other side's cross-review (a lane stamp would close it to DONE with no star)")); continue
             if (fm.get("run_kind") or "test") != "test":
                 skipped.append((c[2], "SUBMITTED production: not a cross-review round")); continue
@@ -199,8 +245,8 @@ def review_choice(ordered, lane):
     if not ordered or ordered[0][4].get("lifecycle") not in ("SUBMITTED", "IN_REVIEW"): return ordered[0] if ordered else None
     return ordered[REVIEW_LANE_OFFSET.get(lane, 0) % len(ordered)]
 
-def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None):
-    ordered, skipped = pick_all(cands, side, gate, run_kind, grads, holds)
+def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None, lane=None):
+    ordered, skipped = pick_all(cands, side, gate, run_kind, grads, holds, lane=lane)
     return (ordered[0] if ordered else None), skipped
 
 def first_unrefused(ordered, refusal_fn):
@@ -256,8 +302,9 @@ def stamp_deadline_blocks(instances, now=None, deadline_min=STAMP_DEADLINE_MIN):
 def main_stamp_actions(blocks):
     """Main action list lines for stamp-deadline blocks, oldest instance first across types."""
     rows = [(age, tid, iid) for tid, v in blocks.items() for iid, age in v]
-    return [f"MAIN ACTION stamp {iid} ({tid}, waiting {age}m > {STAMP_DEADLINE_MIN}m, checks green) "
-            f"— minting {tid} blocked until stamped" for age, tid, iid in sorted(rows, reverse=True)]
+    return [f"MAIN ACTION reassign-review {iid} ({tid}, waiting {age}m > {STAMP_DEADLINE_MIN}m, checks green) "
+            f"— review_deadline.py reassign {iid} (minting not blocked, Hadi 22:08)"
+            for age, tid, iid in sorted(rows, reverse=True)]
 
 def review_instead(fms, lane, side):
     """A-89/C188: the NONE-branch 'Review instead' list must offer only what this lane can
@@ -390,10 +437,11 @@ def mint_on_claim(claimed, instances, mint_fn=None, grads=None, holds=None, star
         if production_holds.BROKEN in holds or tid in holds:
             return [], [f"{tid} under production hold: mint-on-claim mints nothing for a held type"], False
         _blocks = stamp_deadline_blocks(instances)
-        if tid in _blocks:   # TLDR-2210a/n-2348 stamp-deadline mint-block (C110)
-            return [], ([f"{tid} stamp-deadline mint-block: {len(_blocks[tid])} SUBMITTED/IN_REVIEW "
-                         f"instance(s) past {STAMP_DEADLINE_MIN}m with green checks, mint refused for this type"]
-                        + main_stamp_actions({tid: _blocks[tid]})), False
+        if tid in _blocks:   # Hadi 22:08: minting never blocks on review wait; the review expires instead
+            logs += ([f"{tid} review-deadline: {len(_blocks[tid])} SUBMITTED/IN_REVIEW instance(s) past "
+                      f"{STAMP_DEADLINE_MIN}m unstamped — mint proceeds, cross-review reassigned "
+                      f"(core/jobs/review_deadline.py)"]
+                     + main_stamp_actions({tid: _blocks[tid]}))
         got = round_of(iid)
         if not got:
             return [], [f"{iid}: no -(ravi|noema)-R<n> round in id — next round not mechanical, mint nothing"], False
@@ -1062,11 +1110,17 @@ def selftest():
     assert _blk == {"T": [("T-U1-ravi-R1", 70)]}, _blk; ok += 1        # 111 >30m SUBMITTED green blocks its type
     assert stamp_deadline_blocks([dict(_old, done_at="2026-12-16T21:50:00+00:00")], now=_now) == {}; ok += 1  # 112 fresh submit no block
     assert stamp_deadline_blocks([dict(_old, checks="2/3")], now=_now) == {}; ok += 1   # 113 checks not green no block
-    assert "MAIN ACTION stamp T-U1-ravi-R1" in main_stamp_actions(_blk)[0]; ok += 1      # 114 main action list names oldest
+    assert "MAIN ACTION reassign-review T-U1-ravi-R1" in main_stamp_actions(_blk)[0]; ok += 1  # 114 action = reassign review, mint not blocked (Hadi 22:08)
     _claimed = {"instance_id": "T-U2-ravi-R2", "type_id": "T", "type_version": 1, "run_kind": "test"}
-    _m, _logs, _ = mint_on_claim(_claimed, [_claimed, _old], mint_fn=lambda t, f: (_ for _ in ()).throw(AssertionError("minted past stamp block")),
+    _m, _logs, _ = mint_on_claim(_claimed, [_claimed, _old], mint_fn=lambda t, f: (_ for _ in ()).throw(AssertionError("mint attempted")),
                                  grads={}, holds={}, stars=0, queue=[], type_version=1)
-    assert _m == [] and any("stamp-deadline mint-block" in l for l in _logs) and any("MAIN ACTION" in l for l in _logs), _logs; ok += 1  # 115 mint refusal + action list
+    assert any("review-deadline" in l and "mint proceeds" in l for l in _logs) and any("MAIN ACTION reassign-review" in l for l in _logs), _logs; ok += 1  # 115 overdue review logged, mint not blocked (Hadi 22:08)
+    _re = {"instance_id": "J-ravi-R1", "type_id": "PDF-LEGIBILITY", "lifecycle": "IN_REVIEW", "side": "ravi",
+           "run_kind": "test", "claimed_by": "Context-2000", "reassigned_from": "noema-cross-review",
+           "reassigned_to": "fallback-lane"}
+    _c = (0, 5, "J-ravi-R1", "x", _re, "")
+    assert pick([_c], side="ravi", gate=lambda fm: None, grads={}, holds={}, lane="Reviews")[0] is _c; ok += 1  # 115b expired judgment offered to independent fallback lane
+    assert pick([_c], side="ravi", gate=lambda fm: None, grads={}, holds={}, lane="Context")[0] is None; ok += 1  # 115c maker lane never offered its own run
     _fms = [{"instance_id": "A-U7T-ravi-R8", "lifecycle": "SUBMITTED", "claimed_by": "TestB-1"},
             {"instance_id": "P-u4p2-P2-ravi-R1", "lifecycle": "IN_REVIEW", "claimed_by": "Context-1"},
             {"instance_id": "A-U7T-noema-R8", "lifecycle": "SUBMITTED", "claimed_by": "Execute-1"},
@@ -1085,7 +1139,17 @@ def selftest():
     assert release_commit(["FR-U13-pool-PROD"], "Context", "ravi", runner=_fake_rel)[0] and _rc[0][2].startswith("RELEASE-Context-") \
         and "plans/job_instances/FR-U13-pool-PROD.md" in _rc[0] and _rc[0][-2:] == ["--author", "ravi"]; ok += 1
     assert release_commit(["X"], "Context", "ravi", runner=lambda *a, **k: R(3, "lost"))[0] is False; ok += 1
-    print(f"lane_wake selftest PASS {ok}/127")
+    # A-96/C188 atomic picker edits: compile-gated promote, dest never truncated
+    _pd = os.path.join(d, "picker.py"); open(_pd, "w").write("X = 1\n")
+    _pc = os.path.join(d, "cand.py"); open(_pc, "w").write("X = 2\n")
+    _okp, _det = atomic_promote(_pc, _pd)
+    assert _okp and open(_pd).read() == "X = 2\n", _det; ok += 1                       # A-96 good candidate promotes whole
+    open(_pc, "w").write("def f():\nreturn 1\n")  # planted IndentationError, the Production 2205 shape
+    _okp, _det = atomic_promote(_pc, _pd)
+    assert not _okp and "untouched" in _det and open(_pd).read() == "X = 2\n", _det; ok += 1  # A-96 broken candidate refused, dest byte-identical
+    _okp, _det = atomic_promote(_pd, _pd)
+    assert not _okp and open(_pd).read() == "X = 2\n" and not [f for f in os.listdir(d) if f.startswith(".lane_wake.promote-")], _det; ok += 1  # A-96 in-place refused, no temp left
+    print(f"lane_wake selftest PASS {ok}/132")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
@@ -1320,7 +1384,7 @@ def main():
     _esc = resp_debt_escalation(a.lane, os.listdir(os.path.join(HERE, "..", "..", "hq", "lane_tldr", a.lane))
                                 if os.path.isdir(os.path.join(HERE, "..", "..", "hq", "lane_tldr", a.lane)) else [])
     if _esc: print(_esc)   # TLDR-2210a/n-2348: escalation stamp, pick proceeds regardless of debt
-    ordered, skipped = pick_all(cands, a.side, run_kind=a.run_kind)
+    ordered, skipped = pick_all(cands, a.side, run_kind=a.run_kind, lane=a.lane)
     chosen = review_choice(ordered, a.lane) if ordered else None
     for iid, why in skipped: print(f"SKIPPED {iid}: {why}")
     if a.top:
@@ -1414,4 +1478,6 @@ def main():
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--selftest"]: selftest()
+    elif sys.argv[1:2] == ["--promote"] and len(sys.argv) == 3:
+        _ok, _det = atomic_promote(sys.argv[2]); print(_det); sys.exit(0 if _ok else 1)
     else: main()

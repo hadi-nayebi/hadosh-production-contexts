@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "TLDR-P2211",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-2211.md",
+   "hq/lane_tldr/Production/20261216-2211.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2211 picked none caught up",
+  "enqueued_at": 1797477240.7760773
+ },
+ {
+  "job_id": "TLDR-2210w",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lane_wake.py"
+  ],
+  "deletes": [],
+  "lines_added": 80,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "atomic picker edit gate A-96",
+  "enqueued_at": 1797477259.263181
+ },
+ {
+  "job_id": "TLDR-B2213",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-2213.md",
+   "hq/lane_tldr/TestB/20261216-2213.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2213 picked none exit4, 7 own-side awaiting noema cross-review",
+  "enqueued_at": 1797477278.5569985
+ },
+ {
+  "job_id": "TLDR-2211",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-2211.md",
+   "hq/lane_tldr/Context/20261216-2211.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context-2211-picked-none-exit-4-resp-debt-5",
+  "enqueued_at": 1797477282.269083
+ },
+ {
+  "job_id": "SWEEP-2215",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-2208-resp.md",
+   "hq/team_ravi/context-20261216-2212__context__2212.md",
+   "hq/team_ravi/production-20261216-2211__production__2211.md",
+   "hq/team_ravi/testb-20261216-2213__testb__2213.md",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 56,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
