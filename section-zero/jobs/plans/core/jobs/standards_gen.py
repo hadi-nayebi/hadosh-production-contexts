@@ -18,16 +18,30 @@ Usage:
   standards_gen.py --selftest
 Exit 0 ok, 1 refusal (duplicate/malformed row, stale projection), 2 usage.
 """
-import hashlib, json, sys
+import hashlib, json, os, sys
 
 GROUPS = ("transcript", "audio", "visual", "structure")
 
 def blob_sha(data):
     return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
 
+def _no_dup_keys(pairs):
+    obj = {}
+    for k, v in pairs:
+        if k in obj:
+            raise ValueError(f"duplicate JSON key {k!r} refuses (last-wins would silently replace a group/row)")
+        obj[k] = v
+    return obj
+
+def _no_constant(name):
+    raise ValueError(f"non-finite JSON constant {name} refuses (projection must stay strict JSON)")
+
 def project(data):
     try:
-        doc = json.loads(data.decode("utf-8"))
+        doc = json.loads(data.decode("utf-8"), object_pairs_hook=_no_dup_keys,
+                         parse_constant=_no_constant)
+    except ValueError:
+        raise
     except Exception as e:
         raise ValueError(f"standards source is not strict JSON: {e}")
     if not isinstance(doc, dict):
@@ -47,6 +61,8 @@ def project(data):
             rid, rule, source = r.get("id"), r.get("rule"), r.get("source")
             if not isinstance(rid, str) or not rid.strip():
                 raise ValueError(f"{group}: row without id refuses")
+            if rid != rid.strip() or any(c.isspace() for c in rid):
+                raise ValueError(f"{group}: id {rid!r} carries whitespace refuses (duplicate-id check must not be evadable by padding)")
             if rid in seen:
                 raise ValueError(f"duplicate standard id {rid} refuses")
             seen.add(rid)
@@ -63,26 +79,40 @@ def project(data):
                  "source_blob_sha": blob_sha(data),
                  "counts": counts, "total": len(seen)},
         "standards": standards,
-    }, indent=1, ensure_ascii=False) + "\n"
+    }, indent=1, ensure_ascii=False, allow_nan=False) + "\n"
+
+def _read(path, what):
+    try:
+        with open(path, "rb") as f:
+            return f.read()
+    except OSError as e:
+        raise ValueError(f"{what} {path} unreadable: {e.strerror or e}")
 
 def main(argv):
     if argv == ["--selftest"]:
         return selftest()
     if len(argv) == 3 and argv[0] == "--check":
         try:
-            want = project(open(argv[1], "rb").read())
-        except ValueError as e:
+            want = project(_read(argv[1], "standards source"))
+            have = _read(argv[2], "standards projection").decode("utf-8")
+        except (ValueError, UnicodeDecodeError) as e:
             print(f"REFUSED: {e}"); return 1
-        if open(argv[2]).read() != want:
+        if have != want:
             print("REFUSED: STANDARDS.json stale vs source; regenerate, "
                   "never hand-edit the projection"); return 1
         print("OK standards fresh"); return 0
-    if len(argv) == 2:
+    if len(argv) == 2 and not argv[0].startswith("--"):
+        if os.path.realpath(argv[0]) == os.path.realpath(argv[1]):
+            print("REFUSED: output is the source file; generating would destroy the draft collection"); return 1
         try:
-            out = project(open(argv[0], "rb").read())
+            out = project(_read(argv[0], "standards source"))
         except ValueError as e:
             print(f"REFUSED: {e}"); return 1
-        open(argv[1], "w").write(out)
+        try:
+            with open(argv[1], "w") as f:
+                f.write(out)
+        except OSError as e:
+            print(f"REFUSED: output {argv[1]} unwritable: {e.strerror or e}"); return 1
         print(f"OK standards generated ({json.loads(out)['meta']['total']} rows)")
         return 0
     print(__doc__); return 2
@@ -104,6 +134,12 @@ def selftest():
     d = json.loads(enc(good)); del d["audio"]
     cases.append(("missing group", enc(d), False))
     cases.append(("not json", b"nope", False))
+    raw = enc(good).decode()
+    cases.append(("duplicate key", (raw[:-1] + ',"audio":[{"id":"A9","rule":"sneaky replacement rule","source":"x"}]}').encode(), False))
+    d = json.loads(enc(good)); d["audio"] = [row(" T1")]
+    cases.append(("whitespace-padded duplicate id", enc(d), False))
+    d = json.loads(enc(good)); d["audio"][0]["weight"] = float("nan")
+    cases.append(("non-finite constant", enc(d), False))
     ok = 0
     for name, data, want in cases:
         try:
@@ -121,9 +157,14 @@ def selftest():
         d = json.loads(enc(good)); d["audio"][0]["rule"] = "a changed rule here"
         open(src, "wb").write(enc(d))
         stale = main(["--check", src, out]) == 1
-    for name, got in (("check-fresh", fresh), ("check-stale", stale)):
+        before = open(src).read(); same = main([src, src]) == 1 and open(src).read() == before
+        missing = main([os.path.join(td, "nope.json"), out]) == 1
+        check_missing = main(["--check", src, os.path.join(td, "nope.json")]) == 1
+    for name, got in (("check-fresh", fresh), ("check-stale", stale),
+                      ("same-file refused", same), ("missing source refused", missing),
+                      ("check missing projection refused", check_missing)):
         ok += got; print(("PASS " if got else "FAIL ") + name)
-    total = len(cases) + 2
+    total = len(cases) + 5
     print(f"selftest {ok}/{total}")
     return 0 if ok == total else 1
 
