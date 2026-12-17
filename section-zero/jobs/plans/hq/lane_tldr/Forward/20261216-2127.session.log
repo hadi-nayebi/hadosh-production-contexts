@@ -1,0 +1,11 @@
+session_id: fwd2127-4f20559aa45646f39d2962539be9dc59
+RUN sync diff-first targeted fetch 18<50 head c41eafbe7fd260275f74abb27f2e2933d8399428 fetch_gate exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN sync-set verify local+remote tree counts exit 0
+RUN read previous 2121 TLDR (resp owed one wake) 2100 TLDR+resp exit 0
+DECIDE previous resp missing one wake only, picking allowed
+RUN SZ_HEAD_SHA=c41eafbe7fd260275f74abb27f2e2933d8399428 lane_wake --lane Forward --worker Forward-2127 --side noema --claim exit 0 (no claimable own-side build; ravi cross-review fallback PDF-PANEL-IMAGE-u5p7-P4-ravi-R2 offered)
+DECIDE refuse ravi fallback per contract CLAIMABLE side:noema builder only never side:ravi; claim nothing, mint nothing
+RUN independent front-matter scan job_instances/*.md CLAIMABLE total 0 exit 0
+SKIP cross-review stamp/rebuild of ravi instance (contract)
+RUN OPS-LANE-TLDR v11 deliverable check report_file plans/hq/lane_tldr/Forward/20261216-2127.md lane Forward exit 0
