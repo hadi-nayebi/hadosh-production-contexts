@@ -1,0 +1,32 @@
+session_id: ctx-worker-20261217-1126-d32bd0b0
+11:26:31 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+11:26:33 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause
+11:26:33 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+11:26:33 step 2 EXIT 0 seen
+11:26:33 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+11:26:33 step 3 EXIT 0 🔴 REPEATED A-47 MINT · Mint a ravi-side Context-lane instance so Context lane stops idling; all 5 candidates are noema-side · evidence: lane_wake exit 4 at 1918, SKIPPED ASSET-ADOPT-U7T-noema-R6, PDF-PANEL-IMAGE-u4p2-P3/
+11:26:33 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+11:26:33 step 4 EXIT 0 allocation
+11:26:33 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1126 --side ravi --claim
+11:27:11 step 5 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1']
+11:28:35 DECIDE history read Production1123/TestB0448+resp/_later: R4 blocked headroom 4.65<5, R5 cap-landing fixes arithmetic; caption-footer raise description/clock/comic to cap 79, uncertainty flagged in TLDR for fresh check
+11:28:47 step 6 RUN python3 -c "import json,re,sys; c=json.load(open('plans/job_instances/PDF-LEGIBILITY-U6-ravi-R10/checklist.json')); n=open('plans/hq/inbox_ravi/PDF-LEGIBILITY-U6-ravi-R10-submit.md').read(); panels=c.
+11:28:47 step 6 EXIT 0 ok
+11:28:47 step 7 RUN python3 plans/core/jobs/pdf_raise10_check.py maker plans/job_instances/PDF-RAISE10-U6-ravi-R5.md --instances-dir plans/job_instances --source-pdf plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.
+11:28:58 step 7 EXIT 0 PASS
+11:28:58 step 8 RUN python3 plans/core/jobs/pdf_raise10_check.py score --unit-dir plans/context/units/unit-06 --source-pdf plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf --source-sha 430976d4821ab4af7edf955ab0
+11:29:00 step 8 EXIT 0 PASS
+11:29:00 step 9 RUN python3 plans/core/jobs/pdf_raise10_check.py changes plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2-ravi-r5.md --source-sha 430976d4821ab4af7edf95
+11:29:00 step 9 EXIT 0 PASS
+11:29:00 step 10 RUN python3 plans/core/jobs/pdf_raise10_check.py note plans/job_instances/PDF-RAISE10-U6-ravi-R5.files/submit.md --instance PDF-RAISE10-U6-ravi-R5 --standards plans/context/STANDARDS.draft.json --source-c
+11:29:00 step 10 EXIT 0 PASS
+11:29:16 step 11 RUN python3 plans/core/pdf/build_unit_pdf.py --instance PDF-ASSEMBLE-U6-ravi-REG3 --out-dir /home/hatch/workspace/scratch/ctx1126-out --captions /home/hatch/workspace/scratch/ctx1126-captions.json
+11:29:22 step 11 EXIT 0 pdf /home/hatch/workspace/scratch/ctx1126-out/unit-06.pdf sha defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a log /home/hatch/workspace/scratch/ctx1126-out/build.log
+11:29:22 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-RAISE10-U6-ravi-R5 --no-commit --output plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf
+11:29:22 step 12 EXIT 0 PDF-RAISE10-U6-ravi-R5 Test round R5 PDF-RAISE10 v9 (accept_output false; R3 invalidated: legibility gate pinned git-blob sha vs checklist sha256, noema side pinned HELD PDF-LEGIBILITY-U6-noema-R10, placeholder build_ent
+11:29:22 step 13 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp truth --concept C318 --what PDF-RAISE10 build log captions override lives in worker scratch, not target_files, so reviewer cannot rerun the exact build from git; mint a captions target path or embed captions in raise file --evidence Context 1126 PDF-RAISE10-U6-ravi-R5 build.log command --captions /home/hatch/workspace/scratch/ctx1126-captions.json, checks 5/5
+11:29:22 step 13 EXIT 0 A-360
+11:29:40 step 14 RUN python3 plans/context/jobcommit.py TLDR-1126 Context-1126-raise10-u6-r5 --files plans/job_instances/PDF-RAISE10-U6-ravi-R5.md plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf plans/context/units/unit-06/consolidation-raise10-ravi-r5.json plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2-ravi-r5.md plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2-ravi-r5.build.log plans/job_instances/PDF-RAISE10-U6-ravi-R5.files/submit.md plans/hq/lane_wakeup/Context/20261217-1126.md plans/hq/lane_wakeup/Context/20261217-1126.session.log plans/hq/asks.jsonl --author ravi
+11:29:40 step 14 EXIT 29 jobcommit: REFUSED TLDR-1126 - binary/non-UTF8 --files entry context/units/unit-06/unit-06-raise10-ravi-r5.pdf (non-UTF8 at byte 10): the pusher binary route carries only job_instances/<id>/ outputs (sealed with their in
+11:29:48 step 15 RUN python3 plans/context/jobcommit.py TLDR-1126 Context-1126-raise10-u6-r5 --files plans/job_instances/PDF-RAISE10-U6-ravi-R5.md plans/job_instances/PDF-RAISE10-U6-ravi-R5.files/unit-06-raise10-ravi-r5.pdf plans/context/units/unit-06/consolidation-raise10-ravi-r5.json plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2-ravi-r5.md plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2-ravi-r5.build.log plans/job_instances/PDF-RAISE10-U6-ravi-R5.files/submit.md plans/hq/lane_wakeup/Context/20261217-1126.md plans/hq/lane_wakeup/Context/20261217-1126.session.log plans/hq/asks.jsonl --author ravi
+11:29:55 step 15 EXIT 0 2026-12-17 11:29:55 QUEUED TLDR-1126 report/done: Context-1126-raise10-u6-r5 (10 files, depth 1)

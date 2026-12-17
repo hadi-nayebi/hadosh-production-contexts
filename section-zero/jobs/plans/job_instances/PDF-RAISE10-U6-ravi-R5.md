@@ -98,7 +98,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U6-ravi-R5
 type_version: 9
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R5 PDF-RAISE10 v9 (accept_output false; R3 invalidated: legibility gate pinned git-blob sha vs checklist sha256, noema side pinned HELD PDF-LEGIBILITY-U6-noema-R10, placeholder build_entry,
   empty chain_makers, neighbours only inside changes check): final raise of unit-06 PDF to the unstamped cap 79 (work score 74.35, headroom 4.65 < pdf_raise_min 5; A-307 cap-landing required rise = headroom)
@@ -157,8 +157,8 @@ claimed_at: '2026-12-17T16:27:08+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T16:29:22+00:00'
+own_minutes: 2.2
 attempts: 0
 side: ravi
 run_kind: test
@@ -202,8 +202,22 @@ history:
 - 2026-12-17T11:16:23+00:00 PLANNED->PENDING minted
 - 2026-12-17T16:26:21+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T16:27:08+00:00 CLAIMABLE->CLAIMED by Context-1126
+- 2026-12-17T16:29:22+00:00 CLAIMED->RUNNING
+- 2026-12-17T16:29:22+00:00 RUNNING->SUBMITTED output plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf
+- 2026-12-17T16:30:17+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 held_count: 1
 kill_at: '2026-12-17T16:47:08+00:00'
+step_stamps_missing: true
+seal_output: plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 5/5, raised unit-06 74.35->79.0 cap, footers B057-B065
+  at: '2026-12-17T16:30:17+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T16:30:17+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

@@ -84,7 +84,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R2
 type_version: 14
-lifecycle: DONE
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R2 OPS-LANE-WAKEUP v14 (accept_output false): next real wake of TestB runs as this test instance; report judged against git. Ready when the TestB wakeup cron fires.'
 source:
@@ -142,20 +142,31 @@ history:
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 - 2026-12-17T06:29:47+00:00 SUBMITTED->IN_REVIEW by ravi-Context-agent
 - 2026-12-17T06:29:47+00:00 IN_REVIEW->DONE
+- '2026-12-17T16:28:16+00:00 DONE->IN_REVIEW side-review revert: own-side DONE by ravi-Context-agent fallback; side_review check refuses accept, revert to stamp TestB side review per OPS-LANE-RESPOND v15
+  step5'
 kill_at: '2026-12-17T05:43:26+00:00'
 seal_output: plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md
 reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T05:24:50+00:00, age 30m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T05:54:57+00:00'
-reviewed_at: '2026-12-17T06:29:47+00:00'
 reviewed_by_fallback: context after ?m deadline
-review_wait_minutes: 65.0
-review:
+side_review:
   by: ravi-Context-agent
   verdict: 'yes'
   evidence: check1 exit 0, check2 type fault A-158, git blobs match Context 0127
   at: '2026-12-17T06:29:47+00:00'
+side_reviews:
+- by: ravi-Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T06:29:47+00:00'
+reverted_reviews:
+- by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: check1 exit 0, check2 type fault A-158, git blobs match Context 0127
+  at: '2026-12-17T06:29:47+00:00'
+  reverted_at: '2026-12-17T16:28:16+00:00'
+  reason: own-side DONE by ravi-Context-agent fallback; side_review check refuses accept, revert to stamp TestB side review per OPS-LANE-RESPOND v15 step5
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

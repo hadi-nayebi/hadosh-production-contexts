@@ -1,0 +1,19 @@
+session_id: prod1129-69107fd859e7
+11:29:24 DECIDE worker PART A only; previous 20261217-1126 paired resp exists
+11:29:30 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+11:29:32 step 1 EXIT 0 
+11:29:32 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1129 --side ravi --run-kind production --claim
+11:29:58 step 2 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-FRESH-CHECK-U6-noema-R12'] SKIPPED PDF-LEGIBILITY-U6-noema-R10: side noema != ravi SK
+11:30:02 step 3 RUN python3 plans/core/jobs/jobs.py critique --help; asks seen/open/lens
+11:30:07 step 3 EXIT 0 critique help ok; asks seen ok; lens growth
+11:30:07 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > scratch; grep critique queue in PIPELINE
+11:30:11 step 4 EXIT 0 asks 52 lines; PIPELINE claimable 3 noema/test ravi 0 PENDING 7
+11:30:11 step 5 RUN grep PENDING instances + critique records
+11:30:23 step 5 EXIT 0 PENDING ravi 4 pass1 done; pass2 owed non-minting side
+11:30:23 step 6 RUN python3 plans/core/jobs/mint_critique.py audit (open rounds summary)
+11:31:24 step 6 EXIT 0 audit 51 open rounds; no eligible Production critique (pass2 minting-side/same-lane, p0 superseded HELD graduated)
+11:31:24 DECIDE picked none caught up; no new ask, repeats A-208 A-122 A-305
+11:31:30 step 7 RUN write TLDR 20261217-1129.md with open asks
+11:31:30 step 7 EXIT 0 TLDR written
+11:31:33 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1129 wakeup --files TLDR session.log [asks.jsonl if changed] --author ravi
+11:31:39 step 8 EXIT 0 queued TLDR-P1129

@@ -1,0 +1,26 @@
+session_id: ctx-worker-20261217-1130-bae104b0
+11:30:24 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+11:30:26 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause
+11:30:26 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+11:30:26 step 2 EXIT 0 seen
+11:30:26 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+11:30:26 step 3 EXIT 0 🔴 REPEATED A-47 MINT · Mint a ravi-side Context-lane instance so Context lane stops idling; all 5 candidates are noema-side · evidence: lane_wake exit 4 at 1918, SKIPPED ASSET-ADOPT-U7T-noema-R6, PDF-
+11:30:26 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+11:30:26 step 4 EXIT 0 truth
+11:30:29 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1130 --side ravi --claim
+11:31:05 step 5 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1']
+11:31:21 step 6 RUN python3 /home/hatch/workspace/scratch/ctx_checks.py
+11:31:21 step 6 EXIT 0 OPS-LANE-WAKEUP-ravi-R2 IN_REVIEW TestB-0021 {'by': 'ravi-Context-agent', 'verdict': 'yes', 'evidence': 'check1 exit 0, check2 type fault A-158, git blobs match Context 0127', 'at': '2026-12-17T06:29:
+11:31:25 step 7 RUN bash -c head -1 plans/hq/lane_wakeup/TestB/20261217-0021.session.log; grep -c '^.* step .* RUN ' plans/hq/lane_wakeup/TestB/20261217-0021.session.log; git -C /home/hatch/workspace/section-zero/repo ls-tree FETCH_HEAD plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md; git hash-object plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md; for f in plans/job_types/ops/OPS-LANE-WAKEUP.md plans/job_types/lanes/lanes.ravi.yaml plans/job_types/lanes/lanes.noema.yaml plans/context/STANDARDS.draft.json; do echo $f $(git hash-object $f); done
+11:31:25 step 7 EXIT 0 session_id: testb-worker-20261217002154-73810
+11:31:28 step 8 RUN git -C /home/hatch/workspace/section-zero/repo ls-tree FETCH_HEAD hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md job_instances/OPS-LANE-WAKEUP-ravi-R2.md
+11:31:28 step 8 EXIT 0 
+11:31:34 step 9 RUN bash -c git -C /home/hatch/workspace/section-zero/repo ls-tree FETCH_HEAD section-zero/jobs/plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md section-zero/jobs/plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md; git hash-object plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md
+11:31:34 step 9 EXIT 0 100644 blob 6b71fda6d0e77d50becc7c2f43494862fa4ba955	section-zero/jobs/plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md
+11:31:42 DECIDE review verdict evidence: check1 exit0, check2 exit1 v14 split bug A-157/A-158 fixed v15, report blob matches FETCH_HEAD, maker session log id+25 RUN match report; but local IN_REVIEW revert 16:28Z unlanded (remote DONE) and picker instructs Context-agent stamp that recreates reverted own-side DONE, so responder must route to TestB side review/Ravi-main not stamp Context
+11:31:42 step 10 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp allocation --concept C188 --what Picker re-offers side-review-reverted OPS-LANE-WAKEUP-ravi-R2 to Context with stamp instruction Context-agent, recreating the own-side DONE just reverted at 16:28Z; route reverted instances to maker lane TestB side review, not the lane whose stamp was reverted --evidence Context 1130 lane_wake REVIEW OPS-LANE-WAKEUP-ravi-R2 responder stamp Context-agent; instance history DONE->IN_REVIEW 2026-12-17T16:28:16Z revert own-side DONE by ravi-Context-agent, remote FETCH_HEAD still DONE, local IN_REVIEW
+11:31:42 step 10 EXIT 0 A-361
+11:32:05 step 11 RUN python3 plans/context/jobcommit.py TLDR-1130 Context-1130-review-wakeup-ravi-r2-blocked-revert --files plans/hq/lane_wakeup/Context/20261217-1130.md plans/hq/lane_wakeup/Context/20261217-1130.session.log plans/hq/asks.jsonl --author ravi
+11:32:06 step 11 EXIT 35 jobcommit: REFUSED TLDR-1130 - hq/lane_wakeup/Context/20261217-1130.md claims submitted for OPS-LANE-WAKEUP-ravi-R2 but job_instances/OPS-LANE-WAKEUP-ravi-R2.md is not in --files; the seal would not l
+11:32:14 step 12 RUN python3 plans/context/jobcommit.py TLDR-1130 Context-1130-review-wakeup-ravi-r2-blocked-revert --files plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/hq/lane_wakeup/Context/20261217-1130.md plans/hq/lane_wakeup/Context/20261217-1130.session.log plans/hq/asks.jsonl --author ravi
+11:32:15 step 12 EXIT 0 2026-12-17 11:32:15 QUEUED TLDR-1130 catalog/done (rowless): Context-1130-review-wakeup-ravi-r2-blocked-revert (5 files, depth 34)
