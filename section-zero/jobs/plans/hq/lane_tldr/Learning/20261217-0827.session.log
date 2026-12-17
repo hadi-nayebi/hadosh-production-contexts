@@ -1,0 +1,12 @@
+session_id: learning-0827-worker-49053cd8
+RUN sync merge_sync.py diff-first head 49053cd845983c44c7252087d2a3bd55fc44ea9b priority_fetch 2 fetched_rest 49 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 OPS-LANE-WAKEUP v15 lanes.noema.yaml Learning=condenser
+RUN read 20261217-0817 TLDR + resp resp-debt=0 third routed-without-stamp
+DECIDE fresh [LANE TLDR] shape governs over cron WAKEUP wording
+RUN SZ_HEAD_SHA=49053cd845983c44c7252087d2a3bd55fc44ea9b lane_wake.py --lane Learning --worker Learning-0827 --side noema --claim exit 0 fallback review injected, no condenser claim
+RUN jobs.py run-checks PDF-LEGIBILITY-U3-noema-CAL8 exit 0 CHECKS GREEN 6/6
+RUN census top 729 condenser_instances 0 sole CLAIMABLE side:ravi
+DECIDE verdict evidence YES for responder; worker does not stamp
+BLOCKED condenser instances 0 ever, sixty-seventh empty wake, genesis mint or park owed by lead
+SKIP minting (lane never mints, stars before backlog)
+DECIDE gate candidate: resp check refuses closure while named stamp target SUBMITTED
