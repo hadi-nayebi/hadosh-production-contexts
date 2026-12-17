@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R8
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R8 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Forward R4 wakeup report (Noema primary lane, 12.6-minute run, deadline-fallback review history), never responded
   to (report plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-WAKEUP-noema-R4.md, produced by OPS-LANE-WAKEUP-noema-R4); response judged against git. Same report both sides. Minted per Hadi 2026-12-17 12:48/13:06
@@ -107,8 +107,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-W101634
+claimed_at: '2026-12-17T21:34:04+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -143,11 +143,15 @@ critique:
   by: noema-wake1528
   at: '2026-12-17T20:44:12+00:00'
   verdict: clean
-  note: 'pass 2 (non-minting side, minted_by ravi, answering r-1962): verified targeted GraphQL head 2b9f449e, YAML parses, no MISSING, all source pins at pinned blob, pair noema-R8 identical input_sha/objective/source incl pinned tldr Forward TEST-OPS-LANE-WAKEUP-noema-R4 f54ff17f, targets side-disjoint, dep WAKEUP-noema-R4 DONE, resp target absent, pass1 C13 fix verified in target_files; no defect found, readiness flip PENDING->CLAIMABLE inputs ready'
+  note: 'pass 2 (non-minting side, minted_by ravi, answering r-1962): verified targeted GraphQL head 2b9f449e, YAML parses, no MISSING, all source pins at pinned blob, pair noema-R8 identical input_sha/objective/source
+    incl pinned tldr Forward TEST-OPS-LANE-WAKEUP-noema-R4 f54ff17f, targets side-disjoint, dep WAKEUP-noema-R4 DONE, resp target absent, pass1 C13 fix verified in target_files; no defect found, readiness
+    flip PENDING->CLAIMABLE inputs ready'
   side: noema
 history:
 - 2026-12-17T18:47:21+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:44:12+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T21:34:04+00:00 CLAIMABLE->CLAIMED by Context-W101634
+kill_at: '2026-12-17T21:54:04+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
@@ -191,3 +195,6 @@ Report line: the resp file itself, posted in the side chat with its voice note
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
 - Cannot verify (git unreachable) → response says which check could not run; never silent.
 - A second kill of the same instance escalates to the lead instead of another reactivate.
+
+## BACKLOG W10 claim note (2026-12-17 16:40 EST)
+Claimed through the picker only (`lane_wake.py --lane Context --worker Context-W101634 --side ravi --claim`) for the Context lane wakeup: this instance is yours, claimed_by Context-W101634, kill_at in front matter. Run THIS instance next wake — do not re-claim it and do not pick a second job until it seals or kill_at reclaims it; the type body above + front matter are the full instruction (picker injection was printed at claim). Seal/submit through the normal engine path for this type.

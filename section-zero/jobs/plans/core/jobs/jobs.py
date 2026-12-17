@@ -174,7 +174,7 @@ def bucket(m):
         if m <= b: return b
     raise SystemExit(f"estimate {m} min > 60: split the type first")
 
-def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudication=False, via_review=False, via_claim=False, via_seal=False, via_readiness=False, via_in_review=False, via_terminal=False):
+def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudication=False, via_review=False, via_claim=False, via_seal=False, via_readiness=False, via_in_review=False, via_terminal=False, via_pending=False, via_running=False):
     old = fm.get("lifecycle") or "PLANNED"
     # queueR222: BLOCKED->CLAIMABLE only through reactivate --change, never plain state
     # GAPS-0336 C193: KILLED->SUBMITTED only through unkill (seal evidence gated), never plain state
@@ -245,6 +245,20 @@ def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudicat
     # condense/land/seal engine that stamps its evidence on the instance.
     if new in ("SEALED", "LANDED", "CONDENSED") and not via_terminal:
         raise SystemExit(f"{fm.get('instance_id')}: {new} is a terminal mark with no engine mover yet — plain state would fake it (LANDED/CONDENSED count as DONE); it needs the condense/land/seal engine stamping its evidence")
+    # GAPS-1636 C110/C116: PENDING and RUNNING are engine hand-offs, never
+    # plain state moves. Census 2026-12-17 16:36: 880 instances, history
+    # PLANNED->PENDING 773 (mint/redo), HELD->PENDING 11 (graduation
+    # release), CLAIMED->RUNNING 572 (seal internal step), BLOCKED->RUNNING
+    # 3 -- all engine-written by convention only. Plain HELD/FROZEN->PENDING
+    # un-held a job skipping release_graduated's version check and left
+    # held_on stale; plain SUBMITTED->RUNNING pulled a sealed run out of
+    # review with no redo/reviewer_cause mark; plain CLAIMED->RUNNING let
+    # anyone fake a worker start. Only mint()/release_graduated()/review()
+    # redo (via_pending) and seal() (via_running) may land them.
+    if new == "PENDING" and not via_pending:
+        raise SystemExit(f"{fm.get('instance_id')}: PENDING is a mint/release/redo hand-off — plain state would un-hold or fake a mint; use mint, readiness (graduation release) or review --verdict no (redo) so the engine mark lands")
+    if new == "RUNNING" and not via_running:
+        raise SystemExit(f"{fm.get('instance_id')}: RUNNING is an engine hand-off — plain state would fake a worker start or pull a sealed run out of review; CLAIMED is the live mark, seal lands RUNNING->SUBMITTED")
     if new in ("DONE", "REJECTED") and not (via_review or via_adjudication):
         raise SystemExit(f"{fm.get('instance_id')}: {new} is a review verdict — use review --by <Lane>-agent --verdict {'yes' if new == 'DONE' else 'no'} --evidence TEXT so the stamp (and redo) lands on the instance")
     if new in ("KILLED", "INVALIDATED", "CANCELLED", "FAILED",
@@ -982,7 +996,7 @@ def mint(tid, fill):
     est = tfm.get("estimated_minutes", 10); b = bucket(est)
     fm["size_bucket"], fm["kill_at_minutes"] = b, 2 * b
     fm["lifecycle"] = "PLANNED"
-    move(fm, "HELD" if fill.get("held_on") else "PENDING", "minted")
+    move(fm, "HELD" if fill.get("held_on") else "PENDING", "minted", via_pending=True)
     iid = fill.get("instance_id") or f"{tid}-{fill.get('scope',{}).get('unit','x')}-{now().strftime('%H%M%S')}"
     fm["instance_id"] = iid
     p = inst_path(iid)
@@ -1264,7 +1278,7 @@ def release_graduated(grad=None, holds=None, insts=None):
                 fm["held_on"] = note; write(p, fm, body)
             continue
         fm["held_on"] = ""; fm["release_when"] = ""
-        move(fm, "PENDING", f"released: {t} graduated (MAIN-1945p)"); write(p, fm, body)
+        move(fm, "PENDING", f"released: {t} graduated (MAIN-1945p)", via_pending=True); write(p, fm, body)
         out.append(fm["instance_id"])
     LAST_RELEASED = list(out)
     return out
@@ -1659,7 +1673,7 @@ def seal(iid, output):
     _serrs = step_stamp_errs(fm, at=now())
     if _serrs: raise SystemExit(f"seal {iid} refused: step stamps invalid {_serrs} — C410 timeline must be real")
     if not fm.get("step_stamps"): fm["step_stamps_missing"] = True  # GAPS-0836: absence leaves a mark too
-    if fm.get("lifecycle") == "CLAIMED": move(fm, "RUNNING")
+    if fm.get("lifecycle") == "CLAIMED": move(fm, "RUNNING", via_running=True)
     t = now(); fm["done_at"] = iso(t)
     fm["own_minutes"] = round((t - parse_t(fm["claimed_at"])).total_seconds() / 60, 1)
     move(fm, "SUBMITTED", f"output {output}", via_seal=True); fm["seal_output"] = output; write(p, fm, body)
@@ -1958,7 +1972,7 @@ def review(iid, by, verdict, evidence, hold=""):
     for k in ("claimed_by", "claimed_at", "done_at", "own_minutes", "kill_at", "review", "reviewed_at", "review_wait_minutes", "history", "seal_output", "skill_path", "skill_sha", "style_sha", "review_claim", "step_stamps", "step_stamps_missing"): new.pop(k, None)  # GAPS-0836 redo starts a fresh timeline
     trail = list(fm.get("attempt_history") or []) + [{"id": iid, "by": fm.get("claimed_by"), "at": fm["review"]["at"], "verdict": verdict, "cause": evidence}]
     new.update(instance_id=rid, redo_of=iid, not_by=[fm.get("claimed_by")], reviewer_cause=evidence, attempt_history=trail, lifecycle="PLANNED")
-    move(new, "PENDING", f"redo of {iid}")
+    move(new, "PENDING", f"redo of {iid}", via_pending=True)
     if hold:  # C113: redo meant to be held must never pass through CLAIMABLE
         new["held_on"] = "manual hold: " + hold; move(new, "HELD", "held redo: " + hold)
     write(inst_path(rid), new, body); return rid
@@ -2472,6 +2486,18 @@ def selftest():
         ok += expect_fail(move, _tm, _new, "landed abc1234 / condensed")
         assert _tm["lifecycle"] == _old and _tm["history"] == []; ok += 1
         move(_tm, _new, "engine evidence", via_terminal=True); assert _tm["lifecycle"] == _new; ok += 1
+    # GAPS-1636: PENDING/RUNNING only via mint/release/redo/seal, never plain
+    for _old, _new, _kw in (("PLANNED", "PENDING", {"via_pending": True}),
+                            ("HELD", "PENDING", {"via_pending": True}),
+                            ("FROZEN", "PENDING", {"via_pending": True}),
+                            ("CLAIMED", "RUNNING", {"via_running": True}),
+                            ("BLOCKED", "RUNNING", {"via_running": True}),
+                            ("SUBMITTED", "RUNNING", {"via_running": True})):
+        _pm = {"instance_id": "PENDRUNMARK", "lifecycle": _old, "history": []}
+        ok += expect_fail(move, _pm, _new)
+        ok += expect_fail(move, _pm, _new, "plain state note")
+        assert _pm["lifecycle"] == _old and _pm["history"] == []; ok += 1
+        move(_pm, _new, "engine hand-off", **_kw); assert _pm["lifecycle"] == _new; ok += 1
     _hr = {"instance_id": "HELDREACT", "lifecycle": "HELD", "history": []}
     move(_hr, "CLAIMABLE", "attempt 2: changed", via_reactivate=True); assert _hr["lifecycle"] == "CLAIMABLE"; ok += 1  # HELD reactivate not blocked by readiness gate
     ok += expect_fail(reactivate, "C", "")                                                   # no unchanged re-run

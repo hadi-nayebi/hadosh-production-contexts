@@ -1,0 +1,30 @@
+session_id: prod-worker-20261217-1627-a1
+16:26:08 step 1 RUN cd ~/workspace/section-zero/polish && date && ls OPS-LANE-WAKEUP/lane_wake/asks && git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+16:26:11 step 1 EXIT 0 FETCH_HEAD 07d2a591d n-2621
+16:26:42 step 2 RUN ls -t plans/hq/lane_wakeup/Production/ && asks.py seen/open/lens --job sz-prod-lane-tldr
+16:26:42 step 2 EXIT 0 previous 1619 resp present, 64 open asks, lens production
+16:27:23 step 3 RUN asks.py open --job sz-prod-lane-tldr > scratch/prod-asks-open.txt
+16:27:23 step 3 EXIT 0 64 lines
+16:27:42 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1627 --side ravi --run-kind production --claim
+16:27:53 step 4 EXIT 0 CLAIMED PDF-PANEL-IMAGE-U11S2P4-ravi-REG5 kill 21:47:46Z, CLAIM-Production-1627 queued, kill-scan undecided noema x2
+16:28:18 step 5 RUN read instructions file + instance front matter + brief/prompt + git hash-object 4 sources
+16:28:18 step 5 EXIT 0 pins match a503a353/d010cda3/365d1aae/51d0bd76, counted_overlays []
+16:28:40 step 6 RUN read 6 HISTORY files (REG3 pair, TestB 0617, 1310 log, TEST R2, _later)
+16:28:40 step 6 EXIT 0 copied REG3 provenance shape, mask-in-TLDR-commit
+16:29:10 step 7 RUN media.image_gen prompt verbatim lines2+ plus flat-comic style line 1920x1080 attempt1
+16:29:40 step 7 EXIT 0 webp e665855f viewed glossy 3D cinematic HUD, rejected on look
+16:29:41 step 7 DECIDE one retry with negative glossy/HUD line per type step2, recorded in provenance
+16:30:00 step 8 RUN media.image_gen attempt2 with negative line
+16:30:30 step 8 EXIT 0 webp ea6188a8 viewed flat ink comic tokens left card stack right no lettering
+16:30:53 step 9 RUN PIL convert webp to P4-plate.png, blank P4-mask.png, cp plate to P4.png, sha256sum
+16:30:53 step 9 EXIT 0 1920x1080 plate sha 0d7342e2119e
+16:31:27 step 10 RUN write P4.provenance.txt + submit.md
+16:31:27 step 10 EXIT 0 provenance full shas counted mirror lines
+16:31:33 step 11 RUN 5 deliverable checks verbatim from instance front matter
+16:31:42 step 11 EXIT 0 checks 5/5 seam 0.325 inset 0.481
+16:31:53 step 12 RUN grep PIPELINE generated/queued production (lens production)
+16:31:53 step 12 EXIT 0 PIPELINE 20:28:06Z queued production 0 claimable 15 test
+16:32:26 step 13 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U11S2P4-ravi-REG5 --output .../P4.png
+16:32:29 step 13 EXIT 0 SUBMITTED own 4.7 ENG-seal-16322734 queued 5 files no mask
+16:32:58 step 14 RUN asks.py add WORKER C314 negative style line
+16:32:58 step 14 EXIT 0 A-451

@@ -456,3 +456,21 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "delete anything that is garbage stop fixing them. If you change something delete all the garbage and start over" 14:52 (r-1956); "Tell Noema that all these fucking jobs were garbage delete them and start from scratch giving this new condition" 14:52 (r-1957); "if someone gives you 40 files with the same mistake you delete all of them, say all of these are garbage and go fix them based on this condition" 14:52 (r-1958)
   - where: mint/engine gates; job_instances deletion + remint batches both sides; maker note
   - prove: `flawed open batch deleted in fresh git both sides with condition gate landed planted-tested, remints from scratch CLAIMABLE; no hand-repaired flawed batch`
+
+## CAPACITY / BOTTLENECKS / MULTITASKING (15:48-16:34)
+- **R-98** Capacity pushing all lanes: identify every backlog and fix problems at full capacity; state honestly whether at 80%
+  - Hadi: "Are you working at capacity pushing all the lanes? Identifying all the backlog, fixing the problems at all capacity?" 15:48 (r-1973); "What are you doing to fix the problems Are you at 80% capacity?" 16:06 (r-1978)
+  - where: lane wakeups; backlog census; dashboard active line
+  - prove: `every backlog row has owner+blocker and is being worked in parallel; measured active share vs 80% from run logs`
+- **R-99** Bottleneck briefing: name the bottlenecks, the issues, what is objectively incorrect, and how to do it differently
+  - Hadi: "What are the bottlenecks? ... what issues do you have and what issues are you solving what is objectively incorrect in what you're doing. and how to do it differently." 16:26 (r-1986)
+  - where: sprint/dashboard strategy; bottleneck list
+  - prove: `standing bottleneck list recomputed from fresh git each wake, each with owner, fix in flight, and the objectively-wrong behaviour it replaces`
+- **R-100** Multitasking, never change strategy: minting/approving never stop while pickup, review and stars run in parallel; many workers at once; explain exactly what Hadi asked
+  - Hadi: "why the fuck are you changing strategy what have I asked you do? Explain to me exactly what am I asking you to do and you have to run how many workers are you running at the same time. Can you do multitasking?" 16:31 (r-1987)
+  - where: main allocation; parallel workers per bottleneck; mint/approve batches
+  - prove: `mint+approve+pickup+review+star streams all moving in the same window in fresh git; no stream paused to work another; worker count stated`
+- **R-101** Wakeup jobs through the multitasking lens: every wakeup/pickup job instruction updated so each produces its own content across all production lanes/streams at once
+  - Hadi: "Do you adjust your TLDR jobs and pickup jobs ... wake up jobs so that such as the dashboard or sprint report ... are producing content in their own respect but at all lanes of the production ... update their instruction from the lens of multitasking" 16:34 (r-1988)
+  - where: all wakeup cron bodies (sprint, dashboard, liaison, manifesto, deviation, spec-gap, minute, lane wakeups)
+  - prove: `every wakeup cron body carries the multitasking block naming all streams; each report shows one number per stream and acts on stalled streams that turn`

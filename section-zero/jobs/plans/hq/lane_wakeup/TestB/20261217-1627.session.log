@@ -1,0 +1,24 @@
+session_id: TestB-1627-worker-a1b2c3d4
+16:27:24 step 1 RUN git fetch repo muse/sz-jobs
+16:27:25 step 1 EXIT 0 fetch done
+16:27:25 step 2 RUN read previous wakeup+resp 1618
+16:27:25 step 2 EXIT 0 previous pair present
+16:27:25 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+16:27:49 step 3 EXIT 0 asks seen/open done lens=growth
+16:27:49 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1627 --side ravi --claim
+16:28:09 step 4 EXIT 0 CLAIMED PDF-FRESH-CHECK-U6-ravi-R20
+16:28:09 step 5 RUN read instructions file + instance front matter
+16:29:04 step 5 EXIT 0 instructions+instance read claimed_by TestB-1627
+16:29:04 step 6 RUN sha256 sources + blind check + render pdf + read transcript/segments/panel_map/record/history
+16:32:04 step 6 EXIT 1 blind exit1 chain_makers omits Execute-0335 Production-1156 TestB-0044 + source raise10 leak; shas 6/6 match; rendered 4 pages viewed
+16:32:04 DECIDE mint fault never hand-edit instance; still judge panels/standards for evidence, seal BLOCKED checks 3/4
+16:32:04 step 7 RUN write fresh_check fresh_status submit.md
+16:32:38 step 7 EXIT 0 report status submit written done 0.414
+16:32:38 step 8 RUN deliverable checks report status note blind
+16:33:11 step 8 EXIT 0 report PASS status PASS note PASS after SUBMITTED token; blind exit1 mint fault; checks 3/4
+16:33:11 step 9 RUN asks.py add mint fault chain_makers+raise10 source leak
+16:33:22 step 9 EXIT 0 ask A-452 registered
+16:33:22 step 10 RUN python3 plans/core/jobs/jobs.py state PDF-FRESH-CHECK-U6-ravi-R20 BLOCKED --note blind mint fault
+16:33:52 step 10 EXIT 0 BLOCKED ENG-state-16332336 queued
+16:33:52 step 11 RUN write TLDR + jobcommit TLDR-B1627
+16:34:17 step 11 EXIT 0 TLDR written jobcommit queued TLDR-B1627

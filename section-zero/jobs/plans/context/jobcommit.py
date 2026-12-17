@@ -1214,11 +1214,13 @@ ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^plan/glossary\.json$'),  # 1644 SPEC-1640a refused: glossary refresh (json+md+spec) is paperwork, rowless
               re.compile(r'^plan/deviation_queue\.json$'),  # A-13 DEV-1811c refused: deviation re-rank queue (deviation job is the only writer), exact path rowless
               re.compile(r'^plan/calibration/C173/verdict-[A-Z0-9-]+\.json$'),  # W3 C173: cal_verdict.py is the only writer of verdict records; score --write refused rowless 'no job file' 2026-12-17, exact path class rowless
+              re.compile(r'^plan/calibration/C173/fills_(?:ravi|noema)/[A-Za-z0-9_.-]+\.json$'),  # W9 C173: CAL mint fills are calibration paperwork beside the verdict records; CAL2 fills refused rowless 'no job file' 2026-12-17, exact path class rowless
               re.compile(r'^job_instances/[^/]+\.md$'),
               re.compile(r'^job_instances/(?!\.\./)[^/]+/(?!instance\.md$)[A-Za-z0-9_./-]+$'),  # 2350 F2: instance deliverable rowless (0100 F3: .txt briefs); A-237: ENGPIN seal_manifest queues instance + every owned output (render .png, .pdf, .files/ sidecars) under ENG-seal-<ts>, so any ext under job_instances/<iid>/ or <iid>.files/ is rowless -- json|md|txt only refused the 0241 LEGIBILITY seal 'no job file ENG-seal-02492159' and restored CLAIMED. Binary still gated by BINARY-ROUTE to this tree.
               re.compile(r'^hq/inbox_ravi/[A-Za-z0-9_.-]+-submit\.md$'),  # 2350 F2: submit note rowless
               re.compile(r'^hq/_workclaims/[a-z0-9][a-z0-9-]*\.lock$'),  # MAIN-1905r: rule 16 demands the work-claim lock in the same commit set, yet the lock itself was refused rowless (lane_wake edit unpushable)
               re.compile(r'^context/assets/registry(-test-(ravi|noema))?\.json$'),  # MAIN-1743a: asset registry + per-side test copies (r-1230/n-2251) are job-system state; seed/entry commits refused rowless without this
+              re.compile(r'^context/pusher_supervise\.sh$'),  # A-446: pusher supervisor/watchdog script, same shared-script class as *.py; watchdog fix refused rowless 'no job file' 2026-12-17, exact path rowless
               re.compile(r'^(?!jobs/|job_instances/|context/B\d)[A-Za-z0-9_./-]+\.py$'))
 
 
@@ -1326,6 +1328,11 @@ def test_rowless():
         and not rowless_ok(['job_instances/../hq/render-1.png']))
     case('RAVI_MISTAKES rowless, other hq md + lookalike refused', rowless_ok(['hq/RAVI_MISTAKES.md'])
          and not rowless_ok(['hq/RAVI_MISTAKES.md.bak']) and not rowless_ok(['hq/OTHER_MISTAKES.md']))
+    case('pusher_supervise.sh exact allowed, look-alikes refused (A-446)', rowless_ok(
+        ['context/pusher_supervise.sh'])
+        and not rowless_ok(['context/pusher_supervise.sh.bak'])
+        and not rowless_ok(['context/x/pusher_supervise.sh'])
+        and not rowless_ok(['context/other.sh']))
     case('hq other refused', not rowless_ok(['hq/NUMBERS.json']))
     case('HQ.json append log rowless, lookalikes refused (HQ-CORRUPT-0416)',
          rowless_ok(['hq/HQ.json', 'context/hq_append.py', 'context/jobcommit.py'])

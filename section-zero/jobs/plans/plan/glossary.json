@@ -1915,8 +1915,8 @@
    "definition": "Every round takes a new real input, never the same unit twice in a row.",
    "source": "Hadi 2026-12-15 23:28",
    "where": "sprint mints",
-   "status": "IMPLEMENTED",
-   "evidence": "round6 19:05 fresh git f50276fe4: mint input_sha gate core/jobs/jobs.py landed a2088226e, selftest PASS 197/197; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged; rechecked 2026-12-17 14:36 fresh git 3b5690b68 + glossary_link no failures since 18:36Z + mintapprove batches R65-R99 landing, PIPELINE.md in git stale 17:42Z, status holds; rechecked 2026-12-17 15:36 fresh git 2b9f449e1 PIPELINE 20:28Z stars 38/505 claimable 15 (ravi 6/noema 9), glossary_link 1 BLOCKED seg-context, status holds",
+   "status": "PARTIAL",
+   "evidence": "regressed 2026-12-17 16:40 glossary_link since 15:44: PDF-LEGIBILITY-U12-noema-R16 KILLED 20:50:37Z banned-font input PDF-ASSEMBLE-U12-noema-R1 claimed past kill_at no seal; fresh git 256ecb783; no later pass supersedes",
    "aliases": "",
    "id": "C143",
    "spec_rules": [
@@ -1926,7 +1926,7 @@
    "spec_prove": {
     "R-08": "consecutive rounds' input_sha differ"
    },
-   "last_checked": "2026-12-17T15:43",
+   "last_checked": "2026-12-17T16:39",
    "last_checked_by": "ravi r-1293"
   },
   {
@@ -3219,12 +3219,13 @@
    "source": "2026-12-14",
    "where": "hq/BOTTLENECKS.md, bottleneck_audit.py",
    "status": "PARTIAL",
-   "evidence": "in git; not run in current sprint; rechecked 2026-12-16 22:38 fresh git 14e4b48eb + glossary_link no failures since 21:38 + newest commits sampled (review_deadline, WAKEUP dual-accept), status unchanged; rechecked 2026-12-17 06:36 fresh git b4d794cf7, paths present in fresh tree, status holds; rechecked 2026-12-17 13:36 fresh git 3010cc5e0 + glossary_link no failures since 17:37Z + PIPELINE 17:42Z sampled (claimable ravi 0/0 noema 2/2, review overdue 1), status holds; rechecked 2026-12-17 14:36 fresh git 3b5690b68 + glossary_link no failures since 18:36Z + mintapprove batches R65-R99 landing, PIPELINE.md in git stale 17:42Z, status holds; rechecked 2026-12-17 15:36 fresh git 2b9f449e1 PIPELINE 20:28Z stars 38/505 claimable 15 (ravi 6/noema 9), glossary_link 1 BLOCKED seg-context, status holds",
+   "evidence": "Hadi 16:26 r-1986 bottleneck briefing (R-99); fresh git 256ecb783 PIPELINE funnel claimable 15 picked 3 stars 38/505, no standing bottleneck list with owners sampled; stays PARTIAL",
    "aliases": "",
    "id": "C229",
-   "last_checked": "2026-12-17T15:43",
+   "last_checked": "2026-12-17T16:40",
    "spec_rules": [
-    "R-70"
+    "R-70",
+    "R-99"
    ]
   },
   {
@@ -3290,12 +3291,13 @@
    "source": "Hadi 2026-12-15",
    "where": "ACTIVE.jsonl, active_series.py",
    "status": "PARTIAL",
-   "evidence": "Hadi 14:42 r-1949/r-1950 effective work both leads (R-95 to C233); PIPELINE 20:28Z claimable-ahead all lanes >0 but review overdue 1, 80% active not measured; stays PARTIAL",
+   "evidence": "Hadi 15:48 r-1973 + 16:06 r-1978 capacity/backlog/80% (R-98); fresh git 256ecb783 PIPELINE 20:28Z claimable 15, claimed 3, review overdue 1; 80% active not measured; stays PARTIAL",
    "aliases": "",
    "id": "C234",
-   "last_checked": "2026-12-17T15:43",
+   "last_checked": "2026-12-17T16:40",
    "spec_rules": [
-    "R-94"
+    "R-94",
+    "R-98"
    ]
   },
   {
@@ -6202,6 +6204,38 @@
     "R-97"
    ],
    "last_checked": "2026-12-17T15:36"
+  },
+  {
+   "term": "Multitasking: all streams at once, strategy unchanged",
+   "level": "SYSTEM",
+   "group": "supervision",
+   "definition": "Minting and approving never stop while pickup, running, side-chat review, cross-review and stars proceed in parallel, with many workers at once. Working one bottleneck never pauses another stream or changes Hadi's strategy.",
+   "source": "Hadi 2026-12-17 16:31 (r-1987): \"why the fuck are you changing strategy what have I asked you do? ... how many workers are you running at the same time. Can you do multitasking?\"",
+   "where": "main allocation; parallel workers per bottleneck; mint/approve batches; lane wakeups",
+   "status": "PARTIAL",
+   "evidence": "2026-12-17 16:40 fresh git 256ecb783: mint freeze 16:28 contradicted R-93 and was cancelled 16:32; PIPELINE 20:28Z claimable 15 picked 3 stars 38/505, running still thin vs ready; parallel-stream proof not sustained; PARTIAL",
+   "aliases": "",
+   "id": "C442",
+   "spec_rules": [
+    "R-100"
+   ],
+   "last_checked": "2026-12-17T16:40"
+  },
+  {
+   "term": "Wakeup jobs through the multitasking lens",
+   "level": "SYSTEM",
+   "group": "supervision",
+   "definition": "Every wakeup and pickup job instruction is updated so each run produces its own content while looking at all production lanes/streams at once: mint, approve, pickup/running, side-chat review, cross-review, stars, landing.",
+   "source": "Hadi 2026-12-17 16:34 (r-1988): \"adjust your TLDR jobs and pickup jobs ... wake up jobs ... producing content in their own respect but at all lanes of the production ... update their instruction from the lens of multitasking\"",
+   "where": "all wakeup cron bodies under goals/.../crons/",
+   "status": "PARTIAL",
+   "evidence": "2026-12-17 16:40: multitask block present in only 4 cron bodies (sz-noema-minute, sz-deviation-top10, sz-gaps-lane, sz-spec-gap-audit); sprint/dashboard/liaison/manifesto/lane wakeups not yet updated; PARTIAL",
+   "aliases": "",
+   "id": "C443",
+   "spec_rules": [
+    "R-101"
+   ],
+   "last_checked": "2026-12-17T16:40"
   }
  ],
  "flows": [

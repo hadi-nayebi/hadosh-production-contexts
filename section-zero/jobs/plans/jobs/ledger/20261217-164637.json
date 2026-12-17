@@ -1,0 +1,178 @@
+[
+ {
+  "job_id": "BACKLOG-W2-1605",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ESCALATED exits: rehold to HELD (exact held_on, chain_strikes reset) + kill to INVALIDATED with reason; jobs.py OK_NEXT + batch_gate LC_EDGES mirror; planted tests both ways, jobs selftest 473/473, batch_gate 177/177",
+  "enqueued_at": 1797541769.3615882
+ },
+ {
+  "job_id": "TLDR-1620b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1620 resp + FRESH U9 R13 DONE fallback",
+  "enqueued_at": 1797542748.6503837
+ },
+ {
+  "job_id": "TLDR-1626b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1626-resp.session.log",
+   "job_types/_later/PDF-SEGMENT.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1626 resp + SEGMENT U10 REG9 IN_REVIEW",
+  "enqueued_at": 1797543096.0456765
+ },
+ {
+  "job_id": "TLDR-P1627",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-1627.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U11S2P4-ravi-REG5/P4-mask.png"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1627 PDF-PANEL-IMAGE-U11S2P4-ravi-REG5 plate sealed",
+  "enqueued_at": 1797543222.5555353
+ },
+ {
+  "job_id": "CLAIM-Context-W101634",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R8.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-RESPOND-ravi-R8 by Context-W101634 before work",
+  "enqueued_at": 1797543246.9364595
+ },
+ {
+  "job_id": "TLDR-B1627",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1627.session.log",
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R20.files/submit.md",
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R20/fresh_check_defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a.md",
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R20/fresh_status_defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a.json"
+  ],
+  "deletes": [],
+  "lines_added": 132,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1627 PDF-FRESH-CHECK-U6-ravi-R20 BLOCKED blind mint fault done 0.414",
+  "enqueued_at": 1797543257.6428468
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261217-1543",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/72995.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-17 17:10 EST",
+  "enqueued_at": 1797543652.064469
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1343-N2573-N2584",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/72854.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 17:10 EST (62028)",
+  "enqueued_at": 1797543656.5486236
+ },
+ {
+  "job_id": "SYNC-MERGE-1646",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/72948.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-1646",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "hq/inbox_ravi/r-1991.md",
+   "hq/lane_wakeup/Context/20261217-1631.md",
+   "hq/lane_wakeup/Production/20261217-1635-resp.md",
+   "hq/lane_wakeup/Production/20261217-1635.md",
+   "hq/lane_wakeup/TestB/20261217-1635.md",
+   "hq/team_ravi/production-20261217-1643__production__1643.md",
+   "plan/GLOSSARY.md",
+   "plan/WORKFLOW_SPEC.md",
+   "plan/calibration/C173/SCORE-C173-ravi-w9.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 340,
+  "lines_removed": 17,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 11 drifted text files"
+ }
+]
