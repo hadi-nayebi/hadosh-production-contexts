@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R3
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R3 OPS-LANE-WAKEUP v15 (accept_output false; W3 reservoir remint at v15 — v14 R1/R2 ran before the v15 bump, so both sides need v15 rounds): next real wake of Execute runs as this
   test instance; report judged against git. Ready when the Execute wakeup cron fires.'
@@ -114,8 +114,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-0454
+claimed_at: '2026-12-17T09:58:19+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -139,17 +139,23 @@ critique:
   by: W3
   at: '2026-12-17T07:51:52+00:00'
   verdict: clean
-  note: 'W3 pass 1: mint_critique audit C1-C11 clean; v15 type pinned (v14 R1/R2 predate bump); lane named in fill is a live lane of that side (Production/Context ravi, Execute/Forward noema), report_file path matches lane dir, distinct segment wake-pair-3/4, accept_output false, no held_on, no depends (input = the lane''s next real wake)'
+  note: 'W3 pass 1: mint_critique audit C1-C11 clean; v15 type pinned (v14 R1/R2 predate bump); lane named in fill is a live lane of that side (Production/Context ravi, Execute/Forward noema), report_file
+    path matches lane dir, distinct segment wake-pair-3/4, accept_output false, no held_on, no depends (input = the lane''s next real wake)'
   side: ravi
 - pass: 2
   by: noema-queueR389
   at: '2026-12-17T09:53:08+00:00'
   verdict: clean
-  note: 'queueR389 pass2 clean: 4/4 source pins match fresh tree, embedded version 15 = type_version 15 = current type v15, pair ravi-R3 same input_sha b9e91422, lane Execute live in lanes.noema.yaml, report_file matches lane dir, accept_output false, held_on empty, objective R3/v15 aligned'
+  note: 'queueR389 pass2 clean: 4/4 source pins match fresh tree, embedded version 15 = type_version 15 = current type v15, pair ravi-R3 same input_sha b9e91422, lane Execute live in lanes.noema.yaml, report_file
+    matches lane dir, accept_output false, held_on empty, objective R3/v15 aligned'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-17T07:38:49+00:00 PLANNED->PENDING minted
+- 2026-12-17T09:58:18+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T09:58:19+00:00 CLAIMABLE->CLAIMED by Forward-0454
+kill_at: '2026-12-17T10:18:19+00:00'
+claimed_head: 2355deb60eb803a352c170eb7f318f1e1aaefcc7
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions
