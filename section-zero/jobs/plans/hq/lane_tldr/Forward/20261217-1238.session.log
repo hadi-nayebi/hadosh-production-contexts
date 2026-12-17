@@ -1,0 +1,8 @@
+session_id: fwd1238-bb3928a14bff8662
+RUN sync.py head 073c04886cf6456f25b76a5fb91654ff4a1a97dc exit 0 diff-first 24 changed sync-set blobs vs 1227 tree fetched under fetch_gate (<50) all 200 blob-sha verified, critical files sha_match True incl OPS-LANE-TLDR v12, OPS-LANE-RESPOND v15, lanes.noema.yaml Forward builder max_claimed 1; unclosed 0418/0421/0424-xreview-noema only (1221+1227 resp landed)
+RUN stale top-level instance check: 1 stale (PDF-FINAL100-U6-ravi-R5) fetched 200 sha-verified exit 0; missing top-level instance md = 0, stale after fetch = 0; older subfile/inbox blobs unfetched named, not picker-critical
+DECIDE resp-debt escalation-only v12: unclosed pairs do not block pick
+RUN lane_wake.py --lane Forward --worker Forward-1238 --side noema --claim SZ_HEAD_SHA=073c0488 exit 4 NONE claimable: SKIPPED legibility ravi-R13 side ravi, CLAIM REFUSED legibility noema-R13 held Execute-1221 11m ago ledger-only, instance at head still CLAIMABLE claimed_by empty; U10-R15 pair PENDING ignored
+DECIDE picked none; no claim, no mint, no stamp by worker; Execute claim-commit overdue in git is a finding for leads via responding agent
+SKIP side:ravi build work; lane never mints
+RUN OPS-LANE-TLDR v12 deliverable check1 on 20261217-1238.md (see check.log)
