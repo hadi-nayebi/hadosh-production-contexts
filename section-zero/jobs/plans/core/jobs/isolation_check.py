@@ -30,7 +30,7 @@ Usage:
 Exit 0 = isolated, 1 = change outside allowlist (paths on stderr),
 2 = usage / unreadable / duplicate-id input.
 """
-import json, re, sys
+import json, math, os, re, sys
 
 ID_KEYS = ("id", "scene_id", "beat_id", "panel_id")
 
@@ -41,22 +41,45 @@ def _id_of(obj):
                 return obj[k]
     return None
 
+_AMBIG = set(".[]#*")
+def _put(out, path, value):
+    if path in out:
+        raise ValueError(f"ambiguous address {path!r}: two values flatten to one path")
+    out[path] = value
+
+def _finite(node, path):
+    if isinstance(node, float) and not math.isfinite(node):
+        raise ValueError(f"non-finite number at {path or '/'}: {node!r}")
+    if isinstance(node, dict):
+        for v in node.values(): _finite(v, path)
+    elif isinstance(node, list):
+        for v in node: _finite(v, path)
+
 def flatten(node, path, out):
-    """path -> leaf value. Id-lists become key[ID] subtrees + key#order."""
+    """path -> leaf value. Id-lists become key[ID] subtrees + key#order.
+    Keys/ids carrying address punctuation (.[]#*) refuse: their flattened
+    path collides with a nested address, so a change there could vanish
+    behind a sibling (planted: {"a":{"b":1},"a.b":9} hid a.b 1->2)."""
     if isinstance(node, dict):
         if not node:
-            out[path] = {}
+            _put(out, path, {})
         for k in sorted(node):
+            if not k or _AMBIG & set(k):
+                raise ValueError(f"ambiguous key {k!r} at {path or '/'}: address punctuation in key")
             flatten(node[k], f"{path}.{k}" if path else k, out)
     elif isinstance(node, list) and node and all(_id_of(x) for x in node):
         ids = [_id_of(x) for x in node]
         if len(set(ids)) != len(ids):
             raise ValueError(f"duplicate ids at {path or '/'}: {ids}")
-        out[f"{path}#order"] = ids
+        for i in ids:
+            if _AMBIG & set(i):
+                raise ValueError(f"ambiguous id {i!r} at {path or '/'}: address punctuation in id")
+        _put(out, f"{path}#order", ids)
         for x in node:
             flatten(x, f"{path}[{_id_of(x)}]", out)
     else:
-        out[path] = node
+        _finite(node, path)
+        _put(out, path, node)
     return out
 
 def _rx(pattern):
@@ -77,8 +100,13 @@ def check(before, after, allow, deps, require_change=False):
     errs = []
     if not allow:
         return ["no --allow given: isolation unproven"], []
+    for p in allow:
+        if not isinstance(p, str) or not p.strip() or p != p.strip():
+            errs.append(f"--allow {p!r} is not a readable path")
     for path, rule in deps:
-        if not rule:
+        if not isinstance(path, str) or not path.strip() or path != path.strip():
+            errs.append(f"--dep {path!r} is not a readable path")
+        if not isinstance(rule, str) or not rule.strip():
             errs.append(f"--dep {path} has no named calculation rule")
     if errs:
         return errs, []
@@ -94,6 +122,19 @@ def check(before, after, allow, deps, require_change=False):
         errs.append("no change at all (--require-change): job did nothing")
     return errs, changed
 
+def _load(path):
+    def pairs(items):
+        obj = {}
+        for k, v in items:
+            if k in obj:
+                raise ValueError(f"duplicate JSON key {k!r}")
+            obj[k] = v
+        return obj
+    def const(c):
+        raise ValueError(f"non-finite JSON constant {c}")
+    with open(path) as f:
+        return json.load(f, object_pairs_hook=pairs, parse_constant=const)
+
 def main(argv):
     if argv == ["--selftest"]:
         return selftest()
@@ -107,6 +148,8 @@ def main(argv):
             path, _, rule = argv[i + 1].partition("=")
             deps.append((path, rule)); i += 2
         elif a == "--require-change":
+            if require:
+                print("usage: duplicate --require-change", file=sys.stderr); return 2
             require = True; i += 1
         elif a.startswith("--"):
             print(f"usage: unknown arg {a}", file=sys.stderr); return 2
@@ -114,8 +157,10 @@ def main(argv):
             files.append(a); i += 1
     if len(files) != 2 or not allow:
         print(__doc__.split("Usage:")[1].strip(), file=sys.stderr); return 2
+    if os.path.realpath(files[0]) == os.path.realpath(files[1]):
+        print("isolation_check: BEFORE and AFTER are the same file: isolation unproven", file=sys.stderr); return 2
     try:
-        before = json.load(open(files[0])); after = json.load(open(files[1]))
+        before = _load(files[0]); after = _load(files[1])
     except (OSError, ValueError) as e:
         print(f"isolation_check: unreadable input: {e}", file=sys.stderr); return 2
     errs, changed = check(before, after, allow, deps, require)
@@ -180,6 +225,35 @@ def selftest():
     errs, _ = check(_unit(), _unit(), ["scenes[S1].panel"], [], require_change=True)
     ok = bool(errs); cases.append(ok)
     print(f"{'PASS' if ok else 'FAIL'} no-op with --require-change refuses")
+    # objquest142 plants: ambiguous addresses hid outside changes
+    def raw(name, before, after, allow, deps):
+        errs, _ = check(before, after, allow, deps)
+        ok = bool(errs); cases.append(ok)
+        print(f"{'PASS' if ok else 'FAIL'} {name}" + (f" [{'; '.join(errs)}]" if errs else ""))
+    raw("dotted-key collision refuses",
+        {"a": {"b": 1}, "a.b": 9, "scenes": [{"id": "S1", "panel": ""}]},
+        {"a": {"b": 2}, "a.b": 9, "scenes": [{"id": "S1", "panel": "P"}]},
+        ["scenes[S1].panel"], [])
+    raw("bracket-key collision refuses",
+        {"beats": [{"id": "B1", "text": "one"}], "beats[B1].text": "x"},
+        {"beats": [{"id": "B1", "text": "REWRITTEN"}], "beats[B1].text": "x"},
+        ["beats[B1].text"], [])
+    raw("dotted id refuses",
+        {"beats": [{"id": "B.1", "text": "one"}]},
+        {"beats": [{"id": "B.1", "text": "two"}]}, ["beats[B.1].text"], [])
+    raw("NaN leaf refuses", {"x": float("nan")}, {"x": float("nan")}, ["x"], [])
+    raw("blank dep rule refuses", {"x": 1}, {"x": 2}, ["y"], [("x", " ")])
+    raw("empty dep path refuses", {"": 1}, {"": 2}, ["y"], [("", "rule")])
+    raw("blank allow entry refuses", {"x": 1}, {"x": 2}, [" "], [])
+    import tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        f.write('{"x": 1, "x": 2}'); dup_path = f.name
+    try:
+        _load(dup_path); ok = False
+    except ValueError:
+        ok = True
+    cases.append(ok)
+    print(f"{'PASS' if ok else 'FAIL'} duplicate JSON key refuses")
     print(f"selftest {sum(cases)}/{len(cases)}")
     return 0 if all(cases) else 1
 
