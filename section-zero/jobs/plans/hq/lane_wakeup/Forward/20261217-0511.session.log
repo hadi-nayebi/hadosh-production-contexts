@@ -1,0 +1,14 @@
+session_id: fwd0511-875af4a6a7d84caea3df3447f8f41b83
+RUN sync head/tree via gh_push.call API exit 0 head 35d7d37f0dac5eb548cc52982b985d8dc96190c3 blobs 37087 truncated false
+RUN diff vs 0503 tree exit 0 changed 80 targeted fetch 19 under fetch_gate (<50)
+RUN read fresh OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN resp-debt recompute exit 0 lane_wakeup TEST-R2, lane_tldr 3 xreview; 0503 resp landed
+RUN SZ_HEAD_SHA=35d7d37f0dac lane_wake.py --lane Forward --worker Forward-0511 --side noema --claim exit 5 FINISH OWN FIRST PDF-LEGIBILITY-U2-noema-CAL8 (stale unlanded local claim) + review-deadline escalations queued RD-Forward-10130449
+RUN local-vs-tree instance audit exit 0 12 mismatches, 6 stale restored from head blobs (LEGIBILITY CLAIMED->CLAIMABLE etc), 6 picker-queued left
+RUN resync exit 0 head 4b988df9381b8de49f2c3d9fd89214213d14ff92 targeted fetch 1
+RUN SZ_HEAD_SHA=4b988df9381b lane_wake.py --lane Forward --worker Forward-0511 --side noema --claim exit 0 REVIEW PDF-ASSEMBLE-U13-ravi-REG5 fallback
+RUN fetch 4 review deliverables exit 0 pdf sha256 6707cab0a8d9c80d matches record
+RUN pdf_checks.py scene-lines vs segments.json exit 0 PASS; font_pin_check --glyphs --overlay-ok exit 0; pdfinfo 6 pages; pdffonts PatrickHand only emb/sub/uni yes; panel_map 17; partner cmp pdf+panel_map identical exit 0
+DECIDE review evidence YES, worker does not stamp, responder stamps fallback
+DECIDE report in lane_wakeup/Forward per fresh v15, resp debt escalation-only
+SKIP minting, claiming, stamping, side:ravi build pick, team/HQ/inbox/dashboard, voice note, self-review
