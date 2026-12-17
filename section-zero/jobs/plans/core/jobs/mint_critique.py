@@ -768,6 +768,18 @@ def audit(iid, fm, cache, tv):
                          "review", "ops"):
             f.append(("C27", f"info_flow {fm.get('info_flow')!r} is not a named production stage",
                       "stamp info_flow to one TEMPLATE stage, both copies"))
+    # C28 reviewer is the non-maker (queueR416): TEMPLATE reviewer is
+    # non-maker, never the maker, and review is by a non-maker sampling
+    # claims -- but audit never read reviewer, so an open test round with
+    # reviewer missing, "maker", or "self" audited [] clean on pristine
+    # code, all three shapes planted [c28-reviewer-blind]. A round whose
+    # reviewer names the maker can seal on its own word, exactly what
+    # cross-review exists to prevent. Sampled live PDF-FRESH-CHECK
+    # carries reviewer non-maker. Production exempt like C14/C16-C27.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        if str(fm.get("reviewer") or "").strip().lower() != "non-maker":
+            f.append(("C28", f"reviewer {fm.get('reviewer')!r} is not non-maker (review is never the maker)",
+                      "stamp reviewer non-maker, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1267,6 +1279,24 @@ def selftest():
         _c27({"compartment": "unit", "info_flow": "pdf-to-live"}))
     chk("C27 production missing layer clean",
         not _c27({"run_kind": "production"}))
+    # C28 plants: reviewer is the non-maker, never the maker (queueR416)
+    def _c28(mut):
+        return any(c == "C28" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        **mut),
+                   {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C28 non-maker reviewer clean", not _c28({"reviewer": "non-maker"}))
+    chk("C28 missing reviewer flagged", _c28({}))
+    chk("C28 maker reviewer flagged", _c28({"reviewer": "maker"}))
+    chk("C28 self reviewer flagged", _c28({"reviewer": "self"}))
+    chk("C28 production missing reviewer clean",
+        not _c28({"run_kind": "production"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
