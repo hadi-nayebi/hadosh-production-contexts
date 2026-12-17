@@ -603,3 +603,11 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T03:29:58Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T03:29:58Z"}
 {"ev": "add", "id": "A-100", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Picker deliverables list names P2-plate.png twice (image + composition kinds share path), review check count ambiguous", "evidence": "Context 2229 lane_wake REVIEW PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 deliverables list repeats plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1/P2-plate.png; same at 2225 P4", "concept": "C188", "ts": "2026-12-17T03:30:59Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T03:32:10Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T03:32:10Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T03:32:30Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T03:32:30Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T03:33:01Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T03:33:01Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T03:34:07Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "truth", "ts": "2026-12-17T03:34:07Z"}

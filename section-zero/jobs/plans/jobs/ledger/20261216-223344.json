@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-2229",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2229-resp.md",
+   "hq/lane_tldr/Context/20261216-2229-resp.session.log",
+   "hq/lane_tldr/Context/20261216-2229.md",
+   "hq/lane_tldr/Context/20261216-2229.session.log",
+   "hq/lane_tldr/TestB/20261216-2228-resp.md",
+   "hq/lane_tldr/TestB/20261216-2228-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 93,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 2228 accept",
+   "catalog/done: Context 2229 review PDF-PANEL-IMAGE-u4p2-P2-ravi-R1"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2229",
+  "enqueued_at": 1797478281.651416
+ },
+ {
+  "job_id": "TLDR-2229b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2229 side-review stamp PDF-PANEL-IMAGE-u4p2-P2-ravi-R1",
+  "enqueued_at": 1797478343.1056607
+ },
+ {
+  "job_id": "SYNC-MERGE-2233",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2233",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1383.md",
+   "hq/team_ravi/testb-20261216-2231__testb__2231.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
