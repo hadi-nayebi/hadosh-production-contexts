@@ -136,6 +136,12 @@ critique:
   verdict: flagged
   note: 'audit exit0 but C13/C17: ravi copy shares target/may_create with paired noema-R3-R (DONE) and target_files names foreign instance OPS-LANE-WAKEUP-noema-R3 + Execute TEST report, lead noema lane Execute on side ravi copy; run would seal against another copy, cannot teach v15 ravi-side wake; needs lead remint with own targets/report or invalidate, never claim as-is'
   side: noema
+- pass: 2
+  by: Learning
+  at: '2026-12-17T16:09:52+00:00'
+  verdict: flagged
+  note: 'Learning 1107 pass2: mint_critique audit exit 0 flags C13 paired copy OPS-LANE-WAKEUP-noema-R3-R shares target/may_create outputs and C17 target_files names foreign instance OPS-LANE-WAKEUP-noema-R3; read instance: side ravi but target_files/report_file/deliverables all point at noema R3 Execute report, so ravi run would seal against other copy and collide with paired copy. Objective otherwise runnable v15 test round. Fix owed by mint owner: remint ravi copy with own instance/report paths (clone_mint deliverable-check flaw family), never hand-edit. Gate-or-park: mint_critique C13/C17 must refuse at mint, not only audit.'
+  side: noema
 minted_by: ravi
 history:
 - 2026-12-17T15:06:31+00:00 PLANNED->PENDING minted

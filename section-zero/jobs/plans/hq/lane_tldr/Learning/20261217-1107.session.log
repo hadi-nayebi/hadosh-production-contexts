@@ -1,0 +1,11 @@
+session_id: learning-1107-worker-46e77b9c
+RUN sync.py diff-first fetch_gate<50 exit 0 — head 46e77b9c7b92cc9006ede4c56c286ff590c2883b, fetch 46 deferred 1609, named sync-set sha-ok, learning_tldr 272/272, job_instances_top 744/744, core_jobs 76/76
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v15 + lanes.noema.yaml + 1057 TLDR/resp exit 0 — Learning=condenser, resp debt closed
+RUN lane_wake.py --lane Learning --worker Learning-1107 --side noema --claim (SZ_HEAD_SHA=46e77b9c) exit 5 — no condenser claimable, CRITIQUE pass 2 OPS-LANE-WAKEUP-ravi-R3-R, 31 rounds owe critique
+RUN mint_critique.py audit --ids OPS-LANE-WAKEUP-ravi-R3-R exit 0 — C13 paired copy shares outputs, C17 foreign instance target
+RUN read instance + paired copy targets exit 0 — side ravi targets noema R3 Execute report; pass1 Forward flagged identical
+RUN jobs.py critique OPS-LANE-WAKEUP-ravi-R3-R --pass 2 --by Learning --side noema --verdict flagged exit 0 — recorded, ENG-critique-16095375 queued
+DECIDE flagged not fixed: fix is lead remint/invalidate + mint-time C13/C17 gate, worker never hand-edits instance
+DECIDE recurrence named: identical pass1/pass2 flags, flag-without-closure mechanism
+DECIDE STANDARD TLDR queued TLDR-1107, instance critique included in same commit so flag lands
+SKIP audio/team/HQ/inbox (worker layer only)
