@@ -173,6 +173,8 @@ history:
 - 2026-12-17T22:49:04+00:00 CLAIMABLE->CLAIMED by TestB-1747
 - 2026-12-17T22:55:45+00:00 CLAIMED->RUNNING
 - 2026-12-17T22:55:45+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R101/fresh_check_a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd.md
+- '2026-12-17T23:27:33+00:00 SUBMITTED->SUBMITTED review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T22:55:45+00:00, age 32m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 killed_count: 1
 attempt_history:
 - id: PDF-FRESH-CHECK-U12-ravi-R101
@@ -191,6 +193,10 @@ skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R101/fresh_check_a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd.md
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T22:55:45+00:00, age 32m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T23:27:33+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-1822b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1822-resp.md",
+   "hq/lane_wakeup/Context/20261217-1822-resp.session.log",
+   "job_types/_later/PDF-LEGIBILITY.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1822 resp + LEGIBILITY U8 noema already DONE",
+  "enqueued_at": 1797550024.6847703
+ },
+ {
+  "job_id": "RD-Context-23273334",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R101.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 1 (REVFALLBACK-0034)",
+  "enqueued_at": 1797550054.6009912
+ },
+ {
+  "job_id": "SWEEP-1829",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1823-resp.md",
+   "hq/team_ravi/context-20261217-1826__context__1826.md",
+   "hq/team_ravi/production-20261217-1826__production__1826.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
