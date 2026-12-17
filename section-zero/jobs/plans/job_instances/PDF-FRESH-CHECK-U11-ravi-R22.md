@@ -79,10 +79,10 @@ deliverables:
 hadi_verdict: false
 git_schema: {}
 written_by: Ravi
-reviewed_by: ''
+reviewed_by: noema-pipeline-exec-next7
 instance_id: PDF-FRESH-CHECK-U11-ravi-R22
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R22 v12, ravi side, unit-11: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf (sha256 8a423921c83366501a97931afab66380923988ecc8918a638e034e778e633277)
   produced by DONE PDF-ASSEMBLE-U11-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first
@@ -176,6 +176,7 @@ history:
 - 2026-12-17T22:30:23+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 - '2026-12-17T23:00:28+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T22:28:14+00:00, age 32m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T23:02:44+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-exec-next7 sample5 0 wrong
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
@@ -195,6 +196,11 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T22:28:14+00:00, age 32m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T23:00:28+00:00'
+review:
+  by: noema-pipeline-exec-next7
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: fresh_check+fresh_status+submit in git, pdf sha256 8a423921 verified locally = ASSEMBLE-U11-ravi-REG6 unit-11.pdf pin, 5 pages cover score withheld blind v15, sole font PatrickHand-Regular embedded subset (V44 PASS), P1 FAIL no caption/labels/exploded token space, P2 FAIL five unreadable glyph icons boat/ness unlettered, P6 FAIL generic starfield no dictionaries/training, P14 PASS two windows same arrow opposite ways catch hinge, T1 FAIL P1 caption absent and bridge lines dropped; status done 0.645 off list matches report FAIL ids; maker TestB-1722 side-review yes TestB-agent; verdict yes'
+  at: '2026-12-17T23:02:44+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
