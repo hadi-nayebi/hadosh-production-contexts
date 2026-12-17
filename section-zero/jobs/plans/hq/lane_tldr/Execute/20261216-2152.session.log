@@ -1,0 +1,11 @@
+session_id: exec2152-50e8cdbfccdb4a94
+RUN sync.py (changed-files from execute-20261216-2140 tree_prev) exit 0 head 84834ee2649077e31f6295769ce5635a29d307c6 fetch 89 sparse_skip 8811 syncset 5/5 present
+RUN grep OPS-LANE-TLDR/RESPOND versions + lanes.noema.yaml exit 0 (v11/v13 fresh, body v10/v9 superseded; Execute=builder max_claimed 1)
+RUN ls plans/hq/lane_tldr/Execute tail + resp existence 2104/2107/2125/2140 exit 0 (all four -resp absent at fresh head, 2055 pair complete)
+RUN grep team_post PLANS exit 0 (relative to file, no polish hardcode)
+RUN grep CLAIMABLE instances + side exit 0 (6 CLAIMABLE, 4 side:noema: ASSET-ADOPT-U8T-noema-R7, PDF-FRESH-CHECK-U12-noema-R4, PDF-FRESH-CHECK-U14-noema-R5, PDF-FRESH-CHECK-U9-noema-R3)
+DECIDE resp debt four wakes > one wake: OPS-LANE-TLDR v11 do_not_pick_when, MINIMAL claim nothing
+SKIP lane_wake.py --claim (resp-debt gate before claim; picker HISTORY not read)
+RUN OPS-LANE-TLDR v11 deliverable checks report_file=plans/hq/lane_tldr/Execute/20261216-2152.md lane=Execute exit 0 (see commit step)
+DECIDE commit TLDR+session log only, one commit, read back at remote head
+RUN gh_batch commit TLDR+log exit 3 x5 pace guard 198/200 writes rolling hour (waits 16s/30s/33s/11s/88s named, parallel streams refilling); DECIDE stop retrying, queued TLDR-2152, manifest ready
