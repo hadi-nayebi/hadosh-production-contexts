@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U13-noema-R19
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'PDF-FRESH-CHECK star-farm round R19, noema side, real owed work: independently score the current V44 unit-13 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG5/unit-13.pdf (sha256
   6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4) against transcript and standards; no fresh_status exists for this sha; unit differs from the previous round. chain_makers = every maker_run/claimed_by
@@ -169,11 +169,13 @@ history:
 - 2026-12-17T18:01:14+00:00 PLANNED->PENDING minted
 - 2026-12-17T19:16:17+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T21:46:50+00:00 CLAIMABLE->CLAIMED by Reviews-1638
+- 2026-12-17T22:18:02+00:00 CLAIMED->KILLED passed kill_at 2026-12-17T22:06:50+00:00 (20 min)
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: 802cc355bf1dc002cc087dbb60e8b93f28790a10
 kill_at: '2026-12-17T22:06:50+00:00'
+killed_count: 1
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
