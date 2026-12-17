@@ -1,0 +1,14 @@
+session_id: learning-0437-worker-46ebb97b
+RUN read multi_agent_video_studio SKILL.md + custom.github-actions CONNECTOR.md exit 0
+RUN base mirror copied from learning-20261217-0317 text files (8688 files) exit 0
+RUN sync.py diff-first head 46ebb97bfb04054ce860482a4de5528894cef5d6 fetch 49 fetch_gate exit 0 sync-set all sha-ok job_instances_md 515/721
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Learning=condenser exit 0
+RUN read previous Learning 20261217-0419 TLDR, resp absent at head tree census 39/38 missing 0419 only exit 0
+DECIDE resp-debt is escalation-only per fresh v12, not a pick block; cron-body MINIMAL/claim-nothing wording superseded by fresh type
+RUN SZ_HEAD_SHA=46ebb97bfb04054ce860482a4de5528894cef5d6 lane_wake.py --lane Learning --worker Learning-0437 --side noema --claim exit 0 assigned fallback REVIEW PDF-FRESH-CHECK-U12-ravi-R4, resp-debt stamp oldest 20261217-0317 (stale local mirror)
+BLOCKED assigned instance local copy IN_REVIEW != head blob; head-identical copy merged_from_local reviews-20261216-2348 proves lifecycle DONE reviewed_at 2026-12-17T03:35:58+00:00; stale-mirror pick defect recurred, do not stamp duplicate review
+RUN jobs.py run-checks PDF-FRESH-CHECK-U12-ravi-R4 exit 1 CHECKS FAIL pinned STANDARDS b0420790 unresolved, local unit-12.pdf + submit note missing from sync set
+RUN fresh_status audit done 0.711 off 24 ids, fresh_check sampled coherent exit 0
+DECIDE picked none, bounded audit landed in TLDR findings, no claim, no mint (stars before backlog)
+SKIP condenser instance run: zero OPS-CONDENSE/OPS-LIAISON-SWEEP instances ever in tree census
+RUN OPS-LANE-TLDR v12 deliverable 1 check verbatim on 20261217-0437.md (result in commit step)
