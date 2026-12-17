@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R7
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R7 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Context R4 wakeup report (Ravi primary lane, near-empty queue pick), never responded to (report plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md,
   produced by OPS-LANE-WAKEUP-ravi-R4); response judged against git. Same report both sides. Minted per Hadi 2026-12-17 12:48/13:06 100-job order.'
@@ -150,6 +150,7 @@ history:
 - 2026-12-17T21:38:48+00:00 CLAIMED->RUNNING
 - 2026-12-17T21:38:48+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R7-resp.md
 - 2026-12-17T21:46:36+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-17T22:13:18+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next1716 sample5 0 wrong
 - '2026-12-17T22:09:16+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T21:38:48+00:00, age 30m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 kill_at: '2026-12-17T21:51:52+00:00'
@@ -167,6 +168,12 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T21:38:48+00:00, age 30m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T22:09:16+00:00'
+review:
+  by: noema-pipeline-next1716
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: resp file in git oid 5489c3ba 1839B re Context TEST-OPS-LANE-WAKEUP-ravi-R4 oid 7989ccec, picked WAKEUP-ravi-R4 DONE, checks 2/2, source pins 4/4 (RESPOND e4e21fd2 lanes 94df39f0/167ebc3f STANDARDS 51d0bd76), findings F1-F5 routed A-99/A-166/A-209/A-156/A-197 matching report, decision accept exit pass, side-review yes; verdict yes'
+  at: '2026-12-17T22:13:18+00:00'
+reviewed_at: '2026-12-17T22:13:18+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

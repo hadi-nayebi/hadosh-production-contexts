@@ -106,7 +106,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S3-ravi-REG4
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION (graduated PDF-SEG-IMAGE v12, no star, accept_output false): regression round 4, unit-07 segment S3, panels [''P5'', ''P6'', ''P7'', ''P8''] lettered from draft PDF-SEG-DRAFT-U7S3-ravi-PROD
   onto FINISHED panel images (Hadi 13:24: finished jobs at every stage are valid inputs): P5<-PDF-PANEL-IMAGE-U7S3P5-noema-REG2, P6<-PDF-PANEL-IMAGE-U7S3P6-ravi-REG2, P7<-PDF-PANEL-IMAGE-U7S3P7-ravi-REG2,
@@ -219,6 +219,7 @@ history:
 - 2026-12-17T21:39:51+00:00 CLAIMED->RUNNING
 - 2026-12-17T21:39:51+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U7S3-ravi-REG4/pages.json
 - 2026-12-17T21:43:49+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-17T22:13:18+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next1716 sample5 0 wrong
 - '2026-12-17T22:09:58+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T21:39:51+00:00, age 30m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
@@ -240,6 +241,12 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T21:39:51+00:00, age 30m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T22:09:58+00:00'
+review:
+  by: noema-pipeline-next1716
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: pages.json in git oid da2b3ec7 segment S3 panel_ids P5-P8 panel_count 4, 6 balloons lettering present P5-P8, axis_labels P5-P8 empty, silent empty, panel_images P5 noema-REG2 + P6-P8 ravi-REG2 with prompt/image sha each, submit.md oid 4c4eb9d7 result matches pages.json and names mixed-plate cohesion risk honestly, side-review yes; verdict yes'
+  at: '2026-12-17T22:13:18+00:00'
+reviewed_at: '2026-12-17T22:13:18+00:00'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U10-noema-R22
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'LEGIBILITY test round 22 unit-10 at v16, noema side: judge the v15 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG6/unit-10.pdf (sha256 67757ff522cf1b73e08d77ac50a28105bb3bb89647e8917dd7fd6507442524c5)
   produced by DONE PDF-ASSEMBLE-U10-ravi-REG6, this pdf_sha never legibility-judged (R15 judged the REG5 sha whose cover carried the maker score); per-panel verdicts at the v16 V43 pin (min_caption_px 9
@@ -255,8 +255,15 @@ critique:
   verdict: clean
   note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): input = DONE PDF-ASSEMBLE-U10-ravi-REG6 unit-10.pdf sha256 67757ff522cf + record.txt + the 6 DONE PDF-SEG-IMAGE-U10S1..S6-ravi-PROD pages.json (same pages_files the REG6 assembly consumed) + standards, git-blob pinned at fresh head a6afb32b6; fonts PatrickHand-Regular only; maker_run Production-1643 (REG6 claimer); chain_makers = REG6 maker + 6 SEG-IMAGE claimers; 22 lettered panel_ids, silent S1:P1/S3:P13/S4:P16 excluded, expected_pages 8 (pdfinfo 8); pair input_sha b482990a identical; type v16 current; round R22 unused for this type; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next1716
+  at: '2026-12-17T22:13:18+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted: pair identical input_sha b482990a, source pins unit-10.pdf fd4a51a1 + record d0da1c61 + 6 SEG-IMAGE U10 pages.json exact, deps ASSEMBLE-U10-ravi-REG6 + SEG-IMAGE U10S1-S6 PROD DONE, expected_pages 8 record, 22 lettered panels, targets side-disjoint own R22 dirs, banned fonts listed, no MISSING placeholder; inputs ready'
+  side: noema
 history:
 - 2026-12-17T22:05:23+00:00 PLANNED->PENDING minted
+- 2026-12-17T22:13:18+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1716
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
