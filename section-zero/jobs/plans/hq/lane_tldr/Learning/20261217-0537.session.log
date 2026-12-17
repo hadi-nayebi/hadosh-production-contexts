@@ -1,0 +1,12 @@
+session_id: learning-0537-worker-b50a048c
+RUN merge_sync.py head b50a048c149af48b9eec1b04485b89ed06b8a27f merged 28 priority_fetch 38 rest 49 named sync-set all sha-ok exit 0
+DECIDE fresh OPS-LANE-TLDR v12 shape governs; Learning=condenser max_claimed 1
+RUN head-tree census Learning 45/45 resp-debt 0, condenser 0 ever, 729 instances, Reviews missing 2248/0528
+RUN lane_wake.py --lane Learning --worker Learning-0537 --side noema --claim exit 0 fallback REVIEW PDF-PANEL-IMAGE-U7S4P9-ravi-REG3, RD-Learning-10441228 exit 0, unlocked 4
+SKIP OPS-LANE-WAKEUP-noema-R4 named lane Forward != Learning
+BLOCKED no CLAIMABLE side:noema condenser instance, 57th empty wake, zero condenser instances ever
+RUN targeted fetch 7 (instance+partner+deliverables head-identical) exit 0
+DECIDE target IN_REVIEW fresh not stale; audit verdict evidence yes, worker does not stamp
+RUN jobs.py run-checks PDF-PANEL-IMAGE-U7S4P9-ravi-REG3 exit 0 CHECKS GREEN 5/5
+RUN sha256sum+PIL P9.png=plate a7f9876b 1920x1080 matches provenance; viewed image vs brief composition kept no text/collage
+DECIDE park/stop-cron routing to responder/Noema main, no mint by this lane
