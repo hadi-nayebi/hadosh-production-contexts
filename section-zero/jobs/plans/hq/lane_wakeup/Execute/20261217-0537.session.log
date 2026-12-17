@@ -1,0 +1,10 @@
+session_id: exec0537-4bd94e311c9c45bb
+RUN sync.py exit 0 head 0ff18e8d5f1c712b0c614d9be08b5ef90a11d0ac changed 68 fetched 68 syncset 5/5 present
+DECIDE fresh types OPS-LANE-WAKEUP v15 / RESPOND v15 / TLDR v12 over scheduled body v10/v9; previous 0528 resp present
+RUN lane_wake.py --lane Execute --worker Execute-0537 --side noema --claim exit 0 picked fallback review OPS-LANE-WAKEUP-ravi-R4, RD-Execute-10483936
+SKIP OPS-LANE-WAKEUP-noema-R4 Forward-bound; PDF-LEGIBILITY-U3-noema-CAL8 own-side SUBMITTED
+RUN fetch Context TEST report + 0502 stamp + session log at head exit 0 (sync gap, absent locally)
+RUN jobs.py run-checks OPS-LANE-WAKEUP-ravi-R4 exit 0 CHECKS GREEN 2/2
+RUN source sha verify vs head tree exit 0, 4/4 match; stamps/session/findings sampled 5/5
+DECIDE verdict evidence yes, responder stamps; worker claims/stamps nothing
+RUN write WAKEUP 20261217-0537 + session log, deliverable-1 check, batch commit + readback
