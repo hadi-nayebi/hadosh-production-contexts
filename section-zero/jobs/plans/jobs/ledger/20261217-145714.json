@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "CLAIM-Production-1453",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEGMENT-U7-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEGMENT-U7-pool-PROD by Production-1453 before work",
+  "enqueued_at": 1797537418.303777
+ }
+]
