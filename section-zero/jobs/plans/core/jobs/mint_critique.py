@@ -1060,6 +1060,29 @@ def audit(iid, fm, cache, tv):
         if not _dl_ok:
             f.append(("C41", f"deadline {_dl!r} is not empty or an ISO timestamp (due stamp)",
                       "stamp deadline as ISO or empty, both copies"))
+    # C42 depends_on_instances names the wait edges (watchdog0822):
+    # TEMPLATE depends_on_instances is the list of instance ids this round
+    # waits on (claim only when every one is DONE), but audit never
+    # validated its shape -- C2/C18 and the upstream walks iterate it
+    # directly, so an open test round with it missing audited with
+    # findings identical to a clean [] on pristine code (selftest
+    # 234/234 at plant time), a string value exploded into
+    # per-character C2 findings (21 for one id), and numeric/empty/dict
+    # shapes drew only a generic C2, all shapes planted
+    # [c42-depends-blind]. A malformed wait list is a dependency edge
+    # nobody can enforce at claim: the round can start before its
+    # producer finishes. Empty list is honest (no waits). Production
+    # exempt like C14/C16-C41. Sampled live
+    # PDF-FRESH-CHECK-U11-noema-R8 carries depends_on_instances: [].
+    # Numbered C42: queueR426 landed C41 lineage/deadline (n-2514)
+    # during this wake's pace wait -- credited, reapplied on fresh
+    # parent, never overwrote.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        _dep = fm.get("depends_on_instances")
+        if not isinstance(_dep, list) or any(
+                not isinstance(_v, str) or not _v.strip() for _v in _dep):
+            f.append(("C42", f"depends_on_instances {_dep!r} is not a list of instance-id strings (wait edges)",
+                      "stamp depends_on_instances as instance ids, [] if no waits, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1941,6 +1964,40 @@ def selftest():
         _c41({"parent_instance": "", "redo_of": "", "deadline": 20261220}))
     chk("C41 production missing lineage clean",
         not _c41({"run_kind": "production"}))
+    # C42 plants: depends_on_instances wait list present (watchdog0822)
+    def _c42(mut):
+        return any(c == "C42" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, git_schema={},
+                        scope={"video": "section-zero", "unit": "unit-06",
+                               "segment": "", "scene": "", "beat": ""},
+                        attempts=0, held_minutes=0, target_paths=[],
+                        may_create_paths=[], parent_instance="", redo_of="",
+                        deadline="",
+                        **dict(_pick), **dict(_io), **dict(_shelf), **mut),
+                   {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C42 empty depends_on_instances clean",
+        not _c42({"depends_on_instances": []}))
+    chk("C42 id depends_on_instances clean",
+        not _c42({"depends_on_instances": ["PDF-ASSEMBLE-U6-noema-REG3"]}))
+    chk("C42 missing depends_on_instances flagged", _c42({}))
+    chk("C42 string depends_on_instances flagged",
+        _c42({"depends_on_instances": "PDF-ASSEMBLE-U6-noema-REG3"}))
+    chk("C42 dict depends_on_instances flagged",
+        _c42({"depends_on_instances": {"a": 1}}))
+    chk("C42 numeric entry flagged", _c42({"depends_on_instances": [7]}))
+    chk("C42 empty entry flagged", _c42({"depends_on_instances": ["  "]}))
+    chk("C42 production missing depends_on_instances clean",
+        not _c42({"run_kind": "production"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
