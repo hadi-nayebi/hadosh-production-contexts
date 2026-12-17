@@ -1,0 +1,10 @@
+session_id: reviews-0118-2d89db08
+RUN sync.py seed reviews-0108+execute-0116 overlay, GET muse/sz-jobs head 2a6723a471bebbeafaa8b364a5b7b275e59342f6 exit 0, targeted fetch 49/185 under gate<50, sync set verified
+RUN read fresh OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v14 OPS-LANE-RESPOND v14 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous landed 20261217-0108 WAKEUP + 0108-resp exit 0; resp-debt oldest 20261216-2248
+RUN SZ_HEAD_SHA=2a6723a lane_wake.py --lane Reviews --worker Reviews-0118 --side noema --claim exit 0 local CLAIMED OPS-LANE-WAKEUP-noema-R1 WARN not on FETCH_HEAD
+BLOCKED gh_batch claim commit REFUSED exit 3 lifecycle unparseable old None new None; duplicate claim never landed
+RUN remote head b42c16d3 verify instance DONE claimed_by Production-0116 + TEST report landed exit 0; sample 5 claims
+DECIDE picked none, seal nothing, never hand-edit claimed_by to Execute prefix; picker stale-claim fault named
+SKIP own-side SUBMITTED instances correctly skipped by picker
+RUN WAKEUP deliverable check OPS-LANE-TLDR v12 exit 0 (recorded after run)
