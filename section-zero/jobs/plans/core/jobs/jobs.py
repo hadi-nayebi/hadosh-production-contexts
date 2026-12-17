@@ -161,7 +161,7 @@ def bucket(m):
         if m <= b: return b
     raise SystemExit(f"estimate {m} min > 60: split the type first")
 
-def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudication=False, via_review=False):
+def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudication=False, via_review=False, via_claim=False, via_seal=False):
     old = fm.get("lifecycle") or "PLANNED"
     # queueR222: BLOCKED->CLAIMABLE only through reactivate --change, never plain state
     # GAPS-0336 C193: KILLED->SUBMITTED only through unkill (seal evidence gated), never plain state
@@ -190,6 +190,19 @@ def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudicat
     # 2026-12-16 19:51). Census 2026-12-17 10:36: 15/15 REJECTED carry a
     # review stamp by convention only. Only review() (via_review) and
     # fallback adjudication may land a verdict.
+    # GAPS-1136 C116/C114: CLAIMED and SUBMITTED are claim/seal hand-offs,
+    # never plain state moves. CLAIMABLE->CLAIMED via `state` stamped no
+    # claimed_by/claimed_at/kill_at/skill_sha/claimed_head (picker-only
+    # claimer bypassed); RUNNING->SUBMITTED via `state` stamped no
+    # seal_output/done_at/own_minutes and ran no deliverable/step-stamp
+    # gate. Census 2026-12-17 11:36: 746 instances, marks present by
+    # convention only; planted plain moves both ALLOWED. Only claim()
+    # (via_claim), seal()/kill-scan seal-evidence (via_seal) and unkill()
+    # may land them.
+    if new == "CLAIMED" and not via_claim:
+        raise SystemExit(f"{fm.get('instance_id')}: CLAIMED is a claim hand-off — use claim --by <Lane>-HHMM so claimed_by/claimed_at/kill_at/skill pin land on the instance")
+    if new == "SUBMITTED" and not (via_seal or via_unkill):
+        raise SystemExit(f"{fm.get('instance_id')}: SUBMITTED is a seal hand-off — use seal <output> so seal_output/done_at and the deliverable/step-stamp gates land on the instance")
     if new in ("DONE", "REJECTED") and not (via_review or via_adjudication):
         raise SystemExit(f"{fm.get('instance_id')}: {new} is a review verdict — use review --by <Lane>-agent --verdict {'yes' if new == 'DONE' else 'no'} --evidence TEXT so the stamp (and redo) lands on the instance")
     if new in ("KILLED", "INVALIDATED", "CANCELLED", "FAILED",
@@ -1372,7 +1385,7 @@ def _claim_locked(iid, by, skill=None, style=None):
         pass
     t = now(); fm["claimed_by"], fm["claimed_at"] = by, iso(t)
     fm["kill_at"] = iso(t + dt.timedelta(minutes=fm["kill_at_minutes"]))
-    move(fm, "CLAIMED", f"by {by}"); write(p, fm, body); return fm
+    move(fm, "CLAIMED", f"by {by}", via_claim=True); write(p, fm, body); return fm
 
 # ---------- check ----------
 def _ptrs(a, b, base=""):
@@ -1554,7 +1567,7 @@ def seal(iid, output):
     if fm.get("lifecycle") == "CLAIMED": move(fm, "RUNNING")
     t = now(); fm["done_at"] = iso(t)
     fm["own_minutes"] = round((t - parse_t(fm["claimed_at"])).total_seconds() / 60, 1)
-    move(fm, "SUBMITTED", f"output {output}"); fm["seal_output"] = output; write(p, fm, body)
+    move(fm, "SUBMITTED", f"output {output}", via_seal=True); fm["seal_output"] = output; write(p, fm, body)
     return (f"{iid} {fm.get('objective','')}\n\nJob-Type: {fm['type_id']}@v{fm.get('type_version',1)}\nLifecycle: SUBMITTED\n"
             f"Film-Delta: <none|what>\nSystem-Delta: <none|what>\nSeal-Output: {output}\nSeal-Review: pending\n"
             f"Own-Minutes: {fm['own_minutes']}\nSchema-Version: 1")
@@ -1905,7 +1918,7 @@ def kill_scan(at=None, side=None):
                     _outs = [d["path"] for d in fm.get("deliverables") or []
                              if isinstance(d, dict) and d.get("path") and not _is_submit_note(d["path"])]
                     if _outs: fm["seal_output"] = _outs[0]
-                move(fm, "SUBMITTED", f"kill-scan seal evidence ({ev}) past kill_at {fm['kill_at']}")
+                move(fm, "SUBMITTED", f"kill-scan seal evidence ({ev}) past kill_at {fm['kill_at']}", via_seal=True)
                 write(p, fm, body)
                 print(f"kill-scan flipped {fm['instance_id']} -> SUBMITTED: seal evidence ({ev}); past kill_at {fm['kill_at']}")
                 continue
@@ -2315,6 +2328,13 @@ def selftest():
         ok += expect_fail(move, _vr, _new, "looks fine")                                 # noted plain verdict still refused: no stamp/redo
         assert _vr["lifecycle"] == "IN_REVIEW" and _vr["history"] == [] and "review" not in _vr; ok += 1  # refusal mutates nothing
         move(_vr, _new, "evidence", via_review=True); assert _vr["lifecycle"] == _new; ok += 1  # review() path succeeds
+    # GAPS-1136 C116/C114: claim/seal only through claim()/seal(), never plain state
+    for _new, _old, _kw in (("CLAIMED", "CLAIMABLE", {"via_claim": True}), ("SUBMITTED", "RUNNING", {"via_seal": True})):
+        _cr = {"instance_id": "CLAIMSEALMARK", "lifecycle": _old, "history": []}
+        ok += expect_fail(move, _cr, _new)                                               # reasonless plain hand-off refused
+        ok += expect_fail(move, _cr, _new, "by w1 / output x")                           # noted plain hand-off still refused: no stamps/gates
+        assert _cr["lifecycle"] == _old and _cr["history"] == []; ok += 1               # refusal mutates nothing
+        move(_cr, _new, "engine", **_kw); assert _cr["lifecycle"] == _new; ok += 1       # engine path succeeds
     ok += expect_fail(reactivate, "C", "")                                                   # no unchanged re-run
     reactivate("C", "split into two beats"); claim("C", "w1"); kill_scan(iso(now() + dt.timedelta(minutes=21)))
     ok += expect_fail(reactivate, "C", "estimate raised")                                     # killed twice -> escalated

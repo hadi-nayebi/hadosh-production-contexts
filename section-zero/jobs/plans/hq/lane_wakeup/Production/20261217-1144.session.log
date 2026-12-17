@@ -1,0 +1,14 @@
+session_id: prod-20261217-1144-1cda4c54
+11:44:30 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; cat plans/hq/lane_wakeup/Production/20261217-1141.md; ls plans/hq/lane_wakeup/Production/20261217-1141-resp.md
+11:44:32 step 1 EXIT 0 fetch ok, prev 1141 read, resp exists
+11:44:35 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1144 --side ravi --run-kind production --claim
+11:44:51 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+11:44:51 step 3 EXIT 0 asks seen/open/lens captured
+11:45:16 step 2 EXIT 0 see scratch claim output
+11:45:20 step 4 RUN grep PIPELINE claimable/stars/generated; head 1141-resp exit line
+11:45:20 step 4 EXIT 0 pipeline/resp checked
+11:45:29 step 5 RUN write TLDR 20261217-1144.md from asks open output
+11:45:29 DECIDE picked none caught-up graduation bottleneck, no new ask repeats A-305/A-122/A-298/A-54
+11:45:29 step 5 EXIT 0 TLDR written
+11:45:32 step 6 RUN python3 plans/context/jobcommit.py TLDR-P1144 "Production wakeup 1144 picked none" --files plans/hq/lane_wakeup/Production/20261217-1144.md plans/hq/lane_wakeup/Production/20261217-1144.session.log plans/hq/asks.jsonl --author ravi
+11:45:32 step 6 EXIT 0 jobcommit queued TLDR-P1144

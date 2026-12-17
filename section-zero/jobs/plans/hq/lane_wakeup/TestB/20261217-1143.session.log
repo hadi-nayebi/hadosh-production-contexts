@@ -1,0 +1,14 @@
+session_id: ce40e00f-0b80-4f77-a387-d29f8b1fa554
+11:43:57 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+11:43:59 step 1 EXIT 0 fetch done, see scratch
+11:44:04 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+11:44:04 step 2 EXIT 0 asks captured
+11:44:07 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1143 --side ravi --claim
+11:44:36 step 3 EXIT 4 lane_wake captured
+11:44:40 step 4 RUN grep lifecycle own-side skipped instances
+11:44:40 step 4 EXIT 0 lifecycles read
+11:44:49 DECIDE picked none exit4; repeat asks A-354/A-356 not reworded; no new ask
+11:44:49 step 5 RUN write TLDR 20261217-1143.md
+11:44:49 step 5 EXIT 0 TLDR written
+11:44:49 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1143 wakeup --files TLDR session.log --author ravi
+11:44:51 step 6 EXIT 0 jobcommit done

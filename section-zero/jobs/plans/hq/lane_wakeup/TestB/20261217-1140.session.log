@@ -1,0 +1,18 @@
+session_id: 338a40f3-ede9-4a8e-a1a7-447d087d1a35
+11:40:53 DECIDE stamp 1140 worker TestB-1140; read OPS-LANE-WAKEUP v15 + plans AGENTS + job_types AGENTS + prev 1137 before claim
+11:40:53 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+11:40:55 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause
+11:40:55 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+11:40:56 step 2 EXIT 0 seen
+11:40:56 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+11:40:56 step 3 EXIT 0 open asks listed
+11:40:56 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+11:40:56 step 4 EXIT 0 production
+11:41:00 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1140 --side ravi --claim
+11:41:33 step 5 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['OPS-LANE-WAKEUP-ravi-R3', 'PDF-FRESH-CHECK-U8-ravi-R9'] ESCALATION resp-debt TestB debt=2 olde
+11:41:36 step 6 RUN grep lifecycle fm of 4 own-side SKIPPED instances
+11:41:36 step 6 EXIT 0 fm lifecycles read
+11:41:47 step 7 RUN python3 scratch write TLDR 1140
+11:41:47 step 7 EXIT 0 TLDR written
+11:41:47 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1140 "TestB 1140 wakeup picked none exit4 backlog freeze" --files plans/hq/lane_wakeup/TestB/20261217-1140.md plans/hq/lane_wakeup/TestB/20261217-1140.session.log plans/hq/asks.jsonl --author ravi
+11:41:48 step 8 EXIT 0 queued TLDR-B1140

@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261217-1138-a4f0a532
+11:38:30 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+11:38:33 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause
+11:38:35 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+11:38:35 step 2 EXIT 0 seen
+11:38:35 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+11:38:36 step 3 EXIT 0 🔴 REPEATED A-47 MINT · Mint a ravi-side Context-lane instance so Context lane stops idling; all 5 candidates are noema-side · evidence: lane_wake exit 4 at 1918, SKIPPED ASSET-ADOPT-U7T-noema-R6, PDF-
+11:38:36 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+11:38:36 step 4 EXIT 0 communication
+11:38:40 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1138 --side ravi --claim
+11:39:45 step 5 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1']
+11:39:50 step 6 RUN python3 /home/hatch/workspace/scratch/ctx1138_checks.py
+11:39:50 step 6 EXIT 0 IN_REVIEW TestB-0021 plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md TestB
+11:39:53 step 7 RUN git -C /home/hatch/workspace/section-zero/repo log -1 --format='%H %cI' FETCH_HEAD; git -C /home/hatch/workspace/section-zero/repo ls-tree FETCH_HEAD section-zero/jobs/plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md section-zero/jobs/plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md; git hash-object plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md; git -C /home/hatch/workspace/section-zero/repo show FETCH_HEAD:section-zero/jobs/plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md | grep -m1 '^lifecycle:'; grep -m1 '^lifecycle:' plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md; grep -n '16:28' plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md | head -3; head -1 plans/hq/lane_wakeup/TestB/20261217-0021.session.log; grep -c ' step .* RUN ' plans/hq/lane_wakeup/TestB/20261217-0021.session.log; date +'%H:%M:%S %Z'
+11:39:54 step 7 EXIT 0 1bfb6282f86669dac93cab8efb77ef428c2f452e 2026-12-17T11:38:18-05:00
+11:40:00 DECIDE same reverted R2 re-offered fourth wake (1130, 1132, 1135, 1138); revert landed remote IN_REVIEW, worker stamps nothing, BLOCKED evidence only, route to TestB side review per A-361, do not recreate own-side DONE
+11:40:03 step 8 RUN python3 /home/hatch/workspace/scratch/ctx1138_compose.py
+11:40:03 step 8 EXIT 0 /home/hatch/workspace/section-zero/polish/plans/hq/lane_wakeup/Context/20261217-1138.md 30137 open 54 ids 54
+11:40:15 step 9 RUN python3 plans/context/jobcommit.py TLDR-1138 Context-1138-review-wakeup-ravi-r2-blocked-revert --files plans/job_instances/OPS-LANE-WAKEUP-ravi-R2.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/hq/lane_wakeup/Context/20261217-1138.md plans/hq/lane_wakeup/Context/20261217-1138.session.log plans/hq/asks.jsonl --author ravi
+11:40:16 step 9 EXIT 0 2026-12-17 11:40:16 QUEUED TLDR-1138 catalog/done (rowless): Context-1138-review-wakeup-ravi-r2-blocked-revert (5 files, depth 1)

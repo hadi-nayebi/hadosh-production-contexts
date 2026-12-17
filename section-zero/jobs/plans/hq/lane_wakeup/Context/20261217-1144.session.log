@@ -1,0 +1,16 @@
+session_id: ctx-1144-1797525863-27483
+11:44:28 step 1 RUN git fetch repo muse/sz-jobs + read prev 1141 pair
+11:44:31 step 1 EXIT 0 fetch attempted, prev pair read
+11:44:31 step 2 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+11:44:31 step 2 EXIT 0 asks captured
+11:44:39 step 3 RUN git log FETCH_HEAD + lane_wake claim Context-1144
+11:45:22 step 3 EXIT 0 lane_wake claim captured
+11:45:26 step 4 RUN inspect instance OPS-LANE-WAKEUP-ravi-R2 + TestB report + remote blobs FETCH_HEAD b1d032714f
+11:45:26 step 4 EXIT 0 inspected
+11:45:33 step 5 RUN deliverable checks verbatim from instance fm + remote blob hashes section-zero/jobs prefix
+11:45:33 step 5 EXIT 0 checks+blobs
+11:45:47 DECIDE evidence-only BLOCKED review, worker stamps nothing: own-side review already yes, picker stamp would recreate reverted DONE (A-361)
+11:45:47 step 6 RUN write TLDR 20261217-1144.md
+11:45:47 step 6 EXIT 0 TLDR written
+11:45:50 step 7 RUN jobcommit TLDR-1144 with TLDR+log+instance+report files
+11:45:51 step 7 EXIT 0 jobcommit queued TLDR-1144

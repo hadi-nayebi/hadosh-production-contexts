@@ -1,0 +1,20 @@
+session_id: ctx-1141-1797525681-25783
+11:41:24 step 1 RUN git fetch + read prev 1138 pair + asks seen/open/lens
+11:41:26 step 1 EXIT 0 prev pair read
+11:41:29 step 2 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+11:41:30 step 2 EXIT 0 asks captured
+11:41:33 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1141 --side ravi --claim
+11:42:07 step 3 EXIT 0 lane_wake claim
+11:42:11 step 4 RUN inspect instance + report + remote blobs
+11:42:11 step 4 EXIT 0 inspected
+11:42:20 step 5 RUN deliverable checks verbatim from instance fm + remote blob hashes
+11:42:20 step 5 EXIT 0 checks+blobs
+11:42:28 step 6 RUN yaml deliverable checks + local blob hashes
+11:42:28 step 6 EXIT 0 checks done
+11:42:41 DECIDE evidence-only BLOCKED review, worker stamps nothing: own-side review already yes, picker stamp would recreate reverted DONE (A-361)
+11:42:41 step 7 RUN write TLDR 20261217-1141.md
+11:42:41 step 7 EXIT 0 TLDR written
+11:42:43 step 8 RUN jobcommit TLDR-1141
+11:42:44 step 8 EXIT 35 queued TLDR-1141
+11:42:47 step 9 RUN jobcommit TLDR-1141 with instance+report files (refusal fix)
+11:42:48 step 9 EXIT 0 jobcommit retry

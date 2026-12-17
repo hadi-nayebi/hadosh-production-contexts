@@ -1,0 +1,13 @@
+session_id: prod-worker-20261217-1141-2d52e200
+11:41:24 step 1 RUN git fetch + read prev wakeup 1138 + resp
+11:41:29 step 1 EXIT 128 git fetch shallow changed FETCH_HEAD a7a72a24e prev1138 picked none resp exit none
+11:41:29 step 2 RUN asks seen/open/lens
+11:41:32 step 2 EXIT 0 asks seen/open 52 lines lens production
+11:41:32 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1141 --side ravi --run-kind production --claim
+11:42:08 step 3 EXIT 4 NONE claimable 3 noema skips blocked own PDF-FRESH-CHECK-U6-noema-R12
+11:42:08 step 4 RUN grep PIPELINE head/claimable/coverage
+11:42:19 step 4 EXIT 0 PIPELINE 15:48:42Z stale claimable3 noema/test ravi0 stars38/505
+11:42:19 DECIDE picked none caught up graduation bottleneck no new ask repeats only
+11:42:27 step 5 RUN write TLDR 1141 + append open asks
+11:42:27 step 5 EXIT 0 TLDR written
+11:42:27 step 6 RUN jobcommit TLDR-P1141

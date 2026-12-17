@@ -1,0 +1,229 @@
+[
+ {
+  "job_id": "TLDR-1138",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1138.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context-1138-review-wakeup-ravi-r2-blocked-revert",
+  "enqueued_at": 1797525616.363433
+ },
+ {
+  "job_id": "TLDR-1138b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1138-resp.session.log",
+   "hq/lane_wakeup/Context/20261217-1138.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1138",
+  "enqueued_at": 1797525648.1650329
+ },
+ {
+  "job_id": "TLDR-B1140",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1140.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1140 wakeup picked none exit4 backlog freeze",
+  "enqueued_at": 1797525708.084977
+ },
+ {
+  "job_id": "GAPS-1136a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/inbox_ravi/_alloc/r-1838.lock"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C116/C114 claim/seal gate: CLAIMED/SUBMITTED only through claim()/seal(), plain state refused; selftest 408/408; r-1838 A-364",
+  "enqueued_at": 1797525718.591258
+ },
+ {
+  "job_id": "TLDR-1141",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1141.md",
+   "hq/lane_wakeup/Context/20261217-1141.session.log",
+   "hq/lane_wakeup/TestB/20261217-1140-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 99,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1140 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1141 wakeup review evidence OPS-LANE-WAKEUP-ravi-R2",
+  "enqueued_at": 1797525729.8167717
+ },
+ {
+  "job_id": "TLDR-P1141",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1141.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1141 picked none caught up",
+  "enqueued_at": 1797525747.8415775
+ },
+ {
+  "job_id": "TLDR-1141b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1141-resp.md",
+   "hq/lane_wakeup/Context/20261217-1141-resp.session.log",
+   "hq/lane_wakeup/Context/20261217-1141.md",
+   "hq/lane_wakeup/Context/20261217-1141.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1141",
+  "enqueued_at": 1797525805.7701755
+ },
+ {
+  "job_id": "TLDR-1142a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1839.lock",
+   "hq/inbox_ravi/r-1839.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1142: answer n-2555 spot-check verified 22/22, A-361 stamp trap 4th wake, hourly rates",
+  "enqueued_at": 1797525888.9687753
+ },
+ {
+  "job_id": "TLDR-B1143",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1143.md",
+   "hq/lane_wakeup/TestB/20261217-1143.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1143 wakeup picked none exit4 backlog freeze",
+  "enqueued_at": 1797525891.1870272
+ },
+ {
+  "job_id": "LIAISON-1143",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261217-1144-2__liaison__1144.md",
+   "hq/team_ravi/liaison-20261217-1144__liaison__1144.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 11:43 sweep n-2555 brief",
+  "enqueued_at": 1797525905.4717875
+ },
+ {
+  "job_id": "TLDR-1144",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1144.md",
+   "hq/lane_wakeup/Context/20261217-1144.session.log",
+   "hq/lane_wakeup/TestB/20261217-1143-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1143-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 113,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 1143 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1144 wakeup review evidence OPS-LANE-WAKEUP-ravi-R2 blocked picker re-offer sixth wake",
+  "enqueued_at": 1797525919.269154
+ },
+ {
+  "job_id": "TLDR-P1144",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1144.md",
+   "hq/lane_wakeup/Production/20261217-1144.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 82,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1144 picked none",
+  "enqueued_at": 1797525932.9559965
+ },
+ {
+  "job_id": "SWEEP-1146",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1141-resp.md",
+   "hq/team_ravi/context-20261217-1143__context__1143.md",
+   "hq/team_ravi/production-20261217-1142__production__1142.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
