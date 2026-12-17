@@ -535,6 +535,31 @@ def deviation_consumer(plans):
     import deviation_check
     return deviation_check.verdict(plans)
 
+def skill_bias_consumer(plans):
+    # queueR327: skill_bias_check was an orphan checker (rule-20 audit,
+    # queueR323) -- D32 one-sided bias gate ran only standalone, so
+    # quoting state via --check never measured skill migration debt.
+    # Audit shape: violations are counted and named, never refused
+    # here (skills predate D32); missing checker/skills refuses
+    # fail-closed so the measure cannot silently vanish.
+    import glob as _glob
+    import skill_bias_check
+    files = sorted(_glob.glob(os.path.join(
+        plans, "job_types", "_skills", "*.skill.md")))
+    if not files:
+        return 1, "REFUSED skill-bias unproven: no _skills/*.skill.md found"
+    total = 0
+    for f in files:
+        try:
+            text = open(f, encoding="utf-8").read()
+        except OSError as e:
+            return 1, f"REFUSED skill-bias unproven: {e.filename} unreadable"
+        errs, _counts = skill_bias_check.check_text(
+            text, os.path.basename(f))
+        total += len(errs)
+    return 0, (f"skill-bias audit: {total} violation(s) across "
+               f"{len(files)} skill file(s) (migration debt, D32)")
+
 def main(argv):
     if "--selftest" in argv:
         inst = [{"type_id": "A", "instance_id": "A-1", "lifecycle": "CLAIMABLE", "side": "noema"},
@@ -866,7 +891,19 @@ def main(argv):
         s7f = render(inst24, led24, cat24, now="T", gaps=set(),
                      holds={"G-HELD": {}}, coverage=cov24f)
         assert "RED GRADUATED NO PRODUCTION G-NOPROD" in s7f, s7f
-        print("pipeline selftest 43/43 PASS"); return 0
+
+        # queueR327 plants: skill-bias consumer -- audit counts debt
+        # without refusing, missing skills refuse fail-closed
+        with tempfile.TemporaryDirectory() as td:
+            os.makedirs(os.path.join(td, "job_types", "_skills"))
+            open(os.path.join(td, "job_types", "_skills",
+                              "X.skill.md"), "w").write(
+                "- Use a warm palette and centred composition.\n")
+            _sc, _sm = skill_bias_consumer(td)
+            assert _sc == 0 and "1 violation(s) across 1 skill" in _sm  # 44 debt counted
+            os.unlink(os.path.join(td, "job_types", "_skills", "X.skill.md"))
+            assert skill_bias_consumer(td)[0] == 1  # 45 missing refuses
+        print("pipeline selftest 45/45 PASS"); return 0
     _inst, _ledger, _catalog, _drafts, _queue, _holds = collect()
     _fresh, _why = ledger_freshness(PLANS, _inst)
     if not _fresh:
@@ -908,7 +945,9 @@ def main(argv):
         vcode, vmsg = deviation_consumer(PLANS); print(vmsg)
         # queueR322: mirror consumer (objquest23 owed wiring).
         mcode, mmsg = mirror_consumer(PLANS); print(mmsg)
-        return dcode or wcode or rcode or vcode or mcode
+        # queueR327: skill-bias consumer (orphan checker wiring).
+        scode, smsg = skill_bias_consumer(PLANS); print(smsg)
+        return dcode or wcode or rcode or vcode or mcode or scode
     write_atomic(dest, text)
     print(f"wrote {dest} ({len(text.splitlines())} lines)"); return 0
 
