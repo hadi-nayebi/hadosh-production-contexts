@@ -82,8 +82,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-noema-R9
 type_version: 12
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'blind check exit 1: chain_makers omits registry makers Forward-0406 (PDF-ASSEMBLE-U8-noema-REG5 DONE) and Production-0332 (PDF-ASSEMBLE-U8-ravi-REG5 DONE) for unit-08; lead must fix chain_makers
+  mint/registry and reactivate with change, worker must not hand-edit instance'
 objective: 'PDF-FRESH-CHECK v12 round 9, real owed work: unit-08 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/unit-08.pdf (sha256 123dac0fc06f697b9e0ce845e1e0e82bae99440980862c731f2e067d94640f69)
   has no fresh check on this exact sha yet and needs one before pdfscore can score unit-08 toward the 80 gate; independently score it against transcript/visual/structure standards. Same input both sides.
   R1 judged the ravi-assembled unit-08 variant (95c50a74); this noema-assembled variant sha was never fresh-checked, and pairs with the LEGIBILITY R10 reservoir fill on the same sha. Hadi 2026-12-16 23:41:
@@ -111,10 +112,10 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Reviews-0448
+claimed_at: '2026-12-17T09:50:50+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T09:53:40+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -160,7 +161,14 @@ minted_by: noema
 history:
 - 2026-12-17T07:33:01+00:00 PLANNED->PENDING minted
 - 2026-12-17T07:45:39+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T09:50:50+00:00 CLAIMABLE->CLAIMED by Reviews-0448
+- '2026-12-17T09:53:40+00:00 CLAIMED->BLOCKED blind check exit 1: chain_makers omits registry makers Forward-0406 (PDF-ASSEMBLE-U8-noema-REG5 DONE) and Production-0332 (PDF-ASSEMBLE-U8-ravi-REG5 DONE) for
+  unit-08; lead must fix chain_makers mint/registry and reactivate with change, worker must not hand-edit instance'
+kill_at: '2026-12-17T10:10:50+00:00'
+skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
+skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+claimed_head: a3fba42b9e7a7deb0b6d3b1a360971a4d6b9c7a4
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

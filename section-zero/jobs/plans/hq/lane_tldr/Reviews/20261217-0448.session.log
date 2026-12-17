@@ -1,0 +1,16 @@
+session_id: reviews-0448-f96a5c
+RUN sync diff-first seed reviews-20261217-0438 fetch 49/349 head a3fba42b9e7a7deb0b6d3b1a360971a4d6b9c7a4 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous 20261217-0438 WAKEUP + resp exit 0
+DECIDE resp exists, resp-debt escalation only, pick not blocked
+RUN SZ_HEAD_SHA=a3fba42b9e7a7deb0b6d3b1a360971a4d6b9c7a4 lane_wake.py --lane Reviews --worker Reviews-0448 --side noema --claim exit 0 CLAIMED PDF-FRESH-CHECK-U8-noema-R9
+RUN remote claim check x2: instance still CLAIMABLE, CLAIM-Reviews-0448 queued in pusher (queued is not landed)
+RUN read injected HISTORY + history files exit 0
+RUN sha256 pinned pdf/transcript/standards/segments/panel_map/record all match exit 0
+BLOCKED blind check verbatim exit 1 chain_makers omits Forward-0406 Production-0332
+DECIDE mint/registry defect, never hand-edit instance, no rendering or verdicts on incomplete blindness
+RUN registry grep: PDF-ASSEMBLE-U8-noema-REG5 DONE Forward-0406, PDF-ASSEMBLE-U8-ravi-REG5 DONE Production-0332 exit 0
+RUN jobs.py state PDF-FRESH-CHECK-U8-noema-R9 BLOCKED --note blind omission exit 0 ENG-state-09534069 queued
+SKIP minting (leads mint, stars before backlog)
+SKIP remaining 3 deliverable checks (no report/status/note, partial never merged)
+RUN WAKEUP deliverable check + commit queued TLDR-0448 (see seal)
