@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-2344",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261216-2344-resp.md",
+   "hq/lane_wakeup/Context/20261216-2344-resp.session.log",
+   "hq/lane_wakeup/Context/20261216-2344.md",
+   "hq/lane_wakeup/Context/20261216-2344.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 71,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context wakeup 2344 picked none exit 4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2344",
+  "enqueued_at": 1797482785.1487072
+ },
+ {
+  "job_id": "PDFFOCUS-2347h",
+  "author": "ravi",
+  "files": [
+   "job_types/_plan_jobs/production_holds.json"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C173 release SEG-IMAGE/SEG-DRAFT/ASSEMBLE production (n-2370 + r-1428); PANEL stays held v8-vs-v9",
+  "enqueued_at": 1797482824.5170696
+ },
+ {
+  "job_id": "SYNC-MERGE-2347",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71538.md",
+   "jobs/ctx/71773.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2348",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1430.md"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
