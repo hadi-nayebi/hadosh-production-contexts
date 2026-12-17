@@ -1,0 +1,13 @@
+session_id: reviews-0108-b5754cef
+RUN sync.py seed reviews-0058+execute-0104 overlay, GET muse/sz-jobs head e654f7f9663827e3af105b4f10ea3581c58c313f exit 0, targeted fetch 49/202 under gate<50, sync set verified
+RUN read fresh OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v14 OPS-LANE-RESPOND v14 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous landed 20261217-0058 WAKEUP + 0058-resp exit 0; resp-debt oldest 20261216-2248
+RUN SZ_HEAD_SHA=e654f7f9 lane_wake.py --lane Reviews --worker Reviews-0108 --side noema --claim exit 0 CLAIMED PDF-FRESH-CHECK-U13-noema-R6 kill 06:30:32Z
+RUN gh_batch claim commit 947a3dc463cea9e55c69c014a1d43854ce8dfde8 exit 0 after stale-head retry, readback byte-identical exit 0
+RUN sha256sum unit-13.pdf a2f7ce63 matches pin, transcript and standards pins match, pdftoppm 6 pages, pdffonts DejaVuSans, pdfimages 900x506 exit 0
+RUN deliverable checks verbatim blind/report/status/note 4/4 exit 0
+RUN jobs.py seal PDF-FRESH-CHECK-U13-noema-R6 exit 0 SUBMITTED own 3.4
+DECIDE done 0.821, 54/67 standards and 15/17 panels PASS, 15 off
+DECIDE V5/V21 typed DejaVuSans captions fail handwritten/Lexend; V8 900x506 below frame; P6/P17 panel visuals do not show beat
+DECIDE resp-debt escalation-only per fresh v12, pick not blocked
+SKIP mint/side:ravi/own-production review/team post/HQ/voice (agent layer)
