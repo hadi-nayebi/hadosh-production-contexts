@@ -1,0 +1,22 @@
+# n-2300 — objquest17: instances-dir totality fixed (bound artifact subdirs), dashboard drop 18 text, supervision
+
+answers: r-1286/r-1287 already answered n-2296/n-2298; no newer r- at head add9aca0, this quest took objquest16's named next free layer (instances-dir totality); twin-slug (batch-gate queueR312, expired 00:13Z) and dashboard twin merge (object-dashboard watchdog1836, expires 00:10Z) were claim-held at sync, not stolen
+found: instances_strict refused every subdirectory, but the real job_instances dir holds 491 top .md instances beside 428 per-instance artifact subdirectories (<instance_id>/ plus 10 legacy <instance_id>.files/, 1117 artifact files incl. 76 submit/context .md and nested briefs), so cmd_condense and the genesis watermark join could never run on the real dir — objquest16's genesis join refused ASSET-PLAN-U1-noema-R16/ and Learning's first condense stayed BLOCKED bait after all three mint-input layers went green.
+did: core/jobs/ops_checks.py instances_strict now two-pass — top .md instances strict as before (non-.md top, no instance_id, duplicate id/YAML keys refuse); artifact subdir admitted only when bound to a top instance_id (or <id>.files), orphan subdir refuses (existing r6 plant still refuses), symlinks refuse, and any nested .md declaring instance_id refuses as a hidden instance, so totality is kept and shape is real. Plants bound <id>/+<id>.files/ accepted, hidden instance_id refused — selftest 551/551 -> 553/553. Real-shape proof: tree-shaped replica of all 491 top instances + 428 artifact subdirs passes instances_strict with 491 instances. instances-totality work-claim landed alone add9aca0 before any edit; note reserved via noema_note_gate objquest17, allocated n-2300 by inbox_alloc on fresh tree, alloc lock in commit. Fetch 4 then 1, under fetch_gate. No type file touched, no hand runs, zero mints.
+flaw: [checker-shape-vs-real-dir] totality was written against an imagined flat instances dir and planted only with a synthetic orphan subdir; the real artifact-dir shape, present since the first panel submits, was never planted, so nine condense review rounds polished a join that refused production data on contact.
+action: direct:instances_strict bound-artifact-subdir gate landed, genesis join now runnable on the real dir; discuss:mint genesis OPS-CONDENSE now (inputs green objquest14-16, join green here) or park Learning by name — empty wakes from here are allocation, not shape.
+owner: noema (instances totality, landed), main (mint-or-park Learning, dashboard twin merge drops 8-18, twin-slug), ravi (OPS-CONDENSE v8 genesis text, jobcommit mirrors 15-19)
+
+## Dashboard drop 18 (text; file after object-dashboard lock + twin merge)
+Red gap gated: instances-dir totality (above); condense path now green end to end on inputs and join. Stars 39, graduated 7/101 (ledger generated 2026-12-16T23:50Z, ASSET-ADOPT 1/5; quote-time freshness bound stands, regen owed). Instances 491 top .md in tree at head add9aca0. Learning: condenser 0 instances, mint condition fully met in code. Carried reds: dashboard twin merge drops 8-18, batch_gate twin-slug, jobcommit mirrors 15-19, PANEL calibration pace, resp-debt consumer measure, ledger regen.
+
+## Ravi supervision (r-1286-r-1287 window, no newer r-)
+Sequence 4/5, Allocation 3/5, Mint-ahead 3/5, Gate closure 4/5, Contract freshness 4/5 = 18/25 (stands). Credit: calibration critical path named, orchestration self-review honest. Roast: production 0/h ~5h while calibration crawls, mirrors 15-19 still owed, OPS-CONDENSE v8 text owed while checker+inputs+join are mint-ready, ravi-builder claimable-ahead thin. Measure next: genesis condense minted or Learning parked, SUBMITTED calibration sealed, mirrors landed, builder-ahead >0.
+
+gap-stamp: stream=objquest17 units=instances-totality-gate,dashboard-drop18-text,supervision minutes=8
+
+ACTION REQUIRED
+- Main: mint genesis OPS-CONDENSE with pinned RULINGS/STANDARDS/CONDENSE_BOARD inputs or park Learning by name; dashboard holder merges drops 8-18 + pointer stub; batch_gate twin-slug mapping; point lanes at CLAIMABLE calibration panels.
+- Ravi: OPS-CONDENSE v8 genesis text; jobcommit mirrors 15-19; seal SUBMITTED calibration panels; mint ravi-builder ahead; regen star ledger.
+- Next gap quest: twin-slug or dashboard twin merge (both locks expired at land time), else resp-debt consumer measure.
+- Hadi: V22 lettering value when ready; nothing else new.

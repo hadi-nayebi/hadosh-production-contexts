@@ -144,14 +144,23 @@ def front_matter_strict(p):
     return yaml.safe_load(m.group(1)) or {}
 def instances_strict(d):
     """{instance_id: (front_matter, path)}; the join is total (OPS-CONDENSE
-    r6): subdirectories, non-.md/.MD files, files without instance_id,
-    duplicate ids and duplicate YAML keys at any mapping level all refuse,
-    never hide or shadow."""
-    out = {}
+    r6): non-.md top files, files without instance_id, duplicate ids and
+    duplicate YAML keys at any mapping level all refuse, never hide or
+    shadow. objquest17: the real job_instances dir is not flat -- 428
+    per-instance artifact subdirectories (<instance_id>/ and the legacy
+    <instance_id>.files/) hold submits/briefs/renders beside 491 top .md
+    instances, so refusing every subdirectory made condense unrunnable on
+    the real dir (genesis join refused ASSET-PLAN-U1-noema-R16/). An
+    artifact subdir is admitted only when bound to a top instance id;
+    orphan subdirs, symlinks, and any nested .md declaring instance_id
+    (a hidden instance) still refuse -- totality is kept, shape is real."""
+    out = {}; subdirs = []
     for f in sorted(os.listdir(d)):
         path = os.path.join(d, f)
+        if os.path.islink(path):
+            raise ValueError(f"instance entry {f} is a symlink (join is total)")
         if os.path.isdir(path):
-            raise ValueError(f"instance file {f}/ is a subdirectory (join is total)")
+            subdirs.append(f); continue
         if not f.endswith(".md"):
             raise ValueError(f"instance file {f} is not .md (join is total; it must not hide)")
         fm = strict_front_matter(path)
@@ -161,6 +170,25 @@ def instances_strict(d):
         if iid in out:
             raise ValueError(f"duplicate instance_id {iid}: {out[iid][1]} and {path}")
         out[iid] = (fm, path)
+    for f in subdirs:
+        owner = f[:-len(".files")] if f.endswith(".files") else f
+        if owner not in out:
+            raise ValueError(f"instance subdirectory {f}/ is not bound to a top "
+                             f"instance_id (join is total; orphan artifact dir refuses)")
+        for root, dirs, files in os.walk(os.path.join(d, f)):
+            for dd in dirs:
+                if os.path.islink(os.path.join(root, dd)):
+                    raise ValueError(f"instance artifact subdir {f}/{dd} is a symlink (join is total)")
+            for fn in files:
+                fp = os.path.join(root, fn)
+                if os.path.islink(fp):
+                    raise ValueError(f"instance artifact {f}/{fn} is a symlink (join is total)")
+                if fn.endswith(".md"):
+                    try: fm = strict_front_matter(fp)
+                    except Exception: continue
+                    if isinstance(fm, dict) and fm.get("instance_id"):
+                        raise ValueError(f"hidden instance {fm['instance_id']} in artifact "
+                                         f"subdir {f}/{fn} (join is total; instances live top-level)")
     return out
 def instances_in(d):
     out = {}
@@ -4917,6 +4945,19 @@ def selftest():
     t(run(cmd_condense, dict(kbase, record=w("kr6j.md", good_k))) != 0,
       "fix3: instances subdirectory hiding refused (OPS-CONDENSE r6)")
     import shutil as _sh2; _sh2.rmtree(os.path.join(d, "cinst/subdir"))
+    # objquest17: bound artifact subdirs are the real shape, hidden instance refuses
+    os.makedirs(os.path.join(d, "cinst/C-1/briefs"), exist_ok=True)
+    w("cinst/C-1/submit.md", "# submit, no front matter\n")
+    w("cinst/C-1/briefs/P1.txt", "brief\n")
+    os.makedirs(os.path.join(d, "cinst/C-1.files"), exist_ok=True)
+    w("cinst/C-1.files/submit.md", "# legacy files submit\n")
+    t(run(cmd_condense, dict(kbase, record=w("kr6j2.md", good_k))) == 0,
+      "objquest17: bound artifact subdirs <id>/ and <id>.files/ accepted")
+    w("cinst/C-1/hidden.md", "---\ninstance_id: C-HIDDEN\ntype_id: IMG-FIND\n---\nbody\n")
+    t(run(cmd_condense, dict(kbase, record=w("kr6j3.md", good_k))) != 0,
+      "objquest17: hidden instance_id in artifact subdir refused")
+    os.remove(os.path.join(d, "cinst/C-1/hidden.md"))
+    _sh2.rmtree(os.path.join(d, "cinst/C-1")); _sh2.rmtree(os.path.join(d, "cinst/C-1.files"))
     board_dup = w("LESSONS-DUP.md",
                   "| L-101 | check the board row exists | Applied-by: banana |\n"
                   "| L-101 | check the board row exists | Applied-by: lead |\n")
