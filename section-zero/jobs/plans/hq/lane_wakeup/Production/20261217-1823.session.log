@@ -1,0 +1,18 @@
+session_id: prod-worker-20261217-1823-309287
+18:23:47 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+18:23:47 step 1 EXIT 0 seen 
+18:23:47 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+18:23:47 step 2 EXIT 0 🔴 REPEATED A-123 WORKER · apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it · evidence: Production 2329 lane_wa
+18:23:47 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+18:23:47 step 3 EXIT 0 production 
+18:24:09 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1823 --side ravi --run-kind production --claim
+18:24:16 step 4 EXIT 5 kill-scan undecided OPS-LANE-RESPOND-noema-R13: side=noema scanner side=ravi past kill_at 2026-12-17T23:02:40+00:00 — owner side kills its own (r-1294) kill-scan undecided PDF-LEGIBILITY-U4-noema-CAL9: side=noema scanner side=ravi past kill_at 2026-12-17T22:38:12+00:00 — owner side kills its own
+18:24:31 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U4S1P3-noema-CAL2
+18:24:32 step 5 EXIT 0 PDF-PANEL-IMAGE-U4S1P3-noema-CAL2             PENDING    p2 C3:paired copy PDF-PANEL-IMAGE-U4S1P3-ravi-CAL2 pins different inputs; C3:paired copy PDF-PANEL-IMAGE-U4S1P3-ravi-CAL2 input_sha differs (084b3feecf8b vs 0e557c52ba81) 
+18:24:57 step 6 RUN read both CAL2 copies front matter + deps
+18:24:57 step 6 EXIT 0 both copies read
+18:25:16 step 7 RUN git hash-object pin check + dep lifecycle
+18:25:16 step 7 EXIT 0 pins/deps checked
+18:25:38 step 8 RUN jobs.py critique pass3 flagged
+18:25:39 step 8 EXIT 0 ENG-COMMIT QUEUED ENG-critique-18253800 1 file(s) 2026-12-17 18:25:39 QUEUED ENG-critique-18253800 catalog/done (rowless): engine critique: PDF-PANEL-IMAGE-U4S1P3-noema-CAL2 (1 files, depth 1) CRITIQUE PDF-PANEL-IMAGE-U4S1P3-noema-CAL2 pass 3 flagged by Production 
+18:26:19 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1823 wakeup --files TLDR log --author ravi
