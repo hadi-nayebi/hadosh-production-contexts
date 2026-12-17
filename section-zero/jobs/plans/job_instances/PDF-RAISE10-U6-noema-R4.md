@@ -173,7 +173,19 @@ chain_makers:
 minted_by: ravi
 same_input_reason: 'R4 refill of R3 (to invalidate): same owed unit-06 input, gate/build/chain/depends pins corrected'
 input_sha: e2935ceea7ae2cbb379eebd442a1a463ce681f2a
-critique: []
+critique:
+- pass: 1
+  by: RAISE10U6-0414
+  at: '2026-12-17T09:16:52+00:00'
+  verdict: clean
+  note: 'pass1 Ravi: mint_critique audit 0 findings, mint_input_gate OK, same input_sha e2935cee both sides (legibility bound to DONE ravi R10, not HELD noema R10), gate verbatim exit 0, maker simulated-claim PASS, build_entry S9, neighbours pinned, video_json absence named, accept_output false; pass 2 owed Noema lanes'
+  side: ravi
+- pass: 1
+  by: Production
+  at: '2026-12-17T09:18:31+00:00'
+  verdict: flagged
+  note: 'audit p0 clean; pair same input 9/9 source pins match git hash-object both copies, deps PDF-ASSEMBLE-U6-ravi-REG3 + PDF-LEGIBILITY-U6-ravi-R10 DONE, v9 aligned embedded=type_version, objective true R4 distinct, legibility gate check exit 0 (10/10 pass fail_count 0), chain_makers [TestB-0104], fresh status done 0.679 on source sha fits floor60/held<=79. FLAG: both copies target+may_create the SAME unit-dir RAISE10_430976d4...md and .build.log (only pdf/consolidation/submit are side-named), so the second side run overwrites the first side raise report+build log and both score/changes checks bind the same raise-file: two-sided outputs not independent, first evidence destroyed. Audit does not compare pair target_files overlap. Fix: side-name raise file+build log per copy (or instance .files/) and rebind checks, audit must refuse shared target/may_create paths across a pair.'
+  side: ravi
 history:
 - 2026-12-17T09:11:15+00:00 PLANNED->PENDING minted
 ---

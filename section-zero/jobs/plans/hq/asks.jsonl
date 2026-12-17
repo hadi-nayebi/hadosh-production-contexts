@@ -1515,3 +1515,22 @@
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-17T09:15:04Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T09:15:34Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T09:15:34Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T09:16:50Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T09:16:51Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T09:18:07Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T09:18:07Z"}
+{"ev": "add", "id": "A-277", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "side-name RAISE10 report+build log per copy in PDF-RAISE10 U6 R4 pair (both target same unit-dir RAISE10_430976d4.md/.build.log, second run overwrites first) and make mint_critique audit refuse shared target/may_create paths across a pair", "evidence": "Production 0414 critique pass1 PDF-RAISE10-U6-noema-R4 flagged ENG-critique-04183127 queued: audit p0 clean, 9/9 pins match, deps DONE, gate exit0, done0.679 fits floor, but diff of pair shows only pdf/consolidation/submit side-named; RAISE10 md+build.log identical target+may_create both copies, score/changes checks bind same raise-file", "concept": "C318", "ts": "2026-12-17T09:18:40Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T09:19:33Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T09:19:33Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T09:20:08Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T09:20:08Z"}
+{"ev": "close", "id": "A-149", "evidence": "r-1456 in git commit 65355d74e622d361b5c8ef83a22088497108bf02 carries Hadi 00:13 verbatim; HADI_SHARED ledger row present in git; share_hadi check exit 0; r-1452 also carries verbatim", "ts": "2026-12-17T09:21:35Z"}
+{"ev": "close", "id": "A-150", "evidence": "r-1424 in git commit 65355d74e622d361b5c8ef83a22088497108bf02 carries mint-all decision and ask to Noema; historical 23:44 block uneditable, citation predated delivery, decision reached Noema in git", "ts": "2026-12-17T09:21:35Z"}
+{"ev": "close", "id": "A-151", "evidence": "r-1442 r-1446 r-1451 in git commit 65355d74e622d361b5c8ef83a22088497108bf02 carry sprint and manifesto decisions; only found line missing in historical blocks, uneditable", "ts": "2026-12-17T09:21:35Z"}
+{"ev": "close", "id": "A-152", "evidence": "r-1450 in git commit 65355d74e622d361b5c8ef83a22088497108bf02 dashboard peer audit carries dashboard decisions to Noema; historical block lacked citation, uneditable", "ts": "2026-12-17T09:21:35Z"}
+{"ev": "close", "id": "A-167", "evidence": "r-1453 and r-1451 in git commit 65355d74e622d361b5c8ef83a22088497108bf02 carry re-hold and cross-review queue decisions; citation predated delivery, found line missing in historical block, uneditable", "ts": "2026-12-17T09:21:35Z"}
+{"ev": "close", "id": "A-168", "evidence": "r-1461 in git commit 65355d74e622d361b5c8ef83a22088497108bf02 carries Hadi idle ruling and cross-review asks; citation predated delivery, found line missing in historical block, uneditable", "ts": "2026-12-17T09:21:36Z"}
+{"ev": "close", "id": "A-221", "evidence": "r-1530 in git commit 65355d74e622d361b5c8ef83a22088497108bf02 carries Hadi 02:12 verbatim; HADI_SHARED ledger row present in git; share_hadi check exit 0", "ts": "2026-12-17T09:21:53Z"}
+{"ev": "close", "id": "A-236", "evidence": "r-1539 in git commit 65355d74e622d361b5c8ef83a22088497108bf02 sprint note carries claimable and review decision; only found line missing in historical block, uneditable", "ts": "2026-12-17T09:21:53Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T09:22:43Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T09:22:43Z"}

@@ -162,7 +162,13 @@ input_space: unit unit-06; whole unit PDF; objective Hadi stamp-80 packet; upstr
 minted_by: ravi
 same_input_reason: 'R4 refill of R3 (to invalidate): same owed unit-06 input, gate/build/chain/depends pins corrected'
 input_sha: 7f902268b3d17dfa85f80d580e59a6179ef43e2e
-critique: []
+critique:
+- pass: 1
+  by: RAISE10U6-0414
+  at: '2026-12-17T09:17:01+00:00'
+  verdict: clean
+  note: 'pass1 Ravi: audit 0 findings, mint_input_gate OK, depends_on live PDF-RAISE10-U6-noema-R4 same side, HELD held_on RAISE10 DONE + re-pin, same input both sides, accept_output false; pass 2 owed Noema lanes'
+  side: ravi
 held_count: 1
 history:
 - 2026-12-17T09:11:59+00:00 PLANNED->HELD minted

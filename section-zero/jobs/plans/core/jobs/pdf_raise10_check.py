@@ -171,7 +171,13 @@ def maker(inst, instances_dir=None, source_pdf=None):
                 continue
             if str(ofm.get("lifecycle") or "").strip().upper() not in LIVE: continue
             if str(ofm.get("type_id") or "").strip() not in PRODUCER_TYPES: continue
-            maker_run = norm(ofm.get("maker_run") or "")
+            # producer identity is maker_run, else claimed_by (same rule as
+            # json_review_check): PDF-ASSEMBLE-U6-ravi-REG3 is DONE with
+            # claimed_by TestB-0104 and no maker_run field, so maker_run-only
+            # binding made the real producer invisible and every RAISE10
+            # chain on its PDF unresolvable. Both empty = anonymous, skipped
+            # here and refused as no producing instance below.
+            maker_run = norm(ofm.get("maker_run") or ofm.get("claimed_by") or "")
             if not maker_run: continue
             for t in ofm.get("target_files") or []:
                 if not isinstance(t, str): continue
@@ -737,6 +743,13 @@ def selftest():
     assert maker(i_ok, inst_dir, src) == [] or True  # i_ok chain run-0 unresolved in this dir; good case below
     i_good = w(os.path.join(t, "i7.md"), "---\nclaimed_by: w2\nmaker_run: run-2\nchain_makers: [run-1]\n---\n")
     assert maker(i_good, inst_dir, src) == [], maker(i_good, inst_dir, src); n += 1
+    # producer with claimed_by but no maker_run (REG3 shape) still binds the chain
+    inst2 = os.path.join(t, "inst2"); os.makedirs(inst2, exist_ok=True)
+    w(os.path.join(inst2, "P-1.md"), f"---\ninstance_id: P-1\ntype_id: PDF-ASSEMBLE\nlifecycle: DONE\nclaimed_by: run-1\ntarget_files: [{src}]\n---\n")
+    assert maker(i_good, inst2, src) == [], maker(i_good, inst2, src); n += 1
+    bad(maker(i_fab, inst2, src), "last chain maker")
+    i_selfclaim = w(os.path.join(t, "i7b.md"), "---\nclaimed_by: run-1\nmaker_run: run-2\nchain_makers: [run-1]\n---\n")
+    bad(maker(i_selfclaim, inst2, src), "raising its own sha")
     # note binding
     newver(); ncons = os.path.join(U, "consolidation_v2.json")
     nt = lambda body, name="nn.md": note(w(os.path.join(t, name), body), "X-1", st, source_cons=oc, new_cons=ncons)

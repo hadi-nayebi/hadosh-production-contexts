@@ -214,11 +214,39 @@ history:
 - 2026-12-17T08:48:29+00:00 CLAIMABLE->CLAIMED by Execute-0346
 - 2026-12-17T08:49:52+00:00 CLAIMED->RUNNING
 - 2026-12-17T08:49:52+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-ASSEMBLE-U11-noema-REG4/unit-11.pdf
+- '2026-12-17T09:20:11+00:00 SUBMITTED->SUBMITTED review reassigned ravi-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-17T08:49:52+00:00, age 30m, no cross-review stamp (Hadi
+  22:08; deadline source review p90 28m, bottleneck audit)'
 kill_at: '2026-12-17T09:08:29+00:00'
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-ASSEMBLE-U11-noema-REG4/unit-11.pdf
+reassigned_from: ravi-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T08:49:52+00:00, age 30m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T09:20:11+00:00'
+reassign_check_evidence:
+- pinned plans/context/STANDARDS.draft.json (working file differs from pin; check reads the pinned bytes)
+- check pdf exit 1
+- ")\n                  ^^^^^^^^^^^^^^^\n  File \"/tmp/engpin-zf_qbe0v/plans/core/jobs/pdf_checks.py\", line 130, in pdf_pages\n    data = open(path, \"rb\").read()\n           ^^^^^^^^^^^^^^^^\nFileNotFoundError:\
+  \ [Errno 2] No such file or directory: 'plans/job_instances/PDF-ASSEMBLE-U11-noema-REG4/unit-11.pdf'"
+- check sha_record exit 3
+- REFUSED missing plans/job_instances/PDF-ASSEMBLE-U11-noema-REG4/unit-11.pdf
+- check segment_coverage exit 0
+- check scene_lines exit 1
+- ")\n                  ^^^^^^^^^^^^^^^\n  File \"/tmp/engpin-zf_qbe0v/plans/core/jobs/pdf_checks.py\", line 130, in pdf_pages\n    data = open(path, \"rb\").read()\n           ^^^^^^^^^^^^^^^^\nFileNotFoundError:\
+  \ [Errno 2] No such file or directory: 'plans/job_instances/PDF-ASSEMBLE-U11-noema-REG4/unit-11.pdf'"
+- check panel_map exit 1
+- 'pdf unreadable: plans/job_instances/PDF-ASSEMBLE-U11-noema-REG4/unit-11.pdf: [Errno 2] No such file or directory: ''plans/job_instances/PDF-ASSEMBLE-U11-noema-REG4/unit-11.pdf'''
+- check hq_note exit 0
+- check score_source exit 0
+- check caption_font exit 1
+- '[] emb-sub True'
+- sha256 plans/job_instances/PDF-ASSEMBLE-U11-noema-REG4/record.txt 6e8c47ab52647077bf495435401ea23ddae952b7fab7456228f4739551c8456b
+- sha256 plans/job_instances/PDF-ASSEMBLE-U11-noema-REG4/record.txt 6e8c47ab52647077bf495435401ea23ddae952b7fab7456228f4739551c8456b
+- sha256 plans/job_instances/PDF-ASSEMBLE-U11-noema-REG4/panel_map.json 87774864d68dc1fbdb6a0aea579e1ddeb50f038ddbe0cde13041604496c897ec
+- sha256 plans/hq/inbox_noema/PDF-ASSEMBLE-U11-noema-REG4-submit.md 180b7192ebf32f10803705374ad9b905e57a95ba301565cd8b5eab26ee89c212
+- sha256 plans/job_instances/PDF-ASSEMBLE-U11-noema-REG4/record.txt 6e8c47ab52647077bf495435401ea23ddae952b7fab7456228f4739551c8456b
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

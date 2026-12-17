@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U11-noema-R9
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 9 unit-11 at v16, noema side: judge the unit-11 assembled PDF plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/unit-11.pdf (sha256 65eb160ee3ceaad4816ad57da2a74fa46390c3ef33a575cd8d0d375f2bb09538,
   real owed production input, this pdf_sha never legibility-judged); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json V43) plus banned default-sans set;
@@ -248,12 +248,21 @@ history:
 - 2026-12-17T08:53:18+00:00 CLAIMABLE->CLAIMED by Forward-0351
 - 2026-12-17T08:55:17+00:00 CLAIMED->RUNNING
 - 2026-12-17T08:55:17+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U11-noema-R9/checklist.json
+- 2026-12-17T09:17:37+00:00 SUBMITTED->IN_REVIEW by ravi-TestB-agent
+- 2026-12-17T09:17:37+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T09:13:18+00:00'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: 314c842b8ea6c08372d9e270bfab105fd18a2f68
 seal_output: plans/job_instances/PDF-LEGIBILITY-U11-noema-R9/checklist.json
+reviewed_at: '2026-12-17T09:17:37+00:00'
+review_wait_minutes: 22.3
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: cross-review checks 6/6 extracted renders
+  at: '2026-12-17T09:17:37+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
