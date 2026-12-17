@@ -1,0 +1,12 @@
+session_id: fwd1057-c093f00076e84987
+RUN sync.py head GET git/ref/heads/muse/sz-jobs exit 0 head 0061a192f87aa29f5864629f86f919c3b070d8e8 tree 40767 not truncated
+RUN freshness diff vs 1051 base exit 0 critical OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v15 / lanes.noema.yaml Forward builder max_claimed 1 fresh; 9 direct instance files stale
+RUN targeted fetch 25 files (<50 gate) exit 0 all 200 (9 instances, 3 core/jobs, Forward 1051 pair, inbox tails, plan tails)
+RUN sync-set presence check exit 0 all named paths present locally incl TRANSCRIPT_LOCKED.md per unit
+RUN lane_wake.py --lane Forward --worker Forward-1057 --side noema --claim (SZ_HEAD_SHA set) exit 5 picked none, critique offered OPS-LANE-RESPOND-ravi-R6 pass 2; resp-debt ESCALATION debt=1 oldest 20261217-1041
+BLOCKED no claimable builder work: blocked own u5p6/u5p7, mint-on-empty lane mismatch + FETCH_HEAD gate + production holds
+RUN mint_critique.py audit --ids OPS-LANE-RESPOND-ravi-R6 exit 0 p1 clean; pins match remote tree; dep DONE; report present remote
+RUN jobs.py critique OPS-LANE-RESPOND-ravi-R6 --pass 2 --by Forward --side noema --verdict clean exit 0 ENG-critique-16004777 lifecycle PENDING
+DECIDE resp-debt escalation-only per fresh OPS-LANE-TLDR v12 do_not_pick_when, not a pick block; unclosed pairs carried to actions
+DECIDE critique clean not flagged: self targets, dep DONE, pins current, resp absent
+SKIP minting (lane never mints), side:ravi pick, team/HQ/inbox post, voice note, resp writing (worker layer only)
