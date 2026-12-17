@@ -1,0 +1,8 @@
+session_id: fwd1333-f7c65aa5842d2564
+RUN read previous Forward 1321 WAKEUP/session log local unlanded copy + 1300 WAKEUP at last verified head f6481bb9: 1321 picked none rate-limit block commit queued TLDR-1321 no resp; 1300 picked none ledger-held candidates commit 4b6d38ad readback 403, exit 0
+RUN gh_push call/R GET git/ref/heads/muse/sz-jobs: 403 API rate limit exceeded 2026-12-17 18:36:46 UTC request 2907:23F31F:B5C967:208DE7B:6B242BBE, exit 0 (status captured)
+BLOCKED GitHub rate limit hard stop, second consecutive wake: no further GitHub requests this run; fresh head, fresh type versions, 1300/1321 resp state all unconfirmed; missing response >1 wake (1321 unlanded, no resp possible)
+DECIDE no lane_wake --claim on stale 1300 tree: claim-commit must land in git before work, impossible under rate limit; stale claim risks collision
+RUN read last-verified contracts locally as plain text: OPS-LANE-TLDR v12, OPS-LANE-RESPOND v15, lanes.noema.yaml Forward builder max_claimed 1, exit 0
+SKIP generation work: nothing claimed, nothing minted, never side:ravi
+DECIDE WAKEUP + session log written locally only, commit queued TLDR-1333; responding agent lands 1321 then 1333 first when budget returns, then closes resp debt oldest-first; worker never pre-writes resp, no audio, no team/HQ/inbox post
