@@ -1031,3 +1031,10 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T05:54:36Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T05:54:55Z"}
 {"ev": "add", "id": "A-177", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "truth", "what": "escape the apostrophe in PDF-SEG-DRAFT v18 deliverable-2 check (previous panel'?s) so the parsed check runs in a shell verbatim, or make the check runner transport code via argv", "evidence": "Production 0053 PDF-SEG-DRAFT-U8S3-noema-REG2 check2 parsed from front matter exit 2 shell syntax error at panel'?s; jq part exit 0 and python part via argv exit 0, checks 5/5 in substance", "concept": "C312", "ts": "2026-12-17T05:56:14Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T05:57:56Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T05:57:56Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T05:58:00Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T05:58:01Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T05:58:02Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T05:58:03Z"}
+{"ev": "add", "id": "A-178", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix mint-on-empty PDF-FRESH-CHECK queue head: R7 input_sha repeats R6 so mint fails and entry left at queue head", "evidence": "TestB 0056 lane_wake MINT-ON-EMPTY mint PDF-FRESH-CHECK-U13-ravi-R7 failed input_sha 9a6f1e90d636 repeats R6, entry left at queue head", "concept": "C319", "ts": "2026-12-17T05:58:05Z"}

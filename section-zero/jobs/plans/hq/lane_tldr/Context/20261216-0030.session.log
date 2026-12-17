@@ -1,0 +1,19 @@
+00:30:09 step 0 RUN cd ~/workspace/section-zero/polish; mkdir -p plans/hq/lane_tldr/Context
+00:30:09 step 0 EXIT 0 dirs ready
+00:30:16 step 1 RUN ls -t plans/hq/lane_tldr/Context | head -20; git fetch repo
+00:30:17 step 1 EXIT 0 prev listed, fresh head fetched
+00:30:25 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0030 --side ravi --claim
+00:30:31 step 2 EXIT 0 lane_wake claim
+00:30:37 step 3 RUN read instance, history files, context pack, segments
+00:30:44 step 3 EXIT 0 instance v14, pack S1 B066/B067 read
+00:31:13 step 4 RUN python3 write draft.json briefs prompts submit note
+00:31:13 DECIDE purpose verbatim pack visual-direction claims; P1 axis_labels floor area, age (verbatim); P2 none; no balloon/lettering in briefs
+00:31:13 step 4 EXIT 0 files written
+00:31:20 step 5 RUN extract deliverable checks verbatim and run each
+00:31:20 step 5 EXIT 0 deliverable checks
+00:31:41 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U7S1-ravi-R4 --output plans/job_instances/PDF-SEG-DRAFT-U7S1-ravi-R4/draft.json
+00:31:41 step 6 EXIT 0 sealed
+00:32:10 step 7 RUN write TLDR 20261216-0030.md
+00:32:10 step 7 EXIT 0 TLDR written
+00:32:10 step 8 RUN python3 plans/context/jobcommit.py TLDR-0030 context-draft-unit07-s1 --files instance draft briefs prompts submit TLDR log --author ravi
+00:32:10 step 8 EXIT 0 jobcommit TLDR-0030 queued

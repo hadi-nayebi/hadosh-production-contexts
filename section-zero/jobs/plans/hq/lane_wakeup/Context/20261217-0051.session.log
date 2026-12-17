@@ -1,0 +1,13 @@
+session_id: ctx-worker-20261217-0051-5055-1797486672
+00:51:16 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens
+00:51:21 step 1 EXIT 0 fetch lock shallow.lock FETCH_HEAD c6e68c436 stale; asks 16 open repeated; lens production
+00:51:21 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0051 --side ravi --claim
+00:52:16 step 2 EXIT 0 REVIEW PDF-LEGIBILITY-U8-ravi-R6 deadline fallback age47m resp-debt5
+00:52:16 step 3 RUN inspect instance+type+deliverables
+00:52:29 step 3 EXIT 0 instance IN_REVIEW claimed TestB-2346 checklist 15 fail; 0042/0047/0049 resps accepted unstamped
+00:52:29 step 4 RUN rerun 6 deliverable checks verbatim + sample claims sha/pdffonts/caption
+00:52:44 step 4 EXIT 0 checks 6/6 sha matches pdffonts DejaVuSans only caption 4.05 norm 10.94
+00:52:44 DECIDE worker does not stamp; agent action 1 must stamp jobs.py review, routing a1 away caused 0042/0047/0049 loop
+00:52:44 step 5 RUN write TLDR 0051 + jobcommit TLDR-0051
+00:52:44 step 5 EXIT 0 TLDR written
+00:52:52 step 6 RUN jobcommit retry with instance+deliverables+submit note per gate refusal exit35

@@ -1,0 +1,72 @@
+{
+ "panels": [
+  {
+   "panel_id": "P4",
+   "beat_ids": [
+    "B079.4"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P4",
+     "text": "From out here, each arrow shows up as a single point, where it reaches the surface."
+    }
+   ],
+   "effect": "Many arrow stems shrink to single glowing points where they reach the curved hypersphere surface, their paths below the surface hidden in darkness.",
+   "purpose": "each arrow is only a point where it reaches the surface",
+   "panel_brief": "Purpose: each arrow is only a point where it reaches the surface. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark void: a vast curved hypersphere surface in real 3D filling the lower frame, dozens of slender arrow stems arriving from above and shrinking to single bright points exactly where each one reaches the surface, nothing visible below the surface, every surface blank with no readable marks anywhere.",
+   "axis_labels": [
+    "twelve thousand dimensions"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG2/briefs/P4.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG2/briefs/P4.prompt.txt"
+  },
+  {
+   "panel_id": "P5",
+   "beat_ids": [
+    "B079.5"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P5",
+     "text": "But every arrow is a whole path through those twelve thousand dimensions."
+    },
+    {
+     "panel_id": "P5",
+     "text": "Where it begins, and the local maps it passes through on the way, stay hidden."
+    }
+   ],
+   "effect": "One arrow stem glows faintly down into the dark interior past a few faint local map patches along its path, then fades; every other arrow stays a point on the surface.",
+   "purpose": "its whole path through those twelve thousand dimensions stays hidden",
+   "panel_brief": "Purpose: its whole path through those twelve thousand dimensions stays hidden. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark void: the curved hypersphere surface in real 3D seen from outside, one single arrow stem glowing faintly as it continues down into the dark interior, passing a few faint small grid patches along its path before fading into black, all other arrows reduced to plain points on the surface, every surface blank with no readable marks anywhere.",
+   "axis_labels": [
+    "twelve thousand dimensions"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG2/briefs/P5.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG2/briefs/P5.prompt.txt"
+  },
+  {
+   "panel_id": "P6",
+   "beat_ids": [
+    "B079.6"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P6",
+     "text": "Seeing inside takes a new way of looking, and we'll build it later."
+    },
+    {
+     "panel_id": "P6",
+     "text": "For now, let's stay on the surface."
+    }
+   ],
+   "effect": "The view holds on the hypersphere surface and turns toward it, the interior staying dark and hidden while the surface points fill the frame.",
+   "purpose": "seeing inside takes a new way of looking built later and for now we stay on the surface",
+   "panel_brief": "Purpose: seeing inside takes a new way of looking built later and for now we stay on the surface. Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark void: the curved hypersphere surface in real 3D turning to fill the whole frame, its many single glowing points spread across the surface like a star field on a sphere, the interior completely dark and unseen, every surface blank with no readable marks anywhere.",
+   "axis_labels": [
+    "twelve thousand dimensions"
+   ],
+   "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG2/briefs/P6.txt",
+   "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG2/briefs/P6.prompt.txt"
+  }
+ ]
+}

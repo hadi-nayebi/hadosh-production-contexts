@@ -1,0 +1,20 @@
+session_id: testb-worker-20261217004846-0641c58c
+00:48:46 step 0 RUN ls lane dir + date; read OPS-LANE-WAKEUP v14 + previous TLDR 0044
+00:48:46 step 0 EXIT 0 stamp 20261217-0048
+00:48:46 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:48:50 step 1 EXIT 0 fetch done
+00:48:54 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+00:48:58 step 2 EXIT 0 seen; open asks listed; lens growth
+00:48:58 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0048 --side ravi --claim
+00:49:30 step 3 EXIT 0 REVIEW PDF-LEGIBILITY-U10-ravi-R8 deadline fallback, INJECTED review+type only
+00:49:30 step 4 RUN cat instance; cat type PDF-LEGIBILITY; ls deliverables
+00:49:44 step 5 RUN python3 rerun 6 deliverable checks verbatim from instance fm
+00:49:49 step 6 RUN sample 5 claims: panel_ids file, pdftotext pages, font sizes via pdftohtml -xml, render dims
+00:50:11 step 7 RUN asks.py suggest PDF-LEGIBILITY caption cap height; asks.py add LANE caption_px font-size vs cap-height
+00:50:34 step 7 EXIT 0 A-173 registered
+00:50:34 step 8 RUN write TLDR 20261217-0048.md with open-ask lines from asks output
+DECIDE fallback review evidence only, worker does not stamp (picker instruction); verdict evidence supports yes (6/6, sampled 5/5 true), agent stamps
+00:50:39 step 8 EXIT 0 TLDR written, 26 open asks reprinted
+00:50:39 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0048 "TestB 0048 fallback review PDF-LEGIBILITY-U10-ravi-R8" --files plans/hq/lane_wakeup/TestB/20261217-0048.md plans/hq/lane_wakeup/TestB/20261217-0048.session.log plans/hq/asks.jsonl --author ravi
+00:50:46 step 9 EXIT 35 jobcommit REFUSED instance not in --files (review pick gate)
+00:50:46 step 10 RUN jobcommit TLDR-B0048 with instance+checklist+renders+submit note added per gate

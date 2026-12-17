@@ -1,0 +1,20 @@
+session_id: testb-worker-20261217005428-0f1b9f6d
+00:54:31 step 0 RUN date; ls lane dir; read OPS-LANE-WAKEUP v14 + previous TLDR 0051
+00:54:31 step 0 EXIT 0 stamp 20261217-0054
+00:54:31 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:54:33 step 1 EXIT 0 fetch done
+00:54:36 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+00:54:36 step 2 EXIT 0 asks seen/open/lens saved
+00:54:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0054 --side ravi --claim
+00:55:02 step 3 EXIT 0 claim output saved
+00:55:05 step 4 RUN cat instance PDF-SEG-DRAFT-U7S1-ravi-REG1; ls deliverables; head type PDF-SEG-DRAFT
+00:55:18 step 4 EXIT 0 instance read IN_REVIEW maker Context-0011
+00:55:18 step 5 RUN python3 rerun deliverable checks verbatim from instance fm
+00:55:33 step 5 EXIT 0 checks 4/5 verbatim, check2 exit2 A-153, repaired exit0
+00:55:33 step 6 RUN sample panels P1 P2 vs transcript/context, briefs/prompts
+00:55:47 step 6 EXIT 0 sampled P1/P2 both correct, axis floor area/age carried both
+00:55:47 step 7 RUN write TLDR 20261217-0054.md with 28 open-ask lines
+DECIDE fallback review evidence only, worker does not stamp; verdict evidence supports yes (4/5 verbatim + check2 logic repaired exit0 A-153, sampled 2/2 panels correct), agent stamps
+00:55:47 step 7 EXIT 0 TLDR written
+00:55:52 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0054 "TestB 0054 fallback review PDF-SEG-DRAFT-U7S1-ravi-REG1" --files <instance+deliverables+TLDR+log+asks> --author ravi
+00:55:52 step 8 EXIT 0 jobcommit TLDR-B0054

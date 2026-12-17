@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U8S3-noema-REG2
 type_version: 18
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round (Hadi 2026-12-16 23:38-23:42, graduated type re-tested): run_kind test, earns no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL
   reopens the type (proposal to Noema, not settled). PDF-SEG-DRAFT v18 draft unit-08 S3 panels P4,P5,P6 (B079.4,B079.5,B079.6) from PDF-SEG-CONTEXT-U8S3-ravi-PROD context pack. Owed work: unit-08 S3 production
@@ -157,13 +157,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0053
+claimed_at: '2026-12-17T05:54:08+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T05:56:03+00:00'
+own_minutes: 1.9
 attempts: 0
 side: noema
 run_kind: test
@@ -193,7 +193,27 @@ input_sha: 1680956e1f919e4b5debcccc76434e76d9a9e33b
 history:
 - 2026-12-17T04:58:32+00:00 PLANNED->PENDING minted
 - 2026-12-17T05:00:38+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T05:54:08+00:00 CLAIMABLE->CLAIMED by Production-0053
+- 2026-12-17T05:56:03+00:00 CLAIMED->RUNNING
+- 2026-12-17T05:56:03+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG2/draft.json
+- 2026-12-17T05:57:51+00:00 SUBMITTED->IN_REVIEW by ravi-Production-agent
+- 2026-12-17T05:57:51+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-17T06:14:08+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
+skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+run_by_other_side: ravi-Production after 53m claim deadline
+paired_makers:
+- Production
+- TestB
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG2/draft.json
+reviewed_at: '2026-12-17T05:57:51+00:00'
+review_wait_minutes: 1.8
+review:
+  by: ravi-Production-agent
+  verdict: 'yes'
+  evidence: draft P4-P6 beats B079.4-6, axis labels identical, checks 5/5 substance
+  at: '2026-12-17T05:57:51+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

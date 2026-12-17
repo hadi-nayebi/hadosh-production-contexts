@@ -1,0 +1,32 @@
+session_id: testb-worker-20261217004041-dc4afad3
+00:40:41 step 0 RUN ls lane dir + date; read previous TLDR 0035 + OPS-LANE-WAKEUP v14
+00:40:41 step 0 EXIT 0 stamp 20261217-0040, previous TLDR shape read, 0035 resp not yet present
+00:40:45 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:40:47 step 1 EXIT 0 fetch muse/sz-jobs; warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home/hatch/workspace/section-zero/repo/.git/shallow.lock': File exists.  Another git process seems to be
+00:40:50 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+00:40:51 step 2 EXIT 0 asks seen/open/lens captured to scratch/testb-0040-asks.txt
+00:40:55 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0040 --side ravi --claim
+00:41:28 step 3 EXIT 0 lane_wake output in scratch/testb-0040-wake.txt
+00:41:37 step 4 RUN cat instance + history 6 files (heads) + _later
+00:41:37 step 4 EXIT 0 history+instance captured scratch/testb-0040-history.txt
+00:41:43 step 5 RUN cat segments.json U14 PROD + transcript unit-14 + REG1 pack example; sha256 sources
+00:41:43 step 5 EXIT 0 source captured scratch/testb-0040-source.txt
+00:41:49 step 6 RUN git -C repo rev-parse FETCH_HEAD; ls-tree FETCH_HEAD cited source paths; verify blob shas vs instance source
+00:41:49 step 6 EXIT 0 cite verification captured
+00:41:57 step 7 RUN grep lifecycle/claimed_by PDF-SEG-CONTEXT-U14S1-ravi-PROD.md + PDF-SEGMENT-U14-ravi-PROD.md (prev-segment + producer DONE check)
+00:41:57 step 7 EXIT 0 prev/producer lifecycle read
+DECIDE Purpose first answering B106 opening question; carry_in unit-14/S1 with tray/token-space state from B106.3; exact B106.4/B106.5 narration; threads only from words before it (transcript objective fix); standards subset T1 T2 V2 V5 V7 V41 (unit-14 WORKSHOP); all cites at verified c6e68c43 commit, blobs match instance source shas; PROD S2 pack not read before writing
+00:42:07 step 8 RUN write context_pack.md + submit note
+00:42:07 step 8 EXIT 0 context_pack + submit note written
+00:42:12 step 9 RUN deliverable checks verbatim via yaml extract + sh (2 checks)
+00:42:16 step 9 EXIT 0 deliverable checks run (exits in scratch/testb-0040-checks.txt)
+00:42:20 step 10 RUN compare vs PDF-SEG-CONTEXT-U14S2-ravi-PROD context_pack (post-write): headers, claim count, purpose, carry_in, standards subset
+00:42:20 step 10 EXIT 0 PROD comparison captured
+00:42:27 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U14S2-ravi-REG4 --output plans/job_instances/PDF-SEG-CONTEXT-U14S2-ravi-REG4/context_pack.md
+00:42:28 step 11 EXIT 0 seal output scratch/testb-0040-seal.txt
+00:42:38 step 12 RUN grep carry glossary + asks.py add A-134 repeat evidence
+00:42:46 step 12 EXIT 0 asks registered (A-134 repeat + carry_in ask)
+00:43:02 step 13 RUN write TLDR 20261217-0040.md with open asks + lens + asks
+00:43:02 step 13 EXIT 0 TLDR written
+00:43:09 step 14 RUN python3 plans/context/jobcommit.py TLDR-B0040 --files instance+pack+submit+TLDR+sessionlog+asks --author ravi
+00:43:10 step 14 EXIT 0 jobcommit TLDR-B0040

@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261217-0049-a894b4ce
+DECIDE worker PART A only; agent response is separate session, actions list carries review
+00:49:28 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD
+00:49:29 step 1 EXIT 0 FETCH_HEAD above
+00:49:33 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0049 --side ravi --claim
+00:49:58 step 2 EXIT 0 picker output in scratch ctx-0049-picker.txt
+00:50:03 step 3 RUN cat 0047-resp; grep lifecycle instance; cat checklist.json; cat submit note
+00:50:03 step 3 EXIT 0 instance IN_REVIEW, 0047 resp accept unstamped
+00:50:07 step 4 RUN python3 rerun deliverable checks from instance front matter yaml
+00:50:08 step 4 EXIT 0 checks above
+00:50:11 step 5 RUN sha256sum pdf; pdffonts pdf; python3 caption calc
+00:50:11 step 5 EXIT 0 sha/fonts/calc above
+00:50:15 step 6 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+00:50:15 step 6 EXIT 0 asks above
+00:50:43 step 7 RUN python3 plans/context/jobcommit.py TLDR-0049 Context-0049-wakeup-fallback-review --files TLDR session-log asks instance-evidence --author ravi
+00:50:47 step 7 EXIT 0 jobcommit above

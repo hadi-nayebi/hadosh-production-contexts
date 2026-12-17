@@ -1,0 +1,22 @@
+session_id: testb-worker-20261217005144-dd28745f
+00:51:44 step 0 RUN date; ls lane dir; read OPS-LANE-WAKEUP v14 + previous TLDR 0048 + plans AGENTS
+00:51:44 step 0 EXIT 0 stamp 20261217-0051
+00:51:50 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+00:51:53 step 1 EXIT 0 fetch done
+00:51:57 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+00:51:58 step 2 EXIT 0 asks seen/open/lens saved
+00:52:03 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0051 --side ravi --claim
+00:52:42 step 3 EXIT 0 claim output saved
+00:52:48 step 4 RUN cat instance PDF-LEGIBILITY-U10-ravi-R8; ls deliverables; head type PDF-LEGIBILITY
+00:52:48 step 4 EXIT 0 instance read
+00:52:53 step 5 RUN python3 rerun 6 deliverable checks verbatim from instance fm
+00:52:55 step 5 EXIT 0 checks rerun
+00:53:00 step 6 RUN sample 5 claims: sha256 pdf, checklist jq summary, pdffonts, pdfinfo, submit note, render dims
+00:53:00 step 6 EXIT 0 sampled claims
+00:53:06 step 7 RUN asks.py suggest deadline fallback duplicate review; asks.py add LANE fallback review lock
+00:53:40 step 7 EXIT 0 A-176 registered
+00:53:40 step 8 RUN write TLDR 20261217-0051.md with 27 open-ask lines
+DECIDE fallback review evidence only, worker does not stamp (picker instruction); verdict evidence supports yes (6/6, sampled 5/5 true), agent stamps if not already stamped from 0048 pair
+00:53:40 step 8 EXIT 0 TLDR written
+00:53:40 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0051 "TestB 0051 fallback review PDF-LEGIBILITY-U10-ravi-R8" --files <instance+deliverables+TLDR+log+asks> --author ravi
+00:53:44 step 9 EXIT 0 jobcommit TLDR-B0051

@@ -1,0 +1,41 @@
+session_id: ctx-worker-20261217-0053-39e3786a
+00:53:27 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+00:53:29 step 1 EXIT 0 1ca27603b Forward 2339 TLDR picked none
+00:53:35 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+00:53:35 step 2 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+00:53:35 step 3 RUN cat plans/hq/lane_wakeup/Context/20261217-0051.md; echo ---RESP---; cat plans/hq/lane_wakeup/Context/20261217-0051-resp.md
+00:53:35 step 3 EXIT 0 🎯 A-171 LANE · Context agent must stamp deadline-fallback review in its resp run; 0042, 0047 and 0049 resps accepted but unstamped, picker re-offered at 0051 fo
+00:53:43 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0053 --side ravi --claim
+00:54:12 step 4 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its comma
+00:54:14 step 5 RUN python3 - <<PY
+import re
+t=open("plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6.md").read()
+print(t[:6000])
+PY
+00:54:14 step 5 EXIT 0   check: python3 -c "import subprocess,json,sy
+00:54:18 step 6 RUN python3 - <<PY
+import subprocess, yaml, json
+t=open("plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6.md").read()
+fm=yaml.safe_load(t.split("---",2)[1])
+print("lifecycle",fm.get("lifecycle"),"claimed_by",fm.get("claimed_by"),"type_version",fm.get("type_version"))
+for i,d in enumerate(fm["deliverables"],1):
+    p=subprocess.run(d["check"],shell=True,text=True,capture_output=True)
+    print(i,d["kind"],"exit",p.returncode,(p.stdout+p.stderr).strip()[:200])
+# sampled claims
+c=json.load(open("plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6/checklist.json"))
+print("panels",len(c["panels"]),"fails",sum(p["verdict"]=="fail" for p in c["panels"]),"render_width",c["render_width_px"],"pdf_sha",c["pdf_sha"])
+print("fonts",sorted(set(p.get("lettering_font") for p in c["panels"])),"rules",sorted(set(p.get("rule") for p in c["panels"])),"caption_px",sorted(set(p.get("caption_px") for p in c["panels"])))
+print("normalised", [round(p["caption_px"]*1080/c["render_width_px"],2) for p in c["panels"][:3]])
+PY
+00:54:18 step 6 EXIT 0 normalised [10.94, 10.94, 10.94]
+00:54:21 step 7 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; echo seen_exit=$?; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; echo open_exit=$?; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next; echo lens_exit=$?
+00:54:21 step 7 EXIT 0 lens_exit=0
+00:54:25 step 8 RUN date +%H:%M:%S; cat ~/workspace/scratch/ctx-0053-sid.txt; wc -l plans/hq/lane_wakeup/Context/20261217-0053.session.log; grep -c " RUN " plans/hq/lane_wakeup/Context/20261217-0053.session.log; ls -l plans/hq/asks.jsonl
+00:54:25 step 8 EXIT 0 -rw-rw---- 1 root nogroup 148346 Dec 17 00:54 plans/hq/asks.jsonl
+00:54:29 step 9 RUN cat plans/AGENTS.md
+00:54:29 step 9 EXIT 0 - 2026-12-12 SWEEP-0135-B: removed: pointer to deleted superseded lines → removed
+00:54:37 DECIDE review evidence supports yes: 6/6 checks exit 0, sampled claims true; worker does not stamp, agent must stamp jobs.py review this run to break fifth re-offer loop
+00:54:48 step 10 RUN python3 plans/context/jobcommit.py TLDR-0053 "Context 0053 wakeup: PDF-LEGIBILITY-U8-ravi-R6 fallback review evidence 6/6, fifth re-offer" --files plans/hq/lane_wakeup/Context/20261217-0053.md plans/hq/lane_wakeup/Context/20261217-0053.session.log plans/hq/asks.jsonl --author ravi
+00:54:49 step 10 EXIT 35 jobcommit: REFUSED TLDR-0053 - hq/lane_wakeup/Context/20261217-0053.md claims submitted for PDF-LEGIBILITY-U8-ravi-R6 but job_instances/PDF-LEGIBILITY-U8-ravi-R
+00:54:59 step 11 RUN python3 plans/context/jobcommit.py TLDR-0053 "Context 0053 wakeup: PDF-LEGIBILITY-U8-ravi-R6 fallback review evidence 6/6, fifth re-offer" --files plans/hq/lane_wakeup/Context/20261217-0053.md plans/hq/lane_wakeup/Context/20261217-0053.session.log plans/hq/asks.jsonl plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6.md plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6/checklist.json plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6/render-1.png plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6/render-2.png plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6/render-3.png plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6/render-4.png plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6/render-5.png plans/hq/inbox_ravi/PDF-LEGIBILITY-U8-ravi-R6-submit.md --author ravi
+00:55:02 step 11 EXIT 0 2026-12-17 00:55:02 QUEUED TLDR-0053 report/done: Context 0053 wakeup: PDF-LEGIBILITY-U8-ravi-R6 fallback review evidence 6/6, fifth re-offer (12 files, depth 4

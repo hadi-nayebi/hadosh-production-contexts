@@ -1,0 +1,51 @@
+session_id: ctx-worker-20261217-0042-94404cec
+DECIDE worker PART A only; agent response is separate session, actions list carries review
+00:43:01 step 1 RUN cat plans/AGENTS.md
+00:43:01 step 1 EXIT 0 - 2026-12-12 SWEEP-0135-B: removed: pointer to deleted superseded lines → removed
+00:43:04 step 3 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+00:43:04 step 2 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+00:43:04 step 3 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+00:43:06 step 2 EXIT 0 fatal: failed to run repack
+00:43:11 step 4 RUN bash -c 'python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0042 --side ravi --claim 2>&1 | tee ~/workspace/scratch/ctx-0042-picker.txt; exit ${PIPESTATUS[0]}'
+00:43:41 step 4 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its command) into your TLDR u
+00:43:47 step 5 RUN bash -c 'ls plans/job_instances/ | grep -i LEGIBILITY-U8-ravi-R6; ls -R plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6 2>/dev/null | head -50; ls plans/job_types/pdf/ 2>/dev/null | grep -i legib; find plans/job_types -iname "*LEGIBILITY*" | head'
+00:43:47 step 5 EXIT 0 plans/job_types/_reviews/PDF-LEGIBILITY-ravi-r8.md
+00:43:51 step 6 RUN cat plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6.md
+00:43:51 step 6 EXIT 0 Checker refusal fix once, second FAILED cause. Kill at 20 min (kill_at_minutes, 2x size_bucket 10; v15: §6 literal was stale bucket-5 value, front matter/step 2 already kill 20 sin
+00:43:55 step 7 RUN bash -c 'cat plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6/checklist.json; echo ---; cat plans/hq/inbox_ravi/PDF-LEGIBILITY-U8-ravi-R6-submit.md; echo ---; pdffonts plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/unit-08.pdf'
+00:43:55 step 7 EXIT 0 BMQQDV+DejaVuSans                    Type 3            Custom           yes yes no      46  0
+00:44:00 step 8 RUN python3 -c '
+import yaml, subprocess
+t=open('"'"'plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6.md'"'"').read()
+fm=yaml.safe_load(t.split('"'"'---'"'"',2)[1])
+for d in fm['"'"'deliverables'"'"']:
+    p=subprocess.run(d['"'"'check'"'"'],shell=True,capture_output=True,text=True)
+    print(d['"'"'kind'"'"'], p.returncode, (p.stdout+p.stderr).strip()[:120])
+'
+00:44:01 step 8 EXIT 0 hq_note 0 note: PASS
+00:44:05 step 9 RUN bash -c 'pdfinfo plans/job_instances/PDF-ASSEMBLE-U8-ravi-R5/unit-08.pdf | grep -E "Pages|Page size"; python3 -c "print(11*1493/2048*400/792, 4.05*1080/400)"'
+00:44:05 step 9 EXIT 0 4.050021701388889 10.935
+00:44:14 step 11 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+00:44:14 step 12 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+00:44:14 step 10 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+00:44:14 step 12 EXIT 0 communication
+00:44:14 step 11 EXIT 0 🔴 REPEATED A-158 LANE · Fix OPS-LANE-WAKEUP v14 deliverable check2 front-matter split: split(---,2) truncates inside its own check text before lifecycle, exit 1 on every sealed wak
+00:44:15 step 10 EXIT 0 seen
+00:44:19 step 13 RUN bash -c 'ls -la ~/workspace/section-zero/repo/.git/shallow.lock 2>&1; git -C ~/workspace/section-zero/repo log -1 --format="%h %ci %s" FETCH_HEAD 2>&1; TZ=America/New_York date +%H:%M:%S'
+00:44:19 step 13 EXIT 0 00:44:19
+00:44:22 step 14 RUN bash -c 'git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git -C ~/workspace/section-zero/repo log -1 --format="%h %ci %s" FETCH_HEAD'
+00:44:24 step 14 EXIT 0 c6e68c436 2026-12-17 00:03:30 -0500 Learning 2347 lane wakeup: picked none, 37th empty condenser wake, resp-debt 0
+00:44:30 step 15 RUN python3 plans/hq/asks.py add --help
+00:44:31 step 15 EXIT 1 REFUSED kind  not in ['MINT', 'WORKER', 'NOEMA', 'LANE', 'HADI']
+00:44:35 step 16 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp truth --concept C206 --what 'Fix repo fetch repack shallow.lock collisions so FETCH_HEAD advances; concurrent lane fetches leave fresh-git verification stale' --evidence 'Context 0042 fetch x2 exit 0 but fatal Unable to create shallow.lock / failed repack, FETCH_HEAD c6e68c436 00:03 while local instance history reaches 00:37'
+00:44:35 step 16 EXIT 0 A-166
+00:44:38 step 17 RUN cat plans/hq/lane_wakeup/Context/20261217-0039.md
+00:44:38 step 17 EXIT 0 🎯 A-99 LANE · Close Context resp-debt debt=5 oldest 20261216-0944 · evidence Context 0039 lane_wake ESCALATION resp-debt debt=5 oldest 20261216-0944, pick not blocked · flaw: commu
+00:44:43 step 18 RUN bash -c 'grep -l " review$" plans/hq/lane_wakeup/Context/2026121*.md | tail -3; grep -h -A2 "^picked:.*review" plans/hq/lane_wakeup/Context/20261217-00*.md | head -20; TZ=America/New_York date +%H:%M'
+00:44:43 step 18 EXIT 0 00:44
+00:45:17 step 19 RUN head -12 plans/hq/lane_wakeup/Context/20261216-2323.md
+00:45:17 step 19 EXIT 0 actions:
+00:45:39 step 20 RUN python3 plans/context/jobcommit.py TLDR-0042 'Context 0042 wakeup: fallback review PDF-LEGIBILITY-U8-ravi-R6 checks 6/6' --files plans/hq/lane_wakeup/Context/20261217-0042.md plans/hq/lane_wakeup/Context/20261217-0042.session.log plans/hq/asks.jsonl --author ravi
+00:45:47 step 20 EXIT 35 jobcommit: REFUSED TLDR-0042 - hq/lane_wakeup/Context/20261217-0042.md claims submitted for PDF-LEGIBILITY-U8-ravi-R6 but job_instances/PDF-LEGIBILITY-U8-ravi-R6.md is not in --fil
+00:45:55 step 21 RUN python3 plans/context/jobcommit.py TLDR-0042 'Context 0042 wakeup: fallback review PDF-LEGIBILITY-U8-ravi-R6 checks 6/6' --files plans/hq/lane_wakeup/Context/20261217-0042.md plans/hq/lane_wakeup/Context/20261217-0042.session.log plans/hq/asks.jsonl plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6.md plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6/checklist.json plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6/render-1.png plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6/render-2.png plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6/render-3.png plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6/render-4.png plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6/render-5.png plans/hq/inbox_ravi/PDF-LEGIBILITY-U8-ravi-R6-submit.md --author ravi
+00:46:00 step 21 EXIT 0 2026-12-17 00:46:00 QUEUED TLDR-0042 report/done: Context 0042 wakeup: fallback review PDF-LEGIBILITY-U8-ravi-R6 checks 6/6 (12 files, depth 175)

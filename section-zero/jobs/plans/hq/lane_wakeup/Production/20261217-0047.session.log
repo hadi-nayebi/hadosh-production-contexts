@@ -1,0 +1,29 @@
+session_id: prod0047-7bc23cbe
+00:47:14 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md (fresh type v14)
+00:47:14 step 1 EXIT 0 type read
+00:47:20 step 2 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20
+00:47:20 step 2 EXIT 0 previous wake 0045 with paired resp
+00:47:25 step 3 RUN cat plans/hq/lane_wakeup/Production/20261217-0045.md and 20261217-0045-resp.md
+00:47:25 step 3 EXIT 0 previous picked none, resp present, no resp-debt
+00:47:30 step 4 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in repo/)
+00:47:31 step 4 EXIT 0 FETCH_HEAD c6e68c436dbe, shallow.lock/gc.log repack fatal on stderr (F2, A-122)
+00:47:31 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr; lens --job sz-prod-lane-tldr --next
+00:47:31 step 5 EXIT 0 seen, 13 open all REPEATED, lens truth
+00:47:32 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0047 --side ravi --run-kind production --claim
+00:48:15 step 6 EXIT 0 CLAIMED ASSET-ADOPT-U11T-ravi-R12 kill 05:58:04Z, 23 noema skips, mint-on-claim commit FAILED (F1), test run_kind on Production lane (F3, A-135)
+00:48:18 step 7 RUN cat plans/job_instances/ASSET-ADOPT-U11T-ravi-R12.md
+00:48:18 step 7 EXIT 0 claimed_by Production-0047, ASSET-ADOPT@v7, run_kind test, accept_output false
+00:48:25 step 8 RUN read history files + evidence + registry ids + sha256sum asset/evidence + wc -c + asset_checks.py pdf-pages
+00:48:25 step 8 EXIT 0 no duplicate id/path, asset sha 7bc23cbe=pdf_sha, evidence sha fcf51acc cites asset_path in full, 10 pages, 5793106 bytes; evidence internal sha 7af40a83 mismatch (F4)
+00:48:34 step 9 RUN snapshot before/ dirs under ~/workspace/scratch/prod0047; jobs.py check/seal --help
+00:48:34 step 9 EXIT 0 before snapshot taken
+00:48:40 step 10 RUN append one registry entry via python json (duplicate assert) + write submit note plans/hq/inbox_ravi/ASSET-ADOPT-U11T-ravi-R12-submit.md
+00:48:40 step 10 EXIT 0 entry appended, diff vs before append-only 22 lines
+00:48:45 step 11 RUN deliverable checks verbatim from instance front matter (yaml extract, BEFORE_DIR/AFTER_DIR set)
+00:48:47 step 11 EXIT 0 checks 1 registry_entry, 2 diff_scope, 3 hq_note all exit 0 (3/3)
+00:49:02 step 12 RUN python3 plans/core/jobs/jobs.py seal ASSET-ADOPT-U11T-ravi-R12 --output plans/context/assets/registry-test-ravi.json
+00:49:03 step 12 EXIT 0 SUBMITTED, ENG-seal-00490263 queued
+00:49:10 step 13 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp truth --concept C375 (evidence internal sha mismatch)
+00:49:10 step 13 EXIT 0 A-172
+00:49:15 step 14 RUN asks.py open again + write TLDR 20261217-0047.md and this session log; DECIDE 1 adopt as minted despite evidence internal sha mismatch because type/check bind citation+file sha, finding routed as A-172 for agent/main to judge
+00:49:15 step 14 EXIT 0 TLDR written, jobcommit TLDR-P0047 next

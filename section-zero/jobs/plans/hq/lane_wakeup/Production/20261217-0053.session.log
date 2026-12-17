@@ -1,0 +1,24 @@
+session_id: sz-prod-w-20261217-0053-7f3a
+00:53:32 step 1 RUN git fetch in repo + lane_wake claim (output to scratch)
+00:53:33 step 1 EXIT 0 fetch done see scratch
+00:53:38 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0053 --side ravi --run-kind production --claim > scratch
+00:54:14 step 2 EXIT 0 claim output in scratch/prod0053-claim.txt
+00:54:17 step 3 RUN sed claim head + instance front matter
+00:54:17 step 3 EXIT 0 read claim head
+00:54:32 step 4 RUN read context_pack segments transcript history files, verify source shas
+00:54:32 step 4 EXIT 0 inputs read
+00:55:02 step 5 RUN python3 ~/workspace/scratch/prod0053_write.py
+00:55:02 step 5 EXIT 0 draft+briefs+prompts+submit written
+00:55:17 step 6 RUN deliverable checks extracted from instance front matter
+00:55:18 step 6 EXIT 0 checks run
+00:55:49 step 7 RUN check2 jq part + python part via argv (apostrophe breaks shell transport)
+00:55:49 step 7 EXIT 0 check2 parts run
+00:56:03 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U8S3-noema-REG2 --output plans/job_instances/PDF-SEG-DRAFT-U8S3-noema-REG2/draft.json
+00:56:04 step 8 EXIT 0 sealed
+00:56:14 step 9 RUN asks.py add check-apostrophe WORKER C312
+00:56:14 step 9 EXIT 0 ask added
+00:56:26 DECIDE ran picker-claimed other-side REG2 (Hadi 23:38 regression exception in instance) despite production-lane body; axis_labels identical twelve thousand dimensions on P4-P6 for continuity
+00:56:26 step 10 RUN write TLDR 20261217-0053.md with open asks
+00:56:26 step 11 RUN jobcommit TLDR-P0053 instance+draft+briefs+prompts+submit+TLDR+log+asks
+00:56:37 step 10 EXIT 0 TLDR written
+00:56:43 step 11 EXIT 0 jobcommit TLDR-P0053

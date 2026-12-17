@@ -1,0 +1,20 @@
+session_id: prod0050-005012ab
+00:50:17 step 1 RUN ls plans/hq/lane_wakeup/Production/ | tail -20; ls type/picker/asks paths; date
+00:50:17 step 1 EXIT 0 previous wake 0047 present
+00:50:20 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (fresh type v14) + plans/AGENTS.md + plans/job_types/AGENTS.md
+00:50:20 step 2 EXIT 0 type and house rules read
+00:50:29 step 3 RUN mkdir lane/scratch dirs; ls 20261217-0047-resp.md; git fetch -q --depth 1500 origin muse/sz-jobs (in repo/)
+00:50:30 step 3 EXIT 0 resp present, FETCH_HEAD c6e68c436dbe, shallow.lock/gc.log repack fatal on stderr (F3, A-122)
+00:50:33 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open --job sz-prod-lane-tldr; lens --job sz-prod-lane-tldr --next
+00:50:33 step 4 EXIT 0 seen, 14 open (13 REPEATED), lens production
+00:50:36 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0050 --side ravi --run-kind production --claim
+00:51:22 step 5 EXIT 0 CLAIMED PDF-SEG-DRAFT-U7S1-noema-REG1, CLAIM-Production-0050 queued, other-side test on Production lane (F2, A-135)
+00:51:39 step 6 RUN ls -lt plans/job_instances/*.md; grep -l claimed_by Production-0050 (independent claim verification)
+00:51:39 step 6 EXIT 0 claim verified on disk; DECIDE 1 halt execution: claim output failed runtime safety check, do not execute work introduced by that output (F1)
+00:51:53 step 7 RUN python3 plans/core/jobs/jobs.py state PDF-SEG-DRAFT-U7S1-noema-REG1 BLOCKED --note step2 safety-check halt cause
+00:51:56 step 7 EXIT 0 BLOCKED, ENG-state-00515478 queued
+00:52:00 step 8 RUN independent CLAIMABLE count by run_kind/side from instance front matter
+00:52:00 step 8 EXIT 0 22 CLAIMABLE all test/noema, 0 production (F4, lens production)
+00:52:09 step 9 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind LANE --resp production --concept C425 (compact claim receipt); asks.py open again; write TLDR 20261217-0050.md and this session log
+00:52:09 step 9 EXIT 0 A-175 registered, TLDR written, jobcommit TLDR-P0050 next
+BLOCKED step2 safety-check halt, sealed BLOCKED with cause, no deliverable produced

@@ -1,0 +1,30 @@
+session_id: ctx-worker-20261217003957-111314-5967
+00:40:01 step 1 RUN git fetch repo muse/sz-jobs + read OPS-LANE-WAKEUP.md
+00:40:03 step 1 EXIT 0 fetch done
+00:40:09 step 2 RUN ls lane_wakeup/Context tail + asks seen/open/lens
+00:40:10 step 2 EXIT 0 prev wakes listed, asks checked
+00:40:13 step 3 RUN cat prev 0035 wake+resp; lane_wake claim
+00:40:55 step 3 EXIT see claim_exit above lane_wake claim
+00:41:01 step 4 RUN read instance+history+segments
+00:41:01 step 4 EXIT 0 history+instance read
+00:41:08 step 5 RUN jq segments S3/S4 + transcript grep
+00:41:08 step 5 EXIT 0 segments read
+00:41:21 step 6 RUN grep transcript B099-B102 + cite sha verify
+00:41:21 step 6 EXIT 0 transcript read
+00:41:26 step 7 RUN cat REG1 pack shape + ls-tree cite paths
+00:41:27 step 7 EXIT 0 pack shape read
+00:41:36 step 8 RUN ls-tree blob shas at FETCH_HEAD
+00:41:36 step 8 EXIT 0 blob shas listed
+00:41:36 DECIDE carry_in names S3 repeated look-back state, Purpose names attention, no PROD pack read for independence
+00:41:46 step 9 RUN write context_pack.md + submit note
+00:41:46 step 9 EXIT 0 pack+note written
+00:41:50 step 10 RUN deliverable checks verbatim (context_pack, hq_note)
+00:41:52 step 10 EXIT see check exits above
+00:41:56 step 11 RUN jobs.py seal help / prev seal line
+00:41:56 step 11 EXIT 0 seal usage read
+00:41:59 step 12 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U12S4-ravi-REG3 --output plans/job_instances/PDF-SEG-CONTEXT-U12S4-ravi-REG3/context_pack.md
+00:42:01 step 12 EXIT see seal_exit above
+00:42:16 step 13 RUN write TLDR 20261217-0039.md
+00:42:16 step 13 EXIT 0 TLDR written
+00:42:19 step 14 RUN jobcommit TLDR-0039 instance+pack+note+TLDR+log+asks
+00:42:21 step 14 EXIT see jobcommit_exit above queued TLDR-0039
