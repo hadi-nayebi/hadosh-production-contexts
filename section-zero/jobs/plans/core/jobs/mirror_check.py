@@ -36,7 +36,8 @@ REQUIRED = ("pipeline_errs", "workclaim_errs", "note_action_errs",
 # be classified REQUIRED or LOCAL_ONLY; unclassified refuses, forcing
 # the mirror decision to be recorded when the rule lands.
 LOCAL_ONLY = ("claim_errs", "lifecycle_errs", "result_freshness_errs",
-              "mint_reset_errs", "resp_bind_errs")
+              "mint_reset_errs", "resp_bind_errs", "role_claim_errs",
+              "experience_errs")  # rules 23/24 n-2422: bg.validate in jobcommit, role-claim filter + existing_contents wired sprint0352
 CARRIERS = ("batch_gate.py", "jobcommit.py")
 
 

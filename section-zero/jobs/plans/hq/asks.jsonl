@@ -2551,3 +2551,6 @@
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T16:27:46Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T16:27:46Z"}
 {"ev": "add", "id": "A-359", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Allow TestB-agent side_review stamp when fallback own-side DONE reverted to IN_REVIEW with wrong-lane side_review, or reset such instance to SUBMITTED", "evidence": "TestB 1125 OPS-LANE-RESPOND-ravi-R6: side_review check refused accept DONE by ravi-Context-agent; revert to IN_REVIEW kept Context side_review; stamp TestB-agent refused lifecycle IN_REVIEW only SUBMITTED/SEALED", "concept": "C278", "ts": "2026-12-17T16:28:41Z"}
+{"ev": "add", "id": "A-360", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "PDF-RAISE10 build log captions override lives in worker scratch, not target_files, so reviewer cannot rerun the exact build from git; mint a captions target path or embed captions in raise file", "evidence": "Context 1126 PDF-RAISE10-U6-ravi-R5 build.log command --captions /home/hatch/workspace/scratch/ctx1126-captions.json, checks 5/5", "concept": "C318", "ts": "2026-12-17T16:29:22Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T16:30:02Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T16:30:03Z"}
