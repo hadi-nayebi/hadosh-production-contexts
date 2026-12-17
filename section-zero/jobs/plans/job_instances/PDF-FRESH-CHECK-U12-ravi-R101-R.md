@@ -82,8 +82,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U12-ravi-R101-R
 type_version: 12
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'mint fault repeat A-493: redo chain_makers still omits Production-1650 (PDF-ASSEMBLE-U12-ravi-REG6 DONE claimed_by Production-1650); blind gate exit1 on R101 and R101-R at step 2 before rendering;
+  reviewer cause required updated chain_makers before claim; remint pair with chain_makers incl Production-1650, never hand-edit'
 objective: 'PDF-FRESH-CHECK star-farm round R101 v12, ravi side, real owed work: independently score the current V44 unit-12 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf (sha256
   a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd, PatrickHand-only per pdffonts) against transcript and standards. No two-sided fresh check exists on this sha: PDF-FRESH-CHECK-U12-ravi-R15
   ran one-sided (its noema copy was deleted at 14:56 for a self-recorded pass 2), so it can never star. Aspect: mid-arc unit - judge carry-in from unit-11 and carry-out to unit-13 on the first and last
@@ -113,7 +114,7 @@ parent_instance: ''
 redo_of: PDF-FRESH-CHECK-U12-ravi-R101
 deadline: ''
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T23:37:00+00:00'
 held_minutes: 0
 attempts: 1
 side: ravi
@@ -190,6 +191,8 @@ history:
 - 2026-12-17T23:30:50+00:00 PLANNED->PENDING redo of PDF-FRESH-CHECK-U12-ravi-R101
 - 2026-12-17T23:31:25+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T23:32:39+00:00 CLAIMABLE->CLAIMED by TestB-1831
+- '2026-12-17T23:37:00+00:00 CLAIMED->BLOCKED mint fault repeat A-493: redo chain_makers still omits Production-1650 (PDF-ASSEMBLE-U12-ravi-REG6 DONE claimed_by Production-1650); blind gate exit1 on R101
+  and R101-R at step 2 before rendering; reviewer cause required updated chain_makers before claim; remint pair with chain_makers incl Production-1650, never hand-edit'
 claimed_by: TestB-1831
 claimed_at: '2026-12-17T23:32:39+00:00'
 kill_at: '2026-12-17T23:52:39+00:00'

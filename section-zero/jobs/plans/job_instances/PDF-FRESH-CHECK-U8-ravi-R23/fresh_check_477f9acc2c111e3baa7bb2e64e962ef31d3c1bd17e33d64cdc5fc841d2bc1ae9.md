@@ -1,0 +1,88 @@
+sha256: 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9
+## Standards
+- T1 FAIL p3: locked GPT twelve-thousand sentence and king-queen line dropped from captions
+- T2 PASS p5: recall boats leaning same way plants English reveal slowly
+- T3 N/A: no writing years claim appears in this unit
+- T4 FAIL p2: GPT model behind ChatGPT mention dropped entirely from caption
+- V1 FAIL p2: no local space shows thirteen labelled arrows anywhere
+- V2 FAIL p2: flat generated illustrations pretend depth without real geometry
+- V3 N/A: static PDF carries no timed pulses
+- V4 N/A: no one dimensional sticker items appear
+- V5 FAIL p2: captions below plates no balloons P1 collage breaks style
+- V6 PASS p3: dark void backgrounds belong to hypersphere scenes shown
+- V7 PASS p2: two by two grid four panels maximum
+- V8 FAIL p2: embedded panel images measure 355 by 200 pixels
+- V9 N/A: image provenance records are not carried inside PDF
+- V10 PASS p4: panel plates detailed glowing never blank flat frames
+- V11 N/A: no video frames exist in static PDF
+- V12 N/A: no Blender render appears in this PDF
+- V13 N/A: no edited video clip appears here
+- V14 N/A: no Blender render samples to count
+- V15 N/A: static PDF has no pulse timing
+- V16 N/A: static PDF has no pulse duration
+- V17 N/A: no rendered frame proof accompanies this PDF
+- V18 N/A: static panels carry no animated motion delta
+- V19 N/A: no vector image elements appear in panels
+- V20 N/A: no vector strokes appear in panels
+- V21 N/A: video frame labels do not appear here
+- V22 N/A: video frame label sizing cannot apply
+- V23 PASS p2: black captions on white exceed contrast floor
+- V24 N/A: labels do not animate inside static PDF
+- V25 FAIL p2: local space rigs show no thirteen arrows labelled
+- V26 FAIL p2: first rig appearance carries zero direction labels
+- V27 FAIL p5: later rig appearances still carry no labels
+- V28 N/A: no effect presets exist in static PDF
+- V29 N/A: no effect feathering exists in static PDF
+- V30 N/A: no found video clip appears here
+- V31 N/A: no found video clip appears here
+- V32 N/A: film frame width is not a PDF property
+- V33 N/A: film frame height is not a PDF property
+- V34 N/A: no planned clip length appears here
+- V35 N/A: no planned clip length appears here
+- V36 N/A: no camera anchor offsets in static PDF
+- V37 N/A: no Blender render colour management applies
+- V38 N/A: approved composition references are not inside PDF
+- V39 PASS p2: captions sit below plates without overlay halo
+- V40 PASS p2: no hard seam split visible on any plate
+- V41 FAIL p2: P1 cluttered object collage breaks computer space range
+- V42 PASS p2: each plate one image no inset collage split
+- V43 PASS p2: caption lettering large readable black on white
+- V44 PASS p1: sole embedded subset font PatrickHand-Regular only
+- S1 N/A: compiler JSON decisions are not inside PDF
+- S2 N/A: no stored audio time in static PDF
+- S3 N/A: video json structure is not inside PDF
+- S4 N/A: no found media licence is claimed here
+- S5 N/A: no found media provenance appears here
+- S6 N/A: unit PDF is not published pack licence page
+- S7 N/A: no found video clip is kept here
+- S8 N/A: live branch byte budget cannot apply
+- S9 PASS p1: creator metadata names allowlisted build_unit_pdf entry
+- S10 N/A: fresh weight is scoring rule not PDF property
+- S11 N/A: report tier line caps cannot apply
+- S12 N/A: report tier line caps cannot apply
+- S13 N/A: report tier line caps cannot apply
+- S14 N/A: no charts appear in this PDF
+- S15 N/A: no chart images appear in this PDF
+- S16 N/A: this PDF is not a raise edit
+- S17 N/A: this PDF is not a raise edit
+- S18 N/A: raise floor does not judge assembled PDF
+- S19 N/A: no raise page change is named here
+- S20 N/A: no live promotion is claimed by PDF
+## Panels
+- P1 p2 FAIL: cluttered object collage arrows explode no readable concepts
+- P2 p2 PASS: golden arrows from centre form hypersphere surface ball
+- P3 p2 FAIL: fan and sphere chips unexplained perpendicular directions unreadable
+- P4 p2 PASS: dark sphere dotted points one bright surface point
+- P5 p3 PASS: faint stem descends from surface point into dark interior
+- P6 p3 PASS: curved surface dotted points stay on sphere outside
+- P7 p3 PASS: three paired neighbourhood chips sit on sphere surface
+- P8 p3 FAIL: three figure pairs unlabelled king queen caption missing
+- P9 p4 PASS: three parallel golden steps above three sphere places
+- P10 p4 PASS: boat boats and house houses arrows same direction
+- P11 p4 PASS: silent rise above curved surface trails recede below
+- P12 p4 PASS: scattered arrows point different ways one large orange
+- P13 p5 PASS: boats in row arrows lean same way upward
+- P14 p5 PASS: silent pullback field of small arrows leaning together
+- P15 p5 PASS: shared leaning field above tiny boat English hinge
+## Panels without a visual
+none
