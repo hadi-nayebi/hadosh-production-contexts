@@ -3006,3 +3006,6 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T20:47:20Z"}
 {"ev": "add", "id": "A-442", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "main replies cite older/unnamed r-notes 4x this window: SPRINT 15:22 r-1962/63, LIAISON 15:24 r-1963+unnamed, SPRINT 15:42 r-1966, DASHBOARD 15:46 unnamed peer note", "evidence": "tldr seq 36388/36402/36480/36500; alloc locks r-1963 15:15 r-1966 15:31 pre-delivery; r-1971 exists 15:46 unnamed in reply", "concept": "C266", "ts": "2026-12-17T20:50:25Z"}
 {"ev": "add", "id": "A-443", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "truth", "what": "Stop assembled unit PDF cover printing prior score/raw/label (blind fresh-check contamination): remove score line from build_unit_pdf cover or mint fresh-check on coverless sha", "evidence": "TestB 1542 U9 PDF 6c5ca92d p1 prints score 79.0 raw 91.0 held<=79 before judging; PDF-FRESH-CHECK blind step forbids reading prior/target score", "concept": "C319", "ts": "2026-12-17T20:50:35Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T20:51:49Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T20:51:49Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T20:52:35Z"}

@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "ENG-critique-15515441",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-STAMP80-U11-noema-R6.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-STAMP80-U11-noema-R6",
+  "enqueued_at": 1797540714.6085205
+ },
+ {
+  "job_id": "TLDR-B1542",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1542.md",
+   "hq/lane_wakeup/TestB/20261217-1542.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB wakeup 1542 PDF-FRESH-CHECK-U9-ravi-R13 done 0.688",
+  "enqueued_at": 1797540732.4407694
+ },
+ {
+  "job_id": "SWEEP-1553",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1973.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

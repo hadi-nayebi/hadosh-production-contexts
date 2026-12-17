@@ -1,0 +1,19 @@
+session_id: testb-worker-20261217-1542-3f79e23b
+15:42:11 step 1 RUN git fetch + read OPS-LANE-WAKEUP@v15 + prev 1527 pair
+15:42:11 step 1 EXIT 0 fetch ok head 2b9f449e1 prev resp present
+15:42:36 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+15:42:36 step 2 EXIT 0 asks captured
+15:43:06 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1542 --side ravi --claim
+15:43:27 step 3 EXIT 0 kill-scan undecided PDF-FRESH-CHECK-U10-noema-R14: side=noema scanner side=ravi past kill_at 2026-12-17T20:23:14+00:00 — owner side kills its own (r-1294)
+15:44:23 step 4 RUN read history files + instance + verify source shas
+15:45:04 step 5 RUN blind check + pdftoppm -r 100 + pdftotext + pdffonts + pdfinfo
+15:47:34 step 4 EXIT 0 history read, sources sha match, transcript read
+15:47:34 step 5 EXIT 0 blind PASS, 4 pages viewed, PatrickHand embedded subset
+15:47:34 step 6 RUN write fresh_check/fresh_status/submit + 4 deliverable checks
+15:48:37 step 6 EXIT 0 checks blind/report/status/note 4/4 done 0.688
+15:48:37 step 7 RUN python3 plans/core/jobs/jobs.py seal PDF-FRESH-CHECK-U9-ravi-R13
+15:50:35 step 7 EXIT 0 seal SUBMITTED own 5.7 queued ENG-seal-15490087
+15:50:35 step 8 RUN asks.py add cover-score blind contamination
+15:51:42 step 8 EXIT 0 ask A-443 added
+15:51:42 step 9 RUN write TLDR + jobcommit TLDR-B1542
+15:52:12 step 9 EXIT 0 TLDR written, jobcommit queued TLDR-B1542
