@@ -2119,11 +2119,11 @@
    "definition": "For each graduated type: instances owed, minted, done, gaps, duplicates.",
    "source": "12-16",
    "where": "coverage.py, GRADUATED_COVERAGE.md",
-   "status": "IMPLEMENTED",
-   "evidence": "in git",
+   "status": "PARTIAL",
+   "evidence": "2026-12-16 20:44 MAIN-2042f: A-40 coverage-aware pipeline fix (MAIN-1928m, landed batch 178e41039) was overwritten by queueR317 bcc662239 from pre-fix base; false RED GRADUATED NO PRODUCTION ASSET-PLAN repeated in PIPELINE.md 01:24Z though coverage gaps 0. Coverage logic restored+planted, promotion needs landed regen proof.",
    "aliases": "",
    "id": "C155",
-   "last_checked": "2026-12-16T18:40"
+   "last_checked": "2026-12-16T21:12"
   },
   {
    "term": "NEXT-TO-TEST ranking",
