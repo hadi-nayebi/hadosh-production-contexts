@@ -1,0 +1,25 @@
+session_id: worker-ctx-20261217-1555-74590-1797540971
+15:56:36 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs; read OPS-LANE-WAKEUP v15 + prev 1546 TLDR/resp
+15:56:40 step 1 EXIT 0 fetch done, type v15 read, prev resp exists
+15:56:40 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1555 --side ravi --claim
+15:56:51 step 2 EXIT 0 lane_wake claim output in scratch ctx1555-lane.txt
+15:57:11 step 3 RUN read instance OPS-LANE-WAKEUP-ravi-R6 + history 6 files + verify source shas
+16:01:40 step 4 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+16:01:40 step 4 EXIT 0 asks seen/open/lens captured
+16:01:40 step 3 EXIT 0 history 6 files read, source pins 4/4 match, instance then deleted by W1DEL-1557a batch 8e82184f1
+16:02:57 step 5 RUN python3 plans/core/jobs/jobs.py seal OPS-LANE-WAKEUP-ravi-R6 --output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R6.md
+16:02:58 step 5 EXIT 1 seal refused, instance deleted mid-run
+16:02:58 BLOCKED step5 claimed instance deleted by W1DEL-1557a batch 8e82184f1, cannot seal SUBMITTED/BLOCKED on instance
+16:02:58 step 6 RUN asks.py add deletion-race ask C441
+16:02:58 step 6 EXIT 0 ask added, see scratch
+16:03:48 step 7 RUN write TLDR 20261217-1555.md + TEST copy, run deliverable checks
+16:03:48 DECIDE critique1 bound lines once, BLOCKED stamps, checks 1/2 coherent, findings layer-tagged
+16:03:48 DECIDE critique2 no SUBMITTED claim (truth lens), deletion evidence named, A-444 registered, agent actions cover review+routing
+16:04:01 step 7 EXIT 0 TLDR+TEST written, check1 exit0 check2 exit1 missing instance = 1/2
+16:04:01 step 8 RUN python3 plans/context/jobcommit.py TLDR-1555 --files TLDR TEST session asks.jsonl --author ravi
+16:04:02 step 8 EXIT 0 jobcommit TLDR-1555 queued
+16:04:15 step 8 EXIT 35 jobcommit gate misreads BLOCKED submitted-none as submitted claim, refuses without deleted instance file
+16:04:15 step 9 RUN jobcommit TLDR-1555 with deleted instance path in --files
+16:05:30 step 9 EXIT 33 deleted instance path exists neither locally nor on branch; gate deadlock documented
+16:05:30 step 10 RUN jobcommit TLDR-1555 --files TEST session asks.jsonl (stamp TLDR gate-blocked)
+16:05:31 step 10 EXIT 0 TEST copy+session+asks queued TLDR-1555, stamp TLDR local gate-blocked F6

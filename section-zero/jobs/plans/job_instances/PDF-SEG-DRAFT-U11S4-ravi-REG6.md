@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U11S4-ravi-REG6
 type_version: 18
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG6 (graduated PDF-SEG-DRAFT re-tested at the current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-11
   S4 panels P9,P10,P11 (beats B097 | B097.1+B097.2 | B097.3) from DONE PDF-SEG-CONTEXT-U11S4-ravi-PROD and PDF-SEGMENT-U11-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-11 (earlier:
@@ -224,12 +224,22 @@ history:
 - 2026-12-17T20:58:25+00:00 CLAIMABLE->CLAIMED by Production-1556
 - 2026-12-17T21:02:41+00:00 CLAIMED->RUNNING
 - 2026-12-17T21:02:41+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/draft.json
+- 2026-12-17T21:05:48+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-17T21:18:25+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/draft.json
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: 'P9-P11 sampled: balloons verbatim B097-B097.3, P10 both beats in order one picture, purposes in pack, brief/prompt per panel; check2 A-153 syntax halves pass'
+  at: '2026-12-17T21:05:48+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-17T21:05:48+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

@@ -1,0 +1,34 @@
+session_id: prod-worker-20261217-1556-c7
+15:57:43 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+15:57:46 step 1 EXIT 0 3c04ad8ae batch 15:57:03: 4 jobs (+217 -33 lines, 9 files) 
+15:57:57 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+15:57:57 step 2 EXIT 0 seen 
+15:57:57 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+15:57:58 step 3 EXIT 0 communication 
+15:58:21 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1556 --side ravi --run-kind production --claim
+15:58:27 step 4 EXIT 0 kill-scan undecided PDF-FRESH-CHECK-U10-noema-R14: side=noema scanner side=ravi past kill_at 2026-12-17T20:23:14+00:00 — owner side kills its own (r-1294) kill-scan undecided PDF-SEG-CONTEXT-U9S3-no
+15:58:33 step 5 RUN bash -c sed -n "1,120p" plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6.md
+15:58:33 step 5 EXIT 0 --- type_id: PDF-SEG-DRAFT title: Segment draft layout+balloons+effects group: pdf subgroup: production version: 18 status: draft-for-review graduated_version: 15 graduated_at: '2026-12-16T18:14:57+00
+15:59:14 step 6 RUN bash -c for f in plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL.md plans/job_instances/PDF-SEG-DRAFT-U12S3-noema-REG3.md plans/hq/lane_wakeup/TestB/20261217-0630-resp.md plans/hq/lane_wakeup/TestB/20261217-0630.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/job_types/_later/PDF-SEG-DRAFT.md; do echo "== $f"; grep -E "^(lifecycle|claimed_by|review|decision|exit|lesson|findings|picked):" "$f" | head -n 8; done
+15:59:14 step 6 EXIT 0 == plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL.md lifecycle: DONE claimed_by: Context-0626 review: == plans/job_instances/PDF-SEG-DRAFT-U12S3-noema-REG3.md lifecycle: DONE claimed_by: Reviews-014
+15:59:35 step 7 RUN bash -c cat plans/job_instances/PDF-SEG-CONTEXT-U11S4-ravi-PROD/context_pack.md; echo ==SEGMENTS-S4==; python3 -c "import json; d=json.load(open(\"plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json\")); print(json.dumps([s for s in d[\"segments\"] if s[\"id\"]==\"S4\"],indent=1))"; echo ==TRANSCRIPT-B097==; grep -n -A3 -B3 "B097" plans/context/units/unit-11/TRANSCRIPT_LOCKED.md | head -n 80
+15:59:35 step 7 EXIT 0 unit: unit-11 segment: S4 segment_index: 4 carry_in: unit-11/S3 same vessel, same water, now describing a container, with the container's family lit up standards: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V
+15:59:56 step 8 RUN bash -c for p in plans/job_instances/PDF-SEG-CONTEXT-U11S4-ravi-PROD/context_pack.md plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json plans/context/units/unit-11/TRANSCRIPT_LOCKED.md plans/context/STANDARDS.draft.json; do echo "$p $(git hash-object $p)"; done
+15:59:56 step 8 EXIT 0 plans/job_instances/PDF-SEG-CONTEXT-U11S4-ravi-PROD/context_pack.md 83800df70f70ba7ad934d2bd1744160a3a3fe41d plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json 633a678c2d3675007b9d3210df0af5b
+16:01:28 step 9 RUN python3 /home/hatch/workspace/scratch/make_draft_1556.py
+16:01:28 step 9 EXIT 0 wrote plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6 
+16:01:53 step 10 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-DRAFT-U11S4-ravi-REG6
+16:01:55 step 10 EXIT 1 check panel_beat_map exit 0 check balloons_effects_briefs exit 2 /bin/sh: 1: Syntax error: "(" unexpected check balloons_verbatim exit 0 check brief_files exit 0 check hq_note exit 0 CHECKS FAIL 
+16:02:07 step 11 RUN python3 /home/hatch/workspace/scratch/run_check2.py
+16:02:08 step 11 EXIT 0 CHECK: jq -e --argjson max 2 --argjson maxp 3 --arg bd plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/briefs '(.panels|length)>0 and (.panels|length)<=$maxp and (([.panels[].panel_id]|length)==([.p
+16:02:28 step 12 RUN python3 /home/hatch/workspace/scratch/run_check2b.py
+16:02:28 step 12 EXIT 0 import json,sys,re; pack=open("plans/job_instances/PDF-SEG-CONTEXT-U11S4-ravi-PROD/context_pack.md").read(); d=json.load(open("plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/draft.json")); trig=lam
+16:02:40 step 13 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U11S4-ravi-REG6 --output plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/draft.json
+16:02:42 step 13 EXIT 0 ENG-COMMIT QUEUED ENG-seal-16024175 9 file(s) 2026-12-17 16:02:41 QUEUED ENG-seal-16024175 catalog/done (rowless): engine seal: PDF-SEG-DRAFT-U11S4-ravi-REG6, draft.j, P10.prompt., P10., P11.prompt., 
+16:04:48 DECIDE check2 exit2 is A-153 quoting fault; halves pass, seal and report honestly
+16:04:48 step 14 RUN python3 /home/hatch/workspace/scratch/make_tldr_1556.py
+16:04:48 step 14 EXIT 0 63 asks 
+16:04:53 step 15 RUN python3 plans/context/jobcommit.py TLDR-P1556 Production 1556 wakeup PDF-SEG-DRAFT-U11S4-ravi-REG6 --files plans/hq/lane_wakeup/Production/20261217-1556.md plans/hq/lane_wakeup/Production/20261217-1556.session.log plans/hq/asks.jsonl --author ravi
+16:04:55 step 15 EXIT 35 jobcommit: REFUSED TLDR-P1556 - hq/lane_wakeup/Production/20261217-1556.md claims submitted for PDF-SEG-DRAFT-U11S4-ravi-REG6 but job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6.md is not in --files; the 
+16:05:07 step 16 RUN python3 plans/context/jobcommit.py TLDR-P1556 Production 1556 wakeup PDF-SEG-DRAFT-U11S4-ravi-REG6 --files plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6.md plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/draft.json plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/briefs/P9.txt plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/briefs/P10.txt plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/briefs/P11.txt plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/briefs/P9.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/briefs/P10.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/briefs/P11.prompt.txt plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6.files/submit.md plans/hq/lane_wakeup/Production/20261217-1556.md plans/hq/lane_wakeup/Production/20261217-1556.session.log plans/hq/asks.jsonl --author ravi
+16:05:08 step 16 EXIT 0 2026-12-17 16:05:08 QUEUED TLDR-P1556 catalog/done (rowless): Production 1556 wakeup PDF-SEG-DRAFT-U11S4-ravi-REG6 (12 files, depth 2) 

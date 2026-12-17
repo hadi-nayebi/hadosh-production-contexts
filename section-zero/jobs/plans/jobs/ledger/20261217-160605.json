@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-1602",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1601-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1601-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1601 accept",
+  "enqueued_at": 1797541488.661318
+ },
+ {
+  "job_id": "TLDR-P1556",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1556.md",
+   "hq/lane_wakeup/Production/20261217-1556.session.log",
+   "job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 124,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1556 wakeup PDF-SEG-DRAFT-U11S4-ravi-REG6",
+  "enqueued_at": 1797541508.534476
+ },
+ {
+  "job_id": "TLDR-1555",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1555.session.log",
+   "hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R6.md"
+  ],
+  "deletes": [],
+  "lines_added": 110,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1555 BLOCKED R6 deleted mid-run TEST report",
+  "enqueued_at": 1797541531.6668365
+ }
+]
