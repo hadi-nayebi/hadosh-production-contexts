@@ -1,0 +1,14 @@
+session_id: reviews-2048-worker-6c8667e6-22c3-4ca6-a695-36a8d03fb555
+RUN sync.py diff-first from learning-2037 base exit 0 head 790d131e89398a401230c8b6c578d98fcb14592a fetch 94 fetch_gate --allow-large exit 0 syncset all True
+RUN read OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v13 / lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous 20261216-2028.md + 20261216-2028-resp.md exit 0 DECIDE no missing-resp block, 2038 gap named
+RUN lane_wake.py --lane Reviews --worker Reviews-2048 --side noema --claim (SZ_HEAD_SHA=790d131e) exit 4 NONE claimable CLAIM REFUSED ASSET-ADOPT-U7T-noema-R8 Forward-2003 ledger
+DECIDE picked none: 0 CLAIMABLE side:noema reviewer; builder copy refused, never run from Reviews
+SKIP own-side SUBMITTED PDF-FRESH-CHECK-U12-noema-R4 (picker SKIPPED, cross-review is other side's)
+RUN file scan job_instances exit 0 CLAIMABLE noema 1 builder, IN_REVIEW ravi 4, SUBMITTED ravi 2 + noema 1
+DECIDE sample oldest IN_REVIEW PDF-PANEL-IMAGE-u5p7-P4-ravi-R2 for agent stamp (picker REVIEW fallthrough fault named)
+RUN fetch_panel.py 4 pngs exit 0 (plate/P4/mask/ref, under fetch_gate 50)
+RUN deliverable checks verbatim image/comp/overlay/provenance/hq_note exit 0 all (seam0.197 comp0.812 halo0.0219)
+RUN provenance sample 5/5 exit 0 composition_ref/ref_kind/4114a2be/11f2c303/0f917bec recomputed match
+RUN viewed ref/plate/final exit 0 composition kept, plate no text, balloon legible, no halo/collage
+SKIP stamp (worker never stamps; agent jobs.py review in actions)
