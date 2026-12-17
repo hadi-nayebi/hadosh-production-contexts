@@ -1,0 +1,15 @@
+session_id: testb-worker-20261217-0553-a1
+05:53:49 step 1 RUN git fetch repo; asks seen/open/lens; read OPS-LANE-WAKEUP v15 + prev TLDR 0549
+05:54:02 step 1 EXIT 0 fetch ok (gc shallow.lock warning), asks open parsed, lens production
+05:54:02 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0553 --side ravi --claim
+05:54:59 step 2 EXIT 0 CLAIMED PDF-PANEL-IMAGE-U7S4P10-noema-REG3 other-side 41m, resp-debt1, mint freeze
+05:54:59 step 3 RUN read brief/prompt/instance fm/history files; verify source shas
+05:55:33 step 3 EXIT 0 source git shas match pins; brief 3 clusters; history read P9/P12 DONE, 0522 pair, _later count/seam lines
+05:55:33 step 4 RUN media.image_gen 1920x1080 prompt verbatim lines2+ plus COMPUTER SPACE comic style line
+05:56:16 step 4 EXIT 0 plate viewed: 3 clusters logs/stone, boat/house/bricks, large-small boat old-new house slow-fast wake + 3 plain arrows, no text/split
+05:56:16 step 5 RUN write plate/png/mask/provenance/submit; run 5 deliverable checks
+05:56:40 step 5 EXIT 0 checks 5/5 seam 0.184 inset 0.296
+05:56:40 step 6 RUN jobs.py seal PDF-PANEL-IMAGE-U7S4P10-noema-REG3 --output plate --no-commit
+05:57:23 step 6 EXIT 0 sealed SUBMITTED run_by_other_side ravi-TestB after 41m
+05:57:23 DECIDE attempt1 plate meets brief counts/clusters, seal without retry (D41 no look iteration)
+05:57:23 step 7 RUN write TLDR 0553 + jobcommit TLDR-B0553 instance+plate+image+mask+provenance+submit+TLDR+log

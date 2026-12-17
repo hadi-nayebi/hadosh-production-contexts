@@ -106,8 +106,8 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S4-ravi-REG3
 type_version: 12
-lifecycle: HELD
-held_on: PDF-PANEL-IMAGE-U7S4P9-ravi-REG3,PDF-PANEL-IMAGE-U7S4P10-ravi-REG3,PDF-PANEL-IMAGE-U7S4P11-ravi-REG3,PDF-PANEL-IMAGE-U7S4P12-ravi-REG3,plans/job_instances/PDF-PANEL-IMAGE-U7S4P9-ravi-REG3/P9.png,plans/job_instances/PDF-PANEL-IMAGE-U7S4P10-ravi-REG3/P10.png,plans/job_instances/PDF-PANEL-IMAGE-U7S4P11-ravi-REG3/P11.png,plans/job_instances/PDF-PANEL-IMAGE-U7S4P12-ravi-REG3/P12.png,plans/job_instances/PDF-PANEL-IMAGE-U7S4P9-ravi-REG3/P9.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S4P10-ravi-REG3/P10.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S4P11-ravi-REG3/P11.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S4P12-ravi-REG3/P12.provenance.txt
+lifecycle: DONE
+held_on: ''
 objective: 'REGRESSION (graduated PDF-SEG-IMAGE v12, no star, accept_output false, test output not accepted into production; FAIL reopens type as proposal to Noema): regression round 3 objective: completes
   unit-07 for the PDF push - segment S4, 4 panels P9-P12 = exactly one page at panels_per_page 4, lettering from draft balloons incl silent-panel marking; one producer chain PDF-SEGMENT-U7-ravi-R4 -> PDF-SEG-DRAFT-U7S4-ravi-PROD.
   Same input both sides. HELD until PDF-PANEL-IMAGE DONE for every panel P9-P12 of this side (named in held_on/depends_on).'
@@ -148,13 +148,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-0525
+claimed_at: '2026-12-17T10:25:50+00:00'
 maker_run: ''
 held_since: '2026-12-17T08:04:12+00:00'
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T10:27:53+00:00'
+own_minutes: 2.0
 attempts: 0
 side: ravi
 run_kind: test
@@ -184,17 +184,53 @@ critique:
   by: W1-ravi
   at: '2026-12-17T08:06:17+00:00'
   verdict: clean
-  note: 'W1 pass 1: draft PDF-SEG-DRAFT-U7S4-ravi-PROD DONE (blob pinned), panel_ids [P9..P12] == PDF-SEGMENT-U7-ravi-R4 S4 (one producer chain), held_on = exactly the 4 ravi REG3 panel instances + their P*.png/provenance paths (none DONE yet, all minted), transcript pinned b7665d70, paired copy on other side, distinct objective (S4 first run), priority 15 as S3, type v12 current'
+  note: 'W1 pass 1: draft PDF-SEG-DRAFT-U7S4-ravi-PROD DONE (blob pinned), panel_ids [P9..P12] == PDF-SEGMENT-U7-ravi-R4 S4 (one producer chain), held_on = exactly the 4 ravi REG3 panel instances + their
+    P*.png/provenance paths (none DONE yet, all minted), transcript pinned b7665d70, paired copy on other side, distinct objective (S4 first run), priority 15 as S3, type v12 current'
   side: ravi
 - pass: 2
   by: noema-queueR385
   at: '2026-12-17T08:50:07+00:00'
   verdict: clean
-  note: 'pass2 noema queueR385 (r-1578 ask): draft/transcript/standards blob pins match fresh tree, panel sources absent exactly as held_on names (P9-P12 panel instances not DONE), pair noema REG3 exists, v12=type_version. Clean as HELD round; releases only when panels DONE.'
+  note: 'pass2 noema queueR385 (r-1578 ask): draft/transcript/standards blob pins match fresh tree, panel sources absent exactly as held_on names (P9-P12 panel instances not DONE), pair noema REG3 exists,
+    v12=type_version. Clean as HELD round; releases only when panels DONE.'
   side: noema
 held_count: 1
 history:
 - 2026-12-17T08:04:12+00:00 PLANNED->HELD minted
+- 2026-12-17T10:25:48+00:00 HELD->CLAIMABLE inputs ready
+- 2026-12-17T10:25:50+00:00 CLAIMABLE->CLAIMED by TestB-0525
+- 2026-12-17T10:27:53+00:00 CLAIMED->RUNNING
+- 2026-12-17T10:27:53+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U7S4-ravi-REG3/pages.json
+- 2026-12-17T10:29:14+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- '2026-12-17T10:59:23+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T10:27:53+00:00, age 32m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T12:02:01+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-17T10:45:50+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
+skill_sha: 4b7a9d751534efc64d426500d6c6e685e25f42b93ab725887bc69a0485df034f
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-SEG-IMAGE-U7S4-ravi-REG3/pages.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: submitted pages.json per report
+  at: '2026-12-17T10:29:14+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-17T10:29:14+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T10:27:53+00:00, age 32m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T10:59:23+00:00'
+reviewed_at: '2026-12-17T12:02:01+00:00'
+reviewed_by_fallback: sprint0657 after ?m deadline
+review_wait_minutes: 94.1
+review:
+  by: ravi-sprint0657-fallback
+  verdict: 'yes'
+  evidence: 'deadline fallback (reassigned 10:59Z, >30m): run-checks 4/4 exit0; sampled P9-P12 balloons 1/2/2/2, axis P12 13 labels, silent none; maker TestB-0525'
+  at: '2026-12-17T12:02:01+00:00'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

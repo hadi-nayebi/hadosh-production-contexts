@@ -1,0 +1,26 @@
+session_id: ctx-worker-20261217-0508-227713257
+05:08:24 step 1 RUN git fetch repo muse/sz-jobs; asks.py seen/open/lens --job sz-ctx-lane-tldr
+05:08:27 step 1 EXIT 0 fetch+asks saved scratch/0508-step1.txt
+05:08:32 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0508 --side ravi --claim
+05:08:59 step 2 EXIT 0 pick output saved scratch/0508-wake.txt
+05:09:32 step 3 RUN read instance fills, anchor-record, history files, source shas
+05:09:33 step 3 EXIT 0 fills+shas checked
+05:09:55 step 4 RUN read 6 history files
+05:09:55 step 4 EXIT 0 history read
+05:10:16 step 5 RUN pdftoppm -png -scale-to-x 400 -scale-to-y -1 unit-03-APPROVED-v5.pdf render prefix
+05:10:19 step 5 EXIT 0 19 renders at 400px + contact sheet scratch
+05:11:05 step 6 RUN write checklist.json + submit.md (p2-p7 pass 5px@400, 13 null fail)
+05:11:06 DECIDE main-balloon cap measured (anchor convention _later/CAL4); inset thumbnail balloons ~3px flagged finding, type silent
+05:11:06 step 6 EXIT 0 checklist+submit written fail_count 13
+05:11:17 step 7 RUN deliverable checks verbatim from instance front matter
+05:11:17 step 7 EXIT 0 checks run, see scratch/0508-checks.txt
+05:11:29 step 8 RUN jobs.py seal PDF-LEGIBILITY-U3-ravi-CAL8 --no-commit --output checklist
+05:11:29 step 8 EXIT 0 seal done
+05:11:48 step 9 RUN asks.py add thumbnail-balloon ambiguity
+05:11:48 step 9 EXIT 0 ask added
+05:12:21 step 10 RUN write TLDR 20261217-0508.md with open asks appended
+05:12:21 step 10 EXIT 0 TLDR written
+05:12:31 step 11 RUN jobcommit TLDR-0508 instance+checklist+19 renders+submit+TLDR+log+asks
+05:12:31 step 11 EXIT 0 jobcommit done
+05:12:39 step 12 RUN verify session counts + requeue session log
+05:12:39 step 12 EXIT 0 counts RUN 12 DECIDE 1, TLDR queued TLDR-0508

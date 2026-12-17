@@ -1,0 +1,13 @@
+session_id: prod-20261217-0529-b589aeb6
+05:30:19 step 1 RUN git fetch fresh muse/sz-jobs + asks seen/open/lens
+05:30:25 step 1 EXIT 0 fetch FETCH_HEAD 4031f6a2a038 gc/shallow.lock fatal; asks seen/open 43 lines lens growth
+05:30:25 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0529 --side ravi --run-kind production --claim
+05:30:54 step 2 EXIT 5 nothing production-pickable, critique pass1 PDF-RAISE10-U2-ravi-R7, blocked own RAISE10-U6-ravi-R4
+05:30:54 step 3 RUN mint_critique audit PDF-RAISE10-U2-ravi-R7 + read pair
+05:31:02 step 3 EXIT 0 audit HELD p0 C13 shared RAISE10 md+build.log; pair diff confirms only pdf/consolidation/submit side-named
+05:31:02 step 4 RUN source existence + PIPELINE head for growth lens
+05:31:09 step 4 EXIT 0 sources 4/4 exist; PIPELINE gen 10:14:24Z claimable 10 test slots 8/3
+05:31:09 step 5 RUN jobs.py critique PDF-RAISE10-U2-ravi-R7 pass1 flagged
+05:31:39 step 5 EXIT 0 critique flagged ENG-critique-05311067 queued
+05:31:39 step 6 RUN write TLDR 0529 + jobcommit TLDR-P0529
+05:31:39 DECIDE critique flagged not clean: C13 shared outputs proven by audit+pair diff

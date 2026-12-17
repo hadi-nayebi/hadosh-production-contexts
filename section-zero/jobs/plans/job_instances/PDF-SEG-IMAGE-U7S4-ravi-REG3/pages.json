@@ -1,0 +1,113 @@
+{
+ "segment": "S4",
+ "panel_ids": [
+  "P9",
+  "P10",
+  "P11",
+  "P12"
+ ],
+ "panel_count": 4,
+ "panel_images": [
+  {
+   "panel_id": "P9",
+   "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S4P9-ravi-REG3/P9.png",
+   "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S4P9-ravi-REG3/P9.provenance.txt",
+   "prompt_sha": "4865e4a901ca8428e904488be56c2909543bc880ae579bddfdcd6254fe4f9284",
+   "image_sha": "a7f9876bdd127e152cd6be168385163fc8767ee76cfd5960535469a612716ed5"
+  },
+  {
+   "panel_id": "P10",
+   "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S4P10-ravi-REG3/P10.png",
+   "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S4P10-ravi-REG3/P10.provenance.txt",
+   "prompt_sha": "038e0524e0b545390b487a73d06ed008c36c9a9c1805481c2368602c649e6a65",
+   "image_sha": "436784d6ab7c4e37917afa5dd3b6193b1a229b1ea2c9faf2c9215d409d695fd7"
+  },
+  {
+   "panel_id": "P11",
+   "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S4P11-ravi-REG3/P11.png",
+   "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S4P11-ravi-REG3/P11.provenance.txt",
+   "prompt_sha": "f6cada97870898f1638532131e9465c00358c214b32b099a5608c2a9495bb014",
+   "image_sha": "e5f216d6fdc4b1e8f8dc1f7947c5e42ef5926ff285222660fd50470337ed1ca0"
+  },
+  {
+   "panel_id": "P12",
+   "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S4P12-ravi-REG3/P12.png",
+   "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S4P12-ravi-REG3/P12.provenance.txt",
+   "prompt_sha": "106b68a2cdaa807e7d2f14ad869e0370df4a4d7bfddcd63edf0b955e18bd9fdc",
+   "image_sha": "b6afc118b51cb2a4b728039821952e0bf0d0029379a3422f762fb7d355838aff"
+  }
+ ],
+ "silent_panel_ids": [],
+ "pages": [
+  {
+   "panel_ids": [
+    "P9",
+    "P10",
+    "P11",
+    "P12"
+   ],
+   "balloons": [
+    {
+     "panel_id": "P9",
+     "lettering": "**Size, age, and speed** join them, each with a direction of its own."
+    },
+    {
+     "panel_id": "P10",
+     "lettering": "Now the directions **regroup**."
+    },
+    {
+     "panel_id": "P10",
+     "lettering": "Wood and stone come from **nature**. Boats, houses, and bricks are things people make. Size, age, and speed are how we describe them."
+    },
+    {
+     "panel_id": "P11",
+     "lettering": "**Patrol, sport, and transport** gather too."
+    },
+    {
+     "panel_id": "P11",
+     "lettering": "They're things **people do**."
+    },
+    {
+     "panel_id": "P12",
+     "lettering": "Together, these directions make our **concept space**."
+    },
+    {
+     "panel_id": "P12",
+     "lettering": "And there's **room for many more**."
+    }
+   ],
+   "axis_labels": [
+    {
+     "panel_id": "P9",
+     "labels": []
+    },
+    {
+     "panel_id": "P10",
+     "labels": []
+    },
+    {
+     "panel_id": "P11",
+     "labels": []
+    },
+    {
+     "panel_id": "P12",
+     "labels": [
+      "boat",
+      "house",
+      "floor area",
+      "age",
+      "size",
+      "speed",
+      "wood",
+      "brick",
+      "stone",
+      "patrol",
+      "sport",
+      "transport",
+      "home"
+     ]
+    }
+   ]
+  }
+ ]
+}

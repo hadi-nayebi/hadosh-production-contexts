@@ -1,0 +1,19 @@
+session_id: sz-testb-20261217-0525-worker-e5
+05:24:55 step 1 RUN git fetch muse/sz-jobs + read prev 0522 TLDR/resp + OPS-LANE-WAKEUP v15
+05:25:17 step 1 EXIT 0 fetched (gc shallow.lock warning, concurrent fetch), prev resp exists
+05:25:17 step 2 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+05:25:17 step 2 EXIT 0 seen/open ok, lens allocation
+05:25:27 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0525 --side ravi --claim
+05:25:58 step 3 EXIT 0 CLAIMED PDF-SEG-IMAGE-U7S4-ravi-REG3 v12, resp-debt 1, unlocked 4 noema, own blocked 2
+05:25:58 step 4 RUN read instructions file + instance fm + draft.json + history files (U4S1-CAL, U13S8-PROD, TestB 1540, Production 0032 log, TestB 0255, _later/PDF-SEG-IMAGE)
+05:26:30 step 4 EXIT 0 pins draft/transcript/standards match, P9-P12 panel instances DONE, prompt/image shas match provenance
+05:26:30 step 5 RUN view P9 P10 P11 P12 plates
+05:26:56 step 5 EXIT 0 all dark top zone, subjects lower-centre, no text; photoreal miniature style repeat A-285
+05:26:56 DECIDE balloons top-zone overlay in pages.json only, bold keyword per balloon, axis labels P12 only exactly as draft, silent []
+05:27:00 step 6 RUN write pages.json + submit note with overlay panel_id/text shas, verbatim-minus-bold asserted
+05:27:10 step 6 EXIT 0 written segment S4 P9-P12 one page 7 balloons 13 P12 labels
+05:27:31 step 7 RUN python3 plans/core/jobs/jobs.py run-checks --live PDF-SEG-IMAGE-U7S4-ravi-REG3
+05:27:42 step 7 EXIT 0 checks 4/4 panels_placed page_count lettering hq_note
+05:27:52 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U7S4-ravi-REG3 --output pages.json
+05:27:53 step 8 EXIT 0 SUBMITTED own 2.0, ENG-seal-05275325 queued
+05:28:00 step 9 RUN write TLDR 20261217-0525.md + jobcommit TLDR-B0525

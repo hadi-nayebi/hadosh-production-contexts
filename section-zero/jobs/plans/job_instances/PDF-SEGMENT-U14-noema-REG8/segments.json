@@ -1,0 +1,57 @@
+{
+  "transcript_sha": "c7f202d1bdd409bf52b4c0c71abdfb293973e734",
+  "unit": "unit-14",
+  "segments": [
+    {
+      "id": "S1",
+      "beats": ["B106", "B106.1"],
+      "panels": [
+        {"id": "P1", "beats": ["B106"]},
+        {"id": "P2", "beats": ["B106.1"]}
+      ],
+      "consolidations": []
+    },
+    {
+      "id": "S2",
+      "beats": ["B106.2", "B106.3"],
+      "panels": [
+        {"id": "P3", "beats": ["B106.2"]},
+        {"id": "P4", "beats": ["B106.3"]}
+      ],
+      "consolidations": [],
+      "boundary_reason": {"criterion": "argument", "beat": "B106.2", "why": "direction replaces single number as the carrying idea"}
+    },
+    {
+      "id": "S3",
+      "beats": ["B106.4", "B106.5"],
+      "panels": [
+        {"id": "P5", "beats": ["B106.4", "B106.5"]}
+      ],
+      "consolidations": [
+        {"panel": "P5", "beats": ["B106.4", "B106.5"], "why": "held arrow picture carries answer and landing line together"}
+      ],
+      "boundary_reason": {"criterion": "argument", "beat": "B106.4", "why": "recap turns into the model operation answer"}
+    },
+    {
+      "id": "S4",
+      "beats": ["B107", "B107.1", "B107.2"],
+      "panels": [
+        {"id": "P6", "beats": ["B107"]},
+        {"id": "P7", "beats": ["B107.1"]},
+        {"id": "P8", "beats": ["B107.2"]}
+      ],
+      "consolidations": [],
+      "boundary_reason": {"criterion": "subject", "beat": "B107", "why": "answer design gets named as transformers birth"}
+    },
+    {
+      "id": "S5",
+      "beats": ["B107.3", "B107.4"],
+      "panels": [
+        {"id": "P9", "beats": ["B107.3"]},
+        {"id": "P10", "beats": ["B107.4"]}
+      ],
+      "consolidations": [],
+      "boundary_reason": {"criterion": "argument", "beat": "B107.3", "why": "preview turns into chapter invitation for viewer"}
+    }
+  ]
+}

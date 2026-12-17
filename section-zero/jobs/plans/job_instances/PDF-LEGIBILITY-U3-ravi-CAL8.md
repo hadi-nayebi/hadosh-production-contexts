@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U3-ravi-CAL8
 type_version: 16
-lifecycle: CLAIMED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-03 at v16 (D31 calibration on known answers, Hadi 2026-12-16 12:53; MINTCRIT pass2 remint (CAL5 carried old resolved checks: rule V22, min 36; CAL6 objective
   wrongly said >=1080px render; flagged by lane critiques): the CAL4 noema copy sat HELD at v13 on ''V22 sourced-range research'', which has bound as the V22/V43 split, and the ravi copy ran at superseded
@@ -161,8 +161,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-0508
 claimed_at: '2026-12-17T10:08:58+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T10:11:29+00:00'
+own_minutes: 2.5
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -241,10 +241,38 @@ history:
 - 2026-12-17T09:51:06+00:00 PLANNED->PENDING minted
 - 2026-12-17T10:08:37+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T10:08:58+00:00 CLAIMABLE->CLAIMED by Context-0508
+- 2026-12-17T10:11:29+00:00 CLAIMED->RUNNING
+- 2026-12-17T10:11:29+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U3-ravi-CAL8/checklist.json
+- 2026-12-17T10:14:18+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- '2026-12-17T10:42:46+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T10:11:29+00:00, age 31m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T10:46:41+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T10:28:58+00:00'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
+seal_output: plans/job_instances/PDF-LEGIBILITY-U3-ravi-CAL8/checklist.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 6/6 honest fail 13 Context 0508
+  at: '2026-12-17T10:14:18+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T10:14:18+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T10:11:29+00:00, age 31m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T10:42:46+00:00'
+reviewed_at: '2026-12-17T10:46:41+00:00'
+reviewed_by_fallback: testb after ?m deadline
+review_wait_minutes: 35.2
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: fallback review checks 6/6 calibration
+  at: '2026-12-17T10:46:41+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

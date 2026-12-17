@@ -1,0 +1,35 @@
+session_id: worker-testb-20261217-0507
+05:07:48 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+05:07:50 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+05:07:50 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+05:07:50 step 2 EXIT 0 seen 
+05:07:50 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+05:07:50 step 3 EXIT 0 🔴 REPEATED A-36 LANE · Reconcile local claim ledger with instance files: PDF-FRESH-CHECK-U9-ravi-R3 and U12-ravi-R4 are CLAIMABLE unclaimed in file but picker refused as claimed 47m/42m ago · evi
+05:07:50 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+05:07:51 step 4 EXIT 0 communication 
+05:07:51 step 5 RUN ls -t plans/hq/lane_wakeup/TestB/
+05:07:51 step 5 EXIT 0 20261217-0507.session.log 20261217-0502-resp.session.log 20261217-0502-resp.md 20261217-0502.session.log 20261217-0502.md 20261217-0457-resp.session.log 20261217-0457-resp.md 20261217-0457.session.log
+05:08:06 step 6 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > scratch asks_open
+05:08:07 step 6 EXIT 0 59 open asks
+05:08:07 step 7 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+05:08:07 step 7 EXIT 0 allocation
+05:08:13 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0507 --side ravi --claim
+05:08:41 step 8 EXIT 0 [lane TestB] killed now: none · unlocked: 2 ['PDF-LEGIBILITY-U2-ravi-CAL8', 'PDF-LEGIBILITY-U3-ravi-CAL8'] · running own: none · blocked own (agent's to route): ['OPS-LANE-WAKEUP-ravi-R3', 'PDF-FRESH-CHECK-U8-ravi-R9'] ESCALATION resp-debt TestB debt=1 oldest 20261216-1552: builder pick NOT block
+05:08:54 step 9 RUN read instance fm + history files + anchor-record
+05:08:54 step 9 EXIT 0 instance+history read
+05:09:26 step 10 RUN pdftoppm render 400 + pdfinfo + pdffonts + sha256 + prior CAL checklists
+05:09:29 step 10 EXIT 0 renders done
+05:10:01 step 11 RUN measure main-balloon cap heights p2-p6 via dark-component analysis on 400px renders
+05:10:01 step 11 EXIT 0 cap heights measured
+05:10:29 step 12 RUN write checklist.json + submit.md, run 6 deliverable checks
+05:10:30 step 12 EXIT 0 checklist+submit written, checks run
+05:10:38 step 13 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U2-ravi-CAL8
+05:10:38 step 13 EXIT 0 seal help read
+05:10:46 step 14 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U2-ravi-CAL8 --output plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL8/checklist.json
+05:10:47 step 14 EXIT 0 ENG-COMMIT QUEUED ENG-seal-05104765 19 file(s) 2026-12-17 05:10:47 QUEUED ENG-seal-05104765 catalog/done (rowless): engine seal: PDF-LEGIBILITY-U2-ravi-CAL8, checklist.j, render-01., render-02., render-03., render-04. +13 more (19 files, depth 8) PDF-LEGIBILITY-U2-ravi-CAL8 LEGIBILITY anchor calibra
+05:11:20 DECIDE main-balloon cap 5.0px p2-p6, null fail other 11 pages: truthful v16 shape, expected PASS impossible is type fault A-258 repeat
+05:11:29 step 15 RUN python3 plans/context/jobcommit.py TLDR-B0507 wakeup report --files TLDR session-log asks.jsonl --author ravi
+05:11:29 step 15 EXIT 35 jobcommit: REFUSED TLDR-B0507 - hq/lane_wakeup/TestB/20261217-0507.md claims submitted for PDF-LEGIBILITY-U2-ravi-CAL8 but job_instances/PDF-LEGIBILITY-U2-ravi-CAL8.md is not in --files; the seal would not land (Context 0508). Add the instance + deliverables + submit note and commit again 
+05:11:40 step 16 RUN jobcommit TLDR-B0507 retry with instance+deliverables+submit
+05:11:40 step 16 EXIT 0 2026-12-17 05:11:40 QUEUED TLDR-B0507 catalog/done (rowless): TestB wakeup 0507 PDF-LEGIBILITY-U2-ravi-CAL8 submitted (22 files, depth 1) 
+05:11:47 step 17 RUN jobcommit TLDR-B0507 session-count fix

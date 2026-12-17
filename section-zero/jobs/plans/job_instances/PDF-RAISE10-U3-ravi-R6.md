@@ -37,7 +37,7 @@ estimated_minutes: 10
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: non-maker
-review_method: 'PDF-FRESH-CHECK on the new sha by a different worker who sees neither the previous score, the target, nor RAISE10_60212239919494076fbb80938edaed2067b3a2f6.md; the lead compares fresh scores
+review_method: 'PDF-FRESH-CHECK on the new sha by a different worker who sees neither the previous score, the target, nor RAISE10_60212239919494076fbb80938edaed2067b3a2f6-ravi-r6.md; the lead compares fresh scores
   afterwards (the honest rise). Rendered-diff magnitude/coverage and the unstamped cap are proved by pdf_raise10_check score; panels without a visual are judged by that fresh check (reviewer-only). Change-line
   text meaning and build-log command arguments are reviewer-only residuals: the log is self-reported (exact command/new_pdf_sha shape and sha binding proved, arguments not proved), and gibberish change
   text is judged by the fresh check/reviewer. Reader pinning: the reviewer runs pdf_raise10_check.py readers on the reader scripts this chain feeds (pdf_fresh_check.py, pdf_checks.py, stamp_check.py, composite_check.py);
@@ -81,11 +81,11 @@ deliverables:
   path: plans/context/units/unit-03/unit-03-raise10-ravi-r6.pdf
   check: python3 plans/core/jobs/pdf_raise10_check.py score --unit-dir plans/context/units/unit-03 --source-pdf plans/shared/approved_units/unit-03.pdf --source-sha 60212239919494076fbb80938edaed2067b3a2f6
     --source-consolidation plans/context/units/unit-03/consolidation_v5.json --source-consolidation-sha 3dbf031db40dc24fc9768d7672c279efe062e6eb --new-pdf plans/context/units/unit-03/unit-03-raise10-ravi-r6.pdf
-    --new-consolidation plans/context/units/unit-03/consolidation-raise10-ravi-r6.json --build-log plans/context/units/unit-03/RAISE10_60212239919494076fbb80938edaed2067b3a2f6.build.log --raise-file plans/context/units/unit-03/RAISE10_60212239919494076fbb80938edaed2067b3a2f6.md
+    --new-consolidation plans/context/units/unit-03/consolidation-raise10-ravi-r6.json --build-log plans/context/units/unit-03/RAISE10_60212239919494076fbb80938edaed2067b3a2f6-ravi-r6.build.log --raise-file plans/context/units/unit-03/RAISE10_60212239919494076fbb80938edaed2067b3a2f6-ravi-r6.md
     --standards plans/context/STANDARDS.draft.json --build-entry MISSING-pdf_build_entries-placeholder-in-STANDARDS.draft.json
 - kind: file
-  path: plans/context/units/unit-03/RAISE10_60212239919494076fbb80938edaed2067b3a2f6.md
-  check: python3 plans/core/jobs/pdf_raise10_check.py changes plans/context/units/unit-03/RAISE10_60212239919494076fbb80938edaed2067b3a2f6.md --source-sha 60212239919494076fbb80938edaed2067b3a2f6 --unit-dir
+  path: plans/context/units/unit-03/RAISE10_60212239919494076fbb80938edaed2067b3a2f6-ravi-r6.md
+  check: python3 plans/core/jobs/pdf_raise10_check.py changes plans/context/units/unit-03/RAISE10_60212239919494076fbb80938edaed2067b3a2f6-ravi-r6.md --source-sha 60212239919494076fbb80938edaed2067b3a2f6 --unit-dir
     plans/context/units/unit-03 --standards plans/context/STANDARDS.draft.json --source-pdf plans/shared/approved_units/unit-03.pdf --neighbours unit-02=plans/shared/approved_units/unit-02.pdf@acb52bb84fed8fc136812e81e3f99d7dd61c866f,unit-04=plans/shared/approved_units/unit-04.pdf@d48f5defee64a2debcb4e1f0bfaaaeff51c85f59
     --source-consolidation plans/context/units/unit-03/consolidation_v5.json
 - kind: hq_note
@@ -129,15 +129,15 @@ target_files:
 - plans/hq/inbox_ravi/PDF-LEGIBILITY-U3-ravi-CAL4-submit.md
 - plans/context/units/unit-03/unit-03-raise10-ravi-r6.pdf
 - plans/context/units/unit-03/consolidation-raise10-ravi-r6.json
-- plans/context/units/unit-03/RAISE10_60212239919494076fbb80938edaed2067b3a2f6.md
-- plans/context/units/unit-03/RAISE10_60212239919494076fbb80938edaed2067b3a2f6.build.log
+- plans/context/units/unit-03/RAISE10_60212239919494076fbb80938edaed2067b3a2f6-ravi-r6.md
+- plans/context/units/unit-03/RAISE10_60212239919494076fbb80938edaed2067b3a2f6-ravi-r6.build.log
 - plans/hq/inbox_ravi/PDF-RAISE10-U3-ravi-R6-submit.md
 target_paths: []
 may_create_paths:
 - plans/context/units/unit-03/unit-03-raise10-ravi-r6.pdf
 - plans/context/units/unit-03/consolidation-raise10-ravi-r6.json
-- plans/context/units/unit-03/RAISE10_60212239919494076fbb80938edaed2067b3a2f6.md
-- plans/context/units/unit-03/RAISE10_60212239919494076fbb80938edaed2067b3a2f6.build.log
+- plans/context/units/unit-03/RAISE10_60212239919494076fbb80938edaed2067b3a2f6-ravi-r6.md
+- plans/context/units/unit-03/RAISE10_60212239919494076fbb80938edaed2067b3a2f6-ravi-r6.build.log
 depends_on_instances:
 - PDF-FINAL100-U03-ravi-ADOPT
 - PDF-LEGIBILITY-U3-ravi-CAL4
@@ -162,7 +162,13 @@ lead_inbox: inbox_ravi
 input_space: unit unit-03; whole approved PDF; objective raise toward stamp-ready by >=10 from Hadi feedback; upstream producer PDF + LEGIBILITY consumed
 chain_makers: []
 input_sha: c8eb25ce92456d9cf75bb39731e38280349615eb
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T10:34:25+00:00'
+  verdict: flagged
+  note: audit HELD p0 C13 paired noema R6 shares target/may_create RAISE10_60212239.md+.build.log (second run overwrites first, A-277 class now caught by audit but mint still emits shared paths); HELD reservoir R6 held_on legibility CAL4/score/chain_makers, approved unit-03 dry-run accept_output false, v9 current, pdf exists; side-name raise-file+build-log per copy before claimable
+  side: ravi
 minted_by: ravi
 held_count: 1
 history:

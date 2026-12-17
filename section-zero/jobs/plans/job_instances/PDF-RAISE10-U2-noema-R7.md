@@ -37,7 +37,7 @@ estimated_minutes: 10
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: non-maker
-review_method: 'PDF-FRESH-CHECK on the new sha by a different worker who sees neither the previous score, the target, nor RAISE10_acb52bb84fed8fc136812e81e3f99d7dd61c866f.md; the lead compares fresh scores
+review_method: 'PDF-FRESH-CHECK on the new sha by a different worker who sees neither the previous score, the target, nor RAISE10_acb52bb84fed8fc136812e81e3f99d7dd61c866f-noema-r7.md; the lead compares fresh scores
   afterwards (the honest rise). Rendered-diff magnitude/coverage and the unstamped cap are proved by pdf_raise10_check score; panels without a visual are judged by that fresh check (reviewer-only). Change-line
   text meaning and build-log command arguments are reviewer-only residuals: the log is self-reported (exact command/new_pdf_sha shape and sha binding proved, arguments not proved), and gibberish change
   text is judged by the fresh check/reviewer. Reader pinning: the reviewer runs pdf_raise10_check.py readers on the reader scripts this chain feeds (pdf_fresh_check.py, pdf_checks.py, stamp_check.py, composite_check.py);
@@ -81,11 +81,11 @@ deliverables:
   path: plans/context/units/unit-02/unit-02-raise10-noema-r7.pdf
   check: python3 plans/core/jobs/pdf_raise10_check.py score --unit-dir plans/context/units/unit-02 --source-pdf plans/shared/approved_units/unit-02.pdf --source-sha acb52bb84fed8fc136812e81e3f99d7dd61c866f
     --source-consolidation plans/context/units/unit-02/consolidation_v5.json --source-consolidation-sha 8f4786f2478587d3dddee9adcf8d8e803e366ae0 --new-pdf plans/context/units/unit-02/unit-02-raise10-noema-r7.pdf
-    --new-consolidation plans/context/units/unit-02/consolidation-raise10-noema-r7.json --build-log plans/context/units/unit-02/RAISE10_acb52bb84fed8fc136812e81e3f99d7dd61c866f.build.log --raise-file plans/context/units/unit-02/RAISE10_acb52bb84fed8fc136812e81e3f99d7dd61c866f.md
+    --new-consolidation plans/context/units/unit-02/consolidation-raise10-noema-r7.json --build-log plans/context/units/unit-02/RAISE10_acb52bb84fed8fc136812e81e3f99d7dd61c866f-noema-r7.build.log --raise-file plans/context/units/unit-02/RAISE10_acb52bb84fed8fc136812e81e3f99d7dd61c866f-noema-r7.md
     --standards plans/context/STANDARDS.draft.json --build-entry MISSING-pdf_build_entries-placeholder-in-STANDARDS.draft.json
 - kind: file
-  path: plans/context/units/unit-02/RAISE10_acb52bb84fed8fc136812e81e3f99d7dd61c866f.md
-  check: python3 plans/core/jobs/pdf_raise10_check.py changes plans/context/units/unit-02/RAISE10_acb52bb84fed8fc136812e81e3f99d7dd61c866f.md --source-sha acb52bb84fed8fc136812e81e3f99d7dd61c866f --unit-dir
+  path: plans/context/units/unit-02/RAISE10_acb52bb84fed8fc136812e81e3f99d7dd61c866f-noema-r7.md
+  check: python3 plans/core/jobs/pdf_raise10_check.py changes plans/context/units/unit-02/RAISE10_acb52bb84fed8fc136812e81e3f99d7dd61c866f-noema-r7.md --source-sha acb52bb84fed8fc136812e81e3f99d7dd61c866f --unit-dir
     plans/context/units/unit-02 --standards plans/context/STANDARDS.draft.json --source-pdf plans/shared/approved_units/unit-02.pdf --neighbours unit-01=plans/shared/approved_units/unit-01.pdf@6a4d0e6ccf01a4c7e91f1192444d419e515b5ae6,unit-03=plans/shared/approved_units/unit-03.pdf@60212239919494076fbb80938edaed2067b3a2f6
     --source-consolidation plans/context/units/unit-02/consolidation_v5.json
 - kind: hq_note
@@ -129,15 +129,15 @@ target_files:
 - plans/hq/inbox_noema/PDF-LEGIBILITY-U2-noema-CAL3-submit.md
 - plans/context/units/unit-02/unit-02-raise10-noema-r7.pdf
 - plans/context/units/unit-02/consolidation-raise10-noema-r7.json
-- plans/context/units/unit-02/RAISE10_acb52bb84fed8fc136812e81e3f99d7dd61c866f.md
-- plans/context/units/unit-02/RAISE10_acb52bb84fed8fc136812e81e3f99d7dd61c866f.build.log
+- plans/context/units/unit-02/RAISE10_acb52bb84fed8fc136812e81e3f99d7dd61c866f-noema-r7.md
+- plans/context/units/unit-02/RAISE10_acb52bb84fed8fc136812e81e3f99d7dd61c866f-noema-r7.build.log
 - plans/hq/inbox_noema/PDF-RAISE10-U2-noema-R7-submit.md
 target_paths: []
 may_create_paths:
 - plans/context/units/unit-02/unit-02-raise10-noema-r7.pdf
 - plans/context/units/unit-02/consolidation-raise10-noema-r7.json
-- plans/context/units/unit-02/RAISE10_acb52bb84fed8fc136812e81e3f99d7dd61c866f.md
-- plans/context/units/unit-02/RAISE10_acb52bb84fed8fc136812e81e3f99d7dd61c866f.build.log
+- plans/context/units/unit-02/RAISE10_acb52bb84fed8fc136812e81e3f99d7dd61c866f-noema-r7.md
+- plans/context/units/unit-02/RAISE10_acb52bb84fed8fc136812e81e3f99d7dd61c866f-noema-r7.build.log
 depends_on_instances:
 - PDF-FINAL100-U02-ravi-ADOPT
 - PDF-LEGIBILITY-U2-noema-CAL3
@@ -162,7 +162,13 @@ lead_inbox: inbox_noema
 input_space: unit unit-02; whole approved PDF; objective raise toward stamp-ready by >=10 from Hadi feedback; upstream producer PDF + LEGIBILITY consumed
 chain_makers: []
 input_sha: 2a1bc0fa27fdec3edeee9d221fd5c669866e0eed
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T10:28:29+00:00'
+  verdict: flagged
+  note: 'Production 0526 pass1: audit HELD p0 C13 paired ravi R7 shares target/may_create RAISE10_acb52bb8 .md+.build.log (both-sides collision); HELD reservoir spare beyond 5 stars, approved unit-02 dry-run accept_output false, exact held_on ready_when unmet; v9=current, sources exist; flag: side-scope outputs or invalidate spare before release'
+  side: ravi
 minted_by: ravi
 held_count: 1
 history:

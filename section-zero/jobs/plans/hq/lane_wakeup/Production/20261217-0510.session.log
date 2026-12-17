@@ -1,0 +1,19 @@
+session_id: prod-0510-22da9c85
+05:10:01 step 1 RUN read OPS-LANE-WAKEUP v15 + plans/AGENTS.md + job_types/AGENTS.md + prev Production 0502 pair
+05:10:26 step 1 EXIT 0 prev 0502 BLOCKED PDF-RAISE10-U6-ravi-R4 infeasible headroom, resp present
+05:10:26 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+05:10:30 step 2 EXIT 0 FETCH_HEAD df07fa3306d4; fetch stderr gc.log/shallow.lock repack fatal repeat A-122
+05:10:46 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0510 --side ravi --run-kind production --claim
+05:11:24 step 3 EXIT 5 nothing pickable, blocked own PDF-RAISE10-U6-ravi-R4, CRITIQUE pass 2 PDF-FRESH-CHECK-U6-noema-R12, 13 rounds owe critique
+05:11:24 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FRESH-CHECK-U6-noema-R12
+05:11:33 step 4 EXIT 0 audit PENDING p1 clean
+05:11:33 step 5 RUN read PDF-FRESH-CHECK-U6-noema-R12 + ravi pair front matter, source pins, deps, type version
+05:12:29 step 5 EXIT 0 6/6 pins match sha256, pair same input/targets distinct, dep REG3 DONE, type v12 current, no fresh_status for sha; registry has ESCALATED APPLY R6 pair + HELD ASSEMBLE PROD empty maker
+05:12:29 step 6 RUN pdf_fresh_check.py blind on R12 noema instance (registry completeness pre-check)
+05:13:11 step 6 EXIT 1 blind refuses: 4 empty-maker U6 producers (APPLY R6 pair ESCALATED, ASSEMBLE PROD HELD, RAISE10 noema R4) + chain_makers omits Execute-0335, Production-0502, TestB-0044; claimed_by empty is pre-claim normal
+05:13:11 DECIDE critique pass 2 flagged, not clean: audit p1 clean misses blind registry completeness, repeat A-208; pins/pair/dep otherwise sound
+05:13:11 step 7 RUN python3 plans/core/jobs/jobs.py critique PDF-FRESH-CHECK-U6-noema-R12 --pass 2 --by Production --side ravi --verdict flagged --note <blind registry evidence>
+05:13:24 step 7 EXIT 0 CRITIQUE pass 2 flagged, ENG-critique-05131224 queued
+05:13:24 step 8 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+05:13:58 step 8 EXIT 0 asks open 42 (41 REPEATED + A-293 age1), lens growth
+05:13:58 step 9 RUN write TLDR 20261217-0510.md + jobcommit TLDR-P0510 TLDR+session log+asks ledger

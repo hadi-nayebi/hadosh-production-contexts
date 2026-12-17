@@ -1,0 +1,15 @@
+session_id: sz-testb-20261217-0534-worker-17e1
+05:34:25 step 1 RUN read OPS-LANE-WAKEUP v15 + prev 0529 TLDR/log
+05:34:25 step 1 EXIT 0 prev resp exists, format confirmed
+05:34:25 step 2 RUN git fetch muse/sz-jobs; asks.py seen/open/lens --job sz-testb-lane-tldr
+05:34:33 step 2 EXIT 0 fetch ok (shallow.lock warning concurrent), asks open 60 lines 59 REPEATED + A-302, lens production
+05:34:33 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0534 --side ravi --claim
+05:35:07 step 3 EXIT 5 nothing claimable, resp-debt 1 oldest 20261216-1552, mint-on-empty FRESH-CHECK U13 R7 backlog-freeze, critique pass1 PDF-RAISE10-U4-noema-R5 offered, own blocked OPS-LANE-WAKEUP-ravi-R3 + PDF-FRESH-CHECK-U8-ravi-R9
+05:35:07 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-RAISE10-U4-noema-R5
+05:35:19 step 4 EXIT 0 audit HELD p0 C13 paired copy shares target/may_create RAISE10_d48f5def .md+.build.log
+05:35:19 step 5 RUN read both R5 instance front matter + objective/source/held_on + type version + pins
+05:36:06 step 5 EXIT 0 pins 4/4 blob match both copies, same input_sha 8e32d486, v9=type v9, objective R5, HELD exact; C13 shared RAISE10_d48f5def.md/.build.log both copies; noema legibility CAL2 CANCELLED named in held_on re-pin, ravi CAL2 DONE
+DECIDE critique verdict flagged: shared report/build.log outputs collide across pair, fix is mint-side per-side naming (A-294 covers U4), worker cannot hand-edit instance
+05:36:06 step 6 RUN python3 plans/core/jobs/jobs.py critique PDF-RAISE10-U4-noema-R5 --pass 1 --by TestB --side ravi --verdict flagged --note <C13 collision + pins>
+05:36:52 step 6 EXIT 0 critique pass1 flagged recorded, ENG-critique-05360721 queued
+05:36:52 step 7 RUN write TLDR 20261217-0534.md + jobcommit TLDR-B0534

@@ -2358,3 +2358,6 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T15:19:08Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T15:19:55Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T15:19:55Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T15:21:31Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T15:21:31Z"}
+{"ev": "add", "id": "A-345", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "side-name or invalidate OPS-LANE-RESPOND-ravi-R5-R: ravi redo copy shares noema resp/target and names foreign instance OPS-LANE-RESPOND-noema-R5, noema-R5-R already DONE; mint audit C13/C17 must block claimable", "evidence": "Production 1019 critique pass1 flagged ENG-critique-10212599 queued: audit p0 C13 shared target/may_create Execute TEST-OPS-LANE-RESPOND-noema-R5-resp.md etc, C17 foreign instance; 4/4 pins match v15, objective identical both copies", "concept": "C407", "ts": "2026-12-17T15:21:36Z"}
