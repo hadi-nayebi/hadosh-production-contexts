@@ -1,0 +1,19 @@
+session_id: f2e47263-2dda-4155-a397-ef7b2fe26d10
+18:11:53 DECIDE stamp 20261217-1810 from scheduled_for 18:10:40 EST, worker TestB-1810, Part A only; Part B is side-chat agent
+18:12:18 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+18:12:18 step 1 EXIT 0 fresh git fetched
+18:12:18 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+18:12:19 step 2 EXIT 0 asks saved scratch/testb-1810-asks.txt
+18:12:44 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1810 --side ravi --claim
+18:12:50 step 3 EXIT 0 lane_wake output scratch/testb-1810-lane_wake.txt
+18:13:01 step 4 RUN ls deliverables PDF-FRESH-CHECK-U11-noema-R22; sed instance front matter; cat fresh_check md; cat fresh_status json; cat submit.md
+18:13:01 step 4 EXIT 0 inputs saved
+18:13:17 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-FRESH-CHECK-U11-noema-R22; sha256sum pdf transcript standards segments panel_map record; grep lifecycle/claimed_by partner ravi-R22
+18:13:53 step 5 EXIT 0 checks saved
+18:14:16 step 6 RUN pdfinfo/pdftotext unit-11.pdf; diff fresh_check noema vs ravi partner; grep transcript arc lines
+18:14:16 step 6 EXIT 0 sample saved
+18:15:21 step 7 RUN write TLDR plans/hq/lane_wakeup/TestB/20261217-1810.md
+18:15:21 DECIDE verdict evidence yes: checks 4/4 pins 6/6 sample 5/5; worker does not stamp
+18:15:21 step 7 EXIT 0 TLDR written
+18:15:21 step 8 RUN python3 plans/context/jobcommit.py TLDR-B1810 'TestB 1810 cross-review PDF-FRESH-CHECK-U11-noema-R22' --files plans/hq/lane_wakeup/TestB/20261217-1810.md plans/hq/lane_wakeup/TestB/20261217-1810.session.log --author ravi
+18:15:22 step 8 EXIT 0 jobcommit TLDR-B1810
