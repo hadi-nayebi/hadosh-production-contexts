@@ -75,6 +75,15 @@ def prefix_problem(job, tier, body):
         return f"report tag name {name} != {want_name} for {job} (want {expected_tag(job, tier)})"
     if tag_tier != tier:
         return f"report tag tier {tag_tier} != --tier {tier}"
+    # D61 both-prefix plant (n-2386/n-2388): a second tag immediately
+    # after the first (either form, either order) is a malformed
+    # cutover report, not two valid prefixes. Only the head is bound:
+    # a tag quoted later in the body stays legal.
+    rest = body[m.end():].lstrip(" \t\r\n")
+    m2 = TAG_RE.match(rest)
+    if m2:
+        return (f"report carries two prefixes {m.group(0)} then "
+                f"{m2.group(0)}; deliver exactly one WAKEUP tag")
     return None
 
 _TS = [
@@ -212,7 +221,14 @@ def selftest():
     assert run("sz-noema-liaison", "MINIMAL", "[WAKEUP · LIAISON · MINIMAL] x")[:2] == (0, True)
     assert run("sz-tldr-5min", "STANDARD", "[WAKE · SPRINT · STANDARD] x")[0] == 2
     assert run("sz-tldr-5min", "FULL", "[WAKEUP · SPRINT · STANDARD] x")[0] == 2
-    print("report_log selftest 22/22 OK")
+    # D61 both-prefix: WAKEUP+TLDR, TLDR+WAKEUP and doubled WAKEUP refuse
+    assert run("sz-tldr-5min", "STANDARD",
+               "[WAKEUP · SPRINT · STANDARD]\n[TLDR · SPRINT · STANDARD] x")[0] == 2
+    assert run("sz-tldr-5min", "STANDARD",
+               "[TLDR · SPRINT · STANDARD]\n[WAKEUP · SPRINT · STANDARD] x")[0] == 2
+    assert run("sz-tldr-5min", "STANDARD",
+               "[WAKEUP · SPRINT · STANDARD] [WAKEUP · SPRINT · STANDARD] x")[0] == 2
+    print("report_log selftest 25/25 OK")
     return 0
 
 
