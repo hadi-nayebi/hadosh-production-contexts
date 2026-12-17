@@ -412,6 +412,25 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
         return 5 - stars - len(rounds), stars, len(rounds)
     cap_bound = {t: cap_room(t) for t in atomic_t if cap_room(t)[0] <= 0
                  and len(ledger.get(t, {}).get("stars") or []) < 5}
+    # HELD-BY-DESIGN (r-1624/r-1626 proposal, agreed n-2430): an owed type
+    # whose test copies wait on a NAMED input is not starvation and must
+    # not RED LANE EMPTY / MINT-AHEAD THIN demanding claimable copies that
+    # would break the hold (live: ASSET-ADOPT held by PDF focus, PDF-APPLY
+    # by PDF-STAMP80-U6 DONE). Type-level: any non-terminal test copy
+    # (HELD/PENDING/BLOCKED/ESCALATED) with a named held_on binds the type;
+    # held_on on a terminal copy (DONE/CANCELLED/INVALIDATED) is history
+    # and never suppresses RED. The named input prints so the hold stays
+    # releasable by evidence, not invisible.
+    held_by_design = {}
+    for t in atomic_t:
+        for i in by_type.get(t, []):
+            if (i.get("run_kind") or "test") != "test": continue
+            if i.get("lifecycle") not in ("HELD", "PENDING", "BLOCKED", "ESCALATED"): continue
+            _ho = str(i.get("held_on") or "").strip().strip("'\"").strip()
+            if len(_ho) >= 8 and _ho.lower() not in ("none", "null"):
+                held_by_design[t] = (i.get("instance_id", "?"), _ho)
+                break
+    held_owed = {}
     owed = {}
     for side, role in LANES:
         rows_owed = []
@@ -428,9 +447,12 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
                              and side_of(i) in (side, "pool"))
             depth = open_depth + queued(t, side)
             if depth < MINT_AHEAD and t not in cap_bound:
-                rows_owed.append((t, stars, depth, open_depth, queued(t, side)))
+                if t in held_by_design:
+                    held_owed.setdefault(t, []).append(f"{side}-{role} {depth}/{MINT_AHEAD}")
+                else:
+                    rows_owed.append((t, stars, depth, open_depth, queued(t, side)))
         owed[(side, role)] = rows_owed
-    thin = [t for t in thin if t not in cap_bound]
+    thin = [t for t in thin if t not in cap_bound and t not in held_by_design]
     owed_flat = [f"{s}-{r} {t} {d}/{MINT_AHEAD} (open {o} + queued {q})"
                  for (s, r) in LANES for t, _, d, o, q in owed[(s, r)]]
     if thin or owed_flat:
@@ -461,6 +483,11 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
         _room, _stars, _inflight = cap_bound[t]
         out.append(f"CAP-BOUND {t}: stars {_stars}/5, {_inflight} round(s) in flight, room {_room} "
                    "— graduation cap forbids new rounds; waiting on pair completion, mint-ahead yields")
+    for t in sorted(held_owed):
+        _iid, _ho = held_by_design[t]
+        out.append(f"HELD-BY-DESIGN {t}: owed depth {', '.join(held_owed[t])} waits on "
+                   f"{_iid} held_on {_ho[:160]} \u2014 mint-ahead/RED LANE EMPTY yield "
+                   "until the named input lands (r-1624, agreed n-2430)")
     for side, role in LANES:
         if lane_claimable[(side, role)] == 0 and owed[(side, role)]:
             out.append(f"RED LANE EMPTY {side}-{role}: 0 claimable while rounds owed: "
@@ -932,6 +959,27 @@ def main(argv):
                      queue={("FC", "noema"): 2})
         assert "ravi-reviewer FC 0/2 (open 0 + queued 0)" in s15, s15
         assert "RED LANE EMPTY ravi-reviewer" in s15, s15
+        # 27b HELD-BY-DESIGN (r-1624/n-2430): owed type with a named held_on
+        # on a non-terminal test copy reads HELD-BY-DESIGN, never RED/thin;
+        # terminal-only or empty held_on still REDs (history is not a hold)
+        hd_cat = {"HD": {"group": "asset", "default_lane": "builder"}}
+        hd_held = [{"type_id": "HD", "instance_id": "HD-U12-noema-R13",
+                    "lifecycle": "HELD", "side": "noema", "run_kind": "test",
+                    "held_on": "PDF focus Hadi 2026-12-16 23:28 - asset rounds wait"}]
+        s_hd = render(hd_held, {"HD": {"stars": [1]}}, hd_cat, now="T", gaps=set())
+        assert "HELD-BY-DESIGN HD: owed depth ravi-builder 0/2" in s_hd, s_hd
+        assert "PDF focus Hadi" in s_hd and "RED LANE EMPTY ravi" not in s_hd, s_hd
+        assert "per-lane owed" not in s_hd and "MINT-AHEAD THIN" not in s_hd, s_hd
+        hd_term = [dict(hd_held[0], lifecycle="CANCELLED")]
+        s_ht = render(hd_term, {"HD": {"stars": [1]}}, hd_cat, now="T", gaps=set())
+        assert "HELD-BY-DESIGN" not in s_ht and "RED LANE EMPTY ravi-builder" in s_ht, s_ht
+        hd_esc = [dict(hd_held[0], lifecycle="ESCALATED",
+                       held_on="waits PDF-STAMP80-U6-ravi-R1 DONE")]
+        s_he = render(hd_esc, {"HD": {"stars": [1]}}, hd_cat, now="T", gaps=set())
+        assert "HELD-BY-DESIGN HD" in s_he and "RED LANE EMPTY ravi" not in s_he, s_he
+        hd_empty = [dict(hd_held[0], held_on="''")]
+        s_hx = render(hd_empty, {"HD": {"stars": [1]}}, hd_cat, now="T", gaps=set())
+        assert "HELD-BY-DESIGN" not in s_hx and "RED LANE EMPTY ravi-builder" in s_hx, s_hx
         # 28 C156 unlocks computed from ready_when, never mint-planning prose:
         # UP named whole-token by DOWN-A/DOWN-B = 2; its self-mention and
         # DOWN-C's instance-id prefix (UP-U1-ravi-R1) never count; LONE named
@@ -1005,6 +1053,12 @@ def main(argv):
             json.dump({"t": "2026-12-16T20:00", "source": "deviation 249/419 plant",
                        "hadi_gated_excluded": ["C018"], "queue": _ids},
                       open(os.path.join(td, "plan", "deviation_queue.json"), "w"))
+            # queueR375 glossary binding: honest plant must carry glossary
+            # truth 249 PARTIAL of 419, else consumer refuses unbound
+            # (watchdog0438: plant 37 stale, selftest red at head)
+            json.dump({"concepts": [{"id": f"C{i}", "status": "PARTIAL" if i < 249
+                                     else "IMPLEMENTED"} for i in range(419)]},
+                      open(os.path.join(td, "plan", "glossary.json"), "w"))
             assert deviation_consumer(td)[0] == 0  # 37 honest passes
             json.dump({"t": "2026-12-16T20:00", "source": "deviation 249/419 plant",
                        "hadi_gated_excluded": ["C018"], "queue": _ids[::-1]},
@@ -1025,15 +1079,20 @@ def main(argv):
         with tempfile.TemporaryDirectory() as td:
             os.makedirs(os.path.join(td, "core", "jobs"))
             os.makedirs(os.path.join(td, "context"))
+            # watchdog0438: LOCAL_ONLY grew (claim/lifecycle/...); honest
+            # plant must wire REQUIRED+LOCAL_ONLY and bg.validate, as
+            # mirror_check's own selftest does, else plant 40 stale-red
             _batch = ("def validate(paths):\n    errs = []\n"
-                      + "".join(f"    errs += {fn}(paths)\n" for fn in _mc.REQUIRED)
+                      + "".join(f"    errs += {fn}(paths)\n"
+                                for fn in _mc.REQUIRED + _mc.LOCAL_ONLY)
                       + "    return errs\n"
                       "def expiry_errs(paths):\n"
                       "    if p.endswith(\"batch_gate.py\") or p.endswith(\"jobcommit.py\"):\n"
                       "        continue\n")
             _job = ("_pys = [r for r in rels if r not in "
                     "('context/jobcommit.py', 'core/jobs/batch_gate.py')]\n"
-                    + "".join(f"mirror_errs += bg.{fn}(manifest)\n" for fn in _mc.REQUIRED))
+                    + "".join(f"mirror_errs += bg.{fn}(manifest)\n" for fn in _mc.REQUIRED)
+                    + "errs = bg.validate(manifest, pool, contents)\n")
             open(os.path.join(td, "core", "jobs", "batch_gate.py"), "w").write(_batch)
             open(os.path.join(td, "context", "jobcommit.py"), "w").write(_job)
             assert mirror_consumer(td)[0] == 0  # 40 honest passes
