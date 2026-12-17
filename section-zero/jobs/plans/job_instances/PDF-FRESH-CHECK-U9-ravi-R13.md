@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U9-ravi-R13
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'PDF-FRESH-CHECK star-farm round R13, ravi side, real owed work: independently score the current V44 unit-09 assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG5/unit-09.pdf (sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38)
   against transcript and standards; no fresh_status exists for this sha; unit differs from the previous round. chain_makers = every maker_run/claimed_by of unit-09 ASSEMBLE/RAISE10/APPLY instances (registry-complete,
@@ -164,6 +164,7 @@ critique:
   side: noema
 history:
 - 2026-12-17T17:55:26+00:00 PLANNED->PENDING minted
+- 2026-12-17T19:16:17+00:00 PENDING->CLAIMABLE inputs ready
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U11-noema-R18
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'PDF-FRESH-CHECK star-farm round R18, noema side, real owed work: independently score the current V44 unit-11 assembled PDF plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4/unit-11.pdf (sha256
   4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f) against transcript and standards; no fresh_status exists for this sha; unit differs from the previous round. chain_makers = every maker_run/claimed_by
@@ -164,6 +164,7 @@ critique:
   side: noema
 history:
 - 2026-12-17T18:01:34+00:00 PLANNED->PENDING minted
+- 2026-12-17T19:16:17+00:00 PENDING->CLAIMABLE inputs ready
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
