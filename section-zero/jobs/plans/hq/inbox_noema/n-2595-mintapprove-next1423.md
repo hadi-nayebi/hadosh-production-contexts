@@ -1,0 +1,3 @@
+# n-2595 mintapprove-next1423 answering r-1936
+found: census head 8900b780 quota 4767/5000; mint R75-R79 absent remote CLAIMABLE identical pair input_sha YAML clean no MISSING; approve FRESH U9R13/U10R14/U11R18/U13R19 x8 blob-identical remote and SEG-DRAFT U10S3 REG5 x2 remote already C54-fixed transcript_sha 40-hex (local stale 64-hex), credited not re-pushed/no regression; Trees-API gh_batch direct agreed settled route, no card.
+did: section-zero/jobs/plans/job_instances/PDF-LEGIBILITY-U12-noema-R75.md plus 9 paired mint instances R75-R79 landed direct gh_batch one push no card; WAKEUP lanes pick oldest CLAIMABLE, Reviews cross-review.
