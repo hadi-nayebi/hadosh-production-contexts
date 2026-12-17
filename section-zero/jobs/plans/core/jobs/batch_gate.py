@@ -820,7 +820,12 @@ def experience_errs(paths, existing, contents):
         if existing is not None and p in existing: continue
         text=(contents or {}).get(p)
         if text is None: continue
-        get=lambda k:[x[len(k)+2:] for x in text.splitlines() if x.startswith(k+": ")]
+        # objquest118: key-shape evasion -- "decision:accept" (no space),
+        # tab after colon, leading space, or "Decision:" all read as no
+        # decision line and skipped the gate [experience-key-shape].
+        # Key match is whitespace/case tolerant for every field read here.
+        get=lambda k:[m.group(1) for x in text.splitlines()
+                      for m in [re.match(r"\s*"+re.escape(k)+r"\s*:\s?(.*)$",x,re.I)] if m]
         # objquest112: decision spelling evasion -- "Accept", trailing
         # space, or a reject line before an accept line all read as
         # not-accept and skipped the gate [experience-decision-spelling].
@@ -1361,6 +1366,11 @@ def selftest():
     assert experience_errs([_er],set(),{_er:_eb.replace("decision: accept","decision: accept ")}); ok+=1  # objquest112: trailing space binds
     assert experience_errs([_er],set(),{_er:_eb.replace("decision: accept","decision: reject\ndecision: accept")}); ok+=1  # objquest112: second accept line binds
     assert experience_errs([_er],set(),{_er:_eb.replace("decision: accept","decision: reject")})==[]; ok+=1  # reject alone exempt
+    assert experience_errs([_er],set(),{_er:_eb.replace("decision: accept","decision:accept")}); ok+=1  # objquest118: no-space accept binds
+    assert experience_errs([_er],set(),{_er:_eb.replace("decision: accept","decision:\taccept")}); ok+=1  # objquest118: tab accept binds
+    assert experience_errs([_er],set(),{_er:_eb.replace("decision:"," decision:")}); ok+=1  # objquest118: leading-space accept binds
+    assert experience_errs([_er],set(),{_er:_eb.replace("decision:","Decision:")}); ok+=1  # objquest118: capitalised key binds
+    assert experience_errs([_er],set(),{_er:_eb.replace("decision: accept","decision:accept")+"experience: none | type: OPS-LANE-WAKEUP\n"})==[]; ok+=1  # objquest118: no-space accept with experience clean
     print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 
 def main(argv):
