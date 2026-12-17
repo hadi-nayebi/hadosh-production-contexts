@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-P2022",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-2022.md",
+   "hq/lane_tldr/Production/20261216-2022.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2022 picked none caught up",
+  "enqueued_at": 1797470728.384711
+ },
+ {
+  "job_id": "TLDR-2020",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2020-resp.md",
+   "hq/lane_tldr/Context/20261216-2020-resp.session.log",
+   "hq/lane_tldr/TestB/20261216-2019-resp.md",
+   "hq/lane_tldr/TestB/20261216-2019-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 2019 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2020",
+  "enqueued_at": 1797470752.6628504
+ },
+ {
+  "job_id": "MAIN-2026n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1326.lock",
+   "hq/inbox_ravi/r-1326.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1326 review effectiveness + planted-bad proposal",
+  "enqueued_at": 1797470767.8557413
+ }
+]
