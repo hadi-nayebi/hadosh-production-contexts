@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-B2346",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/PDF-LEGIBILITY-U8-ravi-R6-submit.md",
+   "hq/lane_wakeup/TestB/20261216-2346.md",
+   "hq/lane_wakeup/TestB/20261216-2346.session.log",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R6.md",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R6/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R6/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R6/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R6/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R6/render-4.png",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R6/render-5.png",
+   "jobs/ctx/TLDR-B2346.md"
+  ],
+  "deletes": [],
+  "lines_added": 240,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "TestB 2346 PDF-LEGIBILITY-U8-ravi-R6 submitted 15/15 fail V5",
+  "enqueued_at": 1797483108.7760143
+ },
+ {
+  "job_id": "TLDR-P2347",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/PDF-LEGIBILITY-U10-ravi-R8-submit.md",
+   "hq/lane_wakeup/Production/20261216-2347.md",
+   "hq/lane_wakeup/Production/20261216-2347.session.log",
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R8.md",
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R8/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R8/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R8/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R8/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R8/render-4.png",
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R8/render-5.png",
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R8/render-6.png",
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R8/render-7.png",
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R8/render-8.png",
+   "jobs/ctx/TLDR-P2347.md"
+  ],
+  "deletes": [],
+  "lines_added": 300,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 2347 PDF-LEGIBILITY-U10-ravi-R8 sealed SUBMITTED 25/25 fail V5",
+  "enqueued_at": 1797483134.6354823
+ },
+ {
+  "job_id": "SWEEP-2353",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-LEGIBILITY-U9-ravi-R7-submit.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

@@ -1,0 +1,38 @@
+session_id: testb-2346-bf1073832982
+23:47:15 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+23:47:15 step 1 EXIT 128 fatal: shallow file has changed since we read it 
+23:47:15 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+23:47:16 step 2 EXIT 0 seen 
+23:47:16 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+23:47:16 step 3 EXIT 0 🔴 REPEATED A-36 LANE · Reconcile local claim ledger with instance files: PDF-FRESH-CHECK-U9-ravi-R3 and U12-ravi-R4 are CLAIMABLE unclaimed in file but picker refused as claimed 47m/42m ago · evi
+23:47:16 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+23:47:16 step 4 EXIT 0 allocation 
+23:47:24 step 5 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs (retry)
+23:47:26 step 5 EXIT 0 retry fetch
+23:47:26 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2346 --side ravi --claim
+23:48:34 step 6 EXIT 0 kill-scan undecided PDF-SEG-CONTEXT-U4S1-noema-CAL: side=noema scanner side=ravi past kill_at 2026-12-17T04:47:11+00:00 — owner side kills its own (r-1294) [lane TestB] killed now: none · unlocked: 8 ['PDF-FRESH-CHECK-U13-noema-R6', 'PDF-FRESH-CHECK-U13-ravi-R6', 'PDF-LEGIBILITY-U10-noema-R8', 'P
+23:48:52 step 7 RUN read history files + instance fm
+23:48:52 step 7 EXIT 0 history read
+23:49:01 step 8 RUN pdfinfo/pdffonts/sha256sum unit-08.pdf; mkdir instance dir; pdftoppm -png -scale-to-x 400 -scale-to-y -1
+23:49:03 step 8 EXIT 0 renders+fonts
+23:49:28 step 9 RUN python3 fitz text dict spans unit-08.pdf
+23:49:28 step 9 EXIT 0 spans
+23:49:39 step 10 RUN python3 zlib decompress streams, Tf sizes
+23:49:39 step 10 EXIT 0 Tf sizes
+23:49:59 step 11 RUN python3 map Tf size to Tj strings
+23:49:59 step 11 EXIT 0 Tj map
+23:50:19 step 12 RUN write checklist.json + submit note; jobs.py --help
+23:50:26 step 12 EXIT 0 checklist+note written
+23:50:26 step 13 RUN python3 plans/core/jobs/jobs.py check PDF-LEGIBILITY-U8-ravi-R6
+23:50:26 step 13 EXIT 2 jobs check
+23:50:34 step 14 RUN deliverable checks from instance fm via yaml+subprocess
+23:50:35 step 14 EXIT 0 deliverables
+23:50:45 step 15 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U8-ravi-R6 --output plans/job_instances/PDF-LEGIBILITY-U8-ravi-R6/checklist.json
+23:50:46 step 15 EXIT 0 seal
+23:51:09 DECIDE all 15 fail V5 banned DejaVuSans; size norm 10.94>=9 V43 passes, fail is lettering form
+23:51:09 step 16 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C116 --what fresh-git claim WARN instance not on FETCH_HEAD (unlanded mint PDF-LEGIBILITY-U8-ravi-R6)
+23:51:09 step 16 EXIT 0 ask add
+23:51:30 step 17 RUN write TLDR 20261216-2346.md
+23:51:30 step 17 EXIT 0 TLDR written
+23:51:43 step 18 RUN python3 plans/context/jobcommit.py TLDR-B2346 --files instance checklist renders submit TLDR session asks --author ravi
+23:51:48 step 18 EXIT 0 jobcommit

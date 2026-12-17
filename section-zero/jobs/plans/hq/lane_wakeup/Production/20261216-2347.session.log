@@ -1,0 +1,33 @@
+session_id: prod-worker-20261216-2347-b7
+23:47:53 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+23:47:54 step 1 EXIT 0 seen
+23:47:54 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+23:47:54 step 2 EXIT 0 🔴 REPEATED A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Production 1913 ASSET-ADOPT-U7T-ravi-R6 BLOCKED: REF.
+23:47:54 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+23:47:55 step 3 EXIT 0 production
+23:47:55 step 4 RUN git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=12 FETCH_HEAD
+23:47:57 step 4 EXIT 0 afcbc68aee56
+23:47:57 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2347 --side ravi --run-kind production --claim
+23:48:53 step 5 EXIT 0 kill-scan undecided PDF-SEG-CONTEXT-U4S1-noema-CAL: side=noema scanner side=ravi past kill_at 2026-12-17T04:47:11+00:00 — owner side kills its own (r-1294)
+23:49:20 step 6 RUN sha256sum plans/job_instances/PDF-ASSEMBLE-U10-noema-R4/unit-10.pdf && cat plans/job_instances/PDF-ASSEMBLE-U10-noema-R4/record.txt && pdfinfo plans/job_instances/PDF-ASSEMBLE-U10-noema-R4/unit-10.pdf | head -20 && pdffonts plans/job_instances/PDF-ASSEMBLE-U10-noema-R4/unit-10.pdf
+23:49:22 step 6 EXIT 0 3e1e9fa952f09a2505a24786d78d40ec80ad19b74e9e9ca0745666ed5e52f850  plans/job_instances/PDF-ASSEMBLE-U10-noema-R4/unit-10.pdf
+23:49:22 step 7 RUN mkdir -p plans/job_instances/PDF-LEGIBILITY-U10-ravi-R8 && pdftoppm -png -scale-to-x 400 -scale-to-y -1 plans/job_instances/PDF-ASSEMBLE-U10-noema-R4/unit-10.pdf plans/job_instances/PDF-LEGIBILITY-U10-ravi-R8/render && ls -l plans/job_instances/PDF-LEGIBILITY-U10-ravi-R8/
+23:49:23 step 7 EXIT 0 total 708
+23:49:23 step 8 RUN pdftotext -f 1 -l 2 -layout plans/job_instances/PDF-ASSEMBLE-U10-noema-R4/unit-10.pdf - | head -60
+23:49:23 step 8 EXIT 0 Unit 10 - assembled PDF
+23:49:23 step 9 RUN python3 -c "import fitz; print('pymupdf',fitz.__doc__[:30])" 2>&1; python3 -c "import pikepdf; print('pikepdf ok')" 2>&1; which qpdf mutool gs pdftk 2>/dev/null; true
+23:49:23 step 9 EXIT 0 Traceback (most recent call last):
+23:50:51 DECIDE all 25 fail V5 banned Helvetica (size normalised 12.8>=9 passes); 3 no-caption panels caption_px null fail per skill floor
+23:50:51 step 10 RUN python3 - <<'EOF'
+import yaml,subprocess,sys
+fm=open('plans/job_instances/PDF-LEGIBILITY-U10-ravi-R8.md').read().split('---',2)[1]
+d=yaml.safe_load(fm)
+ok=0
+for i,dl in enumerate(d
+23:50:52 step 10 EXIT 0 0 checklist exit 0 true
+23:51:02 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U10-ravi-R8 --output plans/job_instances/PDF-LEGIBILITY-U10-ravi-R8/checklist.json
+23:51:03 step 11 EXIT 0 PDF-LEGIBILITY-U10-ravi-R8 LEGIBILITY test round 8 unit-10 at v16, ravi side: judge the noema-assembled unit-10 PDF variant (PDF-ASSEMBLE-U10-noema-R4 unit-10.pdf, real owed production input, this pdf
+23:52:03 step 12 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind LANE --concept C425 (production lane test pick)
+23:52:03 step 12 EXIT 0 A-135
+23:52:03 step 13 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr (reprint for TLDR)
+23:52:03 step 13 EXIT 0 9 open asks

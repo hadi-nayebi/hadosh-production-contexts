@@ -1,0 +1,208 @@
+{
+ "pdf_sha": "3e1e9fa952f09a2505a24786d78d40ec80ad19b74e9e9ca0745666ed5e52f850",
+ "reader_run": "Production-2347",
+ "render_width_px": 400,
+ "measure_method": "text-operators",
+ "panels": [
+  {
+   "panel_id": "S1:P1",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica-Bold",
+   "caption_px": null
+  },
+  {
+   "panel_id": "S1:P2",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  },
+  {
+   "panel_id": "S1:P3",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  },
+  {
+   "panel_id": "S1:P4",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  },
+  {
+   "panel_id": "S1:P5",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  },
+  {
+   "panel_id": "S2:P6",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  },
+  {
+   "panel_id": "S2:P7",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  },
+  {
+   "panel_id": "S2:P8",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  },
+  {
+   "panel_id": "S2:P9",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  },
+  {
+   "panel_id": "S2:P10",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  },
+  {
+   "panel_id": "S3:P11",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  },
+  {
+   "panel_id": "S3:P12",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  },
+  {
+   "panel_id": "S3:P13",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica-Bold",
+   "caption_px": null
+  },
+  {
+   "panel_id": "S3:P14",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  },
+  {
+   "panel_id": "S3:P15",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  },
+  {
+   "panel_id": "S4:P16",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica-Bold",
+   "caption_px": null
+  },
+  {
+   "panel_id": "S4:P17",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  },
+  {
+   "panel_id": "S4:P18",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  },
+  {
+   "panel_id": "S5:P19",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  },
+  {
+   "panel_id": "S5:P20",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  },
+  {
+   "panel_id": "S5:P21",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  },
+  {
+   "panel_id": "S5:P22",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  },
+  {
+   "panel_id": "S6:P23",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  },
+  {
+   "panel_id": "S6:P24",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  },
+  {
+   "panel_id": "S6:P25",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-ASSEMBLE",
+   "lettering_font": "Helvetica",
+   "caption_px": 4.75
+  }
+ ]
+}

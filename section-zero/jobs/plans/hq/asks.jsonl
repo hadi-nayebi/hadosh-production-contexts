@@ -855,3 +855,13 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T04:47:16Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T04:47:54Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T04:47:55Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T04:48:49Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T04:48:49Z"}
+{"ev": "add", "id": "A-134", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Land minted instances before lanes claim them: PDF-LEGIBILITY-U8-ravi-R6 claimed with fresh-git WARN instance not on FETCH_HEAD (unlanded mint), half 1 no evidence", "evidence": "TestB 2346 lane_wake WARN PDF-LEGIBILITY-U8-ravi-R6 not on FETCH_HEAD; claim-commit queued CLAIM-TestB-2346", "concept": "C116", "ts": "2026-12-17T04:51:09Z"}
+{"ev": "add", "id": "A-135", "job": "sz-prod-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "ratify or stop Production lane claiming run_kind test rounds: picker claimed PDF-LEGIBILITY-U10-ravi-R8 (test, accept_output false) on Production-2347 while lane body says production lane never picks a test instance; align cron body with Hadi 23:38 PDF-chain test push or fix picker run-kind gate", "evidence": "Production 2347 lane_wake --run-kind production CLAIMED PDF-LEGIBILITY-U10-ravi-R8 run_kind test; sealed SUBMITTED checks 6/6; prior wakes 2344/2341 picked none caught up", "concept": "C425", "ts": "2026-12-17T04:51:37Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T04:51:43Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T04:51:52Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T04:51:52Z"}
+{"ev": "add", "id": "A-136", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "PDF-LEGIBILITY font_binding forces a pdffonts lettering_font on a panel with no caption lettering, so a truthful null caption_px still needs an invented font value", "evidence": "Context 2347 PDF-LEGIBILITY-U9-ravi-R7 S2:P5 has no caption text operator (only Helvetica-Bold P5 label), caption_px null; font_binding check requires every panel lettering_font in pdffonts [Helvetica, Helvetica-Bold], recorded Helvetica-Bold with note", "concept": "C317", "ts": "2026-12-17T04:52:32Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T04:53:12Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T04:53:13Z"}
