@@ -1,0 +1,11 @@
+session_id: fwd2030-aafedf55edcb45149a1ecf2704fc18fb
+RUN sync diff-first fetch 4<50 fetch_gate exit 0 head b54a20cdd1aa47054854983a6ef3d864f13e942f; 2021 resp landed, 2024 TLDR no resp yet (one wake), unclosed old xreview + 2024
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 lanes.noema.yaml Forward builder max_claimed 1; sync set verified all present; 2024 TLDR + 2021 resp read
+RUN lane_wake --lane Forward --worker Forward-2030 --side noema --claim SZ_HEAD_SHA=b54a20cdd1aa exit 0 no claimable own-side build, CROSS-review fallback PDF-PANEL-IMAGE-u5p6-P3-ravi-R2 (same as 2024)
+DECIDE picker-directed cross-review only: do not claim, rebuild or stamp; worker evidence, agent stamps; repeat is resp-debt mechanism, name it
+RUN fetch_review: 6 review files already byte-identical at head, 0 fetched
+RUN 5 deliverable checks verbatim exit 0 all: dims/seam 0.438 inset 0.343, comp 0.770, halo 0.0407, provenance shas match, note PASS
+RUN viewed ref + plate + final: composition kept, plate blank balloon/tags, final balloon + 12 boat tags legible, no forbidden traits
+DECIDE cross-review verdict YES (second consecutive, identical deliverables); provenance sample 0 wrong; partner noema R2 BLOCKED no deliverables, completion difference only
+DECIDE TLDR MINIMAL: no claim/seal, cross-review fallback only; actions bind resp closure + single stamp to stop third repeat
+SKIP minting, side:ravi build pick, team/HQ/inbox/dashboard posts, voice note, resp pre-write, review stamp (worker layer)
