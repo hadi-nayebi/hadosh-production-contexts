@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "TLDR-B1817",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1817.md",
+   "hq/lane_wakeup/TestB/20261217-1817.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 1817 cross-review PDF-LEGIBILITY-U11-noema-R17 evidence yes"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1817 cross-review PDF-LEGIBILITY-U11-noema-R17 evidence yes (session count fix)",
+  "enqueued_at": 1797549529.858114
+ },
+ {
+  "job_id": "SWEEP-1820",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1814-resp.md",
+   "hq/team_ravi/context-20261217-1817__context__1817.md",
+   "hq/team_ravi/production-20261217-1816__production__1816.md",
+   "hq/team_ravi/testb-20261217-1816__testb__1816.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

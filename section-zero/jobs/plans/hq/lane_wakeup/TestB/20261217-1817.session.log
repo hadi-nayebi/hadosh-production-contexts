@@ -1,0 +1,12 @@
+session_id: c84ce79e-b724-4198-8557-382ad7a785e4
+18:17:20 step 1 RUN git fetch origin muse/sz-jobs (repo)
+18:17:20 step 1 EXIT 0 FETCH_HEAD 7c5452456
+18:17:20 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-testb-lane-tldr
+18:17:39 step 2 EXIT 0 open asks captured, lens production
+18:17:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1817 --side ravi --claim
+18:17:55 step 3 EXIT 0 REVIEW PDF-LEGIBILITY-U11-noema-R17 cross-review, no claim
+18:17:55 step 4 RUN inspect instance/checklist/submit/partner + run-checks
+18:18:13 step 4 EXIT 0 run-checks 6/6 GREEN, sha/pages/font/panels/renders sampled 5/5 correct, partner ravi-R17 identical 13 pass DONE
+18:18:13 DECIDE evidence supports yes; worker does not stamp, agent stamps cross-review
+18:18:49 step 5 RUN write TLDR 20261217-1817.md + jobcommit TLDR-B1817
+18:18:49 step 5 EXIT 0 jobcommit TLDR-B1817 queued/landed as printed
