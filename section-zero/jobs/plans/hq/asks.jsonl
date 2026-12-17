@@ -3109,3 +3109,17 @@
 {"ev": "add", "id": "A-464", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Delete and remint OPS-LANE-RESPOND R11 pair: deliverable path/check names stale Forward R8 resp/R4 report, retarget to own Execute R11 resp/R3 report both copies, critique gate must refuse foreign deliverable", "evidence": "TestB 1646 OPS-LANE-RESPOND-ravi-R11 run-checks exit1 FileNotFound Forward/TEST-OPS-LANE-RESPOND-ravi-R8-resp.md, target Execute/TEST-OPS-LANE-RESPOND-ravi-R11-resp.md, noema copy same stale deliverable, critique both clean", "concept": "C147", "ts": "2026-12-17T21:52:52Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T21:52:55Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T21:52:55Z"}
+{"ev": "close", "id": "A-157", "evidence": "9e4ba043f plans/job_types/ops/OPS-LANE-WAKEUP.md", "ts": "2026-12-17T21:54:32Z"}
+{"ev": "close", "id": "A-158", "evidence": "9e4ba043f plans/job_types/ops/OPS-LANE-WAKEUP.md", "ts": "2026-12-17T21:54:33Z"}
+{"ev": "close", "id": "A-180", "evidence": "9e4ba043f plans/job_types/ops/OPS-LANE-WAKEUP.md", "ts": "2026-12-17T21:54:34Z"}
+{"ev": "close", "id": "A-194", "evidence": "9e4ba043f plans/job_types/ops/OPS-LANE-WAKEUP.md", "ts": "2026-12-17T21:54:35Z"}
+{"ev": "close", "id": "A-181", "evidence": "753d42d64 plans/job_types/pdf/PDF-ASSEMBLE.md", "ts": "2026-12-17T21:54:37Z"}
+{"ev": "close", "id": "A-214", "evidence": "753d42d64 plans/job_types/pdf/PDF-ASSEMBLE.md", "ts": "2026-12-17T21:54:39Z"}
+{"ev": "reject", "id": "A-189", "why": "superseded by PDF-ASSEMBLE v15 (f378cedf3, ENGFIX2-1528): page 1 score/why values WITHHELD and --refuse-maker-score refuses held<=N/cap N on any page, so the arrow/<= glyphs are no longer rendered; no successor carries the glyph problem", "ts": "2026-12-17T21:54:40Z"}
+{"ev": "reject", "id": "A-212", "why": "superseded by PDF-ASSEMBLE v15 (f378cedf3, ENGFIX2-1528): page-1 label/why values withheld, held<=79 and cap arrow never drawn; glyph-safe rule no longer needed", "ts": "2026-12-17T21:54:41Z"}
+{"ev": "reject", "id": "A-170", "why": "superseded: PDF-ASSEMBLE v14 (753d42d64) pins PatrickHand-Regular embedded+subset (not matplotlib Type3 DejaVuSans) and v15 (f378cedf3) withholds page-1 values; require-page1 check reads text layer so unextractable markers fail", "ts": "2026-12-17T21:54:41Z"}
+{"ev": "close", "id": "A-209", "evidence": "11a9ad76b plans/job_types/pdf/PDF-PANEL-IMAGE.md", "ts": "2026-12-17T21:54:43Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T21:54:53Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T21:54:55Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-17T21:54:57Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "communication", "ts": "2026-12-17T21:54:58Z"}
