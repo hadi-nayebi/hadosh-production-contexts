@@ -92,7 +92,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U6T-noema-R5
 type_version: 6
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSET-ADOPT v6 test round R5 (noema): adopt pre-existing unit-06 storyboard PDF plans/context/units/unit-06/unit-06-storyboard-v4.pdf (Hadi-scored v4, in git; v5 PDF not in git) into per-side
   test registry plans/context/assets/registry-test-noema.json as ADOPT-U6-STORYBOARD-V4-PDF; evidence plans/context/units/unit-06/CARRY_CHECK_U5.md names asset_path verbatim with sha256; new input after
@@ -130,8 +130,8 @@ claimed_at: '2026-12-17T00:12:58+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T00:15:41+00:00'
+own_minutes: 2.7
 attempts: 0
 plan_row: ADOPT-U6-STORYBOARD-V4-PDF
 medium: pdf
@@ -154,8 +154,11 @@ history:
 - 2026-12-16T23:58:38+00:00 PLANNED->PENDING minted
 - 2026-12-16T23:59:59+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T00:12:58+00:00 CLAIMABLE->CLAIMED by Forward-1906
+- 2026-12-17T00:15:41+00:00 CLAIMED->RUNNING
+- 2026-12-17T00:15:41+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-noema.json
 kill_at: '2026-12-17T00:22:58+00:00'
 claimed_head: de33bcd45626b6915c2753b844bfc4a14cc4074a
+seal_output: plans/context/assets/registry-test-noema.json
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

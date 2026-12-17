@@ -104,6 +104,27 @@
     "pages": 37,
     "bytes": 20849056
    }
+  },
+  {
+   "id": "ADOPT-U6-STORYBOARD-V4-PDF",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "pdf",
+   "role": "storyboard-pdf",
+   "unit": "unit-06",
+   "pdf_sha": "bfd980f5ce995712127bfc5ed0164c19adc9b9a097dc823060f340164776e074",
+   "asset_path": "plans/context/units/unit-06/unit-06-storyboard-v4.pdf",
+   "asset_sha256": "bfd980f5ce995712127bfc5ed0164c19adc9b9a097dc823060f340164776e074",
+   "evidence_path": "plans/context/units/unit-06/CARRY_CHECK_U5.md",
+   "evidence_sha": "73dd316f08ea537b6f8ec1f8c8d26cc2813b3508f877a3aa395967f8282e0200",
+   "provenance": {
+    "adopted_from": "plans/context/units/unit-06/CARRY_CHECK_U5.md",
+    "prior_use": "Unit 6 storyboard v4 PDF, Hadi-scored v4, carried as unit-06 storyboard reference"
+   },
+   "measured": {
+    "pages": 15,
+    "bytes": 8616944
+   }
   }
  ]
 }

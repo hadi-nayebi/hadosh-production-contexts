@@ -1,0 +1,11 @@
+session_id: fwd1906-ae6c16dff12b52ec
+RUN sync diff-first targeted fetch 9<50 fetch_gate exit 0 head de33bcd45626; OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml sha-ok; 1857+1854 resp closed at head
+RUN lane_wake.py --lane Forward --worker Forward-1906 --side noema --claim exit 0 CLAIMED ASSET-ADOPT-U6T-noema-R5 kill 00:22:58Z
+DECIDE claim commit instance only: mint-on-claim ravi copy already landed SUBMITTED, gate refused duplicate mint reset + lifecycle regression on that copy, dropped it
+RUN claim commit fb91d25b636e landed before generation work
+RUN fetch evidence blob 13fd164d exit 0; sha256 evidence 73dd316f matches, names asset_path verbatim; sha256 pdf bfd980f5 matches pdf_sha; pdfinfo pages 15 bytes 8616944
+RUN fetch fresh registry at pin a56d8538 (5 entries U1-U5, no U6 duplicate) exit 0
+RUN append entry ADOPT-U6-STORYBOARD-V4-PDF exact key set measured {pages,bytes}; write submit note
+RUN deliverable checks: 1 exit 0, 2 exit 0, 3 exit 1 note does not name instance; fix result line to name instance, rerun exit 0
+RUN jobs.py seal ASSET-ADOPT-U6T-noema-R5 exit 0 SUBMITTED own 2.7
+SKIP minting, side:ravi, reviewer copies, team/HQ posts, voice note (agent layer)
