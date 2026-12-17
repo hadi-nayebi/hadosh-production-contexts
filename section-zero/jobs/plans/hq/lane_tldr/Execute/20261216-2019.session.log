@@ -1,0 +1,14 @@
+session_id: exec2019-e9d080690aed4ada
+RUN sync fresh muse/sz-jobs head into lane-execute-2019 (changed-files-only from lane-execute-2016 base)
+exit:0
+RUN lane_wake --lane Execute --worker Execute-2019 --side noema --claim
+picker_exit:0
+RUN fetch_review png blobs for cross-review instance
+exit:0
+RUN deliverable checks verbatim x5 + corrected hq_note path (see checks.txt)
+DECIDE follow fresh OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v13 (body said v10/v9); lanes.noema.yaml Execute=builder max_claimed 1
+DECIDE previous 2016 TLDR resp missing at fresh head = one wake debt, picker may run; next wake without resp would be MINIMAL claim-nothing
+SKIP worker does not stamp cross-review (agent layer RESPOND v13), does not claim/rebuild side:ravi instance
+RUN visual view ref/plate/P1 vs composition axes
+RUN OPS-LANE-TLDR v11 deliverable-1 check on 20261216-2019.md exit 0
+RUN push TLDR+session log one commit force=False readback
