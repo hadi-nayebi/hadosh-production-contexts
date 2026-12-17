@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U3-noema-CAL8
 type_version: 16
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-03 at v16 (D31 calibration on known answers, Hadi 2026-12-16 12:53; MINTCRIT pass2 remint (CAL5 carried old resolved checks: rule V22, min 36; CAL6 objective
   wrongly said >=1080px render; flagged by lane critiques): the CAL4 noema copy sat HELD at v13 on ''V22 sourced-range research'', which has bound as the V22/V43 split, and the ravi copy ran at superseded
@@ -247,6 +247,7 @@ history:
 - '2026-12-17T13:15:34+00:00 SUBMITTED->SUBMITTED review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T10:14:17+00:00, age 181m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 - 2026-12-17T13:48:44+00:00 SUBMITTED->IN_REVIEW side-review yes by Forward-agent
+- 2026-12-17T14:50:17+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T10:29:43+00:00'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
@@ -265,6 +266,14 @@ side_reviews:
 - by: Forward-agent
   verdict: 'yes'
   at: '2026-12-17T13:48:44+00:00'
+reviewed_at: '2026-12-17T14:50:17+00:00'
+reviewed_by_fallback: forward after ?m deadline
+review_wait_minutes: 276.0
+review:
+  by: Forward-agent
+  verdict: 'yes'
+  evidence: checks 6/6 exit 0 live+pinned sample 0/5 duplicate pick x4 drain
+  at: '2026-12-17T14:50:17+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
