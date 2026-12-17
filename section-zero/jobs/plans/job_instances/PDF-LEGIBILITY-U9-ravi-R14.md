@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U9-ravi-R14
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 14 unit-09 at v16, ravi side: judge the unit-09 assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG5/unit-09.pdf (sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38,
   real owed production input, this pdf_sha never legibility-judged; earlier rounds judged older assemblies); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json
@@ -157,10 +157,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Production-1047
+claimed_at: '2026-12-17T15:48:24+00:00'
+done_at: '2026-12-17T15:50:32+00:00'
+own_minutes: 2.1
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -239,8 +239,41 @@ critique:
 minted_by: ravi
 history:
 - 2026-12-17T13:58:32+00:00 PLANNED->PENDING minted
-- 2026-12-17T16:08:55+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T15:47:51+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T15:48:24+00:00 CLAIMABLE->CLAIMED by Production-1047
+- 2026-12-17T15:50:32+00:00 CLAIMED->RUNNING
+- 2026-12-17T15:50:32+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U9-ravi-R14/checklist.json
+- 2026-12-17T15:52:18+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- '2026-12-17T16:22:38+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T15:50:32+00:00, age 32m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T16:24:08+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-17T16:08:24+00:00'
+skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
+skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-LEGIBILITY-U9-ravi-R14/checklist.json
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: 11/12 pass V43 normalised 21.8, S2P5 silent null fail by construction A-352, checks 6/6
+  at: '2026-12-17T15:52:18+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-17T15:52:18+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T15:50:32+00:00, age 32m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T16:22:38+00:00'
+reviewed_at: '2026-12-17T16:24:08+00:00'
+reviewed_by_fallback: context after ?m deadline
+review_wait_minutes: 33.6
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: deadline fallback review, checks 6/6 rerun, 11 pass S2:P5 silent null fail
+  at: '2026-12-17T16:24:08+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

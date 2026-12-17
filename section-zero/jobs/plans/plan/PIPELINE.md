@@ -1,18 +1,16 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-17T15:35:19Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-17T15:48:42Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 743: BLOCKED 8, CANCELLED 11, CLAIMABLE 1, DONE 539, ESCALATED 9, HELD 41, INVALIDATED 102, KILLED 6, PENDING 11, REJECTED 15. Claimable now 1 (noema/test 1, ravi/test 0); awaiting review 0 (side-chat reviewed, cross-review only: 0).
+Instances 743: BLOCKED 8, CANCELLED 11, CLAIMABLE 3, CLAIMED 2, DONE 539, ESCALATED 9, HELD 41, INVALIDATED 102, KILLED 6, PENDING 7, REJECTED 15. Claimable now 3 (noema/test 3, ravi/test 0); awaiting review 0 (side-chat reviewed, cross-review only: 0).
 Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
 
-PICKUP FUNNEL: queued 71 (test 32 + production 39) -> pending 11 -> claimable 1 -> picked 0 -> awaiting-review 0 -> done 539 | held 41 | blocked 17 | stars 38/505
+PICKUP FUNNEL: queued 71 (test 32 + production 39) -> pending 7 -> claimable 3 -> picked 2 -> awaiting-review 0 -> done 539 | held 41 | blocked 17 | stars 38/505
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 8/3: ASSET-ADOPT, OPS-LANE, PDF-APPLY, PDF-FINAL100, PDF-FRESH-CHECK, PDF-LEGIBILITY, PDF-RAISE10, PDF-STAMP80, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
-MINT-AHEAD THIN (<2 open+queued test depth): OPS-LANE 0 open + 0 queued, per-lane owed: ravi-builder PDF-LEGIBILITY 1/2 (open 0 + queued 1), ravi-reviewer PDF-LEGIBILITY 1/2 (open 0 + queued 1) — mint-on-claim consumes queue fills at claim and queued fills count toward depth; still thin = lead/sprint enqueues fills for the owed side
-CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 1, noema-reviewer 1 (role x side, picker classification: test rounds side-bound, production pool both sides)
+MINT-AHEAD THIN (<2 open+queued test depth): OPS-LANE 0 open + 0 queued — mint-on-claim consumes queue fills at claim and queued fills count toward depth; still thin = lead/sprint enqueues fills for the owed side
+CLAIMABLE-AHEAD PER LANE: ravi-builder 0, ravi-reviewer 0, noema-builder 3, noema-reviewer 3 (role x side, picker classification: test rounds side-bound, production pool both sides)
 HELD-BY-DESIGN ASSET-ADOPT: owed depth ravi-builder 0/2, ravi-reviewer 0/2, noema-builder 1/2, noema-reviewer 1/2 waits on ASSET-ADOPT-U12T-noema-R13 held_on MINTCRIT pass1 (Hadi 01:30 create-criticize-update): PDF focus Hadi 2026-12-16 23:28 - asset-layer test rounds wait; release when focus lifts — mint-ahead/RED LANE EMPTY yield until the named input lands (r-1624, agreed n-2430)
 HELD-BY-DESIGN PDF-APPLY: owed depth ravi-builder 0/2, ravi-reviewer 0/2, noema-builder 0/2, noema-reviewer 0/2 waits on PDF-APPLY-U6-noema-R6 held_on reservoir round R6 (spare beyond 5 stars) waits PDF-STAMP80-U6-noema-R1 DONE carrying the Hadi U6 feedback item this round applies and PDF-APPLY-U6-noema-R5 DON — mint-ahead/RED LANE EMPTY yield until the named input lands (r-1624, agreed n-2430)
 HELD-BY-DESIGN PDF-FRESH-CHECK: owed depth ravi-reviewer 1/2, noema-reviewer 1/2 waits on PDF-FRESH-CHECK-U11-noema-R8 held_on blind check exit 1: chain_makers omits Context-0158 (PDF-ASSEMBLE-U11-ravi-REG4) and registry producers PDF-ASSEMBLE-U11-noema-REG4/PDF-ASSEMBLE-U11-ravi-PROD e — mint-ahead/RED LANE EMPTY yield until the named input lands (r-1624, agreed n-2430)
-RED LANE EMPTY ravi-builder: 0 claimable while rounds owed: PDF-LEGIBILITY (stars 0/5, ravi open+queued test depth 1/2 = open 0 + queued 1) — mint for ravi-builder this run; another lane's claimable does not feed it
-RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: PDF-LEGIBILITY (stars 0/5, ravi open+queued test depth 1/2 = open 0 + queued 1) — mint for ravi-reviewer this run; another lane's claimable does not feed it
 
 ## TESTING (in star rounds, not graduated)
 
@@ -54,15 +52,15 @@ RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: PDF-LEGIBILITY (sta
   - PDF-FRESH-CHECK-U6-ravi-R12 PENDING since 2026-12-17T10:03:19+00:00
   - PDF-FRESH-CHECK-U8-noema-R9 BLOCKED since 2026-12-17T09:53:40+00:00 held_on blind check exit 1: chain_makers omits registry makers Forward-0406 (PDF-ASSEMBLE-U8-noema-REG5 DONE) and Production-0332 (PDF-ASSEMBLE-U8-ravi-REG5 DONE) for unit-08; lead must fix chain_makers
   - PDF-FRESH-CHECK-U8-ravi-R9 BLOCKED since 2026-12-17T09:05:12+00:00 held_on blind check exit 1: chain_makers omits Production-0332 and registry producer PDF-ASSEMBLE-U8-noema-REG5 empty maker_run+claimed_by; lead must fix mint/registry, never hand-edit
-- PDF-LEGIBILITY v16 stars 0/5 post-star versions [14, 15, 16] | CANCELLED 3, CLAIMABLE 1, DONE 33, INVALIDATED 22, KILLED 2, PENDING 4, REJECTED 2
-  - PDF-LEGIBILITY-U14-noema-R13 PENDING since 2026-12-17T14:36:34+00:00
-  - PDF-LEGIBILITY-U14-ravi-R13 PENDING since 2026-12-17T12:23:14+00:00
+- PDF-LEGIBILITY v16 stars 0/5 post-star versions [14, 15, 16] | CANCELLED 3, CLAIMABLE 3, CLAIMED 2, DONE 33, INVALIDATED 22, KILLED 2, REJECTED 2
+  - PDF-LEGIBILITY-U14-noema-R13 CLAIMABLE since 2026-12-17T15:47:51+00:00
+  - PDF-LEGIBILITY-U14-ravi-R13 CLAIMED since 2026-12-17T15:47:54+00:00
   - PDF-LEGIBILITY-U2-noema-CAL3 CANCELLED since 2026-12-17T06:59:00+00:00 held_on V22 sourced-range research running (Hadi 17:59); release when range binds
   - PDF-LEGIBILITY-U3-noema-CAL4 CANCELLED since 2026-12-17T07:03:39+00:00 held_on V22 sourced-range research running (Hadi 17:59); release when range binds
   - PDF-LEGIBILITY-U4-noema-CAL2 CANCELLED since 2026-12-17T07:03:53+00:00 held_on V22 sourced-range research running (Hadi 17:59); release when range binds
   - PDF-LEGIBILITY-U6-noema-R10 CLAIMABLE since 2026-12-17T06:41:22+00:00
-  - PDF-LEGIBILITY-U9-noema-R14 PENDING since 2026-12-17T14:08:29+00:00
-  - PDF-LEGIBILITY-U9-ravi-R14 PENDING since 2026-12-17T13:58:32+00:00
+  - PDF-LEGIBILITY-U9-noema-R14 CLAIMABLE since 2026-12-17T15:47:51+00:00
+  - PDF-LEGIBILITY-U9-ravi-R14 CLAIMED since 2026-12-17T15:48:24+00:00
 - PDF-RAISE10 v9 stars 0/5 | HELD 8, INVALIDATED 8, PENDING 2
   - PDF-RAISE10-U2-noema-R7 HELD since 2026-12-17T07:55:51+00:00 held_on reservoir round R7 (spare beyond 5 stars) held until ready_when met on one sha: PDF-LEGIBILITY DONE pass (fail_count 0) for the source sha (pinned legibility PDF-LEGIBILITY-U2-noema-CAL3; replace
   - PDF-RAISE10-U2-ravi-R7 HELD since 2026-12-17T07:56:42+00:00 held_on reservoir round R7 (spare beyond 5 stars) held until ready_when met on one sha: PDF-LEGIBILITY DONE pass (fail_count 0) for the source sha (pinned legibility PDF-LEGIBILITY-U2-ravi-CAL3; replace

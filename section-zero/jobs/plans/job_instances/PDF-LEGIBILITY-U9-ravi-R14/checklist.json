@@ -1,0 +1,93 @@
+{
+ "pdf_sha": "6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38",
+ "reader_run": "Production-1047",
+ "render_width_px": 400,
+ "measure_method": "text-operators",
+ "panels": [
+  {
+   "panel_id": "S1:P1",
+   "verdict": "pass",
+   "rule": "V43",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  },
+  {
+   "panel_id": "S1:P2",
+   "verdict": "pass",
+   "rule": "V43",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  },
+  {
+   "panel_id": "S1:P3",
+   "verdict": "pass",
+   "rule": "V43",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  },
+  {
+   "panel_id": "S1:P4",
+   "verdict": "pass",
+   "rule": "V43",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  },
+  {
+   "panel_id": "S2:P5",
+   "verdict": "fail",
+   "rule": "V5",
+   "fix_type": "PDF-SEG-IMAGE",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": null
+  },
+  {
+   "panel_id": "S2:P6",
+   "verdict": "pass",
+   "rule": "V43",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  },
+  {
+   "panel_id": "S2:P7",
+   "verdict": "pass",
+   "rule": "V43",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  },
+  {
+   "panel_id": "S3:P8",
+   "verdict": "pass",
+   "rule": "V43",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  },
+  {
+   "panel_id": "S3:P9",
+   "verdict": "pass",
+   "rule": "V43",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  },
+  {
+   "panel_id": "S4:P10",
+   "verdict": "pass",
+   "rule": "V43",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  },
+  {
+   "panel_id": "S4:P11",
+   "verdict": "pass",
+   "rule": "V43",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  },
+  {
+   "panel_id": "S5:P12",
+   "verdict": "pass",
+   "rule": "V43",
+   "lettering_font": "PatrickHand-Regular",
+   "caption_px": 8.06
+  }
+ ]
+}

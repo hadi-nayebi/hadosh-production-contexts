@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U9-noema-R14
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 14 unit-09 at v16, noema side: judge the unit-09 assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG5/unit-09.pdf (sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38,
   real owed production input, this pdf_sha never legibility-judged; earlier rounds judged older assemblies); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json
@@ -157,10 +157,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-1116
+claimed_at: '2026-12-17T16:18:12+00:00'
+done_at: '2026-12-17T16:20:10+00:00'
+own_minutes: 2.0
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -238,8 +238,38 @@ critique:
   side: noema
 history:
 - 2026-12-17T14:08:29+00:00 PLANNED->PENDING minted
-- 2026-12-17T16:08:55+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T15:47:51+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T16:18:12+00:00 CLAIMABLE->CLAIMED by Context-1116
+- 2026-12-17T16:20:10+00:00 CLAIMED->RUNNING
+- '2026-12-17T16:20:10+00:00 RUNNING->SUBMITTED output U9 R14 legibility: 11 pass caption 8.06@400 normalised 21.77 PatrickHand, S2:P5 silent null fail, checks 6/6'
+- 2026-12-17T16:21:55+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-17T16:22:41+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-17T16:38:12+00:00'
+skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
+skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+run_by_other_side: ravi-Context after 30m claim deadline
+paired_makers:
+- Context
+- Production
+step_stamps_missing: true
+seal_output: 'U9 R14 legibility: 11 pass caption 8.06@400 normalised 21.77 PatrickHand, S2:P5 silent null fail, checks 6/6'
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 6/6, checklist 11 pass S2:P5 silent null fail, renders 1-4 landed, run_by_other_side ravi-Context
+  at: '2026-12-17T16:21:55+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T16:21:55+00:00'
+reviewed_at: '2026-12-17T16:22:41+00:00'
+review_wait_minutes: 2.5
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: checks 6/6, sample 5/5 claims correct, panels identical to partner
+  at: '2026-12-17T16:22:41+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
