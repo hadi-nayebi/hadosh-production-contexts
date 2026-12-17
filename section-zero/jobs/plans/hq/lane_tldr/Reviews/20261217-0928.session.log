@@ -1,0 +1,13 @@
+session_id: reviews-0928-a3537f7f
+RUN sync diff-first fetch 49 fetch_gate exit 0 head a3537f7f02101c3a55ca7be849a2cf721b64bc26
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer
+RUN read previous WAKEUP 20261217-0918 resp missing resp-debt escalation-only
+DECIDE resp-debt debt=13 oldest 20261216-2018 escalation-only v12 pick not blocked
+RUN SZ_HEAD_SHA=a3537f7f02101c3a55ca7be849a2cf721b64bc26 lane_wake.py --lane Reviews --worker Reviews-0928 --side noema --claim exit 0
+DECIDE picker fallback PDF-SEGMENT-U14-ravi-REG8 local stale targeted-fetch 8 candidate files exit 0
+RUN jobs.py run-checks PDF-SEGMENT-U14-ravi-REG8 --live exit 0 checks 3/3 CHECKS GREEN
+DECIDE candidate already DONE check-review 2026-12-17T09:44:18Z stamp nothing RD-Reviews-14324953 must not land
+SKIP assemble pair already DONE at head SKIPPED standards unreadable in seed STANDARDS.json targeted-fetched
+SKIP partner PDF-SEGMENT-U14-noema-REG8 HELD stale compartment exists route to agent
+SKIP minting stars team post HQ inbox voice note worker layer only
+RUN WAKEUP deliverable check 1 exit 0 (recorded in wakeup_check.out)
