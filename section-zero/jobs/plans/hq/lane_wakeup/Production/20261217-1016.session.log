@@ -1,0 +1,22 @@
+session_id: 746fe923-75b5-44fe-8c1c-2157e1dc84ab
+10:16:58 step 1 RUN cd ~/workspace/section-zero/polish && mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch && date && uuid && ls plans/job_types/ops/OPS-LANE-WAKEUP.md
+10:16:58 step 1 EXIT 0 stamp 20261217-1016, type file present 104 lines
+10:17:23 step 2 RUN read plans/AGENTS.md plans/job_types/AGENTS.md plans/job_types/ops/OPS-LANE-WAKEUP.md
+10:17:23 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read
+10:17:23 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci" FETCH_HEAD
+10:17:32 step 3 EXIT 0 FETCH_HEAD af95b9f209b5 10:17:17 (gc shallow.lock warning)
+10:17:32 step 4 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20
+10:17:32 step 4 EXIT 0 listed
+10:17:32 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:17:48 step 5 EXIT 0 seen/open/lens communication; 49 open asks all REPEATED
+10:17:48 step 6 RUN read prev 20261217-1014.md + 20261217-1014-resp.md
+10:17:48 step 6 EXIT 0 prev TLDR picked none exit4, resp head read
+10:17:48 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1016 --side ravi --run-kind production --claim
+10:18:26 step 7 EXIT 4 NONE claimable, 4 noema-side skips, blocked own PDF-FRESH-CHECK-U6-noema-R12 unlocked 0
+10:18:26 DECIDE picked none caught up, no new ask, repeats A-305/A-208/A-122/A-298
+10:18:26 step 8 RUN grep PIPELINE head/claimable/stars lines
+10:18:26 step 8 EXIT 0 PIPELINE lines read
+10:18:52 step 9 RUN write TLDR 20261217-1016.md with asks open reprint
+10:18:52 step 9 EXIT 0 49 open asks reprinted
+10:18:52 step 10 RUN python3 plans/context/jobcommit.py TLDR-P1016 "Production 1016 picked none caught up" --files plans/hq/lane_wakeup/Production/20261217-1016.md plans/hq/lane_wakeup/Production/20261217-1016.session.log --author ravi
+10:19:00 step 10 EXIT 0 QUEUED TLDR-P1016 depth 2

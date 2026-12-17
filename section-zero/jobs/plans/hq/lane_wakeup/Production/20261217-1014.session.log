@@ -1,0 +1,19 @@
+session_id: prod-worker-20261217-1014-a1
+10:14:15 step 0 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py; mkdir -p lane dir
+10:14:15 step 0 EXIT 0 stamp 20261217-1014
+10:14:32 step 1 RUN git fetch repo muse/sz-jobs; ls previous Production wakeups
+10:14:34 step 1 EXIT 0 fresh head read; previous listed
+10:14:38 step 2 RUN cat 20261217-1010.md and -resp.md
+10:14:38 step 2 EXIT 0 previous pair read
+10:14:46 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+10:14:46 step 3 EXIT 0 asks seen/open saved, lens printed
+10:14:54 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1014 --side ravi --run-kind production --claim
+10:15:38 step 4 EXIT 0 claim output saved
+10:15:44 DECIDE claim exit was 4 (log EXIT line captured cat exit 0); picked none MINIMAL per body step1
+10:15:44 step 5 RUN grep PIPELINE claimable/stars/production lines
+10:15:44 step 5 EXIT 0 pipeline lines read
+10:16:12 step 6 RUN write TLDR 20261217-1014.md assembling open asks
+10:16:12 DECIDE caught up not mint fault; no new ask, repeats A-305/A-208/A-122/A-298 not reworded
+10:16:12 step 6 EXIT 0 TLDR written
+10:16:22 step 7 RUN jobcommit TLDR-P1014 TLDR+session log
+10:16:23 step 7 EXIT 0 jobcommit returned (see TLDR commit line queued)

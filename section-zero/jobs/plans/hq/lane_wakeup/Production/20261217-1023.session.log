@@ -1,0 +1,29 @@
+session_id: 433e1953-4e02-45ed-bfca-fe727e4fa10f
+10:23:12 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py; mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch
+10:23:12 step 1 EXIT 0 stamp 20261217-1023, type/lane_wake/asks present
+10:23:20 step 2 RUN head -n 200 plans/job_types/ops/OPS-LANE-WAKEUP.md
+10:23:20 step 2 EXIT 0 read OPS-LANE-WAKEUP v15 fresh; stamps must be handoff-free form
+10:23:30 step 3 RUN ls plans/hq/lane_wakeup/Production/ | tail -20
+10:23:30 step 3 EXIT 0 previous wake 1019 with resp present
+10:23:43 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+10:23:51 step 4 EXIT 0 FETCH_HEAD ccea8acf8d8f (gc shallow.lock warning, fetch ok)
+10:23:51 step 5 RUN cat plans/hq/lane_wakeup/Production/20261217-1019.md; cat plans/hq/lane_wakeup/Production/20261217-1019-resp.md
+10:23:58 step 5 EXIT 0 prev 1019 picked none caught up, resp exit none (A-298 repeat)
+10:23:58 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod1023-asks-open.txt; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:24:07 step 6 EXIT 0 seen ok, open 50 lines, lens truth
+10:24:07 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1023 --side ravi --run-kind production --claim
+10:24:23 step 8 RUN grep -m5 -E "generated|PRODUCTION|claimable|stars" plans/plan/PIPELINE.md
+10:24:30 step 8 EXIT 0 PIPELINE gen 2026-12-17T14:17:59Z claimable 4 all noema/test stars 37/505
+10:24:30 step 9 RUN python3 count lifecycle in plans/job_instances/*.md front matter
+10:24:54 step 7 EXIT 4 NONE claimable; blocked own PDF-FRESH-CHECK-U6-noema-R12; skipped PDF-LEGIBILITY-U6-noema-R10 side noema; review instead OPS-LANE-WAKEUP-noema-R4
+10:24:54 step 9 EXIT 0 local instances 89 (DONE81 HELD1 INVALIDATED7) vs PIPELINE 740 - local partial, counts unverifiable locally
+10:24:54 step 10 RUN grep -rl mint_critique plans/core/jobs/ | head; ls plans/core/jobs/ | grep -i critique
+10:24:59 step 10 EXIT 0 mint_critique.py present
+10:24:59 step 11 RUN python3 plans/core/jobs/mint_critique.py --help
+10:25:11 step 11 EXIT 0 mint_critique audit/record/ok/selftest
+10:25:11 step 12 RUN ls plans/job_instances/OPS-LANE-WAKEUP-noema-R4* 2>&1; grep -E "^(lifecycle|claimed_by|run_kind|type_version|side):" plans/job_instances/OPS-LANE-WAKEUP-noema-R4.md 2>&1 | head
+10:25:19 step 12 EXIT 0 OPS-LANE-WAKEUP-noema-R4 SUBMITTED claimed Forward-0615 test v15 - cross-review for agent
+10:25:46 DECIDE exit 4 picked none per PART A step1 stop; cross-review OPS-LANE-WAKEUP-noema-R4 routed to agent, worker does not stamp
+10:25:46 step 13 RUN assemble TLDR 20261217-1023.md with open asks verbatim
+10:25:53 step 13 EXIT 0 TLDR written, 50 open asks, 49 repeated
+10:25:53 step 14 RUN python3 plans/context/jobcommit.py TLDR-P1023 "Production wakeup 1023 picked none caught up" --files plans/hq/lane_wakeup/Production/20261217-1023.md plans/hq/lane_wakeup/Production/20261217-1023.session.log --author ravi

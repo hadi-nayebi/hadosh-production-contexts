@@ -1,0 +1,23 @@
+session_id: prod-worker-20261217-1010-18330
+10:11:17 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?
+10:11:19 step 1 EXIT 0
+10:11:30 DECIDE fetch lock present, check owner before retry
+10:11:30 step 2 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:11:31 step 2 EXIT 0
+10:11:43 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+10:11:43 step 3 EXIT 0
+10:11:43 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+10:11:43 step 4 EXIT 0
+10:11:43 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:11:43 step 5 EXIT 0
+10:11:50 step 6 RUN bash -c python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod1010-open.txt; wc -l ~/workspace/scratch/prod1010-open.txt; grep -c REPEATED ~/workspace/scratch/prod1010-open.txt
+10:11:51 step 6 EXIT 0
+10:12:03 DECIDE prev 1007 resp exit none repeat A-298; lens production
+10:12:03 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1010 --side ravi --run-kind production --claim
+10:12:46 step 7 EXIT 4
+10:12:59 step 8 RUN bash -c head -40 plans/plan/PIPELINE.md
+10:12:59 step 8 EXIT 0
+10:13:49 step 9 RUN write TLDR 20261217-1010.md
+10:13:49 step 9 EXIT 0 TLDR written
+10:13:49 step 10 RUN python3 plans/context/jobcommit.py TLDR-P1010 picked-none --files plans/hq/lane_wakeup/Production/20261217-1010.md plans/hq/lane_wakeup/Production/20261217-1010.session.log --author ravi
+10:13:49 step 10 EXIT 0 jobcommit

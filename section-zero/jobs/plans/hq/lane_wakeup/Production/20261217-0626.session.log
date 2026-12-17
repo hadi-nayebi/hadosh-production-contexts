@@ -1,0 +1,34 @@
+session_id: prod-worker-20261217-0626-5313281a
+06:27:10 DECIDE worker PART A only; previous wake 20261217-0622 has resp file present
+06:27:24 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?; git rev-parse --short=12 FETCH_HEAD
+06:27:26 step 1 EXIT 0 fetch_exit=0
+06:27:31 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0626 --side ravi --run-kind production --claim
+06:27:54 step 2 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-FRESH-CHECK-U6-noema-R12']
+06:28:00 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; echo ---OPEN---; python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod0626_asks_open.txt; wc -l ~/workspace/scratch/prod0626_asks_open.txt; head -5 ~/workspace/scratch/prod0626_asks_open.txt; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+06:28:00 step 3 EXIT 0 seen
+06:28:05 step 4 RUN grep -n -m 40 -E 'generated|PRODUCTION|claimable|CLAIMABLE-AHEAD|TESTING|GRADUATED|NEXT-TO-TEST|stars|depth' plans/plan/PIPELINE.md | head -60
+06:28:05 step 4 EXIT 0 1:# PIPELINE — testing / graduated / next (generated 2026-12-17T11:21:33Z by core/jobs/pipeline.py; do not hand-edit)
+06:28:13 step 5 RUN cat ~/workspace/scratch/prod0626_asks_open.txt | sed -E 's/^(🔴 REPEATED )?(A-[0-9]+).*/\2/' | tr '\n' ' '; echo; grep -c 'REPEATED' ~/workspace/scratch/prod0626_asks_open.txt; sed -n '81,115p' plans/plan/PIPELINE.md
+06:28:13 step 5 EXIT 0 A-49 A-54 A-86 A-96 A-111 A-122 A-123 A-125 A-135 A-140 A-146 A-147 A-163 A-172 A-177 A-185 A-190 A-194 A-197 A-208 A-215 A-219 A-220 A-222 A-227 A-229 A-235 A-
+06:28:58 step 6 RUN python3 - << 'PY'
+import pathlib,re
+asks=pathlib.Path('/home/hatch/workspace/scratch/prod0626_asks_open.txt').read_text().strip().splitlines()
+rep=[re.search(r'(A-\d+)',l).group(1) for l in asks if 'REPEATED' in l]
+t=pathlib.Path('plans/hq/lane_wakeup/Production/20261217-0626.md')
+with t.open('a') as f:
+    f.write('⚠️ main left '+', '.join(rep)+' open (🔴 REPEATED ≥2 runs)\n')
+    f.write('\n'.join(asks)+'\n')
+print('appended',len(asks),'asks, repeated',len(rep))
+PY
+06:28:58 step 6 EXIT 0 appended 49 asks, repeated 48
+06:29:06 step 7 RUN python3 - << 'PY'
+import re,sys
+t=open('plans/hq/lane_wakeup/Production/20261217-0626.md').read(); L=t.splitlines()
+ok=L[0]=='[WAKEUP · Production · MINIMAL] 0626'
+for p in ('picked','stamps','checks','commit','findings','session','history_read','actions','worker_session'):
+    n=sum(1 for x in L if re.match(r'^'+p+r':',x)); print(p,n); ok=ok and n==1
+print('shape_ok',ok); sys.exit(0 if ok else 1)
+PY
+06:29:06 step 7 EXIT 0 picked 1
+06:29:35 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0626 Production-0626-picked-none --files plans/hq/lane_wakeup/Production/20261217-0626.md plans/hq/lane_wakeup/Production/20261217-0626.session.log plans/hq/asks.jsonl --author ravi
+06:29:36 step 8 EXIT 0 2026-12-17 06:29:36 QUEUED TLDR-P0626 catalog/done (rowless): Production-0626-picked-none (3 files, depth 213)

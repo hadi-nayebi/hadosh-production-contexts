@@ -1,0 +1,17 @@
+session_id: 094dc1c3-d840-41ba-83c1-ea2c89144744
+09:33:57 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py; mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch
+09:33:57 step 1 EXIT 0 type and tools present
+09:34:00 step 2 RUN sed -n 1,220p plans/job_types/ops/OPS-LANE-WAKEUP.md
+09:34:00 step 2 EXIT 0 read OPS-LANE-WAKEUP v15
+09:34:28 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+09:34:33 step 3 EXIT 0 fresh git fetch
+09:34:42 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+09:34:52 step 4 EXIT 0 asks seen/open 49 lines, lens production
+09:34:52 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0933 --side ravi --run-kind production --claim
+09:36:30 step 5 EXIT 4 lane_wake claim result in scratch/prod0933-lane.txt
+09:36:43 step 6 RUN grep PIPELINE claimable/stars; git status asks; FETCH_HEAD
+09:37:17 step 6 EXIT 0 PIPELINE 14:17:59Z claimable 4 noema/test ravi/test 0, FETCH_HEAD c43a7d4aa
+09:37:17 DECIDE picked none exit4 caught up, repeats only, no new ask
+09:37:17 step 7 RUN write TLDR 20261217-0933.md with open asks appended
+09:37:17 step 7 EXIT 0 TLDR written
+09:37:17 step 8 RUN python3 plans/context/jobcommit.py TLDR-P0933 "Production wakeup 0933 picked none caught up" --files plans/hq/lane_wakeup/Production/20261217-0933.md plans/hq/lane_wakeup/Production/20261217-0933.session.log --author ravi
