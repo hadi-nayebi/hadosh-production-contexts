@@ -1,0 +1,12 @@
+session_id: learning-0837-worker-4d6e1adf
+RUN merge_sync.py diff-first from learning-20261217-0827 base exit 0 head 4d6e1adfc10fea08558d0a454c80f465fa4d36d4 priority_fetch 8 fetched_rest 49 merged_local 2 named sync-set all sha-ok
+DECIDE fresh types OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 OPS-LANE-WAKEUP v15 lanes.noema.yaml Learning=condenser; [LANE TLDR] shape governs
+RUN census tree.json exit 0 top_instances 729 condense_instances [] resp_0827 present resp-debt 0
+RUN SZ_HEAD_SHA=4d6e1adf lane_wake.py --lane Learning --worker Learning-0837 --side noema --claim exit 120 empty output no files changed
+RUN retry python3 -u lane_wake.py same args exit 0 RD-Learning-13405972 fallback REVIEW PDF-LEGIBILITY-U3-noema-CAL8 deadline-reassigned age 181m
+DECIDE picked none: sole CLAIMABLE side:ravi PDF-SEG-IMAGE-U7S4-ravi-REG3, never pick side:ravi, never mint
+RUN jobs.py run-checks PDF-LEGIBILITY-U3-noema-CAL8 exit 0 CHECKS GREEN 6/6 lifecycle SUBMITTED side noema v16
+RUN grep 'fallback verdict yes routed' Learning resps exit 0 count 11 (0507..0827) stamps 0/11
+BLOCKED condenser instances 0 ever sixty-eighth empty wake; genesis mint or park/stop-cron is lead action
+SKIP stamp (worker never stamps fallback; responder stamps), team/HQ/inbox/dashboard posts, voice note, resp pre-write
+DECIDE gate candidate: resp check refuses closure while named stamp target SUBMITTED
