@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-1606b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1606-resp.md",
+   "hq/lane_wakeup/Context/20261217-1606-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1606 resp + FRESH U13 R19 DONE fallback",
+  "enqueued_at": 1797541979.0041702
+ },
+ {
+  "job_id": "TLDR-1611",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1610-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1610-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1610 accept",
+  "enqueued_at": 1797541991.3588216
+ },
+ {
+  "job_id": "DASH1601-1615n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1980.lock",
+   "hq/inbox_ravi/r-1980.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1980 dashboard 16:01 peer audit + S6 re-ask + R6/U7 delete-remint ask",
+  "enqueued_at": 1797541994.7399337
+ },
+ {
+  "job_id": "CLAIM-Context-1612",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U5-ravi-CAL9.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U5-ravi-CAL9 by Context-1612 before work",
+  "enqueued_at": 1797542011.9834924
+ }
+]

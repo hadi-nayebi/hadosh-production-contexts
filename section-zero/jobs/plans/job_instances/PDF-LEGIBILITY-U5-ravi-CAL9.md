@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U5-ravi-CAL9
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-05 at current version, ravi side (D31 calibration on known answers, Hadi 2026-12-16 12:53): judge the Hadi-approved anchor plans/context/units/unit-05-APPROVED-v7.pdf
   (sha256 cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d, pinned in plans/context/units/unit-05/STAMPS.md); expected verdict PASS on every page (approved pages never fail a standard);
@@ -175,8 +175,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1612
+claimed_at: '2026-12-17T21:13:31+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -268,23 +268,30 @@ critique:
   by: approve-half
   at: '2026-12-17T18:44:18.907012+00:00'
   verdict: flagged
-  note: 'pass 2 (noema): pair input_sha identical both copies, no MISSING, lifecycle PENDING; flagged skill pin half-pair (skill_path without skill_sha, C51/A-379) on copies carrying it - mint side fix pin pair before CLAIMABLE; deliverable source verified present in remote at head 1c87843e'
+  note: 'pass 2 (noema): pair input_sha identical both copies, no MISSING, lifecycle PENDING; flagged skill pin half-pair (skill_path without skill_sha, C51/A-379) on copies carrying it - mint side fix
+    pin pair before CLAIMABLE; deliverable source verified present in remote at head 1c87843e'
   side: noema
 - pass: 3
   by: noema-pipeline-next1524
   at: '2026-12-17T20:27:53.537571+00:00'
   verdict: clean
-  note: 'pass3 noema approve other side answering r-1962: skill pin pair present and equal both copies (skill_sha db4120f8 verified sha256 of skill file in targeted GraphQL), pass2 C51 flag cured; pair identical input_sha, all source pins verified at pinned blob (26/26 unique pins across batch), deps none, targets side-disjoint, Hadi-approved anchor input, no MISSING; readiness flip PENDING->CLAIMABLE inputs ready'
+  note: 'pass3 noema approve other side answering r-1962: skill pin pair present and equal both copies (skill_sha db4120f8 verified sha256 of skill file in targeted GraphQL), pass2 C51 flag cured; pair
+    identical input_sha, all source pins verified at pinned blob (26/26 unique pins across batch), deps none, targets side-disjoint, Hadi-approved anchor input, no MISSING; readiness flip PENDING->CLAIMABLE
+    inputs ready'
   side: noema
 - pass: 1
   by: ravi-W4
   at: '2026-12-17T21:07:56+00:00'
   verdict: clean
-  note: 'pass1 minting side recorded late (W4: CLAIMABLE but critique gate refused, no pass1 on file; engine fix critique_needed owed=1): mint_critique audit clean; pair input_sha 76bce864 identical; skill pin pair present equal db4120f88ba2 resolving pass2 flagged half-pair; 4/4 sources present incl approved unit-05 PDF + STAMPS; accept_output false'
+  note: 'pass1 minting side recorded late (W4: CLAIMABLE but critique gate refused, no pass1 on file; engine fix critique_needed owed=1): mint_critique audit clean; pair input_sha 76bce864 identical; skill
+    pin pair present equal db4120f88ba2 resolving pass2 flagged half-pair; 4/4 sources present incl approved unit-05 PDF + STAMPS; accept_output false'
   side: ravi
 history:
 - 2026-12-17T18:06:49+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:27:53.537571+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T21:13:31+00:00 CLAIMABLE->CLAIMED by Context-1612
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-17T21:33:31+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
