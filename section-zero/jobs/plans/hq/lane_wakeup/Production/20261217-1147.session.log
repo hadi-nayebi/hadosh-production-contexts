@@ -1,0 +1,23 @@
+session_id: prod-20261217-1147-0e86fc17
+11:47:15 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py; date
+11:47:15 step 1 EXIT 0 files present, 20261217-1147 EST
+11:47:16 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log --oneline -3 FETCH_HEAD
+11:47:18 step 2 EXIT 0 FETCH_HEAD 6df9630c89, shallow.lock/gc.log repack fatal on stderr (F2, A-122)
+11:47:24 step 3 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20
+11:47:24 step 3 EXIT 0 previous wake 1144 with resp present
+11:47:28 step 4 RUN python3 -c uuid worker_session
+11:47:28 step 4 EXIT 0 prod-20261217-1147-0e86fc17
+11:47:31 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1147 --side ravi --run-kind production --claim
+11:48:12 step 5 EXIT 4 NONE claimable, 3 noema-side skips, blocked own PDF-FRESH-CHECK-U6-noema-R12 (F1)
+11:48:15 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+11:48:15 step 6 EXIT 0 seen; lens communication
+11:48:16 step 7 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+11:48:16 step 7 EXIT 0 52 open asks, all REPEATED
+11:48:19 step 8 RUN grep PIPELINE generated/claimable/stars; grep exit/lesson/diagnosis 20261217-1144-resp.md
+11:48:19 step 8 EXIT 0 PIPELINE 15:48:42Z stale ~60m (F4); 1144 resp exit: none no lesson/diagnosis (F3)
+11:48:21 step 9 RUN grep CLAIMABLE-AHEAD plans/plan/PIPELINE.md
+11:48:21 step 9 EXIT 0 ravi 0/0 vs noema 3/3, stars 38/505
+11:48:22 step 10 RUN grep REPEATED ids from asks open output
+11:48:22 step 10 EXIT 0 52 ids for warning line
+11:48:22 DECIDE picked none, caught up, graduation bottleneck, no new ask (all findings repeats)
+11:48:23 step 11 RUN write TLDR + session log; python3 plans/context/jobcommit.py TLDR-P1147 --files TLDR session-log --author ravi
