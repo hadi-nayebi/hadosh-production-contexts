@@ -1,0 +1,15 @@
+session_id: 755355a3-c5e0-4dba-97d0-e32569eefceb
+12:06:39 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:06:42 step 1 EXIT 0 fresh git fetch muse/sz-jobs
+12:06:47 step 2 RUN ls -t plans/hq/lane_wakeup/TestB/*.md | head; cat previous TLDR head
+12:06:47 step 2 EXIT 0 previous wake read; resp presence checked
+12:06:55 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1206 --side ravi --claim
+12:07:23 step 3 EXIT 4 lane_wake claim result in scratch/testb-1206-lane_wake.txt
+12:07:31 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+12:07:31 step 4 EXIT 0 asks seen/open/lens
+12:07:36 step 5 RUN grep lifecycle/claimed_by PDF-LEGIBILITY-U14-ravi-R13 PDF-RAISE10-U6-ravi-R5
+12:07:36 step 5 EXIT 0 skipped-truth check
+12:07:54 step 6 RUN write plans/hq/lane_wakeup/TestB/20261217-1206.md (TLDR, ask lines from asks-open)
+12:07:54 step 6 EXIT 0 TLDR written
+12:07:58 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1206 "TestB 1206 picked none exit4 backlog freeze" --files plans/hq/lane_wakeup/TestB/20261217-1206.md plans/hq/lane_wakeup/TestB/20261217-1206.session.log plans/hq/asks.jsonl --author ravi
+12:07:58 step 7 EXIT 0 jobcommit TLDR-B1206

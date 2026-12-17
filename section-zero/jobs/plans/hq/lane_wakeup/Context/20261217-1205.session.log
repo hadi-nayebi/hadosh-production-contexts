@@ -1,0 +1,12 @@
+session_id: ctx-1205-1797527131-52153
+12:05:31 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo FETCH_HEAD=$(git rev-parse FETCH_HEAD 2>/dev/null); git log -1 --format="%H %ci %s" FETCH_HEAD 2>/dev/null
+12:05:34 step 1 EXIT 0 fatal: failed to run repack
+12:05:34 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+12:05:34 step 2 EXIT 0 growth
+12:05:34 DECIDE claim via picker only, take what it gives
+12:05:34 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1205 --side ravi --claim
+12:06:01 step 3 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED). Review instead (non-maker): ['PDF-RAISE10-U6-noema-R5']
+12:06:17 step 4 RUN write TLDR 20261217-1205.md + bound-line check
+12:06:17 step 4 EXIT 0 TLDR written
+12:06:21 step 5 RUN python3 plans/context/jobcommit.py TLDR-1205 "Context 1205 picked none exit4" --files plans/hq/lane_wakeup/Context/20261217-1205.md plans/hq/lane_wakeup/Context/20261217-1205.session.log plans/hq/asks.jsonl --author ravi
+12:06:21 step 5 EXIT 0 jobcommit done
