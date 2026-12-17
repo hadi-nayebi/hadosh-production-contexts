@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U10S3-ravi-REG5
 type_version: 18
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round 5 (graduated PDF-SEG-DRAFT re-tested at current version; test, no star, accept_output false, FAIL reopens type). Input: unit-10 S3 panels P11,P12,P13,P14,P15 (beats B091.3 B091.4
   B091.5 B094 B094.3) from DONE PDF-SEG-CONTEXT-U10S3-ravi-PROD, a 5-panel segment (earlier regressions were 2-3 panel segments of U7/U8/U12/U13). Objective: redo at current version as calibration evidence;
@@ -222,6 +222,7 @@ history:
 - 2026-12-17T21:40:44+00:00 CLAIMED->RUNNING
 - 2026-12-17T21:40:44+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U10S3-ravi-REG5/draft.json
 - 2026-12-17T21:45:16+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-17T21:54:42+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next1650 sample5 0 wrong
 skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
 skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
@@ -237,6 +238,12 @@ side_reviews:
 - by: TestB-agent
   verdict: 'yes'
   at: '2026-12-17T21:45:16+00:00'
+review:
+  by: noema-pipeline-next1650
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: draft panels P11-P15 beats B091.3/B091.4/B091.5/B094/B094.3 equal segments.json S3, balloons verbatim context narration (P13 silent empty), purpose verbatim context-pack line in panel_briefs, axis_labels empty no axes, briefs dir 10 files brief+prompt per panel; side-review yes checks 5/5; verdict yes'
+  at: '2026-12-17T21:54:42+00:00'
+reviewed_at: '2026-12-17T21:54:42+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects

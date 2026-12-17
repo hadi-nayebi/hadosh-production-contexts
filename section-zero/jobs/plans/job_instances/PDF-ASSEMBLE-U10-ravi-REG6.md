@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U10-ravi-REG6
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REG6 PDF-ASSEMBLE v15 blindness re-render of unit-10 (ravi side, accept_output false): re-assemble the exact input of PDF-ASSEMBLE-U10-ravi-REG5 (same depends_on, segments_file, pages_files,
   score_source_json pin, caption_font PatrickHand-Regular V44) with v15 build_unit_pdf.py, which renders ''score/changes/gaps: withheld'' on the cover; the pinned score stays only in record_file (score_source
@@ -253,6 +253,7 @@ history:
 - 2026-12-17T21:47:51+00:00 CLAIMED->RUNNING
 - 2026-12-17T21:47:51+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG6/unit-10.pdf
 - 2026-12-17T21:50:42+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-17T21:54:42+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-next1650 sample5 0 wrong
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
@@ -268,6 +269,12 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-17T21:50:42+00:00'
+review:
+  by: noema-pipeline-next1650
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: unit-10.pdf in git 2396884B, record pdf_sha 67757ff5 matches submit, segment_ids S1-S6 equals segments.json order, panel_count 25 = segment panels 5+5+5+3+4+3 and panel_map P1-P25 all 64-hex non-null, score_source line sha256 69aabfbd equals mint pin unit 10; side-review yes checks 8/8 blind cover; verdict yes'
+  at: '2026-12-17T21:54:42+00:00'
+reviewed_at: '2026-12-17T21:54:42+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
