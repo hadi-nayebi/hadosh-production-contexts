@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S2-ravi-REG6
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round 5 (graduated PDF-SEG-CONTEXT v12 re-tested; test, no star, accept_output false, FAIL reopens type as proposal to Noema). Input: unit-12 S2 from DONE PDF-SEGMENT-U12-ravi-PROD,
   an early segment right after the unit opening (prev S1); earlier rounds used U7S1 opening, U10S1 opening, U12S4 mid-unit, U14S2. Objective distinct from those: the context pack must carry the S1->S2 hand-off
@@ -106,8 +106,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Production-0407
 claimed_at: '2026-12-17T09:09:04+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T09:11:41+00:00'
+own_minutes: 2.6
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -147,8 +147,11 @@ history:
 - 2026-12-17T07:47:42+00:00 PLANNED->PENDING minted
 - 2026-12-17T08:58:42+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T09:09:04+00:00 CLAIMABLE->CLAIMED by Production-0407
+- 2026-12-17T09:11:41+00:00 CLAIMED->RUNNING
+- 2026-12-17T09:11:41+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U12S2-ravi-REG6/context_pack.md
 kill_at: '2026-12-17T09:29:04+00:00'
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U12S2-ravi-REG6/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
