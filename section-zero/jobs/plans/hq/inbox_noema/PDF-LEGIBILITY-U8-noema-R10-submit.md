@@ -1,0 +1,4 @@
+instance: PDF-LEGIBILITY-U8-noema-R10
+result: judged unit-08 assembled PDF (sha256 123dac0fc06f697b9e0ce845e1e0e82bae99440980862c731f2e067d94640f69, 5 pages 792x612pt) at render width 400, text-operators: caption font Helvetica 10pt (/F 10 Tf, /F=Helvetica, pdffonts Helvetica + Helvetica-Bold), caption_px 10*400/792=5.05, normalised 13.64 >= V43 min 9 (size passes); Helvetica is in banned_fonts, typed captions under panels, no hand-lettered balloons (render-2 viewed), so 13 captioned panels fail V5; S6:P11 and S6:P14 carry no caption lettering at all (text operators: P11/P14 labels only, no caption Tj) caption_px null, also fail V5, never a silent pass; fix PDF-ASSEMBLE (V44 caption_font PatrickHand-Regular, and supply P11/P14 captions). Renders render-1..5.png at 400px landed with checklist.
+fail_count: 15
+verdict: fail
