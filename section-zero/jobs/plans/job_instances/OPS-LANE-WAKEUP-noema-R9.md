@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R9
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R9 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of the named lane runs as this test instance; report judged against git. Aspect this round: resp-debt escalation path
   (v12 do_not_pick_when, Noema n-2348): unanswered previous wakeup reports in the lane never block the pick; lane_wake prints the ESCALATION resp-debt stamp (count + oldest) and the run carries it into
@@ -145,8 +145,15 @@ critique:
   verdict: clean
   note: 'pass1 ravi (mint-ops, two own audit passes p0 clean): same input both sides input_sha 12f3a20d34f5, primary lanes Context/Execute, resp-debt escalation aspect (v12 do_not_pick_when) distinct from R7/R8, report_file in own lane folder absent, targets side-disjoint, deliverable path/check re-derived to own R9 report, type v15 current, source pins match, minted_by ravi, no MISSING; pass2 Noema only'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next1701
+  at: '2026-12-17T22:05:25+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted: pair identical input_sha 12f3a20d, type v15 pin b57ba357 + lanes + STANDARDS 51d0bd76 exact at head, report targets side-disjoint own R9 (Execute/Context), aspect resp-debt escalation distinct R8, no MISSING placeholder; inputs ready'
+  side: noema
 history:
 - 2026-12-17T21:44:28+00:00 PLANNED->PENDING minted
+- 2026-12-17T22:05:25+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1701
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions
