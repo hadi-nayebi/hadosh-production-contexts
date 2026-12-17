@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R12
 type_version: 15
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R12 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Context wakeup report (critique-only wake: lane_wake exit 5 nothing claimable for Context/builder, worker
   recorded critique pass 1 on PDF-SEGMENT-U14-noema-REG8 as side work, ENG-critique-03342925 + TLDR-0332 queued, resp-debt escalation debt=5; worker session log beside it, never responded) (report plans/hq/lane_wakeup/Context/20261217-0332.md,
@@ -111,8 +111,8 @@ claimed_at: '2026-12-17T22:34:28+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T22:38:35+00:00'
+own_minutes: 4.1
 attempts: 0
 side: ravi
 run_kind: test
@@ -149,7 +149,10 @@ history:
 - 2026-12-17T21:41:06+00:00 PLANNED->PENDING minted
 - 2026-12-17T21:59:53+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1656
 - 2026-12-17T22:34:28+00:00 CLAIMABLE->CLAIMED by Context-1733
+- 2026-12-17T22:38:35+00:00 CLAIMED->RUNNING
+- 2026-12-17T22:38:35+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R12-resp.md
 kill_at: '2026-12-17T22:54:28+00:00'
+seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R12-resp.md
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

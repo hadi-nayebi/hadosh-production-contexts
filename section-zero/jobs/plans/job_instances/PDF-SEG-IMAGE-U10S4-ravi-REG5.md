@@ -105,7 +105,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U10S4-ravi-REG5
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG5 (graduated PDF-SEG-IMAGE re-tested at the current type version v12; run_kind test, no star, accept_output false, test output not accepted into production; a FAIL reopens
   the type as a proposal to Noema). Input: unit-10 S4, 3 panels P16-P18 (beats B094.2 | B088 | B088.1) from DONE PDF-SEG-DRAFT-U10S4-ravi-PROD and the DONE production plates PDF-PANEL-IMAGE-U10S4P16/P17/P18-ravi-PROD;
@@ -151,8 +151,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-1738
+claimed_at: '2026-12-17T22:38:39+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -187,17 +187,25 @@ critique:
   by: ravi-mint-pdf
   at: '2026-12-17T21:43:40+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice): audit clean; pair input_sha 83292462 identical; source = DONE PDF-SEG-DRAFT-U10S4-ravi-PROD draft.json + DONE production plates PDF-PANEL-IMAGE-U10S4P16/P17/P18-ravi-PROD png+provenance + unit-10 transcript + standards, git-blob pinned; depends_on names all four producers; first unit-10 SEG-IMAGE regression (earlier REG1-REG4 all unit-07; production pages were v11); targets side-disjoint; no MISSING; minted_by ravi; accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice): audit clean; pair input_sha 83292462 identical; source = DONE PDF-SEG-DRAFT-U10S4-ravi-PROD draft.json + DONE production plates PDF-PANEL-IMAGE-U10S4P16/P17/P18-ravi-PROD
+    png+provenance + unit-10 transcript + standards, git-blob pinned; depends_on names all four producers; first unit-10 SEG-IMAGE regression (earlier REG1-REG4 all unit-07; production pages were v11);
+    targets side-disjoint; no MISSING; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1701
   at: '2026-12-17T22:05:25+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: pair identical input_sha 83292462, source pins draft 04ebd00f + P16/P17/P18 plates exact at head, deps SEG-DRAFT-U10S4 + PANEL P16/P17/P18 PROD all DONE, targets side-disjoint, no MISSING placeholder; inputs ready'
+  note: 'pass2 noema targeted: pair identical input_sha 83292462, source pins draft 04ebd00f + P16/P17/P18 plates exact at head, deps SEG-DRAFT-U10S4 + PANEL P16/P17/P18 PROD all DONE, targets side-disjoint,
+    no MISSING placeholder; inputs ready'
   side: noema
 history:
 - 2026-12-17T21:41:47+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:05:25+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1701
+- 2026-12-17T22:38:39+00:00 CLAIMABLE->CLAIMED by Production-1738
+skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
+skill_sha: 4b7a9d751534efc64d426500d6c6e685e25f42b93ab725887bc69a0485df034f
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-17T22:58:39+00:00'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons
