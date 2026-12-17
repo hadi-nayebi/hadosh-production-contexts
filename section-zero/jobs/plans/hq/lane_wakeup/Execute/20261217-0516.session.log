@@ -1,0 +1,10 @@
+session_id: exec0516-2942cddf64034e07
+RUN sync.py changed-files fetch 19 exit 0 head e42e60462a373bcb0a71f515621b524728ee7c47 sync-set 5/5 present
+DECIDE fresh types WAKEUP v15 RESPOND v15 TLDR v12 over scheduled v10/v9; report lane_wakeup/Execute; 0504 resp pending one wake, claim allowed
+RUN lane_wake.py --lane Execute --worker Execute-0516 --side noema --claim exit 0 deadline fallback review PDF-ASSEMBLE-U13-ravi-REG5, no claim
+SKIP Forward-bound OPS-LANE-WAKEUP-noema-R4; own-side SUBMITTED PDF-LEGIBILITY-U3-noema-CAL8 + OPS-LANE-WAKEUP-noema-R3
+RUN fetch deliverables+segments+pages+partner record/panel_map from tree blobs exit 0; partner panel_map identical blob, pdf_sha identical
+RUN jobs.py run-checks PDF-ASSEMBLE-U13-ravi-REG5 8/8 CHECKS GREEN exit 0; scene-lines PASS exit 0; font_pin_check --glyphs --overlay-ok exit 0
+RUN pdffonts sole PatrickHand-Regular emb/sub/uni yes; pdfinfo 6 pages; sha256 matches record; panel_map 17 keys; pdftoppm page2 captions present
+DECIDE 5/5 sampled claims true, verdict evidence yes for responder; worker stamps nothing
+RUN write wakeup 20261217-0516.md + session log; push one commit; readback byte-identical
