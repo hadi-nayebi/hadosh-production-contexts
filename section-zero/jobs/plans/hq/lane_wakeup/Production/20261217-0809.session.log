@@ -1,0 +1,14 @@
+session_id: prod-worker-20261217-0809-114039
+08:09:48 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+08:09:48 step 1 EXIT 0 head b40489f19
+08:09:48 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0809 --side ravi --run-kind production --claim
+08:10:32 step 2 EXIT 4 NONE claimable, all candidates skipped side/lane mismatch; blocked own PDF-FRESH-CHECK-U6-noema-R12
+08:10:32 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+08:10:41 step 3 EXIT 0 seen/open/lens truth; many REPEATED asks
+08:10:41 step 4 RUN grep PIPELINE production/claimable + ls latest Production wake/resp
+08:11:07 step 4 EXIT 0 PIPELINE 13:05:28Z claimable 4 noema/test ravi 0; prev 0805 read
+08:11:07 DECIDE picked none caught up graduation bottleneck, no new ask repeats A-305/A-122
+08:11:07 step 5 RUN write TLDR 20261217-0809.md with open asks reprinted
+08:11:07 step 5 EXIT 0 TLDR written
+08:11:07 step 6 RUN jobcommit TLDR-P0809
+08:11:35 step 6 EXIT 0 QUEUED TLDR-P0809 depth 429

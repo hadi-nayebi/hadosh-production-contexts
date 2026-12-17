@@ -1,0 +1,14 @@
+session_id: prod0646-20261217-b3e1
+06:46:09 step 1 RUN cd ~/workspace/section-zero/polish && pwd && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py; cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+06:46:10 step 1 EXIT 0 FETCH_HEAD 7c8411ae7 queueR413 claim mintcrit workclaim; gc.log/shallow.lock repack fatal on stderr, repeat A-122
+06:46:24 step 2 RUN ls -t plans/hq/lane_wakeup/Production | head -20
+06:46:24 step 2 EXIT 0 prev 20261217-0643 wakeup + resp present
+06:46:30 step 3 RUN cat plans/hq/lane_wakeup/Production/20261217-0643.md and 20261217-0643-resp.md
+06:46:30 step 3 EXIT 0 prev picked none caught up; resp exit: none, no lesson/diagnosis, repeat A-298
+06:46:35 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0646 --side ravi --run-kind production --claim
+06:46:57 step 4 EXIT 4 NONE claimable, 4 distinct candidates all side noema != ravi; review instead PDF-PANEL-IMAGE-U7S4P9-noema-REG3; blocked own PDF-FRESH-CHECK-U6-noema-R12, unlocked 0
+06:46:58 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+06:46:58 step 5 EXIT 0 seen ok; 47 open asks all REPEATED, incl A-122 A-208 A-298 A-305
+06:47:05 step 6 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next; head -60 plans/plan/PIPELINE.md
+06:47:05 step 6 EXIT 0 lens communication; PIPELINE gen 2026-12-17T11:40:01Z claimable 4 all noema/test ravi 0, stars 37/505, RED LANE EMPTY ravi PDF-LEGIBILITY 0/2
+06:47:13 DECIDE picked none is caught up/calibration-held, not owed-and-unminted production; no new MINT ask, repeats carried via open asks A-305/A-208/A-122/A-298

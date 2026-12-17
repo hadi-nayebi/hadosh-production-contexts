@@ -1,0 +1,16 @@
+session_id: prod-0851-9fd0d6f6
+08:52:09 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) + prev 20261217-0847.md + 20261217-0844-resp.md
+08:52:09 step 1 EXIT 0 prev picked none exit4, 0844 resp present exit:none, 0847 resp missing at read
+08:52:09 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+08:52:30 step 2 EXIT 0 seen/open/lens all exit 0, lens communication
+08:52:30 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+08:52:43 step 3 EXIT 0 FETCH_HEAD 103a6b6f2834 gc/shallow.lock fatal repeat A-122; 0847 resp missing
+08:52:43 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0851 --side ravi --run-kind production --claim
+08:53:33 step 4 EXIT 4 NONE claimable all candidates noema-side, blocked own PDF-FRESH-CHECK-U6-noema-R12 unlocked 0
+08:53:33 DECIDE picked none caught up graduation bottleneck, no new MINT ask, repeats via open asks
+08:53:33 step 5 RUN head PIPELINE + ls resp 0847/0844 + grep exit 0844-resp
+08:53:56 step 5 EXIT 0 PIPELINE 13:44:39Z claimable 4 all noema/test stars 37/505; 0847 resp missing, 0844 resp exit:none no lesson/diagnosis
+08:53:56 step 6 RUN write plans/hq/lane_wakeup/Production/20261217-0851.md + asks/lens lines
+08:54:13 step 6 EXIT 0 TLDR written checks 1/1
+08:54:13 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0851 "Production wakeup 0851 picked none caught up" --files plans/hq/lane_wakeup/Production/20261217-0851.md plans/hq/lane_wakeup/Production/20261217-0851.session.log --author ravi
+08:54:24 step 7 EXIT 0 QUEUED TLDR-P0851 catalog/done rowless 2 files depth 498

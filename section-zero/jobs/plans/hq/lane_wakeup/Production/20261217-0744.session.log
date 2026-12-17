@@ -1,0 +1,20 @@
+session_id: prod-worker-20261217-0744-a1
+07:44:23 step 1 RUN cd polish; ls plans/job_types/ops/OPS-LANE-WAKEUP.md; date
+07:44:23 step 1 EXIT 0 listed wakeup type and tools
+07:44:28 step 2 RUN sed -n 1,220p plans/job_types/ops/OPS-LANE-WAKEUP.md
+07:44:28 step 2 EXIT 0 read wakeup type head
+07:44:36 step 3 RUN asks seen/open/lens; git fetch; ls previous Production wakeups
+07:44:38 step 3 EXIT 0 asks+fetch+prev listed (exits in output)
+07:44:46 step 4 RUN cat previous 0741 TLDR
+07:44:46 step 4 EXIT 0 prev TLDR read
+07:44:59 step 5 RUN grep PIPELINE head/claimable/stars; grep exit prev resp 0738; ls 0741-resp
+07:44:59 step 5 EXIT 0 pipeline+prev resp checked
+07:45:10 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0744 --side ravi --run-kind production --claim
+07:45:32 step 6 EXIT 4 lane_wake claim (see scratch/prod0744-claim.txt)
+07:46:05 DECIDE picked none exit4 caught up graduation bottleneck; no new ask repeats A-305/A-208/A-122/A-298; lens growth repeat A-305
+07:46:05 step 7 RUN python build TLDR 20261217-0744.md from asks open + shape check; git status asks
+07:46:05 step 7 EXIT 0 TLDR built with open asks reprinted
+07:46:18 step 8 RUN shape check TLDR bound lines unique + picked none coherence
+07:46:18 step 8 EXIT 0 shape check
+07:46:32 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0744 Production wakeup picked none --files TLDR session.log --author ravi
+07:46:33 step 9 EXIT 0 jobcommit TLDR-P0744

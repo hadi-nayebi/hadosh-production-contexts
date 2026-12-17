@@ -220,7 +220,7 @@ def main():
     x = s.add_parser("revert"); x.add_argument("instance"); x.add_argument("--reason", required=True)
     x = s.add_parser("check"); x.add_argument("tldr"); x.add_argument("resp")
     x = s.add_parser("claim"); x.add_argument("instance"); x.add_argument("--by", required=True)
-    s.add_parser("waiting"); s.add_parser("selftest")
+    s.add_parser("waiting"); s.add_parser("selftest"); s.add_parser("spot-due")  # C411 consumer: spot_check.py due list
     a = ap.parse_args()
     if a.cmd == "selftest": sys.exit(selftest())
     for k in ("tldr", "resp"):
@@ -233,6 +233,10 @@ def main():
         e = check(a.tldr, a.resp)
         for x in e: print("SIDE-REVIEW MISSING:", x)
         sys.exit(1 if e else 0)
+    elif a.cmd == "spot-due":
+        import spot_check
+        d = spot_check.due([fm for _, fm, _ in jobs.all_inst()])
+        print("\n".join(d) if d else "no spot-checks due"); sys.exit(1 if d else 0)
     elif a.cmd == "waiting":
         w = waiting()
         print(f"waiting cross-review only (side-reviewed): {len(w['side_reviewed'])} {w['side_reviewed']}")
