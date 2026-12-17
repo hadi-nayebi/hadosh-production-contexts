@@ -432,10 +432,30 @@ def check_vary_input(tid, rec, existing):
                 f"--same-input-reason for a deliberate rerun")
     return mine
 
+def check_objective_round_label(tid, fill):
+    """A-275 (PDF-SEGMENT-U12-*-REG7 objective said 'REGRESSION round REG5',
+    critique passes clean; 14 such mismatches in the pool incl REG8 pair):
+    the FIRST 'round <REG|CAL|R><n>' label in the objective is the round's
+    self-label and must equal the instance_id suffix. Later mentions of a
+    prior round (remint-of) stay legal. No label / no round suffix = no
+    claim to check. Objective text is immutable post-mint (no engine amend
+    route), so this refuses at mint, never rewrites."""
+    iid = str(fill.get("instance_id") or "")
+    suf = re.search(r"-(REG|CAL|R)(\d+)$", iid, re.I)
+    if not suf: return None
+    lab = re.search(r"\bround\s+(REG|CAL|R)(\d+)\b", str(fill.get("objective") or ""), re.I)
+    if not lab: return None
+    want = suf.group(1).upper() + suf.group(2)
+    got = lab.group(1).upper() + lab.group(2)
+    if got != want:
+        raise SystemExit(f"mint {tid}: objective round label {got} != instance_id {iid} round {want} — stale copy-mint objective; fix the label to {want} before minting (A-275)")
+    return want
+
 def mint(tid, fill):
     tfm, body = read(type_path(tid))
     for k in ("objective", "source", "target_files"):
         if not fill.get(k): raise SystemExit(f"mint {tid}: '{k}' empty — no instance queues without source/target/objective")
+    check_objective_round_label(tid, fill)  # A-275 stale round label refuses at mint
     # r-1025 (queueR223): declared instance_fill fields missing/null in the
     # fill sealed CLAIMABLE (U9 SEG-IMAGE batch) and the lane worker cannot
     # seal — checks substitute resolve values, steps read the fills. Every
@@ -1875,6 +1895,9 @@ def selftest():
         except SystemExit: return 1
         raise AssertionError(f"{fn.__name__} should fail")
     ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [], "target_files": ["u.json"]})       # empty source refused
+    ok += expect_fail(mint, "T-FILL", {"instance_id": "LBL-ravi-REG7", "objective": "REGRESSION round REG5 re-test", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"]})  # A-275 stale REG5 label on REG7 id refused
+    assert mint("T-FILL", {"instance_id": "LBL-ravi-REG7", "objective": "REGRESSION round REG7 re-test", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"]}) == "LBL-ravi-REG7"; ok += 1  # A-275 matching label mints
+    assert mint("T-FILL", {"instance_id": "LBL-ravi-R8", "objective": "test round R8 remint of round R6", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"]}) == "LBL-ravi-R8"; ok += 1  # A-275 prior-round mention after correct self-label mints
     ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [{"path": "src/t.md"}], "target_files": ["u.json"]})  # json w/o paths
     ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [{"path": "src/t.md", "sha": ""}], "target_files": ["u.md"]})  # n-1951 empty sha refused
     ok += expect_fail(mint, "T-FILL", {"objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "lead_inbox": "plans/hq/inbox_ravi"})  # n-1951 path lead_inbox refused
