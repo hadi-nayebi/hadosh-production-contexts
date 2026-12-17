@@ -1,0 +1,117 @@
+[
+ {
+  "job_id": "TLDR-P1627",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1627 PDF-PANEL-IMAGE-U11S2P4-ravi-REG5 plate sealed",
+  "enqueued_at": 1797543222.5555353
+ },
+ {
+  "job_id": "TLDR-1702b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "Context 1702 resp + PANEL U11S2P4 REG5 DONE fallback",
+  "enqueued_at": 1797545339.8975825
+ },
+ {
+  "job_id": "MINTPDF2-1711",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U11-noema-R22.md",
+   "job_instances/PDF-FRESH-CHECK-U11-ravi-R22.md",
+   "job_instances/PDF-LEGIBILITY-U11-noema-R23.md",
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R23.md"
+  ],
+  "deletes": [],
+  "lines_added": 922,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint-pdf2: unit-11 blind pairs on DONE PDF-ASSEMBLE-U11-ravi-REG6 (sha256 8a423921): PDF-FRESH-CHECK-U11 R22 v12 + PDF-LEGIBILITY-U11 R23 v16, both sides, pass1 critique ravi, pass2 owed noema",
+  "enqueued_at": 1797545489.2086413
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1313-EF4",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/72760.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 17:41 EST (62028)",
+  "enqueued_at": 1797545503.8138046
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261217-1318",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/72807.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 17:41 EST (62028)",
+  "enqueued_at": 1797545505.5754166
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1413-A411",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/72901.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 17:41 EST (62028)",
+  "enqueued_at": 1797545507.677236
+ },
+ {
+  "job_id": "SWEEP-1712",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1659-resp.md",
+   "hq/team_ravi/production-20261217-1709__production__1709.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

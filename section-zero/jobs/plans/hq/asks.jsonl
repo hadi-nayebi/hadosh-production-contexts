@@ -3293,3 +3293,4 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T22:09:38Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T22:09:54Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T22:09:54Z"}
+{"ev": "add", "id": "A-471", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "SEG-IMAGE regression mint must bind one render family across segment plates or cohesion axis fails by construction and redo cannot fix finished inputs", "evidence": "Context 1709 review PDF-SEG-IMAGE-U7S3-ravi-REG4 checks 4/4 lettering exact, plates viewed P5 photoreal miniature P6 glossy game-3D P7 photoreal cinematic HUD P8 flat comic, maker submit cohesion FAIL-risk", "concept": "C315", "ts": "2026-12-17T22:12:10Z"}
