@@ -1,0 +1,4 @@
+session_id: learning-0857-agent-71a9d3
+RUN memory search; worker blocked pace guard
+DECIDE blocked: pairs queued local, batch land on budget return
+RUN team_post.py --from Learning --kind end-of-run --re 20261217-0857 exit 0
