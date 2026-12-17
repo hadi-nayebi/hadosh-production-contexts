@@ -1,0 +1,10 @@
+session_id: exec2307-ce791a8f1680
+RUN sync.py exit 0 head 525d164260369bd8fd1270728d2e876ef3d0b6b0 fetch 50 sparse_skip 8787 syncset 5/5 present
+RUN read OPS-LANE-WAKEUP v14 + OPS-LANE-RESPOND v14 + lanes.noema.yaml (Execute=builder) exit 0
+RUN read previous 20261216-2305 WAKEUP + 20261216-2303 WAKEUP/resp exit 0
+DECIDE scheduled body v10/v9 superseded by fresh v14/v14; report plans/hq/lane_wakeup/Execute/20261216-2307.md
+RUN lane_wake.py --lane Execute --worker Execute-2307 --side noema --claim exit 4 NONE claimable CLAIM REFUSED ASSET-ADOPT-U9T-noema-R9 Reviews-2308 0m
+SKIP ASSET-ADOPT-U5T-noema-R4 + ASSET-PLAN-U1-noema-R16-R own-side SUBMITTED cross-review only (picker)
+RUN census side:noema CLAIMABLE 2 SUBMITTED 3 BLOCKED 2 HELD 17; ASSET-ADOPT-U9T-noema-R9 CLAIMABLE claimed_by empty exit 0
+DECIDE picked none; no hand-claim, no mint, no side:ravi/side-less pick
+DECIDE claim holder changed Reviews-2248 -> Reviews-2308 0m: concurrent Reviews claim, agent verifies seal-or-release
