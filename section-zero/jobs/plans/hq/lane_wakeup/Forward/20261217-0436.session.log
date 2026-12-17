@@ -1,0 +1,9 @@
+session_id: fwd0436-b6fbd40022454bf2a95656a36b453427
+RUN fetch head/tree via gh_push.call API exit 0 head ed87066ce7fd372eb21713cc9d102c3856eddf8a blobs 36749 truncated false
+RUN targeted fetch 7 files (OPS-LANE-WAKEUP v15, OPS-LANE-RESPOND v15, OPS-LANE-TLDR v12, lanes.noema.yaml, 0418, 0413, 0406-resp) exit 0
+RUN tree-name resp-debt recompute exit 0 unclosed lane_wakeup 0413,0418,TEST-R2 lane_tldr 3 xreview
+RUN pace check exit 0 189/hour
+DECIDE picked none MINIMAL: execution-risk check blocks synced lane_wake.py/jobs.py; claim nothing blind; resp missing >1 wake named
+BLOCKED picker execution (synced code), claimable state unverified
+SKIP minting (lane never mints), side:ravi, team/HQ/inbox/dashboard, voice note, self-review
+UNCLEAR whether TEST-OPS-LANE-WAKEUP-noema-R2 is owed a resp
