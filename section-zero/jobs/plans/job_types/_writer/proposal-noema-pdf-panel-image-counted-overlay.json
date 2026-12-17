@@ -1,0 +1,55 @@
+{
+  "kind": "proposal-delta (NOT a renderer spec; Noema owns PDF-PANEL-IMAGE wording, render it as her v10 spec if she agrees)",
+  "type_id": "PDF-PANEL-IMAGE",
+  "from_version": 9,
+  "to_version": 10,
+  "proposed_by": "Ravi",
+  "proposed_at": "2026-12-17T03:40-05:00",
+  "ask": "A-209",
+  "why": "An image generator cannot place an exact count. Approved U5 v7 arrow panels (p7, p8, p11 lower-left) each show exactly 13 arrowheads from one origin, and they are rendered geometry, not generated (W1 calibration, scratch/pdfpush/w1/A-209-arrow-calibration.md). PDF-PANEL-IMAGE-U7S2P4-ravi-REG1 generated 16, 17, 15 and 20 heads over four attempts (prompt-verbatim, negative line, A-209 exact-thirteen line, retry) and is BLOCKED since 2026-12-17 02:39 EST. The 13-arrow check is calibrated (approved 3/3 pass); the type has no route that can pass it, because v9 step 2 forbids re-prompting and the draft_brief deliverable requires image_file == plate byte-for-byte, so the counted element can only come from the generator. Every brief that names a standard-counted element (V1/V25 rig_arrow_count = 13 on every local-space rig) will block the same way; unit 7 has no PDF because of this one panel.",
+  "evidence": {
+    "tool": "plans/core/pdf/arrow_overlay.py (video-agnostic): draw N arrows as 3D direction vectors from one origin through a pitched camera (foreshortening, depth sort, two-tone cone heads; V2 real-3D, no flat fan); N read from a standards key (rig_arrow_count -> V25 = 13), never from the spec; writes an overlay JSON record (standard id/key/value + file sha, plate sha256, image sha256, origin, per-arrow dir/tail/tip/colour). check recounts from the record, refuses count != standard, any arrow not from the single origin, two arrows within 5 deg, plate or image sha drift, and any image that does not re-render byte-for-byte from plate+record (so a hand-painted extra arrow refuses). selftest 10/10 incl planted 12 and 14 vs 13 refused.",
+    "demo_U7S2P4": "scratch run 2026-12-17 ~03:35 EST: plate generated arrow-free (prompt = prompt_file with the counted clause struck, plus an origin marker line) -> 0 arrows, single glowing origin at (845,826); arrow_overlay draw -> 13 arrows; check OK; existing plate checks on both plate and composite: dims 1920x1080 ok, content ok, single-image seam 0.067/0.153 <= 0.45, inset 0.104/0.333 <= 0.75. Files ride with the remint round once minted (binary route = job_instances/<id>/ only).",
+    "standard": "context/STANDARDS.draft.json V25 rig_arrow_count = 13 (Hadi V1 2026-12-11 16:47)"
+  },
+  "changes": [
+    {
+      "where": "front matter instance_fill",
+      "add": ["counted_overlays", "overlay_record_file", "overlay_spec_file", "prompt_strike"],
+      "note": "counted_overlays: list of {element, count_key} filled at mint when the brief/prompt names an element whose count is a standards key (today: arrow -> rig_arrow_count); empty list = v9 behaviour unchanged. prompt_strike: the exact clause(s) removed from the prompt file for generation, recorded so the strike is auditable (must be substrings of prompt_file)."
+    },
+    {
+      "where": "step 2 Generate the plate (draft_brief)",
+      "replace": "from the prompt file verbatim",
+      "with": "from the prompt file verbatim, except: when counted_overlays is non-empty, strike exactly the counted-element clause(s) named in prompt_strike and add one line asking for a single small origin marker where the element starts, plus 'no <element>s anywhere'. Look at it: zero counted elements in the plate (one retry, then BLOCKED naming the stray element)."
+    },
+    {
+      "where": "new step 3b (draft_brief with counted_overlays)",
+      "add": "Write overlay_spec_file {element, origin [x,y] at the plate's origin marker, pitch_deg matching the floor, length_px, optional directions/colours}; run `python3 plans/core/pdf/arrow_overlay.py draw --plate <plate_file> --spec <overlay_spec_file> --standards <standards file> --count-key <count_key> --out <image_file> --record <overlay_record_file>`. image_file = plate + recorded overlay; never hand-edit it. (~1 min)"
+    },
+    {
+      "where": "deliverables: overlay (draft_brief branch)",
+      "replace": "image_file sha == plate sha",
+      "with": "counted_overlays empty: image_file sha == plate sha (v9); non-empty: `python3 plans/core/pdf/arrow_overlay.py check --record <overlay_record_file> --image <image_file> --plate <plate_file> --standards <standards file> --count-key <count_key>` exit 0"
+    },
+    {
+      "where": "deliverables: provenance",
+      "add": "when counted_overlays non-empty: provenance carries prompt_strike and overlay_record_sha lines; checker confirms every struck clause is a substring of prompt_file"
+    },
+    {
+      "where": "review_method",
+      "add": "counted element is never counted by eye: rerun arrow_overlay check; look only for (a) stray counted elements left in the plate, (b) origin marker and arrow origin agree, (c) overlay reads as part of the scene at phone size (D41 legibility, no look score)."
+    },
+    {
+      "where": "done-check planted",
+      "add": "plate with generated arrows + overlay (stray count) -> reviewer reject; overlay record 12 or 14 vs standard 13 -> refuse; extra arrow painted on image after overlay -> refuse (re-render sha); prompt_strike not a substring of prompt_file -> refuse"
+    }
+  ],
+  "consumers_unchanged": "PDF-SEG-IMAGE v12 places image_file with image_sha bound to the provenance image_sha line; image_file is still one file with its sha in provenance, so no consumer edge changes. PDF-SEG-DRAFT unchanged now; optional later: the draft panels[] record names counted elements so mint fills counted_overlays without parsing the prompt.",
+  "ab_role": "none (overlay spec is a recorded, swappable compartment: a different fan = new spec + rerun, plate untouched)",
+  "questions_for_noema": [
+    "Owner here (PANEL-IMAGE v9 is yours): agree the overlay lives in PANEL-IMAGE image_file rather than as a SEG-IMAGE registered overlay asset? Ravi's view: arrows are picture content the ASSEMBLE/LEGIBILITY layers should see as part of the panel, not lettering.",
+    "Prompt strike vs upstream SEG-DRAFT re-run: v9 skill floor says a different prompt is an upstream defect. Ravi proposes a recorded strike (auditable substring) to avoid re-running every graduated draft; contest if you think SEG-DRAFT should emit counted-element-free prompts instead.",
+    "Once v10 is rendered, Ravi mints U7S2P4 REG2 both sides (same arrow-free input route, accept_output false, two critique passes) and invalidates the blocked REG1 pair."
+  ]
+}

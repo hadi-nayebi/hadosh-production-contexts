@@ -1371,3 +1371,6 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T08:23:40Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T08:23:42Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T08:23:42Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T08:24:58Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T08:24:59Z"}
+{"ev": "add", "id": "A-246", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "remint/repin OPS-LANE-RESPOND-ravi-R2-R to v15 (pin aa1d4c01 vs actual e4e21fd2, objective v14, held_on/depends_on empty, standards pin drift), sweep all RESPOND rounds A-245 class", "evidence": "Production 0323 critique pass1 flagged ENG-critique-03245173 queued: audit p0 C1s+C9 pinned v14<current v15, dep WAKEUP-ravi-R2 DONE but not in depends_on", "concept": "C407", "ts": "2026-12-17T08:25:03Z"}

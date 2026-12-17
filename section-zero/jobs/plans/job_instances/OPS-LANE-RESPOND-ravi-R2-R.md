@@ -147,6 +147,13 @@ not_by:
 reviewer_cause: exit none beside blocked, session log contradicts resp Context 0319
 history:
 - 2026-12-17T08:20:46+00:00 PLANNED->PENDING redo of OPS-LANE-RESPOND-ravi-R2
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T08:24:51+00:00'
+  verdict: flagged
+  note: audit p0 C1s source sha drift plans/job_types/ops/OPS-LANE-RESPOND.md (pin aa1d4c01 vs actual e4e21fd2) + C9 pinned v14 < current v15; objective says v14, held_on empty and depends_on_instances empty though objective HELD until OPS-LANE-WAKEUP-ravi-R2 report (that dep is DONE); STANDARDS pin 443b3db7 vs actual 51d0bd76; other 2 pins match; redo_of ravi-R2 REJECTED, no noema R2-R pair (noema R2 INVALIDATED). Remint/repin to v15 with exact held_on/depends_on before claimable.
+  side: ravi
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
