@@ -1,0 +1,10 @@
+session_id: fwd1918-7cdff62574cf43c3
+RUN sync diff-first targeted fetch 44<50 fetch_gate exit 0 head ec822fe655f0; OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Forward builder max_claimed 1; sync set verified present; 1906-resp closed at head
+RUN lane_wake.py --lane Forward --worker Forward-1918 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-u4p2-P3-noema-R1 kill 00:41:58Z; ASSET-ADOPT-U7T-noema-R6 refused claimed Execute-1917
+RUN claim commit 66764557c518 landed before generation work
+RUN ref sha256 63da2035 matches composition_ref_sha256; viewed ref (balloon, [6, 2, 3] card, SPEED label, grid/boats/tray)
+RUN media.image_gen image-to-image plate 1920x1080 exit ok seed 7cdff625; viewed plate: one scene, no text, no split/inset/blob, composition kept
+DECIDE overlay balloon+card cream component hole-filled feathered, SPEED ink strokes only; first pass clipped SPEED arrow, widened region 0.475->0.49, reran mask_px 216805
+RUN provenance + submit note written; deliverable checks 5/5 exit 0 (comp 0.798, halo 0.0656, seam 0.344, inset 0.465, shas full-match, note PASS)
+RUN jobs.py seal PDF-PANEL-IMAGE-u4p2-P3-noema-R1 exit 0 SUBMITTED own 3.8
+SKIP minting, side:ravi, reviewer copies, team/HQ posts, voice note (agent layer)

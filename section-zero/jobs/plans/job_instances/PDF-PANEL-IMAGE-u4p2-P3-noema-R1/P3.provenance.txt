@@ -1,0 +1,12 @@
+prompt: Recreate the first image as ONE single generated illustration with exactly the same composition, camera angle, framing and object positions, but with ALL lettering removed. Keep: warm blurred workshop background with tall paned windows and soft daylight; a horizontal dark-green wireframe grid plane floating across the upper-middle of the frame, receding to the right with a small arrowhead at its right end; a small wooden toy boat with tiny cabin blocks sitting on the grid at upper left; a cream houseboat with a green roof and four round blue portholes sitting under the grid at center; thin green axis lines forming an L bracket under the grid near center-left; in the foreground a warm wooden desk with a large mint-green rectangular tray with rounded corners and a pale cream surface filling the lower half, a thin dark-green vertical line rising from the tray surface near center; a closed brown book on the desk at left and a small cream card partly visible at the far left edge. Remove completely: the speech balloon at the top, the cream readout card at upper left, and the small handwritten label beside the vertical line — leave those zones calm and empty, showing plain background, plain grid or plain desk. No text, no letters, no numbers anywhere in the image. One shared warm light, real soft contact shadows, nothing pasted on, no collage, no split panels, no inset strips. Hand-painted comic illustration style matching the reference, clean shapes, warm workshop palette. Wide 16:9 panel.
+model: Muse media.image_gen (image-to-image from composition_ref)
+seed_or_id: media-generation-recreate-the-first-image-as-on-0-7cdff625-74cf-43c3-a7f9-095552d711e5
+plan_row: PDF-PANEL-IMAGE-u4p2-P3-noema-R1
+cite: Hadi D40/D41/D42 2026-12-16; PDF-PANEL-IMAGE@v9; skill PDF-PANEL-IMAGE@47434c0c59c6
+ref_kind: approved_panel
+composition_ref: plans/context/units/panel-refs/u4p2-P3-ref.png
+composition_ref_sha: 63da20357a2614bdc469f143990b3d71e0135bfd3d129303398bf62062f5cdf6
+plate_sha: e651c1c934317b10e5c5981fdee23e09bb7205897918b352a2ef52e9f3c0ec62
+image_sha: 22e195a26360ed84a45a804813eba98fae338b6b9ae0f1554def6f89444c2d9d
+style_category: WORKSHOP
+overlay: balloon, [6, 2, 3] card and SPEED label composited from approved reference pixels (cream/ink component mask, hole-filled, feathered); mask P3-mask.png
