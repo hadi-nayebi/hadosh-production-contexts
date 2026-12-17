@@ -1,0 +1,10 @@
+session_id: reviews-2028-worker-c662bfe3-dedb-4b23-babf-ec0db1e779eb
+RUN sync diff-first fetch 21+3 head e4d57d6b8a67cfd061e01c0305b2c61e59f901c9 exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 lanes.noema.yaml Reviews=reviewer
+RUN read previous 20261216-2018 TLDR + -resp present
+RUN SZ_HEAD_SHA=e4d57d6b lane_wake.py --lane Reviews --worker Reviews-2028 --side noema --claim exit 0 REVIEW u5p6-P3-ravi-R2
+RUN file scan 0 CLAIMABLE 5 IN_REVIEW ravi 2 SUBMITTED ravi 1 SUBMITTED noema
+RUN deliverable checks verbatim image/comp/overlay/provenance/hq_note all exit 0 seam0.438 comp0.770 halo0.0407
+RUN sha256sum ref/plate/final match provenance sample 5/5
+DECIDE recommend agent cross-review yes, worker never stamps
+SKIP own-side SUBMITTED U12-noema-R4, no minting, no side:ravi claim
