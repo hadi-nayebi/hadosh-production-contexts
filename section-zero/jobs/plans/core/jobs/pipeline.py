@@ -120,11 +120,18 @@ def collect(plans=PLANS):
     try:
         for e in json.load(open(os.path.join(plans, "job_types", "_plan_jobs", "mint_queue.json")))["queue"]:
             fill = (e or {}).get("fill") or {}
-            if not e.get("type") or (fill.get("run_kind") or "test") != "test": continue
+            if not e.get("type"): continue
             # objquest83: a fill already minted at head is open depth, not
             # queued depth too -- counting both double-counts one job
             # [stale-fill-double-count] (live: 4 PDF-APPLY fills).
             if fill.get("instance_id") in minted_ids: continue
+            # objquest87: production reservoir fills net no test depth, but
+            # the pickup funnel must count them -- queued test-only hid
+            # 40/98 reservoir fills from Hadi's stage line
+            # [funnel-queued-test-only]. Special key: queued(t) never
+            # matches it, so mint-ahead depth is unchanged.
+            if (fill.get("run_kind") or "test") != "test":
+                queue[("__reservoir_production__", "pool")] += 1; continue
             side = side_of(fill)
             id_side = side_of({"instance_id": fill.get("instance_id", "")})
             if side in ("ravi", "noema") and id_side in (None, side):
@@ -262,10 +269,12 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
     # up and what stage we are at; board counted states scattered, no
     # funnel. One line: queued reservoir -> claimable -> picked
     # (CLAIMED+RUNNING) -> awaiting cross-review -> done, plus stars.
-    _queued = sum((queue or {}).values()) if hasattr(queue, "values") else 0
+    _q = queue or {}
+    _prod_q = _q.get(("__reservoir_production__", "pool"), 0) if hasattr(_q, "get") else 0
+    _queued = sum(_q.values()) if hasattr(_q, "values") else 0
     _picked = states.get("CLAIMED", 0) + states.get("RUNNING", 0)
     _stars = sum(len((ledger.get(t) or {}).get("stars") or []) for t in catalog)
-    out.append(f"PICKUP FUNNEL: queued {_queued} -> claimable {len(claimable)} -> "
+    out.append(f"PICKUP FUNNEL: queued {_queued} (test {_queued - _prod_q} + production {_prod_q}) -> claimable {len(claimable)} -> "
                f"picked {_picked} -> awaiting-review {len(submitted)} -> "
                f"done {states.get('DONE', 0)} | held {states.get('HELD', 0)} | "
                f"stars {_stars}/{5 * len(catalog)}")
@@ -737,7 +746,7 @@ def main(argv):
                 {"type": "FC", "fill": {"instance_id": "FC-U9-ravi-PROD", "side": "ravi", "run_kind": "production"}},
             ]}, open(os.path.join(td, "job_types", "_plan_jobs", "mint_queue.json"), "w"))
             _, _, cat2, drafts2, _q2, holds2 = collect(plans=td)
-            assert dict(_q2) == {("FC", "ravi"): 2}, _q2
+            assert dict(_q2) == {("FC", "ravi"): 2, ("__reservoir_production__", "pool"): 1}, _q2  # objquest87 production counted for funnel, nets no test depth
             assert set(holds2) == {"REAL-TYPE"}, holds2  # collect reads active holds
             assert list(cat2) == ["OPS-LANE-WAKEUP", "REAL-TYPE"], cat2  # template placeholder is not a type; renamed type counted once on its legacy review (A-112)
             # 16-18 denominator: unlisted+unreviewed draft excluded + named
@@ -1096,9 +1105,13 @@ def main(argv):
                for n, lc in enumerate(["CLAIMABLE", "CLAIMED", "RUNNING", "IN_REVIEW", "DONE", "HELD"])]
         _sf = render(_if, {"FC": {"stars": [1, 2]}}, {"FC": {"group": "pdf"}},
                      now="2026-12-17T07:33:00Z", queue={("FC", "noema"): 3})
-        assert "PICKUP FUNNEL: queued 3 -> claimable 1 -> picked 2 -> awaiting-review 1 -> done 1 | held 1 | stars 2/5" in _sf, _sf  # 56 funnel exact
-        assert "PICKUP FUNNEL: queued 0" in render([], {}, {}, now="2026-12-17T07:33:00Z"), "empty"  # 57 empty never crashes
-        print("pipeline selftest 57/57 PASS"); return 0
+        assert "PICKUP FUNNEL: queued 3 (test 3 + production 0) -> claimable 1 -> picked 2 -> awaiting-review 1 -> done 1 | held 1 | stars 2/5" in _sf, _sf  # 56 funnel exact
+        assert "PICKUP FUNNEL: queued 0 (test 0 + production 0)" in render([], {}, {}, now="2026-12-17T07:33:00Z"), "empty"  # 57 empty never crashes
+        _sp = render(_if, {"FC": {"stars": [1, 2]}}, {"FC": {"group": "pdf"}},
+                     now="2026-12-17T07:33:00Z",
+                     queue={("FC", "noema"): 3, ("__reservoir_production__", "pool"): 40})
+        assert "PICKUP FUNNEL: queued 43 (test 3 + production 40)" in _sp, _sp  # 58 production reservoir visible in funnel
+        print("pipeline selftest 58/58 PASS"); return 0
     _inst, _ledger, _catalog, _drafts, _queue, _holds = collect()
     _fresh, _why = ledger_freshness(PLANS, _inst)
     if not _fresh:
