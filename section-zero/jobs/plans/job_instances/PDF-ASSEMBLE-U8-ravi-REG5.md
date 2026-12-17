@@ -238,11 +238,38 @@ history:
 - 2026-12-17T08:33:19+00:00 CLAIMABLE->CLAIMED by Production-0332
 - 2026-12-17T08:35:01+00:00 CLAIMED->RUNNING
 - 2026-12-17T08:35:01+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt
+- '2026-12-17T09:06:48+00:00 SUBMITTED->SUBMITTED review reassigned noema-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-17T08:35:01+00:00, age 32m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 kill_at: '2026-12-17T08:53:19+00:00'
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt
+reassigned_from: noema-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T08:35:01+00:00, age 32m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T09:06:48+00:00'
+reassign_check_evidence:
+- check pdf exit 1
+- "/home/hatch/workspace/forward-20261217-0404/repo/section-zero/jobs/plans/core/jobs/pdf_checks.py\", line 130, in pdf_pages\n    data = open(path, \"rb\").read()\n           ^^^^^^^^^^^^^^^^\nFileNotFoundError:\
+  \ [Errno 2] No such file or directory: 'plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf'"
+- check sha_record exit 3
+- REFUSED missing plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt
+- check segment_coverage exit 2
+- 'grep: plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt: No such file or directory'
+- check scene_lines exit 1
+- "/home/hatch/workspace/forward-20261217-0404/repo/section-zero/jobs/plans/core/jobs/pdf_checks.py\", line 130, in pdf_pages\n    data = open(path, \"rb\").read()\n           ^^^^^^^^^^^^^^^^\nFileNotFoundError:\
+  \ [Errno 2] No such file or directory: 'plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf'"
+- check panel_map exit 1
+- 'pdf unreadable: plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf: [Errno 2] No such file or directory: ''plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf'''
+- check hq_note exit 1
+- 'FINDING note plans/hq/inbox_ravi/PDF-ASSEMBLE-U8-ravi-REG5-submit.md missing or empty
+
+  note: 1 finding(s)'
+- check score_source exit 1
+- 'grep: plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt: No such file or directory'
+- check caption_font exit 1
+- '[] emb-sub True'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
