@@ -1,0 +1,88 @@
+[
+ {
+  "job_id": "TLDR-1915b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "job_types/_plan_jobs/mint_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 104,
+  "lines_removed": 118,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1915 enqueue ASSET-ADOPT R7 fills, close A-32/A-33/A-34/A-35",
+  "enqueued_at": 1797466700.7652514
+ },
+ {
+  "job_id": "TLDR-B1916",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-1916.md",
+   "hq/lane_tldr/TestB/20261216-1916.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB-1916-picked-none",
+  "enqueued_at": 1797466729.490631
+ },
+ {
+  "job_id": "DEV-1905a",
+  "author": "ravi",
+  "files": [
+   "job_types/_skills/PDF-RAISE10.skill.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C412 judge skill defines good: PDF-RAISE10 skill from approved U1-U5 anchors",
+  "enqueued_at": 1797466745.6736486
+ },
+ {
+  "job_id": "MANIFESTO-1917",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER_HISTORY.jsonl",
+   "hq/asks.jsonl",
+   "jobs/ctx/MANIFESTO-1917.md",
+   "manifesto/20261216-19.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 19:00: 7/101 graduated 39/505 stars, ASSET-PLAN explainer, LEGIBILITY mint ask A-38",
+  "enqueued_at": 1797466746.750878
+ },
+ {
+  "job_id": "SWEEP-1919",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1916__context__1916.md",
+   "hq/team_ravi/testb-20261216-1916__testb__1916.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
