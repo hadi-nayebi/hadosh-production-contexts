@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R4
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R4 OPS-LANE-WAKEUP v15 (accept_output false; W3 reservoir remint at v15 — v14 R1/R2 ran before the v15 bump, so both sides need v15 rounds): next real wake of Context runs as this
   test instance; report judged against git. Ready when the Context wakeup cron fires.'
@@ -157,6 +157,7 @@ history:
 - 2026-12-17T10:05:31+00:00 CLAIMED->RUNNING
 - 2026-12-17T10:05:31+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md
 - 2026-12-17T10:07:50+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-17T10:49:41+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T10:24:09+00:00'
 seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md
 side_review:
@@ -168,6 +169,14 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-17T10:07:50+00:00'
+reviewed_at: '2026-12-17T10:49:41+00:00'
+review_wait_minutes: 44.2
+review:
+  by: noema-queueR398
+  verdict: 'yes'
+  evidence: 'cross-review noema-queueR398: deliverable checks rerun verbatim 2/2 exit 0 on fresh-head bytes; report picked/checks/stamps coherent, side_review yes Context-agent, critique pass1 ravi clean
+    + pass2 noema clean, accept_output false'
+  at: '2026-12-17T10:49:41+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions
