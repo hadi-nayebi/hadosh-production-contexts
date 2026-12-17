@@ -719,6 +719,32 @@ def audit(iid, fm, cache, tv):
         elif _default in _roles and _default not in _allowed:
             f.append(("C25", f"default_lane {_default} is not in side_chats {_allowed} (default lane cannot claim its own round)",
                       "add the default role to side_chats or restamp default_lane, both copies"))
+    # C26 standards_groups name whole groups (queueR414): TEMPLATE injects
+    # whole standard GROUPS (transcript|audio|visual|structure) at claim and
+    # the job stops if a group is missing; never per-job standards. Audit
+    # never read the field, so an open test round with standards_groups
+    # missing, a bare string, a typo'd group (visaul), a per-standard id
+    # (V44) in place of a group, or a duplicated group audited [] clean on
+    # pristine code, all five shapes planted [c26-standards-groups-blind].
+    # A typo/per-standard entry injects nothing, so the round runs without
+    # the standards it claims to test against -- a star earned against the
+    # wrong bar. Explicit [] is the TEMPLATE default (ops rounds carry no
+    # groups) and stays clean. Sampled live PDF instances carry
+    # [transcript, visual, structure]. Production exempt like C14/C16-C25.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        _groups = {"transcript", "audio", "visual", "structure"}
+        _sg_raw = fm.get("standards_groups")
+        if not isinstance(_sg_raw, list):
+            f.append(("C26", f"standards_groups {_sg_raw!r} is missing/not a list of whole groups",
+                      "stamp standards_groups to whole groups transcript|audio|visual|structure (or []), both copies"))
+        else:
+            _sg = [str(x).strip().lower() for x in _sg_raw]
+            if any(x not in _groups for x in _sg):
+                f.append(("C26", f"standards_groups {_sg_raw!r} names a non-group (whole groups only, never per-standard)",
+                          "restamp standards_groups to whole groups transcript|audio|visual|structure, both copies"))
+            elif len(set(_sg)) != len(_sg):
+                f.append(("C26", f"standards_groups {_sg_raw!r} duplicates a group",
+                          "dedupe standards_groups, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1175,6 +1201,27 @@ def selftest():
         _c25({"default_lane": "reviewer", "side_chats": ["reviewer", "wizard"]}))
     chk("C25 production missing role contract clean",
         not _c25({"run_kind": "production"}))
+    # C26 plants: standards_groups name whole groups only (queueR414)
+    def _c26(mut):
+        return any(c == "C26" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"], **mut),
+                   {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C26 whole groups clean",
+        not _c26({"standards_groups": ["transcript", "visual", "structure"]}))
+    chk("C26 explicit empty groups clean", not _c26({"standards_groups": []}))
+    chk("C26 missing standards_groups flagged", _c26({}))
+    chk("C26 typo group flagged",
+        _c26({"standards_groups": ["transcript", "visaul"]}))
+    chk("C26 bare string flagged", _c26({"standards_groups": "visual"}))
+    chk("C26 per-standard id flagged", _c26({"standards_groups": ["V44"]}))
+    chk("C26 duplicate group flagged",
+        _c26({"standards_groups": ["visual", "visual"]}))
+    chk("C26 production missing groups clean",
+        not _c26({"run_kind": "production"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
