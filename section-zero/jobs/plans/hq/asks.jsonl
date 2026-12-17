@@ -2739,3 +2739,5 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T17:34:31Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T17:34:31Z"}
 {"ev": "add", "id": "A-372", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "Ledger/instances/pipeline disagree 37/41/38: regen ledger from instances or name 4 instance-only stars and why pipeline says 38", "evidence": "compute 12:31 git 69516db60 ledger_check disagree True ledger37 instances41 pipeline38 generated 17:03Z ref 6780b4a126", "concept": "C237", "ts": "2026-12-17T17:34:38Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T17:35:18Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T17:35:18Z"}
