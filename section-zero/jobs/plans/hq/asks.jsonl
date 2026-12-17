@@ -633,3 +633,7 @@
 {"ev": "add", "id": "A-105", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "truth", "what": "gate reports against ownership lines; every miss carries root cause + landed structural fix", "evidence": "Hadi 21:46 r-1359, 22:08 r-1368; fresh git 14e4b48eb AGENTS prose only, no scan gate", "concept": "C423", "ts": "2026-12-17T03:38:43Z"}
 {"ev": "add", "id": "A-106", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "prove review-deadline reassignment fires on expiry and backlog age falls; measure Noema removal condition", "evidence": "Hadi 22:08 r-1368; review_deadline.py in fresh git 14e4b48eb; n-2358 U14 deadline breach, no reassignment proof sampled", "concept": "C424", "ts": "2026-12-17T03:38:43Z"}
 {"ev": "add", "id": "A-107", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "communication", "what": "finish WAKEUP cutover both sides: types, lane_wakeup dir, cron ids; then gates refuse TLDR", "evidence": "Hadi 22:19-22:22 r-1374/r-1377/r-1379; fresh git 14e4b48eb tree 835 TLDR paths, no lane_wakeup, TLDR-2231 commits", "concept": "C425", "ts": "2026-12-17T03:38:43Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T03:39:28Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T03:39:29Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T03:39:34Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T03:39:34Z"}

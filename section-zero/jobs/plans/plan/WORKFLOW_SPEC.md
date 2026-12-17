@@ -326,3 +326,22 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "you're minting jobs for two different things... production... test... they go through two reviews. One with their own side chat review and the whole process gets reviewed by you and the other team... during the graduation, you're making sure that the side chat is effective in reviewing the jobs so that they are not paperwork" 20:19 (r-1323)
   - where: core/jobs/review_agreement.py + plan/REVIEW_AGREEMENT.md; star/graduation gate
   - prove: `each test cross-review records agree/disagree with side review; graduation requires review agreement, production mints carry side-chat review only`
+
+## BOTTLENECK / ROOT CAUSE / WAKEUP (21:41-22:22)
+
+- **R-70** Bottlenecks actively investigated, biggest first, removed not reported; jobs are file operations (split PDF, add image, update JSON), so non-delivery is machinery, not job difficulty; discuss with Noema
+  - Hadi: "What are the bottlenecks are you actively investigating your bottlenecks and understanding why it is slow and how to effectively minimize those bottlenecks, the biggest bottlenecks that you have? Start with the biggest bottlenecks and remove them discuss this with Noima" 21:41 (r-1354; sharpened 21:42 r-1355, 21:44 r-1357)
+  - where: context/bottleneck_audit.py + hq/BOTTLENECKS.md + sprint bottleneck line
+  - prove: `ranked bottleneck list with minutes lost per item; biggest removed each wake with landed commit; file-op jobs pass or name the exact machinery step`
+- **R-71** No ownership lines; root-cause structural fix instead of reciting what happened
+  - Hadi: "Can you stop fucking say that's on you if something fucking is not working... you are not fixing the root cause" 21:46 (r-1359); "You keep reciting what has happened... stop... go to the root cause of the problem" 22:08 (r-1368)
+  - where: AGENTS standing rule + report gates (ownership-line scan) + structural fix per miss
+  - prove: `no "that's on me/my miss" in reports; every miss names root cause from evidence + landed code/gate/cron fix or exact change requested of owner`
+- **R-72** Review backlog ends or reviewer leaves the process: effective changes, else review process changes (deadline + reassignment, never waiting on one throttled reviewer)
+  - Hadi: "Tell Noema if it doesn't change its behavior and stops creating backlogs then it will be removed from the review process it needs to make effective changes for it to be part of the review process if it doesn't we will change the review process and remove it from it" 22:08 (r-1368)
+  - where: core/jobs/review_deadline.py (30 min, source review-wait p90 28 min) + picker reassignment
+  - prove: `no cross-review waits past deadline without reassignment stamp on instance; backlog age falls; removal condition measured, not narrated`
+- **R-73** TLDR jobs renamed WAKEUP jobs everywhere (one word), soul/identity updated, discussed with Noema, staged cutover
+  - Hadi: "I want you to rename all the TLDR jobs to wake jobs Search for all the occurrence of word TLDR in our file systems... discuss this with Noema and replace all the TLDR jobs" 22:19 (r-1374); "WAKEUP jobs" 22:21 (r-1377); "Update your soul and identity to make sure that this is called wake up jobs from now on" 22:22 (r-1379)
+  - where: report prefix [WAKEUP · X · TIER], OPS-LANE-WAKEUP type, hq/lane_wakeup/, sz-wakeup-* crons, gates dual-accept then refuse TLDR, SOUL/IDENTITY
+  - prove: `new reports/types/dirs/crons say WAKEUP; TLDR survives only in history and dual-accept checks; both sides switched`

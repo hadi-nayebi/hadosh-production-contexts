@@ -1,0 +1,18 @@
+session_id: testb-worker-20261216-2238-f2b343c2
+22:38:05 step 1 RUN TZ=America/New_York date '+%Y%m%d-%H%M %H:%M:%S %Z'; python3 -c 'import uuid; print(uuid.uuid4())'
+22:38:05 step 1 EXIT 0 stamp 20261216-2238 session suffix f2b343c2
+22:38:05 DECIDE stamp 2238 from NY clock; previous 2234 TLDR+resp both present, resp-debt oldest 1552 carried as finding if lane_wake repeats it
+22:38:27 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+22:38:29 step 2 EXIT 0 fetch done
+22:38:34 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+22:38:34 step 3 EXIT 0 asks seen/open/lens captured to scratch/testb-2238-asks.txt
+22:38:39 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2238 --side ravi --claim
+22:39:02 step 4 EXIT 4 lane_wake output in scratch/testb-2238-lane_wake.txt
+22:39:08 step 5 RUN for i in PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 PDF-FRESH-CHECK-U9-ravi-R3 PDF-FRESH-CHECK-U12-ravi-R4 PDF-FRESH-CHECK-U14-ravi-R5; do echo -n "$i "; grep -m1 "^lifecycle:" plans/job_instances/$i.md; done
+22:39:08 step 5 EXIT 0 lifecycles read from instance fm
+22:39:20 DECIDE picked none exit4 repeats A-37/A-70, no new ask, reprint A-37 MINT; lens growth
+22:39:32 step 6 RUN grep -E '^(picked|stamps|checks|commit|session|worker_session):' plans/hq/lane_tldr/TestB/20261216-2238.md; git status --porcelain -- plans/hq/asks.jsonl
+22:39:32 step 6 EXIT 128 TLDR bound lines present; asks.jsonl status checked
+22:39:45 DECIDE step6 git status exit128 because polish is not a git repo; bound lines verified by grep exit0 part, asks ledger left to sprint commit per ASK CONTRACT, TLDR+log only in jobcommit
+22:39:56 step 7 RUN python3 plans/context/jobcommit.py TLDR-B2238 "TestB 2238 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-2238.md plans/hq/lane_tldr/TestB/20261216-2238.session.log --author ravi
+22:39:56 step 7 EXIT 0 queued TLDR-B2238
