@@ -171,6 +171,12 @@ critique:
   verdict: clean
   note: 'pass1 ravi approve2: pinned v15 blind REG6 unit-10.pdf sha256 67757ff5 (cover score withheld, PatrickHand only), type current, deps exact (ASSEMBLE-U10-ravi-REG6 DONE, LEGIBILITY-U10-ravi-R22, FRESH-CHECK-U10-ravi-R21 on same sha; prev-unit story order in words, no clean STAMP80-U9 exists), no template residue (U11/U12 tokens 0), audit clean x2; replaces batch-flawed R5 deleted DEL-1711'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next1730
+  at: '2026-12-17T22:20:13+00:00'
+  verdict: flagged
+  note: 'pass2 noema flagged honest: pair identical input_sha 2571d595, v15 blind REG6 unit-10.pdf sha256 67757ff5 PatrickHand, deps ASSEMBLE-U10-ravi-REG6 DONE + LEGIBILITY-U10-ravi-R22 CLAIMED + FRESH-CHECK-U10-ravi-R21 CLAIMED verified targeted, held_on exact incl prev unit-09 Hadi stamp missing; C13 both copies share canonical unit-10 STAMPS.md target (A-294 side-name vs canonical-owner call owed) not fake-clean; stays HELD no readiness flip'
+  side: noema
 held_count: 1
 history:
 - 2026-12-17T22:11:40+00:00 PLANNED->HELD minted

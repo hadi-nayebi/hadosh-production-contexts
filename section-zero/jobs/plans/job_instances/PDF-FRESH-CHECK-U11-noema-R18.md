@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U11-noema-R18
 type_version: 12
-lifecycle: KILLED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'PDF-FRESH-CHECK star-farm round R18, noema side, real owed work: independently score the current V44 unit-11 assembled PDF plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG4/unit-11.pdf (sha256
   4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f) against transcript and standards; no fresh_status exists for this sha; unit differs from the previous round. chain_makers = every maker_run/claimed_by
@@ -111,14 +111,14 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Reviews-1618
-claimed_at: '2026-12-17T21:32:02+00:00'
+claimed_by: ''
+claimed_at: ''
 maker_run: ''
 held_since: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 side: noema
 run_kind: test
 priority: 1
@@ -169,11 +169,10 @@ history:
 - 2026-12-17T19:16:17+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T21:32:02+00:00 CLAIMABLE->CLAIMED by Reviews-1618
 - 2026-12-17T22:18:02+00:00 CLAIMED->KILLED passed kill_at 2026-12-17T21:52:02+00:00 (20 min)
+- 2026-12-17T22:20:13+00:00 KILLED->CLAIMABLE reactivated broken pair (kill-scan fb7b8542 stale claim past kill_at, ravi copy DONE identical input, attempts 0->1, claim fields cleared, change: lanes claim oldest ready fresh claim, never merge partial)
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
-claimed_head: 7b48047d47e73cfcda5d96f884f39e685532eedf
-kill_at: '2026-12-17T21:52:02+00:00'
 killed_count: 1
 ---
 
