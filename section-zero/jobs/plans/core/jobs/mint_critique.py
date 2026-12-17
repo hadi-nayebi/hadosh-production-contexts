@@ -481,6 +481,31 @@ def audit(iid, fm, cache, tv):
             str(fm.get("accept_output")).strip().lower() in ("true", "yes", "1"):
         f.append(("C14", "test round carries accept_output true (test output must not enter production)",
                   "set accept_output false both copies; re-mint owed work as production after graduation"))
+    # C15 identity fields agree with the instance id (queueR402): audit never
+    # compared them, so a clone/remint carrying the other copy's instance_id or
+    # side audited clean (picker/star attribution reads side, pair logic reads
+    # the id token — disagreement is two identities on one round), and a
+    # missing/typo'd run_kind escaped critique entirely: critique_ok treats
+    # anything not exactly "test" as production-exempt and open_rounds swept
+    # only run_kind == "test", so the round was never even audited
+    # [c15-identity-blind]. Explicit production stays exempt; absent identity
+    # fields are not flagged here (mint stamps them, other gates own presence).
+    if lc in OPEN:
+        _rk = str(fm.get("run_kind") or "").strip()
+        if _rk not in ("test", "production"):
+            f.append(("C15", f"run_kind {_rk!r} is neither test nor production (critique gate reads non-test as exempt)",
+                      "stamp run_kind test or production, both copies"))
+        _iid_fm = str(fm.get("instance_id") or "").strip()
+        if _iid_fm and _iid_fm != iid:
+            f.append(("C15", f"instance_id {_iid_fm} != instance {iid} (cloned identity)",
+                      "restamp instance_id to this instance, both copies"))
+        _sm = re.search(r"-(ravi|noema)-", iid)
+        if _sm and side and side != _sm.group(1):
+            f.append(("C15", f"side {side} != id side token {_sm.group(1)}",
+                      "restamp side to the id token, both copies"))
+        if t and not iid.startswith(str(t) + "-"):
+            f.append(("C15", f"type_id {t} is not the id prefix of {iid}",
+                      "restamp type_id to the id prefix or remint under the true type"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -513,7 +538,9 @@ def open_rounds(types=None):
             fm = load(p)[0]
         except Exception:
             continue
-        if fm.get("type_id") in types and fm.get("lifecycle") in OPEN and fm.get("run_kind") == "test":
+        # explicit production is exempt; a missing/typo'd run_kind must enter
+        # the sweep so C15 flags it instead of escaping critique (queueR402)
+        if fm.get("type_id") in types and fm.get("lifecycle") in OPEN and fm.get("run_kind") != "production":
             out.append((os.path.basename(p)[:-3], fm))
     return out
 
@@ -722,6 +749,32 @@ def selftest():
     chk("C14 test accept_output false clean", not any(c == "C14" for c, *_ in a))
     a = audit("F-ravi-R1", dict(_a, run_kind="production", accept_output=True), {}, {"PDF-FRESH-CHECK": 12})
     chk("C14 production accept_output true clean", not any(c == "C14" for c, *_ in a))
+    # C15 plants: identity fields vs instance id (queueR402)
+    _i = {"type_id": "PDF-FRESH-CHECK", "lifecycle": "PENDING", "run_kind": "test", "side": "noema",
+          "instance_id": "PDF-FRESH-CHECK-U6-noema-R10", "type_version": 12, "objective": "x" * 50}
+    _ic = {"PDF-FRESH-CHECK-U6-ravi-R10": dict(_i, side="ravi", instance_id="PDF-FRESH-CHECK-U6-ravi-R10")}
+    def _c15(mut):
+        return any(c == "C15" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10", dict(_i, **mut), _ic, {"PDF-FRESH-CHECK": 12}))
+    chk("C15 consistent identity clean", not _c15({}))
+    chk("C15 side mismatch flagged", _c15({"side": "ravi"}))
+    chk("C15 cloned instance_id flagged", _c15({"instance_id": "PDF-FRESH-CHECK-U6-ravi-R10"}))
+    chk("C15 run_kind missing flagged", _c15({"run_kind": ""}))
+    chk("C15 run_kind typo flagged", _c15({"run_kind": "tset"}))
+    chk("C15 production identity clean", not _c15({"run_kind": "production"}))
+    # C15 sweep plant: bogus run_kind enters open_rounds, explicit production stays out
+    with tempfile.TemporaryDirectory() as _td:
+        for _nm, _rk in (("PDF-FRESH-CHECK-U6-noema-R10", "test"),
+                         ("PDF-FRESH-CHECK-U7-noema-R10", "tset"),
+                         ("PDF-FRESH-CHECK-U8-noema-R10", "production")):
+            open(os.path.join(_td, _nm + ".md"), "w").write(
+                f"---\ntype_id: PDF-FRESH-CHECK\nlifecycle: PENDING\nrun_kind: {_rk}\n---\nbody\n")
+        _old_inst = globals()["INST"]; globals()["INST"] = _td
+        try:
+            _swept = {i for i, _ in open_rounds(["PDF-FRESH-CHECK"])}
+        finally:
+            globals()["INST"] = _old_inst
+    chk("C15 sweep catches bogus run_kind, skips production",
+        _swept == {"PDF-FRESH-CHECK-U6-noema-R10", "PDF-FRESH-CHECK-U7-noema-R10"})
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
