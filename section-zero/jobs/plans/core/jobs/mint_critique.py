@@ -849,6 +849,21 @@ def audit(iid, fm, cache, tv):
                 "draft-for-review", "agreed"):
             f.append(("C31", f"status {fm.get('status')!r} is not draft-for-review|agreed (a retired type earns no star)",
                       "restamp status from the live type or retire the round, both copies"))
+    # C32 hadi_verdict names whose verdict closes the round (queueR420):
+    # TEMPLATE hadi_verdict is true for types whose verdict is Hadi's
+    # (stamps, A/B pick, final100; review commit needs Hadi-Ref trailer,
+    # committer a lead) and false otherwise -- but audit never read it,
+    # so an open test round with hadi_verdict missing, a string "true",
+    # or a number audited clean of any such check on pristine code, all
+    # three shapes planted [c32-hadi-verdict-blind]. A stamp round whose
+    # verdict owner is unbound can seal on a lane verdict Hadi never
+    # gave -- the 80->Hadi->99 gate bypassed by typo. Sampled live
+    # PDF-FRESH-CHECK/PDF-SEGMENT carry hadi_verdict false,
+    # PDF-STAMP80-U6-R4 carries true. Production exempt like C14/C16-C31.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        if not isinstance(fm.get("hadi_verdict"), bool):
+            f.append(("C32", f"hadi_verdict {fm.get('hadi_verdict')!r} is not true|false (whose verdict closes this round)",
+                      "stamp hadi_verdict from the type, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1432,6 +1447,28 @@ def selftest():
         _c31({"group": "pdf", "status": "retired"}))
     chk("C31 production missing group/status clean",
         not _c31({"run_kind": "production"}))
+    # C32 plants: hadi_verdict bool present (queueR420)
+    def _c32(mut):
+        return any(c == "C32" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        **mut),
+                   {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C32 hadi_verdict false clean", not _c32({"hadi_verdict": False}))
+    chk("C32 hadi_verdict true clean", not _c32({"hadi_verdict": True}))
+    chk("C32 missing hadi_verdict flagged", _c32({}))
+    chk("C32 string hadi_verdict flagged", _c32({"hadi_verdict": "true"}))
+    chk("C32 numeric hadi_verdict flagged", _c32({"hadi_verdict": 1}))
+    chk("C32 production missing hadi_verdict clean",
+        not _c32({"run_kind": "production"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
