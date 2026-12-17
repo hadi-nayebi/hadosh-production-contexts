@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "ENGFIX2-1550n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1972.lock",
+   "hq/inbox_ravi/r-1972.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1972 to Noema: ENGFIX2 fixes 1-6 evidence, her view + MINTCLEAN-1549 pass 2 asked",
+  "enqueued_at": 1797540603.0577357
+ },
+ {
+  "job_id": "LIAISON-1543",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/liaison-20261217-1550-2__liaison__1550.md",
+   "hq/team_ravi/liaison-20261217-1550__liaison__1550.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "liaison 1543: n-2608 brief, audit, A-442",
+  "enqueued_at": 1797540642.706621
+ },
+ {
+  "job_id": "SWEEP-1551",
+  "author": "ravi",
+  "files": [
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
