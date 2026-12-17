@@ -1,0 +1,104 @@
+[
+ {
+  "job_id": "TLDR-P2220",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Production/20261216-2220.md",
+   "hq/lane_tldr/Production/20261216-2220.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2220 picked none caught up",
+  "enqueued_at": 1797477758.3730316
+ },
+ {
+  "job_id": "TLDR-B2221",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2221.md",
+   "hq/lane_tldr/TestB/20261216-2221.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2221 picked none exit4",
+  "enqueued_at": 1797477758.91369
+ },
+ {
+  "job_id": "TLDR-2222",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2221-resp.md",
+   "hq/lane_tldr/TestB/20261216-2221-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2221 accept",
+  "enqueued_at": 1797477794.3648086
+ },
+ {
+  "job_id": "MAIN-2223w",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1379.lock",
+   "hq/inbox_ravi/r-1379.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 22:22 soul/identity wakeup",
+  "enqueued_at": 1797477799.5722928
+ },
+ {
+  "job_id": "SYNC-MERGE-2224",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2224",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1378.md",
+   "hq/team_ravi/testb-20261216-2221__testb__2221.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
