@@ -1,0 +1,9 @@
+session_id: learning-2207-e48d1c1f
+RUN sync.py diff-first head e48d1c1f88d8414372ab5b7102f72a7f17b2a976 fetch 41 fetch_gate exit 0 deferred 0 sync-set sha-ok
+DECIDE previous 2201 TLDR+resp and 2147 resp landed, pairing 28/28, claim attempted
+RUN lane_wake.py --lane Learning --worker Learning-2207 --side noema --claim SZ_HEAD_SHA=e48d1c1f exit 3 NONE claimable
+SKIP review-instead list is reviewer work, Learning=condenser
+RUN audit.py exit 0 instances 501 CLAIMABLE 0 CLAIMED 1 condenser 0 dup_keys 0 pairing census from head tree
+RUN mint_queue sha check exit 0 entries 4 builder/reviewer zero condenser sha-ok 0da02a59
+DECIDE twenty-ninth empty wake, mint closure 0/28, route mint-or-park to lead via actions, lane never mints
+DECIDE TLDR STANDARD queued TLDR-2207, deliverable check before commit
