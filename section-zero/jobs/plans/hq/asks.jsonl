@@ -137,3 +137,12 @@
 {"ev": "add", "id": "A-30", "job": "sz-ctx-lane-tldr", "kind": "WORKER", "resp": "truth", "what": "Fix unreadable instance PDF-PANEL-IMAGE-u4p2-P1-ravi-R1 front matter so picker can parse it", "evidence": "lane_wake WARN unreadable instance plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-R1.md while parsing a block mapping, repeated 6x at 1855", "ts": "2026-12-16T23:57:25Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-16T23:58:05Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-16T23:59:50Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-17T00:00:50Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T00:00:51Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "production", "ts": "2026-12-17T00:00:51Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T00:00:51Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T00:01:21Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T00:01:21Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T00:01:44Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T00:01:45Z"}
+{"ev": "close", "id": "A-5", "evidence": "ASSET-ADOPT-U6T-ravi-R5", "ts": "2026-12-17T00:02:08Z"}

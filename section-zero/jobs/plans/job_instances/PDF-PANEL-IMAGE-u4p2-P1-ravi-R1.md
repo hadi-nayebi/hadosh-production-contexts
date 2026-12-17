@@ -106,7 +106,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P1-ravi-R1
 type_version: 9
-lifecycle: KILLED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PANEL-IMAGE v9 test round R1 (ravi side, same input both sides): remake approved panel P1 of Unit 4 page 2 (2x2, tray/boats/grid), Hadi-stamped D40 pilot page (D42 anchor 1). ref_kind approved_panel,
   style_category WORKSHOP (V41 map in fill). One generated plate image, composition from composition_ref, balloons/cards/labels overlaid from approved pixels, no look score (D41). composition_ref_sha in
@@ -147,10 +147,10 @@ deadline: ''
 claimed_by: Context-1828
 claimed_at: '2026-12-16T23:29:00+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-16T23:36:07+00:00'
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-16T23:43:05+00:00'
+own_minutes: 14.1
 attempts: 0
 side: ravi
 run_kind: test
@@ -191,17 +191,26 @@ style_category:
   unit-12: COMPUTER SPACE
   unit-13: COMPUTER SPACE
   unit-14: WORKSHOP
-input_sha: 927a1e6527c8b8da01a31665a7d6a202acce7209
+input_sha: b29aedc77f8cd719a94b9746613171522719704e
 history:
 - 2026-12-16T23:28:23+00:00 PLANNED->PENDING minted
 - 2026-12-16T23:28:44+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-16T23:29:00+00:00 CLAIMABLE->CLAIMED by Context-1828
-- 2026-12-16T23:49:55+00:00 CLAIMED->KILLED passed kill_at 2026-12-16T23:49:00+00:00 (20 min)
-kill_at: '2026-12-16T23:49:00+00:00'
+- '2026-12-16T23:36:07+00:00 CLAIMED->BLOCKED step5 seal refused: hq_note deliverable path PDF-PANEL-IMAGE-u4p2-P1-ravi-R1.files/submit.md lacks plans/job_instances prefix (type fm); submit record landed
+  at target_files path, 4/5 checks exit 0, output complete'
+- 2026-12-16T23:43:04+00:00 BLOCKED->RUNNING A-17 hq_note path fixed in type+instance; all 5 checks exit 0; sealing
+- 2026-12-16T23:43:05+00:00 RUNNING->SUBMITTED output plans/plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-R1.files/submit.md
+kill_at: '2026-12-16T23:55:57+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
-killed_count: 1
+killed_count: 0
+paused_minutes: 7.0
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-R1.files/submit.md
+reverted_history:
+- 2026-12-16T23:49:55+00:00 CLAIMED->KILLED passed kill_at 2026-12-16T23:49:00+00:00 (20 min)
+kill_reverted: 'A-27 2026-12-16 18:58 EST: seal SUBMITTED 23:43:05Z (all 5 checks exit 0) precedes both kills; Noema lane kill-scans (a3e017ced 23:49:25Z, 4ad0b61c8 23:49:55Z) read git where the seal (MAIN-1842p)
+  sat behind a pusher conflict-hold, so seal_evidence found nothing; pusher moved-head --union then wrote both lifecycles locally (unparseable). KILLED is not a real state of this run; entries kept above.'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

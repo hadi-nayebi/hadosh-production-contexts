@@ -106,9 +106,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P2-ravi-R1
 type_version: 9
-lifecycle: BLOCKED
-held_on: 'step5 seal refused: hq_note deliverable path PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.files/submit.md lacks plans/job_instances prefix (type fm, repeat of P1 Context-1828); plate/image/mask/provenance/submit
-  all landed at target_files paths, 5/5 deliverable checks exit 0 (comp 0.735, seam 0.378, inset 0.486, halo 0.0303), seal is the only refusal'
+lifecycle: SUBMITTED
 objective: 'PANEL-IMAGE v9 test round R1 (ravi side, same input both sides): remake approved panel P2 of Unit 4 page 2 (2x2, tray/boats/grid), Hadi-stamped D40 pilot page (D42 anchor 1). ref_kind approved_panel,
   style_category WORKSHOP (V41 map in fill). One generated plate image, composition from composition_ref, balloons/cards/labels overlaid from approved pixels, no look score (D41). composition_ref_sha in
   this fill is the git blob pin; in the provenance record composition_ref_sha/plate_sha/image_sha must be full sha256sum (64-hex) per record-sha-full. draft_file/prompt_file/brief_file are unused for approved_panel
@@ -199,6 +197,9 @@ history:
 - 2026-12-16T23:34:15+00:00 CLAIMABLE->CLAIMED by TestB-1831
 - '2026-12-16T23:41:24+00:00 CLAIMED->BLOCKED step5 seal refused: hq_note deliverable path PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.files/submit.md lacks plans/job_instances prefix (type fm, repeat of P1 Context-1828);
   plate/image/mask/provenance/submit all landed at target_files paths, 5/5 deliverable checks exit 0 (comp 0.735, seam 0.378, inset 0.486, halo 0.0303), seal is the only refusal'
+- '2026-12-17T00:01:51+00:00 BLOCKED->SUBMITTED resealed by sprint 1857: A-17 hq_note path fixed, submit.md landed, 5/5 checks exit 0 at block'
+done_at: '2026-12-17T00:01:51+00:00'
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.files/submit.md
 kill_at: '2026-12-16T23:54:15+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
