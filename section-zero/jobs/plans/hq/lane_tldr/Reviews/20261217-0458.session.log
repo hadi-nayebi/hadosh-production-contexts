@@ -1,0 +1,17 @@
+session_id: reviews-0458-9177e27e
+RUN sync muse/sz-jobs head 9177e27edb0bae36b6c8a7804f92b6c47bf6aece diff-first targeted fetch 49 under fetch_gate <50 exit 0
+RUN read fresh OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous WAKEUP 20261217-0448 + resp exit 0 resp exists decision blocked
+RUN SZ_HEAD_SHA=9177e27edb0bae36b6c8a7804f92b6c47bf6aece lane_wake.py --lane Reviews --worker Reviews-0458 --side noema --claim exit 0 CLAIMED OPS-LANE-WAKEUP-noema-R4 kill_at 2026-12-17T10:21:17+00:00
+SKIP side:ravi OPS-LANE-WAKEUP-ravi-R3/R4 PDF-PANEL-IMAGE-U7S4P9-ravi-REG3; own-side SUBMITTED PDF-ASSEMBLE-U13-noema-REG5 cross-review
+RUN remote instance check exit 0 head 6a36d4b4a6b53c51e7d9210854d4a7cf27e826c4 lifecycle PENDING claim not landed
+RUN gh_batch claim commit exit 3 REFUSED role-claim mismatch Reviews reviewer claims role:builder instance route to builder lane
+RUN source pins git hash-object exit 0 all 4 match b57ba357 94df39f0 167ebc3f 51d0bd76
+DECIDE BLOCKED not TEST report: lane Forward objective next Forward wake, Reviews reviewer cannot claim/run builder test, writing Forward TEST report would be false
+RUN jobs.py state OPS-LANE-WAKEUP-noema-R4 BLOCKED exit 0 ENG-state-10034714 queued held_on builder claim + picker role filter
+RUN jobs.py run-checks --live OPS-LANE-WAKEUP-noema-R4 exit 1 check tldr exit 1 check instance exit 1 TEST report absent by design
+BLOCKED picker role filter: builder instance offered to reviewer lane, claim gate refuses
+SKIP minting, side:ravi work, own-production review, team/HQ/inbox/dashboard, voice note, self-review
+DECIDE WAKEUP BLOCKED shape checks 0/2, agent routes reactivate-with-change to Forward builder
+RUN gh_batch instance+WAKEUP+log exit 3 same role gate; WAKEUP+log commit separately
+RUN WAKEUP v15 shape check tldr exit 0 instance exit 0
