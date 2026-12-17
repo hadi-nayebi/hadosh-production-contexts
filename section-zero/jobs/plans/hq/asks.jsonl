@@ -1478,3 +1478,5 @@
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T08:57:25Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T08:57:26Z"}
 {"ev": "add", "id": "A-270", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "repin ASSET-ADOPT-U12T-noema-R13 registry+standards pins at PDF-focus release and fix evidence internal pdf sha before claimable; audit must compare evidence internal sha vs asset", "evidence": "Production 0355 critique pass1 flagged ENG-critique-03573275 queued: audit HELD p0 C1s registry pin f0c08a8d vs actual faca63b9, standards adc2efa6 vs 51d0bd76, evidence UPDF-MATCH-U12V1 internal sha aad411b3 vs actual pdf 03c543a1, ravi copy DONE noema HELD", "concept": "C375", "ts": "2026-12-17T08:57:40Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-17T08:59:17Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "truth", "ts": "2026-12-17T08:59:17Z"}

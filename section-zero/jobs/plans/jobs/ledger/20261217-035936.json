@@ -1,0 +1,228 @@
+[
+ {
+  "job_id": "TLDR-0107a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided binds real producer shape (n-2380 major): presence + claimed_by side token, plants 116/116; answer n-2379/80/81 r-1486",
+  "enqueued_at": 1797487831.0290856
+ },
+ {
+  "job_id": "TLDR-0137a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided presence gate landed from local tree (n-2388/n-2389 flag verified) + r-1504 answering n-2388/n-2389",
+  "enqueued_at": 1797489273.559698
+ },
+ {
+  "job_id": "TLDR-0142a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0142: land D64 one_sided star_ledger + ledger 37 + hourly + asks + r-1510 answering n-2389",
+  "enqueued_at": 1797489775.4446046
+ },
+ {
+  "job_id": "TLDR-0144a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "land D64 one_sided star gate (n-2389 correction) + r-1513 + asks + hourly rates",
+  "enqueued_at": 1797490089.1534991
+ },
+ {
+  "job_id": "TLDR-P0350",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-0350.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Production wakeup 0350 picked none critique pass2 PDF-LEGIBILITY-U6-noema-R10 flagged rule21"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0350 picked none critique pass2 flagged rule21 session count fix",
+  "enqueued_at": 1797497606.15613
+ },
+ {
+  "job_id": "TLDR-0349b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "job_types/_claims/locks/OPS-LANE-WAKEUP.fix.v15.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-267 contest/restamp route ask: WAKEUP-ravi-R1 DONE/yes over rerun 0/2, no DONE->REJECTED engine route (n-2418); lane_wake critique_preempts selftest PASS 196/190 verified",
+  "enqueued_at": 1797497617.2637131
+ },
+ {
+  "job_id": "TLDR-0350",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-0350-resp.md",
+   "hq/lane_wakeup/Context/20261217-0350-resp.session.log",
+   "hq/lane_wakeup/Context/20261217-0350.session.log",
+   "hq/lane_wakeup/TestB/20261217-0349-resp.session.log",
+   "job_types/_later/PDF-PANEL-IMAGE.md"
+  ],
+  "deletes": [],
+  "lines_added": 77,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: TestB response 0349 accept",
+   "report/done: Context WAKEUP 0350 cross-review PDF-PANEL-IMAGE-U7S3P7-noema-REG2",
+   "report/done: Context lane response 0350"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 0350",
+  "enqueued_at": 1797497618.6603193
+ },
+ {
+  "job_id": "TLDR-0349c",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1607.lock",
+   "jobs/ctx/TLDR-0349c.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "sprint 0349: answer n-2418/2419/2420 r-1607, hourly+asks",
+  "enqueued_at": 1797497673.8202534
+ },
+ {
+  "job_id": "TLDR-0354",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-0353-resp.md",
+   "hq/lane_wakeup/TestB/20261217-0353-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0353 accept",
+  "enqueued_at": 1797497857.4180963
+ },
+ {
+  "job_id": "TLDR-P0355",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-0355.md",
+   "hq/lane_wakeup/Production/20261217-0355.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 84,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0355 picked none critique ASSET-ADOPT-U12T-noema-R13 pass1 flagged",
+  "enqueued_at": 1797497918.6432312
+ },
+ {
+  "job_id": "CLAIM-TestB-0357",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R9.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-FRESH-CHECK-U8-ravi-R9 by TestB-0357 before work",
+  "enqueued_at": 1797497924.886127
+ },
+ {
+  "job_id": "SYNC-MERGE-0359",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 95,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0359",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-0353.md",
+   "hq/team_ravi/context-20261217-0357__context__0357.md"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

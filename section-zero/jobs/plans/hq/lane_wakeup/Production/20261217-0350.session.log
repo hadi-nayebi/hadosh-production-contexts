@@ -1,0 +1,21 @@
+session_id: prod-worker-20261217-0350-a1
+03:50:18 step 1 RUN read OPS-LANE-WAKEUP v15 + previous 0347 wake/resp/log
+03:50:37 step 1 EXIT 0 previous resp present, no resp-debt; picked none critique pattern
+03:50:37 step 2 RUN git fetch repo muse/sz-jobs
+03:50:39 step 2 EXIT 0 fetch head 4e034e334 repack fatal repeat A-122
+03:50:42 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+03:50:42 step 3 EXIT 0 seen ok; lens growth; asks open 37 lines saved scratch
+03:50:45 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0350 --side ravi --run-kind production --claim
+03:51:28 step 4 EXIT 5 nothing production-pickable; critique pass2 PDF-LEGIBILITY-U6-noema-R10, 22 owe critique
+03:51:32 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U6-noema-R10
+03:51:33 step 5 EXIT 0 audit CLAIMABLE p1 clean
+03:51:33 step 6 RUN read U6 R10 pair front matter/objective/sources/deps/held/embedded version/checks
+03:51:52 step 6 EXIT 0 pair v16 same input/objective deps DONE ravi DONE; 6/7 pins match, STANDARDS pin 443b3db7 vs actual 51d0bd76
+03:52:09 DECIDE critique flagged: standards pin stale both copies, type step1 HELD/BLOCKED by construction; A-185 already covers, no duplicate ask
+03:52:09 step 7 RUN jobs.py critique PDF-LEGIBILITY-U6-noema-R10 --pass 2 --by Production --side ravi --verdict flagged
+03:52:12 step 7 EXIT 34 critique recorded in instance; ENG-critique-03521104 commit failed, refused detail not printed
+03:52:51 step 8 RUN verify critique in instance + asks repeated list
+03:52:51 step 8 EXIT 0 pass2 flagged present in instance file; 37 repeated asks
+03:53:13 step 9 RUN write TLDR 20261217-0350.md + session log + jobcommit TLDR-P0350 with instance file
+03:53:17 step 9 EXIT 34 jobcommit REFUSED rule21 instance pins STANDARDS@443b3db7 landed 51d0bd76
+03:53:17 step 10 RUN update TLDR F4/output/action with rule21 reason; jobcommit TLDR-P0350 without instance

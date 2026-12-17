@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-ravi-R9
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-FRESH-CHECK v12 round 9, real owed work: unit-08 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/unit-08.pdf (sha256 123dac0fc06f697b9e0ce845e1e0e82bae99440980862c731f2e067d94640f69)
   has no fresh check on this exact sha yet and needs one before pdfscore can score unit-08 toward the 80 gate; independently score it against transcript/visual/structure standards. Same input both sides.
@@ -111,8 +111,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-0357
+claimed_at: '2026-12-17T08:58:44+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -154,17 +154,25 @@ critique:
   by: Production
   at: '2026-12-17T07:43:57+00:00'
   verdict: flagged
-  note: audit p1 clean, pair same input v12, pdf sha 123dac0f matches actual, but blind-check video_json_sha abf1da27 vs STANDARDS source pin/actual cd3798bd both copies; objective says v11 vs type_version 12; audit must compare check-embedded shas vs source pins (same fault as U11 R8 A-229)
+  note: audit p1 clean, pair same input v12, pdf sha 123dac0f matches actual, but blind-check video_json_sha abf1da27 vs STANDARDS source pin/actual cd3798bd both copies; objective says v11 vs type_version
+    12; audit must compare check-embedded shas vs source pins (same fault as U11 R8 A-229)
   side: ravi
 - pass: 2
   by: noema-queueR385
   at: '2026-12-17T08:50:07+00:00'
   verdict: clean
-  note: 'pass2 noema queueR385 re-critique after repin (r-1567): video_json_sha now cd3798bd equals STANDARDS.draft source pin (abf1da27 only in old critique note), objective now v12 round 9 = type_version, sources exist, pair noema R9 exists, held_on empty. Clean.'
+  note: 'pass2 noema queueR385 re-critique after repin (r-1567): video_json_sha now cd3798bd equals STANDARDS.draft source pin (abf1da27 only in old critique note), objective now v12 round 9 = type_version,
+    sources exist, pair noema R9 exists, held_on empty. Clean.'
   side: noema
 minted_by: ravi
 history:
 - 2026-12-17T07:34:28+00:00 PLANNED->PENDING minted
+- 2026-12-17T08:58:42+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T08:58:44+00:00 CLAIMABLE->CLAIMED by TestB-0357
+kill_at: '2026-12-17T09:18:44+00:00'
+skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
+skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

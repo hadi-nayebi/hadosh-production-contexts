@@ -1,0 +1,47 @@
+session_id: ctx-worker-20261217-035026-944815f6
+03:50:32 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:50:33 step 1 EXIT 0 fresh git fetch muse/sz-jobs
+03:50:38 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+03:50:38 step 2 EXIT 0 read OPS-LANE-WAKEUP type
+03:50:43 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0350 --side ravi --claim
+03:51:26 step 3 EXIT 0 lane_wake claim Context
+03:51:34 step 4 RUN cat plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-noema-REG2.md
+03:51:34 step 4 EXIT 0 read review instance front matter/body
+03:51:39 step 5 RUN cat brief P7.txt; cat prompt P7.prompt.txt; cat provenance; cat submit.md; ls -l instance dir; grep partner lifecycle/claimed_by
+03:51:39 step 5 EXIT 0 read brief/prompt/provenance/submit/files/partner
+03:51:47 step 6 RUN git -C ~/workspace/section-zero/repo ls-tree -r FETCH_HEAD -- plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-noema-REG2 plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-noema-REG2.files; git -C repo log -1 --oneline FETCH_HEAD; ls -l partner dir
+03:51:47 step 6 EXIT 0 checked remote tree for PNG deliverables
+03:51:53 step 7 RUN git -C repo ls-tree --name-only FETCH_HEAD; git -C repo ls-tree -r --name-only FETCH_HEAD | grep PDF-PANEL-IMAGE-U7S3P7-noema-REG2
+03:51:53 step 7 EXIT 0 searched remote tree for instance paths
+03:52:04 step 8 RUN extract instance PNGs/provenance/submit from FETCH_HEAD to ~/workspace/scratch/ctx0350 and sha256sum
+03:52:11 step 8 EXIT 0 extracted remote deliverables to scratch, hashed
+03:52:27 DECIDE PNGs absent in polish tree but present at FETCH_HEAD; rerun deliverable checks against scratch extract of remote bytes, paths substituted
+03:52:27 step 9 RUN bash -c python3 plans/core/jobs/asset_checks.py dims /home/hatch/workspace/scratch/ctx0350/inst/P7-plate.png --min-w 1920 --min-h 1080 && python3 plans/core/jobs/asset_checks.py content /home/hatch/workspace/scratch/ctx0350/inst/P7-plate.png --min-std 12 && python3 plans/core/jobs/asset_checks.py still-ext /home/hatch/workspace/scratch/ctx0350/inst/P7-plate.png && python3 plans/core/jobs/pdf_panel_checks.py single /home/hatch/workspace/scratch/ctx0350/inst/P7-plate.png --max-seam 0.45 --max-inset 0.75
+03:52:29 step 9 EXIT 0 deliverable check step 9
+03:52:29 step 10 RUN bash -c test draft_brief != approved_panel || python3 plans/core/jobs/pdf_panel_checks.py comp /home/hatch/workspace/scratch/ctx0350/inst/P7-plate.png plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P7.txt --min 0.5
+03:52:29 step 10 EXIT 0 deliverable check step 10
+03:52:29 step 11 RUN bash -c python3 plans/core/jobs/asset_checks.py dims /home/hatch/workspace/scratch/ctx0350/inst/P7.png --min-w 1920 --min-h 1080 && test draft_brief = draft_brief -a "$(sha256sum < /home/hatch/workspace/scratch/ctx0350/inst/P7.png)" = "$(sha256sum < /home/hatch/workspace/scratch/ctx0350/inst/P7-plate.png)"
+03:52:29 step 11 EXIT 0 deliverable check step 11
+03:52:29 step 12 RUN bash -c python3 plans/core/jobs/asset_checks.py provenance /home/hatch/workspace/scratch/ctx0350/inst/P7.provenance.txt --require prompt,model,seed_or_id,plan_row,cite,ref_kind,composition_ref && python3 plans/core/jobs/asset_checks.py record-sha-full /home/hatch/workspace/scratch/ctx0350/inst/P7.provenance.txt composition_ref_sha plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P7.txt && python3 plans/core/jobs/asset_checks.py record-sha-full /home/hatch/workspace/scratch/ctx0350/inst/P7.provenance.txt plate_sha /home/hatch/workspace/scratch/ctx0350/inst/P7-plate.png && python3 plans/core/jobs/asset_checks.py record-sha-full /home/hatch/workspace/scratch/ctx0350/inst/P7.provenance.txt image_sha /home/hatch/workspace/scratch/ctx0350/inst/P7.png && python3 plans/core/jobs/asset_checks.py record-sha-full /home/hatch/workspace/scratch/ctx0350/inst/P7.provenance.txt prompt_sha plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P7.prompt.txt
+03:52:30 step 12 EXIT 0 deliverable check step 12
+03:52:30 step 13 RUN python3 plans/core/jobs/container_checks.py note /home/hatch/workspace/scratch/ctx0350/files/submit.md --instance PDF-PANEL-IMAGE-U7S3P7-noema-REG2 --keys result
+03:52:30 step 13 EXIT 0 deliverable check step 13
+03:53:01 DECIDE visual: noema plate 4 boats/4 arrows from shared origin/house cluster faint/no text/one scene matches brief; partner plate arrows boat-to-icon-badges with glyph marks, direction differs on same input
+03:53:01 step 14 RUN bash -c ls plans/hq/lane_wakeup/Context/ | tail -20
+03:53:01 step 14 EXIT 0 step 14
+03:53:01 step 15 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-ctx-lane-tldr
+03:53:01 step 15 EXIT 0 step 15
+03:53:01 step 16 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py open --job sz-ctx-lane-tldr
+03:53:01 step 16 EXIT 0 step 16
+03:53:01 step 17 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+03:53:01 step 17 EXIT 0 step 17
+03:53:07 step 18 RUN cat plans/hq/lane_wakeup/Context/20261217-0347.md; cat plans/hq/lane_wakeup/Context/20261217-0347-resp.md
+03:53:07 step 18 EXIT 0 read previous wakeup report and response
+03:53:34 step 19 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp truth --concept C314 --what PDF-PANEL-IMAGE draft_brief arrow semantics diverge on same input: noema arrows branch shared-origin to each boat, ravi partner arrows run boat to icon badges with glyph marks vs brief blank surfaces; type/skill floor pinning arrow origin/direction and forbidding icon glyphs in plate --evidence Context 0350 review PDF-PANEL-IMAGE-U7S3P7-noema-REG2 vs partner ravi-REG2 DONE: noema 4 arrows origin-to-boat no marks, partner boat-to-badge house/shield/cubes/waves glyphs; brief P7.txt every surface blank no readable marks; checks 5/5 on git bytes
+03:53:35 step 19 EXIT 0 step 19
+03:53:35 step 20 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C311 --what Mint-on-empty PDF-SEGMENT-U7/U9 pool-PROD refused unit_dir absent at head; land unit dirs or drop fills so graduated SEGMENT production mints --evidence Context 0350 lane_wake mint_queue gate REFUSED PDF-SEGMENT-U7-pool-PROD and PDF-SEGMENT-U9-pool-PROD unit_dir absent at head, entry left mint nothing; dependent SEG-CONTEXT U7S1/U9S1 source absent too
+03:53:35 step 20 EXIT 0 step 20
+03:53:43 step 21 RUN write plans/hq/lane_wakeup/Context/20261217-0350.md TLDR
+03:53:43 step 22 RUN python3 plans/context/jobcommit.py TLDR-0350 "Context WAKEUP 0350 cross-review PDF-PANEL-IMAGE-U7S3P7-noema-REG2" --files plans/hq/lane_wakeup/Context/20261217-0350.md plans/hq/lane_wakeup/Context/20261217-0350.session.log plans/hq/asks.jsonl --author ravi
+03:55:00 step 21 EXIT 0 TLDR written
+03:55:01 step 22 EXIT 0 jobcommit TLDR-0350 queued
