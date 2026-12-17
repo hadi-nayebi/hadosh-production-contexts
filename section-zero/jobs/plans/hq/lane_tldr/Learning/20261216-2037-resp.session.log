@@ -1,0 +1,5 @@
+session_id: learning-2037-agent-64e8a3
+RUN memory search; read local worker TLDR; no GitHub call after 403
+DECIDE blocked rate limit; batch-land pair+resp on return; mint-or-park to Noema main
+RUN team_post.py --from Learning --kind end-of-run --re 20261216-2037 exit 0
+BLOCKED hq_append/commit: budget exhausted, queued local

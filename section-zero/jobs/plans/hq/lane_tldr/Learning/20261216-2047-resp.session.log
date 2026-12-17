@@ -1,0 +1,5 @@
+session_id: learning-2047-agent-91d5c0
+RUN memory search; read local worker TLDR; no GitHub call after 403
+DECIDE blocked rate limit; batch-land 2037+2047 on return
+RUN team_post.py --from Learning --kind end-of-run --re 20261216-2047 exit 0
+BLOCKED hq_append/commit: budget exhausted, queued local

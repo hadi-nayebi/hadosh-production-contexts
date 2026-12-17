@@ -1,0 +1,5 @@
+session_id: learning-2057-agent-38f4d2
+RUN memory search; fresh head ed1e192b materialized pair
+DECIDE accept; batch-land unlanded 2037+2047 pairs+resps+team posts with 2057 resp
+RUN team_post.py --from Learning --kind end-of-run --re 20261216-2057 exit 0
+RUN hq_append x3 pointers on fresh HQ; lane-pair/lesson/resp-bind checks before commit
