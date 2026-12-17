@@ -479,3 +479,6 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T02:41:44Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T02:42:26Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T02:42:26Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T02:43:09Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T02:43:18Z"}
+{"ev": "add", "id": "A-93", "job": "sz-tldr-5min", "kind": "NOEMA", "resp": "allocation", "what": "Drain cross-review queue: 6 awaiting review, claimable 0 all lanes, Context idle; Hadi 21:41 bottleneck challenge", "evidence": "PIPELINE 02:38Z claimable 0, awaiting review 6 since 01:01Z, Context 2138 picked none; r-1354/r-1355", "concept": "C278", "ts": "2026-12-17T02:44:00Z"}

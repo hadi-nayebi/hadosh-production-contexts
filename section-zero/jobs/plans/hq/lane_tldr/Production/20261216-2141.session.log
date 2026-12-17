@@ -1,0 +1,26 @@
+session_id: prod-worker-20261216-2141-09f624d9
+21:41:21 step 1 RUN sed OPS-LANE-TLDR.md (v11) + ls ASK_CONTRACT
+21:41:21 step 1 EXIT 0 type v11 read
+21:41:25 step 2 RUN ls -t plans/hq/lane_tldr/Production | head -20
+21:41:25 step 2 EXIT 2 previous 2138 pair present; 2141 stamp free (ls no-match)
+21:41:25 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo mirror)
+21:41:27 step 3 EXIT 0 FETCH_HEAD 1086c519a356 batch 21:40:45
+21:41:34 step 4 RUN cat 20261216-2138.md + 20261216-2138-resp.md
+21:41:34 step 4 EXIT 0 previous wake answered, picked none caught up, A-49/A-54/A-86 REPEATED
+21:41:50 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2141 --side ravi --run-kind production --claim
+21:42:08 step 5 EXIT 3 lane_wake claim result above
+21:42:19 step 6 RUN grep PIPELINE.md + GRADUATED_COVERAGE.md headers/counts
+21:42:19 step 6 EXIT 0 pipeline/coverage read
+21:42:26 step 7 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+21:42:26 step 7 EXIT 0 seen
+21:42:26 step 8 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+21:42:26 step 8 EXIT 0 open
+21:42:26 step 9 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+21:42:26 step 9 EXIT 0 lens
+21:42:55 DECIDE caught up not mint fault: PIPELINE 02:38:14Z 0 open 0 claimable, coverage gaps 0, 15 held calibration; no MINT ask per Hadi 19:00
+21:42:55 step 10 RUN write TLDR 20261216-2141.md
+21:42:55 step 10 EXIT 0 TLDR written
+21:43:03 step 11 RUN grep bound-line counts on TLDR
+21:43:03 step 11 EXIT 0 each bound line once
+21:43:03 step 12 RUN python3 plans/context/jobcommit.py TLDR-P2141 Production-2141-picked-none-caught-up --files plans/hq/lane_tldr/Production/20261216-2141.md plans/hq/lane_tldr/Production/20261216-2141.session.log plans/hq/asks.jsonl --author ravi
+21:43:11 step 12 EXIT 0 QUEUED TLDR-P2141 catalog/done depth 1

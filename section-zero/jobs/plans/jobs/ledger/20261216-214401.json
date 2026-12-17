@@ -1,0 +1,58 @@
+[
+ {
+  "job_id": "TLDR-P2141",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Production/20261216-2141.md",
+   "hq/lane_tldr/Production/20261216-2141.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2141 picked none caught up",
+  "enqueued_at": 1797475384.6933775
+ },
+ {
+  "job_id": "TLDR-2141",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2141-resp.md",
+   "hq/lane_tldr/Context/20261216-2141-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2141",
+  "enqueued_at": 1797475397.701697
+ },
+ {
+  "job_id": "TLDR-2142a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1354.lock",
+   "hq/inbox_ravi/_alloc/r-1355.lock",
+   "hq/inbox_ravi/r-1354.md",
+   "hq/inbox_ravi/r-1355.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 21:41+21:42 bottleneck challenge with Noema r-1354 r-1355",
+  "enqueued_at": 1797475398.1135304
+ }
+]
