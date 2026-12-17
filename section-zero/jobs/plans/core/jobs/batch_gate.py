@@ -297,6 +297,25 @@ def lifecycle_errs(paths, existing, contents, existing_contents=None):
         # maker's own claim+seal commit (maker-as-reviewer hole in pure reachability).
         if nlc in ("DONE", "REJECTED") and olc not in ("SUBMITTED", "SEALED", "IN_REVIEW"):
             errs.append(f"lifecycle {olc}->{nlc} skips non-maker stamp: {p}"); continue
+        # watchdog1158 parity with gh_batch (n-2560, answering r-1838): jobs.py
+        # via_claim/via_seal gates do not cover this batch route -- planted plain
+        # CLAIMED (no claimed_by/claimed_at/kill_at) and plain SUBMITTED (no
+        # seal_output/done_at) both validated [] here. The transition into a
+        # claimed or sealed state must carry the marks claim()/seal() stamp;
+        # legacy already-sealed files moving SUBMITTED->DONE are not re-gated.
+        _new = (contents or {}).get(p) or ""
+        def _fld(name):
+            m = re.search(r"(?m)^" + name + r":\s*(.+?)\s*$", _fm(_new))
+            v = m.group(1).strip("'\"") if m else ""
+            return v if v and v not in ("''", '""', "[]", "{}") else ""
+        if nlc in ("CLAIMED", "RUNNING") and olc in ("PLANNED", "PENDING", "HELD", "CLAIMABLE"):
+            _miss = [k for k in ("claimed_by", "claimed_at", "kill_at") if not _fld(k)]
+            if _miss:
+                errs.append(f"lifecycle {olc}->{nlc} without claim marks {_miss} (plain-state claim bypass, r-1838): {p}"); continue
+        if nlc in ("SUBMITTED", "SEALED") and olc in ("CLAIMABLE", "CLAIMED", "RUNNING"):
+            _miss = [k for k in ("seal_output", "done_at") if not _fld(k) and not (k == "seal_output" and _fld("seal_evidence"))]
+            if _miss:
+                errs.append(f"lifecycle {olc}->{nlc} without seal marks {_miss} (plain-state seal bypass, r-1838): {p}"); continue
         seen, frontier = {olc}, [olc]
         while frontier:
             cur = frontier.pop()
@@ -1143,7 +1162,7 @@ def selftest():
     sub = "section-zero/jobs/plans/hq/inbox_ravi/PDF-SEG-IMAGE-U7S1-ravi-R1-submit.md"
     assert validate([out, sub], {inst}); ok += 1                     # Context 0330 split seal refused
     assert validate([sub], {inst}); ok += 1                          # submit alone refused
-    assert validate([inst, out, sub], {inst}, {inst: "---\nlifecycle: SUBMITTED\n---\n", sub: "instance: PDF-SEG-IMAGE-U7S1-ravi-R1\nresult: pages sealed\n"}, {inst: "---\nlifecycle: CLAIMED\nattempts: 0\n---\n"}) == []; ok += 1  # one-seal manifest ok
+    assert validate([inst, out, sub], {inst}, {inst: "---\nlifecycle: SUBMITTED\nseal_output: pages.json\ndone_at: 2026-12-17T00:30:00+00:00\n---\n", sub: "instance: PDF-SEG-IMAGE-U7S1-ravi-R1\nresult: pages sealed\n"}, {inst: "---\nlifecycle: CLAIMED\nattempts: 0\n---\n"}) == []; ok += 1  # one-seal manifest ok
     assert _lc("---\ncheck: 'a --- b'\nlifecycle: PENDING\nattempts: 1\n---\n") == ("PENDING", 1); ok += 1  # queueR388 inner --- in check string does not truncate fm
     assert validate([out], {inst, out}) == []; ok += 1               # existing output correction exempt
     assert validate([inst, "section-zero/jobs/plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-R1.files/panel_ids.txt"], {inst}, {inst: "---\nlifecycle: CLAIMABLE\nattempts: 1\n---\n"}, {inst: "---\nlifecycle: BLOCKED\nattempts: 0\n---\n"}) == []; ok += 1  # queueR272 .files dir maps to instance, not <id>.files.md
@@ -1194,7 +1213,18 @@ def selftest():
     assert validate([inst], {inst}, {inst: LC("DONE",0)}, {inst: LC("SUBMITTED",0)}) == []; ok += 1     # stamp ok
     assert validate([inst], {inst}, {inst: LC("CLAIMED",0)}); ok += 1                             # overwrite unproven refused
     # watchdog1048 reachability plants (r-1045 divergence, scored + capped)
-    assert validate([inst], {inst}, {inst: LC("SUBMITTED",0)}, {inst: LC("CLAIMABLE",0)}) == []; ok += 1  # claim+seal one commit ok
+    # watchdog1158 claim/seal-mark plants (r-1838 parity with gh_batch n-2560)
+    def LCM(lc, extra=""): return "---\nlifecycle: " + lc + "\nattempts: 0\n" + extra + "---\n"
+    _cm = "claimed_by: Forward-1158\nclaimed_at: 2026-12-17T17:00:00+00:00\nkill_at: 2026-12-17T17:20:00+00:00\n"
+    _sm = "seal_output: out.md\ndone_at: 2026-12-17T17:10:00+00:00\n"
+    assert validate([inst], {inst}, {inst: LC("CLAIMED",0)}, {inst: LC("CLAIMABLE",0)}); ok += 1        # plain claim refused
+    assert validate([inst], {inst}, {inst: LC("RUNNING",0)}, {inst: LC("CLAIMABLE",0)}); ok += 1        # plain running refused
+    assert validate([inst], {inst}, {inst: LCM("CLAIMED", _cm)}, {inst: LC("CLAIMABLE",0)}) == []; ok += 1  # honest claim ok
+    assert validate([inst], {inst}, {inst: LC("SUBMITTED",0)}, {inst: LCM("RUNNING", _cm)}); ok += 1     # plain seal refused
+    assert validate([inst], {inst}, {inst: LCM("SUBMITTED", _cm + _sm)}, {inst: LCM("RUNNING", _cm)}) == []; ok += 1  # honest seal ok
+    assert validate([inst], {inst}, {inst: LC("SUBMITTED",0)}, {inst: LC("CLAIMABLE",0)}); ok += 1       # plain claim+seal refused
+    assert validate([inst], {inst}, {inst: LCM("SUBMITTED", _cm + _sm)}, {inst: LC("CLAIMABLE",0)}) == []; ok += 1  # claim+seal one commit ok
+    assert validate([inst], {inst}, {inst: LC("DONE",0)}, {inst: LC("SUBMITTED",0)}) == []; ok += 1      # legacy sealed stamp not re-gated
     assert validate([inst], {inst}, {inst: LC("DONE",0)}, {inst: LC("CLAIMABLE",0)}); ok += 1            # maker self-DONE refused
     assert validate([inst], {inst}, {inst: LC("REJECTED",0)}, {inst: LC("CLAIMED",0)}); ok += 1          # maker self-REJECT refused
     assert validate([inst], {inst}, {inst: LC("CLAIMABLE",1)}, {inst: LC("SUBMITTED",0)}); ok += 1       # submitted->claimable no path refused
@@ -1202,7 +1232,7 @@ def selftest():
     inst = "section-zero/jobs/plans/job_instances/X-U1-noema-PROD.md"
     sub = "section-zero/jobs/plans/hq/inbox_noema/X-U1-noema-PROD-submit.md"
     assert validate([inst, sub], {inst}, {inst: LC("SUBMITTED",0), sub: "instance: X-U1-noema-PROD\nresult: BLOCKED on input\n"}, {inst: LC("CLAIMED",0)}); ok += 1  # stale BLOCKED refused
-    assert validate([inst, sub], {inst}, {inst: LC("SUBMITTED",0), sub: "instance: X-U1-noema-PROD\nresult: assembled 4 pages\n"}, {inst: LC("CLAIMED",0)}) == []; ok += 1  # honest seal ok
+    assert validate([inst, sub], {inst}, {inst: LCM("SUBMITTED", _cm + _sm), sub: "instance: X-U1-noema-PROD\nresult: assembled 4 pages\n"}, {inst: LC("CLAIMED",0)}) == []; ok += 1  # honest seal ok
     assert validate([inst, sub], {inst}, {inst: LC("BLOCKED",0), sub: "instance: X-U1-noema-PROD\nresult: SUBMITTED done\n"}, {inst: LC("CLAIMED",0)}); ok += 1  # result ahead refused
     # watchdog1108 rule 14 duplicate-mint plants (queueR263 U11S2-S5)
     def HIST(lc, entries): return "---\nlifecycle: " + lc + "\nattempts: 0\nhistory:\n" + "".join("- " + e + "\n" for e in entries) + "---\n"
@@ -1213,7 +1243,7 @@ def selftest():
     assert validate([inst], {inst}, {inst: HIST("CLAIMABLE", [m2, ready])}, {inst: landed}); ok += 1  # duplicate mint refused
     assert validate([inst], {inst}, {inst: HIST("CLAIMABLE", [m1])}, {inst: landed}); ok += 1        # history shrink refused
     assert validate([inst], {inst}, {inst: landed}, {inst: landed}) == []; ok += 1                   # identical re-land ok
-    assert validate([inst], {inst}, {inst: HIST("CLAIMED", [m1, ready, "2026-12-16T16:10:00+00:00 CLAIMABLE->CLAIMED lane"])}, {inst: landed}) == []; ok += 1  # append ok
+    assert validate([inst], {inst}, {inst: HIST("CLAIMED", [m1, ready, "2026-12-16T16:10:00+00:00 CLAIMABLE->CLAIMED lane"]).replace("attempts: 0\n", "attempts: 0\n" + _cm)}, {inst: landed}) == []; ok += 1  # append ok (honest claim marks)
     assert validate([inst], set(), {inst: HIST("CLAIMABLE", [m2, ready])}) == []; ok += 1             # first mint ok
     assert validate([inst], {inst}, {inst: HIST("HELD", [m1, ready, "2026-12-16T16:12:00+00:00 CLAIMABLE->HELD waiting x"])}, {inst: landed}) == []; ok += 1  # held append ok
     # queueR267 clobber-restore plants (R3 DONE + P6 SUBMITTED -> KILLED)
