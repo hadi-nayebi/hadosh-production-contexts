@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261217-0423-8b701f64
+04:23:26 step 1 RUN git fetch muse/sz-jobs + lane_wake claim Context-0423
+04:24:07 step 1 EXIT 0 lane_wake REVIEW PDF-ASSEMBLE-U12-noema-REG5 fetch shallow.lock gc.log
+04:24:07 step 2 RUN inspect instance partner deliverables local+git
+04:24:37 step 2 EXIT 0 pdf absent local, present git FETCH_HEAD, partner PENDING
+04:24:37 step 3 RUN extract git pdf + rerun 8 deliverable checks
+04:25:05 step 3 EXIT 0 checks gitbytes 8/8 verbatim 3/8 pdf absent local
+04:25:05 step 4 RUN asks seen open lens
+04:25:29 step 4 EXIT 0 asks open 36 lens production
+04:25:29 step 5 RUN jobcommit TLDR-0423
