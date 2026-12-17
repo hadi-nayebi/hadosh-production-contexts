@@ -1,0 +1,13 @@
+session_id: learning-1237-worker-e4a9605d
+RUN sync.py diff-first head e4a9605d640c16a06f7f84c6622b867ac693ccc1 fetch 46 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml 1221 TLDR+resp exit 0
+DECIDE previous resp landed but flow none routed again; Forward fallback stamped DONE, proceed to pick
+RUN lane_wake.py --lane Learning --worker Learning-1237 --side noema --claim exit 5 critique PDF-FRESH-CHECK-U6-ravi-R12 pass 3
+DECIDE no CLAIMABLE condenser instance; critique is the bounded unit, no claim
+RUN mint_critique.py audit --ids PDF-FRESH-CHECK-U6-ravi-R12 exit 0 p2 C51
+RUN blind check verbatim exit 1 chain_makers omits 4 registry makers
+RUN sha256sum pdf/transcript/standards/skill match pins exit 0
+SKIP minting (stars before backlog, lane never mints)
+DECIDE verdict flagged; chain_makers moving-target recurrence pass2->pass3
+RUN jobs.py critique pass 3 flagged exit 0 ENG-critique-17441315 queued
+RUN write TLDR 20261217-1237.md + session log, deliverable-1 check, commit queued TLDR-1237, read back
