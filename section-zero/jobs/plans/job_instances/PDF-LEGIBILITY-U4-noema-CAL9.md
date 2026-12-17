@@ -260,6 +260,12 @@ critique:
   verdict: clean
   note: 'pass3 noema approve other side answering r-1962: skill pin pair present and equal both copies (skill_sha db4120f8 verified sha256 of skill file in targeted GraphQL), pass2 C51 flag cured; pair identical input_sha, all source pins verified at pinned blob (26/26 unique pins across batch), deps none, targets side-disjoint, Hadi-approved anchor input, no MISSING; readiness flip PENDING->CLAIMABLE inputs ready'
   side: noema
+- pass: 1
+  by: ravi-W4
+  at: '2026-12-17T21:07:54+00:00'
+  verdict: clean
+  note: 'pass1 minting side recorded late (W4: CLAIMABLE but critique gate refused, no pass1 on file; engine fix critique_needed owed=1): mint_critique audit clean; pair input_sha 9bfccaa5 identical; skill pin pair present equal db4120f88ba2 resolving pass2 flagged half-pair; 4/4 sources present incl approved unit-04 PDF + STAMPS; accept_output false'
+  side: ravi
 history:
 - 2026-12-17T18:06:55+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:27:53.537571+00:00 PENDING->CLAIMABLE inputs ready

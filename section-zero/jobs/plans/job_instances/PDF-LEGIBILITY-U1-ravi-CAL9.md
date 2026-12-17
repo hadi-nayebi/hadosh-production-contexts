@@ -229,6 +229,12 @@ critique:
   verdict: flagged
   note: 'pass 2 (noema): pair input_sha identical both copies, no MISSING, lifecycle PENDING; flagged skill pin half-pair (skill_path without skill_sha, C51/A-379) on copies carrying it - mint side fix pin pair before CLAIMABLE; deliverable source verified present in remote at head 1c87843e'
   side: noema
+- pass: 1
+  by: ravi-W4
+  at: '2026-12-17T21:07:52+00:00'
+  verdict: clean
+  note: 'pass1 minting side recorded late (W4: CLAIMABLE but critique gate refused, no pass1 on file; engine fix critique_needed owed=1): mint_critique audit clean; pair input_sha 25517bf0 identical; skill pin pair present equal db4120f88ba2 resolving pass2 flagged half-pair; 4/4 sources present incl approved unit-01 PDF + STAMPS; accept_output false'
+  side: ravi
 history:
 - 2026-12-17T18:06:48+00:00 PLANNED->PENDING minted
 ---

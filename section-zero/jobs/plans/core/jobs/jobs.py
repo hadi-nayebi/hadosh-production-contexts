@@ -14,7 +14,9 @@ Subcommands (all local file operations; committing is left to the caller / pushe
   list      [--lane L] [--state S] [--tag T] print instances as a table
   next      --lane L [--tags a,b]            pick the next CLAIMABLE instance for a lane; prints it with the type body (instruction injection)
   claim     INSTANCE --by WORKER             CLAIMABLE -> CLAIMED; stamps claimed_at, kill_at
-  state     INSTANCE STATE [--note TEXT]     move lifecycle (RUNNING, BLOCKED, ...); validates the transition
+  state     INSTANCE STATE [--note TEXT]     move lifecycle (RUNNING, BLOCKED, ...); validates the transition;
+                                             ESCALATED -> HELD reholds (--note = exact held_on, chain_strikes reset),
+                                             ESCALATED -> INVALIDATED kills with --note reason (BACKLOG-W2)
   check     INSTANCE --changed f1,f2 [--before-dir D --after-dir D]
                                              deterministic commit check: files == target_files, JSON diff inside target_paths
   seal      INSTANCE --output PATH           CLAIMED/RUNNING -> SUBMITTED; stamps done_at, own_minutes; prints the git stamp
@@ -76,7 +78,12 @@ OK_NEXT = {
     "LANDED": {"CONDENSED", "INVALIDATED"},
     "REJECTED": {"CONDENSED"},
     "KILLED": {"CLAIMABLE", "ESCALATED"},
-    "ESCALATED": {"CLAIMABLE", "CANCELLED"},
+    # BACKLOG-W2 (2026-12-17): ESCALATED had no exit except reactivate/CANCELLED, so a
+    # legit story-order wait escalated by readiness (producer held twice) could neither
+    # be re-held on its exact input nor invalidated as flawed. HELD (rehold, --note is
+    # the exact held_on, chain_strikes reset in move) and INVALIDATED (kill with
+    # reason, via state/invalidate) are the two exits; both already require a note.
+    "ESCALATED": {"CLAIMABLE", "CANCELLED", "HELD", "INVALIDATED"},
     "FAILED": {"ESCALATED", "CLAIMABLE"},
     "INVALIDATED": {"CONDENSED"}, "CANCELLED": set(), "CONDENSED": set(),
 }
@@ -250,6 +257,7 @@ def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudicat
         fm["paused_minutes"] = round(fm.get("paused_minutes", 0) + paused, 1)
         if fm.get("kill_at"): fm["kill_at"] = iso(parse_t(fm["kill_at"]) + dt.timedelta(minutes=paused))
     if new == "HELD": fm["held_count"] = fm.get("held_count", 0) + 1
+    if old == "ESCALATED" and new == "HELD": fm["chain_strikes"] = 0  # BACKLOG-W2 rehold: strikes that escalated it must not re-escalate on the next readiness pass
     if new == "CLAIMABLE": fm["claimed_by"] = fm["claimed_at"] = fm["kill_at"] = ""  # clear stale claim (2340 reactivation kept Context-2340)
     fm["lifecycle"] = new
     fm.setdefault("history", []).append(f"{iso(t)} {old}->{new}" + (f" {note}" if note else ""))
@@ -2400,6 +2408,16 @@ def selftest():
         ok += expect_fail(move, _wr, _new, "   ")                                        # whitespace-only refused
         assert _wr["lifecycle"] == _old and _wr["history"] == []; ok += 1               # refusal mutates nothing
         move(_wr, _new, "waiting PDF-ASSEMBLE-U6-ravi-PROD"); assert _wr["lifecycle"] == _new and "waiting PDF-ASSEMBLE" in _wr["history"][-1]; ok += 1  # noted succeeds
+    # BACKLOG-W2: ESCALATED exits — rehold to HELD (exact held_on note, strikes reset)
+    # and kill to INVALIDATED with reason; reasonless both refused, nothing mutated.
+    _er = {"instance_id": "ESCREHOLD", "lifecycle": "ESCALATED", "history": [], "held_on": "PDF-STAMP80-U6-ravi-R10 DONE (Hadi U6 stamp, story order)", "chain_strikes": 2}
+    ok += expect_fail(move, _er, "HELD")                                                 # reasonless rehold refused
+    ok += expect_fail(move, _er, "INVALIDATED")                                          # reasonless kill refused
+    assert _er["lifecycle"] == "ESCALATED" and _er["chain_strikes"] == 2 and _er["history"] == []; ok += 1
+    move(_er, "HELD", _er["held_on"]); assert _er["lifecycle"] == "HELD" and _er["chain_strikes"] == 0 and "ESCALATED->HELD" in _er["history"][-1]; ok += 1  # rehold succeeds, strikes reset
+    _ek = {"instance_id": "ESCKILL", "lifecycle": "ESCALATED", "history": [], "held_on": "x"}
+    move(_ek, "INVALIDATED", "flawed mint: no minted_by, lead-only lane; deleted batch, remint clean")
+    assert _ek["lifecycle"] == "INVALIDATED" and "flawed mint" in _ek["history"][-1]; ok += 1  # kill with reason succeeds
     # GAPS-1036 C110/C112: verdicts only through review(), never plain state
     for _new in ("DONE", "REJECTED"):
         _vr = {"instance_id": "VERDICTMARK", "lifecycle": "IN_REVIEW", "history": []}

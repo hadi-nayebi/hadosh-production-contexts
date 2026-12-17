@@ -1,0 +1,126 @@
+[
+ {
+  "job_id": "W4-CAL9-1612",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U1-ravi-CAL9.md",
+   "job_instances/PDF-LEGIBILITY-U4-noema-CAL9.md",
+   "job_instances/PDF-LEGIBILITY-U4-ravi-CAL9.md",
+   "job_instances/PDF-LEGIBILITY-U5-noema-CAL9.md",
+   "job_instances/PDF-LEGIBILITY-U5-ravi-CAL9.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "LEGIBILITY CAL9 late pass1 ravi-W4 x5, critique gate ok (audit clean, skill pin pair equal)",
+  "enqueued_at": 1797541723.3729708
+ },
+ {
+  "job_id": "TLDR-1606a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1979.lock",
+   "hq/inbox_ravi/r-1979.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1606 answer n-2614 deletion race A-444",
+  "enqueued_at": 1797541727.1336966
+ },
+ {
+  "job_id": "MANIFESTO-1608",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/MANIFESTO-1608.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 16:00 pusher restart, DONE 565 claimable 40 stars 38",
+  "enqueued_at": 1797541749.8875675
+ },
+ {
+  "job_id": "TLDR-1606",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1605-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1605-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1605 accept",
+  "enqueued_at": 1797541758.2670064
+ },
+ {
+  "job_id": "MANIFESTO-1610",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261217-1607__manifesto__1607.md",
+   "jobs/ctx/MANIFESTO-1610.md",
+   "manifesto/20261217-16.md"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 16:00 files: pusher restart, DONE 565 claimable 40 stars 38",
+  "enqueued_at": 1797541767.5604858
+ },
+ {
+  "job_id": "BACKLOG-W2-1605",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/_workclaims/batch-gate.lock"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ESCALATED exits: rehold to HELD (exact held_on, chain_strikes reset) + kill to INVALIDATED with reason; jobs.py OK_NEXT + batch_gate LC_EDGES mirror; planted tests both ways, jobs selftest 473/473, batch_gate 177/177",
+  "enqueued_at": 1797541769.3615882
+ },
+ {
+  "job_id": "SWEEP-1610",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1978.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
