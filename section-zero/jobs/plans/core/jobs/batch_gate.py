@@ -201,9 +201,16 @@ LC_EDGES = {
  "CANCELLED": set(), "INVALIDATED": set(),
 }
 LC_REACTIVATE = {"KILLED","BLOCKED","REJECTED","ESCALATED","FAILED"}
+def _fm(text):
+    # queueR388: line-anchored fences only — check strings inside front
+    # matter contain bare --- (OPS-LANE-WAKEUP) before lifecycle:, so a
+    # plain split truncates fm and refuses every edit as unparseable.
+    if not text or not text.startswith("---"): return ""
+    parts = re.split(r"(?m)^---\s*$", text, maxsplit=2)
+    return parts[1] if len(parts) >= 3 else ""
 def _lc(text):
     if not text or not text.startswith("---"): return None, None
-    fm = text.split("---", 2)[1] if text.count("---") >= 2 else ""
+    fm = _fm(text)
     m = re.search(r"(?m)^lifecycle: ([A-Z_]+)\s*$", fm)
     a = re.search(r"(?m)^attempts: (\d+)\s*$", fm)
     return (m.group(1) if m else None), (int(a.group(1)) if a else 0)
@@ -223,7 +230,7 @@ def _restore_ok(old, new, nlc, existing=None, inst_path=None):
     No evidence in tree = use jobs.py unkill (seal_evidence + reason)."""
     def hist(text):
         if not text or not text.startswith("---"): return []
-        fm = text.split("---", 2)[1] if text.count("---") >= 2 else ""
+        fm = _fm(text)
         m = re.search(r"(?m)^history:\s*$", fm)
         if not m: return []
         out = []
@@ -232,7 +239,7 @@ def _restore_ok(old, new, nlc, existing=None, inst_path=None):
             elif line.strip() and not line.startswith((" ", "\t")): break
         return out
     def field(text, name):
-        fm = text.split("---", 2)[1] if text and text.count("---") >= 2 else ""
+        fm = _fm(text)
         m = re.search(r"(?m)^" + name + r":\s*(\S+)\s*$", fm)
         return m.group(1) if m else None
     oh, nh = hist(old), hist(new)
@@ -334,7 +341,7 @@ def result_freshness_errs(paths, contents):
 
 def _history(text):
     if not text or not text.startswith("---"): return []
-    fm = text.split("---", 2)[1] if text.count("---") >= 2 else ""
+    fm = _fm(text)
     m = re.search(r"(?m)^history:\s*$", fm)
     if not m: return []
     out = []
@@ -959,7 +966,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
             if text is None:
                 errs.append(f"instance duplicate-key check unproven (no content given): {p}")
             else:
-                fm = text.split("---", 2)[1] if text.startswith("---") and text.count("---") >= 2 else ""
+                fm = _fm(text)
                 keys = re.findall(r"(?m)^([A-Za-z_][\w-]*):", fm)
                 dup = sorted({k for k in keys if keys.count(k) > 1})
                 if dup:
@@ -1116,6 +1123,7 @@ def selftest():
     assert validate([out, sub], {inst}); ok += 1                     # Context 0330 split seal refused
     assert validate([sub], {inst}); ok += 1                          # submit alone refused
     assert validate([inst, out, sub], {inst}, {inst: "---\nlifecycle: SUBMITTED\n---\n", sub: "instance: PDF-SEG-IMAGE-U7S1-ravi-R1\nresult: pages sealed\n"}, {inst: "---\nlifecycle: CLAIMED\nattempts: 0\n---\n"}) == []; ok += 1  # one-seal manifest ok
+    assert _lc("---\ncheck: 'a --- b'\nlifecycle: PENDING\nattempts: 1\n---\n") == ("PENDING", 1); ok += 1  # queueR388 inner --- in check string does not truncate fm
     assert validate([out], {inst, out}) == []; ok += 1               # existing output correction exempt
     assert validate([inst, "section-zero/jobs/plans/job_instances/PDF-SEG-IMAGE-U7S1-ravi-R1.files/panel_ids.txt"], {inst}, {inst: "---\nlifecycle: CLAIMABLE\nattempts: 1\n---\n"}, {inst: "---\nlifecycle: BLOCKED\nattempts: 0\n---\n"}) == []; ok += 1  # queueR272 .files dir maps to instance, not <id>.files.md
     assert validate([inst], {inst}, {inst: "---\nlifecycle: CLAIMED\nlifecycle: CLAIMABLE\n---\n"}); ok += 1  # queueR185 dup keys
