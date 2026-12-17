@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R5
 type_version: 15
-lifecycle: SUBMITTED
+lifecycle: REJECTED
 held_on: ''
 objective: 'Test round R5 OPS-LANE-RESPOND v15 (accept_output false): respond to the Execute wakeup report produced by OPS-LANE-WAKEUP-noema-R1; response judged against git. That v14 wakeup report is delivered
   in git (real lane wake, never responded at v15: R1 responses were invalidated at the v15 bump), so the round is runnable now; a different input from R3 (which answers the R2 wake). W3 reservoir (Hadi
@@ -150,6 +150,8 @@ history:
 - 2026-12-17T11:10:40+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-noema-R5-resp.md
 - '2026-12-17T13:15:34+00:00 SUBMITTED->SUBMITTED review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T11:10:40+00:00, age 125m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T14:19:01+00:00 SUBMITTED->IN_REVIEW by Forward-agent
+- 2026-12-17T14:19:01+00:00 IN_REVIEW->REJECTED checks 4/5 resp_bind exit 1 hq_pointer absent HQ.json sample 1/5 wrong
 kill_at: '2026-12-17T11:17:51+00:00'
 claimed_head: a3f5e456551f42351e525d21773d204d6d8693c3
 seal_output: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-noema-R5-resp.md
@@ -157,6 +159,14 @@ reassigned_from: ravi-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T11:10:40+00:00, age 125m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T13:15:34+00:00'
+reviewed_at: '2026-12-17T14:19:01+00:00'
+reviewed_by_fallback: forward after ?m deadline
+review_wait_minutes: 188.3
+review:
+  by: Forward-agent
+  verdict: 'no'
+  evidence: checks 4/5 resp_bind exit 1 hq_pointer absent HQ.json sample 1/5 wrong
+  at: '2026-12-17T14:19:01+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
