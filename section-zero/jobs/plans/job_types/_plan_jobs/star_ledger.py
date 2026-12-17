@@ -315,6 +315,16 @@ def parse_attempt(fm):
         'minted': minted, 'claimed': ts(fm.get('claimed_at')), 'done': done,
         'claimed_by': str(fm.get('claimed_by') or ''), 'skill_sha': str(fm.get('skill_sha') or ''),
         'reviews': reviews, 'history_reviews': history_reviews,
+        # D59 deadline drain (r-1376 ask 1, queueR329 view): a review
+        # reassigned after the 30m deadline (check-review file-op or
+        # same-side fallback judgment) drains lifecycle, census-visible
+        # here, but never counts toward a star -- check-review counts
+        # only after planted-bad guard per lane x class (D57), judgment
+        # star stays other-side only. review_ok refuses both by-vocab.
+        'deadline_drain': (
+            {'from': str(fm.get('reassigned_from')), 'to': str(fm.get('reassigned_to') or ''),
+             'reason': str(fm.get('reassign_reason') or '')}
+            if fm.get('reassigned_from') else None),
         # MAIN-1950r: the side chat's own review (side_review.py stamp) — shown, never a star:
         # only an other-side review in `reviews` (review_ok) closes a round.
         'side_review': (lambda sr: {'by': str(sr.get('by')), 'verdict': str(sr.get('verdict', '')), 'at': ts(sr.get('at'))}
@@ -1162,6 +1172,18 @@ def selftest():
     _pa = parse_attempt(fm)
     check('side_review parsed', (_pa['side_review'] or {}).get('by'), 'Context-agent')
     check('side_review never a cross-review', review_ok(_pa), False)
+    # D59 deadline drain plants: reassigned stamps census-visible, never star
+    for _by, _to in [('check-review', 'check-review'), ('ravi-fallback', 'fallback-lane')]:
+        fm = front_matter("---\ninstance_id: X-ravi-R1\ntype_id: T\nlifecycle: DONE\n"
+                          "reassigned_from: noema-cross-review\nreassigned_to: %s\n"
+                          "reassign_reason: 'review deadline 30m exceeded'\n"
+                          "review: {by: %s, verdict: 'yes', at: '2026-12-16T23:00:00+00:00'}\n---\n" % (_to, _by))
+        _pa = parse_attempt(fm)
+        check('D59 deadline drain census ' + _to,
+              (_pa['deadline_drain'] or {}).get('to'), _to)
+        check('D59 deadline drain never star ' + _to, review_ok(_pa), False)
+    fm = front_matter("---\ninstance_id: X-ravi-R1\ntype_id: T\nreview: {by: Noema, verdict: 'yes', at: '2026-12-16T23:00:00+00:00'}\n---\n")
+    check('D59 no reassignment no drain', parse_attempt(fm)['deadline_drain'], None)
     print('\n'.join(cases))
     print(f"selftest {len(cases) - fails}/{len(cases)}")
     return 1 if fails else 0

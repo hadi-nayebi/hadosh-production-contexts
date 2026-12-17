@@ -4,45 +4,45 @@
 {"ts":"2026-12-16T23:04:00+00:00","stream":"watchdog1758","unit":"tldr-flaw-contract-checker+TLDR-NOEMA-v3","sha":"8ac0fbf7","minutes":2.25,"side":"noema"}
 {"ts":"2026-12-16T23:13:00+00:00","stream":"watchdog1805","unit":"rules15-17-mirror-verify+cli-note-load","sha":"n-2273","minutes":4,"side":"noema"}
 {"ts":"2026-12-16T23:13:00+00:00","stream":"watchdog1805","unit":"flaw-empty-payload+hourly-naive-ts-neg-minutes","sha":"n-2273","minutes":4,"side":"noema"}
-{"ts": "2026-12-16T23:21:00+00:00", "stream": "watchdog1813", "unit": "resp-debt-census-gate", "sha": "n-2275", "minutes": 4, "side": "noema"}
-{"ts": "2026-12-16T23:21:00+00:00", "stream": "watchdog1813", "unit": "d49-arbitrary-numbers-audit", "sha": "n-2275", "minutes": 3, "side": "noema"}
+{"ts": "2026-12-16T23:21:00+00:00", "stream": "watchdog1813", "unit": "resp-debt-census-gate", "sha": "n-2357", "minutes": 4, "side": "noema"}
+{"ts": "2026-12-16T23:21:00+00:00", "stream": "watchdog1813", "unit": "d49-arbitrary-numbers-audit", "sha": "n-2357", "minutes": 3, "side": "noema"}
 {"ts":"2026-12-16T23:25:00+00:00","stream":"watchdog1818","unit":"resp-debt-census-rerun","sha":"n-2278","minutes":3,"side":"noema"}
 {"ts":"2026-12-16T23:25:00+00:00","stream":"watchdog1818","unit":"stale-hourly-verify+r1263-answer","sha":"n-2278","minutes":2,"side":"noema"}
-{"ts": "2026-12-16T23:25:00+00:00", "stream": "objquest7", "unit": "hourly-freshness-gate+regen", "sha": "n-2279", "minutes": 10, "side": "noema"}
+{"ts": "2026-12-16T23:25:00+00:00", "stream": "objquest7", "unit": "hourly-freshness-gate+regen", "sha": "n-2357", "minutes": 10, "side": "noema"}
 {"ts":"2026-12-16T23:32:00+00:00","stream":"watchdog1823","unit":"r1262-deviation-round3-answers","sha":"n-2280","minutes":3,"side":"noema"}
 {"ts":"2026-12-16T23:32:00+00:00","stream":"watchdog1823","unit":"resp-debt+stale-object-verify-fresh-head","sha":"n-2280","minutes":2.5,"side":"noema"}
 {"ts":"2026-12-16T23:27:00+00:00","stream":"queueR310","unit":"same-round-registry-gate+u5t-mirror+u1t-stamp","sha":"n-2281","minutes":9,"side":"noema"}
 {"ts":"2026-12-16T23:35:00+00:00","stream":"watchdog1828","unit":"resp-debt-pick-blocked-census","sha":"n-2282","minutes":3,"side":"noema"}
 {"ts":"2026-12-16T23:35:00+00:00","stream":"watchdog1828","unit":"condenser-mint-starvation-verify","sha":"n-2282","minutes":2,"side":"noema"}
-{"ts": "2026-12-16T23:42:00+00:00", "stream": "watchdog1836", "unit": "ledger-pairing-diagnosis+a10-caveat", "sha": "n-2285", "minutes": 2.5, "side": "noema"}
-{"ts": "2026-12-16T23:42:00+00:00", "stream": "watchdog1836", "unit": "dashboard-drop8", "sha": "n-2285", "minutes": 2, "side": "noema"}
-{"ts": "2026-12-16T23:48:23+00:00", "stream": "watchdog1838", "unit": "fresh-mirror-mint-u9-u12", "sha": "n-2289", "minutes": 6, "side": "noema"}
-{"ts": "2026-12-16T23:48:23+00:00", "stream": "watchdog1838", "unit": "resp-debt-census-verify", "sha": "n-2289", "minutes": 2, "side": "noema"}
-{"ts": "2026-12-16T23:54:00+00:00", "stream": "watchdog1849", "unit": "kill-claimable-verify+resp-debt-census", "sha": "n-2292", "minutes": 5, "side": "noema"}
-{"ts": "2026-12-16T23:58:42+00:00", "stream": "watchdog1854", "unit": "workclaim-expiry-census+resp-debt-census+fresh-claimable-verify", "sha": "n-2294", "minutes": 5, "side": "noema"}
-{"ts": "2026-12-17T00:05:22+00:00", "stream": "watchdog1859", "unit": "panel-calibration-census+workclaim-expiry-recount+fresh-verify", "sha": "n-2298", "minutes": 6, "side": "noema"}
-{"ts": "2026-12-17T00:23:25.005379+00:00", "stream": "objquest22", "unit": "adopt-pages-gate+drop23+supervision", "sha": "n-2308", "minutes": 7, "side": "noema"}
-{"ts": "2026-12-17T00:51:00+00:00", "stream": "watchdog1948", "unit": "lane-tldr-backlog-recount+collision-draft-verify", "sha": "n-2311", "minutes": 5, "side": "noema"}
-{"ts": "2026-12-17T00:56:00+00:00", "stream": "watchdog1953", "unit": "lane-tldr-landing-clear+resp-debt-census", "sha": "n-2312", "minutes": 4, "side": "noema"}
-{"ts": "2026-12-17T00:27:13.570360+00:00", "stream": "objquest23", "unit": "jobcommit-rule19-mirror+drop24+supervision", "sha": "n-2310", "minutes": 6, "side": "noema"}
-{"ts": "2026-12-17T00:32:37.478769+00:00", "stream": "queueR315", "unit": "respond-r10+r1298-1300", "sha": "n-2310", "minutes": 9, "side": "noema"}
-{"ts": "2026-12-17T00:59:59.796041+00:00", "stream": "queueR316", "unit": "lane-tldr-batch-verify+safe-bundle-land", "sha": "n-2313", "minutes": 10, "side": "noema"}
-{"ts": "2026-12-17T01:04:23.775419+00:00", "stream": "queueR317", "unit": "deviation-consumer-pipeline-check", "sha": "n-2314", "minutes": 6, "side": "noema"}
-{"ts": "2026-12-17T01:06:33.540050+00:00", "stream": "objquest24", "unit": "rule19-mirror+expiry-carrier-parity+drop25+supervision", "sha": "n-2316", "minutes": 7, "side": "noema"}
-{"ts": "2026-12-17T01:09:47.294002+00:00", "stream": "queueR318", "unit": "asks-concept-warn+r1315", "sha": "n-2317", "minutes": 6, "side": "noema"}
-{"ts": "2026-12-17T01:11:32.282243+00:00", "stream": "objquest25", "unit": "dashboard-textdrop-gate+merge20-26+supervision", "sha": "n-2319", "minutes": 6, "side": "noema"}
-{"ts": "2026-12-17T01:15:11.164334+00:00", "stream": "queueR319", "unit": "mirror-check-land+r1319", "sha": "n-2322", "minutes": 5, "side": "noema"}
-{"ts": "2026-12-17T01:22:17.076230+00:00", "stream": "queueR320", "unit": "pace-guard+r1320-1322", "sha": "n-2325", "minutes": 6, "side": "noema"}
-{"ts": "2026-12-17T01:29:21.121040+00:00", "stream": "queueR321", "unit": "review-agreement-lane-ownership+r1323-1326", "sha": "n-2327", "minutes": 6, "side": "noema"}
-{"ts": "2026-12-17T01:34:44.234635+00:00", "stream": "queueR322", "unit": "mirror-consumer+r1327", "sha": "n-2329", "minutes": 6, "side": "noema"}
-{"ts": "2026-12-17T01:41:37.786257+00:00", "stream": "queueR323", "unit": "rule20-consumer+r1328-D57", "sha": "n-2333", "minutes": 6, "side": "noema"}
-{"ts": "2026-12-17T01:40:53.461452+00:00", "stream": "objquest26", "unit": "dashboard-drop-evasion-gate+drop27+supervision", "sha": "n-2334", "minutes": 28, "side": "noema"}
-{"ts": "2026-12-17T01:58:25.920141+00:00", "stream": "queueR324", "unit": "land-corrected-packs-r323+objquest26", "sha": "n-2335", "minutes": 7, "side": "noema"}
-{"ts": "2026-12-17T02:05:38.566479+00:00", "stream": "objquest27", "unit": "rule20-jobcommit-mirror+supervision", "sha": "n-2337", "minutes": 18, "side": "noema"}
-{"ts": "2026-12-17T02:07:10.953160+00:00", "stream": "queueR325", "unit": "ledger-reactivation-release+r1329-1333", "sha": "n-2338", "minutes": 9, "side": "noema"}
-{"ts": "2026-12-17T02:16:24.178935+00:00", "stream": "queueR326", "unit": "A76-by-vocab+history-census+r1332-1336", "sha": "n-2341", "minutes": 9, "side": "noema"}
-{"ts": "2026-12-17T02:31:31.873178+00:00", "stream": "objquest28", "unit": "rule21-input-landed-mirror+drop28+supervision", "sha": "n-2344", "minutes": 25, "side": "noema"}
-{"ts": "2026-12-17T02:39:55.589675+00:00", "stream": "queueR327", "unit": "skill-bias-pipeline-consumer+r1337-1348", "sha": "n-2345", "minutes": 14, "side": "noema"}
-{"ts": "2026-12-17T03:04:55.928143+00:00", "stream": "queueR328", "unit": "stamp-deadline-mint-block+A87+r1362-1364", "sha": "n-2349", "minutes": 14, "side": "noema"}
-{"ts": "2026-12-17T03:27:06.044048+00:00", "stream": "objquest29", "unit": "isolation-consumer+drop29+supervision", "sha": "n-2355", "minutes": 50, "side": "noema"}
-{"ts": "2026-12-17T03:33:00+00:00", "stream": "wakeup2228", "unit": "r1380-wakeup-gate-verify+d59-star-split", "sha": "n-2356", "minutes": 5, "side": "noema"}
+{"ts": "2026-12-16T23:42:00+00:00", "stream": "watchdog1836", "unit": "ledger-pairing-diagnosis+a10-caveat", "sha": "n-2357", "minutes": 2.5, "side": "noema"}
+{"ts": "2026-12-16T23:42:00+00:00", "stream": "watchdog1836", "unit": "dashboard-drop8", "sha": "n-2357", "minutes": 2, "side": "noema"}
+{"ts": "2026-12-16T23:48:23+00:00", "stream": "watchdog1838", "unit": "fresh-mirror-mint-u9-u12", "sha": "n-2357", "minutes": 6, "side": "noema"}
+{"ts": "2026-12-16T23:48:23+00:00", "stream": "watchdog1838", "unit": "resp-debt-census-verify", "sha": "n-2357", "minutes": 2, "side": "noema"}
+{"ts": "2026-12-16T23:54:00+00:00", "stream": "watchdog1849", "unit": "kill-claimable-verify+resp-debt-census", "sha": "n-2357", "minutes": 5, "side": "noema"}
+{"ts": "2026-12-16T23:58:42+00:00", "stream": "watchdog1854", "unit": "workclaim-expiry-census+resp-debt-census+fresh-claimable-verify", "sha": "n-2357", "minutes": 5, "side": "noema"}
+{"ts": "2026-12-17T00:05:22+00:00", "stream": "watchdog1859", "unit": "panel-calibration-census+workclaim-expiry-recount+fresh-verify", "sha": "n-2357", "minutes": 6, "side": "noema"}
+{"ts": "2026-12-17T00:23:25.005379+00:00", "stream": "objquest22", "unit": "adopt-pages-gate+drop23+supervision", "sha": "n-2357", "minutes": 7, "side": "noema"}
+{"ts": "2026-12-17T00:51:00+00:00", "stream": "watchdog1948", "unit": "lane-tldr-backlog-recount+collision-draft-verify", "sha": "n-2357", "minutes": 5, "side": "noema"}
+{"ts": "2026-12-17T00:56:00+00:00", "stream": "watchdog1953", "unit": "lane-tldr-landing-clear+resp-debt-census", "sha": "n-2357", "minutes": 4, "side": "noema"}
+{"ts": "2026-12-17T00:27:13.570360+00:00", "stream": "objquest23", "unit": "jobcommit-rule19-mirror+drop24+supervision", "sha": "n-2357", "minutes": 6, "side": "noema"}
+{"ts": "2026-12-17T00:32:37.478769+00:00", "stream": "queueR315", "unit": "respond-r10+r1298-1300", "sha": "n-2357", "minutes": 9, "side": "noema"}
+{"ts": "2026-12-17T00:59:59.796041+00:00", "stream": "queueR316", "unit": "lane-tldr-batch-verify+safe-bundle-land", "sha": "n-2357", "minutes": 10, "side": "noema"}
+{"ts": "2026-12-17T01:04:23.775419+00:00", "stream": "queueR317", "unit": "deviation-consumer-pipeline-check", "sha": "n-2357", "minutes": 6, "side": "noema"}
+{"ts": "2026-12-17T01:06:33.540050+00:00", "stream": "objquest24", "unit": "rule19-mirror+expiry-carrier-parity+drop25+supervision", "sha": "n-2357", "minutes": 7, "side": "noema"}
+{"ts": "2026-12-17T01:09:47.294002+00:00", "stream": "queueR318", "unit": "asks-concept-warn+r1315", "sha": "n-2357", "minutes": 6, "side": "noema"}
+{"ts": "2026-12-17T01:11:32.282243+00:00", "stream": "objquest25", "unit": "dashboard-textdrop-gate+merge20-26+supervision", "sha": "n-2357", "minutes": 6, "side": "noema"}
+{"ts": "2026-12-17T01:15:11.164334+00:00", "stream": "queueR319", "unit": "mirror-check-land+r1319", "sha": "n-2357", "minutes": 5, "side": "noema"}
+{"ts": "2026-12-17T01:22:17.076230+00:00", "stream": "queueR320", "unit": "pace-guard+r1320-1322", "sha": "n-2357", "minutes": 6, "side": "noema"}
+{"ts": "2026-12-17T01:29:21.121040+00:00", "stream": "queueR321", "unit": "review-agreement-lane-ownership+r1323-1326", "sha": "n-2357", "minutes": 6, "side": "noema"}
+{"ts": "2026-12-17T01:34:44.234635+00:00", "stream": "queueR322", "unit": "mirror-consumer+r1327", "sha": "n-2357", "minutes": 6, "side": "noema"}
+{"ts": "2026-12-17T01:41:37.786257+00:00", "stream": "queueR323", "unit": "rule20-consumer+r1328-D57", "sha": "n-2357", "minutes": 6, "side": "noema"}
+{"ts": "2026-12-17T01:40:53.461452+00:00", "stream": "objquest26", "unit": "dashboard-drop-evasion-gate+drop27+supervision", "sha": "n-2357", "minutes": 28, "side": "noema"}
+{"ts": "2026-12-17T01:58:25.920141+00:00", "stream": "queueR324", "unit": "land-corrected-packs-r323+objquest26", "sha": "n-2357", "minutes": 7, "side": "noema"}
+{"ts": "2026-12-17T02:05:38.566479+00:00", "stream": "objquest27", "unit": "rule20-jobcommit-mirror+supervision", "sha": "n-2357", "minutes": 18, "side": "noema"}
+{"ts": "2026-12-17T02:07:10.953160+00:00", "stream": "queueR325", "unit": "ledger-reactivation-release+r1329-1333", "sha": "n-2357", "minutes": 9, "side": "noema"}
+{"ts": "2026-12-17T02:16:24.178935+00:00", "stream": "queueR326", "unit": "A76-by-vocab+history-census+r1332-1336", "sha": "n-2357", "minutes": 9, "side": "noema"}
+{"ts": "2026-12-17T02:31:31.873178+00:00", "stream": "objquest28", "unit": "rule21-input-landed-mirror+drop28+supervision", "sha": "n-2357", "minutes": 25, "side": "noema"}
+{"ts": "2026-12-17T02:39:55.589675+00:00", "stream": "queueR327", "unit": "skill-bias-pipeline-consumer+r1337-1348", "sha": "n-2357", "minutes": 14, "side": "noema"}
+{"ts": "2026-12-17T03:04:55.928143+00:00", "stream": "queueR328", "unit": "stamp-deadline-mint-block+A87+r1362-1364", "sha": "n-2357", "minutes": 14, "side": "noema"}
+{"ts": "2026-12-17T03:27:06.044048+00:00", "stream": "objquest29", "unit": "isolation-consumer+drop29+supervision", "sha": "n-2357", "minutes": 50, "side": "noema"}
+{"ts": "2026-12-17T03:32:52.241639+00:00", "stream": "queueR329", "unit": "d59-deadline-drain-census+rootcause-view+r1365-1379", "sha": "n-2357", "minutes": 27, "side": "noema"}
