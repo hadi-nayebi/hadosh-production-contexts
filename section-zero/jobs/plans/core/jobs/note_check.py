@@ -67,8 +67,8 @@ def check(path, instance=None, require=(), words=(), equal=(), git=False):
     if instance is not None:
         if v.get("instance") != instance:
             return False, f"instance {v.get('instance')!r} != {instance!r}"
-        if not stem.startswith(instance):
-            return False, f"filename {stem!r} does not start with instance {instance!r}"
+        if stem != instance and not stem.startswith(instance + "-"):
+            return False, f"filename {stem!r} is not instance {instance!r} or {instance + '-<kind>'!r}"
     for k in require:
         if v.get(k, "").strip().lower() in BAD_VAL:
             return False, f"note key {k} missing or empty"
@@ -78,31 +78,69 @@ def check(path, instance=None, require=(), words=(), equal=(), git=False):
     for k, want in equal:
         if v.get(k) != want:
             return False, f"note {k} {v.get(k)!r} != {want!r}"
-    ph = re.search(r'<[a-z][a-z0-9_]*>', text)
+    ph = re.search(r'<[A-Za-z][A-Za-z0-9_-]*(?: [A-Za-z0-9_-]+)*>', text)
     if ph:
         return False, f"unfilled placeholder {ph.group(0)}"
     if git:
+        # Landed means present at HEAD with these bytes: a staged-but-uncommitted
+        # file is in the index (ls-files passes it) yet nothing has landed, and a
+        # file edited after landing no longer matches the landed note.
         d = os.path.dirname(os.path.abspath(path))
-        r = subprocess.run(["git", "-C", d, "ls-files", "--error-unmatch", os.path.basename(path)],
-                           capture_output=True)
+        top = subprocess.run(["git", "-C", d, "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+        if top.returncode != 0:
+            return False, f"{path} not in a git repository (not landed)"
+        rel = os.path.relpath(os.path.abspath(path), top.stdout.strip())
+        if rel.startswith(".."):
+            return False, f"{path} outside its git repository (not landed)"
+        r = subprocess.run(["git", "-C", top.stdout.strip(), "show", f"HEAD:{rel}"], capture_output=True)
         if r.returncode != 0:
-            return False, f"{path} not tracked at HEAD (not landed)"
+            return False, f"{path} not at HEAD (not landed)"
+        if r.stdout != open(path, "rb").read():
+            return False, f"{path} differs from HEAD (edited after landing?)"
     return True, f"note {stem} proven"
 
 
 def _parse(argv):
     a = {"require": [], "words": [], "equal": [], "instance": None, "git": False}
-    path, i = None, 0
+    path, i, seen = None, 0, set()
     while i < len(argv):
         x = argv[i]
-        if x == "--instance": a["instance"] = argv[i + 1]; i += 2
-        elif x == "--require": a["require"] = [k for k in argv[i + 1].split(",") if k]; i += 2
-        elif x == "--words": a["words"] = [(k, int(n)) for k, n in (p.split(":") for p in argv[i + 1].split(",") if p)]; i += 2
-        elif x == "--equal": a["equal"] = [tuple(p.split("=", 1)) for p in argv[i + 1].split(";") if p]; i += 2
-        elif x == "--git": a["git"] = True; i += 1
-        else: path = x; i += 1
+        if x in ("--instance", "--require", "--words", "--equal"):
+            if x in seen:
+                raise ValueError(f"duplicate flag {x}")
+            seen.add(x)
+            if i + 1 >= len(argv) or argv[i + 1].startswith("--"):
+                raise ValueError(f"{x} needs a value")
+            val = argv[i + 1]; i += 2
+            if x == "--instance":
+                a["instance"] = val
+            elif x == "--require":
+                a["require"] = [k for k in val.split(",") if k]
+                if not a["require"]:
+                    raise ValueError("--require needs at least one key")
+            elif x == "--words":
+                for part in val.split(","):
+                    k, sep, n = part.partition(":")
+                    if not sep or not k or not re.fullmatch(r"[0-9]+", n) or int(n) < 1:
+                        raise ValueError(f"--words entry {part!r} is not key:positive-count")
+                    a["words"].append((k, int(n)))
+            else:
+                for part in val.split(";"):
+                    k, sep, want = part.partition("=")
+                    if not sep or not k:
+                        raise ValueError(f"--equal entry {part!r} is not key=value")
+                    a["equal"].append((k, want))
+        elif x == "--git":
+            if x in seen:
+                raise ValueError("duplicate flag --git")
+            seen.add(x); a["git"] = True; i += 1
+        elif x.startswith("-"):
+            raise ValueError(f"unknown flag {x}")
+        else:
+            if path is not None:
+                raise ValueError("more than one note path")
+            path = x; i += 1
     return path, a
-
 
 def selftest():
     d = tempfile.mkdtemp()
@@ -126,7 +164,25 @@ def selftest():
         ("equal mismatch", check(good_i, "JOB-u1-3", [], [], [("result", "other")]), False),
         ("placeholder left", check(mk("JOB-p-submit.md", "# JOB-p-submit\ninstance: JOB-p\nresult: wrote <asset_id> to the registry\n"), "JOB-p"), False),
         ("--git untracked", check(good_r, git=True), False),
+        ("placeholder uppercase", check(mk("JOB-q-submit.md", "# JOB-q-submit\ninstance: JOB-q\nresult: wrote <ASSET_ID> to the registry\n"), "JOB-q"), False),
+        ("placeholder hyphen", check(mk("JOB-s-submit.md", "# JOB-s-submit\ninstance: JOB-s\nresult: wrote <asset-id> to the registry\n"), "JOB-s"), False),
+        ("instance prefix collision", check(mk("JOB-u1-30-submit.md", "# JOB-u1-30-submit\ninstance: JOB-u1-3\nresult: plan rows written and checked\n"), "JOB-u1-3"), False),
     ]
+    # --git: staged-but-uncommitted is in the index, not at HEAD; committed bytes pass.
+    subprocess.run(["git", "init", "-q", d], capture_output=True)
+    subprocess.run(["git", "-C", d, "config", "user.email", "a@b.c"], capture_output=True)
+    subprocess.run(["git", "-C", d, "config", "user.name", "a"], capture_output=True)
+    subprocess.run(["git", "-C", d, "add", "r-41.md"], capture_output=True)
+    cases.append(("--git staged not landed", check(good_r, git=True), False))
+    subprocess.run(["git", "-C", d, "commit", "-qm", "note"], capture_output=True)
+    cases.append(("--git committed", check(good_r, git=True), True))
+    for argv in (["x.md", "--instance"], ["x.md", "--words", "result:abc"], ["x.md", "--words", "result:-1"],
+                 ["x.md", "--words", "result:0"], ["--bogus", "x.md"], ["x.md", "y.md"],
+                 ["x.md", "--require", "a", "--require", "b"], ["x.md", "--equal", "result"]):
+        try:
+            _parse(argv); cases.append((f"parse refuses {argv}", (True, ""), False))
+        except ValueError:
+            cases.append((f"parse refuses {argv}", (False, ""), False))
     ok = sum((r[0] is want) for _, r, want in cases)
     for name, r, want in cases:
         if r[0] is not want: print("FAIL", name, r)
@@ -137,7 +193,10 @@ def selftest():
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--selftest"]:
         sys.exit(selftest())
-    path, a = _parse(sys.argv[1:])
+    try:
+        path, a = _parse(sys.argv[1:])
+    except ValueError as e:
+        print(f"REFUSED {e}"); sys.exit(2)
     if not path:
         print(__doc__); sys.exit(2)
     ok, why = check(path, a["instance"], a["require"], a["words"], a["equal"], a["git"])
