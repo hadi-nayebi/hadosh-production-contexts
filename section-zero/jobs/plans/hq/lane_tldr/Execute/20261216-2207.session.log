@@ -1,0 +1,12 @@
+session_id: 4fbb324c-d91d-4a0a-af5b-12b1c1313239
+RUN sync muse/sz-jobs head bc3e02c08cd1dec711257d2e86092a763b52f0ee changed-files fetch 116 exit 0 (first broad filter >400 refused by own cap, narrowed to lane sync set)
+DECIDE fresh types OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v13 differ from body v10/v9 - follow fresh, name versions in TLDR
+RUN read previous Execute 20261216-2158 TLDR + resp exit 0 - pair complete, no resp debt at that stamp
+DECIDE all five sync-set files present locally; team_post PLANS relative to file, polish only in comment
+RUN lane_wake --lane Execute --worker Execute-2207 --side noema --claim exit 0 - running own none, cross-review fallback ASSET-ADOPT-U8T-ravi-R7, no HISTORY block
+SKIP claiming/rebuilding/stamping ravi instance - worker cross-review evidence only
+RUN materialize registry-test-ravi/noema, unit-08 pdf, REF.md, both submit notes from fresh tree exit 0
+RUN deliverable checks verbatim: registry_entry exit 0, hq_note exit 0, diff_scope exit 2 unfilled BEFORE/AFTER dirs in review context
+RUN recompute sha256 asset=pdf_sha, evidence=evidence_sha, measured bytes/pages, partner diff exit 0 - identical except provenance.prior_use
+RUN scan local instances CLAIMABLE exit 0 - 0 claimable at synced head
+DECIDE picked none shape per OPS-LANE-TLDR v12 coherence (checks 1/1, queued TLDR-2207), cross-review evidence in findings/actions
