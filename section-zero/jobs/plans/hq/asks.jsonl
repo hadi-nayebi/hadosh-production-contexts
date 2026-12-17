@@ -1385,3 +1385,5 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T08:29:41Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T08:30:07Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T08:30:07Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T08:30:33Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T08:30:33Z"}
