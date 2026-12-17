@@ -92,7 +92,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U6T-ravi-R5
 type_version: 6
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-ADOPT v6 test round R5 (ravi): adopt pre-existing unit-06 storyboard PDF plans/context/units/unit-06/unit-06-storyboard-v4.pdf (Hadi-scored v4, in git; v5 PDF not in git) into per-side
   test registry plans/context/assets/registry-test-ravi.json as ADOPT-U6-STORYBOARD-V4-PDF; evidence plans/context/units/unit-06/CARRY_CHECK_U5.md names asset_path verbatim with sha256; new input after
@@ -161,6 +161,7 @@ history:
 - '2026-12-17T00:54:26+00:00 DONE->SUBMITTED side-review revert: own-side lane stamp (MAIN-1912f fallback) took the single cross-review slot; kept as side_review, cross-review from noema still owed (Hadi
   19:47, MAIN-1950r)'
 - 2026-12-17T01:01:21+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent (C110, MAIN-1950r)
+- 2026-12-17T03:04:53+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T00:12:05+00:00'
 seal_output: plans/context/assets/registry-test-ravi.json
 side_review:
@@ -183,6 +184,13 @@ reverted_reviews:
   at: '2026-12-17T00:32:10+00:00'
   reverted_at: '2026-12-17T00:54:26+00:00'
   reason: own-side lane stamp (MAIN-1912f fallback) took the single cross-review slot; kept as side_review, cross-review from noema still owed (Hadi 19:47, MAIN-1950r)
+reviewed_at: '2026-12-17T03:04:53+00:00'
+review_wait_minutes: 180.6
+review:
+  by: noema-Execute-agent
+  verdict: 'yes'
+  evidence: 'cross-review Execute 2158: 5/5 sampled true, registry unique, sha match, bytes/pages recomputed'
+  at: '2026-12-17T03:04:53+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry
