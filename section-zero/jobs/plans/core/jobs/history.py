@@ -19,25 +19,58 @@ import jobs
 
 LANE_TLDR = os.environ.get("JOBS_LANE_TLDR_DIR", "plans/hq/lane_tldr")
 BAD = ("REJECTED", "KILLED", "ESCALATED", "BLOCKED")
+# objquest147 plants: lifecycle 'rejected' escaped the injection entirely;
+# review-as-string / history-as-dict / redo_of-as-list / numeric done_at /
+# numeric type_id crashed it; attempt_history-as-string printed one line per
+# character; redo_of '../../x' would read outside the instance dir. A history
+# block that crashes or cannot see a peer is a recorded mistake repeated.
+_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
+
+def _safe_id(v):
+    return isinstance(v, str) and bool(_ID.match(v)) and ".." not in v
+
+def _lc(fm):
+    v = fm.get("lifecycle") if isinstance(fm, dict) else None
+    return v.strip().upper() if isinstance(v, str) else ""
+
+def _review(fm):
+    rv = fm.get("review") if isinstance(fm, dict) else None
+    if isinstance(rv, dict): return rv
+    if isinstance(rv, str) and rv.strip(): return {"evidence": rv}
+    return {}
+
+def _cause(ofm):
+    c = _review(ofm).get("evidence") or ofm.get("reviewer_cause")
+    if c: return c
+    hist = ofm.get("history")
+    if isinstance(hist, str): return hist
+    if isinstance(hist, list) and hist: return hist[-1]
+    if isinstance(hist, dict): return hist.get("cause") or hist.get("evidence") or ""
+    return ""
 
 def _inst(iid):
+    if not _safe_id(iid): return None
     p = jobs.inst_path(iid)
     return jobs.read(p)[0] if os.path.exists(p) else None
 
 def chain(fm):
-    out, seen, cur = [], set(), fm.get("redo_of")
-    while cur and cur not in seen:
+    out, seen, cur = [], set(), fm.get("redo_of") if isinstance(fm, dict) else None
+    while cur:
+        if not _safe_id(cur):
+            out.append((str(cur), None)); break
+        if cur in seen: break
         seen.add(cur); prev = _inst(cur); out.append((cur, prev))
-        cur = (prev or {}).get("redo_of")
+        cur = (prev or {}).get("redo_of") if isinstance(prev, dict) else None
     return out
 
 def lane_files(ids):
     # wake2338 plants: bare substring claimed JOB-R10's log for JOB-R1 and
     # type T-EXTENDED's log for type T. Ids match on token boundaries only.
-    pats = [re.compile(r"(?<![A-Za-z0-9_-])" + re.escape(i) + r"(?![A-Za-z0-9_-])") for i in ids if i]
+    pats = [re.compile(r"(?<![A-Za-z0-9_-])" + re.escape(i) + r"(?![A-Za-z0-9_-])") for i in ids if isinstance(i, str) and i]
     if not pats: return []
     hits = []
     for f in sorted(glob.glob(os.path.join(LANE_TLDR, "*", "*")) + glob.glob(os.path.join(os.path.dirname(LANE_TLDR.rstrip("/")), "lane_wakeup", "*", "*"))):  # WAKEUP rename: legacy lane_tldr + new lane_wakeup (Hadi 22:19-22:22)
+        if not os.path.isfile(f): continue
         try: txt = open(f, errors="replace").read()
         except Exception: continue
         if any(p.search(txt) for p in pats): hits.append(f)
@@ -49,58 +82,61 @@ def history_flags(fm):
     own = this instance / its redo chain was tried before (the signal);
     type = only other instances of the type, parked problems, or type lane
     files. Peer-only history must never print OWN (planted in selftest)."""
-    iid, tid = fm["instance_id"], fm.get("type_id")
+    iid = fm.get("instance_id") if isinstance(fm, dict) else None
+    tid = fm.get("type_id") if isinstance(fm, dict) else None
+    if not isinstance(tid, str): tid = None
     ch = chain(fm)
     own = bool(fm.get("changes") or fm.get("killed_count") or fm.get("attempt_history")
                or ch or fm.get("reviewer_cause"))
-    typ = os.path.exists(os.path.join(jobs.TYPES, "_later", f"{tid}.md")) or bool(lane_files([tid]))
+    typ = bool(tid and _safe_id(tid) and os.path.exists(os.path.join(jobs.TYPES, "_later", f"{tid}.md"))) or bool(lane_files([tid]))
     if not typ:
         for ofm in (o for _, o, _ in jobs.all_inst()):
-            if ofm.get("type_id") == tid and ofm["instance_id"] != iid and \
-               ofm.get("lifecycle") in BAD + ("DONE", "SUBMITTED", "SEALED"):
+            if isinstance(ofm, dict) and tid and ofm.get("type_id") == tid and ofm.get("instance_id") != iid and \
+               _lc(ofm) in BAD + ("DONE", "SUBMITTED", "SEALED"):
                 typ = True; break
     return own, typ
 
 def history_block(fm):
-    iid, tid = fm["instance_id"], fm.get("type_id")
+    iid = fm.get("instance_id") if isinstance(fm, dict) else None
+    tid = fm.get("type_id") if isinstance(fm, dict) else None
+    if not isinstance(tid, str): tid = None
     lines, read = [], []
     if fm.get("changes") or fm.get("killed_count"):
         lines.append(f"- this instance was reactivated {fm.get('attempts', 0)}x, killed {fm.get('killed_count', 0)}x; changes made: {fm.get('changes')}")
-    for h in fm.get("attempt_history") or []:
+    _ah = fm.get("attempt_history")
+    for h in (_ah if isinstance(_ah, list) else [_ah] if _ah else []):
         if isinstance(h, dict):
             lines.append(f"- earlier attempt {h.get('id')} by {h.get('by')} at {h.get('at')}: {h.get('verdict')} — {h.get('cause')}")
         else: lines.append(f"- earlier attempt: {h}")   # wake2338 plant: string entry crashed the injection
     ch = chain(fm)
     for pid, prev in ch:
-        p = jobs.inst_path(pid); read.append(p)
+        if _safe_id(pid): read.append(jobs.inst_path(pid))
         if prev is None: lines.append(f"- previous attempt {pid}: file missing in git (link broken — report it as a finding)"); continue
-        rv = prev.get("review") or {}
+        rv = _review(prev)
         lines.append(f"- previous attempt {pid} ({prev.get('lifecycle')}) by {prev.get('claimed_by')}: "
                      f"reviewer {rv.get('by')} said: {rv.get('evidence') or prev.get('reviewer_cause')}")
     if fm.get("reviewer_cause") and not ch:
         lines.append(f"- reviewer cause carried on this redo: {fm['reviewer_cause']}")
-    own_ids = [iid] + [pid for pid, _ in ch] if (ch or fm.get("changes") or fm.get("killed_count")) else [pid for pid, _ in ch]
+    own_ids = ([iid] if isinstance(iid, str) else []) + [pid for pid, _ in ch] if (ch or fm.get("changes") or fm.get("killed_count")) else [pid for pid, _ in ch]
     lf = lane_files(own_ids) if own_ids else []
     read += lf
-    peers, done, allfm = [], [], [ofm for _, ofm, _ in jobs.all_inst()]  # wake2338: one scan, was two (1.5s/block on 36 instances)
+    peers, done, allfm = [], [], [ofm for _, ofm, _ in jobs.all_inst() if isinstance(ofm, dict)]  # wake2338: one scan, was two (1.5s/block on 36 instances)
     for ofm in allfm:
-        if ofm.get("type_id") == tid and ofm["instance_id"] != iid and ofm.get("lifecycle") in BAD:
-            hist = ofm.get("history")
-            cause = ((ofm.get("review") or {}).get("evidence") or ofm.get("reviewer_cause")
-                     or (hist if isinstance(hist, str) else (hist or [""])[-1]))  # wake2338: string history gave last char
-            peers.append((ofm.get("done_at") or ofm.get("claimed_at") or "", ofm["instance_id"], ofm.get("lifecycle"), str(cause)[:240]))
+        if tid and ofm.get("type_id") == tid and isinstance(ofm.get("instance_id"), str) and ofm["instance_id"] != iid and _lc(ofm) in BAD:
+            peers.append((str(ofm.get("done_at") or ofm.get("claimed_at") or ""), ofm["instance_id"], _lc(ofm), str(_cause(ofm))[:240]))
     peers.sort(reverse=True)
     for _, pid, lc, cause in peers[:3]:
         lines.append(f"- same type, other job {pid} ({lc}): {cause}")
-    done = sorted(((ofm.get("done_at") or "", ofm["instance_id"], (ofm.get("review") or {}).get("evidence"))
-                   for ofm in allfm if ofm.get("type_id") == tid and ofm["instance_id"] != iid
-                   and ofm.get("lifecycle") in ("DONE", "SUBMITTED", "SEALED")), reverse=True)[:2]
+    done = sorted(((str(ofm.get("done_at") or ""), ofm["instance_id"], _review(ofm).get("evidence"))
+                   for ofm in allfm if tid and ofm.get("type_id") == tid and isinstance(ofm.get("instance_id"), str) and ofm["instance_id"] != iid
+                   and _lc(ofm) in ("DONE", "SUBMITTED", "SEALED")), reverse=True)[:2]
     for _, pid, ev in done:
-        read.append(jobs.inst_path(pid))
+        if _safe_id(pid): read.append(jobs.inst_path(pid))
         if ev: lines.append(f"- earlier round {pid} passed; reviewer noted: {str(ev)[:240]}")
     read += lane_files([tid])[-3:]          # newest lane TLDR/response/session files that ran this type
-    later = os.path.join(jobs.TYPES, "_later", f"{tid}.md")
-    if os.path.exists(later): read.append(later)
+    if tid and _safe_id(tid):
+        later = os.path.join(jobs.TYPES, "_later", f"{tid}.md")
+        if os.path.exists(later): read.append(later)
     # queueR287 (r-1122 picker history manifest mismatch, twice = gate): a cause
     # carrying an embedded "\n- " inflated the manifest line count in lane_wake.
     # One history entry = one physical line, always.
@@ -149,9 +185,31 @@ def selftest():
     w("I", {"lifecycle": "KILLED", "history": "first\n- fake second entry"})
     h = history_block(jobs.read(jobs.inst_path("C"))[0])
     assert sum(1 for l in h.splitlines() if l.strip().startswith("- ")) == 2 and "fake second entry" in h; ok += 1  # queueR287 embedded newline cannot inflate manifest count
-    print(f"history selftest PASS {ok}/13")
+    w("J", {"lifecycle": "rejected", "review": "string evidence cause"})
+    assert "string evidence cause" in history_block(jobs.read(jobs.inst_path("C"))[0]); ok += 1  # objquest147: case lifecycle + string review bind
+    w("K", {"lifecycle": "KILLED", "history": {"cause": "dict cause"}})
+    assert "dict cause" in history_block(jobs.read(jobs.inst_path("C"))[0]); ok += 1  # objquest147: dict history, no KeyError
+    w("L", {"lifecycle": "CLAIMABLE", "attempt_history": "w9 failed once"})
+    h = history_block(jobs.read(jobs.inst_path("L"))[0])
+    assert "w9 failed once" in h and "\n- earlier attempt: w\n" not in h + "\n"; ok += 1  # objquest147: string attempt_history is one entry
+    w("M", {"lifecycle": "CLAIMABLE", "redo_of": ["B"]})
+    assert "link broken" in history_block(jobs.read(jobs.inst_path("M"))[0]); ok += 1  # objquest147: list redo_of, no crash
+    w("N", {"lifecycle": "CLAIMABLE", "redo_of": "../../secret"})
+    assert "link broken" in history_block(jobs.read(jobs.inst_path("N"))[0]); ok += 1  # objquest147: traversal redo_of never read
+    w("O", {"lifecycle": "REJECTED", "done_at": 123, "reviewer_cause": "numeric date cause"})
+    assert "numeric date cause" in history_block(jobs.read(jobs.inst_path("C"))[0]); ok += 1  # objquest147: numeric done_at sorts
+    assert history_flags({"instance_id": "X", "type_id": 7}) == (False, False); ok += 1  # objquest147: numeric type_id, no crash
+    assert _cli_ok(["--selftest"]) and _cli_ok(["B-R"]) and not _cli_ok(["--selftest", "extra"]) and not _cli_ok(["--bogus"]) and not _cli_ok(["../../secret"]); ok += 1  # objquest147: exact CLI
+    print(f"history selftest PASS {ok}/21")
+
+def _cli_ok(argv):
+    return argv == ["--selftest"] or (len(argv) == 1 and _safe_id(argv[0]))
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--selftest"]: selftest()
-    elif len(sys.argv) == 2: print(history_block(jobs.read(jobs.inst_path(sys.argv[1]))[0]), end="")
-    else: sys.exit(__doc__)
+    elif _cli_ok(sys.argv[1:]):
+        _p = jobs.inst_path(sys.argv[1])
+        if not os.path.exists(_p): print(f"history: no such instance {sys.argv[1]}", file=sys.stderr); sys.exit(1)
+        print(history_block(jobs.read(_p)[0]), end="")
+    else:
+        print("usage: history.py <instance_id> | --selftest", file=sys.stderr); sys.exit(2)
