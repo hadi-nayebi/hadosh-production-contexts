@@ -1,0 +1,13 @@
+session_id: execute-0104-1f5ef3396de34eb6
+RUN sync.py diff-first changed-files fetch 211 from head 23ae392acd07510b5e55a3ef5126ab9db2e90e34 exit 0
+DECIDE follow fresh OPS-LANE-WAKEUP v14 / RESPOND v14 over scheduled TLDR v10 / RESPOND v9
+RUN read previous pair 20261217-0058 + resp, types, lanes.noema.yaml exit 0
+RUN lane_wake.py --lane Execute --worker Execute-0110 --side noema --claim exit 0 claimed OPS-LANE-WAKEUP-noema-R2
+DECIDE picked instance is the WAKEUP v14 test R2 itself; report_file Forward TEST file plus Execute stamp WAKEUP copy; lane fill Forward vs Execute claim named as finding
+RUN source pin blob-sha verify type/lanes/STANDARDS exit 0 all equal
+RUN jobs.py seal OPS-LANE-WAKEUP-noema-R2 exit 0 SUBMITTED claimed_by Execute-0110, ENG-seal-06091457 queued
+RUN deliverable check1 verbatim exit 0
+BLOCKED deliverable check2 verbatim exit 1 seal-check step: split('---',2) truncation F7 plus claimed_by Execute not Forward; report BLOCKED shape checks 1/2, instance not hand-edited
+SKIP team/HQ/inbox/voice/review own output — agent layer
+DECIDE commit instance+reports+log via gh_batch, read back at remote head
+BLOCKED gh_batch manifest with instance refused exit 3 lifecycle unparseable; landing reports+log only, instance queued CLAIM-Execute-0110/ENG-seal-06091457
