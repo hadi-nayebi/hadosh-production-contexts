@@ -169,6 +169,12 @@ critique:
   verdict: flagged
   note: 'TestB 0534 pass1: audit HELD p0 C13 paired copy PDF-RAISE10-U4-ravi-R5 shares target/may_create RAISE10_d48f5defee64a2debcb4e1f0bfaaaeff51c85f59-noema-r5.md+.build.log (per-side pdf/consolidation named, report/log not; second run overwrites first, checks bind same raise file). Pins 4/4 git-blob match both copies, same input_sha 8e32d486, type_version 9=type v9, objective R5 exact, HELD exact; noema legibility CAL2 CANCELLED named in held_on re-pin, ravi CAL2 DONE. Fix mint-side side-name report+log both copies then re-critique; covered A-294 (RAISE10 U2/U3/U4/U5).'
   side: ravi
+- pass: 2
+  by: approve1
+  at: '2026-12-17T18:13:54+00:00'
+  verdict: flagged
+  note: 'pass2 Noema approve1 flagged: audit C2 depends_on LEGIBILITY CAL copy CANCELLED (input can never arrive, remint on live producer) + C17 target_files names foreign LEGIBILITY CAL instance; source pins blob-match fresh tree, C1/C7 sparse artifacts verified false; owner Ravi mint side fix both copies then pass3'
+  side: noema
 minted_by: ravi
 held_count: 1
 history:

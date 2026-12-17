@@ -169,6 +169,12 @@ critique:
   verdict: flagged
   note: 'audit HELD p0 C13 paired noema R7 shares target/may_create RAISE10_acb52bb8 .md+.build.log (pair diff: only pdf/consolidation/submit side-named, raise-file+build-log identical); HELD reservoir spare beyond 5 stars, approved unit-02 dry-run accept_output false, v9 current, sources 4/4 exist; same fault as noema copy flagged 0526, side-name raise outputs before claimable'
   side: ravi
+- pass: 2
+  by: approve1
+  at: '2026-12-17T18:13:55+00:00'
+  verdict: flagged
+  note: 'pass2 Noema approve1 flagged: audit C17 target_files names foreign LEGIBILITY CAL instance (seal against another copy, retarget this instance both copies or remint); pair noema copy also C2 cancelled CAL dep; source pins blob-match fresh tree, C1/C7 sparse artifacts verified false; owner Ravi mint side then pass3'
+  side: noema
 minted_by: ravi
 held_count: 1
 history:

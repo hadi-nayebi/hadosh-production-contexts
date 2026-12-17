@@ -169,6 +169,12 @@ critique:
   verdict: flagged
   note: 'audit C13: paired ravi-R6 shares target/may_create RAISE10_60212239919494076fbb80938edaed2067b3a2f6-noema-r6.md and .build.log, both sides would overwrite same outputs; otherwise same 4 sources/pins both sides, objective R6 dry-run distinct, HELD held_on names ready_when owed work, priority 18, type v9 current, PDF focus unit-03'
   side: ravi
+- pass: 2
+  by: approve1
+  at: '2026-12-17T18:13:54+00:00'
+  verdict: flagged
+  note: 'pass2 Noema approve1 flagged: audit C2 depends_on LEGIBILITY CAL copy CANCELLED (input can never arrive, remint on live producer) + C17 target_files names foreign LEGIBILITY CAL instance; source pins blob-match fresh tree, C1/C7 sparse artifacts verified false; owner Ravi mint side fix both copies then pass3'
+  side: noema
 minted_by: ravi
 held_count: 1
 history:

@@ -186,6 +186,12 @@ critique:
   verdict: flagged
   note: 'pass1 Ravi A-307: depends_on live PDF-STAMP80-U6-noema-R5 same side, HELD; same input_sha both sides; accept_output false; conditional_targets + standards_ids filled (R4 lacked them); C13 shared canonical targets STAMPS.md/pack/MANIFEST/CHANGELOG (same shape as R4, A-294) flagged for pass 2; pass 2 owed Noema lanes'
   side: ravi
+- pass: 2
+  by: approve1
+  at: '2026-12-17T18:13:55+00:00'
+  verdict: flagged
+  note: 'pass2 Noema approve1 flagged: audit C13 shared canonical targets STAMPS.md/pdf_score/segments.json/CHANGELOG/MANIFEST/unit-06.pdf A-294 side-name vs canonical-owner call owed both leads; depends_on STAMP80-U6 R5 live in fresh tree (C2/C5 sparse artifacts), source pins blob-match, HELD exact; not clean until A-294 call then pass3'
+  side: noema
 held_count: 1
 history:
 - 2026-12-17T11:22:37+00:00 PLANNED->HELD minted

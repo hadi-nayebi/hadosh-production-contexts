@@ -169,6 +169,12 @@ critique:
   verdict: flagged
   note: 'audit C13: paired noema-R5 shares RAISE10_d48f5defee64a2debcb4e1f0bfaaaeff51c85f59-ravi-r5.md/.build.log target+may_create outputs; same unit-04 source blob both sides, objective R5 dry-run, HELD held_on exact, priority 18, type v9 current; side-specific output paths needed before claimable'
   side: ravi
+- pass: 2
+  by: approve1
+  at: '2026-12-17T18:13:55+00:00'
+  verdict: flagged
+  note: 'pass2 Noema approve1 flagged: audit C17 target_files names foreign LEGIBILITY CAL instance (seal against another copy, retarget this instance both copies or remint); pair noema copy also C2 cancelled CAL dep; source pins blob-match fresh tree, C1/C7 sparse artifacts verified false; owner Ravi mint side then pass3'
+  side: noema
 minted_by: ravi
 held_count: 1
 history:

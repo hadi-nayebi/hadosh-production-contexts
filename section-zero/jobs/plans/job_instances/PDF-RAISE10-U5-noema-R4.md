@@ -168,6 +168,12 @@ critique:
   verdict: flagged
   note: 'pass1: audit HELD p0 C13 paired ravi R4 shares target/may_create RAISE10_312ff402.md+.build.log and legibility_checklist/note MISSING outputs (A-277 class, second run overwrites first); HELD reservoir held_on legibility MISSING/score/chain_makers/build_entry, approved unit-05 dry-run accept_output false; 4/4 source pins match git hash-object, dep PDF-FINAL100-U05-ravi-ADOPT DONE, type v9 current; side-name shared outputs and re-pin at consumption before claimable'
   side: ravi
+- pass: 2
+  by: approve1
+  at: '2026-12-17T18:13:53+00:00'
+  verdict: clean
+  note: 'pass2 Noema approve1: audit clean modulo sparse-tree C1/C7 artifacts verified false vs fresh git tree (all source pins blob-match, HADI_FEEDBACK present); targets side-named noema-r4/ravi-r4 incl MISSING legibility placeholders, same input both sides, HELD exact named input; pass1 C13 already side-named'
+  side: noema
 minted_by: ravi
 held_count: 1
 history:

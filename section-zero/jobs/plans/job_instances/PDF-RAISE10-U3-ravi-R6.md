@@ -169,6 +169,12 @@ critique:
   verdict: flagged
   note: audit HELD p0 C13 paired noema R6 shares target/may_create RAISE10_60212239.md+.build.log (second run overwrites first, A-277 class now caught by audit but mint still emits shared paths); HELD reservoir R6 held_on legibility CAL4/score/chain_makers, approved unit-03 dry-run accept_output false, v9 current, pdf exists; side-name raise-file+build-log per copy before claimable
   side: ravi
+- pass: 2
+  by: approve1
+  at: '2026-12-17T18:13:54+00:00'
+  verdict: flagged
+  note: 'pass2 Noema approve1 flagged: audit C17 target_files names foreign LEGIBILITY CAL instance (seal against another copy, retarget this instance both copies or remint); pair noema copy also C2 cancelled CAL dep; source pins blob-match fresh tree, C1/C7 sparse artifacts verified false; owner Ravi mint side then pass3'
+  side: noema
 minted_by: ravi
 held_count: 1
 history:

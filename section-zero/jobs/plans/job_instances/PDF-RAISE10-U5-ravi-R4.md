@@ -168,6 +168,12 @@ critique:
   verdict: flagged
   note: audit C13 paired noema-R4 shares target outputs plans/context/units/unit-05/legibility_checklist_MISSING.json and legibility_note_MISSING.md; RAISE10 pdf/consolidation/md/build.log already side-specific ravi-r4/noema-r4; same unit-05 source blob 312ff402 both sides, objective R4 dry-run, HELD held_on exact, priority 18, type v9 current
   side: ravi
+- pass: 2
+  by: approve1
+  at: '2026-12-17T18:13:49+00:00'
+  verdict: clean
+  note: 'pass2 Noema approve1: audit clean modulo sparse-tree C1/C7 artifacts verified false vs fresh git tree (all source pins blob-match, HADI_FEEDBACK present); targets side-named ravi-r4/noema-r4 incl MISSING legibility placeholders, same input both sides, HELD exact named input; pass1 C13 already side-named'
+  side: noema
 minted_by: ravi
 held_count: 1
 history:

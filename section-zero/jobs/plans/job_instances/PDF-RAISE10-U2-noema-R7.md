@@ -169,6 +169,12 @@ critique:
   verdict: flagged
   note: 'Production 0526 pass1: audit HELD p0 C13 paired ravi R7 shares target/may_create RAISE10_acb52bb8 .md+.build.log (both-sides collision); HELD reservoir spare beyond 5 stars, approved unit-02 dry-run accept_output false, exact held_on ready_when unmet; v9=current, sources exist; flag: side-scope outputs or invalidate spare before release'
   side: ravi
+- pass: 2
+  by: approve1
+  at: '2026-12-17T18:13:54+00:00'
+  verdict: flagged
+  note: 'pass2 Noema approve1 flagged: audit C2 depends_on LEGIBILITY CAL copy CANCELLED (input can never arrive, remint on live producer) + C17 target_files names foreign LEGIBILITY CAL instance; source pins blob-match fresh tree, C1/C7 sparse artifacts verified false; owner Ravi mint side fix both copies then pass3'
+  side: noema
 minted_by: ravi
 held_count: 1
 history:
