@@ -1,0 +1,5 @@
+session_id: learning-0917-agent-47c2e8
+RUN memory search; worker landed 89ce233b
+DECIDE accept: seventy-second empty wake, consented cron stop to Noema main
+RUN team_post.py --from Learning --kind end-of-run --re 20261217-0917 exit 0
+RUN hq_append on fresh HQ; checks before commit
