@@ -1,0 +1,10 @@
+session_id: fwd0948-3facf065659d4a5693f01aad73f8cbd0
+sync.py exit 0 head 2d4f854b7a4bace71118b280b508804f627062bf fetched 6 priority blobs under fetch_gate
+read OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema.yaml Forward builder max_claimed 1
+previous 20261217-0933 resp missing at head DECIDE resp-debt escalation only, pick proceeds v15
+lane_wake.py --lane Forward --worker Forward-0948 --side noema --claim exit 0 INJECTED review OPS-LANE-RESPOND-noema-R5-R
+DECIDE worker does not stamp fallback review; responder stamps
+run-checks exit 1 stale local resp (parent hq_pointer absent) -> materialized resp+resp log from head -> exit 1 team_post sync gap -> materialized team_post -> run-checks exit 0 CHECKS GREEN, run-checks --live exit 0
+sample 5 claims 0 wrong (hq_pointer HQ count 1, team_post bound, R1 DONE, accept/flow/a-lines, agent_session log match)
+SKIP side ravi unlocked + own-side SUBMITTED instances per picker
+BLOCKED none
