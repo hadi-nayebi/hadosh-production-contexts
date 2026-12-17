@@ -1,0 +1,9 @@
+session_id: prod2011-e840a34e0b3a
+20:11:48 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-TLDR v11 + prev 2008 pair
+20:11:48 step 1 EXIT 0 FETCH_HEAD b57843b8b, prev paired
+20:11:48 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2011 --side ravi --run-kind production --claim
+20:12:19 step 2 EXIT 4 NONE claimable, skipped noema-side PDF-PANEL-IMAGE-u5p6-P3-noema-R2, review-instead ASSET-ADOPT-U7T-ravi-R8 PDF-PANEL-IMAGE-u4p2-P2-ravi-R1
+20:12:19 step 3 RUN asks seen/open/lens + pipeline/coverage check
+20:13:30 step 3 EXIT 0 asks A-49/A-54 REPEATED, lens truth; PIPELINE caught up 0 open, coverage gaps 0
+20:13:30 DECIDE caught up not mint fault, no new MINT ask (Hadi 19:00)
+20:13:30 step 4 RUN write TLDR 20261216-2011.md + jobcommit TLDR-P2011

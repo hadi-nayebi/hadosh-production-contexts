@@ -1,0 +1,75 @@
+[
+ {
+  "job_id": "TLDR-P2011",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-2011.md",
+   "hq/lane_tldr/Production/20261216-2011.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2011 picked none caught up",
+  "enqueued_at": 1797470011.0663216
+ },
+ {
+  "job_id": "TLDR-2011",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2011-resp.md",
+   "hq/lane_tldr/Context/20261216-2011-resp.session.log",
+   "hq/lane_tldr/Context/20261216-2011.md",
+   "hq/lane_tldr/Context/20261216-2011.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 2011 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2011",
+  "enqueued_at": 1797470016.4429903
+ },
+ {
+  "job_id": "TLDR-B2012",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2012.md",
+   "hq/lane_tldr/TestB/20261216-2012.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2012 picked none exit4",
+  "enqueued_at": 1797470042.6125274
+ },
+ {
+  "job_id": "SWEEP-2014",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-2011__context__2011.md",
+   "hq/team_ravi/testb-20261216-2011__testb__2011.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

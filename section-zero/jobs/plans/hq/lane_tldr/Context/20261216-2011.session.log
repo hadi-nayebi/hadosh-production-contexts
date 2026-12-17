@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261216-201149-194479a8
+20:12:22 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+20:12:22 step 1 EXIT 0 asks seen/open/lens done
+20:12:28 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD; ls -t plans/hq/lane_tldr/Context/*.md | head -6
+20:12:30 step 2 EXIT 0 fresh git + prev pairing checked
+20:12:37 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2011 --side ravi --claim
+20:12:55 step 3 EXIT 4 lane_wake claim done
+20:13:04 DECIDE picked none: lane_wake exit 4 all 9 candidates SKIPPED (1 noema-side, 8 own-side SUBMITTED awaiting cross-review); no hand pick
+20:13:04 step 4 RUN write TLDR plans/hq/lane_tldr/Context/20261216-2011.md
+20:13:24 step 4 EXIT 0 TLDR written
+20:13:24 step 5 RUN python3 -c TLDR shape check 20261216-2011.md
+20:13:24 step 5 EXIT 0 TLDR shape check
+20:13:36 step 6 RUN python3 plans/context/jobcommit.py TLDR-2011 "Context 2011 picked none exit4" --files plans/hq/lane_tldr/Context/20261216-2011.md plans/hq/lane_tldr/Context/20261216-2011.session.log plans/hq/asks.jsonl --author ravi
+20:13:36 step 6 EXIT 0 jobcommit queued TLDR-2011

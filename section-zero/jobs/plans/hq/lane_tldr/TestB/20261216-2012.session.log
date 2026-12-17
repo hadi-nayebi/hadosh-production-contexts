@@ -1,0 +1,12 @@
+session_id: TestB-2012-43c82cc7
+20:12:43 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-TLDR v11; read prev 2009 TLDR+resp (paired)
+20:12:43 step 1 EXIT 0 fresh fetch ok, prev paired
+20:12:43 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2012 --side ravi --claim
+20:13:02 step 2 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-PANEL-IMAGE-u5p6-P3-noema-R2: side noema != ravi SKIPPED PDF-PANEL-IMAGE-u4p2-P
+20:13:10 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+20:13:22 step 3 EXIT 0 open A-36,37,50,51,59,61,62,66 all REPEATED; lens allocation
+20:13:22 DECIDE picked none exit4 same 11 SKIPPED as 2009; reprint A-37 not duplicate
+20:13:52 step 4 RUN python3 TLDR shape check picked-none stamps/actions/worker_session
+20:13:52 step 4 EXIT 0 tldr_shape_ok
+20:14:02 step 5 RUN python3 plans/context/jobcommit.py TLDR-B2012 TestB-2012-picked-none --files plans/hq/lane_tldr/TestB/20261216-2012.md plans/hq/lane_tldr/TestB/20261216-2012.session.log plans/hq/asks.jsonl --author ravi
+20:14:02 step 5 EXIT 0 jobcommit TLDR-B2012
