@@ -1,0 +1,15 @@
+session_id: ctx-worker-0e51494593e74d4b
+21:53:33 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md; ls -t plans/hq/lane_tldr/Context/ | head -20
+21:53:33 step 1 EXIT 0 OPS-LANE-TLDR v11 read; previous 2150 TLDR paired with resp
+21:53:33 DECIDE stamps line uses handoff-free; form required by v11 deliverable check
+21:53:41 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+21:53:43 step 2 EXIT 0 fresh git fetched
+21:53:43 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+21:53:48 step 3 EXIT 0 asks seen/open: A-47,A-53,A-56,A-58,A-89 REPEATED; lens truth
+21:53:48 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2153 --side ravi --claim
+21:54:24 step 4 EXIT 4 lane_wake NONE claimable, 7 SKIPPED (2 noema-side, 5 own-side SUBMITTED), review-instead own-side only
+21:54:59 step 5 RUN write plans/hq/lane_tldr/Context/20261216-2153.md (picked none TLDR)
+21:54:59 step 5 EXIT 0 TLDR written 3342 bytes
+21:54:59 step 6 RUN OPS-LANE-TLDR v11 deliverable-1 check extracted from type front matter with report_file=plans/hq/lane_tldr/Context/20261216-2153.md
+21:55:14 step 6 EXIT 0 deliverable-1 check exit 0 (checks 1/1)
+21:55:14 step 7 RUN python3 plans/context/jobcommit.py TLDR-2153 "Context 2153 picked none lane_wake exit 4" --files plans/hq/lane_tldr/Context/20261216-2153.md plans/hq/lane_tldr/Context/20261216-2153.session.log plans/hq/asks.jsonl --author ravi

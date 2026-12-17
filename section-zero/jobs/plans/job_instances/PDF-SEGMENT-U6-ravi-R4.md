@@ -97,7 +97,7 @@ instance_id: PDF-SEGMENT-U6-ravi-R4
 side: ravi
 priority: 10
 type_version: 16
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: 'vary-input ruling Hadi 23:28: round 4 takes new real input unit-07, never same unit twice; U6 R4 superseded, re-mint on unit-07'
 objective: 'Job 1 round 4 (star 4/5 attempt) on PDF-SEGMENT v16: segment Unit 6 locked transcript, same input as round 3, instance-folder target only (canonical segments refused under ab_existing); Ravi
   side, Context TLDR worker picks CLAIMABLE'
@@ -138,6 +138,8 @@ history:
 - 2026-12-16T04:16:33+00:00 PLANNED->PENDING minted
 - 2026-12-16T04:16:34+00:00 PENDING->CLAIMABLE inputs ready
 - '2026-12-16T04:30:47+00:00 CLAIMABLE->HELD vary-input ruling Hadi 23:28: round 4 takes new real input unit-07, never same unit twice; U6 R4 superseded, re-mint on unit-07'
+- '2026-12-17T02:52:11+00:00 HELD->INVALIDATED BN-2142: dead copy — type graduated (star ledger) and round superseded by vary-input ruling (Hadi 23:28) / parked gate moot after graduation; HELD 22h inflated
+  held-wait and in-flight counts'
 held_count: 1
 ---
 

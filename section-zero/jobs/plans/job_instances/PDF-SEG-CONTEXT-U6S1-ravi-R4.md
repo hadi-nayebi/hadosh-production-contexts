@@ -71,7 +71,7 @@ instance_id: PDF-SEG-CONTEXT-U6S1-ravi-R4
 side: ravi
 priority: 10
 type_version: 9
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: 'vary-input ruling Hadi 23:28: round 4 takes new real input unit-07, never same unit twice; U6 R4 superseded, re-mint on unit-07'
 objective: 'Job 2 round 4 (star 4/5 attempt) on PDF-SEG-CONTEXT v9: context pack Unit 6 S1, same canonical input as round 3 (segments bbac75a0); Ravi side, Context TLDR worker picks CLAIMABLE'
 source:
@@ -110,6 +110,8 @@ history:
 - 2026-12-16T04:16:33+00:00 PLANNED->PENDING minted
 - 2026-12-16T04:16:34+00:00 PENDING->CLAIMABLE inputs ready
 - '2026-12-16T04:30:47+00:00 CLAIMABLE->HELD vary-input ruling Hadi 23:28: round 4 takes new real input unit-07, never same unit twice; U6 R4 superseded, re-mint on unit-07'
+- '2026-12-17T02:52:36+00:00 HELD->INVALIDATED BN-2142: dead copy — type graduated (star ledger) and round superseded by vary-input ruling (Hadi 23:28) / parked gate moot after graduation; HELD 22h inflated
+  held-wait and in-flight counts'
 held_since: '2026-12-16T04:30:47+00:00'
 held_count: 1
 ---

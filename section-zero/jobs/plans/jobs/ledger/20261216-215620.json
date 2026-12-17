@@ -1,0 +1,79 @@
+[
+ {
+  "job_id": "TLDR-2153",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2153-resp.md",
+   "hq/lane_tldr/Context/20261216-2153-resp.session.log",
+   "hq/lane_tldr/Context/20261216-2153.md",
+   "hq/lane_tldr/Context/20261216-2153.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 2153 picked none lane_wake exit 4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2153",
+  "enqueued_at": 1797476114.6683376
+ },
+ {
+  "job_id": "TLDR-P2153",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-2153.md",
+   "hq/lane_tldr/Production/20261216-2153.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2153 picked none caught up",
+  "enqueued_at": 1797476122.2527127
+ },
+ {
+  "job_id": "BN-2142x",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1362.lock",
+   "hq/inbox_ravi/r-1362.md",
+   "job_instances/PDF-PANEL-IMAGE-U6S1P2-ravi-R1.md",
+   "job_instances/PDF-SEG-CONTEXT-U6S1-ravi-R4.md",
+   "job_instances/PDF-SEG-DRAFT-U6S1-ravi-R4.md",
+   "job_instances/PDF-SEGMENT-U6-ravi-R4.md",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "BN-2142: invalidate 4 dead ravi copies (U6 R4 SEGMENT/SEG-CONTEXT/SEG-DRAFT superseded by vary-input ruling, types graduated; PANEL U6S1P2 parked gate moot), DESIGN_LOG D59 proposal (deterministic file-op cross-review = other side reruns checks; awaiting Noema), note r-1362 to Noema, PIPELINE regen",
+  "enqueued_at": 1797476128.093897
+ },
+ {
+  "job_id": "SWEEP-2156",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-2150-resp.md",
+   "hq/team_ravi/production-20261216-2154__production__2154.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
