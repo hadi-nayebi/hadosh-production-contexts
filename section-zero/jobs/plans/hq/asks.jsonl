@@ -345,3 +345,6 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T01:22:23Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T01:22:33Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T01:22:34Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T01:23:06Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T01:23:06Z"}
+{"ev": "add", "id": "A-69", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "Gate live edits to plans/core/jobs/jobs.py with py_compile before they hit the working tree: MAIN-2021p edit left a SyntaxError (comment after line-continuation, line 478) that crashed lane_wake for this lane", "evidence": "TestB 2019 lane_wake exit1 SyntaxError jobs.py:478 at 20:22; file mtime 20:22:16, fixed live 20:23:11, retry exit4", "ts": "2026-12-17T01:24:38Z"}
