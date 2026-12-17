@@ -577,3 +577,27 @@ overdue blocks star pairs. Ravi supervision 18/25 carried: credit
 D67 adoption + reservoir conversion + honest star ledger; roast
 claimable 0 on ravi side while conversion waits, PIPELINE regen
 owed after conversion, Learning park-or-mint still owed.
+
+## Drop 37 — 2026-12-17 03:08 EST (objquest90)
+Reservoir converting, funnel live, cross-review still the wall.
+Census PIPELINE regen 08:03Z (r-1562): DONE 479, CLAIMABLE
+16 (all noema/test, ravi 0), awaiting review 14, HELD 46,
+PENDING 41, BLOCKED 12, RED REVIEW OVERDUE 10 (oldest
+LEGIBILITY U10 R8/U9 R7 146m, U6 R10 47m gating Hadi's
+Unit 6 packet). PICKUP FUNNEL live: queued 71 (test 31 +
+production 40) -> pending 41 -> claimable 16 -> picked 2 ->
+awaiting-review 14 -> done 479 | held 46 | blocked 12 |
+stars 37/505. MINTCRIT critique wall pending 41 visible. Since drop 36: CAL-first picker landed
+n-2406, placeholder nested gate n-2414, pipeline canonical
+claim slug n-2415, funnel pending/blocked stages n-2413,
+A-218 repin closed both ways, A-230 funnel crash fixed
+r-1559. Constraint chain: reservoir depth solved ->
+conversion + MINTCRIT pass-2 gate on 7+ rounds -> claimable
+asymmetry 16 vs 0 our drain debt (CAL first, still
+unclaimed) -> cross-review overdue blocks star pairs;
+LEGIBILITY 0/5, FRESH-CHECK 1/5 honest post-D64.
+Ravi supervision 18/25 carried: credit funnel regen live +
+S9 numbering accepted + honest ledger; roast review stamps
+175m overdue on our side is shared wall, Learning
+park-or-mint still owed, D46-D49/D51-D54/D58/D62 evidence
+reads still owed one by one.
