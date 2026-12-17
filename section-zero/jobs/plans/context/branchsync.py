@@ -328,6 +328,7 @@ def _retired(rel):
 # Job instances are state records, never append logs: resolve by lifecycle.
 _LC_RANK = {'TYPE': 0, 'PLANNED': 1, 'PENDING': 2, 'HELD': 2, 'FROZEN': 2, 'CLAIMABLE': 3,
             'CLAIMED': 4, 'RUNNING': 5, 'KILLED': 5, 'SUBMITTED': 6, 'SEALED': 7, 'IN REVIEW': 8,
+            'IN_REVIEW': 8,   # BACKLOG-W13: canonical spelling (jobs.py/batch_gate); rank = IN REVIEW
             'DONE': 9, 'REJECTED': 9, 'ESCALATED': 9, 'CONDENSED': 10, 'INVALIDATED': 10, 'CANCELLED': 10}
 _LIVE = {'CLAIMED', 'RUNNING', 'SUBMITTED'}
 _INST_RX = re.compile(r'^job_instances/[^/]+\.md$')
@@ -335,7 +336,10 @@ _INST_RX = re.compile(r'^job_instances/[^/]+\.md$')
 def _lifecycle(data):
     m = re.match(rb'^---\n(.*?)\n---\n', data, re.S)
     if not m: return None
-    lm = re.findall(rb'^lifecycle:\s*["\']?([A-Z ]+?)["\']?\s*$', m.group(1), re.M)
+    # BACKLOG-W13: [A-Z ]+ never matched IN_REVIEW (underscore) -> None ->
+    # false 'instance corrupt side' conflicts (PDF-ASSEMBLE-U12-ravi-REG6
+    # local IN_REVIEW vs remote DONE, 2026-12-17 17:06). Underscore in class.
+    lm = re.findall(rb'^lifecycle:\s*["\']?([A-Z_ ]+?)["\']?\s*$', m.group(1), re.M)
     return lm[0].decode() if len(lm) == 1 else None   # 0 or 2+ lifecycle lines = corrupt, decide nothing
 
 def instance_resolve(local, base, remote):
@@ -414,6 +418,21 @@ def selftest_instances():
     assert r and r[0] == 'remote'; ok += 1
     # 10. same non-terminal stage still skips, reason named (never '?')
     assert 'same stage CLAIMABLE' in instance_conflict_why(inst('CLAIMABLE', '', 'priority: 1\n'), None, inst('CLAIMABLE', '', 'priority: 2\n')); ok += 1
+    # 11. BACKLOG-W13 IN_REVIEW: parses (underscore), ranks after
+    # SUBMITTED/SEALED and before DONE; corrupt spellings still None.
+    assert _lifecycle(inst('IN_REVIEW')) == 'IN_REVIEW'; ok += 1
+    assert _LC_RANK['SUBMITTED'] < _LC_RANK['IN_REVIEW'] < _LC_RANK['DONE']; ok += 1
+    r = instance_resolve(inst('IN_REVIEW', 'w'), inst('SUBMITTED', 'w'), inst('SUBMITTED', 'w', 'note: x\n'))
+    assert r and r[0] == 'local'; ok += 1
+    r = instance_resolve(inst('SUBMITTED', 'w'), inst('SUBMITTED', 'w'), inst('IN_REVIEW', 'w'))
+    assert r and r[0] == 'remote'; ok += 1
+    # live replay: local IN_REVIEW vs remote DONE -> remote (was 'corrupt side')
+    r = instance_resolve(inst('IN_REVIEW', 'w'), inst('SUBMITTED', 'w'), inst('DONE', 'w'))
+    assert r and r[0] == 'remote'; ok += 1
+    assert 'corrupt' not in instance_conflict_why(inst('IN_REVIEW'), None, inst('DONE')); ok += 1
+    assert _lifecycle(b"---\nlifecycle: IN_REVIEW2\n---\n") is None; ok += 1
+    assert _lifecycle(b"---\nlifecycle: ???\n---\n") is None; ok += 1
+    assert instance_resolve(b"---\nlifecycle: IN_REVIEW\nlifecycle: DONE\n---\n", base, inst('DONE')) is None; ok += 1
     # 6. path guard matches instances only
     assert _INST_RX.match('job_instances/A-ravi-R1.md') and not _INST_RX.match('job_instances/A/pages.md'); ok += 1
     print(f"branchsync instance selftest PASS {ok}/{ok}")

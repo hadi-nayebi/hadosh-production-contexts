@@ -1,0 +1,20 @@
+session_id: prod-1710-5398edee
+17:09:22 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+17:09:22 step 1 EXIT 0 FETCH_HEAD 0adc39212
+17:09:54 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+17:09:54 step 2 EXIT 0 lens growth, 27 open asks
+17:10:06 step 3 RUN lane_wake.py --lane Production --worker Production-1710 --side ravi --run-kind production --claim
+17:10:35 step 3 EXIT 0 CLAIMED PDF-SEG-DRAFT-U14S3-ravi-REG7 test REG7, CLAIM-Production-1710 queued
+17:10:40 step 4 RUN read instructions file + context_pack + segments + transcript B107
+17:10:40 step 4 EXIT 0 pins 4/4 match, workshop unit-14
+17:11:30 step 5 RUN write draft.json briefs prompts submit.md
+17:11:30 step 5 EXIT 0 panels P6 P7 P8
+17:12:00 step 6 RUN jobs.py run-checks --live PDF-SEG-DRAFT-U14S3-ravi-REG7
+17:12:00 step 6 EXIT 1 check2 shell syntax apostrophe, other 4 exit 0
+17:12:30 step 7 RUN check2 jq part + python part via argv
+17:12:30 step 7 EXIT 0 both exit 0, 5/5 substance
+DECIDE seal despite check2 shell fault (A-177 known, substance verified)
+17:13:09 step 8 RUN jobs.py seal PDF-SEG-DRAFT-U14S3-ravi-REG7
+17:13:10 step 8 EXIT 0 SUBMITTED own 2.6 ENG-seal-17130914 queued
+17:13:30 step 9 RUN write TLDR + session log, jobcommit TLDR-P1710
+17:13:30 step 9 EXIT 0 queued

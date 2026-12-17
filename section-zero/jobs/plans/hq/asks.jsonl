@@ -3298,3 +3298,8 @@
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T22:12:47Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T22:12:48Z"}
 {"ev": "add", "id": "A-473", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "communication", "what": "Close Context resp-debt debt=6 oldest 20261216-0944 via resp_debt_check route named in A-99 rejection", "evidence": "Context 1709 lane_wake ESCALATION resp-debt debt=6 oldest 20261216-0944 pick not blocked; A-99 rejected 2026-12-17T21:59:21Z debt route is resp_debt_check.py", "concept": "C110", "ts": "2026-12-17T22:13:36Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T22:15:38Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T22:15:44Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T22:15:44Z"}
+{"ev": "add", "id": "A-474", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "production", "what": "seal_targets treats conditional overlay-spec/record as mandatory when counted_overlays empty; DONE cannot land (PANEL-IMAGE U11S2P4 REG5), fix pusher seal_targets subtract may_create/conditional + planted case, mint keep out of target_files", "evidence": "stream7 worker 1711: overlay-spec nowhere local/git, counted_overlays [], local DONE branch CLAIMABLE, pusher.py seal_targets ~1348", "concept": "C110", "ts": "2026-12-17T22:15:55Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T22:16:04Z"}

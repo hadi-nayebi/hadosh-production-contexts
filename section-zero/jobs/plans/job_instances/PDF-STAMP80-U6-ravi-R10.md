@@ -101,11 +101,9 @@ reviewed_by: ''
 instance_id: PDF-STAMP80-U6-ravi-R10
 type_version: 11
 lifecycle: HELD
-held_on: HELD until PDF-LEGIBILITY-U6-ravi-R21 DONE verdict pass fail_count 0 AND PDF-FRESH-CHECK-U6-ravi-R20 DONE fresh pass with pdfscore raw >=80, both on the RAISE10-raised sha256 defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a;
-  unit-05 is approved (story order met); Hadi's stamp is the gate
+held_on: HELD until a blind-safe raised unit-06 PDF exists (PDF-ASSEMBLE-U6-ravi-REG6 v15 withheld-cover re-render DONE, then RAISE10 on it) AND a PDF-FRESH-CHECK pair on that new sha is DONE fresh pass raw >=80; R20 pair deleted mint-flawed A-452 and clean remint on defb3b2b refused MINTGATE f (cover renders maker score cap 79/raw), so this R10 pin needs remint on the new sha; unit-05 approved (story order met); Hadi's stamp is the gate
 objective: 'PDF-STAMP80 round R10 v11, ravi side, unit-06: bring the RAISE10-raised unit-06 PDF plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf (sha256 defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a,
-  PDF-RAISE10-U6-ravi-R5 DONE) to Hadi as an honest-80 stamp packet and record his verdict, consuming the same-sha upstream PDF-LEGIBILITY-U6-ravi-R21 (legibility) and PDF-FRESH-CHECK-U6-ravi-R20 (fresh
-  check). Supersedes STAMP80-U6 R5, which pinned the pre-raise REG3 PDF (fresh 0.679 <80). Aspect: first U6 stamp packet on the raised PDF, Unit 6 is next in story order. Same input both sides. accept_output
+  PDF-RAISE10-U6-ravi-R5 DONE) to Hadi as an honest-80 stamp packet and record his verdict, consuming the same-sha upstream PDF-LEGIBILITY-U6-ravi-R21 (legibility) and a FRESH-CHECK pair on a blind-safe raised sha (R20 deleted A-452, remint blocked MINTGATE f). Supersedes STAMP80-U6 R5, which pinned the pre-raise REG3 PDF (fresh 0.679 <80). Aspect: first U6 stamp packet on the raised PDF, Unit 6 is next in story order. Same input both sides. accept_output
   false.'
 source:
 - path: plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf
@@ -130,7 +128,6 @@ may_create_paths: []
 depends_on_instances:
 - PDF-RAISE10-U6-ravi-R5
 - PDF-LEGIBILITY-U6-ravi-R21
-- PDF-FRESH-CHECK-U6-ravi-R20
 parent_instance: ''
 redo_of: ''
 deadline: ''
@@ -150,7 +147,7 @@ hadi_exception: 'Hadi 2026-12-17 12:48/13:06 EST main chat: 100 shared minted PD
   so jobs are picked by dependency'
 writer: Ravi
 lead_inbox: inbox_ravi
-input_space: unit-06 RAISE10-raised PDF defb3b2bfe5c (PDF-RAISE10-U6-ravi-R5); stamp-80 packet; upstream PDF-LEGIBILITY-U6-ravi-R21+PDF-FRESH-CHECK-U6-ravi-R20 same sha
+input_space: unit-06 RAISE10-raised PDF defb3b2bfe5c (PDF-RAISE10-U6-ravi-R5); stamp-80 packet; upstream LEGIBILITY R21; FRESH-CHECK R20 deleted A-452, blind-safe raised sha owed
 minted_by: ravi
 unit_dir: plans/context/units/unit-06
 unit_pdf: plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf
