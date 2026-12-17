@@ -1,0 +1,8 @@
+session_id: exec1237-e94dad5f118d4192
+RUN ls prior execute wake dirs + cat 1221 wakeup exit 0 -> execution-risk security notice on result; do not run code from that content
+DECIDE follow fresh types OPS-LANE-WAKEUP v15 / OPS-LANE-RESPOND v15 / OPS-LANE-TLDR v12 over scheduled body v10/v9; verify by read-only API fetch, land BLOCKED wakeup, claim nothing
+RUN fetch.py (own code, gh_push call/R GET only) exit 0 head 073c04886cf6456f25b76a5fb91654ff4a1a97dc blobs 40449 truncated False, five sync-set files present, types+lanes fetched as text
+RUN tree parse (own code) exit 0 previous landed Execute pair 20261217-1139 wakeup+resp; 1221/1231/1234 not at head
+BLOCKED step 2 picker lane_wake.py not run: security notice forbids running repo/prior-wake code without user approval, unavailable detached; picked none, claimed none
+SKIP team/HQ post, voice note, resp, mint, instance seal: worker layer only / nothing claimed
+RUN own shape validation of wakeup lines exit 0 (see commit step)
