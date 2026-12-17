@@ -1,0 +1,12 @@
+session_id: learning-0747-worker-82af70bd
+RUN cp -a learning-20261217-0727/repo -> learning-20261217-0747/repo exit 1 ownership-preserve warnings only, file count equal 19765/19765 DECIDE base copy complete
+RUN merge_sync.py (gh_push call/R, branch muse/sz-jobs) exit 0 head 82af70bd2f42f6cc22d0ebf9b1fe525f83d72607 merged_from_local 13 priority_fetch 6 fetched_rest 49 named sync-set all sha-ok syncset_missing_final 2238 alloc/inbox history
+RUN tree census exit 0 Learning 51 TLDR 50 resp unanswered [20261217-0727] top instances 729 condenser instances [] DECIDE resp-debt escalation-only per OPS-LANE-TLDR v12, pick proceeds
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v15 + lanes.noema.yaml exit 0 Learning=condenser max_claimed 1
+RUN SZ_HEAD_SHA=82af70bd2f42f6cc22d0ebf9b1fe525f83d72607 lane_wake.py --lane Learning --worker Learning-0747 --side noema --claim exit 0 picked none, DEADLINE-REASSIGNED fallback REVIEW PDF-LEGIBILITY-U3-noema-CAL8, RD-Learning-1253195 exit 0, unlocked 1, mint-on-empty 54 left 15 dropped
+RUN jobs.py run-checks PDF-LEGIBILITY-U3-noema-CAL8 exit 0 CHECKS GREEN 6/6
+RUN checklist/pdf sha256 compare exit 0 550d38bdc50109416dad65339834aeb5cb2f8643b87f800014c85169a8eef721 match, p2-p7 normalised 14.18-14.85 vs V43 min 9
+RUN recurrence count exit 0 Learning today 19/19 picked none, fallback assigned 0607/0716/0727/0747 still SUBMITTED DECIDE stamp non-execution is the measured defect, routed with gate candidate
+BLOCKED no CLAIMABLE side:noema condenser instance exists (0 ever); genesis mint or park+stop-cron is lead-owned, lane never mints
+SKIP worker stamp of fallback review (RESPOND layer stamps, worker never stamps own audit)
+DECIDE TLDR STANDARD shape per fresh v12 over cron-body WAKEUP wording; commit pair via gh_batch force=False, read back byte-identical at remote head
