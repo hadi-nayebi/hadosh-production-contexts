@@ -81,7 +81,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U9-noema-R3
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 3 unit-09 (new input; R1 unit-08, R2 unit-10): independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf (sha256 80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e)
   cold against transcript/visual/structure standards and the locked transcript; blind, non-maker; both sides run this same input (noema copy-mint at claim); mint-ahead fill enqueued 2026-12-16 (noema-reviewer
@@ -108,8 +108,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Reviews-1858
+claimed_at: '2026-12-17T00:05:09+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -142,7 +142,12 @@ input_sha: cb096375154a70d7dbb7764e8c8b2c452c5ef3f4
 history:
 - 2026-12-16T23:47:07+00:00 PLANNED->PENDING minted
 - 2026-12-16T23:47:43+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T00:05:09+00:00 CLAIMABLE->CLAIMED by Reviews-1858
+kill_at: '2026-12-17T00:25:09+00:00'
+skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
+skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+claimed_head: c02c20b8636eb0cc6625445eca6d2ee7e0d9913c
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
