@@ -136,3 +136,4 @@
 {"ev": "add", "id": "A-29", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint a ravi-side Context-lane instance so Context lane stops idling; all 6 candidates are noema-side", "evidence": "lane_wake exit 4 at 1855, SKIPPED PDF-PANEL-IMAGE-u4p2-P1/P2/P3/P4-noema-R1, u5p6-P3-noema-R2, u5p7-P4-noema-R2 side noema != ravi", "ts": "2026-12-16T23:57:25Z"}
 {"ev": "add", "id": "A-30", "job": "sz-ctx-lane-tldr", "kind": "WORKER", "resp": "truth", "what": "Fix unreadable instance PDF-PANEL-IMAGE-u4p2-P1-ravi-R1 front matter so picker can parse it", "evidence": "lane_wake WARN unreadable instance plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-R1.md while parsing a block mapping, repeated 6x at 1855", "ts": "2026-12-16T23:57:25Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-16T23:58:05Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-16T23:59:50Z"}

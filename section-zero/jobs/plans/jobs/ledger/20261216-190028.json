@@ -1,0 +1,68 @@
+[
+ {
+  "job_id": "TLDR-1828",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "report/done: Context 1828 PDF-PANEL-IMAGE-u4p2-P1-ravi-R1 BLOCKED fm hq_note path"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context lane response 1828",
+  "enqueued_at": 1797464238.9931762
+ },
+ {
+  "job_id": "MAIN-1816p",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PANEL-IMAGE v9 R1/R2 minted both sides (A-3 close)",
+  "enqueued_at": 1797464430.025637
+ },
+ {
+  "job_id": "MAIN-1842p",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-17 PANEL-IMAGE v9 hq_note path plans/job_instances prefix; seal u4p2-P1-ravi-R1",
+  "enqueued_at": 1797464624.5888207
+ },
+ {
+  "job_id": "SWEEP-1900",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-1852-resp.md",
+   "hq/team_ravi/production-20261216-1858__production__1858.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
