@@ -380,7 +380,11 @@ SINGLETONS = {"plans/plan/OBJECT_DASHBOARD.md": "object-dashboard",
               "plans/plan/OBJECT_REGISTER.md": "object-register",
               "plans/core/jobs/batch_gate.py": "batch-gate",
               "plans/core/jobs/lane_wake.py": "lane-wake",
-              "plans/core/jobs/jobs.py": "jobs-engine"}
+              "plans/core/jobs/jobs.py": "jobs-engine",
+              # objquest89: pipeline.py had no slug, so objquest83/85/87/88
+              # each invented a pipeline-* lock and edited the same file
+              # in 25m with zero mutual exclusion [lock-slug-per-stream].
+              "plans/core/jobs/pipeline.py": "pipeline"}
 WORKCLAIM_RX = re.compile(r"(^|/)hq/_workclaims/([a-z0-9-]+)\.lock$")
 
 def _wc_parse(text):
@@ -1098,6 +1102,14 @@ def selftest():
     twin = "section-zero/jobs/plans/plan/OBJECT_DASHBOARD_noema.md"
     assert validate([twin], {twin}, {twin: "## Drop 20 rogue\n"}, now=t0); ok += 1          # objquest19 twin no claim refused
     assert validate([twin, wlock], {twin, wlock}, {twin: "pointer\n", wlock: wc("objquest19", "2026-12-16T22:38:34+00:00")}, {wlock: wc("objquest19", "2026-12-16T22:38:34+00:00")}, now=t0) == []; ok += 1  # twin with claim ok
+    pf = "section-zero/jobs/plans/core/jobs/pipeline.py"
+    pl = "section-zero/jobs/plans/hq/_workclaims/pipeline.lock"
+    pc = json.dumps({"slug": "pipeline", "stream": "objquest89", "at": "2026-12-16T22:38:34+00:00", "ttl_min": 30})
+    assert validate([pf], {pf}, {pf: "x"}, now=t0); ok += 1                       # objquest89 pipeline no claim refused
+    assert validate([pf, pl], {pf, pl}, {pf: "x", pl: pc}, {pl: pc}, now=t0) == []; ok += 1  # pipeline canonical claim ok
+    rogue = "section-zero/jobs/plans/hq/_workclaims/pipeline-funnel-pending.lock"
+    rc = json.dumps({"slug": "pipeline-funnel-pending", "stream": "objquest88", "at": "2026-12-16T22:38:34+00:00", "ttl_min": 30})
+    assert validate([pf, rogue], {pf, rogue}, {pf: "x", rogue: rc}, now=t0); ok += 1  # invented slug does not claim pipeline
         # objquest4 rule 17 note action-binding plants
     nn = "section-zero/jobs/plans/hq/inbox_noema/n-3000-x.md"
     nl = "section-zero/jobs/plans/hq/inbox_noema/_alloc/n-3000.lock"
@@ -1181,7 +1193,7 @@ def selftest():
     assert RB(good_resp.replace("routed Ravi-main A-102", "routed leads r-1386"),
               tree={"section-zero/jobs/plans/hq/inbox_ravi/r-1386-x.md"}) == []; ok += 1         # r-note in tree passes
     assert RB(good_resp.replace("routed Ravi-main A-102", "routed leads r-1386")); ok += 1       # r-note absent refused
-    print(f"batch_gate selftest {ok}/158 PASS"); return 0
+    print(f"batch_gate selftest {ok}/161 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
