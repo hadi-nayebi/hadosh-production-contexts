@@ -81,7 +81,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-ravi-R8
 type_version: 11
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 8, real owed work: unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf (sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2)
   is the next unit for approval in story order and needs a fresh check on this exact sha to form the STAMP80 packet (fresh + legibility on one sha). Same input both sides (R1 U8, R2 U10, R3 U9, R4 U12,
@@ -171,6 +171,7 @@ history:
 - 2026-12-17T06:50:02+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 - '2026-12-17T07:17:39+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T06:47:18+00:00, age 30m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T07:27:36+00:00 IN_REVIEW->DONE
 held_count: 1
 kill_at: '2026-12-17T07:01:45+00:00'
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
@@ -190,6 +191,14 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T06:47:18+00:00, age 30m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T07:17:39+00:00'
+reviewed_at: '2026-12-17T07:27:36+00:00'
+reviewed_by_fallback: context after ?m deadline
+review_wait_minutes: 40.3
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: sampled verdicts match pages Context 0220
+  at: '2026-12-17T07:27:36+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

@@ -1,0 +1,40 @@
+session_id: ctx-worker-20261217-0220-3d18
+02:20:38 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+02:20:43 step 1 EXIT 0 fatal: failed to run repack
+02:20:43 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+02:20:44 step 2 EXIT 0 seen
+02:20:44 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+02:20:44 step 3 EXIT 0 A-223 LANE · PDF-SEG-DRAFT same-input brief/balloon completeness diverges: noema briefs lack single-image/dark-void/blank-chip guards ravi carries, and P8 ballo
+02:20:44 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+02:20:45 step 4 EXIT 0 production
+02:20:45 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0220 --side ravi --claim
+02:22:41 step 5 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its comma
+02:23:02 step 6 RUN ls plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R8/ && cat plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R8/fresh_status_*.json && cat plans/hq/inbox_ravi/PDF-FRESH-CHECK-U6-ravi-R8-submit.md && ls plans/job_instances/ | gr
+02:23:02 step 6 EXIT 0 PDF-FRESH-CHECK-U6-ravi-R9.md
+02:23:02 step 7 RUN python3 plans/core/jobs/pdf_fresh_check.py blind plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R8.md --instances-dir plans/job_instances --pdf plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf --sha 430976d4821ab4a
+02:24:28 step 7 EXIT 1 minted video_json sha abf1da2736c8126d673a5c4d7b6eda288135f103386f3a29ef8ee4039b5f5896 != actual sha256 of plans/context/STANDARDS.draft.json (hash mismatch)
+02:24:28 step 8 RUN python3 plans/core/jobs/pdf_fresh_check.py report plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R8/fresh_check_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2.md --pdf plans/job_instances/PDF-ASSEMBLE-U6-r
+02:24:29 step 8 EXIT 0 PASS
+02:24:29 step 9 RUN python3 plans/core/jobs/pdf_fresh_check.py status plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R8/fresh_status_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2.json --pdf plans/job_instances/PDF-ASSEMBLE-U
+02:24:30 step 9 EXIT 0 PASS
+02:24:30 step 10 RUN python3 plans/core/jobs/pdf_fresh_check.py note plans/hq/inbox_ravi/PDF-FRESH-CHECK-U6-ravi-R8-submit.md --instance PDF-FRESH-CHECK-U6-ravi-R8 --status plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R8/fresh_status_430976d4
+02:24:30 step 10 EXIT 0 PASS
+02:24:30 step 11 RUN cat plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R8/fresh_check_*.md
+02:24:30 step 11 EXIT 0 none
+02:24:40 step 12 RUN mkdir -p ~/workspace/scratch/ctx0220-u6 && pdftoppm -r 80 -png plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf ~/workspace/scratch/ctx0220-u6/p && ls ~/workspace/scratch/ctx0220-u6 && sha256sum plans/job_instan
+02:24:44 step 12 EXIT 0 - V24 PASS p2: no animated label state sequence appears here
+02:24:44 step 13 RUN grep -E '^(instance_id|lifecycle|claimed_by|done_at|side|run_kind):' plans/job_instances/PDF-FRESH-CHECK-U6-noema-R8.md; ls plans/job_instances/PDF-FRESH-CHECK-U6-noema-R8/ 2>/dev/null; cat plans/job_instances/PDF-FRESH-
+02:24:44 step 13 EXIT 0 {"ev": "add", "id": "A-208", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "PDF-FRESH-CHECK blind check refuses every U6 check whi
+02:25:03 step 14 RUN git hash-object plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R8/fresh_check_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2.md plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R8/fresh_status_430976d4821ab4af7
+02:25:04 step 14 EXIT 0 d95a5e85e54802f99f111a8b39438af63da0660f
+02:25:04 step 15 RUN git ls-tree FETCH_HEAD plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R8/ plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R8.md; git log -1 --oneline FETCH_HEAD
+02:25:04 step 15 EXIT 0 56fc2b4a4 Forward 0212 claim PDF-LEGIBILITY-U8-noema-R6-R CLAIMED
+02:25:05 DECIDE recommend verdict yes: sampled P1 FAIL, P8 FAIL, V5 FAIL, V6 FAIL, V1 FAIL, P10 PASS all match rendered pages p2-p4 (6/6, <=1 wrong); blind check exit1 is registry/standards drift after seal (A-208 family), not maker substance
+02:25:26 step 16 RUN git ls-tree FETCH_HEAD section-zero/jobs/plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R8/ section-zero/jobs/plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R8.md
+02:25:27 step 16 EXIT 0 100644 blob c053760533f4d5cde4f912bdecf4eb4b8e13eb64	section-zero/jobs/plans/job_instances/PDF-FRESH-CHECK-U6-ravi-R8/fresh_status_430976d4821ab4af7edf955ab086e
+02:25:27 step 17 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp truth --concept C319 --what 'PDF-FRESH-CHECK blind check is not reproducible at review: post-seal registry growth and STANDARDS.draft.json drift make
+02:25:27 step 17 EXIT 0 A-226
+02:25:58 step 18 RUN write TLDR 20261217-0220.md from evidence + asks file
+02:25:58 step 18 EXIT 0 TLDR written
+02:26:09 step 19 RUN python3 plans/context/jobcommit.py TLDR-0220 Context-0220-review-PDF-FRESH-CHECK-U6-ravi-R8 --files plans/hq/lane_wakeup/Context/20261217-0220.md plans/hq/lane_wakeup/Context/20261217-0220.session.log plans/hq/asks.jsonl --author ravi
+02:26:17 step 19 EXIT 0 2026-12-17 02:26:17 QUEUED TLDR-0220 report/done: Context-0220-review-PDF-FRESH-CHECK-U6-ravi-R8 (4 files, depth 4)

@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U2-noema-CAL5
 type_version: 16
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-02 at v16 (D31 calibration on known answers, Hadi 2026-12-16 12:53; MINTCRIT pass1 remint: the CAL3 noema copy sat HELD at v13 on ''V22 sourced-range research'',
   which has bound as the V22/V43 split, and the ravi copy ran at superseded v13): measure the smallest hand-lettered balloon cap height per page on the Hadi-approved anchor PDF rendered at >=1080px; min_caption_px
@@ -220,11 +220,16 @@ critique:
   by: Production
   at: '2026-12-17T07:06:27+00:00'
   verdict: flagged
-  note: 'audit p0 clean, inputs exist (unit-02-APPROVED-v5.pdf sha256 b07e4a91 matches pin, anchor-record present), same input ravi CAL5, priority 5, PDF focus; FLAGGED: objective says v16 V43 replaces V22, render >=1080px, min_caption_px 9, expected PASS on approved anchor, but deliverable checklist check still requires render_width_px 360-430, rule_ids V5/V7/V20/V22/V23/T2/T3 (no V43), minpx 36 scaled -- worker following objective fails check, following check can fail approved anchor by construction; embedded type copy version 13 vs type_version 16. Fix: remint/repin check fills to V43/>=1080/min9 through engine, both sides.'
+  note: 'audit p0 clean, inputs exist (unit-02-APPROVED-v5.pdf sha256 b07e4a91 matches pin, anchor-record present), same input ravi CAL5, priority 5, PDF focus; FLAGGED: objective says v16 V43 replaces
+    V22, render >=1080px, min_caption_px 9, expected PASS on approved anchor, but deliverable checklist check still requires render_width_px 360-430, rule_ids V5/V7/V20/V22/V23/T2/T3 (no V43), minpx 36
+    scaled -- worker following objective fails check, following check can fail approved anchor by construction; embedded type copy version 13 vs type_version 16. Fix: remint/repin check fills to V43/>=1080/min9
+    through engine, both sides.'
   side: ravi
 minted_by: noema
 history:
 - 2026-12-17T06:58:55+00:00 PLANNED->PENDING minted
+- '2026-12-17T07:27:00+00:00 PENDING->INVALIDATED MINTCRIT pass2 (lane critiques Production/Context 07:06-07:10 found it): deliverables/review_method were copied from a template minted at an older type
+  version (clone_mint fixed to re-derive them); reminted with current-version checks'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
