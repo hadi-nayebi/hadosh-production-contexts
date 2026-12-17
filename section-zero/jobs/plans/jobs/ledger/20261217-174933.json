@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "CLAIM-Production-1747",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R23.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U11-ravi-R23 by Production-1747 before work",
+  "enqueued_at": 1797547725.6109
+ },
+ {
+  "job_id": "TLDR-1741b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1741-resp.md",
+   "hq/lane_wakeup/Context/20261217-1741-resp.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U11S3-ravi-REG9.md"
+  ],
+  "deletes": [],
+  "lines_added": 43,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1741 resp + SEG-CONTEXT U11S3 REG9 IN_REVIEW",
+  "enqueued_at": 1797547741.1555383
+ },
+ {
+  "job_id": "MINTPDF2-1749",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S1-noema-REG4.md"
+  ],
+  "deletes": [
+   "job_instances/PDF-SEG-IMAGE-U7S1-noema-REG4.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 230,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint-pdf2 A-485: delete open unclaimed PDF-SEG-IMAGE-U7S1-noema-REG4 (pair flawed by orphan seal, ravi copy REJECTED 21:36:42Z) before clean remint REG9",
+  "enqueued_at": 1797547743.7824056
+ },
+ {
+  "job_id": "CLAIM-TestB-1747",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R101.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-FRESH-CHECK-U12-ravi-R101 by TestB-1747 before work",
+  "enqueued_at": 1797547745.029792
+ }
+]

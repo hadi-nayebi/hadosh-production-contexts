@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U11S3-ravi-REG9
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'REGRESSION round REG9 (graduated PDF-SEG-CONTEXT re-tested at the current type version v12; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-11 S3 (panels P7,P8; beats B096 | B096.1) from DONE PDF-SEGMENT-U11-ravi-PROD; no SEG-CONTEXT test or regression round has ever run on unit-11 (earlier: U4S1 CAL, U6S1, U7S1, U8S1, U9S1/S3, U10S1,
@@ -155,11 +155,21 @@ history:
 - 2026-12-17T22:42:11+00:00 CLAIMABLE->CLAIMED by Context-1741
 - 2026-12-17T22:45:54+00:00 CLAIMED->RUNNING
 - 2026-12-17T22:45:54+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U11S3-ravi-REG9/context_pack.md
+- 2026-12-17T22:48:44+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 kill_at: '2026-12-17T23:02:11+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-SEG-CONTEXT-U11S3-ravi-REG9/context_pack.md
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 2/2 PASS context pack
+  at: '2026-12-17T22:48:44+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T22:48:44+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

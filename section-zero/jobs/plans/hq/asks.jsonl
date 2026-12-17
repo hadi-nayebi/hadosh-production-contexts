@@ -3358,3 +3358,7 @@
 {"ev": "add", "id": "A-490", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "chain_makers gate counts every producer instance ever for unit, older FRESH rounds fail once REG6 exists; scope to producers of checked sha/raise chain at mint", "evidence": "sprint1737 xreview FRESH U10-R14 U11-R18 U13-R19 run-checks exit1 solely chain_makers omits later REG6 makers, blindness intact, reports verified correct", "concept": "C278", "ts": "2026-12-17T22:47:23Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T22:48:26Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T22:48:27Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T22:48:43Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T22:48:44Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T22:48:45Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T22:48:45Z"}
