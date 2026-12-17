@@ -1,0 +1,18 @@
+session_id: prod-worker-20261216-2144-1797475471
+21:44:31 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+21:44:32 step 1 EXIT 0 
+21:44:32 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+21:44:33 step 2 EXIT 0 seen 
+21:44:33 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+21:44:33 step 3 EXIT 0 🔴 REPEATED A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Production 1913 ASSET-ADOPT-U7T-ravi-R6 BLOCKED:
+21:44:33 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+21:44:33 step 4 EXIT 0 truth 
+21:44:39 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2144 --side ravi --run-kind production --claim
+21:44:55 step 5 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none NONE claimable. Review instead (non-maker): ['ASSET-ADOPT-U7T-ravi-R8', 'PDF-PANEL-IMAGE-u4p2-P2-ravi-R1'] 
+21:45:16 DECIDE exit 3 picked none; check PIPELINE/coverage for caught-up vs mint fault and lens truth
+21:45:16 step 6 RUN grep -m1 'PRODUCTION CAUGHT UP' plans/plan/PIPELINE.md; head -2 plans/plan/GRADUATED_COVERAGE.md
+21:45:16 step 6 EXIT 0 PIPELINE caught up 0 open; coverage stale duplicate header
+21:45:42 step 7 RUN write plans/hq/lane_tldr/Production/20261216-2144.md
+21:45:42 step 7 EXIT 0 TLDR written
+21:45:42 step 8 RUN python3 plans/context/jobcommit.py TLDR-P2144 'Production 2144 picked none caught up' --files plans/hq/lane_tldr/Production/20261216-2144.md plans/hq/lane_tldr/Production/20261216-2144.session.log plans/hq/asks.jsonl --author ravi
+21:45:51 step 8 EXIT 0 jobcommit TLDR-P2144

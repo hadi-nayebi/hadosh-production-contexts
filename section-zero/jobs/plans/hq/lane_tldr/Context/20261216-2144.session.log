@@ -1,0 +1,8 @@
+session_id: ctx-worker-20261216-2144-b368
+21:44:34 step 1 RUN git fetch + previous TLDR check + asks seen/open/lens
+21:44:47 step 1 EXIT 0 fetch ok, prev 2141 paired, asks seen/open lens=growth
+21:44:47 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2144 --side ravi --claim
+21:45:29 step 2 EXIT 4 NONE claimable; SKIPPED PDF-PANEL-IMAGE-u4p2-P2-ravi-R1, ASSET-ADOPT-U6T-ravi-R5, ASSET-ADOPT-U7T-ravi-R8, PDF-PANEL-IMAGE-u5p7-P4-ravi-R2 own-side SUBMITTED; review-instead own-side ASSET-ADOPT-U7T-ravi-R8, PDF-PANEL-IMAGE-u4p2-P2-ravi-R1
+21:45:29 DECIDE picked none exit 4 repeat A-47/A-89; no new ask (never reword repeated), re-print open asks; lens growth
+21:45:29 step 3 RUN write TLDR 20261216-2144.md + jobcommit TLDR-2144
+21:45:35 step 3 EXIT 0 TLDR written
