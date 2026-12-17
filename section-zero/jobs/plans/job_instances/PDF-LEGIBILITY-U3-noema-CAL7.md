@@ -224,7 +224,13 @@ hadi_exception: Hadi 2026-12-17 01:30 create-criticize-update + 2026-12-16 12:53
 minted_by: noema
 same_input_reason: 'MINTCRIT pass2 remint on the same input: the earlier copy carried a wrong value inside its deliverable checks (clone_mint flaw, fixed); same input both sides'
 input_sha: a784fa73bc3b4593f9fdd20d7dd30532e9d89903
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T08:17:29+00:00'
+  verdict: flagged
+  note: audit p0 clean; 4/4 source pins match git hash-object both copies, pdf sha256 550d38bd matches check, V43/min9/render 360-430 normalised aligned objective vs checks, same input both sides; FLAGGED embedded type snapshot version:13 vs type_version:16 both copies (body steps v13), audit missed it, same fault as U2 CAL7 A-242
+  side: ravi
 history:
 - 2026-12-17T08:10:48+00:00 PLANNED->PENDING minted
 ---

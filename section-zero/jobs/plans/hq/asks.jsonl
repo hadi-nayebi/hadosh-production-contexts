@@ -1366,3 +1366,4 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T08:21:32Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T08:21:45Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T08:21:46Z"}
+{"ev": "add", "id": "A-245", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "remint/repin OPS-LANE-RESPOND R4 pair embedded type snapshot version 14 to type_version 15, fix objective R2/v14 to R4/v15 and exact held_on; mint_critique audit must compare embedded version vs type_version (sweep all types, A-242/A-243 were PDF-LEGIBILITY)", "evidence": "Production 0320 critique pass1 OPS-LANE-RESPOND-noema-R4 flagged ENG-critique-03214048 queued: audit p0 clean, 4/4 pins match both copies, deps WAKEUP-R2 DONE, embedded version:14 vs type_version:15 both copies, objective says R2 v14, held_on empty despite HELD text", "concept": "C407", "ts": "2026-12-17T08:21:57Z"}

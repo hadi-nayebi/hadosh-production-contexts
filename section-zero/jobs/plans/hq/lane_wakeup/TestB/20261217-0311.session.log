@@ -1,0 +1,16 @@
+session_id: sz-testb-20261217-0311-worker
+03:12:06 step 1 RUN git fetch + read OPS-LANE-WAKEUP
+03:12:08 step 1 EXIT 0 fetch+type read
+03:12:13 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0311 --side ravi --claim
+03:13:24 step 2 EXIT 0 claim output in scratch
+03:13:29 step 3 RUN inspect OPS-LANE-WAKEUP-ravi-R1 instance+deliverable
+03:13:29 step 3 EXIT 0 inspected
+03:13:37 step 4 RUN rerun both deliverable checks verbatim from instance
+03:13:38 step 4 EXIT 0 checks rerun
+03:13:43 step 5 RUN read side_review + Context resp + asks seen/open/lens
+03:13:43 step 5 EXIT 0 resp+asks read
+03:14:10 DECIDE sixth repeat fallback review, no new ask for repeated A-240/A-157 problem
+03:14:10 step 6 RUN write TLDR 20261217-0311.md
+03:14:10 step 6 EXIT 0 TLDR written
+03:14:10 step 7 RUN jobcommit TLDR-B0311
+03:14:11 step 7 EXIT 0 jobcommit TLDR-B0311

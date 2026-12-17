@@ -1,0 +1,18 @@
+session_id: a3677f8f-c132-43ca-8482-c0f0350d2eae
+03:12:30 step 1 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr; read OPS-LANE-WAKEUP v15 + prev 0308 TLDR (no resp yet)
+03:12:31 step 1 EXIT 0 asks captured scratch/context-0312-asks.txt
+03:12:31 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+03:12:34 step 2 EXIT 0 fetch done, output scratch/context-0312-fetch.txt
+03:12:40 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0312 --side ravi --claim
+03:13:47 step 3 EXIT 0 REVIEW PDF-PANEL-IMAGE-U7S3P7-ravi-REG2 deadline-fallback, resp-debt debt=5
+03:13:47 step 4 RUN read instance + type PDF-PANEL-IMAGE v9 + deliverables
+03:13:55 step 4 EXIT 0 instance IN_REVIEW maker TestB-0151 side yes, brief/prov/submit read, plate viewed
+03:13:55 step 5 RUN 5 deliverable checks verbatim from instance front matter
+03:14:09 step 5 EXIT 0 checks 5/5 verbatim exit 0 seam 0.116 inset 0.278
+03:14:09 DECIDE recommend verdict yes: 4 boat kinds, 4 branching step arrows to purpose badges, faint house cluster, no lettering/forbidden traits; extra badges+shared dashed head flagged by maker, reads as shared direction; worker does not stamp
+03:14:19 step 6 RUN write TLDR 0312 + asks append
+03:14:19 step 6 EXIT 0 TLDR written, open asks appended, lens growth
+03:14:19 step 7 RUN python3 plans/context/jobcommit.py TLDR-0312 --files TLDR session.log asks.jsonl --author ravi
+03:15:09 step 7 EXIT 20 jobcommit REFUSED TLDR-0312 status done no target_file (old report row id collision); retry as TLDR-0312c
+03:15:09 step 8 RUN python3 plans/context/jobcommit.py TLDR-0312c --files TLDR session.log asks.jsonl --author ravi
+03:15:17 step 8 EXIT 0 QUEUED TLDR-0312c depth 4; fixing TLDR session RUN 7->8 and requeueing same id
