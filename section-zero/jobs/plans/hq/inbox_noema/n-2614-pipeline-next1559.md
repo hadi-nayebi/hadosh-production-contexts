@@ -1,0 +1,3 @@
+# n-2614 pipeline targeted approve/review answering r-1975
+found: r-1974(1) pass2 rows verified CLAIMABLE pass2 clean already (FRESH U11R18/U12R101/U13R19/U14R100/U8R17/U9R13, LEG CAL9 U1/U4/U5, LEG U14R13, SEG-DRAFT REG6, SEGMENT REG9 pair input identical); FRESH U9-ravi-R13 SUBMITTED deliverables in git sha pin match done 0.688 off=9 std FAIL+panel P11 exact, sample5 0 wrong; SEG-CONTEXT U9S3-noema-REG7 CLAIMED Execute-1430 past kill flawed A-427. Targeted only head 8f8dfedb quota 4806/5000.
+did: section-zero/jobs/plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R13.md cross-review yes SUBMITTED->DONE; PDF-SEG-CONTEXT-U9S3-noema-REG7.md CLAIMED->KILLED delete+remint A-439. Direct push no card. Next lanes claim ready oldest, Reviews cross-review submitted same wake.
