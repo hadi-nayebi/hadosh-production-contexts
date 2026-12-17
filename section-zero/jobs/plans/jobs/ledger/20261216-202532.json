@@ -1,0 +1,53 @@
+[
+ {
+  "job_id": "MAIN-2020a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/review_agreement.py",
+   "plan/REVIEW_AGREEMENT.md"
+  ],
+  "deletes": [],
+  "lines_added": 288,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review agreement measure (draft)",
+  "enqueued_at": 1797470661.9507878
+ },
+ {
+  "job_id": "TLDR-2020",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-2020.md",
+   "hq/lane_tldr/Context/20261216-2020.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2020 picked none exit4",
+  "enqueued_at": 1797470716.5032852
+ },
+ {
+  "job_id": "TLDR-B2019",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-2019.md",
+   "hq/lane_tldr/TestB/20261216-2019.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2019 lane TLDR picked none exit4 9 skipped; picker SyntaxError live edit",
+  "enqueued_at": 1797470716.521513
+ }
+]

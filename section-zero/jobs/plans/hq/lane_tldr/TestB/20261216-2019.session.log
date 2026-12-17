@@ -1,0 +1,31 @@
+session_id: testb-2019-e85b0232
+20:22:09 DECIDE stamp 2019 scheduled wake; previous 2017 TLDR has no resp yet (one wake, not >1, claim allowed); 2014 pair complete
+20:22:20 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+20:22:22 step 1 EXIT 0 664dc0bb3 Reviews 2018 lane TLDR picked none, no reviewer claimable side:noema
+20:22:22 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+20:22:23 step 2 EXIT 0 seen
+20:22:23 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+20:22:23 step 3 EXIT 0 🔴 REPEATED A-36 LANE · Reconcile local claim ledger with instance files: PDF-FRESH-CHECK-U9-ravi-R3 and U12-ravi-R4 are CLAIMABLE unclaimed in file but pick
+20:22:23 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+20:22:23 step 4 EXIT 0 growth
+20:22:35 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2019 --side ravi --claim
+20:22:35 step 5 EXIT 1 Traceback (most recent call last):   File "/home/hatch/workspace/section-zero/polish/plans/core/jobs/lane_wake.py", line 17, in <module>     import jobs, history, json as _j 
+20:22:45 step 6 RUN sed -n 470,490p plans/core/jobs/jobs.py
+20:22:45 step 6 EXIT 0     # copies across 3 types; the gate makes backlog refuse at birth.
+20:22:45 step 7 RUN bash -c cd ~/workspace/section-zero/repo && git show FETCH_HEAD:plans/core/jobs/jobs.py | sed -n "470,490p"
+20:22:46 step 7 EXIT 0 fatal: path 'plans/core/jobs/jobs.py' does not exist in 'FETCH_HEAD'
+20:22:46 step 8 RUN bash -c ls -l --time-style=full-iso plans/core/jobs/jobs.py; date
+20:22:46 step 8 EXIT 0 -rw-rw---- 1 root nogroup 156389 2026-12-16 20:22:16.831430666 -0500 plans/core/jobs/jobs.py
+20:23:20 step 9 RUN python3 -m py_compile plans/core/jobs/jobs.py (after 20s wait for live edit)
+20:23:20 step 9 EXIT 0 py_compile jobs.py; mtime 2026-12-16 20:23:11.016167675 -0500
+20:23:29 DECIDE jobs.py syntax fixed live at 20:23:11 (MAIN-2021p edit), retry picker once
+20:23:29 step 10 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2019 --side ravi --claim
+20:23:57 step 10 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED PDF-PANEL-IMAGE-u4p2-P3-ravi-R1: own-side SUBMITTED: its single review must be the 
+20:24:38 step 11 RUN ls plans/hq/lane_tldr/TestB/20261216-2017-resp.md
+20:24:38 step 11 EXIT 0 plans/hq/lane_tldr/TestB/20261216-2017-resp.md
+20:24:38 step 12 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind LANE --resp production --what Gate live edits to plans/core/jobs/jobs.py with py_compile before they hit the working tree: MAIN-2021p edit left a SyntaxError (comment after line-continuation, line 478) that crashed lane_wake for this lane --evidence TestB 2019 lane_wake exit1 SyntaxError jobs.py:478 at 20:22; file mtime 20:22:16, fixed live 20:23:11, retry exit4
+20:24:38 step 12 EXIT 0 WARN no --concept; closest: C086 Live promote gate, C188 Picker, C178 Hadi gate
+20:24:58 step 13 RUN write plans/hq/lane_tldr/TestB/20261216-2019.md (TLDR MINIMAL picked none)
+20:24:58 step 13 EXIT 0 TLDR written 18 lines
+20:25:16 step 14 RUN python3 plans/context/jobcommit.py TLDR-B2019 "TestB 2019 lane TLDR picked none exit4 9 skipped; picker SyntaxError live edit" --files plans/hq/lane_tldr/TestB/20261216-2019.md plans/hq/lane_tldr/TestB/20261216-2019.session.log plans/hq/asks.jsonl --author ravi
+20:25:16 step 14 EXIT 0 jobcommit TLDR-B2019

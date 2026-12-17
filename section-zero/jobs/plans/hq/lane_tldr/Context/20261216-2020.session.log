@@ -1,0 +1,31 @@
+session_id: aaf41cd7-cc40-47de-a48a-ececfd7007e3
+20:22:00 step 1 RUN bash -c ls plans/hq/lane_tldr/Context/20261216-2017.md plans/hq/lane_tldr/Context/20261216-2017-resp.md && head -3 plans/hq/lane_tldr/Context/20261216-2017-resp.md
+20:22:00 step 1 EXIT 0
+20:22:14 step 2 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+20:22:15 step 2 EXIT 0
+20:22:33 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+20:22:34 step 3 EXIT 0
+20:22:34 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+20:22:34 step 4 EXIT 0
+20:22:34 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+20:22:34 step 5 EXIT 0
+20:22:44 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2020 --side ravi --claim
+20:22:44 step 6 EXIT 1
+20:22:58 step 7 RUN bash -c sed -n 470,490p plans/core/jobs/jobs.py; echo ---; ls -l plans/core/jobs/jobs.py; date
+20:22:58 step 7 EXIT 0
+20:22:58 step 8 RUN bash -c cd ~/workspace/section-zero/repo && git show FETCH_HEAD:section-zero/jobs/plans/core/jobs/jobs.py 2>/dev/null | sed -n 470,490p || git ls-tree -r --name-only FETCH_HEAD | grep "core/jobs/jobs.py" | head
+20:23:00 step 8 EXIT 0
+20:23:38 DECIDE retry lane_wake once: local jobs.py mtime 20:22 concurrent edit, comment-before-backslash SyntaxError may be transient
+20:23:38 step 9 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2020 --side ravi --claim
+20:24:04 step 9 EXIT 4
+20:24:59 step 10 RUN write TLDR plans/hq/lane_tldr/Context/20261216-2020.md (picked none exit 4)
+20:24:59 step 10 EXIT 0 TLDR written
+20:24:59 step 11 RUN python3 -c 
+import re,sys
+t=open("plans/hq/lane_tldr/Context/20261216-2020.md").read(); L=t.splitlines()
+g=lambda p: next((x for x in L if re.match(p,x)),"")
+ok = L[0].startswith("[LANE TLDR · ") and g(r"^picked: ").startswith("picked: none — ") and bool(re.fullmatch(r"stamps: handoff-free; claimed none · submitted none · own [0-9.]+ min · wall [0-9.]+ min", g(r"^stamps: "))) and g(r"^checks: ")=="checks: 1/1 exit 0" and g(r"^commit: ")=="commit: queued TLDR-2020" and all(sum(1 for x in L if re.match(r"^"+p+r":",x))==1 for p in ("picked","stamps","checks","commit","findings","session","history_read","actions","worker_session")) and any(re.match(r"^1\. ",x) for x in L)
+print("shape", "OK" if ok else "FAIL"); sys.exit(0 if ok else 1)
+20:24:59 step 11 EXIT 0
+20:25:16 step 12 RUN python3 plans/context/jobcommit.py TLDR-2020 Context 2020 picked none exit4 --files plans/hq/lane_tldr/Context/20261216-2020.md plans/hq/lane_tldr/Context/20261216-2020.session.log plans/hq/asks.jsonl --author ravi
+20:25:16 step 12 EXIT 0
