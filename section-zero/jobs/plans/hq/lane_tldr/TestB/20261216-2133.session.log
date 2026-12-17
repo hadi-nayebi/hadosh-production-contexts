@@ -1,0 +1,30 @@
+session_id: testb-20261216-2133-dc1b43aa
+21:33:39 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+21:33:41 step 1 EXIT 128
+21:33:41 step 2 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+21:33:41 step 2 EXIT 0
+21:33:46 DECIDE fetch exit 128 shallow-file race; retry once before claiming
+21:33:46 step 3 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+21:33:48 step 3 EXIT 0
+21:33:48 step 4 RUN ls -t plans/hq/lane_tldr/TestB/
+21:33:48 step 4 EXIT 141
+21:33:53 step 5 RUN head -30 plans/hq/lane_tldr/TestB/20261216-2131.md
+21:33:53 step 5 EXIT 0
+21:33:53 step 6 RUN head -30 plans/hq/lane_tldr/TestB/20261216-2131-resp.md
+21:33:53 step 6 EXIT 0
+21:33:53 step 7 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+21:33:54 step 7 EXIT 0
+21:33:54 step 8 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+21:33:54 step 8 EXIT 0
+21:33:54 step 9 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+21:33:54 step 9 EXIT 0
+21:33:58 step 10 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2133 --side ravi --claim
+21:34:26 step 10 EXIT 4
+21:34:32 step 11 RUN grep -H -m1 ^lifecycle: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.md plans/job_instances/ASSET-ADOPT-U6T-ravi-R5.md plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R3.md plans/job_instances/ASSET-ADOPT-U7T-ravi-R8.md plans/job_instances/PDF-PANEL-IMAGE-u5p7-P4-ravi-R2.md plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R4.md
+21:34:32 step 11 EXIT 0
+21:35:09 step 12 RUN write plans/hq/lane_tldr/TestB/20261216-2133.md
+21:35:09 step 12 EXIT 0 TLDR written
+21:35:09 step 13 RUN python3 -c import re,sys; t=open('plans/hq/lane_tldr/TestB/20261216-2133.md').read(); L=t.splitlines(); ok=L[0].startswith('[LANE TLDR · MINIMAL] TestB 2133') and any(x.startswith('picked: none') for x in L) and any(re.match(r'^stamps: handoff-free; claimed none · submitted none · own [0-9.]+ min · wall [0-9.]+ min',x) for x in L) and 'checks: 1/1 exit 0' in L and 'commit: queued TLDR-B2133' in L and all(sum(1 for x in L if x.startswith(p+':'))==1 for p in ('picked','stamps','checks','commit','findings','session','history_read','actions','worker_session')); print('TLDR shape check', 'OK' if ok else 'FAIL'); sys.exit(0 if ok else 1)
+21:35:09 step 13 EXIT 0
+21:35:14 step 14 RUN python3 plans/context/jobcommit.py TLDR-B2133 "TestB 2133 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-2133.md plans/hq/lane_tldr/TestB/20261216-2133.session.log --author ravi
+21:35:15 step 14 EXIT 0

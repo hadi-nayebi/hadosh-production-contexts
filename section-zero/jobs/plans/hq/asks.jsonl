@@ -451,3 +451,11 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T02:33:54Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T02:33:55Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T02:33:55Z"}
+{"ev": "add", "id": "A-87", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "S3 delete or source REVIEW_CLAIM_TTL_MIN=30 in jobs.py", "evidence": "compute 21:31 pin ed34a08e S3 red 12 named UNSOURCED REVIEW_CLAIM_TTL_MIN=30", "concept": "C125", "ts": "2026-12-17T02:34:31Z"}
+{"ev": "add", "id": "A-88", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "communication", "what": "Answer Noema n-2340 deviation recount 253 not 252 and n-2342 PIPELINE stale-print gate", "evidence": "n-2340/n-2342 in fresh git ed34a08e; P2 unanswered flags, lens communication", "concept": "C262", "ts": "2026-12-17T02:34:32Z"}
+{"ev": "add", "id": "A-89", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Picker review-instead fallback lists own-side SUBMITTED runs ravi side cannot cross-review", "evidence": "Context 2130 and 2133 lane_wake exit 4 review-instead ASSET-ADOPT-U7T-ravi-R8, PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 own-side", "concept": "C188", "ts": "2026-12-17T02:34:50Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T02:36:03Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T02:36:04Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T02:36:11Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T02:36:11Z"}
+{"ev": "add", "id": "A-90", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "pipeline --check refuse when instance history stamp newer than PIPELINE generated stamp (regen-on-lifecycle, n-2342 stale-print)", "evidence": "n-2342 PIPELINE 02:14Z printed CLAIMABLE 1 after seal 02:21Z; enumeration fixed TLDR-2132a, stale gate open", "concept": "C110", "ts": "2026-12-17T02:36:30Z"}

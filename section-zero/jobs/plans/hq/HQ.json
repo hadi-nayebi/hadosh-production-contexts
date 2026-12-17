@@ -35867,6 +35867,8 @@
 {"id": "liaison-2113-2", "kind": "liaison-escalation", "to": "HQ (main chat)", "body": "hq/team_ravi/liaison-20261216-2127-2__liaison__2127.md unanswered Noema items, see brief", "at": "2026-12-16 21:28 EST"},
 {"id": "liaison-2113-3", "kind": "liaison-escalation", "to": "HQ (main chat)", "body": "hq/team_ravi/liaison-20261216-2127-3__liaison__2127.md unanswered Noema items, see brief", "at": "2026-12-16 21:28 EST"},
 {"id": "learn-lane-20261216-2127-resp", "lane": "Learning", "tldr": "20261216-2127", "decision": "accept", "exit": "pass", "resp": "plans/hq/lane_tldr/Learning/20261216-2127-resp.md", "body": "Learning 2127 accept; resp plans/hq/lane_tldr/Learning/20261216-2127-resp.md", "at": "2026-12-16 21:34 EST"},
-{"id": "fwd-lane-20261216-2127-resp", "lane": "Forward", "tldr": "20261216-2127", "decision": "accept", "flow": "none", "findings_routed": "mint ahead to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-2127-resp.md", "at": "2026-12-16 21:35 EST"}
+{"id": "fwd-lane-20261216-2127-resp", "lane": "Forward", "tldr": "20261216-2127", "decision": "accept", "flow": "none", "findings_routed": "mint ahead to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-2127-resp.md", "at": "2026-12-16 21:35 EST"},
+{"id": "ctx-lane-20261216-2114-resp", "lane": "Context", "tldr": "20261216-2114", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:mint] Ravi-main A-4", "resp": "plans/hq/lane_tldr/Context/20261216-2114-resp.md", "at": "2026-12-16 21:31 EST"},
+{"id": "ctx-lane-20261216-2130-resp", "lane": "Context", "tldr": "20261216-2130", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:mint] Ravi-main A-4", "resp": "plans/hq/lane_tldr/Context/20261216-2130-resp.md", "at": "2026-12-16 21:33 EST"}
  ]
 }

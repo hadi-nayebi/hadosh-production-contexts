@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "TLDR-B2133",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-2133.md",
+   "hq/lane_tldr/TestB/20261216-2133.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 47,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2133 picked none exit4",
+  "enqueued_at": 1797474915.402029
+ },
+ {
+  "job_id": "TLDR-2134",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2133-resp.md",
+   "hq/lane_tldr/TestB/20261216-2133-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2133 accept",
+  "enqueued_at": 1797474938.1995926
+ },
+ {
+  "job_id": "SYNC-MERGE-2136",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2136",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1345.md",
+   "hq/inbox_ravi/r-1346.md",
+   "hq/lane_tldr/Production/20261216-2132-resp.md",
+   "hq/team_ravi/context-20261216-2133__context__2133.md",
+   "hq/team_ravi/production-20261216-2134__production__2134.md",
+   "hq/team_ravi/testb-20261216-2133__testb__2133.md"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
