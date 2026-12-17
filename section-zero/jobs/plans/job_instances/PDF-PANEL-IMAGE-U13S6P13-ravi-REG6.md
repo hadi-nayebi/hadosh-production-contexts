@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U13S6P13-ravi-REG6
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG6 (graduated PDF-PANEL-IMAGE re-tested at the current type version v11; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-13 S6 P13 brief + prompt from DONE PDF-SEG-DRAFT-U13S6-ravi-PROD (style COMPUTER SPACE); no PANEL-IMAGE test or regression round has ever run on unit-13 (earlier: unit-07, U11S2P4, U12S3P8, U14S2P5).
@@ -164,8 +164,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-1716
+claimed_at: '2026-12-17T22:17:06+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -227,17 +227,25 @@ critique:
   by: ravi-mint-pdf
   at: '2026-12-17T21:43:39+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice): audit clean; pair input_sha e49c8c07 identical; source = DONE PDF-SEG-DRAFT-U13S6-ravi-PROD draft.json + P13 brief/prompt + standards, git-blob pinned; brief names no counted element so counted_overlays [] (v11 plate path); standards_sha sha256 cd3798bd counted-bind form; first unit-13 PANEL-IMAGE regression (production plate was v8); targets side-disjoint; no MISSING; minted_by ravi; accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice): audit clean; pair input_sha e49c8c07 identical; source = DONE PDF-SEG-DRAFT-U13S6-ravi-PROD draft.json + P13 brief/prompt + standards, git-blob pinned; brief
+    names no counted element so counted_overlays [] (v11 plate path); standards_sha sha256 cd3798bd counted-bind form; first unit-13 PANEL-IMAGE regression (production plate was v8); targets side-disjoint;
+    no MISSING; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1701
   at: '2026-12-17T22:05:25+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: pair identical input_sha e49c8c07, source pins draft 85c58e35 + brief 4cc79404 + prompt c22e9d0d + STANDARDS exact at head, dep PDF-SEG-DRAFT-U13S6-ravi-PROD DONE, targets side-disjoint, no MISSING placeholder; inputs ready'
+  note: 'pass2 noema targeted: pair identical input_sha e49c8c07, source pins draft 85c58e35 + brief 4cc79404 + prompt c22e9d0d + STANDARDS exact at head, dep PDF-SEG-DRAFT-U13S6-ravi-PROD DONE, targets
+    side-disjoint, no MISSING placeholder; inputs ready'
   side: noema
 history:
 - 2026-12-17T21:41:37+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:05:25+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1701
+- 2026-12-17T22:17:06+00:00 CLAIMABLE->CLAIMED by Production-1716
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-17T22:37:06+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

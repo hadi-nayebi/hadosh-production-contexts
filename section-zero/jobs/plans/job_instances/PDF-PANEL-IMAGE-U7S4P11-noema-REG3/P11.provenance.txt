@@ -1,11 +1,11 @@
-prompt: plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P11.prompt.txt (stable prompt verbatim, 1920x1080)
+prompt: plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P11.prompt.txt (prompt file verbatim lines 2+, P11 panel-id header omitted, plus style line flat comic dark computer-space void exactly three boats one arrow per boat pointing together faint dot clusters no badges no water no photorealism, 1920x1080, attempt 1 this wake)
 model: Muse media.image_gen (image model, no model name exposed to worker)
-seed_or_id: 7d8c14d7-bb26-43c2-8422-b1b3c98760b5
+seed_or_id: e0ca8186-e6b0-4d38-9b3d-34cee09ba698
 plan_row: PDF-PANEL-IMAGE-U7S4P11-noema-REG3
 cite: plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P11.txt
 ref_kind: draft_brief
 composition_ref: plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P11.txt
 composition_ref_sha: 22d290b47eb0f2d288227ad7b4d6680e6633a6223b052b0920989c443eb674e8
 prompt_sha: f6cada97870898f1638532131e9465c00358c214b32b099a5608c2a9495bb014
-plate_sha: 88219b1a4316887ecdc7ecee3ed51f54726d5243ce3c02d76333685355fa6b79
-image_sha: 88219b1a4316887ecdc7ecee3ed51f54726d5243ce3c02d76333685355fa6b79
+plate_sha: 30d579cef0e1fb6639f146af6e69e41758e633797a0c81776dfe2ceb84322318
+image_sha: 30d579cef0e1fb6639f146af6e69e41758e633797a0c81776dfe2ceb84322318

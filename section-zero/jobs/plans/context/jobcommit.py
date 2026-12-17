@@ -1541,7 +1541,12 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
         _consumer_cands = [r for r in rels if r.endswith('.py')
                            or (r.startswith('job_types/') and r.endswith('.md'))]
         _cmap = {}
-        for r in _locks + _noema_notes + _pys + _registries + _consumer_cands + _instances:
+        # BACKLOG-W13: every manifest rel's content, not just the checked
+        # kinds -- pin_landed_errs (rule 21) proves a pin rides this commit
+        # by looking up the pinned path's content in the map; omitting a
+        # riding REF.md refused an honest CLAIMABLE mint at enqueue.
+        for r in dict.fromkeys(_locks + _noema_notes + _pys + _registries
+                               + _consumer_cands + _instances + list(rels)):
             _c = _content(r)
             if _c is not None:
                 _cmap[PRE + r] = _c
@@ -1636,11 +1641,14 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
             except OSError: pass
     # Rules 23/24 (n-2422): role-claim needs instance contents + landed
     # existing_contents to diff claimed_by; experience rides 'lane resp'.
-    # A-276 scope: rule 24 binds NEW or CHANGED resps only. A landed resp
-    # re-committed byte-identical (idempotent sweep) must not break an
-    # unrelated commit, so supply its landed text (test param first, else
-    # mirror FETCH_HEAD) and drop its rule-24 error only when unchanged
-    # is proven; changed or unproven landed text still refuses.
+    # Landed batch_gate semantics (BACKLOG-W13, authoritative): the
+    # experience gate exempts already-landed resps outright (p in
+    # existing), binds new resps, and its errors read 'experience gate:'
+    # (not 'rule 24'); role-claim exempts a seal whose landed claimed_by
+    # carries the same lane prefix. This mirror must pass those errors
+    # through, not filter them out (the old filter dropped every
+    # 'experience gate:' error, so a new accept resp missing its
+    # experience line queued clean here and only refused at the pusher).
     _ec2 = {}
     for r in rels:
         if _LANE_RESP_GATE_RX.match(r) and PRE + r in existing:
@@ -1655,19 +1663,25 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
             else:
                 try: resp_contents[PRE + r] = open(os.path.join(L, r), errors='ignore').read()
                 except OSError: pass
-            _old = _landed_content(r)
-            if _old is not None: _ec2[PRE + r] = _old
+            # test param first (role-claim same-lane-prefix exemption is
+            # proven against landed claimed_by), else mirror FETCH_HEAD
+            if existing_contents is not None and r in existing_contents:
+                _ec2[PRE + r] = existing_contents[r]
+            elif existing_contents is None:
+                _old = _landed_content(r)
+                if _old is not None: _ec2[PRE + r] = _old
     errs = [e for e in bg.validate(manifest, pool, resp_contents, _ec2 or None)
             if 'alloc' in e or 'duplicate inbox id' in e or 'lane resp' in e
-            or 'HQ.json' in e or 'role-claim' in e]
-    # A-276: drop rule-24 experience errors for landed resps proven
-    # byte-identical to their landed text (historical shape, unchanged).
+            or 'HQ.json' in e or 'role-claim' in e or 'experience gate' in e]
+    # A-276 belt: drop experience errors for landed resps proven
+    # byte-identical to their landed text (landed gate already exempts
+    # them; kept so an unchanged historical resp never breaks a sweep).
     _unchanged_resp = {PRE + r for r in rels
                        if _LANE_RESP_GATE_RX.match(r)
                        and _ec2.get(PRE + r) is not None
                        and _ec2[PRE + r] == resp_contents.get(PRE + r)}
     if _unchanged_resp:
-        errs = [e for e in errs if not ('rule 24' in e
+        errs = [e for e in errs if not ('experience gate' in e
                                         and e.rsplit(': ', 1)[-1] in _unchanged_resp)]
     # Idempotent re-commit of an already-landed note+lock pair: the lock
     # being in the tree is this pair's own reservation, not another
@@ -1841,10 +1855,13 @@ def test_inbox_batch_gate():
     case('rule20: new checker without consumer refused', any(
         'rule 20' in e for e in inbox_batch_gate_errors(
             [_chk], _tree, [], {_chk: '# checker\n'})))
+    # consumer is a non-singleton .py: pipeline.py is a rule-16 singleton
+    # now, so riding it without its work-claim lock refuses for rule 16,
+    # not rule 20 (BACKLOG-W13 plant against landed semantics).
     case('rule20: new checker with py consumer ok', inbox_batch_gate_errors(
-        [_chk, 'core/jobs/pipeline.py'], _tree, [],
+        [_chk, 'core/jobs/zzplant_consumer.py'], _tree, [],
         {_chk: '# checker\n',
-         'core/jobs/pipeline.py': 'import zzplant_check\n'}) == [])
+         'core/jobs/zzplant_consumer.py': 'import zzplant_check\n'}) == [])
     case('rule20: note prose is not a consumer refused', any(
         'rule 20' in e for e in inbox_batch_gate_errors(
             [_chk, 'hq/inbox_ravi/r-9001.md', 'hq/inbox_ravi/_alloc/r-9001.lock'],
@@ -1902,8 +1919,10 @@ def test_inbox_batch_gate():
     case('landed lane resp exempt',
          inbox_batch_gate_errors([resp], {PRE + resp}, [], {}) == [])
     # Rule 24 experience mirror (A-276, n-2425/r-1615): accept on a picked
-    # job at/after 20261217-0300 needs one experience line; scope is new
-    # or changed resps, landed-unchanged historical resps stay exempt.
+    # job at/after 20261217-0300 needs one experience line. Landed
+    # batch_gate semantics (BACKLOG-W13): errors read 'experience gate:'
+    # and already-landed resps are exempt outright (changed or not);
+    # only new resps bind.
     _er = 'hq/lane_wakeup/Context/20261217-0409-resp.md'
     _et = 'hq/lane_wakeup/Context/20261217-0409.md'
     _elog = _er[:-len('.md')] + '.session.log'
@@ -1915,27 +1934,47 @@ def test_inbox_batch_gate():
               'commit: queued TLDR-0409\nactions:\n1. review\n')
     _ec = {_et: _etldr, _elog: 'session_id: s9\nRUN y exit 0\n'}
     case('rule24: new accept resp missing experience refused (A-276)', any(
-        'rule 24' in e for e in inbox_batch_gate_errors(
+        'experience gate:' in e for e in inbox_batch_gate_errors(
             [_er, _elog], set(), [], {**_ec, _er: _eresp})))
     case('rule24: new accept resp with experience ok', inbox_batch_gate_errors(
         [_er, _elog], set(), [],
         {**_ec, _er: _eresp + 'experience: none | type: PDF-LEGIBILITY\n'}) == [])
     case('rule24: wrong-type experience refused', any(
-        'rule 24' in e for e in inbox_batch_gate_errors(
+        'experience gate:' in e for e in inbox_batch_gate_errors(
             [_er, _elog], set(), [],
             {**_ec, _er: _eresp + 'experience: none | type: PDF-X\n'})))
     case('rule24: landed unchanged historical resp exempt (A-276)',
          inbox_batch_gate_errors(
              [_er, _elog], {PRE + _er, PRE + _elog}, [],
              {**_ec, _er: _eresp}, existing_contents={_er: _eresp}) == [])
-    case('rule24: landed changed resp missing experience refused', any(
-        'rule 24' in e for e in inbox_batch_gate_errors(
-            [_er, _elog], {PRE + _er, PRE + _elog}, [],
-            {**_ec, _er: _eresp}, existing_contents={_er: _eresp + 'x\n'})))
-    case('rule24: landed resp unproven-unchanged refused', any(
-        'rule 24' in e for e in inbox_batch_gate_errors(
-            [_er, _elog], {PRE + _er, PRE + _elog}, [],
-            {**_ec, _er: _eresp}, existing_contents={})))
+    # landed semantics: already-landed resp exempt even when changed /
+    # unchanged-unproven (experience_errs skips p in existing)
+    case('rule24: landed changed resp exempt (already-landed)',
+         inbox_batch_gate_errors(
+             [_er, _elog], {PRE + _er, PRE + _elog}, [],
+             {**_ec, _er: _eresp}, existing_contents={_er: _eresp + 'x\n'}) == [])
+    case('rule24: landed resp unproven-unchanged exempt (already-landed)',
+         inbox_batch_gate_errors(
+             [_er, _elog], {PRE + _er, PRE + _elog}, [],
+             {**_ec, _er: _eresp}, existing_contents={}) == [])
+    # Rule 23 role-claim mirror: reviewer lane claiming a builder instance
+    # refuses; seal of a landed claim with the same lane prefix exempts.
+    _rc_inst = 'job_instances/ZZPLANT-R1.md'
+    _rc_new = '---\ninstance_id: ZZPLANT-R1\nrole: builder\nlifecycle: CLAIMED\nclaimed_by: Reviews-9999\n---\nbody\n'
+    _rc_note = 'hq/inbox_ravi/r-9002.md'; _rc_lock = 'hq/inbox_ravi/_alloc/r-9002.lock'
+    case('rule23: reviewer lane claiming builder instance refused', any(
+        'role-claim' in e for e in inbox_batch_gate_errors(
+            [_rc_note, _rc_lock, _rc_inst], set(), [],
+            {_rc_inst: _rc_new}, existing_contents={})))
+    case('rule23: same-lane-prefix landed claim exempt', inbox_batch_gate_errors(
+        [_rc_note, _rc_lock, _rc_inst], {PRE + _rc_inst}, [],
+        {_rc_inst: _rc_new},
+        existing_contents={_rc_inst: _rc_new.replace('Reviews-9999', 'Reviews-1111')}) == [])
+    case('rule23: other-lane landed claim still refused', any(
+        'role-claim' in e for e in inbox_batch_gate_errors(
+            [_rc_note, _rc_lock, _rc_inst], {PRE + _rc_inst}, [],
+            {_rc_inst: _rc_new},
+            existing_contents={_rc_inst: _rc_new.replace('Reviews-9999', 'Execute-1111')})))
     # Rule 22 asks content (r-1398 residual, queueR331): routed A-<n>
     # cites verify against asks.jsonl content on this route too.
     _asks_c = json.dumps({'ev': 'add', 'id': 'A-102', 'job': 'x'}) + '\n'

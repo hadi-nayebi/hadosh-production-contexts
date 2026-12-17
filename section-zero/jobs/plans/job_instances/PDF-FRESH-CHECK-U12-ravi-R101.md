@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U12-ravi-R101
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'PDF-FRESH-CHECK star-farm round R101 v12, ravi side, real owed work: independently score the current V44 unit-12 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf (sha256
   a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd, PatrickHand-only per pdffonts) against transcript and standards. No two-sided fresh check exists on this sha: PDF-FRESH-CHECK-U12-ravi-R15
@@ -112,14 +112,12 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: TestB-1555
-claimed_at: '2026-12-17T20:56:50+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 1
 side: ravi
 run_kind: test
 priority: 1
@@ -169,10 +167,22 @@ history:
 - 2026-12-17T20:33:27+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:43:27.970426+00:00 PENDING->CLAIMABLE inputs ready (pass2 moved into front matter r-1970; was appended to body, picker-invisible)
 - 2026-12-17T20:56:50+00:00 CLAIMABLE->CLAIMED by TestB-1555
-skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
-skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
-style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
-kill_at: '2026-12-17T21:16:50+00:00'
+- 2026-12-17T21:19:10+00:00 CLAIMED->KILLED passed kill_at 2026-12-17T21:16:50+00:00 (20 min)
+- '2026-12-17T22:17:05+00:00 KILLED->CLAIMABLE attempt 1: backlog sweep: new worker assigned after TestB-1555 kill at 16:16 EST never submitted; pinned inputs re-verified at sha before claim, render-first
+  workflow'
+killed_count: 1
+attempt_history:
+- id: PDF-FRESH-CHECK-U12-ravi-R101
+  by: TestB-1555
+  at: '2026-12-17T22:17:05+00:00'
+  verdict: killed/reactivated
+  cause: 'backlog sweep: new worker assigned after TestB-1555 kill at 16:16 EST never submitted; pinned inputs re-verified at sha before claim, render-first workflow'
+changes:
+- 'backlog sweep: new worker assigned after TestB-1555 kill at 16:16 EST never submitted; pinned inputs re-verified at sha before claim, render-first workflow'
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
+chain_strikes: 0
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

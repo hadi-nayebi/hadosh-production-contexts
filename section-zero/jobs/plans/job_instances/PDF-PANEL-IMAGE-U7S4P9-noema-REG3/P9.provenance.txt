@@ -1,11 +1,11 @@
-prompt: plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P9.prompt.txt (stable prompt verbatim, 1920x1080)
+prompt: plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P9.prompt.txt (prompt file verbatim lines 2+, P9 panel-id header omitted, plus style line flat comic dark computer-space void exactly three new arrows no badges no water no photorealism, 1920x1080, attempt 1 this wake)
 model: Muse media.image_gen (image model, no model name exposed to worker)
-seed_or_id: d4913e59-cf47-4d78-869c-e4ca2e33fdce
+seed_or_id: adc1dc3c-d1ea-4d29-a3d5-e0c944cd4c7a
 plan_row: PDF-PANEL-IMAGE-U7S4P9-noema-REG3
 cite: plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P9.txt
 ref_kind: draft_brief
 composition_ref: plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P9.txt
 composition_ref_sha: 14685fb07d17f7a72a5c69b4f250aa62f8cf26ab4ccb8f4e3578b93ea5c85ef5
 prompt_sha: 4865e4a901ca8428e904488be56c2909543bc880ae579bddfdcd6254fe4f9284
-plate_sha: 4d39dfc6276ac0962a24d0a0ffd175add5920b28a44f07d6a2adc9ab2e3f2f8b
-image_sha: 4d39dfc6276ac0962a24d0a0ffd175add5920b28a44f07d6a2adc9ab2e3f2f8b
+plate_sha: 97da020c609799aa41c016a44f67a22efae04786e8c9439b199f77dbae5d7d01
+image_sha: 97da020c609799aa41c016a44f67a22efae04786e8c9439b199f77dbae5d7d01

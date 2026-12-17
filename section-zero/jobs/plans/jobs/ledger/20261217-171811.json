@@ -1,0 +1,143 @@
+[
+ {
+  "job_id": "TLDR-1711b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2013.lock",
+   "job_types/_plan_jobs/STAR_LEDGER.md",
+   "job_types/_plan_jobs/star_ledger.json",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 1068,
+  "lines_removed": 513,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1711 note r-2013 + star ledger + hourly + asks",
+  "enqueued_at": 1797545784.1807165
+ },
+ {
+  "job_id": "CLAIM-Production-1716",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U13S6P13-ravi-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U13S6P13-ravi-REG6 by Production-1716 before work",
+  "enqueued_at": 1797545829.7556088
+ },
+ {
+  "job_id": "ENG-reactivate-22172068",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R101.md",
+   "job_instances/PDF-PANEL-IMAGE-U13S6P13-ravi-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine reactivate: PDF-FRESH-CHECK-U12-ravi-R101, PDF-PANEL-IMAGE-U13S6P13-ravi-REG6",
+  "enqueued_at": 1797545841.5039988
+ },
+ {
+  "job_id": "CLAIM-TestB-1717",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U10-ravi-R21.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-FRESH-CHECK-U10-ravi-R21 by TestB-1717 before work",
+  "enqueued_at": 1797545864.3221579
+ },
+ {
+  "job_id": "BACKLOG-W13-1717c",
+  "author": "ravi",
+  "files": [
+   "hq/_workclaims/u7s4p-reg3-provenance.lock",
+   "job_instances/PDF-PANEL-IMAGE-U7S4P10-noema-REG3.files/submit.md",
+   "job_instances/PDF-PANEL-IMAGE-U7S4P10-noema-REG3/P10.provenance.txt",
+   "job_instances/PDF-PANEL-IMAGE-U7S4P11-noema-REG3.files/submit.md",
+   "job_instances/PDF-PANEL-IMAGE-U7S4P11-noema-REG3/P11.provenance.txt",
+   "job_instances/PDF-PANEL-IMAGE-U7S4P12-noema-REG3.files/submit.md",
+   "job_instances/PDF-PANEL-IMAGE-U7S4P12-noema-REG3/P12.provenance.txt",
+   "job_instances/PDF-PANEL-IMAGE-U7S4P9-noema-REG3/P9.provenance.txt"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 26,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "U7S4P9-12 REG3 provenance/submit local bytes land (plate==provenance; base reset to remote via mark_pushed, W11 evidence)",
+  "enqueued_at": 1797545871.1741662
+ },
+ {
+  "job_id": "BACKLOG-W13-1717b",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "hq/_workclaims/jobcommit.lock"
+  ],
+  "deletes": [],
+  "lines_added": 66,
+  "lines_removed": 26,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "jobcommit plants+mirror to landed batch_gate semantics (rule20 non-singleton consumer, rule21 pin-ride contents, experience gate filter/text, landed-resp exempt, role-claim same-lane-prefix); --test PASS",
+  "enqueued_at": 1797545872.6550539
+ },
+ {
+  "job_id": "BACKLOG-W13-1717a",
+  "author": "ravi",
+  "files": [
+   "hq/_workclaims/branchsync.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "branchsync IN_REVIEW lifecycle parse+rank8 (false corrupt-side conflicts); code swept in SWEEP-1716 da49844, this queues lock+attribution; selftests PASS",
+  "enqueued_at": 1797545873.9610608
+ },
+ {
+  "job_id": "SWEEP-1718",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1710-resp.md",
+   "hq/team_ravi/context-20261217-1715__context__1715.md",
+   "hq/team_ravi/production-20261217-1715__production__1715.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

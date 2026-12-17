@@ -1,11 +1,11 @@
-prompt: plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P12.prompt.txt (stable prompt verbatim plus A-209 exactly-thirteen line from objective, 1920x1080)
+prompt: plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P12.prompt.txt (prompt file verbatim lines 2+, P12 panel-id header omitted, plus objective A-209 append exactly thirteen arrows every one from single glowing origin boat house clusters carry no arrows, plus style line flat comic dark computer-space void simple boat house blank clusters no water no photorealism no badges, 1920x1080, attempt 1 this wake)
 model: Muse media.image_gen (image model, no model name exposed to worker)
-seed_or_id: bb28431c-09b7-4c6d-9371-2fb836ed5796
+seed_or_id: 224651ec-3998-4584-9a09-520f713f2f14
 plan_row: PDF-PANEL-IMAGE-U7S4P12-noema-REG3
 cite: plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P12.txt
 ref_kind: draft_brief
 composition_ref: plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P12.txt
 composition_ref_sha: 27cf9e0e15715264684ee905c177e49eb31eb63674c0976be28c7073f205930d
 prompt_sha: 106b68a2cdaa807e7d2f14ad869e0370df4a4d7bfddcd63edf0b955e18bd9fdc
-plate_sha: fed4596eadf297cbf21d92940c058a56869f1bc1937e3cf48e15f01a02a8c2ec
-image_sha: fed4596eadf297cbf21d92940c058a56869f1bc1937e3cf48e15f01a02a8c2ec
+plate_sha: f5a24c641514aeb63fca349e3f498fd5c1abaa917eda0953f49d7da7d6050b3f
+image_sha: f5a24c641514aeb63fca349e3f498fd5c1abaa917eda0953f49d7da7d6050b3f
