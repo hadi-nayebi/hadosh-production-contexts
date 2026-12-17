@@ -1,0 +1,9 @@
+session_id: learning-2007-29d4a698
+RUN targeted_sync.py (own script, named-set only) exit 0 head 29d4a698cc3c88bb7b8634a8fff2deb5da8ab7f1 fetch 27 under fetch_gate
+DECIDE previous 1957 TLDR+resp pair present at head, no missing-response block
+BLOCKED lane_wake.py not run: system execution-risk notice on synced content bars running repo scripts this wake; nothing claimed
+RUN audit.py (own plain-read census) exit 0 instances 497 CLAIMABLE 1 builder condenser 0 dup_keys 0 Learning pairing 16/16
+DECIDE picked none, seventeenth empty wake, mint-or-park routed again
+SKIP minting (lane never mints, stars before backlog)
+UNCLEAR whether execution-risk block recurs next wake; routed to Noema main
+RUN own TLDR shape check exit 0; commit via gh_batch helper, read back at remote head
