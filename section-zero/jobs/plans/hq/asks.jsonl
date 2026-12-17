@@ -2728,3 +2728,5 @@
 {"ev": "add", "id": "A-371", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix PDF-LEGIBILITY U10 R15 pair mint: fill hadi_verdict/held_minutes/held_since (audit C32/C38/C43) and silent-panel shape for S1:P1 S3:P13 S4:P16 both copies before CLAIMABLE", "evidence": "TestB 1228 critique pass3 flagged, pass1/pass2 same flags unfixed; audit C32/C38/C43 nulls, silent panels in 25 panel_ids fail by construction", "concept": "C319", "ts": "2026-12-17T17:30:57Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T17:31:08Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T17:31:08Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T17:32:16Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T17:32:21Z"}

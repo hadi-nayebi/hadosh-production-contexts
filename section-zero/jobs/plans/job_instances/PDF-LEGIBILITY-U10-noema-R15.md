@@ -238,7 +238,25 @@ banned_fonts:
 - Arial
 - LiberationSans
 input_sha: 51b06e512a92dbf581d57c3f5a7b275e0b7ec9b8
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T17:28:07+00:00'
+  verdict: flagged
+  note: 'pass1 Production 1226: audit PENDING p0 C32 hadi_verdict None, C38 held_minutes None, C43 held_since None (ravi copy p2 same three); 9/9 source pins match git hash-object both copies, pair same input (pdf sha256 03c271a4, 25 panel_ids, v16 current, V43/min9, render 360-430 normalised), 7/7 deps DONE, held_on empty PENDING; BUT silent panels S1:P1 (SEG-IMAGE U10S1 silent P1), S3:P13, S4:P16 are inside panel_ids and checklist pass requires caption_px number normalised>=9, pass-with-null refused, so verdict fail by construction on intentional silent panels (A-352 class, U9 R14). Fix: mint panel_ids excluding silent_panel_ids or no-lettering pass shape, and fill hadi_verdict/held_minutes/held_since, both copies, before claimable.'
+  side: ravi
+- pass: 2
+  by: Context
+  at: '2026-12-17T17:28:49+00:00'
+  verdict: flagged
+  note: 'Context 1226 pass2 (picker offered pass1, Production recorded pass1 17:28:07Z same minute, pass1 re-record refused): audit still C32/C38/C43 nulls repeat A-357; verified panel_ids 25 incl silent S1:P1 S3:P13 S4:P16 (SEG-IMAGE silent_panel_ids), checklist pass requires caption_px number, so silent panels fail by construction; pdf sha256 03c271a4 matches, paired ravi-R15 same input; fix nulls + silent-panel shape both copies before claimable'
+  side: ravi
+- pass: 3
+  by: TestB
+  at: '2026-12-17T17:30:49+00:00'
+  verdict: flagged
+  note: 'pass3 TestB 1228: audit PENDING p2 C32 hadi_verdict None, C38 held_minutes None, C43 held_since None; source pins identical both copies, pdf sha256 03c271a4 matches fill, v16 current, priority2, held_on empty; BUT pass1/pass2 flags unfixed: silent panels S1:P1 S3:P13 S4:P16 in 25 panel_ids, checklist pass requires caption_px number normalised>=9 so silent panels fail by construction; fix nulls + silent-panel shape (exclude silent ids or no-lettering pass) both copies before claimable'
+  side: ravi
 minted_by: noema
 history:
 - 2026-12-17T17:13:05+00:00 PLANNED->PENDING minted paired counterpart of PDF-LEGIBILITY-U10-ravi-R15 (r-1851/A-357)

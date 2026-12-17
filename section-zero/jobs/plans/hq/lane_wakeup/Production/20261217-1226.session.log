@@ -1,0 +1,34 @@
+session_id: prod-20261217-1226-w369
+12:26:19 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py asks.py; sed OPS-LANE-WAKEUP.md
+12:26:19 step 1 EXIT 0 type v15 read
+12:26:25 step 2 RUN ls lane_wakeup/Production; asks.py seen/open/lens --job sz-prod-lane-tldr
+12:26:25 step 2 EXIT 0 seen; 52 open asks repeated; lens truth
+12:26:25 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+12:26:27 step 3 EXIT 0 FETCH_HEAD 89d28ee673a6, shallow.lock/gc.log repack fatal repeat A-122
+12:26:33 step 4 RUN cat 20261217-1223.md and 1223-resp.md
+12:26:33 step 4 EXIT 0 prev picked none; resp exit none repeat A-298
+12:26:40 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1226 --side ravi --run-kind production --claim
+12:27:06 step 5 EXIT 5 nothing production claimable; CRITIQUE PDF-LEGIBILITY-U10-noema-R15 pass 1; blocked own PDF-FRESH-CHECK-U6-noema-R12
+12:27:12 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U10-noema-R15
+12:27:13 step 6 EXIT 0 PENDING p0 C32/C38/C43 None fields
+12:27:20 step 7 RUN ls/read U10 R15 pair front matter; type version grep
+12:27:20 step 7 EXIT 0 pair exists, embedded version 16 = type v16
+12:27:28 step 8 RUN extract instance fields, panel_ids, pdf sha256, assemble lifecycle
+12:27:28 step 8 EXIT 0 25 panel_ids both, pdf sha 03c271a4 matches, assemble DONE
+12:27:38 step 9 RUN yaml objective/depends/source/target both copies
+12:27:38 step 9 EXIT 0 same input both sides, 7 deps, 9 sources, distinct side objective
+12:27:48 step 10 RUN git hash-object pins; dep lifecycles; silent_panel_ids; PIPELINE/coverage/resp greps
+12:27:48 step 10 EXIT 0 9/9 pins match, 7/7 deps DONE, silent P1/P13/P16 inside panel_ids, coverage stale duplicate
+12:27:58 step 11 RUN mint_critique audit ravi-R15; jobs.py critique --help
+12:27:59 step 11 EXIT 0 ravi p2 same C32/C38/C43
+12:28:07 DECIDE verdict flagged: silent panels fail by construction (A-352 class) + C32/C38/C43 both copies
+12:28:07 step 12 RUN jobs.py critique PDF-LEGIBILITY-U10-noema-R15 --pass 1 --by Production --side ravi --verdict flagged --note <evidence>
+12:28:08 step 12 EXIT 0 CRITIQUE pass 1 flagged; ENG-critique-12280705 queued
+12:28:20 step 13 RUN asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --concept C317 --what <R15 remint> --evidence <1226 critique>
+12:28:20 step 13 EXIT 0 A-369
+12:28:28 step 14 RUN grep prior CRITIQUE picked TLDR shape
+12:28:28 step 14 EXIT 0 1126 shape followed
+12:28:40 step 15 RUN asks.py open > scratch; assemble TLDR + session log
+12:28:40 step 15 EXIT 0 53 open ask lines incl A-369
+12:28:50 step 16 RUN jobcommit TLDR-P1226 with TLDR, session log, asks.jsonl
+12:28:50 step 16 EXIT 0 queued TLDR-P1226 (see commit line)

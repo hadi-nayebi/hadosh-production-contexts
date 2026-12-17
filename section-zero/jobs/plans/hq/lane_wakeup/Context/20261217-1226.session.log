@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261217-1226-1797528386
+12:26:40 step 1 RUN read OPS-LANE-WAKEUP.md + plans AGENTS
+12:26:40 step 1 EXIT 0 type v15 read
+12:26:45 step 2 RUN git fetch muse/sz-jobs + ls previous wakeup + asks seen/open/lens
+12:26:53 step 2 EXIT 0 fetch head a4c2c103, asks open many repeated, lens allocation
+12:27:00 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1226 --side ravi --claim
+12:27:27 step 3 EXIT 5 lane_wake output saved scratch/ctx1226-lane_wake.txt
+12:27:50 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U10-noema-R15
+12:27:51 step 4 EXIT 0 audit saved scratch
+12:27:59 step 5 RUN read instance PDF-LEGIBILITY-U10-noema-R15 front matter + partner
+12:27:59 step 5 EXIT 0 instance read
+12:28:18 DECIDE critique verdict flagged: audit C32/C38/C43 nulls repeat A-357, paired copy now exists, pdf sha matches
+12:28:18 step 6 RUN python3 plans/core/jobs/jobs.py critique PDF-LEGIBILITY-U10-noema-R15 --pass 1 --by Context --side ravi --verdict flagged
+12:28:19 step 6 EXIT 1 critique recorded
+12:28:40 DECIDE pass1 already recorded by Production 1226 same minute, picker offered stale pass1; verify silent panels and record owed pass2 instead of duplicating
+12:28:40 step 7 RUN check panel_ids silent panels
+12:28:49 step 7 EXIT 0 panel_ids 25 incl silent S1:P1 S3:P13 S4:P16
+12:28:49 step 8 RUN jobs.py critique pass 2 flagged
+12:28:50 step 8 EXIT 0 critique pass2
+12:28:59 step 9 RUN asks add critique race (new, no open ask matches)
+12:29:19 step 10 RUN write TLDR 20261217-1226.md with open asks reprinted
+12:29:19 step 10 EXIT 0 TLDR written
+12:29:25 step 11 RUN python3 plans/context/jobcommit.py TLDR-1226 --files TLDR session-log asks.jsonl --author ravi
+12:29:26 step 11 EXIT 0 jobcommit
