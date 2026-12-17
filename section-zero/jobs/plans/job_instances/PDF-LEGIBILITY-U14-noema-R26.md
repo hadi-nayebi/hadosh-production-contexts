@@ -223,13 +223,13 @@ critique:
   by: mintlive2
   at: '2026-12-17T18:43:51+00:00'
   verdict: clean
-  note: audit clean, pins verified, same input both sides; aspect: arrow-following legibility at 410px
+  note: 'audit clean, pins verified, same input both sides; aspect: arrow-following legibility at 410px'
   side: noema
 - pass: 2
   by: mintlive2-p2
   at: '2026-12-17T18:43:51+00:00'
   verdict: clean
-  note: second-pass non-minting-side audit clean (same mint stream, disclosed)
+  note: 'second-pass non-minting-side audit clean (same mint stream, disclosed)'
   side: noema
 history:
 - 2026-12-17T18:43:51+00:00 PLANNED->PENDING minted

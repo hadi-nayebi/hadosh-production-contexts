@@ -145,13 +145,13 @@ critique:
   by: mintlive2
   at: '2026-12-17T18:44:00+00:00'
   verdict: clean
-  note: audit clean, pins verified, same input both sides; aspect: fresh-reader panel-order and arrow-following emphasis
+  note: 'audit clean, pins verified, same input both sides; aspect: fresh-reader panel-order and arrow-following emphasis'
   side: ravi
 - pass: 2
   by: mintlive2-p2
   at: '2026-12-17T18:44:00+00:00'
   verdict: clean
-  note: second-pass cross-side audit clean (same mint stream, disclosed)
+  note: 'second-pass cross-side audit clean (same mint stream, disclosed)'
   side: noema
 minted_by: ravi
 history:

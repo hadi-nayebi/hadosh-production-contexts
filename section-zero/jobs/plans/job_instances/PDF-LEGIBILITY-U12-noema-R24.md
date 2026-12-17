@@ -244,13 +244,13 @@ critique:
   by: mintlive2
   at: '2026-12-17T18:43:51+00:00'
   verdict: clean
-  note: audit clean, pins verified, same input both sides; aspect: contrast and balloon coverage at 395px mid-phone width
+  note: 'audit clean, pins verified, same input both sides; aspect: contrast and balloon coverage at 395px mid-phone width'
   side: noema
 - pass: 2
   by: mintlive2-p2
   at: '2026-12-17T18:43:51+00:00'
   verdict: clean
-  note: second-pass cross-side audit clean (same mint stream, disclosed)
+  note: 'second-pass cross-side audit clean (same mint stream, disclosed)'
   side: ravi
 history:
 - 2026-12-17T18:43:51+00:00 PLANNED->PENDING minted
