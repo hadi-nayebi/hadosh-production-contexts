@@ -1,0 +1,34 @@
+session_id: ctx-worker-20261217-1802-2166181c
+18:05:29 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+18:05:30 step 1 EXIT 0 beeb449f0 batch 18:04:56: 4 jobs (+99 -4 lines, 7 files) 
+18:05:44 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+18:05:44 step 2 EXIT 0 seen 
+18:05:44 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+18:05:44 step 3 EXIT 0 🔴 REPEATED A-53 LANE · Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review · evidence: Context 1923 ASSET-ADOPT-U6T-ravi-R5 checks 0,2 exit 0, check1 diff_scope unrerunnable · flaw: truth · concept: C278 Cross-lead review [PART
+18:05:44 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+18:05:44 step 4 EXIT 0 communication 
+18:05:52 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1802 --side ravi --claim
+18:06:00 step 5 EXIT 0 kill-scan undecided OPS-LANE-RESPOND-noema-R13: side=noema scanner side=ravi past kill_at 2026-12-17T23:02:40+00:00 — owner side kills its own (r-1294) kill-scan undecided PDF-LEGIBILITY-U4-noema-CAL9: side=noema scanner side=ravi past kill_at 2026-12-17T22:38:12+00:00 — owner side kills its own
+18:06:29 DECIDE picker REVIEW fallback OPS-LANE-WAKEUP-ravi-R8; worker reviews evidence, responder stamps (D59)
+18:06:29 step 6 RUN bash -c cat plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R8.md; echo ===INSTANCE-FM===; sed -n "1,80p" plans/job_instances/OPS-LANE-WAKEUP-ravi-R8.md
+18:06:29 step 6 EXIT 0 [WAKEUP · TestB · STANDARD] 1730 picked: OPS-LANE-WAKEUP-ravi-R8 (OPS-LANE-WAKEUP@v15) stamps: handoff-free; claimed 17:31 · submitted 17:32 · own 3 min · wall 3 min injected: INJECTED: instance(OPS-LANE-WAKEUP-ravi-R8) · layer(worker) · history(4 lines, 6 files) · standards(structure) · ty
+18:06:56 step 7 RUN python3 plans/core/jobs/jobs.py run-checks OPS-LANE-WAKEUP-ravi-R8
+18:06:57 step 7 EXIT 0 check tldr exit 0 check instance exit 0 CHECKS GREEN 
+18:07:03 step 8 RUN bash -c cd ~/workspace/section-zero/repo && git log FETCH_HEAD --oneline -5 -- plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R8.md plans/job_instances/OPS-LANE-WAKEUP-ravi-R8.md; git ls-tree FETCH_HEAD plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R8.md plans/job_instances/OPS-LANE-WAKEUP-ravi-R8.md
+18:07:03 step 8 EXIT 128 fatal: bad revision 'FETCH_HEAD' fatal: Not a valid object name FETCH_HEAD 
+18:07:20 step 9 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD && git ls-tree FETCH_HEAD plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R8.md plans/job_instances/OPS-LANE-WAKEUP-ravi-R8.md && git log FETCH_HEAD --oneline -3 -- plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R8.md
+18:07:22 step 9 EXIT 0 c5c18a48f batch 18:07:00: 2 jobs (+51 -0 lines, 6 files) 
+18:07:38 step 10 RUN bash -c cd ~/workspace/section-zero/repo && git ls-tree FETCH_HEAD section-zero/polish/plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R8.md section-zero/polish/plans/job_instances/OPS-LANE-WAKEUP-ravi-R8.md && git log FETCH_HEAD --oneline -3 -- section-zero/polish/plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R8.md
+18:07:38 step 10 EXIT 0 
+18:08:14 step 11 RUN bash -c cd ~/workspace/section-zero/repo && git ls-tree FETCH_HEAD section-zero/jobs/plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R8.md section-zero/jobs/plans/job_instances/OPS-LANE-WAKEUP-ravi-R8.md && git log FETCH_HEAD --oneline -3 -- section-zero/jobs/plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R8.md
+18:08:14 step 11 EXIT 128 100644 blob 3f01de766ecd45a991164f86fdf8e714b2c4b28a	section-zero/jobs/plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R8.md 100644 blob 1197c830e5a95f8302fa6f3b5fa66e2c0d58a477	section-zero/jobs/plans/job_instances/OPS-LANE-WAKEUP-ravi-R8.md fatal: bad revision 'FETCH_HEAD' 
+18:08:27 step 12 RUN python3 plans/core/jobs/mint_critique.py audit --ids OPS-LANE-WAKEUP-ravi-R7
+18:08:27 step 12 EXIT 0 OPS-LANE-WAKEUP-ravi-R7                       CLAIMABLE  p1 clean 
+18:09:46 step 13 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind NOEMA --resp allocation --concept C110 --what Kill-scan undecided OPS-LANE-RESPOND-noema-R13 past kill_at 2026-12-17T23:02:40Z: noema side kills its own (r-1294), still undecided at Context 1802 pick --evidence Context 1802 lane_wake kill-scan undecided OPS-LANE-RESPOND-noema-R13 side=noema scanner side=ravi past kill_at 2026-12-17T23:02:40+00:00
+18:09:46 step 13 EXIT 0 A-501 
+18:10:54 step 14 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp allocation --concept C188 --what Shared repo FETCH_HEAD vanishes between commands during lane verify (concurrent fetchers): git log FETCH_HEAD exit128 bad revision twice in one wake after successful fetch/ls-tree --evidence Context 1802 step8 git log FETCH_HEAD fatal bad revision after step1 fetch beeb449f0; step11 ls-tree ok then git log FETCH_HEAD fatal bad revision
+18:10:55 step 14 EXIT 0 A-502 
+18:11:33 step 15 RUN write TLDR 20261217-1802.md
+18:11:33 step 15 EXIT 0 TLDR written
+18:11:50 step 16 RUN python3 plans/context/jobcommit.py TLDR-1802 Context1802 fallback-review OPS-LANE-WAKEUP-ravi-R8 --files TLDR session asks --author ravi
+18:12:16 step 16 EXIT 0 QUEUED TLDR-1802 3 files

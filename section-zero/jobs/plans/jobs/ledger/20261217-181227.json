@@ -1,0 +1,39 @@
+[
+ {
+  "job_id": "TLDR-1802",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1802.md",
+   "hq/lane_wakeup/Context/20261217-1802.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 105,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1802 fallback review OPS-LANE-WAKEUP-ravi-R8 evidence yes",
+  "enqueued_at": 1797549112.2806032
+ },
+ {
+  "job_id": "MINTPDF2-1812",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S7-noema-REG13.md",
+   "job_instances/PDF-SEG-CONTEXT-U12S7-ravi-REG13.md",
+   "job_instances/PDF-SEG-IMAGE-U9S5-noema-REG10.md",
+   "job_instances/PDF-SEG-IMAGE-U9S5-ravi-REG10.md"
+  ],
+  "deletes": [],
+  "lines_added": 748,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint-pdf2: regression pairs SEG-IMAGE U9S5 REG10 v12 + SEG-CONTEXT U12S7 REG13 v12, both sides, pass1 critique ravi, pass2 owed noema",
+  "enqueued_at": 1797549129.8014727
+ }
+]
