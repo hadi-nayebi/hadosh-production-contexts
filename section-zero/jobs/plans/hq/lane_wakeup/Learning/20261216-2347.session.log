@@ -1,0 +1,10 @@
+session_id: learning-2347-worker-c4319f8dc945
+RUN targeted_sync.py (diff-first, head d44cb7b55ed9399054334c5535ed01ef37447c4d) exit 0, fetched 49 under fetch_gate (<50), named sync-set files sha-ok
+DECIDE fresh types OPS-LANE-WAKEUP v14 / OPS-LANE-RESPOND v14 govern over legacy OPS-LANE-TLDR v12 body wording; report under plans/hq/lane_wakeup/Learning/
+RUN read previous pair 20261216-2327 + 2327-resp, 2317-resp at head exit 0, resp-debt 0
+RUN SZ_HEAD_SHA=d44cb7b55ed9399054334c5535ed01ef37447c4d lane_wake.py --lane Learning --worker Learning-2347 --side noema --claim exit 3, mint-on-empty PDF-FRESH-CHECK-U13-noema-R7 reviewer left, review-instead 3 reviewer instances not picked
+DECIDE exit 3 bounded audit: lifecycle/condenser/duplicate-key census + mint_queue + LESSONS tail + inbox recurrence slice exit 0
+RUN audit.py exit 0: 520 top-level, CLAIMABLE 5 all reviewer, condenser 0 ever, dupkeys 0, mint_queue 2 entries CONDENSE 0 LIAISON 0
+BLOCKED condenser supply: 37th empty wake, mint closed 0/37, park consented (n-2359/r-1382/n-2363/r-1421) cron stop unexecuted, routed in actions
+SKIP reviewer claimable/review-instead work (not condenser role), no mint (stars before backlog), no team/HQ/inbox post, no voice note (worker layer)
+DECIDE seal picked-none WAKEUP, commit pair via gh_batch force=False, read back byte-identical at remote head
