@@ -426,6 +426,20 @@ def audit(iid, fm, cache, tv):
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
+    # C12 objective declares a different round than the instance id (A-247 class):
+    # a remint that keeps the old objective text (REG5 objective on a REG7 copy,
+    # round 9 on R10) teaches the maker the wrong round and passed audit clean.
+    # Only the opening declaration counts; later mentions of prior rounds are history.
+    _suf = re.search(r"-((?:REG|CAL|R)\d+)(?:-R)?$", iid)
+    _decl = re.search(r"\bround\s+(REG\d+|CAL\d+|R\d+|\d+)\b", str(fm.get("objective") or "")[:80], re.I)
+    if _suf and _decl:
+        _want = _suf.group(1).upper()
+        _got = _decl.group(1).upper()
+        if _got.isdigit():
+            _got = re.match(r"[A-Z]+", _want).group(0) + _got
+        if _got != _want:
+            f.append(("C12", f"objective declares round {_got} but instance is {_want} (stale remint objective)",
+                      "rewrite objective head to the true round, both copies"))
     out = []
     for x in f:
         if x not in out:
@@ -575,6 +589,18 @@ def selftest():
         chk("C430 fixed-no-fix refused at record", False)
     except SystemExit:
         chk("C430 fixed-no-fix refused at record", True)
+    # C12 plants: stale remint objective round vs instance id (A-247)
+    _o = {"type_id": "PDF-SEGMENT", "lifecycle": "PENDING", "run_kind": "test", "type_version": 16}
+    a = audit("PDF-SEGMENT-U12-noema-REG7", dict(_o, objective="REGRESSION round REG5 (graduated re-test) " + "x" * 50), {}, {"PDF-SEGMENT": 16})
+    chk("C12 stale REG objective flagged", any(c == "C12" for c, *_ in a))
+    a = audit("PDF-SEGMENT-U12-noema-REG7", dict(_o, objective="REGRESSION round REG7 (graduated re-test; REG5 pair invalidated) " + "x" * 50), {}, {"PDF-SEGMENT": 16})
+    chk("C12 true round + history mention clean", not any(c == "C12" for c, *_ in a))
+    a = audit("PDF-FRESH-CHECK-U6-ravi-R10", dict(_o, type_id="PDF-FRESH-CHECK", type_version=12,
+              objective="PDF-FRESH-CHECK v11 round 9 (remint at v12) " + "x" * 50), {}, {"PDF-FRESH-CHECK": 12})
+    chk("C12 bare-digit stale round flagged", any(c == "C12" for c, *_ in a))
+    a = audit("OPS-LANE-RESPOND-ravi-R2-R", dict(_o, type_id="OPS-LANE-RESPOND", type_version=15,
+              objective="Test round R2 OPS-LANE-RESPOND v14 " + "x" * 50), {}, {"OPS-LANE-RESPOND": 15})
+    chk("C12 remint -R suffix match clean", not any(c == "C12" for c, *_ in a))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
