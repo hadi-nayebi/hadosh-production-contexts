@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U10-ravi-R13
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 13, real owed work: unit-10 assembled PDF plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf (sha256 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1)
   independently score against transcript/visual/structure standards. Same input both sides. Test output not accepted into production (accept_output false). Minted all-at-once per Hadi 2026-12-17 12:51 EST
@@ -155,6 +155,7 @@ critique:
   side: noema
 minted_by: ravi
 history:
+- 2026-12-17T19:38:11.281534+00:00 SUBMITTED->DONE cross-review noema-pipeline-flow-1436
 - 2026-12-17T18:02:34+00:00 PLANNED->PENDING minted
 - 2026-12-17T18:05:36+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T19:00:44+00:00 CLAIMABLE->CLAIMED by TestB-1357
@@ -166,6 +167,12 @@ skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-FRESH-CHECK-U10-ravi-R13/fresh_check_03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1.md
+review:
+  by: noema-pipeline-flow-1436
+  verdict: 'yes'
+  evidence: 'cross-review verified in git at 3b5690b6: fresh_check + fresh_status present, sha256_checked matches deliverable filename pin, done 0.732, off list 11 entries consistent with FAIL lines sampled (T2/V1/V2/V4/V5), submit.md present; sample 5 claims 0 wrong'
+  at: '2026-12-17T19:38:11.281534+00:00'
+reviewed_at: '2026-12-17T19:38:11.281534+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

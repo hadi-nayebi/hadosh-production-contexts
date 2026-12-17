@@ -103,8 +103,8 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U13-ravi-R41
 type_version: 16
-lifecycle: CLAIMABLE
-held_on: ''
+lifecycle: HELD
+held_on: 'banned-font input plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf; superseded by PDF-LEGIBILITY-U13-R19 pair on PDF-ASSEMBLE-U13-ravi-REG5 (PatrickHand-Regular); do not claim, remint/aspect-fix on REG5 only'
 objective: 'LEGIBILITY test round 36 unit-13 at v16, ravi side: judge the unit-13 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf (sha256 a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770, Aspect: balloon-tail clearance at 400px.
   real owed production input, this pdf_sha never legibility-judged); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json V43) plus banned default-sans set;
   panel_ids from SEG-IMAGE pages.json (17 panels, 6 pages); same input both sides; aspect: balloon tail direction clarity
@@ -262,6 +262,7 @@ critique:
 history:
 - 2026-12-17T18:48:39.552875+00:00 PLANNED->PENDING minted
 - 2026-12-17T18:48:39.552875+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T19:36:54.260375+00:00 CLAIMABLE->HELD banned-font input superseded by REG5 remint (r-1936)
 kill_at: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size

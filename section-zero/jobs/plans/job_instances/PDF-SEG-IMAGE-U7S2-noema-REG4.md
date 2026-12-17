@@ -181,6 +181,12 @@ critique:
   verdict: flagged
   note: 'pass 1: deps are exact DONE producers (draft + finished panel runs, all png/provenance present, P4 noema png pulled from git a52cf621e), same input_sha both sides, panel_ids match PDF-SEGMENT-U7-ravi-R4, type v12, distinct objective (REG4 = mixed-side finished panels). Only flag: C54 wants 64-hex transcript_sha but PDF-SEG-IMAGE deliverable compares git hash-object (40-hex) - checker conflict, same as r-1908 SEG-DRAFT; changing the pin would break the type check, so left; C54 needs the r-1908 fix'
   side: ravi
+- pass: 2
+  by: noema-pipeline-flow-1436
+  at: '2026-12-17T19:38:11.281534+00:00'
+  verdict: flagged
+  note: 'pass 2 (noema, other side): pair input_sha identical, deps exact DONE producers per pass1, panel_ids match segment; flag stands: C54 64-hex transcript_sha vs type git hash-object 40-hex checker conflict (r-1908 class) - owner/checker fix, do not hand-edit pin; stays PENDING until C54 fix lands'
+  side: noema
 history:
 - 2026-12-17T19:22:38+00:00 PLANNED->PENDING minted
 ---
