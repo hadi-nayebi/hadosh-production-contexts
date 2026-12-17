@@ -1,0 +1,13 @@
+session_id: learning-1247-worker-7d779dc8
+RUN sync.py diff-first head 7d779dc89cbaf4d9505fdbbb359394734e275ef2 fetch 46 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml 1237 TLDR+resp exit 0
+DECIDE previous resp landed flow none, ENG critique not in instance, proceed to pick
+RUN lane_wake.py --lane Learning --worker Learning-1247 --side noema --claim exit 5 critique PDF-FRESH-CHECK-U6-ravi-R12 pass 3 same target
+DECIDE no CLAIMABLE condenser instance; duplicate critique assignment is the bounded audit unit
+RUN mint_critique.py audit --ids PDF-FRESH-CHECK-U6-ravi-R12 exit 0 p2 C51
+RUN blind check verbatim exit 1 chain_makers omits 4 registry makers + empty maker
+RUN grep QUEUE.jsonl ENG-critique-17441315 depth 24 exit 0
+SKIP re-recording critique via jobs.py (would duplicate queued ENG entry)
+SKIP minting (stars before backlog, lane never mints)
+DECIDE verdict flagged unchanged; picker/RESPOND gate owed
+RUN write TLDR 20261217-1247.md + session log, deliverable-1 check, commit queued TLDR-1247, read back
