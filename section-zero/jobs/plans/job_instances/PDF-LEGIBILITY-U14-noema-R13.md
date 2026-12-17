@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U14-noema-R13
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 13 unit-14 at v16, noema side: judge the unit-14 assembled PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf (sha256 bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2,
   real owed production input, this pdf_sha never legibility-judged; U14 R3 judged the older R3 assembly); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json
@@ -247,15 +247,27 @@ history:
 - 2026-12-17T16:08:55+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T21:19:14+00:00 CLAIMABLE->CLAIMED by Reviews-1558
 - 2026-12-17T21:50:37+00:00 CLAIMED->KILLED passed kill_at 2026-12-17T21:39:14+00:00 (20 min)
-- 2026-12-17T22:21:55+00:00 KILLED->CLAIMABLE reactivated broken pair (kill-scan fe453495 stale claim past kill_at, ravi copy DONE identical input, attempts 0->1, claim fields cleared, change: lanes claim oldest ready fresh claim, never merge partial)
+- ? 2026-12-17T22:21:55+00:00 KILLED->CLAIMABLE reactivated broken pair (kill-scan fe453495 stale claim past kill_at, ravi copy DONE identical input, attempts 0->1, claim fields cleared, change
+  : lanes claim oldest ready fresh claim, never merge partial)
 - 2026-12-17T22:55:08+00:00 CLAIMABLE->CLAIMED by noema-pipeline-exec-next5 (next oldest CLAIMABLE Noema star-pair copy, ravi copy DONE, reader not in chain_makers)
 - 2026-12-17T22:55:08+00:00 CLAIMED->SUBMITTED output checklist.json (10/10 pass V43 caption_px 8.06 render400 PatrickHand-Regular, renders 1-4 landed, submit fail_count 0 verdict pass)
+- 2026-12-17T23:00:48+00:00 review-claim by ravi-approve2 expires 2026-12-17T23:30:48+00:00
+- 2026-12-17T23:00:57+00:00 SUBMITTED->IN_REVIEW by ravi-approve2
+- 2026-12-17T23:00:57+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T23:15:08+00:00'
 seal_output: checklist.json
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 killed_count: 1
+reviewed_at: '2026-12-17T23:00:57+00:00'
+review_wait_minutes: 5.8
+review:
+  by: ravi-approve2
+  verdict: 'yes'
+  evidence: 'cross-review ravi-approve2 (not maker Production-0441, not input producer): run-checks all 6 GREEN; checklist 10/10 pass V43 caption_px 8.06, pdf_sha bf53f85a bound, sole PatrickHand-Regular,
+    submit fail_count 0 verdict pass'
+  at: '2026-12-17T23:00:57+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
