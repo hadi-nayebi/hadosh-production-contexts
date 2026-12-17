@@ -1,0 +1,12 @@
+session_id: f848c9ca-5c95-42cd-a377-179e775a0b92
+RUN sync.py head f0b509e5bbe0471967452954d1ba901d29da38bb fetch 23 syncset 5/5 exit 0
+DECIDE fresh types OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 differ body v10/v9 follow fresh; prev 1917 no resp one wake only picking allowed
+RUN lane_wake.py --lane Execute --worker Execute-1924 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-u4p2-P4-noema-R1 kill 2026-12-17T00:44:30Z WARN instance not on FETCH_HEAD claim-commit queued CLAIM-Execute-1924
+RUN read instance front matter + history files (P2/P1 instances, TestB 0952/0956 pair, _later/PDF-PANEL-IMAGE.md) exit 0
+RUN view composition_ref u4p2-P4-ref.png exit 0 speedboat/houseboat-4-portholes/grid/tray/book/balloon/SPEED
+RUN media.image_gen plate 1920x1080 exit 0 viewed no text composition kept
+RUN overlay.py balloon hole-filled mask + SPEED ink exit 0 first SPEED mask missed label (merged with rule, dropped)
+DECIDE fix SPEED ink box below rule lum<75, rerun overlay exit 0 SPEED legible viewed final
+RUN pdf_panel_checks comp 0.689 single seam 0.361 inset 0.438 halo 0.027 exit 0
+RUN 5 instance deliverable checks verbatim exit 0 all
+RUN jobs.py seal --output submit.md exit 0 SUBMITTED own 3.6
