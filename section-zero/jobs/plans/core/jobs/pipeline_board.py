@@ -658,6 +658,32 @@ def selftest():
     case('TESTING: round missing a side owes that side a mint', pr is not None and pr['owed'].startswith('mint') and '-noema-' in pr['owed'])
     case('graduated type not listed in TESTING', not any(r['type'] == 'PDF-SEGMENT' for r in s['testing_rows']))
     case('--check-pairs gate exits nonzero on the planted unpaired TLDR', gate_rc(s) == 1)
+    # watchdog1028: a missing/empty root rendered an empty board exit 0 (false
+    # census), --out overwrote a job instance inside the root, an unwritable
+    # --out tracebacked, and negative --grace was accepted on pristine code.
+    case('missing root refused, no board written', main(['--root', os.path.join(st, 'NOPE'),
+         '--out', os.path.join(st, 'plan', 'X.md')]) == 1
+         and not os.path.exists(os.path.join(st, 'plan', 'X.md')))
+    empty = os.path.join(st, 'empty'); os.makedirs(empty, exist_ok=True)
+    case('root without job_instances/job_types refused', main(['--root', empty, '--stdout']) == 1)
+    inst_p = os.path.join(st, 'job_instances', 'PDF-SEGMENT-U1-ravi-R1.md')
+    before = open(inst_p).read()
+    case('--out onto an instance inside root refused, instance intact',
+         main(['--root', st, '--out', inst_p]) == 1 and open(inst_p).read() == before)
+    link = os.path.join(st, 'plan', 'link.md')
+    try: os.symlink(inst_p, link)
+    except FileExistsError: pass
+    case('--out symlink to an instance refused, instance intact',
+         main(['--root', st, '--out', link]) == 1 and open(inst_p).read() == before)
+    case('unwritable --out refused named, no traceback',
+         main(['--root', st, '--out', os.path.join(os.path.dirname(st), 'no-dir1028', 'board.md')]) == 1)
+    try:
+        main(['--root', st, '--grace', '-5', '--check-pairs']); grace_rc = 0
+    except SystemExit as e:
+        grace_rc = e.code
+    case('negative --grace is a usage refusal', grace_rc == 2)
+    case('board path inside root still writable',
+         main(['--root', st, '--out', os.path.join(st, 'plan', OUT_NAME)]) == 0)
     n = sum(checks)
     print(('PASS %d/%d' if n == len(checks) else 'FAIL %d/%d') % (n, len(checks)))
     return 0 if n == len(checks) else 1
@@ -675,8 +701,26 @@ def main(argv):
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
+    if a.grace < 0:
+        ap.error('--grace must be >= 0')
+    root = os.path.abspath(os.path.expanduser(a.root))
+    # watchdog1028: never render a census from a root that is not a plans tree
+    # (missing root read as 0 testing / 0 graduated, exit 0), and never let
+    # --out destroy a source file inside the root -- the only writable path
+    # in-tree is plan/PIPELINE_BOARD.md itself (symlinks resolved).
+    if not os.path.isdir(root) or not all(
+            os.path.isdir(os.path.join(root, d)) for d in ('job_instances', 'job_types')):
+        print('refused: --root %s is not a plans tree (needs job_instances/ + job_types/)' % root)
+        return 1
+    if not a.stdout and not a.check_pairs:
+        out_real = os.path.realpath(os.path.expanduser(a.out))
+        board_real = os.path.realpath(os.path.join(root, 'plan', OUT_NAME))
+        if out_real.startswith(os.path.realpath(root) + os.sep) and out_real != board_real:
+            print('refused: --out %s is inside --root and is not plan/%s; '
+                  'the board never overwrites a source file' % (a.out, OUT_NAME))
+            return 1
     stamp = now_local().strftime('%Y-%m-%d %H:%M EST')
-    md, s = render(os.path.abspath(os.path.expanduser(a.root)), a.sha, stamp, a.grace)
+    md, s = render(root, a.sha, stamp, a.grace)
     if a.check_pairs:
         for lane, v in s['up'].items():
             print('%s: tldr %d paired %d unpaired %d pending %d%s' % (
@@ -686,7 +730,12 @@ def main(argv):
     if a.stdout:
         sys.stdout.write(md)
     else:
-        open(a.out, 'w').write(md)
+        try:
+            with open(a.out, 'w') as f:
+                f.write(md)
+        except OSError as e:
+            print('refused: --out %s unwritable (%s)' % (a.out, e))
+            return 1
         print('wrote %s: testing %d · graduated %d · follow-ons %d (needs_mint %d) · next-to-test %d · unpaired %d' % (
             a.out, s['testing'], s['graduated'], s['follow'], s['needs_mint'], s['next'], s['unpaired']))
     return 0
