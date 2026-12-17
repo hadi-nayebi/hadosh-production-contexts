@@ -1361,6 +1361,40 @@ def audit(iid, fm, cache, tv):
         if not _wok or not _rok:
             f.append(("C52", f"written_by {_wb!r} / reviewed_by {_rb!r} is not readable non-self authorship (cross-review)",
                       "stamp written_by author and a different reviewed_by, both copies"))
+    # C53 input/style identity (watchdog0958): C3/C11 read
+    # input_sha as the round's input identity and C51 binds the
+    # skill pin pair's shape -- but audit never validated
+    # input_sha itself, that skill_path names THIS type's skill,
+    # or a present style_sha, so an open test round with
+    # input_sha missing/"not-a-sha"/numeric, skill_path naming
+    # WRONG.skill.md beside a well-shaped sha, or style_sha
+    # "zz" audited with findings identical to the honest shape
+    # on pristine code (selftest 344/344), all shapes planted
+    # [c53-input-identity-blind]. Pair/dedup compares then
+    # compare garbage and the skill-injected star can pin
+    # another type's skill. Sampled live
+    # PDF-FRESH-CHECK-U11-noema-R8 carries input_sha 40-hex,
+    # skill_path plans/job_types/_skills/PDF-FRESH-CHECK.skill.md,
+    # style_sha 64-hex; PDF-LEGIBILITY-U6-noema-R10 carries
+    # input_sha and no skill/style pin, so absent pins stay
+    # honest, present-but-foreign/malformed do not. Production
+    # exempt like C14/C16-C52.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        _is, _sty = fm.get("input_sha"), fm.get("style_sha")
+        _sp2 = fm.get("skill_path")
+        _tid = str(fm.get("type_id") or "")
+        if not isinstance(_is, str) or not re.fullmatch(
+                r"[0-9a-f]{40}|[0-9a-f]{64}", _is.strip()):
+            f.append(("C53", f"input_sha {_is!r} is not a 40/64-hex input identity (pair/dedup compare)",
+                      "pin input_sha at mint, both copies"))
+        if "style_sha" in fm and (not isinstance(_sty, str) or
+                not re.fullmatch(r"[0-9a-f]{64}", _sty.strip())):
+            f.append(("C53", f"style_sha {_sty!r} is not a 64-hex style pin (style identity)",
+                      "pin style_sha 64-hex or drop it, both copies"))
+        if isinstance(_sp2, str) and _sp2.strip() and _tid and \
+                not _sp2.strip().endswith(f"/{_tid}.skill.md"):
+            f.append(("C53", f"skill_path {_sp2!r} does not name this type's {_tid}.skill.md (skill identity)",
+                      "pin this type's skill_path, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -2705,6 +2739,50 @@ def selftest():
         _c52({"written_by": "ravi", "reviewed_by": "Ravi"}))
     chk("C52 production self-review clean",
         not _c52({"run_kind": "production", "reviewed_by": "Ravi"}))
+    # C53 plants: input/style/skill identity (watchdog0958)
+    def _c53(mut):
+        _fm = dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, git_schema={},
+                        scope={"video": "section-zero", "unit": "unit-06",
+                               "segment": "", "scene": "", "beat": ""},
+                        attempts=0, held_minutes=0, target_paths=[],
+                        may_create_paths=[], parent_instance="", redo_of="",
+                        deadline="", depends_on_instances=[],
+                        claimed_by="", maker_run="", claimed_at="",
+                        held_since="", done_at="", own_minutes="",
+                        held_on="", minted_by="noema", critique=[],
+                        role="reviewer", lead_inbox="inbox_noema",
+                        input_sha="1" * 40,
+                        skill_path="plans/job_types/_skills/PDF-FRESH-CHECK.skill.md",
+                        skill_sha="f" * 64, style_sha="a" * 64,
+                        **dict(_pick), **dict(_io), **dict(_shelf))
+        for _k, _v in mut.items():
+            if _v is None:
+                _fm.pop(_k, None)
+            else:
+                _fm[_k] = _v
+        return any(c == "C53" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   _fm, {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C53 honest identity clean", not _c53({}))
+    chk("C53 absent style/skill clean",
+        not _c53({"style_sha": None, "skill_path": None, "skill_sha": None}))
+    chk("C53 missing input_sha flagged", _c53({"input_sha": None}))
+    chk("C53 garbage input_sha flagged", _c53({"input_sha": "not-a-sha"}))
+    chk("C53 numeric input_sha flagged", _c53({"input_sha": 7}))
+    chk("C53 foreign skill_path flagged",
+        _c53({"skill_path": "plans/job_types/_skills/WRONG.skill.md"}))
+    chk("C53 garbage style_sha flagged", _c53({"style_sha": "zz"}))
+    chk("C53 production garbage identity clean",
+        not _c53({"run_kind": "production", "input_sha": "zz"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
