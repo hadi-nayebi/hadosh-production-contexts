@@ -665,3 +665,10 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T03:47:36Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T03:47:36Z"}
 {"ev": "close", "id": "A-43", "evidence": "--evidence C417 swap decided n-2305/n-2307, applied round 7/8 DEVIATION_TOP10", "ts": "2026-12-17T03:49:07Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T03:50:14Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T03:50:14Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T03:50:40Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T03:50:40Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T03:50:41Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T03:50:42Z"}
+{"ev": "add", "id": "A-110", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "Fix mint-on-claim commit path: jobcommit --files first path job_instances/ASSET-ADOPT-U13T-noema-R10.md missing plans/ prefix, commit FAILED, minted U13T pair local-only", "evidence": "TestB 2249 lane_wake mint-on-claim commit FAILED MINTONCLAIM-TestB-2249 path exists neither locally nor on muse/sz-jobs", "concept": "C188", "ts": "2026-12-17T03:51:48Z"}

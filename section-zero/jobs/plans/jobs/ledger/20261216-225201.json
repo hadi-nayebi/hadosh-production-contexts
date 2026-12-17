@@ -1,0 +1,90 @@
+[
+ {
+  "job_id": "CLAIM-Production-2250",
+  "author": "ravi",
+  "files": [
+   "job_instances/ASSET-ADOPT-U13T-ravi-R10.md"
+  ],
+  "deletes": [],
+  "lines_added": 198,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim ASSET-ADOPT-U13T-ravi-R10 by Production-2250 before work",
+  "enqueued_at": 1797479458.3814008
+ },
+ {
+  "job_id": "TLDR-2245b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1393.lock",
+   "hq/inbox_ravi/r-1393.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 2245 note r-1393 asks hourly",
+  "enqueued_at": 1797479466.6785195
+ },
+ {
+  "job_id": "TLDR-2250",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2250-resp.md",
+   "hq/lane_tldr/Context/20261216-2250-resp.session.log",
+   "hq/lane_tldr/Context/20261216-2250.md",
+   "hq/lane_tldr/Context/20261216-2250.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 2250 picked none"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2250",
+  "enqueued_at": 1797479484.0303254
+ },
+ {
+  "job_id": "SYNC-MERGE-2251",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71451.md",
+   "jobs/ctx/71538.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 2 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2252",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1392.md",
+   "hq/team_ravi/context-20261216-2248__context__2248.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
