@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261217-1822-306999-1797549746
+18:22:52 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?
+18:22:54 step 1 EXIT 0 fetch_exit=0
+18:23:00 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; echo ---; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; echo ---; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+18:23:00 step 2 EXIT 0 production
+18:23:13 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1822 --side ravi --claim
+18:23:18 step 3 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its comma
+18:23:34 step 4 RUN ls plans/job_instances/PDF-LEGIBILITY-U8-noema-R16* -d; ls plans/job_instances/PDF-LEGIBILITY-U8-noema-R16/; grep -E '^(lifecycle|claimed_by|claimed_at|done_at|type_version|objective):' plans/job_instances/PDF-LEGIBILITY-U8-noema-R16.md; echo ---partner; grep -E '^(lifecycle|claimed_by):' plans/job_instances/PDF-LEGIBILITY-U8-ravi-R16.md; echo ---submit; cat plans/job_instances/PDF-LEGIBILITY-U8-noema-R16.files/submit.md; echo ---checklist; cat plans/job_instances/PDF-LEGIBILITY-U8-noema-R16/checklist.json
+18:23:34 step 4 EXIT 0 }
+18:23:54 step 5 RUN grep -n -E 'review|history|DONE|SUBMITTED|IN_REVIEW' plans/job_instances/PDF-LEGIBILITY-U8-noema-R16.md | head -40; echo ---partner-checklist; cat plans/job_instances/PDF-LEGIBILITY-U8-ravi-R16/checklist.json 2>/dev/null | head -60; echo ---partner-submit; cat plans/job_instances/PDF-LEGIBILITY-U8-ravi-R16.files/submit.md 2>/dev/null
+18:23:54 step 5 EXIT 0 verdict: pass
+18:24:05 step 6 RUN python3 plans/core/jobs/jobs.py run-checks PDF-LEGIBILITY-U8-noema-R16; echo checks_exit=$?; sha256sum plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf; pdffonts plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf 2>/dev/null; pdfinfo plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf 2>/dev/null | grep -E 'Pages|Page size'; python3 -c "import json; a=json.load(open('plans/job_instances/PDF-LEGIBILITY-U8-noema-R16/checklist.json')); b=json.load(open('plans/job_instances/PDF-LEGIBILITY-U8-ravi-R16/checklist.json')); print('panels',len(a['panels']),'partner',len(b['panels'])); print('same panel verdicts',[(x['panel_id'],x['verdict'],x['caption_px']) for x in a['panels']]==[(x['panel_id'],x['verdict'],x['caption_px']) for x in b['panels']]); print('norm',8.06*1080/400)"; ls -l plans/job_instances/PDF-LEGIBILITY-U8-noema-R16/render-*.png; file plans/job_instances/PDF-LEGIBILITY-U8-noema-R16/render-1.png
+18:24:06 step 6 EXIT 0 plans/job_instances/PDF-LEGIBILITY-U8-noema-R16/render-1.png: PNG image data, 400 x 566, 8-bit/color RGB, non-interlaced
+18:24:47 step 7 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx1822-asks.txt; wc -l ~/workspace/scratch/ctx1822-asks.txt; grep -c RUN plans/hq/lane_wakeup/Context/20261217-1822.session.log; date +%H:%M
+18:24:47 step 7 EXIT 0 18:24
+18:25:24 step 8 RUN python3 ~/workspace/scratch/make1822.py && head -20 plans/hq/lane_wakeup/Context/20261217-1822.md
+18:25:24 step 8 EXIT 0 🔴 REPEATED A-136 LANE · PDF-LEGIBILITY font_binding forces a pdffonts lettering_font on a panel with no caption lettering, so a truthful null caption_px still n
+18:25:47 DECIDE review evidence only, do not stamp: instance DONE by ravi-TestB-agent during pick (A-244 race)
+18:25:47 step 9 RUN python3 plans/context/jobcommit.py TLDR-1822 'Context wakeup 1822 cross-review PDF-LEGIBILITY-U8-noema-R16 evidence, already DONE by TestB' --files plans/hq/lane_wakeup/Context/20261217-1822.md plans/hq/lane_wakeup/Context/20261217-1822.session.log plans/hq/asks.jsonl --author ravi; echo jobcommit_exit=$?
+18:25:47 step 9 EXIT 0 jobcommit_exit=0

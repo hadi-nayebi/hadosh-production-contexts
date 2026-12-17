@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "ENG-critique-18253800",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL2.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-PANEL-IMAGE-U4S1P3-noema-CAL2",
+  "enqueued_at": 1797549939.3091142
+ },
+ {
+  "job_id": "TLDR-1822",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1822.md",
+   "hq/lane_wakeup/Context/20261217-1822.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 92,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1822 cross-review PDF-LEGIBILITY-U8-noema-R16 evidence, already DONE by TestB",
+  "enqueued_at": 1797549947.683901
+ },
+ {
+  "job_id": "SWEEP-1826",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2028.md",
+   "hq/inbox_ravi/r-2029.md",
+   "hq/lane_wakeup/Production/20261217-1817-resp.md",
+   "hq/team_ravi/context-20261217-1822__context__1822.md",
+   "hq/team_ravi/production-20261217-1822__production__1822.md",
+   "hq/team_ravi/testb-20261217-1823__testb__1823.md"
+  ],
+  "deletes": [],
+  "lines_added": 63,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]
