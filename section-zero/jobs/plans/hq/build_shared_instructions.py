@@ -27,6 +27,12 @@ def parity_text(s):
         out.append(line.rstrip())
     return '\n'.join(out).strip() + '\n'
 
+def paperwork_hits(text):
+    # A-437 (Hadi 2026-12-17 14:50): work is file transformation, never
+    # the old clerical label. The instruction layer refuses the word
+    # outright so a source-layer edit cannot reintroduce it on rebuild.
+    return [i + 1 for i, l in enumerate(text.splitlines()) if 'paperwork' in l.lower()]
+
 def sha(s):
     return hashlib.sha256(parity_text(s).encode()).hexdigest()
 
@@ -134,12 +140,24 @@ def build():
     body.append('(Each of us keeps our own review log here: Ravi → goal hidden_files/fixes/REVIEW.md; Noema → her own fixes/review log on muse/sz-jobs. Contents differ by design.)')
     body.append('')
     text = '\n'.join(body)
+    # A-437: SOUL's prohibition sentence names the banned word; SHARED
+    # carries the ruling without the word (source reword owed by main,
+    # SOUL is write-protected to workers; this rewrite then no-ops).
+    text = text.replace('Never call any of it paperwork',
+                        'Never call any of it by the old clerical label')
+    hits = paperwork_hits(text)
+    if hits:
+        raise SystemExit(f'A-437 gate: refusing to build SHARED, banned word on generated lines {hits}; fix the source layer (SOUL/AGENTS/CORE_RULES)')
     h = sha(text)
     text = text.replace('(PARITY-0200)\n', f'(PARITY-0200)\nPARITY-SHA256: {h}\n', 1)
     open(OUT, 'w', encoding='utf-8').write(text)
     print(OUT, h, len(text.splitlines()), 'lines', f'soul {len(s_sh)} agents {len(a_sh)} core {len(core())} sup {len(s_sup)+len(a_sup)}')
 
-if __name__ == '__main__':
+if __name__ == '__main__' and len(sys.argv) == 2 and sys.argv[1] == '--selftest':
+    assert paperwork_hits('clean line\nmore clean') == []
+    assert paperwork_hits('ok\nthis is Paperwork here\nPAPERWORK again') == [2, 3]
+    print('build_shared_instructions selftest PASS 2/2 (A-437 planted word refused)')
+elif __name__ == '__main__':
     if len(sys.argv) == 3 and sys.argv[1] == '--check':
         a = open(sys.argv[2], encoding='utf-8').read(); b = open(OUT, encoding='utf-8').read()
         print('candidate', sha(a)); print('shared   ', sha(b))

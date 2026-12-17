@@ -27,12 +27,12 @@
   "ravi": {
    "counted": 6,
    "passing_anchors": [
-    "plans/context/units/panel-refs/u4p2-P1-ref.png",
-    "plans/context/units/panel-refs/u4p2-P2-ref.png",
-    "plans/context/units/panel-refs/u4p2-P3-ref.png",
-    "plans/context/units/panel-refs/u4p2-P4-ref.png",
-    "plans/context/units/panel-refs/u5p6-P3-ref.png",
-    "plans/context/units/panel-refs/u5p7-P4-ref.png"
+    "4114a2bed7a8d063f53d96b03c23ffcea3ab374521a0b433d5f7e3ffd3db7b62",
+    "6399ac5dcb85a5304c194fb9fcaaa5ff06942f2769251aa16b7829e640ac11e8",
+    "63da20357a2614bdc469f143990b3d71e0135bfd3d129303398bf62062f5cdf6",
+    "a4b9c6957d4d7ad55798d81c4ac18a12f05d2fe8d8c91d6430c5f3b0f9f3758f",
+    "c395009b1c37e5d2edfb56f7518431d2279a67f3459a8a48107dc7c7a816bd25",
+    "ceb6f9419227d3434eaca3a392e9698344062d1c9ce8c17906f56d0b488ecf2b"
    ],
    "failing": [],
    "passing_n": 6
@@ -40,10 +40,10 @@
   "noema": {
    "counted": 4,
    "passing_anchors": [
-    "plans/context/units/panel-refs/u4p2-P1-ref.png",
-    "plans/context/units/panel-refs/u4p2-P2-ref.png",
-    "plans/context/units/panel-refs/u4p2-P3-ref.png",
-    "plans/context/units/panel-refs/u4p2-P4-ref.png"
+    "6399ac5dcb85a5304c194fb9fcaaa5ff06942f2769251aa16b7829e640ac11e8",
+    "63da20357a2614bdc469f143990b3d71e0135bfd3d129303398bf62062f5cdf6",
+    "a4b9c6957d4d7ad55798d81c4ac18a12f05d2fe8d8c91d6430c5f3b0f9f3758f",
+    "ceb6f9419227d3434eaca3a392e9698344062d1c9ce8c17906f56d0b488ecf2b"
    ],
    "failing": [],
    "passing_n": 4
@@ -521,20 +521,7 @@
    "pass": true
   }
  ],
- "not_counted": [
-  {
-   "iid": "PDF-PANEL-IMAGE-u5p6-P3-noema-R2",
-   "side": "noema",
-   "lifecycle": "BLOCKED",
-   "type_version": 9
-  },
-  {
-   "iid": "PDF-PANEL-IMAGE-u5p7-P4-noema-R2",
-   "side": "noema",
-   "lifecycle": "BLOCKED",
-   "type_version": 9
-  }
- ],
+ "not_counted": [],
  "instance_md_sha256": {
   "PDF-PANEL-IMAGE-u4p2-P1-noema-R1": "3ea3014eacb9f4ddc73c05147e8be3226810062c3f88f6dea10b491a67cac057",
   "PDF-PANEL-IMAGE-u4p2-P1-ravi-R1": "7dc4be3345f94aa1e729b42adc861e1f1076510a0a51eeb0d31ff2fc841d0d04",
@@ -544,12 +531,10 @@
   "PDF-PANEL-IMAGE-u4p2-P3-ravi-R1": "0bfd800824b7842d224294a1ef4e771295c2b5043e80f1ab791e4930c179f970",
   "PDF-PANEL-IMAGE-u4p2-P4-noema-R1": "49753fb388caf5d231bdcf2c807faa3d680e7933f456bb65a7d9f7dbd1977b06",
   "PDF-PANEL-IMAGE-u4p2-P4-ravi-R1": "cdcdc67214c1f15820513bccc9e32df0d778177ee2dfc909b8507e1fc9c7101e",
-  "PDF-PANEL-IMAGE-u5p6-P3-noema-R2": "27f61227382ea5e19a188d6ad07b9b83b01096808792b9a916e6f58860ed1cad",
   "PDF-PANEL-IMAGE-u5p6-P3-ravi-R2": "73173e42beb5ce89bc34c801171b685d93d958add4d0ed362e02b46b83038e16",
-  "PDF-PANEL-IMAGE-u5p7-P4-noema-R2": "22d5c51b02c10f7930ab710e4e5688ed0fc816e43f1fc795b9f3c56e29c730f9",
   "PDF-PANEL-IMAGE-u5p7-P4-ravi-R2": "bdacf59066a89479ac81b6e02cbe3549b88f600ae90da339c9fdcb72d249393a"
  },
- "generated_at": "2026-12-17T04:41:52+00:00",
- "git_head": "a53cb3454a51fa15c60cc17b5db91fd3963ba2d4",
- "git_head_time": "2026-12-17T04:40:40+00:00"
+ "generated_at": "2026-12-17T21:05:55+00:00",
+ "git_head": "d9bd097d27e5b6a5503745d22217888b7d05656c",
+ "git_head_time": "2026-12-17T21:05:09+00:00"
 }

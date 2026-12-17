@@ -1,0 +1,89 @@
+[
+ {
+  "job_id": "RESCUE-1606",
+  "author": "ravi",
+  "files": [
+   "job_instances/UNIT-PDF-U7-noema-R2.md",
+   "job_instances/UNIT-PDF-U7-ravi-R2.md"
+  ],
+  "deletes": [],
+  "lines_added": 412,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "rescue unlanded instances: UNIT-PDF-U7-noema-R2, UNIT-PDF-U7-ravi-R2",
+  "enqueued_at": 1797541620.155936
+ },
+ {
+  "job_id": "TLDR-1555b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1555-resp.md",
+   "hq/lane_wakeup/Context/20261217-1555-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1555 resp blocked WAKEUP R6 deleted",
+  "enqueued_at": 1797541625.580757
+ },
+ {
+  "job_id": "S1MINT-1606n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1977.lock",
+   "hq/inbox_ravi/r-1977.md"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "note r-1977 to Noema: UNIT-PDF v11 side-named rule view + pass2 ask on RESPOND R11/APPLY U11 R6/UNIT-PDF U6 R2 pairs + RAISE10 exact missing inputs",
+  "enqueued_at": 1797541644.3065932
+ },
+ {
+  "job_id": "W3-C173-VERDICT-1606",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "plan/calibration/C173/verdict-PDF-PANEL-IMAGE.json"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 29,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C173 calibration verdicts rerun receiver-side (cal_verdict score --write): PANEL-IMAGE deterministic PASS release_ready, aesthetic judgment_owed, release-check refuses only missing both-lead release_agreed_by; SEG-DRAFT/SEG-IMAGE/ASSEMBLE no deterministic scorer, verdict records needed; jobcommit rowless exact verdict path + planted test",
+  "enqueued_at": 1797541653.4649718
+ },
+ {
+  "job_id": "SWEEP-1608",
+  "author": "ravi",
+  "files": [
+   "hq/SHARED_INSTRUCTIONS.md",
+   "hq/TIME_LEDGER.md",
+   "hq/build_shared_instructions.py",
+   "hq/lane_wakeup/Context/20261217-1555.md"
+  ],
+  "deletes": [],
+  "lines_added": 154,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

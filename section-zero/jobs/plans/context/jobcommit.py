@@ -1104,6 +1104,7 @@ ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^plan/[A-Za-z0-9_./-]+\.md$'),
               re.compile(r'^plan/glossary\.json$'),  # 1644 SPEC-1640a refused: glossary refresh (json+md+spec) is paperwork, rowless
               re.compile(r'^plan/deviation_queue\.json$'),  # A-13 DEV-1811c refused: deviation re-rank queue (deviation job is the only writer), exact path rowless
+              re.compile(r'^plan/calibration/C173/verdict-[A-Z0-9-]+\.json$'),  # W3 C173: cal_verdict.py is the only writer of verdict records; score --write refused rowless 'no job file' 2026-12-17, exact path class rowless
               re.compile(r'^job_instances/[^/]+\.md$'),
               re.compile(r'^job_instances/(?!\.\./)[^/]+/(?!instance\.md$)[A-Za-z0-9_./-]+$'),  # 2350 F2: instance deliverable rowless (0100 F3: .txt briefs); A-237: ENGPIN seal_manifest queues instance + every owned output (render .png, .pdf, .files/ sidecars) under ENG-seal-<ts>, so any ext under job_instances/<iid>/ or <iid>.files/ is rowless -- json|md|txt only refused the 0241 LEGIBILITY seal 'no job file ENG-seal-02492159' and restored CLAIMED. Binary still gated by BINARY-ROUTE to this tree.
               re.compile(r'^hq/inbox_ravi/[A-Za-z0-9_.-]+-submit\.md$'),  # 2350 F2: submit note rowless
@@ -1186,6 +1187,11 @@ def test_rowless():
         and not rowless_ok(['hq/_workclaims/lane-wake.lock.bak']))
     case('plan + FOCUS allowed', rowless_ok(['plan/first-run-campaign-draft.md',
                                             'hq/FOCUS.md', 'hq/inbox_ravi/r-884.md']))
+    case('C173 verdict allowed, look-alikes refused', rowless_ok(
+        ['plan/calibration/C173/verdict-PDF-PANEL-IMAGE.json'])
+        and not rowless_ok(['plan/calibration/C173/verdict-PDF-PANEL-IMAGE.json.bak'])
+        and not rowless_ok(['plan/calibration/verdict-PDF-PANEL-IMAGE.json'])
+        and not rowless_ok(['plan/calibration/C173/other.json']))
     case('lane TLDR + session log + resp allowed', rowless_ok(
         ['hq/lane_tldr/Context/20261215-2310.md',
          'hq/lane_tldr/Context/20261215-2310.session.log',
