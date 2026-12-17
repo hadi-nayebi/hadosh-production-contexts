@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "MINT-PDF-LEGIBILITY-U3-noema-CAL7",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U3-noema-CAL7.files/panel_ids.txt",
+   "job_instances/PDF-LEGIBILITY-U3-noema-CAL7.md"
+  ],
+  "deletes": [],
+  "lines_added": 246,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-LEGIBILITY-U3-noema-CAL7",
+  "enqueued_at": 1797495049.6469705
+ },
+ {
+  "job_id": "TLDR-P0307",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-0307.md",
+   "hq/lane_wakeup/Production/20261217-0307.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 66,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0307 picked none critique CAL7 flagged",
+  "enqueued_at": 1797495056.227956
+ },
+ {
+  "job_id": "SWEEP-0311",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-0308__context__0308.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

@@ -1,0 +1,21 @@
+session_id: prod-worker-20261217-0307-a1
+03:07:46 step 1 RUN git fetch repo
+03:07:50 step 1 EXIT 0 fetch done
+03:07:50 step 2 RUN cat previous 0302 tldr+resp
+03:07:50 step 2 EXIT 0 previous read
+03:07:55 step 3 RUN asks seen/open/lens
+03:07:56 step 3 EXIT 0 asks read
+03:08:03 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0307 --side ravi --run-kind production --claim
+03:09:44 step 4 EXIT 5 claim output in scratch/prod0307-claim.txt
+03:09:49 step 5 RUN mint_critique audit PDF-LEGIBILITY-U2-noema-CAL7
+03:09:50 step 5 EXIT 0 audit done
+03:09:57 step 6 RUN read CAL7 pair front matter + objective/checks diff
+03:09:57 step 6 EXIT 0 pair read
+03:10:04 step 7 RUN verify source pins + anchor + embedded version
+03:10:05 step 7 EXIT 0 pins verified
+03:10:18 step 8 RUN jobs.py critique CAL7 pass1 flagged embedded v13 vs type_version16
+03:10:28 step 8 EXIT 0 critique recorded
+03:10:39 step 9 RUN asks add CAL7 embedded version
+03:10:40 step 9 EXIT 0 ask added
+03:10:51 step 10 RUN write TLDR + jobcommit TLDR-P0307
+03:10:54 step 10 EXIT 0 TLDR written; DECIDE flagged not clean embedded version
