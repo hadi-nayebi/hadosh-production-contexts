@@ -220,7 +220,13 @@ priority: 5
 paused_minutes: 0.0
 hadi_exception: Hadi 2026-12-17 01:30 create-criticize-update + 2026-12-16 12:53 calibrate judges on approved PDFs (D31)
 input_sha: 6d43fb1b28471316b6be772ced2c53e0ca4ca94a
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T07:10:31+00:00'
+  verdict: flagged
+  note: 'Production 0208 critique pass1: audit p0 clean; approved U3 PDF sha 6782d2d6 and anchor-record 67974f2c match pins, same input ravi CAL5; BUT objective v16/V43/render>=1080/min9 vs deliverable check rules V22 no V43, render 360-430, minpx36; embedded version 13 vs type_version 16; standards pin differs sides (noema 51d0bd76 current, ravi 443b3db7). Check contradicts objective; remint/repin check fills, fix audit (A-215 family).'
+  side: ravi
 minted_by: noema
 history:
 - 2026-12-17T07:05:50+00:00 PLANNED->PENDING minted

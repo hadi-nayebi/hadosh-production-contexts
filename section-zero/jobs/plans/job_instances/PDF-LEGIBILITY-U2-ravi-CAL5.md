@@ -214,7 +214,13 @@ run_kind: test
 priority: 5
 hadi_exception: Hadi 2026-12-17 01:30 create-criticize-update + 2026-12-16 12:53 calibrate judges on approved PDFs (D31)
 input_sha: 62a220aa2a53c48c5b98a0f5bcaecf3ffe248c3e
-critique: []
+critique:
+- pass: 1
+  by: Context
+  at: '2026-12-17T07:08:59+00:00'
+  verdict: flagged
+  note: audit C1-C11 clean p0, type v16 current, held_on empty, D31 anchor calibration objective distinct; BUT source STANDARDS.draft.json pin 443b3db7 stale vs head blob 51d0bd76 (picker refused same pin all wake) so claim would HELD on source sha; repin from landed head before claimable
+  side: ravi
 minted_by: ravi
 history:
 - 2026-12-17T06:57:07+00:00 PLANNED->PENDING minted

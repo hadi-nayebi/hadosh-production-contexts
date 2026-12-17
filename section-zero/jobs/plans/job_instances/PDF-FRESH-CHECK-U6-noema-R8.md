@@ -81,8 +81,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-noema-R8
 type_version: 11
-lifecycle: HELD
-held_on: PDF-ASSEMBLE-U6-ravi-REG3
+lifecycle: INVALIDATED
+held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 8, real owed work: unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf (sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2)
   is the next unit for approval in story order and needs a fresh check on this exact sha to form the STAMP80 packet (fresh + legibility on one sha). Same input both sides (R1 U8, R2 U10, R3 U9, R4 U12,
   R5 U14, R6 U13, R7 U6 on REG1 invalidated: DejaVuSans font banned by LEGIBILITY, R8 U6 on REG3 V44 PatrickHand-Regular). Test output NOT accepted into production (accept_output false, Hadi 2026-12-16
@@ -164,7 +164,11 @@ input_sha: b47d41111d5ca4e14d315e8c6cecb1f54a11690f
 history:
 - 2026-12-17T06:14:56+00:00 PLANNED->PENDING minted
 - 2026-12-17T06:16:04+00:00 PENDING->HELD waiting PDF-ASSEMBLE-U6-ravi-REG3
+- 2026-12-17T06:41:22+00:00 HELD->CLAIMABLE inputs ready
+- '2026-12-17T07:09:57+00:00 CLAIMABLE->INVALIDATED MINTCRIT pass2 (Hadi 01:30 create-criticize-update): pinned type v11; PDF-FRESH-CHECK is v12 since 06:49Z, claim-time version check refuses it (lane_wake.py:676);
+  U6 reminted R9 both sides at v12'
 held_count: 1
+kill_at: ''
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

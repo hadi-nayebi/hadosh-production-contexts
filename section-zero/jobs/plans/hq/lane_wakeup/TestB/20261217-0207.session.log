@@ -1,0 +1,20 @@
+session_id: testb-20261217-0207-worker
+02:07:16 step 1 RUN ls TestB lane dir + read OPS-LANE-WAKEUP type + previous TLDR 0202
+02:07:16 step 1 EXIT 0 type v15 read; previous TLDR was third fallback review
+02:07:16 step 2 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+02:07:18 step 2 EXIT 0 fresh git fetched
+02:07:23 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+02:07:23 step 3 EXIT 0 asks+lens read
+02:07:30 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0207 --side ravi --claim
+02:08:30 step 4 EXIT 0 claim output in scratch/testb-claim.txt
+02:08:40 step 5 RUN python parse instance fm/deliverables + draft.json
+02:08:40 step 5 EXIT 0 instance+draft parsed
+02:08:49 step 6 RUN rerun deliverable checks verbatim + verify balloons/purposes vs transcript/pack + source pins
+02:09:00 step 6 EXIT 0 checks 4/5 verbatim; balloons/purposes verified; pins checked
+02:09:20 DECIDE truth lens: picker age 31m is false (submitted 05:34:43Z, age ~94m at 02:09 EST) and this is the fourth fallback re-review; no new ask, repeats A-192/A-211
+02:09:44 step 7 RUN jobcommit TLDR-B0207 TLDR+session log (+asks.jsonl if changed)
+02:09:45 step 7 EXIT 35 jobcommit TLDR-B0207
+02:09:52 step 8 RUN jobcommit retry with instance+deliverables+submit note per refusal
+02:09:52 step 8 EXIT 0 jobcommit retry TLDR-B0207
+02:10:02 step 9 RUN fix session RUN count 7->9 in TLDR and re-jobcommit TLDR-B0207
+02:10:03 step 9 EXIT 0 re-queued with corrected session count

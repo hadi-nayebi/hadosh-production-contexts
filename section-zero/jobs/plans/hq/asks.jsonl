@@ -1219,3 +1219,8 @@
 {"ev": "add", "id": "A-218", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Repin mint_queue STANDARDS.draft.json pins 443b3db7 to landed head 51d0bd76 and mint Context-lane builder work; lane_wake exit 5 nothing claimable, only critique pass offered", "evidence": "Context 0207 lane_wake exit 5, 48 test rounds owe critique, mint-on-empty refusals stale pin 443b3db7 != head 51d0bd76 across LEGIBILITY/RAISE10/APPLY/SEGMENT queues, resp-debt debt=5 oldest 20261216-0944", "concept": "C149", "ts": "2026-12-17T07:09:16Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T07:09:38Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T07:09:39Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T07:10:30Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T07:10:30Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T07:10:39Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T07:10:40Z"}
+{"ev": "add", "id": "A-219", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "remint/repin PDF-LEGIBILITY U3 CAL5 pair so deliverable check matches v16 objective (V43 not V22, render >=1080 not 360-430, min 9 not minpx36) and standards pin is same both sides; extend A-215 audit fix to all CAL5 units", "evidence": "Production 0208 critique pass1 PDF-LEGIBILITY-U3-noema-CAL5 flagged ENG-critique-02103126 queued: audit p0 clean, pdf 6782d2d6 anchor 67974f2c match, objective v16/V43/>=1080/min9 vs check V22/360-430/minpx36, embedded version13 vs type_version16, standards pin noema 51d0bd76 vs ravi 443b3db7", "concept": "C317", "ts": "2026-12-17T07:10:48Z"}

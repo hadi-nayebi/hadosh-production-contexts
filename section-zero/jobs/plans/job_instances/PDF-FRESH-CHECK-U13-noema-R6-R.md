@@ -81,7 +81,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U13-noema-R6-R
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 6, real owed work: unit-13 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf (sha256 a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770)
   has no fresh check yet and needs one before pdfscore can score unit-13 toward the 80 gate; independently score it against transcript/visual/structure standards. Same input both sides (R1 U8, R2 U10, R3
@@ -156,6 +156,8 @@ attempt_history:
 history:
 - 2026-12-17T06:50:20+00:00 PLANNED->PENDING redo of PDF-FRESH-CHECK-U13-noema-R6
 - 2026-12-17T06:50:45+00:00 PENDING->CLAIMABLE inputs ready
+- '2026-12-17T07:10:17+00:00 CLAIMABLE->INVALIDATED MINTCRIT pass2 (Hadi 01:30 create-criticize-update): pinned type v11; PDF-FRESH-CHECK is v12 since 06:49Z, claim-time version check refuses it (lane_wake.py:676);
+  U6 reminted R9 both sides at v12'
 claimed_by: ''
 claimed_at: ''
 kill_at: ''

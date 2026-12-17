@@ -1,0 +1,14 @@
+session_id: ctx-worker-20261217-0207-1797491242831408
+02:07:22 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15 + prev TLDR 0158
+02:07:24 step 1 EXIT 0 type v15 read, prev 0158 read (resp missing=debt), fetch attempted
+02:07:29 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0207 --side ravi --claim
+02:08:26 step 2 EXIT 5 lane_wake output 13793 bytes
+02:08:39 step 3 RUN mint_critique audit PDF-LEGIBILITY-U2-ravi-CAL5; read instance
+02:08:59 step 3 EXIT 0 audit clean p0; instance v16=type v16, held_on empty, objective D31 anchor calibration; STANDARDS pin 443b3db7 stale vs head 51d0bd76 per picker refusals
+02:08:59 DECIDE verdict flagged: stale standards pin would HELD at claim despite clean audit
+02:08:59 step 4 RUN jobs.py critique PDF-LEGIBILITY-U2-ravi-CAL5 --pass 1 --by Context --side ravi --verdict flagged
+02:09:01 step 4 EXIT 0 critique recorded
+02:09:06 step 5 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+02:09:16 step 5 EXIT 0 seen/open 24 asks lens communication; added mint ask
+02:09:39 step 6 RUN write TLDR 20261217-0207.md + jobcommit TLDR-0207
+02:09:39 step 6 EXIT 0 TLDR written

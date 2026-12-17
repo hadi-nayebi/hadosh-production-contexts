@@ -1,0 +1,21 @@
+session_id: prod0203-worker-9ae2a4d1
+02:03:44 step 1 RUN git fetch fresh muse/sz-jobs (repo, read-only)
+02:03:44 step 1 EXIT 0 FETCH_HEAD ad4cdcc97; gc.log/shallow.lock repack fatal on stderr (A-122)
+02:03:44 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15 + plans/AGENTS.md + plans/job_types/AGENTS.md + previous 20261217-0155.md/resp exists
+02:03:44 step 2 EXIT 0 read
+02:03:51 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0203 --side ravi --run-kind production --claim
+02:05:05 step 3 EXIT 5 claim output in scratch/prod0203-claim.txt
+02:05:42 DECIDE exit5 critique job offered; body says picked none stop, Hadi 01:31 proactive critique + caught-up capacity rule: record critique pass 1, report picked none
+02:05:42 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U2-noema-CAL5
+02:05:42 step 4 EXIT 0 audit
+02:06:26 step 5 RUN read CAL5 noema+ravi instances, pdf sha, anchor-record, type version
+02:06:26 step 5 EXIT 0 audit p0 clean both sides, pdf sha b07e4a91 matches pin, same input both sides; BUT objective v16/V43/render>=1080/min9 vs deliverable check render 360-430 rules V22 no V43 minpx36
+02:06:26 DECIDE critique verdict flagged: check contradicts objective, approved anchor can fail by construction; no hand-edit, flag for owner fix/remint
+02:06:26 step 6 RUN python3 plans/core/jobs/jobs.py critique PDF-LEGIBILITY-U2-noema-CAL5 --pass 1 --by Production --side ravi --verdict flagged --note <evidence>
+02:06:28 step 6 EXIT 0 critique recorded flagged
+02:06:34 step 7 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+02:06:35 step 7 EXIT 0 asks output in scratch
+02:06:53 step 8 RUN asks.py add CAL5 check/objective mismatch
+02:06:53 step 8 EXIT 0 ask added
+02:07:23 step 9 RUN write TLDR 20261217-0203.md + jobcommit TLDR-P0203
+02:07:24 step 9 EXIT 0 jobcommit queued TLDR-P0203
