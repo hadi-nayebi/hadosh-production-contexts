@@ -366,6 +366,20 @@ def audit(iid, fm, cache, tv):
             b = sorted(_n(_src(s)[0]) for s in pfm.get("source") or [])
             if a != b and t not in ("OPS-LANE-WAKEUP", "OPS-LANE-RESPOND") and pfm.get("lifecycle") not in ("INVALIDATED", "KILLED"):
                 f.append(("C3", f"paired copy {pid} pins different inputs", "repin both to one input"))
+            # C3 pins, not just paths (queueR399): same source path pinned at two
+            # different shas, or divergent input_sha, is two different inputs
+            # wearing one round — path-only compare audited it clean. Exact-path
+            # pins only: a side-own chain path differs by the side token and its
+            # bytes legitimately differ. Lane rounds exempt like C3 inputs.
+            if t not in ("OPS-LANE-WAKEUP", "OPS-LANE-RESPOND") and pfm.get("lifecycle") not in ("INVALIDATED", "KILLED"):
+                _pa = {_src(s)[0]: _src(s)[1] for s in fm.get("source") or []}
+                _pb = {_src(s)[0]: _src(s)[1] for s in pfm.get("source") or []}
+                _div = sorted(k for k in _pa.keys() & _pb.keys() if _pa[k] and _pb[k] and _pa[k] != _pb[k])
+                if _div:
+                    f.append(("C3", f"paired copy {pid} pins same source at different sha {_div}", "repin both copies to one sha"))
+                _ia, _ib = str(fm.get("input_sha") or ""), str(pfm.get("input_sha") or "")
+                if _ia and _ib and _ia != _ib:
+                    f.append(("C3", f"paired copy {pid} input_sha differs ({_ia[:12]} vs {_ib[:12]})", "remint/repin pair on one input identity"))
             # C13 pair outputs must be side-owned (n-2436 RAISE10 U6 R4: both copies
             # targeted one unit-dir report+log, second run overwrites first evidence).
             # Applies to lane rounds too: C3 input pairing is exempt there (each side
@@ -587,6 +601,14 @@ def selftest():
     chk("C3 side-own chain not a repin", not any(c == "C3" for c, *_ in audit("S-ravi-CAL", _c3, _cc, {"PDF-SEG-IMAGE": 12})))
     _c3x = dict(_c3n, source=[{"path": "plans/job_instances/PDF-PANEL-IMAGE-U5S1P1-noema-CAL/P1.png"}])
     chk("C3 different unit still flagged", any(c == "C3" for c, *_ in audit("S-ravi-CAL", _c3, {"S-ravi-CAL": _c3, "S-noema-CAL": _c3x}, {"PDF-SEG-IMAGE": 12})))
+    _pin = dict(_c3, source=[{"path": "plans/context/units/unit-04/transcript.md", "sha": "a" * 40}], input_sha="1" * 40)
+    _pinn = dict(_pin, source=[{"path": "plans/context/units/unit-04/transcript.md", "sha": "b" * 40}], input_sha="2" * 40)
+    _pa = audit("S-ravi-CAL", _pin, {"S-ravi-CAL": _pin, "S-noema-CAL": _pinn}, {"PDF-SEG-IMAGE": 12})
+    chk("C3 pair same path different pin flagged", any(c == "C3" and "different sha" in x for c, x, *_ in _pa))
+    chk("C3 pair input_sha divergence flagged", any(c == "C3" and "input_sha differs" in x for c, x, *_ in _pa))
+    _pins = dict(_pin, source=[{"path": "plans/context/units/unit-04/transcript.md", "sha": "a" * 40}])
+    chk("C3 pair same pin + input_sha clean", not any(c == "C3" for c, *_ in audit(
+        "S-ravi-CAL", _pin, {"S-ravi-CAL": _pin, "S-noema-CAL": _pins}, {"PDF-SEG-IMAGE": 12})))
     _t1 = dict(_c3, target_files=["plans/context/units/unit-06/RAISE10_x.md"], may_create_paths=["plans/context/units/unit-06/RAISE10_x.build.log"])
     _t2 = dict(_c3n, target_files=["plans/context/units/unit-06/RAISE10_x.md"], may_create_paths=["plans/context/units/unit-06/RAISE10_x.build.log"])
     chk("C13 shared pair targets flagged", any(c == "C13" for c, *_ in audit("S-ravi-CAL", _t1, {"S-ravi-CAL": _t1, "S-noema-CAL": _t2}, {"PDF-SEG-IMAGE": 12})))
