@@ -1,0 +1,15 @@
+session_id: prod-20261217-0330-250184e1
+03:30:15 step 1 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+03:30:15 step 1 EXIT 0 open asks listed, lens truth
+03:30:15 step 2 RUN git fetch muse/sz-jobs (repo)
+03:30:18 step 2 EXIT 0 fetch done see scratch
+03:30:18 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0330 --side ravi --run-kind production --claim
+03:30:57 step 3 EXIT 5 nothing production-pickable, critique PDF-SEGMENT-U12-noema-REG7 pass1, 33 owe
+03:30:57 DECIDE do critique pass as picker offered, production caught up
+03:30:57 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEGMENT-U12-noema-REG7
+03:31:18 step 4 EXIT 0 audit PENDING p0 clean; pins 3/3 match both copies; embedded v16=type_version16; check transcript_sha f3992f44 correct
+03:31:18 step 5 RUN python3 plans/core/jobs/jobs.py critique PDF-SEGMENT-U12-noema-REG7 --pass 1 --by Production --side ravi --verdict flagged
+03:31:23 step 5 EXIT 0 critique flagged ENG-critique-03311882 queued
+03:31:23 step 6 RUN asks.py add MINT REG7 objective
+03:31:34 step 6 EXIT 0 ask A-247 added
+03:31:34 step 7 RUN write TLDR 20261217-0330.md and jobcommit TLDR-P0330

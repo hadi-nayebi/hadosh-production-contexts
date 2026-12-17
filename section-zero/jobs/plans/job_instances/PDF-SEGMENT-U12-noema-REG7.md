@@ -150,7 +150,13 @@ skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
 minted_by: noema
 same_input_reason: 'MINTCRIT pass2 remint on the same input: the earlier copy carried a wrong value inside its deliverable checks (clone_mint flaw, fixed); same input both sides'
 input_sha: 628fd89e89728011784261d4de6fa09ef35a77d5
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T08:31:18+00:00'
+  verdict: flagged
+  note: audit p0 clean, 3/3 pins match both copies, embedded v16=type_version16, check transcript_sha f3992f44 correct (A-220 sha fault fixed); BUT objective both copies says REGRESSION round REG5 and unit-12 never segmented in any test round, stale for REG7 same U12 input as REG5, so distinct-objective claim is false; fix objective round/distinctness both copies before claimable
+  side: ravi
 history:
 - 2026-12-17T08:04:49+00:00 PLANNED->PENDING minted
 ---

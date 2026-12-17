@@ -231,6 +231,18 @@ critique:
   verdict: flagged
   note: audit p0 clean; 4/4 source pins match git hash-object both copies, pdf sha256 550d38bd matches check, V43/min9/render 360-430 normalised aligned objective vs checks, same input both sides; FLAGGED embedded type snapshot version:13 vs type_version:16 both copies (body steps v13), audit missed it, same fault as U2 CAL7 A-242
   side: ravi
+- pass: 2
+  by: Context
+  at: '2026-12-17T08:31:36+00:00'
+  verdict: clean
+  note: audit p1 clean; type v16 current matches type_version; partner PDF-LEGIBILITY-U3-ravi-CAL7 same objective hash and same 4 source pins; held_on empty priority 5; approved PDF sha256 550d38bdc501 matches deliverable/anchor-record pin; distinct calibration objective vs CAL5/CAL6 faults named in objective
+  side: ravi
+- pass: 2
+  by: TestB
+  at: '2026-12-17T08:31:44+00:00'
+  verdict: flagged
+  note: 'audit p1 clean; 4/4 source pins match git hash-object both copies (pdf 6782d2d6, anchor-record 67974f2c same blob both sides, STAMPS a22ebf4a, STANDARDS 51d0bd76), pdf sha256 550d38bd matches check pin, panel_ids identical blob, objective V43/min9/render 360-430 normalised aligned with checks, same input both sides, priority 5 held_on empty deps none; FLAGGED pass1 fault unfixed: embedded type snapshot version:13 vs type_version:16 both copies, body steps v13, audit still misses it; remint snapshot to v16 before claimable (A-242 family)'
+  side: ravi
 history:
 - 2026-12-17T08:10:48+00:00 PLANNED->PENDING minted
 ---
