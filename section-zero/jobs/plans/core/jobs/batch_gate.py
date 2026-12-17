@@ -615,6 +615,12 @@ def _pin_blob(text):
     data = text.encode() if isinstance(text, str) else text
     return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
 def pin_landed_errs(paths, existing, contents, existing_shas=None):
+    # queueR373 mirror of gh_batch queueR372 fix: empty existing + no
+    # shas = gh_batch pre-flight shape; push-time gate re-runs with the
+    # real tree+shas and binds there. Without this, pre-flight refused
+    # EVERY CLAIMABLE pin as absent (n-2375 landing refusal 2).
+    if existing is not None and not existing and existing_shas is None:
+        return []
     errs = []
     for p in paths:
         if not isinstance(p, str) or not INSTANCE_RX.search(p):
@@ -1158,6 +1164,8 @@ def selftest():
     assert validate([_ip], {_ref}, {_ip: _inst("CLAIMABLE", _refb)}); ok += 1  # tree paths without shas unproven refused
     assert validate([_ip], None, {_ip: _inst("CLAIMABLE", _refb)}); ok += 1  # no tree unproven refused
     assert validate([_ip], set(), {_ip: _inst("SUBMITTED", "5cc9e14b35ba")}, existing_shas={}) == []; ok += 1  # only CLAIMABLE gated
+    assert validate([_ip], set(), {_ip: _inst("CLAIMABLE", _refb)}) == []; ok += 1  # queueR373: pre-flight shape (empty tree, no shas) skips, push-time binds
+    assert validate([_ip], set(), {_ip: _inst("CLAIMABLE", _refb)}, existing_shas={}); ok += 1  # queueR373: empty tree WITH shas still refuses unlanded pin
     # n-2359 rule 22 resp routed-binding plants (Forward 2235 / Execute 2219 real lines)
     def RB(resp_text, tree=None, asks=True):
         c = {lr: resp_text, lt: good_tldr, llog: good_log}
@@ -1173,7 +1181,7 @@ def selftest():
     assert RB(good_resp.replace("routed Ravi-main A-102", "routed leads r-1386"),
               tree={"section-zero/jobs/plans/hq/inbox_ravi/r-1386-x.md"}) == []; ok += 1         # r-note in tree passes
     assert RB(good_resp.replace("routed Ravi-main A-102", "routed leads r-1386")); ok += 1       # r-note absent refused
-    print(f"batch_gate selftest {ok}/156 PASS"); return 0
+    print(f"batch_gate selftest {ok}/158 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
