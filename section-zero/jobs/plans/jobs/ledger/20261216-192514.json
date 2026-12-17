@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "TLDR-1935h",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1298.lock",
+   "hq/inbox_ravi/r-1298.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "manifesto answer",
+  "enqueued_at": 1797467032.7381258
+ },
+ {
+  "job_id": "MAIN-1918l",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pipeline.py"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-45 pipeline LEDGER_MAX_AGE_MIN 20->60 sourced n-2260, planted 32m pass/64m refuse, selftest 37/37",
+  "enqueued_at": 1797467046.0332794
+ },
+ {
+  "job_id": "SWEEP-1925",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-1922__context__1922.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

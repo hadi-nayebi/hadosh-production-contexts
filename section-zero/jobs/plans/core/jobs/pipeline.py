@@ -421,7 +421,7 @@ def write_atomic(dest, text):
         except OSError: pass
         raise
 
-LEDGER_MAX_AGE_MIN = 20  # ledger_fresh.py MAX_AGE_MIN, same bound both gates
+LEDGER_MAX_AGE_MIN = 60  # source: Noema n-2260 quote rule (no star count quoted from a ledger older than 60m without rerun); aligned 2026-12-16 dashboard S3/A-45, Hadi ledger-freshness sprint step still pending his yes; ledger_fresh.py MAX_AGE_MIN same bound
 
 def ledger_freshness(plans, inst, now=None):
     """Quote-time gate (objquest2, OBJECT_DASHBOARD drop 3 red): PIPELINE
@@ -705,6 +705,8 @@ def main(argv):
             _lp = os.path.join(td, "job_types", "_plan_jobs", "star_ledger.json")
             json.dump({"generated": (_now - timedelta(minutes=5)).isoformat(), "jobs": []}, open(_lp, "w"))
             assert ledger_freshness(td, [], now=_now)[0]  # 32 fresh passes
+            json.dump({"generated": (_now - timedelta(minutes=32)).isoformat(), "jobs": []}, open(_lp, "w"))
+            assert ledger_freshness(td, [], now=_now)[0]  # 32b 32m passes under n-2260 60m bound (refused at old unsourced 20, A-45)
             json.dump({"generated": (_now - timedelta(minutes=64)).isoformat(), "jobs": []}, open(_lp, "w"))
             _f, _r = ledger_freshness(td, [], now=_now)
             assert not _f and "64 min ago" in _r  # 33 planted 16:26-ledger case refuses
@@ -717,7 +719,7 @@ def main(argv):
                 "lifecycle": "DONE", "done_at": _now.isoformat()}], now=_now)[0]  # 35 prod DONE quiet
             json.dump({"jobs": []}, open(_lp, "w"))
             assert not ledger_freshness(td, [], now=_now)[0]  # 36 missing stamp fail-closed
-        print("pipeline selftest 36/36 PASS"); return 0
+        print("pipeline selftest 37/37 PASS"); return 0
     _inst, _ledger, _catalog, _drafts, _queue, _holds = collect()
     _fresh, _why = ledger_freshness(PLANS, _inst)
     if not _fresh:
