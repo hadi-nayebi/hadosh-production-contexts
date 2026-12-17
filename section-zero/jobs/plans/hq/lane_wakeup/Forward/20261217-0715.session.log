@@ -1,0 +1,13 @@
+session_id: fwd0715-255462989e65440f81c3421de8942d06
+RUN sync.py head 4214afa435ee0e6d51a41d5a4244d45dafc80023 targeted_fetch 17 exit 0
+RUN lane_wake.py --lane Forward --worker Forward-0715 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U7S4P12-noema-REG3 kill 2026-12-17T12:45:34+00:00
+RUN poll_claim 3 polls remote PENDING claimed_by empty exit 0
+DECIDE claim queue lag repeats 0645; land CLAIMED directly via gh_batch before generation
+RUN commit_batch manifest_claim exit 0 commit 4d90d10c214fdb22c119037ea7430aa2c9f941d0
+RUN source pins 4/4 gitsha match exit 0
+RUN media.image_gen attempt1 1920x1080 exit 0 seed bb28431c-09b7-4c6d-9371-2fb836ed5796 viewed plate + crop
+BLOCKED arrow count 12 visible heads / 13 shafts, exactly 13 required
+RUN media.image_gen retry verbatim internal error no image (request not repeatable)
+RUN jobs.py run-checks --live PDF-PANEL-IMAGE-U7S4P12-noema-REG3 mechanical 5/5 exit 0; count 12/13 fail => 5/6
+DECIDE seal BLOCKED lifecycle/held_on/history engine fields own 13 min, never seal wrong count
+SKIP own-side SUBMITTED cross-review candidates per picker; resp debt escalation-only

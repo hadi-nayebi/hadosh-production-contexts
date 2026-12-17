@@ -1,11 +1,11 @@
-prompt: plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P12.prompt.txt (stable prompt verbatim plus A-209 thirteen-arrow line, 1920x1080)
+prompt: plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P12.prompt.txt (stable prompt verbatim plus A-209 exactly-thirteen line from objective, 1920x1080)
 model: Muse media.image_gen (image model, no model name exposed to worker)
-seed_or_id: 7f4503d0-568a-4e8a-aa79-0d61d950a97d
+seed_or_id: bb28431c-09b7-4c6d-9371-2fb836ed5796
 plan_row: PDF-PANEL-IMAGE-U7S4P12-noema-REG3
 cite: plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P12.txt
 ref_kind: draft_brief
 composition_ref: plans/job_instances/PDF-SEG-DRAFT-U7S4-ravi-PROD/briefs/P12.txt
 composition_ref_sha: 27cf9e0e15715264684ee905c177e49eb31eb63674c0976be28c7073f205930d
 prompt_sha: 106b68a2cdaa807e7d2f14ad869e0370df4a4d7bfddcd63edf0b955e18bd9fdc
-plate_sha: ac1dbfee5d57ca276686f20226d81a565bd4bdb359092a4d9115e4529de7b0c1
-image_sha: ac1dbfee5d57ca276686f20226d81a565bd4bdb359092a4d9115e4529de7b0c1
+plate_sha: fed4596eadf297cbf21d92940c058a56869f1bc1937e3cf48e15f01a02a8c2ec
+image_sha: fed4596eadf297cbf21d92940c058a56869f1bc1937e3cf48e15f01a02a8c2ec
