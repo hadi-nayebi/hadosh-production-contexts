@@ -8221,6 +8221,7 @@
 {"id": "exec-lane-20261216-2131-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 2131 resp plans/hq/lane_tldr/Execute/20261216-2131-resp.md", "at": "2026-12-16 21:37 EST"},
 {"id": "exec-lane-20261216-2137-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 2137 resp plans/hq/lane_tldr/Execute/20261216-2137-resp.md", "at": "2026-12-16 21:40 EST"},
 {"id": "exec-lane-20261216-2140-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 2140 resp plans/hq/lane_tldr/Execute/20261216-2140-resp.md", "at": "2026-12-16 21:52 EST"},
-{"id": "exec-lane-20261216-2152-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 2152 resp plans/hq/lane_tldr/Execute/20261216-2152-resp.md", "at": "2026-12-16 22:00 EST"}
+{"id": "exec-lane-20261216-2152-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 2152 resp plans/hq/lane_tldr/Execute/20261216-2152-resp.md", "at": "2026-12-16 22:00 EST"},
+{"id": "learn-lane-20261216-2147-resp", "lane": "Learning", "tldr": "20261216-2147", "decision": "accept", "exit": "pass", "resp": "plans/hq/lane_tldr/Learning/20261216-2147-resp.md", "body": "Learning 2147 accept; resp plans/hq/lane_tldr/Learning/20261216-2147-resp.md", "at": "2026-12-16 22:01 EST"}
 ]
 }
