@@ -2541,3 +2541,7 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T16:24:10Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T16:24:11Z"}
 {"ev": "add", "id": "A-357", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint paired PDF-LEGIBILITY-U10-noema-R15 on same unit-10 REG5 input and fix null hadi_verdict/held_minutes/held_since so R15 pair can run both sides", "evidence": "Context 1123 critique pass1 flagged PDF-LEGIBILITY-U10-ravi-R15 audit C3 no paired copy, C32/C38/C43 nulls, sources present", "concept": "C317", "ts": "2026-12-17T16:25:00Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T16:26:01Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T16:26:01Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T16:26:33Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T16:26:33Z"}

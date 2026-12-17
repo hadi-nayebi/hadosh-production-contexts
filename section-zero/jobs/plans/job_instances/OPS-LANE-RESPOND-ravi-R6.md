@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R6
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R6 OPS-LANE-RESPOND v15 (accept_output false): respond to the TestB wakeup report produced by OPS-LANE-WAKEUP-ravi-R2; response judged against git. That report is delivered (dep DONE),
   so the round is runnable now; remint of R2-R flagged n-2464 (v14 pin drift, predecessor target).'
@@ -105,8 +105,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-1125
+claimed_at: '2026-12-17T16:26:23+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -147,7 +147,8 @@ minted_by: ravi
 history:
 - 2026-12-17T11:29:22+00:00 PLANNED->PENDING minted
 - 2026-12-17T16:08:55+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T16:26:23+00:00 CLAIMABLE->CLAIMED by TestB-1125
+kill_at: '2026-12-17T16:46:23+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
