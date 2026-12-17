@@ -1,0 +1,2 @@
+command: plans/core/pdf/build_unit_pdf.py --instance PDF-ASSEMBLE-U6-ravi-REG3 --out-dir /home/hatch/workspace/scratch/prod1156_out --captions plans/job_instances/PDF-RAISE10-U6-noema-R5.files/captions.json
+new_pdf_sha: 93f34ab09b2efc2f18f36af8c429c74c34c67c8ed3adcf7fe58bb4423d1cf5b1

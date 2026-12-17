@@ -1,0 +1,33 @@
+session_id: ctx-1159-1797526774-36261
+11:59:34 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo FETCH_HEAD=$(git rev-parse FETCH_HEAD 2>/dev/null); git log -1 --format='%H %ci %s' FETCH_HEAD 2>/dev/null
+11:59:40 step 1 EXIT 0 fatal: failed to run repack
+11:59:40 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; echo ===OPEN===; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; echo ===LENS===; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+11:59:41 step 2 EXIT 0 truth
+11:59:41 DECIDE claim via picker only, take what it gives
+11:59:41 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1159 --side ravi --claim
+12:00:21 step 3 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its command) into your TLDR u
+12:01:04 step 4 RUN bash ~/workspace/scratch/ctx1159-check0.sh
+12:01:04 step 4 EXIT 0 resp-bind OK
+12:01:04 step 5 RUN python3 plans/core/jobs/lesson_exit_check.py plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-ravi-R6-resp.md
+12:01:04 step 5 EXIT 0 lesson-exit OK
+12:01:04 step 6 RUN python3 plans/core/jobs/lane_pair_check.py plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-ravi-R6-resp.md
+12:01:04 step 6 EXIT 0 lane_pair_check: PASS plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-ravi-R6-resp.md
+12:01:04 step 7 RUN python3 - <<'PYEOF'
+import hashlib,pathlib
+pins={'plans/job_types/ops/OPS-LANE-RESPOND.md':'e4e21fd27436b106de1a68182db75a0eff3ac836','plans/job_types/lanes/lanes.ravi.yaml':'94df39f02405f11b785314a6da9b8c6cca35fbd5','plans/job_types/lanes/lanes.noema.yaml':'167ebc3f3d3fdc4801509340681847960effa3c5','plans/context/STANDARDS.draft.json':'51d0bd7672cae558b47a8ee2b412b6fe8527f61f'}
+for p,pin in pins.items():
+ b=pathlib.Path(p).read_bytes(); h=hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest(); print(p,h==pin,h,pin)
+PYEOF
+12:01:04 step 7 EXIT 0 plans/context/STANDARDS.draft.json True 51d0bd7672cae558b47a8ee2b412b6fe8527f61f 51d0bd7672cae558b47a8ee2b412b6fe8527f61f
+12:01:04 step 8 RUN cat plans/hq/team_ravi/testb-20261217-1128__testb__1128.md; echo ===HQ===; grep -A6 -B2 testb-lane-20261217-1125-respond-r6-blocked plans/hq/HQ.json | head -n 30; echo ===REMOTE===; cd ~/workspace/section-zero/repo && git ls-tree FETCH_HEAD plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-ravi-R6-resp.md plans/job_instances/OPS-LANE-RESPOND-ravi-R6.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md
+12:01:04 step 8 EXIT 0 ===REMOTE===
+12:01:29 step 9 RUN python3 plans/core/jobs/resp_bind_check.py plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-ravi-R6-resp.md --landed
+12:01:31 step 9 EXIT 0 resp-bind OK (landed)
+12:01:31 step 10 RUN python3 plans/core/jobs/side_review.py check plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-ravi-R6-resp.md
+12:01:31 step 10 EXIT 0 no output
+12:01:31 step 11 RUN cd ~/workspace/section-zero/repo && git ls-tree FETCH_HEAD section-zero/jobs/plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-ravi-R6-resp.md section-zero/jobs/plans/job_instances/OPS-LANE-RESPOND-ravi-R6.md && git rev-parse FETCH_HEAD
+12:01:31 step 11 EXIT 0 8dedd424b49aca0290abcf24329bf48408f4e74a
+12:01:56 step 12 RUN write TLDR 20261217-1159.md + bound-line check
+12:01:56 step 12 EXIT 0 TLDR written 55 open asks
+12:01:56 step 13 RUN python3 plans/context/jobcommit.py TLDR-1159 "Context 1159 review OPS-LANE-RESPOND-ravi-R6" --files plans/hq/lane_wakeup/Context/20261217-1159.md plans/hq/lane_wakeup/Context/20261217-1159.session.log plans/hq/asks.jsonl --author ravi
+12:01:57 step 13 EXIT 0 2026-12-17 12:01:57 QUEUED TLDR-1159 report/done: Context 1159 review OPS-LANE-RESPOND-ravi-R6 (4 files, depth 2)

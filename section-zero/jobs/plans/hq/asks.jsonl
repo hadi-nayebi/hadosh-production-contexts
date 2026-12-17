@@ -2642,3 +2642,13 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T16:58:52Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T16:59:40Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T16:59:41Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T17:02:46Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T17:02:46Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T17:02:57Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T17:02:58Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T17:03:49Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T17:03:50Z"}
+{"ev": "add", "id": "A-366", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Mirror n-2560 gh_batch lifecycle gate in plans/core/jobs/batch_gate.py: refuse plain CLAIMED/RUNNING without claimed_by+claimed_at+kill_at and plain SUBMITTED/SEALED without seal_output/evidence+done_at, planted plain-refuse/honest-pass", "evidence": "n-2560 selftest 93/93 Noema side; sprint1202 grep batch_gate.py no claimed_at/seal_output gate", "concept": "C110", "ts": "2026-12-17T17:04:11Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T17:04:23Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "growth", "ts": "2026-12-17T17:04:24Z"}
+{"ev": "add", "id": "A-367", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "truth", "what": "OPS-LANE-WAKEUP R4 star lost on ledger regen 38->37: noema-R4 review stamp overwritten ravi-Context-agent 15:26Z to Execute-agent 15:15Z fallback; decide which stamp stands and gate review-stamp overwrite", "evidence": "manifesto 12:00 star_ledger.py regen selftest 128/128 stars 37 graduated 7; git diff 736787ddd..FETCH_HEAD OPS-LANE-WAKEUP-noema-R4 review.by ravi-Context-agent->Execute-agent, reviewed_by_fallback context->execute", "concept": "C137", "ts": "2026-12-17T17:04:33Z"}
