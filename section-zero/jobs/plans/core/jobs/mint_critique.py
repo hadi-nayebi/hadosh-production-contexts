@@ -650,6 +650,28 @@ def audit(iid, fm, cache, tv):
         elif _bkt in (5, 10, 20, 30, 60) and _est > _bkt:
             f.append(("C22", f"estimated_minutes {_est} exceeds size_bucket {_bkt} (kill clock understates the work)",
                       "re-bucket to the estimate rounded up and restamp kill_at_minutes, both copies"))
+    # C23 priority is a positive allocation rank (queueR411): the lane picker
+    # sorts claimable rounds by priority (CAL rounds buried at priority 30
+    # behind rounds 1-16 was the lane-pickup root cause, n-2406), but audit
+    # never read the field, so an open test round with priority missing, 0,
+    # negative, garbage or bool audited [] clean on pristine code, all five
+    # shapes planted [c23-priority-blind]. A missing/garbage rank sorts
+    # wherever the picker's fallback puts it, and a zero/negative rank jumps
+    # ahead of every honestly ranked round — allocation by typo, not by the
+    # graduation order. Sampled live instances carry priority 11-18.
+    # Production exempt like C14/C16-C22.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        def _pos_int23(x):
+            if isinstance(x, bool):
+                return 0
+            try:
+                n = int(str(x).strip())
+            except Exception:
+                return 0
+            return n if n > 0 else 0
+        if not _pos_int23(fm.get("priority")):
+            f.append(("C23", f"priority {fm.get('priority')!r} is missing/not a positive allocation rank (picker sorts by it)",
+                      "stamp priority to the intended rank, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1050,6 +1072,21 @@ def selftest():
     chk("C22 missing estimate flagged", _c22({}))
     chk("C22 production bad estimate clean",
         not _c22({"run_kind": "production", "estimated_minutes": 45}))
+    # C23 plants: priority present, positive allocation rank (queueR411)
+    def _c23(mut):
+        return any(c == "C23" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, **mut),
+                   {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C23 positive priority clean", not _c23({"priority": 17}))
+    chk("C23 missing priority flagged", _c23({}))
+    chk("C23 zero priority flagged", _c23({"priority": 0}))
+    chk("C23 negative priority flagged", _c23({"priority": -5}))
+    chk("C23 garbage priority flagged", _c23({"priority": "soon"}))
+    chk("C23 bool priority flagged", _c23({"priority": True}))
+    chk("C23 production missing priority clean",
+        not _c23({"run_kind": "production"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
