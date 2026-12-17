@@ -98,7 +98,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U6-noema-R5
 type_version: 9
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R5 PDF-RAISE10 v9 (accept_output false; R3 invalidated: legibility gate pinned git-blob sha vs checklist sha256, noema side pinned HELD PDF-LEGIBILITY-U6-noema-R10, placeholder build_entry,
   empty chain_makers, neighbours only inside changes check): final raise of unit-06 PDF to the unstamped cap 79 (work score 74.35, headroom 4.65 < pdf_raise_min 5; A-307 cap-landing required rise = headroom)
@@ -152,8 +152,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-1156
+claimed_at: '2026-12-17T16:57:04+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -173,7 +173,7 @@ chain_makers:
 minted_by: ravi
 same_input_reason: 'R5 refill of R4 (invalidated A-307 infeasible objective >=10): same owed unit-06 input, objective corrected to cap-landing final raise'
 skill_path: plans/job_types/_skills/PDF-RAISE10.skill.md
-skill_sha: 6f3e1f4934b0263cc7282188e15ae932ab7fc6c6
+skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
 paused_minutes: 13.2
 input_sha: e2935ceea7ae2cbb379eebd442a1a463ce681f2a
 critique:
@@ -202,6 +202,13 @@ held_count: 2
 history:
 - 2026-12-17T11:16:44+00:00 PLANNED->HELD minted
 - 2026-12-17T11:23:24+00:00 HELD->PENDING A-307 stale held_on cleared at mint critique pass1; deps DONE, awaiting critique pass 2
+- 2026-12-17T16:26:21+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T16:57:04+00:00 CLAIMABLE->CLAIMED by Production-1156
+kill_at: '2026-12-17T17:17:04+00:00'
+run_by_other_side: ravi-Production after 30m claim deadline
+paired_makers:
+- Production
+- Context
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
