@@ -12,7 +12,7 @@ Events counted in the window: ->CLAIMED (started), ->SUBMITTED (sealed),
 ->DONE, ->REJECTED, per bucket x side. Plus current CLAIMABLE/CLAIMED depth.
 A rate without its window and denominator is decoration: both are printed.
 
-usage: hourly_rates.py [--minutes 60] [--now ISO] [--out plan/HOURLY_RATES.md]
+usage: hourly_rates.py [--minutes 60] [--now ISO] [--out plan/HOURLY_RATES.md (default)] [--stdout]
        hourly_rates.py --check-fresh MINUTES [--now ISO]
        hourly_rates.py --selftest
 
@@ -145,7 +145,42 @@ def lane_wakes(plans, start, end):
             out[(os.path.basename(os.path.dirname(f)), "resp" if m.group(3) else "wake")] += 1
     return out
 
-def render(plans, minutes, now):
+COV_MAX_AGE_MIN = 30   # coverage.json older than this is recomputed live (source: sprint cadence 5m x 6, D49 bound named here)
+
+def load_coverage(plans, now):
+    """Coverage summary {type: {gaps, held_gaps, ...}} or (None, why). plan/coverage.json when fresh,
+    else computed live by core/jobs/coverage.py (same truth GRADUATED_COVERAGE.md prints). Fail closed."""
+    f = os.path.join(plans, "plan", "coverage.json")
+    try:
+        d = json.load(open(f))
+        g = dt.datetime.fromisoformat(str(d.get("generated", "")).replace("Z", "+00:00"))
+        if g.tzinfo is None: g = g.replace(tzinfo=dt.timezone.utc)
+        if 0 <= (now - g).total_seconds() / 60 <= COV_MAX_AGE_MIN and isinstance(d.get("summary"), dict):
+            return d["summary"], f"plan/coverage.json {g:%H:%MZ}"
+    except Exception:
+        pass
+    try:
+        sys.path.insert(0, os.path.join(plans, "core", "jobs"))
+        import coverage as _cov
+        return _cov.compute(_cov.load(plans), plans)["summary"], "coverage.py live"
+    except Exception as e:
+        return None, f"coverage unreadable ({type(e).__name__}: {str(e)[:60]})"
+
+def prod_state(prod_done, claimable, cov, cov_src):
+    """MAIN-1905r (Hadi 2026-12-16 19:00: "If there is no production job left that is not a bad thing...
+    if all production jobs are completed then ... focus on the other bottleneck graduate more jobs").
+    RED only for true starvation: owed-and-unminted (coverage gaps, holds excluded) or minted-and-unclaimed
+    production. Coverage complete (incl. held-for-calibration) = caught up, graduation is the bottleneck."""
+    if prod_done: return "", ""
+    if cov is None: return " RED", f"production state unknown: {cov_src} (fail closed)"
+    gaps = sum(int(v.get("gaps") or 0) for v in cov.values())
+    held = sum(int(v.get("held_gaps") or 0) for v in cov.values())
+    if gaps or claimable:
+        return " RED starved", f"production starved: {gaps} owed-unminted gap(s), {claimable} minted-unclaimed ({cov_src})"
+    return " ✅ caught up → graduation is the bottleneck", \
+        f"production caught up: coverage gaps 0, {held} held-for-calibration ({cov_src}); idle production capacity → graduation"
+
+def render(plans, minutes, now, cov="auto"):
     end, start = now, now - dt.timedelta(minutes=minutes)
     counts, depth, types, wcounts, cross = collect(plans, start, end)
     stamps = gap_stamps(plans, start, end)
@@ -154,13 +189,18 @@ def render(plans, minutes, now):
     grad_done = sum(counts[("graduation", s, "DONE")] for s in ("noema", "ravi", "pool"))
     gap_n = 0 if stamps is None else len([r for r in stamps if not r.get("malformed")])
     per_h = 60.0 / minutes
+    claimable = sum(depth[("production", s, "CLAIMABLE")] for s in ("noema", "ravi", "pool"))
+    cov_src = "given"
+    if prod_done == 0 and cov == "auto": cov, cov_src = load_coverage(plans, now)
+    tag, why = prod_state(prod_done, claimable, cov if cov != "auto" else None, cov_src)
     L = [f"THROUGHPUT (last {minutes} min): production {prod_done * per_h:g}/h"
-         + (" RED" if prod_done == 0 else "")
+         + tag
          + f" · graduation {grad_done * per_h:g}/h · gap/side-quest {gap_n * per_h:g}/h"
          + (" RED uninstrumented" if stamps is None else ""),
          f"# HOURLY RATES — generated {now:%Y-%m-%dT%H:%M:%SZ} by core/jobs/hourly_rates.py; do not hand-edit",
          "", f"Window: last {minutes} min ({start:%H:%M}–{end:%H:%M} UTC). Source: job_instances history stamps.",
          "Buckets: production = run_kind production · graduation = run_kind test (star attempts) · adopted separate.",
+         ] + ([f"Production state: {why}"] if why else []) + [
          "", "| bucket | side | claimed | submitted | done | rejected | claimable now | claimed now |",
          "|---|---|---:|---:|---:|---:|---:|---:|"]
     for b in ("production", "graduation", "adopted", "unknown"):
@@ -261,6 +301,19 @@ def selftest():
             '{"ts":"2026-12-16T22:26:00+00:00","stream":"neg","unit":"x","sha":"b","minutes":-500}\n')
         s4 = render(d, 60, now)
         assert "RED malformed gap stamps" in s4 and "2 units, 19 worker-min" in s4, s4
+        # MAIN-1905r plants (Hadi 19:00): production 0 is RED only when starved
+        os.unlink(os.path.join(d, "job_instances", "a.md"))
+        z = render(d, 60, now, cov={"T": {"gaps": 0, "held_gaps": 15}})
+        assert "production 0/h ✅ caught up → graduation is the bottleneck" in z.splitlines()[0] and "RED starved" not in z, z
+        assert "15 held-for-calibration" in z, z
+        z = render(d, 60, now, cov={"T": {"gaps": 2, "held_gaps": 0}})
+        assert "production 0/h RED starved" in z.splitlines()[0] and "2 owed-unminted" in z, z
+        inst("p.md", "production", "ravi", "CLAIMABLE", "")
+        z = render(d, 60, now, cov={"T": {"gaps": 0, "held_gaps": 0}})
+        assert "RED starved" in z.splitlines()[0] and "1 minted-unclaimed" in z, z   # minted but nobody claims = starved
+        os.unlink(os.path.join(d, "job_instances", "p.md"))
+        z = render(d, 60, now, cov=None)
+        assert "production 0/h RED" in z.splitlines()[0] and "fail closed" in z, z     # unknown coverage never reads caught up
         # objquest7 plants: quote-time freshness (n-2275/n-2278 stale table)
         os.makedirs(os.path.join(d, "plan"))
         os.unlink(os.path.join(d, "hq", "gap_stamps.jsonl"))
@@ -277,7 +330,7 @@ def selftest():
         assert check_fresh(d, 20, now)[0] == 2          # unparseable
         genfile("2026-12-16T23:40:00Z")
         assert check_fresh(d, 20, now)[0] == 3          # future generation
-        print("hourly_rates selftest 18/18 PASS")
+        print("hourly_rates selftest 22/22 PASS")
     finally:
         shutil.rmtree(d)
 
@@ -285,6 +338,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--minutes", type=int, default=60)
     ap.add_argument("--now"); ap.add_argument("--out"); ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--check-fresh", type=float, metavar="MINUTES")
+    ap.add_argument("--stdout", action="store_true", help="print only, do not write plan/HOURLY_RATES.md")
     a = ap.parse_args()
     if a.selftest: selftest(); sys.exit(0)
     now = dt.datetime.fromisoformat(a.now) if a.now else dt.datetime.now(dt.timezone.utc)
@@ -293,7 +347,10 @@ if __name__ == "__main__":
         code, msg = check_fresh(PLANS, a.check_fresh, now)
         print(msg); sys.exit(code)
     text = render(PLANS, a.minutes, now)
-    if a.out:
-        dest = a.out if os.path.isabs(a.out) else os.path.join(PLANS, a.out)
-        open(dest, "w").write(text); print("wrote", dest)
-    else: print(text)
+    print(text)
+    # MAIN-1905r: the sprint runs this with no --out and quoted a table stamped 23:25Z at 23:52Z —
+    # print-only never regenerated plan/HOURLY_RATES.md. Every run now writes it (--stdout = print only).
+    if not a.stdout:
+        out = a.out or os.path.join("plan", "HOURLY_RATES.md")
+        dest = out if os.path.isabs(out) else os.path.join(PLANS, out)
+        tmp = dest + ".tmp"; open(tmp, "w").write(text); os.replace(tmp, dest); print("wrote", dest)

@@ -1,0 +1,20 @@
+session_id: prod-worker-20261216-1902-a1
+19:02:27 step 1 RUN date; ls OPS-LANE-TLDR.md lane_wake.py asks.py; mkdir -p lane_tldr/Production scratch
+19:02:27 step 1 EXIT 0 stamp 20261216-1902 files present
+19:02:40 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md v11
+19:02:40 step 2 EXIT 0 worker layer read
+19:03:00 step 3 RUN ls -t plans/hq/lane_tldr/Production/ | head -20
+19:03:00 step 3 EXIT 0 previous 1858 TLDR paired with 1858-resp
+19:03:10 step 4 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+19:03:10 step 4 EXIT 0 seen; no open asks; lens communication
+19:03:37 step 5 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo, read-only)
+19:03:37 step 5 EXIT 0 FETCH_HEAD 0d87a537f
+19:03:45 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1902 --side ravi --run-kind production --claim
+19:04:05 step 6 EXIT 4 NONE claimable; 7 skipped side noema != ravi; WARN 6x duplicate done_at PDF-PANEL-IMAGE-u4p2-P2-ravi-R1
+19:04:24 step 7 RUN cat 20261216-1858.md; asks.py add --help
+19:04:24 step 7 EXIT 0 previous shape read; help refused kind (no --help)
+19:04:40 step 8 RUN sed -n 1,120p plans/hq/asks.py
+19:04:40 step 8 EXIT 0 add syntax confirmed
+19:06:16 step 9 RUN asks.py add MINT production (starved/caught-up) + add MINT production (duplicate done_at repair)
+19:06:16 step 9 EXIT 0 A-34 A-35
+DECIDE picked none: exit 4, claim nothing, MINIMAL TLDR; mint vs caught-up is agent/main call per Hadi 19:00 rule

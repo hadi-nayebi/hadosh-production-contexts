@@ -148,7 +148,7 @@ claimed_at: '2026-12-16T23:34:15+00:00'
 maker_run: ''
 held_since: '2026-12-16T23:41:24+00:00'
 held_minutes: 0
-done_at: ''
+done_at: '2026-12-17T00:01:51+00:00'
 own_minutes: ''
 attempts: 0
 side: ravi
@@ -198,7 +198,6 @@ history:
 - '2026-12-16T23:41:24+00:00 CLAIMED->BLOCKED step5 seal refused: hq_note deliverable path PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.files/submit.md lacks plans/job_instances prefix (type fm, repeat of P1 Context-1828);
   plate/image/mask/provenance/submit all landed at target_files paths, 5/5 deliverable checks exit 0 (comp 0.735, seam 0.378, inset 0.486, halo 0.0303), seal is the only refusal'
 - '2026-12-17T00:01:51+00:00 BLOCKED->SUBMITTED resealed by sprint 1857: A-17 hq_note path fixed, submit.md landed, 5/5 checks exit 0 at block'
-done_at: '2026-12-17T00:01:51+00:00'
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.files/submit.md
 kill_at: '2026-12-16T23:54:15+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md

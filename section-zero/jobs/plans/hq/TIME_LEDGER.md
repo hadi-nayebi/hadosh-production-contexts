@@ -1393,3 +1393,43 @@ Wall clock 600.0 min · main active 235.7 min · 293 turns.
 Spiral 20.1 min; top: TLDR / manifesto / notes / voice 7.6 min, Audio gate / ear checks / live audio 4.4 min, Job-type catalog / deep review (plan-first critical path) 4.3 min.
 Biggest sinks: CATALOG · delivery: sz-tldr-5min 60.3 min; FILM · Audio gate / ear checks / live audio 36.3 min; FILM · Unit PDFs (Unit 6/7 panels, arrows) 22.1 min.
 Worker minutes (parallel, not main time): none.
+
+### Last hour (manifesto 2026-12-16 19:08) — 2026-12-16 18:08 – 19:08 EST
+
+Wall clock 60.0 min · main active 31.4 min · 36 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 9.5 | 15.9 | 30.4 |
+| FILM | 7.9 | 13.1 | 25.1 |
+| SYSTEM | 0.0 | 0.0 | 0.0 |
+| SUPERVISE | 6.0 | 9.9 | 19.0 |
+| COMMS-PLUMBING | 0.0 | 0.0 | 0.0 |
+| REPORTING | 6.1 | 10.1 | 19.4 |
+| SIDE-QUEST | 0.2 | 0.4 | 0.8 |
+| SPIRAL | 1.6 | 2.7 | 5.2 |
+| IDLE | 28.6 | 47.8 | — |
+
+Spiral 1.6 min; top: Unit PDFs (Unit 6/7 panels, arrows) 1.6 min.
+Biggest sinks: CATALOG · delivery: sz-tldr-5min 7.0 min; FILM · Unit PDFs (Unit 6/7 panels, arrows) 5.2 min; SUPERVISE · Noema queue / rows / lanes 3.8 min.
+Worker minutes (parallel, not main time): none.
+
+### Day (manifesto 2026-12-16 19:08) — 2026-12-16 08:00 – 19:08 EST
+
+Wall clock 668.0 min · main active 269.8 min · 332 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 77.2 | 11.6 | 28.6 |
+| FILM | 70.0 | 10.5 | 25.9 |
+| SYSTEM | 1.8 | 0.3 | 0.7 |
+| SUPERVISE | 20.0 | 3.0 | 7.4 |
+| COMMS-PLUMBING | 8.7 | 1.3 | 3.2 |
+| REPORTING | 56.5 | 8.5 | 20.9 |
+| SIDE-QUEST | 12.8 | 1.9 | 4.7 |
+| SPIRAL | 23.0 | 3.4 | 8.5 |
+| IDLE | 398.2 | 59.6 | — |
+
+Spiral 23.0 min; top: TLDR / manifesto / notes / voice 7.6 min, Job-type catalog / deep review (plan-first critical path) 5.5 min, Audio gate / ear checks / live audio 4.4 min.
+Biggest sinks: CATALOG · delivery: sz-tldr-5min 68.7 min; FILM · Audio gate / ear checks / live audio 38.8 min; FILM · Unit PDFs (Unit 6/7 panels, arrows) 27.3 min.
+Worker minutes (parallel, not main time): none.

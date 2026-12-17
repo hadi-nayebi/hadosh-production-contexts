@@ -1,0 +1,26 @@
+session_id: prod-worker-20261216-1908-b7
+19:07:38 step 1 RUN cd ~/workspace/section-zero/polish && pwd && ls plans/job_types/ops/OPS-LANE-TLDR.md && date
+19:07:38 step 1 EXIT 0 polish dir, OPS-LANE-TLDR present, 19:07 EST
+19:07:45 step 2 RUN read plans/job_types/ops/OPS-LANE-TLDR.md (v11)
+19:07:45 step 2 EXIT 0 type read
+19:07:45 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+19:07:46 step 3 EXIT 0 fresh head a47ed8659 PDF-PANEL-IMAGE-u4p2-P1-noema-R1 panel image + Forward 1857 TLDR
+19:08:12 step 4 RUN ls -t plans/hq/lane_tldr/Production/ | head -20
+19:08:12 step 4 EXIT 0 previous 1902 TLDR+resp present
+19:08:20 step 5 RUN cat plans/hq/lane_tldr/Production/20261216-1902.md and -resp.md
+19:08:20 step 5 EXIT 0 previous wake answered, picked none exit 4, A-34/A-35 open asks carried
+19:08:30 step 6 RUN mkdir -p plans/hq/lane_tldr/Production ~/workspace/scratch; stamp 20261216-1908
+19:08:30 step 6 EXIT 0 stamp fixed 1908
+DECIDE previous response present, so claim allowed under OPS-LANE-TLDR v11
+19:09:02 step 7 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+19:09:03 step 7 EXIT 0 asks seen
+19:09:24 step 8 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+19:09:24 step 8 EXIT 0 asks open listed
+19:09:36 step 9 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+19:09:36 step 9 EXIT 0 lens next
+19:09:47 step 10 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1908 --side ravi --run-kind production --claim
+19:10:24 step 10 EXIT 4 lane_wake claim output in scratch/prod1908_lane_wake.txt
+19:11:10 step 11 RUN write plans/hq/lane_tldr/Production/20261216-1908.md MINIMAL picked-none TLDR
+19:11:10 step 11 EXIT 0 TLDR written
+19:12:03 step 12 RUN python3 plans/context/jobcommit.py TLDR-P1908 "Production 1908 picked none exit4" --files plans/hq/lane_tldr/Production/20261216-1908.md plans/hq/lane_tldr/Production/20261216-1908.session.log plans/hq/asks.jsonl --author ravi
+19:12:04 step 12 EXIT 0 jobcommit TLDR-P1908

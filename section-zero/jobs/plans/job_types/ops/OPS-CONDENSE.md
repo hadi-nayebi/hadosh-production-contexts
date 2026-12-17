@@ -3,7 +3,7 @@ type_id: OPS-CONDENSE
 title: "Condense finished work into lessons, standards and type fixes"
 group: ops
 subgroup: condense
-version: 7
+version: 8
 status: draft-for-review
 kind: atomic
 children: []
@@ -11,7 +11,7 @@ owner: lane
 default_lane: condenser
 side_chats: ["condenser"]
 filter_tags: ["ops", "condense", "lessons"]
-ready_when: "instances reached DONE exactly (never LANDED or CONDENSED) after the pinned watermark <prior OPS-CONDENSE instance>@<full sha256 of that instance file> resolving in plans/job_instances with a parseable non-future done_at, or a Hadi ruling row landed in the pinned structured rulings source that no standard carries yet; catalog non-empty and every DONE type_id in it"
+ready_when: "instances reached DONE exactly (never LANDED or CONDENSED) after the pinned watermark: either <prior OPS-CONDENSE instance>@<full sha256 of that instance file> resolving in plans/job_instances with a parseable non-future done_at, or genesis@<full sha256 of catalog bytes> while no DONE/CONDENSED OPS-CONDENSE exists yet (first condense; genesis reuse after a prior condense refuses, n-2293), or a Hadi ruling row landed in the pinned structured rulings source that no standard carries yet; catalog non-empty and every DONE type_id in it"
 pick_when: "lifecycle CLAIMABLE, sources present at sha, not FROZEN, no other claim on the same scope"
 do_not_pick_when: "nothing finished since the watermark and no new ruling; the lesson would restate an existing one (add the Applied-by row instead)"
 inputs: ["DONE instance ids since the watermark, pinned at mint, in plans/job_instances/ (total join: only .md instance files with instance_id, no subdirectories)", "structured rulings source @path+sha pinned at mint (one 'ruling: <id> <text>' row per non-empty line, non-empty)", "lessons board @path, standards file @path and catalog plans/job_types/ASSIGNMENT.md, resolved at mint; board and standards in target_files"]
@@ -24,7 +24,7 @@ review_method: "ops_checks condense binds the watermark full sha to the prior OP
 film_or_system: system
 skills_to_load: []
 standards_groups: ["structure"]
-instance_fill: ["source=[watermark=<last_condense_id>@<full sha256 of that instance file>, DONE instance ids @sha, structured rulings source @path+sha]", "target_files=[plans/job_instances/<instance_id>.md, plans/hq/plan/<instance_id>-condense.md, <lessons_board>, <standards_file>, plans/hq/<own_inbox>/<instance_id>-submit.md, plans/job_instances/<each pre-named minted type-fix/gate-build instance>.md] plus conditional_targets=[plans/job_instances/<instance_id>-fix-*.md, plans/job_instances/<instance_id>-gate-*.md] declared at mint so a fix minted during work enters the frozen set by pattern (or pre-name each fix id in the objective); the submit note is the seal/BLOCKED note, no other note file is written", "target_paths=[] and may_create_paths=[] (record and board are markdown; standards edits stay inside the named standards file)", "resolve={watermark, done_instance_ids, lessons_board, standards_file, rulings_source, own_inbox}"]
+instance_fill: ["source=[watermark=<last_condense_id>@<full sha256 of that instance file> or genesis@<full sha256 of catalog bytes> for the first condense, DONE instance ids @sha, structured rulings source @path+sha]", "target_files=[plans/job_instances/<instance_id>.md, plans/hq/plan/<instance_id>-condense.md, <lessons_board>, <standards_file>, plans/hq/<own_inbox>/<instance_id>-submit.md, plans/job_instances/<each pre-named minted type-fix/gate-build instance>.md] plus conditional_targets=[plans/job_instances/<instance_id>-fix-*.md, plans/job_instances/<instance_id>-gate-*.md] declared at mint so a fix minted during work enters the frozen set by pattern (or pre-name each fix id in the objective); the submit note is the seal/BLOCKED note, no other note file is written", "target_paths=[] and may_create_paths=[] (record and board are markdown; standards edits stay inside the named standards file)", "resolve={watermark, done_instance_ids, lessons_board, standards_file, rulings_source, own_inbox}"]
 info_flow: "ops"
 compartment: none
 deliverables: [{"kind": "file", "path": "plans/hq/plan/<instance_id>-condense.md", "check": "python3 plans/core/jobs/ops_checks.py condense plans/hq/plan/<instance_id>-condense.md --instances-dir plans/job_instances --done-ids <done_instance_ids> --lessons-board <lessons_board> --standards <standards_file> --catalog plans/job_types/ASSIGNMENT.md --rulings <rulings_source> --instance <instance_id> --instance-file plans/job_instances/<instance_id>.md --watermark <watermark>"}, {"kind": "hq_note", "path": "plans/hq/<own_inbox>/<instance_id>-submit.md", "check": "python3 plans/core/jobs/ops_checks.py note plans/hq/<own_inbox>/<instance_id>-submit.md --instance <instance_id> --in-dir plans/hq/<own_inbox> --key-lines-only yes --note-name <instance_id>-submit.md --exact-keys instance,watermark,lessons,rulings,fixes --differs-from plans/hq/plan/<instance_id>-condense.md --condense-record plans/hq/plan/<instance_id>-condense.md --instance-file plans/job_instances/<instance_id>.md --contains instance=<instance_id>"}]

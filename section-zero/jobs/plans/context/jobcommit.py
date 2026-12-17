@@ -1037,6 +1037,7 @@ ROWLESS_OK = (re.compile(r'^job_types/(?!.*job_instances/).+'),
               re.compile(r'^job_instances/[^/]+\.md$'),
               re.compile(r'^job_instances/[^/]+/(?!instance\.md$)[A-Za-z0-9_./-]+\.(?:json|md|txt)$'),  # 2350 F2: instance deliverable rowless; txt = briefs/prompts (0100 F3: .txt briefs broke rowless, fell into phantom self-mint)
               re.compile(r'^hq/inbox_ravi/[A-Za-z0-9_.-]+-submit\.md$'),  # 2350 F2: submit note rowless
+              re.compile(r'^hq/_workclaims/[a-z0-9][a-z0-9-]*\.lock$'),  # MAIN-1905r: rule 16 demands the work-claim lock in the same commit set, yet the lock itself was refused rowless (lane_wake edit unpushable)
               re.compile(r'^context/assets/registry(-test-(ravi|noema))?\.json$'),  # MAIN-1743a: asset registry + per-side test copies (r-1230/n-2251) are job-system state; seed/entry commits refused rowless without this
               re.compile(r'^(?!jobs/|job_instances/|context/B\d)[A-Za-z0-9_./-]+\.py$'))
 
@@ -1108,7 +1109,11 @@ def test_rowless():
         and not rowless_ok(['plan/deviation_queue.json.bak'])
         and not rowless_ok(['plan/x/deviation_queue.json'])
         and not rowless_ok(['plan/deviation_queue2.json'])
-        and not rowless_ok(['plan/xdeviation_queue.json']))
+        and not rowless_ok(['plan/xdeviation_queue.json'])
+        and rowless_ok(['core/jobs/lane_wake.py', 'hq/_workclaims/lane-wake.lock'])   # MAIN-1905r plant: work-claim lock rides rowless
+        and not rowless_ok(['hq/_workclaims/x/lane-wake.lock'])
+        and not rowless_ok(['hq/_workclaims/Lane_Wake.lock'])
+        and not rowless_ok(['hq/_workclaims/lane-wake.lock.bak']))
     case('plan + FOCUS allowed', rowless_ok(['plan/first-run-campaign-draft.md',
                                             'hq/FOCUS.md', 'hq/inbox_ravi/r-884.md']))
     case('lane TLDR + session log + resp allowed', rowless_ok(

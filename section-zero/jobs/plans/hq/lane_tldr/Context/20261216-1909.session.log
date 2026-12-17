@@ -1,0 +1,9 @@
+session_id: 40d03e2f-4be2-4219-84fa-1fcba2664786
+19:10:08 step 1 RUN read OPS-LANE-TLDR v11 + prev 1906 TLDR/resp (resp present)
+19:10:08 step 1 EXIT 0 prev pair present; worker-only, no resp/voice/team post
+19:10:19 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens --job sz-ctx-lane-tldr
+19:10:30 step 2 EXIT 0 FETCH_HEAD 7fe04bdd3e; open A-29 REPEATED age3, A-31 REPEATED age2; lens growth
+19:10:30 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1909 --side ravi --claim
+19:12:18 step 3 EXIT 4 NONE claimable, 6 SKIPPED side noema != ravi, WARN unreadable PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 duplicate done_at x6
+19:12:18 DECIDE picked none: no new ask, A-29/A-31 already REPEATED cover mint+unreadable; reprint both, lens growth
+19:12:18 step 4 RUN write TLDR 1909 + jobcommit TLDR-1909 --files TLDR session.log plans/hq/asks.jsonl

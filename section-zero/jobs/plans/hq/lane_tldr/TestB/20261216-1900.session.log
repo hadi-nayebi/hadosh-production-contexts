@@ -1,0 +1,23 @@
+session_id: sz-testb-20261216-1900-worker-a1
+19:01:19 step 1 RUN ls previous + read OPS-LANE-TLDR v11
+19:01:19 step 1 EXIT 0 previous 1852 no resp yet (one wake), type v11 read
+19:01:19 step 2 RUN git fetch + asks seen/open/lens
+19:01:38 step 2 EXIT 0 fetch ok; open A-19 repeated, A-28; lens allocation
+19:01:38 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1900 --side ravi --claim
+19:02:26 step 3 EXIT 0 CLAIMED ASSET-ADOPT-U6T-ravi-R5 kill 19:12 EST; WARN unreadable P2 dup done_at x7
+19:02:26 step 4 RUN read history 6 files + instance fm + type fm
+19:02:48 step 4 EXIT 0 history 6 read; exact keys, measured {pages,bytes} only, no nested extras
+19:02:48 step 5 RUN verify shas evidence registry pdfinfo
+19:03:36 step 5 EXIT 0 sha pdf=bfd980f5 evidence=73dd316f names asset verbatim; pages15 bytes8616944; no dup entry
+19:03:36 step 6 RUN append registry entry + write submit note
+19:03:52 step 6 EXIT 0 entry appended entries=6 submit note written
+19:03:52 step 7 RUN deliverable checks via jobs.py seal --help grep prior
+19:04:20 step 7 EXIT 2 note PASS; seal needs --output (usage error, no state change)
+19:04:20 step 8 RUN jobs.py seal ASSET-ADOPT-U6T-ravi-R5 --output plans/context/assets/registry-test-ravi.json
+19:06:09 step 8 EXIT 0 seal SUBMITTED own 2.2min done 19:04
+19:06:09 step 9 RUN asks.py add x2 (P2 unreadable, mint-ahead empty)
+19:06:37 step 9 EXIT 0 asks A-32 A-33 added
+19:06:37 step 10 RUN write TLDR 20261216-1900.md
+19:06:37 step 10 EXIT 0 TLDR written
+19:06:50 step 11 RUN jobcommit TLDR-B1900
+19:06:52 step 11 EXIT 0 jobcommit queued TLDR-B1900

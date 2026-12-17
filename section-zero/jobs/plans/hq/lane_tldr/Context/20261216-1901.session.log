@@ -1,0 +1,8 @@
+session_id: 6bb27cc1-302b-4110-abf9-3a87b030495b
+19:01:39 step 1 RUN git fetch muse/sz-jobs + asks seen/open/lens --job sz-ctx-lane-tldr + prev TLDR/resp check
+19:02:05 step 1 EXIT 0 fetch FETCH_HEAD 8d3fcc857; asks open A-29 A-30 age1; lens truth; prev 1855 resp present
+19:02:05 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1901 --side ravi --claim
+19:02:59 step 2 EXIT 4 NONE claimable, 7 SKIPPED side noema != ravi, WARN unreadable PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 duplicate done_at x6
+19:02:59 step 3 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind WORKER --resp truth --what fix P2-ravi unreadable
+19:03:31 step 3 EXIT 0 ask A-31 WORKER registered for P2-ravi duplicate done_at
+19:03:31 step 4 RUN write TLDR 1901 + jobcommit TLDR-1901

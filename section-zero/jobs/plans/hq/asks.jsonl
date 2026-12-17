@@ -146,3 +146,39 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T00:01:44Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T00:01:45Z"}
 {"ev": "close", "id": "A-5", "evidence": "ASSET-ADOPT-U6T-ravi-R5", "ts": "2026-12-17T00:02:08Z"}
+{"ev": "add", "id": "A-31", "job": "sz-ctx-lane-tldr", "kind": "WORKER", "resp": "truth", "what": "Fix unreadable instance PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 duplicate done_at front-matter keys so picker can parse it", "evidence": "lane_wake WARN unreadable instance plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.md duplicate front-matter keys ['done_at'] repeated 6x at 1901", "ts": "2026-12-17T00:02:59Z"}
+{"ev": "close", "id": "A-27", "evidence": "MAIN-1858x", "ts": "2026-12-17T00:03:10Z"}
+{"ev": "close", "id": "A-19", "evidence": "MAIN-1842p", "ts": "2026-12-17T00:03:10Z"}
+{"ev": "close", "id": "A-26", "evidence": "MAIN-1842m", "ts": "2026-12-17T00:03:10Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T00:03:27Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T00:03:28Z"}
+{"ev": "close", "id": "A-28", "evidence": "PDF-PANEL-IMAGE-u4p2-P1-ravi-R1 repaired sprint1857", "ts": "2026-12-17T00:04:09Z"}
+{"ev": "close", "id": "A-30", "evidence": "PDF-PANEL-IMAGE-u4p2-P1-ravi-R1 repaired sprint1857", "ts": "2026-12-17T00:04:09Z"}
+{"ev": "close", "id": "A-24", "evidence": "MAIN-1902j", "ts": "2026-12-17T00:04:11Z"}
+{"ev": "close", "id": "A-18", "evidence": "MAIN-1905r", "ts": "2026-12-17T00:05:35Z"}
+{"ev": "add", "id": "A-32", "job": "sz-testb-lane-tldr", "kind": "WORKER", "resp": "truth", "what": "Repair unreadable PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 (duplicate done_at) so picker/stars can read it", "evidence": "TestB 1900 lane_wake WARN unreadable x7 duplicate front-matter keys done_at", "ts": "2026-12-17T00:06:09Z"}
+{"ev": "add", "id": "A-33", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Enqueue ASSET-ADOPT mint fills ahead (mint-on-claim depth short ravi2/noema1, no usable fill)", "evidence": "TestB 1900 MINT-ON-CLAIM ASSET-ADOPT depth short, mint_queue.json no usable fill for noema/ravi", "ts": "2026-12-17T00:06:09Z"}
+{"ev": "add", "id": "A-34", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "mint graduated production instances claimable by ravi side into shared pool, or confirm production is caught up/held (Hadi 19:00) and move idle capacity to graduation; Production 1902 starved", "evidence": "lane_wake exit 4 NONE claimable; 7 candidates skipped side noema != ravi (ASSET-ADOPT-U6T-noema-R5, PDF-PANEL-IMAGE u4p2 P1-P4 noema R1, u5p6 P3/u5p7 P4 noema R2); review-instead list is test/non-production", "ts": "2026-12-17T00:06:15Z"}
+{"ev": "add", "id": "A-35", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "repair or remint unreadable instance PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 so lane_wake can parse it", "evidence": "Production 1902 lane_wake warned 6x unreadable instance plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.md duplicate front-matter keys ['done_at']", "ts": "2026-12-17T00:06:16Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-17T00:06:21Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "growth", "ts": "2026-12-17T00:06:21Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T00:06:42Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T00:06:42Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T00:08:15Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T00:08:16Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T00:09:02Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T00:09:03Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T00:09:03Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T00:09:36Z"}
+{"ev": "add", "id": "A-36", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Reconcile local claim ledger with instance files: PDF-FRESH-CHECK-U9-ravi-R3 and U12-ravi-R4 are CLAIMABLE unclaimed in file but picker refused as claimed 47m/42m ago", "evidence": "TestB 1907 lane_wake exit4 CLAIM REFUSED x2; instance fm lifecycle CLAIMABLE claimed_by empty both", "ts": "2026-12-17T00:10:05Z"}
+{"ev": "add", "id": "A-37", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused)", "evidence": "TestB 1907 lane_wake exit4 NONE claimable", "ts": "2026-12-17T00:10:06Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T00:10:11Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "growth", "ts": "2026-12-17T00:10:12Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T00:10:22Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T00:10:23Z"}
+{"ev": "add", "id": "A-38", "job": "sz-manifesto-hourly", "kind": "MINT", "resp": "growth", "what": "mint PDF-LEGIBILITY v16 calibration pair both sides (approved U1-U5 anchors) - type 1/5 with zero open instances", "evidence": "recount 19:08 EST FETCH_HEAD f50276fe4: LEGIBILITY 6 HELD v11-v13, 0 CLAIMABLE/CLAIMED/SUBMITTED", "ts": "2026-12-17T00:12:46Z"}
+{"ev": "add", "id": "A-39", "job": "sz-manifesto-hourly", "kind": "NOEMA", "resp": "communication", "what": "Noema one-round second opinion on ASSET-PLAN graduation explainer before Hadi sees it", "evidence": "hidden_files/explainers/grad-ASSET-PLAN.png+mp3 built 19:10 EST, score 85", "ts": "2026-12-17T00:12:46Z"}
+{"ev": "add", "id": "A-40", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "truth", "what": "regen PIPELINE.md via pipeline.py (stale since 18:44, 487 vs fresh 491 instances)", "evidence": "pipeline.py --check exit 1, recount 19:08 EST", "ts": "2026-12-17T00:12:46Z"}
+{"ev": "add", "id": "A-41", "job": "sz-manifesto-hourly", "kind": "LANE", "resp": "allocation", "what": "noema lanes claim 5 PDF-PANEL-IMAGE calibration instances claimable since 18:34 (ravi 6/6 submitted, divergence unjudgeable)", "evidence": "recount 19:08 EST: noema PANEL claimable 5, submitted 1", "ts": "2026-12-17T00:12:46Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T00:12:50Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T00:12:50Z"}

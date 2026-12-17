@@ -1,0 +1,15 @@
+session_id: sz-testb-20261216-1907-worker-b1
+19:08:15 step 1 RUN read OPS-LANE-TLDR v11 + previous TLDR 1900 (no resp yet, one wake) + git fetch muse/sz-jobs
+19:08:15 step 1 EXIT 0 type v11; prev 1900 unanswered one wake only; fetch head add9aca01
+19:08:15 step 2 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+19:08:27 step 2 EXIT 0 open A-32 A-33 age1; lens truth
+19:08:27 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1907 --side ravi --claim
+19:09:17 step 3 EXIT 4 NONE claimable; 8 noema skipped, 2 ravi CLAIM REFUSED stale ledger 47m/42m; WARN unreadable P2 dup done_at x5
+19:09:17 step 4 RUN grep lifecycle/claimed_by PDF-FRESH-CHECK-U9-ravi-R3 + U12-ravi-R4 instances
+19:10:05 step 4 EXIT 0 both ravi instances lifecycle CLAIMABLE claimed_by empty in file; picker ledger divergence proven
+19:10:05 step 5 RUN asks.py add LANE claim-ledger + MINT picked-none
+19:10:32 step 5 EXIT 0 asks A-36 LANE A-37 MINT added
+19:10:32 step 6 RUN write TLDR 20261216-1907.md
+19:10:32 step 6 EXIT 0 TLDR written MINIMAL picked none
+19:10:32 step 7 RUN jobcommit TLDR-B1907
+19:10:45 step 7 EXIT 0 jobcommit queued TLDR-B1907

@@ -438,6 +438,15 @@ def reconcile(rem, queued, get_blob, in_scope=lambda rel: True, deletes=frozense
             conflict(rel, 'HQ id-union failed (unparseable side or tail shape) -> skipped', base=b, local=ls, remote=rs)
             res['conflicts'] += 1; res['skip'].add(rel); res['why'][rel] = 'HQ id-union failed'
             continue
+        if rel in SHARED_JSONL:                                  # MAIN-1858x: append ledger, line-union both sides
+            ju = jsonl_union(theirs, local)
+            if ju is not None:
+                if ju != local: open(p, 'wb').write(ju)
+                base[rp] = rs; res['merged'] += 1
+                if ju != theirs: res['push'].add(rel)
+                continue
+            conflict(rel, 'jsonl union refused (unparseable line)', base=b, local=ls, remote=rs)
+            res['conflicts'] += 1; res['skip'].add(rel); res['why'][rel] = 'jsonl union refused'; continue
         bd = get_blob(b) if b else None
         if _INST_RX.match(rel):                                 # job instance: lifecycle-aware, never union
             r = instance_resolve(local, bd, theirs)
@@ -475,6 +484,18 @@ def reconcile(rem, queued, get_blob, in_scope=lambda rel: True, deletes=frozense
     save_base(base); res['base'] = base
     return res
 
+
+SHARED_JSONL = {'hq/gap_stamps.jsonl'}   # keep equal to pusher.SHARED_JSONL
+
+def jsonl_union(remote, local):
+    """MAIN-1858x: remote lines in order, then local-only lines; every line must parse as JSON, else None."""
+    rl = [l for l in remote.decode('utf-8', 'replace').splitlines() if l.strip()]
+    ll = [l for l in local.decode('utf-8', 'replace').splitlines() if l.strip()]
+    try:
+        for l in rl + ll: json.loads(l)
+    except Exception: return None
+    seen = set(rl); out = rl + [l for l in ll if l not in seen]
+    return ('\n'.join(out) + '\n').encode()
 
 def hq_union(remote, local):
     """CONFLICT-ALERT-0400: hq/HQ.json is an append-only message list. Result = the remote bytes untouched

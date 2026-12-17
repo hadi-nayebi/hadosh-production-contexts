@@ -6,6 +6,7 @@ limit is never hit). Nobody else commits to this branch: jobcommit.py only enque
   pusher.py --loop [60]   cycle forever every N seconds (run under the supervisor)
   pusher.py --loop adaptive   ADAPT-1905: interval from the rate budget (60-300 s, idle 180 s, pause <300)
   pusher.py --selftest-adaptive   planted test of the interval rule (no GitHub)
+  pusher.py --selftest-moved-merge   planted A-27 replay: moved-head merge never unions instances, refuses unparseable front matter (no GitHub)
   pusher.py --status      queue depth, budget, last cycle
   pusher.py --selftest-queue-drop   planted MAIN-0342a/b replay: conflict hold, logged drop, CONFLICT_ALERT (no GitHub)
   pusher.py --selftest-verify   planted LANDED-VERIFY-1410: payload-cap stall replay + post-push tree verify -> ALARMS.jsonl (no GitHub)
@@ -65,6 +66,11 @@ MAX_COMMITS = 8                 # FIX-2220: was 40; a 19-commit chain took ~40 s
                                 # 0 landed (22:27). 8 builds in ~16 s; failure waste is capped.
 FOLDERS = ['jobs/ctx/', 'context/', 'playbooks/', 'knowledge/', 'hq/', 'plan/', 'condensed/', 'stage_inbox/']  # STAGE-INBOX: records sweep up
 EXT = {'.md', '.json', '.csv', '.py', '.txt', '.yaml', '.yml'}
+# MAIN-1858x: append-only JSONL ledgers both leads write. '.jsonl' was outside EXT, so
+# hq/gap_stamps.jsonl (Noema watchdog stamps) never reached this tree and
+# hourly_rates printed side quests UNINSTRUMENTED. Named list, not the extension:
+# local-only *.jsonl logs must not sweep. branchsync line-unions these on conflict.
+SHARED_JSONL = {'hq/gap_stamps.jsonl'}
 NY = ZoneInfo('America/New_York')
 SWEEP_NAME = ('Muse (Ravi)', 'ravi@muse.section-zero')
 
@@ -379,6 +385,7 @@ def in_scope(rel):
     if base.startswith('.') or '__pycache__' in rel or 'bak-corrupt' in rel or base.endswith(('.lock', '.claim', '.files', '.fmtmp', '.tmp')):
         return False
     if rel.startswith('context/gitq/'): return False
+    if rel in SHARED_JSONL: return True   # 1858x: shared append ledgers sync (gap stamps read UNINSTRUMENTED locally)
     return os.path.splitext(base)[1].lower() in EXT
 
 
@@ -515,12 +522,92 @@ def merge_moved(api, old_head, new_head, groups, rem):
                 open(p, 'w', encoding='utf-8').write(out)
                 log_line(f'MERGED {rel}: moved-head row merged field-wise (theirs {fmval(rt, "owner")}/{fmval(rt, "status")})')
             continue
-        base = cache_get(api, rem.get(rp)) or b''
-        with tempfile.TemporaryDirectory() as d:
-            for n, v in (('l', local), ('b', base), ('r', theirs)): open(os.path.join(d, n), 'wb').write(v)
-            out = subprocess.run(['git', 'merge-file', '-p', '--union'] + [os.path.join(d, n) for n in 'lbr'], capture_output=True).stdout
-        open(p, 'wb').write(out)
+        base = cache_get(api, rem.get(rp))
+        out, why = moved_merge(rel, local, base, theirs)
+        if out is None:
+            log_line(f'MOVED-MERGE-SKIP {rel}: {why} (local kept untouched)'); continue
+        if out != local: open(p, 'wb').write(out)
     return new_tree, rem_new
+
+
+def _fm_parse_ok(data):
+    """A-27 (2026-12-16 18:58): parse-check before write. True when the file has no
+    front matter, or its front matter loads with yaml.safe_load and carries at most
+    one lifecycle line. The 23:50:56Z union merge of PDF-PANEL-IMAGE-u4p2-P1-ravi-R1
+    wrote two lifecycle lines + a broken history list and nothing checked it."""
+    m = re.match(rb'^---\n(.*?)\n---\n', data, re.S)
+    if not m: return not data.startswith(b'---\n')
+    if len(re.findall(rb'^lifecycle:', m.group(1), re.M)) > 1: return False
+    try:
+        import yaml; yaml.safe_load(m.group(1).decode('utf-8', 'replace')); return True
+    except Exception: return False
+
+
+def moved_merge(rel, local, base, theirs):
+    """Pure (selftested). Merge one path the other lead also moved. Job instances go
+    through branchsync.instance_resolve (lifecycle-aware, NEVER union) - the moved-head
+    path used to --union them, bypassing that rule. Other files keep the 3-way union,
+    but any result whose front matter no longer parses is refused (None, why)."""
+    import branchsync
+    if branchsync._INST_RX.match(rel):
+        r = branchsync.instance_resolve(local, base, theirs)
+        if r is None: return None, 'instance conflict, same stage or corrupt side (no union)'
+        return r[1], 'instance ' + r[0]
+    with tempfile.TemporaryDirectory() as d:
+        for n, v in (('l', local), ('b', base or b''), ('r', theirs)): open(os.path.join(d, n), 'wb').write(v)
+        out = subprocess.run(['git', 'merge-file', '-p', '--union'] + [os.path.join(d, n) for n in 'lbr'], capture_output=True).stdout
+    if rel.endswith('.md') and not _fm_parse_ok(out): return None, 'union result front matter unparseable'
+    return out, 'union'
+
+
+def selftest_shared_jsonl():
+    """Planted 1858x: gap stamps in scope, other jsonl not; both-sides append unions."""
+    import branchsync
+    why = []
+    if not in_scope('hq/gap_stamps.jsonl'): why.append('gap_stamps out of scope')
+    if in_scope('hq/other_local.jsonl'): why.append('arbitrary jsonl swept')
+    base = b'{"ts":"a"}\n'; loc = base + b'{"ts":"L"}\n'; rem = base + b'{"ts":"R"}\n'
+    out = branchsync.jsonl_union(rem, loc)
+    if out is None or b'"L"' not in out or b'"R"' not in out or out.count(b'"a"') != 1: why.append(f'union wrong {out!r}')
+    if branchsync.jsonl_union(rem, b'{broken\n') is not None: why.append('broken local line accepted')
+    ok = not why
+    print('pusher shared-jsonl selftest', 'PASS 4/4' if ok else 'FAIL ' + '; '.join(why)); return 0 if ok else 1
+
+def selftest_moved_merge():
+    """Planted A-27 replay: local SUBMITTED vs remote KILLED (moved head) on an instance."""
+    def inst(lc, hist):
+        return ('---\ninstance_id: X-ravi-R1\nlifecycle: ' + lc + '\nhistory:\n' + ''.join('- ' + h + '\n' for h in hist) + '---\n# body\n').encode()
+    h0 = ['t0 PLANNED->PENDING', 't1 CLAIMABLE->CLAIMED by Context-1828']
+    base = inst('CLAIMED', h0)
+    loc = inst('SUBMITTED', h0 + ['t2 RUNNING->SUBMITTED sealed'])
+    rem = inst('KILLED', h0 + ['t3 CLAIMED->KILLED passed kill_at'])
+    why = []
+    out, w = moved_merge('job_instances/X-ravi-R1.md', loc, base, rem)
+    if out != loc: why.append(f'1 sealed local must win over remote KILLED, got {w}')
+    if out is not None and not _fm_parse_ok(out): why.append('1b result unparseable')
+    # 2. remote further along (DONE) wins
+    out, w = moved_merge('job_instances/X-ravi-R1.md', loc, base, inst('DONE', h0 + ['t4 SUBMITTED->DONE']))
+    if out is None or b'lifecycle: DONE' not in out: why.append(f'2 remote DONE must win, got {w}')
+    # 3. corrupt local (what the old --union produced) -> skip, never written
+    bad = b'---\ninstance_id: X\nlifecycle: SUBMITTED\nlifecycle: KILLED\n---\n'
+    out, w = moved_merge('job_instances/X-ravi-R1.md', bad, base, rem)
+    if out is not None: why.append('3 corrupt local must be skipped')
+    # 4. the OLD behaviour really corrupts (proves the plant bites): raw --union of 1
+    with tempfile.TemporaryDirectory() as d:
+        for n, v in (('l', loc), ('b', base), ('r', rem)): open(os.path.join(d, n), 'wb').write(v)
+        raw = subprocess.run(['git', 'merge-file', '-p', '--union'] + [os.path.join(d, n) for n in 'lbr'], capture_output=True).stdout
+    if _fm_parse_ok(raw): why.append('4 plant does not bite: raw union stayed parseable')
+    # 5. non-instance .md whose union breaks front matter -> refused
+    fb = b'---\nk: a\nlist:\n- x\n---\nbody\n'
+    fl = b'---\nk: b\nlist:\n- x\n  - y\n---\nbody\n'
+    fr = b'---\nk: c\nlist:\n- x\nlifecycle: A\n---\nbody\n'
+    out, w = moved_merge('plan/NOTE.md', fl, fb, fr)
+    if out is not None and not _fm_parse_ok(out): why.append('5 unparseable union written')
+    # 6. plain append-log .md still unions both sides
+    out, w = moved_merge('plan/LOG.md', b'a\nb\nL\n', b'a\nb\n', b'a\nb\nR\n')
+    if out is None or b'L' not in out or b'R' not in out: why.append(f'6 append log union lost a side ({w})')
+    ok = not why
+    print('pusher moved-merge selftest', 'PASS 6/6' if ok else 'FAIL ' + '; '.join(why)); return 0 if ok else 1
 
 
 def log_line(s):
@@ -1430,6 +1517,8 @@ def main(a):
             if pu and pu > time.time(): wait = max(wait, min(pu - time.time() + 5, 900))
             time.sleep(wait)
     if '--selftest-adaptive' in a: return selftest_adaptive()
+    if '--selftest-moved-merge' in a: return selftest_moved_merge()
+    if '--selftest-shared-jsonl' in a: return selftest_shared_jsonl()
     if '--selftest-noema-pull' in a: return selftest_noema_pull()
     if '--selftest-inbox-create-only' in a: return selftest_inbox_create_only()
     if '--selftest-delete' in a: return selftest_delete()

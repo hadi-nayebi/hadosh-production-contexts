@@ -54,8 +54,10 @@ def standards_gate(fm):
 # D21/D22 (Hadi 2026-12-16 03:13): a graduated type's remaining instances for the video are minted as
 # run_kind: production and picked continuously by a production lane. Test-first fallback (03:59):
 # a test lane picks its best test instance first and only when none is pickable may it take a
-# graduated production instance, so lanes never idle beside waiting production; the Production
-# lane stays production-only and production never outranks test.
+# graduated production instance, so lanes never idle beside waiting production. The Production
+# lane takes production first; when none is pickable (production caught up) it falls back to its
+# side's test rounds, held-type calibration first (MAIN-1905r, Hadi 19:00). Production never outranks test
+# on a test lane.
 # A production instance runs only when its type is graduated in the star ledger AND its pinned
 # type_version IS the graduated version: the version the last star (confirmation) round ran.
 # NOT versions_since_last_star: that list is first-seen-in-git timing and, when a type file
@@ -129,7 +131,7 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
     Test lane: best pickable test instance first; graduated production only as fallback when
     no test instance is pickable (production never outranks test, whatever its priority).
     Production lane: production only. Ineligible production is reported skipped either way."""
-    tests, prods, skipped = [], [], []
+    tests, prods, skipped, spare = [], [], [], []
     if grads is None: grads = graduated_types()
     if holds is None: holds = production_holds.load()   # C173: held types offer no production (test/CAL still offered)
     for c in cands:
@@ -142,10 +144,26 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
             skipped.append((c[2], f"side {side_of(fm)} != {side}")); continue
         why = (run_kind_gate(fm, run_kind, grads)
                or production_holds.why_held(fm.get("type_id"), fm.get("run_kind"), fm.get("instance_id"), holds) or gate(fm))
-        if why: skipped.append((c[2], why)); continue
+        if why:
+            # MAIN-1905r (Hadi 2026-12-16 19:00: "if all production jobs are completed then ... focus on
+            # the other bottleneck: graduate more jobs and allocate more resources over there"): a test
+            # round a Production lane may not take as production is kept as SPARE work, judged by the
+            # test-lane rules (side filter already applied above: never cross-side, never claimed).
+            if (run_kind == "production" and (fm.get("run_kind") or "test") == "test"
+                    and not run_kind_gate(fm, None, grads) and not gate(fm)):
+                spare.append(c)
+            skipped.append((c[2], why)); continue
         (prods if (fm.get("run_kind") or "test") == "production" else tests).append(c)
-    ordered = prods if run_kind == "production" else tests + prods
-    return ordered, skipped
+    if run_kind == "production":
+        if prods: return prods, skipped
+        # Production caught up (coverage complete or held): idle production capacity goes to
+        # graduation. Test rounds of a type under production hold come first (calibration releases
+        # the hold, e.g. PANEL-IMAGE R1/R2), then the rest in their existing priority order.
+        spare.sort(key=lambda c: 0 if (c[4].get("type_id") in holds or "-CAL" in str(c[2])) else 1)
+        ids = {c[2] for c in spare}
+        skipped = [(i, w) for i, w in skipped if i not in ids]
+        return spare, skipped
+    return tests + prods, skipped
 
 def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None):
     ordered, skipped = pick_all(cands, side, gate, run_kind, grads, holds)
@@ -853,7 +871,24 @@ def selftest():
     try:
         style_for(_sf(9), _sr); raise AssertionError
     except FileNotFoundError: ok += 1
-    print(f"lane_wake selftest PASS {ok}/88")
+    # MAIN-1905r planted: Production lane falls back to graduation when production is caught up
+    _H = {"T": {"reason": "calibration"}}
+    ch, sk = pick([C("A-ravi-R4", run_kind="test", type_id="U", type_version=1),
+                   C("B-ravi-R1", run_kind="test", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None,
+                  run_kind="production", grads=G, holds=_H)
+    assert ch and ch[2] == "B-ravi-R1" and sk == [], (ch, sk); ok += 1   # 89 empty production -> picks test, held-type calibration first
+    ch, sk = pick([C("B-ravi-R1", run_kind="test", type_id="T", type_version=10),
+                   C("P-ravi-PROD", run_kind="production", type_id="T", type_version=10)], side="ravi", gate=lambda fm: None,
+                  run_kind="production", grads=G, holds={})
+    assert ch[2] == "P-ravi-PROD" and "test run" in sk[0][1]; ok += 1     # 90 production present -> production picked, test skipped
+    ch, sk = pick([C("B-noema-R1", run_kind="test", type_id="T", type_version=10),
+                   C("D-ravi-R2", run_kind="test", type_id="T", type_version=10, lifecycle="CLAIMED", claimed_by="Context-1")],
+                  side="ravi", gate=lambda fm: None, run_kind="production", grads=G, holds={})
+    assert ch is None and len(sk) == 2; ok += 1                           # 91 fallback never cross-side, never steals a claimed one
+    ch, sk = pick([C("B-ravi-R1", run_kind="test", type_id="T", type_version=10)], side="ravi",
+                  gate=lambda fm: "standards gate: refused", run_kind="production", grads=G, holds={})
+    assert ch is None and sk; ok += 1                                     # 92 fallback still obeys the standards gate
+    print(f"lane_wake selftest PASS {ok}/93")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can

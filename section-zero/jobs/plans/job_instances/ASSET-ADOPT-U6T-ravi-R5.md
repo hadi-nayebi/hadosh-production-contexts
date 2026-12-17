@@ -92,7 +92,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U6T-ravi-R5
 type_version: 6
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSET-ADOPT v6 test round R5 (ravi): adopt pre-existing unit-06 storyboard PDF plans/context/units/unit-06/unit-06-storyboard-v4.pdf (Hadi-scored v4, in git; v5 PDF not in git) into per-side
   test registry plans/context/assets/registry-test-ravi.json as ADOPT-U6-STORYBOARD-V4-PDF; evidence plans/context/units/unit-06/CARRY_CHECK_U5.md names asset_path verbatim with sha256; new input after
@@ -130,8 +130,8 @@ claimed_at: '2026-12-17T00:02:05+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T00:04:20+00:00'
+own_minutes: 2.2
 attempts: 0
 plan_row: ADOPT-U6-STORYBOARD-V4-PDF
 medium: pdf
@@ -154,7 +154,10 @@ history:
 - 2026-12-16T23:58:23+00:00 PLANNED->PENDING minted
 - 2026-12-16T23:59:59+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T00:02:05+00:00 CLAIMABLE->CLAIMED by TestB-1900
+- 2026-12-17T00:04:20+00:00 CLAIMED->RUNNING
+- 2026-12-17T00:04:20+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-ravi.json
 kill_at: '2026-12-17T00:12:05+00:00'
+seal_output: plans/context/assets/registry-test-ravi.json
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry
