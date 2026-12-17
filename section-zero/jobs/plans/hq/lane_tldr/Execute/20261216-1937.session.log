@@ -1,0 +1,9 @@
+session_id: exec-1937-70ab008542af
+RUN cp previous execute tree to execute-20261216-1937 exit 1 ownership warnings, files copied
+RUN python3 sync.py exit 1 GET ref muse/sz-jobs 403 API rate limit exceeded 2026-12-17 00:37:28 UTC
+BLOCKED GitHub rate limit hard stop, no further GitHub calls
+DECIDE picked none, claim nothing, queued TLDR local only
+RUN read OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v12 / lanes.noema.yaml Execute=builder exit 0
+RUN read previous 1934+1928 TLDRs exit 0
+RUN verify five sync-set files present, team_post PLANS relative exit 0
+SKIP lane_wake claim and commit/readback, rate limit hard stop

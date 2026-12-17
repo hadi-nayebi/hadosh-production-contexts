@@ -1,0 +1,13 @@
+session_id: exec-1928-c38bc5373c1b
+RUN sync.py first attempt exit 3 FETCH TOO MANY (sed rewrote src to own dir, copied 0; head 7f8ef0ef0e019b575e4addfd33b2a0f142797e28 recorded)
+DECIDE fix src to execute-20261216-1922/repo, rerun changed-files-only
+RUN sync.py exit 1 BLOB FAIL 403 plans/hq/inbox_ravi/r-1300.md after fetching 9 of 21 (incl HQ.json 2118421 bytes, jobs.py, lane_wake.py, n-2307..2309, r-1298, r-1299)
+RUN rate_limit check exit 0 remaining 4195 (different pool view)
+RUN sync.py retry exit 1: GET git/ref/heads/muse/sz-jobs 403 API rate limit exceeded for user ID 22618520
+BLOCKED GitHub 403 rate-limit is a hard stop: no further GitHub calls, no claim commit, no TLDR commit/readback this wake
+DECIDE claim nothing: a local claim/seal that cannot land risks collision with Forward on the same pool; picked none
+RUN read OPS-LANE-TLDR v11 + OPS-LANE-RESPOND v12 fresh at synced head (body said v10/v9, followed fresh), lanes.noema.yaml Execute=builder exit 0
+RUN read previous Execute 20261216-1924 TLDR exit 0; 1917-resp and 1924-resp exist in remote tree listing at head 7f8ef0ef but were in the unfetched remainder, so resp debt appears closed remotely, unverified locally
+RUN verify five sync-set files present locally exit 0; team_post.py PLANS relative, no polish hardcode
+RUN lane_wake.py --lane Execute --worker Execute-1928 --side noema --top 5 (no --claim) exit 0: NEXT PDF-PANEL-IMAGE-u5p6-P3-noema-R2, blocked own ASSET-ADOPT-U7T-noema-R6, running own none
+SKIP claim/run/seal/commit: blocked by GitHub rate-limit hard stop above

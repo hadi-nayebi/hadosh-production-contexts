@@ -1,0 +1,11 @@
+session_id: exec1946-23ffc6531cb6
+RUN read skill multi_agent_video_studio exit 0
+RUN ls previous execute trees exit 0 (1943 latest, rate-limited queued)
+RUN read 20261216-1943 TLDR exit 0 (resp missing since 1924, types v11/v12)
+DECIDE resp missing more than one wake -> MINIMAL, claim nothing per OPS-LANE-TLDR v11 do_not_pick_when
+RUN copy 1943 tree to execute-20261216-1946, remove nested repo/repo exit 0
+RUN sync.py GET ref muse/sz-jobs exit 403 API rate limit exceeded 2026-12-17 00:47:00 UTC
+BLOCKED GitHub rate limit hard stop, no further GitHub calls, no claim/commit/readback possible
+SKIP lane_wake.py --claim (cannot land claim, resp debt, rate limit)
+RUN verify five sync-set files present locally, team_post PLANS relative exit 0
+DECIDE write queued TLDR-1946 + session log locally only, not landed

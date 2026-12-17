@@ -1,0 +1,10 @@
+session_id: exec1949-0a005b577679
+RUN read skill multi_agent_video_studio exit 0
+RUN read previous 1946/1943 TLDRs exit 0 (six rate-limited wakes, resp missing since queued 1928, types v11/v12)
+DECIDE resp missing more than one wake -> MINIMAL, claim nothing per OPS-LANE-TLDR v11 do_not_pick_when
+RUN copy 1946 tree to execute-20261216-1949, remove nested repo/repo exit 0
+RUN sync.py ref 200 head 853e594a7d208c91d819e554f2e073d093de3e5e fetch 12 exit 0 (budget returned)
+RUN verify types OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v12, lanes Execute=builder, five sync-set files, team_post PLANS relative exit 0
+RUN read remote 1924-resp exit 0 (accept, resp debt is queued 1928-1946 stack only)
+SKIP lane_wake.py --claim (resp debt more than one wake, claim nothing)
+DECIDE land queued 1928+1934+1937+1940+1943+1946+1949 TLDRs+session logs in one commit, read back at remote head

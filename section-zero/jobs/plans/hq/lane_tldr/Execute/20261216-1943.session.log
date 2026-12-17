@@ -1,0 +1,10 @@
+session_id: exec1943-c8b68dc996de
+RUN read skill + ls queueR136/execute-20261216-1940 exit 0
+RUN cat 1940+1937 TLDRs: both queued rate-limit BLOCKED picked none, resp missing 1924 onward exit 0
+DECIDE resp missing more than one wake -> MINIMAL, claim nothing (OPS-LANE-TLDR v11 do_not_pick_when)
+RUN copy 1940 tree to execute-20261216-1943 (hardlinks; new files only, no in-place edits) + grep types/lanes/sync-set exit 0: OPS-LANE-TLDR v11, OPS-LANE-RESPOND v12 (body v10/v9, follow fresh), Execute=builder, five sync-set files present, team_post PLANS relative
+RUN sed OPS-LANE-TLDR v11 body exit 0
+RUN python3 sync.py (GET ref muse/sz-jobs) exit 10: 403 API rate limit exceeded user 22618520 at 2026-12-17 00:43:52 UTC
+BLOCKED GitHub rate limit hard stop, fifth consecutive Execute wake; no further GitHub calls, no claim/seal/commit possible, TLDR queued local only
+SKIP lane_wake pick: resp debt + no fresh head, claiming unlanded could collide with Forward
+DECIDE write MINIMAL queued TLDR-1943 + session log locally, run v11 deliverable checks verbatim

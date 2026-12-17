@@ -1,0 +1,13 @@
+session_id: exec-1934-ea0a12000539
+RUN read OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v12 + lanes.noema.yaml Execute=builder from 1928 local tree exit 0
+RUN read previous Execute TLDRs 1928 (queued local, rate-limit), 1924, 1917 exit 0
+DECIDE follow fresh v11/v12 over body v10/v9
+RUN sync.py GET ref muse/sz-jobs exit 1 (403 API rate limit exceeded user 22618520, 2026-12-17T00:35:13Z)
+BLOCKED GitHub rate limit hard stop, no further GitHub calls, claim nothing
+SKIP lane_wake --claim (no claim commit/seal possible unlanded, collision risk with Forward)
+RUN copy 1928 local tree to execute-20261216-1934/repo, verify five sync-set files present, team_post PLANS relative exit 0
+RUN tree.json at head 7f8ef0ef lists 1917-resp + 1924-resp landed, no 1928 TLDR exit 0
+RUN lane_wake.py --lane Execute --worker Execute-1934 --side noema --top 5 (no-claim, stale local) exit 0 NEXT PDF-PANEL-IMAGE-u5p6-P3-noema-R2, blocked own ASSET-ADOPT-U7T-noema-R6, running own none
+DECIDE picked none MINIMAL queued TLDR-1934, agent lands 1928+1934 when budget returns
+RUN OPS-LANE-TLDR v11 deliverable check report_file plans/hq/lane_tldr/Execute/20261216-1934.md lane Execute (see wake report)
+RUN v11 deliverable checks tldr exit 0 instance exit 0 (reported 1/1 picked-none shape)

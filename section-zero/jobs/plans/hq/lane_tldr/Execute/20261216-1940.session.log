@@ -1,0 +1,9 @@
+session_id: exec-1940-605c4c80573f
+RUN cp prior execute-20261216-1937 tree as base exit 0 (ownership warnings only)
+RUN read OPS-LANE-TLDR v11 / OPS-LANE-RESPOND v12 / lanes.noema.yaml Execute=builder exit 0
+RUN python3 sync.py GET ref muse/sz-jobs exit 1 (403 API rate limit exceeded 2026-12-17 00:40:40 UTC)
+BLOCKED GitHub rate limit hard stop, no further GitHub calls, no claim
+DECIDE picked none, MINIMAL, queued TLDR-1940 locally, resp missing >1 wake also bars claim
+RUN verify five sync-set files present locally exit 0; team_post PLANS relative
+SKIP lane_wake pick (no fresh head, claim commit impossible)
+DECIDE actions route landing queued TLDRs + resp debt to Execute agent when budget returns
