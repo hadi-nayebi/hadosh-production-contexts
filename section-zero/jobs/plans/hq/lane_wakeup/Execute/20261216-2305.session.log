@@ -1,0 +1,11 @@
+session_id: exec2305-5521285467a0
+RUN sync fresh muse/sz-jobs head 97c00a46d5a0b712961d8a6fd497ea2dcd53ebbc changed-files fetch 44 sparse_skip 8787 exit 0; sync-set five files present
+RUN read fresh OPS-LANE-WAKEUP v13 OPS-LANE-TLDR v12 OPS-LANE-RESPOND v14 lanes.noema.yaml Execute=builder exit 0
+RUN read previous Execute 20261216-2303 + 20261216-2255 WAKEUPs, resps not landed exit 0
+RUN python3 plans/core/jobs/lane_wake.py --lane Execute --worker Execute-2305 --side noema --claim exit 4 (candidates refused, not standards-missing; resp-debt 5 oldest 20261216-2223; CLAIM REFUSED ASSET-ADOPT-U9T-noema-R9 Reviews-2248 ledger)
+RUN census side:noema CLAIMABLE 2 SUBMITTED 3 BLOCKED 2 HELD 17; ASSET-ADOPT-U9T-noema-R9 CLAIMABLE claimed_by empty exit 0
+DECIDE picked none; resp-debt escalation-only v12, pick not blocked; no hand-claim/mint/side:ravi pick
+DECIDE follow fresh v13/v14 over scheduled body v10/v9, report in lane_wakeup
+DECIDE exit 4 here is refusal path, not standards gate, so no BLOCKED seal
+SKIP 2 own-side SUBMITTED cross-review-only instances per picker
+RUN OPS-LANE-WAKEUP v13 deliverable checks on 20261216-2305.md (see checks.out)
