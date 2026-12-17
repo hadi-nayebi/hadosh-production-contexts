@@ -952,6 +952,26 @@ def audit(iid, fm, cache, tv):
                 any(k not in _gs_keys for k in _gs):
             f.append(("C36", f"git_schema {_gs!r} is not a dict of TEMPLATE override keys ({{}} = default schema)",
                       "stamp git_schema overrides from the type, both copies"))
+    # C37 scope names where the round writes (watchdog0758): TEMPLATE
+    # scope is {video, unit, segment, scene, beat} strings (empty =
+    # not at that depth) and audit's segment/unit reads assume that
+    # dict -- but audit never validated it, so an open test round
+    # with scope missing, a string, a list, a numeric unit, or an
+    # invented panel key audited with identical findings on pristine
+    # code, all shapes planted [c37-scope-blind]. A round whose scope
+    # is unbound can claim the wrong unit/segment and seal against a
+    # compartment nobody named. Sampled live
+    # PDF-FRESH-CHECK-U11-noema-R8 carries scope video section-zero,
+    # unit unit-11, segment/scene/beat empty strings. Empty strings
+    # are honest; missing/malformed/invented keys are not.
+    # Production exempt like C14/C16-C36.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        _sc = fm.get("scope")
+        if not isinstance(_sc, dict) or \
+                set(_sc) != {"video", "unit", "segment", "scene", "beat"} or \
+                any(not isinstance(_v, str) for _v in _sc.values()):
+            f.append(("C37", f"scope {_sc!r} is not a dict of video|unit|segment|scene|beat strings (where this round writes)",
+                      "stamp scope from the instance compartment, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1669,6 +1689,34 @@ def selftest():
         _c36({"git_schema": {"cliam": {}}}))
     chk("C36 production missing git_schema clean",
         not _c36({"run_kind": "production"}))
+    # C37 plants: scope dict shape present (watchdog0758)
+    def _c37(mut):
+        return any(c == "C37" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, **dict(_pick), **dict(_io),
+                        **dict(_shelf), git_schema={}, **mut),
+                   {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    _scope = {"video": "section-zero", "unit": "unit-11",
+              "segment": "", "scene": "", "beat": ""}
+    chk("C37 scope dict clean", not _c37({"scope": dict(_scope)}))
+    chk("C37 missing scope flagged", _c37({}))
+    chk("C37 string scope flagged", _c37({"scope": "unit-11"}))
+    chk("C37 list scope flagged", _c37({"scope": ["unit-11"]}))
+    chk("C37 numeric unit flagged",
+        _c37({"scope": dict(_scope, unit=11)}))
+    chk("C37 invented panel key flagged",
+        _c37({"scope": dict(_scope, panel="p1")}))
+    chk("C37 production missing scope clean",
+        not _c37({"run_kind": "production"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
