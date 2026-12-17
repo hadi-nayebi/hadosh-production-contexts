@@ -31,7 +31,7 @@ stamp, or a gap stamp newer than generation -- the table cannot contain
 it); 2 missing/unparseable generation stamp. Bound is caller's, named
 at quote time, never a hidden standard (D49).
 """
-import os, re, sys, glob, json, argparse, datetime as dt
+import os, re, sys, glob, json, math, argparse, datetime as dt
 from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -79,9 +79,17 @@ def gap_stamps(plans, start, end):
             t = dt.datetime.fromisoformat(r["ts"])
             if t.tzinfo is None:
                 raise ValueError("naive ts")  # watchdog1805 plant: naive ts crashed compare
+            if isinstance(r["minutes"], bool):
+                raise ValueError("bool minutes")  # float(True)=1 invented a minute
             mins = float(r["minutes"])
-            if mins < 0:
-                raise ValueError("negative minutes")  # rendered -500 worker-min
+            if mins < 0 or not math.isfinite(mins):
+                # negative rendered -500 worker-min; NaN/Infinity (json.loads
+                # accepts both) rendered nan/inf worker-min and poisoned the sum
+                raise ValueError("negative or non-finite minutes")
+            if isinstance(r.get("side"), str):
+                # " Ravi " read unknown, so a real ravi stamp never cured the
+                # D48 one-sided RED; side is a two-value token, normalize it
+                r["side"] = r["side"].strip().lower()
         except (ValueError, KeyError, TypeError, AttributeError):
             out.append({"malformed": line[:80]})  # counted RED below, never silent
             continue
@@ -381,6 +389,18 @@ def selftest():
             '{"ts":"2026-12-16T22:16:00+00:00","stream":"raviX","unit":"b","sha":"def","minutes":5,"side":"ravi"}\n')
         s6 = render(d, 60, now)
         assert "by side: noema 1, ravi 1, unknown 0" in s6 and "one-sided" not in s6, s6
+        # objquest106 plants: NaN/Infinity/bool minutes are malformed, never
+        # good stamps poisoning worker-min; " Ravi " side normalizes and
+        # cures one-sidedness like "ravi"
+        open(os.path.join(d, "hq", "gap_stamps.jsonl"), "w").write(
+            '{"ts":"2026-12-16T22:15:00+00:00","stream":"a","unit":"x","sha":"1","minutes":NaN,"side":"noema"}\n'
+            '{"ts":"2026-12-16T22:16:00+00:00","stream":"b","unit":"y","sha":"2","minutes":Infinity,"side":"noema"}\n'
+            '{"ts":"2026-12-16T22:17:00+00:00","stream":"c","unit":"z","sha":"3","minutes":true,"side":"noema"}\n'
+            '{"ts":"2026-12-16T22:18:00+00:00","stream":"d","unit":"w","sha":"4","minutes":5,"side":"noema"}\n'
+            '{"ts":"2026-12-16T22:19:00+00:00","stream":"e","unit":"v","sha":"5","minutes":5,"side":" Ravi "}\n')
+        s7 = render(d, 60, now)
+        assert "2 units, 10 worker-min" in s7 and "RED malformed gap stamps" in s7, s7
+        assert "by side: noema 1, ravi 1, unknown 0" in s7 and "one-sided" not in s7, s7
         # MAIN-1905r plants (Hadi 19:00): production 0 is RED only when starved
         os.unlink(os.path.join(d, "job_instances", "a.md"))
         z = render(d, 60, now, cov={"T": {"gaps": 0, "held_gaps": 15}})
@@ -410,7 +430,7 @@ def selftest():
         assert check_fresh(d, 20, now)[0] == 2          # unparseable
         genfile("2026-12-16T23:40:00Z")
         assert check_fresh(d, 20, now)[0] == 3          # future generation
-        print("hourly_rates selftest 28/28 PASS")
+        print("hourly_rates selftest 30/30 PASS")
     finally:
         shutil.rmtree(d)
 
