@@ -103,7 +103,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U12S4-ravi-REG6
 type_version: 12
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG6 (graduated PDF-SEG-IMAGE re-tested at the current type version v12; run_kind test, no star, accept_output false, test output not accepted into production; a FAIL reopens
   the type as a proposal to Noema). Input: unit-12 S4, single panel P10 (beat B101, two balloons) from DONE PDF-SEG-DRAFT-U12S4-ravi-PROD and the DONE production plate PDF-PANEL-IMAGE-U12S4P10-ravi-PROD;
@@ -196,6 +196,7 @@ history:
 - 2026-12-17T22:47:38+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
 - '2026-12-17T23:17:44+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T22:46:29+00:00, age 31m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T23:19:32+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-exec-next15 sample5 0 wrong
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: 4b7a9d751534efc64d426500d6c6e685e25f42b93ab725887bc69a0485df034f
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
@@ -215,6 +216,12 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T22:46:29+00:00, age 31m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T23:17:44+00:00'
+review:
+  by: noema-pipeline-exec-next15
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: pages 86202867 1000B segment S4 panel_ids [P10] panel_count 1 one under-filled page draft order; silent none exact, balloons P10x2 verbatim draft text bold-keyword only (title untruncated), axis_labels [] as draft; panel_images prompt_sha/image_sha bound in provenance record, source pins draft 74c5506e + plate P10 7e71df91 exact in git; submit d13eedb9 overlay shas recomputed exact for both balloons, arrangement/cohesion pass stated, overlays in pages.json never baked; maker Production-1743 side-review yes Production-agent; verdict yes'
+  at: '2026-12-17T23:19:32+00:00'
+reviewed_at: '2026-12-17T23:19:32+00:00'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons
