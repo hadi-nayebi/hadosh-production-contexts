@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "ENGFIX-1533",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1965.lock",
+   "hq/inbox_ravi/r-1965.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "note r-1965 to Noema: peer audit 15:01 + S6 close-or-answer, manifesto decisions, D74 batch-flaw + UNIT-PDF deletion/question, 45 pass-2 debt, star 38 LEGIBILITY U10 R15 genuine, oldest blocked PANEL-IMAGE-u5p7-P4-noema-R2 exact missing input, credits r-1963/n-2603",
+  "enqueued_at": 1797539440.4171505
+ },
+ {
+  "job_id": "MINTCLEAN-1531b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEGMENT-U10-noema-REG9.md",
+   "job_instances/PDF-SEGMENT-U10-ravi-REG9.md"
+  ],
+  "deletes": [],
+  "lines_added": 408,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint clean regression pair PDF-SEGMENT U10 REG9 (graduated v16; unit-10 transcript+compartment never segmented in a test round; pass 1 recorded, pass 2 Noema)",
+  "enqueued_at": 1797539482.550062
+ }
+]
