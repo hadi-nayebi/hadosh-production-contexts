@@ -1,0 +1,146 @@
+{
+ "scope": {
+  "video": "section-zero",
+  "unit": "unit-04",
+  "segment": "S1",
+  "scene": "",
+  "beat": ""
+ },
+ "side": "ravi",
+ "priority": 30,
+ "run_kind": "test",
+ "writer": "Ravi",
+ "lead_inbox": "inbox_ravi",
+ "calibration": "C173",
+ "instance_id": "PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2",
+ "hadi_exception": "C173 calibration exempt from mint freeze (parent task BACKLOG W9 2026-12-17; Hadi 2026-12-16 12:53+13:54): current-version CAL chain, no star, no production; supersedes stale-version CAL evidence (SEG-DRAFT ravi v16, PANEL v9 vs type v11, SEG-IMAGE ravi v11)",
+ "objective": "PANEL-IMAGE v11 CAL2 approved_panel panel P3 unit-04 page 2 (ravi side, same input both sides): remake approved panel, composition from composition_ref plans/context/units/panel-refs/u4p2-P3-ref.png, balloons/cards/labels overlaid from approved pixels, no look score (D41). CALIBRATION C173 (Hadi 2026-12-16 12:53+13:54; no star, no production): current-version calibration round scored by cal_verdict receiver-side rerun (comp/halo/seam/inset vs V38-V42 thresholds) + non-maker SCORE; supersedes v9 u4p2 R1 evidence (type now v11, counted-overlay/bind fixes). composition_ref_sha is git blob pin; provenance shas full sha256sum 64-hex. Numbers: 1920x1080 V8, std_min 12 V10, comp_min 0.5 V38, halo_max 0.15 V39, seam_max 0.45 V40, inset_max 0.75 V42, style WORKSHOP V41.",
+ "source": [
+  {
+   "path": "plans/context/units/unit-04-APPROVED-v7.pdf",
+   "sha": "706cbec7149886cda5eea1fecb4657dc37e8ca79"
+  },
+  {
+   "path": "plans/context/STANDARDS.draft.json",
+   "sha": "51d0bd7672cae558b47a8ee2b412b6fe8527f61f"
+  },
+  {
+   "path": "plans/context/units/panel-refs/u4p2-P1-ref.png",
+   "sha": "cce2e863c948cb7163755bd35f31316d5550005f"
+  },
+  {
+   "path": "plans/context/units/panel-refs/u4p2-P2-ref.png",
+   "sha": "8e9517cd63a418438d10e3c8aa39e0180e7164fa"
+  },
+  {
+   "path": "plans/context/units/panel-refs/u4p2-P3-ref.png",
+   "sha": "293bf267bb7bff41e5b307646eed06c8b2b6b303"
+  },
+  {
+   "path": "plans/context/units/panel-refs/u4p2-P4-ref.png",
+   "sha": "c4e2aa94e9b691f48cbd4b1c6ac07f517f45a5c9"
+  }
+ ],
+ "target_files": [
+  "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2.md",
+  "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2/P3-plate.png",
+  "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2/P3.png",
+  "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2/P3-mask.png",
+  "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2/P3.provenance.txt",
+  "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2.files/submit.md",
+  "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2/overlay-spec.json",
+  "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2/overlay-record.json"
+ ],
+ "target_paths": [],
+ "may_create_paths": [
+  "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2/overlay-spec.json",
+  "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2/overlay-record.json"
+ ],
+ "depends_on_instances": [],
+ "ref_kind": "approved_panel",
+ "composition_ref": "plans/context/units/panel-refs/u4p2-P3-ref.png",
+ "composition_ref_sha": "293bf267bb7bff41e5b307646eed06c8b2b6b303",
+ "composition_ref_sha256": "63da20357a2614bdc469f143990b3d71e0135bfd3d129303398bf62062f5cdf6",
+ "overlay_mask_file": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2/P3-mask.png",
+ "plate_file": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2/P3-plate.png",
+ "image_file": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2/P3.png",
+ "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2/P3.provenance.txt",
+ "draft_file": "plans/context/units/panel-refs/u4p2-P3-ref.png",
+ "prompt_file": "plans/context/units/panel-refs/u4p2-P3-ref.png",
+ "brief_file": "plans/context/units/panel-refs/u4p2-P3-ref.png",
+ "panel_id": "P3",
+ "width": 1920,
+ "height": 1080,
+ "std_min": 12,
+ "comp_min": 0.5,
+ "halo_max": 0.15,
+ "seam_max": 0.45,
+ "inset_max": 0.75,
+ "style_category": {
+  "unit-01": "WORKSHOP",
+  "unit-02": "WORKSHOP",
+  "unit-03": "WORKSHOP",
+  "unit-04": "WORKSHOP",
+  "unit-05": "COMPUTER SPACE",
+  "unit-06": "COMPUTER SPACE",
+  "unit-07": "COMPUTER SPACE",
+  "unit-08": "COMPUTER SPACE",
+  "unit-09": "COMPUTER SPACE",
+  "unit-10": "COMPUTER SPACE",
+  "unit-11": "COMPUTER SPACE",
+  "unit-12": "COMPUTER SPACE",
+  "unit-13": "COMPUTER SPACE",
+  "unit-14": "WORKSHOP"
+ },
+ "resolve": {
+  "lead_inbox": "inbox_ravi",
+  "ref_kind": "approved_panel",
+  "composition_ref": "plans/context/units/panel-refs/u4p2-P3-ref.png",
+  "composition_ref_sha": "293bf267bb7bff41e5b307646eed06c8b2b6b303",
+  "overlay_mask_file": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2/P3-mask.png",
+  "plate_file": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2/P3-plate.png",
+  "image_file": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2/P3.png",
+  "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2/P3.provenance.txt",
+  "draft_file": "plans/context/units/panel-refs/u4p2-P3-ref.png",
+  "prompt_file": "plans/context/units/panel-refs/u4p2-P3-ref.png",
+  "brief_file": "plans/context/units/panel-refs/u4p2-P3-ref.png",
+  "panel_id": "P3",
+  "width": 1920,
+  "height": 1080,
+  "std_min": 12,
+  "comp_min": 0.5,
+  "halo_max": 0.15,
+  "seam_max": 0.45,
+  "inset_max": 0.75,
+  "style_category": {
+   "unit-01": "WORKSHOP",
+   "unit-02": "WORKSHOP",
+   "unit-03": "WORKSHOP",
+   "unit-04": "WORKSHOP",
+   "unit-05": "COMPUTER SPACE",
+   "unit-06": "COMPUTER SPACE",
+   "unit-07": "COMPUTER SPACE",
+   "unit-08": "COMPUTER SPACE",
+   "unit-09": "COMPUTER SPACE",
+   "unit-10": "COMPUTER SPACE",
+   "unit-11": "COMPUTER SPACE",
+   "unit-12": "COMPUTER SPACE",
+   "unit-13": "COMPUTER SPACE",
+   "unit-14": "WORKSHOP"
+  },
+  "counted_overlays": [],
+  "count_key": "rig_arrow_count",
+  "prompt_strike": [],
+  "overlay_spec_file": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2/overlay-spec.json",
+  "overlay_record_file": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2/overlay-record.json",
+  "standards_file": "plans/context/STANDARDS.draft.json",
+  "standards_sha": "cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d"
+ },
+ "counted_overlays": [],
+ "count_key": "rig_arrow_count",
+ "prompt_strike": [],
+ "overlay_spec_file": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2/overlay-spec.json",
+ "overlay_record_file": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-CAL2/overlay-record.json",
+ "standards_file": "plans/context/STANDARDS.draft.json",
+ "standards_sha": "cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d"
+}

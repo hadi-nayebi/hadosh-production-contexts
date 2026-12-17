@@ -102,6 +102,44 @@ def side_of(fm):
         if f"-{s}-" in iid or iid.endswith(f"-{s}"): return s
     return None
 
+def own_live_entries(insts, lane, side=None):
+    """W10 (2026-12-17 16:28): this lane's CLAIMED/RUNNING/BLOCKED entries, side-aware.
+    Reviews and Learning exist on BOTH leads' lane maps, so claimed_by prefix alone
+    made Noema's Reviews claims (PDF-FRESH-CHECK-U10-noema-R14 by Reviews-1452,
+    PDF-LEGIBILITY-U14-noema-R13 by Reviews-1558) fill Ravi Reviews' LIVE_CAP and
+    exit 5 FINISH OWN FIRST while Ravi Reviews held nothing and D64 other-side
+    rounds sat >=30m unclaimed. A sided lane counts only its own side's instances,
+    plus pool/unknown (fail closed: cannot prove the other side owns the claim)
+    and other-side instances this side is running under the claim deadline
+    (run_by_other_side '<side>-<lane> ...', side field kept). insts = all_inst()
+    triples. Returns [(instance_id, lifecycle, claimed_by)]. Pure: selftest plants it."""
+    out = []
+    for _p, fm, _b in insts:
+        if fm.get("lifecycle") not in OPEN + ("BLOCKED",): continue
+        by = fm.get("claimed_by") or ""
+        if by.split("-")[0] != lane: continue
+        if side in ("ravi", "noema"):
+            s = side_of(fm)
+            if s in ("ravi", "noema") and s != side \
+                    and not str(fm.get("run_by_other_side") or "").startswith(side + "-"):
+                continue   # the other lead's same-named lane holds this, not us
+        out.append((fm["instance_id"], fm["lifecycle"], by))
+    return out
+
+def reassigned_review_cands(insts, have, tags=None):
+    """W10 (2026-12-17 16:38): deadline-reassigned SUBMITTED/IN_REVIEW runs offered
+    to any non-maker lane (REVFALLBACK-0034), honouring --tags like every other
+    candidate feed. Before, the reassigned append in main() skipped the tag check
+    the role-fit feed applies, so Teamwork --tags forward (builder lane routed to
+    ASSEMBLE builds) was still handed the overdue FRESH-CHECK review and claimed
+    nothing. No tags = unchanged. Returns pick_all-shaped tuples. Pure."""
+    want = set(tags.split(",")) if isinstance(tags, str) and tags else set(tags or [])
+    return [(fm.get("deadline") or "9999", fm.get("estimated_minutes", 10), fm["instance_id"], p, fm, body)
+            for p, fm, body in insts if fm.get("lifecycle") in ("SUBMITTED", "IN_REVIEW")
+            and fm.get("reassigned_to") in jobs.FALLBACK_TARGETS and not fm.get("review")
+            and fm.get("instance_id") not in have
+            and (not want or want <= set(fm.get("filter_tags") or []))]
+
 _LEAD_LANES = {}
 def lead_lanes(side):
     """Lane names in one lead's map (job_types/lanes/lanes.<side>.yaml chats).
@@ -2091,6 +2129,20 @@ def selftest():
     assert "this worker" in live_pick_block([("X-ravi-R1", "TestB-1605")], "TestB-1605"); ok += 1            # 204 same-worker re-pick still finishes own first
     assert "cap 2" in live_pick_block([("X-ravi-R1", "TestB-1555"), ("Y-ravi-R1", "TestB-1540")], "TestB-1605"); ok += 1  # 205 cap reached blocks, no accumulation
     assert live_pick_block([("X-ravi-R1", "TestB-1555")], "TestB-1605", cap=1) is not None; ok += 1          # 206 cap is the binding number
+    # W10 plants: same-named lane on the other side never fills this lane's cap
+    _w10 = [("", {"instance_id": "PDF-FRESH-CHECK-U10-noema-R14", "side": "noema", "lifecycle": "CLAIMED", "claimed_by": "Reviews-1452"}, ""),
+            ("", {"instance_id": "PDF-LEGIBILITY-U14-noema-R13", "side": "noema", "lifecycle": "CLAIMED", "claimed_by": "Reviews-1558"}, ""),
+            ("", {"instance_id": "PDF-LEGIBILITY-U9-noema-R14", "side": "noema", "lifecycle": "CLAIMED", "claimed_by": "Reviews-1631",
+                  "run_by_other_side": "ravi-Reviews after 40m claim deadline"}, ""),
+            ("", {"instance_id": "X-pool-PROD", "side": "pool", "lifecycle": "CLAIMED", "claimed_by": "Reviews-1632"}, "")]
+    assert [e[0] for e in own_live_entries(_w10, "Reviews", "ravi")] == ["PDF-LEGIBILITY-U9-noema-R14", "X-pool-PROD"]; ok += 1   # 207 W10 replay: Noema Reviews' 2 claims do not block Ravi Reviews; D64 run + pool still count
+    assert len(own_live_entries(_w10, "Reviews", "noema")) == 4; ok += 1   # 208 Noema Reviews still sees its own claims (D64/pool fail closed)
+    assert live_pick_block([(e[0], e[2]) for e in own_live_entries(_w10[:2], "Reviews", "ravi")], "Reviews-1633") is None; ok += 1   # 209 idle Ravi Reviews picks instead of exit 5
+    _rr = [("", {"instance_id": "PDF-FRESH-CHECK-U11-ravi-R18", "lifecycle": "IN_REVIEW",
+                 "reassigned_to": "fallback-lane", "filter_tags": ["pdf", "review", "fresh", "atomic"]}, "")]
+    assert reassigned_review_cands(_rr, set(), "forward") == []; ok += 1   # 210 W10 replay: --tags forward excludes the reassigned review, builder claims a build
+    assert [c[2] for c in reassigned_review_cands(_rr, set())] == ["PDF-FRESH-CHECK-U11-ravi-R18"]; ok += 1   # 211 no tags: reassigned review still offered to any lane
+    assert reassigned_review_cands(_rr, {"PDF-FRESH-CHECK-U11-ravi-R18"}) == []; ok += 1   # 212 already-fed instance never duplicated
     print(f"lane_wake selftest PASS {ok}/{ok}")   # ENGFIX-1507a: denominator was a stale literal 196 (ok was already 211)
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
@@ -2328,8 +2380,7 @@ def main():
     if getattr(jobs, "LAST_RELEASED", None):   # MAIN-1945p graduated production released -> commit so both sides see it
         _rok, _rdet = release_commit(jobs.LAST_RELEASED, a.lane, a.side or "ravi")
         print(f"[lane {a.lane}] released at graduation: {jobs.LAST_RELEASED} · commit {'queued' if _rok else 'FAILED: ' + _rdet}")
-    own = [(fm["instance_id"], fm["lifecycle"], fm.get("claimed_by") or "") for _, fm, _ in jobs.all_inst()
-           if fm.get("lifecycle") in OPEN + ("BLOCKED",) and (fm.get("claimed_by") or "").split("-")[0] == a.lane]
+    own = own_live_entries(jobs.all_inst(), a.lane, a.side)   # W10: Reviews/Learning exist on both sides; prefix alone blocked the wrong lead's lane
     live_entries = [(i, by) for i, l, by in own if l in OPEN]
     live = [i for i, _ in live_entries]; blocked = [i for i, l, _ in own if l == "BLOCKED"]
     print(f"[lane {a.lane}] killed now: {killed or 'none'} · unlocked: {len(unlocked)} {unlocked or '[]'} · "
@@ -2361,10 +2412,7 @@ def main():
             # lanes, and A-239 ranks an overdue IN_REVIEW ahead of new builds so the
             # 30m deadline drains even while build work exists.
             _have = {x[2] for x in _subs}
-            _subs += [(fm.get("deadline") or "9999", fm.get("estimated_minutes", 10), fm["instance_id"], p, fm, body)
-                      for p, fm, body in jobs.all_inst() if fm.get("lifecycle") in ("SUBMITTED", "IN_REVIEW")
-                      and fm.get("reassigned_to") in jobs.FALLBACK_TARGETS and not fm.get("review")
-                      and fm.get("instance_id") not in _have]
+            _subs += reassigned_review_cands(jobs.all_inst(), _have, a.tags)   # W10: --tags binds reassigned reviews too
             _subs.sort(key=lambda c: (int(c[4].get("priority", 50)), str(c[4].get("done_at") or "9999"), c[2]))  # oldest wait first
             c = c + _subs
         return c

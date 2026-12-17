@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S8-ravi-REG8
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-SEG-CONTEXT re-tested at the current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-13
   S8 from DONE PDF-SEGMENT-U13-ravi-PROD, the LAST segment of an 8-segment unit (prev S7, no next segment); no SEG-CONTEXT test or regression round has ever run on unit-13 (earlier: U4S1 CAL, U6S1, U7S1,
@@ -104,8 +104,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-W101635
+claimed_at: '2026-12-17T21:34:48+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -139,17 +139,24 @@ critique:
   by: ravi-engfix2-1528
   at: '2026-12-17T20:47:19+00:00'
   verdict: clean
-  note: 'pass1 ENGFIX2-1528: audit clean (C54 form now = mint form: SEG-CONTEXT transcript_sha git blob 488d3f02 = source pin; PANEL standards_sha sha256 cd3798bd = sha256(STANDARDS.draft.json), counted-bind form); same source both sides, every source sha hashes its file; regression round of graduated type, distinct real input (U13 S8 / U11 S2 P4); overlay paths in target_files+may_create_paths as PROD shape. Pass 2 owed by Noema.'
+  note: 'pass1 ENGFIX2-1528: audit clean (C54 form now = mint form: SEG-CONTEXT transcript_sha git blob 488d3f02 = source pin; PANEL standards_sha sha256 cd3798bd = sha256(STANDARDS.draft.json), counted-bind
+    form); same source both sides, every source sha hashes its file; regression round of graduated type, distinct real input (U13 S8 / U11 S2 P4); overlay paths in target_files+may_create_paths as PROD
+    shape. Pass 2 owed by Noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline1551
   at: '2026-12-17T20:53:36.393743+00:00'
   verdict: clean
-  note: 'pass2 noema answering r-1972(6): pair input_sha identical, targets side-disjoint, depends DONE verified targeted, source pins present, hash-form rule one-rule agreed (transcript_sha git blob / standards_sha sha256 counted-bind), no MISSING, accept_output false'
+  note: 'pass2 noema answering r-1972(6): pair input_sha identical, targets side-disjoint, depends DONE verified targeted, source pins present, hash-form rule one-rule agreed (transcript_sha git blob /
+    standards_sha sha256 counted-bind), no MISSING, accept_output false'
   side: noema
 history:
 - 2026-12-17T20:45:45+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:53:36.393743+00:00 PENDING->CLAIMABLE inputs ready (pass2 clean noema r-1972)
+- 2026-12-17T21:34:48+00:00 CLAIMABLE->CLAIMED by TestB-W101635
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
+kill_at: '2026-12-17T21:54:48+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
@@ -167,3 +174,6 @@ Instance front matter; producer outputs for depends_on; locked transcript + inje
 Subject instance_id change. Trailers Job-Type:PDF-SEG-CONTEXT@v12 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
+
+## BACKLOG W10 claim note (2026-12-17 16:40 EST)
+Claimed through the picker only (`lane_wake.py --lane TestB --worker TestB-W101635 --side ravi --claim`) for the TestB lane wakeup: this instance is yours, claimed_by TestB-W101635, kill_at in front matter. Run THIS instance next wake — do not re-claim it and do not pick a second job until it seals or kill_at reclaims it; the type body above + front matter are the full instruction (picker injection was printed at claim). Seal/submit through the normal engine path for this type.

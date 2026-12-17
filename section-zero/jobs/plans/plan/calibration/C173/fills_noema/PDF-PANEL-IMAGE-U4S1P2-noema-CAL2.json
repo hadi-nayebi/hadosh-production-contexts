@@ -1,0 +1,152 @@
+{
+ "scope": {
+  "video": "section-zero",
+  "unit": "unit-04",
+  "segment": "S1",
+  "scene": "",
+  "beat": ""
+ },
+ "side": "noema",
+ "priority": 30,
+ "run_kind": "test",
+ "writer": "Noema",
+ "lead_inbox": "inbox_noema",
+ "calibration": "C173",
+ "instance_id": "PDF-PANEL-IMAGE-U4S1P2-noema-CAL2",
+ "hadi_exception": "C173 calibration exempt from mint freeze (parent task BACKLOG W9 2026-12-17; Hadi 2026-12-16 12:53+13:54): current-version CAL chain, no star, no production; supersedes stale-version CAL evidence (SEG-DRAFT ravi v16, PANEL v9 vs type v11, SEG-IMAGE ravi v11)",
+ "objective": "PANEL-IMAGE v11 CAL2 (supersedes v9 PENDING CAL, critique C9 pinned v9<current v11 + C46 unpinned sources; draft PDF-SEG-DRAFT-U4S1-noema-CAL DONE v18, sources sha-pinned) panel P2 unit-04 S1, ref_kind draft_brief from PDF-SEG-DRAFT-U4S1-noema-CAL (same chain kind as Ravi v8 CAL, paired evidence); compare to approved U4 page 2 panel P2; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production): expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed captions under panels), warm illustrated workshop set continuous with Units 1-4, per-panel footer 'Pn · Bnnn · spoken … · frame …'. Scored against that page by a non-maker. v9 fills: composition_ref is the approved panel crop plans/context/units/panel-refs/u4p2-P2-ref.png (composition/overlay reference for scoring; draft_brief plate is generated from the draft brief+prompt, image_file = plate byte-for-byte, lettering stays PDF-SEG-IMAGE's, overlay_mask_file unused for draft_brief); composition_ref_sha in this fill is the git blob pin, in the provenance record composition_ref_sha/plate_sha/image_sha/prompt_sha must be full sha256sum (64-hex) per record-sha-full. Numbers, each sourced in STANDARDS.draft.json: width/height 1920x1080 = V8 image_min_px, std_min 12 = V10 image_min_std, comp_min 0.5 = V38 panel_comp_min, halo_max 0.15 = V39 overlay_halo_max, seam_max 0.45 = V40 panel_seam_max, inset_max 0.75 = V42 panel_inset_max, style_category map = V41 (unit-04 WORKSHOP).",
+ "source": [
+  {
+   "path": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json",
+   "sha": "cf87bef3d35bf25eadbae40b4c9403a20fd8869f"
+  },
+  {
+   "path": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P2.txt",
+   "sha": "b0d9992ecfa5f718cb8c82948feb9e9405410190"
+  },
+  {
+   "path": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P2.prompt.txt",
+   "sha": "523d6d304796a2c3b69636af2864a9e5dfbfc630"
+  },
+  {
+   "path": "plans/context/STANDARDS.draft.json",
+   "sha": "51d0bd7672cae558b47a8ee2b412b6fe8527f61f"
+  },
+  {
+   "path": "plans/context/units/unit-04-APPROVED-v7.pdf",
+   "sha": "706cbec7149886cda5eea1fecb4657dc37e8ca79"
+  },
+  {
+   "path": "plans/context/units/unit-04/desc_v7.json",
+   "sha": "75b3bcaea632df45f8ab7e5d751d062bc989ebe4"
+  },
+  {
+   "path": "plans/context/units/panel-refs/u4p2-P2-ref.png",
+   "sha": "8e9517cd63a418438d10e3c8aa39e0180e7164fa"
+  }
+ ],
+ "target_files": [
+  "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2.md",
+  "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2/P2-plate.png",
+  "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2/P2.png",
+  "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2/P2-mask.png",
+  "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2/P2.provenance.txt",
+  "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2.files/submit.md",
+  "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2/overlay-spec.json",
+  "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2/overlay-record.json"
+ ],
+ "target_paths": [],
+ "may_create_paths": [
+  "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2/overlay-spec.json",
+  "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2/overlay-record.json"
+ ],
+ "depends_on_instances": [
+  "PDF-SEG-DRAFT-U4S1-noema-CAL"
+ ],
+ "ref_kind": "draft_brief",
+ "composition_ref": "plans/context/units/panel-refs/u4p2-P2-ref.png",
+ "composition_ref_sha": "8e9517cd63a418438d10e3c8aa39e0180e7164fa",
+ "composition_ref_sha256": "a4b9c6957d4d7ad55798d81c4ac18a12f05d2fe8d8c91d6430c5f3b0f9f3758f",
+ "overlay_mask_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2/P2-mask.png",
+ "plate_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2/P2-plate.png",
+ "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2/P2.png",
+ "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2/P2.provenance.txt",
+ "draft_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json",
+ "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P2.prompt.txt",
+ "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P2.txt",
+ "panel_id": "P2",
+ "width": 1920,
+ "height": 1080,
+ "std_min": 12,
+ "comp_min": 0.5,
+ "halo_max": 0.15,
+ "seam_max": 0.45,
+ "inset_max": 0.75,
+ "style_category": {
+  "unit-01": "WORKSHOP",
+  "unit-02": "WORKSHOP",
+  "unit-03": "WORKSHOP",
+  "unit-04": "WORKSHOP",
+  "unit-05": "COMPUTER SPACE",
+  "unit-06": "COMPUTER SPACE",
+  "unit-07": "COMPUTER SPACE",
+  "unit-08": "COMPUTER SPACE",
+  "unit-09": "COMPUTER SPACE",
+  "unit-10": "COMPUTER SPACE",
+  "unit-11": "COMPUTER SPACE",
+  "unit-12": "COMPUTER SPACE",
+  "unit-13": "COMPUTER SPACE",
+  "unit-14": "WORKSHOP"
+ },
+ "resolve": {
+  "lead_inbox": "inbox_noema",
+  "ref_kind": "draft_brief",
+  "composition_ref": "plans/context/units/panel-refs/u4p2-P2-ref.png",
+  "composition_ref_sha": "8e9517cd63a418438d10e3c8aa39e0180e7164fa",
+  "overlay_mask_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2/P2-mask.png",
+  "plate_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2/P2-plate.png",
+  "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2/P2.png",
+  "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2/P2.provenance.txt",
+  "draft_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json",
+  "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P2.prompt.txt",
+  "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/briefs/P2.txt",
+  "panel_id": "P2",
+  "width": 1920,
+  "height": 1080,
+  "std_min": 12,
+  "comp_min": 0.5,
+  "halo_max": 0.15,
+  "seam_max": 0.45,
+  "inset_max": 0.75,
+  "style_category": {
+   "unit-01": "WORKSHOP",
+   "unit-02": "WORKSHOP",
+   "unit-03": "WORKSHOP",
+   "unit-04": "WORKSHOP",
+   "unit-05": "COMPUTER SPACE",
+   "unit-06": "COMPUTER SPACE",
+   "unit-07": "COMPUTER SPACE",
+   "unit-08": "COMPUTER SPACE",
+   "unit-09": "COMPUTER SPACE",
+   "unit-10": "COMPUTER SPACE",
+   "unit-11": "COMPUTER SPACE",
+   "unit-12": "COMPUTER SPACE",
+   "unit-13": "COMPUTER SPACE",
+   "unit-14": "WORKSHOP"
+  },
+  "counted_overlays": [],
+  "count_key": "rig_arrow_count",
+  "prompt_strike": [],
+  "overlay_spec_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2/overlay-spec.json",
+  "overlay_record_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2/overlay-record.json",
+  "standards_file": "plans/context/STANDARDS.draft.json",
+  "standards_sha": "cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d"
+ },
+ "counted_overlays": [],
+ "count_key": "rig_arrow_count",
+ "prompt_strike": [],
+ "overlay_spec_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2/overlay-spec.json",
+ "overlay_record_file": "plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL2/overlay-record.json",
+ "standards_file": "plans/context/STANDARDS.draft.json",
+ "standards_sha": "cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d"
+}

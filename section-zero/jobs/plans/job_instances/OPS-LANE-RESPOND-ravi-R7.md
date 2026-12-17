@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R7
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R7 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Context R4 wakeup report (Ravi primary lane, near-empty queue pick), never responded to (report plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md,
   produced by OPS-LANE-WAKEUP-ravi-R4); response judged against git. Same report both sides. Minted per Hadi 2026-12-17 12:48/13:06 100-job order.'
@@ -104,13 +104,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1631
+claimed_at: '2026-12-17T21:31:52+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T21:38:48+00:00'
+own_minutes: 6.9
 attempts: 0
 side: ravi
 run_kind: test
@@ -132,17 +132,25 @@ critique:
   by: Production
   at: '2026-12-17T18:48:26+00:00'
   verdict: clean
-  note: 'Production 1338 pass1: audit PENDING p0 clean exit0; objective/sources/depends_on/held_on read; 4/4 source git-blob pins match both copies; dep OPS-LANE-WAKEUP-ravi-R4 DONE, TEST report exists, resp target absent; paired noema-R7 same objective/report, distinct resp targets; held_on empty correct, priority 10, type v15 current; runnable, teaches respond to near-empty-queue Context wake pair'
+  note: 'Production 1338 pass1: audit PENDING p0 clean exit0; objective/sources/depends_on/held_on read; 4/4 source git-blob pins match both copies; dep OPS-LANE-WAKEUP-ravi-R4 DONE, TEST report exists,
+    resp target absent; paired noema-R7 same objective/report, distinct resp targets; held_on empty correct, priority 10, type v15 current; runnable, teaches respond to near-empty-queue Context wake pair'
   side: ravi
 - pass: 2
   by: noema-wake1528
   at: '2026-12-17T20:44:12+00:00'
   verdict: clean
-  note: 'pass 2 (non-minting side, minted_by ravi, answering r-1962): verified targeted GraphQL head 2b9f449e, YAML parses, no MISSING, all source pins at pinned blob, pair noema-R7 identical input_sha/objective/source, targets side-disjoint, dep WAKEUP-ravi-R4 DONE, tldr Context TEST-OPS-LANE-WAKEUP-ravi-R4 exists (7989ccec, not source-pinned; 4/4 source pins match), resp target absent; no defect found, readiness flip PENDING->CLAIMABLE inputs ready'
+  note: 'pass 2 (non-minting side, minted_by ravi, answering r-1962): verified targeted GraphQL head 2b9f449e, YAML parses, no MISSING, all source pins at pinned blob, pair noema-R7 identical input_sha/objective/source,
+    targets side-disjoint, dep WAKEUP-ravi-R4 DONE, tldr Context TEST-OPS-LANE-WAKEUP-ravi-R4 exists (7989ccec, not source-pinned; 4/4 source pins match), resp target absent; no defect found, readiness
+    flip PENDING->CLAIMABLE inputs ready'
   side: noema
 history:
 - 2026-12-17T18:33:23+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:44:12+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T21:31:52+00:00 CLAIMABLE->CLAIMED by Context-1631
+- 2026-12-17T21:38:48+00:00 CLAIMED->RUNNING
+- 2026-12-17T21:38:48+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R7-resp.md
+kill_at: '2026-12-17T21:51:52+00:00'
+seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-RESPOND-ravi-R7-resp.md
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

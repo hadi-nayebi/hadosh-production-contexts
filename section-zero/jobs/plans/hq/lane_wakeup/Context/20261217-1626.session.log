@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261217-1626-74b7
+16:26:03 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+16:26:05 step 1 EXIT 0 07d2a591d n-2621 pipeline approve APPLY U13 R8 + U14 R9 pass2 flagged answering r-1984
+16:26:05 step 2 RUN ls previous Context wake/resp; head bound lines of latest
+16:26:05 step 2 EXIT 0 plans/hq/lane_wakeup/Context/20261217-1620.md
+16:26:05 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+16:26:05 step 3 EXIT 0 asks lines 71
+16:26:05 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1626 --side ravi --claim
+16:26:18 step 4 EXIT 0 kill-scan undecided PDF-FRESH-CHECK-U10-noema-R14: side=noema scanner side=ravi past kill_at 2026-12-17T20:23:14+00:00 — owner side kills its own (r-1294) kill-scan undecided PDF-LEGIBILITY-U12-noem
+16:26:39 step 5 RUN read history 6 files + instance front matter + transcript + compartment beats (never PROD plan)
+16:28:49 step 5 EXIT 0 history 6 files read; source pins 3/3 git hash match; transcript 25 beats B087..B094.1 story order; PROD plan not read
+16:28:49 DECIDE 8 segments/25 panels each beat own panel: S1 boatness/tokens, S2 follow boat home, S3 boat/house inventions, S4 ideas qualities, S5 ness itself center, S6 step back path, S7 phantom origins, S8 straight/token-space/whole words
+16:28:49 step 6 RUN write segments.json + submit.md (segments: 8 real count) then 3 deliverable checks verbatim
+16:28:50 step 6 EXIT 0 segments+submit written; checks run (see TLDR)
+16:29:36 step 7 RUN fix silent-beat boundaries: B091.5 opens S5, B094.2 opens S6 (checker: boundary after silent splits sentence); rerun checks
+16:29:37 step 7 EXIT 0 checks rerun after silent-beat fix
+16:29:37 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-SEGMENT-U10-ravi-REG9 --output plans/job_instances/PDF-SEGMENT-U10-ravi-REG9/segments.json
+16:30:11 step 8 EXIT 0 seal SUBMITTED ENG-seal queued; checks 3/3
+16:30:11 step 9 RUN write TLDR 20261217-1626.md with asks appended + allocation lens
+16:30:11 step 9 EXIT 0 TLDR written
+16:30:11 step 10 RUN python3 plans/context/jobcommit.py TLDR-1626 Context 1626 PDF-SEGMENT-U10-ravi-REG9 --files instance segments submit TLDR session-log asks.jsonl --author ravi
+16:30:11 step 10 EXIT 0 jobcommit done
