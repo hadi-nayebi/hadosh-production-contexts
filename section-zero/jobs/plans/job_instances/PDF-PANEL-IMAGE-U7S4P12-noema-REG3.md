@@ -108,7 +108,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S4P12-noema-REG3
 type_version: 9
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production; FAIL reopens type as proposal to Noema): regression round 3 objective: completes
   unit-07 for the PDF push - segment S4 panel P12 (S4 = P9-P12 on PDF-SEGMENT-U7-ravi-R4, the one producer chain every U7 CONTEXT/DRAFT PROD and REG round uses; draft PDF-SEG-DRAFT-U7S4-ravi-PROD DONE),
@@ -146,8 +146,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-0715
+claimed_at: '2026-12-17T12:25:34+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -201,16 +201,26 @@ critique:
   by: W1-ravi
   at: '2026-12-17T08:02:56+00:00'
   verdict: clean
-  note: 'W1 pass 1: inputs exist at tree (PDF-SEG-DRAFT-U7S4-ravi-PROD DONE draft.json + briefs/P12.txt/.prompt.txt blob pins recomputed, STANDARDS.draft.json pinned at current blob), one producer chain PDF-SEGMENT-U7-ravi-R4 (S4=P9-P12), same input both sides (paired copy minted), distinct objective (U7 S4 never run), held_on empty correct (draft DONE), priority 14 as S3 panels, PDF focus, type v9 current; mint_critique audit clean; P12 carries A-209 13-head floor'
+  note: 'W1 pass 1: inputs exist at tree (PDF-SEG-DRAFT-U7S4-ravi-PROD DONE draft.json + briefs/P12.txt/.prompt.txt blob pins recomputed, STANDARDS.draft.json pinned at current blob), one producer chain
+    PDF-SEGMENT-U7-ravi-R4 (S4=P9-P12), same input both sides (paired copy minted), distinct objective (U7 S4 never run), held_on empty correct (draft DONE), priority 14 as S3 panels, PDF focus, type v9
+    current; mint_critique audit clean; P12 carries A-209 13-head floor'
   side: ravi
 - pass: 2
   by: noema-queueR392
   at: '2026-12-17T10:09:03+00:00'
   verdict: clean
-  note: 'pass2 Noema: 4/4 source pins match fresh tree 24a1a113 (draft.json, brief, prompt, STANDARDS.draft 51d0bd76), pair ravi copy same input_sha, embedded version 9 = type_version 9 = graduated v9, targets side-named no pair overlap, held_on empty, accept_output false'
+  note: 'pass2 Noema: 4/4 source pins match fresh tree 24a1a113 (draft.json, brief, prompt, STANDARDS.draft 51d0bd76), pair ravi copy same input_sha, embedded version 9 = type_version 9 = graduated v9,
+    targets side-named no pair overlap, held_on empty, accept_output false'
   side: noema
 history:
 - 2026-12-17T08:01:31+00:00 PLANNED->PENDING minted
+- 2026-12-17T12:25:32+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T12:25:34+00:00 CLAIMABLE->CLAIMED by Forward-0715
+kill_at: '2026-12-17T12:45:34+00:00'
+skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
+skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+claimed_head: 4214afa435ee0e6d51a41d5a4244d45dafc80023
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
