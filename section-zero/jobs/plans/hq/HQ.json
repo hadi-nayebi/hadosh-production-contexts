@@ -36373,17 +36373,140 @@
    "resp": "plans/hq/lane_tldr/Reviews/20261216-2228-resp.md",
    "at": "2026-12-16 22:28 EST"
   },
-{"id": "ctx-lane-20261216-2237-resp", "lane": "Context", "tldr": "20261216-2237", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:respond], F2 [L:picker], F3 [L:picker] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-2237-resp.md", "at": "2026-12-16 22:39 EST"},
-{"id": "ctx-lane-20261216-2239-resp", "lane": "Context", "tldr": "20261216-2239", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:respond], F2 [L:picker], F3 [L:picker] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-2239-resp.md", "at": "2026-12-16 22:41 EST"},
-{"id": "ctx-lane-20261216-2241-resp", "lane": "Context", "tldr": "20261216-2241", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:respond], F2 [L:picker], F3 [L:picker] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-2241-resp.md", "at": "2026-12-16 22:44 EST"},
-{"id": "ctx-lane-20261216-2244-resp", "lane": "Context", "tldr": "20261216-2244", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:mint], F2 [L:respond] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-2244-resp.md", "at": "2026-12-16 22:46 EST"},
-{"id": "ctx-lane-20261216-2247-resp", "lane": "Context", "tldr": "20261216-2247", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:mint], F2 [L:respond] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-2247-resp.md", "at": "2026-12-16 22:48 EST"},
-{"id": "ctx-lane-20261216-2250-resp", "lane": "Context", "tldr": "20261216-2250", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:mint], F2 [L:respond] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-2250-resp.md", "at": "2026-12-16 22:51 EST"},
-{"id": "ctx-lane-20261216-2253-resp", "lane": "Context", "tldr": "20261216-2253", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:mint], F2 [L:respond] Ravi-main", "resp": "plans/hq/lane_tldr/Context/20261216-2253-resp.md", "at": "2026-12-16 22:54 EST"},
-{"id": "fwd-lane-20261216-2237-resp", "lane": "Forward", "tldr": "20261216-2237", "decision": "accept", "flow": "none", "findings_routed": "mint ahead to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-2237-resp.md", "at": "2026-12-16 22:57 EST"},
-{"id": "learn-lane-20261216-2237-resp", "lane": "Learning", "tldr": "20261216-2237", "decision": "accept", "exit": "pass", "resp": "plans/hq/lane_tldr/Learning/20261216-2237-resp.md", "body": "Learning 2237 accept; resp plans/hq/lane_tldr/Learning/20261216-2237-resp.md", "at": "2026-12-16 22:58 EST"},
-{"id": "fwd-lane-20261216-2254-resp", "lane": "Forward", "tldr": "20261216-2254", "decision": "accept", "flow": "none", "findings_routed": "claim verify to leads", "resp": "plans/hq/lane_tldr/Forward/20261216-2254-resp.md", "at": "2026-12-16 22:59 EST"},
-{"id": "ctx-lane-20261216-2256-resp", "lane": "Context", "tldr": "20261216-2256", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:mint], F2 [L:respond] Ravi-main", "resp": "plans/hq/lane_wakeup/Context/20261216-2256-resp.md", "at": "2026-12-16 22:58 EST"},
-{"id": "learn-lane-20261216-2257-resp", "lane": "Learning", "tldr": "20261216-2257", "decision": "accept", "exit": "pass", "resp": "plans/hq/lane_wakeup/Learning/20261216-2257-resp.md", "body": "Learning 2257 accept; resp plans/hq/lane_wakeup/Learning/20261216-2257-resp.md", "at": "2026-12-16 23:02 EST"}
+  {
+   "id": "ctx-lane-20261216-2237-resp",
+   "lane": "Context",
+   "tldr": "20261216-2237",
+   "decision": "accept",
+   "flow": "none",
+   "exit": "pass",
+   "lesson": "none",
+   "findings_routed": "F1 [L:respond], F2 [L:picker], F3 [L:picker] Ravi-main",
+   "resp": "plans/hq/lane_tldr/Context/20261216-2237-resp.md",
+   "at": "2026-12-16 22:39 EST"
+  },
+  {
+   "id": "ctx-lane-20261216-2239-resp",
+   "lane": "Context",
+   "tldr": "20261216-2239",
+   "decision": "accept",
+   "flow": "none",
+   "exit": "pass",
+   "lesson": "none",
+   "findings_routed": "F1 [L:respond], F2 [L:picker], F3 [L:picker] Ravi-main",
+   "resp": "plans/hq/lane_tldr/Context/20261216-2239-resp.md",
+   "at": "2026-12-16 22:41 EST"
+  },
+  {
+   "id": "ctx-lane-20261216-2241-resp",
+   "lane": "Context",
+   "tldr": "20261216-2241",
+   "decision": "accept",
+   "flow": "none",
+   "exit": "pass",
+   "lesson": "none",
+   "findings_routed": "F1 [L:respond], F2 [L:picker], F3 [L:picker] Ravi-main",
+   "resp": "plans/hq/lane_tldr/Context/20261216-2241-resp.md",
+   "at": "2026-12-16 22:44 EST"
+  },
+  {
+   "id": "ctx-lane-20261216-2244-resp",
+   "lane": "Context",
+   "tldr": "20261216-2244",
+   "decision": "accept",
+   "flow": "none",
+   "exit": "pass",
+   "lesson": "none",
+   "findings_routed": "F1 [L:mint], F2 [L:respond] Ravi-main",
+   "resp": "plans/hq/lane_tldr/Context/20261216-2244-resp.md",
+   "at": "2026-12-16 22:46 EST"
+  },
+  {
+   "id": "ctx-lane-20261216-2247-resp",
+   "lane": "Context",
+   "tldr": "20261216-2247",
+   "decision": "accept",
+   "flow": "none",
+   "exit": "pass",
+   "lesson": "none",
+   "findings_routed": "F1 [L:mint], F2 [L:respond] Ravi-main",
+   "resp": "plans/hq/lane_tldr/Context/20261216-2247-resp.md",
+   "at": "2026-12-16 22:48 EST"
+  },
+  {
+   "id": "ctx-lane-20261216-2250-resp",
+   "lane": "Context",
+   "tldr": "20261216-2250",
+   "decision": "accept",
+   "flow": "none",
+   "exit": "pass",
+   "lesson": "none",
+   "findings_routed": "F1 [L:mint], F2 [L:respond] Ravi-main",
+   "resp": "plans/hq/lane_tldr/Context/20261216-2250-resp.md",
+   "at": "2026-12-16 22:51 EST"
+  },
+  {
+   "id": "ctx-lane-20261216-2253-resp",
+   "lane": "Context",
+   "tldr": "20261216-2253",
+   "decision": "accept",
+   "flow": "none",
+   "exit": "pass",
+   "lesson": "none",
+   "findings_routed": "F1 [L:mint], F2 [L:respond] Ravi-main",
+   "resp": "plans/hq/lane_tldr/Context/20261216-2253-resp.md",
+   "at": "2026-12-16 22:54 EST"
+  },
+  {
+   "id": "fwd-lane-20261216-2237-resp",
+   "lane": "Forward",
+   "tldr": "20261216-2237",
+   "decision": "accept",
+   "flow": "none",
+   "findings_routed": "mint ahead to leads",
+   "resp": "plans/hq/lane_tldr/Forward/20261216-2237-resp.md",
+   "at": "2026-12-16 22:57 EST"
+  },
+  {
+   "id": "learn-lane-20261216-2237-resp",
+   "lane": "Learning",
+   "tldr": "20261216-2237",
+   "decision": "accept",
+   "exit": "pass",
+   "resp": "plans/hq/lane_tldr/Learning/20261216-2237-resp.md",
+   "body": "Learning 2237 accept; resp plans/hq/lane_tldr/Learning/20261216-2237-resp.md",
+   "at": "2026-12-16 22:58 EST"
+  },
+  {
+   "id": "fwd-lane-20261216-2254-resp",
+   "lane": "Forward",
+   "tldr": "20261216-2254",
+   "decision": "accept",
+   "flow": "none",
+   "findings_routed": "claim verify to leads",
+   "resp": "plans/hq/lane_tldr/Forward/20261216-2254-resp.md",
+   "at": "2026-12-16 22:59 EST"
+  },
+  {
+   "id": "ctx-lane-20261216-2256-resp",
+   "lane": "Context",
+   "tldr": "20261216-2256",
+   "decision": "accept",
+   "flow": "none",
+   "exit": "pass",
+   "lesson": "none",
+   "findings_routed": "F1 [L:mint], F2 [L:respond] Ravi-main",
+   "resp": "plans/hq/lane_wakeup/Context/20261216-2256-resp.md",
+   "at": "2026-12-16 22:58 EST"
+  },
+  {
+   "id": "rev-lane-20261216-2258-resp",
+   "lane": "Reviews",
+   "tldr": "20261216-2258",
+   "decision": "blocked",
+   "flow": "escalated owner",
+   "resp": "plans/hq/lane_tldr/Reviews/20261216-2258-resp.md",
+   "at": "2026-12-16 22:58 EST"
+  }
  ]
 }
