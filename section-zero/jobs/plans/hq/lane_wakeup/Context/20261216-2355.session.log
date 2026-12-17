@@ -1,0 +1,25 @@
+session_id: ctx-worker-20261216-2355
+23:55:59 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+23:56:10 step 1 EXIT 128 git fetch fatal shallow file changed, FETCH_HEAD d44cb7b55
+23:56:10 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2355 --side ravi --claim
+23:57:19 step 2 EXIT 0 claimed PDF-ASSEMBLE-U6-ravi-REG1 resp-debt=5 WARN not on FETCH_HEAD
+23:57:19 step 3 RUN read HISTORY files + instance PDF-ASSEMBLE-U6-ravi-REG1.md
+23:57:50 step 3 EXIT 0 history+instance read; panels P1-P10 pages 2+3+1+4
+23:58:10 step 4 RUN verify source shas via git hash-object + build unit-06.pdf matplotlib DejaVuSans
+23:59:06 step 4 EXIT 0 sources sha ok, pdf 4 pages DejaVuSans emb/sub yes
+23:59:06 step 5 RUN write record.txt + panel_map --emit + submit note, render p1-2 look
+23:59:24 step 5 EXIT 1 panel-map refuse S3 pages [P6] != segment [P6,P7]; record+submit written, render looked
+DECIDE input fault: pinned pages_files panel_ids misalign segments_file (P7 in S4 pages, segment S3); never hand-write map or edit inputs, seal BLOCKED
+23:59:24 step 6 RUN all 8 deliverable checks verbatim
+23:59:48 step 6 EXIT 1 7/8 checks, panel_map input refuse
+23:59:48 step 7 RUN asks seen/open/lens + glossary concept search
+00:00:00 step 7 EXIT 0 open asks 10, lens growth
+00:00:00 step 8 RUN asks.py add MINT panel alignment + jobs.py state BLOCKED
+BLOCKED step 5 panel_map input fault S3 pages [P6] != segment [P6,P7]
+00:00:59 step 8 EXIT 0 ask A-138 added, instance BLOCKED held_on panel_map input
+00:00:59 step 9 RUN write TLDR 20261216-2355.md
+00:00:59 step 9 EXIT 0 TLDR written
+00:00:59 step 10 RUN OPS-LANE-WAKEUP deliverable checks on TLDR+instance
+00:01:08 step 10 EXIT 0 wakeup checks rerun via deliverables JSON line
+00:01:15 step 11 RUN python3 plans/context/jobcommit.py TLDR-2355 --files instance pdf record submit TLDR session asks --author ravi
+00:01:17 step 11 EXIT 0 jobcommit queued TLDR-2355

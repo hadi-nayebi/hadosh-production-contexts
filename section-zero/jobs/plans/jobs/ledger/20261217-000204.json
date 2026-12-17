@@ -1,0 +1,95 @@
+[
+ {
+  "job_id": "CLAIM-Production-2359",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U11-ravi-REG2.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-ASSEMBLE-U11-ravi-REG2 by Production-2359 before work",
+  "enqueued_at": 1797483640.7476902
+ },
+ {
+  "job_id": "TLDR-2353",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261216-2352-resp.md",
+   "hq/lane_wakeup/TestB/20261216-2352-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2352 accept",
+  "enqueued_at": 1797483660.5359497
+ },
+ {
+  "job_id": "TLDR-2357a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1437.lock",
+   "hq/inbox_ravi/r-1437.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 2357: answer n-2371/n-2372 C173 contradiction, hourly rates",
+  "enqueued_at": 1797483665.0566454
+ },
+ {
+  "job_id": "TLDR-2355",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/PDF-ASSEMBLE-U6-ravi-REG1-submit.md",
+   "hq/lane_wakeup/Context/20261216-2355.md",
+   "hq/lane_wakeup/Context/20261216-2355.session.log",
+   "job_instances/PDF-ASSEMBLE-U6-ravi-REG1.md",
+   "job_instances/PDF-ASSEMBLE-U6-ravi-REG1/record.txt",
+   "job_instances/PDF-ASSEMBLE-U6-ravi-REG1/unit-06.pdf",
+   "jobs/ctx/TLDR-2355.md"
+  ],
+  "deletes": [],
+  "lines_added": 78,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 2355 PDF-ASSEMBLE-U6-ravi-REG1 BLOCKED panel_map input fault",
+  "enqueued_at": 1797483677.4416907
+ },
+ {
+  "job_id": "SWEEP-0002",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1435.md",
+   "hq/lane_wakeup/Production/20261216-2353-resp.md",
+   "hq/team_ravi/production-20261216-2359__production__2359.md"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

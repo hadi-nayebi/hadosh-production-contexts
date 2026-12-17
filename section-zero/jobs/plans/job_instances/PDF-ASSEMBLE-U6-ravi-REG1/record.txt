@@ -1,0 +1,6 @@
+instance: PDF-ASSEMBLE-U6-ravi-REG1
+pdf_sha: f178adb131eca57f604314a45a4ab7dd302391500bc5d02457a1e8244a9ee654
+segment_ids: ["S1","S2","S3","S4"]
+panel_count: 10
+expected_pages: 4
+score_source: {"unit":6,"ver":"v5","raw":81.4,"score":79.0,"label":"held≤79","fresh":"unverified (no fresh_status json with sha)","fresh_same_pdf":false,"narration":true,"stamped":false,"pdf_sha256":"be18a76ebd1f095ed713cf54b0a20c11c14d7e6e2d39778d7858c3284f6e9abc","why":["visuals not stamped → cap 79"]}

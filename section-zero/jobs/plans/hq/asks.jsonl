@@ -877,3 +877,5 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T05:00:13Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T05:00:18Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T05:00:19Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T05:01:24Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T05:01:24Z"}

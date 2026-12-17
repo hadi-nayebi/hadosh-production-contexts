@@ -105,8 +105,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U6-ravi-REG1
 type_version: 13
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'panel_map input fault: PDF-SEG-IMAGE-U6S3-ravi-PROD/pages.json panel_ids [P6] != segments_file S3 panels [P6,P7] (P7 in S4 pages); remint with aligned pages_files, ask A-138'
 objective: 'REGRESSION (graduated PDF-ASSEMBLE v13, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   1 objective: assemble owed unit-06 (coverage gap, every segment SEG-IMAGE DONE; S1 pages from ravi R4-R, the side of the S2-S4 production chain); v13 checks under test: caption_font DejaVuSans embedded+subset
   only, mint-pinned score_source line, panel_map recompute. Same input both sides, same score pin and caption_font pin both sides. panel_count 10 summed from pages panel_ids, expected_pages 4 = 1+ceil(10/4)
@@ -197,10 +197,13 @@ history:
 - 2026-12-17T04:55:52+00:00 PLANNED->PENDING minted
 - 2026-12-17T04:56:51+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T04:56:54+00:00 CLAIMABLE->CLAIMED by Context-2355
+- '2026-12-17T05:00:18+00:00 CLAIMED->BLOCKED panel_map input fault: PDF-SEG-IMAGE-U6S3-ravi-PROD/pages.json panel_ids [P6] != segments_file S3 panels [P6,P7] (P7 in S4 pages); remint with aligned pages_files,
+  ask A-138'
 kill_at: '2026-12-17T05:16:54+00:00'
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+held_since: '2026-12-17T05:00:18+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

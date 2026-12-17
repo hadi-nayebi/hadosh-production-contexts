@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U11-ravi-REG2
 type_version: 13
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION (graduated PDF-ASSEMBLE v13, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   2 objective: different unit, assemble owed unit-11 (coverage gap, every segment SEG-IMAGE DONE; S1 pages from noema R5, the side of the S2-S5 production chain); 6 segments/14 panels, scene-lines from
@@ -167,8 +167,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-2359
+claimed_at: '2026-12-17T05:00:40+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -209,6 +209,12 @@ caption_font: DejaVuSans
 input_sha: f73c447c759aaf487124d2ce6ae326819451cfed
 history:
 - 2026-12-17T04:56:59+00:00 PLANNED->PENDING minted
+- 2026-12-17T05:00:38+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T05:00:40+00:00 CLAIMABLE->CLAIMED by Production-2359
+kill_at: '2026-12-17T05:20:40+00:00'
+skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
+skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
