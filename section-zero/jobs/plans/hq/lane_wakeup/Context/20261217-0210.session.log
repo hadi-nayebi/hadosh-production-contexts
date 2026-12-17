@@ -1,0 +1,56 @@
+session_id: ctx-worker-20261217-0210-a7f3
+02:10:28 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+02:10:30 step 1 EXIT 0 a99a7ad58 batch 02:10:05: 15 jobs (+910 -18 lines, 31 files)
+02:10:30 step 2 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-ctx-lane-tldr
+02:10:30 step 2 EXIT 0 seen
+02:10:30 step 3 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py open --job sz-ctx-lane-tldr
+02:10:30 step 3 EXIT 0 🔴 REPEATED A-47 MINT · Mint a ravi-side Context-lane instance so Context lane stops idling; all 5 candidates are noema-side · evidence: lane_wake exit 4 at 1918
+02:10:30 step 4 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+02:10:30 step 4 EXIT 0 allocation
+02:10:37 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0210 --side ravi --claim
+02:11:14 step 5 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1']
+02:11:23 step 6 RUN cat plans/job_instances/PDF-SEG-CONTEXT-U10S1-noema-REG2.md
+02:11:23 step 6 EXIT 0 ---
+02:11:29 step 7 RUN cat plans/job_instances/PDF-SEG-CONTEXT-U10S1-noema-REG2/context_pack.md; echo ---SUBMIT---; cat plans/hq/inbox_noema/PDF-SEG-CONTEXT-U10S1-noema-REG2-submit.md; echo ---PARTNER---; grep -E '^(lifecycle|claimed_by|side):' plans/job_instances/PDF-SEG-CONTEXT-U10S1-ravi-REG2.md; cat plans/job_instances/PDF-SEG-CONTEXT-U10S1-ravi-REG2/context_pack.md 2>&1 | head -n 60
+02:11:29 step 7 EXIT 0 unit: unit-10
+02:11:38 step 8 RUN python3 plans/core/jobs/pdf_checks.py context plans/job_instances/PDF-SEG-CONTEXT-U10S1-noema-REG2/context_pack.md --unit unit-10 --segment S1 --segment-index 1 --prev-segment none --standards-ids "T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43" --root . && test "$(grep -c '^- Purpose: ' plans/job_instances/PDF-SEG-CONTEXT-U10S1-noema-REG2/context_pack.md)" = 1 && echo CHECK1-OK
+02:11:39 step 8 EXIT 0 PASS
+02:11:39 step 9 RUN python3 plans/core/jobs/container_checks.py note plans/hq/inbox_noema/PDF-SEG-CONTEXT-U10S1-noema-REG2-submit.md --instance PDF-SEG-CONTEXT-U10S1-noema-REG2 --keys result && echo CHECK2-OK
+02:11:39 step 9 EXIT 0 note: PASS
+02:11:46 step 10 RUN grep -n -A3 -B3 'B087' plans/context/units/unit-10/TRANSCRIPT_LOCKED.md | head -n 80; echo ---SEG---; python3 -c "import json; d=json.load(open('plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json')); print(json.dumps(d,indent=1)[:3000])"
+02:11:46 step 10 EXIT 0 6-
+02:11:51 step 11 RUN python3 - <<'PY'
+import json
+d=json.load(open('plans/context/STANDARDS.draft.json'))
+print(type(d), list(d)[:10] if isinstance(d,dict) else len(d))
+s=json.dumps(d)
+for k in ['"T1"','"T2"','"V1"','"V5"','"V7"','"V41"']:
+    i=s.find(k); print(k, s[i:i+500] if i>=0 else 'NOT FOUND')
+PY
+02:11:51 step 11 EXIT 0 <class 'dict'> ['_about', 'transcript', 'audio', 'visual', 'structure']
+02:12:00 step 12 RUN cd ~/workspace/section-zero/repo && git ls-tree 4651efc85159a19a6ac49bb8f411066b818bdda1 section-zero/jobs/plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json section-zero/jobs/plans/context/units/unit-10/TRANSCRIPT_LOCKED.md section-zero/jobs/plans/context/STANDARDS.draft.json; git log -1 --oneline FETCH_HEAD; git ls-tree FETCH_HEAD section-zero/jobs/plans/job_instances/PDF-SEG-CONTEXT-U10S1-noema-REG2/context_pack.md section-zero/jobs/plans/hq/inbox_noema/PDF-SEG-CONTEXT-U10S1-noema-REG2-submit.md
+02:12:01 step 12 EXIT 0 100644 blob 443b3db78fb022e352cd6f03c0f6f6b2c4d87cc2	section-zero/jobs/plans/context/STANDARDS.draft.json
+02:12:11 step 13 RUN cd ~/workspace/section-zero/repo && git cat-file -p adc2efa65dbe670ad9ad9750bf4a9a50335ef394 > ~/workspace/scratch/std-adc2.json && git cat-file -p 443b3db78fb022e352cd6f03c0f6f6b2c4d87cc2 > ~/workspace/scratch/std-443b.json && python3 - <<'PY'
+import json
+def rules(p):
+ d=json.load(open(p)); out={}
+ for g,v in d.items():
+  if isinstance(v,list):
+   for x in v:
+    if isinstance(x,dict) and 'id' in x: out[x['id']]=x.get('rule')
+ return out
+a=rules('/home/hatch/workspace/scratch/std-adc2.json'); b=rules('/home/hatch/workspace/scratch/std-443b.json')
+for k in ['T1','T2','V1','V5','V7','V41']:
+ print(k, 'same' if a.get(k)==b.get(k) else f"DIFF adc2={a.get(k)!r} 443b={b.get(k)!r}")
+print('ids only adc2', sorted(set(a)-set(b)), 'only 443b', sorted(set(b)-set(a)))
+PY
+02:12:11 step 13 EXIT 0 T1 same
+02:12:17 step 14 RUN git hash-object plans/job_instances/PDF-SEG-CONTEXT-U10S1-noema-REG2/context_pack.md plans/hq/inbox_noema/PDF-SEG-CONTEXT-U10S1-noema-REG2-submit.md; grep -c '^- ' plans/job_instances/PDF-SEG-CONTEXT-U10S1-noema-REG2/context_pack.md; date '+%H:%M:%S'
+02:12:17 step 14 EXIT 0 b841eb640ed55eaf3d4d4306764d53dc88c4b54b
+02:13:09 DECIDE recommend verdict yes: sample 5/5 claims correct and checks 2/2; no-explosion omission is partner-divergence finding F5 for agent to weigh, not a wrong sampled claim
+02:13:09 step 15 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx0210-asks.txt && wc -l ~/workspace/scratch/ctx0210-asks.txt && date '+%H:%M:%S'
+02:13:09 step 15 EXIT 0 26 /home/hatch/workspace/scratch/ctx0210-asks.txt
+02:13:26 step 16 RUN python3 ~/workspace/scratch/build0210.py && head -n 20 plans/hq/lane_wakeup/Context/20261217-0210.md
+02:13:26 step 16 EXIT 0 /home/hatch/workspace/section-zero/polish/plans/hq/lane_wakeup/Context/20261217-0210.md 42 asks 26
+02:13:48 step 17 RUN python3 plans/context/jobcommit.py TLDR-0210 'Context 0210 cross-review PDF-SEG-CONTEXT-U10S1-noema-REG2 evidence' --files plans/hq/lane_wakeup/Context/20261217-0210.md plans/hq/lane_wakeup/Context/20261217-0210.session.log plans/hq/asks.jsonl --author ravi
+02:13:49 step 17 EXIT 0 2026-12-17 02:13:49 QUEUED TLDR-0210 catalog/done (rowless): Context 0210 cross-review PDF-SEG-CONTEXT-U10S1-noema-REG2 evidence (3 files, depth 2)

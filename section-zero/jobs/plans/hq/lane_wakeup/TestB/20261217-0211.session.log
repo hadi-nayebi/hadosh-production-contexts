@@ -1,0 +1,18 @@
+session_id: testb-20261217-0211-faa604e6
+02:11:57 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+02:11:59 step 1 EXIT 0 fetch done
+02:11:59 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+02:11:59 step 2 EXIT 0 asks captured
+02:12:06 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0211 --side ravi --claim
+02:12:47 step 3 EXIT 0 lane_wake pick captured
+02:12:58 step 4 RUN grep lifecycle/claimed_by/submitted instance + read draft.json + type review_method
+02:12:58 step 4 EXIT 0 instance IN_REVIEW read
+02:13:10 step 5 RUN python rerun deliverable checks verbatim + balloons/purposes vs sources + pins
+02:13:11 step 5 EXIT 0 checks rerun captured
+02:13:20 step 6 RUN grep balloons in transcript, purposes in context_pack, git ls-tree pins
+02:13:20 step 6 EXIT 0 balloons/purposes/pins verified
+02:14:18 DECIDE production lens: mint-on-empty 68 entries (19 stale-pin refused, 35 production hold) yielded no new work, only fifth fallback re-review; repeats A-192/A-211, no new ask for a repeat
+02:14:18 step 7 RUN write TLDR 20261217-0211.md with asks+lens
+02:14:18 step 7 EXIT 0 TLDR written
+02:14:26 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0211 TestB wakeup fallback review REG4 --files TLDR session instance draft briefs submit --author ravi
+02:14:27 step 8 EXIT 0 jobcommit TLDR-B0211

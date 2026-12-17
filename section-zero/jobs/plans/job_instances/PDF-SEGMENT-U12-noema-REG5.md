@@ -148,7 +148,19 @@ transcript_sha: f3992f4494fbbc916955c9bb46e9fb8381077e23
 video_json: plans/context/STANDARDS.draft.json
 skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
 input_sha: 628fd89e89728011784261d4de6fa09ef35a77d5
-critique: []
+critique:
+- pass: 1
+  by: MINTCRIT
+  at: '2026-12-17T07:12:42+00:00'
+  verdict: clean
+  note: 'MINTCRIT pass 1 (C1-C11: inputs exist+pass incl V44 font/feedback file/one producer chain, same input both sides, distinct objective, exact held_on, priority, PDF focus, current type version): no findings'
+  side: ravi
+- pass: 2
+  by: Production
+  at: '2026-12-17T07:14:13+00:00'
+  verdict: flagged
+  note: 'pass2: audit p1 clean, same input_sha 628fd89e both sides, unit-12 compartment/transcript pins match actual git hash-object, objective distinct REG5. FLAG: deliverable check2 + note record-eq expect transcript_sha 488d3f02 but actual git hash-object transcript = f3992f44 (= source pin and transcript_sha field), hash test exit 1, so check can never pass as minted; same 488d in ravi REG5 copy (3 occurrences each). Standards pin 32881651 drifted to actual 51d0bd76 (known A-185). Remint/repin both REG5 copies with f3992f44 in checks; audit must compare check-embedded sha vs source pin.'
+  side: ravi
 minted_by: noema
 history:
 - 2026-12-17T07:02:00+00:00 PLANNED->PENDING minted
