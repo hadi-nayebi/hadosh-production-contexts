@@ -1,0 +1,11 @@
+session_id: fwd1142-39406ad3d9f747fa
+RUN sync.py (inherited, base forward-20261217-1115) exit 0 head 509fd977169ccb60b05c0a40181a70afa22cc9bb fetch_needed 586 fetched 49 stale lane_tldr (priority flaw, named)
+RUN fetch_targeted.py exit 0 targeted_diff 22 all 200 blob-sha verified, critical files verify True, sync dirs present
+DECIDE OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v15 / lanes.noema.yaml Forward builder max_claimed 1 at head; unclosed pairs 0418/0421/0424-xreview-noema + 20261217-1115, resp-debt escalation-only
+RUN lane_wake.py --lane Forward --worker Forward-1142 --side noema --claim SZ_HEAD_SHA=509fd977 exit 0 fallback REVIEW OPS-LANE-WAKEUP-ravi-R2, no claim
+SKIP side:ravi build work; picker-directed cross-review only, worker does not stamp
+RUN fetch review inputs (TEST report + partner instance) 200 blob-sha verified
+RUN deliverable checks verbatim from instance: check1 exit 0, check2 exit 1 reproduced; split(---,2) fm 78 lines lifecycle/claimed_by absent; real fm IN_REVIEW/TestB-0021 dup keys none; partner noema-R2 DONE
+DECIDE verdict YES recommended to responder; check2 type fault F7/A-157, IN_REVIEW not in allowed set
+BLOCKED checks 1/2 exit 0 by type fault; blocked own PDF-PANEL-IMAGE-u5p6-P3-noema-R2 + u5p7-P4-noema-R2 agent-routed
+RUN OPS-LANE-TLDR v12 deliverable check1 on this TLDR (see commit log)
