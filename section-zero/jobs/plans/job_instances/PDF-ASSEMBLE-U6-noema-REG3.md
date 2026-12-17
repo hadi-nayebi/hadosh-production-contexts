@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U6-noema-REG3
 type_version: 13
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION (graduated PDF-ASSEMBLE v13, no star, accept_output false): regression round 3 on the same unit-06 input as REG1 (A-138-fixed: segments_file PDF-SEGMENT-U6-ravi-PROD + matching ravi-PROD
   SEG-IMAGE pages), deliberately changed objective: caption_font pinned from standard V44 pdf_caption_font = PatrickHand-Regular (approved Unit 1 hand-lettering font, file plans/context/units/unit-01/fonts/PatrickHand-Regular.ttf)
@@ -162,10 +162,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Execute-0335
+claimed_at: '2026-12-17T08:37:14+00:00'
+done_at: '2026-12-17T08:39:17+00:00'
+own_minutes: 2.0
 attempts: 0
 writer: Ravi
 reviewer_writer: Ravi
@@ -203,7 +203,14 @@ input_sha: dce1191e6269e3f24ad2a3a7dffdf552a91eac18
 history:
 - 2026-12-17T06:06:20+00:00 PLANNED->PENDING minted
 - 2026-12-17T06:07:20+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T08:37:14+00:00 CLAIMABLE->CLAIMED by Execute-0335
+- 2026-12-17T08:39:17+00:00 CLAIMED->RUNNING
+- 2026-12-17T08:39:17+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-ASSEMBLE-U6-noema-REG3/unit-06.pdf
+kill_at: '2026-12-17T08:57:14+00:00'
+skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
+skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-ASSEMBLE-U6-noema-REG3/unit-06.pdf
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

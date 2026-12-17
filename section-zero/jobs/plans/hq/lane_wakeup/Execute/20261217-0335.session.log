@@ -1,0 +1,14 @@
+session_id: execute-0335-edd3f6b5917c
+RUN sync muse/sz-jobs head 1d0845914561a0a9231a360cd6319add5df174d4 changed-files fetch 44 exit 0; sync-set five present
+RUN read OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema.yaml Execute=builder exit 0
+DECIDE fresh v15/v15 supersedes body v10/v9; report in plans/hq/lane_wakeup/Execute/; resp-debt 0325 escalation only, still pick
+RUN lane_wake --lane Execute --worker Execute-0335 --side noema --claim exit 0 CLAIMED PDF-ASSEMBLE-U6-noema-REG3 kill_at 2026-12-17T08:57:14+00:00; killed PDF-SEG-DRAFT-U7S1-noema-REG1; SKIPPED PDF-ASSEMBLE REG5 x5 standards unreadable plans/context/STANDARDS.json absent
+RUN read instructions file Execute-0335-PDF-ASSEMBLE-U6-noema-REG3.md full exit 0; history files U8-ravi-REG5 U11-ravi-REG4 0325 TestB-0139 _later/PDF-ASSEMBLE
+RUN fetch font PatrickHand-Regular.ttf at pinned sha fb45ccdb + TestB 0139 exit 0; panel image sha256 P1-P10 all match pages.json exit 0
+DECIDE page1 score/changes/gaps verbatim from mint pin, never re-ran pdfscore; scene lines S1-S4 from segments_file ids; panels P1-P10 story order 4/page
+RUN build unit-06.pdf matplotlib pdf.fonttype 42 PatrickHand exit 0; arrow glyph missing in font, replaced with -> on page1, rebuilt exit 0; caption clip P3 fixed layout, rebuilt exit 0; rendered pages 1,2,4 looked: score block present, panels upright, no blank/duplicated page
+RUN record.txt + panel-map --emit exit 0 PASS + submit note exit 0
+RUN deliverable checks verbatim 8/8 exit 0 (pdf sha_record segment_coverage scene_lines panel_map hq_note score_source caption_font)
+RUN jobs.py seal exit 1 ENG-COMMIT FAILED jobcommit no job file ENG-seal-08391217, instance restored
+DECIDE seal --no-commit engine fields only exit 0 SUBMITTED own 2.0, commit direct one batch instead of queue
+SKIP PDF-ASSEMBLE REG5 candidates standards file absent locally (picker skip, not worker pick)
