@@ -1,0 +1,67 @@
+[
+ {
+  "job_id": "TLDR-B1758",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1758.md",
+   "hq/lane_wakeup/TestB/20261217-1758.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1758 cross-review PDF-LEGIBILITY-U14-noema-R13 evidence yes 6/6 already DONE ravi-approve2 race A-176",
+  "enqueued_at": 1797548635.0913768
+ },
+ {
+  "job_id": "TLDR-1759",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1758-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1758-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1758 accept",
+  "enqueued_at": 1797548677.3753836
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1713-N2633",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73089.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-17 18:34 EST",
+  "enqueued_at": 1797548687.2184553
+ },
+ {
+  "job_id": "SYNC-MERGE-1804",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/72901.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ }
+]
