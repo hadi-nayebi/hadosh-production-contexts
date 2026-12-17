@@ -1,0 +1,11 @@
+session_id: learning-0317-worker-7f2a91c4d6e0
+RUN sync.py diff-first fetch 49 exit 0 head ff9ba77f05e0e0bb5bc78fed65dc174dd61ff417 wanted_diff 469 deferred 420
+DECIDE previous Learning 20261216-2237 pair closed 32/32, claim attempt allowed
+RUN lane_wake.py --lane Learning --worker Learning-0317 --side noema --claim exit 0 review-assignment PDF-FRESH-CHECK-U9-ravi-R3
+BLOCKED no CLAIMABLE condenser instance; OPS-CONDENSE/OPS-LIAISON-SWEEP zero instances ever
+RUN fetch fresh instance+type+submit note (3 blobs) exit 0; fresh lifecycle DONE
+RUN pdf_fresh_check.py minted strings exit 2/2/2/0
+RUN jobs.py run-checks PDF-FRESH-CHECK-U9-ravi-R3 exit 1 V44 missing, pin unresolved
+RUN pairing/condenser census from head tree exit 0
+SKIP review stamp (worker never stamps; instance already DONE)
+DECIDE picked none shape, findings carry review; actions route mint/stale-mirror/recheck
