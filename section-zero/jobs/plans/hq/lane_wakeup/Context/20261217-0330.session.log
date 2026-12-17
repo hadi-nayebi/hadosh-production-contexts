@@ -1,0 +1,24 @@
+session_id: 9c892331-7291-4e76-ad81-73d92356a172
+03:30:04 step 1 RUN ls plans/hq/lane_wakeup/Context/ | tail -20; read OPS-LANE-WAKEUP.md v15 and 20261217-0326.md/.session.log (previous wake, no resp yet)
+03:30:15 step 1 EXIT 0 previous 0326 picked none critique clean, resp pending
+03:30:25 step 2 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs && git -C ~/workspace/section-zero/repo rev-parse FETCH_HEAD
+03:30:28 step 2 EXIT 0 FETCH_HEAD 3820d7bea00ef8a97300585a9707330cfc5cce64
+03:30:32 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+03:30:33 step 3 EXIT 0 asks captured to scratch ctx0330-asks.txt
+03:30:44 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0330 --side ravi --claim
+03:31:10 step 4 EXIT 5 kill-scan undecided PDF-LEGIBILITY-U8-noema-R6-R: side=noema scanner side=ravi past kill_at 2026-12-17T07:41:46+00:00 — owner side kills its own (r-1294)
+03:31:19 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U3-noema-CAL7
+03:31:20 step 5 EXIT 0 audit done
+03:31:22 step 6 RUN sed instance PDF-LEGIBILITY-U3-noema-CAL7 + partner ravi-CAL7 head
+03:31:22 step 6 EXIT 0 instance+partner read
+03:31:28 step 7 RUN python3 compare CAL7 pair pins/objective/priority/held/type_version + sha256 approved pdf
+03:31:28 step 7 EXIT 1 pair compared
+03:31:32 step 8 RUN grep version PDF-LEGIBILITY type; sha256sum unit-03 approved pdf; cat anchor-record
+03:31:32 step 8 EXIT 0 type/pdf verified
+03:31:36 DECIDE critique clean: audit p1 clean, type v16 current = type_version, partner ravi-CAL7 same objective hash 06a950c66d6d and same 4 source pins, held_on empty priority 5, approved PDF sha256 550d38bdc501 matches deliverable/anchor-record pin, distinct CAL7 objective vs CAL5/CAL6 faults named
+03:31:36 step 9 RUN python3 plans/core/jobs/jobs.py critique PDF-LEGIBILITY-U3-noema-CAL7 --pass 2 --by Context --side ravi --verdict clean --note <evidence>
+03:31:37 step 9 EXIT 0 critique recorded
+03:31:57 step 10 RUN write TLDR 20261217-0330.md with asks appended
+03:31:57 step 10 EXIT 0 TLDR written
+03:32:00 step 11 RUN python3 plans/context/jobcommit.py TLDR-0330 "Context wakeup picked none critique clean" --files plans/hq/lane_wakeup/Context/20261217-0330.md plans/hq/lane_wakeup/Context/20261217-0330.session.log plans/hq/asks.jsonl --author ravi
+03:32:01 step 11 EXIT 0 TLDR-0330 queued

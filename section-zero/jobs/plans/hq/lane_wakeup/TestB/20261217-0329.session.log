@@ -1,0 +1,16 @@
+session_id: testb-worker-20261217-0329-6d75
+03:29:39 step 1 RUN git fetch muse/sz-jobs + asks seen/open + read prev TLDR 0326
+03:29:45 step 1 EXIT 0 fetch FETCH_HEAD 3820d7bea00e, asks seen/open 43 repeated, prev 0326 read
+03:29:45 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0329 --side ravi --claim
+03:30:57 step 2 EXIT 5 nothing pickable, critique job PDF-LEGIBILITY-U3-noema-CAL7 pass 2, resp-debt=1, mint-on-empty backlog freeze
+03:30:57 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U3-noema-CAL7
+03:31:44 step 3 EXIT 0 audit p1 clean; read CAL7 pair, pins 4/4 match git hash-object both copies, pdf sha256 550d38bd matches, panel_ids+anchor-record identical blobs, V43/min9/360-430 aligned
+03:31:44 DECIDE pass2 flagged: embedded type snapshot version:13 vs type_version:16 both copies unfixed since pass1 (Production 08:17Z), body steps v13; same fault A-242 family
+03:31:44 step 4 RUN python3 plans/core/jobs/jobs.py critique PDF-LEGIBILITY-U3-noema-CAL7 --pass 2 --by TestB --side ravi --verdict flagged --note <evidence>
+03:31:51 step 4 EXIT 0 critique pass2 flagged queued ENG-critique-03314437
+03:31:51 step 5 RUN asks.py add MINT CAL7 v13 snapshot + lens production
+03:32:08 step 5 EXIT 0 ask A-248 added, lens production
+03:32:08 step 6 RUN write TLDR 20261217-0329.md
+03:32:08 step 6 EXIT 0 TLDR written
+03:32:08 step 7 RUN jobcommit TLDR-B0329 with TLDR+log+asks
+03:32:09 step 7 EXIT 0 jobcommit done
