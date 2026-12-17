@@ -351,20 +351,26 @@ def audit(iid, fm, cache, tv):
             f.append(("C2", f"depends_on {d} is {dfm.get('lifecycle')} (input can never arrive)", "remint on live producer"))
     # C3 same input both sides
     pid = pair_id(iid)
-    if pid and t not in ("OPS-LANE-WAKEUP", "OPS-LANE-RESPOND"):
+    if pid:
         pfm = _fm_of(pid, cache)
         if pfm is None:
-            f.append(("C3", f"no paired copy {pid}", "mint other side on same input (or claim-deadline covers)"))
+            # lane rounds run per side chat, so a missing pair is not a C3 fault;
+            # every other type needs both copies on one input
+            if t not in ("OPS-LANE-WAKEUP", "OPS-LANE-RESPOND"):
+                f.append(("C3", f"no paired copy {pid}", "mint other side on same input (or claim-deadline covers)"))
         else:
             # pass-2 refinement: a side-own upstream chain (CAL/REG chains each side runs itself) differs
             # only by the side token in producer paths; that is the same input, not a repin fault
             _n = lambda x: re.sub(r"-(ravi|noema)-", "-SIDE-", x)
             a = sorted(_n(_src(s)[0]) for s in fm.get("source") or [])
             b = sorted(_n(_src(s)[0]) for s in pfm.get("source") or [])
-            if a != b and pfm.get("lifecycle") not in ("INVALIDATED", "KILLED"):
+            if a != b and t not in ("OPS-LANE-WAKEUP", "OPS-LANE-RESPOND") and pfm.get("lifecycle") not in ("INVALIDATED", "KILLED"):
                 f.append(("C3", f"paired copy {pid} pins different inputs", "repin both to one input"))
             # C13 pair outputs must be side-owned (n-2436 RAISE10 U6 R4: both copies
-            # targeted one unit-dir report+log, second run overwrites first evidence)
+            # targeted one unit-dir report+log, second run overwrites first evidence).
+            # Applies to lane rounds too: C3 input pairing is exempt there (each side
+            # chat wakes on its own report), but a shared report/resp target still
+            # lets the second lane run overwrite the first lane's evidence.
             def _tgts(x):
                 out = set()
                 for k in ("target_files", "may_create_paths"):
@@ -591,6 +597,21 @@ def selftest():
     _j1 = dict(_c3, target_files=["plans/job_instances/S-ravi-CAL.md"], may_create_paths=_jp)
     _j2 = dict(_c3n, target_files=["plans/job_instances/S-noema-CAL.md"], may_create_paths=_jp)
     chk("C13 shared JSON pointers clean", not any(c == "C13" for c, *_ in audit("S-ravi-CAL", _j1, {"S-ravi-CAL": _j1, "S-noema-CAL": _j2}, {"PDF-SEG-IMAGE": 12})))
+    _lw = {"type_id": "OPS-LANE-WAKEUP", "lifecycle": "PENDING", "run_kind": "test", "type_version": 15,
+           "version": 15, "objective": "Test round R3 OPS-LANE-WAKEUP v15 " + "x" * 40,
+           "source": [{"path": "plans/hq/lane_wakeup/Execute/a.md"}],
+           "target_files": ["plans/hq/lane_wakeup/Execute/TEST-shared.md"],
+           "may_create_paths": ["plans/hq/lane_wakeup/Execute/TEST-shared.md"]}
+    _lwn = dict(_lw, source=[{"path": "plans/hq/lane_wakeup/Production/b.md"}])
+    _lwa = audit("OPS-LANE-WAKEUP-ravi-R3", _lw, {"OPS-LANE-WAKEUP-noema-R3": _lwn}, {"OPS-LANE-WAKEUP": 15})
+    chk("C13 lane shared report target flagged", any(c == "C13" for c, *_ in _lwa))
+    chk("C3 lane different inputs still exempt", not any(c == "C3" for c, *_ in _lwa))
+    _lwn2 = dict(_lwn, target_files=["plans/hq/lane_wakeup/Production/TEST-ravi.md"],
+                 may_create_paths=["plans/hq/lane_wakeup/Production/TEST-ravi.md"])
+    _lw2 = dict(_lw, target_files=["plans/hq/lane_wakeup/Execute/TEST-noema.md"],
+                may_create_paths=["plans/hq/lane_wakeup/Execute/TEST-noema.md"])
+    chk("C13 lane side-named targets clean", not any(c == "C13" for c, *_ in audit(
+        "OPS-LANE-WAKEUP-ravi-R3", _lw2, {"OPS-LANE-WAKEUP-noema-R3": _lwn2}, {"OPS-LANE-WAKEUP": 15})))
     # TLDR-0310b plants: string-form source pins + embedded *_sha (U11-R8 fault)
     _tf = os.path.join(d, "std.json"); open(_tf, "wb").write(b"{}")
     _good = hashlib.sha256(b"{}").hexdigest()

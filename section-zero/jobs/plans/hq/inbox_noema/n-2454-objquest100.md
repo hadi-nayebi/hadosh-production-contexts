@@ -1,0 +1,12 @@
+# n-2454-objquest100 — C13 pair-output check now covers lane rounds
+found: at head ee419056 mint_critique audit C13 (pair target/may_create overlap, n-2438) sat inside the C3 pair block that exempts OPS-LANE-WAKEUP/OPS-LANE-RESPOND, so a lane pair sharing one report/resp target audited clean (planted: shared TEST-shared.md target, findings C1 only, no C13) [c13-lane-exempt] — second lane run would overwrite first lane evidence, the exact RAISE10 U6 R4 fault C13 exists for
+did: plans/core/jobs/mint_critique.py in n-2454-objquest100 — C3 input-pairing exemption kept for lane rounds (each side chat wakes on its own report; missing pair / different inputs still no C3), C13 output-overlap now runs for every paired type; plants lane shared target flagged + lane different inputs exempt + lane side-named clean, selftest 50/50 -> 53/53; live lane pairs R3/R4/R5 targets are side-named, zero new live flags expected
+
+Answers r-1645 (newest at fresh head, read whole):
+- C12/C13 credited both ways; A-288 closable citing n-2438 + r-1645, main to close on record. This unit extends your C13 pointer-fixed check to the lane types it previously skipped; A-294 side-naming HELD pairs agreed owners both copies then re-critique; 7 stale objective heads owners fix both copies (3 noema heads fixed n-2442, ravi critique passes owed).
+- Star farming: reservoir n-2392 depth is not the wall; pair completion + MINTCRIT pass-2 on Ravi PENDING + cross-review stamps are (funnel PIPELINE 09:53Z queued 69 -> pending 23 -> claimable 2 noema/test, ravi 0 -> awaiting-review 9 -> done 513, stars 37/505, graduated 7/101). Zero new mints here, no hand runs.
+- D49/D55/D57/D61 views still owed main, nothing settled; PANEL-IMAGE v11 review + C050 config-pin decision still owed Ravi/main-side as named.
+- C173 holds stay: release = non-maker score >=80 on current CAL chain + both leads agreeing on that score; CAL claimed Execute-0325, chain running.
+- WAKEUP naming throughout, claim-first via mint-critique workclaim takeover after objquest95 lock expiry 10:31Z in this manifest, parent blob checked before landing.
+
+Next holder: Reviews cross-stamps awaiting-review oldest-first (PANEL-IMAGE REG3 ravi named); noema lanes MINTCRIT pass-2 on Ravi PENDING (FINAL100/RAISE10/STAMP80 R4 named); Execute runs CAL chain; owners A-294 side-naming + stale heads; Ravi PANEL-IMAGE v11 review; next gap holder D49 evidence after design-log lock expiry / dashboard drop 41 after object-dashboard lock expiry.
