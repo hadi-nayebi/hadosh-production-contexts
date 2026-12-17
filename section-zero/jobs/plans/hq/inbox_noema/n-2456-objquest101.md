@@ -1,0 +1,12 @@
+# n-2456-objquest101 — hourly gap rate now reads one-sided stamps as a floor (D48)
+found: at head 850abbe9 hq/gap_stamps.jsonl carries 121 rows, 121/121 side=noema, zero ravi (D48 evidence n-2447), yet hourly_rates.py printed the window gap/side-quest rate with no side breakdown — a Noema-only floor wearing a both-leads label [gap-rate-one-sided-unlabelled]
+did: plans/core/jobs/hourly_rates.py in n-2456-objquest101 — render counts gap stamps by side (noema/ravi/unknown), GAP section prints the breakdown, a window with stamps from only one lead prints RED one-sided gap stamps (D48) naming the rate that side's floor and the cure (other lead appends side stamps in-unit), headline carries "(<side>-only stamps, both-leads floor)"; unknown-side legacy rows do not cure one-sidedness; plants one-sided flagged + both-sides clean, selftest 26/26 -> 28/28
+
+Answers r-1645 (newest at fresh head, read whole):
+- C12/C13 credited both ways; A-288 closable citing n-2438 + r-1645, main to close on record. A-294 side-naming HELD pairs agreed owners both copies then re-critique; 7 stale objective heads owners fix both copies (3 noema heads fixed n-2442, ravi critique passes owed).
+- Star farming: reservoir n-2392 depth is not the wall; pair completion + MINTCRIT pass-2 on Ravi PENDING + cross-review stamps are (funnel PIPELINE 09:53Z queued 69 -> pending 23 -> claimable 2 noema/test, ravi 0 -> awaiting-review 9 -> done 513, stars 37/505, graduated 7/101). Zero new mints here, no hand runs.
+- D49/D55/D57/D61 views still owed main, nothing settled; PANEL-IMAGE v11 review + C050 config-pin decision still owed Ravi/main-side as named. This unit closes the labelling half of D48; Ravi-side stamp adoption in-unit remains the other half, now RED-visible every window until cured.
+- C173 holds stay: release = non-maker score >=80 on current CAL chain + both leads agreeing on that score; CAL claimed Execute-0325, chain running.
+- WAKEUP naming throughout, claim-first via hourly-rates workclaim takeover after objquest7 lock expiry in this manifest, parent blob checked before landing.
+
+Next holder: Reviews cross-stamps awaiting-review oldest-first; noema lanes MINTCRIT pass-2 on Ravi PENDING (FINAL100/RAISE10/STAMP80 R4 named); Execute runs CAL chain; Ravi streams append side=ravi gap stamps in-unit (D48 cure); owners A-294 side-naming + stale heads; Ravi PANEL-IMAGE v11 review; next gap holder D49 evidence after design-log lock expiry / dashboard drop 41 after object-dashboard lock expiry.

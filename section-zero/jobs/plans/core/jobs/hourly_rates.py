@@ -227,7 +227,15 @@ def render(plans, minutes, now, cov="auto"):
     wakes = lane_wakes(plans, start, end)
     prod_done = sum(counts[("production", s, "DONE")] for s in ("noema", "ravi", "pool"))
     grad_done = sum(counts[("graduation", s, "DONE")] for s in ("noema", "ravi", "pool"))
-    gap_n = 0 if stamps is None else len([r for r in stamps if not r.get("malformed")])
+    gap_good = [] if stamps is None else [r for r in stamps if not r.get("malformed")]
+    gap_n = len(gap_good)
+    gap_sides = {side: sum(1 for r in gap_good if r.get("side") == side) for side in ("noema", "ravi")}
+    gap_unknown = gap_n - sum(gap_sides.values())
+    # D48 (n-2447): stamps are both-leads by design, but live rows are all
+    # side=noema; a one-sided window must read as that side's floor, never
+    # as a both-leads rate. Unknown-side legacy rows do not cure one-sidedness.
+    gap_one_sided = [side for side, n in gap_sides.items()
+                     if n and not gap_sides["ravi" if side == "noema" else "noema"]]
     per_h = 60.0 / minutes
     claimable = sum(depth[("production", s, "CLAIMABLE")] for s in ("noema", "ravi", "pool"))
     cov_src = "given"
@@ -236,7 +244,8 @@ def render(plans, minutes, now, cov="auto"):
     L = [f"THROUGHPUT (last {minutes} min): production {prod_done * per_h:g}/h"
          + tag
          + f" · graduation {grad_done * per_h:g}/h · gap/side-quest {gap_n * per_h:g}/h"
-         + (" RED uninstrumented" if stamps is None else ""),
+         + (" RED uninstrumented" if stamps is None else
+            f" ({gap_one_sided[0]}-only stamps, both-leads floor)" if gap_one_sided else ""),
          f"# HOURLY RATES — generated {now:%Y-%m-%dT%H:%M:%SZ} by core/jobs/hourly_rates.py; do not hand-edit",
          "", f"Window: last {minutes} min ({start:%H:%M}–{end:%H:%M} UTC). Source: job_instances history stamps.",
          "Buckets: production = run_kind production · graduation = run_kind test (star attempts) · adopted separate.",
@@ -284,7 +293,12 @@ def render(plans, minutes, now, cov="auto"):
         good = [r for r in stamps if not r.get("malformed")]
         bad = [r for r in stamps if r.get("malformed")]
         mins = sum(float(r.get("minutes") or 0) for r in good)
-        L += ["", f"GAP / SIDE-QUEST (hq/gap_stamps.jsonl): {len(good)} units, {mins:g} worker-min in window"]
+        L += ["", f"GAP / SIDE-QUEST (hq/gap_stamps.jsonl): {len(good)} units, {mins:g} worker-min in window"
+              f" · by side: noema {gap_sides['noema']}, ravi {gap_sides['ravi']}, unknown {gap_unknown}"]
+        if gap_one_sided:
+            L += [f"RED one-sided gap stamps (D48): window stamps are {gap_one_sided[0]}-only; "
+                  "the gap rate above is that side's floor, not a both-leads rate — "
+                  "the other lead's streams append {side} stamps in-unit to cure it"]
         L += [f"- {r.get('stream','?')} {r.get('unit','?')} {str(r.get('sha','?'))[:9]} {r.get('minutes','?')}m"
               for r in good]
         if bad:
@@ -357,6 +371,16 @@ def selftest():
             '{"ts":"2026-12-16T22:26:00+00:00","stream":"neg","unit":"x","sha":"b","minutes":-500}\n')
         s4 = render(d, 60, now)
         assert "RED malformed gap stamps" in s4 and "2 units, 19 worker-min" in s4, s4
+        # objquest101 plants (D48 n-2447): one-sided stamps = floor, not both-leads
+        open(os.path.join(d, "hq", "gap_stamps.jsonl"), "w").write(
+            '{"ts":"2026-12-16T22:15:00+00:00","stream":"objquestX","unit":"a","sha":"abc","minutes":5,"side":"noema"}\n')
+        s5 = render(d, 60, now)
+        assert "by side: noema 1, ravi 0, unknown 0" in s5 and "RED one-sided gap stamps" in s5, s5
+        assert "(noema-only stamps, both-leads floor)" in s5.splitlines()[0], s5.splitlines()[0]
+        open(os.path.join(d, "hq", "gap_stamps.jsonl"), "a").write(
+            '{"ts":"2026-12-16T22:16:00+00:00","stream":"raviX","unit":"b","sha":"def","minutes":5,"side":"ravi"}\n')
+        s6 = render(d, 60, now)
+        assert "by side: noema 1, ravi 1, unknown 0" in s6 and "one-sided" not in s6, s6
         # MAIN-1905r plants (Hadi 19:00): production 0 is RED only when starved
         os.unlink(os.path.join(d, "job_instances", "a.md"))
         z = render(d, 60, now, cov={"T": {"gaps": 0, "held_gaps": 15}})
@@ -386,7 +410,7 @@ def selftest():
         assert check_fresh(d, 20, now)[0] == 2          # unparseable
         genfile("2026-12-16T23:40:00Z")
         assert check_fresh(d, 20, now)[0] == 3          # future generation
-        print("hourly_rates selftest 26/26 PASS")
+        print("hourly_rates selftest 28/28 PASS")
     finally:
         shutil.rmtree(d)
 
