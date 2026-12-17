@@ -17,7 +17,7 @@ Usage (run from the repo root that contains plans/):
   cal_verdict.py --selftest                        planted cases on synthetic PNGs
 Env overrides: CAL_ROOT (dir containing plans/), CAL_GIT_MIRROR, CAL_GIT_PREFIX, SZ_PRODUCTION_HOLDS.
 """
-import os, sys, re, json, glob, hashlib, subprocess, tempfile, datetime
+import os, sys, re, json, glob, hashlib, subprocess, tempfile, datetime, math
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -77,6 +77,8 @@ class Ctx:
         if self.head:
             b = self.git("show", f"{self.head}:{self.prefix}{rel}", binary=True)
             if b is not None: return b, "git"
+        if not isinstance(rel, str) or os.path.isabs(rel) or os.path.normpath(rel).startswith(".." + os.sep) or os.path.normpath(rel) == "..":
+            return None, "missing"
         p = os.path.join(self.root, rel)
         if os.path.isfile(p): return open(p, "rb").read(), "local"
         return None, "missing"
@@ -95,16 +97,42 @@ def sha256_file(p):
 
 def front_matter(path):
     import yaml
-    t = open(path).read()
-    m = re.match(r"^---\n(.*?)\n---", t, re.S)
-    return (yaml.safe_load(m.group(1)) or {}) if m else {}
+    try:
+        t = open(path, errors="replace").read()
+        m = re.match(r"^---\n(.*?)\n---", t, re.S)
+        fm = yaml.safe_load(m.group(1)) if m else {}
+    except Exception:
+        return {"_malformed_front_matter": True}
+    return fm if isinstance(fm, dict) else {"_malformed_front_matter": True}
+
+
+def safe_version(v):
+    if isinstance(v, bool): return None
+    if isinstance(v, int): return v
+    if isinstance(v, float) and v.is_integer(): return int(v)
+    if isinstance(v, str) and re.fullmatch(r"\d+", v.strip()): return int(v.strip())
+    return None
+
+
+def norm(v):
+    return v.strip().lower() if isinstance(v, str) else v
+
+
+def anchor_key(panel):
+    """Anchor identity is the approved bytes (sha256), never the path spelling: ./x, x//y and a copy
+    of the same anchor under another name are one anchor, not distinct coverage."""
+    sha = (panel.get("inputs", {}).get("composition_ref", {}) or {}).get("sha256")
+    return sha or panel.get("anchor")
 
 
 def provenance(text):
-    out = {}
+    out, dups = {}, set()
     for ln in (text or "").splitlines():
         if ":" in ln:
-            k, v = ln.split(":", 1); out[k.strip()] = v.strip()
+            k, v = ln.split(":", 1); k = k.strip()
+            if k in out: dups.add(k)
+            out[k] = v.strip()
+    out["_duplicate_keys"] = sorted(dups)
     return out
 
 
@@ -116,26 +144,31 @@ def panel_candidates(ctx, type_id):
     out = []
     for f in sorted(glob.glob(os.path.join(ctx.inst, f"{type_id}-*.md"))):
         fm = front_matter(f)
+        if fm.get("_malformed_front_matter"):
+            out.append((os.path.basename(f)[:-3], f, fm)); continue
         if fm.get("type_id") != type_id or fm.get("ref_kind") != "approved_panel": continue
-        iid = fm.get("instance_id") or os.path.basename(f)[:-3]
+        iid = fm.get("instance_id") if isinstance(fm.get("instance_id"), str) and fm.get("instance_id") else os.path.basename(f)[:-3]
         if not (re.search(r"-R\d+$", iid) or iid.endswith("-CAL") or fm.get("calibration")): continue
         out.append((iid, f, fm))
     return out
 
 
 def score_panel(ctx, iid, fm):
-    rec = {"iid": iid, "side": fm.get("side"), "lifecycle": fm.get("lifecycle"), "type_version": fm.get("type_version"),
+    rec = {"iid": iid, "side": norm(fm.get("side")), "lifecycle": fm.get("lifecycle"), "type_version": fm.get("type_version"),
            "panel": fm.get("panel_id"), "anchor": fm.get("composition_ref"), "inputs": {}, "fail": []}
     th = {}
     for k in ("comp_min", "halo_max", "seam_max", "inset_max"):
         v = fm.get(k)
-        try: th[k] = float(v)
-        except (TypeError, ValueError): rec["fail"].append(f"{k} unfilled")
+        try:
+            fv = float(v)
+            if isinstance(v, bool) or not math.isfinite(fv) or fv < 0: raise ValueError
+            th[k] = fv
+        except (TypeError, ValueError): rec["fail"].append(f"{k} unfilled or not a finite non-negative threshold")
     rec["thresholds"] = th
     paths = {}
     for k in ("composition_ref", "plate_file", "image_file", "overlay_mask_file", "provenance_file"):
         rel = fm.get(k)
-        if not rel: rec["fail"].append(f"{k} not in front matter"); continue
+        if not isinstance(rel, str) or not rel.strip(): rec["fail"].append(f"{k} not in front matter"); continue
         p, src, sha = ctx.materialise(rel)
         rec["inputs"][k] = {"path": rel, "src": src, "sha256": sha}
         if p is None: rec["fail"].append(f"{k} missing ({rel})"); continue
@@ -147,6 +180,7 @@ def score_panel(ctx, iid, fm):
     if not want: rec["fail"].append("composition_ref_sha256 not recorded (anchor unpinned)")
     if "provenance_file" in paths:
         pv = provenance(open(paths["provenance_file"], errors="replace").read())
+        if pv.get("_duplicate_keys"): rec["fail"].append(f"provenance duplicate keys {pv['_duplicate_keys']}")
         for pk, ik in (("composition_ref_sha", "composition_ref"), ("plate_sha", "plate_file"), ("image_sha", "image_file")):
             g = rec["inputs"].get(ik, {}).get("sha256")
             if pv.get(pk) and g and pv[pk] != g: rec["fail"].append(f"provenance {pk} != sha256({ik})")
@@ -173,10 +207,12 @@ def aesthetic(ctx, type_id, counted_iids):
     files, app = [], []
     for f in sorted(glob.glob(os.path.join(ctx.score_dir(type_id), "SCORE-*.md"))):
         t = open(f, errors="replace").read()
-        named = sorted(i for i in counted_iids if i in t)
-        m = re.search(r"(?im)^\W*(?:type-level\s+)?verdict\W*:?\W*(PASS|FAIL)", t)
+        named = sorted(i for i in counted_iids if re.search(r"(?<![A-Za-z0-9-])" + re.escape(i) + r"(?![A-Za-z0-9-])", t))
+        found = {x.upper() for x in re.findall(r"(?im)^\W*(?:type-level\s+)?verdict\W*:?\W*(PASS|FAIL)", t)}
+        # conflicting verdict lines in one score file are a FAIL, never first-line-wins
+        verdict = "FAIL" if "FAIL" in found else ("PASS" if found else None)
         rel = os.path.relpath(f, ctx.root)
-        e = {"file": rel, "sha256": sha256_file(f), "names_counted": named, "verdict": m.group(1).upper() if m else None}
+        e = {"file": rel, "sha256": sha256_file(f), "names_counted": named, "verdict": verdict}
         files.append(e)
         if named and e["verdict"]: app.append(e)
     if any(e["verdict"] == "FAIL" for e in app): status = "failed"
@@ -187,23 +223,28 @@ def aesthetic(ctx, type_id, counted_iids):
 
 
 def candidate_hashes(ctx, type_id):
-    return {iid: sha256_file(f) for iid, f, fm in panel_candidates(ctx, type_id)}
+    out = {}
+    for iid, f, fm in panel_candidates(ctx, type_id):
+        key = iid if iid not in out else f"{iid}#{os.path.basename(f)}"
+        out[key] = sha256_file(f)
+    return out
 
 
 def verdict_panel_image(ctx, type_id):
     cands = panel_candidates(ctx, type_id)
-    versions = [int(fm.get("type_version") or 0) for _, _, fm in cands]
+    versions = [v for v in (safe_version(fm.get("type_version")) for _, _, fm in cands) if v is not None]
     cur = max(versions) if versions else None
-    panels, not_counted = [], []
+    panels, not_counted, seen = [], [], set()
     for iid, f, fm in cands:
-        if fm.get("lifecycle") != "DONE" or int(fm.get("type_version") or 0) != cur:
-            not_counted.append({"iid": iid, "side": fm.get("side"), "lifecycle": fm.get("lifecycle"), "type_version": fm.get("type_version")})
+        if fm.get("_malformed_front_matter") or norm(fm.get("lifecycle")) != "done" or safe_version(fm.get("type_version")) != cur or iid in seen:
+            not_counted.append({"iid": iid, "side": norm(fm.get("side")), "lifecycle": fm.get("lifecycle"), "type_version": fm.get("type_version")})
             continue
+        seen.add(iid)
         panels.append(score_panel(ctx, iid, fm))
     sides = {}
     for s in LEADS:
         mine = [p for p in panels if p["side"] == s]
-        sides[s] = {"counted": len(mine), "passing_anchors": sorted({p["anchor"] for p in mine if p["pass"]}),
+        sides[s] = {"counted": len(mine), "passing_anchors": sorted({anchor_key(p) for p in mine if p["pass"] and anchor_key(p)}),
                     "failing": [p["iid"] for p in mine if not p["pass"]]}
         sides[s]["passing_n"] = len(sides[s]["passing_anchors"])
     coverage = all(sides[s]["passing_n"] >= MIN_PASSING_PER_SIDE for s in LEADS)
@@ -231,8 +272,8 @@ def unscorable(ctx, type_id):
     cal = []
     for f in sorted(glob.glob(os.path.join(ctx.inst, f"{type_id}-*.md"))):
         fm = front_matter(f)
-        if fm.get("type_id") == type_id and (fm.get("calibration") or (fm.get("instance_id") or "").endswith("-CAL")):
-            cal.append({"iid": fm.get("instance_id"), "side": fm.get("side"), "lifecycle": fm.get("lifecycle"), "type_version": fm.get("type_version")})
+        if fm.get("type_id") == type_id and (fm.get("calibration") or (fm.get("instance_id") if isinstance(fm.get("instance_id"), str) else "").endswith("-CAL")):
+            cal.append({"iid": fm.get("instance_id") if isinstance(fm.get("instance_id"), str) else os.path.basename(f)[:-3], "side": norm(fm.get("side")), "lifecycle": fm.get("lifecycle"), "type_version": fm.get("type_version")})
     return {"type": type_id, "deterministic": "no deterministic calibration round yet", "release_ready": False,
             "existing_cal_instances": cal,
             "needed": (f"a registered deterministic scorer in cal_verdict.SCORERS for {type_id} plus one DONE calibration "
@@ -269,8 +310,14 @@ def cmd_release_check(ctx, type_id):
     same applicable score files), release_ready true, and the hold entry has both leads in its release agreement."""
     out = ctx.out_path(type_id)
     if not os.path.exists(out): return 1, f"REFUSE {type_id}: no verdict file {os.path.relpath(out, ctx.root)} (run score --write)"
+    def no_dups(pairs):
+        d = {}
+        for k, val in pairs:
+            if k in d: raise ValueError(f"duplicate key {k}")
+            d[k] = val
+        return d
     try:
-        v = json.load(open(out))
+        v = json.load(open(out), object_pairs_hook=no_dups)
         for k in ("type", "release_ready", "generated_at", "instance_md_sha256", "deterministic", "aesthetic"):
             if k not in v: raise KeyError(k)
         if v["type"] != type_id or not isinstance(v["release_ready"], bool) or not isinstance(v["instance_md_sha256"], dict):
@@ -287,6 +334,9 @@ def cmd_release_check(ctx, type_id):
             return 1, f"REFUSE {type_id}: verdict stale vs score file {e['file']}"
     if not v["release_ready"]:
         return 1, f"REFUSE {type_id}: release_ready false ({v.get('not_ready_because')})"
+    if v.get("deterministic") != "PASS" or v.get("both_side_coverage") is not True or \
+            not isinstance(v.get("aesthetic"), dict) or v["aesthetic"].get("status") not in ("scored_pass", "judgment_owed"):
+        return 1, f"REFUSE {type_id}: verdict fields contradict release_ready (deterministic={v.get('deterministic')!r} coverage={v.get('both_side_coverage')!r} aesthetic={v.get('aesthetic')!r})"
     holds = production_holds.load(ctx.holds)
     if production_holds.BROKEN in holds: return 1, f"REFUSE {type_id}: {holds[production_holds.BROKEN]}"
     h = holds.get(type_id)
@@ -297,7 +347,10 @@ def cmd_release_check(ctx, type_id):
     if field not in h:
         return 1, (f"REFUSE {type_id}: hold has no release_agreed_by (agreed_by {h.get('agreed_by')} records the hold, not its release); "
                    f"both leads add release_agreed_by [ravi, noema] when they release")
-    who = {str(x).lower() for x in (h.get(field) or [])}
+    raw_who = h.get(field)
+    if not isinstance(raw_who, list) or not all(isinstance(x, str) for x in raw_who):
+        return 1, f"REFUSE {type_id}: hold {field} is not a list of lead names"
+    who = {x.strip().lower() for x in raw_who}
     missing = [l for l in LEADS if l not in who]
     if missing: return 1, f"REFUSE {type_id}: hold {field} lacks {missing} (release is a both-lead act)"
     return 0, f"READY {type_id}: verdict fresh, release_ready, hold {field} {sorted(who)}; leads may set status released (this script never does)"
@@ -369,6 +422,25 @@ def selftest():
     open(os.path.join(sd, "SCORE-new.md"), "w").write("T-PANEL-a1-ravi-R1 T-PANEL-a1-noema-R1\nverdict: FAIL\n")
     v = run(); cases.append(("aesthetic FAIL on counted iids -> not ready", v["aesthetic"]["status"] == "failed" and not v["release_ready"]))
     os.remove(os.path.join(sd, "SCORE-new.md"))
+    # 6 conflicting aesthetic verdicts -> failed, never first-line-wins
+    open(os.path.join(sd, "SCORE-conflict.md"), "w").write("T-PANEL-a1-ravi-R1\nverdict: PASS\nverdict: FAIL\n")
+    v = run(); cases.append(("conflicting aesthetic verdicts -> failed", v["aesthetic"]["status"] == "failed" and not v["release_ready"]))
+    os.remove(os.path.join(sd, "SCORE-conflict.md"))
+    # 7 infinite threshold is not a threshold
+    f = os.path.join(inst, "T-PANEL-a1-ravi-R1.md"); t = open(f).read()
+    open(f, "w").write(t.replace("halo_max: 0.15", "halo_max: .inf"))
+    v = run(); cases.append(("halo_max inf -> panel fails", not [p for p in v["panels"] if p["iid"] == "T-PANEL-a1-ravi-R1"][0]["pass"]))
+    open(f, "w").write(t)
+    # 8 anchor identity is bytes, not path spelling
+    p1 = {"anchor": "plans/refs/a.png", "inputs": {"composition_ref": {"sha256": "aa"}}}
+    p2 = {"anchor": "./plans//refs/copy.png", "inputs": {"composition_ref": {"sha256": "aa"}}}
+    cases.append(("same anchor bytes under two spellings = one anchor", anchor_key(p1) == anchor_key(p2)))
+    # 9 garbage version / list front matter named not-counted, never crash
+    open(os.path.join(inst, "T-PANEL-z1-ravi-R1.md"), "w").write("---\ntype_id: T-PANEL\ninstance_id: T-PANEL-z1-ravi-R1\ntype_version: soon\nlifecycle: DONE\nside: ravi\nref_kind: approved_panel\n---\n")
+    open(os.path.join(inst, "T-PANEL-z2-ravi-R1.md"), "w").write("---\n- a\n- b\n---\n")
+    v = run(); cases.append(("garbage version + list front matter not-counted, no crash",
+                              {"T-PANEL-z1-ravi-R1", "T-PANEL-z2-ravi-R1"} <= {n["iid"] for n in v["not_counted"]} and v["release_ready"]))
+    os.remove(os.path.join(inst, "T-PANEL-z1-ravi-R1.md")); os.remove(os.path.join(inst, "T-PANEL-z2-ravi-R1.md"))
     # release-check cases
     c = ctx(); cmd_score(c, "T-PANEL", write=True)
     json.dump({"holds": [{"type": "T-PANEL", "status": "active", "agreed_by": ["ravi", "noema"], "release_agreed_by": ["ravi"]}]}, open(holds, "w"))
@@ -380,6 +452,14 @@ def selftest():
     json.dump({"holds": [{"type": "T-PANEL", "agreed_by": ["ravi", "noema"], "release_agreed_by": ["noema"]}]}, open(holds, "w"))
     rc, msg = cmd_release_check(ctx(), "T-PANEL"); cases.append(("release_agreed_by present and partial -> refuses", rc == 1 and "ravi" in msg))
     json.dump({"holds": [{"type": "T-PANEL", "status": "active", "agreed_by": ["ravi", "noema"], "release_agreed_by": ["ravi", "noema"]}]}, open(holds, "w"))
+    # verdict fields contradicting release_ready refuse even when fresh
+    out = ctx().out_path("T-PANEL"); vv = json.load(open(out)); vv["deterministic"] = "FAIL"; json.dump(vv, open(out, "w"))
+    rc, msg = cmd_release_check(ctx(), "T-PANEL"); cases.append(("deterministic FAIL + release_ready true refuses", rc == 1 and "contradict" in msg))
+    cmd_score(ctx(), "T-PANEL", write=True)
+    raw = open(out).read().replace('"release_ready": true', '"release_ready": false, "release_ready": true', 1)
+    open(out, "w").write(raw)
+    rc, msg = cmd_release_check(ctx(), "T-PANEL"); cases.append(("duplicate verdict key refuses", rc == 1 and "malformed" in msg))
+    cmd_score(ctx(), "T-PANEL", write=True)
     open(os.path.join(inst, "T-PANEL-a3-noema-R1.md"), "a").write("\n")  # instance changed after verdict
     rc, msg = cmd_release_check(ctx(), "T-PANEL"); cases.append(("stale verdict vs instance files refuses", rc == 1 and "stale" in msg))
     out = ctx().out_path("T-PANEL")
@@ -390,6 +470,8 @@ def selftest():
     os.remove(out); rc, msg = cmd_release_check(ctx(), "T-PANEL"); cases.append(("missing verdict refuses", rc == 1 and "no verdict" in msg))
     # unscorable type reports no deterministic round, never a pass
     v = cmd_score(ctx(), "T-OTHER"); cases.append(("unregistered type -> no deterministic round, not ready", v["release_ready"] is False and "no deterministic" in v["deterministic"]))
+    cases.append(("CLI exact: --selftest extra / unknown flag / traversal type are usage",
+                  main(["--selftest", "extra"]) == 2 and main(["score", "T-OTHER", "--bogus"]) == 2 and main(["release-check", "../x"]) == 2))
     bad = [n for n, ok in cases if not ok]
     for n, ok in cases: print(("ok  " if ok else "BAD ") + n)
     print(f"cal_verdict selftest {len(cases) - len(bad)}/{len(cases)}")
@@ -398,10 +480,11 @@ def selftest():
 
 def main(argv):
     if not argv or argv[0] in ("-h", "--help"): print(__doc__); return 2
-    if argv[0] == "--selftest": return selftest()
-    if argv[0] == "score" and len(argv) >= 2:
+    if argv == ["--selftest"]: return selftest()
+    type_ok = len(argv) >= 2 and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]*", argv[1] or "")
+    if argv[0] == "score" and type_ok and all(a in ("--write", "--fetch") for a in argv[2:]) and len(set(argv[2:])) == len(argv[2:]):
         cmd_score(Ctx(), argv[1], write="--write" in argv, fetch="--fetch" in argv); return 0
-    if argv[0] == "release-check" and len(argv) >= 2:
+    if argv[0] == "release-check" and type_ok and len(argv) == 2:
         rc, msg = cmd_release_check(Ctx(), argv[1]); print(msg); return rc
     print(__doc__); return 2
 
