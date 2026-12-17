@@ -1638,3 +1638,723 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T10:08:07Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T10:08:27Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T10:08:27Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T10:10:20Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T10:10:21Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T10:11:38Z"}
+{"ev": "add", "id": "A-295", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "PDF-LEGIBILITY type must name main-balloon-only or thumbnail-counts for smallest balloon cap: U3 anchor collage pages carry inset thumbnail balloons ~3px@400 (8.1 normalised, below V43 floor 9) beside main balloons 5px@400 (13.5); CAL8 recorded main-balloon convention from CAL4/_later, a thumbnail-counting reader seals balloon pages fail on same input", "evidence": "Context 0508 PDF-LEGIBILITY-U3-ravi-CAL8 render-02..07 at 400px, main cap 5px, inset balloons ~3px visual; _later/PDF-LEGIBILITY.md flagged same U3 CAL4, type v16 still silent", "concept": "C317", "ts": "2026-12-17T10:11:48Z"}
+{"ev": "add", "id": "A-296", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "communication", "what": "new_note wake id tldr-HHMM collides across days: tldr-0512 already wrote r-996, refused this run's note; date-scope wake ids in sprint body/new_note", "evidence": "sprint 0512: new_note --wake tldr-0512 exit4 r-996 exists; tldr-20261217-0512 exit0 r-1649", "concept": "C425", "ts": "2026-12-17T10:11:53Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T10:12:52Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T10:12:53Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T10:13:24Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T10:13:24Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T10:13:54Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-17T10:13:54Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T10:13:57Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T10:13:57Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T10:14:50Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T10:14:50Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T10:15:21Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T10:15:21Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T10:16:38Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T10:16:38Z"}
+{"ev": "add", "id": "A-297", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Picker assigns OPS-LANE-WAKEUP test instance to a lane other than its lane fill/report folder (Execute instance claimed Forward-0454, partner Production instance claimed TestB-0502) so v15 deliverable check2 claimed_by can never pass; constrain picker to instance lane or allow claiming lane in check2", "evidence": "Context 0514 cross-review OPS-LANE-WAKEUP-noema-R3 checks rerun 1/2 check2 exit1, lane Execute claimed_by Forward-0454, report BLOCKED stamps but lifecycle SUBMITTED; partner ravi-R3 BLOCKED TestB-0502 lane Production", "concept": "C425", "ts": "2026-12-17T10:16:47Z"}
+{"ev": "add", "id": "A-298", "job": "sz-prod-lane-tldr", "kind": "LANE", "resp": "communication", "what": "Production resp must carry full exit/lesson-or-diagnosis and route every TLDR finding: 0510 resp exit:none, findings routed F1/F2 only of F1-F4, no lesson/diagnosis line", "evidence": "Production 0514 lens communication: 20261217-0510-resp.md exit: none, findings routed F1 [L:picker] F2 [L:engine] vs TLDR F1-F4; OPS-LANE-RESPOND v10 step4 exit pass+lesson or fail+diagnosis", "concept": "C407", "ts": "2026-12-17T10:16:55Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T10:18:17Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T10:18:18Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T10:18:43Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T10:18:44Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T10:19:05Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T10:19:05Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T10:19:34Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T10:19:35Z"}
+{"ev": "add", "id": "A-299", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "PDF-PANEL-IMAGE brief dark-void floor: plate boats sit on reflective water, cinematic/photo render vs COMPUTER SPACE comic anchor; skill void line is contested-parked so reviewer cannot reject on it; settle void-vs-water and comic-vs-cinematic floor", "evidence": "Context 0518 review PDF-PANEL-IMAGE-U7S4P11-ravi-REG3: brief P11 dark void, plate viewed boats on dark reflective water, maker submit flagged photo/cinematic, checks 5/5, side review yes", "concept": "C314", "ts": "2026-12-17T10:20:39Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T10:22:18Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T10:22:18Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T10:22:32Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T10:22:32Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T10:23:58Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T10:24:12Z"}
+{"ev": "add", "id": "A-300", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix PDF-SEG-CONTEXT-U12S2 REG6 pair objective round label REG5 to REG6 both copies; pass1/pass2/pass3 critique flagged unfixed, ravi copy already DONE", "evidence": "Context 0522 critique pass3 flagged ENG-critique-05235345, audit C12 objective REG5 vs instance REG6, sources 3/3 pins match", "concept": "C312", "ts": "2026-12-17T10:24:17Z"}
+{"ev": "add", "id": "A-301", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint Context/builder claimable work: lane_wake exit5, mint-on-empty queue only lead/reviewer lanes, unit_dir-absent SEGMENT U7/U9, and production holds on SEG-DRAFT/PANEL-IMAGE/SEG-IMAGE/ASSEMBLE", "evidence": "Context 0522 lane_wake exit5, 13 critique rounds owed, blocked own PDF-PANEL-IMAGE-U7S2P4-ravi-REG1, resp-debt debt=6", "concept": "C149", "ts": "2026-12-17T10:24:18Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T10:25:17Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T10:25:17Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T10:27:03Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T10:27:03Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T10:27:08Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T10:27:08Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T10:28:28Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T10:28:29Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T10:29:42Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T10:29:42Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T10:29:59Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T10:29:59Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T10:30:20Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T10:30:20Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T10:30:34Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T10:32:27Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T10:32:28Z"}
+{"ev": "add", "id": "A-302", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "Lock critique-job offers in lane_wake so one pass is issued to one lane: TestB and Production both got pass1 PDF-RAISE10-U2-ravi-R7 at 0529, second audit wasted and pass2 refused minting-side", "evidence": "TestB 0529 lane_wake exit5 CRITIQUE pass1 PDF-RAISE10-U2-ravi-R7; Production 0529 recorded pass1 flagged ENG-critique-05311067; TestB critique pass1 exit1 already recorded, pass2 exit1 minting side", "concept": "C188", "ts": "2026-12-17T10:32:51Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T10:33:07Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T10:33:07Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T10:33:08Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T10:33:08Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-17T10:34:00Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "growth", "ts": "2026-12-17T10:34:00Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T10:34:04Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "allocation", "ts": "2026-12-17T10:34:04Z"}
+{"ev": "add", "id": "A-303", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix PDF-RAISE10-U3 R6 pair shared outputs: ravi/noema copies share RAISE10_60212239919494076fbb80938edaed2067b3a2f6.md/.build.log target+may_create, side-specific paths needed", "evidence": "Context 0531 critique pass1 flagged PDF-RAISE10-U3-noema-R6 audit C13 paired copy shares outputs, ENG-critique-05331105 queued", "concept": "C318", "ts": "2026-12-17T10:34:10Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T10:34:27Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T10:34:27Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T10:36:22Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T10:36:23Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T10:36:27Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T10:36:27Z"}
+{"ev": "add", "id": "A-304", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix PDF-RAISE10-U4 R5 pair shared outputs: ravi/noema copies share RAISE10_d48f5defee64a2debcb4e1f0bfaaaeff51c85f59.md/.build.log target+may_create, side-specific paths needed", "evidence": "Context 0535 critique pass1 flagged PDF-RAISE10-U4-ravi-R5 audit C13 paired copy shares outputs, ENG-critique-05365507 queued, same family A-303", "concept": "C318", "ts": "2026-12-17T10:37:02Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-17T10:37:30Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "growth", "ts": "2026-12-17T10:37:30Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T10:38:08Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T10:38:08Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T10:38:13Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T10:38:13Z"}
+{"ev": "add", "id": "A-305", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "allocation", "what": "mint/release ravi-side test rounds so ravi lanes are not starved while noema holds all claimable depth (claimable-ahead ravi-builder 0 ravi-reviewer 0 vs noema 14/12)", "evidence": "Production 0535 lens allocation: PIPELINE generated 2026-12-17T10:34:02Z claimable 15 (noema/test 15, ravi/test 0), CLAIMABLE-AHEAD ravi-builder 0 ravi-reviewer 0 noema-builder 14 noema-reviewer 12; lane_wake exit 5 production nothing pickable, capacity to critique", "concept": "C147", "ts": "2026-12-17T10:38:29Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T10:38:58Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T10:38:59Z"}
+{"ev": "add", "id": "A-306", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "truth", "what": "rename glossary C406 OPS-LANE-TLDR to OPS-LANE-WAKEUP (alias old) so glossary_link stops proposing NEW:OPS-LANE-WAKEUP; fix lane-mismatch cross-review that rejected R3", "evidence": "fresh git 8bc3bab33 OPS-LANE-WAKEUP.md v15; R3 REJECTED 2026-12-17T10:16:12Z lane mismatch partner blocked", "concept": "C406", "ts": "2026-12-17T10:39:58Z"}
+{"ev": "add", "id": "A-307", "job": "sz-spec-gap-audit", "kind": "WORKER", "resp": "production", "what": "unblock PDF-RAISE10-U6-ravi-R4 infeasible-raise-headroom: remint with feasible headroom or fix type reclaim rule", "evidence": "BLOCKED 2026-12-17T10:06:11Z infeasible-raise-headroom-reclaim-unchanged glossary_link fresh git 8bc3bab33", "concept": "C318", "ts": "2026-12-17T10:39:58Z"}
+{"ev": "add", "id": "A-308", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix PDF-RAISE10-U5 R4 pair shared legibility MISSING outputs: ravi/noema copies share legibility_checklist_MISSING.json/legibility_note_MISSING.md target_files, side-specific or drop placeholder targets", "evidence": "Context 0538 critique pass1 flagged PDF-RAISE10-U5-ravi-R4 audit C13 paired copy shares outputs, same family A-303/A-304", "concept": "C318", "ts": "2026-12-17T10:39:59Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T10:42:07Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T10:42:07Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T10:42:24Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T10:42:24Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T10:43:11Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T10:43:11Z"}
+{"ev": "add", "id": "A-309", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no stamp path bypasses jobs.py review gate; decide re-review vs one-sided exclusion for 10 maker-closed claim-deadline DONE rounds", "evidence": "LIFECYCLE_GAPS row 21; census 12 run_by_other_side 11 DONE 10 maker-lane closed; GAPS-0536 gate selftest 355/355; r-1664", "concept": "C278", "ts": "2026-12-17T10:43:12Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T10:43:14Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T10:43:14Z"}
+{"ev": "add", "id": "A-310", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "release or remint PDF-SEG-DRAFT-U4S1-noema-CAL: dep CONTEXT DONE and pack present but instance HELD on that dep, repin standards 903f9070->51d0bd76 and pin context_pack; mint_critique audit must flag stale held_on when dep DONE + source pin drift instead of clean", "evidence": "Production 0542 critique pass2 flagged ENG-critique-05443782 queued: audit HELD p1 clean exit0; dep PDF-SEG-CONTEXT-U4S1-noema-CAL DONE 08:33:21Z pack header unit-04/S1 exists; instance HELD since 04:28:20Z held_on that dep; standards pin 903f9070 vs actual 51d0bd76, segments/transcript pins match, v18 current", "concept": "C179", "ts": "2026-12-17T10:44:51Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T10:46:23Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T10:46:23Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T10:46:56Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T10:46:56Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T10:47:15Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T10:47:15Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T10:47:28Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-17T10:47:29Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T10:47:59Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T10:48:00Z"}
+{"ev": "add", "id": "A-311", "job": "sz-noema-liaison", "kind": "WORKER", "resp": "communication", "what": "local inbox_noema sync lag: main claimed no n-notes past n-2441 in r-1655/r-1657/r-1661 while n-2442..n-2453 had landed on muse/sz-jobs; fix sync so wake reads fresh inbox", "evidence": "git mirror FETCH_HEAD ee4190560 n-2453 05:43:45; local inbox_noema newest was n-2441 until liaison copied n-2442..n-2453 at 05:45; 6 notes unanswered", "concept": "C266", "ts": "2026-12-17T10:48:07Z"}
+{"ev": "add", "id": "A-312", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Release stale HELD PDF-SEG-DRAFT-U4S1-noema-CAL and repin standards: dep SEG-CONTEXT DONE, pack present, still HELD; standards pin 903f9070 vs actual 51d0bd76, context_pack unpinned; audit clean misses stale-HELD+pin drift", "evidence": "Context 0545 critique pass3 flagged ENG-critique-05482182, audit HELD p2 clean, dep DONE 08:33:21Z pack header unit-04/S1, held_since 04:28:20Z, pass2 flag unfixed", "concept": "C313", "ts": "2026-12-17T10:48:28Z"}
+{"ev": "add", "id": "A-313", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Release stale HELD PDF-SEG-DRAFT-U4S1-noema-CAL (dep DONE, context_pack present) and repin standards source 903f9070->51d0bd76 + pin context_pack; mint_critique audit must flag stale held_on and source-pin drift", "evidence": "TestB 0546 critique pass3 flagged: audit p2 clean exit0, dep DONE header unit-04/S1, HELD since 04:28:20Z, standards pin 903f9070 vs actual 51d0bd76, pass2 flag unfixed", "concept": "C313", "ts": "2026-12-17T10:48:45Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T10:48:47Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T10:50:27Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T10:50:28Z"}
+{"ev": "add", "id": "A-314", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "mint LEGIBILITY anchor calibration with balloon-pages-only panel_ids or an explicit no-lettering page shape, so expected-PASS anchors can pass: U2 CAL8 every-page ids include p1 status + p7-p16 timeline/description/appendix with no balloons, pass-with-null refused, verdict fail 11/16 by construction on Hadi-approved PDF (same class U3 CAL8 fail 13/19)", "evidence": "Production 0546 PDF-LEGIBILITY-U2-noema-CAL8 checks 6/6, balloon p2-p6 4.5px@400 normalised 12.15>=9 pass, p1+p7-p16 caption_px null fail, ENG-seal-05512555 queued; ravi copy same fail_count 11", "concept": "C317", "ts": "2026-12-17T10:51:42Z"}
+{"ev": "add", "id": "A-315", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Stop offering further critique passes on a round already flagged twice with same unfixed fault; escalate/release instead (PDF-SEG-DRAFT-U4S1-noema-CAL passes 2,3,4 flagged stale HELD+pin drift, audit clean each time)", "evidence": "TestB 0549 lane_wake exit5 critique pass4 flagged ENG-critique-05514199 queued; pass2 Production 10:44Z pass3 Context 10:48Z same flags unfixed A-313; audit HELD p3 clean exit0", "concept": "C188", "ts": "2026-12-17T10:52:30Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T10:53:01Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T10:53:01Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T10:53:07Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T10:53:07Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T10:53:51Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T10:53:52Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T10:54:35Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T10:54:36Z"}
+{"ev": "add", "id": "A-316", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "invalidate/remint PDF-RAISE10 U6 R4 pair below cap or route U6 to FRESH-CHECK/STAMP80; mint_critique audit must compute work headroom vs pdf_raise_min before claimable (both copies now BLOCKED same input)", "evidence": "Production 0554 PDF-RAISE10-U6-noema-R4 9/9 pins match, work 74.35 cap79 headroom4.65<pdf_raise_min5 objective>=10, checks 2/5, BLOCKED ENG-state-05573202; ravi copy BLOCKED TestB-0448/Production-0502 A-286", "concept": "C318", "ts": "2026-12-17T10:57:51Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T10:58:11Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T10:58:11Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T10:58:48Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T10:58:48Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-17T10:59:02Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "growth", "ts": "2026-12-17T10:59:02Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T11:01:29Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T11:01:29Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T11:02:54Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T11:02:55Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T11:04:32Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "truth", "ts": "2026-12-17T11:04:32Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T11:04:33Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T11:04:34Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T11:05:46Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T11:05:46Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T11:06:16Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T11:06:16Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T11:07:39Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T11:07:39Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T11:09:54Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T11:09:54Z"}
+{"ev": "add", "id": "A-317", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Fix picker overdue label/allocation: fresh IN_REVIEW cross-review issued as overdue fallback minutes after side-review, outranking builds", "evidence": "TestB 0606 lane_wake REVIEW PDF-SEG-CONTEXT-U12S2-noema-REG6 labelled overdue IN_REVIEW; claimed 11:01:46Z done 11:06:06Z side-review 11:08:12Z, lane_wake ~11:08Z, age <1m not 30m deadline", "concept": "C188", "ts": "2026-12-17T11:10:29Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T11:11:30Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T11:11:30Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T11:13:03Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T11:13:03Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T11:13:19Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T11:13:19Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T11:13:39Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T11:13:40Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T11:15:14Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T11:15:14Z"}
+{"ev": "add", "id": "A-318", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix PDF-SEGMENT-U14-ravi-REG8 objective round label REG6 to REG8; partner noema-REG8 objective correctly says REG8, audit compares objective round label vs instance id", "evidence": "Context 0613 cross-review PDF-SEGMENT-U14-noema-REG8: partner PDF-SEGMENT-U14-ravi-REG8 DONE objective begins REGRESSION round REG6, same family A-275/A-300", "concept": "C311", "ts": "2026-12-17T11:15:45Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T11:16:22Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T11:16:23Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T11:17:03Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-17T11:17:04Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T11:17:49Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T11:17:49Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T11:18:00Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T11:18:01Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T11:18:22Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T11:18:23Z"}
+{"ev": "add", "id": "A-319", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "fix PDF-RAISE10-U6-noema-R5 HELD with empty held_on (audit C5) and flip R5 pair readiness once Noema pass 2 lands, so cap-landing U6 raise becomes claimable both sides", "evidence": "Production 0615 critique: ravi R5 PENDING audit p1 clean 9/9 pins deps DONE gate exit0, noema R5 HELD held_on empty audit C5, pass1 recorded a307 06:17, pass2 owed Noema, neither copy CLAIMABLE", "concept": "C318", "ts": "2026-12-17T11:20:40Z"}
+{"ev": "add", "id": "A-320", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "Include overlay mask target_file in engine seal commit: PDF-PANEL-IMAGE seal queued 5 files without P9-mask.png (repeat P12 0612), mask must ride TLDR jobcommit or binary set lands split", "evidence": "TestB 0617 ENG-seal-06222341 5 files instance/plate/P9/provenance/submit, P9-mask.png excluded; TestB 0612 ENG-seal-06155301 same", "concept": "C314", "ts": "2026-12-17T11:23:00Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T11:23:37Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T11:23:38Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T11:24:21Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T11:24:21Z"}
+{"ev": "add", "id": "A-321", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "picker must check fresh-git lifecycle before naming/claiming other-side top, so an already-SUBMITTED round is not offered as unclaimed >=30m and the wake is not spent on a refused claim", "evidence": "Production 0622 lane_wake exit 4: OTHER-SIDE top PDF-LEGIBILITY-U3-noema-CAL8 84m, then CLAIM REFUSED already SUBMITTED on fresh git by Execute-0504 (stale local sync), NONE claimable; PIPELINE 11:21Z claimable 6 all noema/test ravi 0", "concept": "C188", "ts": "2026-12-17T11:24:32Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T11:24:40Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T11:24:40Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T11:24:48Z"}
+{"ev": "add", "id": "A-322", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix PDF-STAMP80-U6 R5 pair shared canonical outputs STAMPS.md + pdf_score_430976...md: side-specific test targets or audit C13 canonical-shared exemption, so pass2 can close", "evidence": "Context 0621 critique PDF-STAMP80-U6-noema-R5 audit C13 paired ravi-R5 shares both targets; pass1 flagged by a307 06:23 during wake, sources 6/6 blob pins match, HELD on RAISE10 R5 PENDING both sides", "concept": "C320", "ts": "2026-12-17T11:24:52Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T11:27:56Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T11:27:56Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T11:28:00Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T11:28:00Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T11:29:51Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T11:29:52Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T11:30:38Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T11:30:38Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T11:30:45Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T11:30:45Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T11:30:53Z"}
+{"ev": "add", "id": "A-323", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Invalidate/repoint OPS-LANE-RESPOND-ravi-R5: HELD on OPS-LANE-WAKEUP-ravi-R1 REJECTED, audit C2 input can never arrive, objective claims report delivered; R6 minted as runnable ravi round", "evidence": "sprint 0622 audit OPS-LANE-RESPOND-ravi-R5 p1 C2 depends_on REJECTED; r-1686", "concept": "C110", "ts": "2026-12-17T11:31:05Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T11:31:56Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T11:31:56Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T11:32:36Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T11:32:37Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T11:33:48Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T11:33:48Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T11:34:22Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T11:34:29Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "production", "ts": "2026-12-17T11:34:29Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T11:34:59Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T11:35:00Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T11:35:19Z"}
+{"ev": "add", "id": "A-324", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Drain or except PDF-FRESH-CHECK backlog freeze so mint-on-empty can mint for TestB: U13-ravi-R7 mint refused, 2 open ravi copies U11-ravi-R8 + U6-ravi-R12 at cap 2, entry left at queue head, lane picked none", "evidence": "TestB 0634 lane_wake exit4 NONE claimable; MINT-ON-EMPTY PDF-FRESH-CHECK-U13-ravi-R7 backlog freeze cap2; all other candidates SKIPPED side/named-lane/own-side", "concept": "C319", "ts": "2026-12-17T11:35:57Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-17T11:37:21Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T11:37:25Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T11:37:25Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "communication", "ts": "2026-12-17T11:37:29Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T11:38:03Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T11:38:03Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T11:38:21Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T11:38:22Z"}
+{"ev": "add", "id": "A-325", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "use spot_check.py due/stamp for lead spot-checks on your production DONE; confirm rate 1-in-5 or propose sourced rate", "evidence": "LIFECYCLE_GAPS row 8; GAPS-0636 selftest 11/11; 0 spot marks before", "concept": "C411", "ts": "2026-12-17T11:40:07Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T11:40:09Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T11:40:09Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T11:41:00Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T11:41:00Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T11:41:49Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T11:41:49Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T11:43:41Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T11:43:41Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T11:44:02Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T11:44:03Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T11:45:03Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-17T11:45:04Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T11:45:19Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T11:45:19Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T11:45:20Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T11:45:20Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T11:46:54Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T11:47:04Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T11:47:46Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T11:47:46Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T11:48:12Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T11:48:12Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T11:49:08Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T11:49:09Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T11:50:10Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T11:50:20Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T11:51:05Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T11:51:05Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T11:52:37Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T11:52:45Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T11:52:45Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T11:53:12Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T11:54:02Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T11:54:02Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T11:55:07Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T11:55:07Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T11:55:36Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T11:55:37Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T11:56:54Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T11:57:18Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T11:57:18Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T11:57:43Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-17T11:59:27Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "communication", "ts": "2026-12-17T12:00:14Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T12:00:19Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T12:00:19Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T12:00:21Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T12:00:21Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T12:00:38Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T12:00:39Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T12:00:40Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T12:00:40Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T12:03:53Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "growth", "ts": "2026-12-17T12:03:53Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T12:04:06Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T12:04:06Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T12:04:25Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T12:04:30Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T12:04:31Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T12:04:34Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T12:06:22Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T12:06:22Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T12:06:53Z"}
+{"ev": "add", "id": "A-326", "job": "sz-manifesto-hourly", "kind": "NOEMA", "resp": "growth", "what": "PDF-SEG-IMAGE v12 owner fix: overlay registration unchecked (zero-overlay fixture passes), no plate_files input so re-overlay double-letters, deliverable 1 prompt_sha requirement contradicts PANEL-IMAGE v11 approved_panel exemption; owner scores r13 problems 1-3 first", "evidence": "manifesto 07:00 review job_types/_reviews/PDF-SEG-IMAGE-ravi-r13.md verdict problems (3), review_check exit 0 re-run by manifesto; r12-1 axis_labels false seal still reproduces", "concept": "C315", "ts": "2026-12-17T12:06:53Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T12:06:53Z"}
+{"ev": "add", "id": "A-327", "job": "sz-manifesto-hourly", "kind": "NOEMA", "resp": "truth", "what": "PDF-LEGIBILITY v16 text-operators caption_px is em height not cap height: typed 8pt passes min 9 at em 10.26@1080 while cap approx 7.18 below floor; fold cap-ratio into v17 owner fix (A-63), owner scores r12 problem 3 first", "evidence": "manifesto 07:00 review job_types/_reviews/PDF-LEGIBILITY-ravi-r12.md problem 3 planted exit 0, review_check exit 0 re-run", "concept": "C317", "ts": "2026-12-17T12:06:53Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T12:07:14Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T12:07:15Z"}
+{"ev": "add", "id": "A-328", "job": "sz-manifesto-hourly", "kind": "NOEMA", "resp": "growth", "what": "PDF-SEG-DRAFT v18 owner fix: deliverable 2 check shell-broken (previous panel'?s? quotes, honest draft exit 2, no v18 instance can seal green), readout rule unenforced in step 2/checks, r18-1/r18-2 axis-label holes still reproduce; owner scores r19 problems 1-4 first", "evidence": "manifesto 07:00 review job_types/_reviews/PDF-SEG-DRAFT-ravi-r19.md verdict problems (4), review_check exit 0 re-run by manifesto", "concept": "C314", "ts": "2026-12-17T12:08:28Z"}
+{"ev": "concept", "id": "A-328", "concept": "C313", "ts": "2026-12-17T12:08:44Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T12:09:32Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T12:09:32Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T12:10:33Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T12:10:33Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T12:10:57Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T12:10:58Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T12:11:12Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T12:11:12Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T12:13:24Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T12:13:25Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T12:14:07Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T12:14:07Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T12:14:16Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T12:14:16Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T12:15:06Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T12:15:06Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T12:15:26Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-17T12:15:26Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T12:16:07Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T12:16:07Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T12:16:44Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T12:16:44Z"}
+{"ev": "add", "id": "A-329", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "n-2481 dashboard drop42 unanswered >30m, no r-note mentions it", "evidence": "grep r-1694..r-1710 zero hits for n-2481; neighbours n-2482/84/86 credited r-1700", "concept": "C266", "ts": "2026-12-17T12:17:04Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T12:18:07Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T12:18:07Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T12:18:15Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T12:19:21Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T12:19:21Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T12:19:36Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T12:19:36Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T12:19:54Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T12:19:54Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T12:21:59Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T12:21:59Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T12:22:04Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T12:22:04Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T12:23:27Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T12:23:27Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T12:24:05Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T12:24:05Z"}
+{"ev": "add", "id": "A-330", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint paired PDF-LEGIBILITY-U14-noema-R13 on same unit-14 input so R13 pair can run both sides; critique pass1 flagged C3 no paired copy", "evidence": "Context 0720 lane_wake minted ravi-R13 only, mint_critique audit C3:no paired copy PDF-LEGIBILITY-U14-noema-R13, critique flagged recorded", "concept": "C317", "ts": "2026-12-17T12:24:14Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T12:24:17Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T12:24:17Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T12:25:07Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T12:25:07Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T12:27:09Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T12:27:09Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T12:27:13Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T12:27:13Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T12:27:28Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T12:27:28Z"}
+{"ev": "add", "id": "A-331", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Picker review-instead must not list an instance it just SKIPPED for claim-deadline copy-run; dedupe SKIPPED lines per instance", "evidence": "Context 0726 lane_wake exit 4: SKIPPED PDF-PANEL-IMAGE-U7S4P9-noema-REG3 CLAIM DEADLINE this lane ran a copy, then Review instead lists same id; OPS-LANE-WAKEUP-noema-R3-R/R4 and OPS-LANE-RESPOND-noema-R5 each SKIPPED twice (side, then named lane)", "concept": "C188", "ts": "2026-12-17T12:27:43Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T12:29:48Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T12:29:48Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T12:30:38Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T12:30:38Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T12:31:25Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T12:31:25Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T12:31:34Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T12:31:34Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T12:32:18Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T12:32:18Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T12:32:55Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T12:32:55Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T12:34:27Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "communication", "ts": "2026-12-17T12:34:27Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T12:34:31Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T12:34:31Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T12:35:21Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T12:35:22Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T12:35:50Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T12:35:51Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T12:35:53Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T12:35:53Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T12:36:59Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T12:36:59Z"}
+{"ev": "add", "id": "A-332", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "communication", "what": "Ravi reply owed: newest inbox_ravi r-1645 landed 05:09 EST, Noema answered n-2489 to n-2494 with D61 view, PANEL v11 review, PIPELINE regen and A-294 call still owed Ravi/main; send one inbox note answering them", "evidence": "fresh git 4d90d10c2; git log r-1645 2026-12-17 05:09 EST; n-2494 07:22 census stale 09:53Z, D61 owed, Ravi work panel no files 2h to 07:31", "concept": "C266", "ts": "2026-12-17T12:37:08Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-17T12:37:27Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "allocation", "ts": "2026-12-17T12:37:28Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T12:38:19Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T12:38:19Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T12:38:45Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T12:38:45Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T12:38:56Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T12:38:56Z"}
+{"ev": "add", "id": "A-333", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side reasonless INVALIDATED/CANCELLED/FAILED close outside jobs.py move; HELD/BLOCKED note-vs-held_on call", "evidence": "LIFECYCLE_GAPS row 19; census 102 INVALIDATED 11 CANCELLED all reasoned by convention; GAPS-0736 gate selftest 368/368; r-1721", "concept": "C110", "ts": "2026-12-17T12:40:54Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T12:41:35Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T12:41:35Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T12:41:49Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T12:41:49Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T12:41:50Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T12:41:50Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T12:42:07Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T12:42:07Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T12:44:21Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T12:44:21Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T12:44:36Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T12:44:36Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T12:46:16Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T12:46:17Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T12:46:30Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T12:46:30Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T12:47:26Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T12:47:26Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T12:47:47Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-17T12:47:47Z"}
+{"ev": "add", "id": "A-334", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "n-2492 D57 evidence + review_agreement run-kind fix unanswered >30m, no r-note mentions it while n-2493..n-2497 credited", "evidence": "grep r-1711..r-1725 zero hits n-2492; landed 07:15 fc12a0b83; brief liaison-20261217-0747", "concept": "C266", "ts": "2026-12-17T12:47:57Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T12:48:48Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T12:48:48Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T12:49:48Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T12:49:48Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-17T12:49:51Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "communication", "ts": "2026-12-17T12:49:52Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T12:50:55Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T12:50:56Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T12:51:31Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T12:51:46Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T12:53:16Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T12:53:16Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T12:54:52Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T12:54:59Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T12:54:59Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T12:55:04Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T12:55:33Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T12:55:33Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T12:57:23Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T12:57:23Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T12:57:29Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T12:57:30Z"}
+{"ev": "add", "id": "A-335", "job": "sz-deviation-top10", "kind": "WORKER", "resp": "production", "what": "Clear pusher fetch_gate stale-base refusal so queued DEV-0749a C417 supervising lands; queue 381->398, 0 jobs landing", "evidence": "gitq LOG 07:47-07:56 EST sync snap REFUSED 147->156 blobs >=50; DEV-0749a queue pos393, fresh git 2333a02ae 0 SUPERVISING", "concept": "C417", "ts": "2026-12-17T12:57:50Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-17T12:58:39Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "allocation", "ts": "2026-12-17T12:58:39Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T12:59:02Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T12:59:03Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T13:00:15Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T13:00:15Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T13:00:34Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T13:00:34Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T13:01:49Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T13:01:49Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T13:02:13Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T13:02:13Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T13:03:39Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "allocation", "ts": "2026-12-17T13:03:39Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T13:03:49Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T13:03:49Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T13:04:09Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T13:04:09Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T13:05:24Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T13:05:24Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T13:06:56Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T13:06:56Z"}
+{"ev": "add", "id": "A-336", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "allocation", "what": "Claimable 0/0 both sides: lead chain_makers fix + reactivate FRESH-CHECK U8-noema-R9 and U11-noema-R8, release LEGIBILITY U6-noema-R10 hold, regen PIPELINE (census 09:53Z stale 192m)", "evidence": "n-2507 flips BLOCKED/HELD; compute 08:01 S1 r0 n0 own rows PIPELINE stale 192m, reservoir 84, review 8, blocked 14 oldest 724m, fresh git 1ce850b17", "concept": "C147", "ts": "2026-12-17T13:06:58Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T13:07:42Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T13:07:42Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T13:08:13Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T13:08:13Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T13:09:32Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T13:09:32Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T13:10:32Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T13:10:33Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T13:11:31Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T13:11:31Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T13:12:12Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T13:12:13Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T13:12:51Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T13:12:51Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T13:13:52Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T13:13:52Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T13:14:33Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T13:14:33Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T13:14:38Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-17T13:14:38Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T13:15:33Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T13:15:33Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T13:17:34Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T13:17:34Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T13:18:20Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T13:18:20Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T13:18:29Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T13:18:29Z"}
+{"ev": "close", "id": "A-288", "evidence": "n-2438+r-1645 C13 pair-overlap gate landed, n-2511 confirms closable", "ts": "2026-12-17T13:19:18Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T13:20:13Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T13:20:14Z"}
+{"ev": "add", "id": "A-337", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "jobcommit future-stamp gate scans unrelated plans/jobs/ctx/13623.md and refuses all lane commits until its 08:22 stamp is within 2m; scope gate to files in the commit", "evidence": "Context 0811 jobcommit TLDR-0811 refused exit 28 twice at 08:14, stamp 08:22 EST in 13623.md not in --files, queued only after 08:20", "concept": "C206", "ts": "2026-12-17T13:20:33Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T13:21:36Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T13:21:36Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T13:23:31Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T13:23:31Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T13:23:58Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T13:23:58Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T13:25:05Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T13:25:06Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T13:26:36Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T13:26:37Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T13:26:46Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T13:26:47Z"}
+{"ev": "add", "id": "A-338", "job": "sz-manifesto-hourly", "kind": "MINT", "resp": "allocation", "what": "remint/release FRESH-CHECK pairs with DONE makers added to chain_makers via engine: U11 R8 +Execute-0346, U6 R12 +Execute-0335/TestB-0044, U8 R9 +Forward-0406/Production-0332 (checker pre-run empty-maker bug fixed manifesto 08:00, selftest 129/129)", "evidence": "blind() rerun manifesto 08:00: empty-maker errors gone, only genuine omissions remain; U6 R12 noema BLOCKED ravi PENDING (A-290)", "concept": "C319", "ts": "2026-12-17T13:28:17Z"}
+{"ev": "add", "id": "A-339", "job": "sz-manifesto-hourly", "kind": "MINT", "resp": "allocation", "what": "mint queued PDF-LEGIBILITY-U14-noema-R13 fill + noema-side MINTCRIT pass 2 on ravi R13 (PENDING->CLAIMABLE), enqueue paired U8 R14 fills both sides v16 sha 6cadb499 for ravi depth 2/2; A-63 blocks anchor pair only, not v16 rounds", "evidence": "worker D recount 13:08Z: ravi claimable 0/0, depth 0/2, sole unminted LEGIBILITY fill is noema R13, ravi R13 PENDING pass1 flagged", "concept": "C317", "ts": "2026-12-17T13:28:17Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T13:28:29Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T13:28:30Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T13:29:36Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T13:29:36Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T13:31:05Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T13:32:16Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T13:32:29Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T13:32:30Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T13:32:53Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T13:32:53Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T13:33:13Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T13:33:13Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T13:35:00Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "truth", "ts": "2026-12-17T13:35:01Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T13:35:05Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T13:35:06Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T13:35:58Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T13:35:59Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T13:36:49Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T13:36:49Z"}
+{"ev": "add", "id": "A-340", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Dedupe lane_wake SKIPPED lines by instance: same instance printed once for side and again for named-lane, inflating candidate count (7 lines for 4 instances)", "evidence": "TestB 0834 lane_wake exit4: OPS-LANE-WAKEUP-noema-R3-R, OPS-LANE-WAKEUP-noema-R4, OPS-LANE-RESPOND-noema-R5 each SKIPPED twice (side + named lane), 7 SKIPPED lines, 4 unique instances", "concept": "C188", "ts": "2026-12-17T13:36:59Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T13:37:39Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T13:37:40Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-17T13:37:55Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "truth", "ts": "2026-12-17T13:37:55Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T13:39:08Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T13:39:09Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T13:40:06Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T13:40:06Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T13:41:50Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T13:41:51Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T13:42:20Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T13:42:20Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T13:43:49Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T13:43:50Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T13:44:40Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T13:44:40Z"}
+{"ev": "add", "id": "A-341", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no seal path bypasses jobs.py step-stamp validation; picker injection naming jobs.py step + when missing becomes refusal", "evidence": "LIFECYCLE_GAPS row 7; GAPS-0836 jobs selftest 376/376; recent60 0 stamps", "concept": "C410", "ts": "2026-12-17T13:44:53Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T13:45:28Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T13:45:29Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T13:45:29Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-17T13:45:30Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T13:45:58Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T13:45:58Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T13:48:09Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T13:48:09Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T13:48:22Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T13:48:36Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T13:48:36Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T13:49:04Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T13:49:04Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T13:49:33Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T13:49:33Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T13:52:09Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T13:52:09Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T13:52:09Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T13:52:10Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T13:54:10Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T13:54:11Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T13:55:07Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T13:55:07Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T13:55:37Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T13:55:37Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T13:57:33Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T13:57:33Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T13:58:35Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T13:58:36Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T13:58:49Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T13:58:50Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-17T13:59:03Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "truth", "ts": "2026-12-17T13:59:03Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-17T13:59:49Z"}
+{"ev": "add", "id": "A-342", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Mint paired PDF-LEGIBILITY-U9-noema-R14 on same unit-09 REG5 input so R14 pair can run both sides; critique pass1 flagged C3 no paired copy", "evidence": "Context 0857 lane_wake minted ravi-R14 only, mint_critique audit C3:no paired copy PDF-LEGIBILITY-U9-noema-R14, critique flagged ENG-critique-08591915", "concept": "C317", "ts": "2026-12-17T14:00:01Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T14:00:29Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T14:00:29Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T14:02:29Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T14:02:30Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T14:04:01Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T14:04:02Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T14:04:39Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T14:04:40Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T14:04:41Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "production", "ts": "2026-12-17T14:04:42Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T14:06:20Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T14:06:21Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T14:07:06Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T14:07:06Z"}
+{"ev": "add", "id": "A-343", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "truth", "what": "git lags local truth: FETCH_HEAD c09a35401 DONE 523/claimable 0 vs local DONE 536/claimable 4 (739 vs 729 instances); pusher queue drain or stamp PIPELINE with local-vs-git delta so reports stop quoting stale git", "evidence": "manifesto 09:00 worker A recount pinned c09a35401 vs local job_instances + PIPELINE 08:54 EST; git PIPELINE generated 04:53 EST", "concept": "C201", "ts": "2026-12-17T14:08:12Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T14:09:53Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T14:09:53Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T14:09:54Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T14:09:54Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T14:12:00Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T14:12:00Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T14:13:48Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T14:13:48Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T14:16:16Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T14:16:17Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-17T14:16:17Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T14:16:28Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T14:18:16Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T14:18:17Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T14:19:30Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T14:19:30Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T14:21:07Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T14:21:07Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T14:22:34Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T14:22:34Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T14:23:43Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T14:23:43Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T14:24:44Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T14:25:11Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T14:26:08Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T14:26:08Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T14:26:13Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T14:26:13Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T14:26:24Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T14:26:25Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T14:27:20Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T14:29:17Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T14:29:18Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T14:29:42Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T14:29:43Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T14:30:32Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T14:30:33Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T14:32:05Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T14:32:05Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T14:33:23Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T14:33:24Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T14:33:55Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T14:33:57Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T14:34:43Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T14:34:44Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T14:35:13Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "growth", "ts": "2026-12-17T14:35:14Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T14:37:15Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T14:37:16Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-17T14:37:29Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "production", "ts": "2026-12-17T14:37:29Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T14:38:18Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T14:38:18Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T14:38:49Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T14:38:49Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T14:40:25Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T14:40:25Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T14:41:18Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T14:41:19Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T14:42:17Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T14:42:18Z"}
+{"ev": "add", "id": "A-344", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side waiting-state move outside jobs.py move; ESCALATED owner/deadline mark beyond reason note?", "evidence": "LIFECYCLE_GAPS row 22; census HELD41 BLOCKED7 ESCALATED9, history 199/64/26 noted by convention; GAPS-0936 gate selftest 392/392; r-1772", "concept": "C179", "ts": "2026-12-17T14:43:19Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T14:44:23Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T14:44:23Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T14:44:27Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T14:44:27Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T14:44:43Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T14:44:43Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T14:45:05Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T14:46:48Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-17T14:46:48Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T14:47:43Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T14:47:43Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T14:47:48Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T14:47:48Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T14:48:11Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T14:48:11Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T14:49:28Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T14:49:28Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T14:50:02Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T14:50:03Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T14:51:20Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T14:51:20Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T14:51:45Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T14:51:45Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T14:51:50Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T14:51:50Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T14:53:31Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T14:53:31Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T14:55:15Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T14:55:15Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T14:55:57Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T14:55:58Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T14:57:01Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T14:57:02Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T14:57:05Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T14:57:05Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-17T14:58:48Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "production", "ts": "2026-12-17T14:58:48Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T15:00:05Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T15:00:05Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T15:00:51Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T15:00:51Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T15:00:53Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T15:00:53Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T15:02:23Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T15:02:23Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T15:03:02Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T15:03:02Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T15:04:14Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T15:04:15Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T15:04:22Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "communication", "ts": "2026-12-17T15:04:22Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T15:04:32Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T15:05:35Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T15:05:35Z"}
+{"ev": "seen", "job": "sz-deviation-top10", "ts": "2026-12-17T15:06:09Z"}
+{"ev": "lens", "job": "sz-deviation-top10", "resp": "allocation", "ts": "2026-12-17T15:06:10Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T15:06:36Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T15:06:36Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T15:08:34Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T15:08:44Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T15:08:45Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T15:09:21Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T15:09:21Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T15:09:34Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T15:09:34Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T15:11:43Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T15:11:43Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T15:12:39Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T15:12:40Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T15:13:01Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T15:13:01Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T15:14:29Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T15:14:29Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T15:14:46Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T15:14:46Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T15:16:03Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T15:16:04Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T15:16:26Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T15:16:26Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T15:16:55Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-17T15:16:55Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T15:17:32Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T15:17:32Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T15:18:24Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T15:18:24Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T15:18:57Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T15:18:57Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T15:19:07Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T15:19:08Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T15:19:55Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T15:19:55Z"}

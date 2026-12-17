@@ -74,8 +74,8 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S2-noema-REG6
 type_version: 12
-lifecycle: HELD
-held_on: plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json
+lifecycle: DONE
+held_on: ''
 objective: 'REGRESSION round REG6 (graduated PDF-SEG-CONTEXT v12 re-tested; test, no star, accept_output false, FAIL reopens type as proposal to Noema). Input: unit-12 S2 from DONE PDF-SEGMENT-U12-ravi-PROD,
   an early segment right after the unit opening (prev S1); earlier rounds used U7S1 opening, U10S1 opening, U12S4 mid-unit, U14S2. Same U12S2 input as REG5, reminted after the clone_mint deliverable-check
   flaw (same_input_reason); the context pack must carry the S1->S2 hand-off (what S1 established that S2 builds on) and S2''s own beats only, from the locked transcript, never from S3+. Same input both
@@ -104,10 +104,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-0600
+claimed_at: '2026-12-17T11:01:46+00:00'
+done_at: '2026-12-17T11:06:06+00:00'
+own_minutes: 4.3
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -145,11 +145,43 @@ critique:
     still says REGRESSION round 5 verbatim REG5 on REG6 instance both copies, not distinct as written - fix objective both copies via engine/owner before claim, audit should compare objective round vs instance
     id'
   side: ravi
+- pass: 3
+  by: sprint0517
+  at: '2026-12-17T10:24:26+00:00'
+  verdict: clean
+  note: objective head REG6 fixed n-2442 verified on fresh git materialized copy; mint_critique audit clean; same U12S2 input remint wording truthful
+  side: ravi
 history:
 - 2026-12-17T08:07:47+00:00 PLANNED->PENDING minted
-- 2026-12-17T13:53:35+00:00 PENDING->HELD waiting plans/job_instances/PDF-SEGMENT-U12-ravi-PROD/segments.json
-held_since: '2026-12-17T13:53:35+00:00'
-held_count: 1
+- 2026-12-17T10:25:48+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T11:01:46+00:00 CLAIMABLE->CLAIMED by Context-0600
+- 2026-12-17T11:06:06+00:00 CLAIMED->RUNNING
+- 2026-12-17T11:06:06+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U12S2-noema-REG6/context_pack.md
+- 2026-12-17T11:08:12+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-17T11:12:22+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-17T11:21:46+00:00'
+skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
+run_by_other_side: ravi-Context after 35m claim deadline
+paired_makers:
+- Context
+- Production
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U12S2-noema-REG6/context_pack.md
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 2/2 P4-P6 Context 0600
+  at: '2026-12-17T11:08:12+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T11:08:12+00:00'
+reviewed_at: '2026-12-17T11:12:22+00:00'
+review_wait_minutes: 6.3
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: cross-review checks 2/2 claims 0/5 wrong
+  at: '2026-12-17T11:12:22+00:00'
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

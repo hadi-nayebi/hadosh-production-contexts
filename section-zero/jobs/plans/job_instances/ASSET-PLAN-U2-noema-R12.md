@@ -161,6 +161,13 @@ history:
 - 2026-12-16T19:54:03+00:00 PLANNED->PENDING minted
 - 2026-12-16T19:55:02+00:00 PENDING->CLAIMABLE inputs ready
 kill_at: ''
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T10:19:45+00:00'
+  verdict: flagged
+  note: audit HELD p0 C9 pinned v20<current v21; ravi pair DONE same input; noema HELD exact held_on graduated 5/5 release only both-lead re-open; PIPELINE ASSET-PLAN v21 stars 5/5; asset-layer round under PDF focus earns nothing, repeat A-278
+  side: ravi
 ---
 
 # ASSET-PLAN — List every asset a stamped unit PDF needs, one row per asset with its producing type

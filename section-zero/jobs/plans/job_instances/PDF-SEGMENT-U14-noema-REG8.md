@@ -97,8 +97,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U14-noema-REG8
 type_version: 16
-lifecycle: HELD
-held_on: plans/context/compartments/unit-14.json
+lifecycle: DONE
+held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-SEGMENT v16 re-tested; run_kind test, no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL reopens the type
   as a proposal to Noema). Input: unit-14 locked transcript + compartment, same input as REG6, reminted after the clone_mint deliverable-check flaw (same_input_reason); distinctness is the corrected checks,
   not a new input. Objective: independent re-segmentation of unit-14 from the locked transcript and compartment beats, compared afterwards against the production plan PDF-SEGMENT-U14-ravi-PROD only by the
@@ -127,13 +127,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0559
+claimed_at: '2026-12-17T11:01:10+00:00'
 maker_run: ''
-held_since: '2026-12-17T13:37:13+00:00'
+held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T11:04:22+00:00'
+own_minutes: 3.2
 attempts: 0
 side: noema
 run_kind: test
@@ -175,10 +175,34 @@ critique:
     copies: says REGRESSION round REG6 and unit-14 never segmented in any test round (rounds so far U6,U7,U8,U9,U11,U13) on REG8 instances, REG6 pair exists INVALIDATED; objective must state true round
     REG8 and distinct objective vs REG6 remint; mint_critique audit must compare objective round vs instance id (A-247 class, U12 REG7)'
   side: ravi
+- pass: 3
+  by: sprint0517
+  at: '2026-12-17T10:24:19+00:00'
+  verdict: clean
+  note: objective head REG8 fixed n-2442 verified on fresh git materialized copy; mint_critique audit p3 clean; same U14 input remint wording truthful
+  side: ravi
 history:
 - 2026-12-17T08:06:33+00:00 PLANNED->PENDING minted
-- 2026-12-17T13:37:13+00:00 PENDING->HELD waiting plans/context/compartments/unit-14.json
-held_count: 1
+- 2026-12-17T10:25:48+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T11:01:10+00:00 CLAIMABLE->CLAIMED by Production-0559
+- 2026-12-17T11:04:22+00:00 CLAIMED->RUNNING
+- 2026-12-17T11:04:22+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U14-noema-REG8/segments.json
+- 2026-12-17T11:16:52+00:00 SUBMITTED->IN_REVIEW by ravi-Context-agent
+- 2026-12-17T11:16:52+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-17T11:21:10+00:00'
+skill_sha: cb0499f58e8d86e1030337f4cad177b80a5e2ec4d7d60a2cf2ece1618efc55bd
+run_by_other_side: ravi-Production after 35m claim deadline
+paired_makers:
+- Production
+- TestB
+seal_output: plans/job_instances/PDF-SEGMENT-U14-noema-REG8/segments.json
+reviewed_at: '2026-12-17T11:16:52+00:00'
+review_wait_minutes: 12.5
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: cross checks 3/3 Context 0613
+  at: '2026-12-17T11:16:52+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

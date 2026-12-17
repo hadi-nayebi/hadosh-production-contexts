@@ -98,9 +98,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U6-noema-R4
 type_version: 9
-lifecycle: BLOCKED
-held_on: 'infeasible-raise-headroom-reclaim-unchanged: step2 context gathering, work score 74.35 (non-reserved weighted, consolidation_v5) max rise to unstamped cap 79 is 4.65 < pdf_raise_min 5 (S16); same
-  input/cause as PDF-RAISE10-U6-ravi-R4 BLOCKED 2026-12-17T10:06:11Z; no edit can pass score check, next is PDF-FRESH-CHECK/PDF-STAMP80 or lead re-mint with changed input, never reactivate unchanged'
+lifecycle: INVALIDATED
+held_on: 'infeasible-raise-headroom: work 74.35 cap 79 headroom 4.65 < pdf_raise_min 5, objective >=10; checks 2/5 gates pass; A-286'
 objective: 'Test round R4 PDF-RAISE10 v9 (accept_output false; R3 invalidated: legibility gate pinned git-blob sha vs checklist sha256, noema side pinned HELD PDF-LEGIBILITY-U6-noema-R10, placeholder build_entry,
   empty chain_makers, neighbours only inside changes check): raise unit-06 PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf (sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2,
   blob 5bad382d0cfdd6bb2883159290b22fd75bb83527) toward stamp-ready by >=10, applying Hadi feedback plans/context/units/unit-06/HADI_FEEDBACK_20261214-1426.md. Legibility bound both sides to DONE PDF-LEGIBILITY-U6-ravi-R10
@@ -153,10 +152,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Execute-0601
-claimed_at: '2026-12-17T11:07:53+00:00'
+claimed_by: Production-0554
+claimed_at: '2026-12-17T10:55:27+00:00'
 maker_run: ''
-held_since: '2026-12-17T11:17:34+00:00'
+held_since: '2026-12-17T10:57:32+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -205,13 +204,16 @@ critique:
 history:
 - 2026-12-17T09:11:15+00:00 PLANNED->PENDING minted
 - 2026-12-17T10:02:00+00:00 PENDING->CLAIMABLE inputs ready
-- 2026-12-17T11:07:53+00:00 CLAIMABLE->CLAIMED by Execute-0601
-- '2026-12-17T11:17:34+00:00 CLAIMED->BLOCKED infeasible-raise-headroom-reclaim-unchanged: step2 context gathering, work score 74.35 (non-reserved weighted, consolidation_v5) max rise to unstamped cap 79
-  is 4.65 < pdf_raise_min 5 (S16); same input/cause as PDF-RAISE10-U6-ravi-R4 BLOCKED 2026-12-17T10:06:11Z; no edit can pass score check, next is PDF-FRESH-CHECK/PDF-STAMP80 or lead re-mint with changed
-  input, never reactivate unchanged'
-kill_at: '2026-12-17T11:27:53+00:00'
+- 2026-12-17T10:55:27+00:00 CLAIMABLE->CLAIMED by Production-0554
+- '2026-12-17T10:57:32+00:00 CLAIMED->BLOCKED infeasible-raise-headroom: work 74.35 cap 79 headroom 4.65 < pdf_raise_min 5, objective >=10; checks 2/5 gates pass; A-286'
+- '2026-12-17T11:10:42+00:00 BLOCKED->INVALIDATED A-307 infeasible objective: work 74.35 headroom 4.65 < pdf_raise_min 5 and objective >=10; superseded by R5 cap-landing final raise'
+kill_at: '2026-12-17T11:28:37+00:00'
 skill_path: plans/job_types/_skills/PDF-RAISE10.skill.md
 skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
+run_by_other_side: ravi-Production after 53m claim deadline
+paired_makers:
+- Production
+paused_minutes: 13.2
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

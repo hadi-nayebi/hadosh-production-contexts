@@ -108,8 +108,8 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S4P12-noema-REG3
 type_version: 9
-lifecycle: BLOCKED
-held_on: 'step 2 arrow count: attempt1 counted 12 visible heads on 13 shafts (cyan shaft headless at cloud/rock cluster), exactly 13 required; one retry attempted verbatim, image tool internal error no image; 13 or BLOCKED, mechanical checks 5/5'
+lifecycle: DONE
+held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production; FAIL reopens type as proposal to Noema): regression round 3 objective: completes
   unit-07 for the PDF push - segment S4 panel P12 (S4 = P9-P12 on PDF-SEGMENT-U7-ravi-R4, the one producer chain every U7 CONTEXT/DRAFT PROD and REG round uses; draft PDF-SEG-DRAFT-U7S4-ravi-PROD DONE),
   generated from brief+prompt with COMPUTER SPACE style anchors, no lettering in plate, composition/free text zones from the brief. Same input both sides. ref_kind draft_brief; composition_ref is the brief_file.
@@ -146,13 +146,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Forward-0715
-claimed_at: '2026-12-17T12:25:34+00:00'
+claimed_by: TestB-0612
+claimed_at: '2026-12-17T11:13:39+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: 13
+done_at: '2026-12-17T11:15:53+00:00'
+own_minutes: 2.2
 attempts: 0
 side: noema
 run_kind: test
@@ -214,14 +214,39 @@ critique:
   side: noema
 history:
 - 2026-12-17T08:01:31+00:00 PLANNED->PENDING minted
-- 2026-12-17T12:25:32+00:00 PENDING->CLAIMABLE inputs ready
-- 2026-12-17T12:25:34+00:00 CLAIMABLE->CLAIMED by Forward-0715
-- 2026-12-17T12:38:56+00:00 CLAIMED->BLOCKED step 2 arrow count: attempt1 counted 12 visible heads on 13 shafts (cyan shaft headless at cloud/rock cluster), exactly 13 required; one retry attempted verbatim, image tool internal error no image; 13 or BLOCKED, mechanical checks 5/5
-kill_at: '2026-12-17T12:45:34+00:00'
+- 2026-12-17T10:13:18+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T11:13:39+00:00 CLAIMABLE->CLAIMED by TestB-0612
+- 2026-12-17T11:15:53+00:00 CLAIMED->RUNNING
+- 2026-12-17T11:15:53+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U7S4P12-noema-REG3/P12.png
+- 2026-12-17T11:17:31+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-17T11:20:33+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-17T11:33:39+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
-claimed_head: 4214afa435ee0e6d51a41d5a4244d45dafc80023
+run_by_other_side: ravi-TestB after 60m claim deadline
+paired_makers:
+- TestB
+- Production
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-U7S4P12-noema-REG3/P12.png
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 5/5 plate 13 arrows
+  at: '2026-12-17T11:17:31+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-17T11:17:31+00:00'
+reviewed_at: '2026-12-17T11:20:33+00:00'
+review_wait_minutes: 4.7
+review:
+  by: ravi-sprint0617
+  verdict: 'yes'
+  evidence: 'cross-review sprint0617: checks rerun 5/5 exit0; plate viewed vs brief P12: exactly 13 arrowheads counted fanning from one glowing origin, small boat+house beside origin, four family clusters
+    nature/made/describing/people-doing wide, broad empty dark void, flat comic computer-space no text/water/photo; partner ravi-REG3 DONE; run_by_other_side TestB-0612 per TLDR-B0612 other-side claim-deadline
+    stamp'
+  at: '2026-12-17T11:20:33+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

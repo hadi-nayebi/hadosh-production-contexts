@@ -108,7 +108,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S4P11-noema-REG3
 type_version: 9
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production; FAIL reopens type as proposal to Noema): regression round 3 objective: completes
   unit-07 for the PDF push - segment S4 panel P11 (S4 = P9-P12 on PDF-SEGMENT-U7-ravi-R4, the one producer chain every U7 CONTEXT/DRAFT PROD and REG round uses; draft PDF-SEG-DRAFT-U7S4-ravi-PROD DONE),
@@ -144,13 +144,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Forward-0645
-claimed_at: '2026-12-17T11:58:35+00:00'
+claimed_by: TestB-0602
+claimed_at: '2026-12-17T11:03:17+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: '2026-12-17T12:10:09+00:00'
-own_minutes: 11.6
+done_at: '2026-12-17T11:05:25+00:00'
+own_minutes: 2.1
 attempts: 0
 side: noema
 run_kind: test
@@ -212,22 +212,36 @@ critique:
   side: noema
 history:
 - 2026-12-17T07:58:26+00:00 PLANNED->PENDING minted
-- 2026-12-17T11:58:33+00:00 PENDING->CLAIMABLE inputs ready
-- 2026-12-17T11:58:35+00:00 CLAIMABLE->CLAIMED by Forward-0645
-- 2026-12-17T12:10:09+00:00 CLAIMED->RUNNING
-- 2026-12-17T12:10:09+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U7S4P11-noema-REG3/P11-plate.png
-- '2026-12-17T13:37:13+00:00 SUBMITTED->SUBMITTED review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T12:10:09+00:00, age 87m, no cross-review stamp
-  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
-kill_at: '2026-12-17T12:18:35+00:00'
+- 2026-12-17T10:13:18+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T11:03:17+00:00 CLAIMABLE->CLAIMED by TestB-0602
+- 2026-12-17T11:05:25+00:00 CLAIMED->RUNNING
+- 2026-12-17T11:05:25+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U7S4P11-noema-REG3/P11.png
+- 2026-12-17T11:06:47+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-17T11:13:06+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-17T11:23:17+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
-claimed_head: 5987a5b6b0ee05fd90e11d1c503e23b7623d5826
-seal_output: plans/job_instances/PDF-PANEL-IMAGE-U7S4P11-noema-REG3/P11-plate.png
-reassigned_from: ravi-cross-review
-reassigned_to: fallback-lane
-reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T12:10:09+00:00, age 87m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
-reassigned_at: '2026-12-17T13:37:13+00:00'
+run_by_other_side: ravi-TestB after 49m claim deadline
+paired_makers:
+- TestB
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-U7S4P11-noema-REG3/P11.png
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 5/5 plate 3 boats 3 arrows
+  at: '2026-12-17T11:06:47+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-17T11:06:47+00:00'
+reviewed_at: '2026-12-17T11:13:06+00:00'
+review_wait_minutes: 7.7
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: cross checks 5/5 comic void 3 boats arrows Context 0608
+  at: '2026-12-17T11:13:06+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

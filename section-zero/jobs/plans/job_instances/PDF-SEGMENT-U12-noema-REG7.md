@@ -97,7 +97,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U12-noema-REG7
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG7 (graduated PDF-SEGMENT v16 re-tested; run_kind test, no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL reopens the type
   as a proposal to Noema). Input: unit-12 locked transcript + compartment, same input as REG5, reminted after the clone_mint deliverable-check flaw (same_input_reason); distinctness is the corrected checks,
@@ -127,13 +127,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Execute-0734
-claimed_at: '2026-12-17T12:53:27+00:00'
+claimed_by: Context-0555
+claimed_at: '2026-12-17T10:56:11+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: '2026-12-17T12:55:15+00:00'
-own_minutes: 1.8
+done_at: '2026-12-17T10:58:21+00:00'
+own_minutes: 2.2
 attempts: 0
 side: noema
 run_kind: test
@@ -173,31 +173,42 @@ critique:
   note: audit clean p2 PENDING; objective label REG5 != instance REG7 both copies, repeats A-275; sources unit-12 compartment+transcript pinned, same input both sides, held_on empty, priority 11, type v16
     current; flag left for mint owner, no engine fix for objective text
   side: ravi
+- pass: 4
+  by: sprint0517
+  at: '2026-12-17T10:24:25+00:00'
+  verdict: clean
+  note: objective head REG7 fixed n-2442 verified on fresh git materialized copy; mint_critique audit clean; same U12 input as REG5 remint wording truthful
+  side: ravi
 history:
 - 2026-12-17T08:04:49+00:00 PLANNED->PENDING minted
-- 2026-12-17T12:53:26+00:00 PENDING->CLAIMABLE inputs ready
-- 2026-12-17T12:53:27+00:00 CLAIMABLE->CLAIMED by Execute-0734
-- 2026-12-17T12:55:15+00:00 CLAIMED->RUNNING
-- '2026-12-17T12:55:15+00:00 RUNNING->SUBMITTED output /home/hatch/workspace/exec0734x/repo/section-zero/jobs/SUBMITTED unit-12 segmentation REG7: 5 segments 15 panels beats B099-B102.3 in transcript order,
-  one consolidation B099.3+B100, boundary_reason argument on S2-S5, checks 3/3 exit 0 (pdf_segment_check PASS, transcript_sha pin, submit note exact-keys); regression accept_output false'
-- '2026-12-17T13:53:35+00:00 SUBMITTED->SUBMITTED review reassigned ravi-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-17T12:55:15+00:00, age 58m, no cross-review stamp (Hadi
-  22:08; deadline source review p90 28m, bottleneck audit)'
-kill_at: '2026-12-17T13:13:27+00:00'
-skill_sha: 83728d3c34e1b79c9d171b994ab261cbe596136991a4c1680613fbbcfaa36d4f
-seal_output: '/home/hatch/workspace/exec0734x/repo/section-zero/jobs/SUBMITTED unit-12 segmentation REG7: 5 segments 15 panels beats B099-B102.3 in transcript order, one consolidation B099.3+B100, boundary_reason
-  argument on S2-S5, checks 3/3 exit 0 (pdf_segment_check PASS, transcript_sha pin, submit note exact-keys); regression accept_output false'
-reassigned_from: ravi-cross-review
-reassigned_to: fallback-lane
-reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T12:55:15+00:00, age 58m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
-reassigned_at: '2026-12-17T13:53:35+00:00'
-reassign_check_evidence:
-- 'UNRESOLVED pin plans/context/compartments/unit-12.json@20bf1ab751a6: no live match, not in pin cache, not in git history — fail closed'
-- check file exit 1
-- '--unit-from plans/context/compartments/unit-12.json: unreadable ([Errno 2] No such file or directory: ''plans/context/compartments/unit-12.json'')'
-- check file exit 2
-- 'jq: error: Could not open file plans/job_instances/PDF-SEGMENT-U12-noema-REG7/segments.json: No such file or directory'
-- check hq_note exit 1
-- ''
+- 2026-12-17T10:25:48+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T10:56:11+00:00 CLAIMABLE->CLAIMED by Context-0555
+- 2026-12-17T10:58:21+00:00 CLAIMED->RUNNING
+- 2026-12-17T10:58:21+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U12-noema-REG7/segments.json
+- 2026-12-17T11:00:41+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-17T11:02:26+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-17T11:16:11+00:00'
+skill_sha: cb0499f58e8d86e1030337f4cad177b80a5e2ec4d7d60a2cf2ece1618efc55bd
+run_by_other_side: ravi-Context after 30m claim deadline
+paired_makers:
+- Context
+seal_output: plans/job_instances/PDF-SEGMENT-U12-noema-REG7/segments.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 3/3 5 seg 16 panels Context 0555
+  at: '2026-12-17T11:00:41+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T11:00:41+00:00'
+reviewed_at: '2026-12-17T11:02:26+00:00'
+review_wait_minutes: 4.1
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: cross-review checks 3/3 segments identical
+  at: '2026-12-17T11:02:26+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

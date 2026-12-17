@@ -82,8 +82,9 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-noema-R12
 type_version: 12
-lifecycle: PENDING
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'blind check exit 1: chain_makers omits Execute-0335/TestB-0044 and registry producers PDF-APPLY-U6-noema-R6/PDF-APPLY-U6-ravi-R6/PDF-ASSEMBLE-U6-ravi-PROD empty maker_run+claimed_by; report/status/note
+  PASS done 0.600; lead must fix chain_makers mint/registry, never hand-edit (A-208 repeat, critique pass2 flagged)'
 objective: 'PDF-FRESH-CHECK v12 round R12 (A-282 remint: R10 embedded v11 snapshot vs type_version 12, R11 stale video_json_sha), real owed work: unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf
   (sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2) fresh check on this exact sha for the STAMP80 packet (fresh + legibility on one sha), same input both sides'
 source:
@@ -109,10 +110,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0607
+claimed_at: '2026-12-17T11:09:04+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T11:13:09+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -169,8 +170,34 @@ critique:
   verdict: clean
   note: 'audit p0 clean: embedded 12=type_version 12, video_json_sha rehashed sha256, same REG3 sha both sides; R10/R11 invalidated'
   side: ravi
+- pass: 2
+  by: Production
+  at: '2026-12-17T10:13:12+00:00'
+  verdict: flagged
+  note: 'pass2: audit p1 clean, 6/6 pins sha256 match, pair same input targets distinct, dep REG3 DONE, v12 current; BUT blind exit1: chain_makers omits registry makers Execute-0335/Production-0502/TestB-0044
+    and 4 empty-maker U6 producers (APPLY-U6 R6 pair ESCALATED, ASSEMBLE-U6-ravi-PROD HELD, RAISE10-U6-noema-R4) refuse; A-208 repeat, audit does not run blind registry completeness; fix chain_makers +
+    dead/unrun producer handling before claimable'
+  side: ravi
+- pass: 3
+  by: Context
+  at: '2026-12-17T10:26:59+00:00'
+  verdict: clean
+  note: audit clean p2; inputs exist, PDF sha256 430976d4 matches pin, transcript/standards/segments/panel_map/record present; objective distinct R12 remint (v12 snapshot + fresh video_json_sha) for U6
+    STAMP80 packet, same input both sides; held_on empty exact, priority 17, PDF-chain focus; type_version 12 current
+  side: ravi
 history:
 - 2026-12-17T10:04:30+00:00 PLANNED->PENDING minted
+- 2026-12-17T10:27:44+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T11:09:04+00:00 CLAIMABLE->CLAIMED by Production-0607
+- '2026-12-17T11:13:09+00:00 CLAIMED->BLOCKED blind check exit 1: chain_makers omits Execute-0335/TestB-0044 and registry producers PDF-APPLY-U6-noema-R6/PDF-APPLY-U6-ravi-R6/PDF-ASSEMBLE-U6-ravi-PROD empty
+  maker_run+claimed_by; report/status/note PASS done 0.600; lead must fix chain_makers mint/registry, never hand-edit (A-208 repeat, critique pass2 flagged)'
+kill_at: '2026-12-17T11:29:04+00:00'
+skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
+skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+run_by_other_side: ravi-Production after 41m claim deadline
+paired_makers:
+- Production
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

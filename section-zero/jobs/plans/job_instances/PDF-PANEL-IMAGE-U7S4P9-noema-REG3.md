@@ -108,7 +108,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S4P9-noema-REG3
 type_version: 9
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production; FAIL reopens type as proposal to Noema): regression round 3 objective: completes
   unit-07 for the PDF push - segment S4 panel P9 (S4 = P9-P12 on PDF-SEGMENT-U7-ravi-R4, the one producer chain every U7 CONTEXT/DRAFT PROD and REG round uses; draft PDF-SEG-DRAFT-U7S4-ravi-PROD DONE),
@@ -144,13 +144,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Forward-0742
-claimed_at: '2026-12-17T12:48:25+00:00'
+claimed_by: TestB-0617
+claimed_at: '2026-12-17T11:20:12+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: '2026-12-17T12:52:38+00:00'
-own_minutes: 4.2
+done_at: '2026-12-17T11:22:23+00:00'
+own_minutes: 2.2
 attempts: 0
 side: noema
 run_kind: test
@@ -212,22 +212,46 @@ critique:
   side: noema
 history:
 - 2026-12-17T07:51:06+00:00 PLANNED->PENDING minted
-- 2026-12-17T12:48:24+00:00 PENDING->CLAIMABLE inputs ready
-- 2026-12-17T12:48:25+00:00 CLAIMABLE->CLAIMED by Forward-0742
-- 2026-12-17T12:52:38+00:00 CLAIMED->RUNNING
-- 2026-12-17T12:52:38+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U7S4P9-noema-REG3/P9-plate.png
-- '2026-12-17T13:53:35+00:00 SUBMITTED->SUBMITTED review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T12:52:38+00:00, age 61m, no cross-review stamp
+- 2026-12-17T10:13:18+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T11:20:12+00:00 CLAIMABLE->CLAIMED by TestB-0617
+- 2026-12-17T11:22:23+00:00 CLAIMED->RUNNING
+- 2026-12-17T11:22:23+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U7S4P9-noema-REG3/P9.png
+- 2026-12-17T11:24:24+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- '2026-12-17T11:53:24+00:00 IN_REVIEW->IN_REVIEW review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T11:22:23+00:00, age 31m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
-kill_at: '2026-12-17T13:08:25+00:00'
+- 2026-12-17T12:31:05+00:00 IN_REVIEW->DONE
+kill_at: '2026-12-17T11:40:12+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
-claimed_head: 0c39a6ea4d2b4545d26e429a36701c359731040c
-seal_output: plans/job_instances/PDF-PANEL-IMAGE-U7S4P9-noema-REG3/P9-plate.png
+run_by_other_side: ravi-TestB after 66m claim deadline
+paired_makers:
+- TestB
+- Context
+seal_output: plans/job_instances/PDF-PANEL-IMAGE-U7S4P9-noema-REG3/P9.png
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 5/5 plate 3 arrows
+  at: '2026-12-17T11:24:24+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-17T11:24:24+00:00'
 reassigned_from: ravi-cross-review
 reassigned_to: fallback-lane
-reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T12:52:38+00:00, age 61m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
-reassigned_at: '2026-12-17T13:53:35+00:00'
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T11:22:23+00:00, age 31m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T11:53:24+00:00'
+reviewed_at: '2026-12-17T12:31:05+00:00'
+reviewed_by_fallback: sprint0727 after ?m deadline
+review_wait_minutes: 68.7
+review:
+  by: ravi-sprint0727
+  verdict: 'yes'
+  evidence: 'reviewed_by_fallback (deadline 31m exceeded, Hadi 22:08): deliverable checks rerun verbatim 5/5 exit 0 (dims/content/still/single seam0.150 inset0.351, image=plate sha, provenance shas match,
+    note PASS); plate viewed vs brief P9: boat+ageing cracked house centre, exactly 3 arrows (green growing hull, orange house wall, blue wake), dark void, no lettering/marks, one continuous scene; partner
+    ravi-REG3 DONE same input'
+  at: '2026-12-17T12:31:05+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

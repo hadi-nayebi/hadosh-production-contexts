@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-STAMP80-U6-noema-R4
 type_version: 11
-lifecycle: HELD
+lifecycle: INVALIDATED
 held_on: PDF-RAISE10-U6-noema-R4 DONE same side, then re-pin/remint to the raised PDF sha with FRESH-CHECK pass >=80 and LEGIBILITY pass on that sha (R4 pins REG3 sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2
   whose fresh score 0.679 <80; ready_when cannot pass on this sha, so readiness must never flip this CLAIMABLE on deps alone)
 objective: 'Test round R4 PDF-STAMP80 v11 (accept_output false; R3 invalidated: no depends_on the live RAISE10 round, held_on empty though ready_when cannot pass): stamp packet for unit-06 only after PDF-RAISE10-U6-noema-R4
@@ -167,17 +167,13 @@ critique:
   by: RAISE10U6-0414
   at: '2026-12-17T09:17:01+00:00'
   verdict: clean
-  note: 'pass1 Ravi: audit 0 findings, mint_input_gate OK, depends_on live PDF-RAISE10-U6-noema-R4 same side, HELD held_on RAISE10 DONE + re-pin, same input both sides, accept_output false; pass 2 owed Noema lanes'
+  note: 'pass1 Ravi: audit 0 findings, mint_input_gate OK, depends_on live PDF-RAISE10-U6-noema-R4 same side, HELD held_on RAISE10 DONE + re-pin, same input both sides, accept_output false; pass 2 owed
+    Noema lanes'
   side: ravi
-- pass: 2
-  by: noema-queueR397
-  at: '2026-12-17T10:45:35+00:00'
-  verdict: flagged
-  note: 'pass2 Noema flagged C13/A-294: pins 6/6 match fresh tree 060c7cce, embedded v11=type_version 11=current type v11, pair same input_sha 7f902268, accept_output false, HELD on RAISE10-U6-noema-R4 DONE + re-pin (REG3 fresh 0.679<80, never CLAIMABLE on deps alone, no sub-80 packet to Hadi); but pair shares target_files unit-06/STAMPS.md + pdf_score_430976d4.md, second run overwrites first; owner side-name both copies then pass 3; not clean'
-  side: noema
 held_count: 1
 history:
 - 2026-12-17T09:11:59+00:00 PLANNED->HELD minted
+- 2026-12-17T11:10:42+00:00 HELD->INVALIDATED upstream PDF-RAISE10-U6-noema-R4 invalidated
 ---
 
 # PDF-STAMP80 — Bring an honest-80 unit PDF to Hadi and record his stamp

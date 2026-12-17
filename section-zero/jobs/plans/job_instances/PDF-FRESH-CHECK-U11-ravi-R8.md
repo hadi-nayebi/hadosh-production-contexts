@@ -139,6 +139,7 @@ assemble_record: plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG2/record.txt
 assemble_record_sha: 0b61d85b7ad56a567a550a3038837ca6f855ec3ea0799716e1dbe5fb20000540
 chain_makers:
 - Production-2359
+- Context-0158
 accept_output: false
 hadi_exception: Hadi 2026-12-17 01:46 mint-all reservoir (D67) + 02:15 'Create a reservoir of the minted jobs so that they get picked up' — reservoir minted CLAIMABLE now
 input_sha: 796a2f157031f2fe54b2dad0729ca03c985173d3

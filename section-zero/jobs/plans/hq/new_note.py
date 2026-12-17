@@ -10,7 +10,14 @@ created, so a retry after a crash/timeout is idempotent: same wake + identical b
 path and exits 0 (creating the recorded note first if the crash came before it landed); same wake +
 different body exits 4. Legacy empty wake locks (pre-hash) still refuse with exit 4.
 --selftest runs planted cases."""
-import fcntl, hashlib, json, os, re, sys, tempfile
+import datetime, fcntl, hashlib, json, os, re, sys, tempfile
+def wake_key(wake, today=None):
+    """Date-scope an undated HHMM wake id (A-296): tldr-0512 on two days is two
+    wakes, not one. Already-dated ids pass through unchanged."""
+    if re.fullmatch(r'[a-z]+-\d{4}', wake):
+        day = today if isinstance(today, str) else (today or datetime.date.today()).strftime('%Y%m%d')
+        return f'{day}-{wake}'
+    return wake
 def nxt(d, p):
     mx = 0
     names = list(os.listdir(d))
@@ -54,7 +61,7 @@ def wake_create(d, p, body, wake):
     """One note per wake, idempotent on identical-body retry. Exit 4 on a different second body."""
     h = hashlib.sha256(body.encode()).hexdigest()
     wd = os.path.join(d, '.wake'); os.makedirs(wd, exist_ok=True)
-    lock = os.path.join(wd, f'{p}-{wake}')
+    lock = os.path.join(wd, f'{p}-{wake_key(wake)}')
     # flock serializes same-wake callers; a crash releases it, so a retry never waits on a dead holder
     with open(lock + '.mutex', 'a+') as mtx:
         fcntl.flock(mtx, fcntl.LOCK_EX)
@@ -128,6 +135,10 @@ def selftest():
     p3 = wake_create(d, 'r', body3, 'W3')
     case('crash-before-allocation retry creates the note',
          os.path.exists(p3) and wake_create(d, 'r', body3, 'W3') == p3)
+    # A-296: undated HHMM wake ids are date-scoped; dated ids pass through
+    case('undated wake id date-scoped per day (A-296)',
+         wake_key('tldr-0512', '20261216') != wake_key('tldr-0512', '20261217')
+         and wake_key('tldr-20261217-0512', '20261217') == 'tldr-20261217-0512')
     # legacy empty wake lock (pre-hash format) still refuses
     open(os.path.join(d, '.wake', 'r-W4'), 'w').close()
     try: wake_create(d, 'r', '# r-NEXT — legacy\n', 'W4'); rc = 0

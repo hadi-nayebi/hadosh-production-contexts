@@ -115,19 +115,20 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U4S1-noema-CAL
 type_version: 18
-lifecycle: HELD
-held_on: plans/job_instances/PDF-SEG-CONTEXT-U4S1-noema-CAL/context_pack.md
+lifecycle: DONE
+held_on: ''
 objective: 'PDF-SEG-DRAFT draft unit-04 S1 panels P1,P2,P3,P4 (B036,B036,B037,B037) from PDF-SEG-CONTEXT-U4S1-noema-CAL; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production):
   expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed
   captions under panels), warm illustrated workshop set continuous with Units 1-4, per-panel footer ''Pn · Bnnn · spoken … · frame …''. Scored against that page by a non-maker.'
 source:
 - path: plans/job_instances/PDF-SEG-CONTEXT-U4S1-noema-CAL/context_pack.md
+  sha: 4032756408509beef9b83493dc82aada65249d4d
 - path: plans/plan/calibration/C173/unit-04-approved-S1-segments.json
   sha: a4f216bcbb90da61da2a590e40bc0bc9297466ee
 - path: plans/context/units/unit-04/TRANSCRIPT_LOCKED.md
   sha: d69ac59501487d46cd37bf0628a1c75f516fa998
 - path: plans/context/STANDARDS.draft.json
-  sha: 903f9070b37e40fd317949a1bc73db23c023922d
+  sha: 51d0bd7672cae558b47a8ee2b412b6fe8527f61f
 scope:
   video: section-zero
   unit: unit-04
@@ -154,14 +155,12 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
 maker_run: ''
-held_since: '2026-12-17T13:09:18+00:00'
+held_since: '2026-12-17T04:28:20+00:00'
 held_minutes: 0
-done_at: ''
-own_minutes: ''
-attempts: 0
+done_at: '2026-12-17T11:29:33+00:00'
+own_minutes: 2.2
+attempts: 1
 side: noema
 priority: 30
 run_kind: test
@@ -191,8 +190,91 @@ max_panels: 4
 input_sha: 2bfa22f04cee4cfb374c7922e49cf3e10b8ad8f7
 history:
 - 2026-12-17T04:24:55+00:00 PLANNED->PENDING minted
-- 2026-12-17T13:09:18+00:00 PENDING->HELD waiting plans/job_instances/PDF-SEG-CONTEXT-U4S1-noema-CAL/context_pack.md
+- 2026-12-17T04:28:20+00:00 PENDING->HELD waiting PDF-SEG-CONTEXT-U4S1-noema-CAL,plans/job_instances/PDF-SEG-CONTEXT-U4S1-noema-CAL/context_pack.md
+- '2026-12-17T10:55:49+00:00 HELD->CLAIMABLE attempt 1: A-312 stale HELD release: dep PDF-SEG-CONTEXT-U4S1-noema-CAL DONE 08:33Z, reactivate repins STANDARDS.draft.json 903f9070->current and pins context_pack;
+  critique pass5 verifies'
+- 2026-12-17T11:27:18+00:00 CLAIMABLE->CLAIMED by Context-0626
+- 2026-12-17T11:29:33+00:00 CLAIMED->RUNNING
+- 2026-12-17T11:29:33+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json
+- 2026-12-17T11:32:09+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- 2026-12-17T11:34:24+00:00 IN_REVIEW->DONE
 held_count: 1
+critique:
+- pass: 1
+  by: MINTCRIT
+  at: '2026-12-17T07:12:42+00:00'
+  verdict: clean
+  note: 'MINTCRIT pass 1 (C1-C11: inputs exist+pass incl V44 font/feedback file/one producer chain, same input both sides, distinct objective, exact held_on, priority, PDF focus, current type version):
+    no findings'
+  side: ravi
+- pass: 2
+  by: Production
+  at: '2026-12-17T10:44:37+00:00'
+  verdict: flagged
+  note: 'pass2: audit HELD p1 clean exit0 BUT dep PDF-SEG-CONTEXT-U4S1-noema-CAL DONE 2026-12-17T08:33:21Z and context_pack.md exists header unit-04/S1, instance still HELD since 04:28:20Z on that exact
+    dep (stale held_on, never released); standards source pin 903f9070 vs actual git hash 51d0bd76, context_pack source unpinned; segments a4f216bc + transcript d69ac595 pins match, v18 current, pair ravi
+    DONE v16 same panels P1-P4 B036/B037 calibration no-star; audit clean missed stale-HELD+pin drift'
+  side: ravi
+- pass: 3
+  by: Context
+  at: '2026-12-17T10:48:21+00:00'
+  verdict: flagged
+  note: 'pass3: audit HELD p2 clean exit0 BUT dep PDF-SEG-CONTEXT-U4S1-noema-CAL DONE 2026-12-17T08:33:21Z and context_pack.md exists header unit-04/S1, instance still HELD since 04:28:20Z on that exact
+    dep (stale held_on, pass2 flag unfixed); standards pin 903f9070 vs actual 51d0bd76, context_pack source unpinned (hash 40327564); segments a4f216bc + transcript d69ac595 pins match, v18 current, pair
+    ravi DONE v16 same P1-P4 B036/B037 calibration no-star; audit clean missed stale-HELD+pin drift'
+  side: ravi
+- pass: 4
+  by: TestB
+  at: '2026-12-17T10:51:41+00:00'
+  verdict: flagged
+  note: 'pass4: audit HELD p3 clean exit0 BUT dep PDF-SEG-CONTEXT-U4S1-noema-CAL DONE and context_pack.md exists header unit-04/S1, instance still HELD since 2026-12-17T04:28:20Z on that exact dep (stale
+    held_on, pass2+pass3 flags unfixed, A-313); standards pin 903f9070 vs actual 51d0bd76, context_pack source unpinned; segments a4f216bc + transcript d69ac595 pins match, v18 current, pair ravi DONE v16
+    same P1-P4 B036/B037 calibration no-star; audit clean misses stale-HELD+pin drift'
+  side: ravi
+- pass: 5
+  by: sprint0552
+  at: '2026-12-17T10:56:31+00:00'
+  verdict: fixed
+  note: 'pass5: A-312/A-313 stale-HELD fixed and verified: dep PDF-SEG-CONTEXT-U4S1-noema-CAL DONE, context_pack header unit-04/S1 pinned 40327564, standards pin 51d0bd76 current, segments a4f216bc + transcript
+    d69ac595 unchanged, v18 current, pair ravi DONE same P1-P4; audit-clean-missed-stale-HELD root: readiness critique gate held flagged passes with no release path named'
+  side: ravi
+  fixes:
+  - reactivate ENG-reactivate-05561622 repinned STANDARDS 51d0bd76 + context_pack 40327564, held_on cleared, lifecycle CLAIMABLE
+attempt_history:
+- id: PDF-SEG-DRAFT-U4S1-noema-CAL
+  by: ''
+  at: '2026-12-17T10:55:49+00:00'
+  verdict: killed/reactivated
+  cause: 'A-312 stale HELD release: dep PDF-SEG-CONTEXT-U4S1-noema-CAL DONE 08:33Z, reactivate repins STANDARDS.draft.json 903f9070->current and pins context_pack; critique pass5 verifies'
+changes:
+- 'A-312 stale HELD release: dep PDF-SEG-CONTEXT-U4S1-noema-CAL DONE 08:33Z, reactivate repins STANDARDS.draft.json 903f9070->current and pins context_pack; critique pass5 verifies'
+claimed_by: Context-0626
+claimed_at: '2026-12-17T11:27:18+00:00'
+kill_at: '2026-12-17T11:47:18+00:00'
+chain_strikes: 0
+skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
+skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
+style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
+run_by_other_side: ravi-Context after 31m claim deadline
+paired_makers:
+- Context
+seal_output: plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 4/5 check2 quoting A-148 Context 0626
+  at: '2026-12-17T11:32:09+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T11:32:09+00:00'
+reviewed_at: '2026-12-17T11:34:24+00:00'
+review_wait_minutes: 4.8
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: cross-review content passes check2 fault A-153
+  at: '2026-12-17T11:34:24+00:00'
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
