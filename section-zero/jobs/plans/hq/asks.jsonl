@@ -3474,3 +3474,9 @@
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-17T23:45:39Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T23:48:17Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T23:48:18Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T23:49:38Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T23:49:38Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T23:50:18Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T23:52:21Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T23:52:21Z"}
+{"ev": "add", "id": "A-521", "job": "sz-ctx-lane-tldr", "kind": "NOEMA", "resp": "allocation", "what": "Kill-scan undecided OPS-LANE-RESPOND-noema-R12 past kill_at 2026-12-17T23:46:28Z: noema side kills its own (r-1294), still undecided at Context 1847 pick", "evidence": "Context 1847 lane_wake kill-scan undecided OPS-LANE-RESPOND-noema-R12 side=noema scanner side=ravi past kill_at 2026-12-17T23:46:28+00:00", "concept": "C110", "ts": "2026-12-17T23:52:27Z"}
