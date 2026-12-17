@@ -1,0 +1,36 @@
+[
+ {
+  "job_id": "TLDR-B1747",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1747.md",
+   "hq/lane_wakeup/TestB/20261217-1747.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 63,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1747 PDF-FRESH-CHECK-U12-ravi-R101 done 0.677 blind mint drift A-493",
+  "enqueued_at": 1797548241.8612914
+ },
+ {
+  "job_id": "TLDR-1752",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1752.md",
+   "hq/lane_wakeup/Context/20261217-1752.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 84,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 1752 fallback review PDF-FRESH-CHECK-U10-ravi-R21 yes evidence",
+  "enqueued_at": 1797548246.9005346
+ }
+]

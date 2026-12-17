@@ -1,0 +1,19 @@
+session_id: ctx-worker-20261217-1752-c37bbac4
+17:52:50 step 1 RUN read OPS-LANE-WAKEUP v15 + prev 1748 pair + plans AGENTS
+17:52:50 step 1 EXIT 0 type v15 prev resp exists
+17:52:50 step 2 RUN git fetch muse/sz-jobs depth1500 + asks seen/open/lens
+17:53:11 step 2 EXIT 0 fetch ok asks 46 open lens production
+17:53:11 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1752 --side ravi --claim
+17:53:40 step 3 EXIT 0 REVIEW PDF-FRESH-CHECK-U10-ravi-R21 deadline fallback resp-debt6
+17:53:40 DECIDE worker reviews only, responder stamps jobs.py review
+17:53:40 step 4 RUN read instance front matter + type PDF-FRESH-CHECK + submit + report head
+17:54:31 step 4 EXIT 0 SUBMITTED done0.786 off9 report98 lines
+17:54:31 step 5 RUN rerun 4 deliverable checks verbatim + sha256 pdf + pdffonts/pdfinfo
+17:55:40 step 5 EXIT 0 checks 4/4 sha matches PatrickHand only 8pp
+17:55:40 step 6 RUN render p2 p7 p8 sample verdicts V25/V26 P21 P25 + owed counts
+17:56:24 step 6 EXIT 0 sampled V26/P4/P21/P22/P25 all correct verdict yes
+17:56:24 step 7 RUN asks.py add NOEMA kill-scan U5 CAL9
+17:57:18 step 7 EXIT 0 ask A-494
+17:57:18 step 8 RUN write TLDR 1752 with asks open appended
+17:57:26 step 8 EXIT 0 TLDR written
+17:57:26 step 9 RUN jobcommit TLDR-1752 TLDR+session log+asks.jsonl
