@@ -1,0 +1,11 @@
+session_id: learning-0927-worker-a3537f7f
+RUN sync diff-first muse/sz-jobs head a3537f7f02101c3a55ca7be849a2cf721b64bc26 fetch 49/49 exit 0; named sync-set all sha-ok, job_instances_top 730/730, learning_tldr 244/244, job_types 2643/2644, deferred 1269 named
+RUN read OPS-LANE-TLDR v12, OPS-LANE-RESPOND v15, lanes.noema.yaml (Learning=condenser), previous 0917 TLDR+resp (resp-debt closed, today 29/29)
+DECIDE resp-debt closed measured in git, no escalation; pick proceeds
+RUN SZ_HEAD_SHA=a3537f7f02101c3a55ca7be849a2cf721b64bc26 lane_wake.py --lane Learning --worker Learning-0927 --side noema --claim exit 0; killed none, unlocked 2, INJECTED fallback review PDF-LEGIBILITY-U3-noema-CAL8, no condenser pick, no MINT-ON-EMPTY
+RUN census top instances 730, CLAIMABLE 2 (OPS-LANE-RESPOND-noema-R5-R reviewer noema; PDF-SEG-IMAGE-U7S4-ravi-REG3 builder ravi), condenser instances 0 ever exit 0
+RUN jobs.py run-checks PDF-LEGIBILITY-U3-noema-CAL8 exit 0 CHECKS GREEN 6/6
+DECIDE fallback target IN_REVIEW + Forward-agent side-review yes; worker does not stamp, duplicate stamp would corrupt a decided object
+SKIP claiming/stamping CAL8; SKIP minting (stars before backlog, lane never mints)
+BLOCKED no CLAIMABLE side:noema condenser instance, seventy-third consecutive empty wake; fallback gate (refuse injection when IN_REVIEW/side_reviews non-empty, clear reassigned_to on side-review) unlanded a fourth naming; park consented, cron still firing
+DECIDE land TLDR+session log only, route gate + stop-cron/genesis-mint to agent/main in actions
