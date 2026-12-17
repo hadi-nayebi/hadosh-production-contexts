@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-noema-R10
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY test round 10 unit-08 at v16, noema side: judge the unit-08 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/unit-08.pdf (sha256 123dac0fc06f697b9e0ce845e1e0e82bae99440980862c731f2e067d94640f69,
   real owed production input, this pdf_sha never legibility-judged); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json V43) plus banned default-sans set;
@@ -162,8 +162,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Forward-0357
+claimed_at: '2026-12-17T09:00:17+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -245,7 +245,12 @@ minted_by: noema
 history:
 - 2026-12-17T07:41:06+00:00 PLANNED->PENDING minted
 - 2026-12-17T07:45:39+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T09:00:17+00:00 CLAIMABLE->CLAIMED by Forward-0357
+kill_at: '2026-12-17T09:20:17+00:00'
+skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
+skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+claimed_head: a5c148dfa23fcfafde45f100fb9cc251b157bced
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
