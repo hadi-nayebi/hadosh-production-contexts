@@ -18,6 +18,14 @@ def add(a, b): return [a[i] + b[i] for i in range(3)]
 def mul(a, k): return [x*k for x in a]
 def sub(a, b): return [a[i] - b[i] for i in range(3)]
 def r2(v): return [round(x, 2) for x in v]
+W, H = 1920, 1080; Fpx = H/2/math.tan(math.radians(20))   # the film's 40-degree vertical field of view
+def cross(a, b): return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]
+def norm(a): l = math.sqrt(sum(x*x for x in a)); return [x/l for x in a]
+def basis(cam, tgt):
+    f = norm(sub(tgt, cam)); r = norm(cross(f, [0, 1, 0])); u = cross(r, f); return f, r, u
+def project(cam, tgt, p):
+    f, r, u = basis(cam, tgt); d = sub(p, cam); z = sum(d[i]*f[i] for i in range(3))
+    return [W/2 + sum(d[i]*r[i] for i in range(3))*Fpx/z, H/2 - sum(d[i]*u[i] for i in range(3))*Fpx/z, z]
 X17, X26 = -300.0, 700.0
 def XY(year): return X17 + (year - 2017)*(X26 - X17)/9.0
 RIVER_Y = 9.0
@@ -62,9 +70,9 @@ TR0p, TR0t = VIEW(XY(2019.3)); TR1p, TR1t = VIEW(XY(2023.2))
 key(pos, "@series.writing-0.3", TR0p, "sine", "dolly"); key(tgt, "@series.writing-0.3", TR0t, "sine")   # pull-out from 330 m to 800 m over 2 s
 key(pos, "@series.agents+0.35", TR1p, "sine"); key(tgt, "@series.agents+0.35", TR1t, "sine")     # 430 m east in 3.5 s (about 0.15 of its depth per second): the slowest truck that still holds 'predicting a word' for 2.5 s and brings 'agents doing whole jobs' wholly into the frame as it is said
 # 800 m: about seven and a half years of river across the frame, so the truck is short and the labels pass at about 250 px a second
-SIDE2p, SIDE2t = VIEW(SIDEt[0] + 40.0, DIST)
+SIDE2p, SIDE2t = VIEW(SIDEt[0] + 130.0, DIST*0.92)   # round 11 (r10 review B4: the three closing phrases sat on a near-still frame, 0.2-0.45 per frame): a 130 m truck east and 8% closer, through to the cut, so the river and the city move under the phrases toward today
 key(pos, "@along.how-0.2", SIDEp, "sine", "dolly"); key(tgt, "@along.how-0.2", SIDEt, "sine")    # up to the whole line for the three lines
-key(pos, "@along:end", SIDE2p, "sine"); key(tgt, "@along:end", SIDE2t, "sine")                   # a 40 m drift east while they are read: the line keeps moving toward today
+key(pos, "@along:end+0.25", SIDE2p, "sine"); key(tgt, "@along:end+0.25", SIDE2t, "sine")         # the drift runs until the cut
 # S28-S29: the bookend. A cut in the pause after 'alongside it' back to the sky over the east district where the film began, 130 m from
 # the one token left there, on the same line of sight as the opening frame; the camera comes in to the opening's 42 m framing over
 # 'And we'll begin with a question that sounds simple', so the film ends where it began, as the next film's question is asked.
@@ -73,7 +81,17 @@ u0 = mul(sub(OPEN, R), 1/dist(OPEN, R))
 # round 10 (r9 review B4: after the cut one mote sat on still sky for 4.7 s, and the cut jumped +19% in brightness): the camera starts 30 m
 # higher on the same approach, looking down a little more, so the lit east district fills the bottom of the frame at the cut (closer in tone
 # to the dark river aerial it cuts from) and slides down past the token as the camera descends to the opening framing: the approach is felt
-key(pos, CUT5, add(add(R, mul(u0, 130)), [0.0, 30.0, 0.0]), "hold"); key(tgt, CUT5, R, "hold")
+# round 11 (r10 review B4: the cut was unmatched, a horizontal line on an aerial to one mote on the horizon): the river shot ends with the river's
+# head (today, x 760) at a point on the screen; the sky shot opens with the last token at that same point (the camera aims off it), and the move to
+# the opening framing brings the token to the centre. The bright point is the shared element: the line's head becomes the token.
+C5 = add(add(R, mul(u0, 130)), [0.0, 30.0, 0.0])
+HEAD = project(SIDE2p, SIDE2t, [760.0, RIVER_Y, 0.0])[:2]
+_T5 = list(R)
+for _i in range(40):   # aim so that R lands on HEAD (Newton steps in the camera's right/up plane)
+    _f, _r, _u = basis(C5, _T5); _s = project(C5, _T5, R); _k = dist(C5, _T5)/Fpx
+    _T5 = add(_T5, add(mul(_r, (_s[0] - HEAD[0])*_k), mul(_u, -(_s[1] - HEAD[1])*_k)))
+print('cut5: head at', [round(v) for v in HEAD], 'token at', [round(v) for v in project(C5, _T5, R)[:2]])
+key(pos, CUT5, C5, "hold"); key(tgt, CUT5, _T5, "hold")
 key(pos, "@question.how", OPEN, "sine", "dolly"); key(tgt, "@question.how", R, "sine")
 END = round(s('question', 'meaning', end=True) + 6.0, 1)
 key(pos, END, add(OPEN, mul(sub(R, OPEN), 0.25)), "sine", "dolly"); key(tgt, END, R, "sine")
@@ -82,7 +100,7 @@ cam['why'] += (" Act 4: a cut to over the river just east of 2017, seen from the
 
 # ---------------- light ----------------
 win = world['city']['windows']
-win['gain'] = win['gain'] + [["@along.live", 0.45], ["@along:end+0.6", 0.8, "inout"]]
+win['gain'] = win['gain'] + [["@along.live", 0.45], ["@along:end", 0.8, "inout"]]   # round 11: the rooms are fully lit by the cut, so the river shot ends as bright as the sky shot opens (r10 review B4)
 win['gain_why'] += "; act 4: the city's rooms brighten on 'how to live alongside it': the people the film is for"
 
 amb = next(p for p in world['populations'] if p['id'] == 'amber')
@@ -99,7 +117,7 @@ last = {"id": "last", "count": 1, "color": "#f2a64a", "hot": "#ffcf7a", "size": 
   "flock": next(p for p in world['populations'] if p['id'] == 'amber')['flock'],
   "phases": [{"id": "park", "at": round(s('simple', 'And') - 1.0, 2), "mode": "form", "agents": [0, 1], "shape": {"kind": "points", "points": [R]}, "alpha": 0, "fade": 0.1, "arrive": 1.0, "sway": 0.25,
               "why": "the token waits, unseen, exactly where it will appear: it is never carried off by the start swirl, so it fades in still instead of flying back as a streak"},
-             {"id": "p", "at": CUT5, "mode": "form", "agents": [0, 1], "shape": {"kind": "points", "points": [R]}, "alpha": 1, "fade": 0.8, "arrive": 1.0, "sway": 0.25, "size": 6,
+             {"id": "p", "at": CUT5, "mode": "form", "agents": [0, 1], "shape": {"kind": "points", "points": [R]}, "alpha": 1, "fade": 0.12, "fade_why": "round 11: full brightness within about 0.3 s of the cut, where the river's bright head was (r11 stills: with 0.8 it was faint at the cut and the match was lost)", "arrive": 1.0, "sway": 0.25, "size": 6,
               "why": "S28: from the cut itself (round 6: fading in on 'begin' left the sky empty for the first 0.8 s after the cut; the river shot ends on the stream's bright head, so the cut lands on one bright token, alone) one token is there again, drawn as large as in the opening frame (6 times a mote), so the film ends where it began"}]}
 world['populations'] = [p for p in world['populations'] if p['id'] != 'last'] + [last]
 json.dump(world, open(ROOT + 'units/world.json', 'w'), indent=1)
@@ -192,9 +210,9 @@ kids += [
   # use it well in the years of writing and tools; how to live alongside it by today, as the city's rooms brighten. Above, below, above,
   # so neighbours never overlap (measured widths at 70 px: 420, 610, 800 px). Pinned to the river, they ride the camera's slow breath outward.
   # They leave just before the cut to the sky.
-  dict(pin("al1", [XY(2018.3), RIVER_Y, 0.0], "must", "how it works", "@along.how", "@along:end+0.2", "S27: what the series gives the viewer, as it is said, over the river near 2017, where the design began"), **{"out": {"at": "@along:end+0.15", "dur": "quick"}}),
-  dict(pin("al2", [XY(2021.5), RIVER_Y, 0.0], "must", "how to use it well", "@along.how#2", "@along:end+0.2", "S27: the second part, under the river in its middle years (writing, conversation)"), **{"out": {"at": "@along:end+0.15", "dur": "quick"}}),
-  dict(pin("al3", [XY(2024.6), RIVER_Y, 0.0], "must", "how to live alongside it", "@along.how#3", "@along:end+0.2", "S27: the third part, over the river near today, as the city's rooms brighten"), **{"out": {"at": "@along:end+0.15", "dur": "quick"}}),
+  dict(pin("al1", [XY(2020.0), RIVER_Y, 0.0], "must", "how it works", "@along.how", "@along:end+0.2", "S27: what the series gives the viewer, as it is said, over the river near 2017, where the design began"), **{"out": {"at": "@along:end+0.15", "dur": "quick"}}),
+  dict(pin("al2", [XY(2022.6), RIVER_Y, 0.0], "must", "how to use it well", "@along.how#2", "@along:end+0.2", "S27: the second part, under the river in its middle years (writing, conversation)"), **{"out": {"at": "@along:end+0.15", "dur": "quick"}}),
+  dict(pin("al3", [XY(2025.0), RIVER_Y, 0.0], "must", "how to live alongside it", "@along.how#3", "@along:end+0.2", "S27: the third part, over the river near today, as the city's rooms brighten"), **{"out": {"at": "@along:end+0.15", "dur": "quick"}}),
 ]
 for _k in kids:
     if _k.get("id") in ("al1", "al2", "al3"): _k["pinned"][0]["at"] = [0, 150 if _k["id"] == "al2" else -150]

@@ -26,8 +26,11 @@ W['bloom'] = {"strength": [[0, 0.55], ["@begin.seventeen", 0.55], ["@begin.Need:
                      "(at 0.55 the page flared to white and the ink lost its contrast), to 0.25 while the lit page is seen from the street through the glass "
                      "(at 0.55 the window read as a white lightbox behind 'ChatGPT'), and back to 0.55 at the cut to the river"}
 W['grade'] = {"knee": 0.55, "lift": "#17141f", "warm": [1.04, 1.0, 0.94],
-              "vignette": [[0, 0.16], ["@minds:end+0.85", 0.36, "hold"], ["@begin.trail", 0.16, "sine"]],
-              "vignette_why": ("0.16 everywhere but the start of act 3 (round 7, review B4: no act change may jump in brightness by more than 10%): "
+              "vignette": [[0, 0.16], ["@minds:end+0.85", 0.36, "hold"], ["@begin.trail", 0.16, "sine"], ["@along:end+0.3", 0.28, "hold"], ["@question.how", 0.16, "sine"]],
+              "exposure": [[0, 1], ["@along:end+0.3", 0.84, "hold"], ["@question.how", 1, "sine"]],
+              "exposure_why": "round 11 (r10 review B4; r11 stills: the sky shot opened 15% brighter than the river shot it cuts from, 74 against 64.5, and a deeper vignette moved it by 1%): the sky shot opens at 0.84 linear gain (about 7% darker on screen) and comes up to the film's own exposure as the camera comes in to the token",
+              "vignette_why": ("round 11 (r10 review B4: the cut into the last sky rose 15% in brightness): 0.28 at that cut, easing back as the camera comes in; "
+                               "0.16 everywhere but the start of act 3 (round 7, review B4: no act change may jump in brightness by more than 10%): "
                                "act 3 opens facing the sunset end of the avenue, so a quarter of its first frame is the brightest sky of the film "
                                "(mean 78 against act 2's last frame, 69); a deeper vignette at the cut holds that sky down, and it eases back "
                                "to the film's own by 'the trail', as the camera comes down out of the sky"),

@@ -417,17 +417,17 @@
   // a full-screen pass in the composer's own protocol (render(renderer, writeBuffer, readBuffer)), so no extra three.js addon is needed
   class GradePass {
     constructor(T, g) { this.enabled = true; this.needsSwap = true; this.clear = false; this.renderToScreen = false; this.g = g;
-      this.mat = new T.ShaderMaterial({uniforms: {tDiffuse: {value: null}, uKnee: {value: 0.6}, uLift: {value: new T.Vector3()}, uWarm: {value: new T.Vector3(1,1,1)}, uVig: {value: 0}, uRes: {value: new T.Vector2(1,1)}},
+      this.mat = new T.ShaderMaterial({uniforms: {tDiffuse: {value: null}, uKnee: {value: 0.6}, uLift: {value: new T.Vector3()}, uWarm: {value: new T.Vector3(1,1,1)}, uVig: {value: 0}, uExp: {value: 1}, uRes: {value: new T.Vector2(1,1)}},
         vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
-        fragmentShader: `uniform sampler2D tDiffuse; uniform float uKnee; uniform vec3 uLift; uniform vec3 uWarm; uniform float uVig; varying vec2 vU;
+        fragmentShader: `uniform sampler2D tDiffuse; uniform float uKnee; uniform vec3 uLift; uniform vec3 uWarm; uniform float uVig; uniform float uExp; varying vec2 vU;
           float sh(float x){ return x < uKnee ? x : uKnee + (1.0 - uKnee)*(1.0 - exp(-(x - uKnee)/(1.0 - uKnee))); }
-          void main(){ vec3 c = texture2D(tDiffuse, vU).rgb*uWarm; c = vec3(sh(c.r), sh(c.g), sh(c.b));
+          void main(){ vec3 c = texture2D(tDiffuse, vU).rgb*uWarm*uExp; c = vec3(sh(c.r), sh(c.g), sh(c.b));
             c = uLift + c*(1.0 - uLift);
             vec2 q = vU - 0.5; c *= 1.0 - uVig*smoothstep(0.25, 0.85, dot(q, q)*2.2);
             gl_FragColor = vec4(c, 1.0); }`, depthTest: false, depthWrite: false});
       this.cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.scene = new T.Scene(); this.scene.add(new T.Mesh(new T.PlaneGeometry(2, 2), this.mat)); }
     set(t, g) { const u = this.mat.uniforms; u.uKnee.value = sample(g.knee, t, 0.6); const L = col(g.lift || '#000000'); u.uLift.value.set(L.r, L.g, L.b);
-      const Wm = g.warm || [1, 1, 1]; u.uWarm.value.set(Wm[0], Wm[1], Wm[2]); u.uVig.value = sample(g.vignette, t, 0); }
+      const Wm = g.warm || [1, 1, 1]; u.uWarm.value.set(Wm[0], Wm[1], Wm[2]); u.uVig.value = sample(g.vignette, t, 0); u.uExp.value = sample(g.exposure, t, 1); }
     setSize() {} dispose() {}
     render(r, w, rd) { this.mat.uniforms.tDiffuse.value = rd.texture; r.setRenderTarget(this.renderToScreen ? null : w); r.render(this.scene, this.cam); }
   }
@@ -444,6 +444,7 @@
       this.composer = new T.EffectComposer(r, rt); this.composer.addPass(new T.RenderPass(this.scene, this.cam));
       const b = n.bloom || {}; this.bloom = new T.UnrealBloomPass(new T.Vector2(W, H), b.strength ?? 0.55, b.radius ?? 0.35, b.threshold ?? 0.2); this.composer.addPass(this.bloom);
       // grade: the film's soft look, applied once to the whole picture (JSON "grade"): highlights roll off below white instead of clipping,
+      // exposure (JSON grade.exposure, a track, default 1): a linear gain before the roll-off, for matching the brightness across a cut;
       // the darkest values are lifted toward a tinted grey, a little warmth, and a gentle vignette; all in linear light before the output conversion
       const gr = n.grade; if (gr) { this.grade = new GradePass(T, gr); this.composer.addPass(this.grade); }
       this.composer.addPass(new T.OutputPass());
