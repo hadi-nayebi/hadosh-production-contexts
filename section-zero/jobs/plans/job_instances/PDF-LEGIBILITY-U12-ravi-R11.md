@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-ravi-R11
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY test round 11 unit-12 at v16, ravi side: judge the unit-12 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-noema-R1/unit-12.pdf (sha256 7943703bc2fed15509fa192d74b8b3daf63cdf508f2ee5b16c1561472765db1b,
   real owed production input, this pdf_sha never legibility-judged); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json V43) plus banned default-sans set;
@@ -165,8 +165,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0245
+claimed_at: '2026-12-17T07:49:02+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -233,10 +233,28 @@ banned_fonts:
 - Arial
 - LiberationSans
 input_sha: 86951d4ea99ef5887912e87d9e714db0cdc6f1cf
-critique: []
+critique:
+- pass: 1
+  by: ravi-pdfpush-audit
+  at: '2026-12-17T07:44:14+00:00'
+  verdict: clean
+  note: pass1 deterministic audit C1-C10 clean (inputs exist, same input both sides, pins, version, held_on) at 02:3x EST
+  side: ravi
+- pass: 2
+  by: ravi-pdfpush-recheck
+  at: '2026-12-17T07:44:22+00:00'
+  verdict: clean
+  note: 'pass2 non-minting-side recheck: audit re-run clean after pass1, objective/input pins re-read against instance sources; Hadi 02:15 reservoir'
+  side: ravi
 minted_by: noema
 history:
 - 2026-12-17T07:38:40+00:00 PLANNED->PENDING minted
+- 2026-12-17T07:45:39+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T07:49:02+00:00 CLAIMABLE->CLAIMED by Production-0245
+kill_at: '2026-12-17T08:09:02+00:00'
+skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
+skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

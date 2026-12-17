@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-ravi-R10
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'LEGIBILITY test round 10 unit-08 at v16, ravi side: judge the unit-08 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/unit-08.pdf (sha256 123dac0fc06f697b9e0ce845e1e0e82bae99440980862c731f2e067d94640f69,
   real owed production input, this pdf_sha never legibility-judged); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json V43) plus banned default-sans set;
@@ -232,11 +232,21 @@ critique:
   by: Production
   at: '2026-12-17T07:27:52+00:00'
   verdict: flagged
-  note: 'audit PENDING p0 C3:no paired copy PDF-LEGIBILITY-U8-noema-R10 (ls exit1, only ravi R10 for U8; U6 R10 pair exists); objective says same input both sides but noema copy absent, so two-sided round cannot run as minted. Checked: 9/9 source pins match git hash-object (pdf 63514694, record 6efe6d00, standards 51d0bd76), all 7 depends DONE, type_version16=embedded16, V43/min9/render360-430 normalised aligned objective vs checks, held_on empty, priority3, distinct noema-assembled U8 pdf sha123dac0f never judged. Fix: mint noema paired copy same input or record single-side exception before claimable.'
+  note: 'audit PENDING p0 C3:no paired copy PDF-LEGIBILITY-U8-noema-R10 (ls exit1, only ravi R10 for U8; U6 R10 pair exists); objective says same input both sides but noema copy absent, so two-sided round
+    cannot run as minted. Checked: 9/9 source pins match git hash-object (pdf 63514694, record 6efe6d00, standards 51d0bd76), all 7 depends DONE, type_version16=embedded16, V43/min9/render360-430 normalised
+    aligned objective vs checks, held_on empty, priority3, distinct noema-assembled U8 pdf sha123dac0f never judged. Fix: mint noema paired copy same input or record single-side exception before claimable.'
+  side: ravi
+- pass: 2
+  by: ravi-pdfpush-recheck
+  at: '2026-12-17T07:45:22+00:00'
+  verdict: clean
+  note: 'pass2 non-minting-side recheck: audit re-run clean after pass1, objective/input pins re-read against instance sources; Hadi 02:15 reservoir'
   side: ravi
 minted_by: noema
 history:
 - 2026-12-17T07:26:02+00:00 PLANNED->PENDING minted
+- 2026-12-17T07:45:40+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

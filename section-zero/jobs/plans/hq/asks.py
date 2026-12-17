@@ -24,7 +24,7 @@ plan/glossary.json concept it touches. Strict mode (Noema n-2324/n-2325, Hadi 20
 20:16, r-1321): a missing or unknown C### REFUSES, naming the 3 closest concepts;
 NEW:<term> is a valid tag (passes, and the stored NEW: tag queues the glossary add).
 """
-import glob, json, os, re, sys, statistics, tempfile
+import glob, json, os, re, subprocess, sys, statistics, tempfile
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -267,30 +267,87 @@ def _queued_job_ids(root):
     return ids
 
 
+def _queued_files(root):
+    """rel path -> job_id for files in queued (not landed) gitq entries.
+    GAPS-0236 (C418/A-203): a note/instance/path that exists only locally
+    because its commit is still queued is not landed evidence."""
+    out = {}
+    for rel in ("context/gitq/QUEUE.jsonl", "context/gitq/INFLIGHT.jsonl"):
+        try:
+            with open(os.path.join(root, rel)) as f:
+                for line in f:
+                    try:
+                        e = json.loads(line)
+                    except ValueError:
+                        continue
+                    for fp in (e.get("files") or []) + (e.get("deletes") or []):
+                        out.setdefault(fp, e.get("job_id") or "?")
+        except OSError:
+            pass
+    return out
+
+
+def _sha_known(root, sha):
+    """True/False if the local mirror can judge, None if no mirror.
+    No network: git cat-file on the pusher-synced mirror only."""
+    repo = os.environ.get("ASKS_REPO") or os.path.join(root, "..", "..", "repo")
+    if not os.path.isdir(os.path.join(repo, ".git")):
+        return None
+    try:
+        r = subprocess.run(["git", "-C", repo, "cat-file", "-e", sha + "^{commit}"],
+                           capture_output=True, timeout=10)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return r.returncode == 0
+
+
 def verify_evidence(evidence):
     """C418 gate (GAPS-2136): a close must cite an action id that EXISTS in the
     tree, not merely look like one. Verifiable: r-/n- note file, job instance
     file, a path under plans/, or a jobcommit id recorded in
     context/jobcommit.log. GAPS-0136 (A-92): queued is not landed — a cited
     jobcommit id still in the gitq queue refuses, even beside other tokens;
-    in the log and drained from the queue = landed. Returns (ok, detail)."""
+    in the log and drained from the queue = landed. GAPS-0236 (A-203): the
+    same for the cited note/instance/path file itself when it sits in a
+    queued entry's file list, and a cited sha must resolve as a commit in
+    the local mirror. Returns (ok, detail)."""
     root = plans_root()
     queued = _queued_job_ids(root)
+    qfiles = _queued_files(root)
+
+    def queued_file(rel):
+        jid = qfiles.get(rel)
+        return ("%s still QUEUED in gitq (%s), not landed (queued != landed)" % (rel, jid)) if jid else None
     for tok in sorted(queued):  # literal id match: catches ENG-seal-<ts> forms too
         if re.search(r"\b" + re.escape(tok) + r"\b", evidence):
             return False, "%s still QUEUED in gitq, not landed (queued != landed)" % tok
+    for sha in [t for t in re.findall(r"\b([0-9a-f]{7,40})\b", evidence)
+                if any(c.isdigit() for c in t) and any(c in "abcdef" for c in t)]:
+        if _sha_known(root, sha) is False:
+            return False, "%s not a commit in the local mirror (invented or unfetched sha)" % sha
     for tok in re.findall(r"\b([rn]-\d+)\b", evidence):
         box = "inbox_ravi" if tok[0] == "r" else "inbox_noema"
-        if glob.glob(os.path.join(root, "hq", box, tok + "*.md")):
+        hits = glob.glob(os.path.join(root, "hq", box, tok + "*.md"))
+        if hits:
+            rel = os.path.relpath(sorted(hits)[0], root)
+            q = queued_file(rel)
+            if q:
+                return False, q
             return True, tok + " note exists"
         return False, "%s has no note file in hq/%s" % (tok, box)
     for tok in re.findall(r"\b([A-Z][A-Z0-9]+(?:-[A-Z0-9]+)*-(?:ravi|noema)-[A-Za-z0-9]+)\b", evidence):
         if os.path.exists(os.path.join(root, "job_instances", tok + ".md")):
+            q = queued_file(os.path.join("job_instances", tok + ".md"))
+            if q:
+                return False, q
             return True, tok + " instance exists"
         return False, "%s has no job_instances/%s.md" % (tok, tok)
     for tok in re.findall(r"([A-Za-z0-9_.\-/]+\.(?:md|py|json))\b", evidence):
         cand = tok[6:] if tok.startswith("plans/") else tok
         if os.path.exists(os.path.join(root, cand)) or os.path.exists(tok):
+            q = queued_file(cand)
+            if q:
+                return False, q
             return True, tok + " exists"
     for tok in re.findall(r"\b([A-Z][A-Z0-9]*-\d{3,4}[a-z]?)\b", evidence):
         try:
@@ -300,7 +357,16 @@ def verify_evidence(evidence):
         except OSError:
             pass
         return False, "%s not in jobcommit.log (invented?)" % tok
-    return False, "no verifiable action id (note|instance|path|jobcommit id)"
+    shas = [t for t in re.findall(r"\b([0-9a-f]{7,40})\b", evidence)
+            if any(c.isdigit() for c in t) and any(c in "abcdef" for c in t)]
+    for sha in shas:
+        known = _sha_known(root, sha)
+        if known is True:
+            return True, sha + " commit in local mirror"
+        if known is False:
+            return False, "%s not a commit in the local mirror (invented or unfetched sha)" % sha
+        return False, "%s sha unverifiable (no local mirror)" % sha
+    return False, "no verifiable action id (note|instance|path|jobcommit id|sha)"
 
 
 def cmd_close(aid, evidence):
@@ -436,6 +502,43 @@ def selftest():
     cmd_reject("A-2", "duplicate of A-1, same mint")
     check("rejected not open", "A-2" not in [a["id"] for a, _ in cmd_open(None)])
     cmd_close("A-3", "r-1252")
+    # GAPS-0236 (C418/A-203): queued note/instance/path + invented sha refuse
+    a7, _ = cmd_add("j5", "WORKER", "growth", "queued evidence gate", "e", "C407")
+    open(os.path.join(d, "hq/inbox_ravi/r-7777.md"), "w").write("queued note")
+    open(os.path.join(d, "context/gitq/QUEUE.jsonl"), "w").write(
+        json.dumps({"job_id": "GAPS-0236x", "files": ["hq/inbox_ravi/r-7777.md",
+                    "job_instances/PDF-PANEL-IMAGE-U4-ravi-R1.md"]}) + "\n")
+    check("close citing QUEUED note refused (C418/A-203)", refuses(cmd_close, a7, "r-7777"))
+    check("close citing QUEUED instance refused (C418/A-203)",
+          refuses(cmd_close, a7, "PDF-PANEL-IMAGE-U4-ravi-R1"))
+    check("close citing QUEUED path refused (C418/A-203)",
+          refuses(cmd_close, a7, "hq/inbox_ravi/r-7777.md"))
+    open(os.path.join(d, "context/gitq/QUEUE.jsonl"), "w").write("")  # drained = landed
+    check("drained note passes verify (C418/A-203)", verify_evidence("r-7777")[0])
+    os.environ["ASKS_REPO"] = os.path.join(d, "repo2")
+    subprocess.run(["git", "init", "-q", os.path.join(d, "repo2")], capture_output=True)
+    check("invented sha beside valid note refused (C418/A-203)",
+          not verify_evidence("r-7777 landed deadbeef123")[0])
+    del os.environ["ASKS_REPO"]
+    os.environ["ASKS_REPO"] = os.path.join(d, "no-repo")
+    check("close citing sha with no mirror refused (C418/A-203)",
+          refuses(cmd_close, a7, "landed abc1234def"))
+    try:
+        subprocess.run(["git", "init", "-q", os.path.join(d, "repo")], check=True, capture_output=True)
+        subprocess.run(["git", "-C", os.path.join(d, "repo"), "-c", "user.email=t@t",
+                        "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "x"],
+                       check=True, capture_output=True)
+        real = subprocess.run(["git", "-C", os.path.join(d, "repo"), "rev-parse", "--short=9", "HEAD"],
+                              capture_output=True, text=True).stdout.strip()
+        os.environ["ASKS_REPO"] = os.path.join(d, "repo")
+        check("close citing invented sha refused (C418/A-203)",
+              refuses(cmd_close, a7, "landed deadbeef123"))
+        cmd_close(a7, "landed " + real)
+        check("close citing real sha passes (C418/A-203)",
+              a7 not in [a["id"] for a, _ in cmd_open(None)])
+    except (OSError, subprocess.CalledProcessError):
+        cmd_close(a7, "r-7777")
+    del os.environ["ASKS_REPO"]
     seq = [cmd_lens("j1") for _ in range(6)]
     check("lens rotates all five then wraps", seq == RESPS + [RESPS[0]])
     check("lens per job", cmd_lens("j2") == "production")

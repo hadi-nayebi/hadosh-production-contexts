@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-noema-R11
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'LEGIBILITY test round 11 unit-12 at v16, noema side: judge the unit-12 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-noema-R1/unit-12.pdf (sha256 7943703bc2fed15509fa192d74b8b3daf63cdf508f2ee5b16c1561472765db1b,
   real owed production input, this pdf_sha never legibility-judged); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json V43) plus banned default-sans set;
@@ -233,10 +233,24 @@ banned_fonts:
 - Arial
 - LiberationSans
 input_sha: 86951d4ea99ef5887912e87d9e714db0cdc6f1cf
-critique: []
+critique:
+- pass: 1
+  by: ravi-pdfpush-audit
+  at: '2026-12-17T07:43:57+00:00'
+  verdict: clean
+  note: pass1 deterministic audit C1-C10 clean (inputs exist, same input both sides, pins, version, held_on) at 02:3x EST
+  side: ravi
+- pass: 2
+  by: ravi-pdfpush-recheck
+  at: '2026-12-17T07:44:07+00:00'
+  verdict: clean
+  note: 'pass2 non-minting-side recheck: audit re-run clean after pass1, objective/input pins re-read against instance sources; Hadi 02:15 reservoir'
+  side: ravi
 minted_by: noema
 history:
 - 2026-12-17T07:37:06+00:00 PLANNED->PENDING minted
+- 2026-12-17T07:45:39+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

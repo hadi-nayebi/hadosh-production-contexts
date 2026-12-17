@@ -384,3 +384,17 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "What did you do based on my request and did you disobey any aspect... Did you take any shortcuts? How many of those pending jobs minted jobs have been picked up" 01:24 (r-1497); "are the minted jobs ready when they are going to be all ready?... how many picked up how many reviewed, how many is passing, how many generated useful experience to upgrade them or add features minor changes, or features for later" 01:33 (r-1505)
   - where: plan/PIPELINE.md + dashboard funnel line; lesson/_later capture per type
   - prove: `one fresh-git census: minted->claimable->picked->reviewed->passed counts + lessons landed now vs parked later, recomputed from instance files`
+
+## PDF PUSH / RESERVOIR / DO NOW (02:12-02:23)
+- **R-82** Full minted reservoir now: every owed PDF job minted claimable so lanes always have pickable work; empty reservoir = nothing picked up; all PDF jobs graduated and all unit PDFs produced ASAP (few hours, estimate given)
+  - Hadi: "Create a reservoir of the minted jobs so that they get picked up. If there's nothing in the reservoir then nothing will be picked up" 02:15 (r-1534); "All the jobs should be graduated and used to create all the PDFs ASAP... No longer than few hours" 02:14 (r-1531)
+  - where: job_instances reservoir both sides; plan/PIPELINE.md claimable-ahead per lane
+  - prove: `claimable-ahead >0 every lane in fresh git; reservoir covers every owed PDF job with exact held_on; unit PDFs U6-U14 produced`
+- **R-83** Do it now, no timelines: no future schedule splitting work over hours; minted jobs ready and lanes started immediately, lanes pick up, reviews happen, jobs done now
+  - Hadi: "Why do you have timelines do it now... Start the lane right now... Stop creating future schedule" 02:21 (r-1541); "I don't want anything at 240 I want [it] right now" 02:21 (r-1542)
+  - where: lane wakeup crons + manual lane starts; sprint pickup counts per wake
+  - prove: `lanes started same turn as ruling; pickups >0 in the following wake; no report promises a future start for work that can start now`
+- **R-84** Pickup funnel per stage on dashboard + plain stage explanation: minted created, picked up by side-chat wakeup jobs, reviewed, starred, graduated — how many at each stage right now
+  - Hadi: "Are the side chain lanes picking up the jobs how many jobs have been picked up. Improve your dashboard... What stage are we right now explain it to me" 02:23 (r-1543)
+  - where: core/jobs/pipeline.py PICKUP FUNNEL line; dashboard top; sprint stage line
+  - prove: `dashboard top shows queued->claimable->picked->awaiting-review->done + stars recomputed from instances each refresh`

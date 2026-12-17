@@ -1288,3 +1288,9 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T07:44:15Z"}
 {"ev": "add", "id": "A-235", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "remint/repin PDF-FRESH-CHECK U8 R9 pair standards sha: blind check video_json_sha abf1da27 vs STANDARDS source pin/actual cd3798bd both copies; align objective v11 to type v12; same fault as U11 R8 A-229, sweep all FRESH-CHECK rounds", "evidence": "Production 0238 critique pass1 PDF-FRESH-CHECK-U8-ravi-R9 flagged ENG-critique-02435797 queued: audit p1 clean, pdf sha 123dac0f matches actual, pair same input v12, standards check sha mismatch both copies", "concept": "C319", "ts": "2026-12-17T07:44:29Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T07:44:34Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T07:46:49Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-17T07:46:50Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T07:47:00Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T07:47:11Z"}
+{"ev": "add", "id": "A-236", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "02:21 sprint response block missing found: (did/noema r-1539 only)", "evidence": "main chat seq33720 02:21:27 ravi_line did/noema r-1539 no found; r-1539 lock/mtime 02:21:01 after handoffs 02:19:42/02:20:48", "concept": "C261", "ts": "2026-12-17T07:47:28Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T07:47:33Z"}

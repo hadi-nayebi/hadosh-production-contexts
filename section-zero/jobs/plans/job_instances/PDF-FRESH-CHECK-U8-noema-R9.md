@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-noema-R9
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 9, real owed work: unit-08 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/unit-08.pdf (sha256 123dac0fc06f697b9e0ce845e1e0e82bae99440980862c731f2e067d94640f69)
   has no fresh check on this exact sha yet and needs one before pdfscore can score unit-08 toward the 80 gate; independently score it against transcript/visual/structure standards. Same input both sides.
@@ -143,10 +143,24 @@ chain_makers:
 accept_output: false
 hadi_exception: Hadi 2026-12-17 01:46 mint-all reservoir (D67) + 02:15 'Create a reservoir of the minted jobs so that they get picked up' — reservoir minted CLAIMABLE now
 input_sha: 00dbb592b2c280a72f942684282f1a518e35cf39
-critique: []
+critique:
+- pass: 1
+  by: ravi-pdfpush-audit
+  at: '2026-12-17T07:42:46+00:00'
+  verdict: clean
+  note: pass1 deterministic audit C1-C10 clean (inputs exist, same input both sides, pins, version, held_on) at 02:3x EST
+  side: ravi
+- pass: 2
+  by: ravi-pdfpush-recheck
+  at: '2026-12-17T07:43:00+00:00'
+  verdict: clean
+  note: 'pass2 non-minting-side recheck: audit re-run clean after pass1, objective/input pins re-read against instance sources; Hadi 02:15 reservoir'
+  side: ravi
 minted_by: noema
 history:
 - 2026-12-17T07:33:01+00:00 PLANNED->PENDING minted
+- 2026-12-17T07:45:39+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

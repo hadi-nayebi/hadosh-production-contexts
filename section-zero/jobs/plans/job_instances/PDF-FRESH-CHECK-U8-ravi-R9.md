@@ -143,7 +143,19 @@ chain_makers:
 accept_output: false
 hadi_exception: Hadi 2026-12-17 01:46 mint-all reservoir (D67) + 02:15 'Create a reservoir of the minted jobs so that they get picked up' — reservoir minted CLAIMABLE now
 input_sha: 00dbb592b2c280a72f942684282f1a518e35cf39
-critique: []
+critique:
+- pass: 1
+  by: ravi-pdfpush-audit
+  at: '2026-12-17T07:43:08+00:00'
+  verdict: clean
+  note: pass1 deterministic audit C1-C10 clean (inputs exist, same input both sides, pins, version, held_on) at 02:3x EST
+  side: ravi
+- pass: 1
+  by: Production
+  at: '2026-12-17T07:43:57+00:00'
+  verdict: flagged
+  note: audit p1 clean, pair same input v12, pdf sha 123dac0f matches actual, but blind-check video_json_sha abf1da27 vs STANDARDS source pin/actual cd3798bd both copies; objective says v11 vs type_version 12; audit must compare check-embedded shas vs source pins (same fault as U11 R8 A-229)
+  side: ravi
 minted_by: ravi
 history:
 - 2026-12-17T07:34:28+00:00 PLANNED->PENDING minted

@@ -1,0 +1,17 @@
+session_id: prod-worker-20261217-0238-1797493162
+02:39:22 step 1 RUN git fetch origin muse/sz-jobs (repo mirror) + read OPS-LANE-WAKEUP v15
+02:39:22 step 1 EXIT 0 head 5cd928218; type v15 read
+02:39:22 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0238 --side ravi --run-kind production --claim
+02:43:13 step 2 EXIT 5 nothing pickable; CRITIQUE pass1 PDF-FRESH-CHECK-U8-ravi-R9, 30 owe
+02:43:13 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FRESH-CHECK-U8-ravi-R9
+02:43:44 step 3 EXIT 0 audit p1 clean; pair exists both v12 PENDING
+02:43:45 step 4 RUN sha256sum STANDARDS + unit-08.pdf; grep video_json_sha/source pin both copies
+02:43:45 DECIDE flagged: video_json_sha abf1da27 vs source pin/actual cd3798bd both copies; objective v11 vs type_version 12; audit clean missed it
+02:43:56 step 5 RUN python3 plans/core/jobs/jobs.py critique PDF-FRESH-CHECK-U8-ravi-R9 --pass 1 --by Production --side ravi --verdict flagged --note ...
+02:44:13 step 5 EXIT 0 critique flagged ENG-critique-02435797 queued
+02:44:13 step 6 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+02:44:28 step 6 EXIT 0 seen; lens allocation; 26 open asks
+02:44:28 step 7 RUN asks.py add MINT PDF-FRESH-CHECK U8 R9 standards sha
+02:44:45 step 7 EXIT 0 A-235 added
+02:44:45 step 8 RUN write TLDR 20261217-0238.md + jobcommit TLDR-P0238
+02:44:46 step 8 EXIT 0 TLDR written
