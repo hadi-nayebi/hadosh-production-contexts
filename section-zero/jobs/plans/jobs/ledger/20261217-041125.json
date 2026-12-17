@@ -1,0 +1,49 @@
+[
+ {
+  "job_id": "ADJUDICATE-0911",
+  "author": "ravi",
+  "files": [
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "star ledger regen after OPS-LANE-WAKEUP-ravi-R1 adjudication: OPS-LANE-WAKEUP stars [] 0/5, no star earned/moved (git_ref 64e26254a, adjudication queued); release jobs-engine workclaim",
+  "enqueued_at": 1797498620.2146344
+ },
+ {
+  "job_id": "MINT-PDF-RAISE10-U6-ravi-R4",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-RAISE10-U6-ravi-R4.md"
+  ],
+  "deletes": [],
+  "lines_added": 222,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-RAISE10-U6-ravi-R4",
+  "enqueued_at": 1797498651.6437857
+ },
+ {
+  "job_id": "SWEEP-0411",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-0409__context__0409.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
