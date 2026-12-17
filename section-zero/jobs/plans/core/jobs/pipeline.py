@@ -262,9 +262,21 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
     # zero side ("Claimable now 21 (noema/test 21)", 08:30Z) broke
     # dashboard compute._pipeline_claimable, which requires the pair,
     # so S1 fell back to own rows. Other groups follow the pair.
-    _claim_groups = Counter(
-        (i.get('side', '?') + '/' + (i.get('run_kind') or 'test'))
-        for i in claimable)
+    # objquest113: fm parses `side:` empty / `side: [noema]` to a list
+    # (and a malformed run_kind likewise); concatenating either crashed
+    # render before RED UNPICKABLE could name the mint fault
+    # [claimable-label-crash]. Label from picker truth instead: side
+    # token or id side or ?, run_kind token or absent=test or ? --
+    # a malformed label never joins the noema/ravi test pair.
+    def _claim_label(i):
+        _sd = i.get('side')
+        _sd = _sd.split()[0] if isinstance(_sd, str) and _sd.split() \
+            else (side_of(i) or '?')
+        _rk = i.get('run_kind')
+        _rk = _rk.split()[0] if isinstance(_rk, str) and _rk.split() \
+            else ('test' if not _rk else '?')
+        return _sd + '/' + _rk
+    _claim_groups = Counter(_claim_label(i) for i in claimable)
     _claim_pair = [f"noema/test {_claim_groups.pop('noema/test', 0)}",
                    f"ravi/test {_claim_groups.pop('ravi/test', 0)}"]
     _claim_rest = [f"{k} {v}" for k, v in sorted(_claim_groups.items())]
@@ -1240,7 +1252,20 @@ def main(argv):
         # 62 objquest105: env marker no longer skips a red selftest.
         assert selftest_gate([], runner=lambda: (1, "x"),
                              env={"PIPELINE_SELFTEST_GATE": "done"})[0] == 1
-        print("pipeline selftest 62/62 PASS"); return 0
+        # 63 objquest113: malformed side/run_kind labels never crash
+        # render; the mint fault is named RED UNPICKABLE instead.
+        _sbad = render([{"type_id": "BP", "instance_id": "BP-U1-R1",
+                         "lifecycle": "CLAIMABLE", "side": [],
+                         "run_kind": ["production"],
+                         "default_lane": "builder"}],
+                       {"BP": {"stars": [1]}},
+                       {"BP": {"group": "asset",
+                               "default_lane": "builder",
+                               "side_chats": ["builder"]}},
+                       now="T", gaps=set())
+        assert "Claimable now 1 (noema/test 0, ravi/test 0, ?/? 1)" in _sbad, _sbad
+        assert "RED UNPICKABLE CLAIMABLE 1: BP-U1-R1" in _sbad, _sbad
+        print("pipeline selftest 63/63 PASS"); return 0
     _gc, _gm = selftest_gate(argv)
     if _gm: print(_gm)
     if _gc: return _gc
