@@ -1,0 +1,23 @@
+[
+ {
+  "job_id": "PDFFOCUS-2348a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U13-noema-R6.md",
+   "job_instances/PDF-FRESH-CHECK-U13-ravi-R6.md",
+   "job_types/_claims/locks/PDF-APPLY.fix.v7.lock",
+   "job_types/_claims/locks/PDF-FRESH-CHECK.fix.v11.lock",
+   "job_types/_claims/locks/PDF-STAMP80.fix.v11.lock",
+   "job_types/_plan_jobs/mint_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 443,
+  "lines_removed": 28,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-FRESH-CHECK v11 R6 minted both sides on real owed U13 fresh check (accept_output false, Hadi 23:41); R7 fills queued both sides on ravi U13 sha; PDF-APPLY blocked proven, no mint",
+  "enqueued_at": 1797482943.5848656
+ }
+]
