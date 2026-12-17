@@ -769,3 +769,7 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T04:20:33Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T04:20:35Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T04:20:35Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T04:22:42Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T04:22:42Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T04:23:11Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T04:23:11Z"}

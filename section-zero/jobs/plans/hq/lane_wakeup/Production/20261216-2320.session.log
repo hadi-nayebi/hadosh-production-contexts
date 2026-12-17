@@ -1,0 +1,20 @@
+session_id: prod-worker-20261216-2320-d7e56dc0
+23:20:33 step 1 RUN bash -c git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git log -1 --format='%H %ci' FETCH_HEAD
+23:20:35 step 1 EXIT 0 fetch_exit:0 b3081b9aa601c64b2f94836b0c0397a5cfece49b 2026-12-16 23:20:24 -0500 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performe
+23:20:35 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+23:20:35 step 2 EXIT 0 seen
+23:20:35 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+23:20:35 step 3 EXIT 0 🔴 REPEATED A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Production 1913 ASSET-ADOPT-U7T-ravi-R6 BLOCKED: REF.md names unit-07-sto
+23:20:35 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+23:20:35 step 4 EXIT 0 growth
+23:20:35 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2320 --side ravi --run-kind production --claim
+23:20:55 step 5 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED ASSET-ADOPT-U9T-noema-R9: side noema != ravi SKIPPED ASSET-ADOPT-U13T-noema-R10: side noema != ravi N
+23:20:55 step 6 RUN bash -c grep -m3 -iE 'generated|PRODUCTION CAUGHT UP|production open|GRADUATED NO PRODUCTION' plans/plan/PIPELINE.md; head -3 plans/plan/GRADUATED_COVERAGE.md 2>/dev/null
+23:20:55 step 6 EXIT 0 # PIPELINE — testing / graduated / next (generated 2026-12-17T03:59:26Z by core/jobs/pipeline.py; do not hand-edit) PRODUCTION CAUGHT UP: 7 graduated type(s), 267 production DONE, 0 production open — graduation is the bo
+23:21:00 step 7 RUN bash -c grep shallow.lock plans/hq/asks.jsonl; sed -n 1,60p plans/plan/PIPELINE.md; ls plans/hq/lane_tldr/Production/20261216-2247*
+23:21:00 step 7 EXIT 0 no asks.jsonl shallow.lock hit; PIPELINE test slots 3/3 cap-bound FRESH/LEGIBILITY, 5 IN_REVIEW awaiting cross-review; 2247-resp.md present in lane_tldr
+23:21:22 DECIDE picked none exit 4, production caught up per PIPELINE, no MINT ask; A-111 stale and git shallow.lock repeat routed via actions, open asks already at max 5
+23:21:22 step 8 RUN python3 ~/workspace/scratch/prod2320-write.py
+23:21:22 step 8 EXIT 0 wrote plans/hq/lane_wakeup/Production/20261216-2320.md with 5 open asks re-printed
+23:21:27 step 9 RUN python3 plans/context/jobcommit.py TLDR-P2320 "Production 2320 picked none caught up" --files plans/hq/lane_wakeup/Production/20261216-2320.md plans/hq/lane_wakeup/Production/20261216-2320.session.log plans/hq/asks.jsonl --author ravi
+23:21:27 step 9 EXIT 0 jobcommit TLDR-P2320

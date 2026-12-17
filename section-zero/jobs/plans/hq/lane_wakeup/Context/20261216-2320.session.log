@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261216-2320-b704b6c1
+23:20:26 DECIDE worker PART A only; read OPS-LANE-WAKEUP v14 before claim
+23:20:31 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format=%H%n%ci FETCH_HEAD
+23:20:33 step 1 EXIT 128 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+23:20:33 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+23:20:33 step 2 EXIT 0 seen 
+23:20:33 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+23:20:33 step 3 EXIT 0 🔴 REPEATED A-47 MINT · Mint a ravi-side Context-lane instance so Context lane stops idling; all 5 candidates are noema-side · evidence: lane_wake exit 4 at 1918, SKIPPED ASSET-ADOPT-U7T-noema-R6,
+23:20:33 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+23:20:33 step 4 EXIT 0 growth 
+23:20:37 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2320 --side ravi --claim
+23:20:58 step 5 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none ESCALATION resp-debt Context debt=5 oldest 20261216-0944: builder pick NOT blocked (OPS-L
+23:21:01 step 6 RUN git fetch retry + head
+23:21:04 step 6 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+23:21:28 step 7 RUN grep -c bound lines in TLDR + git status asks
+23:21:28 step 7 EXIT 0 picked 1 stamps 1 checks 1 commit 1 findings 1 session 1 history_read 1 actions 1 worker_session 1 first [WAKEUP · Context · MINIMAL] 2320 shape ok 
+23:21:34 step 8 RUN python3 plans/context/jobcommit.py TLDR-2320 "Context 2320 wakeup picked none" --files plans/hq/lane_wakeup/Context/20261216-2320.md plans/hq/lane_wakeup/Context/20261216-2320.session.log plans/hq/asks.jsonl --author ravi
+23:21:36 step 8 EXIT 0 2026-12-16 23:21:36 QUEUED TLDR-2320 report/done: Context 2320 wakeup picked none (4 files, depth 2) 
+23:21:39 step 9 RUN python3 plans/context/jobcommit.py TLDR-2320 "Context 2320 session log" --files plans/hq/lane_wakeup/Context/20261216-2320.session.log plans/hq/asks.jsonl --author ravi
+23:21:41 step 9 EXIT 0 2026-12-16 23:21:41 QUEUED TLDR-2320 report/done: Context 2320 session log (3 files, depth 3) 
