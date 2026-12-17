@@ -44,6 +44,13 @@ def verdict(plans):
         q = json.loads(open(q_p, encoding="utf-8").read())
     except Exception:
         return 1, "REFUSED plan/deviation_queue.json absent/unparseable -- refill queue invisible"
+    # objquest123 queue-object shape: a non-dict queue crashed verdict
+    # with AttributeError instead of refusing, and hadi_gated_excluded
+    # spelled as a bare string ("C200") was set()-split into chars
+    # {'C','2','0'}, so a Hadi-gated concept sitting in the queue
+    # passed as excluded -- excluded means excluded, in list form.
+    if not isinstance(q, dict):
+        return 1, "REFUSED plan/deviation_queue.json is not a JSON object -- refill queue shape invisible"
     rows = []
     for line in top.splitlines():
         m = ROW.match(line.strip())
@@ -62,18 +69,28 @@ def verdict(plans):
             errs.append(f"row {n} {'/'.join(ids)} status {status!r} -- closed concept "
                         "holds a focus slot; refill it out (scoring-by-grep class, r-1293)")
     queue = q.get("queue") or []
-    if not queue or not all(isinstance(c, str) and CID.match(c) for c in queue):
+    if not isinstance(queue, list) or not queue or not all(isinstance(c, str) and CID.match(c) for c in queue):
+        queue = queue if isinstance(queue, list) else []
         errs.append("queue empty or non-C-id entry")
     if len(queue) != len(set(queue)):
         errs.append("queue duplicate concept id")
     head = [ids[0] for _, ids, _ in rows]
     if queue[:len(head)] != head:
         errs.append(f"queue head {queue[:len(head)]} != top10 {head} -- two truths")
-    gated = set(q.get("hadi_gated_excluded") or [])
-    leak = gated & (set(flat) | set(queue))
+    gated_raw = q.get("hadi_gated_excluded")
+    if gated_raw is None:
+        gated_raw = []
+    if not isinstance(gated_raw, list) or not all(
+            isinstance(c, str) and CID.match(c) for c in gated_raw):
+        errs.append("hadi_gated_excluded is not a list of C-ids -- gated set unreadable, exclusion cannot bind")
+        gated = set()
+    else:
+        gated = set(gated_raw)
+    leak = gated & (set(flat) | set(queue if isinstance(queue, list) else []))
     if leak:
         errs.append(f"hadi-gated {sorted(leak)} in top10/queue -- excluded means excluded")
-    if not str(q.get("t") or "").strip() or not str(q.get("source") or "").strip():
+    if not (isinstance(q.get("t"), str) and q["t"].strip()) or not (
+            isinstance(q.get("source"), str) and q["source"].strip()):
         errs.append("queue missing t/source stamp -- unstamped re-rank cannot be quoted")
     # objquest30 headline binding: deviation N/M was quoted 252 in one
     # file and recomputed 253 from glossary (watchdog2118) -- the two
@@ -141,7 +158,7 @@ def selftest():
     ids = [f"C{100 + i}" for i in range(10)]
 
     def run(rows, queue, gated=(), top_head="Deviation 249/419", q_head="deviation 249/419",
-            gloss=(249, 419), twin_head=None, twin_ids=None):
+            gloss=(249, 419), twin_head=None, twin_ids=None, q_override=None):
         with tempfile.TemporaryDirectory() as td:
             os.makedirs(os.path.join(td, "plan"))
             body = top_head + "\n" + "\n".join(
@@ -159,7 +176,8 @@ def selftest():
                     twin_head + "\n" + "\n".join(
                         f"| {i + 1} | {cid} concept | both | owner | done-when | OPEN |"
                         for i, cid in enumerate(tids)))
-            json.dump({"t": "2026-12-16T19:05", "source": "plant " + q_head,
+            json.dump(q_override if q_override is not None else
+                      {"t": "2026-12-16T19:05", "source": "plant " + q_head,
                        "hadi_gated_excluded": list(gated), "queue": queue},
                       open(os.path.join(td, "plan", "deviation_queue.json"), "w"))
             return verdict(td)[0]
@@ -187,6 +205,17 @@ def selftest():
         ("ravi twin headline missing refuse", run(honest, ids + ["C200"], twin_head="no headline") == 1),
         ("ravi twin row drift refuse", run(honest, ids + ["C200"], twin_head="Deviation 249/419",
                                            twin_ids=ids[::-1]) == 1),
+        # objquest123: gated spelled as bare string set()-split to
+        # chars and the gated concept in queue passed; non-dict queue
+        # crashed; numeric t stamp passed.
+        ("gated bare string refuse", run(honest, ids + ["C200"], q_override={
+            "t": "2026-12-16T19:05", "source": "plant deviation 249/419",
+            "hadi_gated_excluded": "C200", "queue": ids + ["C200"]}) == 1),
+        ("queue non-dict refuse", run(honest, ids, q_override=[1, 2]) == 1),
+        ("numeric t stamp refuse", run(honest, ids + ["C200"], q_override={
+            "t": 123, "source": "plant deviation 249/419",
+            "hadi_gated_excluded": [], "queue": ids + ["C200"]}) == 1),
+        ("gated list honest pass", run(honest, ids + ["C200"], gated=["C223"]) == 0),
     ]
     bad = [n for n, ok in cases if not ok]
     print(f"deviation_check selftest {len(cases) - len(bad)}/{len(cases)}"
