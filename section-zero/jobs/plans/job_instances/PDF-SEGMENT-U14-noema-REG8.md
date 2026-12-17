@@ -99,8 +99,8 @@ instance_id: PDF-SEGMENT-U14-noema-REG8
 type_version: 16
 lifecycle: PENDING
 held_on: ''
-objective: 'REGRESSION round REG6 (graduated PDF-SEGMENT v16 re-tested; run_kind test, no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL reopens the type
-  as a proposal to Noema). Input: unit-14 locked transcript + compartment, never segmented in any test round (test rounds so far U6, U7, U8, U9, U11, U13). Objective: independent re-segmentation of unit-14
+objective: 'REGRESSION round REG8 (graduated PDF-SEGMENT v16 re-tested; run_kind test, no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL reopens the type
+  as a proposal to Noema). Input: unit-14 locked transcript + compartment, same input as REG6, reminted after the clone_mint deliverable-check flaw (same_input_reason); distinctness is the corrected checks, not a new input. Objective: independent re-segmentation of unit-14
   from the locked transcript and compartment beats, compared afterwards against the production plan PDF-SEGMENT-U14-ravi-PROD only by the reviewer (never read by the maker). Same input both sides; MINTCRIT
   pass1 mint (Hadi 01:30 create-criticize-update: SEGMENT had 0 open test rounds on either side).'
 source:

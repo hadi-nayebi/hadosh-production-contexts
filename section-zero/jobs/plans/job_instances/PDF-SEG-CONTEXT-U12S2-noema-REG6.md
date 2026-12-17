@@ -76,8 +76,8 @@ instance_id: PDF-SEG-CONTEXT-U12S2-noema-REG6
 type_version: 12
 lifecycle: PENDING
 held_on: ''
-objective: 'REGRESSION round 5 (graduated PDF-SEG-CONTEXT v12 re-tested; test, no star, accept_output false, FAIL reopens type as proposal to Noema). Input: unit-12 S2 from DONE PDF-SEGMENT-U12-ravi-PROD,
-  an early segment right after the unit opening (prev S1); earlier rounds used U7S1 opening, U10S1 opening, U12S4 mid-unit, U14S2. Objective distinct from those: the context pack must carry the S1->S2 hand-off
+objective: 'REGRESSION round REG6 (graduated PDF-SEG-CONTEXT v12 re-tested; test, no star, accept_output false, FAIL reopens type as proposal to Noema). Input: unit-12 S2 from DONE PDF-SEGMENT-U12-ravi-PROD,
+  an early segment right after the unit opening (prev S1); earlier rounds used U7S1 opening, U10S1 opening, U12S4 mid-unit, U14S2. Same U12S2 input as REG5, reminted after the clone_mint deliverable-check flaw (same_input_reason); the context pack must carry the S1->S2 hand-off
   (what S1 established that S2 builds on) and S2''s own beats only, from the locked transcript, never from S3+. Same input both sides. MINTCRIT pass1 mint (Hadi 01:30 create-criticize-update; ravi side
   had 0 runnable SEG-CONTEXT rounds).'
 source:

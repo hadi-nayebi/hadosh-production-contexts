@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U10-ravi-REG5
 type_version: 14
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'V44 ASSEMBLE unit-10 (Hadi 2026-12-17 02:12-02:15 PDF push: every unit PDF within hours): assemble the whole unit from one consistent DONE ravi chain (same inputs both sides) (segments_file
   PDF-SEGMENT-U10-ravi-PROD, SEG-IMAGE PDF-SEG-IMAGE-U10S1-ravi-PROD, PDF-SEG-IMAGE-U10S2-ravi-PROD, PDF-SEG-IMAGE-U10S3-ravi-PROD, PDF-SEG-IMAGE-U10S4-ravi-PROD, PDF-SEG-IMAGE-U10S5-ravi-PROD, PDF-SEG-IMAGE-U10S6-ravi-PROD),
@@ -248,6 +248,7 @@ history:
 - 2026-12-17T09:40:20+00:00 CLAIMED->RUNNING
 - 2026-12-17T09:40:20+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf sha256 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1 8 pages 25 panels
 - 2026-12-17T09:41:37+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- 2026-12-17T10:12:34+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T09:58:15+00:00'
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
@@ -262,6 +263,14 @@ side_reviews:
 - by: Production-agent
   verdict: 'yes'
   at: '2026-12-17T09:41:37+00:00'
+reviewed_at: '2026-12-17T10:12:34+00:00'
+review_wait_minutes: 32.2
+review:
+  by: noema-watchdog0503
+  verdict: 'yes'
+  evidence: 'cross-review noema-watchdog0503: deliverable checks rerun verbatim 8/8 exit 0 (assembled, record-sha, segment-coverage, scene-lines, panel-map, hq-note, score-source, caption-font PatrickHand-Regular
+    emb-sub); sampled 5 claims true: 8 pages, 25 panels/panel_map keys, segments S1-S6 scene lines, page1 score 75.8 held<=79 from pin, pdf sha256 03c271a4 matches seal+record'
+  at: '2026-12-17T10:12:34+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start
