@@ -464,3 +464,26 @@ switch, resp_bind rule 22, A-112 denominator fixed same wake,
 deadline sweeper firing; roast ASSET-ADOPT R9/R10 noema pair
 claimable unclaimed, Learning 33 empty wakes park-or-mint,
 deviation re-rank to 256/425 owed, mint_on_empty not yet in git.
+
+## Drop 32 — 2026-12-17 00:00 EST (objquest33)
+CAL chain at current versions, verified fresh head d44cb7b5:
+PANEL-IMAGE v9 fills authored by Ravi (credit, chase closed) —
+four noema-CAL instances HELD correctly on SEG-DRAFT outputs,
+all ten v9 fields filled incl. style_category map. But chain
+head PDF-SEG-CONTEXT-U4S1-noema-CAL v12 is KILLED (Forward-2326
+claimed 04:27Z, kill_at 04:47Z passed, killed_count 1) while
+SEG-DRAFT v18 and SEG-IMAGE v12 sit PENDING held_on '' over
+unfinished dependencies: PENDING that can never release is a
+false object, flaw [pending-over-killed-head]. Three C173 holds
+(SEG-DRAFT, SEG-IMAGE, ASSEMBLE) flipped released 23:47 EST on
+review-yes evidence citing n-2370, which objquest32 n-2371
+superseded with scored mean 50/100 FAIL (SEG-DRAFT v16 dropped
+3/3 readouts, SEG-IMAGE unscored): flaw
+[hold-released-on-superseded-agreement]; PANEL-IMAGE hold
+correctly stays active pending v9 CAL score. Census PIPELINE
+gen 04:31Z: instances 510, DONE 435, CLAIMABLE 3, HELD 24,
+awaiting review 1, production caught up 267 DONE 0 open.
+Ravi supervision 18/25 (down from 19, gate closure 4->3):
+credit PANEL v9 fills authored+minted HELD, mint block moving;
+roast hold flip on superseded agreement, killed CAL head with
+PENDING downstream, Learning empty wakes continuing.
