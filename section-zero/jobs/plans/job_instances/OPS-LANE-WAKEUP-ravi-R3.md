@@ -85,8 +85,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R3
 type_version: 15
-lifecycle: CLAIMED
-held_on: ''
+lifecycle: BLOCKED
+held_on: 'step9 deliverable check2 cannot pass: lane Production report Production/ claimed_by TestB-0502, check2 requires claimed_by Production (A-291)'
 objective: 'Test round R3 OPS-LANE-WAKEUP v15 (accept_output false; W3 reservoir remint at v15 — v14 R1/R2 ran before the v15 bump, so both sides need v15 rounds): next real wake of Production runs as this
   test instance; report judged against git. Ready when the Production wakeup cron fires.'
 source:
@@ -117,7 +117,7 @@ deadline: ''
 claimed_by: TestB-0502
 claimed_at: '2026-12-17T10:04:01+00:00'
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T10:06:24+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -154,6 +154,7 @@ history:
 - 2026-12-17T07:48:46+00:00 PLANNED->PENDING minted
 - 2026-12-17T10:02:00+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T10:04:01+00:00 CLAIMABLE->CLAIMED by TestB-0502
+- '2026-12-17T10:06:24+00:00 CLAIMED->BLOCKED step9 deliverable check2 cannot pass: lane Production report Production/ claimed_by TestB-0502, check2 requires claimed_by Production (A-291)'
 kill_at: '2026-12-17T10:24:01+00:00'
 ---
 

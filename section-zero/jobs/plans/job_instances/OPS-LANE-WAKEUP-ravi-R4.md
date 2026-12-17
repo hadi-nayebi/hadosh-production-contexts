@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R4
 type_version: 15
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'Test round R4 OPS-LANE-WAKEUP v15 (accept_output false; W3 reservoir remint at v15 — v14 R1/R2 ran before the v15 bump, so both sides need v15 rounds): next real wake of Context runs as this
   test instance; report judged against git. Ready when the Context wakeup cron fires.'
@@ -119,8 +119,8 @@ claimed_at: '2026-12-17T10:04:09+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T10:05:31+00:00'
+own_minutes: 1.4
 attempts: 0
 side: ravi
 run_kind: test
@@ -154,7 +154,10 @@ history:
 - 2026-12-17T07:42:34+00:00 PLANNED->PENDING minted
 - 2026-12-17T10:02:00+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T10:04:09+00:00 CLAIMABLE->CLAIMED by Context-0502
+- 2026-12-17T10:05:31+00:00 CLAIMED->RUNNING
+- 2026-12-17T10:05:31+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md
 kill_at: '2026-12-17T10:24:09+00:00'
+seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions
