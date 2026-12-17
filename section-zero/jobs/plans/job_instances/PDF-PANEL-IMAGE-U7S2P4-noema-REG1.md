@@ -108,7 +108,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S2P4-noema-REG1
 type_version: 9
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   1 objective: owed draft_brief panel completing the segment set for SEG-IMAGE REG (MINTCRIT pass1: SEG-IMAGE U7 REG rounds named panel inputs never minted) of unit-07 (S2P4, coverage owed-after-calibration
@@ -201,11 +201,20 @@ history:
 - 2026-12-17T08:42:43+00:00 CLAIMABLE->CLAIMED by Reviews-0338
 - 2026-12-17T08:45:37+00:00 CLAIMED->RUNNING
 - 2026-12-17T08:45:37+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U7S2P4-noema-REG1/P4.png
+- 2026-12-17T08:53:36+00:00 SUBMITTED->IN_REVIEW by ravi-TestB-agent
+- 2026-12-17T08:53:36+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T09:02:43+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-U7S2P4-noema-REG1/P4.png
+reviewed_at: '2026-12-17T08:53:36+00:00'
+review_wait_minutes: 8.0
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: cross-review git PNGs pass equivalent checks, visual 13 arrows matches brief; binary sync gap A-262
+  at: '2026-12-17T08:53:36+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

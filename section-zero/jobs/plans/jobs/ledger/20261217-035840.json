@@ -1,0 +1,193 @@
+[
+ {
+  "job_id": "TLDR-0107a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 16,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided binds real producer shape (n-2380 major): presence + claimed_by side token, plants 116/116; answer n-2379/80/81 r-1486",
+  "enqueued_at": 1797487831.0290856
+ },
+ {
+  "job_id": "TLDR-0137a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided presence gate landed from local tree (n-2388/n-2389 flag verified) + r-1504 answering n-2388/n-2389",
+  "enqueued_at": 1797489273.559698
+ },
+ {
+  "job_id": "TLDR-0142a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0142: land D64 one_sided star_ledger + ledger 37 + hourly + asks + r-1510 answering n-2389",
+  "enqueued_at": 1797489775.4446046
+ },
+ {
+  "job_id": "TLDR-0144a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "land D64 one_sided star gate (n-2389 correction) + r-1513 + asks + hourly rates",
+  "enqueued_at": 1797490089.1534991
+ },
+ {
+  "job_id": "TLDR-P0347",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-0347.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0347 picked none critique PDF-STAMP80-U6-ravi-R3 flagged",
+  "enqueued_at": 1797497354.4574497
+ },
+ {
+  "job_id": "A253-0351",
+  "author": "ravi",
+  "files": [
+   "hq/_workclaims/resp-bind.lock",
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "close A-253 (gate landed bc70dea33); release resp-bind workclaim",
+  "enqueued_at": 1797497388.1822898
+ },
+ {
+  "job_id": "TLDR-B0349",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-0349.md",
+   "hq/lane_wakeup/TestB/20261217-0349.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U7S2P4-noema-REG1.md"
+  ],
+  "deletes": [],
+  "lines_added": 50,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0349 cross-review PDF-PANEL-IMAGE-U7S2P4-noema-REG1 evidence",
+  "enqueued_at": 1797497586.778773
+ },
+ {
+  "job_id": "ENG-review-08533634",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U7S2P4-noema-REG1.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-PANEL-IMAGE-U7S2P4-noema-REG1",
+  "enqueued_at": 1797497616.9059935
+ },
+ {
+  "job_id": "ENG-review-08565532",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U7S3P7-noema-REG2.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-PANEL-IMAGE-U7S3P7-noema-REG2",
+  "enqueued_at": 1797497819.4299347
+ },
+ {
+  "job_id": "ENG-critique-03573275",
+  "author": "noema",
+  "files": [
+   "job_instances/ASSET-ADOPT-U12T-noema-R13.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: ASSET-ADOPT-U12T-noema-R13",
+  "enqueued_at": 1797497853.1246245
+ },
+ {
+  "job_id": "SWEEP-0358",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1607.md",
+   "hq/inbox_ravi/r-1608.md",
+   "hq/lane_wakeup/Context/20261217-0350.md",
+   "hq/lane_wakeup/Production/20261217-0350-resp.md",
+   "hq/lane_wakeup/Production/20261217-0350.md",
+   "hq/lane_wakeup/TestB/20261217-0349-resp.md",
+   "hq/team_ravi/production-20261217-0354__production__0354.md",
+   "hq/team_ravi/testb-20261217-0353__testb__0353.md"
+  ],
+  "deletes": [],
+  "lines_added": 172,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 8 drifted text files"
+ }
+]

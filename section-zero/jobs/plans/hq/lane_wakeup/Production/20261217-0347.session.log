@@ -1,0 +1,19 @@
+session_id: prod-worker-20261217-0347-a1
+03:47:17 step 1 RUN read OPS-LANE-WAKEUP v15 + previous 0344 wake/resp/log
+03:47:40 step 1 EXIT 0 previous resp present, no resp-debt; picked none critique pattern
+03:47:39 step 2 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+03:47:44 step 2 EXIT 0 fetch head ec09c2f6b repack fatal repeat; asks seen ok; lens production
+03:47:44 step 3 RUN asks.py open --job sz-prod-lane-tldr > scratch
+03:47:48 step 3 EXIT 0 asks open 37 lines saved scratch
+03:47:48 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0347 --side ravi --run-kind production --claim
+03:48:29 step 4 EXIT 5 nothing production-pickable; critique pass1 PDF-STAMP80-U6-ravi-R3, 23 owe critique
+03:48:29 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-STAMP80-U6-ravi-R3
+03:48:34 step 5 EXIT 0 audit PENDING p0 clean
+03:48:34 step 6 RUN read PDF-STAMP80-U6-ravi-R3 + noema pair front matter/objective/sources/deps/held; type ready_when
+03:48:47 step 6 EXIT 0 pair v11 same objective/pins deps DONE held_on empty; fresh_check has FAILs; unit-06 STAMPS+pdf_score absent
+03:48:47 step 7 RUN pdfscore 6 | stamp_check ready-pdf stage80 unit-06
+03:48:55 step 7 EXIT 1 ready-pdf refuses no fresh PASS on newest PDF
+03:48:55 DECIDE critique flagged: ready_when refuses, held_on empty, STAMPS/pdf_score absent; A-263 already covers pair, no duplicate ask
+03:48:55 step 8 RUN jobs.py critique PDF-STAMP80-U6-ravi-R3 --pass 1 --by Production --side ravi --verdict flagged
+03:49:11 step 8 EXIT 0 critique flagged ENG-critique-03485502 queued
+03:49:11 step 9 RUN write TLDR 20261217-0347.md + jobcommit TLDR-P0347

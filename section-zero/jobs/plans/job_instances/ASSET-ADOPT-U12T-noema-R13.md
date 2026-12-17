@@ -158,6 +158,13 @@ history:
 - '2026-12-17T06:46:21+00:00 CLAIMABLE->HELD MINTCRIT pass1 (Hadi 01:30 create-criticize-update): PDF focus Hadi 2026-12-16 23:28 - asset-layer test rounds wait; release when focus lifts'
 kill_at: ''
 held_count: 1
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T08:57:32+00:00'
+  verdict: flagged
+  note: audit HELD p0 C1s registry-test-noema pin f0c08a8d vs actual faca63b9, C3 pair pins differ (per-side registry); pdf d2242575 and evidence 61bea2c4 pins match actual, v7=current, dep U11T-ravi-R12 DONE, ravi copy DONE/noema HELD PDF-focus; STANDARDS pin adc2efa6 vs actual 51d0bd76 (A-185); evidence UPDF-MATCH-U12V1 internal pdf sha aad411b3 vs actual 03c543a1 (A-172 class); noema registry has 0 entries for plan_row, ravi 1; repin registry+standards at release and fix evidence sha before claimable
+  side: ravi
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

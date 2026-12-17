@@ -1,0 +1,23 @@
+session_id: sz-testb-0349-worker-20261217
+03:49:51 step 1 RUN git fetch fresh muse/sz-jobs + read OPS-LANE-WAKEUP
+03:49:59 step 1 EXIT 0 fetched (gc shallow.lock warning), OPS-LANE-WAKEUP v15 read, prev 0346 pair read
+03:49:59 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0349 --side ravi --claim
+03:50:46 step 2 EXIT 0 REVIEW PDF-PANEL-IMAGE-U7S2P4-noema-REG1 cross-review, resp-debt 1, mint-on-empty backlog freeze
+03:50:46 step 3 RUN read instance/submit/provenance + locate PNGs in FETCH_HEAD
+03:52:01 step 3 EXIT 0 SUBMITTED maker Reviews-0338, PNGs absent locally, present in FETCH_HEAD
+03:52:01 step 4 RUN git show FETCH_HEAD plate/image/mask to scratch + sha256sum
+03:52:01 step 4 EXIT 0 plate=image sha a201c69b matches provenance plate_sha/image_sha
+03:52:01 step 5 RUN deliverable subchecks on scratch copies + brief/prompt/partner read
+03:52:01 step 5 EXIT 0 dims/content/still/single seam0.156 inset0.333/provenance/record-sha x4/note all exit 0; partner ravi REG1 same input_sha 22255511 BLOCKED
+03:52:01 step 6 RUN visual read P4-plate.png vs brief
+03:52:01 step 6 EXIT 0 13 arrows 4 gold 4 pale-blue 5 red one origin, timber/stone/brick groups apart, no lettering, dark void, top free zone
+03:52:01 step 7 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+03:52:01 step 7 EXIT 0 50 open asks, lens communication
+03:52:01 step 8 RUN all 5 deliverable checks verbatim in polish tree
+03:52:01 step 8 EXIT 0 verbatim 2/5 (checks 2,5 pass; 1,3,4 fail missing PNGs locally, A-262 repeat)
+03:52:01 DECIDE recommend verdict yes: git bytes pass every check and visual axes; local verbatim failures are the A-262 sync gap, not the maker
+03:52:01 step 9 RUN jobcommit TLDR-B0349
+03:52:02 step 9 EXIT 0 jobcommit queued TLDR-B0349
+03:53:06 step 9 EXIT 35 jobcommit REFUSED seal gate on review pick submitted none
+03:53:06 step 10 RUN asks.py add A-266 + jobcommit TLDR-B0349 with identical instance file
+03:53:09 step 10 EXIT 0 QUEUED TLDR-B0349 depth 24
