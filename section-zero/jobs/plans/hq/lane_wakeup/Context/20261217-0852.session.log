@@ -1,0 +1,11 @@
+session_id: ctx-worker-20261217-0852-4450a067
+08:52:35 step 1 RUN read OPS-LANE-WAKEUP v15 + prev 0847 TLDR (resp missing) + git fetch muse/sz-jobs
+08:52:38 step 1 EXIT 0 FETCH_HEAD 103a6b6f2834 Execute 0815-0843 resp; fetch repack shallow.lock fatal repeat A-166
+08:53:00 DECIDE worker PART A only; resp-debt escalation carried, pick not blocked per v12
+08:53:16 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0852 --side ravi --claim
+08:54:10 step 2 EXIT 4 NONE claimable, all candidates SKIPPED side/named-lane, mint-on-empty entries left, resp-debt debt=6 oldest 20261216-0944
+08:54:10 step 3 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+08:54:44 step 3 EXIT 0 asks seen/open 50 open all REPEATED, lens truth counts 54=15+4+35 clean
+08:54:44 step 4 RUN write TLDR 20261217-0852.md picked none + asks verbatim
+08:54:53 step 4 EXIT 0 TLDR written 71 lines
+08:54:53 step 5 RUN python3 plans/context/jobcommit.py TLDR-0852 "Context 0852 wakeup picked none" --files plans/hq/lane_wakeup/Context/20261217-0852.md plans/hq/lane_wakeup/Context/20261217-0852.session.log plans/hq/asks.jsonl --author ravi

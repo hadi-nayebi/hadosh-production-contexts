@@ -1,0 +1,12 @@
+session_id: TestB-0951-ac7d8646
+09:51:36 step 1 RUN git fetch muse/sz-jobs
+09:51:39 step 1 EXIT 0 fetch done
+09:51:45 step 2 RUN asks.py seen/open/lens sz-testb-lane-tldr
+09:51:45 step 2 EXIT 0 asks checked
+09:52:08 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0951 --side ravi --claim
+09:53:10 step 3 EXIT 4 lane_wake claim
+09:53:27 step 4 RUN write TLDR 20261217-0951.md from asks open
+09:53:27 step 4 EXIT 0 TLDR written
+09:53:27 DECIDE picked none repeat A-324/A-340, no new ask
+09:53:33 step 5 RUN python3 plans/context/jobcommit.py TLDR-B0951 --files TLDR session.log asks.jsonl
+09:53:34 step 5 EXIT 0 jobcommit TLDR-B0951

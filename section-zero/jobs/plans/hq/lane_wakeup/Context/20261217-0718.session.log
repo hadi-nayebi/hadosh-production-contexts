@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261217-0718-a1
+07:18:25 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:18:26 step 1 EXIT 0 fresh git fetch
+07:18:33 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+07:18:33 step 2 EXIT 0 type file present
+07:18:53 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0718 --side ravi --claim
+07:19:18 step 3 EXIT 4 lane_wake claim
+07:19:36 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+07:19:36 step 4 EXIT 0 asks seen
+07:19:36 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+07:19:36 step 4 EXIT 0 asks open
+07:19:36 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+07:19:36 step 5 EXIT 0 lens
+07:20:04 step 6 RUN grep lifecycle/claimed_by blocked+review instances; count mint-on-empty; ls prev resp
+07:20:04 step 6 EXIT 0 verification
+07:20:24 step 7 RUN write TLDR 20261217-0718.md (header + open asks + lens + asks)
+07:20:24 step 7 EXIT 0 TLDR written
+07:20:24 DECIDE picked none exit4; no new ask minted, repeats A-301/A-99/A-166/A-209 cited to avoid rewording repeated asks
+07:20:32 step 8 RUN python3 plans/context/jobcommit.py TLDR-0718 ... --files TLDR session-log asks.jsonl --author ravi
+07:20:32 step 8 EXIT 0 jobcommit queued TLDR-0718

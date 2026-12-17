@@ -1,0 +1,17 @@
+session_id: ctx-worker-20261217-0756-1797512178
+07:56:32 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+07:56:34 step 1 EXIT 0 see output above
+07:56:40 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0756 --side ravi --claim
+07:57:02 step 2 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1']
+07:57:23 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+07:57:23 step 3 EXIT 0 asks seen --job sz-ctx-lane-tldr
+07:57:23 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+07:57:23 step 3 EXIT 0 asks open --job sz-ctx-lane-tldr
+07:57:23 step 3 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+07:57:23 step 3 EXIT 0 asks lens --job sz-ctx-lane-tldr --next
+07:58:04 DECIDE picked none exit4, MINIMAL report, repeat asks not new
+07:58:04 step 4 RUN write TLDR 20261217-0756.md + append asks open/lens
+07:58:04 step 4 EXIT 0 TLDR written
+07:58:33 step 5 RUN grep bound lines TLDR + fix session RUN count
+07:58:33 step 5 EXIT 0 bound lines each once, RUN corrected to 8
+07:58:46 step 6 RUN python3 plans/context/jobcommit.py TLDR-0756 "Context wakeup picked none" --files plans/hq/lane_wakeup/Context/20261217-0756.md plans/hq/lane_wakeup/Context/20261217-0756.session.log plans/hq/asks.jsonl --author ravi

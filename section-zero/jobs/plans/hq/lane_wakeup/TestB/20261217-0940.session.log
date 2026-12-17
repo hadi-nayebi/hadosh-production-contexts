@@ -1,0 +1,18 @@
+session_id: testb-0940-3cfd4e63
+09:40:40 step 1 RUN date + read OPS-LANE-WAKEUP@v15 + previous TLDR 0937
+09:40:57 step 1 EXIT 0 type v15 and previous TLDR read, session started
+09:41:06 step 2 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+09:41:10 step 2 EXIT 0 fetch done
+09:41:18 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+09:41:18 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+09:41:18 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+09:41:29 step 3 EXIT 0 seen
+09:41:29 step 4 EXIT 0 66 open asks, all REPEATED
+09:41:29 step 5 EXIT 0 growth
+09:41:29 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0940 --side ravi --claim
+09:42:24 step 6 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+09:43:08 DECIDE picked none exit4: backlog freeze is repeat A-324, skipped-dup repeat A-340, no new ask; resp-debt/own-blocked routed to agent
+09:43:08 step 7 RUN write TLDR 20261217-0940.md from open-asks ledger
+09:43:08 step 7 EXIT 0 TLDR written
+09:43:18 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0940 --files TLDR session.log plans/hq/asks.jsonl --author ravi
+09:43:20 step 8 EXIT 0 jobcommit done

@@ -1,0 +1,16 @@
+session_id: prod-20261217-0839-e90fde00
+08:39:52 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs; echo FETCH_EXIT:$?; git rev-parse --short=9 FETCH_HEAD
+08:39:55 step 1 EXIT 0 fatal: failed to run repack
+08:40:05 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; echo ---; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+08:40:06 step 2 EXIT 0 allocation
+08:40:11 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod0839-open.txt; wc -l ~/workspace/scratch/prod0839-open.txt; head -5 ~/workspace/scratch/prod0839-open.txt; tail -5 ~/workspace/scratch/prod0839-open.txt
+08:40:12 step 3 EXIT 0 🔴 REPEATED A-321 WORKER · picker must check fresh-git lifecycle before naming/claiming other-side top, so an already-SUBMITTED round is not offered as unclaimed
+08:40:21 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0839 --side ravi --run-kind production --claim; echo LANE_EXIT:$?
+08:41:29 step 4 EXIT 0 LANE_EXIT:4
+08:41:36 step 5 RUN ls plans/hq/lane_wakeup/Production/20261217-08*.md | tail -12; echo ---; grep -H '^exit:' plans/hq/lane_wakeup/Production/20261217-0831-resp.md plans/hq/lane_wakeup/Production/20261217-0828-resp.md 2>&1; date '+%H:%M:%S'
+08:41:36 step 5 EXIT 0 08:41:36
+08:41:50 DECIDE picked none exit 4 is caught-up, not a production mint fault; no new ask, repeats routed via A-305/A-208/A-122/A-298
+08:42:15 step 6 RUN git status --porcelain -- plans/hq/lane_wakeup/Production/20261217-0839.md plans/hq/lane_wakeup/Production/20261217-0839.session.log plans/hq/asks.jsonl; ls -l plans/hq/lane_wakeup/Production/20261217-0839*
+08:42:15 step 6 EXIT 0 Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+08:42:32 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0839 'Production 0839 wakeup picked none caught up' --files plans/hq/lane_wakeup/Production/20261217-0839.md plans/hq/lane_wakeup/Production/20261217-0839.session.log plans/hq/asks.jsonl --author ravi; echo JC_EXIT:$?
+08:42:34 step 7 EXIT 0 JC_EXIT:0

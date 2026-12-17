@@ -1,0 +1,10 @@
+session_id: testb-worker-20261217-0758-5b46b38f
+07:59:02 step 1 RUN ls -t plans/hq/lane_wakeup/TestB/*.md | head; asks seen/open/lens
+07:59:11 step 1 EXIT 0 asks open many repeated, lens communication, prev resp exists
+07:59:19 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0758 --side ravi --claim
+08:00:14 step 2 EXIT 4 NONE claimable, mint-on-empty backlog freeze cap2, resp-debt=2
+08:00:14 DECIDE picked none is mint fault repeat A-324, no new ask; lens communication check in TLDR
+08:00:42 step 3 RUN write TLDR 20261217-0758.md from asks open + lane_wake output
+08:00:50 step 3 EXIT 0 TLDR written, 65 repeated asks
+08:00:50 step 4 RUN python3 plans/context/jobcommit.py TLDR-B0758 "TestB wakeup 0758 picked none" --files plans/hq/lane_wakeup/TestB/20261217-0758.md plans/hq/lane_wakeup/TestB/20261217-0758.session.log plans/hq/asks.jsonl --author ravi
+08:01:07 step 4 EXIT 0 jobcommit QUEUED TLDR-B0758 depth 405

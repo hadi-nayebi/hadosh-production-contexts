@@ -1,0 +1,5 @@
+session_id: testb-worker-20261217-0903-a1
+09:03:43 step 1 RUN git fetch repo muse/sz-jobs + asks seen/open/lens + lane_wake --lane TestB --worker TestB-0903 --side ravi --claim
+09:07:21 step 1 EXIT 4 lane_wake NONE claimable; asks seen/open 66 repeated, lens communication; mint-on-empty freeze cap2
+09:07:21 DECIDE picked none MINIMAL; repeats A-324/A-340 not reworded, no new ask
+09:07:21 step 2 RUN write TLDR 20261217-0903.md + jobcommit TLDR-B0903

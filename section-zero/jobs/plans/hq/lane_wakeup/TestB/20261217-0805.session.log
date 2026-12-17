@@ -1,0 +1,10 @@
+session_id: testb-worker-20261217-0805-5947c8e1
+08:05:16 step 1 RUN asks seen/open/lens + git fetch + lane_wake claim
+08:05:20 step 1 EXIT 0 asks seen/open 65 repeated, lens truth
+08:05:20 step 2 RUN git fetch --depth 1500 origin muse/sz-jobs + lane_wake.py --lane TestB --worker TestB-0805 --side ravi --claim
+08:05:46 step 2 EXIT 4 NONE claimable, mint-on-empty backlog freeze cap2, resp-debt=2, fetch exit0 with fatal shallow.lock/repack
+08:05:46 DECIDE picked none is mint fault repeat A-324, no new ask; lens truth
+08:06:09 step 3 RUN write TLDR 20261217-0805.md
+08:06:09 step 3 EXIT 0 TLDR written
+08:06:43 step 4 RUN python3 plans/context/jobcommit.py TLDR-B0805 --files TLDR session asks --author ravi
+08:06:57 step 4 EXIT 0 jobcommit QUEUED TLDR-B0805 depth 421

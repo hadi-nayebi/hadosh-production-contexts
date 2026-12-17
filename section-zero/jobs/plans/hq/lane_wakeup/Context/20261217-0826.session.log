@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261217-0826-a6a48cb4
+08:26:34 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md | head -n 5
+08:26:34 step 1 EXIT 0 ---
+08:26:34 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo FETCH_EXIT=$?; git log -1 --oneline FETCH_HEAD
+08:26:36 step 2 EXIT 0 FETCH_EXIT=0
+08:26:36 step 3 RUN ls -t plans/hq/lane_wakeup/Context/ | head -20; head -n 14 plans/hq/lane_wakeup/Context/20261217-0811.md; head -n 20 plans/hq/lane_wakeup/Context/20261217-0811-resp.md
+08:26:36 step 3 EXIT 0 20261217-0826.session.log
+08:26:36 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; echo ---OPEN---; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+08:26:37 step 4 EXIT 0 seen
+08:26:37 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0826 --side ravi --claim; echo LANE_EXIT=$?
+08:27:24 step 5 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1']
+08:28:08 step 6 RUN date +%H:%M:%S; grep -E '^(lifecycle|claimed_by):' plans/job_instances/PDF-PANEL-IMAGE-U7S2P4-ravi-REG1.md | head -4; ls -l plans/hq/asks.jsonl
+08:28:08 step 6 EXIT 0 08:28:08
+08:28:08 DECIDE picked none exit 4, TLDR MINIMAL, findings repeat A-99/A-209/A-166/A-301/A-331, no new asks (never reword repeated)
+08:28:08 step 7 RUN python3 ~/workspace/scratch/ctx0826_phase2.py (build TLDR 20261217-0826.md)
+08:28:08 step 7 EXIT 0 wrote /home/hatch/workspace/section-zero/polish/plans/hq/lane_wakeup/Context/20261217-0826.md asks 50 own 2
+08:28:08 step 8 RUN python3 -c "import re,sys; t=open('plans/hq/lane_wakeup/Context/20261217-0826.md').read(); L=t.splitlines(); ok=bool(re.fullmatch(r'\[WAKEUP · Context · MINIMAL\] 0826',L[0])) and 'stamps: handoff-free; claimed none · submitted none' in t and 'checks: 1/1 exit 0' in t and 'commit: queued TLDR-0826' in t and sum(1 for x in L if x.startswith('picked:'))==1; print('TLDR check1-shape','exit 0' if ok else 'FAIL'); sys.exit(0 if ok else 1)" && python3 plans/context/jobcommit.py TLDR-0826 'Context wakeup 0826 picked none exit 4' --files plans/hq/lane_wakeup/Context/20261217-0826.md plans/hq/lane_wakeup/Context/20261217-0826.session.log plans/hq/asks.jsonl --author ravi
+08:28:09 step 8 EXIT 0 TLDR check1-shape exit 0

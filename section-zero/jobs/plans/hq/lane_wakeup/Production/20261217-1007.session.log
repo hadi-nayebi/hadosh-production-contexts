@@ -1,0 +1,17 @@
+session_id: prod-worker-20261217-1007-a7f3
+10:07:59 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=9 FETCH_HEAD
+10:08:00 step 1 EXIT 0 fetch_exit:0 65a9362a7 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be perfo
+10:08:11 step 2 RUN cat plans/hq/lane_wakeup/Production/20261217-1003.md + 20261217-1003-resp.md
+10:08:11 step 2 EXIT 0 prev picked none caught up; resp exit: none no lesson/diagnosis (repeat A-298)
+10:08:11 DECIDE prev resp pattern noted as finding, still pick cold
+10:08:11 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1007 --side ravi --run-kind production --claim
+10:08:44 step 3 EXIT 4 NONE claimable, 4 noema-side skips, blocked own PDF-FRESH-CHECK-U6-noema-R12 unlocked 0
+10:08:44 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:08:58 step 4 EXIT 0 seen/open/lens exit 0, lens=truth, 49 open ask lines
+10:08:58 step 5 RUN head/grep plans/plan/PIPELINE.md claimable stars production
+10:09:08 step 5 EXIT 0 PIPELINE gen 2026-12-17T14:17:59Z claimable 4 noema/test 4 ravi/test 0, names same 4 picker skipped; stars 37/505
+10:09:08 DECIDE caught up production, graduation bottleneck, no new MINT ask (repeat A-305); truth lens picker=pipeline on claimable set
+10:09:42 step 6 RUN write plans/hq/lane_wakeup/Production/20261217-1007.md + shape check
+10:09:51 step 6 EXIT 0 TLDR written 65 lines shape check exit 0, 49 open asks reprinted
+10:10:01 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1007 "Production wakeup 1007 picked none caught up" --files plans/hq/lane_wakeup/Production/20261217-1007.md plans/hq/lane_wakeup/Production/20261217-1007.session.log plans/hq/asks.jsonl --author ravi
+10:10:29 step 7 EXIT 0 QUEUED TLDR-P1007 depth 626 (queued, not landed)

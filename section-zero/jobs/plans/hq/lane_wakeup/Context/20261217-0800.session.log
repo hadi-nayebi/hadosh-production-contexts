@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261217-0800-1797512477
+08:00:58 step 1 RUN sed -n '1,240p' plans/job_types/ops/OPS-LANE-WAKEUP.md
+08:00:58 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read
+08:01:00 step 2 RUN ls -t plans/hq/lane_wakeup/Context | head -20; head previous 0756 pair
+08:01:00 step 2 EXIT 0 previous 0756 picked none, resp present
+08:01:30 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:01:31 step 3 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home/hatch/workspace/section-zero/repo/.git/shallow.lock': File exists.  Another git process seems to be running in this repository, e.g. an editor opened by 'git commit'. Please make sure all processes are terminated then try again. If it still fails, a git process may have crashed in this repository earlier: remove the file manually to continue. fatal: failed to run repack  fetch_exit:0 1ce850b17f96 
+08:01:49 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+08:01:50 step 4 EXIT 0 asks seen/open/lens captured 54 lines
+08:01:56 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0800 --side ravi --claim
+08:02:21 step 5 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1']
+08:02:51 step 6 RUN grep counts mint-on-empty; grep lifecycle/claimed_by blocked own instance
+08:02:51 step 6 EXIT 0 54=15 lane-fit+4 refused+35 holds; BLOCKED Context-0227
+08:02:51 DECIDE picked none MINIMAL, repeat asks A-301/A-331/A-99/A-209/A-166 not reworded as new
+08:03:17 step 7 RUN write TLDR + append open asks/lens/asks
+08:03:17 step 7 EXIT 0 TLDR 70 lines
+08:03:31 step 8 RUN python3 deliverable-check1 extracted from OPS-LANE-WAKEUP v15 with report_file substituted
+08:03:31 step 8 EXIT 0 check1-shape
+08:03:47 step 9 RUN python3 plans/context/jobcommit.py TLDR-0800 "Context wakeup 0800 picked none" --files plans/hq/lane_wakeup/Context/20261217-0800.md plans/hq/lane_wakeup/Context/20261217-0800.session.log plans/hq/asks.jsonl --author ravi
+08:03:48 step 9 EXIT 0 jobcommit TLDR-0800

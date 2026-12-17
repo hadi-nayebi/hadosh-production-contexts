@@ -1,0 +1,9 @@
+session_id: ctx-worker-20261217-0733-1797510826
+07:33:46 step 1 RUN git fetch + read OPS-LANE-WAKEUP
+07:33:58 step 1 EXIT 0 fetch lock warning, type v15 read
+07:33:58 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0733 --side ravi --claim
+07:34:31 step 2 EXIT 4 picked none, resp-debt 6, blocked own PDF-PANEL-IMAGE-U7S2P4-ravi-REG1
+07:34:31 step 3 RUN asks seen/open/lens
+07:34:58 step 3 EXIT 0 asks open many repeated, lens communication
+07:34:58 DECIDE picked none exit4; existing A-301 covers mint ask, no duplicate
+07:34:58 step 4 RUN jobcommit TLDR-0733

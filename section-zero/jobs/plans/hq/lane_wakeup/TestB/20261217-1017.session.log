@@ -1,0 +1,20 @@
+session_id: testb-1017-1797520651-21631
+10:17:39 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:17:39 step 1 EXIT 0 fetch done (gc shallow.lock warning)
+10:17:39 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md (v15 read) + previous TestB 1014 TLDR/log
+10:17:39 step 2 EXIT 0 type+previous read
+10:17:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1017 --side ravi --claim
+10:18:24 step 3 EXIT 4 NONE claimable, mint-on-empty refused backlog freeze, resp-debt=2
+10:18:24 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+10:18:48 step 4 EXIT 0 asks seen/open/lens=growth done
+10:18:48 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+10:18:48 step 4 EXIT 0 66 open asks
+10:18:48 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+10:18:48 step 4 EXIT 0 lens growth
+10:18:48 DECIDE picked none exit4: TLDR MINIMAL, repeat A-324/A-340 not reworded, no new ask
+10:18:48 step 5 RUN python3 write TLDR 20261217-1017.md with asks-open warning line
+10:18:48 step 5 EXIT 0 TLDR written
+10:18:48 step 6 RUN git status --porcelain asks.jsonl + TLDR files
+10:18:55 step 6 EXIT 128 polish not a git repo, jobcommit is the route
+10:18:55 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1017 "TestB 1017 picked none" --files plans/hq/lane_wakeup/TestB/20261217-1017.md plans/hq/lane_wakeup/TestB/20261217-1017.session.log plans/hq/asks.jsonl --author ravi
+10:18:55 step 7 EXIT 0 jobcommit done

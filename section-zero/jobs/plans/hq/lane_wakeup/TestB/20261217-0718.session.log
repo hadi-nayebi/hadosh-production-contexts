@@ -1,0 +1,13 @@
+session_id: d8698299-63a1-4629-9eac-1ac2c8c06959
+07:19:05 step 1 RUN date; git fetch repo; read OPS-LANE-WAKEUP v15 and prev 0715 TLDR
+07:19:06 step 1 EXIT 0 stamp 20261217-0718 sid d8698299-63a1-4629-9eac-1ac2c8c06959
+07:19:20 step 2 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+07:19:21 step 2 EXIT 0 asks captured
+07:19:32 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0718 --side ravi --claim
+07:19:55 step 3 EXIT 4 lane_wake output captured
+07:20:22 DECIDE picked none exit4 repeat A-324 backlog freeze, no new ask reworded; lens truth
+07:20:22 step 4 RUN write plans/hq/lane_wakeup/TestB/20261217-0718.md
+07:20:22 step 4 EXIT 0 TLDR written checks 1/1
+07:20:27 step 5 RUN python3 plans/context/jobcommit.py TLDR-B0718 "TestB wakeup 0718 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261217-0718.md plans/hq/lane_wakeup/TestB/20261217-0718.session.log plans/hq/asks.jsonl --author ravi
+07:20:37 step 5 EXIT 0 QUEUED TLDR-B0718 depth 319
+07:20:37 step 6 RUN sed session RUN count to 6; requeue jobcommit TLDR-B0718 same files

@@ -1,0 +1,22 @@
+session_id: worker-testb-20261217-1000-e3fc2141
+10:00:39 step 1 RUN cd ~/workspace/section-zero/polish && pwd; ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/hq/lane_wakeup/TestB/
+10:00:39 step 1 EXIT 0 plans/job_types/ops/OPS-LANE-WAKEUP.md exists, TestB lane files present
+10:01:29 step 2 RUN ls plans/hq/lane_wakeup/TestB/ | tail -n 40; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+10:01:29 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read; previous wake 0954
+10:01:29 step 3 RUN cat plans/hq/lane_wakeup/TestB/20261217-0954.md; cat plans/hq/lane_wakeup/TestB/20261217-0954.session.log
+10:01:29 step 3 EXIT 0 0954 picked none exit4 backlog freeze repeat A-324, resp present
+10:01:41 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci %s" FETCH_HEAD
+10:01:42 step 4 EXIT 0 fresh git fetch attempted, see output
+10:01:49 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1000 --side ravi --claim
+10:02:13 step 5 EXIT 4 picker exit 4, output in scratch/testb-1000-picker.txt
+10:02:23 step 6 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+10:02:23 step 6 EXIT 0 asks seen/open/lens captured to scratch
+10:02:54 DECIDE picked none exit4 repeat of 0954: no new ask, repeat A-324 MINT + A-340; lens growth = no growth, lane idle mint-on-empty blocked by backlog freeze
+10:02:54 step 7 RUN python3 ~/workspace/scratch/build-tldr-testb-1000.py && cat plans/hq/lane_wakeup/TestB/20261217-1000.md
+10:02:54 step 7 EXIT 0 TLDR built
+10:03:03 step 8 RUN python3 deliverable checks from OPS-LANE-WAKEUP v15 front matter against 20261217-1000.md
+10:03:04 step 8 EXIT 0 deliverable checks run
+10:03:12 step 9 RUN sed own/wall to 3/5 min; ls -l asks.jsonl TLDR session log; grep session counts
+10:03:12 step 9 EXIT 0 stamps updated, RUN count checked
+10:03:24 step 10 RUN python3 plans/context/jobcommit.py TLDR-B1000 "TestB wakeup 1000 picked none exit4 backlog freeze repeat A-324" --files plans/hq/lane_wakeup/TestB/20261217-1000.md plans/hq/lane_wakeup/TestB/20261217-1000.session.log plans/hq/asks.jsonl --author ravi
+10:03:31 step 10 EXIT 0 jobcommit TLDR-B1000

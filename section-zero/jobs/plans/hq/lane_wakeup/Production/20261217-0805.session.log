@@ -1,0 +1,22 @@
+session_id: prod0805-202612178c1312
+08:06:54 step 1 RUN date '+%Y-%m-%d %H:%M:%S %Z' && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py
+08:06:54 step 1 EXIT 0 2026-12-17 08:06:54 EST | plans/core/jobs/lane_wake.py | plans/job_types/ops/OPS-LANE-WAKEUP.md
+08:06:54 step 2 RUN head -12 plans/job_types/ops/OPS-LANE-WAKEUP.md && grep -m1 '^version:' plans/job_types/ops/OPS-LANE-WAKEUP.md
+08:06:54 step 2 EXIT 0 --- | type_id: OPS-LANE-WAKEUP | title: "Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions"
+08:06:54 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git rev-parse FETCH_HEAD; git log -1 --format='%h %ci %s' FETCH_HEAD
+08:06:56 step 3 EXIT 0 fetch_exit:0 | 1a44bcc420e51904b632f932b6a09dec4143460c | 1a44bcc42 2026-12-17 08:04:53 -0500 objquest124 claim unlanded-mints workclaim (new slug)
+08:06:56 step 4 RUN ls -t plans/hq/lane_wakeup/Production/ | head -12; echo ---0803---; head -6 plans/hq/lane_wakeup/Production/20261217-0803.md; ls plans/hq/lane_wakeup/Production/20261217-0803-resp.md 2>&1; ls plans/hq/lane_wakeup/Production/20261217-0759-resp.md 2>&1
+08:06:56 step 4 EXIT 0 20261217-0805.session.log | 20261217-0803-resp.session.log | 20261217-0803-resp.md
+08:06:56 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0805 --side ravi --run-kind production --claim
+08:07:27 step 5 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-FRESH-CHECK-U6-noema-R12'] | SKIPPED PDF-LEGIBILITY-U6-noema-R10: side noema != ravi | SKIPPED OPS-LANE-WAKEUP-noema-R4: side no
+08:07:42 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next; echo ---0803resp-head---; head -30 plans/hq/lane_wakeup/Production/20261217-0803-resp.md
+08:07:42 step 6 EXIT 0 seen | allocation
+08:07:42 step 7 RUN grep -m1 -i 'generated' plans/plan/PIPELINE.md; grep -i -m5 'claimable\|stars\|CAUGHT UP\|production.*open' plans/plan/PIPELINE.md; ls -l plans/plan/PIPELINE.md
+08:07:42 step 7 EXIT 0 # PIPELINE — testing / graduated / next (generated 2026-12-17T13:05:28Z by core/jobs/pipeline.py; do not hand-edit) | Instances 738: BLOCKED 8, CANCELLED 11, CLAIMABLE 4, DONE 536, ESCALATED 9, HELD 41, INVALIDATED 102, KILLED 6, PENDING 7,
+08:07:42 step 8 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+08:07:42 step 8 EXIT 0 🔴 REPEATED A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Production 1913 ASSET-ADOPT-U7T-ravi-R6 BLOCKED: REF.md names unit-07-storyboard-v7.pdf SHA 2
+08:08:43 step 9 RUN write plans/hq/lane_wakeup/Production/20261217-0805.md + append asks open output
+08:08:43 step 9 EXIT 0 TLDR written, 49 repeated asks appended
+08:08:43 DECIDE picked none caught up, no new ask (repeats A-305/A-208/A-122/A-298), lens allocation
+08:08:54 step 10 RUN python3 plans/context/jobcommit.py TLDR-P0805 "Production 0805 wakeup picked none caught up" --files plans/hq/lane_wakeup/Production/20261217-0805.md plans/hq/lane_wakeup/Production/20261217-0805.session.log plans/hq/asks.jsonl --author ravi
+08:08:55 step 10 EXIT 0 jobcommit TLDR-P0805

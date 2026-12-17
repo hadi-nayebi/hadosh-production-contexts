@@ -1,0 +1,9 @@
+session_id: testb-worker-20261217-0909-a1
+09:09:08 step 1 RUN git fetch repo muse/sz-jobs + asks seen/open/lens + lane_wake --lane TestB --worker TestB-0909 --side ravi --claim
+09:10:30 step 1 EXIT 5 lane_wake no build claimable; mint-on-empty PDF-FRESH-CHECK-U13-ravi-R7 freeze cap2; CRITIQUE PDF-LEGIBILITY-U9-noema-R14 pass 1; asks 66 repeated lens allocation; fetch cdd185699525
+09:10:30 step 2 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U9-noema-R14
+09:12:06 step 2 EXIT 0 audit clean PENDING p0; read instance+pair: same pdf_sha 6c5ca92d, held_on empty, type v16, priority 2, sources present
+09:12:06 DECIDE critique verdict clean: audit clean, paired ravi-R14 same input, distinct round-14 objective on never-judged pdf_sha
+09:12:06 step 3 RUN python3 plans/core/jobs/jobs.py critique PDF-LEGIBILITY-U9-noema-R14 --pass 1 --by TestB --side ravi --verdict clean --note ...
+09:12:41 step 3 EXIT 0 CRITIQUE PDF-LEGIBILITY-U9-noema-R14 pass 1 clean, ENG-critique-09123975 queued
+09:13:30 step 4 RUN write TLDR 20261217-0909.md + jobcommit TLDR-B0909 --files TLDR session.log asks.jsonl --author ravi

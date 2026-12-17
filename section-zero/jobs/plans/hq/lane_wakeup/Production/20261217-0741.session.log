@@ -1,0 +1,18 @@
+session_id: prod0741-1797511405-83041
+07:41:22 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/hq/ASK_CONTRACT.md; mkdir -p plans/hq/lane_wakeup/Production
+07:41:22 step 1 EXIT 0 type and ask contract present
+07:41:30 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) + plans/AGENTS.md + plans/job_types/AGENTS.md
+07:41:30 step 2 EXIT 0 worker layer: pick, execute, seal, commit, report; never review own output
+07:41:35 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:41:37 step 3 EXIT 0 FETCH_HEAD fresh (later 6a3beb2ef73d); stderr gc.log/shallow.lock repack fatal, repeat A-122
+07:41:45 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+07:41:45 step 4 EXIT 0 seen; 49 open asks all REPEATED; lens production
+07:41:55 step 5 RUN ls -t plans/hq/lane_wakeup/Production/; cat 20261217-0738.md and 20261217-0738-resp.md; head plans/plan/PIPELINE.md
+07:41:55 step 5 EXIT 0 prev picked none caught up; resp exit: none no lesson/diagnosis, repeat A-298; PIPELINE gen 2026-12-17T12:32:03Z claimable 4 noema/test ravi 0 stars 37/505
+07:42:08 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0741 --side ravi --run-kind production --claim
+07:42:38 step 6 EXIT 4 NONE claimable: 4 distinct candidates skipped side noema != ravi (PDF-LEGIBILITY-U6-noema-R10, OPS-LANE-WAKEUP-noema-R4, OPS-LANE-RESPOND-noema-R5, OPS-LANE-WAKEUP-noema-R3-R; WAKEUP also named-lane Execute/Forward); blocked own PDF-FRESH-CHECK-U6-noema-R12, unlocked 0
+07:42:40 DECIDE picked none is caught up/calibration-held, not owed-and-unminted production: no new MINT ask; repeats routed via A-305/A-208/A-122/A-298, never reworded
+07:42:57 step 7 RUN grep PIPELINE production/calibration/claimable lines
+07:42:57 step 7 EXIT 0 lens production: claimable-ahead ravi 0/0 vs noema 4/4; graduated PDF-ASSEMBLE PROD held calibration+v13 vs graduated v12; graduation is bottleneck
+07:43:10 step 8 RUN write TLDR + session log, critique twice against OPS-LANE-WAKEUP deliverable-1 shape, jobcommit TLDR-P0741
+07:43:10 step 8 EXIT 0 pending jobcommit result recorded in TLDR commit line as queued TLDR-P0741

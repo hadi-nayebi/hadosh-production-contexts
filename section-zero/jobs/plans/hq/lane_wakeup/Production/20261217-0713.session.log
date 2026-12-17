@@ -1,0 +1,20 @@
+session_id: prod0713-20261217-7f3a
+07:14:13 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git rev-parse FETCH_HEAD 2>&1 | head -1
+07:14:15 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+07:14:16 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+07:14:16 step 2 EXIT 0 seen 
+07:14:16 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+07:14:16 step 3 EXIT 0 🔴 REPEATED A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Production 1913 ASSET-ADOPT-U7T-ravi-R6 BLOCKED:
+07:14:16 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+07:14:16 step 4 EXIT 0 production 
+07:14:16 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0713 --side ravi --run-kind production --claim
+07:14:57 step 5 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-FRESH-CHECK-U6-noema-R12'] SKIPPED PDF-LEGIBILITY-U6-noema-R10: side noema != ravi SK
+07:15:10 step 6 RUN bash -c grep -m1 -i generated plans/plan/PIPELINE.md; grep -i -E "PRODUCTION CAUGHT UP|claimable|CLAIMABLE-AHEAD|stars|REVIEW OVERDUE|RED " plans/plan/PIPELINE.md | head -40
+07:15:10 step 6 EXIT 0 # PIPELINE — testing / graduated / next (generated 2026-12-17T11:40:01Z by core/jobs/pipeline.py; do not hand-edit) Instances 737: BLOCKED 8, CANCELLED 11, CLAIMABLE 4, DONE 533, ESCALATED 9, HELD 4
+07:15:10 step 7 RUN bash -c grep -E "^(lifecycle|claimed_by|run_kind|type_id|type_version):" plans/job_instances/PDF-PANEL-IMAGE-U7S4P9-noema-REG3.md plans/job_instances/PDF-FRESH-CHECK-U6-noema-R12.md 2>&1; grep -E "^(exit|lesson|diagnosis|findings routed):" plans/hq/lane_wakeup/Production/20261217-0710-resp.md
+07:15:10 step 7 EXIT 0 plans/job_instances/PDF-PANEL-IMAGE-U7S4P9-noema-REG3.md:type_id: PDF-PANEL-IMAGE plans/job_instances/PDF-PANEL-IMAGE-U7S4P9-noema-REG3.md:type_version: 9 plans/job_instances/PDF-PANEL-IMAGE-U7S4P9-no
+07:15:10 DECIDE picked none exit4, no production owed-and-unminted evidence yet; verify PIPELINE before TLDR, no new ask if repeats only
+07:16:02 step 8 RUN write plans/hq/lane_wakeup/Production/20261217-0713.md
+07:16:02 step 8 EXIT 0 wrote 3142 bytes, critique x2 shape/coherence checked
+07:16:02 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0713 Production-0713-picked-none --files plans/hq/lane_wakeup/Production/20261217-0713.md plans/hq/lane_wakeup/Production/20261217-0713.session.log plans/hq/asks.jsonl --author ravi
+07:16:02 step 9 EXIT 0 jobcommit done

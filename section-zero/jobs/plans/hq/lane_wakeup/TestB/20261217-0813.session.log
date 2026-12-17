@@ -1,0 +1,24 @@
+session_id: 3e90a8f8-ab55-4b6e-9d10-63e9c76a7a5d
+08:13:57 step 1 RUN date +%Y%m%d-%H%M; env session check; ls wakeup type and TestB lane dir
+08:13:57 step 1 EXIT 0 stamp 20261217-0813, session id found, type file exists
+08:14:20 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:14:21 step 2 EXIT 0 fresh git fetched
+08:14:21 step 3 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+08:14:21 step 3 EXIT 0 wakeup type read
+08:14:33 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+08:14:33 step 4 EXIT 0 asks command done
+08:14:33 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+08:14:33 step 4 EXIT 0 asks command done
+08:14:33 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+08:14:33 step 4 EXIT 0 asks command done
+08:14:45 step 5 RUN ls -t plans/hq/lane_wakeup/TestB/*.md | head; tail latest TLDR
+08:14:45 step 5 EXIT 0 latest TLDR format read
+08:14:53 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0813 --side ravi --claim
+08:15:16 step 6 EXIT 4 lane_wake claim done, output in scratch/testb-0813-lane_wake.txt
+08:15:30 DECIDE picked none exit4 same as 0810; no new ask, repeat A-324; lens communication = resp-debt 2 + 65 repeated asks unanswered
+08:15:48 step 7 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr > scratch file (parse ages for warning line)
+08:15:48 step 7 EXIT 0 open asks saved for warning line
+08:16:08 step 8 RUN python3 write TLDR plans/hq/lane_wakeup/TestB/20261217-0813.md
+08:16:08 step 8 EXIT 0 TLDR written
+08:16:21 step 9 RUN python3 plans/context/jobcommit.py TLDR-B0813 TestB wakeup picked none exit4 --files plans/hq/lane_wakeup/TestB/20261217-0813.md plans/hq/lane_wakeup/TestB/20261217-0813.session.log plans/hq/asks.jsonl --author ravi
+08:16:21 step 9 EXIT 0 jobcommit TLDR-B0813 done

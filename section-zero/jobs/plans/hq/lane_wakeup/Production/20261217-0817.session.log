@@ -1,0 +1,22 @@
+session_id: prod-0817-1797513498-worker
+08:18:27 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+08:18:28 step 1 EXIT 0
+08:18:28 step 2 RUN cat plans/hq/lane_wakeup/Production/20261217-0814.md
+08:18:28 step 2 EXIT 0
+08:18:28 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+08:18:29 step 3 EXIT 0
+08:18:29 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+08:18:29 step 4 EXIT 0
+08:18:29 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+08:18:29 step 5 EXIT 0
+08:19:01 step 6 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod0817-asks.txt
+08:19:01 step 6 EXIT 0 asks captured
+08:19:01 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0817 --side ravi --run-kind production --claim
+08:19:22 step 7 EXIT 4 lane_wake
+08:19:36 step 8 RUN ls Production resp + PIPELINE head + FETCH_HEAD + asks ids
+08:19:37 step 8 EXIT 0 gathered
+08:20:18 step 9 RUN write TLDR 20261217-0817.md + append asks
+08:20:18 DECIDE picked none exit4 caught up, no new ask, repeats via open asks
+08:20:18 step 9 EXIT 0 TLDR written
+08:20:26 step 10 RUN python3 plans/context/jobcommit.py TLDR-P0817 Production-0817-picked-none --files plans/hq/lane_wakeup/Production/20261217-0817.md plans/hq/lane_wakeup/Production/20261217-0817.session.log plans/hq/asks.jsonl --author ravi
+08:20:27 step 10 EXIT 0 jobcommit

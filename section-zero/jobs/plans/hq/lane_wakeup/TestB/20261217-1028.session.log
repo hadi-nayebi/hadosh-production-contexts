@@ -1,0 +1,12 @@
+session_id: testb-1028-1797521304-29671
+10:28:33 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:28:35 step 1 EXIT 0 fetch done
+10:28:42 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1028 --side ravi --claim
+10:29:06 step 2 EXIT 4 claim output saved scratch/testb-1028-claim.txt
+10:29:20 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+10:29:20 step 3 EXIT 0 asks+lens saved
+10:29:40 DECIDE picked none exit4, A-324 repeat not reworded, lens truth clean
+10:29:40 step 4 RUN write TLDR 20261217-1028.md with asks warning line
+10:29:40 step 4 EXIT 0 TLDR written
+10:29:52 step 5 RUN python3 plans/context/jobcommit.py TLDR-B1028 TestB-1028-picked-none --files TLDR session-log asks.jsonl --author ravi
+10:29:53 step 5 EXIT 0 jobcommit output scratch/testb-1028-commit.txt

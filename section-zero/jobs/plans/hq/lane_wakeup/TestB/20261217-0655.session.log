@@ -1,0 +1,19 @@
+session_id: testb-worker-20261217-0655-37563-1797508582
+06:56:22 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; ls plans/hq/lane_wakeup/TestB/ | tail -20; cat plans/hq/lane_wakeup/TestB/20261217-0652.md
+06:56:22 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; previous 0652 picked none paired resp present
+06:56:30 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:56:32 step 2 EXIT 0 fetch exit masked 0 but shallow.lock/repack fatal from concurrent git process
+06:56:40 DECIDE fetch stderr shallow.lock/repack fatal, proceed to picker, carry as finding F5
+06:56:40 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0655 --side ravi --claim
+06:57:03 step 3 EXIT 4 NONE claimable; resp-debt debt=1 oldest 20261216-1552; mint-on-empty PDF-FRESH-CHECK-U13-ravi-R7 refused backlog freeze cap2 U11-ravi-R8 + U6-ravi-R12; all candidates SKIPPED side/named-lane/review guards; own blocked OPS-LANE-WAKEUP-ravi-R3 + PDF-FRESH-CHECK-U8-ravi-R9
+06:57:10 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+06:57:10 step 4 EXIT 0 seen
+06:57:10 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+06:57:10 step 5 EXIT 0 65 open asks all REPEATED incl A-324
+06:57:10 step 6 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+06:57:10 step 6 EXIT 0 communication
+06:58:05 DECIDE lane_wake exit 4 picked none, TLDR MINIMAL, repeat A-324 no new ask; lens communication resp-debt gap
+06:58:05 step 7 RUN python3 -c TLDR shape check 20261217-0655.md
+06:58:19 step 7 EXIT 0 TLDR shape check
+06:58:29 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0655 "TestB wakeup 0655 picked none exit4 mint freeze repeat A-324" --files plans/hq/lane_wakeup/TestB/20261217-0655.md plans/hq/lane_wakeup/TestB/20261217-0655.session.log plans/hq/asks.jsonl --author ravi
+06:58:30 step 8 EXIT 0 queued TLDR-B0655

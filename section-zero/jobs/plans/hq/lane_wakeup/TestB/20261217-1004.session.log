@@ -1,0 +1,14 @@
+session_id: worker-testb-20261217-1004-ba85ed21
+10:04:38 step 1 RUN read OPS-LANE-WAKEUP v15, previous 1000 TLDR/log, git fetch muse/sz-jobs
+10:04:38 step 1 EXIT 0 type v15 read; prev 1000 picked none exit4 backlog freeze A-324; fetch head 467107144 (gc shallow.lock warning)
+10:04:47 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1004 --side ravi --claim
+10:05:19 step 2 EXIT 4 picker output in scratch/testb-1004-picker.txt
+10:05:35 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; open; lens --next
+10:05:35 step 3 EXIT 0 asks captured scratch/testb-1004-asks.txt
+10:05:52 DECIDE picked none exit4 repeat of 1000: no new ask, repeat A-324 MINT + A-340; lens communication = resp-debt + duplicate SKIPPED
+10:05:52 step 4 RUN python3 ~/workspace/scratch/build-tldr-testb-1004.py
+10:05:52 step 4 EXIT 0 TLDR built
+10:06:05 step 5 RUN deliverable-1 shape check on 20261217-1004.md (picked-none coherence)
+10:06:05 step 5 EXIT 0 deliverable-1 shape check
+10:06:13 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1004 "TestB wakeup 1004 picked none exit4 backlog freeze repeat A-324" --files plans/hq/lane_wakeup/TestB/20261217-1004.md plans/hq/lane_wakeup/TestB/20261217-1004.session.log plans/hq/asks.jsonl --author ravi
+10:06:14 step 6 EXIT 0 jobcommit TLDR-B1004

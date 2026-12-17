@@ -1,0 +1,18 @@
+session_id: testb-worker-202612170854-591f0445
+08:54:49 step 1 RUN read OPS-LANE-WAKEUP v15 + ls lane dir + previous 0851 TLDR/log
+08:54:49 step 1 EXIT 0 stamp 20261217-0854 free, previous 0851 TLDR present with resp
+08:54:49 step 2 RUN git fetch repo muse/sz-jobs
+08:54:52 step 2 EXIT 0 fetch exit 0 FETCH_HEAD 5cd3e3a77, fatal shallow.lock/repack in stderr
+08:55:16 step 3 RUN asks seen/open/lens --job sz-testb-lane-tldr
+08:55:16 step 3 EXIT 0 asks 66 open, lens production
+08:55:16 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0854 --side ravi --claim
+08:56:15 step 4 EXIT 4 see scratch/testb-0854-lane_wake.txt
+08:56:15 step 5 RUN python3 parse asks-open compact warning line
+08:56:15 step 5 EXIT 0 warning line parsed 66 open
+08:56:15 step 6 RUN write TLDR plans/hq/lane_wakeup/TestB/20261217-0854.md
+08:56:15 DECIDE picked none exit4: repeat A-324 MINT ask, no new ask (never reword repeated); lens production = empty queue is production fault, repeat
+08:56:25 step 6 EXIT 0 TLDR written
+08:56:25 step 7 RUN OPS-LANE-WAKEUP v15 deliverable check1 on TLDR
+08:56:35 step 7 EXIT 0 deliverable check1
+08:56:35 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0854 "TestB wakeup 0854 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261217-0854.md plans/hq/lane_wakeup/TestB/20261217-0854.session.log plans/hq/asks.jsonl --author ravi
+08:56:40 step 8 EXIT 0 jobcommit TLDR-B0854 queued (session log final line appended after queue; counts RUN 8 DECIDE 1)

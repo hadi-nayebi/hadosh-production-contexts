@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261217-0720-510149
+07:22:29 step 1 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md
+07:22:29 step 1 EXIT 0 type read
+07:22:38 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+07:22:41 step 2 EXIT 0 fetch output in scratch
+07:22:41 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0720 --side ravi --claim
+07:23:15 step 3 EXIT 5 critique job offered, no claimable build work
+07:23:34 step 4 DECIDE lane_wake exit 5 with CRITIQUE job PDF-LEGIBILITY-U14-ravi-R13 pass 1; do critique, no claim
+07:23:34 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U14-ravi-R13
+07:23:35 step 4 EXIT 0 audit done
+07:23:35 step 5 RUN read instance front matter PDF-LEGIBILITY-U14-ravi-R13
+07:23:35 step 5 EXIT 0 instance read
+07:23:53 step 6 RUN python3 plans/core/jobs/jobs.py critique PDF-LEGIBILITY-U14-ravi-R13 --pass 1 --by Context --side ravi --verdict flagged --note ...
+07:23:54 step 6 EXIT 0 critique flagged recorded
+07:24:05 step 7 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+07:24:05 step 7 EXIT 0 asks+lens read
+07:24:14 step 8 RUN asks.py add MINT paired noema copy PDF-LEGIBILITY-U14-noema-R13
+07:24:14 step 8 EXIT 0 ask added
+07:25:01 step 9 RUN write TLDR 20261217-0720.md
+07:25:01 step 9 EXIT 0 TLDR written
+07:25:01 step 10 RUN python3 plans/context/jobcommit.py TLDR-0720 ... --files TLDR session-log asks.jsonl instance
+07:25:03 step 10 EXIT 0 jobcommit queued TLDR-0720

@@ -1,0 +1,12 @@
+session_id: testb-0838-8e94741e
+08:38:54 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:38:56 step 1 EXIT 0 fetch done
+08:39:08 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr && python3 plans/hq/asks.py open --job sz-testb-lane-tldr && python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+08:39:09 step 2 EXIT 0/0/0 asks seen/open/lens captured
+08:39:16 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0838 --side ravi --claim
+08:40:17 step 3 EXIT 4 lane_wake captured
+08:40:51 step 4 RUN write TLDR plans/hq/lane_wakeup/TestB/20261217-0838.md from lane_wake exit4 + asks open
+08:40:51 step 4 EXIT 0 TLDR written
+08:40:51 DECIDE picked none exit4, no job to run, TLDR MINIMAL with repeat A-324 ask
+08:41:08 step 5 RUN python3 plans/context/jobcommit.py TLDR-B0838 "TestB wakeup 0838 picked none" --files plans/hq/lane_wakeup/TestB/20261217-0838.md plans/hq/lane_wakeup/TestB/20261217-0838.session.log plans/hq/asks.jsonl --author ravi
+08:41:11 step 5 EXIT 0 jobcommit done

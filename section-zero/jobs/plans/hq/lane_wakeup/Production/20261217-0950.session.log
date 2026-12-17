@@ -1,0 +1,17 @@
+session_id: prod-20261217-0950-worker
+09:50:45 step 1 RUN cd ~/workspace/section-zero/polish && date; mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch; ls plans/job_types/ops/OPS-LANE-WAKEUP.md
+09:50:45 step 1 EXIT 0 type present, stamp 20261217-0950
+09:51:06 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15); ls lane_wakeup/Production; head prev 20261217-0947.md + resp + session.log
+09:51:06 step 2 EXIT 0 prev picked none exit 4 caught up, resp exit: none
+09:50:52 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD
+09:50:54 step 3 EXIT 0 FETCH_HEAD a0080e047; gc.log/shallow.lock repack fatal on stderr (F3, A-122)
+09:51:20 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next; python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod0950-open.txt
+09:51:20 step 4 EXIT 0 seen ok, 49 open repeated asks, lens production
+09:51:26 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0950 --side ravi --run-kind production --claim
+09:52:15 step 5 EXIT 4 NONE claimable, 4 distinct noema-side skips, blocked own PDF-FRESH-CHECK-U6-noema-R12, unlocked 0
+09:52:23 step 6 RUN head -60 plans/plan/PIPELINE.md; grep exit/lesson/diagnosis 20261217-0947-resp.md
+09:52:23 step 6 EXIT 0 PIPELINE 14:17:59Z claimable 4 noema/test ravi 0; prev resp exit: none only (F4, A-298)
+09:52:23 step 7 RUN head -3 plans/plan/GRADUATED_COVERAGE.md (lens production)
+09:52:23 step 7 EXIT 0 generated 2026-12-16T22:35/22:36Z duplicate headers, repeat A-86
+09:52:30 DECIDE picked none caught up, graduation bottleneck, no new ask (all findings repeats A-305/A-208/A-122/A-298/A-86), lens production repeat A-305/A-86
+09:52:30 step 8 RUN write 20261217-0950.md + 20261217-0950.session.log; jobcommit TLDR-P0950

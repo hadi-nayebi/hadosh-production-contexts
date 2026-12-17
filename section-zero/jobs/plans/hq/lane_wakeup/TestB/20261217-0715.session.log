@@ -1,0 +1,15 @@
+session_id: 544e73af-9255-42c7-a5ae-0614997ff0d8
+07:15:37 step 1 RUN cd ~/workspace/section-zero/polish && date && mkdir -p plans/hq/lane_wakeup/TestB ~/workspace/scratch && ls plans/job_types/ops/OPS-LANE-WAKEUP.md && git fetch repo muse/sz-jobs
+07:15:39 step 1 EXIT 0 stamp 20261217-0715, fetch_exit 0 with gc/shallow.lock warning
+07:15:45 step 2 RUN python3 -c uuid4
+07:15:45 step 2 EXIT 0 session id minted
+07:16:00 step 3 RUN cat 0713 TLDR; asks seen/open/lens sz-testb-lane-tldr
+07:16:10 step 3 EXIT 0 65 open repeated asks, lens allocation, prev 0713 picked none no resp
+07:16:20 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0715 --side ravi --claim
+07:16:38 step 4 EXIT 4 NONE claimable; mint-on-empty U13-ravi-R7 backlog freeze cap2; resp-debt debt=1 oldest 20261216-1552; all candidates SKIPPED
+07:16:47 DECIDE picked none repeat A-324, no new ask reworded; write TLDR MINIMAL
+07:17:00 step 5 RUN write plans/hq/lane_wakeup/TestB/20261217-0715.md
+07:17:05 step 5 EXIT 0 TLDR written checks 1/1
+07:17:10 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0715 "TestB wakeup 0715 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261217-0715.md plans/hq/lane_wakeup/TestB/20261217-0715.session.log plans/hq/asks.jsonl --author ravi
+07:17:37 step 6 EXIT 0 QUEUED TLDR-B0715 depth 313
+07:17:45 step 7 RUN sed session RUN count to match log; requeue jobcommit TLDR-B0715 same files

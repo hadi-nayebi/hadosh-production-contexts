@@ -1,0 +1,12 @@
+session_id: prod-worker-20261217-0719-a1
+07:19:37 step 1 RUN git fetch repo muse/sz-jobs
+07:19:38 step 1 EXIT 0 fetch done
+07:19:54 step 2 RUN asks seen/open/lens sz-prod-lane-tldr
+07:19:54 step 2 EXIT 0 asks read
+07:20:01 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0719 --side ravi --run-kind production --claim
+07:20:22 step 3 EXIT 4 lane_wake claim
+07:20:28 step 4 RUN grep PIPELINE production/stars/claimable
+07:20:28 step 4 EXIT 0 pipeline read
+07:20:40 DECIDE picked none exit4 caught up, no new ask repeats only
+07:21:07 step 5 RUN python3 plans/context/jobcommit.py TLDR-P0719 picked-none --files TLDR log asks --author ravi
+07:21:09 step 5 EXIT 0 jobcommit TLDR-P0719

@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261217-0911-a1
+09:11:42 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v15; ls previous wake
+09:12:00 step 1 EXIT 0 fetch exit0 shallow.lock fatal, FETCH_HEAD 15d38a7d01ee; 0906 resp exists
+09:12:00 step 2 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+09:12:18 step 2 EXIT 0 asks captured 51 open, lens allocation
+09:12:18 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0911 --side ravi --claim
+09:13:51 step 3 EXIT 4 lane_wake exit4 none claimable, 55 mint-on-empty, 7 SKIPPED
+09:13:51 DECIDE picked none exit4: TLDR MINIMAL none/none, findings repeat existing asks A-99/A-209/A-166/A-301/A-330/A-342, no new ask
+09:13:51 step 4 RUN python3 assemble TLDR 20261217-0911.md
+09:13:51 step 4 EXIT 0 TLDR written 51 open asks
+09:14:23 step 5 RUN critique bound lines + jobcommit TLDR-0911
+09:14:46 step 5 EXIT 0 jobcommit queued TLDR-0911 depth 528

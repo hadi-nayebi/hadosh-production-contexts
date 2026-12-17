@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261217-0959-c46485f1
+09:59:24 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+09:59:25 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause
+09:59:25 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0959 --side ravi --claim
+10:00:05 step 2 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1']
+10:00:05 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+10:00:05 step 3 EXIT 0 seen
+10:00:05 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+10:00:05 step 4 EXIT 0 🔴 REPEATED A-47 MINT · Mint a ravi-side Context-lane instance so Context lane stops idling; all 5 candidates are noema-side · evidence: lane_wake exit 4 at 1918, SKIPPED ASSET-ADOPT-U7T-noema-R6, PDF-
+10:00:05 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+10:00:05 step 5 EXIT 0 production
+10:00:37 DECIDE picked none exit4, no instance to run; TLDR MINIMAL with repeat asks, no new ask minted
+10:00:37 step 6 RUN write TLDR plans/hq/lane_wakeup/Context/20261217-0959.md
+10:00:37 step 6 EXIT 0 TLDR written
+10:00:37 step 7 RUN python3 plans/context/jobcommit.py TLDR-0959 Context wakeup picked none --files plans/hq/lane_wakeup/Context/20261217-0959.md plans/hq/lane_wakeup/Context/20261217-0959.session.log plans/hq/asks.jsonl --author ravi
+10:00:39 step 7 EXIT 0 2026-12-17 10:00:39 QUEUED TLDR-0959 report/done: Context wakeup picked none (4 files, depth 608)

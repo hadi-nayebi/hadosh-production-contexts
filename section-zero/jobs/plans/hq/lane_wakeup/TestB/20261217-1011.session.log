@@ -1,0 +1,20 @@
+session_id: testb-1011-1797520282-18448
+10:11:31 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:11:33 step 1 EXIT 0 fetch done
+10:11:41 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+10:11:41 step 2 EXIT 0 type read
+10:11:50 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1011 --side ravi --claim
+10:12:34 step 3 EXIT 4 claim output in scratch
+10:12:39 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+10:12:39 step 4 EXIT 0 asks seen --job sz-testb-lane-tldr
+10:12:39 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+10:12:39 step 4 EXIT 0 asks open --job sz-testb-lane-tldr
+10:12:39 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+10:12:40 step 4 EXIT 0 asks lens --job sz-testb-lane-tldr --next
+10:12:55 DECIDE picked none exit4: TLDR MINIMAL, repeat A-324/A-340 not reworded, no new ask
+10:13:20 step 5 RUN python3 write TLDR 20261217-1011.md with asks-open warning line
+10:13:20 step 5 EXIT 0 TLDR written
+10:13:48 step 6 RUN git status --porcelain asks.jsonl + TLDR files; ls asks.jsonl
+10:13:48 step 6 EXIT 0 asks.jsonl changed by seen, include in jobcommit
+10:13:59 step 7 RUN python3 plans/context/jobcommit.py TLDR-B1011 "TestB 1011 picked none" --files plans/hq/lane_wakeup/TestB/20261217-1011.md plans/hq/lane_wakeup/TestB/20261217-1011.session.log plans/hq/asks.jsonl --author ravi
+10:14:00 step 7 EXIT 0 jobcommit done

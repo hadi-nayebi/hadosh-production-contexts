@@ -1,0 +1,22 @@
+session_id: worker-20261217-072903-est
+07:29:03 DECIDE stamp 0729 from run time; worker session id unique to this run
+07:29:10 step 1 RUN read plans/AGENTS.md and plans/job_types/ops/OPS-LANE-WAKEUP.md
+07:29:20 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; plans AGENTS read
+07:29:20 step 2 RUN read plans/job_types/AGENTS.md
+07:29:30 step 2 EXIT 0 job_types AGENTS read
+07:29:30 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls -t ~/workspace/section-zero/polish/plans/hq/lane_wakeup/Context/ | head -20
+07:30:08 step 3 EXIT 0 fetch ok head ab0a6985; previous pair 0726 present
+07:30:08 step 4 RUN read plans/hq/lane_wakeup/Context/20261217-0726.md and -resp.md
+07:30:20 step 4 EXIT 0 previous 0726 picked none, resp present accept/pass
+07:30:20 step 5 RUN cd ~/workspace/section-zero/polish && python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0729 --side ravi --claim
+07:31:00 step 5 EXIT 4 NONE claimable; 7 SKIPPED lines (noema side / named lane); resp-debt debt=6; blocked own PDF-PANEL-IMAGE-U7S2P4-ravi-REG1; mint-on-empty 53 entries
+07:31:00 DECIDE picked none MINIMAL; no instance to run, seal none
+07:31:00 step 6 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+07:31:10 step 6 EXIT 0 seen ok; open 49 asks; lens growth
+07:31:10 step 7 RUN tail asks-open; grep lifecycle/claimed_by blocked own instance; grep dedupe in asks.py
+07:31:59 step 7 EXIT 0 blocked own BLOCKED Context-0227 verified; asks dedupe same job+what; A-331 age 1
+07:32:00 step 8 RUN asks.py add exact A-301 what (dedupe); ls plans/core/jobs | grep check
+07:32:10 step 8 EXIT 0 A-301 existing open ask not re-added
+07:32:10 step 9 RUN write TLDR 20261217-0729.md (assemble header + open asks + lens + asks) and run bound-line check
+07:32:40 step 9 EXIT 0 TLDR written 70 lines, 48 repeated asks re-printed, bound-line check exit 0
+07:32:40 step 10 RUN python3 plans/context/jobcommit.py TLDR-0729 "Context wakeup 0729 picked none exit4" --files plans/hq/lane_wakeup/Context/20261217-0729.md plans/hq/lane_wakeup/Context/20261217-0729.session.log (+plans/hq/asks.jsonl if changed) --author ravi

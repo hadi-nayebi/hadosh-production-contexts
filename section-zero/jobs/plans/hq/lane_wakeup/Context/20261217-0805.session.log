@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261217-0805-1797512790
+08:06:43 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+08:06:43 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read
+08:06:43 step 2 RUN ls -t plans/hq/lane_wakeup/Context | head -30; cat 20261217-0800.md and session log; head 20261217-0800-resp.md
+08:06:43 step 2 EXIT 0 previous 0800 picked none, resp present
+08:06:43 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=12 FETCH_HEAD
+08:06:45 step 3 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home/hatch/workspace/section-zero/repo/.git/shallow.lock': File exists.  Another git process seems to be
+08:06:56 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+08:06:56 step 4 EXIT 0 asks seen/open/lens captured 53 lines
+08:07:06 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0805 --side ravi --claim
+08:07:38 step 5 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1']
+08:07:50 step 6 RUN grep -c MINT-ON-EMPTY and breakdowns; grep lifecycle/claimed_by blocked own
+08:07:50 step 6 EXIT 0 counts above; blocked own verified
+08:07:50 DECIDE picked none MINIMAL, repeat asks not reworded as new
+08:08:21 step 7 RUN write TLDR + append open asks/lens/asks
+08:08:21 step 7 EXIT 0 TLDR written
+08:08:35 step 8 RUN python3 deliverable-check1 extracted from OPS-LANE-WAKEUP v15 with report_file substituted
+08:08:36 step 8 EXIT 0 check1-shape
+08:08:52 step 9 RUN python3 plans/context/jobcommit.py TLDR-0805 "Context wakeup 0805 picked none" --files plans/hq/lane_wakeup/Context/20261217-0805.md plans/hq/lane_wakeup/Context/20261217-0805.session.log plans/hq/asks.jsonl --author ravi
+08:08:55 step 9 EXIT 0 jobcommit TLDR-0805

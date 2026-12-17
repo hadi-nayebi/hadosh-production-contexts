@@ -1,0 +1,24 @@
+session_id: testb-0937-61a1cda3
+09:37:03 step 1 RUN date + read OPS-LANE-WAKEUP@v15 + previous TLDR 0932
+09:37:03 step 1 EXIT 0 type v15 and previous pair read
+09:37:14 step 2 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+09:37:15 step 2 EXIT 0 warning: The last gc run reported the following. Please correct the root cause
+09:37:15 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+09:37:15 step 3 EXIT 0 seen
+09:37:15 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+09:37:16 step 4 EXIT 0 🔴 REPEATED A-36 LANE · Reconcile local claim ledger with instance files: PDF-FRESH-CHECK-U9-ravi-R3 and U12-ravi-R4 are CLAIMABLE unclaimed in file but pick
+09:37:16 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+09:37:16 step 5 EXIT 0 production
+09:37:25 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0937 --side ravi --claim
+09:38:03 step 6 EXIT 5   report: picked: CRITIQUE PDF-LEGIBILITY-U14-noema-R13 pass 1 — <verdict>
+09:38:13 step 7 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U14-noema-R13
+09:38:14 step 7 EXIT 0 PDF-LEGIBILITY-U14-noema-R13                  PENDING    p0 clean
+09:38:50 step 8 RUN read instance pair + verify pdf sha + depends DONE
+09:38:50 step 8 EXIT 0 same input_sha 8ccba829 both, v16=type_version16, objective R13 matches, pdf sha bf53f85a matches pin, ASSEMBLE REG5 DONE
+09:38:50 step 9 RUN python3 plans/core/jobs/jobs.py critique PDF-LEGIBILITY-U14-noema-R13 --pass 1 --by TestB --side ravi --verdict clean --note "..."
+09:38:54 step 9 EXIT 0 ENG-COMMIT QUEUED ENG-critique-09385186 1 file(s) 2026-12-17 09:38:53 QUEUED ENG-critique-09385186 catalog/done (rowless): engine critique: PDF-LEGIBILITY-U14-n
+09:39:34 DECIDE critique clean: audit p0 clean, pair same input, pins match; mint-on-empty FETCH_HEAD unreadable is repeat A-224, no new ask
+09:39:34 step 10 RUN write TLDR 20261217-0937.md
+09:39:34 step 10 EXIT 0 TLDR written
+09:39:44 step 11 RUN python3 plans/context/jobcommit.py TLDR-B0937 --files TLDR session.log plans/hq/asks.jsonl --author ravi
+09:39:54 step 11 EXIT 0 2026-12-17 09:39:54 QUEUED TLDR-B0937 report/done: TestB wakeup 0937 critique PDF-LEGIBILITY-U14-noema-R13 pass1 clean (4 files, depth 566)

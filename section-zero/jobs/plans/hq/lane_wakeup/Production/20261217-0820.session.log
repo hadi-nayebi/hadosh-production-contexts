@@ -1,0 +1,20 @@
+session_id: prod-0820-1797513695-worker
+08:21:35 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+08:21:36 step 1 EXIT 0 fatal: failed to run repack
+08:21:36 step 2 RUN ls -t plans/hq/lane_wakeup/Production/ | head -6; echo ---; head -20 plans/hq/lane_wakeup/Production/20261217-0817.md; ls plans/hq/lane_wakeup/Production/20261217-0817-resp.md 2>&1; git -C ~/workspace/section-zero/repo rev-parse FETCH_HEAD
+08:21:36 step 2 EXIT 0 7141e62c9cad16e05c0f2f96b59c28171fadcbd4
+08:21:36 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+08:21:36 step 3 EXIT 0 seen
+08:21:36 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+08:21:36 step 4 EXIT 0 🔴 REPEATED A-321 WORKER · picker must check fresh-git lifecycle before naming/claiming other-side top, so an already-SUBMITTED round is not offered as unclaimed
+08:21:36 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+08:21:36 step 5 EXIT 0 allocation
+08:21:36 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0820 --side ravi --run-kind production --claim
+08:22:09 step 6 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+08:22:21 step 7 RUN ls resp + PIPELINE head + FETCH_HEAD + asks ids
+08:22:21 step 7 EXIT 0 gathered
+08:23:11 step 8 RUN write TLDR 20261217-0820.md + append asks
+08:23:11 DECIDE picked none exit4 caught up, no new ask, repeats via open asks
+08:23:11 step 8 EXIT 0 TLDR written
+08:23:19 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0820 Production-0820-picked-none --files plans/hq/lane_wakeup/Production/20261217-0820.md plans/hq/lane_wakeup/Production/20261217-0820.session.log plans/hq/asks.jsonl --author ravi
+08:23:20 step 9 EXIT 0 jobcommit

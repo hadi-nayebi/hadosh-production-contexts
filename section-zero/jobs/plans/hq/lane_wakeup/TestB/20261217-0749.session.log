@@ -1,0 +1,44 @@
+session_id: TestB-worker-20261217-074955-f06ee267
+07:50:02 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:50:03 step 1 EXIT 0 fresh git fetch ok
+07:50:12 step 2 RUN cd ~/workspace/section-zero/repo && git rev-parse --short FETCH_HEAD && git log -1 --oneline FETCH_HEAD && ls -l .git/shallow.lock 2>/dev/null || true
+07:50:12 step 2 EXIT 0 FETCH_HEAD inspected
+07:50:17 step 3 RUN sed -n "1,260p" plans/job_types/ops/OPS-LANE-WAKEUP.md
+07:50:17 step 3 EXIT 0 OPS-LANE-WAKEUP read
+07:50:23 step 4 RUN ls -1 plans/hq/lane_wakeup/TestB | tail -30
+07:50:23 step 4 EXIT 0 previous lane files listed
+07:50:29 step 5 RUN cat plans/hq/lane_wakeup/TestB/20261217-0746.md && cat plans/hq/lane_wakeup/TestB/20261217-0746-resp.md
+07:50:29 step 5 EXIT 0 previous pair read
+07:50:38 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0749 --side ravi --claim
+07:51:12 step 6 EXIT 4 lane_wake claim completed; output saved scratch/testb-0749-lane-wake.out
+07:51:31 step 7 RUN tail -5 plans/hq/lane_wakeup/TestB/20261217-0749.session.log && wc -c ~/workspace/scratch/testb-0749-lane-wake.err && cat ~/workspace/scratch/testb-0749-lane-wake.err
+07:51:31 step 7 EXIT 0 lane_wake exit 4 confirmed from log; stderr empty
+07:51:31 step 8 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-testb-lane-tldr
+07:51:31 step 8 EXIT 0 asks seen completed
+07:51:40 step 9 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py open --job sz-testb-lane-tldr
+07:51:40 step 9 EXIT 0 asks open completed
+07:51:46 step 10 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+07:51:46 step 10 EXIT 0 asks lens completed
+07:51:54 step 11 RUN git status --short -- plans/hq/lane_wakeup/TestB/20261217-0749.session.log plans/hq/asks.jsonl plans/job_types/_plan_jobs/mint_queue.json plans/job_instances
+07:51:54 step 11 EXIT 128 relevant git status inspected
+07:52:04 step 12 RUN sha256sum plans/hq/asks.jsonl; cd ~/workspace/section-zero/repo && git show FETCH_HEAD:plans/hq/asks.jsonl | sha256sum
+07:52:04 step 12 EXIT 0 asks ledger compared with FETCH_HEAD
+07:52:12 step 13 RUN cd ~/workspace/section-zero/repo && git ls-tree -r --name-only FETCH_HEAD | grep -E "(^|/)asks.jsonl$|lane_wakeup/TestB/20261217-0746.md$"
+07:52:13 step 13 EXIT 0 repo paths for asks and previous TLDR inspected
+07:52:21 step 14 RUN sha256sum plans/hq/asks.jsonl; cd ~/workspace/section-zero/repo && git show FETCH_HEAD:section-zero/jobs/plans/hq/asks.jsonl | sha256sum; git ls-tree -r --name-only FETCH_HEAD | grep "20261217-074[0-9].md$" | tail -20
+07:52:21 step 14 EXIT 0 asks hash and landed TestB reports compared
+07:52:29 step 15 RUN cat plans/hq/lane_wakeup/TestB/20261217-0746.session.log
+07:52:29 step 15 EXIT 0 previous session log read for count convention
+07:52:41 step 16 RUN grep -R "def .*tldr\|lane.*check\|OPS-LANE-WAKEUP" -n plans/core/jobs/ops_checks.py plans/core/jobs/lane_pair_check.py 2>/dev/null | head -80
+07:52:41 step 16 EXIT 0 checker entry points inspected
+07:52:59 step 17 RUN date +%H:%M:%S
+07:52:59 step 17 EXIT 0 current time read for stamps
+07:53:23 DECIDE picked none per lane_wake exit 4, no hand choice; repeat A-324, no new ask; shallow.lock was transient and FETCH_HEAD readable, no lock removal attempted
+07:53:23 step 18 RUN python3 - (write TestB 0749 TLDR from asks-open output)
+07:53:23 step 18 EXIT 0 TLDR written
+07:53:31 step 19 RUN python3 - (extract OPS-LANE-WAKEUP v15 deliverable 1 check, substitute report_file/lane, run it)
+07:53:31 step 19 EXIT 1 OPS-LANE-WAKEUP deliverable 1 check completed
+07:53:41 step 20 RUN python3 - (extract OPS-LANE-WAKEUP v15 deliverable 1 by exact --- lines, substitute, run)
+07:53:41 step 20 EXIT 0 OPS-LANE-WAKEUP deliverable 1 check completed
+07:53:57 step 21 RUN sed -i "s/session: RUN 20/session: RUN 21/" plans/hq/lane_wakeup/TestB/20261217-0749.md && python3 plans/context/jobcommit.py TLDR-B0749 "TestB-0749-picked-none" --files plans/hq/lane_wakeup/TestB/20261217-0749.md plans/hq/lane_wakeup/TestB/20261217-0749.session.log plans/hq/asks.jsonl --author ravi
+07:53:58 step 21 EXIT 0 jobcommit TLDR-B0749 completed

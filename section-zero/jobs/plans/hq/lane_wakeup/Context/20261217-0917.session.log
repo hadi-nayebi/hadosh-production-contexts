@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261217-0917-a1
+09:17:59 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+09:18:03 step 1 EXIT 0 fetch 
+09:18:22 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0917 --side ravi --claim
+09:19:09 step 2 EXIT 4 lane_wake
+09:19:30 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+09:19:30 step 3 EXIT 0 asks seen/open/lens
+09:20:41 DECIDE picked none exit 4, repeat asks A-301/A-99/A-209/A-166/A-342, no new ask
+09:20:41 step 4 RUN python3 plans/context/jobcommit.py TLDR-0917 "Context 0917 picked none" --files plans/hq/lane_wakeup/Context/20261217-0917.md plans/hq/lane_wakeup/Context/20261217-0917.session.log plans/hq/asks.jsonl --author ravi
+09:20:45 step 4 EXIT 0 jobcommit

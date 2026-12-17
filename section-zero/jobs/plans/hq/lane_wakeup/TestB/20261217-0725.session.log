@@ -1,0 +1,12 @@
+session_id: sz-testb-0725-worker-7f2b
+07:27:02 step 1 RUN ls TestB lane + read OPS-LANE-WAKEUP type + cat 0724 wake/log
+07:27:02 step 1 EXIT 0 type v15 read; prior wake picked none exit4
+07:27:11 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:27:13 step 2 EXIT 0 git fetch done
+07:27:13 step 3 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+07:27:13 step 3 EXIT 0 asks captured to scratch/testb-0725-asks.txt
+07:27:24 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0725 --side ravi --claim
+07:27:50 step 4 EXIT 4 lane_wake done, output scratch/testb-0725-lane.txt
+07:28:18 DECIDE picked none exit4, no job to run, write MINIMAL TLDR repeat A-324 no new ask
+07:28:18 step 5 RUN write TLDR 20261217-0725.md + jobcommit TLDR-B0725
+07:28:34 step 5 EXIT 0 TLDR written, jobcommit TLDR-B0725 queued next

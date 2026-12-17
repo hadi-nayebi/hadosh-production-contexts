@@ -1,0 +1,16 @@
+session_id: prod-worker-20261217-0729-150794f0
+07:30:36 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+07:30:38 step 1 EXIT 0 ab0a69851a8c
+07:30:38 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+07:30:38 step 2 EXIT 0 seen
+07:30:38 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+07:30:38 step 3 EXIT 0 🔴 REPEATED A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Producti
+07:30:38 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+07:30:38 step 4 EXIT 0 growth
+07:30:43 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0729 --side ravi --run-kind production --claim
+07:31:15 step 5 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-FRESH-CHECK-U6-noema-R12']
+07:31:28 step 6 RUN grep PIPELINE claimable/stars/review-overdue
+07:31:28 step 6 EXIT 0 PIPELINE gen 2026-12-17T12:24:01Z claimable 4 noema/test ravi/test 0 stars 37/505
+07:31:28 DECIDE picked none exit4 caught up, no new ask (repeats A-305/A-208/A-122/A-298), graduation bottleneck
+07:31:56 step 7 RUN python3 plans/context/jobcommit.py TLDR-P0729 Production wakeup picked none caught up --files plans/hq/lane_wakeup/Production/20261217-0729.md plans/hq/lane_wakeup/Production/20261217-0729.session.log plans/hq/asks.jsonl --author ravi
+07:31:56 step 7 EXIT 0 jobcommit TLDR-P0729

@@ -1,0 +1,18 @@
+session_id: 1adfdb5a-0a08-4075-ad26-05c543d403f2
+07:54:41 step 0 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py
+07:54:41 step 0 EXIT 0 both files present, stamp 20261217-0754 EST
+07:55:15 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; ls -t plans/hq/lane_wakeup/TestB/ | head -20
+07:55:17 step 1 EXIT 0 fetch done, lane dir listed
+07:55:32 step 2 RUN cat plans/hq/lane_wakeup/TestB/20261217-0749.md; python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+07:55:33 step 2 EXIT 0 prev report + asks seen/open/lens read
+07:55:42 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0754 --side ravi --claim
+07:56:05 step 3 EXIT 4 lane_wake output saved scratch/testb-0754-lane_wake.txt
+07:56:18 step 4 RUN git status --porcelain -- plans/hq/asks.jsonl plans/hq/lane_wakeup/TestB/20261217-0754.session.log; date +%H:%M:%S
+07:56:18 step 4 EXIT 128 polish tree is not a git repo, status unavailable; asks ledger included in jobcommit
+07:56:46 DECIDE picked none exit4; repeat A-324 not reworded, no new ask added
+07:56:46 step 5 RUN write plans/hq/lane_wakeup/TestB/20261217-0754.md
+07:57:29 step 5 EXIT 0 TLDR written
+07:57:29 step 6 RUN python3 bound-line check on 20261217-0754.md
+07:57:29 step 6 EXIT 0 bound-line check
+07:57:47 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0754 "TestB wakeup 0754 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261217-0754.md plans/hq/lane_wakeup/TestB/20261217-0754.session.log plans/hq/asks.jsonl --author ravi
+07:57:47 step 7 EXIT 0 jobcommit TLDR-B0754

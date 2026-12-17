@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261217-0752-1797511948
+07:52:28 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git rev-parse FETCH_HEAD 2>/dev/null | cut -c1-12
+07:52:29 step 1 EXIT 0 fetch_exit:0
+07:52:29 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0752 --side ravi --claim
+07:52:52 step 2 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1']
+07:53:16 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+07:53:16 step 3 EXIT 0 seen
+07:53:16 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+07:53:16 step 4 EXIT 0 🔴 REPEATED A-47 MINT · Mint a ravi-side Context-lane instance so Context lane stops idling; all 5 candidates are noema-side · evidence: lane_wake exit 4 at 1918, SKIPPED ASSET-ADOPT-U7T-noema-R6, PDF-
+07:53:16 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+07:53:16 step 5 EXIT 0 allocation
+07:53:16 step 6 RUN grep -E '^(lifecycle|claimed_by):' plans/job_instances/PDF-PANEL-IMAGE-U7S2P4-ravi-REG1.md
+07:53:16 step 6 EXIT 0 lifecycle: BLOCKED
+07:53:39 DECIDE picked none exit4, TLDR MINIMAL, reuse open asks A-301/A-331/A-99/A-209/A-166 no duplicates
+07:53:39 step 7 RUN write TLDR plans/hq/lane_wakeup/Context/20261217-0752.md
+07:53:39 step 7 EXIT 0 TLDR written 26900 chars, 49 open asks
+07:53:39 step 8 RUN grep bound lines TLDR
+07:53:39 step 8 EXIT 0 bound lines each once {'picked:': 1, 'stamps:': 1, 'checks:': 1, 'commit:': 1, 'findings:': 1, 'session:': 1, 'history_read:': 1, 'actions:': 1, 'worker_session:': 1}
+07:53:49 step 9 RUN python3 plans/context/jobcommit.py TLDR-0752 "Context wakeup picked none" --files plans/hq/lane_wakeup/Context/20261217-0752.md plans/hq/lane_wakeup/Context/20261217-0752.session.log plans/hq/asks.jsonl --author ravi
+07:53:49 step 9 EXIT 0 2026-12-17 07:53:49 QUEUED TLDR-0752 catalog/done (rowless): Context wakeup picked none (3 files, depth 392)

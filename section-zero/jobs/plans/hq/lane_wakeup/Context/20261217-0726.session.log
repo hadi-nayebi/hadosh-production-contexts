@@ -1,0 +1,17 @@
+session_id: ctx-worker-20261217-0726-08d752
+07:25:43 step 1 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) + previous wake 20261217-0720 + resp
+07:25:57 step 1 EXIT 0 type read; 0720 resp present
+07:26:00 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+07:26:14 step 2 EXIT 0 FETCH_HEAD 0a7bf15e9b38 shallow.lock fatal repeat A-166
+07:26:14 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0726 --side ravi --claim
+07:27:09 step 3 EXIT 4 NONE claimable, 8 SKIPPED lines, review-instead PDF-PANEL-IMAGE-U7S4P9-noema-REG3, mint-on-empty 54, resp-debt debt=6
+07:27:09 step 4 DECIDE picked none exit 4; verify blocked own + review candidate lifecycle; no hand pick
+07:27:09 step 4 RUN grep lifecycle blocked/review instances
+07:27:09 step 4 EXIT 0 blocked own BLOCKED Context-0227; review candidate IN_REVIEW TestB-0617
+07:27:09 step 5 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+07:27:43 step 5 EXIT 0 asks seen/open/lens exit 0; 48 open, lens production
+07:27:43 step 6 RUN asks.py add LANE picker review-instead contradicts SKIPPED claim-deadline
+07:28:07 step 6 EXIT 0 ask A-331 added
+07:28:07 step 7 RUN write TLDR 20261217-0726.md
+07:28:07 step 7 EXIT 0 TLDR written
+07:28:20 step 8 RUN python3 plans/context/jobcommit.py TLDR-0726 wakeup --files TLDR session-log asks.jsonl --author ravi

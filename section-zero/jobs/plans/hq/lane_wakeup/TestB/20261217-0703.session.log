@@ -1,0 +1,19 @@
+session_id: testb-worker-20261217-0703-45289-1797508992
+07:03:24 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md; cat plans/hq/lane_wakeup/TestB/20261217-0658.md
+07:03:24 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read; previous 0658 picked none paired resp present
+07:03:24 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:03:26 step 2 EXIT 0 fetch warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+07:03:33 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0703 --side ravi --claim
+07:04:25 step 3 EXIT 4 NONE claimable; resp-debt debt=1 oldest 20261216-1552; mint-on-empty PDF-FRESH-CHECK-U13-ravi-R7 refused backlog freeze cap2 PDF-FRESH-CHECK-U11-ravi-R8 + PDF-FRESH-CHECK-U6-ravi-R12; all candidates SKIPPED side/named-lane/review guards; own blocked OPS-LANE-WAKEUP-ravi-R3 + PDF-FRESH-CHECK-U8-ravi-R9
+07:04:25 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+07:04:25 step 4 EXIT 0 seen
+07:04:25 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+07:04:34 step 6 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+07:05:00 step 5 EXIT 0 65 open asks all REPEATED incl A-324
+07:05:00 step 6 EXIT 0 truth
+07:05:00 DECIDE fetch stderr shallow.lock/repack fatal, proceed to picker, carry as finding F5
+07:05:00 DECIDE lane_wake exit 4 picked none, TLDR MINIMAL, repeat A-324 no new ask; lens truth: picker/fetch truth signals (shallow.lock fatal masked exit 0, resp-debt stamp) vs claimable truth none
+07:05:16 step 7 RUN python3 -c TLDR shape check 20261217-0703.md
+07:05:17 step 7 EXIT 0 TLDR shape check
+07:05:28 step 8 RUN python3 plans/context/jobcommit.py TLDR-B0703 "TestB wakeup 0703 picked none exit4 mint freeze repeat A-324" --files plans/hq/lane_wakeup/TestB/20261217-0703.md plans/hq/lane_wakeup/TestB/20261217-0703.session.log plans/hq/asks.jsonl --author ravi
+07:05:41 step 8 EXIT 0 queued TLDR-B0703

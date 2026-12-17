@@ -1,0 +1,16 @@
+session_id: testb-worker-202612170848-4f924a50
+08:48:42 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md (v15 read) + ls lane dir
+08:48:42 step 1 EXIT 0 stamp 20261217-0848 free, previous 0845 pair present
+08:49:00 step 2 RUN git fetch repo muse/sz-jobs; cat previous 0845 TLDR+resp; asks seen/open/lens
+08:49:17 step 2 EXIT 0 fetch FETCH_HEAD 4d454f97f (shallow.lock/repack fatal in stderr, exit 0); prev 0845 pair present; asks seen/open exit0 66 repeated; lens allocation
+08:49:17 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0848 --side ravi --claim
+08:49:57 step 3 EXIT 4 see scratch/testb-0848-lane_wake.txt
+08:50:16 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr | parse compact warning line
+08:50:16 step 4 EXIT 0 warning line parsed to scratch
+08:50:39 step 5 RUN write TLDR plans/hq/lane_wakeup/TestB/20261217-0848.md
+08:50:39 DECIDE picked none exit4: repeat A-324 MINT ask, no new ask (never reword repeated)
+08:50:39 step 5 EXIT 0 TLDR written
+08:50:53 step 6 RUN OPS-LANE-WAKEUP v15 deliverable check1 on TLDR (report_file substituted)
+08:50:53 step 6 EXIT 0 deliverable check1
+08:51:01 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0848 "TestB wakeup 0848 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261217-0848.md plans/hq/lane_wakeup/TestB/20261217-0848.session.log plans/hq/asks.jsonl --author ravi
+08:51:03 step 7 EXIT 0 jobcommit TLDR-B0848 queued (session log final line appended after queue; counts RUN 7 DECIDE 1)

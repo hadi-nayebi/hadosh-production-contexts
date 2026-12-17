@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261217-0643-31435-1797507847
+06:44:07 step 1 RUN ls lane_wakeup/Context tail; date (pre-log exploration)
+06:44:07 step 1 EXIT 0 previous wake 20261217-0638, stamp 0643
+06:44:07 step 2 RUN cat previous TLDR; sed -n 1,220p plans/job_types/ops/OPS-LANE-WAKEUP.md
+06:44:07 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read
+06:44:13 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+06:44:15 step 3 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home/hatch/workspace/section-zero/repo/.git/shallow.lock': File exists.  Another git process seems to be
+06:44:22 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0643 --side ravi --claim
+06:45:11 step 4 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1'] ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing resps MINT-ON-EMPTY queue PDF-FRESH-CHECK-U13-ravi-R7: PDF-FRESH-CHECK lanes ['reviewer'] do not fit this lane ['Context', 'builder']; entry left MINT-ON-EMPTY queue PDF-STAMP80-U8-ravi-R3: PDF-STAMP8
+06:45:20 step 5 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+06:45:20 step 5 EXIT 0 asks captured lens_exit:0
+06:45:41 step 6 RUN production lens: grep lifecycle/claimed_by blocked own + review-instead; count MINT-ON-EMPTY categories in lane output
+06:45:41 step 6 EXIT 0 production lens evidence captured
+06:46:18 DECIDE picked none exit4: no hand-pick, no review stamp by worker; repeats A-301/A-99/A-166/A-209, no new ask
+06:46:18 step 7 RUN python3 assemble TLDR 20261217-0643.md from asks open verbatim + lens + repeat asks
+06:46:18 step 7 EXIT 0 TLDR written
+06:46:29 step 8 RUN python3 shape check TLDR picked-none (first line, stamps none/none, queued TLDR-0643, bound lines once, actions numbered)
+06:46:29 step 8 EXIT 0 shape check
+06:46:39 step 9 RUN python3 plans/context/jobcommit.py TLDR-0643 Context wakeup picked none --files TLDR sessionlog asks.jsonl --author ravi
+06:46:40 step 9 EXIT 0 2026-12-17 06:46:40 QUEUED TLDR-0643 catalog/done (rowless): Context wakeup 0643 picked none exit4 mint-on-empty held (3 files, depth 256) 

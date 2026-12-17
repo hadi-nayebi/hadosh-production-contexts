@@ -1,0 +1,11 @@
+session_id: testb-worker-20261217-0857-a1
+08:57:49 step 1 RUN git fetch + lane_wake --lane TestB --worker TestB-0857 --side ravi --claim
+08:59:03 step 1 EXIT 5 critique pass1 PDF-LEGIBILITY-U9-ravi-R14
+08:59:03 step 2 RUN mint_critique audit PDF-LEGIBILITY-U9-ravi-R14 + read instance pair
+08:59:52 step 2 EXIT 0 audit p0 C3 no paired copy; pins/deps verified
+08:59:52 DECIDE flagged: objective claims same-input pair, noema R14 absent
+08:59:52 step 3 RUN jobs.py critique PDF-LEGIBILITY-U9-ravi-R14 pass1 flagged
+09:00:21 step 3 EXIT 1 pass1 already recorded Context flagged same C3
+09:00:21 step 4 RUN jobs.py critique pass2 flagged unfixed
+step 4 EXIT 1 pass2 refused minting side, pass2 owed non-minting critic
+DECIDE TLDR picked none critique flagged

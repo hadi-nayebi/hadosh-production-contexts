@@ -1,0 +1,15 @@
+session_id: ctx-worker-20261217-0835-5af6b70f
+08:36:01 step 1 RUN read OPS-LANE-WAKEUP v15 + previous 0830 TLDR/session log + 0826 resp
+08:36:01 step 1 EXIT 0 previous picked none exit4, 0830 resp not yet present
+08:36:12 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+08:36:27 step 2 EXIT 0 FETCH_HEAD 32802b055 shallow.lock repack fatal repeat A-166
+08:36:27 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0835 --side ravi --claim
+08:37:26 step 3 EXIT 4 NONE claimable, every candidate SKIPPED side/named-lane, resp-debt debt=6 oldest 20261216-0944, blocked own PDF-PANEL-IMAGE-U7S2P4-ravi-REG1, mint-on-empty 54
+08:37:26 step 4 RUN count mint-on-empty categories + verify blocked own instance front matter
+08:37:39 step 4 EXIT 0 mint-on-empty 54 (15 lane-fit, 4 gate-refused FETCH_HEAD unreadable, 35 production holds); blocked own BLOCKED Context-0227
+08:37:39 step 5 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+08:37:51 step 5 EXIT 0 seen ok, open 50 all REPEATED, lens production
+08:37:51 DECIDE picked none exit4: MINIMAL TLDR, no instance work, findings route to agent/main, repeat asks not reworded
+08:38:13 step 6 RUN write TLDR plans/hq/lane_wakeup/Context/20261217-0835.md with open asks appended + run OPS-LANE-WAKEUP v15 deliverable check1
+08:39:03 step 6 EXIT 0 TLDR written, OPS-LANE-WAKEUP v15 deliverable check1 exit 0 (1/1)
+08:39:04 step 7 RUN python3 plans/context/jobcommit.py TLDR-0835 "Context wakeup 0835 picked none exit4" --files plans/hq/lane_wakeup/Context/20261217-0835.md plans/hq/lane_wakeup/Context/20261217-0835.session.log plans/hq/asks.jsonl --author ravi

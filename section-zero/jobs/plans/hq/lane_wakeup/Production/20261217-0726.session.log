@@ -1,0 +1,12 @@
+session_id: prod-worker-20261217-0726-97f7bb4f
+07:27:09 step 1 RUN cd ~/workspace/section-zero/polish && date && ls OPS-LANE-WAKEUP/lane_wake/asks + prev pair
+07:27:09 step 1 EXIT 0 20261217-0727 EST files present, prev 0723 pair present
+07:27:20 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:27:21 step 2 EXIT 0 FETCH_HEAD 0a7bf15e9b38 stderr warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+07:27:28 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+07:27:28 step 3 EXIT 0 seen 0 open 0 lens production
+07:27:40 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0726 --side ravi --run-kind production --claim
+07:28:05 step 4 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED). Review instead (non-maker): ['PDF-PANEL-IMAGE-U7S4P9-noema-REG3']
+07:28:12 step 5 RUN head -60 plans/plan/PIPELINE.md
+07:28:12 step 5 EXIT 0 # PIPELINE — testing / graduated / next (generated 2026-12-17T12:24:01Z by core/jobs/pipeline.py; do not hand-edit)
+07:28:37 DECIDE picked none caught up, no new ask (repeats A-305/A-208/A-122/A-298), write TLDR+log and jobcommit TLDR-P0726

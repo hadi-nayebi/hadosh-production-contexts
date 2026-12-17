@@ -1,0 +1,18 @@
+session_id: 0fba708d-a569-4fab-8ef9-b392cedefdae
+08:17:26 step 1 RUN date; ls OPS-LANE-WAKEUP and TestB lane; cat previous TLDR 0813
+08:17:26 step 1 EXIT 0 stamp 20261217-0817, type v15 read, previous picked-none format confirmed
+08:17:34 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:17:34 step 2 EXIT 0 fetch exit 0 despite shallow.lock fatal + failed repack warnings (repeat)
+08:17:43 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+08:17:43 step 3 EXIT 0 asks/lens done, lens=allocation
+08:17:43 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+08:17:43 step 3 EXIT 0 asks/lens done, lens=allocation
+08:17:43 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+08:17:43 step 3 EXIT 0 asks/lens done, lens=allocation
+08:18:26 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0817 --side ravi --claim
+08:18:26 step 4 EXIT 4 NONE claimable, mint-on-empty refused backlog freeze, resp-debt 2, output scratch/testb-0817-lane_wake.txt
+08:18:26 DECIDE picked none exit4 repeat of 0813; no new ask, repeat A-324; lens allocation = idle lane, no claimable ravi work
+08:18:26 step 5 RUN python3 write TLDR plans/hq/lane_wakeup/TestB/20261217-0817.md (parse asks ages)
+08:18:26 step 5 EXIT 0 TLDR written, 65 repeated asks
+08:18:56 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0817 "TestB wakeup picked none exit4" --files plans/hq/lane_wakeup/TestB/20261217-0817.md plans/hq/lane_wakeup/TestB/20261217-0817.session.log plans/hq/asks.jsonl --author ravi
+08:18:56 step 6 EXIT 0 jobcommit TLDR-B0817 queued

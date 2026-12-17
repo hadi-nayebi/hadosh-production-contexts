@@ -1,0 +1,22 @@
+session_id: testb-20261217-0819-118638-4807
+08:20:02 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:20:04 step 1 EXIT 0 fetch done
+08:20:04 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+08:20:04 step 2 EXIT 0 type read
+08:20:13 step 3 RUN ls -t plans/hq/lane_wakeup/TestB/ | head -20
+08:20:13 step 3 EXIT 0 listed
+08:20:13 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+08:20:13 step 4 EXIT 0 seen
+08:20:13 step 5 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+08:20:13 step 5 EXIT 0 open
+08:20:13 step 6 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+08:20:14 step 6 EXIT 0 lens
+08:20:22 step 7 RUN cat plans/hq/lane_wakeup/TestB/20261217-0817.md
+08:20:22 step 7 EXIT 0 prev TLDR read
+08:20:32 step 8 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0819 --side ravi --claim
+08:20:55 step 8 EXIT 4 lane_wake output in scratch/testb-0819-lane_wake.txt
+08:21:54 DECIDE picked none exit4, no new ask, repeat A-324, TLDR MINIMAL
+08:21:54 step 9 RUN write plans/hq/lane_wakeup/TestB/20261217-0819.md + head plans/AGENTS.md
+08:21:54 step 9 EXIT 0 TLDR written, house rules read
+08:22:00 step 10 RUN python3 plans/context/jobcommit.py TLDR-B0819 "TestB 0819 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261217-0819.md plans/hq/lane_wakeup/TestB/20261217-0819.session.log plans/hq/asks.jsonl --author ravi
+08:22:01 step 10 EXIT 0 jobcommit TLDR-B0819

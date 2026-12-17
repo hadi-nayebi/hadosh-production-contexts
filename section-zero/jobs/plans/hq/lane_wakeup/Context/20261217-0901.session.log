@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261217-0901-a1
+09:01:28 step 1 RUN cd ~/workspace/section-zero/polish && mkdir -p plans/hq/lane_wakeup/Context ~/workspace/scratch && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py && git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+09:01:31 step 1 EXIT 0 fetch completed with gc/shallow.lock warnings in stderr; type and picker present
+09:01:40 step 2 RUN create session log with session_id first line; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+09:01:40 step 2 EXIT 0 OPS-LANE-WAKEUP v15 read
+09:02:11 step 3 RUN ls -t plans/hq/lane_wakeup/Context/ | head -20
+09:02:11 step 3 EXIT 0 previous wake 0857 read; no 0857-resp in listing
+09:02:28 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+09:02:30 step 4 EXIT 0 asks seen/open/lens captured to scratch ctx0901-asks.txt
+09:02:42 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0901 --side ravi --claim
+09:04:18 step 5 EXIT 4 lane_wake output captured scratch ctx0901-lanewake.txt
+09:04:47 step 6 RUN grep counts on scratch ctx0901-lanewake.txt; date
+09:04:47 step 6 EXIT 0 mint-on-empty and skipped counts captured
+09:04:47 DECIDE picked none exit 4: TLDR MINIMAL stamps none/none, findings repeat existing asks, no new ask (backlog freeze covered by A-330/A-342 paired-copy asks)
+09:05:11 step 7 RUN python3 assemble TLDR 20261217-0901.md from asks scratch + findings
+09:05:11 step 7 EXIT 0 TLDR written
+09:05:29 step 8 RUN python3 plans/context/jobcommit.py TLDR-0901 "Context wakeup 0901 picked none exit4" --files plans/hq/lane_wakeup/Context/20261217-0901.md plans/hq/lane_wakeup/Context/20261217-0901.session.log plans/hq/asks.jsonl --author ravi
+09:05:38 step 8 EXIT 0 jobcommit TLDR-0901

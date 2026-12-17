@@ -1,0 +1,9 @@
+session_id: prod-worker-20261217-0721-83947aac
+07:21:57 step 1 RUN git fetch + read prev 0719 pair + asks seen/open/lens
+07:21:59 step 1 EXIT 0 fetch/prev/asks done
+07:22:05 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0721 --side ravi --run-kind production --claim
+07:22:37 step 2 EXIT 4 lane_wake claim
+07:23:04 step 3 RUN write TLDR 20261217-0721.md (picked none exit 4)
+07:23:04 step 3 EXIT 0 TLDR written
+07:23:04 step 4 RUN python3 plans/context/jobcommit.py TLDR-P0721 ... --author ravi
+07:23:05 step 4 EXIT 0 jobcommit done (see TLDR commit line)

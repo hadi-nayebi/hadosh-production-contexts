@@ -1,0 +1,29 @@
+session_id: ctx-worker-0708-63d10760
+07:09:31 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git rev-parse FETCH_HEAD 2>/dev/null || true
+07:09:32 step 1 EXIT 0 fatal: failed to run repack
+07:09:32 step 2 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-ctx-lane-tldr
+07:09:32 step 2 EXIT 0 seen
+07:09:32 step 3 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py open --job sz-ctx-lane-tldr
+07:09:32 step 3 EXIT 0 🔴 REPEATED A-322 MINT · Fix PDF-STAMP80-U6 R5 pair shared canonical outputs STAMPS.md + pdf_score_430976...md: side-specific test targets or audit C13 canonical-shared exemption, s
+07:09:32 step 4 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+07:09:32 step 4 EXIT 0 growth
+07:09:32 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0708 --side ravi --claim
+07:09:59 step 5 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED). Review instead (non-maker): ['PDF-PANEL-IMAGE-U7S4P9-noema-REG3']
+07:10:27 step 6 RUN grep -E '^(lifecycle|claimed_by):' plans/job_instances/PDF-PANEL-IMAGE-U7S2P4-ravi-REG1.md; grep -E '^(lifecycle|claimed_by):' plans/job_instances/PDF-PANEL-IMAGE-U7S4P9-noema-REG3.md; ls plans/hq/lane_wakeup/Context/20261217-0703-resp.md
+07:10:27 step 6 EXIT 0 plans/hq/lane_wakeup/Context/20261217-0703-resp.md
+07:10:27 step 7 RUN python3 - <<'PY2'
+import pathlib
+t=pathlib.Path.home().joinpath('workspace/scratch/ctx0708-lane-wake.txt').read_text().splitlines()
+mint=[x for x in t if x.startswith('MINT-ON-EMPTY')]
+print('mint',len(mint),'lead_reviewer',sum('do not fit this lane' in x for x in mint),'unit_dir',sum('unit_dir absent' in x for x in mint),'source',sum('source absent' in x for x in mint),'hold',sum('production hold' in x for x in mint),'skipped',sum(x.startswith('SKIPPED') for x in t))
+PY2
+07:10:27 step 7 EXIT 0 mint 54 lead_reviewer 15 unit_dir 2 source 2 hold 35 skipped 8
+07:10:27 step 8 RUN grep -rl '^status: graduated' plans/job_types --include='*.md' | wc -l; ls plans/job_types/*/*.md | wc -l; grep -iE 'graduated' plans/plan/PIPELINE.md | head -5
+07:10:29 step 8 EXIT 0   - ASSET-ADOPT-U3-noema-R1 HELD since 2026-12-16T22:07:19+00:00 held_on ASSET-ADOPT not graduated (star ledger) — production instance held until graduation, then reactivate (r-120
+07:10:29 step 9 RUN git status --short -- plans/hq/asks.jsonl plans/hq/lane_wakeup/Context/20261217-0708.session.log; date '+%H:%M:%S'
+07:10:29 step 9 EXIT 0 Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+07:10:57 DECIDE picked none exit4: TLDR MINIMAL, no instance run, asks reprinted verbatim, existing A-301/A-99/A-166/A-209 targeted not duplicated
+07:10:57 step 10 RUN write plans/hq/lane_wakeup/Context/20261217-0708.md (67 lines)
+07:10:57 step 10 EXIT 0 TLDR written
+07:11:09 step 11 RUN python3 plans/context/jobcommit.py TLDR-0708 "Context wakeup 0708 picked none exit4" --files plans/hq/lane_wakeup/Context/20261217-0708.md plans/hq/lane_wakeup/Context/20261217-0708.session.log plans/hq/asks.jsonl --author ravi
+07:11:15 step 11 EXIT 0 QUEUED TLDR-0708 depth 302

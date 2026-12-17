@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261217-0746-1797511566
+07:46:16 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+07:46:16 step 1 EXIT 0 seen 
+07:46:16 step 2 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+07:46:16 step 2 EXIT 0 🔴 REPEATED A-47 MINT · Mint a ravi-side Context-lane instance so Context lane stops idling; all 5 candidates are noema-side · evidence: lane_wake exit 4 at 1918, SKIPPED ASSET-ADOPT-U7T-noema-R6,
+07:46:16 step 3 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+07:46:17 step 3 EXIT 0 growth 
+07:46:17 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+07:46:19 step 4 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+07:46:33 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0746 --side ravi --claim
+07:46:55 step 5 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1'] ESCALATION resp-debt Context debt=6 oldest 20261216-0944:
+07:47:12 step 6 RUN grep counts claim.out; grep blocked instance
+07:47:12 step 6 EXIT 0 mint_entries 54 lead_reviewer 15 absent 4 holds 35 skipped 7 lifecycle: BLOCKED claimed_by: Context-0227 
+07:47:37 DECIDE picked none exit4, TLDR MINIMAL, repeat asks not reworded, lens growth
+07:47:37 step 7 RUN write TLDR 20261217-0746.md
+07:47:37 step 7 EXIT 0 TLDR written
+07:47:49 step 8 RUN python3 plans/context/jobcommit.py TLDR-0746 "Context wakeup 0746 picked none exit4" --files plans/hq/lane_wakeup/Context/20261217-0746.md plans/hq/lane_wakeup/Context/20261217-0746.session.log plans/hq/asks.jsonl --author ravi
+07:47:49 step 8 EXIT 0 2026-12-17 07:47:49 QUEUED TLDR-0746 catalog/done (rowless): Context wakeup 0746 picked none exit4 (3 files, depth 382) 

@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261217-1029-30401-1797521360
+10:29:20 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs
+10:29:23 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause
+10:29:23 step 2 RUN head -12 plans/hq/lane_wakeup/Context/20261217-1026.md; ls plans/hq/lane_wakeup/Context/20261217-1026-resp.md 2>&1
+10:29:23 step 2 EXIT 0 [WAKEUP · Context · MINIMAL] 1026
+10:29:23 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1029 --side ravi --claim
+10:29:46 step 3 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1']
+10:30:02 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx1029-asks-open.txt; wc -l ~/workspace/scratch/ctx1029-asks-open.txt; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+10:30:02 step 4 EXIT 0 seen
+10:30:02 DECIDE picked none exit4: only SKIPPED PDF-LEGIBILITY-U6-noema-R10 side noema, mint-on-empty all lane-fit/holds/gate/LEGIBILITY freeze; mint fault not worker choice, route via actions/asks
+10:30:18 step 5 RUN write TLDR 20261217-1029.md from asks-open
+10:30:18 step 5 EXIT 0 wrote 20261217-1029.md asks=51 ids=51
+10:30:18 step 6 RUN python3 plans/context/jobcommit.py TLDR-1029 'Context wakeup 1029 picked none exit4' --files plans/hq/lane_wakeup/Context/20261217-1029.md plans/hq/lane_wakeup/Context/20261217-1029.session.log plans/hq/asks.jsonl --author ravi
+10:30:19 step 6 EXIT 0 2026-12-17 10:30:19 QUEUED TLDR-1029 catalog/done (rowless): Context wakeup 1029 picked none exit4 (3 files, depth 350)
+10:30:33 step 7 RUN python3 plans/context/jobcommit.py TLDR-1029 'Context wakeup 1029 picked none exit4 final log' --files plans/hq/lane_wakeup/Context/20261217-1029.md plans/hq/lane_wakeup/Context/20261217-1029.session.log plans/hq/asks.jsonl --author ravi (session RUN 6->7)
+10:30:33 step 7 EXIT 0 2026-12-17 10:30:33 QUEUED TLDR-1029 catalog/done (rowless): Context wakeup 1029 picked none exit4 final log (3 files, depth 352)

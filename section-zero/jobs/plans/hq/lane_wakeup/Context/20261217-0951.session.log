@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261217-0951-93196aad
+09:52:08 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+09:52:12 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+09:52:19 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0951 --side ravi --claim
+09:53:19 step 2 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1'] ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing 
+09:53:30 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+09:53:31 step 3 EXIT 0 1 lines
+09:53:31 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+09:53:31 step 4 EXIT 0 51 lines
+09:53:31 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+09:53:31 step 5 EXIT 0 1 lines
+09:53:53 DECIDE picked none exit4, no instance to run; TLDR MINIMAL with repeat asks, no new ask minted
+09:53:53 step 6 RUN write TLDR plans/hq/lane_wakeup/Context/20261217-0951.md
+09:53:53 step 6 EXIT 0 TLDR written
+09:53:59 step 7 RUN python3 plans/context/jobcommit.py TLDR-0951 Context wakeup picked none --files plans/hq/lane_wakeup/Context/20261217-0951.md plans/hq/lane_wakeup/Context/20261217-0951.session.log plans/hq/asks.jsonl --author ravi
+09:54:00 step 7 EXIT 0 2026-12-17 09:54:00 QUEUED TLDR-0951 catalog/done (rowless): Context wakeup picked none (3 files, depth 1) 

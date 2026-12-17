@@ -1,0 +1,26 @@
+session_id: ctx-worker-0647-2222fbbe
+06:47:54 step 1 RUN date; ls OPS-LANE-WAKEUP; ls lane_wakeup/Context tail
+06:47:54 step 1 EXIT 0 stamp 20261217-0647
+06:47:54 step 2 RUN mkdir lane dir; create session log; cat OPS-LANE-WAKEUP.md v15
+06:47:54 step 2 EXIT 0 session log created, type v15 read
+06:48:04 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+06:48:05 step 3 EXIT 0 fatal: failed to run repack
+06:48:05 step 4 RUN cat plans/hq/lane_wakeup/Context/20261217-0643.md; echo ---RESP---; cat plans/hq/lane_wakeup/Context/20261217-0643-resp.md 2>/dev/null || echo no-resp
+06:48:05 step 4 EXIT 0 🎯 A-209 LANE · route blocked own PDF-PANEL-IMAGE-U7S2P4-ravi-REG1 · evidence Context 0643 lane_wake blocked own verified BLOCKED · flaw: allocation
+06:48:12 step 5 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+06:48:12 step 5 EXIT 0 🔴 REPEATED A-322 MINT · Fix PDF-STAMP80-U6 R5 pair shared canonical outputs STAMPS.md + pdf_score_430976...md: side-specific test targets or audit C13 canonical
+06:48:12 step 6 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+06:48:12 step 6 EXIT 0 growth
+06:48:19 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0647 --side ravi --claim
+06:48:45 step 7 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED). Review instead (non-maker): ['PDF-PANEL-IMAGE-U7S4P9-noema-REG3']
+06:49:05 step 8 RUN grep -c MINT-ON-EMPTY ~/workspace/scratch/ctx0647-pick.txt; grep MINT-ON-EMPTY ~/workspace/scratch/ctx0647-pick.txt | sed -E "s/.*: ([A-Z-]+) lanes.*/\1 lane-fit/; s/.*gate REFUSED.*/gate-refused/; s/.*under production hold.*/production-hold/" | sort | uniq -c; grep -E "^(lifecycle|claimed_by):" plans/job_instances/PDF-PANEL-IMAGE-U7S2P4-ravi-REG1.md plans/job_instances/PDF-PANEL-IMAGE-U7S4P9-noema-REG3.md | head -8
+06:49:05 step 8 EXIT 0 plans/job_instances/PDF-PANEL-IMAGE-U7S4P9-noema-REG3.md:claimed_by: TestB-0617
+06:49:05 step 9 RUN ls plans/job_types/*/*.md plans/job_types/*.md 2>/dev/null | wc -l; grep -l "^status: graduated" plans/job_types/*/*.md 2>/dev/null | wc -l; ls plans/job_instances/*.md | wc -l; grep -h "^lifecycle:" plans/job_instances/*.md | sort | uniq -c | sort -rn | head -12
+06:49:07 step 9 EXIT 0       2 lifecycle: IN_REVIEW
+06:49:16 step 10 RUN ls plans/plan/PIPELINE.md plans/job_types/_skills/*.skill.md 2>/dev/null | wc -l; head -40 plans/plan/PIPELINE.md 2>/dev/null; TZ=America/New_York date +%H:%M:%S
+06:49:16 step 10 EXIT 0 06:49:16
+06:49:50 DECIDE picked none exit4 is mint fault not lane fault; no hand-pick, route via actions
+06:49:50 step 11 RUN python3 ~/workspace/scratch/ctx0647_tldr.py && head -16 plans/hq/lane_wakeup/Context/20261217-0647.md && tail -6 plans/hq/lane_wakeup/Context/20261217-0647.md
+06:49:51 step 11 EXIT 0 🎯 A-209 LANE · route blocked own PDF-PANEL-IMAGE-U7S2P4-ravi-REG1 · evidence Context 0647 lane_wake blocked own verified BLOCKED · flaw: allocation
+06:49:58 step 12 RUN python3 plans/context/jobcommit.py TLDR-0647 "Context wakeup 0647 picked none exit4" --files plans/hq/lane_wakeup/Context/20261217-0647.md plans/hq/lane_wakeup/Context/20261217-0647.session.log plans/hq/asks.jsonl --author ravi
+06:49:59 step 12 EXIT 0 2026-12-17 06:49:59 QUEUED TLDR-0647 report/done: Context wakeup 0647 picked none exit4 (4 files, depth 262)

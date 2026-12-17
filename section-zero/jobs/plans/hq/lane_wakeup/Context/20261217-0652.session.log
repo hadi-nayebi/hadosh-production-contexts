@@ -1,0 +1,19 @@
+session_id: ctx-worker-0652-c1cb54cc
+06:52:22 step 1 RUN date; ls OPS-LANE-WAKEUP; ls lane_wakeup/Context tail
+06:52:22 step 1 EXIT 0 stamp 20261217-0652 type v15 read
+06:52:36 step 2 RUN cd repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log --oneline -3 FETCH_HEAD
+06:52:39 step 2 EXIT 0 00d73476e queueR414 claim mint-critique work
+06:52:39 step 3 RUN cat previous 0647 wakeup and resp heads
+06:52:39 step 3 EXIT 0 previous pair present 0647
+06:52:45 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+06:52:45 step 4 EXIT 0 asks seen/open captured
+06:52:45 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+06:52:45 step 5 EXIT 0 lens communication
+06:53:03 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0652 --side ravi --claim
+06:53:36 step 6 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED). Review instead (non-maker): ['PDF-PANEL-IMAGE-U7S4P9-noema-REG3']
+06:53:57 step 7 RUN grep counts mint-on-empty/skipped; grep lifecycle claimed_by blocked/review instances; ls resp pair 0647
+06:53:57 step 7 EXIT 0 mint/skipped counts and instance states verified, 0647 pair present
+06:54:18 DECIDE picked none exit4 is mint fault not lane fault; no hand-pick, route via actions
+06:54:18 step 8 RUN python3 scratch ctx0652_tldr.py write wakeup report
+06:54:18 step 8 EXIT 0 wakeup report written
+06:54:31 step 9 RUN python3 plans/context/jobcommit.py TLDR-0652 "Context wakeup 0652 picked none exit4" --files plans/hq/lane_wakeup/Context/20261217-0652.md plans/hq/lane_wakeup/Context/20261217-0652.session.log plans/hq/asks.jsonl --author ravi

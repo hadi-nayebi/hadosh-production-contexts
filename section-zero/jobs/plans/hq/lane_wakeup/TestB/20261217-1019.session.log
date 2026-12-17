@@ -1,0 +1,21 @@
+session_id: testb-1019-1797520799-23166
+10:19:59 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:20:01 step 1 EXIT 0 fetch done
+10:20:01 step 2 RUN cat OPS-LANE-WAKEUP v15 + previous TestB 1017 TLDR/log
+10:20:01 step 2 EXIT 0 type+previous read
+10:20:01 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1019 --side ravi --claim
+10:20:49 step 3 EXIT 0 REVIEW OPS-LANE-WAKEUP-noema-R3-R deadline-reassigned fallback, mint-on-empty refused backlog freeze, resp-debt=2
+10:20:49 step 4 RUN cat instance + Execute TEST report + partner instance
+10:21:00 step 4 EXIT 0 report+instance read, partner ravi-R3-R file absent locally
+10:21:00 step 5 RUN python3 plans/core/jobs/jobs.py run-checks OPS-LANE-WAKEUP-noema-R3-R
+10:21:31 step 5 EXIT 0 checks tldr+instance exit 0 CHECKS GREEN
+10:21:31 step 6 RUN asks.py seen/open/lens --job sz-testb-lane-tldr
+10:22:14 step 6 EXIT 0 seen/open 66 asks, lens communication
+10:22:14 step 7 RUN asks.py add redo-fill rename ask
+10:22:48 step 7 EXIT 0 ask A-346 registered
+10:22:48 DECIDE fallback review evidence yes-recommended, worker stamps nothing, F1 new ask A-346, A-324 repeat not reworded
+10:22:48 step 8 RUN write TLDR 20261217-1019.md with asks warning line
+10:22:48 step 8 EXIT 0 TLDR written
+10:22:48 step 9 RUN python3 plans/context/jobcommit.py TLDR-B1019 "TestB 1019 fallback review OPS-LANE-WAKEUP-noema-R3-R" --files plans/hq/lane_wakeup/TestB/20261217-1019.md plans/hq/lane_wakeup/TestB/20261217-1019.session.log plans/hq/asks.jsonl --author ravi
+10:23:14 step 9 EXIT 35 jobcommit REFUSED instance not in --files
+10:23:14 step 10 RUN jobcommit TLDR-B1019 retry with instance + TEST report added

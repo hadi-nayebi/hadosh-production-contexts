@@ -1,0 +1,14 @@
+session_id: prod-worker-20261217-0723-7c41d9a2
+07:23:47 step 1 RUN cd ~/workspace/section-zero/polish && date && ls OPS-LANE-WAKEUP/lane_wake/asks
+07:23:47 step 1 EXIT 0 20261217-0723 EST, files present
+07:24:00 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+07:24:02 step 2 EXIT 0 FETCH_HEAD 4214afa435ee, gc.log/shallow.lock repack fatal on stderr
+07:24:02 step 3 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md + prev 0721 pair
+07:24:10 step 3 EXIT 0 prev picked none, resp exit: none (A-298 repeat)
+07:24:15 step 4 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+07:24:16 step 4 EXIT 0 seen/open exit 0, lens truth
+07:24:20 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0723 --side ravi --run-kind production --claim
+07:24:41 step 5 EXIT 4 NONE claimable, 4 noema-side skips, review PDF-PANEL-IMAGE-U7S4P9-noema-REG3
+07:24:45 step 6 RUN head plans/plan/PIPELINE.md
+07:24:45 step 6 EXIT 0 gen 12:24:01Z claimable 4 noema/test ravi 0, stars 37/505
+07:25:00 DECIDE picked none caught up, no new ask (repeats A-305/A-208/A-122/A-298), write TLDR+log and jobcommit TLDR-P0723

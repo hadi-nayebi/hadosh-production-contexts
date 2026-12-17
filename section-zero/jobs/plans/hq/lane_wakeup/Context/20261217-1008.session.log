@@ -1,0 +1,9 @@
+session_id: ctx-worker-20261217-1008-17256-1797520130
+10:08:50 step 1 RUN git fetch + lane_wake --lane Context --worker Context-1008 --side ravi --claim
+10:09:34 step 1 EXIT 4 picked none candidates skipped side/lane mint-on-empty nothing; fetch shallow.lock fatal repeat
+10:09:34 step 2 RUN asks seen/open/lens
+10:09:50 step 2 EXIT 0 asks seen/open 51 repeated lens allocation
+DECIDE picked none exit4; reuse existing asks A-301/A-166/A-99/A-209/A-47, no duplicate mint ask
+10:09:50 step 3 RUN write TLDR 1008 with open asks
+10:09:50 step 3 EXIT 0 TLDR written
+10:09:50 step 4 RUN jobcommit TLDR-1008

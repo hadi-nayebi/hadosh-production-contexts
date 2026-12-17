@@ -1,0 +1,19 @@
+session_id: prod0803-20261217a1
+08:02:40 step 1 RUN cd ~/workspace/section-zero/polish && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py
+08:02:40 step 1 EXIT 0 stamp 20261217-0802 schedule, type+picker present
+08:02:52 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) + plans/AGENTS.md + plans/job_types/AGENTS.md
+08:02:52 step 2 EXIT 0 worker layer: pick/execute/seal/commit/report, no team post, no self-review
+08:03:00 step 3 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 FETCH_HEAD; ls -t plans/hq/lane_wakeup/Production/
+08:03:00 step 3 EXIT 0 FETCH_HEAD 692aceab9788 Execute 0734 resp; fetch stderr gc.log/shallow.lock repack fatal repeat A-122
+08:03:09 step 4 RUN cat plans/hq/lane_wakeup/Production/20261217-0759.md; ls 20261217-0759-resp.md
+08:03:09 step 4 EXIT 0 prev picked none caught-up, no resp yet for 0759 (resp-debt candidate for agent)
+08:03:29 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0803 --side ravi --run-kind production --claim
+08:03:59 step 5 EXIT 4 lane_wake claim result above
+08:04:12 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next; head -40 plans/hq/lane_wakeup/Production/20261217-0757-resp.md
+08:04:13 step 6 EXIT 0 seen ok, lens communication, 0757 resp exit:none no lesson/diagnosis repeat A-298; 0759 resp now present
+08:04:26 step 7 RUN grep PIPELINE.md generated/claimable/stars; python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+08:04:26 step 7 EXIT 0 PIPELINE 12:32:03Z claimable 4 noema/test ravi 0 stars 37/505; asks open captured
+08:05:06 step 8 RUN write plans/hq/lane_wakeup/Production/20261217-0803.md + append asks open output
+08:05:06 step 8 EXIT 0 TLDR written 65 lines incl 49 open asks
+08:05:06 DECIDE picked none caught up, no new ask (repeats A-305/A-208/A-122/A-298), lens communication
+08:05:17 step 9 RUN python3 plans/context/jobcommit.py TLDR-P0803 "Production 0803 wakeup picked none caught up" --files plans/hq/lane_wakeup/Production/20261217-0803.md plans/hq/lane_wakeup/Production/20261217-0803.session.log plans/hq/asks.jsonl --author ravi

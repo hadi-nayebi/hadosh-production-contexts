@@ -1,0 +1,16 @@
+session_id: sz-testb-20261217-0845-worker
+08:45:58 step 1 RUN git fetch repo muse/sz-jobs (done pre-log, exit 0, head ada323bc, shallow.lock/repack fatal noted)
+08:45:58 step 1 EXIT 0 fetch
+08:45:58 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+08:45:58 step 2 EXIT 0 asks seen
+08:45:58 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+08:45:58 step 3 EXIT 0 asks open
+08:45:58 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+08:45:58 step 4 EXIT 0 lens
+08:46:04 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0845 --side ravi --claim
+08:46:39 step 5 EXIT 4 lane_wake
+08:47:24 DECIDE picked none exit4, no new ask, repeat A-324; lens communication: duplicate SKIPPED lines + resp-debt are the communication faults, both already asked (A-340, F1)
+08:47:24 step 6 RUN write TLDR 20261217-0845.md
+08:47:24 step 6 EXIT 0 TLDR written
+08:47:24 step 7 RUN python3 plans/context/jobcommit.py TLDR-B0845 TestB-0845-picked-none --files plans/hq/lane_wakeup/TestB/20261217-0845.md plans/hq/lane_wakeup/TestB/20261217-0845.session.log plans/hq/asks.jsonl --author ravi
+08:47:27 step 7 EXIT 0 jobcommit queued TLDR-B0845

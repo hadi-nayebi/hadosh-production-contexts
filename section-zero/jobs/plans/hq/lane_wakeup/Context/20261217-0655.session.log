@@ -1,0 +1,14 @@
+session_id: ctx-worker-0655-fada3753
+06:55:28 step 1 RUN date; ls lane_wakeup/Context tail; cat OPS-LANE-WAKEUP.md; cat previous 0652 wakeup+log; git fetch muse/sz-jobs
+06:55:28 step 1 EXIT 0 stamp 20261217-0655 type v15, previous 0652 no resp yet, FETCH_HEAD 5987a5b6b, fetch shallow.lock repack fatal
+06:55:36 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+06:55:37 step 2 EXIT 0 asks seen/open/lens captured to scratch
+06:55:48 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0655 --side ravi --claim
+06:56:10 step 3 EXIT 0 lane_wake output captured
+06:56:30 DECIDE correction: step 3 lane_wake exit was 4, log EXIT line captured echo status 0
+06:56:30 step 4 RUN grep counts mint/skipped; grep lifecycle blocked/review instances; ls 0652 resp
+06:56:31 step 4 EXIT 0 counts and instance states verified
+06:56:52 DECIDE picked none exit4 is mint/allocation fault not lane fault; no hand-pick, route via actions
+06:56:52 step 5 RUN python3 scratch write wakeup report 20261217-0655.md with asks lines
+06:56:52 step 5 EXIT 0 wakeup report written
+06:57:10 step 6 RUN python3 plans/context/jobcommit.py TLDR-0655 "Context wakeup 0655 picked none exit4" --files plans/hq/lane_wakeup/Context/20261217-0655.md plans/hq/lane_wakeup/Context/20261217-0655.session.log plans/hq/asks.jsonl --author ravi

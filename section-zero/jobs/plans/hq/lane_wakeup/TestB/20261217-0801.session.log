@@ -1,0 +1,10 @@
+session_id: testb-worker-20261217-0801-725f3dcb
+08:02:13 step 1 RUN asks seen/open/lens + git fetch
+08:02:24 step 1 EXIT 0 asks seen/open/lens allocation
+08:02:24 step 2 RUN git fetch + lane_wake --lane TestB --worker TestB-0801 --side ravi --claim
+08:03:19 step 2 EXIT 4 NONE claimable, mint-on-empty backlog freeze cap2, resp-debt=2
+08:03:19 DECIDE picked none is mint fault repeat A-324, no new ask; lens allocation
+08:03:19 step 3 RUN write TLDR 20261217-0801.md
+08:03:19 step 3 EXIT 0 TLDR written
+08:03:19 step 4 RUN python3 plans/context/jobcommit.py TLDR-B0801 --files TLDR session asks --author ravi
+08:03:30 step 4 EXIT 0 jobcommit QUEUED TLDR-B0801 depth 4

@@ -1,0 +1,12 @@
+session_id: testb-worker-20261217-0807-113125-1797512883
+08:08:12 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:08:13 step 1 EXIT 0 fetch warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+08:08:13 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+08:08:13 step 2 EXIT 0 asks captured
+08:08:20 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0807 --side ravi --claim
+08:08:49 step 3 EXIT 4 lane_wake
+08:09:18 DECIDE picked none exit4 repeat A-324, no new ask, lens production
+08:09:18 step 4 RUN write TLDR 20261217-0807.md from picker+asks evidence
+08:09:18 step 4 EXIT 0 TLDR written 65 repeated asks
+08:09:18 step 5 RUN python3 plans/context/jobcommit.py TLDR-B0807 "TestB 0807 wakeup picked none" --files plans/hq/lane_wakeup/TestB/20261217-0807.md plans/hq/lane_wakeup/TestB/20261217-0807.session.log plans/hq/asks.jsonl --author ravi
+08:09:28 step 5 EXIT 0 jobcommit TLDR-B0807

@@ -1,0 +1,12 @@
+session_id: ctx-worker-20261217-0928-a1
+09:29:14 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+09:29:17 step 1 EXIT 0 fetch done
+09:29:17 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+09:29:18 step 2 EXIT 0 asks seen/open/lens printed
+09:29:41 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0928 --side ravi --claim
+09:30:17 step 3 EXIT 4 lane_wake output in scratch ctx-0928
+09:30:49 step 4 RUN build TLDR 0928 from asks open + lane_wake exit4
+09:30:49 DECIDE picked none is mint/lane-map fault repeat A-301/A-47, no new ask (never reword repeated)
+09:30:50 step 4 EXIT 0 TLDR written
+09:31:05 step 5 RUN python3 plans/context/jobcommit.py TLDR-0928 "Context wakeup 0928 picked none" --files plans/hq/lane_wakeup/Context/20261217-0928.md plans/hq/lane_wakeup/Context/20261217-0928.session.log plans/hq/asks.jsonl --author ravi
+09:31:10 step 5 EXIT 0 jobcommit TLDR-0928

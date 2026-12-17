@@ -1,0 +1,11 @@
+session_id: ctx-worker-20261217-1011-18685-1797520310
+10:11:50 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:11:59 step 1 EXIT 0 fetch shallow.lock fatal repeat A-166
+10:11:59 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1011 --side ravi --claim
+10:13:01 step 2 EXIT 4 picked none candidates skipped side/lane mint-on-empty nothing
+10:13:01 step 3 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+10:13:39 step 3 EXIT 0 asks seen/open 51 repeated lens truth
+DECIDE picked none exit4; reuse existing asks A-301/A-166/A-99/A-209/A-47, no duplicate mint ask
+10:13:39 step 4 RUN write TLDR 1011 with open asks
+10:13:39 step 4 EXIT 0 TLDR written
+10:13:52 step 5 RUN python3 plans/context/jobcommit.py TLDR-1011 "Context wakeup 1011 picked none" --files plans/hq/lane_wakeup/Context/20261217-1011.md plans/hq/lane_wakeup/Context/20261217-1011.session.log plans/hq/asks.jsonl --author ravi

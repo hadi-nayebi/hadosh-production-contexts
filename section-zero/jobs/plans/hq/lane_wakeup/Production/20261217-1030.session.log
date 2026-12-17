@@ -1,0 +1,19 @@
+session_id: c4d8f525-063a-47fa-b0c0-da2de0ec47e9
+10:30:07 step 1 RUN cd ~/workspace/section-zero/polish && date; ls plans/hq/lane_wakeup/Production/ | tail -20; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+10:30:36 step 1 EXIT 0 stamp 20261217-1030, OPS-LANE-WAKEUP v15 read, worker_session uuid generated
+10:30:36 step 2 RUN cat plans/hq/lane_wakeup/Production/20261217-1026.md; cat plans/hq/lane_wakeup/Production/20261217-1026.session.log
+10:30:50 step 2 EXIT 0 prev 1026 picked none caught up, 1026-resp exists
+10:30:50 step 3 RUN cat plans/hq/lane_wakeup/Production/20261217-1026-resp.md
+10:30:55 step 3 EXIT 0 prev resp exit: none, no lesson:/diagnosis:, findings routed F1-F4 of F1-F5
+10:30:55 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+10:30:59 step 4 EXIT 0 FETCH_HEAD 845d707c6f5f, gc.log/shallow.lock repack fatal on stderr (repeat A-122)
+10:30:59 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod1030-asks-open.txt; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:31:08 step 5 EXIT 0 seen ok, open 50 lines all repeated, lens growth
+10:31:08 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1030 --side ravi --run-kind production --claim
+10:31:40 step 6 EXIT 4 NONE claimable; skipped PDF-LEGIBILITY-U6-noema-R10 side noema; blocked own PDF-FRESH-CHECK-U6-noema-R12 unlocked 0
+10:31:48 step 7 RUN grep PIPELINE.md funnel/claimable-ahead/lane-empty; ls plans/job_instances/*.md | wc -l; grep exit/lesson 20261217-1026-resp.md
+10:31:55 step 7 EXIT 0 PIPELINE gen 2026-12-17T15:25:10Z claimable 1 stars 37/505 queued production 39, ravi-builder/reviewer 0; instances 743; prev resp exit none
+10:31:55 DECIDE exit 4 picked none per PART A step1 stop; caught up graduation bottleneck, no new MINT ask (repeats A-305/A-208)
+10:32:00 step 8 RUN assemble TLDR 20261217-1030.md with open asks verbatim + session log
+10:32:05 step 8 EXIT 0 TLDR written, 50 open asks all repeated
+10:32:05 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1030 "Production wakeup 1030 picked none caught up" --files plans/hq/lane_wakeup/Production/20261217-1030.md plans/hq/lane_wakeup/Production/20261217-1030.session.log --author ravi

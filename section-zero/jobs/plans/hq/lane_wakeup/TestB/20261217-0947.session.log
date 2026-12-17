@@ -1,0 +1,20 @@
+session_id: testb-0947-7144e518
+09:48:00 DECIDE stamp 0947 fresh (scheduled 0946); previous 0944 TLDR+resp present; worker PART A only
+09:48:11 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+09:48:13 step 1 EXIT 0 fresh fetch muse/sz-jobs
+09:48:21 DECIDE fetch exit 0 with gc/shallow.lock warning, likely concurrent lane fetch; not removing lock
+09:48:21 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0947 --side ravi --claim
+09:49:19 step 2 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['OPS-LANE-WAKEUP-ravi-R3', 'PDF-FRESH-CHECK-U8-ravi-R9'] ESCALATION resp-debt TestB debt=2 oldest 20261216-1552: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main c
+09:49:28 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+09:49:28 step 3 EXIT 0 asks seen seen 
+09:49:28 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+09:49:28 step 3 EXIT 0 asks open 🔴 REPEATED A-36 LANE · Reconcile local claim ledger with instance files: PDF-FRESH-CHECK-U9-ravi-R3 and U12-ravi-R4 are CLAIMABLE unclaimed in file but picker refused as claimed 47m/42m ago · evi
+09:49:28 step 3 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+09:49:28 step 3 EXIT 0 asks lens allocation 
+09:49:57 DECIDE lens allocation from asks.py lens --next; picked none exit4, findings repeat A-324/A-340, no new ask; fetch gc warning noted not routed as new
+09:49:57 step 4 RUN python3 ~/workspace/scratch/write_tldr_0947.py
+09:49:57 step 4 EXIT 0 asks 66
+09:50:10 step 5 RUN python3 check TLDR shape bound-lines/stamps/commit/session-counts
+09:50:10 step 5 EXIT 0 TLDR shape check
+09:50:24 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0947 "TestB wakeup 0947 picked none exit4 mint freeze" --files plans/hq/lane_wakeup/TestB/20261217-0947.md plans/hq/lane_wakeup/TestB/20261217-0947.session.log plans/hq/asks.jsonl --author ravi
+09:50:25 step 6 EXIT 0 2026-12-17 09:50:25 QUEUED TLDR-B0947 catalog/done (rowless): TestB wakeup 0947 picked none exit4 mint freeze (3 files, depth 588) 

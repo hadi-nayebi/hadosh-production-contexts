@@ -343,7 +343,8 @@ def blind(inst, instances_dir=None, minted=None):
                 if raw_producer:
                     errs.append(f"registry producer {f} front matter unreadable/empty: refusing instead of skipping it")
                 continue
-            if str(ofm.get("lifecycle") or "").strip() in dead: continue
+            lc = str(ofm.get("lifecycle") or "").strip()
+            if lc in dead: continue
             ou_raw = (ofm.get("scope") or {}).get("unit") if isinstance(ofm.get("scope"), dict) else None
             ou = str(ou_raw or "").strip()
             # r9: scope.unit canonicalised (zero-width/fullwidth unit-07
@@ -363,6 +364,17 @@ def blind(inst, instances_dir=None, minted=None):
                 continue
             maker = maker_v.strip()
             if not maker:
+                # A producer that has not run yet (exact pre-run lifecycle,
+                # never claimed, never done) has made or edited no sha and
+                # has no maker identity chain_makers could name: requiring
+                # one made blind unsatisfiable whenever a HELD/ESCALATED/
+                # PENDING producer existed for the unit (U6/U11 R12/R8,
+                # 2026-12-17). DONE/RUNNING/unknown lifecycles with an
+                # empty maker still refuse: a maker exists and is hidden.
+                if lc in ("PENDING", "CLAIMABLE", "HELD", "ESCALATED") \
+                        and not str(ofm.get("claimed_at") or "").strip() \
+                        and not str(ofm.get("done_at") or "").strip():
+                    continue
                 errs.append(f"registry producer {f} for unit {unit} has empty maker_run and claimed_by: refusing instead of skipping it")
             else:
                 registry[norm_id(maker)] = maker
@@ -912,6 +924,21 @@ def selftest():
     w(os.path.join(REG2, "B-2.md"), "---\ninstance_id: B-2\ntype_id: PDF-APPLY\nlifecycle: DONE\nmaker_run: ''\nclaimed_by: ''\nscope: {unit: unit-07}\n---\n")
     bad(blind(ok2, REG2, MINTED), "empty maker_run")
     os.remove(os.path.join(REG2, "B-2.md"))
+    # 2026-12-17 U6/U11: a not-yet-run producer (HELD/PENDING/ESCALATED/
+    # CLAIMABLE, never claimed/done, empty maker) made no sha and has no
+    # identity to name in chain_makers — it must not make blind
+    # unsatisfiable; RUNNING empty, and HELD-but-done_at empty, refuse.
+    for lc in ("HELD", "PENDING", "ESCALATED", "CLAIMABLE"):
+        w(os.path.join(REG2, "B-4.md"),
+          f"---\ninstance_id: B-4\ntype_id: PDF-APPLY\nlifecycle: {lc}\nmaker_run: ''\nclaimed_by: ''\nclaimed_at: ''\ndone_at: ''\nscope: {{unit: unit-07}}\n---\n")
+        assert blind(ok2, REG2, MINTED) == [], (lc, blind(ok2, REG2, MINTED)); n += 1
+    w(os.path.join(REG2, "B-4.md"),
+      "---\ninstance_id: B-4\ntype_id: PDF-APPLY\nlifecycle: RUNNING\nmaker_run: ''\nclaimed_by: ''\nscope: {unit: unit-07}\n---\n")
+    bad(blind(ok2, REG2, MINTED), "empty maker_run")
+    w(os.path.join(REG2, "B-4.md"),
+      "---\ninstance_id: B-4\ntype_id: PDF-APPLY\nlifecycle: HELD\nmaker_run: ''\nclaimed_by: ''\ndone_at: '2026-12-17T00:00:00+00:00'\nscope: {unit: unit-07}\n---\n")
+    bad(blind(ok2, REG2, MINTED), "empty maker_run")
+    os.remove(os.path.join(REG2, "B-4.md"))
     w(os.path.join(REG2, "B-3.md"), "---\ninstance_id: B-3\ntype_id: PDF-APPLY\nlifecycle: DONE\nmaker_run: run-7\nscope: {unit: '7'}\n---\n")
     bad(blind(ok2, REG2, MINTED), "does not match unit naming")
     os.remove(os.path.join(REG2, "B-3.md"))

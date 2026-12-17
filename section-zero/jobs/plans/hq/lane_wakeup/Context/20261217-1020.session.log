@@ -1,0 +1,57 @@
+session_id: ctx-worker-20261217-1020-23694-1797520871
+10:21:20 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:21:21 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause
+10:21:21 step 2 RUN head -20 plans/hq/lane_wakeup/Context/20261217-1017.md && ls plans/hq/lane_wakeup/Context/20261217-1017-resp.md
+10:21:21 step 2 EXIT 0 [WAKEUP · Context · MINIMAL] 1017
+10:21:21 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1020 --side ravi --claim
+10:21:44 step 3 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1']
+10:21:53 step 4 RUN sed -n '1,120p' plans/job_instances/OPS-LANE-WAKEUP-noema-R4.md
+10:21:53 step 4 EXIT 0 ---
+10:21:53 step 5 RUN cat plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-WAKEUP-noema-R4.md
+10:21:53 step 5 EXIT 0 [WAKEUP · Forward · STANDARD] 0615
+10:21:53 step 6 RUN ls plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-WAKEUP-noema-R4* plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4* 2>&1; sed -n '1,80p' plans/job_instances/OPS-LANE-WAKEUP-ravi-R4.md
+10:21:53 step 6 EXIT 0 plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md
+10:22:02 step 7 RUN grep -E '^(instance_id|lifecycle|claimed_by|claimed_at|done_at|own_minutes|attempts|type_version):' plans/job_instances/OPS-LANE-WAKEUP-noema-R4.md plans/job_instances/OPS-LANE-WAKEUP-ravi-R4.md; tail -30 plans/job_instances/OPS-LANE-WAKEUP-noema-R4.md
+10:22:02 step 7 EXIT 0 plans/job_instances/OPS-LANE-WAKEUP-noema-R4.md:instance_id: OPS-LANE-WAKEUP-noema-R4
+10:22:02 step 8 RUN python3 - << 'PY'
+import yaml,subprocess,sys
+# yaml may not? try
+try:
+ import yaml
+except Exception as e:
+ print('no yaml',e); sys.exit(2)
+for iid in ['OPS-LANE-WAKEUP-noema-R4']:
+ t=open(f'plans/job_instances/{iid}.md').read(); fm=t.split('---')[1]; d=yaml.safe_load(fm)
+ for i,dl in enumerate(d['deliverables']):
+  p=subprocess.run(dl['check'],shell=True); print(iid,i,dl['kind'],'exit',p.returncode)
+PY
+10:22:02 step 8 EXIT 1 Traceback (most recent call last):
+10:22:02 step 9 RUN head -15 plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md
+10:22:02 step 9 EXIT 0 [WAKEUP · Context · STANDARD] 0502
+10:22:13 step 10 RUN python3 plans/core/jobs/jobs.py --help 2>&1 | head -60
+10:22:13 step 10 EXIT 0 usage: jobs.py [-h]
+10:22:13 step 11 RUN grep -rn 'deliverables' plans/core/jobs/*.py | head -40
+10:22:13 step 11 EXIT 0 plans/core/jobs/adhoc_checks.py:2:"""adhoc_checks — proof gate for AD-HOC deliverables (Noema AD-HOC r6).
+10:22:21 step 12 RUN python3 plans/core/jobs/jobs.py run-checks --help
+10:22:21 step 12 EXIT 0 usage: jobs.py run-checks [-h] [--live] instance
+10:22:21 step 13 RUN python3 plans/core/jobs/jobs.py run-checks OPS-LANE-WAKEUP-noema-R4
+10:22:22 step 13 EXIT 0 check tldr exit 0
+10:22:32 step 14 RUN ls -l plans/hq/lane_wakeup/Forward/*0615* plans/hq/lane_wakeup/Forward/*noema-R4* 2>&1; head -5 plans/hq/lane_wakeup/Forward/20261217-0615.session.log 2>&1; grep -c SKIP plans/hq/lane_wakeup/Forward/20261217-0615.session.log 2>&1
+10:22:32 step 14 EXIT 2 -rw-rw---- 1 root nogroup  605 Dec 17 10:19 plans/hq/lane_wakeup/Forward/20261217-0615-resp.md
+10:22:32 step 15 RUN diff plans/hq/lane_wakeup/Forward/20261217-0615.md plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-WAKEUP-noema-R4.md && echo IDENTICAL
+10:22:32 step 15 EXIT 0 IDENTICAL
+10:22:32 step 16 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx1020-asks-open.txt; wc -l ~/workspace/scratch/ctx1020-asks-open.txt; head -5 ~/workspace/scratch/ctx1020-asks-open.txt; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+10:22:32 step 16 EXIT 0 seen
+10:22:38 step 17 RUN cat plans/hq/lane_wakeup/Forward/20261217-0615-resp.md
+10:22:38 step 17 EXIT 0 [LANE RESPONSE] Forward 0615
+10:22:38 step 18 RUN cd ~/workspace/section-zero/repo && git ls-tree -r --name-only FETCH_HEAD -- plans/hq/lane_wakeup/Forward/ | grep -E '0615|noema-R4'
+10:22:38 step 18 EXIT 1 no output
+10:22:46 step 19 RUN cd ~/workspace/section-zero/repo && git ls-tree --name-only FETCH_HEAD | head -20; git log -1 --oneline FETCH_HEAD
+10:22:46 step 19 EXIT 0 LICENSE-CODE
+10:22:56 step 20 RUN cd ~/workspace/section-zero/repo && git ls-tree -r --name-only FETCH_HEAD -- section-zero/plans/hq/lane_wakeup/Forward/ | grep -E '0615|noema-R4'; git ls-tree FETCH_HEAD section-zero/plans/job_instances/OPS-LANE-WAKEUP-noema-R4.md
+10:22:57 step 20 EXIT 0 no output
+10:24:13 step 21 RUN python3 ~/workspace/scratch/write1020.py
+10:24:13 DECIDE review verdict evidence green 2/2, recommend agent stamp yes, findings routed not worker-stamped
+10:24:13 step 21 EXIT 0 [WAKEUP · Context · STANDARD] 1020
+10:24:23 step 22 RUN python3 plans/context/jobcommit.py TLDR-1020 'Context wakeup 1020 review OPS-LANE-WAKEUP-noema-R4' --files plans/hq/lane_wakeup/Context/20261217-1020.md plans/hq/lane_wakeup/Context/20261217-1020.session.log plans/hq/asks.jsonl --author ravi
+10:24:27 step 22 EXIT 0 2026-12-17 10:24:27 QUEUED TLDR-1020 report/done: Context wakeup 1020 review OPS-LANE-WAKEUP-noema-R4 (4 files, depth 519)

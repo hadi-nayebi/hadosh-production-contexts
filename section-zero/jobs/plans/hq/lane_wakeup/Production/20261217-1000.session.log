@@ -1,0 +1,13 @@
+session_id: prod-20261217-1000-worker
+10:00:02 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+10:00:04 step 1 EXIT 0 FETCH_HEAD 9ff79b364, gc/shallow.lock repack fatal repeat A-122
+10:00:30 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+10:00:31 step 2 EXIT 0 seen ok, 49 open repeated asks, lens communication
+10:01:00 step 3 RUN cat prev Production 0953 TLDR+resp
+10:01:01 step 3 EXIT 0 prev picked none, resp exit none no lesson/diagnosis repeat A-298
+10:01:10 step 4 DECIDE claim production via lane_wake Production-1000
+10:01:21 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1000 --side ravi --run-kind production --claim
+10:01:45 step 5 EXIT 4 NONE claimable, 4 noema-side skips, blocked own PDF-FRESH-CHECK-U6-noema-R12, unlocked 0
+10:01:50 step 6 RUN head -60 plans/plan/PIPELINE.md
+10:01:51 step 6 EXIT 0 PIPELINE 2026-12-17T14:17:59Z claimable 4 noema/test, ravi/test 0, stars 37/505
+10:02:02 step 7 DECIDE picked none caught up, no new ask (all repeats), write TLDR + jobcommit TLDR-P1000

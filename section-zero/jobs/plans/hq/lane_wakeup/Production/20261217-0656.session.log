@@ -1,0 +1,22 @@
+session_id: prod0656-20261217-9f3d
+06:55:49 step 1 RUN cd ~/workspace/section-zero/polish && ls plans/job_types/ops/OPS-LANE-WAKEUP.md && date
+06:55:49 step 1 EXIT 0 polish dir, OPS-LANE-WAKEUP.md present, 20261217-0655 EST
+06:55:55 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15)
+06:55:55 step 2 EXIT 0 worker layer: pick, execute, seal, commit, report; never review own output, never post team/HQ
+06:56:10 step 3 RUN ls -t plans/hq/lane_wakeup/Production/; cat 20261217-0651.md + 0651-resp.md + 0651.session.log
+06:56:10 step 3 EXIT 0 prev 0651 picked none exit4 all noema-side caught up; resp exit: none, no lesson/diagnosis
+06:56:24 step 4 DECIDE stamp 20261217-0656, worker Production-0656, session prod0656-20261217-9f3d
+06:56:41 step 5 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+06:56:42 step 5 EXIT 0 FETCH_HEAD 5987a5b6b fresh; gc.log/shallow.lock repack fatal warning (repeat)
+06:56:54 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr && python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+06:56:54 step 6 EXIT 0 seen; 49 open asks all REPEATED A-49..A-321
+06:57:13 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0656 --side ravi --run-kind production --claim
+06:57:35 step 7 EXIT 4 NONE claimable: 4 distinct candidates all side noema != ravi; review instead PDF-PANEL-IMAGE-U7S4P9-noema-REG3; blocked own PDF-FRESH-CHECK-U6-noema-R12, unlocked 0
+06:57:43 step 8 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+06:57:43 step 8 EXIT 0 production
+06:57:50 step 9 RUN head -90 plans/plan/PIPELINE.md; grep -n -i "production\|claimable-ahead\|stars" plans/plan/PIPELINE.md | head -40
+06:57:50 step 9 EXIT 0 PIPELINE gen 2026-12-17T11:40:01Z claimable 4 (noema/test 4, ravi/test 0), claimable-ahead ravi 0/0 noema 4/4, stars 37/505, RED LANE EMPTY ravi-builder+ravi-reviewer PDF-LEGIBILITY depth 0/2; graduated production held/calibration, caught up
+06:57:55 step 10 DECIDE picked none, no new ask (findings repeats A-305/A-208/A-122/A-298/A-54), caught up -> graduation bottleneck, no MINT ask
+06:58:17 step 11 RUN write plans/hq/lane_wakeup/Production/20261217-0656.md (critique x2: bound lines once, picked-none stamps/checks/commit coherent, RUN count corrected 11->10)
+06:58:17 step 11 EXIT 0 TLDR written, checks 1/1, commit queued TLDR-P0656
+06:58:29 step 12 RUN python3 plans/context/jobcommit.py TLDR-P0656 "Production 0656 picked none caught up" --files plans/hq/lane_wakeup/Production/20261217-0656.md plans/hq/lane_wakeup/Production/20261217-0656.session.log plans/hq/asks.jsonl --author ravi

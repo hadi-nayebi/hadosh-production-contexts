@@ -1,0 +1,15 @@
+session_id: ctx-worker-20261217-0839-fe2e84c9
+08:40:07 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+08:40:10 step 1 EXIT 0 fetch done; FETCH_HEAD ef8f52bd0
+08:40:22 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0839 --side ravi --claim
+08:41:33 step 2 EXIT 4 lane_wake output in scratch ctx-lane_wake-0839.txt
+08:41:50 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+08:41:50 step 3 EXIT 0 asks seen --job sz-ctx-lane-tldr
+08:41:50 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+08:41:51 step 3 EXIT 0 asks open --job sz-ctx-lane-tldr
+08:41:51 step 3 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+08:41:51 step 3 EXIT 0 asks lens --job sz-ctx-lane-tldr --next
+08:42:26 step 4 DECIDE picked none exit4; write TLDR with repeat asks A-301/A-331/A-99/A-209/A-166, no new ask minted for repeats
+08:42:26 step 4 EXIT 0 TLDR written plans/hq/lane_wakeup/Context/20261217-0839.md
+08:42:40 step 5 RUN python3 plans/context/jobcommit.py TLDR-0839 "Context wakeup 0839 picked none" --files plans/hq/lane_wakeup/Context/20261217-0839.md plans/hq/lane_wakeup/Context/20261217-0839.session.log plans/hq/asks.jsonl --author ravi
+08:42:45 step 5 EXIT 0 jobcommit TLDR-0839

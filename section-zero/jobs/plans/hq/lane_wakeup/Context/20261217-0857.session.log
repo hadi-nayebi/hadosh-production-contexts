@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261217-0857-5a58128c
+08:57:32 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+08:57:34 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+08:57:34 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0857 --side ravi --claim
+08:58:35 step 2 EXIT 5 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1'] ESCALATION resp-debt Context debt=6 oldest 20261216-0944:
+08:58:35 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+08:58:35 step 3 EXIT 0 seen 
+08:58:35 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+08:58:35 step 4 EXIT 0 🔴 REPEATED A-47 MINT · Mint a ravi-side Context-lane instance so Context lane stops idling; all 5 candidates are noema-side · evidence: lane_wake exit 4 at 1918, SKIPPED ASSET-ADOPT-U7T-noema-R6,
+08:58:35 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+08:58:36 step 5 EXIT 0 production 
+08:59:05 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-LEGIBILITY-U9-ravi-R14
+08:59:06 step 6 EXIT 0 PDF-LEGIBILITY-U9-ravi-R14                    PENDING    p0 C3:no paired copy PDF-LEGIBILITY-U9-noema-R14 
+08:59:18 DECIDE critique verdict flagged: audit C3 no paired noema-R14, objective claims pair refills both sides
+08:59:18 step 7 RUN python3 plans/core/jobs/jobs.py critique PDF-LEGIBILITY-U9-ravi-R14 --pass 1 --by Context --side ravi --verdict flagged --note ...
+08:59:20 step 7 EXIT 0 ENG-COMMIT QUEUED ENG-critique-08591915 1 file(s) 2026-12-17 08:59:20 QUEUED ENG-critique-08591915 catalog/done (rowless): engine critique: PDF-LEGIBILITY-U9-ravi-R14 (1 files, depth 506) CRITIQUE PDF-LEGIBILITY-U9-ravi-R14 pass 1 flagged by Context 
+09:00:01 step 8 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C317 --what paired-U9-R14 ...
+09:00:01 step 8 EXIT 0 A-342 
+09:00:25 step 9 RUN python3 plans/context/jobcommit.py TLDR-0857 context-wakeup --files plans/hq/lane_wakeup/Context/20261217-0857.md plans/hq/lane_wakeup/Context/20261217-0857.session.log plans/hq/asks.jsonl --author ravi
+09:00:28 step 9 EXIT 0 2026-12-17 09:00:28 QUEUED TLDR-0857 end/done: Context wakeup 0857 critique flagged (4 files, depth 508) 

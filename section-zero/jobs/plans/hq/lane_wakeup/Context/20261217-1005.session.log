@@ -1,0 +1,11 @@
+session_id: ctx-worker-20261217-1005-15409
+10:05:57 step 1 RUN git fetch muse/sz-jobs + lane_wake claim
+10:06:35 step 1 EXIT 4 picked none, candidates skipped side/lane
+10:06:35 step 2 RUN asks seen/open/lens
+10:07:08 step 2 EXIT 0 asks seen/open/lens communication
+10:07:08 step 3 RUN read previous TLDR 1002 format
+10:07:08 step 3 EXIT 0 format confirmed
+DECIDE picked none exit4; reuse existing asks A-301/A-166/A-99/A-209/A-47, no duplicate mint ask
+10:07:08 step 4 RUN write TLDR 1005 with open asks
+10:07:08 step 4 EXIT 0 TLDR written
+10:07:08 step 5 RUN jobcommit TLDR-1005

@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261217-0735-30458
+07:35:53 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+07:35:53 step 1 EXIT 0 seen 
+07:35:53 step 2 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+07:35:53 step 2 EXIT 0 🔴 REPEATED A-47 MINT · Mint a ravi-side Context-lane instance so Context lane stops idling; all 5 candidates are noema-side · evidence: lane_wake exit 4 at 1918, SKIPPED ASSET-ADOPT-U7T-noema-R6,
+07:35:53 step 3 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+07:35:53 step 3 EXIT 0 allocation 
+07:36:03 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0735 --side ravi --claim
+07:36:48 step 4 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1'] ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing 
+07:37:07 step 5 RUN grep counts claim.out; grep blocked instance; git fetch repo
+07:37:09 step 5 EXIT 0 counts/blocked/fetch above
+07:37:33 DECIDE picked none exit4, TLDR MINIMAL, repeat asks not reworded
+07:37:33 step 6 RUN write TLDR 20261217-0735.md
+07:37:33 step 6 EXIT 0 TLDR written
+07:37:44 step 7 RUN python3 plans/context/jobcommit.py TLDR-0735 Context wakeup picked none --files TLDR sessionlog asks --author ravi
+07:37:44 step 7 EXIT 0 2026-12-17 07:37:44 QUEUED TLDR-0735 catalog/done (rowless): Context wakeup 0735 picked none exit4 (3 files, depth 361) 

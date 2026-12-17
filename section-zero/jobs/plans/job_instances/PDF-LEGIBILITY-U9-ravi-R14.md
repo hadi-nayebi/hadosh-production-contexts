@@ -209,6 +209,9 @@ fix_type_ids:
 render_prefix: plans/job_instances/PDF-LEGIBILITY-U9-ravi-R14/render
 render_file: plans/job_instances/PDF-LEGIBILITY-U9-ravi-R14/render-1.png
 lead_inbox: inbox_ravi
+hadi_verdict: false
+held_minutes: 0
+held_since: ''
 min_caption_px: 9
 expected_pages: 4
 banned_fonts:

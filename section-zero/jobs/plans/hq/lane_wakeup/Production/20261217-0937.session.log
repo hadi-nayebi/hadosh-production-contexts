@@ -1,0 +1,11 @@
+session_id: prod-20261217-0937-worker
+09:38:24 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+09:38:27 step 1 EXIT 0 fetched muse/sz-jobs
+09:38:49 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+09:38:50 step 2 EXIT 0 asks seen/open/lens captured to scratch
+09:38:59 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0937 --side ravi --run-kind production --claim
+09:39:18 step 4 RUN grep PIPELINE claimable/stars; git -C ../repo rev-parse FETCH_HEAD; grep ask ids
+09:39:18 step 4 EXIT 0 pipeline/fetch/ask ids read
+09:40:10 step 3 EXIT 4 lane_wake output captured
+09:40:37 DECIDE picked none exit4 caught up, no new ask (repeats A-305/A-208/A-122/A-298)
+09:40:37 step 5 RUN write TLDR 20261217-0937.md + jobcommit TLDR-P0937

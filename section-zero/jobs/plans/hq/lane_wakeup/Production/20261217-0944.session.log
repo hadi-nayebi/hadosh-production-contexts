@@ -1,0 +1,19 @@
+session_id: prod-20261217-0944-worker
+09:44:25 step 1 RUN cd ~/workspace/section-zero/polish && date; ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py; mkdir -p plans/hq/lane_wakeup/Production ~/workspace/scratch
+09:44:25 step 1 EXIT 0 type, picker, asks present
+09:44:30 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15); cd repo && git fetch -q --depth 1500 origin muse/sz-jobs
+09:44:33 step 2 EXIT 0 FETCH_HEAD e58139f91; gc.log/shallow.lock repack fatal on stderr (F3, A-122)
+09:44:40 step 3 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20; asks.py seen/open/lens --job sz-prod-lane-tldr
+09:44:41 step 3 EXIT 0 seen ok, 49 open repeated asks, lens allocation
+09:44:45 step 4 RUN read prev Production 20261217-0941.md
+09:44:45 step 4 EXIT 0 prev picked none exit 4 caught up
+09:44:59 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0944 --side ravi --run-kind production --claim
+09:45:43 step 5 EXIT 4 NONE claimable, 4 noema-side skips, blocked own PDF-FRESH-CHECK-U6-noema-R12, unlocked 0
+09:45:50 step 6 RUN head -40 plans/plan/PIPELINE.md; grep exit/lesson/diagnosis 20261217-0941-resp.md
+09:45:50 step 6 EXIT 0 PIPELINE 14:17:59Z claimable 4 noema/test ravi 0; prev resp exit: none only (F4, A-298)
+09:45:53 step 7 RUN asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod0944-open.txt
+09:45:53 step 7 EXIT 0 49 lines
+09:45:57 step 8 RUN date; grep prev resp; ls 20261217-0944*
+09:45:57 step 8 EXIT 2 no 0944 files yet (expected); exit: none confirmed
+09:46:00 DECIDE picked none caught up, graduation bottleneck, no new ask (all findings repeats A-305/A-208/A-122/A-298), lens allocation repeat A-305
+09:46:00 step 9 RUN write 20261217-0944.md + 20261217-0944.session.log; jobcommit TLDR-P0944

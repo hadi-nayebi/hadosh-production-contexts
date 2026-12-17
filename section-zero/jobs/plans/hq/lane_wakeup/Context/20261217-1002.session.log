@@ -1,0 +1,22 @@
+session_id: sz-ctx-worker-20261217-1002-7f3a
+10:02:43 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:02:45 step 1 EXIT 0 fresh git fetch
+10:02:45 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+10:03:01 step 2 EXIT 0 read OPS-LANE-WAKEUP v15
+10:03:01 step 3 RUN ls -t plans/hq/lane_wakeup/Context/ | head -20
+10:03:02 step 3 EXIT 0 listed previous Context wakes
+10:03:02 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+10:03:08 step 4 EXIT 0 asks seen/open/lens growth, many repeated
+10:03:08 step 5 RUN cat plans/hq/lane_wakeup/Context/20261217-0959.md; cat plans/hq/lane_wakeup/Context/20261217-0959-resp.md
+10:03:22 step 5 EXIT 0 previous 0959 pair read, picked none
+10:03:22 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1002 --side ravi --claim
+10:03:57 step 6 EXIT 4 lane_wake claim output in scratch
+10:04:16 step 7 RUN grep -c MINT-ON-EMPTY/SKIPPED and categories in scratch lane_wake output
+10:04:16 step 7 EXIT 0 counted mint/skipped categories
+10:04:16 DECIDE picked none exit4; TLDR MINIMAL none/none; findings resp-debt, blocked own, FETCH_HEAD gate (A-166 escalation), mint starvation
+10:04:55 step 8 RUN python3 ~/workspace/scratch/ctx-1002-write-tldr.py
+10:04:55 step 8 EXIT 0 TLDR written with open asks appended
+10:04:55 step 9 RUN grep bound-line counts + head of TLDR
+10:05:11 step 9 EXIT 0 bound lines each once, 72-line TLDR
+10:05:11 step 10 RUN python3 plans/context/jobcommit.py TLDR-1002 "Context wakeup 1002 picked none" --files plans/hq/lane_wakeup/Context/20261217-1002.md plans/hq/lane_wakeup/Context/20261217-1002.session.log plans/hq/asks.jsonl --author ravi
+10:05:13 step 10 EXIT 0 jobcommit TLDR-1002

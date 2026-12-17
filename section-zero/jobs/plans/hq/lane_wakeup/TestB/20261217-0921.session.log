@@ -1,0 +1,14 @@
+session_id: worker-testb-20261217-0921-969accca
+09:22:19 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+09:22:23 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause
+09:22:33 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+09:22:34 step 2 EXIT 0 open 66 lines, lens production
+09:22:52 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0921 --side ravi --claim
+09:23:39 step 3 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+09:24:19 DECIDE fetch head eeb06b20e read despite gc shallow.lock warning, known repeat in earlier logs; picked none exit4 repeat A-324, no new ask
+09:24:19 step 4 RUN python3 ~/workspace/scratch/testb0921-write.py
+09:24:19 step 4 EXIT 0 TLDR written
+09:24:35 step 5 RUN python3 bound-line check on 20261217-0921.md
+09:24:35 step 5 EXIT 0 bound-line check
+09:24:46 step 6 RUN python3 plans/context/jobcommit.py TLDR-B0921 'TestB wakeup 0921 picked none exit4' --files plans/hq/lane_wakeup/TestB/20261217-0921.md plans/hq/lane_wakeup/TestB/20261217-0921.session.log plans/hq/asks.jsonl --author ravi
+09:24:47 step 6 EXIT 0 queued TLDR-B0921

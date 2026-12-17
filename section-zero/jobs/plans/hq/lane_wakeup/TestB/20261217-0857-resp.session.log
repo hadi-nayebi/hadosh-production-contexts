@@ -1,0 +1,4 @@
+session_id: reviews-agent-20261217-0857-b2
+step 1 RUN verify audit/instance/pair absence
+step 1 EXIT 0 C3 confirmed
+DECIDE accept exit pass lesson none

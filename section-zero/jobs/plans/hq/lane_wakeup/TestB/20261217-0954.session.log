@@ -1,0 +1,74 @@
+session_id: worker-testb-20261217-0954-0122ba6c
+09:55:03 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci %s" FETCH_HEAD
+09:55:05 step 1 EXIT 0 fatal: failed to run repack
+09:55:14 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+09:55:14 step 2 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+09:55:18 step 3 RUN ls -t plans/hq/lane_wakeup/TestB/*.md | head -6; echo ---; ls plans/hq/lane_wakeup/TestB/ | tail -20
+09:55:18 step 3 EXIT 0 TEST-OPS-LANE-WAKEUP-ravi-R2.session.log
+09:55:24 step 4 RUN cat plans/hq/lane_wakeup/TestB/20261217-0951.md; echo =====RESP=====; cat plans/hq/lane_wakeup/TestB/20261217-0951-resp.md
+09:55:24 step 4 EXIT 0 🎯 A-324 MINT · Drain or except PDF-FRESH-CHECK backlog freeze so mint-on-empty can mint for TestB (repeat, not reworded) · evidence TestB 0951 lane_wake exit4 NONE claimable, MINT-
+09:55:35 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0954 --side ravi --claim; echo PICKER_EXIT=$?
+09:56:48 step 5 EXIT 0 PICKER_EXIT=4
+09:57:01 step 6 RUN python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py seen --job sz-testb-lane-tldr; echo SEEN_EXIT=$?; python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py open --job sz-testb-lane-tldr; echo OPEN_EXIT=$?; python3 /home/hatch/workspace/section-zero/polish/plans/hq/asks.py lens --job sz-testb-lane-tldr --next; echo LENS_EXIT=$?
+09:57:02 step 6 EXIT 0 LENS_EXIT=0
+09:57:55 DECIDE picked none exit4 repeat of 0951: no new ask, repeat A-324 MINT + A-340; lens production = lane idle, mint-on-empty blocked by backlog freeze
+09:58:15 step 7 RUN python3 ~/workspace/scratch/build-tldr-testb-0954.py && cat plans/hq/lane_wakeup/TestB/20261217-0954.md
+09:58:15 step 7 EXIT 0 🎯 A-324 MINT · Drain or except PDF-FRESH-CHECK backlog freeze so mint-on-empty can mint for TestB (repeat, not reworded) · evidence TestB 0954 lane_wake exit4 NONE claimable, MINT-
+09:58:23 step 8 RUN python3 - <<PYEOF
+import re,subprocess
+t=open("plans/job_types/ops/OPS-LANE-WAKEUP.md").read()
+checks=re.findall(r"\"check\": \"(python3 -c .*?)\"\}",t)
+print("checks found",len(checks))
+rf="plans/hq/lane_wakeup/TestB/20261217-0954.md"
+for i,c in enumerate(checks):
+    cmd=c.replace("<report_file>",rf).replace("<lane>","TestB")
+    p=subprocess.run(cmd,shell=True,capture_output=True,text=True)
+    print(i+1,"exit",p.returncode,p.stdout[-200:],p.stderr[-200:])
+PYEOF
+09:58:23 step 8 EXIT 0 SyntaxError: unexpected character after line continuation character
+09:58:32 step 9 RUN python3 - <<PYEOF
+import subprocess
+try:
+    import yaml
+except ImportError:
+    print("no yaml"); raise SystemExit(2)
+t=open("plans/job_types/ops/OPS-LANE-WAKEUP.md").read()
+fm=t.split("---")[1]
+d=yaml.safe_load(fm)
+rf="plans/hq/lane_wakeup/TestB/20261217-0954.md"
+for i,dl in enumerate(d["deliverables"]):
+    cmd=dl["check"].replace("<report_file>",rf).replace("<lane>","TestB")
+    p=subprocess.run(cmd,shell=True,capture_output=True,text=True)
+    print(i+1,dl["kind"],"exit",p.returncode,p.stderr[-300:])
+PYEOF
+09:58:32 step 9 EXIT 1                                          ^
+09:58:41 step 10 RUN python3 - <<PYEOF
+import subprocess, yaml
+lines=open("plans/job_types/ops/OPS-LANE-WAKEUP.md").read().splitlines()
+idx=[i for i,l in enumerate(lines) if l.rstrip()=="---"]
+fm="\n".join(lines[idx[0]+1:idx[1]])
+d=yaml.safe_load(fm)
+rf="plans/hq/lane_wakeup/TestB/20261217-0954.md"
+for i,dl in enumerate(d["deliverables"]):
+    cmd=dl["check"].replace("<report_file>",rf).replace("<lane>","TestB")
+    p=subprocess.run(cmd,shell=True,capture_output=True,text=True)
+    print(i+1,dl["kind"],"exit",p.returncode,p.stderr[-300:])
+PYEOF
+09:58:41 step 10 EXIT 0 2 instance exit 0
+09:58:56 step 11 RUN python3 - <<PYEOF
+import re,math,datetime
+p="plans/hq/lane_wakeup/TestB/20261217-0954.md"
+t=open(p).read()
+mins=max(1,math.ceil((datetime.datetime.now()-datetime.datetime(2026,12,17,9,54,38)).total_seconds()/60))
+t=re.sub(r"own \d+ min · wall \d+ min",f"own {mins} min · wall {mins} min",t)
+t=t.replace("session: RUN 9","session: RUN 12")
+open(p,"w").write(t)
+print("updated own",mins,datetime.datetime.now())
+PYEOF
+09:58:56 step 11 EXIT 0 updated own 5 2026-12-17 09:58:56.222413
+09:59:07 step 12 RUN ls -l plans/hq/asks.jsonl plans/hq/lane_wakeup/TestB/20261217-0954.md plans/hq/lane_wakeup/TestB/20261217-0954.session.log; date +%H:%M:%S
+09:59:07 step 12 EXIT 0 09:59:07
+09:59:19 step 13 RUN sed -i "s/session: RUN 12/session: RUN 14/" plans/hq/lane_wakeup/TestB/20261217-0954.md && grep "^session:" plans/hq/lane_wakeup/TestB/20261217-0954.md
+09:59:19 step 13 EXIT 0 session: RUN 14 · DECIDE 1 · UNCLEAR 0 · BLOCKED 0 · SKIP 0
+09:59:25 step 14 RUN python3 plans/context/jobcommit.py TLDR-B0954 "TestB wakeup 0954 picked none exit4 backlog freeze repeat A-324" --files plans/hq/lane_wakeup/TestB/20261217-0954.md plans/hq/lane_wakeup/TestB/20261217-0954.session.log plans/hq/asks.jsonl --author ravi; echo JOBCOMMIT_EXIT=$?
+09:59:32 step 14 EXIT 0 JOBCOMMIT_EXIT=0

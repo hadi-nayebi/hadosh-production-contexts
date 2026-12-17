@@ -1,0 +1,20 @@
+session_id: prod0659-20261217-c7e1
+06:59:05 step 1 RUN cd ~/workspace/section-zero/polish && pwd && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py; mkdir -p scratch plans/hq/lane_wakeup/Production
+06:59:05 step 1 EXIT 0 polish tree, 20261217-0659 EST, type/picker/asks present
+06:59:20 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+06:59:22 step 2 EXIT 0 FETCH_HEAD 610757f8f queueR416; gc.log/shallow.lock repack fatal warning (repeat)
+06:59:30 step 3 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md (v15) + plans/AGENTS.md + plans/job_types/AGENTS.md
+06:59:30 step 3 EXIT 0 worker layer only: pick/execute/seal/commit/report, no team/HQ post, no self-review
+06:59:40 step 4 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20; cat 20261217-0656.md + 20261217-0651-resp.md
+06:59:40 step 4 EXIT 0 prev 0656 picked none (noema-side only), resp not yet present; 0651 resp exit: none
+07:00:10 step 5 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+07:00:11 step 5 EXIT 0 seen; 45 open asks all REPEATED (A-49..A-321); lens growth
+07:00:20 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0659 --side ravi --run-kind production --claim
+07:00:47 step 6 EXIT 4 NONE claimable: 4 distinct candidates all side noema != ravi (PDF-LEGIBILITY-U6-noema-R10, OPS-LANE-WAKEUP-noema-R4, OPS-LANE-RESPOND-noema-R5, OPS-LANE-WAKEUP-noema-R3-R; WAKEUP pair also named-lane Execute/Forward != Production); review instead PDF-PANEL-IMAGE-U7S4P9-noema-REG3; blocked own PDF-FRESH-CHECK-U6-noema-R12, unlocked 0
+07:00:55 step 7 RUN head/grep plans/plan/PIPELINE.md (generated 2026-12-17T11:40:01Z)
+07:00:55 step 7 EXIT 0 claimable 4 (noema/test 4, ravi/test 0), claimable-ahead ravi 0/0 vs noema 4/4, stars 37/505, RED LANE EMPTY ravi-builder+ravi-reviewer PDF-LEGIBILITY 0/2, RED REVIEW OVERDUE PDF-SEG-IMAGE-U7S4-ravi-REG3 41m
+07:01:00 step 8 DECIDE picked none is caught up/calibration-held for graduated production, not owed-and-unminted: no new MINT ask (repeat A-305 covers ravi starvation); graduation is bottleneck, move lane capacity to graduation work
+07:02:00 step 9 RUN write plans/hq/lane_wakeup/Production/20261217-0659.md + shape check (bound lines once, picked-none stamps none/none, queued TLDR-P0659)
+07:02:00 step 9 EXIT 0 shape ok, checks 1/1
+07:02:10 step 10 RUN python3 plans/context/jobcommit.py TLDR-P0659 "Production 0659 picked none caught up" --files plans/hq/lane_wakeup/Production/20261217-0659.md plans/hq/lane_wakeup/Production/20261217-0659.session.log plans/hq/asks.jsonl --author ravi
+07:02:06 step 10 EXIT 0 QUEUED TLDR-P0659 catalog/done rowless, 3 files, depth 282 (queued, not landed)

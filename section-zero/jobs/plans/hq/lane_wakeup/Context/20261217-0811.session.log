@@ -1,0 +1,33 @@
+session_id: ctx-worker-20261217-0811-a16b4b2d
+08:11:49 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+08:11:49 step 1 EXIT 0 ---
+08:12:02 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+08:12:02 step 3 RUN ls -t plans/hq/lane_wakeup/Context/ | head -20
+08:12:03 step 3 EXIT 0 20261217-0811.session.log
+08:12:05 step 2 EXIT 0 c4c451118 queueR425 n-2510 mint_critique C38 counters gate, answers r-1645
+08:12:12 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; echo ---; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; echo ---; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+08:12:13 step 4 EXIT 0 seen
+08:12:24 step 5 RUN cat plans/hq/lane_wakeup/Context/20261217-0805.md
+08:12:24 step 5 EXIT 0 [WAKEUP · Context · MINIMAL] 0805
+08:12:32 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0811 --side ravi --claim; echo LANE_EXIT=$?
+08:12:56 step 6 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1']
+08:13:09 step 7 RUN date +%H:%M:%S; grep -E '^(lifecycle|claimed_by):' plans/job_instances/PDF-PANEL-IMAGE-U7S2P4-ravi-REG1.md | head -4; grep -c '^.* step .* RUN ' plans/hq/lane_wakeup/Context/20261217-0811.session.log; ls -l plans/hq/asks.jsonl
+08:13:09 step 7 EXIT 0 08:13:09
+08:13:20 DECIDE picked none exit 4, TLDR MINIMAL, findings repeat A-99/A-209/A-166/A-301/A-331, no new asks (never reword repeated)
+08:13:43 step 8 RUN python3 ~/workspace/scratch/build_tldr.py && head -14 plans/hq/lane_wakeup/Context/20261217-0811.md
+08:13:43 step 8 EXIT 0 wrote /home/hatch/workspace/section-zero/polish/plans/hq/lane_wakeup/Context/20261217-0811.md asks 49 session RUN 9
+08:13:59 step 9 RUN python3 -c "
+import re,sys
+t=open('plans/hq/lane_wakeup/Context/20261217-0811.md').read(); L=t.splitlines()
+ok = bool(re.fullmatch(r'\[WAKEUP · Context · MINIMAL\] 0811',L[0])) and 'stamps: handoff-free; claimed none · submitted none' in t and 'checks: 1/1 exit 0' in t and 'commit: queued TLDR-0811' in t and sum(1 for x in L if x.startswith('picked:'))==1
+print('TLDR check1-shape', 'exit 0' if ok else 'FAIL'); sys.exit(0 if ok else 1)
+" && python3 plans/context/jobcommit.py TLDR-0811 'Context wakeup 0811 picked none exit 4' --files plans/hq/lane_wakeup/Context/20261217-0811.md plans/hq/lane_wakeup/Context/20261217-0811.session.log plans/hq/asks.jsonl --author ravi
+08:14:00 step 9 EXIT 28 TLDR check1-shape exit 0
+08:14:20 step 10 RUN python3 plans/context/jobcommit.py TLDR-0811 'Context wakeup 0811 picked none exit 4' --files plans/hq/lane_wakeup/Context/20261217-0811.md plans/hq/lane_wakeup/Context/20261217-0811.session.log plans/hq/asks.jsonl --author ravi
+08:14:20 step 10 EXIT 28 jobcommit: REFUSED TLDR-0811 - /home/hatch/workspace/section-zero/polish/plans/jobs/ctx/13623.md body claim stamp "result: done-unreviewed 08:22 EST; plan-ready
+08:20:44 step 11 RUN python3 plans/context/jobcommit.py TLDR-0811 'Context wakeup 0811 picked none exit 4' --files plans/hq/lane_wakeup/Context/20261217-0811.md plans/hq/lane_wakeup/Context/20261217-0811.session.log plans/hq/asks.jsonl --author ravi
+08:20:44 step 11 EXIT 28 jobcommit: REFUSED TLDR-0811 - /home/hatch/workspace/section-zero/polish/plans/jobs/ctx/13623.md body claim stamp "result: done-unreviewed 08:22 EST; plan-ready
+08:21:48 step 12 RUN python3 plans/context/jobcommit.py TLDR-0811 'Context wakeup 0811 picked none exit 4' --files plans/hq/lane_wakeup/Context/20261217-0811.md plans/hq/lane_wakeup/Context/20261217-0811.session.log plans/hq/asks.jsonl --author ravi
+08:21:49 step 12 EXIT 28 jobcommit: REFUSED TLDR-0811 - /home/hatch/workspace/section-zero/polish/plans/jobs/ctx/13623.md body claim stamp "result: done-unreviewed 08:22 EST; plan-ready
+08:23:12 step 13 RUN python3 plans/context/jobcommit.py TLDR-0811 'Context wakeup 0811 picked none exit 4' --files plans/hq/lane_wakeup/Context/20261217-0811.md plans/hq/lane_wakeup/Context/20261217-0811.session.log plans/hq/asks.jsonl --author ravi
+08:23:21 step 13 EXIT 0 2026-12-17 08:23:21 QUEUED TLDR-0811 ?/done: Context wakeup 0811 picked none exit 4 (4 files, depth 3)
