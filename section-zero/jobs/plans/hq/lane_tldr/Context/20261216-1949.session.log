@@ -1,0 +1,19 @@
+session_id: 149a6acd-4dd1-4cb3-8e38-0ecd5ab79407
+19:49:37 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md; ls plans/hq/lane_tldr/Context/ | tail
+19:49:37 step 1 EXIT 0 OPS-LANE-TLDR v11 read; prev 1942 TLDR present, resp not yet (one wake)
+19:49:41 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+19:49:46 step 2 EXIT 0 open A-47 REPEATED, A-53 REPEATED, A-56; lens growth
+19:49:46 step 3 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+19:49:49 step 3 EXIT 0 fresh fetch
+19:49:54 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1949 --side ravi --claim
+19:51:26 step 4 EXIT 0 review fallback PDF-PANEL-IMAGE-u4p2-P1-noema-R1, 7 SKIPPED (2 noema build, 5 own-side SUBMITTED)
+19:51:26 step 5 RUN cat instance fm; ls deliverables; cat provenance + submit.md; cat partner submit
+19:51:40 step 5 EXIT 0 instance SUBMITTED maker Forward-1857; PNGs absent local tree but present in fresh git FETCH_HEAD; provenance+submit present
+19:51:41 step 6 RUN git show FETCH_HEAD:...P1-plate.png/P1.png/P1-mask.png/ref.png > scratch; sha256sum
+19:52:39 step 6 EXIT 0 checks 0-4 all exit 0 (scratch git bytes): comp0.765 seam0.378 inset0.611 halo0.033; viewed ref/plate/image composition kept text legible no forbidden trait
+19:52:39 step 7 DECIDE verdict yes; local PNG absence is sync lag, git bytes sha-match provenance; hq_note path correctly prefixed here vs ravi partner A-56
+19:52:39 step 8 RUN python3 plans/core/jobs/jobs.py review PDF-PANEL-IMAGE-u4p2-P1-noema-R1 --by ravi-Context-agent --verdict yes --evidence ...
+19:52:59 step 8 EXIT 0 review stamped DONE
+19:52:59 step 9 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp truth --what binary-sync-local-tree --evidence Context1949
+19:53:16 step 9 EXIT 0 ask A-58 added
+19:53:16 step 10 RUN write TLDR 20261216-1949.md; jobcommit TLDR-1949 --files instance TLDR session-log asks.jsonl --author ravi

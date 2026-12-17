@@ -1,0 +1,30 @@
+session_id: ctx-20261216-1923-worker
+19:25:23 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+19:25:25 step 1 EXIT 0 fresh head fetched
+19:27:00 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+19:27:00 step 2 EXIT 0 asks seen
+19:27:00 step 2 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+19:27:01 step 2 EXIT 0 asks open
+19:27:01 step 3 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+19:27:01 step 3 EXIT 0 lens
+19:27:37 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1923 --side ravi --claim
+19:27:50 step 4 EXIT 0 lane_wake claim
+19:30:24 step 5 RUN python3 plans/core/jobs/jobs.py review --help; sed -n "120,220p" plans/job_instances/ASSET-ADOPT-U6T-ravi-R5.md; cat plans/hq/inbox_ravi/ASSET-ADOPT-U6T-ravi-R5-submit.md
+19:30:24 step 5 EXIT 0 review help and instance read
+19:30:43 step 6 RUN python3 extract deliverable checks from ASSET-ADOPT-U6T-ravi-R5 front matter
+19:30:44 step 6 EXIT 0 checks extracted
+19:31:25 step 7 RUN bash ~/workspace/scratch/ctx-1923-check0.sh
+19:31:25 step 7 EXIT 0 deliverable check 0
+19:31:25 step 7 RUN bash ~/workspace/scratch/ctx-1923-check2.sh
+19:31:25 step 7 EXIT 0 deliverable check 2
+19:31:25 step 8 RUN jq entry + sha256sums + pdf pages recompute
+19:32:10 step 8 EXIT 0 claims recomputed match
+19:32:10 step 9 DECIDE verdict yes: checks 0,2 exit 0, 5 sampled claims true, diff_scope check needs seal-time BEFORE/AFTER dirs not present
+19:32:10 step 9 RUN python3 plans/core/jobs/jobs.py review ASSET-ADOPT-U6T-ravi-R5 --by Context-agent --verdict yes --evidence "..."
+19:32:10 step 9 EXIT 0 review stamp
+19:35:04 step 10 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp truth --what "Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review" --evidence "Context 1923 ASSET-ADOPT-U6T-ravi-R5 checks 0,2 exit 0, check1 diff_scope unrerunnable"
+19:35:04 step 10 EXIT 0 asks add
+19:37:45 step 11 RUN write TLDR plans/hq/lane_tldr/Context/20261216-1923.md
+19:37:45 step 11 EXIT 0 TLDR written
+19:37:45 step 12 RUN python3 plans/context/jobcommit.py TLDR-1923 "Context 1923 review fallback ASSET-ADOPT-U6T-ravi-R5 DONE" --files plans/job_instances/ASSET-ADOPT-U6T-ravi-R5.md plans/hq/lane_tldr/Context/20261216-1923.md plans/hq/lane_tldr/Context/20261216-1923.session.log plans/hq/asks.jsonl --author ravi
+19:37:53 step 12 EXIT 0 jobcommit queued

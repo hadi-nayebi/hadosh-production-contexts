@@ -81,7 +81,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U9-noema-R3
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 3 unit-09 (new input; R1 unit-08, R2 unit-10): independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf (sha256 80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e)
   cold against transcript/visual/structure standards and the locked transcript; blind, non-maker; both sides run this same input (noema copy-mint at claim); mint-ahead fill enqueued 2026-12-16 (noema-reviewer
@@ -145,12 +145,22 @@ history:
 - 2026-12-17T00:05:09+00:00 CLAIMABLE->CLAIMED by Reviews-1858
 - 2026-12-17T00:08:06+00:00 CLAIMED->RUNNING
 - 2026-12-17T00:08:06+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U9-noema-R3/fresh_check_80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e.md
+- 2026-12-17T00:55:39+00:00 SUBMITTED->IN_REVIEW by ravi-TestB-agent
+- 2026-12-17T00:55:39+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T00:25:09+00:00'
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: c02c20b8636eb0cc6625445eca6d2ee7e0d9913c
 seal_output: plans/job_instances/PDF-FRESH-CHECK-U9-noema-R3/fresh_check_80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e.md
+reviewed_at: '2026-12-17T00:55:39+00:00'
+review_wait_minutes: 47.5
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: reran 4 deliverable checks all PASS; rendered p2/p4 sampled 5 verdicts V5 FAIL typed captions, V8 FAIL 760x428 pdfimages, V6 FAIL baked backgrounds, P11 PASS cards between arrow clusters all
+    correct, V43 PASS borderline (typed caption cap, no balloon) 1/5 wrong within pass bar; partner ravi-R3 done 0.759 vs noema 0.81 divergence + V22 video-frame scope misapplied to captions routed as findings
+  at: '2026-12-17T00:55:39+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

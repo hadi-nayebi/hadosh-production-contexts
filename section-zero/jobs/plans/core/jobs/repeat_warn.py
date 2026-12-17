@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""repeat_warn.py — C219 repeated-warning detector (Hadi 2026-12-16 12:50: "a warning that
+repeats is a bug, not a status; any field stale/no-data/not-connected twice gets traced and
+fixed that turn"). Until now that rule was prose only (glossary C219 DESCRIBED-ONLY).
+
+Reads, per job, the run history (goal hidden_files/reports/HISTORY.jsonl `blocker` field,
+plus ⚠️ lines from report bodies where a body file is available — attached to its run by
+body_sha256, else appended at file mtime) and hq/asks.jsonl. A warning segment that appears
+in >=2 CONSECUTIVE runs of the same job is flagged, unless a landed fix sits between the
+occurrences: an asks.jsonl `close` (its evidence names the fix commit) matching the warning
+(same A-<n> id, or >=60% token overlap with the closed ask's text). A fix between breaks the
+streak and the repeat is reported as resolved, not flagged. Asks REPEATED already covers open
+asks; this covers warning text/fields, which had no detector.
+
+Normalization: case/emoji/punct folded, digits -> # (ages, counts, times change every run),
+r-/n- note ids and hex shas folded; A-<n> and C<n> ids kept distinct (different ask/gap =
+different warning). Blocker/⚠️ text splits on ';' into segments; '-'/none/empty skipped.
+
+Usage:
+  repeat_warn.py [--history PATH] [--asks PATH] [--bodies DIR] [--open-only] [--json]
+  repeat_warn.py --selftest
+--open-only: only streaks still present in the job's latest run (the sprint/dashboard line);
+exit 1 if any flagged, else 0. Default prints every streak in history, exit 0.
+Cron line to add (sprint/dashboard body, one command):
+  python3 P/core/jobs/repeat_warn.py --open-only   # ⚠️ line per repeat; exit 1 = repeats open
+"""
+import collections, datetime, glob, hashlib, json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PLANS = os.path.dirname(os.path.dirname(HERE))
+DEFAULT_HISTORY = os.path.expanduser(
+    "~/workspace/goals/section-zero-polish-through-language-space/hidden_files/reports/HISTORY.jsonl")
+DEFAULT_ASKS = os.path.join(PLANS, "hq", "asks.jsonl")
+DEFAULT_BODIES = os.path.expanduser("~/workspace/scratch")
+SKIP = {"", "-", "none", "no blocker", "clean"}
+
+
+def norm(s):
+    s = (s or "").lower()
+    keep = {}
+    def stash(m):
+        k = "zzkeep" + chr(97 + len(keep)) + "zz"; keep[k] = m.group(0); return k
+    s = re.sub(r"\ba-\d+\b|\bc\d{2,}\b", stash, s)          # ask/gap ids stay distinct
+    s = re.sub(r"\b[rn]-\d+\b", "note", s)                  # note ids churn
+    s = re.sub(r"\b[0-9a-f]{7,}\b", "#", s)                 # shas churn
+    s = re.sub(r"\d+", "#", s)                              # ages/counts/times churn
+    s = re.sub(r"[^a-z#\- ]", " ", s)
+    s = re.sub(r"\s+", " ", s).strip(" -")
+    for k, v in keep.items():
+        s = s.replace(k, v)
+    return s
+
+
+def segments(text):
+    """Warning segments from a blocker field or a ⚠️ line."""
+    out = []
+    for part in re.split(r"[;]", text or ""):
+        n = norm(re.sub(r"⚠️?|warning:?", " ", part, flags=re.I))
+        if n not in SKIP and len(n) > 2:
+            out.append(n)
+    return out
+
+
+def parse_ts(s):
+    try:
+        return datetime.datetime.fromisoformat((s or "").replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def load_runs(history_path, bodies_dir=None):
+    """{job: [ {at, warnings:set} ]} in run order; bodies attach by sha or append by mtime."""
+    runs, by_sha = collections.defaultdict(list), {}
+    if history_path and os.path.exists(history_path):
+        for line in open(history_path, errors="replace"):
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            run = {"at": r.get("at", ""), "warnings": set(segments(r.get("blocker")))}
+            runs[r.get("job", "?")].append(run)
+            if r.get("body_sha256"):
+                by_sha[r["body_sha256"]] = run
+    if bodies_dir and os.path.isdir(bodies_dir):
+        for f in sorted(glob.glob(os.path.join(bodies_dir, "*report.txt"))):
+            raw = open(f, "rb").read()
+            warns = set()
+            for line in raw.decode(errors="replace").splitlines():
+                if "⚠" in line:
+                    warns.update(segments(line))
+            if not warns:
+                continue
+            sha = hashlib.sha256(raw).hexdigest()
+            if sha in by_sha:
+                by_sha[sha]["warnings"] |= warns
+            else:  # body newer than history: it is the job's latest run
+                job = re.sub(r"-report\.txt$", "", os.path.basename(f))
+                at = datetime.datetime.fromtimestamp(os.path.getmtime(f)).astimezone().isoformat()
+                runs[job].append({"at": at, "warnings": warns})
+    for job in runs:
+        runs[job].sort(key=lambda r: r["at"])
+    return runs
+
+
+def load_fixes(asks_path):
+    """Landed fixes from asks.jsonl closes: (ts, ask_id, normalized text of ask+evidence)."""
+    adds, fixes = {}, []
+    if asks_path and os.path.exists(asks_path):
+        for line in open(asks_path, errors="replace"):
+            try:
+                a = json.loads(line)
+            except ValueError:
+                continue
+            if a.get("ev") == "add":
+                adds[a.get("id")] = a
+            elif a.get("ev") == "close":
+                src = adds.get(a.get("id"), {})
+                text = norm(f"{src.get('what','')} {src.get('evidence','')} {a.get('evidence','')}")
+                fixes.append({"at": a.get("ts", ""), "id": (a.get("id") or "").lower(),
+                              "tokens": set(text.split())})
+    return fixes
+
+
+def fix_between(fixes, warning, t0, t1):
+    """A close between two occurrences that matches this warning breaks the streak."""
+    wt = set(warning.split())
+    for fx in fixes:
+        if not (t0 < fx["at"] <= t1):
+            continue
+        if fx["id"] and fx["id"] in wt:
+            return fx
+        if wt and len(wt & fx["tokens"]) / len(wt) >= 0.6:
+            return fx
+    return None
+
+
+def detect(runs, fixes):
+    """Flagged streaks (>=2 consecutive, no fix between) + resolved repeats (fix between)."""
+    flagged, resolved = [], []
+    newest = max((parse_ts(r["at"]) for rs in runs.values() for r in rs
+                  if parse_ts(r["at"])), default=None)
+    for job, rs in sorted(runs.items()):
+        cur = {}  # warning -> [count, first_at, last_at, last_idx]
+        for i, run in enumerate(rs):
+            for w in list(cur):
+                if w not in run["warnings"]:
+                    if cur[w][0] >= 2:
+                        flagged.append({"job": job, "warning": w, "count": cur[w][0],
+                                        "first": cur[w][1], "last": cur[w][2], "open": False})
+                    del cur[w]
+            for w in run["warnings"]:
+                if w in cur and cur[w][3] == i - 1:
+                    fx = fix_between(fixes, w, cur[w][2], run["at"])
+                    if fx:
+                        resolved.append({"job": job, "warning": w, "count": cur[w][0] + 1,
+                                         "first": cur[w][1], "last": run["at"],
+                                         "fix": fx["id"] or "close"})
+                        cur[w] = [1, run["at"], run["at"], i]  # streak restarts after fix
+                        continue
+                    cur[w][0] += 1; cur[w][2] = run["at"]; cur[w][3] = i
+                else:
+                    cur[w] = [1, run["at"], run["at"], i]
+        for w, v in cur.items():
+            if v[0] >= 2:
+                flagged.append({"job": job, "warning": w, "count": v[0], "first": v[1],
+                                "last": v[2], "open": v[3] == len(rs) - 1 and newest is not None
+                                and parse_ts(v[2]) is not None
+                                and (newest - parse_ts(v[2])).total_seconds() <= 6 * 3600})
+    flagged.sort(key=lambda x: (-x["count"], x["job"], x["warning"]))
+    return flagged, resolved
+
+
+def selftest():
+    import tempfile
+    ok = 0
+    def runs_of(blockers, job="sz-x"):
+        return {job: [{"at": f"2026-12-16T1{i}:00:00-05:00", "warnings": set(segments(b))}
+                      for i, b in enumerate(blockers)]}
+    # 1 repeat across 2 consecutive runs flagged (age digit churns, same warning)
+    f, _ = detect(runs_of(["Noema stale since 12-15; ok", "Noema stale since 12-16"]), [])
+    assert len(f) == 1 and f[0]["count"] == 2 and "stale" in f[0]["warning"] and f[0]["open"]; ok += 1
+    # 2 single occurrence not flagged
+    f, _ = detect(runs_of(["Noema stale since 12-15", "-", "clean"]), [])
+    assert f == []; ok += 1
+    # 3 repeat with landed fix (ask close, same A-id) between: resolved, not flagged
+    fixes = [{"at": "2026-12-16T10:30:00-05:00", "id": "a-48", "tokens": {"citation", "lag"}}]
+    f, r = detect(runs_of(["A-48 citation lag", "A-48 citation lag"]), fixes)
+    assert f == [] and len(r) == 1 and r[0]["fix"] == "a-48"; ok += 1
+    # 4 fix matched by token overlap (no id in warning)
+    fixes = [{"at": "2026-12-16T10:30:00-05:00", "id": "a-9",
+              "tokens": set(norm("dashboard field not connected stale").split())}]
+    f, r = detect(runs_of(["dashboard field not connected", "dashboard field not connected"]), fixes)
+    assert f == [] and len(r) == 1; ok += 1
+    # 5 non-consecutive repeat not flagged; different A-id is a different warning
+    f, _ = detect(runs_of(["A-2 repeated", "-", "A-2 repeated"]), [])
+    assert f == []; ok += 1
+    f, _ = detect(runs_of(["A-2 repeated", "A-48 repeated"]), [])
+    assert f == []; ok += 1
+    # 6 three-run streak counts 3, first/last carried; closed streak not open
+    f, _ = detect(runs_of(["queue empty", "queue empty", "queue empty", "-"]), [])
+    assert len(f) == 1 and f[0]["count"] == 3 and not f[0]["open"] \
+        and f[0]["first"].endswith("10:00:00-05:00") and f[0]["last"].endswith("12:00:00-05:00"); ok += 1
+    # 7 end-to-end files: history + asks close + body ⚠️ attached by sha
+    d = tempfile.mkdtemp()
+    body = "[TLDR]\n⚠️ panels no data; queue empty\n"
+    sha = hashlib.sha256(body.encode()).hexdigest()
+    open(f"{d}/sz-x-report.txt", "w").write(body)
+    hist = [json.dumps({"at": "2026-12-16T10:00:00-05:00", "job": "sz-x",
+                        "blocker": "panels no data", "body_sha256": sha}),
+            json.dumps({"at": "2026-12-16T10:10:00-05:00", "job": "sz-x",
+                        "blocker": "panels no data"})]
+    open(f"{d}/HISTORY.jsonl", "w").write("\n".join(hist))
+    open(f"{d}/asks.jsonl", "w").write("")
+    f, _ = detect(load_runs(f"{d}/HISTORY.jsonl", d), load_fixes(f"{d}/asks.jsonl"))
+    assert len(f) == 1 and f[0]["warning"] == "panels no data" and f[0]["count"] == 2; ok += 1
+    print(f"repeat_warn selftest PASS {ok}/8")
+
+
+def main(argv):
+    if "--selftest" in argv:
+        selftest(); return 0
+    def arg(name, default):
+        return argv[argv.index(name) + 1] if name in argv else default
+    runs = load_runs(arg("--history", DEFAULT_HISTORY), arg("--bodies", DEFAULT_BODIES))
+    fixes = load_fixes(arg("--asks", DEFAULT_ASKS))
+    flagged, resolved = detect(runs, fixes)
+    open_only = "--open-only" in argv
+    shown = [f for f in flagged if f["open"]] if open_only else flagged
+    if "--json" in argv:
+        print(json.dumps({"flagged": shown, "resolved": resolved}, indent=1))
+    else:
+        for f in shown:
+            print(f"⚠️ REPEAT {f['job']} ×{f['count']} {f['first']}..{f['last']}"
+                  f"{' OPEN' if f['open'] else ''}: {f['warning']}")
+        for r in resolved:
+            print(f"✅ resolved-by-fix {r['job']} ×{r['count']} {r['first']}..{r['last']}"
+                  f" fix={r['fix']}: {r['warning']}")
+        print(f"repeat_warn: {len(shown)} flagged"
+              f"{' open' if open_only else ''} / {len(flagged)} total streaks, "
+              f"{len(resolved)} resolved-by-fix, {sum(len(v) for v in runs.values())} runs scanned")
+    return 1 if (open_only and shown) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

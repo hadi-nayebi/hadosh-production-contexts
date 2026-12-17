@@ -125,6 +125,27 @@
     "pages": 15,
     "bytes": 8616944
    }
+  },
+  {
+   "id": "ADOPT-U7-STORYBOARD-V7-PDF",
+   "status": "registered",
+   "origin": "adopted",
+   "medium": "pdf",
+   "role": "storyboard-pdf",
+   "unit": "unit-07",
+   "pdf_sha": "2745c88571fc2e83dd31801928e69b1dfc1368366f49b7ce6221535bb5c7c8e6",
+   "asset_path": "plans/context/units/unit-07/unit-07-storyboard-v7.pdf",
+   "asset_sha256": "2745c88571fc2e83dd31801928e69b1dfc1368366f49b7ce6221535bb5c7c8e6",
+   "evidence_path": "plans/context/units/unit-07/REF.md",
+   "evidence_sha": "299ebea7d7e4a86a61cb0db002cd9c5bf91f7363f2da23f43a7e6b513b11a55e",
+   "provenance": {
+    "adopted_from": "plans/context/units/unit-07/REF.md",
+    "prior_use": "Unit 7 storyboard v7 fresh-checked 20 CONFIRMED/0 OFF per REF recount 2026-12-14; not approved, plan_ready=no"
+   },
+   "measured": {
+    "pages": 17,
+    "bytes": 10486349
+   }
   }
  ]
 }

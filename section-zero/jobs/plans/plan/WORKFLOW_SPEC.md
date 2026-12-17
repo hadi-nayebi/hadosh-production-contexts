@@ -287,3 +287,7 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "Yes, add the throughput line to the sprint" 17:53 (r-1252)
   - where: sz-tldr-5min sprint body + plan/HOURLY_RATES.md
   - prove: `sprint report first lines carry production/graduation/gap per hour, RED at production 0/h`
+- **R-61** Production caught up is good, not RED: production 0/h with coverage complete/held reads caught up, graduation is the bottleneck, idle capacity moves to graduation; RED only on true starvation (owed-unminted or minted-unclaimed). Supersedes R-60's RED-at-0 framing
+  - Hadi: "If there is no production job left that is not a bad thing that's actually a good… if all production jobs are completed then it means that you have to focus on the other bottleneck graduate more jobs and allocate more resources over there" 19:00 (r-1288)
+  - where: plan/HOURLY_RATES.md throughput line (core/jobs/hourly_rates.py) + sprint report + lane fallback to test work
+  - prove: `throughput line reads production 0/h caught up -> graduation bottleneck; RED only when coverage gaps>0 or claimable production sits unclaimed`

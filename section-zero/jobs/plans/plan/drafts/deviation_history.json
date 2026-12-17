@@ -158,5 +158,41 @@
 "proposed_by": "ravi",
 "rank_source": "agreed queue",
 "contest": "other lead may contest in one exchange (r-1101)"
+},
+{
+"t": "2026-12-16T19:49",
+"event": "close",
+"cid": "C143",
+"kind": "gate",
+"evidence": "a2088226e",
+"by": "ravi"
+},
+{
+"t": "2026-12-16T19:49",
+"event": "close",
+"cid": "C181",
+"kind": "record",
+"evidence": "r-1293",
+"by": "ravi"
+},
+{
+"t": "2026-12-16T19:49",
+"event": "open",
+"cid": "C413",
+"term": "Stage inputs for judges",
+"status": "DESCRIBED-ONLY",
+"proposed_by": "ravi",
+"rank_source": "agreed queue",
+"contest": "other lead may contest in one exchange (r-1101)"
+},
+{
+"t": "2026-12-16T19:49",
+"event": "open",
+"cid": "C414",
+"term": "Three-axis image judging",
+"status": "PARTIAL",
+"proposed_by": "ravi",
+"rank_source": "agreed queue",
+"contest": "other lead may contest in one exchange (r-1101)"
 }
 ]

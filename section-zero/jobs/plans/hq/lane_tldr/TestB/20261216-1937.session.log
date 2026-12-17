@@ -1,0 +1,19 @@
+session_id: sz-testb-20261216-1937-worker-c1
+19:42:06 step 1 RUN read OPS-LANE-TLDR v11 + prev TLDR 1919 resp present
+19:42:06 step 1 EXIT 0 type v11; prev wake paired
+19:42:06 step 2 RUN git fetch muse/sz-jobs; asks seen/open/lens
+19:42:40 step 2 EXIT 0 fetch ok; open A-36/A-37 repeated age4, A-50/A-51 age1; lens allocation
+19:42:40 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1937 --side ravi --claim
+19:43:49 step 3 EXIT 0 claimed PDF-FRESH-CHECK-U12-ravi-R4 v11; mint-on-claim depth short ravi2/noema2; history 27 files
+19:44:32 step 4 RUN read HISTORY 27 files (heads; U12-noema/U9 fm only blind) + verify source shas
+19:45:09 step 4 EXIT 0 all 6 pinned shas match; history mostly picked-none, 1824 prior attempt repinned
+19:45:09 step 5 RUN render PDF pdftoppm -r 100 + transcript + standards ids + pdfinfo/images
+19:47:55 step 5 EXIT 0 5 pages 16 panels 760x428 images; typed captions no balloons
+19:47:55 step 6 RUN write fresh_check + fresh_status + submit note via scratch script
+19:48:05 step 6 EXIT 0 done 0.711 off 24 (21 std + 3 panels)
+19:48:05 step 7 RUN 4 deliverable checks blind/report/status/note
+19:49:04 step 7 EXIT 0 blind/report/status/note all PASS
+19:49:04 step 8 RUN jobs.py seal PDF-FRESH-CHECK-U12-ravi-R4
+19:49:24 step 8 EXIT 0 sealed SUBMITTED own 6.1 min
+19:49:24 step 9 RUN write TLDR + jobcommit TLDR-B1937
+19:49:24 step 9 EXIT 0 TLDR written, jobcommit next

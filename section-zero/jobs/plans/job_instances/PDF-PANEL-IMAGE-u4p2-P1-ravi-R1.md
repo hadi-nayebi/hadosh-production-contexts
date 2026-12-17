@@ -106,7 +106,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P1-ravi-R1
 type_version: 9
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'PANEL-IMAGE v9 test round R1 (ravi side, same input both sides): remake approved panel P1 of Unit 4 page 2 (2x2, tray/boats/grid), Hadi-stamped D40 pilot page (D42 anchor 1). ref_kind approved_panel,
   style_category WORKSHOP (V41 map in fill). One generated plate image, composition from composition_ref, balloons/cards/labels overlaid from approved pixels, no look score (D41). composition_ref_sha in
@@ -200,6 +200,11 @@ history:
   at target_files path, 4/5 checks exit 0, output complete'
 - 2026-12-16T23:43:04+00:00 BLOCKED->RUNNING A-17 hq_note path fixed in type+instance; all 5 checks exit 0; sealing
 - 2026-12-16T23:43:05+00:00 RUNNING->SUBMITTED output plans/plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-R1.files/submit.md
+- 2026-12-17T00:48:27+00:00 SUBMITTED->IN_REVIEW by Context-agent
+- 2026-12-17T00:48:27+00:00 IN_REVIEW->DONE
+- '2026-12-17T00:54:27+00:00 DONE->SUBMITTED side-review revert: own-side lane stamp (MAIN-1912f fallback) took the single cross-review slot; kept as side_review, cross-review from noema still owed (Hadi
+  19:47, MAIN-1950r)'
+- 2026-12-17T01:01:43+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent (C110, MAIN-1950r)
 kill_at: '2026-12-16T23:55:57+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
@@ -211,6 +216,26 @@ reverted_history:
 - 2026-12-16T23:49:55+00:00 CLAIMED->KILLED passed kill_at 2026-12-16T23:49:00+00:00 (20 min)
 kill_reverted: 'A-27 2026-12-16 18:58 EST: seal SUBMITTED 23:43:05Z (all 5 checks exit 0) precedes both kills; Noema lane kill-scans (a3e017ced 23:49:25Z, 4ad0b61c8 23:49:55Z) read git where the seal (MAIN-1842p)
   sat behind a pusher conflict-hold, so seal_evidence found nothing; pusher moved-head --union then wrote both lifecycles locally (unparseable). KILLED is not a real state of this run; entries kept above.'
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: 'Context 1942 review fallback: viewed ref/plate/image, composition kept (tray/grid/boats/book/cards), plate no text, overlay balloon+[6,2]+History/Size legible, no halo/collage trait; reran
+    checks: dims/content/still/single seam0.375 inset0.657 exit0, comp edge-ssim0.782>=0.5, halo0.036<=0.15, provenance+3 record-sha-full match recomputed sha256, submit note PASS at target_files path;
+    fm hq_note check path lacks plans/job_instances prefix (type/mint fault, not maker)'
+  at: '2026-12-17T00:48:27+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T00:48:27+00:00'
+reverted_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  evidence: 'Context 1942 review fallback: viewed ref/plate/image, composition kept (tray/grid/boats/book/cards), plate no text, overlay balloon+[6,2]+History/Size legible, no halo/collage trait; reran
+    checks: dims/content/still/single seam0.375 inset0.657 exit0, comp edge-ssim0.782>=0.5, halo0.036<=0.15, provenance+3 record-sha-full match recomputed sha256, submit note PASS at target_files path;
+    fm hq_note check path lacks plans/job_instances prefix (type/mint fault, not maker)'
+  at: '2026-12-17T00:48:27+00:00'
+  reverted_at: '2026-12-17T00:54:27+00:00'
+  reason: own-side lane stamp (MAIN-1912f fallback) took the single cross-review slot; kept as side_review, cross-review from noema still owed (Hadi 19:47, MAIN-1950r)
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

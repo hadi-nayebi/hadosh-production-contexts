@@ -646,10 +646,10 @@
    "source": "decided 2026-12-15 01:08",
    "where": "context/video.json",
    "status": "DESCRIBED-ONLY",
-   "evidence": "round5 18:11 fresh git 5854553de: no video.json anywhere in tree, VIDEO-CREATE never ran",
+   "evidence": "rechecked 2026-12-16 19:36 fresh git 853e594a7: no video.json in tree, VIDEO-CREATE never ran",
    "aliases": "",
    "id": "C050",
-   "last_checked": "2026-12-16T18:18",
+   "last_checked": "2026-12-16T19:45",
    "last_checked_by": "ravi r-1262"
   },
   {
@@ -1447,11 +1447,11 @@
    "definition": "TYPE → PLANNED → PENDING/HELD → CLAIMABLE → CLAIMED → RUNNING → SUBMITTED → SEALED → IN REVIEW → DONE/REJECTED → CONDENSED.",
    "source": "2026-12-15",
    "where": "jobs.py",
-   "status": "IMPLEMENTED",
-   "evidence": "engine states; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "status": "PARTIAL",
+   "evidence": "regressed 2026-12-16 19:59 main: SUBMITTED->IN REVIEW never reached; jobs.py review is the only stamp and closes DONE; 12 PANEL CAL SUBMITTED with zero review stamps; Context resp 20261216-1942 reviewed u4p2-P1 without stamp",
    "aliases": "",
    "id": "C110",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T20:00"
   },
   {
    "term": "Never rerun unchanged",
@@ -3881,8 +3881,8 @@
    "definition": "Each lead reviews the other side's run; that is the star gate.",
    "source": "2026-12-15",
    "where": "reviews",
-   "status": "IMPLEMENTED",
-   "evidence": "in use; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "status": "PARTIAL",
+   "evidence": "regressed 2026-12-16 19:59 main: own-side Context stamp closed ASSET-ADOPT-U6T-ravi-R5 DONE 19:23, blocking Noema cross-review and the star; cross-review not offered to any lane until MAIN-1945u (queued)",
    "aliases": "",
    "id": "C278",
    "spec_rules": [
@@ -3891,7 +3891,7 @@
    "spec_prove": {
     "R-27": "reviewed_at on both instances"
    },
-   "last_checked": "2026-12-16T17:42"
+   "last_checked": "2026-12-16T20:00"
   },
   {
    "term": "Ready for use",
@@ -5637,18 +5637,20 @@
    "source": "Hadi 2026-12-16 17:34 \"How many production jobs are being run every hour how many graduation attempt jobs are being run every hour? … How many of these in parallel are you pushing and orchestrating\" (r-1236)",
    "where": "sprint/dashboard hourly rate table (3 buckets x 2 sides) + side-quest worker ledger; core/jobs/lane_speed.py partial input",
    "status": "PARTIAL",
-   "evidence": "lane_speed.py in fresh git 9031d1ebd gives per-lane wakes/picks/hour and waits; no 3-bucket (production/graduation/gap) per-side hourly rate table, no parallel count, no supervising-improvement metric found in fresh git 9031d1ebd or cron bodies; newest lane runs Production/Context 1735 picked none exit 4 (only noema-side candidates); rechecked 2026-12-16 18:39 fresh git 557454685: plan/HOURLY_RATES.md generated, throughput line production 0/h RED graduation 9/h gap 10/h; per-side parallel count still partial",
+   "evidence": "rechecked 2026-12-16 19:36 fresh git 853e594a7: plan/HOURLY_RATES.md throughput production 0/h caught up graduation bottleneck 4/h gap 15/h, 3 buckets per side; parallel count + supervising-improvement metric still partial; R-61 added",
    "aliases": "R-57 hourly rates",
    "id": "C417",
    "spec_rules": [
     "R-57",
-    "R-60"
+    "R-60",
+    "R-61"
    ],
    "spec_prove": {
     "R-57": "rate table carries 3 buckets x 2 sides per hour + parallel count; consecutive asks show a supervising metric improved",
-    "R-60": "sprint report opens with throughput line, red at production 0/h"
+    "R-60": "sprint report opens with throughput line, red at production 0/h",
+    "R-61": "throughput line caught-up at production 0; RED only starvation"
    },
-   "last_checked": "2026-12-16T18:39"
+   "last_checked": "2026-12-16T19:45"
   },
   {
    "term": "Every TLDR asks: flaw to routed action",

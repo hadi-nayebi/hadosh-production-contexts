@@ -1,0 +1,32 @@
+session_id: ba204cae-dfd2-4403-897b-e6f99ccd5f07
+19:54:16 step 1 RUN setup session log 20261216-1954
+19:54:16 step 1 EXIT 0 session log created
+19:54:26 step 2 RUN git fetch repo muse/sz-jobs; cat plans/job_types/ops/OPS-LANE-TLDR.md
+19:54:29 step 2 EXIT 0 read type
+19:54:34 step 3 RUN ls previous TLDRs; asks seen/open/lens
+19:54:38 step 3 EXIT 0 previous+asks
+19:54:46 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1954 --side ravi --claim
+19:56:26 step 4 EXIT 0 lane_wake claim
+19:56:32 step 5 RUN cat previous 1949 TLDR and resp
+19:56:32 step 5 EXIT 0 previous pair read
+19:56:43 step 6 RUN inspect instance P2-noema-R1 local+git, type, partner
+19:56:43 step 6 EXIT 0 inspect
+19:56:54 step 7 RUN extract P2 PNGs from FETCH_HEAD to scratch, cat provenance/submit, sha256
+19:56:54 step 7 EXIT 0 extracted
+19:57:01 step 8 RUN git ls-tree FETCH_HEAD find P2 paths
+19:57:01 step 8 EXIT 0 ls-tree
+19:57:09 step 9 RUN extract with section-zero/jobs prefix; sha256
+19:57:10 step 9 EXIT 0 extracted correct prefix
+19:57:22 step 10 RUN deliverable checks 0-4 scratch-substituted + provenance + note
+19:57:46 step 10 EXIT 0 checks run
+19:57:52 step 11 RUN jobs.py review P2-noema-R1 verdict yes
+19:57:52 DECIDE verdict yes: checks 0-4 exit 0, viewed ref/plate/image composition kept text legible no forbidden traits, provenance shas match
+19:57:54 step 11 EXIT 0 review stamped
+19:58:01 step 12 RUN count session, time, asks status
+19:58:01 step 12 EXIT 0 counts
+19:58:18 step 13 RUN write TLDR 20261216-1954.md
+19:58:18 step 13 EXIT 0 TLDR written
+19:58:27 step 14 RUN jobcommit TLDR-1954
+19:58:45 step 14 EXIT 0 jobcommit
+19:58:53 step 15 RUN verify session counts and TLDR bound lines
+19:58:53 step 15 EXIT 0 verified queued TLDR-1954

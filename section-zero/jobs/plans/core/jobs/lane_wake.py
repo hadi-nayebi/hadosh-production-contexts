@@ -131,13 +131,16 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
     Test lane: best pickable test instance first; graduated production only as fallback when
     no test instance is pickable (production never outranks test, whatever its priority).
     Production lane: production only. Ineligible production is reported skipped either way.
-    Builder-lane review fallback (A-29, MAIN-1912f): with no pickable own-side build work, a
-    builder (test) lane is offered own-side SUBMITTED instances awaiting review/stamp instead
-    of idling beside them (Context picked none 18:55 while ravi calibration panels sat
-    SUBMITTED and the only claimable panels were noema-side). Same rules as the MAIN-1905r
-    production fallback: never cross-side (unknown side never passes), never claimed
-    (CLAIMED/RUNNING is live build work, never offered; an already-stamped SUBMITTED is not
-    offered again), standards gate still binds. Review never outranks build work."""
+    Builder-lane CROSS-review fallback (A-29 MAIN-1912f, corrected MAIN-1945u): with no pickable
+    own-side build work, a builder (test) lane is offered the OTHER side's SUBMITTED test
+    instances awaiting their cross-review. MAIN-1912f offered own-side SUBMITTED: the stamp
+    `jobs.py review` is the instance's single review and moves it to DONE, and the star ledger
+    counts only a review by the other side (review_ok), so an own-side lane stamp consumed the
+    cross-review slot (ASSET-ADOPT-U6T-ravi-R5 DONE by Context-agent at 19:23, no star path left
+    but a history cross-review line). Measured 16:40-19:40: 14 SUBMITTED waited 12-88 min for a
+    lead cross-review while the 3 ravi lanes idled 116 of 134 wakes. Rules: other side only
+    (unknown/pool side never passes), test run_kind only, never claimed work, never an
+    already-stamped one, standards gate binds, review never outranks build work."""
     tests, prods, skipped, spare, reviews = [], [], [], [], []
     if grads is None: grads = graduated_types()
     if holds is None: holds = production_holds.load()   # C173: held types offer no production (test/CAL still offered)
@@ -146,8 +149,12 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
         if fm.get("lifecycle") == "SUBMITTED":
             if run_kind == "production":
                 skipped.append((c[2], "SUBMITTED review work: production lane takes production/test fallback, not review")); continue
-            if not side or side_of(fm) != side:
-                skipped.append((c[2], f"side {side_of(fm)} != {side}: review fallback is own-side only")); continue
+            if not side or side_of(fm) not in ("ravi", "noema"):
+                skipped.append((c[2], f"side {side_of(fm)}: cross-review fallback needs a known other side")); continue
+            if side_of(fm) == side:
+                skipped.append((c[2], "own-side SUBMITTED: its single review must be the other side's cross-review (a lane stamp would close it to DONE with no star)")); continue
+            if (fm.get("run_kind") or "test") != "test":
+                skipped.append((c[2], "SUBMITTED production: not a cross-review round")); continue
             if fm.get("review"):
                 skipped.append((c[2], "SUBMITTED but already review-stamped: not offered again")); continue
             why = gate(fm)
@@ -181,6 +188,15 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
         skipped = [(i, w) for i, w in skipped if i not in ids]
         return spare, skipped
     return (tests + prods) or reviews, skipped
+
+# MAIN-1945u: review picks carry no claim lock, so two same-side lanes waking together would
+# both review the oldest SUBMITTED (the second stamp fails DONE->DONE, minutes wasted). Each lane
+# starts at its own offset in the review list; build picks are unaffected.
+REVIEW_LANE_OFFSET = {"Context": 0, "TestB": 1, "Execute": 0, "Forward": 1, "Reviews": 2}
+
+def review_choice(ordered, lane):
+    if not ordered or ordered[0][4].get("lifecycle") != "SUBMITTED": return ordered[0] if ordered else None
+    return ordered[REVIEW_LANE_OFFSET.get(lane, 0) % len(ordered)]
 
 def pick(cands, side=None, gate=standards_gate, run_kind=None, grads=None, holds=None):
     ordered, skipped = pick_all(cands, side, gate, run_kind, grads, holds)
@@ -910,22 +926,42 @@ def selftest():
     ch, sk = pick([_sub("P-ravi-R1"), C("Q-ravi-R2", run_kind="test", type_id="T", type_version=10)],
                   side="ravi", gate=lambda fm: None, grads=G, holds={})
     assert ch[2] == "Q-ravi-R2"; ok += 1                                  # 93 build work outranks review fallback
-    ch, sk = pick([C("P-noema-R1", run_kind="test", type_id="T", type_version=10), _sub("P-ravi-R1")],
+    ch, sk = pick([C("P-noema-R1", run_kind="test", type_id="T", type_version=10), _sub("P-noema-R2")],
                   side="ravi", gate=lambda fm: None, grads=G, holds={})
-    assert ch[2] == "P-ravi-R1" and len(sk) == 1; ok += 1                 # 94 only cross-side build work -> own SUBMITTED review picked
-    ch, sk = pick([_sub("P-noema-R1"), _sub("P-R9")], side="ravi", gate=lambda fm: None, grads=G, holds={})
-    assert ch is None and len(sk) == 2; ok += 1                           # 95 review fallback never cross-side, unknown side never passes
+    assert ch[2] == "P-noema-R2" and len(sk) == 1; ok += 1                # 94 only other-side build work -> other side's SUBMITTED cross-review picked
+    ch, sk = pick([_sub("P-ravi-R1"), _sub("P-R9")], side="ravi", gate=lambda fm: None, grads=G, holds={})
+    assert ch is None and len(sk) == 2 and "own-side" in sk[0][1]; ok += 1  # 95 own-side SUBMITTED never stamped by own lane (cross-review slot), unknown side never passes
     ch, sk = pick([C("P-ravi-R1", lifecycle="CLAIMED", claimed_by="Context-1"),
-                   _sub("P-ravi-R2", review={"by": "Context-agent", "verdict": "yes"})],
+                   _sub("P-noema-R2", review={"by": "Context-agent", "verdict": "yes"})],
                   side="ravi", gate=lambda fm: None, grads=G, holds={})
     assert ch is None and len(sk) == 2; ok += 1                           # 96 never steals claimed work, never re-offers stamped review
-    ch, sk = pick([_sub("P-ravi-R1")], side="ravi",
+    ch, sk = pick([_sub("P-noema-R1")], side="ravi",
                   gate=lambda fm: "standards gate: refused", grads=G, holds={})
     assert ch is None and sk; ok += 1                                     # 97 review fallback still obeys the standards gate
-    ch, sk = pick([_sub("P-ravi-R1")], side="ravi", gate=lambda fm: None,
+    ch, sk = pick([_sub("P-noema-R1")], side="ravi", gate=lambda fm: None,
                    run_kind="production", grads=G, holds={})
     assert ch is None and sk; ok += 1                                     # 98 production lane does not take review fallback
-    print(f"lane_wake selftest PASS {ok}/99")
+    ch, sk = pick([_sub("P-noema-PROD", run_kind="production")], side="ravi", gate=lambda fm: None, grads=G, holds={})
+    assert ch is None and "production" in sk[0][1]; ok += 1               # 99 SUBMITTED production is not a cross-review round
+    ch, sk = pick([_sub("P-noema-R3")], side="noema", gate=lambda fm: None, grads=G, holds={})
+    assert ch is None and "own-side" in sk[0][1]; ok += 1                 # 100 mirror: noema lane never stamps its own side
+    ch, sk = pick([_sub("P-ravi-R3")], side="noema", gate=lambda fm: None, grads=G, holds={})
+    assert ch[2] == "P-ravi-R3"; ok += 1                                  # 101 mirror: noema lane cross-reviews a ravi SUBMITTED
+    _r = [_sub("R-noema-R1"), _sub("R-noema-R2")]
+    assert review_choice(_r, "Context")[2] == "R-noema-R1" and review_choice(_r, "TestB")[2] == "R-noema-R2"; ok += 1  # 102 two lanes start on different reviews
+    assert review_choice(_r[:1], "TestB")[2] == "R-noema-R1"; ok += 1     # 103 a single review is still taken by any lane
+    _b = [C("B-ravi-R1", run_kind="test")] + _r
+    assert review_choice(_b, "TestB")[2] == "B-ravi-R1"; ok += 1          # 104 build work is never rotated away
+    assert kill_side("ravi") == "ravi" and kill_side("noema") == "noema"; ok += 1  # 106 kill-scan wired to the lane's own side (n-2307)
+    assert kill_side(None) is None and kill_side("pool") is None; ok += 1          # 107 unknown/pool side scans side-less: sided instances undecided, never cross-killed
+    # MAIN-1945p release commit plants: released ids are committed as instance files; none = no call
+    _rc = []
+    def _fake_rel(cmd, **k): _rc.append(cmd); return R(0, "QUEUED")
+    assert release_commit([], "Context", "ravi", runner=_fake_rel) == (True, "nothing released") and not _rc; ok += 1
+    assert release_commit(["FR-U13-pool-PROD"], "Context", "ravi", runner=_fake_rel)[0] and _rc[0][2].startswith("RELEASE-Context-") \
+        and "plans/job_instances/FR-U13-pool-PROD.md" in _rc[0] and _rc[0][-2:] == ["--author", "ravi"]; ok += 1
+    assert release_commit(["X"], "Context", "ravi", runner=lambda *a, **k: R(3, "lost"))[0] is False; ok += 1
+    print(f"lane_wake selftest PASS {ok}/110")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
@@ -1069,6 +1105,20 @@ def _jc_env():
     env["SZ_PLANS_ROOT"] = os.path.abspath(os.path.join(HERE, "..", ".."))
     return env
 
+def release_commit(ids, lane, side, runner=subprocess.run):
+    """MAIN-1945p: readiness released pre-minted production (type graduated) on this tree;
+    commit those instance files so every lane on both sides sees them CLAIMABLE. No ids = no call."""
+    if not ids: return True, "nothing released"
+    jc = os.path.join(HERE, "..", "..", "context", "jobcommit.py")
+    stamp = __import__("datetime").datetime.now().strftime("%H%M%S")
+    cmd = [sys.executable, jc, f"RELEASE-{lane}-{stamp}", f"release graduated production: {', '.join(ids)}",
+           "--files"] + [f"plans/job_instances/{i}.md" for i in ids] + ["--author", side or "ravi"]
+    try:
+        r = runner(cmd, capture_output=True, text=True, timeout=120, env=_jc_env())
+    except Exception as e:
+        return False, f"jobcommit raised {e}"
+    return r.returncode == 0, (r.stdout + r.stderr).strip()[-300:]
+
 def claim_commit(iid, worker, side, runner=subprocess.run):
     """Queue the claim commit; returns (ok, detail). Injection prints only on ok."""
     jc = os.path.join(HERE, "..", "..", "context", "jobcommit.py")
@@ -1080,6 +1130,11 @@ def claim_commit(iid, worker, side, runner=subprocess.run):
         return False, f"jobcommit raised {e}"
     return r.returncode == 0, (r.stdout + r.stderr).strip()[-300:]
 
+
+def kill_side(side):
+    """Scanner side for jobs.kill_scan (n-2307): only a known lead side may kill
+    its own sided instances; anything else scans side-less (undecided, safe)."""
+    return side if side in ("ravi", "noema") else None
 
 def main():
     os.chdir(os.path.abspath(os.path.join(HERE, "..", "..", "..")))   # engine paths are relative to the polish root (cwd trap, n-1987)
@@ -1093,7 +1148,10 @@ def main():
     if why: print("USAGE:", why); sys.exit(2)
     a.run_kind = rk
     jobs.ensure_root()  # queueR139 cwd trap (merged from git 04e76e30): never seal picked-none from plans/
-    killed = jobs.kill_scan(); unlocked = jobs.readiness()
+    killed = jobs.kill_scan(side=kill_side(a.side)); unlocked = jobs.readiness()  # n-2307 owner-side kill gate: a lane sweep kills only its own side's past-kill_at instances
+    if getattr(jobs, "LAST_RELEASED", None):   # MAIN-1945p graduated production released -> commit so both sides see it
+        _rok, _rdet = release_commit(jobs.LAST_RELEASED, a.lane, a.side or "ravi")
+        print(f"[lane {a.lane}] released at graduation: {jobs.LAST_RELEASED} · commit {'queued' if _rok else 'FAILED: ' + _rdet}")
     own = [(fm["instance_id"], fm["lifecycle"]) for _, fm, _ in jobs.all_inst()
            if fm.get("lifecycle") in OPEN + ("BLOCKED",) and (fm.get("claimed_by") or "").split("-")[0] == a.lane]
     live = [i for i, l in own if l in OPEN]; blocked = [i for i, l in own if l == "BLOCKED"]
@@ -1113,10 +1171,10 @@ def main():
                  for p, fm, body in jobs.all_inst() if fm.get("lifecycle") == "SUBMITTED"
                  and (set(fm.get("side_chats") or []) | {fm.get("default_lane")}) & _names
                  and (not a.tags or set(a.tags.split(",")) <= set(fm.get("filter_tags") or []))]
-        _subs.sort(key=lambda c: (int(c[4].get("priority", 50)), c[0], c[1], c[2]))
+        _subs.sort(key=lambda c: (int(c[4].get("priority", 50)), str(c[4].get("done_at") or "9999"), c[2]))  # oldest wait first
         cands = cands + _subs
     ordered, skipped = pick_all(cands, a.side, run_kind=a.run_kind)
-    chosen = ordered[0] if ordered else None
+    chosen = review_choice(ordered, a.lane) if ordered else None
     for iid, why in skipped: print(f"SKIPPED {iid}: {why}")
     if a.top:
         for c in [c for c in cands if c[2] not in dict(skipped)][:a.top]:
@@ -1135,13 +1193,18 @@ def main():
         # act directly; the maker (claimed_by) never reviews their own submit.
         _delivs = [d.get("path") for d in fm.get("deliverables") or [] if isinstance(d, dict) and d.get("path")]
         print(f"INJECTED: review({iid}) · type({fm.get('type_id')}@v{fm.get('type_version')})")
+        _partner = _re_moc.sub(r"-(ravi|noema)-R", lambda m: "-" + a.side + "-R", iid, count=1) if a.side else ""
         print(f"REVIEW {iid} ({fm.get('type_id')}@v{fm.get('type_version')}, maker {fm.get('claimed_by')}) — "
-              f"no claimable own-side build work; review fallback (A-29), do NOT claim or rebuild it.")
+              f"no claimable own-side build work; CROSS-review fallback for the {side_of(fm)} side's run "
+              f"(MAIN-1945u), do NOT claim or rebuild it.")
         print(f"objective: {fm.get('objective', '')}")
         print(f"deliverables: {_delivs or 'see instance file'}")
+        print(f"review_method: {fm.get('review_method', 'rerun every deliverable check')}")
+        if _partner and _partner != iid:
+            print(f"same-round partner (read side by side; every difference on the same input is a finding): {_partner}")
         print(f"Review the deliverables against the type's steps and the pinned input, rerun its "
               f"deliverable checks, then stamp: python3 plans/core/jobs/jobs.py review {iid} "
-              f"--by {a.lane}-agent --verdict yes|no --evidence \"<what you checked>\"")
+              f"--by {a.side}-{a.lane}-agent --verdict yes|no --evidence \"<what you checked>\"")
         sys.exit(0)
     if not a.claim: print(f"NEXT {iid} ({fm.get('type_id')}, {fm.get('estimated_minutes')}m)"); sys.exit(0)
     def _refuse(c):

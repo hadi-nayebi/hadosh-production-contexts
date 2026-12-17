@@ -1,0 +1,22 @@
+session_id: sz-testb-20261216-1919-worker-c1
+19:20:30 step 1 RUN read OPS-LANE-TLDR v11 + prev TLDR 1916 (resp present)
+19:20:30 step 1 EXIT 0 type v11; prev wake paired
+19:20:53 step 2 RUN git fetch muse/sz-jobs; asks seen/open/lens
+19:20:55 step 2 EXIT 0 fetch+asks done
+19:21:22 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1919 --side ravi --claim
+19:21:53 step 3 EXIT 0 lane_wake output in scratch/testb-1919-wake.txt
+19:22:23 step 4 RUN inspect instance fm, history files skim, pdf info, shas
+19:25:29 step 5 RUN skim 34 history files (head lines) + standards ids + image sizes
+19:25:29 step 5 EXIT 0 history skimmed; pages rendered p2-p4 viewed
+19:29:54 step 6 RUN write fresh_check + fresh_status + submit note (python computes weighted done)
+19:29:54 step 6 EXIT 0 report+status+note written
+19:30:42 step 7 RUN 4 deliverable checks pdf_fresh_check blind/report/status/note
+19:30:56 step 7 EXIT 0 checks run (see TLDR)
+19:33:23 step 8 RUN jobs.py seal PDF-FRESH-CHECK-U9-ravi-R3 --output fresh_status json
+19:33:23 step 8 EXIT 0 sealed (see above)
+19:34:08 step 9 RUN asks add mint-depth + history-noise
+19:34:08 step 9 EXIT 0 asks added
+19:35:13 step 10 RUN write TLDR 1919 + jobcommit TLDR-B1919
+19:35:13 step 10 EXIT 0 TLDR written
+19:36:49 DECIDE step4 EXIT line was not appended by its command; shas all matched, 4 pages, 12 panels (noted here, not backdated)
+19:36:49 step 11 RUN jobcommit TLDR-B1919 --files instance report status note TLDR log asks

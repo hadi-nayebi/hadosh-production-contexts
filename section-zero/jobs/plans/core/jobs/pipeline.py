@@ -212,7 +212,8 @@ def unlocks(catalog):
         out[t] = sorted(naming)
     return out
 
-def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, holds=()):
+def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, holds=(),
+           coverage=None):
     now = now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     by_type = defaultdict(list)
     for i in inst: by_type[i.get("type_id", "?")].append(i)
@@ -373,10 +374,31 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
                     if (i.get("run_kind") or "test") == "production"]
             prod_open += sum(1 for i in prod if i.get("lifecycle") in OPEN_STATES)
             prod_done += sum(1 for i in prod if i.get("lifecycle") == "DONE")
-            if not prod and t not in holds:
+            # Coverage-complete is caught up, never RED (Hadi 2026-12-16
+            # 19:00; A-40): ASSET-PLAN owed 5 / minted 5 / done 5 / gaps 0
+            # in coverage.py, but its DONE copies are test-kind, so the
+            # 0-production-instance test below REDded a finished type.
+            # coverage = coverage.py summary {type: owed/minted/done/gaps/
+            # held_gaps/owed_rule}; owed_rule False (owed unknown) or
+            # coverage missing keeps the RED — unknown is not zero.
+            cov = (coverage or {}).get(t) or {}
+            cov_known = bool(cov.get("owed_rule"))
+            if cov_known:
+                # keys minted but not DONE are open work whatever run_kind
+                # covers them; a caught-up line over open keys would lie
+                prod_open += max(0, cov.get("minted", 0) - cov.get("done", 0)
+                                 - sum(1 for i in prod
+                                       if i.get("lifecycle") in OPEN_STATES))
+                if not prod:
+                    prod_done += cov.get("done", 0)
+            covered = cov_known and cov.get("gaps", 1) == 0
+            if not prod and t not in holds and not covered:
                 stars = len(ledger.get(t, {}).get("stars") or [])
+                gap_note = (f" coverage gaps {cov['gaps']} of owed {cov.get('owed', '?')} —"
+                            if cov_known else "")
                 out.append(f"RED GRADUATED NO PRODUCTION {t}: graduated (stars {stars}/5) with "
-                           "0 production instances and no active production hold — mint its "
+                           "0 production instances and no active production hold —"
+                           f"{gap_note} mint its "
                            "production pool this run or record a hold in "
                            "job_types/_plan_jobs/production_holds.json")
         # Hadi 19:00 r-1288/r-1291: production caught up is a good state,
@@ -626,6 +648,34 @@ def main(argv):
         s7c = render(inst24c, led24, cat24, now="T", gaps=set(),
                      holds={"G-HELD": {}, "G-NOPROD": {}})
         assert "PRODUCTION CAUGHT UP" not in s7c, s7c  # open production exists
+        # 24c coverage-complete caught up (Hadi 19:00, A-40 ASSET-PLAN
+        # shape): graduated, 0 production-kind instances, coverage owed 5
+        # minted 5 done 5 gaps 0 (test-kind DONE covers) -> no RED and the
+        # caught-up line counts the covered DONE; gaps > 0 -> RED stays;
+        # owed_rule False (owed unknown) -> RED stays, unknown is not zero
+        cov24 = {"G-NOPROD": {"owed": 5, "minted": 5, "done": 5, "gaps": 0,
+                              "held_gaps": 0, "owed_rule": True},
+                 "G-HELD": {"owed": 0, "minted": 0, "done": 0, "gaps": 0,
+                            "held_gaps": 0, "owed_rule": True},
+                 "G-PROD": {"owed": 1, "minted": 1, "done": 1, "gaps": 0,
+                            "held_gaps": 0, "owed_rule": True}}
+        s7d = render(inst24, led24, cat24, now="T", gaps=set(),
+                     holds={"G-HELD": {}}, coverage=cov24)
+        assert "RED GRADUATED NO PRODUCTION" not in s7d, s7d
+        assert "PRODUCTION CAUGHT UP: 3 graduated type(s), 6 production DONE" in s7d, s7d
+        cov24e = dict(cov24, **{"G-NOPROD": {"owed": 5, "minted": 3, "done": 3,
+                                             "gaps": 2, "held_gaps": 0,
+                                             "owed_rule": True}})
+        s7e = render(inst24, led24, cat24, now="T", gaps=set(),
+                     holds={"G-HELD": {}}, coverage=cov24e)
+        assert "RED GRADUATED NO PRODUCTION G-NOPROD" in s7e \
+            and "coverage gaps 2 of owed 5" in s7e, s7e
+        cov24f = dict(cov24, **{"G-NOPROD": {"owed": 0, "minted": 0, "done": 0,
+                                             "gaps": 0, "held_gaps": 0,
+                                             "owed_rule": False}})
+        s7f = render(inst24, led24, cat24, now="T", gaps=set(),
+                     holds={"G-HELD": {}}, coverage=cov24f)
+        assert "RED GRADUATED NO PRODUCTION G-NOPROD" in s7f, s7f
         # 25 n-2229: TestB-named copy feeds builder+reviewer; side-less
         # CLAIMABLE is RED UNPICKABLE, not hidden in the total
         assert pickable_lanes({"instance_id": "T-ravi-R1", "lifecycle": "CLAIMABLE",
@@ -719,12 +769,22 @@ def main(argv):
                 "lifecycle": "DONE", "done_at": _now.isoformat()}], now=_now)[0]  # 35 prod DONE quiet
             json.dump({"jobs": []}, open(_lp, "w"))
             assert not ledger_freshness(td, [], now=_now)[0]  # 36 missing stamp fail-closed
-        print("pipeline selftest 37/37 PASS"); return 0
+        print("pipeline selftest 40/40 PASS"); return 0
     _inst, _ledger, _catalog, _drafts, _queue, _holds = collect()
     _fresh, _why = ledger_freshness(PLANS, _inst)
     if not _fresh:
         print(_why); return 7
-    text = render(_inst, _ledger, _catalog, drafts=_drafts, queue=_queue, holds=_holds)
+    # coverage summary decides caught-up vs RED for graduated types with
+    # no production-kind instances (A-40); unreadable coverage -> None,
+    # render keeps the RED (fail visible, never silently caught up)
+    try:
+        import coverage as _coverage_mod
+        _cov = _coverage_mod.compute(_coverage_mod.load())["summary"]
+    except Exception as _e:
+        print(f"coverage unreadable ({_e}); graduated-no-production REDs stand")
+        _cov = None
+    text = render(_inst, _ledger, _catalog, drafts=_drafts, queue=_queue, holds=_holds,
+                  coverage=_cov)
     dest = os.path.join(PLANS, "plan", "PIPELINE.md")
     if "--check" in argv:
         try: cur = open(dest, encoding="utf-8").read()

@@ -216,3 +216,78 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T00:29:09Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T00:29:09Z"}
 {"ev": "close", "id": "A-42", "evidence": "--with TLDR-1857a", "ts": "2026-12-17T00:29:33Z"}
+{"ev": "add", "id": "A-50", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Enqueue PDF-FRESH-CHECK mint fills ahead (mint-on-claim depth short ravi1/noema2, no usable fill)", "evidence": "TestB 1919 lane_wake MINT-ON-CLAIM PDF-FRESH-CHECK depth short, mint_queue.json no usable fill", "ts": "2026-12-17T00:34:08Z"}
+{"ev": "add", "id": "A-51", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "communication", "what": "Trim HISTORY injection to relevant files (34 files, mostly picked-none lane TLDRs, for one fresh-check)", "evidence": "TestB 1919 INJECTED history(3 lines, 34 files); 20+ are Execute/Forward/TestB picked-none TLDRs", "ts": "2026-12-17T00:34:08Z"}
+{"ev": "add", "id": "A-52", "job": "sz-tldr-5min", "kind": "MINT", "resp": "production", "what": "Remint ASSET-ADOPT R6 on input whose evidence cites full asset_path (U7T both BLOCKED, REF.md basename only) + mint gate grep check", "evidence": "U7T-ravi/noema-R6 BLOCKED held_on evidence does not cite asset_path verbatim; r-1302", "ts": "2026-12-17T00:35:03Z"}
+{"ev": "add", "id": "A-53", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Review fallback cannot rerun diff_scope deliverable check: needs seal-time BEFORE_DIR/AFTER_DIR not present at review", "evidence": "Context 1923 ASSET-ADOPT-U6T-ravi-R5 checks 0,2 exit 0, check1 diff_scope unrerunnable", "ts": "2026-12-17T00:35:04Z"}
+{"ev": "add", "id": "A-54", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "truth", "what": "fix pipeline.py RED GRADUATED NO PRODUCTION rule so ASSET-PLAN (coverage owed5 minted5 done5, gaps 0) is not flagged mint-or-hold, or record why coverage and pipeline disagree", "evidence": "Production 1928 lane_wake exit 4 NONE claimable; GRADUATED_COVERAGE gaps 0, 15 owed-after-calibration held, ASSET-PLAN 5/5; PIPELINE.md generated 2026-12-17T00:29:58Z still RED ASSET-PLAN 0 production instances no hold; A-1 rejected 23:48Z nothing mintable on same evidence", "ts": "2026-12-17T00:36:51Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-17T00:40:11Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "growth", "ts": "2026-12-17T00:40:11Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T00:40:23Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "communication", "ts": "2026-12-17T00:40:23Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T00:42:09Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T00:42:09Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T00:44:56Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "allocation", "ts": "2026-12-17T00:44:56Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T00:45:33Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T00:45:33Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T00:45:35Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T00:45:35Z"}
+{"ev": "add", "id": "A-55", "job": "sz-spec-gap-audit", "kind": "MINT", "resp": "production", "what": "C050 video.json still absent in fresh git; mint VIDEO-CREATE or successor so JSON layer has its root file", "evidence": "fresh git 853e594a7 ls-tree: no video.json; C050 DESCRIBED-ONLY", "ts": "2026-12-17T00:45:48Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T00:46:35Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T00:46:35Z"}
+{"ev": "add", "id": "A-56", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "PDF-PANEL-IMAGE minted instance hq_note deliverable check path still lacks plans/job_instances prefix, verbatim check cannot pass though submit note is at target_files path", "evidence": "Context 1942 PDF-PANEL-IMAGE-u4p2-P1-ravi-R1: deliverables hq_note path PDF-PANEL-IMAGE-u4p2-P1-ravi-R1.files/submit.md vs target_files plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-R1.files/submit.md, note PASS at latter; history claimed A-17 fixed in type+instance", "ts": "2026-12-17T00:48:34Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T00:49:34Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T00:49:34Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T00:49:41Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T00:49:42Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T00:50:37Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T00:50:38Z"}
+{"ev": "add", "id": "A-57", "job": "sz-dashboard-30min", "kind": "NOEMA", "resp": "truth", "what": "S3 settle LEDGER_MAX_AGE_MIN 20 vs 60: pipeline.py:424 aligned 60 citing n-2260, n-2309 says keep 20 and 60 quoters are drift; one bound everywhere with measurement", "evidence": "fresh git 853e594a7 pipeline.py:424 source comment; n-2309 A-45 answer; dashboard S3 scan now reads inline source, planted 3/3", "ts": "2026-12-17T00:51:02Z"}
+{"ev": "add", "id": "A-58", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Noema-side deliverable PNGs land in git but not in local polish tree, so cross-review checks cannot run verbatim at instance paths; reviewer must extract git bytes to scratch", "evidence": "Context 1949 u4p2-P1-noema-R1: local dir only P1.provenance.txt, git FETCH_HEAD has P1-plate.png/P1.png/P1-mask.png sha-matching provenance; same for u4p2-P3-noema-R1 (provenance only locally)", "ts": "2026-12-17T00:53:00Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T00:53:19Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T00:53:27Z"}
+{"ev": "close", "id": "A-40", "evidence": "closed: A-40→MAIN-1928m pipeline.py coverage-aware caught-up (ASSET-PLAN owed5/done5/gaps0 no longer RED) + PIPELINE.md regenerated 493 instances, --check exit 0, selftest 40/40", "ts": "2026-12-17T00:53:41Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T00:54:36Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T00:54:38Z"}
+{"ev": "add", "id": "A-59", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Calibrate PDF-FRESH-CHECK V22/V43 lettering scope: same U9 input scored done 0.81 noema vs 0.759 ravi, V22 video-frame rule failed on PDF captions one side, V43 balloon rule passed on typed captions", "evidence": "TestB 1950 cross-review U9-noema-R3 vs partner U9-ravi-R3; off sets 15 vs 19, V22/V43/V6/P11 verdicts opposite", "ts": "2026-12-17T00:55:49Z"}
+{"ev": "add", "id": "A-60", "job": "sz-tldr-5min", "kind": "LANE", "resp": "production", "what": "Drain ravi PDF-FRESH-CHECK U9/U12 reviews to DONE so backlog freeze lifts and builder mint resumes", "evidence": "mint U13-ravi-R5 refused backlog freeze cap2 open ravi copies U9/U12 SUBMITTED; Context builder idle 7 wakes A-47", "ts": "2026-12-17T00:56:27Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T00:57:12Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T00:57:12Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T00:57:41Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T00:57:42Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-17T00:58:56Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "growth", "ts": "2026-12-17T00:58:57Z"}
+{"ev": "close", "id": "A-52", "evidence": "--with MAIN-1946r", "ts": "2026-12-17T01:00:10Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T01:00:31Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T01:00:31Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T01:01:10Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T01:01:11Z"}
+{"ev": "add", "id": "A-61", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Enqueue ASSET-ADOPT mint fills ahead: mint-on-claim depth short ravi2/noema1, no usable fill in mint_queue.json", "evidence": "TestB 1957 lane_wake MINT-ON-CLAIM ASSET-ADOPT depth short, queue U8 R7 entries left for lead (round 7 <= claimed 8)", "ts": "2026-12-17T01:01:48Z"}
+{"ev": "add", "id": "A-62", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "truth", "what": "Fix ASSET-ADOPT-U7T-ravi-R8 objective text says v6 test round but instance type_version 7; fresh-git claim WARN instance not on FETCH_HEAD (unlanded mint)", "evidence": "TestB 1957 lane_wake WARN + objective vs type(ASSET-ADOPT@v7) INJECTED line", "ts": "2026-12-17T01:01:48Z"}
+{"ev": "concept", "id": "A-2", "concept": "C278", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-10", "concept": "C050", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-23", "concept": "C262", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-36", "concept": "C116", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-37", "concept": "C149", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-38", "concept": "C317", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-39", "concept": "C174", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-41", "concept": "C173", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-43", "concept": "C417", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-44", "concept": "C236", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-46", "concept": "C407", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-47", "concept": "C149", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-48", "concept": "C302", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-49", "concept": "C375", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-50", "concept": "C147", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-51", "concept": "C191", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-53", "concept": "C278", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-54", "concept": "C155", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-55", "concept": "C050", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-56", "concept": "C314", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-57", "concept": "C237", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-58", "concept": "C206", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-59", "concept": "C319", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-60", "concept": "C319", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-61", "concept": "C147", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "concept", "id": "A-62", "concept": "C375", "ts": "2026-12-17T01:03:15Z"}

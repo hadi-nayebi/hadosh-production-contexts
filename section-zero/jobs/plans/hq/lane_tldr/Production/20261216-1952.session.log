@@ -1,0 +1,34 @@
+session_id: prod-worker-20261216-1952-c01c
+19:52:47 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci %s" FETCH_HEAD
+19:52:49 step 1 EXIT 0 see worker output
+19:52:56 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1952 --side ravi --run-kind production --claim
+19:53:18 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+19:53:19 step 3 EXIT 0 see worker output
+19:53:22 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+19:53:23 step 4 EXIT 0 see worker output
+19:53:27 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+19:53:27 step 5 EXIT 0 see worker output
+19:53:34 step 6 RUN ls plans/plan/ | head -40; grep -R -l "GRADUATED_COVERAGE\|owed-after-calibration" plans/plan plans/hq 2>/dev/null | head
+19:53:44 step 6 EXIT 0 see worker output
+19:53:48 step 7 RUN head -60 plans/plan/GRADUATED_COVERAGE.md; echo ---PIPELINE-RED---; grep -n "RED\|ASSET-PLAN" plans/plan/PIPELINE.md | head -20
+19:53:48 step 7 EXIT 0 see worker output
+19:53:52 step 8 RUN sed -n "1,60p" plans/plan/PIPELINE.md
+19:53:52 step 8 EXIT 0 see worker output
+19:53:59 step 9 RUN grep -c "^.* step .* RUN " plans/hq/lane_tldr/Production/20261216-1952.session.log; TZ=America/New_York date "+%H:%M:%S"
+19:53:59 step 9 EXIT 0 see worker output
+19:54:04 step 10 RUN cat plans/hq/lane_tldr/Production/20261216-1949.session.log
+19:54:04 step 10 EXIT 0 see worker output
+19:54:10 DECIDE allocation lens: PIPELINE 00:51Z production caught up, test slots 3/3, ravi-builder/reviewer 0 claimable ASSET-ADOPT mint-ahead 1/2; same blocker as A-49, no duplicate ask
+19:54:14 step 2 EXIT 4 see worker output
+19:54:33 step 11 RUN git status --porcelain -- plans/hq/asks.jsonl plans/hq/asks_state.json plans/hq/lane_tldr/Production/20261216-1952.session.log; ls plans/hq/ | grep -i ask; TZ=America/New_York date "+%H:%M:%S"
+19:54:33 step 11 EXIT 0 see worker output
+19:54:38 step 12 RUN stat -c "%y %n" plans/hq/asks.jsonl; tail -2 plans/hq/asks.jsonl
+19:54:38 step 12 EXIT 0 see worker output
+19:55:06 step 13 RUN write plans/hq/lane_tldr/Production/20261216-1952.md
+19:55:06 step 13 EXIT 0 TLDR written 3224 bytes
+19:55:06 step 14 RUN python3 ~/workspace/scratch/prod1952_check.py
+19:55:07 step 14 EXIT 2 see worker output
+19:55:14 step 14 RUN python3 ~/workspace/scratch/prod1952_check.py
+19:55:15 step 14 EXIT 0 see worker output
+19:55:28 step 15 RUN python3 plans/context/jobcommit.py TLDR-P1952 "Production 1952 picked none caught up" --files plans/hq/lane_tldr/Production/20261216-1952.md plans/hq/lane_tldr/Production/20261216-1952.session.log plans/hq/asks.jsonl --author ravi
+19:55:56 step 15 EXIT 0 see worker output

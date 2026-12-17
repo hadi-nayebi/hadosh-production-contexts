@@ -45,6 +45,10 @@ ROOT = os.path.dirname(PLANS)
 # cannot be read, so a broken ledger degrades to the known chain instead of to nothing.
 CHAIN = ["PDF-SEGMENT", "PDF-SEG-CONTEXT", "PDF-SEG-DRAFT", "PDF-PANEL-IMAGE", "PDF-SEG-IMAGE",
          "PDF-ASSEMBLE", "ASSET-PLAN"]
+# MAIN-1945p: types with an owed rule that are NOT in the fallback chain (testing types whose
+# production is pre-minted HELD; the rule is dormant until the ledger graduates them, because
+# owe() counts graduated types only). Never part of the unreadable-ledger fallback.
+RULED = CHAIN + ["ASSET-ADOPT", "PDF-FRESH-CHECK"]
 LEDGER_REL = os.path.join("job_types", "_plan_jobs", "star_ledger.json")
 
 def graduated_types(plans=PLANS):
@@ -82,7 +86,7 @@ def key_of(fm):
     iid = fm.get("instance_id", "")
     if not seg:
         m = re.search(r"-U\d+(S\d+)", iid); seg = m.group(1) if m else ""
-    if t in ("PDF-SEGMENT", "PDF-ASSEMBLE", "ASSET-PLAN"): return (t, u, "", "")
+    if t in ("PDF-SEGMENT", "PDF-ASSEMBLE", "ASSET-PLAN", "ASSET-ADOPT", "PDF-FRESH-CHECK"): return (t, u, "", "")
     if t == "PDF-PANEL-IMAGE":
         p = s.get("panel") or ""
         if not p:
@@ -96,7 +100,7 @@ def srcs(fm):
 def load(plans=PLANS):
     # graduated types (ledger) plus the known chain: chain instances are the inputs owed
     # derivation reads (e.g. SEG-IMAGE DONE gates ASSEMBLE), graduated or not.
-    wanted = set(graduated_types(plans)[0]) | set(CHAIN)
+    wanted = set(graduated_types(plans)[0]) | set(RULED)
     out = []
     for p in glob.glob(os.path.join(plans, "job_instances", "*.md")):
         fm = fm_of(p)
@@ -137,6 +141,8 @@ def compute(insts, plans=PLANS):
         # owe a plan for an unstamped (HOLD) row.
         if re.search(r"\|\s*(STAMP|FINAL)\s*\|", txt) or re.search(r"(?m)^(STAMP|FINAL)\b", txt):
             owe(("ASSET-PLAN", u, "", ""), f"{u} STAMPS.md STAMP/FINAL verdict row")
+            # MAIN-1945p: approved unit -> its approved assets adopted once (ASSET-ADOPT ready_when)
+            owe(("ASSET-ADOPT", u, "", ""), f"{u} STAMPS.md STAMP/FINAL verdict row (adopt approved assets)")
     for u in UNITS:
         owe(("PDF-SEGMENT", u, "", ""), "unit")
         ctx_src = Counter(s for f in live if f.get("type_id") == "PDF-SEG-CONTEXT" and key_of(f)[1] == u
@@ -165,6 +171,9 @@ def compute(insts, plans=PLANS):
                     pid = p.get("panel_id") or p.get("id")
                     if pid: owe(("PDF-PANEL-IMAGE", u, S, pid), f"draft {d['instance_id']}")
         seg_ids = [x["id"] for x in sj.get("segments") or []]
+        # MAIN-1945p: an assembled unit PDF (live DONE PDF-ASSEMBLE) owes one fresh score per unit
+        if any(f.get("lifecycle") in DONE for f in by_key.get(("PDF-ASSEMBLE", u, "", ""), [])):
+            owe(("PDF-FRESH-CHECK", u, "", ""), "DONE PDF-ASSEMBLE PDF")
         if seg_ids and all(any(f.get("lifecycle") in DONE for f in by_key.get(("PDF-SEG-IMAGE", u, S, ""), []))
                            for S in seg_ids):
             owe(("PDF-ASSEMBLE", u, "", ""), "every segment SEG-IMAGE DONE")
@@ -181,14 +190,14 @@ def compute(insts, plans=PLANS):
                      "gap_kind": HELD_LABEL if held else ("gap" if not cov else None)})
     if "__broken__" in holds: notes.append(f"production_holds.json unreadable, fail closed: {holds['__broken__']}")
     for t in grad:
-        if t not in CHAIN:
+        if t not in RULED:
             notes.append(f"NO OWED RULE {t}: graduated (star ledger) but coverage.py cannot derive "
                          f"its owed work yet; owed unknown, not zero — add a rule to CHAIN/compute")
     summ = {}
     for t in grad:
         r = [x for x in rows if x["type"] == t]
         sides = Counter(i["side"] for x in r for i in x["instances"] if i["run_kind"] == "production")
-        summ[t] = {"owed": len(r), "owed_rule": t in CHAIN,
+        summ[t] = {"owed": len(r), "owed_rule": t in RULED,
                    "minted": sum(x["minted"] for x in r), "done": sum(x["done"] for x in r),
                    "gaps": sum(not x["minted"] and not x["held"] for x in r),
                    "held_gaps": sum(x["held"] for x in r), "dups": sum(x["dup"] for x in r),
@@ -328,9 +337,23 @@ def selftest():
         open(os.path.join(ud9, "STAMPS.md"), "w").write("| abc | 79 | 79 | HOLD | x | HADI_FEEDBACK_PDF-FINAL.md | t |\n")
         res7 = compute(load(pl), pl)
         assert res7["summary"]["ASSET-PLAN"]["owed"] == 3; ok += 1
+        # MAIN-1945p plants: ADOPT/FRESH rules dormant while ungraduated; once graduated,
+        # pre-minted HELD production counts as minted (never an owed-unminted gap)
+        assert "ASSET-ADOPT" not in res7["summary"] and "PDF-FRESH-CHECK" not in res7["summary"]; ok += 1
+        open(os.path.join(ji, "AD-U7-pool.md"), "w").write(
+            "---\ninstance_id: AD-U7-pool\ntype_id: ASSET-ADOPT\nlifecycle: HELD\nside: pool\n"
+            "run_kind: production\nrelease_when: graduated:ASSET-ADOPT\nscope:\n  unit: unit-07\n  segment: ''\nsource: []\n---\nbody\n")
+        w("FR-U6-pool", "PDF-FRESH-CHECK", "HELD", "pool", "production")
+        json.dump({"jobs": [{"type": t, "graduated": True} for t in ("ASSET-PLAN", "ASSET-ADOPT", "PDF-FRESH-CHECK")]},
+                  open(os.path.join(hd, "star_ledger.json"), "w"))
+        res8 = compute(load(pl), pl)
+        ad, fr = res8["summary"]["ASSET-ADOPT"], res8["summary"]["PDF-FRESH-CHECK"]
+        assert ad["owed_rule"] and ad["owed"] == 3 and ad["minted"] == 1 and ad["gaps"] == 2, ad; ok += 1   # held pre-mint = minted
+        assert fr["owed_rule"] and fr["owed"] == 1 and fr["minted"] == 1 and fr["gaps"] == 0, fr; ok += 1   # ASM DONE owes one fresh score
+        assert not any("NO OWED RULE" in n for n in res8["notes"]); ok += 1
     finally:
         shutil.rmtree(d, ignore_errors=True)
-    print(f"selftest PASS {ok}/21")
+    print(f"selftest PASS {ok}/25")
 
 if __name__ == "__main__":
     main()

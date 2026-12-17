@@ -342,7 +342,35 @@ def instance_resolve(local, base, remote):
         out, rc = merge3(local, base, remote)
         if rc == 0 and _lifecycle(out) == ll: return ('merged', out)
     if ll in _LIVE: return ('local', local)   # same stage, live claim here: the running lane's file wins
+    # MAIN-1958c: both sides reached the SAME terminal state independently (60 pool PROD
+    # files reviewed DONE by Production-agent AND noema-queue; 3 KILLED by both kill sweeps).
+    # Same outcome -> the landed (remote) record stands; the local duplicate is archived by
+    # the caller, never pushed over it. Different verdicts stay a skip with a named reason.
+    if ll in _TERMINAL and _verdict(local) == _verdict(remote):
+        return ('remote', remote)
     return None
+
+_TERMINAL = {'DONE', 'REJECTED', 'KILLED', 'ESCALATED', 'CONDENSED', 'INVALIDATED', 'CANCELLED'}
+
+def _verdict(data):
+    m = re.search(rb'^review:\s*\n(?:\s+.*\n)*?\s+verdict:\s*["\']?([A-Za-z]+)', data, re.M)
+    return m.group(1).decode().lower() if m else None
+
+def instance_conflict_why(local, base, remote):
+    """MAIN-1958c: named reason for a skipped instance (was logged as '?')."""
+    ll, rl = _lifecycle(local), _lifecycle(remote)
+    if ll is None or rl is None:
+        return f'instance corrupt side (lifecycle local {ll} remote {rl})'
+    if ll in _TERMINAL:
+        return f'instance both {ll}, verdicts differ (local {_verdict(local)} remote {_verdict(remote)})'
+    return f'instance same stage {ll}, fields conflict' + ('' if base is not None else ', base unknown')
+
+def archive_local(rel, data):
+    d = os.path.join(os.path.dirname(CONFLICTS), 'superseded')
+    os.makedirs(d, exist_ok=True)
+    import hashlib
+    fn = os.path.join(d, rel.replace('/', '__') + '.' + hashlib.sha1(data).hexdigest()[:8])
+    open(fn, 'wb').write(data); return fn
 
 def selftest_instances():
     def inst(lc, by='', extra=''):
@@ -363,6 +391,20 @@ def selftest_instances():
     # 5. corrupt (two lifecycle lines, what --union produced) -> skip
     bad = b"---\nlifecycle: CLAIMED\nlifecycle: CLAIMABLE\n---\n"
     assert instance_resolve(bad, base, inst('CLAIMABLE')) is None; ok += 1
+    # 7. MAIN-1958c replay: both reviewed DONE yes (Production-agent vs noema-queue) -> remote kept
+    def done(by, v='yes'):
+        return inst('DONE', 'w', f"review:\n  by: {by}\n  verdict: '{v}'\n  evidence: e {by}\n")
+    r = instance_resolve(done('Production-agent'), inst('SUBMITTED', 'w'), done('noema-queueR262'))
+    assert r and r[0] == 'remote' and b'noema-queueR262' in r[1], r; ok += 1
+    # 8. both DONE, verdicts differ -> skip, named reason
+    L8, R8 = done('Production-agent', 'yes'), done('noema-q', 'no')
+    assert instance_resolve(L8, inst('SUBMITTED', 'w'), R8) is None; ok += 1
+    assert 'verdicts differ' in instance_conflict_why(L8, None, R8); ok += 1
+    # 9. both KILLED by the two kill sweeps -> remote kept
+    r = instance_resolve(inst('KILLED', 'a', 'note: ravi sweep\n'), inst('CLAIMED', 'a'), inst('KILLED', 'a', 'note: noema sweep\n'))
+    assert r and r[0] == 'remote'; ok += 1
+    # 10. same non-terminal stage still skips, reason named (never '?')
+    assert 'same stage CLAIMABLE' in instance_conflict_why(inst('CLAIMABLE', '', 'priority: 1\n'), None, inst('CLAIMABLE', '', 'priority: 2\n')); ok += 1
     # 6. path guard matches instances only
     assert _INST_RX.match('job_instances/A-ravi-R1.md') and not _INST_RX.match('job_instances/A/pages.md'); ok += 1
     print(f"branchsync instance selftest PASS {ok}/{ok}")
@@ -451,10 +493,14 @@ def reconcile(rem, queued, get_blob, in_scope=lambda rel: True, deletes=frozense
         if _INST_RX.match(rel):                                 # job instance: lifecycle-aware, never union
             r = instance_resolve(local, bd, theirs)
             if r is None:
-                conflict(rel, 'instance conflict, same stage -> skipped (no union)', base=b, local=ls, remote=rs)
-                res['conflicts'] += 1; res['skip'].add(rel); continue
+                w = instance_conflict_why(local, bd, theirs)
+                conflict(rel, w + ' -> skipped (no union)', base=b, local=ls, remote=rs)
+                res['conflicts'] += 1; res['skip'].add(rel); res['why'][rel] = w; continue
             how, out = r
-            if how == 'remote': open(p, 'wb').write(out); base[rp] = rs; res['pulled'] += 1; continue
+            if how == 'remote':
+                if _lifecycle(local) == _lifecycle(out) and local != out:   # MAIN-1958c same-terminal duplicate
+                    conflict(rel, f'instance both {_lifecycle(out)} same verdict -> remote kept, local archived {archive_local(rel, local)}', base=b, local=ls, remote=rs)
+                open(p, 'wb').write(out); base[rp] = rs; res['pulled'] += 1; continue
             if out != local: open(p, 'wb').write(out)
             base[rp] = rs; res['merged' if how == 'merged' else 'local_wins'] += 1; res['push'].add(rel); continue
         if bd is not None:

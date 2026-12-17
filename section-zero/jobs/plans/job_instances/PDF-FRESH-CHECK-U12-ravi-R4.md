@@ -81,7 +81,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U12-ravi-R4
 type_version: 11
-lifecycle: CLAIMABLE
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 4 unit-12 (new input; R1 unit-08, R2 unit-10): independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U12-ravi-R1/unit-12.pdf (sha256 30c767fc778bbb7b2a51eb43d44d38de367c4fe5b2ace41176ca436c642f00e4)
   cold against transcript/visual/structure standards and the locked transcript; blind, non-maker; both sides run this same input (noema copy-mint at claim); mint-ahead fill enqueued 2026-12-16 (ravi-reviewer
@@ -111,8 +111,8 @@ deadline: ''
 maker_run: ''
 held_since: '2026-12-16T23:28:22+00:00'
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T00:49:09+00:00'
+own_minutes: 6.1
 attempts: 1
 unit: unit-12
 unit_dir: plans/context/units/unit-12
@@ -143,6 +143,10 @@ history:
 - '2026-12-16T23:28:22+00:00 CLAIMED->BLOCKED step1 source sha mismatch: minted STANDARDS.draft.json 2e94a43691abd42278a06a103fcf1276e626aacb0a5531a04cc98d22bf1617ba != actual b04207904d6e01f4e118d5bdd870f5b6302955a9eac876621c8d799b3c8d1169;
   blind exit1; do-not-start per type'
 - '2026-12-16T23:33:17+00:00 BLOCKED->CLAIMABLE attempt 1: repinned STANDARDS b0420790 current; all source shas verified match 18:3x sprint; A-15'
+- 2026-12-17T00:43:03+00:00 CLAIMABLE->CLAIMED by TestB-1937
+- 2026-12-17T00:49:09+00:00 CLAIMED->RUNNING
+- 2026-12-17T00:49:09+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R4/fresh_check_30c767fc778bbb7b2a51eb43d44d38de367c4fe5b2ace41176ca436c642f00e4.md
+- 2026-12-17T01:01:30+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent (C110, MAIN-1950r)
 attempt_history:
 - id: PDF-FRESH-CHECK-U12-ravi-R4
   by: TestB-1824
@@ -151,10 +155,23 @@ attempt_history:
   cause: repinned STANDARDS b0420790 current; all source shas verified match 18:3x sprint; A-15
 changes:
 - repinned STANDARDS b0420790 current; all source shas verified match 18:3x sprint; A-15
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: TestB-1937
+claimed_at: '2026-12-17T00:43:03+00:00'
+kill_at: '2026-12-17T01:03:03+00:00'
 chain_strikes: 0
+skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
+skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R4/fresh_check_30c767fc778bbb7b2a51eb43d44d38de367c4fe5b2ace41176ca436c642f00e4.md
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: 'backfill from hq/lane_tldr/TestB/20261216-1937-resp.md (decision: accept, written after seal): RESPOND v12 gave test runs no stamp (MAIN-1950r)'
+  at: '2026-12-17T00:56:45+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-17T00:56:45+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

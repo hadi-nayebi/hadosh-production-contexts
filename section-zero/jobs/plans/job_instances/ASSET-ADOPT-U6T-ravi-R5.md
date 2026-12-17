@@ -92,7 +92,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U6T-ravi-R5
 type_version: 6
-lifecycle: SUBMITTED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'ASSET-ADOPT v6 test round R5 (ravi): adopt pre-existing unit-06 storyboard PDF plans/context/units/unit-06/unit-06-storyboard-v4.pdf (Hadi-scored v4, in git; v5 PDF not in git) into per-side
   test registry plans/context/assets/registry-test-ravi.json as ADOPT-U6-STORYBOARD-V4-PDF; evidence plans/context/units/unit-06/CARRY_CHECK_U5.md names asset_path verbatim with sha256; new input after
@@ -156,8 +156,33 @@ history:
 - 2026-12-17T00:02:05+00:00 CLAIMABLE->CLAIMED by TestB-1900
 - 2026-12-17T00:04:20+00:00 CLAIMED->RUNNING
 - 2026-12-17T00:04:20+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-ravi.json
+- 2026-12-17T00:32:10+00:00 SUBMITTED->IN_REVIEW by Context-agent
+- 2026-12-17T00:32:10+00:00 IN_REVIEW->DONE
+- '2026-12-17T00:54:26+00:00 DONE->SUBMITTED side-review revert: own-side lane stamp (MAIN-1912f fallback) took the single cross-review slot; kept as side_review, cross-review from noema still owed (Hadi
+  19:47, MAIN-1950r)'
+- 2026-12-17T01:01:21+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent (C110, MAIN-1950r)
 kill_at: '2026-12-17T00:12:05+00:00'
 seal_output: plans/context/assets/registry-test-ravi.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: 'Context 1923 review fallback (A-29): deliverable checks registry_entry and hq_note rerun exit 0; recomputed asset sha256 bfd980f5...074 = pdf_sha = entry asset_sha256, evidence sha 73dd316f...000
+    matches and CARRY_CHECK_U5 names asset_path verbatim, measured pages 15 bytes 8616944 recomputed from PDF, entry once in registry-test-ravi and absent from canonical registry.json; diff_scope check
+    not rerun (needs seal-time BEFORE_DIR/AFTER_DIR)'
+  at: '2026-12-17T00:32:10+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T00:32:10+00:00'
+reverted_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  evidence: 'Context 1923 review fallback (A-29): deliverable checks registry_entry and hq_note rerun exit 0; recomputed asset sha256 bfd980f5...074 = pdf_sha = entry asset_sha256, evidence sha 73dd316f...000
+    matches and CARRY_CHECK_U5 names asset_path verbatim, measured pages 15 bytes 8616944 recomputed from PDF, entry once in registry-test-ravi and absent from canonical registry.json; diff_scope check
+    not rerun (needs seal-time BEFORE_DIR/AFTER_DIR)'
+  at: '2026-12-17T00:32:10+00:00'
+  reverted_at: '2026-12-17T00:54:26+00:00'
+  reason: own-side lane stamp (MAIN-1912f fallback) took the single cross-review slot; kept as side_review, cross-review from noema still owed (Hadi 19:47, MAIN-1950r)
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

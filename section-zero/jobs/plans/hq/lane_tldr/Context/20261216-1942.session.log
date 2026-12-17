@@ -1,0 +1,19 @@
+session_id: 8ff61f31-1b17-483c-89fe-e4974266f955
+19:42:20 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+19:42:40 step 1 EXIT 0 OPS-LANE-TLDR v11 read; prev 1923 paired
+19:42:45 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+19:43:00 step 2 EXIT 0 open A-47 REPEATED, A-53; lens production
+19:43:05 step 3 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+19:43:10 step 3 EXIT 0 fresh fetch
+19:43:12 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1942 --side ravi --claim
+19:43:30 step 4 EXIT 0 review fallback PDF-PANEL-IMAGE-u4p2-P1-ravi-R1, 7 SKIPPED noema-side
+19:43:35 step 5 RUN cat plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-R1.md; ls -l plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-R1/ PDF-PANEL-IMAGE-u4p2-P1-ravi-R1.files/ 2>&1; cat plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-R1/P1.provenance.txt; cat PDF-PANEL-IMAGE-u4p2-P1-ravi-R1.files/submit.md
+19:44:30 step 5 EXIT 0 instance SUBMITTED maker Context-1828; plate/image/ref viewed composition kept text legible
+19:44:35 step 6 RUN deliverable checks 0-3 verbatim + hq_note at target_files path; sha256sum plate/image/ref
+19:45:00 step 6 EXIT 0 checks0-3 exit0 comp0.782 halo0.036 seam0.375 inset0.657; check4 exit0 at target_files path, verbatim fm path lacks plans/job_instances prefix
+19:45:05 step 7 DECIDE verdict yes: composition kept, text legible, no forbidden trait; fm path fault is type/mint not maker
+19:45:10 step 8 RUN python3 plans/core/jobs/jobs.py review PDF-PANEL-IMAGE-u4p2-P1-ravi-R1 --by Context-agent --verdict yes --evidence ...
+19:45:30 step 8 EXIT 0 review stamped DONE
+19:45:35 step 9 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp truth --what hq_note fm path --evidence Context1942
+19:48:40 step 9 EXIT 0 ask A-56 added
+19:48:45 step 10 RUN write TLDR 20261216-1942.md; jobcommit TLDR-1942 --files instance TLDR session-log asks.jsonl --author ravi

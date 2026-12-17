@@ -1,0 +1,18 @@
+session_id: sz-testb-20261216-1957-worker-a1
+19:57:13 step 1 RUN read bounded_agent_jobs skill + OPS-LANE-TLDR v11 + prev TLDR 1950/resp
+19:57:13 step 1 EXIT 0 type v11; prev wake 1950 paired with resp
+19:57:37 step 2 RUN git fetch muse/sz-jobs; asks seen/open/lens
+19:57:48 step 2 EXIT 0 fetch ok; open A-36/A-37 age6, A-50/A-51 age3 repeated, A-59 age1; lens production
+19:57:48 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1957 --side ravi --claim
+19:59:22 step 3 EXIT 0 CLAIMED ASSET-ADOPT-U7T-ravi-R8 ASSET-ADOPT@v7, 11 SKIPPED, mint-on-claim depth short no usable fill
+19:59:22 step 4 RUN read instance fm + type deliverables + 22 HISTORY files
+20:00:34 step 4 EXIT 0 history 22 files read; R6 blocked evidence verbatim-path now fixed A-52 verified sha+grep target; U6 pattern measured pages/bytes exact keys
+20:00:34 step 5 RUN snapshot before-dir; append registry entry; write submit note
+20:01:10 step 5 EXIT 0 entry appended entries=7, submit note written
+20:01:10 step 6 RUN 3 deliverable checks from instance fm
+20:01:32 step 6 EXIT 0 checks 3/3 exit 0
+20:01:32 step 7 RUN jobs.py seal ASSET-ADOPT-U7T-ravi-R8 --output plans/context/assets/registry-test-ravi.json
+20:01:48 step 7 EXIT 0 seal SUBMITTED own 2.8 min
+20:01:48 step 8 RUN asks.py add mint-depth + objective-version asks
+20:02:31 step 8 EXIT 0 asks A-61 A-62 added
+20:02:31 step 9 RUN write TLDR + jobcommit TLDR-B1957

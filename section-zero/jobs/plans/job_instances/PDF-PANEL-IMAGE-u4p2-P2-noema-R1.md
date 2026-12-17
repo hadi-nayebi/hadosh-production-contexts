@@ -106,7 +106,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P2-noema-R1
 type_version: 9
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PANEL-IMAGE v9 test round R1 (noema side, same input both sides): remake approved panel P2 of Unit 4 page 2 (2x2, tray/boats/grid), Hadi-stamped D40 pilot page (D42 anchor 1). ref_kind approved_panel,
   style_category WORKSHOP (V41 map in fill). One generated plate image, composition from composition_ref, balloons/cards/labels overlaid from approved pixels, no look score (D41). composition_ref_sha in
@@ -198,11 +198,21 @@ history:
 - 2026-12-17T00:05:52+00:00 CLAIMABLE->CLAIMED by Execute-1858
 - 2026-12-17T00:08:32+00:00 CLAIMED->RUNNING
 - 2026-12-17T00:08:32+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-noema-R1/P2.png
+- 2026-12-17T00:57:53+00:00 SUBMITTED->IN_REVIEW by ravi-Context-agent
+- 2026-12-17T00:57:53+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T00:25:52+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 seal_output: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-noema-R1/P2.png
+reviewed_at: '2026-12-17T00:57:53+00:00'
+review_wait_minutes: 49.4
+review:
+  by: ravi-Context-agent
+  verdict: 'yes'
+  evidence: 'Context 1954 cross-review: viewed ref/plate/image from fresh-git bytes (local PNGs absent, A-58), composition kept (tray/boats/grid/book/card, balloon+card zones), text legible, no collage
+    split/inset/blob/halo; reran checks 0-4 exit 0 comp 0.742 seam 0.356 inset 0.449 halo 0.0234, provenance shas match plate/image/ref'
+  at: '2026-12-17T00:57:53+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

@@ -134,6 +134,57 @@ def adaptive_interval(remaining, reset, now, calls_per_cycle, queue_depth, share
                   f'{remaining} -> {need:.0f}s, clamped {secs}s')
 
 
+# MAIN-1958c content pace. GitHub REST docs, "About secondary rate limits"
+# (docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api, read 2026-12-16):
+# "no more than 80 content-generating requests per minute and no more than 500 content-generating
+# requests per hour", shared per user - both leads write as the same user. Measured 18:32-19:32 EST:
+# this VM made 350 POST/PATCH (pusher 335) in the hour before the 19:32:49 403 while core showed
+# 4,195 left. Own share = BUDGET_SHARE (same 40% rule as the core pool) of each documented limit.
+CONTENT_HOUR_CAP = int(BUDGET_SHARE * 500)    # 200 / rolling hour
+CONTENT_MIN_CAP = int(BUDGET_SHARE * 80)      # 32 / rolling minute
+CONTENT_METHODS = ('POST', 'PATCH', 'PUT', 'DELETE')
+
+def content_pace(times, now, hour_cap=CONTENT_HOUR_CAP, min_cap=CONTENT_MIN_CAP):
+    """Pure (selftested): (ok, why) from epoch times of this VM's content-generating calls."""
+    h = sum(1 for t in times if now - 3600 < t <= now); m = sum(1 for t in times if now - 60 < t <= now)
+    if h >= hour_cap: return False, f'CONTENT-PACE {h}/{hour_cap} writes last hour (GitHub 500/h shared per user)'
+    if m >= min_cap: return False, f'CONTENT-PACE {m}/{min_cap} writes last minute (GitHub 80/min shared per user)'
+    return True, f'content {h}/{hour_cap} h, {m}/{min_cap} min'
+
+def content_times(path=None, now=None):
+    """Epoch times of content-generating calls in CALLERS.log over the last hour (all callers on this VM)."""
+    path = path or os.path.join(HID, 'CALLERS.log'); now = now or time.time(); out = []
+    try:
+        with open(path, 'rb') as f:
+            f.seek(0, 2); f.seek(max(0, f.tell() - 400000)); lines = f.read().decode('utf-8', 'replace').splitlines()[1:]
+    except OSError: return out
+    for ln in lines:
+        c = ln.split('\t')
+        if len(c) > 2 and c[2] in CONTENT_METHODS:
+            try: t = datetime.datetime.strptime(c[0][:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=NY).timestamp()
+            except ValueError: continue
+            if t > now - 3600: out.append(t)
+    return out
+
+def selftest_content_pace():
+    now = 1_000_000.0; why = []
+    ok, w = content_pace([now - 10 * i for i in range(150)], now)           # 150/h spread: allowed
+    if not ok: why.append('1 150/h must pass: ' + w)
+    ok, w = content_pace([now - 15 * i for i in range(200)], now)           # 200 in the hour: paced
+    if ok or 'last hour' not in w: why.append('2 200/h must pace')
+    ok, w = content_pace([now - 1 - 0.5 * i for i in range(40)], now)       # burst 40 in 20 s: paced
+    if ok or 'last minute' not in w: why.append('3 minute burst must pace')
+    ok, w = content_pace([now - 4000] * 999, now)                           # old calls ignored
+    if not ok: why.append('4 calls older than an hour must not count')
+    import tempfile as _t
+    with _t.NamedTemporaryFile('w', delete=False, suffix='.log') as f:
+        ts = datetime.datetime.fromtimestamp(now - 30, NY).strftime('%Y-%m-%dT%H:%M:%S')
+        f.write('head\n' + ts + '\tpusher\tPOST\t/x\t201\t1\n' + ts + '\tpusher\tGET\t/x\t200\t1\n')
+    if len(content_times(f.name, now)) != 1: why.append('5 log parse must count POST only')
+    os.unlink(f.name)
+    print('pusher content-pace selftest', 'PASS 5/5' if not why else 'FAIL ' + '; '.join(why)); return 0 if not why else 1
+
+
 def own_cap(st):
     """ADAPT-1905: own rolling-hour cap = max(HOUR_CAP, share of remaining at the last rate read)."""
     return max(HOUR_CAP, int(BUDGET_SHARE * (st.get('rl') or {}).get('remaining', 0)))
@@ -618,7 +669,7 @@ def moved_merge(rel, local, base, theirs):
     import branchsync
     if branchsync._INST_RX.match(rel):
         r = branchsync.instance_resolve(local, base, theirs)
-        if r is None: return None, 'instance conflict, same stage or corrupt side (no union)'
+        if r is None: return None, branchsync.instance_conflict_why(local, base, theirs) + ' (no union)'   # MAIN-1958c named reason
         return r[1], 'instance ' + r[0]
     with tempfile.TemporaryDirectory() as d:
         for n, v in (('l', local), ('b', base or b''), ('r', theirs)): open(os.path.join(d, n), 'wb').write(v)
@@ -1186,6 +1237,11 @@ def cycle(dry=False):
         msg = f'BURN-GUARD token fell {drop} in 10 min (remaining {remaining}); batching every 3 min, cycle skipped | queue {gitq.depth()}'
         log_line(msg); save_state(st); return msg
     st['last_burn_cycle'] = time.time()
+    if not dry:                                         # MAIN-1958c: GitHub secondary content limits
+        okp, whyp = content_pace(content_times(), time.time())
+        if not okp:
+            msg = f'{whyp}; cycle deferred, queue kept | queue {gitq.depth()}'
+            log_line(msg); save_state(st); return msg
     if dry:
         raw = [json.loads(l) for l in open(gitq.QUEUE)] if os.path.exists(gitq.QUEUE) else []
     else:
@@ -1572,6 +1628,7 @@ def main(a):
             if pu and pu > time.time(): wait = max(wait, min(pu - time.time() + 5, 900))
             time.sleep(wait)
     if '--selftest-adaptive' in a: return selftest_adaptive()
+    if '--selftest-content-pace' in a: return selftest_content_pace()
     if '--selftest-push-retry' in a: return selftest_push_retry()
     if '--selftest-moved-merge' in a: return selftest_moved_merge()
     if '--selftest-shared-jsonl' in a: return selftest_shared_jsonl()

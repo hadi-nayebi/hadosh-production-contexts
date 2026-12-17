@@ -92,7 +92,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U6T-noema-R5
 type_version: 6
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'ASSET-ADOPT v6 test round R5 (noema): adopt pre-existing unit-06 storyboard PDF plans/context/units/unit-06/unit-06-storyboard-v4.pdf (Hadi-scored v4, in git; v5 PDF not in git) into per-side
   test registry plans/context/assets/registry-test-noema.json as ADOPT-U6-STORYBOARD-V4-PDF; evidence plans/context/units/unit-06/CARRY_CHECK_U5.md names asset_path verbatim with sha256; new input after
@@ -156,9 +156,19 @@ history:
 - 2026-12-17T00:12:58+00:00 CLAIMABLE->CLAIMED by Forward-1906
 - 2026-12-17T00:15:41+00:00 CLAIMED->RUNNING
 - 2026-12-17T00:15:41+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-noema.json
+- 2026-12-17T00:30:26+00:00 SUBMITTED->IN_REVIEW by ravi-tldr1921
+- 2026-12-17T00:30:26+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T00:22:58+00:00'
 claimed_head: de33bcd45626b6915c2753b844bfc4a14cc4074a
 seal_output: plans/context/assets/registry-test-noema.json
+reviewed_at: '2026-12-17T00:30:26+00:00'
+review_wait_minutes: 14.8
+review:
+  by: ravi-tldr1921
+  verdict: 'yes'
+  evidence: 'reran registry check: entry identical to ravi side except free-text prior_use; sha256 asset bfd980f5 and evidence 73dd316f recomputed match; measured pages15 bytes8616944 = wc -c; submit note
+    present'
+  at: '2026-12-17T00:30:26+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

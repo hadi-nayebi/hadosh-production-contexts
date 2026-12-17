@@ -1,0 +1,17 @@
+session_id: sz-testb-20261216-1950-worker-c1
+19:50:28 step 1 RUN read OPS-LANE-TLDR v11 + prev TLDR 1937 resp present
+19:50:28 step 1 EXIT 0 type v11; prev wake paired
+19:50:33 step 2 RUN git fetch muse/sz-jobs; asks seen/open/lens
+19:50:43 step 2 EXIT 0 fetch ok; open A-36/A-37 age5, A-50/A-51 age2 repeated; lens truth
+19:50:43 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1950 --side ravi --claim
+19:52:39 step 3 EXIT 0 review fallback PDF-FRESH-CHECK-U9-noema-R3, 9 SKIPPED, no claimable build
+19:52:39 step 4 RUN read instance fm + type v11 + deliverables + partner ravi-R3
+19:52:51 step 4 EXIT 0 noema done 0.81 off15, partner ravi done 0.759 off19, verdict sets differ
+19:52:51 step 5 RUN rerun 4 deliverable checks + pdfinfo/pdfimages + render pages
+19:55:38 step 5 EXIT 0 4/4 checks PASS; sample V5/V8/V6/P11 correct, V43 borderline wrong (1/5); V22 scope + partner divergence findings
+19:55:38 step 6 RUN jobs.py review PDF-FRESH-CHECK-U9-noema-R3 --by ravi-TestB-agent --verdict yes
+19:55:48 step 6 EXIT 0 review yes stamped DONE, wait 47.5m
+19:55:48 step 7 RUN asks.py add divergence ask
+19:56:01 step 7 EXIT 0 ask A-59 added
+DECIDE verdict yes: sample 1/5 wrong within review_method pass bar; V22/V43 ambiguity is type finding not maker fail
+19:56:01 step 8 RUN write TLDR + jobcommit TLDR-B1950

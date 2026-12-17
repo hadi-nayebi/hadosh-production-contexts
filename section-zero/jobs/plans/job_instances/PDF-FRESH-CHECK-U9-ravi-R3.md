@@ -81,7 +81,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U9-ravi-R3
 type_version: 11
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 3 unit-09 (new input; R1 unit-08, R2 unit-10): independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U9-ravi-R2/unit-09.pdf (sha256 80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e)
   cold against transcript/visual/structure standards and the locked transcript; blind, non-maker; both sides run this same input (noema copy-mint at claim); mint-ahead fill enqueued 2026-12-16 (ravi-reviewer
@@ -111,8 +111,8 @@ deadline: ''
 maker_run: ''
 held_since: '2026-12-16T23:23:32+00:00'
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T00:33:23+00:00'
+own_minutes: 11.6
 attempts: 1
 unit: unit-09
 unit_dir: plans/context/units/unit-09
@@ -144,6 +144,9 @@ history:
   blind check exit1; owner mint remint at current standards sha'
 - '2026-12-16T23:32:10+00:00 BLOCKED->CLAIMABLE attempt 1: repinned STANDARDS b0420790 current; all source shas verified match 18:3x sprint; A-14'
 - 2026-12-17T00:21:48+00:00 CLAIMABLE->CLAIMED by TestB-1919
+- 2026-12-17T00:33:23+00:00 CLAIMED->RUNNING
+- 2026-12-17T00:33:23+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R3/fresh_status_80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e.json
+- 2026-12-17T01:01:31+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent (C110, MAIN-1950r)
 attempt_history:
 - id: PDF-FRESH-CHECK-U9-ravi-R3
   by: TestB-1819
@@ -159,6 +162,16 @@ chain_strikes: 0
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R3/fresh_status_80090bf82699df565271335f4f5058f61cbe5697eea0c4d41adbc71456cfc91e.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: 'backfill from hq/lane_tldr/TestB/20261216-1919-resp.md (decision: accept, written after seal): RESPOND v12 gave test runs no stamp (MAIN-1950r)'
+  at: '2026-12-17T00:56:44+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-17T00:56:44+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
