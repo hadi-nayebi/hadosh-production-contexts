@@ -1,0 +1,30 @@
+session_id: prod-worker-20261217-1547-b2
+15:47:07 step 1 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py asks.py; mkdir -p lane_wakeup/Production scratch
+15:47:07 step 1 EXIT 0 stamp 20261217-1547
+15:47:20 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md (v15)
+15:47:20 step 2 EXIT 0 type read; uuidgen missing, session id hand-set unique
+15:47:20 step 3 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+15:47:21 step 3 EXIT 0 seen ok; open asks listed (all REPEATED); lens growth
+15:47:40 step 4 RUN ls -t Production/*.md; head 20261217-1539.md (previous wake + resp present)
+15:47:40 step 4 EXIT 0 prev 1539 picked PDF-LEGIBILITY-U13-ravi-R19 checks 6/6, resp exists
+15:48:10 step 5 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo, read-only)
+15:48:12 step 5 EXIT 0 FETCH_HEAD ae4f34c08e05
+15:48:38 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1547 --side ravi --run-kind production --claim
+15:48:42 step 6 EXIT 5 nothing production-pickable; CRITIQUE pass 4 PDF-STAMP80-U11-noema-R6; kill-scan undecided x3 noema-side; blocked own PDF-FRESH-CHECK-U6-noema-R12
+15:49:07 step 7 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-STAMP80-U11-noema-R6
+15:49:08 step 7 EXIT 0 HELD p3 C17 foreign PDF-LEGIBILITY-U11-noema-R17 in target_files+may_create_paths
+15:49:30 step 8 RUN read both R6 copies front matter (source/targets/deps/critique passes 1-3) + dep lifecycles + pdf sha256
+15:49:31 step 8 EXIT 1 only glob version grep on extra file; data read: pins identical pair, legibility/fresh noema CLAIMABLE, ravi DONE/IN_REVIEW, pdf sha256 4d342f34 matches objective
+15:50:20 step 9 RUN jobs.py critique --help; dep states ASSEMBLE REG4/U10 STAMP80; grep A-403 in asks.jsonl
+15:50:21 step 9 EXIT 0 ASSEMBLE DONE, U10 STAMP80 both ESCALATED, A-403 already covers C17 fault (Context lane)
+15:50:50 step 10 RUN git ls-tree/show FETCH_HEAD instance critique passes
+15:50:51 step 10 EXIT 0 fresh git passes 1-3 only, HELD; pass 4 is next, not a duplicate
+15:51:25 step 11 RUN git hash-object STANDARDS + unit-11.pdf; ls pdf_score_4d342f*
+15:51:25 step 11 EXIT 0 pins 2/2 match (51d0bd76, 531fa70c); pdf_score file absent
+15:51:54 step 12 RUN python3 plans/core/jobs/jobs.py critique PDF-STAMP80-U11-noema-R6 --pass 4 --by Production --side ravi --verdict flagged --note <C17 both copies, pins, HELD real>
+15:51:54 step 12 EXIT 0 CRITIQUE pass 4 flagged; ENG-critique-15515441 queued
+15:52:10 step 13 RUN head PIPELINE.md (lens growth)
+15:52:10 step 13 EXIT 0 generated 20:28Z claimable 15 test, production queued 0, STAMP80 0/5 cap-bound room -1
+15:52:30 step 14 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > scratch/prod-1547-open.txt
+15:52:30 step 14 EXIT 0 63 open, all REPEATED, none covering this critique (A-403 is Context job)
+DECIDE critique verdict flagged not clean: C17 foreign targets on both copies; no new ask, A-403 already names the fix

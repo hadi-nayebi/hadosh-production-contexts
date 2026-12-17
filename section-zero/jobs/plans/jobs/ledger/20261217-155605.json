@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "TLDR-P1547",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1547.md",
+   "hq/lane_wakeup/Production/20261217-1547.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 109,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1547 critique PDF-STAMP80-U11-noema-R6 pass4 flagged",
+  "enqueued_at": 1797540892.8246849
+ },
+ {
+  "job_id": "TLDR-1551a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1975.lock",
+   "hq/inbox_ravi/r-1975.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1551 note r-1975 capacity blocker + asks",
+  "enqueued_at": 1797540898.6286628
+ },
+ {
+  "job_id": "TLDR-1546",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1546-resp.md",
+   "hq/lane_wakeup/Context/20261217-1546-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1546",
+  "enqueued_at": 1797540931.3433046
+ }
+]
