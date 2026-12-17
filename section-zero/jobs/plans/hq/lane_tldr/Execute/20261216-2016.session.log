@@ -1,0 +1,14 @@
+session_id: exec2016-8b248727899cad31
+RUN start 2026-12-16T20:16:15-05:00 worker wake Execute stamp 2016
+RUN sync.py exit 0 head 86383c0a0a4e7259ba1f095c8c86a66233e7ebd2 fetch 11 changed-files-only, five sync-set files present
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 lanes.noema.yaml Execute=builder max_claimed 1 exit 0
+RUN read previous Execute 2010 TLDR + 2010-resp accept exit 0
+DECIDE resp debt none, picker may run
+RUN grep lifecycle census exit 0 CLAIMABLE 0 total
+RUN lane_wake.py --lane Execute --worker Execute-2016 --side noema --claim exit 0 cross-review fallback PDF-PANEL-IMAGE-u4p2-P1-ravi-R1 IN_REVIEW maker Context-1828, no claimable own-side build
+DECIDE do not claim/rebuild side:ravi instance; rerun its deliverable checks + visual compare as worker findings, agent stamps cross-review
+RUN fetch_review.py exit 0 plate/image/mask/ref/partner PNGs at tree shas
+RUN deliverable checks verbatim exit 0,0,0,0,1 (image/comp/overlay/provenance pass; hq_note path lacks plans/job_instances prefix)
+RUN container_checks note at target_files path plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-R1.files/submit.md exit 0 PASS
+RUN viewed ref/plate/image/partner-noema image exit 0 composition kept, plate no text, overlay legible, no halo/collage trait
+SKIP minting, team post, HQ, voice note, resp - agent/lead layers
