@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U7T-noema-R8
 type_version: 7
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'ASSET-ADOPT v6 test round R8 (noema): remint of BLOCKED R6 (A-52) — adopt unit-07 storyboard PDF plans/context/units/unit-07/unit-07-storyboard-v7.pdf into per-side test registry plans/context/assets/registry-test-noema.json
   as ADOPT-U7-STORYBOARD-V7-PDF; evidence plans/context/units/unit-07/REF.md now cites asset_path in full and PDF is in muse/sz-jobs; same input/version both sides; R7 is the queued U8 round; test entries
@@ -128,8 +128,8 @@ deadline: ''
 maker_run: ''
 held_since: '2026-12-17T01:08:31+00:00'
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T02:12:18+00:00'
+own_minutes: 3.1
 attempts: 1
 registry_file: plans/context/assets/registry-test-noema.json
 plan_row: ADOPT-U7-STORYBOARD-V7-PDF
@@ -159,6 +159,9 @@ history:
 - '2026-12-17T01:30:54+00:00 BLOCKED->CLAIMABLE attempt 1: input: no change needed — pinned REF.md blob 9f14e9ad landed at 8204f1d97 (01:07Z), after this instance landed at 178e41039 (01:04Z); Forward-2003
   checked head bcc662239, which predates it. Head REF sha256 299ebea7 == evidence_sha, cites asset_path verbatim. Landing-order race, not a regression; gate MAIN-2021r (jobcommit unlanded-pin) prevents
   recurrence. Same input as ravi R8 (input_sha 53653e1e).'
+- 2026-12-17T02:09:14+00:00 CLAIMABLE->CLAIMED by Forward-2100
+- 2026-12-17T02:12:18+00:00 CLAIMED->RUNNING
+- 2026-12-17T02:12:18+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-noema.json
 attempt_history:
 - id: ASSET-ADOPT-U7T-noema-R8
   by: Forward-2003
@@ -169,10 +172,12 @@ attempt_history:
 changes:
 - 'input: no change needed — pinned REF.md blob 9f14e9ad landed at 8204f1d97 (01:07Z), after this instance landed at 178e41039 (01:04Z); Forward-2003 checked head bcc662239, which predates it. Head REF
   sha256 299ebea7 == evidence_sha, cites asset_path verbatim. Landing-order race, not a regression; gate MAIN-2021r (jobcommit unlanded-pin) prevents recurrence. Same input as ravi R8 (input_sha 53653e1e).'
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: Forward-2100
+claimed_at: '2026-12-17T02:09:14+00:00'
+kill_at: '2026-12-17T02:19:14+00:00'
 chain_strikes: 0
+claimed_head: 084fa0fd9418801f44e8bb3f4d8d4c0bfe64b132
+seal_output: plans/context/assets/registry-test-noema.json
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

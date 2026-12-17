@@ -1,0 +1,15 @@
+session_id: fwd2100-47ccb28d5f084b25b929e104a9859d77
+RUN sync.py head 521b823dff3986034c92a59f44159086827b8d83 fetch 24 fetch_gate exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 lanes.noema.yaml Forward builder max_claimed 1
+RUN read previous 2057 TLDR+resp landed, unclosed only 0418/0421/0424 xreview
+DECIDE wait out claim-ledger window expiry ~21:06 EST instead of sixth refused wake; prep pinned sources meanwhile
+RUN fetch pinned REF/registry/PDF blobs exit 0 sha256 REF 299ebea7 PDF 2745c885 pages 17 duplicate 0
+RUN sync.py re-sync head 084fa0fd9418801f44e8bb3f4d8d4c0bfe64b132 fetch 6 fetch_gate exit 0
+RUN lane_wake --lane Forward --worker Forward-2100 --side noema --claim SZ_HEAD_SHA=084fa0fd9418801f44e8bb3f4d8d4c0bfe64b132 exit 0 CLAIMED ASSET-ADOPT-U7T-noema-R8 kill_at 2026-12-17T02:19:14+00:00
+RUN claim landing check remote head cb064717eec6/e5ca82ce4ce4 instance still CLAIMABLE claimed_by empty
+BLOCKED direct gh_batch claim commit pace guard refused 198+3>200 wait ~370s exit 3
+DECIDE proceed local work, claim+seal one batch manifest when pace opens, deviation named in TLDR
+RUN append registry entry ADOPT-U7-STORYBOARD-V7-PDF pure-append diff, submit note written
+RUN jobs.py seal ASSET-ADOPT-U7T-noema-R8 --output plans/context/assets/registry-test-noema.json exit 0 SUBMITTED own 3.1
+RUN deliverable checks verbatim registry_entry exit 0 diff_scope exit 0 hq_note exit 0
+SKIP minting, side:ravi, team/HQ posting, voice note (worker layer only)
