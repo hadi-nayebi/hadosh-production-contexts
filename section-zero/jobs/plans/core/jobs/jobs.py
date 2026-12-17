@@ -161,7 +161,7 @@ def bucket(m):
         if m <= b: return b
     raise SystemExit(f"estimate {m} min > 60: split the type first")
 
-def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudication=False):
+def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudication=False, via_review=False):
     old = fm.get("lifecycle") or "PLANNED"
     # queueR222: BLOCKED->CLAIMABLE only through reactivate --change, never plain state
     # GAPS-0336 C193: KILLED->SUBMITTED only through unkill (seal evidence gated), never plain state
@@ -183,6 +183,15 @@ def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudicat
     # 2026-12-17 09:36: 199 HELD + 64 BLOCKED + 26 ESCALATED history
     # moves all noted by convention; every internal caller already
     # passes a note. The state CLI copies the note into held_on.
+    # GAPS-1036 C110/C112: DONE/REJECTED are review verdicts, never plain
+    # state moves. IN_REVIEW->{DONE,REJECTED} via `state` needed no note,
+    # stamped no review{by,verdict,evidence}, ran no maker/by-vocabulary
+    # gate and minted no -R redo: the review hand-off left no mark (Hadi
+    # 2026-12-16 19:51). Census 2026-12-17 10:36: 15/15 REJECTED carry a
+    # review stamp by convention only. Only review() (via_review) and
+    # fallback adjudication may land a verdict.
+    if new in ("DONE", "REJECTED") and not (via_review or via_adjudication):
+        raise SystemExit(f"{fm.get('instance_id')}: {new} is a review verdict — use review --by <Lane>-agent --verdict {'yes' if new == 'DONE' else 'no'} --evidence TEXT so the stamp (and redo) lands on the instance")
     if new in ("KILLED", "INVALIDATED", "CANCELLED", "FAILED",
                "HELD", "BLOCKED", "ESCALATED", "FROZEN") and not (note or "").strip():
         raise SystemExit(f"{fm.get('instance_id')}: {new} needs a reason — pass --note TEXT naming why / the exact input or owner waited on")
@@ -1833,8 +1842,8 @@ def review(iid, by, verdict, evidence, hold=""):
         fm["review_wait_minutes"] = round((t - parse_t(fm["done_at"])).total_seconds() / 60, 1)
     fm["review"] = {"by": by, "verdict": verdict, "evidence": evidence, "at": fm["reviewed_at"]}
     if verdict == "yes":
-        move(fm, "DONE"); write(p, fm, body); return None
-    move(fm, "REJECTED", evidence); write(p, fm, body)
+        move(fm, "DONE", via_review=True); write(p, fm, body); return None
+    move(fm, "REJECTED", evidence, via_review=True); write(p, fm, body)
     if iid.endswith("-R"):
         return f"ESCALATE {iid}: second failure — diagnose type vs input, no third blind retry"
     new = dict(fm); rid = iid + "-R"
@@ -2299,6 +2308,13 @@ def selftest():
         ok += expect_fail(move, _wr, _new, "   ")                                        # whitespace-only refused
         assert _wr["lifecycle"] == _old and _wr["history"] == []; ok += 1               # refusal mutates nothing
         move(_wr, _new, "waiting PDF-ASSEMBLE-U6-ravi-PROD"); assert _wr["lifecycle"] == _new and "waiting PDF-ASSEMBLE" in _wr["history"][-1]; ok += 1  # noted succeeds
+    # GAPS-1036 C110/C112: verdicts only through review(), never plain state
+    for _new in ("DONE", "REJECTED"):
+        _vr = {"instance_id": "VERDICTMARK", "lifecycle": "IN_REVIEW", "history": []}
+        ok += expect_fail(move, _vr, _new)                                               # reasonless verdict refused
+        ok += expect_fail(move, _vr, _new, "looks fine")                                 # noted plain verdict still refused: no stamp/redo
+        assert _vr["lifecycle"] == "IN_REVIEW" and _vr["history"] == [] and "review" not in _vr; ok += 1  # refusal mutates nothing
+        move(_vr, _new, "evidence", via_review=True); assert _vr["lifecycle"] == _new; ok += 1  # review() path succeeds
     ok += expect_fail(reactivate, "C", "")                                                   # no unchanged re-run
     reactivate("C", "split into two beats"); claim("C", "w1"); kill_scan(iso(now() + dt.timedelta(minutes=21)))
     ok += expect_fail(reactivate, "C", "estimate raised")                                     # killed twice -> escalated

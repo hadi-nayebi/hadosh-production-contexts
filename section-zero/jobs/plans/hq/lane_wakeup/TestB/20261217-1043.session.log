@@ -1,0 +1,14 @@
+session_id: testb-1043-1797522247-52939
+10:44:07 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:44:09 step 1 EXIT 0 fetch done
+10:44:13 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1043 --side ravi --claim
+10:44:40 step 2 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['OPS-LANE-WAKEUP-ravi-R3', 'PDF-FRESH-CHECK-U8-ravi-R9'] ESCALATION resp-debt TestB debt=2 oldest 20261216-1552: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main c
+10:44:47 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+10:44:47 step 3 EXIT 0 asks+lens saved
+10:45:16 step 4 RUN grep lifecycle PDF-LEGIBILITY-U6-noema-R10 PDF-FRESH-CHECK-U11-ravi-R8 PDF-FRESH-CHECK-U6-ravi-R12 OPS-LANE-WAKEUP-ravi-R3 PDF-FRESH-CHECK-U8-ravi-R9 (lens production)
+10:45:16 step 4 EXIT 0 CLAIMABLE noema; PENDING ravi x2 freeze cap; BLOCKED own x2; U13-ravi-R7 not minted
+10:45:16 DECIDE picked none exit4, A-324 repeat not reworded, lens production: lane starved by freeze+side, no ravi claimable
+10:45:16 step 5 RUN write TLDR 20261217-1043.md with asks warning line
+10:45:16 step 5 EXIT 0 TLDR written
+10:45:22 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1043 TestB-1043-picked-none --files plans/hq/lane_wakeup/TestB/20261217-1043.md plans/hq/lane_wakeup/TestB/20261217-1043.session.log plans/hq/asks.jsonl --author ravi
+10:45:23 step 6 EXIT 0 jobcommit done

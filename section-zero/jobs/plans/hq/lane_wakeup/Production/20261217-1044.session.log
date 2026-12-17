@@ -1,0 +1,21 @@
+session_id: prod-worker-20261217-1044-53049
+10:44:24 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse FETCH_HEAD
+10:44:27 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+10:44:27 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+10:44:27 step 2 EXIT 0 seen 
+10:44:27 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+10:44:27 step 3 EXIT 0 🔴 REPEATED A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Production 1913 ASSET-ADOPT-U7T-ravi-R6 BLOCKED:
+10:44:27 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:44:27 step 4 EXIT 0 growth 
+10:44:37 step 5 RUN cat plans/hq/lane_wakeup/Production/20261217-1041.md plans/hq/lane_wakeup/Production/20261217-1041-resp.md
+10:44:37 step 5 EXIT 0 prev TLDR+resp read
+10:44:37 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1044 --side ravi --run-kind production --claim
+10:45:03 step 6 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-FRESH-CHECK-U6-noema-R12'] SKIPPED PDF-LEGIBILITY-U6-noema-R10: side noema != ravi NONE claimable. Every candidate was skipped (see SKIPPED). 
+10:45:09 step 7 RUN bash -c head -n 60 plans/plan/PIPELINE.md
+10:45:09 step 7 EXIT 0 # PIPELINE — testing / graduated / next (generated 2026-12-17T15:35:19Z by core/jobs/pipeline.py; do not hand-edit)  Instances 743: BLOCKED 8, CANCELLED 11, CLAIMABLE 1, DONE 539, ESCALATED 9, HELD 41, INVALIDATED 102, KILLED 6, PENDING 11, REJECTE
+10:45:09 step 8 RUN bash -c grep -l "^lifecycle: CLAIMABLE" plans/job_instances/*.md | wc -l; grep -l "^lifecycle: CLAIMABLE" plans/job_instances/*.md
+10:45:09 step 8 EXIT 0 1 plans/job_instances/PDF-LEGIBILITY-U6-noema-R10.md 
+10:45:25 DECIDE picked none caught up, graduation bottleneck, no new ask (repeats A-305/A-208/A-122/A-298)
+10:45:25 step 9 RUN write TLDR + jobcommit TLDR-P1044
+10:45:34 step 10 RUN python3 plans/context/jobcommit.py TLDR-P1044 Production-1044-wakeup-picked-none --files plans/hq/lane_wakeup/Production/20261217-1044.md plans/hq/lane_wakeup/Production/20261217-1044.session.log --author ravi
+10:45:35 step 10 EXIT 0 jobcommit TLDR-P1044

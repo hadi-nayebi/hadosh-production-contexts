@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261217-1041-c106a7ef
+10:42:06 step 1 RUN git fetch + read OPS-LANE-WAKEUP.md
+10:42:07 step 1 EXIT 0 fetch done
+10:42:14 step 2 RUN cat previous 1039 TLDR+resp
+10:42:14 step 2 EXIT 0 prev read
+10:42:24 step 3 RUN asks.py seen/open/lens
+10:42:24 step 3 EXIT 0 asks captured to scratch
+10:42:29 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1041 --side ravi --claim
+10:43:02 step 4 EXIT 4 lane_wake output in scratch
+10:43:31 DECIDE picked none exit4 mint/lane-map fault, TLDR MINIMAL handoff-free stamps
+10:43:31 step 5 RUN write TLDR 1041 via python appending asks
+10:43:31 step 5 EXIT 0 TLDR written
+10:43:52 step 6 RUN bound-line check TLDR 1041 + session RUN 8 fix
+10:43:52 step 6 EXIT 0 bound lines each once
+10:43:58 step 7 RUN python3 plans/context/jobcommit.py TLDR-1041 Context wakeup 1041 picked none exit4 --files TLDR sessionlog asks.jsonl --author ravi
+10:43:58 step 7 EXIT 0 queued TLDR-1041
+10:44:03 step 8 RUN python3 plans/context/jobcommit.py TLDR-1041 final log --files TLDR sessionlog asks.jsonl --author ravi
+10:44:04 step 8 EXIT 0 queued TLDR-1041 final log
