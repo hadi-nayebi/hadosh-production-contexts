@@ -1,0 +1,12 @@
+session_id: prod-20261216-2132-6f48c84c
+21:32:43 step 1 RUN git fetch + read prev TLDR/resp 2129
+21:32:44 step 1 EXIT 0 prev pair present
+21:32:51 step 2 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+21:32:51 step 2 EXIT 0 asks checked
+21:32:56 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2132 --side ravi --run-kind production --claim
+21:33:11 step 3 EXIT 3 lane_wake claim
+21:33:22 step 4 RUN grep PIPELINE/coverage headers
+21:33:22 step 4 EXIT 0 pipeline checked
+21:33:41 DECIDE caught up not mint fault: PIPELINE 02:14:46Z 0 production open, lane_wake exit 3
+21:33:47 step 5 RUN python3 plans/context/jobcommit.py TLDR-P2132 ... --author ravi
+21:33:48 step 5 EXIT 0 jobcommit queued
