@@ -1,0 +1,26 @@
+session_id: prod2205-64992542b77d
+22:05:47 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format="%H %ci" FETCH_HEAD
+22:05:50 step 1 EXIT 0 51792826a2d975fa14ac43ab490bfcb212e11a5b 2026-12-16 22:05:41 -0500 
+22:05:50 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+22:05:50 step 2 EXIT 0 seen 
+22:05:50 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+22:05:50 step 3 EXIT 0 🔴 REPEATED A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Production 1913 ASSET-ADOPT-U7T-ravi-R6 BLOCKED:
+22:05:50 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+22:05:50 step 4 EXIT 0 growth 
+22:05:55 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2205 --side ravi --run-kind production --claim
+22:05:55 step 5 EXIT 1   File "/home/hatch/workspace/section-zero/polish/plans/core/jobs/lane_wake.py", line 396     + main_stamp_actions({tid: _blocks[tid]}), False IndentationError: unexpected indent 
+22:06:07 step 6 RUN git -C ~/workspace/section-zero/repo show FETCH_HEAD:section-zero/jobs/plans/core/jobs/lane_wake.py | python3 -m py_compile /dev/stdin; sed -n '380,410p' plans/core/jobs/lane_wake.py; ls -l --time-style=full-iso plans/core/jobs/lane_wake.py
+22:06:07 step 6 EXIT 0 fresh vs local diff checked
+22:06:14 DECIDE lane_wake.py local copy mid-edit by another worker (mtime 22:06:02, fresh git compiles); wait and recheck, do not patch
+22:06:44 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2205 --side ravi --run-kind production --claim
+22:07:03 step 7 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none NONE claimable. 
+22:07:03 step 8 RUN head -n 60 plans/plan/PIPELINE.md; grep -m2 generated plans/job_types/GRADUATED_COVERAGE.md 2>/dev/null || grep -rn -m2 'generated' plans/plan/GRADUATED_COVERAGE.md 2>/dev/null; ls plans/plan/PIPELINE.md
+22:07:18 step 8 EXIT 0 PIPELINE caught up 267 DONE 0 open
+22:07:18 step 9 RUN grep picker glossary; head GRADUATED_COVERAGE
+22:07:38 step 9 EXIT 0 C188 Picker IMPLEMENTED, coverage stale duplicate header
+22:07:38 step 10 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind WORKER --resp production --concept C188 --what picker edits land atomically so lane_wake never imports a half-written file --evidence Production 2205 first lane_wake exit 1 IndentationError line 396 during in-place TLDR-2210a edit, fresh git compiled, retry exit 3
+22:07:38 step 10 EXIT 0 ask added
+22:08:00 step 11 RUN write TLDR plans/hq/lane_tldr/Production/20261216-2205.md
+22:08:00 step 11 EXIT 0 TLDR written
+22:08:06 step 12 RUN python3 plans/context/jobcommit.py TLDR-P2205 Production 2205 picked none caught up --files plans/hq/lane_tldr/Production/20261216-2205.md plans/hq/lane_tldr/Production/20261216-2205.session.log plans/hq/asks.jsonl --author ravi
+22:08:06 step 12 EXIT 0 jobcommit queued TLDR-P2205

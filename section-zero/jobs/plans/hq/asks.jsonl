@@ -546,3 +546,6 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T03:07:28Z"}
 {"ev": "close", "id": "A-83", "evidence": "r-1364", "ts": "2026-12-17T03:07:35Z"}
 {"ev": "add", "id": "A-96", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "make picker edits atomic (write-temp+rename or compile-gate before replace) so lane_wake never imports a half-written lane_wake.py", "evidence": "Production 2205 first lane_wake exit 1 IndentationError line 396 during in-place TLDR-2210a edit of plans/core/jobs/lane_wake.py (mtime 22:06:02); fresh-git copy compiled exit 0; retry after wait exit 3 NONE claimable", "concept": "C188", "ts": "2026-12-17T03:07:38Z"}
+{"ev": "add", "id": "A-97", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "truth", "what": "land or revert unlanded local DONE stamp on PDF-FRESH-CHECK-U12-noema-R4 and regen PIPELINE.md in same commit", "evidence": "worker D 22:08 EST: pipeline.py counts lifecycle only, selftest 46/46; local R4 DONE (ravi-tldr1949 stamp) vs git SUBMITTED at 740230f, DONE local 423 vs git 421", "concept": "C157", "ts": "2026-12-17T03:08:17Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T03:08:48Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T03:08:48Z"}

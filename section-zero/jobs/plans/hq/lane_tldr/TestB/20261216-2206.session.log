@@ -1,0 +1,12 @@
+session_id: sz-testb-20261216-2206-worker-41566-1797476797
+22:06:42 step 1 RUN git fetch repo muse/sz-jobs; asks seen/open/lens --job sz-testb-lane-tldr
+22:06:54 step 1 EXIT 0 fetch ok, OPS-LANE-TLDR v11 read, 2202 resp present, asks seen ok, 11 open asks all REPEATED, lens production
+22:06:54 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2206 --side ravi --claim
+22:07:28 step 2 EXIT 4 NONE claimable, 8 ravi SKIPPED own-side SUBMITTED, resp-debt escalation debt=1 oldest 1552 not blocking
+22:07:28 step 3 RUN lifecycles of 8 SKIPPED; grep recent picked-none TLDR shape
+22:07:46 step 3 EXIT 0 6/8 SKIPPED are IN_REVIEW labelled SUBMITTED (A-70 repeat), 2 SUBMITTED; 2200 picked-none shape read
+22:07:46 DECIDE picked none MINIMAL, no new ask, A-37 covers mint fault; lens production
+22:08:20 step 4 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-2206.md
+22:08:20 step 4 EXIT 0 TLDR written
+22:08:20 step 5 RUN python3 plans/context/jobcommit.py TLDR-B2206 --files TLDR session-log --author ravi
+22:08:24 step 5 EXIT 0 QUEUED TLDR-B2206 catalog/done rowless, 2 files, depth 2
