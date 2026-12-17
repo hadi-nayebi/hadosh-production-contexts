@@ -1,0 +1,4 @@
+session_id: forward-2003-agent
+RUN sync fresh head exit 0
+DECIDE blocked
+RUN team_post + lane-pair; resp landing, HQ pointer fresh head after
