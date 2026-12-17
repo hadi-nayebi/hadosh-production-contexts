@@ -1,0 +1,14 @@
+session_id: 79bc2da1-c5f3-4e9c-acf7-2147705d1f3b
+11:47:03 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs; git log -1 --oneline FETCH_HEAD
+11:47:05 step 1 EXIT 0 bfd88877f9 batch 11:46:34: 13 jobs (+506 -4 lines, 27 files)
+11:47:05 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; echo ---OPEN---; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+11:47:05 step 2 EXIT 0 seen
+11:47:05 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1146 --side ravi --claim
+11:47:29 step 3 EXIT 4 [lane TestB] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['OPS-LANE-WAKEUP-ravi-R3', 'PDF-FRESH-CHECK-U8-ravi-R9']
+11:47:34 step 4 RUN grep lifecycle own-side skipped instances
+11:47:34 step 4 EXIT 0 lifecycles read
+11:47:43 DECIDE picked none exit4; repeat asks A-354/A-356 not reworded; no new ask
+11:47:43 step 5 RUN write TLDR 20261217-1146.md
+11:47:43 step 5 EXIT 0 TLDR written
+11:47:43 step 6 RUN python3 plans/context/jobcommit.py TLDR-B1146 TestB wakeup 1146 picked none exit4 --files plans/hq/lane_wakeup/TestB/20261217-1146.md plans/hq/lane_wakeup/TestB/20261217-1146.session.log --author ravi
+11:47:45 step 6 EXIT 0 jobcommit done
