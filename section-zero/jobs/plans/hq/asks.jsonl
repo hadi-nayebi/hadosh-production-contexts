@@ -1510,3 +1510,8 @@
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T09:14:29Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T09:14:35Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T09:14:36Z"}
+{"ev": "add", "id": "A-276", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Context 0409 resp accept missing experience line; bind experience gate in Ravi commit path (jobcommit mirror owed r-1615/n-2425)", "evidence": "hq/lane_wakeup/Context/20261217-0409-resp.md decision accept lesson none, no experience line; instance DONE 09:14:33Z", "concept": "C110", "ts": "2026-12-17T09:15:03Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T09:15:04Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-17T09:15:04Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T09:15:34Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T09:15:34Z"}

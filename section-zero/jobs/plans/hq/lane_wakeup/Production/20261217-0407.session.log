@@ -1,0 +1,38 @@
+session_id: 6766dfd0-9be8-45f9-8875-bd6a26d45351
+04:07:18 step 1 RUN date; head OPS-LANE-WAKEUP.md
+04:07:18 step 1 EXIT 0 type v15 read, stamp 20261217-0407
+04:07:30 step 2 RUN mkdir lane dir; uuid; ls previous wakes
+04:07:30 step 2 EXIT 0 session id minted, previous 0400 no resp yet visible
+04:08:00 step 3 RUN git fetch muse/sz-jobs in repo
+04:08:00 step 3 EXIT 0 FETCH_HEAD fresh, gc.log/shallow.lock repack fatal on stderr (F3)
+04:08:10 step 4 RUN asks.py seen/open/lens sz-prod-lane-tldr
+04:08:10 step 4 EXIT 0 lens truth, open asks reprinted in TLDR
+04:08:20 step 5 RUN head previous Production 0400 TLDR
+04:08:20 step 5 EXIT 0 shape + ask reprint pattern confirmed
+04:08:09 step 6 RUN lane_wake.py --lane Production --worker Production-0407 --side ravi --run-kind production --claim
+04:09:10 step 6 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U12S2-ravi-REG6, 7 noema skips, claim queued CLAIM-Production-0407
+04:09:20 step 7 RUN read instructions file Production-0407 claim md
+04:09:20 step 7 EXIT 0 objective/targets/history/skill/type v12 read in full
+04:09:40 step 8 RUN sed instance front matter; segments.json S1-S7
+04:09:40 step 8 EXIT 0 S2 B099.3 B100 B100.1 panels P4-P6, checks + standards_ids read
+04:10:00 step 9 RUN grep transcript B099-B100; head 6 history files
+04:10:00 step 9 EXIT 0 S1 hand-off + S2 verbatim lines, history lessons noted
+04:10:20 step 10 RUN cat U10S1 pool context_pack; pdf_checks context --help
+04:10:20 step 10 EXIT 0 cite form section-zero/jobs/plans/... @commit confirmed
+04:10:30 step 11 RUN git hash-object 3 sources vs pins
+04:10:30 step 11 EXIT 0 3/3 pins match exactly
+04:10:40 step 12 RUN git ls-tree FETCH_HEAD cited paths; lifecycle prev S1 + segment
+04:10:40 step 12 EXIT 0 cites resolve at 2dd80efd, both DONE
+DECIDE purpose states context separates banks via borrowed direction, no S3+ leak (attention unnamed until S4)
+04:11:00 step 13 RUN write context_pack.md + submit note; run both deliverable checks verbatim
+04:11:00 step 13 EXIT 0 pdf_checks PASS + purpose count 1, container note PASS, checks 2/2
+04:11:20 step 14 RUN jobs.py seal --help
+04:11:20 step 14 EXIT 0 seal --output form confirmed
+04:11:40 step 15 RUN jobs.py seal PDF-SEG-CONTEXT-U12S2-ravi-REG6 --output context_pack.md
+04:11:41 step 15 EXIT 0 SUBMITTED, ENG-seal-04114164 queued, own 2.6 min
+04:11:50 step 16 RUN asks.py seen + open refresh
+04:11:50 step 16 EXIT 0 39 open, all REPEATED
+04:12:00 step 17 RUN write TLDR 20261217-0407.md with asks embedded
+04:12:00 step 17 EXIT 0 TLDR written
+04:12:10 step 18 RUN jobcommit TLDR-P0407 TLDR + session log + asks ledger
+04:12:20 step 18 EXIT 35 jobcommit refused: instance files missing from --files; retry with them
