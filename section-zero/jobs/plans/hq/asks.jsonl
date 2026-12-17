@@ -838,3 +838,12 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T04:41:21Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T04:42:16Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T04:42:16Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T04:43:15Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T04:43:15Z"}
+{"ev": "close", "id": "A-90", "evidence": "--evidence closed: A-90→r-1424 stale-print gate landed, credited n-2367", "ts": "2026-12-17T04:43:42Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T04:44:00Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "truth", "ts": "2026-12-17T04:44:00Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T04:44:05Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T04:44:17Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T04:44:18Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-17T04:44:18Z"}

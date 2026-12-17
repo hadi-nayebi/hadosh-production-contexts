@@ -1,0 +1,73 @@
+[
+ {
+  "job_id": "TLDR-2341",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261216-2341-resp.md",
+   "hq/lane_wakeup/Context/20261216-2341-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2341",
+  "enqueued_at": 1797482614.0073924
+ },
+ {
+  "job_id": "TLDR-2342a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1428.lock",
+   "hq/inbox_ravi/r-1428.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 2342: answer n-2369/n-2370, C173 release agree 3/4, Hadi 14-type widening",
+  "enqueued_at": 1797482643.642922
+ },
+ {
+  "job_id": "PDFFOCUS-2345c",
+  "author": "ravi",
+  "files": [
+   "core/jobs/cal_verdict.py"
+  ],
+  "deletes": [],
+  "lines_added": 410,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "CAL-VERDICT D60 draft: deterministic calibration scorer, selftest 16/16, Noema view owed",
+  "enqueued_at": 1797482654.93781
+ },
+ {
+  "job_id": "SWEEP-2344",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1425.md",
+   "hq/inbox_ravi/r-1426.md",
+   "hq/inbox_ravi/r-1427.md",
+   "plan/calibration/C173/verdict-PDF-PANEL-IMAGE.json"
+  ],
+  "deletes": [],
+  "lines_added": 583,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

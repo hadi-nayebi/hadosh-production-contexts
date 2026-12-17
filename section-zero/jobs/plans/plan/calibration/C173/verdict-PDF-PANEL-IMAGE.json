@@ -1,0 +1,555 @@
+{
+ "type": "PDF-PANEL-IMAGE",
+ "type_version": 9,
+ "scorer": "cal_verdict.py receiver-side rerun of pdf_panel_checks comp/halo/seam/inset (maker-independent)",
+ "rule_source": "DESIGN_LOG D60 (Noema n-2348 agreed) build spec 2026-12-16; hold release_condition in production_holds.json; MIN_PASSING_PER_SIDE=4 = one full approved page (R1 minted P1-P4 both sides); thresholds per instance fill (comp_min/halo_max/seam_max/inset_max from injected standards); axes per plan/calibration/panel-image/STANDARD_THREE_AXES.md",
+ "min_passing_per_side": 4,
+ "deterministic": "PASS",
+ "aesthetic": {
+  "status": "judgment_owed",
+  "applicable": [],
+  "not_applicable": [
+   "plans/plan/calibration/panel-image/SCORE-U4S1-ravi.md"
+  ],
+  "files": [
+   {
+    "file": "plans/plan/calibration/panel-image/SCORE-U4S1-ravi.md",
+    "sha256": "24ad0424662eab52ff602b6043c19443236b4f591dbc33cabf365a3c6458298c",
+    "names_counted": [],
+    "verdict": null
+   }
+  ]
+ },
+ "both_side_coverage": true,
+ "release_ready": true,
+ "not_ready_because": [],
+ "sides": {
+  "ravi": {
+   "counted": 6,
+   "passing_anchors": [
+    "plans/context/units/panel-refs/u4p2-P1-ref.png",
+    "plans/context/units/panel-refs/u4p2-P2-ref.png",
+    "plans/context/units/panel-refs/u4p2-P3-ref.png",
+    "plans/context/units/panel-refs/u4p2-P4-ref.png",
+    "plans/context/units/panel-refs/u5p6-P3-ref.png",
+    "plans/context/units/panel-refs/u5p7-P4-ref.png"
+   ],
+   "failing": [],
+   "passing_n": 6
+  },
+  "noema": {
+   "counted": 4,
+   "passing_anchors": [
+    "plans/context/units/panel-refs/u4p2-P1-ref.png",
+    "plans/context/units/panel-refs/u4p2-P2-ref.png",
+    "plans/context/units/panel-refs/u4p2-P3-ref.png",
+    "plans/context/units/panel-refs/u4p2-P4-ref.png"
+   ],
+   "failing": [],
+   "passing_n": 4
+  }
+ },
+ "panels": [
+  {
+   "iid": "PDF-PANEL-IMAGE-u4p2-P1-noema-R1",
+   "side": "noema",
+   "lifecycle": "DONE",
+   "type_version": 9,
+   "panel": "P1",
+   "anchor": "plans/context/units/panel-refs/u4p2-P1-ref.png",
+   "inputs": {
+    "composition_ref": {
+     "path": "plans/context/units/panel-refs/u4p2-P1-ref.png",
+     "src": "git",
+     "sha256": "ceb6f9419227d3434eaca3a392e9698344062d1c9ce8c17906f56d0b488ecf2b"
+    },
+    "plate_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-noema-R1/P1-plate.png",
+     "src": "git",
+     "sha256": "2b6a53fb61e5bbb97bb34ef5d186a289febeb4b755be8ef22139d4ae93edbba7"
+    },
+    "image_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-noema-R1/P1.png",
+     "src": "git",
+     "sha256": "5bb77bb3a8222a4f3e0f35b802360aafe4f2c78ceda8c1665d688d8bf64796e2"
+    },
+    "overlay_mask_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-noema-R1/P1-mask.png",
+     "src": "git",
+     "sha256": "357c3d8a21a71fa26f42ceb1815a8bbaa83fa4b08cdf9cd23be17f6beeddf0c3"
+    },
+    "provenance_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-noema-R1/P1.provenance.txt",
+     "src": "git",
+     "sha256": "366fa2b833f430903e2a16a9ddd6776745165e146889883c3010fb98ad7244de"
+    }
+   },
+   "fail": [],
+   "thresholds": {
+    "comp_min": 0.5,
+    "halo_max": 0.15,
+    "seam_max": 0.45,
+    "inset_max": 0.75
+   },
+   "comp": 0.7652,
+   "seam": 0.3781,
+   "inset": 0.6111,
+   "halo": 0.033,
+   "pass": true
+  },
+  {
+   "iid": "PDF-PANEL-IMAGE-u4p2-P1-ravi-R1",
+   "side": "ravi",
+   "lifecycle": "DONE",
+   "type_version": 9,
+   "panel": "P1",
+   "anchor": "plans/context/units/panel-refs/u4p2-P1-ref.png",
+   "inputs": {
+    "composition_ref": {
+     "path": "plans/context/units/panel-refs/u4p2-P1-ref.png",
+     "src": "git",
+     "sha256": "ceb6f9419227d3434eaca3a392e9698344062d1c9ce8c17906f56d0b488ecf2b"
+    },
+    "plate_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-R1/P1-plate.png",
+     "src": "git",
+     "sha256": "96c7489856d0eeb81d80d4f0cb2649195b27bd30c45edc1f08fb807d1cd6793b"
+    },
+    "image_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-R1/P1.png",
+     "src": "git",
+     "sha256": "64457da13c2d6e6aa84c5f6de642dc299be526f40e06966c7b015f14d846165e"
+    },
+    "overlay_mask_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-R1/P1-mask.png",
+     "src": "git",
+     "sha256": "50ff555973d3b425305122a8fe37f21ebe30455bc85a433b9852fbed8b5b24ad"
+    },
+    "provenance_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P1-ravi-R1/P1.provenance.txt",
+     "src": "git",
+     "sha256": "6da7ffefb086edd4c6864bb761b8d9371c7960e021824106e30190aa25eea524"
+    }
+   },
+   "fail": [],
+   "thresholds": {
+    "comp_min": 0.5,
+    "halo_max": 0.15,
+    "seam_max": 0.45,
+    "inset_max": 0.75
+   },
+   "comp": 0.7815,
+   "seam": 0.375,
+   "inset": 0.6566,
+   "halo": 0.036,
+   "pass": true
+  },
+  {
+   "iid": "PDF-PANEL-IMAGE-u4p2-P2-noema-R1",
+   "side": "noema",
+   "lifecycle": "DONE",
+   "type_version": 9,
+   "panel": "P2",
+   "anchor": "plans/context/units/panel-refs/u4p2-P2-ref.png",
+   "inputs": {
+    "composition_ref": {
+     "path": "plans/context/units/panel-refs/u4p2-P2-ref.png",
+     "src": "git",
+     "sha256": "a4b9c6957d4d7ad55798d81c4ac18a12f05d2fe8d8c91d6430c5f3b0f9f3758f"
+    },
+    "plate_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-noema-R1/P2-plate.png",
+     "src": "git",
+     "sha256": "cc3cc950da0eb53f39ac4d95af1e38f6e0504a5822f72eeca0a73a6a1615cd5f"
+    },
+    "image_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-noema-R1/P2.png",
+     "src": "git",
+     "sha256": "dbf02038689584ed2359622741868184b0be67e6ff1789d10bfedf66d9821bf1"
+    },
+    "overlay_mask_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-noema-R1/P2-mask.png",
+     "src": "git",
+     "sha256": "ff1c1ad0a2f9b94f1141aed8c39fa112052d623c687b498fc3472ff4664ba4ba"
+    },
+    "provenance_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-noema-R1/P2.provenance.txt",
+     "src": "git",
+     "sha256": "8bd6a104eda0a5be6623858835626c5fa90f61973995b9cf812d5cbd93c69a7e"
+    }
+   },
+   "fail": [],
+   "thresholds": {
+    "comp_min": 0.5,
+    "halo_max": 0.15,
+    "seam_max": 0.45,
+    "inset_max": 0.75
+   },
+   "comp": 0.7419,
+   "seam": 0.3563,
+   "inset": 0.4488,
+   "halo": 0.0234,
+   "pass": true
+  },
+  {
+   "iid": "PDF-PANEL-IMAGE-u4p2-P2-ravi-R1",
+   "side": "ravi",
+   "lifecycle": "DONE",
+   "type_version": 9,
+   "panel": "P2",
+   "anchor": "plans/context/units/panel-refs/u4p2-P2-ref.png",
+   "inputs": {
+    "composition_ref": {
+     "path": "plans/context/units/panel-refs/u4p2-P2-ref.png",
+     "src": "git",
+     "sha256": "a4b9c6957d4d7ad55798d81c4ac18a12f05d2fe8d8c91d6430c5f3b0f9f3758f"
+    },
+    "plate_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1/P2-plate.png",
+     "src": "git",
+     "sha256": "7aa249f8b3f08a8ffd9acf165ccad73b6dc3c3423fb274f96d3d8d42b35ffbcb"
+    },
+    "image_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1/P2.png",
+     "src": "git",
+     "sha256": "a83ee45700bdb782427e1a6930a504f57bcf3f77462cadbbd5b12285be2941b2"
+    },
+    "overlay_mask_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1/P2-mask.png",
+     "src": "git",
+     "sha256": "6d5ab73125acf7f99d5eac4933911970d65fcfa7673451c6473df466bf9789d1"
+    },
+    "provenance_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1/P2.provenance.txt",
+     "src": "git",
+     "sha256": "158570207d440c603f9bbaffd47587532431f11cb285ab3b35a7ee9556770d43"
+    }
+   },
+   "fail": [],
+   "thresholds": {
+    "comp_min": 0.5,
+    "halo_max": 0.15,
+    "seam_max": 0.45,
+    "inset_max": 0.75
+   },
+   "comp": 0.7349,
+   "seam": 0.3778,
+   "inset": 0.4857,
+   "halo": 0.0303,
+   "pass": true
+  },
+  {
+   "iid": "PDF-PANEL-IMAGE-u4p2-P3-noema-R1",
+   "side": "noema",
+   "lifecycle": "DONE",
+   "type_version": 9,
+   "panel": "P3",
+   "anchor": "plans/context/units/panel-refs/u4p2-P3-ref.png",
+   "inputs": {
+    "composition_ref": {
+     "path": "plans/context/units/panel-refs/u4p2-P3-ref.png",
+     "src": "git",
+     "sha256": "63da20357a2614bdc469f143990b3d71e0135bfd3d129303398bf62062f5cdf6"
+    },
+    "plate_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-noema-R1/P3-plate.png",
+     "src": "git",
+     "sha256": "e651c1c934317b10e5c5981fdee23e09bb7205897918b352a2ef52e9f3c0ec62"
+    },
+    "image_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-noema-R1/P3.png",
+     "src": "git",
+     "sha256": "22e195a26360ed84a45a804813eba98fae338b6b9ae0f1554def6f89444c2d9d"
+    },
+    "overlay_mask_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-noema-R1/P3-mask.png",
+     "src": "git",
+     "sha256": "6f7d2a404d92f33321c58cf755c0bec2e0f399a5fe439d2eb16148d9eb803b18"
+    },
+    "provenance_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-noema-R1/P3.provenance.txt",
+     "src": "git",
+     "sha256": "aa9a77acffc640f08cd141466c22b0e826e003eff8c3a0672c6abfa9cc0e87d3"
+    }
+   },
+   "fail": [],
+   "thresholds": {
+    "comp_min": 0.5,
+    "halo_max": 0.15,
+    "seam_max": 0.45,
+    "inset_max": 0.75
+   },
+   "comp": 0.7981,
+   "seam": 0.3444,
+   "inset": 0.4649,
+   "halo": 0.0656,
+   "pass": true
+  },
+  {
+   "iid": "PDF-PANEL-IMAGE-u4p2-P3-ravi-R1",
+   "side": "ravi",
+   "lifecycle": "DONE",
+   "type_version": 9,
+   "panel": "P3",
+   "anchor": "plans/context/units/panel-refs/u4p2-P3-ref.png",
+   "inputs": {
+    "composition_ref": {
+     "path": "plans/context/units/panel-refs/u4p2-P3-ref.png",
+     "src": "git",
+     "sha256": "63da20357a2614bdc469f143990b3d71e0135bfd3d129303398bf62062f5cdf6"
+    },
+    "plate_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-R1/P3-plate.png",
+     "src": "git",
+     "sha256": "c852778085446213edb59304beaa11b6a7b3eb0344f363c430b3c6aa5eef572a"
+    },
+    "image_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-R1/P3.png",
+     "src": "git",
+     "sha256": "007ea8a50b4119a586174a5b882ce35b354e60a736d171b7f1b1481b288d2c49"
+    },
+    "overlay_mask_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-R1/P3-mask.png",
+     "src": "git",
+     "sha256": "c77dd32974411c76293515940092095b5fe0def2021090257d7543b13bd2b701"
+    },
+    "provenance_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P3-ravi-R1/P3.provenance.txt",
+     "src": "git",
+     "sha256": "cec8055954bd67e9478a40e3b43daba5157da4bc691731feffa29199f924ffca"
+    }
+   },
+   "fail": [],
+   "thresholds": {
+    "comp_min": 0.5,
+    "halo_max": 0.15,
+    "seam_max": 0.45,
+    "inset_max": 0.75
+   },
+   "comp": 0.793,
+   "seam": 0.3556,
+   "inset": 0.4683,
+   "halo": 0.0711,
+   "pass": true
+  },
+  {
+   "iid": "PDF-PANEL-IMAGE-u4p2-P4-noema-R1",
+   "side": "noema",
+   "lifecycle": "DONE",
+   "type_version": 9,
+   "panel": "P4",
+   "anchor": "plans/context/units/panel-refs/u4p2-P4-ref.png",
+   "inputs": {
+    "composition_ref": {
+     "path": "plans/context/units/panel-refs/u4p2-P4-ref.png",
+     "src": "git",
+     "sha256": "6399ac5dcb85a5304c194fb9fcaaa5ff06942f2769251aa16b7829e640ac11e8"
+    },
+    "plate_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-R1/P4-plate.png",
+     "src": "git",
+     "sha256": "7a5855228d5db8d40e5a49d8265e28155d50aca216255393dbbf4473e989b92e"
+    },
+    "image_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-R1/P4.png",
+     "src": "git",
+     "sha256": "47baa5077fb85b348d7bdf3014fc2a4f7f043db0bb84b9347c9278ca18773218"
+    },
+    "overlay_mask_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-R1/P4-mask.png",
+     "src": "git",
+     "sha256": "69472a176eb2e883adcea2c026566c5f9727751771f475579dece693b6bb9fa8"
+    },
+    "provenance_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-noema-R1/P4.provenance.txt",
+     "src": "git",
+     "sha256": "cf40a3081b456a956c785f59d3d520623ab2c946738c6e1f842ac40f06c6aa30"
+    }
+   },
+   "fail": [],
+   "thresholds": {
+    "comp_min": 0.5,
+    "halo_max": 0.15,
+    "seam_max": 0.45,
+    "inset_max": 0.75
+   },
+   "comp": 0.6893,
+   "seam": 0.3611,
+   "inset": 0.4375,
+   "halo": 0.027,
+   "pass": true
+  },
+  {
+   "iid": "PDF-PANEL-IMAGE-u4p2-P4-ravi-R1",
+   "side": "ravi",
+   "lifecycle": "DONE",
+   "type_version": 9,
+   "panel": "P4",
+   "anchor": "plans/context/units/panel-refs/u4p2-P4-ref.png",
+   "inputs": {
+    "composition_ref": {
+     "path": "plans/context/units/panel-refs/u4p2-P4-ref.png",
+     "src": "git",
+     "sha256": "6399ac5dcb85a5304c194fb9fcaaa5ff06942f2769251aa16b7829e640ac11e8"
+    },
+    "plate_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-ravi-R1/P4-plate.png",
+     "src": "git",
+     "sha256": "8c4c2a5f748500eae577d5a4624b92adbfa0b71423c5a3358230c01d13a22c89"
+    },
+    "image_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-ravi-R1/P4.png",
+     "src": "git",
+     "sha256": "ed87222dd0c2e464c61d17fdcfc3f5b7ea562e25b3da02a06c56c35357d2de64"
+    },
+    "overlay_mask_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-ravi-R1/P4-mask.png",
+     "src": "git",
+     "sha256": "12f60d405935158dd947b4ab1041ce6ac24ebacacda3b514c21cbe7003e7e6e7"
+    },
+    "provenance_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u4p2-P4-ravi-R1/P4.provenance.txt",
+     "src": "git",
+     "sha256": "ad5d082ee54d37f2c7803df3a0cf877ed97159883cf79c8cd490e76f5f694318"
+    }
+   },
+   "fail": [],
+   "thresholds": {
+    "comp_min": 0.5,
+    "halo_max": 0.15,
+    "seam_max": 0.45,
+    "inset_max": 0.75
+   },
+   "comp": 0.6662,
+   "seam": 0.3444,
+   "inset": 0.4375,
+   "halo": 0.0276,
+   "pass": true
+  },
+  {
+   "iid": "PDF-PANEL-IMAGE-u5p6-P3-ravi-R2",
+   "side": "ravi",
+   "lifecycle": "DONE",
+   "type_version": 9,
+   "panel": "P3",
+   "anchor": "plans/context/units/panel-refs/u5p6-P3-ref.png",
+   "inputs": {
+    "composition_ref": {
+     "path": "plans/context/units/panel-refs/u5p6-P3-ref.png",
+     "src": "git",
+     "sha256": "c395009b1c37e5d2edfb56f7518431d2279a67f3459a8a48107dc7c7a816bd25"
+    },
+    "plate_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u5p6-P3-ravi-R2/P3-plate.png",
+     "src": "git",
+     "sha256": "7860915e50bd2e4f4d5892335cdd838c4194f9cb4ec06521e2f08f1a4f8bf6eb"
+    },
+    "image_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u5p6-P3-ravi-R2/P3.png",
+     "src": "git",
+     "sha256": "4874e89cf3eef95208d63e92b39a71080aca9e1503747b666aef5d035599fbdc"
+    },
+    "overlay_mask_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u5p6-P3-ravi-R2/P3-mask.png",
+     "src": "git",
+     "sha256": "8de1decaa19ccd3dc8b92ce2e52b30ddce9b05c871e96e3c9728019ce1430772"
+    },
+    "provenance_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u5p6-P3-ravi-R2/P3.provenance.txt",
+     "src": "git",
+     "sha256": "5c4d1f84a9c35e92d4b2712739c0858154bbd67b2b8431cf579620c27293c241"
+    }
+   },
+   "fail": [],
+   "thresholds": {
+    "comp_min": 0.5,
+    "halo_max": 0.15,
+    "seam_max": 0.45,
+    "inset_max": 0.75
+   },
+   "comp": 0.77,
+   "seam": 0.4375,
+   "inset": 0.3433,
+   "halo": 0.0407,
+   "pass": true
+  },
+  {
+   "iid": "PDF-PANEL-IMAGE-u5p7-P4-ravi-R2",
+   "side": "ravi",
+   "lifecycle": "DONE",
+   "type_version": 9,
+   "panel": "P4",
+   "anchor": "plans/context/units/panel-refs/u5p7-P4-ref.png",
+   "inputs": {
+    "composition_ref": {
+     "path": "plans/context/units/panel-refs/u5p7-P4-ref.png",
+     "src": "git",
+     "sha256": "4114a2bed7a8d063f53d96b03c23ffcea3ab374521a0b433d5f7e3ffd3db7b62"
+    },
+    "plate_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u5p7-P4-ravi-R2/P4-plate.png",
+     "src": "git",
+     "sha256": "11f2c303deecaf64ca456731810ab63f7d6a5884415c1e9d17ed119d5b02c203"
+    },
+    "image_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u5p7-P4-ravi-R2/P4.png",
+     "src": "git",
+     "sha256": "0f917bec7f4179f5d9deede4655c73e1648e3eda6ed9953fd59c8714532ca673"
+    },
+    "overlay_mask_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u5p7-P4-ravi-R2/P4-mask.png",
+     "src": "git",
+     "sha256": "866667af82e6cc99dff3733d481af0a6652e6833ff20a03439509851d607e196"
+    },
+    "provenance_file": {
+     "path": "plans/job_instances/PDF-PANEL-IMAGE-u5p7-P4-ravi-R2/P4.provenance.txt",
+     "src": "git",
+     "sha256": "8eb42db3777afe25e2cf265d8e8d504ff31b580f4dfe534b15ab43e3a9c7a334"
+    }
+   },
+   "fail": [],
+   "thresholds": {
+    "comp_min": 0.5,
+    "halo_max": 0.15,
+    "seam_max": 0.45,
+    "inset_max": 0.75
+   },
+   "comp": 0.8118,
+   "seam": 0.1969,
+   "inset": 0.4792,
+   "halo": 0.0219,
+   "pass": true
+  }
+ ],
+ "not_counted": [
+  {
+   "iid": "PDF-PANEL-IMAGE-u5p6-P3-noema-R2",
+   "side": "noema",
+   "lifecycle": "BLOCKED",
+   "type_version": 9
+  },
+  {
+   "iid": "PDF-PANEL-IMAGE-u5p7-P4-noema-R2",
+   "side": "noema",
+   "lifecycle": "BLOCKED",
+   "type_version": 9
+  }
+ ],
+ "instance_md_sha256": {
+  "PDF-PANEL-IMAGE-u4p2-P1-noema-R1": "3ea3014eacb9f4ddc73c05147e8be3226810062c3f88f6dea10b491a67cac057",
+  "PDF-PANEL-IMAGE-u4p2-P1-ravi-R1": "7dc4be3345f94aa1e729b42adc861e1f1076510a0a51eeb0d31ff2fc841d0d04",
+  "PDF-PANEL-IMAGE-u4p2-P2-noema-R1": "e9479def0b0045b85bc766f0823aab5c94d321a4c8af795d82ae40ed36f42462",
+  "PDF-PANEL-IMAGE-u4p2-P2-ravi-R1": "6822ca53c2b16fd542a406e7aef2d5da518db92c10795ce414f7bfffcbd69ff9",
+  "PDF-PANEL-IMAGE-u4p2-P3-noema-R1": "43abf61cd74aab9742c2563519ba17b01b04dec32525b52e74c0832352cf48a6",
+  "PDF-PANEL-IMAGE-u4p2-P3-ravi-R1": "0bfd800824b7842d224294a1ef4e771295c2b5043e80f1ab791e4930c179f970",
+  "PDF-PANEL-IMAGE-u4p2-P4-noema-R1": "49753fb388caf5d231bdcf2c807faa3d680e7933f456bb65a7d9f7dbd1977b06",
+  "PDF-PANEL-IMAGE-u4p2-P4-ravi-R1": "cdcdc67214c1f15820513bccc9e32df0d778177ee2dfc909b8507e1fc9c7101e",
+  "PDF-PANEL-IMAGE-u5p6-P3-noema-R2": "27f61227382ea5e19a188d6ad07b9b83b01096808792b9a916e6f58860ed1cad",
+  "PDF-PANEL-IMAGE-u5p6-P3-ravi-R2": "73173e42beb5ce89bc34c801171b685d93d958add4d0ed362e02b46b83038e16",
+  "PDF-PANEL-IMAGE-u5p7-P4-noema-R2": "22d5c51b02c10f7930ab710e4e5688ed0fc816e43f1fc795b9f3c56e29c730f9",
+  "PDF-PANEL-IMAGE-u5p7-P4-ravi-R2": "bdacf59066a89479ac81b6e02cbe3549b88f600ae90da339c9fdcb72d249393a"
+ },
+ "generated_at": "2026-12-17T04:41:52+00:00",
+ "git_head": "a53cb3454a51fa15c60cc17b5db91fd3963ba2d4",
+ "git_head_time": "2026-12-17T04:40:40+00:00"
+}
