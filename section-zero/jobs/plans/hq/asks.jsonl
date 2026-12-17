@@ -2723,3 +2723,8 @@
 {"ev": "add", "id": "A-370", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Picker critique offer needs a claim lock / fresh pass check: Context and Production both offered pass 1 on PDF-LEGIBILITY-U10-noema-R15 same minute, duplicate audit work, pass1 re-record refused", "evidence": "Context 1226 lane_wake CRITIQUE pass1 PDF-LEGIBILITY-U10-noema-R15; Production recorded pass1 2026-12-17T17:28:07Z; Context pass1 refused already recorded, recorded owed pass2 flagged ENG-critique-12284968", "concept": "C188", "ts": "2026-12-17T17:28:59Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T17:29:12Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T17:29:12Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T17:30:16Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T17:30:26Z"}
+{"ev": "add", "id": "A-371", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix PDF-LEGIBILITY U10 R15 pair mint: fill hadi_verdict/held_minutes/held_since (audit C32/C38/C43) and silent-panel shape for S1:P1 S3:P13 S4:P16 both copies before CLAIMABLE", "evidence": "TestB 1228 critique pass3 flagged, pass1/pass2 same flags unfixed; audit C32/C38/C43 nulls, silent panels in 25 panel_ids fail by construction", "concept": "C319", "ts": "2026-12-17T17:30:57Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T17:31:08Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T17:31:08Z"}
