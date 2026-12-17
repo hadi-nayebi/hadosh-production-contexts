@@ -1,0 +1,34 @@
+session_id: testb-worker-20261217025612-256103
+02:56:24 DECIDE stamp 20261217-0255 from scheduled 02:55 EST; session id generated unique
+02:56:25 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git rev-parse --short FETCH_HEAD
+02:56:35 step 1 EXIT 0 fatal: failed to run repack
+02:56:36 step 2 RUN ls -t plans/hq/lane_wakeup/TestB/ | head -20
+02:56:36 step 2 EXIT 0 20261217-0211-resp.session.log
+02:56:44 step 3 RUN cat plans/hq/lane_wakeup/TestB/20261217-0246.md
+02:56:44 step 3 EXIT 0 🔍 lens: production — picker took ~243s and skipped 28 candidates to claim the one stranded mint; lane throughput is picker-bound, not work-bound (job itself sealed own 3.8m)
+02:56:44 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+02:56:48 step 4 EXIT 0 growth
+02:56:55 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0255 --side ravi --claim
+03:00:43 step 5 EXIT 0 WORKER: do NOT stamp. Read the deliverables against the type's steps and the pinned input, rerun its deliverable checks, and write findings (each with its command) into your TLDR u
+03:00:52 step 6 RUN sed -n "1,120p" plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3.md; echo ---SUBMIT---; cat plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3.files/submit.md; echo ---PROV---; cat plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3/P8.provenance.txt; ls -l plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3/
+03:00:52 step 6 EXIT 0 -rw-rw---- 1 root nogroup     947 Dec 17 00:35 P8.provenance.txt
+03:01:01 step 7 RUN cat plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-PROD/briefs/P8.txt; echo ---PROMPT---; cat plans/job_instances/PDF-SEG-DRAFT-U12S3-ravi-PROD/briefs/P8.prompt.txt
+03:01:01 step 7 EXIT 0 No axis labels in the image; any axes are drawn unlabelled.
+03:01:02 step 8 RUN python3 - <<PY
+import yaml,subprocess,re
+t=open("plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3.md").read()
+fm=yaml.safe_load(t.split("---")[1])
+for i,d in enumerate(fm["deliverables"],1):
+    p=subprocess.run(d["check"],shell=True,text=True,capture_output=True)
+    print(i,d["kind"],"exit",p.returncode,(p.stdout+p.stderr).strip()[:300])
+PY
+03:01:41 step 8 EXIT 0 5 hq_note exit 0 note: PASS
+03:01:56 DECIDE viewed P8-plate.png: river token left, thick glowing thread to bank token right, small plain token below-left with hair-thin thread, dark void, no text, no split/halo/collage; composition matches brief, text axis n/a draft_brief
+03:01:57 step 9 RUN cat plans/hq/lane_wakeup/TestB/20261217-0221.md; date +%H:%M:%S
+03:01:57 step 9 EXIT 0 03:01:57
+03:02:23 step 10 RUN write plans/hq/lane_wakeup/TestB/20261217-0255.md
+03:02:23 step 10 EXIT 0 TLDR written 3310 bytes
+03:02:24 step 11 RUN python3 plans/context/jobcommit.py TLDR-B0255 "TestB 0255 fallback review PDF-PANEL-IMAGE-U12S3P8-ravi-REG3 checks 5/5" --files plans/hq/lane_wakeup/TestB/20261217-0255.md plans/hq/lane_wakeup/TestB/20261217-0255.session.log plans/hq/asks.jsonl --author ravi
+03:02:26 step 11 EXIT 35 jobcommit: REFUSED TLDR-B0255 - hq/lane_wakeup/TestB/20261217-0255.md claims submitted for PDF-PANEL-IMAGE-U12S3P8-ravi-REG3 but job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3.md 
+03:02:34 step 12 RUN python3 plans/context/jobcommit.py TLDR-B0255 "TestB 0255 fallback review PDF-PANEL-IMAGE-U12S3P8-ravi-REG3 checks 5/5" --files plans/hq/lane_wakeup/TestB/20261217-0255.md plans/hq/lane_wakeup/TestB/20261217-0255.session.log plans/hq/asks.jsonl plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3.md plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3/P8-plate.png plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3/P8.png plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3/P8.provenance.txt plans/job_instances/PDF-PANEL-IMAGE-U12S3P8-ravi-REG3.files/submit.md --author ravi
+03:02:53 step 12 EXIT 0 2026-12-17 03:02:53 QUEUED TLDR-B0255 report/done: TestB 0255 fallback review PDF-PANEL-IMAGE-U12S3P8-ravi-REG3 checks 5/5 (9 files, depth 4)

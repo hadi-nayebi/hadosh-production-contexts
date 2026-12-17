@@ -228,6 +228,12 @@ critique:
   verdict: clean
   note: 'pass1 (critic W2 is ravi-side; it minted both copies) mint critique: deps DONE, source blob shas match tree, segment_ids==segments_file in order, panel sum==target_paths, expected_pages=1+ceil(n/4), score pin sha+unit ok, caption_font PatrickHand-Regular (V44), held_on empty, sibling same-round copy identical on source/pages/segments/pin/font/ids; page-1 text needs A-212 U+2192 substitution (objective names font_pin_check.safe_text / overlay + --glyphs check)'
   side: ravi
+- pass: 2
+  by: ravi-pdfpush-recheck
+  at: '2026-12-17T08:08:22+00:00'
+  verdict: clean
+  note: 'pass2 non-minting-side recheck: audit re-run clean after pass1, objective/input pins re-read against instance sources; Hadi 02:15 reservoir'
+  side: ravi
 minted_by: noema
 history:
 - 2026-12-17T08:01:49+00:00 PLANNED->PENDING minted

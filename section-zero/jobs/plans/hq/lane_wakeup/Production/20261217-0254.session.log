@@ -1,0 +1,14 @@
+session_id: prod-worker-20261217-0254-a1
+02:54:52 step 0 RUN mkdir -p plans/hq/lane_wakeup/Production && date && ls OPS-LANE-WAKEUP
+02:54:52 step 0 EXIT 0 stamp 20261217-0254 files present
+02:55:02 step 1 RUN git fetch repo muse/sz-jobs; ls previous Production wakeups; asks seen/open/lens
+02:55:25 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0254 --side ravi --run-kind production --claim
+02:59:22 step 2 EXIT 5 kill-scan undecided PDF-LEGIBILITY-U8-noema-R6-R: side=noema scanner side=ravi past kill_at 2026-12-17T07:41:46+00:00 — owner side kills its own (r-1294) kill-scan undecided PDF-SEG-DRAFT-U7S1-noema
+02:59:46 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-ASSEMBLE-U10-noema-REG5
+02:59:58 step 3 EXIT 0 audit done
+03:01:02 step 4 RUN jobs.py critique PDF-ASSEMBLE-U10-noema-REG5 pass1 flagged panel_map missing
+03:01:27 step 4 EXIT 0 critique flagged recorded
+DECIDE critique flagged not clean: panel_map pre-create missing both copies
+03:01:45 step 5 RUN write TLDR 20261217-0254.md + jobcommit TLDR-P0254
+03:01:45 step 5 EXIT 0 TLDR written
+03:01:53 step 5 EXIT 0 TLDR written, committing

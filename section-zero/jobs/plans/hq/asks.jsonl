@@ -1318,3 +1318,15 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T08:03:40Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T08:03:41Z"}
 {"ev": "add", "id": "A-239", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "allocation", "what": "picker routes overdue fallback reviews only when lane has zero build work, so 30-min deadline reassignment never drains: give overdue IN_REVIEW priority over new builds in lane_wake pick_all with planted test", "evidence": "manifesto 03:00 worker C: lane_wake pick_all return (tests+prods) or reviews; 7 reviews overdue 35-139m at PIPELINE 02:56 EST despite fallback-lane reassignment 00:37/00:57 EST, pairs DONE", "concept": "C424", "ts": "2026-12-17T08:05:47Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T08:06:11Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "allocation", "ts": "2026-12-17T08:06:11Z"}
+{"ev": "add", "id": "A-240", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Fix picker deadline-fallback age text and lock repeat fallback reviews: OPS-LANE-WAKEUP-ravi-R1 submitted 2026-12-17T05:25:11+00:00, picker at 03:05 EST said age 32m (actual ~160m), fourth fallback review of same instance after 0056/0059/0101", "evidence": "TestB 0303 lane_wake REVIEW OPS-LANE-WAKEUP-ravi-R1 age 32m submitted 05:25:11Z; checks rerun 0/2 identical v14 fault A-157/A-180", "concept": "C188", "ts": "2026-12-17T08:06:38Z"}
+{"ev": "add", "id": "A-241", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Fix mint-on-empty commit: jobcommit --files passed comma-joined paths as one path, minted PDF-SEG-CONTEXT-U10S1-pool-PROD + mint_queue.json stayed local-only until TLDR commit", "evidence": "Context 0301 lane_wake mint-on-empty commit FAILED MINTONCLAIM-Context-0301 REFUSED --files path job_instances/PDF-SEG-CONTEXT-U10S1-pool-PROD.md,plans/job_types/_plan_jobs/mint_queue.json exists neither locally nor on muse/sz-jobs", "concept": "C149", "ts": "2026-12-17T08:07:26Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T08:07:52Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T08:07:53Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T08:07:55Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T08:07:56Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T08:08:08Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T08:08:09Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T08:08:45Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T08:08:46Z"}
