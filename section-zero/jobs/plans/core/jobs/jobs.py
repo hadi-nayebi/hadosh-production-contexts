@@ -483,6 +483,44 @@ def mint(tid, fill):
                     _open.append(_fm.get("instance_id"))
         if len(_open) >= _cap:
             raise SystemExit(f"mint {tid}: backlog freeze (Hadi 17:20) — {len(_open)} open copies side={fill.get('side')} >= cap {_cap}: {sorted(_open)}; drain to a star first, or fill completes_star_pair / hadi_exception with reason")
+    # queueR328 stamp-deadline mint block (n-2346 mechanism, r-1364
+    # accepted, n-2348 YES): a SUBMITTED/SEALED/IN_REVIEW copy of this
+    # type older than the deadline (default 30m, SZ_STAMP_DEADLINE_MIN,
+    # 0 disables) blocks new mints of the type on either side -- the
+    # cross-review queue was the bottleneck (6 awaiting ~170m, stars
+    # 0/h) while mint-ahead kept feeding it. Age = latest history
+    # transition into the current lifecycle, fallback done_at; an
+    # unstamped copy with no parseable entry stamp does not block
+    # (age unproven, never guessed). Star-pair completion and named
+    # Hadi exception bypass, same as the backlog freeze above: the
+    # copy that completes a star is the drain, not the backlog.
+    _sd = int(os.environ.get("SZ_STAMP_DEADLINE_MIN", "30"))
+    if _sd > 0 and fill.get("side") and fill.get("run_kind") and not (fill.get("completes_star_pair") or str(fill.get("hadi_exception") or "").strip()):
+        _stale = []
+        if os.path.isdir(INST):
+            for _p in glob.glob(os.path.join(INST, "*.md")):
+                try: _fm, _ = read(_p)
+                except Exception: continue
+                if _fm.get("type_id") != tid or _fm.get("lifecycle") not in ("SUBMITTED", "SEALED", "IN_REVIEW"):
+                    continue
+                if _fm.get("instance_id") == fill.get("instance_id"): continue
+                _entered = None
+                for _h in reversed(_fm.get("history") or []):
+                    _m = re.match(r"(\S+)\s+\S+->(\S+)", str(_h))
+                    if _m and _m.group(2) == _fm.get("lifecycle"):
+                        try: _entered = parse_t(_m.group(1))
+                        except Exception: _entered = None
+                        break
+                if _entered is None and _fm.get("done_at"):
+                    try: _entered = parse_t(str(_fm["done_at"]))
+                    except Exception: _entered = None
+                if _entered is None: continue
+                if _entered.tzinfo is None: _entered = _entered.replace(tzinfo=dt.timezone.utc)
+                _age = (now() - _entered).total_seconds() / 60
+                if _age > _sd:
+                    _stale.append(f"{_fm.get('instance_id')} {_fm.get('lifecycle')} {int(_age)}m")
+        if _stale:
+            raise SystemExit(f"mint {tid}: stamp-deadline block (n-2346/r-1364/n-2348) — unstamped >{_sd}m: {sorted(_stale)}; stamp oldest-first before minting more of this type, or fill completes_star_pair / hadi_exception with reason")
     # n-1951 (job-3 rerun): an empty sha pin and a full-path lead_inbox both
     # sealed at mint and only failed at seal; refuse both shapes here.
     for s in fill.get("source") or []:
@@ -1201,6 +1239,9 @@ def _review_gate(fm, by, verdict):
                              f"own review is: python3 plans/core/jobs/side_review.py stamp {fm.get('instance_id')} "
                              f"--by <Lane>-agent --verdict yes --evidence ...")
 
+# A-87 sourced (r-1349): 30m = the agreed claim/expiry TTL (n-2318
+# expiry agreement, same bound as workclaim locks) -- one reviewer
+# wake cadence to stamp, then takeover is visible, never silent.
 REVIEW_CLAIM_TTL_MIN = 30
 
 def _live_review_claim(fm, at=None):
@@ -1383,6 +1424,7 @@ def selftest():
     _types0, _inst0 = TYPES, INST
     d = tempfile.mkdtemp(); TYPES = os.path.join(d, "types"); INST = os.path.join(d, "inst")
     os.environ["SZ_MINT_CAP"] = "999"  # backlog-freeze plants set cap 2 locally (Hadi 17:20)
+    os.environ["SZ_STAMP_DEADLINE_MIN"] = "0"  # stamp-deadline plants set 30 locally (queueR328)
     # manifesto 17:00 cwd pollution: planted deliverable paths are
     # jobs-root-relative (plans/job_instances/<id>/out.txt) and seal /
     # kill_scan resolve them against cwd, so a run from polish/ wrote
@@ -1811,6 +1853,21 @@ def selftest():
     assert mint("T-STD", dict(_bf, instance_id="BF-IRA", side="ravi")) == "BF-IRA"; ok += 1
     ok += expect_fail(mint, "T-STD", dict(_bf, instance_id="BF-IRB", side="ravi"))
     os.environ["SZ_MINT_CAP"] = "999"
+    # queueR328 stamp-deadline: SUBMITTED copy aged 31m blocks a new
+    # mint of the type (either side); fresh copy does not; star-pair
+    # completion bypasses; unparseable entry stamp never blocks.
+    os.environ["SZ_STAMP_DEADLINE_MIN"] = "30"
+    _old31 = iso(now() - dt.timedelta(minutes=31))
+    _fm, _b = read(inst_path("BF-1")); _fm["lifecycle"] = "SUBMITTED"
+    _fm["history"] = [f"{_old31} RUNNING->SUBMITTED"]; write(inst_path("BF-1"), _fm, _b)
+    ok += expect_fail(mint, "T-STD", dict(_bf, instance_id="SD-1"))  # stale SUBMITTED blocks
+    ok += expect_fail(mint, "T-STD", dict(_bf, instance_id="SD-2", side="ravi"))  # either side
+    assert mint("T-STD", dict(_bf, instance_id="SD-1", completes_star_pair=True)) == "SD-1"; ok += 1  # star pair bypasses
+    _fm, _b = read(inst_path("BF-1")); _fm["history"] = [f"{iso(now())} RUNNING->SUBMITTED"]; write(inst_path("BF-1"), _fm, _b)
+    assert mint("T-STD", dict(_bf, instance_id="SD-3")) == "SD-3"; ok += 1  # fresh SUBMITTED mints
+    _fm, _b = read(inst_path("BF-1")); _fm["history"] = ["no-stamp RUNNING->SUBMITTED"]; _fm.pop("done_at", None); write(inst_path("BF-1"), _fm, _b)
+    assert mint("T-STD", dict(_bf, instance_id="SD-4")) == "SD-4"; ok += 1  # age unproven, never guessed
+    os.environ["SZ_STAMP_DEADLINE_MIN"] = "0"
     ok += quoting_selftest(d, base)
     # SCENE-FILL r4 / UNIT-AUDIO-FEEL r6: duplicate JSON/YAML, bool diff
     json.dump({"beats": [{"text": "b", "audio": 1}]}, open(os.path.join(bd, "u.json"), "w"))
