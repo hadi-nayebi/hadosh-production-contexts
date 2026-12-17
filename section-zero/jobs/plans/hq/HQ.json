@@ -8260,6 +8260,7 @@
 {"id": "exec-lane-20261217-0416-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0416 resp", "at": "2026-12-17 04:26 EST"},
 {"id": "exec-lane-20261217-0426-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0426 resp", "at": "2026-12-17 04:33 EST"},
 {"id": "exec-lane-20261217-0434-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0434 resp", "at": "2026-12-17 04:38 EST"},
-{"id": "fwd-lane-20261217-0413-resp", "lane": "Forward", "tldr": "20261217-0413", "decision": "blocked", "flow": "escalated", "findings_routed": "resp debt to leads", "resp": "plans/hq/lane_wakeup/Forward/20261217-0413-resp.md", "at": "2026-12-17 04:40 EST"}
+{"id": "fwd-lane-20261217-0413-resp", "lane": "Forward", "tldr": "20261217-0413", "decision": "blocked", "flow": "escalated", "findings_routed": "resp debt to leads", "resp": "plans/hq/lane_wakeup/Forward/20261217-0413-resp.md", "at": "2026-12-17 04:40 EST"},
+{"id": "fwd-lane-20261217-0418-resp", "lane": "Forward", "tldr": "20261217-0418", "decision": "blocked", "flow": "escalated", "findings_routed": "collision gate to leads", "resp": "plans/hq/lane_wakeup/Forward/20261217-0418-resp.md", "at": "2026-12-17 04:41 EST"}
 ]
 }
