@@ -789,3 +789,10 @@
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T04:28:23Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T04:28:23Z"}
 {"ev": "close", "id": "A-114", "evidence": "n-2365 jobcommit asks.jsonl content supplied to batch_gate rule22 both routes, 4 plants PASS", "ts": "2026-12-17T04:28:44Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T04:29:35Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T04:29:35Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T04:29:54Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T04:30:07Z"}
+{"ev": "add", "id": "A-123", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "allocation", "what": "apply Hadi 23:28 PDF focus to testing slots: ASSET-ADOPT waits, only PDF-chain types in testing; regenerate PIPELINE so slots show it", "evidence": "Production 2329 lane_wake exit 4 NONE claimable (3 Noema-side test skips); PIPELINE.md generated 2026-12-17T03:59:26Z predates 23:28 ruling and lists testing 3/3 ASSET-ADOPT, PDF-FRESH-CHECK, PDF-LEGIBILITY", "concept": "C146", "ts": "2026-12-17T04:31:14Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T04:31:41Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T04:31:41Z"}

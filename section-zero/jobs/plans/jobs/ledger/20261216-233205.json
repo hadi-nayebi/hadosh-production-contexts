@@ -1,0 +1,93 @@
+[
+ {
+  "job_id": "TLDR-2327",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261216-2327-resp.md",
+   "hq/lane_wakeup/Context/20261216-2327-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 31,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2327",
+  "enqueued_at": 1797481768.3602846
+ },
+ {
+  "job_id": "TLDR-2329",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261216-2329.md",
+   "hq/lane_wakeup/Context/20261216-2329.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 2329 picked none exit 4",
+  "enqueued_at": 1797481816.3420985
+ },
+ {
+  "job_id": "TLDR-B2326",
+  "author": "ravi",
+  "files": [
+   "context/assets/registry-test-ravi.json",
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/ASSET-ADOPT-U10T-ravi-R11-submit.md",
+   "hq/lane_wakeup/TestB/20261216-2326.md",
+   "hq/lane_wakeup/TestB/20261216-2326.session.log",
+   "job_instances/ASSET-ADOPT-U10T-ravi-R11.md"
+  ],
+  "deletes": [],
+  "lines_added": 123,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB ASSET-ADOPT-U10T-ravi-R11 submitted",
+  "enqueued_at": 1797481839.923507
+ },
+ {
+  "job_id": "SYNC-MERGE-2331",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2332",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1417.md",
+   "hq/lane_wakeup/Production/20261216-2326-resp.md",
+   "hq/team_ravi/context-20261216-2327__context__2327.md",
+   "hq/team_ravi/context-20261216-2329__context__2329.md",
+   "hq/team_ravi/production-20261216-2328__production__2328.md"
+  ],
+  "deletes": [],
+  "lines_added": 63,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

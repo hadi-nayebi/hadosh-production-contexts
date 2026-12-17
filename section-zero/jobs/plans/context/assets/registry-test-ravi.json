@@ -209,6 +209,27 @@
         "pages": 13,
         "bytes": 7417052
       }
+    },
+    {
+      "id": "ADOPT-U10-STORYBOARD-V3-PDF",
+      "status": "registered",
+      "origin": "adopted",
+      "medium": "pdf",
+      "role": "storyboard-pdf",
+      "unit": "unit-10",
+      "pdf_sha": "d4d0b462eabe5473a1322388d0bde0200b00ffb782f2ac55df9269e99ac5743a",
+      "asset_path": "plans/context/units/unit-10/unit-10-storyboard-v3.pdf",
+      "asset_sha256": "d4d0b462eabe5473a1322388d0bde0200b00ffb782f2ac55df9269e99ac5743a",
+      "evidence_path": "plans/context/units/unit-10/FRESH_CHECK_BRIEF_narration_v3.md",
+      "evidence_sha": "5782d9f3d48f42311519bdd36c8415db7ef5116f22f82ce9550025d6213f0479",
+      "provenance": {
+        "adopted_from": "plans/context/units/unit-10/FRESH_CHECK_BRIEF_narration_v3.md",
+        "prior_use": "Unit 10 visual narration v3 fresh-check brief cites storyboard v3 PDF with narration pp15-25; registration only, not approval"
+      },
+      "measured": {
+        "pages": 25,
+        "bytes": 13092169
+      }
     }
   ]
 }

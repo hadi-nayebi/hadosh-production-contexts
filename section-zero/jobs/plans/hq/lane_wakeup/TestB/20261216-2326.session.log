@@ -1,0 +1,48 @@
+session_id: 5595ba6e-ed43-4942-954a-eab47c9ff980
+23:26:44 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md + plans/AGENTS.md + plans/job_types/AGENTS.md + previous TestB 2322 TLDR/session
+23:26:44 step 1 EXIT 0 read wakeup type v14 and house rules
+23:26:57 step 2 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+23:27:00 step 2 EXIT 0 git fetch
+23:27:05 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr 
+23:27:05 step 3 EXIT 0 asks seen
+23:27:05 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr 
+23:27:05 step 4 EXIT 0 asks open
+23:27:05 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+23:27:05 step 5 EXIT 0 asks lens
+23:27:34 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2326 --side ravi --claim
+23:28:05 step 6 EXIT 0 lane_wake claim
+23:28:12 step 7 RUN cat history files + instance ASSET-ADOPT-U10T-ravi-R11
+23:28:12 step 7 EXIT 0 read history+instance
+23:28:22 step 8 RUN python parse instance fills+deliverables, verify source/evidence/asset shas, registry duplicates, pdf pages/bytes
+23:28:47 step 8 EXIT 143 parse+verify (grep pdf-pages killed, data already printed; source pins are git blob sha1)
+23:28:47 step 9 RUN jq registry dup counts + asset_checks pdf-pages + jobs.py check --help
+23:28:47 step 9 EXIT 0 registry+pages+help
+23:28:52 step 10 RUN jq last registry entry (provenance shape) + snapshot BEFORE_DIR
+23:28:52 step 10 EXIT 0 entry shape + before snapshot (note absent)
+23:29:00 step 11 RUN python append registry entry ADOPT-U10-STORYBOARD-V3-PDF + write submit note
+23:29:00 step 11 EXIT 0 append entry + submit note
+23:29:07 step 12 RUN python3 plans/core/jobs/jobs.py --help (seal verb)
+23:29:08 step 12 EXIT 0 jobs help
+23:29:10 step 13 RUN python3 plans/core/jobs/jobs.py seal --help
+23:29:10 step 13 EXIT 0 seal help
+23:29:16 step 14 RUN deliverable checks registry_entry+hq_note verbatim (extracted from instance fm)
+23:29:17 step 14 EXIT 0 deliverable checks registry+note
+23:29:21 step 15 RUN append instance id to submit note + rerun hq_note verbatim
+23:29:21 step 15 EXIT 0 hq_note rerun
+23:29:27 step 16 RUN python3 plans/core/jobs/jobs.py seal ASSET-ADOPT-U10T-ravi-R11 --output plans/context/assets/registry-test-ravi.json
+23:29:27 step 16 EXIT 0 seal
+23:29:32 step 17 RUN snapshot AFTER_DIR + diff_scope verbatim with BEFORE_DIR/AFTER_DIR set + canonical dup check
+23:29:33 step 17 EXIT 0 diff_scope+canonical
+23:29:44 step 18 RUN check asks.jsonl changed + session counts
+23:30:10 step 18 EXIT 0 asks/session counts
+23:30:10 DECIDE seal stands; PDF-focus ruling 23:28 noted as finding for agent/main, ASSET-ADOPT slots wait going forward
+23:30:10 step 19 RUN write TLDR plans/hq/lane_wakeup/TestB/20261216-2326.md
+23:30:10 step 19 EXIT 0 wrote TLDR
+23:30:15 step 20 RUN OPS-LANE-WAKEUP deliverable checks on TLDR 20261216-2326 (report_file/lane substituted)
+23:30:15 step 20 EXIT 1 TLDR deliverable extraction (yaml split on --- inside check)
+23:30:22 step 20b RUN manual bound-line validation TLDR
+23:30:22 step 20b EXIT 0 bound-line validation
+23:30:30 step 21 RUN python3 plans/context/jobcommit.py TLDR-B2326 TestB ASSET-ADOPT-U10T-ravi-R11 submitted --files plans/job_instances/ASSET-ADOPT-U10T-ravi-R11.md plans/job_instances/ASSET-ADOPT-U10T-noema-R11.md plans/context/assets/registry-test-ravi.json plans/hq/inbox_ravi/ASSET-ADOPT-U10T-ravi-R11-submit.md plans/hq/lane_wakeup/TestB/20261216-2326.md plans/hq/lane_wakeup/TestB/20261216-2326.session.log plans/hq/asks.jsonl --author ravi
+23:30:30 step 21 EXIT 34 jobcommit TLDR-B2326
+23:30:39 step 22 RUN python3 plans/context/jobcommit.py TLDR-B2326 TestB ASSET-ADOPT-U10T-ravi-R11 submitted --files plans/job_instances/ASSET-ADOPT-U10T-ravi-R11.md plans/context/assets/registry-test-ravi.json plans/hq/inbox_ravi/ASSET-ADOPT-U10T-ravi-R11-submit.md plans/hq/lane_wakeup/TestB/20261216-2326.md plans/hq/lane_wakeup/TestB/20261216-2326.session.log plans/hq/asks.jsonl --author ravi
+23:30:39 step 22 EXIT 0 jobcommit TLDR-B2326 retry without pair mint
