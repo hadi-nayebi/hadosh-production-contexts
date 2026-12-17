@@ -36,6 +36,9 @@ PDF_TYPES = ["PDF-SEGMENT", "PDF-SEG-CONTEXT", "PDF-SEG-DRAFT", "PDF-PANEL-IMAGE
              "PDF-RAISE10", "PDF-APPLY", "PDF-STAMP80", "PDF-FINAL100",
              "OPS-LANE-WAKEUP", "OPS-LANE-RESPOND"]
 OPEN = {"PLANNED", "PENDING", "CLAIMABLE", "HELD", "ESCALATED", "BLOCKED"}
+KNOWN_LIFECYCLES = OPEN | {"CLAIMED", "RUNNING", "SUBMITTED", "SEALED", "IN_REVIEW",
+                           "DONE", "CONDENSED", "KILLED", "INVALIDATED",
+                           "CANCELLED", "REJECTED"}
 MIN_PASSES = 2                       # Hadi 01:30 "at least iterated twice"
 V44_FONT = "PatrickHand-Regular"     # STANDARDS V44 caption_font (FONT-0110)
 FEEDBACK_TYPES = {"PDF-RAISE10", "PDF-APPLY"}   # type inputs name HADI_FEEDBACK_*.md
@@ -556,6 +559,16 @@ def audit(iid, fm, cache, tv):
             if d != iid and iid in [str(x) for x in (_fm_of(d, cache) or {}).get("depends_on_instances") or []]:
                 f.append(("C18", f"dependency cycle: {d} depends back on {iid} (neither can run first)",
                           "break the cycle both copies, or remint on a live producer"))
+    # C19 lifecycle is a known state (queueR407): most checks gate on
+    # lc in OPEN and open_rounds sweeps only OPEN, so a typo'd/missing
+    # lifecycle (PENDNG) evaded C12/C14/C16-C18 and the sweep entirely —
+    # planted PENDNG + embedded skew + accept_output true + empty contract
+    # audited with none of those findings [c19-lifecycle-blind]. The round
+    # is also never claimable (picker reads exact states), so it sits stuck
+    # and unaudited. Same class as C15 run_kind. Production exempt.
+    if fm.get("run_kind") == "test" and str(lc or "").strip() not in KNOWN_LIFECYCLES:
+        f.append(("C19", f"lifecycle {lc!r} is not a known state (round escapes audit sweep and picker)",
+                  "restamp lifecycle to a known state both copies, or invalidate"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -589,8 +602,11 @@ def open_rounds(types=None):
         except Exception:
             continue
         # explicit production is exempt; a missing/typo'd run_kind must enter
-        # the sweep so C15 flags it instead of escaping critique (queueR402)
-        if fm.get("type_id") in types and fm.get("lifecycle") in OPEN and fm.get("run_kind") != "production":
+        # the sweep so C15 flags it instead of escaping critique (queueR402);
+        # likewise an unknown lifecycle enters so C19 flags it (queueR407),
+        # while known non-open states (CLAIMED..DONE, dead) stay out
+        if fm.get("type_id") in types and fm.get("run_kind") != "production" and \
+                (fm.get("lifecycle") in OPEN or str(fm.get("lifecycle") or "").strip() not in KNOWN_LIFECYCLES):
             out.append((os.path.basename(p)[:-3], fm))
     return out
 
@@ -891,6 +907,29 @@ def selftest():
         not _c18(["PDF-FRESH-CHECK-U6-noema-R10"],
                  {"PDF-FRESH-CHECK-U6-noema-R10": dict(_c18base, depends_on_instances=["PDF-FRESH-CHECK-U6-noema-R10"])},
                  run_kind="production"))
+    # C19 plants: unknown lifecycle escapes audit + sweep (queueR407)
+    def _c19(mut):
+        return any(c == "C19" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, **mut), {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C19 known open lifecycle clean", not _c19({}))
+    chk("C19 typo lifecycle flagged", _c19({"lifecycle": "PENDNG"}))
+    chk("C19 missing lifecycle flagged", _c19({"lifecycle": ""}))
+    chk("C19 known terminal lifecycle clean", not _c19({"lifecycle": "DONE"}))
+    chk("C19 production typo lifecycle clean", not _c19({"run_kind": "production", "lifecycle": "PENDNG"}))
+    with tempfile.TemporaryDirectory() as _td:
+        for _nm, _lc in (("PDF-FRESH-CHECK-U6-noema-R10", "PENDING"),
+                         ("PDF-FRESH-CHECK-U7-noema-R10", "PENDNG"),
+                         ("PDF-FRESH-CHECK-U8-noema-R10", "DONE")):
+            open(os.path.join(_td, _nm + ".md"), "w").write(
+                f"---\ntype_id: PDF-FRESH-CHECK\nlifecycle: {_lc}\nrun_kind: test\n---\nbody\n")
+        _old_inst = globals()["INST"]; globals()["INST"] = _td
+        try:
+            _swept19 = {i for i, _ in open_rounds(["PDF-FRESH-CHECK"])}
+        finally:
+            globals()["INST"] = _old_inst
+    chk("C19 sweep catches typo lifecycle, skips DONE",
+        _swept19 == {"PDF-FRESH-CHECK-U6-noema-R10", "PDF-FRESH-CHECK-U7-noema-R10"})
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
