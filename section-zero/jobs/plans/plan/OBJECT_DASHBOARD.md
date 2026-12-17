@@ -442,3 +442,25 @@ U9 PDF landed at exact pin, deadline sweep awaiting 8->5;
 roast claimable 0 with depth 1/2 every lane, resp debt 5 oldest
 0944, deviation headline unbound until this drop, genesis
 OPS-CONDENSE mint-or-park still owed main.
+
+## Drop 31 — 2026-12-16 23:12 EST (objquest31)
+Stale-print gate closed (A-90): pipeline --check stripped the
+generated stamp and never read it, so a stale PIPELINE beside an
+equally stale local tree passed "current" (n-2342 red; r-1351
+20-min-stale print). check_verdict now parses the stamp and
+refuses missing/unparseable/future or age >20m, age named;
+plants fresh passes, 25m stale body-matching refuses,
+unparseable refuses; selftest 51/51. Second red in same file:
+objquest30 deviation headline gate had broken pipeline's own
+deviation plant (selftest failed plant 37 on fresh parent);
+plant now carries bound headline both files. WAKEUP naming live
+both sides, producer switch Ravi side r-1395, D59 ledger
+counting landed queueR330 (n-2363). Census PIPELINE gen
+03:59Z: instances 505, DONE 429, CLAIMABLE 2, IN_REVIEW 5,
+HELD 22, BLOCKED 2, awaiting review 5; stars 39, graduated
+7/101, denominator 505 both truths (A-112 fixed r-1398).
+Ravi supervision 19/25 stands (n-2363): credit WAKEUP producer
+switch, resp_bind rule 22, A-112 denominator fixed same wake,
+deadline sweeper firing; roast ASSET-ADOPT R9/R10 noema pair
+claimable unclaimed, Learning 33 empty wakes park-or-mint,
+deviation re-rank to 256/425 owed, mint_on_empty not yet in git.

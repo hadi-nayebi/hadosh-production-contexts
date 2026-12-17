@@ -517,19 +517,39 @@ def ledger_freshness(plans, inst, now=None):
                            "regenerate star_ledger.py before quoting stars")
     return True, f"star ledger fresh: generated {age:.0f} min ago"
 
-def check_verdict(cur, text):
+PIPELINE_MAX_AGE_MIN = 20  # source: r-1351 named the 20-min-stale print a defect to close (A-90 stale-refusal); n-2342 stale-board-print red
+
+def check_verdict(cur, text, now=None):
     # objquest1 (OBJECT_DASHBOARD drop1/2 red): --check stripped every
     # "# PIPELINE" line before comparing, so a spliced second generation
     # whose extra content was only its header passed as "current"
     # (planted: headers=2, strip_equal=True). Header count is part of
     # the truth: exactly one generation, then body equality.
+    # objquest31 (A-90 stale-print): body equality alone certifies a
+    # stale print whenever the local tree is equally stale -- the
+    # generated stamp was stripped and never read, so a hours-old
+    # PIPELINE passed "current" beside a matching stale tree. The
+    # stamp is part of the truth too: missing/unparseable/future or
+    # older than PIPELINE_MAX_AGE_MIN refuses, age named.
     n = sum(1 for l in cur.splitlines() if l.startswith("# PIPELINE"))
     if n != 1:
         return 1, f"PIPELINE.md spliced: {n} '# PIPELINE' headers, expected 1: rerun pipeline.py"
+    m = re.search(r"\(generated ([^ ]+) by core/jobs/pipeline\.py", cur)
+    try:
+        gen = datetime.fromisoformat(m.group(1).replace("Z", "+00:00"))
+        if gen.tzinfo is None: gen = gen.replace(tzinfo=timezone.utc)
+    except Exception:
+        return 1, "PIPELINE.md STALE print: generated stamp missing/unparseable: rerun pipeline.py"
+    age = ((now or datetime.now(timezone.utc)) - gen).total_seconds() / 60
+    if age < -5:
+        return 1, f"PIPELINE.md STALE print: generated {-age:.0f} min in the future: rerun pipeline.py"
+    if age > PIPELINE_MAX_AGE_MIN:
+        return 1, (f"PIPELINE.md STALE print: generated {age:.0f} min ago "
+                   f"(> {PIPELINE_MAX_AGE_MIN}); rerun pipeline.py before quoting it")
     strip = lambda s: "\n".join(l for l in s.splitlines() if not l.startswith("# PIPELINE"))
     if strip(cur) != strip(text):
         return 1, "PIPELINE.md stale: rerun pipeline.py"
-    return 0, "PIPELINE.md current"
+    return 0, f"PIPELINE.md current (generated {age:.0f} min ago)"
 
 def mirror_consumer(plans):
     # queueR322: mirror_check (objquest23/24, landed queueR319) bound
@@ -843,10 +863,23 @@ def main(argv):
         assert nxt16.index("- UP ") < nxt16.index("- LONE "), s16  # rank by unlocks desc
         assert "set at mint planning" not in s16, s16
         # objquest1 plants: honest current passes, header-only splice
-        # refuses, stale body refuses
-        assert check_verdict(s, s)[0] == 0
-        assert check_verdict(s + "# PIPELINE — second generation\n", s)[0] == 1
-        assert check_verdict(s + "stale row\n", s)[0] == 1
+        # refuses, stale body refuses. objquest31: header carries a
+        # fresh generated stamp (render now="T" is unparseable by
+        # design and must refuse, plant 51).
+        from datetime import timedelta as _td31
+        _now31 = datetime(2026, 12, 17, 4, 0, tzinfo=timezone.utc)
+        _hdr = lambda mins: ("# PIPELINE — testing / graduated / next (generated "
+            + (_now31 - _td31(minutes=mins)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            + " by core/jobs/pipeline.py; do not hand-edit)\n")
+        _body = "\n".join(l for l in s.splitlines() if not l.startswith("# PIPELINE")) + "\n"
+        _fresh = _hdr(5) + _body
+        assert check_verdict(_fresh, s, now=_now31)[0] == 0  # 49 fresh stamp passes
+        assert check_verdict(_fresh + "# PIPELINE — second generation\n", s, now=_now31)[0] == 1
+        assert check_verdict(_fresh + "stale row\n", s, now=_now31)[0] == 1
+        _stale = _hdr(25) + _body
+        _c31, _m31 = check_verdict(_stale, s, now=_now31)
+        assert _c31 == 1 and "STALE print" in _m31 and "25 min ago" in _m31  # 50 stale print refuses even when body matches
+        assert check_verdict(s, s, now=_now31)[0] == 1  # 51 unparseable stamp refuses fail-closed
         # objquest2 plants: quote-time ledger freshness gate
         from datetime import timedelta
         _now = datetime(2026, 12, 16, 22, 30, tzinfo=timezone.utc)
@@ -874,14 +907,18 @@ def main(argv):
         with tempfile.TemporaryDirectory() as td:
             os.makedirs(os.path.join(td, "plan"))
             _ids = [f"C{100 + i}" for i in range(10)]
+            # objquest31: plant carries bound deviation headline
+            # (objquest30 gate) -- checker changed, consumer plant
+            # had gone stale and selftest failed at plant 37.
             open(os.path.join(td, "plan", "DEVIATION_TOP10.md"), "w").write(
-                "\n".join(f"| {n} | {c} concept | both | o | d | OPEN |"
-                          for n, c in enumerate(_ids, 1)))
-            json.dump({"t": "2026-12-16T20:00", "source": "plant",
+                "Deviation 249/419\n" + "\n".join(
+                    f"| {n} | {c} concept | both | o | d | OPEN |"
+                    for n, c in enumerate(_ids, 1)))
+            json.dump({"t": "2026-12-16T20:00", "source": "deviation 249/419 plant",
                        "hadi_gated_excluded": ["C018"], "queue": _ids},
                       open(os.path.join(td, "plan", "deviation_queue.json"), "w"))
             assert deviation_consumer(td)[0] == 0  # 37 honest passes
-            json.dump({"t": "2026-12-16T20:00", "source": "plant",
+            json.dump({"t": "2026-12-16T20:00", "source": "deviation 249/419 plant",
                        "hadi_gated_excluded": ["C018"], "queue": _ids[::-1]},
                       open(os.path.join(td, "plan", "deviation_queue.json"), "w"))
             _vc, _vm = deviation_consumer(td)
@@ -980,7 +1017,7 @@ def main(argv):
             def check(b, a, allow, deps): return [], []
         _ic, _im = isolation_consumer(iso=_BrokenIso)
         assert _ic == 1 and "silent" in _im, _im  # 48 broken refuses
-        print("pipeline selftest 48/48 PASS"); return 0
+        print("pipeline selftest 51/51 PASS"); return 0
     _inst, _ledger, _catalog, _drafts, _queue, _holds = collect()
     _fresh, _why = ledger_freshness(PLANS, _inst)
     if not _fresh:
