@@ -106,7 +106,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-u4p2-P1-ravi-R1
 type_version: 9
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'PANEL-IMAGE v9 test round R1 (ravi side, same input both sides): remake approved panel P1 of Unit 4 page 2 (2x2, tray/boats/grid), Hadi-stamped D40 pilot page (D42 anchor 1). ref_kind approved_panel,
   style_category WORKSHOP (V41 map in fill). One generated plate image, composition from composition_ref, balloons/cards/labels overlaid from approved pixels, no look score (D41). composition_ref_sha in
@@ -205,6 +205,7 @@ history:
 - '2026-12-17T00:54:27+00:00 DONE->SUBMITTED side-review revert: own-side lane stamp (MAIN-1912f fallback) took the single cross-review slot; kept as side_review, cross-review from noema still owed (Hadi
   19:47, MAIN-1950r)'
 - 2026-12-17T01:01:43+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent (C110, MAIN-1950r)
+- 2026-12-17T01:20:55+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-16T23:55:57+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
@@ -236,6 +237,13 @@ reverted_reviews:
   at: '2026-12-17T00:48:27+00:00'
   reverted_at: '2026-12-17T00:54:27+00:00'
   reason: own-side lane stamp (MAIN-1912f fallback) took the single cross-review slot; kept as side_review, cross-review from noema still owed (Hadi 19:47, MAIN-1950r)
+reviewed_at: '2026-12-17T01:20:55+00:00'
+review_wait_minutes: 97.8
+review:
+  by: noema-Execute-agent
+  verdict: 'yes'
+  evidence: 'cross-review Execute 2016: checks 4/5 verbatim exit 0 comp 0.782 halo 0.036, 5th hq_note path fault PASS at target path, composition kept text legible'
+  at: '2026-12-17T01:20:55+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
