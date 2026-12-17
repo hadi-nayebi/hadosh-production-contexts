@@ -103,12 +103,13 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U13-ravi-R19
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY star-farm round R19 unit-13 at current type version, ravi side: judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG5/unit-13.pdf (sha256 6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4,
   real owed production input; this round''s unit differs from the previous round''s). Per-panel verdicts at the V43 pin (min_caption_px 9 normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE
   pages.json lettered panels of the pages files PDF-ASSEMBLE-U13-ravi-REG5 consumed (17 lettered, silent none excluded), expected_pages 6 from PDF-ASSEMBLE-U13-ravi-REG5/record.txt; same input both sides.
-  Aspect: line length and wrapping at phone width; distinct from the other open LEGIBILITY rounds on this unit/input. Minted per Hadi 2026-12-17 12:35-12:42 mint-all order. Test output not accepted into production (accept_output false).'
+  Aspect: line length and wrapping at phone width; distinct from the other open LEGIBILITY rounds on this unit/input. Minted per Hadi 2026-12-17 12:35-12:42 mint-all order. Test output not accepted into
+  production (accept_output false).'
 source:
 - path: plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG5/unit-13.pdf
   sha: 4128f9801f2d8adf8539bd4939a32ef36e5479ed
@@ -168,8 +169,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-1539
+claimed_at: '2026-12-17T20:40:44+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -252,29 +253,38 @@ critique:
   by: ravi-main
   at: '2026-12-17T18:05:51+00:00'
   verdict: clean
-  note: 'pass 1 (minting side): mint_critique audit C1-C57 clean on PDF-LEGIBILITY-U13-ravi-R19; inputs exist at pinned sha, current V44 PatrickHand PDF (pdffonts), same input as its other-side copy, objective names the round''s distinct unit/aspect, accept_output false'
+  note: 'pass 1 (minting side): mint_critique audit C1-C57 clean on PDF-LEGIBILITY-U13-ravi-R19; inputs exist at pinned sha, current V44 PatrickHand PDF (pdffonts), same input as its other-side copy, objective
+    names the round''s distinct unit/aspect, accept_output false'
   side: ravi
 - pass: 2
   by: approve3
   at: '2026-12-17T18:16:06.698440+00:00'
   verdict: clean
-  note: 'pass 2 (non-minting side, approve3): pair copy present same input_sha 29acfbe3a352, all source pins match fresh tree blob shas at 9704d8dc, all depends_on DONE, targets side-disjoint, objective names distinct unit/round; no farming started, readiness flip via engine next'
+  note: 'pass 2 (non-minting side, approve3): pair copy present same input_sha 29acfbe3a352, all source pins match fresh tree blob shas at 9704d8dc, all depends_on DONE, targets side-disjoint, objective
+    names distinct unit/round; no farming started, readiness flip via engine next'
   side: noema
 - pass: 3
   by: mintapprove-next1405
   at: '2026-12-17T19:06:42.385360+00:00'
   verdict: flagged
-  note: 'pass 3 answering r-1909: pair input_sha identical, all source pins match fresh tree, targets side-disjoint; FLAGGED honest - distinct aspect (line length/wrapping at phone width) not yet in objective text at head 7f047754, LEGOBJ-1316 queued Ravi-side; readiness flip only after aspect lands, no farming before list-exchange verdict'
+  note: 'pass 3 answering r-1909: pair input_sha identical, all source pins match fresh tree, targets side-disjoint; FLAGGED honest - distinct aspect (line length/wrapping at phone width) not yet in objective
+    text at head 7f047754, LEGOBJ-1316 queued Ravi-side; readiness flip only after aspect lands, no farming before list-exchange verdict'
   side: noema
 - pass: 4
   by: noema-wake1513-approve
   at: '2026-12-17T20:26:32.535501+00:00'
   verdict: clean
-  note: 'pass4 noema approve other side answering r-1963: aspect (line length and wrapping at phone width) now in objective text, pass3 flag cured; pair identical input_sha, all source pins verified at pinned blob in fresh tree head bf34c3e3, depends_on_instances all DONE, targets side-disjoint, no MISSING; readiness flip PENDING->CLAIMABLE inputs ready'
+  note: 'pass4 noema approve other side answering r-1963: aspect (line length and wrapping at phone width) now in objective text, pass3 flag cured; pair identical input_sha, all source pins verified at
+    pinned blob in fresh tree head bf34c3e3, depends_on_instances all DONE, targets side-disjoint, no MISSING; readiness flip PENDING->CLAIMABLE inputs ready'
   side: noema
 history:
 - 2026-12-17T17:56:36+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:26:32.535501+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T20:40:44+00:00 CLAIMABLE->CLAIMED by Production-1539
+skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
+skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-17T21:00:44+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
