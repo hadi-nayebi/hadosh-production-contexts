@@ -3199,3 +3199,61 @@
 {"ev": "close", "id": "A-443", "evidence": "e222637d2 core/jobs/mint_input_gate.py:415-435 MINTGATE f refuses pinned PDF carrying cover score (PDF-ASSEMBLE v15)", "ts": "2026-12-17T22:00:35Z"}
 {"ev": "close", "id": "A-446", "evidence": "e222637d2 context/pusher_supervise.sh (A-446 block: TMPDIR on workspace disk + 60s watchdog restart)", "ts": "2026-12-17T22:00:36Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T22:01:03Z"}
+{"ev": "close", "id": "A-161", "evidence": "b40489f19 plans/core/jobs/unlanded_mints.py", "ts": "2026-12-17T22:01:55Z"}
+{"ev": "close", "id": "A-166", "evidence": "plans/context/gittransport.py", "ts": "2026-12-17T22:01:55Z"}
+{"ev": "reject", "id": "A-184", "why": "instance-specific confirmation: the named SEG-DRAFT U12S3 REG3 review is DONE in fresh git e222637d2; the general standards-drift problem is tracked in A-185", "ts": "2026-12-17T22:01:55Z"}
+{"ev": "reject", "id": "A-190", "why": "the named instance (PDF-LEGIBILITY U8 noema R6) is REJECTED in fresh git e222637d2 (decided); ask was only kill-or-reactivate of that instance", "ts": "2026-12-17T22:01:56Z"}
+{"ev": "reject", "id": "A-195", "why": "superseded: plans/job_types/_plan_jobs/STAR_LEDGER.md regenerated from raw git by star_ledger.py at 2026-12-17T20:27Z (751a0621a) shows 38 stars, 7/101; the 06:18Z 37-vs-40 snapshot is obsolete and report counts now read the ledger", "ts": "2026-12-17T22:01:56Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T22:01:56Z"}
+{"ev": "close", "id": "A-203", "evidence": "GAPS-0236a", "ts": "2026-12-17T22:01:56Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T22:01:56Z"}
+{"ev": "reject", "id": "A-207", "why": "named RESPOND ravi R2 round REJECTED/instances gone from fresh git e222637d2; the mint/check drift class is now caught by mint_critique C12 (embedded version vs type_version) and C17 foreign-instance paths", "ts": "2026-12-17T22:01:56Z"}
+{"ev": "close", "id": "A-213", "evidence": "plans/plan/DESIGN_LOG.md", "ts": "2026-12-17T22:01:56Z"}
+{"ev": "reject", "id": "A-215", "why": "CAL5 U2 pair is INVALIDATED in fresh git e222637d2; successor rounds mint v16 checks and stale snapshots are caught by mint_critique C9 (pinned version < current) and C12 (embedded version != type_version)", "ts": "2026-12-17T22:01:57Z"}
+{"ev": "reject", "id": "A-219", "why": "CAL5 U3 pair INVALIDATED in fresh git; same audit coverage as A-215 (mint_critique C9/C12)", "ts": "2026-12-17T22:01:57Z"}
+{"ev": "close", "id": "A-220", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:01:57Z"}
+{"ev": "reject", "id": "A-222", "why": "CAL6 U2 pair INVALIDATED in fresh git; objective/type contradiction instance-specific; C12 flags embedded v13 vs type_version 16 on any new copy", "ts": "2026-12-17T22:01:57Z"}
+{"ev": "close", "id": "A-227", "evidence": "PDF-LEGIBILITY-U8-noema-R10", "ts": "2026-12-17T22:01:57Z"}
+{"ev": "close", "id": "A-229", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:01:57Z"}
+{"ev": "close", "id": "A-235", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:01:58Z"}
+{"ev": "close", "id": "A-242", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:01:58Z"}
+{"ev": "close", "id": "A-243", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:01:58Z"}
+{"ev": "close", "id": "A-245", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:01:58Z"}
+{"ev": "close", "id": "A-246", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:01:58Z"}
+{"ev": "close", "id": "A-247", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:01:58Z"}
+{"ev": "close", "id": "A-248", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:01:58Z"}
+{"ev": "close", "id": "A-250", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:01:59Z"}
+{"ev": "close", "id": "A-251", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:01:59Z"}
+{"ev": "close", "id": "A-255", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:01:59Z"}
+{"ev": "close", "id": "A-256", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:01:59Z"}
+{"ev": "close", "id": "A-259", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:01:59Z"}
+{"ev": "close", "id": "A-260", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:01:59Z"}
+{"ev": "reject", "id": "A-263", "why": "STAMP80 U6 R3 pair INVALIDATED in fresh git e222637d2; empty held_on now flagged by mint_critique C5 (:597); ready-pdf gating lives in mint_input_gate PDF_CONSUMERS", "ts": "2026-12-17T22:01:59Z"}
+{"ev": "close", "id": "A-275", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:01:59Z"}
+{"ev": "close", "id": "A-276", "evidence": "plans/context/jobcommit.py", "ts": "2026-12-17T22:02:00Z"}
+{"ev": "close", "id": "A-277", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:02:00Z"}
+{"ev": "reject", "id": "A-281", "why": "instance PDF-SEG-DRAFT-U7S1-noema-REG1 KILLED 08:42Z", "ts": "2026-12-17T22:02:00Z"}
+{"ev": "close", "id": "A-282", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:02:00Z"}
+{"ev": "reject", "id": "A-284", "why": "instance PDF-LEGIBILITY-U3-noema-CAL7 INVALIDATED", "ts": "2026-12-17T22:02:00Z"}
+{"ev": "close", "id": "A-286", "evidence": "plans/core/jobs/mint_input_gate.py", "ts": "2026-12-17T22:02:00Z"}
+{"ev": "reject", "id": "A-287", "why": "instance PDF-LEGIBILITY-U6-noema-R10 absent from fresh git e222637d2", "ts": "2026-12-17T22:02:00Z"}
+{"ev": "close", "id": "A-296", "evidence": "plans/hq/new_note.py", "ts": "2026-12-17T22:02:00Z"}
+{"ev": "close", "id": "A-298", "evidence": "plans/core/jobs/lesson_exit_check.py", "ts": "2026-12-17T22:02:00Z"}
+{"ev": "close", "id": "A-300", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:02:00Z"}
+{"ev": "close", "id": "A-303", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:02:00Z"}
+{"ev": "close", "id": "A-304", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:02:01Z"}
+{"ev": "close", "id": "A-307", "evidence": "plans/core/jobs/mint_input_gate.py", "ts": "2026-12-17T22:02:01Z"}
+{"ev": "close", "id": "A-308", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:02:01Z"}
+{"ev": "reject", "id": "A-312", "why": "duplicate of A-310; PDF-SEG-DRAFT-U4S1-noema-CAL now DONE", "ts": "2026-12-17T22:02:01Z"}
+{"ev": "reject", "id": "A-313", "why": "duplicate of A-310; PDF-SEG-DRAFT-U4S1-noema-CAL now DONE", "ts": "2026-12-17T22:02:01Z"}
+{"ev": "close", "id": "A-316", "evidence": "plans/core/jobs/mint_input_gate.py", "ts": "2026-12-17T22:02:01Z"}
+{"ev": "close", "id": "A-318", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:02:01Z"}
+{"ev": "reject", "id": "A-319", "why": "PDF-RAISE10-U6-noema-R5 DONE", "ts": "2026-12-17T22:02:01Z"}
+{"ev": "close", "id": "A-330", "evidence": "plans/job_instances/PDF-LEGIBILITY-U14-noema-R13.md", "ts": "2026-12-17T22:02:02Z"}
+{"ev": "reject", "id": "A-332", "why": "superseded by later inbox_ravi notes", "ts": "2026-12-17T22:02:02Z"}
+{"ev": "reject", "id": "A-335", "why": "pusher stale-base refusal 07:47-07:56 is point-in-time", "ts": "2026-12-17T22:02:02Z"}
+{"ev": "close", "id": "A-339", "evidence": "plans/job_instances/PDF-LEGIBILITY-U14-noema-R13.md", "ts": "2026-12-17T22:02:02Z"}
+{"ev": "close", "id": "A-342", "evidence": "plans/job_instances/PDF-LEGIBILITY-U9-noema-R14.md", "ts": "2026-12-17T22:02:02Z"}
+{"ev": "reject", "id": "A-343", "why": "point-in-time git lag at 09:00", "ts": "2026-12-17T22:02:02Z"}
+{"ev": "close", "id": "A-357", "evidence": "plans/job_instances/PDF-LEGIBILITY-U10-noema-R15.md", "ts": "2026-12-17T22:02:02Z"}
+{"ev": "close", "id": "A-358", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:02:02Z"}

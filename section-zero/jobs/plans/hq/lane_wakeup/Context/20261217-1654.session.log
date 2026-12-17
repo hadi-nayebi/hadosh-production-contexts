@@ -1,0 +1,33 @@
+session_id: ctx-worker-20261217-1654-63854-12684
+16:54:52 step 1 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+16:54:52 step 1 EXIT 0 seen
+16:54:52 step 2 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+16:54:55 step 2 EXIT 0 many REPEATED open asks, newest A-463 age1, A-453 repeated age2
+16:54:55 step 3 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+16:54:55 step 3 EXIT 0 lens growth
+16:55:09 DECIDE stamp 1654 scheduled 16:53, previous 1646 pair present; worker part A only, actions carry review/streams for agent
+16:55:27 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+16:55:33 step 4 EXIT 0 FETCH_HEAD 8fc11b762
+16:55:44 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1654 --side ravi --claim
+16:56:21 step 5 EXIT 0 kill-scan undecided PDF-FRESH-CHECK-U11-noema-R18: side=noema scanner side=ravi past kill_at 2026-12-17T21:52:02+00:00 — owner side kills its own (r-1294)
+16:56:53 step 6 RUN read instructions file + instance front matter + history files
+16:57:45 step 6 EXIT 2 instance CLAIMED Context-1654 21:56:06Z, dir absent (repeat A-463), 8 deliverables, pages6 panels17
+16:57:45 step 7 RUN for f in history files; do head -n 25 $f; done
+16:57:45 step 7 EXIT 0 history read: REG5 U13/U14 passed 8/8, TestB pdf-absent + WAKEUP check2 faults n/a, _later panel_map pre-create repeat
+16:58:03 step 8 RUN python3 verify 12 source blob pins from instance front matter
+16:58:03 step 8 EXIT 0 pins verified (see stdout)
+16:58:11 step 9 RUN python3 plans/core/pdf/build_unit_pdf.py --instance PDF-ASSEMBLE-U13-ravi-REG6 --log ~/workspace/scratch/ctx1654-build.log
+16:58:30 step 9 EXIT 0 build done, record shown
+16:58:51 step 10 RUN pdf_checks.py panel-map ... --emit (deliverable5 check + --emit)
+16:58:51 step 10 EXIT 0 panel_map emitted P1-P17
+16:59:14 step 11 RUN mkdir submit.md + pdftoppm p1-2 render for look
+16:59:15 step 11 EXIT 0 submit written, p1+p2 rendered
+ step 11 EXIT 0 submit written, p1+p2 rendered
+16:59:15 step 11 EXIT 0 submit written p1+p2 rendered
+16:59:38 DECIDE looked p1+p2: cover withheld, scene S1-S8, panels P1-P4 upright no blank/dup
+16:59:38 step 12 RUN python3 run 8 deliverable checks verbatim from front matter
+16:59:41 step 12 EXIT 0 checks run verbatim (count in stdout)
+17:00:01 step 13 RUN python3 plans/core/jobs/jobs.py seal PDF-ASSEMBLE-U13-ravi-REG6 --output plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG6/unit-13.pdf --no-commit
+17:00:01 step 13 EXIT 0 sealed (lifecycle above)
+17:00:27 step 14 RUN write TLDR 20261217-1654.md then jobcommit TLDR-1654 --files instance+pdf+record+panel_map+submit+TLDR+log+asks.jsonl --author ravi
+17:01:20 step 14 EXIT 0 jobcommit TLDR-1654 queued

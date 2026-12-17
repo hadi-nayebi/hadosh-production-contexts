@@ -271,12 +271,22 @@ critique:
   note: 'pass4 noema approve other side answering r-1963: aspect (reading order and caption attachment (caption-panel binding, balloon order)) now in objective text, pass3 flag cured; pair identical input_sha,
     all source pins verified at pinned blob in fresh tree head bf34c3e3, depends_on_instances all DONE, targets side-disjoint, no MISSING; readiness flip PENDING->CLAIMABLE inputs ready'
   side: noema
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checklist 16/16 pass V43 reading-order caption attachment, sha and fonts verified
+  at: '2026-12-17T20:46:22+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T20:46:22+00:00'
 history:
 - 2026-12-17T17:52:55+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:26:32.535501+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T20:38:35+00:00 CLAIMABLE->CLAIMED by Context-1536
 - 2026-12-17T20:42:44+00:00 CLAIMED->RUNNING
 - 2026-12-17T20:42:44+00:00 RUNNING->SUBMITTED output checklist.json
+- 2026-12-17T20:46:22+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764

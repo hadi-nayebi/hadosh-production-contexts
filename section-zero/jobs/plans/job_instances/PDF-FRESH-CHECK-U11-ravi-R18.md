@@ -163,12 +163,22 @@ critique:
   note: 'pass 2 (non-minting side): pair input_sha identical both copies, targets side-disjoint per-instance, chain_makers filled, no MISSING, skill_path/skill_sha half-pin absent (C51 fixed), source PDF/transcript/standards
     verified present in remote at head 4394b7a5, V44 pins named in pass 1'
   side: noema
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: TestB 1512 fresh-check done 0.594 checks 4/4
+  at: '2026-12-17T20:27:14+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-17T20:27:14+00:00'
 history:
 - 2026-12-17T18:02:15+00:00 PLANNED->PENDING minted
 - 2026-12-17T19:16:17+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T20:15:10+00:00 CLAIMABLE->CLAIMED by TestB-1512
 - 2026-12-17T20:24:39+00:00 CLAIMED->RUNNING
 - 2026-12-17T20:24:39+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U11-ravi-R18/fresh_status_4d342f3483da9cb356d48bdc3f961cd73ddacb498a82b403c599e7a6e693ba1f.json
+- 2026-12-17T20:27:14+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
