@@ -1,0 +1,11 @@
+session_id: fwd1221-f779e2d42dfc4924969d09e4e8765a2e
+RUN sync.py diff-first vs 1110 tree exit 0 head db178601c525d4d9fba7e3125a1d58e1ccf5a261 fetch 49/165 sync blobs
+DECIDE fetch second batch 49 (HQ.json + core/jobs + plan + inbox) exit 0; 67 inbox blobs left, not picker-critical
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v15 + lanes.noema.yaml fresh blob-verified; previous 1203 no resp (1 wake, escalation-only)
+RUN lane_wake --lane Forward --worker Forward-1221 --side noema --claim SZ_HEAD_SHA=db178601 exit 0 fallback review PDF-RAISE10-U6-ravi-R5, no claim
+SKIP PDF-LEGIBILITY-U14-ravi-R13 side ravi; blocked own u5p6/u5p7 agent-routed
+RUN fetch 9 review-input blobs + neighbours.txt exit 0 blob-verified
+RUN deliverable checks 1-5 verbatim exit 0/0/0/0/0; check4 rerun with pinned neighbours PASS
+RUN readers exit 1 pdf_fresh_check.py:759/761 known-bound H-PDF-READER-PIN only
+DECIDE verdict YES second wake; stamp belongs to responder, worker never stamps
+DECIDE partner PDF-RAISE10-U6-noema-R5 DONE since 1203, symmetric, no difference finding
