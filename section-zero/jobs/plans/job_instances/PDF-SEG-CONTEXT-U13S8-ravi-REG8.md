@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U13S8-ravi-REG8
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-SEG-CONTEXT re-tested at the current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-13
   S8 from DONE PDF-SEGMENT-U13-ravi-PROD, the LAST segment of an 8-segment unit (prev S7, no next segment); no SEG-CONTEXT test or regression round has ever run on unit-13 (earlier: U4S1 CAL, U6S1, U7S1,
@@ -106,8 +106,8 @@ redo_of: ''
 deadline: ''
 claimed_by: TestB-W101635
 claimed_at: '2026-12-17T21:34:48+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T21:54:28+00:00'
+own_minutes: 19.7
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -154,9 +154,13 @@ history:
 - 2026-12-17T20:45:45+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:53:36.393743+00:00 PENDING->CLAIMABLE inputs ready (pass2 clean noema r-1972)
 - 2026-12-17T21:34:48+00:00 CLAIMABLE->CLAIMED by TestB-W101635
+- 2026-12-17T21:54:28+00:00 CLAIMED->RUNNING
+- 2026-12-17T21:54:28+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U13S8-ravi-REG8/context_pack.md
 skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
 skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 kill_at: '2026-12-17T21:54:48+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U13S8-ravi-REG8/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start

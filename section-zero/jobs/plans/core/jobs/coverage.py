@@ -228,6 +228,26 @@ def render(res, now):
         for r in dups]
     return "\n".join(out) + "\n"
 
+def _atomic(dest, text):
+    # A-86: two overlapping open("w") writers left GRADUATED_COVERAGE.md with two headers
+    # (22:35:18Z + 22:36:17Z); sibling temp + os.replace means a reader sees one whole file
+    import tempfile
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(dest), prefix=".coverage-", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh: fh.write(text)
+        os.replace(tmp, dest)
+    except BaseException:
+        try: os.unlink(tmp)
+        except OSError: pass
+        raise
+
+def write_outputs(res, now, plans=None):
+    """A-86: regenerate plan/GRADUATED_COVERAGE.md + plan/coverage.json atomically.
+    pipeline.py calls this on every PIPELINE.md generation so the file never lags the live compute."""
+    plans = plans or PLANS
+    _atomic(os.path.join(plans, "plan", "GRADUATED_COVERAGE.md"), render(res, now))
+    _atomic(os.path.join(plans, "plan", "coverage.json"), json.dumps({"generated": now, **res}, indent=1))
+
 def main():
     if "--selftest" in sys.argv: return selftest()
     from datetime import datetime, timezone
@@ -236,8 +256,7 @@ def main():
     if "--json" in sys.argv: print(json.dumps(res["summary"], indent=1))
     md = render(res, now)
     if "--write" in sys.argv:
-        open(os.path.join(PLANS, "plan", "GRADUATED_COVERAGE.md"), "w").write(md)
-        json.dump({"generated": now, **res}, open(os.path.join(PLANS, "plan", "coverage.json"), "w"), indent=1)
+        write_outputs(res, now)
         print("wrote plan/GRADUATED_COVERAGE.md + plan/coverage.json")
     else: print(md)
 
@@ -351,9 +370,16 @@ def selftest():
         assert ad["owed_rule"] and ad["owed"] == 3 and ad["minted"] == 1 and ad["gaps"] == 2, ad; ok += 1   # held pre-mint = minted
         assert fr["owed_rule"] and fr["owed"] == 1 and fr["minted"] == 1 and fr["gaps"] == 0, fr; ok += 1   # ASM DONE owes one fresh score
         assert not any("NO OWED RULE" in n for n in res8["notes"]); ok += 1
+        # A-86 plant: regenerating writes one header, the newer stamp wins, no temp files left beside it
+        os.makedirs(os.path.join(pl, "plan"), exist_ok=True)
+        write_outputs(res8, "2026-01-01T00:00:00Z", pl); write_outputs(res8, "2026-01-01T00:05:00Z", pl)
+        _md = open(os.path.join(pl, "plan", "GRADUATED_COVERAGE.md")).read()
+        assert _md.count("# GRADUATED COVERAGE") == 1 and "2026-01-01T00:05:00Z" in _md.splitlines()[0], _md[:200]
+        assert json.load(open(os.path.join(pl, "plan", "coverage.json")))["generated"] == "2026-01-01T00:05:00Z"
+        assert sorted(os.listdir(os.path.join(pl, "plan"))) == ["GRADUATED_COVERAGE.md", "coverage.json"]; ok += 1
     finally:
         shutil.rmtree(d, ignore_errors=True)
-    print(f"selftest PASS {ok}/25")
+    print(f"selftest PASS {ok}/26")
 
 if __name__ == "__main__":
     main()

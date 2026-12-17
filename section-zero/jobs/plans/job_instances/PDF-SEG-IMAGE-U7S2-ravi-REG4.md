@@ -104,7 +104,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S2-ravi-REG4
 type_version: 12
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION (graduated PDF-SEG-IMAGE v12, no star, accept_output false): regression round 4, unit-07 segment S2, panels [''P3'', ''P4''] lettered from draft PDF-SEG-DRAFT-U7S2-ravi-PROD onto
   FINISHED panel images (Hadi 13:24: finished jobs at every stage are valid inputs): P3<-PDF-PANEL-IMAGE-U7S2P3-ravi-REG1, P4<-PDF-PANEL-IMAGE-U7S2P4-noema-REG1. Opens the U7 assembled V44 PDF that STAMP80-U7
@@ -149,8 +149,8 @@ claimed_at: '2026-12-17T21:35:27+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T21:54:16+00:00'
+own_minutes: 18.8
 attempts: 0
 side: ravi
 run_kind: test
@@ -201,10 +201,14 @@ history:
 - 2026-12-17T19:23:05+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:58:39.321867+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T21:35:27+00:00 CLAIMABLE->CLAIMED by Production-W101636
+- 2026-12-17T21:54:16+00:00 CLAIMED->RUNNING
+- 2026-12-17T21:54:16+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-IMAGE-U7S2-ravi-REG4/pages.json
 skill_path: plans/job_types/_skills/PDF-SEG-IMAGE.skill.md
 skill_sha: 4b7a9d751534efc64d426500d6c6e685e25f42b93ab725887bc69a0485df034f
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-17T21:55:27+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-SEG-IMAGE-U7S2-ravi-REG4/pages.json
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

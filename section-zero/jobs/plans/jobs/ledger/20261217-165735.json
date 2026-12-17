@@ -1,0 +1,211 @@
+[
+ {
+  "job_id": "TLDR-1620b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1620 resp + FRESH U9 R13 DONE fallback",
+  "enqueued_at": 1797542748.6503837
+ },
+ {
+  "job_id": "TLDR-P1627",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1627 PDF-PANEL-IMAGE-U11S2P4-ravi-REG5 plate sealed",
+  "enqueued_at": 1797543222.5555353
+ },
+ {
+  "job_id": "ENG-seal-21541606",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U7S2-ravi-REG4.files/submit.md",
+   "job_instances/PDF-SEG-IMAGE-U7S2-ravi-REG4.md",
+   "job_instances/PDF-SEG-IMAGE-U7S2-ravi-REG4/pages.json"
+  ],
+  "deletes": [],
+  "lines_added": 83,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-IMAGE-U7S2-ravi-REG4, pages.j, submit",
+  "enqueued_at": 1797544465.3208475
+ },
+ {
+  "job_id": "TLDR-1646b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1646-resp.md",
+   "hq/lane_wakeup/Context/20261217-1646-resp.session.log",
+   "job_instances/PDF-ASSEMBLE-U11-ravi-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1646 resp + ASSEMBLE U11 REG6 IN_REVIEW",
+  "enqueued_at": 1797544468.2566104
+ },
+ {
+  "job_id": "ENG-seal-21542888",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U13S8-ravi-REG8.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S8-ravi-REG8.md",
+   "job_instances/PDF-SEG-CONTEXT-U13S8-ravi-REG8/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-CONTEXT-U13S8-ravi-REG8, context_pack, submit",
+  "enqueued_at": 1797544472.1552925
+ },
+ {
+  "job_id": "TLDR-B1646",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-ravi-R11-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1646.md",
+   "hq/lane_wakeup/TestB/20261217-1646.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1646 OPS-LANE-RESPOND-ravi-R11 BLOCKED stale deliverable mint fault A-464",
+  "enqueued_at": 1797544481.6614199
+ },
+ {
+  "job_id": "MINTPDF2-1655",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U10S6P24-noema-REG7.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S6P24-ravi-REG7.md",
+   "job_instances/PDF-SEG-IMAGE-U12S4-noema-REG6.md",
+   "job_instances/PDF-SEG-IMAGE-U12S4-ravi-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 972,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint-pdf2: 2 regression pairs (PANEL-IMAGE U10S6P24 REG7 v11, SEG-IMAGE U12S4 REG6 v12), both sides, pass1 critique by ravi, pass2 owed noema",
+  "enqueued_at": 1797544538.4657993
+ },
+ {
+  "job_id": "APPROVE-1655",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U9S3-noema-REG8.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "pass2 ravi on noema-minted PDF-SEG-CONTEXT-U9S3-noema-REG8",
+  "enqueued_at": 1797544563.8893251
+ },
+ {
+  "job_id": "CLAIM-Context-1654",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U13-ravi-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-ASSEMBLE-U13-ravi-REG6 by Context-1654 before work",
+  "enqueued_at": 1797544568.379659
+ },
+ {
+  "job_id": "ASKSW1-1720b",
+  "author": "ravi",
+  "files": [
+   "core/jobs/coverage.py",
+   "core/jobs/pipeline.py",
+   "hq/_workclaims/pipeline.lock"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "coverage.py atomic write_outputs + pipeline.py regenerates GRADUATED_COVERAGE.md each generation; coverage selftest 26/26, pipeline 63/63 (A-86)",
+  "enqueued_at": 1797544573.0620708
+ },
+ {
+  "job_id": "DELFONT-1656",
+  "author": "ravi",
+  "files": [
+   "core/jobs/demand_stat.py"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-456 bad-font census: 0 true bad-font open inputs; demand_stat counted absent own-output PDFs (ASSEMBLE REG6/RAISE10) as bad-font - exclude outputs, absent!=bad-font, honest-fail exempt, planted selftests",
+  "enqueued_at": 1797544576.9561784
+ },
+ {
+  "job_id": "SWEEP-1657",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-10/consolidation-raise10-ravi-r8.json",
+   "hq/inbox_ravi/r-1998.md",
+   "hq/team_ravi/context-20261217-1654__context__1654.md",
+   "hq/team_ravi/forward-20261217-1655__forward__1655.md"
+  ],
+  "deletes": [],
+  "lines_added": 129,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

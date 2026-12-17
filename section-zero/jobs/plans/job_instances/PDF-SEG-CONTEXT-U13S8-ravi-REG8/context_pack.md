@@ -1,0 +1,15 @@
+unit: unit-13
+segment: S8
+segment_index: 8
+carry_in: unit-13/S7 the whole sphere dense with points after five thousand years of writing and twelve thousand dimensions leaving room for all of it
+standards: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44
+- Purpose: land the unit's closing claim that repeated guessing set every knob and everything the model knows came from what people wrote, handing unit-14 the bank sentences resolving into their families cite: section-zero/jobs/plans/context/units/unit-13/TRANSCRIPT_LOCKED.md @e84b57d5f25c6416aae23a7c488778da9e4bae1a
+- S8 is the last of eight segments in unit-13 and holds one beat, B104.6, in one panel, P17, with no consolidation and no next segment cite: section-zero/jobs/plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json @e84b57d5f25c6416aae23a7c488778da9e4bae1a
+- Narration B104.6 verbatim: "So guessing, again and again, set every knob. Everything the model knows, it learned from what people wrote." cite: section-zero/jobs/plans/context/units/unit-13/TRANSCRIPT_LOCKED.md @e84b57d5f25c6416aae23a7c488778da9e4bae1a
+- Visual B104.6: the bank sentences from Unit 12, each bank turning cleanly into its own family, leading into Unit 14 cite: section-zero/jobs/plans/context/units/unit-13/TRANSCRIPT_LOCKED.md @e84b57d5f25c6416aae23a7c488778da9e4bae1a
+- Carry-in state from S7 (B104.4-B104.5): guessing the next word only sounds small, but doing it well means learning how we use every word and what we write about, across five thousand years of writing that twelve thousand dimensions leave room for cite: section-zero/jobs/plans/context/units/unit-13/TRANSCRIPT_LOCKED.md @e84b57d5f25c6416aae23a7c488778da9e4bae1a
+- The closing line must not repeat the S7 space claim; the twelve-thousand-dimensions room line stays in B104.5 because Unit 14 already covers room, so S8 lands only on knobs set by guessing and knowledge learned from writing cite: section-zero/jobs/plans/context/units/unit-13/TRANSCRIPT_LOCKED.md @e84b57d5f25c6416aae23a7c488778da9e4bae1a
+- Never claim 12,000 years of writing; the locked wording is five thousand years of writing and twelve thousand dimensions (T3) cite: section-zero/jobs/plans/context/STANDARDS.draft.json @e84b57d5f25c6416aae23a7c488778da9e4bae1a
+- Narration adds meaning while the picture carries motion, recall phrases echo earlier exact wording, and truth beats symmetry with no repetition (T2) cite: section-zero/jobs/plans/context/STANDARDS.draft.json @e84b57d5f25c6416aae23a7c488778da9e4bae1a
+- The panel is one generated comic/collage image from one stable prompt, never a collage split, with dyslexia-friendly hand lettering in at most two balloons never covering the picture (V5, V40) cite: section-zero/jobs/plans/context/STANDARDS.draft.json @e84b57d5f25c6416aae23a7c488778da9e4bae1a
+- Typed lettering in the assembled PDF uses the approved Unit 1 hand-lettering font embedded and subset, never a default sans (V44) cite: section-zero/jobs/plans/context/STANDARDS.draft.json @e84b57d5f25c6416aae23a7c488778da9e4bae1a

@@ -86,7 +86,23 @@ def parse(text):
     d["aspect"] = asp.group(1).strip().lower() if asp else ""
     pdfs = [field(fm, "pdf_file")] + re.findall(r"^- (?:path: *)?'?(plans/\S+?\.pdf)", fm, re.M) \
         + re.findall(r"^  path: *'?(plans/\S+?\.pdf)", fm, re.M)
-    d["pdfs"] = [x for x in dict.fromkeys(pdfs) if x.endswith(".pdf")]
+    # A-456 (2026-12-17 16:44): pdf_file/deliverable path lines also name the
+    # round's OWN output PDF (ASSEMBLE REG6 pdf_file, RAISE10 raise10 pdf),
+    # which does not exist until the round runs. Counting it as a bad-font
+    # input flagged 16 clean V44 ready rounds. Exclude outputs exactly as
+    # mint_critique C6 does (target_files + may_create_paths).
+    outs = set()
+    for key in ("target_files", "may_create_paths"):
+        m = re.search(r"^%s:\n((?:- .*\n?)+)" % key, fm, re.M)
+        if m:
+            outs.update(re.findall(r"^- '?(plans/\S+?)'?\s*$", m.group(1), re.M))
+        else:
+            v = field(fm, key)
+            if v.startswith("["):
+                outs.update(re.findall(r"plans/\S+?\.pdf", v))
+    d["pdfs"] = [x for x in dict.fromkeys(pdfs) if x.endswith(".pdf") and x not in outs]
+    d["expected_verdict"] = field(fm, "expected_verdict").upper()
+    d["expected_verdict_reason"] = field(fm, "expected_verdict_reason")
     mint = re.search(r"^- (\S+) \S+->PENDING|^- (\S+) \S+->HELD|^- (\S+) PLANNED->", fm, re.M)
     d["minted_at"] = next((g for g in mint.groups() if g), "") if mint else ""
     return d
@@ -161,11 +177,20 @@ def count(insts, since, fonts_of=None):
             # GATE4-1415 audit subcount only: picker offers a bad-font round
             # (mint gate should have refused it), so ready stays pickable-
             # exact and bad_font names the subset to remint.
-            for pp in d.get("pdfs") or []:
-                fl = fonts_of(pp)
-                if fl is None or font_violations(fl):
-                    s["bad_font"] = s.get("bad_font", 0) + 1
-                    break
+            # A-456: only a PRESENT pinned input PDF embedding a non-V44 font
+            # counts. fonts_of None = absent/unreadable (C1/mint-gate
+            # fail-closed owns it), never a font verdict; a declared
+            # honest-fail LEGIBILITY round (D31) is exempt, as in
+            # mint_input_gate (c) / mint_critique C6.
+            honest = (d["type_id"] == "PDF-LEGIBILITY"
+                      and d.get("expected_verdict") == "FAIL"
+                      and d.get("expected_verdict_reason"))
+            if not honest:
+                for pp in d.get("pdfs") or []:
+                    fl = fonts_of(pp)
+                    if fl is not None and font_violations(fl):
+                        s["bad_font"] = s.get("bad_font", 0) + 1
+                        break
         if stage == "claimable" and not ap:
             # DEMANDREADY: CLAIMABLE in the file is not pickable without a genuine
             # other-side pass -- lane_wake.pickable_state refuses it (critique gate).
@@ -270,8 +295,8 @@ def selftest():
     ok = sides["ravi"] == exp[0] and sides["noema"] == exp[1] and pairs == 1 and one == 2
     print("selftest base", "PASS" if ok else "FAIL", sides, pairs, one)
     # GATE4-1415 plants, both ways
-    def mk2(iid, side, lc, passes, extra=""):
-        return mk(iid, side, lc, passes).replace("run_kind: test\n", "run_kind: test\nminted_by: %s\n%s" % (side, extra))
+    def mk2(iid, side, lc, passes, extra="", t="PDF-LEGIBILITY"):
+        return mk(iid, side, lc, passes, t=t).replace("run_kind: test\n", "run_kind: test\nminted_by: %s\n%s" % (side, extra))
     g = [parse(mk2("PDF-FRESH-CHECK-U12-noema-R53", "noema", "CLAIMABLE",
                    [(1, "noema", "clean", "mintapprove-next1350", 10), (2, "ravi", "clean", "mintapprove-next1350-p2", 10)])),   # same stream -p2
          parse(mk2("PDF-FRESH-CHECK-U12-noema-R54", "noema", "CLAIMABLE",
@@ -292,11 +317,27 @@ def selftest():
     gp = [(1, "ravi", "clean", "mintx", 10), (2, "noema", "clean", "Noema-Q", 40)]  # genuine approval: font is the only variable
     bf = [parse(mk2("PDF-LEGIBILITY-U12-ravi-R27", "ravi", "CLAIMABLE", gp, "pdf_file: plans/job_instances/PDF-ASSEMBLE-U12-noema-R1/unit-12.pdf\n")),
           parse(mk2("PDF-LEGIBILITY-U12-ravi-R28", "ravi", "CLAIMABLE", gp, "pdf_file: plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf\n")),
-          parse(mk2("PDF-LEGIBILITY-U12-ravi-R29", "ravi", "CLAIMABLE", gp, "pdf_file: plans/job_instances/GONE/unit-12.pdf\n"))]
+          parse(mk2("PDF-LEGIBILITY-U12-ravi-R29", "ravi", "CLAIMABLE", gp, "pdf_file: plans/job_instances/GONE/unit-12.pdf\n")),
+          # A-456 plants: ASSEMBLE pdf_file is its OWN output (absent until run);
+          # RAISE10 deliverable path is its output; honest-fail LEGIBILITY exempt.
+          parse(mk2("PDF-ASSEMBLE-U8-ravi-REG6", "ravi", "CLAIMABLE", gp,
+                    "pdf_file: plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf\n"
+                    "target_files:\n- plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf\n", t="PDF-ASSEMBLE")),
+          parse(mk2("PDF-RAISE10-U10-ravi-R8", "ravi", "CLAIMABLE", gp,
+                    "deliverables:\n- kind: pdf\n  path: plans/context/units/unit-10/unit-10-raise10-ravi-r8.pdf\n"
+                    "may_create_paths:\n- plans/context/units/unit-10/unit-10-raise10-ravi-r8.pdf\n", t="PDF-RAISE10")),
+          parse(mk2("PDF-LEGIBILITY-U12-ravi-R30", "ravi", "CLAIMABLE", gp,
+                    "pdf_file: plans/job_instances/PDF-ASSEMBLE-U12-noema-R1/unit-12.pdf\n"
+                    "expected_verdict: FAIL\nexpected_verdict_reason: D31 typed-sans measurement\n"))]
     fo = {"plans/job_instances/PDF-ASSEMBLE-U12-noema-R1/unit-12.pdf": ["Helvetica", "Helvetica-Bold"],
-          "plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf": ["PatrickHand-Regular"]}
+          "plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf": ["PatrickHand-Regular"],
+          # outputs stubbed Helvetica: only output-exclusion keeps them uncounted
+          "plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf": ["Helvetica"],
+          "plans/context/units/unit-10/unit-10-raise10-ravi-r8.pdf": ["Helvetica"]}
     sb, _, _ = count(bf, DEFAULT_SINCE, fonts_of=fo.get)
-    ok4 = sb["ravi"].get("claimable") == 3 and sb["ravi"].get("bad_font") == 2  # W4: bad-font is a ready subset, picker offers it
+    # W4: bad-font is a ready subset, picker offers it. A-456: only R27 (present
+    # Helvetica input) counts; absent GONE, own outputs, honest-fail do not.
+    ok4 = sb["ravi"].get("claimable") == 6 and sb["ravi"].get("bad_font") == 1
     print("selftest G4 bad-font not ready", "PASS" if ok4 else "FAIL", sb["ravi"])
     # DEMANDREADY plants, both ways: self-pass CLAIMABLE is NOT ready (picker refuses it),
     # genuine-pass CLAIMABLE IS ready; same-side/no pass CLAIMABLE is not ready either.

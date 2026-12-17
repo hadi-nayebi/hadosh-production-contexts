@@ -1315,7 +1315,15 @@ def main(argv):
         icode, imsg = isolation_consumer(); print(imsg)
         return dcode or wcode or rcode or vcode or mcode or scode or icode
     write_atomic(dest, text)
-    print(f"wrote {dest} ({len(text.splitlines())} lines)"); return 0
+    print(f"wrote {dest} ({len(text.splitlines())} lines)")
+    # A-86: GRADUATED_COVERAGE.md sat 4h+ stale beside a fresh PIPELINE.md; regenerate it from the same run
+    try:
+        from datetime import datetime as _dt, timezone as _tz
+        _coverage_mod.write_outputs(_coverage_mod.compute(_coverage_mod.load()), _dt.now(_tz.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        print("wrote plan/GRADUATED_COVERAGE.md + plan/coverage.json")
+    except Exception as _e:
+        print(f"GRADUATED_COVERAGE.md not regenerated ({_e}); file is stale, coverage.py --write owed")
+    return 0
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

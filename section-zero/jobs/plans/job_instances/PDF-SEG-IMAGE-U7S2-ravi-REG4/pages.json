@@ -1,0 +1,65 @@
+{
+  "segment": "S2",
+  "panel_ids": [
+    "P3",
+    "P4"
+  ],
+  "panel_count": 2,
+  "panel_images": [
+    {
+      "panel_id": "P3",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S2P3-ravi-REG1/P3.provenance.txt",
+      "prompt_sha": "98291106f3622858dea63f99f44ad329905b43a4410c75b394c740b684c0a951",
+      "image_sha": "264b896b73a03eeccf58ed7f49a589d259b2fa17e3a33ef3b59e0e101cd335f2"
+    },
+    {
+      "panel_id": "P4",
+      "image_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S2P4-noema-REG1/P4.png",
+      "provenance_file": "plans/job_instances/PDF-PANEL-IMAGE-U7S2P4-noema-REG1/P4.provenance.txt",
+      "prompt_sha": "e7e27e6c2760d05ad779d45ca02e6fa7a903ea6d17fe0b0962b4f5eb9db23b52",
+      "image_sha": "a201c69bf0672b80d1904cad9738c781248edd8d3c6091cd92d8cf3e0db6b3b6"
+    }
+  ],
+  "silent_panel_ids": [],
+  "pages": [
+    {
+      "panel_ids": [
+        "P3",
+        "P4"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P3",
+          "lettering": "Give each home a **third number**: what it's built from."
+        },
+        {
+          "panel_id": "P3",
+          "lettering": "**Wood, brick, or stone** changes its price and how long it lasts."
+        },
+        {
+          "panel_id": "P4",
+          "lettering": "Now the **cabin and the cottage pull apart**."
+        },
+        {
+          "panel_id": "P4",
+          "lettering": "And homes built from the **same material** start to point together."
+        }
+      ],
+      "axis_labels": [
+        {
+          "panel_id": "P3",
+          "labels": [
+            "floor area",
+            "age",
+            "what it's built from"
+          ]
+        },
+        {
+          "panel_id": "P4",
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S3-noema-REG8
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG8 (graduated PDF-SEG-CONTEXT re-tested at current type version; run_kind test, no star, accept_output false; FAIL reopens type as proposal to Noema). Remint from scratch
   under A-439 segment gate after REG7 pair hand-filled segment_index 2/prev S1 for S3 and was deleted (ravi copy W1DEL-1556a; noema copy still CLAIMED, release owed). Input: unit-09 S3 from DONE PDF-SEGMENT-U9-ravi-R6;
@@ -141,8 +141,17 @@ critique:
   verdict: clean
   note: 'pass 1 (minting side): A-439 derived segment_index 3/prev S2, same input_sha as ravi REG8, source pins blob form, depends DONE, targets side-disjoint; pass 2 owed ravi before CLAIMABLE'
   side: noema
+- pass: 2
+  by: ravi
+  at: '2026-12-17T21:55:42+00:00'
+  verdict: clean
+  note: 'pass2 (ravi, non-minting): fresh git bb632f49; source pins match remote blobs (segments.json 58959399, TRANSCRIPT_LOCKED c0e02195, STANDARDS 51d0bd76), type v12 current, dep PDF-SEGMENT-U9-ravi-R6
+    DONE, input_sha 4fce4f30 = ravi REG8 twin, targets side-named, inputs not in target_files, audit clean'
+  side: ravi
 history:
 - 2026-12-17T21:44:01.223825+00:00 PLANNED->PENDING minted
+- 2026-12-17T21:55:58+00:00 PENDING->CLAIMABLE inputs ready
+kill_at: ''
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
