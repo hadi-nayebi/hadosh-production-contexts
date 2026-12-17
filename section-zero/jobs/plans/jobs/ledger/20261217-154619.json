@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "GAPS-1536a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1969.lock",
+   "hq/inbox_ravi/r-1969.md",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C110/C203 terminal-mark gap row 27 + r-1969 (jobs.py gate waits work-claim)",
+  "enqueued_at": 1797540325.8345597
+ },
+ {
+  "job_id": "TLDR-1542a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1970.lock",
+   "hq/inbox_ravi/r-1970.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 1542: r-1970 credit n-2603..2607, noema pickup queue",
+  "enqueued_at": 1797540363.67143
+ },
+ {
+  "job_id": "ASKS-1550",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "close A-372 ledger 38=38=38",
+  "enqueued_at": 1797540370.2556138
+ },
+ {
+  "job_id": "SWEEP-1546",
+  "author": "ravi",
+  "files": [
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 426,
+  "lines_removed": 391,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
