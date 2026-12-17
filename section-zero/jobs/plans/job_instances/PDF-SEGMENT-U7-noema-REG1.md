@@ -97,7 +97,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U7-noema-REG1
 type_version: 16
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round (Hadi 2026-12-16 23:38-23:42, graduated type re-tested): run_kind test, earns no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL
   reopens the type (proposal to Noema, not settled). PDF-SEGMENT v16 segment unit-07 locked transcript. Owed work: unit-07 production segmentation PDF-SEGMENT-U7-ravi-PROD and its -R/-R-R retries are all
@@ -132,8 +132,8 @@ claimed_at: '2026-12-17T06:19:12+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T06:20:44+00:00'
+own_minutes: 1.5
 attempts: 0
 side: noema
 run_kind: test
@@ -151,10 +151,13 @@ history:
 - 2026-12-17T04:51:53+00:00 PLANNED->PENDING minted
 - 2026-12-17T04:54:16+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T06:19:12+00:00 CLAIMABLE->CLAIMED by Forward-0115
+- 2026-12-17T06:20:44+00:00 CLAIMED->RUNNING
+- 2026-12-17T06:20:44+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U7-noema-REG1/segments.json
 kill_at: '2026-12-17T06:39:12+00:00'
 skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
 skill_sha: cb0499f58e8d86e1030337f4cad177b80a5e2ec4d7d60a2cf2ece1618efc55bd
 claimed_head: d19d69137d42296e18426ff5fbd49bbcad8c9d4f
+seal_output: plans/job_instances/PDF-SEGMENT-U7-noema-REG1/segments.json
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments

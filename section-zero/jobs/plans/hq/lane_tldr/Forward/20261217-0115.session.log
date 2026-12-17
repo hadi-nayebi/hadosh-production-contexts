@@ -1,0 +1,14 @@
+session_id: fwd0115-0aa4b52c715d415cb5b2699cb122a647
+RUN read custom skill multi_agent_video_studio + previous forward-20261217-0109 WAKEUP/session/sync.py exit 0
+DECIDE copy 0109 repo hardlink base into forward-20261217-0115, break hardlinks on plans text files (15806) so picker flips cannot mutate 0109 tree exit 0
+RUN python3 forward-20261217-0115/sync.py exit 0: head d19d69137d42296e18426ff5fbd49bbcad8c9d4f, fetch 42 under fetch_gate <50 exit 0, deferred 0, unclosed_remote ancient xreview x3 + 20261217-0109 (2339 and 0100 resp now landed)
+RUN sync-set + stale check exit 0: sync_missing [], TRANSCRIPT_LOCKED.md x12, stale side:noema instances [], OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v14 / lanes.noema.yaml Forward builder max_claimed 1 at head
+RUN SZ_HEAD_SHA=d19d69137d42296e18426ff5fbd49bbcad8c9d4f python3 plans/core/jobs/lane_wake.py --lane Forward --worker Forward-0115 --side noema --claim exit 0: claimed PDF-SEGMENT-U7-noema-REG1 claimed_at 2026-12-17T06:19:12+00:00 kill_at 2026-12-17T06:39:12+00:00; picker refused PDF-LEGIBILITY-U10-noema-R8 (Forward-0100 ledger 14m), OPS-LANE-WAKEUP-noema-R1/R2 (Execute claims), PDF-SEGMENT-U6-noema-REG2 (Execute-0118 0m); WARN fresh-git claim check instance not on FETCH_HEAD (local mirror, instance present in remote tree); REVIEW-DEADLINE apply failed (review_deadline.apply_due missing)
+RUN claim-commit via gh_batch.py muse/sz-jobs force=False exit 0: commit 71b12985aef5dbe27cc1afce94dd5532c34e32d1, readback at remote head identical 22149 bytes exit 0, before any generation work
+RUN source sha verify exit 0: compartment unit-07.json and TRANSCRIPT_LOCKED.md hash to minted shas, unit id unit-07; STANDARDS.draft.json pin adc2efa65dbe670ad9ad9750bf4a9a50335ef394 stale vs head 443b3db78fb022e352cd6f03c0f6f6b2c4d87cc2, diff vs pinned blob = one added visual item V44 lettering only, picker injected current whole groups
+DECIDE blind cut before reading R4 segmentations: read unit-07 transcript straight through, history files named in TLDR; cut 4 segments / 12 panels, beats flat transcript order B066..B079 (13 beats, non-numeric table order preserved)
+RUN deliverable check 1 pdf_segment_check.py exit 0 PASS; check 2 transcript_sha hash+jq exit 0; check 3 asset_checks note + record-eq exit 0
+RUN post-cut comparison exit 0: S1/S2 boundaries identical to PDF-SEGMENT-U7-noema-R4, S3/S4 split its S3 at B081 (regroup); PDF-SEGMENT-U7-ravi-R4 boundaries differ (S1 B066-B067, S2 B068-B068.1, S3 ..B072, S4 B078..)
+RUN jobs.py seal PDF-SEGMENT-U7-noema-REG1 --output segments.json exit 0: lifecycle SUBMITTED, done_at 2026-12-17T06:20:44+00:00, Own-Minutes 1.5
+DECIDE write STANDARD TLDR + this log, land instance+segments+submit note+TLDR+log in one gh_batch commit, read back byte-identical
+SKIP team/HQ/inbox/dashboard post, voice note, resp writing, minting — worker layer only, agent actions listed

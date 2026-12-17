@@ -1,0 +1,133 @@
+{
+  "transcript_sha": "b7665d70ee2bad3d31558c253ffbe3f121569a40",
+  "unit": "unit-07",
+  "segments": [
+    {
+      "id": "S1",
+      "beats": [
+        "B066",
+        "B067",
+        "B068",
+        "B068.1"
+      ],
+      "panels": [
+        {
+          "id": "P1",
+          "beats": [
+            "B066"
+          ]
+        },
+        {
+          "id": "P2",
+          "beats": [
+            "B067"
+          ]
+        },
+        {
+          "id": "P3",
+          "beats": [
+            "B068"
+          ]
+        },
+        {
+          "id": "P4",
+          "beats": [
+            "B068.1"
+          ]
+        }
+      ],
+      "consolidations": []
+    },
+    {
+      "id": "S2",
+      "beats": [
+        "B071",
+        "B076",
+        "B073",
+        "B075.1"
+      ],
+      "panels": [
+        {
+          "id": "P5",
+          "beats": [
+            "B071"
+          ]
+        },
+        {
+          "id": "P6",
+          "beats": [
+            "B076"
+          ]
+        },
+        {
+          "id": "P7",
+          "beats": [
+            "B073"
+          ]
+        },
+        {
+          "id": "P8",
+          "beats": [
+            "B075.1"
+          ]
+        }
+      ],
+      "consolidations": []
+    },
+    {
+      "id": "S3",
+      "beats": [
+        "B072",
+        "B078"
+      ],
+      "panels": [
+        {
+          "id": "P9",
+          "beats": [
+            "B072",
+            "B078"
+          ]
+        }
+      ],
+      "consolidations": [
+        {
+          "panel": "P9",
+          "beats": [
+            "B072",
+            "B078"
+          ],
+          "why": "both clusters and attribute directions meet at one origin"
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "beats": [
+        "B081",
+        "B082",
+        "B079"
+      ],
+      "panels": [
+        {
+          "id": "P10",
+          "beats": [
+            "B081"
+          ]
+        },
+        {
+          "id": "P11",
+          "beats": [
+            "B082"
+          ]
+        },
+        {
+          "id": "P12",
+          "beats": [
+            "B079"
+          ]
+        }
+      ],
+      "consolidations": []
+    }
+  ]
+}
