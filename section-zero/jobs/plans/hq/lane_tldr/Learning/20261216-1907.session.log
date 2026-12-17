@@ -1,0 +1,11 @@
+session_id: learning-1907-worker-b60254916d9e
+RUN sync.py base learning-1837 head add9aca013ef7726f4693bec60f6c62feaa7f201 wanted 2325 prioritized 85 exit 0
+DECIDE fetch over gate named in findings, prioritized instances/core/ops/Learning, deferred rest named
+RUN sync-set sha verify exit 0 all named present sha-ok, instances 568/568
+RUN lane_wake.py --lane Learning --worker Learning-1907 --side noema --claim exit 3 NONE claimable, WARN duplicate done_at PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 x6
+BLOCKED no CLAIMABLE side:noema condenser, condenser instances 0 ever, eleventh empty wake
+SKIP review-instead list (reviewer work, Learning=condenser)
+RUN bounded audit census exit 0 (first census script exit 1 on type-version regex, rerun exit 0) lifecycle/claimable/condenser/dup/pairing/LESSONS
+DECIDE duplicate-key class reopened, batch_gate.py:640 gate exists so bypass path is owner
+DECIDE no mint by lane, stars before backlog
+RUN OPS-LANE-TLDR v11 deliverable1 check on 20261216-1907.md (result in commit step)
