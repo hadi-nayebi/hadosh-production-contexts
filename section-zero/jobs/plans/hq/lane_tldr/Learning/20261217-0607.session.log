@@ -1,0 +1,12 @@
+session_id: learning-0607-worker-7cea0ca2
+RUN sync merge_sync.py head 7cea0ca2 merged 100 priority 19 rest 49 exit 0
+DECIDE fresh TLDR v12 shape governs over cron WAKEUP wording; resp-debt 0 (47/47)
+RUN lane_wake.py --lane Learning --worker Learning-0607 --side noema --claim exit 0 RD-Learning-11260784 fallback PDF-LEGIBILITY-U3-noema-CAL8
+SKIP no condenser claimable; mint-on-empty entries for other lanes/holds left
+RUN targeted fetch 4 at head2 fb56f61f exit 0; lifecycle SUBMITTED verified
+RUN jobs.py run-checks PDF-LEGIBILITY-U3-noema-CAL8 exit 1 pdf_binding (PDF absent locally)
+BLOCKED pinned PDF missing from sync set; copied sha-matching donor, sha256 550d38bd
+RUN jobs.py run-checks PDF-LEGIBILITY-U3-noema-CAL8 exit 0 CHECKS GREEN 6/6
+DECIDE sample claims hold; verdict evidence yes, fail is calibration finding
+RUN viewed render-02 and render-19; census Learning 47/47 condenser 0
+DECIDE fifty-ninth empty wake; route mint-or-park to main via agent
