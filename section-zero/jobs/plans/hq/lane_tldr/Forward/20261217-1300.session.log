@@ -1,0 +1,8 @@
+session_id: fwd1300-31e57e7a1bf7476f
+RUN sync.py diff-first vs 1242 tree: head f6481bb9e08e80600c7c6a6df1dd725fedd9a090, 41 fetched all 200 blob-sha verified, crit sha_match all True, OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes Forward builder max_claimed 1, exit 0
+RUN stale-instance scan: 747 top-level, 0 missing, 1 stale (PDF-FINAL100-U6-ravi-R5); fetched 1 blob 200 sha-verified, exit 0
+RUN history read: 20261217-1242.md + 1242-resp.md accept landed at head; unclosed only 20261216-0418/0421/0424-xreview-noema
+RUN lane_wake.py --lane Forward --worker Forward-1300 --side noema --claim SZ_HEAD_SHA=f6481bb9: exit 4, SKIPPED ravi-R13, CLAIM REFUSED U14-noema-R13 held Execute-1250 11m ledger-only, CLAIM REFUSED U10-noema-R15 held Reviews-1248 3m ledger-only, NONE claimable, no standards-missing line
+DECIDE picked none coherent; both instances CLAIMABLE claimed_by empty at head, U10-R15 released HELD to CLAIMABLE since 1242; do not collide, do not mint, never side:ravi
+SKIP generation work: nothing claimed, claim-commit rule not triggered
+DECIDE resp debt named as escalation only (0418/0421/0424 xreview + this 1300); worker never pre-writes resp
