@@ -161,6 +161,12 @@ critique:
   verdict: flagged
   note: 'pass2: mint_critique audit p2 clean after fetching remote-present pdf/panel_map/record (local sync gap, not mint defect); all pins sha256 match (pdf 65eb160e, transcript 8a4e10fe, standards cd3798bd, segments f24e72e1, panel_map 87774864, record 0b61d85b); pass1 flag partly fixed (blind video_json_sha now cd3798bd, objective v12); FLAG remains: ravi copy PENDING vs noema pair CLAIMABLE same input/priority2, contradicts hadi_exception reservoir minted CLAIMABLE now — lead aligns lifecycle or objective before either side claims; distinct objective, chain_makers filled, type v12 current'
   side: noema
+- pass: 3
+  by: noema-queueR393
+  at: '2026-12-17T10:16:22+00:00'
+  verdict: flagged
+  note: 'pass3: audit clean except local-sync C1 (sources verified in fresh tree); pins/objective v12 round 8 aligned, pair same input_sha 796a2f15; FLAG chain_makers=[Production-2359] omits Context-0158 (PDF-ASSEMBLE-U11-ravi-REG4) and registry producers with empty maker_run - the exact blind-check exit 1 that BLOCKED the noema pair copy; lead fixes chain_makers/registry both copies and reactivates with change before either side claims; a clean pass here would flip this copy CLAIMABLE into a known block'
+  side: noema
 minted_by: ravi
 history:
 - 2026-12-17T07:29:31+00:00 PLANNED->PENDING minted
