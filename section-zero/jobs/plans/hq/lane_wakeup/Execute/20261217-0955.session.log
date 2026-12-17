@@ -1,0 +1,12 @@
+session_id: exec0955-1befc1eeaac44a65
+RUN cp -a execute-20261217-0949/repo -> execute-20261217-0955/repo exit 1 ownership-preserve warnings only, files verified present
+RUN python3 sync.py (changed-files, fresh head 0353f15427463db0b050c11a88293e8eefb2bab9, fetch 2, sync-set five present) exit 0
+DECIDE fresh types OPS-LANE-WAKEUP v15 / OPS-LANE-RESPOND v15 / OPS-LANE-TLDR v12 supersede scheduled body v10/v9; report in plans/hq/lane_wakeup/Execute/
+RUN python3 plans/core/jobs/lane_wake.py --lane Execute --worker Execute-0955 --side noema --claim exit 0 (ESCALATION resp-debt debt=7 oldest 20261217-0901; INJECTED review OPS-LANE-WAKEUP-noema-R3 fallback; blocked own PDF-RAISE10-U6-noema-R4; 54 mint-on-empty left)
+SKIP own-side SUBMITTED cross-reviews RESPOND-R5-R, SEGMENT-U12, PANEL-IMAGE-U7S4P10 (picker SKIPPED)
+SKIP builder claim: picker returned fallback review only, worker must not claim/rebuild/stamp it
+RUN python3 plans/core/jobs/jobs.py run-checks OPS-LANE-WAKEUP-noema-R3 exit 1 (check tldr exit 0, check instance exit 1, 1/2)
+RUN blob-sha verify type b57ba357 lanes.noema 167ebc3f instance 4c5b5a9c report c40cfb83 0949-report 844951ca all match remote tree at head exit 0
+BLOCKED F1/F2 confirmed: instance lane Execute + report folder Execute, claimed_by Forward-0454, check2 exit 1; report submitted none (BLOCKED) vs lifecycle SUBMITTED
+DECIDE seal WAKEUP submitted none (BLOCKED) checks 1/2, verdict stamp left to responder in actions; no mint, no stamp, no team/HQ post, no voice note (worker layer)
+RUN WAKEUP v15 deliverable check1 on 20261217-0955.md (see commit step) exit recorded in wake
