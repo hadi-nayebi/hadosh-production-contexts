@@ -1,0 +1,12 @@
+session_id: exec2255-bd32e22594d6
+RUN sync.py changed-files fetch 351 exit 0 head 7b69079e6e911be4bf6d7abbccaf12ec58f1bade
+RUN grep versions OPS-LANE-TLDR v12 OPS-LANE-RESPOND v14 OPS-LANE-WAKEUP v13 exit 0; sync-set five files present; team_post PLANS relative
+DECIDE follow fresh WAKEUP v13 shape + lane_wakeup/Execute folder (D61 rename), body v10/v9 superseded
+RUN read previous Execute 2219 pair, 2223, 2234 TLDRs; resp debt owed 2223/2228/2231/2234
+RUN lane_wake.py --lane Execute --worker Execute-2255 --side noema --claim exit 4 CLAIM REFUSED ASSET-ADOPT-U9T-noema-R9 Reviews-2248 ledger, NONE claimable, resp-debt debt=3 oldest 2223
+RUN grep lane_wake exit table exit 0 (4 = candidates skipped, not standards-missing)
+RUN CLAIMABLE census exit 0 sole candidate ASSET-ADOPT-U9T-noema-R9 side noema CLAIMABLE claimed_by empty in git
+RUN fetch Reviews 20261216-2248 report blob exit 0 (claim queued, safety-check failure, not run/sealed)
+DECIDE picked none; claim-limbo is the finding, route to Reviews agent/main in actions
+SKIP hand-claim/mint/stamp of ledger-blocked instance
+RUN write WAKEUP 20261216-2255.md + session log, v13 deliverable-1 check, batch commit, read back at remote head
