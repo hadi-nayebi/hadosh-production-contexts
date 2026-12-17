@@ -347,7 +347,10 @@ def audit(iid, fm, cache, tv):
         dfm = _fm_of(d, cache)
         if dfm is None:
             f.append(("C2", f"depends_on missing instance {d}", "remint on real producer"))
-        elif dfm.get("lifecycle") in ("INVALIDATED", "KILLED", "REJECTED"):
+        elif dfm.get("lifecycle") in ("INVALIDATED", "KILLED", "REJECTED", "CANCELLED"):
+            # CANCELLED added queueR400: a cancelled producer's input can never
+            # arrive either, but C2's dead list omitted it, so a round depending
+            # on a cancelled instance audited clean of C2 [c2-cancelled-blind]
             f.append(("C2", f"depends_on {d} is {dfm.get('lifecycle')} (input can never arrive)", "remint on live producer"))
     # C3 same input both sides
     pid = pair_id(iid)
@@ -689,6 +692,16 @@ def selftest():
     a = audit("OPS-LANE-RESPOND-ravi-R2-R", dict(_o, type_id="OPS-LANE-RESPOND", type_version=15,
               objective="Test round R2 OPS-LANE-RESPOND v14 " + "x" * 50), {}, {"OPS-LANE-RESPOND": 15})
     chk("C12 remint -R suffix match clean", not any(c == "C12" for c, *_ in a))
+    # C2 plants: cancelled producer is dead input too (queueR400)
+    _d = {"type_id": "PDF-ASSEMBLE", "lifecycle": "PENDING", "run_kind": "test",
+          "caption_font": V44_FONT, "type_version": 14, "objective": "x" * 50,
+          "depends_on_instances": ["PDF-SEG-DRAFT-U6-ravi-REG5"]}
+    a = audit("PDF-ASSEMBLE-U6-ravi-REG5", _d,
+              {"PDF-SEG-DRAFT-U6-ravi-REG5": {"lifecycle": "CANCELLED"}}, {"PDF-ASSEMBLE": 14})
+    chk("C2 cancelled producer flagged", any(c == "C2" for c, *_ in a))
+    a = audit("PDF-ASSEMBLE-U6-ravi-REG5", _d,
+              {"PDF-SEG-DRAFT-U6-ravi-REG5": {"lifecycle": "DONE"}}, {"PDF-ASSEMBLE": 14})
+    chk("C2 done producer clean", not any(c == "C2" for c, *_ in a))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
