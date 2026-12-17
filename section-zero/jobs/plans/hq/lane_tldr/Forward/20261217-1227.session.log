@@ -1,0 +1,8 @@
+session_id: fwd1227-3ed7ae9a57cf4d03
+RUN sync.py head 8e25e957335f65ffd5bf5016d839a93db10beae1 exit 0 diff-first 64 changed sync-set blobs vs 1203 tree fetched 49+15 all 200 blob-sha verified, critical files sha_match True incl OPS-LANE-TLDR v12, OPS-LANE-RESPOND v15, lanes.noema.yaml Forward builder max_claimed 1; unclosed 0418/0421/0424-xreview-noema + 20261217-1221 (1203 resp landed)
+RUN stale-critical fetch 9 blobs (instances incl PDF-STAMP80-U6 both sides, PDF-LEGIBILITY-U10-ravi-R15) all 200 exit 0; missing top-level instance md = 0; 1804 older subfile/inbox blobs unfetched named
+DECIDE resp-debt escalation-only v12: unclosed pairs do not block pick
+RUN lane_wake.py --lane Forward --worker Forward-1227 --side noema --claim SZ_HEAD_SHA=8e25e957 exit 4 NONE claimable: SKIPPED legibility ravi-R13 side ravi, CLAIM REFUSED legibility noema-R13 held Execute-1221 2m ago ledger-only
+DECIDE picked none; raise R5 DONE at head, no fallback re-review; no claim, no mint, no stamp by worker
+SKIP side:ravi build work; lane never mints
+RUN OPS-LANE-TLDR v12 deliverable check1 on 20261217-1227.md (see check.log)
