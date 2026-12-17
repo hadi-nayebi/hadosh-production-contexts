@@ -1,0 +1,11 @@
+session_id: exec0519-b77ce25f925148d9
+RUN sync2.py changed-files fetch 13 exit 0 head 7279346c01a5ae001ca2824293be11eec43accc2 sync-set 5/5 present
+DECIDE fresh types WAKEUP v15 RESPOND v15 TLDR v12 over scheduled v10/v9; report lane_wakeup/Execute; resp-debt debt=1 oldest 0504 escalation-only, pick allowed
+RUN lane_wake.py --lane Execute --worker Execute-0519 --side noema --claim exit 0 deadline fallback review PDF-ASSEMBLE-U14-ravi-REG5, no claim
+SKIP Forward-bound OPS-LANE-WAKEUP-noema-R4; own-side SUBMITTED PDF-LEGIBILITY-U3-noema-CAL8 + OPS-LANE-WAKEUP-noema-R3
+RUN fetch deliverables+segments+partner record/panel_map+submit note from tree blobs exit 0; partner panel_map byte-identical, pdf_sha identical
+RUN jobs.py run-checks PDF-ASSEMBLE-U14-ravi-REG5 8/8 CHECKS GREEN exit 0; scene-lines PASS exit 0; font_pin_check --glyphs --overlay-ok exit 0
+RUN pdffonts sole PatrickHand-Regular emb/sub/uni yes; pdfinfo 4 pages A4; sha256 matches record; panel_map 10 keys P1-P10; pdftoppm pages 1-2 score/scene lines + P1-P4 captions present
+DECIDE 5/5 sampled claims true, verdict evidence yes for responder; worker stamps nothing
+RUN WAKEUP v15 deliverable checks: tldr exit 0, instance exit 1 by construction on fallback review claimed_by Production-0441 (finding named)
+RUN write wakeup 20261217-0519.md + session log; push one commit; readback byte-identical
