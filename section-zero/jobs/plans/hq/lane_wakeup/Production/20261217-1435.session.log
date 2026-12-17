@@ -1,0 +1,37 @@
+session_id: prod-worker-20261217-1435-a1b2c3
+14:34:56 step 1 RUN date and ls OPS-LANE-WAKEUP/lane_wake/asks
+14:34:56 step 1 EXIT 0 stamp 20261217-1434 then 1435, files present
+14:35:00 step 2 RUN read plans/job_types/ops/OPS-LANE-WAKEUP.md v15 and git fetch --depth 1500 origin muse/sz-jobs in repo
+14:35:10 step 2 EXIT 0 fetch ok FETCH_HEAD 3b5690b68, type v15 read
+14:35:20 step 3 RUN read plans/AGENTS.md and plans/job_types/AGENTS.md
+14:35:25 step 3 EXIT 0 house rules read
+14:35:40 step 4 RUN ls lane_wakeup/Production and cat 20261217-1423.md + 1423-resp.md
+14:35:45 step 4 EXIT 0 previous paired, picked none picker crash A-414, resp exit none
+14:36:00 step 5 DECIDE claim Production-1435 production run-kind per body; resp-debt none for 1423 (resp exists, exit fault is A-298 class)
+14:36:50 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1435 --side ravi --run-kind production --claim
+14:43:18 step 6 EXIT 0 lane_wake claim output in scratch/prod-1435-claim.txt
+14:43:19 step 7 RUN read instructions file Production-1435-PDF-LEGIBILITY-U14-ravi-R19.md in full
+14:43:30 step 7 EXIT 0 PDF-LEGIBILITY v16, 10 panels, 4 pages, min 9, history 5 lines/6 files
+14:44:00 step 8 RUN history files heads + pdffonts/pdfinfo/sha256/record + pages.json x4 + source pin hash-object x7
+14:44:30 step 8 EXIT 0 history read; sole font PatrickHand-Regular; 4 pages 595.44pt; sha bf53f85a matches; 7/7 pins match; silent_panel_ids empty all segments
+14:45:30 step 9 RUN pdftoppm -png -scale-to-x 400 unit-14.pdf render prefix; ls
+14:45:40 step 9 EXIT 0 render-1..4.png written; pre-existing checklist.json reader Production-1352 found
+14:46:30 step 10 RUN cat existing checklist/submit, grep 1352 wake, Tf operator sizes, read render-2.png
+14:46:50 step 10 EXIT 0 duplicate: 1352 already ran/sealed queued, resp IN_REVIEW; Tf sizes 12pt captions; render-2 lettering legible PatrickHand captions under panels
+14:47:20 step 11 RUN cat 1352 TLDR/resp; fresh git show instance lifecycle
+14:47:29 step 11 EXIT 0 fresh git CLAIMABLE claimed_by empty head 16a8a08e5; 1352 claim/seal never landed
+14:48:00 step 12 DECIDE re-run honestly as Production-1435 (independent measurement), seal so state lands; duplicate re-claim is finding repeat A-197/A-293, agent reconciles 1352 resp
+14:48:10 step 13 RUN update checklist reader_run Production-1435 + submit.md
+14:48:15 step 13 EXIT 0 checklist/submit written fail_count 0 verdict pass
+14:48:36 step 14 RUN deliverable checks 1-6 from instance front matter
+14:48:39 step 14 EXIT 0 deliverable checks
+14:49:05 step 15 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U14-ravi-R19 --output plans/job_instances/PDF-LEGIBILITY-U14-ravi-R19/checklist.json
+14:49:09 step 15 EXIT 0 seal
+14:49:10 step 16 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+14:49:28 step 16 EXIT 0 seen ok, open 62 lines, lens production
+14:49:40 step 17 RUN asks.py add WORKER production C188 duplicate re-claim R19
+14:50:06 step 17 EXIT 0 A-422 added
+14:50:20 step 18 RUN write TLDR 20261217-1435.md with open asks + lens + A-422
+14:50:30 step 18 EXIT 0 TLDR written
+14:51:36 step 19 RUN jobcommit TLDR-P1435 instance checklist renders submit TLDR log asks
+14:51:40 step 19 EXIT 0 jobcommit TLDR-P1435

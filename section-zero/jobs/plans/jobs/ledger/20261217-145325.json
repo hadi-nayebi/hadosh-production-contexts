@@ -1,0 +1,262 @@
+[
+ {
+  "job_id": "ENG-critique-19493598",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U7S1-pool-PROD.md",
+   "job_instances/PDF-SEG-CONTEXT-U9S1-pool-PROD.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-FRESH-CHECK-U12-noema-R24, PDF-LEGIBILITY-U12-noema-R40, PDF-LEGIBILITY-U12-noema-R45, PDF-PANEL-IMAGE-U7S4P12-pool-PROD, PDF-PANEL-IMAGE-U7S4P9-pool-PROD, PDF-PANEL-IMAGE-U8S1P1-pool-PROD +6 more",
+  "enqueued_at": 1797536978.950389
+ },
+ {
+  "job_id": "ENG-critique-19511572",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U13-noema-R56.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-LEGIBILITY-U13-noema-R56",
+  "enqueued_at": 1797537079.542617
+ },
+ {
+  "job_id": "ENG-critique-19512566",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U13-noema-R61.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-LEGIBILITY-U13-noema-R61",
+  "enqueued_at": 1797537088.092093
+ },
+ {
+  "job_id": "ENG-critique-19513169",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U13-noema-R66.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-LEGIBILITY-U13-noema-R66",
+  "enqueued_at": 1797537095.6747568
+ },
+ {
+  "job_id": "TLDR-P1435",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1435.md",
+   "hq/lane_wakeup/Production/20261217-1435.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 116,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1435 PDF-LEGIBILITY-U14-ravi-R19 duplicate re-claim sealed",
+  "enqueued_at": 1797537100.843648
+ },
+ {
+  "job_id": "ENG-state-19514166",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U14-noema-R52.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-LEGIBILITY-U14-noema-R52",
+  "enqueued_at": 1797537103.5816755
+ },
+ {
+  "job_id": "ENG-state-19514740",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U14-noema-R57.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-LEGIBILITY-U14-noema-R57",
+  "enqueued_at": 1797537108.8928113
+ },
+ {
+  "job_id": "ENG-state-19515365",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R53.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-FRESH-CHECK-U12-ravi-R53",
+  "enqueued_at": 1797537116.270568
+ },
+ {
+  "job_id": "ENG-state-19515363",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R53.md",
+   "job_instances/PDF-LEGIBILITY-U14-noema-R62.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-FRESH-CHECK-U12-ravi-R53, PDF-LEGIBILITY-U14-noema-R62",
+  "enqueued_at": 1797537116.3824208
+ },
+ {
+  "job_id": "ENG-state-19520297",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R55.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-FRESH-CHECK-U14-noema-R54, PDF-LEGIBILITY-U12-ravi-R55",
+  "enqueued_at": 1797537124.2808511
+ },
+ {
+  "job_id": "ENG-critique-19520298",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R55.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-FRESH-CHECK-U14-noema-R54, PDF-LEGIBILITY-U12-ravi-R55",
+  "enqueued_at": 1797537124.4693072
+ },
+ {
+  "job_id": "ENG-state-19520622",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U14-ravi-R54.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-FRESH-CHECK-U14-ravi-R54",
+  "enqueued_at": 1797537128.249373
+ },
+ {
+  "job_id": "ENG-critique-19520623",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R60.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-LEGIBILITY-U12-ravi-R60",
+  "enqueued_at": 1797537128.8605976
+ },
+ {
+  "job_id": "ENG-critique-19521079",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R65.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-LEGIBILITY-U12-ravi-R65",
+  "enqueued_at": 1797537131.9532206
+ },
+ {
+  "job_id": "ENG-critique-19521774",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R56.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-LEGIBILITY-U13-ravi-R56",
+  "enqueued_at": 1797537139.2486062
+ },
+ {
+  "job_id": "SWEEP-1453",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261217-1450__liaison__1450.md",
+   "hq/team_ravi/liaison-20261217-1451__liaison__1451.md",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

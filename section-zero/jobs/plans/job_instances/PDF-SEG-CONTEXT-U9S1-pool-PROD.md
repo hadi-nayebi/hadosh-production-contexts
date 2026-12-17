@@ -75,7 +75,7 @@ written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U9S1-pool-PROD
 type_version: 12
 lifecycle: HELD
-held_on: 'depends_on_instances not DONE: PDF-SEGMENT-U9-pool-PROD'
+held_on: PDF-SEGMENT-U9-pool-PROD
 objective: 'PDF-SEG-CONTEXT v12 production reservoir unit-09 S1: only CONF context packs; production context pack missing. Depends on PDF-SEGMENT-U9-pool-PROD DONE; segments source is that instance segments.json
   (sha pinned only if already in tree, never faked). Not C173-held.'
 source:
@@ -122,12 +122,14 @@ prev_segment: none
 git_root: .
 standards_ids: T1 T2 T3 T4 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44
 hadi_exception: Hadi 2026-12-17 01:46 mint-all reservoir
-release_when: graduated:PDF-SEG-CONTEXT
+release_when: ''
 input_sha: b04fb6297131a9c51f0c10b2039db1a486def701
-held_since: '2026-12-17T18:03:47+00:00'
-held_count: 1
+held_since: '2026-12-17T19:53:08+00:00'
+held_count: 2
 history:
 - 2026-12-17T18:03:47+00:00 PLANNED->HELD minted
+- '2026-12-17T19:53:08+00:00 HELD->PENDING released: PDF-SEG-CONTEXT graduated (MAIN-1945p)'
+- 2026-12-17T19:53:08+00:00 PENDING->HELD waiting PDF-SEGMENT-U9-pool-PROD
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
