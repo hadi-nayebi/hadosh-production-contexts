@@ -1148,6 +1148,27 @@ def audit(iid, fm, cache, tv):
         if "blocker_owner" in fm and not isinstance(fm.get("blocker_owner"), str):
             f.append(("C44", f"blocker_owner {fm.get('blocker_owner')!r} is not an owner id string (wait identity)",
                       "stamp blocker_owner as the unblocking owner id, both copies"))
+    # C45 minting side names who must not record pass 2 (queueR427):
+    # minting_side() reads minted_by (stamped by jobs.py mint) else
+    # writer, and may_record refuses a pass 2+ from that side -- but
+    # when both are missing or garbage minting_side is "" and both
+    # pass-2 side checks in may_record are skipped, so the minting
+    # side can criticise its own mint twice alone; audit never read
+    # either field, so an open test round with minted_by/writer
+    # missing, garbage, numeric, or a list writer audited with no
+    # such finding on pristine code (selftest 271/271), all shapes
+    # planted [c45-minting-side-blind]. Sampled live
+    # PDF-FRESH-CHECK-U11-noema-R8 carries minted_by noema;
+    # PDF-LEGIBILITY-U6-noema-R10 carries writer Noema (the fallback
+    # shape). Either field naming ravi|noema is honest. Production
+    # exempt like C14/C16-C44. Parallel C42 depends_on
+    # (watchdog0822), C43 claim stamps (watchdog0828) and C44
+    # held/blocker (watchdog0838) landed during this wake's pace
+    # waits -- credited, not duplicated; this unit is C45 on the
+    # fresh parent, never overwrote.
+    if fm.get("run_kind") == "test" and lc in OPEN and not minting_side(fm):
+        f.append(("C45", f"minted_by {fm.get('minted_by')!r} / writer {fm.get('writer')!r} name no minting side (pass 2 non-minting check cannot bind)",
+                  "stamp minted_by ravi|noema at mint, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -2156,6 +2177,45 @@ def selftest():
     chk("C44 production blocked empty held_on clean",
         not _c44({"run_kind": "production", "lifecycle": "BLOCKED",
                   "held_on": "", "blocker_owner": 7}))
+    # C45 plants: minting side named (queueR427)
+    def _c45(mut):
+        _fm = dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, git_schema={},
+                        scope={"video": "section-zero", "unit": "unit-06",
+                               "segment": "", "scene": "", "beat": ""},
+                        attempts=0, held_minutes=0, target_paths=[],
+                        may_create_paths=[], parent_instance="", redo_of="",
+                        deadline="", depends_on_instances=[],
+                        claimed_by="", maker_run="", claimed_at="",
+                        held_since="", done_at="", own_minutes="",
+                        held_on="", minted_by="noema",
+                        **dict(_pick), **dict(_io), **dict(_shelf))
+        for _k, _v in mut.items():
+            if _v is None:
+                _fm.pop(_k, None)
+            else:
+                _fm[_k] = _v
+        return any(c == "C45" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   _fm, {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C45 minted_by noema clean", not _c45({}))
+    chk("C45 writer Ravi fallback clean",
+        not _c45({"minted_by": None, "writer": "Ravi"}))
+    chk("C45 missing minting side flagged", _c45({"minted_by": None}))
+    chk("C45 garbage minted_by flagged", _c45({"minted_by": "someone"}))
+    chk("C45 numeric minted_by flagged", _c45({"minted_by": 7}))
+    chk("C45 list writer flagged",
+        _c45({"minted_by": None, "writer": ["Ravi"]}))
+    chk("C45 production missing minting side clean",
+        not _c45({"run_kind": "production", "minted_by": None}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
