@@ -210,9 +210,9 @@ kids += [
   # use it well in the years of writing and tools; how to live alongside it by today, as the city's rooms brighten. Above, below, above,
   # so neighbours never overlap (measured widths at 70 px: 420, 610, 800 px). Pinned to the river, they ride the camera's slow breath outward.
   # They leave just before the cut to the sky.
-  dict(pin("al1", [XY(2020.0), RIVER_Y, 0.0], "must", "how it works", "@along.how", "@along:end+0.2", "S27: what the series gives the viewer, as it is said, over the river near 2017, where the design began"), **{"out": {"at": "@along:end+0.15", "dur": "quick"}}),
-  dict(pin("al2", [XY(2022.6), RIVER_Y, 0.0], "must", "how to use it well", "@along.how#2", "@along:end+0.2", "S27: the second part, under the river in its middle years (writing, conversation)"), **{"out": {"at": "@along:end+0.15", "dur": "quick"}}),
-  dict(pin("al3", [XY(2025.0), RIVER_Y, 0.0], "must", "how to live alongside it", "@along.how#3", "@along:end+0.2", "S27: the third part, over the river near today, as the city's rooms brighten"), **{"out": {"at": "@along:end+0.15", "dur": "quick"}}),
+  dict(pin("al1", [XY(2020.0), RIVER_Y, 0.0], "must", "how it works", "@along.how", "@along:end+0.2", "S27: what the series gives the viewer, as it is said, over the river near 2017, where the design began"), **{"out": {"at": "@along:end-0.2", "dur": "quick"}, "out_why": "round 12 (r11 review B5: the phrases were cut off by the cut at @along:end+0.3): the half-second fade ends as the cut comes, after the last phrase is said"}),
+  dict(pin("al2", [XY(2022.6), RIVER_Y, 0.0], "must", "how to use it well", "@along.how#2", "@along:end+0.2", "S27: the second part, under the river in its middle years (writing, conversation)"), **{"out": {"at": "@along:end-0.2", "dur": "quick"}, "out_why": "round 12 (r11 review B5: the phrases were cut off by the cut at @along:end+0.3): the half-second fade ends as the cut comes, after the last phrase is said"}),
+  dict(pin("al3", [XY(2025.0), RIVER_Y, 0.0], "must", "how to live alongside it", "@along.how#3", "@along:end+0.2", "S27: the third part, over the river near today, as the city's rooms brighten"), **{"out": {"at": "@along:end-0.2", "dur": "quick"}, "out_why": "round 12 (r11 review B5: the phrases were cut off by the cut at @along:end+0.3): the half-second fade ends as the cut comes, after the last phrase is said"}),
 ]
 for _k in kids:
     if _k.get("id") in ("al1", "al2", "al3"): _k["pinned"][0]["at"] = [0, 150 if _k["id"] == "al2" else -150]

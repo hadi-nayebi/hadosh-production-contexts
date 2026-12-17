@@ -94,7 +94,7 @@ plates += [
    "why": "the room's right wall (faces in)"},
   {"id": "room17_c", "asset": "ceil_2017", "at": r3([X17, RH, PL_Z + ROOM_D/2]), "size": [RW, ROOM_D], "pitch": 90, "gain": 1.0,
    "why": "the room's ceiling (faces down), on the render's top edge"},
-  {"id": "roof17", "asset": "roof_2017", "at": r3([X17, 18.0, PL_Z + ROOM_D/2 - 0.25]), "size": [30.0, ROOM_D + 0.5], "pitch": -90, "gain": 1.0,
+  {"id": "roof17", "asset": "roof_2017", "at": r3([X17, 18.0, PL_Z + ROOM_D/2 - 0.25]), "size": [30.0, ROOM_D + 0.5], "pitch": -90, "gain": 1.0, "opacity": [[0, 1], ["@tee:end+4.45", 1], ["@tee:end+4.46", 0, "hold"]], "opacity_why": "round 12 (r11 review B5: from 800 m in act 4 the roof plate, which takes no haze, read as an unexplained dark dash at the river's west end): it is not drawn after the cut into act 4",
    "why": "the roof between the street face and the building behind it (faces up), so the room cannot be seen from above as the camera comes down"},
   {"id": "side17_w", "asset": "roof_2017", "at": r3([X17 - 15.0, 9.0, PL_Z + ROOM_D/2 - 0.25]), "size": [ROOM_D + 0.5, 18.0], "yaw": -90, "gain": 1.0,
    "why": "closes the gap above the west neighbour (12 m) between the street face and the building"},
@@ -466,8 +466,13 @@ key(pos, "@hope.understand", PG(6.0, -RD, HOPE_DY), "sine"); key(tgt, "@hope.und
 key(pos, "@hope:end", PG(5.6, RD, HOPE_DY), "sine"); key(tgt, "@hope:end", PGT(RD, HOPE_DY), "sine")
 key(pos, "@predict.learn", PG(6.0, -RD, P1_DY), "sine"); key(tgt, "@predict.learn", PGT(-RD, P1_DY), "sine")   # down the page to the next line, back to its left margin
 key(pos, "@predict.word:end", PG(5.6, RD, P1_DY), "sine"); key(tgt, "@predict.word:end", PGT(RD, P1_DY), "sine")
-key(pos, "@team.design", TT, "sine"); key(tgt, "@team.design", PAPER, "sine")              # up to the title as the title page comes back
-key(pos, "@team:end", add(TT, [0, 0, -0.35]), "sine"); key(tgt, "@team:end", PAPER, "sine")
+# round 12 (r11 review B4: Act 3 is one cream page at a time for 36 s and the room is never seen as a place): on 'A team at Google built a
+# new design' the camera steps back to 9 m and a metre right, so the desk, the window over the street and the lamp (top right of the room
+# render) frame the title page: the paper is seen lying in a room where people worked, then the camera returns to the writing line on 'Before'
+TTW = [PX + 1.0, PAPER[1] + 0.35, PL_Z + 9.0]; TTWt = [PX + 1.0, PAPER[1] - 0.35, PL_Z]
+key(pos, "@team.A+0.4", PG(5.6, RD, P1_DY), "sine"); key(tgt, "@team.A+0.4", PGT(RD, P1_DY), "sine")   # held until the title page has replaced the line page (r12 text check: the line page's words shrank under 63 px as they faded)
+key(pos, "@team.design+0.5", TTW, "sine"); key(tgt, "@team.design+0.5", TTWt, "sine")              # up to the title as the title page comes back
+key(pos, "@team:end", add(TTW, [-0.2, 0, -0.3]), "sine"); key(tgt, "@team:end", add(TTWt, [-0.2, 0, 0]), "sine")
 key(pos, "@lookback.Before+0.6", PG(6.0, -RD, P1_DY), "sine"); key(tgt, "@lookback.Before+0.6", PGT(-RD, P1_DY), "sine")
 key(pos, "@lookback.most:end", PG(5.6, RD, P1_DY), "sine"); key(tgt, "@lookback.most:end", PGT(RD, P1_DY), "sine")
 # round 10 (r9 review B1: from 'Try it' to 'post' the camera crept 0.4 m sideways and the frame was near-still for 7 s): one slow

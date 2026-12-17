@@ -558,7 +558,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": "@along:end+0.15",
+    "at": "@along:end-0.2",
     "dur": "quick"
    },
    "pinned": [
@@ -579,7 +579,8 @@
      }
     }
    ],
-   "why": "S27: what the series gives the viewer, as it is said, over the river near 2017, where the design began"
+   "why": "S27: what the series gives the viewer, as it is said, over the river near 2017, where the design began",
+   "out_why": "round 12 (r11 review B5: the phrases were cut off by the cut at @along:end+0.3): the half-second fade ends as the cut comes, after the last phrase is said"
   },
   {
    "type": "pin",
@@ -595,7 +596,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": "@along:end+0.15",
+    "at": "@along:end-0.2",
     "dur": "quick"
    },
    "pinned": [
@@ -616,7 +617,8 @@
      }
     }
    ],
-   "why": "S27: the second part, under the river in its middle years (writing, conversation)"
+   "why": "S27: the second part, under the river in its middle years (writing, conversation)",
+   "out_why": "round 12 (r11 review B5: the phrases were cut off by the cut at @along:end+0.3): the half-second fade ends as the cut comes, after the last phrase is said"
   },
   {
    "type": "pin",
@@ -632,7 +634,7 @@
     "preset": "rise"
    },
    "out": {
-    "at": "@along:end+0.15",
+    "at": "@along:end-0.2",
     "dur": "quick"
    },
    "pinned": [
@@ -653,7 +655,8 @@
      }
     }
    ],
-   "why": "S27: the third part, over the river near today, as the city's rooms brighten"
+   "why": "S27: the third part, over the river near today, as the city's rooms brighten",
+   "out_why": "round 12 (r11 review B5: the phrases were cut off by the cut at @along:end+0.3): the half-second fade ends as the cut comes, after the last phrase is said"
   },
   {
    "type": "text",

@@ -163,7 +163,7 @@ cream['phases'] = [p for p in cream['phases'] if p['id'] != 'cback'] + [
    "why": "the comparison is over: people's text holds its cube and fades out (0.2 s time constant, gone in about 0.6 s, before the first drop reaches the street), so the only thing that moves is the month going to work"}]
 amber['near'] = [[0, [6, 16]], ["@search.A-0.4", [6, 16]], ["@search.A", [2.0, 4.0], "sine"], ["@lang:end+0.2", [2.0, 4.0]], ["@power.Electricity", [6, 16], "sine"]]
 amber['near_why'] = "motes closer than 6-16 m fade (inside a swarm they would be blurred blobs at the lens); at the windows the camera is 8 m from the glass, so the fade moves to 2-4 m there and the streams stay seen"
-amber['gain'] = amber['gain'] + [["@lang:end+0.45", 0.65], ["@power.became", 0.42, "inout"], ["@stream.something+0.3", 0.42], ["@stream.stream:end", 0.55, "inout"]]   # round 11 (r10 review B2: the stream cores still clipped to white over the lit city): 0.55   # round 9 (r8 review B2: as the camera flew back past the falling streams, their cores clipped to white at 58.9 s): the streams ease to 0.42 while the camera is close to them, and rise once it has landed high over the city   # act 1's keys (the cube's easing) stay
+amber['gain'] = amber['gain'] + [["@lang:end+0.45", 0.65], ["@power.became", 0.42, "inout"], ["@stream.something+0.3", 0.42], ["@stream.stream:end", 0.55, "inout"], ["@minds.reach", 0.55], ["@minds:end+0.85", 0.85, "inout"]]   # round 12 (r11 review B2: the cut into the 2026 street lost the stream as the element the two shots share): the stream brightens again over the held wide frame, after both captions are on (seen from 800 m its core no longer clips), so it is the brightest moving thing in the frame at the cut and the street shot picks it up   # round 11 (r10 review B2: the stream cores still clipped to white over the lit city): 0.55   # round 9 (r8 review B2: as the camera flew back past the falling streams, their cores clipped to white at 58.9 s): the streams ease to 0.42 while the camera is close to them, and rise once it has landed high over the city   # act 1's keys (the cube's easing) stay
 amber['gain_why'] = "0.65 keeps the dense swarm from blooming white; the streams brighten from 'Tokens' to 'one stream' because that line names them"
 
 # ---------------- light: the grid, the windows, the two eras ----------------
@@ -259,19 +259,26 @@ for _k in range(1, _n + 1):
     _pp = _P(_tt); _dist = max(8.0, dist(_pp, T(3)))
     key(tgt, "@lang:end+%.3f" % (FLY0 + _tt - _t0), add(_pp, mul(_dir, _dist)) if _k < _n else CUt, "linear")
 key(pos, "@stream.work:end+0.2", CUp, "sine"); key(tgt, "@stream.work:end+0.2", CUt, "sine")   # round 9 (r8 B2): held still while both S15 captions are read (they leave at If-0.3)
-# round 11 (r10 review B2): one move from the avenue to the whole city over 6.6 s, from the end of the comparison to 0.3 s after 'minds' (was 4.9 s, glide on
-# distance to a target 2 km away, so near the roofs it flew at the same speed as high above them). Keyed every other frame: the height grows geometrically
-# (glide-eased in its logarithm), the camera travels in proportion, so the roofs under it pass at an even rate; the view turns on the same curve (slerp).
-# Measured on a ground grid (tools: projected flow), the peak falls from 20.4 to 6.8 px per frame.
-_ta, _tb = camsim.resolve("@stream.work:end+0.2"), camsim.resolve("@minds.minds:end+0.3"); _m = int(round((_tb - _ta)*15))
+# round 12 (r11 review B1: the round 11 crane stayed near roof height while it travelled, so it passed 20 m from a 270 m tower at 67.5 s and a
+# tower clipped into the frame on 'hands'; it also moved while both captions were read). Now one move that rises first and travels second:
+# the height climbs (in its logarithm) mostly in the first half, above the tallest roofs (276 m) before most of the sideways travel, and the
+# travel comes late, when the roofs are far below and pass slowly. Its speed follows one smooth bell (a beta curve, a 1.2 / b 2.5): a gentle
+# start from the held frame, a peak early, then a long slow landing, so the camera is all but still when 'hands' is said and stops 1.55 s
+# later; it holds still through 'the reach of our minds' until both captions leave. Keyed every other frame.
+_ta, _tb = camsim.resolve("@stream.work:end+0.2"), camsim.resolve("@minds.reach-0.1"); _m = int(round((_tb - _ta)*15))
+_N = 2000; _v = [((i + 0.5)/_N)**1.5*(1 - (i + 0.5)/_N)**2.2 for i in range(_N)]; _cum = [0.0]
+for _x in _v: _cum.append(_cum[-1] + _x)
+_P = lambda s: _cum[int(round(s*_N))]/_cum[-1]
 _d0 = norm(sub(CUt, CUp)); _d1 = norm(sub(WIDEt, WIDEp)); _w = math.acos(sum(_d0[i]*_d1[i] for i in range(3)))
 for _k in range(1, _m + 1):
-    _u = camsim.EASE['glide'](_k/_m); _h = CUp[1]*(WIDEp[1]/CUp[1])**_u; _f = (_h - CUp[1])/(WIDEp[1] - CUp[1])
-    _p = [CUp[i] + (WIDEp[i] - CUp[i])*_f for i in range(3)]
+    _u = _P(_k/_m); _qh = 1 - (1 - _u)**3.2; _qx = _u**2.4
+    _h = CUp[1]*(WIDEp[1]/CUp[1])**_qh
+    _p = [CUp[0] + (WIDEp[0] - CUp[0])*_qx, _h, CUp[2] + (WIDEp[2] - CUp[2])*_qx]
     _dir = [(math.sin((1-_u)*_w)*_d0[i] + math.sin(_u*_w)*_d1[i])/math.sin(_w) for i in range(3)]
     _lbl = "@stream.work:end+%.3f" % (0.2 + (_tb - _ta)*_k/_m)
     key(pos, _lbl, _p if _k < _m else WIDEp, "linear")
-    key(tgt, _lbl, add(_p, mul(_dir, 500 + (dist(WIDEp, WIDEt) - 500)*_f)) if _k < _m else WIDEt, "linear")
+    key(tgt, _lbl, add(_p, mul(_dir, 500 + (dist(WIDEp, WIDEt) - 500)*_qx)) if _k < _m else WIDEt, "linear")
+key(pos, "@minds.minds:end+0.3", WIDEp, "linear"); key(tgt, "@minds.minds:end+0.3", WIDEt, "linear")
 cam['why'] = cam['why'] + (" Act 2: it tilts down from the month as the streams fall, cuts late in the paragraph break to 22 m from the block of four windows as the streams fall into the frame beside them, and comes in to it, "
   "holds still while the four jobs are written one after another, pulls up and back while electricity lights the rooms around the street and the old factory district, "
   "drifts over the lit city while tokens are compared to that current, and rises slowly over the whole of 'Tokens are becoming...' to the widest frame, so both eras are in one frame for 'hands' and 'minds'. "
