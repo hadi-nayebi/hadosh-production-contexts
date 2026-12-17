@@ -1,0 +1,81 @@
+[
+ {
+  "job_id": "TLDR-2347",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261216-2347.md",
+   "hq/lane_wakeup/Context/20261216-2347.session.log",
+   "hq/lane_wakeup/TestB/20261216-2346-resp.md",
+   "hq/lane_wakeup/TestB/20261216-2346-resp.session.log",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R7.md",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R7/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R7/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R7/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R7/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R7/render-4.png",
+   "jobs/ctx/TLDR-2347.md"
+  ],
+  "deletes": [],
+  "lines_added": 216,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 2346 accept"
+  ],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wakeup 2347 PDF-LEGIBILITY-U9-ravi-R7 SUBMITTED 12/12 fail V5",
+  "enqueued_at": 1797483181.7594914
+ },
+ {
+  "job_id": "CLAIM-TestB-2352",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U13-ravi-R6.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-FRESH-CHECK-U13-ravi-R6 by TestB-2352 before work",
+  "enqueued_at": 1797483274.9323106
+ },
+ {
+  "job_id": "CLAIM-Production-2353",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U10S1-ravi-REG2.md"
+  ],
+  "deletes": [],
+  "lines_added": 152,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U10S1-ravi-REG2 by Production-2353 before work",
+  "enqueued_at": 1797483285.7507796
+ },
+ {
+  "job_id": "SWEEP-2356",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1432.md",
+   "hq/lane_wakeup/Production/20261216-2347-resp.md",
+   "hq/team_ravi/production-20261216-2353__production__2353.md",
+   "hq/team_ravi/testb-20261216-2352__testb__2352.md"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

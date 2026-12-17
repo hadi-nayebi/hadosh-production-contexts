@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U9-ravi-R7
 type_version: 16
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY test round 7 unit-09 at v16, ravi side: judge the noema-assembled unit-09 PDF variant (PDF-ASSEMBLE-U9-noema-R2 unit-09.pdf, real owed production input, this pdf_sha never legibility-judged;
   only the ravi-assembled variant was judged in R2 at v8/v9); objective: per-side ASSEMBLE font/caption divergence - does the noema variant''s lettering pass the v16 V43 pin (min_caption_px 9 raw normalised
@@ -158,8 +158,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-2347
 claimed_at: '2026-12-17T04:48:50+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T04:51:35+00:00'
+own_minutes: 2.8
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -223,10 +223,23 @@ history:
 - 2026-12-17T04:46:40+00:00 PLANNED->PENDING minted
 - 2026-12-17T04:48:21+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T04:48:50+00:00 CLAIMABLE->CLAIMED by Context-2347
+- 2026-12-17T04:51:35+00:00 CLAIMED->RUNNING
+- 2026-12-17T04:51:35+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U9-ravi-R7/checklist.json
+- 2026-12-17T04:55:58+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 kill_at: '2026-12-17T05:08:50+00:00'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-LEGIBILITY-U9-ravi-R7/checklist.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: checks 6/6, 12/12 panels fail V5 typed Helvetica, caption 5.46px@400 normalised 14.7 above V43 9, S2:P5 caption_px null true no-caption, Context 2347
+  at: '2026-12-17T04:55:58+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T04:55:58+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

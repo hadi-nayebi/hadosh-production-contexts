@@ -865,3 +865,5 @@
 {"ev": "add", "id": "A-136", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "truth", "what": "PDF-LEGIBILITY font_binding forces a pdffonts lettering_font on a panel with no caption lettering, so a truthful null caption_px still needs an invented font value", "evidence": "Context 2347 PDF-LEGIBILITY-U9-ravi-R7 S2:P5 has no caption text operator (only Helvetica-Bold P5 label), caption_px null; font_binding check requires every panel lettering_font in pdffonts [Helvetica, Helvetica-Bold], recorded Helvetica-Bold with note", "concept": "C317", "ts": "2026-12-17T04:52:32Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T04:53:12Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T04:53:13Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T04:53:39Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T04:53:39Z"}
