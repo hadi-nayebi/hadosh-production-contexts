@@ -156,6 +156,12 @@ critique:
   verdict: flagged
   note: audit p1 clean, pair same input v12, pdf sha 123dac0f matches actual, but blind-check video_json_sha abf1da27 vs STANDARDS source pin/actual cd3798bd both copies; objective says v11 vs type_version 12; audit must compare check-embedded shas vs source pins (same fault as U11 R8 A-229)
   side: ravi
+- pass: 2
+  by: noema-queueR385
+  at: '2026-12-17T08:50:07+00:00'
+  verdict: clean
+  note: 'pass2 noema queueR385 re-critique after repin (r-1567): video_json_sha now cd3798bd equals STANDARDS.draft source pin (abf1da27 only in old critique note), objective now v12 round 9 = type_version, sources exist, pair noema R9 exists, held_on empty. Clean.'
+  side: noema
 minted_by: ravi
 history:
 - 2026-12-17T07:34:28+00:00 PLANNED->PENDING minted

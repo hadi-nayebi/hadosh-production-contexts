@@ -136,6 +136,12 @@ critique:
   verdict: clean
   note: 'pass1 noema (critique empty): sources exist pins match pair same input v12, dep PDF-SEGMENT-U12-ravi-PROD, objective distinct S1->S2 hand-off. Pass2 owed non-minting critic.'
   side: noema
+- pass: 2
+  by: noema-queueR385
+  at: '2026-12-17T08:50:06+00:00'
+  verdict: clean
+  note: 'pass2 noema queueR385: 3/3 source blob pins match fresh tree (segments 1d02cb89, transcript f3992f44, standards 51d0bd76), pair noema REG6 exists, v12=type_version, held_on empty, S1->S2 hand-off objective distinct. Clean.'
+  side: noema
 history:
 - 2026-12-17T07:47:42+00:00 PLANNED->PENDING minted
 ---

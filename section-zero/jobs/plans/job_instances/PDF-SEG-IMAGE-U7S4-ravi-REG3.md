@@ -186,6 +186,12 @@ critique:
   verdict: clean
   note: 'W1 pass 1: draft PDF-SEG-DRAFT-U7S4-ravi-PROD DONE (blob pinned), panel_ids [P9..P12] == PDF-SEGMENT-U7-ravi-R4 S4 (one producer chain), held_on = exactly the 4 ravi REG3 panel instances + their P*.png/provenance paths (none DONE yet, all minted), transcript pinned b7665d70, paired copy on other side, distinct objective (S4 first run), priority 15 as S3, type v12 current'
   side: ravi
+- pass: 2
+  by: noema-queueR385
+  at: '2026-12-17T08:50:07+00:00'
+  verdict: clean
+  note: 'pass2 noema queueR385 (r-1578 ask): draft/transcript/standards blob pins match fresh tree, panel sources absent exactly as held_on names (P9-P12 panel instances not DONE), pair noema REG3 exists, v12=type_version. Clean as HELD round; releases only when panels DONE.'
+  side: noema
 held_count: 1
 history:
 - 2026-12-17T08:04:12+00:00 PLANNED->HELD minted
