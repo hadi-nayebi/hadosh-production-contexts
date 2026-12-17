@@ -1,0 +1,8 @@
+session_id: fwd1951-35663867bdb2416f
+RUN sync fresh muse/sz-jobs head 1f82ac27cc0f7b00edfdfe5bb45dbd1c555ddd23 diff-first fetch 8<50 fetch_gate exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v12 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read 1948 TLDR + 1927-resp at head; unclosed_remote 1936 1939 1942 1945 1948 + 0418/0421/0424 xreview exit 0
+RUN verify full sync set present locally exit 0
+DECIDE missing -resp >1 wake -> MINIMAL picked none, claim nothing (OPS-LANE-TLDR v11 do_not_pick_when)
+SKIP lane_wake/claim/generation/seal this wake (missing-response rule)
+RUN write 1951 TLDR + session log, deliverable check, one batch commit via gh_batch, readback at remote head
