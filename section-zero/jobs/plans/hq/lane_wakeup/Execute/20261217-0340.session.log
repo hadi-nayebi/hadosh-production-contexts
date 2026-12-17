@@ -1,0 +1,12 @@
+session_id: execute-0340-37a376552032
+RUN sync muse/sz-jobs head 11a9ad76bd22becdb802db3cab62315c5cde8293 changed-files fetch 36 exit 0; sync-set five present
+RUN read OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema.yaml Execute=builder exit 0
+DECIDE fresh v15/v15 supersedes body v10/v9; report in plans/hq/lane_wakeup/Execute/; resp-debt 0335 escalation only, still pick
+RUN lane_wake --lane Execute --worker Execute-0340 --side noema --claim exit 0 CLAIMED PDF-PANEL-IMAGE-U7S3P7-noema-REG2 kill_at 2026-12-17T09:03:44+00:00; killed PDF-SEG-DRAFT-U7S1-noema-REG1; claim refused U7S2P4 Reviews-0338 and U7S3P6 Forward-0336 then next candidate
+RUN read instructions file Execute-0340-PDF-PANEL-IMAGE-U7S3P7-noema-REG2.md full exit 0; history files U7S3P8-ravi U7S3P7-ravi 0140.session.log 0225-resp TestB-0139 _later/PDF-PANEL-IMAGE
+RUN verify source pins draft/brief/prompt blob-sha match; STANDARDS.draft.json pin 443b3db7 drifted head 51d0bd76 exit 0
+RUN generate plate media.image_gen prompt verbatim + COMPUTER SPACE style line 1920x1080 attempt 1 exit 0; viewed pixels: exactly 4 boats, 4 arrows from shared origin, faint houses top-right, no text, one scene
+RUN convert webp to PNG plate, byte-identical P7.png, blank mask, provenance full shas, submit note exit 0
+RUN deliverable checks verbatim 5/5 exit 0 (dims/content/still/single seam 0.131 inset 0.259, composition draft_brief, overlay byte-identical, provenance, note)
+RUN jobs.py seal --no-commit exit 0 SUBMITTED own 1.3
+SKIP PDF-ASSEMBLE REG5 candidates standards file plans/context/STANDARDS.json absent locally (picker skip, not worker pick)
