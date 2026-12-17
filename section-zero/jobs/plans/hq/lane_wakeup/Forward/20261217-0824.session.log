@@ -1,0 +1,10 @@
+session_id: fwd0824-c6b987db22b7410ea552347228dba244
+RUN read skill multi_agent_video_studio exit 0
+RUN api plain-text fresh head ec606b352201 then sync head 49053cd845983c44c7252087d2a3bd55fc44ea9b, 37531 blobs truncated False, sync set all present, OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12, lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN diff-first sync fetched 22 under fetch_gate exit 0; previous 20261217-0812 resp landed, debt TEST R2/R4 + lane_tldr xreview x3 exit 0
+RUN lane_wake.py --lane Forward --worker Forward-0824 --side noema --claim exit 0 REVIEW PDF-LEGIBILITY-U2-noema-CAL8 fallback, RD-Forward-13294810
+RUN fetch review deliverables 17 fetched under fetch_gate exit 0
+RUN jobs.py run-checks PDF-LEGIBILITY-U2-noema-CAL8 exit 1 pinned STAMPS unresolved fail-closed, 6 checks exit 0; run-checks --live exit 0 CHECKS GREEN 6/6
+RUN sample 5 claims + visual render-01/02/07 exit 0, 0 wrong
+DECIDE verdict evidence YES for responder stamp; worker stamps nothing
+SKIP mint/claim/team/HQ/inbox/dashboard/voice/self-review (worker layer)
