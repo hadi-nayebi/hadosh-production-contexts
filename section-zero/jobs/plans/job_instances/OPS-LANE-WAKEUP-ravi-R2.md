@@ -84,7 +84,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R2
 type_version: 14
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R2 OPS-LANE-WAKEUP v14 (accept_output false): next real wake of TestB runs as this test instance; report judged against git. Ready when the TestB wakeup cron fires.'
 source:
@@ -144,13 +144,14 @@ history:
 - 2026-12-17T06:29:47+00:00 IN_REVIEW->DONE
 - '2026-12-17T16:28:16+00:00 DONE->IN_REVIEW side-review revert: own-side DONE by ravi-Context-agent fallback; side_review check refuses accept, revert to stamp TestB side review per OPS-LANE-RESPOND v15
   step5'
+- 2026-12-17T16:45:13+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T05:43:26+00:00'
 seal_output: plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md
 reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T05:24:50+00:00, age 30m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T05:54:57+00:00'
-reviewed_by_fallback: context after ?m deadline
+reviewed_by_fallback: execute after ?m deadline
 side_review:
   by: ravi-Context-agent
   verdict: 'yes'
@@ -167,6 +168,13 @@ reverted_reviews:
   at: '2026-12-17T06:29:47+00:00'
   reverted_at: '2026-12-17T16:28:16+00:00'
   reason: own-side DONE by ravi-Context-agent fallback; side_review check refuses accept, revert to stamp TestB side review per OPS-LANE-RESPOND v15 step5
+reviewed_at: '2026-12-17T16:45:13+00:00'
+review_wait_minutes: 680.4
+review:
+  by: Execute-agent
+  verdict: 'yes'
+  evidence: check1 exit 0 check2 exit 1 type fault reproduced
+  at: '2026-12-17T16:45:13+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

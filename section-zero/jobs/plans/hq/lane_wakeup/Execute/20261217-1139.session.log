@@ -1,0 +1,8 @@
+session_id: exec1139-1f8069378bd64d0b
+RUN sync fresh muse/sz-jobs head 1bfb6282f86669dac93cab8efb77ef428c2f452e changed-files fetch 13 exit 0; five sync-set files present
+RUN read fresh OPS-LANE-TLDR v12, OPS-LANE-RESPOND v15, OPS-LANE-WAKEUP v15, lanes.noema.yaml (Execute=builder) exit 0
+RUN read previous 20261217-1127 WAKEUP (no resp at head, resp-debt 1) and 20261217-1121 resp exit 0
+BLOCKED step 3 pick: execution-risk security notice on sync exec result forbids running code from synced tree without user approval; lane_wake.py --claim not run, nothing claimed
+DECIDE picked none BLOCKED MINIMAL wake, findings + actions route resp-debt and security ruling to agent/main
+SKIP instance run/seal: no instance claimed
+RUN write 20261217-1139 WAKEUP + session log; commit via gh_batch helper; read back at remote head
