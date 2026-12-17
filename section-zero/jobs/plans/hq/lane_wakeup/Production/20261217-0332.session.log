@@ -1,0 +1,17 @@
+session_id: prod0332-20261217-w1
+03:32:25 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0332 --side ravi --run-kind production --claim
+03:33:35 step 1 EXIT 0 CLAIMED PDF-ASSEMBLE-U8-ravi-REG5
+03:33:35 step 2 RUN cat instance + history files heads
+03:34:02 step 2 EXIT 0 history+instance read, 15 panels 6 segments score pin present
+03:34:02 step 3 RUN python3 plans/core/pdf/build_unit_pdf.py --instance PDF-ASSEMBLE-U8-ravi-REG5 --log ~/workspace/scratch/u8reg5-build.log
+03:34:17 step 3 EXIT 0 pdf sha 6cadb499 arrow glyph warning overlay path
+03:34:17 step 4 RUN panel-map --emit + font_pin_check --glyphs --overlay-ok + pdffonts
+03:34:38 step 4 EXIT 0 panel_map PASS pdffonts PatrickHand emb/sub yes glyph overlay-ok 0 strict 1 (arrow overlay)
+03:34:38 step 5 RUN python3 plans/core/jobs/jobs.py run-checks --live PDF-ASSEMBLE-U8-ravi-REG5
+03:34:50 step 5 EXIT 0 checks 8/8 GREEN
+03:34:50 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-ASSEMBLE-U8-ravi-REG5 --output plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt
+03:35:01 step 6 EXIT 1 ENG-seal jobcommit no job file (A-238 class, binary pdf)
+03:35:01 step 7 RUN jobs.py seal --no-commit
+03:35:06 step 7 EXIT 0 sealed SUBMITTED own 1.7
+03:35:06 step 8 RUN write TLDR + jobcommit TLDR-P0332
+03:35:16 step 8 EXIT 0 TLDR written

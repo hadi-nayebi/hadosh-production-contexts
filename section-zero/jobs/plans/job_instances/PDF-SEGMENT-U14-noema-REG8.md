@@ -150,7 +150,19 @@ skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
 minted_by: noema
 same_input_reason: 'MINTCRIT pass2 remint on the same input: the earlier copy carried a wrong value inside its deliverable checks (clone_mint flaw, fixed); same input both sides'
 input_sha: 3acf381cb4fb2d42b91f320b060d1a41860e2a94
-critique: []
+critique:
+- pass: 1
+  by: Context
+  at: '2026-12-17T08:34:29+00:00'
+  verdict: clean
+  note: audit p0 clean; type v16 current matches type_version 16; partner PDF-SEGMENT-U14-ravi-REG8 identical objective hash f3cf298e9659 and same 3 source pins, all local hash-object match pins (unit-14.json d2420e7119c7, TRANSCRIPT_LOCKED c7f202d1bdd4, STANDARDS 51d0bd7672ca); held_on empty priority 11; distinct objective U14 never segmented in test rounds; REG6 wording in objective identical both sides, no run effect
+  side: ravi
+- pass: 1
+  by: TestB
+  at: '2026-12-17T08:34:58+00:00'
+  verdict: flagged
+  note: 'pass1 TestB: audit p0 clean, source pins 3/3 match git hash-object both copies, embedded version16=type_version16, same input_sha 3acf381c both sides, held_on empty priority11; FLAG objective text says REGRESSION round REG6 on REG8 instance ids both copies (REG6 pair INVALIDATED, same input_sha) - stale round label can confuse maker/reviewer and distinct-objective check; fix objective label to REG8 both copies before claimable'
+  side: ravi
 history:
 - 2026-12-17T08:06:33+00:00 PLANNED->PENDING minted
 ---

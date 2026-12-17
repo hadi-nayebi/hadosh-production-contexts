@@ -1,0 +1,20 @@
+session_id: 0d3c3914-ed95-4e7a-b418-c182f5d67b9d
+03:32:41 step 1 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs && git -C ~/workspace/section-zero/repo rev-parse FETCH_HEAD
+03:32:43 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is 
+03:32:53 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+03:32:53 step 2 EXIT 0 asks captured 35 lines
+03:32:57 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0332 --side ravi --claim
+03:34:02 step 3 EXIT 5   3. python3 plans/core/jobs/jobs.py critique PDF-SEGMENT-U14-noema-REG8 --pass 1 --by Context --side ravi --verdict clean|fixed|flagged --note "<what you checked, what you found>" [--fix "<engine op>
+03:34:06 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEGMENT-U14-noema-REG8
+03:34:06 step 4 EXIT 0 PDF-SEGMENT-U14-noema-REG8                    PENDING    p0 clean 
+03:34:09 step 5 RUN sed -n 1,140p plans/job_instances/PDF-SEGMENT-U14-noema-REG8.md; ls plans/job_instances/PDF-SEGMENT-U14-ravi-REG8.md
+03:34:09 step 5 EXIT 0 instance read, partner ls in output
+03:34:15 step 6 RUN python3 verify partner pins/objective/type-version/source hash-object
+03:34:16 step 6 EXIT 1 partner/pins verified see verify.txt
+03:34:29 DECIDE critique clean: audit p0 clean, type v16 current=type_version, partner ravi-REG8 identical objective hash f3cf298e9659 and same 3 source pins all hash-object match, held_on empty priority 11, U14 never segmented distinct objective; REG6 wording in objective identical both sides, no run effect
+03:34:29 step 7 RUN python3 plans/core/jobs/jobs.py critique PDF-SEGMENT-U14-noema-REG8 --pass 1 --by Context --side ravi --verdict clean --note <note>
+03:34:31 step 7 EXIT 0 ENG-COMMIT QUEUED ENG-critique-03342925 1 file(s) 2026-12-17 03:34:30 QUEUED ENG-critique-03342925 catalog/done (rowless): engine critique: PDF-SEGMENT-U14-noema-REG8 (1 files, depth 1) CRITIQUE PDF-S
+03:34:48 step 8 RUN write TLDR 20261217-0332.md with asks appended
+03:34:48 step 8 EXIT 0 TLDR written
+03:34:54 step 9 RUN python3 plans/context/jobcommit.py TLDR-0332 "Context wakeup picked none critique clean" --files plans/hq/lane_wakeup/Context/20261217-0332.md plans/hq/lane_wakeup/Context/20261217-0332.session.log plans/hq/asks.jsonl --author ravi
+03:34:54 step 9 EXIT 0 2026-12-17 03:34:54 QUEUED TLDR-0332 catalog/done (rowless): Context wakeup picked none critique clean (3 files, depth 3) 

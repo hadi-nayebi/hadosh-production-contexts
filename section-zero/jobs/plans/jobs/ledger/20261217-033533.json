@@ -1,0 +1,176 @@
+[
+ {
+  "job_id": "TLDR-0107a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided binds real producer shape (n-2380 major): presence + claimed_by side token, plants 116/116; answer n-2379/80/81 r-1486",
+  "enqueued_at": 1797487831.0290856
+ },
+ {
+  "job_id": "TLDR-0137a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided presence gate landed from local tree (n-2388/n-2389 flag verified) + r-1504 answering n-2388/n-2389",
+  "enqueued_at": 1797489273.559698
+ },
+ {
+  "job_id": "TLDR-0142a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0142: land D64 one_sided star_ledger + ledger 37 + hourly + asks + r-1510 answering n-2389",
+  "enqueued_at": 1797489775.4446046
+ },
+ {
+  "job_id": "TLDR-0144a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "land D64 one_sided star gate (n-2389 correction) + r-1513 + asks + hourly rates",
+  "enqueued_at": 1797490089.1534991
+ },
+ {
+  "job_id": "ENG-critique-03342925",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEGMENT-U14-noema-REG8.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEGMENT-U14-noema-REG8",
+  "enqueued_at": 1797496470.9170656
+ },
+ {
+  "job_id": "ENG-invalidate-08345008",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-APPLY-U6-ravi-R3.md",
+   "job_instances/PDF-SEGMENT-U14-noema-REG8.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-APPLY-U6-ravi-R3, PDF-SEGMENT-U14-noema-REG8",
+  "enqueued_at": 1797496491.1295152
+ },
+ {
+  "job_id": "TLDR-0332",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-0332.md",
+   "hq/lane_wakeup/Context/20261217-0332.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 67,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup picked none critique clean",
+  "enqueued_at": 1797496494.7742631
+ },
+ {
+  "job_id": "ENG-critique-03345924",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEGMENT-U14-noema-REG8.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEGMENT-U14-noema-REG8",
+  "enqueued_at": 1797496499.810195
+ },
+ {
+  "job_id": "ENG-invalidate-08351392",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-APPLY-U6-noema-R3.md",
+   "job_instances/PDF-SEGMENT-U14-noema-REG8.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine invalidate: PDF-APPLY-U6-noema-R3, PDF-ASSEMBLE-U8-ravi-REG5, PDF-SEGMENT-U14-noema-REG8",
+  "enqueued_at": 1797496514.30723
+ },
+ {
+  "job_id": "TLDR-P0332",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-ASSEMBLE-U8-ravi-REG5-submit.md",
+   "hq/lane_wakeup/Production/20261217-0332.md",
+   "hq/lane_wakeup/Production/20261217-0332.session.log",
+   "job_instances/PDF-ASSEMBLE-U8-ravi-REG5/panel_map.json",
+   "job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt",
+   "job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf",
+   "jobs/ctx/TLDR-P0332.md"
+  ],
+  "deletes": [],
+  "lines_added": 105,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Production 0332 PDF-ASSEMBLE-U8-ravi-REG5 assembled unit-08.pdf checks 8/8",
+  "enqueued_at": 1797496518.3557239
+ }
+]
