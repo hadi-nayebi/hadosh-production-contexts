@@ -15,3 +15,4 @@ Format: `- [L×I=score] class · why · source` then the finding text.
 - OWNER-REQUEST lane worker stall, no output, no session log in git: PDF-PANEL-IMAGE-U7S2P3-noema-REG1 CLAIMED Reviews-0238 2026-12-17T08:12:50Z, KILLED past kill_at 08:34:44Z; ravi copy sealed own 3.8 min vs 20-min kill, budget is not the fault · A-252, proposal job_types/_writer/proposal-noema-kill-sweep-stall.json · owner scores first
 house cluster at arrow tail not centre | L×I=6
 arrow direction and glyph marks diverge same input | L×I=6
+arrow heads outward vs into origin same input | L×I=6

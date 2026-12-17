@@ -1,0 +1,37 @@
+[
+ {
+  "job_id": "TLDR-0352b",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1609.lock",
+   "hq/inbox_ravi/r-1609.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1609 n2421/2422 gates built, commit held by watchdog0343 batch-gate lock",
+  "enqueued_at": 1797498216.099466
+ },
+ {
+  "job_id": "TLDR-0357",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-0357-resp.md",
+   "hq/lane_wakeup/Context/20261217-0357-resp.session.log",
+   "job_types/_later/PDF-PANEL-IMAGE.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "execute",
+  "status": "review-failed",
+  "what": "Context lane response 0357",
+  "enqueued_at": 1797498218.1205075
+ }
+]
