@@ -363,6 +363,17 @@ def audit(iid, fm, cache, tv):
             b = sorted(_n(_src(s)[0]) for s in pfm.get("source") or [])
             if a != b and pfm.get("lifecycle") not in ("INVALIDATED", "KILLED"):
                 f.append(("C3", f"paired copy {pid} pins different inputs", "repin both to one input"))
+            # C13 pair outputs must be side-owned (n-2436 RAISE10 U6 R4: both copies
+            # targeted one unit-dir report+log, second run overwrites first evidence)
+            def _tgts(x):
+                out = set()
+                for k in ("target_files", "may_create_paths"):
+                    for v in x.get(k) or []:
+                        out.add(str(v.get("path", "") if isinstance(v, dict) else v).strip())
+                return {v for v in out if v}
+            _shared = sorted(_tgts(fm) & _tgts(pfm))
+            if _shared and pfm.get("lifecycle") not in ("INVALIDATED", "KILLED"):
+                f.append(("C13", f"paired copy {pid} shares target/may_create outputs {_shared}", "side-name outputs both copies"))
     # C4 single producer chain (A-138 mixed segment plans).  Pass-2 refinement:
     # two plans upstream are a defect only when they DISAGREE on a segment this
     # round consumes (U6 S1 is identical in both U6 plans, so S1 from the noema
@@ -546,6 +557,12 @@ def selftest():
     chk("C3 side-own chain not a repin", not any(c == "C3" for c, *_ in audit("S-ravi-CAL", _c3, _cc, {"PDF-SEG-IMAGE": 12})))
     _c3x = dict(_c3n, source=[{"path": "plans/job_instances/PDF-PANEL-IMAGE-U5S1P1-noema-CAL/P1.png"}])
     chk("C3 different unit still flagged", any(c == "C3" for c, *_ in audit("S-ravi-CAL", _c3, {"S-ravi-CAL": _c3, "S-noema-CAL": _c3x}, {"PDF-SEG-IMAGE": 12})))
+    _t1 = dict(_c3, target_files=["plans/context/units/unit-06/RAISE10_x.md"], may_create_paths=["plans/context/units/unit-06/RAISE10_x.build.log"])
+    _t2 = dict(_c3n, target_files=["plans/context/units/unit-06/RAISE10_x.md"], may_create_paths=["plans/context/units/unit-06/RAISE10_x.build.log"])
+    chk("C13 shared pair targets flagged", any(c == "C13" for c, *_ in audit("S-ravi-CAL", _t1, {"S-ravi-CAL": _t1, "S-noema-CAL": _t2}, {"PDF-SEG-IMAGE": 12})))
+    _t3 = dict(_c3n, target_files=["plans/context/units/unit-06/RAISE10_x-noema-r4.md"], may_create_paths=["plans/context/units/unit-06/RAISE10_x-noema-r4.build.log"])
+    _t1s = dict(_c3, target_files=["plans/context/units/unit-06/RAISE10_x-ravi-r4.md"], may_create_paths=["plans/context/units/unit-06/RAISE10_x-ravi-r4.build.log"])
+    chk("C13 side-named targets clean", not any(c == "C13" for c, *_ in audit("S-ravi-CAL", _t1s, {"S-ravi-CAL": _t1s, "S-noema-CAL": _t3}, {"PDF-SEG-IMAGE": 12})))
     # TLDR-0310b plants: string-form source pins + embedded *_sha (U11-R8 fault)
     _tf = os.path.join(d, "std.json"); open(_tf, "wb").write(b"{}")
     _good = hashlib.sha256(b"{}").hexdigest()
