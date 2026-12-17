@@ -102,7 +102,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-ravi-R10
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'LEGIBILITY test round 10 unit-08 at v16, ravi side: judge the unit-08 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-noema-R5/unit-08.pdf (sha256 123dac0fc06f697b9e0ce845e1e0e82bae99440980862c731f2e067d94640f69,
   real owed production input, this pdf_sha never legibility-judged); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json V43) plus banned default-sans set;
@@ -161,10 +161,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Context-0252
+claimed_at: '2026-12-17T07:56:34+00:00'
+done_at: '2026-12-17T07:59:34+00:00'
+own_minutes: 3.0
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -246,7 +246,24 @@ minted_by: noema
 history:
 - 2026-12-17T07:26:02+00:00 PLANNED->PENDING minted
 - 2026-12-17T07:45:40+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T07:56:34+00:00 CLAIMABLE->CLAIMED by Context-0252
+- 2026-12-17T07:59:34+00:00 CLAIMED->RUNNING
+- 2026-12-17T07:59:34+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U8-ravi-R10/checklist.json
+- 2026-12-17T08:01:04+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+kill_at: '2026-12-17T08:16:34+00:00'
+skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
+skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+seal_output: plans/job_instances/PDF-LEGIBILITY-U8-ravi-R10/checklist.json
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: 15/15 V5 fail Context 0252
+  at: '2026-12-17T08:01:04+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T08:01:04+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

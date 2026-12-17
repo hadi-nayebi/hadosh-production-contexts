@@ -1,0 +1,26 @@
+session_id: prod-worker-20261217-0245-a7f3
+02:46:06 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+02:46:11 step 1 EXIT 0
+02:46:21 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0245 --side ravi --run-kind production --claim
+02:49:24 step 2 EXIT 0 lane_wake claim
+02:49:43 step 3 RUN read history+instance fills
+02:49:44 step 3 EXIT 0 history read
+02:50:02 step 4 RUN render pdftoppm 400 + measure text operators
+02:50:08 step 4 EXIT 0 renders+measure
+02:51:12 step 5 RUN write checklist+submit note
+02:51:12 step 5 EXIT 0 checklist+note
+02:51:20 step 6 RUN jobs.py run-checks --live PDF-LEGIBILITY-U12-ravi-R11
+02:51:30 step 6 EXIT 0 run-checks
+02:51:36 step 7 RUN jobs.py seal PDF-LEGIBILITY-U12-ravi-R11
+02:51:48 step 7 EXIT 1 seal
+02:52:02 step 8 RUN jobs.py seal retry
+02:52:11 step 8 EXIT 1 seal retry
+02:52:49 step 9 RUN asks seen/open/lens
+02:52:54 step 9 EXIT 0 asks
+02:53:02 step 10 RUN asks add seal-png
+02:53:04 step 10 EXIT 0 ask add
+02:53:12 step 11 RUN jobs.py seal --no-commit
+02:53:14 step 11 EXIT 0 seal no-commit
+02:53:24 DECIDE seal --no-commit + TLDR-id commit carries PNG renders (ENG-seal rowless refuses png)
+02:53:48 step 12 RUN jobcommit TLDR-P0245
+02:54:08 step 12 EXIT 0 jobcommit

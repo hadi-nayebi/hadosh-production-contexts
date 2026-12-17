@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S2-noema-REG5
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'REGRESSION round 5 (graduated PDF-SEG-CONTEXT v12 re-tested; test, no star, accept_output false, FAIL reopens type as proposal to Noema). Input: unit-12 S2 from DONE PDF-SEGMENT-U12-ravi-PROD,
   an early segment right after the unit opening (prev S1); earlier rounds used U7S1 opening, U10S1 opening, U12S4 mid-unit, U14S2. Objective distinct from those: the context pack must carry the S1->S2 hand-off
@@ -145,6 +145,8 @@ minted_by: noema
 history:
 - 2026-12-17T07:03:24+00:00 PLANNED->PENDING minted
 - 2026-12-17T07:39:34+00:00 PENDING->CLAIMABLE inputs ready
+- '2026-12-17T07:56:30+00:00 CLAIMABLE->INVALIDATED MINTCRIT pass2 (claimable but unrunnable): deliverable check carries --segment S4 --segment-index 4 --prev-segment S3 for an S2 round; replacement -REG6
+  minting'
 kill_at: ''
 ---
 # PDF-SEG-CONTEXT — Segment context pack
