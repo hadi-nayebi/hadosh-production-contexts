@@ -1,0 +1,192 @@
+[
+ {
+  "job_id": "BACKLOG-W2-1605",
+  "author": "ravi",
+  "files": [
+   "core/jobs/batch_gate.py"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ESCALATED exits: rehold to HELD (exact held_on, chain_strikes reset) + kill to INVALIDATED with reason; jobs.py OK_NEXT + batch_gate LC_EDGES mirror; planted tests both ways, jobs selftest 473/473, batch_gate 177/177",
+  "enqueued_at": 1797541769.3615882
+ },
+ {
+  "job_id": "TLDR-P1627",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1627 PDF-PANEL-IMAGE-U11S2P4-ravi-REG5 plate sealed",
+  "enqueued_at": 1797543222.5555353
+ },
+ {
+  "job_id": "BACKLOG-W11-1700a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/batch_gate.py"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "W11 conflict resolve: batch_gate 3-way merge local ESCALATED edges+plants with remote watchdog rules23/24+parity, selftest 208/208",
+  "enqueued_at": 1797544908.6209757
+ },
+ {
+  "job_id": "BACKLOG-1703n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2007.lock",
+   "hq/inbox_ravi/r-2007.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "backlog: Noema oldest-ready list r-2007",
+  "enqueued_at": 1797544932.097101
+ },
+ {
+  "job_id": "RD-TestB-22022455",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEGMENT-U10-ravi-REG9.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 1 (REVFALLBACK-0034)",
+  "enqueued_at": 1797544945.6961896
+ },
+ {
+  "job_id": "CLAIM-TestB-1700",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U9-ravi-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 13,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-ASSEMBLE-U9-ravi-REG6 by TestB-1700 before work",
+  "enqueued_at": 1797544948.916709
+ },
+ {
+  "job_id": "TLDR-1654b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1654-resp.md",
+   "hq/lane_wakeup/Context/20261217-1654-resp.session.log",
+   "job_instances/PDF-ASSEMBLE-U13-ravi-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1654 resp + ASSEMBLE U13 REG6 IN_REVIEW",
+  "enqueued_at": 1797545006.2992349
+ },
+ {
+  "job_id": "ASKS-1706a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-2009.lock",
+   "hq/inbox_ravi/r-2009.md"
+  ],
+  "deletes": [],
+  "lines_added": 66,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "asks-closure: asks closed/rejected via C418 gate, r-2009 Noema list (57)",
+  "enqueued_at": 1797545041.2050688
+ },
+ {
+  "job_id": "BACKLOG-W11-1708a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/batch_gate.py"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "W11 batch_gate merged clean-merge construction (remote verbatim + local docstring/ESCALATED/plants in untouched regions) merge3 rc0 selftest 208/208 supersedes 1700a bytes",
+  "enqueued_at": 1797545135.1267886
+ },
+ {
+  "job_id": "ENG-seal-17054237",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U8-ravi-REG6.files/submit.md",
+   "job_instances/PDF-ASSEMBLE-U8-ravi-REG6.md",
+   "job_instances/PDF-ASSEMBLE-U8-ravi-REG6/panel_map.json",
+   "job_instances/PDF-ASSEMBLE-U8-ravi-REG6/record.txt",
+   "job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-ASSEMBLE-U8-ravi-REG6, unit-08., record., panel_map.j, submit",
+  "enqueued_at": 1797545143.3189132
+ },
+ {
+  "job_id": "SWEEP-1706",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2006.md",
+   "hq/inbox_ravi/r-2008.md",
+   "hq/lane_wakeup/Production/20261217-1650-resp.md",
+   "hq/team_ravi/context-20261217-1703__context__1703.md",
+   "hq/team_ravi/production-20261217-1700__production__1700.md",
+   "hq/team_ravi/testb-20261217-1700__testb__1700.md"
+  ],
+  "deletes": [],
+  "lines_added": 67,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

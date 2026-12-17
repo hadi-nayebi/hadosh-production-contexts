@@ -3257,3 +3257,26 @@
 {"ev": "reject", "id": "A-343", "why": "point-in-time git lag at 09:00", "ts": "2026-12-17T22:02:02Z"}
 {"ev": "close", "id": "A-357", "evidence": "plans/job_instances/PDF-LEGIBILITY-U10-noema-R15.md", "ts": "2026-12-17T22:02:02Z"}
 {"ev": "close", "id": "A-358", "evidence": "plans/core/jobs/mint_critique.py", "ts": "2026-12-17T22:02:02Z"}
+{"ev": "close", "id": "A-201", "evidence": "ce27d7be5", "ts": "2026-12-17T22:03:03Z"}
+{"ev": "close", "id": "A-237", "evidence": "7b168c189 (A237-0342)", "ts": "2026-12-17T22:03:03Z"}
+{"ev": "close", "id": "A-238", "evidence": "7b168c189 (A237-0342)", "ts": "2026-12-17T22:03:03Z"}
+{"ev": "close", "id": "A-257", "evidence": "35a5723fe", "ts": "2026-12-17T22:03:03Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T22:03:26Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T22:03:27Z"}
+{"ev": "close", "id": "A-86", "evidence": "d3f5ac0 landed ASKSW1-1720b", "ts": "2026-12-17T22:03:27Z"}
+{"ev": "close", "id": "A-120", "evidence": "a46fd8c landed ASKSW1-1700a", "ts": "2026-12-17T22:03:28Z"}
+{"ev": "close", "id": "A-178", "evidence": "10cd51c landed ASKSW2-1659a", "ts": "2026-12-17T22:03:29Z"}
+{"ev": "close", "id": "A-224", "evidence": "4e056df landed ASKSW2-1702b", "ts": "2026-12-17T22:03:29Z"}
+{"ev": "close", "id": "A-231", "evidence": "10cd51c landed ASKSW2-1659a", "ts": "2026-12-17T22:03:30Z"}
+{"ev": "close", "id": "A-241", "evidence": "10cd51c landed ASKSW2-1659a", "ts": "2026-12-17T22:03:30Z"}
+{"ev": "close", "id": "A-306", "evidence": "7d3f94a landed ASKSW3-1657a", "ts": "2026-12-17T22:03:30Z"}
+{"ev": "close", "id": "A-320", "evidence": "10cd51c landed ASKSW3-1659a", "ts": "2026-12-17T22:03:31Z"}
+{"ev": "close", "id": "A-337", "evidence": "bb632f4 landed ASKSW3-1712a", "ts": "2026-12-17T22:03:31Z"}
+{"ev": "close", "id": "A-405", "evidence": "7d3f94a landed ASKSW4-1658a", "ts": "2026-12-17T22:03:31Z"}
+{"ev": "close", "id": "A-407", "evidence": "7d3f94a landed ASKSW4-1658a", "ts": "2026-12-17T22:03:32Z"}
+{"ev": "close", "id": "A-418", "evidence": "7d3f94a landed ASKSW4-1658a", "ts": "2026-12-17T22:03:32Z"}
+{"ev": "close", "id": "A-428", "evidence": "7d3f94a landed ASKSW4-1658a", "ts": "2026-12-17T22:03:33Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T22:05:05Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "allocation", "ts": "2026-12-17T22:05:05Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T22:05:23Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T22:05:24Z"}

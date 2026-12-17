@@ -107,6 +107,27 @@ Two defect classes, both seen 2026-12-15, both refused before any GitHub call:
    asks nowhere = fail closed), r-/n- note, _later file or job_instance
    present in tree/manifest. Existing resp paths exempt (rule 4 mirror);
    no grace for new resps.
+23. Role-claim (n-2422, watchdog0348): a NEW claim (claimed_by newly set
+   vs existing content) whose lane role != instance role is refused --
+   Reviews-0238/0338 claimed builder-role PANEL instances twice while a
+   reviewer-role LEGIBILITY sat CLAIMABLE. Known lanes only:
+   Reviews=reviewer, Execute/Forward=builder (Context/Production/TestA/
+   TestB claim both roles in the tree, so unknown = pass); instance
+   roles builder/reviewer only (storyboard-pdf/approved-unit-pdf pass).
+   Learning condenser fallback exempt; seal of an already-landed claim
+   (claimed_by unchanged vs existing) exempt, never retro-blocked.
+24. Experience line (n-2422 answering r-1585; OPS-LANE-RESPOND v15,
+   EXPERIENCE-0140): a lane resp in the batch (added or changed; only
+   batch paths are gated, so untouched historical resps never break an
+   unrelated batch -- a historical resp edited in a batch must gain the
+   line) with decision accept on a picked real job (picked: <iid>
+   (<TYPE>@vN)) and re:/filename stem >= 20261217-0300 (the
+   lesson_exit_check EXPERIENCE_FROM cutover; earlier stems keep the
+   v14 shape) must carry exactly one
+   `experience: none|upgrade|minor|later-feature | type: <TYPE> ...`
+   line with TYPE = picked type. Deeper shape (parked verbatim, commit
+   cite) stays lesson_exit_check's deliverable check; this binds
+   presence at landing, which neither push path did (n-2422).
 Usage:
   batch_gate.py --manifest manifest.json [--tree-file tree.json]
   batch_gate.py --selftest
@@ -197,7 +218,8 @@ LC_EDGES = {
  # TLDR-1528: jobs.py reactivate allows KILLED/ESCALATED/BLOCKED->CLAIMABLE
  # (attempt+1) and HELD->ESCALATED, FAILED->ESCALATED/CLAIMABLE; gate lacked
  # ESCALATED/FAILED entirely, refusing SEG-IMAGE-U4S1-CAL reactivation.
- "ESCALATED": {"CLAIMABLE","CANCELLED"}, "FAILED": {"ESCALATED","CLAIMABLE"},
+ # BACKLOG-W2: mirror jobs.py ESCALATED exits (rehold HELD / kill INVALIDATED, both noted)
+ "ESCALATED": {"CLAIMABLE","CANCELLED","HELD","INVALIDATED"}, "FAILED": {"ESCALATED","CLAIMABLE"},
  "CANCELLED": set(), "INVALIDATED": set(),
 }
 LC_REACTIVATE = {"KILLED","BLOCKED","REJECTED","ESCALATED","FAILED"}
@@ -1219,6 +1241,32 @@ def selftest():
     assert validate([inst], {inst}, {inst: LC("CLAIMABLE",1)}, {inst: LC("ESCALATED",0)}) == []; ok += 1  # TLDR-1528 escalated reactivate ok
     assert validate([inst], {inst}, {inst: LC("CLAIMABLE",0)}, {inst: LC("ESCALATED",0)}); ok += 1        # escalated no increment refused
     assert validate([inst], {inst}, {inst: LC("ESCALATED",0)}, {inst: LC("HELD",0)}) == []; ok += 1       # held->escalated ok
+    assert validate([inst], {inst}, {inst: LC("HELD",0)}, {inst: LC("ESCALATED",0)}) == []; ok += 1       # BACKLOG-W2 escalated->held rehold ok
+    assert validate([inst], {inst}, {inst: LC("INVALIDATED",0)}, {inst: LC("ESCALATED",0)}) == []; ok += 1  # BACKLOG-W2 escalated->invalidated kill ok
+
+    # n-2422 rule 23 role-claim plants (Reviews-0238/0338 builder claims)
+    rip = "section-zero/jobs/plans/job_instances/PDF-PANEL-IMAGE-U7S2P4-noema-REG1.md"
+    def RI(lc, role, cb): return f"---\nlifecycle: {lc}\nattempts: 0\nrole: {role}\nclaimed_by: '{cb}'\nclaimed_at: 2026-12-17T04:00:00+00:00\nkill_at: 2026-12-17T04:20:00+00:00\nseal_output: out.md\ndone_at: 2026-12-17T04:10:00+00:00\n---\n"  # W11: claim/seal marks (watchdog1158 parity) so ok-plants stay ok
+    _claimable = RI("CLAIMABLE", "builder", "")
+    assert any("role-claim" in e for e in validate([rip], {rip}, {rip: RI("CLAIMED", "builder", "Reviews-0338")}, {rip: _claimable})); ok += 1  # Reviews->builder refused
+    assert validate([rip], {rip}, {rip: RI("CLAIMED", "builder", "Execute-0338")}, {rip: _claimable}) == []; ok += 1   # Execute->builder ok
+    assert validate([rip], {rip}, {rip: RI("CLAIMED", "reviewer", "Reviews-0338")}, {rip: RI("CLAIMABLE", "reviewer", "")}) == []; ok += 1  # Reviews->reviewer ok
+    assert validate([rip], {rip}, {rip: RI("SUBMITTED", "builder", "Reviews-0338")}, {rip: RI("CLAIMED", "builder", "Reviews-0338")}) == []; ok += 1  # landed-claim seal exempt
+    assert validate([rip], {rip}, {rip: RI("CLAIMED", "builder", "Learning-0338")}, {rip: _claimable}) == []; ok += 1  # Learning fallback exempt
+    assert validate([rip], {rip}, {rip: RI("CLAIMED", "reviewer", "Context-0338")}, {rip: RI("CLAIMABLE", "reviewer", "")}) == []; ok += 1  # unknown lane role passes
+    # n-2422 rule 24 experience plants (OPS-LANE-RESPOND v15 contract)
+    er = "section-zero/jobs/plans/hq/lane_wakeup/Execute/20261217-0400-resp.md"
+    et = er[: -len("-resp.md")] + ".md"; elog = er[: -len("-resp.md")] + "-resp.session.log"
+    eresp = ("re: 20261217-0400\npicked: X-1 (PDF-X@v1)\ntldr_commit: queued TLDR-0400\n"
+             "agent_session: s1\nsession_log: plans/hq/lane_wakeup/Execute/20261217-0400.session.log\n"
+             "decision: accept\nflow: none\na1: done TLDR-0400\nfindings routed: none\n")
+    etldr = "picked: X-1 (PDF-X@v1)\ncommit: queued TLDR-0400\nactions:\n1. run\n"
+    def EXP(resp): return validate([er, elog], set(), {er: resp, et: etldr, elog: good_log})
+    assert any("experience" in e for e in EXP(eresp)); ok += 1                       # accept+picked, no line refused
+    assert EXP(eresp + "experience: none | type: PDF-X\n") == []; ok += 1          # with line passes
+    assert EXP(eresp + "experience: minor | type: PDF-Y | t | L\u00d7I=3 | parked: plans/job_types/_later/PDF-Y.md\n"); ok += 1  # wrong type refused
+    assert EXP(eresp.replace("decision: accept", "decision: blocked \u2014 xxxxxxxxxx").replace("flow: none", "flow: escalated owner")) == []; ok += 1  # blocked exempt
+    assert validate([et], set(), {et: etldr}) == []; ok += 1                        # non-resp unaffected
     assert validate([inst], {inst}, {inst: LC("CLAIMABLE",0)}, {inst: LC("DONE",0)}); ok += 1     # DONE regression refused
     assert validate([inst], {inst}, {inst: LC("INVALIDATED",0)}, {inst: LC("DONE",0)}) == []; ok += 1  # DONE->INVALIDATED ok
     assert validate([inst], {inst}, {inst: LC("HELD",0)}, {inst: LC("CLAIMABLE",0)}) == []; ok += 1     # CLAIMABLE->HELD ok

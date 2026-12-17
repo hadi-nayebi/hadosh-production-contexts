@@ -97,7 +97,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U10-ravi-REG9
 type_version: 16
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'REGRESSION round REG9 (graduated PDF-SEGMENT v16 re-tested; run_kind test, no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL reopens the type
   as a proposal to Noema). Input: unit-10 locked transcript + compartment, never segmented in any test or regression round (rounds so far U6, U7, U8, U9, U11, U12, U13, U14). Aspect: unit-10 has the densest
@@ -177,6 +177,9 @@ history:
 - 2026-12-17T21:29:37+00:00 CLAIMED->RUNNING
 - 2026-12-17T21:29:37+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEGMENT-U10-ravi-REG9/segments.json
 - 2026-12-17T21:31:23+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
+- '2026-12-17T22:02:24+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-17T21:29:37+00:00, age 33m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T22:02:24+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T21:46:12+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-SEGMENT-U10-ravi-REG9/segments.json
@@ -189,6 +192,28 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-17T21:31:23+00:00'
+reassigned_from: noema-cross-review
+reassigned_to: check-review
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T21:29:37+00:00, age 33m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T22:02:24+00:00'
+reassign_check_evidence:
+- check file exit 0
+- check file exit 0
+- check hq_note exit 0
+- sha256 plans/job_instances/PDF-SEGMENT-U10-ravi-REG9/segments.json a2663a4466d745d13006aec4974b6017ab75a2cf1c3f9a88c99aa008e4869210
+- sha256 plans/job_instances/PDF-SEGMENT-U10-ravi-REG9/segments.json a2663a4466d745d13006aec4974b6017ab75a2cf1c3f9a88c99aa008e4869210
+- sha256 plans/job_instances/PDF-SEGMENT-U10-ravi-REG9.files/submit.md 5e62bcea1e342f396191f72c01121e3bedc54b250afa677e314f62e5f07311c7
+- sha256 plans/job_instances/PDF-SEGMENT-U10-ravi-REG9/segments.json a2663a4466d745d13006aec4974b6017ab75a2cf1c3f9a88c99aa008e4869210
+reviewed_at: '2026-12-17T22:02:24+00:00'
+review_wait_minutes: 32.8
+review:
+  by: check-review
+  verdict: 'yes'
+  evidence: 'check-review after review-deadline reassignment from noema-cross-review (age 33m > 30m): deliverable checks rerun verbatim green + output hashes recomputed; check file exit 0; check file exit
+    0; check hq_note exit 0; sha256 plans/job_instances/PDF-SEGMENT-U10-ravi-REG9/segments.json a2663a4466d745d13006aec4974b6017ab75a2cf1c3f9a88c99aa008e4869210; sha256 plans/job_instances/PDF-SEGMENT-U10-ravi-REG9/segments.json
+    a2663a4466d745d13006aec4974b6017ab75a2cf1c3f9a88c99aa008e4869210; sha256 plans/job_instances/PDF-SEGMENT-U10-ravi-REG9.files/submit.md 5e62bcea1e342f396191f72c01121e3bedc54b250afa677e314f62e5f07311c7;
+    sha256 plans/job_instances/PDF-SEGMENT-U10-ravi-REG9/segments.json a2663a4466d745d13006aec4974b6017ab75a2cf1c3f9a88c99aa008e4869210'
+  at: '2026-12-17T22:02:24+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
