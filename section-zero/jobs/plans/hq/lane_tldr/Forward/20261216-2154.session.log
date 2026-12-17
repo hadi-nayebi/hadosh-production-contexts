@@ -1,0 +1,11 @@
+session_id: fwd2154-df643cc115e74c86b65fd1e89bb60a83
+RUN sync fresh head 2bb7eb5b4a384331738f313b86575675fc58a66b diff-first fetch 12 fetch_gate exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 lanes.noema.yaml Forward builder max_claimed 1; sync set verified; 2133 resp owed one wake, 2127 resp landed
+RUN independent scan 2 CLAIMABLE side:noema (ASSET-ADOPT-U8T-noema-R7, PDF-FRESH-CHECK-U14-noema-R5)
+RUN lane_wake --lane Forward --worker Forward-2154 --side noema --claim SZ_HEAD_SHA=2bb7eb5b exit 0 CLAIMED ASSET-ADOPT-U8T-noema-R7 kill_at 2026-12-17T03:06:12+00:00 mint-on-claim nothing
+DECIDE claim must land in git before work; pace guard 198/200 waited, claim commit a233420b1870 landed readback byte-identical exit 0
+RUN fetch pinned PDF+REF blobs + fresh asset_checks.py; sha256 PDF=pdf_sha REF=evidence_sha grep asset_path exit 0 pages 10 bytes 6029425 no duplicate
+DECIDE exact key set entry, no nested extras (later/ASSET-ADOPT parked minor); pure-append registry diff
+RUN append ADOPT-U8-STORYBOARD-V2-PDF, submit note, jobs.py seal SUBMITTED own 3.9 exit 0
+RUN deliverable checks verbatim registry_entry/diff_scope/hq_note 3/3 exit 0
+SKIP ravi cross-review fallback and minting per lane contract; stars before backlog
