@@ -1,0 +1,31 @@
+session_id: ctx-worker-ed1023e9-2edf-4d6f-8034-30403cba2cc3
+11:11:46 step 1 RUN ls lane_wakeup/Context + check OPS-LANE-WAKEUP exists
+11:11:46 step 1 EXIT 0 stamp=20261217-1111 log created, dir listed
+11:11:59 step 2 RUN cat plans/hq/lane_wakeup/Context/20261217-1109.md
+11:11:59 step 2 EXIT 0 previous TLDR read
+11:12:08 step 3 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+11:12:08 step 3 EXIT 0 type file read
+11:12:14 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse FETCH_HEAD
+11:12:16 step 4 EXIT 0 fetch done (see output)
+11:12:27 step 5 RUN head -40 plans/hq/lane_wakeup/Context/20261217-1109-resp.md
+11:12:27 step 5 EXIT 0 prev resp head read
+11:12:36 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1111 --side ravi --claim
+11:13:02 step 6 EXIT 4 lane_wake output in scratch ctx-1111-lane_wake.txt
+11:13:13 step 7 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+11:13:13 step 7 EXIT 0 asks seen
+11:13:21 step 8 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+11:13:21 step 8 EXIT 0 asks open captured scratch ctx-1111-asks-open.txt
+11:13:27 step 9 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+11:13:27 step 9 EXIT 0 lens printed
+11:13:48 step 10 RUN grep jobcommit 20261217-1109.session.log; ls -l plans/hq/asks.jsonl; TZ=America/New_York date +%H:%M:%S
+11:13:48 step 10 EXIT 0 prev jobcommit form + asks ledger + clock
+11:14:12 DECIDE picked none exit4 is mint/lane-map fault repeat A-47/A-301, no new ask minted, repeat existing asks only
+11:14:12 step 11 RUN python3 assemble TLDR 20261217-1111.md from asks-open capture
+11:14:12 step 11 EXIT 0 TLDR assembled
+11:14:20 step 12 RUN OPS-LANE-WAKEUP deliverable check1 on 20261217-1111.md (report_file substituted)
+11:14:21 step 12 EXIT 1 deliverable check1
+11:14:36 DECIDE step12 failure was my split(---) extraction truncating front matter (A-158 family), not TLDR; rerun parsing --- lines, session counts updated RUN 14 DECIDE 2
+11:14:36 step 13 RUN sed session counts in TLDR + OPS-LANE-WAKEUP deliverable check1 line-parsed front matter
+11:14:36 step 13 EXIT 0 deliverable check1 rerun
+11:14:49 step 14 RUN python3 plans/context/jobcommit.py TLDR-1111 "Context wakeup picked none" --files plans/hq/lane_wakeup/Context/20261217-1111.md plans/hq/lane_wakeup/Context/20261217-1111.session.log plans/hq/asks.jsonl --author ravi
+11:14:50 step 14 EXIT 0 jobcommit TLDR-1111

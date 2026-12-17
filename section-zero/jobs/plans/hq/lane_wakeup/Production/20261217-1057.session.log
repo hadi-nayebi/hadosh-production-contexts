@@ -1,0 +1,18 @@
+session_id: prod-worker-20261217-1057-59949
+10:57:18 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?
+10:57:20 step 1 EXIT 0 fatal: failed to run repack
+10:57:20 step 2 RUN cat plans/hq/lane_wakeup/Production/20261217-1055.md; echo ---RESP---; cat plans/hq/lane_wakeup/Production/20261217-1055-resp.md
+10:57:20 step 2 EXIT 0 findings routed: F1 [L:picker] F2 [L:mint] F3 [L:engine] F4 [L:respond]
+10:57:31 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1057 --side ravi --run-kind production --claim; echo lane_exit=$?
+10:57:49 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; echo seen_exit=$?; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next; echo lens_exit=$?
+10:57:49 step 4 EXIT 0 lens_exit=0
+10:57:56 step 3 EXIT 0 lane_exit=4
+10:58:04 step 5 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod1057-asks.txt; echo asks_exit=$?; wc -l ~/workspace/scratch/prod1057-asks.txt; head -5 ~/workspace/scratch/prod1057-asks.txt
+10:58:04 step 5 EXIT 0 🔴 REPEATED A-111 LANE · close missing OPS-LANE-RESPOND resp for Production 20261216-2247 TLDR (resp-debt debt=1) · evidence: Production 2253 lane_wake exit 4 ESCALATION resp-debt d
+10:58:04 step 6 RUN git -C ~/workspace/section-zero/repo rev-parse --short=12 FETCH_HEAD; grep -m1 -i 'generated' plans/plan/PIPELINE.md; grep -E 'claimable|CLAIMABLE-AHEAD|stars|instances' plans/plan/PIPELINE.md | head -12; grep -l '^lifecycle: CLAIMABLE' plans/job_instances/*.md
+10:58:04 step 6 EXIT 0 plans/job_instances/PDF-LEGIBILITY-U9-noema-R14.md
+10:58:20 DECIDE picked none exit4 caught up, no new ask (all repeats A-305/A-208/A-122/A-298), lens production
+10:58:37 step 7 RUN write plans/hq/lane_wakeup/Production/20261217-1057.md (51 repeated asks appended)
+10:58:37 step 7 EXIT 0 67 lines
+10:58:44 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1057 "Production wakeup 1057 picked none" --files plans/hq/lane_wakeup/Production/20261217-1057.md plans/hq/lane_wakeup/Production/20261217-1057.session.log --author ravi
+10:58:50 step 8 EXIT 0 QUEUED TLDR-P1057 depth 61

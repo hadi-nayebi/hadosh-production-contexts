@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261217-1059-a7f3c91e
+10:59:31 step 1 RUN git fetch + read OPS-LANE-WAKEUP type
+10:59:41 step 1 EXIT 0 fetch done, OPS-LANE-WAKEUP v15 read
+10:59:41 step 2 RUN asks seen/open/lens + prev pair ls
+10:59:49 step 2 EXIT 0 asks seen/open/lens=production, prev 1056 paired
+10:59:49 step 3 RUN cat prev TLDR 1056
+10:59:58 step 3 EXIT 0 prev 1056 picked none, paired resp present
+10:59:58 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1059 --side ravi --claim
+11:00:40 step 4 EXIT 4 NONE claimable, SKIPPED noema LEGIBILITY x3 + ravi R13/R14 own-side SUBMITTED, mint-on-empty left all, resp-debt debt=6 oldest 20261216-0944, blocked own PDF-PANEL-IMAGE-U7S2P4-ravi-REG1
+11:00:40 DECIDE picked none MINIMAL; repeat asks A-47/A-99/A-166/A-209/A-301, no new ask (never reword repeated)
+11:00:40 step 5 RUN FETCH_HEAD + asks open capture + build TLDR
+11:01:00 step 5 EXIT 0 TLDR built 72 lines 51 asks A-47..A-342
+11:01:00 step 6 RUN bound-line validation grep counts
+11:01:08 step 6 EXIT 0 bound lines x1 each, 51 repeated asks, 5 target lines, session_id first line
+11:01:08 step 7 RUN python3 plans/context/jobcommit.py TLDR-1059 Context wakeup picked none --files TLDR session.log --author ravi
+11:01:19 step 7 EXIT 0 QUEUED TLDR-1059 3 files depth 6
+11:01:19 step 8 RUN verify TLDR file + session counts
+11:01:19 step 8 EXIT 0 TLDR+log present, commit queued not landed

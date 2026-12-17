@@ -1,0 +1,21 @@
+session_id: prod-worker-20261217-1105-c7e1
+11:06:07 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short FETCH_HEAD
+11:06:08 step 1 EXIT 0 27b9a242b
+11:06:08 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+11:06:08 step 2 EXIT 0 seen
+11:06:08 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+11:06:08 step 3 EXIT 0 🔴 REPEATED A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Production 1913 ASSET-ADOPT-U7T-ravi-R6 BLOCKED: REF.
+11:06:08 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+11:06:08 step 4 EXIT 0 allocation
+11:06:08 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1105 --side ravi --run-kind production --claim
+11:06:38 step 5 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-FRESH-CHECK-U6-noema-R12']
+11:06:38 step 6 RUN head -60 plans/plan/PIPELINE.md 2>/dev/null || ls plans/plan/PIPELINE*
+11:06:38 step 6 EXIT 0 # PIPELINE — testing / graduated / next (generated 2026-12-17T15:48:42Z by core/jobs/pipeline.py; do not hand-edit)
+11:06:38 step 7 RUN grep -l '^lifecycle: CLAIMABLE' plans/job_instances/*.md 2>/dev/null | head -20; echo count=$(grep -l '^lifecycle: CLAIMABLE' plans/job_instances/*.md 2>/dev/null | wc -l)
+11:06:38 step 7 EXIT 0 plans/job_instances/PDF-LEGIBILITY-U14-noema-R13.md
+11:06:38 step 8 RUN grep -E '^(exit|lesson|diagnosis):' plans/hq/lane_wakeup/Production/20261217-1102-resp.md || echo no-exit-lines
+11:06:38 step 8 EXIT 0 exit: none
+11:06:38 DECIDE picked per lane_wake exit 4; see TLDR
+11:07:06 step 9 RUN write TLDR plans/hq/lane_wakeup/Production/20261217-1105.md with open asks verbatim
+11:07:06 step 9 EXIT 0 wrote 30634 chars, 51 open asks
+11:07:06 step 10 RUN python3 plans/context/jobcommit.py TLDR-P1105 "Production 1105 picked none caught up" --files plans/hq/lane_wakeup/Production/20261217-1105.md plans/hq/lane_wakeup/Production/20261217-1105.session.log --author ravi

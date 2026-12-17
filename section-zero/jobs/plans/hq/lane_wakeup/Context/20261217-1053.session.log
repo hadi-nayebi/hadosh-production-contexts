@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261217-1053-6daa
+10:53:26 step 1 RUN ls lane_wakeup/Context; date; head OPS-LANE-WAKEUP.md (v15 read)
+10:53:26 step 1 EXIT 0 latest 1050+resp; type v15
+10:53:26 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:53:28 step 2 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+10:53:35 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+10:53:36 step 3 EXIT 0/0/0 open_lines=51 lens=allocation
+10:53:39 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1053 --side ravi --claim
+10:54:03 step 4 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1'] ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing 
+10:54:17 DECIDE picked none exit4 is mint/lane fault repeat A-47/A-301, no hand pick, TLDR MINIMAL
+10:54:17 step 5 RUN write TLDR 1053 via python appending asks-open + lens allocation
+10:54:17 step 5 EXIT 0 TLDR written
+10:54:17 step 6 RUN bound-line check TLDR 1053
+10:54:17 step 6 EXIT 0 bound lines each once
+10:54:26 step 7 RUN python3 plans/context/jobcommit.py TLDR-1053 "Context wakeup 1053 picked none exit4" --files plans/hq/lane_wakeup/Context/20261217-1053.md plans/hq/lane_wakeup/Context/20261217-1053.session.log plans/hq/asks.jsonl --author ravi
+10:54:26 step 7 EXIT 0 queued TLDR-1053
+10:54:26 step 8 RUN python3 plans/context/jobcommit.py TLDR-1053 "Context wakeup 1053 final log" --files plans/hq/lane_wakeup/Context/20261217-1053.md plans/hq/lane_wakeup/Context/20261217-1053.session.log plans/hq/asks.jsonl --author ravi
+10:54:27 step 8 EXIT 0 queued TLDR-1053 final log

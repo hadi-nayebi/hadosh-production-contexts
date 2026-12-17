@@ -1,0 +1,13 @@
+session_id: prod-worker-20261217-1111-1797523889
+11:11:36 step 1 RUN git fetch + read prev wake/resp
+11:11:46 step 1 EXIT 0 fetch exit0 gc/shallow repack fatal, prev 1108+resp read exit none
+11:11:46 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1111 --side ravi --run-kind production --claim
+11:12:31 step 2 EXIT 4 NONE claimable skipped 3 noema LEGIBILITY blocked own FRESH-CHECK-U6-noema-R12
+11:12:31 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+11:12:38 step 3 EXIT 0 asks seen/open 52 lines lens production
+11:12:38 step 4 RUN grep PIPELINE head + grep -l lifecycle CLAIMABLE instances + git FETCH_HEAD
+11:13:10 step 4 EXIT 0 PIPELINE gen 2026-12-17T15:48:42Z claimable 3 stars 38/505 local CLAIMABLE exactly 3 skipped noema; origin head e84b57d5f
+11:13:10 DECIDE picked none caught up, no new ask, repeats A-305/A-208/A-122/A-298 not reworded
+11:13:10 step 5 RUN write TLDR 20261217-1111.md assembling open asks
+11:13:17 step 5 EXIT 0 TLDR written 51 open asks
+11:13:17 step 6 RUN python3 plans/context/jobcommit.py TLDR-P1111 ... --files TLDR session.log (+asks.jsonl if changed)

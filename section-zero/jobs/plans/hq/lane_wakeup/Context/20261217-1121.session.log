@@ -1,0 +1,15 @@
+session_id: aec15305-a871-4cbc-af0c-f26aaf4073cd
+11:21:54 step 1 RUN git fetch origin muse/sz-jobs; ls OPS-LANE-WAKEUP
+11:21:54 step 1 EXIT 0 fetch attempted, gc/shallow.lock warning; type file exists
+11:22:04 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1121 --side ravi --claim
+11:22:44 step 2 EXIT 0 REVIEW-DEADLINE PDF-LEGIBILITY-U9-ravi-R14: reassigned -> fallback-lane REVIEW-DEADLINE commit: RD-Context-16223854 exit 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blo
+11:22:55 step 3 RUN read instance + submit + checklist; ls deliverables
+11:23:03 step 4 RUN rerun 6 deliverable checks verbatim from instance front matter
+11:23:09 step 5 RUN sample claims: sha, pdffonts, pages silent, caption math, lifecycle
+11:23:13 step 6 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+11:23:15 step 4 EXIT 0 checks 6/6 exit 0 verbatim
+11:23:15 step 5 EXIT 0 sha match, PatrickHand only, silent P5, caption 8.06 normalised 21.76, IN_REVIEW Production-1047
+11:23:15 step 6 EXIT 0 asks seen/open/lens exit 0, 51 repeated, lens growth
+11:23:30 DECIDE review evidence supports yes: 6/6 checks, 5 sampled claims correct; silent-null is type shape repeat A-136, not maker fault; worker does not stamp
+11:23:34 step 7 RUN jobcommit TLDR-1121
+11:23:38 step 7 EXIT 35 jobcommit refused instance not in files; retry with instance+deliverables

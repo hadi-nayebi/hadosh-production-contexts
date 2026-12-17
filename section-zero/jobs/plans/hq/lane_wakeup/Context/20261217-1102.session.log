@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261217-1102-8f54ec63
+11:02:42 step 1 RUN git fetch muse/sz-jobs + prev pair ls
+11:02:44 step 1 EXIT 0 fetch attempted, prev 1059 paired resp present
+11:02:53 step 2 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+11:02:54 step 2 EXIT 0 asks seen/open captured, lens next read
+11:03:02 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1102 --side ravi --claim
+11:03:56 step 3 EXIT 4 lane_wake output captured
+11:04:22 DECIDE picked none MINIMAL exit4; repeat asks A-47/A-99/A-166/A-209/A-301, no new ask
+11:04:22 step 4 RUN build TLDR from asks-open capture
+11:04:22 step 4 EXIT 0 TLDR built
+11:04:30 step 5 RUN bound-line validation + asks ledger status
+11:04:31 step 5 EXIT 0 bound lines x1, 51 repeated, 5 targets
+11:04:36 step 6 RUN python3 plans/context/jobcommit.py TLDR-1102 Context wakeup picked none --files TLDR session.log asks.jsonl --author ravi
+11:04:37 step 6 EXIT 0 jobcommit TLDR-1102
+11:04:45 step 7 RUN verify TLDR+log present, queued not landed
+11:04:45 step 7 EXIT 0 TLDR+log present, commit queued TLDR-1102 depth 74

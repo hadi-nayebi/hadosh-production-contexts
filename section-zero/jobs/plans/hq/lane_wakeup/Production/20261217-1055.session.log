@@ -1,0 +1,18 @@
+session_id: prod-worker-20261217-1055-25d1a496
+10:55:19 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git rev-parse --short=12 FETCH_HEAD
+10:55:21 step 1 EXIT 0 fetch fetch_exit:0 760626e745c5  warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+10:55:27 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1055 --side ravi --run-kind production --claim
+10:55:50 step 2 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-FRESH-CHECK-U6-noema-R12'] SKIPPED PDF-LEGIBILITY-U6-noema-R10: side noema != ravi SKIPPED PDF-LEGIBILITY-U14-noema-R13: side noema != ravi 
+10:55:56 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+10:55:56 step 4 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+10:55:56 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:55:57 step 3 EXIT 0 seen done
+10:55:57 step 4 EXIT 0 open 51 lines
+10:55:57 step 5 EXIT 0 lens truth 
+10:56:01 step 6 RUN grep PIPELINE head/claimable + grep -l lifecycle CLAIMABLE instances
+10:56:01 step 6 EXIT 0 pipeline checked
+10:56:26 step 7 RUN write TLDR plans/hq/lane_wakeup/Production/20261217-1055.md with open asks
+10:56:26 step 7 EXIT 0 TLDR written
+10:56:26 DECIDE caught up, no new MINT ask (A-305/A-298/A-208/A-122 repeats)
+10:56:36 step 8 RUN python3 plans/context/jobcommit.py TLDR-P1055 "Production wakeup 1055 picked none caught up" --files plans/hq/lane_wakeup/Production/20261217-1055.md plans/hq/lane_wakeup/Production/20261217-1055.session.log plans/hq/asks.jsonl --author ravi
+10:56:37 step 8 EXIT 0 jobcommit TLDR-P1055

@@ -1,0 +1,40 @@
+session_id: testb-worker-20261217104652-54481
+10:46:58 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:47:00 step 1 EXIT 0 fresh git fetch
+10:47:08 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+10:47:08 step 2 EXIT 0 type read
+10:47:13 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+10:47:13 step 3 EXIT 0 asks seen/open/lens in scratch/testb1046-asks.txt
+10:47:18 step 4 RUN cat plans/hq/lane_wakeup/TestB/20261217-1043.md
+10:47:18 step 4 EXIT 0 previous TLDR read
+10:47:23 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1046 --side ravi --claim
+10:47:59 step 5 EXIT 0 lane_wake result in scratch/testb1046-lane_wake.txt
+10:48:02 step 6 RUN cat ~/workspace/scratch/claims/TestB-1046-PDF-LEGIBILITY-U14-ravi-R13.md
+10:48:02 step 6 EXIT 0 instructions part1 read
+10:48:08 step 7 RUN sed -n '200,565p' instructions file (standards/skill/style/type)
+10:48:08 step 7 EXIT 0 instructions structure grep
+10:48:16 step 8 RUN sed -n '437,500p;549,565p' instructions; cat instance
+10:48:16 step 8 EXIT 0 skill/V43/instance read
+10:48:30 step 9 RUN read HISTORY 6 files (heads) + verify source shas + pdffonts/pdfinfo
+10:48:30 step 9 EXIT 0 history+source verify
+10:48:38 step 10 RUN pdftotext -layout unit-14.pdf; pages.json panel map
+10:48:38 step 10 EXIT 0 text+pages read
+10:48:45 step 11 RUN pdftohtml -xml fontspec sizes + render pdftoppm 400
+10:48:48 step 11 EXIT 0 fontsizes+renders
+10:48:57 step 12 RUN grep PatrickHand checklists prior convention
+10:48:57 step 12 EXIT 0 prior convention
+10:49:14 step 13 RUN read plans/AGENTS.md + prior submit + jobs.py seal --help
+10:49:14 step 13 EXIT 0 agents/submit/seal-help
+10:49:14 DECIDE all 10 panels pass V43: PatrickHand-Regular not banned, 12pt caption 8.06px@400 normalised 21.8>=9, captions viewed readable on renders 2-4, words match pages.json balloons
+10:49:23 step 14 RUN write checklist.json + submit.md (10 panels pass V43 8.06px@400 PatrickHand-Regular)
+10:49:23 step 14 EXIT 0 checklist+submit written
+10:49:27 step 15 RUN 6 deliverable checks verbatim from instance fm
+10:49:28 step 15 EXIT 0 checks run
+10:49:36 step 16 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U14-ravi-R13 --output plans/job_instances/PDF-LEGIBILITY-U14-ravi-R13/checklist.json
+10:49:37 step 16 EXIT 0 seal
+10:49:54 step 17 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C147 --what Enqueue PDF-LEGIBILITY mint fills ahead (mint-on-claim depth short ravi1, backlog freeze, no usable fill)
+10:49:54 step 17 EXIT 0 ask added
+10:50:14 step 18 RUN write TLDR 20261217-1046.md with asks warning line
+10:50:14 step 18 EXIT 0 TLDR written
+10:50:28 step 19 RUN python3 plans/context/jobcommit.py TLDR-B1046 TestB-1046-PDF-LEGIBILITY-U14-ravi-R13 --files plans/job_instances/PDF-LEGIBILITY-U14-ravi-R13.md plans/job_instances/PDF-LEGIBILITY-U14-ravi-R13/checklist.json plans/job_instances/PDF-LEGIBILITY-U14-ravi-R13/render-1.png plans/job_instances/PDF-LEGIBILITY-U14-ravi-R13/render-2.png plans/job_instances/PDF-LEGIBILITY-U14-ravi-R13/render-3.png plans/job_instances/PDF-LEGIBILITY-U14-ravi-R13/render-4.png plans/job_instances/PDF-LEGIBILITY-U14-ravi-R13.files/submit.md plans/hq/lane_wakeup/TestB/20261217-1046.md plans/hq/lane_wakeup/TestB/20261217-1046.session.log plans/hq/asks.jsonl --author ravi
+10:50:28 step 19 EXIT 0 jobcommit done

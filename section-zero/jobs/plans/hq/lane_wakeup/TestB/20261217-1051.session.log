@@ -1,0 +1,12 @@
+session_id: testb-worker-202612171051-22673
+10:51:13 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:51:15 step 1 EXIT 0 fresh git fetch
+10:51:15 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-testb-lane-tldr
+10:51:16 step 2 EXIT 0 asks in scratch/testb1051-asks.txt
+10:51:21 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1051 --side ravi --claim
+10:51:49 step 3 EXIT 4 lane_wake result in scratch/testb1051-lane_wake.txt
+10:52:16 step 4 RUN write TLDR 20261217-1051.md picked-none with asks warning/lens/ask lines
+10:52:16 DECIDE picked none is mint/backlog-freeze fault: candidates only noema-side or own-side SUBMITTED, mint-on-empty refused cap2; repeat A-324/A-351 not reworded as new asks
+10:52:16 step 4 EXIT 0 TLDR written
+10:52:16 step 5 RUN python3 plans/context/jobcommit.py TLDR-B1051 TestB-1051-picked-none --files plans/hq/lane_wakeup/TestB/20261217-1051.md plans/hq/lane_wakeup/TestB/20261217-1051.session.log plans/hq/asks.jsonl --author ravi
+10:52:16 step 5 EXIT 0 jobcommit done

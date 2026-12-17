@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261217-1047-acdbb666
+10:47:46 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; read OPS-LANE-WAKEUP v15 + prev 1044 TLDR/resp
+10:47:49 step 1 EXIT 0 fetch exit 0, prev 1044 TLDR+resp present
+10:47:57 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+10:47:58 step 2 EXIT 0 asks seen/open/lens captured exits 0/0/0
+10:48:02 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1047 --side ravi --claim
+10:48:40 step 3 EXIT 4 lane_wake output in scratch ctx1047-lane.txt
+10:48:59 DECIDE picked none exit4 mint/lane-map fault, TLDR MINIMAL, existing asks A-47/A-99/A-166/A-209/A-301 cover findings no duplicate add
+10:48:59 step 4 RUN write TLDR 1047 via python appending asks-open + lens growth
+10:48:59 step 4 EXIT 0 TLDR written
+10:49:06 step 5 RUN bound-line check TLDR 1047
+10:49:06 step 5 EXIT 0 bound lines each once
+10:49:06 step 6 RUN python3 plans/context/jobcommit.py TLDR-1047 "Context wakeup 1047 picked none exit4" --files plans/hq/lane_wakeup/Context/20261217-1047.md plans/hq/lane_wakeup/Context/20261217-1047.session.log plans/hq/asks.jsonl --author ravi
+10:49:07 step 6 EXIT 0 queued TLDR-1047
+10:49:13 step 7 RUN python3 plans/context/jobcommit.py TLDR-1047 "Context wakeup 1047 final log" --files plans/hq/lane_wakeup/Context/20261217-1047.md plans/hq/lane_wakeup/Context/20261217-1047.session.log plans/hq/asks.jsonl --author ravi
+10:49:15 step 7 EXIT 0 queued TLDR-1047 final log

@@ -1,0 +1,15 @@
+session_id: prod-worker-20261217-1121-1797524514
+11:21:54 step 1 RUN read OPS-LANE-WAKEUP.md plans/AGENTS.md prev 1117 TLDR+resp
+11:21:54 step 1 EXIT 0 prev picked none caught up, resp exit none repeat A-298
+11:21:54 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+11:21:54 step 2 EXIT 0 seen/open/lens ok lens=allocation open=51 lines
+11:21:54 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+11:21:58 step 3 EXIT 0 fatal: shallow file has changed since we read it fetch:128 b4bc46cab 
+11:22:01 DECIDE fetch exit 128 shallow changed repeat A-122, FETCH_HEAD b4bc46cab readable, proceed to picker
+11:22:01 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1121 --side ravi --run-kind production --claim
+11:22:38 step 4 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-FRESH-CHECK-U6-noema-R12'] SKIPPED PDF-LEGIBILITY-U6-noema-R10: side noema != ravi SKIPPED PDF-LEGIBILITY-U14-noema-R13: side noema != ravi NONE claimable. Every candidate was skipped (
+11:22:42 step 5 RUN grep PIPELINE claimable/stars + grep CLAIMABLE job_instances
+11:22:42 step 5 EXIT 0 pipeline+claimable checked
+11:22:56 step 6 RUN write TLDR 20261217-1121.md (critique x2: picked-none shape, stamps none/none, checks 1/1, queued id)
+11:22:56 step 6 EXIT 0 TLDR written with 51 open asks reprinted
+11:22:56 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1121 wakeup --files TLDR session.log --author ravi

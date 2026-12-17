@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261217-1050-a7f3
+10:50:42 step 1 RUN ls lane_wakeup/Context; date; head OPS-LANE-WAKEUP.md
+10:50:42 step 1 EXIT 0 latest 1047 no resp yet; type v15 read
+10:50:48 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+10:50:50 step 2 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+10:50:57 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+10:50:57 step 3 EXIT 0/0/0 seen/open/lens captured open_lines=51 lens=communication
+10:51:05 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1050 --side ravi --claim
+10:51:37 step 4 EXIT 4 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1'] ESCALATION resp-debt Context debt=6 oldest 20261216-0944: builder pick NOT blocked (OPS-LANE-TLDR v12 escalation-only, n-2348); agent/main close the missing 
+10:51:47 step 5 RUN git status --porcelain plans/hq/asks.jsonl plans/hq/lane_wakeup/Context/20261217-1050*; grep -c REPEATED scratch asks; date
+10:51:47 step 5 EXIT 0 status checked; open asks counted
+10:51:47 DECIDE picked none exit4 is mint/lane fault repeat A-47/A-301, no hand pick, TLDR MINIMAL
+10:52:08 step 6 RUN write TLDR 1050 via python appending asks-open + lens communication
+10:52:08 step 6 EXIT 0 TLDR written asks=52
+10:52:14 step 7 RUN bound-line check TLDR 1050
+10:52:14 step 7 EXIT 0 bound lines each once
+10:52:14 step 8 RUN python3 plans/context/jobcommit.py TLDR-1050 "Context wakeup 1050 picked none exit4" --files plans/hq/lane_wakeup/Context/20261217-1050.md plans/hq/lane_wakeup/Context/20261217-1050.session.log plans/hq/asks.jsonl --author ravi
+10:52:16 step 8 EXIT 0 queued TLDR-1050
+10:52:21 step 9 RUN python3 plans/context/jobcommit.py TLDR-1050 "Context wakeup 1050 final log" --files plans/hq/lane_wakeup/Context/20261217-1050.md plans/hq/lane_wakeup/Context/20261217-1050.session.log plans/hq/asks.jsonl --author ravi
+10:52:22 step 9 EXIT 0 queued TLDR-1050 final log

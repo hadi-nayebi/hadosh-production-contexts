@@ -1,0 +1,41 @@
+session_id: b27383dc-93c9-43da-b967-7c22206e2a4e
+11:16:51 step 1 RUN cd ~/workspace/section-zero/polish && pwd && date && ls plans/job_types/ops/OPS-LANE-WAKEUP.md plans/core/jobs/lane_wake.py plans/hq/asks.py; mkdir -p plans/hq/lane_wakeup/Context ~/workspace/scratch
+11:16:51 step 1 EXIT 0 polish dir present, type/lane_wake/asks present, stamp 20261217-1116
+11:16:55 step 2 RUN python3 -c uuid4
+11:16:55 step 2 EXIT 0 session id generated
+11:17:07 step 3 RUN cat plans/AGENTS.md plans/job_types/ops/OPS-LANE-WAKEUP.md
+11:17:19 step 3 EXIT 0 plans/AGENTS 32 lines, OPS-LANE-WAKEUP v15 104 lines
+11:17:19 step 4 RUN cat plans/job_types/AGENTS.md; ls -t plans/hq/lane_wakeup/Context/ | head -20
+11:17:28 step 4 EXIT 0 job_types AGENTS read; previous wake 1111 with resp present
+11:17:28 step 5 RUN cat plans/hq/lane_wakeup/Context/20261217-1111.md plans/hq/lane_wakeup/Context/20261217-1111-resp.md; cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git rev-parse FETCH_HEAD
+11:17:35 step 5 EXIT 0 prev 1111 picked none with resp; fetch exit 0 shallow.lock fatal FETCH_HEAD d2b53afd8566
+11:17:35 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1116 --side ravi --claim > ~/workspace/scratch/ctx1116-lane_wake.txt 2>&1; echo exit:$?
+11:17:53 DECIDE picker backgrounded >10s; run ASK CONTRACT seen/open/lens while waiting, no poll/re-run
+11:17:53 step 7 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx1116-asks-open.txt; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+11:18:01 step 7 EXIT 0 asks seen/open exit 0, 51 open lines, lens production
+11:18:01 step 8 RUN grep -oE "A-[0-9]+" ~/workspace/scratch/ctx1116-asks-open.txt | head -60 | tr "
+" " "
+11:18:28 step 8 EXIT 0 51 REPEATED asks same ids as 1111
+11:18:28 step 9 RUN tail -30 ~/workspace/scratch/ctx1116-lane_wake.txt
+11:18:33 step 6 EXIT 0 CLAIMED PDF-LEGIBILITY-U9-noema-R14 other-side 30m kill 16:38:12Z INJECTED line in picker output
+11:18:33 step 9 EXIT 0 tail shows CLAIMED + INJECTED + instructions file 564 lines
+11:18:44 step 10 RUN read instructions file Context-1116-PDF-LEGIBILITY-U9-noema-R14.md 564 lines
+11:18:44 step 10 EXIT 0 objective U9 REG5 pdf sha256 6c5ca92d, 12 panels 4 pages, V43 min 9, type v16
+11:18:44 step 11 RUN wc -l history 6 files; head each
+11:18:55 step 11 EXIT 1 history 6 files read (TestB1114/resp, _later, TestB1110 log; CAL8 grep empty exit1) lessons: renders must land, null caption fail, main-balloon
+11:18:55 step 12 RUN python3 parse front matter claimed + CAL8 instances
+11:19:11 step 12 EXIT 0 claimed Context-1116 panel_ids 12 S1:P1..S5:P12 min9 banned default-sans; pdf sha match record, PatrickHand only, 4pp 595.44pt
+11:19:11 step 13 RUN mkdir instance dir; pdftoppm -png -scale-to-x 400 -scale-to-y -1 unit-09.pdf render_prefix; ls renders; python fitz text extract
+11:20:01 step 13 EXIT 0 renders 1-4 at 400px viewed; captions 12pt PatrickHand, P5 silent no caption (pages.json silent_panel_ids), others legible dark-on-white
+11:20:01 DECIDE text-operators caption_px=12*400/595.44=8.06 normalised 21.77 pass V43; S2:P5 null fail V5 fix PDF-SEG-IMAGE silent by design, null-pass refused by check
+11:20:01 step 14 RUN write checklist.json + submit.md; run 6 deliverable checks verbatim
+11:20:05 step 14 EXIT 0 checklist+submit written, checks 6/6 exit 0 verbatim
+11:20:05 step 15 RUN python3 plans/core/jobs/jobs.py seal --help
+11:20:09 step 15 EXIT 0 seal --output --no-commit available
+11:20:09 step 16 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U9-noema-R14 --no-commit --output "U9 R14 legibility: 11 pass caption 8.06@400 normalised 21.77 PatrickHand, S2:P5 silent null fail, checks 6/6"
+11:20:33 step 16 EXIT 0 sealed SUBMITTED own 2.0 claimed 11:18:12 submitted 11:20:10 EST
+11:20:33 step 17 RUN write TLDR 20261217-1116.md critique x2 bound lines + asks append
+11:20:39 step 17 EXIT 0 TLDR written 72 lines critique1 bound shape ok
+11:20:39 step 18 RUN OPS-LANE-WAKEUP deliverable checks 1-2 verbatim report_file=1116.md lane=Context
+11:20:45 step 18 EXIT 0 wakeup checks tldr+instance exit 0 critique2 ok session RUN19 projected with commit step
+11:20:45 step 19 RUN python3 plans/context/jobcommit.py TLDR-1116 "Context-1116 PDF-LEGIBILITY-U9-noema-R14 submitted" --files instance+checklist+renders+submit+TLDR+sessionlog+asks --author ravi

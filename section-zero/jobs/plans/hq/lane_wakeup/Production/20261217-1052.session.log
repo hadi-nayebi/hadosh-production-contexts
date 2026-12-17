@@ -1,0 +1,26 @@
+session_id: prod-worker-20261217-1052-8b4646d5
+10:52:49 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git rev-parse FETCH_HEAD
+10:52:51 step 1 EXIT 0 fetch_exit:0
+10:52:51 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+10:52:51 step 2 EXIT 0 seen
+10:52:51 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+10:52:51 step 3 EXIT 0 🔴 REPEATED A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Production 19
+10:52:51 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:52:52 step 4 EXIT 0 allocation
+10:52:52 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1052 --side ravi --run-kind production --claim
+10:53:22 step 5 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-FRESH-CHECK-U6-noema-R12']
+10:53:52 step 6 RUN grep -m1 '^# PIPELINE' plans/plan/PIPELINE.md; grep -m1 'Claimable now' plans/plan/PIPELINE.md; grep -m1 'CLAIMABLE-AHEAD' plans/plan/PIPELINE.md; grep -m1 'PICKUP FUNNEL' plans/plan/PIPELINE.md
+10:53:52 step 6 EXIT 0 # PIPELINE — testing / graduated / next (generated 2026-12-17T15:48:42Z by core/jobs/pipeline.py; do not hand-edit)
+10:53:52 step 7 RUN grep -l '^lifecycle: CLAIMABLE' plans/job_instances/*.md
+10:53:52 step 7 EXIT 0 plans/job_instances/PDF-LEGIBILITY-U14-noema-R13.md
+10:53:52 step 8 RUN grep -E '^(exit|lesson|diagnosis):' plans/hq/lane_wakeup/Production/20261217-1047-resp.md; echo resp1047_checked
+10:53:52 step 8 EXIT 0 exit: pass
+10:53:52 step 9 RUN wc -l ~/workspace/scratch/prod1052-asks-open.txt; grep -oE 'A-[0-9]+' ~/workspace/scratch/prod1052-asks-open.txt | head -5
+10:53:52 step 9 EXIT 0 51 /home/hatch/workspace/scratch/prod1052-asks-open.txt
+10:53:52 DECIDE picked none exit4: 3 noema-side LEGIBILITY test rounds skipped, no ravi production claimable; caught up, graduation bottleneck, repeat A-305, no new ask
+10:54:16 step 10 RUN write TLDR plans/hq/lane_wakeup/Production/20261217-1052.md
+10:54:16 step 10 EXIT 0 wrote TLDR asks=51 ids=51
+10:54:16 step 11 RUN python3 coherence check TLDR bound lines picked-none (OPS-LANE-WAKEUP v15 deliverable 1 shapes)
+10:54:16 step 11 EXIT 0 coherence True
+10:54:27 step 12 RUN python3 plans/context/jobcommit.py TLDR-P1052 Production-1052-wakeup-picked-none --files plans/hq/lane_wakeup/Production/20261217-1052.md plans/hq/lane_wakeup/Production/20261217-1052.session.log plans/hq/asks.jsonl --author ravi
+10:54:30 step 12 EXIT 0 QUEUED TLDR-P1052 catalog/done rowless 3 files depth 49
