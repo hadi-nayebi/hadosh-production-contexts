@@ -1,0 +1,14 @@
+session_id: 5086ed79-43e5-42db-8e0e-e4cc24da2bfe
+17:08:38 step 1 RUN git fetch + read OPS-LANE-WAKEUP v15 + prev wake check
+17:08:50 step 1 EXIT 128 git fetch shallow-file-changed; prev 1700 paired resp present
+17:08:50 step 2 RUN git fetch retry + asks seen/open/lens
+17:09:07 step 2 EXIT 0 fetch aa286c952 asks open 56 lens growth
+17:09:07 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1708 --side ravi --claim
+17:09:41 step 3 EXIT 0 REVIEW OPS-LANE-RESPOND-ravi-R7 deadline-fallback, resp-debt2, blocked own R11/R20
+17:09:41 step 4 RUN read instance+type+deliverable+source TLDR
+17:09:55 step 4 EXIT 0 resp accept/pass a1/a2 done TLDR-1631 findings F1-F5 routed
+17:09:55 step 5 RUN jobs.py run-checks OPS-LANE-RESPOND-ravi-R7 + bound checks + team/hq/voice existence
+17:12:42 step 5 EXIT 0 run-checks/lesson/bind/side all 0; team+HQ bound, voice name mismatch
+17:12:42 DECIDE recommend verdict yes, route voice/HQ naming mismatch as finding+ask, checks 4/4
+17:13:19 step 6 RUN write TLDR 20261217-1708.md + jobcommit TLDR-B1708
+17:13:29 step 6 EXIT 0 TLDR written, jobcommit TLDR-B1708 queued (see output)

@@ -1,0 +1,152 @@
+[
+ {
+  "job_id": "TLDR-P1627",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1627 PDF-PANEL-IMAGE-U11S2P4-ravi-REG5 plate sealed",
+  "enqueued_at": 1797543222.5555353
+ },
+ {
+  "job_id": "TLDR-1702b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "fix",
+  "status": "done",
+  "what": "Context 1702 resp + PANEL U11S2P4 REG5 DONE fallback",
+  "enqueued_at": 1797545339.8975825
+ },
+ {
+  "job_id": "BACKLOG-1712n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2011.lock",
+   "hq/inbox_ravi/r-2011.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stale claim note r-2011",
+  "enqueued_at": 1797545572.5859556
+ },
+ {
+  "job_id": "TLDR-1709",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1709.md",
+   "hq/lane_wakeup/Context/20261217-1709.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1709 fallback review PDF-SEG-IMAGE-U7S3-ravi-REG4 cohesion fail",
+  "enqueued_at": 1797545584.4037
+ },
+ {
+  "job_id": "ENG-seal-17130914",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U14S3-ravi-REG7.files/submit.md",
+   "job_instances/PDF-SEG-DRAFT-U14S3-ravi-REG7.md",
+   "job_instances/PDF-SEG-DRAFT-U14S3-ravi-REG7/briefs/P6.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U14S3-ravi-REG7/briefs/P6.txt",
+   "job_instances/PDF-SEG-DRAFT-U14S3-ravi-REG7/briefs/P7.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U14S3-ravi-REG7/briefs/P7.txt",
+   "job_instances/PDF-SEG-DRAFT-U14S3-ravi-REG7/briefs/P8.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U14S3-ravi-REG7/briefs/P8.txt",
+   "job_instances/PDF-SEG-DRAFT-U14S3-ravi-REG7/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 98,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-DRAFT-U14S3-ravi-REG7, draft.j, P6.prompt., P6., P7.prompt., P7. +3 more",
+  "enqueued_at": 1797545590.4783823
+ },
+ {
+  "job_id": "REMINT-1713",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-APPLY-U10-noema-R20.md",
+   "job_instances/PDF-APPLY-U10-ravi-R20.md",
+   "job_instances/PDF-FINAL100-U10-noema-R20.files/standards_ids.txt",
+   "job_instances/PDF-FINAL100-U10-noema-R20.md",
+   "job_instances/PDF-FINAL100-U10-ravi-R20.files/standards_ids.txt",
+   "job_instances/PDF-FINAL100-U10-ravi-R20.md",
+   "job_instances/PDF-STAMP80-U10-noema-R20.md",
+   "job_instances/PDF-STAMP80-U10-ravi-R20.md"
+  ],
+  "deletes": [],
+  "lines_added": 1355,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "remint clean PDF-STAMP80/PDF-APPLY/PDF-FINAL100-U10-{ravi,noema}-R20 on v15 blind REG6 unit-10.pdf 67757ff5 (replaces batch-flawed noema R5 deleted DEL-1711); HELD on LEGIBILITY-U10-ravi-R22 + FRESH-CHECK-U10-ravi-R21; pass1 ravi clean, pass2 owed noema",
+  "enqueued_at": 1797545592.3629978
+ },
+ {
+  "job_id": "A-452",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U6-ravi-R21/unit-06.pdf"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "stage blind-safe unit-06.pdf copy (sha defb3b2b) for FRESH-CHECK R21 remint; raise10 filename leaks blind",
+  "enqueued_at": 1797545606.7676313
+ },
+ {
+  "job_id": "TLDR-B1708",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1708.md",
+   "hq/lane_wakeup/TestB/20261217-1708.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 32,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 1708 fallback review OPS-LANE-RESPOND-ravi-R7 evidence"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1708 fallback review OPS-LANE-RESPOND-ravi-R7 evidence",
+  "enqueued_at": 1797545609.7585642
+ }
+]
