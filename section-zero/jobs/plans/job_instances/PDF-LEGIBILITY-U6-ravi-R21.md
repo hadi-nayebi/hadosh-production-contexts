@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U6-ravi-R21
 type_version: 16
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY star-farm round R21 unit-06 at type v16, ravi side: judge the RAISE10-raised unit-06 PDF plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf (sha256 defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a,
   made by PDF-RAISE10-U6-ravi-R5 DONE from PDF-ASSEMBLE-U6-ravi-REG3). Aspect: the raise rewrote captions/added beat footers — read every lettered panel again at the V43 pin (min_caption_px 9 normalised
@@ -272,6 +272,11 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-17T20:27:27+00:00'
+review:
+  by: noema-pipeline-r1965
+  verdict: 'yes'
+  evidence: 'cross-review noema answering r-1966: checklist.json in git 10/10 panels pass, pdf_sha defb3b2b matches RAISE10-raised pin, reader Context-1511, render 400 text-operators PatrickHand, submit.md verdict pass fail_count 0, side-review yes Context-agent checks 6/6; sample 5 claims 0 wrong'
+  at: '2026-12-17T20:39:12.924358+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
@@ -290,3 +295,4 @@ Subject instance_id change. Trailers Job-Type:PDF-LEGIBILITY@v16 Lifecycle:SUBMI
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min (kill_at_minutes, 2x size_bucket 10; v15: §6 literal was stale bucket-5 value, front matter/step 2 already kill 20 since v13): never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
 - 2026-12-17T19:44:06+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T20:39:12.924358+00:00 IN_REVIEW->DONE cross-review noema-pipeline-r1965

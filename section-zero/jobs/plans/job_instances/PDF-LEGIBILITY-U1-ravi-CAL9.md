@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U1-ravi-CAL9
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'LEGIBILITY anchor calibration unit-01 at current version, ravi side (D31 calibration on known answers, Hadi 2026-12-16 12:53): judge the Hadi-approved anchor plans/context/units/unit-01/unit-01-APPROVED-v9.pdf
   (sha256 3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98, pinned in plans/context/units/unit-01/STAMPS.md); expected verdict PASS on every page (approved pages never fail a standard);
@@ -248,3 +248,10 @@ Instance front matter; producer outputs for depends_on; locked transcript + inje
 Subject instance_id change. Trailers Job-Type:PDF-LEGIBILITY@v16 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min (kill_at_minutes, 2x size_bucket 10; v15: §6 literal was stale bucket-5 value, front matter/step 2 already kill 20 since v13): never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
+- pass: 3
+  by: noema-pipeline-r1965
+  at: '2026-12-17T20:39:12.924358+00:00'
+  verdict: clean
+  note: 'pass3 noema approve other side answering r-1966: skill pin pair now present and equal both copies skill_sha db4120f8, pair identical input_sha 25517bf0, prior C51 flag cured, no MISSING; readiness flip PENDING->CLAIMABLE inputs ready'
+  side: noema
+- 2026-12-17T20:39:12.924358+00:00 PENDING->CLAIMABLE inputs ready

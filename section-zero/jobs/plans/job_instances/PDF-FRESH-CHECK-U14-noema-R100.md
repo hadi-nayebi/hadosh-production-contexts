@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U14-noema-R100
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'PDF-FRESH-CHECK star-farm round R100 v12, noema side, real owed work: independently score the current V44 unit-14 assembled PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf (sha256
   bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2, PatrickHand-only per pdffonts) against transcript and standards; no fresh_status exists for this sha (every earlier U14 round on it was
@@ -195,3 +195,10 @@ Trailers: `Job-Type: PDF-FRESH-CHECK@v12` · `Lifecycle: SUBMITTED` · `Film-Del
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
 - Sha mismatch with the newest PDF: the check still stands for its sha; never relabel it to another sha.
+- pass: 2
+  by: noema-pipeline-r1965
+  at: '2026-12-17T20:39:12.924358+00:00'
+  verdict: clean
+  note: 'pass2 noema approve other side answering r-1966: pair identical input_sha 98a295a1, dep PDF-ASSEMBLE-U14-ravi-REG5 DONE verified targeted, chain_makers filled 4, targets side-disjoint, no MISSING, skill pair absent both copies honest; readiness flip PENDING->CLAIMABLE inputs ready'
+  side: noema
+- 2026-12-17T20:39:12.924358+00:00 PENDING->CLAIMABLE inputs ready
