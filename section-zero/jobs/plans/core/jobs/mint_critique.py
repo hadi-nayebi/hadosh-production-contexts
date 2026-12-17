@@ -864,6 +864,23 @@ def audit(iid, fm, cache, tv):
         if not isinstance(fm.get("hadi_verdict"), bool):
             f.append(("C32", f"hadi_verdict {fm.get('hadi_verdict')!r} is not true|false (whose verdict closes this round)",
                       "stamp hadi_verdict from the type, both copies"))
+    # C33 pick edges name when a round may be claimed (queueR421):
+    # TEMPLATE ready_when is the input class that makes an instance
+    # claimable, pick_when the claim condition, do_not_pick_when the
+    # type-specific exclusions -- but audit never read any of them, so
+    # an open test round with all three missing, ready_when empty, a
+    # list pick_when, or a numeric do_not_pick_when audited clean of
+    # any such check on pristine code, all shapes planted
+    # [c33-pick-edges-blind]. A round whose pick edges are unnamed is
+    # claimable on any input or none -- allocation by guess, the
+    # lane-pickup failure class. Sampled live PDF-FRESH-CHECK,
+    # PDF-SEGMENT, PDF-STAMP80 and OPS-LANE-WAKEUP all carry the trio
+    # as non-empty strings. Production exempt like C14/C16-C32.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        for _pk in ("ready_when", "pick_when", "do_not_pick_when"):
+            if not isinstance(fm.get(_pk), str) or not fm.get(_pk).strip():
+                f.append(("C33", f"{_pk} {fm.get(_pk)!r} is not a non-empty string (when this round may be picked)",
+                          f"stamp {_pk} from the type, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1469,6 +1486,34 @@ def selftest():
     chk("C32 numeric hadi_verdict flagged", _c32({"hadi_verdict": 1}))
     chk("C32 production missing hadi_verdict clean",
         not _c32({"run_kind": "production"}))
+    # C33 plants: pick-edge trio present as strings (queueR421)
+    _pick = {"ready_when": "unit PDF at pinned sha",
+             "pick_when": "lifecycle CLAIMABLE, sources present at sha",
+             "do_not_pick_when": "a fresh check for this sha exists"}
+    def _c33(mut):
+        return any(c == "C33" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, **mut),
+                   {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C33 pick trio clean", not _c33(dict(_pick)))
+    chk("C33 missing pick trio flagged", _c33({}))
+    chk("C33 empty ready_when flagged",
+        _c33(dict(_pick, ready_when="  ")))
+    chk("C33 list pick_when flagged",
+        _c33(dict(_pick, pick_when=["CLAIMABLE"])))
+    chk("C33 numeric do_not_pick_when flagged",
+        _c33(dict(_pick, do_not_pick_when=123)))
+    chk("C33 production missing pick trio clean",
+        not _c33({"run_kind": "production"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
