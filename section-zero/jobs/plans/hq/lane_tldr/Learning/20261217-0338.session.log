@@ -1,0 +1,12 @@
+session_id: learning-0338-worker-b857cbf75913
+RUN sync merge_sync.py head 2dabe2a1b129d67a815ee241fb379865b4a3fdc3 exit 0 priority_fetch 22 fetched_rest 49 named all sha-ok syncset_missing_final 2305
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Learning=condenser exit 0
+RUN census tree.json Learning TLDR 34 resp 33 unanswered 20261217-0327 condenser instances 0 exit 0
+DECIDE resp-debt 1 escalation-only per TLDR v12, picker still runs
+RUN SZ_HEAD_SHA=2dabe2a1b129d67a815ee241fb379865b4a3fdc3 lane_wake.py --lane Learning --worker Learning-0338 --side noema --claim exit 0 fallback PDF-LEGIBILITY-U8-ravi-R10 killed PDF-SEG-DRAFT-U7S1-noema-REG1
+DECIDE fallback identical to 0327 sampled review, re-verify checks only, no duplicate sampling
+RUN jobs.py run-checks PDF-LEGIBILITY-U8-ravi-R10 exit 0 CHECKS GREEN 6/6
+RUN audit local Learning TLDRs 34/34 picked none exit 0
+BLOCKED no CLAIMABLE side:noema condenser instance, OPS-CONDENSE/OPS-LIAISON-SWEEP zero instances ever, cron-stop routed 0317 not executed
+SKIP minting (stars before backlog, lanes pick leads mint)
+DECIDE forty-sixth empty wake, duplicate-fallback gate-or-park routed in actions
