@@ -2193,3 +2193,43 @@ Wall clock 303.0 min · main active 129.1 min · 146 turns.
 Spiral 0.2 min; top: Unit PDFs (Unit 6/7 panels, arrows) 0.2 min.
 Biggest sinks: CATALOG · delivery: sz-tldr-5min 64.7 min; REPORTING · delivery: sz-noema-liaison 18.6 min; REPORTING · delivery: sz-dashboard-30min 14.7 min.
 Worker minutes (parallel, not main time): none.
+
+### Last hour (manifesto 2026-12-17 14:02) — 2026-12-17 13:02 – 14:02 EST
+
+Wall clock 60.0 min · main active 34.6 min · 54 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 2.8 | 4.7 | 8.1 |
+| FILM | 13.6 | 22.7 | 39.4 |
+| SYSTEM | 2.1 | 3.5 | 6.1 |
+| SUPERVISE | 2.2 | 3.7 | 6.4 |
+| COMMS-PLUMBING | 4.7 | 7.8 | 13.5 |
+| REPORTING | 3.4 | 5.6 | 9.8 |
+| SIDE-QUEST | 4.6 | 7.7 | 13.3 |
+| SPIRAL | 1.2 | 1.9 | 3.4 |
+| IDLE | 25.4 | 42.4 | — |
+
+Spiral 1.2 min; top: Audio gate / ear checks / live audio 3.3 min, Noema channel (Drive/git/email/approval cards) 1.2 min.
+Biggest sinks: FILM · Audio gate / ear checks / live audio 8.1 min; FILM · Unit PDFs (Unit 6/7 panels, arrows) 6.9 min; COMMS-PLUMBING · Noema channel (Drive/git/email/approval cards) 4.7 min.
+Worker minutes (parallel, not main time): none.
+
+### Day (manifesto 2026-12-17 14:02) — 2026-12-17 08:00 – 14:02 EST
+
+Wall clock 362.0 min · main active 163.7 min · 200 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 67.5 | 18.6 | 41.2 |
+| FILM | 30.4 | 8.4 | 18.6 |
+| SYSTEM | 2.6 | 0.7 | 1.6 |
+| SUPERVISE | 7.4 | 2.0 | 4.5 |
+| COMMS-PLUMBING | 5.2 | 1.5 | 3.2 |
+| REPORTING | 39.5 | 10.9 | 24.1 |
+| SIDE-QUEST | 9.6 | 2.6 | 5.9 |
+| SPIRAL | 1.4 | 0.4 | 0.9 |
+| IDLE | 198.3 | 54.8 | — |
+
+Spiral 1.4 min; top: Audio gate / ear checks / live audio 3.3 min, Noema channel (Drive/git/email/approval cards) 1.2 min, Unit PDFs (Unit 6/7 panels, arrows) 0.2 min.
+Biggest sinks: CATALOG · delivery: sz-tldr-5min 67.5 min; REPORTING · delivery: sz-noema-liaison 20.4 min; FILM · Audio gate / ear checks / live audio 16.8 min.
+Worker minutes (parallel, not main time): none.

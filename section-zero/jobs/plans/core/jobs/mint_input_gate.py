@@ -184,7 +184,22 @@ def input_exists_errors(tid, fill, root=".", reader=None):
                 live.append(p)
         present = [f for f in glob.glob(os.path.join(root, ud or "\0", "HADI_FEEDBACK_*.md"))
                    if os.path.getsize(f) > 0] if ud else []
-        if not live and not (stamp_producer and tid == "PDF-APPLY"):
+        # RAISEFB (Hadi 2026-12-17 13:24): PDF-RAISE10 runs BEFORE PDF-STAMP80 in the
+        # chain (ASSEMBLE -> FRESH+LEGIBILITY -> RAISE10 -> STAMP80), and STAMP80 is
+        # what writes HADI_FEEDBACK, so requiring feedback for a pre-stamp raise was
+        # a broken edge (every unit without an early Hadi note was unmintable).
+        # RAISE10 now needs feedback only when the unit has some: then every
+        # non-empty file must be pinned; a pinned missing/empty file still refuses.
+        if tid == "PDF-RAISE10":
+            bad_pin = [p for p in fb_src if p not in live]
+            unpinned = [os.path.relpath(f, root) for f in present
+                        if os.path.relpath(f, root) not in fb_src]
+            if bad_pin:
+                errs.append(f"{iid}: {tid} pins Hadi feedback {bad_pin} that is missing/empty (MINTGATE a)")
+            if unpinned:
+                errs.append(f"{iid}: {tid} unit has Hadi feedback {unpinned} not pinned in source -- "
+                            f"a raise must read all of it (MINTGATE a)")
+        elif not live and not (stamp_producer and tid == "PDF-APPLY"):
             why = (f"source pins no HADI_FEEDBACK file" if not fb_src else
                    f"pinned feedback {fb_src} missing/empty")
             have = (f"; {ud} has {len(present)} non-empty HADI_FEEDBACK file(s)"
@@ -598,7 +613,12 @@ def selftest():
     f = dict(base, instance_id="PDF-RAISE10-U10-ravi-R1", unit_dir=ud,
              source=[{"path": pdf10, "sha": "x"}, {"path": f"{ud}/consolidation_v2.json", "sha": "y"}])
     e = errors("PDF-RAISE10", f, d, R, banned=[], fonts_of=lambda p: [])
-    t("a1 RAISE10 U10 no feedback refused", any("Hadi feedback" in x for x in e))
+    t("a1 RAISE10 U10 pre-stamp, unit has no feedback: mints (RAISEFB)", not any("Hadi feedback" in x for x in e))
+    W(f"{ud}/HADI_FEEDBACK_20261217-1300.md", "item 2: tighten")
+    t("a1b RAISE10 unit has feedback not pinned: refused", any("not pinned" in x for x in errors("PDF-RAISE10", f, d, R, banned=[], fonts_of=lambda p: [])))
+    os.remove(os.path.join(d, ud, "HADI_FEEDBACK_20261217-1300.md"))
+    fa = dict(f, instance_id="PDF-APPLY-U10-ravi-R1")
+    t("a1c APPLY U10 no feedback still refused", any("Hadi feedback" in x for x in errors("PDF-APPLY", fa, d, R, banned=[], fonts_of=lambda p: [])))
     f6 = dict(f, instance_id="PDF-RAISE10-U6-ravi-R1", unit_dir="plans/context/units/unit-06",
               source=f["source"] + [{"path": "plans/context/units/unit-06/HADI_FEEDBACK_20261214-1426.md", "sha": "z"}])
     t("a2 RAISE10 U6 with feedback mints", errors("PDF-RAISE10", f6, d, R, banned=[], fonts_of=lambda p: []) == [])

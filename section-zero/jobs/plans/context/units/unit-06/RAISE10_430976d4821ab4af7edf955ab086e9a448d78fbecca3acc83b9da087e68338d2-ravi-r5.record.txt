@@ -1,0 +1,11 @@
+instance: PDF-RAISE10-U6-ravi-R5
+built_from: PDF-ASSEMBLE-U6-ravi-REG3
+build_log: plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2-ravi-r5.build.log
+build_log_sha256: a20a7332e2023d66179e38de505025740df58bb5599bedabdcc2df5448c19d48
+pdf: plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf
+pdf_sha: defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a
+segment_ids: ["S1","S2","S3","S4"]
+panel_count: 10
+expected_pages: 4
+panel_map: plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/panel_map.json
+note: layout record for the RAISE10 caption-only rebuild of REG3 (same panel_map, same pages; build_unit_pdf.py --instance PDF-ASSEMBLE-U6-ravi-REG3 --captions); written by ravi-main for PDF-FRESH-CHECK/PDF-LEGIBILITY/PDF-STAMP80 binding, Hadi 2026-12-17 13:19

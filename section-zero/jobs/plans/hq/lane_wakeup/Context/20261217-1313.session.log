@@ -1,0 +1,28 @@
+session_id: ctx-worker-20261217-1313-126989-1797531239
+13:13:59 step 1 RUN read OPS-LANE-WAKEUP type; previous TLDR 1257; plans AGENTS
+13:13:59 step 1 EXIT 0 type v15 and prev TLDR read
+13:14:14 step 2 RUN git fetch repo muse/sz-jobs depth1500; asks seen/open/lens sz-ctx-lane-tldr
+13:14:17 step 2 EXIT 0 fetch/asks/lens done
+13:14:30 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1313 --side ravi --claim
+13:15:57 step 3 EXIT 0 lane_wake output 60 lines
+13:16:12 step 4 RUN read instance PDF-LEGIBILITY-U10-noema-R15 + partner + submit + checklist head
+13:16:12 step 4 EXIT 0 instance read
+13:16:42 step 5 RUN cat checklist+submit; partner lifecycle; git ls-tree FETCH_HEAD instance dir
+13:16:45 step 5 EXIT 0 checklist/partner/git read
+13:17:11 step 6 RUN git ls-tree instance; extract renders if in git; diff partner panels; sha/pdfinfo/pdffonts sample claims
+13:17:12 step 6 EXIT 0 sample claims checked
+13:17:37 step 7 RUN extract git renders to scratch; run 6 deliverable checks (verbatim local + git-byte renders); claimed fields
+13:17:46 step 7 EXIT 0 checks run
+13:18:30 step 8 RUN extract open ask ids; grep A-58 A-99 A-209 A-301 in asks-open
+13:18:30 step 8 EXIT 0 asks extracted
+13:19:55 step 9 DECIDE recommend cross-review yes: 6/6 checks (4 verbatim local, 2 render checks on git bytes), 5/5 sampled claims correct, partner panels identical; worker does not stamp
+13:19:55 step 9 RUN write TLDR 20261217-1313.md with asks/lens
+13:19:55 step 9 EXIT 0 TLDR written
+13:20:14 step 10 RUN python3 plans/context/jobcommit.py TLDR-1313 Context wakeup cross-review PDF-LEGIBILITY-U10-noema-R15 --files TLDR+session log --author ravi
+13:20:21 step 10 EXIT 5 jobcommit TLDR-1313
+13:21:50 step 11 RUN asks.py add TLDR id collision; edit TLDR commit TLDR-1313a + F5
+13:21:51 step 11 EXIT 0 ask added
+13:22:12 step 12 RUN python3 plans/context/jobcommit.py TLDR-1313a --files TLDR+session log+asks.jsonl --author ravi
+13:22:33 step 12 EXIT 35 jobcommit TLDR-1313a
+13:23:04 step 13 RUN jobcommit TLDR-1313a with instance+checklist+submit added
+13:23:24 step 13 EXIT 0 jobcommit TLDR-1313a

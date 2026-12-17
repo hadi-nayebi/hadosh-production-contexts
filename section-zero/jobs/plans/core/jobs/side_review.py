@@ -98,7 +98,7 @@ def stamp(iid, by, verdict, evidence):
     t = jobs.iso(jobs.now())
     fm["side_review"] = {"by": by, "verdict": "yes", "evidence": evidence, "at": t}
     fm.setdefault("side_reviews", []).append({"by": by, "verdict": "yes", "at": t})
-    jobs.move(fm, "IN_REVIEW", f"side-review yes by {by}")
+    jobs.move(fm, "IN_REVIEW", f"side-review yes by {by}", via_in_review=True)  # GAPS-1336: stamp above is the mark
     jobs.write(p, fm, body)
     return f"{iid} side-reviewed yes by {by}; IN_REVIEW — waiting only on the other side's cross-review"
 

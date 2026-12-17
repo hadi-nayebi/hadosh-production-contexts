@@ -11,6 +11,8 @@ limit is never hit). Nobody else commits to this branch: jobcommit.py only enque
   pusher.py --selftest-queue-drop   planted MAIN-0342a/b replay: conflict hold, logged drop, CONFLICT_ALERT (no GitHub)
   pusher.py --selftest-verify   planted LANDED-VERIFY-1410: payload-cap stall replay + post-push tree verify -> ALARMS.jsonl (no GitHub)
   pusher.py --selftest-push-retry   planted MAIN-1915p: bounded in-cycle retry on non-FF 422 (no GitHub)
+  pusher.py --selftest-seal-atomic   planted A-384 replay: sealed instance lands only in the same commit as its target_files (no GitHub)
+  pusher.py --selftest-stamp-regress planted A-383/A-367 replay: review stamp older/different-by vs head never pushes (no GitHub)
   pusher.py --selftest-noema-pull   planted-fixture test of the Noema row pull (no GitHub)
 
 Each cycle:
@@ -222,6 +224,39 @@ def selftest_adaptive():
     print('selftest-adaptive', 'PASS' if ok else 'FAIL'); return 0 if ok else 1
 
 
+REST_BLOCK = HID + 'REST_BLOCK_UNTIL'   # RESTBLOCK-1345: a GitHub rate-limit refusal survives restarts
+
+
+def write_rest_block(code, res, reset, now=None, path=None):
+    """RESTBLOCK-1345 (2026-12-17 13:38: pusher_supervise restarted the paused loop 19 min into a
+    403 'API rate limit exceeded' block; the new loop's /rate_limit read said 4697 left, so it called
+    GitHub again and got the same 403). Only a 403/429 whose body names a rate limit (or any 429)
+    writes the block; the supervisor refuses to start a loop until it passes. Epoch, plain text."""
+    now = now or time.time()
+    body = str(res).lower()
+    if not (code == 429 or 'rate limit' in body or 'secondary rate' in body or 'abuse' in body):
+        return None
+    until = int(max(reset or 0, now + 600))
+    try:
+        with open(path or REST_BLOCK, 'w') as f: f.write(f'{until}\n')
+    except OSError: return None
+    return until
+
+
+def selftest_rest_block():
+    import tempfile
+    d = tempfile.mkdtemp(prefix='restblock-'); f = d + '/R'; now = 1_000_000
+    c1 = write_rest_block(403, {'message': 'API rate limit exceeded for user ID 1'}, now + 2500, now, f) == now + 2500 \
+        and open(f).read().strip() == str(now + 2500)
+    os.remove(f)
+    c2 = write_rest_block(403, {'message': 'Resource not accessible by integration'}, now + 2500, now, f) is None \
+        and not os.path.exists(f)
+    c3 = write_rest_block(429, {}, None, now, f) == now + 600
+    ok = c1 and c2 and c3
+    print('selftest-rest-block', 'PASS' if ok else 'FAIL', c1, c2, c3)
+    return 0 if ok else 1
+
+
 class API:
     def __init__(self, st): self.st, self.n = st, 0
     def __call__(self, method, path, body=None):
@@ -238,6 +273,7 @@ class API:
             rl = dict(self.st.get('rl') or {}); rl['remaining'] = 0; rl['at'] = time.time()
             self.st['rl'] = rl
             if rl.get('reset'): self.st['paused_until'] = rl['reset']
+            write_rest_block(code, res, rl.get('reset'))
             raise Stop(f'{code} on {method} {path.split("?")[0]}: {str(res)[:200]}')
         return code, res
 
@@ -556,6 +592,19 @@ def retry_on_moved(api, head, items, msg, rem, notes, land_fn, merge_fn, tries=P
                 continue
             lp = L + rp[len(PRE):]
             if items[rp] is not None and os.path.exists(lp):
+                # STAMPREGRESS (A-383): merge_moved may skip an instance
+                # conflict (local kept untouched); re-reading that local
+                # file into items would push its older review stamp over
+                # the moved head. Drop it from this batch, named; the
+                # queued entry retries next cycle against the new head.
+                _rel = rp[len(PRE):]
+                _cur = rem_new.get(rp)
+                if _INST_RE.match(_rel) and _cur and os.path.exists(CACHE + _cur):
+                    _why = stamp_regression(open(lp, 'rb').read(), open(CACHE + _cur, 'rb').read())
+                    if _why:
+                        del items[rp]
+                        notes.append(f'review-stamp regression dropped on moved head: {_rel} ({_why})')
+                        continue
                 try: items[rp] = open(lp, 'rb').read().decode()
                 except UnicodeDecodeError: pass
         sha, tsha, _ = land_fn(new, new_tree, items, msg)
@@ -950,6 +999,128 @@ def selftest_stamp_isolate():
         gitq.future_updated_offenders, gitq.review_claim_flip_offenders = old_fut, old_rev
 
 
+def selftest_seal_atomic():
+    """Planted SEALATOMIC (A-384) replay of the PDF-LEGIBILITY-U10-ravi-R15 split: CLAIM job queued with
+    the instance .md only, worker has already sealed it SUBMITTED locally with checklist + render PNG +
+    submit.md; seal job not yet queued. (1) targets are pulled into the CLAIM commit beside the instance;
+    (2) a target missing locally -> instance HELD, not landed; (3) a non-sealed (CLAIMED) instance lands
+    alone, no pulls; (4) a target refused by the future-stamp gate pulls the instance back out;
+    (5) targets already equal on the branch are not re-sent."""
+    global L, CACHE
+    import tempfile as _tf
+    old_L, old_CACHE = L, CACHE
+    old_fut, old_rev = gitq.future_updated_offenders, gitq.review_claim_flip_offenders
+    gitq.future_updated_offenders = lambda rels: []
+    gitq.review_claim_flip_offenders = lambda rels, who: []
+    iid = 'PDF-LEGIBILITY-U10-ravi-R15'
+    def inst(lc):
+        return ('---\nid: %s\nlifecycle: %s\ntarget_files:\n- plans/job_instances/%s.md\n'
+                '- plans/job_instances/%s/checklist.json\n- plans/job_instances/%s/render-1.png\n'
+                '- plans/job_instances/%s.files/submit.md\nother: x\n---\nbody\n') % (iid, lc, iid, iid, iid, iid)
+    why = []
+    try:
+        with _tf.TemporaryDirectory() as d:
+            L = d + '/'; CACHE = d + '/cache/'; os.makedirs(CACHE)
+            os.makedirs(L + 'job_instances/' + iid); os.makedirs(L + 'job_instances/' + iid + '.files')
+            ir = 'job_instances/%s.md' % iid
+            ck, png, sub = ('job_instances/%s/checklist.json' % iid, 'job_instances/%s/render-1.png' % iid,
+                            'job_instances/%s.files/submit.md' % iid)
+            open(L + ir, 'w').write(inst('SUBMITTED'))
+            open(L + ck, 'w').write('{"pass": 22}\n'); open(L + png, 'wb').write(b'\x89PNG\r\n\x1a\n\xff\xfe')
+            open(L + sub, 'w').write('submit\n')
+            claim = [('CLAIM-Context-1246', {'msgs': ['catalog/done: claim'], 'author': 'ravi', 'entries': []}, [ir])]
+            items, ledger, _, _ = plan_batch(list(claim), [], {})
+            if not all(PRE + r in items for r in (ir, ck, png, sub)): why.append(f'(1) not atomic: {sorted(items)}')
+            if not ledger or set(ledger[0]['files']) != {ir, ck, png, sub}: why.append(f'(1) ledger {ledger}')
+            # (5) targets already on branch: nothing re-sent
+            rem5 = {PRE + r: blob_sha(open(L + r, 'rb').read()) for r in (ck, png, sub)}
+            items, ledger, _, _ = plan_batch(list(claim), [], rem5)
+            if sorted(items) != [PRE + ir]: why.append(f'(5) resent {sorted(items)}')
+            # (2) target missing -> held
+            os.remove(L + png)
+            items, ledger, _, _ = plan_batch(list(claim), [], {})
+            if PRE + ir in items or not any(ir in x for x in SEAL_HELD): why.append(f'(2) landed without output {sorted(items)} held={SEAL_HELD}')
+            open(L + png, 'wb').write(b'\x89PNG\r\n\x1a\n\xff\xfe')
+            # (3) CLAIMED instance lands alone
+            open(L + ir, 'w').write(inst('CLAIMED'))
+            items, ledger, _, _ = plan_batch(list(claim), [], {})
+            if sorted(items) != [PRE + ir] or SEAL_PULLED: why.append(f'(3) {sorted(items)} pulled={SEAL_PULLED}')
+            # (4) target refused by per-file gate -> instance pulled back out
+            open(L + ir, 'w').write(inst('DONE'))
+            gitq.future_updated_offenders = lambda rels: [r for r in rels if r == ck]
+            items, ledger, _, _ = plan_batch(list(claim), [], {})
+            if PRE + ir in items or not any('refused' in x for x in SEAL_HELD): why.append(f'(4) {sorted(items)} held={SEAL_HELD}')
+            if any(ir in e['files'] for e in ledger): why.append(f'(4) ledger still lists instance {ledger}')
+    finally:
+        L, CACHE = old_L, old_CACHE
+        gitq.future_updated_offenders, gitq.review_claim_flip_offenders = old_fut, old_rev
+    print('pusher seal-atomic selftest', 'PASS 5/5' if not why else 'FAIL ' + '; '.join(why))
+    return 0 if not why else 1
+
+
+def selftest_stamp_regress():
+    """Planted (STAMPREGRESS A-383/A-367): replay OPS-LANE-WAKEUP-noema-R4 --
+    head review.by ravi-Context-agent at 15:26Z, stale local Execute-agent
+    15:15Z queued -> refused, named, rest of batch lands. Also: stamp dropped
+    refused; same reviewer older at refused; different reviewer with a
+    strictly newer at passes (later re-review supersedes); same stamp body
+    edit passes; first stamp over an unstamped head passes; head blob cache
+    miss on a stamped local refuses; non-instance file untouched."""
+    global L, CACHE
+    import tempfile as _tf
+    old_L, old_CACHE = L, CACHE
+    old_fut, old_rev = gitq.future_updated_offenders, gitq.review_claim_flip_offenders
+    gitq.future_updated_offenders = lambda rels: []
+    gitq.review_claim_flip_offenders = lambda rels, who: []
+    def inst(by=None, at=None, lc='DONE', body='body'):
+        rev = f"review:\n  by: {by}\n  verdict: 'yes'\n  at: '{at}'\n" if by else ''
+        return f"---\ninstance_id: X\nlifecycle: {lc}\n{rev}---\n{body}\n".encode()
+    head = inst('ravi-Context-agent', '2026-12-17T15:26:00+00:00')
+    cases = [
+        ('A-367 replay older+different', inst('Execute-agent', '2026-12-17T15:15:46+00:00'), head, False),
+        ('stamp dropped', inst(None, None, lc='SUBMITTED'), head, False),
+        ('same by older at', inst('ravi-Context-agent', '2026-12-17T15:00:00+00:00'), head, False),
+        ('different by, no at', inst('Execute-agent', ''), head, False),
+        ('different by newer at', inst('noema', '2026-12-17T16:00:00+00:00'), head, True),
+        ('same stamp body edit', inst('ravi-Context-agent', '2026-12-17T15:26:00+00:00', body='body v2'), head, True),
+        ('first stamp, unstamped head', inst('ravi', '2026-12-17T15:26:00+00:00'), inst(None, None, lc='SUBMITTED'), True),
+        ('fallback label flip, same stamp',
+         inst('ravi-Context-agent', '2026-12-17T15:26:00+00:00').replace(b'lifecycle: DONE\n', b'lifecycle: DONE\nreviewed_by_fallback: execute after ?m deadline\n'),
+         head.replace(b'lifecycle: DONE\n', b'lifecycle: DONE\nreviewed_by_fallback: context after ?m deadline\n'), False),
+    ]
+    why = []
+    try:
+        with _tf.TemporaryDirectory() as d:
+            L = d + '/'; CACHE = d + '/cache/'; os.makedirs(CACHE)
+            os.makedirs(L + 'job_instances')
+            rel = 'job_instances/OPS-LANE-WAKEUP-noema-R4.md'
+            open(L + 'clean.md', 'w').write('clean\n')
+            for name, local, remote, should_land in cases:
+                open(L + rel, 'wb').write(local)
+                rsha = blob_sha(remote); open(CACHE + rsha, 'wb').write(remote)
+                g = [('PLANTED-STAMP', {'msgs': ['x/done: y'], 'author': 'ravi', 'entries': []}, [rel, 'clean.md'])]
+                items, ledger, _, _ = plan_batch(list(g), [], {PRE + rel: rsha})
+                landed = PRE + rel in items
+                if landed != should_land: why.append(f'{name}: landed={landed} want={should_land} refused={STAMP_REFUSED}')
+                if PRE + 'clean.md' not in items: why.append(f'{name}: clean file held with it')
+                if not should_land and not any(rel in x for x in STAMP_REFUSED): why.append(f'{name}: refusal unnamed')
+            # cache miss on a stamped local: refuse rather than push blind
+            open(L + rel, 'wb').write(inst('Execute-agent', '2026-12-17T15:15:46+00:00'))
+            g = [('PLANTED-STAMP', {'msgs': ['x/done: y'], 'author': 'ravi', 'entries': []}, [rel])]
+            items, _, _, _ = plan_batch(list(g), [], {PRE + rel: 'f' * 40})
+            if PRE + rel in items or not any('not in cache' in x for x in STAMP_REFUSED):
+                why.append(f'cache-miss: items={sorted(items)} refused={STAMP_REFUSED}')
+            # non-instance path never gated
+            if stamp_offender('hq/note.md', {PRE + 'hq/note.md': blob_sha(head)}, inst('Execute-agent', '2026-12-17T15:15:46+00:00')):
+                why.append('non-instance gated')
+    finally:
+        L, CACHE = old_L, old_CACHE
+        gitq.future_updated_offenders, gitq.review_claim_flip_offenders = old_fut, old_rev
+    n = len(cases) + 2
+    print('pusher stamp-regress selftest', f'PASS {n}/{n}' if not why else 'FAIL ' + '; '.join(why))
+    return 0 if not why else 1
+
+
 def selftest_delete():
     """Planted (DELETE-QUEUE): queued deletion of a remote path -> items None
     + land() tree entry sha:null (fake api, no GitHub); recreated-locally and
@@ -1008,6 +1179,142 @@ def selftest_delete():
         gitq.future_updated_offenders, gitq.review_claim_flip_offenders = old_fut, old_rev
 
 
+SEALED_STATES = ('SUBMITTED', 'IN_REVIEW', 'DONE')
+SEAL_HELD = []   # SEALATOMIC (A-384): sealed instance files held this cycle (a target missing locally)
+SEAL_PULLED = [] # SEALATOMIC (A-384): target files pulled into the batch beside their sealed instance
+STAMP_REFUSED = []  # STAMPREGRESS (A-383/A-367): instance files refused this cycle (review stamp regresses vs head)
+_INST_RE = re.compile(r'^job_instances/[^/]+\.md$')
+
+
+def _review_stamp(data):
+    """(by, at_raw, at_dt|None) from the front-matter review: block, or None.
+    at_dt is timezone-aware when the stamp parses (ISO, Z, or 'YYYY-MM-DD HH:MM[:SS] [EST|EDT|UTC]';
+    naive stamps are read as UTC so both sides compare the same way)."""
+    try: t = data.decode()
+    except (UnicodeDecodeError, AttributeError): return None
+    m = re.search(r'^---\n(.*?)\n---', t, re.S)
+    fm = m.group(1) if m else ''
+    rm = re.search(r'^review:[ \t]*\n((?:[ \t]+[^\n]*\n?)+)', fm, re.M)
+    if not rm: return None
+    kv = {}
+    for line in rm.group(1).splitlines():
+        km = re.match(r'^[ \t]+(by|at|verdict):[ \t]*(.*?)[ \t]*$', line)
+        if km and km.group(1) not in kv:
+            kv[km.group(1)] = km.group(2).strip('\'"')
+    if not kv.get('by') and not kv.get('at'): return None
+    at_raw, at_dt = kv.get('at', ''), None
+    s = at_raw.replace('Z', '+00:00')
+    s = re.sub(r'\s+(EST|EDT|UTC)$', lambda z: {'EST': '-05:00', 'EDT': '-04:00', 'UTC': '+00:00'}[z.group(1)], s)
+    try: at_dt = datetime.datetime.fromisoformat(s)
+    except ValueError:
+        for fmt in ('%Y-%m-%d %H:%M:%S', '%Y-%m-%d %H:%M'):
+            try: at_dt = datetime.datetime.strptime(s, fmt); break
+            except ValueError: pass
+    if at_dt is not None and at_dt.tzinfo is None:
+        at_dt = at_dt.replace(tzinfo=datetime.timezone.utc)
+    return (kv.get('by', ''), at_raw, at_dt)
+
+
+def stamp_regression(local, remote):
+    """STAMPREGRESS (A-383/A-367). Pure. Why pushing `local` over the head
+    bytes `remote` would regress a job instance's review stamp, or None.
+    Replay: OPS-LANE-WAKEUP-noema-R4 landed review.by ravi-Context-agent
+    at 15:26Z, then a stale local copy carrying Execute-agent 15:15Z was
+    queued and pushed over it (remote == base, so reconcile let the queued
+    file through; star 38->37). Refused: head carries a review stamp and
+    local drops it, local review.at is older, or review.by differs without
+    a strictly newer local review.at (a later re-review by another lane
+    still supersedes; an older-or-undated different reviewer never does)."""
+    rs = _review_stamp(remote)
+    if rs is None: return None
+    ls = _review_stamp(local)
+    if ls is None:
+        return f'review stamp dropped (head by {rs[0]} at {rs[1]}, local has none)'
+    if rs[2] is not None and ls[2] is not None and ls[2] < rs[2]:
+        return f'review.at regresses {rs[1]} -> {ls[1]} (by {rs[0]} -> {ls[0]})'
+    if ls[0] != rs[0] and not (ls[2] is not None and rs[2] is not None and ls[2] > rs[2]):
+        return f'review.by changes on stamped instance {rs[0]} -> {ls[0]} without a newer review.at ({rs[1]} -> {ls[1] or "none"})'
+    # A-367 also flipped reviewed_by_fallback (context -> execute) beside the
+    # stamp; the label is part of the stamp record, same newer-at exception.
+    def _fb(d):
+        m = re.search(rb'^reviewed_by_fallback:[ \t]*(.*?)[ \t]*$', d, re.M)
+        return m.group(1).decode(errors='replace').strip('\'"') if m else ''
+    rfb, lfb = _fb(remote), _fb(local)
+    if rfb and lfb != rfb and not (ls[2] is not None and rs[2] is not None and ls[2] > rs[2]):
+        return f'reviewed_by_fallback changes {rfb!r} -> {lfb!r} without a newer review.at'
+    return None
+
+
+def stamp_offender(rel, rem, data):
+    """STAMPREGRESS gate for plan_batch: the refusal reason for pushing
+    local `data` at `rel` onto head map `rem`, or None. Head bytes come
+    from the blob cache snapshot() fills each cycle; a cache miss on an
+    instance that itself carries a review stamp refuses (cannot prove no
+    regression; next cycle's snapshot fetches it) instead of pushing blind."""
+    if not _INST_RE.match(rel): return None
+    cur = rem.get(PRE + rel)
+    if cur is None or cur == blob_sha(data): return None
+    if os.path.exists(CACHE + cur):
+        return stamp_regression(data, open(CACHE + cur, 'rb').read())
+    if _review_stamp(data) is not None:
+        return 'head blob not in cache, cannot prove review stamp does not regress'
+    return None
+
+
+def seal_targets(rel, data):
+    """SEALATOMIC (A-384). Pure. For job_instances/<IID>.md whose lifecycle is SUBMITTED/IN_REVIEW/DONE,
+    return its own target_files as plans-relative rels (the instance itself excluded); else None.
+    Root cause it guards: plan_batch reads content at push time, so CLAIM-Context-1246 (queued with
+    the instance .md only) landed lifecycle SUBMITTED in batch 452c19198 at 17:57Z while the seal
+    entry TLDR-1246 carrying checklist/renders/submit.md landed 9 min later in 25b7808bb."""
+    if not _INST_RE.match(rel): return None
+    try: t = data.decode()
+    except UnicodeDecodeError: return None
+    m = re.search(r'^---\n(.*?)\n---', t, re.S)
+    fm = m.group(1) if m else t[:20000]
+    lc = re.search(r'^lifecycle:\s*([A-Z_]+)', fm, re.M)
+    if not lc or lc.group(1) not in SEALED_STATES: return None
+    tf = re.search(r'^target_files:\s*\n((?:[ \t]*-[^\n]*\n?)+)', fm, re.M)
+    out = []
+    for line in (tf.group(1).splitlines() if tf else []):
+        v = line.strip()[1:].strip().strip('"\'')
+        if v.startswith('path:'): v = v[5:].strip().strip('"\'')
+        if not v.startswith('plans/'): continue
+        r = v[len('plans/'):]
+        if r != rel and '..' not in r.split('/'): out.append(r)
+    return out
+
+
+def seal_guard(todo, rem):
+    """SEALATOMIC (A-384). Mutates todo [(job_id, g, rels)]: a sealed instance file that would change on
+    the branch rides in the SAME commit as every target that differs from the branch (targets are pulled
+    into the job carrying the instance); if any target is missing locally the instance is HELD (removed
+    from this batch, named in SEAL_HELD). Returns set of held rels."""
+    SEAL_HELD.clear(); SEAL_PULLED.clear()
+    content = {r for _, _, rels in todo for r in rels}
+    held = set()
+    for i, (job_id, g, rels) in enumerate(todo):
+        add = []
+        for rel in list(rels):
+            p = L + rel
+            if not os.path.isfile(p): continue
+            data = open(p, 'rb').read()
+            if rem.get(PRE + rel) == blob_sha(data): continue
+            tg = seal_targets(rel, data)
+            if not tg: continue
+            missing = [t for t in tg if not os.path.isfile(L + t)]
+            if missing:
+                held.add(rel); SEAL_HELD.append(f'{rel} (target missing locally: {missing[0]})'); continue
+            for t in tg:
+                if t in content or t in add: continue
+                if rem.get(PRE + t) == blob_sha(open(L + t, 'rb').read()): continue
+                add.append(t); SEAL_PULLED.append(f'{t} <- {rel}')
+        new = [r for r in rels if r not in held] + add
+        content.update(add)
+        todo[i] = (job_id, g, new)
+    return held
+
+
 def plan_batch(groups, sweep, rem):
     """FIX-2235: every queued job -> ONE tree / ONE commit. Returns (items, ledger, totals, size).
     items maps remote path -> text, or None for a queued deletion (land() sends
@@ -1022,12 +1329,13 @@ def plan_batch(groups, sweep, rem):
     enqueued) is re-checked here and skipped, never landed; the rest of the
     batch still pushes. Skipped files are named in FUTURE_REFUSED for the log."""
     items, ledger, seen, ta, td, size = {}, [], set(), 0, 0, 0
-    FUTURE_REFUSED.clear(); REVIEW_REFUSED.clear(); INBOX_REFUSED.clear(); DELETES_REFUSED.clear(); RESURRECTED_REMOVED.clear()
+    FUTURE_REFUSED.clear(); REVIEW_REFUSED.clear(); INBOX_REFUSED.clear(); DELETES_REFUSED.clear(); RESURRECTED_REMOVED.clear(); STAMP_REFUSED.clear()
     EXPECT.clear()
     todo = list(groups)
     if sweep:
         todo.append((f'SWEEP-{now_ny():%H%M}', {'msgs': [f'sync/done: push {len(sweep)} drifted text files'],
                                                 'author': 'ravi', 'entries': []}, sweep))
+    seal_guard(todo, rem)   # SEALATOMIC (A-384): instance state never lands ahead of its outputs
     content_rels = {rel for _, _, rels in todo for rel in rels}
     for job_id, g, rels in todo:
         e = {'job_id': job_id, 'author': g.get('author', 'ravi'), 'files': [], 'deletes': [],
@@ -1063,6 +1371,12 @@ def plan_batch(groups, sweep, rem):
             # same-id different bytes at commit head refuses, never overwrites.
             if inbox_create_only_offender(rel, rem, data):
                 INBOX_REFUSED.append(rel); continue
+            # STAMPREGRESS (A-383/A-367): a queued/swept instance file must
+            # never push a review stamp older than, or by a different
+            # reviewer than, the stamp already at head (see stamp_regression).
+            _stamp_why = stamp_offender(rel, rem, data)
+            if _stamp_why:
+                STAMP_REFUSED.append(f'{rel} ({_stamp_why})'); continue
             try: txt = data.decode()
             except UnicodeDecodeError: txt = None   # BINARY-ROUTE: items value bytes = binary, land() blobs it
             e['files'].append(rel)
@@ -1101,6 +1415,20 @@ def plan_batch(groups, sweep, rem):
             e['lines_removed'] += d; td += d
             items[rp] = None   # deletion sentinel: land() sends sha: null
         if e['files']: ledger.append(e)
+    # SEALATOMIC (A-384) post-pass: a target refused by a per-file gate above must not let its sealed
+    # instance land alone -- pull the instance back out (held, named) so state never outruns output.
+    for rp in [k for k, v in items.items() if v is not None]:
+        rel = rp[len(PRE):]
+        v = items[rp]
+        tg = seal_targets(rel, v if isinstance(v, bytes) else v.encode())
+        if not tg: continue
+        gap = [t for t in tg if PRE + t not in items and rem.get(PRE + t) != (blob_sha(open(L + t, 'rb').read()) if os.path.isfile(L + t) else None)]
+        if gap:
+            del items[rp]
+            for e in ledger:
+                if rel in e['files']: e['files'].remove(rel)
+            SEAL_HELD.append(f'{rel} (target refused/absent this batch: {gap[0]})')
+    ledger[:] = [e for e in ledger if e['files']]
     for rp, v in items.items():   # LANDED-VERIFY-1410: pushed content is what the tree must carry
         EXPECT[rp] = None if v is None else blob_sha(v if isinstance(v, bytes) else v.encode())
     return items, ledger, (ta, td), size
@@ -1379,6 +1707,19 @@ def cycle(dry=False):
             | {r for _, g, _ in groups for r in g.get('deletes', [])}
         sweep, unowned = drift(rem, skip) if not dry else ([], 0)
         items, ledger, (ta, td), psize = plan_batch(groups, sweep, rem)
+        if SEAL_HELD:   # SEALATOMIC (A-384): held sealed instances stay queued until their targets ride along
+            _sh = {x.split(' ', 1)[0] for x in SEAL_HELD}
+            _seal_keep = [e for _, g, _ in groups for e in g.get('entries', []) if set(e.get('files', [])) & _sh]
+            held_conf = held_conf + [e for e in _seal_keep if e not in held_conf]
+            notes.append('seal-atomic hold (A-384, instance state never lands ahead of its outputs): ' + ', '.join(SEAL_HELD)[:400])
+        if SEAL_PULLED:
+            notes.append('seal-atomic pulled targets beside sealed instance: ' + ', '.join(SEAL_PULLED)[:400])
+        if STAMP_REFUSED:   # STAMPREGRESS (A-383): held, not dropped -- retries once local carries the head stamp (or a newer review)
+            _stamp_rels = {x.split(' ', 1)[0] for x in STAMP_REFUSED}
+            _stamp_keep = [e for _, g, _ in groups for e in g.get('entries', []) if set(e.get('files', [])) & _stamp_rels]
+            held_conf = held_conf + [e for e in _stamp_keep if e not in held_conf]
+            notes.append('review-stamp regression gate refused (A-383, restore head review stamp or land a newer review; entry held): '
+                         + ', '.join(sorted(set(STAMP_REFUSED)))[:400])
         _held_ids = {e['job_id'] for e in held_conf}
         noop = [(j, g) for j, g in unlanded_groups(groups, ledger) if j not in _held_ids]   # held != dropped
         if noop:   # QUEUE-DROP-0400: an entry that leaves the queue without a ledger row is logged with why
@@ -1668,6 +2009,9 @@ def main(a):
     if '--selftest-verify' in a: return selftest_verify()
     if '--selftest-queue-drop' in a: return selftest_queue_drop()
     if '--selftest-stamp-isolate' in a: return selftest_stamp_isolate()
+    if '--selftest-seal-atomic' in a: return selftest_seal_atomic()
+    if '--selftest-stamp-regress' in a: return selftest_stamp_regress()
+    if '--selftest-rest-block' in a: return selftest_rest_block()
     if '--dry-run' in a: print(cycle(dry=True)); return 0
     print(cycle()); return 0
 
