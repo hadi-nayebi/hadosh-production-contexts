@@ -137,6 +137,7 @@ def _field_values(text, name):
 def picked_ids(text):
     ids = []
     for v in _field_values(text, "picked"):
+        if re.match(r"[\s*_`]*none\b", v, re.I): continue  # A-120: a picked:none line names skips, never picks
         ids += re.findall(r"[A-Z][A-Z0-9-]*-(?:ravi|noema|pool)[A-Za-z0-9-]*", v, re.I)
     return [i for i in dict.fromkeys(ids) if os.path.exists(jobs.inst_path(i))]
 
@@ -270,6 +271,10 @@ def selftest():
         open(tl, "w").write("picked: none\nPicked: T-G2-ravi-R1\n")
         open(rs, "w").write("decision: blocked\n**decision:** Accept\n")
         assert check(tl, rs); ok += 1  # duplicate/case/bold decision+picked shapes bind
+        mk("T-SK-ravi-R1"); mk("T-SK-noema-R1")
+        open(tl, "w").write("picked: none (SKIPPED T-SK-ravi-R1 own-side SUBMITTED, T-SK-noema-R1 side noema)\n")
+        open(rs, "w").write("decision: accept\n")
+        assert not check(tl, rs) and picked_ids("picked: **none** - SKIPPED T-SK-ravi-R1") == []; ok += 1  # A-120: ids named on a picked:none line are skips, not picks
         mk("T-L2-ravi-R1", lifecycle="IN_REVIEW", side_review={"by": "NotContext-agent", "verdict": "yes"})
         open(tl, "w").write("picked: T-L2-ravi-R1\n"); open(rs, "w").write("decision: accept\n")
         assert check(tl, rs); ok += 1  # lane name as substring of another lane is not this lane

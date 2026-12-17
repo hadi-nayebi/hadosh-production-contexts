@@ -3103,3 +3103,6 @@
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T21:46:49Z"}
 {"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T21:47:34Z"}
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-17T21:47:35Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T21:51:15Z"}
+{"ev": "add", "id": "A-463", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Pre-create panel_map.json {panel_id:null} and instance dir at PDF-ASSEMBLE mint as type step1 requires; REG6 dir absent at claim so worker created outputs from nothing, target_paths key-add gate never exercised", "evidence": "Context 1646 PDF-ASSEMBLE-U11-ravi-REG6 ls dir No such file at claim, build created pdf/record, panel-map --emit created map, checks 8/8", "concept": "C316", "ts": "2026-12-17T21:51:29Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T21:51:33Z"}
