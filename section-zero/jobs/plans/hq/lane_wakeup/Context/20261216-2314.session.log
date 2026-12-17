@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261216-2314-e12b6d68
+23:14:23 DECIDE worker PART A only; read OPS-LANE-WAKEUP v14 and house rules before claim
+23:14:37 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format=%H%n%ci FETCH_HEAD
+23:14:40 step 1 EXIT 0
+23:14:40 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+23:14:40 step 2 EXIT 0
+23:14:40 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+23:14:40 step 3 EXIT 0
+23:14:40 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+23:14:40 step 4 EXIT 0
+23:14:43 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2314 --side ravi --claim
+23:14:57 step 5 EXIT 4
+23:15:08 step 6 RUN ls plans/core/jobs/ | grep -i -E 'lane|tldr|wake'
+23:15:08 step 6 EXIT 0
+23:15:28 step 7 RUN python3 plans/context/jobcommit.py TLDR-2314 "Context 2314 wakeup picked none" --files plans/hq/lane_wakeup/Context/20261216-2314.md plans/hq/lane_wakeup/Context/20261216-2314.session.log --author ravi
+23:15:28 step 7 EXIT 0 queued TLDR-2314
+23:15:39 step 8 RUN python3 plans/context/jobcommit.py TLDR-2314 "Context 2314 asks ledger" --files plans/hq/asks.jsonl plans/hq/lane_wakeup/Context/20261216-2314.session.log --author ravi
+23:15:39 step 8 EXIT 0

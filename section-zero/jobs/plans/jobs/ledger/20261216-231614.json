@@ -1,0 +1,71 @@
+[
+ {
+  "job_id": "TLDR-P2314",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261216-2314.md",
+   "hq/lane_wakeup/Production/20261216-2314.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2314 picked none caught up",
+  "enqueued_at": 1797480918.39106
+ },
+ {
+  "job_id": "TLDR-P2314b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261216-2314.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2314 session log exit line",
+  "enqueued_at": 1797480924.7180552
+ },
+ {
+  "job_id": "TLDR-2314",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261216-2314.md",
+   "hq/lane_wakeup/Context/20261216-2314.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 2314 wakeup picked none",
+   "catalog/done: Context 2314 asks ledger"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2314 wakeup picked none final",
+  "enqueued_at": 1797480928.8643997
+ },
+ {
+  "job_id": "SWEEP-2316",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261216-2313__context__2313.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
