@@ -1,0 +1,9 @@
+session_id: fwd2336-2919584d61d7465882fb9ca323f62531
+RUN sync diff-first targeted fetch 6 exit 0 head 49d78070e2ebbfdd40063595f8eccbec861de2bd fetch_gate exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v14 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read previous 20261216-2330.md + 20261216-2330-resp.md landed exit 0
+RUN sync-set verify + census exit 0 CLAIMABLE 0 CLAIMED 1 PENDING 2 sync_missing []
+RUN lane_wake --lane Forward --worker Forward-2336 --side noema --claim SZ_HEAD_SHA=49d78070e2ebbfdd40063595f8eccbec861de2bd exit 5 FINISH OWN FIRST PDF-SEG-CONTEXT-U4S1-noema-CAL
+DECIDE claimed_by Forward-2326 is a different live worker session inside max_claimed 1, kill_at 2026-12-17T04:47:11+00:00; duplicating its claim would discard one full run; claim nothing
+SKIP generation work: no instance claimed by this worker, nothing to run or seal
+DECIDE picked none with exit 5 evidence; resp-debt ancient xreview pairs + this pair named for agent batch closure
