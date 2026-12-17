@@ -104,8 +104,8 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U4S1-noema-CAL
 type_version: 12
-lifecycle: PENDING
-held_on: ''
+lifecycle: HELD
+held_on: PDF-SEG-DRAFT-U4S1-noema-CAL,PDF-PANEL-IMAGE-U4S1P1-noema-CAL,PDF-PANEL-IMAGE-U4S1P2-noema-CAL,PDF-PANEL-IMAGE-U4S1P3-noema-CAL,PDF-PANEL-IMAGE-U4S1P4-noema-CAL,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL/P3.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL/P4.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL/P3.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL/P4.provenance.txt
 objective: 'PDF-SEG-IMAGE unit-04 S1: place panels P1-P4 and letter balloons from PDF-SEG-DRAFT-U4S1-noema-CAL + PDF-PANEL-IMAGE-U4S1P1-noema-CAL, PDF-PANEL-IMAGE-U4S1P2-noema-CAL, PDF-PANEL-IMAGE-U4S1P3-noema-CAL,
   PDF-PANEL-IMAGE-U4S1P4-noema-CAL; page compared to approved U4 page 2; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production): expected output is the same kind as approved
   Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed captions under panels), warm illustrated
@@ -153,7 +153,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T13:09:18+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -181,6 +181,8 @@ image_min_std: 12
 input_sha: e14066bcfc0cd6fb83b4d1dbbf6ed62e819adcca
 history:
 - 2026-12-17T04:24:55+00:00 PLANNED->PENDING minted
+- 2026-12-17T13:09:18+00:00 PENDING->HELD waiting PDF-SEG-DRAFT-U4S1-noema-CAL,PDF-PANEL-IMAGE-U4S1P1-noema-CAL,PDF-PANEL-IMAGE-U4S1P2-noema-CAL,PDF-PANEL-IMAGE-U4S1P3-noema-CAL,PDF-PANEL-IMAGE-U4S1P4-noema-CAL,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL/P3.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL/P4.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL/P3.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL/P4.provenance.txt
+held_count: 1
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

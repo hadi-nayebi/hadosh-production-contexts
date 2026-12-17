@@ -108,7 +108,7 @@ drafted_by: Ravi (D41/D42 v-next draft, Noema's view owed)
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U7S4P9-noema-REG3
 type_version: 9
-lifecycle: CLAIMED
+lifecycle: KILLED
 held_on: ''
 objective: 'REGRESSION (graduated PDF-PANEL-IMAGE v9, no star, accept_output false, test output not accepted into production; FAIL reopens type as proposal to Noema): regression round 3 objective: completes
   unit-07 for the PDF push - segment S4 panel P9 (S4 = P9-P12 on PDF-SEGMENT-U7-ravi-R4, the one producer chain every U7 CONTEXT/DRAFT PROD and REG round uses; draft PDF-SEG-DRAFT-U7S4-ravi-PROD DONE),
@@ -214,11 +214,13 @@ history:
 - 2026-12-17T07:51:06+00:00 PLANNED->PENDING minted
 - 2026-12-17T12:48:24+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T12:48:25+00:00 CLAIMABLE->CLAIMED by Forward-0742
+- 2026-12-17T13:09:06+00:00 CLAIMED->KILLED passed kill_at 2026-12-17T13:08:25+00:00 (20 min)
 kill_at: '2026-12-17T13:08:25+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 claimed_head: 0c39a6ea4d2b4545d26e429a36701c359731040c
+killed_count: 1
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept

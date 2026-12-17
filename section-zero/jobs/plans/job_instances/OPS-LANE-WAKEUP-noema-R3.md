@@ -156,9 +156,15 @@ history:
 - 2026-12-17T09:58:19+00:00 CLAIMABLE->CLAIMED by Forward-0454
 - 2026-12-17T10:00:12+00:00 CLAIMED->RUNNING
 - 2026-12-17T10:00:12+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R3.md
+- '2026-12-17T13:09:18+00:00 SUBMITTED->SUBMITTED review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T10:00:12+00:00, age 189m, no cross-review stamp
+  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 kill_at: '2026-12-17T10:18:19+00:00'
 claimed_head: 2355deb60eb803a352c170eb7f318f1e1aaefcc7
 seal_output: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R3.md
+reassigned_from: ravi-cross-review
+reassigned_to: fallback-lane
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T10:00:12+00:00, age 189m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T13:09:18+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

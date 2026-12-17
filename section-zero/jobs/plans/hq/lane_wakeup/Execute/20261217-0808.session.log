@@ -1,0 +1,14 @@
+session_id: exec0802-a02ffe062012
+RUN sync head 1a44bcc420e51904b632f932b6a09dec4143460c fetch 170 exit 0
+RUN read OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema Execute=builder exit 0
+RUN read previous 20261217-0734 wakeup+resp exit 0
+DECIDE follow fresh v15/v15 over scheduled body v10/v9, report in lane_wakeup/Execute
+RUN lane_wake --lane Execute --worker Execute-0808 --side noema --claim exit 0 (fallback review OPS-LANE-WAKEUP-noema-R3, RD-Execute-13091853)
+SKIP claim/rebuild/stamp reviewed instance (worker review only)
+RUN deliverable check1 tldr verbatim exit 0
+RUN deliverable check2 instance verbatim exit 1
+BLOCKED check2 lane mismatch Forward-0454 vs Execute fill/folder (F1 confirmed)
+RUN source pins 4/4 blob-sha match exit 0
+RUN claim commit 9177e27edb0b exists exit 0
+DECIDE verdict left to responder, evidence in actions
+SKIP team/HQ post, voice note, mint (agent/lead layers)

@@ -115,8 +115,8 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U4S1-noema-CAL
 type_version: 18
-lifecycle: PENDING
-held_on: ''
+lifecycle: HELD
+held_on: plans/job_instances/PDF-SEG-CONTEXT-U4S1-noema-CAL/context_pack.md
 objective: 'PDF-SEG-DRAFT draft unit-04 S1 panels P1,P2,P3,P4 (B036,B036,B037,B037) from PDF-SEG-CONTEXT-U4S1-noema-CAL; CALIBRATION (deviation C173, Hadi 2026-12-16 12:53 + 13:54; no star, no production):
   expected output is the same kind as approved Unit 4 page 2 (unit-04-APPROVED-v7.pdf sha256 f9f8d28dd1d7, panels P1-P4): fully raster comic panels, hand-lettered speech balloons drawn on the art (no typed
   captions under panels), warm illustrated workshop set continuous with Units 1-4, per-panel footer ''Pn · Bnnn · spoken … · frame …''. Scored against that page by a non-maker.'
@@ -157,7 +157,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T13:09:18+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -191,6 +191,8 @@ max_panels: 4
 input_sha: 2bfa22f04cee4cfb374c7922e49cf3e10b8ad8f7
 history:
 - 2026-12-17T04:24:55+00:00 PLANNED->PENDING minted
+- 2026-12-17T13:09:18+00:00 PENDING->HELD waiting plans/job_instances/PDF-SEG-CONTEXT-U4S1-noema-CAL/context_pack.md
+held_count: 1
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
