@@ -1533,11 +1533,11 @@
    "definition": "Only one lane can claim an instance: an atomic lock file decides the winner.",
    "source": "2026-12-16 03:57",
    "where": "jobs.claim",
-   "status": "IMPLEMENTED",
-   "evidence": "4-way race selftest; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 22:38 fresh git 14e4b48eb + glossary_link no failures since 21:38 + newest commits sampled (review_deadline, WAKEUP dual-accept), status unchanged; rechecked 2026-12-17 06:36 fresh git b4d794cf7, prose evidence only, status holds; rechecked 2026-12-17 09:36 fresh git be3f26103 + glossary_link no failures since 13:39Z + newest lane runs sampled (Production 0933 picked none exit 4, ravi claimable-ahead 0/0 in PIPELINE 09:53Z), status holds",
+   "status": "PARTIAL",
+   "evidence": "GAPS-1136: plain state CLAIMABLE->CLAIMED bypassed claim() stamps (claimed_by/kill_at/skill pin) and RUNNING->SUBMITTED bypassed seal() (seal_output/deliverable gate); planted both ALLOWED 2026-12-17 11:36, census 746 instances marks by convention; gate in jobs.move via_claim/via_seal, selftest 408/408, next run verifies landed",
    "aliases": "",
    "id": "C116",
-   "last_checked": "2026-12-17T09:38"
+   "last_checked": "2026-12-17T11:41"
   },
   {
    "term": "Type claim (review/fix lock)",

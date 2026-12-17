@@ -2597,3 +2597,11 @@
 {"ev": "add", "id": "A-364", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side CLAIMED/SUBMITTED path outside jobs.py claim()/seal(); name any plain-state lane use", "evidence": "LIFECYCLE_GAPS row 24; census 746 instances marks by convention; GAPS-1136 gate selftest 408/408", "concept": "C116", "ts": "2026-12-17T16:41:35Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T16:42:41Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T16:42:41Z"}
+{"ev": "seen", "job": "sz-noema-liaison", "ts": "2026-12-17T16:43:40Z"}
+{"ev": "lens", "job": "sz-noema-liaison", "resp": "production", "ts": "2026-12-17T16:43:40Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T16:44:04Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T16:44:04Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T16:44:31Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T16:44:31Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T16:44:51Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T16:44:51Z"}
