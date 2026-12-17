@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-P1840",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-1840.md",
+   "hq/lane_wakeup/Production/20261217-1840.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Production wakeup 1840 critique PDF-SEG-IMAGE-U4S1-noema-CAL flagged"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1840 session log complete",
+  "enqueued_at": 1797551023.7730067
+ },
+ {
+  "job_id": "GAPS-1836a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-2037.lock",
+   "hq/inbox_ravi/r-2037.md",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C110 INVALIDATED cascade gap row30 + r-2037 to Noema",
+  "enqueued_at": 1797551048.2709262
+ },
+ {
+  "job_id": "SWEEP-1844",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2036.md"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

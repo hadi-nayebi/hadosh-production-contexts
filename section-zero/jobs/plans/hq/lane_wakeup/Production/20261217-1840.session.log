@@ -1,0 +1,24 @@
+session_id: prod-worker-1840-1797550839
+18:40:57 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+18:41:00 step 1 EXIT 0 9316fdf9c
+18:41:12 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+18:41:12 step 2 EXIT 0 seen
+18:41:12 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+18:41:12 step 3 EXIT 0 A-514 MINT · repair or invalidate PDF-APPLY-U6-ravi-R7: depends_on STAMP80 R5 INVALIDATED while held_on waits successor R10 HELD not in deps; mint noema R7 pair same input; fill ma
+18:41:30 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+18:41:30 step 4 EXIT 0 truth
+18:41:48 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1840 --side ravi --run-kind production --claim
+18:42:03 step 5 EXIT 5   report: picked: CRITIQUE PDF-SEG-IMAGE-U4S1-noema-CAL pass 1 — <verdict>
+18:42:57 DECIDE critique verdict flagged: C46 unpinned sources, panel deps PENDING stale, ravi pair DONE v11 different inputs, standards pin drift
+18:42:10 step 6 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEG-IMAGE-U4S1-noema-CAL
+18:42:11 step 6 EXIT 0 HELD p0 C46 unpinned sources
+18:42:20 step 7 RUN bash -c read instance/pair/deps/sources/type-version
+18:42:20 step 7 EXIT 0 panel deps PENDING, sources absent, type v12
+18:42:35 step 8 RUN bash -c grep instance fields, standards pin vs actual
+18:42:35 step 8 EXIT 0 HELD v12, ravi pair DONE v11, standards 903f9070 vs 51d0bd76
+18:42:57 step 9 RUN python3 plans/core/jobs/jobs.py critique PDF-SEG-IMAGE-U4S1-noema-CAL --pass 1 --by Production --side ravi --verdict flagged
+18:42:58 step 9 EXIT 0 ENG-critique-18425764 queued
+18:43:05 step 10 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --concept C315
+18:43:05 step 10 EXIT 0 A-516
+18:43:42 step 11 RUN python3 plans/context/jobcommit.py TLDR-P1840 --files 20261217-1840.md 20261217-1840.session.log plans/hq/asks.jsonl --author ravi
+18:43:43 step 11 EXIT 0 QUEUED TLDR-P1840 depth 1
