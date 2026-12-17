@@ -401,3 +401,23 @@ hand-deleted, honest lane-ownership roast accepted (r-1334);
 roast cross-review 15 queued oldest 138m, deviation 252 with 9
 regressions (r-1336), ASSET-PLAN production red, genesis
 OPS-CONDENSE mint-or-park now owed Ravi side (r-1334).
+
+## Drop 29 — 2026-12-16 21:56 EST (objquest29)
+Last orphan checker wired: isolation_check consumer in pipeline
+--check (honest plant passes, silent outside change refuses,
+broken checker refuses fail-closed; selftest 48/48). Skill-bias
+consumer landed parallel queueR327 (n-2345, credited; combined
+pack collided, rebased not forced): live audit 128 violations
+across 12 skill files, migration debt now measured every --check.
+Rule-20 orphan list (isolation + skill_bias) now zero unwired;
+honest bound: isolation type-deliverable wiring with real
+before/after still owed. Census PIPELINE gen 02:34Z: instances
+497, DONE 422, CLAIMABLE 0, SUBMITTED 2, IN_REVIEW 4, HELD 28,
+BLOCKED 2; stars 39, graduated 7/101, production caught up,
+graduation the bottleneck.
+Ravi supervision 18/25 stands (sequence 4, allocation 3,
+mint-ahead 3, gate closure 4, contract freshness 4): credit
+PIPELINE enumeration fix naming awaiting-review 6 oldest-first
+(r-1348), A-78 predicate accepted; roast cross-review queue
+undrained oldest 00:01Z, claimable 0 mint-ahead thin, genesis
+OPS-CONDENSE mint-or-park owed, skill debt 128 measured.

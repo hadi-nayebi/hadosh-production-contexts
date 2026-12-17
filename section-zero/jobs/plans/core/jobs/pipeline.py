@@ -565,6 +565,33 @@ def skill_bias_consumer(plans):
     return 0, (f"skill-bias audit: {total} violation(s) across "
                f"{len(files)} skill file(s) (migration debt, D32)")
 
+def isolation_consumer(iso=None):
+    # objquest29: isolation_check was the last named orphan checker
+    # (queueR323 audit; queueR327 wired skill_bias, credited -- this
+    # stream's combined pack collided and was rebased, not forced).
+    # D20 deliverable-layer proof ran only standalone, so it could
+    # rot or vanish while --check certified state. Consumer plant
+    # proof: honest compartment fill passes, silent outside change
+    # refuses; missing/broken checker refuses fail-closed. Honest
+    # bound: a type deliverable check naming isolation_check with
+    # real before/after is still owed -- this proves it alive.
+    try:
+        if iso is None:
+            import isolation_check as iso
+    except Exception as e:
+        return 1, f"REFUSED isolation unproven: import {e}"
+    before = {"beats": [{"id": "B1", "text": "a"}],
+              "scenes": [{"id": "S1", "panel": 1}]}
+    honest = {"beats": [{"id": "B1", "text": "b"}],
+              "scenes": [{"id": "S1", "panel": 1}]}
+    silent = {"beats": [{"id": "B1", "text": "b"}],
+              "scenes": [{"id": "S1", "panel": 2}]}
+    if iso.check(before, honest, ["beats[B1].text"], [])[0]:
+        return 1, "REFUSED isolation_check honest plant refused"
+    if not iso.check(before, silent, ["beats[B1].text"], [])[0]:
+        return 1, "REFUSED isolation_check silent outside change passed"
+    return 0, "isolation checker wired: honest passes, silent change refuses"
+
 def main(argv):
     if "--selftest" in argv:
         inst = [{"type_id": "A", "instance_id": "A-1", "lifecycle": "CLAIMABLE", "side": "noema"},
@@ -923,7 +950,14 @@ def main(argv):
             s82 = render(_i82, {}, {"FC": {"group": "pdf"}}, now="T")
             assert "Instances 1: SUBMITTED 1" in s82, s82
             assert "awaiting review 1" in s82, s82
-        print("pipeline selftest 46/46 PASS"); return 0
+        # objquest29 plants: isolation consumer
+        assert isolation_consumer()[0] == 0  # 47 honest plant proof
+        class _BrokenIso:
+            @staticmethod
+            def check(b, a, allow, deps): return [], []
+        _ic, _im = isolation_consumer(iso=_BrokenIso)
+        assert _ic == 1 and "silent" in _im, _im  # 48 broken refuses
+        print("pipeline selftest 48/48 PASS"); return 0
     _inst, _ledger, _catalog, _drafts, _queue, _holds = collect()
     _fresh, _why = ledger_freshness(PLANS, _inst)
     if not _fresh:
@@ -967,7 +1001,8 @@ def main(argv):
         mcode, mmsg = mirror_consumer(PLANS); print(mmsg)
         # queueR327: skill-bias consumer (orphan checker wiring).
         scode, smsg = skill_bias_consumer(PLANS); print(smsg)
-        return dcode or wcode or rcode or vcode or mcode or scode
+        icode, imsg = isolation_consumer(); print(imsg)
+        return dcode or wcode or rcode or vcode or mcode or scode or icode
     write_atomic(dest, text)
     print(f"wrote {dest} ({len(text.splitlines())} lines)"); return 0
 
