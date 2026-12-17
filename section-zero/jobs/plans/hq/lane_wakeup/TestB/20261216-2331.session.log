@@ -1,0 +1,20 @@
+session_id: 40288c7d-91a3-482c-9c36-b7ad192e57fc
+23:31:34 step 1 RUN cat OPS-LANE-WAKEUP + previous TestB 2326 TLDR/session
+23:31:34 step 1 EXIT 0 read wakeup type v14, prev 2326 no resp yet
+23:31:34 step 2 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+23:31:35 step 2 EXIT 0 git fetch
+23:31:41 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+23:31:41 step 4 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+23:31:41 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+23:31:46 step 3 EXIT 0 asks
+23:31:46 step 4 EXIT 0 asks
+23:31:46 step 5 EXIT 0 asks
+23:31:46 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2331 --side ravi --claim
+23:32:08 step 6 EXIT 4 lane_wake claim
+23:32:24 step 7 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C319 --what "Fix PDF-FRESH-CHECK mint-on-empty unresolved placeholders so TestB picked-none mints U13-ravi-R6" --evidence "TestB 2331 lane_wake exit4 MINT-ON-EMPTY mint PDF-FRESH-CHECK-U13-ravi-R6 failed unresolved placeholders assemble_record/panel_map/pdf/transcript/video_json etc; NONE claimable"
+23:32:24 step 7 EXIT 0 asks add
+23:32:44 DECIDE exit4 picked none, stop per OPS-LANE-WAKEUP; mint placeholder failure is new ask A-124 not A-50 depth-short
+23:32:44 step 8 RUN write TLDR plans/hq/lane_wakeup/TestB/20261216-2331.md
+23:32:44 step 8 EXIT 0 wrote TLDR
+23:32:50 step 9 RUN python3 plans/context/jobcommit.py TLDR-B2331 "TestB picked none mint placeholder failure" --files plans/hq/lane_wakeup/TestB/20261216-2331.md plans/hq/lane_wakeup/TestB/20261216-2331.session.log plans/hq/asks.jsonl --author ravi
+23:32:51 step 9 EXIT 0 jobcommit TLDR-B2331

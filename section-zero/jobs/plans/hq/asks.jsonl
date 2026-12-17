@@ -797,3 +797,14 @@
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T04:31:41Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T04:31:41Z"}
 {"ev": "add", "id": "A-124", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix PDF-FRESH-CHECK mint-on-empty unresolved placeholders so TestB picked-none mints U13-ravi-R6", "evidence": "TestB 2331 lane_wake exit4 MINT-ON-EMPTY mint PDF-FRESH-CHECK-U13-ravi-R6 failed unresolved placeholders assemble_record/panel_map/pdf/transcript/video_json etc; NONE claimable", "concept": "C319", "ts": "2026-12-17T04:32:24Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T04:32:45Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T04:32:45Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T04:32:52Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T04:32:53Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T04:33:02Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "growth", "ts": "2026-12-17T04:33:02Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T04:33:10Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T04:33:10Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T04:33:36Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T04:33:36Z"}
+{"ev": "add", "id": "A-125", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "production", "what": "graduate PDF-APPLY and wire Hadi 23:32 PDF feedback intake (feedback to minted change job to lane) so production lane can claim PDF change jobs, nothing blocked", "evidence": "Production 2332 lane_wake exit 4 NONE claimable, PIPELINE gen 2026-12-17T04:31:31Z PRODUCTION CAUGHT UP 0 open testing ASSET-ADOPT/PDF-FRESH-CHECK/PDF-LEGIBILITY; glossary C321 PDF-APPLY PARTIAL never run, type v7 draft-for-review; Hadi 23:32 widened PDF focus to production site", "concept": "C321", "ts": "2026-12-17T04:33:43Z"}

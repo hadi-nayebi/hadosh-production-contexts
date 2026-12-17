@@ -1,0 +1,55 @@
+[
+ {
+  "job_id": "TLDR-B2331",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261216-2331.md",
+   "hq/lane_wakeup/TestB/20261216-2331.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 59,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB picked none mint placeholder failure",
+  "enqueued_at": 1797481971.6530118
+ },
+ {
+  "job_id": "TLDR-2332",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261216-2331-resp.md",
+   "hq/lane_wakeup/TestB/20261216-2331-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2331 accept",
+  "enqueued_at": 1797481998.5357332
+ },
+ {
+  "job_id": "SWEEP-2333",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1418.md",
+   "hq/team_ravi/testb-20261216-2331__testb__2331.md",
+   "plan/PIPELINE.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 15,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
