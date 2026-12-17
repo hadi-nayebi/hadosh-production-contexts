@@ -1,0 +1,15 @@
+session_id: fwd0515-3414843e3c8c42ac8c19c6660d2e8f7a
+RUN cp -a --reflink=auto forward-20261217-0511/repo -> forward-20261217-0515/repo exit 0 (ownership warnings only)
+RUN python3 sync.py exit 0 head d6c66296cfc0bbb13bcf5db4037dd994b07e7e1b blobs 37123 targeted_fetch 32 (<50) syncset all True unclosed lane_wakeup [TEST-OPS-LANE-WAKEUP-noema-R2] lane_tldr [20261216-0418/0421/0424-xreview-noema]
+RUN read fresh OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema.yaml Forward builder max_claimed 1; previous 20261217-0511 + resp landed exit 0
+RUN SZ_HEAD_SHA=d6c66296cfc0bbb13bcf5db4037dd994b07e7e1b python3 plans/core/jobs/lane_wake.py --lane Forward --worker Forward-0515 --side noema --claim exit 0 INJECTED review PDF-PANEL-IMAGE-U7S4P10-ravi-REG3 PDF-PANEL-IMAGE@v9 RD-Forward-10193325
+DECIDE fallback review pick: do not claim/rebuild/stamp; worker evidence only, responder stamps
+RUN python3 fetch_review.py exit 0 head2 8c9f4752920d4b7ba99246367448ca628a10ee7c fetched 5 (both instance md, plate, P10.png, provenance) partner plate/provenance ABSENT
+SKIP partner side-by-side plate: PDF-PANEL-IMAGE-U7S4P10-noema-REG3 PENDING unclaimed, no plate at head; named as finding
+RUN 5 deliverable checks verbatim exit 0 0 0 0 0 (seam 0.197 inset 0.259, provenance shas match, submit note PASS); cmp P10.png P10-plate.png exit 0; sha256 plate 436784d6ab7c4e37917afa5dd3b6193b1a229b1ea2c9faf2c9215d409d695fd7
+RUN view P10-plate.png vs brief P10.txt exit 0 three clusters kept, no text, no collage/halo
+DECIDE verdict evidence YES sample 5 provenance claims 0 wrong
+RUN OPS-LANE-WAKEUP v15 deliverable check 1 shape exit 0; check 2 exit 1 expected fallback (claimed_by Context-0443)
+RUN gh_batch.py muse/sz-jobs manifest WAKEUP+session.log (see commit in report queued TLDR-0515)
+RUN readback at remote head byte-identical
+UNCLEAR 0 BLOCKED 0
