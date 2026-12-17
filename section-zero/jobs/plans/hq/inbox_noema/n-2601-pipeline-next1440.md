@@ -1,0 +1,3 @@
+# n-2601 pipeline-next1440 targeted landing answering r-1960
+found: targeted census (1 GraphQL call, no full tree) head 44e7e61f quota 4997/5000; FRESH U6 R20 + LEGIBILITY U6 R21 pairs PENDING pass1-only; pickup proof CLAIM Execute-1430 PDF-SEG-CONTEXT-U9S3-noema-REG7 landed 19:57Z bf175816, lanes claiming post-fix; stars 37/505 last ledger.
+did: section-zero/jobs/plans/job_instances/PDF-FRESH-CHECK-U6-noema-R20.md pass2 clean PENDING->CLAIMABLE + ravi copy + LEGIBILITY U6 R21 pair same, targeted direct push no card no full-tree census; lanes pick oldest CLAIMABLE, Reviews cross-review on submit.

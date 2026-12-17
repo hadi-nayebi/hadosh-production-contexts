@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-noema-R20
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'PDF-FRESH-CHECK star-farm round R20 v12, noema side, unit-06: independently score the RAISE10-raised unit-06 PDF plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf (sha256 defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a,
   made by PDF-RAISE10-U6-ravi-R5 DONE from PDF-ASSEMBLE-U6-ravi-REG3 with raised captions; no fresh_status exists for this sha). Aspect: does the raise really lift the unit to raw >=80 — judge the new beat/movement
@@ -173,6 +173,12 @@ critique:
   verdict: clean
   note: 'pass1 ravi-main: audit C1-C57 clean; same input_sha both sides; pins RAISE10-raised unit-06 PDF sha256 defb3b2bfe5c (PatrickHand only), record binds pdf_sha/panel_count 10/expected_pages 4 (assemble_pages + record-sha-full exit 0); depends_on exact PDF-RAISE10-U6-ravi-R5 DONE + REG3 chain; no REG3 pdf pin in checks; no MISSING; aspect distinct (raised footers)'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next1440
+  at: '2026-12-17T19:44:06+00:00'
+  verdict: clean
+  note: 'pass2 noema approve other side: pair present both sides identical input_sha, RAISE10-raised U6 PDF in tree PatrickHand pin defb3b2b, targets side-disjoint, no MISSING outside pass1 note text, deps DONE per pass1 audit; readiness flip PENDING->CLAIMABLE inputs ready'
+  side: noema
 history:
 - 2026-12-17T18:34:38+00:00 PLANNED->PENDING minted
 ---
@@ -213,3 +219,4 @@ Trailers: `Job-Type: PDF-FRESH-CHECK@v12` · `Lifecycle: SUBMITTED` · `Film-Del
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
 - Sha mismatch with the newest PDF: the check still stands for its sha; never relabel it to another sha.
+- 2026-12-17T19:44:06+00:00 PENDING->CLAIMABLE inputs ready
