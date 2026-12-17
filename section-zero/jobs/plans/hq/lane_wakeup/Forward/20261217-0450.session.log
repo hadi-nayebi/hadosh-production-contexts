@@ -1,0 +1,14 @@
+session_id: fwd0450-8d51f1579cdc4721b257cd3497d5e854
+RUN sync head/tree via gh_push.call API exit 0 head 8c54303f5231baf6dc64e8e749edfc132e1a95bc blobs 36869 truncated false diff fetch_changed 30 under fetch_gate
+RUN read fresh OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN resp-debt recompute from tree names exit 0 lane_wakeup 0443+TEST-R2 lane_tldr 3 xreview; 0436 resp landed
+RUN SZ_HEAD_SHA=8c54303f5231baf6dc64e8e749edfc132e1a95bc lane_wake.py --lane Forward --worker Forward-0450 --side noema --claim exit 0 assigned CROSS-review PDF-ASSEMBLE-U12-ravi-REG5
+RUN targeted fetch 4 review deliverables (unit-12.pdf, record.txt, panel_map.json, submit note) exit 0
+RUN deliverable checks 1-8 verbatim exit 0 all (assembled, record-sha, segment_coverage, scene-lines, panel-map, note, score_source, caption_font)
+RUN partner compare exit 0 pdf_sha identical a3ccfc774ab0 panel_map byte-identical; pdffonts PatrickHand-Regular emb+sub; pdfinfo 5 pages
+RUN picker local mutations check exit 0 unlock/held flips + mint-queue drops local only, not landed
+DECIDE verdict yes recommended: 8/8 checks, sampled claims 6/6, partner identical; worker does not stamp, responder stamps
+DECIDE report in lane_wakeup/Forward per fresh v15, resp debt escalation-only not pick block
+UNCLEAR whether TEST-OPS-LANE-WAKEUP-noema-R2 is owed a resp
+SKIP minting (lane never mints), side:ravi builder pick, claim/stamp, team/HQ/inbox/dashboard, voice note, self-review
+RUN OPS-LANE-WAKEUP v15 deliverable0 tldr-shape check: see commit step
