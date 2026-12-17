@@ -1,0 +1,11 @@
+session_id: exec0949-3bd65131602b7c35
+RUN sync.py changed-files fetch head 2d4f854b7a4b exit 0 fetch_changed 1 syncset 5/5 present
+RUN grep fresh types OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema Execute=builder exit 0
+DECIDE follow fresh v15 WAKEUP shape in plans/hq/lane_wakeup/Execute/ over scheduled body v10/v9 per body contract
+RUN lane_wake.py --lane Execute --worker Execute-0949 --side noema --claim exit 0 fallback review OPS-LANE-WAKEUP-noema-R3 resp-debt debt=6 oldest 0901
+BLOCKED fallback review checks 1/2 check instance exit 1 F1 lane mismatch; worker does not stamp, responder stamps
+RUN jobs.py run-checks OPS-LANE-WAKEUP-noema-R3 exit 1 check tldr exit 0 check instance exit 1
+RUN grep instance front matter lifecycle SUBMITTED claimed_by Forward-0454 exit 0
+SKIP builder claim none returned; mint-on-empty entries left; own-side SUBMITTED cross-reviews skipped
+SKIP team/HQ post, voice note, resp writing — agent layer only
+DECIDE write WAKEUP 0949 + session log, commit via gh helper, read back at remote head
