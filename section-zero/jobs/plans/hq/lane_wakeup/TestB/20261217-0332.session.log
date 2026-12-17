@@ -1,0 +1,16 @@
+session_id: testb-worker-20261217-0332-c7d6
+03:32:44 step 1 RUN git fetch + asks seen/open + read prev TLDR 0329 and OPS-LANE-WAKEUP v15
+03:32:54 step 1 EXIT 0 fetch FETCH_HEAD 9477c9dc6e42, asks seen/open 44 open (43 repeated), prev 0329 read
+03:32:54 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0332 --side ravi --claim
+03:34:04 step 2 EXIT 5 nothing pickable, critique PDF-SEGMENT-U14-noema-REG8 pass1, resp-debt=1, mint-on-empty backlog freeze
+03:34:04 step 3 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-SEGMENT-U14-noema-REG8
+03:34:58 step 3 EXIT 0 audit p0 clean; read REG8 pair: pins 3/3 match git hash-object both copies, embedded version16=type_version16, same input_sha 3acf381c, objective says REGRESSION round REG6 on REG8 ids (REG6 pair INVALIDATED same input_sha)
+03:34:58 DECIDE pass1 flagged: objective round label REG6 stale on REG8 both copies; otherwise runnable (test evidence folders exempt from ab_existing, PROD comparison reviewer-only named)
+03:34:58 step 4 RUN python3 plans/core/jobs/jobs.py critique PDF-SEGMENT-U14-noema-REG8 --pass 1 --by TestB --side ravi --verdict flagged --note <evidence>
+03:35:09 step 4 EXIT 0 critique pass1 flagged queued ENG-critique-03345924
+03:35:09 step 5 RUN asks.py add MINT REG8 objective label + lens check
+03:35:31 step 5 EXIT 0 ask A-250 added, lens growth
+03:35:31 step 6 RUN write TLDR 20261217-0332.md
+03:35:31 step 6 EXIT 0 TLDR written
+03:35:31 step 7 RUN jobcommit TLDR-B0332 with TLDR+log+asks
+03:35:36 step 7 EXIT 0 jobcommit queued TLDR-B0332

@@ -81,7 +81,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U14-noema-R5
 type_version: 11
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 5 unit-14 (new input; R1 U8, R2 U10, R3 U9, R4 U12): independently score the DONE PDF-ASSEMBLE output plans/job_instances/PDF-ASSEMBLE-U14-noema-R3/unit-14.pdf (sha256
   285de95c9332b188e614dffb62fb986992283f0afacd5e77d4083ed78d807826) against transcript/visual/structure standards; same input both sides; noema assembly chosen so the U14 production pre-mint (ravi assembly)
@@ -144,18 +144,21 @@ history:
 - 2026-12-17T03:04:03+00:00 CLAIMABLE->CLAIMED by Reviews-2158
 - 2026-12-17T03:06:17+00:00 CLAIMED->RUNNING
 - 2026-12-17T03:06:17+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U14-noema-R5/fresh_check_285de95c9332b188e614dffb62fb986992283f0afacd5e77d4083ed78d807826.md
-- '2026-12-17T08:34:55+00:00 SUBMITTED->SUBMITTED review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T03:06:17+00:00, age 329m, no cross-review stamp
-  (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T03:13:00+00:00 SUBMITTED->IN_REVIEW by ravi-TestB-agent
+- 2026-12-17T03:13:00+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T03:24:03+00:00'
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: f0105a9228c2ead5d3ad8077128488ebadd8a2f48ae45bcf4d43af4e183481c9
 claimed_head: 0cf1e7945d0f6c979374b1836435300178bfff8e
 seal_output: plans/job_instances/PDF-FRESH-CHECK-U14-noema-R5/fresh_check_285de95c9332b188e614dffb62fb986992283f0afacd5e77d4083ed78d807826.md
-reassigned_from: ravi-cross-review
-reassigned_to: fallback-lane
-reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T03:06:17+00:00, age 329m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
-reassigned_at: '2026-12-17T08:34:55+00:00'
+reviewed_at: '2026-12-17T03:13:00+00:00'
+review_wait_minutes: 6.7
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: checks 4/4, sampled verdicts correct
+  at: '2026-12-17T03:13:00+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

@@ -1404,3 +1404,5 @@
 {"ev": "add", "id": "A-250", "job": "sz-testb-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix PDF-SEGMENT U14 REG8 pair objective round label REG6 to REG8 both copies before claimable; mint_critique audit must compare objective round label vs instance id", "evidence": "TestB 0332 critique pass1 PDF-SEGMENT-U14-noema-REG8 flagged ENG-critique-03345924 queued: audit p0 clean, pins 3/3 match both copies, version16 aligned, objective says REGRESSION round REG6 on REG8 ids, REG6 pair INVALIDATED same input_sha 3acf381c", "concept": "C311", "ts": "2026-12-17T08:35:10Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T08:35:22Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T08:35:22Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T08:36:05Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T08:36:05Z"}
