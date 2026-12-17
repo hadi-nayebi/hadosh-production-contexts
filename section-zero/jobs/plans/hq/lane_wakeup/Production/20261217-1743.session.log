@@ -1,0 +1,16 @@
+session_id: prod-worker-1743-1797547438
+17:43:58 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + asks seen/open/lens
+17:43:58 step 1 EXIT 0 fetch e37727214; asks open 28 repeated incl A-480; lens growth
+17:43:58 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1743 --side ravi --run-kind production --claim
+17:44:57 step 2 EXIT 0 claimed PDF-SEG-IMAGE-U12S4-ravi-REG6 CLAIM-Production-1743 queued
+17:44:57 step 3 RUN read instructions+instance+draft+provenance+history files, verify source shas
+17:46:04 step 3 EXIT 0 5/5 source pins match; plate viewed stacked tiles+paper, top zone clear; history form read
+17:46:04 step 4 RUN write pages.json+submit.md (P10, 2 balloons verbatim bold keyword, axis [], silent [])
+DECIDE bold **attention** and **Attention Is All You Need** - keywords carrying change/title, no words changed
+17:46:04 step 4 EXIT 0 pages.json+submit.md written
+17:46:04 step 5 RUN python3 plans/core/jobs/jobs.py run-checks PDF-SEG-IMAGE-U12S4-ravi-REG6
+17:46:29 step 5 EXIT 0 checks 4/4 exit 0
+17:46:29 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-IMAGE-U12S4-ravi-REG6 --output plans/job_instances/PDF-SEG-IMAGE-U12S4-ravi-REG6/pages.json
+17:46:59 step 6 EXIT 0 sealed SUBMITTED ENG-seal-17462902 queued own 2.2
+17:46:59 step 7 RUN write TLDR + jobcommit TLDR-P1743 instance+pages+submit+TLDR+log
+17:46:59 step 7 EXIT 0 TLDR written, committing

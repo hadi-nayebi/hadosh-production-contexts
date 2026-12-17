@@ -1,0 +1,24 @@
+session_id: 643ec513-f185-4e9a-bd23-89a07344cff4
+17:41:26 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+17:41:34 step 1 EXIT 0 read OPS-LANE-WAKEUP v15
+17:41:34 step 2 RUN git fetch muse/sz-jobs; asks seen/open/lens
+17:41:53 step 2 EXIT 0 fetch ok; asks seen/open ok (40+ repeated open); lens allocation
+17:41:53 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1741 --side ravi --claim
+17:42:54 step 3 EXIT 0 claimed PDF-SEG-CONTEXT-U11S3-ravi-REG9 kill 23:02:11Z resp-debt debt=6 oldest 20261216-0944
+17:42:54 step 4 RUN read instructions file Context-1741-PDF-SEG-CONTEXT-U11S3-ravi-REG9.md
+17:43:32 step 4 EXIT 0 instructions read: REG9 U11 S3 P7/P8 B096|B096.1, pack+submit targets
+17:43:32 step 5 RUN cat instance + history files + segments.json S3 + transcript B09x
+17:43:44 step 5 EXIT 0 instance v12 CLAIMED checks read; S3=P7/B096 P8/B096.1; _later embellishment+subset parked
+17:43:44 step 6 RUN grep fills; transcript B095.5-B097; prior REG8 pack; history resp heads
+17:44:36 step 6 EXIT 0 fills ok claimed_by Context-1741; transcript B095.5-B097 read; REG8 pack shape read; source blobs match pins at FETCH_HEAD e3772721
+17:44:36 DECIDE cite @e37727214aa239330ac99b50c873e0d2ffd65860 section-zero/jobs/plans/... paths; claims copy cited text, no added spatial/causal words (_later embellishment)
+17:44:36 step 7 RUN write context_pack.md + submit.md; jobs.py --help seal
+17:45:27 step 7 EXIT 0 pack+submit written
+17:45:27 step 8 RUN deliverable checks 1+2 verbatim
+17:45:43 step 8 EXIT 0 checks 2/2 PASS
+17:45:54 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U11S3-ravi-REG9 --output plans/job_instances/PDF-SEG-CONTEXT-U11S3-ravi-REG9/context_pack.md
+17:46:27 step 9 EXIT 0 sealed SUBMITTED own 3.7 ENG-seal-17455443 queued
+17:46:27 step 10 RUN read remaining history heads; asks add kill-scan; check asks.jsonl
+17:46:35 step 10 EXIT 0 history heads read; ask A-488 added
+17:46:35 step 11 RUN write TLDR 20261217-1741.md; jobcommit TLDR-1741
+17:47:27 step 11 EXIT 0 TLDR written; jobcommit queued TLDR-1741 (6 files, depth 8)

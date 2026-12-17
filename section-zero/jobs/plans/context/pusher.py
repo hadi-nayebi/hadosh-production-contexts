@@ -476,6 +476,15 @@ def in_scope(rel):
         return False
     if rel.startswith('context/gitq/'): return False
     if rel in SHARED_JSONL: return True   # 1858x: shared append ledgers sync (gap stamps read UNINSTRUMENTED locally)
+    # SEAL-BINARY-SYNC (TLDR-1737L, 2026-12-17): sealed-instance binary targets
+    # (job_instances/<IID>/render-*.png, unit PDFs) must pull down like their
+    # checklist/submit text, or seal_guard holds the DONE instance forever:
+    # PDF-LEGIBILITY-U12-noema-R18 renders were in git (4428cf187) while EXT
+    # excluded .png, so branchsync never created them locally and the DONE
+    # flip sat seal-atomic-held 17:38-17:45. Pull-down only: drift() globs
+    # FOLDERS (no job_instances), so this never sweeps a local binary up.
+    if rel.startswith('job_instances/') and os.path.splitext(base)[1].lower() in ('.png', '.pdf'):
+        return True
     return os.path.splitext(base)[1].lower() in EXT
 
 
@@ -742,17 +751,23 @@ def moved_merge(rel, local, base, theirs):
 
 
 def selftest_shared_jsonl():
-    """Planted 1858x: gap stamps in scope, other jsonl not; both-sides append unions."""
+    """Planted 1858x: gap stamps in scope, other jsonl not; both-sides append unions.
+    Planted SEAL-BINARY-SYNC (TLDR-1737L): job_instances png/pdf targets pull
+    down; binaries elsewhere stay out of scope (never swept)."""
     import branchsync
     why = []
     if not in_scope('hq/gap_stamps.jsonl'): why.append('gap_stamps out of scope')
     if in_scope('hq/other_local.jsonl'): why.append('arbitrary jsonl swept')
+    if not in_scope('job_instances/PDF-LEGIBILITY-U12-noema-R18/render-1.png'): why.append('seal render png out of scope')
+    if not in_scope('job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf'): why.append('seal pdf out of scope')
+    if in_scope('context/units/unit-12/render-1.png'): why.append('non-instance png swept')
+    if in_scope('hq/blob.pdf'): why.append('non-instance pdf swept')
     base = b'{"ts":"a"}\n'; loc = base + b'{"ts":"L"}\n'; rem = base + b'{"ts":"R"}\n'
     out = branchsync.jsonl_union(rem, loc)
     if out is None or b'"L"' not in out or b'"R"' not in out or out.count(b'"a"') != 1: why.append(f'union wrong {out!r}')
     if branchsync.jsonl_union(rem, b'{broken\n') is not None: why.append('broken local line accepted')
     ok = not why
-    print('pusher shared-jsonl selftest', 'PASS 4/4' if ok else 'FAIL ' + '; '.join(why)); return 0 if ok else 1
+    print('pusher shared-jsonl selftest', 'PASS 8/8' if ok else 'FAIL ' + '; '.join(why)); return 0 if ok else 1
 
 def selftest_moved_merge():
     """Planted A-27 replay: local SUBMITTED vs remote KILLED (moved head) on an instance."""
