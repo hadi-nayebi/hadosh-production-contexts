@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Deviation-object consistency gate (objquest20, r-1293 flaw).
+
+[scoring-by-grep] round-5 scoring searched for gate-shaped words and
+missed the existing story-order gate, so C181 -- already closed in
+files -- carried a focus slot for a whole round. The deviation
+object lives in two truths at once: plan/DEVIATION_TOP10.md (the
+merged 10, human table) and plan/deviation_queue.json (the refill
+queue). Nothing checked they agree, that a DONE row had actually
+left the 10, or that Hadi-gated concepts stayed excluded -- a closed
+or gated concept could sit in the focus list while the queue said
+otherwise, and re-ranking by reading one file scored the other.
+
+This checker binds the two: exactly 10 sequential table rows, queue
+head-10 equals the table's first-id-per-row in order (a paired row
+C037/C066 binds by its first id), no duplicate queue ids, no
+Hadi-gated id in table or queue, and no row whose status is DONE or
+CLOSED (a closed concept must refill out, not hold a slot).
+Consumer wiring into pipeline.py --check is owed the pipeline claim
+holder (queueR313 pipeline-caughtup at land time); until then this
+runs standalone and in the note that quotes a re-rank.
+
+Exit 0 pass, 1 refuse (named), 2 usage.
+"""
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PLANS = os.path.normpath(os.path.join(HERE, "..", ".."))
+ROW = re.compile(r"^\|\s*(\d+)\s*\|\s*(C\d+(?:/C\d+)?)\b[^|]*\|.*\|\s*([^|]*)\|\s*$")
+CID = re.compile(r"^C\d+$")
+
+
+def verdict(plans):
+    top_p = os.path.join(plans, "plan", "DEVIATION_TOP10.md")
+    q_p = os.path.join(plans, "plan", "deviation_queue.json")
+    try:
+        top = open(top_p, encoding="utf-8").read()
+    except OSError:
+        return 1, "REFUSED plan/DEVIATION_TOP10.md absent -- deviation object invisible"
+    try:
+        q = json.loads(open(q_p, encoding="utf-8").read())
+    except Exception:
+        return 1, "REFUSED plan/deviation_queue.json absent/unparseable -- refill queue invisible"
+    rows = []
+    for line in top.splitlines():
+        m = ROW.match(line.strip())
+        if m:
+            rows.append((int(m.group(1)), m.group(2).split("/"), m.group(3).strip()))
+    errs = []
+    if len(rows) != 10:
+        errs.append(f"top10 rows {len(rows)} != 10")
+    if [r[0] for r in rows] != list(range(1, len(rows) + 1)):
+        errs.append(f"top10 numbering {[r[0] for r in rows]} not sequential from 1")
+    flat = [c for _, ids, _ in rows for c in ids]
+    if len(flat) != len(set(flat)):
+        errs.append("top10 duplicate concept id")
+    for n, ids, status in rows:
+        if re.match(r"(?i)(DONE|CLOSED)\b", status):
+            errs.append(f"row {n} {'/'.join(ids)} status {status!r} -- closed concept "
+                        "holds a focus slot; refill it out (scoring-by-grep class, r-1293)")
+    queue = q.get("queue") or []
+    if not queue or not all(isinstance(c, str) and CID.match(c) for c in queue):
+        errs.append("queue empty or non-C-id entry")
+    if len(queue) != len(set(queue)):
+        errs.append("queue duplicate concept id")
+    head = [ids[0] for _, ids, _ in rows]
+    if queue[:len(head)] != head:
+        errs.append(f"queue head {queue[:len(head)]} != top10 {head} -- two truths")
+    gated = set(q.get("hadi_gated_excluded") or [])
+    leak = gated & (set(flat) | set(queue))
+    if leak:
+        errs.append(f"hadi-gated {sorted(leak)} in top10/queue -- excluded means excluded")
+    if not str(q.get("t") or "").strip() or not str(q.get("source") or "").strip():
+        errs.append("queue missing t/source stamp -- unstamped re-rank cannot be quoted")
+    if errs:
+        return 1, "REFUSED " + "; ".join(errs)
+    return 0, (f"deviation ok: top10 {head} == queue head, queue {len(queue)}, "
+               f"gated excluded {sorted(gated)}, stamp {q.get('t')}")
+
+
+def selftest():
+    import tempfile
+    ids = [f"C{100 + i}" for i in range(10)]
+
+    def run(rows, queue, gated=()):
+        with tempfile.TemporaryDirectory() as td:
+            os.makedirs(os.path.join(td, "plan"))
+            body = "\n".join(
+                f"| {n} | {cid} concept | both | owner | done-when | {st} |"
+                for n, cid, st in rows)
+            open(os.path.join(td, "plan", "DEVIATION_TOP10.md"), "w").write(body)
+            json.dump({"t": "2026-12-16T19:05", "source": "plant",
+                       "hadi_gated_excluded": list(gated), "queue": queue},
+                      open(os.path.join(td, "plan", "deviation_queue.json"), "w"))
+            return verdict(td)[0]
+
+    honest = [(i + 1, ids[i], "OPEN") for i in range(10)]
+    paired = honest[:4] + [(5, "C104/C999", "OPEN")] + honest[5:]
+    done = honest[:3] + [(4, ids[3], "DONE gate in files")] + honest[4:]
+    cases = [
+        ("honest pass", run(honest, ids + ["C200"]) == 0),
+        ("paired row binds first id", run(paired, ids + ["C200"]) == 0),
+        ("DONE row holds slot refuse", run(done, ids + ["C200"]) == 1),
+        ("queue head drift refuse", run(honest, ids[::-1]) == 1),
+        ("queue duplicate refuse", run(honest, ids + [ids[0]]) == 1),
+        ("gated leak refuse", run(honest, ids + ["C223"], gated=["C223"]) == 1),
+        ("nine rows refuse", run(honest[:9], ids[:9]) == 1),
+    ]
+    bad = [n for n, ok in cases if not ok]
+    print(f"deviation_check selftest {len(cases) - len(bad)}/{len(cases)}"
+          + (f" FAIL {bad}" if bad else " PASS"))
+    return 1 if bad else 0
+
+
+def main(argv):
+    if "--selftest" in argv:
+        return selftest()
+    if argv:
+        print("usage: deviation_check.py [--selftest]"); return 2
+    code, msg = verdict(PLANS)
+    print(msg)
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
