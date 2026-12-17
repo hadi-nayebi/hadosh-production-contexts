@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-ravi-R23
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R23 v12, ravi side, unit-08: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG6/unit-08.pdf (sha256 477f9acc2c111e3baa7bb2e64e962ef31d3c1bd17e33d64cdc5fc841d2bc1ae9)
   produced by DONE PDF-ASSEMBLE-U8-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first blind-eligible
@@ -113,8 +113,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1830
+claimed_at: '2026-12-17T23:31:29+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -156,17 +156,28 @@ critique:
   by: ravi-mint-pdf2
   at: '2026-12-17T22:23:59+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + pdf_fresh_check blind PASS on a probe-claimed copy): input = DONE PDF-ASSEMBLE-U8-ravi-REG6 unit-08.pdf sha256 477f9acc2c11 (git blob 17085365 at fresh head 089b165e), pdffonts PatrickHand-Regular only emb/sub, page 1 score/changes/gaps withheld, pdf_checks assembled 5 pages --refuse-maker-score PASS; source exactly [PDF, transcript, standards] at sha256; chain_makers = registry makers [''Forward-1233'', ''Forward-0406'', ''TestB-1216'', ''Production-0332'', ''Production-1659'']; pair identical; type v12 current; round R23 unused for this type; minted_by ravi; accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + pdf_fresh_check blind PASS on a probe-claimed copy): input = DONE PDF-ASSEMBLE-U8-ravi-REG6 unit-08.pdf sha256 477f9acc2c11 (git blob 17085365
+    at fresh head 089b165e), pdffonts PatrickHand-Regular only emb/sub, page 1 score/changes/gaps withheld, pdf_checks assembled 5 pages --refuse-maker-score PASS; source exactly [PDF, transcript, standards]
+    at sha256; chain_makers = registry makers [''Forward-1233'', ''Forward-0406'', ''TestB-1216'', ''Production-0332'', ''Production-1659'']; pair identical; type v12 current; round R23 unused for this
+    type; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1831
   at: '2026-12-17T23:29:31+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: oldest Ravi-minted pair per r-2029 A-496 (minted 2026-12-17T22:17:56/22:19:02Z, pri1); pair identical input_sha 00dbb592, source exactly [unit-08.pdf sha256 477f9acc2c11, transcript e82e5292, standards cd3798bd], dep PDF-ASSEMBLE-U8-ravi-REG6 DONE fresh, transcript/standards/segments 1608aec9/panel_map 546ddbbc/record 7732d845 sha256 all match pins fresh, record binds pdf_sha 477f9acc, pdf blob present, no fresh_status for this sha in unit dir, chain_makers filled 5, targets side-disjoint own-instance folders, aspect arc-position hypersphere-to-English hinge distinct, type v12, accept_output false; inputs ready'
+  note: 'pass2 noema targeted: oldest Ravi-minted pair per r-2029 A-496 (minted 2026-12-17T22:17:56/22:19:02Z, pri1); pair identical input_sha 00dbb592, source exactly [unit-08.pdf sha256 477f9acc2c11,
+    transcript e82e5292, standards cd3798bd], dep PDF-ASSEMBLE-U8-ravi-REG6 DONE fresh, transcript/standards/segments 1608aec9/panel_map 546ddbbc/record 7732d845 sha256 all match pins fresh, record binds
+    pdf_sha 477f9acc, pdf blob present, no fresh_status for this sha in unit dir, chain_makers filled 5, targets side-disjoint own-instance folders, aspect arc-position hypersphere-to-English hinge distinct,
+    type v12, accept_output false; inputs ready'
   side: noema
 history:
 - 2026-12-17T22:17:56+00:00 PLANNED->PENDING minted
 - 2026-12-17T23:29:31+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1831
+- 2026-12-17T23:31:29+00:00 CLAIMABLE->CLAIMED by Context-1830
+skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
+skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-17T23:51:29+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

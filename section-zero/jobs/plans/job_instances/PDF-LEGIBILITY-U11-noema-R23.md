@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U11-noema-R23
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 23 unit-11 at v16, noema side: judge the v15 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf (sha256 8a423921c83366501a97931afab66380923988ecc8918a638e034e778e633277)
   produced by DONE PDF-ASSEMBLE-U11-ravi-REG6, this pdf_sha never legibility-judged (R15 judged the REG5 sha whose cover carried the maker score); per-panel verdicts at the v16 V43 pin (min_caption_px 9
@@ -239,23 +239,39 @@ critique:
   by: ravi-mint-pdf2
   at: '2026-12-17T22:11:24+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): input = DONE PDF-ASSEMBLE-U11-ravi-REG6 unit-11.pdf sha256 8a423921c833 + record.txt + the 6 pages.json the REG6 assembly consumed (U11S1-noema-R5, S2-S5 noema PROD, S6 ravi PROD) + standards, git-blob pinned at fresh head 0834e9d3; fonts PatrickHand-Regular only; maker_run Context-1646 (REG6 claimer); chain_makers = REG6 maker + 6 SEG-IMAGE makers; 13 lettered panel_ids (same set as R17), silent S1:P1 excluded, expected_pages 5 (pdfinfo 5); pair input_sha 9ffe7ad9 identical; type v16 current; round R23 unused for this type; minted_by ravi; accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): input = DONE PDF-ASSEMBLE-U11-ravi-REG6 unit-11.pdf sha256 8a423921c833 + record.txt + the 6 pages.json the REG6 assembly
+    consumed (U11S1-noema-R5, S2-S5 noema PROD, S6 ravi PROD) + standards, git-blob pinned at fresh head 0834e9d3; fonts PatrickHand-Regular only; maker_run Context-1646 (REG6 claimer); chain_makers = REG6
+    maker + 6 SEG-IMAGE makers; 13 lettered panel_ids (same set as R17), silent S1:P1 excluded, expected_pages 5 (pdfinfo 5); pair input_sha 9ffe7ad9 identical; type v16 current; round R23 unused for this
+    type; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1725
   at: '2026-12-17T22:18:22+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: pair identical input_sha 9ffe7ad9, source ASSEMBLE-U11-ravi-REG6 unit-11.pdf sha256 8a423921 PatrickHand only, deps ASSEMBLE-U11-ravi-REG6 + 6 SEG-IMAGE U11 pages producers DONE verified targeted, 13 lettered panel_ids, targets side-disjoint own R23 dirs, no MISSING placeholder; inputs ready'
+  note: 'pass2 noema targeted: pair identical input_sha 9ffe7ad9, source ASSEMBLE-U11-ravi-REG6 unit-11.pdf sha256 8a423921 PatrickHand only, deps ASSEMBLE-U11-ravi-REG6 + 6 SEG-IMAGE U11 pages producers
+    DONE verified targeted, 13 lettered panel_ids, targets side-disjoint own R23 dirs, no MISSING placeholder; inputs ready'
   side: noema
 history:
 - 2026-12-17T22:11:05+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:18:22+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1725
 - 2026-12-17T23:27:54+00:00 CLAIMABLE->CLAIMED by noema-pipeline-exec1828 (pri2 Noema star-pair copy, reader not in chain_makers)
 - 2026-12-17T23:27:54+00:00 CLAIMED->RUNNING
-- 2026-12-17T23:27:54+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U11-noema-R23/checklist.json (13/13 pass V43 caption_px 8.06 render400 PatrickHand-Regular, renders 1-5 landed, submit fail_count 0 verdict pass)
+- 2026-12-17T23:27:54+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U11-noema-R23/checklist.json (13/13 pass V43 caption_px 8.06 render400 PatrickHand-Regular, renders 1-5 landed, submit
+  fail_count 0 verdict pass)
+- 2026-12-17T23:31:39+00:00 SUBMITTED->IN_REVIEW by ravi-sprint1822-xreview
+- 2026-12-17T23:31:39+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T23:47:54+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-LEGIBILITY-U11-noema-R23/checklist.json
+reviewed_at: '2026-12-17T23:31:39+00:00'
+review_wait_minutes: 3.8
+review:
+  by: ravi-sprint1822-xreview
+  verdict: 'yes'
+  evidence: 'cross-review stream5: run-checks CHECKS GREEN 6/6 (checklist/pdf_binding/render_width/render_set/font_binding/hq_note exit 0); axis sample: 13/13 pass identical to ravi partner DONE same pdf_sha
+    8a423921c833, caption_px 8.06@400 normalised 21.76 vs V43 floor 9, sole PatrickHand-Regular, renders 1-5 width400; sampled panels 0/5 wrong; maker Context-1646, reader noema-pipeline-exec1828, reviewer
+    neither'
+  at: '2026-12-17T23:31:39+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

@@ -1,0 +1,50 @@
+[
+ {
+  "job_id": "CLAIM-Context-1830",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R23.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-FRESH-CHECK-U8-ravi-R23 by Context-1830 before work",
+  "enqueued_at": 1797550290.1741517
+ },
+ {
+  "job_id": "ENG-review-23313947",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U11-noema-R23.md"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-LEGIBILITY-U11-noema-R23",
+  "enqueued_at": 1797550300.4266398
+ },
+ {
+  "job_id": "SWEEP-1832",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2031.md",
+   "hq/team_ravi/context-20261217-1830__context__1830.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
