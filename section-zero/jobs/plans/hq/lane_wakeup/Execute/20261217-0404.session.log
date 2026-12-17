@@ -1,0 +1,13 @@
+session_id: execute-0404-2d18ebac03b04837
+RUN sync head 8b359326e144 fetch_changed 22 exit 0
+RUN read OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml Execute=builder max_claimed 1 exit 0
+DECIDE resp-debt 0355+0401 unanswered, escalation only v12, pick proceeds
+RUN lane_wake --lane Execute --worker Execute-0404 --side noema --claim exit 0 CLAIMED PDF-ASSEMBLE-U9-noema-REG5 kill_at 2026-12-17T09:28:58+00:00; ESCALATION resp-debt debt=1 oldest 20261217-0355; CLAIM REFUSED U14 missing unit-01-APPROVED-v9.pdf sync gap, U8 claimed Forward-0406
+RUN read instructions Execute-0404-PDF-ASSEMBLE-U9-noema-REG5.md full exit 0
+RUN source pins 9/9 match remote tree, all local exit 0
+RUN build_unit_pdf --instance <path> exit 1 wrong arg form; --instance PDF-ASSEMBLE-U9-noema-REG5 exit 0 pdf sha 6c5ca92d7633
+RUN panel-map --emit exit 0 12 keys P1-P12; submit note written
+RUN deliverable checks 8/8 exit 0; font_pin_check --glyphs --overlay-ok exit 0; pdffonts PatrickHand-Regular emb yes sub yes; pdfinfo 4 pages
+RUN render pages 1-2 viewed: score block present, panels upright, no blank page exit 0
+RUN jobs.py seal --no-commit exit 0 SUBMITTED own_minutes 1.1
+SKIP own-side SUBMITTED legibility/assemble (other-side cross-review), side-ravi instances
