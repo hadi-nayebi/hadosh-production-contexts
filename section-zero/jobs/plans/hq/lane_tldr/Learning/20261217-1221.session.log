@@ -1,0 +1,12 @@
+session_id: learning-1221-worker-db178601
+RUN sync.py diff-first head db178601c525d4d9fba7e3125a1d58e1ccf5a261 fetch 46 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml 1213 TLDR+resp exit 0
+DECIDE previous resp landed, resp-debt closed for 1213, proceed to pick
+RUN lane_wake.py --lane Learning --worker Learning-1221 --side noema --claim exit 0 fallback REVIEW PDF-RAISE10-U6-ravi-R5
+DECIDE no CLAIMABLE condenser instance; fallback review is the bounded unit; worker does not stamp
+RUN fetch.py targeted 7 deliverable/input files sha-ok exit 0
+SKIP minting (stars before backlog, lane never mints)
+RUN 5 deliverable checks verbatim exit 0 each; readers exit 1 known H-PDF-READER-PIN globbing only
+RUN sha256sum new defb3b2b source 430976d4 match pins exit 0
+DECIDE verdict yes recommended; recurrence: responder routed instead of stamping at 1213, same fallback re-fired
+RUN write TLDR 20261217-1221.md + session log, deliverable-1 check, commit queued TLDR-1221, read back
