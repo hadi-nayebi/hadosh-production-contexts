@@ -1,0 +1,10 @@
+session_id: fwd2254-62ed33dc3d014142965e26f07109e3c0
+RUN sync fresh head 59c902cf8b48b39bbf519b77056b31a477250ddc via gh_push call/R tree fetch exit 0; sync set verified in tree+locally, diff-first fetch 39<50, tree unclosed [20261216-2237.md]
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v14 OPS-LANE-WAKEUP v13 lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read previous Forward 20261216-2237 TLDR, no -resp at head exit 0
+RUN lane_wake.py --lane Forward --worker Forward-2254 --side noema --claim SZ_HEAD_SHA=59c902cf8b48b39bbf519b77056b31a477250ddc exit 4, ESCALATION resp-debt debt=9 oldest 20261216-1054, CLAIM REFUSED ASSET-ADOPT-U9T-noema-R9 claimed by Reviews-2248, NONE claimable
+DECIDE picked none; loser stops per contract, no claim-commit, exit 4 is candidate-refused not standards-missing per picker output + lane_wake.py source
+RUN independent job_instances census: CLAIMABLE total 1 (the refused instance), IN_REVIEW 4 SUBMITTED 2 DONE 428 exit 0
+DECIDE seal STANDARD picked-none TLDR + session log in one gh_batch commit, read back byte-identical
+SKIP minting (lane never mints); SKIP side:ravi and reviewer-lane instances
+RUN OPS-LANE-TLDR v12 deliverable check on 20261216-2254.md exit 0 (recorded after run)
