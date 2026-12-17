@@ -1,0 +1,14 @@
+session_id: learning-2327-worker-ee590dbb03ae
+RUN sync diff-first from learning-20261216-2317 base, md-diff-first; head 902b7e1fa3845ff3b74864a75e60bb0e32174dcf, targeted fetch 49 total (<50) exit 0, named sync-set sha-ok all, job_types md 1331/1331 plan md 137/137
+RUN read OPS-LANE-WAKEUP v14 + OPS-LANE-RESPOND v14 + lanes.noema.yaml (Learning=condenser) exit 0
+RUN read previous Learning 20261216-2317 wakeup + 2307-resp at head; 2317 -resp absent, pairing Learning 35/34 resp-debt 1
+DECIDE resp-debt escalation only per WAKEUP v14, claim attempted
+RUN SZ_HEAD_SHA=902b7e1fa3845ff3b74864a75e60bb0e32174dcf lane_wake.py --lane Learning --worker Learning-2327 --side noema --claim exit 3 (none claimable, mint-on-empty entries do not fit condenser, review-instead reviewer work)
+DECIDE exit-3 bounded audit instead of idle
+RUN audit census lifecycle/condenser/duplicate-key/pairing/mint_queue/LESSONS exit 0
+BLOCKED condenser mint starvation: 0 condenser instances ever, mint_queue 4 entries zero CONDENSE/LIAISON, 36th empty wake, owner lead mint-or-park; park consented per 2317 (n-2359/r-1382/n-2363), cron still firing, stop owed by Noema main
+SKIP review-instead list (reviewer role, not condenser); no mint by lane (stars before backlog); local lane_wake HELD rewrites not committed
+RUN deliverable 1 check verbatim exit 0 before commit
+DECIDE report in lane_wakeup path + WAKEUP first line per v14
+RUN mistake-recurrence slice last hour inbox n-2364/n-2369/r-1415/r-1416 exit 0: phantom-claimable recurred twice ~20min, star-overstatement recurred; gates named in findings
+RUN gh_batch commit attempt exit 3 pace guard 198/200, wait named, no retry-loop; retry after window
