@@ -27,13 +27,17 @@ def install(transport, repo=None, url=None):
     RealAPI = pusher.API
 
     class _Fallback(gittransport.GitAPI):
-        def fetch(self):
-            try: return super().fetch()
+        _fallback_logged_at = 0.0
+        def fetch(self, force=False):
+            try: return super().fetch(force=force)
             except gittransport.GitError as ex:
                 if self.rest is None: raise
                 code, ref = self.rest('GET', pusher.R + '/git/ref/heads/' + pusher.BR)
                 self.n = getattr(self.rest, 'n', self.n)
-                pusher.log_line(f'GIT-TRANSPORT fallback: fetch failed ({str(ex)[:120]}), REST ref read {code}')
+                # One log line per backoff window, not one per GET (17 lines, 2026-12-17 01:01).
+                if time.time() - self._fallback_logged_at >= self.fail_backoff:
+                    self._fallback_logged_at = time.time()
+                    pusher.log_line(f'GIT-TRANSPORT fallback: fetch failed ({str(ex)[:120]}), REST ref read {code}')
                 if code != 200: raise
                 return ref['object']['sha']
 

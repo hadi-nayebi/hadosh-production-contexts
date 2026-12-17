@@ -26,8 +26,18 @@ module never reads, stores or prints a token, never puts one in a URL, file, log
 push uses whatever git credential helper the repo config names, with prompts disabled.
 
 Selftest (offline, local bare repo as remote, no network):  gittransport.py --selftest
+
+GITX2 (2026-12-17 01:01 hybrid failure): the FIRST fetch into the empty bare repo is a seed
+download (depth 1 still carries the whole tree's blobs: 110 MB tmp_pack in 180 s, 0 objects
+indexed), so it needs a seed-sized timeout, not the incremental one. The 180 s timeout also
+escaped as subprocess.TimeoutExpired (not GitError), killing the batch, and orphaned
+shallow.lock, so every later fetch failed exit 128 and fell back to REST reads (17 in one
+cycle) with no local objects. Fixes: timeout -> GitError with the whole process group killed;
+orphan locks/tmp packs cleared when no live git process uses this repo; fetch success cached
+briefly and fetch failure backed off (no spawn per GET); hybrid PATCH fast-forward pre-checked
+against a fresh fetch so a moved head 422s locally instead of spending the REST PATCH.
 """
-import os, sys, json, base64, subprocess, tempfile, shutil, re
+import os, sys, json, base64, subprocess, tempfile, shutil, re, signal, time, glob, hashlib
 
 HERE = os.path.dirname(os.path.realpath(__file__))
 sys.path.insert(0, HERE)
@@ -44,30 +54,96 @@ class GitError(Exception): pass
 
 
 class GitAPI:
+    # Content-addressed blob cache, shared across cycles (a new GitAPI is built per cycle):
+    # retry_on_moved re-lands the same binary items on every attempt, and each attempt
+    # re-POSTed every blob (2026-12-17 01:12 batch: 12 POST blobs = 3 binaries x 4 attempts).
+    _blob_post_cache = {}       # sha256(content+encoding) -> blob sha
+    _blob_get_cache = {}        # blob sha -> response (immutable)
+    _BLOB_CACHE_MAX = 512
+
     def __init__(self, repo=DEFAULT_REPO, url=DEFAULT_URL, branch=BR, write='push', rest=None,
-                 depth=1, log=None, timeout=180):
+                 depth=1, log=None, timeout=180, seed_timeout=900, cache_ttl=15, fail_backoff=60):
         if '@' in url.split('//', 1)[-1].split('/', 1)[0]:
             raise GitError('refusing a remote URL with embedded credentials')
         if write not in ('push', 'rest'): raise GitError(f'write must be push|rest, not {write}')
         if write == 'rest' and rest is None: raise GitError("write='rest' needs the REST api object")
         self.repo, self.url, self.br, self.write, self.rest = repo, url, branch, write, rest
         self.depth, self.timeout, self.log = depth, timeout, log or (lambda s: None)
+        # seed_timeout source: measured 2026-12-17 00:58-01:01, first depth-1 fetch pulled a
+        # 110 MB tmp_pack in 180 s without finishing; 900 s = 5x that partial download.
+        self.seed_timeout, self.cache_ttl, self.fail_backoff = seed_timeout, cache_ttl, fail_backoff
         self.n = 0              # REST calls (what the rate pool sees) -- pusher summary reads .n
         self.git_ops = {'fetch': 0, 'push': 0, 'ls-remote': 0, 'local': 0}
         self.st = getattr(rest, 'st', None)
-        self._fetched_this_cycle = False
+        self._fetch_ok_at, self._fetch_head = 0.0, None     # success cache (cache_ttl s)
+        self._fetch_fail_at, self._fetch_fail_err = 0.0, None  # failure backoff (fail_backoff s)
+        self._commit_parents = {}   # hybrid: POST commits sha -> parents, for the FF pre-check
         self.ensure_repo()
 
     # ---- plumbing -------------------------------------------------------------------------
-    def git(self, *args, input=None, env=None, check=True, net=False):
+    def git(self, *args, input=None, env=None, check=True, net=False, timeout=None):
         e = dict(os.environ); e.update(_GIT_ENV)
         if env: e.update(env)
         if not net: self.git_ops['local'] += 1
-        p = subprocess.run(['git', '--git-dir', self.repo] + list(args), input=input, env=e,
-                           capture_output=True, timeout=self.timeout)
+        t = self.timeout if timeout is None else timeout
+        # Own session: a timeout must kill git-remote-https grandchildren too, or they keep
+        # shallow.lock / tmp_pack alive after the parent dies (2026-12-17 01:01).
+        p = subprocess.Popen(['git', '--git-dir', self.repo] + list(args), stdin=subprocess.PIPE,
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=e,
+                             start_new_session=True)
+        try:
+            out, err = p.communicate(input=input, timeout=t)
+        except subprocess.TimeoutExpired:
+            try: os.killpg(p.pid, signal.SIGKILL)
+            except (ProcessLookupError, PermissionError): pass
+            p.communicate()
+            raise GitError(f'git {args[0]} timeout after {t}s (process group killed)')
+        p.stdout, p.stderr = out, err
         if check and p.returncode != 0:
-            raise GitError(f'git {args[0]} exit {p.returncode}: {p.stderr.decode(errors="replace")[-300:]}')
+            raise GitError(f'git {args[0]} exit {p.returncode}: {err.decode(errors="replace")[-300:]}')
         return p
+
+    def _live_git_using_repo(self):
+        """True if some other process's cmdline names this repo (its locks are not orphans)."""
+        repo = os.path.realpath(self.repo)
+        try: pids = os.listdir('/proc')
+        except OSError: return True          # cannot tell: never clear a lock blind
+        for pid in pids:
+            if not pid.isdigit() or int(pid) == os.getpid(): continue
+            try:
+                with open(f'/proc/{pid}/cmdline', 'rb') as f: cmd = f.read().decode(errors='replace')
+            except OSError: continue
+            if repo in cmd and 'git' in cmd.split('\0')[0]: return True
+        return False
+
+    def clear_orphan_locks(self):
+        """Remove lock files + tmp packs left by a killed fetch, only when no live git uses
+        this repo. Returns the paths removed. A lock beside a live process is left alone."""
+        locks = [os.path.join(self.repo, n) for n in
+                 ('shallow.lock', 'config.lock', 'packed-refs.lock', 'FETCH_HEAD.lock')]
+        locks += glob.glob(os.path.join(self.repo, 'refs', '**', '*.lock'), recursive=True)
+        locks = [l for l in locks if os.path.exists(l)]
+        tmps = glob.glob(os.path.join(self.repo, 'objects', 'pack', 'tmp_*'))
+        if not locks and not tmps: return []
+        if self._live_git_using_repo(): return []
+        removed = []
+        for path in locks + tmps:
+            try: os.unlink(path); removed.append(path)
+            except OSError: pass
+        if removed:
+            self.log('GIT-TRANSPORT cleared orphaned ' +
+                     ', '.join(os.path.relpath(r, self.repo) for r in removed) +
+                     ' (no live git process on this repo)')
+        return removed
+
+    def seeded(self):
+        return os.path.exists(os.path.join(self.repo, 'refs', 'remotes', 'origin',
+                                           *self.br.split('/'))) or \
+            self.git('rev-parse', '-q', '--verify', f'refs/remotes/origin/{self.br}',
+                     check=False).returncode == 0
+
+    def fetch_timeout(self):
+        return self.timeout if self.seeded() else max(self.timeout, self.seed_timeout)
 
     def ensure_repo(self):
         if os.path.isdir(self.repo) and os.path.exists(os.path.join(self.repo, 'HEAD')): return
@@ -76,15 +152,32 @@ class GitAPI:
         self.git('remote', 'add', 'origin', self.url)
         self.git('config', 'gc.auto', '0')            # never a background gc/lock mid-cycle (A-122 class)
 
-    def fetch(self):
+    def fetch(self, force=False):
+        now = time.time()
+        if not force and self._fetch_head and now - self._fetch_ok_at < self.cache_ttl:
+            return self._fetch_head
+        if not force and self._fetch_fail_err and now - self._fetch_fail_at < self.fail_backoff:
+            raise GitError(self._fetch_fail_err + ' (backoff, not retried)')
+        self.clear_orphan_locks()
         self.git_ops['fetch'] += 1
         args = ['fetch', '--quiet', '--no-tags']
         if self.depth: args += ['--depth', str(self.depth)]
         args += ['origin', f'+refs/heads/{self.br}:refs/remotes/origin/{self.br}']
-        p = self.git(*args, check=False, net=True)
-        if p.returncode != 0:
-            raise GitError(f'fetch exit {p.returncode}: {p.stderr.decode(errors="replace")[-300:]}')
-        return self.git('rev-parse', f'refs/remotes/origin/{self.br}').stdout.decode().strip()
+        try:
+            p = self.git(*args, check=False, net=True, timeout=self.fetch_timeout())
+            if p.returncode != 0:
+                raise GitError(f'fetch exit {p.returncode}: {p.stderr.decode(errors="replace")[-300:]}')
+        except GitError as ex:
+            self._fetch_fail_at, self._fetch_fail_err = time.time(), str(ex)
+            self.clear_orphan_locks()       # a killed fetch must not poison the next one
+            raise
+        self._fetch_fail_at, self._fetch_fail_err = 0.0, None
+        self._fetch_head = self.git('rev-parse', f'refs/remotes/origin/{self.br}').stdout.decode().strip()
+        self._fetch_ok_at = time.time()
+        return self._fetch_head
+
+    def _invalidate_fetch_cache(self):
+        self._fetch_ok_at, self._fetch_head = 0.0, None
 
     def has(self, sha):
         return self.git('cat-file', '-e', sha, check=False).returncode == 0
@@ -120,12 +213,36 @@ class GitAPI:
                 if not self._need(rest_): return self._rest(method, path, body)
                 return 200, self._ls_tree(rest_, 'recursive=1' in path)
             if method == 'GET' and kind == 'blobs':
-                if not self._need(rest_): return self._rest(method, path, body)
+                if rest_ in self._blob_get_cache: return 200, self._blob_get_cache[rest_]
+                if not self._need(rest_):
+                    code, res = self._rest(method, path, body)
+                    if code == 200:
+                        if len(self._blob_get_cache) >= self._BLOB_CACHE_MAX:
+                            self._blob_get_cache.pop(next(iter(self._blob_get_cache)))
+                        self._blob_get_cache[rest_] = res
+                    return code, res
                 d = self.git('cat-file', 'blob', rest_).stdout
                 return 200, {'sha': rest_, 'size': len(d), 'encoding': 'base64',
                              'content': base64.b64encode(d).decode()}
             if self.write == 'rest':                    # hybrid: writes go to GitHub REST
-                return self._rest(method, path, body)
+                if method == 'PATCH' and kind == 'refs':
+                    return self._patch_rest(path, body or {})
+                if method == 'POST' and kind == 'blobs':
+                    key = hashlib.sha256(((body or {}).get('encoding', '') + '\0' +
+                                          (body or {}).get('content', '')).encode()).hexdigest()
+                    if key in self._blob_post_cache:
+                        return 201, {'sha': self._blob_post_cache[key]}
+                    code, res = self._rest(method, path, body)
+                    if code in (200, 201) and isinstance(res, dict) and res.get('sha'):
+                        if len(self._blob_post_cache) >= self._BLOB_CACHE_MAX:
+                            self._blob_post_cache.pop(next(iter(self._blob_post_cache)))
+                        self._blob_post_cache[key] = res['sha']
+                    return code, res
+                code, res = self._rest(method, path, body)
+                if method == 'POST' and kind == 'commits' and code in (200, 201) \
+                        and isinstance(res, dict) and res.get('sha'):
+                    self._commit_parents[res['sha']] = list((body or {}).get('parents') or [])
+                return code, res
             if method == 'POST' and kind == 'blobs':
                 d = base64.b64decode(body['content']) if body.get('encoding') == 'base64' else body['content'].encode()
                 return 201, {'sha': self._hash(d)}
@@ -139,6 +256,25 @@ class GitAPI:
             self.log(f'GIT-TRANSPORT {method} {kind}: {ex}')
             return 503, {'message': str(ex)}
         return 404, {'message': f'unsupported {method} {kind}'}
+
+    def _patch_rest(self, path, body):
+        """Hybrid PATCH: FF pre-check against a fresh fetch before spending the REST call.
+        The batch commit's parent is the head it was built on; if the branch has moved off
+        that parent the PATCH can only 422 (or, after a rewind, the pusher's retry rebases
+        onto the rewound head and still lands), so answer 422 locally. Fetch failure or an
+        unknown commit falls through to the old REST PATCH unchanged."""
+        sha, parents = body.get('sha'), self._commit_parents.get(body.get('sha'))
+        self._invalidate_fetch_cache()
+        if parents:
+            try: head = self.fetch(force=True)
+            except GitError: head = None
+            if head and head not in parents:
+                self.log(f'GIT-TRANSPORT FF pre-check: head {head[:7]} moved off parent '
+                         f'{parents[0][:7]}, 422 without REST PATCH')
+                return 422, {'message': 'Update is not a fast forward'}
+        code, res = self._rest('PATCH', path, body)
+        self._invalidate_fetch_cache()
+        return code, res
 
     def _ls_tree(self, sha, recursive):
         args = ['ls-tree', '-z', '--full-tree'] + (['-r', '-t'] if recursive else []) + [sha]
@@ -204,6 +340,7 @@ class GitAPI:
         if got != sha:
             raise GitError(f'push verify: remote {self.br} is {got[:10] or "?"} not {sha[:10]}')
         self.git('update-ref', f'refs/remotes/origin/{self.br}', sha)
+        self._invalidate_fetch_cache()
         return 200, {'ref': f'refs/heads/{self.br}', 'object': {'sha': sha, 'type': 'commit'}}
 
 
@@ -320,6 +457,73 @@ def selftest():
         hy = GitAPI(repo=os.path.join(tmp, 'pusher.git'), url=remote, write='rest', rest=FakeRest())
         hy('GET', '/r/git/ref/heads/' + BR); hy('POST', '/r/git/trees', {'base_tree': None, 'tree': []})
         chk('hybrid: GET ref free, POST tree -> REST', calls == [('POST', 'trees')], str(calls))
+
+        # 7. GITX2: the 2026-12-17 01:01 hybrid failure modes, planted
+        # 7a. timeout is a GitError (batch survives), process group killed, no lock left
+        t0 = time.time()
+        try:
+            api.git('-c', 'alias.zz=!sleep 30', 'zz', timeout=1, check=False); timed = False
+        except GitError as ex: timed = 'timeout after 1s' in str(ex)
+        except Exception: timed = False
+        chk('git timeout -> GitError, not TimeoutExpired', timed and time.time() - t0 < 10,
+            f'{time.time() - t0:.1f}s')
+        # 7b. orphan shallow.lock + tmp_pack cleared, fetch then succeeds
+        lock = os.path.join(api.repo, 'shallow.lock'); open(lock, 'w').write('deadbeef\n')
+        tmp_pack = os.path.join(api.repo, 'objects', 'pack', 'tmp_pack_planted')
+        open(tmp_pack, 'w').write('x' * 100)
+        head7 = api.fetch(force=True)
+        chk('orphan shallow.lock + tmp_pack cleared, fetch ok',
+            bool(head7) and not os.path.exists(lock) and not os.path.exists(tmp_pack))
+        # 7c. lock beside a live git process is NOT cleared
+        open(lock, 'w').write('deadbeef\n')
+        saved_live = api._live_git_using_repo
+        api._live_git_using_repo = lambda: True
+        removed = api.clear_orphan_locks(); api._live_git_using_repo = saved_live
+        chk('lock with live git process left alone', removed == [] and os.path.exists(lock))
+        os.unlink(lock)
+        # 7d. fetch success cached within ttl; force bypasses
+        n_fetch = api.git_ops['fetch']; api.fetch(); cached = api.git_ops['fetch'] == n_fetch
+        api.fetch(force=True)
+        chk('fetch cached within ttl, force refetches', cached and api.git_ops['fetch'] == n_fetch + 1)
+        # 7e. fetch failure backs off: second call spawns no git
+        bad = GitAPI(repo=os.path.join(tmp, 'badfetch.git'), url=os.path.join(tmp, 'nope.git'),
+                     write='push')
+        for _ in range(2):
+            try: bad.fetch()
+            except GitError: pass
+        chk('fetch failure backoff: 1 spawn for 2 calls', bad.git_ops['fetch'] == 1,
+            str(bad.git_ops))
+        # 7f. seed fetch gets the long timeout, incremental the short one
+        chk('seed timeout > incremental timeout',
+            bad.fetch_timeout() == bad.seed_timeout and api.fetch_timeout() == api.timeout
+            and bad.seed_timeout > api.timeout,
+            f'seed {bad.fetch_timeout()} incr {api.fetch_timeout()}')
+        # 7g. hybrid FF pre-check: head moved off parent -> 422, no REST PATCH spent
+        calls.clear()
+        code, ref = hy('GET', '/r/git/ref/heads/' + BR); parent = ref['object']['sha']
+        code, cres = hy('POST', '/r/git/commits', {'tree': 't', 'parents': [parent], 'message': 'm'})
+        sh('git', 'pull', '-q', 'origin', BR, cwd=other)
+        open(os.path.join(other, PRE, 'e.md'), 'w').write('eps\n')
+        sh('git', 'add', '-A', cwd=other); sh('git', 'commit', '-qm', 'move', cwd=other)
+        sh('git', 'push', '-q', 'origin', BR, cwd=other)
+        code, _r = hy('PATCH', '/r/git/refs/heads/' + BR, {'sha': cres['sha'], 'force': False})
+        chk('hybrid FF pre-check: moved head 422, PATCH not spent',
+            code == 422 and ('PATCH', 'refs') not in calls, f'code {code} calls {calls}')
+        # 7h. hybrid FF pre-check passes when head == parent: PATCH forwarded
+        calls.clear()
+        code, ref = hy('GET', '/r/git/ref/heads/' + BR); parent = ref['object']['sha']
+        code, cres = hy('POST', '/r/git/commits', {'tree': 't', 'parents': [parent], 'message': 'm'})
+        code, _r = hy('PATCH', '/r/git/refs/heads/' + BR, {'sha': cres['sha'], 'force': False})
+        chk('hybrid FF pre-check: unmoved head forwards PATCH',
+            ('PATCH', 'refs') in calls, f'calls {calls}')
+        # 7i. identical binary blob re-POSTed on retry costs one REST call, not one per attempt
+        calls.clear(); GitAPI._blob_post_cache.clear()
+        blob_body = {'content': base64.b64encode(b'\x89PNGretry').decode(), 'encoding': 'base64'}
+        for _ in range(4): hy('POST', '/r/git/blobs', dict(blob_body))
+        hy('POST', '/r/git/blobs', {'content': base64.b64encode(b'other').decode(),
+                                    'encoding': 'base64'})
+        chk('hybrid blob POST cached across retries',
+            calls == [('POST', 'blobs'), ('POST', 'blobs')], f'calls {calls}')
     except Exception as ex:
         import traceback; traceback.print_exc(); ok_all = False
     finally:

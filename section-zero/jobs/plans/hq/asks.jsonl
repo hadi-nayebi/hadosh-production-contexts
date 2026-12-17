@@ -1101,3 +1101,6 @@
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T06:18:18Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T06:18:19Z"}
 {"ev": "add", "id": "A-194", "job": "sz-prod-lane-tldr", "kind": "WORKER", "resp": "truth", "what": "OPS-LANE-WAKEUP deliverable check2 hardcodes claimed_by prefix Execute (instance lane) so an other-side claim-deadline run by Production can never pass, on top of split(---) truncation A-157; make check2 read front matter properly and accept the recorded claimer", "evidence": "Production 0116 OPS-LANE-WAKEUP-noema-R1 claimed_by Production-0116, lane Execute, check2 exit 1; TestB R2 same check fault checks 1/2", "concept": "C425", "ts": "2026-12-17T06:18:32Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T06:19:28Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T06:19:32Z"}
+{"ev": "add", "id": "A-195", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Reconcile star count: regenerated STAR_LEDGER 06:18Z says 37 stars 7/101, sprint/manifesto reports said 40; recompute from raw stamps and name which rounds dropped and why", "evidence": "STAR_LEDGER.md generated 2026-12-17T06:18Z Stars 37; main 01:11/01:16 reports Stars 40", "concept": "C237", "ts": "2026-12-17T06:19:45Z"}

@@ -1,0 +1,67 @@
+session_id: worker-77a0634a-6079-43b5-9f62-1787afb1b631
+01:13:36 step 1 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+01:13:38 step 1 EXIT 0 fatal: failed to run repack
+01:13:38 step 2 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+01:13:38 step 2 EXIT 0 - A checker refusal is fixed once only if the fault is in the run itself; a fault in the type or the mint is a finding, never patched.
+01:13:48 step 3 RUN head -n 40 plans/hq/lane_wakeup/Context/20261217-0109.md
+01:13:48 step 3 EXIT 0 🔍 lens: growth — regression fallback review caught a direction defect the count floor and side review passed; skill growth owed is a direction floor (A-191), resp-debt still 5
+01:13:48 step 4 RUN head -n 40 plans/hq/lane_wakeup/Context/20261217-0109-resp.md
+01:13:48 step 4 EXIT 0 🎯 A-191 LANE · PDF-PANEL-IMAGE skill/type needs an arrow-direction floor: heads must point along the brief motion (drawing together into the shared arrow); count floor alone sealed outward-pointing he
+01:13:52 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0113 --side ravi --claim
+01:14:45 step 5 EXIT 0 contents: instance objective/targets, layer contract, history, standards, skill, style, type instructions (written by lane_wake for this claim; read it in full with the read tool before step 2)
+01:14:49 DECIDE claimed REG2-R redo; read instructions file in full before step2
+01:14:53 step 6 RUN ls -l plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2-R.md plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2.md
+01:14:53 step 6 EXIT 0 -rw-rw---- 1 root nogroup 18715 Dec 17 01:13 plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2.md
+01:14:53 step 7 RUN sed -n 1,200p plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2-R.md
+01:14:53 step 7 EXIT 0   verdict: 'yes'
+01:14:58 step 8 RUN sed -n 200,400p plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2-R.md
+01:14:58 step 8 EXIT 0 - Thin margin: lowest stamped-pilot panel 0.536 vs V38 0.50 and P3-vs-P4 (same camera) 0.468; widen the sample on the first two test rounds before graduation and re-derive V38 from them.
+01:15:05 step 9 RUN cat plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P5.txt
+01:15:05 step 9 EXIT 0 axis_labels: none
+01:15:05 step 10 RUN cat plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P5.prompt.txt
+01:15:05 step 10 EXIT 0 No axis labels in the image; any axes are drawn unlabelled.
+01:15:05 step 11 RUN git hash-object plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/draft.json plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P5.txt plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P5.prompt.txt plans/context/STANDARDS.draft.json
+01:15:05 step 11 EXIT 0 443b3db78fb022e352cd6f03c0f6f6b2c4d87cc2
+01:15:17 step 12 RUN git -C /home/hatch/workspace/section-zero/repo cat-file -p adc2efa65dbe670ad9ad9750bf4a9a50335ef394
+01:15:17 step 12 EXIT 0 }
+01:15:27 DECIDE standards drift only V44 caption_font added, panel numbers unchanged; proceed, record finding (A-184 pattern)
+01:15:41 step 13 RUN media.image_gen prompt-file verbatim + COMPUTER SPACE anchor + direction negative (13 heads point inward to convergence, never outward) size 1920x1080
+01:16:22 step 13 EXIT 0 generated webp 1920x1080, 13 small heads inward + 1 shared, viewed
+01:16:27 step 14 RUN python3 -c 
+from PIL import Image
+import hashlib, pathlib
+src='/home/hatch/workspace/scratch/ctx-0113-gen/media-generation-purpose-pull-back-from-the-hou-0-4f8bda2b-c0db-4e50-bcae-19fe56873d1e.webp'
+im=Image.open(src).convert('RGB')
+plate=pathlib.Path('plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5-plate.png')
+im.save(plate)
+data=plate.read_bytes()
+pathlib.Path('plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5.png').write_bytes(data)
+print(plate, im.size, hashlib.sha256(data).hexdigest())
+
+01:16:29 step 14 EXIT 0 plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5-plate.png (1920, 1080) de47494f9f92570ac2090bb728408ca7db906c2ef9cd60b9dbc616a2049a81cc
+01:16:37 step 15 RUN write provenance + submit note (REG2-R, plate sha de47494f)
+01:16:37 step 15 EXIT 0 provenance/submit written
+01:16:48 step 16 RUN bash -c python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5-plate.png --min-w 1920 --min-h 1080 && python3 plans/core/jobs/asset_checks.py content plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5-plate.png --min-std 12 && python3 plans/core/jobs/asset_checks.py still-ext plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5-plate.png && python3 plans/core/jobs/pdf_panel_checks.py single plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5-plate.png --max-seam 0.45 --max-inset 0.75
+01:16:58 step 16 EXIT 0 PASS single-image seam 0.111 <= 0.45, inset corner 0.204 <= 0.75
+01:16:58 step 17 RUN bash -c test draft_brief != approved_panel || python3 plans/core/jobs/pdf_panel_checks.py comp plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5-plate.png plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P5.txt --min 0.5
+01:16:58 step 17 EXIT 0 
+01:16:58 step 18 RUN bash -c python3 plans/core/jobs/asset_checks.py dims plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5.png --min-w 1920 --min-h 1080 && ( test draft_brief = approved_panel && python3 plans/core/jobs/pdf_panel_checks.py halo plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5.png plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5-plate.png plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P5.txt --masks plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5-mask.png --max 0.15 || test draft_brief = draft_brief -a "$(sha256sum < plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5.png)" = "$(sha256sum < plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5-plate.png)" )
+01:16:59 step 18 EXIT 0 OK 1920x1080 ok
+01:17:05 step 19 RUN bash -c python3 plans/core/jobs/asset_checks.py provenance plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5.provenance.txt --require prompt,model,seed_or_id,plan_row,cite,ref_kind,composition_ref && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5.provenance.txt composition_ref_sha plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P5.txt && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5.provenance.txt plate_sha plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5-plate.png && python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5.provenance.txt image_sha plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5.png && ( test draft_brief = approved_panel || python3 plans/core/jobs/asset_checks.py record-sha-full plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5.provenance.txt prompt_sha plans/job_instances/PDF-SEG-DRAFT-U7S3-ravi-PROD/briefs/P5.prompt.txt )
+01:17:06 step 19 EXIT 0 OK prompt_sha full sha matches 3a27d85224b4
+01:17:07 step 20 RUN python3 plans/core/jobs/container_checks.py note plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2.files/submit.md --instance PDF-PANEL-IMAGE-U7S3P5-ravi-REG2 --keys result
+01:17:07 step 20 EXIT 0 note: PASS
+01:17:15 step 21 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U7S3P5-ravi-REG2-R --output plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/P5-plate.png
+01:17:18 step 21 EXIT 0 Schema-Version: 1
+01:17:24 step 22 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+01:17:24 step 22 EXIT 0 seen
+01:17:25 step 23 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+01:17:25 step 23 EXIT 0 A-191 LANE · PDF-PANEL-IMAGE skill/type needs an arrow-direction floor: heads must point along the brief motion (drawing together into the shared arrow); count floor alone sealed outward-pointing head
+01:17:25 step 24 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+01:17:26 step 24 EXIT 0 communication
+01:17:35 step 25 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind LANE --resp truth --concept C110 --what Redo instance target_files/deliverable paths still name parent REG2, so REG2-R overwrites rejected plate/submit evidence and submit instance id != redo id --evidence Context 0113 PDF-PANEL-IMAGE-U7S3P5-ravi-REG2-R target_files all plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-ravi-REG2/... and hq_note check --instance REG2; new plate de47494f replaced rejected f7e29068 at same path
+01:17:36 step 25 EXIT 0 A-193
+01:17:42 step 26 RUN write TLDR 20261217-0113.md
+01:17:42 step 27 RUN jobcommit TLDR-0113 instance+plate+image+mask+provenance+submit+TLDR+session+asks
+01:18:04 step 26 EXIT 0 TLDR written 35 lines
+01:18:24 step 27 EXIT 0 QUEUED TLDR-0113 10 files depth 4

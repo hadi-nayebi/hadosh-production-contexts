@@ -1,0 +1,18 @@
+session_id: prod-worker-20261217-0116-c41d
+01:16:26 step 1 RUN read OPS-LANE-WAKEUP v14 + asks seen/open + fresh git fetch + previous wake 0111
+01:16:37 step 1 EXIT 0 asks open 18 repeated; lens growth; FETCH_HEAD 698fd651af16; 0111 picked PDF-PANEL-IMAGE-U14S2P5-noema-REG4 no resp yet
+01:16:47 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0116 --side ravi --run-kind production --claim
+01:17:39 step 2 EXIT 0 CLAIMED OPS-LANE-WAKEUP-noema-R1 other-side test 54m, claim-commit queued CLAIM-Production-0116, mint-on-claim depth short, review-deadline reassign ravi R1/R2
+01:17:45 step 3 DECIDE run instance from its own file + type v14 already read; objective is this wake as test instance, report judged against git
+01:18:20 step 3 RUN git hash-object 4 source paths
+01:18:20 step 3 EXIT 0 type/lanes shas match pins; STANDARDS 443b3db78fb0 vs pin adc2efa65dbe repeat A-185
+01:18:32 step 4 RUN asks.py add WORKER check2 Execute-prefix/split fault
+01:18:32 step 4 EXIT 0 A-194
+01:18:40 step 5 RUN write TEST report + submit.md
+01:18:40 step 5 EXIT 0 checks declared 1/2 blocked-shape stamps per ravi-R2 precedent
+01:18:51 step 6 RUN jobs.py seal OPS-LANE-WAKEUP-noema-R1 --output TEST report
+01:18:51 step 6 EXIT 0 SUBMITTED, ENG-seal-01184924 queued
+01:19:00 step 7 RUN deliverable checks extracted verbatim from instance front matter
+01:19:00 step 7 EXIT 1 check1 exit 0, check2 exit 1 as declared 1/2, BLOCKED check fault A-194
+01:19:10 step 8 RUN write Production TLDR 0116 with asks open re-print + growth lens
+01:19:10 step 8 EXIT 0 TLDR written

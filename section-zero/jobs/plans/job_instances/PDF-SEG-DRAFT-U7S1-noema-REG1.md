@@ -117,8 +117,8 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U7S1-noema-REG1
 type_version: 18
-lifecycle: BLOCKED
-held_on: 'step2 halted: claim output failed runtime safety check; worker did not execute work introduced by that output; agent/main to reactivate with a changed, verified instruction path'
+lifecycle: CLAIMABLE
+held_on: ''
 objective: 'REGRESSION round (Hadi 2026-12-16 23:38-23:42, graduated type re-tested): run_kind test, earns no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL
   reopens the type (proposal to Noema, not settled). PDF-SEG-DRAFT v18 draft unit-07 S1 panels P1,P2 (B066,B067) from PDF-SEG-CONTEXT-U7S1-ravi-R4 context pack. Owed work: unit-07 S1 has no production draft
   - only test drafts PDF-SEG-DRAFT-U7S1-ravi-R4/noema-R4 at v14 DONE; S2-S4 have production drafts. Objective: first production-grade draft of S1 at current v18 (axis_labels/readout rules) from the existing
@@ -131,7 +131,7 @@ source:
 - path: plans/context/units/unit-07/TRANSCRIPT_LOCKED.md
   sha: b7665d70ee2bad3d31558c253ffbe3f121569a40
 - path: plans/context/STANDARDS.draft.json
-  sha: adc2efa65dbe670ad9ad9750bf4a9a50335ef394
+  sha: 443b3db78fb022e352cd6f03c0f6f6b2c4d87cc2
 scope:
   video: section-zero
   unit: unit-07
@@ -154,14 +154,12 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: Production-0050
-claimed_at: '2026-12-17T05:51:15+00:00'
 maker_run: ''
-held_since: '2026-12-17T05:51:54+00:00'
+held_since: '2026-12-17T06:18:29+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
-attempts: 0
+attempts: 2
 side: noema
 run_kind: test
 accept_output: false
@@ -191,14 +189,37 @@ history:
 - 2026-12-17T05:51:15+00:00 CLAIMABLE->CLAIMED by Production-0050
 - '2026-12-17T05:51:54+00:00 CLAIMED->BLOCKED step2 halted: claim output failed runtime safety check; worker did not execute work introduced by that output; agent/main to reactivate with a changed, verified
   instruction path'
-kill_at: '2026-12-17T06:11:15+00:00'
-skill_path: plans/job_types/_skills/PDF-SEG-DRAFT.skill.md
-skill_sha: ebec009fc4c8e327b0a89a83cf8d1375aaaa4c6a2c2b6f26f26bbead920c33f2
-style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+- '2026-12-17T06:02:20+00:00 BLOCKED->CLAIMABLE attempt 1: A-175: lane_wake --claim now writes the injection to a file and prints a compact receipt (path+sha256); the 0050 halt was the safety check on 36
+  KB instruction-dense claim stdout; 0053 same path via file finished DONE'
+- '2026-12-17T06:18:29+00:00 CLAIMABLE->HELD A-175 repin: reactivate 06:02Z pinned STANDARDS.draft.json to transient unlanded blob 3622f907 (jobcommit rule 21 refused); held to re-reactivate onto landed
+  443b3db'
+- '2026-12-17T06:18:30+00:00 HELD->CLAIMABLE attempt 2: A-175 repin: STANDARDS.draft.json pin moved from unlanded 3622f907 to landed 443b3db; claim receipt fix (lane_wake 174/174) is the instruction-path
+  change'
 run_by_other_side: ravi-Production after 50m claim deadline
 paired_makers:
 - Production
 - Context
+attempt_history:
+- id: PDF-SEG-DRAFT-U7S1-noema-REG1
+  by: Production-0050
+  at: '2026-12-17T06:02:20+00:00'
+  verdict: killed/reactivated
+  cause: 'A-175: lane_wake --claim now writes the injection to a file and prints a compact receipt (path+sha256); the 0050 halt was the safety check on 36 KB instruction-dense claim stdout; 0053 same path
+    via file finished DONE'
+- id: PDF-SEG-DRAFT-U7S1-noema-REG1
+  by: ''
+  at: '2026-12-17T06:18:30+00:00'
+  verdict: killed/reactivated
+  cause: 'A-175 repin: STANDARDS.draft.json pin moved from unlanded 3622f907 to landed 443b3db; claim receipt fix (lane_wake 174/174) is the instruction-path change'
+changes:
+- 'A-175: lane_wake --claim now writes the injection to a file and prints a compact receipt (path+sha256); the 0050 halt was the safety check on 36 KB instruction-dense claim stdout; 0053 same path via
+  file finished DONE'
+- 'A-175 repin: STANDARDS.draft.json pin moved from unlanded 3622f907 to landed 443b3db; claim receipt fix (lane_wake 174/174) is the instruction-path change'
+chain_strikes: 0
+held_count: 1
+claimed_by: ''
+claimed_at: ''
+kill_at: ''
 ---
 
 # PDF-SEG-DRAFT — Segment draft layout+balloons+effects
