@@ -333,3 +333,11 @@
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "growth", "ts": "2026-12-17T01:16:31Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T01:18:55Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T01:18:55Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T01:19:02Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T01:19:02Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T01:19:06Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T01:19:06Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T01:19:07Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T01:19:07Z"}
+{"ev": "add", "id": "A-68", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Repair hq/HQ.json: top object closes ~line 35016 then old array entries append after it, json.load fails; restore one valid structure via hq_append path with planted parse gate", "evidence": "sprint 2027 pusher WARN Expecting , delimiter line 35017 char 2224366; local json.load exit fail verified", "concept": "C110", "ts": "2026-12-17T01:21:05Z"}
+{"ev": "close", "id": "A-67", "evidence": "--with MAIN-2020a", "ts": "2026-12-17T01:21:05Z"}

@@ -1,0 +1,19 @@
+session_id: 31c12cee-a272-4d79-9c6d-726a12685695
+20:18:47 step 1 RUN cat plans/hq/lane_tldr/Context/20261216-2014.md; echo ---RESP---; cat plans/hq/lane_tldr/Context/20261216-2014-resp.md
+20:18:47 step 1 EXIT 0
+20:18:47 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+20:19:06 DECIDE step2 cd leaked into repo breaking relative paths; rerun steps 3-6 from polish with absolute log
+20:19:06 step 7 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+20:19:06 step 7 EXIT 0
+20:19:06 step 8 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+20:19:06 step 8 EXIT 0
+20:19:06 step 9 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+20:19:06 step 9 EXIT 0
+20:19:06 step 10 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2017 --side ravi --claim
+20:19:25 step 10 EXIT 4
+20:20:04 step 11 RUN write TLDR plans/hq/lane_tldr/Context/20261216-2017.md (picked none exit 4)
+20:20:04 step 11 EXIT 0 TLDR written
+20:20:04 step 12 RUN python3 TLDR shape check (OPS-LANE-TLDR v11 deliverable 1 logic, picked-none)
+20:20:04 step 12 EXIT 0 shape check
+20:20:19 step 13 RUN python3 plans/context/jobcommit.py TLDR-2017 "Context 2017 picked none exit4" --files plans/hq/lane_tldr/Context/20261216-2017.md plans/hq/lane_tldr/Context/20261216-2017.session.log plans/hq/asks.jsonl --author ravi
+20:20:20 step 13 EXIT 0 jobcommit queued TLDR-2017
