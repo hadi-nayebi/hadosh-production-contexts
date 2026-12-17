@@ -1,0 +1,9 @@
+session_id: fwd2200-75e27836ba7143989ccd95312b8f918d
+RUN sync fresh head 5bd706c143e82bd34b6e0c0946292064b5d653d4 diff-first fetch 9 fetch_gate exit 0
+RUN read OPS-LANE-TLDR v11 OPS-LANE-RESPOND v13 lanes.noema.yaml Forward builder max_claimed 1; sync set verified remote+local; 2154 resp owed one wake, 2133 resp landed accept
+RUN independent scan all job_instances: 1 CLAIMABLE total PDF-FRESH-CHECK-U14-noema-R5 side noema default_lane reviewer; zero CLAIMABLE side:noema builder exit 0
+RUN lane_wake --lane Forward --worker Forward-2200 --side noema --claim SZ_HEAD_SHA=5bd706c14 exit 0 cross-review fallback ASSET-ADOPT-U8T-ravi-R7 only, blocked own u5p6-P3/u5p7-P4 unchanged
+DECIDE refuse ravi fallback per lane contract never pick side:ravi; claim nothing, no claim-commit
+DECIDE PDF-FRESH-CHECK-U14-noema-R5 routes to Reviews (reviewer role), not Forward builder
+RUN verify ASSET-ADOPT-U8T-noema-R7 SUBMITTED claimed_by Forward-2154, registry-test-noema 8 entries incl ADOPT-U8-STORYBOARD-V2-PDF exit 0
+SKIP minting and ravi pick; stars before backlog
