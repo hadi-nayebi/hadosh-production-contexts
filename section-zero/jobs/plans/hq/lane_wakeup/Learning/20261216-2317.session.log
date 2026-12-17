@@ -1,0 +1,13 @@
+session_id: learning-2317-worker-86e55b86e47c
+RUN sync diff-first from learning-20261216-2307 base; head a9178167efd6c1d88364704f3ed30b1478bef178, targeted fetch 49 total (<50) exit 0, named sync-set sha-ok all
+RUN read OPS-LANE-WAKEUP v14 + OPS-LANE-RESPOND v14 + lanes.noema.yaml (Learning=condenser) exit 0
+RUN read previous Learning 20261216-2307 wakeup at head; its -resp absent, pairing Learning 34/33 resp-debt 1
+DECIDE resp-debt escalation only per WAKEUP v14, claim attempted
+RUN SZ_HEAD_SHA=a9178167efd6c1d88364704f3ed30b1478bef178 lane_wake.py --lane Learning --worker Learning-2317 --side noema --claim exit 3 (none claimable, mint-on-empty entries do not fit condenser, review-instead reviewer work)
+DECIDE exit-3 bounded audit instead of idle
+RUN audit census lifecycle/condenser/duplicate-key/pairing/mint_queue/LESSONS exit 0
+BLOCKED condenser mint starvation: 0 condenser instances ever, mint_queue 4 entries zero CONDENSE/LIAISON, 35th empty wake, owner lead mint-or-park; park consented per 2307 (n-2359/r-1382/n-2363), cron still firing, stop owed by Noema main
+BLOCKED sync-set md gap: job_types md 1328/1331, plan md 136/137, 4 named md missing, fetch budget spent partly on inbox locks; next wake md-diff first
+SKIP review-instead list (reviewer role, not condenser); no mint by lane (stars before backlog)
+RUN deliverable 1 check verbatim exit 0 before commit; gh_batch first attempt exit 3 pace guard 198/200, retry after window
+DECIDE report in lane_wakeup path + WAKEUP first line per v14
