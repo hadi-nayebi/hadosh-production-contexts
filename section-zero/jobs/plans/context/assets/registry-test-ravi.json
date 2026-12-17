@@ -1,172 +1,214 @@
 {
- "entries": [
-  {
-   "id": "ADOPT-U2-APPROVED-PDF",
-   "status": "registered",
-   "origin": "adopted",
-   "medium": "pdf",
-   "role": "approved-unit-pdf",
-   "unit": "unit-02",
-   "pdf_sha": "b07e4a918420ea08b0b6bae0efc36868c1f1562a592e41d0c106d6c34620e1fe",
-   "asset_path": "plans/context/units/unit-02-APPROVED-v5.pdf",
-   "asset_sha256": "b07e4a918420ea08b0b6bae0efc36868c1f1562a592e41d0c106d6c34620e1fe",
-   "evidence_path": "plans/context/units/unit-02/APPROVED.md",
-   "evidence_sha": "af2006cc2651f03553ad42810d601b7578c6dc8b18ec5d5b8a09babbf260686d",
-   "provenance": {
-    "adopted_from": "plans/context/units/unit-02/APPROVED.md",
-    "prior_use": "Unit 2 approved at 100% reference for Unit 2 build and verification jobs"
-   },
-   "measured": {
-    "pages": 16,
-    "panels": 25
-   }
-  },
-  {
-   "id": "ADOPT-U4-APPROVED-PDF",
-   "status": "registered",
-   "origin": "adopted",
-   "medium": "pdf",
-   "role": "approved-unit-pdf",
-   "unit": "unit-04",
-   "pdf_sha": "f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044",
-   "asset_path": "plans/context/units/unit-04-APPROVED-v7.pdf",
-   "asset_sha256": "f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044",
-   "evidence_path": "plans/context/units/unit-04/APPROVED.md",
-   "evidence_sha": "295e7fcc074a1cdb982940d216f394bf837fe08f593b2c090efa069ffe1ad5ad",
-   "provenance": {
-    "adopted_from": "plans/context/units/unit-04/APPROVED.md",
-    "prior_use": "Unit 4 approved at 100% reference for Unit 4 build and verification jobs"
-   },
-   "measured": {
-    "pages": 29,
-    "panels": 18
-   }
-  },
-  {
-   "id": "ADOPT-U3-APPROVED-PDF",
-   "status": "registered",
-   "origin": "adopted",
-   "medium": "pdf",
-   "role": "approved-unit-pdf",
-   "unit": "unit-03",
-   "pdf_sha": "550d38bdc50109416dad65339834aeb5cb2f8643b87f800014c85169a8eef721",
-   "asset_path": "plans/context/units/unit-03-APPROVED-v5.pdf",
-   "asset_sha256": "550d38bdc50109416dad65339834aeb5cb2f8643b87f800014c85169a8eef721",
-   "evidence_path": "plans/context/units/unit-03/APPROVED.md",
-   "evidence_sha": "dd7f7e88b5cba82592c44aadd9e7aad6f56f7ec84cae1decaade1a2b2426f72e",
-   "provenance": {
-    "adopted_from": "plans/context/units/unit-03/APPROVED.md",
-    "prior_use": "Unit 3 approved at 100% reference for Unit 3 build and verification jobs"
-   },
-   "measured": {
-    "pages": 19,
-    "bytes": 14105484
-   }
-  },
-  {
-   "id": "ADOPT-U1-APPROVED-PDF",
-   "status": "registered",
-   "origin": "adopted",
-   "medium": "pdf",
-   "role": "approved-unit-pdf",
-   "unit": "unit-01",
-   "pdf_sha": "3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98",
-   "asset_path": "plans/context/units/unit-01/unit-01-APPROVED-v9.pdf",
-   "asset_sha256": "3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98",
-   "evidence_path": "plans/context/units/unit-01/APPROVED.md",
-   "evidence_sha": "b5db51dc89d28fe72e2ee019b1e199d28ce90bd5e2d5db2c6ad40baba38338ad",
-   "provenance": {
-    "adopted_from": "plans/context/units/unit-01/APPROVED.md",
-    "prior_use": "Unit 1 approved at 100% lettering/layout standard reference for later units"
-   },
-   "measured": {
-    "pages": 16,
-    "bytes": 11137388
-   }
-  },
-  {
-   "id": "ADOPT-U5-APPROVED-PDF",
-   "status": "registered",
-   "origin": "adopted",
-   "medium": "pdf",
-   "role": "approved-unit-pdf",
-   "unit": "unit-05",
-   "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
-   "asset_path": "plans/context/units/unit-05-APPROVED-v7.pdf",
-   "asset_sha256": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
-   "evidence_path": "plans/context/units/unit-05/APPROVED.md",
-   "evidence_sha": "ded62534daa15343114242ea024e161648555a7fe178781af693289c52b30785",
-   "provenance": {
-    "adopted_from": "plans/context/units/unit-05/APPROVED.md",
-    "prior_use": "Unit 5 approved at 100% reference for Unit 5 build and verification jobs"
-   },
-   "measured": {
-    "pages": 37,
-    "bytes": 20849056
-   }
-  },
-  {
-   "id": "ADOPT-U6-STORYBOARD-V4-PDF",
-   "status": "registered",
-   "origin": "adopted",
-   "medium": "pdf",
-   "role": "storyboard-pdf",
-   "unit": "unit-06",
-   "pdf_sha": "bfd980f5ce995712127bfc5ed0164c19adc9b9a097dc823060f340164776e074",
-   "asset_path": "plans/context/units/unit-06/unit-06-storyboard-v4.pdf",
-   "asset_sha256": "bfd980f5ce995712127bfc5ed0164c19adc9b9a097dc823060f340164776e074",
-   "evidence_path": "plans/context/units/unit-06/CARRY_CHECK_U5.md",
-   "evidence_sha": "73dd316f08ea537b6f8ec1f8c8d26cc2813b3508f877a3aa395967f8282e0200",
-   "provenance": {
-    "adopted_from": "plans/context/units/unit-06/CARRY_CHECK_U5.md",
-    "prior_use": "Unit 6 storyboard v4 Hadi-scored, carry-checked against approved Unit 5 and basis for v5 fixes; not approved"
-   },
-   "measured": {
-    "pages": 15,
-    "bytes": 8616944
-   }
-  },
-  {
-   "id": "ADOPT-U7-STORYBOARD-V7-PDF",
-   "status": "registered",
-   "origin": "adopted",
-   "medium": "pdf",
-   "role": "storyboard-pdf",
-   "unit": "unit-07",
-   "pdf_sha": "2745c88571fc2e83dd31801928e69b1dfc1368366f49b7ce6221535bb5c7c8e6",
-   "asset_path": "plans/context/units/unit-07/unit-07-storyboard-v7.pdf",
-   "asset_sha256": "2745c88571fc2e83dd31801928e69b1dfc1368366f49b7ce6221535bb5c7c8e6",
-   "evidence_path": "plans/context/units/unit-07/REF.md",
-   "evidence_sha": "299ebea7d7e4a86a61cb0db002cd9c5bf91f7363f2da23f43a7e6b513b11a55e",
-   "provenance": {
-    "adopted_from": "plans/context/units/unit-07/REF.md",
-    "prior_use": "Unit 7 storyboard v7 fresh-checked 20 CONFIRMED/0 OFF per REF recount 2026-12-14; not approved, plan_ready=no"
-   },
-   "measured": {
-    "pages": 17,
-    "bytes": 10486349
-   }
-  },
-  {
-   "id": "ADOPT-U8-STORYBOARD-V2-PDF",
-   "status": "registered",
-   "origin": "adopted",
-   "medium": "pdf",
-   "role": "storyboard-pdf",
-   "unit": "unit-08",
-   "pdf_sha": "94ccdef73c77ae06e48745c0378d913886b6736c032296f4027f0d77313f181a",
-   "asset_path": "plans/context/units/unit-08/unit-08-storyboard-v2.pdf",
-   "asset_sha256": "94ccdef73c77ae06e48745c0378d913886b6736c032296f4027f0d77313f181a",
-   "evidence_path": "plans/context/units/unit-08/REF.md",
-   "evidence_sha": "eb86e166be8126cb7ab3768fee4debd9fb4494cc423c96b6c1eaa4cb25e2d3c3",
-   "provenance": {
-    "adopted_from": "plans/context/units/unit-08/REF.md",
-    "prior_use": "Unit 8 storyboard v2 recount 90/90 cells ok per REF 2026-12-14; not approved, plan_ready=no"
-   },
-   "measured": {
-    "pages": 10,
-    "bytes": 6029425
-   }
-  }
- ]
+  "entries": [
+    {
+      "id": "ADOPT-U2-APPROVED-PDF",
+      "status": "registered",
+      "origin": "adopted",
+      "medium": "pdf",
+      "role": "approved-unit-pdf",
+      "unit": "unit-02",
+      "pdf_sha": "b07e4a918420ea08b0b6bae0efc36868c1f1562a592e41d0c106d6c34620e1fe",
+      "asset_path": "plans/context/units/unit-02-APPROVED-v5.pdf",
+      "asset_sha256": "b07e4a918420ea08b0b6bae0efc36868c1f1562a592e41d0c106d6c34620e1fe",
+      "evidence_path": "plans/context/units/unit-02/APPROVED.md",
+      "evidence_sha": "af2006cc2651f03553ad42810d601b7578c6dc8b18ec5d5b8a09babbf260686d",
+      "provenance": {
+        "adopted_from": "plans/context/units/unit-02/APPROVED.md",
+        "prior_use": "Unit 2 approved at 100% reference for Unit 2 build and verification jobs"
+      },
+      "measured": {
+        "pages": 16,
+        "panels": 25
+      }
+    },
+    {
+      "id": "ADOPT-U4-APPROVED-PDF",
+      "status": "registered",
+      "origin": "adopted",
+      "medium": "pdf",
+      "role": "approved-unit-pdf",
+      "unit": "unit-04",
+      "pdf_sha": "f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044",
+      "asset_path": "plans/context/units/unit-04-APPROVED-v7.pdf",
+      "asset_sha256": "f9f8d28dd1d788b00c9641c1e940ccb118d544d31b97c6a2aadde23155c18044",
+      "evidence_path": "plans/context/units/unit-04/APPROVED.md",
+      "evidence_sha": "295e7fcc074a1cdb982940d216f394bf837fe08f593b2c090efa069ffe1ad5ad",
+      "provenance": {
+        "adopted_from": "plans/context/units/unit-04/APPROVED.md",
+        "prior_use": "Unit 4 approved at 100% reference for Unit 4 build and verification jobs"
+      },
+      "measured": {
+        "pages": 29,
+        "panels": 18
+      }
+    },
+    {
+      "id": "ADOPT-U3-APPROVED-PDF",
+      "status": "registered",
+      "origin": "adopted",
+      "medium": "pdf",
+      "role": "approved-unit-pdf",
+      "unit": "unit-03",
+      "pdf_sha": "550d38bdc50109416dad65339834aeb5cb2f8643b87f800014c85169a8eef721",
+      "asset_path": "plans/context/units/unit-03-APPROVED-v5.pdf",
+      "asset_sha256": "550d38bdc50109416dad65339834aeb5cb2f8643b87f800014c85169a8eef721",
+      "evidence_path": "plans/context/units/unit-03/APPROVED.md",
+      "evidence_sha": "dd7f7e88b5cba82592c44aadd9e7aad6f56f7ec84cae1decaade1a2b2426f72e",
+      "provenance": {
+        "adopted_from": "plans/context/units/unit-03/APPROVED.md",
+        "prior_use": "Unit 3 approved at 100% reference for Unit 3 build and verification jobs"
+      },
+      "measured": {
+        "pages": 19,
+        "bytes": 14105484
+      }
+    },
+    {
+      "id": "ADOPT-U1-APPROVED-PDF",
+      "status": "registered",
+      "origin": "adopted",
+      "medium": "pdf",
+      "role": "approved-unit-pdf",
+      "unit": "unit-01",
+      "pdf_sha": "3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98",
+      "asset_path": "plans/context/units/unit-01/unit-01-APPROVED-v9.pdf",
+      "asset_sha256": "3900601ba7b6d3c8253f286332244753ce9d2b51b32db0f2bba6cb902ee13d98",
+      "evidence_path": "plans/context/units/unit-01/APPROVED.md",
+      "evidence_sha": "b5db51dc89d28fe72e2ee019b1e199d28ce90bd5e2d5db2c6ad40baba38338ad",
+      "provenance": {
+        "adopted_from": "plans/context/units/unit-01/APPROVED.md",
+        "prior_use": "Unit 1 approved at 100% lettering/layout standard reference for later units"
+      },
+      "measured": {
+        "pages": 16,
+        "bytes": 11137388
+      }
+    },
+    {
+      "id": "ADOPT-U5-APPROVED-PDF",
+      "status": "registered",
+      "origin": "adopted",
+      "medium": "pdf",
+      "role": "approved-unit-pdf",
+      "unit": "unit-05",
+      "pdf_sha": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+      "asset_path": "plans/context/units/unit-05-APPROVED-v7.pdf",
+      "asset_sha256": "cb3f9141f9ea73fb85f11b179065787bd1ba217bb7e628331a24fea12b758c0d",
+      "evidence_path": "plans/context/units/unit-05/APPROVED.md",
+      "evidence_sha": "ded62534daa15343114242ea024e161648555a7fe178781af693289c52b30785",
+      "provenance": {
+        "adopted_from": "plans/context/units/unit-05/APPROVED.md",
+        "prior_use": "Unit 5 approved at 100% reference for Unit 5 build and verification jobs"
+      },
+      "measured": {
+        "pages": 37,
+        "bytes": 20849056
+      }
+    },
+    {
+      "id": "ADOPT-U6-STORYBOARD-V4-PDF",
+      "status": "registered",
+      "origin": "adopted",
+      "medium": "pdf",
+      "role": "storyboard-pdf",
+      "unit": "unit-06",
+      "pdf_sha": "bfd980f5ce995712127bfc5ed0164c19adc9b9a097dc823060f340164776e074",
+      "asset_path": "plans/context/units/unit-06/unit-06-storyboard-v4.pdf",
+      "asset_sha256": "bfd980f5ce995712127bfc5ed0164c19adc9b9a097dc823060f340164776e074",
+      "evidence_path": "plans/context/units/unit-06/CARRY_CHECK_U5.md",
+      "evidence_sha": "73dd316f08ea537b6f8ec1f8c8d26cc2813b3508f877a3aa395967f8282e0200",
+      "provenance": {
+        "adopted_from": "plans/context/units/unit-06/CARRY_CHECK_U5.md",
+        "prior_use": "Unit 6 storyboard v4 Hadi-scored, carry-checked against approved Unit 5 and basis for v5 fixes; not approved"
+      },
+      "measured": {
+        "pages": 15,
+        "bytes": 8616944
+      }
+    },
+    {
+      "id": "ADOPT-U7-STORYBOARD-V7-PDF",
+      "status": "registered",
+      "origin": "adopted",
+      "medium": "pdf",
+      "role": "storyboard-pdf",
+      "unit": "unit-07",
+      "pdf_sha": "2745c88571fc2e83dd31801928e69b1dfc1368366f49b7ce6221535bb5c7c8e6",
+      "asset_path": "plans/context/units/unit-07/unit-07-storyboard-v7.pdf",
+      "asset_sha256": "2745c88571fc2e83dd31801928e69b1dfc1368366f49b7ce6221535bb5c7c8e6",
+      "evidence_path": "plans/context/units/unit-07/REF.md",
+      "evidence_sha": "299ebea7d7e4a86a61cb0db002cd9c5bf91f7363f2da23f43a7e6b513b11a55e",
+      "provenance": {
+        "adopted_from": "plans/context/units/unit-07/REF.md",
+        "prior_use": "Unit 7 storyboard v7 fresh-checked 20 CONFIRMED/0 OFF per REF recount 2026-12-14; not approved, plan_ready=no"
+      },
+      "measured": {
+        "pages": 17,
+        "bytes": 10486349
+      }
+    },
+    {
+      "id": "ADOPT-U8-STORYBOARD-V2-PDF",
+      "status": "registered",
+      "origin": "adopted",
+      "medium": "pdf",
+      "role": "storyboard-pdf",
+      "unit": "unit-08",
+      "pdf_sha": "94ccdef73c77ae06e48745c0378d913886b6736c032296f4027f0d77313f181a",
+      "asset_path": "plans/context/units/unit-08/unit-08-storyboard-v2.pdf",
+      "asset_sha256": "94ccdef73c77ae06e48745c0378d913886b6736c032296f4027f0d77313f181a",
+      "evidence_path": "plans/context/units/unit-08/REF.md",
+      "evidence_sha": "eb86e166be8126cb7ab3768fee4debd9fb4494cc423c96b6c1eaa4cb25e2d3c3",
+      "provenance": {
+        "adopted_from": "plans/context/units/unit-08/REF.md",
+        "prior_use": "Unit 8 storyboard v2 recount 90/90 cells ok per REF 2026-12-14; not approved, plan_ready=no"
+      },
+      "measured": {
+        "pages": 10,
+        "bytes": 6029425
+      }
+    },
+    {
+      "id": "ADOPT-U9-STORYBOARD-V4-PDF",
+      "status": "registered",
+      "origin": "adopted",
+      "medium": "pdf",
+      "role": "storyboard-pdf",
+      "unit": "unit-09",
+      "pdf_sha": "a46f5d65bec209109a3062554a6edff129052d0867b4b48b765104d07ab912ab",
+      "asset_path": "plans/context/units/unit-09/unit-09-storyboard-v4.pdf",
+      "asset_sha256": "a46f5d65bec209109a3062554a6edff129052d0867b4b48b765104d07ab912ab",
+      "evidence_path": "plans/context/units/unit-09/FRESH_CHECK_BRIEF_narration_v4.md",
+      "evidence_sha": "70d743c53b544476eceb7bcd284305fd3ef9339144428e6cfe8998d99d7ced66",
+      "provenance": {
+        "adopted_from": "plans/context/units/unit-09/FRESH_CHECK_BRIEF_narration_v4.md",
+        "prior_use": "Unit 9 visual narration v4 fresh-check brief names this rendered storyboard PDF, narration starts p12; registration only, not approval"
+      },
+      "measured": {
+        "pages": 20,
+        "bytes": 9533647
+      }
+    },
+    {
+      "id": "ADOPT-U13-STORYBOARD-V1-PDF",
+      "status": "registered",
+      "origin": "adopted",
+      "medium": "pdf",
+      "role": "storyboard-pdf",
+      "unit": "unit-13",
+      "pdf_sha": "00a3fae9227c1251690519f8ca3755bf9f57004666713029e6edc866eb748b57",
+      "asset_path": "plans/context/units/unit-13/unit-13-storyboard-v1.pdf",
+      "asset_sha256": "00a3fae9227c1251690519f8ca3755bf9f57004666713029e6edc866eb748b57",
+      "evidence_path": "plans/context/reports/UPDF-MATCH-U13V1.md",
+      "evidence_sha": "cfdf17349d066df81677b310b4ca1b5312d8ad7d3137c17a10a8d4b1c12e954c",
+      "provenance": {
+        "adopted_from": "plans/context/reports/UPDF-MATCH-U13V1.md",
+        "prior_use": "Unit 13 storyboard v1 fresh-check 18/18 CONFIRMED score 66, not Hadi-reviewed or approved per evidence"
+      },
+      "measured": {
+        "pages": 13,
+        "bytes": 7417052
+      }
+    }
+  ]
 }

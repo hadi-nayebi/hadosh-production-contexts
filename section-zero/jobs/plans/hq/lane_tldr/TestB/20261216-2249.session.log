@@ -1,0 +1,25 @@
+session_id: TestB-2249-0bb9a852
+22:50:04 step 1 RUN date + ls TestB 2249 + read OPS-LANE-TLDR v12 + previous TLDR 2246 + plans AGENTS
+22:50:04 step 1 EXIT 0 type v12 read, stamp 20261216-2249 free, prev 2246 picked none exit4
+22:50:12 step 2 RUN git fetch repo muse/sz-jobs + asks seen/open/lens
+22:50:18 step 2 EXIT 0 fetch ok; asks seen/open 11 repeated; lens production
+22:50:18 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2249 --side ravi --claim
+22:50:41 step 3 EXIT 0 CLAIMED ASSET-ADOPT-U9T-ravi-R9 ASSET-ADOPT@v7 kill 10min; resp-debt1; mint-on-claim commit FAILED path; depth short ravi
+22:50:41 step 4 RUN read history 6 files + instance fm + _later
+22:50:47 step 4 EXIT 0 history read: U8 R7 both DONE, 2240/43/46 picked-none, _later 3 parked; no extra keys, measured pdf exactly pages+bytes
+22:50:47 step 5 RUN instance fills tail + registry dup check + sha256 asset/evidence + pdf-pages + bytes + grep evidence
+22:50:53 step 5 EXIT 0 no dup (8 entries); asset sha=pdf_sha a46f5d65; evidence sha match; pages 20 bytes 9533647; grep evidence cites asset 1
+22:50:53 step 6 RUN jq prior U8 entry provenance pattern + evidence head
+22:51:13 step 6 EXIT 0 prior U8 provenance pattern; evidence brief names rendered PDF path, narration p12
+22:51:13 step 7 RUN snapshot before registry to scratch/testb-2249-before + append entry via python json indent1 + write submit note
+22:51:24 step 7 EXIT 0 entry appended 9 entries append-only diff; submit note written
+22:51:24 step 8 RUN deliverable checks 0,1,2 extracted from instance fm, BEFORE_DIR=scratch/testb-2249-before AFTER_DIR=.
+22:51:31 step 8 EXIT 0 checks 3/3 exit0 (diff_scope needs BEFORE_DIR recorded scratch/testb-2249-before, A-85)
+22:51:31 step 9 RUN python3 plans/core/jobs/jobs.py seal ASSET-ADOPT-U9T-ravi-R9 --output plans/context/assets/registry-test-ravi.json
+22:51:48 step 9 EXIT 0 sealed SUBMITTED own 1.0 done 03:51:31Z
+22:51:48 step 10 RUN asks.py add mint-on-claim commit FAILED path bug
+22:52:03 step 10 EXIT 0 ask A-110 added mint-on-claim commit path bug
+22:52:03 DECIDE run claimed U9 R9 exactly as type v7; measured pdf exactly pages+bytes, no extra keys per _later/history; mint-on-claim failure routed as new A-110 not reworded repeat
+22:52:03 step 11 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-2249.md
+22:52:19 step 11 EXIT 0 TLDR written and shape-checked
+22:52:19 step 12 RUN python3 plans/context/jobcommit.py TLDR-B2249 ASSET-ADOPT-U9T-ravi-R9 submitted + registry + submit note + TLDR + session log + asks.jsonl --author ravi

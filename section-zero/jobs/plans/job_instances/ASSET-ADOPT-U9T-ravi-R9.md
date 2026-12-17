@@ -93,7 +93,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U9T-ravi-R9
 type_version: 7
-lifecycle: CLAIMED
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'ASSET-ADOPT v7 test round R9 (ravi): adopt unit-09 storyboard PDF plans/context/units/unit-09/unit-09-storyboard-v4.pdf into per-side test registry plans/context/assets/registry-test-ravi.json
   as ADOPT-U9-STORYBOARD-V4-PDF; evidence plans/context/units/unit-09/FRESH_CHECK_BRIEF_narration_v4.md cites asset_path in full; new input after U7 R8/U8 R7 (vary input); same input/version both sides;
@@ -130,8 +130,8 @@ claimed_at: '2026-12-17T03:50:31+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T03:51:31+00:00'
+own_minutes: 1.0
 attempts: 0
 side: ravi
 run_kind: test
@@ -154,7 +154,20 @@ history:
 - 2026-12-17T03:48:07+00:00 PLANNED->PENDING minted
 - 2026-12-17T03:48:07+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T03:50:31+00:00 CLAIMABLE->CLAIMED by TestB-2249
+- 2026-12-17T03:51:31+00:00 CLAIMED->RUNNING
+- 2026-12-17T03:51:31+00:00 RUNNING->SUBMITTED output plans/context/assets/registry-test-ravi.json
+- 2026-12-17T03:52:56+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
 kill_at: '2026-12-17T04:00:31+00:00'
+seal_output: plans/context/assets/registry-test-ravi.json
+side_review:
+  by: TestB-agent
+  verdict: 'yes'
+  evidence: checks 3/3, registry entry ADOPT-U9-STORYBOARD-V4-PDF sha a46f5d65
+  at: '2026-12-17T03:52:56+00:00'
+side_reviews:
+- by: TestB-agent
+  verdict: 'yes'
+  at: '2026-12-17T03:52:56+00:00'
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

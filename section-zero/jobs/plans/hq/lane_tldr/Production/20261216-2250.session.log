@@ -1,0 +1,22 @@
+session_id: prod-2250-9ea020f7a42c4019
+22:50:40 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+22:50:40 step 1 EXIT 0 seen
+22:50:40 step 2 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+22:50:40 step 2 EXIT 0 🔴 REPEATED A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Production 1913 ASSET-ADOPT-U7T-r
+22:50:40 step 3 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+22:50:40 step 3 EXIT 0 growth
+22:50:40 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2250 --side ravi --run-kind production --claim
+22:50:59 step 4 EXIT 0 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+22:51:07 step 5 RUN read history files + instance + evidence + registry (python inspect)
+22:51:13 step 5 EXIT 0 history 6 files read; U8 R7 both passed, _later nested-extra-keys parked; exact keys, measured pages+bytes only
+22:51:37 step 6 RUN append registry entry ADOPT-U13 + write submit note (exact keys, measured pages/bytes recomputed)
+22:51:37 step 6 EXIT 0 registry entries now 10, submit note written
+22:51:48 step 7 RUN deliverable check 0 (registry_entry) from instance fm
+22:51:48 step 7 EXIT 0 check0 true
+OK pdf-pages: plans/context/units/unit-13/unit-13-storyboard-v1.pdf 13 pages recomputed
+22:51:48 step 8 RUN deliverable check 2 (hq_note) from instance fm
+22:51:48 step 8 EXIT 0 check2 note: PASS
+22:51:52 step 9 RUN python3 plans/core/jobs/jobs.py seal ASSET-ADOPT-U13T-ravi-R10 --output plans/context/assets/registry-test-ravi.json
+22:51:52 step 9 EXIT 0 ASSET-ADOPT-U13T-ravi-R10 ASSET-ADOPT v7 test round R10 (ravi): adopt unit-13 storyboard PDF plans/context/units/unit-13/unit-13-storyboard-v1.pdf into per-side test registry plans/context/assets/regi
+22:52:30 DECIDE production caught up -> picker test fallback R10 is graduation work; exact keys, pages+bytes only
+22:52:30 step 10 RUN python3 plans/context/jobcommit.py TLDR-P2250 Production-2250-ASSET-ADOPT-U13T-ravi-R10 --files plans/context/assets/registry-test-ravi.json plans/job_instances/ASSET-ADOPT-U13T-ravi-R10.md plans/hq/inbox_ravi/ASSET-ADOPT-U13T-ravi-R10-submit.md plans/hq/lane_tldr/Production/20261216-2250.md plans/hq/lane_tldr/Production/20261216-2250.session.log plans/hq/asks.jsonl --author ravi

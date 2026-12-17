@@ -1,0 +1,57 @@
+[
+ {
+  "job_id": "ESC-ALARM-MANIFESTO-20261216-2208",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/71773.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-16 23:21 EST",
+  "enqueued_at": 1797479519.2419581
+ },
+ {
+  "job_id": "TLDR-B2249",
+  "author": "ravi",
+  "files": [
+   "context/assets/registry-test-ravi.json",
+   "hq/inbox_ravi/ASSET-ADOPT-U9T-ravi-R9-submit.md",
+   "hq/lane_tldr/TestB/20261216-2249.md",
+   "hq/lane_tldr/TestB/20261216-2249.session.log",
+   "job_instances/ASSET-ADOPT-U9T-ravi-R9.md"
+  ],
+  "deletes": [],
+  "lines_added": 283,
+  "lines_removed": 173,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "ASSET-ADOPT-U9T-ravi-R9 submitted: ADOPT-U9-STORYBOARD-V4-PDF registered in registry-test-ravi, checks 3/3",
+  "enqueued_at": 1797479548.9638574
+ },
+ {
+  "job_id": "TLDR-P2250",
+  "author": "ravi",
+  "files": [
+   "context/assets/registry-test-ravi.json",
+   "hq/inbox_ravi/ASSET-ADOPT-U13T-ravi-R10-submit.md",
+   "hq/lane_tldr/Production/20261216-2250.md",
+   "hq/lane_tldr/Production/20261216-2250.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 45,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production-2250-ASSET-ADOPT-U13T-ravi-R10",
+  "enqueued_at": 1797479551.4647405
+ }
+]
