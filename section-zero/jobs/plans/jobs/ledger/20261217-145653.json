@@ -1,0 +1,257 @@
+[
+ {
+  "job_id": "STAR-1440c",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R15.md",
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R15/fresh_check_a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd.md",
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R15/fresh_status_a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd.json",
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R15.files/submit.md"
+  ],
+  "deletes": [],
+  "lines_added": 117,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "FRESH-CHECK mint fault: complete chain_makers from instance registry on 58 FRESH-CHECK instances (blind check refused every claimed round: U11 R14, U12 R15, U13 R7, U14 R16 BLOCKED)",
+  "enqueued_at": 1797535982.6478775
+ },
+ {
+  "job_id": "ENG-reactivate-19472658",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U12-ravi-R15.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine reactivate: PDF-FRESH-CHECK-U10-noema-R13, PDF-FRESH-CHECK-U11-noema-R14, PDF-FRESH-CHECK-U11-ravi-R14, PDF-FRESH-CHECK-U12-noema-R15, PDF-FRESH-CHECK-U12-noema-R22, PDF-FRESH-CHECK-U12-ravi-R15 +50 more",
+  "enqueued_at": 1797536857.1685631
+ },
+ {
+  "job_id": "ENG-critique-19522114",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R61.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-LEGIBILITY-U13-ravi-R61",
+  "enqueued_at": 1797537142.7437136
+ },
+ {
+  "job_id": "ENG-critique-19522422",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R66.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-LEGIBILITY-U13-ravi-R66",
+  "enqueued_at": 1797537146.1767168
+ },
+ {
+  "job_id": "ENG-critique-19522530",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U14-noema-R69.md"
+  ],
+  "deletes": [],
+  "lines_added": 18,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-FRESH-CHECK-U14-noema-R69",
+  "enqueued_at": 1797537147.5545225
+ },
+ {
+  "job_id": "ENG-state-19522839",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U14-noema-R69.md",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R52.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-FRESH-CHECK-U14-noema-R69, PDF-LEGIBILITY-U14-ravi-R52",
+  "enqueued_at": 1797537149.94503
+ },
+ {
+  "job_id": "ENG-state-19522838",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U14-noema-R69.md",
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R52.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-FRESH-CHECK-U14-noema-R69, PDF-LEGIBILITY-U14-ravi-R52",
+  "enqueued_at": 1797537150.1534052
+ },
+ {
+  "job_id": "ENG-state-19523289",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U14-ravi-R69.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-FRESH-CHECK-U14-ravi-R69",
+  "enqueued_at": 1797537154.3672729
+ },
+ {
+  "job_id": "ENG-state-19523179",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R57.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-LEGIBILITY-U14-ravi-R57",
+  "enqueued_at": 1797537154.5408695
+ },
+ {
+  "job_id": "ENG-state-19523646",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U14-ravi-R62.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine state: PDF-LEGIBILITY-U14-ravi-R62",
+  "enqueued_at": 1797537157.9579327
+ },
+ {
+  "job_id": "TLDR-1439a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1953.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "picker skips critique-gated CLAIMABLE, next candidate runs (A-415) + r-1953",
+  "enqueued_at": 1797537190.3517783
+ },
+ {
+  "job_id": "MINTLOOP-1453a",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1955.lock",
+   "hq/inbox_ravi/r-1955.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 14:50 (file-transformation framing) r-1955",
+  "enqueued_at": 1797537235.4361262
+ },
+ {
+  "job_id": "GAPS-1436a",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1954.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C110/C407 IN_REVIEW gate re-land after PUSHFIX-1429 loss + C192 CLAIMABLE gate; engine file waits jobs-engine claim gate4-1435",
+  "enqueued_at": 1797537243.034134
+ },
+ {
+  "job_id": "TLDR-1439b",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1956.lock",
+   "hq/inbox_ravi/_alloc/r-1957.lock",
+   "hq/inbox_ravi/_alloc/r-1958.lock",
+   "hq/inbox_ravi/_alloc/r-1959.lock",
+   "hq/inbox_ravi/r-1956.md",
+   "hq/inbox_ravi/r-1957.md",
+   "hq/inbox_ravi/r-1958.md",
+   "hq/inbox_ravi/r-1959.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "share Hadi 14:52-14:53 delete-garbage rulings r-1956..r-1959",
+  "enqueued_at": 1797537282.9123046
+ },
+ {
+  "job_id": "SWEEP-1456",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1435-resp.md",
+   "hq/team_ravi/production-20261217-1453__production__1453.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

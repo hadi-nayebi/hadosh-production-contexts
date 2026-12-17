@@ -82,11 +82,12 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U14-noema-R69
 type_version: 12
-lifecycle: CLAIMABLE
-held_on: ''
-objective: 'PDF-FRESH-CHECK v11 round 69, real owed work: unit-14 assembled PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf (sha256 bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2) Aspect: panel-order arrow-following first-read.
-  independently score against transcript/visual/structure standards. Same input both sides. Aspect: ending recall and workshop-exit comprehension. Test output not accepted into production (accept_output false). Minted all-at-once per Hadi 2026-12-17 12:51 EST
-  star-farming order.'
+lifecycle: HELD
+held_on: 'DUP of PDF-FRESH-CHECK-U14-noema-R64: same PDF sha bf53f85a; aspect ''panel-order arrow-following first-read'' restates R64 ''arrow-following panel order'' (same two words, reordered); invalidate
+  (or remint with a distinct aspect)'
+objective: 'PDF-FRESH-CHECK v11 round 69, real owed work: unit-14 assembled PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf (sha256 bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2)
+  Aspect: panel-order arrow-following first-read. independently score against transcript/visual/structure standards. Same input both sides. Aspect: ending recall and workshop-exit comprehension. Test output
+  not accepted into production (accept_output false). Minted all-at-once per Hadi 2026-12-17 12:51 EST star-farming order.'
 source:
 - plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf @bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2
 - plans/context/units/unit-14/TRANSCRIPT_LOCKED.md @4036b1c277339a77966eef5d54d2bd2ce8378996784dbf81c3c86fea321c5b10
@@ -112,7 +113,7 @@ deadline: ''
 claimed_by: ''
 claimed_at: ''
 maker_run: ''
-held_since: ''
+held_since: '2026-12-17T19:52:28+00:00'
 held_minutes: 0
 done_at: ''
 own_minutes: ''
@@ -151,13 +152,23 @@ critique:
   by: mintapprove-next1405-p2
   at: '2026-12-17T19:06:42.385360+00:00'
   verdict: clean
-  note: 'second-pass cross-side audit clean (same mint stream, disclosed)'
+  note: second-pass cross-side audit clean (same mint stream, disclosed)
+  side: ravi
+- pass: 3
+  by: Ravi-MINTLOOP-A2
+  at: '2026-12-17T19:52:25+00:00'
+  verdict: flagged
+  note: 'DUP of PDF-FRESH-CHECK-U14-noema-R64: same PDF sha bf53f85a; aspect ''panel-order arrow-following first-read'' restates R64 ''arrow-following panel order'' (same two words, reordered); invalidate
+    (or remint with a distinct aspect)'
   side: ravi
 minted_by: noema
 history:
 - 2026-12-17T19:06:42.385360+00:00 PLANNED->PENDING minted
 - 2026-12-17T19:06:42.385360+00:00 PENDING->CLAIMABLE inputs ready
+- '2026-12-17T19:52:28+00:00 CLAIMABLE->HELD DUP of PDF-FRESH-CHECK-U14-noema-R64: same PDF sha bf53f85a; aspect ''panel-order arrow-following first-read'' restates R64 ''arrow-following panel order'' (same
+  two words, reordered); invalidate (or remint with a distinct aspect)'
 kill_at: ''
+held_count: 1
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

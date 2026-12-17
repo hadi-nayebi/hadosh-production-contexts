@@ -103,12 +103,13 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U14-ravi-R62
 type_version: 16
-lifecycle: CLAIMABLE
-held_on: ''
-objective: 'LEGIBILITY test round 62 unit-14 at v16, ravi side: judge the unit-14 assembled PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf (sha256 bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2, Aspect: caption contrast dark panels at 405px.
-  real owed production input, this pdf_sha never legibility-judged; U14 R3 judged the older R3 assembly); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json
-  V43) plus banned default-sans set; panel_ids from SEG-IMAGE pages.json (10 panels, 4 pages); same input both sides; aspect: caption contrast on dark panels at 380px
-  RED) so this pair refills mint-ahead. Test output not accepted into production (accept_output false, Hadi 2026-12-16 23:41).'
+lifecycle: HELD
+held_on: 'duplicate of PDF-LEGIBILITY-U14-ravi-R32: same PDF-ASSEMBLE-U14-ravi-REG5 (sha256 bf53f85a) and same aspect caption contrast on dark panels (R32 at 400px; this round only changes render width;
+  render width is free 360-430 per type); do not count; invalidate or re-aspect (Ravi-MINTLOOP-D)'
+objective: 'LEGIBILITY test round 62 unit-14 at v16, ravi side: judge the unit-14 assembled PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf (sha256 bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2,
+  Aspect: caption contrast dark panels at 405px. real owed production input, this pdf_sha never legibility-judged; U14 R3 judged the older R3 assembly); per-panel verdicts at the v16 V43 pin (min_caption_px
+  9 raw normalised to 1080, STANDARDS.draft.json V43) plus banned default-sans set; panel_ids from SEG-IMAGE pages.json (10 panels, 4 pages); same input both sides; aspect: caption contrast on dark panels
+  at 380px RED) so this pair refills mint-ahead. Test output not accepted into production (accept_output false, Hadi 2026-12-16 23:41).'
 source:
 - path: plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf
   sha: 4df3daf8f34a425b058b215f0df712e201bc85cc
@@ -215,7 +216,7 @@ banned_fonts:
 minted_by: ravi
 hadi_exception: Hadi 2026-12-17 12:51 EST direct order mint ALL PDF star-farming jobs now
 held_minutes: 0
-held_since: ''
+held_since: '2026-12-17T19:52:36+00:00'
 input_sha: 3ef6d3b887476f090487a4e2d27136c3bf9e1d76
 critique:
 - pass: 1
@@ -228,12 +229,15 @@ critique:
   by: mintapprove-next1405-p2
   at: '2026-12-17T19:06:42.385360+00:00'
   verdict: clean
-  note: 'second-pass cross-side audit clean (same mint stream, disclosed)'
+  note: second-pass cross-side audit clean (same mint stream, disclosed)
   side: ravi
 history:
 - 2026-12-17T19:06:42.385360+00:00 PLANNED->PENDING minted
 - 2026-12-17T19:06:42.385360+00:00 PENDING->CLAIMABLE inputs ready
+- '2026-12-17T19:52:36+00:00 CLAIMABLE->HELD duplicate of PDF-LEGIBILITY-U14-ravi-R32: same PDF-ASSEMBLE-U14-ravi-REG5 (sha256 bf53f85a) and same aspect caption contrast on dark panels (R32 at 400px; this
+  round only changes render width; render width is free 360-430 per type); do not count; invalidate or re-aspect (Ravi-MINTLOOP-D)'
 kill_at: ''
+held_count: 1
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
