@@ -103,7 +103,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U12S4-ravi-REG6
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG6 (graduated PDF-SEG-IMAGE re-tested at the current type version v12; run_kind test, no star, accept_output false, test output not accepted into production; a FAIL reopens
   the type as a proposal to Noema). Input: unit-12 S4, single panel P10 (beat B101, two balloons) from DONE PDF-SEG-DRAFT-U12S4-ravi-PROD and the DONE production plate PDF-PANEL-IMAGE-U12S4P10-ravi-PROD;
@@ -178,8 +178,15 @@ critique:
   verdict: clean
   note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): pair input_sha 088fb929 identical; source = DONE PDF-SEG-DRAFT-U12S4-ravi-PROD draft.json + DONE production plate PDF-PANEL-IMAGE-U12S4P10-ravi-PROD png+provenance + unit-12 transcript + standards, git-blob pinned equal to fresh head bd279e584; depends_on names both producers; first unit-12 SEG-IMAGE regression, aspect single-panel under-filled page with long titled balloon (distinct from REG5 3-panel); type v12 current; targets side-disjoint; no MISSING; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next1725
+  at: '2026-12-17T22:18:22+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted: pair identical input_sha 088fb929, source DONE SEG-DRAFT-U12S4-ravi-PROD + DONE PANEL-IMAGE-U12S4P10-ravi-PROD plate, deps both producers DONE verified targeted, aspect single-panel under-filled page distinct REG5, targets side-disjoint own REG6 dirs, no MISSING placeholder; inputs ready'
+  side: noema
 history:
 - 2026-12-17T21:54:00+00:00 PLANNED->PENDING minted
+- 2026-12-17T22:18:22+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1725
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

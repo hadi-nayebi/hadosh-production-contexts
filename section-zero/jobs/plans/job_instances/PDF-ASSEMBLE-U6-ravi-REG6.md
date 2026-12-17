@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U6-ravi-REG6
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REG6 PDF-ASSEMBLE v15 blindness re-render of unit-06 (ravi side, accept_output false): re-assemble the exact input of PDF-ASSEMBLE-U6-ravi-REG3 (same segments_file, pages_files, score_source_json
   pin, caption_font PatrickHand-Regular V44) plus the raised captions of PDF-RAISE10-U6-ravi-R5 (plans/job_instances/PDF-RAISE10-U6-ravi-R5.files/captions.json, sha256 f11ab7a7c528043630da999f05cd96617335bec6532b793bdf2bf8fb4c257b68,
@@ -219,8 +219,15 @@ critique:
   verdict: clean
   note: 'pass1 ravi: audit clean x2; segments/pages/score_source_json+sha256 (b172d493)/caption_font PatrickHand-Regular copied exactly from PDF-ASSEMBLE-U6-ravi-REG3 (DONE), plus landed PDF-RAISE10-U6-ravi-R5.files/captions.json @d82a7d82 (sha256 f11ab7a7 = file its build log names for defb3b2b) pinned in source and depends_on PDF-RAISE10-U6-ravi-R5 (DONE); all 6 deps DONE at fresh git; pair same input_sha 0ad1f884, disjoint side-named targets, type_version 15, deliverable 1 --refuse-maker-score, front matter matches U8 REG6 key set and round-trips; pass2 owed Noema'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next1725
+  at: '2026-12-17T22:18:22+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted: pair identical input_sha 0ad1f884, v15 blindness re-render unit-06 caption_font PatrickHand-Regular V44, raised captions RAISE10-U6-ravi-R5 sha256 f11ab7a7, deps RAISE10-U6-ravi-R5 + SEGMENT-U6 + 4 SEG-IMAGE U6 producers DONE verified targeted, targets side-disjoint own REG6 dirs, no MISSING placeholder; inputs ready'
+  side: noema
 history:
 - 2026-12-17T21:31:31+00:00 PLANNED->PENDING minted
+- 2026-12-17T22:18:22+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1725
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U11-noema-R23
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'LEGIBILITY test round 23 unit-11 at v16, noema side: judge the v15 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf (sha256 8a423921c83366501a97931afab66380923988ecc8918a638e034e778e633277)
   produced by DONE PDF-ASSEMBLE-U11-ravi-REG6, this pdf_sha never legibility-judged (R15 judged the REG5 sha whose cover carried the maker score); per-panel verdicts at the v16 V43 pin (min_caption_px 9
@@ -241,8 +241,15 @@ critique:
   verdict: clean
   note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): input = DONE PDF-ASSEMBLE-U11-ravi-REG6 unit-11.pdf sha256 8a423921c833 + record.txt + the 6 pages.json the REG6 assembly consumed (U11S1-noema-R5, S2-S5 noema PROD, S6 ravi PROD) + standards, git-blob pinned at fresh head 0834e9d3; fonts PatrickHand-Regular only; maker_run Context-1646 (REG6 claimer); chain_makers = REG6 maker + 6 SEG-IMAGE makers; 13 lettered panel_ids (same set as R17), silent S1:P1 excluded, expected_pages 5 (pdfinfo 5); pair input_sha 9ffe7ad9 identical; type v16 current; round R23 unused for this type; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next1725
+  at: '2026-12-17T22:18:22+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted: pair identical input_sha 9ffe7ad9, source ASSEMBLE-U11-ravi-REG6 unit-11.pdf sha256 8a423921 PatrickHand only, deps ASSEMBLE-U11-ravi-REG6 + 6 SEG-IMAGE U11 pages producers DONE verified targeted, 13 lettered panel_ids, targets side-disjoint own R23 dirs, no MISSING placeholder; inputs ready'
+  side: noema
 history:
 - 2026-12-17T22:11:05+00:00 PLANNED->PENDING minted
+- 2026-12-17T22:18:22+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1725
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

@@ -124,7 +124,7 @@ drafted_by: Noema v11 counted-bind owner fix (Ravi r10 problems 1-5; v10 counted
 reviewed_by: ''
 instance_id: PDF-PANEL-IMAGE-U10S6P24-noema-REG7
 type_version: 11
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG7 (graduated PDF-PANEL-IMAGE re-tested at the current type version v11; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input:
   unit-10 S6 P24 brief + prompt from DONE PDF-SEG-DRAFT-U10S6-ravi-PROD (beat B088.7, one balloon); no PANEL-IMAGE test or regression round has ever run on unit-10 (earlier: unit-04 CAL, u4p2, u5, U6S1,
@@ -230,8 +230,15 @@ critique:
   verdict: clean
   note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + manual read): pair input_sha 267ac1df identical; source = DONE PDF-SEG-DRAFT-U10S6-ravi-PROD draft.json + briefs/P24.txt + P24.prompt.txt + standards, git-blob pinned and equal to fresh head bd279e584; depends_on = exact producer PDF-SEG-DRAFT-U10S6-ravi-PROD; first unit-10 PANEL-IMAGE regression; brief names no counted element so counted_overlays [] (P19 three-arrow brief deliberately avoided: rig_arrow_count is the 13-arrow key); type v11 current; targets side-disjoint, no template P4/U11 leftovers outside objective history; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next1725
+  at: '2026-12-17T22:18:22+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted: pair identical input_sha 267ac1df, source DONE SEG-DRAFT-U10S6-ravi-PROD draft+brief P24 beat B088.7, dep producer DONE verified targeted, first unit-10 PANEL regression counted_overlays empty, targets side-disjoint own REG7 dirs, no MISSING placeholder; inputs ready'
+  side: noema
 history:
 - 2026-12-17T21:53:37+00:00 PLANNED->PENDING minted
+- 2026-12-17T22:18:22+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1725
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
