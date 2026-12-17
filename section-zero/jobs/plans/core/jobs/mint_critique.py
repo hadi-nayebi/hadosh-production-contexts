@@ -1123,6 +1123,31 @@ def audit(iid, fm, cache, tv):
                 isinstance(_om, (int, float)) and not isinstance(_om, bool) and _om >= 0):
             f.append(("C43", f"own_minutes {_om!r} is not empty or a non-negative number (round clock)",
                       "stamp own_minutes as measured minutes or empty, both copies"))
+    # C44 held/blocker identity names what the round waits on
+    # (watchdog0838): TEMPLATE held_on is the exact missing input when
+    # HELD/BLOCKED and git_schema blocked requires held_on +
+    # blocker_owner -- but C5 reads held_on only for HELD/ESCALATED
+    # and audit never read blocker_owner, so an open test round
+    # BLOCKED with empty or list held_on, or a numeric blocker_owner,
+    # audited with findings identical to a named blocker on pristine
+    # code (selftest 262/262), all shapes planted
+    # [c44-blocked-held-blind]. A BLOCKED round naming nothing waits
+    # on nobody: no owner can unblock it and held time accrues
+    # against an unnamed input. Shape: held_on is a string, non-empty
+    # when HELD/ESCALATED/BLOCKED (empty honest otherwise);
+    # blocker_owner, when present, is an id string (absent is the
+    # live shape -- sampled PDF-FRESH-CHECK-U11-noema-R8 BLOCKED
+    # carries a held_on string and no blocker_owner field).
+    # Production exempt like C14/C16-C43.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        _ho = fm.get("held_on")
+        if not isinstance(_ho, str) or (
+                lc in ("HELD", "ESCALATED", "BLOCKED") and not _ho.strip()):
+            f.append(("C44", f"held_on {_ho!r} is not an exact-input string for lifecycle {lc} (wait identity)",
+                      "stamp held_on naming the exact missing input, both copies"))
+        if "blocker_owner" in fm and not isinstance(fm.get("blocker_owner"), str):
+            f.append(("C44", f"blocker_owner {fm.get('blocker_owner')!r} is not an owner id string (wait identity)",
+                      "stamp blocker_owner as the unblocking owner id, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -2085,6 +2110,52 @@ def selftest():
     chk("C43 production garbage stamps clean",
         not _c43({"run_kind": "production", "claimed_by": 7,
                   "claimed_at": "yesterday-ish", "own_minutes": "lots"}))
+    # C44 plants: held/blocker identity present (watchdog0838)
+    def _c44(mut):
+        _fm = dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, git_schema={},
+                        scope={"video": "section-zero", "unit": "unit-06",
+                               "segment": "", "scene": "", "beat": ""},
+                        attempts=0, held_minutes=0, target_paths=[],
+                        may_create_paths=[], parent_instance="", redo_of="",
+                        deadline="", depends_on_instances=[],
+                        claimed_by="", maker_run="", claimed_at="",
+                        held_since="", done_at="", own_minutes="",
+                        held_on="",
+                        **dict(_pick), **dict(_io), **dict(_shelf))
+        for _k, _v in mut.items():
+            if _v is None:
+                _fm.pop(_k, None)
+            else:
+                _fm[_k] = _v
+        return any(c == "C44" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   _fm, {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C44 empty held_on claimable clean", not _c44({}))
+    chk("C44 blocked named held_on clean",
+        not _c44({"lifecycle": "BLOCKED",
+                  "held_on": "blind check exit 1: chain_makers omits producer"}))
+    chk("C44 blocked named owner clean",
+        not _c44({"lifecycle": "BLOCKED", "held_on": "PDF-ASSEMBLE-U6-ravi-REG3",
+                  "blocker_owner": "ravi"}))
+    chk("C44 blocked empty held_on flagged",
+        _c44({"lifecycle": "BLOCKED", "held_on": ""}))
+    chk("C44 blocked missing held_on flagged",
+        _c44({"lifecycle": "BLOCKED", "held_on": None}))
+    chk("C44 list held_on flagged", _c44({"held_on": ["x"]}))
+    chk("C44 numeric blocker_owner flagged", _c44({"blocker_owner": 7}))
+    chk("C44 list blocker_owner flagged", _c44({"blocker_owner": ["ravi"]}))
+    chk("C44 production blocked empty held_on clean",
+        not _c44({"run_kind": "production", "lifecycle": "BLOCKED",
+                  "held_on": "", "blocker_owner": 7}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
