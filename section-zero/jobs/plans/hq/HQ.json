@@ -35546,6 +35546,10 @@
    "resp": "plans/hq/lane_tldr/Reviews/20261217-0118-resp.md",
    "at": "2026-12-16 01:18 EST"
   },
-{"id": "fwd-lane-20261217-0115-resp", "lane": "Forward", "tldr": "20261217-0115", "decision": "accept", "flow": "none", "findings_routed": "resp debt to leads", "resp": "plans/hq/lane_tldr/Forward/20261217-0115-resp.md", "at": "2026-12-17 01:23 EST"}
+{"id": "learn-lane-20261216-2347-resp", "lane": "Learning", "tldr": "20261216-2347", "decision": "blocked", "exit": "none", "resp": "plans/hq/lane_wakeup/Learning/20261216-2347-resp.md", "body": "Learning 20261216-2347 blocked", "at": "2026-12-17 01:23 EST"},
+{"id": "learn-lane-20261216-2357-resp", "lane": "Learning", "tldr": "20261216-2357", "decision": "blocked", "exit": "none", "resp": "plans/hq/lane_wakeup/Learning/20261216-2357-resp.md", "body": "Learning 20261216-2357 blocked", "at": "2026-12-17 01:23 EST"},
+{"id": "learn-lane-20261217-0022-resp", "lane": "Learning", "tldr": "20261217-0022", "decision": "blocked", "exit": "none", "resp": "plans/hq/lane_wakeup/Learning/20261217-0022-resp.md", "body": "Learning 20261217-0022 blocked", "at": "2026-12-17 01:23 EST"},
+{"id": "learn-lane-20261217-0037-resp", "lane": "Learning", "tldr": "20261217-0037", "decision": "blocked", "exit": "none", "resp": "plans/hq/lane_wakeup/Learning/20261217-0037-resp.md", "body": "Learning 20261217-0037 blocked", "at": "2026-12-17 01:23 EST"},
+{"id": "learn-lane-20261217-0107-resp", "lane": "Learning", "tldr": "20261217-0107", "decision": "accept", "exit": "pass", "resp": "plans/hq/lane_wakeup/Learning/20261217-0107-resp.md", "body": "Learning 20261217-0107 accept", "at": "2026-12-17 01:23 EST"}
  ]
 }

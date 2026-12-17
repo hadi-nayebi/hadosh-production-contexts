@@ -1,0 +1,7 @@
+session_id: learning-0037-worker-4759d96b1778
+RUN targeted_sync.py (diff-first, base copied from learning-20261217-0022 repo) exit 1: GET git/ref/heads/muse/sz-jobs 403 API rate limit exceeded 2026-12-17 05:41:40 UTC request 9A3B:2B97EA:8AC4A8:18A0548:6B237614
+BLOCKED shared-pool rate limit = hard stop; no retry, no lane_wake, no claim, no commit, no stale-cache pick
+DECIDE MINIMAL wakeup naming resp-debt 2 (2347, 0022; 2357 local-only) and claiming nothing
+RUN bounded local audit on cached 2347-head tree exit 0: wakes 6 resps 4 debt 2, instances 520, condenser-type 0, LESSONS latest 2026-12-16 13:00 EST (stale, labelled)
+DECIDE cached types OPS-LANE-WAKEUP v14 / OPS-LANE-RESPOND v14, lanes.noema.yaml Learning=condenser
+SKIP commit/readback: impossible under rate-limit hard stop; pair local-only at plans/hq/lane_wakeup/Learning/20261217-0037.md + .session.log

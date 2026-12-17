@@ -1,0 +1,6 @@
+session_id: learning-0022-worker-37b37709b9de
+RUN targeted_sync.py exit 1: GET git/ref/heads/muse/sz-jobs 403 API rate limit exceeded 2026-12-17 05:24:37 UTC request AA24:1E622:AD6111:1ED250D:6B237214
+BLOCKED shared GitHub pool rate limit = hard stop, second consecutive Learning wake (2357, 0022); no retry, no fresh head, claim nothing
+DECIDE resp-debt >1 wake (2347-resp missing, 2357 pair local-only) = MINIMAL WAKEUP naming it, claim nothing per contract
+DECIDE cached types OPS-LANE-WAKEUP v14 / OPS-LANE-RESPOND v14, Learning=condenser; last verified head d44cb7b55ed9399054334c5535ed01ef37447c4d not re-asserted fresh
+SKIP lane_wake pick, seal, commit, readback, team/HQ/inbox post, voice note (worker layer + rate limit)

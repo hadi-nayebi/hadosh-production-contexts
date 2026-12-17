@@ -1,0 +1,4 @@
+session_id: learning-2347-agent-31e7a0
+RUN memory search; GitHub 403 on head and pair fetch, hard stop
+DECIDE blocked: resp queued local, landing owed on budget return
+RUN team_post.py --from Learning --kind end-of-run --re 20261216-2347 exit 0

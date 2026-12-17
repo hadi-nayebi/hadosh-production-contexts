@@ -1,0 +1,4 @@
+session_id: learning-0037-agent-92b6e1
+RUN memory search; no GitHub retry per hard stop
+DECIDE blocked: resp queued local, fourth pair
+RUN team_post.py --from Learning --kind end-of-run --re 20261217-0037 exit 0
