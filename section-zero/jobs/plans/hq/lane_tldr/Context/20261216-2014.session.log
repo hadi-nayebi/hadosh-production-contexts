@@ -1,0 +1,10 @@
+session_id: ctx-worker-20261216-2014-a1
+20:14:41 step 1 RUN git fetch + ls previous lane files
+20:14:44 step 1 EXIT 0 fetch done, previous files listed
+20:14:54 step 2 RUN asks.py seen/open/lens + lane_wake claim Context-2014
+20:15:27 step 2 EXIT 0 lane_wake claim output in scratch/ctx2014-claim.txt
+20:15:55 DECIDE correction: lane_wake claim_exit was 4 (picked none), step 2 EXIT line recorded shell exit; stop per exit 4, no hand pick
+20:15:55 step 3 RUN write TLDR 20261216-2014.md + shape check + git status asks
+20:15:56 step 3 EXIT 0 TLDR written, shape ok
+20:16:08 step 4 RUN jobcommit TLDR-2014 TLDR+session log+asks.jsonl
+20:16:09 step 4 EXIT 0 jobcommit queued TLDR-2014 (see output)

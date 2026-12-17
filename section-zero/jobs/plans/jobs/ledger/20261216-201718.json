@@ -1,0 +1,59 @@
+[
+ {
+  "job_id": "MAIN-2015n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1320.lock",
+   "hq/inbox_ravi/r-1320.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1320 dashboard peer audit + flags",
+  "enqueued_at": 1797470164.2958393
+ },
+ {
+  "job_id": "TLDR-2014",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2014-resp.md",
+   "hq/lane_tldr/Context/20261216-2014-resp.session.log",
+   "hq/lane_tldr/Context/20261216-2014.md",
+   "hq/lane_tldr/Context/20261216-2014.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 2014 lane TLDR picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2014",
+  "enqueued_at": 1797470169.4002297
+ },
+ {
+  "job_id": "SWEEP-2017",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-2011-resp.md",
+   "hq/team_ravi/context-20261216-2014__context__2014.md",
+   "hq/team_ravi/production-20261216-2014__production__2014.md",
+   "hq/team_ravi/testb-20261216-2014__testb__2014.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
