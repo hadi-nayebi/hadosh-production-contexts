@@ -1,0 +1,16 @@
+session_id: reviews-0438-a7c41d
+RUN sync diff-first seed reviews-20261217-0348 fetch 49/370 head 75210ad1a37e639bdc3bec7704437ab9d5a462ad exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous 20261217-0428 WAKEUP + resp exit 0
+DECIDE resp exists, no pick block; resp-debt escalation only per v12
+RUN SZ_HEAD_SHA=75210ad1a37e639bdc3bec7704437ab9d5a462ad lane_wake.py --lane Reviews --worker Reviews-0438 --side noema --claim exit 0 REVIEW PDF-ASSEMBLE-U9-ravi-REG5
+DECIDE cross-review fallback, no claim, worker never stamps
+RUN fetch_inputs targeted deliverables+sources+partner exit 0
+RUN deliverable checks verbatim 8/8 exit 0
+RUN pdfinfo/pdftotext scene S1-S5/panel_map P1-P12/pdffonts sample exit 0
+BLOCKED font_pin_check glyphs exit 1 font file missing in sync (provisioning, not content)
+RUN fetch pinned font fb45ccdb + STANDARDS.json 2054fc45 exit 0; glyphs --overlay-ok exit 0
+DECIDE sample 5/5 correct, partner identical pdf_sha/panel_map, recommend verdict yes
+SKIP minting (leads mint, stars before backlog)
+SKIP own-side SUBMITTED instances (picker SKIPPED correctly)
+RUN WAKEUP deliverable check + commit queued TLDR-0438 (see seal)
