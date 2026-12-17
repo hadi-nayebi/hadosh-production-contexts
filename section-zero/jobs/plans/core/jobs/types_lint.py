@@ -4,14 +4,17 @@
   types_lint.py [TYPES_DIR]      default plans/job_types (env JOBS_TYPES_DIR)
   types_lint.py --selftest
 
-Checks every job_types/<group>/*.md except README/INDEX/*PROPOSAL*/TEMPLATE/ASSIGNMENT and _writer/.
+Checks every job_types/<group>/*.md except exact README/INDEX/TEMPLATE/ASSIGNMENT and *_PROPOSAL stems and _writer/.
 Exit 0 = no findings, 1 = findings (one line each: <file>: <CODE> <detail>), 2 = usage.
 """
 import os, re, sys, glob, tempfile, shutil
 import yaml
 
 BUCKETS = (5, 10, 20, 30, 60)
-SKIP = re.compile(r"(README|INDEX|PROPOSAL|TEMPLATE|ASSIGNMENT)", re.I)
+SKIP_STEMS = {"README", "INDEX", "TEMPLATE", "ASSIGNMENT"}
+def skipped(path):
+    stem = os.path.splitext(os.path.basename(path))[0].upper()
+    return stem in SKIP_STEMS or stem == "PROPOSAL" or stem.endswith("_PROPOSAL")
 REQ = {  # field: type(s) — read by jobs.py / lane_wake.py / orch_wake.py, or needed for filtering
     "type_id": str, "title": str, "group": str, "subgroup": str, "version": int, "status": str,
     "kind": str, "children": list, "owner": str, "default_lane": str, "side_chats": list,
@@ -31,12 +34,22 @@ ALIASES = {"id": "type_id", "category": "group", "owner_role": "owner", "depends
 
 def lint_file(path):
     out = []; f = os.path.relpath(path)
-    t = open(path).read()
+    try: t = open(path, encoding="utf-8").read()
+    except (OSError, UnicodeDecodeError) as e: return [f"{f}: UNREADABLE {type(e).__name__}"]
     m = re.match(r"^---\n(.*?)\n---\n?(.*)$", t, re.S)
     if not m: return [f"{f}: NO_FRONT_MATTER"]
-    try: fm = yaml.safe_load(m.group(1)) or {}
+    try:
+        node = yaml.compose(m.group(1))
+        fm = yaml.safe_load(m.group(1)) or {}
     except yaml.YAMLError as e: return [f"{f}: BAD_YAML {str(e).splitlines()[0]}"]
-    body = m.group(2)
+    if not isinstance(fm, dict): return [f"{f}: BAD_FRONT_MATTER {type(fm).__name__}, want mapping"]
+    if isinstance(node, yaml.MappingNode):
+        seen = set()
+        for k, _v in node.value:
+            if isinstance(k, yaml.ScalarNode):
+                if k.value in seen: out.append(f"{f}: DUPLICATE_KEY '{k.value}' (later value silently wins)")
+                seen.add(k.value)
+    body = re.sub(r"(?ms)^[ \t]*(```|~~~).*?^[ \t]*\1[ \t]*$", "", m.group(2))  # fenced example is not the contract
     for k, v in ALIASES.items():
         if k in fm and v.split("(")[0] not in fm: out.append(f"{f}: ALIAS_FIELD '{k}' (contract name: {v})")
     for k, ty in REQ.items():
@@ -74,15 +87,16 @@ def lint_file(path):
 
 def lint_dir(root):
     files = [p for p in sorted(glob.glob(os.path.join(root, "*", "*.md")))
-             if "/_writer/" not in p and "/lanes/" not in p and not SKIP.search(os.path.basename(p))]
+             if "/_writer/" not in p and "/lanes/" not in p and not skipped(p)]
     findings = []; ids = {}
+    if not files: findings.append(f"{root}: NO_TYPE_FILES (empty or wrong root is not a clean catalog)")
     for p in files:
         findings += lint_file(p)
         try:
-            fm = yaml.safe_load(re.match(r"^---\n(.*?)\n---", open(p).read(), re.S).group(1)) or {}
-            tid = fm.get("type_id") or fm.get("id")
-            if tid in ids: findings.append(f"{os.path.relpath(p)}: DUPLICATE type_id {tid} (also {ids[tid]})")
-            ids[tid] = os.path.relpath(p)
+            fm = yaml.safe_load(re.match(r"^---\n(.*?)\n---", open(p, encoding="utf-8").read(), re.S).group(1)) or {}
+            tid = (fm.get("type_id") or fm.get("id")) if isinstance(fm, dict) else None
+            if isinstance(tid, str) and tid and tid in ids: findings.append(f"{os.path.relpath(p)}: DUPLICATE type_id {tid} (also {ids[tid]})")
+            if isinstance(tid, str) and tid: ids[tid] = os.path.relpath(p)
         except Exception: pass
     return files, findings
 
@@ -160,14 +174,36 @@ def selftest():
     ok += run("T-BAD", GOOD, "FILENAME")
     ok += run("T-OK", GOOD.replace("default_lane: context", "default_lane: <lane>"), "DEFAULT_LANE placeholder")
     ok += run("T-OK", "no front matter", "NO_FRONT_MATTER")
+    ok += run("T-OK", GOOD.replace("version: 1", "version: 1\nversion: 99"), "DUPLICATE_KEY 'version'")
+    ok += run("T-OK", "---\n- just\n- a\n- list\n---\n## Start\n", "BAD_FRONT_MATTER")
+    fenced = GOOD
+    for s in ("## 1. Start", "## 2. Context gathering", "## 3. Steps", "## 4. Done-check", "## 5. Report + git stamp", "## 6. Failure"):
+        fenced = fenced.replace(s, "")
+    fenced += "```\n## 1. Start\n## 2. Context gathering\n## 3. Steps\n## 4. Done-check\n## 5. Report\n## 6. Failure\n```\n"
+    ok += run("T-OK", fenced, "SECTION_MISSING Start")
+    open(os.path.join(g, "PDF-INDEX-CHECK.md"), "w").write("garbage")
+    files, findings = lint_dir(d)
+    assert any("PDF-INDEX-CHECK" in x for x in findings), f"INDEX-substring type invisible: {files} {findings}"; ok += 1
+    os.remove(os.path.join(g, "PDF-INDEX-CHECK.md"))
+    open(os.path.join(g, "STRUCTURE_OPTIONS_PROPOSAL.md"), "w").write("garbage")
+    files, findings = lint_dir(d)
+    assert not any("PROPOSAL" in x for x in findings), f"proposal no longer skipped: {findings}"; ok += 1
+    os.remove(os.path.join(g, "STRUCTURE_OPTIONS_PROPOSAL.md"))
+    empty = tempfile.mkdtemp(); files, findings = lint_dir(empty); shutil.rmtree(empty)
+    assert any("NO_TYPE_FILES" in x for x in findings), f"empty dir clean: {findings}"; ok += 1
+    import subprocess
+    r = subprocess.run([sys.executable, os.path.abspath(__file__), "--selftest", "extra"], capture_output=True, text=True)
+    assert r.returncode == 2, f"CLI extra accepted: {r.returncode} {r.stdout}"; ok += 1
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")
 
 if __name__ == "__main__":
-    if "--selftest" in sys.argv: selftest(); sys.exit(0)
+    if sys.argv[1:] == ["--selftest"]: selftest(); sys.exit(0)
+    if len(sys.argv) > 2 or (len(sys.argv) == 2 and sys.argv[1].startswith("-")):
+        print("usage: types_lint.py [TYPES_DIR] | --selftest"); sys.exit(2)
     root = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("JOBS_TYPES_DIR", "plans/job_types")
     if not os.path.isdir(root): print(f"usage: types_lint.py [TYPES_DIR]  ({root} not found)"); sys.exit(2)
     files, findings = lint_dir(root)
     for x in findings: print(x)
-    bad = len({x.split(":")[0] for x in findings})
+    bad = min(len(files), len({x.split(":")[0] for x in findings}))
     print(f"# {len(files)} type files, {len(findings)} findings, {bad} files with findings, {len(files)-bad} clean")
     sys.exit(1 if findings else 0)
