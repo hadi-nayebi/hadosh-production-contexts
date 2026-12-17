@@ -1,0 +1,9 @@
+session_id: reviews-0548-a3f5e456
+RUN sync diff-first fetch 49 exit 0 head a3f5e456551f42351e525d21773d204d6d8693c3
+RUN lane_wake --lane Reviews --worker Reviews-0548 --side noema --claim exit 0 CLAIMED OPS-LANE-RESPOND-noema-R5
+RUN fetch TEST-OPS-LANE-WAKEUP-noema-R1 blob d4af9a01 exit 0
+RUN team_post Execute end-of-run exit 0; hq_append exit 0 (twice, second bound to derived resp path)
+RUN run-checks OPS-LANE-RESPOND-noema-R5 --live exit 1 hq binding, exit 1 asks.jsonl missing, fetch asks blob f638c2fa, exit 0 CHECKS GREEN
+DECIDE accept honest BLOCKED report DONE by other-side cross-review, exit pass lesson none
+SKIP PDF-LEGIBILITY-U2-noema-CAL8 claimed by Forward-0548; OPS-LANE-WAKEUP-noema-R4 named Forward
+RUN jobs.py seal OPS-LANE-RESPOND-noema-R5 exit 0 ENG-seal-11104088 queued

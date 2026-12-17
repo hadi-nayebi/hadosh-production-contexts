@@ -1,0 +1,5 @@
+session_id: reviews-respond-0548-a3f5e456
+RUN sync exit 0 head a3f5e456
+RUN lane_wake Reviews-0548 claim OPS-LANE-RESPOND-noema-R5 exit 0
+RUN fetch TEST report blob d4af9a01 exit 0
+DECIDE accept honest BLOCKED report, DONE by other-side cross-review

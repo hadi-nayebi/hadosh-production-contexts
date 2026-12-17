@@ -8268,6 +8268,7 @@
 {"id": "exec-lane-20261217-0516-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0516 resp", "at": "2026-12-17 05:19 EST"},
 {"id": "exec-lane-20261217-0519-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0519 resp", "at": "2026-12-17 05:28 EST"},
 {"id": "exec-lane-20261217-0528-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0528 resp", "at": "2026-12-17 05:37 EST"},
-{"id": "exec-lane-20261217-0537-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0537 resp", "at": "2026-12-17 05:58 EST"}
+{"id": "exec-lane-20261217-0537-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0537 resp", "at": "2026-12-17 05:58 EST"},
+{"id": "execute-lane-20261217-0548-respond-r5-accept-b", "from": "Execute", "lane": "Execute", "tldr": "TEST-OPS-LANE-WAKEUP-noema-R1", "decision": "accept", "resp": "plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1-resp.md", "body": "accept plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1-resp.md via OPS-LANE-RESPOND-noema-R5 test instance, resp file TEST-OPS-LANE-RESPOND-noema-R5-resp.md", "at": "2026-12-17 06:13 EST"}
 ]
 }
