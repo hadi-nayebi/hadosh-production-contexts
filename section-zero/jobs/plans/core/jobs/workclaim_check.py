@@ -22,7 +22,11 @@ import datetime as dt
 import json
 import math
 import os
+import re
 import sys
+
+SLUG = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]*$")
+TTL_MAX_MIN = 10080  # a week; beyond that takeover is never legal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLANS = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -42,21 +46,46 @@ def verdict(plans, now=None):
                    "locks exist in git, so this sync set dropped them; "
                    "add plans/hq/_workclaims/ to the stream sync set")
     errs, expired, live = [], [], []
+    # objquest146: a lock-shaped name the exact-.lock filter cannot see
+    # (b.LOCK, b.lock.bak) is a claim this gate certifies absent.
+    for n in sorted(os.listdir(d)):
+        if n not in names and (n.lower().endswith(".lock")
+                               or ".lock." in n.lower()):
+            errs.append(f"{n}: lock-shaped name invisible to the .lock "
+                        "filter -- rename to <slug>.lock or remove")
     for n in names:
         slug = n[:-len(".lock")]
-        raw = open(os.path.join(d, n), encoding="utf-8").read()
+        if not SLUG.match(slug):
+            errs.append(f"{n}: slug {slug!r} not [A-Za-z0-9][A-Za-z0-9-]*")
+            continue
+        try:
+            raw = open(os.path.join(d, n), encoding="utf-8").read()
+        except (OSError, UnicodeDecodeError) as ex:
+            errs.append(f"{n}: unreadable lock ({type(ex).__name__})")
+            continue
         if len([l for l in raw.splitlines() if l.strip()]) > 1 and raw.lstrip().startswith("{") and raw.count('"slug"') > 1:
             errs.append(f"{n}: appended lock ({raw.count(chr(10))} JSON lines; a stream wrote >> instead of "
                         "overwriting) -- take/release only via core/jobs/workclaim.py, which replaces atomically")
             continue
+        def no_dup(pairs):
+            obj = {}
+            for k, v in pairs:
+                if k in obj:
+                    raise ValueError(f"duplicate key {k!r}")
+                obj[k] = v
+            return obj
         try:
-            lock = json.loads(raw)
-            at = dt.datetime.fromisoformat(str(lock["at"]).replace("Z", "+00:00"))
+            lock = json.loads(raw, object_pairs_hook=no_dup)
+            if not isinstance(lock, dict):
+                raise ValueError("lock not an object")
+            if not isinstance(lock.get("at"), str):
+                raise ValueError("at not a string")
+            at = dt.datetime.fromisoformat(lock["at"].replace("Z", "+00:00"))
             if at.tzinfo is None:
-                at = at.replace(tzinfo=dt.timezone.utc)
+                raise ValueError("at timezone-naive")
             ttl_raw = lock.get("ttl_min", 30)
-            if isinstance(ttl_raw, bool):
-                raise ValueError("ttl_min bool")
+            if isinstance(ttl_raw, bool) or not isinstance(ttl_raw, (int, float)):
+                raise ValueError("ttl_min not a number")
             ttl = float(ttl_raw)
             if not math.isfinite(ttl):
                 raise ValueError("ttl_min non-finite")
@@ -65,10 +94,14 @@ def verdict(plans, now=None):
             continue
         if lock.get("slug") != slug:
             errs.append(f"{n}: slug {lock.get('slug')!r} != filename")
-        if not str(lock.get("stream") or "").strip():
+        if not isinstance(lock.get("stream"), str) \
+                or not lock["stream"].strip():
             errs.append(f"{n}: missing stream")
         if ttl <= 0:
             errs.append(f"{n}: ttl_min {ttl:g} not positive")
+        if ttl > TTL_MAX_MIN:
+            errs.append(f"{n}: ttl_min {ttl:g} over {TTL_MAX_MIN} "
+                        "(takeover never legal)")
         age_min = (now - at).total_seconds() / 60
         if age_min < -2:
             errs.append(f"{n}: at {-age_min:.0f}m in the future")
@@ -95,7 +128,12 @@ def selftest():
                 d = os.path.join(td, CLAIMS)
                 os.makedirs(d)
                 for name, body in locks.items():
-                    open(os.path.join(d, name), "w").write(body)
+                    if body is None:
+                        os.makedirs(os.path.join(d, name))
+                    elif isinstance(body, bytes):
+                        open(os.path.join(d, name), "wb").write(body)
+                    else:
+                        open(os.path.join(d, name), "w").write(body)
             return verdict(td, now=now)[0]
 
     good = json.dumps({"slug": "a", "stream": "s1",
@@ -128,6 +166,46 @@ def selftest():
                            "at": "2026-12-16T23:45:00+00:00",
                            "ttl_min": ttl})
         cases.append((f"ttl {label} refuse", run({"a.lock": body}) == 1))
+    # planted objquest146: lock-shaped names invisible to the exact
+    # .lock filter, unreadable locks crashing, duplicate JSON keys
+    # keeping the last, numeric stream / string ttl / week-plus ttl
+    # reading live, empty/padded slug, timezone-naive at bound as UTC.
+    cases.append(("uppercase LOCK refuse",
+                  run({"a.lock": good, "b.LOCK": "garbage"}) == 1))
+    cases.append(("lock.bak refuse",
+                  run({"a.lock": good, "b.lock.bak": "garbage"}) == 1))
+    cases.append(("dir lock refuse", run({"a.lock": None}) == 1))
+    cases.append(("utf8 lock refuse", run({"a.lock": b"\xff\xfe"}) == 1))
+    cases.append(("duplicate key refuse", run({"a.lock":
+                  '{"slug":"evil","slug":"a","stream":"s1",'
+                  '"at":"2026-12-16T23:45:00+00:00","ttl_min":30}'}) == 1))
+    cases.append(("numeric stream refuse", run({"a.lock": json.dumps(
+                  {"slug": "a", "stream": 123,
+                   "at": "2026-12-16T23:45:00+00:00",
+                   "ttl_min": 30})}) == 1))
+    cases.append(("string ttl refuse", run({"a.lock": json.dumps(
+                  {"slug": "a", "stream": "s1",
+                   "at": "2026-12-16T23:45:00+00:00",
+                   "ttl_min": "30"})}) == 1))
+    cases.append(("huge ttl refuse", run({"a.lock": json.dumps(
+                  {"slug": "a", "stream": "s1",
+                   "at": "2026-12-16T23:45:00+00:00",
+                   "ttl_min": 100000000})}) == 1))
+    cases.append(("empty slug refuse", run({".lock": json.dumps(
+                  {"slug": "", "stream": "s1",
+                   "at": "2026-12-16T23:45:00+00:00",
+                   "ttl_min": 30})}) == 1))
+    cases.append(("padded slug refuse", run({" a.lock": json.dumps(
+                  {"slug": " a", "stream": "s1",
+                   "at": "2026-12-16T23:45:00+00:00",
+                   "ttl_min": 30})}) == 1))
+    cases.append(("naive at refuse", run({"a.lock": json.dumps(
+                  {"slug": "a", "stream": "s1",
+                   "at": "2026-12-16T18:45:00",
+                   "ttl_min": 30})}) == 1))
+    cases.append(("cli selftest extra usage",
+                  main(["--selftest", "extra"]) == 2))
+    cases.append(("cli x selftest usage", main(["x", "--selftest"]) == 2))
     bad = [n for n, ok in cases if not ok]
     print(f"workclaim_check selftest {len(cases) - len(bad)}/{len(cases)}"
           + (f" FAIL {bad}" if bad else " PASS"))
@@ -135,7 +213,7 @@ def selftest():
 
 
 def main(argv):
-    if "--selftest" in argv:
+    if argv == ["--selftest"]:
         return selftest()
     if argv:
         print("usage: workclaim_check.py [--selftest]"); return 2
