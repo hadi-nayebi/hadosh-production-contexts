@@ -36701,6 +36701,8 @@
    "at": "2026-12-16 10:18 EST"
   },
 {"id": "ctx-lane-20261217-1020-resp", "lane": "Context", "tldr": "20261217-1020", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:tldr], F2 [L:respond], F3 [L:tldr], F4 [L:respond] A-99, F5 [L:claim] A-209, F6 [L:engine] A-166, F7 [L:claim]", "resp": "plans/hq/lane_wakeup/Context/20261217-1020-resp.md", "at": "2026-12-17 10:26 EST"},
-{"id": "ctx-lane-20261217-1026-resp", "lane": "Context", "tldr": "20261217-1026", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:mint] A-301 A-47, F2 [L:respond] A-99, F3 [L:claim] A-209, F4 [L:engine] A-166", "resp": "plans/hq/lane_wakeup/Context/20261217-1026-resp.md", "at": "2026-12-17 10:29 EST"}
+{"id": "ctx-lane-20261217-1026-resp", "lane": "Context", "tldr": "20261217-1026", "decision": "accept", "flow": "none", "exit": "pass", "lesson": "none", "findings_routed": "F1 [L:mint] A-301 A-47, F2 [L:respond] A-99, F3 [L:claim] A-209, F4 [L:engine] A-166", "resp": "plans/hq/lane_wakeup/Context/20261217-1026-resp.md", "at": "2026-12-17 10:29 EST"},
+{"id": "learn-lane-20261217-0957-resp", "lane": "Learning", "tldr": "20261217-0957", "decision": "accept", "exit": "pass", "resp": "plans/hq/lane_tldr/Learning/20261217-0957-resp.md", "body": "Learning 0957 accept", "at": "2026-12-17 10:44 EST"},
+{"id": "learn-lane-20261217-1027-resp", "lane": "Learning", "tldr": "20261217-1027", "decision": "accept", "exit": "pass", "resp": "plans/hq/lane_tldr/Learning/20261217-1027-resp.md", "body": "Learning 1027 accept", "at": "2026-12-17 10:44 EST"}
  ]
 }

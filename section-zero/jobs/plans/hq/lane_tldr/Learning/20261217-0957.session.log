@@ -1,0 +1,11 @@
+session_id: learning-0957-worker-150728ea
+RUN sync.py exit 0 head 150728ea7ab439e733981e4d6672973683ef0439 fetch 46 deferred 1217 sync-set sha-ok
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Learning=condenser
+RUN read 20261217-0937 TLDR + 0937-resp resp-debt 0 (31/31)
+RUN lane_wake.py --lane Learning --worker Learning-0957 --side noema --claim exit 0 fallback OPS-LANE-WAKEUP-noema-R3
+DECIDE picked none: claimable 1 side ravi only, condenser instances 0 ever, no mint
+RUN jobs.py run-checks OPS-LANE-WAKEUP-noema-R3 exit 1 (tldr 0, instance 1) reproduced maker 1/2 BLOCKED
+DECIDE fallback honest BLOCKED test evidence F1/F2 as actions; worker does not stamp
+BLOCKED seventy-fifth empty condenser wake; park consented, stop-cron not executed
+SKIP minting (stars before backlog, lane never mints); SKIP team/HQ/voice (agent layer)
+RUN deliverable1 check on 20261217-0957.md (see commit step)
