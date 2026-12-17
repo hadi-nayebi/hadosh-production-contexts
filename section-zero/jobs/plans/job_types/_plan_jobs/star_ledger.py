@@ -452,21 +452,36 @@ def norm_side_input(inp):
 
 
 def maker_side(a):
-    """D64: side that actually made this copy, from explicit evidence
-    only (paired_makers tokens / run_by_other_side). Missing evidence
-    returns the instance side (legacy rounds unchanged); claimed_by
-    lane names are never guessed into a maker side."""
+    """D64 paired_makers side tokens only. Bare lane names
+    (['Production','TestB']) are pair evidence, never guessed."""
     pm = a.get('paired_makers')
     toks = set(re.findall(r'(?<![a-z])(ravi|noema)(?![a-z])',
                           json.dumps(pm).lower())) if pm else set()
     if len(toks) == 1:
         return toks.pop()
-    rbo = a.get('run_by_other_side')
-    if rbo is True or str(rbo).strip().lower() in ('true', 'yes', '1'):
-        return 'noema' if a.get('side') == 'ravi' else 'ravi'
-    if isinstance(rbo, str) and rbo.strip().lower() in ('ravi', 'noema'):
-        return rbo.strip().lower()
     return a.get('side')
+
+
+def one_sided(a, pair):
+    """D64 presence-based (r-1486 shape, landed queueR379 after
+    n-2386 contest showed maker_side parse-guess still in git):
+    (1) run_by_other_side present at all on either copy = one-sided
+        (emitted free string 'ravi-Production after 53m claim
+        deadline' on PDF-SEG-DRAFT-U8S3-noema-REG2; presence is the
+        evidence, never parse it);
+    (2) claimed_by explicit leading side token != instance side
+        = one-sided;
+    (3) paired_makers naming one maker side for both copies
+        = one-sided. Bare lane names never guessed."""
+    for x in (a, pair):
+        rbo = x.get('run_by_other_side')
+        if rbo not in (None, False, '') and str(rbo).strip().lower() not in ('false', 'no', '0', 'none'):
+            return True
+        m = re.match(r'\s*(ravi|noema)(?![a-z])', str(x.get('claimed_by') or '').lower())
+        if m and x.get('side') and m.group(1) != x.get('side'):
+            return True
+    return bool(maker_side(a) and maker_side(a) == maker_side(pair)
+                and (a.get('paired_makers') or pair.get('paired_makers')))
 
 
 def rounds_for(attempts):
@@ -515,7 +530,7 @@ def rounds_for(attempts):
         # side running both (claim-deadline fallback) drains lifecycle
         # but never stars; attempts stay unconsumed so a later true
         # other-side copy can still complete the round.
-        if same and maker_side(a) and maker_side(a) == maker_side(pair):
+        if same and one_sided(a, pair):
             r['result'] = 'one-sided'
         elif same and sv[0] and sv[1] and sv[0] != sv[1]:
             r['result'] = 'divergent'
@@ -1333,6 +1348,20 @@ def selftest():
     check('D64 paired_makers two sides -> star',
           _d64(pm_a=['ravi-Context-0056', 'noema-Execute-0056']), 'star')
     check('D64 no maker evidence legacy -> star', _d64(), 'star')
+    # D64 presence plants (n-2386 verbatim shapes, queueR379)
+    def _d64b(**kw):
+        x = A('T-ravi-R1', '1', 'x', '2026-12-17T01:00:00Z', 'noema')
+        y = A('T-noema-R1', '1', 'x', '2026-12-17T01:01:00Z', 'ravi')
+        for k, v in kw.items(): y[k] = v
+        return rounds_for([x, y])[0]['result']
+    check('D64 REG2 free-string run_by_other_side -> one-sided',
+          _d64b(paired_makers=['Production', 'TestB'],
+                run_by_other_side='ravi-Production after 53m claim deadline'),
+          'one-sided')
+    check('D64 claimed_by other-side token -> one-sided',
+          _d64b(claimed_by='ravi-Context-0057'), 'one-sided')
+    check('D64 bare lane paired_makers -> star',
+          _d64b(paired_makers=['Execute-0106']), 'star')
     check('D64 parse paired_makers/run_by_other_side carried',
           (lambda pa: (pa['paired_makers'], pa['run_by_other_side']))(
               parse_attempt({'instance_id': 'T-noema-R1',
