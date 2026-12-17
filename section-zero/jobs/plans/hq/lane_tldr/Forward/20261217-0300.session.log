@@ -1,0 +1,8 @@
+session_id: fwd0300-7ad37cfdd5204353840fad59c4590481
+RUN probe.py exit 0 head d547486022969bf3f34cfae254991250892d5248 batch 03:09 EST, tree recursive 37139 entries trunc False, Forward last landed pair 20261217-0242+resp, unclosed ancient 3, sync set all present in remote tree
+RUN fetch1.py exit 0 fetched 7 files: OPS-LANE-TLDR v12, OPS-LANE-RESPOND v15, OPS-LANE-WAKEUP v15, lanes.noema.yaml Forward builder max_claimed 1, 0242 pair resp accept routed leads, R6-R instance CLAIMED Forward-0212 kill_at 2026-12-17T07:41:46+00:00
+RUN tree check exit 0 no 20261217-0212 pair at head; PDF-LEGIBILITY-U8-noema-R6/checklist.json + submit note present, render-1..5.png absent, instance CLAIMED = partial seal incoherence
+DECIDE picked none: own open claimed instance past kill_at + max_claimed 1, finish-own-first, second consecutive picked-none on same claim, claim nothing
+BLOCKED synced-code execution / lane_wake picker: own live claim blocks pick and previous synced-copy execution-risk block stands; API-only path per RESP-DEBT RULE, picker not run, named not silent
+SKIP new pick and any hand-edit of R6-R instance (partial seal may be completed by leads; never merge stale local seal blindly, partial never merged)
+DECIDE MINIMAL WAKEUP shape v15 picked-none coherence: checks 1/1, commit queued TLDR-0300, direct gh_batch commit + readback by worker
