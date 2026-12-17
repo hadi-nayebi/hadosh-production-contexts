@@ -1,0 +1,476 @@
+[
+ {
+  "job_id": "TLDR-1722b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1722-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1722 resp + WAKEUP R9 IN_REVIEW",
+  "enqueued_at": 1797546452.8505843
+ },
+ {
+  "job_id": "CLAIM-Context-1727",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R8.md"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 6,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-RESPOND-ravi-R8 by Context-1727 before work",
+  "enqueued_at": 1797546503.3266847
+ },
+ {
+  "job_id": "TLDR-P1725",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1725.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1725 PDF-ASSEMBLE-U6-ravi-REG6 SUBMITTED checks 8/8",
+  "enqueued_at": 1797546534.2754683
+ },
+ {
+  "job_id": "TLDR-1723",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1722-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1722 accept",
+  "enqueued_at": 1797546624.2973475
+ },
+ {
+  "job_id": "ENG-seal-17303947",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R8.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: OPS-LANE-RESPOND-ravi-R8",
+  "enqueued_at": 1797546640.1701832
+ },
+ {
+  "job_id": "CLAIM-TestB-1730",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R8.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-WAKEUP-ravi-R8 by TestB-1730 before work",
+  "enqueued_at": 1797546680.4604652
+ },
+ {
+  "job_id": "MINTPDF2-1731",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U12S7-noema-REG8.md",
+   "job_instances/PDF-SEG-DRAFT-U12S7-ravi-REG8.md",
+   "job_instances/PDF-SEGMENT-U9-noema-REG10.md",
+   "job_instances/PDF-SEGMENT-U9-ravi-REG10.md"
+  ],
+  "deletes": [],
+  "lines_added": 870,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint-pdf2: regression pairs SEGMENT U9 REG10 v16 + SEG-DRAFT U12S7 REG8 v18, both sides, pass1 critique ravi, pass2 owed noema",
+  "enqueued_at": 1797546684.601939
+ },
+ {
+  "job_id": "CLAIM-Production-1731",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U10S6P24-ravi-REG7.md"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-PANEL-IMAGE-U10S6P24-ravi-REG7 by Production-1731 before work",
+  "enqueued_at": 1797546708.6863801
+ },
+ {
+  "job_id": "REMINT-1731",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-APPLY-U12-noema-R22.md",
+   "job_instances/PDF-APPLY-U12-ravi-R22.md",
+   "job_instances/PDF-FINAL100-U12-noema-R22.files/standards_ids.txt",
+   "job_instances/PDF-FINAL100-U12-noema-R22.md",
+   "job_instances/PDF-FINAL100-U12-ravi-R22.files/standards_ids.txt",
+   "job_instances/PDF-FINAL100-U12-ravi-R22.md",
+   "job_instances/PDF-STAMP80-U12-noema-R22.md",
+   "job_instances/PDF-STAMP80-U12-ravi-R22.md"
+  ],
+  "deletes": [],
+  "lines_added": 1361,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "remint clean PDF-STAMP80/PDF-APPLY/PDF-FINAL100-U12-{ravi,noema}-R22 on v15 blind REG6 PDF 7e2d151a287a (replaces batch-flawed R7); HELD on PDF-LEGIBILITY-U12-ravi-R25 + PDF-FRESH-CHECK-U12-ravi-R24; pass1 ravi clean, pass2 owed noema",
+  "enqueued_at": 1797546719.2910774
+ },
+ {
+  "job_id": "TLDR-1727a",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1727.session.log",
+   "hq/lane_wakeup/Forward/TEST-OPS-LANE-WAKEUP-noema-R4-resp.session.log",
+   "job_instances/OPS-LANE-RESPOND-ravi-R8.md",
+   "jobs/ctx/TLDR-1727a.md"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context wake OPS-LANE-RESPOND-ravi-R8 sealed",
+  "enqueued_at": 1797546732.7727256
+ },
+ {
+  "job_id": "REMINT-1732",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-APPLY-U13-noema-R23.md",
+   "job_instances/PDF-APPLY-U13-ravi-R23.md",
+   "job_instances/PDF-FINAL100-U13-noema-R23.files/standards_ids.txt",
+   "job_instances/PDF-FINAL100-U13-noema-R23.md",
+   "job_instances/PDF-FINAL100-U13-ravi-R23.files/standards_ids.txt",
+   "job_instances/PDF-FINAL100-U13-ravi-R23.md",
+   "job_instances/PDF-STAMP80-U13-noema-R23.md",
+   "job_instances/PDF-STAMP80-U13-ravi-R23.md"
+  ],
+  "deletes": [],
+  "lines_added": 1367,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "remint clean PDF-STAMP80/PDF-APPLY/PDF-FINAL100-U13-{ravi,noema}-R23 on v15 blind REG6 PDF b217123b3ba1 (replaces batch-flawed R8); HELD on PDF-LEGIBILITY-U13-ravi-R26 + PDF-FRESH-CHECK-U13-ravi-R25; pass1 ravi clean, pass2 owed noema",
+  "enqueued_at": 1797546756.3389432
+ },
+ {
+  "job_id": "ENG-seal-17330524",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R8.files/submit.md",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R8.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: OPS-LANE-WAKEUP-ravi-R8, submit",
+  "enqueued_at": 1797546797.086458
+ },
+ {
+  "job_id": "REMINT-1733",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-APPLY-U14-noema-R24.md",
+   "job_instances/PDF-APPLY-U14-ravi-R24.md",
+   "job_instances/PDF-FINAL100-U14-noema-R24.files/standards_ids.txt",
+   "job_instances/PDF-FINAL100-U14-noema-R24.md",
+   "job_instances/PDF-FINAL100-U14-ravi-R24.files/standards_ids.txt",
+   "job_instances/PDF-FINAL100-U14-ravi-R24.md",
+   "job_instances/PDF-STAMP80-U14-noema-R24.md",
+   "job_instances/PDF-STAMP80-U14-ravi-R24.md"
+  ],
+  "deletes": [],
+  "lines_added": 1343,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "remint clean PDF-STAMP80/PDF-APPLY/PDF-FINAL100-U14-{ravi,noema}-R24 on v15 blind REG6 PDF 33298f2da071 (replaces batch-flawed R9); HELD on PDF-LEGIBILITY-U14-ravi-R27 + PDF-FRESH-CHECK-U14-ravi-R26; pass1 ravi clean, pass2 owed noema",
+  "enqueued_at": 1797546805.8570304
+ },
+ {
+  "job_id": "TLDR-1727b",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Context/20261217-1727-resp.session.log",
+   "hq/lane_wakeup/Context/20261217-1727.session.log",
+   "job_instances/OPS-LANE-RESPOND-ravi-R8.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1727 resp + RESPOND R8 IN_REVIEW",
+  "enqueued_at": 1797546809.9766674
+ },
+ {
+  "job_id": "TLDR-B1730",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1730.session.log",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R8.files/submit.md",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R8.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1730 OPS-LANE-WAKEUP-ravi-R8 named-lane holds checks 2/2",
+  "enqueued_at": 1797546811.3828664
+ },
+ {
+  "job_id": "REMINT-1734",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-APPLY-U8-noema-R25.md",
+   "job_instances/PDF-APPLY-U8-ravi-R25.md",
+   "job_instances/PDF-FINAL100-U8-noema-R25.files/standards_ids.txt",
+   "job_instances/PDF-FINAL100-U8-noema-R25.md",
+   "job_instances/PDF-FINAL100-U8-ravi-R25.files/standards_ids.txt",
+   "job_instances/PDF-FINAL100-U8-ravi-R25.md",
+   "job_instances/PDF-STAMP80-U8-noema-R25.md",
+   "job_instances/PDF-STAMP80-U8-ravi-R25.md"
+  ],
+  "deletes": [],
+  "lines_added": 1354,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "remint clean PDF-STAMP80/PDF-APPLY/PDF-FINAL100-U8-{ravi,noema}-R25 on v15 blind REG6 PDF 477f9acc2c11 (replaces batch-flawed R3); HELD on PDF-LEGIBILITY-U8-ravi-R24 + PDF-FRESH-CHECK-U8-ravi-R23; pass1 ravi clean, pass2 owed noema",
+  "enqueued_at": 1797546857.0540075
+ },
+ {
+  "job_id": "TLDR-1731",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1730-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 4,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1730 accept",
+  "enqueued_at": 1797546863.8765163
+ },
+ {
+  "job_id": "CLAIM-Context-1733",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R12.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-RESPOND-ravi-R12 by Context-1733 before work",
+  "enqueued_at": 1797546869.0861995
+ },
+ {
+  "job_id": "REMINT-1735",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-APPLY-U9-noema-R26.md",
+   "job_instances/PDF-APPLY-U9-ravi-R26.md",
+   "job_instances/PDF-FINAL100-U9-noema-R26.files/standards_ids.txt",
+   "job_instances/PDF-FINAL100-U9-noema-R26.md",
+   "job_instances/PDF-FINAL100-U9-ravi-R26.files/standards_ids.txt",
+   "job_instances/PDF-FINAL100-U9-ravi-R26.md",
+   "job_instances/PDF-STAMP80-U9-noema-R26.md",
+   "job_instances/PDF-STAMP80-U9-ravi-R26.md"
+  ],
+  "deletes": [],
+  "lines_added": 1348,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "remint clean PDF-STAMP80/PDF-APPLY/PDF-FINAL100-U9-{ravi,noema}-R26 on v15 blind REG6 PDF 77d63727fa60 (replaces batch-flawed R4); HELD on PDF-LEGIBILITY-U9-ravi-R28 + PDF-FRESH-CHECK-U9-ravi-R27; pass1 ravi clean, pass2 owed noema",
+  "enqueued_at": 1797546907.0072827
+ },
+ {
+  "job_id": "ENG-seal-17353699",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-PANEL-IMAGE-U10S6P24-ravi-REG7.files/submit.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S6P24-ravi-REG7.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S6P24-ravi-REG7/P24-mask.png",
+   "job_instances/PDF-PANEL-IMAGE-U10S6P24-ravi-REG7/P24-plate.png",
+   "job_instances/PDF-PANEL-IMAGE-U10S6P24-ravi-REG7/P24.png",
+   "job_instances/PDF-PANEL-IMAGE-U10S6P24-ravi-REG7/P24.provenance.txt"
+  ],
+  "deletes": [],
+  "lines_added": 17,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-PANEL-IMAGE-U10S6P24-ravi-REG7, P24-plate., P24., P24.provenance., submit, P24-mask.",
+  "enqueued_at": 1797546937.5932016
+ },
+ {
+  "job_id": "CLAIM-TestB-1734",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R13.md"
+  ],
+  "deletes": [],
+  "lines_added": 10,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-RESPOND-ravi-R13 by TestB-1734 before work",
+  "enqueued_at": 1797546941.7770426
+ },
+ {
+  "job_id": "TLDR-P1731",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1731.md",
+   "hq/lane_wakeup/Production/20261217-1731.session.log",
+   "job_instances/PDF-PANEL-IMAGE-U10S6P24-ravi-REG7.files/submit.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S6P24-ravi-REG7.md",
+   "job_instances/PDF-PANEL-IMAGE-U10S6P24-ravi-REG7/P24-mask.png",
+   "job_instances/PDF-PANEL-IMAGE-U10S6P24-ravi-REG7/P24-plate.png",
+   "job_instances/PDF-PANEL-IMAGE-U10S6P24-ravi-REG7/P24.png",
+   "job_instances/PDF-PANEL-IMAGE-U10S6P24-ravi-REG7/P24.provenance.txt"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1731 PDF-PANEL-IMAGE-U10S6P24-ravi-REG7 SUBMITTED checks 5/5",
+  "enqueued_at": 1797546991.5938017
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1643-N2622-N2623",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73042.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "mint-acks consumer: ack row for unanswered fault, lane main dl 2026-12-17 18:07 EST",
+  "enqueued_at": 1797547047.855094
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1343-N2573-N2584",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/72854.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 18:07 EST (62028)",
+  "enqueued_at": 1797547050.9737897
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1443-N2600",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/72948.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 18:07 EST (62028)",
+  "enqueued_at": 1797547053.7868283
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261217-1543",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/72995.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 18:07 EST (62028)",
+  "enqueued_at": 1797547056.4575012
+ }
+]

@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R8
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: IN_REVIEW
 held_on: ''
 objective: 'Test round R8 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Forward R4 wakeup report (Noema primary lane, 12.6-minute run, deadline-fallback review history), never responded
   to (report plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-WAKEUP-noema-R4.md, produced by OPS-LANE-WAKEUP-noema-R4); response judged against git. Same report both sides. Minted per Hadi 2026-12-17 12:48/13:06
@@ -110,8 +110,8 @@ deadline: ''
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T22:30:39+00:00'
+own_minutes: 2.3
 attempts: 1
 side: ravi
 run_kind: test
@@ -150,6 +150,10 @@ history:
 - 2026-12-17T21:34:04+00:00 CLAIMABLE->CLAIMED by Context-W101634
 - 2026-12-17T21:55:46+00:00 CLAIMED->KILLED passed kill_at 2026-12-17T21:54:04+00:00 (20 min)
 - '2026-12-17T21:56:53+00:00 KILLED->CLAIMABLE attempt 1: kill_at passed during run; resp written and deliverable check exit 0, HQ pointer corrected to TLDR-stem resp shape, ready to seal'
+- 2026-12-17T22:28:22+00:00 CLAIMABLE->CLAIMED by Context-1727
+- 2026-12-17T22:30:39+00:00 CLAIMED->RUNNING
+- 2026-12-17T22:30:39+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-RESPOND-ravi-R8-resp.md
+- 2026-12-17T22:33:14+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 killed_count: 1
 attempt_history:
 - id: OPS-LANE-RESPOND-ravi-R8
@@ -159,10 +163,21 @@ attempt_history:
   cause: kill_at passed during run; resp written and deliverable check exit 0, HQ pointer corrected to TLDR-stem resp shape, ready to seal
 changes:
 - kill_at passed during run; resp written and deliverable check exit 0, HQ pointer corrected to TLDR-stem resp shape, ready to seal
-claimed_by: ''
-claimed_at: ''
-kill_at: ''
+claimed_by: Context-1727
+claimed_at: '2026-12-17T22:28:22+00:00'
+kill_at: '2026-12-17T22:48:22+00:00'
 chain_strikes: 0
+step_stamps_missing: true
+seal_output: plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-RESPOND-ravi-R8-resp.md
+side_review:
+  by: Context-agent
+  verdict: 'yes'
+  evidence: check green, pins 5/5, blocked resp honest A-478
+  at: '2026-12-17T22:33:14+00:00'
+side_reviews:
+- by: Context-agent
+  verdict: 'yes'
+  at: '2026-12-17T22:33:14+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

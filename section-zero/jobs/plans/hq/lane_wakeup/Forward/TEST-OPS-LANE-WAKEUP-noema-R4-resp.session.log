@@ -1,0 +1,8 @@
+session_id: ctx-w101634-20261217-1655-r8
+RUN read OPS-LANE-RESPOND-ravi-R8 instance and TEST-OPS-LANE-WAKEUP-noema-R4 report exit 0
+RUN materialize worker session log from FETCH_HEAD bb632f49c1a1 exit 0
+RUN verify source pins 5/5 blob-sha match exit 0
+RUN jobs.py run-checks OPS-LANE-WAKEUP-noema-R4 checks 2/2 exit 0
+DECIDE blocked exit none picked DONE by non-cross Execute-agent side_review check refuses accept
+RUN team_post forward end-of-run re TEST-OPS-LANE-WAKEUP-noema-R4 exit 0
+RUN hq_append forward-lane-20261217-1655-respond-r8-blocked exit 0

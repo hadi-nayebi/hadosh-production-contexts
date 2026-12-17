@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R12
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R12 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Context wakeup report (critique-only wake: lane_wake exit 5 nothing claimable for Context/builder, worker
   recorded critique pass 1 on PDF-SEGMENT-U14-noema-REG8 as side work, ENG-critique-03342925 + TLDR-0332 queued, resp-debt escalation debt=5; worker session log beside it, never responded) (report plans/hq/lane_wakeup/Context/20261217-0332.md,
@@ -106,8 +106,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1733
+claimed_at: '2026-12-17T22:34:28+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -134,17 +134,22 @@ critique:
   by: ravi-mint-ops
   at: '2026-12-17T21:43:21+00:00'
   verdict: clean
-  note: 'pass1 ravi (mint-ops, two own audit passes p0 clean): same input both sides input_sha a00f9b41c5de, tldr Context/20261217-0332.md pinned 3293124a in source, worker session log beside it, no -resp yet, no open RESPOND covers it, targets side-disjoint own R12 resp, input tldr NOT in target_files, deliverable path/check re-derived to own R12 resp + that tldr (not stale R8/R4), type v15 current, minted_by ravi, no MISSING; pass2 Noema only'
+  note: 'pass1 ravi (mint-ops, two own audit passes p0 clean): same input both sides input_sha a00f9b41c5de, tldr Context/20261217-0332.md pinned 3293124a in source, worker session log beside it, no -resp
+    yet, no open RESPOND covers it, targets side-disjoint own R12 resp, input tldr NOT in target_files, deliverable path/check re-derived to own R12 resp + that tldr (not stale R8/R4), type v15 current,
+    minted_by ravi, no MISSING; pass2 Noema only'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1656
   at: '2026-12-17T21:59:53+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: pair identical input_sha a00f9b41, source pins type e4e21fd2 + lanes + STANDARDS 51d0bd76 + tldr Context/20261217-0332 3293124a, targets side-disjoint own R12 resp, deliverable path/check own R12 resp not stale R8/R4, no MISSING; inputs ready'
+  note: 'pass2 noema targeted: pair identical input_sha a00f9b41, source pins type e4e21fd2 + lanes + STANDARDS 51d0bd76 + tldr Context/20261217-0332 3293124a, targets side-disjoint own R12 resp, deliverable
+    path/check own R12 resp not stale R8/R4, no MISSING; inputs ready'
   side: noema
 history:
 - 2026-12-17T21:41:06+00:00 PLANNED->PENDING minted
 - 2026-12-17T21:59:53+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1656
+- 2026-12-17T22:34:28+00:00 CLAIMABLE->CLAIMED by Context-1733
+kill_at: '2026-12-17T22:54:28+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates

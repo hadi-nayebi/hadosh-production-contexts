@@ -1,0 +1,26 @@
+session_id: f866d96b-e60a-45f3-a326-a299214cea77
+17:30:47 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse FETCH_HEAD
+17:30:49 step 1 EXIT 0 f9cd4282dcfb49479793f9b965c7c2fbb09ae906
+17:30:49 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+17:30:49 step 2 EXIT 0 seen
+17:30:49 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+17:30:49 step 3 EXIT 0 🔴 REPEATED A-37 MINT · Mint or unstick ravi-side claimable work for TestB (picked none: 8 noema candidates skipped, only 2 ravi candidates both claim-refused) · evidence: TestB 1907 lane_wake exit4 NO
+17:30:49 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+17:30:49 step 4 EXIT 0 truth
+17:31:12 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1730 --side ravi --claim
+17:31:30 step 5 EXIT 0 kill-scan undecided OPS-LANE-RESPOND-noema-R7: side=noema scanner side=ravi past kill_at 2026-12-17T22:18:17+00:00 — owner side kills its own (r-1294)
+17:31:39 step 6 RUN bash -c sed -n "1,120p" plans/job_instances/OPS-LANE-WAKEUP-ravi-R8.md; echo ===INSTR-HEAD===; sed -n "1,120p" /home/hatch/workspace/scratch/claims/TestB-1730-OPS-LANE-WAKEUP-ravi-R8.md
+17:31:39 step 6 EXIT 0 ---
+17:31:52 step 7 RUN bash -c for f in plans/job_instances/OPS-LANE-WAKEUP-noema-R3-R.md plans/job_instances/OPS-LANE-WAKEUP-noema-R4.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-ravi-R6-resp.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.session.log plans/job_types/_later/OPS-LANE-WAKEUP.md; do echo "== $f"; grep -E "^(lifecycle|claimed_by|picked|checks|findings|decision|exit|lesson|session_id):" "$f" | head -8; done; echo ==PINS==; for p in plans/job_types/ops/OPS-LANE-WAKEUP.md plans/job_types/lanes/lanes.ravi.yaml plans/job_types/lanes/lanes.noema.yaml plans/context/STANDARDS.draft.json; do git -C ~/workspace/section-zero/repo hash-object "$PWD/$p" 2>/dev/null || git hash-object "$p"; done; echo ==PREV==; cat plans/hq/lane_wakeup/TestB/20261217-1722-resp.md | head -30; grep -E "^(lane|report_file|lead):" plans/job_instances/OPS-LANE-WAKEUP-ravi-R8.md
+17:31:53 step 7 EXIT 0 == plans/job_instances/OPS-LANE-WAKEUP-noema-R3-R.md
+17:31:59 step 8 RUN bash -c python3 plans/core/jobs/jobs.py --help 2>&1 | head -40; python3 plans/core/jobs/jobs.py seal --help 2>&1 | head -20
+17:31:59 step 8 EXIT 0 usage: jobs.py [-h]
+17:32:50 step 9 RUN python3 /home/hatch/workspace/scratch/testb-1730/write_tldr.py
+17:32:51 step 9 EXIT 0 written 17:32 58
+17:32:51 DECIDE named-lane aspect holds, findings are repeats of open asks A-155/A-464, no new ask
+17:33:04 step 10 RUN python3 plans/core/jobs/jobs.py seal OPS-LANE-WAKEUP-ravi-R8 --output plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R8.md
+17:33:17 step 10 EXIT 0 OPS-LANE-WAKEUP-ravi-R8 Test round R8 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of the named lane runs as this test instance; report judged against git. Aspect this round: second t
+17:33:17 step 11 RUN python3 plans/core/jobs/jobs.py run-checks OPS-LANE-WAKEUP-ravi-R8
+17:33:18 step 11 EXIT 0 check tldr exit 0
+17:33:30 step 12 RUN python3 plans/context/jobcommit.py TLDR-B1730 TestB 1730 OPS-LANE-WAKEUP-ravi-R8 named-lane holds checks 2/2 --files plans/job_instances/OPS-LANE-WAKEUP-ravi-R8.md plans/job_instances/OPS-LANE-WAKEUP-ravi-R8.files/submit.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R8.md plans/hq/lane_wakeup/TestB/20261217-1730.md plans/hq/lane_wakeup/TestB/20261217-1730.session.log plans/hq/asks.jsonl --author ravi
+17:33:31 step 12 EXIT 0 2026-12-17 17:33:31 QUEUED TLDR-B1730 catalog/done (rowless): TestB 1730 OPS-LANE-WAKEUP-ravi-R8 named-lane holds checks 2/2 (6 files, depth 30)

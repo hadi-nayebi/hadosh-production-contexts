@@ -1,0 +1,30 @@
+session_id: prod-1725-6eb07b54
+17:25:17 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+17:25:18 step 1 EXIT 0 fetch done
+17:25:18 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+17:25:19 step 2 EXIT 0 asks seen/open/lens
+17:25:27 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1725 --side ravi --run-kind production --claim
+17:25:40 step 3 EXIT 0 lane_wake claim (see scratch/prod-claim.txt)
+17:25:52 step 4 RUN read history files + instance front matter
+17:25:52 step 4 EXIT 0 history+instance read
+17:26:03 step 5 RUN sed instance fills; ls target; git hash-object sources
+17:26:04 step 5 EXIT 0 fills/pins checked
+17:26:12 DECIDE run_kind test claimed on production lane (A-135 repeat) but hadi_exception names PDF regression push; run it, flag finding
+17:26:12 step 6 RUN python3 plans/core/pdf/build_unit_pdf.py --instance PDF-ASSEMBLE-U6-ravi-REG6 --out-dir plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG6 --captions plans/job_instances/PDF-RAISE10-U6-ravi-R5.files/captions.json
+17:26:20 step 6 EXIT 0 build_unit_pdf
+17:26:31 step 7 RUN pdf_checks.py panel-map ... --emit
+17:26:31 step 7 EXIT 0 panel-map emit
+17:26:47 step 8 RUN pdftoppm p1+p2 render for look
+17:26:48 step 8 EXIT 0 rendered
+17:27:22 step 9 RUN deliverable checks verbatim from instance front matter
+17:27:23 step 9 EXIT 0 checks run
+17:27:34 step 10 RUN grep PIPELINE funnel/reviews
+17:27:34 step 10 EXIT 0 pipeline read
+17:27:44 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-ASSEMBLE-U6-ravi-REG6 --output <submit result>
+17:27:46 step 11 EXIT 0 seal
+17:28:06 step 12 RUN asks.py add graduated_version stale
+17:28:06 step 12 EXIT 0 ask add
+17:28:46 step 13 RUN write TLDR 20261217-1725.md
+17:28:46 step 13 EXIT 0 TLDR written
+17:28:53 step 14 RUN jobcommit TLDR-P1725
+17:28:54 step 14 EXIT 0 jobcommit TLDR-P1725

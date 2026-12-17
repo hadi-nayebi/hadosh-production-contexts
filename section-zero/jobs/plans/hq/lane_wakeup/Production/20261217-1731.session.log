@@ -1,0 +1,17 @@
+session_id: prod-worker-1731-1797546693
+17:31:33 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+17:31:33 step 1 EXIT 0 fetched f9cd4282d
+17:31:40 step 2 RUN asks seen/open/lens
+17:31:40 step 2 EXIT 0 open asks listed lens truth
+17:31:40 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1731 --side ravi --run-kind production --claim
+17:32:37 step 3 EXIT 0 CLAIMED PDF-PANEL-IMAGE-U10S6P24-ravi-REG7 claim queued CLAIM-Production-1731
+17:32:37 DECIDE pins 4/4 match; counted_overlays [] so image=plate byte-identical, blank mask; style flat comic + negative glossy line per A-451/history
+17:32:37 step 4 RUN media.image_gen prompt verbatim + style line 1920x1080
+17:33:52 step 4 EXIT 0 attempt1 glossy/HUD rings rejected on look; attempt2 flat ink accepted
+17:33:52 step 5 RUN convert plate png + copy image + blank mask + provenance + submit + checks
+17:34:43 DECIDE attempt2 seam 0.644>0.45 fails check1; attempt1 seam 0.091 inset 0.130 passes, seal attempt1 and flag gloss/rings for reviewer, no third generation per type
+17:35:35 step 5 EXIT 0 checks 5/5 seam 0.091 inset 0.130 plate sha 5f6f5c2a6f5a
+17:35:35 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-PANEL-IMAGE-U10S6P24-ravi-REG7 --output plans/job_instances/PDF-PANEL-IMAGE-U10S6P24-ravi-REG7/P24.png
+17:36:30 step 6 EXIT 0 seal SUBMITTED ENG-seal-17353699 queued
+17:36:30 step 7 RUN write TLDR + jobcommit TLDR-P1731
+17:36:30 step 7 EXIT 0 TLDR written

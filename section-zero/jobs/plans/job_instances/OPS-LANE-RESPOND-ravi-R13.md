@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R13
 type_version: 15
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'Test round R13 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered TestB wakeup report (picked-none shape: lane_wake exit 4, nothing claimable, mint-on-empty refused by backlog
   freeze; two actions; never responded, no -resp beside it, worker session log present) (report plans/hq/lane_wakeup/TestB/20261217-0713.md, written by the TestB lane wakeup cron, no producing instance);
@@ -106,8 +106,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-1734
+claimed_at: '2026-12-17T22:35:40+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -134,17 +134,22 @@ critique:
   by: ravi-mint-ops
   at: '2026-12-17T21:43:21+00:00'
   verdict: clean
-  note: 'pass1 ravi (mint-ops, two own audit passes p0 clean): same input both sides input_sha b89c75f363f6, tldr TestB/20261217-0713.md pinned b96d9cc5 in source, worker session log beside it, picked-none shape, no -resp yet, no open RESPOND covers it, targets side-disjoint own R13 resp, input tldr NOT in target_files, deliverable path/check re-derived to own R13 resp + that tldr, type v15 current, minted_by ravi, no MISSING; pass2 Noema only'
+  note: 'pass1 ravi (mint-ops, two own audit passes p0 clean): same input both sides input_sha b89c75f363f6, tldr TestB/20261217-0713.md pinned b96d9cc5 in source, worker session log beside it, picked-none
+    shape, no -resp yet, no open RESPOND covers it, targets side-disjoint own R13 resp, input tldr NOT in target_files, deliverable path/check re-derived to own R13 resp + that tldr, type v15 current, minted_by
+    ravi, no MISSING; pass2 Noema only'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1701
   at: '2026-12-17T22:05:25+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: pair identical input_sha b89c75f3, type v15 pin e4e21fd2 + lanes + STANDARDS 51d0bd76 exact at head, resp targets side-disjoint own R13, deliverable re-derived own R13 resp, no MISSING placeholder; inputs ready'
+  note: 'pass2 noema targeted: pair identical input_sha b89c75f3, type v15 pin e4e21fd2 + lanes + STANDARDS 51d0bd76 exact at head, resp targets side-disjoint own R13, deliverable re-derived own R13 resp,
+    no MISSING placeholder; inputs ready'
   side: noema
 history:
 - 2026-12-17T21:42:28+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:05:25+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1701
+- 2026-12-17T22:35:40+00:00 CLAIMABLE->CLAIMED by TestB-1734
+kill_at: '2026-12-17T22:55:40+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
