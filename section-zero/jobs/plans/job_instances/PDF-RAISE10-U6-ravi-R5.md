@@ -98,7 +98,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U6-ravi-R5
 type_version: 9
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R5 PDF-RAISE10 v9 (accept_output false; R3 invalidated: legibility gate pinned git-blob sha vs checklist sha256, noema side pinned HELD PDF-LEGIBILITY-U6-noema-R10, placeholder build_entry,
   empty chain_makers, neighbours only inside changes check): final raise of unit-06 PDF to the unstamped cap 79 (work score 74.35, headroom 4.65 < pdf_raise_min 5; A-307 cap-landing required rise = headroom)
@@ -207,6 +207,7 @@ history:
 - 2026-12-17T16:30:17+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
 - '2026-12-17T16:59:50+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T16:29:22+00:00, age 30m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T17:22:35+00:00 IN_REVIEW->DONE
 held_count: 1
 kill_at: '2026-12-17T16:47:08+00:00'
 step_stamps_missing: true
@@ -224,6 +225,14 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T16:29:22+00:00, age 30m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T16:59:50+00:00'
+reviewed_at: '2026-12-17T17:22:35+00:00'
+reviewed_by_fallback: forward after ?m deadline
+review_wait_minutes: 53.2
+review:
+  by: noema-Forward-agent
+  verdict: 'yes'
+  evidence: checks 5/5 exit0 sample ok
+  at: '2026-12-17T17:22:35+00:00'
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10
