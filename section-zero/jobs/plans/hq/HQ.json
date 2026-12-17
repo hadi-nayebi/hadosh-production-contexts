@@ -35564,6 +35564,24 @@
    "resp": "plans/hq/lane_tldr/Reviews/20261217-0958-resp.md",
    "at": "2026-12-16 09:58 EST"
   },
-{"id": "fwd-lane-20261217-0948-resp", "lane": "Forward", "tldr": "20261217-0948", "decision": "accept", "flow": "none", "findings_routed": "resp debt to leads", "resp": "plans/hq/lane_wakeup/Forward/20261217-0948-resp.md", "at": "2026-12-17 10:18 EST"}
+  {
+   "id": "fwd-lane-20261217-0948-resp",
+   "lane": "Forward",
+   "tldr": "20261217-0948",
+   "decision": "accept",
+   "flow": "none",
+   "findings_routed": "resp debt to leads",
+   "resp": "plans/hq/lane_wakeup/Forward/20261217-0948-resp.md",
+   "at": "2026-12-17 10:18 EST"
+  },
+  {
+   "id": "rev-lane-20261217-0938-resp",
+   "lane": "Reviews",
+   "tldr": "20261217-0938",
+   "decision": "blocked",
+   "flow": "escalated owner",
+   "resp": "plans/hq/lane_tldr/Reviews/20261217-0938-resp.md",
+   "at": "2026-12-16 09:38 EST"
+  }
  ]
 }
