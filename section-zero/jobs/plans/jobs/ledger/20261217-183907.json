@@ -1,0 +1,102 @@
+[
+ {
+  "job_id": "ENG-critique-18380136",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-APPLY-U6-ravi-R7.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-APPLY-U6-ravi-R7",
+  "enqueued_at": 1797550681.5528443
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1443-N2600",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/72948.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 19:08 EST (62028)",
+  "enqueued_at": 1797550689.0036492
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-20261217-1543",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/72995.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 19:08 EST (62028)",
+  "enqueued_at": 1797550690.877775
+ },
+ {
+  "job_id": "ESC-ALARM-LIAISON-ESC-1643-N2622-N2623",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/73042.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "reown expired ESC ack row to main dl 2026-12-17 19:08 EST (62028)",
+  "enqueued_at": 1797550692.1775994
+ },
+ {
+  "job_id": "TLDR-P1835",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-1835.md",
+   "hq/lane_wakeup/Production/20261217-1835.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1835 critique PDF-APPLY-U6-ravi-R7 flagged",
+  "enqueued_at": 1797550726.9623616
+ },
+ {
+  "job_id": "TLDR-1830",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1830.md",
+   "hq/lane_wakeup/Context/20261217-1830.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 90,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1830 fresh check U8 R23 done 0.639",
+  "enqueued_at": 1797550729.9060414
+ }
+]

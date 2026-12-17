@@ -1,0 +1,21 @@
+session_id: ctx-worker-20261217-1830-1797550263-29299
+18:31:03 step 1 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+18:31:15 step 1 EXIT 0 fetch ok asks open 51 lens communication
+18:31:15 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1830 --side ravi --claim
+18:31:42 step 2 EXIT 0 CLAIMED PDF-FRESH-CHECK-U8-ravi-R23 fallback reviewer history 5 lines
+18:31:42 step 3 RUN read instructions file + instance front matter
+18:33:29 step 3 EXIT 0 history 6 files read, shas match, 5 pages PatrickHand only, 15 panels
+18:33:29 step 4 RUN pdftoppm render + pdftotext + transcript + pdfimages
+18:35:39 step 4 EXIT 0 rendered 5 pages viewed, transcript read, images 355x200 x15
+18:35:39 step 5 RUN write fresh_check + fresh_status + submit.md
+18:36:05 step 5 EXIT 0 done 0.639 off 13 written
+18:36:05 step 6 RUN python3 plans/core/jobs/jobs.py run-checks PDF-FRESH-CHECK-U8-ravi-R23
+18:37:16 step 6 EXIT 0 run-checks 4/4 GREEN
+18:37:16 step 7 RUN jobs.py seal PDF-FRESH-CHECK-U8-ravi-R23 --output fresh_status
+18:37:36 step 7 EXIT 0 sealed SUBMITTED ENG-seal queued
+18:37:36 step 8 RUN owed streams scan + asks open ids
+18:38:49 step 8 EXIT 0 partner noema R23 SUBMITTED xrev owed, asks 51, new A-512 blind record
+18:38:49 DECIDE last page lands English hinge P13-P15, done 0.639 from verdicts not maker score
+18:38:49 step 9 RUN write TLDR 20261217-1830.md with asks lines
+18:38:49 step 9 EXIT 0 TLDR written
+18:38:49 step 10 RUN jobcommit TLDR-1830 TLDR+session+asks+instance files

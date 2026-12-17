@@ -175,7 +175,13 @@ hadi_verdict: false
 held_minutes: 0
 held_since: '2026-12-17T21:09:54+00:00'
 input_sha: baf22ffdcdfbb1ba2e54f1e7990b5af13a024fff
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T23:38:01+00:00'
+  verdict: flagged
+  note: audit HELD p0 C2 depends_on PDF-STAMP80-U6-ravi-R5 INVALIDATED can never arrive (held_on names successor R10 HELD not in depends_on_instances); C3 no paired PDF-APPLY-U6-noema-R7; C43 maker_run absent; 9/9 source pins match, v7 current, distinct arrows item; repair deps to R10 chain + mint pair + fill maker_run or invalidate
+  side: ravi
 held_count: 2
 history:
 - 2026-12-17T18:13:07+00:00 PLANNED->HELD minted
