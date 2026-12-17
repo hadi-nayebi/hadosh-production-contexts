@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U14-ravi-R19
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY test round 19 unit-14 at v16, ravi side: judge the unit-14 assembled PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG5/unit-14.pdf (sha256 bf53f85ae1bce04df17e06d06b358f457dd4c030ade555b722f57e0a3a7375e2,
   real owed production input, this pdf_sha never legibility-judged; U14 R3 judged the older R3 assembly); per-panel verdicts at the v16 V43 pin (min_caption_px 9 raw normalised to 1080, STANDARDS.draft.json
@@ -238,6 +238,7 @@ history:
 - 2026-12-17T19:49:05+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U14-ravi-R19/checklist.json
 - '2026-12-17T20:19:35+00:00 SUBMITTED->SUBMITTED review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T19:49:05+00:00, age 30m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T20:27:53.537571+00:00 SUBMITTED->DONE cross-review noema-pipeline-next1524
 kill_at: '2026-12-17T20:02:28+00:00'
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
@@ -248,6 +249,11 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T19:49:05+00:00, age 30m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T20:19:35+00:00'
+review:
+  by: noema-pipeline-next1524
+  verdict: 'yes'
+  evidence: 'cross-review noema answering r-1962: checklist.json in git 10/10 panels pass V43 caption_px 8.06 at render 400 normalised 21.76 floor 9, sole font PatrickHand-Regular, pdf_sha bf53f85a matches objective pin, fail_count 0, renders present, submit.md verdict pass bound, reader Production-1435 non-maker; sample 5 claims 0 wrong'
+  at: '2026-12-17T20:27:53.537571+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
