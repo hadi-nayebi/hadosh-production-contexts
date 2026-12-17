@@ -1,0 +1,40 @@
+[
+ {
+  "job_id": "TLDR-2214",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2213-resp.md",
+   "hq/lane_tldr/TestB/20261216-2213-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2213 accept",
+  "enqueued_at": 1797477317.9837892
+ },
+ {
+  "job_id": "TLDR-2211",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2211-resp.md",
+   "hq/lane_tldr/Context/20261216-2211-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context lane response 2211"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2211 corrected findings routed F4",
+  "enqueued_at": 1797477321.0623205
+ }
+]
