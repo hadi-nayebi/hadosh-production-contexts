@@ -1,0 +1,13 @@
+session_id: exec2234-47e0bc5a54fc
+RUN sync.py exit 0 head 14e4b48eb1d12de25f9f3c198fc367dc2d65a7a2 fetch 39 sparse_skip 8790 sync-set 5/5 present
+DECIDE fresh types OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v13 supersede body v10/v9; resp-debt escalation-only never pick block (v12)
+DECIDE resp debt 2223+2228 (2231 resp not yet landed) named, still pick per v12
+RUN lane_wake.py --lane Execute --worker Execute-2234 --side noema --claim exit 0 INJECTED cross-review PDF-PANEL-IMAGE-u4p2-P2-ravi-R1, ESCALATION resp-debt debt=2 oldest 20261216-2223
+RUN CLAIMABLE census side:noema exit 0: 1 only, reviewer-lane PDF-FRESH-CHECK-U9-noema-R3; U12-ravi-R4 now DONE
+DECIDE no builder work for Execute; cross-review fallback re-verified at fresh head (same instance as 2228, cross stamp still owed), worker does not claim/rebuild/stamp
+RUN materialize deliverables exit 0 fetched 0, all local blobs = tree blobs
+RUN deliverable checks verbatim exit 0/0/0/0/0 seam 0.378 inset 0.486 comp 0.735 halo 0.0303 provenance+note PASS
+RUN visual read P2.png: composition kept, balloon + [6, 2, 0] legible, no forbidden trait; 5/5 provenance claims true
+DECIDE partner PDF-PANEL-IMAGE-u4p2-P2-noema-R1 DONE, yes stamp completes pair; stamp is agent layer
+SKIP minting, side:ravi claim, stamping - agent layer
+RUN gh_batch commit exit 3 pace guard 198/200 wait ~783s; DECIDE wait out window, backlog census meanwhile, retry once
