@@ -1,0 +1,61 @@
+[
+ {
+  "job_id": "CLAIM-TestB-2346",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R6.md"
+  ],
+  "deletes": [],
+  "lines_added": 254,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-LEGIBILITY-U8-ravi-R6 by TestB-2346 before work",
+  "enqueued_at": 1797482909.8445752
+ },
+ {
+  "job_id": "PDFFOCUS-2348l",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U10-noema-R8.files/panel_ids.txt",
+   "job_instances/PDF-LEGIBILITY-U10-noema-R8.md",
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R8.files/panel_ids.txt",
+   "job_instances/PDF-LEGIBILITY-U10-ravi-R8.md",
+   "job_instances/PDF-LEGIBILITY-U8-noema-R6.md",
+   "job_instances/PDF-LEGIBILITY-U8-ravi-R6.md",
+   "job_instances/PDF-LEGIBILITY-U9-noema-R7.md",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R7.md",
+   "job_types/_claims/locks/PDF-LEGIBILITY.fix.v16.lock"
+  ],
+  "deletes": [],
+  "lines_added": 1270,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-LEGIBILITY v16 test rounds R6 U8 R7 U9 R8 U10 both sides (room 3: 1 star + HELD R4C in flight; accept_output false)",
+  "enqueued_at": 1797482927.3380985
+ },
+ {
+  "job_id": "SWEEP-2349",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1431.md",
+   "hq/lane_wakeup/Production/20261216-2344-resp.md",
+   "hq/team_ravi/context-20261216-2346__context__2346.md",
+   "hq/team_ravi/production-20261216-2346__production__2346.md",
+   "hq/team_ravi/testb-20261216-2346__testb__2346.md"
+  ],
+  "deletes": [],
+  "lines_added": 58,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]
