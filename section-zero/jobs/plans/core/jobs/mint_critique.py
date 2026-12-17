@@ -780,6 +780,34 @@ def audit(iid, fm, cache, tv):
         if str(fm.get("reviewer") or "").strip().lower() != "non-maker":
             f.append(("C28", f"reviewer {fm.get('reviewer')!r} is not non-maker (review is never the maker)",
                       "stamp reviewer non-maker, both copies"))
+    # C29 kind/children shape coherent (queueR417): TEMPLATE kind is
+    # atomic|composite (composite = waits on children; own work only) and
+    # children lists child type_ids, composite only -- but audit never read
+    # either, so an open test round with kind missing, a composite with no
+    # children, an atomic carrying children, or an invented kind audited
+    # clean of any such check on pristine code, all four shapes planted
+    # [c29-kind-children-blind]. A composite with no children can close
+    # before any child is checked; an atomic with children waits on work
+    # its shape says does not exist -- the frame edge is what graduation
+    # closes on. Sampled live PDF-FRESH-CHECK carries kind atomic,
+    # children []. Production exempt like C14/C16-C28.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        _kind = str(fm.get("kind") or "").strip().lower()
+        _children = fm.get("children")
+        _child_ok = isinstance(_children, list) and all(
+            isinstance(c, str) and c.strip() for c in _children)
+        if _kind not in ("atomic", "composite"):
+            f.append(("C29", f"kind {fm.get('kind')!r} is not atomic|composite",
+                      "stamp kind from the type, both copies"))
+        elif not _child_ok:
+            f.append(("C29", f"children {_children!r} is not a list of child type_ids",
+                      "stamp children as a list of child type_ids, both copies"))
+        elif _kind == "composite" and not _children:
+            f.append(("C29", "composite round has no children (frame can close before any child is checked)",
+                      "name the child type_ids, both copies"))
+        elif _kind == "atomic" and _children:
+            f.append(("C29", f"atomic round carries children {_children!r} (children are composite only)",
+                      "clear children or stamp kind composite, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1297,6 +1325,27 @@ def selftest():
     chk("C28 self reviewer flagged", _c28({"reviewer": "self"}))
     chk("C28 production missing reviewer clean",
         not _c28({"run_kind": "production"}))
+    # C29 plants: kind/children shape coherent (queueR417)
+    def _c29(mut):
+        return any(c == "C29" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker",
+                        **mut),
+                   {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C29 atomic no children clean", not _c29({"kind": "atomic", "children": []}))
+    chk("C29 composite with children clean", not _c29({"kind": "composite", "children": ["PDF-SEGMENT"]}))
+    chk("C29 missing kind flagged", _c29({"children": []}))
+    chk("C29 composite no children flagged", _c29({"kind": "composite", "children": []}))
+    chk("C29 atomic with children flagged", _c29({"kind": "atomic", "children": ["PDF-SEGMENT"]}))
+    chk("C29 invented kind flagged", _c29({"kind": "frame", "children": []}))
+    chk("C29 production missing kind clean",
+        not _c29({"run_kind": "production"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
