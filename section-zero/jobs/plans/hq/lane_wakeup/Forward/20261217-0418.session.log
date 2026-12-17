@@ -1,0 +1,14 @@
+session_id: fwd0418-518474b064214f249fda9d759f60aa14
+lane: Forward side: noema worker: Forward-0418 scheduled: 2026-12-17 04:18 EST
+sync.py exit 0: head 65355d74e622d361b5c8ef83a22088497108bf02, fetch_changed 47 <50, sync set present, resp debt 0 at head, 0413 pair unlanded
+fresh types exit 0: OPS-LANE-WAKEUP v15, OPS-LANE-RESPOND v15, OPS-LANE-TLDR v12, lanes.noema.yaml Forward builder max_claimed 1
+lane_wake.py --lane Forward --worker Forward-0418 --side noema --claim exit 0: CLAIMED PDF-ASSEMBLE-U13-noema-REG5 kill 2026-12-17T09:43:09+00:00, claim-commit queued CLAIM-Forward-0418
+build.py exit 0: unit-13.pdf 6 pages 17 panels, image sha256 P1-P17 verified, pdf_sha e7f8f6310e94752be27b3d4c59aa7379b152a129808f133ca44a368377719063
+pdf_checks panel-map --emit exit 0; pdftoppm pages 1-2 rendered and looked at; pdffonts PatrickHand-Regular emb yes sub yes
+deliverable checks first run 7/8: sha_record exit 3 duplicate key unit in record.txt
+DECIDE: record fixed to U8 shape (instance/pdf_sha/segment_ids/score_source/caption_font/panels/pages), rerun checks 8/8 exit 0
+font_pin_check --glyphs exit 0
+jobs.py seal exit 0: SUBMITTED own 3.3 min, ENG-seal queued
+SKIP: minting (lane never mints), side:ravi, resp writing (agent layer), voice note (agent layer)
+push_batch exit 422 stale head, then pace guard refused x3 (200/200 rolling hour)
+BLOCKED: Execute-0426 sealed same instance at head d4ffd5d10e2b8a06491c8c8fbe179e4af4b1e8e4 TLDR-0426 checks 8/8; Forward duplicate discarded, instance files not landed, WAKEUP+log+0413 pair only
