@@ -244,6 +244,12 @@ critique:
   verdict: flagged
   note: 'pass2 audit 17:55: C3 paired ravi copy pins different inputs / input_sha differs, so pair does not run same input; batch flaw across CAL2 panels, flag for delete+remint under same-input gate, do not approve'
   side: ravi
+- pass: 3
+  by: Production
+  at: '2026-12-17T23:20:44+00:00'
+  verdict: flagged
+  note: 'Production 1817 pass3: audit PENDING p2 C3 pair pins different inputs input_sha 95e8da24 vs 42a852f9; noema v11 current 7/7 pins match dep draft DONE v18, ravi copy HELD on PENDING ravi draft CAL2; same CAL2 pair-input design as open A-505, audit C3 has no calibration exception; do not claim until same-input or exception settled'
+  side: ravi
 minted_by: noema
 history:
 - 2026-12-17T21:37:50+00:00 PLANNED->PENDING minted

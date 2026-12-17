@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261217-1817-w1
+18:18:05 step 1 RUN git fetch repo muse/sz-jobs; read prev 1813 pair; asks seen/open/lens
+18:18:07 step 1 EXIT 0 fetched, prev pair read, asks/lens printed
+18:18:27 step 2 RUN asks open to scratch; lane_wake --lane Context --worker Context-1817 --side ravi --claim
+18:18:32 step 2 EXIT 0 lane_wake output in scratch ctx1817-lanewake.txt
+18:18:40 step 3 RUN read instance/submit/pages/type PDF-SEG-IMAGE v12
+18:18:40 step 3 EXIT 0 instance read
+18:18:58 step 4 RUN jobs.py run-checks PDF-SEG-IMAGE-U10S4-ravi-REG5; draft balloons; remote ls-tree
+18:19:08 step 4 EXIT 0 checks rerun recorded above
+18:19:26 step 5 RUN remote tail review fields; owed reviews scan; lens truth check
+18:19:26 step 5 EXIT 0 remote DONE race confirmed
+18:20:25 step 6 RUN write TLDR 1817 + append open asks
+18:20:48 step 6 EXIT 0 TLDR written
+18:20:48 DECIDE review evidence pass, no stamp by worker; responder verifies remote DONE instead of double-stamping
+18:20:54 step 7 RUN jobcommit TLDR-1817 TLDR+session log
+18:20:55 step 7 EXIT 0 jobcommit queued TLDR-1817
