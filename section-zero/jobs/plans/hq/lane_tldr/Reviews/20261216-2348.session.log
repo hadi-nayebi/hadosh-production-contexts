@@ -1,0 +1,8 @@
+session_id: reviews-2348-1797482901
+sync muse/sz-jobs head afcbc68aee56b7c0e56e299cc5d26505bf172452 fetch 113 gate exit 0 DECIDE catch-up base reviews-2208
+read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v14 OPS-LANE-RESPOND v14 lanes.noema.yaml Reviews=reviewer
+history 20261216-2318 + resp read DECIDE proceed resp-debt escalation-only
+lane_wake --lane Reviews --worker Reviews-2348 --side noema --claim exit 0 REVIEW ASSET-ADOPT-U10T-ravi-R11 killed PDF-SEG-CONTEXT-U4S1-noema-CAL BLOCKED mint_queue FETCH_HEAD gate refused SKIP own-side PDF-FRESH-CHECK-U14-noema-R5 SKIP diff_scope before/after unset
+targeted fetch 3 sample blobs exit 0
+deliverable checks verbatim registry_entry exit 1 asset absent hq_note exit 0
+sample 2/5 true DECIDE recommend verdict no
