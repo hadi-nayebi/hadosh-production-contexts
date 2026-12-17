@@ -1,0 +1,12 @@
+session_id: reviews-1058-de069c04
+RUN sync.py head de069c045c687ff60751d562b60aaed696b813eb fetched 49/179 exit 0
+RUN read fresh OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema Reviews=reviewer exit 0
+RUN read previous landed WAKEUP 20261217-1028 resp missing; 1038/1048 WAKEUPs not landed at head exit 0
+RUN lane_wake --lane Reviews --worker Reviews-1058 --side noema --claim exit 5 critique pass 5 PDF-FRESH-CHECK-U11-ravi-R8 resp-debt debt=2 oldest 20261216-2248 blocked own U11-noema-R8+U8-noema-R9 unlocked OPS-LANE-RESPOND-ravi-R6
+RUN mint_critique audit exit 0 C1 pdf missing locally; targeted fetch pdf blob c2c4a7df exit 0; six pins sha256 match; audit p5 clean exit 0
+RUN blind check verbatim exit 1 chain_makers omits Execute-0346 + empty claimed_by/maker_run producer
+DECIDE verdict flagged unchanged since pass4; clean would flip PENDING into blind refusal
+RUN jobs.py critique pass5 flagged exit 0 queued ENG-critique-16102157
+SKIP minting, SKIP side:ravi build, SKIP stamp/own-production review
+DECIDE direct-commit WAKEUP+log via gh_batch force=False (1038 queued TLDR never landed) and read back byte-identical
+RUN wakeup shape check OPS-LANE-WAKEUP v15 deliverable1 exit 0
