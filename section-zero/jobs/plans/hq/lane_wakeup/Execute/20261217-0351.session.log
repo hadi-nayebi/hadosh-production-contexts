@@ -1,0 +1,11 @@
+session_id: execute-0351-99c2e08303654fab
+RUN sync muse/sz-jobs head 314c842b8ea6c08372d9e270bfab105fd18a2f68 changed-files fetch 34 exit 0; sync-set five present
+RUN read OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema.yaml Execute=builder exit 0; previous 0346 WAKEUP present, no -resp yet (0340 resp landed)
+RUN lane_wake --lane Execute --worker Execute-0351 --side noema --claim exit 0 CLAIMED PDF-LEGIBILITY-U12-noema-R11 kill_at 2026-12-17T09:13:23+00:00; claim refused U11 Forward-0351 then next candidate
+RUN read instructions file Execute-0351-PDF-LEGIBILITY-U12-noema-R11.md full exit 0; history U8-ravi-R10 U13-ravi-R12 TestB-0139 _later/PDF-LEGIBILITY
+RUN verify pdf sha256 7943703b matches record pin; pdffonts Helvetica+Helvetica-Bold; text operators caption 10pt Helvetica, panel labels 11pt Helvetica-Bold exit 0
+RUN render 5 pages pdftoppm scale-to-x 400 exit 0; viewed render-2 typed captions under P1-P4, no balloons
+RUN checklist 16 panels fail V5 fix PDF-ASSEMBLE caption_px 4.75 (10pt*400/842, normalised 12.8 vs min 9) + submit note fail_count 16 verdict fail exit 0
+RUN deliverable checks verbatim 6/6 exit 0
+RUN jobs.py seal --no-commit exit 0 SUBMITTED own 1.5
+SKIP PDF-ASSEMBLE REG5 candidates standards file plans/context/STANDARDS.json absent locally (picker skip, not worker pick)
