@@ -1,0 +1,8 @@
+session_id: reviews-2318-789a2b5e
+RUN sync diff-first fetch 7+2 exit 0 head 12908ff77e2eaff381699cff3b0631627fbc3609 sync set verified
+RUN lane_wake Reviews-2318 --side noema --claim exit 4 CLAIM REFUSED ASSET-ADOPT-U9T-noema-R9 ledger Reviews-2308
+DECIDE resp-debt 2248 escalation-only per OPS-LANE-TLDR v12
+BLOCKED picker no REVIEW fallback despite ravi SUBMITTED/IN_REVIEW backlog
+RUN sample ASSET-ADOPT-U13T-ravi-R10 checks registry_entry/hq_note exit 0/0, sha/pages/bytes recomputed 5/5
+DECIDE no mint, no side:ravi claim, no own-production review, worker never stamps
+RUN WAKEUP deliverable check + jobcommit queue TLDR-2318
