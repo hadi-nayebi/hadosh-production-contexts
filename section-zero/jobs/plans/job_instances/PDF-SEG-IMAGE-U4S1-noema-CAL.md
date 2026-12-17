@@ -186,6 +186,13 @@ history:
 - 2026-12-17T21:09:53+00:00 ESCALATED->HELD PDF-SEG-DRAFT-U4S1-noema-CAL,PDF-PANEL-IMAGE-U4S1P1-noema-CAL,PDF-PANEL-IMAGE-U4S1P2-noema-CAL,PDF-PANEL-IMAGE-U4S1P3-noema-CAL,PDF-PANEL-IMAGE-U4S1P4-noema-CAL,plans/job_instances/PDF-SEG-DRAFT-U4S1-noema-CAL/draft.json,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL/P3.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL/P4.png,plans/job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL/P1.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL/P2.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL/P3.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL/P4.provenance.txt
 held_count: 2
 chain_strikes: 0
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T23:42:57+00:00'
+  verdict: flagged
+  note: 'audit HELD p0 C46: 9/13 sources unpinned (draft.json, P1-P4.png, P1-P4.provenance.txt no sha); deps PANEL-IMAGE U4S1P1-P4-noema-CAL all PENDING stale v9 superseded by CAL2 (A-492 class), panel files absent; ravi pair DONE v11 on different per-side inputs; standards pin 903f9070 vs actual 51d0bd76; type v12 current, calibration objective distinct vs approved U4 p2 but cannot run until CAL2 panel chain DONE and sources pinned'
+  side: ravi
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

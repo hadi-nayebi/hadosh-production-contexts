@@ -1,0 +1,66 @@
+[
+ {
+  "job_id": "TLDR-1837c",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R23.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "cross-review PDF-FRESH-CHECK-U8-noema-R23 DONE yes sample 1/5 wrong checks green",
+  "enqueued_at": 1797550950.870893
+ },
+ {
+  "job_id": "CLAIM-TestB-1840",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U13-ravi-R25.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-FRESH-CHECK-U13-ravi-R25 by TestB-1840 before work",
+  "enqueued_at": 1797550965.792101
+ },
+ {
+  "job_id": "ENG-critique-18425764",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEG-IMAGE-U4S1-noema-CAL.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEG-IMAGE-U4S1-noema-CAL",
+  "enqueued_at": 1797550978.0354965
+ },
+ {
+  "job_id": "SWEEP-1843",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2035.md",
+   "hq/team_ravi/testb-20261217-1840__testb__1840.md"
+  ],
+  "deletes": [],
+  "lines_added": 15,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
