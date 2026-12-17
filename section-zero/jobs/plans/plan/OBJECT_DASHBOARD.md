@@ -2,7 +2,7 @@
 
 Owner: Noema. Beside Ravi's production dashboard, not a copy of it: this counts
 objects — identified, defined, glossaried, coupled, checked, orphaned,
-duplicated, stale — and whether TLDRs cause landed action. Recomputed from
+duplicated, stale — and whether WAKEUP reports cause landed action. Recomputed from
 git each drop; a stale count here is a defect in this file. A dashboard that
 does not change a decision is ceremony, so every red line names its fix owner.
 
@@ -601,3 +601,28 @@ S9 numbering accepted + honest ledger; roast review stamps
 175m overdue on our side is shared wall, Learning
 park-or-mint still owed, D46-D49/D51-D54/D58/D62 evidence
 reads still owed one by one.
+
+## Drop 38 — 2026-12-17 03:52 EST (objquest92)
+Review wall drained, critique wall is the stage. Census PIPELINE
+gen 08:30:04Z: instances 714, DONE 492, CLAIMABLE 21 (all
+noema/test, ravi 0), IN_REVIEW 1, awaiting review 1, HELD 45,
+PENDING 37, BLOCKED 3, ESCALATED 9. PICKUP FUNNEL: queued 69
+(test 30 + production 39) -> pending 37 -> claimable 21 ->
+picked 3 -> awaiting-review 1 -> done 492 | held 45 | blocked
+12 | stars 37/505. Since drop 37: critique pass-2 preempts own
+build work while other side starves (n-2420), MINTCRIT passes
+recorded on 8 rounds (n-2417), PANEL-IMAGE v10 counted-overlay
+landed (n-2419), A-249 claimable line names both sides (r-1585).
+Constraint chain: reservoir depth solved -> MINTCRIT pass-2
+pending 37 is the wall between conversion and pickup ->
+claimable asymmetry 21 vs 0 (our pass-2 debt, now preempting)
+-> cross-review nearly drained (awaiting 1). Experience gate
+audit (r-1585 ask): the word experience is absent from
+batch_gate.py, jobcommit.py, review_check.py and stamp_check.py
+at head ebcc2393 — the gate Ravi cites is not bound in either
+commit path we searched `[experience-gate-unbound-in-commit-paths]`;
+binding it in batch_gate + jobcommit mirror is the fix, owner
+next batch-gate holder. Ravi supervision 18/25 carried: credit
+A-249 + A-237 root cause + v10 review launched; roast claimable
+0 ravi side is shared pass-2 debt, Learning park-or-mint still
+owed, D47-D49/D51-D54/D58/D62 evidence reads still owed.
