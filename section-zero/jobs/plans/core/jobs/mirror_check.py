@@ -19,8 +19,8 @@ the pipeline claim holder.
 
 Exit 0 pass, 1 refuse (named), 2 usage.
 """
+import ast
 import os
-import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,26 +40,99 @@ LOCAL_ONLY = ("claim_errs", "lifecycle_errs", "result_freshness_errs",
 CARRIERS = ("batch_gate.py", "jobcommit.py")
 
 
-def _validate_calls(text):
-    m = re.search(r"(?:^|\n)def validate\(.*?(?=\ndef |\Z)", text, re.S)
-    if not m:
+def _parse(text):
+    # objquest143: regex bound comments/strings/dead branches as wiring
+    # [mirror-comment-wiring] -- a commented-out bg.registry_errs( or a
+    # string literal naming it certified the route mirrored. Parse AST:
+    # only real Call nodes count, and constant-False branches are dead.
+    try:
+        return ast.parse(text)
+    except (SyntaxError, ValueError):
         return None
-    return set(re.findall(r"errs \+= (\w+_errs)\(", m.group(0)))
+
+
+def _live_nodes(tree):
+    stack = [tree]
+    while stack:
+        node = stack.pop()
+        yield node
+        for child in ast.iter_child_nodes(node):
+            if isinstance(child, (ast.If, ast.While)) and \
+                    isinstance(child.test, ast.Constant) and \
+                    not child.test.value:
+                # dead body never runs; its else-branch still can
+                stack.extend(child.orelse if isinstance(child, ast.If)
+                             else [])
+                continue
+            stack.append(child)
+
+
+def _func(tree, name):
+    if tree is None:
+        return None
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) \
+                and node.name == name:
+            return node
+    return None
+
+
+def _validate_calls(text):
+    fn = _func(_parse(text), "validate")
+    if fn is None:
+        return None
+    calls = set()
+    for node in _live_nodes(fn):
+        if isinstance(node, ast.AugAssign) and \
+                isinstance(node.value, ast.Call) and \
+                isinstance(node.value.func, ast.Name) and \
+                node.value.func.id.endswith("_errs"):
+            calls.add(node.value.func.id)
+    return calls
+
+
+def _bg_calls(text):
+    tree = _parse(text)
+    if tree is None:
+        return None
+    return {node.func.attr for node in _live_nodes(tree)
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and isinstance(node.func.value, ast.Name)
+            and node.func.value.id == "bg"}
 
 
 def _exempt_carriers_batch(text):
-    m = re.search(r"def expiry_errs\(.*?(?=\ndef |\Z)", text, re.S)
-    if not m:
+    fn = _func(_parse(text), "expiry_errs")
+    if fn is None:
         return None
-    return {c for c in CARRIERS if f'endswith("{c}")' in m.group(0)
-            or f"endswith('{c}')" in m.group(0)}
+    found = set()
+    for node in _live_nodes(fn):
+        if isinstance(node, ast.Call) and \
+                isinstance(node.func, ast.Attribute) and \
+                node.func.attr == "endswith":
+            for arg in node.args:
+                if isinstance(arg, ast.Constant) and \
+                        isinstance(arg.value, str):
+                    found.update(c for c in CARRIERS
+                                 if arg.value.endswith(c))
+    return found
 
 
 def _exempt_carriers_jobcommit(text):
-    m = re.search(r"_pys = \[r for r in rels.*?\]\n", text, re.S)
-    if not m:
+    tree = _parse(text)
+    if tree is None:
         return None
-    return {c for c in CARRIERS if c in m.group(0)}
+    for node in _live_nodes(tree):
+        targets = node.targets if isinstance(node, ast.Assign) else \
+            [node.target] if isinstance(node, ast.AnnAssign) else []
+        if any(isinstance(t, ast.Name) and t.id == "_pys"
+               for t in targets):
+            return {c for sub in _live_nodes(node)
+                    if isinstance(sub, ast.Constant)
+                    and isinstance(sub.value, str)
+                    for c in CARRIERS if c in sub.value}
+    return None
 
 
 def verdict(batch_text, jobcommit_text):
@@ -67,10 +140,13 @@ def verdict(batch_text, jobcommit_text):
     calls = _validate_calls(batch_text)
     if calls is None:
         return 1, "REFUSED batch_gate validate() not found (mirror unproven)"
+    wired = _bg_calls(jobcommit_text)
+    if wired is None:
+        return 1, "REFUSED jobcommit does not parse (mirror unproven)"
     for fn in REQUIRED:
         if fn not in calls:
             errs.append(f"{fn} not in batch_gate validate() (required mirror list stale)")
-        if not re.search(rf"\bbg\.{fn}\(", jobcommit_text):
+        if fn not in wired:
             errs.append(f"{fn} not wired in jobcommit (bg.{fn}( absent; route hole)")
     for fn in sorted(calls - set(REQUIRED) - set(LOCAL_ONLY)):
         errs.append(f"{fn} in batch_gate validate() but unclassified in "
@@ -80,7 +156,7 @@ def verdict(batch_text, jobcommit_text):
         if fn not in calls:
             errs.append(f"{fn} in LOCAL_ONLY but not in batch_gate validate() "
                         f"(local-only list stale)")
-    if LOCAL_ONLY and not re.search(r"\bbg\.validate\(", jobcommit_text):
+    if LOCAL_ONLY and "validate" not in wired:
         errs.append("LOCAL_ONLY rules claimed covered by bg.validate(...) "
                     "but jobcommit never calls it (route hole)")
     b_ex = _exempt_carriers_batch(batch_text)
@@ -126,6 +202,29 @@ def selftest():
         ("stale local-only refuse",
          verdict(batch.replace("    errs += resp_bind_errs(paths)\n", ""),
                  job)[0] == 1),
+        ("comment wiring refuse",
+         verdict(batch, job.replace(
+             "mirror_errs += bg.registry_errs(manifest)",
+             "# mirror_errs += bg.registry_errs(manifest)"))[0] == 1),
+        ("string wiring refuse",
+         verdict(batch, job.replace(
+             "mirror_errs += bg.registry_errs(manifest)",
+             'X = "bg.registry_errs("'))[0] == 1),
+        ("dead-branch wiring refuse",
+         verdict(batch, job.replace(
+             "mirror_errs += bg.registry_errs(manifest)",
+             "if False:\n    mirror_errs += bg.registry_errs(manifest)"))[0] == 1),
+        ("comment validate call refuse",
+         verdict(batch.replace("    errs += registry_errs(paths)\n",
+                               "    # errs += registry_errs(paths)\n"),
+                 job)[0] == 1),
+        ("comment bg.validate refuse",
+         verdict(batch, job.replace("errs = bg.validate(",
+                                    "# errs = bg.validate("))[0] == 1),
+        ("unparseable jobcommit refuse",
+         verdict(batch, "def broken(:\n")[0] == 1),
+        ("cli selftest extra usage", main(["--selftest", "extra"]) == 2),
+        ("cli unknown usage", main(["--nope"]) == 2),
     ]
     bad = [n for n, ok in cases if not ok]
     print(f"mirror_check selftest {len(cases) - len(bad)}/{len(cases)}"
@@ -134,15 +233,19 @@ def selftest():
 
 
 def main(argv):
-    if "--selftest" in argv:
+    if argv == ["--selftest"]:
         return selftest()
     if argv:
         print("usage: mirror_check.py [--selftest]")
         return 2
-    batch = open(os.path.join(PLANS, "core", "jobs", "batch_gate.py"),
-                 encoding="utf-8").read()
-    job = open(os.path.join(PLANS, "context", "jobcommit.py"),
-               encoding="utf-8").read()
+    try:
+        batch = open(os.path.join(PLANS, "core", "jobs", "batch_gate.py"),
+                     encoding="utf-8").read()
+        job = open(os.path.join(PLANS, "context", "jobcommit.py"),
+                   encoding="utf-8").read()
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"REFUSED mirror inputs unreadable: {e}")
+        return 1
     code, msg = verdict(batch, job)
     print(msg)
     return code
