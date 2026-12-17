@@ -1,0 +1,90 @@
+sha256: 6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4
+## Standards
+- T1 PASS p2: captions follow locked transcript wording exactly, river blank opens unit
+- T2 PASS p2: narration captions add meaning while pictures carry river sphere motion
+- T3 PASS p5: five thousand years writing, twelve thousand dimensions exact locked line
+- T4 N/A: transformers are never mentioned in this unit PDF, mention count cannot apply
+- V1 FAIL p2: opening token space carries no thirteen-arrow local rig or direction labels
+- V2 FAIL p2: flat generated plates and two-dimensional arrow trails, no real three-dimensional geometry shown
+- V3 N/A: pulse timing belongs to animated film beats, this static PDF has no pulses
+- V4 FAIL p2: one-dimensional word pieces are glowing icons, not cream die-cut floating stickers
+- V5 FAIL p2: photoreal space plates with typed captions below, not comic collage balloons
+- V6 PASS p2: dark computer-space void background belongs consistently to river sphere scenes
+- V7 PASS p2: two-by-two grid holds four panels maximum on every panel page
+- V8 N/A: film-entry image size cannot be judged from this assembled unit PDF alone
+- V9 N/A: generated-image provenance records are not carried inside this unit PDF itself
+- V10 PASS p2: every panel plate carries real varied content, none blank or flat
+- V11 N/A: evenly spaced video frame sampling does not apply to a static PDF
+- V12 N/A: no Blender render or approved still comparison exists in this PDF
+- V13 N/A: no edited video clip segment appears anywhere in this unit PDF
+- V14 N/A: Cycles sample counts belong to Blender renders, absent from this PDF
+- V15 N/A: pulse spacing is film timing, this PDF contains no animated pulses
+- V16 N/A: pulse duration is film timing, this PDF contains no animated pulses
+- V17 N/A: rendered frame proof scoring is outside this assembled unit PDF
+- V18 N/A: animated state change cannot be measured in a static unit PDF
+- V19 N/A: no vector image elements appear in this raster panel PDF
+- V20 N/A: vector stroke width cannot apply without any vector image elements
+- V21 N/A: on-screen video label font does not govern typed PDF caption lettering
+- V22 N/A: video-frame label cap height explicitly excludes PDF page lettering here
+- V23 N/A: video label contrast rule does not govern black PDF caption text
+- V24 N/A: label animation states belong to film, absent from static PDF pages
+- V25 FAIL p3: no local-space rig shows thirteen arrows radiating from one centre
+- V26 FAIL p3: first sphere appearance shows zero of thirteen required direction labels
+- V27 FAIL p5: later sphere arrows show no five-to-eight rig labels anywhere
+- V28 N/A: effect preset blend modes belong to film compositing, not PDF
+- V29 N/A: effect feather range belongs to film compositing, not this PDF
+- V30 N/A: found video clip width cannot apply, no found clips here
+- V31 N/A: found video clip height cannot apply, no found clips here
+- V32 N/A: film frame width is not a property of this PDF
+- V33 N/A: film frame height is not a property of this PDF
+- V34 N/A: planned found clip length cannot apply without found video clips
+- V35 N/A: planned found clip maximum cannot apply without found video clips
+- V36 N/A: camera anchor offsets belong to film timing, absent from PDF
+- V37 N/A: Blender colour management cannot apply, no Blender render in PDF
+- V38 N/A: composition reference edge comparison is not carried inside this PDF
+- V39 PASS p2: panel labels sit outside plates with no cut-out halo fringe
+- V40 PASS p2: each panel reads one generated image, no visible collage seam
+- V41 PASS p2: dark computer-space style matches approved unit style category throughout
+- V42 PASS p2: no inset quadrant collage corners appear in any panel plate
+- V43 PASS p2: caption cap height normalised above nine pixel floor at page width
+- V44 PASS p1: sole embedded subset font is PatrickHand-Regular, no default sans anywhere
+- S1 N/A: JSON compiler decision storage cannot be judged from PDF pages
+- S2 N/A: audio stored time and visual anchors belong to film JSON
+- S3 N/A: video.json unit scene beat structure is outside this PDF
+- S4 N/A: no found media appears, so licence allowlist cannot apply here
+- S5 N/A: no found media appears, so provenance keys cannot apply here
+- S6 N/A: published pack licence line is not a unit PDF page
+- S7 N/A: found video clip repository size cannot apply to this PDF
+- S8 N/A: live branch asset byte budget is outside this unit PDF
+- S9 PASS p1: creator metadata names allowlisted build_unit_pdf entry script exactly
+- S10 PASS p1: standard verdicts weighed one each in this fresh score
+- S11 N/A: minimal report line cap does not govern unit PDF pages
+- S12 N/A: standard report line cap does not govern unit PDF pages
+- S13 N/A: full report line cap does not govern unit PDF pages
+- S14 N/A: chart image column width cannot apply, no charts here
+- S15 N/A: chart phone width cannot apply without any chart images
+- S16 N/A: raise score rise belongs to a later raise job
+- S17 N/A: raise change line cap belongs to a later raise job
+- S18 N/A: raise floor routing is not judged inside this PDF
+- S19 N/A: changed pixel fraction belongs to a later raise comparison
+- S20 N/A: live promotion proof cannot apply to this unit PDF
+## Panels
+- P1 p2 PASS: river floods past glowing word tiles toward empty blank frame
+- P2 p2 PASS: dark river tiles end in one glowing blank awaiting word
+- P3 p2 PASS: borrowed pages fire one long arrow through blank toward guess
+- P4 p2 PASS: glowing river trail arcs upward reaching huge concept sphere surface
+- P5 p3 PASS: single arrow point lands bright on dark sphere surface
+- P6 p3 PASS: closer sphere view shows bright point linked to nearby cluster
+- P7 p3 PASS: shrinking rings hold three cream word tiles near bright point
+- P8 p3 PASS: nearest glowing tile circled, two dimmer words sit beside
+- P9 p4 PASS: bank pages stream along thread toward town tile on sphere
+- P10 p4 PASS: text pages lean through bank tile toward glowing town tile
+- P11 p4 PASS: sentence chain loops back, new guess arrow reaches sphere
+- P12 p4 PASS: word tiles stream in glowing line toward bright writing point
+- P13 p5 PASS: training knobs below sphere, guess arc nudged toward answer
+- P14 p5 PASS: pages and knobs feed sphere, guesses cluster closer together
+- P15 p5 PASS: endless page field stretches horizon, one guess glows centre
+- P16 p5 PASS: vast dimension sphere packed with writing tiles and lights
+- P17 p6 PASS: books stream coloured trails into sphere, knobs set below
+## Panels without a visual
+none

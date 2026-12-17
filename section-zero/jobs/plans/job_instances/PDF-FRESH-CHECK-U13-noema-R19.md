@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U13-noema-R19
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-FRESH-CHECK star-farm round R19, noema side, real owed work: independently score the current V44 unit-13 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG5/unit-13.pdf (sha256
   6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4) against transcript and standards; no fresh_status exists for this sha; unit differs from the previous round. chain_makers = every maker_run/claimed_by
@@ -111,13 +111,13 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: noema-pipeline-exec-next3
+claimed_at: '2026-12-17T22:34:11+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T22:34:11+00:00'
+own_minutes: 8
 attempts: 1
 side: noema
 run_kind: test
@@ -171,6 +171,10 @@ history:
 - 2026-12-17T21:46:50+00:00 CLAIMABLE->CLAIMED by Reviews-1638
 - 2026-12-17T22:18:02+00:00 CLAIMED->KILLED passed kill_at 2026-12-17T22:06:50+00:00 (20 min)
 - 2026-12-17T22:20:13+00:00 KILLED->CLAIMABLE reactivated broken pair (kill-scan fb7b8542 stale claim past kill_at, ravi copy DONE identical input, attempts 0->1, claim fields cleared, change: lanes claim oldest ready fresh claim, never merge partial)
+- 2026-12-17T22:34:11+00:00 CLAIMABLE->CLAIMED by noema-pipeline-exec-next3 (next oldest CLAIMABLE Noema star-pair copy, ravi copy DONE, checker not in chain_makers)
+- 2026-12-17T22:34:11+00:00 CLAIMED->SUBMITTED output fresh_status_6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4.json (done 0.816, panels 17/17 pass, standards 14 pass 7 fail V1/V2/V4/V5/V25/V26/V27 rest N/A honest, report/status/note checks exit 0)
+kill_at: '2026-12-17T22:54:11+00:00'
+seal_output: fresh_status_6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4.json
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
