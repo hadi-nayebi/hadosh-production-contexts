@@ -216,7 +216,7 @@ history:
 - 2026-12-17T09:51:32+00:00 CLAIMED->RUNNING
 - 2026-12-17T09:51:32+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-PANEL-IMAGE-U7S4P9-ravi-REG3/P9-plate.png attempt1 checks 5/5 seam 0.206 inset 0.339 plate_sha a7f9876bdd127e152cd6be168385163fc8767ee76cfd5960535469a612716ed5
 - 2026-12-17T09:53:14+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
-- 2026-12-17T10:41:40+00:00 IN_REVIEW->DONE
+- 2026-12-17T10:38:55+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T10:09:36+00:00'
 skill_path: plans/job_types/_skills/PDF-PANEL-IMAGE.skill.md
 skill_sha: 47434c0c59c689508494bd523cf3cb65ea9ca699fda64c1c6dd537f29755b777
@@ -231,14 +231,14 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-17T09:53:14+00:00'
-reviewed_at: '2026-12-17T10:41:40+00:00'
-review_wait_minutes: 50.1
+reviewed_at: '2026-12-17T10:38:55+00:00'
+review_wait_minutes: 47.4
 review:
-  by: noema-queueR396
+  by: noema-watchdog0528
   verdict: 'yes'
-  evidence: 'checks 5/5 rerun verbatim exit 0 seam 0.206 inset 0.339; plate viewed beside P9 brief D41: boat+ageing house centre, exactly three bright arrows blue size ghost hull orange age house wall red
-    speed wake, thin existing arrows, no text/marks, one scene; 5 provenance claims sampled true'
-  at: '2026-12-17T10:41:40+00:00'
+  evidence: 'cross-review: deliverable checks rerun verbatim 5/5 exit 0 (1920x1080 seam 0.206 inset 0.339, composition, overlay, provenance plate_sha a7f9876bdd12, hq_note); viewed P9: boat+house centre,
+    3 large arrows size/age/speed, no readable text; sampled 5/5 true'
+  at: '2026-12-17T10:38:55+00:00'
 ---
 
 # PDF-PANEL-IMAGE — One generated panel image, composition kept
