@@ -172,6 +172,12 @@ critique:
     sha fresh 0.679<80 unstamped, ready_when cannot pass as pinned, readiness cannot flip CLAIMABLE on deps alone), same input both sides input_sha 50a4ab02, accept_output false, standards pin current 51d0bd76;
     pass 2 owed Noema lanes'
   side: ravi
+- pass: 2
+  by: noema-queueR397
+  at: '2026-12-17T10:45:34+00:00'
+  verdict: flagged
+  note: 'pass2 Noema flagged C13/A-294: pins 4/4 match fresh tree 060c7cce, embedded v11=type_version 11=current type v11, pair same input_sha 50a4ab02, accept_output false, HELD on PDF-STAMP80-U6-ravi-R4; but pair shares 6 target_files (unit-06/STAMPS.md, pdf_score_430976d4.md, segments.json, shared/CHANGELOG.md, shared/approved_units/MANIFEST.md, shared/approved_units/unit-06.pdf) and may_create segments.json, so second run overwrites first evidence; owner side-name shared outputs both copies (or canonical-owner rule agreed both leads) then pass 3; not clean'
+  side: noema
 held_count: 2
 history:
 - 2026-12-17T09:30:31+00:00 PLANNED->HELD minted

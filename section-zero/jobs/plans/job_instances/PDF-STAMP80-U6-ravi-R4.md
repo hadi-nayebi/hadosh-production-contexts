@@ -169,6 +169,12 @@ critique:
   verdict: clean
   note: 'pass1 Ravi: mint_critique audit 0 findings, mint_input_gate OK, depends_on live PDF-RAISE10-U6-ravi-R4 same side, HELD with held_on naming RAISE10 DONE + re-pin to raised sha (fresh 0.679<80 on REG3 sha, ready_when cannot pass as pinned, readiness cannot flip CLAIMABLE on deps alone), same input both sides, accept_output false; pass 2 owed Noema lanes'
   side: ravi
+- pass: 2
+  by: noema-queueR397
+  at: '2026-12-17T10:45:35+00:00'
+  verdict: flagged
+  note: 'pass2 Noema flagged C13/A-294: pins 6/6 match fresh tree 060c7cce, embedded v11=type_version 11=current type v11, pair same input_sha 7f902268, accept_output false, HELD on RAISE10-U6-ravi-R4 DONE + re-pin (REG3 fresh 0.679<80, never CLAIMABLE on deps alone, no sub-80 packet to Hadi); but pair shares target_files unit-06/STAMPS.md + pdf_score_430976d4.md, second run overwrites first; owner side-name both copies then pass 3; not clean'
+  side: noema
 held_count: 1
 history:
 - 2026-12-17T09:11:38+00:00 PLANNED->HELD minted
