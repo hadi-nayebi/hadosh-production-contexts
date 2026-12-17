@@ -1339,6 +1339,28 @@ def audit(iid, fm, cache, tv):
                 not re.fullmatch(r"[0-9a-f]{40,64}", _ss.strip()):
             f.append(("C51", f"skill_path {_sp!r} / skill_sha {_ss!r} is not a whole skill pin pair (skill-injected proof)",
                       "pin skill_path + skill_sha together at mint, both copies"))
+    # C52 authorship names who wrote and who reviewed the type
+    # (queueR430): instances carry written_by/reviewed_by from the
+    # type file -- but audit never read either, so an open test
+    # round with a numeric written_by, a list reviewed_by, an
+    # empty written_by, or reviewed_by naming the writer audited
+    # with findings identical to the honest shape on pristine code
+    # (selftest 335/335), all shapes planted [c52-authorship-blind].
+    # A self-reviewed type wears cross-review it never had, the
+    # owner-first review rule bypassed by a stamp. Absent pair is
+    # the legacy shape (sampled PDF-FRESH-CHECK-U11-noema-R8
+    # carries written_by Ravi, reviewed_by empty) -- present must
+    # be readable and not self-review. Production exempt like
+    # C14/C16-C51.
+    if fm.get("run_kind") == "test" and lc in OPEN and \
+            ("written_by" in fm or "reviewed_by" in fm):
+        _wb, _rb = fm.get("written_by"), fm.get("reviewed_by")
+        _wok = isinstance(_wb, str) and bool(_wb.strip())
+        _rok = _rb is None or (isinstance(_rb, str) and
+                               _rb.strip().lower() != str(_wb).strip().lower())
+        if not _wok or not _rok:
+            f.append(("C52", f"written_by {_wb!r} / reviewed_by {_rb!r} is not readable non-self authorship (cross-review)",
+                      "stamp written_by author and a different reviewed_by, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -2640,6 +2662,49 @@ def selftest():
     chk("C51 empty path flagged", _c51({"skill_path": "  "}))
     chk("C51 production garbage pin clean",
         not _c51({"run_kind": "production", "skill_sha": "xyz"}))
+    # C52 plants: authorship readable, no self-review (queueR430)
+    def _c52(mut):
+        _fm = dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, git_schema={},
+                        scope={"video": "section-zero", "unit": "unit-06",
+                               "segment": "", "scene": "", "beat": ""},
+                        attempts=0, held_minutes=0, target_paths=[],
+                        may_create_paths=[], parent_instance="", redo_of="",
+                        deadline="", depends_on_instances=[],
+                        claimed_by="", maker_run="", claimed_at="",
+                        held_since="", done_at="", own_minutes="",
+                        held_on="", minted_by="noema", critique=[],
+                        role="reviewer", lead_inbox="inbox_noema",
+                        written_by="Ravi", reviewed_by="",
+                        **dict(_pick), **dict(_io), **dict(_shelf))
+        for _k, _v in mut.items():
+            if _v is None:
+                _fm.pop(_k, None)
+            else:
+                _fm[_k] = _v
+        return any(c == "C52" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   _fm, {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C52 honest authorship clean", not _c52({}))
+    chk("C52 absent pair clean",
+        not _c52({"written_by": None, "reviewed_by": None}))
+    chk("C52 cross-reviewed clean", not _c52({"reviewed_by": "Noema"}))
+    chk("C52 numeric written_by flagged", _c52({"written_by": 7}))
+    chk("C52 empty written_by flagged", _c52({"written_by": "  "}))
+    chk("C52 list reviewed_by flagged", _c52({"reviewed_by": ["Noema"]}))
+    chk("C52 self-review flagged", _c52({"reviewed_by": "Ravi"}))
+    chk("C52 case self-review flagged",
+        _c52({"written_by": "ravi", "reviewed_by": "Ravi"}))
+    chk("C52 production self-review clean",
+        not _c52({"run_kind": "production", "reviewed_by": "Ravi"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
