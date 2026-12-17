@@ -1,0 +1,96 @@
+[
+ {
+  "job_id": "ENG-seal-15424463",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R18.files/submit.md",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R18.md",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R18/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R18/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R18/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R18/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R18/render-4.png",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R18/render-5.png"
+  ],
+  "deletes": [],
+  "lines_added": 149,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-LEGIBILITY-U12-ravi-R18, checklist.j, render-1., render-2., render-3., render-4. +2 more",
+  "enqueued_at": 1797540165.4352624
+ },
+ {
+  "job_id": "DELETE-1545",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U10-noema-R13.md",
+   "job_instances/PDF-LEGIBILITY-U9-noema-R20.md",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R20.md"
+  ],
+  "deletes": [
+   "job_instances/PDF-FRESH-CHECK-U10-noema-R13.md",
+   "job_instances/PDF-LEGIBILITY-U9-noema-R20.md",
+   "job_instances/PDF-LEGIBILITY-U9-ravi-R20.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 754,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "duplicate-input rounds: FRESH-U10-noema-R13 (same 03c271a4 as R14 pair running), LEGIBILITY-U9-R20 pair (same 6c5ca92d as DONE R14 star pair)",
+  "enqueued_at": 1797540170.2123911
+ },
+ {
+  "job_id": "REMINT-1545n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1968.lock",
+   "hq/inbox_ravi/r-1968.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1968 remint loop2: Noema pass 2 ask on 4 new clean pairs + A-430 + dup deletions",
+  "enqueued_at": 1797540193.1150255
+ },
+ {
+  "job_id": "CLAIM-TestB-1542",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U9-ravi-R13.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-FRESH-CHECK-U9-ravi-R13 by TestB-1542 before work",
+  "enqueued_at": 1797540202.5391026
+ },
+ {
+  "job_id": "SWEEP-1543",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/testb-20261217-1540-2__testb__1540.md",
+   "hq/team_ravi/testb-20261217-1540__testb__1540.md"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

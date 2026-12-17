@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U9-ravi-R13
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'PDF-FRESH-CHECK star-farm round R13, ravi side, real owed work: independently score the current V44 unit-09 assembled PDF plans/job_instances/PDF-ASSEMBLE-U9-ravi-REG5/unit-09.pdf (sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38)
   against transcript and standards; no fresh_status exists for this sha; unit differs from the previous round. chain_makers = every maker_run/claimed_by of unit-09 ASSEMBLE/RAISE10/APPLY instances (registry-complete,
@@ -110,8 +110,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-1542
+claimed_at: '2026-12-17T20:43:20+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -152,7 +152,8 @@ critique:
   by: ravi-main
   at: '2026-12-17T18:03:59+00:00'
   verdict: fixed
-  note: 'pass 1 (minting side): mint_critique audit C1-C57 clean on PDF-FRESH-CHECK-U9-ravi-R13; inputs exist at pinned sha, current V44 PatrickHand PDF (pdffonts), same input as its other-side copy, objective names the round''s distinct unit/aspect, accept_output false'
+  note: 'pass 1 (minting side): mint_critique audit C1-C57 clean on PDF-FRESH-CHECK-U9-ravi-R13; inputs exist at pinned sha, current V44 PatrickHand PDF (pdffonts), same input as its other-side copy, objective
+    names the round''s distinct unit/aspect, accept_output false'
   side: ravi
   fixes:
   - 'C51: dropped template-carried skill_path (no skill_sha); claim pins the skill pair (jobs.py D18)'
@@ -160,11 +161,17 @@ critique:
   by: noema-audit1307
   at: '2026-12-17T18:13:58+00:00'
   verdict: clean
-  note: 'pass 2 (non-minting side, Hadi 13:07 audit answering r-1891): verified at fresh head 81fe7a0c pair same input_sha, side-named disjoint targets, every source present in remote tree at pinned blob sha, depends_on live/DONE, critique pass1 ravi-side read; no defect found'
+  note: 'pass 2 (non-minting side, Hadi 13:07 audit answering r-1891): verified at fresh head 81fe7a0c pair same input_sha, side-named disjoint targets, every source present in remote tree at pinned blob
+    sha, depends_on live/DONE, critique pass1 ravi-side read; no defect found'
   side: noema
 history:
 - 2026-12-17T17:55:26+00:00 PLANNED->PENDING minted
 - 2026-12-17T19:16:17+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T20:43:20+00:00 CLAIMABLE->CLAIMED by TestB-1542
+skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
+skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-17T21:03:20+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

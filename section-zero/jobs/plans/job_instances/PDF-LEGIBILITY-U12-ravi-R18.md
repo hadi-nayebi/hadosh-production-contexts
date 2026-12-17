@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-ravi-R18
 type_version: 16
-lifecycle: CLAIMED
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY star-farm round R18 unit-12 at current type version, ravi side: judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf (sha256 a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd,
   real owed production input; this round''s unit differs from the previous round''s). Per-panel verdicts at the V43 pin (min_caption_px 9 normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE
@@ -167,8 +167,8 @@ redo_of: ''
 deadline: ''
 claimed_by: Context-1536
 claimed_at: '2026-12-17T20:38:35+00:00'
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T20:42:44+00:00'
+own_minutes: 4.2
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -275,10 +275,14 @@ history:
 - 2026-12-17T17:52:55+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:26:32.535501+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T20:38:35+00:00 CLAIMABLE->CLAIMED by Context-1536
+- 2026-12-17T20:42:44+00:00 CLAIMED->RUNNING
+- 2026-12-17T20:42:44+00:00 RUNNING->SUBMITTED output checklist.json
 skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
 skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-17T20:58:35+00:00'
+step_stamps_missing: true
+seal_output: checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
