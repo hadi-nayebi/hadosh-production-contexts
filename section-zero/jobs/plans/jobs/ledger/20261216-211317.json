@@ -1,0 +1,18 @@
+[
+ {
+  "job_id": "SWEEP-2113",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/liaison-20261216-2111__liaison__2111.md",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 12,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]
