@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U11-noema-R22
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R22 v12, noema side, unit-11: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf (sha256 8a423921c83366501a97931afab66380923988ecc8918a638e034e778e633277)
   produced by DONE PDF-ASSEMBLE-U11-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first
@@ -156,19 +156,33 @@ critique:
   by: ravi-mint-pdf2
   at: '2026-12-17T22:11:24+00:00'
   verdict: clean
-  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + pdf_fresh_check blind PASS on a probe-claimed copy): input = DONE PDF-ASSEMBLE-U11-ravi-REG6 unit-11.pdf sha256 8a423921c833 (git blob 8b9cd91c at fresh head 0834e9d3), pdffonts PatrickHand-Regular only emb/sub, page 1 score/changes/gaps withheld, pdf_checks assembled 5 pages --refuse-maker-score PASS; source exactly [PDF, transcript, standards] at sha256; chain_makers = registry makers of unit-11 ASSEMBLE/RAISE10/APPLY (Execute-0346, Production-2359, Context-0158, Context-1646); pair identical; type v12 current; round R22 unused for this type; minted_by ravi; accept_output false. Pass 2 owed by noema.'
+  note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + pdf_fresh_check blind PASS on a probe-claimed copy): input = DONE PDF-ASSEMBLE-U11-ravi-REG6 unit-11.pdf sha256 8a423921c833 (git blob 8b9cd91c
+    at fresh head 0834e9d3), pdffonts PatrickHand-Regular only emb/sub, page 1 score/changes/gaps withheld, pdf_checks assembled 5 pages --refuse-maker-score PASS; source exactly [PDF, transcript, standards]
+    at sha256; chain_makers = registry makers of unit-11 ASSEMBLE/RAISE10/APPLY (Execute-0346, Production-2359, Context-0158, Context-1646); pair identical; type v12 current; round R22 unused for this type;
+    minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1718
   at: '2026-12-17T22:15:49+00:00'
   verdict: clean
-  note: 'pass2 noema targeted: pair identical input_sha 796a2f15, source PDF ASSEMBLE-U11-ravi-REG6 unit-11.pdf sha256 8a423921 record pdf_sha binds it panel_count14 expected_pages5 panel_map P1-P14, dep ASSEMBLE-U11-ravi-REG6 DONE, chain_makers filled pass1, targets side-disjoint own R22 dirs, no MISSING placeholder; inputs ready'
+  note: 'pass2 noema targeted: pair identical input_sha 796a2f15, source PDF ASSEMBLE-U11-ravi-REG6 unit-11.pdf sha256 8a423921 record pdf_sha binds it panel_count14 expected_pages5 panel_map P1-P14, dep
+    ASSEMBLE-U11-ravi-REG6 DONE, chain_makers filled pass1, targets side-disjoint own R22 dirs, no MISSING placeholder; inputs ready'
   side: noema
 history:
 - 2026-12-17T22:10:40+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:15:49+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1718
 - 2026-12-17T23:05:34+00:00 CLAIMABLE->CLAIMED by noema-pipeline-exec-next8 (clean v15 blind pri1 star-pair copy, ravi copy DONE n-2650, checker not in chain_makers)
-- 2026-12-17T23:05:34+00:00 CLAIMED->SUBMITTED output fresh_check_8a423921c83366501a97931afab66380923988ecc8918a638e034e778e633277.md done 0.676 (standards 12 pass 8 fail 48 N/A, panels 11 pass 3 fail P1/P2/P6, report+status+note checks PASS locally)
+- 2026-12-17T23:05:34+00:00 CLAIMED->SUBMITTED output fresh_check_8a423921c83366501a97931afab66380923988ecc8918a638e034e778e633277.md done 0.676 (standards 12 pass 8 fail 48 N/A, panels 11 pass 3 fail P1/P2/P6,
+  report+status+note checks PASS locally)
+- 2026-12-17T23:16:34+00:00 SUBMITTED->IN_REVIEW by ravi-TestB-agent
+- 2026-12-17T23:16:34+00:00 IN_REVIEW->DONE
+reviewed_at: '2026-12-17T23:16:34+00:00'
+review_wait_minutes: 11.0
+review:
+  by: ravi-TestB-agent
+  verdict: 'yes'
+  evidence: TestB 1810 cross checks 4/4 done 0.676
+  at: '2026-12-17T23:16:34+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

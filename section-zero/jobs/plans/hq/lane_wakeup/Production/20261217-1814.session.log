@@ -1,0 +1,11 @@
+session_id: prod-worker-20261217-1814-293743
+18:14:44 step 1 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1814 --side ravi --run-kind production --claim
+18:14:49 step 1 EXIT 5 kill-scan undecided OPS-LANE-RESPOND-noema-R13: side=noema scanner side=ravi past kill_at 2026-12-17T23:02:40+00:00 — owner side kills its own (r-1294)
+18:14:54 step 2 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U4S1P1-noema-CAL2
+18:14:55 step 2 EXIT 0 audit done
+18:15:12 step 3 RUN python3 plans/core/jobs/jobs.py critique PDF-PANEL-IMAGE-U4S1P1-noema-CAL2 --pass 3 --by Production --side ravi --verdict flagged --note "pass3: audit PENDING p2 C3 paired ravi CAL2 pins different inputs input_sha 278acbf1 vs 7fe49c6e; noema v11 current, dep draft DONE, ravi pair HELD on PENDING ravi draft CAL2; same CAL2 pair-input design as A-505, flagged not clean"
+18:15:13 step 3 EXIT 0 ENG-COMMIT QUEUED ENG-critique-18151216 1 file(s) 2026-12-17 18:15:13 QUEUED ENG-critique-18151216 catalog/done (rowless): engine critique: PDF-PANEL-IMAGE-U4S1P1-noema-CAL2 (1 files, depth 1)
+CRITIQUE PDF-PANEL-IMAGE-U4S1P1-noema-CAL2 pass 3 flagged by Production
+18:15:13 DECIDE flagged: C3 pair-input mismatch is A-505 design question, not clean; no engine fix in worker scope
+18:16:04 step 4 RUN write TLDR plans/hq/lane_wakeup/Production/20261217-1814.md + jobcommit TLDR-P1814
+18:16:04 step 4 EXIT 0 TLDR written
