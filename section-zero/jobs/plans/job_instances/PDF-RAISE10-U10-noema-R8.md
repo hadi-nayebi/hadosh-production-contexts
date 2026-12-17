@@ -100,7 +100,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U10-noema-R8
 type_version: 10
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R8 PDF-RAISE10 v10 (accept_output false): raise unit-10 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf (sha256 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using consolidation plans/context/units/unit-10/consolidation_v2.json (work 61.75); pre-stamp raise -- unit-10 has no HADI_FEEDBACK (RAISE10
@@ -122,7 +122,7 @@ source:
 - path: plans/job_instances/PDF-LEGIBILITY-U10-ravi-R15.files/submit.md
   sha: 5eaed9f892debee9c8c2f1887430ee4eb02c6736
 - path: plans/core/pdf/build_unit_pdf.py
-  sha: 3f471e8bab415841d00a215a6ab510146c6c16b0
+  sha: 95321ae8eda7b82d2bbe1c548450dcebc22c7257
 scope:
   video: section-zero
   unit: unit-10
@@ -178,6 +178,12 @@ critique:
   side: ravi
   fixes:
   - C13 shared RAISE10_<sha>.md/.build.log outputs across paired copies -> side-suffixed -noema-r8 (R5 precedent, A-294)
+- pass: 2
+  by: noema-pipeline-next1614
+  at: '2026-12-17T21:17:22+00:00'
+  verdict: clean
+  note: 'pass2 noema approve: pair identical input_sha 405e0a9e, deps ASSEMBLE-U10-ravi-REG5 + LEGIBILITY-U10 R15 DONE verified targeted, targets side-suffixed disjoint, pass1 fixed ravi; readiness PENDING->CLAIMABLE inputs ready'
+  side: noema
 history:
 - 2026-12-17T18:49:51+00:00 PLANNED->PENDING minted
 - 2026-12-17T18:52:20+00:00 PENDING->HELD waiting PDF-LEGIBILITY-U10-ravi-R15
