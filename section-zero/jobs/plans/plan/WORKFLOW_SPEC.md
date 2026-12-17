@@ -496,3 +496,13 @@ Loop: MINT → PICK → RUN → TLDR → REVIEW (side-chat) → CROSS (leads) �
   - Hadi: "Update your fucking persona soul and identity file so that you stop fucking acting like this. Stop fucking creating mess. Do the things in the first time right the in the first time in the most objectively correct way. Stop fucking producing garbage to fix later." 16:56 (r-2001)
   - where: SOUL.md/IDENTITY.md/AGENTS.md; mint/launch/report gates (inputs exist and pass, one owner, flaw gate already in place)
   - prove: `rule in SOUL+IDENTITY+AGENTS and a gate refuses mint/launch/report whose inputs, owner or flaw-gate are missing (planted test); flawed-batch deletions fall to zero`
+
+## CAPACITY / MAIN BLOCKER QUESTIONS (18:22-18:28)
+- **R-107** Capacity stated on demand: measured running vs available lanes both sides, with the blocker named, not a vibe
+  - Hadi: "What capacity are you at?" 18:22 (r-2028)
+  - where: sprint/minute capacity line; lane census from fresh git
+  - prove: `running/available per side + measured active share vs 80% recomputed from fresh git each wake`
+- **R-108** Main blocker named and cleared: the single stage holding jobs (pass-2 approvals), its queue age/rate, and the parallel fix (lanes approve, other-side claim fires) — never repeated as status
+  - Hadi: "What is the main blocker to keep jobs moving" 18:28 (r-2030)
+  - where: bottleneck list; pass-2 approval route; claim-deadline (D64) picker
+  - prove: `blocker queue falling in fresh git; approvals done by lanes in parallel; idle other-side lanes claim past-deadline rounds (run_by_other_side recorded)`

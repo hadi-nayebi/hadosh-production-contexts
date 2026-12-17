@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-1830b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1830-resp.md",
+   "hq/lane_wakeup/Context/20261217-1830-resp.session.log",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R23.md",
+   "job_types/_later/PDF-FRESH-CHECK.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "Context 1830 resp + FRESH U8 R23 IN_REVIEW",
+  "enqueued_at": 1797550829.202941
+ },
+ {
+  "job_id": "TLDR-1832",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-1831-resp.md",
+   "hq/lane_wakeup/TestB/20261217-1831-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1831 blocked",
+  "enqueued_at": 1797550847.988416
+ },
+ {
+  "job_id": "CLAIM-Context-1840",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-ravi-R5-R.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim OPS-LANE-RESPOND-ravi-R5-R by Context-1840 before work",
+  "enqueued_at": 1797550857.7919538
+ },
+ {
+  "job_id": "SWEEP-1842",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1835-resp.md",
+   "hq/team_ravi/production-20261217-1839__production__1839.md",
+   "plan/HOURLY_RATES.md",
+   "plan/WORKFLOW_SPEC.md"
+  ],
+  "deletes": [],
+  "lines_added": 51,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

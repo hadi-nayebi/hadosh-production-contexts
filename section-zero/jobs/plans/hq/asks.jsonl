@@ -3456,3 +3456,8 @@
 {"ev": "add", "id": "A-514", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "repair or invalidate PDF-APPLY-U6-ravi-R7: depends_on STAMP80 R5 INVALIDATED while held_on waits successor R10 HELD not in deps; mint noema R7 pair same input; fill maker_run", "evidence": "Production 1835 critique pass1 flagged ENG-critique-18380136 queued; audit HELD p0 C2/C3/C43, 9/9 pins match v7", "concept": "C321", "ts": "2026-12-17T23:38:26Z"}
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T23:39:04Z"}
 {"ev": "add", "id": "A-515", "job": "sz-spec-gap-audit", "kind": "NOEMA", "resp": "allocation", "what": "clear pass-2 bottleneck in parallel: lanes approve, D64 other-side claim fires for idle Ravi lanes; approval queue 26 falling", "evidence": "Hadi 18:28 r-2030 main blocker; 18:30 check 1 approval/10min, Ravi 0 ready/0 running, Noema 34 ready 5 running; fresh git a3231b43e", "concept": "C229", "ts": "2026-12-17T23:40:13Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T23:40:25Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T23:40:26Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "growth", "ts": "2026-12-17T23:40:54Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T23:41:12Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T23:41:30Z"}
