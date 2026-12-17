@@ -1,0 +1,26 @@
+session_id: testb-worker-20261217-1440-219588-1797536449
+14:41:06 step 1 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+14:41:09 step 1 EXIT 0 asks seen/open/lens captured to scratch
+14:41:24 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+14:41:28 step 2 EXIT 0 fresh git fetch
+14:41:54 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1440 --side ravi --claim
+14:47:32 step 3 EXIT 0 lane_wake claim output in scratch
+14:48:16 step 4 RUN read history files + instance fm
+14:48:16 step 4 EXIT 0 history files read (heads)
+14:49:12 step 5 RUN blind check + render pages + pdftotext
+14:52:09 step 5 EXIT 0 blind+render done (blind exit in scratch)
+14:55:21 step 6 RUN write fresh_check/status/submit via python3
+14:55:21 step 6 EXIT 0 report/status/submit written
+14:56:03 step 7 RUN pdf_fresh_check report/status/note checks
+14:56:04 step 7 EXIT 0 report/status/note checks done
+14:56:42 step 8 RUN python3 plans/core/jobs/jobs.py seal PDF-FRESH-CHECK-U12-ravi-R15 --output fresh_check report
+14:56:45 step 8 EXIT 0 seal attempt
+14:57:16 step 9 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind MINT --resp production --concept C319 --what chain_makers U12 R15 --evidence blind exit1
+14:57:16 step 9 EXIT 0 ask added
+14:57:16 DECIDE seal SUBMITTED despite blind fail per 1410 precedent; chain_makers not hand-edited, mint fault routed
+14:58:03 step 10 RUN write TLDR plans/hq/lane_wakeup/TestB/20261217-1440.md via python3
+14:58:03 step 10 EXIT 0 TLDR written
+14:58:28 step 11 RUN python3 plans/context/jobcommit.py TLDR-B1440 "TestB 1440 U12 R15 fresh check" --files plans/hq/lane_wakeup/TestB/20261217-1440.md plans/hq/lane_wakeup/TestB/20261217-1440.session.log plans/hq/asks.jsonl --author ravi
+14:58:29 step 11 EXIT 0 jobcommit TLDR-B1440
+14:58:46 step 12 RUN jobcommit TLDR-B1440 retry with instance+deliverables+submit
+14:58:47 step 12 EXIT 0 jobcommit retry done
