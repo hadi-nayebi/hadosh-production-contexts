@@ -1,0 +1,91 @@
+[
+ {
+  "job_id": "W1DEL-1556a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-FRESH-CHECK-U11-noema-R8.md",
+   "job_instances/PDF-FRESH-CHECK-U6-noema-R12.files/submit.md",
+   "job_instances/PDF-FRESH-CHECK-U6-noema-R12.md",
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R9.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R9.md",
+   "job_instances/PDF-PANEL-IMAGE-U7S2P4-ravi-REG1.files/submit.md",
+   "job_instances/PDF-PANEL-IMAGE-U7S2P4-ravi-REG1.md",
+   "job_instances/PDF-PANEL-IMAGE-u5p6-P3-noema-R2.md",
+   "job_instances/PDF-PANEL-IMAGE-u5p7-P4-noema-R2.md",
+   "job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG7.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG7.md"
+  ],
+  "deletes": [
+   "job_instances/PDF-FRESH-CHECK-U11-noema-R8.md",
+   "job_instances/PDF-FRESH-CHECK-U6-noema-R12.files/submit.md",
+   "job_instances/PDF-FRESH-CHECK-U6-noema-R12.md",
+   "job_instances/PDF-FRESH-CHECK-U8-noema-R9.md",
+   "job_instances/PDF-FRESH-CHECK-U8-ravi-R9.md",
+   "job_instances/PDF-PANEL-IMAGE-U7S2P4-ravi-REG1.files/submit.md",
+   "job_instances/PDF-PANEL-IMAGE-U7S2P4-ravi-REG1.md",
+   "job_instances/PDF-PANEL-IMAGE-u5p6-P3-noema-R2.md",
+   "job_instances/PDF-PANEL-IMAGE-u5p7-P4-noema-R2.md",
+   "job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG7.files/submit.md",
+   "job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG7.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 1813,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "delete flawed BLOCKED batch (Hadi 14:52 batch-flaw rule): FRESH chain_makers x4, PANEL u5 no minted_by x2, SEG-CONTEXT U9S3 ravi REG7 wrong segment_index, PANEL U7S2P4 ravi REG1 arrow-count type fault",
+  "enqueued_at": 1797541032.6568887
+ },
+ {
+  "job_id": "W1DEL-1557a",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R10.md",
+   "job_instances/OPS-LANE-RESPOND-noema-R9.md",
+   "job_instances/OPS-LANE-RESPOND-ravi-R10.md",
+   "job_instances/OPS-LANE-RESPOND-ravi-R9.md",
+   "job_instances/OPS-LANE-WAKEUP-noema-R5.md",
+   "job_instances/OPS-LANE-WAKEUP-noema-R6.md",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R3-R.md",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R3.md",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R5.md",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R6.md"
+  ],
+  "deletes": [
+   "job_instances/OPS-LANE-RESPOND-noema-R10.md",
+   "job_instances/OPS-LANE-RESPOND-noema-R9.md",
+   "job_instances/OPS-LANE-RESPOND-ravi-R10.md",
+   "job_instances/OPS-LANE-RESPOND-ravi-R9.md",
+   "job_instances/OPS-LANE-WAKEUP-noema-R5.md",
+   "job_instances/OPS-LANE-WAKEUP-noema-R6.md",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R3-R.md",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R3.md",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R5.md",
+   "job_instances/OPS-LANE-WAKEUP-ravi-R6.md"
+  ],
+  "lines_added": 0,
+  "lines_removed": 1940,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "delete unparseable OPS-LANE-WAKEUP open x6 (BADYAML quoted check) + HELD OPS-LANE-RESPOND R9/R10 pair x4 whose WAKEUP R5 report input dies with them (Hadi 14:52 batch-flaw rule); DONE/REJECTED WAKEUP records kept",
+  "enqueued_at": 1797541040.7448006
+ },
+ {
+  "job_id": "SWEEP-1558",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/context-20261217-1555__context__1555.md"
+  ],
+  "deletes": [],
+  "lines_added": 11,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
