@@ -1,0 +1,11 @@
+session_id: reviews-2208-worker-57393026-374d-42e3-8104-0b9b6b4001b6
+RUN sync.py diff-first from reviews-2128 base exit 0 head bc3e02c08cd1dec711257d2e86092a763b52f0ee fetch 67 fetch_gate exit 0 allowed catch-up
+DECIDE fresh OPS-LANE-TLDR v12 resp-debt escalation-only (debt=2 oldest 20261216-2018, 2158 resp owed) pick not blocked; OPS-LANE-RESPOND v13; lanes.noema.yaml Reviews=reviewer
+RUN lane_wake.py --lane Reviews --worker Reviews-2208 --side noema --claim (SZ_HEAD_SHA=bc3e02c08cd1dec711257d2e86092a763b52f0ee) exit 0 picked none REVIEW fallback PDF-PANEL-IMAGE-u5p7-P4-ravi-R2
+SKIP duplicate sample u5p7-P4-ravi-R2 already sampled 2128 stamp owed; SKIP own-side SUBMITTED PDF-FRESH-CHECK-U14-noema-R5 picker-skipped correctly
+DECIDE drain oldest SUBMITTED side:ravi PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 sample for agent stamp, no claim
+RUN fetch_panel.py 4 PNG blobs exit 0
+RUN 5 deliverable checks verbatim exit 0 each (seam 0.378 inset 0.486 comp 0.735 halo 0.0303 provenance 7 keys hq_note PASS)
+RUN sha256sum ref/plate/image = provenance a4b9c695/7aa249f8/a83ee457 sample 5/5
+DECIDE visual composition+text pass recommend verdict yes, worker never stamps
+RUN OPS-LANE-TLDR v12 deliverable checks (see checks.out / TLDR checks 1/1)
