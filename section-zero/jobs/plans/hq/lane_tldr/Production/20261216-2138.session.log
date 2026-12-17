@@ -1,0 +1,61 @@
+session_id: prod-worker-20261216-2138-a1
+21:38:25 step 0 RUN date/ls lane dir + read OPS-LANE-TLDR.md
+21:38:40 step 0 EXIT 0 stamp 20261216-2138, type v11 read
+21:38:47 step 2 RUN cat plans/hq/lane_tldr/Production/20261216-2135.md; echo ---RESP---; cat plans/hq/lane_tldr/Production/20261216-2135-resp.md
+21:38:47 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short=12 FETCH_HEAD
+21:38:47 step 2 EXIT 0 [LANE TLDR · MINIMAL] Production 2135
+21:38:49 step 1 EXIT 0 3fb9f268d2af
+21:38:55 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; echo EXIT:$?; python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+21:38:55 step 3 EXIT 0 seen
+21:39:01 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2138 --side ravi --run-kind production --claim
+21:39:14 step 5 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+21:39:14 step 5 EXIT 0 communication
+21:39:16 step 4 EXIT 3 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+21:39:20 step 6 RUN head -60 plans/plan/PIPELINE.md; echo ---; grep -E "generated|PRODUCTION|production|GRADUATED|TESTING" plans/plan/PIPELINE.md | head -40
+21:39:20 step 6 EXIT 0 # PIPELINE — testing / graduated / next (generated 2026-12-17T02:38:14Z by core/jobs/pipeline.py; do not hand-edit)
+21:39:30 step 7 RUN head -5 plans/plan/GRADUATED_COVERAGE.md 2>/dev/null || find plans -name GRADUATED_COVERAGE.md; grep -c "^# GRADUATED" plans/plan/GRADUATED_COVERAGE.md 2>/dev/null; grep -E "exit:|lesson:" plans/hq/lane_tldr/Production/20261216-2135-resp.md; python3 -c "import json; d=json.load(open(\"plans/plan/glossary.json\")); print(type(d)); s=str(d); import re; print([m for m in re.findall(r\".{0,80}lesson.{0,80}\",s,re.I)][:5])"
+21:39:30 step 7 EXIT 0 # GRADUATED COVERAGE — generated 2026-12-16T22:35:18Z by core/jobs/coverage.py (do not hand-edit)
+21:39:38 step 8 RUN python3 - <<PY
+import json
+d=json.load(open("plans/plan/glossary.json"))
+def walk(x):
+ if isinstance(x,dict):
+  if "term" in x and "lesson" in str(x.get("term","")).lower(): print(x.get("id"),x.get("term"),x.get("status"))
+  for v in x.values(): walk(v)
+ elif isinstance(x,list):
+  for v in x: walk(v)
+walk(d)
+PY
+21:39:38 step 8 EXIT 0 C165 Lesson PARTIAL
+21:39:43 step 9 RUN python3 plans/core/jobs/lesson_exit_check.py plans/hq/lane_tldr/Production/20261216-2135-resp.md; echo lesson_exit:$?; python3 plans/core/jobs/lane_pair_check.py plans/hq/lane_tldr/Production/20261216-2135.md plans/hq/lane_tldr/Production/20261216-2135-resp.md; echo pair_exit:$?
+21:39:43 step 9 EXIT 0 lesson-exit OK
+21:39:52 step 10 RUN date "+%H:%M:%S"; git status --porcelain -- plans/hq/asks.jsonl plans/hq/lane_tldr/Production/20261216-2138.session.log; cat plans/hq/lane_tldr/Production/20261216-2138.session.log
+21:39:52 step 10 EXIT 0 21:39:52
+21:40:15 step 11 RUN cat > plans/hq/lane_tldr/Production/20261216-2138.md <<EOF
+[LANE TLDR · MINIMAL] Production 2138
+picked: none — lane_wake exit 3 NONE claimable in shared production pool (review-instead ASSET-ADOPT-U7T-ravi-R8, PDF-PANEL-IMAGE-u4p2-P2-ravi-R1)
+stamps: handoff-free; claimed none · submitted none · own 2 min · wall 2 min
+injected: none
+checks: 1/1 exit 0
+commit: queued TLDR-P2138
+output: no production instance run; caught up → graduation is the bottleneck (PIPELINE generated 2026-12-17T02:38:14Z: 7 graduated types, 267 production DONE, 0 production open, claimable now 0)
+findings: F1 production caught up, not starved: 0 claimable, 0 open [L:mint]; F2 two review-instead instances are own-side ravi runs, not cross-reviewable by this side [L:picker]; F3 GRADUATED_COVERAGE.md still stale 2026-12-16T22:36:17Z with duplicate generated header vs PIPELINE 02:38:14Z, A-86 REPEATED [L:check]
+session: RUN 13 · DECIDE 1 · UNCLEAR 0 · BLOCKED 0 · SKIP 0
+worker_session: prod-worker-20261216-2138-a1
+history_read: none injected
+actions:
+1. Review this picked-none wake (OPS-LANE-RESPOND step 2/4): confirm caught-up vs mint fault (Hadi 19:00: caught up is good), take the exit, capture lesson/diagnosis.
+2. Move this lane's idle capacity to graduation work (testing 3/3: ASSET-ADOPT 1/5, PDF-FRESH-CHECK 2/5, PDF-LEGIBILITY 1/5 cap-bound) and cross-review unblocking; do not mint duplicate or calibration-held production.
+3. Route open A-49, A-54, A-86 (all 🔴 REPEATED) to Ravi-main; no new MINT ask, caught up.
+⚠️ main left A-49 open, main left A-54 open, main left A-86 open (all 🔴 REPEATED)
+🎯 A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Production 1913 ASSET-ADOPT-U7T-ravi-R6 BLOCKED: REF.md names unit-07-storyboard-v7.pdf SHA 2745c885 but grep -F full asset_path exit 1; asset/evidence sha256 recomputed match pins · flaw: production · concept: C375 ASSET-ADOPT [PARTIAL] · age 23 runs / 139m, 🔴 REPEATED
+🎯 A-54 WORKER · fix pipeline.py RED GRADUATED NO PRODUCTION rule so ASSET-PLAN (coverage owed5 minted5 done5, gaps 0) is not flagged mint-or-hold, or record why coverage and pipeline disagree · evidence: Production 1928 lane_wake exit 4 NONE claimable; GRADUATED_COVERAGE gaps 0, 15 owed-after-calibration held, ASSET-PLAN 5/5; PIPELINE.md generated 2026-12-17T00:29:58Z still RED ASSET-PLAN 0 production instances no hold; A-1 rejected 23:48Z nothing mintable on same evidence · flaw: truth · concept: C155 Graduated coverage [PARTIAL] · age 22 runs / 122m, 🔴 REPEATED
+🎯 A-86 WORKER · regenerate GRADUATED_COVERAGE.md (stale 2026-12-16T22:36Z, duplicate generated header) so caught-up claims cite fresh coverage, not 4h-old file · evidence: Production 2129 lane_wake exit 3 NONE claimable; PIPELINE generated 2026-12-17T02:14:46Z PRODUCTION CAUGHT UP 0 open, but GRADUATED_COVERAGE.md generated 22:36Z with two generated headers, gaps 0/15 held unverifiable fresh · flaw: production · concept: C155 Graduated coverage [PARTIAL] · age 3 runs / 8m, 🔴 REPEATED
+🔍 lens: communication — 2135 pair passes lane_pair_check + lesson_exit_check (exit: none is the accepted picked-none shape), but A-49/A-54/A-86 stay 🔴 REPEATED unclosed by main; the channel works, closure does not [L:respond]
+EOF
+printf "%s DECIDE caught up not mint fault: PIPELINE 02:38:14Z 0 production open, no MINT ask\n" "$(date +%H:%M:%S)" >> plans/hq/lane_tldr/Production/20261216-2138.session.log
+cat plans/hq/lane_tldr/Production/20261216-2138.md
+21:40:15 DECIDE caught up not mint fault: PIPELINE 02:38:14Z 0 production open, no MINT ask
+21:40:15 step 11 EXIT 0 [LANE TLDR · MINIMAL] Production 2138
+21:40:20 step 12 RUN python3 plans/context/jobcommit.py TLDR-P2138 "Production 2138 picked none caught up" --files plans/hq/lane_tldr/Production/20261216-2138.md plans/hq/lane_tldr/Production/20261216-2138.session.log plans/hq/asks.jsonl --author ravi
+21:40:21 step 12 EXIT 0 2026-12-16 21:40:21 QUEUED TLDR-P2138 catalog/done (rowless): Production 2138 picked none caught up (3 files, depth 5)

@@ -1,0 +1,27 @@
+session_id: testb-20261216-2138-82897aa7
+21:37:41 step 1 RUN ls plans/hq/lane_tldr/TestB | tail -20; head -n 200 plans/job_types/ops/OPS-LANE-TLDR.md
+21:37:41 step 1 EXIT 0 OPS-LANE-TLDR v11 read; previous 2135 TLDR present, resp pending at first look
+21:37:50 step 2 RUN cat plans/hq/lane_tldr/TestB/20261216-2135.md; head -60 20261216-2135.session.log; cat 20261216-2133.md
+21:37:50 step 2 EXIT 0 previous picked none exit4, 6 SKIPPED awaiting noema cross-review, A-37/A-70 repeats
+21:38:01 step 3 RUN TZ=America/New_York date; ls plans/hq/lane_tldr/TestB | tail -5
+21:38:01 step 3 EXIT 0 stamp 20261216-2138; 2135 resp now present
+21:38:05 step 4 RUN mkdir -p plans/hq/lane_tldr/TestB; write session log first line session_id
+21:38:05 step 4 EXIT 0 session log started
+21:38:18 step 5 RUN git -C ~/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs; head -30 plans/hq/lane_tldr/TestB/20261216-2135-resp.md
+21:38:21 step 5 EXIT 0 fetch ok; 2135 resp read head
+21:38:31 step 6 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+21:38:31 step 6 EXIT 0 seen recorded
+21:38:31 step 7 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+21:38:31 step 7 EXIT 0 open asks listed above
+21:38:31 step 8 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+21:38:31 step 8 EXIT 0 lens printed above
+21:38:36 step 9 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2138 --side ravi --claim
+21:38:52 step 9 EXIT 4 lane_wake result above
+21:39:02 step 10 RUN grep -H -m1 ^lifecycle: plans/job_instances/PDF-PANEL-IMAGE-u4p2-P2-ravi-R1.md plans/job_instances/ASSET-ADOPT-U6T-ravi-R5.md plans/job_instances/PDF-FRESH-CHECK-U9-ravi-R3.md plans/job_instances/ASSET-ADOPT-U7T-ravi-R8.md plans/job_instances/PDF-PANEL-IMAGE-u5p7-P4-ravi-R2.md plans/job_instances/PDF-FRESH-CHECK-U12-ravi-R4.md; date
+21:39:02 step 10 EXIT 0 lifecycles above
+21:39:19 step 11 RUN write plans/hq/lane_tldr/TestB/20261216-2138.md
+21:39:19 step 11 EXIT 0 TLDR written
+21:39:29 step 12 RUN TLDR bound-line uniqueness check; git status --porcelain plans/hq/asks.jsonl plans/hq/lane_tldr/TestB/20261216-2138.md
+21:39:29 step 12 EXIT 0 bound lines unique, stamps shape ok
+21:39:36 step 13 RUN python3 plans/context/jobcommit.py TLDR-B2138 "TestB 2138 picked none exit4" --files plans/hq/lane_tldr/TestB/20261216-2138.md plans/hq/lane_tldr/TestB/20261216-2138.session.log plans/hq/asks.jsonl --author ravi
+21:39:36 step 13 EXIT 0 jobcommit queued TLDR-B2138

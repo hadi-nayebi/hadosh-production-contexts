@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261216-2138-6d4e610e
+21:38:17 step 1 RUN ls plans/hq/lane_tldr/Context/ | tail -20; date
+21:38:17 step 1 EXIT 0 previous TLDR 2133 present, no resp yet (one wake, claim allowed)
+21:38:20 step 2 RUN head/cat 20261216-2133 TLDR+log; cat plans/job_types/ops/OPS-LANE-TLDR.md
+21:38:20 step 2 EXIT 0 OPS-LANE-TLDR v11 read; 2133 picked none exit 4, queued TLDR-2133a
+21:38:30 step 3 DECIDE stamp 2138 (scheduled 2135, actual start 2138, avoid collision); worker PART A only
+21:38:38 step 4 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; git log --oneline -3 FETCH_HEAD
+21:38:45 step 4 EXIT 0 fresh head 3fb9f268d
+21:38:45 step 5 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+21:38:51 step 5 EXIT 0 asks seen/open/lens captured; lens truth
+21:38:51 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2138 --side ravi --claim
+21:39:40 step 6 EXIT 4 NONE claimable; SKIPPED PDF-PANEL-IMAGE-u4p2-P2-ravi-R1, ASSET-ADOPT-U6T-ravi-R5, ASSET-ADOPT-U7T-ravi-R8, PDF-PANEL-IMAGE-u5p7-P4-ravi-R2 own-side SUBMITTED; review-instead own-side only
+21:39:40 step 7 DECIDE picked none exit 4 repeat A-47/A-89; no new ask added (never reword repeated), re-print both; lens truth
+21:39:40 step 8 RUN write plans/hq/lane_tldr/Context/20261216-2138.md; read plans/AGENTS.md house rules
+21:39:40 step 8 EXIT 0 TLDR written 3056 bytes
+21:39:40 step 9 RUN python3 plans/context/jobcommit.py TLDR-2138 'Context 2138 TLDR picked none exit 4' --files plans/hq/lane_tldr/Context/20261216-2138.md plans/hq/lane_tldr/Context/20261216-2138.session.log plans/hq/asks.jsonl --author ravi
