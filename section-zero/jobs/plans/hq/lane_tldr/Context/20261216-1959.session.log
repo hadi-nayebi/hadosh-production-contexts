@@ -1,0 +1,22 @@
+session_id: b30f8b1f-2974-4560-a523-bd5c47fb44e1
+20:01:10 step 1 RUN setup session log 20261216-1959; git fetch repo muse/sz-jobs; read OPS-LANE-TLDR v11 + plans/job_types AGENTS; ls/cat previous 1954 pair
+20:01:10 step 1 EXIT 0 fetch ok, type read, previous 1954 TLDR+resp paired
+20:01:19 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-ctx-lane-tldr
+20:01:19 step 2 EXIT 0 open A-47 A-53 A-56 A-58 repeated; lens allocation
+20:01:19 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1959 --side ravi --claim
+20:01:59 step 3 EXIT 0 lane_wake claim
+20:02:05 step 4 RUN inspect P3-noema-R1 instance/type/partner local+git
+20:02:05 step 4 EXIT 0 inspect done
+20:02:18 step 5 RUN extract P3 PNGs+ref from FETCH_HEAD to scratch; cat provenance/submit; sha256
+20:02:19 step 5 EXIT 0 extracted+provenance read
+20:02:42 step 6 RUN view ref/plate/P3; deliverable checks 0-4 scratch-substituted
+20:02:50 step 6 EXIT 0 checks run (exits in TLDR)
+20:03:02 step 7 RUN python3 plans/core/jobs/jobs.py review PDF-PANEL-IMAGE-u4p2-P3-noema-R1 --by ravi-Context-agent --verdict yes
+20:03:02 DECIDE verdict yes: checks 0-4 exit 0 (comp 0.798 seam 0.344 inset 0.465 halo 0.0656), viewed ref/plate/final composition kept text legible plate text-free, provenance shas match fresh-git bytes
+20:03:03 step 7 EXIT 0 review stamped
+20:03:21 step 8 RUN write TLDR 20261216-1959.md
+20:03:21 step 8 EXIT 0 TLDR written
+20:03:28 step 9 RUN python3 plans/context/jobcommit.py TLDR-1959 cross-review P3-noema DONE + TLDR
+20:03:29 step 9 EXIT 0 jobcommit queued TLDR-1959
+20:03:37 step 10 RUN verify TLDR bound lines + session counts
+20:03:37 step 10 EXIT 0 verified queued TLDR-1959, not yet landed

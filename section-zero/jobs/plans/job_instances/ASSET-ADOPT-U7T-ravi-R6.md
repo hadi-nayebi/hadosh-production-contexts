@@ -92,7 +92,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U7T-ravi-R6
 type_version: 6
-lifecycle: BLOCKED
+lifecycle: INVALIDATED
 held_on: evidence plans/context/units/unit-07/REF.md does not cite asset_path verbatim
 objective: 'ASSET-ADOPT v6 test round R6 (ravi): adopt pre-existing unit-07 storyboard PDF plans/context/units/unit-07/unit-07-storyboard-v7.pdf into per-side test registry plans/context/assets/registry-test-ravi.json
   as ADOPT-U7-STORYBOARD-V7-PDF; evidence plans/context/units/unit-07/REF.md names the PDF with SHA 2745c885; new input after U6 R5 (vary input); same input/version both sides; test entries never merge
@@ -154,7 +154,10 @@ history:
 - 2026-12-17T00:15:03+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T00:15:04+00:00 CLAIMABLE->CLAIMED by Production-1913
 - 2026-12-17T00:19:33+00:00 CLAIMED->BLOCKED evidence plans/context/units/unit-07/REF.md does not cite asset_path verbatim
-kill_at: '2026-12-17T00:25:04+00:00'
+- '2026-12-17T00:56:15+00:00 BLOCKED->INVALIDATED A-52: evidence REF.md cited basename only and storyboard PDF was VM-only (absent from muse/sz-jobs); reminted as R8 after REF full-path fix + PDF uploaded
+  to git'
+kill_at: '2026-12-17T01:01:46+00:00'
+paused_minutes: 36.7
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry

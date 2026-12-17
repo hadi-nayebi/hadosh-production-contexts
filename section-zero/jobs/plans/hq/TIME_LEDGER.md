@@ -1433,3 +1433,43 @@ Wall clock 668.0 min · main active 269.8 min · 332 turns.
 Spiral 23.0 min; top: TLDR / manifesto / notes / voice 7.6 min, Job-type catalog / deep review (plan-first critical path) 5.5 min, Audio gate / ear checks / live audio 4.4 min.
 Biggest sinks: CATALOG · delivery: sz-tldr-5min 68.7 min; FILM · Audio gate / ear checks / live audio 38.8 min; FILM · Unit PDFs (Unit 6/7 panels, arrows) 27.3 min.
 Worker minutes (parallel, not main time): none.
+
+### Last hour (manifesto 2026-12-16 20:02) — 2026-12-16 19:02 – 20:02 EST
+
+Wall clock 60.0 min · main active 45.7 min · 29 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 6.8 | 11.3 | 14.8 |
+| FILM | 14.9 | 24.9 | 32.7 |
+| SYSTEM | 0.8 | 1.3 | 1.8 |
+| SUPERVISE | 9.3 | 15.5 | 20.4 |
+| COMMS-PLUMBING | 0.2 | 0.4 | 0.5 |
+| REPORTING | 8.0 | 13.4 | 17.5 |
+| SIDE-QUEST | 2.1 | 3.6 | 4.7 |
+| SPIRAL | 3.5 | 5.8 | 7.6 |
+| IDLE | 14.3 | 23.8 | — |
+
+Spiral 3.5 min; top: Noema queue / rows / lanes 1.8 min, Unit PDFs (Unit 6/7 panels, arrows) 1.6 min, Rule layers (soul/identity/stale instructions) 0.0 min.
+Biggest sinks: SUPERVISE · Noema queue / rows / lanes 8.8 min; CATALOG · delivery: sz-tldr-5min 6.8 min; FILM · Unit PDFs (Unit 6/7 panels, arrows) 6.7 min.
+Worker minutes (parallel, not main time): none.
+
+### Day (manifesto 2026-12-16 20:02) — 2026-12-16 08:00 – 20:02 EST
+
+Wall clock 722.0 min · main active 311.9 min · 357 turns.
+
+| Category | min | % of wall clock | % of active |
+|---|---:|---:|---:|
+| CATALOG | 84.0 | 11.6 | 26.9 |
+| FILM | 84.9 | 11.8 | 27.2 |
+| SYSTEM | 2.6 | 0.4 | 0.8 |
+| SUPERVISE | 28.8 | 4.0 | 9.2 |
+| COMMS-PLUMBING | 8.9 | 1.2 | 2.9 |
+| REPORTING | 63.0 | 8.7 | 20.2 |
+| SIDE-QUEST | 14.9 | 2.1 | 4.8 |
+| SPIRAL | 24.8 | 3.4 | 8.0 |
+| IDLE | 410.1 | 56.8 | — |
+
+Spiral 24.8 min; top: TLDR / manifesto / notes / voice 7.6 min, Job-type catalog / deep review (plan-first critical path) 5.5 min, Audio gate / ear checks / live audio 4.4 min.
+Biggest sinks: CATALOG · delivery: sz-tldr-5min 75.5 min; FILM · Audio gate / ear checks / live audio 45.4 min; FILM · Unit PDFs (Unit 6/7 panels, arrows) 34.0 min.
+Worker minutes (parallel, not main time): none.

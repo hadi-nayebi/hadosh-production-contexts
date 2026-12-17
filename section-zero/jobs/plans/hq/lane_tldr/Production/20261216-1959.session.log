@@ -1,0 +1,15 @@
+session_id: prod-worker-20261216-1959-b7c2
+19:59:53 step 1 RUN ls previous TLDR+resp (1956 pair present)
+19:59:53 step 1 EXIT 0 previous 1956 TLDR+resp present
+20:00:00 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+20:00:04 step 2 EXIT 0 fresh git fetched
+20:00:31 step 3 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+20:00:50 step 3 EXIT 0 asks seen/open ok A-49 A-54 REPEATED lens=production
+20:00:50 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1959 --side ravi --run-kind production --claim
+20:01:33 step 4 EXIT 4 lane_wake claim result above
+20:01:44 step 5 RUN grep PIPELINE/coverage for caught-up vs owed
+20:01:55 step 5 EXIT 0 PIPELINE caught up 7 graduated 267 DONE 0 open
+20:01:55 step 6 RUN grep glossary C173/calibration
+20:02:12 step 6 EXIT 0 glossary C173 PARTIAL calibration
+20:02:12 DECIDE picked none caught-up not mint fault, no new ask, reprint A-49 A-54
+20:02:29 step 7 RUN python3 plans/context/jobcommit.py TLDR-P1959 Production-1959-picked-none --files plans/hq/lane_tldr/Production/20261216-1959.md plans/hq/lane_tldr/Production/20261216-1959.session.log plans/hq/asks.jsonl --author ravi

@@ -1243,7 +1243,7 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
         _pc = {PRE + 'plan/PIPELINE.md': _c} if _c is not None else {}
         pipe_errs = [e.replace(PRE, 'plans/') for e in
                      bg.pipeline_errs([PRE + 'plan/PIPELINE.md'], _pc)]
-    # RULES 16-18 MIRRORS (MAIN-1902j, Noema n-2276/n-2279): reuse the
+    # RULES 16-19 MIRRORS (MAIN-1902j + MAIN-1953w, Noema n-2276/n-2279/n-2287): reuse the
     # shared batch_gate checks (imported, not copied) at enqueue time.
     # 16 work-claim pairing: a singleton shared object (OBJECT_DASHBOARD,
     # OBJECT_REGISTER, batch_gate, lane_wake, jobs engine) needs its
@@ -1258,6 +1258,11 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
     # carrying a temporary degradation needs exactly one expiry: line,
     # future ISO or 'when <path> lands' with the event still pending;
     # batch_gate.py and this file are exempt (both carry the plants).
+    # 19 append-only registry (queueR312 n-2287): a context/assets/
+    # registry*.json in the set must parse {entries:[...]}, no dup id,
+    # and preserve every landed entry verbatim -- appends only; landed
+    # content from existing_contents (tests) or mirror FETCH_HEAD; an
+    # overwrite whose landed content is unprovable refuses unproven.
     mirror_errs = []
     if bg is not None:
         _singleton_rels = {k[len('plans/'):] for k in bg.SINGLETONS}
@@ -1266,8 +1271,9 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
                         if re.match(r'hq/inbox_noema/n-\d+(?:-[^/]*)?\.md$', r, re.I)]
         _pys = [r for r in rels if r.endswith('.py')
                 and r not in ('context/jobcommit.py', 'core/jobs/batch_gate.py')]
+        _regs = [r for r in rels if bg.REGISTRY_RX.search(PRE + r)]
         _cmap = {}
-        for r in _locks + _noema_notes + _pys:
+        for r in _locks + _noema_notes + _pys + _regs:
             _c = _content(r)
             if _c is not None:
                 _cmap[PRE + r] = _c
@@ -1291,6 +1297,17 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
             mirror_errs += bg.note_action_errs(manifest, _ex, _cmap)
         if _pys and any(bg.TEMP_RX.search(_cmap.get(PRE + r, '')) for r in _pys):
             mirror_errs += bg.expiry_errs(manifest, _existing(), _cmap)
+        if _regs:
+            _ec = {}
+            for r in _regs:
+                if existing_contents is not None:
+                    if r in existing_contents:
+                        _ec[PRE + r] = existing_contents[r]
+                elif PRE + r in _existing():
+                    _old = _landed_content(r)
+                    if _old is not None:
+                        _ec[PRE + r] = _old
+            mirror_errs += bg.registry_errs(manifest, _existing(), _cmap, _ec)
         mirror_errs = [e.replace(PRE, 'plans/') for e in mirror_errs]
     if not any(_INBOX_GATE_RX.match(r) or _LANE_RESP_GATE_RX.match(r)
                or r == 'hq/HQ.json' for r in rels):
@@ -1468,6 +1485,36 @@ def test_inbox_batch_gate():
     case('rule18: jobcommit plants exempt', inbox_batch_gate_errors(
         ['context/jobcommit.py'], set(), [],
         {'context/jobcommit.py': '# temporary degradation\n'}) == [])
+    _reg = 'context/assets/registry-test-ravi.json'
+    _e1 = {'id': 'ADOPT-U1', 'sha': 'a'}; _e2 = {'id': 'ADOPT-U2', 'sha': 'b'}
+    _old_reg = json.dumps({'entries': [_e1, _e2]})
+    case('rule19: append ok', inbox_batch_gate_errors(
+        [_reg], {PRE + _reg}, [],
+        {_reg: json.dumps({'entries': [_e1, _e2, {'id': 'ADOPT-U3', 'sha': 'c'}]})},
+        existing_contents={_reg: _old_reg}) == [])
+    case('rule19: deletion refused', any(
+        'rule 19' in e and 'deleted' in e for e in inbox_batch_gate_errors(
+            [_reg], {PRE + _reg}, [],
+            {_reg: json.dumps({'entries': [_e2]})},
+            existing_contents={_reg: _old_reg})))
+    case('rule19: mutation refused', any(
+        'rule 19' in e and 'mutated' in e for e in inbox_batch_gate_errors(
+            [_reg], {PRE + _reg}, [],
+            {_reg: json.dumps({'entries': [{'id': 'ADOPT-U1', 'sha': 'z'}, _e2]})},
+            existing_contents={_reg: _old_reg})))
+    case('rule19: dup id refused', any(
+        'rule 19' in e for e in inbox_batch_gate_errors(
+            [_reg], set(), [],
+            {_reg: json.dumps({'entries': [_e1, _e1]})})))
+    case('rule19: unparseable refused', any(
+        'rule 19' in e for e in inbox_batch_gate_errors(
+            [_reg], set(), [], {_reg: '{bad'})))
+    case('rule19: overwrite unproven refused', any(
+        'rule 19' in e and 'unproven' in e for e in inbox_batch_gate_errors(
+            [_reg], {PRE + _reg}, [], {_reg: _old_reg},
+            existing_contents={})))
+    case('rule19: first registry ok', inbox_batch_gate_errors(
+        [_reg], set(), [], {_reg: _old_reg}) == [])
     case('non-numeric note exempt',
          inbox_batch_gate_errors(['hq/inbox_ravi/r-git-123.md'], set(), []) == [])
     resp = 'hq/lane_tldr/Context/20261216-9999-resp.md'
@@ -1686,7 +1733,7 @@ def main(argv):
             for _e in _ibg: print(f'jobcommit: REFUSED {job_id} - {_e}')
             print('jobcommit: fix the refused item above (alloc pairing: note + _alloc '
                   'lock same --files set; rule 16 work-claim lock; rule 17 found/did '
-                  'binding; rule 18 expiry), then commit again')
+                  'binding; rule 18 expiry; rule 19 append-only registry), then commit again')
             return 34
     hits = find_jobs(job_id)
     _rl_rels = [os.path.relpath(p, os.path.realpath(L)) for p in extra_present + extra_deletes]
@@ -2074,7 +2121,7 @@ def main(argv):
         for _e in _ibg: print(f'jobcommit: REFUSED {job_id} - {_e}')
         print('jobcommit: fix the refused item above (alloc pairing: note + _alloc '
               'lock same --files set; rule 16 work-claim lock; rule 17 found/did '
-              'binding; rule 18 expiry), then commit again')
+              'binding; rule 18 expiry; rule 19 append-only registry), then commit again')
         return 34
     e = gitq.enqueue(job_id, f'{stage}/{status}: {what}', author, files, deletes=delete_rels)
     _del = f', {len(e["deletes"])} deletions' if e.get('deletes') else ''

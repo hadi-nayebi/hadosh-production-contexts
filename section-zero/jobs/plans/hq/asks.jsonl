@@ -291,3 +291,16 @@
 {"ev": "concept", "id": "A-60", "concept": "C319", "ts": "2026-12-17T01:03:15Z"}
 {"ev": "concept", "id": "A-61", "concept": "C147", "ts": "2026-12-17T01:03:15Z"}
 {"ev": "concept", "id": "A-62", "concept": "C375", "ts": "2026-12-17T01:03:15Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T01:04:09Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T01:04:10Z"}
+{"ev": "add", "id": "A-63", "job": "sz-manifesto-hourly", "kind": "NOEMA", "resp": "growth", "what": "PDF-LEGIBILITY v17 owner fix: pass-with-null no_lettering + >=1080px measure, owner scores L5xI4=20 first; A-38 anchor pair mints only on v17+", "evidence": "v16 lines 31,64-65,69: render 360-430px, caption_px null refuses pass; approved U2 11/16 null U3 13 null; 0 open v16 instances, bump stales zero", "ts": "2026-12-17T01:04:31Z"}
+{"ev": "add", "id": "A-64", "job": "sz-manifesto-hourly", "kind": "WORKER", "resp": "truth", "what": "PDF-FRESH-CHECK scope pinning for V3/V6/V22/V38/V43/S1/S6 + panel bar at next bump; R3/R4 divergence is the finding, no star on agreement", "evidence": "R3 U9 ravi 0.759/19FAIL vs noema 0.81/15FAIL; R4 U12 0.711/24 vs 0.795/17; same PDF/transcript/standards shas both sides", "ts": "2026-12-17T01:04:32Z"}
+{"ev": "add", "id": "A-65", "job": "sz-manifesto-hourly", "kind": "MINT", "resp": "allocation", "what": "mint ASSET-ADOPT depth for ravi-builder/ravi-reviewer lanes (RED LANE EMPTY, depth 1/2)", "evidence": "PIPELINE 19:51 EST: ravi lanes 0 claimable while ASSET-ADOPT 1/5 owed; noema lanes 2+2 claimable", "ts": "2026-12-17T01:04:32Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T01:04:46Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T01:04:46Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T01:05:11Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T01:05:11Z"}
+{"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T01:05:34Z"}
+{"ev": "lens", "job": "sz-dashboard-30min", "resp": "allocation", "ts": "2026-12-17T01:05:35Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T01:06:59Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T01:06:59Z"}

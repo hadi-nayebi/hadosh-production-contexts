@@ -1500,11 +1500,11 @@
    "definition": "The worker's final record that its outputs exist and pass checks, before review.",
    "source": "engine",
    "where": "seal_validator.py",
-   "status": "IMPLEMENTED",
-   "evidence": "in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged",
+   "status": "PARTIAL",
+   "evidence": "2026-12-16 20:05: seal history line double plans/plans/ prefix on u4p2-P1-ravi-R1",
    "aliases": "",
    "id": "C114",
-   "last_checked": "2026-12-16T17:43"
+   "last_checked": "2026-12-16T20:05"
   },
   {
    "term": "Submit record path",
@@ -1817,11 +1817,11 @@
    "definition": "One round where both sides passed the same version on the same input and cross-reviews passed.",
    "source": "Hadi 2026-12-15 21:07",
    "where": "star_ledger.py",
-   "status": "IMPLEMENTED",
-   "evidence": "30 recorded",
+   "status": "PARTIAL",
+   "evidence": "2026-12-16 20:05 lifecycle audit: star_ledger.py:336 decides reviewer from first word of free-text by (8 DONE reviews signed main/ravi/Context never count); :265 hand-written history lines count as reviews",
    "aliases": "",
    "id": "C137",
-   "last_checked": "2026-12-16T18:40"
+   "last_checked": "2026-12-16T20:05"
   },
   {
    "term": "Five stars to graduate",
@@ -1830,11 +1830,11 @@
    "definition": "A type needs five stars plus a real-path round on both sides.",
    "source": "Hadi 22:55; D19",
    "where": "star_ledger.py",
-   "status": "IMPLEMENTED",
-   "evidence": "ledger",
+   "status": "PARTIAL",
+   "evidence": "2026-12-16 20:05: graduation only in derived star_ledger.json; type files still status draft-for-review e.g. job_types/pdf/PDF-PANEL-IMAGE.md:7",
    "aliases": "",
    "id": "C138",
-   "last_checked": "2026-12-16T18:40"
+   "last_checked": "2026-12-16T20:05"
   },
   {
    "term": "Star hold",
@@ -2035,11 +2035,11 @@
    "definition": "Once a type graduates, every remaining instance for this video is minted and worked.",
    "source": "Hadi 2026-12-16 03:13",
    "where": "mint_followons.py",
-   "status": "IMPLEMENTED",
-   "evidence": "SEG-* production ~98% done",
+   "status": "PARTIAL",
+   "evidence": "2026-12-16 20:05: only 2 held production instances carry machine-readable release_when (pre-mint MAIN-1945p in flight)",
    "aliases": "",
    "id": "C150",
-   "last_checked": "2026-12-16T18:40"
+   "last_checked": "2026-12-16T20:05"
   },
   {
    "term": "Follow-on minting",
@@ -2340,11 +2340,11 @@
    "definition": "Counts findings per type and flags ones seen twice with no fix.",
    "source": "12-16",
    "where": "core/jobs/lessons.py",
-   "status": "IMPLEMENTED",
-   "evidence": "47 open actions found",
+   "status": "PARTIAL",
+   "evidence": "2026-12-16 20:05: tool exists but input empty: 264 lesson: none vs 1 real lesson in responses; checker accepts none unchallenged",
    "aliases": "",
    "id": "C168",
-   "last_checked": "2026-12-16T18:40"
+   "last_checked": "2026-12-16T20:05"
   },
   {
    "term": "Calibration on known answers",
@@ -2862,11 +2862,11 @@
    "definition": "Both leads share one 5,000/hour GitHub budget, so commits are batched and workers never call GitHub.",
    "source": "Hadi 2026-12-11 22:40",
    "where": "pusher, ghbudget.py",
-   "status": "IMPLEMENTED",
-   "evidence": "rate-limit adaptive",
+   "status": "PARTIAL",
+   "evidence": "2026-12-16 20:05: only 5000/h pool guarded, not GitHub 500/h content-creation limit; 403 at 19:32:49; pace guard MAIN-1958c queued",
    "aliases": "",
    "id": "C204",
-   "last_checked": "2026-12-16T18:40"
+   "last_checked": "2026-12-16T20:05"
   },
   {
    "term": "Non-truncating fetch",
@@ -2888,11 +2888,11 @@
    "definition": "Keeps local working tree in step with GitHub, file by file.",
    "source": "2026-12-15 15:05",
    "where": "context/branchsync.py",
-   "status": "IMPLEMENTED",
-   "evidence": "in git",
+   "status": "PARTIAL",
+   "evidence": "2026-12-16 20:05: 63 job-instance files unsynced up to 14h (double-DONE/double-KILLED resolver deadlock); fix MAIN-1958c queued",
    "aliases": "",
    "id": "C206",
-   "last_checked": "2026-12-16T18:40"
+   "last_checked": "2026-12-16T20:05"
   },
   {
    "term": "Lane",

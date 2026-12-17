@@ -1,0 +1,211 @@
+[
+ {
+  "job_id": "MAIN-2000g",
+  "author": "ravi",
+  "files": [
+   "hq/HADI_SHARED.jsonl",
+   "hq/inbox_ravi/_alloc/r-1315.lock",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 31,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary C110/C278 regressed; share Hadi 19:59",
+  "enqueued_at": 1797469250.6949232
+ },
+ {
+  "job_id": "MAIN-1946r",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/_workclaims/jobs-engine.lock",
+   "hq/asks.jsonl",
+   "job_instances/ASSET-ADOPT-U7T-noema-R6.md",
+   "job_instances/ASSET-ADOPT-U7T-ravi-R6.md",
+   "job_types/_plan_jobs/mint_queue.json"
+  ],
+  "deletes": [],
+  "lines_added": 246,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-52: mint-time evidence gate in jobs.py (evidence cites asset_path verbatim, shas recompute, duplicate registry refuses; 6 plants, selftest 217/217) + R6 pair invalidated, R8 reminted both sides, R7 fills repaired, A-52 closed",
+  "enqueued_at": 1797469339.6829906
+ },
+ {
+  "job_id": "TLDR-P1959",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Production/20261216-1959.md",
+   "hq/lane_tldr/Production/20261216-1959.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1959 picked none caught up",
+  "enqueued_at": 1797469356.8682017
+ },
+ {
+  "job_id": "ESC-A52-REF-1946",
+  "author": "ravi",
+  "files": [
+   "context/units/unit-07/REF.md",
+   "context/units/unit-08/REF.md",
+   "jobs/ctx/71491.md"
+  ],
+  "deletes": [],
+  "lines_added": 16,
+  "lines_removed": 0,
+  "beat_bytes": {
+   "REF.md": [
+    12190,
+    12488
+   ]
+  },
+  "steps": [],
+  "stage": "?",
+  "status": "pending",
+  "what": "A-52: REF.md U7/U8 cite asset_path in full (evidence for ASSET-ADOPT R8/R7; PDFs uploaded to git 0f5f9d7/21b0ad3)",
+  "enqueued_at": 1797469363.9205892
+ },
+ {
+  "job_id": "MAIN-1953w",
+  "author": "ravi",
+  "files": [
+   "context/jobcommit.py",
+   "core/jobs/lane_wake.py",
+   "plan/PIPELINE_BOARD.md"
+  ],
+  "deletes": [],
+  "lines_added": 345,
+  "lines_removed": 84,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "rule-19 append-only registry mirror in jobcommit (n-2287) + PIPELINE_BOARD regen fresh git 23f0a8548 + lane_wake kill-scan owner-side wiring (n-2307)",
+  "enqueued_at": 1797469379.6169403
+ },
+ {
+  "job_id": "TLDR-1958",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-1957-resp.md",
+   "hq/lane_tldr/TestB/20261216-1957-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 22,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 1957 accept",
+  "enqueued_at": 1797469405.408912
+ },
+ {
+  "job_id": "TLDR-1959",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-1959-resp.md",
+   "hq/lane_tldr/Context/20261216-1959-resp.session.log",
+   "hq/lane_tldr/Context/20261216-1959.md",
+   "hq/lane_tldr/Context/20261216-1959.session.log",
+   "job_instances/PDF-PANEL-IMAGE-u4p2-P3-noema-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 76,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 1959 cross-review PDF-PANEL-IMAGE-u4p2-P3-noema-R1 verdict yes DONE; picked none, A-47/A-58 repeat"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1959",
+  "enqueued_at": 1797469409.725937
+ },
+ {
+  "job_id": "MAIN-2005n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1316.lock",
+   "hq/inbox_ravi/r-1316.md"
+  ],
+  "deletes": [],
+  "lines_added": 8,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "dashboard timeout + peer audit",
+  "enqueued_at": 1797469418.7948463
+ },
+ {
+  "job_id": "TLDR-P2002",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Production/20261216-2002.md",
+   "hq/lane_tldr/Production/20261216-2002.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 39,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2002 picked none caught up",
+  "enqueued_at": 1797469546.1891606
+ },
+ {
+  "job_id": "SYNC-MERGE-2006",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pipeline.py"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2006",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/lane_tldr/Production/20261216-1959-resp.md",
+   "hq/team_ravi/context-20261216-2004__context__2004.md",
+   "hq/team_ravi/production-20261216-2003__production__2003.md",
+   "hq/team_ravi/testb-20261216-2003__testb__2003.md"
+  ],
+  "deletes": [],
+  "lines_added": 91,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

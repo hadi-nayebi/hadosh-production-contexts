@@ -1,0 +1,20 @@
+session_id: prod-worker-20261216-2002-a91f
+20:03:15 step 1 RUN cd ~/workspace/section-zero/polish && date; head OPS-LANE-TLDR.md
+20:03:15 step 1 EXIT 0 OPS-LANE-TLDR v11 read
+20:03:30 step 2 RUN ls -t plans/hq/lane_tldr/Production/ | head -20
+20:03:30 step 2 EXIT 0 previous 1959 TLDR+resp present
+20:03:30 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo mirror)
+20:03:33 step 3 EXIT 0 FETCH_HEAD 6190ebee5 queueR317 claim pipeline-caughtup
+20:03:40 step 4 RUN cat 20261216-1959.md and -resp.md
+20:03:40 step 4 EXIT 0 previous picked none caught-up, resp present
+20:03:57 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2002 --side ravi --run-kind production --claim
+20:04:31 step 5 EXIT 4 lane_wake result above
+20:04:45 step 6 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+20:04:59 step 6 EXIT 0 asks seen; open A-49 A-54 REPEATED; lens growth
+20:04:59 step 7 RUN grep PIPELINE/coverage heads
+20:05:10 step 7 EXIT 0 PIPELINE 00:51Z PRODUCTION CAUGHT UP 7 graduated 267 DONE 0 open; coverage gaps held C173
+20:05:10 DECIDE picked none is caught-up not mint fault; no new MINT ask; reprint A-49 A-54
+20:05:37 step 8 RUN write plans/hq/lane_tldr/Production/20261216-2002.md
+20:05:37 step 8 EXIT 0 TLDR written
+20:05:44 step 9 RUN python3 plans/context/jobcommit.py TLDR-P2002 "Production 2002 picked none caught up" --files plans/hq/lane_tldr/Production/20261216-2002.md plans/hq/lane_tldr/Production/20261216-2002.session.log plans/hq/asks.jsonl --author ravi
+20:05:46 step 9 EXIT 0 jobcommit TLDR-P2002

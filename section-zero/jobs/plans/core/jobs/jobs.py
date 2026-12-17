@@ -681,6 +681,45 @@ def mint(tid, fill):
         _bad = [b for b in _bids if not re.search(r"(?<![A-Za-z0-9.])" + re.escape(b) + r"(?![A-Za-z0-9.])", _ttext)]
         if _bad:
             raise SystemExit(f"mint {tid}: beat_ids {_bad} do not appear as whole tokens in {_tpath} — off-by-one mint refuses here, not at seal (n-2212, ASSET-PLAN R8)")
+    # A-52 (ASSET-ADOPT U7T R6 BLOCKED both sides, Context idle 6 wakes):
+    # the type's step-2 evidence check (evidence cites asset_path verbatim,
+    # evidence_sha recomputed, asset present, no duplicate registry entry)
+    # ran only after claim. Dry-run it at mint for any fill naming
+    # evidence_path + asset_path: bad evidence refuses here, never seals
+    # CLAIMABLE to BLOCK on a lane. Paths resolve as-is, plans-root-relative
+    # (plans/ prefix stripped), or polish-relative; unresolvable refuses —
+    # mint on a synced tree, never seal unverifiable evidence.
+    _ev, _asset = fill.get("evidence_path"), fill.get("asset_path")
+    if _ev and _asset:
+        _plans = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        def _resolve(p):
+            for c in (str(p), os.path.join(_plans, re.sub(r"^plans/", "", str(p))),
+                      os.path.join(os.path.dirname(_plans), str(p))):
+                if os.path.isfile(c): return c
+            return None
+        _evf, _af = _resolve(_ev), _resolve(_asset)
+        if not _evf:
+            raise SystemExit(f"mint {tid}: evidence_path {_ev} not found on this tree — evidence unverifiable at mint (A-52); sync or fix the fill")
+        if not _af:
+            raise SystemExit(f"mint {tid}: asset_path {_asset} not found on this tree — asset must be live before adoption mints (A-52)")
+        import hashlib as _hev
+        _evsha = str(fill.get("evidence_sha") or "")
+        if re.fullmatch(r"[0-9a-f]{64}", _evsha) and _hev.sha256(open(_evf, "rb").read()).hexdigest() != _evsha:
+            raise SystemExit(f"mint {tid}: evidence_sha does not recompute from {_ev} — refill from the evidence bytes (A-52)")
+        if str(_asset) not in open(_evf, encoding="utf-8", errors="replace").read():
+            raise SystemExit(f"mint {tid}: evidence {_ev} does not cite asset_path {_asset} verbatim (basename only refuses) — fix the evidence file or pick another input (A-52, U7T R6 BLOCKED both sides)")
+        _pdfsha = str(fill.get("pdf_sha") or "")
+        if fill.get("pdf_path") == _asset and re.fullmatch(r"[0-9a-f]{64}", _pdfsha) \
+                and _hev.sha256(open(_af, "rb").read()).hexdigest() != _pdfsha:
+            raise SystemExit(f"mint {tid}: pdf_sha does not recompute from asset_path {_asset} — refill from the asset bytes (A-52)")
+        _regf = _resolve(fill.get("registry_file")) if fill.get("registry_file") else None
+        if _regf and fill.get("plan_row"):
+            try: _entries = json.load(open(_regf)).get("entries") or []
+            except Exception: _entries = []
+            _dup = [e.get("id") for e in _entries if isinstance(e, dict)
+                    and (e.get("id") == fill["plan_row"] or e.get("asset_path") == _asset)]
+            if _dup:
+                raise SystemExit(f"mint {tid}: registry {fill['registry_file']} already carries {_dup} for plan_row/asset_path — duplicate adoption refuses at mint (A-52)")
     if tfm.get("subgroup", "").startswith("containers") is False and tfm.get("kind") == "atomic" and not (fill.get("target_paths") or fill.get("may_create_paths")) and any(f.endswith(".json") for f in fill["target_files"]):
         raise SystemExit(f"mint {tid}: JSON target without target_paths/may_create_paths")
     # queueR302 (r-1208/r-1211): production mint of an ungraduated type
@@ -717,7 +756,8 @@ def mint(tid, fill):
                             f"{_exc!r} names no DESIGN_LOG row + both leads (r-1213) — held")
             else:
                 fill = dict(fill, held_on=f"{tid} not graduated (star ledger) — production "
-                            "instance held until graduation, then reactivate (r-1208)")
+                            "instance held until graduation, then released by readiness (r-1208, MAIN-1945p)")
+            fill = dict(fill, release_when=f"graduated:{tid}")  # MAIN-1945p auto-release at graduation
     fm = dict(tfm)
     fm.update(fill)
     fm["type_version"] = tfm.get("version", 1)
@@ -790,8 +830,74 @@ def _chain_wait(d, fms, st, root="."):
         if not os.path.exists(os.path.join(root, sp)) and sp not in produced: return False
     return True
 
+# MAIN-1945p (Hadi 2026-12-16 19:40: "start creating production level minting
+# jobs so that as your graduations jobs are graduating, they can start to pick
+# up on them"): production is pre-minted HELD while its type is in testing,
+# carrying release_when: graduated:<TYPE>. The legacy r-1208 held_on
+# "<TYPE> not graduated" form is read as the same condition, so both sides'
+# older pre-mints release without editing the other side's files. Release
+# runs at the top of readiness (every lane wake): graduated in the star
+# ledger + no active production hold (C173) + instance pinned at the type's
+# current version -> HELD->PENDING, then readiness's input check decides
+# CLAIMABLE or HELD-on-inputs in the same pass. A stale pin stays HELD with a
+# remint note (never runs an old version as production). Ledger or type
+# unreadable = stay HELD (fail closed).
+def graduated_set():
+    for _cand in (os.environ.get("SZ_STAR_LEDGER"),
+                  os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+                      os.path.abspath(__file__)))), "job_types", "_plan_jobs", "star_ledger.json"),
+                  "plans/job_types/_plan_jobs/star_ledger.json"):
+        if _cand and os.path.exists(_cand):
+            try:
+                return {j["type"] for j in json.load(open(_cand)).get("jobs") or [] if j.get("graduated")}
+            except Exception:
+                return set()
+    return set()
+
+def release_condition(fm):
+    """The type a HELD production instance waits to graduate, or None."""
+    rw = str(fm.get("release_when") or "").strip()
+    m = re.fullmatch(r"graduated:([A-Z0-9][A-Z0-9-]*)", rw)
+    if m: return m.group(1)
+    if fm.get("run_kind") == "production" and fm.get("type_id") and \
+            str(fm.get("held_on") or "").startswith(f"{fm['type_id']} not graduated"):
+        return fm["type_id"]
+    return None
+
+LAST_RELEASED = []   # MAIN-1945p: ids the last release_graduated() flipped, for the caller's commit
+
+def release_graduated(grad=None, holds=None, insts=None):
+    global LAST_RELEASED
+    if grad is None: grad = graduated_set()
+    if holds is None:
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import production_holds; holds = production_holds.load()
+        except Exception as e:
+            holds = {"__broken__": str(e)}
+    out = []
+    for p, fm, body in (insts if insts is not None else list(all_inst())):
+        if fm.get("lifecycle") != "HELD" or fm.get("run_kind") != "production": continue
+        t = release_condition(fm)
+        if not t or t not in grad or t in holds or "__broken__" in holds: continue
+        try:
+            cur = read(type_path(fm["type_id"]))[0].get("version")
+        except (SystemExit, Exception):
+            continue
+        if str(fm.get("type_version")) != str(cur):
+            note = f"{t} graduated at v{cur}; instance pinned v{fm.get('type_version')} - remint at v{cur}, never run the old pin as production (MAIN-1945p)"
+            if fm.get("held_on") != note:
+                fm["held_on"] = note; write(p, fm, body)
+            continue
+        fm["held_on"] = ""; fm["release_when"] = ""
+        move(fm, "PENDING", f"released: {t} graduated (MAIN-1945p)"); write(p, fm, body)
+        out.append(fm["instance_id"])
+    LAST_RELEASED = list(out)
+    return out
+
 def readiness(root="."):
     _all = list(all_inst())
+    release_graduated(insts=_all)   # MAIN-1945p: one read pass; released fms are mutated in place, the loop below sees PENDING
     st = {fm["instance_id"]: fm.get("lifecycle") for _, fm, _ in _all}
     fms = {fm["instance_id"]: fm for _, fm, _ in _all}
     out = []
@@ -1066,10 +1172,38 @@ def seal(iid, output):
             f"Film-Delta: <none|what>\nSystem-Delta: <none|what>\nSeal-Output: {output}\nSeal-Review: pending\n"
             f"Own-Minutes: {fm['own_minutes']}\nSchema-Version: 1")
 
+_LANE_WORKER_RX = re.compile(r"^(?:(?:ravi|noema)-)?(?:Context|Execute|Forward|Learning|Production|Reviews|TestB)-\d{3,4}[a-z]?$", re.I)
+
+def _review_gate(fm, by, verdict):
+    """MAIN-1950r (Hadi 2026-12-16 19:47: review is the side chat's responsibility).
+    `review` is the instance's single closing stamp. Two rules:
+    (1) a lane WORKER claim id (Context-1828, ravi-TestB-1919) never stamps a review:
+        the worker does the job, the side-chat agent (<Lane>-agent) reviews it.
+    (2) on a TEST instance, verdict yes closes DONE only for the OTHER side's
+        cross-review (reviewer's first token = the other side, star_ledger.review_ok);
+        an own-side yes would take the cross-review slot with no star path
+        (ASSET-ADOPT-U6T-ravi-R5, u4p2-P1-ravi-R1 by Context-agent). The side chat's own
+        review is `side_review.py stamp` (stays SUBMITTED). verdict no stays open to
+        the own side: the RESPOND FAIL path rejects + mints -R."""
+    if _LANE_WORKER_RX.match(by or ""):
+        raise SystemExit(f"review refused: {by} is a lane worker claim id — workers never review; "
+                         f"the side-chat agent stamps (--by <Lane>-agent / <side>-<Lane>-agent)")
+    if verdict == "yes" and (fm.get("run_kind") or "test") == "test":
+        s = (fm.get("side") or "").lower()
+        if s not in ("ravi", "noema"):
+            _m = re.search(r"-(ravi|noema)(-|$)", fm.get("instance_id", "")); s = _m.group(1) if _m else ""
+        t = (by or "").split("-")[0].lower()
+        if s in ("ravi", "noema") and t != ("noema" if s == "ravi" else "ravi"):
+            raise SystemExit(f"review refused: test run {fm.get('instance_id')} ({s} side) closes DONE only by the "
+                             f"other side's cross-review (--by {'noema' if s == 'ravi' else 'ravi'}-...); the side chat's "
+                             f"own review is: python3 plans/core/jobs/side_review.py stamp {fm.get('instance_id')} "
+                             f"--by <Lane>-agent --verdict yes --evidence ...")
+
 def review(iid, by, verdict, evidence, hold=""):
     if hold and verdict != "no": raise SystemExit("review --hold only with verdict no (C113 held redo)")
     p = inst_path(iid); fm, body = read(p)
     if by == fm.get("claimed_by"): raise SystemExit("reviewer is the maker")
+    _review_gate(fm, by, verdict)
     if fm.get("lifecycle") in ("SUBMITTED", "SEALED"): move(fm, "IN_REVIEW", f"by {by}")
     t = now(); fm["reviewed_at"] = iso(t)  # D15: top-level stamp, wait decomposition
     if fm.get("done_at"):
@@ -1353,6 +1487,42 @@ def selftest():
     ok += expect_fail(mint, "T-FILL", {"instance_id": "BEATBAD", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "unit_transcript": _tx, "beat_ids": "B021,B022"})  # n-2212 off-by-one beat_id refused at mint (R8 shape)
     ok += expect_fail(mint, "T-FILL", {"instance_id": "BEATNOTX", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "beat_ids": ["B022"]})  # n-2212 beat_ids without transcript refused
     assert mint("T-FILL", {"instance_id": "BEATOK", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "unit_transcript": _tx, "beat_ids": "B022,B035.1,B036"}) == "BEATOK"; ok += 1  # n-2212 whole-token beat_ids mint (B035.1 not matched by B035)
+    # A-52 evidence dry-run at mint: basename-only evidence, wrong
+    # evidence_sha, missing asset, duplicate registry entry all refuse;
+    # full-path citation with recomputing shas mints (U7T R6 shape).
+    import hashlib as _hev2
+    _assetp = os.path.join(d, "src", "asset.pdf"); open(_assetp, "wb").write(b"%PDF-plant")
+    _evbad = os.path.join(d, "src", "REF-bad.md"); open(_evbad, "w").write("names asset.pdf only\n")
+    _evgood = os.path.join(d, "src", "REF-good.md"); open(_evgood, "w").write(f"cites {_assetp} in full\n")
+    _evbase = {"objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"],
+               "asset_path": _assetp, "plan_row": "ADOPT-PLANT",
+               "resolve": {"asset_path": _assetp, "evidence_path": _evgood,
+                           "evidence_sha": _hev2.sha256(open(_evgood, "rb").read()).hexdigest(),
+                           "pdf_sha": _hev2.sha256(b"%PDF-plant").hexdigest()}}
+    write(os.path.join(TYPES, "json", "T-EV.md"), {"type_id": "T-EV", "version": 1, "kind": "atomic", "subgroup": "audio-line",
+          "default_lane": "context", "side_chats": ["context"], "estimated_minutes": 8,
+          "deliverables": [{"kind": "registry_entry", "path": "u.md",
+                            "check": "test \"$(sha256sum <asset_path>)\" = \"<pdf_sha>\" && test \"$(sha256sum <evidence_path>)\" = \"<evidence_sha>\""}]}, "# body\n")
+    ok += expect_fail(mint, "T-EV", dict(_evbase, instance_id="EVBAD", evidence_path=_evbad,
+                      evidence_sha=_hev2.sha256(open(_evbad, "rb").read()).hexdigest()))  # A-52 basename-only evidence refused
+    ok += expect_fail(mint, "T-EV", dict(_evbase, instance_id="EVSHA", evidence_path=_evgood,
+                      evidence_sha="0" * 64))  # A-52 evidence_sha not recomputing refused
+    ok += expect_fail(mint, "T-EV", dict(_evbase, instance_id="EVMISS", evidence_path=_evgood,
+                      evidence_sha=_hev2.sha256(open(_evgood, "rb").read()).hexdigest(),
+                      asset_path=os.path.join(d, "src", "gone.pdf")))  # A-52 missing asset refused
+    _regp = os.path.join(d, "src", "registry-plant.json")
+    json.dump({"entries": [{"id": "ADOPT-PLANT", "asset_path": _assetp}]}, open(_regp, "w"))
+    ok += expect_fail(mint, "T-EV", dict(_evbase, instance_id="EVDUP", evidence_path=_evgood,
+                      evidence_sha=_hev2.sha256(open(_evgood, "rb").read()).hexdigest(),
+                      registry_file=_regp))  # A-52 duplicate registry entry refused
+    json.dump({"entries": []}, open(_regp, "w"))
+    ok += expect_fail(mint, "T-EV", dict(_evbase, instance_id="EVPDF", evidence_path=_evgood,
+                      evidence_sha=_hev2.sha256(open(_evgood, "rb").read()).hexdigest(),
+                      pdf_path=_assetp, pdf_sha="0" * 64))  # A-52 pdf_sha not recomputing refused
+    assert mint("T-EV", dict(_evbase, instance_id="EVOK", evidence_path=_evgood,
+                evidence_sha=_hev2.sha256(open(_evgood, "rb").read()).hexdigest(),
+                pdf_path=_assetp, pdf_sha=_hev2.sha256(b"%PDF-plant").hexdigest(),
+                registry_file=_regp)) == "EVOK"; ok += 1  # A-52 full-path evidence mints
     ok += expect_fail(mint, "T-FILL", {"instance_id": "SRC64", "objective": "x", "source": [{"path": "src/t.md", "sha": "a" * 64}], "target_files": ["u.md"]})  # watchdog1203 sha256-form source pin refused
     ok += expect_fail(mint, "T-FILL", {"instance_id": "TSHA64", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "transcript_sha": "b" * 64})  # watchdog1203 sha256-form *_sha refused (SEG-IMAGE U13 shape)
     a = mint("T-FILL", {"instance_id": "A", "objective": "fill", "source": [{"path": os.path.join(d, "src", "t.md")}],
@@ -1629,6 +1799,41 @@ def selftest():
         fm = claim("S-CONV", "w9")
         assert fm["skill_sha"] == _h.sha256(b"craft line\n").hexdigest() and fm["skill_path"].endswith("T2.skill.md"); ok += 1
     finally: globals()["TYPES"] = _types
+    # MAIN-1945p release plants: graduated releases, not-graduated stays HELD,
+    # other type untouched, stale pin stays HELD with remint note, active
+    # production hold blocks, legacy r-1208 held_on form releases too.
+    os.makedirs(os.path.join(TYPES, "rel"), exist_ok=True)
+    for _t, _v in (("RT-A", 3), ("RT-B", 1)):
+        write(os.path.join(TYPES, "rel", _t + ".md"), {"type_id": _t, "version": _v}, "# t\n")
+    def _held(iid, t, v, **kw):
+        f = {"instance_id": iid, "type_id": t, "type_version": v, "lifecycle": "HELD", "run_kind": "production",
+             "held_on": f"{t} not graduated (star ledger)", "release_when": f"graduated:{t}", "source": []}
+        f.update(kw); write(inst_path(iid), f, "# b\n")
+    _held("REL-A", "RT-A", 3); _held("REL-B", "RT-B", 1); _held("REL-STALE", "RT-A", 2)
+    _held("REL-LEG", "RT-A", 3, release_when="")
+    _held("REL-TEST", "RT-A", 3, run_kind="test")
+    assert release_graduated(grad=set(), holds={}) == [] and read(inst_path("REL-A"))[0]["lifecycle"] == "HELD"; ok += 1  # not graduated stays HELD
+    _r = release_graduated(grad={"RT-A"}, holds={"RT-A": {}}); assert _r == [], _r; ok += 1                          # active C173 hold blocks release
+    assert release_graduated(grad={"RT-A"}, holds={"__broken__": "x"}) == []; ok += 1                                # broken hold file fails closed
+    _r = sorted(release_graduated(grad={"RT-A"}, holds={})); assert _r == ["REL-A", "REL-LEG"], _r; ok += 1          # graduated releases (+legacy held_on form)
+    assert read(inst_path("REL-B"))[0]["lifecycle"] == "HELD"; ok += 1                                               # other type untouched
+    _sf = read(inst_path("REL-STALE"))[0]; assert _sf["lifecycle"] == "HELD" and "remint at v3" in _sf["held_on"]; ok += 1  # stale pin never runs
+    assert read(inst_path("REL-TEST"))[0]["lifecycle"] == "HELD"; ok += 1                                            # only production auto-releases
+    assert read(inst_path("REL-A"))[0]["lifecycle"] == "PENDING" and not read(inst_path("REL-A"))[0]["held_on"]; ok += 1
+    readiness("/"); assert read(inst_path("REL-A"))[0]["lifecycle"] == "CLAIMABLE"; ok += 1                          # readiness carries it to CLAIMABLE same pass
+    assert release_condition({"type_id": "X", "run_kind": "production", "held_on": "manual hold"}) is None; ok += 1  # manual holds never auto-release
+    _held("REL-SP", "RT-B", 1); _lg = os.path.join(d, "ledger.json")
+    json.dump({"jobs": [{"type": "RT-B", "graduated": True}]}, open(_lg, "w"))
+    _env0 = os.environ.get("SZ_STAR_LEDGER"); _h0 = os.environ.get("SZ_PRODUCTION_HOLDS")
+    os.environ["SZ_STAR_LEDGER"] = _lg; os.environ["SZ_PRODUCTION_HOLDS"] = os.path.join(d, "noholds.json")
+    try:
+        _u = readiness("/"); assert "REL-SP" in _u and read(inst_path("REL-SP"))[0]["lifecycle"] == "CLAIMABLE", _u; ok += 1  # readiness alone: graduation -> CLAIMABLE in one pass
+    finally:
+        if _env0 is None: os.environ.pop("SZ_STAR_LEDGER", None)
+        else: os.environ["SZ_STAR_LEDGER"] = _env0
+        if _h0 is None: os.environ.pop("SZ_PRODUCTION_HOLDS", None)
+        else: os.environ["SZ_PRODUCTION_HOLDS"] = _h0
+    for _i in ("REL-A", "REL-B", "REL-STALE", "REL-LEG", "REL-TEST", "REL-SP"): os.remove(inst_path(_i))
     # wake0353 read cache: mutation of a returned fm must not poison later reads,
     # an external rewrite (new size) must be seen, write() must invalidate.
     _cp = os.path.join(INST, "CACHE.md"); write(_cp, {"instance_id": "CACHE", "lifecycle": "CLAIMABLE"}, "# b\n")
@@ -1677,6 +1882,19 @@ def selftest():
     assert os.getcwd() == _cwd0; ok += 1                          # manifesto 17:00 cwd restored
     assert _planted_snapshot() == _before, \
         "selftest polluted the caller tree (plans/job_instances planted ids changed)"; ok += 1
+    # MAIN-1950r review gate plants (Hadi 19:47: review is the side chat's; cross-review closes)
+    def _rg(fm, by, v):
+        try: _review_gate(fm, by, v); return True
+        except SystemExit: return False
+    _tr = {"instance_id": "X-ravi-R1", "run_kind": "test"}; _tn = {"instance_id": "X-noema-R1", "run_kind": "test"}
+    assert not _rg(_tr, "Context-agent", "yes"); ok += 1            # own-side lane agent cannot close a test run
+    assert not _rg(_tr, "ravi-tldr1900", "yes"); ok += 1            # own lead cannot close its own test run
+    assert _rg(_tr, "noema-Reviews-agent", "yes"); ok += 1          # other side's cross-review closes
+    assert _rg(_tn, "ravi-Context-agent", "yes"); ok += 1           # ravi lane agent cross-reviews noema run
+    assert _rg(_tr, "Context-agent", "no"); ok += 1                 # own-side FAIL path stays open (reject + -R)
+    assert not _rg(_tn, "ravi-Context-1942", "yes"); ok += 1        # worker claim id never reviews
+    assert not _rg({"instance_id": "P-pool-PROD", "run_kind": "production"}, "Production-1913", "yes"); ok += 1  # worker never seals production
+    assert _rg({"instance_id": "P-pool-PROD", "run_kind": "production"}, "Production-agent", "yes"); ok += 1    # side chat seals production
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")
 
 def quoting_selftest(d, base):

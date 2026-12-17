@@ -218,13 +218,14 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
     for i in inst: by_type[i.get("type_id", "?")].append(i)
     states = Counter(i.get("lifecycle", "?") for i in inst)
     claimable = [i for i in inst if i.get("lifecycle") == "CLAIMABLE"]
-    submitted = [i for i in inst if i.get("lifecycle") == "SUBMITTED"]
+    submitted = [i for i in inst if i.get("lifecycle") in ("SUBMITTED", "IN_REVIEW")]   # MAIN-1950r: IN_REVIEW = side chat reviewed, cross-review owed (C110)
+    in_review = [i for i in inst if i.get("lifecycle") == "IN_REVIEW"]
     out = [f"# PIPELINE — testing / graduated / next (generated {now} by core/jobs/pipeline.py; do not hand-edit)",
            "", f"Instances {len(inst)}: " + ", ".join(f"{k} {v}" for k, v in sorted(states.items()))
            + f". Claimable now {len(claimable)}"
            + " (" + ", ".join(f"{k} {v}" for k, v in sorted(Counter(
                (i.get('side','?') + '/' + (i.get('run_kind') or 'test')) for i in claimable).items())) + ")"
-           + f"; awaiting cross-review {len(submitted)}.",
+           + f"; awaiting review {len(submitted)} (side-chat reviewed, cross-review only: {len(in_review)}).",
            f"Catalog: {catalog_phrase(len(catalog), list(drafts))}; star denominator {5 * len(catalog)}.", ""]
     def rows(types, kind=None):
         for t in types:

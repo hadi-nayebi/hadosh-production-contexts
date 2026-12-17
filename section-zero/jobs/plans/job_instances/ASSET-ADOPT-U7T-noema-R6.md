@@ -92,7 +92,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: ASSET-ADOPT-U7T-noema-R6
 type_version: 6
-lifecycle: BLOCKED
+lifecycle: INVALIDATED
 held_on: 'step1 source missing: plans/context/units/unit-07/unit-07-storyboard-v7.pdf absent from muse/sz-jobs tree at head 4a0f8c60 and pinned blob 6d39bc8a17a0ecefd0a4e8efc958a6de5823c17b GET 404; evidence
   REF.md names basename only, not asset_path verbatim, step2 grep -F exit 1'
 objective: 'ASSET-ADOPT v6 test round R6 (noema): adopt pre-existing unit-07 storyboard PDF plans/context/units/unit-07/unit-07-storyboard-v7.pdf into per-side test registry plans/context/assets/registry-test-noema.json
@@ -156,7 +156,10 @@ history:
 - 2026-12-17T00:17:49+00:00 CLAIMABLE->CLAIMED by Execute-1917
 - '2026-12-17T00:20:11+00:00 CLAIMED->BLOCKED step1 source missing: plans/context/units/unit-07/unit-07-storyboard-v7.pdf absent from muse/sz-jobs tree at head 4a0f8c60 and pinned blob 6d39bc8a17a0ecefd0a4e8efc958a6de5823c17b
   GET 404; evidence REF.md names basename only, not asset_path verbatim, step2 grep -F exit 1'
-kill_at: '2026-12-17T00:27:49+00:00'
+- '2026-12-17T00:57:10+00:00 BLOCKED->INVALIDATED A-52: evidence REF.md cited basename only and storyboard PDF was VM-only (absent from muse/sz-jobs); reminted as R8 after REF full-path fix + PDF uploaded
+  to git'
+kill_at: '2026-12-17T01:04:48+00:00'
+paused_minutes: 37.0
 ---
 
 # ASSET-ADOPT — Adopt a pre-existing live asset into the registry
