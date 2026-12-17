@@ -197,6 +197,12 @@ critique:
   verdict: flagged
   note: 'pass1 (minting side): pins current V44 PatrickHand ASSEMBLE REG5 PDF (pdf+sha 64-hex pair), STANDARDS + PDF-SEGMENT ravi PROD segments.json pinned, same input_sha both copies, depends_on same-side STAMP80 of this round, HELD on Hadi stamp-80 row + APPLY children (applied_notes + sha re-pinned at release), conditional_targets filled FINAL/REJECT, standards_ids from template; accept_output false. Open C13: both copies share canonical STAMPS.md/pdf_score/shared-pack targets - same open design as FINAL100-U6 R5 C13 (A-294/A-307 side-name proposal r-1729, Noema owner view owed); not changed solo.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next1745
+  at: '2026-12-17T22:25:33+00:00'
+  verdict: flagged
+  note: 'other-side critique noema flagged honest: pair identical input_sha 652d51e8, V44 PatrickHand ASSEMBLE-U12-ravi-REG5 sha256 a3ccfc77 pin; C13/A-294 shared canonical targets STAMPS.md + shared approved_units unit-12.pdf/MANIFEST.md/CHANGELOG.md both copies, canonical-owner call owed; held chain exact STAMP80-U12 side R7 DONE >=80 + APPLY consumed + prev stamped + score >=99, none landed; stays HELD no readiness flip'
+  side: noema
 held_count: 1
 history:
 - 2026-12-17T18:24:36+00:00 PLANNED->HELD minted

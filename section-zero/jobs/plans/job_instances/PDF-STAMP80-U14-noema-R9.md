@@ -174,6 +174,12 @@ critique:
   fixes:
   - C46 unpinned producer outputs dropped from source
   - C54 pdf=unit_pdf added beside sha
+- pass: 2
+  by: noema-pipeline-next1745
+  at: '2026-12-17T22:25:33+00:00'
+  verdict: flagged
+  note: 'other-side critique noema flagged honest: pair identical input_sha 7e2d8dd6, V44 PatrickHand ASSEMBLE-U14-ravi-REG5 sha256 bf53f85a pin, deps targeted ASSEMBLE + LEGIBILITY-U14-ravi-R13 DONE; MAJOR dep FRESH-CHECK-U14-ravi-R16 ABSENT at head targeted, owner repoint to real fresh instance or delete+remint per Hadi 14:52; C13/A-294 shared canonical targets unit-14 STAMPS.md + pdf_score_bf53f85a both copies; prev-unit U13 stamp not DONE + Hadi stamp not landed; stays HELD no readiness flip'
+  side: noema
 held_count: 1
 history:
 - 2026-12-17T18:19:31+00:00 PLANNED->HELD minted
