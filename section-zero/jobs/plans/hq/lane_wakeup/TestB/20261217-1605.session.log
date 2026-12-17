@@ -1,0 +1,20 @@
+session_id: e529b159-b868-4742-b1d0-469e61d303d4
+16:06:00 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+16:06:03 step 1 EXIT 0 fresh muse/sz-jobs fetched
+16:06:14 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+16:06:14 step 2 EXIT 0 asks seen recorded
+16:06:14 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+16:06:14 step 3 EXIT 0 asks open recorded
+16:06:14 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+16:06:15 step 4 EXIT 0 lens recorded
+16:06:37 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1605 --side ravi --claim
+16:06:49 step 5 EXIT 5 lane_wake claim output saved scratch/testb1605-lane_wake.txt
+16:07:14 step 6 RUN grep lifecycle/claimed_by PDF-FRESH-CHECK-U12-ravi-R101 instance + ls .files + tail asks-open
+16:07:14 step 6 EXIT 0 own live instance state read
+16:07:14 DECIDE picked none exit5 own live job still running under TestB-1555; no new ask, A-445 already covers overlapping wakes, reprint it
+16:07:44 step 7 RUN python3 build TLDR 20261217-1605.md from asks-open + lane_wake output
+16:07:44 step 7 EXIT 0 TLDR written
+16:08:00 step 8 RUN validate TLDR bound lines once + stamps none/none + ls asks.jsonl mtime
+16:08:01 step 8 EXIT 0 TLDR shape valid
+16:08:11 step 9 RUN python3 plans/context/jobcommit.py TLDR-B1605 "TestB 1605 wakeup picked none exit5 own live" --files plans/hq/lane_wakeup/TestB/20261217-1605.md plans/hq/lane_wakeup/TestB/20261217-1605.session.log plans/hq/asks.jsonl --author ravi
+16:08:13 step 9 EXIT 0 jobcommit queued TLDR-B1605
