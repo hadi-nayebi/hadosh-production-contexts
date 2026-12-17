@@ -1,0 +1,26 @@
+session_id: prod-worker-20261216-2253-2b498758
+22:53:24 DECIDE worker PART A only; stamp 20261216-2253 HHMM 2253
+22:53:30 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse --short FETCH_HEAD
+22:53:34 step 1 EXIT 0 76e619067
+22:53:34 step 2 RUN cat plans/hq/lane_tldr/Production/20261216-2250.md; echo ---RESP---; cat plans/hq/lane_tldr/Production/20261216-2250-resp.md
+22:53:34 step 2 EXIT 0 [LANE TLDR · STANDARD] Production 2250
+22:53:39 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2253 --side ravi --run-kind production --claim
+22:53:55 step 4 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; echo EXIT_SEEN:$?; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; echo EXIT_OPEN:$?; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+22:53:56 step 4 EXIT 0 seen
+22:54:00 step 3 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none
+22:54:05 step 5 RUN grep -n -i -E 'caught up|production|gaps|owed|held' plans/plan/PIPELINE.md | head -40; echo ---; ls -l plans/plan/PIPELINE.md plans/plan/GRADUATED_COVERAGE.md 2>/dev/null; grep -n -i -E 'generated|gaps|owed|held|caught' plans/plan/GRADUATED_COVERAGE.md 2>/dev/null | head -30
+22:54:05 step 5 EXIT 0 3:Instances 501: BLOCKED 2, DONE 427, HELD 22, INVALIDATED 35, IN_REVIEW 4, KILLED 3, REJECTED 7, SUBMITTED 1. Claimable now 0 (); awaiting review 5 (side-chat reviewed, cross-revi
+22:54:11 step 6 RUN ls plans/hq/lane_tldr/Production/20261216-2247*; python3 -c \"import json; d=json.load(open('plans/plan/glossary.json')); print(type(d)); s=str(d); import re; [print(m.start(), s[max(0,m.start()-120):m.start()+200]) for m in list(re.finditer(r'resp-debt|response debt|lane response',s,re.I))[:5]]\"
+22:54:11 step 6 EXIT 2 /bin/sh: 1: Syntax error: "(" unexpected
+22:54:14 step 7 RUN ls plans/hq/lane_tldr/Production/20261216-2247* ; grep -i -o -E '.{0,80}resp-debt.{0,80}' plans/plan/glossary.json | head -5; grep -i -n 'communication' plans/hq/ASK_CONTRACT.md | head
+22:54:14 step 7 EXIT 0 plans/hq/lane_tldr/Production/20261216-2247.md
+22:54:16 step 8 RUN head -c 1200 plans/plan/glossary.json; echo; grep -i -o -E '.{0,60}OPS-LANE-RESPOND.{0,60}' plans/plan/glossary.json | head -3
+22:54:16 step 8 EXIT 0 {
+22:54:23 step 9 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind LANE --resp communication --concept C407 --what 'close missing OPS-LANE-RESPOND resp for Production 20261216-2247 TLDR (resp-debt debt=1)' --evidence 'Production 2253 lane_wake exit 4 ESCALATION resp-debt debt=1 oldest 20261216-2247; ls shows 2247.md + session.log, no 2247-resp.md'
+22:54:23 step 9 EXIT 0 A-111
+22:54:48 step 10 RUN grep -c '^picked: none' plans/hq/lane_tldr/Production/20261216-2253.md && grep -E '^stamps: handoff-free; claimed none' plans/hq/lane_tldr/Production/20261216-2253.md && grep -E '^checks: 1/1 exit 0' plans/hq/lane_tldr/Production/20261216-2253.md && grep -E '^commit: queued TLDR-P2253' plans/hq/lane_tldr/Production/20261216-2253.md && ls -l plans/hq/asks.jsonl
+22:54:48 step 10 EXIT 0 1
+22:54:51 step 11 RUN python3 plans/context/jobcommit.py TLDR-P2253 'Production 2253 picked none caught up resp-debt A-111' --files plans/hq/lane_tldr/Production/20261216-2253.md plans/hq/lane_tldr/Production/20261216-2253.session.log plans/hq/asks.jsonl --author ravi
+22:54:52 step 11 EXIT 0 2026-12-16 22:54:52 QUEUED TLDR-P2253 catalog/done (rowless): Production 2253 picked none caught up resp-debt A-111 (3 files, depth 5)
+22:54:55 step 12 RUN cat plans/hq/lane_tldr/Production/20261216-2253.md
+22:54:55 step 12 EXIT 0 [LANE TLDR · MINIMAL] Production 2253

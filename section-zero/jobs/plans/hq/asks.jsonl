@@ -681,3 +681,4 @@
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T03:53:55Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T03:53:56Z"}
 {"ev": "add", "id": "A-111", "job": "sz-prod-lane-tldr", "kind": "LANE", "resp": "communication", "what": "close missing OPS-LANE-RESPOND resp for Production 20261216-2247 TLDR (resp-debt debt=1)", "evidence": "Production 2253 lane_wake exit 4 ESCALATION resp-debt debt=1 oldest 20261216-2247; ls shows 2247.md + session.log, no 2247-resp.md", "concept": "C407", "ts": "2026-12-17T03:54:23Z"}
+{"ev": "add", "id": "A-112", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "Catalog denominator split after WAKEUP rename: pipeline counts 100+3 drafts denominator 500, star ledger 101+1 denominator 505; one counting rule both places", "evidence": "PIPELINE regen 03:54Z vs STAR_LEDGER 03:19Z sprint 2252", "concept": "C110", "ts": "2026-12-17T03:54:56Z"}
