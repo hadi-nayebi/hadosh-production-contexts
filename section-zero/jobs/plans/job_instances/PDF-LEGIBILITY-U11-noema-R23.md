@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U11-noema-R23
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'LEGIBILITY test round 23 unit-11 at v16, noema side: judge the v15 blind V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U11-ravi-REG6/unit-11.pdf (sha256 8a423921c83366501a97931afab66380923988ecc8918a638e034e778e633277)
   produced by DONE PDF-ASSEMBLE-U11-ravi-REG6, this pdf_sha never legibility-judged (R15 judged the REG5 sha whose cover carried the maker score); per-panel verdicts at the v16 V43 pin (min_caption_px 9
@@ -162,10 +162,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: noema-pipeline-exec1828
+claimed_at: '2026-12-17T23:27:54+00:00'
+done_at: '2026-12-17T23:27:54+00:00'
+own_minutes: 5
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -250,6 +250,12 @@ critique:
 history:
 - 2026-12-17T22:11:05+00:00 PLANNED->PENDING minted
 - 2026-12-17T22:18:22+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1725
+- 2026-12-17T23:27:54+00:00 CLAIMABLE->CLAIMED by noema-pipeline-exec1828 (pri2 Noema star-pair copy, reader not in chain_makers)
+- 2026-12-17T23:27:54+00:00 CLAIMED->RUNNING
+- 2026-12-17T23:27:54+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-LEGIBILITY-U11-noema-R23/checklist.json (13/13 pass V43 caption_px 8.06 render400 PatrickHand-Regular, renders 1-5 landed, submit fail_count 0 verdict pass)
+kill_at: '2026-12-17T23:47:54+00:00'
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-LEGIBILITY-U11-noema-R23/checklist.json
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
