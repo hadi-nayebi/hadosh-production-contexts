@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "TLDR-P1539",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-1539.md",
+   "hq/lane_wakeup/Production/20261217-1539.session.log",
+   "job_instances/PDF-LEGIBILITY-U13-ravi-R19.md"
+  ],
+  "deletes": [],
+  "lines_added": 111,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1539 LEGIBILITY U13 R19",
+  "enqueued_at": 1797540374.6986823
+ },
+ {
+  "job_id": "DASH1531-1550n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1971.lock",
+   "hq/inbox_ravi/r-1971.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1971 dashboard 15:31 peer audit + S6 re-ask + n-2605 answer + UNIT-PDF rule",
+  "enqueued_at": 1797540403.7107322
+ },
+ {
+  "job_id": "TLDR-1536b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1536-resp.md",
+   "hq/lane_wakeup/Context/20261217-1536-resp.session.log",
+   "job_instances/PDF-LEGIBILITY-U12-ravi-R18.md"
+  ],
+  "deletes": [],
+  "lines_added": 35,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1536 resp + LEGIBILITY U12 R18 IN_REVIEW",
+  "enqueued_at": 1797540403.7539911
+ },
+ {
+  "job_id": "SPEC-1544a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md"
+  ],
+  "deletes": [],
+  "lines_added": 200,
+  "lines_removed": 427,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 281",
+  "enqueued_at": 1797540412.521011
+ }
+]

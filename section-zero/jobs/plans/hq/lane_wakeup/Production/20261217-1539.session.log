@@ -1,0 +1,19 @@
+session_id: prod-worker-20261217-1539-a1
+15:39:08 step 1 RUN ls plans/job_types/ops/OPS-LANE-WAKEUP.md; date
+15:39:08 step 1 EXIT 0 type v15 read; stamp 20261217-1539
+15:39:30 step 2 RUN read plans/AGENTS.md plans/job_types/AGENTS.md previous wake 20261217-1528.md/-resp.md
+15:40:10 step 2 EXIT 0 prev 1528 resp exists
+15:40:10 step 3 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+15:40:36 step 3 EXIT 0 fetch e871a2804 asks open 63 lines lens production
+15:40:36 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1539 --side ravi --run-kind production --claim
+15:41:02 step 4 EXIT 0 CLAIMED PDF-LEGIBILITY-U13-ravi-R19 queued CLAIM-Production-1539
+15:41:57 step 5 RUN read history 6 files + instance fills
+15:43:07 step 5 EXIT 0 history read; pdf sha matches pin, PatrickHand only, Tf min 12pt
+15:43:07 step 6 RUN pdftoppm -png -scale-to-x 400 unit-13.pdf render prefix; write checklist+submit
+15:44:23 step 6 EXIT 0 renders 6x400px checklist 17 pass submit written
+15:44:23 step 7 RUN jobs.py run-checks --live PDF-LEGIBILITY-U13-ravi-R19; seal --help
+15:44:48 step 7 EXIT 0 checks 6/6 green
+15:44:48 step 8 RUN jobs.py seal PDF-LEGIBILITY-U13-ravi-R19 --output plans/job_instances/PDF-LEGIBILITY-U13-ravi-R19/checklist.json
+15:44:51 step 8 EXIT 0 sealed SUBMITTED ENG-seal-15444900 queued
+15:45:22 step 9 RUN write TLDR 20261217-1539.md + jobcommit TLDR-P1539
+15:46:14 step 9 EXIT 0 jobcommit TLDR-P1539 (first attempt refused exit35 missing instance files, retried with them)

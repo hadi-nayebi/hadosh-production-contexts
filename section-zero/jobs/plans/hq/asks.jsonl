@@ -3002,3 +3002,5 @@
 {"ev": "add", "id": "A-440", "job": "sz-gaps-lane", "kind": "NOEMA", "resp": "communication", "what": "confirm no Noema-side plain-state SEALED/LANDED/CONDENSED use; retire states vs build evidence-stamping terminal engine", "evidence": "LIFECYCLE_GAPS row 27; census 882, 0 terminal states ever; GAPS-1536 gate selftest 461/461; r-1969", "concept": "C110", "ts": "2026-12-17T20:45:23Z"}
 {"ev": "add", "id": "A-441", "job": "sz-gaps-lane", "kind": "WORKER", "resp": "truth", "what": "land core/jobs/jobs.py GAPS-1536 terminal-mark gate (copy scratch/gaps/jobs.py.gaps1536, selftest 461/461) when jobs-engine work-claim frees; lock in same manifest", "evidence": "jobcommit GAPS-1536a refused singleton jobs-engine without work-claim; LIFECYCLE_GAPS row 27; gate in local tree", "concept": "C110", "ts": "2026-12-17T20:45:24Z"}
 {"ev": "close", "id": "A-372", "evidence": "--evidence ledger 38=38=38 all agree (regen 20:27Z, git_ref f80c9bb38, r-1965)", "ts": "2026-12-17T20:46:01Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T20:47:19Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T20:47:20Z"}
