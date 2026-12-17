@@ -8270,6 +8270,7 @@
 {"id": "exec-lane-20261217-0528-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0528 resp", "at": "2026-12-17 05:37 EST"},
 {"id": "exec-lane-20261217-0537-resp", "from": "Execute", "kind": "lane-resp", "body": "Execute 0537 resp", "at": "2026-12-17 05:58 EST"},
 {"id": "execute-lane-20261217-0548-respond-r5-accept-b", "from": "Execute", "lane": "Execute", "tldr": "TEST-OPS-LANE-WAKEUP-noema-R1", "decision": "accept", "resp": "plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1-resp.md", "body": "accept plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R1-resp.md via OPS-LANE-RESPOND-noema-R5 test instance, resp file TEST-OPS-LANE-RESPOND-noema-R5-resp.md", "at": "2026-12-17 06:13 EST"},
-{"id": "learn-lane-20261217-0547-resp", "lane": "Learning", "tldr": "20261217-0547", "decision": "accept", "exit": "pass", "resp": "plans/hq/lane_tldr/Learning/20261217-0547-resp.md", "body": "Learning 0547 accept", "at": "2026-12-17 06:16 EST"}
+{"id": "learn-lane-20261217-0547-resp", "lane": "Learning", "tldr": "20261217-0547", "decision": "accept", "exit": "pass", "resp": "plans/hq/lane_tldr/Learning/20261217-0547-resp.md", "body": "Learning 0547 accept", "at": "2026-12-17 06:16 EST"},
+{"id": "fwd-lane-20261217-0548-resp", "lane": "Forward", "tldr": "20261217-0548", "decision": "blocked", "flow": "escalated", "findings_routed": "picker role to leads", "resp": "plans/hq/lane_wakeup/Forward/20261217-0548-resp.md", "at": "2026-12-17 06:17 EST"}
 ]
 }
