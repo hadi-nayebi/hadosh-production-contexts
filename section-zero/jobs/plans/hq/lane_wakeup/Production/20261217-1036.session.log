@@ -1,0 +1,19 @@
+session_id: prod-worker-20261217-1036-a1
+10:36:27 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs; echo FETCH_HEAD $(git rev-parse --short=12 FETCH_HEAD)
+10:36:29 step 1 EXIT 0 FETCH_HEAD 8cdf51eaf3f5
+10:36:29 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+10:36:30 step 2 EXIT 0 seen
+10:36:30 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod1036-asks.txt; wc -l ~/workspace/scratch/prod1036-asks.txt; head -n 5 ~/workspace/scratch/prod1036-asks.txt
+10:36:30 step 3 EXIT 0 50 /home/hatch/workspace/scratch/prod1036-asks.txt
+10:36:30 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+10:36:30 step 4 EXIT 0 allocation
+10:36:30 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1036 --side ravi --run-kind production --claim
+10:36:58 step 5 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-FRESH-CHECK-U6-noema-R12']
+10:37:06 step 6 RUN head -n 60 plans/plan/PIPELINE.md
+10:37:06 step 6 EXIT 0 # PIPELINE — testing / graduated / next (generated 2026-12-17T15:35:19Z by core/jobs/pipeline.py; do not hand-edit)
+10:37:06 step 7 RUN grep -oE 'A-[0-9]+' ~/workspace/scratch/prod1036-asks.txt | head -60; echo ---; grep -c REPEATED ~/workspace/scratch/prod1036-asks.txt; ls plans/job_instances/*.md | wc -l; date +%H:%M
+10:37:06 step 7 EXIT 0 A-49
+10:37:19 DECIDE picked none exit4 caught up, repeats only, no new ask
+10:37:19 step 8 RUN write TLDR plans/hq/lane_wakeup/Production/20261217-1036.md + bound-line critique
+10:37:19 step 8 EXIT 0 TLDR written, bound lines once, 50 repeated asks appended
+10:37:23 step 9 RUN python3 plans/context/jobcommit.py TLDR-P1036 "Production wakeup 1036 picked none" --files plans/hq/lane_wakeup/Production/20261217-1036.md plans/hq/lane_wakeup/Production/20261217-1036.session.log --author ravi

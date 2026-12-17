@@ -2402,3 +2402,9 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T15:36:30Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T15:36:41Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T15:36:41Z"}
+{"ev": "seen", "job": "sz-spec-gap-audit", "ts": "2026-12-17T15:37:24Z"}
+{"ev": "lens", "job": "sz-spec-gap-audit", "resp": "growth", "ts": "2026-12-17T15:37:25Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T15:37:43Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T15:37:43Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T15:37:56Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T15:37:56Z"}

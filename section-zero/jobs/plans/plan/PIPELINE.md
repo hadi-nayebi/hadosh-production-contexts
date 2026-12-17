@@ -1,11 +1,9 @@
-# PIPELINE — testing / graduated / next (generated 2026-12-17T15:25:10Z by core/jobs/pipeline.py; do not hand-edit)
+# PIPELINE — testing / graduated / next (generated 2026-12-17T15:35:19Z by core/jobs/pipeline.py; do not hand-edit)
 
-Instances 743: BLOCKED 8, CANCELLED 11, CLAIMABLE 1, DONE 538, ESCALATED 9, HELD 41, INVALIDATED 102, KILLED 6, PENDING 11, REJECTED 15, SUBMITTED 1. Claimable now 1 (noema/test 1, ravi/test 0); awaiting review 1 (side-chat reviewed, cross-review only: 0).
+Instances 743: BLOCKED 8, CANCELLED 11, CLAIMABLE 1, DONE 539, ESCALATED 9, HELD 41, INVALIDATED 102, KILLED 6, PENDING 11, REJECTED 15. Claimable now 1 (noema/test 1, ravi/test 0); awaiting review 0 (side-chat reviewed, cross-review only: 0).
 Catalog: 101 counted + 2 unlisted drafts (OPS-LANE-TLDR, TLDR-NOEMA); star denominator 505.
 
-PICKUP FUNNEL: queued 71 (test 32 + production 39) -> pending 11 -> claimable 1 -> picked 0 -> awaiting-review 1 -> done 538 | held 41 | blocked 17 | stars 37/505
-
-RED REVIEW OVERDUE 1 (>30m awaiting cross-review, oldest first): OPS-LANE-WAKEUP-noema-R4 SUBMITTED 108m — Reviews stamps oldest-first this wake; deadline fallback reassigns, a star cannot land while its pair sits here
+PICKUP FUNNEL: queued 71 (test 32 + production 39) -> pending 11 -> claimable 1 -> picked 0 -> awaiting-review 0 -> done 539 | held 41 | blocked 17 | stars 38/505
 
 TEST SLOTS OPEN: 0 (non-TLDR types in testing 8/3: ASSET-ADOPT, OPS-LANE, PDF-APPLY, PDF-FINAL100, PDF-FRESH-CHECK, PDF-LEGIBILITY, PDF-RAISE10, PDF-STAMP80, Hadi 2026-12-16 12:19; TLDR/lane types 2, uncapped)
 MINT-AHEAD THIN (<2 open+queued test depth): OPS-LANE 0 open + 0 queued, per-lane owed: ravi-builder PDF-LEGIBILITY 1/2 (open 0 + queued 1), ravi-reviewer PDF-LEGIBILITY 1/2 (open 0 + queued 1) — mint-on-claim consumes queue fills at claim and queued fills count toward depth; still thin = lead/sprint enqueues fills for the owed side
@@ -31,8 +29,7 @@ RED LANE EMPTY ravi-reviewer: 0 claimable while rounds owed: PDF-LEGIBILITY (sta
   - OPS-LANE-RESPOND-ravi-R5 HELD since 2026-12-17T07:56:18+00:00 held_on OPS-LANE-WAKEUP-ravi-R1
   - OPS-LANE-RESPOND-ravi-R5-R PENDING since 2026-12-17T14:23:38+00:00
   - OPS-LANE-RESPOND-ravi-R6 PENDING since 2026-12-17T11:29:22+00:00
-- OPS-LANE-WAKEUP v15 stars 0/5 post-star versions [15] | BLOCKED 1, DONE 5, REJECTED 2, SUBMITTED 1
-  - OPS-LANE-WAKEUP-noema-R4 SUBMITTED since 2026-12-17T13:37:13+00:00
+- OPS-LANE-WAKEUP v15 stars 1/5 | BLOCKED 1, DONE 6, REJECTED 2
   - OPS-LANE-WAKEUP-ravi-R3 BLOCKED since 2026-12-17T10:06:24+00:00 held_on step9 deliverable check2 cannot pass: lane Production report Production/ claimed_by TestB-0502, check2 requires claimed_by Production (A-291)
 - PDF-APPLY v7 stars 0/5 | CANCELLED 4, ESCALATED 2, INVALIDATED 6
   - PDF-APPLY-U6-noema-R1 CANCELLED since 2026-12-17T07:02:01+00:00 held_on waits PDF-STAMP80-U6-noema-R1 DONE carrying the Hadi U6 feedback item this round applies, on the rebuilt U6 PDF (itself waiting on chain (A-138 fixed 00:40): PDF-ASSEMBLE-U6-ravi-REG3 (FONT-0110:
