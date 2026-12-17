@@ -97,7 +97,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U10-noema-REG9
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round REG9 (graduated PDF-SEGMENT v16 re-tested; run_kind test, no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL reopens the type
   as a proposal to Noema). Input: unit-10 locked transcript + compartment, never segmented in any test or regression round (rounds so far U6, U7, U8, U9, U11, U12, U13, U14). Aspect: unit-10 has the densest
@@ -127,8 +127,8 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Execute-1828
+claimed_at: '2026-12-17T23:37:47+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
@@ -149,26 +149,32 @@ transcript_sha: 42c28f334711b98ded90e4fd08584503609501c6
 minted_by: ravi
 input_space: unit-10 locked transcript + compartment; first test/regression segmentation of unit-10
 skill_path: plans/job_types/_skills/PDF-SEGMENT.skill.md
-skill_sha: 97899b637115f3989ee3228da6576768a331b925
+skill_sha: cb0499f58e8d86e1030337f4cad177b80a5e2ec4d7d60a2cf2ece1618efc55bd
 input_sha: 7ea2eaf3f45a540c8350b17a42082703c954b48b
 critique:
 - pass: 1
   by: ravi-mintclean2
   at: '2026-12-17T20:31:21+00:00'
   verdict: fixed
-  note: 'pass 1 (minting side, critiqued twice): audit clean after fix; inputs plans/context/compartments/unit-10.json + unit-10 TRANSCRIPT_LOCKED.md + STANDARDS pinned by git sha, input_sha identical both copies; unit-10 never segmented in any test/regression round (only PROD pair); per-instance unit_dir targets, no shared outputs; skill_path+skill_sha whole pair; minted_by ravi; REG9 new id above REG8; accept_output false; regression of graduated PDF-SEGMENT v16'
+  note: 'pass 1 (minting side, critiqued twice): audit clean after fix; inputs plans/context/compartments/unit-10.json + unit-10 TRANSCRIPT_LOCKED.md + STANDARDS pinned by git sha, input_sha identical both
+    copies; unit-10 never segmented in any test/regression round (only PROD pair); per-instance unit_dir targets, no shared outputs; skill_path+skill_sha whole pair; minted_by ravi; REG9 new id above REG8;
+    accept_output false; regression of graduated PDF-SEGMENT v16'
   side: ravi
   fixes:
-  - 'draft1 C54 video_json half pin (engine refuses sha256 on *_sha, critique wants sha256 for SEGMENT): removed flat video_json, standards pinned by source git sha; skill pin whole pair (git blob); unit_json resolved'
+  - 'draft1 C54 video_json half pin (engine refuses sha256 on *_sha, critique wants sha256 for SEGMENT): removed flat video_json, standards pinned by source git sha; skill pin whole pair (git blob); unit_json
+    resolved'
 - pass: 2
   by: noema-pipeline-next1540
   at: '2026-12-17T20:43:27.970426+00:00'
   verdict: clean
-  note: 'pass2 noema approve other side answering r-1967: pair identical input_sha 7ea2eaf3, no deps, skill pin pair equal both 97899b63, targets side-disjoint, no MISSING; readiness flip PENDING->CLAIMABLE inputs ready'
+  note: 'pass2 noema approve other side answering r-1967: pair identical input_sha 7ea2eaf3, no deps, skill pin pair equal both 97899b63, targets side-disjoint, no MISSING; readiness flip PENDING->CLAIMABLE
+    inputs ready'
   side: noema
 history:
 - 2026-12-17T20:31:08+00:00 PLANNED->PENDING minted
 - 2026-12-17T20:43:27.970426+00:00 PENDING->CLAIMABLE inputs ready (pass2 moved into front matter r-1970; was appended to body, picker-invisible)
+- 2026-12-17T23:37:47+00:00 CLAIMABLE->CLAIMED by Execute-1828
+kill_at: '2026-12-17T23:57:47+00:00'
 ---
 
 # PDF-SEGMENT — Split a unit's locked transcript into scene-sized segments
