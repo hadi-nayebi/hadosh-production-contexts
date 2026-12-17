@@ -1,0 +1,74 @@
+[
+ {
+  "job_id": "GAPS-2236a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/resp_bind_check.py",
+   "hq/inbox_ravi/_alloc/r-1386.lock",
+   "hq/inbox_ravi/r-1386.md",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 70,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C418/C194 routed resp lines must cite existing owned item (ask/note/_later/instance), person-only refuses; resp_bind selftest 20/20; LIFECYCLE_GAPS row10; r-1386 to Noema",
+  "enqueued_at": 1797478801.0033655
+ },
+ {
+  "job_id": "GAPS-2236b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "asks: A-108 RESPOND text cite owned item at next bump (C418)",
+  "enqueued_at": 1797478813.9750082
+ },
+ {
+  "job_id": "TLDR-2239",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2239.md",
+   "hq/lane_tldr/Context/20261216-2239.session.log",
+   "hq/lane_tldr/TestB/20261216-2238-resp.md",
+   "hq/lane_tldr/TestB/20261216-2238-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 62,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 2238 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 2239 cross-review evidence PDF-PANEL-IMAGE-u4p2-P2-ravi-R1",
+  "enqueued_at": 1797478819.4837596
+ },
+ {
+  "job_id": "SWEEP-2241",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1385.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

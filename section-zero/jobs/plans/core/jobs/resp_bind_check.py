@@ -38,6 +38,12 @@ r8-4/r9-3 (step 6 communication bound): the resp carries exactly one each of
                                             existence is heard by the lead/sprint,
                                             never proven here (stated, not hidden)
 Paths resolve from the jobs root (plans/...) or the plans root (hq/...).
+gaps2236 (C418/C194, LIFECYCLE_GAPS row 10): a routed hand-off must cite an
+owned item that exists -- an ask A-<n> in hq/asks.jsonl, an r-/n- inbox note,
+a job_types/_later/<TYPE>.md line, or a job_instances/<id> -- never a person
+alone ("routed Ravi-main": 1625 routed a-lines, 0 owned-item tokens, census
+2026-12-16 22:36). Same for `findings routed:` (non-none), and every A-<n>
+the TLDR findings line names must be carried into the resp findings line.
 watchdog1903: picked binding -- resp picked: must equal the TLDR picked:
 instance (or both none), and decision/review text claiming "picked none"
 refuses when the TLDR picked an instance (Reviews 1858 resp landed
@@ -48,6 +54,7 @@ import glob, json, os, re, sys, tempfile
 
 JOBID = re.compile(r"[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)+")
 A_DONE = re.compile(r"done (?:queued )?(\S+)")
+OWNED = re.compile(r"\bA-\d+\b|\b[rn]-\d{3,}\b|(?:plans/)?job_types/_later/[A-Za-z0-9._-]+\.md|(?:plans/)?job_instances/[A-Za-z0-9._-]+")
 
 
 def _resolve(path, roots):
@@ -93,6 +100,35 @@ def _minus2min(ts):
 def _first_decision(text):
     m = re.search(r"\b(accept|blocked|rerun)\b", text)
     return m.group(1) if m else ""
+
+
+def _owned_errs(text, roots, what):
+    """gaps2236: routed text must cite an owned item that exists."""
+    toks = OWNED.findall(text)
+    if not toks:
+        return [f"{what} routed to a person/place with no owned item "
+                f"(cite an existing A-<n> ask, r-/n- note, job_types/_later/<TYPE>.md "
+                f"or job_instances/<id>; add the ask first if none exists): {text!r}"]
+    errs = []
+    asks = _resolve("plans/hq/asks.jsonl", roots)
+    asks_txt = open(asks, errors="replace").read() if asks else None
+    for tok in toks:
+        if re.fullmatch(r"A-\d+", tok):
+            if asks_txt is not None and f'"id": "{tok}"' not in asks_txt:
+                errs.append(f"{what} cites {tok} but no such ask in hq/asks.jsonl: {text!r}")
+        elif re.fullmatch(r"[rn]-\d+", tok):
+            inbox = "inbox_ravi" if tok[0] == "r" else "inbox_noema"
+            if _resolve(f"plans/hq/{inbox}/{tok}.md", roots) is None and asks is not None:
+                # note files may carry a slug suffix; accept any <tok>-*.md
+                found = any(glob.glob(os.path.join(r, "plans/hq", inbox, tok + "*.md")) or
+                            glob.glob(os.path.join(r, "hq", inbox, tok + "*.md"))
+                            for r in roots if r)
+                if not found:
+                    errs.append(f"{what} cites {tok} but no such note in hq/{inbox}/: {text!r}")
+        else:  # _later / job_instances path
+            if _resolve(tok, roots) is None and asks is not None:
+                errs.append(f"{what} cites {tok} but that file is not in tree: {text!r}")
+    return errs
 
 
 def check(tldr_path, resp_path, landed=False, ledger_dir=None, hq_path=None):
@@ -151,6 +187,8 @@ def check(tldr_path, resp_path, landed=False, ledger_dir=None, hq_path=None):
             elif body.startswith("routed "):
                 if len(body[len("routed "):].strip()) < 3:
                     errs.append(f"a-line {i + 1} routed with no destination: {line!r}")
+                else:
+                    errs += _owned_errs(body[len("routed "):], roots, f"a-line {i + 1}")
             else:
                 m = A_DONE.fullmatch(body)
                 jid = m.group(1) if m else ""
@@ -210,6 +248,19 @@ def check(tldr_path, resp_path, landed=False, ledger_dir=None, hq_path=None):
                     errs.append(f"a{i + 1} done {jid}: ledger entry exists but is not bound to this "
                                 "action (not the resp commit, predates the TLDR, is the TLDR commit "
                                 "itself, or touches none of the paths the action names)")
+
+    # --- findings routed binding (gaps2236, C418/C194 row 10) ---
+    fr = _one(L, "findings routed")
+    t_find = _one(t.splitlines(), "findings")
+    t_asks = re.findall(r"\bA-\d+\b", t_find[0]) if t_find else []
+    if len(fr) == 1 and fr[0].strip().lower() != "none":
+        errs += _owned_errs(fr[0], roots, "findings routed")
+        for aid in sorted(set(t_asks)):
+            if aid not in fr[0]:
+                errs.append(f"findings routed drops {aid} named in TLDR findings "
+                            f"(carry the owned ask id into the resp): {fr[0]!r}")
+    elif len(fr) == 1 and t_asks:
+        errs.append(f"findings routed: none but TLDR findings name {sorted(set(t_asks))}")
 
     # --- step 5 communication (r8-4) ---
     tp = _one(L, "team_post")
@@ -302,6 +353,8 @@ def selftest():
         open(os.path.join(team_dir, "context-20261216-1505__context__1505.md"), "w").write(
             "---\nid: context-20261216-1505\nfrom: context\nto: main\nkind: end-of-run\n"
             "re: 20261216-1502\nrows: -\nneeds_main: no\nat: x\n---\nContext 1502 accept.\n")
+        open(os.path.join(d, "plans/hq/asks.jsonl"), "w").write(
+            json.dumps({"ev": "add", "id": "A-1", "job": "x"}) + "\n")
         open(os.path.join(d, "plans/hq/HQ.json"), "w").write(json.dumps({"messages": [
             {"id": "ctx-lane-20261216-1502-resp", "lane": "Context", "tldr": "20261216-1502",
              "decision": "accept",
@@ -316,7 +369,7 @@ def selftest():
         open(os.path.join(ledger, "20261216-090100.json"), "w").write(
             json.dumps([{"job_id": "TLDR-0900", "files": ["hq/lane_tldr/Context/20261216-0900.md"]}]))
         good = ("[LANE RESPONSE] Context 1505\nre: 20261216-1502\npicked: X\ndecision: accept\nflow: none\n"
-                "a1: done queued TLDR-1502\na2: routed owner\n"
+                "a1: done queued TLDR-1502\na2: routed Ravi-main A-1\nfindings routed: none\n"
                 "team_post: plans/hq/team_ravi/context-20261216-1505__context__1505.md\n"
                 "hq_pointer: ctx-lane-20261216-1502-resp\n"
                 "voice_note: ravi-20261216-1505-context.mp3\n")
@@ -349,6 +402,14 @@ def selftest():
              good.replace("decision: accept", "decision: blocked - picked none this wake"), False, 1),
             ("PLANT resp picked line missing (watchdog1903)",
              good.replace("picked: X\n", ""), False, 1),
+            ("PLANT a2 routed Ravi-main, person only (gaps2236 row10)",
+             good.replace("routed Ravi-main A-1", "routed Ravi-main"), False, 1),
+            ("PLANT a2 routed A-999, ask does not exist (gaps2236)",
+             good.replace("A-1", "A-999"), False, 1),
+            ("PLANT findings routed to a person, no owned item (gaps2236)",
+             good.replace("findings routed: none", "findings routed: F1 [L:mint] to Ravi-main"), False, 1),
+            ("PLANT findings routed cites invented A-999 (gaps2236)",
+             good.replace("findings routed: none", "findings routed: F1 A-999"), False, 1),
             ("PLANT hq_pointer opposite-decision message naming resp path (r9-3)",
              good.replace("ctx-lane-20261216-1502-resp", "ctx-lane-20261216-1502-rerun"), False, 1),
         ]

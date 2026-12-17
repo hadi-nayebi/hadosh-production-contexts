@@ -1,0 +1,18 @@
+session_id: sz-ctx-20261216-2239-96fcd768
+22:39:31 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (in ../repo); read OPS-LANE-TLDR v12 and previous 2237 TLDR/log
+22:39:34 step 1 EXIT 0 fetch done, OPS-LANE-TLDR v12 read
+22:39:34 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+22:39:34 step 2 EXIT 0 asks seen/open/lens printed to scratch/ctx2239-asks.txt
+22:39:40 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2239 --side ravi --claim
+22:39:55 step 3 EXIT 0 lane_wake output saved scratch/ctx2239-lane_wake.txt
+22:40:01 step 4 RUN head instance front matter; ls deliverables; cat 2237-resp.md if present
+22:40:01 step 4 EXIT 0 instance/deliverables checked
+22:40:09 step 5 RUN rerun all 5 deliverable checks verbatim from instance front matter
+22:40:16 step 5 EXIT 0 checks rerun, per-check exits in scratch/ctx2239-checks.txt
+22:40:19 step 6 RUN cat P2.provenance.txt and submit.md; sha256sum ref/plate/image
+22:40:19 step 6 EXIT 0 provenance sampled, shas match provenance
+22:40:41 DECIDE evidence supports yes but own-side stamp Context-agent yes already landed and cross-review owed by other side; worker does not stamp, agent routes picker repeat via A-89/A-101
+22:40:41 step 7 RUN write plans/hq/lane_tldr/Context/20261216-2239.md TLDR
+22:40:41 step 7 EXIT 0 TLDR written
+22:40:41 step 8 RUN python3 plans/context/jobcommit.py TLDR-2239 Context 2239 cross-review evidence PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 --files plans/hq/lane_tldr/Context/20261216-2239.md plans/hq/lane_tldr/Context/20261216-2239.session.log plans/hq/asks.jsonl --author ravi
+22:40:41 step 8 EXIT 0 jobcommit queued TLDR-2239
