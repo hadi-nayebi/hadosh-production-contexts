@@ -1,0 +1,11 @@
+session_id: learning-0107-worker-a92850ce4501
+RUN rate_limit probe exit 0 remaining 4678/5000 (403 stretch 05:06-05:41 UTC ended)
+RUN merge_sync.py diff-first head 2a6723a471bebbeafaa8b364a5b7b275e59342f6 exit 0 merged 2429 local sha-ok, fetched 1+49 under fetch_gate, 18/18 named sha-ok
+DECIDE fresh types OPS-LANE-WAKEUP v14 / OPS-LANE-RESPOND v14 govern over legacy OPS-LANE-TLDR v12; report under plans/hq/lane_wakeup/Learning/
+DECIDE resp-debt: 20261216-2347 landed, no resp at head; 2357/0022/0037 wakes unlanded on 403 — MINIMAL WAKEUP, claim nothing
+RUN lane_wake.py --lane Learning --worker Learning-0107 --side noema (dry-run, no --claim) exit 0 NEXT OPS-LANE-WAKEUP-noema-R1
+BLOCKED picker offered lane:Execute instance OPS-LANE-WAKEUP-noema-R1 to Learning/condenser — lane-filter hole, refused, gate owed to lane_wake/queue
+RUN bounded audit census exit 0: top-level 594, CLAIMABLE 14, condenser 0 ever, mint_queue 2x PDF-FRESH-CHECK, CONDENSE/LIAISON hits 0
+SKIP claim/seal — nothing claimable for condenser and missing-response rule forbids claiming this wake
+DECIDE thirty-eighth empty Learning wake, mint closure 0/38; park consented, cron-stop owed by Noema main
+RUN OPS-LANE-WAKEUP v14 deliverable 1 check verbatim on 20261217-0107.md exit 0 (see commit step)
