@@ -1,0 +1,10 @@
+session_id: exec0910-5bf2f492fb9741e1
+RUN sync.py muse/sz-jobs head 15d38a7d01ee55ded9083ef0ab9d00d4778b07d7 fetch_changed 4 exit 0
+RUN read OPS-LANE-WAKEUP v15 / OPS-LANE-RESPOND v15 / OPS-LANE-TLDR v12 / lanes.noema.yaml exit 0
+DECIDE fresh v15 types supersede scheduled-body v10/v9; resp-debt escalation-only, pick proceeds
+RUN lane_wake.py --lane Execute --worker Execute-0910 --side noema --claim exit 0 picked fallback review OPS-LANE-WAKEUP-noema-R3
+RUN jobs.py run-checks OPS-LANE-WAKEUP-noema-R3 exit 1 (tldr 0, instance 1)
+RUN instance front-matter + source-pin sample 4/4 match exit 0
+BLOCKED check2 lane mismatch Forward-0454 vs Execute lane/folder, ninth wake, responder stamp owed
+SKIP claim/rebuild/stamp per fallback-review instruction; no mint, no team/HQ post, no voice note
+RUN instance md5 diff empty exit 0
