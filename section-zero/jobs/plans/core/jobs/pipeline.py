@@ -274,9 +274,15 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
     _queued = sum(_q.values()) if hasattr(_q, "values") else 0
     _picked = states.get("CLAIMED", 0) + states.get("RUNNING", 0)
     _stars = sum(len((ledger.get(t) or {}).get("stars") or []) for t in catalog)
-    out.append(f"PICKUP FUNNEL: queued {_queued} (test {_queued - _prod_q} + production {_prod_q}) -> claimable {len(claimable)} -> "
+    # objquest88: funnel jumped queued -> claimable, hiding minted
+    # PENDING instances (MINTCRIT critique wall, r-1547) and
+    # BLOCKED/ESCALATED between reservoir and pickup; live PIPELINE
+    # 07:19Z PENDING 20 BLOCKED 3 ESCALATED 7 were in no funnel stage.
+    _pending = states.get("PENDING", 0)
+    _blocked = states.get("BLOCKED", 0) + states.get("ESCALATED", 0)
+    out.append(f"PICKUP FUNNEL: queued {_queued} (test {_queued - _prod_q} + production {_prod_q}) -> pending {_pending} -> claimable {len(claimable)} -> "
                f"picked {_picked} -> awaiting-review {len(submitted)} -> "
-               f"done {states.get('DONE', 0)} | held {states.get('HELD', 0)} | "
+               f"done {states.get('DONE', 0)} | held {states.get('HELD', 0)} | blocked {_blocked} | "
                f"stars {_stars}/{5 * len(catalog)}")
     out.append("")
     # objquest79: cross-review is the star-farming constraint (awaiting 12,
@@ -1105,13 +1111,18 @@ def main(argv):
                for n, lc in enumerate(["CLAIMABLE", "CLAIMED", "RUNNING", "IN_REVIEW", "DONE", "HELD"])]
         _sf = render(_if, {"FC": {"stars": [1, 2]}}, {"FC": {"group": "pdf"}},
                      now="2026-12-17T07:33:00Z", queue={("FC", "noema"): 3})
-        assert "PICKUP FUNNEL: queued 3 (test 3 + production 0) -> claimable 1 -> picked 2 -> awaiting-review 1 -> done 1 | held 1 | stars 2/5" in _sf, _sf  # 56 funnel exact
+        assert "PICKUP FUNNEL: queued 3 (test 3 + production 0) -> pending 0 -> claimable 1 -> picked 2 -> awaiting-review 1 -> done 1 | held 1 | blocked 0 | stars 2/5" in _sf, _sf  # 56 funnel exact
         assert "PICKUP FUNNEL: queued 0 (test 0 + production 0)" in render([], {}, {}, now="2026-12-17T07:33:00Z"), "empty"  # 57 empty never crashes
         _sp = render(_if, {"FC": {"stars": [1, 2]}}, {"FC": {"group": "pdf"}},
                      now="2026-12-17T07:33:00Z",
                      queue={("FC", "noema"): 3, ("__reservoir_production__", "pool"): 40})
         assert "PICKUP FUNNEL: queued 43 (test 3 + production 40)" in _sp, _sp  # 58 production reservoir visible in funnel
-        print("pipeline selftest 58/58 PASS"); return 0
+        _ip = _if + [{"type_id": "FC", "instance_id": f"FC-P{n}", "lifecycle": lc, "side": "noema"}
+                     for n, lc in enumerate(["PENDING", "PENDING", "BLOCKED", "ESCALATED"])]
+        _spp = render(_ip, {"FC": {"stars": [1, 2]}}, {"FC": {"group": "pdf"}},
+                      now="2026-12-17T07:33:00Z", queue={("FC", "noema"): 3})
+        assert "-> pending 2 -> claimable 1" in _spp and "| blocked 2 |" in _spp, _spp  # 59 pending/blocked stages visible
+        print("pipeline selftest 59/59 PASS"); return 0
     _inst, _ledger, _catalog, _drafts, _queue, _holds = collect()
     _fresh, _why = ledger_freshness(PLANS, _inst)
     if not _fresh:
