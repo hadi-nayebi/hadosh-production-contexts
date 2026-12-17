@@ -1541,3 +1541,9 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T09:25:05Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T09:25:05Z"}
 {"ev": "add", "id": "A-279", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Pin same-round ASSEMBLE pair to one type_version: U8-ravi-REG5 DONE at v13, U8-noema-REG5 SUBMITTED at v14, same input_sha and identical panel_map but different pdf_sha, so star pair compares two type versions", "evidence": "TestB 0422 cross-review PDF-ASSEMBLE-U8-noema-REG5 v14 vs partner ravi-REG5 v13 DONE, input_sha 55fc09f1 both, panel_map sha 546ddbbc identical, pdf_sha 15f6b20b vs 6cadb499", "concept": "C316", "ts": "2026-12-17T09:25:46Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T09:26:44Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T09:26:45Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T09:27:10Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T09:27:11Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T09:27:32Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T09:27:44Z"}
