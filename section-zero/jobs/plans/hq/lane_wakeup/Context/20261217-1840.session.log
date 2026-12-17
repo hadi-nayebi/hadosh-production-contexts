@@ -1,0 +1,23 @@
+session_id: ctx-worker-20261217-1840-1797550816-353591
+18:40:22 step 1 RUN git fetch repo muse/sz-jobs; asks seen/open/lens
+18:40:26 step 1 EXIT 0 fetch+asks done
+18:40:44 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1840 --side ravi --claim
+18:41:01 step 2 EXIT 0 claim output in scratch
+18:41:24 step 3 RUN read instance + history files + Execute TLDR
+18:43:17 step 4 RUN materialize session logs from FETCH_HEAD + verify pins/lifecycle
+18:43:17 step 4 EXIT 0 logs materialized pins 5/5 DONE
+18:44:05 step 5 RUN team_post + hq_append + voice for resp
+18:44:54 step 5 EXIT 0 team+hq+voice done
+18:44:54 step 6 RUN write resp + resp session log
+18:44:54 step 6 EXIT 0 resp written
+18:45:04 step 7 RUN fix hq_pointer derived resp path A-453 + rerun checks
+18:45:12 step 7 EXIT 0 checks rerun
+18:45:26 step 8 RUN seal + owed scan + asks add kill-scan
+18:45:27 step 8 EXIT 0 sealed+scan+ask
+18:45:50 step 9 RUN write TLDR with asks
+18:45:50 step 9 EXIT 0 TLDR written
+18:45:57 step 10 RUN jobcommit TLDR-1840
+18:45:58 step 10 EXIT 0 jobcommit queued TLDR-1840
+18:46:37 step 10 EXIT 34 jobcommit refused TEST resp pairing A-453 family
+18:46:37 step 11 RUN jobcommit TLDR-1840 TLDR+log+asks+team+HQ
+18:46:39 step 11 EXIT 0 jobcommit TLDR-1840
