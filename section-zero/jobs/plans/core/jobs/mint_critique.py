@@ -1265,6 +1265,35 @@ def audit(iid, fm, cache, tv):
                     _bad.append(f"critique side {_e.get('side')!r} is not ravi|noema")
         for _b in _bad:
             f.append(("C48", _b + " (critique trail)", "record passes via mint_critique record, both copies"))
+    # C49 role/lead_inbox name who may claim and where evidence lands
+    # (watchdog0853): instances carry role (builder|reviewer|condenser|
+    # lead, the picker role filter) and lead_inbox (inbox_<side>, where
+    # the submit note lands) -- but audit never read either, so an open
+    # test round with role as a team lane name (Reviews), a numeric
+    # role, lead_inbox naming the other side, a garbage inbox, or a
+    # list lead_inbox audited with findings identical to the routed
+    # shape on pristine code (selftest 310/310), all shapes planted
+    # [c49-role-inbox-blind]. A team-name role is the picker
+    # role-mismatch defect class (builder lane handed reviewer rounds,
+    # claim refused at the gate); a wrong-side lead_inbox splits the
+    # pair evidence across inboxes. Absent is the legacy shape
+    # (sampled PDF-FRESH-CHECK-U11-noema-R8 carries lead_inbox
+    # inbox_noema and no role; PDF-LEGIBILITY-U6-noema-R10 role
+    # reviewer + inbox_noema; OPS-LANE-WAKEUP-ravi-R4 role builder +
+    # inbox_ravi) -- present-but-malformed is not. Production exempt
+    # like C14/C16-C48. queueR428 landed C48 critique trail (n-2523)
+    # during this wake -- credited, renumbered C49 on fresh parent.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        if "role" in fm and fm.get("role") not in (
+                "builder", "reviewer", "condenser", "lead"):
+            f.append(("C49", f"role {fm.get('role')!r} is not a role builder|reviewer|condenser|lead (claim routing)",
+                      "stamp role to a role, never a team lane name, both copies"))
+        if "lead_inbox" in fm:
+            _want_inbox = f"inbox_{side}" if side in ("ravi", "noema") else None
+            if fm.get("lead_inbox") not in ("inbox_ravi", "inbox_noema") or (
+                    _want_inbox and fm.get("lead_inbox") != _want_inbox):
+                f.append(("C49", f"lead_inbox {fm.get('lead_inbox')!r} does not name this side's inbox (evidence routing)",
+                          "stamp lead_inbox inbox_<side>, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -2442,6 +2471,47 @@ def selftest():
         not _c48({"run_kind": "production", "critique": "clean"}))
     chk("C48 needed garbage pass no crash",
         critique_needed({"run_kind": "test", "critique": [dict(_p1, **{"pass": "x"})]}) == 1)
+    # C49 plants: role/lead_inbox routing readable (watchdog0853)
+    def _c49(mut):
+        _fm = dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, git_schema={},
+                        scope={"video": "section-zero", "unit": "unit-06",
+                               "segment": "", "scene": "", "beat": ""},
+                        attempts=0, held_minutes=0, target_paths=[],
+                        may_create_paths=[], parent_instance="", redo_of="",
+                        deadline="", depends_on_instances=[],
+                        claimed_by="", maker_run="", claimed_at="",
+                        held_since="", done_at="", own_minutes="",
+                        held_on="", minted_by="noema", critique=[],
+                        role="reviewer", lead_inbox="inbox_noema",
+                        **dict(_pick), **dict(_io), **dict(_shelf))
+        for _k, _v in mut.items():
+            if _v is None:
+                _fm.pop(_k, None)
+            else:
+                _fm[_k] = _v
+        return any(c == "C49" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   _fm, {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C49 routed role+inbox clean", not _c49({}))
+    chk("C49 absent role+inbox clean",
+        not _c49({"role": None, "lead_inbox": None}))
+    chk("C49 team-name role flagged", _c49({"role": "Reviews"}))
+    chk("C49 numeric role flagged", _c49({"role": 7}))
+    chk("C49 wrong-side inbox flagged", _c49({"lead_inbox": "inbox_ravi"}))
+    chk("C49 garbage inbox flagged", _c49({"lead_inbox": "hq"}))
+    chk("C49 list inbox flagged", _c49({"lead_inbox": ["inbox_noema"]}))
+    chk("C49 production garbage role clean",
+        not _c49({"run_kind": "production", "role": "Reviews",
+                  "lead_inbox": "hq"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
