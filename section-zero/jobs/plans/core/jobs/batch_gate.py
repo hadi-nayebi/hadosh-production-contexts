@@ -821,7 +821,11 @@ def experience_errs(paths, existing, contents):
         text=(contents or {}).get(p)
         if text is None: continue
         get=lambda k:[x[len(k)+2:] for x in text.splitlines() if x.startswith(k+": ")]
-        if (get("decision") or [""])[0]!="accept": continue
+        # objquest112: decision spelling evasion -- "Accept", trailing
+        # space, or a reject line before an accept line all read as
+        # not-accept and skipped the gate [experience-decision-spelling].
+        # Any decision line normalising to accept binds the gate.
+        if "accept" not in [d.strip().lower() for d in get("decision")]: continue
         pk=get("picked"); m=re.search(r"\(([A-Z0-9-]+)@v\d+\)",pk[0]) if pk else None
         # objquest97: cutover stem = max(self-reported re:, filename stamp)
         # -- a post-cutover resp filename carrying a pre-cutover re: stem
@@ -1353,6 +1357,10 @@ def selftest():
     assert experience_errs([_er],set(),{_er:_eb.replace(" (OPS-LANE-WAKEUP@v14)","")}); ok+=1  # objquest104: picked without (TYPE@vN) flagged, not exempt
     assert experience_errs([_er],set(),{_er:_eb.replace("OPS-LANE-WAKEUP-ravi-R1 (OPS-LANE-WAKEUP@v14) review","none")})==[]; ok+=1  # picked none: no job, exempt
     assert experience_errs([_ep],set(),{_ep:_eb.replace("20261217-0323","20261217-0130").replace(" (OPS-LANE-WAKEUP@v14)","")})==[]; ok+=1  # pre-cutover unbound picked exempt
+    assert experience_errs([_er],set(),{_er:_eb.replace("decision: accept","decision: Accept")}); ok+=1  # objquest112: capitalised accept binds
+    assert experience_errs([_er],set(),{_er:_eb.replace("decision: accept","decision: accept ")}); ok+=1  # objquest112: trailing space binds
+    assert experience_errs([_er],set(),{_er:_eb.replace("decision: accept","decision: reject\ndecision: accept")}); ok+=1  # objquest112: second accept line binds
+    assert experience_errs([_er],set(),{_er:_eb.replace("decision: accept","decision: reject")})==[]; ok+=1  # reject alone exempt
     print(f"batch_gate selftest {ok}/{ok} PASS"); return 0
 
 def main(argv):
