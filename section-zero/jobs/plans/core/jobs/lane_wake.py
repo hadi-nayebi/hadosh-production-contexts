@@ -264,6 +264,14 @@ def pick_all(cands, side=None, gate=standards_gate, run_kind=None, grads=None, h
         if fm.get("lifecycle", "CLAIMABLE") != "CLAIMABLE": skipped.append((c[2], f"lifecycle {fm.get('lifecycle')}: only CLAIMABLE is offered")); continue
         if side and side_of(fm) not in (side, "pool") and not in_pool(fm):
             skipped.append((c[2], f"side {side_of(fm)} != {side}")); continue
+        # watchdog0500 (Forward 0454 F1): a named-lane instance (lane: Execute with its
+        # report_file under that lane's folder, e.g. OPS-LANE-WAKEUP-noema-R3) was handed
+        # to Forward; its check2 binds claimed_by to the report-folder lane, so the run
+        # could only fail 1/2. Picker must respect the named lane. Generic instances
+        # (no lane, or lane without a lane-folder report_file) stay pool/fallback-eligible.
+        _nl = str(fm.get("lane") or "")
+        if lane and _nl and _nl != lane and f"/{_nl}/" in str(fm.get("report_file") or ""):
+            skipped.append((c[2], f"named lane {_nl} != {lane}: report_file binds this instance to {_nl}")); continue
         why = (run_kind_gate(fm, run_kind, grads)
                or production_holds.why_held(fm.get("type_id"), fm.get("run_kind"), fm.get("instance_id"), holds) or gate(fm))
         if why:
@@ -1839,7 +1847,15 @@ def selftest():
     _sub = _oc_("S-ravi-R1", 1, 300, lc="SUBMITTED")
     assert [c[2] for c in overdue_first([_fresh, _sub], now=_now)] == ["F-noema-R1", "S-ravi-R1"]; ok += 1      # 186 only CLAIMABLE is reordered (review work untouched)
     assert [c[2] for c in overdue_first([_oc_("E-noema-R1", 1, 29), _oc_("D-noema-R1", 2, 30)], now=_now)] == ["D-noema-R1", "E-noema-R1"]; ok += 1  # 187 bound is exactly CLAIM_DEADLINE_MIN (30 in, 29 out)
-    print(f"lane_wake selftest PASS {ok}/190")
+    # watchdog0500 named-lane plants (Forward 0454 F1)
+    _nlc = C("OPS-LANE-WAKEUP-noema-R3", lane="Execute", report_file="plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R3.md")
+    ch, sk = pick([_nlc], side="noema", gate=lambda fm: None, grads={}, holds={}, lane="Forward")
+    assert ch is None and "named lane Execute" in sk[0][1]; ok += 1   # 188 named-lane instance never handed cross-lane
+    ch, sk = pick([_nlc], side="noema", gate=lambda fm: None, grads={}, holds={}, lane="Execute")
+    assert ch and ch[2] == "OPS-LANE-WAKEUP-noema-R3"; ok += 1        # 189 its own lane still picks it
+    ch, sk = pick([C("G-noema-R1", lane="Execute")], side="noema", gate=lambda fm: None, grads={}, holds={}, lane="Forward")
+    assert ch and ch[2] == "G-noema-R1"; ok += 1                     # 190 lane without lane-folder report stays fallback-eligible
+    print(f"lane_wake selftest PASS {ok}/193")
 
 # Claim-commit gate (r-1034/n-2141, duplicate claim Execute 0810+0834): a claim that only
 # exists in one side's local tree is invisible to the other side until seal, so both can
