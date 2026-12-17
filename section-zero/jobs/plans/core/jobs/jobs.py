@@ -19,11 +19,14 @@ Subcommands (all local file operations; committing is left to the caller / pushe
                                              deterministic commit check: files == target_files, JSON diff inside target_paths
   seal      INSTANCE --output PATH           CLAIMED/RUNNING -> SUBMITTED; stamps done_at, own_minutes; prints the git stamp
   review    INSTANCE --by W --verdict yes|no --evidence TEXT
-                                             SUBMITTED/SEALED -> DONE, or REJECTED + mints <id>-R; stamps reviewed_at, review_wait_minutes (D15)
+                                             SUBMITTED/SEALED -> DONE, or REJECTED + mints <id>-R; stamps reviewed_at, review_wait_minutes (D15).
+                                             On a DONE test round, verdict no adjudicates a fallback stamp contradicted by
+                                             rerun pinned checks -> REJECTED, prior stamp preserved, no redo minted (ADJUDICATE-0857)
   review-claim INSTANCE --by W               take the visible review claim (review_claim {by,at,expires+30m}, MAIN-2022l C110/C194)
                                              before reviewing a pool/production instance; second reviewer refused, stamp releases
   kill-scan [--now ISO] [--side ravi|noema]                      CLAIMED/RUNNING past kill_at -> KILLED (prints what to investigate)
   reactivate INSTANCE --change TEXT          KILLED/ESCALATED/BLOCKED -> CLAIMABLE as attempt+1; refuses without a stated change; clears held_on, refreshes source pins
+  unkill     INSTANCE --note TEXT            false-killed sealed instance KILLED -> SUBMITTED; needs seal evidence in tree + reason; stamps kill_reverted (C193)
   selftest                                   planted cases for every rule above
 
 Config: env JOBS_TYPES_DIR, JOBS_INST_DIR (defaults: plans/job_types, plans/job_instances).
@@ -157,10 +160,14 @@ def bucket(m):
         if m <= b: return b
     raise SystemExit(f"estimate {m} min > 60: split the type first")
 
-def move(fm, new, note="", via_reactivate=False):
+def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudication=False):
     old = fm.get("lifecycle") or "PLANNED"
     # queueR222: BLOCKED->CLAIMABLE only through reactivate --change, never plain state
-    if via_reactivate and old == "BLOCKED" and new == "CLAIMABLE":
+    # GAPS-0336 C193: KILLED->SUBMITTED only through unkill (seal evidence gated), never plain state
+    # ADJUDICATE-0857: DONE->REJECTED only through review() adjudication of a
+    # fallback stamp contradicted by rerun checks, never plain state
+    if (via_reactivate and old == "BLOCKED" and new == "CLAIMABLE") or (via_unkill and old == "KILLED" and new == "SUBMITTED") \
+            or (via_adjudication and old == "DONE" and new == "REJECTED"):
         pass
     elif new not in OK_NEXT.get(old, set()):
         raise SystemExit(f"{fm.get('instance_id')}: {old} -> {new} not allowed")
@@ -943,7 +950,7 @@ def mint_commit(iid, fill, fill_path=None):
 # review_deadline, side_review) keep their own commits and are not touched, so
 # nothing is double-committed. Opt out: --no-commit or SZ_MINT_NO_COMMIT=1.
 ENG_COMMIT_CMDS = ("readiness", "claim", "state", "seal", "review", "review-claim",
-                   "kill-scan", "reactivate", "invalidate", "critique")
+                   "kill-scan", "reactivate", "unkill", "invalidate", "critique")
 
 def inst_snapshot(inst_dir=None):
     import hashlib
@@ -1393,14 +1400,23 @@ def jobs_rel(path, root=None):
     already relative, or outside the root, are kept as given. Root = cwd:
     after ensure_root() cwd IS the jobs root, and deliverable paths are
     already resolved against cwd by _deliverable_present (one root, not two)."""
-    if not path or not os.path.isabs(path): return path
+    if not path: return path
+    if not os.path.isabs(path):
+        # GAPS-0336 C114: a relative plans/plans/... seal output (P1-ravi-R1 history)
+        # was stored verbatim in seal_output + history; collapse the doubled prefix.
+        rel = path.replace(os.sep, "/")
+        while rel.startswith("plans/plans/"): rel = rel[len("plans/"):]
+        return rel
     root = os.path.realpath(root or os.getcwd())
     ap = os.path.realpath(path)
     try:
         rel = os.path.relpath(ap, root)
     except ValueError:
         return path
-    return path if rel == ".." or rel.startswith(".." + os.sep) else rel.replace(os.sep, "/")
+    if rel == ".." or rel.startswith(".." + os.sep): return path
+    rel = rel.replace(os.sep, "/")
+    while rel.startswith("plans/plans/"): rel = rel[len("plans/"):]
+    return rel
 
 def seal(iid, output):
     output = jobs_rel(output)
@@ -1585,10 +1601,84 @@ def review_claim(iid, by, ttl_min=REVIEW_CLAIM_TTL_MIN):
     write(p, fm, body)
     return f"{iid} review-claimed by {by} until {iso(exp)} — commit the instance so the other side sees the claim"
 
+def _adjudicate_fallback_done(iid, p, fm, body, by, evidence):
+    """ADJUDICATE-0857 (OPS-LANE-WAKEUP-ravi-R1, Noema n-2418): a TEST round
+    fallback-stamped DONE/yes (reviewed_by_fallback recorded, D59 judgment
+    fallback) whose own deliverable checks fail on rerun had no engine move
+    back -- review() hit DONE->REJECTED not allowed, so the honest verdict
+    could only be hand-edited or left standing. Adjudication is that move,
+    gated like unkill: DONE + verdict no only (caller), test rounds only
+    (a production DONE still owes work, so its redo is a design decision,
+    never silently dropped here), prior stamp must be a fallback yes, the
+    adjudicator is neither maker / maker lane / input producer
+    (fallback_refusal), nor the prior stamper or their lane, nor the
+    deterministic check-review identity; and the ENGINE reruns the pinned
+    deliverable checks -- at least one check must actually exit non-zero
+    (green checks, no checks, skipped checks, or an unresolved pin alone
+    never flip a DONE). The prior stamp is preserved verbatim under
+    `adjudication`, reviewed_at/review_wait_minutes keep the original
+    stamp's values, history records DONE->REJECTED, and no -R redo is
+    minted: a rejected test round's next round is a lead mint decision
+    (superseding rounds may already exist), not an automatic copy of a
+    superseded version. Star ledger: REJECTED earns no star, and a
+    fallback judgment stamp earned none either (D59), so no star moves."""
+    if (fm.get("run_kind") or "test") != "test":
+        raise SystemExit(f"review {iid} refused: DONE adjudication is test rounds only "
+                         f"(run_kind {fm.get('run_kind')!r}); a production DONE owes a redo design, not a silent restamp")
+    prior = fm.get("review") if isinstance(fm.get("review"), dict) else {}
+    if not fm.get("reviewed_by_fallback") or prior.get("verdict") != "yes":
+        raise SystemExit(f"review {iid} refused: DONE stamp is not a fallback yes "
+                         f"(reviewed_by_fallback {fm.get('reviewed_by_fallback')!r}, prior verdict {prior.get('verdict')!r}) — "
+                         f"only a fallback stamp contradicted by its checks is adjudicable")
+    if by == "check-review":
+        raise SystemExit("review refused: check-review is the deterministic stamp identity; adjudication is a named reviewer")
+    _why = fallback_refusal(fm, by)
+    if _why: raise SystemExit(f"review refused: adjudicator {by} — {_why}")
+    if by == prior.get("by") or (_lane_tok(by) and _lane_tok(by) == _lane_tok(prior.get("by"))):
+        raise SystemExit(f"review refused: adjudicator {by} is the prior fallback stamper {prior.get('by')!r} or their lane — "
+                         f"adjudication is independent of the stamp it overturns")
+    if not evidence or len(evidence.strip()) < 8:
+        raise SystemExit("review adjudication needs the evidence (--evidence TEXT, >=8 chars)")
+    import pinned_checks as _pc
+    _green, _lines = _pc.run_checks(fm, os.getcwd())
+    _failed = [l for l in _lines if re.match(r"^check .+ exit [1-9]\d*$", l)]
+    if not _failed:
+        raise SystemExit(f"review {iid} refused: pinned deliverable checks do not contradict the DONE stamp "
+                         f"({'; '.join(l for l in _lines if l.startswith(('check ', 'UNRESOLVED', 'skip '))) or 'no checks ran'}) — "
+                         f"adjudication needs a check exit non-zero on rerun")
+    t = now()
+    fm["adjudication"] = {"prior_review": prior, "prior_reviewed_at": fm.get("reviewed_at"),
+                          "reviewed_by_fallback": fm.get("reviewed_by_fallback"),
+                          "check_lines": [l for l in _lines if l.startswith("check ")],
+                          "by": by, "verdict": "no", "evidence": evidence, "at": iso(t)}
+    fm["review"] = {"by": by, "verdict": "no", "evidence": evidence, "at": iso(t)}
+    move(fm, "REJECTED", f"adjudication of fallback stamp by {prior.get('by')}: {evidence}", via_adjudication=True)
+    write(p, fm, body)
+    return (f"REJECTED {iid} adjudicated fallback DONE->REJECTED ({'; '.join(_failed)}); "
+            f"no redo minted — remint/next round is a lead decision")
+
 def review(iid, by, verdict, evidence, hold=""):
     if hold and verdict != "no": raise SystemExit("review --hold only with verdict no (C113 held redo)")
     p = inst_path(iid); fm, body = read(p)
     if by == fm.get("claimed_by"): raise SystemExit("reviewer is the maker")
+    if fm.get("lifecycle") == "DONE":
+        # ADJUDICATE-0857: the only review move on DONE is verdict-no
+        # adjudication of a fallback stamp (see _adjudicate_fallback_done);
+        # a second yes / restamp stays refused, now named instead of a bare
+        # transition error after in-memory mutation.
+        if verdict != "no":
+            raise SystemExit(f"review {iid} refused: lifecycle DONE (only verdict no adjudication of a fallback stamp restamps a DONE)")
+        if hold:
+            raise SystemExit(f"review {iid} refused: adjudication mints no redo, --hold has nothing to hold")
+        _review_gate(fm, by, verdict)
+        _rc = _live_review_claim(fm)
+        if _rc and _rc.get("by") != by:
+            raise SystemExit(f"review refused: {iid} review-claimed by {_rc.get('by')} until {_rc.get('expires')} "
+                             f"(MAIN-2022l double-review lock, C110/C194) — one reviewer at a time")
+        return _adjudicate_fallback_done(iid, p, fm, body, by, evidence)
+    if fm.get("lifecycle") not in ("SUBMITTED", "SEALED", "IN_REVIEW"):
+        raise SystemExit(f"review {iid} refused: lifecycle {fm.get('lifecycle')} "
+                         f"(only SUBMITTED/SEALED/IN_REVIEW runs are reviewed; DONE only via fallback adjudication)")
     _review_gate(fm, by, verdict)
     _rc = _live_review_claim(fm)
     if _rc and _rc.get("by") != by:
@@ -1680,6 +1770,26 @@ def kill_scan(at=None, side=None):
             move(fm, "KILLED", f"passed kill_at {fm['kill_at']} ({fm['kill_at_minutes']} min)")
             fm["killed_count"] = fm.get("killed_count", 0) + 1; write(p, fm, body); out.append(fm["instance_id"])
     return out
+
+def unkill(iid, note):
+    """GAPS-0336 C193 (LIFECYCLE_GAPS row 14): a race/false kill of an instance
+    whose seal already landed had no engine move back — P1 false kills were
+    hand-edited into reverted_history/kill_reverted, a mark no gate checked.
+    KILLED -> SUBMITTED only with seal evidence in tree (seal_evidence, the
+    same test kill-scan uses) and a stated reason; stamps kill_reverted
+    {at,note,evidence} on the instance. Plain state KILLED->SUBMITTED and
+    evidence-free unkill both refuse; a genuinely stalled kill reactivates."""
+    if not note or len(note.strip()) < 8: raise SystemExit("unkill needs the false-kill reason (--note TEXT, >=8 chars)")
+    p = inst_path(iid); fm, body = read(p)
+    if fm.get("lifecycle") != "KILLED":
+        raise SystemExit(f"unkill {iid}: lifecycle {fm.get('lifecycle')} is not KILLED")
+    ev = seal_evidence(fm)
+    if not ev:
+        raise SystemExit(f"unkill {iid} refused: no seal evidence in tree (done_at+seal_output, or submit note + deliverables present) — reactivate instead")
+    fm["kill_reverted"] = {"at": iso(now()), "note": note.strip(), "evidence": ev}
+    move(fm, "SUBMITTED", f"kill reverted: {note.strip()} (seal evidence: {ev})", via_unkill=True)
+    write(p, fm, body)
+    return ev
 
 def reactivate(iid, change):
     if not change or len(change) < 8: raise SystemExit("reactivate needs the change made (split/input/steps/estimate) — never re-run unchanged")
@@ -2110,10 +2220,27 @@ def selftest():
     os.chdir(_here)
     assert _a1 == _a2 and jobs_rel(_a1) == jobs_rel(_a2) == "plans/job_instances/SEALGATE/out.txt"; ok += 1  # two cwds, one stamp
     assert jobs_rel("plans/x.json") == "plans/x.json" and jobs_rel("/elsewhere/x.json") == "/elsewhere/x.json"; ok += 1  # relative/outside kept
+    assert jobs_rel("plans/plans/job_instances/A/submit.md") == "plans/job_instances/A/submit.md"; ok += 1  # GAPS-0336 C114 doubled prefix collapsed
+    assert jobs_rel("plans/plans/plans/x.md") == "plans/x.md" and jobs_rel("job_instances/A/x.md") == "job_instances/A/x.md"; ok += 1  # triple collapses, non-plans relative kept
     assert jobs_rel("/w/forward-1/repo/section-zero/jobs/plans/job_instances/A/a.json", "/w/forward-1/repo/section-zero/jobs") == "plans/job_instances/A/a.json"; ok += 1  # lane tree prefix stripped
     seal("SEALGATE", _a2)
     assert read(inst_path("SEALGATE"))[0]["lifecycle"] == "SUBMITTED"; ok += 1  # present deliverable seals
     assert read(inst_path("SEALGATE"))[0]["seal_output"] == "plans/job_instances/SEALGATE/out.txt"; ok += 1  # no cwd prefix stored
+    # GAPS-0336 C193: false-killed sealed instance returns only via unkill+evidence+reason
+    _fm, _b = read(inst_path("SEALGATE")); _fm["lifecycle"] = "KILLED"; write(inst_path("SEALGATE"), _fm, _b)
+    _fm, _b = read(inst_path("SEALGATE")); ok += expect_fail(move, _fm, "SUBMITTED")  # plain KILLED->SUBMITTED refused
+    ok += expect_fail(unkill, "SEALGATE", "oops")  # reason too short refused
+    unkill("SEALGATE", "cross-side kill-scan raced the landed seal")
+    _fm = read(inst_path("SEALGATE"))[0]
+    assert _fm["lifecycle"] == "SUBMITTED" and _fm["kill_reverted"]["note"].startswith("cross-side") and "seal_output" in _fm["kill_reverted"]["evidence"]; ok += 1  # mark on instance
+    ok += expect_fail(unkill, "SEALGATE", "again with a long reason")  # not KILLED refused
+    mint("T-FILL", {"instance_id": "UNKILL1", "objective": "u", "source": [{"path": os.path.join(d, "src", "t.md")}],
+                    "target_files": ["plans/job_instances/UNKILL1/out.txt"],
+                    "deliverables": [{"kind": "note", "path": "plans/job_instances/UNKILL1/out.txt", "check": "true"}],
+                    "scope": {"unit": "unkill"}})
+    readiness("/"); claim("UNKILL1", "w1")
+    _fm, _b = read(inst_path("UNKILL1")); _fm["lifecycle"] = "KILLED"; write(inst_path("UNKILL1"), _fm, _b)
+    ok += expect_fail(unkill, "UNKILL1", "no seal ever landed here")  # evidence-free unkill refused
     # tldr1247 F1: directory deliverable (briefs/) seals when non-empty, refuses when empty
     mint("T-FILL", {"instance_id": "SEALDIR", "objective": "s", "source": [{"path": os.path.join(d, "src", "t.md")}],
                     "target_files": ["plans/job_instances/SEALDIR/briefs"],
@@ -2485,7 +2612,7 @@ def selftest():
     assert eng_commit("review", ["x.md"], runner=lambda c, **k_: _R(4), stamp="1") == 0; ok += 1        # duplicate id = already queued
     assert eng_commit("review", ["x.md"], runner=lambda c, **k_: _R(33), stamp="2") == 33; ok += 1      # queue failure surfaces
     assert eng_author([], env={"SZ_AUTHOR": "noema"}) == "noema" and eng_author([], env={"SZ_AUTHOR": "bob"}) == "ravi"; ok += 1
-    assert set(ENG_COMMIT_CMDS) >= {"readiness", "claim", "state", "seal", "review", "reactivate", "kill-scan", "invalidate"}; ok += 1
+    assert set(ENG_COMMIT_CMDS) >= {"readiness", "claim", "state", "seal", "review", "reactivate", "unkill", "kill-scan", "invalidate"}; ok += 1
     shutil.rmtree(_d6)
     # ENGPIN planted: seal commit carries outputs; queue refusal / missing render restores pre-seal state
     import pinned_checks as _pc
@@ -2517,6 +2644,39 @@ def selftest():
         cli_seal("ENGPIN2", "x", runner=lambda c, **k_: _R(0)); raise AssertionError("sealed with no renders")
     except SystemExit: ok += 1                                                                            # the LEGIBILITY-U8 fault refused
     assert read(inst_path("ENGPIN2"))[0]["lifecycle"] == "CLAIMED"; ok += 1
+    # ADJUDICATE-0857 planted: fallback DONE contradicted by rerun checks -> REJECTED, gated every way
+    def _adj_fm(iid, check, **kw):
+        fm = {"instance_id": iid, "type_id": "T-FILL", "lifecycle": "DONE", "run_kind": "test", "side": "ravi",
+              "claimed_by": "Context-0021", "done_at": iso(now()), "reviewed_at": iso(now()), "review_wait_minutes": 181.2,
+              "reviewed_by_fallback": "testb after 181m deadline", "reassigned_from": "noema-cross-review",
+              "reassigned_to": "fallback-lane", "source": [], "history": ["x IN_REVIEW->DONE"],
+              "review": {"by": "TestB-agent", "verdict": "yes", "evidence": "fallback yes", "at": iso(now())},
+              "deliverables": [{"kind": "tldr", "path": "x.md", "check": check}]}
+        fm.update(kw); write(inst_path(iid), fm, "# body\n"); return fm
+    _adj_fm("ADJ1", "false")
+    ok += expect_fail(move, dict(read(inst_path("ADJ1"))[0]), "REJECTED")                     # plain state DONE->REJECTED refused
+    ok += expect_fail(review, "ADJ1", "ravi-adjudication", "yes", "second yes stamp")        # DONE yes restamp refused
+    ok += expect_fail(review, "ADJ1", "Context-0021", "no", "maker adjudicates own run")     # maker refused
+    ok += expect_fail(review, "ADJ1", "Context-agent", "no", "maker lane adjudicates")       # maker lane refused
+    ok += expect_fail(review, "ADJ1", "TestB-agent", "no", "prior stamper flips own stamp")  # prior stamper refused
+    ok += expect_fail(review, "ADJ1", "ravi-TestB-agent", "no", "prior stamper lane flips")  # prior stamper lane refused
+    ok += expect_fail(review, "ADJ1", "check-review", "no", "deterministic identity adjudicates")
+    assert read(inst_path("ADJ1"))[0]["lifecycle"] == "DONE"; ok += 1                        # refusals mutate nothing
+    _adj_out = review("ADJ1", "ravi-adjudication", "no", "checks rerun 0/1 exit 1, fallback yes contradicted")
+    _adj = read(inst_path("ADJ1"))[0]
+    assert _adj["lifecycle"] == "REJECTED" and _adj["review"]["verdict"] == "no" and "no redo minted" in _adj_out; ok += 1
+    assert _adj["adjudication"]["prior_review"]["by"] == "TestB-agent" and _adj["adjudication"]["check_lines"] == ["check tldr exit 1"]; ok += 1  # prior stamp + rerun evidence preserved
+    assert _adj["review_wait_minutes"] == 181.2 and any("DONE->REJECTED" in h for h in _adj["history"]); ok += 1  # original wait kept, history named
+    assert not os.path.exists(inst_path("ADJ1-R")); ok += 1                                   # no obsolete redo minted
+    _adj_fm("ADJ2", "true")
+    ok += expect_fail(review, "ADJ2", "ravi-adjudication", "no", "green checks, opinion only")  # checks green: DONE stands
+    assert read(inst_path("ADJ2"))[0]["lifecycle"] == "DONE"; ok += 1
+    _adj_fm("ADJ3", "false", reviewed_by_fallback="")
+    ok += expect_fail(review, "ADJ3", "ravi-adjudication", "no", "non-fallback DONE, checks fail")  # cross-review DONE not adjudicable here
+    _adj_fm("ADJ4", "true", source=[{"path": "plans/nope.md", "sha": "a" * 40}])
+    ok += expect_fail(review, "ADJ4", "ravi-adjudication", "no", "unresolved pin only, check green")  # unresolved pin alone never flips
+    _adj_fm("ADJ5", "false", run_kind="production")
+    ok += expect_fail(review, "ADJ5", "ravi-adjudication", "no", "production DONE owes redo design")  # production scope refused
     os.chdir(_ecwd); INST = _einst; shutil.rmtree(_ed)
     shutil.rmtree(d); print(f"selftest PASS {ok}/{ok}")
 
@@ -2639,6 +2799,7 @@ def main():
     x = s.add_parser("review-claim"); x.add_argument("instance"); x.add_argument("--by", required=True)
     x = s.add_parser("kill-scan"); x.add_argument("--now"); x.add_argument("--side", choices=["ravi", "noema"])
     x = s.add_parser("reactivate"); x.add_argument("instance"); x.add_argument("--change", required=True)
+    x = s.add_parser("unkill"); x.add_argument("instance"); x.add_argument("--note", required=True)
     x = s.add_parser("invalidate"); x.add_argument("instance"); x.add_argument("--reason", required=True)
     x = s.add_parser("critique"); x.add_argument("instance"); x.add_argument("--pass", dest="n", type=int, required=True)
     x.add_argument("--by", required=True); x.add_argument("--note", required=True); x.add_argument("--side", default="", choices=["", "ravi", "noema"])
@@ -2706,6 +2867,7 @@ def _run(a):
     elif a.cmd == "review-claim": print(review_claim(a.instance, a.by))
     elif a.cmd == "kill-scan": print("\n".join(kill_scan(a.now, a.side)) or "none")
     elif a.cmd == "reactivate": reactivate(a.instance, a.change); print(read(inst_path(a.instance))[0].get("lifecycle"))
+    elif a.cmd == "unkill": print(f"SUBMITTED {a.instance} seal evidence: {unkill(a.instance, a.note)}")
     elif a.cmd == "invalidate": print("\n".join(invalidate(a.instance, a.reason)))
     elif a.cmd == "critique":
         e = critique(a.instance, a.n, a.by, a.note, a.verdict, a.fix, a.side)

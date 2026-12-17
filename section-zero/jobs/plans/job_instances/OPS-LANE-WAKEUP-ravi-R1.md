@@ -84,7 +84,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R1
 type_version: 14
-lifecycle: DONE
+lifecycle: REJECTED
 held_on: ''
 objective: 'Test round R1 OPS-LANE-WAKEUP v14 (accept_output false): next real wake of Context runs as this test instance; report judged against git. Ready when the Context wakeup cron fires.'
 source:
@@ -142,6 +142,8 @@ history:
 - '2026-12-17T05:57:05+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T05:25:11+00:00, age 32m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 - 2026-12-17T08:26:22+00:00 IN_REVIEW->DONE
+- '2026-12-17T09:08:20+00:00 DONE->REJECTED adjudication of fallback stamp by TestB-agent: adjudication: fallback DONE/yes 2026-12-17T08:26Z contradicted by deliverable checks rerun pinned+live 0/2 (tldr
+  exit 1, instance exit 1, v14 fm-split A-158 fixed v15); Noema n-2418 contest; honest verdict no/REJECTED'
 kill_at: '2026-12-17T05:42:50+00:00'
 seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R1.md
 side_review:
@@ -161,10 +163,27 @@ reviewed_at: '2026-12-17T08:26:22+00:00'
 reviewed_by_fallback: testb after ?m deadline
 review_wait_minutes: 181.2
 review:
-  by: TestB-agent
-  verdict: 'yes'
-  evidence: checks 0/2 are known v14 check fault A-157 fixed in v15, report names it, byte-identical in fresh git
-  at: '2026-12-17T08:26:22+00:00'
+  by: ravi-adjudication
+  verdict: 'no'
+  evidence: 'adjudication: fallback DONE/yes 2026-12-17T08:26Z contradicted by deliverable checks rerun pinned+live 0/2 (tldr exit 1, instance exit 1, v14 fm-split A-158 fixed v15); Noema n-2418 contest;
+    honest verdict no/REJECTED'
+  at: '2026-12-17T09:08:20+00:00'
+adjudication:
+  prior_review:
+    by: TestB-agent
+    verdict: 'yes'
+    evidence: checks 0/2 are known v14 check fault A-157 fixed in v15, report names it, byte-identical in fresh git
+    at: '2026-12-17T08:26:22+00:00'
+  prior_reviewed_at: '2026-12-17T08:26:22+00:00'
+  reviewed_by_fallback: testb after ?m deadline
+  check_lines:
+  - check tldr exit 1
+  - check instance exit 1
+  by: ravi-adjudication
+  verdict: 'no'
+  evidence: 'adjudication: fallback DONE/yes 2026-12-17T08:26Z contradicted by deliverable checks rerun pinned+live 0/2 (tldr exit 1, instance exit 1, v14 fm-split A-158 fixed v15); Noema n-2418 contest;
+    honest verdict no/REJECTED'
+  at: '2026-12-17T09:08:20+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

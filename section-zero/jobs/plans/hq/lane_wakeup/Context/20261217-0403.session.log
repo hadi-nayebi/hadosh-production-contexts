@@ -1,0 +1,32 @@
+session_id: ctx-worker-20261217-040319-f69973d5
+04:03:40 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+04:03:41 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+04:04:00 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0403 --side ravi --claim
+04:04:27 step 2 EXIT 0 lane_wake claim Context exit 0
+04:04:40 step 3 RUN cat instance + history files listed + transcript + compartment beats
+04:04:40 step 3 EXIT 0 read instance/history heads
+04:05:04 step 4 RUN cat transcript unit-12 + compartment unit id + source shas + example segments shape
+04:05:04 step 4 EXIT 0 transcript+shas read
+04:05:42 DECIDE 5 segments S1 B099-B099.2 problem plain-sum fails, S2 B099.3-B100.1 context borrowing turns bank, S3 B100.2-B100.4 every-word unequal repeated, S4 B101-B101.2 naming window knobs, S5 B102-B102.3 equations next-word hinge; 16 panels one per distinct picture, no consolidation, beats in transcript array order
+04:05:42 step 5 RUN write segments.json + submit note; jobs.py seal --help
+04:05:42 step 5 EXIT 0 segments+note written, seal help read
+04:05:58 step 6 RUN python3 plans/core/jobs/pdf_segment_check.py plans/job_instances/PDF-SEGMENT-U12-ravi-REG7/segments.json --transcript plans/context/units/unit-12/TRANSCRIPT_LOCKED.md --standards plans/context/STANDARDS.draft.json --note plans/hq/inbox_ravi/PDF-SEGMENT-U12-ravi-REG7-submit.md --unit-from plans/context/compartments/unit-12.json
+04:05:58 step 6 EXIT 0 check6
+04:05:58 step 7 RUN bash -c test $(git hash-object plans/context/units/unit-12/TRANSCRIPT_LOCKED.md) = f3992f4494fbbc916955c9bb46e9fb8381077e23 && jq -e --arg s f3992f4494fbbc916955c9bb46e9fb8381077e23 '.transcript_sha == $s' plans/job_instances/PDF-SEGMENT-U12-ravi-REG7/segments.json
+04:05:58 step 7 EXIT 0 check7
+04:05:58 step 8 RUN bash -c test -s plans/hq/inbox_ravi/PDF-SEGMENT-U12-ravi-REG7-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/inbox_ravi/PDF-SEGMENT-U12-ravi-REG7-submit.md --instance PDF-SEGMENT-U12-ravi-REG7 --require unit,segments,transcript_sha,result --words result:3 --no-failed --exact-keys && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/inbox_ravi/PDF-SEGMENT-U12-ravi-REG7-submit.md --equal 'unit=unit-12;transcript_sha=f3992f4494fbbc916955c9bb46e9fb8381077e23'
+04:05:59 step 8 EXIT 0 check8
+04:06:22 step 9 RUN python3 plans/core/jobs/jobs.py seal PDF-SEGMENT-U12-ravi-REG7 --output plans/job_instances/PDF-SEGMENT-U12-ravi-REG7/segments.json --no-commit
+04:06:22 step 9 EXIT 0 seal
+04:06:29 step 10 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+04:06:29 step 10 EXIT 0 asks seen
+04:06:29 step 11 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+04:06:30 step 11 EXIT 0 asks open
+04:06:30 step 12 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+04:06:30 step 12 EXIT 0 asks lens
+04:07:26 step 13 RUN python3 plans/hq/asks.py add --job sz-ctx-lane-tldr --kind MINT --resp production --concept C311 --what objective REG5 label on REG7 instance
+04:07:26 step 13 EXIT 0 asks add
+04:07:52 step 14 RUN write plans/hq/lane_wakeup/Context/20261217-0403.md TLDR
+04:07:52 step 14 EXIT 0 TLDR written
+04:08:00 step 15 RUN python3 plans/context/jobcommit.py TLDR-0403 "Context WAKEUP 0403 PDF-SEGMENT-U12-ravi-REG7" --files instance segments submit TLDR log asks --author ravi
+04:08:01 step 15 EXIT 0 jobcommit TLDR-0403

@@ -1,0 +1,184 @@
+[
+ {
+  "job_id": "TLDR-0107a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 2,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided binds real producer shape (n-2380 major): presence + claimed_by side token, plants 116/116; answer n-2379/80/81 r-1486",
+  "enqueued_at": 1797487831.0290856
+ },
+ {
+  "job_id": "TLDR-0137a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided presence gate landed from local tree (n-2388/n-2389 flag verified) + r-1504 answering n-2388/n-2389",
+  "enqueued_at": 1797489273.559698
+ },
+ {
+  "job_id": "TLDR-0142a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0142: land D64 one_sided star_ledger + ledger 37 + hourly + asks + r-1510 answering n-2389",
+  "enqueued_at": 1797489775.4446046
+ },
+ {
+  "job_id": "TLDR-0144a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "land D64 one_sided star gate (n-2389 correction) + r-1513 + asks + hourly rates",
+  "enqueued_at": 1797490089.1534991
+ },
+ {
+  "job_id": "TLDR-0403",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-0403.md",
+   "hq/lane_wakeup/Context/20261217-0403.session.log",
+   "job_instances/PDF-SEGMENT-U12-ravi-REG7.md",
+   "job_instances/PDF-SEGMENT-U12-ravi-REG7/segments.json"
+  ],
+  "deletes": [],
+  "lines_added": 258,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "?",
+  "status": "done",
+  "what": "Context WAKEUP 0403 PDF-SEGMENT-U12-ravi-REG7",
+  "enqueued_at": 1797498481.3925302
+ },
+ {
+  "job_id": "ADJUDICATE-0907",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 170,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "jobs.py review adjudication: fallback DONE test stamp contradicted by rerun pinned checks -> REJECTED, prior stamp preserved, no redo, maker/prior-stamper separation kept; selftest 341/341 (OPS-LANE-WAKEUP-ravi-R1 n-2418)",
+  "enqueued_at": 1797498494.0440667
+ },
+ {
+  "job_id": "ENG-review-09082006",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-WAKEUP-ravi-R1.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 5,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: OPS-LANE-WAKEUP-ravi-R1",
+  "enqueued_at": 1797498502.7163296
+ },
+ {
+  "job_id": "RD-TestB-09085421",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U8-ravi-REG5.md"
+  ],
+  "deletes": [],
+  "lines_added": 46,
+  "lines_removed": 25,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "review deadline reassign 1 (REVFALLBACK-0034)",
+  "enqueued_at": 1797498536.015557
+ },
+ {
+  "job_id": "CLAIM-TestB-0407",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEGMENT-U14-ravi-REG8.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEGMENT-U14-ravi-REG8 by TestB-0407 before work",
+  "enqueued_at": 1797498539.9992592
+ },
+ {
+  "job_id": "CLAIM-Production-0407",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U12S2-ravi-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 9,
+  "lines_removed": 4,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-CONTEXT-U12S2-ravi-REG6 by Production-0407 before work",
+  "enqueued_at": 1797498545.726768
+ },
+ {
+  "job_id": "SWEEP-0409",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-0400-resp.md",
+   "hq/team_ravi/production-20261217-0407__production__0407.md",
+   "hq/team_ravi/testb-20261217-0407__testb__0407.md"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]

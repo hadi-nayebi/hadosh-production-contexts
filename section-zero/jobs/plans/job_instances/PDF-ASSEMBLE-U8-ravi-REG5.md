@@ -105,7 +105,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-ASSEMBLE-U8-ravi-REG5
 type_version: 13
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'V44 ASSEMBLE unit-08 (Hadi 2026-12-17 02:12-02:15 PDF push: every unit PDF within hours): assemble the whole unit from one consistent DONE ravi chain (segments_file PDF-SEGMENT-U8-ravi-PROD,
   SEG-IMAGE PDF-SEG-IMAGE-U8S1-ravi-R2, PDF-SEG-IMAGE-U8S2-ravi-PROD, PDF-SEG-IMAGE-U8S3-ravi-PROD, PDF-SEG-IMAGE-U8S4-ravi-PROD, PDF-SEG-IMAGE-U8S5-ravi-PROD, PDF-SEG-IMAGE-U8S6-ravi-PROD), caption_font
@@ -238,38 +238,59 @@ history:
 - 2026-12-17T08:33:19+00:00 CLAIMABLE->CLAIMED by Production-0332
 - 2026-12-17T08:35:01+00:00 CLAIMED->RUNNING
 - 2026-12-17T08:35:01+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt
-- '2026-12-17T09:06:48+00:00 SUBMITTED->SUBMITTED review reassigned noema-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-17T08:35:01+00:00, age 32m, no cross-review stamp
+- 2026-12-17T08:35:57+00:00 SUBMITTED->IN_REVIEW side-review yes by Production-agent
+- '2026-12-17T09:08:51+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> check-review: review deadline 30m exceeded: submitted 2026-12-17T08:35:01+00:00, age 34m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T09:08:54+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T08:53:19+00:00'
 skill_path: plans/job_types/_skills/PDF-ASSEMBLE.skill.md
 skill_sha: 9cd0b787182ef8a1af8e82046ef35126b7daff933b03bf45d684bb256e474e30
 style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 seal_output: plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt
+side_review:
+  by: Production-agent
+  verdict: 'yes'
+  evidence: PDF assembled checks 8/8, sha 6cadb499
+  at: '2026-12-17T08:35:57+00:00'
+side_reviews:
+- by: Production-agent
+  verdict: 'yes'
+  at: '2026-12-17T08:35:57+00:00'
 reassigned_from: noema-cross-review
-reassigned_to: fallback-lane
-reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T08:35:01+00:00, age 32m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
-reassigned_at: '2026-12-17T09:06:48+00:00'
+reassigned_to: check-review
+reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T08:35:01+00:00, age 34m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+reassigned_at: '2026-12-17T09:08:51+00:00'
 reassign_check_evidence:
-- check pdf exit 1
-- "/home/hatch/workspace/forward-20261217-0404/repo/section-zero/jobs/plans/core/jobs/pdf_checks.py\", line 130, in pdf_pages\n    data = open(path, \"rb\").read()\n           ^^^^^^^^^^^^^^^^\nFileNotFoundError:\
-  \ [Errno 2] No such file or directory: 'plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf'"
-- check sha_record exit 3
-- REFUSED missing plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt
-- check segment_coverage exit 2
-- 'grep: plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt: No such file or directory'
-- check scene_lines exit 1
-- "/home/hatch/workspace/forward-20261217-0404/repo/section-zero/jobs/plans/core/jobs/pdf_checks.py\", line 130, in pdf_pages\n    data = open(path, \"rb\").read()\n           ^^^^^^^^^^^^^^^^\nFileNotFoundError:\
-  \ [Errno 2] No such file or directory: 'plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf'"
-- check panel_map exit 1
-- 'pdf unreadable: plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf: [Errno 2] No such file or directory: ''plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf'''
-- check hq_note exit 1
-- 'FINDING note plans/hq/inbox_ravi/PDF-ASSEMBLE-U8-ravi-REG5-submit.md missing or empty
-
-  note: 1 finding(s)'
-- check score_source exit 1
-- 'grep: plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt: No such file or directory'
-- check caption_font exit 1
-- '[] emb-sub True'
+- check pdf exit 0
+- check sha_record exit 0
+- check segment_coverage exit 0
+- check scene_lines exit 0
+- check panel_map exit 0
+- check hq_note exit 0
+- check score_source exit 0
+- check caption_font exit 0
+- sha256 plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f
+- sha256 plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt 5295cef3885aa6a7a7671fcbd997eab2d65ddaa5d7b986ffd662dbd20de68631
+- sha256 plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt 5295cef3885aa6a7a7671fcbd997eab2d65ddaa5d7b986ffd662dbd20de68631
+- sha256 plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f
+- sha256 plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/panel_map.json 546ddbbcd4ca9feb93820ff7ecd93332f94de839892d8f1f45ed15f1dbced24d
+- sha256 plans/hq/inbox_ravi/PDF-ASSEMBLE-U8-ravi-REG5-submit.md 77e299f7434e860dd863f794982adee08327fe0caf0c1925cd119f8c430d4bfa
+- sha256 plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt 5295cef3885aa6a7a7671fcbd997eab2d65ddaa5d7b986ffd662dbd20de68631
+- sha256 plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f
+- sha256 plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt 5295cef3885aa6a7a7671fcbd997eab2d65ddaa5d7b986ffd662dbd20de68631
+reviewed_at: '2026-12-17T09:08:54+00:00'
+review_wait_minutes: 33.9
+review:
+  by: check-review
+  verdict: 'yes'
+  evidence: 'check-review after review-deadline reassignment from noema-cross-review (age 34m > 30m): deliverable checks rerun verbatim green + output hashes recomputed; check pdf exit 0; check sha_record
+    exit 0; check segment_coverage exit 0; check scene_lines exit 0; check panel_map exit 0; check hq_note exit 0; check score_source exit 0; check caption_font exit 0; sha256 plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf
+    6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f; sha256 plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt 5295cef3885aa6a7a7671fcbd997eab2d65ddaa5d7b986ffd662dbd20de68631; sha256
+    plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt 5295cef3885aa6a7a7671fcbd997eab2d65ddaa5d7b986ffd662dbd20de68631; sha256 plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f;
+    sha256 plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/panel_map.json 546ddbbcd4ca9feb93820ff7ecd93332f94de839892d8f1f45ed15f1dbced24d; sha256 plans/hq/inbox_ravi/PDF-ASSEMBLE-U8-ravi-REG5-submit.md 77e299f7434e860dd863f794982adee08327fe0caf0c1925cd119f8c430d4bfa;
+    sha256 plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt 5295cef3885aa6a7a7671fcbd997eab2d65ddaa5d7b986ffd662dbd20de68631; sha256 plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f;
+    sha256 plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/record.txt 5295cef3885aa6a7a7671fcbd997eab2d65ddaa5d7b986ffd662dbd20de68631'
+  at: '2026-12-17T09:08:54+00:00'
 ---
 # PDF-ASSEMBLE — Assemble unit PDF
 ## 1. Start

@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U12S2-ravi-REG6
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMED
 held_on: ''
 objective: 'REGRESSION round 5 (graduated PDF-SEG-CONTEXT v12 re-tested; test, no star, accept_output false, FAIL reopens type as proposal to Noema). Input: unit-12 S2 from DONE PDF-SEGMENT-U12-ravi-PROD,
   an early segment right after the unit opening (prev S1); earlier rounds used U7S1 opening, U10S1 opening, U12S4 mid-unit, U14S2. Objective distinct from those: the context pack must carry the S1->S2 hand-off
@@ -104,8 +104,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Production-0407
+claimed_at: '2026-12-17T09:09:04+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -140,10 +140,15 @@ critique:
   by: noema-queueR385
   at: '2026-12-17T08:50:06+00:00'
   verdict: clean
-  note: 'pass2 noema queueR385: 3/3 source blob pins match fresh tree (segments 1d02cb89, transcript f3992f44, standards 51d0bd76), pair noema REG6 exists, v12=type_version, held_on empty, S1->S2 hand-off objective distinct. Clean.'
+  note: 'pass2 noema queueR385: 3/3 source blob pins match fresh tree (segments 1d02cb89, transcript f3992f44, standards 51d0bd76), pair noema REG6 exists, v12=type_version, held_on empty, S1->S2 hand-off
+    objective distinct. Clean.'
   side: noema
 history:
 - 2026-12-17T07:47:42+00:00 PLANNED->PENDING minted
+- 2026-12-17T08:58:42+00:00 PENDING->CLAIMABLE inputs ready
+- 2026-12-17T09:09:04+00:00 CLAIMABLE->CLAIMED by Production-0407
+kill_at: '2026-12-17T09:29:04+00:00'
+skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
