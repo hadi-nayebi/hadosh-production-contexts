@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "TLDR-1620b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1620 resp + FRESH U9 R13 DONE fallback",
+  "enqueued_at": 1797542748.6503837
+ },
+ {
+  "job_id": "TLDR-P1627",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1627 PDF-PANEL-IMAGE-U11S2P4-ravi-REG5 plate sealed",
+  "enqueued_at": 1797543222.5555353
+ },
+ {
+  "job_id": "SWEEP-1653",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Execute/TEST-OPS-LANE-RESPOND-ravi-R11-resp.md",
+   "hq/lane_wakeup/Production/20261217-1643-resp.md",
+   "hq/team_ravi/production-20261217-1650__production__1650.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 55,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]
