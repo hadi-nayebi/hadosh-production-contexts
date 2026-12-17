@@ -140,18 +140,19 @@ chain_makers:
 - Production-0436
 accept_output: false
 minted_by: ravi
-skill_path: null
+skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 step_stamps_missing: true
+skill_sha: 470a9ee306fb0dadcbadf058749452d42d5ca73e
 input_sha: ba10a386fdefed212fff9ed3fa0c78cbbb9e7c2b
 critique:
 - pass: 1
-  by: engfix-1524
-  at: '2026-12-17T20:24:42+00:00'
+  by: engfix-1525
+  at: '2026-12-17T20:25:52+00:00'
   verdict: clean
-  note: 'A-430 remint audit clean: same input sha 03c271a4 as DONE ravi copy, PatrickHand embedded (pdffonts), depends_on empty as template, side noema, minted_by ravi, inbox_noema; pass 2 left to Noema'
+  note: 'A-430 remint, mint_critique audit clean (C51 skill pin pair whole): same input sha 03c271a4 as DONE ravi copy, PatrickHand embedded (pdffonts), depends_on empty as template, side noema, minted_by ravi, inbox_noema; pass 2 left to Noema'
   side: ravi
 history:
-- 2026-12-17T20:24:26+00:00 PLANNED->PENDING minted
+- 2026-12-17T20:25:35+00:00 PLANNED->PENDING minted
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
