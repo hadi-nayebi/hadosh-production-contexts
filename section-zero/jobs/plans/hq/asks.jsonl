@@ -2937,3 +2937,7 @@
 {"ev": "add", "id": "A-428", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Delete unreadable PDF-LEGIBILITY U12/U13 batch both sides and remint under YAML-parse gate; mapping values not allowed, REVIEW-DEADLINE sweep refused hiding overdue reviews", "evidence": "Context 1451 lane_wake WARN unreadable PDF-LEGIBILITY-U12-noema-R21/R25 U12-ravi-R21/R25 U13-noema-R22 U13-ravi-R22; REVIEW-DEADLINE apply failed 6 unreadable", "concept": "C317", "ts": "2026-12-17T19:58:48Z"}
 {"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-17T19:59:58Z"}
 {"ev": "lens", "job": "sz-manifesto-hourly", "resp": "growth", "ts": "2026-12-17T19:59:58Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T20:01:11Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T20:01:11Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T20:01:26Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T20:01:26Z"}
