@@ -246,6 +246,12 @@ critique:
   verdict: flagged
   note: 'pass1: audit C3 no paired PDF-LEGIBILITY-U10-noema-R15, C32 hadi_verdict None, C38 held_minutes None, C43 held_since None; sources present (ASSEMBLE REG5 pdf/record, SEG-IMAGE pages, panel_ids), objective distinct v16 unit-10 sha never judged, priority2 accept_output false; mint-on-empty commit FAILED comma-joined --files repeat A-241, instance local only'
   side: ravi
+- pass: 2
+  by: Learning
+  at: '2026-12-17T16:30:29+00:00'
+  verdict: flagged
+  note: 'pass2: audit exit0 C3 no paired PDF-LEGIBILITY-U10-noema-R15 at head d481dff, C32 hadi_verdict None, C38 held_minutes None, C43 held_since None; sources sha-match at head (ASSEMBLE REG5 pdf 62f31bf record 7fe7e55), deps ASSEMBLE+SEG-IMAGE S1-S6 DONE, objective distinct v16 unit-10 pdf_sha never judged, priority2 accept_output false; identical flags to pass1 Context flagged 16:24Z on unchanged copy - unpaired mint cannot teach same-input-both-sides, owner mint pair + fill fields or invalidate'
+  side: noema
 minted_by: ravi
 history:
 - 2026-12-17T16:24:41+00:00 PLANNED->PENDING minted

@@ -1,0 +1,12 @@
+session_id: learning-1127-worker-d481dff
+RUN sync.py diff-first from learning-20261217-1117 base exit 0 head d481dffef4063f4bbee6d9c820a10074e9cbcbfc fetch 46 deferred 1616 sync-set sha-ok
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Learning=condenser; previous 1117 TLDR+resp landed accept
+DECIDE fresh [LANE TLDR] shape governs over cron WAKEUP wording; resp-debt none, pick proceeds
+RUN SZ_HEAD_SHA=d481dff lane_wake.py --lane Learning --worker Learning-1127 --side noema --claim exit 5 critique job PDF-LEGIBILITY-U10-ravi-R15 pass 2, MINT-ON-EMPTY 54 none condenser, CRITIQUE 28 owe
+SKIP minting (leads mint, lanes pick; stars before backlog)
+RUN mint_critique.py audit --ids PDF-LEGIBILITY-U10-ravi-R15 exit 0 C3/C32/C38/C43
+RUN read instance + deps DONE + source shas at head tree (pdf 62f31bf record 7fe7e55, noema pair ABSENT)
+DECIDE verdict flagged: unpaired copy + None verdict/clock fields, identical to pass1 Context flagged 16:24Z unchanged
+RUN jobs.py critique PDF-LEGIBILITY-U10-ravi-R15 --pass 2 --by Learning --side noema --verdict flagged exit 0 queued ENG-critique-16302915
+DECIDE recurrence: second consecutive Learning wake re-flagging unchanged flagged instance; gate-or-park critique-pool exit to owner closure
+RUN OPS-LANE-TLDR v12 deliverable 1 check verbatim exit 0 (see commit step)
