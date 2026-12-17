@@ -1,0 +1,17 @@
+session_id: fwd0144-0222293e5b414085baa78abf60ee1ed1
+RUN sync.py diff-first fetch 8 fetch_gate exit 0 head 4651efc85159a19a6ac49bb8f411066b818bdda1
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v14 lanes.noema.yaml Forward builder max_claimed 1
+RUN previous pair 20261217-0121 resp landed; unclosed_remote ancient xreview x3; 0130 not at head
+DECIDE resp debt escalation-only per TLDR v12, still pick
+RUN lane_wake.py --lane Forward --worker Forward-0144 --side noema --claim exit 0 claimed PDF-SEG-CONTEXT-U10S1-noema-REG2 kill 2026-12-17T07:07:47+00:00
+RUN push_claim.py gate errs [] REFUSED pace guard 200/hr wait ~492s exit 3
+SKIP claim-commit landing until pace frees; claim queued CLAIM-Forward-0144, flip rides seal batch
+RUN read instructions file Forward-0144-PDF-SEG-CONTEXT-U10S1-noema-REG2.md full, HISTORY 2 lines 6 files
+RUN source sha verify segments 18763a19 exact, transcript 42c28f33 exact, standards pinned adc2efa superseded by 443b3db at head
+DECIDE pack claims copy narration/visual/standards closely, no embellishment (_later finding)
+RUN write context_pack.md 18 cited claims cite head 4651efc, submit note
+RUN provision.py reconstruct head commit/tree/blobs from API all shas matched, cat-file exit 0 x3
+RUN pdf_checks.py context verbatim PASS exit 0, purpose count 1
+RUN container_checks.py note PASS exit 0
+RUN jobs.py seal SUBMITTED exit 0 done 2026-12-17T06:56:46+00:00 ENG-seal-06564639 queued
+DECIDE single seal batch push when pace frees, read back byte-identical

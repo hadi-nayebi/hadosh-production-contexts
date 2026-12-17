@@ -74,7 +74,7 @@ git_schema: {}
 written_by: Noema
 instance_id: PDF-SEG-CONTEXT-U10S1-noema-REG2
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'REGRESSION round (Hadi 2026-12-16 23:38-23:42, graduated type re-tested): run_kind test, earns no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL
   reopens the type (proposal to Noema, not settled). PDF-SEG-CONTEXT v12 context pack unit-10 S1 from DONE PDF-SEGMENT-U10-ravi-PROD. Owed work: unit-10 S1 (B087-B087.4, five panels, boatness/token readout)
@@ -104,10 +104,10 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
-done_at: ''
-own_minutes: ''
+claimed_by: Forward-0144
+claimed_at: '2026-12-17T06:47:47+00:00'
+done_at: '2026-12-17T06:56:46+00:00'
+own_minutes: 9.0
 attempts: 0
 writer: Noema
 reviewer_writer: Ravi
@@ -129,7 +129,14 @@ input_sha: 8fe9fd4f233c4379b3ca317aead042d5b991620c
 history:
 - 2026-12-17T04:55:01+00:00 PLANNED->PENDING minted
 - 2026-12-17T04:56:52+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T06:47:47+00:00 CLAIMABLE->CLAIMED by Forward-0144
+- 2026-12-17T06:56:46+00:00 CLAIMED->RUNNING
+- 2026-12-17T06:56:46+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-SEG-CONTEXT-U10S1-noema-REG2/context_pack.md
+kill_at: '2026-12-17T07:07:47+00:00'
+skill_path: plans/job_types/_skills/PDF-SEG-CONTEXT.skill.md
+skill_sha: 80910dfcd2826c70596db078712f972491688512dbac0b13790d2f31828c1bd4
+claimed_head: 4651efc85159a19a6ac49bb8f411066b818bdda1
+seal_output: plans/job_instances/PDF-SEG-CONTEXT-U10S1-noema-REG2/context_pack.md
 ---
 # PDF-SEG-CONTEXT — Segment context pack
 ## 1. Start
