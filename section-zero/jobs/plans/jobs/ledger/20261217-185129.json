@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "TLDR-P1844",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1844.md",
+   "hq/lane_wakeup/Production/20261217-1844.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 44,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1844 PDF-SEG-DRAFT-U10S3-noema-REG5 submitted",
+  "enqueued_at": 1797551416.3644342
+ },
+ {
+  "job_id": "TLDR-B1840",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261217-1840.md",
+   "hq/lane_wakeup/TestB/20261217-1840.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 64,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 1840 SUBMITTED PDF-FRESH-CHECK-U13-ravi-R25 done 0.737 blind PASS",
+  "enqueued_at": 1797551435.8896697
+ },
+ {
+  "job_id": "SWEEP-1851",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-2039.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]

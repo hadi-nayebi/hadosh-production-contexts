@@ -1,0 +1,26 @@
+session_id: prod-worker-1844-1797551375
+18:44:52 step 1 RUN date; ls Production lane; cat OPS-LANE-WAKEUP.md head
+18:44:52 step 1 EXIT 0 type v15 read
+18:45:00 step 2 RUN git fetch muse/sz-jobs; asks.py seen/open/lens --job sz-prod-lane-tldr
+18:45:00 step 2 EXIT 128 fetch shallow.lock concurrent process; asks seen/open/lens exit 0, lens production, 36 open
+18:45:10 step 3 RUN cat previous Production 20261217-1840.md + -resp.md
+18:45:10 step 3 EXIT 0 paired resp present, no resp-debt
+18:45:44 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1844 --side ravi --run-kind production --claim
+18:45:44 step 4 EXIT 0 CLAIMED PDF-SEG-DRAFT-U10S3-noema-REG5 other-side 167m, CLAIM-Production-1844 queued
+18:46:00 step 5 RUN read instructions file Production-1844-PDF-SEG-DRAFT-U10S3-noema-REG5.md in full
+18:46:00 step 5 EXIT 0 objective/targets/history/standards/skill/type v18 read
+18:46:30 step 6 RUN instance fm + context_pack + segments S3; source sha hash-object x4; ravi REG5 draft shape; _later head
+18:46:30 step 6 EXIT 0 4/4 pins match, claimed_by Production-1844
+18:47:30 step 7 RUN write draft.json P11-P15 + briefs/prompts + submit.md via python
+18:47:30 step 7 EXIT 0 5 panels written, balloons <=2, P13 silent empty
+18:48:00 step 8 RUN deliverable checks 1-5 extracted from front matter
+18:48:00 step 8 EXIT 2 check2 shell syntax panel'?s apostrophe (A-177); checks 1,3,4,5 exit 0
+18:48:10 step 9 RUN check2 jq + python halves via argv
+18:48:10 step 9 EXIT 0 jq true, python exit 0; checks 5/5 in substance
+18:48:36 step 10 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-DRAFT-U10S3-noema-REG5 --output draft.json
+18:48:36 step 10 EXIT 0 SUBMITTED, ENG-seal-18483578 queued 13 files
+18:49:02 step 11 RUN shallow.lock recheck; asks open recount
+18:49:02 step 11 EXIT 0 lock cleared; 36 open asks
+18:49:30 step 12 RUN read HISTORY TestB 1635 pair + TEST-OPS-LANE-WAKEUP-ravi-R2 head
+18:49:30 step 12 EXIT 0 check2/max_balloons precedents confirmed repeats
+DECIDE other-side REG5 is graduation-support work while production pool empty on ravi side; ran it, no production instance invented

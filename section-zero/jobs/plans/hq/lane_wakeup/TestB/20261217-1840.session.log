@@ -1,0 +1,46 @@
+session_id: b68e9844-8951-497a-beb1-93b4d47683cf
+18:41:02 step 1 RUN date + ls plans/hq/lane_wakeup/TestB/ + sed OPS-LANE-WAKEUP.md
+18:41:02 step 1 EXIT 0 type v15 read, previous 1831 present
+18:41:20 step 2 RUN cat plans/hq/lane_wakeup/TestB/20261217-1831.md and .session.log
+18:41:20 step 2 EXIT 0 previous BLOCKED R101-R repeat A-493 shape confirmed
+18:41:56 step 3 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+18:42:01 step 3 EXIT 0 see stdout
+18:42:13 step 4 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+18:42:13 step 4 EXIT 0 see stdout
+18:42:13 step 5 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+18:42:13 step 5 EXIT 0 see stdout
+18:42:31 step 6 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+18:42:31 step 6 EXIT 0 see stdout
+18:42:40 step 7 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-1840 --side ravi --claim
+18:42:47 step 7 EXIT 0 see stdout
+18:42:59 DECIDE claimed PDF-FRESH-CHECK-U13-ravi-R25 via lane_wake; run blind gate before rendering (history R101 chain_makers)
+18:42:59 step 8 RUN bash -c for f in plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R23.md plans/job_instances/PDF-FRESH-CHECK-U13-noema-R25.md plans/hq/lane_wakeup/TestB/20261217-1831.session.log plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-ravi-R13-resp.md plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md plans/job_types/_later/PDF-FRESH-CHECK.md; do echo "== $f"; head -c 600 "$f"; echo; done
+18:42:59 step 8 EXIT 0 see stdout
+18:43:19 step 9 RUN bash -c grep -E '^(instance_id|type_version|lifecycle|claimed_by|claimed_at|chain_makers|pdf|transcript|video_json|segments|panel_map|assemble_record|source|scope|objective)' -A3 plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R25.md | head -80
+18:43:19 step 9 EXIT 0 see stdout
+18:43:33 step 10 RUN python3 plans/core/jobs/pdf_fresh_check.py blind plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R25.md --instances-dir plans/job_instances --pdf plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG6/unit-13.pdf --sha b217123b3ba105aae1543635113a3a37ccd4458bc2bf13f125662176a6415486 --transcript plans/context/units/unit-13/TRANSCRIPT_LOCKED.md --transcript-sha 891091586b0b068682b802edec3de8a8dee53aabd6b800b49771fd1f278d3d3f --video-json plans/context/STANDARDS.draft.json --video-json-sha cd3798bd7fcfc65c4bf007e73796d5898aa9cf58835092b87e465ce0e2d2b91d
+18:44:48 step 10 EXIT 0 see stdout
+18:45:11 step 11 RUN bash -c pdftoppm -r 100 -png plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG6/unit-13.pdf ~/workspace/scratch/testb-1840-u13/p && ls ~/workspace/scratch/testb-1840-u13/ && pdftotext plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG6/unit-13.pdf - | head -120
+18:45:15 step 11 EXIT 0 see stdout
+18:45:27 step 12 RUN bash -c pdftotext plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG6/unit-13.pdf - | tail -40; echo ===TRANSCRIPT===; cat plans/context/units/unit-13/TRANSCRIPT_LOCKED.md; echo ===PANELMAP===; cat plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG6/panel_map.json; echo ===RECORD===; cat plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG6/record.txt
+18:45:27 step 12 EXIT 0 see stdout
+18:46:35 step 13 RUN bash -c ls plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R23/ 2>/dev/null; f=$(ls plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R23/fresh_check_*.md 2>/dev/null | head -1); echo $f; cat "$f"
+18:46:35 step 13 EXIT 0 see stdout
+18:46:52 step 14 RUN bash -c pdfinfo plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG6/unit-13.pdf; pdffonts plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG6/unit-13.pdf; pdfimages -list plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG6/unit-13.pdf | head -25
+18:46:53 step 14 EXIT 0 see stdout
+18:47:47 step 15 RUN python3 -
+18:47:48 step 15 EXIT 0 see stdout
+18:47:56 step 16 RUN python3 plans/core/jobs/jobs.py run-checks PDF-FRESH-CHECK-U13-ravi-R25
+18:48:42 step 16 EXIT 0 see stdout
+18:48:59 step 17 RUN bash -c python3 plans/core/jobs/jobs.py --help 2>&1 | head -40
+18:49:00 step 17 EXIT 0 see stdout
+18:49:07 step 18 RUN bash -c python3 plans/core/jobs/jobs.py seal --help; python3 plans/core/jobs/jobs.py state --help
+18:49:08 step 18 EXIT 0 see stdout
+18:49:16 step 19 RUN python3 plans/core/jobs/jobs.py seal PDF-FRESH-CHECK-U13-ravi-R25 --output plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R25/fresh_check_b217123b3ba105aae1543635113a3a37ccd4458bc2bf13f125662176a6415486.md
+18:49:18 step 19 EXIT 0 see stdout
+18:49:25 step 20 RUN python3 -
+18:49:25 step 20 EXIT 0 see stdout
+18:49:34 step 21 RUN bash -c grep -lE '^lifecycle: (SUBMITTED|IN_REVIEW)' plans/job_instances/PDF-*.md | head -30; echo ---; grep -H '^lifecycle:' plans/job_instances/PDF-FRESH-CHECK-U13-noema-R25.md plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R100.md
+18:49:34 step 21 EXIT 0 see stdout
+18:50:35 step 22 RUN python3 plans/context/jobcommit.py TLDR-B1840 TestB 1840 SUBMITTED PDF-FRESH-CHECK-U13-ravi-R25 done 0.737 blind PASS --files plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R25.md plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R25/fresh_check_b217123b3ba105aae1543635113a3a37ccd4458bc2bf13f125662176a6415486.md plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R25/fresh_status_b217123b3ba105aae1543635113a3a37ccd4458bc2bf13f125662176a6415486.json plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R25.files/submit.md plans/hq/lane_wakeup/TestB/20261217-1840.md plans/hq/lane_wakeup/TestB/20261217-1840.session.log --author ravi
+18:50:35 step 22 EXIT 0 see stdout
