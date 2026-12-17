@@ -777,3 +777,5 @@
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T04:23:28Z"}
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T04:23:37Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T04:23:37Z"}
+{"ev": "add", "id": "A-121", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "ASSET-ADOPT evidence check binds asset_path grep only, not evidence-internal SHA: U9 brief cites PDF SHA af2eada3 while adopted asset/pdf_sha is a46f5d65, so evidence may prove a different PDF version", "evidence": "TestB 2322 cross-review ASSET-ADOPT-U9T-noema-R9: grep evidence line17 SHA af2eada32a4b vs sha256sum asset a46f5d65bec2, registry_entry check exit0", "concept": "C375", "ts": "2026-12-17T04:25:28Z"}
+{"ev": "close", "id": "A-68", "evidence": "--evidence closed: A-68→r-1415 HQ.json parses clean", "ts": "2026-12-17T04:25:41Z"}

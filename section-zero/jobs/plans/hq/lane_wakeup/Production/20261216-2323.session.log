@@ -1,0 +1,9 @@
+session_id: prod-worker-20261216-2323-4d5dc9f7
+23:23:39 step 1 RUN git fetch muse/sz-jobs; read OPS-LANE-WAKEUP v14; asks seen/open/lens; read prev 2320 pair
+23:23:39 step 1 EXIT 0 FETCH_HEAD 488b8e7ea Forward 2318 resp accept, fetch printed gc.log/shallow.lock repack fatal; asks open A-49 A-54 A-86 A-96 A-111 all REPEATED; lens communication; prev 2320 picked none caught up
+23:23:39 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2323 --side ravi --run-kind production --claim
+23:24:03 step 2 EXIT 4 NONE claimable; skipped ASSET-ADOPT-U13T-noema-R10 side noema; review instead ASSET-ADOPT-U9T-noema-R9
+23:24:03 step 3 RUN grep PIPELINE caught-up; ls 2247 resp locations; check U9T instance lifecycle
+23:24:31 step 3 EXIT 0 PIPELINE gen 2026-12-17T03:59:26Z PRODUCTION CAUGHT UP 7 graduated 267 DONE 0 open; U9T-noema-R9 SUBMITTED claimed Reviews-2308 test; 2247-resp in lane_tldr legacy not lane_wakeup
+23:24:31 DECIDE picked none caught up, no MINT ask; cross-review U9T routed to agent in actions; git shallow.lock finding routed, 5 repeated asks already saturate report
+23:24:48 step 4 RUN write TLDR 20261216-2323.md; jobcommit TLDR-P2323
