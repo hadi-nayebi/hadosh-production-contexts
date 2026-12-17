@@ -1,0 +1,14 @@
+session_id: reviews-0538-c5d941c3
+RUN sync.py seed reviews-20261217-0528 diff-first fetch 49 exit 0 head c5d941c32970ded9309c2ba3dbcccd3be406110c
+RUN read OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous WAKEUP 20261217-0528 resp missing, 20261217-0508 resp landed, 20261217-0518 WAKEUP absent remote exit 0
+DECIDE resp-debt escalation-only per OPS-LANE-TLDR v12, pick not blocked
+RUN SZ_HEAD_SHA=c5d941c3 lane_wake.py --lane Reviews --worker Reviews-0538 --side noema --claim exit 0 REVIEW deadline fallback PDF-PANEL-IMAGE-U7S4P9-ravi-REG3 RD-Reviews-10423645
+SKIP OPS-LANE-WAKEUP-noema-R4 named lane Forward != Reviews
+SKIP PDF-LEGIBILITY-U3-noema-CAL8 own-side SUBMITTED cross-review
+RUN fetch_review.py targeted 4 deliverable blobs, brief/prompt local-identical vs remote tree exit 0
+RUN jobs.py run-checks PDF-PANEL-IMAGE-U7S4P9-ravi-REG3 --live exit 0 checks 5/5 CHECKS GREEN
+RUN sha256sum plate/image/brief/prompt + PIL dims + viewed plate vs brief exit 0 sample 5/5
+DECIDE recommend agent fallback verdict yes and stamp this wake; D41 composition kept, look not gate; worker never stamps
+DECIDE picked none shape checks 1/1 queued TLDR-0538 per OPS-LANE-WAKEUP v15 deliverable 1
+RUN OPS-LANE-WAKEUP v15 deliverable check on 20261217-0538.md exit 0
