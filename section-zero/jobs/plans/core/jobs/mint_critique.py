@@ -1458,6 +1458,40 @@ def audit(iid, fm, cache, tv):
         if not _gok or not _aok:
             f.append(("C55", f"graduated_version {_gv!r} / graduated_at {_ga!r} is not a whole graduated mark (star ledger)",
                       "stamp graduated_version last star version + graduated_at ISO, or drop both, both copies"))
+    # C57 round-clock order names a clock that can fire
+    # (watchdog1053): C43 checks stamp shape only, so an open
+    # test round with done_at before claimed_at, held_since
+    # before claimed_at, or claimed_at in year 2999 audited
+    # with findings identical to honest stamps on pristine
+    # code (selftest 371/371), all shapes planted on the live
+    # PDF-LEGIBILITY-U9-noema-R14 front matter
+    # [c57-clock-order-blind]. Kill_at counts from claimed_at
+    # and own_minutes from claim to done: an inverted pair
+    # yields negative own time and a future claim stamp never
+    # fires the kill clock, so the round can run forever
+    # unmeasured. Naive stamps read as UTC (shape is C43);
+    # future means >24h ahead, past clock skew. Production
+    # exempt like C14/C16-C55.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        _stamps = {}
+        for _clk in ("claimed_at", "held_since", "done_at"):
+            _v = fm.get(_clk)
+            if isinstance(_v, str) and _v.strip():
+                try:
+                    _t = dt.datetime.fromisoformat(_v.strip().replace("Z", "+00:00"))
+                except ValueError:
+                    continue
+                _stamps[_clk] = _t if _t.tzinfo else _t.replace(tzinfo=dt.timezone.utc)
+        _now = dt.datetime.now(dt.timezone.utc)
+        for _clk, _t in _stamps.items():
+            if _t > _now + dt.timedelta(hours=24):
+                f.append(("C57", f"{_clk} {fm.get(_clk)!r} is stamped in the future (round clock)",
+                          "restamp claimed_at/held_since/done_at at queue time, both copies"))
+        for _a, _b in (("claimed_at", "held_since"), ("claimed_at", "done_at"),
+                       ("held_since", "done_at")):
+            if _a in _stamps and _b in _stamps and _stamps[_b] < _stamps[_a]:
+                f.append(("C57", f"{_b} {fm.get(_b)!r} precedes {_a} {fm.get(_a)!r} (round clock)",
+                          "restamp the round clocks in claim->held->done order, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -2940,6 +2974,52 @@ def selftest():
     chk("C55 garbage at flagged", _c53({"graduated_at": "yesterday"}))
     chk("C55 production garbage mark clean",
         not _c53({"run_kind": "production", "graduated_version": "x"}))
+    # C57 plants: round-clock order (watchdog1053)
+    def _c57f(mut):
+        _fm = dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, git_schema={},
+                        scope={"video": "section-zero", "unit": "unit-06",
+                               "segment": "", "scene": "", "beat": ""},
+                        attempts=0, held_minutes=0, target_paths=[],
+                        may_create_paths=[], parent_instance="", redo_of="",
+                        deadline="", depends_on_instances=[],
+                        claimed_by="", maker_run="", held_on="",
+                        minted_by="noema", critique=[],
+                        role="reviewer", lead_inbox="inbox_noema",
+                        written_by="Ravi", reviewed_by="",
+                        claimed_at="2026-12-17T10:00:00+00:00",
+                        held_since="2026-12-17T10:05:00+00:00",
+                        done_at="", own_minutes="",
+                        **dict(_pick), **dict(_io), **dict(_shelf))
+        _fm.update(mut)
+        return any(c == "C57" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   _fm, {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C57 honest clock order clean", not _c57f({}))
+    chk("C57 empty stamps clean",
+        not _c57f({"claimed_at": "", "held_since": "", "done_at": ""}))
+    chk("C57 done before claimed flagged",
+        _c57f({"held_since": "", "done_at": "2026-12-17T09:00:00+00:00"}))
+    chk("C57 held before claimed flagged",
+        _c57f({"held_since": "2026-12-17T09:00:00+00:00"}))
+    chk("C57 done before held flagged",
+        _c57f({"done_at": "2026-12-17T10:02:00+00:00"}))
+    chk("C57 future claimed flagged",
+        _c57f({"claimed_at": "2999-01-01T00:00:00+00:00", "held_since": ""}))
+    chk("C57 naive honest order clean",
+        not _c57f({"claimed_at": "2026-12-17T10:00:00",
+                   "held_since": "2026-12-17T10:05:00"}))
+    chk("C57 production inverted clean",
+        not _c57f({"run_kind": "production", "held_since": "",
+                   "done_at": "2026-12-17T09:00:00+00:00"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
