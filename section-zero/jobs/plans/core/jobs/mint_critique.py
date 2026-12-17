@@ -1294,6 +1294,23 @@ def audit(iid, fm, cache, tv):
                     _want_inbox and fm.get("lead_inbox") != _want_inbox):
                 f.append(("C49", f"lead_inbox {fm.get('lead_inbox')!r} does not name this side's inbox (evidence routing)",
                           "stamp lead_inbox inbox_<side>, both copies"))
+    # C50 history names the lifecycle trail (watchdog0903): instances
+    # carry history (timestamped lifecycle transitions; the commit
+    # checker reads it for restore proof) -- but audit never read it,
+    # so an open test round with history as a string, a dict, a numeric
+    # entry or an empty entry audited with findings identical to the
+    # list-of-strings shape on pristine code (selftest 318/318), all
+    # shapes planted [c50-history-blind]. A malformed trail breaks
+    # kill-scan/restore reasoning that trusts history entries. Absent
+    # is the legacy shape (sampled PDF-FRESH-CHECK-U11-noema-R8 carries
+    # a 4-entry string history) -- present-but-malformed is not.
+    # Production exempt like C14/C16-C49.
+    if fm.get("run_kind") == "test" and lc in OPEN and "history" in fm:
+        _hist = fm.get("history")
+        if not isinstance(_hist, list) or any(
+                not isinstance(_h, str) or not _h.strip() for _h in _hist):
+            f.append(("C50", f"history {_hist!r} is not a list of lifecycle-trail strings (trail identity)",
+                      "stamp history as timestamped transition strings, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -2512,6 +2529,46 @@ def selftest():
     chk("C49 production garbage role clean",
         not _c49({"run_kind": "production", "role": "Reviews",
                   "lead_inbox": "hq"}))
+    # C50 plants: history trail readable (watchdog0903)
+    def _c50(mut):
+        _fm = dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, git_schema={},
+                        scope={"video": "section-zero", "unit": "unit-06",
+                               "segment": "", "scene": "", "beat": ""},
+                        attempts=0, held_minutes=0, target_paths=[],
+                        may_create_paths=[], parent_instance="", redo_of="",
+                        deadline="", depends_on_instances=[],
+                        claimed_by="", maker_run="", claimed_at="",
+                        held_since="", done_at="", own_minutes="",
+                        held_on="", minted_by="noema", critique=[],
+                        role="reviewer", lead_inbox="inbox_noema",
+                        history=["2026-12-17T07:30:00+00:00 PLANNED->PENDING minted"],
+                        **dict(_pick), **dict(_io), **dict(_shelf))
+        for _k, _v in mut.items():
+            if _v is None:
+                _fm.pop(_k, None)
+            else:
+                _fm[_k] = _v
+        return any(c == "C50" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   _fm, {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C50 string-list history clean", not _c50({}))
+    chk("C50 absent history clean", not _c50({"history": None}))
+    chk("C50 empty history clean", not _c50({"history": []}))
+    chk("C50 string history flagged", _c50({"history": "minted"}))
+    chk("C50 dict history flagged", _c50({"history": {}}))
+    chk("C50 numeric entry flagged", _c50({"history": [7]}))
+    chk("C50 empty entry flagged", _c50({"history": ["  "]}))
+    chk("C50 production string history clean",
+        not _c50({"run_kind": "production", "history": "minted"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
