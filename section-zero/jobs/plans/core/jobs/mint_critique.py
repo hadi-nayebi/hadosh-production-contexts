@@ -1395,6 +1395,38 @@ def audit(iid, fm, cache, tv):
                 not _sp2.strip().endswith(f"/{_tid}.skill.md"):
             f.append(("C53", f"skill_path {_sp2!r} does not name this type's {_tid}.skill.md (skill identity)",
                       "pin this type's skill_path, both copies"))
+    # C54 embedded resolve-pin pair identity (watchdog1003):
+    # C1e enforces an embedded *_sha against its file only when
+    # the path is present AND the pin is already 64-hex, so an
+    # open test round with pdf present but sha missing/"zz"/
+    # numeric, transcript_sha present with no transcript, or
+    # pdf_file beside a garbage pdf_sha256 audited with findings
+    # identical to the whole-pair shape on pristine code
+    # (selftest 352/352), all shapes planted
+    # [c54-embedded-pin-blind]. The blind/done checks resolve
+    # exactly these pins at run time, so a half/garbage pair is
+    # an input identity nobody locked. Sampled live
+    # PDF-FRESH-CHECK-U11-noema-R8 carries all six C1e pairs
+    # whole (pdf/sha, transcript, video_json, panel_list,
+    # panel_map, assemble_record, each 64-hex);
+    # PDF-LEGIBILITY-U6-noema-R10 carries pdf_file +
+    # pdf_sha256 64-hex. Absent pair is honest (types without
+    # that resolve edge); present must be whole. Production
+    # exempt like C14/C16-C53.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        for _pk, _sk in (("video_json", "video_json_sha"),
+                         ("transcript", "transcript_sha"),
+                         ("panel_list", "segments_sha"),
+                         ("panel_map", "panel_map_sha"),
+                         ("assemble_record", "assemble_record_sha"),
+                         ("pdf", "sha"), ("pdf_file", "pdf_sha256")):
+            if _pk in fm or _sk in fm:
+                _pp, _pin = fm.get(_pk), fm.get(_sk)
+                if not isinstance(_pp, str) or not _pp.strip() or \
+                        not isinstance(_pin, str) or \
+                        not re.fullmatch(r"[0-9a-f]{64}", _pin.strip()):
+                    f.append(("C54", f"{_pk} {_pp!r} / {_sk} {_pin!r} is not a whole embedded resolve-pin pair (input identity)",
+                              f"pin {_pk} + {_sk} 64-hex together, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -2783,6 +2815,55 @@ def selftest():
     chk("C53 garbage style_sha flagged", _c53({"style_sha": "zz"}))
     chk("C53 production garbage identity clean",
         not _c53({"run_kind": "production", "input_sha": "zz"}))
+    # C54 plants: embedded resolve-pin pairs (watchdog1003)
+    def _c54(mut):
+        _fm = dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, git_schema={},
+                        scope={"video": "section-zero", "unit": "unit-06",
+                               "segment": "", "scene": "", "beat": ""},
+                        attempts=0, held_minutes=0, target_paths=[],
+                        may_create_paths=[], parent_instance="", redo_of="",
+                        deadline="", depends_on_instances=[],
+                        claimed_by="", maker_run="", claimed_at="",
+                        held_since="", done_at="", own_minutes="",
+                        held_on="", minted_by="noema", critique=[],
+                        role="reviewer", lead_inbox="inbox_noema",
+                        input_sha="1" * 40,
+                        pdf="plans/job_instances/X/unit-06.pdf",
+                        sha="b" * 64,
+                        pdf_file="plans/job_instances/X/unit-06.pdf",
+                        pdf_sha256="c" * 64,
+                        **dict(_pick), **dict(_io), **dict(_shelf))
+        for _k, _v in mut.items():
+            if _v is None:
+                _fm.pop(_k, None)
+            else:
+                _fm[_k] = _v
+        return any(c == "C54" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   _fm, {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C54 whole embedded pairs clean", not _c54({}))
+    chk("C54 absent pairs clean",
+        not _c54({"pdf": None, "sha": None,
+                  "pdf_file": None, "pdf_sha256": None}))
+    chk("C54 pdf without sha flagged", _c54({"sha": None}))
+    chk("C54 garbage sha flagged", _c54({"sha": "zz"}))
+    chk("C54 numeric pdf flagged", _c54({"pdf": 7}))
+    chk("C54 sha without pdf flagged", _c54({"pdf": None}))
+    chk("C54 garbage pdf_sha256 flagged",
+        _c54({"pdf_sha256": "not-a-sha"}))
+    chk("C54 transcript_sha without transcript flagged",
+        _c54({"transcript_sha": "d" * 64}))
+    chk("C54 production garbage pair clean",
+        not _c54({"run_kind": "production", "sha": "zz"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
