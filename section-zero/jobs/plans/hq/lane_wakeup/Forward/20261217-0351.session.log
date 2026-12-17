@@ -1,0 +1,13 @@
+session_id: fwd0351-3c338ef77901405886d335a9
+RUN sync.py diff-first fetch 29 exit 0 head 314c842b8ea6c08372d9e270bfab105fd18a2f68
+RUN lane_wake.py --lane Forward --worker Forward-0351 --side noema --claim exit 0 CLAIMED PDF-LEGIBILITY-U11-noema-R9 kill_at 2026-12-17T09:13:18+00:00
+SKIP resp-debt debt=1 oldest 20261217-0336 escalation-only v15, pick not blocked
+RUN claim push instance only exit 0 commit 7d3c38b480a394b33580770614b0efa37db390c2 landed before work
+RUN fetch.py source pdf+record+history checklists exit 0 pdf sha256 65eb160ee3ceaad4816ad57da2a74fa46390c3ef33a575cd8d0d375f2bb09538 matches pin, pdffonts DejaVuSans only, Tf sizes 9/11/13
+DECIDE caption font 9pt, caption_px 9*400/792=4.55 normalised 12.27 >= V43 min 9 size passes, verdict fail V5 banned DejaVuSans fix PDF-ASSEMBLE
+RUN pdftoppm -png -scale-to-x 400 render-1..5 exit 0, render-2 viewed typed captions no balloons
+DECIDE S1:P1 no caption lettering (pdftotext page2 + blank strip) caption_px null fail V5, never silent pass
+RUN write checklist.json + submit note fail_count 14 verdict fail exit 0
+RUN jobs.py run-checks --live PDF-LEGIBILITY-U11-noema-R9 exit 0 checks 6/6
+RUN jobs.py seal --output checklist.json exit 0 SUBMITTED own 2.0 min
+DECIDE seal instance+renders+checklist+submit+WAKEUP+session log in one commit, read back byte-identical

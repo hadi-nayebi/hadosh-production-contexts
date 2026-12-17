@@ -1,0 +1,4 @@
+instance: PDF-LEGIBILITY-U11-noema-R9
+result: judged unit-11 assembled PDF (sha256 65eb160ee3ceaad4816ad57da2a74fa46390c3ef33a575cd8d0d375f2bb09538, 5 pages 792x612pt) at render width 400, text-operators: caption font 9pt (Tf operators 9/11/13, captions 9), caption_px 9*400/792=4.55, normalised 12.27 >= V43 min 9 (size passes); lettering_font DejaVuSans (pdffonts BMQQDV+DejaVuSans only) is in banned_fonts, typed captions under panels, no hand-lettered balloons (render-2 viewed), so 13 captioned panels fail V5; S1:P1 carries no caption lettering at all (pdftotext page 2, render-2 blank caption strip) caption_px null, also fail V5, never a silent pass; fix PDF-ASSEMBLE (V44 caption_font PatrickHand-Regular, and supply P1 caption). Renders render-1..5.png at 400px landed with checklist.
+fail_count: 14
+verdict: fail
