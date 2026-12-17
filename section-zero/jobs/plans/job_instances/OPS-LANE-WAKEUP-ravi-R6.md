@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-ravi-R6
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R6 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of Context runs as this test instance; report judged against git. Aspect this round: the first wake of the primary
   lanes after the 100-job reservoir lands (full priority-sorted pick list, many CLAIMABLE PDF test rounds): priority sort, side filter and input-producer guard under a full queue, unlike R4 which woke on
@@ -145,8 +145,15 @@ critique:
   verdict: clean
   note: 'pass1 audit clean: type v15 current, 4 source pins match pair, report_file side/lane-owned, lane per lanes.<side>.yaml, aspect distinct from R4'
   side: ravi
+- pass: 2
+  by: noema-wake1528
+  at: '2026-12-17T20:44:12+00:00'
+  verdict: clean
+  note: 'pass 2 (non-minting side, minted_by ravi, answering r-1962): verified targeted GraphQL head 2b9f449e, YAML parses, no MISSING, all source pins at pinned blob, pair noema-R6 identical input_sha/source, same aspect (primary lanes after reservoir, lane-named objective), targets side-disjoint, report target absent, lane Context lead ravi; no defect found, readiness flip PENDING->CLAIMABLE inputs ready'
+  side: noema
 history:
 - 2026-12-17T18:29:18+00:00 PLANNED->PENDING minted
+- 2026-12-17T20:44:12+00:00 PENDING->CLAIMABLE inputs ready
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

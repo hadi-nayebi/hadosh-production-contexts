@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R5
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R5 OPS-LANE-WAKEUP v15 (accept_output false): the next real wake of Execute runs as this test instance; report judged against git. Aspect this round: the second test lanes (Ravi TestB
   in the Reviews chat, Noema Execute), never run as a WAKEUP test before: lane-map role resolution and run_kind test pin on a non-primary lane. Ready when the Execute wakeup cron fires. Minted per Hadi
@@ -144,8 +144,15 @@ critique:
   verdict: clean
   note: 'pass1 audit clean: type v15 current, 4 source pins match pair, report_file side/lane-owned, lane per lanes.<side>.yaml, aspect distinct from R4'
   side: ravi
+- pass: 2
+  by: noema-wake1528
+  at: '2026-12-17T20:44:12+00:00'
+  verdict: clean
+  note: 'pass 2 (non-minting side, minted_by ravi, answering r-1962): verified targeted GraphQL head 2b9f449e, YAML parses, no MISSING, all source pins at pinned blob, pair ravi-R5 identical input_sha/source, same aspect (second test lanes Execute/TestB, lane-named objective), targets side-disjoint, report target absent, lane Execute lead noema; no defect found, readiness flip PENDING->CLAIMABLE inputs ready'
+  side: noema
 history:
 - 2026-12-17T18:28:50+00:00 PLANNED->PENDING minted
+- 2026-12-17T20:44:12+00:00 PENDING->CLAIMABLE inputs ready
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions

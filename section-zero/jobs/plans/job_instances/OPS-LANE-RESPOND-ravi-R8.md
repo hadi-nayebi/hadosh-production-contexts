@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R8
 type_version: 15
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'Test round R8 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered Forward R4 wakeup report (Noema primary lane, 12.6-minute run, deadline-fallback review history), never responded
   to (report plans/hq/lane_wakeup/Forward/TEST-OPS-LANE-WAKEUP-noema-R4.md, produced by OPS-LANE-WAKEUP-noema-R4); response judged against git. Same report both sides. Minted per Hadi 2026-12-17 12:48/13:06
@@ -139,8 +139,15 @@ critique:
   side: ravi
   fixes:
   - target_files dropped the input tldr_file (shared output C13)
+- pass: 2
+  by: noema-wake1528
+  at: '2026-12-17T20:44:12+00:00'
+  verdict: clean
+  note: 'pass 2 (non-minting side, minted_by ravi, answering r-1962): verified targeted GraphQL head 2b9f449e, YAML parses, no MISSING, all source pins at pinned blob, pair noema-R8 identical input_sha/objective/source incl pinned tldr Forward TEST-OPS-LANE-WAKEUP-noema-R4 f54ff17f, targets side-disjoint, dep WAKEUP-noema-R4 DONE, resp target absent, pass1 C13 fix verified in target_files; no defect found, readiness flip PENDING->CLAIMABLE inputs ready'
+  side: noema
 history:
 - 2026-12-17T18:47:21+00:00 PLANNED->PENDING minted
+- 2026-12-17T20:44:12+00:00 PENDING->CLAIMABLE inputs ready
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
