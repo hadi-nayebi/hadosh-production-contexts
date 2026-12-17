@@ -1,0 +1,18 @@
+session_id: ctx-worker-20261217-1044-4d42f3d2
+10:44:46 step 1 RUN git fetch origin muse/sz-jobs + read OPS-LANE-WAKEUP.md
+10:44:49 step 1 EXIT 0 fetch attempted see scratch
+10:44:58 step 2 RUN cat previous 1041 TLDR+resp head
+10:44:58 step 2 EXIT 0 prev 1041 TLDR and resp present
+10:44:58 step 3 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+10:44:59 step 3 EXIT 0 asks captured to scratch
+10:45:05 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-1044 --side ravi --claim
+10:45:31 step 4 EXIT 4 lane_wake output in scratch
+10:46:00 DECIDE picked none exit4 mint/lane-map fault, TLDR MINIMAL, existing asks A-47/A-99/A-166/A-209/A-301 cover findings no duplicate add
+10:46:00 step 5 RUN write TLDR 1044 via python appending asks
+10:46:00 step 5 EXIT 0 TLDR written
+10:46:04 step 6 RUN bound-line check TLDR 1044
+10:46:05 step 6 EXIT 0 bound lines each once
+10:46:05 step 7 RUN python3 plans/context/jobcommit.py TLDR-1044 Context wakeup 1044 picked none exit4 --files TLDR sessionlog asks.jsonl --author ravi
+10:46:05 step 7 EXIT 0 queued TLDR-1044
+10:46:11 step 8 RUN python3 plans/context/jobcommit.py TLDR-1044 final log --files TLDR sessionlog asks.jsonl --author ravi
+10:46:12 step 8 EXIT 0 queued TLDR-1044 final log
