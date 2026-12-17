@@ -1,0 +1,69 @@
+[
+ {
+  "job_id": "TLDR-1620b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 28,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1620 resp + FRESH U9 R13 DONE fallback",
+  "enqueued_at": 1797542748.6503837
+ },
+ {
+  "job_id": "TLDR-P1627",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1627 PDF-PANEL-IMAGE-U11S2P4-ravi-REG5 plate sealed",
+  "enqueued_at": 1797543222.5555353
+ },
+ {
+  "job_id": "TLDR-P1650",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1650.md",
+   "hq/lane_wakeup/Production/20261217-1650.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 110,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 1650 PDF-ASSEMBLE-U12-ravi-REG6 sealed SUBMITTED checks 8/8",
+  "enqueued_at": 1797544712.354341
+ },
+ {
+  "job_id": "SWEEP-1659",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1999.md",
+   "hq/inbox_ravi/r-2000.md",
+   "hq/lane_wakeup/Forward/TEST-OPS-LANE-RESPOND-ravi-R8-resp.md",
+   "hq/team_ravi/testb-20261217-1656__testb__1656.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

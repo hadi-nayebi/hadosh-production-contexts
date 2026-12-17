@@ -1,0 +1,27 @@
+session_id: prod-1650-c7e21a90
+16:50:38 step 1 RUN date + ls OPS-LANE-WAKEUP/lane_wake/asks
+16:50:38 step 1 EXIT 0 stamp 20261217-1650
+16:50:52 step 2 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15
+16:50:52 step 2 EXIT 0 fetch head bd279e584 type read
+16:51:10 step 3 RUN asks seen/open/lens --next
+16:51:10 step 3 EXIT 0 seen ok open 66 repeated lens truth
+16:51:51 step 4 RUN lane_wake --lane Production --worker Production-1650 --side ravi --run-kind production --claim
+16:52:07 step 4 EXIT 0 CLAIMED PDF-ASSEMBLE-U12-ravi-REG6 kill 22:11:51Z parallel live U7S2-REG4, 29 noema skips
+16:52:14 step 5 RUN read instructions file + history file heads + ls target
+16:52:14 step 5 EXIT 0 history read; run_kind test accept_output false; target dir absent A-140 class
+16:53:00 step 6 RUN verify 11 source shas git hash-object + locate build_unit_pdf.py
+16:53:00 step 6 EXIT 0 11/11 source pins match; plans/core/pdf/build_unit_pdf.py
+16:53:30 step 7 RUN mkdir target + build_unit_pdf --instance PDF-ASSEMBLE-U12-ravi-REG6
+16:54:30 step 7 EXIT 0 pdf sha 7e2d151a record written
+16:55:00 step 8 RUN panel-map --emit + submit.md + render p1/p2 look
+16:55:30 step 8 EXIT 0 map emitted PASS submit written p1 blind withheld p2 4 panels upright
+16:56:00 step 9 RUN 8 deliverable checks verbatim + lens truth PIPELINE grep
+16:56:42 step 9 EXIT 0 checks 8/8; PIPELINE gen 20:28:06Z stale ~88m
+16:56:53 step 10 RUN jobs.py seal --help
+16:56:53 step 10 EXIT 0 seal needs --output
+16:57:05 step 11 RUN jobs.py seal PDF-ASSEMBLE-U12-ravi-REG6 --output unit-12.pdf
+16:57:09 step 11 EXIT 0 sealed SUBMITTED own 5.2 ENG-seal-16570544 queued
+16:57:09 DECIDE no new ask: F1=A-135 F2=A-140 F3=A-54/A-86 repeats, never reword repeated ask
+16:57:30 step 12 RUN write TLDR 1650 + session log + asks reprint
+16:57:30 step 12 EXIT 0 TLDR written asks 66 repeated
+16:57:30 step 13 RUN jobcommit TLDR-P1650

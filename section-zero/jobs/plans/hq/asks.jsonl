@@ -3125,3 +3125,31 @@
 {"ev": "lens", "job": "sz-deviation-top10", "resp": "communication", "ts": "2026-12-17T21:54:58Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T21:57:07Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T21:57:08Z"}
+{"ev": "add", "id": "A-465", "job": "sz-deviation-top10", "kind": "NOEMA", "resp": "communication", "what": "Send next deviation top-10 list (or keep-order) before next re-rank; no Noema list since round 3, rounds 15-16 kept order unilaterally-by-default", "evidence": "fresh git bb632f49c newest inbox_noema n-2627 pipeline remint, no deviation list; DEVIATION_TOP10 round16", "concept": "C418", "ts": "2026-12-17T21:58:22Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-17T21:59:11Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "allocation", "ts": "2026-12-17T21:59:11Z"}
+{"ev": "reject", "id": "A-2", "why": "U1T-ravi-R3 absent from fresh git e222637d2; ask bundled 3 one-off Noema items from 2026-12-16 23:13 (U5T mirror mint, U1T-R3 cross-review, D49 view); the instance-specific parts have no successor", "ts": "2026-12-17T21:59:17Z"}
+{"ev": "reject", "id": "A-36", "why": "PDF-FRESH-CHECK-U9-ravi-R3 DONE, U12-ravi-R4 gone from fresh git e222637d2; claim-ledger mismatch was instance-specific (TestB 1907)", "ts": "2026-12-17T21:59:17Z"}
+{"ev": "reject", "id": "A-47", "why": "ASSET-ADOPT-U7T-noema-R6 INVALIDATED; u4p2 P3/P4 noema R1/R2 gone from fresh git; and ASSET-ADOPT now waits under Hadi 23:28 PDF focus", "ts": "2026-12-17T21:59:17Z"}
+{"ev": "reject", "id": "A-49", "why": "ASSET-ADOPT-U7T-ravi-R6 INVALIDATED in fresh git; ASSET-ADOPT replaced by v7 (job_types/asset/ASSET-ADOPT.md version 7); R8 U7T pair DONE (STAR_LEDGER.md:624-625)", "ts": "2026-12-17T21:59:17Z"}
+{"ev": "close", "id": "A-54", "evidence": "plans/core/jobs/pipeline.py:531-533 (fresh git e222637d2): graduated-no-production RED now reads coverage.py summary; PIPELINE.md generated 2026-12-17T20:28:06Z", "ts": "2026-12-17T21:59:18Z"}
+{"ev": "close", "id": "A-56", "evidence": "plans/job_types/pdf/PDF-PANEL-IMAGE.md deliverables (fresh git e222637d2): hq_note path is now plans/job_instances/<instance_id>.files/submit.md", "ts": "2026-12-17T21:59:18Z"}
+{"ev": "reject", "id": "A-58", "why": "u4p2-P1-noema-R1 and P3-noema-R1 gone from fresh git e222637d2; the local-tree lag was instance-specific", "ts": "2026-12-17T21:59:18Z"}
+{"ev": "reject", "id": "A-60", "why": "U9/U12 ravi FRESH-CHECK copies gone or DONE in fresh git; backlog-freeze cap belonged to a superseded mint path; FRESH-CHECK ravi CLAIMABLE 1, CLAIMED 1 now", "ts": "2026-12-17T21:59:18Z"}
+{"ev": "reject", "id": "A-61", "why": "ASSET-ADOPT waits under Hadi 23:28 PDF focus (only PDF-chain types in testing); fresh git: ASSET-ADOPT HELD 6, none CLAIMABLE", "ts": "2026-12-17T21:59:19Z"}
+{"ev": "reject", "id": "A-62", "why": "ASSET-ADOPT-U7T-ravi-R8 DONE (STAR_LEDGER.md:624 check-review:yes); objective-text mismatch was instance-specific", "ts": "2026-12-17T21:59:19Z"}
+{"ev": "reject", "id": "A-65", "why": "ASSET-ADOPT waits under Hadi 23:28 PDF focus; ravi lanes have PDF-chain claimable (A-37 list)", "ts": "2026-12-17T21:59:19Z"}
+{"ev": "close", "id": "A-69", "evidence": "plans/core/jobs/lane_wake.py:27 atomic_promote(candidate, dest) in fresh git e222637d2: compile-gated, temp + os.replace, works for any dest", "ts": "2026-12-17T21:59:19Z"}
+{"ev": "close", "id": "A-71", "evidence": "plans/context/pusher_git.py running since 2026-12-17 21:45:49Z (ps; supervised by pusher_supervise.sh --watch)", "ts": "2026-12-17T21:59:19Z"}
+{"ev": "close", "id": "A-77", "evidence": "GAPS-1336a landed in jobcommit.log 2026-12-17 13:49:45 (IN_REVIEW only through side-review stamp); side_review.py:101 jobs.move(... via_in_review=True) in fresh git", "ts": "2026-12-17T21:59:20Z"}
+{"ev": "reject", "id": "A-79", "why": "Gaps lane ran since: GAPS-0036, GAPS-0136a, GAPS-1336a, GAPS-2236a, GAPS-2336a in plans/context/jobcommit.log", "ts": "2026-12-17T21:59:20Z"}
+{"ev": "reject", "id": "A-88", "why": "n-2340/n-2342 answered by later work: PIPELINE.md now names IN_REVIEW since-times (pipeline.py selftest n-2342 plant), and deviation counts are regenerated each round", "ts": "2026-12-17T21:59:20Z"}
+{"ev": "close", "id": "A-92", "evidence": "GAPS-0136a in plans/context/jobcommit.log 2026-12-17 01:43:00; plans/hq/asks.py:308-318 _queued_job_ids/_queued_files refuse queued ids", "ts": "2026-12-17T21:59:20Z"}
+{"ev": "reject", "id": "A-95", "why": "ASSET-ADOPT-U8T-noema-R7 DONE; FRESH-CHECK-U14-noema-R5 and P2-ravi-R1 gone from fresh git", "ts": "2026-12-17T21:59:21Z"}
+{"ev": "close", "id": "A-96", "evidence": "plans/core/jobs/lane_wake.py:27-58 atomic_promote (A-96/C188 named in its docstring), fresh git e222637d2", "ts": "2026-12-17T21:59:21Z"}
+{"ev": "reject", "id": "A-99", "why": "resp-debt from 20261216-0944 is a day old; lanes now on lane_wakeup (plans/hq/lane_wakeup in fresh git); debt route is resp_debt_check.py", "ts": "2026-12-17T21:59:21Z"}
+{"ev": "reject", "id": "A-101", "why": "PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 DONE in fresh git; mismatch was a single Context resp", "ts": "2026-12-17T21:59:21Z"}
+{"ev": "close", "id": "A-108", "evidence": "GAPS-2236a in jobcommit.log 2026-12-16 22:40:01: resp_bind_check refuses routed lines that cite no existing owned item, selftest 20/20", "ts": "2026-12-17T21:59:22Z"}
+{"ev": "close", "id": "A-110", "evidence": "plans/core/jobs/lane_wake.py:1169 files = [f\"plans/job_instances/{i}.md\" ...] (fresh git e222637d2)", "ts": "2026-12-17T21:59:22Z"}
+{"ev": "reject", "id": "A-111", "why": "Production resp-debt for 20261216-2247 is a day old; lane moved to lane_wakeup", "ts": "2026-12-17T21:59:22Z"}
+{"ev": "close", "id": "A-113", "evidence": "job_types/_plan_jobs/star_ledger.py:417-419 and :460 D59 split (deterministic check-review counts, judgment fallback drains); STAR_LEDGER.md regenerated 2026-12-17T20:27:43Z, U7T R8 rows decided at lines 624-625", "ts": "2026-12-17T21:59:22Z"}
