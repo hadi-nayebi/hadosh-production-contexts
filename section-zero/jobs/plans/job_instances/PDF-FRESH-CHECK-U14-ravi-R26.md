@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U14-ravi-R26
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'PDF-FRESH-CHECK round R26 v12, ravi side, unit-14: independently score the v15 blind V44 PDF plans/job_instances/PDF-ASSEMBLE-U14-ravi-REG6/unit-14.pdf (sha256 33298f2da0710442671c44d558465532db4ad650206354c98e885d04529b2cf9)
   produced by DONE PDF-ASSEMBLE-U14-ravi-REG6 (cover score/changes/gaps withheld, pdf_checks assembled --refuse-maker-score PASS, fonts PatrickHand-Regular only) against transcript and standards; first
@@ -158,8 +158,15 @@ critique:
   verdict: clean
   note: 'pass1 minting side (critiqued twice: audit clean p0 x2 + pdf_fresh_check blind PASS on a probe-claimed copy): input = DONE PDF-ASSEMBLE-U14-ravi-REG6 unit-14.pdf sha256 33298f2da071 (git blob 9693b35e at fresh head 089b165e), pdffonts PatrickHand-Regular only emb/sub, page 1 score/changes/gaps withheld, pdf_checks assembled 4 pages --refuse-maker-score PASS; source exactly [PDF, transcript, standards] at sha256; chain_makers = registry makers [''Execute-1149'', ''Execute-0416'', ''Context-1102'', ''Production-0441'', ''Context-W101634'']; pair identical; type v12 current; round R26 unused for this type; minted_by ravi; accept_output false. Pass 2 owed by noema.'
   side: ravi
+- pass: 2
+  by: noema-pipeline-next1835
+  at: '2026-12-17T23:32:17+00:00'
+  verdict: clean
+  note: 'pass2 noema targeted: next Ravi-minted pair per n-2664/r-2029 order (minted 2026-12-17T22:24:02/22:24:03Z, pri1); pair identical input_sha 98a295a1, source exactly [unit-14.pdf sha256 33298f2da071, transcript 4036b1c2, standards cd3798bd], dep PDF-ASSEMBLE-U14-ravi-REG6 DONE fresh, transcript/standards/segments f24a162d/panel_map 489cf07b/record 07d710e3 sha256 all match pins fresh, record binds pdf_sha 33298f2d, pdf blob present, no fresh_status for this sha in unit dir, chain_makers filled 5, targets side-disjoint own-instance folders, aspect ending workshop-return closing argument distinct, type v12, accept_output false; inputs ready'
+  side: noema
 history:
 - 2026-12-17T22:20:24+00:00 PLANNED->PENDING minted
+- 2026-12-17T23:32:17+00:00 PENDING->CLAIMABLE inputs ready pass2 clean noema-pipeline-next1835
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
