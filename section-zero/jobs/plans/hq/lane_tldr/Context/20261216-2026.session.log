@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261216202621-256460-11446
+20:26:41 step 1 RUN cat previous TLDR 2020 and resp head
+20:26:41 step 1 EXIT 0 previous TLDR read
+20:26:59 step 2 RUN git -C /home/hatch/workspace/section-zero/repo fetch -q --depth 1500 origin muse/sz-jobs
+20:27:01 step 2 EXIT 0
+20:27:01 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+20:27:01 step 3 EXIT 0
+20:27:01 step 4 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+20:27:01 step 4 EXIT 0
+20:27:01 step 5 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+20:27:02 step 5 EXIT 0
+20:27:14 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2026 --side ravi --claim
+20:27:31 step 6 EXIT 4 lane_wake claim
+20:27:49 step 7 RUN git status --porcelain plans/hq/asks.jsonl plans/hq/lane_tldr/Context/20261216-2026.session.log; date
+20:27:49 step 7 EXIT 0 status checked
+20:28:03 DECIDE lane_wake exit 4 picked none; no new ask, A-47 already open for this exact fault, re-print it
+20:28:03 step 8 RUN write TLDR 20261216-2026.md
+20:28:28 step 8 EXIT 0 TLDR written
+20:28:28 step 9 RUN read plans/AGENTS.md head; TLDR shape check
+20:28:28 step 9 EXIT 0 shape check
+20:28:40 step 10 RUN python3 plans/context/jobcommit.py TLDR-2026 "Context 2026 picked none exit4" --files plans/hq/lane_tldr/Context/20261216-2026.md plans/hq/lane_tldr/Context/20261216-2026.session.log plans/hq/asks.jsonl --author ravi
+20:28:41 step 10 EXIT 0 jobcommit queued TLDR-2026

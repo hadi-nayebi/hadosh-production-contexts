@@ -1,0 +1,56 @@
+[
+ {
+  "job_id": "TLDR-2026",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2026-resp.md",
+   "hq/lane_tldr/Context/20261216-2026-resp.session.log",
+   "hq/lane_tldr/Context/20261216-2026.md",
+   "hq/lane_tldr/Context/20261216-2026.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 68,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 2026 picked none exit4"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2026",
+  "enqueued_at": 1797470921.010516
+ },
+ {
+  "job_id": "MAIN-2029n",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1327.lock",
+   "hq/inbox_ravi/r-1327.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1327 planted-bad engine changes",
+  "enqueued_at": 1797470940.8157094
+ },
+ {
+  "job_id": "SWEEP-2029",
+  "author": "ravi",
+  "files": [
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
