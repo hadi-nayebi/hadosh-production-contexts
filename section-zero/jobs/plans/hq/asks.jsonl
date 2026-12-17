@@ -1499,3 +1499,5 @@
 {"ev": "add", "id": "A-275", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Fix PDF-SEGMENT U12 REG7 pair objective round label REG5 to REG7 both copies; audit compares objective round label vs instance id", "evidence": "Context 0403 PDF-SEGMENT-U12-ravi-REG7 objective and seal output say REGRESSION round REG5, critique passes clean, same family as TestB A-256", "concept": "C311", "ts": "2026-12-17T09:07:26Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T09:07:43Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T09:07:43Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T09:07:58Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T09:07:58Z"}

@@ -1,0 +1,173 @@
+[
+ {
+  "job_id": "TLDR-0107a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 14,
+  "lines_removed": 12,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided binds real producer shape (n-2380 major): presence + claimed_by side token, plants 116/116; answer n-2379/80/81 r-1486",
+  "enqueued_at": 1797487831.0290856
+ },
+ {
+  "job_id": "TLDR-0137a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided presence gate landed from local tree (n-2388/n-2389 flag verified) + r-1504 answering n-2388/n-2389",
+  "enqueued_at": 1797489273.559698
+ },
+ {
+  "job_id": "TLDR-0142a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0142: land D64 one_sided star_ledger + ledger 37 + hourly + asks + r-1510 answering n-2389",
+  "enqueued_at": 1797489775.4446046
+ },
+ {
+  "job_id": "TLDR-0144a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "land D64 one_sided star gate (n-2389 correction) + r-1513 + asks + hourly rates",
+  "enqueued_at": 1797490089.1534991
+ },
+ {
+  "job_id": "TLDR-0358",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-0357-resp.md",
+   "hq/lane_wakeup/TestB/20261217-0357-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 20,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0357 blocked",
+  "enqueued_at": 1797498426.8262615
+ },
+ {
+  "job_id": "MANIFESTO-0407",
+  "author": "ravi",
+  "files": [
+   "hq/TIME_LEDGER.md",
+   "hq/asks.jsonl",
+   "hq/team_ravi/manifesto-20261217-0407-2__manifesto__0407.md",
+   "hq/team_ravi/manifesto-20261217-0407__manifesto__0407.md",
+   "jobs/ctx/MANIFESTO-0407.md",
+   "manifesto/20261217-04.md"
+  ],
+  "deletes": [],
+  "lines_added": 106,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 04:00 A-239 verified not landed + A-273 + time ledger",
+  "enqueued_at": 1797498474.647096
+ },
+ {
+  "job_id": "PANELV10-0407",
+  "author": "ravi",
+  "files": [
+   "job_types/_claims/locks/PDF-PANEL-IMAGE.review.v10.lock",
+   "job_types/_reviews/PDF-PANEL-IMAGE-ravi-r10.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "PDF-PANEL-IMAGE v10 review r10 verdict problems (5 planted: approved+counted unchecked, multi-overlay single check, entry unbound, apostrophe strike quoting, standards_file unpinned); no REG2 mint",
+  "enqueued_at": 1797498480.4034593
+ },
+ {
+  "job_id": "MANIFESTO-0408",
+  "author": "ravi",
+  "files": [
+   "hq/team_ravi/manifesto-20261217-0408__manifesto__0408.md",
+   "jobs/ctx/MANIFESTO-0408.md"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "manifesto 04:00 correction A-239 enqueue refused lock held",
+  "enqueued_at": 1797498486.3313496
+ },
+ {
+  "job_id": "SYNC-MERGE-0408",
+  "author": "ravi",
+  "files": [
+   "jobs/ctx/11531.md"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-0408",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/PDF-SEGMENT-U12-ravi-REG7-submit.md"
+  ],
+  "deletes": [],
+  "lines_added": 5,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 1 drifted text files"
+ }
+]
