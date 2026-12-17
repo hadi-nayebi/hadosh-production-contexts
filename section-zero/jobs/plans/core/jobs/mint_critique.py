@@ -881,6 +881,29 @@ def audit(iid, fm, cache, tv):
             if not isinstance(fm.get(_pk), str) or not fm.get(_pk).strip():
                 f.append(("C33", f"{_pk} {fm.get(_pk)!r} is not a non-empty string (when this round may be picked)",
                           f"stamp {_pk} from the type, both copies"))
+    # C34 input/output/review edges name what the round consumes,
+    # produces and how it is checked (queueR422): TEMPLATE inputs is
+    # the input-class list, output what exists when done, and
+    # review_method how the non-maker samples claims -- but audit
+    # never read any of them, so an open test round with all three
+    # missing, empty inputs, a string inputs, an empty output, or a
+    # list review_method audited clean of any such check on pristine
+    # code, all shapes planted [c34-io-review-blind]. A round whose
+    # input, output or review edge is unnamed can seal work nobody
+    # can trace to an input or check by a named method. Sampled live
+    # PDF-SEGMENT-U9-ravi-R6 and OPS-LANE-WAKEUP-ravi-R4 carry inputs
+    # as a list and output/review_method as non-empty strings.
+    # Production exempt like C14/C16-C33.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        _inputs = fm.get("inputs")
+        if not isinstance(_inputs, list) or not _inputs or \
+                any(not isinstance(_i, str) or not _i.strip() for _i in _inputs):
+            f.append(("C34", f"inputs {_inputs!r} is not a non-empty list of input classes",
+                      "stamp inputs from the type, both copies"))
+        for _io in ("output", "review_method"):
+            if not isinstance(fm.get(_io), str) or not fm.get(_io).strip():
+                f.append(("C34", f"{_io} {fm.get(_io)!r} is not a non-empty string (what exists / how it is checked)",
+                          f"stamp {_io} from the type, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1514,6 +1537,33 @@ def selftest():
         _c33(dict(_pick, do_not_pick_when=123)))
     chk("C33 production missing pick trio clean",
         not _c33({"run_kind": "production"}))
+    # C34 plants: input/output/review edges present (queueR422)
+    _io = {"inputs": ["unit PDF at pinned sha"],
+           "output": "fresh-check verdict naming stale or current",
+           "review_method": "sample 5 claims from the report"}
+    def _c34(mut):
+        return any(c == "C34" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        group="pdf", status="draft-for-review",
+                        hadi_verdict=False, **dict(_pick), **mut),
+                   {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C34 io/review trio clean", not _c34(dict(_io)))
+    chk("C34 missing io/review trio flagged", _c34({}))
+    chk("C34 empty inputs flagged", _c34(dict(_io, inputs=[])))
+    chk("C34 string inputs flagged", _c34(dict(_io, inputs="unit PDF")))
+    chk("C34 empty output flagged", _c34(dict(_io, output="  ")))
+    chk("C34 list review_method flagged",
+        _c34(dict(_io, review_method=["sample 5"])))
+    chk("C34 production missing io/review trio clean",
+        not _c34({"run_kind": "production"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
