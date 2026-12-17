@@ -638,3 +638,9 @@
 {"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T03:39:34Z"}
 {"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "communication", "ts": "2026-12-17T03:39:34Z"}
 {"ev": "add", "id": "A-108", "job": "sz-gaps-lane", "kind": "LANE", "resp": "communication", "what": "OPS-LANE-RESPOND text: routed/findings lines cite existing owned item id (A-/r-/n-/_later/instance), matching resp_bind_check gaps2236 gate, at next type bump", "evidence": "GAPS-2236a queued; census 1625 routed a-lines 0 owned tokens; Context 2235 resp dropped A-89/A-99/A-100/A-101", "concept": "C418", "ts": "2026-12-17T03:40:06Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T03:41:08Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T03:41:08Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T03:41:32Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T03:41:33Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T03:41:45Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T03:41:45Z"}
