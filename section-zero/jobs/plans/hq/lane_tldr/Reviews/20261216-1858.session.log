@@ -1,0 +1,14 @@
+session_id: reviews-1858-worker-d9cecc47-c7f
+RUN sync.py diff-first from lane-execute-1855 copy exit 0 head c02c20b8636eb0cc6625445eca6d2ee7e0d9913c fetch 119 over fetch_gate, syncset verified
+RUN read OPS-LANE-TLDR v11 + OPS-LANE-RESPOND v12 + lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous TLDR 20261216-1848 + resp present exit 0
+RUN SZ_HEAD_SHA=c02c20b8636eb0cc6625445eca6d2ee7e0d9913c lane_wake.py --lane Reviews --worker Reviews-1858 --side noema --claim exit 4 all refused missing style PDFs
+RUN restore 5 style/assemble PDFs sha-verified vs remote tree exit 0
+DECIDE claim with --tags review only, Reviews reviewer instances only, builder panel-image first untagged is picker finding
+RUN lane_wake --tags review --claim exit 0 CLAIMED PDF-FRESH-CHECK-U9-noema-R3 kill 2026-12-17T00:25:09+00:00 mint-on-claim minted nothing
+RUN claim push commit 7948915f463cb1d99329835fc76d4e48522842cc readback true exit 0 before work
+RUN render pdftoppm 4 pages + pdfimages 760x428 + transcript/segments/panel_map pins sha256 match exit 0
+RUN write fresh_check 67 standards 15 FAIL + 12 panels PASS, fresh_status done 0.81, submit note exit 0
+RUN 4 deliverable checks blind/report/status/note verbatim exit 0
+RUN jobs.py seal SUBMITTED exit 0
+SKIP minting, side:ravi picks, own-production review, team/HQ posts, voice note (worker layer)
