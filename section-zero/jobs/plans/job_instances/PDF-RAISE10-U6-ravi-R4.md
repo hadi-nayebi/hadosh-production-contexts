@@ -37,7 +37,7 @@ estimated_minutes: 10
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: non-maker
-review_method: 'PDF-FRESH-CHECK on the new sha by a different worker who sees neither the previous score, the target, nor RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2.md; the
+review_method: 'PDF-FRESH-CHECK on the new sha by a different worker who sees neither the previous score, the target, nor RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2-ravi-r4.md; the
   lead compares fresh scores afterwards (the honest rise). Rendered-diff magnitude/coverage and the unstamped cap are proved by pdf_raise10_check score; panels without a visual are judged by that fresh
   check (reviewer-only). Change-line text meaning and build-log command arguments are reviewer-only residuals: the log is self-reported (exact command/new_pdf_sha shape and sha binding proved, arguments
   not proved), and gibberish change text is judged by the fresh check/reviewer. Reader pinning: the reviewer runs pdf_raise10_check.py readers on the reader scripts this chain feeds (pdf_fresh_check.py,
@@ -81,11 +81,11 @@ deliverables:
   path: plans/context/units/unit-06/unit-06-raise10-ravi-r4.pdf
   check: python3 plans/core/jobs/pdf_raise10_check.py score --unit-dir plans/context/units/unit-06 --source-pdf plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf --source-sha 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2
     --source-consolidation plans/context/units/unit-06/consolidation_v5.json --source-consolidation-sha 2ec458a55c98ecb1a5e7b9204df3aac063e27b3d5737dfaa56bdb7942dcbf014 --new-pdf plans/context/units/unit-06/unit-06-raise10-ravi-r4.pdf
-    --new-consolidation plans/context/units/unit-06/consolidation-raise10-ravi-r4.json --build-log plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2.build.log
-    --raise-file plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2.md --standards plans/context/STANDARDS.draft.json --build-entry plans/core/pdf/build_unit_pdf.py
+    --new-consolidation plans/context/units/unit-06/consolidation-raise10-ravi-r4.json --build-log plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2-ravi-r4.build.log
+    --raise-file plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2-ravi-r4.md --standards plans/context/STANDARDS.draft.json --build-entry plans/core/pdf/build_unit_pdf.py
 - kind: file
-  path: plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2.md
-  check: python3 plans/core/jobs/pdf_raise10_check.py changes plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2.md --source-sha 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2
+  path: plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2-ravi-r4.md
+  check: python3 plans/core/jobs/pdf_raise10_check.py changes plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2-ravi-r4.md --source-sha 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2
     --unit-dir plans/context/units/unit-06 --standards plans/context/STANDARDS.draft.json --source-pdf plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf --neighbours unit-05=plans/shared/approved_units/unit-05.pdf@1820edb97e6182be59e8178661bdcc82eb407f64ea25ca5a9c0113e5bec5ecb3,unit-07=plans/context/units/unit-07/unit-07-storyboard-v7.pdf@2745c88571fc2e83dd31801928e69b1dfc1368366f49b7ce6221535bb5c7c8e6
     --source-consolidation plans/context/units/unit-06/consolidation_v5.json
 - kind: hq_note
@@ -137,15 +137,15 @@ target_files:
 - plans/job_instances/PDF-RAISE10-U6-ravi-R4.md
 - plans/context/units/unit-06/unit-06-raise10-ravi-r4.pdf
 - plans/context/units/unit-06/consolidation-raise10-ravi-r4.json
-- plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2.md
-- plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2.build.log
+- plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2-ravi-r4.md
+- plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2-ravi-r4.build.log
 - plans/job_instances/PDF-RAISE10-U6-ravi-R4.files/submit.md
 target_paths: []
 may_create_paths:
 - plans/context/units/unit-06/unit-06-raise10-ravi-r4.pdf
 - plans/context/units/unit-06/consolidation-raise10-ravi-r4.json
-- plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2.md
-- plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2.build.log
+- plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2-ravi-r4.md
+- plans/context/units/unit-06/RAISE10_430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2-ravi-r4.build.log
 depends_on_instances:
 - PDF-ASSEMBLE-U6-ravi-REG3
 - PDF-LEGIBILITY-U6-ravi-R10
@@ -186,6 +186,14 @@ critique:
   verdict: clean
   note: 'pass2 noema queueR387: 9/9 source blob pins match fresh tree a5395112 (source PDF, consolidation, Hadi feedback, STANDARDS 51d0bd76, neighbours unit-05/unit-07, LEGIBILITY-U6-ravi-R10 checklist+submit note, build_entry), pair noema R4 exists same input_sha e2935cee, v9=type_version, chain_makers [TestB-0104], legibility bound DONE ravi R10 sha256 430976d4, held_on empty, accept_output false. Clean.'
   side: noema
+- pass: 3
+  by: noema-watchdog0453
+  at: '2026-12-17T09:58:13+00:00'
+  verdict: fixed
+  note: 'pass3 Noema: same shared-target flag applied to ravi copy (pass2 clean missed it); fixed side-named ravi-r4 raise report + build log, pair shared target/may_create empty, input_sha unchanged'
+  side: noema
+  fixes:
+  - side-named shared RAISE10 raise report + build log per copy (was same unit-dir path both sides, second run overwrote first evidence); all 8 references per copy rebound, target_files/may_create/checks consistent
 history:
 - 2026-12-17T09:10:50+00:00 PLANNED->PENDING minted
 ---
