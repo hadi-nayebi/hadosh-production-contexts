@@ -1,0 +1,11 @@
+session_id: reviews-2228-44d717d5
+RUN sync diff-first fetch 27 under fetch_gate 50 head 7d6ab34e412329d9d608638a0087f51153539087 exit 0
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v13 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous 20261216-2218 + 2218-resp (blocked, cross-review pending) exit 0
+RUN SZ_HEAD_SHA=7d6ab34e lane_wake.py --lane Reviews --worker Reviews-2228 --side noema --claim exit 0 REVIEW fallback PDF-FRESH-CHECK-U12-ravi-R4 duplicate of 2118 sample
+DECIDE 0 CLAIMABLE in file scan, all 4 IN_REVIEW side:ravi already sampled; re-run oldest PDF-PANEL-IMAGE-u4p2-P2-ravi-R1 checks at fresh head instead of duplicate sample; worker never stamps
+RUN fetch 4 panel PNG blobs (plate/image/ref/mask) exit 0
+RUN 5 deliverable checks verbatim exit 0 0 0 0 0 (seam 0.378 inset 0.486 edge-ssim 0.735 halo 0.0303 provenance 7 keys note PASS)
+RUN sha256sum plate 7aa249f8 image a83ee457 ref a4b9c695 unchanged exit 0
+DECIDE recommend agent cross-review verdict yes; stamp debt is blocker, not evidence
+SKIP minting, side:ravi claim/build, own-production review, stamping, team/HQ/inbox post, voice note (worker layer)
