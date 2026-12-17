@@ -1,0 +1,49 @@
+session_id: testb-2352-59d5b6e34fa8
+23:53:10 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+23:53:12 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause
+23:53:12 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr
+23:53:12 step 2 EXIT 0 seen
+23:53:13 step 3 RUN python3 plans/hq/asks.py open --job sz-testb-lane-tldr
+23:53:13 step 3 EXIT 0 🔴 REPEATED A-36 LANE · Reconcile local claim ledger with instance files: PDF-FRESH-CHECK-U9-ravi-R3 and U12-ravi-R4 are CLAIMABLE unclaimed in file but picker refused as claimed 47m/42m ago · evidence
+23:53:13 step 4 RUN python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+23:53:13 step 4 EXIT 0 truth
+23:53:28 step 5 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+23:53:30 step 5 EXIT 0 warning: The last gc run reported the following. Please correct the root cause
+23:53:30 step 6 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2352 --side ravi --claim
+23:54:53 step 6 EXIT 0 [lane TestB] killed now: none · unlocked: 9 ['PDF-ASSEMBLE-U11-ravi-PROD', 'PDF-ASSEMBLE-U6-ravi-PROD', 'PDF-SEG-CONTEXT-U10S1-ravi-REG2', 'PDF-SEG-CONTEXT-U7S1-noema-REG1', 'PDF-SEG-CONTEXT-U7S1-ravi
+23:55:18 step 7 RUN cat plans/job_instances/PDF-FRESH-CHECK-U14-noema-R5.md plans/job_instances/PDF-FRESH-CHECK-U14-ravi-R5.md plans/hq/lane_wakeup/TestB/20261216-2343-resp.md plans/hq/lane_wakeup/TestB/20261216-2343.md plans/hq/lane_wakeup/TestB/20261216-2346.md plans/job_types/_later/PDF-FRESH-CHECK.md
+23:55:18 step 7 EXIT 0 ---
+23:55:31 step 8 RUN sha256sum plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf plans/context/units/unit-13/TRANSCRIPT_LOCKED.md plans/context/STANDARDS.draft.json plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/panel_map.json plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/record.txt; pdfinfo plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf; pdffonts plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf
+23:55:31 step 8 EXIT 0 a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770  plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf
+23:55:31 step 9 RUN mkdir -p ~/workspace/scratch/testb2352 && pdftoppm -r 100 -png plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf ~/workspace/scratch/testb2352/p && ls ~/workspace/scratch/testb2352 && pdftotext -layout plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf - | head -200
+23:55:37 step 9 EXIT 0 p-1.png
+23:55:43 step 10 RUN cat plans/job_instances/PDF-SEGMENT-U13-ravi-PROD/segments.json; echo ---PANELMAP---; cat plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/panel_map.json; echo ---RECORD---; cat plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/record.txt; echo ---TRANSCRIPT---; cat plans/context/units/unit-13/TRANSCRIPT_LOCKED.md
+23:55:43 step 10 EXIT 0 {
+23:56:33 step 11 RUN pdfimages -list plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf
+23:56:34 step 11 EXIT 0 page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio
+23:57:00 step 12 RUN python3 -c "
+import fitz
+doc=fitz.open('plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf')
+for i,p in enumerate(doc):
+ d=p.get_text('dict')
+ sizes=[round(s['size'],2) for b in d['blocks'] if b['type']==0 for l in b['lines'] for s in l['spans']]
+ print(i+1, p.rect, sorted(set(sizes)))
+"
+23:57:00 step 12 EXIT 1 Traceback (most recent call last):
+23:57:07 step 13 RUN pdftotext -f 2 -l 2 -bbox plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf - | grep -E 'word|page' | head -20
+23:57:07 step 13 EXIT 0 <meta name="Keywords" content=""/>
+23:57:57 step 14 RUN python3 ~/workspace/scratch/write_fresh.py
+23:57:57 step 14 EXIT 0 0.81 ['std:V1', 'std:V2', 'std:V4', 'std:V5', 'std:V6', 'std:V8', 'std:V9', 'std:V21', 'std:V25', 'std:V26', 'std:V27', 'std:V38', 'std:S1', 'panel:P7', 'panel:P8', 'panel:P17'] 84
+23:58:06 step 15 RUN python3 ~/workspace/scratch/run_checks.py
+23:58:34 step 15 EXIT 0 1 gate 0 PASS
+23:58:39 step 16 RUN python3 plans/core/jobs/jobs.py seal --help
+23:58:40 step 16 EXIT 0 usage: jobs.py seal [-h] --output OUTPUT instance
+23:58:47 step 17 RUN python3 plans/core/jobs/jobs.py seal PDF-FRESH-CHECK-U13-ravi-R6 --output plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R6/fresh_status_a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770.json
+23:58:47 step 17 EXIT 0 PDF-FRESH-CHECK-U13-ravi-R6 PDF-FRESH-CHECK v11 round 6, real owed work: unit-13 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-noema-R6/unit-13.pdf (sha256 a2f7ce633c7ed3eb22787d50ab54d417168dfb2
+23:59:12 step 18 RUN python3 plans/hq/asks.py add --job sz-testb-lane-tldr --kind LANE --resp truth --concept C319 --what 'Calibrate PDF-FRESH-CHECK done against n/a-standard dilution: U13 typed-caption kind-mismatch still scores 0.810 because ~40 inapplicable standards PASS' --evidence 'TestB 2352 fresh_status done 0.810 off 16/84; V5/V38/V21 FAIL yet V11-V20/V28-V37 n/a PASS inflate share'
+23:59:12 step 18 EXIT 0 A-137
+23:59:41 step 19 RUN python3 ~/workspace/scratch/write_tldr.py
+23:59:41 step 19 EXIT 0 [WAKEUP · TestB · STANDARD] 2352
+23:59:41 DECIDE panel fails P7/P8 unlabelled candidates and P17 absent bank families; other panels composition PASS, lettering failure carried by V5/V21/V38
+23:59:53 step 20 RUN python3 plans/context/jobcommit.py TLDR-B2352 'PDF-FRESH-CHECK-U13-ravi-R6 fresh check done 0.810 sealed SUBMITTED' --files plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R6.md plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R6/fresh_check_a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770.md plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R6/fresh_status_a2f7ce633c7ed3eb22787d50ab54d417168dfb2bf9226b82c35c5d93d32a4770.json plans/hq/inbox_ravi/PDF-FRESH-CHECK-U13-ravi-R6-submit.md plans/hq/lane_wakeup/TestB/20261216-2352.md plans/hq/lane_wakeup/TestB/20261216-2352.session.log plans/hq/asks.jsonl --author ravi
+23:59:54 step 20 EXIT 0 2026-12-16 23:59:54 QUEUED TLDR-B2352 catalog/done (rowless): PDF-FRESH-CHECK-U13-ravi-R6 fresh check done 0.810 sealed SUBMITTED (7 files, depth 1)

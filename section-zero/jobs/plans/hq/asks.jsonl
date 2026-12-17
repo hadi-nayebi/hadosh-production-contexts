@@ -870,3 +870,10 @@
 {"ev": "add", "id": "A-137", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Calibrate PDF-FRESH-CHECK done against n/a-standard dilution: U13 typed-caption kind-mismatch still scores 0.810 because ~40 inapplicable standards PASS", "evidence": "TestB 2352 fresh_status done 0.810 off 16/84; V5/V38/V21 FAIL yet V11-V20/V28-V37 n/a PASS inflate share", "concept": "C319", "ts": "2026-12-17T04:59:12Z"}
 {"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-17T04:59:17Z"}
 {"ev": "lens", "job": "sz-manifesto-hourly", "resp": "production", "ts": "2026-12-17T04:59:17Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T04:59:48Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T04:59:48Z"}
+{"ev": "add", "id": "A-138", "job": "sz-ctx-lane-tldr", "kind": "MINT", "resp": "production", "what": "Remint PDF-ASSEMBLE U6 regression with pages_files whose panel_ids match segments_file per segment (S3 P6,P7; S4 P8-P10), or fix SEG-IMAGE S3/S4 pages producer, so panel_map can emit", "evidence": "Context 2355 PDF-ASSEMBLE-U6-ravi-REG1 panel-map exit1: U6S3 pages panel_ids [P6] != segment S3 [P6,P7], P7 in U6S4 pages; 7/8 other checks pass, PDF 4p DejaVuSans emb/sub", "concept": "C316", "ts": "2026-12-17T05:00:07Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T05:00:13Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T05:00:13Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T05:00:18Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T05:00:19Z"}
