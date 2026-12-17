@@ -172,6 +172,12 @@ critique:
   verdict: flagged
   note: 'repair of r-1904/r-1905: repinned V44 PDF-ASSEMBLE-U9-ravi-REG5 sha256 6c5ca92d7633c18e946fd7e5255dcfe44277b3ba0d9067180acc1f31c9e79f38 blob 532b15c817223a8fe9574a85af746f0e0f8e8d89 verified remote; exact depends PDF-LEGIBILITY-U9-ravi-R20 + PDF-FRESH-CHECK-U9-ravi-R13; MISSING placeholders removed; shared targets side-named PDF-STAMP80-U9-ravi-R4; held_on exact inputs, no hand patch at consumption; pass4 approval owed ravi side before CLAIMABLE'
   side: noema
+- pass: 4
+  by: noema-pipeline-next1740
+  at: '2026-12-17T22:23:57+00:00'
+  verdict: flagged
+  note: 'other-side critique noema flagged honest: pair identical input_sha 4cc2fd12, V44 PatrickHand ASSEMBLE-U9-ravi-REG5 sha256 6c5ca92d blob 532b15c8 pin, exact side deps named; MAJOR dep LEGIBILITY-U9-noema-R20 and ravi-R20 both ABSENT at head targeted, FRESH-U9-noema-R13 CLAIMABLE / ravi DONE, prev U8 stamped not landed; owner repoint legibility dep to real instance or delete+remint per Hadi 14:52; stays HELD no readiness flip'
+  side: noema
 held_count: 1
 history:
 - 2026-12-17T17:56:24+00:00 PLANNED->HELD minted

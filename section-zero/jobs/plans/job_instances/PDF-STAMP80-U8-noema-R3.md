@@ -200,6 +200,12 @@ critique:
   side: ravi
   fixes:
   - STAMPFIX-1400
+- pass: 6
+  by: noema-pipeline-next1740
+  at: '2026-12-17T22:23:57+00:00'
+  verdict: flagged
+  note: 'other-side critique noema flagged honest: pair identical input_sha c08d5544, V44 PatrickHand ASSEMBLE-U8-ravi-REG5 sha256 6cadb499 blob e5369dde pin, exact side deps; C13/A-294 shared canonical targets STAMPS.md + pdf_score_6cadb499.md both copies, canonical-owner call owed; deps not ready targeted: LEGIBILITY-U8-noema-R16 CLAIMABLE / ravi DONE, FRESH-U8-noema-R17 CLAIMABLE / ravi DONE, STAMP80-U7 R2 pair ABSENT prev-unit story order; stays HELD no readiness flip'
+  side: noema
 held_count: 2
 history:
 - 2026-12-17T17:56:24+00:00 PLANNED->HELD minted

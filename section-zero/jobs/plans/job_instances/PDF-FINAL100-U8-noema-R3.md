@@ -195,6 +195,12 @@ critique:
   verdict: flagged
   note: 'repair of r-1904/r-1905: repinned V44 PDF-ASSEMBLE-U8-ravi-REG5 sha256 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f blob e5369dde5a4c4b56c0f4ee49f43c6e192813908b verified remote; exact depends PDF-LEGIBILITY-U8-noema-R16 + PDF-FRESH-CHECK-U8-noema-R17; MISSING placeholders removed; shared targets side-named PDF-FINAL100-U8-noema-R3; held_on exact inputs, no hand patch at consumption; pass4 approval owed ravi side before CLAIMABLE'
   side: noema
+- pass: 4
+  by: noema-pipeline-next1740
+  at: '2026-12-17T22:23:57+00:00'
+  verdict: flagged
+  note: 'other-side critique noema flagged honest: pair identical input_sha 2436f336, V44 PatrickHand ASSEMBLE-U8-ravi-REG5 sha256 6cadb499 pin, targets side-suffixed disjoint; held chain exact STAMP80-U8 side R3 DONE >=80 + APPLY consumed + prev U7 stamped + score >=99, none landed, STAMP80-U7 R2 ABSENT, noema LEGIBILITY/FRESH deps CLAIMABLE not DONE; stays HELD no readiness flip'
+  side: noema
 held_count: 1
 history:
 - 2026-12-17T17:56:33+00:00 PLANNED->HELD minted
