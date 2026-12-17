@@ -1,0 +1,11 @@
+session_id: fwd0100-ce6bc6e2c9b14686bc7299046035c37a
+RUN read custom skill multi_agent_video_studio + custom.github-actions connector doc exit 0
+RUN inspected prior forward-20261217-0027 WAKEUP + sync.log: fifth 403 GitHub rate limit 2026-12-17T05:30:29Z, local only, exit 0
+DECIDE copy 0027 repo as diff-first base into forward-20261217-0100 (16082 files both sides; cp ownership warnings only) exit 0
+RUN python3 forward-20261217-0100/sync.py exit 0: head 91df62a643ff6746f44c59d4bbe974c6e5155c46, fetch 49 under fetch_gate <50 exit 0, deferred 52 all side:ravi, unclosed_remote ancient xreview x3 + 20261216-2339
+RUN sync-set + census check exit 0: sync_missing [], TRANSCRIPT_LOCKED.md x12, stale side:noema instances [], CLAIMABLE 22 CLAIMED 1 PENDING 2 BLOCKED 3; OPS-LANE-TLDR v12 / OPS-LANE-RESPOND v14 / Forward builder max_claimed 1 blob-identical at head
+RUN SZ_HEAD_SHA=91df62a643ff6746f44c59d4bbe974c6e5155c46 python3 plans/core/jobs/lane_wake.py --lane Forward --worker Forward-0100 --side noema --claim exit 0: local claim PDF-LEGIBILITY-U10-noema-R8 claimed_at 2026-12-17T06:04:16+00:00 kill_at 2026-12-17T06:24:16+00:00; local KILLED flip PDF-LEGIBILITY-U8-noema-R6 past kill_at
+BLOCKED picker output did not pass this worker's safety check: named instance work not run, no generation, no seal
+SKIP claim-commit and instance/killed flips landing — remote state left as at head for responding agent to re-verify
+DECIDE write MINIMAL blocked WAKEUP + this log, land pair only via gh_batch, read back byte-identical
+RUN WAKEUP bound-line shape check (exactly once each picked/stamps/checks/commit/findings/session/history_read/worker_session/actions) exit recorded in checks line 1/2, instance seal check not passing is the blocked half
