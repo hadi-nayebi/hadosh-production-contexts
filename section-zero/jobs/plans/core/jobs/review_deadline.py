@@ -1,0 +1,278 @@
+#!/usr/bin/env python3
+"""Review-deadline reassignment (Hadi 2026-12-16 22:08 root-cause ruling,
+replacing the n-2348 stamp-deadline mint-block: blocking our minting while
+waiting on the other side's review only adds waiting).
+
+A submitted run's cross-review is due REVIEW_DEADLINE_MIN after submit.
+Source for 30: measured review wait p90 = 28 min (bottleneck audit
+2026-12-16 21:42, goal hidden_files/audits/bottleneck-20261216-2142.md).
+On expiry the cross-review is REASSIGNED, never the minting blocked:
+- deterministic file-op types (D59: deliverable checks are complete proofs)
+  -> check-review: re-run the type's own deliverable checks verbatim +
+     recompute output sha256; all green stamps review by=check-review;
+     any check disagreeing escalates to the fallback lane (deep review),
+     never a rubber stamp (n-2348 planted-bad guard).
+- judgment types (perceived quality is the deliverable: FRESH-CHECK,
+  LEGIBILITY, image scoring, SEG-DRAFT) -> claimable by an independent
+  Ravi-side reviewer lane that is not the maker/worker (picker offers it,
+  jobs._review_gate admits the stamp only with reassignment recorded).
+The instance records reassigned_from + reassigned_to + reassign_reason +
+reassigned_at, so the reassignment is visible in git, never silent.
+Unexpired runs stay with the original (other-side) cross-review untouched.
+"""
+import datetime as dt
+import hashlib
+import os
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import jobs
+
+REVIEW_DEADLINE_MIN = 30  # review-wait p90 28m measured (bottleneck audit 21:42)
+
+# D59 split (Noema n-2348 view; FRESH-CHECK moved to judgment by Hadi 22:08
+# tasking: its verdicts are sampled judgment, not a complete proof).
+DETERMINISTIC = {
+    "PDF-SEGMENT", "PDF-SEG-CONTEXT", "PDF-ASSEMBLE",
+    "ASSET-ADOPT", "ASSET-PLAN", "ASSET-REGISTRY",
+}
+JUDGMENT = {
+    "PDF-FRESH-CHECK", "PDF-LEGIBILITY", "PDF-PANEL-IMAGE",
+    "PDF-SEG-IMAGE", "PDF-SEG-DRAFT",
+}
+
+
+def deadline_min():
+    return int(os.environ.get("SZ_REVIEW_DEADLINE_MIN", REVIEW_DEADLINE_MIN))
+
+
+def route(fm):
+    """'check-review' | 'fallback-lane'. Unknown types default to judgment:
+    a human reviews what no list has proven deterministic."""
+    return "check-review" if fm.get("type_id") in DETERMINISTIC else "fallback-lane"
+
+
+def submitted_at(fm):
+    if fm.get("done_at"):
+        try:
+            return jobs.parse_t(str(fm["done_at"]))
+        except Exception:
+            pass
+    for h in reversed(fm.get("history") or []):
+        parts = str(h).split()
+        if len(parts) >= 2 and parts[1].endswith("->" + str(fm.get("lifecycle"))):
+            try:
+                return jobs.parse_t(parts[0])
+            except Exception:
+                return None
+    return None
+
+
+def age_min(fm, now=None):
+    t = submitted_at(fm)
+    if t is None:
+        return None
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=dt.timezone.utc)
+    now = now or jobs.now()
+    return (now - t).total_seconds() / 60
+
+
+def overdue(fm, now=None):
+    """(is_overdue, age_minutes|None): SUBMITTED/IN_REVIEW, no review stamp,
+    past the deadline. Unparseable submit stamp never expires (age unproven)."""
+    if fm.get("lifecycle") not in ("SUBMITTED", "IN_REVIEW") or fm.get("review"):
+        return False, None
+    age = age_min(fm, now)
+    return (age is not None and age > deadline_min()), age
+
+
+def other_side(fm):
+    s = (fm.get("side") or "").lower()
+    if s not in ("ravi", "noema"):
+        import re
+        m = re.search(r"-(ravi|noema)(-|$)", fm.get("instance_id", ""))
+        s = m.group(1) if m else ""
+    return {"ravi": "noema", "noema": "ravi"}.get(s, "other-side")
+
+
+def run_checks(fm, cwd=None):
+    """Re-run deliverable checks verbatim; recompute output hashes.
+    Returns (all_green, evidence_lines). Env-dependent checks ($BEFORE_DIR
+    diff_scope) cannot rerun receiver-side: skipped and named, never
+    silently counted green."""
+    cwd = cwd or os.environ.get(
+        "SZ_POLISH_ROOT",
+        os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")))
+    lines, green = [], True
+    for d in fm.get("deliverables") or []:
+        if not isinstance(d, dict):
+            continue
+        cmd = str(d.get("check") or "")
+        if not cmd:
+            continue
+        if "$BEFORE_DIR" in cmd or "$AFTER_DIR" in cmd:
+            lines.append(f"skip {d.get('kind')}: needs before/after dirs, not rerun receiver-side")
+            continue
+        r = subprocess.run(cmd, shell=True, cwd=cwd, capture_output=True,
+                           text=True, timeout=180)
+        lines.append(f"check {d.get('kind')} exit {r.returncode}")
+        if r.returncode != 0:
+            green = False
+            lines.append((r.stdout + r.stderr).strip()[-300:])
+    for p in [d.get("path") for d in fm.get("deliverables") or [] if isinstance(d, dict)] \
+            + [fm.get("seal_output")]:
+        if p and os.path.isfile(os.path.join(cwd, str(p))):
+            h = hashlib.sha256(open(os.path.join(cwd, str(p)), "rb").read()).hexdigest()
+            lines.append(f"sha256 {p} {h}")
+    return green, lines
+
+
+def reassign(iid, now=None, cwd=None):
+    """Expire one instance's cross-review if past deadline. Returns a result
+    dict; unexpired/already-stamped is a no-op naming the original reviewer."""
+    p = jobs.inst_path(iid)
+    fm, body = jobs.read(p)
+    orig = f"{other_side(fm)}-cross-review"
+    if fm.get("review"):
+        return {"iid": iid, "action": "none", "why": "already review-stamped"}
+    is_over, age = overdue(fm, now)
+    if not is_over:
+        return {"iid": iid, "action": "none",
+                "why": f"within {deadline_min()}m review deadline (age {age and round(age)}m); "
+                       f"stays with {orig}"}
+    to = route(fm)
+    reason = (f"review deadline {deadline_min()}m exceeded: submitted "
+              f"{fm.get('done_at')}, age {round(age)}m, no cross-review stamp "
+              f"(Hadi 22:08; deadline source review p90 28m, bottleneck audit)")
+    fm["reassigned_from"] = orig
+    fm["reassigned_to"] = to
+    fm["reassign_reason"] = reason
+    fm["reassigned_at"] = jobs.iso(now or jobs.now())
+    fm.setdefault("history", []).append(
+        f"{fm['reassigned_at']} {fm.get('lifecycle')}->{fm.get('lifecycle')} "
+        f"review reassigned {orig} -> {to}: {reason}")
+    if to == "fallback-lane":
+        jobs.write(p, fm, body)
+        return {"iid": iid, "action": "reassigned", "to": to, "age": round(age),
+                "why": "judgment type: claimable by independent Ravi-side reviewer lane (not maker)"}
+    green, lines = run_checks(fm, cwd=cwd)
+    fm["reassign_check_evidence"] = lines
+    if not green:
+        fm["reassigned_to"] = "fallback-lane"
+        jobs.write(p, fm, body)
+        return {"iid": iid, "action": "escalated", "to": "fallback-lane", "age": round(age),
+                "why": "check-review disagreed (D59): deep review by fallback lane, no stamp",
+                "evidence": lines}
+    jobs.write(p, fm, body)
+    jobs.review(iid, "check-review", "yes",
+                f"check-review after review-deadline reassignment from {orig} "
+                f"(age {round(age)}m > {deadline_min()}m): deliverable checks rerun verbatim "
+                f"green + output hashes recomputed; " + "; ".join(lines))
+    return {"iid": iid, "action": "check-reviewed", "to": to, "age": round(age),
+            "evidence": lines}
+
+
+def sweep(now=None, apply=False, cwd=None):
+    """All overdue instances oldest first; apply=True reassigns each."""
+    out = []
+    if os.path.isdir(jobs.INST):
+        for name in sorted(os.listdir(jobs.INST)):
+            if not name.endswith(".md"):
+                continue
+            try:
+                fm, _ = jobs.read(os.path.join(jobs.INST, name))
+            except Exception:
+                continue
+            is_over, age = overdue(fm, now)
+            if is_over:
+                out.append((round(age), fm.get("instance_id"), fm.get("type_id"), route(fm)))
+    out.sort(reverse=True)
+    if apply:
+        return [reassign(iid, now=now, cwd=cwd) for _, iid, _, _ in out]
+    return out
+
+
+def selftest():
+    import tempfile
+    ok = 0
+    d = tempfile.mkdtemp()
+    saved = jobs.INST
+    jobs.INST = os.path.join(d, "inst"); os.makedirs(jobs.INST)
+    os.makedirs(os.path.join(d, "out"))
+    open(os.path.join(d, "out", "reg.json"), "w").write("{}")
+    now = jobs.now()
+    old = jobs.iso(now - dt.timedelta(minutes=45))
+    fresh = jobs.iso(now - dt.timedelta(minutes=5))
+
+    def mk(iid, tid, done, check="true"):
+        fm = {"instance_id": iid, "type_id": tid, "lifecycle": "IN_REVIEW",
+              "side": "ravi", "run_kind": "test", "claimed_by": "TestB-1957",
+              "done_at": done, "seal_output": "out/reg.json",
+              "deliverables": [{"kind": "registry_entry", "path": "out/reg.json",
+                                "check": check}],
+              "history": [f"{done} RUNNING->SUBMITTED"]}
+        jobs.write(jobs.inst_path(iid), fm, "body\n")
+
+    try:
+        # 1 unexpired stays with original reviewer, nothing written
+        mk("T-FRESH-ravi-R1", "ASSET-ADOPT", fresh)
+        r = reassign("T-FRESH-ravi-R1", now=now, cwd=d)
+        fm, _ = jobs.read(jobs.inst_path("T-FRESH-ravi-R1"))
+        assert r["action"] == "none" and "noema-cross-review" in r["why"] \
+            and "reassigned_from" not in fm; ok += 1
+        # 2 expired file-op passes via checks, stamped check-review
+        mk("T-OLD-ravi-R1", "ASSET-ADOPT", old)
+        r = reassign("T-OLD-ravi-R1", now=now, cwd=d)
+        fm, _ = jobs.read(jobs.inst_path("T-OLD-ravi-R1"))
+        assert r["action"] == "check-reviewed" and fm["lifecycle"] == "DONE" \
+            and fm["review"]["by"] == "check-review" \
+            and fm["reassigned_from"] == "noema-cross-review" \
+            and "review deadline 30m" in fm["reassign_reason"]; ok += 1
+        # 3 planted-bad: expired file-op whose check fails never stamps
+        mk("T-BAD-ravi-R1", "ASSET-ADOPT", old, check="false")
+        r = reassign("T-BAD-ravi-R1", now=now, cwd=d)
+        fm, _ = jobs.read(jobs.inst_path("T-BAD-ravi-R1"))
+        assert r["action"] == "escalated" and fm["lifecycle"] == "IN_REVIEW" \
+            and fm["reassigned_to"] == "fallback-lane" and not fm.get("review"); ok += 1
+        # 4 expired judgment goes to fallback lane, unstamped
+        mk("T-JUDGE-ravi-R1", "PDF-LEGIBILITY", old)
+        r = reassign("T-JUDGE-ravi-R1", now=now, cwd=d)
+        fm, _ = jobs.read(jobs.inst_path("T-JUDGE-ravi-R1"))
+        assert r["action"] == "reassigned" and fm["reassigned_to"] == "fallback-lane" \
+            and fm["lifecycle"] == "IN_REVIEW" and not fm.get("review"); ok += 1
+        # 5 maker never reviews, even after reassignment
+        try:
+            jobs.review("T-JUDGE-ravi-R1", "TestB-1957", "yes", "own work")
+            raise AssertionError("maker stamped")
+        except SystemExit:
+            ok += 1
+        # 6 independent same-side reviewer lane agent stamps the fallback
+        jobs.review("T-JUDGE-ravi-R1", "Reviews-agent", "yes", "fallback deep review")
+        fm, _ = jobs.read(jobs.inst_path("T-JUDGE-ravi-R1"))
+        assert fm["lifecycle"] == "DONE" and fm["review"]["by"] == "Reviews-agent"; ok += 1
+        # 7 without reassignment, own-side yes still refused (gate intact)
+        mk("T-OWN-ravi-R1", "PDF-LEGIBILITY", fresh)
+        try:
+            jobs.review("T-OWN-ravi-R1", "Reviews-agent", "yes", "early own-side")
+            raise AssertionError("own-side stamped without reassignment")
+        except SystemExit:
+            ok += 1
+    finally:
+        jobs.INST = saved
+    print(f"review_deadline selftest {ok}/7 OK")
+    return 0
+
+
+if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        sys.exit(selftest())
+    if len(sys.argv) > 2 and sys.argv[1] == "reassign":
+        print(reassign(sys.argv[2]))
+    else:
+        rows = sweep(apply="--apply" in sys.argv)
+        for row in rows:
+            print(row)
+        if not rows:
+            print("no overdue cross-reviews")

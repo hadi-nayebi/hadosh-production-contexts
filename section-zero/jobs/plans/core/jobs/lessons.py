@@ -87,7 +87,7 @@ def collect(plans, since):
         if f.get("instance_id"): insts[f["instance_id"]] = f
     findings = []      # dict(type, layer, text, when, src, version)
     # 1 lane TLDRs
-    for p in sorted(glob.glob(os.path.join(plans, "hq", "lane_tldr", "*", "*.md"))):
+    for p in sorted(glob.glob(os.path.join(plans, "hq", "lane_tldr", "*", "*.md")) + glob.glob(os.path.join(plans, "hq", "lane_wakeup", "*", "*.md"))):  # WAKEUP rename: legacy lane_tldr + new lane_wakeup (Hadi 22:19-22:22)
         stem = os.path.basename(p)[:-3]
         if not re.fullmatch(r"\d{8}-\d{4}", stem): continue     # TLDR files only (resp/xreview carry routed copies)
         when = stamp_iso(stem)

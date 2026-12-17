@@ -190,7 +190,7 @@ def load():
     for p in glob.glob(os.path.join(PLANS, "job_instances", "*.md")):
         fm = read_fm(p)
         if isinstance(fm, dict): fms.append(fm)
-    resps = [parse_resp(p) for p in glob.glob(os.path.join(PLANS, "hq", "lane_tldr", "*", "*-resp.md"))]
+    resps = [parse_resp(p) for p in (glob.glob(os.path.join(PLANS, "hq", "lane_tldr", "*", "*-resp.md")) + glob.glob(os.path.join(PLANS, "hq", "lane_wakeup", "*", "*-resp.md")))]
     return fms, resps
 
 def selftest():

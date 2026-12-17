@@ -1381,8 +1381,9 @@ def main():
                  and (not a.tags or set(a.tags.split(",")) <= set(fm.get("filter_tags") or []))]
         _subs.sort(key=lambda c: (int(c[4].get("priority", 50)), str(c[4].get("done_at") or "9999"), c[2]))  # oldest wait first
         cands = cands + _subs
-    _esc = resp_debt_escalation(a.lane, os.listdir(os.path.join(HERE, "..", "..", "hq", "lane_tldr", a.lane))
-                                if os.path.isdir(os.path.join(HERE, "..", "..", "hq", "lane_tldr", a.lane)) else [])
+    _esc = resp_debt_escalation(a.lane, [f for _ld in ("lane_tldr", "lane_wakeup")  # WAKEUP rename: both dirs (Hadi 22:19-22:22)
+                                         for _p in [os.path.join(HERE, "..", "..", "hq", _ld, a.lane)] if os.path.isdir(_p)
+                                         for f in os.listdir(_p)])
     if _esc: print(_esc)   # TLDR-2210a/n-2348: escalation stamp, pick proceeds regardless of debt
     ordered, skipped = pick_all(cands, a.side, run_kind=a.run_kind, lane=a.lane)
     chosen = review_choice(ordered, a.lane) if ordered else None

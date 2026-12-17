@@ -35,7 +35,7 @@ def parse_tldr(text):
 def tldr_rows(plans=PLANS):
     rows = []
     for lane in LANES:
-        for f in glob.glob(os.path.join(plans, "hq", "lane_tldr", lane, "*.md")):
+        for f in glob.glob(os.path.join(plans, "hq", "lane_tldr", lane, "*.md")) + glob.glob(os.path.join(plans, "hq", "lane_wakeup", lane, "*.md")):  # WAKEUP rename: legacy lane_tldr + new lane_wakeup (Hadi 22:19-22:22)
             b = os.path.basename(f)
             m = re.match(r"^(\d{8})-(\d{4})\.md$", b)
             if not m: continue

@@ -67,6 +67,11 @@ def verdict(plans, now=None, pending_max_min=PENDING_MAX_MIN):
         p = os.path.join(d, lane)
         if os.path.isdir(p):
             by[lane] = os.listdir(p)
+    dw = os.path.join(plans, "hq", "lane_wakeup")  # WAKEUP rename: merge new dir (Hadi 22:19-22:22)
+    for lane in sorted(os.listdir(dw)) if os.path.isdir(dw) else []:
+        p = os.path.join(dw, lane)
+        if os.path.isdir(p):
+            by[lane] = by.get(lane, []) + os.listdir(p)
     missing = [lane for lane in NOEMA_LANES if lane not in by]
     if missing:
         return 1, (f"REFUSED blind sync: {LANE_TLDR}/ present but Noema "

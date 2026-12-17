@@ -593,3 +593,12 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T03:26:08Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T03:27:03Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T03:27:03Z"}
+{"ev": "add", "id": "A-99", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "communication", "what": "Close Context resp-debt debt=5 oldest 20261216-0944 so TLDR/resp pairing is restored", "evidence": "Context 2225 lane_wake ESCALATION resp-debt debt=5 oldest 20261216-0944, builder pick not blocked per OPS-LANE-TLDR v12", "concept": "C110", "ts": "2026-12-17T03:27:51Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T03:28:02Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T03:28:02Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T03:29:22Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "allocation", "ts": "2026-12-17T03:29:22Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T03:29:24Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T03:29:24Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T03:29:58Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T03:29:58Z"}

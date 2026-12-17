@@ -1,0 +1,16 @@
+session_id: sz-testb-20261216-2225-77703-1797477958
+22:25:48 step 1 RUN ls previous TestB pair; head OPS-LANE-TLDR.md; cat 20261216-2223.md+log
+22:25:48 step 1 EXIT 0 OPS-LANE-TLDR v12, previous 2223 TLDR+resp present, picked none exit4
+22:25:58 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --oneline FETCH_HEAD
+22:26:00 step 2 EXIT 0 91b33a7a7 REVRESP-2158 close Reviews resp 2158
+22:26:02 step 3 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+22:26:02 step 3 EXIT 0 11 open REPEATED asks, lens communication, captured to scratch/testb-2225-asks.txt
+22:26:11 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2225 --side ravi --claim
+22:26:32 step 4 EXIT 4 NONE claimable, 5 SKIPPED own-side, resp-debt debt=1 oldest 20261216-1552, scratch/testb-2225-lane_wake.txt
+22:26:42 step 5 RUN grep lifecycle/claimed_by of 5 SKIPPED instances; ls 2223 pair
+22:26:42 step 5 EXIT 0 1 SUBMITTED + 4 IN_REVIEW verified, 2223 resp present
+22:26:42 DECIDE picked none exit4; no job to run, TLDR MINIMAL, route via existing A-37/A-70, no new ask (repeat, never reword)
+22:27:00 step 6 RUN write plans/hq/lane_tldr/TestB/20261216-2225.md and session log
+22:27:00 step 6 EXIT 0 TLDR and log written
+22:27:13 step 7 RUN python3 plans/context/jobcommit.py TLDR-B2225 'TestB 2225 picked none exit4' --files plans/hq/lane_tldr/TestB/20261216-2225.md plans/hq/lane_tldr/TestB/20261216-2225.session.log plans/hq/asks.jsonl --author ravi
+22:27:13 step 7 EXIT 0 jobcommit queued TLDR-B2225 (to verify below)

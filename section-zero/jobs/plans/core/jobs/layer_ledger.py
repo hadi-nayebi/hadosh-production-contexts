@@ -71,4 +71,5 @@ if __name__ == "__main__":
     bf = sys.argv[sys.argv.index("--backfill") + 1] if "--backfill" in sys.argv else f"{d}/LAYER_BACKFILL.json"
     back = json.load(open(bf)) if os.path.exists(bf) else BACKFILL
     unk = collections.Counter()
-    show(ledger([f for f in glob.glob(f"{d}/*/*.md") if re.search(r"\d{8}-\d{4}(-resp)?\.md$", f)], back, unk), unk)
+    _files = glob.glob(f"{d}/*/*.md") + ([] if "--dir" in sys.argv else glob.glob("plans/hq/lane_wakeup/*/*.md"))  # WAKEUP rename (Hadi 22:19-22:22)
+    show(ledger([f for f in _files if re.search(r"\d{8}-\d{4}(-resp)?\.md$", f)], back, unk), unk)

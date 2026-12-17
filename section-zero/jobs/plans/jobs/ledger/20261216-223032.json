@@ -1,0 +1,165 @@
+[
+ {
+  "job_id": "TLDR-B2225",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2225.md",
+   "hq/lane_tldr/TestB/20261216-2225.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 52,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2225 picked none exit4",
+  "enqueued_at": 1797478044.9063985
+ },
+ {
+  "job_id": "TLDR-2226",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/TestB/20261216-2225-resp.md",
+   "hq/lane_tldr/TestB/20261216-2225-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 2225 accept",
+  "enqueued_at": 1797478070.1566024
+ },
+ {
+  "job_id": "TLDR-2225",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2225-resp.md",
+   "hq/lane_tldr/Context/20261216-2225-resp.session.log",
+   "hq/lane_tldr/Context/20261216-2225.md",
+   "hq/lane_tldr/Context/20261216-2225.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 68,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 2225 cross-review evidence PDF-PANEL-IMAGE-u5p7-P4-ravi-R2 checks 5/5"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2225",
+  "enqueued_at": 1797478100.8933594
+ },
+ {
+  "job_id": "TLDR-P2226",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Production/20261216-2226.md",
+   "hq/lane_tldr/Production/20261216-2226.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2226 picked none caught up",
+  "enqueued_at": 1797478103.9171207
+ },
+ {
+  "job_id": "WAKEUP-2245a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/batch_gate.py",
+   "core/jobs/history.py",
+   "core/jobs/hourly_rates.py",
+   "core/jobs/lane_pair_check.py",
+   "core/jobs/lane_speed.py",
+   "core/jobs/layer_ledger.py",
+   "core/jobs/lessons.py",
+   "core/jobs/pipeline_board.py",
+   "core/jobs/resp_bind_check.py",
+   "core/jobs/resp_debt_check.py",
+   "core/jobs/review_agreement.py",
+   "hq/_workclaims/batch-gate.lock"
+  ],
+  "deletes": [],
+  "lines_added": 30,
+  "lines_removed": 20,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "WAKEUP rename phase 2: gates/parsers dual-accept [WAKEUP\u00b7X\u00b7T]+[TLDR\u00b7X\u00b7T], hq/lane_wakeup+lane_tldr, WAKEUP- report ids; planted tests (Hadi 22:19-22:22)",
+  "enqueued_at": 1797478117.0434175
+ },
+ {
+  "job_id": "TLDR-2227b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1382.lock",
+   "hq/inbox_ravi/r-1382.md",
+   "plan/DESIGN_LOG.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 9,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "r-1382 n-2353/n-2354 D59 split recorded WAKEUP agreed; asks+rates",
+  "enqueued_at": 1797478173.2645798
+ },
+ {
+  "job_id": "MAIN-2212r",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "core/jobs/lane_wake.py",
+   "core/jobs/mint_followons.py",
+   "core/jobs/review_deadline.py",
+   "hq/_workclaims/jobs-engine.lock",
+   "plan/DESIGN_LOG.md"
+  ],
+  "deletes": [],
+  "lines_added": 303,
+  "lines_removed": 54,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Hadi 22:08: remove stamp-deadline mint-block, build review-deadline reassignment (30m, check-review/fallback lane); D59 settled, D60 CAL-VERDICT",
+  "enqueued_at": 1797478195.5632646
+ },
+ {
+  "job_id": "SWEEP-2230",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1381.md",
+   "hq/lane_tldr/Production/20261216-2223-resp.md",
+   "hq/team_ravi/context-20261216-2225__context__2225.md",
+   "hq/team_ravi/production-20261216-2226__production__2226.md",
+   "hq/team_ravi/testb-20261216-2225__testb__2225.md",
+   "hq/team_ravi/testb-20261216-2227__testb__2227.md"
+  ],
+  "deletes": [],
+  "lines_added": 67,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

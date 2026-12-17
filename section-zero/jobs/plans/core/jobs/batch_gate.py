@@ -107,8 +107,8 @@ RESP_RX = re.compile(r"(^|/)job_types/_reviews/[^/]+-(noema|ravi)-resp\d+\.md$")
 # resp, so two streams allocating the same id from one head collide here.
 ALLOC_RX = re.compile(r"(^|/)hq/inbox_(noema|ravi)/_alloc/([nr])-(\d+)\.lock$", re.I)
 NOTE_RX = re.compile(r"(^|/)hq/inbox_(noema|ravi)/([nr])-(\d+)(-[^/]*)?\.md$", re.I)
-LANE_RESP_RX = re.compile(r"(^|/)hq/lane_tldr/[^/]+/[^/]+-resp\.md$")
-LANE_TLDR_RX = re.compile(r"^(.*/)plans/hq/lane_tldr/[^/]+/[^/]+(?<!-resp)\.md$")
+LANE_RESP_RX = re.compile(r"(^|/)hq/lane_(?:tldr|wakeup)/[^/]+/[^/]+-resp\.md$")
+LANE_TLDR_RX = re.compile(r"^(.*/)plans/hq/lane_(?:tldr|wakeup)/[^/]+/[^/]+(?<!-resp)\.md$")
 RESP_KEYS = ("picked", "tldr_commit", "agent_session", "session_log")
 INSTANCE_RX = re.compile(r"(^|/)plans/job_instances/[^/]+\.md$")
 INSTANCE_OUTPUT_RX = re.compile(r"^(.*/)plans/job_instances/([^/]+)/.+$")
@@ -549,7 +549,7 @@ def registry_errs(paths, existing, contents, existing_contents=None):
 CHECKER_RX = re.compile(r"(^|/)plans/core/jobs/([a-z0-9_]+_checks?)\.py$")
 _NONCONSUMER = ("/_reviews/", "/_plan_jobs/", "/_claims/", "/_writer/",
                 "/_retired", "/_gate_attacks/", "/_later/", "/_skills/",
-                "/inbox_noema/", "/inbox_ravi/", "/lane_tldr/")
+                "/inbox_noema/", "/inbox_ravi/", "/lane_tldr/", "/lane_wakeup/")
 def consumer_errs(paths, existing, contents):
     errs = []
     pathset = [p for p in paths if isinstance(p, str)]
@@ -666,7 +666,7 @@ def validate(paths, existing=None, contents=None, existing_contents=None, now=No
                         errs.append(f"lane resp needs exactly one {k}: line (found {len(got)}): {p}")
                     else:
                         vals[k] = got[0].strip()
-                m = re.search(r"(hq/lane_tldr/[^/]+/[^/]+)-resp\.md$", p)
+                m = re.search(r"(hq/lane_(?:tldr|wakeup)/[^/]+/[^/]+)-resp\.md$", p)
                 if m and "session_log" in vals:
                     want = "plans/" + m.group(1) + ".session.log"
                     if vals["session_log"] != want:

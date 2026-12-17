@@ -37,7 +37,7 @@ def lane_files(ids):
     pats = [re.compile(r"(?<![A-Za-z0-9_-])" + re.escape(i) + r"(?![A-Za-z0-9_-])") for i in ids if i]
     if not pats: return []
     hits = []
-    for f in sorted(glob.glob(os.path.join(LANE_TLDR, "*", "*"))):
+    for f in sorted(glob.glob(os.path.join(LANE_TLDR, "*", "*")) + glob.glob(os.path.join(os.path.dirname(LANE_TLDR.rstrip("/")), "lane_wakeup", "*", "*"))):  # WAKEUP rename: legacy lane_tldr + new lane_wakeup (Hadi 22:19-22:22)
         try: txt = open(f, errors="replace").read()
         except Exception: continue
         if any(p.search(txt) for p in pats): hits.append(f)

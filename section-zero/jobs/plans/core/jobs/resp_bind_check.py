@@ -105,6 +105,7 @@ def check(tldr_path, resp_path, landed=False, ledger_dir=None, hq_path=None):
     stem = stem[:-3] if stem.endswith(".md") else stem
     lane_m = re.match(r"\[LANE RESPONSE\] (\S+) [0-9]{4}$", L[0]) if L else None
     lane = lane_m.group(1) if lane_m else ""
+    _lwdir = "lane_wakeup" if "/lane_wakeup/" in str(tldr_path) else "lane_tldr"  # WAKEUP rename, both dirs (Hadi 22:19-22:22)
 
     # --- picked binding (watchdog1903) ---
     t_picked = _one(t.splitlines(), "picked")
@@ -182,9 +183,9 @@ def check(tldr_path, resp_path, landed=False, ledger_dir=None, hq_path=None):
                         entries.setdefault(str(e["job_id"]), []).append((ts, files))
             stem_m = re.fullmatch(r"(\d{8})-(\d{4})", stem)
             stem_ts = (stem_m.group(1) + stem_m.group(2) + "00") if stem_m else ""
-            resp_suffix = f"hq/lane_tldr/{lane}/{stem}-resp.md"
-            tldr_files = {f"hq/lane_tldr/{lane}/{stem}.md",
-                          f"hq/lane_tldr/{lane}/{stem}.session.log"}
+            resp_suffix = f"hq/{_lwdir}/{lane}/{stem}-resp.md"
+            tldr_files = {f"hq/{_lwdir}/{lane}/{stem}.md",
+                          f"hq/{_lwdir}/{lane}/{stem}.session.log"}
             for i, jid in jobids:
                 ents = entries.get(jid, [])
                 if not ents:
@@ -254,7 +255,7 @@ def check(tldr_path, resp_path, landed=False, ledger_dir=None, hq_path=None):
                 # shape: tldr/decision/resp fields all match. Body shape:
                 # exact resp path named and first decision word is the resp's.
                 m = hit[0]
-                resp_suffix = f"hq/lane_tldr/{lane}/{stem}-resp.md"
+                resp_suffix = f"hq/{_lwdir}/{lane}/{stem}-resp.md"
                 if any(k in m for k in ("tldr", "decision", "resp")):
                     ok = (m.get("tldr") == stem and m.get("decision") == dec_head
                           and str(m.get("resp", "")).endswith(resp_suffix))

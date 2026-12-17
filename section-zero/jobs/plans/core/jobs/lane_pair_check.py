@@ -60,7 +60,7 @@ def check_pair(tldr_text, resp_text, strict_session=False, exists=os.path.exists
     if len(slog) != 1:
         errs.append(f"resp needs exactly one session_log: line (found {len(slog)})")
     elif tldr_path:
-        m = re.search(r"(hq/lane_tldr/[^/]+/[^/]+)\.md$", tldr_path)
+        m = re.search(r"(hq/lane_(?:tldr|wakeup)/[^/]+/[^/]+)\.md$", tldr_path)
         if m and slog[0] != "plans/" + m.group(1) + ".session.log":
             errs.append(f"resp session_log {slog[0]!r} != worker log {'plans/' + m.group(1) + '.session.log'!r}")
     dec, flow = field(resp_text, "decision"), field(resp_text, "flow")

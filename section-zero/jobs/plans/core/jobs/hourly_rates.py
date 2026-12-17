@@ -136,7 +136,7 @@ def collect(plans, start, end):
 def lane_wakes(plans, start, end):
     """Proxy only: timestamped lane TLDR files (ET filenames) in window."""
     out = Counter()
-    for f in glob.glob(os.path.join(plans, "hq", "lane_tldr", "*", "*.md")):
+    for f in glob.glob(os.path.join(plans, "hq", "lane_tldr", "*", "*.md")) + glob.glob(os.path.join(plans, "hq", "lane_wakeup", "*", "*.md")):  # WAKEUP rename: legacy lane_tldr + new lane_wakeup (Hadi 22:19-22:22)
         m = re.match(r"^(\d{8})-(\d{4})(-resp)?\.md$", os.path.basename(f))
         if not m: continue
         t = dt.datetime.strptime(m.group(1) + m.group(2), "%Y%m%d%H%M")

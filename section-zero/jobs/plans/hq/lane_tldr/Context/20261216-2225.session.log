@@ -1,0 +1,23 @@
+session_id: ctx-worker-20261216-2225-a1
+22:25:48 step 1 RUN mkdir lane dir; create session log; ls OPS-LANE-TLDR.md; date
+22:25:48 step 1 EXIT 0 log created, type file exists
+22:26:09 step 2 RUN git fetch; asks seen/open/lens; ls prev
+22:26:09 step 2 EXIT 0 fetch ok head 91b33a7; open A-47 A-53 A-56 A-58 A-89; lens communication
+22:26:09 step 3 RUN cat prev 2215 TLDR and resp
+22:26:09 step 3 EXIT 0 prev pair read
+22:26:14 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2225 --side ravi --claim
+22:26:34 step 4 EXIT 0 lane_wake output above, exit recorded in stdout
+22:26:44 step 4 EXIT 0 lane_wake exit0 REVIEW PDF-PANEL-IMAGE-u5p7-P4-ravi-R2 resp-debt5
+22:26:52 step 5 RUN cat Context 2202 review TLDR example; cat provenance and submit
+22:26:52 step 5 EXIT 0 example and provenance read
+22:27:02 step 6 RUN rerun 5 deliverable checks verbatim from instance front matter
+22:27:09 step 6 EXIT 0 5 checks rerun, exits in stdout
+22:27:36 step 7 RUN read plans AGENTS files; grep asks ledger resp-debt; sha256 deliverables
+22:27:36 step 7 EXIT 0 house rules read; shas match provenance
+22:27:50 DECIDE visual review pass evidence: 13 arrows same directions/colours, balloon legible, no forbidden traits; provenance sample 0/5 wrong
+22:27:50 step 8 RUN asks.py add resp-debt LANE communication C110
+22:27:51 step 8 EXIT 0 ask added, id in stdout
+22:28:12 step 9 RUN write TLDR plans/hq/lane_tldr/Context/20261216-2225.md
+22:28:12 step 9 EXIT 0 TLDR written
+22:28:20 step 10 RUN jobcommit TLDR-2225 Context 2225 review u5p7-P4-ravi-R2 --files TLDR session asks --author ravi
+22:28:20 step 10 EXIT 0 jobcommit exit recorded in stdout

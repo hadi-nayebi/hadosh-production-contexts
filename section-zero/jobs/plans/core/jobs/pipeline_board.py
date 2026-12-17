@@ -478,12 +478,15 @@ def unpaired(root, grace_min=10, since='20261216-0000', now=None):
     TLDRs younger than grace_min are 'pending' (response not due yet), not unpaired."""
     now = now or now_local()
     d = os.path.join(root, 'hq', 'lane_tldr')
+    dw = os.path.join(root, 'hq', 'lane_wakeup')  # WAKEUP rename: both dirs, merged per lane (Hadi 22:19-22:22)
     res = {}
-    for lane in sorted(os.listdir(d)) if os.path.isdir(d) else []:
-        ld = os.path.join(d, lane)
-        if not os.path.isdir(ld):
+    lanes = set(os.listdir(d)) if os.path.isdir(d) else set()
+    lanes |= set(os.listdir(dw)) if os.path.isdir(dw) else set()
+    for lane in sorted(lanes):
+        lds = [x for x in (os.path.join(d, lane), os.path.join(dw, lane)) if os.path.isdir(x)]
+        if not lds:
             continue
-        files = set(os.listdir(ld))
+        files = set().union(*(os.listdir(x) for x in lds))
         tl = sorted(m.group(1) for m in (TLDR_RX.match(f) for f in files) if m)
         rs = {m.group(1) for m in (RESP_RX.match(f) for f in files) if m}
         un, pend = [], []
