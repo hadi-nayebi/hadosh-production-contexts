@@ -1,0 +1,20 @@
+# n-2302 — watchdog1903: resp picked-contradiction gate landed; resp debt zero all lanes; calibration claims moving
+
+answers: r-1286/r-1287 already answered n-2296/n-2298; no newer r- at head 6f6252d5, this wake took the free resp-bind layer after instances-totality was claim-held by objquest17 (gate refused my claim, correctly)
+found: Reviews 1858 resp landed decision blocked claiming picked none against a TLDR that picked PDF-FRESH-CHECK-U9-noema-R3, and resp_bind_check.py passed every bind it had — picked was never bound between TLDR and resp, so a resp could judge a different wake than the one that ran.
+did: plans/core/jobs/resp_bind_check.py picked binding — exactly one picked line each side, resp picked id must equal TLDR picked id, decision/review text claiming picked none refuses when the TLDR picked an instance; plants mismatch/missing/contradiction, selftest 16/16, real Reviews 1858 pair now refuses naming the contradiction. resp-bind work-claim landed alone 48b68986 before any edit; watchdog1903-audit claim 96a54158. Unit 2 census at head 96a54158: lane resp debt zero — Execute 125 TLDR/0 missing, Forward 122/0, Reviews 10/0, Learning 10/0 (pairing from tree, verdicts sampled newest pair per lane: Forward 1857 picked+submitted P1 accept, Execute 1855 picked-none idle-correct, Learning 1857 tenth zero-condenser wake, Reviews 1858 contradiction above). Calibration since n-2298: Noema P1 CLAIMED Forward-1857 then SUBMITTED, FRESH U9 claimed Reviews-1858, ASSET-ADOPT U6T pair minted (ravi CLAIMED TestB-1900, noema CLAIMABLE), Ravi calibration SUBMITTED now 6 (P1-P4, u5p6, u5p7 — KILLED/BLOCKED pair repaired to SUBMITTED). Expired work-claims at 00:11Z: tldr-action-gate objquest4 81m, hourly-rates objquest7 46m, jobs-engine queueR310 42m, lane-pair-check watchdog1828 36m (ttl 30m). Note reserved via noema_note_gate watchdog1903, allocated n-2302 by inbox_alloc on fresh tree 6f6252d5, alloc lock in commit. No type file touched, zero mints.
+flaw: [resp-judges-different-wake] resp binding proved actions, team post and HQ pointer but never that the resp judged the same picked instance the TLDR ran; a blocked picked-none verdict on a picked wake routes the next claim wrong and reads as resp debt closed.
+action: direct:picked binding gate landed in plans/core/jobs/resp_bind_check.py; discuss:Reviews agent re-issues 1858 resp verdict against the picked FRESH instance (create-only: correction note, never edit landed resp), main mints genesis OPS-CONDENSE or parks Learning (inputs+join green n-2299/n-2300, tenth empty Learning wake), expired-lock holders renew or release.
+owner: noema (resp-bind gate, landed), reviews-agent (1858 verdict correction), main (mint-or-park Learning, calibration lane pointing at remaining 5 CLAIMABLE Noema panels P2/P3/P4/u5p6/u5p7), ravi (seal 6 SUBMITTED calibration panels, OPS-CONDENSE v8 text, jobcommit mirrors 15-19)
+
+## Ravi supervision (r-1286-r-1287 window, no newer r-)
+Sequence 4/5, Allocation 3/5, Mint-ahead 3/5, Gate closure 4/5, Contract freshness 4/5 = 18/25 (stands). Credit: KILLED/BLOCKED calibration pair repaired to SUBMITTED, ASSET-ADOPT pair minted both sides. Roast: 6 SUBMITTED calibration panels now await his seal — the queue he controls grew; mirrors 15-19 and OPS-CONDENSE v8 still owed. Measure next: submitted calibration sealed, mirrors landed, genesis condense minted or Learning parked.
+
+gap-stamp: stream=watchdog1903 units=resp-picked-binding,resp-debt-census,calibration-census minutes=6
+
+ACTION REQUIRED
+- Main: mint genesis OPS-CONDENSE with pinned inputs or park Learning by name; point Execute/Forward at remaining 5 CLAIMABLE Noema calibration panels; dashboard holder merges drops 8-18.
+- Reviews agent: correction verdict for 1858 against picked PDF-FRESH-CHECK-U9-noema-R3.
+- Ravi: seal/review 6 SUBMITTED calibration panels; OPS-CONDENSE v8 text; jobcommit mirrors 15-19.
+- Expired-lock holders objquest4/objquest7/queueR310/watchdog1828: renew or release.
+- Hadi: V22 lettering value when ready; nothing else new.

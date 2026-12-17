@@ -38,6 +38,11 @@ r8-4/r9-3 (step 6 communication bound): the resp carries exactly one each of
                                             existence is heard by the lead/sprint,
                                             never proven here (stated, not hidden)
 Paths resolve from the jobs root (plans/...) or the plans root (hq/...).
+watchdog1903: picked binding -- resp picked: must equal the TLDR picked:
+instance (or both none), and decision/review text claiming "picked none"
+refuses when the TLDR picked an instance (Reviews 1858 resp landed
+"decision: blocked - picked none" against a TLDR that picked
+PDF-FRESH-CHECK-U9-noema-R3; every other bind passed).
 """
 import glob, json, os, re, sys, tempfile
 
@@ -100,6 +105,26 @@ def check(tldr_path, resp_path, landed=False, ledger_dir=None, hq_path=None):
     stem = stem[:-3] if stem.endswith(".md") else stem
     lane_m = re.match(r"\[LANE RESPONSE\] (\S+) [0-9]{4}$", L[0]) if L else None
     lane = lane_m.group(1) if lane_m else ""
+
+    # --- picked binding (watchdog1903) ---
+    t_picked = _one(t.splitlines(), "picked")
+    r_picked = _one(L, "picked")
+    def _pick_id(v):
+        m = re.match(r"([A-Za-z0-9][A-Za-z0-9._-]*)", v or "")
+        return m.group(1) if m else ""
+    if len(t_picked) != 1:
+        errs.append(f"TLDR needs exactly one picked: line, got {t_picked}")
+    if len(r_picked) != 1:
+        errs.append(f"resp needs exactly one picked: line bound to the TLDR, got {r_picked}")
+    elif len(t_picked) == 1 and _pick_id(r_picked[0]) != _pick_id(t_picked[0]):
+        errs.append(f"resp picked {_pick_id(r_picked[0])!r} != TLDR picked "
+                    f"{_pick_id(t_picked[0])!r} (resp judged a different wake)")
+    if len(t_picked) == 1 and _pick_id(t_picked[0]) != "none":
+        for key in ("decision", "review"):
+            for v in _one(L, key):
+                if re.search(r"picked[ -]none", v):
+                    errs.append(f"resp {key}: claims picked none but TLDR picked "
+                                f"{_pick_id(t_picked[0])} (contradiction refuses): {v!r}")
 
     dec = _one(L, "decision")
     dec_head = dec[0].split()[0].strip("—-") if dec and dec[0].split() else ""
@@ -289,7 +314,7 @@ def selftest():
             {"job_id": "OTHER-1504", "files": ["hq/team_ravi/unrelated.md"]}]))
         open(os.path.join(ledger, "20261216-090100.json"), "w").write(
             json.dumps([{"job_id": "TLDR-0900", "files": ["hq/lane_tldr/Context/20261216-0900.md"]}]))
-        good = ("[LANE RESPONSE] Context 1505\nre: 20261216-1502\ndecision: accept\nflow: none\n"
+        good = ("[LANE RESPONSE] Context 1505\nre: 20261216-1502\npicked: X\ndecision: accept\nflow: none\n"
                 "a1: done queued TLDR-1502\na2: routed owner\n"
                 "team_post: plans/hq/team_ravi/context-20261216-1505__context__1505.md\n"
                 "hq_pointer: ctx-lane-20261216-1502-resp\n"
@@ -317,6 +342,12 @@ def selftest():
             ("PLANT team_post old post, stem only in body, decision rerun (r9-3)",
              good.replace("context-20261216-1505__context__1505.md",
                           "context-20261216-0905__context__0905.md"), False, 1),
+            ("PLANT resp picked Y != TLDR picked X (watchdog1903)",
+             good.replace("picked: X", "picked: Y"), False, 1),
+            ("PLANT decision claims picked none, TLDR picked X (watchdog1903)",
+             good.replace("decision: accept", "decision: blocked - picked none this wake"), False, 1),
+            ("PLANT resp picked line missing (watchdog1903)",
+             good.replace("picked: X\n", ""), False, 1),
             ("PLANT hq_pointer opposite-decision message naming resp path (r9-3)",
              good.replace("ctx-lane-20261216-1502-resp", "ctx-lane-20261216-1502-rerun"), False, 1),
         ]
