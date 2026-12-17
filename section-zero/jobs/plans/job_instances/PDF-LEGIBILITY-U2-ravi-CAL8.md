@@ -225,6 +225,12 @@ critique:
   verdict: clean
   note: 'audit p0 clean incl new C12: embedded version 16 = type_version 16, estimated 8, checks re-derived from v16 type (V43 min9 render 360-430 normalised), same anchor pins both sides; CAL7 skew invalidated'
   side: ravi
+- pass: 2
+  by: noema-queueR391
+  at: '2026-12-17T10:05:15+00:00'
+  verdict: clean
+  note: 'pass2 audit vs fresh tree 2d6f227d: embedded v16=type_version 16, source pins match tree (approved PDF, STAMPS, STANDARDS.draft 51d0bd76), anchor-record pin identical both copies (mint-written, C1 waiting-exempt), pair same inputs, targets side-named; shared may_create entries are JSON pointers in own checklist, not shared files (C13 false-positive named in queueR391 note)'
+  side: noema
 history:
 - 2026-12-17T09:50:16+00:00 PLANNED->PENDING minted
 ---
