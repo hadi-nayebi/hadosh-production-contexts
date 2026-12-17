@@ -709,3 +709,13 @@
 {"ev": "add", "id": "A-114", "job": "sz-tldr-5min", "kind": "WORKER", "resp": "truth", "what": "jobcommit mirror pass asks.jsonl content to batch_gate validate so rule22 verifies A-id existence at enqueue, not only CLI/landed", "evidence": "TLDR-2256a worker residual: mirror passes resp/TLDR/log/HQ only; invented A-id accepted on asks-in-tree at enqueue", "concept": "C110", "ts": "2026-12-17T04:03:42Z"}
 {"ev": "seen", "job": "sz-dashboard-30min", "ts": "2026-12-17T04:04:06Z"}
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "production", "ts": "2026-12-17T04:04:06Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T04:05:06Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T04:05:06Z"}
+{"ev": "add", "id": "A-115", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S1/S2 claim ASSET-ADOPT-U9T-noema-R9: claimable 1 unpicked, picker ledger refusal repeats; ravi R9 in review", "evidence": "compute 23:01 fresh git 7437286d claimable 0-1; n-2360 R9 noema CLAIMABLE; commits de1edb0/1cf14e8 picker ledger refusal", "concept": "C188", "ts": "2026-12-17T04:05:14Z"}
+{"ev": "add", "id": "A-116", "job": "sz-dashboard-30min", "kind": "LANE", "resp": "allocation", "what": "S2 reactivate blocked PANEL-IMAGE u5p7-P4/u5p6-P3 noema R2, 181m, 0 stars in 3h", "evidence": "compute 23:01 s2_current blocked 2 jobs 181m; instance held_on picker safety check", "concept": "C236", "ts": "2026-12-17T04:05:14Z"}
+{"ev": "add", "id": "A-117", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "truth", "what": "land mint_on_empty in git lane_wake.py with readback; fix only in Ravi tree deadlocks claimable-0", "evidence": "n-2360 grep count 0 at head 61d8a168; A-109 open", "concept": "C188", "ts": "2026-12-17T04:05:14Z"}
+{"ev": "add", "id": "A-118", "job": "sz-dashboard-30min", "kind": "WORKER", "resp": "communication", "what": "re-rank deviation headlines to 256 both files; bound headline still 249/419 stale together", "evidence": "n-2361 deviation_check binds files not glossary; r-1387 reports 256", "concept": "C262", "ts": "2026-12-17T04:05:14Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T04:05:26Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "production", "ts": "2026-12-17T04:05:31Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T04:05:39Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T04:05:39Z"}
