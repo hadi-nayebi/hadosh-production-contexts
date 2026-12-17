@@ -827,6 +827,28 @@ def audit(iid, fm, cache, tv):
         if str(fm.get("film_or_system") or "").strip().lower() not in ("film", "system"):
             f.append(("C30", f"film_or_system {fm.get('film_or_system')!r} is not film|system (credit axis)",
                       "stamp film_or_system from the type, both copies"))
+    # C31 group + status name the catalog shelf and whether the type
+    # is live (queueR419): TEMPLATE group is transcript|pdf|json|
+    # asset|ab|review|delivery|ops|system and status is
+    # draft-for-review|agreed|retired -- but audit never read either,
+    # so an open test round with both missing, an invented group, or
+    # status retired audited clean of any such check on pristine code,
+    # all three shapes planted [c31-group-status-blind]. A round on a
+    # retired type can earn a star for a shape the catalog withdrew,
+    # and an unnamed group shelves the round where graduation counting
+    # never looks. Sampled live PDF-FRESH-CHECK + PDF-SEGMENT carry
+    # group pdf, status draft-for-review; OPS-LANE-WAKEUP group ops.
+    # Production exempt like C14/C16-C30.
+    if fm.get("run_kind") == "test" and lc in OPEN:
+        if str(fm.get("group") or "").strip().lower() not in (
+                "transcript", "pdf", "json", "asset", "ab", "review",
+                "delivery", "ops", "system"):
+            f.append(("C31", f"group {fm.get('group')!r} is not a catalog group (transcript|pdf|json|asset|ab|review|delivery|ops|system)",
+                      "stamp group from the type, both copies"))
+        if str(fm.get("status") or "").strip().lower() not in (
+                "draft-for-review", "agreed"):
+            f.append(("C31", f"status {fm.get('status')!r} is not draft-for-review|agreed (a retired type earns no star)",
+                      "restamp status from the live type or retire the round, both copies"))
     # C10 objective present
     if fm.get("run_kind") == "test" and len(str(fm.get("objective") or "")) < 40:
         f.append(("C10", "objective missing/too thin to differ from other rounds", "write a distinct objective"))
@@ -1387,6 +1409,29 @@ def selftest():
         _c30({"owner": "lane", "film_or_system": "both"}))
     chk("C30 production missing owner/credit clean",
         not _c30({"run_kind": "production"}))
+    # C31 plants: group/status enums present, retired flagged (queueR419)
+    def _c31(mut):
+        return any(c == "C31" for c, *_ in audit("PDF-FRESH-CHECK-U6-noema-R10",
+                   dict(_c18base, size_bucket=10, kill_at_minutes=20,
+                        estimated_minutes=9, priority=17,
+                        deliverables=_dv, default_lane="reviewer",
+                        side_chats=["reviewer"],
+                        standards_groups=["transcript", "visual", "structure"],
+                        compartment="unit", info_flow="review",
+                        reviewer="non-maker", kind="atomic", children=[],
+                        owner="lane", film_or_system="film",
+                        **mut),
+                   {"PDF-FRESH-CHECK-U6-ravi-R10": _c18pair},
+                   {"PDF-FRESH-CHECK": 12}))
+    chk("C31 pdf/draft clean", not _c31({"group": "pdf", "status": "draft-for-review"}))
+    chk("C31 ops/agreed clean", not _c31({"group": "ops", "status": "agreed"}))
+    chk("C31 missing group + status flagged", _c31({}))
+    chk("C31 invented group flagged",
+        _c31({"group": "misc", "status": "agreed"}))
+    chk("C31 retired status flagged",
+        _c31({"group": "pdf", "status": "retired"}))
+    chk("C31 production missing group/status clean",
+        not _c31({"run_kind": "production"}))
     print(f"mint_critique selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 
