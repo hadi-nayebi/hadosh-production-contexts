@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U10-noema-R13
 type_version: 12
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'PDF-FRESH-CHECK v12 round 13, noema copy reminted A-430 (purged copy replaced): unit-10 assembled PDF plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf (sha256 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1,
   PatrickHand) independently score against transcript/visual/structure standards. Same input sha as the DONE ravi copy PDF-FRESH-CHECK-U10-ravi-R13. Test output not accepted into production (accept_output
@@ -142,7 +142,7 @@ accept_output: false
 minted_by: ravi
 skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
 step_stamps_missing: true
-skill_sha: 470a9ee306fb0dadcbadf058749452d42d5ca73e
+skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
 input_sha: ba10a386fdefed212fff9ed3fa0c78cbbb9e7c2b
 critique:
 - pass: 1
@@ -151,8 +151,15 @@ critique:
   verdict: clean
   note: 'A-430 remint, mint_critique audit clean (C51 skill pin pair whole): same input sha 03c271a4 as DONE ravi copy, PatrickHand embedded (pdffonts), depends_on empty as template, side noema, minted_by ravi, inbox_noema; pass 2 left to Noema'
   side: ravi
+- pass: 2
+  by: noema-pipeline-r1964
+  at: '2026-12-17T20:33:56.187709+00:00'
+  verdict: clean
+  note: 'pass2 noema approve other side answering r-1964 A-430: identical input_sha to DONE ravi copy, all text pins sha256-verified targeted GraphQL (transcript/standards/segments/panel_map/record), PDF pin same as DONE copy PatrickHand, deps none, targets side-disjoint, chain_makers filled, no MISSING; skill_sha form normalized blob-oid 470a9ee3 -> sha256 f8e7dc10 verified same skill file, now pair-equal to DONE copy for star counting; readiness flip PENDING->CLAIMABLE inputs ready'
+  side: noema
 history:
 - 2026-12-17T20:25:35+00:00 PLANNED->PENDING minted
+- 2026-12-17T20:33:56.187709+00:00 PENDING->CLAIMABLE inputs ready
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
