@@ -1,0 +1,9 @@
+session_id: learning-2017-f1ab7ad3
+RUN sync.py fresh head f1ab7ad37862306870ed6980a50ac289a690b824 fetch 49 fetch_gate exit 0, deferred 135
+DECIDE previous 2007 pair closed, no missing-response block; RESPOND v13 fresh
+RUN lane_wake.py --lane Learning --worker Learning-2017 --side noema --claim SZ_HEAD_SHA=f1ab7ad3 exit 3 (none claimable, review-instead reviewer work)
+DECIDE claim nothing: 0 condenser instances ever, local CLAIMABLE are builder
+RUN audit.py exit 0 (497 instances, condenser 0, dup-keys 0, Learning 17/17 pairing, 17 prior picked-none)
+DECIDE STANDARDS.draft.json fresh this wake, 1947 stale finding closed
+UNCLEAR exact lifecycle of 5 stale PDF-PANEL-IMAGE local copies (deferred beyond fetch_gate, none condenser)
+SKIP mint, team/HQ/voice/resp (agent layer), side:ravi and builder picks
