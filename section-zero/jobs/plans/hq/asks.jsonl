@@ -867,3 +867,6 @@
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T04:53:13Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T04:53:39Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "growth", "ts": "2026-12-17T04:53:39Z"}
+{"ev": "add", "id": "A-137", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Calibrate PDF-FRESH-CHECK done against n/a-standard dilution: U13 typed-caption kind-mismatch still scores 0.810 because ~40 inapplicable standards PASS", "evidence": "TestB 2352 fresh_status done 0.810 off 16/84; V5/V38/V21 FAIL yet V11-V20/V28-V37 n/a PASS inflate share", "concept": "C319", "ts": "2026-12-17T04:59:12Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-17T04:59:17Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "production", "ts": "2026-12-17T04:59:17Z"}

@@ -1,0 +1,23 @@
+session_id: prod-worker-20261216-2353-w1
+23:53:18 step 1 RUN read OPS-LANE-WAKEUP.md; ls Production
+23:53:18 step 1 EXIT 0 type v14; prev wake 2347 no resp yet
+23:54:00 step 2 RUN cat 2347 resp; git fetch repo muse/sz-jobs
+23:54:00 step 2 EXIT 0 resp accept IN_REVIEW; FETCH_HEAD c1e690ccf7c9 shallow.lock fatal A-122
+23:54:30 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+23:54:30 step 3 EXIT 0 open A-49,54,86,96,111,122,123,125,135; lens growth
+23:54:40 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2353 --side ravi --run-kind production --claim
+23:56:00 step 4 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U10S1-ravi-REG2 kill 05:14:39Z; WARN not on FETCH_HEAD; test regression on production lane A-135
+23:55:10 step 5 RUN read history 6 files, segments S1, transcript B087-B087.4, CONF pack; git ls-tree FETCH_HEAD
+23:55:10 step 5 EXIT 0 all 3 pinned blobs match at 01ccbee29361d561fe0d149b2c36787833a97858; PROD INVALIDATED
+DECIDE cite all claims at 01ccbee2, purpose first, standards whole incl V38-V43
+23:56:00 step 6 RUN write context_pack.md + submit note
+23:56:00 step 6 EXIT 0 19 cited claims
+23:56:20 step 7 RUN pdf_checks context + purpose grep; container_checks note
+23:56:30 step 7 EXIT 0 check1 PASS check2 note PASS
+23:56:40 step 8 RUN jobs.py seal PDF-SEG-CONTEXT-U10S1-ravi-REG2 --output context_pack
+23:56:55 step 8 EXIT 0 SUBMITTED own 2.3
+23:57:30 step 9 RUN write TLDR 20261216-2353.md with asks reprint
+23:57:30 step 9 EXIT 0 TLDR written
+23:57:40 step 10 RUN OPS-LANE-WAKEUP deliverable checks 1+2 on TLDR/instance
+23:58:00 step 10 EXIT 0 tldr-shape PASS instance-state PASS (checks 4/4 with step7)
+23:58:10 step 11 RUN jobcommit TLDR-P2353 instance+pack+submit+TLDR+log+asks

@@ -1,0 +1,83 @@
+[
+ {
+  "job_id": "TLDR-P2353",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/PDF-SEG-CONTEXT-U10S1-ravi-REG2-submit.md",
+   "hq/lane_wakeup/Production/20261216-2353.md",
+   "hq/lane_wakeup/Production/20261216-2353.session.log",
+   "job_instances/PDF-SEG-CONTEXT-U10S1-ravi-REG2.md",
+   "job_instances/PDF-SEG-CONTEXT-U10S1-ravi-REG2/context_pack.md"
+  ],
+  "deletes": [],
+  "lines_added": 83,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup PDF-SEG-CONTEXT-U10S1-ravi-REG2 submitted",
+  "enqueued_at": 1797483517.53526
+ },
+ {
+  "job_id": "PDFFOCUS-0458a",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEGMENT-U6-noema-REG2.md",
+   "job_instances/PDF-SEGMENT-U6-ravi-REG2.md",
+   "job_instances/PDF-SEGMENT-U7-noema-REG1.md",
+   "job_instances/PDF-SEGMENT-U7-ravi-REG1.md",
+   "job_types/_claims/locks/PDF-SEGMENT.fix.v16.lock"
+  ],
+  "deletes": [],
+  "lines_added": 773,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-SEGMENT v16 regression REG1 U7 + REG2 U6 both sides (Hadi 23:38-23:42)",
+  "enqueued_at": 1797483533.7481163
+ },
+ {
+  "job_id": "PDFFOCUS-0458b",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U10S1-noema-REG2.md",
+   "job_instances/PDF-SEG-CONTEXT-U10S1-ravi-REG2.md",
+   "job_instances/PDF-SEG-CONTEXT-U7S1-noema-REG1.md",
+   "job_instances/PDF-SEG-CONTEXT-U7S1-ravi-REG1.md",
+   "job_types/_claims/locks/PDF-SEG-CONTEXT.fix.v12.lock"
+  ],
+  "deletes": [],
+  "lines_added": 446,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-SEG-CONTEXT v12 regression REG1 U7S1 + REG2 U10S1 both sides (Hadi 23:38-23:42)",
+  "enqueued_at": 1797483545.431141
+ },
+ {
+  "job_id": "PDFFOCUS-0458c",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U7S1-noema-REG1.md",
+   "job_instances/PDF-SEG-DRAFT-U7S1-ravi-REG1.md",
+   "job_instances/PDF-SEG-DRAFT-U8S3-noema-REG2.md",
+   "job_instances/PDF-SEG-DRAFT-U8S3-ravi-REG2.md",
+   "job_types/_claims/locks/PDF-SEG-DRAFT.fix.v18.lock"
+  ],
+  "deletes": [],
+  "lines_added": 894,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint PDF-SEG-DRAFT v18 regression REG1 U7S1 + REG2 U8S3 both sides (Hadi 23:38-23:42)",
+  "enqueued_at": 1797483546.1404335
+ }
+]
