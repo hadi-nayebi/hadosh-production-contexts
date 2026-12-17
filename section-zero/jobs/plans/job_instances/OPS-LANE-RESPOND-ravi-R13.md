@@ -74,7 +74,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-ravi-R13
 type_version: 15
-lifecycle: IN_REVIEW
+lifecycle: DONE
 held_on: ''
 objective: 'Test round R13 OPS-LANE-RESPOND v15 (accept_output false): respond to the delivered TestB wakeup report (picked-none shape: lane_wake exit 4, nothing claimable, mint-on-empty refused by backlog
   freeze; two actions; never responded, no -resp beside it, worker session log present) (report plans/hq/lane_wakeup/TestB/20261217-0713.md, written by the TestB lane wakeup cron, no producing instance);
@@ -152,6 +152,7 @@ history:
 - 2026-12-17T22:40:20+00:00 CLAIMED->RUNNING
 - 2026-12-17T22:40:20+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-RESPOND-ravi-R13-resp.md
 - 2026-12-17T22:47:37+00:00 SUBMITTED->IN_REVIEW side-review yes by TestB-agent
+- 2026-12-17T23:17:33+00:00 IN_REVIEW->DONE cross-review yes noema-pipeline-exec-next13 sample5 0 wrong
 - '2026-12-17T23:12:48+00:00 IN_REVIEW->IN_REVIEW review reassigned noema-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T22:40:20+00:00, age 32m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 kill_at: '2026-12-17T22:55:40+00:00'
@@ -169,6 +170,12 @@ reassigned_from: noema-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T22:40:20+00:00, age 32m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T23:12:48+00:00'
+review:
+  by: noema-pipeline-exec-next13
+  verdict: 'yes'
+  evidence: 'cross-review noema sample5 0 wrong: resp 500aa60c 2086B + tldr b96d9cc5 source pin b96d9cc5 + team post in git; re/picked/tldr_commit copied exact (picked none lane_wake exit4, queued TLDR-B0713), decision accept flow none exit pass lesson none, a1/a3 done queued TLDR-B1734 a2 routed A-324 for all three TLDR actions, findings F1-F5 routed resp-debt/A-324/A-464/picker/A-166 matching TLDR findings, team post re 20261217-0713 accept bound; maker TestB-1734 side-review yes TestB-agent; verdict yes'
+  at: '2026-12-17T23:17:33+00:00'
+reviewed_at: '2026-12-17T23:17:33+00:00'
 ---
 
 # OPS-LANE-RESPOND — Side-chat agent reviews every job its wakeup job did, acts, and communicates
