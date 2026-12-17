@@ -2976,3 +2976,7 @@
 {"ev": "close", "id": "A-423", "evidence": "r-1963 landing-resolved, remote inbox_ravi past r-1963 verified head bf34c3e30", "ts": "2026-12-17T20:29:44Z"}
 {"ev": "close", "id": "A-429", "evidence": "r-1960 Hadi 14:52 batch-flaw ruling recorded DESIGN_LOG D74 + CLIENT_READ 14:52 section, Noema view asked in engfix note", "ts": "2026-12-17T20:29:44Z"}
 {"ev": "close", "id": "A-430", "evidence": "r-1964 counterparts reminted clean same input landed FETCH_HEAD: PDF-FRESH-CHECK-U8-noema-R17 + U10-noema-R13 PENDING awaiting Noema pass 2", "ts": "2026-12-17T20:29:44Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T20:33:27Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "growth", "ts": "2026-12-17T20:33:28Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T20:34:23Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "truth", "ts": "2026-12-17T20:34:24Z"}

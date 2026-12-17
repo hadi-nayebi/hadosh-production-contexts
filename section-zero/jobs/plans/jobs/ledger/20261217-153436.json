@@ -1,0 +1,43 @@
+[
+ {
+  "job_id": "TLDR-1531a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1966.lock",
+   "hq/inbox_ravi/r-1966.md"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1531 note r-1966 review+pass2 queues stale claim A-433 remint",
+  "enqueued_at": 1797539556.551045
+ },
+ {
+  "job_id": "ENG-seal-15330703",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R17.files/submit.md",
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R17.md",
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R17/checklist.json",
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R17/render-1.png",
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R17/render-2.png",
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R17/render-3.png",
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R17/render-4.png",
+   "job_instances/PDF-LEGIBILITY-U11-ravi-R17/render-5.png"
+  ],
+  "deletes": [],
+  "lines_added": 123,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-LEGIBILITY-U11-ravi-R17, checklist.j, render-1., render-2., render-3., render-4. +2 more",
+  "enqueued_at": 1797539588.542948
+ }
+]
