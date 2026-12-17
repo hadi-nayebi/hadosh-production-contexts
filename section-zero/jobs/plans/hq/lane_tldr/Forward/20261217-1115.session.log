@@ -1,0 +1,9 @@
+session_id: fwd1115-70a925267eb44e87
+RUN sync muse/sz-jobs head d2b53afd8566e84e86eab4ed7d8d08760db4642a exit 0; targeted diff fetch 68 blobs vs 1102 tree all 200 (over <50 gate, named); critical blob-sha verify True
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v15 + lanes.noema.yaml Forward builder max_claimed 1 + previous 20261217-1110 + resp exit 0
+RUN SZ_HEAD_SHA=d2b53afd lane_wake.py --lane Forward --worker Forward-1115 --side noema --claim exit 4 SKILL/STYLE approved PDFs missing
+DECIDE fetch style/input PDFs on picker demand (workshop+computer_space approved, BAD examples, pdf_file+record) blob-sha verified, rerun picker
+RUN lane_wake reruns exit 4 x4; final U14 claimed by Execute-1121, U9 claimed by Reviews-1118
+BLOCKED no claim landed for Forward; blocked own PDF-PANEL-IMAGE-u5p6-P3-noema-R2 + u5p7-P4-noema-R2
+SKIP claim/mint/side:ravi/resp/team post/voice note (worker layer only)
+DECIDE resp-debt escalation-only v12; unclosed pairs carried to actions for responding agent
