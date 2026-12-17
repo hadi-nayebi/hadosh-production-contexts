@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-2323a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1414.lock",
+   "hq/inbox_ravi/r-1414.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 26,
+  "lines_removed": 8,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 2323: r-1414 cross-review queue past D59 deadline, hourly rates",
+  "enqueued_at": 1797481415.9971502
+ },
+ {
+  "job_id": "SWEEP-2324",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261216-2320-resp.md",
+   "hq/team_ravi/context-20261216-2322__context__2322.md",
+   "hq/team_ravi/production-20261216-2321__production__2321.md"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 3 drifted text files"
+ }
+]
