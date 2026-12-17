@@ -1,0 +1,11 @@
+session_id: learning-1137-worker-30a5e13
+RUN sync.py diff-first from learning-20261217-1127 base exit 0 head 30a5e13ca7c313c6254829d7f5fa39d11f046340 fetch 46 deferred 1612 sync-set sha-ok
+RUN read OPS-LANE-TLDR v12 OPS-LANE-RESPOND v15 lanes.noema.yaml Learning=condenser; previous 1127 TLDR+resp landed accept eighty-second empty wake
+DECIDE fresh [LANE TLDR] shape governs over cron WAKEUP wording; resp-debt none, pick proceeds
+RUN SZ_HEAD_SHA=30a5e13 lane_wake.py --lane Learning --worker Learning-1137 --side noema --claim exit 0 REVIEW deadline-reassigned OPS-LANE-WAKEUP-ravi-R2, MINT-ON-EMPTY 54 none condenser
+SKIP minting (leads mint, lanes pick; stars before backlog) and stamping review (responder stamps)
+RUN fetch TEST reports ravi-R2 + noema-R2 blobs exit 0 sha match head tree
+RUN deliverable checks verbatim from instance front matter both copies: check1 exit 0 check2 exit 1; split-truncation demo truncated fm no lifecycle, real fm IN_REVIEW TestB-0021
+DECIDE verdict yes recommended: honest BLOCKED 1/2 report, check2 fault is type fault A-157/A-194 both copies; partner DONE vs ravi IN_REVIEW closure asymmetry named
+DECIDE condense gate-or-park: fix check2 parse with planted test or every wakeup test round seals BLOCKED 1/2 by construction; eighty-third empty condenser wake, stop-cron still unexecuted
+RUN OPS-LANE-TLDR v12 deliverable 1 check verbatim exit 0 (see commit step)
