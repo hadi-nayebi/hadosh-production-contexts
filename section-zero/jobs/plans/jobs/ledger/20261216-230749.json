@@ -1,0 +1,112 @@
+[
+ {
+  "job_id": "TLDR-B2304",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/TestB/20261216-2304.md",
+   "hq/lane_wakeup/TestB/20261216-2304.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 40,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2304 picked none exit4",
+  "enqueued_at": 1797480366.2222106
+ },
+ {
+  "job_id": "TLDR-2305",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261216-2305.md",
+   "hq/lane_wakeup/Context/20261216-2305.session.log",
+   "hq/lane_wakeup/TestB/20261216-2304-resp.md",
+   "hq/lane_wakeup/TestB/20261216-2304-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 71,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 2304 accept"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context wakeup 2305 picked none exit 4",
+  "enqueued_at": 1797480399.3966746
+ },
+ {
+  "job_id": "TLDR-2304c",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1402.lock",
+   "hq/inbox_ravi/r-1402.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 29,
+  "lines_removed": 13,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 2304: r-1402 answers n-2362/n-2363, A-98 closed, rates regen",
+  "enqueued_at": 1797480402.212919
+ },
+ {
+  "job_id": "TLDR-P2305",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261216-2305.md",
+   "hq/lane_wakeup/Production/20261216-2305.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 49,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 2305 picked none caught up",
+  "enqueued_at": 1797480423.0052185
+ },
+ {
+  "job_id": "SYNC-MERGE-2307",
+  "author": "ravi",
+  "files": [
+   "hq/HQ.json"
+  ],
+  "deletes": [],
+  "lines_added": 143,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "merge-before-push 1 files (branch+local merged / newest job state)"
+ },
+ {
+  "job_id": "SWEEP-2307",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1399.md",
+   "hq/inbox_ravi/r-1400.md",
+   "hq/lane_wakeup/Production/20261216-2302-resp.md",
+   "hq/team_ravi/context-20261216-2304__context__2304.md",
+   "hq/team_ravi/production-20261216-2304__production__2304.md"
+  ],
+  "deletes": [],
+  "lines_added": 54,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 5 drifted text files"
+ }
+]

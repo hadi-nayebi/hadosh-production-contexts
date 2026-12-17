@@ -1,0 +1,12 @@
+session_id: worker-TestB-2304-6ad0181a
+23:04:59 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+23:05:01 step 1 EXIT 0 fresh git fetched
+23:05:06 step 2 RUN python3 plans/hq/asks.py seen --job sz-testb-lane-tldr; python3 plans/hq/asks.py open --job sz-testb-lane-tldr; python3 plans/hq/asks.py lens --job sz-testb-lane-tldr --next
+23:05:12 step 2 EXIT 0 seen ok; 12 open asks all REPEATED oldest A-36/A-37 age 51 runs/235m; lens production
+23:05:12 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2304 --side ravi --claim
+23:05:32 step 3 EXIT 4 see scratch output summary in TLDR findings
+23:05:36 step 4 RUN grep lifecycle on 5 ravi SKIPPED instances
+23:05:36 step 4 EXIT 0 lifecycles read
+23:05:42 DECIDE lane_wake exit 4 picked none, TLDR MINIMAL and stop per Part A step 1
+23:06:05 step 5 RUN python3 plans/context/jobcommit.py TLDR-B2304 "TestB 2304 picked none exit4" --files plans/hq/lane_wakeup/TestB/20261216-2304.md plans/hq/lane_wakeup/TestB/20261216-2304.session.log --author ravi
+23:06:06 step 5 EXIT 0 queued TLDR-B2304

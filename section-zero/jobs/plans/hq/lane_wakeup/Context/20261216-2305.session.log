@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261216-2305-230531-131742
+23:05:12 step 1 RUN ls plans/hq/lane_wakeup/Context/ | tail; cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+23:05:12 step 1 EXIT 0 OPS-LANE-WAKEUP v13 read; prev 2302 pair present
+23:05:26 step 2 RUN cat plans/hq/lane_wakeup/Context/20261216-2302.md; head session log; date
+23:05:26 step 2 EXIT 0 prev 2302 picked none exit 4 resp-debt debt=5 oldest 20261216-0944
+23:05:35 step 3 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo); git rev-parse --short FETCH_HEAD
+23:05:36 step 3 EXIT 0 fresh git fetched, head above
+23:05:39 step 4 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open --job sz-ctx-lane-tldr; lens --job sz-ctx-lane-tldr --next
+23:05:39 step 4 EXIT 0 asks seen/open/lens above
+23:05:42 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2305 --side ravi --claim
+23:05:59 step 5 EXIT 0 lane_wake output above
+23:06:10 DECIDE lane_wake_exit=4 picked none; step5 EXIT line code is echo exit, lane_wake code 4 recorded here
+23:06:23 step 6 RUN write plans/hq/lane_wakeup/Context/20261216-2305.md; cat plans/AGENTS.md
+23:06:23 step 6 EXIT 0 TLDR written, house rules read
+23:06:27 step 7 RUN python3 plans/core/jobs/tldr_flaw_check.py plans/hq/lane_wakeup/Context/20261216-2305.md
+23:06:27 step 7 EXIT 0 check output above
+23:06:33 step 7b RUN python3 inline picked-none coherence check on 20261216-2305.md (tldr_flaw_check refused: wrong format family, not OPS-LANE-WAKEUP deliverable)
+23:06:33 step 7b EXIT 0 coherence check above
+23:06:40 step 8 RUN python3 plans/context/jobcommit.py TLDR-2305 "Context wakeup 2305 picked none exit 4" --files plans/hq/lane_wakeup/Context/20261216-2305.md plans/hq/lane_wakeup/Context/20261216-2305.session.log --author ravi
+23:06:41 step 8 EXIT 0 jobcommit output above
