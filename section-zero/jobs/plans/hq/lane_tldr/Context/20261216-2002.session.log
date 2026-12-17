@@ -1,0 +1,20 @@
+session_id: ba4188ee-7320-4968-9ca6-b4d58d63ebcf
+20:05:08 step 1 RUN read OPS-LANE-TLDR v11; cat previous 1959 TLDR (resp not yet present, one wake)
+20:05:11 step 1 EXIT 0 type v11 read, prev 1959 unpaired one wake, git fetch done
+20:05:11 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; open; lens --next
+20:05:20 step 2 EXIT 0 open A-47 A-53 A-56 A-58 repeated; lens truth
+20:05:20 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2002 --side ravi --claim
+20:06:01 step 3 EXIT 0 lane_wake exit 0 cross-review fallback PDF-PANEL-IMAGE-u4p2-P4-noema-R1, 10 SKIPPED
+20:06:01 step 4 RUN inspect P4-noema-R1 instance/type/partner local+git
+20:06:35 step 4 EXIT 0 instance SUBMITTED, local provenance+submit only, PNGs in fresh git section-zero/jobs/...
+20:06:35 step 5 RUN extract P4 PNGs+mask from FETCH_HEAD to scratch; sha256 vs provenance
+20:06:57 step 5 EXIT 0 extracted, plate/image/ref sha256 match provenance
+20:06:57 step 6 RUN view ref/plate/final; deliverable checks 0-4 scratch-substituted
+20:07:32 step 6 EXIT 0 checks 0-4 exit 0 comp 0.689 seam 0.361 inset 0.438 halo 0.027; viewed ref/plate/final composition kept text legible
+20:07:32 DECIDE recommend verdict yes to responder (worker does not stamp per lane_wake): checks pass, provenance shas match, no forbidden traits seen
+20:07:32 step 7 RUN write TLDR 20261216-2002.md
+20:07:40 step 7 EXIT 0 TLDR written
+20:07:40 step 8 RUN python3 plans/context/jobcommit.py TLDR-2002 cross-review P4-noema recommend yes + TLDR --files TLDR session-log asks.jsonl --author ravi
+20:07:57 step 8 EXIT 0 jobcommit queued TLDR-2002 depth 2
+20:07:57 step 9 RUN verify TLDR bound lines + session counts
+20:07:57 step 9 EXIT 0 verified queued TLDR-2002, not yet landed

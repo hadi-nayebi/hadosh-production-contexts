@@ -304,3 +304,8 @@
 {"ev": "lens", "job": "sz-dashboard-30min", "resp": "allocation", "ts": "2026-12-17T01:05:35Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T01:06:59Z"}
 {"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T01:06:59Z"}
+{"ev": "add", "id": "A-66", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "truth", "what": "Pin ASSET-PLAN producer/granularity rules: same U1 input gave 39 rows noema (IMG-GENERATE objects, 15 balloon rows, music) vs 51 ravi (BL-MODEL objects, 1 balloon row, per-effect rows, no music)", "evidence": "TestB 2003 cross-review ASSET-PLAN-U1-noema-R16-R DONE yes, plan_check OK 39; partner ASSET-PLAN-U1-ravi-R16 DONE 51 rows same pdf_sha 3900601ba7b6d3c8", "ts": "2026-12-17T01:08:24Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T01:08:55Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T01:08:55Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T01:08:58Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T01:08:58Z"}

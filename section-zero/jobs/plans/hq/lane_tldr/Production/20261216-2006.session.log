@@ -1,0 +1,15 @@
+session_id: prod-2006-ef28ff6f
+20:06:56 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log -1 --format=%H FETCH_HEAD
+20:06:59 step 1 EXIT 0 7b782fe4fecff28b3d41ad709ec5a223c58a47fc 
+20:06:59 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+20:06:59 step 2 EXIT 0 seen 
+20:06:59 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+20:06:59 step 3 EXIT 0 🔴 REPEATED A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Production 1913 ASSET-ADOPT-U7T-ravi-R6 BLOCKED:
+20:06:59 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+20:06:59 step 4 EXIT 0 communication 
+20:07:06 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2006 --side ravi --run-kind production --claim
+20:07:21 step 5 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED ASSET-ADOPT-U7T-noema-R8: side noema != ravi SKIPPED PDF-PANEL-IMAGE-u5p6-P3-noema-R2: side noema != ravi NONE claimable. Every candidate was skipped (see SKIPPED). Review instea
+20:07:29 step 6 RUN grep PIPELINE production/coverage lines
+20:07:29 step 6 EXIT 0 pipeline grep done
+20:07:51 DECIDE picked none exit4, PIPELINE 01:05Z caught up 267 DONE 0 open, no MINT ask per Hadi 19:00
+20:07:51 step 7 RUN python3 plans/context/jobcommit.py TLDR-P2006 picked-none-caught-up --files TLDR+log --author ravi
