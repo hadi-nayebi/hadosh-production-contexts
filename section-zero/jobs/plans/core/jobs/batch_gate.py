@@ -453,7 +453,8 @@ def note_action_errs(paths, existing, contents):
 # an ISO date/datetime (refused once past) or "expiry: when <path> lands"
 # with <path> already in manifest/tree (refused: the event already
 # happened, restore the refusal instead of re-landing the degradation).
-# batch_gate.py itself is exempt: it carries these plants as strings.
+# batch_gate.py and jobcommit.py are exempt: both carry these plants
+# as strings (objquest24 carrier parity; mirror_check binds the pair).
 EXPIRY_RX = re.compile(r"(?mi)^\s*#?\s*expiry:\s*(.+)$")
 TEMP_RX = re.compile(r"(?i)temporary degradation|TEMPORARY:")
 def expiry_errs(paths, existing, contents, now=None):
@@ -463,7 +464,7 @@ def expiry_errs(paths, existing, contents, now=None):
         now = dt.datetime.fromtimestamp(now, dt.timezone.utc)
     pool = {p for p in paths if isinstance(p, str)} | set(existing or ())
     for p in pool:
-        if not p.endswith(".py") or p.endswith("batch_gate.py"):
+        if not p.endswith(".py") or p.endswith("batch_gate.py") or p.endswith("jobcommit.py"):
             continue
         if p not in {q for q in paths if isinstance(q, str)}:
             continue
@@ -915,6 +916,8 @@ def selftest():
     assert validate([deg, degl], {deg, degl, "section-zero/jobs/plans/context/unit-06.pdf"}, {deg: "# temporary degradation\n# expiry: when plans/context/unit-06.pdf lands\n", degl: dl}, now=t0); ok += 1  # event landed refused
     assert validate([deg, degl], {deg, degl}, {deg: "# temporary degradation\n# expiry: when plans/context/unit-99.pdf lands\n", degl: dl}, now=t0) == []; ok += 1  # event pending ok
     assert validate([deg, degl], {deg, degl}, {deg: "# temporary degradation\n# expiry: someday\n", degl: dl}, now=t0); ok += 1  # unparseable refused
+    assert validate(["section-zero/jobs/plans/context/jobcommit.py"], set(), {"section-zero/jobs/plans/context/jobcommit.py": "# temporary degradation\n"}, now=t0) == []; ok += 1  # jobcommit plant carrier exempt (objquest24)
+    assert validate(["section-zero/jobs/plans/core/jobs/batch_gate.py","section-zero/jobs/plans/hq/_workclaims/batch-gate.lock"], set(), {"section-zero/jobs/plans/core/jobs/batch_gate.py": "# temporary degradation\n", "section-zero/jobs/plans/hq/_workclaims/batch-gate.lock": dl.replace("lane-wake","batch-gate")}, now=t0) == []; ok += 1  # batch_gate carrier exempt
         # queueR312 rule 19 append-only registry plants (n-2281 clobber)
     reg = "section-zero/jobs/plans/context/assets/registry-test-noema.json"
     E = lambda i, b: {"id": i, "status": "registered", "measured": {"bytes": b}}
@@ -927,7 +930,7 @@ def selftest():
     assert validate([reg], {reg}, {reg: "{bad"}, {reg: old_reg}); ok += 1                       # unparseable refused
     assert validate([reg], {reg}, {reg: old_reg}); ok += 1                                      # overwrite unproven refused
     assert validate([reg], set(), {reg: R([E("ADOPT-U1", 1)])}) == []; ok += 1                   # first registry ok
-    print(f"batch_gate selftest {ok}/131 PASS"); return 0
+    print(f"batch_gate selftest {ok}/133 PASS"); return 0
 
 def main(argv):
     if "--selftest" in argv: return selftest()
