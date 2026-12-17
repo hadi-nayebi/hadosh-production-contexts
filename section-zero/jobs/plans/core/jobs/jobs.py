@@ -689,6 +689,43 @@ def mint(tid, fill):
         _bad = [b for b in _bids if not re.search(r"(?<![A-Za-z0-9.])" + re.escape(b) + r"(?![A-Za-z0-9.])", _ttext)]
         if _bad:
             raise SystemExit(f"mint {tid}: beat_ids {_bad} do not appear as whole tokens in {_tpath} — off-by-one mint refuses here, not at seal (n-2212, ASSET-PLAN R8)")
+    # A-138 (ASSEMBLE U6 REG1, r-1478/n-2384): segments_file from one
+    # PDF-SEGMENT plan paired with pages_files built on another plan
+    # (S3=P6,P7 vs pages S3=[P6], P7 in S4) sealed CLAIMABLE and only
+    # refused at panel-map. When a fill names both, every pages doc's
+    # panel_ids must equal its segment's panel ids in segments_file,
+    # in order, at mint. Unresolvable files refuse: mint on a synced
+    # tree, never seal an unverifiable chain.
+    for src in (fill, fill.get("resolve") or {}):
+        _segf, _pages = src.get("segments_file"), src.get("pages_files")
+        if _segf is None or _pages is None: continue
+        if isinstance(_pages, str):
+            try: _pages = json.loads(_pages)
+            except Exception: _pages = [x.strip() for x in _pages.split(",") if x.strip()]
+        _plans138 = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        def _res138(x):
+            cands = [str(x), os.path.join(_plans138, re.sub(r"^plans/", "", str(x))),
+                     os.path.join(os.path.dirname(_plans138), str(x))]
+            return next((c for c in cands if os.path.isfile(c)), None)
+        _sf = _res138(_segf)
+        if not _sf:
+            raise SystemExit(f"mint {tid}: segments_file {_segf} not found — pages chain unverifiable, mint on a synced tree (A-138)")
+        try: _segdoc = json.load(open(_sf))
+        except Exception as _e:
+            raise SystemExit(f"mint {tid}: segments_file {_segf} is not JSON ({_e}) (A-138)")
+        _want = {}
+        for _sg in (_segdoc.get("segments") or []):
+            _want[_sg.get("id")] = _sg.get("panel_ids") or [q.get("id") for q in (_sg.get("panels") or [])]
+        for _pf in _pages:
+            _pp = _res138(_pf)
+            if not _pp:
+                raise SystemExit(f"mint {tid}: pages_file {_pf} not found — pages chain unverifiable, mint on a synced tree (A-138)")
+            try: _pdoc = json.load(open(_pp))
+            except Exception as _e:
+                raise SystemExit(f"mint {tid}: pages_file {_pf} is not JSON ({_e}) (A-138)")
+            _sid, _got = _pdoc.get("segment"), _pdoc.get("panel_ids")
+            if _sid not in _want or _got != _want[_sid]:
+                raise SystemExit(f"mint {tid}: pages_file {_pf} segment {_sid} panel_ids {_got} != segments_file {_segf} segment {_sid} panels {_want.get(_sid)} — pages chained to a different segment plan refuse at mint, not at panel-map (A-138, r-1478)")
     # A-52 (ASSET-ADOPT U7T R6 BLOCKED both sides, Context idle 6 wakes):
     # the type's step-2 evidence check (evidence cites asset_path verbatim,
     # evidence_sha recomputed, asset present, no duplicate registry entry)
@@ -1773,6 +1810,12 @@ def selftest():
     _assetp = os.path.join(d, "src", "asset.pdf"); open(_assetp, "wb").write(b"%PDF-plant")
     _evbad = os.path.join(d, "src", "REF-bad.md"); open(_evbad, "w").write("names asset.pdf only\n")
     _evgood = os.path.join(d, "src", "REF-good.md"); open(_evgood, "w").write(f"cites {_assetp} in full\n")
+    _seg138 = os.path.join(d, "segments138.json"); _pg138 = os.path.join(d, "pages138.json"); _pg138b = os.path.join(d, "pages138b.json")
+    json.dump({"segments": [{"id": "S3", "panels": [{"id": "P6"}, {"id": "P7"}]}, {"id": "S4", "panels": [{"id": "P8"}]}]}, open(_seg138, "w"))
+    json.dump({"segment": "S3", "panel_ids": ["P6"]}, open(_pg138, "w"))
+    json.dump({"segment": "S3", "panel_ids": ["P6", "P7"]}, open(_pg138b, "w"))
+    ok += expect_fail(mint, "T-FILL", {"instance_id": "SEGBAD138", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "segments_file": _seg138, "pages_files": [_pg138]})  # A-138 pages chained to other plan refused at mint (U6 REG1 shape)
+    assert mint("T-FILL", {"instance_id": "SEGOK138", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "segments_file": _seg138, "pages_files": [_pg138b]}) == "SEGOK138"; ok += 1  # A-138 matching chain mints
     _evbase = {"objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"],
                "asset_path": _assetp, "plan_row": "ADOPT-PLANT",
                "resolve": {"asset_path": _assetp, "evidence_path": _evgood,
