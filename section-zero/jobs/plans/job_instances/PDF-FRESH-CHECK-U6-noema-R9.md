@@ -81,7 +81,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U6-noema-R9
 type_version: 12
-lifecycle: PENDING
+lifecycle: INVALIDATED
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 9 (MINTCRIT pass2 remint at v12; R8 pinned v11), real owed work: unit-06 assembled PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf (sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2)
   is the next unit for approval in story order and needs a fresh check on this exact sha to form the STAMP80 packet (fresh + legibility on one sha). Same input both sides (R1 U8, R2 U10, R3 U9, R4 U12,
@@ -167,11 +167,14 @@ critique:
   by: MINTCRIT
   at: '2026-12-17T07:12:39+00:00'
   verdict: clean
-  note: 'MINTCRIT pass 1 (C1-C11: inputs exist+pass incl V44 font/feedback file/one producer chain, same input both sides, distinct objective, exact held_on, priority, PDF focus, current type version): no findings'
+  note: 'MINTCRIT pass 1 (C1-C11: inputs exist+pass incl V44 font/feedback file/one producer chain, same input both sides, distinct objective, exact held_on, priority, PDF focus, current type version):
+    no findings'
   side: ravi
 minted_by: noema
 history:
 - 2026-12-17T07:12:02+00:00 PLANNED->PENDING minted
+- '2026-12-17T07:20:21+00:00 PENDING->INVALIDATED MINTCRIT pass2 (lane critiques Production/Context 07:06-07:10 found it): deliverables/review_method were copied from a template minted at an older type
+  version (clone_mint fixed to re-derive them); reminted with current-version checks'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

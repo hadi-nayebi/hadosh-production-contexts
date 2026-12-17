@@ -1245,3 +1245,9 @@
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T07:18:32Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T07:18:32Z"}
 {"ev": "add", "id": "A-224", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "Retry mint_queue gate once when landed FETCH_HEAD is transiently unreadable (concurrent fetch race) instead of refusing all 19 mintable entries and leaving lane with repeat fallback review", "evidence": "TestB 0216 lane_wake mint-on-empty 68 entries: 19 gate REFUSED FETCH_HEAD unreadable, 35 production hold, 14 lead-only; FETCH_HEAD readable 4987afd7 minutes later; picked sixth fallback review PDF-SEG-DRAFT-U13S5-ravi-REG4", "concept": "C188", "ts": "2026-12-17T07:18:51Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T07:20:34Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "production", "ts": "2026-12-17T07:20:35Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T07:20:44Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "production", "ts": "2026-12-17T07:20:45Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T07:21:57Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "communication", "ts": "2026-12-17T07:21:58Z"}
