@@ -1,0 +1,14 @@
+session_id: prod-worker-20261217-1809-7f3a
+18:09:14 step 1 RUN date; ls lane_wakeup/Production; git fetch origin muse/sz-jobs (repo)
+18:09:35 step 1 EXIT 0 fetch ok head f249165b; previous 1805 wakeup+resp paired, no resp-debt
+18:10:00 step 2 RUN python3 plans/hq/asks.py seen/open/lens --job sz-prod-lane-tldr
+18:10:00 step 2 EXIT 0 seen ok; 32 open (31 REPEATED + A-500); lens communication
+18:10:24 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1809 --side ravi --run-kind production --claim
+18:10:32 step 3 EXIT 5 nothing production-pickable; CRITIQUE pass 2 PDF-PANEL-IMAGE-U4S1P4-noema-CAL2, 8 critique rounds owed
+18:10:40 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-PANEL-IMAGE-U4S1P4-noema-CAL2; read both CAL2 copies, verify pins
+18:11:30 step 4 EXIT 0 audit PENDING p1 C3 pair inputs differ; noema v11 7/7 pins match, ravi HELD dep PENDING
+18:11:40 step 5 DECIDE flagged: C3 same-input fails and ravi pair cannot run; calibration paired-evidence design conflicts with audit, owner resolves
+18:12:28 step 6 RUN python3 plans/core/jobs/jobs.py critique PDF-PANEL-IMAGE-U4S1P4-noema-CAL2 --pass 2 --by Production --side ravi --verdict flagged
+18:12:28 step 6 EXIT 0 ENG-critique-18122721 queued
+18:12:50 step 7 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --concept C314 (CAL2 pair-input design)
+18:12:50 step 7 EXIT 0 A-505

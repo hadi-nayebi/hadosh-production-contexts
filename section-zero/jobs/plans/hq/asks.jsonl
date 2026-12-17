@@ -3406,3 +3406,8 @@
 {"ev": "add", "id": "A-504", "job": "sz-dashboard-30min", "kind": "MINT", "resp": "allocation", "what": "S1 RED owed next copies LANE-RESPOND ravi, RAISE10 ravi, APPLY both sides, claimable r3 n46: remint owed pairs from scratch under new condition, FINAL100/STAMP80 cap-bound no mint owed", "evidence": "compute 18:01 S1 detail fresh git 879db2868, reservoir 51 constraint consumption/review", "concept": "C147", "ts": "2026-12-17T23:11:51Z"}
 {"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T23:12:18Z"}
 {"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "truth", "ts": "2026-12-17T23:12:19Z"}
+{"ev": "add", "id": "A-505", "job": "sz-prod-lane-tldr", "kind": "MINT", "resp": "production", "what": "resolve CAL2 pair-input design: mint_critique C3 flags PDF-PANEL-IMAGE U4S1 CAL2 pairs for different per-side draft inputs while objective says calibration paired evidence same chain kind; either audit gains a calibration exception with both drafts DONE+pinned, or remint same-input; ravi P4 CAL2 held on PENDING ravi draft CAL2", "evidence": "Production 1809 lane_wake exit5 critique pass2 flagged ENG-critique-18122721; audit PENDING p1 C3 input_sha 1f52aa7d vs fb704e5a; noema 7/7 pins match v11, ravi HELD dep PENDING", "concept": "C314", "ts": "2026-12-17T23:12:44Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T23:14:10Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "allocation", "ts": "2026-12-17T23:14:11Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T23:14:22Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T23:14:22Z"}

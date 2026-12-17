@@ -1,0 +1,38 @@
+[
+ {
+  "job_id": "TLDR-P1809",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-1809.md",
+   "hq/lane_wakeup/Production/20261217-1809.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 38,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 1809 critique CAL2 flagged, production caught up",
+  "enqueued_at": 1797549195.6596859
+ },
+ {
+  "job_id": "TLDR-1802b",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-1802-resp.md",
+   "hq/lane_wakeup/Context/20261217-1802-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 25,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context 1802 resp + WAKEUP R8 already DONE",
+  "enqueued_at": 1797549221.3815148
+ }
+]
