@@ -85,7 +85,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-WAKEUP-noema-R3
 type_version: 15
-lifecycle: SUBMITTED
+lifecycle: REJECTED
 held_on: ''
 objective: 'Test round R3 OPS-LANE-WAKEUP v15 (accept_output false; W3 reservoir remint at v15 — v14 R1/R2 ran before the v15 bump, so both sides need v15 rounds): next real wake of Execute runs as this
   test instance; report judged against git. Ready when the Execute wakeup cron fires.'
@@ -158,6 +158,8 @@ history:
 - 2026-12-17T10:00:12+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R3.md
 - '2026-12-17T13:09:18+00:00 SUBMITTED->SUBMITTED review reassigned ravi-cross-review -> fallback-lane: review deadline 30m exceeded: submitted 2026-12-17T10:00:12+00:00, age 189m, no cross-review stamp
   (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
+- 2026-12-17T14:17:17+00:00 SUBMITTED->IN_REVIEW by Execute-agent
+- 2026-12-17T14:17:17+00:00 IN_REVIEW->REJECTED 1/2 checks, F1 lane mismatch confirmed ninth wake, source pins 4/4 verified, BLOCKED stamp vs SUBMITTED seal
 kill_at: '2026-12-17T10:18:19+00:00'
 claimed_head: 2355deb60eb803a352c170eb7f318f1e1aaefcc7
 seal_output: plans/hq/lane_wakeup/Execute/TEST-OPS-LANE-WAKEUP-noema-R3.md
@@ -165,6 +167,14 @@ reassigned_from: ravi-cross-review
 reassigned_to: fallback-lane
 reassign_reason: 'review deadline 30m exceeded: submitted 2026-12-17T10:00:12+00:00, age 189m, no cross-review stamp (Hadi 22:08; deadline source review p90 28m, bottleneck audit)'
 reassigned_at: '2026-12-17T13:09:18+00:00'
+reviewed_at: '2026-12-17T14:17:17+00:00'
+reviewed_by_fallback: execute after ?m deadline
+review_wait_minutes: 257.1
+review:
+  by: Execute-agent
+  verdict: 'no'
+  evidence: 1/2 checks, F1 lane mismatch confirmed ninth wake, source pins 4/4 verified, BLOCKED stamp vs SUBMITTED seal
+  at: '2026-12-17T14:17:17+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions
