@@ -21,7 +21,11 @@
       a trivial rebuild with identical pages refuses, Noema PDF-RAISE10 r2); the build entry E is in the
       structure pdf_build_entries allowlist (missing allowlist = STOP, entry outside it refuses — the
       producer seal's word alone no longer authorises a build command); work score
-      (sum weight*done over non-reserved items) new - old >= structure pdf_raise_min (missing = STOP).
+      (sum weight*done over non-reserved items) new - old >= structure pdf_raise_min (missing = STOP),
+      except the final raise to the unstamped cap 79, whose required rise is the headroom
+      79 - old when that is smaller than pdf_raise_min (A-307: old in (79-pdf_raise_min, 79)
+      was a dead zone -- no raise could reach pdf_raise_min without jumping the cap, and
+      PDF-STAMP80 behind it could never be reached either).
   readers <file> [<file> ...]
       PDF-RAISE10 v8 (AB_MODEL F6): a raise writes the NEXT version beside the old ones, so a reader must take
       the current PDF/consolidation by the path@sha its instance source pins (minted from UNIT_PDF_STATUS / the
@@ -34,6 +38,14 @@ import sys, os, re, json, glob, argparse, hashlib, subprocess, tempfile, shutil,
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RESERVED = {"fresh_check", "approval"}
+UNSTAMPED_CAP = 79
+
+def required_rise(rise_min, work_o):
+    """A-307: the last raise lands ON the unstamped cap; its size is set by the
+    cap, not the maker, so pdf_raise_min (which refuses trivial raises) cannot
+    also refuse it. Required rise = min(pdf_raise_min, headroom to cap)."""
+    if rise_min is None: return None
+    return min(rise_min, max(0.0, UNSTAMPED_CAP - work_o))
 LIST_LINE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(.*)$")
 CITE = re.compile(r"\[(STD|HADI|NB):([^\]]*)\]")
 
@@ -388,10 +400,10 @@ def note(path, instance, stdp, source_cons=None, new_cons=None):
         rise = float(vals.get("score_rise", ""))
         if not math.isfinite(rise):
             errs.append(f"note score_rise {vals.get('score_rise')!r} is not finite")
-        elif rise_min is not None and rise < rise_min:
-            errs.append(f"note score_rise {rise} < pdf_raise_min {rise_min}")
         # r4: score_rise 9999 sealed; bind it to the rise computed from the consolidations.
         if not source_cons or not new_cons:
+            if rise_min is not None and rise < rise_min:
+                errs.append(f"note score_rise {rise} < pdf_raise_min {rise_min}")
             errs.append("note score_rise unbound: --source-consolidation/--new-consolidation required to compute the real rise")
         elif math.isfinite(rise):
             def _work(doc):
@@ -399,7 +411,13 @@ def note(path, instance, stdp, source_cons=None, new_cons=None):
                            if isinstance(i, dict) and i.get("id") not in RESERVED
                            and not isinstance(i.get("weight"), bool) and not isinstance(i.get("done"), bool))
             try:
-                computed = _work(load_json(new_cons)) - _work(load_json(source_cons))
+                work_o = _work(load_json(source_cons))
+                computed = _work(load_json(new_cons)) - work_o
+                req = required_rise(rise_min, work_o)
+                if req is not None and rise < req - 1e-9:
+                    errs.append(f"note score_rise {rise} < required rise {req:.2f} "
+                                f"(pdf_raise_min {rise_min}, headroom to unstamped cap "
+                                f"{UNSTAMPED_CAP} from work {work_o:.2f} is {UNSTAMPED_CAP - work_o:.2f})")
                 if abs(rise - computed) > 0.5:
                     errs.append(f"note score_rise {rise} != computed rise {computed:.2f} from consolidations")
             except Exception as e:
@@ -606,10 +624,13 @@ def score(unit_dir, src_pdf, src_sha, src_cons, raise_file, stdp, build_entry=No
             if oi_px and ni_px is not None and (ni_px < 0.1 * oi_px or (oi_px > 0.01 and ni_px < 0.005)):
                 where = "named" if pg in named_pages else "a page no change line names"
                 errs.append(f"page {pg} blanked/panels lost (ink {oi_px:.3f} -> {ni_px:.3f}, ink floor) on {where} page")
-    if work_n > 79:
-        errs.append(f"work score {work_n:.1f} jumps past the unstamped cap 79 (next is PDF-FRESH-CHECK/PDF-STAMP80, not a raise)")
-    if rise is not None and work_n - work_o < rise - 1e-9:
-        errs.append(f"work score rose {work_n - work_o:+.1f} < pdf_raise_min {rise}")
+    if work_n > UNSTAMPED_CAP:
+        errs.append(f"work score {work_n:.1f} jumps past the unstamped cap {UNSTAMPED_CAP} (next is PDF-FRESH-CHECK/PDF-STAMP80, not a raise)")
+    req = required_rise(rise, work_o)
+    if req is not None and work_n - work_o < req - 1e-9:
+        errs.append(f"work score rose {work_n - work_o:+.1f} < required rise {req:.2f} "
+                    f"(pdf_raise_min {rise}, headroom to unstamped cap {UNSTAMPED_CAP} "
+                    f"from work {work_o:.2f} is {UNSTAMPED_CAP - work_o:.2f})")
     return errs
 
 
@@ -863,6 +884,38 @@ def selftest():
     mut(lambda c: c["items"][2].__setitem__("evidence", "pass")); bad(sc(), "reserved item fields changed")
     mut(lambda c: c["items"][0].__setitem__("page", 3)); bad(sc(), "item page is fixed")
     mut(lambda c: c.__setitem__("cover_note", "NOT YET STAMPED, raise v2")); assert sc() == [], sc(); n += 1
+    newver(); assert sc() == [], sc(); n += 1
+    # A-307 cap-landing plants: work 74.5, headroom 4.5 < pdf_raise_min 5;
+    # the final raise onto the unstamped cap 79 passes, stopping short refuses.
+    cap_items = [{"id": "a", "weight": 64, "done": 0.75, "evidence": "a"},
+                 {"id": "b", "weight": 32, "done": 0.828125, "evidence": "b"},
+                 {"id": "fresh_check", "weight": 4, "done": 0.0},
+                 {"id": "approval", "weight": 0, "done": 0.0}]
+    oc_cap = w(os.path.join(U, "consolidation_cap.json"),
+               json.dumps({"unit": "unit-a", "items": cap_items}))
+    r_cap = w(os.path.join(U, f"RAISE10_cap_{S}.md"),
+              f"source_sha: {S}\n- item:a page:1 group:visual balloons cut to fit panels [STD:V7]\n"
+              "- item:b page:2 group:visual carry-in colour from neighbour [STD:V7]\n")
+    def capver(a_done, b_done):
+        newver()
+        it = json.loads(json.dumps(cap_items))
+        it[0].update(done=a_done, evidence="a2"); it[1].update(done=b_done, evidence="b2")
+        w(os.path.join(U, "consolidation_v2.json"), json.dumps({"unit": "unit-a", "items": it}))
+    sc_cap = lambda: score(U, src, S, oc_cap, r_cap, st, build_entry="build_pdf.py",
+        src_cons_sha=sha256(oc_cap), new_pdf=os.path.join(U, "unit-a-storyboard-v2.pdf"),
+        new_cons=os.path.join(U, "consolidation_v2.json"),
+        build_log=os.path.join(U, "build.log"))
+    capver(0.8125, 0.84375)  # work 74.5 -> 79.0, rise 4.5 < pdf_raise_min 5, lands on cap
+    assert sc_cap() == [], sc_cap(); n += 1
+    capver(0.8125, 0.8125)   # work 74.5 -> 78.0, rise 3.5, stops short of cap and of pdf_raise_min
+    bad(sc_cap(), "required rise")
+    capver(0.8125, 0.84375)
+    assert note(w(os.path.join(t, "nncap.md"), "instance: X-1\nresult: submitted\nscore_rise: 4.5\n"),
+                "X-1", st, source_cons=oc_cap,
+                new_cons=os.path.join(U, "consolidation_v2.json")) == []; n += 1
+    bad(note(w(os.path.join(t, "nncap2.md"), "instance: X-1\nresult: submitted\nscore_rise: 3.5\n"),
+             "X-1", st, source_cons=oc_cap,
+             new_cons=os.path.join(U, "consolidation_v2.json")), "required rise")
     newver(); assert sc() == [], sc(); n += 1
     # readers (v8, AB_MODEL F6): globbing readers refused, pinned readers pass
     rd = tempfile.mkdtemp()

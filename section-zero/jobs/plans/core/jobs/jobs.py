@@ -18,6 +18,7 @@ Subcommands (all local file operations; committing is left to the caller / pushe
   check     INSTANCE --changed f1,f2 [--before-dir D --after-dir D]
                                              deterministic commit check: files == target_files, JSON diff inside target_paths
   seal      INSTANCE --output PATH           CLAIMED/RUNNING -> SUBMITTED; stamps done_at, own_minutes; prints the git stamp
+  step      INSTANCE LABEL                   stamp a worker step start on the instance (C410); seal validates stamps
   review    INSTANCE --by W --verdict yes|no --evidence TEXT
                                              SUBMITTED/SEALED -> DONE, or REJECTED + mints <id>-R; stamps reviewed_at, review_wait_minutes (D15).
                                              On a DONE test round, verdict no adjudicates a fallback stamp contradicted by
@@ -171,8 +172,20 @@ def move(fm, new, note="", via_reactivate=False, via_unkill=False, via_adjudicat
         pass
     elif new not in OK_NEXT.get(old, set()):
         raise SystemExit(f"{fm.get('instance_id')}: {old} -> {new} not allowed")
-    if new == "KILLED" and not (note or "").strip():
-        raise SystemExit(f"{fm.get('instance_id')}: KILLED needs a reason — pass --note TEXT saying why it was killed")
+    # GAPS-0736 C110: every dead-end hand-off leaves its reason on the
+    # instance, not only KILLED. Census 2026-12-17: 102 INVALIDATED +
+    # 11 CANCELLED all carry a reason by convention; the gate makes it
+    # structural so a reasonless close can never land silently.
+    # GAPS-0936 C179/C110: waiting hand-offs too. HELD/BLOCKED/ESCALATED/
+    # FROZEN via plain `state` needed no note, so held_on stayed empty or
+    # stale and nobody could tell from git what input/owner was waited on
+    # (C179: a held job names its exact input or it is released). Census
+    # 2026-12-17 09:36: 199 HELD + 64 BLOCKED + 26 ESCALATED history
+    # moves all noted by convention; every internal caller already
+    # passes a note. The state CLI copies the note into held_on.
+    if new in ("KILLED", "INVALIDATED", "CANCELLED", "FAILED",
+               "HELD", "BLOCKED", "ESCALATED", "FROZEN") and not (note or "").strip():
+        raise SystemExit(f"{fm.get('instance_id')}: {new} needs a reason — pass --note TEXT naming why / the exact input or owner waited on")
     t = now()
     if new in ("HELD", "BLOCKED"): fm["held_since"] = iso(t)
     if old in ("HELD", "BLOCKED") and fm.get("held_since") and fm.get("claimed_at"):
@@ -593,10 +606,14 @@ def mint(tid, fill):
     # SLOT3-1335: same edge at PDF-FRESH-CHECK v9 slot refill — its checks bind
     # transcript/video_json/segments shas through pdf_fresh_check.py, which
     # requires full sha256 (blind/report/status hash the files themselves).
+    # A-307: same edge at PDF-RAISE10 R5 remint — source_sha/source_consolidation_sha
+    # bind through pdf_raise10_check.py (sha256(pdf) == --source-sha, checklist
+    # pdf_sha sha256); refusing them made the type unmintable.
     _s256 = {k for d in (tfm.get("deliverables") or []) if isinstance(d, dict)
              for k in re.findall(r"<([A-Za-z0-9_]+_sha)>", str(d.get("check") or ""))
              if "sha256sum" in str(d.get("check") or "")
-             or "pdf_fresh_check.py" in str(d.get("check") or "")}
+             or "pdf_fresh_check.py" in str(d.get("check") or "")
+             or "pdf_raise10_check.py" in str(d.get("check") or "")}
     for src in (fill, fill.get("resolve") or {}):
         for k, v in src.items():
             if k.endswith("_sha") and k not in _s256 and isinstance(v, str) and re.fullmatch(r"[0-9a-f]{64}", v):
@@ -986,7 +1003,7 @@ def mint_commit(iid, fill, fill_path=None):
 # review_deadline, side_review) keep their own commits and are not touched, so
 # nothing is double-committed. Opt out: --no-commit or SZ_MINT_NO_COMMIT=1.
 ENG_COMMIT_CMDS = ("readiness", "claim", "state", "seal", "review", "review-claim",
-                   "kill-scan", "reactivate", "unkill", "invalidate", "critique")
+                   "kill-scan", "reactivate", "unkill", "invalidate", "critique", "step")
 
 def inst_snapshot(inst_dir=None):
     import hashlib
@@ -1468,6 +1485,49 @@ def jobs_rel(path, root=None):
     while rel.startswith("plans/plans/"): rel = rel[len("plans/"):]
     return rel
 
+def step_stamp_errs(fm, at=None):
+    """GAPS-0836 C410: worker step stamps are the timeline a diagnosis reads
+    from git. Hand-edited stamps must not fake it: each entry needs a label
+    and a parseable time, times non-decreasing, none before claimed_at and
+    none after the seal time (5m clock skew). Absence is not an error here;
+    seal stamps step_stamps_missing so the absence itself is visible."""
+    stamps = fm.get("step_stamps")
+    if stamps is None: return []
+    if not isinstance(stamps, list) or not stamps:
+        return ["step_stamps must be a non-empty list of {step, at}"]
+    errs, prev = [], None
+    claimed = None
+    try: claimed = parse_t(fm["claimed_at"]) if fm.get("claimed_at") else None
+    except Exception: claimed = None
+    for i, e in enumerate(stamps):
+        if not isinstance(e, dict) or not str(e.get("step") or "").strip():
+            errs.append(f"step_stamps[{i}] needs a step label"); continue
+        try: t = parse_t(str(e.get("at") or ""))
+        except Exception:
+            errs.append(f"step_stamps[{i}] at {e.get('at')!r} unparseable"); continue
+        if t.tzinfo is None: t = t.replace(tzinfo=dt.timezone.utc)
+        if prev and t < prev: errs.append(f"step_stamps[{i}] goes backwards")
+        if claimed and t < claimed - dt.timedelta(minutes=5):
+            errs.append(f"step_stamps[{i}] before claimed_at")
+        if at and t > at + dt.timedelta(minutes=5):
+            errs.append(f"step_stamps[{i}] after seal time (future stamp)")
+        prev = t
+    return errs
+
+def stamp_step(iid, label):
+    label = str(label or "").strip()
+    if not label: raise SystemExit(f"step {iid} refused: empty step label")
+    p = inst_path(iid); fm, body = read(p)
+    if fm.get("lifecycle") not in ("CLAIMED", "RUNNING"):
+        raise SystemExit(f"step {iid} refused: lifecycle {fm.get('lifecycle')} — steps stamp while CLAIMED/RUNNING")
+    stamps = fm.get("step_stamps") or []
+    if not isinstance(stamps, list):
+        raise SystemExit(f"step {iid} refused: existing step_stamps malformed {step_stamp_errs(fm)}")
+    stamps.append({"step": label, "at": iso(now())})
+    fm["step_stamps"] = stamps; fm.pop("step_stamps_missing", None)
+    write(p, fm, body)
+    return stamps[-1]
+
 def seal(iid, output):
     output = jobs_rel(output)
     p = inst_path(iid); fm, body = read(p)
@@ -1479,6 +1539,9 @@ def seal(iid, output):
                 if isinstance(d, dict) and d.get("path") and not _is_submit_note(d["path"])
                 and not _deliverable_present(d["path"])]
     if _missing: raise SystemExit(f"seal {iid} refused: deliverable(s) absent from tree {_missing} — land outputs before sealing")
+    _serrs = step_stamp_errs(fm, at=now())
+    if _serrs: raise SystemExit(f"seal {iid} refused: step stamps invalid {_serrs} — C410 timeline must be real")
+    if not fm.get("step_stamps"): fm["step_stamps_missing"] = True  # GAPS-0836: absence leaves a mark too
     if fm.get("lifecycle") == "CLAIMED": move(fm, "RUNNING")
     t = now(); fm["done_at"] = iso(t)
     fm["own_minutes"] = round((t - parse_t(fm["claimed_at"])).total_seconds() / 60, 1)
@@ -1563,6 +1626,25 @@ def _review_by_ok(fm, by):
         return bool(fm.get("reassigned_from"))
     return bool(_REVIEW_BY_RX.match(by or ""))
 
+def paired_maker_refusal(fm, by):
+    """GAPS-0536 (C278, D64 claim deadline): a run taken by the other side
+    after the claim deadline records run_by_other_side + paired_makers, and
+    no lane that ran either copy of the round may review it. lane_wake
+    pick_all only stops OFFERING it; the stamp itself had no gate, so
+    10 of the first 11 DONE other-side runs were closed by the maker lane
+    (ravi-Production-agent on Production-claimed noema copies). Refuse at
+    the stamp/claim layer too. check-review is not a lane and stays open."""
+    if not str(fm.get("run_by_other_side") or "").strip(): return None
+    bt = _lane_tok(by)
+    if not bt or by == "check-review": return None
+    makers = {_lane_tok(m) for m in (fm.get("paired_makers") or [])}
+    makers.add(_lane_tok(fm.get("claimed_by")))
+    if bt in makers - {""}:
+        return (f"reviewer lane {bt} ran a copy of this claim-deadline round "
+                f"(paired_makers {fm.get('paired_makers')}); its review must come "
+                f"from a lane that ran neither copy (D64)")
+    return None
+
 def _review_gate(fm, by, verdict):
     """MAIN-1950r (Hadi 2026-12-16 19:47: review is the side chat's responsibility).
     `review` is the instance's single closing stamp. Two rules:
@@ -1577,6 +1659,8 @@ def _review_gate(fm, by, verdict):
     if _LANE_WORKER_RX.match(by or ""):
         raise SystemExit(f"review refused: {by} is a lane worker claim id — workers never review; "
                          f"the side-chat agent stamps (--by <Lane>-agent / <side>-<Lane>-agent)")
+    _pm = paired_maker_refusal(fm, by)   # GAPS-0536: before every fallback return below
+    if _pm: raise SystemExit(f"review refused: {fm.get('instance_id')} {_pm}")
     # GAPS-0036 (C137/A-76): verdict-no and production stamps had no identity
     # vocabulary at all (test-yes is already side-checked below), so bare
     # main/Context/queue ids sealed and rejected runs unattributably.
@@ -1638,6 +1722,8 @@ def review_claim(iid, by, ttl_min=REVIEW_CLAIM_TTL_MIN):
     if not _review_by_ok(fm, by):  # GAPS-0036: the claim mark must name its holder's side/agent too
         raise SystemExit(f"review-claim refused: {by!r} names no side or side-chat agent — claim as "
                          f"--by ravi-.../noema-... or <Lane>-agent")
+    _pm = paired_maker_refusal(fm, by)   # GAPS-0536: paired maker may not even hold the claim
+    if _pm: raise SystemExit(f"review-claim refused: {iid} {_pm}")
     live = _live_review_claim(fm)
     if live and live.get("by") != by:
         raise SystemExit(f"review-claim refused: {iid} already review-claimed by {live.get('by')} "
@@ -1752,7 +1838,7 @@ def review(iid, by, verdict, evidence, hold=""):
     if iid.endswith("-R"):
         return f"ESCALATE {iid}: second failure — diagnose type vs input, no third blind retry"
     new = dict(fm); rid = iid + "-R"
-    for k in ("claimed_by", "claimed_at", "done_at", "own_minutes", "kill_at", "review", "reviewed_at", "review_wait_minutes", "history", "seal_output", "skill_path", "skill_sha", "style_sha", "review_claim"): new.pop(k, None)
+    for k in ("claimed_by", "claimed_at", "done_at", "own_minutes", "kill_at", "review", "reviewed_at", "review_wait_minutes", "history", "seal_output", "skill_path", "skill_sha", "style_sha", "review_claim", "step_stamps", "step_stamps_missing"): new.pop(k, None)  # GAPS-0836 redo starts a fresh timeline
     trail = list(fm.get("attempt_history") or []) + [{"id": iid, "by": fm.get("claimed_by"), "at": fm["review"]["at"], "verdict": verdict, "cause": evidence}]
     new.update(instance_id=rid, redo_of=iid, not_by=[fm.get("claimed_by")], reviewer_cause=evidence, attempt_history=trail, lifecycle="PLANNED")
     move(new, "PENDING", f"redo of {iid}")
@@ -1849,7 +1935,7 @@ def reactivate(iid, change):
     if fm.get("killed_count", 0) >= 2 and fm.get("lifecycle") == "KILLED":
         move(fm, "ESCALATED", "killed twice"); write(p, fm, body); raise SystemExit(f"{iid} killed twice -> ESCALATED: diagnose type vs input")
     fm.setdefault("attempt_history", []).append({"id": iid, "by": fm.get("claimed_by"), "at": iso(now()), "verdict": "killed/reactivated", "cause": change})
-    for k in ("claimed_by", "claimed_at", "claimed_head", "kill_at", "skill_path", "skill_sha", "style_sha"): fm.pop(k, None)  # TLDR-1232: stale claimed_head would duplicate/refuse next claim
+    for k in ("claimed_by", "claimed_at", "claimed_head", "kill_at", "skill_path", "skill_sha", "style_sha", "step_stamps", "step_stamps_missing"): fm.pop(k, None)  # GAPS-0836 fresh timeline per attempt  # TLDR-1232: stale claimed_head would duplicate/refuse next claim
     fm["attempts"] = fm.get("attempts", 0) + 1; fm.setdefault("changes", []).append(change)
     move(fm, "CLAIMABLE", f"attempt {fm['attempts']}: {change}", via_reactivate=True)
     # MAIN-0440: a reactivated job whose inputs are not ready goes back to HELD on them (readiness
@@ -2199,6 +2285,20 @@ def selftest():
     ok += expect_fail(move, _kr, "KILLED", "   ")                                            # whitespace-only reason refused
     assert _kr["lifecycle"] == "RUNNING" and _kr["history"] == []; ok += 1                   # refusal mutates nothing
     move(_kr, "KILLED", "worker stalled, no submit"); assert _kr["lifecycle"] == "KILLED" and "worker stalled" in _kr["history"][-1]; ok += 1  # noted KILLED succeeds
+    # GAPS-0736 C110: INVALIDATED/CANCELLED/FAILED need a reason like KILLED
+    for _new, _old in (("INVALIDATED", "DONE"), ("CANCELLED", "CLAIMABLE"), ("FAILED", "RUNNING")):
+        _dr = {"instance_id": "DEADREASON", "lifecycle": _old, "history": []}
+        ok += expect_fail(move, _dr, _new)                                               # reasonless dead-end refused
+        ok += expect_fail(move, _dr, _new, "   ")                                        # whitespace-only refused
+        assert _dr["lifecycle"] == _old and _dr["history"] == []; ok += 1               # refusal mutates nothing
+        move(_dr, _new, "superseded by remint"); assert _dr["lifecycle"] == _new and "superseded" in _dr["history"][-1]; ok += 1  # noted succeeds
+    # GAPS-0936 C179/C110: waiting hand-offs need a note naming the input/owner
+    for _new, _old in (("HELD", "PENDING"), ("BLOCKED", "RUNNING"), ("ESCALATED", "HELD"), ("FROZEN", "PENDING")):
+        _wr = {"instance_id": "WAITREASON", "lifecycle": _old, "history": [], "held_on": ""}
+        ok += expect_fail(move, _wr, _new)                                               # reasonless wait refused
+        ok += expect_fail(move, _wr, _new, "   ")                                        # whitespace-only refused
+        assert _wr["lifecycle"] == _old and _wr["history"] == []; ok += 1               # refusal mutates nothing
+        move(_wr, _new, "waiting PDF-ASSEMBLE-U6-ravi-PROD"); assert _wr["lifecycle"] == _new and "waiting PDF-ASSEMBLE" in _wr["history"][-1]; ok += 1  # noted succeeds
     ok += expect_fail(reactivate, "C", "")                                                   # no unchanged re-run
     reactivate("C", "split into two beats"); claim("C", "w1"); kill_scan(iso(now() + dt.timedelta(minutes=21)))
     ok += expect_fail(reactivate, "C", "estimate raised")                                     # killed twice -> escalated
@@ -2621,6 +2721,17 @@ def selftest():
     for _good in ("ravi", "noema-queueR199", "ravi-tldr2156", "Noema-wake0145", "Reviews-agent"):
         assert _rg(_pp, _good, "yes"); ok += 1                              # census vocabulary still seals
     assert _rg(_tr, "noema-xreview-queueR177", "no"); ok += 1               # cross-side FAIL stamp passes
+    # GAPS-0536 paired-maker plants (C278/D64): claim-deadline round, maker/paired lanes refused at stamp
+    _os = {"instance_id": "X-noema-R1", "run_kind": "test", "side": "noema", "claimed_by": "Production-0116",
+           "run_by_other_side": "ravi-Production after 54m claim deadline", "paired_makers": ["Production", "Context"]}
+    assert not _rg(_os, "ravi-Production-agent", "yes"); ok += 1            # maker lane cannot close its other-side run
+    assert not _rg(_os, "ravi-Context-agent", "yes"); ok += 1               # lane that ran the paired copy cannot either
+    assert not _rg(_os, "ravi-Production-agent", "no"); ok += 1             # nor reject it: no independent verdict from a maker
+    assert _rg(_os, "ravi-Reviews-agent", "yes"); ok += 1                   # lane that ran neither copy reviews normally
+    assert _rg(dict(_os, paired_makers=[]), "ravi-Context-agent", "yes"); ok += 1  # no paired list: only maker lane barred
+    assert not _rg(dict(_os, paired_makers=[]), "ravi-Production-agent", "yes"); ok += 1  # claimed_by lane barred even unlisted
+    assert _rg({k: v for k, v in _os.items() if k != "run_by_other_side"}, "ravi-Production-agent", "yes"); ok += 1  # normal cross-review untouched
+    assert paired_maker_refusal(_os, "check-review") is None; ok += 1      # deterministic check identity is not a maker lane
     # MAIN-2022l review-claim plants (C110/C194): live/expired/bad claims
     _t0 = dt.datetime(2026, 12, 16, 20, 0, tzinfo=dt.timezone.utc)
     assert REVIEW_CLAIM_TTL_MIN == 30; ok += 1  # A-87 plant: sourced TTL (n-2318/r-1349), change needs a new source
@@ -2677,6 +2788,21 @@ def selftest():
     assert eng_commit("review", ["x.md"], runner=lambda c, **k_: _R(4), stamp="1") == 0; ok += 1        # duplicate id = already queued
     assert eng_commit("review", ["x.md"], runner=lambda c, **k_: _R(33), stamp="2") == 33; ok += 1      # queue failure surfaces
     assert eng_author([], env={"SZ_AUTHOR": "noema"}) == "noema" and eng_author([], env={"SZ_AUTHOR": "bob"}) == "ravi"; ok += 1
+    # GAPS-0836 C410 step stamps: engine stamp, seal validates, absence marked
+    _ss = {"claimed_at": "2026-12-17T10:00:00+00:00",
+           "step_stamps": [{"step": "read", "at": "2026-12-17T10:01:00+00:00"},
+                           {"step": "build", "at": "2026-12-17T10:03:00+00:00"}]}
+    assert step_stamp_errs(_ss, at=parse_t("2026-12-17T10:05:00+00:00")) == []; ok += 1
+    for _bad in ({"step_stamps": []},
+                 {"step_stamps": [{"at": "2026-12-17T10:01:00+00:00"}]},
+                 {"step_stamps": [{"step": "x", "at": "soon"}]},
+                 {"claimed_at": "2026-12-17T10:00:00+00:00",
+                  "step_stamps": [{"step": "x", "at": "2026-12-17T09:00:00+00:00"}]},
+                 {"step_stamps": [{"step": "a", "at": "2026-12-17T10:03:00+00:00"},
+                                  {"step": "b", "at": "2026-12-17T10:01:00+00:00"}]},
+                 {"step_stamps": [{"step": "x", "at": "2026-12-18T10:01:00+00:00"}]}):
+        assert step_stamp_errs(_bad, at=parse_t("2026-12-17T10:05:00+00:00")); ok += 1
+    assert "step" in ENG_COMMIT_CMDS; ok += 1
     assert set(ENG_COMMIT_CMDS) >= {"readiness", "claim", "state", "seal", "review", "reactivate", "unkill", "kill-scan", "invalidate"}; ok += 1
     shutil.rmtree(_d6)
     # ENGPIN planted: seal commit carries outputs; queue refusal / missing render restores pre-seal state
@@ -2843,6 +2969,10 @@ def quoting_selftest(d, base):
     c = mint_q("Q16", ["python3 plans/core/jobs/pdf_fresh_check.py blind x.md --transcript-sha <transcript_sha>"],
                {"transcript_sha": h64})[0]
     assert h64 in c; ok += 1
+    # 17 A-307: 64-hex *_sha bound through pdf_raise10_check.py mints (RAISE10 R5)
+    c = mint_q("Q17", ["python3 plans/core/jobs/pdf_raise10_check.py score --source-sha <source_sha>"],
+               {"source_sha": h64})[0]
+    assert h64 in c; ok += 1
     return ok
 
 def main():
@@ -2858,6 +2988,7 @@ def main():
     x = s.add_parser("state"); x.add_argument("instance"); x.add_argument("new"); x.add_argument("--note", default="")
     x = s.add_parser("check"); x.add_argument("instance"); x.add_argument("--changed", required=True); x.add_argument("--before-dir"); x.add_argument("--after-dir")
     x = s.add_parser("seal"); x.add_argument("instance"); x.add_argument("--output", required=True)
+    x = s.add_parser("step"); x.add_argument("instance"); x.add_argument("label")
     x = s.add_parser("run-checks", help="ENGPIN: rerun deliverable checks against the PINNED sources")
     x.add_argument("instance"); x.add_argument("--live", action="store_true", help="read the working tree instead of the pins (named in output)")
     x = s.add_parser("review"); x.add_argument("instance"); x.add_argument("--by", required=True); x.add_argument("--verdict", choices=["yes", "no"], required=True); x.add_argument("--evidence", required=True); x.add_argument("--hold", default="")
@@ -2924,6 +3055,8 @@ def _run(a):
         e = check(a.instance, a.changed.split(","), a.before_dir, a.after_dir)
         print("\n".join(e) or "CHECK PASS"); sys.exit(1 if e else 0)
     elif a.cmd == "seal": print(seal(a.instance, a.output))
+    elif a.cmd == "step":
+        _e = stamp_step(a.instance, a.label); print(f"STEP {a.instance} {_e['step']} {_e['at']}")
     elif a.cmd == "run-checks":
         import pinned_checks as _pc
         _g, _ls = _pc.run_checks(read(inst_path(a.instance))[0], os.getcwd(), live=a.live)

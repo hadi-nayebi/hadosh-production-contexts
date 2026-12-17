@@ -1,0 +1,19 @@
+session_id: b5350cc9-1fb7-440b-b1dd-c93a5adef0d1
+05:35:42 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:35:45 step 1 EXIT 0 fresh git fetched
+05:35:45 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0535 --side ravi --claim
+05:36:27 step 2 EXIT 5 nothing claimable, critique PDF-RAISE10-U4-ravi-R5 pass1 offered, 4 owed
+05:36:27 step 3 RUN asks.py seen/open/lens
+05:36:27 step 3 EXIT 0 asks seen/open/lens done
+05:36:27 DECIDE exit5 critique job offered; run critique pass1 PDF-RAISE10-U4-ravi-R5 instead of idle
+05:36:27 step 4 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-RAISE10-U4-ravi-R5
+05:36:37 step 4 EXIT 0 audit C13 shared outputs flagged
+05:36:37 step 5 RUN read instance+partner front matter objective sources held priority type_version
+05:36:54 step 5 EXIT 0 paired copies share RAISE10 outputs, HELD priority18 type v9 current
+05:36:54 step 6 RUN jobs.py critique PDF-RAISE10-U4-ravi-R5 --pass 1 --verdict flagged
+05:37:02 step 6 EXIT 0 critique flagged queued ENG-critique-05365507
+05:37:02 step 7 RUN asks.py add C13 shared outputs ask
+05:37:23 step 7 EXIT 0 ask A-304 added
+05:37:23 step 8 RUN write TLDR 20261217-0535.md with asks appended
+05:37:23 step 8 EXIT 0 TLDR written stamps handoff-free none/none
+05:37:23 step 9 RUN python3 plans/context/jobcommit.py TLDR-0535 ... --files TLDR session.log asks.jsonl --author ravi

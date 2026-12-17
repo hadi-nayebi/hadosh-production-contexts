@@ -26,6 +26,12 @@ Gates
  (b) one producer chain: all segments.json plans reached from the fill's source and
      its depends_on chain (depth 3) must agree on panel grouping; PDF-ASSEMBLE also
      runs mint_queue_gate._assemble_plan_errors on the local tree.
+ (d) PDF-RAISE10 headroom feasible (A-307): the source consolidation's work
+     score (sum weight*done over non-reserved items) must leave a rise the
+     score check can pass -- below the unstamped cap 79, at/above
+     pdf_raise_floor, and non-reserved item headroom at least
+     min(pdf_raise_min, 79 - work). U6 R4 minted at work 74.35: headroom
+     4.65 < pdf_raise_min 5, both copies could only BLOCK.
  (c) pinned PDF not banned by construction: for PDF consumers (FRESH-CHECK,
      LEGIBILITY, STAMP80, FINAL100, RAISE10, APPLY) an existing pinned input PDF whose
      pdffonts list contains a font from PDF-LEGIBILITY's banned default-sans set is
@@ -330,6 +336,91 @@ def banned_pdf_errors(tid, fill, root=".", banned=None, fonts_of=pdf_fonts):
     return errs
 
 
+# ---------------------------------------------------------------- (d) raise headroom
+RAISE_RESERVED = {"fresh_check", "approval"}  # pdf_raise10_check.RESERVED
+UNSTAMPED_CAP = 79
+
+def _std_value(root, fill, key):
+    """structure-group standard value from the fill's pinned standards file."""
+    cands = [p for p in _source_paths(fill) if "STANDARDS" in os.path.basename(p)]
+    for k in ("standards", "video_json", "standards_file"):
+        v = _field(fill, k)
+        if isinstance(v, str) and v.endswith(".json"):
+            cands.append(v)
+    for p in dict.fromkeys(cands):
+        fp = os.path.join(root, p)
+        if not os.path.isfile(fp):
+            continue
+        try:
+            d = json.load(open(fp))
+        except Exception:
+            continue
+        d = d.get("standards", d) if isinstance(d, dict) else {}
+        groups = d.items() if isinstance(d, dict) else []
+        for g, v in sorted(groups, key=lambda kv: kv[0] != "structure"):
+            if isinstance(v, list):
+                for x in v:
+                    if isinstance(x, dict) and x.get("key") == key \
+                            and isinstance(x.get("value"), (int, float)) \
+                            and not isinstance(x.get("value"), bool):
+                        return float(x["value"])
+    return None
+
+def raise_headroom_errors(tid, fill, root="."):
+    if tid != "PDF-RAISE10":
+        return []
+    iid = fill.get("instance_id")
+    cons = _field(fill, "source_consolidation")
+    cands = [cons] if isinstance(cons, str) and cons.endswith(".json") else []
+    cands += [p for p in _source_paths(fill)
+              if re.search(r"consolidation[^/]*\.json$", p)]
+    ud = _unit_dir(fill) or ""
+    cands.sort(key=lambda p: not (ud and p.startswith(ud + "/")))
+    items = None
+    for cons in dict.fromkeys(cands):
+        if not os.path.isfile(os.path.join(root, cons)):
+            continue  # existence is gate (a)'s refusal, not this one's
+        try:
+            got = json.load(open(os.path.join(root, cons))).get("items")
+        except Exception:
+            continue
+        if isinstance(got, list) and got:
+            items = got
+            break
+    if items is None:
+        return []
+    work = head = 0.0
+    for i in items:
+        if not isinstance(i, dict) or i.get("id") in RAISE_RESERVED:
+            continue
+        w, dn = i.get("weight"), i.get("done")
+        if isinstance(w, bool) or isinstance(dn, bool) \
+                or not isinstance(w, (int, float)) or not isinstance(dn, (int, float)):
+            return []  # malformed items are the score check's refusal
+        work += w * dn
+        head += w * (1 - dn)
+    raise_min = _std_value(root, fill, "pdf_raise_min")
+    floor = _std_value(root, fill, "pdf_raise_floor")
+    errs = []
+    if work >= UNSTAMPED_CAP:
+        errs.append(f"{iid}: source consolidation {cons} work score {work:.2f} is at/past the "
+                    f"unstamped cap {UNSTAMPED_CAP} -- no raise can run; next is "
+                    f"PDF-FRESH-CHECK/PDF-STAMP80, not PDF-RAISE10 (MINTGATE d)")
+    elif raise_min is not None:
+        req = min(raise_min, UNSTAMPED_CAP - work)
+        if head < req - 1e-9:
+            errs.append(f"{iid}: source consolidation {cons} work score {work:.2f}, non-reserved "
+                        f"item headroom {head:.2f} < required rise {req:.2f} (pdf_raise_min "
+                        f"{raise_min:g}, headroom to unstamped cap {UNSTAMPED_CAP} is "
+                        f"{UNSTAMPED_CAP - work:.2f}) -- the score check can never pass "
+                        f"(MINTGATE d)")
+    if floor is not None and work < floor:
+        errs.append(f"{iid}: source consolidation {cons} work score {work:.2f} below "
+                    f"pdf_raise_floor {floor:g} -- a raise cannot fix it; route back to "
+                    f"PDF-SEG-DRAFT (MINTGATE d)")
+    return errs
+
+
 def errors(tid, fill, root=".", reader=None, banned=None, fonts_of=pdf_fonts):
     if str(fill.get("run_kind") or "") != "test":
         return []
@@ -340,7 +431,8 @@ def errors(tid, fill, root=".", reader=None, banned=None, fonts_of=pdf_fonts):
     return list(dict.fromkeys(
         input_exists_errors(tid, fill, root, reader)
         + chain_errors(tid, fill, root, reader)
-        + banned_pdf_errors(tid, fill, root, banned, fonts_of)))
+        + banned_pdf_errors(tid, fill, root, banned, fonts_of)
+        + raise_headroom_errors(tid, fill, root)))
 
 
 
@@ -533,6 +625,30 @@ def selftest():
     remap_submit(rz, "builder")
     t("s7 input-gate read of another instance's inbox note kept and allowed", rz["deliverables"][0]["path"].startswith("plans/hq/inbox_ravi/PDF-LEGIBILITY")
       and inbox_target_errors(rz, "builder") == [])
+    # (d) RAISE10 headroom: U6 R4 shape (work 74.35, headroom 4.65 < raise_min 5
+    # pre-A-307 check; item headroom here 3.0 < required 4.65) refused; cap-landing
+    # feasible shape and at-cap shape judged by the same arithmetic.
+    W("plans/context/STANDARDS.draft.json", json.dumps({"structure": [
+        {"key": "pdf_raise_min", "value": 5}, {"key": "pdf_raise_floor", "value": 60}]}))
+    def cons_fill(name, items):
+        p = W(f"plans/context/units/unit-06/{name}", json.dumps({"unit": "unit-06", "items": items}))
+        return dict(f6, source=f["source"] + [
+            {"path": "plans/context/units/unit-06/HADI_FEEDBACK_20261214-1426.md", "sha": "z"},
+            {"path": p, "sha": "c"}, {"path": "plans/context/STANDARDS.draft.json", "sha": "s"}])
+    dead = cons_fill("consolidation_dead.json", [
+        {"id": "comic", "weight": 77.35, "done": 0.9612}, {"id": "fresh_check", "weight": 14, "done": 0.5}])
+    # work = 74.35, item headroom = 3.0 < required min(5, 79-74.35)=4.65
+    t("d1 infeasible headroom refused", any("MINTGATE d" in x for x in errors("PDF-RAISE10", dead, d, R, banned=[], fonts_of=lambda p: [])))
+    capok = cons_fill("consolidation_capok.json", [
+        {"id": "comic", "weight": 86, "done": 0.8645}, {"id": "fresh_check", "weight": 14, "done": 0.5}])
+    # work = 74.35, item headroom = 11.65 >= required 4.65: final raise to cap mints
+    t("d2 cap-landing raise mints", errors("PDF-RAISE10", capok, d, R, banned=[], fonts_of=lambda p: []) == [])
+    atcap = cons_fill("consolidation_atcap.json", [
+        {"id": "comic", "weight": 86, "done": 0.95}, {"id": "fresh_check", "weight": 14, "done": 0.5}])
+    t("d3 at/past cap refused", any("unstamped cap" in x for x in errors("PDF-RAISE10", atcap, d, R, banned=[], fonts_of=lambda p: [])))
+    low = cons_fill("consolidation_low.json", [
+        {"id": "comic", "weight": 86, "done": 0.5}, {"id": "fresh_check", "weight": 14, "done": 0.5}])
+    t("d4 below pdf_raise_floor refused", any("pdf_raise_floor" in x for x in errors("PDF-RAISE10", low, d, R, banned=[], fonts_of=lambda p: [])))
     n = ok + len(bad)
     print(f"mint_input_gate selftest {ok}/{n}" + (f" FAIL {bad}" if bad else ""))
     return 0 if not bad else 1

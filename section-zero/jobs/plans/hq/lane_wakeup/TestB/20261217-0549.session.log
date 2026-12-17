@@ -1,0 +1,14 @@
+session_id: testb-worker-20261217-0549-a1
+05:50:35 step 1 RUN git fetch repo + asks seen/open/lens (truth)
+05:50:35 step 1 EXIT 0 fetch ok (gc shallow.lock warning), asks open 61 incl A-313, lens truth
+05:50:40 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0549 --side ravi --claim
+05:51:10 step 2 EXIT 5 critique pass4 PDF-SEG-DRAFT-U4S1-noema-CAL, resp-debt1, mint-on-empty freeze cap2
+05:51:10 step 3 RUN mint_critique audit PDF-SEG-DRAFT-U4S1-noema-CAL + read instance/pair fm
+05:52:00 step 3 EXIT 0 audit HELD p3 clean, dep DONE, standards pin drift confirmed
+05:52:00 step 4 RUN jobs.py critique pass4 flagged PDF-SEG-DRAFT-U4S1-noema-CAL
+05:51:42 step 4 EXIT 0 critique pass4 flagged recorded ENG-critique-05514199 queued
+05:52:24 step 5 RUN asks add MINT critique-pass escalation
+05:52:24 step 5 EXIT 0 A-315
+05:52:30 DECIDE picked none shape: lane_wake exit5, critique pass4 flagged same unfixed fault as pass2/pass3 (A-313), no claimable instance
+05:52:30 step 6 RUN write TLDR + jobcommit TLDR-B0549
+05:52:31 step 6 EXIT 0 TLDR written, jobcommit attempted next

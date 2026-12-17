@@ -1,0 +1,18 @@
+session_id: 508a651b-c72e-4cca-a749-1a087f8f1d22
+06:08:55 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:08:57 step 1 EXIT 0 fetch done
+06:09:06 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0608 --side ravi --claim
+06:09:47 step 2 EXIT 0 claim output in scratch ctx0608-claim.txt
+06:10:03 step 3 RUN read instance front matter + submit + provenance + partner status
+06:10:04 step 3 EXIT 0 instance read
+06:10:24 step 4 RUN deliverable checks verbatim x5 + source sha256s + brief read
+06:10:30 step 4 EXIT 0 checks rerun (see TLDR)
+06:11:00 step 5 RUN git hash-object source files vs pinned shas + view plate
+06:11:00 step 5 EXIT 0 source pins checked; plate viewed 3 boats 3 arrows no text
+06:11:29 step 6 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+06:11:30 step 6 EXIT 0 asks read
+06:12:10 DECIDE cross-review evidence only, worker does not stamp (lane_wake WORKER instruction); plate passes D41 composition+text axes
+06:12:10 step 7 RUN write TLDR 20261217-0608.md with asks append
+06:12:10 step 7 EXIT 0 TLDR written
+06:12:17 step 8 RUN python3 plans/context/jobcommit.py TLDR-0608 --files TLDR log asks --author ravi
+06:12:17 step 8 EXIT 0 jobcommit TLDR-0608

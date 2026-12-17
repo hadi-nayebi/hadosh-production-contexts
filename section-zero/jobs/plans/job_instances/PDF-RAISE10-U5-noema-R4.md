@@ -37,7 +37,7 @@ estimated_minutes: 10
 size_bucket: 10
 kill_at_minutes: 20
 reviewer: non-maker
-review_method: 'PDF-FRESH-CHECK on the new sha by a different worker who sees neither the previous score, the target, nor RAISE10_312ff4020729fc0b5d85800bd52da3d61f2af7c2.md; the lead compares fresh scores
+review_method: 'PDF-FRESH-CHECK on the new sha by a different worker who sees neither the previous score, the target, nor RAISE10_312ff4020729fc0b5d85800bd52da3d61f2af7c2-noema-r4.md; the lead compares fresh scores
   afterwards (the honest rise). Rendered-diff magnitude/coverage and the unstamped cap are proved by pdf_raise10_check score; panels without a visual are judged by that fresh check (reviewer-only). Change-line
   text meaning and build-log command arguments are reviewer-only residuals: the log is self-reported (exact command/new_pdf_sha shape and sha binding proved, arguments not proved), and gibberish change
   text is judged by the fresh check/reviewer. Reader pinning: the reviewer runs pdf_raise10_check.py readers on the reader scripts this chain feeds (pdf_fresh_check.py, pdf_checks.py, stamp_check.py, composite_check.py);
@@ -69,8 +69,8 @@ ab_existing: replace
 deliverables:
 - kind: gate
   input: true
-  path: plans/context/units/unit-05/legibility_note_MISSING.md
-  check: python3 -c "import json,re,sys; c=json.load(open('plans/context/units/unit-05/legibility_checklist_MISSING.json')); n=open('plans/context/units/unit-05/legibility_note_MISSING.md').read(); panels=c.get('panels')
+  path: plans/context/units/unit-05/legibility_note_MISSING-noema-r4.md
+  check: python3 -c "import json,re,sys; c=json.load(open('plans/context/units/unit-05/legibility_checklist_MISSING-noema-r4.json')); n=open('plans/context/units/unit-05/legibility_note_MISSING-noema-r4.md').read(); panels=c.get('panels')
     or []; f=sum(1 for p in panels if p.get('verdict')=='fail'); pairs=re.findall(r'^(instance|fail_count|verdict):\s*(\S+)\s*$',n,re.M); m=dict(pairs); ok=(c.get('pdf_sha')=='312ff4020729fc0b5d85800bd52da3d61f2af7c2'
     and len(panels)>0 and f==0 and all(p.get('verdict')=='pass' for p in panels) and len(pairs)==3 and m.get('instance')=='MISSING-no-DONE-PDF-LEGIBILITY-for-unit-05-sha' and m.get('fail_count')=='0' and
     m.get('verdict')=='pass'); sys.exit(0 if ok else 1)"
@@ -81,11 +81,11 @@ deliverables:
   path: plans/context/units/unit-05/unit-05-raise10-noema-r4.pdf
   check: python3 plans/core/jobs/pdf_raise10_check.py score --unit-dir plans/context/units/unit-05 --source-pdf plans/shared/approved_units/unit-05.pdf --source-sha 312ff4020729fc0b5d85800bd52da3d61f2af7c2
     --source-consolidation plans/context/units/unit-05/consolidation_v7.json --source-consolidation-sha 4aa17450a171c4222aa8cba991121f1a3387ed6d --new-pdf plans/context/units/unit-05/unit-05-raise10-noema-r4.pdf
-    --new-consolidation plans/context/units/unit-05/consolidation-raise10-noema-r4.json --build-log plans/context/units/unit-05/RAISE10_312ff4020729fc0b5d85800bd52da3d61f2af7c2.build.log --raise-file plans/context/units/unit-05/RAISE10_312ff4020729fc0b5d85800bd52da3d61f2af7c2.md
+    --new-consolidation plans/context/units/unit-05/consolidation-raise10-noema-r4.json --build-log plans/context/units/unit-05/RAISE10_312ff4020729fc0b5d85800bd52da3d61f2af7c2-noema-r4.build.log --raise-file plans/context/units/unit-05/RAISE10_312ff4020729fc0b5d85800bd52da3d61f2af7c2-noema-r4.md
     --standards plans/context/STANDARDS.draft.json --build-entry MISSING-pdf_build_entries-placeholder-in-STANDARDS.draft.json
 - kind: file
-  path: plans/context/units/unit-05/RAISE10_312ff4020729fc0b5d85800bd52da3d61f2af7c2.md
-  check: python3 plans/core/jobs/pdf_raise10_check.py changes plans/context/units/unit-05/RAISE10_312ff4020729fc0b5d85800bd52da3d61f2af7c2.md --source-sha 312ff4020729fc0b5d85800bd52da3d61f2af7c2 --unit-dir
+  path: plans/context/units/unit-05/RAISE10_312ff4020729fc0b5d85800bd52da3d61f2af7c2-noema-r4.md
+  check: python3 plans/core/jobs/pdf_raise10_check.py changes plans/context/units/unit-05/RAISE10_312ff4020729fc0b5d85800bd52da3d61f2af7c2-noema-r4.md --source-sha 312ff4020729fc0b5d85800bd52da3d61f2af7c2 --unit-dir
     plans/context/units/unit-05 --standards plans/context/STANDARDS.draft.json --source-pdf plans/shared/approved_units/unit-05.pdf --neighbours unit-04=plans/shared/approved_units/unit-04.pdf@d48f5defee64a2debcb4e1f0bfaaaeff51c85f59,unit-06=plans/context/units/unit-06/unit-06-storyboard-v4.pdf@4a14fde7db93621570a9257f83be061a3df1efab
     --source-consolidation plans/context/units/unit-05/consolidation_v7.json
 - kind: hq_note
@@ -125,19 +125,19 @@ scope:
   beat: ''
 target_files:
 - plans/job_instances/PDF-RAISE10-U5-noema-R4.md
-- plans/context/units/unit-05/legibility_checklist_MISSING.json
-- plans/context/units/unit-05/legibility_note_MISSING.md
+- plans/context/units/unit-05/legibility_checklist_MISSING-noema-r4.json
+- plans/context/units/unit-05/legibility_note_MISSING-noema-r4.md
 - plans/context/units/unit-05/unit-05-raise10-noema-r4.pdf
 - plans/context/units/unit-05/consolidation-raise10-noema-r4.json
-- plans/context/units/unit-05/RAISE10_312ff4020729fc0b5d85800bd52da3d61f2af7c2.md
-- plans/context/units/unit-05/RAISE10_312ff4020729fc0b5d85800bd52da3d61f2af7c2.build.log
+- plans/context/units/unit-05/RAISE10_312ff4020729fc0b5d85800bd52da3d61f2af7c2-noema-r4.md
+- plans/context/units/unit-05/RAISE10_312ff4020729fc0b5d85800bd52da3d61f2af7c2-noema-r4.build.log
 - plans/hq/inbox_noema/PDF-RAISE10-U5-noema-R4-submit.md
 target_paths: []
 may_create_paths:
 - plans/context/units/unit-05/unit-05-raise10-noema-r4.pdf
 - plans/context/units/unit-05/consolidation-raise10-noema-r4.json
-- plans/context/units/unit-05/RAISE10_312ff4020729fc0b5d85800bd52da3d61f2af7c2.md
-- plans/context/units/unit-05/RAISE10_312ff4020729fc0b5d85800bd52da3d61f2af7c2.build.log
+- plans/context/units/unit-05/RAISE10_312ff4020729fc0b5d85800bd52da3d61f2af7c2-noema-r4.md
+- plans/context/units/unit-05/RAISE10_312ff4020729fc0b5d85800bd52da3d61f2af7c2-noema-r4.build.log
 depends_on_instances:
 - PDF-FINAL100-U05-ravi-ADOPT
 parent_instance: ''
@@ -161,7 +161,13 @@ lead_inbox: inbox_noema
 input_space: unit unit-05; whole approved PDF; objective raise toward stamp-ready by >=10 from Hadi feedback; upstream producer PDF + LEGIBILITY consumed
 chain_makers: []
 input_sha: b60b867fd4ed7b2a1f1e6415ab5dd999c92b4c4d
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T10:37:45+00:00'
+  verdict: flagged
+  note: 'pass1: audit HELD p0 C13 paired ravi R4 shares target/may_create RAISE10_312ff402.md+.build.log and legibility_checklist/note MISSING outputs (A-277 class, second run overwrites first); HELD reservoir held_on legibility MISSING/score/chain_makers/build_entry, approved unit-05 dry-run accept_output false; 4/4 source pins match git hash-object, dep PDF-FINAL100-U05-ravi-ADOPT DONE, type v9 current; side-name shared outputs and re-pin at consumption before claimable'
+  side: ravi
 minted_by: ravi
 held_count: 1
 history:

@@ -1,0 +1,33 @@
+session_id: b59146db-fb72-466b-ade4-e34de2551af5
+05:54:20 step 0 RUN date/ls/mkdir/uuid setup
+05:54:20 step 0 EXIT 0 stamp 20261217-0554 worker Production-0554
+05:54:35 step 1 RUN cat plans/job_types/ops/OPS-LANE-WAKEUP.md
+05:54:35 step 1 EXIT 0 OPS-LANE-WAKEUP v15 read
+05:54:35 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+05:54:36 step 2 EXIT 0 asks seen/open/lens printed above
+05:54:44 step 3 RUN head/wc previous Production 0546 TLDR; git fetch fresh muse/sz-jobs
+05:54:47 step 3 EXIT 0 previous TLDR read, fresh fetch done
+05:54:55 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0554 --side ravi --run-kind production --claim
+05:55:31 step 4 EXIT 0 see scratch/prod0554-claim.txt
+05:55:38 step 4 EXIT 0 CLAIMED PDF-RAISE10-U6-noema-R4 other-side test, claim-commit queued CLAIM-Production-0554
+05:55:38 DECIDE run claimed instance exactly as injected; note ravi R4 blocked infeasible headroom A-293, verify independently
+05:55:58 step 5 RUN read history files + instance front matter
+05:55:58 step 5 EXIT 0 history+instance read
+05:56:18 step 6 RUN verify 9 source pins via git hash-object; compute consolidation work score; read HADI_FEEDBACK + pdfscore if present
+05:56:20 step 6 EXIT 0 pins+score computed above
+05:56:33 step 7 RUN grep work/reserved/cap in pdf_raise10_check.py; python3 plans/context/pdfscore.py unit-06 (help if fails)
+05:56:33 step 7 EXIT 0 work-score definition inspected
+05:56:47 step 8 RUN five minted deliverable checks verbatim from instance
+05:56:57 step 8 EXIT 0 checks run, exits printed above
+05:57:09 step 9 RUN jobs.py seal/state --help; cat ravi R4 submit record
+05:57:09 step 9 EXIT 0 seal interface read
+05:57:23 step 10 RUN write submit.md BLOCKED record; grep PIPELINE growth lines
+05:57:23 step 10 EXIT 0 submit record written
+05:57:32 step 11 RUN python3 plans/core/jobs/jobs.py state PDF-RAISE10-U6-noema-R4 BLOCKED --note infeasible-raise-headroom
+05:57:33 step 11 EXIT 0 BLOCKED sealed via engine, see above
+05:57:51 step 12 RUN asks.py add infeasible RAISE10 pair (A-286 not in this job open list)
+05:57:51 step 12 EXIT 0 ask registered above
+05:58:22 step 13 RUN generate TLDR 20261217-0554.md with fresh asks open reprint
+05:58:22 step 13 EXIT 0 TLDR generated
+05:58:34 step 14 RUN python3 plans/context/jobcommit.py TLDR-P0554 --files instance submit TLDR session-log asks.jsonl --author ravi
+05:58:34 step 14 EXIT 0 jobcommit printed above

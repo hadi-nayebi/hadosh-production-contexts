@@ -1,0 +1,22 @@
+session_id: context-worker-20261217-0600-3d0a
+06:01:11 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:01:13 step 1 EXIT 0 fetch done
+06:01:18 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0600 --side ravi --claim
+06:01:50 step 2 EXIT 0 claim output in scratch ctx0600-claim.txt
+06:02:06 step 3 RUN read instance + history files + sources (partner pack not read)
+06:02:36 step 3 EXIT 0 S2=B099.3 B100 B100.1 P4-P6, S1=B099-B099.2
+06:04:01 step 4 RUN write context_pack.md + submit note (independent, partner pack unread)
+06:04:01 step 4 EXIT 0 pack + note written
+06:04:08 step 5 RUN deliverable checks verbatim (context_pack + hq_note)
+06:05:49 DECIDE fix truncated cite sha on P5 line (worker typo, checker caught it)
+06:05:50 step 5 EXIT 0 checks 2/2 after cite fix (first run check1 exit1 truncated sha)
+06:05:57 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U12S2-noema-REG6 --no-commit
+06:05:57 step 6 EXIT 2 seal
+06:06:06 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U12S2-noema-REG6 --output plans/job_instances/PDF-SEG-CONTEXT-U12S2-noema-REG6/context_pack.md --no-commit
+06:06:06 step 6 EXIT 0 seal with --output
+06:06:16 step 7 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+06:06:32 step 7 EXIT 0 asks open 45 lens communication
+06:06:57 step 8 RUN write TLDR 20261217-0600.md with asks append
+06:06:57 step 8 EXIT 0 TLDR written
+06:07:11 step 9 RUN python3 plans/context/jobcommit.py TLDR-0600 --files instance pack note TLDR log asks --author ravi
+06:07:11 step 9 EXIT 0 jobcommit TLDR-0600 queued

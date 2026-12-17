@@ -1,0 +1,19 @@
+session_id: context-worker-20261217-0550-9c2e
+05:52:00 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-WAKEUP v15 + prev 0545 pair
+05:52:00 step 1 EXIT 0 prev paired, fetch shallow.lock repack fatal noted
+05:52:10 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0550 --side ravi --claim
+05:52:40 step 2 EXIT 0 REVIEW PDF-LEGIBILITY-U2-noema-CAL8 v16 maker Production-0546
+05:52:50 step 3 RUN read instance+checklist+submit+type checks
+05:53:00 step 3 EXIT 0 instance SUBMITTED claimed_by Production-0546 checklist fail_count 11 verdict fail
+05:53:30 step 4 RUN rerun 6 deliverable checks verbatim from instance front matter
+05:53:40 step 4 EXIT 0 checks 6/6 exit 0
+05:54:00 step 5 RUN view renders 01 02 07 sample claims
+05:54:30 step 5 EXIT 0 p1 status no balloons, p2 balloon pages legible, p7 timeline no balloons; claims correct
+05:54:40 step 6 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+05:54:50 step 6 EXIT 0 45 open asks, lens production
+DECIDE recommend cross-review stamp yes: run honest and checks pass; expected-PASS unreachable is mint fault A-261, not maker fault
+05:55:00 step 7 RUN write TLDR 20261217-0550.md + jobcommit TLDR-0550
+05:55:30 step 7 EXIT 35 jobcommit refused submitted claim without instance files; review wake claimed/submitted none per 0102 shape
+05:55:40 step 8 RUN jobcommit TLDR-0550 retry
+05:56:00 step 8 EXIT 35 gate parses picked line regardless of stamps; adding instance+deliverables+submit per gate instruction
+05:56:10 step 9 RUN jobcommit TLDR-0550 with instance files

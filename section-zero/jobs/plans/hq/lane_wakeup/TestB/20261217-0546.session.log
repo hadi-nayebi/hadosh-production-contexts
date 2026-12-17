@@ -1,0 +1,12 @@
+session_id: testb-worker-20261217-0546-a1
+05:46:54 step 1 RUN git fetch repo + asks seen/open + lane_wake claim
+05:46:56 step 1 EXIT 0 fetch+asks done, see output captured in run
+05:47:14 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0546 --side ravi --claim
+05:47:46 step 2 EXIT 0 lane_wake output in scratch
+05:48:03 step 3 RUN mint_critique audit PDF-SEG-DRAFT-U4S1-noema-CAL + read pair fm
+05:48:03 step 3 EXIT 0 audit+pair read
+05:48:44 step 4 RUN jobs.py critique pass3 flagged + asks add
+05:48:45 step 4 EXIT 0 critique recorded (see exit above)
+05:49:27 DECIDE picked none shape: critique pass3 already recorded by Context 10:48:21Z same flagged verdict, duplicate offer A-302 family; own audit confirms flags
+05:49:27 step 5 RUN write TLDR + jobcommit TLDR-B0546
+05:49:28 step 5 EXIT 0 TLDR written, jobcommit attempted

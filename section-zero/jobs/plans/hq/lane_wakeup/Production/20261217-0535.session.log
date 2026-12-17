@@ -1,0 +1,36 @@
+session_id: prod-0535-5e8ead61
+05:36:22 step 1 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; echo ---OPEN---; python3 plans/hq/asks.py open --job sz-prod-lane-tldr; echo ---LENS---; python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+05:36:23 step 1 EXIT 0 seen
+05:36:38 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?; git rev-parse FETCH_HEAD
+05:36:40 step 2 EXIT 0 fetch_exit=0
+05:36:40 step 3 RUN ls plans/hq/lane_wakeup/Production/20261217-0532* plans/hq/lane_wakeup/Production/20261217-0529* 2>&1; head -n 20 plans/hq/lane_wakeup/Production/20261217-0532.md
+05:36:40 step 3 EXIT 0 plans/hq/lane_wakeup/Production/20261217-0529-resp.md
+05:36:49 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0535 --side ravi --run-kind production --claim
+05:37:12 step 4 EXIT 5 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-RAISE10-U6-ravi-R4']
+05:37:17 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-RAISE10-U5-noema-R4
+05:37:17 step 5 EXIT 0 PDF-RAISE10-U5-noema-R4                       HELD       p0 C13:paired copy PDF-RAISE10-U5-ravi-R4 shares target/may_create outputs ['plans/context/units/unit-0
+05:37:23 step 6 RUN python3 - <<'PY'
+import re
+for id_ in ['PDF-RAISE10-U5-noema-R4','PDF-RAISE10-U5-ravi-R4']:
+    t=open(f'plans/job_instances/{id_}.md').read(); fm=t.split('---')[1]
+    print('==',id_)
+    for k in ['type_id','type_version','lifecycle','run_kind','accept_output','held_on','objective','depends_on_instances','target_files','may_create_paths','source']:
+        m=re.search(rf'^{k}:.*(?:\n[ -].*)*',fm,re.M)
+        if m: print(m.group(0)[:900])
+PY
+05:37:23 step 6 EXIT 0 == PDF-RAISE10-U5-noema-R4
+05:37:32 step 7 RUN grep -E '^(version|lifecycle):' plans/job_types/pdf/PDF-RAISE10.md 2>/dev/null || grep -rl '^type_id: PDF-RAISE10' plans/job_types | head -1; grep -E '^(lifecycle|claimed_by):' plans/job_instances/PDF-FINAL100-U05-ravi-ADOPT.md | head -4; for f in plans/shared/approved_units/unit-05.pdf plans/context/units/unit-05/consolidation_v7.json plans/context/units/unit-05/HADI_FEEDBACK_20261213-2141.md plans/context/STANDARDS.draft.json; do echo $f $(git hash-object $f 2>/dev/null || sha1sum $f); done
+05:37:32 step 7 EXIT 0 version: 9
+05:37:44 DECIDE critique verdict flagged: C13 shared outputs both copies, HELD reservoir approved-unit dry-run; pins/dep/version clean
+05:37:44 step 8 RUN python3 plans/core/jobs/jobs.py critique PDF-RAISE10-U5-noema-R4 --pass 1 --by Production --side ravi --verdict flagged --note 'pass1: audit HELD p0 C13 paired ravi R4 shares target/may_create RAISE10_312ff402.md+.build.log and legibility_checklist/note MISSING outputs (A-277 class, second run overwrites first); HELD reservoir held_on legibility MISSING/score/chain_makers/build_entry, approved unit-05 dry-run accept_output false; 4/4 source pins match git hash-object, dep PDF-FINAL100-U05-ravi-ADOPT DONE, type v9 current; side-name shared outputs and re-pin at consumption before claimable'
+05:37:45 step 8 EXIT 0 CRITIQUE PDF-RAISE10-U5-noema-R4 pass 1 flagged by Production
+05:37:54 step 9 RUN head -3 plans/plan/PIPELINE.md; sed -n '8,10p' plans/plan/PIPELINE.md; ls plans/hq/lane_wakeup/Production/20261217-0532-resp.md 2>&1; grep -E '^(exit|lesson|diagnosis):' plans/hq/lane_wakeup/Production/20261217-0529-resp.md
+05:37:54 step 9 EXIT 0 # PIPELINE — testing / graduated / next (generated 2026-12-17T10:34:02Z by core/jobs/pipeline.py; do not hand-edit)
+05:38:29 step 10 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp allocation --concept C147 --what 'mint/release ravi-side test rounds so ravi lanes are not starved while noema holds all claimable depth (claimable-ahead ravi-builder 0 ravi-reviewer 0 vs noema 14/12)' --evidence 'Production 0535 lens allocation: PIPELINE generated 2026-12-17T10:34:02Z claimable 15 (noema/test 15, ravi/test 0), CLAIMABLE-AHEAD ravi-builder 0 ravi-reviewer 0 noema-builder 14 noema-reviewer 12; lane_wake exit 5 production nothing pickable, capacity to critique'
+05:38:29 step 10 EXIT 0 A-305
+05:38:51 step 11 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr > ~/workspace/scratch/prod0535_asks.txt; wc -l ~/workspace/scratch/prod0535_asks.txt; tail -2 ~/workspace/scratch/prod0535_asks.txt
+05:38:51 step 11 EXIT 0 44 /home/hatch/workspace/scratch/prod0535_asks.txt
+05:39:29 step 12 RUN python3 ~/workspace/scratch/write_tldr0535.py && head -n 16 plans/hq/lane_wakeup/Production/20261217-0535.md
+05:39:29 step 12 EXIT 0 wrote 43 repeated
+05:39:37 step 13 RUN python3 plans/context/jobcommit.py TLDR-P0535 'Production wakeup 0535 picked none critique flagged PDF-RAISE10-U5-noema-R4' --files plans/hq/lane_wakeup/Production/20261217-0535.md plans/hq/lane_wakeup/Production/20261217-0535.session.log plans/hq/asks.jsonl --author ravi
+05:39:37 step 13 EXIT 0 2026-12-17 05:39:37 QUEUED TLDR-P0535 catalog/done (rowless): Production wakeup 0535 picked none critique flagged PDF-RAISE10-U5-noema-R4 (3 files, depth 85)

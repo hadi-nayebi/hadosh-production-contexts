@@ -1,0 +1,20 @@
+session_id: ctx-worker-20261217-0617-5c865cc8
+06:17:28 step 1 RUN read OPS-LANE-WAKEUP v15 + previous 0613 TLDR/log
+06:17:28 step 1 EXIT 0 type v15, previous picked review REG8, resp-debt known
+06:17:37 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:17:40 step 2 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+06:17:49 step 3 RUN asks.py seen/open/lens --job sz-ctx-lane-tldr
+06:17:49 step 3 EXIT 0 asks saved scratch
+06:17:56 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0617 --side ravi --claim
+06:18:32 step 4 EXIT 0 lane_wake output scratch
+06:18:59 step 5 RUN read instance+partner+type deliverables, ls deliverable dirs
+06:19:17 step 6 RUN 5 deliverable checks verbatim + source pins
+06:19:26 step 6 EXIT 0 checks rerun
+06:20:02 step 7 RUN view noema+ravi P12 plates side by side
+06:20:02 step 7 EXIT 0 counted 13 heads noema, clusters icon vs partner dotted
+06:20:02 DECIDE checks 5/5 pins 4/4 composition kept 13 origin arrows boat+house void no text; icon-cluster divergence is finding not reject (family clusters briefed, no lettering)
+06:20:32 step 5 EXIT 0 instance IN_REVIEW TestB-0612 partner DONE
+06:20:32 step 8 RUN assemble TLDR 20261217-0617.md with asks lines
+06:20:32 step 8 EXIT 0 TLDR written
+06:20:46 step 9 RUN jobcommit TLDR-0617
+06:20:48 step 9 EXIT 0 2026-12-17 06:20:48 QUEUED TLDR-0617 report/done: Context 0617 wakeup review PDF-PANEL-IMAGE-U7S4P12-noema-REG3 (4 files, depth 188) 

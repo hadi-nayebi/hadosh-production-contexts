@@ -98,7 +98,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U6-ravi-R4
 type_version: 9
-lifecycle: BLOCKED
+lifecycle: INVALIDATED
 held_on: infeasible-raise-headroom-reclaim-unchanged
 objective: 'Test round R4 PDF-RAISE10 v9 (accept_output false; R3 invalidated: legibility gate pinned git-blob sha vs checklist sha256, noema side pinned HELD PDF-LEGIBILITY-U6-noema-R10, placeholder build_entry,
   empty chain_makers, neighbours only inside changes check): raise unit-06 PDF plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf (sha256 430976d4821ab4af7edf955ab086e9a448d78fbecca3acc83b9da087e68338d2,
@@ -203,9 +203,11 @@ history:
 - 2026-12-17T10:02:00+00:00 PENDING->CLAIMABLE inputs ready
 - 2026-12-17T10:04:36+00:00 CLAIMABLE->CLAIMED by Production-0502
 - 2026-12-17T10:06:11+00:00 CLAIMED->BLOCKED infeasible-raise-headroom-reclaim-unchanged
-kill_at: '2026-12-17T10:24:36+00:00'
+- '2026-12-17T11:10:18+00:00 BLOCKED->INVALIDATED A-307 infeasible objective: work 74.35 headroom 4.65 < pdf_raise_min 5 and objective >=10; superseded by R5 cap-landing final raise'
+kill_at: '2026-12-17T11:28:43+00:00'
 skill_path: plans/job_types/_skills/PDF-RAISE10.skill.md
 skill_sha: a3dd52eed574208ab8651d6d7681d9ba6b41aa48ba73e68e63dc58ea6a8cd6d9
+paused_minutes: 64.1
 ---
 
 # PDF-RAISE10 — Review-edit a unit PDF to raise its honest score by about 10

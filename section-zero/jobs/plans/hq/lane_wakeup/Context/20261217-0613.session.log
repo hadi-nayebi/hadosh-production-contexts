@@ -1,0 +1,24 @@
+session_id: ctx-worker-20261217-0613-441b4077
+06:13:19 step 1 RUN cd ~/workspace/section-zero/polish && mkdir -p plans/hq/lane_wakeup/Context && head OPS-LANE-WAKEUP.md
+06:13:19 step 1 EXIT 0 type v15 read, stamp 20261217-0613
+06:13:30 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+06:13:31 step 2 EXIT 0 fetch done
+06:13:39 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+06:13:40 step 3 EXIT 0 asks saved scratch
+06:13:48 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0613 --side ravi --claim
+06:14:35 step 4 EXIT 0 lane_wake output scratch
+06:14:46 step 5 RUN read instance PDF-SEGMENT-U14-noema-REG8 + partner + type deliverables
+06:14:46 step 5 EXIT 0 instance read
+06:14:59 step 6 RUN 3 deliverable checks verbatim + source pins
+06:15:00 step 6 EXIT 0 checks rerun
+06:15:13 step 7 RUN jq segments summary noema vs ravi partner vs PROD + submit note + partner objective
+06:15:13 step 7 EXIT 0 comparison done
+06:15:18 step 8 RUN cat segments.json + transcript beats
+06:15:19 step 8 EXIT 0 read
+06:15:45 step 9 RUN asks.py add partner objective REG6 label
+06:15:45 step 9 EXIT 0 ask added
+06:16:13 DECIDE segment boundaries defensible scene reads, panels identical all plans; divergence is type ambiguity finding not maker fail
+06:16:13 step 10 RUN assemble TLDR 20261217-0613.md with asks lines
+06:16:13 step 10 EXIT 0 TLDR written
+06:16:13 step 11 RUN jobcommit TLDR-0613
+06:16:23 step 11 EXIT 0 queued TLDR-0613 depth 174

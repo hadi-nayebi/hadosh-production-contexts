@@ -1,0 +1,82 @@
+session_id: prod-0546-ba47cc1b
+05:47:04 DECIDE stamp 0546 worker Production-0546 prev 0542 resp present exit:none
+05:47:04 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit:$?; git rev-parse --short=10 FETCH_HEAD
+05:47:06 step 1 EXIT 0
+05:47:15 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+05:47:15 step 2 EXIT 0
+05:47:15 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+05:47:15 step 3 EXIT 0
+05:47:15 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+05:47:15 step 4 EXIT 0
+05:47:24 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0546 --side ravi --run-kind production --claim
+05:48:01 step 5 EXIT 0
+05:48:17 DECIDE claimed other-side test CAL8 via claim-deadline; read history files + instance fills before running
+05:48:17 step 6 RUN bash -c sed -n "1,120p" plans/job_instances/PDF-LEGIBILITY-U2-noema-CAL8.md
+05:48:17 step 6 EXIT 0
+05:48:22 step 7 RUN bash -c grep -E "^(checklist_file|pdf_file|pdf_sha256|record_file|panel_ids|maker_run|chain_makers|rule_ids|fix_type_ids|render_prefix|render_file|lead_inbox|min_caption_px|expected_pages|banned_fonts|claimed_by|claimed_at|run_kind|side|lane):" plans/job_instances/PDF-LEGIBILITY-U2-noema-CAL8.md; ls -la plans/job_instances/PDF-LEGIBILITY-U2-noema-CAL8/ 2>&1; ls plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL8/ 2>&1; cat plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL8/checklist.json 2>/dev/null
+05:48:22 step 7 EXIT 0
+05:48:30 step 8 RUN bash -c for p in plans/context/units/unit-02-APPROVED-v5.pdf plans/job_instances/PDF-LEGIBILITY-U2-noema-CAL8/anchor-record.txt plans/context/units/unit-02/STAMPS.md plans/context/STANDARDS.draft.json; do echo "$p $(git hash-object $p)"; done; pdfinfo plans/context/units/unit-02-APPROVED-v5.pdf | head -20; pdffonts plans/context/units/unit-02-APPROVED-v5.pdf; cat plans/job_instances/PDF-LEGIBILITY-U2-noema-CAL8/anchor-record.txt
+05:48:30 step 8 EXIT 0
+05:48:36 step 9 RUN pdftoppm -png -scale-to-x 400 -scale-to-y -1 plans/context/units/unit-02-APPROVED-v5.pdf plans/job_instances/PDF-LEGIBILITY-U2-noema-CAL8/render
+05:48:38 step 9 EXIT 0
+05:48:48 step 10 RUN python3 -c 
+from PIL import Image, ImageDraw
+import glob
+fs=sorted(glob.glob('plans/job_instances/PDF-LEGIBILITY-U2-noema-CAL8/render-*.png'))
+sheet=Image.new('RGB',(1600,283*4+80),'white'); d=ImageDraw.Draw(sheet)
+for i,f in enumerate(fs):
+    im=Image.open(f); x=(i%4)*400; y=(i//4)*(283+20)
+    sheet.paste(im,(x,y+20)); d.text((x+5,y+5),f'p{i+1}',fill='red')
+sheet.save('/home/hatch/workspace/scratch/prod0546-contact.png')
+print(sheet.size)
+
+05:48:48 step 10 EXIT 0
+05:49:06 step 11 RUN bash -c pdftoppm -png -f 2 -l 6 -scale-to-x 1600 -scale-to-y -1 plans/context/units/unit-02-APPROVED-v5.pdf ~/workspace/scratch/prod0546-hi && python3 - <<PY
+from PIL import Image
+import glob
+for f in sorted(glob.glob("/home/hatch/workspace/scratch/prod0546-hi-*.png")):
+    im=Image.open(f); print(f, im.size)
+    # top-left balloon region approx
+    im.crop((80,40,900,260)).save(f.replace("hi-","crop-"))
+PY
+ls ~/workspace/scratch/prod0546-crop-*.png
+05:49:24 step 11 EXIT 0
+05:49:42 step 12 RUN bash -c which tesseract; python3 - <<PY
+from PIL import Image
+import numpy as np
+# balloon interior crop p2 hi: estimate dark ink rows in top balloon
+im=np.array(Image.open("/home/hatch/workspace/scratch/prod0546-hi-02.png").convert("L"))
+# region x 150-850 y 60-230 (1600w)
+reg=im[50:240,120:900]
+dark=reg<80
+rows=np.where(dark.any(axis=1))[0]
+print("dark row spans:")
+start=rows[0]; prev=rows[0]
+for r in rows[1:]:
+    if r-prev>3:
+        print(start+50,prev+50,prev-start+1)
+        start=r
+    prev=r
+print(start+50,prev+50,prev-start+1)
+PY
+05:49:43 step 12 EXIT 0
+05:49:55 step 13 RUN python3 -
+05:49:56 step 13 EXIT 0
+05:50:23 step 14 RUN bash -c head -c 1200 plans/job_types/_later/PDF-LEGIBILITY.md; echo; grep -E "^(lifecycle|claimed_by):" plans/job_instances/PDF-LEGIBILITY-U3-ravi-CAL8.md plans/job_instances/PDF-LEGIBILITY-U2-ravi-CAL8.md; head -20 plans/hq/lane_wakeup/TestB/20261217-0542.md; head -20 plans/hq/lane_wakeup/TestB/20261217-0542-resp.md
+05:50:23 step 14 EXIT 0
+05:50:56 DECIDE p2-p6 pass caption_px 4.5 (18px ink at 1600w, conservative x-height floor, normalised 12.15>=9); p1+p7-p16 no balloon lettering caption_px null fail V43 fix PDF-ASSEMBLE; fail_count 11 verdict fail, expected-PASS calibration fault not approved-unit quality
+05:50:56 step 15 RUN python3 -
+05:50:56 step 15 EXIT 0
+05:51:07 step 16 RUN python3 -
+05:51:08 step 16 EXIT 0
+05:51:24 step 17 RUN python3 plans/core/jobs/jobs.py seal PDF-LEGIBILITY-U2-noema-CAL8 --output plans/job_instances/PDF-LEGIBILITY-U2-noema-CAL8/checklist.json
+05:51:34 step 17 EXIT 0
+05:51:42 step 18 RUN python3 plans/hq/asks.py add --job sz-prod-lane-tldr --kind MINT --resp production --concept C317 --what mint LEGIBILITY anchor calibration with balloon-pages-only panel_ids or an explicit no-lettering page shape, so expected-PASS anchors can pass: U2 CAL8 every-page ids include p1 status + p7-p16 timeline/description/appendix with no balloons, pass-with-null refused, verdict fail 11/16 by construction on Hadi-approved PDF (same class U3 CAL8 fail 13/19) --evidence Production 0546 PDF-LEGIBILITY-U2-noema-CAL8 checks 6/6, balloon p2-p6 4.5px@400 normalised 12.15>=9 pass, p1+p7-p16 caption_px null fail, ENG-seal-05512555 queued; ravi copy same fail_count 11
+05:51:42 step 18 EXIT 0
+05:52:39 step 19 RUN python3 write-TLDR-20261217-0546
+05:52:39 step 19 EXIT 0 TLDR written
+05:52:48 step 20 RUN python3 plans/context/jobcommit.py TLDR-P0546 "Production wakeup 0546 PDF-LEGIBILITY-U2-noema-CAL8 submitted" --files plans/hq/lane_wakeup/Production/20261217-0546.md plans/hq/lane_wakeup/Production/20261217-0546.session.log plans/hq/asks.jsonl --author ravi
+05:52:48 step 20 EXIT 0 jobcommit
+05:53:01 DECIDE step20 jobcommit REFUSED exit35 instance not in files; retry step21 with instance+checklist+renders+submit (log EXIT line above mis-recorded 0 after cat)
+05:53:01 step 21 RUN python3 plans/context/jobcommit.py TLDR-P0546 --files instance+deliverables+TLDR+log+asks
+05:53:02 step 21 EXIT 0 jobcommit retry

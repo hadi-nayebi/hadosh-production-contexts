@@ -1,0 +1,64 @@
+session_id: context-worker-20261217-0555-36ec
+05:55:33 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs; echo fetch_exit=$?
+05:55:36 step 1 EXIT 0 fetch_exit=0
+05:55:42 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0555 --side ravi --claim
+05:56:14 step 2 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1']
+05:56:34 step 3 RUN sed -n '1,120p' plans/job_instances/PDF-SEGMENT-U12-noema-REG7.md
+05:56:34 step 3 EXIT 0 ---
+05:56:39 step 4 RUN for f in plans/job_instances/PDF-SEGMENT-U14-ravi-REG8.md plans/job_instances/PDF-SEGMENT-U12-ravi-REG7.md plans/hq/lane_wakeup/TestB/20261217-0338.md plans/hq/lane_wakeup/TestB/20261217-0407-resp.md plans/hq/lane_wakeup/TestB/20261217-0407.md plans/job_types/_later/PDF-SEGMENT.md; do echo ==$f; grep -E '^(lifecycle|claimed_by|picked|decision|exit|lesson|findings|output):' $f | head -8; done; echo ==transcript; cat plans/context/units/unit-12/TRANSCRIPT_LOCKED.md
+05:56:39 step 4 EXIT 0 ==plans/job_instances/PDF-SEGMENT-U14-ravi-REG8.md
+05:56:55 step 5 RUN grep -nE 'SEG_KEYS|PANEL_KEYS|CONSOL|segment_keys|panel_keys|\"segments\"|\"panels\"|\"consolidations\"' plans/core/jobs/pdf_segment_check.py | head -40; ls plans/job_instances/PDF-SEGMENT-U12-noema-REG7/ 2>&1; grep -E '^(claimed_by|claimed_at|lifecycle):' plans/job_instances/PDF-SEGMENT-U12-noema-REG7.md; git hash-object plans/context/units/unit-12/TRANSCRIPT_LOCKED.md plans/context/compartments/unit-12.json plans/context/STANDARDS.draft.json
+05:56:55 step 5 EXIT 0 16:   "segments": [{"id": "S1", "beats": ["B001", "B002"],
+05:57:07 step 6 RUN mkdir -p plans/job_instances/PDF-SEGMENT-U12-noema-REG7 && python3 - <<'PY'
+import json,pathlib
+segs=[
+ ('S1',['B099','B099.1','B099.2'],'bank ambiguity posed and plain adding shown unable to tell the two banks apart'),
+ ('S2',['B099.3','B100','B100.1'],'turn from problem to remedy: context, earlier directions, bank borrowing from them'),
+ ('S3',['B100.2','B100.3','B100.4'],'borrowing generalises: every word from every earlier word, unequal amounts, repeated passes'),
+ ('S4',['B101','B101.1','B101.2'],'the looking back is named attention, bounded by the context window, opening the knobs question'),
+ ('S5',['B102','B102.1','B102.2','B102.3'],'setting the knobs: translations run out, next-word guessing supplies equations, hinge to prediction'),
+]
+out={'transcript_sha':'f3992f4494fbbc916955c9bb46e9fb8381077e23','unit':'unit-12','segments':[]}
+p=0
+for sid,beats,why in segs:
+    panels=[]
+    for b in beats:
+        p+=1; panels.append({'id':f'P{p}','beats':[b]})
+    out['segments'].append({'id':sid,'beats':beats,'panels':panels,'consolidations':[],'boundary_reason':why})
+pathlib.Path('plans/job_instances/PDF-SEGMENT-U12-noema-REG7/segments.json').write_text(json.dumps(out,indent=1)+chr(10))
+pathlib.Path('plans/hq/inbox_noema/PDF-SEGMENT-U12-noema-REG7-submit.md').write_text('instance: PDF-SEGMENT-U12-noema-REG7\nunit: unit-12\nsegments: 5\ntranscript_sha: f3992f4494fbbc916955c9bb46e9fb8381077e23\nresult: segments written and checked\n')
+print('segments 5 panels',p)
+PY
+05:57:07 step 6 EXIT 0 segments 5 panels 16
+05:57:20 step 7 RUN python3 plans/core/jobs/pdf_segment_check.py plans/job_instances/PDF-SEGMENT-U12-noema-REG7/segments.json --transcript plans/context/units/unit-12/TRANSCRIPT_LOCKED.md --standards plans/context/STANDARDS.draft.json --note plans/hq/inbox_noema/PDF-SEGMENT-U12-noema-REG7-submit.md --unit-from plans/context/compartments/unit-12.json
+05:57:20 step 7 EXIT 1 segment 0 (S1): boundary_reason on the first segment (no boundary precedes it)
+05:57:20 step 8 RUN bash -c "test $(git hash-object plans/context/units/unit-12/TRANSCRIPT_LOCKED.md) = f3992f4494fbbc916955c9bb46e9fb8381077e23 && jq -e --arg s f3992f4494fbbc916955c9bb46e9fb8381077e23 '.transcript_sha == \$s' plans/job_instances/PDF-SEGMENT-U12-noema-REG7/segments.json"
+05:57:20 step 8 EXIT 0 true
+05:57:20 step 9 RUN test -s plans/hq/inbox_noema/PDF-SEGMENT-U12-noema-REG7-submit.md && python3 plans/core/jobs/asset_checks.py note plans/hq/inbox_noema/PDF-SEGMENT-U12-noema-REG7-submit.md --instance PDF-SEGMENT-U12-noema-REG7 --require unit,segments,transcript_sha,result --words result:3 --no-failed --exact-keys && python3 plans/core/jobs/asset_checks.py record-eq plans/hq/inbox_noema/PDF-SEGMENT-U12-noema-REG7-submit.md --equal 'unit=unit-12;transcript_sha=f3992f4494fbbc916955c9bb46e9fb8381077e23'
+05:57:20 step 9 EXIT 0 OK note names PDF-SEGMENT-U12-noema-REG7 with 4 keys
+05:57:27 step 10 RUN grep -n -A12 -B2 boundary_reason plans/core/jobs/pdf_segment_check.py | head -60
+05:57:27 step 10 EXIT 0 18-                 "consolidations": [{"panel": "P1", "beats": ["B001", "B002"], "why": "one idea"}]},
+05:57:48 step 11 RUN python3 - <<'PY'
+import json,pathlib
+p=pathlib.Path('plans/job_instances/PDF-SEGMENT-U12-noema-REG7/segments.json'); d=json.loads(p.read_text())
+for i,s in enumerate(d['segments']):
+    why=s.pop('boundary_reason')
+    if i: s['boundary_reason']={'criterion':'argument','beat':s['beats'][0],'why':why}
+p.write_text(json.dumps(d,indent=1)+chr(10)); print('boundary_reason objects fixed')
+PY
+05:57:48 step 11 EXIT 0 boundary_reason objects fixed
+05:57:49 step 12 RUN python3 plans/core/jobs/pdf_segment_check.py plans/job_instances/PDF-SEGMENT-U12-noema-REG7/segments.json --transcript plans/context/units/unit-12/TRANSCRIPT_LOCKED.md --standards plans/context/STANDARDS.draft.json --note plans/hq/inbox_noema/PDF-SEGMENT-U12-noema-REG7-submit.md --unit-from plans/context/compartments/unit-12.json
+05:57:49 step 12 EXIT 0 PASS
+05:57:55 step 13 RUN python3 plans/core/jobs/jobs.py --help 2>&1 | head -40
+05:57:55 step 13 EXIT 0 usage: jobs.py [-h]
+05:57:58 step 14 RUN python3 plans/core/jobs/jobs.py seal --help
+05:57:58 step 14 EXIT 0 usage: jobs.py seal [-h] --output OUTPUT [--no-commit] instance
+05:58:11 step 15 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx0555-seen.txt 2>&1; echo seen=$?; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx0555-open.txt 2>&1; echo open=$?; wc -l ~/workspace/scratch/ctx0555-seen.txt ~/workspace/scratch/ctx0555-open.txt; head -5 ~/workspace/scratch/ctx0555-open.txt
+05:58:11 step 15 EXIT 0 seen=0
+05:58:11 step 16 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+05:58:11 step 16 EXIT 0 growth
+05:58:21 step 17 RUN python3 plans/core/jobs/jobs.py seal PDF-SEGMENT-U12-noema-REG7 --output plans/job_instances/PDF-SEGMENT-U12-noema-REG7/segments.json
+05:58:22 step 17 EXIT 0 PDF-SEGMENT-U12-noema-REG7 REGRESSION round REG7 (graduated PDF-SEGMENT v16 re-tested; run_kind test, no star, accept_output false - output NOT accepted into production unless a le
+05:59:15 DECIDE 5 segments at argument turns, 16 single-beat panels (each beat distinct picture), boundary_reason objects on S2-S5
+05:59:26 step 18 RUN python3 plans/context/jobcommit.py TLDR-0555 'Context wakeup 0555 PDF-SEGMENT-U12-noema-REG7 submitted' --files plans/job_instances/PDF-SEGMENT-U12-noema-REG7.md plans/job_instances/PDF-SEGMENT-U12-noema-REG7/segments.json plans/hq/inbox_noema/PDF-SEGMENT-U12-noema-REG7-submit.md plans/hq/lane_wakeup/Context/20261217-0555.md plans/hq/lane_wakeup/Context/20261217-0555.session.log plans/hq/asks.jsonl --author ravi
+05:59:27 step 18 EXIT 0 2026-12-17 05:59:27 QUEUED TLDR-0555 catalog/done (rowless): Context wakeup 0555 PDF-SEGMENT-U12-noema-REG7 submitted (6 files, depth 2)

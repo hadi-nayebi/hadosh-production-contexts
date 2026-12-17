@@ -1,0 +1,25 @@
+session_id: fe2d9146-b483-4ccc-b5ee-edb550578963
+05:59:23 step 1 RUN date; ls OPS-LANE-WAKEUP.md; ls Production lane dir
+05:59:23 step 1 EXIT 0 stamp 20261217-0559, type and lane dir present
+05:59:30 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+05:59:33 step 2 EXIT 0 fetch exit 0 but gc.log/shallow.lock repack fatal in stderr
+06:00:00 step 3 RUN read OPS-LANE-WAKEUP.md v15 and prev Production 20261217-0554.md and plans AGENTS files
+06:00:10 step 3 EXIT 0 prev 0554 resp now present; prev picked PDF-RAISE10-U6-noema-R4 BLOCKED headroom infeasible
+06:00:43 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0559 --side ravi --run-kind production --claim
+06:01:23 step 4 EXIT 0 CLAIMED PDF-SEGMENT-U14-noema-REG8 other-side 35m CLAIM-Production-0559 queued, kill 11:21:10Z
+06:02:00 step 5 RUN read instructions file 687 lines; grep instance front matter
+06:02:18 step 6 RUN verify 3 source pins hash-object; read transcript; unit id
+06:02:47 step 7 RUN inspect pdf_segment_check.py schema keys (not partner/prod segments)
+06:03:54 step 8 RUN write segments.json 5 segments 10 panels and submit note segments:5
+DECIDE cut S1 question+single-number-fails, S2 direction+dimensions, S3 answer landing consolidated hold, S4 transformers+timeline preview, S5 invitation+picture-comes; partner/PROD segments not read
+06:04:04 step 9 RUN 3 deliverable checks verbatim
+06:04:17 step 9 EXIT 0 checks 3/3, segments 5 panels 10 beats B106-B107.4 complete order
+06:04:17 step 10 RUN python3 plans/core/jobs/jobs.py --help / seal help
+06:04:22 step 11 RUN python3 plans/core/jobs/jobs.py seal PDF-SEGMENT-U14-noema-REG8 --output plans/job_instances/PDF-SEGMENT-U14-noema-REG8/segments.json
+06:04:33 step 12 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+06:04:54 step 13 RUN lens communication: read Production 20261217-0554-resp.md vs its TLDR findings
+06:04:54 step 13 EXIT 0 resp exit:none no lesson/diagnosis, findings F1-F4 all routed; repeat A-298
+06:05:30 step 14 RUN write TLDR 20261217-0559.md with asks open reprint and lens line
+06:05:30 step 14 EXIT 0 TLDR written checks 3/3
+06:05:40 step 15 RUN python3 plans/context/jobcommit.py TLDR-P0559 --files instance segments submit TLDR session-log asks.jsonl --author ravi
+06:06:00 step 15 EXIT 0 jobcommit queued TLDR-P0559 (see TLDR commit line)
