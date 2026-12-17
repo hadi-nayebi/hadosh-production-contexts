@@ -1,0 +1,12 @@
+session_id: learning-0227-worker-5cd4bb35
+RUN sync merge_sync.py head 5cd4bb35314b3bacc1fbebb3395d3adf1f8f1db1 merged 93 fetched 5+49 exit 0
+RUN read OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema.yaml exit 0
+RUN read previous 20261217-0207 wakeup+resp landed exit 0
+RUN lane_wake.py --lane Learning --worker Learning-0227 --side noema (dry, no --claim) exit 0 injected ravi review
+DECIDE refuse PDF-LEGIBILITY-U9-ravi-R7 wrong side ravi wrong role reviewer not condenser
+RUN census instances 642 claimable 8 builder condenser 0 mint_queue CONDENSE 0 LIAISON 0 exit 0
+BLOCKED no CLAIMABLE side:noema condenser instance; forty-second empty wake
+BLOCKED picker wrong-offer recurrence 5/5 gate owed lane_wake/queue
+SKIP claim commit none picked
+DECIDE bounded audit landed as findings; no mint stars-before-backlog
+DECIDE commit queued TLDR-0227 wakeup+session log only
