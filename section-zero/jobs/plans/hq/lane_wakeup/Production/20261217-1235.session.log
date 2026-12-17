@@ -1,0 +1,10 @@
+session_id: prod-20261217-1235-f871b23f
+12:35:52 step 1 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+12:35:55 step 1 EXIT 0 fetch done (see stderr capture)
+12:35:55 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1235 --side ravi --run-kind production --claim
+12:36:46 step 2 EXIT 4 NONE claimable SKIPPED 2 noema blocked own PDF-FRESH-CHECK-U6-noema-R12
+12:36:46 DECIDE picked none caught up graduation bottleneck no new MINT ask repeats A-208/A-305
+12:36:46 step 3 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+12:37:06 step 3 EXIT 0 asks seen/open/lens communication, 53 repeated
+12:37:06 step 4 RUN python3 plans/context/jobcommit.py TLDR-P1235 wakeup --files TLDR+log --author ravi
+12:37:07 step 4 EXIT 0 jobcommit TLDR-P1235
