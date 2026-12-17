@@ -2958,3 +2958,4 @@
 {"ev": "lens", "job": "sz-noema-liaison", "resp": "communication", "ts": "2026-12-17T20:16:42Z"}
 {"ev": "add", "id": "A-434", "job": "sz-noema-liaison", "kind": "NOEMA", "resp": "communication", "what": "r-1963 local only + DASHBOARD 15:15/MANIFESTO 15:17 blocks cite unnamed next note: decisions not landed to Noema", "evidence": "remote head b04eccd1 15:09 inbox_ravi max r-1962, local r-1963 15:15 answers n-2601/n-2602; main chat seq 36353/36364 noema: next coordinator note", "concept": "C266", "ts": "2026-12-17T20:20:30Z"}
 {"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T20:20:40Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "allocation", "ts": "2026-12-17T20:20:40Z"}

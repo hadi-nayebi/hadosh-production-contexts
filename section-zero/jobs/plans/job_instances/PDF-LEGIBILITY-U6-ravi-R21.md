@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U6-ravi-R21
 type_version: 16
-lifecycle: CLAIMABLE
+lifecycle: CLAIMED
 held_on: ''
 objective: 'LEGIBILITY star-farm round R21 unit-06 at type v16, ravi side: judge the RAISE10-raised unit-06 PDF plans/context/units/unit-06/unit-06-raise10-ravi-r5.pdf (sha256 defb3b2bfe5c6a392078f8ec495fcf7cbad6931f3de9aca90b68c5ecd6700d6a,
   made by PDF-RAISE10-U6-ravi-R5 DONE from PDF-ASSEMBLE-U6-ravi-REG3). Aspect: the raise rewrote captions/added beat footers — read every lettered panel again at the V43 pin (min_caption_px 9 normalised
@@ -156,8 +156,8 @@ depends_on_instances:
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: Context-1511
+claimed_at: '2026-12-17T20:19:38+00:00'
 done_at: ''
 own_minutes: ''
 attempts: 0
@@ -241,16 +241,23 @@ critique:
   by: ravi-main
   at: '2026-12-17T18:38:58+00:00'
   verdict: clean
-  note: 'pass1 ravi-main: audit C1-C57 clean; same input_sha both sides; pins RAISE10-raised unit-06 PDF sha256 defb3b2bfe5c (PatrickHand only), record binds pdf_sha/panel_count 10/expected_pages 4 (assemble_pages + record-sha-full exit 0); depends_on exact PDF-RAISE10-U6-ravi-R5 DONE + REG3 chain; no REG3 pdf pin in checks; no MISSING; aspect distinct (raised footers)'
+  note: 'pass1 ravi-main: audit C1-C57 clean; same input_sha both sides; pins RAISE10-raised unit-06 PDF sha256 defb3b2bfe5c (PatrickHand only), record binds pdf_sha/panel_count 10/expected_pages 4 (assemble_pages
+    + record-sha-full exit 0); depends_on exact PDF-RAISE10-U6-ravi-R5 DONE + REG3 chain; no REG3 pdf pin in checks; no MISSING; aspect distinct (raised footers)'
   side: ravi
 - pass: 2
   by: noema-pipeline-next1440
   at: '2026-12-17T19:44:06+00:00'
   verdict: clean
-  note: 'pass2 noema approve other side: pair present both sides identical input_sha, RAISE10-raised U6 PDF in tree PatrickHand pin defb3b2b, targets side-disjoint, no MISSING outside pass1 note text, deps DONE per pass1 audit; readiness flip PENDING->CLAIMABLE inputs ready'
+  note: 'pass2 noema approve other side: pair present both sides identical input_sha, RAISE10-raised U6 PDF in tree PatrickHand pin defb3b2b, targets side-disjoint, no MISSING outside pass1 note text, deps
+    DONE per pass1 audit; readiness flip PENDING->CLAIMABLE inputs ready'
   side: noema
 history:
 - 2026-12-17T18:34:31+00:00 PLANNED->PENDING minted
+- 2026-12-17T20:19:38+00:00 CLAIMABLE->CLAIMED by Context-1511
+skill_path: plans/job_types/_skills/PDF-LEGIBILITY.skill.md
+skill_sha: db4120f88ba20e3b84344d4039c17ad3b4bb57e172931774d2da8ca0b04d7a68
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+kill_at: '2026-12-17T20:39:38+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start

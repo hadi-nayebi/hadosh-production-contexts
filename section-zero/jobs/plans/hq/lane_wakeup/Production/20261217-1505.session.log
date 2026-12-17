@@ -1,0 +1,22 @@
+session_id: prod-worker-20261217-1505-x7k2
+15:05:50 step 0 RUN date; ls OPS-LANE-WAKEUP.md lane_wake.py asks.py; mkdir -p lane_wakeup/Production
+15:05:50 step 0 EXIT 0 stamp 20261217-1505 files present
+15:06:00 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs (repo)
+15:06:01 step 1 EXIT 0 FETCH_HEAD ee4d1fff9 batch 15:05:28
+15:07:13 step 2 RUN ls -t plans/hq/lane_wakeup/Production/ | head -20
+15:07:13 step 2 EXIT 0 previous 20261217-1453.md with -resp.md present
+15:07:57 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-1505 --side ravi --run-kind production --claim
+15:09:44 step 3 EXIT 0 CLAIMED PDF-SEG-CONTEXT-U7S1-pool-PROD PDF-SEG-CONTEXT@v12 kill 20:29:24Z claim queued CLAIM-Production-1505
+15:11:27 step 4 RUN write context_pack.md + submit.md (critique pass1 exact narration/panels/headers; pass2 no embellishment, purpose story not structural)
+15:11:27 step 4 EXIT 0 files written
+15:11:46 step 5 RUN pdf_checks context + purpose grep; container_checks note
+15:12:19 step 5 EXIT 0 checks 2/2 PASS
+15:12:19 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U7S1-pool-PROD --help-ish probe via seal args from prior wakes
+15:13:14 step 6 RUN python3 plans/core/jobs/jobs.py seal PDF-SEG-CONTEXT-U7S1-pool-PROD --output plans/job_instances/PDF-SEG-CONTEXT-U7S1-pool-PROD/context_pack.md
+15:14:19 step 6 EXIT 0 sealed SUBMITTED ENG-seal-15131640 queued own 3.9
+15:14:19 step 7 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+15:15:37 step 7 EXIT 0 seen/open 63 repeated lens communication
+15:15:37 DECIDE no new ask: kill-scan/blocked-own are standing picker notes routed in actions, re-adding would duplicate
+15:16:24 step 8 RUN write TLDR 20261217-1505.md with asks+lens
+15:16:24 step 8 EXIT 0 written
+15:16:42 step 9 RUN jobcommit TLDR-P1505 instance context_pack submit TLDR session asks.jsonl

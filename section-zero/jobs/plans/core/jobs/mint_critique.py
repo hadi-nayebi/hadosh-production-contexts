@@ -1683,6 +1683,14 @@ def audit(iid, fm, cache, tv):
         if _got != _want:
             f.append(("C12", f"objective declares round {_got} but instance is {_want} (stale remint objective)",
                       "rewrite objective head to the true round, both copies"))
+    # C59 (ENGFIX-1507b): every sibling this audit touched whose front matter would not
+    # parse is named as a finding; the audit of this round continues past it.
+    for _sid in sorted(cache):
+        _sfm = cache[_sid]
+        if _sid != iid and isinstance(_sfm, dict) and _sfm.get("_fm_error"):
+            f.append(("C59", f"sibling {_sid} front matter unparseable ({_sfm['_fm_error']}): "
+                             "pair/dep/producer checks on it are blind",
+                      "fix that instance's front matter, then re-audit"))
     out = []
     for x in f:
         if x not in out:
