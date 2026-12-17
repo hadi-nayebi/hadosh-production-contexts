@@ -101,6 +101,46 @@ _TS = [
 ]
 
 
+# SPRINT SHAPE GATE (Hadi 2026-12-17 14:04 on the 13:58 sprint report: "is
+# this any useful form of report?"). The part Hadi reads, everything above the
+# audit marker, must lead with his live demand recounted by demand_stat.py,
+# name one blocker with what the run did, stay short, and carry no internal
+# ids or promises. Ids and bookkeeping live below the marker.
+SHAPE_JOBS = {"sz-tldr-5min"}
+AUDIT_MARK = "— audit"
+_ID_RE = re.compile(
+    r"\b[rnAD]-\d{2,}\b|\bC\d{3}\b|\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b"
+    r"|\bexit \d+|\w\.py\b|\b[A-Z0-9]+(?:-[A-Z0-9]+)*-(?:ravi|noema)-(?:R|REG|CAL)\d+")
+_PROMISE_RE = re.compile(r"\b(starts? now|will (start|land|run|be)|next wake|going to|about to)\b", re.I)
+
+
+def shape_problem(job, body):
+    if job not in SHAPE_JOBS:
+        return None
+    lines = body.splitlines()
+    try:
+        cut = next(i for i, l in enumerate(lines) if l.strip().startswith(AUDIT_MARK))
+    except StopIteration:
+        return f"no '{AUDIT_MARK}' line: ids and bookkeeping go below it, Hadi's lines above"
+    head = [l for l in lines[1:cut] if l.strip() and "](http" not in l]
+    if not head or not head[0].lstrip().startswith("🎯 ") or "minted" not in head[0]:
+        return "first line after the links must be the 🎯 demand line pasted from demand_stat.py"
+    if not any("Ravi" in l for l in head[:4]) or not any("Noema" in l for l in head[:4]):
+        return "demand block must show Ravi and Noema separately (paste demand_stat.py output)"
+    if not any(l.lstrip().startswith("🚧 Blocker:") and "Did:" in l for l in head):
+        return "missing '🚧 Blocker: <one thing> · Did: <result>' line"
+    if len(head) > 9:
+        return f"{len(head)} lines above the audit marker, max 9 (4 demand + blocker + 3 + 1 spare)"
+    for l in head:
+        m = _ID_RE.search(l)
+        if m:
+            return f"internal id '{m.group(0)}' above the audit marker; move it below '{AUDIT_MARK}'"
+        m = _PROMISE_RE.search(l)
+        if m:
+            return f"promise '{m.group(0)}' reported as a result; report what happened"
+    return None
+
+
 def normalise(text):
     t = text
     for p in _TS:
@@ -170,6 +210,11 @@ def main(argv=None):
                   f"fix the report (or rerun with --fix on the body-file) and "
                   f"deliver the body verbatim, not a summary.", file=sys.stderr)
             return 2
+    problem = shape_problem(a.job, body)
+    if problem:
+        print(f"report_log: SHAPE GATE refused, nothing logged: {problem}. "
+              f"Fix the report file and rerun; deliver it verbatim.", file=sys.stderr)
+        return 2
     rows = [r.strip() for r in re.split(r"[,\s]+", a.rows) if r.strip()]
     form = next((w for w in FORM_WORDS if body.startswith(f"[{w} · ")), "bare")
     rec = {"at": a.at or now_ny(), "job": a.job, "lane": a.lane, "tier": a.tier,
@@ -184,6 +229,13 @@ def main(argv=None):
 def selftest():
     import tempfile
     cases = []  # (label, argv-extra, body, want_exit)
+    OK = ("\n[Scene JSON](https://x) · [Live video](https://y)\n"
+          "🎯 100 PDF jobs: 166/100 minted (83 pairs + 0 one-sided)\n"
+          "   Ravi  83 minted · 61 approved · 61 ready to pick · 0 running\n"
+          "   Noema 83 minted · 65 approved · 60 ready to pick · 1 running\n"
+          "   ⭐ stars 37 · graduated 7/101\n"
+          "🚧 Blocker: 121 jobs ready, 1 running: lanes are not picking · Did: restarted the Context lane, it claimed 2\n"
+          "— audit (Noema/Ravi) —\nr-1930 A-368 c7a3db770 lane_wake.py exit 5\n")
     def run(job, tier, body, fix=False):
         with tempfile.TemporaryDirectory() as td:
             hist, bf = os.path.join(td, "H.jsonl"), os.path.join(td, "r.txt")
@@ -201,7 +253,7 @@ def selftest():
     assert run("sz-tldr-5min", "STANDARD", "Hadi msgs since last run all shared...")[:2] == (2, False)
     assert run("sz-spec-gap-audit", "STANDARD", "Spec-gap audit 14:36 run completed. Deviation: 238")[:2] == (2, False)
     # correct tags pass and log
-    assert run("sz-tldr-5min", "STANDARD", "[TLDR · SPRINT · STANDARD]\nlinks...")[:2] == (0, True)
+    assert run("sz-tldr-5min", "STANDARD", "[TLDR · SPRINT · STANDARD]" + OK)[:2] == (0, True)
     assert run("sz-spec-gap-audit", "MINIMAL", "[TLDR · SPEC-GAP · MINIMAL] deviation 238")[:2] == (0, True)
     assert run("sz-noema-liaison", "MINIMAL", "[TLDR · LIAISON · MINIMAL] Noema: 0 unanswered")[:2] == (0, True)
     assert run("sz-deviation-top10", "STANDARD", "[TLDR · DEVIATION · STANDARD] deviation 238")[:2] == (0, True)
@@ -223,7 +275,7 @@ def selftest():
     assert run("sz-new-job", "FULL", "[TLDR · NEWJOB · FULL] x")[:2] == (0, True)
     assert run("sz-new-job", "FULL", "New job completed. [TLDR · NEWJOB · FULL]")[0] == 2
     # WAKEUP cutover (Hadi 22:19-22:22): new form passes, legacy still passes, WAKE (no UP) refuses
-    assert run("sz-tldr-5min", "STANDARD", "[WAKEUP · SPRINT · STANDARD]\nlinks")[:2] == (0, True)
+    assert run("sz-tldr-5min", "STANDARD", "[WAKEUP · SPRINT · STANDARD]" + OK)[:2] == (0, True)
     assert run("sz-noema-liaison", "MINIMAL", "[WAKEUP · LIAISON · MINIMAL] x")[:2] == (0, True)
     assert run("sz-tldr-5min", "STANDARD", "[WAKE · SPRINT · STANDARD] x")[0] == 2
     assert run("sz-tldr-5min", "FULL", "[WAKEUP · SPRINT · STANDARD] x")[0] == 2
@@ -246,12 +298,26 @@ def selftest():
                            "--body-file", bf, "--history", hist])
             return rc, json.loads(open(hist).read())["form"]
     assert run_form("sz-tldr-5min", "STANDARD",
-                    "[WAKEUP · SPRINT · STANDARD] x") == (0, "WAKEUP")
+                    "[WAKEUP · SPRINT · STANDARD]" + OK) == (0, "WAKEUP")
     assert run_form("sz-tldr-5min", "STANDARD",
-                    "[TLDR · SPRINT · STANDARD] x") == (0, "TLDR")
+                    "[TLDR · SPRINT · STANDARD]" + OK) == (0, "TLDR")
     assert run_form("sz-new-job", "FULL",
                     "[NEWJOB · FULL] x") == (0, "bare")
-    print("report_log selftest 28/28 OK")
+    # SPRINT SHAPE GATE (Hadi 14:04): the 13:58 report verbatim shape refuses
+    W = "[WAKEUP · SPRINT · STANDARD]"
+    old = (W + "\n[Scene JSON](https://x)\n📈 prod 0/h · tests 1/h\n⭐ 104 CLAIMABLE pairs in fresh git head c7a3db770 — star farming starts now\n")
+    assert run("sz-tldr-5min", "STANDARD", old)[:2] == (2, False)                     # no audit marker
+    assert run("sz-tldr-5min", "STANDARD", old + "— audit —\n")[0] == 2                # no demand line first
+    assert run("sz-tldr-5min", "STANDARD", W + OK.replace("🚧 Blocker", "Blocker"))[0] == 2   # no blocker line
+    assert run("sz-tldr-5min", "STANDARD", W + OK.replace("restarted", "r-1930 restarted"))[0] == 2  # note id above marker
+    assert run("sz-tldr-5min", "STANDARD", W + OK.replace("restarted", "c7a3db770 restarted"))[0] == 2  # sha above marker
+    assert run("sz-tldr-5min", "STANDARD", W + OK.replace("restarted", "PDF-LEGIBILITY-U8-ravi-R16 restarted"))[0] == 2  # instance id
+    assert run("sz-tldr-5min", "STANDARD", W + OK.replace("restarted the Context lane, it claimed 2", "star farming starts now"))[0] == 2  # promise
+    assert run("sz-tldr-5min", "STANDARD", W + OK.replace("   Noema 83 minted · 65 approved · 60 ready to pick · 1 running\n", ""))[0] == 2  # one side only
+    assert run("sz-tldr-5min", "STANDARD", W + OK.replace("— audit", "✅ a\n✅ b\n✅ c\n✅ d\n✅ e\n— audit"))[0] == 2  # too long
+    assert run("sz-tldr-5min", "STANDARD", W + OK)[:2] == (0, True)                    # ids below marker fine
+    assert run("sz-spec-gap-audit", "STANDARD", "[WAKEUP · SPEC-GAP · STANDARD] r-1930 c7a3db770")[:2] == (0, True)  # other jobs unaffected
+    print("report_log selftest 39/39 OK")
     return 0
 
 

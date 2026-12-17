@@ -1,0 +1,88 @@
+sha256: 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f
+## Standards
+- T1 PASS p2: captions follow locked concept sphere sequence
+- T2 FAIL p2: static dark plates captions carry meaning no motion
+- T3 PASS p3: twelve thousand dimensions no writing years claim
+- T4 PASS p2: transformers never mentioned nor equated anywhere
+- V1 FAIL p2: concept arrows unlabelled no thirteen direction rig
+- V2 FAIL p2: flat dark cinematic plates no real geometry
+- V3 N/A: standard governs video render or production process, not this static unit PDF
+- V4 FAIL p2: direction arrows glowing lines not cream stickers
+- V5 FAIL p2: dark cinematic plates typed captions no balloons
+- V6 PASS p2: dark void backgrounds consistent across panel scenes
+- V7 PASS p2: two by two grid four panels page
+- V8 N/A: standard governs video render or production process, not this static unit PDF
+- V9 N/A: standard governs video render or production process, not this static unit PDF
+- V10 N/A: standard governs video render or production process, not this static unit PDF
+- V11 N/A: standard governs video render or production process, not this static unit PDF
+- V12 N/A: standard governs video render or production process, not this static unit PDF
+- V13 N/A: standard governs video render or production process, not this static unit PDF
+- V14 N/A: standard governs video render or production process, not this static unit PDF
+- V15 N/A: standard governs video render or production process, not this static unit PDF
+- V16 N/A: standard governs video render or production process, not this static unit PDF
+- V17 N/A: standard governs video render or production process, not this static unit PDF
+- V18 N/A: standard governs video render or production process, not this static unit PDF
+- V19 N/A: standard governs video render or production process, not this static unit PDF
+- V20 N/A: standard governs video render or production process, not this static unit PDF
+- V21 N/A: standard governs video render or production process, not this static unit PDF
+- V22 N/A: standard governs video render or production process, not this static unit PDF
+- V23 N/A: standard governs video render or production process, not this static unit PDF
+- V24 N/A: standard governs video render or production process, not this static unit PDF
+- V25 FAIL p2: local rig arrows unlabelled count unverifiable visually
+- V26 FAIL p2: first rig introduction shows zero direction labels
+- V27 FAIL p4: later direction pictures show no five-to-eight labels
+- V28 N/A: standard governs video render or production process, not this static unit PDF
+- V29 N/A: standard governs video render or production process, not this static unit PDF
+- V30 N/A: standard governs video render or production process, not this static unit PDF
+- V31 N/A: standard governs video render or production process, not this static unit PDF
+- V32 N/A: standard governs video render or production process, not this static unit PDF
+- V33 N/A: standard governs video render or production process, not this static unit PDF
+- V34 N/A: standard governs video render or production process, not this static unit PDF
+- V35 N/A: standard governs video render or production process, not this static unit PDF
+- V36 N/A: standard governs video render or production process, not this static unit PDF
+- V37 N/A: standard governs video render or production process, not this static unit PDF
+- V38 N/A: standard governs video render or production process, not this static unit PDF
+- V39 N/A: standard governs video render or production process, not this static unit PDF
+- V40 N/A: standard governs video render or production process, not this static unit PDF
+- V41 FAIL p2: cinematic plates outside approved computer-space comic range
+- V42 N/A: standard governs video render or production process, not this static unit PDF
+- V43 FAIL p2: no balloon lettering present on panel pages
+- V44 PASS p1: PatrickHand-Regular embedded subset typed lettering throughout
+- S1 N/A: standard governs video render or production process, not this static unit PDF
+- S2 N/A: standard governs video render or production process, not this static unit PDF
+- S3 N/A: standard governs video render or production process, not this static unit PDF
+- S4 N/A: standard governs video render or production process, not this static unit PDF
+- S5 N/A: standard governs video render or production process, not this static unit PDF
+- S6 N/A: standard governs video render or production process, not this static unit PDF
+- S7 N/A: standard governs video render or production process, not this static unit PDF
+- S8 N/A: standard governs video render or production process, not this static unit PDF
+- S9 PASS p1: creator is allowlisted build_unit_pdf.py entry script
+- S10 N/A: standard governs video render or production process, not this static unit PDF
+- S11 N/A: standard governs video render or production process, not this static unit PDF
+- S12 N/A: standard governs video render or production process, not this static unit PDF
+- S13 N/A: standard governs video render or production process, not this static unit PDF
+- S14 N/A: standard governs video render or production process, not this static unit PDF
+- S15 N/A: standard governs video render or production process, not this static unit PDF
+- S16 N/A: standard governs video render or production process, not this static unit PDF
+- S17 N/A: standard governs video render or production process, not this static unit PDF
+- S18 N/A: standard governs video render or production process, not this static unit PDF
+- S19 N/A: standard governs video render or production process, not this static unit PDF
+- S20 N/A: standard governs video render or production process, not this static unit PDF
+## Panels
+- P1 p2 FAIL: cluttered multicolour arrow burst objects unlabelled
+- P2 p2 PASS: golden arrows form glowing hypersphere ball
+- P3 p2 FAIL: no GPT twelve-thousand perpendicular axes readable
+- P4 p2 PASS: dark sphere surface dotted single points
+- P5 p3 PASS: faint vertical path beneath dotted surface
+- P6 p3 PASS: starred sphere surface fills dark panel
+- P7 p3 FAIL: neighbourhood icon chips unreadable glowing glyphs
+- P8 p3 PASS: three figure pairs spaced across sphere
+- P9 p4 PASS: three parallel golden arrows above sphere
+- P10 p4 PASS: boat houses plurality arrows on sphere
+- P11 p4 PASS: silent rise above glowing sphere surface
+- P12 p4 FAIL: cursor paper-plane arrows one huge orange
+- P13 p5 PASS: boats below arrows leaning same way
+- P14 p5 PASS: silent pullback many arrows shared direction
+- P15 p5 PASS: shared golden direction above English caption
+## Panels without a visual
+none

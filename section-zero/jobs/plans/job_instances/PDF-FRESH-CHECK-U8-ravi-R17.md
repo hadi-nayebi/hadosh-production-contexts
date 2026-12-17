@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U8-ravi-R17
 type_version: 12
-lifecycle: CLAIMABLE
+lifecycle: SUBMITTED
 held_on: ''
 objective: 'PDF-FRESH-CHECK v11 round 17, real owed work: unit-08 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf (sha256 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f)
   independently score against transcript/visual/structure standards. Same input both sides. Test output not accepted into production (accept_output false). Minted all-at-once per Hadi 2026-12-17 12:51 EST
@@ -109,13 +109,13 @@ depends_on_instances: []
 parent_instance: ''
 redo_of: ''
 deadline: ''
-claimed_by: ''
-claimed_at: ''
+claimed_by: TestB-1410
+claimed_at: '2026-12-17T19:16:17+00:00'
 maker_run: ''
 held_since: ''
 held_minutes: 0
-done_at: ''
-own_minutes: ''
+done_at: '2026-12-17T19:27:25+00:00'
+own_minutes: 11.1
 attempts: 0
 side: ravi
 run_kind: test
@@ -157,7 +157,15 @@ minted_by: ravi
 history:
 - 2026-12-17T18:02:52+00:00 PLANNED->PENDING minted
 - 2026-12-17T18:05:36+00:00 PENDING->CLAIMABLE inputs ready
-kill_at: ''
+- 2026-12-17T19:16:17+00:00 CLAIMABLE->CLAIMED by TestB-1410
+- 2026-12-17T19:27:25+00:00 CLAIMED->RUNNING
+- 2026-12-17T19:27:25+00:00 RUNNING->SUBMITTED output plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R17/fresh_check_6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f.md
+kill_at: '2026-12-17T19:36:17+00:00'
+skill_path: plans/job_types/_skills/PDF-FRESH-CHECK.skill.md
+skill_sha: f8e7dc10af7a1ca6a202a7848781f45e7765e6d7fd3d435d6be9afd4f962dbfc
+style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
+step_stamps_missing: true
+seal_output: plans/job_instances/PDF-FRESH-CHECK-U8-ravi-R17/fresh_check_6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f.md
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards

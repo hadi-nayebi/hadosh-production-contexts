@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+"""demand_stat.py — line 1 of the SPRINT wakeup report, recomputed from fresh git.
+
+Hadi 2026-12-17 14:04 on the 13:58 sprint report: "is this any useful form of
+report?" The report led with throughput jargon and internal ids, never the
+state of his live demand (12:48: 100 minted PDF-chain test jobs, one shared
+target, cross-approved, picked, starred). This script is the only source of
+that line, so the number is counted, never typed.
+
+Counts PDF-chain TEST instances (run_kind: test; type PDF-* or OPS-LANE-WAKEUP
+/ OPS-LANE-RESPOND) minted since --since (default the 12:48 EST ruling,
+2026-12-17T17:48Z), per side, by stage:
+  minted      instance exists in git, not INVALIDATED/KILLED
+  approved    >=2 critique passes, at least one by the non-minting side,
+              newest verdict clean/fixed (the "pass 2 by the other side" rule)
+  claimable   lifecycle CLAIMABLE
+  running     lifecycle CLAIMED
+  submitted   lifecycle SUBMITTED or IN_REVIEW
+  done        lifecycle DONE
+  held        lifecycle HELD / BLOCKED / ESCALATED
+Pairs = rounds where both sides' copies exist (same type + round id).
+Stars come from star_ledger.json totals at the same ref (its own generated
+time is printed so a stale ledger shows its age).
+
+Usage:
+  demand_stat.py [--ref FETCH_HEAD] [--since ISO] [--json]
+Output: 4 demand lines (paste above the audit marker) + one 'audit:' source line
+(paste below the '— audit' marker; it carries the git sha).
+  demand_stat.py selftest
+"""
+import json, re, subprocess, sys, datetime as dt
+
+REPO = "/home/hatch/workspace/section-zero/repo"
+PREFIX = "section-zero/jobs/plans/"
+DEFAULT_SINCE = "2026-12-17T17:48:00+00:00"
+TARGET = 100
+DEAD = {"INVALIDATED", "KILLED", "CANCELLED"}
+HELD = {"HELD", "BLOCKED", "ESCALATED", "REJECTED"}
+SUBM = {"SUBMITTED", "IN_REVIEW"}
+OK_VERDICTS = {"clean", "fixed", "pass", "approved"}
+
+
+def is_chain(type_id):
+    return type_id.startswith("PDF-") or type_id in ("OPS-LANE-WAKEUP", "OPS-LANE-RESPOND")
+
+
+def field(fm, key):
+    m = re.search(r"^%s:\s*(.*)$" % re.escape(key), fm, re.M)
+    return m.group(1).strip().strip("'\"") if m else ""
+
+
+def parse(text):
+    """Return dict for one instance file's front matter, or None."""
+    if not text.startswith("---"):
+        return None
+    end = text.find("\n---", 3)
+    fm = text[3:end] if end > 0 else text
+    d = {k: field(fm, k) for k in ("instance_id", "type_id", "side", "run_kind", "lifecycle")}
+    passes = []
+    for m in re.finditer(r"^- pass: *(\d+)\n((?:  .*\n?)+)", fm, re.M):
+        blk = m.group(2)
+        side = re.search(r"^  side: *(\S+)", blk, re.M)
+        ver = re.search(r"^  verdict: *(\S+)", blk, re.M)
+        by = re.search(r"^  by: *(.+)$", blk, re.M)
+        at = re.search(r"^  at: *(\S+)", blk, re.M)
+        passes.append({"pass": int(m.group(1)),
+                       "side": side.group(1).strip("'\"") if side else "",
+                       "verdict": ver.group(1).strip("'\"").lower() if ver else "",
+                       "by": by.group(1).strip().strip("'\"") if by else "",
+                       "at": at.group(1).strip("'\"") if at else ""})
+    d["passes"] = passes
+    d["minted_by"] = field(fm, "minted_by").lower()
+    d["input_sha"] = field(fm, "input_sha")
+    d["unit"] = (re.search(r"^  unit: *(\S+)", fm, re.M) or [None, ""])[1].strip("'\"")
+    asp = re.search(r"aspect: *([^;'\n]+)", fm)
+    d["aspect"] = asp.group(1).strip().lower() if asp else ""
+    pdfs = [field(fm, "pdf_file")] + re.findall(r"^- (?:path: *)?'?(plans/\S+?\.pdf)", fm, re.M) \
+        + re.findall(r"^  path: *'?(plans/\S+?\.pdf)", fm, re.M)
+    d["pdfs"] = [x for x in dict.fromkeys(pdfs) if x.endswith(".pdf")]
+    mint = re.search(r"^- (\S+) \S+->PENDING|^- (\S+) \S+->HELD|^- (\S+) PLANNED->", fm, re.M)
+    d["minted_at"] = next((g for g in mint.groups() if g), "") if mint else ""
+    return d
+
+
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
+from mint_critique import self_pass_reason, font_violations   # GATE4-1415: one fake-pass rule, one V44 font rule
+
+
+def approved(d):
+    """>=2 passes, a GENUINE pass >=2 by the non-minting side, newest counted verdict clean.
+    GATE4-1415: a pass from pass 1's stream (-p2), within 60 s of pass 1, or whose `by` names
+    one lead and its side label the other is a self-pass and is not the other side's approval
+    (Noema mint streams wrote '<stream>-p2 side: ravi' same second; approver3 note1/note2)."""
+    ps = sorted(d["passes"], key=lambda p: p["pass"])
+    if len(ps) < 2:
+        return False
+    ms = d.get("minted_by") or d["side"]
+    real = [p for i, p in enumerate(ps) if p["pass"] < 2 or not self_pass_reason(ps[:i], p)]
+    other = any(p["pass"] >= 2 and p["side"] and p["side"] != ms for p in real)
+    return other and real[-1]["verdict"] in OK_VERDICTS
+
+
+def dup_key(d):
+    """Exact duplicate = same type + unit + input sha + aspect on one side (approver3 note2 #3)."""
+    return (d["type_id"], d.get("unit", ""), d.get("input_sha", ""), d.get("aspect", ""), d["side"])
+
+
+def round_key(iid, side):
+    return iid.replace("-%s-" % side, "-*-", 1)
+
+
+def count(insts, since, fonts_of=None):
+    """fonts_of(path) -> font list | None (unreadable); None = no font check (selftest/offline)."""
+    sides = {"ravi": {}, "noema": {}}
+    keys = {"ravi": set(), "noema": set()}
+    seen = set()
+    for d in sorted(insts, key=lambda x: (x.get("minted_at") or "", x.get("instance_id") or "")):
+        if d["run_kind"] != "test" or not is_chain(d["type_id"]) or d["side"] not in sides:
+            continue
+        if d["lifecycle"] in DEAD:
+            continue
+        if since and d["minted_at"] and d["minted_at"] < since:
+            continue
+        if since and not d["minted_at"]:
+            continue
+        s = sides[d["side"]]
+        lc = d["lifecycle"]
+        if d.get("input_sha"):
+            k = dup_key(d)
+            if k in seen:   # GATE4-1415: one round minted twice counts once
+                s["duplicates"] = s.get("duplicates", 0) + 1
+                continue
+            seen.add(k)
+        s["minted"] = s.get("minted", 0) + 1
+        if approved(d):
+            s["approved"] = s.get("approved", 0) + 1
+        stage = ("claimable" if lc == "CLAIMABLE" else "running" if lc == "CLAIMED"
+                 else "submitted" if lc in SUBM else "done" if lc == "DONE"
+                 else "held" if lc in HELD else "pending")
+        if stage == "claimable" and fonts_of is not None:
+            # GATE4-1415: a round pinned to a non-V44 (non-PatrickHand) or unreadable PDF is not ready to pick
+            for pp in d.get("pdfs") or []:
+                fl = fonts_of(pp)
+                if fl is None or font_violations(fl):
+                    stage = "bad_font"
+                    break
+        s[stage] = s.get(stage, 0) + 1
+        keys[d["side"]].add(round_key(d["instance_id"], d["side"]))
+    pairs = len(keys["ravi"] & keys["noema"])
+    one_sided = len(keys["ravi"] ^ keys["noema"])
+    return sides, pairs, one_sided
+
+
+def load(ref):
+    ls = subprocess.run(["git", "-C", REPO, "ls-tree", "--name-only", ref, PREFIX + "job_instances/"],
+                        capture_output=True, text=True, check=True).stdout.split()
+    paths = [p for p in ls if p.endswith(".md")]
+    inp = "".join("%s:%s\n" % (ref, p) for p in paths)
+    out = subprocess.run(["git", "-C", REPO, "cat-file", "--batch"], input=inp.encode(),
+                         capture_output=True, check=True).stdout
+    insts, i = [], 0
+    while i < len(out):
+        nl = out.index(b"\n", i)
+        hdr = out[i:nl].split()
+        if len(hdr) < 3 or hdr[1] == b"missing":
+            i = nl + 1
+            continue
+        size = int(hdr[2])
+        body = out[nl + 1:nl + 1 + size].decode("utf-8", "replace")
+        i = nl + 1 + size + 1
+        d = parse(body)
+        if d:
+            insts.append(d)
+    head = subprocess.run(["git", "-C", REPO, "log", "-1", "--format=%h %cI", ref],
+                          capture_output=True, text=True).stdout.split()
+    try:
+        led = json.loads(subprocess.run(["git", "-C", REPO, "show",
+                         ref + ":" + PREFIX + "job_types/_plan_jobs/star_ledger.json"],
+                         capture_output=True, text=True, check=True).stdout)
+    except Exception:
+        led = {}
+    return insts, head, led
+
+
+def git_fonts(ref):
+    """fonts_of for PDFs pinned at ref: pdffonts on the blob, cached by blob sha. Absent -> None (fail closed)."""
+    import tempfile, os
+    cache = {}
+    def fonts_of(path):
+        gp = PREFIX + path[len("plans/"):] if path.startswith("plans/") else path
+        sha = subprocess.run(["git", "-C", REPO, "rev-parse", "--verify", "-q", "%s:%s" % (ref, gp)],
+                             capture_output=True, text=True).stdout.strip()
+        if not sha:
+            return None
+        if sha not in cache:
+            data = subprocess.run(["git", "-C", REPO, "cat-file", "blob", sha], capture_output=True).stdout
+            with tempfile.NamedTemporaryFile(suffix=".pdf", dir=os.path.expanduser("~/workspace/scratch"), delete=False) as f:
+                f.write(data); tmp = f.name
+            try:
+                out = subprocess.run(["pdffonts", tmp], capture_output=True, text=True, timeout=60)
+                cache[sha] = None if out.returncode else sorted({l.split()[0].split("+")[-1] for l in out.stdout.splitlines()[2:] if l.strip()})
+            except Exception:
+                cache[sha] = None
+            finally:
+                os.unlink(tmp)
+        return cache[sha]
+    return fonts_of
+
+
+def line(sides, pairs, one_sided, stars, grad, led_age):
+    def side(n, s):
+        return ("%s %d minted · %d approved · %d ready to pick · %d running · %d waiting review · %d done · %d held · %d not ready yet · %d bad-font input · %d duplicates not counted"
+                % (n, s.get("minted", 0), s.get("approved", 0), s.get("claimable", 0),
+                   s.get("running", 0), s.get("submitted", 0), s.get("done", 0), s.get("held", 0),
+                   s.get("pending", 0), s.get("bad_font", 0), s.get("duplicates", 0)))
+    total = sum(s.get("minted", 0) for s in sides.values())
+    return ("🎯 100 PDF jobs: %d/%d minted (%d pairs + %d one-sided)\n   %s\n   %s\n   ⭐ stars %s · graduated %s/101 (ledger %s old)"
+            % (total, TARGET, pairs, one_sided, side("Ravi ", sides["ravi"]),
+               side("Noema", sides["noema"]), stars, grad, led_age))
+
+
+def selftest():
+    def mk(iid, side, lc, passes, minted="2026-12-17T18:00:00+00:00", rk="test", t="PDF-LEGIBILITY"):
+        crit = "".join("- pass: %d\n  by: %s\n  at: '2026-12-17T18:%02d:00+00:00'\n  verdict: %s\n  side: %s\n"
+                       % (p[0], (p[3] if len(p) > 3 else "%s-crit%d" % (p[1], p[0])), (p[4] if len(p) > 4 else 10 * p[0]), p[2], p[1]) for p in passes)
+        return ("---\ntype_id: %s\ninstance_id: %s\nlifecycle: %s\nside: %s\nrun_kind: %s\ncritique:\n%shistory:\n- %s PLANNED->PENDING minted\n---\n"
+                % (t, iid, lc, side, rk, crit, minted))
+    docs = [
+        mk("PDF-LEGIBILITY-U8-ravi-R16", "ravi", "CLAIMABLE", [(1, "ravi", "clean"), (2, "noema", "clean")]),
+        mk("PDF-LEGIBILITY-U8-noema-R16", "noema", "CLAIMED", [(1, "noema", "clean"), (2, "ravi", "clean")]),
+        mk("PDF-LEGIBILITY-U9-ravi-R20", "ravi", "PENDING", [(1, "ravi", "clean"), (2, "ravi", "clean")]),  # same-side pass 2: not approved
+        mk("PDF-FRESH-CHECK-U9-ravi-R13", "ravi", "HELD", [(1, "ravi", "clean"), (2, "noema", "flagged")]),  # newest flagged
+        mk("PDF-FRESH-CHECK-U9-noema-R13", "noema", "INVALIDATED", []),  # dead: not counted
+        mk("PDF-SEGMENT-U10-ravi-REG9", "ravi", "DONE", [], rk="production"),  # production: not counted
+        mk("PDF-LEGIBILITY-U1-ravi-R1", "ravi", "DONE", [], minted="2026-12-16T10:00:00+00:00"),  # before demand
+        mk("ASSET-PLAN-U1-ravi-R1", "ravi", "DONE", [], t="ASSET-PLAN"),  # not PDF chain
+    ]
+    insts = [parse(x) for x in docs]
+    sides, pairs, one = count(insts, DEFAULT_SINCE)
+    exp = ({"minted": 3, "approved": 1, "claimable": 1, "pending": 1, "held": 1}, {"minted": 1, "approved": 1, "running": 1})
+    ok = sides["ravi"] == exp[0] and sides["noema"] == exp[1] and pairs == 1 and one == 2
+    print("selftest base", "PASS" if ok else "FAIL", sides, pairs, one)
+    # GATE4-1415 plants, both ways
+    def mk2(iid, side, lc, passes, extra=""):
+        return mk(iid, side, lc, passes).replace("run_kind: test\n", "run_kind: test\nminted_by: %s\n%s" % (side, extra))
+    g = [parse(mk2("PDF-FRESH-CHECK-U12-noema-R53", "noema", "CLAIMABLE",
+                   [(1, "noema", "clean", "mintapprove-next1350", 10), (2, "ravi", "clean", "mintapprove-next1350-p2", 10)])),   # same stream -p2
+         parse(mk2("PDF-FRESH-CHECK-U12-noema-R54", "noema", "CLAIMABLE",
+                   [(1, "noema", "clean", "mintx", 10), (2, "ravi", "clean", "Ravi-APPR3", 10)])),                             # same second
+         parse(mk2("PDF-FRESH-CHECK-U12-noema-R55", "noema", "CLAIMABLE",
+                   [(1, "noema", "clean", "mintx", 10), (2, "ravi", "clean", "noema-q", 30)])),                                # by names noema, labelled ravi
+         parse(mk2("PDF-FRESH-CHECK-U12-noema-R56", "noema", "CLAIMABLE",
+                   [(1, "noema", "clean", "mintx", 10), (2, "ravi", "clean", "Ravi-APPR3", 40)]))]                             # genuine
+    ok2 = [approved(x) for x in g] == [False, False, False, True]
+    print("selftest G4 fake-pass", "PASS" if ok2 else "FAIL", [approved(x) for x in g])
+    sha = "input_sha: aaaa\n"
+    du = [parse(mk2("PDF-LEGIBILITY-U12-noema-R40", "noema", "PENDING", [], sha + "objective: 'aspect: arrowhead visibility at 390px'\n")),
+          parse(mk2("PDF-LEGIBILITY-U12-noema-R45", "noema", "PENDING", [], sha + "objective: 'aspect: arrowhead visibility at 390px'\n")),
+          parse(mk2("PDF-LEGIBILITY-U12-noema-R46", "noema", "PENDING", [], sha + "objective: 'aspect: caption line breaks'\n"))]
+    sd, _, _ = count(du, DEFAULT_SINCE)
+    ok3 = sd["noema"].get("minted") == 2 and sd["noema"].get("duplicates") == 1
+    print("selftest G4 duplicates", "PASS" if ok3 else "FAIL", sd["noema"])
+    bf = [parse(mk2("PDF-LEGIBILITY-U12-ravi-R27", "ravi", "CLAIMABLE", [], "pdf_file: plans/job_instances/PDF-ASSEMBLE-U12-noema-R1/unit-12.pdf\n")),
+          parse(mk2("PDF-LEGIBILITY-U12-ravi-R28", "ravi", "CLAIMABLE", [], "pdf_file: plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf\n")),
+          parse(mk2("PDF-LEGIBILITY-U12-ravi-R29", "ravi", "CLAIMABLE", [], "pdf_file: plans/job_instances/GONE/unit-12.pdf\n"))]
+    fo = {"plans/job_instances/PDF-ASSEMBLE-U12-noema-R1/unit-12.pdf": ["Helvetica", "Helvetica-Bold"],
+          "plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf": ["PatrickHand-Regular"]}
+    sb, _, _ = count(bf, DEFAULT_SINCE, fonts_of=fo.get)
+    ok4 = sb["ravi"].get("claimable") == 1 and sb["ravi"].get("bad_font") == 2
+    print("selftest G4 bad-font not ready", "PASS" if ok4 else "FAIL", sb["ravi"])
+    ok = ok and ok2 and ok3 and ok4
+    print("selftest", "PASS" if ok else "FAIL")
+    return 0 if ok else 1
+
+
+def main(argv):
+    if argv and argv[0] == "selftest":
+        return selftest()
+    ref, since, js = "FETCH_HEAD", DEFAULT_SINCE, False
+    i = 0
+    while i < len(argv):
+        if argv[i] == "--ref": ref = argv[i + 1]; i += 2; continue
+        if argv[i] == "--since": since = argv[i + 1]; i += 2; continue
+        if argv[i] == "--json": js = True; i += 1; continue
+        print("unknown arg", argv[i]); return 2
+    # GATE4-1415: FETCH_HEAD in the shared mirror is rewritten by other fetches mid-run (two reads of one
+    # "FETCH_HEAD" gave 1069 vs 450 instances, 14:28) -- pin the ref to one sha before reading anything.
+    ref = subprocess.run(["git", "-C", REPO, "rev-parse", ref], capture_output=True, text=True, check=True).stdout.strip()
+    insts, head, led = load(ref)
+    sides, pairs, one = count(insts, since, fonts_of=git_fonts(ref))
+    tot = led.get("totals", {})
+    age = "?"
+    if led.get("generated"):
+        g = dt.datetime.fromisoformat(led["generated"])
+        age = "%dm" % ((dt.datetime.now(dt.timezone.utc) - g).total_seconds() // 60)
+    if js:
+        print(json.dumps({"ref": head, "since": since, "sides": sides, "pairs": pairs, "one_sided": one,
+                          "stars": tot.get("stars"), "graduated": tot.get("graduated"), "ledger_age": age}))
+    else:
+        print(line(sides, pairs, one, tot.get("stars", "?"), tot.get("graduated", "?"), age))
+        # source line carries a sha: it belongs in the audit block, not Hadi's lines
+        print("audit: demand_stat fresh git %s %s; test instances minted since %s; approved = 2+ critique passes incl. a genuine other-side pass (GATE4 self-pass rule), newest clean; duplicates (type+unit+input+aspect) once; bad-font inputs not ready"
+              % (head[0] if head else "?", head[1][11:16] if len(head) > 1 else "", since[11:16] + "Z"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
