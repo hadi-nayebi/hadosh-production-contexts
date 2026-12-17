@@ -1,0 +1,151 @@
+[
+ {
+  "job_id": "TLDR-0107a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided binds real producer shape (n-2380 major): presence + claimed_by side token, plants 116/116; answer n-2379/80/81 r-1486",
+  "enqueued_at": 1797487831.0290856
+ },
+ {
+  "job_id": "TLDR-0137a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided presence gate landed from local tree (n-2388/n-2389 flag verified) + r-1504 answering n-2388/n-2389",
+  "enqueued_at": 1797489273.559698
+ },
+ {
+  "job_id": "TLDR-0142a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0142: land D64 one_sided star_ledger + ledger 37 + hourly + asks + r-1510 answering n-2389",
+  "enqueued_at": 1797489775.4446046
+ },
+ {
+  "job_id": "TLDR-0144a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "land D64 one_sided star gate (n-2389 correction) + r-1513 + asks + hourly rates",
+  "enqueued_at": 1797490089.1534991
+ },
+ {
+  "job_id": "SPEC-0337a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/GLOSSARY.md",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 21,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "glossary refresh: deviation 266",
+  "enqueued_at": 1797496682.8008623
+ },
+ {
+  "job_id": "EXP-0338",
+  "author": "ravi",
+  "files": [
+   "core/jobs/lesson_exit_check.py"
+  ],
+  "deletes": [],
+  "lines_added": 1,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "EXPERIENCE_FROM stays 20261217-0300: OPS-LANE-RESPOND v15 landed 0158 EST (94c54eb28) before announced cutover; resetting to landing would retroactively refuse 15 accept+real-job resps stems 0158-0255 with no experience line; comment records evidence, selftest 41/41",
+  "enqueued_at": 1797496733.8145368
+ },
+ {
+  "job_id": "A249-0340",
+  "author": "ravi",
+  "files": [
+   "core/jobs/pipeline.py",
+   "hq/_workclaims/pipeline.lock"
+  ],
+  "deletes": [],
+  "lines_added": 24,
+  "lines_removed": 2,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-249 pipeline claimable line always names both test sides incl zero",
+  "enqueued_at": 1797496782.0022092
+ },
+ {
+  "job_id": "ENG-critique-03395268",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-SEGMENT-U12-noema-REG7.md"
+  ],
+  "deletes": [],
+  "lines_added": 6,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-SEGMENT-U12-noema-REG7",
+  "enqueued_at": 1797496793.0760338
+ },
+ {
+  "job_id": "SWEEP-0340",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-0335-resp.md",
+   "hq/team_ravi/production-20261217-0338__production__0338.md",
+   "hq/team_ravi/testb-20261217-0338__testb__0338.md",
+   "plan/LIFECYCLE_GAPS.md"
+  ],
+  "deletes": [],
+  "lines_added": 41,
+  "lines_removed": 3,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 4 drifted text files"
+ }
+]

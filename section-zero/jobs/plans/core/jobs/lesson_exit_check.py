@@ -47,7 +47,7 @@ LESSON = re.compile(r"(?P<text>.{10,}?) \| L[x×]I=(?P<n>[0-9]{1,2}) \| landed (
                     r"(?P<path>\S+)(?: \| tag: (?P<tag>floor|decision))?(?: \| repeat: (?P<rep>[0-9]+))?")
 
 
-EXPERIENCE_FROM = "20261217-0300"   # local re: stem; EXPERIENCE-0140 set 0200, EXP2 moved to 0300 so OPS-LANE-RESPOND carries the line before any refusal (reviewers told first); reset to the RESPOND bump landing time
+EXPERIENCE_FROM = "20261217-0300"   # local re: stem; EXPERIENCE-0140 set 0200, EXP2 moved to 0300 so OPS-LANE-RESPOND carries the line before any refusal (reviewers told first). RESPOND v15 landed 20261217-0158 EST (94c54eb28), BEFORE the announced 0300 cutover: gate stays 0300, resetting to 0158 would retroactively refuse the 15 accept+real-job responses at stems 0158-0255 that carry no experience line (checked 0338; first compliant stem 0301)
 EXP = re.compile(r"(?P<kind>none|upgrade|minor|later-feature) \| type: (?P<type>[A-Z0-9-]+)(?P<rest>.*)")
 EXP_UP = re.compile(r" \| (?P<text>.{10,}?) \| commit: (?P<commit>\S{4,})")
 EXP_PARK = re.compile(r" \| (?P<text>.{10,}?) \| L[x×]I=(?P<n>[0-9]{1,2}) \| parked: (?P<path>\S+)")

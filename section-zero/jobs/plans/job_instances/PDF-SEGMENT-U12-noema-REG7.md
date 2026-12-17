@@ -157,6 +157,12 @@ critique:
   verdict: flagged
   note: audit p0 clean, 3/3 pins match both copies, embedded v16=type_version16, check transcript_sha f3992f44 correct (A-220 sha fault fixed); BUT objective both copies says REGRESSION round REG5 and unit-12 never segmented in any test round, stale for REG7 same U12 input as REG5, so distinct-objective claim is false; fix objective round/distinctness both copies before claimable
   side: ravi
+- pass: 2
+  by: TestB
+  at: '2026-12-17T08:39:52+00:00'
+  verdict: flagged
+  note: 'audit p1; pins 3/3 match git blob both copies, embedded v16=type_version16, same input_sha 628fd89e both sides; pass1 Production flag unfixed: objective both copies says REGRESSION round REG5 and unit-12 never segmented, stale on REG7 ids, REG5 pair INVALIDATED same input_sha, distinct-objective claim false; fix objective round/distinctness both copies before claimable (A-250 family: audit must compare objective round label vs instance id)'
+  side: ravi
 history:
 - 2026-12-17T08:04:49+00:00 PLANNED->PENDING minted
 ---

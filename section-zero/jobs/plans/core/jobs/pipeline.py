@@ -258,11 +258,20 @@ def render(inst, ledger, catalog, now=None, gaps=None, drafts=(), queue=None, ho
     claimable = [i for i in inst if i.get("lifecycle") == "CLAIMABLE"]
     submitted = [i for i in inst if i.get("lifecycle") in ("SUBMITTED", "IN_REVIEW")]   # MAIN-1950r: IN_REVIEW = side chat reviewed, cross-review owed (C110)
     in_review = [i for i in inst if i.get("lifecycle") == "IN_REVIEW"]
+    # A-249: both test sides always named, zero included. Omitting a
+    # zero side ("Claimable now 21 (noema/test 21)", 08:30Z) broke
+    # dashboard compute._pipeline_claimable, which requires the pair,
+    # so S1 fell back to own rows. Other groups follow the pair.
+    _claim_groups = Counter(
+        (i.get('side', '?') + '/' + (i.get('run_kind') or 'test'))
+        for i in claimable)
+    _claim_pair = [f"noema/test {_claim_groups.pop('noema/test', 0)}",
+                   f"ravi/test {_claim_groups.pop('ravi/test', 0)}"]
+    _claim_rest = [f"{k} {v}" for k, v in sorted(_claim_groups.items())]
     out = [f"# PIPELINE — testing / graduated / next (generated {now} by core/jobs/pipeline.py; do not hand-edit)",
            "", f"Instances {len(inst)}: " + ", ".join(f"{k} {v}" for k, v in sorted(states.items()))
            + f". Claimable now {len(claimable)}"
-           + " (" + ", ".join(f"{k} {v}" for k, v in sorted(Counter(
-               (i.get('side','?') + '/' + (i.get('run_kind') or 'test')) for i in claimable).items())) + ")"
+           + " (" + ", ".join(_claim_pair + _claim_rest) + ")"
            + f"; awaiting review {len(submitted)} (side-chat reviewed, cross-review only: {len(in_review)}).",
            f"Catalog: {catalog_phrase(len(catalog), list(drafts))}; star denominator {5 * len(catalog)}.", ""]
     # objquest85: Hadi 02:23 via r-1543 asked how many jobs lanes picked
@@ -704,6 +713,19 @@ def main(argv):
         s = render(inst, led, cat, now="T")
         assert "## TESTING" in s and "- A v5 stars 2/5" in s and "A-1 CLAIMABLE" in s  # queueR294 ledger-lag plant: catalog v5 > ledger v3
         assert "- B v2 stars 5/5" in s and "- C (asset/?)" in s and "Claimable now 2" in s
+        # A-249 plants: zero side named (dashboard S1 source line);
+        # one-sided, empty, and production-group cases all keep pair.
+        _s_one = render([{"type_id": "A", "instance_id": "A-2",
+                          "lifecycle": "CLAIMABLE", "side": "noema",
+                          "run_kind": "test"}], led, cat, now="T")
+        assert "Claimable now 1 (noema/test 1, ravi/test 0)" in _s_one, _s_one
+        _s_none = render([], led, cat, now="T")
+        assert "Claimable now 0 (noema/test 0, ravi/test 0)" in _s_none, _s_none
+        _s_prod = render([{"type_id": "B", "instance_id": "B-2",
+                           "lifecycle": "CLAIMABLE", "side": "pool",
+                           "run_kind": "production"}], led, cat, now="T")
+        assert ("Claimable now 1 (noema/test 0, ravi/test 0, "
+                "pool/production 1)") in _s_prod, _s_prod
         assert "- D v7 stars 0/5" in s and "D-1 CLAIMABLE" in s  # first-round type, no ledger row yet
         # n-2342 plant: IN_REVIEW counted but unnamed hid the drain queue
         s_ir = render([{"type_id": "A", "instance_id": "A-9", "lifecycle": "IN_REVIEW",

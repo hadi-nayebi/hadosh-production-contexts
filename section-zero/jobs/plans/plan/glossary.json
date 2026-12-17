@@ -301,11 +301,11 @@
    "definition": "Target about 20 minutes, settled at the end; never trim seconds while layers are still being added.",
    "source": "Hadi 2026-12-11 22:01",
    "where": "context/RUNTIME_BUDGET.md",
-   "status": "IMPLEMENTED",
-   "evidence": "budget file in git; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
+   "status": "PARTIAL",
+   "evidence": "regressed 2026-12-17 03:36 fresh git d67733d61: PDF-LEGIBILITY-U8-noema-R6-R + PDF-PANEL-IMAGE-U7S2P3-noema-REG1 KILLED past kill_at 08:34Z (glossary_link); no later pass",
    "aliases": "",
    "id": "C023",
-   "last_checked": "2026-12-16T21:36"
+   "last_checked": "2026-12-17T03:37"
   },
   {
    "term": "Fixed first 10–12 minutes",
@@ -1042,11 +1042,11 @@
    "definition": "Exactly the beats, lines, standards and neighbouring scenes a drafter needs for one segment.",
    "source": "WHY_JOBS",
    "where": "PDF-SEG-CONTEXT",
-   "status": "IMPLEMENTED",
-   "evidence": "graduated; ~48 done; rechecked 2026-12-16 17:41 fresh git 9031d1ebd vs 59b9f3a1c changed surface + newest lane runs 1735, status unchanged; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged",
+   "status": "PARTIAL",
+   "evidence": "regressed 2026-12-17 03:36 fresh git d67733d61: OPS-LANE-RESPOND-ravi-R2 REJECTED 08:20:46Z exit none beside blocked, session log contradicts resp Context 0319 (glossary_link --since 08:19Z); no later pass",
    "aliases": "",
    "id": "C080",
-   "last_checked": "2026-12-16T21:36"
+   "last_checked": "2026-12-17T03:37"
   },
   {
    "term": "Panel brief",
@@ -1501,10 +1501,10 @@
    "source": "engine",
    "where": "seal_validator.py",
    "status": "PARTIAL",
-   "evidence": "2026-12-16 20:05: seal history line double plans/plans/ prefix on u4p2-P1-ravi-R1",
+   "evidence": "GAPS-0336: jobs_rel collapses plans/plans/ double prefix in seal_output+history, selftest 324/324; landed verification owed next run (LIFECYCLE_GAPS row 15)",
    "aliases": "",
    "id": "C114",
-   "last_checked": "2026-12-17T02:40"
+   "last_checked": "2026-12-17T03:38"
   },
   {
    "term": "Submit record path",
@@ -2710,10 +2710,10 @@
    "source": "engine",
    "where": "jobs.py",
    "status": "PARTIAL",
-   "evidence": "seal race flipped sealed jobs once; fix proposed; rechecked 2026-12-16 22:38 fresh git 14e4b48eb + glossary_link no failures since 21:38 + newest commits sampled (review_deadline, WAKEUP dual-accept), status unchanged",
+   "evidence": "GAPS-0336: jobs.py unkill gate KILLED->SUBMITTED with seal_evidence+reason, kill_reverted stamp, selftest 324/324; landed verification owed next run (LIFECYCLE_GAPS row 14)",
    "aliases": "",
    "id": "C193",
-   "last_checked": "2026-12-16T22:38"
+   "last_checked": "2026-12-17T03:38"
   },
   {
    "term": "Layer contract",
@@ -4384,11 +4384,11 @@
    "definition": "One generated panel image. Owner Noema, atomic.",
    "source": "job_types/ASSIGNMENT.md",
    "where": "job_types/pdf/PDF-PANEL-IMAGE.md",
-   "status": "IMPLEMENTED",
-   "evidence": "graduated 5/5 via both lane pairs; production running; rechecked 2026-12-16 20:53 fresh git b9ed8b51b vs 853e594a7 changed surface (665 files) + glossary_link no failures since 19:45, status unchanged",
+   "status": "PARTIAL",
+   "evidence": "regressed 2026-12-17 03:36 fresh git d67733d61: PDF-PANEL-IMAGE-U7S2P3-noema-REG1 KILLED 08:34:44Z past kill_at (glossary_link); no later pass supersedes",
    "aliases": "",
    "id": "C314",
-   "last_checked": "2026-12-17T02:40"
+   "last_checked": "2026-12-17T03:37"
   },
   {
    "term": "PDF-SEG-IMAGE",
