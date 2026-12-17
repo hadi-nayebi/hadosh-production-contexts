@@ -1,0 +1,14 @@
+session_id: ctx-worker-202612162332-8ad6ccc3
+23:32:47 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git log --oneline -3 FETCH_HEAD
+23:32:48 step 1 EXIT 0 fatal: failed to run repack
+23:32:52 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+23:32:52 step 2 EXIT 0 seen
+23:32:52 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr
+23:32:52 step 3 EXIT 0 🔴 REPEATED A-120 LANE · side_review.py picked_ids parses skipped instance ids on a picked:none line, so picked-none resp gate falsely demands side stamps · evid
+23:32:52 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+23:32:53 step 4 EXIT 0 production
+23:32:56 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2332 --side ravi --claim
+23:33:21 step 5 EXIT 4 NONE claimable. Every candidate was skipped (see SKIPPED).
+23:33:30 DECIDE picked none exit 4, no job to run, report mint fault via open A-47
+23:33:44 step 6 RUN python3 plans/context/jobcommit.py TLDR-2332 Context wakeup 2332 picked none exit 4 --files plans/hq/lane_wakeup/Context/20261216-2332.md plans/hq/lane_wakeup/Context/20261216-2332.session.log plans/hq/asks.jsonl --author ravi
+23:33:45 step 6 EXIT 0 2026-12-16 23:33:45 QUEUED TLDR-2332 catalog/done (rowless): Context wakeup 2332 picked none exit 4 (3 files, depth 1)

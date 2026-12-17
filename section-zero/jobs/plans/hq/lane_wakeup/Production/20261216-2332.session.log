@@ -1,0 +1,21 @@
+session_id: prod-worker-20261216-2332-a7f3
+23:32:44 step 1 RUN bash -c cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs && git rev-parse FETCH_HEAD
+23:32:45 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause and remove .git/gc.log Automatic cleanup will not be performed until the file is removed.  fatal: Unable to create '/home
+23:32:45 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr
+23:32:45 step 2 EXIT 0 seen 
+23:32:45 step 3 RUN python3 plans/hq/asks.py open --job sz-prod-lane-tldr
+23:32:45 step 3 EXIT 0 🔴 REPEATED A-49 MINT · remint ASSET-ADOPT R6 with evidence citing full asset_path verbatim, or amend type/check to accept basename+SHA · evidence: Production 1913 ASSET-ADOPT-U7T-ravi-R6 BLOCKED:
+23:32:45 step 4 RUN python3 plans/hq/asks.py lens --job sz-prod-lane-tldr --next
+23:32:45 step 4 EXIT 0 production 
+23:32:50 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2332 --side ravi --run-kind production --claim
+23:33:16 step 5 EXIT 4 [lane Production] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): none SKIPPED ASSET-ADOPT-U10T-noema-R11: side noema != ravi SKIPPED ASSET-ADOPT-U13T-noema-R10: side noema != ravi NONE claimable. Every candidate was skipped (see SKIPPED). 
+23:33:24 step 6 RUN bash -c grep -m5 -E "generated|PRODUCTION|CAUGHT|open|TESTING|testing" plans/plan/PIPELINE.md; head -40 plans/plan/PIPELINE.md
+23:33:24 step 6 EXIT 0 # PIPELINE — testing / graduated / next (generated 2026-12-17T04:31:31Z by core/jobs/pipeline.py; do not hand-edit) TEST SLOTS OPEN: 0 (non-TLDR types in testing 3/3: ASSET-ADOPT, PDF-FRESH-CHECK, P
+23:33:24 step 7 RUN bash -c ls plans/hq/lane_tldr/Production/20261216-2247-resp.md 2>&1; grep -E "generated" plans/plan/GRADUATED_COVERAGE.md | head -3
+23:33:24 step 7 EXIT 0 plans/hq/lane_tldr/Production/20261216-2247-resp.md # GRADUATED COVERAGE — generated 2026-12-16T22:35:18Z by core/jobs/coverage.py (do not hand-edit) # GRADUATED COVERAGE — generated 2026-12-16T22
+23:33:31 step 8 RUN grep glossary feedback/intake/pdf-site
+23:33:31 step 8 EXIT 0 glossary searched
+23:33:43 step 9 RUN asks.py add PDF-APPLY intake
+23:33:43 step 9 EXIT 0 A-125 
+23:34:00 DECIDE picked none exit4 caught up, no MINT ask, new A-125 PDF-APPLY intake
+23:34:05 step 10 RUN python3 plans/context/jobcommit.py TLDR-P2332 Production wakeup picked none --files plans/hq/lane_wakeup/Production/20261216-2332.md plans/hq/lane_wakeup/Production/20261216-2332.session.log plans/hq/asks.jsonl --author ravi
