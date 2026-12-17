@@ -10,6 +10,7 @@ limit is never hit). Nobody else commits to this branch: jobcommit.py only enque
   pusher.py --status      queue depth, budget, last cycle
   pusher.py --selftest-queue-drop   planted MAIN-0342a/b replay: conflict hold, logged drop, CONFLICT_ALERT (no GitHub)
   pusher.py --selftest-verify   planted LANDED-VERIFY-1410: payload-cap stall replay + post-push tree verify -> ALARMS.jsonl (no GitHub)
+  pusher.py --selftest-push-retry   planted MAIN-1915p: bounded in-cycle retry on non-FF 422 (no GitHub)
   pusher.py --selftest-noema-pull   planted-fixture test of the Noema row pull (no GitHub)
 
 Each cycle:
@@ -482,6 +483,72 @@ def build_commit(api, parent, tree, rem, job_id, msgs, author, rels, overlay, de
                                  'files': ledger_files}) + '\n')
     except Exception: pass
     return c['sha'], t['sha'], changed, msg.splitlines()[0], c['author']['name']
+
+
+PUSH_RETRIES = 3   # source: 19:03-19:12 log, 1 retry lost every cycle; each retry = ref GET + tree/commit POST + PATCH
+
+
+def retry_on_moved(api, head, items, msg, rem, notes, land_fn, merge_fn, tries=PUSH_RETRIES):
+    """Re-read head, moved-merge overlapping files, rebuild the batch on the new tree and PATCH;
+    repeat up to `tries` times in this cycle. Returns (ok, head, rem, sha, tree_sha, attempts)."""
+    sha = tsha = None
+    for k in range(1, tries + 1):
+        code, ref = api('GET', R + '/git/ref/heads/' + BR)
+        if code != 200: notes.append(f'retry {k}: ref read {code}'); return False, head, rem, None, None, k
+        new = ref['object']['sha']
+        new_tree, rem_new = merge_fn(api, head, new, [(None, None, [rp[len(PRE):] for rp in items])], rem)
+        for rp in list(items):
+            if items[rp] is None and rem_new.get(rp) != rem.get(rp):
+                # Head moved under a queued deletion: never delete a newer version. Drop it, named.
+                del items[rp]
+                notes.append(f'queued deletion dropped, head moved under it: {rp[len(PRE):]}')
+                continue
+            lp = L + rp[len(PRE):]
+            if items[rp] is not None and os.path.exists(lp):
+                try: items[rp] = open(lp, 'rb').read().decode()
+                except UnicodeDecodeError: pass
+        sha, tsha, _ = land_fn(new, new_tree, items, msg)
+        code, res = api('PATCH', R + '/git/refs/heads/' + BR, {'sha': sha, 'force': False})
+        if code == 200:
+            notes.append(f'landed on moved head {new[:7]} ({k} retr{"y" if k == 1 else "ies"})')
+            return True, new, rem_new, sha, tsha, k
+        notes.append(f'retry {k} non-FF ({code})')
+        head, rem = new, rem_new
+    return False, head, rem, sha, tsha, tries
+
+
+def selftest_push_retry():
+    """Planted: head moves under the first 2 PATCHes (Noema commits), 3rd lands in-cycle;
+    head moving under all 3 returns not-ok after exactly 3 attempts (bounded, no loop)."""
+    def mk(fail_n):
+        st = {'head': 'h0', 'patch': 0, 'gets': 0}
+        def api(m, url, body=None):
+            if m == 'GET':
+                st['gets'] += 1; return 200, {'object': {'sha': st['head']}}
+            st['patch'] += 1
+            if st['patch'] <= fail_n:
+                st['head'] = f"h{st['patch']}"; return 422, {}
+            return 200, {}
+        return api, st
+    merge = lambda api, o, n, g, rem: ('t-' + n, dict(rem))
+    land_fn = lambda n, t, i, m: ('c-' + n, t, None)
+    ok = 0
+    api, st = mk(2); notes = []
+    r = retry_on_moved(api, 'h0', {PRE + 'a.md': 'x'}, 'm', {}, notes, land_fn, merge)
+    assert r[0] and r[5] == 3 and st['patch'] == 3 and 'landed on moved head' in notes[-1], (r, notes); ok += 1
+    api, st = mk(99); notes = []
+    r = retry_on_moved(api, 'h0', {PRE + 'a.md': 'x'}, 'm', {}, notes, land_fn, merge)
+    assert not r[0] and r[5] == PUSH_RETRIES and st['patch'] == PUSH_RETRIES, (r, st); ok += 1
+    api, st = mk(0); notes = []
+    r = retry_on_moved(api, 'h0', {PRE + 'a.md': 'x'}, 'm', {}, notes, land_fn, merge)
+    assert r[0] and r[5] == 1 and st['patch'] == 1; ok += 1
+    # queued deletion under a moved path is dropped, never deletes the newer blob
+    api, st = mk(0); notes = []
+    merge2 = lambda api, o, n, g, rem: ('t', {PRE + 'd.md': 'new'})
+    it = {PRE + 'd.md': None, PRE + 'a.md': 'x'}
+    r = retry_on_moved(api, 'h0', it, 'm', {PRE + 'd.md': 'old'}, notes, land_fn, merge2)
+    assert PRE + 'd.md' not in it and any('deletion dropped' in n for n in notes); ok += 1
+    print(f'selftest-push-retry PASS {ok}/4'); return 0
 
 
 def merge_moved(api, old_head, new_head, groups, rem):
@@ -1273,32 +1340,20 @@ def cycle(dry=False):
             else:
                 notes.append('head moved before PATCH')
             if not ok:
-                # ONE retry on the new head: re-read once, union-merge overlapping files locally,
-                # rebuild the same batch on the new tree (tree + commit + PATCH). Never a loop.
-                code, ref = api('GET', R + '/git/ref/heads/' + BR)
-                new = ref['object']['sha']
-                new_tree, rem_new = merge_moved(api, head, new, [(None, None, [rp[len(PRE):] for rp in items])], rem)
-                for rp in list(items):
-                    if items[rp] is None and rem_new.get(rp) != rem.get(rp):
-                        # Head moved under a queued deletion: never delete a
-                        # version newer than the one the deletion was queued
-                        # against. Drop it, named; requeue against new head.
-                        del items[rp]
-                        notes.append(f'queued deletion dropped, head moved under it: {rp[len(PRE):]}')
-                        continue
-                    lp = L + rp[len(PRE):]
-                    if items[rp] is not None and os.path.exists(lp):
-                        try: items[rp] = open(lp, 'rb').read().decode()
-                        except UnicodeDecodeError: pass
-                sha, tsha, ts = land(api, new, new_tree, items, msg)
-                code, res = api('PATCH', R + '/git/refs/heads/' + BR, {'sha': sha, 'force': False})
-                ok = code == 200
+                # PUSH-RACE-1915 (MAIN-1915p): bounded in-cycle retry. One retry lost the race to
+                # Noema's commits every cycle 19:03-19:12 (0 batches, queue 15->22): refetch head,
+                # moved-merge, rebuild, PATCH, up to PUSH_RETRIES times inside the same cycle.
+                rok, rhead, rrem, rsha, rtsha, tries = retry_on_moved(
+                    api, head, items, msg, rem, notes, lambda n, t, i, m: land(api, n, t, i, m), merge_moved)
+                ok = rok
                 if ok:
-                    head, rem = new, rem_new; notes.append(f'landed on moved head {new[:7]} (1 retry)')
+                    sha, tsha = rsha, rtsha
+                    head, rem_new = rhead, rrem
+                    rem = rem_new
                     for rp in list(EXPECT):   # unchanged-by-us paths: the moved head's blob is the landed state
                         if rp not in items and rp in rem_new: EXPECT[rp] = rem_new[rp]
                 else:
-                    notes.append(f'retry non-FF ({code}) - batch back in queue, next cycle')
+                    notes.append(f'retry non-FF x{tries} - batch back in queue, next cycle')
             verified_rem, vbad, vkeep = None, {}, []
             if ok:
                 # LANDED-VERIFY-1410: queued != landed. Read the NEW tree once (1 call unless the
@@ -1517,6 +1572,7 @@ def main(a):
             if pu and pu > time.time(): wait = max(wait, min(pu - time.time() + 5, 900))
             time.sleep(wait)
     if '--selftest-adaptive' in a: return selftest_adaptive()
+    if '--selftest-push-retry' in a: return selftest_push_retry()
     if '--selftest-moved-merge' in a: return selftest_moved_merge()
     if '--selftest-shared-jsonl' in a: return selftest_shared_jsonl()
     if '--selftest-noema-pull' in a: return selftest_noema_pull()

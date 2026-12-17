@@ -1,0 +1,52 @@
+[
+ {
+  "job_id": "MAIN-1915p",
+  "author": "ravi",
+  "files": [
+   "context/pusher.py"
+  ],
+  "deletes": [],
+  "lines_added": 78,
+  "lines_removed": 22,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "pusher bounded in-cycle non-FF retry x3 (selftest-push-retry 4/4) + merge held conflicts pipeline.py/coverage.py keeping Noema's logic (37/37, 21/21)",
+  "enqueued_at": 1797466601.2483716
+ },
+ {
+  "job_id": "TLDR-1913",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/Context/20261216-1913-resp.md",
+   "hq/lane_tldr/Context/20261216-1913-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 23,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 1913",
+  "enqueued_at": 1797466614.3860595
+ },
+ {
+  "job_id": "TLDR-1935f",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/_alloc/r-1296.lock",
+   "hq/inbox_ravi/r-1296.md"
+  ],
+  "deletes": [],
+  "lines_added": 3,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "dashboard answer",
+  "enqueued_at": 1797466616.2565985
+ }
+]
