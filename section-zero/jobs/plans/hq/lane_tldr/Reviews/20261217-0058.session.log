@@ -1,0 +1,13 @@
+session_id: reviews-0058-96868583
+RUN sync.py seed reviews-2358+execute-0052 overlay, GET muse/sz-jobs head ee5714971ec54f6f92e24eb4c11403076f18d71a exit 0, targeted fetch 49/230 under gate<50, sync set verified
+RUN read fresh OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v14 OPS-LANE-RESPOND v14 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous landed 20261216-2348 WAKEUP + 2348-resp exit 0; resp-debt oldest 20261216-2248
+RUN SZ_HEAD_SHA=ee571497 lane_wake.py --lane Reviews --worker Reviews-0058 --side noema --claim exit 0 CLAIMED PDF-LEGIBILITY-U9-noema-R7 kill 06:23:08Z
+RUN gh_batch claim commit e48f5826dfc8cef298562e185f44db2c8107b0f5 exit 0, readback byte-identical exit 0
+RUN sha256sum unit-09.pdf af71a7f5 matches pin, pdffonts Helvetica/Helvetica-Bold, text operators caption 11.5pt, pdftoppm 400px 4 renders exit 0
+RUN deliverable checks verbatim 6/6 exit 0 (checklist pdf_binding render_width render_set font_binding hq_note)
+RUN jobs.py seal PDF-LEGIBILITY-U9-noema-R7 exit 0 SUBMITTED own 2.7
+DECIDE verdict fail 12/12 V5 banned Helvetica despite normalised 14.75 > V43 9; fix PDF-ASSEMBLE
+DECIDE S2:P5 no caption text, Helvetica-Bold label only, named separately
+DECIDE resp-debt escalation-only per fresh v12, pick not blocked
+SKIP mint/side:ravi/own-production review/team post/HQ/voice (agent layer)
