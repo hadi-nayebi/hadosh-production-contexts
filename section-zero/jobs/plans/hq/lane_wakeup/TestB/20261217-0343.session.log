@@ -1,0 +1,21 @@
+session_id: sz-testb-0343-worker-20261217
+03:43:52 step 1 RUN git fetch + read OPS-LANE-WAKEUP
+03:43:53 step 1 EXIT 0 fetched and read type head
+03:43:56 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-0343 --side ravi --claim
+03:44:22 step 2 EXIT 0 pick output saved
+03:44:31 step 3 RUN inspect REG3 deliverables record panel_map submit partner
+03:44:31 step 3 EXIT 0 inspected
+03:44:36 step 4 RUN git ls-tree FETCH_HEAD REG3 + rerun 8 deliverable checks verbatim via python yaml
+03:44:37 step 4 EXIT 0 checks rerun
+03:44:47 step 5 RUN extract REG3 pdf from FETCH_HEAD to scratch and rerun pdf checks there
+03:44:52 step 5 EXIT 0 extracted pdf checked
+03:44:58 step 6 RUN panel-map on extracted pdf + asks seen/open/lens
+03:44:59 step 6 EXIT 0 panelmap+asks
+03:45:18 step 7 RUN asks.py add binary sync gap
+03:45:18 step 7 EXIT 0 ask added
+03:45:32 step 8 RUN jobcommit TLDR-B0343
+03:45:32 step 8 EXIT 0 jobcommit queued
+03:45:40 DECIDE jobcommit refused review TLDR without instance files; requeue with instance+record+panel_map+submit unchanged
+03:45:40 step 9 RUN jobcommit TLDR-B0343 with instance files
+03:45:40 step 9 EXIT 0 jobcommit attempt2
+03:45:45 step 10 RUN jobcommit TLDR-B0343 requeue corrected session counts

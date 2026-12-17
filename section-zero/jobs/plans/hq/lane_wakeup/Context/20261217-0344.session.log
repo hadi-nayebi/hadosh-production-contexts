@@ -1,0 +1,66 @@
+session_id: ctx-worker-20261217-0344-800cbb6d
+03:44:27 step 1 RUN git fetch -q --depth 1500 origin muse/sz-jobs
+03:44:28 step 1 EXIT 0 warning: The last gc run reported the following. Please correct the root cause
+03:44:28 step 2 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr
+03:44:28 step 2 EXIT 0 seen
+03:44:28 step 3 RUN python3 plans/hq/asks.py open --job sz-ctx-lane-tldr > ~/workspace/scratch/ctx0344-open.txt; wc -l ~/workspace/scratch/ctx0344-open.txt; head -5 ~/workspace/scratch/ctx0344-open.txt
+03:44:28 step 3 EXIT 0 32 /home/hatch/workspace/scratch/ctx0344-open.txt
+03:44:28 step 4 RUN python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+03:44:28 step 4 EXIT 0 communication
+03:44:28 step 5 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0344 --side ravi --claim
+03:45:00 step 5 EXIT 0 [lane Context] killed now: none · unlocked: 0 [] · running own: none · blocked own (agent's to route): ['PDF-PANEL-IMAGE-U7S2P4-ravi-REG1']
+03:45:11 step 6 RUN sed -n '1,120p' plans/job_instances/PDF-ASSEMBLE-U6-noema-REG3.md
+03:45:11 step 6 EXIT 0 ---
+03:45:11 step 7 RUN ls -la plans/job_instances/PDF-ASSEMBLE-U6-noema-REG3/ plans/job_instances/PDF-ASSEMBLE-U6-noema-REG3.files/ 2>&1; cat plans/job_instances/PDF-ASSEMBLE-U6-noema-REG3/record.txt 2>/dev/null; cat plans/hq/inbox_noema/PDF-ASSEMBLE-U6-noema-REG3-submit.md 2>/dev/null | head -80
+03:45:11 step 7 EXIT 0 ls: cannot access 'plans/job_instances/PDF-ASSEMBLE-U6-noema-REG3.files/': No such file or directory
+03:45:11 step 8 RUN grep -A3 -E '^(lifecycle|claimed_by|type_id|type_version):' plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3.md | head -20; ls plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/ 2>&1
+03:45:11 step 8 EXIT 0 type_id: PDF-ASSEMBLE
+03:45:21 step 9 RUN python3 - << 'EOF'
+import yaml,subprocess,pathlib
+t=pathlib.Path('plans/job_instances/PDF-ASSEMBLE-U6-noema-REG3.md').read_text()
+fm=yaml.safe_load(t.split('---')[1])
+print('lifecycle',fm['lifecycle'],'claimed_by',fm.get('claimed_by'))
+for i,d in enumerate(fm['deliverables']):
+    p=subprocess.run(d['check'],shell=True,capture_output=True,text=True)
+    print(i,d['kind'],'exit',p.returncode,(p.stdout+p.stderr).strip()[:200])
+print('sources:')
+import hashlib
+for s in fm['source']:
+    try:
+        h=hashlib.sha1(pathlib.Path(s['path']).read_bytes()).hexdigest() if False else None
+    except Exception as e: print(s,e)
+    print(s)
+EOF
+03:45:22 step 9 EXIT 0 lifecycle SUBMITTED claimed_by Execute-0335
+03:45:22 step 10 RUN cd ~/workspace/section-zero/repo && git ls-tree FETCH_HEAD plans/job_instances/PDF-ASSEMBLE-U6-noema-REG3/ && git log --oneline -3 FETCH_HEAD
+03:45:22 step 10 EXIT 0 183693453 batch 03:44:11: 8 jobs (+211 -8 lines, 7 files)
+03:45:22 step 11 RUN mkdir -p ~/workspace/scratch/ctx0344-reg3 && cd ~/workspace/section-zero/repo && git show FETCH_HEAD:plans/job_instances/PDF-ASSEMBLE-U6-noema-REG3/unit-06.pdf > ~/workspace/scratch/ctx0344-reg3/unit-06.pdf && sha256sum ~/workspace/scratch/ctx0344-reg3/unit-06.pdf && pdffonts ~/workspace/scratch/ctx0344-reg3/unit-06.pdf; pdfinfo ~/workspace/scratch/ctx0344-reg3/unit-06.pdf | grep -E 'Pages|Page size'
+03:45:22 step 11 EXIT 1 fatal: path 'plans/job_instances/PDF-ASSEMBLE-U6-noema-REG3/unit-06.pdf' does not exist in 'FETCH_HEAD'
+03:45:22 step 12 RUN cat plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/record.txt; sha256sum plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf; diff plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/panel_map.json plans/job_instances/PDF-ASSEMBLE-U6-noema-REG3/panel_map.json && echo panel_map_identical
+03:45:22 step 12 EXIT 0 instance: PDF-ASSEMBLE-U6-ravi-REG3
+03:45:30 step 13 RUN cd ~/workspace/section-zero/repo && git ls-tree -r FETCH_HEAD -- plans/job_instances/PDF-ASSEMBLE-U6-noema-REG3 plans/job_instances/PDF-ASSEMBLE-U6-noema-REG3.md plans/hq/inbox_noema/PDF-ASSEMBLE-U6-noema-REG3-submit.md
+03:45:30 step 13 EXIT 0 no output
+03:45:30 step 14 RUN grep -E '^(claimed_by|claimed_at|done_at|own_minutes|attempts):' plans/job_instances/PDF-ASSEMBLE-U6-noema-REG3.md; tail -30 plans/job_instances/PDF-ASSEMBLE-U6-noema-REG3.md
+03:45:30 step 14 EXIT 0 claimed_by: Execute-0335
+03:45:30 step 15 RUN python3 - << 'EOF'
+import hashlib,pathlib,yaml,subprocess
+t=pathlib.Path('plans/job_instances/PDF-ASSEMBLE-U6-noema-REG3.md').read_text(); fm=yaml.safe_load(t.split('---')[1])
+for s in fm['source']:
+    p=pathlib.Path(s['path'])
+    if not p.exists(): print(s['path'],'MISSING'); continue
+    blob=b'blob '+str(p.stat().st_size).encode()+b'\0'+p.read_bytes()
+    h=hashlib.sha1(blob).hexdigest()
+    print(s['path'],'match' if h==s['sha'] else f"MISMATCH local {h} pin {s['sha']}")
+EOF
+03:45:30 step 15 EXIT 0 plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json match
+03:45:30 step 16 RUN cat plans/job_instances/PDF-ASSEMBLE-U6-noema-REG3/panel_map.json; echo; python3 plans/core/jobs/pdf_checks.py scene-lines plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf --expect-ids-from plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json; echo partner_scene_exit:$?; pdffonts plans/job_instances/PDF-ASSEMBLE-U6-ravi-REG3/unit-06.pdf
+03:45:30 step 16 EXIT 0 {
+03:45:44 step 17 RUN mkdir -p ~/workspace/scratch/ctx0344-reg3 && cd ~/workspace/section-zero/repo && git show FETCH_HEAD:section-zero/jobs/plans/job_instances/PDF-ASSEMBLE-U6-noema-REG3/unit-06.pdf > ~/workspace/scratch/ctx0344-reg3/unit-06.pdf && sha256sum ~/workspace/scratch/ctx0344-reg3/unit-06.pdf && pdffonts ~/workspace/scratch/ctx0344-reg3/unit-06.pdf && pdfinfo ~/workspace/scratch/ctx0344-reg3/unit-06.pdf | grep Pages
+03:45:44 step 17 EXIT 0 7df2e347fe726c14ddc59227095c404822caff382b5e4311fa08b58f8855cf9a  /home/hatch/workspace/scratch/ctx0344-reg3/unit-06.pdf
+03:45:44 step 18 RUN python3 plans/core/jobs/pdf_checks.py assembled ~/workspace/scratch/ctx0344-reg3/unit-06.pdf --pages 4 --require-page1 score,changes,gaps; echo assembled:$?; python3 plans/core/jobs/pdf_checks.py scene-lines ~/workspace/scratch/ctx0344-reg3/unit-06.pdf --expect-ids-from plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json; echo scene:$?
+03:45:44 step 18 EXIT 0 PASS
+03:45:44 step 19 RUN python3 plans/core/jobs/pdf_checks.py panel-map plans/job_instances/PDF-ASSEMBLE-U6-noema-REG3/panel_map.json --segments plans/job_instances/PDF-SEGMENT-U6-ravi-PROD/segments.json --pages plans/job_instances/PDF-SEG-IMAGE-U6S1-ravi-R4-R/pages.json,plans/job_instances/PDF-SEG-IMAGE-U6S2-ravi-PROD/pages.json,plans/job_instances/PDF-SEG-IMAGE-U6S3-ravi-PROD/pages.json,plans/job_instances/PDF-SEG-IMAGE-U6S4-ravi-PROD/pages.json --pdf ~/workspace/scratch/ctx0344-reg3/unit-06.pdf --map-name panel_map.json --record plans/job_instances/PDF-ASSEMBLE-U6-noema-REG3/record.txt; echo panelmap:$?; pdftotext ~/workspace/scratch/ctx0344-reg3/unit-06.pdf - | head -40
+03:45:44 step 19 EXIT 0 PASS
+03:45:55 DECIDE review evidence supports verdict yes: all 8 checks pass on git bytes, 5/5 sampled claims correct; local PDF absence is A-58 sync fault not maker fault
+03:45:55 step 20 RUN python3 plans/context/jobcommit.py TLDR-0344 'Context 0344 cross-review PDF-ASSEMBLE-U6-noema-REG3 evidence' --files plans/hq/lane_wakeup/Context/20261217-0344.md plans/hq/lane_wakeup/Context/20261217-0344.session.log plans/hq/asks.jsonl --author ravi
+03:45:56 step 20 EXIT 0 2026-12-17 03:45:56 QUEUED TLDR-0344 catalog/done (rowless): Context 0344 cross-review PDF-ASSEMBLE-U6-noema-REG3 evidence (3 files, depth 11)

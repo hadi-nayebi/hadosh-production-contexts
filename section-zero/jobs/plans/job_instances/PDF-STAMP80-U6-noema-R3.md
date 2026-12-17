@@ -159,7 +159,13 @@ lead_inbox: inbox_noema
 input_space: unit unit-06; whole unit PDF; objective Hadi stamp-80 packet; upstream ASSEMBLE/FRESH-CHECK/LEGIBILITY on one sha consumed
 minted_by: ravi
 input_sha: 7f902268b3d17dfa85f80d580e59a6179ef43e2e
-critique: []
+critique:
+- pass: 1
+  by: Production
+  at: '2026-12-17T08:46:03+00:00'
+  verdict: flagged
+  note: 'audit p0 clean; pair same input 6/6 source pins match git hash-object, deps ASSEMBLE-REG3/LEGIBILITY-R10/FRESH-CHECK-R8 DONE, v11 aligned, no placeholders; BUT cannot run: stamp_check ready-pdf exit1 no fresh PASS on newest PDF (fresh_check R8 has FAILs, pdfscore newest be18a76e not REG3 430976d4), held_on empty despite objective HELD until ready_when, unit-06 STAMPS.md and pdf_score_430976d4.md absent though type inputs/packet check require them; audit does not check ready_when'
+  side: ravi
 history:
 - 2026-12-17T08:23:45+00:00 PLANNED->PENDING minted
 ---

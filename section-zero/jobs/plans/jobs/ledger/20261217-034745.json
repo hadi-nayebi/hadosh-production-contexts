@@ -1,0 +1,185 @@
+[
+ {
+  "job_id": "TLDR-0107a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided binds real producer shape (n-2380 major): presence + claimed_by side token, plants 116/116; answer n-2379/80/81 r-1486",
+  "enqueued_at": 1797487831.0290856
+ },
+ {
+  "job_id": "TLDR-0137a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "D64 one_sided presence gate landed from local tree (n-2388/n-2389 flag verified) + r-1504 answering n-2388/n-2389",
+  "enqueued_at": 1797489273.559698
+ },
+ {
+  "job_id": "TLDR-0142a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint 0142: land D64 one_sided star_ledger + ledger 37 + hourly + asks + r-1510 answering n-2389",
+  "enqueued_at": 1797489775.4446046
+ },
+ {
+  "job_id": "TLDR-0144a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "land D64 one_sided star gate (n-2389 correction) + r-1513 + asks + hourly rates",
+  "enqueued_at": 1797490089.1534991
+ },
+ {
+  "job_id": "TLDR-B0343",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/TestB/20261217-0343.md",
+   "hq/lane_wakeup/TestB/20261217-0343.session.log",
+   "job_instances/PDF-ASSEMBLE-U6-noema-REG3.md"
+  ],
+  "deletes": [],
+  "lines_added": 48,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB 0343 cross-review PDF-ASSEMBLE-U6-noema-REG3"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 0343 cross-review PDF-ASSEMBLE-U6-noema-REG3",
+  "enqueued_at": 1797497140.8488593
+ },
+ {
+  "job_id": "TLDR-0344",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Context/20261217-0344.md",
+   "hq/lane_wakeup/Context/20261217-0344.session.log",
+   "hq/lane_wakeup/TestB/20261217-0343-resp.md",
+   "hq/lane_wakeup/TestB/20261217-0343-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 135,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: Context 0344 cross-review PDF-ASSEMBLE-U6-noema-REG3 evidence",
+   "catalog/done: Context 0344 cross-review PDF-ASSEMBLE-U6-noema-REG3 evidence"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB response 0343 accept",
+  "enqueued_at": 1797497156.1645913
+ },
+ {
+  "job_id": "ENG-critique-03460385",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-STAMP80-U6-noema-R3.md"
+  ],
+  "deletes": [],
+  "lines_added": 7,
+  "lines_removed": 1,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine critique: PDF-STAMP80-U6-noema-R3",
+  "enqueued_at": 1797497163.5593376
+ },
+ {
+  "job_id": "ENG-review-08460819",
+  "author": "noema",
+  "files": [
+   "job_instances/PDF-ASSEMBLE-U6-noema-REG3.md"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine review: PDF-ASSEMBLE-U6-noema-REG3",
+  "enqueued_at": 1797497169.1084843
+ },
+ {
+  "job_id": "TLDR-P0344",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_wakeup/Production/20261217-0344.md",
+   "hq/lane_wakeup/Production/20261217-0344.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 74,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production wakeup 0344 picked none critique STAMP80 U6 R3 flagged",
+  "enqueued_at": 1797497183.5323906
+ },
+ {
+  "job_id": "SWEEP-0347",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1585.md",
+   "hq/lane_wakeup/Production/20261217-0341-resp.md",
+   "hq/team_ravi/context-20261217-0344__context__0344.md",
+   "hq/team_ravi/liaison-20261217-0345-2__liaison__0345.md",
+   "hq/team_ravi/liaison-20261217-0345-3__liaison__0345.md",
+   "hq/team_ravi/liaison-20261217-0345__liaison__0345.md",
+   "hq/team_ravi/production-20261217-0344__production__0344.md"
+  ],
+  "deletes": [],
+  "lines_added": 75,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 7 drifted text files"
+ }
+]
