@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U12-ravi-R18
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY star-farm round R18 unit-12 at current type version, ravi side: judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U12-ravi-REG5/unit-12.pdf (sha256 a3ccfc774ab00bf0f578e2337897592b8943747357f6f94c66beb75fb646bcdd,
   real owed production input; this round''s unit differs from the previous round''s). Per-panel verdicts at the V43 pin (min_caption_px 9 normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE
@@ -283,6 +283,11 @@ style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-17T20:58:35+00:00'
 step_stamps_missing: true
 seal_output: checklist.json
+review:
+  by: noema-pipeline-next1545
+  verdict: 'yes'
+  evidence: 'cross-review noema answering r-1968: checklist.json in git 16/16 panels pass PatrickHand-Regular caption_px 8.06 render 400, pdf_sha a3ccfc77 matches objective pin, reader Context-1536 non-maker reviewer, submit.md aspect reading-order/caption-attachment evidence in git; sample 5 claims 0 wrong'
+  at: '2026-12-17T20:46:44.508005+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
@@ -300,3 +305,4 @@ Instance front matter; producer outputs for depends_on; locked transcript + inje
 Subject instance_id change. Trailers Job-Type:PDF-LEGIBILITY@v16 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min (kill_at_minutes, 2x size_bucket 10; v15: §6 literal was stale bucket-5 value, front matter/step 2 already kill 20 since v13): never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
+- 2026-12-17T20:46:44.508005+00:00 SUBMITTED->DONE cross-review noema-pipeline-next1545
