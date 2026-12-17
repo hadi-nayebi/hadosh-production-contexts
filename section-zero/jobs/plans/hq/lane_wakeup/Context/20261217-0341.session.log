@@ -1,0 +1,22 @@
+session_id: ctx-worker-20261217-0341-333bd4af
+03:41:32 step 1 RUN git fetch repo muse/sz-jobs + asks seen/open/lens
+03:41:33 step 1 EXIT 0 fetch/asks done (see scratch)
+03:41:37 step 2 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-0341 --side ravi --claim
+03:42:23 step 2 EXIT 0 lane_wake done
+03:42:28 step 3 RUN sed instance front matter + ls deliverables
+03:42:28 step 3 EXIT 0 instance read
+03:42:33 step 4 RUN rerun 6 deliverable checks verbatim + read checklist/submit
+03:42:34 step 4 EXIT 0 checks rerun
+03:42:43 step 5 RUN read submit note + git ls-tree renders + type steps
+03:42:43 step 5 EXIT 0 submit/git/type read
+03:42:49 step 6 RUN pdftoppm sample pages 1,2,6,7,16 + git head check
+03:42:51 step 6 EXIT 0 sample rendered
+03:43:03 step 7 RUN extract git renders to scratch, verify count/widths
+03:43:04 step 7 EXIT 0 git renders verified
+03:43:17 step 8 RUN asks.py add anchor-mint expected-PASS ask
+03:43:17 step 8 EXIT 0 ask added
+03:43:32 DECIDE recommend cross-review stamp yes: run is honest and checks pass on git bytes; fail verdict is mint shape (A-261), not maker fault
+03:43:32 step 9 RUN write TLDR 20261217-0341.md with asks appended
+03:43:32 step 9 EXIT 0 TLDR written
+03:43:36 step 10 RUN python3 plans/context/jobcommit.py TLDR-0341 Context wakeup review CAL7 --files TLDR session-log asks.jsonl --author ravi
+03:43:36 step 10 EXIT 0 jobcommit done

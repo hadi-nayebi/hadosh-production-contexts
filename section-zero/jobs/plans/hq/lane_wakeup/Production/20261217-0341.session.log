@@ -1,0 +1,24 @@
+session_id: prod-worker-20261217-0341-a1
+03:41:17 step 0 RUN cd ~/workspace/section-zero/polish && date && ls type/lane_wake/asks && mkdir -p lane dir scratch
+03:41:17 step 0 EXIT 0 stamp 20261217-0341 files present dirs ready
+03:41:23 step 1 RUN git fetch repo muse/sz-jobs; read OPS-LANE-WAKEUP.md
+03:41:30 step 1 EXIT 0 fresh head e4ac9b0fd type v15 read; gc shallow.lock warning in repo
+03:41:30 step 2 RUN ls previous Production wakeup/resp files
+03:41:32 step 2 EXIT 0 prev 0338 wakeup+resp read
+03:41:36 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-0341 --side ravi --run-kind production --claim
+03:41:50 step 4 RUN asks.py seen/open/lens --job sz-prod-lane-tldr
+03:42:19 step 3 EXIT 5 lane_wake claim done
+03:42:24 step 4 EXIT 0 seen/open 35 asks lens allocation
+03:42:24 step 5 RUN python3 plans/core/jobs/mint_critique.py audit --ids PDF-FRESH-CHECK-U6-noema-R10
+03:42:31 step 5 EXIT 0 audit PENDING p0 C1e embedded video_json_sha stale vs STANDARDS
+03:42:31 step 6 RUN read R10 pair front matter objective sources deps held checks; sha256 sources; compare copies
+03:42:46 step 6 EXIT 0 pair same input pdf/transcript pins match dep DONE; standards pin+embedded abf1da27 vs actual cd3798bd both copies objective v11 round9 vs type_version12 R10 embedded version11
+03:42:46 step 7 RUN grep PIPELINE production/lane allocation lines
+03:42:52 step 7 EXIT 0 PIPELINE gen 08:30Z builder/reviewer lane-empty REDs (A-163 class)
+03:42:52 step 8 RUN jobs.py critique PDF-FRESH-CHECK-U6-noema-R10 pass1 flagged
+03:42:58 step 8 EXIT 0 critique flagged ENG-critique-03425305 queued
+03:42:58 step 9 RUN asks.py add MINT FRESH-CHECK U6 R10 repin
+03:43:07 DECIDE critique verdict flagged: standards pin stale both copies, cannot run as minted
+03:43:07 step 9 EXIT 0 ask A-260 added
+03:43:07 step 10 RUN write TLDR 20261217-0341.md + jobcommit TLDR-P0341
+03:43:12 step 10 EXIT 0 TLDR written 52 lines RUN count 11 matches

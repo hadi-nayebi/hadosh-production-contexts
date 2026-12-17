@@ -10,6 +10,12 @@ One table both leads answer from, computed from git instance stamps only:
                (timestamped filenames), labelled proxy, not gap units.
 Events counted in the window: ->CLAIMED (started), ->SUBMITTED (sealed),
 ->DONE, ->REJECTED, per bucket x side. Plus current CLAIMABLE/CLAIMED depth.
+PARALLEL line (C417): claimed-now total, distinct named claimers holding
+them, distinct named claimers who claimed in the window, and peak concurrent
+active instances in the window (active = ->CLAIMED until the next
+->SUBMITTED/BLOCKED/HELD/ESCALATED/REJECTED/DONE/INVALIDATED/KILLED/
+CANCELLED stamp, open intervals clipped to the window). claimed_by is the
+last claimer, so distinct-claimer counts are a floor, never exact headcount.
 A rate without its window and denominator is decoration: both are printed.
 
 usage: hourly_rates.py [--minutes 60] [--now ISO] [--out plan/HOURLY_RATES.md (default)] [--stdout]
@@ -31,7 +37,9 @@ from collections import Counter
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLANS = os.path.abspath(os.path.join(HERE, "..", ".."))
 HIST = re.compile(r"^- (\S+) (\S+?)->(\S+)", re.M)
-FIELD = lambda txt, k: (re.search(rf"^{k}:\s*(\S+)", txt, re.M) or [None, ""])[1].strip("'\"#")
+# [^\S\n]* not \s*: a bare-empty field must not capture the next line's key
+# (claimed_by: <empty> read as "lifecycle:", inventing a named claimer, C417 plant)
+FIELD = lambda txt, k: (re.search(rf"^{k}:[^\S\n]*(\S+)", txt, re.M) or [None, ""])[1].strip("'\"#")
 EVENTS = ("CLAIMED", "SUBMITTED", "DONE", "REJECTED")
 
 def bucket(run_kind):
@@ -107,23 +115,51 @@ def check_fresh(plans, max_min, now):
                    "table cannot contain them, regenerate before quoting")
     return 0, f"HOURLY_RATES.md fresh: generated {age:.0f}m ago, bound {max_min:g}m"
 
+ACTIVE_END = ("SUBMITTED", "BLOCKED", "HELD", "ESCALATED", "REJECTED",
+              "DONE", "INVALIDATED", "KILLED", "CANCELLED")
+
 def parse_instance(txt):
     side = FIELD(txt, "side").split()[0] if FIELD(txt, "side") else "?"
-    ev = []
+    ev, intervals, open_since = [], [], None
     for ts, _a, b in HIST.findall(txt):
-        try: ev.append((dt.datetime.fromisoformat(ts), b))
+        try: t = dt.datetime.fromisoformat(ts)
         except ValueError: continue
+        ev.append((t, b))
+        if b == "CLAIMED" and open_since is None:
+            open_since = t
+        elif b in ACTIVE_END and open_since is not None:
+            intervals.append((open_since, t)); open_since = None
+    if open_since is not None: intervals.append((open_since, None))
     return dict(type=FIELD(txt, "type_id"), side=side,
+                claimed_by=FIELD(txt, "claimed_by").strip(),
                 worker=worker_side(FIELD(txt, "claimed_by")),
                 bucket=bucket(FIELD(txt, "run_kind")),
-                lifecycle=FIELD(txt, "lifecycle"), events=ev)
+                lifecycle=FIELD(txt, "lifecycle"), events=ev,
+                intervals=intervals)
 
 def collect(plans, start, end):
     counts, depth, types, wcounts, cross = Counter(), Counter(), Counter(), Counter(), Counter()
+    par = dict(claimed_now=0, holders=set(), holders_unnamed=0,
+               claimers_window=set(), claimers_window_unnamed=0, sweep=[])
     for f in glob.glob(os.path.join(plans, "job_instances", "*.md")):
         r = parse_instance(open(f, errors="replace").read())
         if r["lifecycle"] in ("CLAIMABLE", "CLAIMED"):
             depth[(r["bucket"], r["side"], r["lifecycle"])] += 1
+        if r["lifecycle"] == "CLAIMED":
+            par["claimed_now"] += 1
+            if r["claimed_by"]: par["holders"].add(r["claimed_by"].lower())
+            else: par["holders_unnamed"] += 1
+        for lo, hi in r["intervals"]:
+            lo_c, hi_c = max(lo, start), min(hi or end, end)
+            if hi is None and r["lifecycle"] not in ("CLAIMED", "RUNNING"):
+                # stale open interval: lifecycle moved on with no end stamp;
+                # counting it to window-end invents concurrency (peak read 11
+                # from 9 pre-window stale intervals, 2026-12-17) -- exclude, count
+                if lo_c < hi_c: par["stale_open"] = par.get("stale_open", 0) + 1
+            elif lo_c < hi_c: par["sweep"] += [(lo_c, 1), (hi_c, -1)]
+            if start <= lo <= end:
+                if r["claimed_by"]: par["claimers_window"].add(r["claimed_by"].lower())
+                else: par["claimers_window_unnamed"] += 1
         for t, b in r["events"]:
             if start <= t <= end and b in EVENTS:
                 counts[(r["bucket"], r["side"], b)] += 1
@@ -131,7 +167,11 @@ def collect(plans, start, end):
                 if b == "CLAIMED" and r["worker"] in ("ravi", "noema") and r["worker"] != r["side"]:
                     cross[(r["bucket"], r["side"], r["worker"])] += 1
                 if b == "DONE": types[(r["bucket"], r["type"])] += 1
-    return counts, depth, types, wcounts, cross
+    cur = peak = 0
+    for _t, d in sorted(par.pop("sweep"), key=lambda x: (x[0], x[1])):
+        cur += d; peak = max(peak, cur)
+    par["peak_active"] = peak
+    return counts, depth, types, wcounts, cross, par
 
 def lane_wakes(plans, start, end):
     """Proxy only: timestamped lane TLDR files (ET filenames) in window."""
@@ -182,7 +222,7 @@ def prod_state(prod_done, claimable, cov, cov_src):
 
 def render(plans, minutes, now, cov="auto"):
     end, start = now, now - dt.timedelta(minutes=minutes)
-    counts, depth, types, wcounts, cross = collect(plans, start, end)
+    counts, depth, types, wcounts, cross, par = collect(plans, start, end)
     stamps = gap_stamps(plans, start, end)
     wakes = lane_wakes(plans, start, end)
     prod_done = sum(counts[("production", s, "DONE")] for s in ("noema", "ravi", "pool"))
@@ -215,7 +255,15 @@ def render(plans, minutes, now, cov="auto"):
                  f"{sum(depth[(b,s,'CLAIMABLE')] for s in ('noema','ravi','pool'))} | "
                  f"{sum(depth[(b,s,'CLAIMED')] for s in ('noema','ravi','pool'))} |")
     done_types = sorted(((n, b, t) for (b, t), n in types.items()), reverse=True)
-    L += ["", "DONE by type in window: " + (", ".join(f"{t} ({b}) {n}" for n, b, t in done_types) or "none"),
+    L += ["", f"PARALLEL: claimed now {par['claimed_now']} held by {len(par['holders'])} named claimer(s)"
+          + (f" + {par['holders_unnamed']} unnamed" if par["holders_unnamed"] else "")
+          + f" · distinct named claimers claiming in window {len(par['claimers_window'])}"
+          + (f" + {par['claimers_window_unnamed']} unnamed claim(s)" if par["claimers_window_unnamed"] else "")
+          + f" · peak concurrent active instances in window {par['peak_active']}"
+          + (f" ({par['stale_open']} stale open interval(s) excluded: non-active lifecycle, no end stamp)"
+             if par.get("stale_open") else "")
+          + " (active = claim stamp to submit/block/done stamp; claimed_by is last claimer, so claimer counts are a floor)",
+          "", "DONE by type in window: " + (", ".join(f"{t} ({b}) {n}" for n, b, t in done_types) or "none"),
           "", "By worker side (claimed_by, n-2265: instance side != worker side;",
           "claimed_by is the last claimer, Reviews/Learning claimers are ambiguous):",
           "| bucket | worker side | claimed | submitted | done | rejected |",
@@ -269,6 +317,8 @@ def selftest():
              "- 2026-12-16T22:41:00+00:00 CLAIMABLE->CLAIMED x\n")
         inst("e.md", "test", "noema", "CLAIMED",
              "- 2026-12-16T22:20:00+00:00 CLAIMABLE->CLAIMED x\n", claimed_by="Ravi-leg-1737")
+        inst("f.md", "test", "noema", "HELD",   # stale open interval: claimed pre-window, no end stamp
+             "- 2026-12-16T21:00:00+00:00 CLAIMABLE->CLAIMED x\n", claimed_by="Stale-2100")
         open(os.path.join(d, "hq", "lane_tldr", "Execute", "20261216-1730.md"), "w").write("x")
         s = render(d, 60, now)
         assert "| production | ravi | 1 | 0 | 1 | 0 | 0 | 0 |" in s, s
@@ -278,6 +328,12 @@ def selftest():
         assert "UNINSTRUMENTED" in s and "Execute wake 1" in s, s
         assert "| production | ravi | 1 | 0 | 1 | 0 |" in s, s        # worker side from claimed_by
         assert "graduation noema->ravi 1" in s, s                      # cross-side claim named
+        # C417 plants: d+e claimed now (e named, d unnamed); a+e named claimers
+        # in window + d unnamed; a(22:10-22:30) overlaps e(22:20-open) -> peak 2
+        assert "PARALLEL: claimed now 2 held by 1 named claimer(s) + 1 unnamed" in s, s
+        assert "distinct named claimers claiming in window 2 + 1 unnamed claim(s)" in s, s
+        assert "peak concurrent active instances in window 2" in s, s
+        assert "(1 stale open interval(s) excluded" in s, s   # f must not inflate peak to 3
         assert worker_side("Execute-1655") == "noema" and worker_side("Reviews-1") == "ambiguous"
         assert worker_side("") == "unknown" and worker_side("noema-queueR99") == "noema"
         open(os.path.join(d, "hq", "gap_stamps.jsonl"), "w").write(
@@ -330,7 +386,7 @@ def selftest():
         assert check_fresh(d, 20, now)[0] == 2          # unparseable
         genfile("2026-12-16T23:40:00Z")
         assert check_fresh(d, 20, now)[0] == 3          # future generation
-        print("hourly_rates selftest 22/22 PASS")
+        print("hourly_rates selftest 26/26 PASS")
     finally:
         shutil.rmtree(d)
 
