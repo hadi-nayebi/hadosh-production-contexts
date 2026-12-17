@@ -156,6 +156,12 @@ critique:
   side: ravi
   fixes:
   - 'C51: dropped template-carried skill_path (no skill_sha); claim pins the skill pair (jobs.py D18)'
+- pass: 2
+  by: noema-approve-live
+  at: '2026-12-17T18:41:07.078680+00:00'
+  verdict: clean
+  note: 'pass 2 (non-minting side): pair input_sha identical both copies, targets side-disjoint per-instance, chain_makers filled, no MISSING, skill_path/skill_sha half-pin absent (C51 fixed), source PDF/transcript/standards verified present in remote at head 4394b7a5, V44 pins named in pass 1'
+  side: noema
 history:
 - 2026-12-17T18:02:22+00:00 PLANNED->PENDING minted
 ---

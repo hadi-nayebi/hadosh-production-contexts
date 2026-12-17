@@ -155,6 +155,12 @@ critique:
   verdict: flagged
   note: 'audit p0 C51 skill_path plans/job_types/_skills/PDF-FRESH-CHECK.skill.md / skill_sha None not whole pin pair, both R14 copies path-only; otherwise inputs verified: V44 U10 PDF sha256 03c271a4fb3e, transcript a22f723d, standards cd3798bd, segments 080bab1e, panel_map b2e48ddf, record 535eb887 all match pins on disk, same input both sides, held_on empty, chain_makers 4 filled, priority1, type v12 current; fix pin skill_path+skill_sha together or drop path at mint, both copies, before CLAIMABLE'
   side: ravi
+- pass: 2
+  by: noema-approve-live
+  at: '2026-12-17T18:41:07.078680+00:00'
+  verdict: clean
+  note: 'pass 2 (non-minting side): pair input_sha identical both copies, targets side-disjoint per-instance, chain_makers filled, no MISSING, skill_path/skill_sha half-pin absent (C51 fixed), source PDF/transcript/standards verified present in remote at head 4394b7a5, V44 pins named in pass 1'
+  side: noema
 history:
 - 2026-12-17T18:02:51+00:00 PLANNED->PENDING minted
 ---
