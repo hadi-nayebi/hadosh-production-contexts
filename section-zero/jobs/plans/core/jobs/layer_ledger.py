@@ -20,7 +20,7 @@ BACKFILL = {"20261215-2310": ["engine", "mint"], "20261215-2320": ["picker", "pi
             "20261215-2330": ["picker", "fm", "picker"], "20261215-2340": ["picker", "cron"],
             "20261215-2350": ["check", "engine", "input"]}  # pairs before [L:] tags existed, tagged by Ravi from their findings
 LAYERS = ["fm", "body", "check", "tldr", "respond", "cron", "picker", "engine", "mint", "claim", "input"]
-ALIASES = {"type-body": "body", "lane-cron": "cron", "ops-lane-tldr": "tldr", "ops-lane-respond": "respond",
+ALIASES = {"type-body": "body", "lane-cron": "cron", "ops-lane-tldr": "tldr", "ops-lane-wakeup": "tldr", "wakeup": "tldr", "ops-lane-respond": "respond",
            "worker": "tldr", "sync": "engine", "standards": "fm"}  # synonyms seen in findings, folded to canonical
 TAG = re.compile(r"\[L:([A-Za-z][A-Za-z0-9-]*)\]")
 
@@ -62,7 +62,9 @@ def selftest():
     assert r["20990101-0020"] == {"body": 1, "tldr": 1} and unk == {"banana": 1}; ok += 1  # synonyms fold, unknown warns not refuses
     open(f"{d}/20990101-0030.md", "w").write("[L:claim]")
     r = ledger([f"{d}/20990101-0030.md"], {}); assert r["20990101-0030"] == {"claim": 1}; ok += 1  # r-1034 tag counted, not refused
-    print(f"layer_ledger selftest PASS {ok}/4")
+    open(f"{d}/20990101-0040.md", "w").write("[L:wakeup] [L:OPS-LANE-WAKEUP] [L:tldr]")  # WAKEUP rename: new names fold to the same layer
+    r = ledger([f"{d}/20990101-0040.md"], {}); assert r["20990101-0040"] == {"tldr": 3}; ok += 1
+    print(f"layer_ledger selftest PASS {ok}/5")
 
 if __name__ == "__main__":
     if "--selftest" in sys.argv: selftest(); sys.exit()

@@ -38,17 +38,30 @@ JOBS = [('1', 'PDF-SEGMENT', 'pdf'), ('2', 'PDF-SEG-CONTEXT', 'pdf'), ('3', 'PDF
         ('4', 'PDF-PANEL-IMAGE', 'pdf'),
         # Test-unit TLDR types (Hadi 22:55): stars come from Context TLDR+response
         # pairs in hq/lane_tldr/Context/ once cross-reviewed; no complete pair yet = 0.
-        ('5', 'OPS-LANE-TLDR', 'ops'), ('6', 'OPS-LANE-RESPOND', 'ops'),
+        ('5', 'OPS-LANE-WAKEUP', 'ops'), ('6', 'OPS-LANE-RESPOND', 'ops'),  # 5 renamed from OPS-LANE-TLDR (WAKEUP rename, D61)
         # D21 five-in-test (Hadi 03:13): next link after PANEL-IMAGE, R1 minted both sides queueR170
         ('7', 'PDF-SEG-IMAGE', 'pdf'),
         # ASSEMBLE R1 U12 both DONE 2026-12-16, star 1; R2 U9 minted TLDR-1021
         ('8', 'PDF-ASSEMBLE', 'pdf')]
+
+# WAKEUP rename (Hadi 2026-12-16 22:19-22:22, D61): legacy id -> current id. Instances,
+# version history and review files filed under the legacy id count for the renamed type.
+LEGACY = {'OPS-LANE-TLDR': 'OPS-LANE-WAKEUP'}
+
+
+def canon_type(t):
+    return LEGACY.get(t, t)
+
+
+def legacy_ids(typ):
+    return [o for o, n in LEGACY.items() if n == typ]
 
 
 def untracked_test_types(instance_names, jobs=None):
     """Types with test-round instances (<TYPE>-...-(ravi|noema)-R<n>[-R]) that JOBS does not list:
     a type in testing whose stars the ledger silently never counts (SEG-IMAGE R1 ran 03:30 unlisted)."""
     known = {t for _, t, _ in (jobs or JOBS)}
+    known |= {o for o in LEGACY if LEGACY[o] in known}
     out = set()
     for n in instance_names:
         m = re.match(r'^(.+?)-[A-Z0-9]+-(?:ravi|noema)-R\d+(?:-R)*(?:\.md)?$', n)
@@ -94,6 +107,7 @@ def catalog_denominator(assignment_text, review_names, type_names):
     assigned = set(re.findall(r'^\|\s*\d+\s*\|\s*([A-Z0-9-]+)\s*\|', assignment_text, re.M))
     reviewed = {m.group(1) for n in review_names
                 if (m := re.match(r'(.+)-(?:ravi|noema)-r\d+\.md$', n))}
+    reviewed |= {canon_type(r) for r in reviewed}  # WAKEUP rename: legacy-id reviews count for the renamed type
     counted = assigned & reviewed
     drafts = sorted(set(type_names) - counted)
     phrase = f"{len(counted)} counted"
@@ -451,9 +465,18 @@ def rounds_for(attempts):
 
 
 def version_history(repo, ref, typ, group):
-    path = f'{PREFIX}job_types/{group}/{typ}.md'
-    out = git(repo, 'log', ref, '--format=%H %cI', '--', path)
     hist = []
+    for _id in [typ] + legacy_ids(typ):
+        _version_history_path(repo, ref, f'{PREFIX}job_types/{group}/{_id}.md', hist)
+    hist.sort()
+    first = {}
+    for t, v in hist:
+        first.setdefault(v, t)
+    return first  # version -> first time seen in git (legacy-id file history included)
+
+
+def _version_history_path(repo, ref, path, hist):
+    out = git(repo, 'log', ref, '--format=%H %cI', '--', path)
     for line in out.splitlines():
         h, t = line.split(' ', 1)
         try:
@@ -463,16 +486,11 @@ def version_history(repo, ref, typ, group):
         m = re.search(r'^version:\s*(\d+)', body, re.M)
         if m:
             hist.append((ts(t), int(m.group(1))))
-    hist.sort()
-    first = {}
-    for t, v in hist:
-        first.setdefault(v, t)
-    return first  # version -> first time seen in git
 
 
 def review_files(repo, ref, typ, since):
     out = git(repo, 'log', ref, '--name-only', '--format=@@%cI', '--',
-              f'{PREFIX}job_types/_reviews/{typ}-*')
+              *[f'{PREFIX}job_types/_reviews/{_id}-*' for _id in [typ] + legacy_ids(typ)])
     seen, t = {}, None
     for line in out.splitlines():
         if line.startswith('@@'):
@@ -814,6 +832,7 @@ def load_git(repo, ref):
             continue
         fm = front_matter(git(repo, 'show', f'{ref}:{p}'))
         a = parse_attempt(fm)
+        a['type'] = canon_type(a['type'])
         if a['type'] in types and a['side']:
             by.setdefault(a['type'], []).append(a)
     # C145: seal verdicts live in submit notes (judge types: verdict/fail_count).
@@ -1184,6 +1203,14 @@ def selftest():
         check('D59 deadline drain never star ' + _to, review_ok(_pa), False)
     fm = front_matter("---\ninstance_id: X-ravi-R1\ntype_id: T\nreview: {by: Noema, verdict: 'yes', at: '2026-12-16T23:00:00+00:00'}\n---\n")
     check('D59 no reassignment no drain', parse_attempt(fm)['deadline_drain'], None)
+    # WAKEUP rename plants (D61): legacy id canonicalises, is never 'untracked', and its reviews keep the type counted
+    check('WAKEUP canon legacy id', canon_type('OPS-LANE-TLDR'), 'OPS-LANE-WAKEUP')
+    check('WAKEUP canon other id unchanged', canon_type('PDF-SEGMENT'), 'PDF-SEGMENT')
+    check('WAKEUP legacy instance not untracked',
+          untracked_test_types(['OPS-LANE-TLDR-CTX-ravi-R1.md'], [('5', 'OPS-LANE-WAKEUP', 'ops')]), [])
+    _n, _dr, _ph = catalog_denominator('| 1 | OPS-LANE-WAKEUP | ops | Ravi | Noema | w |\n',
+                                       ['OPS-LANE-TLDR-noema-r12.md'], ['OPS-LANE-WAKEUP', 'OPS-LANE-TLDR'])
+    check('WAKEUP renamed type counted on legacy review', (_n, _dr), (1, ['OPS-LANE-TLDR']))
     print('\n'.join(cases))
     print(f"selftest {len(cases) - fails}/{len(cases)}")
     return 1 if fails else 0

@@ -31,7 +31,7 @@ TAG = re.compile(r"\[L:([a-z ]+?)\]")
 LAYER_FILES = {"picker": ["core/jobs/lane_wake.py"], "engine": ["core/jobs/jobs.py", "context/jobcommit.py"],
                "mint": ["core/jobs/mint_followons.py"]}
 TYPE_LAYERS = {"fm", "body", "check"}
-LANE_TYPE = {"tldr": "OPS-LANE-TLDR", "respond": "OPS-LANE-RESPOND"}
+LANE_TYPE = {"tldr": "OPS-LANE-WAKEUP", "wakeup": "OPS-LANE-WAKEUP", "respond": "OPS-LANE-RESPOND"}  # WAKEUP rename (D61): worker type renamed from OPS-LANE-TLDR
 STOP = set("the a an of to in on at for and or is are was be by with from as it this that its into not no than then still per".split())
 BAD_STATES = ("REJECTED", "KILLED", "BLOCKED", "ESCALATED")
 
@@ -96,10 +96,10 @@ def collect(plans, since):
         pk = re.search(r"^picked:\s*(\S+)", text, re.M)
         iid = pk.group(1).strip() if pk else "none"
         inst = insts.get(iid)
-        tid = inst.get("type_id") if inst else "OPS-LANE-TLDR"
+        tid = ({"OPS-LANE-TLDR": "OPS-LANE-WAKEUP"}.get(inst.get("type_id"), inst.get("type_id"))) if inst else "OPS-LANE-WAKEUP"
         ver = int(inst.get("type_version") or 0) if inst else 0
         if not inst:                                   # lane-level finding: the TLDR names the OPS-LANE-TLDR version it ran
-            mv = re.search(r"OPS-LANE-TLDR\s+v(\d+)", text); ver = int(mv.group(1)) if mv else 0
+            mv = re.search(r"OPS-LANE-(?:WAKEUP|TLDR)\s+v(\d+)", text); ver = int(mv.group(1)) if mv else 0
         fl = re.search(r"^findings:\s*(.*)$", text, re.M)
         if not fl or fl.group(1).strip().lower().startswith("none"): continue
         for part in re.split(r";\s*(?=F\d+\b)", fl.group(1)):
@@ -254,7 +254,7 @@ def selftest():
         assert not L2[("T-B", "fm")]["action"] and "v2->v3" in L2[("T-B", "fm")]["change"]; ok += 1             # bump landed -> closed
         assert not L[("T-B", "engine")]["action"]; ok += 1                                                         # later engine commit -> closed
         assert L2[("T-B", "engine")]["action"]; ok += 1                                                            # no commit -> ACTION
-        assert not L[("OPS-LANE-TLDR", "body")]["action"]; ok += 1                                                 # seen once
+        assert not L[("OPS-LANE-WAKEUP", "body")]["action"]; ok += 1                                                 # seen once
         assert stats["T-A"]["redo"] == 2 and stats["T-A"]["kill"] == 1 and stats["T-B"]["redo"] == 0; ok += 1
         # planted S3 hold split: SEG-IMAGE U7S2-S4 held -> owed-after-calibration, gaps stay 0
         cov = {"generated": "T", "holds": ["PDF-SEG-IMAGE"],

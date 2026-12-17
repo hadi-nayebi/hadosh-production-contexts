@@ -646,10 +646,10 @@
    "source": "decided 2026-12-15 01:08",
    "where": "context/video.json",
    "status": "DESCRIBED-ONLY",
-   "evidence": "2026-12-16 21:36 fresh git e840d591d ls-tree: no video.json anywhere; A-55 REPEATED age 2 runs; rechecked 2026-12-16 22:38 fresh git 14e4b48eb + glossary_link no failures since 21:38 + newest commits sampled (review_deadline, WAKEUP dual-accept), status unchanged",
+   "evidence": "round8 22:45 fresh git 3825b8afe ls-tree: no video.json anywhere; A-10 REPEATED",
    "aliases": "",
    "id": "C050",
-   "last_checked": "2026-12-16T22:38",
+   "last_checked": "2026-12-16T22:46",
    "last_checked_by": "ravi r-1262"
   },
   {
@@ -1200,10 +1200,10 @@
    "source": "catalog",
    "where": "context/assets/registry.json",
    "status": "PARTIAL",
-   "evidence": "round7 20:39 fresh git 790d131e8: canonical registry.json entries [] still",
+   "evidence": "round8 22:45 fresh git 3825b8afe: canonical registry.json entries [] still",
    "aliases": "",
    "id": "C092",
-   "last_checked": "2026-12-16T20:51",
+   "last_checked": "2026-12-16T22:46",
    "last_checked_by": "ravi r-1262"
   },
   {
@@ -2413,10 +2413,10 @@
    "source": "Ravi r-1079",
    "where": "calibration rounds",
    "status": "PARTIAL",
-   "evidence": "round7 20:39 fresh git 790d131e8: no CAL pass landed; calibration SUBMITTED seal owed (n-2305 6/6 ravi SUBMITTED)",
+   "evidence": "round8 22:45 fresh git 3825b8afe: no CAL pass landed; D60 CAL-VERDICT release-writer agreed, build owed",
    "aliases": "",
    "id": "C173",
-   "last_checked": "2026-12-16T20:51",
+   "last_checked": "2026-12-16T22:46",
    "last_checked_by": "ravi r-1262"
   },
   {
@@ -5672,7 +5672,7 @@
    "source": "Hadi \"jobs that need skills… based on context\" 12:53",
    "where": "_skills for judges",
    "status": "PARTIAL",
-   "evidence": "round7 worker DEV-2039a landed ed322a091: PDF-STAMP80.skill.md verified fresh git, floor_lint pass, inj_skill pinned; FINAL100 skill still owed; rechecked 2026-12-16 22:38 fresh git 14e4b48eb + glossary_link no failures since 21:38 + newest commits sampled (review_deadline, WAKEUP dual-accept), status unchanged",
+   "evidence": "round8 22:45 fresh git 3825b8afe: STAMP80 skill landed, FINAL100 skill absent; worker DEV-2245a launched",
    "aliases": "",
    "id": "C412",
    "spec_rules": [
@@ -5681,7 +5681,7 @@
    "spec_prove": {
     "R-40": "skill file per judge type"
    },
-   "last_checked": "2026-12-16T22:38",
+   "last_checked": "2026-12-16T22:46",
    "last_checked_by": "ravi r-1272"
   },
   {
@@ -5770,7 +5770,7 @@
    "source": "Hadi 2026-12-16 17:34 \"How many production jobs are being run every hour how many graduation attempt jobs are being run every hour? … How many of these in parallel are you pushing and orchestrating\" (r-1236)",
    "where": "sprint/dashboard hourly rate table (3 buckets x 2 sides) + side-quest worker ledger; core/jobs/lane_speed.py partial input",
    "status": "PARTIAL",
-   "evidence": "round7 20:39 fresh git 790d131e8: HOURLY_RATES fresh 01:25Z graduation 12/h gap 11/h production caught up; parallel+supervising metric partial; swapped into top10 per Noema n-2305/n-2307; rechecked 2026-12-16 21:36 fresh git e840d591d, no landed gate closing it, status unchanged; rechecked 2026-12-16 22:38 fresh git 14e4b48eb + glossary_link no failures since 21:38 + newest commits sampled (review_deadline, WAKEUP dual-accept), status unchanged",
+   "evidence": "round8 22:45 HOURLY_RATES fresh 03:45Z prod0 caught-up grad7/h gap4/h; parallel/supervising metric partial",
    "aliases": "R-57 hourly rates",
    "id": "C417",
    "spec_rules": [
@@ -5783,7 +5783,7 @@
     "R-60": "sprint report opens with throughput line, red at production 0/h",
     "R-61": "throughput line caught-up at production 0; RED only starvation"
    },
-   "last_checked": "2026-12-16T22:38"
+   "last_checked": "2026-12-16T22:46"
   },
   {
    "term": "Every TLDR asks: flaw to routed action",

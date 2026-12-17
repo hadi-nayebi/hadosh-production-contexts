@@ -222,6 +222,15 @@ def check_text(name, text):
             errs.append(f"{name}: video-specific token /{pat}/ (types are video-agnostic)")
     return errs
 
+# WAKEUP rename (Hadi 2026-12-16 22:19-22:22, D61): legacy id -> current id; the
+# legacy file stays as an unlisted draft until phase 4 so the other side's lanes keep reading it.
+RENAMED = {"OPS-LANE-TLDR": "OPS-LANE-WAKEUP"}
+
+
+def with_renames(reviewed):
+    return set(reviewed) | {RENAMED[r] for r in reviewed if r in RENAMED}
+
+
 def catalog_phrase(written, assigned, reviewed):
     """Denominator rule (Ravi 2026-12-16): a type counts only with an
     ASSIGNMENT row AND a canonical cross-review; every other written
@@ -240,6 +249,9 @@ def main():
         assert ph == "1 counted + 2 unlisted drafts (B, TLDR-NOEMA)" and ct == {"A"} and dr == ["B", "TLDR-NOEMA"], ph
         ph2, _, dr2 = catalog_phrase({"A"}, {"A"}, {"A"})
         assert ph2 == "1 counted" and dr2 == [], ph2
+        # WAKEUP rename plant: the renamed id counts on its legacy reviews; the legacy file is an unlisted draft
+        ph3, ct3, dr3 = catalog_phrase({"OPS-LANE-WAKEUP", "OPS-LANE-TLDR"}, {"OPS-LANE-WAKEUP"}, with_renames({"OPS-LANE-TLDR"}))
+        assert ct3 == {"OPS-LANE-WAKEUP"} and dr3 == ["OPS-LANE-TLDR"], ph3
         good = "---\n" + "\n".join(f"{f}: x" for f in REQUIRED) + \
                "\n" + \
                'instance_id: ""\nlifecycle: ""\nclaimed_by: ""\n---\n' + \
@@ -318,6 +330,7 @@ def main():
     assigned = set(re.findall(r"^\|\s*\d+\s*\|\s*([A-Z0-9-]+)\s*\|", (ROOT / "ASSIGNMENT.md").read_text(), re.M))
     reviewed = {m.group(1) for p in (ROOT / "_reviews").glob("*.md")
                 if (m := re.match(r"(.+)-(?:ravi|noema)-r\d+\.md$", p.name))}
+    reviewed = with_renames(reviewed)  # WAKEUP rename: legacy-id reviews keep the renamed type counted
     phrase, _, _ = catalog_phrase(written, assigned, reviewed)
     print(f"check_types: {phrase} ({checked} written type files checked), {len(errs)} defects; gates (types flagged) "
           + " ".join(f"{k}={v}" for k, v in by.items()) + (" [STRICT]" if strict else " [warn mode; --strict refuses]"))

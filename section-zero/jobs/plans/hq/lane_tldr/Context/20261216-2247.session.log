@@ -1,0 +1,16 @@
+session_id: ctx-worker-20261216-2247-90017
+22:47:20 step 1 RUN cat plans/job_types/ops/OPS-LANE-TLDR.md
+22:47:20 step 1 EXIT 0 read OPS-LANE-TLDR type
+22:47:25 step 2 RUN cd ~/workspace/section-zero/repo && git fetch -q --depth 1500 origin muse/sz-jobs
+22:47:27 step 2 EXIT 0 fetch done
+22:47:27 step 3 RUN python3 plans/hq/asks.py seen --job sz-ctx-lane-tldr; python3 plans/hq/asks.py open --job sz-ctx-lane-tldr; python3 plans/hq/asks.py lens --job sz-ctx-lane-tldr --next
+22:47:27 step 3 EXIT 0 asks seen/open/lens printed
+22:47:31 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane Context --worker Context-2247 --side ravi --claim
+22:47:59 step 4 EXIT 3 lane_wake output saved scratch
+22:48:17 DECIDE picked none exit 3, reuse open A-47 mint ask and A-99 resp-debt, no new duplicate ask
+22:48:17 step 5 RUN write plans/hq/lane_tldr/Context/20261216-2247.md
+22:48:17 step 5 EXIT 0 TLDR written
+22:48:17 step 6 RUN python3 TLDR shape check picked-none stamps/checks/commit
+22:48:17 step 6 EXIT 0 shape ok
+22:48:20 step 7 RUN python3 plans/context/jobcommit.py TLDR-2247 "Context 2247 picked none" --files plans/hq/lane_tldr/Context/20261216-2247.md plans/hq/lane_tldr/Context/20261216-2247.session.log plans/hq/asks.jsonl --author ravi
+22:48:20 step 7 EXIT 0 jobcommit queued TLDR-2247

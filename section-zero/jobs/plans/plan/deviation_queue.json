@@ -1,6 +1,6 @@
 {
- "t": "2026-12-16T20:39",
- "source": "sz-deviation-top10 round 7; DONE 0/10, deviation 249/419 (+9 audit regressions); C417 swap in per Noema n-2305/n-2307, C414 refill-first",
+ "t": "2026-12-16T22:45",
+ "source": "sz-deviation-top10 round 8; DONE 0/10, deviation 256/425 (+7 vs round7, 0 closures); order kept per Noema keep-order + C417 swap, C414 refill-first",
  "hadi_gated_excluded": [
   "C223",
   "C018"

@@ -1,0 +1,15 @@
+session_id: TestB-2246-de984930
+22:46:44 step 1 RUN date + ls/head OPS-LANE-TLDR.md
+22:46:44 step 1 EXIT 0 type v12 read, stamp 20261216-2246
+22:46:50 step 2 RUN mkdir lane dir + generate worker session id
+22:46:50 step 2 EXIT 0 TestB-2246-de984930
+22:46:56 step 3 RUN git fetch repo muse/sz-jobs + asks seen/open/lens
+22:47:04 step 3 EXIT 0 fetch ok; asks seen/open 11 repeated; lens truth
+22:47:04 step 4 RUN python3 plans/core/jobs/lane_wake.py --lane TestB --worker TestB-2246 --side ravi --claim
+22:47:33 step 4 EXIT 4 NONE claimable, 3 SKIPPED own-side, resp-debt debt=1 oldest 20261216-1552
+22:47:33 step 5 RUN grep lifecycle 3 skipped instances + read previous TLDR 2243
+22:47:30 step 5 EXIT 0 all 3 SKIPPED lifecycle IN_REVIEW in fm, label says SUBMITTED (A-70 repeat)
+22:47:30 DECIDE picked none per lane_wake exit 4; no hand pick; mint ask rides existing A-37, not a reworded new ask
+22:47:35 step 6 RUN write TLDR plans/hq/lane_tldr/TestB/20261216-2246.md
+22:47:47 step 6 EXIT 0 TLDR written
+22:47:47 step 7 RUN python3 plans/context/jobcommit.py TLDR-B2246 picked-none TLDR + session log --author ravi

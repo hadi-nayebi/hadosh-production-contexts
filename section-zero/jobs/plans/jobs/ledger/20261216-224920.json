@@ -1,0 +1,174 @@
+[
+ {
+  "job_id": "DEV-2245",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1391.lock",
+   "hq/inbox_ravi/r-1391.md",
+   "plan/DESIGN_LOG.md",
+   "plan/DEVIATION_TOP10.md",
+   "plan/DEVIATION_TOP10_ravi.md",
+   "plan/GLOSSARY.md",
+   "plan/deviation_queue.json",
+   "plan/glossary.json"
+  ],
+  "deletes": [],
+  "lines_added": 71,
+  "lines_removed": 52,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "deviation round8 re-rank DONE0/10 deviation256/425",
+  "enqueued_at": 1797479234.8664114
+ },
+ {
+  "job_id": "DEV-2245a",
+  "author": "ravi",
+  "files": [
+   "job_types/_skills/PDF-FINAL100.skill.md"
+  ],
+  "deletes": [],
+  "lines_added": 33,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "C412 judge skill: create PDF-FINAL100.skill.md defining honest-99 good from U1-U5 anchors (floor_lint pass)",
+  "enqueued_at": 1797479270.5656133
+ },
+ {
+  "job_id": "TLDR-B2246",
+  "author": "ravi",
+  "files": [
+   "hq/lane_tldr/TestB/20261216-2246.md",
+   "hq/lane_tldr/TestB/20261216-2246.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 42,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "TestB 2246 picked none lane_wake exit4",
+  "enqueued_at": 1797479272.662036
+ },
+ {
+  "job_id": "WAKEUP-2305a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/layer_ledger.py",
+   "core/jobs/lessons.py",
+   "core/jobs/pipeline.py",
+   "core/jobs/pipeline_board.py",
+   "job_types/ASSIGNMENT.md",
+   "job_types/INDEX.md",
+   "job_types/_claims/locks/OPS-LANE-RESPOND.fix.v13.lock",
+   "job_types/_claims/locks/OPS-LANE-TLDR.fix.v12.lock",
+   "job_types/_plan_jobs/star_ledger.py",
+   "job_types/_writer/specs_ravi_ops-lane-respond_wakeup2245_rename_v14.json",
+   "job_types/_writer/specs_ravi_ops-lane-wakeup_wakeup2245_rename_v13.json",
+   "job_types/build_index.py",
+   "job_types/check_types.py",
+   "job_types/ops/OPS-LANE-RESPOND.md",
+   "job_types/ops/OPS-LANE-WAKEUP.md",
+   "job_types/producer_check.py"
+  ],
+  "deletes": [],
+  "lines_added": 397,
+  "lines_removed": 38,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "WAKEUP rename phase 3: type OPS-LANE-TLDR v12 -> OPS-LANE-WAKEUP v13 (legacy file kept unlisted until phase 4), OPS-LANE-RESPOND v14 paths lane_wakeup; readers accept both ids (star_ledger, lessons, pipeline, pipeline_board, layer_ledger, check_types, producer_check, build_index) with planted tests; D61",
+  "enqueued_at": 1797479273.7615721
+ },
+ {
+  "job_id": "TLDR-2247",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Context/20261216-2247-resp.md",
+   "hq/lane_tldr/Context/20261216-2247-resp.session.log",
+   "hq/lane_tldr/Context/20261216-2247.md",
+   "hq/lane_tldr/Context/20261216-2247.session.log",
+   "hq/lane_tldr/TestB/20261216-2246-resp.md",
+   "hq/lane_tldr/TestB/20261216-2246-resp.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 85,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [
+   "catalog/done: TestB response 2246 accept",
+   "catalog/done: Context 2247 picked none"
+  ],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Context lane response 2247",
+  "enqueued_at": 1797479289.8946297
+ },
+ {
+  "job_id": "TLDR-P2247",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/lane_tldr/Production/20261216-2247.md",
+   "hq/lane_tldr/Production/20261216-2247.session.log"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "Production 2247 picked none caught up",
+  "enqueued_at": 1797479308.858
+ },
+ {
+  "job_id": "WAKEUP-2250a",
+  "author": "ravi",
+  "files": [
+   "hq/CORE_RULES.md",
+   "hq/FOCUS.md",
+   "hq/LANES.md",
+   "hq/SHARED_INSTRUCTIONS.md",
+   "job_types/lanes/RESPONSIBILITIES.md",
+   "jobs/ctx/WAKEUP-2250a.md"
+  ],
+  "deletes": [],
+  "lines_added": 67,
+  "lines_removed": 35,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "report",
+  "status": "done",
+  "what": "WAKEUP rename phase 3 step 4: live instruction files mechanical switch (SHARED_INSTRUCTIONS rebuilt from live layers, CORE_RULES/LANES tags [WAKEUP \u00b7 ]/[<Lane> \u2192 WAKEUP], RESPONSIBILITIES, FOCUS); lanes.noema.yaml untouched (Noema's); D61",
+  "enqueued_at": 1797479321.0020106
+ },
+ {
+  "job_id": "SWEEP-2249",
+  "author": "ravi",
+  "files": [
+   "hq/inbox_ravi/r-1390.md",
+   "hq/lane_tldr/Production/20261216-2244-resp.md",
+   "hq/team_ravi/context-20261216-2246__context__2246.md",
+   "hq/team_ravi/production-20261216-2245__production__2245.md",
+   "hq/team_ravi/testb-20261216-2245__testb__2245.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 65,
+  "lines_removed": 10,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 6 drifted text files"
+ }
+]

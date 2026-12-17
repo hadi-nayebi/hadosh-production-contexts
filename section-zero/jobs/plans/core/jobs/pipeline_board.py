@@ -213,7 +213,7 @@ def campaign_stars(root):
     text = ' '.join(block)
     short = {'SEG-IMAGE': ['PDF-SEG-IMAGE'], 'PANEL-IMAGE': ['PDF-PANEL-IMAGE'], 'PANEL': ['PDF-PANEL-IMAGE'],
              'SEGMENT': ['PDF-SEGMENT'], 'CONTEXT': ['PDF-SEG-CONTEXT'], 'DRAFT': ['PDF-SEG-DRAFT'],
-             'OPS pair': ['OPS-LANE-TLDR', 'OPS-LANE-RESPOND']}
+             'OPS pair': ['OPS-LANE-WAKEUP', 'OPS-LANE-RESPOND']}  # WAKEUP rename (D61): was OPS-LANE-TLDR
     res = {}
     for k in sorted(short, key=len, reverse=True):
         rx = r'(?<![A-Z-])' + re.escape(k) + r'\s+(\d)/5'

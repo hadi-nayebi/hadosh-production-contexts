@@ -1,4 +1,4 @@
-# Writing assignment — 101 type files (96 by seed + CAPTURE-UNIT/JOIN + OPS-LANE-TLDR/RESPOND added 2026-12-15 + ASSET-ADOPT added 2026-12-16, open catalog), random split (Hadi 2026-12-15 01:41)
+# Writing assignment — 101 type files (96 by seed + CAPTURE-UNIT/JOIN + OPS-LANE-TLDR(now OPS-LANE-WAKEUP)/RESPOND added 2026-12-15 + ASSET-ADOPT added 2026-12-16, open catalog), random split (Hadi 2026-12-15 01:41)
 
 Hadi: randomly assign, not by category, so neither writer is biased by their own categories; each writes half, then reviews the other's half; iterate until stable.
 Method: Python `random.Random(20261215).shuffle` over the 96 types in master-list order, then alternate Ravi/Noema. Same seed and order reproduce it.
@@ -105,7 +105,7 @@ Rules: every file follows TEMPLATE.md; existing drafts (Noema's PDF-01…13, Rav
 | 96 | AD-HOC | system | Ravi | Noema | written |
 | 97 | CAPTURE-UNIT | delivery | Noema | Ravi | written (added 2026-12-15 ~14:15, Hadi <100 cap) |
 | 98 | CAPTURE-JOIN | delivery | Noema | Ravi | written (added 2026-12-15 ~14:15, Hadi <100 cap) |
-| 99 | OPS-LANE-TLDR | ops | Ravi | Noema | written (lane pair added 2026-12-15 evening; rows added queueR117 — census/producer were blind to both) |
+| 99 | OPS-LANE-WAKEUP | ops | Ravi | Noema | written (lane pair added 2026-12-15 evening; rows added queueR117 — census/producer were blind to both; renamed from OPS-LANE-TLDR v12 → OPS-LANE-WAKEUP v13 by the WAKEUP rename, Hadi 2026-12-16 22:19–22:22, D61; legacy file ops/OPS-LANE-TLDR.md kept unlisted until phase 4) |
 | 100 | OPS-LANE-RESPOND | ops | Ravi | Noema | written (lane pair added 2026-12-15 evening; rows added queueR117) |
 | 101 | ASSET-ADOPT | asset | Noema | Ravi | written (added 2026-12-16 open-catalog gap, registry adoption; row added manifesto 05:00 — census was REFUSED without it; duplicate row removed manifesto 06:00) |
 

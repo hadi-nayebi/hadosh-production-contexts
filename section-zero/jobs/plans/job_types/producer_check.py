@@ -19,6 +19,12 @@ ALLOW = {"TRANSCRIPT_LOCKED", "UNIT_JSON", "DONE", "HELD", "FROZEN"}
 PROSE = re.compile(r"\b[A-Z][A-Z0-9-]+ refus(?:al|ed|es)\b")
 
 
+# WAKEUP rename (Hadi 2026-12-16 22:19-22:22, D61): legacy id -> current id. A
+# legacy token naming a renamed type is not an orphan, and the renamed type keeps
+# the cross-review history filed under its legacy id (same type, same catalog row).
+RENAMED = {"OPS-LANE-TLDR": "OPS-LANE-WAKEUP"}
+
+
 def catalog():
     types = {}
     for line in (HERE / "ASSIGNMENT.md").read_text().splitlines():
@@ -51,8 +57,9 @@ def written_types():
 
 
 def reviewed_types():
-    return {m.group(1) for p in (HERE / "_reviews").glob("*.md")
-            if (m := re.match(r"(.+)-(?:ravi|noema)-r\d+\.md$", p.name))}
+    out = {m.group(1) for p in (HERE / "_reviews").glob("*.md")
+           if (m := re.match(r"(.+)-(?:ravi|noema)-r\d+\.md$", p.name))}
+    return out | {RENAMED[r] for r in out if r in RENAMED}
 
 
 def orphans(types):
@@ -65,7 +72,7 @@ def orphans(types):
             bad.append((tid, "<no ready_when>"))
             continue
         for tok in sorted(set(TOKEN.findall(PROSE.sub(" ", m.group(1))))):
-            if tok not in types and tok not in ALLOW and not tok.endswith(".MD"):
+            if tok not in types and tok not in ALLOW and not tok.endswith(".MD") and RENAMED.get(tok) not in types:
                 bad.append((tid, tok))
     return bad
 
@@ -88,7 +95,14 @@ def selftest():
     # denominator plants: unlisted draft + listed-unreviewed never counted
     ph, ct, dr = catalog_phrase({"A", "B", "TLDR-NOEMA"}, {"A", "B"}, {"A"})
     assert ph == "1 counted + 2 unlisted drafts (B, TLDR-NOEMA)" and ct == {"A"}, ph
-    print("producer_check selftest PASS (planted PDF100 + PDF200 caught, REAL-TYPE clean, prose 'X refusal' ignored, denominator draft plant)")
+    # WAKEUP rename plant: legacy id names a renamed type in the catalog -> not orphan; legacy of an absent type -> orphan
+    fake.write_text('ready_when: "an OPS-LANE-TLDR report was delivered"\n')
+    try:
+        assert orphans({"FAKE": fake, "OPS-LANE-WAKEUP": HERE / "y.md"}) == [], "renamed legacy flagged"
+        assert orphans({"FAKE": fake, **types}) == [("FAKE", "OPS-LANE-TLDR")], "legacy of absent type passed"
+    finally:
+        fake.unlink()
+    print("producer_check selftest PASS (planted PDF100 + PDF200 caught, REAL-TYPE clean, prose 'X refusal' ignored, denominator draft plant, WAKEUP legacy-id plant)")
 
 
 if __name__ == "__main__":

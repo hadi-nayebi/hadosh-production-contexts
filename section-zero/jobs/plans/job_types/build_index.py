@@ -63,6 +63,11 @@ def front(text):
     return out
 
 
+# WAKEUP rename (Hadi 2026-12-16 22:19-22:22, D61): a renamed type keeps its
+# review/_later history under the legacy id until it is reviewed under the new one.
+LEGACY_IDS = {"OPS-LANE-WAKEUP": ("OPS-LANE-TLDR",)}
+
+
 def verdict(root, tid, reviewer, version):
     best = None
     for p in (root / "_reviews").glob(f"{tid}-{reviewer.lower()}-r*.md"):
@@ -70,6 +75,10 @@ def verdict(root, tid, reviewer, version):
         if m and (best is None or int(m.group(1)) > best[0]):
             best = (int(m.group(1)), p)
     if not best:
+        for old in LEGACY_IDS.get(tid, ()):
+            v, rnd = verdict(root, old, reviewer, version)
+            if rnd:
+                return ("stale" if v != "stale" else v), rnd  # reviewed under the old id = never current for the new one
         return "none", 0
     text = best[1].read_text(errors="replace")
     head = "\n".join(text.splitlines()[:3])
@@ -83,6 +92,9 @@ def verdict(root, tid, reviewer, version):
 def later_count(root, tid):
     p = root / "_later" / f"{tid}.md"
     if not p.exists():
+        for old in LEGACY_IDS.get(tid, ()):
+            if (root / "_later" / f"{old}.md").exists():
+                return later_count(root, old)
         return 0
     return sum(1 for l in p.read_text(errors="replace").splitlines() if l.startswith("- [L"))
 
@@ -218,6 +230,11 @@ def selftest():
             build(r); raise AssertionError("missing type file accepted")
         except SystemExit as e:
             assert "missing" in str(e); ok += 1
+        # WAKEUP rename plant: new id with only legacy-id reviews reads stale (old round), never accept
+        (r / "_reviews/OPS-LANE-TLDR-noema-r12.md").write_text("type: OPS-LANE-TLDR v12\nverdict: accept\n")
+        assert verdict(r, "OPS-LANE-WAKEUP", "Noema", "13") == ("stale", 12); ok += 1
+        assert verdict(r, "OPS-LANE-WAKEUP", "Ravi", "13") == ("none", 0); ok += 1
+        (r / "_reviews/OPS-LANE-TLDR-noema-r12.md").unlink()
         # stale-base gate plants: tree agrees, then phantom local edit,
         # unlanded extra review, missing review, --allow exemption
         def entries_for(root):
@@ -243,7 +260,7 @@ def selftest():
         assert any("missing locally" in x for x in tree_divergences(r, ent)); ok += 1
         assert unknown_args(["--bogus"]) == ["--bogus"] and unknown_args(["--check-head"]) == [] and \
             unknown_args(["--check", "--tree-file", "t.json", "--allow", "x.md"]) == []; ok += 1
-    print(f"build_index --selftest PASS {ok}/13")
+    print(f"build_index --selftest PASS {ok}/15")
     return 0
 
 

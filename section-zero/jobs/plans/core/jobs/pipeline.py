@@ -136,7 +136,7 @@ def gap_files(plans=PLANS):
 
 def is_lane_type(t, cat):
     """TLDR/lane types are uncapped (Hadi 12:19): OPS-LANE-*, *TLDR*, group tldr."""
-    return t.startswith("OPS-LANE-") or "TLDR" in t or cat.get("group") == "tldr"
+    return t.startswith("OPS-LANE-") or "TLDR" in t or "WAKEUP" in t or cat.get("group") == "tldr"
 
 # Per-lane claimable-ahead (sprint 2026-12-16 14:34/14:41): counting both
 # sides together reported OK while the ravi builder lane sat empty (ravi
