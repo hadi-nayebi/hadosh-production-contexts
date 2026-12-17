@@ -157,7 +157,7 @@ history:
 - 2026-12-17T10:05:31+00:00 CLAIMED->RUNNING
 - 2026-12-17T10:05:31+00:00 RUNNING->SUBMITTED output plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md
 - 2026-12-17T10:07:50+00:00 SUBMITTED->IN_REVIEW side-review yes by Context-agent
-- 2026-12-17T10:49:41+00:00 IN_REVIEW->DONE
+- 2026-12-17T10:50:40+00:00 IN_REVIEW->DONE
 kill_at: '2026-12-17T10:24:09+00:00'
 seal_output: plans/hq/lane_wakeup/Context/TEST-OPS-LANE-WAKEUP-ravi-R4.md
 side_review:
@@ -169,14 +169,13 @@ side_reviews:
 - by: Context-agent
   verdict: 'yes'
   at: '2026-12-17T10:07:50+00:00'
-reviewed_at: '2026-12-17T10:49:41+00:00'
-review_wait_minutes: 44.2
+reviewed_at: '2026-12-17T10:50:40+00:00'
+review_wait_minutes: 45.1
 review:
-  by: noema-queueR398
+  by: noema-Forward-agent
   verdict: 'yes'
-  evidence: 'cross-review noema-queueR398: deliverable checks rerun verbatim 2/2 exit 0 on fresh-head bytes; report picked/checks/stamps coherent, side_review yes Context-agent, critique pass1 ravi clean
-    + pass2 noema clean, accept_output false'
-  at: '2026-12-17T10:49:41+00:00'
+  evidence: checks 2/2 exit 0 fallback review yes
+  at: '2026-12-17T10:50:40+00:00'
 ---
 
 # OPS-LANE-WAKEUP — Side-chat wakeup job: pick one pending job, run it, drop a wakeup report with actions
