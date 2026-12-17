@@ -9,7 +9,7 @@ Exit 0 = queued, 1 = failed, 3 = claim lost (another owner holds the local claim
 30 = status-done flip under another lane's live review claim (row 46194), 31 = duplicate front-matter keys (row 48079),
 33 = --files path missing locally AND on muse/sz-jobs (refused by name, never silently dropped;
 a path missing locally but present on the branch queues as a deletion),
-34 = batch_gate mirror refusal (alloc pairing / duplicate id / rules 15-19),
+34 = batch_gate mirror refusal (alloc pairing / duplicate id / rules 15-20),
 35 = lane TLDR claims submitted without the instance file in --files (seal would not land, Context 0508),
 --test runs planted tests.
 Old direct-to-GitHub version: jobcommit_direct.DISABLED.py (do not use).
@@ -1313,8 +1313,8 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
         _pc = {PRE + 'plan/PIPELINE.md': _c} if _c is not None else {}
         pipe_errs = [e.replace(PRE, 'plans/') for e in
                      bg.pipeline_errs([PRE + 'plan/PIPELINE.md'], _pc)]
-    # RULES 16-19 MIRRORS (MAIN-1902j, Noema n-2276/n-2279; rule 19
-    # objquest23): reuse the
+    # RULES 16-20 MIRRORS (MAIN-1902j, Noema n-2276/n-2279; rule 19
+    # objquest23, rule 20 objquest27): reuse the
     # shared batch_gate checks (imported, not copied) at enqueue time.
     # 16 work-claim pairing: a singleton shared object (OBJECT_DASHBOARD,
     # OBJECT_REGISTER, batch_gate, lane_wake, jobs engine) needs its
@@ -1332,6 +1332,10 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
     # 19 append-only registry: a context/assets/registry*.json commit
     # must preserve every landed entry verbatim (queueR312 clobber
     # class); overwrite without provable landed content refuses.
+    # 20 checker-without-consumer: a NEW core/jobs/<name>_check(s).py
+    # must land with an executable consumer naming it in the same
+    # commit set (queueR323; mirror_check REQUIRED named this route
+    # hole live until objquest27 wired it).
     mirror_errs = []
     if bg is not None:
         _singleton_rels = {k[len('plans/'):] for k in bg.SINGLETONS}
@@ -1341,8 +1345,11 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
         _pys = [r for r in rels if r.endswith('.py')
                 and r not in ('context/jobcommit.py', 'core/jobs/batch_gate.py')]
         _registries = [r for r in rels if bg.REGISTRY_RX.search(PRE + r)]
+        _checkers = [r for r in rels if bg.CHECKER_RX.search(PRE + r)]
+        _consumer_cands = [r for r in rels if r.endswith('.py')
+                           or (r.startswith('job_types/') and r.endswith('.md'))]
         _cmap = {}
-        for r in _locks + _noema_notes + _pys + _registries:
+        for r in _locks + _noema_notes + _pys + _registries + _consumer_cands:
             _c = _content(r)
             if _c is not None:
                 _cmap[PRE + r] = _c
@@ -1368,6 +1375,8 @@ def inbox_batch_gate_errors(rels, existing=None, local_rels=None, contents=None,
             mirror_errs += bg.note_action_errs(manifest, _ex, _cmap)
         if _pys and any(bg.TEMP_RX.search(_cmap.get(PRE + r, '')) for r in _pys):
             mirror_errs += bg.expiry_errs(manifest, _existing(), _cmap)
+        if _checkers:
+            mirror_errs += bg.consumer_errs(manifest, _existing(), _cmap)
         mirror_errs = [e.replace(PRE, 'plans/') for e in mirror_errs]
     if not any(_INBOX_GATE_RX.match(r) or _LANE_RESP_GATE_RX.match(r)
                or r == 'hq/HQ.json' for r in rels):
@@ -1575,6 +1584,25 @@ def test_inbox_batch_gate():
     case('rule19: registry unparseable refused', any(
         'unparseable' in e and 'rule 19' in e for e in inbox_batch_gate_errors(
             [_reg], set(), [], {_reg: 'nope'})))
+    # Rule 20 mirror (objquest27): checker-without-consumer plants.
+    # existing must be non-empty: empty tree is the gh_batch pre-flight
+    # shape consumer_errs deliberately passes; push-time gate binds.
+    _chk = 'core/jobs/zzplant_check.py'
+    _tree = {PRE + 'core/jobs/batch_gate.py'}
+    case('rule20: new checker without consumer refused', any(
+        'rule 20' in e for e in inbox_batch_gate_errors(
+            [_chk], _tree, [], {_chk: '# checker\n'})))
+    case('rule20: new checker with py consumer ok', inbox_batch_gate_errors(
+        [_chk, 'core/jobs/pipeline.py'], _tree, [],
+        {_chk: '# checker\n',
+         'core/jobs/pipeline.py': 'import zzplant_check\n'}) == [])
+    case('rule20: note prose is not a consumer refused', any(
+        'rule 20' in e for e in inbox_batch_gate_errors(
+            [_chk, 'hq/inbox_ravi/r-9001.md', 'hq/inbox_ravi/_alloc/r-9001.lock'],
+            _tree, [], {_chk: '# checker\n',
+                        'hq/inbox_ravi/r-9001.md': 'zzplant_check.py wired\n'})))
+    case('rule20: existing checker edit exempt', inbox_batch_gate_errors(
+        [_chk], _tree | {PRE + _chk}, [], {_chk: '# checker v2\n'}) == [])
     case('non-numeric note exempt',
          inbox_batch_gate_errors(['hq/inbox_ravi/r-git-123.md'], set(), []) == [])
     resp = 'hq/lane_tldr/Context/20261216-9999-resp.md'
