@@ -1,0 +1,11 @@
+session_id: reviews-1140-a7a72a24
+RUN sync seeded from reviews-20261217-1135 diff-first fetch 49/71 head a7a72a24e8a8c13625077e9f90e73b8207f0a764 exit 0
+RUN read fresh OPS-LANE-TLDR v12 OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 lanes.noema.yaml Reviews=reviewer exit 0
+RUN read previous WAKEUP 20261217-1135 resp missing, 1058-resp landed exit 0
+DECIDE resp-debt escalation-only per v12, pick not blocked
+RUN SZ_HEAD_SHA=a7a72a24 lane_wake --lane Reviews --worker Reviews-1140 --side noema --claim exit 0 REVIEW OPS-LANE-WAKEUP-ravi-R2 fallback repeat, resp-debt debt=4 oldest 20261216-2248, blocked own U11-R8 U8-R9
+SKIP claim/stamp: picker do-not-claim fallback, worker never stamps
+RUN fresh-tree blob check TEST-OPS-LANE-WAKEUP-ravi-R2.md blob 6b71fda6 local identical exit 0
+RUN deliverable checks verbatim check1 exit 0 check2 exit 1 type fault reproduced
+DECIDE verdict recommendation yes, repeat-pick cause is unlanded 1135 resp/stamp
+RUN WAKEUP shape check + gh_batch commit + readback (see commit result)
