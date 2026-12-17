@@ -1,0 +1,14 @@
+session_id: fwd0406-1bbb4b4165004b3381ab3c2dc329f205
+RUN sync.py head 3f51fe4b2f8556e51b6e23b74ad72564e7c39f68 fetch_changed 27 exit 0 diff-first from Forward-0357 base
+RUN read OPS-LANE-WAKEUP v15 OPS-LANE-RESPOND v15 OPS-LANE-TLDR v12 lanes.noema.yaml Forward builder max_claimed 1 previous WAKEUP 20261217-0357 exit 0
+DECIDE resp-debt escalation-only v15, pick not blocked; report in plans/hq/lane_wakeup/Forward/ per fresh v15
+RUN SZ_HEAD_SHA=3f51fe4b2f8556e51b6e23b74ad72564e7c39f68 lane_wake.py --lane Forward --worker Forward-0406 --side noema --claim exit 0 CLAIMED PDF-ASSEMBLE-U8-noema-REG5 kill_at 2026-12-17T09:26:49+00:00 ESCALATION resp-debt debt=3 oldest 20261217-0336 REVIEW-DEADLINE PDF-ASSEMBLE-U8-ravi-REG5 escalated fallback-lane RD-Forward-09064888
+RUN claim commit push_files exit 0 ab69a22791778dae7d88c307f8d8f66055b900f6 landed before work (stale-head retry once)
+RUN read instructions file Forward-0406-PDF-ASSEMBLE-U8-noema-REG5.md full exit 0; source blob shas 10/10 match pinned; panel image sha256 P1-P15 match pages.json exit 0
+DECIDE no plans/core/pdf/build_unit_pdf.py present; matplotlib pdf.fonttype 42 PatrickHand as U6 REG3; arrow U+2192 absent from font replaced -> ASCII (A-212), glyph check exit 0
+RUN build.py exit 0 unit-08.pdf 2078177 bytes sha256 15f6b20b5808a67d7c8d7f3c78d18eba157af3436380f944ae7ea3ae94f1d3bc pdffonts PatrickHand-Regular emb yes sub yes only font
+RUN rendered pages 1,2,5 looked exit 0 score block present panels upright captions unclipped no blank/duplicated page; P11/P14 silent no balloon in pages.json
+RUN record.txt panel-map --emit exit 0 PASS submit note exit 0
+RUN deliverable checks verbatim 8/8 exit 0 font_pin_check --glyphs exit 0
+RUN jobs.py seal exit 0 SUBMITTED own 2.9 ENG-seal-09094481 queued
+SKIP side:ravi PDF-SEG-CONTEXT-U12S2-ravi-REG6 picker skip; CLAIM REFUSED U12 claimed Execute-0401, U14 skill/style example PDF absent locally

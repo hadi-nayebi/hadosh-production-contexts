@@ -1,0 +1,7 @@
+instance: PDF-ASSEMBLE-U8-noema-REG5
+pdf_sha: 15f6b20b5808a67d7c8d7f3c78d18eba157af3436380f944ae7ea3ae94f1d3bc
+segment_ids: ["S1","S2","S3","S4","S5","S6"]
+score_source: {"unit":8,"ver":"v2","raw":82.5,"score":79.0,"label":"held≤79","fresh":"unverified (no fresh_status json with sha)","fresh_same_pdf":false,"narration":true,"stamped":false,"pdf_sha256":"94ccdef73c77ae06e48745c0378d913886b6736c032296f4027f0d77313f181a","why":["visuals not stamped → cap 79"]}
+caption_font: PatrickHand-Regular
+panels: 15
+pages: 5
