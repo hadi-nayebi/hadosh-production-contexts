@@ -1,0 +1,13 @@
+session_id: prod-20261216-2030-a24642cd
+20:32:17 step 1 RUN git fetch muse/sz-jobs + read OPS-LANE-TLDR v11 + prev TLDR/resp 2026
+20:32:17 step 1 EXIT 0 fetched ef5f698aa, prev 2026 picked none caught up with resp present
+20:33:41 step 2 RUN python3 plans/hq/asks.py seen --job sz-prod-lane-tldr; open; lens --next
+20:34:15 step 2 EXIT 0 open A-49 A-54 REPEATED, lens truth
+20:34:15 step 3 RUN python3 plans/core/jobs/lane_wake.py --lane Production --worker Production-2030 --side ravi --run-kind production --claim
+20:35:35 step 3 EXIT 4 NONE claimable, skipped ASSET-ADOPT-U7T-noema-R8 side mismatch, review-instead 2
+20:35:35 step 4 RUN grep PIPELINE/coverage headers
+20:37:12 step 4 EXIT 0 PIPELINE claimable 0, coverage gaps 0 held 15, RED ASSET-PLAN contradicts coverage (A-54)
+20:37:12 DECIDE caught up not mint fault, no new MINT ask per Hadi 19:00; lens truth finding = A-54 evidence, not reworded
+20:37:12 step 5 RUN write TLDR 20261216-2030.md
+20:37:12 step 5 EXIT 0 TLDR written
+20:37:12 step 6 RUN python3 plans/context/jobcommit.py TLDR-P2030 "Production 2030 picked none caught up" --files plans/hq/lane_tldr/Production/20261216-2030.md plans/hq/lane_tldr/Production/20261216-2030.session.log plans/hq/asks.jsonl --author ravi
