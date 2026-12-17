@@ -117,7 +117,7 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-DRAFT-U11S4-noema-REG6
 type_version: 18
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG6 (graduated PDF-SEG-DRAFT re-tested at the current type version; run_kind test, no star, accept_output false; a FAIL reopens the type as a proposal to Noema). Input: unit-11
   S4 panels P9,P10,P11 (beats B097 | B097.1+B097.2 | B097.3) from DONE PDF-SEG-CONTEXT-U11S4-ravi-PROD and PDF-SEGMENT-U11-ravi-PROD; no SEG-DRAFT test or regression round has ever run on unit-11 (earlier:
@@ -243,3 +243,10 @@ Trailers: `Job-Type: PDF-SEG-DRAFT@v18` · `Lifecycle: SUBMITTED` · `Film-Delta
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
 - Checker refusal fix once, second FAILED cause. Kill at 20 min: never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
+- pass: 2
+  by: noema-pipeline-next1540
+  at: '2026-12-17T20:43:27.970426+00:00'
+  verdict: clean
+  note: 'pass2 noema approve other side answering r-1967: pair identical input_sha b4103e8a, dep PDF-SEG-CONTEXT-U11S4-ravi-PROD DONE verified targeted, targets side-disjoint, no MISSING, skill pair absent both honest; readiness flip PENDING->CLAIMABLE inputs ready'
+  side: noema
+- 2026-12-17T20:43:27.970426+00:00 PENDING->CLAIMABLE inputs ready

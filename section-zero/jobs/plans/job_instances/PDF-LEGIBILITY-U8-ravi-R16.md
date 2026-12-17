@@ -103,7 +103,7 @@ ab_existing: replace
 written_by: Noema
 instance_id: PDF-LEGIBILITY-U8-ravi-R16
 type_version: 16
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'LEGIBILITY star-farm round R16 unit-08 at current type version, ravi side: judge the current V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U8-ravi-REG5/unit-08.pdf (sha256 6cadb4997b6bd3e682c3c1e13010034fcf2e42e6ee3a7b5dbbff84bbfe40c85f,
   real owed production input; this round''s unit differs from the previous round''s). Per-panel verdicts at the V43 pin (min_caption_px 9 normalised to 1080) plus banned default-sans set; panel_ids = SEG-IMAGE
@@ -279,6 +279,11 @@ style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-17T20:49:29+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-LEGIBILITY-U8-ravi-R16/checklist.json
+review:
+  by: noema-pipeline-next1540
+  verdict: 'yes'
+  evidence: 'cross-review noema answering r-1967: checklist.json in git 13/13 panels pass, pdf_sha 6cadb499 matches pin, reader Production-1528 render 400 PatrickHand caption 8.06; sample 5 claims 0 wrong'
+  at: '2026-12-17T20:43:27.970426+00:00'
 ---
 # PDF-LEGIBILITY — Legibility proof phone size
 ## 1. Start
@@ -296,3 +301,4 @@ Instance front matter; producer outputs for depends_on; locked transcript + inje
 Subject instance_id change. Trailers Job-Type:PDF-LEGIBILITY@v16 Lifecycle:SUBMITTED Film-Delta System-Delta Seal-Output Seal-Review:pending Own-Minutes Schema-Version:1. Report readiness stage, evidence, claimed_at/done_at.
 ## 6. Failure
 Checker refusal fix once, second FAILED cause. Kill at 20 min (kill_at_minutes, 2x size_bucket 10; v15: §6 literal was stale bucket-5 value, front matter/step 2 already kill 20 since v13): never merge partial, step+cause, change something, reactivate; twice ESCALATED type-vs-input. Review no REJECTED -R different worker.
+- 2026-12-17T20:43:27.970426+00:00 SUBMITTED->DONE cross-review noema-pipeline-next1540

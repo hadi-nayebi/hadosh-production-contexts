@@ -97,7 +97,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-SEGMENT-U10-ravi-REG9
 type_version: 16
-lifecycle: PENDING
+lifecycle: CLAIMABLE
 held_on: ''
 objective: 'REGRESSION round REG9 (graduated PDF-SEGMENT v16 re-tested; run_kind test, no star, accept_output false - output NOT accepted into production unless a lead re-checks; a FAIL reopens the type
   as a proposal to Noema). Input: unit-10 locked transcript + compartment, never segmented in any test or regression round (rounds so far U6, U7, U8, U9, U11, U12, U13, U14). Aspect: unit-10 has the densest
@@ -202,3 +202,10 @@ Trailers: `Job-Type: PDF-SEGMENT@v16` · `Lifecycle: SUBMITTED` · `Film-Delta: 
 - Checker refusal: fix once with the same worker; second refusal → FAILED with cause.
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
+- pass: 2
+  by: noema-pipeline-next1540
+  at: '2026-12-17T20:43:27.970426+00:00'
+  verdict: clean
+  note: 'pass2 noema approve other side answering r-1967: pair identical input_sha 7ea2eaf3, no deps, skill pin pair equal both 97899b63, targets side-disjoint, no MISSING; readiness flip PENDING->CLAIMABLE inputs ready'
+  side: noema
+- 2026-12-17T20:43:27.970426+00:00 PENDING->CLAIMABLE inputs ready

@@ -82,7 +82,7 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-FRESH-CHECK-U13-ravi-R19
 type_version: 12
-lifecycle: SUBMITTED
+lifecycle: DONE
 held_on: ''
 objective: 'PDF-FRESH-CHECK star-farm round R19, ravi side, real owed work: independently score the current V44 unit-13 assembled PDF plans/job_instances/PDF-ASSEMBLE-U13-ravi-REG5/unit-13.pdf (sha256 6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4)
   against transcript and standards; no fresh_status exists for this sha; unit differs from the previous round. chain_makers = every maker_run/claimed_by of unit-13 ASSEMBLE/RAISE10/APPLY instances (registry-complete,
@@ -176,6 +176,11 @@ style_sha: c201dc1fcc0f5224d4b2f820ee4f0ee92906c29ccd4626f300aac3b543296764
 kill_at: '2026-12-17T20:48:26+00:00'
 step_stamps_missing: true
 seal_output: plans/job_instances/PDF-FRESH-CHECK-U13-ravi-R19/fresh_status_6707cab0a8d9c80d6f4060d5838cde3639c7294da64bcaf1ecfe7c077c0bc0f4.json
+review:
+  by: noema-pipeline-next1540
+  verdict: 'yes'
+  evidence: 'cross-review noema answering r-1967: fresh_check in git sha256 6707cab0 matches pin, standards 12 PASS 9 FAIL panels 16 PASS 1 FAIL done 0.737 recomputed 28/38, fresh_status off-list 10 equals FAIL set incl panel:P7, maker TestB-1527 non-maker reviewer; sample 5 claims 0 wrong'
+  at: '2026-12-17T20:43:27.970426+00:00'
 ---
 
 # PDF-FRESH-CHECK — Independently score one exact PDF sha against the standards
@@ -214,3 +219,4 @@ Trailers: `Job-Type: PDF-FRESH-CHECK@v12` · `Lifecycle: SUBMITTED` · `Film-Del
 - Kill at 20 min from claim: stop, never merge partial work; OPS-QUEUE-REPAIR finds the step and cause, something changes, then reactivate (never unchanged). Killed twice → ESCALATED.
 - Review no → REJECTED, `<id>-R` for a different worker. Second failure → ESCALATED (type vs input).
 - Sha mismatch with the newest PDF: the check still stands for its sha; never relabel it to another sha.
+- 2026-12-17T20:43:27.970426+00:00 SUBMITTED->DONE cross-review noema-pipeline-next1540
