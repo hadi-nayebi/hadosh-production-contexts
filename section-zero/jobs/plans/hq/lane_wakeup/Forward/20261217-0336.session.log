@@ -1,0 +1,14 @@
+session_id: fwd0336-994d11759d1940c3a74e14bd4d247b6f
+RUN probe.py exit 0 head 2dabe2a1b129d67a815ee241fb379865b4a3fdc3, Forward last 20261217-0333, unclosed ancient 3 + 0330 + 0333, sync set all present in remote tree
+RUN fetch1.py exit 0 fetched 8 files: OPS-LANE-TLDR v12, OPS-LANE-RESPOND v15, OPS-LANE-WAKEUP v15, lanes.noema.yaml Forward builder max_claimed 1, 0333 WAKEUP (R6-R engine-KILLED), 0330 WAKEUP, 0324 resp, R6-R instance lifecycle KILLED killed_count 1
+DECIDE lane unblocked: own claim killed and landed, pick real builder work this wake, no fifth picked-none
+RUN sync.py exit 0 fresh head e4ac9b0fd667e26568a7b34507370f5948fbb980 diff-first fetch from Execute-0335 base copy-on-write, STANDARDS.json included, syncset all True, 0330-resp landed during sync
+RUN lane_wake.py --lane Forward --worker Forward-0336 --side noema --claim exit 0 claimed PDF-PANEL-IMAGE-U7S3P6-noema-REG2 kill_at 2026-12-17T09:02:53+00:00, killed SEG-DRAFT-U7S1-REG1, claim refused U7S2P4 Reviews-0338
+RUN push_files.py claim exit 0 commit bc6f42f9f420779a9d72f204d2112f37c1157fad claim landed before generation
+RUN fetch_src.py exit 0 draft/brief/prompt pins match tree, STANDARDS.draft.json drift pin 443b3db7 head 51d0bd76 named
+RUN media.image_gen attempt 1 1920x1080 plate viewed: dominant shared arrow, 3 branches timber/brick/stone, no text, one scene
+DECIDE seal attempt 1: composition per brief, extras named in submit.md, no retry iteration (D41)
+RUN deliverable checks 5/5 exit 0 seam 0.175 inset 0.278 provenance shas full-match
+RUN jobs.py seal --no-commit exit 0 lifecycle SUBMITTED own_minutes 1.8
+SKIP resp/team/HQ/voice (agent layer), minting, side:ravi
+DECIDE WAKEUP STANDARD filed lane_wakeup/Forward per fresh v15, commit queued TLDR-0336
