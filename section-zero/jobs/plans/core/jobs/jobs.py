@@ -851,11 +851,12 @@ def mint(tid, fill):
     # producer in depends_on (feedback types need non-empty unit feedback),
     # (b) two segment plans in its input chain disagree, (c) a pinned input
     # PDF already uses a LEGIBILITY-banned font. core/jobs/mint_input_gate.py.
-    if fill.get("run_kind") == "test":
-        import mint_input_gate as _mig
-        _merr = _mig.errors(tid, fill, root=".")
-        if _merr:
-            raise SystemExit(f"mint {tid}: input gate refused (MINTGATE) — " + " | ".join(_merr))
+    # A-439: errors() is called for every run_kind; inside, only the
+    # segment-derivation gate (f) binds production, the rest stays test-only.
+    import mint_input_gate as _mig
+    _merr = _mig.errors(tid, fill, root=".")
+    if _merr:
+        raise SystemExit(f"mint {tid}: input gate refused (MINTGATE) — " + " | ".join(_merr))
     # A-52 (ASSET-ADOPT U7T R6 BLOCKED both sides, Context idle 6 wakes):
     # the type's step-2 evidence check (evidence cites asset_path verbatim,
     # evidence_sha recomputed, asset present, no duplicate registry entry)
@@ -1007,6 +1008,17 @@ def mint(tid, fill):
     # Every plans/... path a check names must be a target, a source, a
     # prefix of one (glob renders), or already on disk (checker scripts).
     _known = list(fm.get("target_files") or []) + [str(x.get("path")) for x in fm.get("source") or [] if isinstance(x, dict)] + [str(d.get("path")) for d in fm.get("deliverables") or []]
+    # S1MINT-1555: a check may name a future file a depends_on producer
+    # will write (PDF-APPLY verdict_ref = PDF-STAMP80's HADI_FEEDBACK
+    # target, HELD until that stamp DONE) — named producer, not unminted.
+    for _dep in fm.get("depends_on_instances") or []:
+        _dp = os.path.join(INST, f"{_dep}.md")
+        if os.path.isfile(_dp):
+            try:
+                _known += [str(x) for x in (read(_dp)[0].get("target_files") or [])]
+                _known += [str(x) for x in (read(_dp)[0].get("may_create_paths") or [])]
+            except Exception:
+                pass
     for d in fm.get("deliverables") or []:
         for tok in re.findall(r"plans/[\w./-]+", str(d.get("check") or "")):
             tok = tok.rstrip(".")
@@ -1387,7 +1399,11 @@ class _ClaimLock:
 # instance file (sha256 of the standards bytes) without naming <standards_sha> in the check string,
 # so it is listed by the key it reads.
 S256_CHECK_TOOLS = ("sha256sum", "pdf_fresh_check.py", "pdf_raise10_check.py")
-S256_TOOL_KEYS = {"asset_checks.py counted-bind": ("standards_sha",)}
+S256_TOOL_KEYS = {"asset_checks.py counted-bind": ("standards_sha",),
+                  # S1MINT-1555: pdf_checks apply-diff requires --before-sha
+                  # full 64-hex sha256 (sha256(before-file) == before-sha);
+                  # refusing it made PDF-APPLY unmintable.
+                  "pdf_checks.py apply-diff": ("before_sha",)}
 
 def s256_keys(tfm):
     """*_sha keys the type's deliverable checks compare as full sha256 (64 hex); every other
@@ -2106,6 +2122,10 @@ def selftest():
     _gn = mint("T-FILL", {"instance_id": "GOODNOTE", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["plans/hq/inbox_ravi/GOODNOTE-submit.md"], "deliverables": [{"kind": "hq_note", "path": "plans/hq/inbox_ravi/GOODNOTE-submit.md", "check": "python3 plans/core/jobs/container_checks.py note plans/hq/inbox_ravi/GOODNOTE-submit.md --instance GOODNOTE --keys result"}]}); assert _gn == "GOODNOTE"; ok += 1  # queueR207 matching note path mints
     ok += expect_fail(mint, "T-FILL", {"instance_id": "BADPATH", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "deliverables": [{"kind": "checklist", "path": "u.md", "check": "jq -e . plans/job_instances/BADPATH.files/panel_ids.txt"}]})  # queueR273 check reads unminted .files path refused
     _gp = mint("T-FILL", {"instance_id": "GOODPATH", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["plans/job_instances/GOODPATH/render-1.png", "u.md"], "deliverables": [{"kind": "render_set", "path": "plans/job_instances/GOODPATH/render", "check": "python3 -c \"import glob; assert glob.glob('plans/job_instances/GOODPATH/render-*.png')\""}]}); assert _gp == "GOODPATH"; ok += 1  # queueR273 glob prefix of a target mints
+    write(inst_path("PRODUCER1"), {"instance_id": "PRODUCER1", "type_id": "T-FILL", "lifecycle": "HELD",
+          "target_files": ["plans/context/units/unit-11/HADI_FEEDBACK_PRODUCER1.md"]}, "# body\n")
+    _pp = mint("T-FILL", {"instance_id": "HELDPATH", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "depends_on_instances": ["PRODUCER1"], "deliverables": [{"kind": "hq_note", "path": "u.md", "check": "grep -q . plans/context/units/unit-11/HADI_FEEDBACK_PRODUCER1.md"}]}); assert _pp == "HELDPATH"; ok += 1  # S1MINT-1555 check naming depends_on producer target mints
+    ok += expect_fail(mint, "T-FILL", {"instance_id": "ORPHANPATH", "objective": "x", "source": [{"path": "src/t.md", "sha": "abc"}], "target_files": ["u.md"], "deliverables": [{"kind": "hq_note", "path": "u.md", "check": "grep -q . plans/context/units/unit-11/HADI_FEEDBACK_PRODUCER1.md"}]})  # S1MINT-1555 same path without the producer dep still refused
     _rs = os.path.join(d, "render"); open(_rs + "-1.png", "wb").write(b"x"); assert _deliverable_present(_rs); ok += 1  # tldr1313 render_set prefix present
     assert not _deliverable_present(os.path.join(d, "absent")); ok += 1  # tldr1313 absent prefix still refused
     _tp = os.path.join(d, "src", "t.md"); _tb = open(_tp, "rb").read()
@@ -3103,6 +3123,13 @@ def quoting_selftest(d, base):
     c = mint_q("Q17", ["python3 plans/core/jobs/pdf_raise10_check.py score --source-sha <source_sha>"],
                {"source_sha": h64})[0]
     assert h64 in c; ok += 1
+    # 18 S1MINT-1555: 64-hex before_sha bound through pdf_checks apply-diff mints (PDF-APPLY)
+    c = mint_q("Q18", ["python3 plans/core/jobs/pdf_checks.py apply-diff <f> --before-sha <before_sha> --item X"],
+               {"f": "s_ok.json", "before_sha": h64})[0]
+    assert h64 in c; ok += 1
+    try: mint_q("Q19", ["python3 plans/core/jobs/pdf_checks.py scene-lines <f> --before-sha <before_sha>"],
+                {"f": "s_ok.json", "before_sha": h64}); raise AssertionError("Q19 minted")
+    except SystemExit: ok += 1
     return ok
 
 def main():

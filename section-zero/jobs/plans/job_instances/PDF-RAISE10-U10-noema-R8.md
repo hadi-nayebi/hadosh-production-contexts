@@ -100,8 +100,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: PDF-RAISE10-U10-noema-R8
 type_version: 10
-lifecycle: HELD
-held_on: PDF-LEGIBILITY-U10-ravi-R15
+lifecycle: PENDING
+held_on: ''
 objective: 'Test round R8 PDF-RAISE10 v10 (accept_output false): raise unit-10 V44 assembled PDF plans/job_instances/PDF-ASSEMBLE-U10-ravi-REG5/unit-10.pdf (sha256 03c271a4fb3ee1121e2f55d927fe1430ce69d5c2bdecf5ba39326830d95cbef1,
   PatrickHand-only) honestly by >= min(pdf_raise_min 5, 79 - work) using consolidation plans/context/units/unit-10/consolidation_v2.json (work 61.75); pre-stamp raise -- unit-10 has no HADI_FEEDBACK (RAISE10
   runs before PDF-STAMP80, RAISEFB v10), so every change cites a standard [STD:] or a pinned neighbour page [NB:]. Legibility bound to PDF-LEGIBILITY-U10-ravi-R15 (both sides, same input). aspect: the widest
@@ -181,6 +181,7 @@ critique:
 history:
 - 2026-12-17T18:49:51+00:00 PLANNED->PENDING minted
 - 2026-12-17T18:52:20+00:00 PENDING->HELD waiting PDF-LEGIBILITY-U10-ravi-R15
+- '2026-12-17T21:02:50+00:00 HELD->PENDING released W3: deps PDF-ASSEMBLE-U10-ravi-REG5 + PDF-LEGIBILITY-U10-ravi-R15 DONE in fresh git 8f8dfedb; critique pass1 preserved, pass2 owed'
 held_count: 1
 ---
 

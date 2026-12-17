@@ -74,8 +74,8 @@ written_by: Ravi
 reviewed_by: ''
 instance_id: OPS-LANE-RESPOND-noema-R6
 type_version: 15
-lifecycle: HELD
-held_on: OPS-LANE-WAKEUP-ravi-R2
+lifecycle: PENDING
+held_on: ''
 objective: 'Test round R6 OPS-LANE-RESPOND v15 (accept_output false): respond to the TestB wakeup report produced by OPS-LANE-WAKEUP-ravi-R2; response judged against git. That report is delivered (dep DONE),
   so the round is runnable now; remint of R2-R flagged n-2464 (v14 pin drift, predecessor target).'
 source:
@@ -133,18 +133,24 @@ critique:
   by: TestB
   at: '2026-12-17T16:31:48+00:00'
   verdict: flagged
-  note: 'pass2 TestB 1130: audit p1 C13 paired ravi-R6 shares target_files input plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md; resp outputs distinct side-named, same input_sha 46b2de65, v15 pins e4e21fd2/94df39f0/167ebc3f/51d0bd76 current, priority 10, objective identical R6; but lifecycle HELD held_on OPS-LANE-WAKEUP-ravi-R2 while objective says dep DONE runnable now and ravi copy already SUBMITTED 1125; mint/engine must drop input TLDR from target_files and release hold before CLAIMABLE; flag left, no hand-edit'
+  note: 'pass2 TestB 1130: audit p1 C13 paired ravi-R6 shares target_files input plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md; resp outputs distinct side-named, same input_sha 46b2de65, v15
+    pins e4e21fd2/94df39f0/167ebc3f/51d0bd76 current, priority 10, objective identical R6; but lifecycle HELD held_on OPS-LANE-WAKEUP-ravi-R2 while objective says dep DONE runnable now and ravi copy already
+    SUBMITTED 1125; mint/engine must drop input TLDR from target_files and release hold before CLAIMABLE; flag left, no hand-edit'
   side: ravi
 - pass: 3
   by: Context
   at: '2026-12-17T16:48:44+00:00'
   verdict: flagged
-  note: 'pass3 Context 1147: audit HELD p2 C13 paired ravi-R6 shares target_files input plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md; resp outputs distinct side-named, sources 4/4 blob pins match (type e4e21fd2, lanes 94df39f0/167ebc3f, STANDARDS 51d0bd76), v15, priority 10, objective identical R6; but lifecycle HELD held_on OPS-LANE-WAKEUP-ravi-R2 while dep is DONE claimed_by TestB-0021 and objective says runnable now, partner ravi-R6 SUBMITTED with resp present, noema resp absent; mint/engine must drop input TLDR from target_files both copies and release stale hold before CLAIMABLE; flag left, no hand-edit'
+  note: 'pass3 Context 1147: audit HELD p2 C13 paired ravi-R6 shares target_files input plans/hq/lane_wakeup/TestB/TEST-OPS-LANE-WAKEUP-ravi-R2.md; resp outputs distinct side-named, sources 4/4 blob pins
+    match (type e4e21fd2, lanes 94df39f0/167ebc3f, STANDARDS 51d0bd76), v15, priority 10, objective identical R6; but lifecycle HELD held_on OPS-LANE-WAKEUP-ravi-R2 while dep is DONE claimed_by TestB-0021
+    and objective says runnable now, partner ravi-R6 SUBMITTED with resp present, noema resp absent; mint/engine must drop input TLDR from target_files both copies and release stale hold before CLAIMABLE;
+    flag left, no hand-edit'
   side: ravi
 minted_by: noema
 history:
 - 2026-12-17T16:26:24+00:00 PLANNED->PENDING minted
 - 2026-12-17T16:29:57+00:00 PENDING->HELD waiting OPS-LANE-WAKEUP-ravi-R2
+- '2026-12-17T21:02:50+00:00 HELD->PENDING released W3: producer OPS-LANE-WAKEUP-ravi-R2 DONE in fresh git 8f8dfedb; critique state preserved, critique gate decides CLAIMABLE'
 held_count: 1
 ---
 

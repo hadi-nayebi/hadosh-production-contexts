@@ -39,6 +39,14 @@ Gates
      (D31: "typed sans failing legibility until hand lettering lands is the honest
      verdict") by filling `expected_verdict: FAIL` + `expected_verdict_reason`.
 
+ (f) segment fill derived, never hand-filled (A-439, PDF-SEG-CONTEXT-U9S3
+     REG7 BLOCKED: segment_index 2 / prev_segment S1 hand-filled for S3, whose
+     segments.json order is index 3 / prev S2): any fill carrying
+     segment_index/prev_segment must equal the values derived from the pinned
+     segments.json segment order (1-based index; prev = previous segment id,
+     'none' at index 1). Applies to every run_kind, production included --
+     derive_segment_fields() is the one derivation fill builders import.
+
 Usage: mint_input_gate.py --selftest | check <type> <fill.json>
 """
 import glob
@@ -210,8 +218,14 @@ def input_exists_errors(tid, fill, root=".", reader=None):
 
 
 def _plan_of(root, seg_path):
+    # source paths are plans/-prefixed; mint cwd is polish/ (root="."), a
+    # fill builder in plans/ passes the same path -- resolve both roots.
+    cands = [os.path.join(root, seg_path),
+             os.path.join(root, re.sub(r"^plans/", "", seg_path)),
+             os.path.join(root, "..", seg_path)]
+    fp = next((c for c in cands if os.path.isfile(c)), cands[0])
     try:
-        doc = json.load(open(os.path.join(root, seg_path)))
+        doc = json.load(open(fp))
         segs = doc["segments"] if isinstance(doc, dict) else doc
         return {s["id"]: [p["id"] if isinstance(p, dict) else p for p in s["panels"]]
                 for s in segs}
@@ -232,6 +246,18 @@ def _chain_plans(tid, fill, root, reader=None, depth=3, scopes=None):
     if isinstance(sf, str) and sf.endswith("segments.json"):
         plans.setdefault(sf, "fill segments_file")
         scopes.setdefault(sf, set()).add("*")
+    # S1MINT-1555: a story-order depends chain (APPLY-U11 -> STAMP80-U11
+    # -> STAMP80-U10 -> ASSEMBLE-U10) reaches the PREVIOUS unit's segment
+    # plan; that plan binds its own unit, never this fill's grouping.
+    _sc = fill.get("scope") if isinstance(fill.get("scope"), dict) else {}
+    _um = re.search(r"(\d+)", str(_sc.get("unit") or "")) or \
+        re.search(r"-U(\d+)", str(fill.get("instance_id") or ""))
+    fill_unit = int(_um.group(1)) if _um else None
+
+    def _plan_unit(p):
+        m = re.search(r"-U(\d+)(?:S\d+)?[-/]", p) or re.search(r"unit-(\d+)", p)
+        return int(m.group(1)) if m else None
+
     frontier, seen = list(_deps(fill)), set()
     for _ in range(depth):
         nxt = []
@@ -244,6 +270,9 @@ def _chain_plans(tid, fill, root, reader=None, depth=3, scopes=None):
                 continue
             for p in _source_paths(fm):
                 if p.endswith("/segments.json"):
+                    pu = _plan_unit(p)
+                    if fill_unit is not None and pu is not None and pu != fill_unit:
+                        continue
                     plans.setdefault(p, f"chain {d}")
                     sm = re.search(r"-U\d+(S\d+)\b", d)
                     # a segment-scoped producer (…-U6S1-…) only binds its own
@@ -531,15 +560,94 @@ def placeholder_errors(tid, fill):
             f"when the input exists (MINTGATE e)"]
 
 
-def errors(tid, fill, root=".", reader=None, banned=None, fonts_of=pdf_fonts, text_of=None):
-    if str(fill.get("run_kind") or "") != "test":
+# ---------------------------------------------------------------- segment fill (A-439)
+def segment_order(root, seg_path):
+    """Ordered segment ids of a segments.json, or None if unreadable."""
+    # source paths are plans/-prefixed; mint cwd is polish/ (root="."), a
+    # fill builder in plans/ passes the same path -- resolve both roots.
+    cands = [os.path.join(root, seg_path),
+             os.path.join(root, re.sub(r"^plans/", "", seg_path)),
+             os.path.join(root, "..", seg_path)]
+    fp = next((c for c in cands if os.path.isfile(c)), cands[0])
+    try:
+        doc = json.load(open(fp))
+        segs = doc["segments"] if isinstance(doc, dict) else doc
+        ids = [s["id"] if isinstance(s, dict) else s for s in segs]
+        return ids if ids and all(isinstance(x, str) and x for x in ids) else None
+    except Exception:
+        return None
+
+
+def derive_segment_fields(root, seg_path, segment_id):
+    """(segment_index, prev_segment) derived from segments.json order.
+
+    The one derivation (A-439): fill builders import this instead of
+    hand-filling; segment_fill_errors refuses any fill that disagrees.
+    prev_segment is 'none' at index 1 (PDF-SEG-CONTEXT fill contract).
+    Returns None when the plan or segment cannot be read."""
+    order = segment_order(root, seg_path)
+    if not order or segment_id not in order:
+        return None
+    i = order.index(segment_id)
+    return (i + 1, order[i - 1] if i else "none")
+
+
+def segment_fill_errors(tid, fill, root="."):
+    """(f) A-439: segment_index/prev_segment must be the segments.json-derived
+    values for the fill's segment; a hand-filled mismatch refuses at mint."""
+    idx, prev = _field(fill, "segment_index"), _field(fill, "prev_segment")
+    if idx is None and prev is None:
         return []
+    iid = fill.get("instance_id")
+    scope = fill.get("scope") if isinstance(fill.get("scope"), dict) else {}
+    seg = scope.get("segment") or _field(fill, "segment") or _field(fill, "segment_id")
+    if not seg:
+        m = re.search(r"-U\d+(S\d+)\b", str(iid or ""))
+        seg = m.group(1) if m else None
+    if not seg:
+        return [f"{iid}: fill carries segment_index={idx!r}/prev_segment={prev!r} but names no "
+                f"segment (scope.segment) -- derived values cannot be checked (MINTGATE f, A-439)"]
+    plans = [p for p in _source_paths(fill) if p.endswith("/segments.json")]
+    sf = _field(fill, "segments_file")
+    if isinstance(sf, str) and sf.endswith("segments.json") and sf not in plans:
+        plans.append(sf)
+    if not plans:
+        return [f"{iid}: fill carries segment_index={idx!r}/prev_segment={prev!r} for {seg} but pins "
+                f"no segments.json in source -- derive from the pinned plan, never hand-fill "
+                f"(MINTGATE f, A-439)"]
+    errs = []
+    for plan in plans:
+        derived = derive_segment_fields(root, plan, seg)
+        if derived is None:
+            errs.append(f"{iid}: segment {seg} not derivable from {plan} (unreadable plan or segment "
+                        f"absent) -- segment_index/prev_segment unverifiable (MINTGATE f, A-439)")
+            continue
+        want_idx, want_prev = derived
+        try:
+            got_idx = int(idx) if idx is not None else None
+        except (TypeError, ValueError):
+            got_idx = idx
+        got_prev = "none" if prev in (None, "") else str(prev)
+        if got_idx != want_idx or got_prev != want_prev:
+            errs.append(f"{iid}: segment fill mismatch for {seg}: fill segment_index={idx!r} "
+                        f"prev_segment={prev!r}, derived from {plan} order segment_index={want_idx} "
+                        f"prev_segment={want_prev} -- derive, never hand-fill (MINTGATE f, A-439)")
+    return errs
+
+
+def errors(tid, fill, root=".", reader=None, banned=None, fonts_of=pdf_fonts, text_of=None):
     # Real job tree only (cwd = polish root with the type catalog); engine
     # selftest fixtures mint fake plans/... sources in temp dirs.
     if not os.path.isfile(os.path.join(root, REAL_TREE_MARKER)):
         return []
+    # (f) A-439 segment derivation binds every run_kind (production
+    # SEG-CONTEXT hand-fills too); the rest of MINTGATE is test-only.
+    seg = segment_fill_errors(tid, fill, root)
+    if str(fill.get("run_kind") or "") != "test":
+        return seg
     return list(dict.fromkeys(
-        input_exists_errors(tid, fill, root, reader)
+        seg
+        + input_exists_errors(tid, fill, root, reader)
         + chain_errors(tid, fill, root, reader)
         + banned_pdf_errors(tid, fill, root, banned, fonts_of, reader)
         + blind_leak_errors(tid, fill, root, text_of)
@@ -695,6 +803,38 @@ def selftest():
     t("a8 unit parsed from scope 'unit-10' form", _unit_dir({"scope": {"unit": "unit-10"}}) == "plans/context/units/unit-10")
     fb2 = dict(fb, source=[{"path": "plans/job_instances/SEG-R/segments.json", "sha": "a"}])
     t("b2 one producer chain mints", errors("PDF-FRESH-CHECK", fb2, d, R, banned=[], fonts_of=lambda p: []) == [])
+    # b6 S1MINT-1555: story-order chain reaches previous unit's plan
+    # (APPLY-U11 -> STAMP80-U11 -> STAMP80-U10 -> ASSEMBLE-U10 plan);
+    # other-unit plan must not bind this unit's grouping, same-unit must.
+    W("plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json", json.dumps({"segments": [
+        {"id": "S1", "panels": ["PX"]}]}))
+    W("plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json", json.dumps({"segments": [
+        {"id": "S1", "panels": ["P1"]}]}))
+    inst("PDF-ASSEMBLE-U10-ravi-REG5", {"type_id": "PDF-ASSEMBLE",
+         "source": [{"path": "plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json"}]})
+    inst("PDF-STAMP80-U10-ravi-R5", {"type_id": "PDF-STAMP80",
+         "depends_on_instances": ["PDF-ASSEMBLE-U10-ravi-REG5"]})
+    inst("PDF-STAMP80-U11-ravi-R6", {"type_id": "PDF-STAMP80",
+         "depends_on_instances": ["PDF-STAMP80-U10-ravi-R5"]})
+    fb6 = dict(base, instance_id="PDF-APPLY-U11-ravi-R6", scope={"unit": "unit-11"},
+               unit_dir="plans/context/units/unit-11",
+               source=[{"path": "plans/job_instances/PDF-SEGMENT-U11-ravi-PROD/segments.json", "sha": "a"}],
+               depends_on_instances=["PDF-STAMP80-U11-ravi-R6"])
+    t("b6 story-order other-unit plan does not bind (S1MINT-1555)",
+      not any("disagree" in x for x in errors("PDF-APPLY", fb6, d, R, banned=[], fonts_of=lambda p: [])))
+    inst("PDF-ASSEMBLE-U11-ravi-REG4", {"type_id": "PDF-ASSEMBLE",
+         "source": [{"path": "plans/job_instances/PDF-SEGMENT-U10-ravi-PROD/segments.json"}]})
+    fb7 = dict(fb6, depends_on_instances=["PDF-ASSEMBLE-U11-ravi-REG4"])
+    # same-unit chain instance pinning a plan whose path names U10: the
+    # path-unit filter alone would skip it; grouping disagreement via a
+    # U11-named second plan must still refuse.
+    W("plans/job_instances/PDF-SEGMENT-U11-noema-PROD/segments.json", json.dumps({"segments": [
+        {"id": "S1", "panels": ["PZ"]}]}))
+    inst("PDF-ASSEMBLE-U11-noema-REG4", {"type_id": "PDF-ASSEMBLE",
+         "source": [{"path": "plans/job_instances/PDF-SEGMENT-U11-noema-PROD/segments.json"}]})
+    fb7 = dict(fb6, depends_on_instances=["PDF-ASSEMBLE-U11-noema-REG4"])
+    t("b7 same-unit differing plan still refused",
+      any("disagree" in x for x in errors("PDF-APPLY", fb7, d, R, banned=[], fonts_of=lambda p: [])))
     W("plans/job_instances/IMG-R/pages.json", json.dumps({"segment": "S3", "panel_ids": ["P6"]}))
     fasm = dict(base, instance_id="PDF-ASSEMBLE-U6-ravi-R9", segments_file="plans/job_instances/SEG-N/segments.json",
                 pages_files=["plans/job_instances/IMG-R/pages.json"],
@@ -824,6 +964,36 @@ def selftest():
          "target_files": ["plans/job_instances/ASM-U9-pending/unit-09.pdf"]})
     t("e3 mint-ahead: absent PDF from a not-yet-DONE producer mints",
       errors("PDF-STAMP80", ahead, d, R, banned=BAN, fonts_of=dv) == [])
+    # (f) A-439 segment fill derivation: U9S3 REG7 shape (S3 hand-filled
+    # index 2 / prev S1; plan order S1..S5 derives 3 / S2) refused both
+    # ways; derived fill mints; production run_kind bound too.
+    segplan = W("plans/job_instances/SEG-U9/segments.json", json.dumps(
+        {"unit": "unit-09", "segments": [{"id": f"S{i}"} for i in range(1, 6)]}))
+    def seg_fill(**kw):
+        f0 = dict(run_kind="test", side="ravi", instance_id="PDF-SEG-CONTEXT-U9S3-ravi-REG8",
+                  source=[{"path": segplan, "sha": "a"}],
+                  scope={"unit": "unit-09", "segment": "S3"},
+                  target_files=["plans/job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG8.md"])
+        f0.update(kw); return f0
+    t("f0 derive_segment_fields S3 -> (3, S2), S1 -> (1, none)",
+      derive_segment_fields(d, segplan, "S3") == (3, "S2")
+      and derive_segment_fields(d, segplan, "S1") == (1, "none")
+      and derive_segment_fields(d, segplan, "S9") is None)
+    t("f1 derived fill mints", errors("PDF-SEG-CONTEXT", seg_fill(segment_index=3, prev_segment="S2"), d, R) == [])
+    t("f2 U9S3 REG7 hand-fill (2/S1) refused",
+      any("MINTGATE f" in x and "segment_index=3" in x for x in
+          errors("PDF-SEG-CONTEXT", seg_fill(segment_index=2, prev_segment="S1"), d, R)))
+    t("f3 wrong prev only refused",
+      any("MINTGATE f" in x for x in errors("PDF-SEG-CONTEXT", seg_fill(segment_index=3, prev_segment="S1"), d, R)))
+    t("f4 production run_kind bound by (f)",
+      any("MINTGATE f" in x for x in errors("PDF-SEG-CONTEXT",
+          seg_fill(run_kind="production", segment_index=2, prev_segment="S1"), d, R))
+      and errors("PDF-SEG-CONTEXT", seg_fill(run_kind="production", segment_index=3, prev_segment="S2"), d, R) == [])
+    t("f5 segment fields without pinned segments.json refused",
+      any("MINTGATE f" in x for x in errors("PDF-SEG-CONTEXT",
+          seg_fill(source=[], segment_index=3, prev_segment="S2"), d, R)))
+    t("f6 no segment fields -> (f) inert",
+      segment_fill_errors("PDF-SEG-CONTEXT", seg_fill(), d) == [])
     n = ok + len(bad)
     print(f"mint_input_gate selftest {ok}/{n}" + (f" FAIL {bad}" if bad else ""))
     return 0 if not bad else 1

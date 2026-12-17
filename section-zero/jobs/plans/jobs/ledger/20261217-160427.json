@@ -1,0 +1,151 @@
+[
+ {
+  "job_id": "CLAIM-Production-1556",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6.md"
+  ],
+  "deletes": [],
+  "lines_added": 19,
+  "lines_removed": 7,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "claim PDF-SEG-DRAFT-U11S4-ravi-REG6 by Production-1556 before work",
+  "enqueued_at": 1797541106.3310883
+ },
+ {
+  "job_id": "W1GATE-1600a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/jobs.py",
+   "core/jobs/mint_input_gate.py",
+   "hq/_workclaims/jobs-engine.lock"
+  ],
+  "deletes": [],
+  "lines_added": 208,
+  "lines_removed": 11,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-439 segment gate (MINTGATE f): segment_index/prev_segment derived from pinned segments.json order, mismatch refuses at mint every run_kind; derive_segment_fields is the one derivation; planted f0-f6, selftest 55/55",
+  "enqueued_at": 1797541159.0415602
+ },
+ {
+  "job_id": "W1GATE-1605a",
+  "author": "ravi",
+  "files": [
+   "core/jobs/mint_input_gate.py"
+  ],
+  "deletes": [],
+  "lines_added": 0,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "A-439 gate path resolution: segment_order resolves plans/-prefixed source from polish or plans cwd; selftest 55/55",
+  "enqueued_at": 1797541340.7919674
+ },
+ {
+  "job_id": "ENG-seal-16024175",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6.files/submit.md",
+   "job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6.md",
+   "job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/briefs/P10.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/briefs/P10.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/briefs/P11.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/briefs/P11.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/briefs/P9.prompt.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/briefs/P9.txt",
+   "job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/draft.json"
+  ],
+  "deletes": [],
+  "lines_added": 97,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "engine seal: PDF-SEG-DRAFT-U11S4-ravi-REG6, draft.j, P10.prompt., P10., P11.prompt., P11. +3 more",
+  "enqueued_at": 1797541361.971702
+ },
+ {
+  "job_id": "W3-HELD-RELEASE-1603",
+  "author": "ravi",
+  "files": [
+   "job_instances/OPS-LANE-RESPOND-noema-R6.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P1-noema-CAL.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P2-noema-CAL.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P3-noema-CAL.md",
+   "job_instances/PDF-PANEL-IMAGE-U4S1P4-noema-CAL.md",
+   "job_instances/PDF-RAISE10-U10-noema-R8.md",
+   "job_instances/PDF-RAISE10-U10-ravi-R8.md",
+   "job_instances/PDF-SEG-IMAGE-U7S3-noema-REG2.md",
+   "job_instances/PDF-SEG-IMAGE-U7S4-noema-REG3.md"
+  ],
+  "deletes": [],
+  "lines_added": 36,
+  "lines_removed": 21,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "HELD release sweep: 9 instances HELD->PENDING, producers DONE in fresh git 8f8dfedb, critique preserved (OPS-LANE-RESPOND-noema-R6, RAISE10-U10 pair, SEG-IMAGE-U7S3-noema-REG2, SEG-IMAGE-U7S4-noema-REG3, PANEL-IMAGE-U4S1P1-P4-noema-CAL)",
+  "enqueued_at": 1797541394.8725078
+ },
+ {
+  "job_id": "TLDR-1602a",
+  "author": "ravi",
+  "files": [
+   "hq/asks.jsonl",
+   "hq/inbox_ravi/_alloc/r-1976.lock",
+   "hq/inbox_ravi/r-1976.md",
+   "plan/HOURLY_RATES.md"
+  ],
+  "deletes": [],
+  "lines_added": 34,
+  "lines_removed": 14,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "sprint1602 answer n-2611-2613 funnel ready queue",
+  "enqueued_at": 1797541397.1344008
+ },
+ {
+  "job_id": "MINT-PDF-SEG-CONTEXT-U9S3-ravi-REG8",
+  "author": "ravi",
+  "files": [
+   "job_instances/PDF-SEG-CONTEXT-U9S3-ravi-REG8.md"
+  ],
+  "deletes": [],
+  "lines_added": 164,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "catalog",
+  "status": "done",
+  "what": "mint  PDF-SEG-CONTEXT-U9S3-ravi-REG8",
+  "enqueued_at": 1797541407.2001061
+ },
+ {
+  "job_id": "SWEEP-1604",
+  "author": "ravi",
+  "files": [
+   "hq/lane_wakeup/Production/20261217-1547-resp.md",
+   "hq/team_ravi/production-20261217-1556__production__1556.md"
+  ],
+  "deletes": [],
+  "lines_added": 27,
+  "lines_removed": 0,
+  "beat_bytes": {},
+  "steps": [],
+  "stage": "sync",
+  "status": "done",
+  "what": "push 2 drifted text files"
+ }
+]

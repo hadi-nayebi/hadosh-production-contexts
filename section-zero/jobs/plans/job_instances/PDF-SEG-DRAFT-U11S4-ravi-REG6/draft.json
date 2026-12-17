@@ -1,0 +1,71 @@
+{
+  "panels": [
+    {
+      "panel_id": "P9",
+      "beat_ids": [
+        "B097"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P9",
+          "text": "Sentences add up the same way."
+        },
+        {
+          "panel_id": "P9",
+          "text": "The boat crossed the lake before dawn, to bring the keeper home."
+        }
+      ],
+      "purpose": "sentence arrows stack into one",
+      "panel_brief": "Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark computer-space void: several thin glowing arrows from one origin converge and merge into one thicker arrow, sentence arrows stack into one, above a small boat crossing a dark lake before dawn toward a lit shore building; the merging arrows are the one lit subject.",
+      "effect": "Thin glowing arrows converge into one thicker arrow above the small boat on the dark lake.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/briefs/P9.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/briefs/P9.prompt.txt"
+    },
+    {
+      "panel_id": "P10",
+      "beat_ids": [
+        "B097.1",
+        "B097.2"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P10",
+          "text": "A lantern waited on the far shore."
+        },
+        {
+          "panel_id": "P10",
+          "text": "Sentence by sentence, the direction carries more of the story."
+        }
+      ],
+      "purpose": "total turns",
+      "panel_brief": "Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark computer-space void: one additional thin glowing arrow joins an existing bundle from one origin and the combined thicker arrow turns toward a single warm lantern on a distant shoreline, total turns; the turning combined arrow is the one lit subject.",
+      "effect": "One more glowing arrow joins the bundle and the combined arrow turns toward the distant lantern.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/briefs/P10.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/briefs/P10.prompt.txt"
+    },
+    {
+      "panel_id": "P11",
+      "beat_ids": [
+        "B097.3"
+      ],
+      "balloons": [
+        {
+          "panel_id": "P11",
+          "text": "Paragraphs, chapters, a whole book:"
+        },
+        {
+          "panel_id": "P11",
+          "text": "each one a direction, built from its pieces."
+        }
+      ],
+      "purpose": "stacks grow; map zooms further out",
+      "panel_brief": "Single full-frame generated image, one continuous scene, no sub-panels, no collage, in a dark computer-space void seen from further out: three growing stacks of small glowing blocks rise in size order and their pieces align into one long glowing arrow pointing onward, stacks grow; map zooms further out; the single long arrow is the one lit subject.",
+      "effect": "Three growing stacks of glowing blocks align their pieces into one long arrow.",
+      "axis_labels": [],
+      "brief_file": "plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/briefs/P11.txt",
+      "prompt_file": "plans/job_instances/PDF-SEG-DRAFT-U11S4-ravi-REG6/briefs/P11.prompt.txt"
+    }
+  ]
+}

@@ -106,8 +106,8 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S4-noema-REG3
 type_version: 12
-lifecycle: HELD
-held_on: PDF-PANEL-IMAGE-U7S4P9-noema-REG3,PDF-PANEL-IMAGE-U7S4P10-noema-REG3,PDF-PANEL-IMAGE-U7S4P11-noema-REG3,PDF-PANEL-IMAGE-U7S4P12-noema-REG3,plans/job_instances/PDF-PANEL-IMAGE-U7S4P9-noema-REG3/P9.png,plans/job_instances/PDF-PANEL-IMAGE-U7S4P10-noema-REG3/P10.png,plans/job_instances/PDF-PANEL-IMAGE-U7S4P11-noema-REG3/P11.png,plans/job_instances/PDF-PANEL-IMAGE-U7S4P12-noema-REG3/P12.png,plans/job_instances/PDF-PANEL-IMAGE-U7S4P9-noema-REG3/P9.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S4P10-noema-REG3/P10.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S4P11-noema-REG3/P11.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S4P12-noema-REG3/P12.provenance.txt
+lifecycle: PENDING
+held_on: ''
 objective: 'REGRESSION (graduated PDF-SEG-IMAGE v12, no star, accept_output false, test output not accepted into production; FAIL reopens type as proposal to Noema): regression round 3 objective: completes
   unit-07 for the PDF push - segment S4, 4 panels P9-P12 = exactly one page at panels_per_page 4, lettering from draft balloons incl silent-panel marking; one producer chain PDF-SEGMENT-U7-ravi-R4 -> PDF-SEG-DRAFT-U7S4-ravi-PROD.
   Same input both sides. HELD until PDF-PANEL-IMAGE DONE for every panel P9-P12 of this side (named in held_on/depends_on).'
@@ -184,11 +184,13 @@ critique:
   by: W1-ravi
   at: '2026-12-17T08:06:20+00:00'
   verdict: clean
-  note: 'W1 pass 1: draft PDF-SEG-DRAFT-U7S4-ravi-PROD DONE (blob pinned), panel_ids [P9..P12] == PDF-SEGMENT-U7-ravi-R4 S4 (one producer chain), held_on = exactly the 4 noema REG3 panel instances + their P*.png/provenance paths (none DONE yet, all minted), transcript pinned b7665d70, paired copy on other side, distinct objective (S4 first run), priority 15 as S3, type v12 current'
+  note: 'W1 pass 1: draft PDF-SEG-DRAFT-U7S4-ravi-PROD DONE (blob pinned), panel_ids [P9..P12] == PDF-SEGMENT-U7-ravi-R4 S4 (one producer chain), held_on = exactly the 4 noema REG3 panel instances + their
+    P*.png/provenance paths (none DONE yet, all minted), transcript pinned b7665d70, paired copy on other side, distinct objective (S4 first run), priority 15 as S3, type v12 current'
   side: ravi
 held_count: 1
 history:
 - 2026-12-17T08:06:02+00:00 PLANNED->HELD minted
+- '2026-12-17T21:02:51+00:00 HELD->PENDING released W3: all panel deps P9-P12 noema-REG3 DONE + sources in fresh git 8f8dfedb; critique pass1 preserved, pass2 owed'
 ---
 
 # PDF-SEG-IMAGE — Place panels and letter balloons

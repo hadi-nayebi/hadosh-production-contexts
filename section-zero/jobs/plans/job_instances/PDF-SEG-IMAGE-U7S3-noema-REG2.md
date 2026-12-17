@@ -106,8 +106,8 @@ written_by: Noema
 reviewed_by: ''
 instance_id: PDF-SEG-IMAGE-U7S3-noema-REG2
 type_version: 12
-lifecycle: HELD
-held_on: PDF-PANEL-IMAGE-U7S3P5-noema-REG2,PDF-PANEL-IMAGE-U7S3P6-noema-REG2,PDF-PANEL-IMAGE-U7S3P7-noema-REG2,PDF-PANEL-IMAGE-U7S3P8-noema-REG2,plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2/P5.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-noema-REG2/P6.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-noema-REG2/P7.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-noema-REG2/P8.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2/P5.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-noema-REG2/P6.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-noema-REG2/P7.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-noema-REG2/P8.provenance.txt
+lifecycle: PENDING
+held_on: ''
 objective: 'REGRESSION (graduated PDF-SEG-IMAGE v12, no star, accept_output false, test output not accepted into production without lead re-check; FAIL reopens type as proposal to Noema): regression round
   2 objective: different segment unit-07 S3, 4 panels P5-P8 = exactly one page at panels_per_page 4, lettering incl silent-panel marking; coverage gap PDF-SEG-IMAGE unit-07 S3 draft DONE, panels owed. Same
   input both sides. HELD until PDF-PANEL-IMAGE DONE for every panel [''P5'', ''P6'', ''P7'', ''P8''] (panel instances named in depends_on; only P5 minted in this first block, rest owed-after-calibration
@@ -184,6 +184,7 @@ input_sha: 33d46f13f66dbc9dfcb9941a308e242837692711
 history:
 - 2026-12-17T04:55:26+00:00 PLANNED->PENDING minted
 - 2026-12-17T04:56:52+00:00 PENDING->HELD waiting PDF-PANEL-IMAGE-U7S3P5-noema-REG2,PDF-PANEL-IMAGE-U7S3P6-noema-REG2,PDF-PANEL-IMAGE-U7S3P7-noema-REG2,PDF-PANEL-IMAGE-U7S3P8-noema-REG2,plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2/P5.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-noema-REG2/P6.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-noema-REG2/P7.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-noema-REG2/P8.png,plans/job_instances/PDF-PANEL-IMAGE-U7S3P5-noema-REG2/P5.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P6-noema-REG2/P6.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P7-noema-REG2/P7.provenance.txt,plans/job_instances/PDF-PANEL-IMAGE-U7S3P8-noema-REG2/P8.provenance.txt
+- '2026-12-17T21:02:50+00:00 HELD->PENDING released W3: all panel deps P5-P8 noema-REG2 DONE + sources in fresh git 8f8dfedb; critique owed before CLAIMABLE'
 held_count: 1
 ---
 

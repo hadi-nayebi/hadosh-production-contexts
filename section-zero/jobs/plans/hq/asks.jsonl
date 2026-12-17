@@ -3011,3 +3011,17 @@
 {"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T20:52:35Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "communication", "ts": "2026-12-17T20:53:36Z"}
 {"ev": "lens", "job": "sz-tldr-5min", "resp": "allocation", "ts": "2026-12-17T20:55:11Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T20:56:17Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "production", "ts": "2026-12-17T20:56:17Z"}
+{"ev": "seen", "job": "sz-prod-lane-tldr", "ts": "2026-12-17T20:57:57Z"}
+{"ev": "lens", "job": "sz-prod-lane-tldr", "resp": "communication", "ts": "2026-12-17T20:57:57Z"}
+{"ev": "seen", "job": "sz-manifesto-hourly", "ts": "2026-12-17T20:59:00Z"}
+{"ev": "lens", "job": "sz-manifesto-hourly", "resp": "communication", "ts": "2026-12-17T20:59:01Z"}
+{"ev": "seen", "job": "sz-tldr-5min", "ts": "2026-12-17T21:01:27Z"}
+{"ev": "lens", "job": "sz-tldr-5min", "resp": "truth", "ts": "2026-12-17T21:01:28Z"}
+{"ev": "seen", "job": "sz-ctx-lane-tldr", "ts": "2026-12-17T21:01:40Z"}
+{"ev": "lens", "job": "sz-ctx-lane-tldr", "resp": "truth", "ts": "2026-12-17T21:01:40Z"}
+{"ev": "seen", "job": "sz-testb-lane-tldr", "ts": "2026-12-17T21:01:46Z"}
+{"ev": "lens", "job": "sz-testb-lane-tldr", "resp": "growth", "ts": "2026-12-17T21:01:47Z"}
+{"ev": "add", "id": "A-444", "job": "sz-ctx-lane-tldr", "kind": "LANE", "resp": "allocation", "what": "Batch-delete must refuse instances claimed after the delete list was built (claim lock check at enqueue/land); claimed OPS-LANE-WAKEUP-ravi-R6 was deleted mid-run", "evidence": "Context 1555 claimed R6 15:56:47Z CLAIM-Context-1555 queued; W1DEL-1557a batch 8e82184f1 deleted it 15:58; seal refused instance missing, checks 1/2", "concept": "C441", "ts": "2026-12-17T21:02:58Z"}
+{"ev": "add", "id": "A-445", "job": "sz-testb-lane-tldr", "kind": "LANE", "resp": "production", "what": "Stop overlapping TestB wakes wasting a wake on picked-none while prior claim still runs: pace/coalesce wakes to job length or let exit5 wake finish own live job", "evidence": "TestB 1601 lane_wake exit5 FINISH OWN FIRST PDF-FRESH-CHECK-U12-ravi-R101 claimed_by TestB-1555 at 15:56 EST, no .files yet; this wake claimed/ran nothing", "concept": "C209", "ts": "2026-12-17T21:03:31Z"}
