@@ -1,0 +1,12 @@
+session_id: fwd1110-7143317a32924954b56bf6d154eea8f9
+RUN api-sync gh_push call/R GET ref/commit/tree exit 0 head 1d2092ae75f90b5c92f0f4f52a4e7b8b6de6ac71 tree 40816 not truncated
+RUN diff-first fetch 21 sync-set blobs vs 1102 (<50) all 200 exit 0; critical blob-sha verify True; sync set present locally
+RUN read OPS-LANE-TLDR v12 + OPS-LANE-RESPOND v15 + lanes.noema.yaml Forward builder max_claimed 1 exit 0
+RUN read previous 20261217-1107.md + 20261217-1102-resp.md exit 0
+RUN SZ_HEAD_SHA=1d2092ae75f90b5c92f0f4f52a4e7b8b6de6ac71 lane_wake.py --lane Forward --worker Forward-1110 --side noema --claim exit 5 picked none, critique offered OPS-LANE-RESPOND-ravi-R5-R pass 3
+RUN mint_critique.py audit --ids OPS-LANE-RESPOND-ravi-R5-R exit 0 C13+C17 flagged
+DECIDE critique verdict flagged: paired copy DONE, response target present, foreign target_files; no claim, lifecycle PENDING
+RUN jobs.py critique OPS-LANE-RESPOND-ravi-R5-R --pass 3 --by Forward --side noema --verdict flagged exit 0 ENG-critique-16124262
+BLOCKED no CLAIMABLE side:noema builder: blocked-own PDF-PANEL-IMAGE pair, FETCH_HEAD pool gate, production holds
+SKIP mint/claim side:ravi: lane never mints, never picks side:ravi; stars before backlog
+DECIDE land WAKEUP+log+critiqued instance via gh_batch helper, read back byte-identical at remote head
